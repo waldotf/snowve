@@ -68,11 +68,7 @@ const char* CvLuaArea::GetTypeName()
 //bool isNone();
 int CvLuaArea::lIsNone(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const bool bExists = (GetInstance(L, 1, false) != NULL);
-#else
 	const bool bExists = (GetInstance(L, false) != NULL);
-#endif
 	lua_pushboolean(L, bExists);
 
 	return 1;
@@ -126,18 +122,6 @@ int CvLuaArea::lGetNumTiles(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-//------------------------------------------------------------------------------
-//bool isLake();
-//int CvLuaArea::lIsLake(lua_State* L)
-//{
-//	CvArea* pkArea = GetInstance(L);
-//
-//	const bool bResult = pkArea->isLake();
-//	lua_pushboolean(L, bResult);
-//	return 1;
-//}
-//------------------------------------------------------------------------------
-//int getNumOwnedTiles();
 int CvLuaArea::lGetNumOwnedTiles(lua_State* L)
 {
 	CvArea* pkArea = GetInstance(L);

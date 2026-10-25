@@ -1,35 +1,32 @@
--- Brunei Production from Lakes
+-- Brunei: Abode of Peace
+-- Purchasing a building or unit with Gold begins a We Love the King Day in that city.
 
 include("snowveutilities.lua")
 
-
 local iCiv = GameInfoTypes["CIVILIZATION_BRUNE"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
-if bIsActive then
-GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
-	print("working: Brunei ontechbonus")
-	for playerID, player in pairs(Players) do
-		local player = Players[playerID];
-		if player:GetCivilizationType() == iCiv then
-			if player:GetTeam() == iTeam then 
-				if (iTech == GameInfoTypes["TECH_OPTICS"]) then 
-					local pCity = player:GetCapitalCity();
-					for pCity in player:Cities() do
-						pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BRUNE"], 1);
-					end
-				end
-			end
-		end
-	end
-end);
 
-GameEvents.PlayerCityFounded.Add(function(playerID, iX, iY)
-    local pPlayer = Players[playerID]
-    if pPlayer:GetCivilizationType() == iCiv and pPlayer:IsAlive() and Teams[pPlayer:GetTeam()]:IsHasTech(GameInfoTypes["TECH_OPTICS"]) then
-        local pPlot = Map.GetPlot(iX, iY)
-        local pCity = pPlot:GetPlotCity()
-		pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_BRUNE"], 1);
+-- Turns of We Love the King Day granted per Gold purchase. Tunable.
+-- For reference, a luxury-demand King Day runs CITY_RESOURCE_WLTKD_TURNS (20)
+-- scaled by game speed, so 10 on Online / 13 on Quick / 20 on Standard.
+local iBruneiWLTKDTurns = 5
+
+function BruneiGoldPurchaseWLTKD(playerID, cityID, iItemID, bGold, bFaithOrCulture)
+    if not bGold then
+        return
+    end
+    local player = Players[playerID]
+    if player == nil or player:GetCivilizationType() ~= iCiv then
+        return
+    end
+    local city = player:GetCityByID(cityID)
+    if city then
+        -- Set, not Change, so repeat purchases refresh the timer instead of stacking.
+        city:SetWeLoveTheKingDayCounter(iBruneiWLTKDTurns)
     end
 end
-)
+
+if bIsActive then
+    GameEvents.CityConstructed.Add(BruneiGoldPurchaseWLTKD)
+    GameEvents.CityTrained.Add(BruneiGoldPurchaseWLTKD)
 end

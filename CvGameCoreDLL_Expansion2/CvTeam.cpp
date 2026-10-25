@@ -170,11 +170,6 @@ void CvTeam::uninit()
 	m_iNumNaturalWondersDiscovered = 0;
 	m_iBestPossibleRoute = NO_ROUTE;
 	m_iNumMinorCivsAttacked = 0;
-#ifdef AUI_ASTAR_TWEAKED_OPTIMIZED_BUT_CAN_STILL_USE_ROADS
-	m_iBestRouteFlatCostMultiplier = 0;
-	m_iBestRouteNormalCostMultiplier = 1;
-	m_iUseFlatCostIfBelowThis = -1;
-#endif
 
 	m_bMapCentering = false;
 	m_bHasBrokenPeaceTreaty = false;
@@ -235,19 +230,6 @@ void CvTeam::reset(TeamTypes eID, bool bConstructorCall)
 	if(!bConstructorCall)
 	{
 		//Collect sizes
-#ifdef AUI_WARNING_FIXES
-		uint numVoteSourceInfos = GC.getNumVoteSourceInfos();
-		uint numVictoryInfos = GC.getNumVictoryInfos();
-		uint numSmallAwardInfos = GC.getNumSmallAwardInfos();
-		uint numRouteInfos = GC.getNumRouteInfos();
-		uint numBuildInfos = GC.getNumBuildInfos();
-		uint numProjectInfos = GC.getNumProjectInfos();
-		uint numUnitClassInfos = GC.getNumUnitClassInfos();
-		uint numBuildingClassInfos = GC.getNumBuildingClassInfos();
-		uint numBuildingInfos = GC.getNumBuildingInfos();
-		uint numTerrainInfos = GC.getNumTerrainInfos();
-		uint numImprovementInfos = GC.getNumImprovementInfos();
-#else
 		int numVoteSourceInfos = GC.getNumVoteSourceInfos();
 		int numVictoryInfos = GC.getNumVictoryInfos();
 		int numSmallAwardInfos = GC.getNumSmallAwardInfos();
@@ -259,7 +241,6 @@ void CvTeam::reset(TeamTypes eID, bool bConstructorCall)
 		int numBuildingInfos = GC.getNumBuildingInfos();
 		int numTerrainInfos = GC.getNumTerrainInfos();
 		int numImprovementInfos = GC.getNumImprovementInfos();
-#endif
 
 		//Perform batch allocation
 		AllocData aData[] =
@@ -290,87 +271,47 @@ void CvTeam::reset(TeamTypes eID, bool bConstructorCall)
 		m_BatchData.Alloc(aData);
 
 		//Init the data - it is valid now
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < numVoteSourceInfos; i++)
-#else
 		for(int i = 0; i < numVoteSourceInfos; i++)
-#endif
 		{
 			m_aiForceTeamVoteEligibilityCount[i] = 0;
 		}
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < numVictoryInfos; i++)
-#else
 		for(int i = 0; i < numVictoryInfos; i++)
-#endif
 		{
 			m_abCanLaunch[i] = false;
 			m_abVictoryAchieved[i] = false;
 			m_aiVictoryCountdown[i] = -1;
 		}
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < numSmallAwardInfos; i++)
-#else
 		for(int i = 0; i < numSmallAwardInfos; i++)
-#endif
 		{
 			m_abSmallAwardAchieved[i] = false;
 		}
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < numRouteInfos; i++)
-#else
 		for(int i = 0; i < numRouteInfos; i++)
-#endif
 		{
 			m_paiRouteChange[i] = 0;
 		}
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < numBuildInfos; i++)
-#else
 		for (int i = 0; i < numBuildInfos; i++)
-#endif
 		{
 			m_paiBuildTimeChange[i] = 0;
 		}
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < numProjectInfos; i++)
-#else
 		for(int i = 0; i < numProjectInfos; i++)
-#endif
 		{
 			m_paiProjectCount[i] = 0;
 			m_paiProjectDefaultArtTypes[i] = 0;
 			m_paiProjectMaking[i] = 0;
 		}
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < numUnitClassInfos; i++)
-#else
 		for(int i = 0; i < numUnitClassInfos; i++)
-#endif
 		{
 			m_paiUnitClassCount[i] = 0;
 		}
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < numBuildingClassInfos; i++)
-#else
 		for(int i = 0; i < numBuildingClassInfos; i++)
-#endif
 		{
 			m_paiBuildingClassCount[i] = 0;
 		}
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < numBuildingInfos; i++)
-#else
 		for(int i = 0; i < numBuildingInfos; i++)
-#endif
 		{
 			m_paiObsoleteBuildingCount[i] = 0;
 		}
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < numTerrainInfos; i++)
-#else
 		for(int i = 0; i < numTerrainInfos; i++)
-#endif
 		{
 			m_paiTerrainTradeCount[i] = 0;
 		}
@@ -382,11 +323,7 @@ void CvTeam::reset(TeamTypes eID, bool bConstructorCall)
 			m_aiNumTurnsLockedIntoWar[i] = 0;
 		}
 
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i < numImprovementInfos; i++)
-#else
 		for(int i = 0; i < numImprovementInfos; i++)
-#endif
 		{
 			for(int j = 0; j < NUM_YIELD_TYPES; j++)
 			{
@@ -408,12 +345,7 @@ void CvTeam::addTeam(TeamTypes eTeam)
 {
 	CvPlot* pLoopPlot;
 	CvString strBuffer;
-#ifdef AUI_WARNING_FIXES
-	int iI;
-	uint iJ;
-#else
 	int iI, iJ;
-#endif
 
 	CvAssert(eTeam != NO_TEAM);
 	CvAssert(eTeam != GetID());
@@ -588,27 +520,15 @@ void CvTeam::addTeam(TeamTypes eTeam)
 	}
 
 	const int iNumInvisibleInfos = NUM_INVISIBLE_TYPES;
-#ifdef AUI_WARNING_FIXES
-	for (iJ = 0; iJ < GC.getMap().numPlots(); iJ++)
-	{
-		pLoopPlot = GC.getMap().plotByIndexUnchecked(iJ);
-#else
 	for(iI = 0; iI < GC.getMap().numPlots(); iI++)
 	{
 		pLoopPlot = GC.getMap().plotByIndexUnchecked(iI);
-#endif
 
 		pLoopPlot->changeVisibilityCount(GetID(), pLoopPlot->getVisibilityCount(eTeam), NO_INVISIBLE, true, false);
 
-#ifdef AUI_WARNING_FIXES
-		for (iI = 0; iI < iNumInvisibleInfos; iI++)
-		{
-			pLoopPlot->changeInvisibleVisibilityCount(GetID(), ((InvisibleTypes)iI), pLoopPlot->getInvisibleVisibilityCount(eTeam, ((InvisibleTypes)iI)));
-#else
 		for(iJ = 0; iJ < iNumInvisibleInfos; iJ++)
 		{
 			pLoopPlot->changeInvisibleVisibilityCount(GetID(), ((InvisibleTypes)iJ), pLoopPlot->getInvisibleVisibilityCount(eTeam, ((InvisibleTypes)iJ)));
-#endif
 		}
 
 		if(pLoopPlot->isRevealed(eTeam))
@@ -626,12 +546,7 @@ void CvTeam::shareItems(TeamTypes eTeam)
 {
 	CvCity* pLoopCity;
 	int iLoop;
-#ifdef AUI_WARNING_FIXES
-	uint iI, iJ;
-	int iK;
-#else
 	int iI, iJ, iK;
-#endif
 
 	CvAssert(eTeam != NO_TEAM);
 	CvAssert(eTeam != GetID());
@@ -701,11 +616,7 @@ void CvTeam::shareItems(TeamTypes eTeam)
 //	--------------------------------------------------------------------------------
 void CvTeam::shareCounters(TeamTypes eTeam)
 {
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	for(iI = 0; iI < GC.getNumProjectInfos(); iI++)
 	{
@@ -815,11 +726,7 @@ void CvTeam::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst)
 //	--------------------------------------------------------------------------------
 void CvTeam::doTurn()
 {
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	CvAssertMsg(isAlive(), "isAlive is expected to be true");
 
@@ -909,11 +816,7 @@ void CvTeam::DoBarbarianTech()
 	int iTechPercent = /*75*/ GC.getBARBARIAN_TECH_PERCENT();
 	int iTeamsNeeded = max(1, iPossibleCount * iTechPercent / 100);
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#else
 	for(int iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#endif
 	{
 		eTech = (TechTypes) iTechLoop;
 
@@ -979,11 +882,7 @@ void CvTeam::DoMinorCivTech()
 	int iTechPercent = /*40*/ GC.getMINOR_CIV_TECH_PERCENT();
 	int iTeamsNeeded = max(1, iPossibleCount * iTechPercent / 100);
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#else
 	for(int iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#endif
 	{
 		eTech = (TechTypes) iTechLoop;
 
@@ -1158,7 +1057,6 @@ void CvTeam::DoDeclareWar(TeamTypes eTeam, bool bDefensivePact, bool bMinorAllyP
 		// Since we declared war, all of OUR Defensive Pacts are nullified
 		cancelDefensivePacts();
 		GC.getGame().GetGameTrade()->DoAutoWarPlundering(m_eID, eTeam);
-#ifdef NQM_TEAM_TRADE_ROUTES_CANCELLED_NOT_DESTROYED_FOR_WAR_DEFENDER_ON_DOW
 		if (bDefensivePact)
 		{
 			GC.getGame().GetGameTrade()->CancelTradeBetweenTeams(m_eID, eTeam, true);
@@ -1169,12 +1067,6 @@ void CvTeam::DoDeclareWar(TeamTypes eTeam, bool bDefensivePact, bool bMinorAllyP
 			GC.getGame().GetGameTrade()->InvalidateTradeBetweenTeams(eTeam, m_eID);
 			// Destroys attackers' units for cancelled trade routes
 			GC.getGame().GetGameTrade()->CancelTradeBetweenTeams(m_eID, eTeam);
-#else
-		GC.getGame().GetGameTrade()->CancelTradeBetweenTeams(m_eID, eTeam);
-
-		if (!bDefensivePact)
-		{
-#endif
 			for (int iAttackingPlayer = 0; iAttackingPlayer < MAX_MAJOR_CIVS; iAttackingPlayer++)
 			{
 				PlayerTypes eAttackingPlayer = (PlayerTypes)iAttackingPlayer;
@@ -1212,12 +1104,7 @@ void CvTeam::DoDeclareWar(TeamTypes eTeam, bool bDefensivePact, bool bMinorAllyP
 	// Cancel Trade Deals, RAs, diplomats
 	if (!isBarbarian())
 	{
-#ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
-		// Because second team is the "to" team, so cancel all of their deals to this team first
-		GC.getGame().GetGameDeals()->DoCancelDealsBetweenTeams(eTeam, GetID());
-#else
 		GC.getGame().GetGameDeals()->DoCancelDealsBetweenTeams(GetID(), eTeam);
-#endif
 		CloseEmbassyAtTeam(eTeam);
 		GET_TEAM(eTeam).CloseEmbassyAtTeam(m_eID);
 		CancelResearchAgreement(eTeam);
@@ -1333,59 +1220,6 @@ void CvTeam::DoDeclareWar(TeamTypes eTeam, bool bDefensivePact, bool bMinorAllyP
 		}
 	}
 
-#ifdef NQM_GAME_EXTEND_TURN_TIMER_ON_LAST_MINUTE_WAR_DECLARATION_IF_SIMULTANEOUS
-	if (isHuman() && GET_TEAM(eTeam).isHuman())
-	{
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-		if (getTurnOrder() == GET_TEAM(eTeam).getTurnOrder())
-#else
-		if (isSimultaneousTurns() || GET_TEAM(eTeam).isSimultaneousTurns())
-#endif
-		{
-			CvGame& kGame = GC.getGame();
-			if (kGame.isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && kGame.getElapsedGameTurns() > 0 && 
-#ifdef AUI_GAME_RELATIVE_TURN_TIMERS
-				(kGame.getPitbossTurnTime() == 0 || kGame.isOption("GAMEOPTION_RELATIVE_TURN_TIMER")))
-#else
-				kGame.getPitbossTurnTime() == 0)
-#endif
-			{
-				const CvTurnTimerInfo& kTurnTimer = CvPreGame::turnTimerInfo();
-				float fBaseTurnTime = static_cast<float>(kTurnTimer.getBaseTime());
-
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-				FFastVector<int, true, c_eCiv5GameplayDLL>::const_iterator piCurMaxTurnLength = kGame.m_aiMaxTurnLengths.begin();
-				piCurMaxTurnLength += GET_PLAYER(kGame.getActivePlayer()).getTurnOrder();
-
-				float fGameTurnEnd = static_cast<float>(*piCurMaxTurnLength);
-#else
-				float fGameTurnEnd = static_cast<float>(kGame.getMaxTurnLen());
-
-				//NOTE:  These times exclude the time used for AI processing.
-				//Time since the current player's turn started.  Used for measuring time for players in sequential turn mode.
-				float fTimeSinceCurrentTurnStart = kGame.m_curTurnTimer.Peek() + kGame.m_fCurrentTurnTimerPauseDelta;
-#ifndef AUI_GAME_BETTER_HYBRID_MODE
-				//Time since the game (year) turn started.  Used for measuring time for players in simultaneous turn mode.
-				float fTimeSinceGameTurnStart = kGame.m_timeSinceGameTurnStart.Peek() + kGame.m_fCurrentTurnTimerPauseDelta;
-#endif
-#endif
-#ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
-				float fTimeElapsed = kGame.m_curTurnTimer.Peek() + kGame.m_fCurrentTurnTimerPauseDelta;
-#elif defined(AUI_GAME_BETTER_HYBRID_MODE)
-				float fTimeElapsed = timeSinceCurrentTurnStart;
-#else
-				float fTimeElapsed = (GET_PLAYER(kGame.getActivePlayer()).isSimultaneousTurns() ? fTimeSinceGameTurnStart : fTimeSinceCurrentTurnStart);
-#endif
-				float fTimeToAdd = MAX(0.0f, fTimeElapsed - fGameTurnEnd + fBaseTurnTime);
-				if (fTimeToAdd > 0)
-				{
-					kGame.m_curTurnTimer.m_qStart += (__int64)(fTimeToAdd/ kGame.m_curTurnTimer.m_fFreq);
-					kGame.m_timeSinceGameTurnStart.m_qStart += (__int64)(fTimeToAdd / kGame.m_timeSinceGameTurnStart.m_fFreq);
-				}
-			}
-		}
-	}
-#endif
 
 	int iMinorCivLoop;
 	int iMajorCivLoop;
@@ -1503,9 +1337,6 @@ void CvTeam::DoNowAtWarOrPeace(TeamTypes eTeam, bool bWar)
 
 			GET_PLAYER(ePlayer).SetDangerPlotsDirty();
 			GET_PLAYER(ePlayer).UpdateReligion();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-			GET_PLAYER(ePlayer).doSelfConsistencyCheckAllCities();
-#endif
 
 			// ******************************
 			// Our minor civ allies declare war on eTeam
@@ -1525,7 +1356,6 @@ void CvTeam::DoNowAtWarOrPeace(TeamTypes eTeam, bool bWar)
 					// Don't declare war on self! (just in case)
 					if(GET_PLAYER(eMinor).getTeam() != eTeam)
 					{
-#ifdef NQ_POLICY_TOGGLE_NO_MINOR_DOW_IF_FRIENDS
 						// this = team that declared war
 						// eTeam = team that is targeted for war
 						// ePlayer = current position of iterator over every major civ in the game on this team
@@ -1555,13 +1385,6 @@ void CvTeam::DoNowAtWarOrPeace(TeamTypes eTeam, bool bWar)
 							veMinorAllies.push_back(eMinor);
 						}
 					
-#else
-						// Match war state
-						GET_TEAM(GET_PLAYER(eMinor).getTeam()).DoDeclareWar(eTeam, /*bDefensivePact*/ false, /*bMinorAllyPact*/ true);
-
-						// Add to vector for notification sent out
-						veMinorAllies.push_back(eMinor);
-#endif
 					}
 				}
 			}
@@ -2425,11 +2248,7 @@ int CvTeam::countEnemyDangerByArea(CvArea* pArea) const
 {
 	CvPlot* pLoopPlot;
 	int iCount;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	iCount = 0;
 
@@ -2443,11 +2262,7 @@ int CvTeam::countEnemyDangerByArea(CvArea* pArea) const
 			{
 				if(pLoopPlot->getTeam() == GetID())
 				{
-#ifdef AUI_WARNING_FIXES
-					iCount += pLoopPlot->plotCount(PUF_canDefendEnemy, getLeaderID(), -1, NO_PLAYER, NO_TEAM, PUF_isVisible, getLeaderID());
-#else
 					iCount += pLoopPlot->plotCount(PUF_canDefendEnemy, getLeaderID(), false, NO_PLAYER, NO_TEAM, PUF_isVisible, getLeaderID());
-#endif
 				}
 			}
 		}
@@ -3559,11 +3374,7 @@ bool CvTeam::isHasMet(TeamTypes eIndex)	const
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_GAME_OBSERVER_MEET_ALL_TEAMS
-void CvTeam::makeHasMet(TeamTypes eIndex, bool bSuppressMessages, bool bForObserver)
-#else
 void CvTeam::makeHasMet(TeamTypes eIndex, bool bSuppressMessages)
-#endif
 {
 	int iI;
 
@@ -3578,18 +3389,6 @@ void CvTeam::makeHasMet(TeamTypes eIndex, bool bSuppressMessages)
 
 		updateTechShare();
 
-#ifdef AUI_GAME_OBSERVER_MEET_ALL_TEAMS
-		if (bForObserver)
-		{
-			if ((GetID() == GC.getGame().getActiveTeam()) || (eIndex == GC.getGame().getActiveTeam()))
-			{
-				DLLUI->setDirty(Score_DIRTY_BIT, true);
-			}
-			// Report event
-			gDLL->GameplayMetTeam(GetID(), eIndex);
-			return;
-		}
-#endif
 
 		if(GC.getGame().isOption(GAMEOPTION_ALWAYS_WAR))
 		{
@@ -4022,23 +3821,11 @@ void CvTeam::SetHasEmbassyAtTeam(TeamTypes eIndex, bool bNewValue)
 					if(pPlot)
 					{
 						const int iPopRange = 2;
-#ifdef AUI_HEXSPACE_DX_LOOPS
-						int iMaxDX, iDX;
-						CvPlot* pLoopPlot;
-						for (int iDY = -iPopRange; iDY <= iPopRange; iDY++)
-						{
-							iMaxDX = iPopRange - MAX(0, iDY);
-							for (iDX = -iPopRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-							{
-								// No need for range check because loops are set up properly
-								pLoopPlot = plotXY(pPlot->getX(), pPlot->getY(), iDX, iDY);
-#else
 						for(int iDX = -(iPopRange); iDX <= iPopRange; iDX++)
 						{
 							for(int iDY = -(iPopRange); iDY <= iPopRange; iDY++)
 							{
 								CvPlot* pLoopPlot = plotXYWithRangeCheck(pPlot->getX(), pPlot->getY(), iDX, iDY, iPopRange);
-#endif
 								if(pLoopPlot == NULL)
 								{
 									continue;
@@ -4381,11 +4168,7 @@ void CvTeam::DoUpdateBestRoute()
 	int iBestRouteValue = 0;
 
 	// Loop through all builds to see if it allows us to build a Route
-#ifdef AUI_WARNING_FIXES
-	for (uint iBuildLoop = 0; iBuildLoop < GC.getNumBuildInfos(); iBuildLoop++)
-#else
 	for(int iBuildLoop = 0; iBuildLoop < GC.getNumBuildInfos(); iBuildLoop++)
-#endif
 	{
 		const BuildTypes eBuild = static_cast<BuildTypes>(iBuildLoop);
 		CvBuildInfo* pkBuildInfo = GC.getBuildInfo(eBuild);
@@ -4422,53 +4205,12 @@ void CvTeam::DoUpdateBestRoute()
 		}
 	}
 
-#ifdef AUI_ASTAR_TWEAKED_OPTIMIZED_BUT_CAN_STILL_USE_ROADS
-	CvRouteInfo* pRouteInfo = NULL;
-	if (eBestRoute > NO_ROUTE)
-#else
 	if(iBestRouteValue > -1)
-#endif
 	{
 		SetBestPossibleRoute(eBestRoute);
-#ifdef AUI_ASTAR_TWEAKED_OPTIMIZED_BUT_CAN_STILL_USE_ROADS
-		pRouteInfo = GC.getRouteInfo(eBestRoute);
-#endif
 	}
-#ifdef AUI_ASTAR_TWEAKED_OPTIMIZED_BUT_CAN_STILL_USE_ROADS
-	if (pRouteInfo)
-	{
-		m_iBestRouteNormalCostMultiplier = GC.getMOVE_DENOMINATOR() / (pRouteInfo->getMovementCost() + getRouteChange(eBestRoute));
-		m_iBestRouteFlatCostMultiplier = GC.getMOVE_DENOMINATOR() / pRouteInfo->getFlatMovementCost();
-		// Extra pRouteInfo->getFlatMovementCost() - 1 is to make sure value is always rounded up
-		m_iUseFlatCostIfBelowThis = (pRouteInfo->getMovementCost() + getRouteChange(eBestRoute) + pRouteInfo->getFlatMovementCost() - 1) / pRouteInfo->getFlatMovementCost();
-	}
-	else
-	{
-		m_iBestRouteFlatCostMultiplier = 0;
-		m_iBestRouteNormalCostMultiplier = 1;
-		m_iUseFlatCostIfBelowThis = -1;
-	}
-#endif
 }
 
-#ifdef AUI_ASTAR_TWEAKED_OPTIMIZED_BUT_CAN_STILL_USE_ROADS
-int CvTeam::GetBestRoadMovementMultiplier(const CvUnit* pUnit) const
-{
-	int iRtnValue = m_iBestRouteNormalCostMultiplier;
-	if (pUnit)
-	{
-		if (pUnit->baseMoves(DOMAIN_LAND) < m_iUseFlatCostIfBelowThis)
-		{
-			iRtnValue = m_iBestRouteFlatCostMultiplier / pUnit->baseMoves(DOMAIN_LAND);
-		}
-	}
-
-	if (iRtnValue < 1)
-		iRtnValue = 1;
-
-	return iRtnValue;
-}
-#endif
 
 //	--------------------------------------------------------------------------------
 int CvTeam::getProjectCount(ProjectTypes eIndex) const
@@ -4557,11 +4299,7 @@ bool CvTeam::isProjectAndArtMaxedOut(ProjectTypes eIndex) const
 void CvTeam::finalizeProjectArtTypes()
 {
 	//loop through each project and fill in default art values
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i<GC.getNumProjectInfos(); i++)
-#else
 	for(int i=0; i<GC.getNumProjectInfos(); i++)
-#endif
 	{
 		ProjectTypes projectType = (ProjectTypes) i;
 		int projectCount = getProjectCount(projectType);
@@ -4583,12 +4321,7 @@ void CvTeam::changeProjectCount(ProjectTypes eIndex, int iChange)
 {
 	bool bChangeProduction;
 	int iOldProjectCount;
-#ifdef AUI_WARNING_FIXES
-	int iI;
-	uint iJ;
-#else
 	int iI, iJ;
-#endif
 
 	CvAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	CvAssertMsg(eIndex < GC.getNumProjectInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
@@ -4629,11 +4362,7 @@ void CvTeam::changeProjectCount(ProjectTypes eIndex, int iChange)
 			changeTechShareCount((pkProject->GetTechShare() - 1), iChange);
 		}
 
-#ifdef AUI_WARNING_FIXES
-		for (uint iVictory = 0; iVictory < GC.getNumVictoryInfos(); ++iVictory)
-#else
 		for(int iVictory = 0; iVictory < GC.getNumVictoryInfos(); ++iVictory)
-#endif
 		{
 			if(pkProject->GetVictoryThreshold(iVictory) > 0)
 			{
@@ -4728,11 +4457,7 @@ void CvTeam::changeProjectCount(ProjectTypes eIndex, int iChange)
 	}
 
 	// Update the amount of a Resource used up by this Project
-#ifdef AUI_WARNING_FIXES
-	for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 	{
 		if(GC.getProjectInfo(eIndex)->GetResourceQuantityRequirement(iResourceLoop) > 0)
 		{
@@ -5041,11 +4766,7 @@ void CvTeam::changeVictoryCountdown(VictoryTypes eIndex, int iChange)
 int CvTeam::getVictoryDelay(VictoryTypes eVictory) const
 {
 	int iExtraDelayPercent = 0;
-#ifdef AUI_WARNING_FIXES
-	for (uint iProject = 0; iProject < GC.getNumProjectInfos(); ++iProject)
-#else
 	for(int iProject = 0; iProject < GC.getNumProjectInfos(); ++iProject)
-#endif
 	{
 		CvProjectEntry* pkProject = GC.getProjectInfo((ProjectTypes)iProject);
 		int iCount = getProjectCount((ProjectTypes)iProject);
@@ -5080,11 +4801,7 @@ bool CvTeam::canLaunch(VictoryTypes eVictory) const
 //	--------------------------------------------------------------------------------
 void CvTeam::resetVictoryProgress()
 {
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumVictoryInfos(); ++iI)
-#else
 	for(int iI = 0; iI < GC.getNumVictoryInfos(); ++iI)
-#endif
 	{
 		VictoryTypes eVictory = static_cast<VictoryTypes>(iI);
 		CvVictoryInfo* pkVictoryInfo = GC.getVictoryInfo((VictoryTypes)iI);
@@ -5094,11 +4811,7 @@ void CvTeam::resetVictoryProgress()
 			{
 				setVictoryCountdown(eVictory, -1);
 
-#ifdef AUI_WARNING_FIXES
-				for (uint iK = 0; iK < GC.getNumProjectInfos(); iK++)
-#else
 				for(int iK = 0; iK < GC.getNumProjectInfos(); iK++)
-#endif
 				{
 					ProjectTypes eProject = static_cast<ProjectTypes>(iK);
 					CvProjectEntry* pkProjectInfo = GC.getProjectInfo(eProject);
@@ -5202,11 +4915,7 @@ void CvTeam::DoTestSmallAwards()
 	int iNotificationData;
 	int iNotificationX, iNotificationY;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iSmallAwardLoop = 0; iSmallAwardLoop < GC.getNumSmallAwardInfos(); iSmallAwardLoop++)
-#else
 	for(int iSmallAwardLoop = 0; iSmallAwardLoop < GC.getNumSmallAwardInfos(); iSmallAwardLoop++)
-#endif
 	{
 		SmallAwardTypes eAward = static_cast<SmallAwardTypes>(iSmallAwardLoop);
 		CvSmallAwardInfo* pkSmallAwardInfo = GC.getSmallAwardInfo(eAward);
@@ -5219,11 +4928,7 @@ void CvTeam::DoTestSmallAwards()
 			if(!IsSmallAwardAchieved(eAward))
 			{
 				// Cities
-#ifdef AUI_WARNING_FIXES
-				iAwardRequirement = pkSmallAwardInfo->GetNumCities();
-#else
 				iAwardRequirement = GC.getSmallAwardInfo(eAward)->GetNumCities();
-#endif
 				if(iAwardRequirement > 0)
 				{
 					for(iPlayerLoop = 0; iPlayerLoop < MAX_MAJOR_CIVS; iPlayerLoop++)
@@ -5235,11 +4940,7 @@ void CvTeam::DoTestSmallAwards()
 							if(GET_PLAYER(ePlayer).getNumCities() >= iAwardRequirement)
 							{
 								SetSmallAwardAchieved(eAward, true);
-#ifdef AUI_WARNING_FIXES
-								changeVictoryPoints(pkSmallAwardInfo->GetNumVictoryPoints());
-#else
 								changeVictoryPoints(GC.getSmallAwardInfo(eAward)->GetNumVictoryPoints());
-#endif
 
 								bShouldShowNotification = true;
 								iNotificationData = iAwardRequirement;
@@ -5418,10 +5119,8 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 
 			// Repeating techs are good for score!
 			int iScoreChange = /*10*/ GC.getSCORE_FUTURE_TECH_MULTIPLIER();
-#ifdef NQM_OPTIONAL_SCORING_TWEAKS
 			if (GC.getGame().isOption("GAMEOPTION_TWEAKED_SCORING"))
 				iScoreChange = GC.getNEW_SCORE_FUTURE_TECH_MULTIPLIER();
-#endif
 			for(int iI = 0; iI < MAX_PLAYERS; iI++)
 			{
 				const PlayerTypes eLoopPlayer = static_cast<PlayerTypes>(iI);
@@ -5622,12 +5321,8 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 			if(bTechRevealsArtifacts | bTechRevealsHiddenArtifacts)
 			{
 				const PlayerTypes eActivePlayer = GC.getGame().getActivePlayer();
-#ifdef AUI_WARNING_FIXES
-				for (uint iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
-#else
 				const int iNumPlots = GC.getMap().numPlots();
 				for(int iPlotLoop = 0; iPlotLoop < iNumPlots; iPlotLoop++)
-#endif
 				{
 					CvPlot* pLoopPlot = GC.getMap().plotByIndexUnchecked(iPlotLoop);
 
@@ -5704,11 +5399,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 			{
 				// If we have all the techs in the earlier eras, then we're in that era
 				bool bHasAllEarlierTechs = true;
-#ifdef AUI_WARNING_FIXES
-				for (uint iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#else
 				for(int iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#endif
 				{
 					const TechTypes eLoopTech = static_cast<TechTypes>(iTechLoop);
 					CvTechEntry* pkLoopTech = GC.getTechInfo(eLoopTech);
@@ -5728,12 +5419,8 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 
 				if(bHasAllEarlierTechs)
 				{
-#ifdef AUI_WARNING_FIXES
-					const uint iNextEra = static_cast<uint>(GetCurrentEra()) + 1;
-#else
 					const EraTypes currentEra = GetCurrentEra();
 					const int iNextEra = static_cast<int>(currentEra) + 1;
-#endif
 					if(iNextEra < GC.getNumEraInfos())
 					{
 						const EraTypes nextEra = static_cast<EraTypes>(iNextEra);
@@ -5866,11 +5553,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 					announceTechToPlayers(eIndex);
 
 					// Resources discovered in a player's territory
-#ifdef AUI_WARNING_FIXES
-					for (uint iI = 0; iI < GC.getMap().numPlots(); iI++)
-#else
 					for(int iI = 0; iI < GC.getMap().numPlots(); iI++)
-#endif
 					{
 						CvPlot* pLoopPlot = GC.getMap().plotByIndexUnchecked(iI);
 
@@ -6027,9 +5710,6 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 			if(GET_PLAYER((PlayerTypes)iPlayerLoop).isAlive() && GET_PLAYER((PlayerTypes) iPlayerLoop).getTeam() == GetID())
 			{
 				GET_PLAYER((PlayerTypes) iPlayerLoop).DoUpdateHappiness();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-				GET_PLAYER((PlayerTypes)iPlayerLoop).doSelfConsistencyCheckAllCities();
-#endif
 			}
 		}
 
@@ -6171,21 +5851,13 @@ void CvTeam::updateTechShare(TechTypes eTech)
 		return;
 	}
 
-#ifdef AUI_FAST_COMP
-	iBestShare = MAX_INT;
-#else
 	iBestShare = numeric_limits<int>::max();
-#endif
 
 	for(iI = 0; iI < MAX_TEAMS; iI++)
 	{
 		if(isTechShare(iI))
 		{
-#ifdef AUI_FAST_COMP
-			iBestShare = MIN(iBestShare, (iI + 1));
-#else
 			iBestShare = std::min(iBestShare, (iI + 1));
-#endif
 		}
 	}
 
@@ -6219,11 +5891,7 @@ void CvTeam::updateTechShare(TechTypes eTech)
 //	--------------------------------------------------------------------------------
 void CvTeam::updateTechShare()
 {
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	for(iI = 0; iI < GC.getNumTechInfos(); iI++)
 	{
@@ -6370,12 +6038,7 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 	CvCity* pCity;
 	CvPlot* pLoopPlot;
 	ResourceTypes eResource;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-	int iJ;
-#else
 	int iI, iJ;
-#endif
 
 	CvTechEntry* pTech = GC.getTechInfo(eTech);
 
@@ -6482,11 +6145,7 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 		changeRouteChange(((RouteTypes)iI), (GC.getRouteInfo((RouteTypes) iI)->getTechMovementChange(eTech) * iChange));
 	}
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.getNumBuildInfos(); i++)
-#else
 	for (int i = 0; i < GC.getNumBuildInfos(); i++)
-#endif
 	{
 		CvBuildInfo* pkBuildInfo = GC.getBuildInfo((BuildTypes)i);
 		if (pkBuildInfo != NULL)
@@ -6542,11 +6201,7 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 			kPlayer.ChangeExtraVotesPerDiplomat(pTech->GetExtraVotesPerDiplomat() * iChange);
 
 			// Free promotion from this tech?
-#ifdef AUI_WARNING_FIXES
-			for (uint iPromotion = 0; iPromotion < GC.getNumPromotionInfos(); iPromotion++)
-#else
 			for(int iPromotion = 0; iPromotion < GC.getNumPromotionInfos(); iPromotion++)
-#endif
 			{
 				PromotionTypes ePromotion = (PromotionTypes) iPromotion;
 				if(pTech->IsFreePromotion(ePromotion))
@@ -6574,7 +6229,6 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 				{
 					kPlayer.GetTreasury()->ChangeGold(iExpendGold);
 				}
-#ifdef ENHANCED_GRAPHS
 				if (GC.GetGameUnits()->GetEntry(eLoopUnit)->GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_SCIENTIST"))
 				{
 					kPlayer.ChangeNumScientistsTotal(1);
@@ -6587,7 +6241,6 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 				{
 					kPlayer.ChangeNumMerchantsTotal(1);
 				}
-#endif
 
 				// Notification below only tells user if their civ gets a Great Person from their trait.  But trait code allows ANY unit to be received from reaching a tech.
 				// So in the future we should use a different notification ("you received a new unit from your trait since you reached this tech") instead.
@@ -6737,15 +6390,9 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 		{
 			if(pBuildInfo->getRoute() != NO_ROUTE)
 			{
-#ifdef AUI_WARNING_FIXES
-				for (uint iK = 0; iK < GC.getMap().numPlots(); iK++)
-				{
-					pLoopPlot = GC.getMap().plotByIndexUnchecked(iK);
-#else
 				for(iJ = 0; iJ < GC.getMap().numPlots(); iJ++)
 				{
 					pLoopPlot = GC.getMap().plotByIndexUnchecked(iJ);
-#endif
 
 					pCity = pLoopPlot->getPlotCity();
 
@@ -6822,7 +6469,6 @@ bool CvTeam::isFriendlyTerritory(TeamTypes eTeam) const
 	return false;
 }
 
-#ifndef AUI_GAME_BETTER_HYBRID_MODE
 //	--------------------------------------------------------------------------------
 bool CvTeam::isAtWarWithHumans() const
 {//are we currently fighting a war with a human controlled civ?
@@ -6852,7 +6498,6 @@ bool CvTeam::isSimultaneousTurns() const
 
 	return false;
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 void CvTeam::setForceRevealedResource(ResourceTypes eResource, bool bRevealed)
@@ -6880,11 +6525,7 @@ void CvTeam::setForceRevealedResource(ResourceTypes eResource, bool bRevealed)
 		}
 	}
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getMap().numPlots(); ++iI)
-#else
 	for(int iI = 0; iI < GC.getMap().numPlots(); ++iI)
-#endif
 	{
 		CvPlot* pLoopPlot = GC.getMap().plotByIndexUnchecked(iI);
 
@@ -6963,11 +6604,7 @@ EraTypes CvTeam::GetCurrentEra() const
 void CvTeam::SetCurrentEra(EraTypes eNewValue)
 {
 	CvPlot* pLoopPlot;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	if(GetCurrentEra() != eNewValue)
 	{
@@ -7313,116 +6950,8 @@ int CvTeam::GetIgnoreWarningCount (TeamTypes eTeam)
 	return m_aiIgnoreWarningCount[eTeam];
 }
 
-#ifdef AUI_TECH_FIX_TEAMER_RESEARCH_COSTS
-int CvTeam::calculateResearchModifier(TechTypes eTech) const
-{
-	int iModifier = 100;
-
-	if (NO_TECH == eTech)
-	{
-		return iModifier;
-	}
-
-#ifdef AUI_TECH_TOGGLEABLE_ALREADY_KNOWN_TECH_COST_DISCOUNT
-	if (!GC.getGame().isOption("GAMEOPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER"))
-	{
-#endif
-	int iKnownCount = 0;
-	int iPossibleKnownCount = 0;
-	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
-	{
-		if (GetID() == iI)
-			continue;
-		CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iI);
-		if (kLoopTeam.isAlive() && !kLoopTeam.isMinorCiv())
-		{
-			if (isHasMet((TeamTypes)iI))
-			{
-				if (kLoopTeam.GetTeamTechs()->HasTech(eTech))
-				{
-					iKnownCount++;
-				}
-			}
-			iPossibleKnownCount++;
-		}
-	}
-	if (iPossibleKnownCount > 0) 
-	{
-		iModifier += ((GC.getTECH_COST_TOTAL_KNOWN_TEAM_MODIFIER() * iKnownCount) / iPossibleKnownCount);
-	}
-#ifdef AUI_TECH_TOGGLEABLE_ALREADY_KNOWN_TECH_COST_DISCOUNT
-	}
-#endif
-
-	int iPossiblePaths = 0;
-	int iUnknownPaths = 0;
-#ifdef AUI_WARNING_FIXES
-	const CvTechEntry* pLoopTechInfo = NULL;
-	for (int iI = 0; iI < GC.getNUM_OR_TECH_PREREQS(); iI++)
-	{
-		pLoopTechInfo = GC.getTechInfo(eTech);
-		if (pLoopTechInfo && pLoopTechInfo->GetPrereqOrTechs(iI) != NO_TECH)
-		{
-			if (!GetTeamTechs()->HasTech(TechTypes(pLoopTechInfo->GetPrereqOrTechs(iI))))
-#else
-	for (int iI = 0; iI < GC.getNUM_OR_TECH_PREREQS(); iI++)
-	{
-		if (GC.getTechInfo(eTech)->GetPrereqOrTechs(iI) != NO_TECH)
-		{
-			if (!GetTeamTechs()->HasTech((TechTypes)(GC.getTechInfo(eTech)->GetPrereqOrTechs(iI))))
-#endif
-			{
-				iUnknownPaths++;
-			}
-
-			iPossiblePaths++;
-		}
-	}
-	CvAssertMsg(iPossiblePaths >= iUnknownPaths, "The number of possible paths is expected to match or exceed the number of unknown ones");
-	iModifier += (iPossiblePaths - iUnknownPaths) * GC.getTECH_COST_KNOWN_PREREQ_MODIFIER();
-
-	// Leagues mod
-	int iLeaguesMod = GC.getGame().GetGameLeagues()->GetResearchMod(GetID(), eTech);
-	if (iLeaguesMod != 0)
-	{
-		iModifier *= (100 + (iLeaguesMod * iKnownCount ));
-		iModifier /= 100;
-	}
-
-	return iModifier;
-}
-#endif
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_GAME_BETTER_HYBRID_MODE
-int CvTeam::getTurnOrder() const
-{
-	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
-	{
-		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
-		if (kPlayer.isAlive() && kPlayer.getTeam() == GetID())
-		{
-			return kPlayer.getTurnOrder();
-		}
-	}
-
-	return MAX_TEAMS;
-}
-
-
-//	----------------------------------------------------------------------------
-void CvTeam::setTurnOrder(int iTurnOrder)
-{
-	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
-	{
-		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
-		if (kPlayer.isAlive() && kPlayer.getTeam() == GetID())
-		{
-			kPlayer.setTurnOrder(iTurnOrder);
-		}
-	}
-}
-#else
 void CvTeam::setDynamicTurnsSimultMode(bool simultaneousTurns)
 {//set DynamicTurnsSimultMode for every player on this team.
 	for(int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
@@ -7434,7 +6963,6 @@ void CvTeam::setDynamicTurnsSimultMode(bool simultaneousTurns)
 		}
 	}
 }
-#endif
 
 
 //	--------------------------------------------------------------------------------
@@ -7476,11 +7004,6 @@ void CvTeam::Read(FDataStream& kStream)
 	kStream >> m_iNumNaturalWondersDiscovered;
 	kStream >> m_iBestPossibleRoute;
 	kStream >> m_iNumMinorCivsAttacked;
-#ifdef AUI_ASTAR_TWEAKED_OPTIMIZED_BUT_CAN_STILL_USE_ROADS
-	kStream >> m_iBestRouteFlatCostMultiplier;
-	kStream >> m_iBestRouteNormalCostMultiplier;
-	kStream >> m_iUseFlatCostIfBelowThis;
-#endif
 
 	kStream >> m_bMapCentering;
 	kStream >> m_bHasBrokenPeaceTreaty;
@@ -7559,15 +7082,9 @@ void CvTeam::Read(FDataStream& kStream)
 
 	//project art types
 
-#ifdef AUI_WARNING_FIXES
-	uint iNumProjects;
-	kStream >> iNumProjects;
-	for (uint i = 0; i<iNumProjects; i++)
-#else
 	int iNumProjects;
 	kStream >> iNumProjects;
 	for(int i=0; i<iNumProjects; i++)
-#endif
 	{
 		int iType = CvInfosSerializationHelper::ReadHashed(kStream);
 		if (iType != -1)
@@ -7656,11 +7173,6 @@ void CvTeam::Write(FDataStream& kStream) const
 	kStream << m_iNumNaturalWondersDiscovered;
 	kStream << m_iBestPossibleRoute;
 	kStream << m_iNumMinorCivsAttacked;
-#ifdef AUI_ASTAR_TWEAKED_OPTIMIZED_BUT_CAN_STILL_USE_ROADS
-	kStream << m_iBestRouteFlatCostMultiplier;
-	kStream << m_iBestRouteNormalCostMultiplier;
-	kStream << m_iUseFlatCostIfBelowThis;
-#endif
 
 	kStream << m_bMapCentering;
 	kStream << m_bHasBrokenPeaceTreaty;
@@ -7710,11 +7222,7 @@ void CvTeam::Write(FDataStream& kStream) const
 	//project art types
 	kStream << GC.getNumProjectInfos();
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i<GC.getNumProjectInfos(); i++)
-#else
 	for(int i=0; i<GC.getNumProjectInfos(); i++)
-#endif
 	{
 		CvInfosSerializationHelper::WriteHashed(kStream, GC.getProjectInfo((ProjectTypes)i));
 		for(int j=0; j<m_paiProjectCount[i]; j++)

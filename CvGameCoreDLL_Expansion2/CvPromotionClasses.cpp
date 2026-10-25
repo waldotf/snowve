@@ -73,19 +73,13 @@ CvPromotionEntry::CvPromotionEntry():
 	m_iGreatGeneralModifier(0),
 	m_bGreatGeneralReceivesMovement(false),
 	m_bEmbarkedUnitReceivesMovement(false), // NQMP GJS - Danish Longship
-#ifdef NQ_ART_OF_WAR_PROMOTION
 	m_iGreatGeneralOnOrAdjacentConfersMovement(0),
-#endif
 	m_iGreatGeneralCombatModifier(0),
 	m_iFriendlyLandsModifier(0),
 	m_iFriendlyLandsAttackModifier(0),
 	m_iOutsideFriendlyLandsModifier(0),
-#ifdef NQ_GOLDEN_AGE_FOREIGN_ATTACK_BONUS
 	m_iGoldenAgeForeignAttackBonus(0),
-#endif
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 	m_iCombatStrengthNearFriendlyMinor(0),
-#endif
 	m_iCommandType(NO_COMMAND),
 	m_iUpgradeDiscount(0),
 	m_iExperiencePercent(0),
@@ -115,9 +109,7 @@ CvPromotionEntry::CvPromotionEntry():
 	m_bAmphib(false),
 	m_bRiver(false),
 	m_bEnemyRoute(false),
-#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 	m_bEnemyRouteAura(false),
-#endif
 	m_bRivalTerritory(false),
 	m_bMustSetUpToRangedAttack(false),
 	m_bRangedSupportFire(false),
@@ -161,9 +153,7 @@ CvPromotionEntry::CvPromotionEntry():
 	//
 
 	m_bCanHeavyCharge(false),
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 	m_iHeavyChargeDownhill(0),
-#endif
 	m_piTerrainAttackPercent(NULL),
 	m_piTerrainDefensePercent(NULL),
 	m_piFeatureAttackPercent(NULL),
@@ -225,9 +215,7 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 	m_bAmphib = kResults.GetBool("Amphib");
 	m_bRiver = kResults.GetBool("River");
 	m_bEnemyRoute = kResults.GetBool("EnemyRoute");
-#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 	m_bEnemyRouteAura = kResults.GetBool("EnemyRouteAura");
-#endif
 	m_bRivalTerritory = kResults.GetBool("RivalTerritory");
 	m_bMustSetUpToRangedAttack = kResults.GetBool("MustSetUpToRangedAttack");
 	m_bRangedSupportFire= kResults.GetBool("RangedSupportFire");
@@ -274,9 +262,7 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 	//
 
 	m_bCanHeavyCharge = kResults.GetBool("HeavyCharge");
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 	m_iHeavyChargeDownhill = kResults.GetInt("HeavyChargeDownhill");
-#endif
 
 	m_iVisibilityChange = kResults.GetInt("VisibilityChange");
 	m_iMovesChange = kResults.GetInt("MovesChange");
@@ -322,19 +308,13 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 	m_iGreatGeneralModifier = kResults.GetInt("GreatGeneralModifier");
 	m_bGreatGeneralReceivesMovement = kResults.GetBool("GreatGeneralReceivesMovement");
 	m_bEmbarkedUnitReceivesMovement = kResults.GetBool("EmbarkedUnitReceivesMovement"); // NQMP GJS - Danish Longship
-#ifdef NQ_ART_OF_WAR_PROMOTION
 	m_iGreatGeneralOnOrAdjacentConfersMovement = kResults.GetInt("GreatGeneralOnOrAdjacentConfersMovement");
-#endif
 	m_iGreatGeneralCombatModifier = kResults.GetInt("GreatGeneralCombatModifier");
 	m_iFriendlyLandsModifier = kResults.GetInt("FriendlyLandsModifier");
 	m_iFriendlyLandsAttackModifier = kResults.GetInt("FriendlyLandsAttackModifier");
 	m_iOutsideFriendlyLandsModifier = kResults.GetInt("OutsideFriendlyLandsModifier");
-#ifdef NQ_GOLDEN_AGE_FOREIGN_ATTACK_BONUS
 	m_iGoldenAgeForeignAttackBonus = kResults.GetInt("GoldenAgeForeignAttackBonus");
-#endif
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 	m_iCombatStrengthNearFriendlyMinor = kResults.GetInt("CombatStrengthNearFriendlyMinor");
-#endif
 	m_iUpgradeDiscount = kResults.GetInt("UpgradeDiscount");
 	m_iExperiencePercent = kResults.GetInt("ExperiencePercent");
 	m_iAdjacentMod = kResults.GetInt("AdjacentMod");
@@ -1067,13 +1047,11 @@ bool CvPromotionEntry::IsEmbarkedUnitReceivesMovement() const
 }
 // NQMP GJS - Danish Longship END
 
-#ifdef NQ_ART_OF_WAR_PROMOTION
 /// Accessor: Does this Promotion grant bonus movement when starting turn on or adjacent to great general?
 int CvPromotionEntry::GetGreatGeneralOnOrAdjacentConfersMovement() const
 {
 	return m_iGreatGeneralOnOrAdjacentConfersMovement;
 }
-#endif
 
 
 /// Accessor: Combat bonus when stacked with Great General
@@ -1100,21 +1078,17 @@ int CvPromotionEntry::GetOutsideFriendlyLandsModifier() const
 	return m_iOutsideFriendlyLandsModifier;
 }
 
-#ifdef NQ_GOLDEN_AGE_FOREIGN_ATTACK_BONUS
 /// Accessor: Combat mod for attacking outside friendly territory during golden ages
 int CvPromotionEntry::GetGoldenAgeForeignAttackBonus() const
 {
 	return m_iGoldenAgeForeignAttackBonus;
 }
-#endif
 
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 /// Accessor: Combat mod for being within 3 tiles of a friendly city state or a city state conquered by another civ
 int CvPromotionEntry::GetCombatStrengthNearFriendlyMinor() const
 {
 	return m_iCombatStrengthNearFriendlyMinor;
 }
-#endif
 
 /// Accessor: Returns the command type for this HotKeyInfo class (which would be COMMAND_PROMOTION)
 int CvPromotionEntry::GetCommandType() const
@@ -1297,13 +1271,11 @@ bool CvPromotionEntry::IsEnemyRoute() const
 	return m_bEnemyRoute;
 }
 
-#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 /// Accessor: Can units on this unit's team use enemy roads on and next to this unit's tile?
 bool CvPromotionEntry::IsEnemyRouteAura() const
 {
 	return m_bEnemyRouteAura;
 }
-#endif
 
 /// Accessor: Can enter rival territory
 bool CvPromotionEntry::IsRivalTerritory() const
@@ -1528,13 +1500,11 @@ bool CvPromotionEntry::IsCanHeavyCharge() const
 	return m_bCanHeavyCharge;
 }
 
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 /// Accessor: Does this unit heavy charge downhill? (higher elvation to lower elevation, +X% and force an enemy to retreat or take extra damage)
 int CvPromotionEntry::GetHeavyChargeDownhill() const
 {
 	return m_iHeavyChargeDownhill;
 }
-#endif
 
 /// Accessor: Does this promotion change into another after combat?
 bool CvPromotionEntry::HasPostCombatPromotions() const
@@ -1563,20 +1533,12 @@ void CvPromotionEntry::SetSound(const char* szVal)
 // ARRAYS
 
 /// Returns an array of bonuses when attacking a tile of a given terrain
-#ifdef AUI_WARNING_FIXES
-int CvPromotionEntry::GetTerrainAttackPercent(uint i) const
-{
-	CvAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
-
-	if (i < GC.getNumTerrainInfos() && m_piTerrainAttackPercent)
-#else
 int CvPromotionEntry::GetTerrainAttackPercent(int i) const
 {
 	CvAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumTerrainInfos() && m_piTerrainAttackPercent)
-#endif
 	{
 		return m_piTerrainAttackPercent[i];
 	}
@@ -1585,20 +1547,12 @@ int CvPromotionEntry::GetTerrainAttackPercent(int i) const
 }
 
 /// Returns an array of bonuses when defending a tile of a given terrain
-#ifdef AUI_WARNING_FIXES
-int CvPromotionEntry::GetTerrainDefensePercent(uint i) const
-{
-	CvAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
-
-	if (i < GC.getNumTerrainInfos() && m_piTerrainDefensePercent)
-#else
 int CvPromotionEntry::GetTerrainDefensePercent(int i) const
 {
 	CvAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumTerrainInfos() && m_piTerrainDefensePercent)
-#endif
 	{
 		return m_piTerrainDefensePercent[i];
 	}
@@ -1607,20 +1561,12 @@ int CvPromotionEntry::GetTerrainDefensePercent(int i) const
 }
 
 /// Returns an array of bonuses when attacking a tile with a terrain feature
-#ifdef AUI_WARNING_FIXES
-int CvPromotionEntry::GetFeatureAttackPercent(uint i) const
-{
-	CvAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
-
-	if (i < GC.getNumFeatureInfos() && m_piFeatureAttackPercent)
-#else
 int CvPromotionEntry::GetFeatureAttackPercent(int i) const
 {
 	CvAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumFeatureInfos() && m_piFeatureAttackPercent)
-#endif
 	{
 		return m_piFeatureAttackPercent[i];
 	}
@@ -1629,20 +1575,12 @@ int CvPromotionEntry::GetFeatureAttackPercent(int i) const
 }
 
 /// Returns an array of bonuses when defending a tile with a terrain feature
-#ifdef AUI_WARNING_FIXES
-int CvPromotionEntry::GetFeatureDefensePercent(uint i) const
-{
-	CvAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
-
-	if (i < GC.getNumFeatureInfos() && m_piFeatureDefensePercent)
-#else
 int CvPromotionEntry::GetFeatureDefensePercent(int i) const
 {
 	CvAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumFeatureInfos() && m_piFeatureDefensePercent)
-#endif
 	{
 		return m_piFeatureDefensePercent[i];
 	}
@@ -1651,20 +1589,12 @@ int CvPromotionEntry::GetFeatureDefensePercent(int i) const
 }
 
 /// Returns an array of bonuses when fighting against a certain unit
-#ifdef AUI_WARNING_FIXES
-int CvPromotionEntry::GetUnitCombatModifierPercent(uint i) const
-{
-	CvAssertMsg(i < GC.getNumUnitCombatClassInfos(), "Index out of bounds");
-
-	if (i < GC.getNumUnitCombatClassInfos() && m_piUnitCombatModifierPercent)
-#else
 int CvPromotionEntry::GetUnitCombatModifierPercent(int i) const
 {
 	CvAssertMsg(i < GC.getNumUnitCombatClassInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumUnitCombatClassInfos() && m_piUnitCombatModifierPercent)
-#endif
 	{
 		return m_piUnitCombatModifierPercent[i];
 	}
@@ -1673,20 +1603,12 @@ int CvPromotionEntry::GetUnitCombatModifierPercent(int i) const
 }
 
 /// Returns an array of bonuses when fighting against a type of unit
-#ifdef AUI_WARNING_FIXES
-int CvPromotionEntry::GetUnitClassModifierPercent(uint i) const
-{
-	CvAssertMsg(i < GC.getNumUnitClassInfos(), "Index out of bounds");
-
-	if (i < GC.getNumUnitClassInfos() && m_piUnitClassModifierPercent)
-#else
 int CvPromotionEntry::GetUnitClassModifierPercent(int i) const
 {
 	CvAssertMsg(i < GC.getNumUnitClassInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumUnitClassInfos() && m_piUnitClassModifierPercent)
-#endif
 	{
 		return m_piUnitClassModifierPercent[i];
 	}
@@ -1695,20 +1617,12 @@ int CvPromotionEntry::GetUnitClassModifierPercent(int i) const
 }
 
 /// Returns an array of bonuses when I have no idea
-#ifdef AUI_WARNING_FIXES
-int CvPromotionEntry::GetDomainModifierPercent(uint i) const
-{
-	CvAssertMsg(i < NUM_DOMAIN_TYPES, "Index out of bounds");
-
-	if (i < NUM_DOMAIN_TYPES && m_piDomainModifierPercent)
-#else
 int CvPromotionEntry::GetDomainModifierPercent(int i) const
 {
 	CvAssertMsg(i < NUM_DOMAIN_TYPES, "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < NUM_DOMAIN_TYPES && m_piDomainModifierPercent)
-#endif
 	{
 		return m_piDomainModifierPercent[i];
 	}
@@ -1717,20 +1631,12 @@ int CvPromotionEntry::GetDomainModifierPercent(int i) const
 }
 
 /// Percentage bonus when attacking a specific unit class
-#ifdef AUI_WARNING_FIXES
-int CvPromotionEntry::GetUnitClassAttackModifier(uint i) const
-{
-	CvAssertMsg(i < GC.getNumUnitClassInfos(), "Index out of bounds");
-
-	if (i < GC.getNumUnitClassInfos() && m_piUnitClassAttackModifier)
-#else
 int CvPromotionEntry::GetUnitClassAttackModifier(int i) const
 {
 	CvAssertMsg(i < GC.getNumUnitClassInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumUnitClassInfos() && m_piUnitClassAttackModifier)
-#endif
 	{
 		return m_piUnitClassAttackModifier[i];
 	}
@@ -1739,20 +1645,12 @@ int CvPromotionEntry::GetUnitClassAttackModifier(int i) const
 }
 
 /// Percentage bonus when defending against a specific unit class
-#ifdef AUI_WARNING_FIXES
-int CvPromotionEntry::GetUnitClassDefenseModifier(uint i) const
-{
-	CvAssertMsg(i < GC.getNumUnitClassInfos(), "Index out of bounds");
-
-	if (i < GC.getNumUnitClassInfos() && m_piUnitClassDefenseModifier)
-#else
 int CvPromotionEntry::GetUnitClassDefenseModifier(int i) const
 {
 	CvAssertMsg(i < GC.getNumUnitClassInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumUnitClassInfos() && m_piUnitClassDefenseModifier)
-#endif
 	{
 		return m_piUnitClassDefenseModifier[i];
 	}
@@ -1761,20 +1659,12 @@ int CvPromotionEntry::GetUnitClassDefenseModifier(int i) const
 }
 
 /// Returns an array that indicates if a feature type is traversable by the unit
-#ifdef AUI_WARNING_FIXES
-int CvPromotionEntry::GetFeaturePassableTech(uint i) const
-{
-	CvAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
-
-	if (i < GC.getNumFeatureInfos() && m_piFeaturePassableTech)
-#else
 int CvPromotionEntry::GetFeaturePassableTech(int i) const
 {
 	CvAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumFeatureInfos() && m_piFeaturePassableTech)
-#endif
 	{
 		return m_piFeaturePassableTech[i];
 	}
@@ -1783,20 +1673,12 @@ int CvPromotionEntry::GetFeaturePassableTech(int i) const
 }
 
 /// Returns an array that indicates if a unit can move twice in a type of terrain
-#ifdef AUI_WARNING_FIXES
-bool CvPromotionEntry::GetTerrainDoubleMove(uint i) const
-{
-	CvAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
-
-	if (i < GC.getNumTerrainInfos() && m_pbTerrainDoubleMove)
-#else
 bool CvPromotionEntry::GetTerrainDoubleMove(int i) const
 {
 	CvAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumTerrainInfos() && m_pbTerrainDoubleMove)
-#endif
 	{
 		return m_pbTerrainDoubleMove[i];
 	}
@@ -1805,20 +1687,12 @@ bool CvPromotionEntry::GetTerrainDoubleMove(int i) const
 }
 
 /// Returns an array that indicates if a unit can move twice in a type of terrain feature
-#ifdef AUI_WARNING_FIXES
-bool CvPromotionEntry::GetFeatureDoubleMove(uint i) const
-{
-	CvAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
-
-	if (i < GC.getNumFeatureInfos() && m_pbFeatureDoubleMove)
-#else
 bool CvPromotionEntry::GetFeatureDoubleMove(int i) const
 {
 	CvAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumFeatureInfos() && m_pbFeatureDoubleMove)
-#endif
 	{
 		return m_pbFeatureDoubleMove[i];
 	}
@@ -1827,20 +1701,12 @@ bool CvPromotionEntry::GetFeatureDoubleMove(int i) const
 }
 
 /// Returns an array that indicates if a terrain type is impassable
-#ifdef AUI_WARNING_FIXES
-bool CvPromotionEntry::GetTerrainImpassable(uint i) const
-{
-	CvAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
-
-	if (i < GC.getNumTerrainInfos() && m_pbTerrainImpassable)
-#else
 bool CvPromotionEntry::GetTerrainImpassable(int i) const
 {
 	CvAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumTerrainInfos() && m_pbTerrainImpassable)
-#endif
 	{
 		return m_pbTerrainImpassable[i];
 	}
@@ -1849,20 +1715,12 @@ bool CvPromotionEntry::GetTerrainImpassable(int i) const
 }
 
 /// Returns an array that indicates what tech is needed to pass through a terrain type
-#ifdef AUI_WARNING_FIXES
-int CvPromotionEntry::GetTerrainPassableTech(uint i) const
-{
-	CvAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
-
-	if (i < GC.getNumTerrainInfos() && m_piTerrainPassableTech)
-#else
 int CvPromotionEntry::GetTerrainPassableTech(int i) const
 {
 	CvAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumTerrainInfos() && m_piTerrainPassableTech)
-#endif
 	{
 		return m_piTerrainPassableTech[i];
 	}
@@ -1871,20 +1729,12 @@ int CvPromotionEntry::GetTerrainPassableTech(int i) const
 }
 
 /// Returns an array that indicates what tech is needed to pass through a terrain feature type
-#ifdef AUI_WARNING_FIXES
-bool CvPromotionEntry::GetFeatureImpassable(uint i) const
-{
-	CvAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
-
-	if (i < GC.getNumFeatureInfos() && m_pbFeatureImpassable)
-#else
 bool CvPromotionEntry::GetFeatureImpassable(int i) const
 {
 	CvAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumFeatureInfos() && m_pbFeatureImpassable)
-#endif
 	{
 		return m_pbFeatureImpassable[i];
 	}
@@ -1893,20 +1743,12 @@ bool CvPromotionEntry::GetFeatureImpassable(int i) const
 }
 
 /// Returns the combat classes that this promotion is available for
-#ifdef AUI_WARNING_FIXES
-bool CvPromotionEntry::GetUnitCombatClass(uint i) const
-{
-	CvAssertMsg(i < GC.getNumUnitCombatClassInfos(), "Index out of bounds");
-
-	if (i < GC.getNumUnitCombatClassInfos() && m_pbUnitCombat)
-#else
 bool CvPromotionEntry::GetUnitCombatClass(int i) const
 {
 	CvAssertMsg(i < GC.getNumUnitCombatClassInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumUnitCombatClassInfos() && m_pbUnitCombat)
-#endif
 	{
 		return m_pbUnitCombat[i];
 	}
@@ -1915,20 +1757,12 @@ bool CvPromotionEntry::GetUnitCombatClass(int i) const
 }
 
 /// Returns the civilian unit type that this promotion is available for
-#ifdef AUI_WARNING_FIXES
-bool CvPromotionEntry::GetCivilianUnitType(uint i) const
-{
-	CvAssertMsg(i < GC.getNumUnitInfos(), "Index out of bounds");
-
-	if (i < GC.getNumUnitInfos() && m_pbCivilianUnitType)
-#else
 bool CvPromotionEntry::GetCivilianUnitType(int i) const
 {
 	CvAssertMsg(i < GC.getNumUnitInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 
 	if(i > -1 && i < GC.getNumUnitInfos() && m_pbCivilianUnitType)
-#endif
 	{
 		return m_pbCivilianUnitType[i];
 	}
@@ -1937,22 +1771,11 @@ bool CvPromotionEntry::GetCivilianUnitType(int i) const
 }
 
 /// If this a promotion that can randomly turn into other c
-#ifdef AUI_WARNING_FIXES
-bool CvPromotionEntry::IsPostCombatRandomPromotion(uint i) const
-{
-	CvAssertMsg(i < GC.getNumPromotionInfos(), "Index out of bounds");
-
-	if (i < GC.getNumPromotionInfos() && m_pbPostCombatRandomPromotion)
-		return m_pbPostCombatRandomPromotion[i];
-
-	return false;
-#else
 bool CvPromotionEntry::IsPostCombatRandomPromotion(int i) const
 {
 	CvAssertMsg(i < GC.getNumPromotionInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_pbPostCombatRandomPromotion ? m_pbPostCombatRandomPromotion[i] : false;
-#endif
 }
 
 //=====================================
@@ -1960,9 +1783,7 @@ bool CvPromotionEntry::IsPostCombatRandomPromotion(int i) const
 //=====================================
 /// Constructor
 CvPromotionXMLEntries::CvPromotionXMLEntries(void)
-#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 	: m_bEnemyRouteAuraCached(false)
-#endif
 {
 
 }
@@ -1980,21 +1801,13 @@ std::vector<CvPromotionEntry*>& CvPromotionXMLEntries::GetPromotionEntries()
 }
 
 /// Number of defined projects
-#ifdef AUI_WARNING_FIXES
-uint CvPromotionXMLEntries::GetNumPromotions() const
-#else
 int CvPromotionXMLEntries::GetNumPromotions()
-#endif
 {
 	return m_paPromotionEntries.size();
 }
 
 /// Get a specific entry
-#ifdef AUI_WARNING_FIXES
-_Ret_maybenull_ CvPromotionEntry* CvPromotionXMLEntries::GetEntry(uint index)
-#else
 CvPromotionEntry* CvPromotionXMLEntries::GetEntry(int index)
-#endif
 {
 	return m_paPromotionEntries[index];
 }
@@ -2008,13 +1821,10 @@ void CvPromotionXMLEntries::DeleteArray()
 	}
 
 	m_paPromotionEntries.clear();
-#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 	m_aEnemyRouteAuraPromotions.clear();
 	m_bEnemyRouteAuraCached = false;
-#endif
 }
 
-#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 /// Promotions with EnemyRouteAura, worked out once after the database has loaded
 const std::vector<PromotionTypes>& CvPromotionXMLEntries::GetEnemyRouteAuraPromotions()
 {
@@ -2033,7 +1843,6 @@ const std::vector<PromotionTypes>& CvPromotionXMLEntries::GetEnemyRouteAuraPromo
 	}
 	return m_aEnemyRouteAuraPromotions;
 }
-#endif
 
 //=====================================
 // CvUnitPromotions
@@ -2123,11 +1932,7 @@ bool CvUnitPromotions::HasPromotion(PromotionTypes eIndex) const
 	CvAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	CvAssertMsg(eIndex < GC.getNumPromotionInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
 
-#ifdef AUI_WARNING_FIXES
-	if (uint(eIndex) < GC.getNumPromotionInfos())
-#else
 	if(eIndex >= 0 && eIndex < GC.getNumPromotionInfos())
-#endif
 	{
 		return m_kHasPromotion.GetBit(eIndex);
 	}
@@ -2141,11 +1946,7 @@ void CvUnitPromotions::SetPromotion(PromotionTypes eIndex, bool bValue)
 	CvAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	CvAssertMsg(eIndex < GC.getNumPromotionInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
 
-#ifdef AUI_WARNING_FIXES
-	if (uint(eIndex) < GC.getNumPromotionInfos())
-#else
 	if(eIndex >= 0 && eIndex < GC.getNumPromotionInfos())
-#endif
 	{
 		m_kHasPromotion.SetBit(eIndex, bValue);
 	}
@@ -2158,12 +1959,8 @@ bool CvUnitPromotions::GetAllowFeaturePassable(FeatureTypes eFeatureType) const
 	CvAssert(teamTechs);
 	if(!teamTechs) return false;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iLoop = 0; iLoop < GC.getNumPromotionInfos(); iLoop++)
-#else
 	int iNumPromos = GC.getNumPromotionInfos();
 	for(int iLoop = 0; iLoop < iNumPromos; iLoop++)
-#endif
 	{
 		PromotionTypes ePromotion = (PromotionTypes) iLoop;
 		if(m_kHasPromotion.GetBit(ePromotion))
@@ -2190,12 +1987,8 @@ bool CvUnitPromotions::GetAllowTerrainPassable(TerrainTypes eTerrainType) const
 	CvAssert(teamTechs);
 	if(!teamTechs) return false;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iLoop = 0; iLoop < GC.getNumPromotionInfos(); iLoop++)
-#else
 	int iNumPromos = GC.getNumPromotionInfos();
 	for(int iLoop = 0; iLoop < iNumPromos; iLoop++)
-#endif
 	{
 		PromotionTypes ePromotion = (PromotionTypes) iLoop;
 		if(m_kHasPromotion.GetBit(ePromotion))
@@ -2219,11 +2012,7 @@ bool CvUnitPromotions::GetAllowTerrainPassable(TerrainTypes eTerrainType) const
 int CvUnitPromotions::GetUnitClassAttackMod(UnitClassTypes eUnitClass) const
 {
 	int iSum = 0;
-#ifdef AUI_WARNING_FIXES
-	for (uint iLoop = 0; iLoop < GC.getNumPromotionInfos(); iLoop++)
-#else
 	for(int iLoop = 0; iLoop < GC.getNumPromotionInfos(); iLoop++)
-#endif
 	{
 		PromotionTypes ePromotion = (PromotionTypes)iLoop;
 		CvPromotionEntry* promotion = GC.getPromotionInfo(ePromotion);
@@ -2239,11 +2028,7 @@ int CvUnitPromotions::GetUnitClassAttackMod(UnitClassTypes eUnitClass) const
 int CvUnitPromotions::GetUnitClassDefenseMod(UnitClassTypes eUnitClass) const
 {
 	int iSum = 0;
-#ifdef AUI_WARNING_FIXES
-	for (uint iLoop = 0; iLoop < GC.getNumPromotionInfos(); iLoop++)
-#else
 	for(int iLoop = 0; iLoop < GC.getNumPromotionInfos(); iLoop++)
-#endif
 	{
 		PromotionTypes ePromotion = (PromotionTypes)iLoop;
 		CvPromotionEntry* promotion = GC.getPromotionInfo(ePromotion);
@@ -2260,11 +2045,7 @@ PromotionTypes CvUnitPromotions::ChangePromotionAfterCombat(PromotionTypes eInde
 {
 	std::vector<int> aPossiblePromotions;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < m_pPromotions->GetNumPromotions(); iI++)
-#else
 	for (int iI = 0; iI < m_pPromotions->GetNumPromotions(); iI++)
-#endif
 	{
 		CvPromotionEntry *pkEntry = m_pPromotions->GetEntry(eIndex);
 		if (pkEntry && pkEntry->IsPostCombatRandomPromotion(iI))
@@ -2338,11 +2119,7 @@ void PromotionArrayHelpers::ReadV3(FDataStream& kStream, CvBitfield& kPromotions
 			else
 			{
 				CvString szError;
-#ifdef AUI_WARNING_FIXES
-				szError.Format("LOAD ERROR:  Promotion Type not found: %s", sTemp.GetCString());
-#else
 				szError.Format("LOAD ERROR: Promotion Type not found: %s", sTemp);
-#endif
 				GC.LogMessage(szError.GetCString());
 				CvAssertMsg(false, szError);
 				bool bDummy;

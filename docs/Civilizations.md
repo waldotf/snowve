@@ -83,37 +83,38 @@ This document provides comprehensive information about the civilizations availab
 74. [Nubia](#nubia)
 75. [Oman](#oman)
 76. [Ottoman](#ottoman)
-77. [Persia](#persia)
-78. [Philippines](#philippines)
-79. [Phoenician](#phoenician)
-80. [Poland](#poland)
-81. [Polynesia](#polynesia)
-82. [Portugal](#portugal)
-83. [Prussia](#prussia)
-84. [Romania](#romania)
-85. [Rome](#rome)
-86. [Russia](#russia)
-87. [Scotland](#scotland)
-88. [Shoshone](#shoshone)
-89. [Siam](#siam)
-90. [Sioux](#sioux)
-91. [Songhai](#songhai)
-92. [Spain](#spain)
-93. [Sumer](#sumer)
-94. [Sweden](#sweden)
-95. [Switzerland](#switzerland)
-96. [Tibet](#tibet)
-97. [Timur](#timur)
-98. [Tonga](#tonga)
-99. [Turkey](#turkey)
-100. [UAE](#uae)
-101. [Ukraine](#ukraine)
-102. [Vatican](#vatican)
-103. [Venice](#venice)
-104. [Vietnam](#vietnam)
-105. [Wales](#wales)
-106. [Zimbabwe](#zimbabwe)
-107. [Zulu](#zulu)
+77. [People's Republic of China](#peoples-republic-of-china)
+78. [Persia](#persia)
+79. [Philippines](#philippines)
+80. [Phoenician](#phoenician)
+81. [Poland](#poland)
+82. [Polynesia](#polynesia)
+83. [Portugal](#portugal)
+84. [Prussia](#prussia)
+85. [Romania](#romania)
+86. [Rome](#rome)
+87. [Russia](#russia)
+88. [Scotland](#scotland)
+89. [Shoshone](#shoshone)
+90. [Siam](#siam)
+91. [Sioux](#sioux)
+92. [Songhai](#songhai)
+93. [Spain](#spain)
+94. [Sumer](#sumer)
+95. [Sweden](#sweden)
+96. [Switzerland](#switzerland)
+97. [Tibet](#tibet)
+98. [Timur](#timur)
+99. [Tonga](#tonga)
+100. [Turkey](#turkey)
+101. [UAE](#uae)
+102. [Ukraine](#ukraine)
+103. [Vatican](#vatican)
+104. [Venice](#venice)
+105. [Vietnam](#vietnam)
+106. [Wales](#wales)
+107. [Zimbabwe](#zimbabwe)
+108. [Zulu](#zulu)
 
 ---
 
@@ -617,7 +618,7 @@ Fishing Boats and Dry Docks instantly claim all surrounding neutral tiles. Recei
 ### Unique Buildings
 
 #### Cooperative (Replaces: Factory)
-Unique Chilean Replacement for the Factory. Unlike the Factory, you only need 1 Cooperative building to unlock your Ideology. +2 Happiness, and +2 Gold from Rubber.
+Unique Chilean Replacement for the Factory. Unlike the Factory, it unlocks at Economics instead of Industrialization. +2 Happiness, and +2 Gold from Rubber.
 
 ### Unique Units
 
@@ -1626,6 +1627,26 @@ Replaces the Musketman. Stronger siege capability.
 
 ---
 
+## People's Republic of China
+**Leader**: Deng Xiaoping
+
+### Unique Ability: Household Responsibility System
++25% Production toward buildings that may provide Food (Granary, Water Mill, Lighthouse, Aqueduct, Grocer, Stable, Hospital, Medical Lab, Supermarket).
+
+### Unique Building
+
+#### Township and Village Enterprise (Replaces: Factory)
+Available at Scientific Theory instead of Industrialization. In addition to normal Factory effects, provides +2 Production for each building in the city which is enabled by luxuries or is a Lighthouse (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus), with no cap. The bonus is a hidden building (BUILDING_TVE_LUXURY) whose count `UI/Civilizations/prc.lua` keeps equal to the number of luxury buildings.
+
+### Unique Unit
+
+#### Type 59 (Replaces: Tank)
+Same as the Tank, but costs the same as a Landship (525 instead of 610) and upgrades to Modern Armor for free.
+
+---
+
+---
+
 ## Persia
 **Leader**: Darius I
 
@@ -2045,13 +2066,16 @@ Unique Anti-Aircraft Gun with 3 Intercept range.
 ## Tonga
 **Leader**: 'Aho'eitu
 
-### Unique Ability: The Friendly Islands
-Every city receives +1 Gold and +1 Science for every 5 Citizens in that city.
+### Unique Ability: None
+Tonga has no unique ability. It has two unique buildings instead. (TRAIT_ISLANDS is kept as an empty trait.)
 
 ### Unique Buildings
 
 #### Mala'e (Replaces: Granary)
 +2 Food if the city is adjacent to at least three coastal tiles.
+
+#### Langi (Replaces: Stone Works)
+Needs no nearby Stone, Marble or Obsidian. No Happiness. Otherwise the same as the Stone Works (+1 Production, +1 Production from Stone, Marble and Obsidian). +2 Production if the city is adjacent to at least 3 Hills. The bonus is a hidden building (BUILDING_MC_LANGI_HILLS) that `UI/Civilizations/tonga.lua` sets on build, on sale and each turn.
 
 ### Unique Units
 

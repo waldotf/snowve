@@ -169,11 +169,7 @@ FDataStream& operator<<(FDataStream& stream, const CustomOption& option)
 }
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void StringToBools(const char* szString, uint* iNumBools, bool** ppBools);
-#else
 void StringToBools(const char* szString, int* iNumBools, bool** ppBools);
-#endif
 
 struct Phony
 {
@@ -959,11 +955,7 @@ bool GetGameOption(const char* szOptionName, int& iValue)
 
 bool GetGameOption(GameOptionTypes eOption, int& iValue)
 {
-#ifdef AUI_WARNING_FIXES
-	if ((uint)eOption < (uint)NUM_GAMEOPTION_TYPES)
-#else
 	if((uint)eOption >= 0 && (uint)eOption < (uint)NUM_GAMEOPTION_TYPES)
-#endif
 	{
 		iValue = s_EnumBasedGameOptions[(size_t)eOption];
 		return true;
@@ -1014,11 +1006,7 @@ const std::vector<CustomOption>& GetGameOptions()
 bool SetGameOption(const char* szOptionName, int iValue)
 {
 	//Do not allow NULL entries :P
-#ifdef AUI_WARNING_FIXES
-	if (szOptionName == NULL || szOptionName[0] == '\0')
-#else
 	if(szOptionName == NULL || strlen(szOptionName) == 0)
-#endif
 		return false;
 
 	for(size_t i = 0; i < s_GameOptions.size(); i++)
@@ -1402,11 +1390,7 @@ void loadFromIni(FIGameIniParser& iniParser)
 	setGameSpeed(tempString);
 	// Quick Handicap
 
-#ifdef AUI_WARNING_FIXES
-	uint iNumBools;
-#else
 	int iNumBools;
-#endif
 	bool* pbBools;
 
 	// Victory Conditions
@@ -1414,19 +1398,10 @@ void loadFromIni(FIGameIniParser& iniParser)
 	if(szHolder != "EMPTY")
 	{
 		StringToBools(szHolder, &iNumBools, &pbBools);
-#if defined(NQM_FAST_COMP) || defined(AUI_WARNING_FIXES)
-		iNumBools = MIN(iNumBools, GC.getNumVictoryInfos());
-#else
 		iNumBools = std::min(iNumBools, GC.getNumVictoryInfos());
-#endif
-#ifdef AUI_WARNING_FIXES
-		std::vector<bool> tempVBool;
-		for (uint i = 0; i < iNumBools; i++)
-#else
 		int i;
 		std::vector<bool> tempVBool;
 		for(i = 0; i < iNumBools; i++)
-#endif
 		{
 			tempVBool.push_back(pbBools[i]);
 		}
@@ -1441,19 +1416,9 @@ void loadFromIni(FIGameIniParser& iniParser)
 		if(szHolder != "EMPTY")
 		{
 			StringToBools(szHolder, &iNumBools, &pbBools);
-#ifdef AUI_WARNING_FIXES
-			iNumBools = MIN(iNumBools, static_cast<uint>(NUM_GAMEOPTION_TYPES));
-
-			for (uint i = 0; i < iNumBools; i++)
-#else
-#ifdef NQM_FAST_COMP
-			iNumBools = MIN(iNumBools, static_cast<int>(NUM_GAMEOPTION_TYPES));
-#else
 			iNumBools = std::min(iNumBools, static_cast<int>(NUM_GAMEOPTION_TYPES));
-#endif
 			int i;
 			for(i = 0; i < iNumBools; i++)
-#endif
 			{
 				SetGameOption(((GameOptionTypes)i), pbBools[i]);
 			}
@@ -1468,14 +1433,6 @@ void loadFromIni(FIGameIniParser& iniParser)
 	iniParser.GetKeyValue("GAME", "EnableMultiplayerAI", &iHolder, "Allow AI in multiplayer games", 1);
 	setMultiplayerAIEnabled(iHolder != 0);
 
-	// Pitboss SMTP info
-	//iniParser.SetGroupKey("CONFIG");
-	//iniParser.GetKeyValue("PitbossSMTPHost", &szHolder, "", "SMTP server for Pitboss reminder emails");
-	//GC.getSetupData().setPitbossSmtpHost((szHolder.Compare("0") ? szHolder.GetCString() : ""));
-	//iniParser.GetKeyValue("PitbossSMTPLogin", &szHolder, "", "SMTP server authentication login for Pitboss reminder emails");
-	//GC.getSetupData().setPitbossSmtpLogin((szHolder.Compare("0") ? szHolder.GetCString() : ""));
-	//iniParser.GetKeyValue("PitbossEmail", &szHolder, "", "Email address from which Pitboss reminder emails are sent");
-	//GC.getSetupData().setPitbossEmail((szHolder.Compare("0") ? szHolder.GetCString() : ""));
 
 	// Get Pitboss Turn Time
 	//iniParser.SetGroupKey("GAME");
@@ -2469,11 +2426,7 @@ void setEra(EraTypes e)
 
 void setEra(const CvString& e)
 {
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.getNumEraInfos(); i++)
-#else
 	for(int i = 0; i < GC.getNumEraInfos(); i++)
-#endif
 	{
 		const EraTypes eEra = static_cast<EraTypes>(i);
 		CvEraInfo* pkEraInfo = GC.getEraInfo(eEra);
@@ -2497,11 +2450,7 @@ void setGameSpeed(GameSpeedTypes g)
 {
 	s_gameSpeed = g;
 
-#ifdef AUI_WARNING_FIXES
-	switch (static_cast<int>(s_gameSpeed))
-#else
-	switch(s_gameSpeed)
-#endif
+	switch((int)s_gameSpeed)
 	{
 	case 0: // GAMESPEED_MARATHON
 	{
@@ -2533,11 +2482,7 @@ void setGameSpeed(GameSpeedTypes g)
 
 void setGameSpeed(const CvString& g)
 {
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.getNumGameSpeedInfos(); i++)
-#else
 	for(int i = 0; i < GC.getNumGameSpeedInfos(); i++)
-#endif
 	{
 		const GameSpeedTypes eGameSpeed = static_cast<GameSpeedTypes>(i);
 		CvGameSpeedInfo* pkGameSpeedInfo = GC.getGameSpeedInfo(eGameSpeed);
@@ -2658,7 +2603,6 @@ void setLeaderName(PlayerTypes p, const CvString& n)
 		s_leaderNames.setAt(p, n);
 }
 
-#ifdef INGAME_HOTKEY_MANAGER
 // Rebinds one action in memory: finds the CvActionInfo with this subtype and original index and updates its hotkey.
 // Unlike the Lekmod original, nothing is written to the game database.
 static void UpdateHotkey(int iSubType, int iIndex, const char* szHotkeyStr, bool bCtrl, bool bAlt, bool bShift)
@@ -2675,10 +2619,8 @@ static void UpdateHotkey(int iSubType, int iIndex, const char* szHotkeyStr, bool
 	}
 }
 
-#endif
 void setLeaderKey(PlayerTypes p, const CvString& szKey)
 {
-#ifdef INGAME_HOTKEY_MANAGER
 	// Hotkey channel from Lua: PreGame.SetLeaderKey(p, hotkey) where the top 4 bits of p are 0001.
 	// Bits 24-27: action subtype, 8-23: action original index, 6: Ctrl, 5: Alt, 4: Shift.
 	// Real player indexes are far below 2^28, so they never reach this branch.
@@ -2692,7 +2634,6 @@ void setLeaderKey(PlayerTypes p, const CvString& szKey)
 		UpdateHotkey(iSubType, iIndex, szKey.c_str(), bCtrl, bAlt, bShift);
 		return;
 	}
-#endif
 	if(p >= 0 && p < MAX_PLAYERS)
 	{
 		s_leaderKeys[p] = szKey;
@@ -2914,11 +2855,7 @@ void setQuickHandicap(HandicapTypes h)
 
 void setQuickHandicap(const CvString& h)
 {
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.getNumHandicapInfos(); i++)
-#else
 	for(int i = 0; i < GC.getNumHandicapInfos(); i++)
-#endif
 	{
 		const HandicapTypes eHandicap = static_cast<HandicapTypes>(i);
 		CvHandicapInfo* pkHandicapInfo = GC.getHandicapInfo(eHandicap);
@@ -3170,23 +3107,15 @@ const std::vector<SlotStatus>& GetSlotStatus()
 	return s_slotStatus;
 }
 
-#ifdef AUI_WARNING_FIXES
-void StringToBools(const char* szString, uint* iNumBools, bool** ppBools)
-#else
 void StringToBools(const char* szString, int* iNumBools, bool** ppBools)
-#endif
 {
 	FAssertMsg(szString, "null string");
 	if(szString)
 	{
 		*iNumBools = strlen(szString);
 		*ppBools = FNEW(bool[*iNumBools], c_eCiv5GameplayDLL, 0);
-#ifdef AUI_WARNING_FIXES
-		for (uint i = 0; i<*iNumBools; i++)
-#else
 		int i;
 		for(i=0; i<*iNumBools; i++)
-#endif
 		{
 			(*ppBools)[i] = (szString[i]=='1');
 		}

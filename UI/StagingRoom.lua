@@ -2043,7 +2043,7 @@ civilizations = {
 	, "Macedonia", "Madagascar", "Manchuria", "Maori", "Maurya", "Maya", "Mexico", "Mongolia", "Moors", "Morocco", "Mysore"
 	, "Nabataea", "Netherlands", "New Zealand", "Normandy", "Norway", "Nubia"
 	, "Oman", "Ottomans"
-	, "Papal States", "Persia", "Philippines", "Poland", "Phoenicia", "Polynesia", "Portugal", "Prussia"
+	, "Papal States", "People's Republic of China", "Persia", "Philippines", "Poland", "Phoenicia", "Polynesia", "Portugal", "Prussia"
 	, "Romania", "Rome", "Russia"
 	, "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland"
 	, "The United Arab Emirates", "Tibet", "Timurids", "Tonga", "Turkey"

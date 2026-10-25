@@ -94,13 +94,9 @@ void CvDllNetMessageHandler::ResponseBarbarianRansom(PlayerTypes ePlayer, int iO
 void CvDllNetMessageHandler::ResponseChangeWar(PlayerTypes ePlayer, TeamTypes eRivalTeam, bool bWar)
 {
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-#ifdef AUI_WARNING_FIXES
-	const TeamTypes eTeam = kPlayer.getTeam();
-	CvTeam& kTeam = GET_TEAM(eTeam);
-#else
 	CvTeam& kTeam = GET_TEAM(kPlayer.getTeam());
 	const TeamTypes eTeam = kPlayer.getTeam();
-#endif
+	DEBUG_VARIABLE(eTeam);
 
 	FAssert(eTeam != eRivalTeam);
 
@@ -117,13 +113,9 @@ void CvDllNetMessageHandler::ResponseChangeWar(PlayerTypes ePlayer, TeamTypes eR
 void CvDllNetMessageHandler::ResponseIgnoreWarning(PlayerTypes ePlayer, TeamTypes eRivalTeam)
 {
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-#ifdef AUI_WARNING_FIXES
-	const TeamTypes eTeam = kPlayer.getTeam();
-	CvTeam& kTeam = GET_TEAM(eTeam);
-#else
 	CvTeam& kTeam = GET_TEAM(kPlayer.getTeam());
 	const TeamTypes eTeam = kPlayer.getTeam();
-#endif
+	DEBUG_VARIABLE(eTeam);
 	FAssert(eTeam != eRivalTeam);
 	
 	kTeam.PushIgnoreWarning(eRivalTeam);
@@ -217,11 +209,7 @@ void CvDllNetMessageHandler::ResponseCitySwapOrder(PlayerTypes ePlayer, int iCit
 	}
 }
 //------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void CvDllNetMessageHandler::ResponseChooseElection(PlayerTypes, int, int)
-#else
-void CvDllNetMessageHandler::ResponseChooseElection(PlayerTypes ePlayer, int iSelection, int iVoteId)
-#endif
+void CvDllNetMessageHandler::ResponseChooseElection(PlayerTypes /*ePlayer*/, int /*iSelection*/, int /*iVoteId*/)
 {
 	// Unused
 }
@@ -230,7 +218,6 @@ void CvDllNetMessageHandler::ResponseDestroyUnit(PlayerTypes ePlayer, int iUnitI
 {
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
-#ifdef GAME_ALLOW_ONLY_ONE_UNIT_MOVE_ON_TURN_LOADING
 	CvGame& game = GC.getGame();
 	if (game.isGameMultiPlayer() && kPlayer.isHuman() && !game.getHasReceivedFirstMission())
 	{
@@ -242,7 +229,6 @@ void CvDllNetMessageHandler::ResponseDestroyUnit(PlayerTypes ePlayer, int iUnitI
 	float t2;
 	game.GetTurnTimerData(t1, t2);
 	//SLOG("%f %f RESPONSE destroy unit player: %d unitID: %d", t1, t2, (int)ePlayer, iUnitID);
-#endif
 
 	if(pkUnit)
 	{
@@ -267,7 +253,6 @@ void CvDllNetMessageHandler::ResponseDoCommand(PlayerTypes ePlayer, int iUnitID,
 {
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
-#ifdef GAME_ALLOW_ONLY_ONE_UNIT_MOVE_ON_TURN_LOADING
 	CvGame& game = GC.getGame();
 	if (game.isGameMultiPlayer() && kPlayer.isHuman() && !game.getHasReceivedFirstMission())
 	{
@@ -279,16 +264,10 @@ void CvDllNetMessageHandler::ResponseDoCommand(PlayerTypes ePlayer, int iUnitID,
 	float t2;
 	game.GetTurnTimerData(t1, t2);
 	//SLOG("%f %f RESPONSE push mission player: %d unitID: %d", t1, t2, (int)ePlayer, iUnitID);
-#endif
 
 	if(pkUnit != NULL)
 	{
-#ifdef AUI_WARNING_FIXES
-		CvCommandInfo* pCommandInfo = GC.getCommandInfo(eCommand);
-		if (bAlt && pCommandInfo && pCommandInfo->getAll())
-#else
 		if(bAlt && GC.getCommandInfo(eCommand)->getAll())
-#endif
 		{
 			const UnitTypes eUnitType = pkUnit->getUnitType();
 
@@ -346,25 +325,12 @@ void CvDllNetMessageHandler::ResponseFoundPantheon(PlayerTypes ePlayer, BeliefTy
 		}
 		else if (pEntry->IsReformationBelief())
 		{
-#ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
-			CvGameReligions::FOUNDING_RESULT eResult = pkGameReligions->CanAddReformationBelief(ePlayer, eBelief);
-			if (eResult == CvGameReligions::FOUNDING_OK)
-			{
-				ReligionTypes eReligion = GET_PLAYER(ePlayer).GetReligions()->GetReligionCreatedByPlayer();
-#else
 			CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 			if (!pkGameReligions->HasAddedReformationBelief(ePlayer) && kPlayer.GetReligions()->HasCreatedReligion())
 			{
 				ReligionTypes eReligion = kPlayer.GetReligions()->GetReligionCreatedByPlayer();
-#endif
 				pkGameReligions->AddReformationBelief(ePlayer, eReligion, eBelief);
 			}
-#ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
-			else
-			{
-				CvGameReligions::NotifyPlayer(ePlayer, eResult);
-			}
-#endif
 		}
 	}
 }
@@ -408,11 +374,7 @@ void CvDllNetMessageHandler::ResponseFoundReligion(PlayerTypes ePlayer, Religion
 			// We don't want them to lose the opportunity to found the religion, and the Great Prophet is already gone so just repost the notification
 			// If someone beat them to the last religion, well... tough luck.
 			CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-			if (kPlayer.isHuman() && eResult != CvGameReligions::FOUNDING_NO_RELIGIONS_AVAILABLE && eResult != CvGameReligions::FOUNDING_NO_BELIEFS_AVAILABLE)
-#else
 			if(kPlayer.isHuman() && eResult != CvGameReligions::FOUNDING_NO_RELIGIONS_AVAILABLE)
-#endif
 			{
 				CvNotifications* pNotifications = kPlayer.GetNotifications();
 				if(pNotifications)
@@ -423,25 +385,11 @@ void CvDllNetMessageHandler::ResponseFoundReligion(PlayerTypes ePlayer, Religion
 				}
 				kPlayer.GetReligions()->SetFoundingReligion(true);
 			}
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-			else if (kPlayer.getCapitalCity())
-			{
-				UnitTypes eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_PROPHET", true);
-				if (eUnit != NO_UNIT)
-				{
-					kPlayer.getCapitalCity()->GetCityCitizens()->DoSpawnGreatPerson(eUnit, false /*bIncrementCount*/, false, true);
-				}
-			}
-#endif
 		}
 	}
 }
 //------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void CvDllNetMessageHandler::ResponseEnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char*, BeliefTypes eBelief1, BeliefTypes eBelief2, int iCityX, int iCityY)
-#else
-void CvDllNetMessageHandler::ResponseEnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* szCustomName, BeliefTypes eBelief1, BeliefTypes eBelief2, int iCityX, int iCityY)
-#endif
+void CvDllNetMessageHandler::ResponseEnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* /*szCustomName*/, BeliefTypes eBelief1, BeliefTypes eBelief2, int iCityX, int iCityY)
 {
 	CvGame& kGame(GC.getGame());
 	CvGameReligions* pkGameReligions(kGame.GetGameReligions());
@@ -455,11 +403,7 @@ void CvDllNetMessageHandler::ResponseEnhanceReligion(PlayerTypes ePlayer, Religi
 		// We don't want them to lose the opportunity to enhance the religion, and the Great Prophet is already gone so just repost the notification
 		CvCity* pkCity = GC.getMap().plot(iCityX, iCityY)->getPlotCity();
 		CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-		if (kPlayer.isHuman() && pkCity && eResult != CvGameReligions::FOUNDING_NO_BELIEFS_AVAILABLE)
-#else
 		if(kPlayer.isHuman() && eResult != CvGameReligions::FOUNDING_NO_RELIGIONS_AVAILABLE && pkCity)
-#endif
 		{
 			CvNotifications* pNotifications = kPlayer.GetNotifications();
 			if(pNotifications)
@@ -470,16 +414,6 @@ void CvDllNetMessageHandler::ResponseEnhanceReligion(PlayerTypes ePlayer, Religi
 			}
 			kPlayer.GetReligions()->SetFoundingReligion(true);
 		}
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-		else if (kPlayer.getCapitalCity())
-		{
-			UnitTypes eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_PROPHET", true);
-			if (eUnit != NO_UNIT)
-			{
-				kPlayer.getCapitalCity()->GetCityCitizens()->DoSpawnGreatPerson(eUnit, false /*bIncrementCount*/, false, true);
-			}
-		}
-#endif
 	}
 }
 //------------------------------------------------------------------------------
@@ -524,11 +458,8 @@ void CvDllNetMessageHandler::ResponseStageCoup(PlayerTypes eSpyPlayer, int iSpyI
 	CvAssertMsg(pPlayerEspionage, "pPlayerEspionage is null");
 	if(pPlayerEspionage)
 	{
-#ifdef AUI_WARNING_FIXES
-		pPlayerEspionage->AttemptCoup(iSpyIndex);
-#else
 		bool bCoupSuccess = pPlayerEspionage->AttemptCoup(iSpyIndex);
-#endif
+		DEBUG_VARIABLE(bCoupSuccess);
 	}
 }
 //------------------------------------------------------------------------------
@@ -543,80 +474,36 @@ void CvDllNetMessageHandler::ResponseFaithPurchase(PlayerTypes ePlayer, FaithPur
 	kPlayer.SetFaithPurchaseIndex(iFaithPurchaseIndex);
 }
 //------------------------------------------------------------------------------
-#ifdef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
-void CvDllNetMessageHandler::ResponseLeagueVoteEnact(LeagueTypes /*eLeague*/, int iResolutionID, PlayerTypes eVoter, int iNumVotes, int iChoice)
-{
-	CvAssertMsg(eLeague != NO_LEAGUE, "eLeague invalid");
-	CvAssertMsg(eVoter != NO_PLAYER, "eVoter invalid");
-
-	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetActiveLeague();
-	if (pLeague == NULL)
-		return;
-#else
 void CvDllNetMessageHandler::ResponseLeagueVoteEnact(LeagueTypes eLeague, int iResolutionID, PlayerTypes eVoter, int iNumVotes, int iChoice)
 {
 	CvAssertMsg(eLeague != NO_LEAGUE, "eLeague invalid");
 	CvAssertMsg(eVoter != NO_PLAYER, "eVoter invalid");
 
 	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetLeague(eLeague);
-#endif
 	CvAssertMsg(pLeague->CanVote(eVoter), "eVoter not allowed to vote. Please send Anton your save file and version.");
 	pLeague->DoVoteEnact(iResolutionID, eVoter, iNumVotes, iChoice);
 }
 //------------------------------------------------------------------------------
-#ifdef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
-void CvDllNetMessageHandler::ResponseLeagueVoteRepeal(LeagueTypes /*eLeague*/, int iResolutionID, PlayerTypes eVoter, int iNumVotes, int iChoice)
-{
-	CvAssertMsg(eLeague != NO_LEAGUE, "eLeague invalid");
-	CvAssertMsg(eVoter != NO_PLAYER, "eVoter invalid");
-
-	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetActiveLeague();
-	if (pLeague == NULL)
-		return;
-#else
 void CvDllNetMessageHandler::ResponseLeagueVoteRepeal(LeagueTypes eLeague, int iResolutionID, PlayerTypes eVoter, int iNumVotes, int iChoice)
 {
 	CvAssertMsg(eLeague != NO_LEAGUE, "eLeague invalid");
 	CvAssertMsg(eVoter != NO_PLAYER, "eVoter invalid");
 
 	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetLeague(eLeague);
-#endif
 	CvAssertMsg(pLeague->CanVote(eVoter), "eVoter not allowed to vote. Please send Anton your save file and version.");
 	pLeague->DoVoteRepeal(iResolutionID, eVoter, iNumVotes, iChoice);
 }
 //------------------------------------------------------------------------------
-#ifdef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
-void CvDllNetMessageHandler::ResponseLeagueVoteAbstain(LeagueTypes /*eLeague*/, PlayerTypes eVoter, int iNumVotes)
-{
-	CvAssertMsg(eLeague != NO_LEAGUE, "eLeague invalid");
-	CvAssertMsg(eVoter != NO_PLAYER, "eVoter invalid");
-
-	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetActiveLeague();
-	if (pLeague == NULL)
-		return;
-#else
 void CvDllNetMessageHandler::ResponseLeagueVoteAbstain(LeagueTypes eLeague, PlayerTypes eVoter, int iNumVotes)
 {
 	CvAssertMsg(eLeague != NO_LEAGUE, "eLeague invalid");
 	CvAssertMsg(eVoter != NO_PLAYER, "eVoter invalid");
 
 	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetLeague(eLeague);
-#endif
 	CvAssertMsg(pLeague->CanVote(eVoter), "eVoter not allowed to vote. Please send Anton your save file and version.");
 	pLeague->DoVoteAbstain(eVoter, iNumVotes);
 }
 //------------------------------------------------------------------------------
-#ifdef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
-void CvDllNetMessageHandler::ResponseLeagueProposeEnact(LeagueTypes /*eLeague*/, ResolutionTypes eResolution, PlayerTypes eProposer, int iChoice)
-{
-	CvAssertMsg(eLeague != NO_LEAGUE, "eLeague invalid");
-	CvAssertMsg(eResolution != NO_RESOLUTION, "eResolution invalid");
-	CvAssertMsg(eProposer != NO_PLAYER, "eProposer invalid");
-
-	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetActiveLeague();
-	if (pLeague == NULL)
-		return;
-#else
 void CvDllNetMessageHandler::ResponseLeagueProposeEnact(LeagueTypes eLeague, ResolutionTypes eResolution, PlayerTypes eProposer, int iChoice)
 {
 	CvAssertMsg(eLeague != NO_LEAGUE, "eLeague invalid");
@@ -624,47 +511,25 @@ void CvDllNetMessageHandler::ResponseLeagueProposeEnact(LeagueTypes eLeague, Res
 	CvAssertMsg(eProposer != NO_PLAYER, "eProposer invalid");
 
 	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetLeague(eLeague);
-#endif
 	CvAssertMsg(pLeague->CanProposeEnact(eResolution, eProposer, iChoice), "eProposer not allowed to enact Resolution. Please send Anton your save file and version.");
 	pLeague->DoProposeEnact(eResolution, eProposer, iChoice);
 }
 //------------------------------------------------------------------------------
-#ifdef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
-void CvDllNetMessageHandler::ResponseLeagueProposeRepeal(LeagueTypes /*eLeague*/, int iResolutionID, PlayerTypes eProposer)
-{
-	CvAssertMsg(eLeague != NO_LEAGUE, "eLeague invalid");
-	CvAssertMsg(eProposer != NO_PLAYER, "eProposer invalid");
-
-	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetActiveLeague();
-	if (pLeague == NULL)
-		return;
-#else
 void CvDllNetMessageHandler::ResponseLeagueProposeRepeal(LeagueTypes eLeague, int iResolutionID, PlayerTypes eProposer)
 {
 	CvAssertMsg(eLeague != NO_LEAGUE, "eLeague invalid");
 	CvAssertMsg(eProposer != NO_PLAYER, "eProposer invalid");
 
 	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetLeague(eLeague);
-#endif
 	CvAssertMsg(pLeague->CanProposeRepeal(iResolutionID, eProposer), "eProposer not allowed to repeal Resolution. Please send Anton your save file and version.");
 	pLeague->DoProposeRepeal(iResolutionID, eProposer);
 }
 //------------------------------------------------------------------------------
-#ifdef AUI_LEAGUES_FIX_POSSIBLE_DEALLOCATION_CRASH
-void CvDllNetMessageHandler::ResponseLeagueEditName(LeagueTypes /*eLeague*/, PlayerTypes ePlayer, const char* szCustomName)
-{
-	CvAssertMsg(eLeague != NO_LEAGUE, "eLeague invalid");
-
-	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetActiveLeague();
-	if (pLeague == NULL)
-		return;
-#else
 void CvDllNetMessageHandler::ResponseLeagueEditName(LeagueTypes eLeague, PlayerTypes ePlayer, const char* szCustomName)
 {
 	CvAssertMsg(eLeague != NO_LEAGUE, "eLeague invalid");
 
 	CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetLeague(eLeague);
-#endif
 	pLeague->DoChangeCustomName(ePlayer, szCustomName);
 }
 //------------------------------------------------------------------------------
@@ -750,7 +615,6 @@ void CvDllNetMessageHandler::ResponseChangeIdeology(PlayerTypes ePlayer)
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes eMinor, int iUnitID)
 {
-#ifdef TURN_TIMER_RESET_BUTTON
 	// here we intercept response, when UnitID equals -1 we agree to reset timer
 	if (iUnitID == -1) {
 		GC.getGame().resetTurnTimer(true);
@@ -766,8 +630,6 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		}
 	}
 	else
-#endif
-#ifdef TURN_TIMER_PAUSE_BUTTON
 	if (iUnitID == -7) {
 		if(GC.getGame().isOption(GAMEOPTION_END_TURN_TIMER_ENABLED))
 		{
@@ -798,23 +660,16 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		}
 	}
 	else
-#endif
-#ifdef ENHANCED_GRAPHS
 	// -8 -- increment num times opened demographics
 	if (iUnitID == -8) {
 		GET_PLAYER(ePlayer).ChangeNumTimesOpenedDemographics(1);
 	}
 	else
-#endif
-#if defined(TURN_TIMER_RESET_BUTTON) || defined(TURN_TIMER_PAUSE_BUTTON) || defined(ENHANCED_GRAPHS)
 	{
-#endif
 		CvUnit* pkUnit = GET_PLAYER(ePlayer).getUnit(iUnitID);
 		GET_PLAYER(eMinor).DoDistanceGift(ePlayer, pkUnit);
 
-#if defined(TURN_TIMER_RESET_BUTTON) || defined(TURN_TIMER_PAUSE_BUTTON) || defined(ENHANCED_GRAPHS)
 	}
-#endif
 }
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseLaunchSpaceship(PlayerTypes ePlayer, VictoryTypes eVictory)
@@ -845,7 +700,6 @@ void CvDllNetMessageHandler::ResponseMinorCivBullyUnit(PlayerTypes ePlayer, Play
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseMinorCivGiftGold(PlayerTypes ePlayer, PlayerTypes eMinor, int iGold)
 {
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 	if (iGold > 100000) // HACK!!! ... when sending a faith gift, we still use this function but we add in 100K to clue us in
 	{
 		int iFaith = iGold - 100000;
@@ -863,13 +717,6 @@ void CvDllNetMessageHandler::ResponseMinorCivGiftGold(PlayerTypes ePlayer, Playe
 			GET_PLAYER(eMinor).GetMinorCivAI()->DoGoldGiftFromMajor(ePlayer, iGold);
 		}
 	}
-#else
-	// Enough Gold?
-	if(GET_PLAYER(ePlayer).GetTreasury()->GetGold() >= iGold)
-	{
-		GET_PLAYER(eMinor).GetMinorCivAI()->DoGoldGiftFromMajor(ePlayer, iGold);
-	}
-#endif
 }
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseMinorCivGiftTileImprovement(PlayerTypes eMajor, PlayerTypes eMinor, int iPlotX, int iPlotY)
@@ -890,9 +737,7 @@ void CvDllNetMessageHandler::ResponseMinorNoUnitSpawning(PlayerTypes ePlayer, Pl
 void CvDllNetMessageHandler::ResponsePlayerDealFinalized(PlayerTypes eFromPlayer, PlayerTypes eToPlayer, PlayerTypes eActBy, bool bAccepted)
 {
 	CvGame& game = GC.getGame();
-#ifndef AUI_WARNING_FIXES
 	PlayerTypes eActivePlayer = game.getActivePlayer();
-#endif
 
 	// is the deal valid?
 	if(!game.GetGameDeals()->FinalizeDeal(eFromPlayer, eToPlayer, bAccepted))
@@ -902,9 +747,8 @@ void CvDllNetMessageHandler::ResponsePlayerDealFinalized(PlayerTypes eFromPlayer
 
 		CvPlayerAI& kToPlayer = GET_PLAYER(eToPlayer);
 		CvPlayerAI& kFromPlayer = GET_PLAYER(eFromPlayer);
-#ifndef AUI_WARNING_FIXES
 		CvPlayerAI& kActivePlayer = GET_PLAYER(eActivePlayer);
-#endif
+		DEBUG_VARIABLE(kActivePlayer);
 
 		strMessage = Localization::Lookup("TXT_KEY_DEAL_EXPIRED_FROM_YOU");
 		strMessage << kToPlayer.getNickName();
@@ -977,7 +821,6 @@ void CvDllNetMessageHandler::ResponsePushMission(PlayerTypes ePlayer, int iUnitI
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
 
-#ifdef GAME_ALLOW_ONLY_ONE_UNIT_MOVE_ON_TURN_LOADING
 	CvGame& game = GC.getGame();
 	if (game.isGameMultiPlayer() && kPlayer.isHuman() && !game.getHasReceivedFirstMission())
 	{
@@ -989,11 +832,8 @@ void CvDllNetMessageHandler::ResponsePushMission(PlayerTypes ePlayer, int iUnitI
 	float t2;
 	game.GetTurnTimerData(t1, t2);
 	//SLOG("%f %f RESPONSE push mission player: %d unitID: %d", t1, t2, (int)ePlayer, iUnitID);
-#endif
-#ifdef REMOVE_PARADROP_ANIMATION
 	if (eMission == CvTypes::getMISSION_PARADROP())
 		eMission = (MissionTypes)-2;
-#endif
 	if(pkUnit != NULL)
 	{
 		pkUnit->PushMission(eMission, iData1, iData2, iFlags, bShift, true);
@@ -1006,16 +846,12 @@ void CvDllNetMessageHandler::ResponseGreatPersonChoice(PlayerTypes ePlayer, Unit
 {
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvCity* pCity = kPlayer.GetGreatPersonSpawnCity(eGreatPersonUnit);
-#ifdef NET_FIX_SINGLE_USE_ABILITY_DUPE
 	if (pCity && (kPlayer.GetNumFreeGreatPeople() <= 0))
 	{
 		// SLOG("[%s:%d]: GetNumFreeGreatPeople is non-positive: %d", __FUNCTION__, __LINE__, kPlayer.GetNumFreeGreatPeople());
 	}
 
 	if (pCity && (kPlayer.GetNumFreeGreatPeople() > 0))
-#else
-	if(pCity)
-#endif
 	{
 		// GJS NQMP - changed 2nd parameter to false so that "free" Great People from liberty finisher & buildings are actually free
 		pCity->GetCityCitizens()->DoSpawnGreatPerson(eGreatPersonUnit, false, false);
@@ -1027,22 +863,14 @@ void CvDllNetMessageHandler::ResponseMayaBonusChoice(PlayerTypes ePlayer, UnitTy
 {
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvCity* pCity = kPlayer.GetGreatPersonSpawnCity(eGreatPersonUnit);
-#ifdef NET_FIX_SINGLE_USE_ABILITY_DUPE
 	if (pCity && (kPlayer.GetNumMayaBoosts() <= 0))
 	{
 		// SLOG("[%s:%d]: GetNumMayaBoosts is non-positive: %d", __FUNCTION__, __LINE__, kPlayer.GetNumMayaBoosts());
 	}
 
 	if (pCity && (kPlayer.GetNumMayaBoosts() > 0))
-#else
-	if(pCity)
-#endif
 	{
-#ifdef ENHANCED_GRAPHS
 		pCity->GetCityCitizens()->DoSpawnGreatPerson(eGreatPersonUnit, true, false, true);
-#else
-		pCity->GetCityCitizens()->DoSpawnGreatPerson(eGreatPersonUnit, true, false);
-#endif
 	}
 	kPlayer.ChangeNumMayaBoosts(-1);
 	kPlayer.GetPlayerTraits()->SetUnitBaktun(eGreatPersonUnit);
@@ -1080,11 +908,7 @@ void CvDllNetMessageHandler::ResponseIdeologyChoice(PlayerTypes ePlayer, PolicyB
 	kPlayer.GetPlayerPolicies()->SetPolicyBranchUnlocked(eChoice, true, false);
 }
 //------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void CvDllNetMessageHandler::ResponseRenameCity(PlayerTypes ePlayer, int iCityID, _In_z_ const char* szName)
-#else
 void CvDllNetMessageHandler::ResponseRenameCity(PlayerTypes ePlayer, int iCityID, const char* szName)
-#endif
 {
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvCity* pkCity = kPlayer.getCity(iCityID);
@@ -1095,11 +919,7 @@ void CvDllNetMessageHandler::ResponseRenameCity(PlayerTypes ePlayer, int iCityID
 	}
 }
 //------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void CvDllNetMessageHandler::ResponseRenameUnit(PlayerTypes ePlayer, int iUnitID, _In_z_ const char* szName)
-#else
 void CvDllNetMessageHandler::ResponseRenameUnit(PlayerTypes ePlayer, int iUnitID, const char* szName)
-#endif
 {
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
@@ -1226,66 +1046,7 @@ void CvDllNetMessageHandler::ResponseSetCityAvoidGrowth(PlayerTypes ePlayer, int
 	}
 }
 //------------------------------------------------------------------------------
-#ifndef SKIRM_OPTIMIZATIONS
-#ifdef AUI_WARNING_FIXES
-void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes, int iData1, int iData2, int, bool bShift)
-#else
-void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes eMission, int iData1, int iData2, int iFlags, bool bShift)
-#endif
-{
-	CvUnit::dispatchingNetMessage(true);
-
-	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
-
-	if(pkUnit != NULL)
-	{
-		// Get target plot
-		CvMap& kMap = GC.getMap();
-		CvPlot* pkTargetPlot = kMap.plot(iData1, iData2);
-
-		if(pkTargetPlot != NULL)
-		{
-			CvPlot* pkOriginationPlot = pkUnit->plot();
-
-			// Find unit to move out
-#ifdef AUI_WARNING_FIXES
-			for (uint iI = 0; iI < pkTargetPlot->getNumUnits(); iI++)
-#else
-			for(int iI = 0; iI < pkTargetPlot->getNumUnits(); iI++)
-#endif
-			{
-				CvUnit* pkUnit2 = pkTargetPlot->getUnitByIndex(iI);
-
-				if(pkUnit2 && pkUnit2->AreUnitsOfSameType(*pkUnit))
-				{
-#ifdef GAME_ALLOW_ONLY_ONE_UNIT_MOVE_ON_TURN_LOADING
-					CvGame& game = GC.getGame();
-					if (game.isGameMultiPlayer() && kPlayer.isHuman() && !game.getHasReceivedFirstMission())
-					{
-						//SLOG("--- RECEIVED FIRST MISSION THIS TURN ---");
-						game.setHasReceivedFirstMission(true);
-						game.setMPOrderedMoveOnTurnLoading(false);
-					}
-					float t1;
-					float t2;
-					game.GetTurnTimerData(t1, t2);
-					//SLOG("%f %f RESPONSE swap units player: %d unitID: %d", t1, t2, (int)ePlayer, iUnitID);
-#endif
-					// Start the swap
-					pkUnit->PushMission(CvTypes::getMISSION_MOVE_TO(), iData1, iData2, MOVE_IGNORE_STACKING, bShift, true);
-
-					// Move the other unit back out, again splitting if necessary
-					pkUnit2->PushMission(CvTypes::getMISSION_MOVE_TO(), pkOriginationPlot->getX(), pkOriginationPlot->getY());
-				}
-			}
-		}
-	}
-	CvUnit::dispatchingNetMessage(false);
-}
-#endif
-#ifdef SKIRM_OPTIMIZATIONS
-void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes eMission, int iData1, int iData2, int iFlags, bool bShift)
+void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes /*eMission*/, int iData1, int iData2, int /*iFlags*/, bool bShift)
 {
 	CvUnit::dispatchingNetMessage(true);
 
@@ -1324,7 +1085,6 @@ void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID,
 		
 				if (pkSwapTarget != NULL)
 				{
-#ifdef GAME_ALLOW_ONLY_ONE_UNIT_MOVE_ON_TURN_LOADING
 					// Restored from the pre-SKIRM_OPTIMIZATIONS version of this handler. Until some
 					// net-message response clears this latch, CvGame::selectionListGameNetMessage drops
 					// every further order of the turn before it is sent. The other three handlers still
@@ -1336,7 +1096,6 @@ void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID,
 						game.setHasReceivedFirstMission(true);
 						game.setMPOrderedMoveOnTurnLoading(false);
 					}
-#endif
 					pkUnit->PushMission(CvTypes::getMISSION_MOVE_TO(), iData1, iData2, MOVE_IGNORE_STACKING, bShift, true);
 
 					pkSwapTarget->PushMission(CvTypes::getMISSION_MOVE_TO(), pkOriginationPlot->getX(), pkOriginationPlot->getY());
@@ -1346,7 +1105,6 @@ void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID,
 	}
 	CvUnit::dispatchingNetMessage(false);
 }
-#endif
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseUpdateCityCitizens(PlayerTypes ePlayer, int iCityID)
 {
@@ -1378,9 +1136,6 @@ void CvDllNetMessageHandler::ResponseUpdatePolicies(PlayerTypes ePlayer, bool bN
 		{
 			kPlayer.setHasPolicy(ePolicy, bValue);
 			kPlayer.DoUpdateHappiness();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-			kPlayer.doSelfConsistencyCheckAllCities();
-#endif
 		}
 	}
 	// Policy Branch Update

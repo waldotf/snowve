@@ -74,11 +74,7 @@ void SyncPlots()
 					FMemoryStream memoryStream;
 					std::vector<std::pair<std::string, std::string> > callStacks;
 					archive.saveDelta(memoryStream, callStacks);
-#ifdef AUI_WARNING_FIXES
-					gDLL->sendPlotSyncCheck(authoritativePlayer, short(plot->getX()), short(plot->getY()), memoryStream, callStacks);
-#else
-					gDLL->sendPlotSyncCheck(authoritativePlayer, plot->getX(), plot->getY(), memoryStream, callStacks);
-#endif
+					gDLL->sendPlotSyncCheck(authoritativePlayer, (short)plot->getX(), (short)plot->getY(), memoryStream, callStacks);
 				}
 			}
 		}
@@ -206,8 +202,8 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	// Uninit class
 	uninit();
 
-	m_iX = iX;
-	m_iY = iY;
+	m_iX = (short)iX;
+	m_iY = (short)iY;
 	m_iArea = FFreeList::INVALID_INDEX;
 	m_iLandmass = FFreeList::INVALID_INDEX;
 	m_iFeatureVariety = 0;
@@ -762,7 +758,6 @@ void CvPlot::verifyUnitValidPlot()
 							
 							if (pLoopUnit != NULL)
 							{
-#ifdef NQ_NEVER_PUSH_OUT_OF_MINORS_ON_PEACE
 								bool bIsOwnedByMinor = false;
 								if (isOwned())
 								{
@@ -773,9 +768,6 @@ void CvPlot::verifyUnitValidPlot()
 								}
 								// may want to make an extra check here about if it's owned by minor, we can still enter territory but with ignoring right of passage
 								if(!isValidDomainForLocation(*pLoopUnit) || (!bIsOwnedByMinor && !(pLoopUnit->canEnterTerritory(getTeam(), false /*bIgnoreRightOfPassage*/, isCity()))))
-#else
-								if(!isValidDomainForLocation(*pLoopUnit) || !(pLoopUnit->canEnterTerritory(getTeam(), false /*bIgnoreRightOfPassage*/, isCity())))
-#endif
 								{
 									if (!pLoopUnit->jumpToNearestValidPlot())
 										pLoopUnit->kill(false);
@@ -802,11 +794,7 @@ void CvPlot::verifyUnitValidPlot()
 					{
 						if(!(pLoopUnit->isInCombat()))
 						{
-#ifdef NQ_NEVER_PUSH_OUT_OF_MINORS_ON_PEACE
 							if(pLoopUnit->getTeam() != getTeam() && !GET_PLAYER(getOwner()).isMinorCiv())
-#else
-							if(pLoopUnit->getTeam() != getTeam()) // && getTeam() == NO_TEAM)// || !GET_TEAM(getTeam()).isVassal(pLoopUnit->getTeam())))
-#endif
 							{
 								if(isVisibleEnemyUnit(pLoopUnit))
 								{
@@ -1123,21 +1111,11 @@ bool CvPlot::isFreshWater() const
 		return true;
 	}
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX;
-	for (iDY = -1; iDY <= 1; iDY++)
-	{
-		iMaxDX = 1 - MAX(0, iDY);
-		for (iDX = -1 - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for(iDX = -1; iDX <= 1; iDX++)
 	{
 		for(iDY = -1; iDY <= 1; iDY++)
 		{
 			pLoopPlot	= plotXYWithRangeCheck(getX(), getY(), iDX, iDY, 1);
-#endif
 
 			if(pLoopPlot != NULL)
 			{
@@ -1284,34 +1262,18 @@ CvPlot* CvPlot::getNeighboringPlot(DirectionTypes eDirection) const
 //	--------------------------------------------------------------------------------
 CvPlot* CvPlot::getNearestLandPlotInternal(int iDistance) const
 {
-#ifdef AUI_WARNING_FIXES
-	if (uint(iDistance) > GC.getMap().getGridHeight() && uint(iDistance) > GC.getMap().getGridWidth())
-#else
 	if(iDistance > GC.getMap().getGridHeight() && iDistance > GC.getMap().getGridWidth())
-#endif
 	{
 		return NULL;
 	}
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iDX, iMaxDX;
-	for (int iDY = -iDistance; iDY <= iDistance; iDY++)
-	{
-		iMaxDX = iDistance - MAX(0, iDY);
-		for (iDX = -iDistance - MIN(0, iDY); iDX <= iMaxDX; ((iDY == abs(iDistance) || iDX == iMaxDX) ? iDX++ : iDX = iMaxDX)) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-#else
 	for(int iDX = -iDistance; iDX <= iDistance; iDX++)
 	{
 		for(int iDY = -iDistance; iDY <= iDistance; iDY++)
-#endif
 		{
 			// bkw - revisit this, it works but is inefficient
 			CvPlot* pPlot = plotXY(getX(), getY(), iDX, iDY);
-#ifdef AUI_FIX_HEX_DISTANCE_INSTEAD_OF_PLOT_DISTANCE
-			if (pPlot != NULL && !pPlot->isWater())
-#else
 			if(pPlot != NULL && !pPlot->isWater() && plotDistance(getX(), getY(), pPlot->getX(), pPlot->getY()) == iDistance)
-#endif
 			{
 				return pPlot;
 			}
@@ -1656,11 +1618,7 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, I
 				}
 				else // this is the center point
 				{					
-#ifdef AUI_WARNING_FIXES
-					pPlotToCheck->changeVisibilityCount(eTeam, ((bIncrement) ? 1 : -1), eSeeInvisible, true, bBasedOnUnit ? true : false);
-#else
 					pPlotToCheck->changeVisibilityCount(eTeam, ((bIncrement) ? 1 : -1), eSeeInvisible, true, (bBasedOnUnit && thisRing < 2)?true:false);
-#endif
 					pPlotToCheck->setScratchPad(0);
 				}
 			}
@@ -1705,9 +1663,7 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, I
 //	--------------------------------------------------------------------------------
 bool CvPlot::canSeePlot(const CvPlot* pPlot, TeamTypes eTeam, int iRange, DirectionTypes eFacingDirection) const
 {
-#ifndef AUI_PLOT_VISIBILITY_OPTIMIZATIONS
 	iRange++;
-#endif
 
 	if(pPlot == NULL)
 	{
@@ -1726,11 +1682,7 @@ bool CvPlot::canSeePlot(const CvPlot* pPlot, TeamTypes eTeam, int iRange, Direct
 
 	int iDistance = plotDistance(startX, startY, destX,  destY);
 
-#ifdef AUI_PLOT_VISIBILITY_OPTIMIZATIONS
-	if (iDistance <= iRange + 1)
-#else
 	if(iDistance <= iRange)
-#endif
 	{
 		//find displacement
 		int dy = destY - startY;
@@ -1744,11 +1696,7 @@ bool CvPlot::canSeePlot(const CvPlot* pPlot, TeamTypes eTeam, int iRange, Direct
 		dy = dyWrap(dy);
 
 		//check if in facing direction
-#ifdef AUI_PLOT_VISIBILITY_OPTIMIZATIONS
-		if (shouldProcessDisplacementPlot(dx, dy, iRange, eFacingDirection))
-#else
 		if(shouldProcessDisplacementPlot(dx, dy, iRange - 1, eFacingDirection))
-#endif
 		{
 			if(iDistance == 1)
 			{
@@ -1789,21 +1737,6 @@ bool CvPlot::shouldProcessDisplacementPlot(int dx, int dy, int, DirectionTypes e
 		double crossProduct = directionX * dy - directionY * dx; //cross product
 		double dotProduct = directionX * dx + directionY * dy; //dot product
 
-#ifdef AUI_PLOT_VISIBILITY_OPTIMIZATIONS
-		double theta = abs(atan2(crossProduct, dotProduct));
-		double spread = 37.5 * M_PI / 180.0;
-#if 0 // Enable if 8 or more directions
-		if ((abs(dx) <= 1) && (abs(dy) <= 1)) //close plots use wider spread
-		{
-			spread = 90 * (double)M_PI / 180;
-		}
-#endif
-
-		if (theta <= spread)
-			return true;
-		else
-			return false;
-#else
 		double theta = atan2(crossProduct, dotProduct);
 		double spread = 75 * (double) M_PI / 180;
 		if((abs(dx) <= 1) && (abs(dy) <= 1)) //close plots use wider spread
@@ -1819,7 +1752,6 @@ bool CvPlot::shouldProcessDisplacementPlot(int dx, int dy, int, DirectionTypes e
 		{
 			return false;
 		}
-#endif
 	}
 }
 
@@ -1903,11 +1835,7 @@ void CvPlot::updateSeeFromSight(bool bIncrement)
 	int iDX, iDY;
 
 	int iRange = GC.getUNIT_VISIBILITY_RANGE() + 1;
-#ifdef AUI_WARNING_FIXES
-	for (uint iPromotion = 0; iPromotion < GC.getNumPromotionInfos(); ++iPromotion)
-#else
 	for(int iPromotion = 0; iPromotion < GC.getNumPromotionInfos(); ++iPromotion)
-#endif
 	{
 		const PromotionTypes ePromotion = static_cast<PromotionTypes>(iPromotion);
 		CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo(ePromotion);
@@ -1917,33 +1845,14 @@ void CvPlot::updateSeeFromSight(bool bIncrement)
 		}
 	}
 
-#ifdef NQM_FAST_COMP
-	iRange = MAX(GC.getRECON_VISIBILITY_RANGE() + 1, iRange);
-#ifndef AUI_PLOT_SEE_FROM_SIGHT_NO_MAXIMUM_SIGHT_RANGE
-	iRange = MIN(8, iRange); // I don't care, I'm not looking more than 8 out, deal
-#endif
-#else
 	iRange = std::max(GC.getRECON_VISIBILITY_RANGE() + 1, iRange);
-#ifndef AUI_PLOT_SEE_FROM_SIGHT_NO_MAXIMUM_SIGHT_RANGE
 	iRange = std::min(8, iRange); // I don't care, I'm not looking more than 8 out, deal
-#endif
-#endif
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX;
-	for (iDY = -iRange; iDY <= iRange; iDY++)
-	{
-		iMaxDX = iRange - MAX(0, iDY);
-		for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			pLoopPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for(iDX = -iRange; iDX <= iRange; iDX++)
 	{
 		for(iDY = -iRange; iDY <= iRange; iDY++)
 		{
 			pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iRange);
-#endif
 
 			if(pLoopPlot != NULL)
 			{
@@ -2098,6 +2007,7 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 
 	if(pkImprovementInfo->IsWater() != isWater())
 	{
+		if (!IsStrandedLandResourceImprovement(eImprovement, eTeam))
 		return false;
 	}
 
@@ -2274,6 +2184,32 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 
 
 //	--------------------------------------------------------------------------------
+/// Is this a water plot whose resource only belongs on land (a lake spawned over Silver), and is eImprovement the land improvement it needs?
+bool CvPlot::IsStrandedLandResourceImprovement(ImprovementTypes eImprovement, TeamTypes eTeam) const
+{
+	if (!isWater())
+	{
+		return false;
+	}
+
+	CvImprovementEntry* pkImprovementInfo = GC.getImprovementInfo(eImprovement);
+	if (!pkImprovementInfo || pkImprovementInfo->IsWater())
+	{
+		return false;
+	}
+
+	ResourceTypes eResource = getResourceType(eTeam);
+	if (eResource == NO_RESOURCE || !pkImprovementInfo->IsImprovementResourceMakesValid(eResource))
+	{
+		return false;
+	}
+
+	// Fish, Whales and offshore Oil can be placed on this terrain, so they keep their water improvements only
+	CvResourceInfo* pkResourceInfo = GC.getResourceInfo(eResource);
+	return (pkResourceInfo && !pkResourceInfo->isTerrain(getTerrainType()));
+}
+
+//	--------------------------------------------------------------------------------
 bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible, bool bTestPlotOwner) const
 {
 	TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
@@ -2367,25 +2303,14 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 			}
 		}
 
-#ifdef AUI_WARNING_FIXES
-		const CvImprovementEntry* pkImprovement = GC.getImprovementInfo(eImprovement);
-		if (pkImprovement)
-		{
-#endif
 
 		// Requirements on adjacent plots?
 		if (!bTestVisible)
 		{
-#ifdef AUI_WARNING_FIXES
-			bool bHasLuxuryRequirement = pkImprovement->IsAdjacentLuxury();
-			bool bHasNoAdjacencyRequirement = pkImprovement->IsNoTwoAdjacent();
-			if (bHasLuxuryRequirement || bHasNoAdjacencyRequirement)
-#else
 			CvImprovementEntry *pkImprovement = GC.getImprovementInfo(eImprovement);
 			bool bHasLuxuryRequirement = pkImprovement->IsAdjacentLuxury();
 			bool bHasNoAdjacencyRequirement = pkImprovement->IsNoTwoAdjacent();
 			if (pkImprovement && (bHasLuxuryRequirement || bHasNoAdjacencyRequirement))
-#endif
 			{
 				bool bLuxuryRequirementMet = !bHasLuxuryRequirement;
 				for (int iI = 0; iI < NUM_DIRECTION_TYPES; ++iI)
@@ -2393,11 +2318,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 					CvPlot *pAdjacentPlot = plotDirection(getX(), getY(), ((DirectionTypes)iI));
 					if (pAdjacentPlot != NULL)
 					{
-#ifdef AUI_WARNING_FIXES
-						if (!bLuxuryRequirementMet)
-#else
 						if (bHasLuxuryRequirement)
-#endif
 						{
 							ResourceTypes eResource = pAdjacentPlot->getResourceType();
 							if (eResource != NO_RESOURCE)
@@ -2406,10 +2327,6 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 								if (pkResourceInfo && pkResourceInfo->getResourceUsage() == RESOURCEUSAGE_LUXURY)
 								{
 									bLuxuryRequirementMet = true;
-#ifdef AUI_WARNING_FIXES
-									if (!bHasNoAdjacencyRequirement)
-										break;
-#endif
 								}
 							}
 						}
@@ -2433,25 +2350,17 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 					return false;
 				}
 			}
-#ifdef AUI_WARNING_FIXES
-			if (!pkImprovement->IsIgnoreOwnership())
-#else
 		}
 
 		if(!bTestVisible)
 		{
 			if(!GC.getImprovementInfo(eImprovement)->IsIgnoreOwnership())
-#endif
 			{
 				// Gifts for minors can ignore borders requirements
 				if(bTestPlotOwner)
 				{
 					// Outside Borders - Can be built in or outside our lands, but not in other lands
-#ifdef AUI_WARNING_FIXES
-					if (pkImprovement->IsOutsideBorders())
-#else
 					if(GC.getImprovementInfo(eImprovement)->IsOutsideBorders())
-#endif
 					{
 						if (getTeam() != eTeam && getTeam() != NO_TEAM)
 						{
@@ -2459,11 +2368,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 						}
 					}
 					// In Adjacent Friendly - Can be built in or adjacent to our lands
-#ifdef AUI_WARNING_FIXES
-					else if (pkImprovement->IsInAdjacentFriendly())
-#else
 					else if (GC.getImprovementInfo(eImprovement)->IsInAdjacentFriendly())
-#endif
 					{
 						if (getTeam() != eTeam && !isAdjacentTeam(eTeam, false))
 						{
@@ -2471,11 +2376,6 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 						}
 					}
 					// Only City State Territory - Can only be built in City-State territory (not our own lands)
-#ifdef AUI_WARNING_FIXES
-					else if (pkImprovement->IsOnlyCityStateTerritory())
-					{
-						if (!isOwned() || !GET_PLAYER(getOwner()).isMinorCiv())
-#else
 					else if (GC.getImprovementInfo(eImprovement)->IsOnlyCityStateTerritory())
 					{
 						bool bCityStateTerritory = false;
@@ -2488,7 +2388,6 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 						}
 
 						if (!bCityStateTerritory)
-#endif
 						{
 							return false;
 						}
@@ -2502,9 +2401,6 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 		}
 
 		bValid = true;
-#ifdef AUI_WARNING_FIXES
-		}
-#endif
 	}
 
 	eRoute = ((RouteTypes)(GC.getBuildInfo(eBuild)->getRoute()));
@@ -2552,13 +2448,8 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 					}
 
 					// Some improvements are exceptions
-#ifdef AUI_WARNING_FIXES
-					CvImprovementEntry *pkImprovement = GC.getImprovementInfo(eImprovement);
-					if (pkImprovement && !pkImprovement->IsIgnoreOwnership() && !pkImprovement->IsOnlyCityStateTerritory())
-#else
 					if (!GC.getImprovementInfo(eImprovement)->IsIgnoreOwnership() &&
 						!GC.getImprovementInfo(eImprovement)->IsOnlyCityStateTerritory())
-#endif
 					{
 						return false;
 					}
@@ -2597,11 +2488,7 @@ int CvPlot::getBuildTime(BuildTypes eBuild, PlayerTypes ePlayer) const
 
 		if(eRoute != NO_ROUTE)
 		{
-#ifdef AUI_WARNING_FIXES
-			for (uint iBuildLoop = 0; iBuildLoop < GC.getNumBuildInfos(); iBuildLoop++)
-#else
 			for(int iBuildLoop = 0; iBuildLoop < GC.getNumBuildInfos(); iBuildLoop++)
-#endif
 			{
 				CvBuildInfo* pkBuildInfo = GC.getBuildInfo((BuildTypes) iBuildLoop);
 				if(!pkBuildInfo)
@@ -2635,10 +2522,8 @@ int CvPlot::getBuildTime(BuildTypes eBuild, PlayerTypes ePlayer) const
 	iTime *= GC.getGame().getStartEraInfo().getBuildPercent();
 	iTime /= 100;
 
-#ifdef NQ_ROUND_BUILD_TIMES_DOWN
 	iTime /= 10; // round to lowest 10 for the sake of quick speed
 	iTime *= 10;
-#endif
 
 	return iTime;
 }
@@ -2647,39 +2532,6 @@ int CvPlot::getBuildTime(BuildTypes eBuild, PlayerTypes ePlayer) const
 //	--------------------------------------------------------------------------------
 int CvPlot::getBuildTurnsLeft(BuildTypes eBuild, PlayerTypes ePlayer, int iNowExtra, int iThenExtra) const
 {
-#ifdef NQ_FIX_BUILD_TIMES_UI
-	// work rate
-	int iTotalWorkRate = iThenExtra;
-	const CvUnit* pLoopUnit;
-	const IDInfo* pUnitNode = headUnitNode();
-	while(pUnitNode != NULL)
-	{
-		pLoopUnit = GetPlayerUnit(*pUnitNode);
-		pUnitNode = nextUnitNode(pUnitNode);
-
-		if(pLoopUnit && pLoopUnit->getBuildType() == eBuild)
-		{
-			iTotalWorkRate += pLoopUnit->workRate(true);
-		}
-	}
-	if(iTotalWorkRate <= 0)
-	{
-		//this means it will take forever under current circumstances
-		return INT_MAX;
-	}
-
-	// turns left = roundUp(build left / worker rate)
-	int iBuildLeft = getBuildTime(eBuild, ePlayer) - getBuildProgress(eBuild);
-	int iTurnsLeft = iBuildLeft / iTotalWorkRate;
-
-	// if there's anything leftover, we actually have to bump up by 1 turn
-	if (iBuildLeft % iTotalWorkRate > 0)
-	{
-		iTurnsLeft++;
-	}
-
-	return iTurnsLeft;
-#else
 
 	int iBuildLeft = getBuildTime(eBuild, ePlayer);
 
@@ -2734,46 +2586,12 @@ int CvPlot::getBuildTurnsLeft(BuildTypes eBuild, PlayerTypes ePlayer, int iNowEx
 
 	//return std::max(1, iTurnsLeft);
 	return iTurnsLeft;
-#endif
 }
 
 
 //	--------------------------------------------------------------------------------
 int CvPlot::getBuildTurnsTotal(BuildTypes eBuild, PlayerTypes ePlayer) const
 {
-#ifdef NQ_FIX_BUILD_TIMES_UI
-	// work rate
-	int iTotalWorkRate = 0;
-	const CvUnit* pLoopUnit;
-	const IDInfo* pUnitNode = headUnitNode();
-	while(pUnitNode != NULL)
-	{
-		pLoopUnit = GetPlayerUnit(*pUnitNode);
-		pUnitNode = nextUnitNode(pUnitNode);
-
-		if(pLoopUnit && pLoopUnit->getBuildType() == eBuild)
-		{
-			iTotalWorkRate += pLoopUnit->workRate(true);
-		}
-	}
-	if(iTotalWorkRate <= 0)
-	{
-		//this means it will take forever under current circumstances
-		return INT_MAX;
-	}
-
-	// turns left = roundUp(build left / worker rate)
-	int iBuildTime = getBuildTime(eBuild, ePlayer);
-	int iTurnsTotal = iBuildTime / iTotalWorkRate;
-
-	// if there's anything leftover, we actually have to bump up by 1 turn
-	if (iBuildTime % iTotalWorkRate > 0)
-	{
-		iTurnsTotal++;
-	}
-
-	return iTurnsTotal;
-#else
 	const IDInfo* pUnitNode;
 	const CvUnit* pLoopUnit;
 	int iNowBuildRate = 0;
@@ -2813,7 +2631,6 @@ int CvPlot::getBuildTurnsTotal(BuildTypes eBuild, PlayerTypes ePlayer) const
 	iTurnsLeft--;
 
 	return std::max(1, iTurnsLeft);
-#endif
 }
 
 
@@ -2871,7 +2688,6 @@ int CvPlot::getFeatureProduction(BuildTypes eBuild, PlayerTypes ePlayer, CvCity*
 	return std::max(0, iProduction);
 }
 
-#ifdef NQ_FOOD_FROM_CHOPS
 //	--------------------------------------------------------------------------------
 int CvPlot::getFeatureFood(BuildTypes eBuild, PlayerTypes ePlayer, CvCity** ppCity) const
 {
@@ -2896,13 +2712,6 @@ int CvPlot::getFeatureFood(BuildTypes eBuild, PlayerTypes ePlayer, CvCity** ppCi
 		return 0;
 	}
 
-	// Base value
-	//if(GET_PLAYER(ePlayer).GetAllFeatureProduction() > 0)
-	//{
-	//	iProduction = GET_PLAYER(ePlayer).GetAllFeatureProduction();
-	//}
-	//else
-	//{
 	iFood = GC.getBuildInfo(eBuild)->getFeatureFood(getFeatureType());
 	//}
 
@@ -2926,7 +2735,6 @@ int CvPlot::getFeatureFood(BuildTypes eBuild, PlayerTypes ePlayer, CvCity** ppCi
 
 	return std::max(0, iFood);
 }
-#endif
 
 
 //	--------------------------------------------------------------------------------
@@ -3868,11 +3676,7 @@ bool CvPlot::isVisibleEnemyDefender(const CvUnit* pUnit) const
 			const CvUnit* pLoopUnit = GetPlayerUnit(*pUnitNode);
 			pUnitNode = m_units.next(pUnitNode);
 
-#ifdef AUI_PLOT_FIX_ENEMY_DEFENDER_GETTER_DOES_NOT_GET_DELAYED_DEAD
-			if (pLoopUnit && !pLoopUnit->isDelayedDeath() && !pLoopUnit->isInvisible(eTeam, false))
-#else
 			if(pLoopUnit)
-#endif
 			{
 				if(pLoopUnit->IsCanDefend() && isEnemy(pLoopUnit, eTeam, bAlwaysHostile))
 				{
@@ -3886,42 +3690,9 @@ bool CvPlot::isVisibleEnemyDefender(const CvUnit* pUnit) const
 	return false;
 }
 
-#ifdef AUI_PLOT_GET_VISIBLE_ENEMY_DEFENDER_TO_UNIT
-//	-----------------------------------------------------------------------------------------------
-CvUnit* CvPlot::getVisibleEnemyDefender(const CvUnit* pUnit) const
-{
-	CvAssertMsg(pUnit, "Source unit must be valid");
-	const IDInfo* pUnitNode = m_units.head();
-	if (pUnitNode)
-	{
-		TeamTypes eTeam = GET_PLAYER(pUnit->getOwner()).getTeam();
-		bool bAlwaysHostile = pUnit->isAlwaysHostile(*this);
-
-		do
-		{
-			const CvUnit* pLoopUnit = GetPlayerUnit(*pUnitNode);
-			pUnitNode = m_units.next(pUnitNode);
-
-			if (pLoopUnit && !pLoopUnit->isDelayedDeath() && !pLoopUnit->isInvisible(eTeam, false))
-			{
-				if (pLoopUnit->IsCanDefend() && isEnemy(pLoopUnit, eTeam, bAlwaysHostile))
-				{
-					return const_cast<CvUnit*>(pLoopUnit);
-				}
-			}
-		} while (pUnitNode != NULL);
-	}
-
-	return NULL;
-}
-#endif
 
 //	-----------------------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-CvUnit* CvPlot::getVisibleEnemyDefender(PlayerTypes ePlayer) const
-#else
 CvUnit* CvPlot::getVisibleEnemyDefender(PlayerTypes ePlayer)
-#endif
 {
 	const IDInfo* pUnitNode = m_units.head();
 	if(pUnitNode)
@@ -3932,11 +3703,7 @@ CvUnit* CvPlot::getVisibleEnemyDefender(PlayerTypes ePlayer)
 			const CvUnit* pLoopUnit = GetPlayerUnit(*pUnitNode);
 			pUnitNode = m_units.next(pUnitNode);
 
-#ifdef AUI_PLOT_FIX_ENEMY_DEFENDER_GETTER_DOES_NOT_GET_DELAYED_DEAD
-			if (pLoopUnit && !pLoopUnit->isDelayedDeath() && !pLoopUnit->isInvisible(eTeam, false))
-#else
 			if(pLoopUnit && !pLoopUnit->isInvisible(eTeam, false))
-#endif
 			{
 				if(pLoopUnit->IsCanDefend() && isEnemy(pLoopUnit, eTeam, false))
 				{
@@ -3995,11 +3762,7 @@ int CvPlot::getNumVisibleEnemyDefenders(const CvUnit* pUnit) const
 			const CvUnit* pLoopUnit = GetPlayerUnit(*pUnitNode);
 			pUnitNode = m_units.next(pUnitNode);
 
-#ifdef AUI_PLOT_FIX_ENEMY_DEFENDER_GETTER_DOES_NOT_GET_DELAYED_DEAD
-			if (pLoopUnit && !pLoopUnit->isDelayedDeath() && !pLoopUnit->isInvisible(eTeam, false))
-#else
 			if(pLoopUnit && !pLoopUnit->isInvisible(eTeam, false))
-#endif
 			{
 				if(pLoopUnit->IsCanDefend() && isEnemy(pLoopUnit, eTeam, bAlwaysHostile))
 				{
@@ -4029,11 +3792,7 @@ int CvPlot::getNumVisiblePotentialEnemyDefenders(const CvUnit* pUnit) const
 			const CvUnit* pLoopUnit = GetPlayerUnit(*pUnitNode);
 			pUnitNode = m_units.next(pUnitNode);
 
-#ifdef AUI_PLOT_FIX_ENEMY_DEFENDER_GETTER_DOES_NOT_GET_DELAYED_DEAD
-			if (pLoopUnit && !pLoopUnit->isDelayedDeath() && !pLoopUnit->isInvisible(eTeam, false))
-#else
 			if(pLoopUnit && !pLoopUnit->isInvisible(eTeam, false))
-#endif
 			{
 				if(pLoopUnit->IsCanDefend() && isPotentialEnemy(pLoopUnit, eTeam, bAlwaysHostile))
 				{
@@ -4062,11 +3821,7 @@ bool CvPlot::isVisibleEnemyUnit(PlayerTypes ePlayer) const
 			const CvUnit* pLoopUnit = GetPlayerUnit(*pUnitNode);
 			pUnitNode = m_units.next(pUnitNode);
 
-#ifdef AUI_PLOT_FIX_ENEMY_DEFENDER_GETTER_DOES_NOT_GET_DELAYED_DEAD
-			if (pLoopUnit && !pLoopUnit->isDelayedDeath() && !pLoopUnit->isInvisible(eTeam, false))
-#else
 			if(pLoopUnit && !pLoopUnit->isInvisible(eTeam, false))
-#endif
 			{
 				if(isEnemy(pLoopUnit, eTeam, false))
 				{
@@ -4095,11 +3850,7 @@ bool CvPlot::isVisibleEnemyUnit(const CvUnit* pUnit) const
 			const CvUnit* pLoopUnit = GetPlayerUnit(*pUnitNode);
 			pUnitNode = m_units.next(pUnitNode);
 
-#ifdef AUI_PLOT_FIX_ENEMY_DEFENDER_GETTER_DOES_NOT_GET_DELAYED_DEAD
-			if (pLoopUnit && !pLoopUnit->isDelayedDeath() && !pLoopUnit->isInvisible(eTeam, false))
-#else
 			if(pLoopUnit && !pLoopUnit->isInvisible(eTeam, false))
-#endif
 			{
 				if(isEnemy(pLoopUnit, eTeam, bAlwaysHostile))
 				{
@@ -4127,11 +3878,7 @@ bool CvPlot::isVisibleOtherUnit(PlayerTypes ePlayer) const
 			const CvUnit* pLoopUnit = GetPlayerUnit(*pUnitNode);
 			pUnitNode = m_units.next(pUnitNode);
 
-#ifdef AUI_PLOT_FIX_ENEMY_DEFENDER_GETTER_DOES_NOT_GET_DELAYED_DEAD
-			if (pLoopUnit && !pLoopUnit->isDelayedDeath() && !pLoopUnit->isInvisible(eTeam, false))
-#else
 			if(pLoopUnit && !pLoopUnit->isInvisible(eTeam, false))
-#endif
 			{
 				if(isOtherTeam(pLoopUnit, eTeam))
 				{
@@ -4152,11 +3899,7 @@ bool CvPlot::IsActualEnemyUnit(PlayerTypes ePlayer, bool bCombatUnitsOnly) const
 	TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
 	CvTeam& kTeam = GET_TEAM(eTeam);
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iUnitLoop = 0; iUnitLoop < getNumUnits(); iUnitLoop++)
-#else
 	for(int iUnitLoop = 0; iUnitLoop < getNumUnits(); iUnitLoop++)
-#endif
 	{
 		CvUnit* pkUnit = getUnitByIndex(iUnitLoop);
 		if(pkUnit)
@@ -4174,16 +3917,11 @@ bool CvPlot::IsActualEnemyUnit(PlayerTypes ePlayer, bool bCombatUnitsOnly) const
 	return false;
 }
 
-#ifdef AUI_CITY_CITIZENS_COUNTERBLOCKADE
 bool CvPlot::HasAlliedUnit(PlayerTypes ePlayer, bool bCombatUnitsOnly) const
 {
 	TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iUnitLoop = 0; iUnitLoop < getNumUnits(); iUnitLoop++)
-#else
 	for (int iUnitLoop = 0; iUnitLoop < getNumUnits(); iUnitLoop++)
-#endif
 	{
 		CvUnit* pkUnit = getUnitByIndex(iUnitLoop);
 		if (pkUnit)
@@ -4200,7 +3938,6 @@ bool CvPlot::HasAlliedUnit(PlayerTypes ePlayer, bool bCombatUnitsOnly) const
 
 	return false;
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 // Used to restrict number of units allowed on a plot at one time
@@ -4404,15 +4141,12 @@ bool CvPlot::isValidRoute(const CvUnit* pUnit) const
 		{
 			return true;
 		}
-#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 		// Enemy road, but a unit on our team with EnemyRouteAura (Paratroopers) is on or next to this tile
 		if (IsEnemyRouteAuraNearby(pUnit->getTeam()))
 		{
 			return true;
 		}
-#endif
 	}
-#ifdef AUI_UNIT_MOVEMENT_IROQUOIS_ROAD_TRANSITION_FIX
 	if (pUnit->getOwner() != NO_PLAYER && GET_PLAYER(pUnit->getOwner()).GetPlayerTraits()->IsMoveFriendlyWoodsAsRoad())
 	{
 		if (getOwner() == pUnit->getOwner() && (getFeatureType() == FEATURE_FOREST || getFeatureType() == FEATURE_JUNGLE))
@@ -4420,12 +4154,10 @@ bool CvPlot::isValidRoute(const CvUnit* pUnit) const
 			return true;
 		}
 	}
-#endif
 
 	return false;
 }
 
-#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 //	--------------------------------------------------------------------------------
 /// Is a unit on this team with an EnemyRouteAura promotion on this plot or one of the six adjacent plots?
 bool CvPlot::IsEnemyRouteAuraNearby(TeamTypes eTeam) const
@@ -4467,7 +4199,6 @@ bool CvPlot::IsEnemyRouteAuraNearby(TeamTypes eTeam) const
 
 	return false;
 }
-#endif
 
 //	--------------------------------------------------------------------------------
 void CvPlot::SetTradeRoute(PlayerTypes ePlayer, bool bActive)
@@ -4488,11 +4219,7 @@ void CvPlot::SetTradeRoute(PlayerTypes ePlayer, bool bActive)
 	{
 		for(int iI = 0; iI < MAX_TEAMS; ++iI)
 		{
-#ifdef AUI_PLOT_OBSERVER_SEE_ALL_PLOTS
-			if (iI == OBSERVER_TEAM || ((GET_TEAM((TeamTypes)iI).isAlive()) && GC.getGame().getActiveTeam() == (TeamTypes)iI))
-#else
 			if(GET_TEAM((TeamTypes)iI).isAlive() && GC.getGame().getActiveTeam() == (TeamTypes)iI)
-#endif
 			{
 				if(isVisible((TeamTypes)iI))
 				{
@@ -4768,7 +4495,7 @@ void CvPlot::setOwnershipDuration(int iNewValue)
 	{
 		bOldOwnershipScore = isOwnershipScore();
 
-		m_iOwnershipDuration = iNewValue;
+		m_iOwnershipDuration = (short)iNewValue;
 		CvAssert(getOwnershipDuration() >= 0);
 
 		if(bOldOwnershipScore != isOwnershipScore())
@@ -4802,7 +4529,7 @@ int CvPlot::getImprovementDuration() const
 //	--------------------------------------------------------------------------------
 void CvPlot::setImprovementDuration(int iNewValue)
 {
-	m_iImprovementDuration = iNewValue;
+	m_iImprovementDuration = (short)iNewValue;
 	CvAssert(getImprovementDuration() >= 0);
 }
 
@@ -4858,7 +4585,7 @@ int CvPlot::getUpgradeTimeLeft(ImprovementTypes eImprovement, PlayerTypes ePlaye
 //	--------------------------------------------------------------------------------
 void CvPlot::setUpgradeProgress(int iNewValue)
 {
-	m_iUpgradeProgress = iNewValue;
+	m_iUpgradeProgress = (short)iNewValue;
 	CvAssert(getUpgradeProgress() >= 0);
 }
 
@@ -4899,7 +4626,7 @@ int CvPlot::getNumMajorCivsRevealed() const
 //	--------------------------------------------------------------------------------
 void CvPlot::setNumMajorCivsRevealed(int iNewValue)
 {
-	m_iNumMajorCivsRevealed = iNewValue;
+	m_iNumMajorCivsRevealed = (char)iNewValue;
 	CvAssert(getNumMajorCivsRevealed() >= 0);
 }
 
@@ -4928,7 +4655,7 @@ int CvPlot::isCityRadius() const
 //	--------------------------------------------------------------------------------
 void CvPlot::changeCityRadiusCount(int iChange)
 {
-	m_iCityRadiusCount = (m_iCityRadiusCount + iChange);
+	m_iCityRadiusCount = (char)((m_iCityRadiusCount + iChange));
 	CvAssert(getCityRadiusCount() >= 0);
 }
 
@@ -4988,7 +4715,7 @@ void CvPlot::setNEOfRiver(bool bNewValue, FlowDirectionTypes eRiverDir)
 		}
 
 		CvAssertMsg(eRiverDir == FLOWDIRECTION_NORTHWEST || eRiverDir == FLOWDIRECTION_SOUTHEAST || eRiverDir == NO_FLOWDIRECTION, "invalid parameter");
-		m_eRiverSWFlowDirection = eRiverDir;
+		m_eRiverSWFlowDirection = (char)eRiverDir;
 	}
 }
 
@@ -5034,7 +4761,7 @@ void CvPlot::setWOfRiver(bool bNewValue, FlowDirectionTypes eRiverDir)
 		}
 
 		CvAssertMsg(eRiverDir == FLOWDIRECTION_NORTH || eRiverDir == FLOWDIRECTION_SOUTH || eRiverDir == NO_FLOWDIRECTION, "invalid parameter");
-		m_eRiverEFlowDirection= eRiverDir;
+		m_eRiverEFlowDirection= (char)eRiverDir;
 	}
 }
 
@@ -5080,7 +4807,7 @@ void CvPlot::setNWOfRiver(bool bNewValue, FlowDirectionTypes eRiverDir)
 		}
 
 		CvAssertMsg(eRiverDir == FLOWDIRECTION_NORTHEAST || eRiverDir == FLOWDIRECTION_SOUTHWEST || eRiverDir == NO_FLOWDIRECTION, "invalid parameter");
-		m_eRiverSEFlowDirection = eRiverDir;
+		m_eRiverSEFlowDirection = (char)eRiverDir;
 	}
 }
 
@@ -5323,12 +5050,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 					// Maintenance change!
 					if(MustPayMaintenanceHere(getOwner()))
 					{
-#ifdef AUI_WARNING_FIXES
-						if (pImprovementInfo)
-							GET_PLAYER(getOwner()).GetTreasury()->ChangeBaseImprovementGoldMaintenance(-pImprovementInfo->GetGoldMaintenance());
-#else
 						GET_PLAYER(getOwner()).GetTreasury()->ChangeBaseImprovementGoldMaintenance(-GC.getImprovementInfo(getImprovementType())->GetGoldMaintenance());
-#endif
 					}
 				}
 
@@ -5338,13 +5060,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 					// Maintenance change!
 					if(MustPayMaintenanceHere(getOwner()))
 					{
-#ifdef AUI_WARNING_FIXES
-						CvRouteInfo* pRouteInfo = GC.getRouteInfo(getRouteType());
-						if (pRouteInfo)
-							GET_PLAYER(getOwner()).GetTreasury()->ChangeBaseImprovementGoldMaintenance(-pRouteInfo->GetGoldMaintenance());
-#else
 						GET_PLAYER(getOwner()).GetTreasury()->ChangeBaseImprovementGoldMaintenance(-GC.getRouteInfo(getRouteType())->GetGoldMaintenance());
-#endif
 					}
 				}
 
@@ -5415,7 +5131,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 			pUnitNode = headUnitNode();
 
 			// ACTUALLY CHANGE OWNERSHIP HERE
-			m_eOwner = eNewValue;
+			m_eOwner = (char)eNewValue;
 
 			setWorkingCityOverride(NULL);
 			updateWorkingCity();
@@ -5499,12 +5215,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 					// Maintenance change!
 					if(MustPayMaintenanceHere(eNewValue))
 					{
-#ifdef AUI_WARNING_FIXES
-						if (pImprovementInfo)
-							GET_PLAYER(eNewValue).GetTreasury()->ChangeBaseImprovementGoldMaintenance(pImprovementInfo->GetGoldMaintenance());
-#else
 						GET_PLAYER(eNewValue).GetTreasury()->ChangeBaseImprovementGoldMaintenance(GC.getImprovementInfo(getImprovementType())->GetGoldMaintenance());
-#endif
 					}
 				}
 
@@ -5514,13 +5225,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 					// Maintenance change!
 					if(MustPayMaintenanceHere(eNewValue))
 					{
-#ifdef AUI_WARNING_FIXES
-						CvRouteInfo* pRouteInfo = GC.getRouteInfo(getRouteType());
-						if (pRouteInfo)
-							GET_PLAYER(eNewValue).GetTreasury()->ChangeBaseImprovementGoldMaintenance(pRouteInfo->GetGoldMaintenance());
-#else
 						GET_PLAYER(eNewValue).GetTreasury()->ChangeBaseImprovementGoldMaintenance(GC.getRouteInfo(getRouteType())->GetGoldMaintenance());
-#endif
 					}
 				}
 
@@ -5608,11 +5313,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 
 			for(iI = 0; iI < MAX_TEAMS; ++iI)
 			{
-#ifdef AUI_PLOT_OBSERVER_SEE_ALL_PLOTS
-				if (iI == OBSERVER_TEAM || GET_TEAM((TeamTypes)iI).isAlive())
-#else
 				if(GET_TEAM((TeamTypes)iI).isAlive())
-#endif
 				{
 					updateRevealedOwner((TeamTypes)iI);
 				}
@@ -5647,9 +5348,6 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 				if(bShouldUpdateHappiness)
 				{
 					GET_PLAYER(getOwner()).DoUpdateHappiness();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-					GET_PLAYER(getOwner()).doSelfConsistencyCheckAllCities();
-#endif
 				}
 			}
 
@@ -5680,21 +5378,13 @@ void CvPlot::ClearCityPurchaseInfo(void)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-PlayerTypes CvPlot::GetCityPurchaseOwner() const
-#else
 PlayerTypes CvPlot::GetCityPurchaseOwner(void)
-#endif
 {
 	return m_purchaseCity.eOwner;
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_CONSTIFY
-int CvPlot::GetCityPurchaseID() const
-#else
 int CvPlot::GetCityPurchaseID(void)
-#endif
 {
 	return m_purchaseCity.iID;
 }
@@ -5780,7 +5470,7 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 
 		updateSeeFromSight(false);
 
-		m_ePlotType = eNewValue;
+		m_ePlotType = (char)eNewValue;
 
 		updateYield();
 
@@ -6019,7 +5709,7 @@ void CvPlot::setTerrainType(TerrainTypes eNewValue, bool bRecalculate, bool bReb
 			updateSeeFromSight(false);
 		}
 
-		m_eTerrainType = eNewValue;
+		m_eTerrainType = (char)eNewValue;
 
 		updateYield();
 		updateImpassable();
@@ -6045,9 +5735,7 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 
 	eOldFeature = getFeatureType();
 
-#ifndef AUI_WARNING_FIXES
 	iVariety = 0;
-#endif
 
 	if((eOldFeature != eNewValue) || (m_iFeatureVariety != iVariety))
 	{
@@ -6070,7 +5758,7 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 		auto_ptr<ICvPlot1> pDllPlot(new CvDllPlot(this));
 		gDLL->GameplayFeatureChanged(pDllPlot.get(), eNewValue);
 
-		m_eFeatureType = eNewValue;
+		m_eFeatureType = (char)eNewValue;
 
 		updateYield();
 		updateImpassable();
@@ -6079,7 +5767,7 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 		{
 			updateSeeFromSight(true);
 		}
-		m_iFeatureVariety = iVariety;
+		m_iFeatureVariety = (char)iVariety;
 
 		// Rough feature?
 		bool bRough = false;
@@ -6141,10 +5829,6 @@ ResourceTypes CvPlot::getResourceType(TeamTypes eTeam) const
 		{
 			CvGame& Game = GC.getGame();
 			bool bDebug = Game.isDebugMode();
-#ifdef AUI_PLOT_OBSERVER_SEE_ALL_RESOURCES
-			if (eTeam == OBSERVER_TEAM)
-				bDebug = true;
-#endif
 
 			int iPolicyReveal = GC.getResourceInfo((ResourceTypes)m_eResourceType)->getPolicyReveal();
 			if (!bDebug && iPolicyReveal != NO_POLICY)
@@ -6225,7 +5909,7 @@ void CvPlot::setResourceType(ResourceTypes eNewValue, int iResourceNum, bool bFo
 
 		}
 
-		m_eResourceType = eNewValue; // !!! Here is where we actually change the value
+		m_eResourceType = (char)eNewValue; // !!! Here is where we actually change the value
 
 		setNumResource(iResourceNum);
 
@@ -6262,7 +5946,7 @@ int CvPlot::getNumResource() const
 //	--------------------------------------------------------------------------------
 void CvPlot::setNumResource(int iNum)
 {
-	m_iResourceNum = iNum;
+	m_iResourceNum = (char)iNum;
 	CvAssert(getNumResource() >= 0);
 	FAssertMsg(getResourceType() == NO_RESOURCE || m_iResourceNum > 0, "If a plot contains a Resource it should always have a quantity of at least 1.");
 }
@@ -6350,11 +6034,7 @@ ImprovementTypes CvPlot::getImprovementTypeNeededToImproveResource(PlayerTypes e
 	ImprovementTypes eImprovementNeeded = NO_IMPROVEMENT;
 
 	// see if we can improve the resource
-#ifdef AUI_WARNING_FIXES
-	for (uint iBuildIndex = 0; iBuildIndex < GC.getNumBuildInfos(); iBuildIndex++)
-#else
 	for(int iBuildIndex = 0; iBuildIndex < GC.getNumBuildInfos(); iBuildIndex++)
-#endif
 	{
 		BuildTypes eBuild = (BuildTypes) iBuildIndex;
 		CvBuildInfo* pBuildInfo = GC.getBuildInfo(eBuild);
@@ -6413,9 +6093,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 
 	if(eOldImprovement != eNewValue)
 	{
-#ifdef AUI_PLOT_FIX_PILLAGED_PLOT_ON_NEW_IMPROVEMENT
 		SetImprovementPillaged(false);
-#endif
 		PlayerTypes owningPlayerID = getOwner();
 		if(eOldImprovement != NO_IMPROVEMENT)
 		{
@@ -6450,11 +6128,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 				// Maintenance change!
 				if(MustPayMaintenanceHere(owningPlayerID))
 				{
-#ifdef AUI_WARNING_FIXES
-					GET_PLAYER(owningPlayerID).GetTreasury()->ChangeBaseImprovementGoldMaintenance(-oldImprovementEntry.GetGoldMaintenance());
-#else
 					GET_PLAYER(owningPlayerID).GetTreasury()->ChangeBaseImprovementGoldMaintenance(-GC.getImprovementInfo(getImprovementType())->GetGoldMaintenance());
-#endif
 				}
 
 				// Siphon resource changes
@@ -6484,18 +6158,14 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 				// Maintenance change!
 				if(MustPayMaintenanceHere(GetPlayerResponsibleForImprovement()))
 				{
-#ifdef AUI_WARNING_FIXES
-					GET_PLAYER(GetPlayerResponsibleForImprovement()).GetTreasury()->ChangeBaseImprovementGoldMaintenance(-oldImprovementEntry.GetGoldMaintenance());
-#else
 					GET_PLAYER(GetPlayerResponsibleForImprovement()).GetTreasury()->ChangeBaseImprovementGoldMaintenance(-GC.getImprovementInfo(getImprovementType())->GetGoldMaintenance());
-#endif
 				}
 
 				SetPlayerResponsibleForImprovement(NO_PLAYER);
 			}
 		}
 
-		m_eImprovementType = eNewValue;
+		m_eImprovementType = (char)eNewValue;
 
 		if(getImprovementType() == NO_IMPROVEMENT)
 		{
@@ -6510,18 +6180,10 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 
 		setUpgradeProgress(0);
 
-#ifndef AUI_PLOT_FIX_PILLAGED_PLOT_ON_NEW_IMPROVEMENT
-		// make sure this plot is not disabled
-		SetImprovementPillaged(false);
-#endif
 
 		for(iI = 0; iI < MAX_TEAMS; ++iI)
 		{
-#ifdef AUI_PLOT_OBSERVER_SEE_ALL_PLOTS
-			if (iI == OBSERVER_TEAM || GET_TEAM((TeamTypes)iI).isAlive())
-#else
 			if(GET_TEAM((TeamTypes)iI).isAlive())
-#endif
 			{
 				if(isVisible((TeamTypes)iI))
 				{
@@ -6627,9 +6289,6 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 						if(GC.getResourceInfo(eResource)->getResourceUsage() == RESOURCEUSAGE_LUXURY)
 						{
 							owningPlayer.DoUpdateHappiness();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-							owningPlayer.doSelfConsistencyCheckAllCities();
-#endif
 						}
 					}
 				}
@@ -6668,9 +6327,6 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 						if(GC.getResourceInfo(eResource)->getResourceUsage() == RESOURCEUSAGE_LUXURY)
 						{
 							owningPlayer.DoUpdateHappiness();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-							owningPlayer.doSelfConsistencyCheckAllCities();
-#endif
 						}
 					}
 				}
@@ -6836,8 +6492,8 @@ void CvPlot::SetWorldAnchor(GenericWorldAnchorTypes eAnchor, int iData1)
 	GenericWorldAnchorTypes eOldAnchor = (GenericWorldAnchorTypes) m_eWorldAnchor;
 
 	// Set the new anchor
-	m_eWorldAnchor = eAnchor;
-	m_cWorldAnchorData = iData1;
+	m_eWorldAnchor = (char)eAnchor;
+	m_cWorldAnchorData = (char)iData1;
 
 	// Remove old
 	if(eOldAnchor != NO_WORLD_ANCHOR)
@@ -6879,11 +6535,7 @@ void CvPlot::setRouteType(RouteTypes eNewValue)
 				// Maintenance change!
 				if(MustPayMaintenanceHere(getOwner()))
 				{
-#ifdef AUI_WARNING_FIXES
-					GET_PLAYER(getOwner()).GetTreasury()->ChangeBaseImprovementGoldMaintenance(-oldRouteInfo.GetGoldMaintenance());
-#else
 					GET_PLAYER(getOwner()).GetTreasury()->ChangeBaseImprovementGoldMaintenance(-GC.getRouteInfo(getRouteType())->GetGoldMaintenance());
-#endif
 				}
 
 				// Update the amount of a Resource used up by a Route which was previously here
@@ -6916,7 +6568,7 @@ void CvPlot::setRouteType(RouteTypes eNewValue)
 		}
 
 		// Route switch here!
-		m_eRouteType = eNewValue;
+		m_eRouteType = (char)eNewValue;
 
 		// Apply new effects
 		if(isOwned() && eNewValue != NO_ROUTE && !isCity())
@@ -6950,11 +6602,7 @@ void CvPlot::setRouteType(RouteTypes eNewValue)
 
 		for(iI = 0; iI < MAX_TEAMS; ++iI)
 		{
-#ifdef AUI_PLOT_OBSERVER_SEE_ALL_PLOTS
-			if (iI == OBSERVER_TEAM || GET_TEAM((TeamTypes)iI).isAlive())
-#else
 			if(GET_TEAM((TeamTypes)iI).isAlive())
-#endif
 			{
 				if(isVisible((TeamTypes)iI))
 				{
@@ -6980,11 +6628,7 @@ void CvPlot::SetRoutePillaged(bool bPillaged)
 	{
 		for(int iI = 0; iI < MAX_TEAMS; ++iI)
 		{
-#ifdef AUI_PLOT_OBSERVER_SEE_ALL_PLOTS
-			if (iI == OBSERVER_TEAM || (GET_TEAM((TeamTypes)iI).isAlive() && GC.getGame().getActiveTeam() == (TeamTypes)iI))
-#else
 			if(GET_TEAM((TeamTypes)iI).isAlive() && GC.getGame().getActiveTeam() == (TeamTypes)iI)
-#endif
 			{
 				if(isVisible((TeamTypes)iI))
 				{
@@ -7043,7 +6687,7 @@ PlayerTypes CvPlot::GetPlayerThatBuiltImprovement() const
 /// Who built this Improvement?  Could be NO_PLAYER
 void CvPlot::SetPlayerThatBuiltImprovement(PlayerTypes eBuilder)
 {
-	m_ePlayerBuiltImprovement = eBuilder;
+	m_ePlayerBuiltImprovement = (char)eBuilder;
 }
 
 //	--------------------------------------------------------------------------------
@@ -7059,7 +6703,7 @@ void CvPlot::SetPlayerResponsibleForImprovement(PlayerTypes eNewValue)
 {
 	if(GetPlayerResponsibleForImprovement() != eNewValue)
 	{
-		m_ePlayerResponsibleForImprovement = eNewValue;
+		m_ePlayerResponsibleForImprovement = (char)eNewValue;
 	}
 }
 
@@ -7076,7 +6720,7 @@ void CvPlot::SetPlayerResponsibleForRoute(PlayerTypes eNewValue)
 {
 	if(GetPlayerResponsibleForRoute() != eNewValue)
 	{
-		m_ePlayerResponsibleForRoute = eNewValue;
+		m_ePlayerResponsibleForRoute = (char)eNewValue;
 	}
 }
 
@@ -7089,7 +6733,7 @@ PlayerTypes CvPlot::GetPlayerThatClearedBarbCampHere() const
 //	--------------------------------------------------------------------------------
 void CvPlot::SetPlayerThatClearedBarbCampHere(PlayerTypes eNewValue)
 {
-	m_ePlayerThatClearedBarbCampHere = eNewValue;
+	m_ePlayerThatClearedBarbCampHere = (char)eNewValue;
 }
 
 
@@ -7222,13 +6866,7 @@ void CvPlot::setPlotCity(CvCity* pNewValue)
 				// Maintenance change!
 				if(MustPayMaintenanceHere(getOwner()))
 				{
-#ifdef AUI_WARNING_FIXES
-					CvRouteInfo* pRouteInfo = GC.getRouteInfo(getRouteType());
-					if (pRouteInfo)
-						GET_PLAYER(getOwner()).GetTreasury()->ChangeBaseImprovementGoldMaintenance(pRouteInfo->GetGoldMaintenance());
-#else
 					GET_PLAYER(getOwner()).GetTreasury()->ChangeBaseImprovementGoldMaintenance(GC.getRouteInfo(getRouteType())->GetGoldMaintenance());
-#endif
 				}
 			}
 
@@ -7272,13 +6910,7 @@ void CvPlot::setPlotCity(CvCity* pNewValue)
 				// Maintenance change!
 				if(MustPayMaintenanceHere(getOwner()))
 				{
-#ifdef AUI_WARNING_FIXES
-					CvRouteInfo* pRouteInfo = GC.getRouteInfo(getRouteType());
-					if (pRouteInfo)
-						GET_PLAYER(getOwner()).GetTreasury()->ChangeBaseImprovementGoldMaintenance(-pRouteInfo->GetGoldMaintenance());
-#else
 					GET_PLAYER(getOwner()).GetTreasury()->ChangeBaseImprovementGoldMaintenance(-GC.getRouteInfo(getRouteType())->GetGoldMaintenance());
-#endif
 				}
 			}
 
@@ -7369,9 +7001,6 @@ void CvPlot::updateWorkingCity()
 			{
 				// Re-add citizen somewhere else
 				pOldWorkingCity->GetCityCitizens()->DoAddBestCitizenFromUnassigned();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-				pOldWorkingCity->GetCityCitizens()->DoSelfConsistencyCheck();
-#endif
 			}
 		}
 		else
@@ -7422,7 +7051,7 @@ int CvPlot::getReconCount() const
 //	--------------------------------------------------------------------------------
 void CvPlot::changeReconCount(int iChange)
 {
-	m_iReconCount = (m_iReconCount + iChange);
+	m_iReconCount = (char)((m_iReconCount + iChange));
 	CvAssert(getReconCount() >= 0);
 }
 
@@ -7437,17 +7066,13 @@ int CvPlot::getRiverCrossingCount() const
 //	--------------------------------------------------------------------------------
 void CvPlot::changeRiverCrossingCount(int iChange)
 {
-	m_iRiverCrossingCount = (m_iRiverCrossingCount + iChange);
+	m_iRiverCrossingCount = (char)((m_iRiverCrossingCount + iChange));
 	CvAssert(getRiverCrossingCount() >= 0);
 }
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-int* CvPlot::getYield()
-#else
 short* CvPlot::getYield()
-#endif
 {
 	return m_aiYield;
 }
@@ -7505,7 +7130,6 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 	if(isLake())
 	{
 		iYield += kYield.getLakeChange();
-#ifdef NQ_LAKE_BELIEF_BONUSES
 		if (pWorkingCity != NULL)
 		{
 			const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, pWorkingCity->getOwner());
@@ -7518,7 +7142,6 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 				}
 			}
 		}
-#endif
 	}
 
 	if(!bIgnoreFeature)
@@ -7546,11 +7169,7 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 			if(pWorkingCity != NULL && eMajority != NO_RELIGION)
 			{
 				const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, pWorkingCity->getOwner());
-#ifdef NQ_LAKE_BELIEF_BONUSES
 				if(pReligion && getFeatureType() != FEATURE_ICE)
-#else
-				if(pReligion)
-#endif
 				{
 					int iReligionChange = pReligion->m_Beliefs.GetFeatureYieldChange(getFeatureType(), eYield);
 					if (eSecondaryPantheon != NO_BELIEF)
@@ -7683,11 +7302,7 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 	ResourceTypes eResource;
 	int iBestYield;
 	int iYield;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	CvImprovementEntry* pImprovement = GC.getImprovementInfo(eImprovement);
 	if (!pImprovement)
@@ -7773,11 +7388,7 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 		{
 			eRouteType = eAssumeThisRoute;
 		}
-#ifdef AUI_PLOT_FIX_IMPROVEMENT_YIELD_CHANGES_CATCH_PILLAGED_ROUTE
-		else if (!IsRoutePillaged())
-#else
 		else
-#endif
 		{
 			eRouteType = getRouteType();
 		}
@@ -7855,7 +7466,6 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 			const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, pWorkingCity->getOwner());
 			if(pReligion)
 			{
-#ifdef WEEVEE_EARTH_MOTHER_NERF
 				BeliefTypes pBelief = NO_BELIEF;
 				for(int iI = 0; iI < pReligion->m_Beliefs.GetNumBeliefs(); iI++)
 				{
@@ -7881,13 +7491,9 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 				{
 					iReligionChange += pReligion->m_Beliefs.GetImprovementYieldChange(eImprovement, eYield);
 				}
-#else
-				int iReligionChange = pReligion->m_Beliefs.GetImprovementYieldChange(eImprovement, eYield);
-#endif
 				BeliefTypes eSecondaryPantheon = pWorkingCity->GetCityReligions()->GetSecondaryReligionPantheonBelief();
 				if (eSecondaryPantheon != NO_BELIEF)
 				{
-#ifdef WEEVEE_EARTH_MOTHER_NERF
 					if (eSecondaryPantheon == (BeliefTypes)GC.getInfoTypeForString("BELIEF_EARTH_MOTHER", true))
 					{
 						if(getResourceType(GET_PLAYER(ePlayer).getTeam()) != NO_RESOURCE)
@@ -7899,9 +7505,6 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 					{
 						iReligionChange += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetImprovementYieldChange(eImprovement, eYield);
 					}
-#else
-					iReligionChange += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetImprovementYieldChange(eImprovement, eYield);
-#endif
 				}
 				iYield += iReligionChange;
 			}
@@ -7922,9 +7525,7 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 	PlayerTypes ePlayer = NO_PLAYER;
 	bool bCity = false;
 	int iYield = 0;
-#ifdef STRATEGICS_REVEAL
 	bool bStratReveal = GC.getGame().isOption("GAMEOPTION_STRAT_REVEAL");
-#endif
 
 	const CvYieldInfo& kYield = *GC.getYieldInfo(eYield);
 
@@ -7971,15 +7572,6 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 		iYield += iCultureBoost;
 		if(eYield == YIELD_CULTURE)
 		{
-			/* CvImprovementEntry* pImprovement = GC.getImprovementInfo(eImprovement);
-			if(pImprovement && pImprovement->GetYieldChange(YIELD_CULTURE) > 0)
-			{
-				int iAdjacentCulture = pImprovement->GetCultureAdjacentSameType();
-				if(iAdjacentCulture > 0)
-				{
-					iYield += ComputeCultureFromAdjacentImprovement(*pImprovement, eImprovement);
-				}
-			} */
 			if(getOwner() != NO_PLAYER)
 			{
 				iYield += GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_EXTRA_CULTURE_FROM_IMPROVEMENTS);
@@ -8090,7 +7682,6 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 		}
 		// NQMP GJS - mountain science yield end
 
-#ifdef NQ_ALLOW_BUILDING_HILL_YIELD_CHANGES
 		if (isHills())
 		{
 			if (NULL != pWorkingCity)
@@ -8098,7 +7689,6 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 				iYield += pWorkingCity->getHillYieldChangesFromBuildings(eYield);
 			}
 		}
-#endif
 
 		// Extra yield for features
 		if(getFeatureType() != NO_FEATURE)
@@ -8146,7 +7736,6 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 					{
 						iYield += pWorkingCity->GetResourceExtraYield(eResource, eYield);
 						// this is so hacky i should be sent to prison but this is a 15 year old game so i am not concerned about technical debt -- ashwin
-#ifdef STRATEGICS_REVEAL
 						if(bStratReveal)
 							// all the enums get loaded in the XML, but (YieldTypes)1 is production
 							if(eYield == (YieldTypes)1)
@@ -8157,7 +7746,6 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 								else if(eResource == (ResourceTypes) 1 && !GET_TEAM(eTeam).GetTeamTechs()->HasTech((TechTypes)2))
 									iYield--;
 							}
-#endif
 					}
 
 					// Extra yield from Trait
@@ -8180,17 +7768,12 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 
 	if(bCity)
 	{
-#ifdef NQM_YIELD_MIN_CITY_ON_HILLS_ADJUST
 		int iMinCityYield = kYield.getMinCity();
 		if (isHills())
 		{
 			iMinCityYield += kYield.getMinCityOnHillsAdjust();
 		}
 		iYield = MAX(iYield, iMinCityYield);
-#else
-		iYield = std::max(iYield, kYield.getMinCity());
-#endif
-#ifndef AUI_PLOT_FIX_CITY_YIELD_CHANGE_RELOCATED
 		// Mod for Player; used for Policies and such
 		int iTemp = GET_PLAYER(getOwner()).GetCityYieldChange(eYield);	// In hundreds - will be added to capitalYieldChange below
 
@@ -8244,7 +7827,6 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 		}
 
 		iYield += (iTemp / 100);
-#endif
 	}
 
 	iYield += GC.getGame().getPlotExtraYield(m_iX, m_iY, eYield);
@@ -8265,14 +7847,12 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 			{
 				iYield += kYield.getGoldenAgeYield();
 			}
-#ifdef NQ_GOLDEN_PILGRIMAGE
 			// this is super hacky, I am a bad person and I should feel bad...
 			if (eYield == YIELD_FAITH && calculateYield(YIELD_GOLD, bDisplay) > 0)
 			{
 				iYield += GET_PLAYER(ePlayer).GetPlayerTraits()->GetGoldenAgeTileBonusFaith();
 			}
 //int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUpgrade, PlayerTypes ePlayer) const
-#endif
 		}
 	}
 
@@ -8334,9 +7914,6 @@ void CvPlot::updateYield()
 				}
 
 				// JON: New City Citizens AI shoulud update here 08/17/09
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-				pWorkingCity->GetCityCitizens()->DoSelfConsistencyCheck();
-#endif
 			}
 
 			bChange = true;
@@ -8430,7 +8007,7 @@ void CvPlot::changePlayerCityRadiusCount(PlayerTypes eIndex, int iChange)
 
 	if(0 != iChange)
 	{
-		m_aiPlayerCityRadiusCount[eIndex] += iChange;
+		m_aiPlayerCityRadiusCount[eIndex] = (char)(m_aiPlayerCityRadiusCount[eIndex] + iChange);
 		CvAssert(getPlayerCityRadiusCount(eIndex) >= 0);
 	}
 }
@@ -8450,7 +8027,7 @@ PlotVisibilityChangeResult CvPlot::changeVisibilityCount(TeamTypes eTeam, int iC
 	{
 		bOldVisible = isVisible(eTeam);
 
-		m_aiVisibilityCount[eTeam] += iChange;
+		m_aiVisibilityCount[eTeam] = (short)(m_aiVisibilityCount[eTeam] + iChange);
 		CvAssertFmt(m_aiVisibilityCount[eTeam]>=0, "Changing plot X:%d, Y:%d to a negative visibility", getX(), getY());
 		if (m_aiVisibilityCount[eTeam] < 0)
 			m_aiVisibilityCount[eTeam] = 0;
@@ -8483,9 +8060,7 @@ PlotVisibilityChangeResult CvPlot::changeVisibilityCount(TeamTypes eTeam, int iC
 					{
 						updateSymbols();
 						updateFog(true);
-#ifndef AUI_PLOT_FIX_RESPONSIVE_VISIBILITY_UPDATE
 						updateVisibility();
-#endif
 					}
 				}
 
@@ -8516,11 +8091,7 @@ PlotVisibilityChangeResult CvPlot::changeVisibilityCount(TeamTypes eTeam, int iC
 				}
 
 				// If there are any Units here, meet their owners
-#ifdef AUI_WARNING_FIXES
-				for (uint iUnitLoop = 0; iUnitLoop < getNumUnits(); iUnitLoop++)
-#else
 				for(int iUnitLoop = 0; iUnitLoop < getNumUnits(); iUnitLoop++)
-#endif
 				{
 					// If the AI spots a human Unit, don't meet - wait for the human to find the AI
 					CvUnit* loopUnit = getUnitByIndex(iUnitLoop);
@@ -8557,9 +8128,7 @@ PlotVisibilityChangeResult CvPlot::changeVisibilityCount(TeamTypes eTeam, int iC
 			if(eTeam == GC.getGame().getActiveTeam())
 			{
 				//updateFog();
-#ifndef AUI_PLOT_FIX_RESPONSIVE_VISIBILITY_UPDATE
 				updateVisibility();
-#endif
 				updateCenterUnit();
 			}
 		}
@@ -8640,7 +8209,7 @@ bool CvPlot::setRevealedOwner(TeamTypes eTeam, PlayerTypes eNewValue)
 
 	if(getRevealedOwner(eTeam, false) != eNewValue)
 	{
-		m_aiRevealedOwner[eTeam] = eNewValue;
+		m_aiRevealedOwner[eTeam] = (char)eNewValue;
 
 		// Let the team know we've found someone (if eNewValue IS someone)
 		if(eNewValue != NO_PLAYER)
@@ -8905,9 +8474,6 @@ bool CvPlot::setRevealed(TeamTypes eTeam, bool bNewValue, bool bTerrainOnly, Tea
 								}
 
 								playerI.DoUpdateHappiness();
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-								playerI.doSelfConsistencyCheckAllCities();
-#endif
 
 								// Add World Anchor
 								if(eTeam == eActiveTeam)
@@ -9018,10 +8584,6 @@ bool CvPlot::setRevealed(TeamTypes eTeam, bool bNewValue, bool bTerrainOnly, Tea
 					if(eTeam == eActiveTeam)
 					{
 						bool bDontShowRewardPopup = GC.GetEngineUserInterface()->IsOptionNoRewardPopups();
-#ifdef AUI_PLOT_OBSERVER_NO_NW_POPUPS
-						if (eTeam == OBSERVER_TEAM)
-							bDontShowRewardPopup = true;
-#endif
 
 						// Popup (no MP)
 						if(!GC.getGame().isNetworkMultiPlayer() && !bDontShowRewardPopup)	// KWG: candidate for !GC.getGame().isOption(GAMEOPTION_SIMULTANEOUS_TURNS)
@@ -9259,29 +8821,14 @@ bool CvPlot::isAdjacentNonrevealed(TeamTypes eTeam) const
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_ASTAR_FIX_MAXIMIZE_EXPLORE_CONSIDER_2ND_RING_NONREVEALED
-int CvPlot::getNumNonrevealedInRange(TeamTypes eTeam, int iRange) const
-#else
 int CvPlot::getNumAdjacentNonrevealed(TeamTypes eTeam) const
-#endif
 {
 	CvPlot* pAdjacentPlot;
 	int iCount = 0;
 
-#ifdef AUI_ASTAR_FIX_MAXIMIZE_EXPLORE_CONSIDER_2ND_RING_NONREVEALED
-	int iMaxDX, iDX;
-	for (int iDY = -iRange; iDY <= iRange; iDY++)
-	{
-		iMaxDX = iRange - MAX(0, iDY);
-		for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pAdjacentPlot = plotXY(getX(), getY(), iDX, iDY);
-#else
 	for(int i = 0; i < NUM_DIRECTION_TYPES; ++i)
 	{
 		pAdjacentPlot = plotDirection(getX(), getY(), ((DirectionTypes)i));
-#endif
 
 		if(pAdjacentPlot != NULL)
 		{
@@ -9291,9 +8838,6 @@ int CvPlot::getNumAdjacentNonrevealed(TeamTypes eTeam) const
 			}
 		}
 	}
-#ifdef AUI_ASTAR_FIX_MAXIMIZE_EXPLORE_CONSIDER_2ND_RING_NONREVEALED
-	}
-#endif
 
 	return iCount;
 }
@@ -9333,7 +8877,7 @@ bool CvPlot::setRevealedImprovementType(TeamTypes eTeam, ImprovementTypes eNewVa
 	ImprovementTypes eOldImprovementType = getRevealedImprovementType(eTeam);
 	if(eOldImprovementType != eNewValue)
 	{
-		m_aeRevealedImprovementType[eTeam] = eNewValue;
+		m_aeRevealedImprovementType[eTeam] = (short)eNewValue;
 		if(eTeam == GC.getGame().getActiveTeam())
 		{
 			updateSymbols();
@@ -9391,7 +8935,7 @@ bool CvPlot::setRevealedRouteType(TeamTypes eTeam, RouteTypes eNewValue)
 		{
 			setLayoutDirty(true);
 		}
-		m_aeRevealedRouteType[eTeam] = eNewValue;
+		m_aeRevealedRouteType[eTeam] = (short)eNewValue;
 		return true;
 	}
 	return false;
@@ -9461,13 +9005,8 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 	{
 		if(NULL == m_paiBuildProgress)
 		{
-#ifdef AUI_WARNING_FIXES
-			m_paiBuildProgress = FNEW(int[GC.getNumBuildInfos()], c_eCiv5GameplayDLL, 0);
-			for (uint iI = 0; iI < GC.getNumBuildInfos(); ++iI)
-#else
 			m_paiBuildProgress = FNEW(short[GC.getNumBuildInfos()], c_eCiv5GameplayDLL, 0);
 			for(int iI = 0; iI < GC.getNumBuildInfos(); ++iI)
-#endif
 			{
 				m_paiBuildProgress[iI] = 0;
 			}
@@ -9479,11 +9018,11 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 			if (eImprovement != m_eImprovementTypeUnderConstruction)
 			{
 				SilentlyResetAllBuildProgress();
-				m_eImprovementTypeUnderConstruction = eImprovement;
+				m_eImprovementTypeUnderConstruction = (char)eImprovement;
 			}
 		}
 
-		m_paiBuildProgress[eBuild] += iChange;
+		m_paiBuildProgress[eBuild] = (short)(m_paiBuildProgress[eBuild] + iChange);
 		CvAssert(getBuildProgress(eBuild) >= 0);
 
 		if(getBuildProgress(eBuild) >= getBuildTime(eBuild, ePlayer))
@@ -9612,9 +9151,7 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 
 					if(iProduction > 0)
 					{
-#ifdef ENHANCED_GRAPHS
 						GET_PLAYER(pCity->getOwner()).ChangeNumChops(iProduction);
-#endif
 						pCity->changeFeatureProduction(iProduction);
 						if(pCity->getOwner() == GC.getGame().getActivePlayer())
 						{
@@ -9622,7 +9159,6 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 							GC.GetEngineUserInterface()->AddCityMessage(0, pCity->GetIDInfo(), pCity->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), strBuffer);
 						}
 					}
-#ifdef NQ_FOOD_FROM_CHOPS
 					int iFood = getFeatureFood(eBuild, ePlayer, &pCity);
 					if (iFood > 0)
 					{
@@ -9633,7 +9169,6 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 							GC.GetEngineUserInterface()->AddCityMessage(0, pCity->GetIDInfo(), pCity->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), strBuffer);
 						}
 					}
-#endif
 					setFeatureType(NO_FEATURE);
 				}
 			}
@@ -9772,7 +9307,7 @@ void CvPlot::changeInvisibleVisibilityCount(TeamTypes eTeam, InvisibleTypes eInv
 	{
 		bOldInvisibleVisible = isInvisibleVisible(eTeam, eInvisible);
 
-		m_apaiInvisibleVisibilityCount[eTeam][eInvisible] = (m_apaiInvisibleVisibilityCount[eTeam][eInvisible] + iChange);
+		m_apaiInvisibleVisibilityCount[eTeam][eInvisible] = (short)((m_apaiInvisibleVisibilityCount[eTeam][eInvisible] + iChange));
 
 		CvAssertFmt(m_apaiInvisibleVisibilityCount[eTeam][eInvisible] >= 0, "Invisible Visibility going negative for %d, %d", m_iX, m_iY);
 
@@ -9875,31 +9410,18 @@ CvUnit* CvPlot::getLayerUnit(int iIndex, int iLayerID /*= -1*/) const
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-uint CvPlot::getNumUnits() const
-#else
 int CvPlot::getNumUnits() const
-#endif
 {
 	return m_units.getLength();
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-uint CvPlot::GetNumCombatUnits() const
-{
-	uint iCount = 0;
-
-	const IDInfo* pUnitNode;
-	const CvUnit* pLoopUnit;
-#else
 int CvPlot::GetNumCombatUnits()
 {
 	int iCount = 0;
 
 	IDInfo* pUnitNode;
 	CvUnit* pLoopUnit;
-#endif
 
 	pUnitNode = headUnitNode();
 
@@ -9920,11 +9442,7 @@ int CvPlot::GetNumCombatUnits()
 
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-CvUnit* CvPlot::getUnitByIndex(uint iIndex) const
-#else
 CvUnit* CvPlot::getUnitByIndex(int iIndex) const
-#endif
 {
 	const IDInfo* pUnitNode;
 
@@ -9995,10 +9513,6 @@ void CvPlot::addUnit(CvUnit* pUnit, bool bUpdate)
 		m_units.insertAtEnd(&unitIDInfo);
 	}
 
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	if (pUnit->getTeam() != getTeam() && getWorkingCity())
-		getWorkingCity()->GetCityCitizens()->DoSelfConsistencyCheck();
-#endif
 
 	if(bUpdate)
 	{
@@ -10020,10 +9534,6 @@ void CvPlot::removeUnit(CvUnit* pUnit, bool bUpdate)
 		{
 			CvAssertMsg(GetPlayerUnit(*pUnitNode)->at(getX(), getY()), "The current unit instance is expected to be at getX_INLINE and getY_INLINE");
 			m_units.deleteNode(pUnitNode);
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-			if (pUnit->getTeam() != getTeam() && getWorkingCity())
-				getWorkingCity()->GetCityCitizens()->DoSelfConsistencyCheck();
-#endif
 			break;
 		}
 		else
@@ -10032,11 +9542,7 @@ void CvPlot::removeUnit(CvUnit* pUnit, bool bUpdate)
 		}
 	}
 
-#ifdef AUI_WARNING_FIXES
-	GC.getMap().plotManager().RemoveUnit(pUnit->GetIDInfo(), m_iX, m_iY, MAX_UNSIGNED_INT);
-#else
-	GC.getMap().plotManager().RemoveUnit(pUnit->GetIDInfo(), m_iX, m_iY, -1);
-#endif
+	GC.getMap().plotManager().RemoveUnit(pUnit->GetIDInfo(), m_iX, m_iY, (uint)-1);
 
 	if(bUpdate)
 	{
@@ -10132,12 +9638,7 @@ void CvPlot::setScriptData(const char* szNewValue)
 void CvPlot::processArea(CvArea* pArea, int iChange)
 {
 	CvCity* pCity;
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-	int iJ;
-#else
 	int iI, iJ;
-#endif
 
 	pArea->changeNumTiles(iChange);
 
@@ -10291,22 +9792,18 @@ void CvPlot::read(FDataStream& kStream)
 	kStream >> m_ePlotType;
 	kStream >> m_eTerrainType;
 	if (uiVersion >= 3)
-		m_eFeatureType = (FeatureTypes) CvInfosSerializationHelper::ReadHashed(kStream);
+		m_eFeatureType = (char)CvInfosSerializationHelper::ReadHashed(kStream);
 	else
 	{
 		kStream >> m_eFeatureType;
-#ifdef AUI_WARNING_FIXES
-		if ((uint)m_eFeatureType >= GC.getNumFeatureInfos())
-#else
 		if ((int)m_eFeatureType >= GC.getNumFeatureInfos())
-#endif
 			m_eFeatureType = NO_FEATURE;
 	}
-	m_eResourceType = (ResourceTypes) CvInfosSerializationHelper::ReadHashed(kStream);
+	m_eResourceType = (char)((ResourceTypes) CvInfosSerializationHelper::ReadHashed(kStream));
 
 	if(uiVersion >= 5)
 	{
-		m_eImprovementType = (ImprovementTypes) CvInfosSerializationHelper::ReadHashed(kStream);
+		m_eImprovementType = (char)((ImprovementTypes) CvInfosSerializationHelper::ReadHashed(kStream));
 	}
 	else
 	{
@@ -10319,7 +9816,7 @@ void CvPlot::read(FDataStream& kStream)
 
 	if (uiVersion >= 7)
 	{
-		m_eImprovementTypeUnderConstruction = (ImprovementTypes)CvInfosSerializationHelper::ReadHashed(kStream);
+		m_eImprovementTypeUnderConstruction = (char)((ImprovementTypes)CvInfosSerializationHelper::ReadHashed(kStream));
 	}
 	else
 	{
@@ -10388,7 +9885,7 @@ void CvPlot::read(FDataStream& kStream)
 	if (uiVersion >= 6)
 	{
 		for(uint i = 0; i < REALLY_MAX_TEAMS; i++)
-			m_aeRevealedImprovementType[i] = (ImprovementTypes) CvInfosSerializationHelper::ReadHashed(kStream);
+			m_aeRevealedImprovementType[i] = (short)((ImprovementTypes) CvInfosSerializationHelper::ReadHashed(kStream));
 	}
 	else
 	{
@@ -10421,11 +9918,7 @@ void CvPlot::read(FDataStream& kStream)
 	if(iCount > 0)
 	{
 		const int iNumBuildInfos = GC.getNumBuildInfos();
-#ifdef AUI_WARNING_FIXES
-		m_paiBuildProgress = FNEW(int[iNumBuildInfos], c_eCiv5GameplayDLL, 0);
-#else
 		m_paiBuildProgress = FNEW(short[iNumBuildInfos], c_eCiv5GameplayDLL, 0);
-#endif
 		ZeroMemory(m_paiBuildProgress, sizeof(short) * iNumBuildInfos);
 		
 		BuildArrayHelpers::Read(kStream, m_paiBuildProgress);
@@ -10650,11 +10143,7 @@ void CvPlot::updateLayout(bool bDebug)
 	if(eThisImprovement == NO_IMPROVEMENT && getAnyBuildProgress() && eFOWMode == FOGOFWARMODE_OFF)
 	{
 		// see if we are improving the tile
-#ifdef AUI_WARNING_FIXES
-		for (uint iBuildIndex = 0; iBuildIndex < GC.getNumBuildInfos(); iBuildIndex++)
-#else
 		for(int iBuildIndex = 0; iBuildIndex < GC.getNumBuildInfos(); iBuildIndex++)
-#endif
 		{
 			BuildTypes eBuild = (BuildTypes)iBuildIndex;
 			CvBuildInfo* build = GC.getBuildInfo(eBuild);
@@ -10727,16 +10216,10 @@ void CvPlot::updateLayout(bool bDebug)
 	else
 	{
 		bShowHalfBuilt = false;
-#ifdef AUI_WARNING_FIXES
-		if (getAnyBuildProgress() && eFOWMode == FOGOFWARMODE_OFF)
-		{
-			for (uint iBuildIndex = 0; iBuildIndex < GC.getNumBuildInfos(); iBuildIndex++)
-#else
 		if(eRoute == NO_ROUTE && getAnyBuildProgress() && eFOWMode == FOGOFWARMODE_OFF)
 		{
 			// see if we are improving the tile
 			for(int iBuildIndex = 0; iBuildIndex < GC.getNumBuildInfos(); iBuildIndex++)
-#endif
 			{
 				BuildTypes eBuild = (BuildTypes)iBuildIndex;
 				CvBuildInfo* build = GC.getBuildInfo(eBuild);
@@ -10866,18 +10349,10 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 	if(!isPotentialCityWork())
 		return 0;
 
-#ifdef AUI_PLOT_FIX_GET_YIELD_WITH_BUILD_IGNORE_FEATURE_EXTENDS_TO_CITY
-	CvCity* pCity = getPlotCity();
-	bool bCity = pCity != NULL;
-
-	// Will the build remove the feature?
-	bool bIgnoreFeature = bCity;
-#else
 	bool bCity = false;
 
 	// Will the build remove the feature?
 	bool bIgnoreFeature = false;
-#endif
 	if(getFeatureType() != NO_FEATURE)
 	{
 		if(GC.getBuildInfo(eBuild)->isFeatureRemove(getFeatureType()))
@@ -10898,25 +10373,6 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 		}
 	}
 
-#ifdef AUI_PLOT_FIX_GET_YIELD_WITH_BUILD_IMPROVEMENT_WITH_ROUTE
-	RouteTypes eRoute = (RouteTypes)GC.getBuildInfo(eBuild)->getRoute();
-
-	// If we're not changing the route that's here, use the route that's here already
-	if (eRoute == NO_ROUTE)
-	{
-		if (!IsRoutePillaged() || GC.getBuildInfo(eBuild)->isRepair())
-		{
-			eRoute = getRouteType();
-		}
-	}
-
-	if (eRoute != NO_ROUTE)
-	{
-		CvRouteInfo* pRouteInfo = GC.getRouteInfo(eRoute);
-		if (pRouteInfo)
-			iYield += pRouteInfo->getYieldChange(eYield);
-	}
-#endif
 
 	if(eImprovement != NO_IMPROVEMENT)
 	{
@@ -10944,23 +10400,10 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 			}
 		}
 
-#ifdef AUI_PLOT_FIX_GET_YIELD_WITH_BUILD_IMPROVEMENT_WITH_ROUTE
-		iYield += calculateImprovementYieldChange(eImprovement, eYield, ePlayer, false, eRoute);
-#else
 		iYield += calculateImprovementYieldChange(eImprovement, eYield, ePlayer, false);
-#endif
 
 		if (eYield == YIELD_CULTURE && getOwner() != NO_PLAYER)
 		{
-			/* CvImprovementEntry* pImprovement = GC.getImprovementInfo(eImprovement);
-			if(pImprovement && pImprovement->GetYieldChange(YIELD_CULTURE) > 0)
-			{
-				int iAdjacentCulture = pImprovement->GetCultureAdjacentSameType();
-				if(iAdjacentCulture > 0)
-				{
-					iYield += ComputeCultureFromAdjacentImprovement(*pImprovement, eImprovement);
-				}
-			} */
 
 			iYield += GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_EXTRA_CULTURE_FROM_IMPROVEMENTS);
 			iYield += GET_PLAYER(getOwner()).GetPlayerPolicies()->GetImprovementCultureChange(eImprovement);
@@ -10973,7 +10416,6 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 		}
 	}
 
-#ifndef AUI_PLOT_FIX_GET_YIELD_WITH_BUILD_IMPROVEMENT_WITH_ROUTE
 	RouteTypes eRoute = (RouteTypes)GC.getBuildInfo(eBuild)->getRoute();
 
 	// If we're not changing the route that's here, use the route that's here already
@@ -11000,11 +10442,8 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 			}
 		}
 	}
-#endif
 
-#ifndef AUI_PLOT_FIX_GET_YIELD_WITH_BUILD_IGNORE_FEATURE_EXTENDS_TO_CITY
 	CvCity* pCity = getPlotCity();
-#endif
 
 	if(ePlayer != NO_PLAYER)
 	{
@@ -11077,7 +10516,6 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 			}
 		}
 
-#ifdef NQ_ALLOW_BUILDING_HILL_YIELD_CHANGES
 		if (isHills())
 		{
 			if (NULL != pWorkingCity)
@@ -11085,14 +10523,9 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 				iYield += pWorkingCity->getHillYieldChangesFromBuildings(eYield);
 			}
 		}
-#endif
 
 		// Worked Feature extra yield (e.g. University bonus)
-#ifdef AUI_PLOT_FIX_GET_YIELD_WITH_BUILD_IGNORE_FEATURE_EXTENDS_TO_CITY
-		if (getFeatureType() != NO_FEATURE && !bIgnoreFeature)
-#else
 		if(getFeatureType() != NO_FEATURE)
-#endif
 		{
 			if(pWorkingCity != NULL)
 				iYield += pWorkingCity->GetFeatureExtraYield(getFeatureType(), eYield);
@@ -11136,9 +10569,6 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 
 	if(bCity)
 	{
-#ifdef AUI_PLOT_FIX_CITY_YIELD_CHANGE_RELOCATED
-		iYield = MAX(iYield, kYield.getMinCity());
-#else
 		iYield = std::max(iYield, kYield.getMinCity());
 
 		// Mod for Player; used for Policies and such
@@ -11161,7 +10591,6 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 		}
 
 		iYield += (iTemp / 100);
-#endif
 	}
 
 	iYield += GC.getGame().getPlotExtraYield(m_iX, m_iY, eYield);
@@ -11182,14 +10611,12 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 			{
 				iYield += kYield.getGoldenAgeYield();
 			}
-#ifdef NQ_GOLDEN_PILGRIMAGE
 			// this is super hacky, I am a bad person and I should feel bad...
 			if (eYield == YIELD_FAITH && getYieldWithBuild(eBuild, YIELD_GOLD, bWithUpgrade, ePlayer) > 0)
 			{
 				iYield += GET_PLAYER(ePlayer).GetPlayerTraits()->GetGoldenAgeTileBonusFaith();
 			}
 //int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUpgrade, PlayerTypes ePlayer) const
-#endif
 		}
 	}
 
@@ -11321,25 +10748,17 @@ PlayerTypes CvPlot::GetBuilderAIScratchPadPlayer() const
 //	--------------------------------------------------------------------------------
 void CvPlot::SetBuilderAIScratchPadPlayer(PlayerTypes ePlayer)
 {
-	m_cBuilderAIScratchPadPlayer = ePlayer;
+	m_cBuilderAIScratchPadPlayer = (char)ePlayer;
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-int CvPlot::GetBuilderAIScratchPadTurn() const
-#else
 short CvPlot::GetBuilderAIScratchPadTurn() const
-#endif
 {
 	return m_sBuilderAIScratchPadTurn;
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void CvPlot::SetBuilderAIScratchPadTurn(int sNewTurnValue)
-#else
 void CvPlot::SetBuilderAIScratchPadTurn(short sNewTurnValue)
-#endif
 {
 	m_sBuilderAIScratchPadTurn = sNewTurnValue;
 }
@@ -11357,51 +10776,31 @@ void CvPlot::SetBuilderAIScratchPadRoute(RouteTypes eRoute)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-int CvPlot::GetBuilderAIScratchPadValue() const
-#else
 short CvPlot::GetBuilderAIScratchPadValue() const
-#endif
 {
 	return m_sBuilderAIScratchPadValue;
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void CvPlot::SetBuilderAIScratchPadValue(int sNewValue)
-#else
 void CvPlot::SetBuilderAIScratchPadValue(short sNewValue)
-#endif
 {
 	m_sBuilderAIScratchPadValue = sNewValue;
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-uint CvPlot::GetPlotIndex() const
-#else
 int CvPlot::GetPlotIndex() const
-#endif
 {
 	return GC.getMap().plotNum(getX(),getY());
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-int CvPlot::GetContinentType() const
-#else
 char CvPlot::GetContinentType() const
-#endif
 {
 	return m_cContinentType;
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef AUI_WARNING_FIXES
-void CvPlot::SetContinentType(const int cContinent)
-#else
 void CvPlot::SetContinentType(const char cContinent)
-#endif
 {
 	m_cContinentType = cContinent;
 }
@@ -11599,5 +10998,5 @@ int CvPlot::getFalloutTurns() const
 
 void CvPlot::changeFalloutTurns(int iChange)
 {
-	m_iFalloutTurns += iChange;
+	m_iFalloutTurns = (char)(m_iFalloutTurns + iChange);
 }

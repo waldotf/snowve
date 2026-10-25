@@ -72,9 +72,7 @@ void CvLuaPlot::PushMethods(lua_State* L, int t)
 	Method(GetBuildTurnsLeft);
 	Method(GetBuildTurnsTotal);
 	Method(GetFeatureProduction);
-#ifdef NQ_FOOD_FROM_CHOPS
 	Method(GetFeatureFood);
-#endif
 
 	Method(GetBestDefender);
 	Method(GetSelectedUnit);
@@ -372,13 +370,8 @@ int CvLuaPlot::lSetTerrainType(lua_State* L)
 //bool isNone();
 int CvLuaPlot::lIsNone(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const bool bDoesNotExist = (GetInstance(L, 1, false) == NULL);
-	lua_pushboolean(L, bDoesNotExist ? 1 : 0);
-#else
 	const bool bDoesNotExist = (GetInstance(L, false) == NULL);
 	lua_pushboolean(L, bDoesNotExist);
-#endif
 
 	return 1;
 }
@@ -576,7 +569,6 @@ int CvLuaPlot::lGetFeatureProduction(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-#ifdef NQ_FOOD_FROM_CHOPS
 //------------------------------------------------------------------------------
 //int getFeatureFood(BuildTypes eBuild, TeamTypes eTeam, CyCity* ppCity);
 int CvLuaPlot::lGetFeatureFood(lua_State* L)
@@ -591,7 +583,6 @@ int CvLuaPlot::lGetFeatureFood(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-#endif
 //------------------------------------------------------------------------------
 //CyUnit* getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer, CyUnit* pAttacker, bool bTestAtWar, bool bTestPotentialEnemy, bool bTestCanMove);
 int CvLuaPlot::lGetBestDefender(lua_State* L)
@@ -1683,17 +1674,10 @@ int CvLuaPlot::lGetActiveFogOfWarMode(lua_State* L)
 	{
 	case FOGOFWARMODE_OFF:
 		fow = 2;
-#ifdef AUI_WARNING_FIXES
-		break;
-#else
 	case FOGOFWARMODE_UNEXPLORED:
 		fow = 0;
-#endif
 	case FOGOFWARMODE_NOVIS:
 		fow = 1;
-#ifdef AUI_WARNING_FIXES
-		break;
-#endif
 	}
 
 	lua_pushinteger(L, fow);

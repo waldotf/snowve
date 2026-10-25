@@ -97,19 +97,13 @@ public:
 	int  GetGreatGeneralModifier() const;
 	bool IsGreatGeneralReceivesMovement() const;
 	bool IsEmbarkedUnitReceivesMovement() const; // NQMP GJS - Danish Longship
-#ifdef NQ_ART_OF_WAR_PROMOTION
 	int GetGreatGeneralOnOrAdjacentConfersMovement() const;
-#endif
 	int  GetGreatGeneralCombatModifier() const;
 	int  GetFriendlyLandsModifier() const;
 	int  GetFriendlyLandsAttackModifier() const;
 	int  GetOutsideFriendlyLandsModifier() const;
-#ifdef NQ_GOLDEN_AGE_FOREIGN_ATTACK_BONUS
 	int GetGoldenAgeForeignAttackBonus() const;
-#endif
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 	int GetCombatStrengthNearFriendlyMinor() const;
-#endif
 	int  GetCommandType() const;
 	void SetCommandType(int iNewType);
 
@@ -144,9 +138,7 @@ public:
 	bool IsAmphib() const;
 	bool IsRiver() const;
 	bool IsEnemyRoute() const;
-#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 	bool IsEnemyRouteAura() const;
-#endif
 	bool IsRivalTerritory() const;
 	bool IsMustSetUpToRangedAttack() const;
 	bool IsRangedSupportFire() const;
@@ -191,9 +183,7 @@ public:
 
 
 	bool IsCanHeavyCharge() const;
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 	int GetHeavyChargeDownhill() const;
-#endif
 	bool HasPostCombatPromotions() const;
 	bool ArePostCombatPromotionsExclusive() const;
 
@@ -201,27 +191,6 @@ public:
 	void SetSound(const char* szVal);
 
 	// Arrays
-#ifdef AUI_WARNING_FIXES
-	int GetTerrainAttackPercent(uint i) const;
-	int GetTerrainDefensePercent(uint i) const;
-	int GetFeatureAttackPercent(uint i) const;
-	int GetFeatureDefensePercent(uint i) const;
-	int GetUnitCombatModifierPercent(uint i) const;
-	int GetUnitClassModifierPercent(uint i) const;
-	int GetDomainModifierPercent(uint i) const;
-	int GetFeaturePassableTech(uint i) const;
-	int GetUnitClassAttackModifier(uint i) const;
-	int GetUnitClassDefenseModifier(uint i) const;
-
-	bool GetTerrainDoubleMove(uint i) const;
-	bool GetFeatureDoubleMove(uint i) const;
-	bool GetTerrainImpassable(uint i) const;
-	int  GetTerrainPassableTech(uint i) const;
-	bool GetFeatureImpassable(uint i) const;
-	bool GetUnitCombatClass(uint i) const;
-	bool GetCivilianUnitType(uint i) const;
-	bool IsPostCombatRandomPromotion(uint i) const;
-#else
 	int GetTerrainAttackPercent(int i) const;
 	int GetTerrainDefensePercent(int i) const;
 	int GetFeatureAttackPercent(int i) const;
@@ -241,7 +210,6 @@ public:
 	bool GetUnitCombatClass(int i) const;
 	bool GetCivilianUnitType(int i) const;
 	bool IsPostCombatRandomPromotion(int i) const;
-#endif
 
 protected:
 	int m_iLayerAnimationPath;
@@ -303,19 +271,13 @@ protected:
 	int m_iGreatGeneralModifier;
 	bool m_bGreatGeneralReceivesMovement;
 	bool m_bEmbarkedUnitReceivesMovement; // NQMP GJS - Danish Longship
-#ifdef NQ_ART_OF_WAR_PROMOTION
 	int m_iGreatGeneralOnOrAdjacentConfersMovement;
-#endif
 	int m_iGreatGeneralCombatModifier;
 	int m_iFriendlyLandsModifier;
 	int m_iFriendlyLandsAttackModifier;
 	int m_iOutsideFriendlyLandsModifier;
-#ifdef NQ_GOLDEN_AGE_FOREIGN_ATTACK_BONUS
 	int m_iGoldenAgeForeignAttackBonus;
-#endif
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 	int m_iCombatStrengthNearFriendlyMinor;
-#endif
 	int m_iCommandType;
 	int m_iUpgradeDiscount;
 	int m_iExperiencePercent;
@@ -346,9 +308,7 @@ protected:
 	bool m_bAmphib;
 	bool m_bRiver;
 	bool m_bEnemyRoute;
-#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 	bool m_bEnemyRouteAura;
-#endif
 	bool m_bRivalTerritory;
 	bool m_bMustSetUpToRangedAttack;
 	bool m_bRangedSupportFire;
@@ -390,9 +350,7 @@ protected:
 	int m_iConvertDomain;
 
 	bool m_bCanHeavyCharge;
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 	int m_iHeavyChargeDownhill;
-#endif
 
 	CvString m_strSound;
 
@@ -439,27 +397,18 @@ public:
 
 	// Accessor functions
 	std::vector<CvPromotionEntry*>& GetPromotionEntries();
-#ifdef AUI_WARNING_FIXES
-	uint GetNumPromotions() const;
-	_Ret_maybenull_ CvPromotionEntry* GetEntry(uint index);
-#else
 	int GetNumPromotions();
 	_Ret_maybenull_ CvPromotionEntry* GetEntry(int index);
-#endif
 
 	// Binary cache functions
 	void DeleteArray();
 
-#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 	const std::vector<PromotionTypes>& GetEnemyRouteAuraPromotions();
-#endif
 
 private:
 	std::vector<CvPromotionEntry*> m_paPromotionEntries;
-#ifdef SNOWVE_PROMOTION_ENEMY_ROUTE_AURA
 	std::vector<PromotionTypes> m_aEnemyRouteAuraPromotions;
 	bool m_bEnemyRouteAuraCached;
-#endif
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

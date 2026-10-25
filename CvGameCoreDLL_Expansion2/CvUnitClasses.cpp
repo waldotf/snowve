@@ -14,9 +14,7 @@
 /// Constructor
 CvUnitEntry::CvUnitEntry(void) :
 	m_iProductionCost(0),
-#ifdef NQ_UNIT_FINAL_PRODUCTION_COST_MODIFIER
 	m_iFinalProductionCostModifier(0),
-#endif
 	m_iFaithCost(0),
 	m_bRequiresFaithPurchaseEnabled(false),
 	m_bPurchaseOnly(false),
@@ -121,15 +119,6 @@ CvUnitEntry::CvUnitEntry(void) :
 	m_paszMiddleArtDefineTags(NULL),
 	m_paszUnitNames(NULL),
 	m_paeGreatWorks(NULL),
-#ifdef AUI_WARNING_FIXES
-	m_piProductionModifierBuildings(NULL),
-	m_piYieldFromKills(NULL),
-	m_iLeaderExperience(0),
-	m_iProjectPrereq(0),
-	m_iSpaceshipProject(0),
-	m_iLeaderPromotion(0),
-	m_iCachedPower(0),
-#endif
 	m_bUnitArtInfoEraVariation(false),
 	m_bUnitArtInfoCulturalVariation(false),
 	m_iUnitFlagIconOffset(0),
@@ -161,10 +150,6 @@ CvUnitEntry::~CvUnitEntry(void)
 	SAFE_DELETE_ARRAY(m_paszMiddleArtDefineTags);
 	SAFE_DELETE_ARRAY(m_paszUnitNames);
 	SAFE_DELETE_ARRAY(m_paeGreatWorks);
-#ifdef AUI_WARNING_FIXES
-	SAFE_DELETE_ARRAY(m_piProductionModifierBuildings);
-	SAFE_DELETE_ARRAY(m_piYieldFromKills);
-#endif
 }
 
 bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& kUtility)
@@ -174,9 +159,7 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 
 	//Basic Properties
 	m_iProductionCost = kResults.GetInt("Cost");
-#ifdef NQ_UNIT_FINAL_PRODUCTION_COST_MODIFIER
 	m_iFinalProductionCostModifier = kResults.GetInt("FinalProductionCostModifier");
-#endif
 	m_iFaithCost = kResults.GetInt("FaithCost");
 	m_bRequiresFaithPurchaseEnabled = kResults.GetBool("RequiresFaithPurchaseEnabled");
 	m_bPurchaseOnly = kResults.GetBool("PurchaseOnly");
@@ -398,10 +381,6 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	{
 		if(m_iNumUnitNames > 0)
 		{
-#ifdef AUI_WARNING_FIXES
-			SAFE_DELETE_ARRAY(m_paszUnitNames);
-			SAFE_DELETE_ARRAY(m_paeGreatWorks);
-#endif
 			m_paszUnitNames = FNEW(CvString[m_iNumUnitNames], c_eCiv5GameplayDLL, 0);
 			m_paeGreatWorks = FNEW(GreatWorkType[m_iNumUnitNames], c_eCiv5GameplayDLL, 0);
 
@@ -484,13 +463,11 @@ int CvUnitEntry::GetProductionCost() const
 	return m_iProductionCost;
 }
 
-#ifdef NQ_UNIT_FINAL_PRODUCTION_COST_MODIFIER
 /// % modifier to final cost of the unit
 int CvUnitEntry::GetFinalProductionCostModifier() const
 {
 	return m_iFinalProductionCostModifier;
 }
-#endif
 
 
 /// Faith to construct the unit (as a percentage of cost of next Great Prophet)
@@ -1240,11 +1217,7 @@ int CvUnitEntry::GetCargoSpace() const
 {
 	int rtnValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iLoop = 0; iLoop < GC.getNumPromotionInfos(); iLoop++)
-#else
 	for(int iLoop = 0; iLoop < GC.getNumPromotionInfos(); iLoop++)
-#endif
 	{
 		const PromotionTypes ePromotion = static_cast<PromotionTypes>(iLoop);
 		CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo(ePromotion);
@@ -1318,15 +1291,9 @@ void CvUnitEntry::DoUpdatePower()
 // ***************
 
 	int iTemp;
-#ifdef AUI_WARNING_FIXES
-	uint iLoop;
-
-	for (uint iPromotionLoop = 0; iPromotionLoop < GC.getNumPromotionInfos(); iPromotionLoop++)
-#else
 	int iLoop;
 
 	for(int iPromotionLoop = 0; iPromotionLoop < GC.getNumPromotionInfos(); iPromotionLoop++)
-#endif
 	{
 		CvPromotionEntry* kPromotion = GC.getPromotionInfo((PromotionTypes)iPromotionLoop);
 		if(kPromotion == NULL)
@@ -1515,11 +1482,7 @@ std::vector<CvUnitEntry*>& CvUnitXMLEntries::GetUnitEntries()
 }
 
 /// Number of defined policies
-#ifdef AUI_WARNING_FIXES
-uint CvUnitXMLEntries::GetNumUnits() const
-#else
 int CvUnitXMLEntries::GetNumUnits()
-#endif
 {
 	return m_paUnitEntries.size();
 }
@@ -1537,11 +1500,7 @@ void CvUnitXMLEntries::DeleteArray()
 }
 
 /// Get a specific entry
-#ifdef AUI_WARNING_FIXES
-_Ret_maybenull_ CvUnitEntry* CvUnitXMLEntries::GetEntry(uint index)
-#else
 CvUnitEntry* CvUnitXMLEntries::GetEntry(int index)
-#endif
 {
 	return m_paUnitEntries[index];
 }

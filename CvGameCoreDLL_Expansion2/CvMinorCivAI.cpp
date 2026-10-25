@@ -858,14 +858,7 @@ void CvMinorCivQuest::DoStartQuest(int iStartTurn)
 
 		m_iData1 = eWonder;
 
-#ifdef AUI_WARNING_FIXES
-		const char* strBuildingName;
-		CvBuildingEntry* pWonderInfo = GC.getBuildingInfo(eWonder);
-		if (pWonderInfo)
-			strBuildingName = pWonderInfo->GetDescriptionKey();
-#else
 		const char* strBuildingName = GC.getBuildingInfo(eWonder)->GetDescriptionKey();
-#endif
 
 		strMessage = Localization::Lookup("TXT_KEY_NOTIFICATION_QUEST_CONSTRUCT_WONDER");
 		strMessage << strBuildingName;
@@ -881,14 +874,7 @@ void CvMinorCivQuest::DoStartQuest(int iStartTurn)
 
 		m_iData1 = eUnit;
 
-#ifdef AUI_WARNING_FIXES
-		const char* strUnitName;
-		CvUnitEntry* pUnitInfo = GC.getUnitInfo(eUnit);
-		if (pUnitInfo)
-			strUnitName = pUnitInfo->GetDescriptionKey();
-#else
 		const char* strUnitName = GC.getUnitInfo(eUnit)->GetDescriptionKey();
-#endif
 
 		strMessage = Localization::Lookup("TXT_KEY_NOTIFICATION_QUEST_GREAT_PERSON");
 		strMessage << strUnitName;
@@ -1662,10 +1648,8 @@ void CvMinorCivAI::Reset()
 
 		m_abRouteConnectionEstablished[iI] = false;
 
-#ifdef ENHANCED_GRAPHS
 		m_aiBullyGoldAmountTotalByPlayer[iI] = 0;
 		m_aiBullyWorkersAmountTotalByPlayer[iI] = 0;
-#endif
 
 		m_aiFriendshipWithMajorTimes100[iI] = 0;
 		m_aiAngerFreeIntrusionCounter[iI] = 0;
@@ -1754,10 +1738,8 @@ void CvMinorCivAI::Read(FDataStream& kStream)
 
 	kStream >> m_abRouteConnectionEstablished;
 
-#ifdef ENHANCED_GRAPHS
 	kStream >> m_aiBullyGoldAmountTotalByPlayer;
 	kStream >> m_aiBullyWorkersAmountTotalByPlayer;
-#endif
 
 	kStream >> m_aiFriendshipWithMajorTimes100;
 
@@ -1841,10 +1823,8 @@ void CvMinorCivAI::Write(FDataStream& kStream) const
 
 	kStream << m_abRouteConnectionEstablished;
 
-#ifdef ENHANCED_GRAPHS
 	kStream << m_aiBullyGoldAmountTotalByPlayer;
 	kStream << m_aiBullyWorkersAmountTotalByPlayer;
-#endif
 
 	kStream << m_aiFriendshipWithMajorTimes100;
 	kStream << m_aiAngerFreeIntrusionCounter;
@@ -2341,14 +2321,6 @@ void CvMinorCivAI::DoTurnStatus()
 			// FAR: Elevated if they're an aggressor OR we're at war (note the ELSE IF)
 		case PLAYER_PROXIMITY_FAR:
 			break;
-// 			if (pTeam->IsMinorCivAggressor())
-// 			{
-// 				iWeight += 10;
-// 			}
-// 			else if (IsAtWarWithPlayersTeam(ePlayer))
-// 			{
-// 				iWeight += 10;
-// 			}
 
 			// CLOSE: Elevated if they're an aggressor, critical if we're at war
 		case PLAYER_PROXIMITY_CLOSE:
@@ -2433,11 +2405,7 @@ void CvMinorCivAI::DoAddStartingResources(CvPlot* pCityPlot)
 		if (bAddUniqueLuxury)
 		{
 			FStaticVector< ResourceTypes, 64, true, c_eCiv5GameplayDLL > veUniqueLuxuries;
-#ifdef AUI_WARNING_FIXES
-			for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 			for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 			{
 				const ResourceTypes eResourceLoop = (ResourceTypes) iResourceLoop;
 				CvResourceInfo* pkResourceInfo = GC.getResourceInfo(eResourceLoop);
@@ -4616,11 +4584,7 @@ int CvMinorCivAI::GetContestValueForPlayer(PlayerTypes ePlayer, MinorCivQuestTyp
 {
 	CvAssertMsg(ePlayer >= 0, "ePlayer is expected to be non-negative (invalid Index)");
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "ePlayer is expected to be within maximum bounds (invalid Index)");
-#ifdef AUI_WARNING_FIXES
-	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS) return -1;
-#else
 	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS) return false;
-#endif
 
 	for (uint iQuestLoop = 0; iQuestLoop < m_QuestsGiven[ePlayer].size(); iQuestLoop++)
 	{
@@ -4676,17 +4640,9 @@ CvPlot* CvMinorCivAI::GetBestNearbyCampToKill()
 
 	// Loop in all plots in range
 	int iDX, iDY;
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX;
-	for (iDY = -iRange; iDY <= iRange; iDY++)
-	{
-		iMaxDX = iRange - MAX(0, iDY);
-		for (iDX = -iRange - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-#else
 	for(iDX = -(iRange); iDX <= iRange; iDX++)
 	{
 		for(iDY = -(iRange); iDY <= iRange; iDY++)
-#endif
 		{
 			pLoopPlot = plotXY(pCapital->getX(), pCapital->getY(), iDX, iDY);
 
@@ -4698,11 +4654,9 @@ CvPlot* CvMinorCivAI::GetBestNearbyCampToKill()
 					continue;
 				}
 
-#ifndef AUI_HEXSPACE_DX_LOOPS
 				int iDistance = plotDistance(pCapital->getX(), pCapital->getY(), pLoopPlot->getX(), pLoopPlot->getY());
 
 				if(iDistance <= iRange)
-#endif
 				{
 					// Can't be owned by anyone
 					if(pLoopPlot->getOwner() == NO_PLAYER)
@@ -4710,11 +4664,7 @@ CvPlot* CvMinorCivAI::GetBestNearbyCampToKill()
 						// Camp here?
 						if(pLoopPlot->getImprovementType() == GC.getBARBARIAN_CAMP_IMPROVEMENT())
 						{
-#ifdef AUI_HEXSPACE_DX_LOOPS
-							int iWeight = 1 + (iRange - hexDistance(iDX, iDY)); // Closer camps have higher weight
-#else
 							int iWeight = 1 + (iRange - iDistance); // Closer camps have higher weight
-#endif
 							viPlotIndexes.push_back(pLoopPlot->GetPlotIndex(), iWeight);
 						}
 					}
@@ -4753,11 +4703,7 @@ ResourceTypes CvMinorCivAI::GetNearbyResourceForQuest(PlayerTypes ePlayer)
 
 		// Loop through all Resources and see if they're useful
 		ResourceTypes eResource;
-#ifdef AUI_WARNING_FIXES
-		for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 		for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 		{
 			eResource = (ResourceTypes) iResourceLoop;
 
@@ -4799,13 +4745,11 @@ ResourceTypes CvMinorCivAI::GetNearbyResourceForQuest(PlayerTypes ePlayer)
 				continue;
 			}
 
-#ifdef NQ_NO_UNIQUE_LUX_REQUESTS
 			// cannot be a resource unique to a civilization (i.e. Indonesian uniques)
 			if(pkResourceInfo->GetRequiredCivilization() != NULL && pkResourceInfo->GetRequiredCivilization() != NO_CIVILIZATION)
 			{
 				continue;
 			}
-#endif
 			// Must be this Resource on the player's area
 			if(pPlayerArea->getNumResources(eResource) == 0)
 			{
@@ -4844,11 +4788,7 @@ BuildingTypes CvMinorCivAI::GetBestWonderForQuest(PlayerTypes ePlayer)
 	bool bFoundWonderTooFarAlong;
 
 	// Loop through all Buildings and see if they're useful
-#ifdef AUI_WARNING_FIXES
-	for (uint iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-#else
 	for(int iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-#endif
 	{
 		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iBuildingLoop);
 		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
@@ -4922,11 +4862,7 @@ UnitTypes CvMinorCivAI::GetBestGreatPersonForQuest(PlayerTypes ePlayer)
 	FStaticVector<UnitTypes, 8, true, c_eCiv5GameplayDLL, 0> veValidUnits;
 
 	// Loop through all Units and see if they're useful
-#ifdef AUI_WARNING_FIXES
-	for (uint iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#else
 	for(int iUnitLoop = 0; iUnitLoop < GC.getNumUnitInfos(); iUnitLoop++)
-#endif
 	{
 		const UnitTypes eUnit = static_cast<UnitTypes>(iUnitLoop);
 		CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eUnit);
@@ -5619,11 +5555,7 @@ void CvMinorCivAI::DoUpdateAlliesResourceBonus(PlayerTypes eNewAlly, PlayerTypes
 	ResourceTypes eResource;
 	ResourceUsageTypes eUsage;
 	int iResourceQuantity;
-#ifdef AUI_WARNING_FIXES
-	for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 	{
 		eResource = (ResourceTypes) iResourceLoop;
 
@@ -5702,11 +5634,7 @@ void CvMinorCivAI::SetAlly(PlayerTypes eNewAlly)
 	CvAssertMsg(eNewAlly < MAX_MAJOR_CIVS, "ePlayer is expected to be within maximum bounds (invalid Index)");
 
 	CvMap& theMap = GC.getMap();
-#ifdef AUI_WARNING_FIXES
-	uint iNumPlots = GC.getMap().numPlots();
-#else
 	int iNumPlots = GC.getMap().numPlots();
-#endif
 
 	PlayerTypes eOldAlly = GetAlly();
 
@@ -5714,11 +5642,7 @@ void CvMinorCivAI::SetAlly(PlayerTypes eNewAlly)
 
 	if(eOldAlly != NO_PLAYER)
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < iNumPlots; iI++)
-#else
 		for(int iI = 0; iI < iNumPlots; iI++)
-#endif
 		{
 			CvPlot* pPlot = theMap.plotByIndexUnchecked(iI);
 			if(pPlot->getOwner() == m_pPlayer->GetID())
@@ -5741,11 +5665,7 @@ void CvMinorCivAI::SetAlly(PlayerTypes eNewAlly)
 		CvPlayerAI& kNewAlly = GET_PLAYER(eNewAlly);
 
 		// share the visibility with my ally (and his team-mates)
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < iNumPlots; iI++)
-#else
 		for(int iI = 0; iI < iNumPlots; iI++)
-#endif
 		{
 			CvPlot* pPlot = theMap.plotByIndexUnchecked(iI);
 			if(pPlot->getOwner() == m_pPlayer->GetID())
@@ -5754,11 +5674,7 @@ void CvMinorCivAI::SetAlly(PlayerTypes eNewAlly)
 			}
 		}
 
-#ifdef AUI_WARNING_FIXES
-		for (uint iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#else
 		for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#endif
 		{
 			const PolicyTypes eLoopPolicy = static_cast<PolicyTypes>(iPolicyLoop);
 			CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(eLoopPolicy);
@@ -5966,7 +5882,6 @@ void CvMinorCivAI::DoFriendshipChangeEffects(PlayerTypes ePlayer, int iOldFriend
 		bAdd = false;
 		bFriends = true;
 
-#ifdef NQ_POLICY_TOGGLE_NO_MINOR_DOW_IF_FRIENDS
 		// if we are at war with a city state's ally but it didn't declare on us because we were friends and had a special policy 
 		// preventing that declaration, declare war here
 
@@ -5980,7 +5895,6 @@ void CvMinorCivAI::DoFriendshipChangeEffects(PlayerTypes ePlayer, int iOldFriend
 				GET_TEAM(eOurTeam).declareWar(ePlayerTeam);
 			}
 		}
-#endif
 
 		ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 		if (pkScriptSystem) 
@@ -6189,9 +6103,6 @@ void CvMinorCivAI::DoSetBonus(PlayerTypes ePlayer, bool bAdd, bool bFriends, boo
 		AddNotification(notifStrings.first, notifStrings.second, ePlayer);
 	}
 
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	GET_PLAYER(ePlayer).doSelfConsistencyCheckAllCities();
-#endif
 
 	// *******************************************
 	// NOTIFICATIONS FOR OTHER PLAYERS IN THE GAME
@@ -6336,11 +6247,7 @@ void CvMinorCivAI::DoIntrusion()
 	}
 
 	// Look at how many Units each Major Civ has in the Minor's Territory
-#ifdef AUI_WARNING_FIXES
-	for (uint iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
-#else
 	for(int iPlotLoop = 0; iPlotLoop < GC.getMap().numPlots(); iPlotLoop++)
-#endif
 	{
 		pLoopPlot = GC.getMap().plotByIndexUnchecked(iPlotLoop);
 
@@ -6359,16 +6266,6 @@ void CvMinorCivAI::DoIntrusion()
 					continue;
 
 				//// Don't look at Unit's this Minor wants for a Quest!
-				//if (!IsPeaceQuestCompletedByMajor((PlayerTypes) pLoopUnit->getOwner()))
-				//{
-				//	if (GetPeaceQuestWidget() == MINORCIVQUESTWIDGET_UNITCLASS || GetWarQuestWidget() == MINORCIVQUESTWIDGET_UNITCLASS)
-				//	{
-				//		if (GetPeaceQuestWidgetID() == pLoopUnit->getUnitClassType() || GetWarQuestWidgetID() == pLoopUnit->getUnitClassType())
-				//		{
-				//			continue;
-				//		}
-				//	}
-				//}
 
 				// Does this Unit belong to a Major?
 				if(pLoopUnit && pLoopUnit->getOwner() < MAX_MAJOR_CIVS)
@@ -6390,11 +6287,6 @@ void CvMinorCivAI::DoIntrusion()
 									SetMajorScratchPad(pLoopUnit->getOwner(), 1);
 								}
 
-								//if (!IsMajorIntruding((PlayerTypes) pLoopUnit->getOwner()))
-								//{
-								//	SetMajorIntruding((PlayerTypes) pLoopUnit->getOwner(), true);
-								//	ChangeNumTurnsMajorHasIntruded((PlayerTypes) pLoopUnit->getOwner(), 1);
-								//}
 							}
 						}
 					}
@@ -6823,10 +6715,6 @@ bool CvMinorCivAI::DoMajorCivEraChange(PlayerTypes ePlayer, EraTypes eNewEra)
 		}
 	}
 
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-	if(bSomethingChanged)
-		GET_PLAYER(ePlayer).doSelfConsistencyCheckAllCities();
-#endif
 
 	return bSomethingChanged;
 }
@@ -7100,11 +6988,7 @@ int CvMinorCivAI::GetHappinessPerLuxuryFriendshipBonus(PlayerTypes ePlayer, EraT
 	//antonjs: consider: optimize
 	int iNumLuxuries = 0;
 	ResourceTypes eResource;
-#ifdef AUI_WARNING_FIXES
-	for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 	{
 		eResource = (ResourceTypes) iResourceLoop;
 
@@ -7144,11 +7028,7 @@ int CvMinorCivAI::GetHappinessPerLuxuryAlliesBonus(PlayerTypes ePlayer, EraTypes
 	//antonjs: consider: optimize
 	int iNumLuxuries = 0;
 	ResourceTypes eResource;
-#ifdef AUI_WARNING_FIXES
-	for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 	{
 		eResource = (ResourceTypes) iResourceLoop;
 
@@ -8022,7 +7902,6 @@ int CvMinorCivAI::GetBullyGoldAmount(PlayerTypes /*eBullyPlayer*/)
 	return iGold;
 }
 
-#ifdef ENHANCED_GRAPHS
 int CvMinorCivAI::GetBullyGoldAmountTotalByPlayer(PlayerTypes eBullyPlayer)
 {
 	return m_aiBullyGoldAmountTotalByPlayer[eBullyPlayer];
@@ -8041,7 +7920,6 @@ void CvMinorCivAI::ChangeBullyWorkersAmountTotalByPlayer(PlayerTypes eBullyPlaye
 {
 	m_aiBullyWorkersAmountTotalByPlayer[eBullyPlayer] = m_aiBullyWorkersAmountTotalByPlayer[eBullyPlayer] + iChange;
 }
-#endif
 
 // Calculates a basic score for whether the major can bully this minor based on many factors.
 // Negative score if bully attempt is a failure, zero or positive if success.
@@ -8089,11 +7967,7 @@ int CvMinorCivAI::CalculateBullyMetric(PlayerTypes eBullyPlayer, bool bForUnit, 
 		if(veMilitaryRankings.GetElement(iRanking) == eBullyPlayer)
 		{
 			float fRankRatio = (float)(veMilitaryRankings.size() - iRanking) / (float)(veMilitaryRankings.size());
-#ifdef NQ_TRIBUTE_EASIER_WITH_LOCAL_POWER
 			iGlobalMilitaryScore = (int)(fRankRatio * 50); // A score between 50*(1 / num majors alive) and 50, with the highest rank major getting 50
-#else
-			iGlobalMilitaryScore = (int)(fRankRatio * 75); // A score between 75*(1 / num majors alive) and 75, with the highest rank major getting 75
-#endif
 			iScore += iGlobalMilitaryScore;
 			break;
 		}
@@ -8112,11 +7986,7 @@ int CvMinorCivAI::CalculateBullyMetric(PlayerTypes eBullyPlayer, bool bForUnit, 
 	//
 	// +0 ~ +125
 	// **************************
-#ifdef AUI_WARNING_FIXES
-	int iComparisonRadius = MAX(GC.getMap().getGridWidth() / 10, uint(5));
-#else
 	int iComparisonRadius = std::max(GC.getMap().getGridWidth() / 10, 5);
-#endif
 	CvCity* pMinorCapital = GetPlayer()->getCapitalCity();
 	if(pMinorCapital == NULL)
 		return iFailScore;
@@ -8134,22 +8004,11 @@ int CvMinorCivAI::CalculateBullyMetric(PlayerTypes eBullyPlayer, bool bForUnit, 
 	// Include the minor's city power
 	iMinorLocalPower += pMinorCapital->GetPower();
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	for (int iDY = -iComparisonRadius; iDY <= iComparisonRadius; iDY++)
-	{
-		iMaxDX = iComparisonRadius - MAX(0, iDY);
-		for (iDX = -iComparisonRadius - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pLoopPlot = plotXY(iMinorCapitalX, iMinorCapitalY, iDX, iDY);
-#else
 	for(int iDX = -iComparisonRadius; iDX <= iComparisonRadius; iDX++)
 	{
 		for(int iDY = -iComparisonRadius; iDY <= iComparisonRadius; iDY++)
 		{
 			pLoopPlot = ::plotXYWithRangeCheck(iMinorCapitalX, iMinorCapitalY, iDX, iDY, iComparisonRadius);
-#endif
 
 			if(pLoopPlot != NULL)
 			{
@@ -8185,43 +8044,23 @@ int CvMinorCivAI::CalculateBullyMetric(PlayerTypes eBullyPlayer, bool bForUnit, 
 	int iLocalPowerScore = 0;
 	if(fLocalPowerRatio >= 3.0)
 	{
-#ifdef NQ_TRIBUTE_EASIER_WITH_LOCAL_POWER
 		iLocalPowerScore += 150;
-#else
-		iLocalPowerScore += 125;
-#endif
 	}
 	else if(fLocalPowerRatio >= 2.0)
 	{
-#ifdef NQ_TRIBUTE_EASIER_WITH_LOCAL_POWER
 		iLocalPowerScore += 120;
-#else
-		iLocalPowerScore += 100;
-#endif
 	}
 	else if(fLocalPowerRatio >= 1.5)
 	{
-#ifdef NQ_TRIBUTE_EASIER_WITH_LOCAL_POWER
 		iLocalPowerScore += 90;
-#else
-		iLocalPowerScore += 75;
-#endif
 	}
 	else if(fLocalPowerRatio >= 1.0)
 	{
-#ifdef NQ_TRIBUTE_EASIER_WITH_LOCAL_POWER
 		iLocalPowerScore += 60;
-#else
-		iLocalPowerScore += 50;
-#endif
 	}
 	else if(fLocalPowerRatio >= 0.5)
 	{
-#ifdef NQ_TRIBUTE_EASIER_WITH_LOCAL_POWER
 		iLocalPowerScore += 30;
-#else
-		iLocalPowerScore += 25;
-#endif
 	}
 	iScore += iLocalPowerScore;
 	
@@ -8581,7 +8420,6 @@ void CvMinorCivAI::DoMajorBullyGold(PlayerTypes eBully, int iGold)
 		}
 
 		GET_PLAYER(eBully).GetTreasury()->ChangeGold(iGold);
-#ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 		int iInfluenceChange = 0;
 		int iBullyInfluenceGain = GET_PLAYER(eBully).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS);
 		bool bShouldRemoveQuests;
@@ -8596,12 +8434,7 @@ void CvMinorCivAI::DoMajorBullyGold(PlayerTypes eBully, int iGold)
 			bShouldRemoveQuests = true;
 		}
 		DoBulliedByMajorReaction(eBully, iInfluenceChange, bShouldRemoveQuests);
-#else
-		DoBulliedByMajorReaction(eBully, GC.getMINOR_FRIENDSHIP_DROP_BULLY_GOLD_SUCCESS());
-#endif
-#ifdef ENHANCED_GRAPHS
 		ChangeBullyGoldAmountTotalByPlayer(eBully, iGold);
-#endif
 	}
 
 	// Logging
@@ -8647,17 +8480,11 @@ void CvMinorCivAI::DoMajorBullyUnit(PlayerTypes eBully, UnitTypes eUnitType)
 			if(GetPlayer()->getCapitalCity())
 				GetPlayer()->getCapitalCity()->addProductionExperience(pNewUnit);
 
-#ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 			DoBulliedByMajorReaction(eBully, GC.getMINOR_FRIENDSHIP_DROP_BULLY_WORKER_SUCCESS(), true);
-#else
-			DoBulliedByMajorReaction(eBully, GC.getMINOR_FRIENDSHIP_DROP_BULLY_WORKER_SUCCESS());
-#endif
 		}
 		else
 			pNewUnit->kill(false);	// Could not find a spot for the unit!
-#ifdef ENHANCED_GRAPHS
 		ChangeBullyWorkersAmountTotalByPlayer(eBully, 1);
-#endif
 	}
 
 	// Logging
@@ -8668,11 +8495,7 @@ void CvMinorCivAI::DoMajorBullyUnit(PlayerTypes eBully, UnitTypes eUnitType)
 
 // We were just bullied, how do we react?
 
-#ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 void CvMinorCivAI::DoBulliedByMajorReaction(PlayerTypes eBully, int iInfluenceChangeTimes100, bool bShouldRemoveQuests)
-#else
-void CvMinorCivAI::DoBulliedByMajorReaction(PlayerTypes eBully, int iInfluenceChangeTimes100)
-#endif
 {
 	CvAssertMsg(eBully >= 0, "eBully is expected to be non-negative (invalid Index)");
 	CvAssertMsg(eBully < MAX_MAJOR_CIVS, "eBully is expected to be within maximum bounds (invalid Index)");
@@ -8685,9 +8508,7 @@ void CvMinorCivAI::DoBulliedByMajorReaction(PlayerTypes eBully, int iInfluenceCh
 	SetTurnLastBulliedByMajor(eBully, GC.getGame().getGameTurn());
 	ChangeFriendshipWithMajorTimes100(eBully, iInfluenceChangeTimes100);
 
-#ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 	if (bShouldRemoveQuests)
-#endif
 	// In case we have quests that bullying makes obsolete, check now
 	DoTestActiveQuests(/*bTestComplete*/ false, /*bTestObsolete*/ true);
 
@@ -9065,7 +8886,6 @@ void CvMinorCivAI::ChangeNumGoldGifted(PlayerTypes ePlayer, int iChange)
 /// Major Civ gifted some Gold to this Minor
 void CvMinorCivAI::DoGoldGiftFromMajor(PlayerTypes ePlayer, int iGold)
 {
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 	PlayerTypes iAlly = GetAlly();
 	if (iAlly != NO_PLAYER && iAlly != ePlayer)
 	{
@@ -9075,7 +8895,6 @@ void CvMinorCivAI::DoGoldGiftFromMajor(PlayerTypes ePlayer, int iGold)
 			return;
 		}
 	}
-#endif
 	if(GET_PLAYER(ePlayer).GetTreasury()->GetGold() >= iGold)
 	{
 		int iFriendshipChange = GetFriendshipFromGoldGift(ePlayer, iGold);
@@ -9148,7 +8967,6 @@ int CvMinorCivAI::GetFriendshipFromGoldGift(PlayerTypes eMajor, int iGold)
 	return iFriendship;
 }
 
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 /// Major Civ gifted some Faith to this Minor
 void CvMinorCivAI::DoFaithGiftFromMajor(PlayerTypes ePlayer, int iFaith)
 {
@@ -9199,7 +9017,6 @@ int CvMinorCivAI::GetFriendshipFromFaithGift(PlayerTypes eMajor, int iFaith)
 
 	return iFriendship;
 }
-#endif
 
 
 // Can this major gift us a tile improvement?
@@ -9448,12 +9265,10 @@ bool CvMinorCivAI::IsPeaceBlocked(TeamTypes eTeam) const
 	return false;
 }
 
-#ifdef NQ_PEACE_BLOCKED_IF_INFLUENCE_TOO_LOW
 bool CvMinorCivAI::IsInfluenceTooLowForPeace(PlayerTypes ePlayer)
 {
 	return GetBaseFriendshipWithMajor(ePlayer) < -50;
 }
-#endif
 
 /// eTeam declared war on us
 void CvMinorCivAI::DoTeamDeclaredWarOnMe(TeamTypes eEnemyTeam)
@@ -9707,11 +9522,7 @@ int CvMinorCivAI::GetNumResourcesMajorLacks(PlayerTypes eMajor)
 
 	// Loop through all resources to see what this minor has
 	ResourceTypes eResource;
-#ifdef AUI_WARNING_FIXES
-	for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 	{
 		eResource = (ResourceTypes) iResourceLoop;
 
@@ -9747,11 +9558,7 @@ TechTypes CvMinorCivAI::GetGoodTechPlayerDoesntHave(PlayerTypes ePlayer, int iRo
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvTeam kTeam = GET_TEAM(kPlayer.getTeam());
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#else
 	for(int iTechLoop = 0; iTechLoop < GC.getNumTechInfos(); iTechLoop++)
-#endif
 	{
 		const TechTypes eTech = static_cast<TechTypes>(iTechLoop);
 		CvTechEntry* pkTechInfo = GC.getTechInfo(eTech);
@@ -10036,11 +9843,7 @@ pair<CvString, CvString> CvMinorCivAI::GetStatusChangeNotificationStrings(Player
 			ResourceTypes eResource;
 			ResourceUsageTypes eUsage;
 			int iResourceQuantity;
-#ifdef AUI_WARNING_FIXES
-			for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
 			for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
 			{
 				eResource = (ResourceTypes) iResourceLoop;
 				iResourceQuantity = GetPlayer()->getNumResourceTotal(eResource);
@@ -10194,11 +9997,6 @@ CvMinorCivInfo::CvMinorCivInfo() :
 	m_iDefaultPlayerColor(NO_PLAYERCOLOR),
 	m_iArtStyleType(NO_ARTSTYLE),
 	m_iMinorCivTrait(NO_MINOR_CIV_TRAIT_TYPE),
-#ifdef AUI_WARNING_FIXES
-	m_iNumLeaders(0),
-	m_bAIPlayable(false),
-	m_bPlayable(false),
-#endif
 	m_piFlavorValue(NULL)
 {
 }

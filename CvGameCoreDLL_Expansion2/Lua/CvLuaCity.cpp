@@ -219,12 +219,10 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetJONSCultureStored);
 	Method(SetJONSCultureStored);
 	Method(ChangeJONSCultureStored);
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	Method(GetJONSCultureStoredTimes100);
 	Method(SetJONSCultureStoredTimes100);
 	Method(ChangeJONSCultureStoredTimes100);
 	Method(GetJONSCulturePerTurnTimes100);
-#endif
 	Method(GetJONSCultureLevel);
 	Method(SetJONSCultureLevel);
 	Method(ChangeJONSCultureLevel);
@@ -499,11 +497,7 @@ const char* CvLuaCity::GetTypeName()
 //bool isNone();
 int CvLuaCity::lIsNone(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	const bool bDoesNotExist = (GetInstance(L, 1, false) == NULL);
-#else
 	const bool bDoesNotExist = (GetInstance(L, false) == NULL);
-#endif
 	lua_pushboolean(L, bDoesNotExist);
 
 	return 1;
@@ -1667,20 +1661,12 @@ int CvLuaCity::lIsHasBuilding(lua_State* L)
 	const BuildingTypes eBuildingType = (BuildingTypes)lua_tointeger(L, 2);
 	if(eBuildingType != NO_BUILDING)
 	{
-#ifdef AUI_WARNING_FIXES
-		const int bResult = MIN(pkCity->GetCityBuildings()->GetNumBuilding(eBuildingType), 1);
-#else
 		const bool bResult = pkCity->GetCityBuildings()->GetNumBuilding(eBuildingType);
-#endif
 		lua_pushboolean(L, bResult);
 	}
 	else
 	{
-#ifdef AUI_WARNING_FIXES
-		lua_pushboolean(L, 0);
-#else
 		lua_pushboolean(L, false);
-#endif
 	}
 	return 1;
 }
@@ -1835,22 +1821,9 @@ int CvLuaCity::lGetBuyablePlotList(lua_State* L)
 {
 	CvCity* pkCity = GetInstance(L);
 	std::vector<int> aiPlotList;
-#ifdef AUI_CITY_FIX_GET_NEXT_BUYABLE_PLOT_VECTOR_USE_RESERVE
-	aiPlotList.reserve(NUM_DIRECTION_TYPES * GC.getMAXIMUM_ACQUIRE_PLOT_DISTANCE());
-#else
 	aiPlotList.resize(20, -1);
-#endif
 	pkCity->GetBuyablePlotList(aiPlotList);
 
-#ifdef AUI_CITY_FIX_GET_NEXT_BUYABLE_PLOT_VECTOR_USE_RESERVE
-
-	for (std::vector<int>::iterator it = aiPlotList.begin(); it != aiPlotList.end(); ++it)
-	{
-		CvLuaPlot::Push(L, GC.getMap().plotByIndex(*it));
-	}
-
-	return  aiPlotList.size();
-#else
 	int iReturnValues = 0;
 
 	for(uint ui = 0; ui < aiPlotList.size(); ui++)
@@ -1868,7 +1841,6 @@ int CvLuaCity::lGetBuyablePlotList(lua_State* L)
 	}
 
 	return iReturnValues;
-#endif
 }
 
 //------------------------------------------------------------------------------
@@ -1960,20 +1932,8 @@ int CvLuaCity::lSetHighestPopulation(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::setHighestPopulation);
 }
-//------------------------------------------------------------------------------
-//int getWorkingPopulation();
-//int CvLuaCity::lGetWorkingPopulation(lua_State* L)
-//{
-//	return BasicLuaMethod(L, &CvCity::getWorkingPopulation);
-//}
 ////------------------------------------------------------------------------------
 ////int getSpecialistPopulation();
-//int CvLuaCity::lGetSpecialistPopulation(lua_State* L)
-//{
-//	return BasicLuaMethod(L, &CvCity::getSpecialistPopulation);
-//}
-//------------------------------------------------------------------------------
-//int getNumGreatPeople();
 int CvLuaCity::lGetNumGreatPeople(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::getNumGreatPeople);
@@ -2026,7 +1986,6 @@ int CvLuaCity::lChangeJONSCultureStored(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::ChangeJONSCultureStored);
 }
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 int CvLuaCity::lGetJONSCultureStoredTimes100(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetJONSCultureStoredTimes100);
@@ -2043,7 +2002,6 @@ int CvLuaCity::lGetJONSCulturePerTurnTimes100(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::getJONSCulturePerTurnTimes100);
 }
-#endif
 //------------------------------------------------------------------------------
 //int GetJONSCultureLevel() const;
 int CvLuaCity::lGetJONSCultureLevel(lua_State* L)
@@ -2453,21 +2411,6 @@ int CvLuaCity::lGetReligionBuildingClassYieldChange(lua_State* L)
 	BuildingClassTypes eBuildingClass = (BuildingClassTypes)lua_tointeger(L, 2);
 	YieldTypes eYieldType = (YieldTypes)lua_tointeger(L, 3);
 
-#ifdef AUI_WARNING_FIXES
-	const CvCityReligions* pCityReligions = pkCity->GetCityReligions();
-	ReligionTypes eMajority = pCityReligions->GetReligiousMajority();
-	if (eMajority != NO_RELIGION)
-	{
-		const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, pkCity->getOwner());
-		if (pReligion)
-		{
-			int iFollowers = pCityReligions->GetNumFollowers(eMajority);
-			iYieldFromBuilding += pReligion->m_Beliefs.GetBuildingClassYieldChange(eBuildingClass, eYieldType, iFollowers);
-			BeliefTypes eSecondaryPantheon = pCityReligions->GetSecondaryReligionPantheonBelief();
-			if (eSecondaryPantheon != NO_BELIEF)
-			{
-				iFollowers = pCityReligions->GetNumFollowers(pCityReligions->GetSecondaryReligion());
-#else
 	ReligionTypes eMajority = pkCity->GetCityReligions()->GetReligiousMajority();
 	if(eMajority != NO_RELIGION)
 	{
@@ -2480,7 +2423,6 @@ int CvLuaCity::lGetReligionBuildingClassYieldChange(lua_State* L)
 			if (eSecondaryPantheon != NO_BELIEF)
 			{
 				iFollowers =  pkCity->GetCityReligions()->GetNumFollowers(pkCity->GetCityReligions()->GetSecondaryReligion());
-#endif
 				if (iFollowers >= GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetMinFollowers())
 				{
 					iYieldFromBuilding += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetBuildingClassYieldChange(eBuildingClass, eYieldType);
@@ -2710,16 +2652,6 @@ int CvLuaCity::lGetNukeModifier(lua_State* L)
 	return 1;
 }
 //------------------------------------------------------------------------------
-//int getFreeSpecialist();
-//int CvLuaCity::lGetFreeSpecialist(lua_State* L)
-//{
-//	CvCity* pkCity = GetInstance(L);
-//	const int iResult = pkCity->getFreeSpecialist();
-//
-//	lua_pushinteger(L, iResult);
-//	return 1;
-//}
-//------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
 
@@ -2793,15 +2725,17 @@ int CvLuaCity::lGetHappiness(lua_State* L)
 {
 	CvCity* pkCity = GetInstance(L);
 
-#ifndef AUI_WARNING_FIXES
 	CvPlayerAI& kPlayer = GET_PLAYER(pkCity->getOwner());
 
 	const int numPolicyInfos = GC.getNumPolicyInfos();
+	DEBUG_VARIABLE(numPolicyInfos);
 	const int numBuildingInfos = GC.getNumBuildingInfos();
+	DEBUG_VARIABLE(numBuildingInfos);
 
 	CvPlayerPolicies* pkPlayerPolicies = kPlayer.GetPlayerPolicies();
+	DEBUG_VARIABLE(pkPlayerPolicies);
 	CvCityBuildings* pkCityBuildings = pkCity->GetCityBuildings();
-#endif
+	DEBUG_VARIABLE(pkCityBuildings);
 
 	int iHappiness = pkCity->GetHappinessFromBuildings();
 
@@ -2864,20 +2798,8 @@ int CvLuaCity::lGetNumThingsProduced(lua_State* L)
 	return BasicLuaMethod(L, &CvCity::GetNumThingsProduced);
 }
 
-//------------------------------------------------------------------------------
-//bool isCitizensAutomated();
-//int CvLuaCity::lIsCitizensAutomated(lua_State* L)
-//{
-//	return BasicLuaMethod(L, &CvCity::isCitizensAutomated);
-//}
 ////------------------------------------------------------------------------------
 ////void setCitizensAutomated(bool bNewValue);
-//int CvLuaCity::lSetCitizensAutomated(lua_State* L)
-//{
-//	return BasicLuaMethod(L, &CvCity::setCitizensAutomated);
-//}
-//------------------------------------------------------------------------------
-//bool isProductionAutomated();
 int CvLuaCity::lIsProductionAutomated(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::isProductionAutomated);
@@ -3323,16 +3245,8 @@ int CvLuaCity::lIsCanAddSpecialistToBuilding(lua_State* L)
 {
 	CvCity* pkCity = GetInstance(L);
 	BuildingTypes bt = toValue<BuildingTypes>(L, 2);
-#ifdef AUI_WARNING_FIXES
-	bool bResult = false;
-#endif
 	if(bt != NO_BUILDING)
 	{
-#ifdef AUI_WARNING_FIXES
-		bResult = pkCity->GetCityCitizens()->IsCanAddSpecialistToBuilding(bt);
-	}
-	lua_pushboolean(L, bResult ? 1 : 0);
-#else
 		const bool bResult = pkCity->GetCityCitizens()->IsCanAddSpecialistToBuilding(bt);
 		lua_pushboolean(L, bResult);
 	}
@@ -3340,7 +3254,6 @@ int CvLuaCity::lIsCanAddSpecialistToBuilding(lua_State* L)
 	{
 		lua_pushboolean(L, false);
 	}
-#endif
 	return 1;
 }
 //------------------------------------------------------------------------------
@@ -3378,9 +3291,8 @@ int CvLuaCity::lGetNumSpecialistsAllowedByBuilding(lua_State* L)
 int CvLuaCity::lGetSpecialistCount(lua_State* L)
 {
 	CvCity* pkCity = GetInstance(L);
-#ifndef AUI_WARNING_FIXES
 	const int iIndex = lua_tointeger(L, 2);
-#endif
+	DEBUG_VARIABLE(iIndex);
 	const int iResult = pkCity->GetCityCitizens()->GetSpecialistCount(toValue<SpecialistTypes>(L, 2));
 
 	lua_pushinteger(L, iResult);
@@ -3391,9 +3303,8 @@ int CvLuaCity::lGetSpecialistCount(lua_State* L)
 int CvLuaCity::lGetSpecialistGreatPersonProgress(lua_State* L)
 {
 	CvCity* pkCity = GetInstance(L);
-#ifndef AUI_WARNING_FIXES
 	const int iIndex = lua_tointeger(L, 2);
-#endif
+	DEBUG_VARIABLE(iIndex);
 	const int iResult = pkCity->GetCityCitizens()->GetSpecialistGreatPersonProgress(toValue<SpecialistTypes>(L, 2));
 
 	lua_pushinteger(L, iResult);
@@ -3405,9 +3316,8 @@ int CvLuaCity::lGetSpecialistGreatPersonProgress(lua_State* L)
 int CvLuaCity::lGetSpecialistGreatPersonProgressTimes100(lua_State* L)
 {
 	CvCity* pkCity = GetInstance(L);
-#ifndef AUI_WARNING_FIXES
 	const int iIndex = lua_tointeger(L, 2);
-#endif
+	DEBUG_VARIABLE(iIndex);
 	const int iResult = pkCity->GetCityCitizens()->GetSpecialistGreatPersonProgressTimes100(toValue<SpecialistTypes>(L, 2));
 
 	lua_pushinteger(L, iResult);
@@ -3419,9 +3329,8 @@ int CvLuaCity::lGetSpecialistGreatPersonProgressTimes100(lua_State* L)
 int CvLuaCity::lChangeSpecialistGreatPersonProgressTimes100(lua_State* L)
 {
 	CvCity* pkCity = GetInstance(L);
-#ifndef AUI_WARNING_FIXES
 	const int iIndex = lua_tointeger(L, 2);
-#endif
+	DEBUG_VARIABLE(iIndex);
 	const int iChange = lua_tointeger(L, 3);
 	pkCity->GetCityCitizens()->ChangeSpecialistGreatPersonProgressTimes100(toValue<SpecialistTypes>(L, 2), iChange);
 
@@ -3433,9 +3342,8 @@ int CvLuaCity::lChangeSpecialistGreatPersonProgressTimes100(lua_State* L)
 int CvLuaCity::lGetNumSpecialistsInBuilding(lua_State* L)
 {
 	CvCity* pkCity = GetInstance(L);
-#ifndef AUI_WARNING_FIXES
 	const int iIndex = lua_tointeger(L, 2);
-#endif
+	DEBUG_VARIABLE(iIndex);
 	const int iResult = pkCity->GetCityCitizens()->GetNumSpecialistsInBuilding(toValue<BuildingTypes>(L, 2));
 
 	lua_pushinteger(L, iResult);
@@ -3534,56 +3442,40 @@ int CvLuaCity::lIsFreePromotion(lua_State* L)
 //int getSpecialistFreeExperience();
 int CvLuaCity::lGetSpecialistFreeExperience(lua_State* L)
 {
-#ifdef DEL_RANGED_COUNTERATTACKS
-	return BasicLuaMethod(L, &CvCity::getSpecialistFreeExperience);
-#else
 	CvCity* pkCity = GetInstance(L);
 	const int iResult = pkCity->getSpecialistFreeExperience();
 
 	lua_pushinteger(L, iResult);
 	return 1;
-#endif
 }
 //------------------------------------------------------------------------------
 //void updateStrengthValue();
 int CvLuaCity::lUpdateStrengthValue(lua_State* L)
 {
-#ifdef DEL_RANGED_COUNTERATTACKS
-	return BasicLuaMethod(L, &CvCity::updateStrengthValue);
-#else
 	CvCity* pkCity = GetInstance(L);
 	pkCity->updateStrengthValue();
 
 	return 1;
-#endif
 }
 //------------------------------------------------------------------------------
 //int getStrengthValue();
 int CvLuaCity::lGetStrengthValue(lua_State* L)
 {
-#ifdef DEL_RANGED_COUNTERATTACKS
-	return BasicLuaMethod(L, &CvCity::getStrengthValue);
-#else
 	CvCity* pkCity = GetInstance(L);
 	const int iResult = pkCity->getStrengthValue();
 
 	lua_pushinteger(L, iResult);
 	return 1;
-#endif
 }
 //------------------------------------------------------------------------------
 //int getDamage();
 int CvLuaCity::lGetDamage(lua_State* L)
 {
-#ifdef DEL_RANGED_COUNTERATTACKS
-	return BasicLuaMethod(L, &CvCity::getDamage);
-#else
 	CvCity* pkCity = GetInstance(L);
 	const int iResult = pkCity->getDamage();
 
 	lua_pushinteger(L, iResult);
 	return 1;
-#endif
 }
 //------------------------------------------------------------------------------
 //void setDamage(int iValue);
@@ -3601,15 +3493,11 @@ int CvLuaCity::lChangeDamage(lua_State* L)
 //int GetMaxHitPoints();
 int CvLuaCity::lGetMaxHitPoints(lua_State* L)
 {
-#ifdef DEL_RANGED_COUNTERATTACKS
-	return BasicLuaMethod(L, &CvCity::GetMaxHitPoints);
-#else
 	CvCity* pkCity = GetInstance(L);
 	const int iResult = pkCity->GetMaxHitPoints();
 
 	lua_pushinteger(L, iResult);
 	return 1;
-#endif
 }
 //------------------------------------------------------------------------------
 //bool CanRangeStrike()
@@ -3823,11 +3711,7 @@ int CvLuaCity::lSetBuildingGreatWork(lua_State* L)
 	const BuildingClassTypes iIndex = toValue<BuildingClassTypes>(L, 2);
 	const int iSlot = lua_tointeger(L, 3);
 	const int iGreatWorkIndex = lua_tointeger(L, 4);
-#ifdef AUI_WARNING_FIXES
-	if (iIndex != NO_BUILDINGCLASS)
-#else
 	if(iIndex != NO_BUILDING)
-#endif
 	{
 		pkCity->GetCityBuildings()->SetBuildingGreatWork(iIndex, iSlot, iGreatWorkIndex);
 	}
@@ -3916,26 +3800,16 @@ int CvLuaCity::lGetOrderFromQueue(lua_State* L)
 			lua_pushinteger(L, pkOrder->eOrderType);
 			lua_pushinteger(L, pkOrder->iData1);
 			lua_pushinteger(L, pkOrder->iData1);
-#ifdef AUI_WARNING_FIXES
-			lua_pushboolean(L, pkOrder->bSave ? 1 : 0);
-			lua_pushboolean(L, pkOrder->bRush ? 1 : 0);
-#else
 			lua_pushboolean(L, pkOrder->bSave);
 			lua_pushboolean(L, pkOrder->bRush);
-#endif
 			return 5;
 		}
 	}
 	lua_pushinteger(L, -1);
 	lua_pushinteger(L, 0);
 	lua_pushinteger(L, 0);
-#ifdef AUI_WARNING_FIXES
-	lua_pushboolean(L, 0);
-	lua_pushboolean(L, 0);
-#else
 	lua_pushboolean(L, false);
 	lua_pushboolean(L, false);
-#endif
 	return 5;
 }
 

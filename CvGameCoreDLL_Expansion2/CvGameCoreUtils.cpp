@@ -325,21 +325,6 @@ bool isPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit, bool bLeader, 
 	PromotionTypes ePrereq7 = (PromotionTypes)promotionInfo->GetPrereqOrPromotion7();
 	PromotionTypes ePrereq8 = (PromotionTypes)promotionInfo->GetPrereqOrPromotion8();
 	PromotionTypes ePrereq9 = (PromotionTypes)promotionInfo->GetPrereqOrPromotion9();
-#ifdef AUI_WARNING_FIXES
-	if ((ePrereq1 != NO_PROMOTION || ePrereq2 != NO_PROMOTION || ePrereq3 != NO_PROMOTION || ePrereq4 != NO_PROMOTION ||
-			ePrereq5 != NO_PROMOTION || ePrereq6 != NO_PROMOTION || ePrereq7 != NO_PROMOTION || ePrereq8 != NO_PROMOTION || ePrereq9 != NO_PROMOTION) &&
-		(NO_PROMOTION == ePrereq1 || !isPromotionValid(ePrereq1, eUnit, bLeader, true)) &&
-		(NO_PROMOTION == ePrereq2 || !isPromotionValid(ePrereq2, eUnit, bLeader, true)) &&
-		(NO_PROMOTION == ePrereq3 || !isPromotionValid(ePrereq3, eUnit, bLeader, true)) &&
-		(NO_PROMOTION == ePrereq4 || !isPromotionValid(ePrereq4, eUnit, bLeader, true)) &&
-		(NO_PROMOTION == ePrereq5 || !isPromotionValid(ePrereq5, eUnit, bLeader, true)) &&
-		(NO_PROMOTION == ePrereq6 || !isPromotionValid(ePrereq6, eUnit, bLeader, true)) &&
-		(NO_PROMOTION == ePrereq7 || !isPromotionValid(ePrereq7, eUnit, bLeader, true)) &&
-		(NO_PROMOTION == ePrereq8 || !isPromotionValid(ePrereq8, eUnit, bLeader, true)) &&
-		(NO_PROMOTION == ePrereq9 || !isPromotionValid(ePrereq9, eUnit, bLeader, true)))
-	{
-		return false;
-#else
 	if(ePrereq1 != NO_PROMOTION ||
 		ePrereq2 != NO_PROMOTION ||
 		ePrereq3 != NO_PROMOTION ||
@@ -427,7 +412,6 @@ bool isPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit, bool bLeader, 
 		{
 			return false;
 		}
-#endif
 	}
 
 	return true;
@@ -479,11 +463,7 @@ int getWonderScore(BuildingClassTypes eWonderClass)
 	return 0;
 }
 
-#ifdef AUI_WARNING_FIXES
-ImprovementTypes finalImprovementUpgrade(ImprovementTypes eImprovement, uint iCount)
-#else
 ImprovementTypes finalImprovementUpgrade(ImprovementTypes eImprovement, int iCount)
-#endif
 {
 	CvAssertMsg(eImprovement != NO_IMPROVEMENT, "Improvement is not assigned a valid value");
 
@@ -655,11 +635,7 @@ TechTypes getDiscoveryTech(UnitTypes eUnit, PlayerTypes ePlayer)
 	if(pkUnitInfo)
 	{
 		int iBestValue = 0;
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < GC.getNumTechInfos(); iI++)
-#else
 		for(int iI = 0; iI < GC.getNumTechInfos(); iI++)
-#endif
 		{
 			const TechTypes eTech = static_cast<TechTypes>(iI);
 			CvTechEntry* pkTechInfo = GC.getTechInfo(eTech);
@@ -899,7 +875,7 @@ void shuffleArray(int* piShuffle, int iNum, CvRandom& rand)
 
 	for(iI = 0; iI < iNum; iI++)
 	{
-		iJ = (rand.get(iNum - iI, NULL) + iI);
+		iJ = (rand.get((unsigned short)(iNum - iI), NULL) + iI);
 
 		if(iI != iJ)
 		{
@@ -1478,11 +1454,7 @@ bool GetGUIDSegment(const char* pszGUID, uint* puiIndex, T& kDest)
 		{
 			UINT uiValue = 0;
 			if(GetHexDigitValue(pszGUID[*puiIndex], uiValue))
-#ifdef AUI_WARNING_FIXES
-				kDest = T((kDest * 16) + uiValue);
-#else
-				kDest = (kDest * 16) + uiValue;
-#endif
+				kDest = (unsigned char)((kDest * 16) + uiValue);
 			else
 				return false;
 			*puiIndex += 1;

@@ -89,9 +89,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_iCityCountUnhappinessMod(0),
 	m_bNoOccupiedUnhappiness(false),
 	m_iGlobalPopulationChange(0),
-#ifdef NQ_LOCAL_POPULATION_CHANGE_FROM_BUILDING
 	m_iLocalPopulationChange(0),
-#endif
 	m_iTechShare(0),
 	m_iFreeTechs(0),
 	m_iFreePolicies(0),
@@ -103,9 +101,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_bNearbyMountainRequired(false),
 	m_bAllowsRangeStrike(false),
 	m_iDefenseModifier(0),
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 	m_iDefensePerCitizen(0),
-#endif
 	m_iGlobalDefenseModifier(0),
 	m_iExtraCityHitPoints(0),
 	m_iMissionType(NO_MISSION),
@@ -199,14 +195,6 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_bArtInfoEraVariation(false),
 	m_bArtInfoCulturalVariation(false),
 	m_bArtInfoRandomVariation(false),
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	m_ppaiResourceYieldChange(std::pair<int**, size_t>(NULL, 0)),
-	m_ppaiFeatureYieldChange(std::pair<int**, size_t>(NULL, 0)),
-	m_ppaiSpecialistYieldChange(std::pair<int**, size_t>(NULL, 0)),
-	m_ppaiResourceYieldModifier(std::pair<int**, size_t>(NULL, 0)),
-	m_ppaiTerrainYieldChange(std::pair<int**, size_t>(NULL, 0)),
-	m_ppiBuildingClassYieldChanges(std::pair<int**, size_t>(NULL, 0)),
-#else
 	m_ppaiResourceYieldChange(NULL),
 	m_ppaiFeatureYieldChange(NULL),
 	m_ppiResourceYieldChangeGlobal(),
@@ -216,20 +204,8 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_ppaiResourceYieldModifier(NULL),
 	m_ppaiTerrainYieldChange(NULL),
 	m_ppiBuildingClassYieldChanges(NULL),
-#endif
 	m_paiBuildingClassHappiness(NULL),
 	m_paThemingBonusInfo(NULL),
-#ifdef AUI_WARNING_FIXES
-	m_iBuildingProductionModifier(0),
-	m_iWonderProductionModifier(0),
-	m_iCityConnectionTradeRouteModifier(0),
-	m_iCapturePlunderModifier(0),
-	m_iPolicyCostModifier(0),
-	m_iGlobalPlotCultureCostModifier(0),
-	m_iPlotCultureCostModifier(0),
-	m_iGlobalPlotBuyCostModifier(0),
-	m_iPlotBuyCostModifier(0),
-#endif
 	m_iNumThemingBonuses(0)
 {
 }
@@ -271,14 +247,6 @@ CvBuildingEntry::~CvBuildingEntry(void)
 	SAFE_DELETE_ARRAY(m_paiBuildingClassHappiness);
 	SAFE_DELETE_ARRAY(m_paThemingBonusInfo);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiResourceYieldChange.first, m_ppaiResourceYieldChange.second);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiFeatureYieldChange.first, m_ppaiFeatureYieldChange.second);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiSpecialistYieldChange.first, m_ppaiSpecialistYieldChange.second);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiResourceYieldModifier.first, m_ppaiResourceYieldModifier.second);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiTerrainYieldChange.first, m_ppaiTerrainYieldChange.second);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldChanges.first, m_ppiBuildingClassYieldChanges.second);
-#else
 	CvDatabaseUtility::SafeDelete2DArray(m_ppaiResourceYieldChange);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppaiFeatureYieldChange);
 	m_ppiResourceYieldChangeGlobal.clear();
@@ -288,7 +256,6 @@ CvBuildingEntry::~CvBuildingEntry(void)
 	CvDatabaseUtility::SafeDelete2DArray(m_ppaiResourceYieldModifier);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppaiTerrainYieldChange);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldChanges);
-#endif
 }
 
 /// Read from XML file
@@ -376,9 +343,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	m_iPlotBuyCostModifier = kResults.GetInt("PlotBuyCostModifier");
 	m_iGlobalPlotBuyCostModifier = kResults.GetInt("GlobalPlotBuyCostModifier");
 	m_iGlobalPopulationChange = kResults.GetInt("GlobalPopulationChange");
-#ifdef NQ_LOCAL_POPULATION_CHANGE_FROM_BUILDING
 	m_iLocalPopulationChange = kResults.GetInt("LocalPopulationChange");
-#endif
 	m_iTechShare = kResults.GetInt("TechShare");
 	m_iFreeTechs = kResults.GetInt("FreeTechs");
 	m_iFreePolicies = kResults.GetInt("FreePolicies");
@@ -390,9 +355,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	m_bNearbyMountainRequired = kResults.GetInt("NearbyMountainRequired");
 	m_bAllowsRangeStrike = kResults.GetInt("AllowsRangeStrike");
 	m_iDefenseModifier = kResults.GetInt("Defense");
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 	m_iDefensePerCitizen = kResults.GetInt("DefensePerCitizen");
-#endif
 	m_iGlobalDefenseModifier = kResults.GetInt("GlobalDefenseMod");
 	m_iExtraCityHitPoints = kResults.GetInt("ExtraCityHitPoints");
 	m_iMinorFriendshipChange = kResults.GetInt("MinorFriendshipChange");
@@ -558,12 +521,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 
 	//ResourceYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppaiResourceYieldChange.first, "Resources", "Yields");
-		m_ppaiResourceYieldChange.second = kUtility.MaxRows("Resources");
-#else
 		kUtility.Initialize2DArray(m_ppaiResourceYieldChange, "Resources", "Yields");
-#endif
 
 		std::string strKey("Building_ResourceYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -580,11 +538,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppaiResourceYieldChange.first[ResourceID][YieldID] = yield;
-#else
 			m_ppaiResourceYieldChange[ResourceID][YieldID] = yield;
-#endif
 		}
 	}
 	//Building_ResourceYieldChangesGlobal
@@ -615,12 +569,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 
 	//FeatureYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppaiFeatureYieldChange.first, "Features", "Yields");
-		m_ppaiFeatureYieldChange.second = kUtility.MaxRows("Features");
-#else
 		kUtility.Initialize2DArray(m_ppaiFeatureYieldChange, "Features", "Yields");
-#endif
 
 		std::string strKey("Building_FeatureYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -637,11 +586,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppaiFeatureYieldChange.first[FeatureID][YieldID] = yield;
-#else
 			m_ppaiFeatureYieldChange[FeatureID][YieldID] = yield;
-#endif
 		}
 	}
 	//ImprovementYieldChanges
@@ -691,12 +636,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 
 	//TerrainYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppaiTerrainYieldChange.first, "Terrains", "Yields");
-		m_ppaiTerrainYieldChange.second = kUtility.MaxRows("Terrains");
-#else
 		kUtility.Initialize2DArray(m_ppaiTerrainYieldChange, "Terrains", "Yields");
-#endif
 
 		std::string strKey("Building_TerrainYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -713,22 +653,13 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppaiTerrainYieldChange.first[TerrainID][YieldID] = yield;
-#else
 			m_ppaiTerrainYieldChange[TerrainID][YieldID] = yield;
-#endif
 		}
 	}
 
 	//SpecialistYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppaiSpecialistYieldChange.first, "Specialists", "Yields");
-		m_ppaiSpecialistYieldChange.second = kUtility.MaxRows("Specialists");
-#else
 		kUtility.Initialize2DArray(m_ppaiSpecialistYieldChange, "Specialists", "Yields");
-#endif
 
 		std::string strKey("Building_SpecialistYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -745,22 +676,13 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppaiSpecialistYieldChange.first[SpecialistID][YieldID] = yield;
-#else
 			m_ppaiSpecialistYieldChange[SpecialistID][YieldID] = yield;
-#endif
 		}
 	}
 
 	//ResourceYieldModifiers
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppaiResourceYieldModifier.first, "Resources", "Yields");
-		m_ppaiResourceYieldModifier.second = kUtility.MaxRows("Resources");
-#else
 		kUtility.Initialize2DArray(m_ppaiResourceYieldModifier, "Resources", "Yields");
-#endif
 
 		std::string strKey("Building_ResourceYieldModifiers");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -777,22 +699,13 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppaiResourceYieldModifier.first[ResourceID][YieldID] = yield;
-#else
 			m_ppaiResourceYieldModifier[ResourceID][YieldID] = yield;
-#endif
 		}
 	}
 
 	//BuildingClassYieldChanges
 	{
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-		kUtility.Initialize2DArray(m_ppiBuildingClassYieldChanges.first, "BuildingClasses", "Yields");
-		m_ppiBuildingClassYieldChanges.second = kUtility.MaxRows("BuildingClasses");
-#else
 		kUtility.Initialize2DArray(m_ppiBuildingClassYieldChanges, "BuildingClasses", "Yields");
-#endif
 
 		std::string strKey("Building_BuildingClassYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -809,11 +722,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int iYieldID = pResults->GetInt(1);
 			const int iYieldChange = pResults->GetInt(2);
 
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-			m_ppiBuildingClassYieldChanges.first[BuildingClassID][iYieldID] = iYieldChange;
-#else
 			m_ppiBuildingClassYieldChanges[BuildingClassID][iYieldID] = iYieldChange;
-#endif
 		}
 	}
 
@@ -1023,11 +932,7 @@ GreatWorkSlotType CvBuildingEntry::GetGreatWorkSlotType() const
 }
 
 /// How many great works are allowed by this Building
-#ifdef AUI_WARNING_FIXES
-uint CvBuildingEntry::GetGreatWorkCount() const
-#else
 int CvBuildingEntry::GetGreatWorkCount() const
-#endif
 {
 	return m_iGreatWorkCount;
 }
@@ -1350,13 +1255,11 @@ int CvBuildingEntry::GetGlobalPopulationChange() const
 	return m_iGlobalPopulationChange;
 }
 
-#ifdef NQ_LOCAL_POPULATION_CHANGE_FROM_BUILDING
 /// Population added to this city
 int CvBuildingEntry::GetLocalPopulationChange() const
 {
 	return m_iLocalPopulationChange;
 }
-#endif
 
 /// If this # of players have a Tech then the owner of this Building gets that Tech as well
 int CvBuildingEntry::GetTechShare() const
@@ -1428,13 +1331,11 @@ int CvBuildingEntry::GetDefenseModifier() const
 	return m_iDefenseModifier;
 }
 
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 /// defense per population point in a city
 int CvBuildingEntry::GetDefensePerCitizen() const
 {
 	return m_iDefensePerCitizen;
 }
-#endif
 
 
 /// Modifier to every City's Building defense
@@ -2166,11 +2067,7 @@ int CvBuildingEntry::GetResourceYieldChange(int i, int j) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppaiResourceYieldChange.first ? (m_ppaiResourceYieldChange.first)[i][j] : -1;
-#else
 	return m_ppaiResourceYieldChange ? m_ppaiResourceYieldChange[i][j] : -1;
-#endif
 }
 
 /// Array of changes to Resource yield
@@ -2178,11 +2075,7 @@ int* CvBuildingEntry::GetResourceYieldChangeArray(int i) const
 {
 	CvAssertMsg(i < GC.getNumResourceInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppaiResourceYieldChange.first ? m_ppaiResourceYieldChange.first[i] : NULL;
-#else
 	return m_ppaiResourceYieldChange[i];
-#endif
 }
 /// Change to Resource yield by type
 int CvBuildingEntry::GetResourceYieldChangeGlobal(int iResource, int iYieldType) const
@@ -2210,11 +2103,7 @@ int CvBuildingEntry::GetFeatureYieldChange(int i, int j) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppaiFeatureYieldChange.first ? (m_ppaiFeatureYieldChange.first)[i][j] : -1;
-#else
 	return m_ppaiFeatureYieldChange ? m_ppaiFeatureYieldChange[i][j] : -1;
-#endif
 }
 
 /// Array of changes to Feature yield
@@ -2222,11 +2111,7 @@ int* CvBuildingEntry::GetFeatureYieldChangeArray(int i) const
 {
 	CvAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppaiFeatureYieldChange.first ? m_ppaiFeatureYieldChange.first[i] : NULL;
-#else
 	return m_ppaiFeatureYieldChange[i];
-#endif
 }
 /// Change to Improvement yield by type
 int CvBuildingEntry::GetImprovementYieldChange(int i, int j) const
@@ -2264,23 +2149,13 @@ int* CvBuildingEntry::GetImprovementYieldChangeGlobalArray(int i) const
 }
 
 /// Change to specialist yield by type
-#ifdef AUI_WARNING_FIXES
-int CvBuildingEntry::GetSpecialistYieldChange(uint i, int j) const
-#else
 int CvBuildingEntry::GetSpecialistYieldChange(int i, int j) const
-#endif
 {
 	CvAssertMsg(i < GC.getNumSpecialistInfos(), "Index out of bounds");
-#ifndef AUI_WARNING_FIXES
 	CvAssertMsg(i > -1, "Index out of bounds");
-#endif
 	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppaiSpecialistYieldChange.first ? (m_ppaiSpecialistYieldChange.first)[i][j] : -1;
-#else
 	return m_ppaiSpecialistYieldChange ? m_ppaiSpecialistYieldChange[i][j] : -1;
-#endif
 }
 
 /// Array of changes to specialist yield
@@ -2288,11 +2163,7 @@ int* CvBuildingEntry::GetSpecialistYieldChangeArray(int i) const
 {
 	CvAssertMsg(i < GC.getNumSpecialistInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppaiSpecialistYieldChange.first ? m_ppaiSpecialistYieldChange.first[i] : NULL;
-#else
 	return m_ppaiSpecialistYieldChange[i];
-#endif
 }
 
 // Change to local specialist yield by yield type
@@ -2316,11 +2187,7 @@ int CvBuildingEntry::GetResourceYieldModifier(int i, int j) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppaiResourceYieldModifier.first ? (m_ppaiResourceYieldModifier.first)[i][j] : -1;
-#else
 	return m_ppaiResourceYieldModifier ? m_ppaiResourceYieldModifier[i][j] : -1;
-#endif
 }
 
 /// Array of modifiers to resource yield
@@ -2328,11 +2195,7 @@ int* CvBuildingEntry::GetResourceYieldModifierArray(int i) const
 {
 	CvAssertMsg(i < GC.getNumResourceInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppaiResourceYieldModifier.first ? m_ppaiResourceYieldModifier.first[i] : NULL;
-#else
 	return m_ppaiResourceYieldModifier[i];
-#endif
 }
 
 /// Change to Terrain yield by type
@@ -2342,11 +2205,7 @@ int CvBuildingEntry::GetTerrainYieldChange(int i, int j) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppaiTerrainYieldChange.first ? (m_ppaiTerrainYieldChange.first)[i][j] : -1;
-#else
 	return m_ppaiTerrainYieldChange ? m_ppaiTerrainYieldChange[i][j] : -1;
-#endif
 }
 
 /// Array of changes to Feature yield
@@ -2354,11 +2213,7 @@ int* CvBuildingEntry::GetTerrainYieldChangeArray(int i) const
 {
 	CvAssertMsg(i < GC.getNumTerrainInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppaiTerrainYieldChange.first ? m_ppaiTerrainYieldChange.first[i] : NULL;
-#else
 	return m_ppaiTerrainYieldChange[i];
-#endif
 }
 
 /// Yield change for a specific BuildingClass by yield type
@@ -2368,11 +2223,7 @@ int CvBuildingEntry::GetBuildingClassYieldChange(int i, int j) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(j > -1, "Index out of bounds");
-#ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
-	return m_ppiBuildingClassYieldChanges.first ? (m_ppiBuildingClassYieldChanges.first)[i][j] : -1;
-#else
 	return m_ppiBuildingClassYieldChanges[i][j];
-#endif
 }
 
 /// Amount of extra Happiness per turn a BuildingClass provides
@@ -2420,11 +2271,7 @@ std::vector<CvBuildingEntry*>& CvBuildingXMLEntries::GetBuildingEntries()
 }
 
 /// Number of defined policies
-#ifdef AUI_WARNING_FIXES
-uint CvBuildingXMLEntries::GetNumBuildings() const
-#else
 int CvBuildingXMLEntries::GetNumBuildings()
-#endif
 {
 	return m_paBuildingEntries.size();
 }
@@ -2441,11 +2288,7 @@ void CvBuildingXMLEntries::DeleteArray()
 }
 
 /// Get a specific entry
-#ifdef AUI_WARNING_FIXES
-_Ret_maybenull_ CvBuildingEntry* CvBuildingXMLEntries::GetEntry(uint index)
-#else
 CvBuildingEntry* CvBuildingXMLEntries::GetEntry(int index)
-#endif
 {
 	return m_paBuildingEntries[index];
 }
@@ -2454,11 +2297,7 @@ CvBuildingEntry* CvBuildingXMLEntries::GetEntry(int index)
 // CvCityBuildings
 //=====================================
 /// Constructor
-#ifdef AUI_CITY_FIX_COMPONENT_CONSTRUCTORS_CONTAIN_POINTERS
-CvCityBuildings::CvCityBuildings(CvCity* pCity) :
-#else
 CvCityBuildings::CvCityBuildings():
-#endif
 	m_paiBuildingProduction(NULL),
 	m_paiBuildingProductionTime(NULL),
 	m_paiBuildingOriginalOwner(NULL),
@@ -2468,20 +2307,14 @@ CvCityBuildings::CvCityBuildings():
 	m_iNumBuildings(0),
 	m_iBuildingProductionModifier(0),
 	m_iBuildingDefense(0),
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 	m_iBuildingDefensePerCitizen(0),
-#endif
 	m_iBuildingDefenseMod(0),
 	m_iMissionaryExtraSpreads(0),
 	m_iLandmarksTourismPercent(0),
 	m_iGreatWorksTourismModifier(0),
 	m_bSoldBuildingThisTurn(false),
 	m_pBuildings(NULL),
-#ifdef AUI_CITY_FIX_COMPONENT_CONSTRUCTORS_CONTAIN_POINTERS
-	m_pCity(pCity)
-#else
 	m_pCity(NULL)
-#endif
 {
 }
 
@@ -2541,19 +2374,13 @@ void CvCityBuildings::Uninit()
 /// Reset status arrays to all false
 void CvCityBuildings::Reset()
 {
-#ifdef AUI_WARNING_FIXES
-	uint iI;
-#else
 	int iI;
-#endif
 
 	// Initialize non-arrays
 	m_iNumBuildings = 0;
 	m_iBuildingProductionModifier = 0;
 	m_iBuildingDefense = 0;
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 	m_iBuildingDefensePerCitizen = 0;
-#endif
 	m_iBuildingDefenseMod = 0;
 	m_iMissionaryExtraSpreads = 0;
 	m_iLandmarksTourismPercent = 0;
@@ -2587,9 +2414,7 @@ void CvCityBuildings::Read(FDataStream& kStream)
 	kStream >> m_iNumBuildings;
 	kStream >> m_iBuildingProductionModifier;
 	kStream >> m_iBuildingDefense;
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 	kStream >> m_iBuildingDefensePerCitizen;
-#endif
 	kStream >> m_iBuildingDefenseMod;
 	kStream >> m_iMissionaryExtraSpreads;
 	kStream >> m_iLandmarksTourismPercent;
@@ -2620,9 +2445,7 @@ void CvCityBuildings::Write(FDataStream& kStream)
 	kStream << m_iNumBuildings;
 	kStream << m_iBuildingProductionModifier;
 	kStream << m_iBuildingDefense;
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 	kStream << m_iBuildingDefensePerCitizen;
-#endif
 	kStream << m_iBuildingDefenseMod;
 	kStream << m_iMissionaryExtraSpreads;
 	kStream << m_iLandmarksTourismPercent;
@@ -2825,11 +2648,7 @@ int CvCityBuildings::GetTotalBaseBuildingMaintenance() const
 {
 	int iTotalCost = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-#else
 	for(int iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-#endif
 	{
 		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iBuildingLoop);
 		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
@@ -3190,12 +3009,10 @@ void CvCityBuildings::SetNumRealBuildingTimed(BuildingTypes eIndex, int iNewValu
 				}
 
 				GC.getGame().incrementBuildingClassCreatedCount(buildingClassType);
-#ifdef WEEVEE_WORLD_WONDERS_SAME_TURN
 				if(!(GC.getGame().getBuildingClassCreationTurn(buildingClassType) > 0))
 				{
 					GC.getGame().setBuildingClassCreationTurn(buildingClassType, GC.getGame().getGameTurn());
 				}
-#endif
 			}
 		}
 
@@ -3264,11 +3081,6 @@ int CvCityBuildings::GetBuildingYieldChange(BuildingClassTypes eBuildingClass, Y
 /// Accessor: Set yield boost for a specific building by yield type
 void CvCityBuildings::SetBuildingYieldChange(BuildingClassTypes eBuildingClass, YieldTypes eYield, int iChange)
 {
-#ifdef AUI_WARNING_FIXES
-	CvCivilizationInfo* pCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
-	if (!pCivInfo)
-		return;
-#endif
 	for(std::vector<BuildingYieldChange>::iterator it = m_aBuildingYieldChange.begin(); it != m_aBuildingYieldChange.end(); ++it)
 	{
 		if((*it).eBuildingClass == eBuildingClass && (*it).eYield == eYield)
@@ -3286,11 +3098,7 @@ void CvCityBuildings::SetBuildingYieldChange(BuildingClassTypes eBuildingClass, 
 					(*it).iChange = iChange;
 				}
 
-#ifdef AUI_WARNING_FIXES
-				BuildingTypes eBuilding = (BuildingTypes)pCivInfo->getCivilizationBuildings(eBuildingClass);
-#else
 				BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(m_pCity->getCivilizationType())->getCivilizationBuildings(eBuildingClass);
-#endif
 				if(NO_BUILDING != eBuilding)
 				{
 					if(GetNumActiveBuilding(eBuilding) > 0)
@@ -3330,11 +3138,7 @@ void CvCityBuildings::ChangeBuildingYieldChange(BuildingClassTypes eBuildingClas
 }
 
 /// Accessor: Get Great Work in a specific building by slot index
-#ifdef AUI_WARNING_FIXES
-int CvCityBuildings::GetBuildingGreatWork(BuildingClassTypes eBuildingClass, uint iSlot) const
-#else
 int CvCityBuildings::GetBuildingGreatWork(BuildingClassTypes eBuildingClass, int iSlot) const
-#endif
 {
 	for(std::vector<BuildingGreatWork>::const_iterator it = m_aBuildingGreatWork.begin(); it != m_aBuildingGreatWork.end(); ++it)
 	{
@@ -3348,11 +3152,7 @@ int CvCityBuildings::GetBuildingGreatWork(BuildingClassTypes eBuildingClass, int
 }
 
 /// Accessor: Set yield boost for a specific building by yield type
-#ifdef AUI_WARNING_FIXES
-void CvCityBuildings::SetBuildingGreatWork(BuildingClassTypes eBuildingClass, uint iSlot, int iGreatWorkIndex)
-#else
 void CvCityBuildings::SetBuildingGreatWork(BuildingClassTypes eBuildingClass, int iSlot, int iGreatWorkIndex)
-#endif
 {
 	for(std::vector<BuildingGreatWork>::iterator it = m_aBuildingGreatWork.begin(); it != m_aBuildingGreatWork.end(); ++it)
 	{
@@ -3402,15 +3202,9 @@ bool CvCityBuildings::IsHoldingGreatWork(BuildingClassTypes eBuildingClass) cons
 }
 
 /// Accessor: How many Great Works are inside this building?
-#ifdef AUI_WARNING_FIXES
-uint CvCityBuildings::GetNumGreatWorksInBuilding(BuildingClassTypes eBuildingClass) const
-{
-	uint iCount = 0;
-#else
 int CvCityBuildings::GetNumGreatWorksInBuilding(BuildingClassTypes eBuildingClass) const
 {
 	int iCount = 0;
-#endif
 	for(std::vector<BuildingGreatWork>::const_iterator it = m_aBuildingGreatWork.begin(); it != m_aBuildingGreatWork.end(); ++it)
 	{
 		if((*it).eBuildingClass == eBuildingClass)
@@ -3425,11 +3219,7 @@ int CvCityBuildings::GetNumGreatWorksInBuilding(BuildingClassTypes eBuildingClas
 bool CvCityBuildings::HasAnyAvailableGreatWorkSlot() const
 {
 	BuildingClassTypes eBuildingClass = NO_BUILDINGCLASS; // Passed by reference below
-#ifdef AUI_WARNING_FIXES
-	uint iSlot = MAX_UNSIGNED_INT;
-#else
 	int iSlot = -1; // Passed by reference below
-#endif
 
 	return GetNextAvailableGreatWorkSlot (&eBuildingClass, &iSlot);
 }
@@ -3438,29 +3228,17 @@ bool CvCityBuildings::HasAnyAvailableGreatWorkSlot() const
 bool CvCityBuildings::HasAvailableGreatWorkSlot(GreatWorkSlotType eSlotType) const
 {
 	BuildingClassTypes eBuildingClass = NO_BUILDINGCLASS; // Passed by reference below
-#ifdef AUI_WARNING_FIXES
-	uint iSlot = MAX_UNSIGNED_INT;
-#else
 	int iSlot = -1; // Passed by reference below
-#endif
 
 	return GetNextAvailableGreatWorkSlot (eSlotType, &eBuildingClass, &iSlot);
 }
 
 /// Accessor: How many Great Work slots of this type are in the city?
-#ifdef AUI_WARNING_FIXES
-uint CvCityBuildings::GetNumAvailableGreatWorkSlots() const
-{
-	uint iCount = 0;
-
-	for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 int CvCityBuildings::GetNumAvailableGreatWorkSlots() const
 {
 	int iCount = 0;
 
 	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
 		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
@@ -3474,19 +3252,11 @@ int CvCityBuildings::GetNumAvailableGreatWorkSlots() const
 					CvBuildingEntry *pkBuilding = GC.getBuildingInfo(eBuilding);
 					if (pkBuilding)
 					{
-#ifdef AUI_WARNING_FIXES
-						uint iNumSlots = pkBuilding->GetGreatWorkCount();
-						uint iNumGreatWorksInBuilding = GetNumGreatWorksInBuilding(eLoopBuildingClass);
-						if (iNumSlots > iNumGreatWorksInBuilding)
-						{
-							iCount += iNumSlots - iNumGreatWorksInBuilding;
-#else
 						int iNumSlots = pkBuilding->GetGreatWorkCount();
 						int iNumOpenSlots = iNumSlots - GetNumGreatWorksInBuilding(eLoopBuildingClass);
 						if(iNumOpenSlots > 0)
 						{
 							iCount += iNumOpenSlots;
-#endif
 						}
 					}
 				}
@@ -3498,19 +3268,11 @@ int CvCityBuildings::GetNumAvailableGreatWorkSlots() const
 }
 
 /// Accessor: How many Great Work slots of this type are in the city?
-#ifdef AUI_WARNING_FIXES
-uint CvCityBuildings::GetNumAvailableGreatWorkSlots(GreatWorkSlotType eSlotType) const
-{
-	uint iCount = 0;
-
-	for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 int CvCityBuildings::GetNumAvailableGreatWorkSlots(GreatWorkSlotType eSlotType) const
 {
 	int iCount = 0;
 
 	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
 		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
@@ -3526,19 +3288,11 @@ int CvCityBuildings::GetNumAvailableGreatWorkSlots(GreatWorkSlotType eSlotType) 
 					{
 						if (pkBuilding->GetGreatWorkSlotType() == eSlotType)
 						{
-#ifdef AUI_WARNING_FIXES
-							uint iNumSlots = pkBuilding->GetGreatWorkCount();
-							uint iNumGreatWorksInBuilding = GetNumGreatWorksInBuilding(eLoopBuildingClass);
-							if (iNumSlots > iNumGreatWorksInBuilding)
-							{
-								iCount += iNumSlots - iNumGreatWorksInBuilding;
-#else
 							int iNumSlots = pkBuilding->GetGreatWorkCount();
 							int iNumOpenSlots = iNumSlots - GetNumGreatWorksInBuilding(eLoopBuildingClass);
 							if(iNumOpenSlots > 0)
 							{
 								iCount += iNumOpenSlots;
-#endif
 							}
 						}
 					}
@@ -3551,44 +3305,20 @@ int CvCityBuildings::GetNumAvailableGreatWorkSlots(GreatWorkSlotType eSlotType) 
 }
 
 /// Accessor: Is there a Great Work slot of this type somewhere in the city?
-#ifdef AUI_WARNING_FIXES
-bool CvCityBuildings::GetNextAvailableGreatWorkSlot(BuildingClassTypes *eBuildingClass, uint *iSlot) const
-#else
 bool CvCityBuildings::GetNextAvailableGreatWorkSlot(BuildingClassTypes *eBuildingClass, int *iSlot) const
-#endif
 {
 	if (eBuildingClass && iSlot)
 	{
-#ifdef AUI_WARNING_FIXES
-		CvBuildingEntry* pBuildingInfo;
-		CvCivilizationInfo* pCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
-		if (!pCivInfo)
-			return false;
-		for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 		for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 		{
 			BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-#ifdef AUI_WARNING_FIXES
-			BuildingTypes eBuilding = (BuildingTypes)pCivInfo->getCivilizationBuildings(eLoopBuildingClass);
-#else
 			BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(m_pCity->getCivilizationType())->getCivilizationBuildings(eLoopBuildingClass);
-#endif
 			if(NO_BUILDING != eBuilding)
 			{
 				if (GetNumBuilding(eBuilding) > 0)
 				{
-#ifdef AUI_WARNING_FIXES
-					uint iNumSlots = 0;
-					pBuildingInfo = GC.getBuildingInfo(eBuilding);
-					if (pBuildingInfo)
-						iNumSlots = pBuildingInfo->GetGreatWorkCount();
-					for (uint jJ = 0; jJ < iNumSlots; jJ++)
-#else
 					int iNumSlots = GC.getBuildingInfo(eBuilding)->GetGreatWorkCount();
 					for (int jJ = 0; jJ < iNumSlots; jJ++)
-#endif
 					{
 						if (GetBuildingGreatWork (eLoopBuildingClass, jJ) == NO_GREAT_WORK)
 						{
@@ -3606,48 +3336,22 @@ bool CvCityBuildings::GetNextAvailableGreatWorkSlot(BuildingClassTypes *eBuildin
 }
 
 /// Accessor: Is there a Great Work slot of this type somewhere in the city?
-#ifdef AUI_WARNING_FIXES
-bool CvCityBuildings::GetNextAvailableGreatWorkSlot(GreatWorkSlotType eGreatWorkSlot, BuildingClassTypes *eBuildingClass, uint *iSlot) const
-#else
 bool CvCityBuildings::GetNextAvailableGreatWorkSlot(GreatWorkSlotType eGreatWorkSlot, BuildingClassTypes *eBuildingClass, int *iSlot) const
-#endif
 {
 	if (eBuildingClass && iSlot)
 	{
-#ifdef AUI_WARNING_FIXES
-		CvBuildingEntry* pBuildingInfo;
-		CvCivilizationInfo* pCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
-		if (!pCivInfo)
-			return false;
-		for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 		for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 		{
 			BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-#ifdef AUI_WARNING_FIXES
-			BuildingTypes eBuilding = (BuildingTypes)pCivInfo->getCivilizationBuildings(eLoopBuildingClass);
-#else
 			BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(m_pCity->getCivilizationType())->getCivilizationBuildings(eLoopBuildingClass);
-#endif
 			if(NO_BUILDING != eBuilding)
 			{
 				if (GetNumBuilding(eBuilding) > 0)
 				{
-#ifdef AUI_WARNING_FIXES
-					pBuildingInfo = GC.getBuildingInfo(eBuilding);
-					if (pBuildingInfo && pBuildingInfo->GetGreatWorkSlotType() == eGreatWorkSlot)
-#else
 					if (GC.getBuildingInfo(eBuilding)->GetGreatWorkSlotType() == eGreatWorkSlot)
-#endif
 					{
-#ifdef AUI_WARNING_FIXES
-						uint iNumSlots = pBuildingInfo->GetGreatWorkCount();
-						for (uint jJ = 0; jJ < iNumSlots; jJ++)
-#else
 						int iNumSlots = GC.getBuildingInfo(eBuilding)->GetGreatWorkCount();
 						for (int jJ = 0; jJ < iNumSlots; jJ++)
-#endif
 						{
 							if (GetBuildingGreatWork (eLoopBuildingClass, jJ) == NO_GREAT_WORK)
 							{
@@ -3687,26 +3391,16 @@ int CvCityBuildings::GetYieldFromGreatWorks(YieldTypes eIndex) const
 }
 
 /// Accessor: How many Great Works of specific slot type present in this city?
-#ifdef AUI_WARNING_FIXES
-uint CvCityBuildings::GetNumGreatWorks() const
-#else
 int CvCityBuildings::GetNumGreatWorks() const
-#endif
 {
 	// Simple if want total of all types
 	return m_aBuildingGreatWork.size();
 }
 
 /// Accessor: How many Great Works of specific slot type present in this city?
-#ifdef AUI_WARNING_FIXES
-uint CvCityBuildings::GetNumGreatWorks(GreatWorkSlotType eGreatWorkSlot) const
-{
-	uint iRtnValue = 0;
-#else
 int CvCityBuildings::GetNumGreatWorks(GreatWorkSlotType eGreatWorkSlot) const
 {
 	int iRtnValue = 0;
-#endif
 
 	CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
 	if (pkCivInfo)
@@ -3769,11 +3463,7 @@ int CvCityBuildings::GetThemingBonuses() const
 {
 	int iBonus = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
 		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
@@ -3798,11 +3488,7 @@ int CvCityBuildings::GetNumBuildingsFromFaith() const
 {
 	int iRtnValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
 		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
@@ -3834,11 +3520,7 @@ int CvCityBuildings::GetCityStateTradeRouteProductionModifier() const
 {
 	int iRtnValue = 0;
 
-#ifdef AUI_WARNING_FIXES
-	for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
 		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
@@ -3873,7 +3555,7 @@ int CvCityBuildings::GetCityStateTradeRouteGoldModifier() const
 {
 	int iRtnValue = 0;
 
-	for(uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
 		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
@@ -3935,7 +3617,6 @@ void CvCityBuildings::ChangeBuildingDefense(int iChange)
 	}
 }
 
-#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
 /// Accessor: Get current defense boost from buildings
 int CvCityBuildings::GetBuildingDefensePerCitizen() const
 {
@@ -3953,7 +3634,6 @@ void CvCityBuildings::ChangeBuildingDefensePerCitizen(int iChange)
 		m_pCity->plot()->plotAction(PUF_makeInfoBarDirty);
 	}
 }
-#endif
 
 
 /// Accessor: Get current defense boost Mod from buildings
@@ -4175,9 +3855,13 @@ void CvCityBuildings::IncrementWonderStats(BuildingClassTypes eIndex)
 bool CvCityBuildings::CheckForAllWondersBuilt()
 {
 	int iI;
+	DEBUG_VARIABLE(iI);
 	int iStartStatWonder = ESTEAMSTAT_ANGKORWAT;
+	DEBUG_VARIABLE(iStartStatWonder);
 	int iEndStatWonder = ESTEAMSTAT_PYRAMIDS;		//Don't include the united nations because it was removed in BNW.
+	DEBUG_VARIABLE(iEndStatWonder);
 	int32 nStat;
+	DEBUG_VARIABLE(nStat);
 #ifdef STEAM_REPORTING
 	for(iI = iStartStatWonder; iI < iEndStatWonder; iI++)
 	{
@@ -4240,12 +3924,6 @@ void CvCityBuildings::NotifyNewBuildingStarted(BuildingTypes /*eIndex*/)
 	// JON: Disabling this notification
 	return;
 
-	// is this city starting a wonder? If so, send a notification
-	//CvBuildingEntry* buildingEntry = GC.getBuildingInfo(eIndex);
-	//if (isLimitedWonderClass((BuildingClassTypes)(buildingEntry->GetBuildingClassType())) && GetBuildingProductionTimes100(eIndex) == 0)
-	//{
-	//	Localization::String locString;
-	//	Localization::String locSummaryString;
 
 	//	for (uint ui = 0; ui < MAX_MAJOR_CIVS; ui++)
 	//	{
@@ -4260,39 +3938,12 @@ void CvCityBuildings::NotifyNewBuildingStarted(BuildingTypes /*eIndex*/)
 	//		int iY = -1;
 	//		int iPlayerID = -1;
 
-	//		if (GET_TEAM(m_pCity->getTeam()).isHasMet(GET_PLAYER(ePlayer).getTeam()))
-	//		{
-	//			if (m_pCity->isRevealed(GET_PLAYER(ePlayer).getTeam(), false))
-	//			{
-	//				locString = Localization::Lookup("TXT_KEY_NOTIFICATION_WONDER_STARTED");
-	//				locString << GET_PLAYER(m_pCity->getOwner()).getNameKey() << buildingEntry->GetTextKey() << m_pCity->getNameKey();
-	//			}
-	//			else
-	//			{
-	//				locString = Localization::Lookup("TXT_KEY_NOTIFICATION_WONDER_STARTED_UNKNOWN_LOCATION");
-	//				locString << GET_PLAYER(m_pCity->getOwner()).getNameKey() << buildingEntry->GetTextKey();
-	//			}
 
 
 	//			locSummaryString = Localization::Lookup("TXT_KEY_NOTIFICATION_SUMMARY_WONDER_STARTED");
 	//			locSummaryString << GET_PLAYER(m_pCity->getOwner()).getNameKey() << buildingEntry->GetTextKey();
 
-	//		}
-	//		else
-	//		{
-	//			locString = Localization::Lookup("TXT_KEY_NOTIFICATION_WONDER_STARTED_UNMET");
-	//			locString << buildingEntry->GetTextKey();
-	//			locSummaryString = Localization::Lookup("TXT_KEY_NOTIFICATION_SUMMARY_WONDER_STARTED_UNKNOWN");
-	//			locSummaryString << buildingEntry->GetTextKey();
-	//		}
 
-	//		CvNotifications* pNotifications = GET_PLAYER(ePlayer).GetNotifications();
-	//		if (pNotifications)
-	//		{
-	//			pNotifications->Add(NOTIFICATION_WONDER_STARTED, locString.toUTF8(), locSummaryString.toUTF8(), iX, iY, eIndex);
-	//		}
-	//	}
-	//}
 }
 
 /// Helper function to read in an integer array of data sized according to number of building types

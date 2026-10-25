@@ -3061,7 +3061,7 @@
 		<Text>Unique Chilean Replacement for the Factory. Unlike the Factory however, it unlocks at Economics. [NEWLINE][NEWLINE]+2 [ICON_HAPPINESS_1], and +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_COOPERATIVE_STRATEGY">
-		<Text>Unique Chilean Replacement for the Factory. As a normal Factory, it provides +4 Production, +10% Production and 2 Engineer Specialists. Unlike a normal Factory however, only 1 is needed to choose an Ideology. Requires 1 Coal.</Text>
+		<Text>Unique Chilean Replacement for the Factory. As a normal Factory, it provides +4 Production, +10% Production and 2 Engineer Specialists. Unlike a normal Factory however, it unlocks at Economics instead of Industrialization, and it also provides +2 [ICON_HAPPINESS_1] Happiness and +2 [ICON_GOLD] Gold from [ICON_RES_RUBBER] Rubber.</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_CIV_LEU_CHILE_ADJECTIVE">
@@ -3305,6 +3305,24 @@
 		<Row Tag="TXT_KEY_BUILDING_MC_MALAE_FOOD">
 			<Text>Mala'e Food</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_LANGI">
+			<Text>Langi</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_LANGI_HELP">
+			<Text>+1 [ICON_PRODUCTION] Production. Provides no [ICON_HAPPINESS_1] Happiness. Each source of [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian and [ICON_RES_STONE] Stone worked by this City produces +1 [ICON_PRODUCTION] Production. +2 [ICON_PRODUCTION] Production if the city is adjacent to at least 3 Hills. Needs no nearby resources to be built.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_LANGI_STRATEGY">
+			<Text>Unique Tongan Stone Works. It can be built in any city, gives no Happiness, and gives extra [ICON_PRODUCTION] Production to cities founded next to at least 3 Hills.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_LANGI_PEDIA">
+			<Text>The langi are the royal tombs of the Tu'i Tonga at Lapaha, beside the old capital of Mu'a on Tongatapu. Each is a terraced platform faced with great slabs of cut beachrock, some several metres long, fitted without mortar; the finest, the Paepae 'o Tele'a, has L-shaped corner stones carved to wrap around its edges. Without metal tools or draft animals, such works needed the labour of the whole kingdom, called up by the chiefs through the same tribute system that sent the first fruits of each harvest to the king.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MC_LANGI_HILLS">
+			<Text>Langi Quarries</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MC_LANGI_HILLS_HELP">
+			<Text>+2 [ICON_PRODUCTION] Production from a Langi in a city adjacent to at least 3 Hills.</Text>
+		</Row>
 		<!-- Improvements -->
 		
 	<Row Tag="TXT_KEY_MC_MAORI_PA">
@@ -3335,10 +3353,10 @@
 		<Text>Mana of Tumatauenga</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ISLANDS">
-		<Text>Every city in the empire receives +1 [ICON_GOLD] Gold and +1 [ICON_RESEARCH] Science for every 5 [ICON_CITIZEN] Citizens in that city.</Text>
+		<Text>No unique ability. Tonga has two unique buildings instead: the Mala'e and the Langi.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ISLANDS_SHORT">
-		<Text>The Friendly Islands</Text>
+		<Text>Two Unique Buildings</Text>
 	</Row>
 		<!-- Other -->
 		
@@ -4590,7 +4608,7 @@
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_PANTHEON_COUNT_HELP">
-			<Text>With this option enabled, the number of Harvest Festival and Goddess of the Hunt tiles on the map is revealed turn 0.</Text>
+			<Text>With this option enabled, the number of Goddess of the Hunt, Harvest Festival and Stone Circles tiles on each side is shown in the Map window.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_REVEAL">
 			<Text>Strategics Reveal</Text>
@@ -4604,7 +4622,7 @@
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_STRAT_COUNT_HELP">
-			<Text>With this option enabled, the number of [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles are revealed turn 0.</Text>
+			<Text>With this option enabled, the number of [ICON_RES_HORSE] Horse and [ICON_RES_IRON] Iron tiles on each side is shown in the Map window.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES">
 			<Text>Hide Enemy Scores</Text>
@@ -41604,7 +41622,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_AYER_TEXT"> 
 			<Text>
-				Unique Improvement available to Brunei. Available at Optics. This improvement may only be built on a water tile and next to at least 1 land tile. This improvement yields + 1 [ICON_CULTURE] Culture, +1 [ICON_GOLD] Gold and +1 [ICON_FOOD] Food. +1 [ICON_PRODUCTION] Production at the Astronomy Technology. 
+				Unique Improvement available to Brunei. Available at Guilds. May be built on Marsh and Flood Plains, and on water tiles adjacent to at least 3 land tiles (including Lakes). Yields +3 [ICON_PRODUCTION] Production. Gains +2 [ICON_PEACE] Faith at Theology, and +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold at Economics. Land units may move through this improvement. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BRAZILWOOD_CAMP_HELP"> 
@@ -118221,7 +118239,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_HOVERING_UNIT_HELP"> 
 			<Text>
-				Unit may pass over Mountains, but takes damage if ending its turn on a Mountain.
+				Unit may pass over Mountains.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_IGNORE_TERRAIN_COST"> 
@@ -120277,6 +120295,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALGOLDGENERATED">
 			<Text>
 				Total Gold [ICON_GOLD] Generated
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALKINGSDAYS">
+			<Text>
+				Total Kingsdays
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
@@ -134411,7 +134434,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BRUNE"> 
 			<Text>
-				Upon discovery of Optics, +3 [ICON_PRODUCTION] Production from Lakes.
+				Purchasing a building or unit with [ICON_GOLD] Gold begins a [COLOR_POSITIVE_TEXT]We Love the King Day[ENDCOLOR] in that city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BRUNE_SHORT"> 
@@ -137350,7 +137373,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_HELICOPTER_GUNSHIP"> 
 			<Text>
-				Unit specialized in fighting Modern Armor and Tanks. It is capable of hovering over mountains, but takes damage if ending its turn on one.
+				Unit specialized in fighting Modern Armor and Tanks. It is capable of hovering over mountains.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_HOPLITE"> 
@@ -143710,5 +143733,212 @@ The ship has weather'd every rack; the prize we sought is won."
 				Can Paradrop
 			</Text>
 		</Replace>
+
+	<!-- PRC (Deng Xiaoping) -->
+
+	<Row Tag="TXT_KEY_CIV_PRC_DESC">
+		<Text>People's Republic of China</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_PRC_SHORT_DESC">
+		<Text>PRC</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_PRC_ADJECTIVE">
+		<Text>PRC</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_PRC_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_PRC_PEDIA_TEXT_1">
+		<Text>The People's Republic of China was proclaimed in Beijing on 1 October 1949, at the end of the Chinese Civil War. After the death of Mao Zedong in 1976, Deng Xiaoping became its paramount leader, and in 1978 the party launched Reform and Opening Up. Reform began in the countryside: under the household responsibility system, farm households contracted land from the collective, delivered a fixed quota to the state and could sell the rest. Grain output rose sharply in the early 1980s. Township and village enterprises, small rural firms owned by local governments, took in the labor freed from the fields and grew into a large part of Chinese industry, while Special Economic Zones such as Shenzhen opened the coast to foreign trade and investment.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_PRC_DAWN_TEXT">
+		<Text>Comrade Deng, after decades of war and upheaval your people are poor, and the communes cannot feed them. You have learned that it does not matter whether a cat is black or white, so long as it catches mice. Let the farmers work their own fields, let the villages build their own workshops, and let the factories grow from the wealth of the land. Can you seek truth from facts and build a nation that will stand among the strongest on earth?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_DENG">
+		<Text>Deng Xiaoping</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_DENG_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_DENG_PEDIA_TEXT_1">
+		<Text>Deng Xiaoping (1904-1997) was born in Guang'an, Sichuan. He studied and worked in France in the 1920s, where he joined the Chinese Communist Party, and served as a political commissar in the Civil War. Purged twice during the Cultural Revolution, he returned after 1976 and was the PRC's paramount leader from 1978 into the early 1990s. His reforms decollectivized farming, opened the economy to markets and foreign trade, and began decades of rapid growth. He also ordered the military crackdown on the Tiananmen Square protests in 1989.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_DENG_NAME">
+		<Text>Deng Xiaoping</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_DENG_SUBTITLE">
+		<Text>Paramount Leader of the People's Republic of China</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_DENG_LIVED">
+		<Text>1904 - 1997</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_PRC_HRS_DESC">
+		<Text>+25% [ICON_PRODUCTION] Production toward buildings that may provide [ICON_FOOD] Food.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_PRC_HRS_SHORT_DESC">
+		<Text>Household Responsibility System</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_TVE">
+		<Text>Township and Village Enterprise</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_TVE_HELP">
+		<Text>Unique Factory for the PRC. Available at Scientific Theory instead of Industrialization. In addition to the usual effects of a Factory, it provides +2 [ICON_PRODUCTION] Production for each building in the city which is enabled by luxuries or is a Lighthouse.[NEWLINE][NEWLINE]City must have a Workshop.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_TVE_PEDIA">
+		<Text>Township and village enterprises were market-oriented firms owned by township and village governments in rural China. Outside the state plan, and staffed by the labor freed up by the household responsibility system, they made consumer goods, building materials and processed food for the new markets. From 1978 to the mid-1990s they grew to roughly a third of China's industrial output and employed more than a hundred million people.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_TVE_LUXURY">
+		<Text>Township Enterprises</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_TVE_LUXURY_HELP">
+		<Text>In a city with a Township and Village Enterprise, +2 [ICON_PRODUCTION] Production for each building which is enabled by luxuries or is a Lighthouse.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_TYPE_59">
+		<Text>Type 59</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_TYPE_59">
+		<Text>Unique Tank for the PRC. Cheaper than the Tank (it costs the same as a Landship), and it upgrades to Modern Armor for free.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_TYPE_59_TEXT">
+		<Text>The Type 59 was China's first mass-produced main battle tank, a licensed copy of the Soviet T-54A built at Factory 617 in Baotou from 1958. Around ten thousand were made, and it served the People's Liberation Army for decades, upgraded many times along the way.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_0">
+		<Text>Beijing</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_1">
+		<Text>Shenzhen</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_2">
+		<Text>Shanghai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_3">
+		<Text>Guangzhou</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_4">
+		<Text>Tianjin</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_5">
+		<Text>Chongqing</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_6">
+		<Text>Wuhan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_7">
+		<Text>Chengdu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_8">
+		<Text>Nanjing</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_9">
+		<Text>Xi'an</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_10">
+		<Text>Hangzhou</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_11">
+		<Text>Xiamen</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_12">
+		<Text>Zhuhai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_13">
+		<Text>Shantou</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_14">
+		<Text>Shenyang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_15">
+		<Text>Harbin</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_16">
+		<Text>Dalian</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_17">
+		<Text>Qingdao</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_18">
+		<Text>Changsha</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_19">
+		<Text>Zhengzhou</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_20">
+		<Text>Kunming</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_21">
+		<Text>Fuzhou</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_22">
+		<Text>Jinan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_23">
+		<Text>Hefei</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_24">
+		<Text>Nanning</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_25">
+		<Text>Lanzhou</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_26">
+		<Text>Taiyuan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_27">
+		<Text>Shijiazhuang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_28">
+		<Text>Changchun</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_29">
+		<Text>Guiyang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_30">
+		<Text>Nanchang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_31">
+		<Text>Hohhot</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_32">
+		<Text>Yinchuan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_33">
+		<Text>Xining</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_34">
+		<Text>Haikou</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_PRC_35">
+		<Text>Guang'an</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_PRC_0">
+		<Text>Wei</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_PRC_1">
+		<Text>Jun</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_PRC_2">
+		<Text>Lei</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_PRC_3">
+		<Text>Ming</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_PRC_4">
+		<Text>Hua</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_PRC_5">
+		<Text>Ping</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_PRC_6">
+		<Text>Tao</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_PRC_7">
+		<Text>Lan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_PRC_8">
+		<Text>Mei</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_PRC_9">
+		<Text>Jian</Text>
+	</Row>
 	</Language_en_US>
 </GameData>

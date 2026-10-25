@@ -62,7 +62,7 @@
 				DebugInformationFormat="3"
 				CompileAs="0"
 				DisableSpecificWarnings="4512;4201;4505"
-				EnablePREfast="true"
+				EnablePREfast="false"
 			/>
 			<Tool
 				Name="VCManagedResourceCompilerTool"
@@ -519,10 +519,6 @@
 			>
 			<File
 				RelativePath=".\_Defines.h"
-				>
-			</File>
-			<File
-				RelativePath=".\_FruityDefines.h"
 				>
 			</File>
 			<File

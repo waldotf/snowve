@@ -465,12 +465,10 @@ public:
 	// ************************************
 
 	int GetBullyGoldAmount(PlayerTypes eBullyPlayer);
-#ifdef ENHANCED_GRAPHS
 	int GetBullyGoldAmountTotalByPlayer(PlayerTypes eBullyPlayer);
 	void ChangeBullyGoldAmountTotalByPlayer(PlayerTypes eBullyPlayer, int iChange);
 	int GetBullyWorkersAmountTotalByPlayer(PlayerTypes eBullyPlayer);
 	void ChangeBullyWorkersAmountTotalByPlayer(PlayerTypes eBullyPlayer, int iChange);
-#endif
 
 	int CalculateBullyMetric(PlayerTypes eBullyPlayer, bool bForUnit, CvString* sTooltipSink = NULL);
 
@@ -484,11 +482,7 @@ public:
 	void DoMajorBullyGold(PlayerTypes eBully, int iGold);
 	void DoMajorBullyUnit(PlayerTypes eBully, UnitTypes eUnitType);
 	
-#ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 	void DoBulliedByMajorReaction(PlayerTypes eBully, int iInfluenceChangeTimes100, bool bShouldRemoveQuests);
-#else
-	void DoBulliedByMajorReaction(PlayerTypes eBully, int iInfluenceChangeTimes100);
-#endif
 
 	bool IsEverBulliedByAnyMajor() const;
 	bool IsEverBulliedByMajor(PlayerTypes ePlayer) const;
@@ -519,10 +513,8 @@ public:
 
 	void DoGoldGiftFromMajor(PlayerTypes ePlayer, int iGold);
 	int GetFriendshipFromGoldGift(PlayerTypes eMajor, int iGold);
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 	void DoFaithGiftFromMajor(PlayerTypes ePlayer, int iFaith);
 	int GetFriendshipFromFaithGift(PlayerTypes eMajor, int iFaith);
-#endif
 
 	bool CanMajorGiftTileImprovement(PlayerTypes eMajor);
 	bool IsLackingGiftableTileImprovementAtPlot(PlayerTypes eMajor, int iPlotX, int iPlotY);
@@ -534,9 +526,7 @@ public:
 	void DoNowPeaceWithTeam(TeamTypes eTeam);
 
 	bool IsPeaceBlocked(TeamTypes eTeam) const;
-#ifdef NQ_PEACE_BLOCKED_IF_INFLUENCE_TOO_LOW
 	bool IsInfluenceTooLowForPeace(PlayerTypes ePlayer);
-#endif
 
 	void DoTeamDeclaredWarOnMe(TeamTypes eEnemyTeam);
 	bool IsPermanentWar(TeamTypes eTeam) const;
@@ -587,10 +577,8 @@ private:
 	int m_iTurnAllied;
 	PlayerTypes m_eMajorBoughtOutBy;
 
-#ifdef ENHANCED_GRAPHS
 	int m_aiBullyGoldAmountTotalByPlayer[MAX_CIV_PLAYERS];
 	int m_aiBullyWorkersAmountTotalByPlayer[MAX_CIV_PLAYERS];
-#endif
 
 	int m_aiFriendshipWithMajorTimes100[MAX_MAJOR_CIVS];
 	int m_aiAngerFreeIntrusionCounter[MAX_MAJOR_CIVS];

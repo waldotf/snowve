@@ -51,9 +51,7 @@ void CvAIOperation::Init(int iID, PlayerTypes eOwner, PlayerTypes eEnemy, int iD
 	m_eOwner = eOwner;
 	m_eEnemy = eEnemy;
 	m_iDefaultArea = iDefaultArea;
-#ifndef AUI_WARNING_FIXES
 	m_bShouldReplaceLossesWithReinforcements = false;
-#endif
 
 	SetStartCityPlot(pMuster->plot());
 
@@ -106,9 +104,6 @@ void CvAIOperation::Reset()
 	m_iStartCityX = -1;
 	m_iStartCityY = -1;
 	m_eMoveType = INVALID_AI_OPERATION_MOVE_TYPE;
-#ifdef AUI_WARNING_FIXES
-	m_bShouldReplaceLossesWithReinforcements = false;
-#endif
 	m_iLastTurnMoved = -1;
 	m_viArmyIDs.clear();
 }
@@ -404,11 +399,7 @@ OperationSlot CvAIOperation::CommitToBuildNextUnit(int iAreaID, int iTurns, CvCi
 }
 
 /// Called by a city when it decides NOT to build a unit (that it had previously committed to)
-#ifdef AUI_WARNING_FIXES
-bool CvAIOperation::UncommitToBuild(const OperationSlot& thisOperationSlot)
-#else
 bool CvAIOperation::UncommitToBuild(OperationSlot thisOperationSlot)
-#endif
 {
 	// find the operation in the list of committed units
 	std::vector<OperationSlot>::iterator iter = find(m_viListOfUnitsCitiesHaveCommittedToBuild.begin(),m_viListOfUnitsCitiesHaveCommittedToBuild.end(),thisOperationSlot);
@@ -425,11 +416,7 @@ bool CvAIOperation::UncommitToBuild(OperationSlot thisOperationSlot)
 }
 
 /// Called by a city after a unit is done training
-#ifdef AUI_WARNING_FIXES
-bool CvAIOperation::FinishedBuilding(const OperationSlot& thisOperationSlot)
-#else
 bool CvAIOperation::FinishedBuilding(OperationSlot thisOperationSlot)
-#endif
 {
 	// find the operation in the list of committed units
 	std::vector<OperationSlot>::iterator iter = find(m_viListOfUnitsCitiesHaveCommittedToBuild.begin(),m_viListOfUnitsCitiesHaveCommittedToBuild.end(),thisOperationSlot);
@@ -1062,18 +1049,6 @@ CvPlot* CvAIOperation::ComputeCenterOfMassForTurn(CvArmyAI* pArmy, CvPlot **ppCl
 			if (pLastTurnArmyPlot && pCenterOfMass && pGoalPlot)
 			{
 				// Push center of mass forward a number of hexes equal to average movement
-#ifdef AUI_WARNING_FIXES
-				CvStepPathFinder& kStepFinder = GC.getStepFinder();
-				kStepFinder.SetData(&m_eEnemy);
-				kStepFinder.SetDestValidFunc(NULL); // remove the area check
-				kStepFinder.SetValidFunc(StepValidAnyArea); // remove the area check
-				bool bFound = kStepFinder.GeneratePath(pCenterOfMass->getX(), pCenterOfMass->getY(), pGoalPlot->getX(), pGoalPlot->getY(), m_eOwner, false);
-				kStepFinder.SetValidFunc(StepValid); // remove the area check
-				kStepFinder.SetDestValidFunc(StepDestValid); // restore the area check
-				if (bFound)
-				{
-					pNode1 = kStepFinder.GetLastNode();
-#else
 				GC.getStepFinder().SetData(&m_eEnemy);
 				GC.getStepFinder().SetDestValidFunc(NULL); // remove the area check
 				GC.getStepFinder().SetValidFunc(StepValidAnyArea); // remove the area check
@@ -1083,7 +1058,6 @@ CvPlot* CvAIOperation::ComputeCenterOfMassForTurn(CvArmyAI* pArmy, CvPlot **ppCl
 				if (bFound)
 				{
 					pNode1 = GC.getStepFinder().GetLastNode();
-#endif
 
 					// Starting at the end, loop through the entire path
 					while (pNode1)
@@ -1135,10 +1109,6 @@ bool CvAIOperation::BuyFinalUnit()
 		OperationSlot thisSlot = m_viListOfUnitsWeStillNeedToBuild.back();
 		CvArmyAI* pArmy = GET_PLAYER(m_eOwner).getArmyAI(thisSlot.m_iArmyID);
 		CvMultiUnitFormationInfo* thisFormation = GC.getMultiUnitFormationInfo(pArmy->GetFormationIndex());
-#ifdef AUI_WARNING_FIXES
-		if (!thisFormation)
-			return false;
-#endif
 		const CvFormationSlotEntry& thisSlotEntry = thisFormation->getFormationSlotEntry(thisSlot.m_iSlotID);
 
 		CvUnit* pUnit = GET_PLAYER(m_eOwner).GetMilitaryAI()->BuyEmergencyUnit((UnitAITypes)thisSlotEntry.m_primaryUnitType, pCity);
@@ -1630,21 +1600,13 @@ static CvUnit* GetClosestUnit(CvOperationSearchUnitList& kSearchList, CvPlot* pk
 		for (CvOperationSearchUnitList::iterator itr = kSearchList.begin(); itr != kSearchList.end(); ++itr)
 		{
 			CvUnit *pkLoopUnit = (*itr).GetUnit();
-#ifdef AUI_WARNING_FIXES
-			if (!pkLoopUnit)
-				continue;
-#endif
 			int iDistance = (*itr).GetDistance();
 
 			int iPathDistance = MAX_INT;
 			// Now loop through the units, using the pathfinder to do the final evaluation
 			if (pkMusterPlot != NULL)
 			{
-#ifdef AUI_ASTAR_MINOR_OPTIMIZATION
-				if (!kPathFinder.DoesPathExist(pkLoopUnit, pkLoopUnit->plot(), pkMusterPlot))
-#else
 				if (!kPathFinder.DoesPathExist(*pkLoopUnit, pkLoopUnit->plot(), pkMusterPlot))
-#endif
 					continue;
 
 				iPathDistance = kPathFinder.GetPathLength();
@@ -1652,11 +1614,7 @@ static CvUnit* GetClosestUnit(CvOperationSearchUnitList& kSearchList, CvPlot* pk
 
 			if(pkTarget != NULL && bNeedToCheckTarget)
 			{
-#ifdef AUI_ASTAR_MINOR_OPTIMIZATION
-				if (!kPathFinder.DoesPathExist(pkLoopUnit, pkLoopUnit->plot(), pkTarget))
-#else
 				if (!kPathFinder.DoesPathExist(*pkLoopUnit, pkLoopUnit->plot(), pkTarget))
-#endif
 					continue;
 
 				if (pkMusterPlot == NULL)
@@ -1686,11 +1644,7 @@ static CvUnit* GetClosestUnit(CvOperationSearchUnitList& kSearchList, CvPlot* pk
 }
 
 /// Find a unit from our reserves that could serve in this operation
-#ifdef AUI_WARNING_FIXES
-bool CvAIOperation::FindBestFitReserveUnit(const OperationSlot& thisOperationSlot, CvPlot* pMusterPlot, CvPlot* pTargetPlot, bool* bRequired)
-#else
 bool CvAIOperation::FindBestFitReserveUnit(OperationSlot thisOperationSlot, CvPlot* pMusterPlot, CvPlot* pTargetPlot, bool* bRequired)
-#endif
 {
 	CvUnit* pBestUnit = NULL;
 	CvPlayerAI& ownerPlayer = GET_PLAYER(m_eOwner);
@@ -2534,11 +2488,7 @@ bool CvAIOperationDestroyBarbarianCamp::ShouldAbort()
 /// Find the barbarian camp we want to eliminate
 CvPlot* CvAIOperationDestroyBarbarianCamp::FindBestTarget()
 {
-#ifdef AUI_WARNING_FIXES
-	uint iPlotLoop;
-#else
 	int iPlotLoop;
-#endif
 	CvPlot* pBestPlot = NULL;
 	CvPlot* pPlot;
 	int iBestPlotDistance = MAX_INT;
@@ -2788,9 +2738,6 @@ CvAIEscortedOperation::CvAIEscortedOperation()
 {
 	m_bEscorted = true;
 	m_iTargetArea = -1;
-#ifdef AUI_WARNING_FIXES
-	m_eCivilianType = NO_UNITAI;
-#endif
 }
 
 CvAIEscortedOperation::~CvAIEscortedOperation()
@@ -4121,12 +4068,7 @@ bool CvAIOperationNavalBombardment::ArmyInPosition(CvArmyAI* pArmy)
 /// Find the barbarian camp we want to eliminate
 CvPlot* CvAIOperationNavalBombardment::FindBestTarget()
 {
-#ifdef AUI_WARNING_FIXES
-	uint iPlotLoop;
-	int iDirectionLoop;
-#else
 	int iPlotLoop, iDirectionLoop;
-#endif
 	CvPlot* pBestPlot = NULL;
 	CvPlot* pPlot;
 	CvPlot* pAdjacentPlot;
@@ -4414,11 +4356,7 @@ static CvPlot* GetReachablePlot(UnitHandle pUnit, WeightedPlotVector& aPlots, in
 /// Find the nearest enemy naval unit to eliminate
 CvPlot* CvAIOperationNavalSuperiority::FindBestTarget()
 {
-#ifdef AUI_WARNING_FIXES
-	uint iPlotLoop, iUnitLoop;
-#else
 	int iPlotLoop, iUnitLoop;
-#endif
 	CvPlot* pPlot;
 	CvPlot* pBestPlot = NULL;
 	CvUnit* pInitialUnit;
@@ -5710,23 +5648,11 @@ CvPlot* CvAIOperationNukeAttack::FindBestTarget()
 
 						// check to see if there is anything good or bad in the radius that we should account for
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-						int iMaxDX, iDX;
-						CvPlot* pLoopPlot;
-						for (int iDY = -iBlastRadius; iDY <= iBlastRadius; iDY++)
-						{
-							iMaxDX = iBlastRadius - MAX(0, iDY);
-							for (iDX = -iBlastRadius - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-							{
-								// No need for range check because loops are set up properly
-								pLoopPlot = plotXY(pCityPlot->getX(), pCityPlot->getY(), iDX, iDY);
-#else
 						for(int iDX = -iBlastRadius; iDX <= iBlastRadius; iDX++)
 						{
 							for(int iDY = -iBlastRadius; iDY <= iBlastRadius; iDY++)
 							{
 								CvPlot* pLoopPlot = plotXYWithRangeCheck(pCityPlot->getX(), pCityPlot->getY(), iDX, iDY, iBlastRadius);
-#endif
 								if(pLoopPlot)
 								{
 									// who owns this plot?
@@ -5831,11 +5757,7 @@ CvPlot* CvAIOperationNukeAttack::FindBestTarget()
 }
 
 /// Find a unit from our reserves that could serve in this operation
-#ifdef AUI_WARNING_FIXES
-bool CvAIOperationNukeAttack::FindBestFitReserveUnit(const OperationSlot& thisOperationSlot, CvPlot* /*pMusterPlot*/, CvPlot* /*pTargetPlot*/, bool* bRequired)
-#else
 bool CvAIOperationNukeAttack::FindBestFitReserveUnit(OperationSlot thisOperationSlot, CvPlot* /*pMusterPlot*/, CvPlot* /*pTargetPlot*/, bool* bRequired)
-#endif
 {
 	// okay, this can be simplified to
 	*bRequired = true;

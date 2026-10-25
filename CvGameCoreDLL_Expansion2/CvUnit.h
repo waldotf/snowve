@@ -104,13 +104,8 @@ public:
 
 	DestructionNotification<UnitHandle>& getDestructionNotification();
 
-#ifdef AUI_UNIT_FIX_GIFTED_UNITS_ARE_GIFTED_NOT_CLONED
-	void init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection, bool bNoMove, bool bSetupGraphical = true, int iMapLayer = DEFAULT_UNIT_MAP_LAYER, int iNumGoodyHutsPopped = 0, bool bIsGifted = false);
-	void initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection, bool bNoMove, bool bSetupGraphical = true, int iMapLayer = DEFAULT_UNIT_MAP_LAYER, int iNumGoodyHutsPopped = 0, bool bIsGifted = false);
-#else
 	void init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection, bool bNoMove, bool bSetupGraphical=true, int iMapLayer = DEFAULT_UNIT_MAP_LAYER, int iNumGoodyHutsPopped = 0);
 	void initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection, bool bNoMove, bool bSetupGraphical=true, int iMapLayer = DEFAULT_UNIT_MAP_LAYER, int iNumGoodyHutsPopped = 0);
-#endif
 	
 	void uninit();
 
@@ -167,23 +162,9 @@ public:
 	TeamTypes GetDeclareWarMove(const CvPlot& pPlot) const;
 	PlayerTypes GetBullyMinorMove(const CvPlot* pPlot) const;
 	TeamTypes GetDeclareWarRangeStrike(const CvPlot& pPlot) const;
-#ifdef AUI_ASTAR_FIX_CAN_ENTER_TERRAIN_NO_DUPLICATE_CALLS
-	bool canMoveInto(const CvPlot& pPlot, byte bMoveFlags = 0, bool bCanEnterTerrain = false, bool bIsPrecalcCanEnterTerrain = false) const;
-	bool canMoveOrAttackInto(const CvPlot& pPlot, byte bMoveFlags = 0, bool bCanEnterTerrain = false, bool bIsPrecalcCanEnterTerrain = false) const;
-	bool canMoveThrough(const CvPlot& pPlot, byte bMoveFlags = 0, bool bCanEnterTerrain = false, bool bIsPrecalcCanEnterTerrain = false) const;
-#else
 	bool canMoveInto(const CvPlot& pPlot, byte bMoveFlags = 0) const;
 	bool canMoveOrAttackInto(const CvPlot& pPlot, byte bMoveFlags = 0) const;
 	bool canMoveThrough(const CvPlot& pPlot, byte bMoveFlags = 0) const;
-#endif
-#ifdef AUI_UNIT_FIX_CAN_MOVE_OR_ATTACK_INTO_NO_DUPLICATE_CALLS
-#ifdef AUI_ASTAR_FIX_CAN_ENTER_TERRAIN_NO_DUPLICATE_CALLS
-	bool canMoveOrAttackIntoCommon(const CvPlot& plot, byte bMoveFlags = 0, bool bCanEnterTerrain = false, bool bIsPrecalcCanEnterTerrain = false) const;
-#else
-	bool canMoveOrAttackIntoCommon(const CvPlot& plot, byte bMoveFlags = 0) const;
-#endif
-	bool canMoveOrAttackIntoAttackOnly(const CvPlot& plot, byte bMoveFlags = 0) const;
-#endif
 
 	bool IsAngerFreeUnit() const;
 
@@ -305,9 +286,7 @@ public:
 	bool canChangeAdmiralPortAt(const CvPlot* pPlot, int iX, int iY) const;
 	bool changeAdmiralPort(int iX, int iY);
 
-#ifdef NQ_UNIT_IMMUNE_TO_PLUNDER_FROM_TRAIT
 	bool IsPlunderBlockedByOpposingTrait() const;
-#endif
 	bool canPlunderTradeRoute(const CvPlot* pPlot, bool bOnlyTestVisibility = false) const;
 	bool plunderTradeRoute();
 
@@ -428,10 +407,6 @@ public:
 	const char* getVisualCivAdjective(TeamTypes eForTeam) const;
 	SpecialUnitTypes getSpecialUnitType() const;
 	bool IsGreatPerson() const;
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-	bool IsIgnoreExpended() const;
-	void SetIgnoreExpended(bool bNewValue);
-#endif
 	UnitTypes getCaptureUnitType(CivilizationTypes eCivilization) const;
 	UnitCombatTypes getUnitCombatType() const;
 	DomainTypes getDomainType() const;
@@ -469,9 +444,7 @@ public:
 	bool IsFoundAbroad() const;
 	bool IsWork() const;
 	bool isGoldenAge() const;
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 	bool IsNearFriendlyMinor() const;
-#endif
 	bool isGivesPolicies() const;
 	bool isBlastTourism() const;
 	bool canCoexistWithEnemyUnit(TeamTypes eTeam) const;
@@ -649,9 +622,7 @@ public:
 	int cityDefenseModifier() const;
 	int rangedDefenseModifier() const;
 	int hillsAttackModifier() const;
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 	int heavyChargeDownhillModifier() const;
-#endif
 	int hillsDefenseModifier() const;
 	int openAttackModifier() const;
 	int openRangedAttackModifier() const;
@@ -736,14 +707,6 @@ public:
 	void changeMoves(int iChange);
 	void finishMoves();
 
-#if defined(NQM_UNIT_FIX_NO_DOUBLE_INSTAHEAL_ON_SAME_TURN) || defined(NQM_UNIT_FIX_NO_INSTAHEAL_AFTER_PARADROP) || defined(NQM_UNIT_FIX_NO_INSTAHEAL_ON_CREATION_TURN)
-	bool canInstahealThisTurn() const;
-	void setCanInstahealThisTurn(bool bNewValue);
-#endif
-#if defined(NQM_UNIT_NO_AA_INTERCEPT_AFTER_MOVE_BEFORE_TURN_END) || defined(NQM_UNIT_FIGHTER_NO_INTERCEPT_UNTIL_AFTER_TURN_END)
-	bool isInterceptBlockedUntilEndTurn() const;
-	void setIsInterceptBlockedUntilEndTurn(bool bNewValue);
-#endif
 
 	bool IsImmobile() const;
 	void SetImmobile(bool bValue);
@@ -960,10 +923,8 @@ public:
 	void ChangeGreatGeneralReceivesMovementCount(int iChange);
 	bool IsEmbarkedUnitReceivesMovement() const; // NQMP GJS - Danish Longship
 	void ChangeEmbarkedUnitReceivesMovementCount(int iChange); // NQMP GJS - Danish Longship
-#ifdef NQ_ART_OF_WAR_PROMOTION
 	int GetGreatGeneralOnOrAdjacentConfersMovement() const;
 	void ChangeGreatGeneralOnOrAdjacentConfersMovement(int iChange);
-#endif
 	int GetGreatGeneralCombatModifier() const;
 	void ChangeGreatGeneralCombatModifier(int iChange);
 
@@ -982,10 +943,8 @@ public:
 	bool IsCanHeavyCharge() const;
 	void ChangeCanHeavyChargeCount(int iChange);
 
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 	int GetHeavyChargeDownhill() const;
 	void ChangeHeavyChargeDownhill(int iChange);
-#endif
 
 	int getFriendlyLandsModifier() const;
 	void changeFriendlyLandsModifier(int iChange);
@@ -996,15 +955,11 @@ public:
 	int getOutsideFriendlyLandsModifier() const;
 	void changeOutsideFriendlyLandsModifier(int iChange);
 
-#ifdef NQ_GOLDEN_AGE_FOREIGN_ATTACK_BONUS
 	int getGoldenAgeForeignAttackBonus() const;
 	void changeGoldenAgeForeignAttackBonus(int iChange);
-#endif
 
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 	int getCombatStrengthNearFriendlyMinor() const;
 	void changeCombatStrengthNearFriendlyMinor(int iChange);
-#endif
 
 	int getPillageChange() const;
 	void changePillageChange(int iChange);
@@ -1114,11 +1069,7 @@ public:
 
 	// Arbitrary Script Data
 	std::string getScriptData() const;
-#ifdef AUI_WARNING_FIXES
-	void setScriptData(const std::string& szNewValue);
-#else
 	void setScriptData(std::string szNewValue);
-#endif
 	int getScenarioData() const;
 	void setScenarioData(int iNewValue);
 
@@ -1245,11 +1196,7 @@ public:
 	void ClearMissionQueue(int iUnitCycleTimer = 1);
 	int GetLengthMissionQueue() const;
 	const MissionData* GetHeadMissionData();
-#ifdef AUI_FIX_FFASTVECTOR_USE_UNSIGNED
-	const MissionData* GetMissionData(unsigned int iIndex);
-#else
 	const MissionData* GetMissionData(int iIndex);
-#endif
 	CvPlot* GetMissionAIPlot();
 	MissionAITypes GetMissionAIType();
 	void SetMissionAI(MissionAITypes eNewMissionAI, CvPlot* pNewPlot, CvUnit* pNewUnit);
@@ -1324,11 +1271,7 @@ public:
 
 	// Ported in from old CvUnitAI class
 	int SearchRange(int iRange) const;
-#if defined(AUI_CONSTIFY) || defined(DEL_RANGED_COUNTERATTACKS)
-	bool PlotValid(const CvPlot* pPlot) const;
-#else
 	bool PlotValid(CvPlot* pPlot) const;
-#endif
 
 	CvUnitReligion* GetReligionData() const
 	{
@@ -1341,26 +1284,6 @@ public:
 	std::string debugDump(const FAutoVariableBase&) const;
 	std::string stackTraceRemark(const FAutoVariableBase&) const;
 
-#ifdef AUI_SCOPE_FIXES
-#ifdef AUI_UNIT_FIX_NO_RETREAT_ON_CIVILIAN_GUARD
-	bool CanWithdrawFromMelee(const CvUnit& pAttacker, const CvCombatInfo* pCombatInfo = NULL) const;
-#elif defined(AUI_CONSTIFY)
-	bool CanWithdrawFromMelee(const CvUnit& pAttacker) const;
-#else
-	bool CanWithdrawFromMelee(CvUnit& pAttacker);
-#endif
-	bool DoWithdrawFromMelee(CvUnit& pAttacker);
-
-	// these are do to a unit using Heavy Charge against you
-#ifdef AUI_UNIT_FIX_HEAVY_CHARGE_BONUS_INTEGRATED_INTO_STACKS
-	bool CanFallBackFromMelee(const CvUnit& kAttacker, const CvPlot* pFromPlot = NULL) const;
-#elif defined(AUI_CONSTIFY)
-	bool CanFallBackFromMelee(const CvUnit& pAttacker) const;
-#else
-	bool CanFallBackFromMelee(CvUnit& pAttacker);
-#endif
-	bool DoFallBackFromMelee(CvUnit& pAttacker);
-#endif
 
 protected:
 	const MissionQueueNode* HeadMissionQueueNode() const;
@@ -1379,11 +1302,7 @@ protected:
 	{
 	    UNITFLAG_EVALUATING_MISSION = 0x1,
 	    UNITFLAG_ALREADY_GOT_GOODY_UPGRADE = 0x2
-#ifdef AUI_WARNING_FIXES
-	} _Flags;
-#else
 	};
-#endif
 
 	FAutoArchiveClassContainer<CvUnit> m_syncArchive;
 
@@ -1397,11 +1316,7 @@ protected:
 	FAutoVariable<int, CvUnit> m_iHotKeyNumber;
 	FAutoVariable<int, CvUnit> m_iDeployFromOperationTurn;
 	int m_iLastMoveTurn;
-#ifdef AUI_WARNING_FIXES
-	int m_iCycleOrder;
-#else
 	short m_iCycleOrder;
-#endif
 	FAutoVariable<int, CvUnit> m_iReconX;
 	FAutoVariable<int, CvUnit> m_iReconY;
 	FAutoVariable<int, CvUnit> m_iReconCount;
@@ -1527,30 +1442,22 @@ protected:
 	FAutoVariable<int, CvUnit> m_iGreatGeneralModifier;
 	int m_iGreatGeneralReceivesMovementCount;
 	int m_iEmbarkedUnitReceivesMovementCount; // NQMP GJS - Danish Longship
-#ifdef NQ_ART_OF_WAR_PROMOTION
 	int m_iGreatGeneralOnOrAdjacentConfersMovement;
-#endif
 	int m_iGreatGeneralCombatModifier;
 	int m_iIgnoreGreatGeneralBenefit;
 	int m_iIgnoreZOC;
 	FAutoVariable<int, CvUnit> m_iFriendlyLandsModifier;
 	FAutoVariable<int, CvUnit> m_iFriendlyLandsAttackModifier;
 	FAutoVariable<int, CvUnit> m_iOutsideFriendlyLandsModifier;
-#ifdef NQ_GOLDEN_AGE_FOREIGN_ATTACK_BONUS
 	FAutoVariable<int, CvUnit> m_iGoldenAgeForeignAttackBonus;
-#endif
-#ifdef NQ_COMBAT_STRENGTH_NEAR_FRIENDLY_MINOR
 	FAutoVariable<int, CvUnit> m_iCombatStrengthNearFriendlyMinor;
-#endif
 	FAutoVariable<int, CvUnit> m_iHealIfDefeatExcludeBarbariansCount;
 	FAutoVariable<int, CvUnit> m_iNumInterceptions;
 	FAutoVariable<int, CvUnit> m_iMadeInterceptionCount;
 	int m_iEverSelectedCount;
 	int m_iSapperCount;
 	int m_iCanHeavyCharge;
-#ifdef NQ_HEAVY_CHARGE_DOWNHILL
 	int m_iHeavyChargeDownhill;
-#endif
 	int m_iNumExoticGoods;
 
 	FAutoVariable<bool, CvUnit> m_bPromotionReady;
@@ -1633,15 +1540,6 @@ protected:
 	int m_iTourismBlastStrength;
 	int m_iResearchBulbAmount; // GJS - new stored bulb amount
 
-#if defined(NQM_UNIT_FIX_NO_DOUBLE_INSTAHEAL_ON_SAME_TURN) || defined(NQM_UNIT_FIX_NO_INSTAHEAL_AFTER_PARADROP) || defined(NQM_UNIT_FIX_NO_INSTAHEAL_ON_CREATION_TURN)
-	bool m_bCanInstahealThisTurn;
-#endif
-#if defined(NQM_UNIT_NO_AA_INTERCEPT_AFTER_MOVE_BEFORE_TURN_END) || defined(NQM_UNIT_FIGHTER_NO_INTERCEPT_UNTIL_AFTER_TURN_END)
-	FAutoVariable<bool, CvUnit> m_bIsInterceptBlockedUntilEndTurn;
-#endif
-#ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
-	FAutoVariable<bool, CvUnit> m_bIsIgnoreExpended;
-#endif
 
 	mutable CvPathNodeArray m_kLastPath;
 	mutable uint m_uiLastPathCacheDest;
@@ -1650,26 +1548,12 @@ protected:
 
 	CvUnit* airStrikeTarget(CvPlot& pPlot, bool bNoncombatAllowed) const;
 
-#ifndef AUI_SCOPE_FIXES
-#ifdef AUI_UNIT_FIX_NO_RETREAT_ON_CIVILIAN_GUARD
-	bool CanWithdrawFromMelee(const CvUnit& pAttacker, const CvCombatInfo* pCombatInfo = NULL) const;
-#elif defined(AUI_CONSTIFY)
-	bool CanWithdrawFromMelee(const CvUnit& pAttacker) const;
-#else
 	bool CanWithdrawFromMelee(CvUnit& pAttacker);
-#endif
 	bool DoWithdrawFromMelee(CvUnit& pAttacker);
 
 	// these are do to a unit using Heavy Charge against you
-#ifdef AUI_UNIT_FIX_HEAVY_CHARGE_BONUS_INTEGRATED_INTO_STACKS
-	bool CanFallBackFromMelee(const CvUnit& kAttacker, const CvPlot* pFromPlot = NULL) const;
-#elif defined(AUI_CONSTIFY)
-	bool CanFallBackFromMelee(const CvUnit& pAttacker) const;
-#else
 	bool CanFallBackFromMelee(CvUnit& pAttacker);
-#endif
 	bool DoFallBackFromMelee(CvUnit& pAttacker);
-#endif
 
 private:
 

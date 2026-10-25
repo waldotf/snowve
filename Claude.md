@@ -107,11 +107,24 @@ this repo is edited from environments that cannot run the game or a C++ compiler
 - **lint_cpp.py** -- static checks for the DLL: undeclared identifiers, Read/Write
   serialization symmetry, bracket balance vs HEAD, and line endings. Preprocessor-aware:
   an undeclared identifier in live code is FAIL, the same inside a disabled `#ifdef` is WARN.
+  It reads `_Defines.h` the way the compiler does (a `#define` inside
+  `/* */` is off), evaluates `#if defined(A) || defined(B)`, and only counts declarations
+  in live code, so a live use of a local declared only under an off flag is FAIL (the
+  `bFromPlotIsWater` bug in 7cd1e8d2). It also FAILs an `#ifdef` on a project flag
+  (`AUI_`, `NQ_`, `SNOWVE_`, ...) that no defines file mentions and `KNOWN_OFF_FLAGS` does
+  not list -- add a deliberately-off flag there. The pre-commit hook runs it with
+  `--staged`, which reports only findings on staged lines.
 - **check_skipped_hooks.py** -- `SNOWVE_SKIP_UNLISTENED_LUA_HOOKS` compiles out GameEvent calls
   nothing listens to (each call releases the game core lock mid-function). Fails if any `.lua`
   file starts listening to one of them, since that listener would silently never run. Reads the
   skipped names from the guarded blocks in the DLL, so there is no list to keep in sync. Runs
   from the pre-commit hook whenever Lua or DLL source is staged.
+- **unifdef.py** -- not a checker: rewrites DLL source with every feature-flag `#ifdef`
+  resolved (dead branches deleted, always-on branches unwrapped), leaving `_DEBUG`/SDK/build
+  conditions and any `--keep` flag alone. The DLL was cleaned with it in one pass, keeping only
+  `SNOWVE_SENTRY_MONITORING` and `SNOWVE_SKIP_UNLISTENED_LUA_HOOKS` as switches; the old flags
+  are listed in `_Defines.h`'s changelog. New fixes go in as plain code unless they really need a
+  switch. Check a run by comparing `cl /EP` output of each .cpp before and after.
 
 Each has a `--self-test` fixture per check. **A check that never fires is worse than no
 check** -- it reads as coverage. Add a fixture whenever you add a check.
@@ -126,7 +139,7 @@ check** -- it reads as coverage. Add a fixture whenever you add a check.
   `_Defines.h` only inside a `/* ... */` comment block, so it is never defined and the line is
   never compiled. Confirmed by a clean build of HEAD. An earlier version of this note called it
   a live hard error; that was wrong. Check for an enclosing `/* */` before trusting a
-  `#define` in `_Defines.h`.
+  `#define` in `_Defines.h`. lint_cpp.py now does this itself and reports it as a WARN.
 
 ## Don't panic at `git diff` through the Cowork Linux mount
 

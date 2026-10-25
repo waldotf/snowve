@@ -120,11 +120,7 @@ void CvPlayerAI::AI_doTurnPost()
 		return;
 	}
 
-#ifdef AUI_WARNING_FIXES
-	for (uint i = 0; i < GC.getNumVictoryInfos(); ++i)
-#else
 	for(int i = 0; i < GC.getNumVictoryInfos(); ++i)
-#endif
 	{
 		AI_launch((VictoryTypes)i);
 	}
@@ -345,11 +341,7 @@ void CvPlayerAI::AI_conquerCity(CvCity* pCity, PlayerTypes eOldOwner)
 	// Puppet the city
 	if(pCity->getOriginalOwner() != GetID() || GET_PLAYER(m_eID).GetPlayerTraits()->IsNoAnnexing())
 	{
-#ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
-		pCity->DoCreatePuppet(false);
-#else
 		pCity->DoCreatePuppet();
-#endif
 	}
 }
 
@@ -488,11 +480,7 @@ void CvPlayerAI::AI_chooseFreeTech()
 
 void CvPlayerAI::AI_chooseResearch()
 {
-#ifdef AUI_PERF_LOGGING_FORMATTING_TWEAKS
-	AI_PERF_FORMAT("AI-perf.csv", ("AI_chooseResearch, Turn %03d, %s", GC.getGame().getGameTurn(), getCivilizationShortDescription()));
-#else
 	AI_PERF("AI-perf.csv", "AI_chooseResearch");
-#endif
 
 	TechTypes eBestTech = NO_TECH;
 	int iI;
@@ -552,11 +540,7 @@ struct CityAndProductionEval
 
 void CvPlayerAI::AI_considerAnnex()
 {
-#ifdef AUI_PERF_LOGGING_FORMATTING_TWEAKS
-	AI_PERF_FORMAT("AI-perf.csv", ("AI_considerAnnex, Turn %03d, %s", GC.getGame().getGameTurn(), getCivilizationShortDescription()));
-#else
 	AI_PERF("AI-perf.csv", "AI_ considerAnnex");
-#endif
 
 	// if the empire is unhappy, don't consider annexing
 	if (IsEmpireUnhappy())
@@ -604,11 +588,7 @@ void CvPlayerAI::AI_considerAnnex()
 	float fCutoffValue = GC.getNORMAL_ANNEX();
 	BuildingClassTypes eCourthouseType = NO_BUILDINGCLASS;
 	// find courthouse
-#ifdef AUI_WARNING_FIXES
-	for (uint eBuildingType = 0; eBuildingType < GC.getNumBuildingInfos(); eBuildingType++)
-#else
 	for(int eBuildingType = 0; eBuildingType < GC.getNumBuildingInfos(); eBuildingType++)
-#endif
 	{
 		const BuildingTypes eBuilding = static_cast<BuildingTypes>(eBuildingType);
 		CvBuildingEntry* buildingInfo = GC.getBuildingInfo(eBuilding);
@@ -786,11 +766,7 @@ OperationSlot CvPlayerAI::CityCommitToBuildUnitForOperationSlot(int iAreaID, int
 	return thisSlot;
 }
 
-#ifdef AUI_WARNING_FIXES
-void CvPlayerAI::CityUncommitToBuildUnitForOperationSlot(const OperationSlot& thisSlot)
-#else
 void CvPlayerAI::CityUncommitToBuildUnitForOperationSlot(OperationSlot thisSlot)
-#endif
 {
 	// find this operation
 	CvAIOperation* pThisOperation = getAIOperation(thisSlot.m_iOperationID);
@@ -800,11 +776,7 @@ void CvPlayerAI::CityUncommitToBuildUnitForOperationSlot(OperationSlot thisSlot)
 	}
 }
 
-#ifdef AUI_WARNING_FIXES
-void CvPlayerAI::CityFinishedBuildingUnitForOperationSlot(const OperationSlot& thisSlot, CvUnit* pThisUnit)
-#else
 void CvPlayerAI::CityFinishedBuildingUnitForOperationSlot(OperationSlot thisSlot, CvUnit* pThisUnit)
-#endif
 {
 	// find this operation
 	CvAIOperation* pThisOperation = getAIOperation(thisSlot.m_iOperationID);
@@ -945,11 +917,7 @@ GreatPeopleDirectiveTypes CvPlayerAI::GetDirectiveWriter(CvUnit* pGreatWriter)
 	GreatPeopleDirectiveTypes eDirective = NO_GREAT_PEOPLE_DIRECTIVE_TYPE;
 
 	// Defend against ideology pressure if not going for culture win
-#ifdef AUI_WARNING_FIXES
-	if (!GetDiplomacyAI()->IsGoingForCultureVictory() && GetCulture()->GetPublicOpinionUnhappiness() > 10)
-#else
 	if (eDirective == NO_GREAT_PEOPLE_DIRECTIVE_TYPE && !GetDiplomacyAI()->IsGoingForCultureVictory() && GetCulture()->GetPublicOpinionUnhappiness() > 10)
-#endif
 	{
 		eDirective = GREAT_PEOPLE_DIRECTIVE_CULTURE_BLAST;
 	}
@@ -979,11 +947,7 @@ GreatPeopleDirectiveTypes CvPlayerAI::GetDirectiveArtist(CvUnit* pGreatArtist)
 	GreatPeopleDirectiveTypes eDirective = NO_GREAT_PEOPLE_DIRECTIVE_TYPE;
 
 	// Defend against ideology pressure if not going for culture win
-#ifdef AUI_WARNING_FIXES
-	if (!GetDiplomacyAI()->IsGoingForCultureVictory() && GetCulture()->GetPublicOpinionUnhappiness() > 10)
-#else
 	if (eDirective == NO_GREAT_PEOPLE_DIRECTIVE_TYPE && !GetDiplomacyAI()->IsGoingForCultureVictory() && GetCulture()->GetPublicOpinionUnhappiness() > 10)
-#endif
 	{
 		eDirective = GREAT_PEOPLE_DIRECTIVE_GOLDEN_AGE;
 	}
@@ -1112,11 +1076,7 @@ GreatPeopleDirectiveTypes CvPlayerAI::GetDirectiveMerchant(CvUnit* pGreatMerchan
 		return NO_GREAT_PEOPLE_DIRECTIVE_TYPE;
 	}
 
-#ifdef AUI_WARNING_FIXES
-	if (GC.getGame().getGameTurn() <= ((GC.getGame().getEstimateEndTurn() * 2) / 4))
-#else
 	if (eDirective == NO_GREAT_PEOPLE_DIRECTIVE_TYPE && GC.getGame().getGameTurn() <= ((GC.getGame().getEstimateEndTurn() * 2) / 4))
-#endif
 	{
 		if (GetDiplomacyAI()->IsGoingForDiploVictory() && !bTheVeniceException)
 		{
@@ -1147,11 +1107,7 @@ GreatPeopleDirectiveTypes CvPlayerAI::GetDirectiveScientist(CvUnit* /*pGreatScie
 	GreatPeopleDirectiveTypes eDirective = NO_GREAT_PEOPLE_DIRECTIVE_TYPE;
 
 	// If I'm in danger, use great person to get a tech boost
-#ifdef AUI_WARNING_FIXES
-	if (!IsSafe(this))
-#else
 	if(eDirective == NO_GREAT_PEOPLE_DIRECTIVE_TYPE && !IsSafe(this))
-#endif
 	{
 		eDirective = GREAT_PEOPLE_DIRECTIVE_USE_POWER;
 	}
@@ -1312,18 +1268,6 @@ CvPlot* CvPlayerAI::FindBestMerchantTargetPlot(CvUnit* pGreatMerchant, bool bOnl
 			continue;
 		}
 
-		// if I'm Venice, I don't want to send a Merchant of Venice to a buy a city that I have trade routes 
-		// with because it's probably more valuable as a trade partner than as an owned entity
-		//if (!bWantsCash)
-		//{
-		//	if (bIsVenice)
-		//	{
-		//		if (GetTrade()->IsConnectedToPlayer(kPlayer.GetID()))
-		//		{
-		//			continue;
-		//		}
-		//	}
-		//}
 
 		CvPlot* pCSPlot = kPlayer.getStartingPlot();
 		if (!pCSPlot)
@@ -1459,9 +1403,7 @@ CvPlot* CvPlayerAI::FindBestArtistTargetPlot(CvUnit* pGreatArtist, int& iResultS
 
 	iResultScore = 0;
 
-#ifndef AUI_WARNING_FIXES
 	CvPlotsVector& m_aiPlots = GetPlots();
-#endif
 
 	CvPlot* pBestPlot = NULL;
 	int iBestScore = 0;

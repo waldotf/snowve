@@ -16,6 +16,8 @@ campIDs = {9, 19, 20, 33, 40}
 campCount = 0
 harvestIDs = {6, 55}
 harvestCount = 0
+quarryIDs = {12, 18, 53}
+quarryCount = 0
 
 horseCount = 0
 ironCount = 0
@@ -64,12 +66,6 @@ function MapReveals()
 		if bLuxuryCount then
 			luxuryNotification()
 		end
-		if bPantheonCount then
-			pantheonNotification()
-		end
-		if bStratCount then
-			strategicsNotification()
-		end
 	end
 end
 
@@ -106,12 +102,21 @@ function countLuxury(resourceID)
 	end
 end
 
+-- Per resource too, so UI/SnowveMapInfo.lua can list which resources make up each count
+pantheonResCount = {}
+
 function countPantheon(resourceID)
 	if array_has_value(campIDs, resourceID) then
 		campCount = campCount + 1
+		pantheonResCount[resourceID] = (pantheonResCount[resourceID] or 0) + 1
 	end
 	if array_has_value(harvestIDs, resourceID) then
 		harvestCount = harvestCount + 1
+		pantheonResCount[resourceID] = (pantheonResCount[resourceID] or 0) + 1
+	end
+	if array_has_value(quarryIDs, resourceID) then
+		quarryCount = quarryCount + 1
+		pantheonResCount[resourceID] = (pantheonResCount[resourceID] or 0) + 1
 	end
 end
 
@@ -127,7 +132,10 @@ function countIron(resourceID)
 	end
 end
 
-function luxuryNotification()
+-- Whole-map luxury copies, as the Luxury Count notification gives them: copies are
+-- counted per side (a count of 4 on the map is 2 per side), and the team size sets
+-- which copy counts matter.
+function GetLuxuryCountSummary()
 	local numLuxes = 0
 	local numSingles = 0
 	local numDupes = 0
@@ -155,28 +163,29 @@ function luxuryNotification()
 			teamSize = teamSize + 1
 		end
 	end
+	return {
+		teamSize = teamSize,
+		numLuxes = numLuxes,
+		numAtLeast2 = numDupes + numTrips + numQuads,
+		numAtLeast3 = numTrips + numQuads,
+		numAtLeast4 = numQuads,
+	}
+end
+
+function luxuryNotification()
+	local summary = GetLuxuryCountSummary()
+	local teamSize = summary.teamSize
+	local numLuxes = summary.numLuxes
 	for playerID, player in pairs(Players) do
 		if teamSize == 1 then
 			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map.", numLuxes), "Luxury Count", -1, -1, -1)
 		elseif teamSize == 2 then
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d of these are duplicates.", numLuxes, numDupes + numTrips + numQuads), "Luxury Count", -1, -1, -1)
+			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d of these are duplicates.", numLuxes, summary.numAtLeast2), "Luxury Count", -1, -1, -1)
 		elseif teamSize == 3 then
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d have at least two copies, and %d have at least three.", numLuxes, numDupes+numTrips+numQuads, numTrips + numQuads), "Luxury Count", -1, -1, -1)
+			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d have at least two copies, and %d have at least three.", numLuxes, summary.numAtLeast2, summary.numAtLeast3), "Luxury Count", -1, -1, -1)
 		else
-			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d have at least two copies, %d have at least three, and %d have at least four.", numLuxes, numDupes+numTrips+numQuads, numTrips+numQuads, numQuads), "Luxury Count", -1, -1, -1)
+			player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d unique luxuries on the map. %d have at least two copies, %d have at least three, and %d have at least four.", numLuxes, summary.numAtLeast2, summary.numAtLeast3, summary.numAtLeast4), "Luxury Count", -1, -1, -1)
 		end
-	end
-end
-
-function pantheonNotification()
-	for playerID, player in pairs(Players) do
-		player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d Goddess of the Hunt tiles and %d Harvest Festival tiles on the map.", campCount / 2, harvestCount / 2), "Pantheon Count", -1, -1, -1)
-	end
-end
-
-function strategicsNotification()
-	for playerID, player in pairs(Players) do
-		player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, string.format("There are %d [ICON_RES_IRON] Iron tiles and %d [ICON_RES_HORSE] Horse tiles on the map.", ironCount / 2, horseCount /2), "Strategics Count", -1, -1, -1)
 	end
 end
 
@@ -184,6 +193,7 @@ end
 -- passes a table to fill in, since Lua contexts share tables through LuaEvents.
 function OnRevealCountsRequest(info)
 	info.bLuxuryCount = bLuxuryCount
+	info.luxuryCount = GetLuxuryCountSummary()
 	info.bStratCount = bStratCount
 	info.luxuries = {}
 	for lux, count in pairs(luxCount) do
@@ -195,6 +205,22 @@ function OnRevealCountsRequest(info)
 		{ID = 0, count = math.floor(ironCount / 2)},
 		{ID = 1, count = math.floor(horseCount / 2)},
 	}
+	info.bPantheonCount = bPantheonCount
+	info.pantheons = {}
+	for _, pantheon in ipairs({
+		{belief = "TXT_KEY_BELIEF_GODDESS_HUNT_SHORT", resourceIDs = campIDs, count = campCount},
+		{belief = "TXT_KEY_BELIEF_HARVEST_FESTIVAL_SHORT", resourceIDs = harvestIDs, count = harvestCount},
+		{belief = "TXT_KEY_BELIEF_STONE_CIRCLES_SHORT", resourceIDs = quarryIDs, count = quarryCount},
+	}) do
+		local resources = {}
+		for _, resourceID in ipairs(pantheon.resourceIDs) do
+			local count = math.floor((pantheonResCount[resourceID] or 0) / 2)
+			if count > 0 then
+				table.insert(resources, {ID = resourceID, count = count})
+			end
+		end
+		table.insert(info.pantheons, {belief = pantheon.belief, count = math.floor(pantheon.count / 2), resources = resources})
+	end
 end
 LuaEvents.SnowveRevealCountsRequest.Add(OnRevealCountsRequest)
 

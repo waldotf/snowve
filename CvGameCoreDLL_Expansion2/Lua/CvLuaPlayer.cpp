@@ -203,7 +203,6 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 
 	// Culture
 
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 	Method(GetTotalJONSCulturePerTurnTimes100);
 
 	Method(GetJONSCulturePerTurnFromCitiesTimes100);
@@ -217,7 +216,6 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(ChangeJONSCultureTimes100);
 
 	Method(GetJONSCultureEverGeneratedTimes100);
-#endif
 
 	Method(GetTotalJONSCulturePerTurn);
 
@@ -285,9 +283,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetFaithPerTurnFromCities);
 	Method(GetFaithPerTurnFromMinorCivs);
 	Method(GetFaithPerTurnFromReligion);
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 	Method(CanFaithGiftMinors);
-#endif
 	Method(HasCreatedPantheon);
 	Method(GetBeliefInPantheon);
 	Method(HasCreatedReligion);
@@ -367,9 +363,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(ChangeBarbarianCombatBonus);
 	Method(GetCombatBonusVsHigherTech);
 	Method(GetCombatBonusVsLargerCiv);
-#ifdef NQ_COMBAT_BONUS_VS_SMALLER_CIV_FROM_POLICIES
 	Method(GetCombatBonusVsSmallerCiv);
-#endif
 
 	Method(GetGarrisonedCityRangeStrikeModifier);
 	Method(ChangeGarrisonedCityRangeStrikeModifier);
@@ -570,9 +564,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(IsPlayerHasOpenBordersAutomatically);
 	Method(GetFriendshipChangePerTurnTimes100);
 	Method(GetMinorCivFriendshipWithMajor);
-#ifdef NQ_SHOW_BASE_INFLUENCE_WHILE_AT_WAR_IN_CS_TOOLTIP
 	Method(GetMinorCivBaseFriendshipWithMajor);
-#endif
 	Method(ChangeMinorCivFriendshipWithMajor);
 	Method(GetMinorCivFriendshipAnchorWithMajor);
 	Method(GetMinorCivFriendshipLevelWithMajor);
@@ -596,10 +588,8 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetTurnsSinceThreatenedByBarbarians);
 	Method(GetTurnsSinceThreatenedAnnouncement);
 	Method(GetFriendshipFromGoldGift);
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 	Method(GetFriendshipFromFaithGift);
 	Method(IsSameReligionAsMajor);
-#endif
 	Method(GetFriendshipNeededForNextLevel);
 	Method(GetMinorCivFavoriteMajor);
 	Method(GetMinorCivScienceFriendshipBonus);
@@ -618,9 +608,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetCurrentSpawnEstimate);
 	Method(GetCurrentScienceFriendshipBonusTimes100);
 	Method(IsPeaceBlocked);
-#ifdef NQ_PEACE_BLOCKED_IF_INFLUENCE_TOO_LOW
 	Method(IsInfluenceTooLowForPeace);
-#endif
 	Method(IsMinorPermanentWar);
 	Method(GetNumMinorCivsMet);
 	Method(DoMinorLiberationByMajor);
@@ -679,12 +667,8 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetScienceFromCitiesTimes100);
 	Method(GetScienceFromOtherPlayersTimes100);
 	Method(GetScienceFromHappinessTimes100);
-#ifdef NQ_GOLD_TO_SCIENCE_FROM_POLICIES
 	Method(GetScienceFromGoldTimes100);
-#endif
-#ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 	Method(GetMinorFriendshipGainBullyGoldSuccess);
-#endif
 	Method(GetScienceFromResearchAgreementsTimes100);
 	Method(GetScienceFromBudgetDeficitTimes100);
 
@@ -917,9 +901,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(IsTraitBonusReligiousBelief);
 	Method(GetHappinessFromLuxury);
 	Method(IsAbleToAnnexCityStates);
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 	Method(GetNumTurnsBeforeMinorAlliesRefuseBribes);
-#endif
 	Method(IsUsingMayaCalendar);
 	Method(GetMayaCalendarString);
 	Method(GetMayaCalendarLongString);
@@ -956,9 +938,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetDealMyValue);
 	Method(GetDealTheyreValue);
 	Method(MayNotAnnex);
-#ifdef NQ_ALLOW_PUPPET_PURCHASING_FROM_POLICIES
 	Method(IsAllowPuppetPurchasing);
-#endif
 
 	Method(GetEspionageCityStatus);
 	Method(GetNumSpies);
@@ -1027,9 +1007,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 
 	Method(GetWarmongerPreviewString);
 	Method(GetLiberationPreviewString);
-#ifdef ENHANCED_GRAPHS
 	Method(AddReplayOpenedDemographics);
-#endif
 
 
 }
@@ -1327,11 +1305,7 @@ int CvLuaPlayer::lGetNumWorldWonders(lua_State* L)
 
 	int iWonderCount = 0;
 
-#ifdef AUI_WARNING_FIXES
-	uint iBuildingLoop;
-#else
 	int iBuildingLoop;
-#endif
 	BuildingTypes eBuilding;
 
 	// Loop through all buildings, see if they're a world wonder
@@ -1691,22 +1665,14 @@ int CvLuaPlayer::lGetFirstReadyUnitPlot(lua_State* L)
 int CvLuaPlayer::lHasBusyUnit(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
-#ifdef AUI_WARNING_FIXES
-	lua_pushboolean(L, pkPlayer->hasBusyUnit() ? 1 : 0);
-#else
 	lua_pushboolean(L, pkPlayer->hasBusyUnit());
-#endif
 	return 1;
 }
 
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lHasBusyMovingUnit(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	lua_pushboolean(L, 0);	// Obsolete function.  Units are never busy moving, movement is always instant in the game core.
-#else
 	lua_pushboolean(L, false);	// Obsolete function.  Units are never busy moving, movement is always instant in the game core.
-#endif
 	return 1;
 }
 
@@ -2238,7 +2204,6 @@ int CvLuaPlayer::lGetGoldPerTurnFromTraits(lua_State* L)
 	lua_pushinteger(L, pkPlayer->GetTreasury()->GetGoldPerTurnFromTraits());
 	return 1;
 }
-#ifdef AUI_PLAYER_FIX_JONS_CULTURE_IS_T100
 int CvLuaPlayer::lGetTotalJONSCulturePerTurnTimes100(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvPlayerAI::GetTotalJONSCulturePerTurnTimes100);
@@ -2275,7 +2240,6 @@ int CvLuaPlayer::lGetJONSCultureEverGeneratedTimes100(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvPlayerAI::GetJONSCultureEverGeneratedTimes100);
 }
-#endif
 //------------------------------------------------------------------------------
 //int GetTotalJONSCulturePerTurn();
 int CvLuaPlayer::lGetTotalJONSCulturePerTurn(lua_State* L)
@@ -2603,11 +2567,7 @@ int CvLuaPlayer::lGetCityOfClosestGreatWorkSlot(lua_State* L)
 	int iY = lua_tointeger(L, 3);
 	GreatWorkSlotType eGreatWorkSlot = static_cast<GreatWorkSlotType>(lua_tointeger(L, 4));
 	BuildingClassTypes eBuildingClass;
-#ifdef AUI_WARNING_FIXES
-	uint iSlot = MAX_UNSIGNED_INT; // Passed by reference below
-#else
 	int iSlot;
-#endif
 	CvCity* pkCity = pkPlayer->GetCulture()->GetClosestAvailableGreatWorkSlot(iX, iY, eGreatWorkSlot, &eBuildingClass, &iSlot);
 	if (pkCity)
 	{
@@ -2628,11 +2588,7 @@ int CvLuaPlayer::lGetBuildingOfClosestGreatWorkSlot(lua_State* L)
 	int iY = lua_tointeger(L, 3);
 	GreatWorkSlotType eGreatWorkSlot = static_cast<GreatWorkSlotType>(lua_tointeger(L, 4));
 	BuildingClassTypes eBuildingClass;
-#ifdef AUI_WARNING_FIXES
-	uint iSlot = MAX_UNSIGNED_INT; // Passed by reference below
-#else
 	int iSlot;
-#endif
 	CvCity* pkCity = pkPlayer->GetCulture()->GetClosestAvailableGreatWorkSlot(iX, iY, eGreatWorkSlot, &eBuildingClass, &iSlot);
 	CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(pkPlayer->getCivilizationType());
 	if (pkCity && pkCivInfo)
@@ -2721,7 +2677,6 @@ int CvLuaPlayer::lGetFaithPerTurnFromReligion(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvPlayerAI::GetFaithPerTurnFromReligion);
 }
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 //------------------------------------------------------------------------------
 //bool CanFaithGiftMinors();
 int CvLuaPlayer::lCanFaithGiftMinors(lua_State* L)
@@ -2732,7 +2687,6 @@ int CvLuaPlayer::lCanFaithGiftMinors(lua_State* L)
 
 	return 1;
 }
-#endif
 //------------------------------------------------------------------------------
 //bool HasCreatedPantheon();
 int CvLuaPlayer::lHasCreatedPantheon(lua_State* L)
@@ -4020,35 +3974,6 @@ int CvLuaPlayer::lGetTradeToYouRoutesTTString(lua_State* L)
 			}
 
 			CvString strOriginYieldsStr = "";
-			//for (uint uiYield = 0; uiYield < NUM_YIELD_TYPES; uiYield++)
-			//{
-			//	YieldTypes eYield = (YieldTypes)uiYield;
-			//	int iYieldQuantity = pPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, eYield, false);
-			//	if (iYieldQuantity != 0)
-			//	{
-			//		switch (eYield)
-			//		{
-			//		case YIELD_FOOD:
-			//			strOriginYieldsStr += GetLocalizedText("TXT_KEY_TOP_PANEL_ITR_FOOD_YIELD_TT", iYieldQuantity / 100);
-			//			break;
-			//		case YIELD_PRODUCTION:
-			//			strOriginYieldsStr += GetLocalizedText("TXT_KEY_TOP_PANEL_ITR_PRODUCTION_YIELD_TT", iYieldQuantity / 100);
-			//			break;
-			//		case YIELD_GOLD:
-			//			strOriginYieldsStr += GetLocalizedText("TXT_KEY_TOP_PANEL_ITR_GOLD_YIELD_TT", iYieldQuantity / 100);
-			//			break;
-			//		case YIELD_SCIENCE:
-			//			strOriginYieldsStr += GetLocalizedText("TXT_KEY_TOP_PANEL_ITR_SCIENCE_YIELD_TT", iYieldQuantity / 100);
-			//			break;
-			//		case YIELD_CULTURE:
-			//			strOriginYieldsStr += GetLocalizedText("TXT_KEY_TOP_PANEL_ITR_CULTURE_YIELD_TT", iYieldQuantity / 100);
-			//			break;
-			//		case YIELD_FAITH:
-			//			strOriginYieldsStr += GetLocalizedText("TXT_KEY_TOP_PANEL_ITR_FAITH_YIELD_TT", iYieldQuantity / 100);
-			//			break;
-			//		}
-			//	}
-			//}
 
 			CvString strDestYieldsStr = "";
 			for (uint uiYield = 0; uiYield < NUM_YIELD_TYPES; uiYield++)
@@ -4143,9 +4068,6 @@ int CvLuaPlayer::lGetTradeToYouRoutesTTString(lua_State* L)
 int CvLuaPlayer::lGetTradeRoutes(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
-#ifdef AUI_WARNING_FIXES
-	const CvPlayerTrade* pPlayerTrade = pkPlayer->GetTrade();
-#endif
 
 	lua_createtable(L, 0, 0);
 	int index = 1;
@@ -4190,19 +4112,6 @@ int CvLuaPlayer::lGetTradeRoutes(lua_State* L)
 		lua_setfield(L, t, "ToCityName");
 		CvLuaCity::Push(L, pToCity);
 		lua_setfield(L, t, "ToCity");
-#ifdef AUI_WARNING_FIXES
-		lua_pushinteger(L, pPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, YIELD_GOLD, true));
-		lua_setfield(L, t, "FromGPT");
-		lua_pushinteger(L, pPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, YIELD_GOLD, false));
-		lua_setfield(L, t, "ToGPT");
-		lua_pushinteger(L, pPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, YIELD_FOOD, false));
-		lua_setfield(L, t, "ToFood");
-		lua_pushinteger(L, pPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, YIELD_PRODUCTION, false));
-		lua_setfield(L, t, "ToProduction");
-		lua_pushinteger(L, pPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, YIELD_SCIENCE, true));
-		lua_setfield(L, t, "FromScience");
-		lua_pushinteger(L, pPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, YIELD_SCIENCE, false));
-#else
 		lua_pushinteger(L, pkPlayer->GetTrade()->GetTradeConnectionValueTimes100(*pConnection, YIELD_GOLD, true));
 		lua_setfield(L, t, "FromGPT");
 		lua_pushinteger(L, pToPlayer->GetTrade()->GetTradeConnectionValueTimes100(*pConnection, YIELD_GOLD, false));
@@ -4214,7 +4123,6 @@ int CvLuaPlayer::lGetTradeRoutes(lua_State* L)
 		lua_pushinteger(L, pkPlayer->GetTrade()->GetTradeConnectionValueTimes100(*pConnection, YIELD_SCIENCE, true));
 		lua_setfield(L, t, "FromScience");
 		lua_pushinteger(L, pToPlayer->GetTrade()->GetTradeConnectionValueTimes100(*pConnection, YIELD_SCIENCE, false));
-#endif
 		lua_setfield(L, t, "ToScience");
 
 
@@ -4288,9 +4196,6 @@ int CvLuaPlayer::lGetTradeRoutesAvailable(lua_State* L)
 				continue;
 			}
 
-#ifdef AUI_WARNING_FIXES
-			const CvPlayerTrade* pOtherPlayerTrade = GET_PLAYER(eOtherPlayer).GetTrade();
-#endif
 
 			int iDestCityLoop;
 			CvCity* pDestCity = NULL;
@@ -4363,19 +4268,6 @@ int CvLuaPlayer::lGetTradeRoutesAvailable(lua_State* L)
 						lua_setfield(L, t, "ToCityName");
 						CvLuaCity::Push(L, pDestCity);
 						lua_setfield(L, t, "ToCity");
-#ifdef AUI_WARNING_FIXES
-						lua_pushinteger(L, pPlayerTrade->GetTradeConnectionValueTimes100(kConnection, YIELD_GOLD, true));
-						lua_setfield(L, t, "FromGPT");
-						lua_pushinteger(L, pOtherPlayerTrade->GetTradeConnectionValueTimes100(kConnection, YIELD_GOLD, false));
-						lua_setfield(L, t, "ToGPT");
-						lua_pushinteger(L, pOtherPlayerTrade->GetTradeConnectionValueTimes100(kConnection, YIELD_FOOD, false));
-						lua_setfield(L, t, "ToFood");
-						lua_pushinteger(L, pOtherPlayerTrade->GetTradeConnectionValueTimes100(kConnection, YIELD_PRODUCTION, false));
-						lua_setfield(L, t, "ToProduction");
-						lua_pushinteger(L, pOtherPlayerTrade->GetTradeConnectionValueTimes100(kConnection, YIELD_SCIENCE, true));
-						lua_setfield(L, t, "FromScience");
-						lua_pushinteger(L, pOtherPlayerTrade->GetTradeConnectionValueTimes100(kConnection, YIELD_SCIENCE, false));
-#else
 						lua_pushinteger(L, pkPlayer->GetTrade()->GetTradeConnectionValueTimes100(kConnection, YIELD_GOLD, true));
 						lua_setfield(L, t, "FromGPT");
 						lua_pushinteger(L, GET_PLAYER(eOtherPlayer).GetTrade()->GetTradeConnectionValueTimes100(kConnection, YIELD_GOLD, false));
@@ -4387,7 +4279,6 @@ int CvLuaPlayer::lGetTradeRoutesAvailable(lua_State* L)
 						lua_pushinteger(L,  GET_PLAYER(eOtherPlayer).GetTrade()->GetTradeConnectionValueTimes100(kConnection, YIELD_SCIENCE, true));
 						lua_setfield(L, t, "FromScience");
 						lua_pushinteger(L, GET_PLAYER(eOtherPlayer).GetTrade()->GetTradeConnectionValueTimes100(kConnection, YIELD_SCIENCE, false));
-#endif
 						lua_setfield(L, t, "ToScience");
 
 						ReligionTypes eToReligion = NO_RELIGION;
@@ -4499,21 +4390,6 @@ int CvLuaPlayer::lGetTradeRoutesToYou(lua_State* L)
 		lua_setfield(L, t, "ToCityName");
 		CvLuaCity::Push(L, pToCity);
 		lua_setfield(L, t, "ToCity");
-#ifdef AUI_WARNING_FIXES
-		const CvPlayerTrade* pFromPlayerTrade = pFromPlayer->GetTrade();
-		const CvPlayerTrade* pToPlayerTrade = pToPlayer->GetTrade();
-		lua_pushinteger(L, pFromPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, YIELD_GOLD, true));
-		lua_setfield(L, t, "FromGPT");
-		lua_pushinteger(L, pToPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, YIELD_GOLD, false));
-		lua_setfield(L, t, "ToGPT");
-		lua_pushinteger(L, pToPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, YIELD_FOOD, false));
-		lua_setfield(L, t, "ToFood");
-		lua_pushinteger(L, pToPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, YIELD_PRODUCTION, false));
-		lua_setfield(L, t, "ToProduction");
-		lua_pushinteger(L, pFromPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, YIELD_SCIENCE, true));
-		lua_setfield(L, t, "FromScience");
-		lua_pushinteger(L, pToPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, YIELD_SCIENCE, false));
-#else
 		lua_pushinteger(L, pFromPlayer->GetTrade()->GetTradeConnectionValueTimes100(*pConnection, YIELD_GOLD, true));
 		lua_setfield(L, t, "FromGPT");
 		lua_pushinteger(L, pToPlayer->GetTrade()->GetTradeConnectionValueTimes100(*pConnection, YIELD_GOLD, false));
@@ -4525,7 +4401,6 @@ int CvLuaPlayer::lGetTradeRoutesToYou(lua_State* L)
 		lua_pushinteger(L, pFromPlayer->GetTrade()->GetTradeConnectionValueTimes100(*pConnection, YIELD_SCIENCE, true));
 		lua_setfield(L, t, "FromScience");
 		lua_pushinteger(L, pToPlayer->GetTrade()->GetTradeConnectionValueTimes100(*pConnection, YIELD_SCIENCE, false));
-#endif
 		lua_setfield(L, t, "ToScience");
 
 		ReligionTypes eToReligion = NO_RELIGION;
@@ -4587,11 +4462,7 @@ int CvLuaPlayer::lGetGreatWorks(lua_State* L)
 	CvCity* pCity = NULL;
 	for (pCity = pkPlayer->firstCity(&iCityLoop); pCity != NULL; pCity = pkPlayer->nextCity(&iCityLoop))
 	{
-#ifdef AUI_WARNING_FIXES
-		for (uint iBuildingClassLoop = 0; iBuildingClassLoop < GC.getNumBuildingClassInfos(); iBuildingClassLoop++)
-#else
 		for(int iBuildingClassLoop = 0; iBuildingClassLoop < GC.getNumBuildingClassInfos(); iBuildingClassLoop++)
-#endif
 		{
 			CvCivilizationInfo& playerCivilizationInfo = pkPlayer->getCivilizationInfo();
 			BuildingTypes eBuilding = (BuildingTypes)playerCivilizationInfo.getCivilizationBuildings((BuildingClassTypes)iBuildingClassLoop);
@@ -4823,7 +4694,6 @@ int CvLuaPlayer::lGetCombatBonusVsLargerCiv(lua_State* L)
 	}
 	return 1;
 }
-#ifdef NQ_COMBAT_BONUS_VS_SMALLER_CIV_FROM_POLICIES
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetCombatBonusVsSmallerCiv(lua_State* L)
 {
@@ -4834,7 +4704,6 @@ int CvLuaPlayer::lGetCombatBonusVsSmallerCiv(lua_State* L)
 	}
 	return 1;
 }
-#endif
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lIsAlwaysSeeBarbCamps(lua_State* L)
 {
@@ -5547,7 +5416,6 @@ int CvLuaPlayer::lGetPolicyGreatMusicianRateModifier(lua_State* L)
 	if(pkPlayer)
 	{
 		
-#ifdef NQ_PRODUCTION_TO_GREAT_MUSICIANS_MODIFIER_FROM_POLICIES
 		int iMod = pkPlayer->GetPlayerPolicies()->GetNumericModifier(POLICYMOD_GREAT_MUSICIAN_RATE);
 		int iProductionToGreatMusiciansModifier = pkPlayer->GetPlayerPolicies()->GetNumericModifier(POLICYMOD_PRODUCTION_TO_GREAT_MUSICIANS_MODIFIER);
 		if (iProductionToGreatMusiciansModifier > 0)
@@ -5555,9 +5423,6 @@ int CvLuaPlayer::lGetPolicyGreatMusicianRateModifier(lua_State* L)
 			iMod += pkPlayer->calculateTotalYield(YIELD_PRODUCTION) * iProductionToGreatMusiciansModifier / 100;
 		}
 		lua_pushinteger(L, iMod);
-#else
-		lua_pushinteger(L, pkPlayer->GetPlayerPolicies()->GetNumericModifier(POLICYMOD_GREAT_MUSICIAN_RATE));
-#endif
 	}
 	return 1;
 }
@@ -6176,7 +6041,6 @@ int CvLuaPlayer::lGetMinorCivFriendshipWithMajor(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-#ifdef NQ_SHOW_BASE_INFLUENCE_WHILE_AT_WAR_IN_CS_TOOLTIP
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetMinorCivBaseFriendshipWithMajor(lua_State* L)
 {
@@ -6187,7 +6051,6 @@ int CvLuaPlayer::lGetMinorCivBaseFriendshipWithMajor(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-#endif
 //------------------------------------------------------------------------------
 //void ChangeMinorCivFriendshipWithMajor(PlayerTypes ePlayer, int iChange);
 int CvLuaPlayer::lChangeMinorCivFriendshipWithMajor(lua_State* L)
@@ -6220,7 +6083,6 @@ int CvLuaPlayer::lIsPeaceBlocked(lua_State* L)
 	lua_pushboolean(L, bResult);
 	return 1;
 }
-#ifdef NQ_PEACE_BLOCKED_IF_INFLUENCE_TOO_LOW
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lIsInfluenceTooLowForPeace(lua_State* L)
 {
@@ -6231,7 +6093,6 @@ int CvLuaPlayer::lIsInfluenceTooLowForPeace(lua_State* L)
 	lua_pushboolean(L, bResult);
 	return 1;
 }
-#endif
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lIsMinorPermanentWar(lua_State* L)
 {
@@ -6483,7 +6344,6 @@ int CvLuaPlayer::lGetFriendshipFromGoldGift(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-#ifdef NQ_BELIEF_TOGGLE_ALLOW_FAITH_GIFTS_TO_MINORS
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetFriendshipFromFaithGift(lua_State* L)
 {
@@ -6506,7 +6366,6 @@ int CvLuaPlayer::lIsSameReligionAsMajor(lua_State* L)
 	lua_pushboolean(L, bResult);
 	return 1;
 }
-#endif
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetMinorCivFavoriteMajor(lua_State* L)
 {
@@ -6945,11 +6804,7 @@ int CvLuaPlayer::lGetCurrentEra(lua_State* L)
 //int getTeam();
 int CvLuaPlayer::lGetTeam(lua_State* L)
 {
-#ifdef AUI_WARNING_FIXES
-	return BasicLuaMethod<TeamTypes>(L, (&CvPlayerAI::getTeam));
-#else
 	return BasicLuaMethod(L, &CvPlayerAI::getTeam);
-#endif
 }
 //------------------------------------------------------------------------------
 //ColorTypes GetPlayerColor();
@@ -7068,20 +6923,16 @@ int CvLuaPlayer::lGetScienceFromHappinessTimes100(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvPlayerAI::GetScienceFromHappinessTimes100);
 }
-#ifdef NQ_GOLD_TO_SCIENCE_FROM_POLICIES
 //int GetScienceFromGoldTimes100();
 int CvLuaPlayer::lGetScienceFromGoldTimes100(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvPlayerAI::GetScienceFromGoldTimes100);
 }
-#endif
-#ifdef NQ_MINOR_FRIENDSHIP_GAIN_BULLY_GOLD_SUCCESS_FROM_POLICIES
 //int GetMinorFriendshipGainBullyGoldSuccess();
 int CvLuaPlayer::lGetMinorFriendshipGainBullyGoldSuccess(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvPlayerAI::GetMinorFriendshipGainBullyGoldSuccess);
 }
-#endif
 //int GetScienceFromResearchAgreementsTimes100();
 int CvLuaPlayer::lGetScienceFromResearchAgreementsTimes100(lua_State* L)
 {
@@ -7950,19 +7801,6 @@ int CvLuaPlayer::lGetWeDeclaredWarOnFriendCount(lua_State* L)
 }
 ////------------------------------------------------------------------------------
 ////void IsWorkingAgainstPlayerAccepted(PlayerTypes eWithPlayer, eAgainstPlayer);
-//int CvLuaPlayer::lIsWorkingAgainstPlayerAccepted(lua_State* L)
-//{
-//	CvPlayerAI* pkPlayer = GetInstance(L);
-//	PlayerTypes eWithPlayer = (PlayerTypes) lua_tointeger(L, 2);
-//	PlayerTypes eAgainstPlayer = (PlayerTypes) lua_tointeger(L, 3);
-//
-//	const bool bAccepted = pkPlayer->GetDiplomacyAI()->IsWorkingAgainstPlayerAccepted(eWithPlayer, eAgainstPlayer);
-//
-//	lua_pushboolean(L, bAccepted);
-//	return 1;
-//}
-//------------------------------------------------------------------------------
-//void GetCoopWarAcceptedState(PlayerTypes eWithPlayer, eAgainstPlayer);
 int CvLuaPlayer::lGetCoopWarAcceptedState(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
@@ -8803,14 +8641,12 @@ int CvLuaPlayer::lGetRecommendedFoundCityPlots(lua_State* L)
 
 	int iEvalDistance = GC.getSETTLER_EVALUATION_DISTANCE();
 	int iDistanceDropoffMod = GC.getSETTLER_DISTANCE_DROPOFF_MODIFIER();
-#ifndef AUI_HEXSPACE_DX_LOOPS
 	int iBeginSearchX = iSettlerX - iEvalDistance;
 	int iBeginSearchY = iSettlerY - iEvalDistance;
 	int iEndSearchX   = iSettlerX + iEvalDistance;
 	int iEndSearchY   = iSettlerY + iEvalDistance;
 
 	CvMap& kMap = GC.getMap();
-#endif
 
 	TeamTypes eUnitTeam = pFoundingUnit->getTeam();
 
@@ -8824,23 +8660,11 @@ int CvLuaPlayer::lGetRecommendedFoundCityPlots(lua_State* L)
 	WeightedPlotVector aBestPlots;
 	aBestPlots.reserve((iEvalDistance+1) * 2);
 
-#ifdef AUI_HEXSPACE_DX_LOOPS
-	int iMaxDX, iDX;
-	CvPlot* pPlot;
-	for (int iDY = -iEvalDistance; iDY <= iEvalDistance; iDY++)
-	{
-		iMaxDX = iEvalDistance - MAX(0, iDY);
-		for (iDX = -iEvalDistance - MIN(0, iDY); iDX <= iMaxDX; iDX++) // MIN() and MAX() stuff is to reduce loops (hexspace!)
-		{
-			// No need for range check because loops are set up properly
-			pPlot = plotXY(iSettlerX, iSettlerY, iDX, iDY);
-#else
 	for(int iPlotX = iBeginSearchX; iPlotX != iEndSearchX; iPlotX++)
 	{
 		for(int iPlotY = iBeginSearchY; iPlotY != iEndSearchY; iPlotY++)
 		{
 			CvPlot* pPlot = kMap.plot(iPlotX, iPlotY);
-#endif
 			if(!pPlot)
 			{
 				continue;
@@ -8853,11 +8677,7 @@ int CvLuaPlayer::lGetRecommendedFoundCityPlots(lua_State* L)
 			}
 
 			// Can't actually found here!
-#ifdef AUI_HEXSPACE_DX_LOOPS
-			if (!pkPlayer->canFound(pPlot->getX(), pPlot->getY()))
-#else
 			if(!pkPlayer->canFound(iPlotX, iPlotY))
-#endif
 			{
 				continue;
 			}
@@ -8871,18 +8691,10 @@ int CvLuaPlayer::lGetRecommendedFoundCityPlots(lua_State* L)
 			// Do we have to check if this is a safe place to go?
 			if(!pPlot->isVisibleEnemyUnit(pkPlayer->GetID()))
 			{
-#ifdef AUI_HEXSPACE_DX_LOOPS
-				iSettlerDistance = hexDistance(iDX, iDY);
-#else
 				iSettlerDistance = plotDistance(iPlotX, iPlotY, iSettlerX, iSettlerY);
-#endif
 
 				//iValue = pPlot->getFoundValue(pkPlayer->GetID());
-#ifdef AUI_HEXSPACE_DX_LOOPS
-				iValue = pkPlayer->AI_foundValue(pPlot->getX(), pPlot->getY(), -1, false);
-#else
 				iValue = pkPlayer->AI_foundValue(iPlotX, iPlotY, -1, false);
-#endif
 
 				iDistanceDropoff = (iDistanceDropoffMod * iSettlerDistance) / iEvalDistance;
 				iValue = iValue * (100 - iDistanceDropoff) / 100;
@@ -8908,11 +8720,7 @@ int CvLuaPlayer::lGetRecommendedFoundCityPlots(lua_State* L)
 		aBestPlots.SortItems();	// highest score will be first.
 		for (uint i = 0; i < uiListSize; ++i )	
 		{
-#ifdef AUI_HEXSPACE_DX_LOOPS
-			pPlot = aBestPlots.GetElement(i);
-#else
 			CvPlot* pPlot = aBestPlots.GetElement(i);
-#endif
 			bool bCanFindPath = pFoundingUnit->GeneratePath(pPlot, MOVE_TERRITORY_NO_UNEXPLORED, true, &iPathTurns);
 			if(bCanFindPath)
 			{
@@ -8962,10 +8770,6 @@ int CvLuaPlayer::lGetUnimprovedAvailableLuxuryResource(lua_State* L)
 		}
 
 		CvPlot* pPlot = GC.getMap().plotByIndex(aiPlots[uiPlotIndex]);
-#ifdef AUI_WARNING_FIXES
-		if (!pPlot)
-			continue;
-#endif
 
 		// check to see if a resource is here. If not, bail out!
 		ResourceTypes eResource = pPlot->getResourceType(pkPlayer->getTeam());
@@ -9006,11 +8810,7 @@ int CvLuaPlayer::lGetUnimprovedAvailableLuxuryResource(lua_State* L)
 		}
 
 		// see if we can improve the resource
-#ifdef AUI_WARNING_FIXES
-		for (uint iBuildIndex = 0; iBuildIndex < GC.getNumBuildInfos(); iBuildIndex++)
-#else
 		for(int iBuildIndex = 0; iBuildIndex < GC.getNumBuildInfos(); iBuildIndex++)
-#endif
 		{
 			BuildTypes eBuild = (BuildTypes)iBuildIndex;
 			CvBuildInfo* buildInfo = GC.getBuildInfo(eBuild);
@@ -9454,7 +9254,6 @@ int CvLuaPlayer::lIsAbleToAnnexCityStates(lua_State* L)
 	}
 	return 1;
 }
-#ifdef NQ_NUM_TURNS_BEFORE_MINOR_ALLIES_REFUSE_BRIBES_FROM_TRAIT
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetNumTurnsBeforeMinorAlliesRefuseBribes(lua_State* L)
 {
@@ -9464,7 +9263,6 @@ int CvLuaPlayer::lGetNumTurnsBeforeMinorAlliesRefuseBribes(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-#endif
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lIsUsingMayaCalendar(lua_State* L)
 {
@@ -9509,11 +9307,7 @@ int CvLuaPlayer::lGetExtraBuildingHappinessFromPolicies(lua_State* L)
 
 			int iExtraHappiness = 0;
 
-#ifdef AUI_WARNING_FIXES
-			for (uint iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#else
 			for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-#endif
 			{
 				const PolicyTypes ePolicy = static_cast<PolicyTypes>(iPolicyLoop);
 				CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
@@ -9779,11 +9573,7 @@ int CvLuaPlayer::lGetPlayerBuildingClassHappiness(lua_State* L)
 	{
 		int iChange = 0;
 
-#ifdef AUI_WARNING_FIXES
-		for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#else
 		for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-#endif
 		{
 			BuildingClassTypes eParentBuildingClass = (BuildingClassTypes) iI;
 
@@ -10429,14 +10219,6 @@ int CvLuaPlayer::lGetOpinionTable(lua_State* L)
 	}
 	// TRAITOR END
 
-	//iValue = pDiploAI->GetRequestsRefusedScore(eWithPlayer);
-	//if (iValue != 0)
-	//{
-	//	Opinion kOpinion;
-	//	kOpinion.m_iValue = iValue;
-	//	kOpinion.m_str = Localization::Lookup("TXT_KEY_DIPLO_REFUSED_REQUESTS");
-	//	aOpinions.push_back(kOpinion);
-	//}
 
 	iValue = pDiploAI->GetDenouncedUsScore(eWithPlayer);
 	if (iValue != 0)
@@ -10733,7 +10515,6 @@ int CvLuaPlayer::lMayNotAnnex(lua_State* L)
 	return 1;
 }
 
-#ifdef NQ_ALLOW_PUPPET_PURCHASING_FROM_POLICIES
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lIsAllowPuppetPurchasing(lua_State* L)
 {
@@ -10741,7 +10522,6 @@ int CvLuaPlayer::lIsAllowPuppetPurchasing(lua_State* L)
 	lua_pushboolean(L, pkThisPlayer->IsAllowPuppetPurchasing());
 	return 1;
 }
-#endif
 
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetEspionageCityStatus(lua_State* L)
@@ -11296,11 +11076,9 @@ int CvLuaPlayer::lGetLiberationPreviewString(lua_State* L)
 	return 1;
 }
 
-#ifdef ENHANCED_GRAPHS
 int CvLuaPlayer::lAddReplayOpenedDemographics(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	pkPlayer->ChangeNumTimesOpenedDemographics(1);
 	return 1;
 }
-#endif

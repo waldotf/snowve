@@ -162,9 +162,6 @@ public:
 	FOUNDING_RESULT CanCreatePantheon(PlayerTypes ePlayer, bool bCheckFaithTotal);
 	FOUNDING_RESULT CanFoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* szCustomName, BeliefTypes eBelief1, BeliefTypes eBelief2, BeliefTypes eBelief3, BeliefTypes eBelief4, CvCity* pkHolyCity);
 	FOUNDING_RESULT CanEnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligion, BeliefTypes eBelief1, BeliefTypes eBelief2);
-#ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
-	FOUNDING_RESULT CanAddReformationBelief(PlayerTypes ePlayer, BeliefTypes eBelief = NO_BELIEF) const;
-#endif
 
 	// Functions for religious actions
 	ReligionTypes GetReligionToFound(PlayerTypes ePlayer);
@@ -193,11 +190,7 @@ public:
 	bool HasCreatedPantheon(PlayerTypes ePlayer) const;
 	int GetNumPantheonsCreated() const;
 	std::vector<BeliefTypes> GetAvailablePantheonBeliefs();
-#ifdef AUI_CONSTIFY
-	bool IsPantheonBeliefAvailable(BeliefTypes eBelief) const;
-#else
 	bool IsPantheonBeliefAvailable(BeliefTypes eBelief);
-#endif
 
 	// Main religion information functions
 	int GetNumFollowers(ReligionTypes eReligion) const;
@@ -205,11 +198,7 @@ public:
 	bool HasCreatedReligion(PlayerTypes ePlayer) const;
 	bool HasAddedReformationBelief(PlayerTypes ePlayer) const;
 	bool IsEligibleForFounderBenefits(ReligionTypes eReligion, PlayerTypes ePlayer) const;
-#ifdef AUI_CONSTIFY
-	bool IsCityStateFriendOfReligionFounder(ReligionTypes eReligion, PlayerTypes ePlayer) const;
-#else
 	bool IsCityStateFriendOfReligionFounder(ReligionTypes eReligion, PlayerTypes ePlayer);
-#endif
 	ReligionTypes GetReligionCreatedByPlayer(PlayerTypes ePlayer) const;
 	ReligionTypes GetFounderBenefitsReligion(PlayerTypes ePlayer) const;
 	int GetNumReligionsFounded() const;
@@ -220,31 +209,15 @@ public:
 	std::vector<BeliefTypes> GetAvailableEnhancerBeliefs();
 	std::vector<BeliefTypes> GetAvailableBonusBeliefs();
 	std::vector<BeliefTypes> GetAvailableReformationBeliefs();
-#ifdef AUI_RELIGION_FIX_NO_BELIEFS_AVAILABLE_CHECK_FOR_NON_PANTHEON_MOVED
-	bool IsAnyAvailablePantheonBeliefs() const;
-	bool IsAnyAvailableFounderBeliefs() const;
-	bool IsAnyAvailableFollowerBeliefs() const;
-	bool IsAnyAvailableEnhancerBeliefs() const;
-	bool IsAnyAvailableBonusBeliefs() const;
-	bool IsAnyAvailableReformationBeliefs() const;
-#endif
 
-#ifdef AUI_CONSTIFY
-	int GetAdjacentCityReligiousPressure(ReligionTypes eReligion, const CvCity* pFromCity, const CvCity* pToCity, int& iNumTradeRoutesInfluencing, bool bPretendTradeConnection) const;
-#else
 	int GetAdjacentCityReligiousPressure (ReligionTypes eReligion, CvCity *pFromCity, CvCity *pToCity, int& iNumTradeRoutesInfluencing, bool bPretendTradeConnection);
-#endif
 
 	// Great Prophet/Person information functions
 	int GetFaithGreatProphetNumber(int iNum) const;
 	int GetFaithGreatPersonNumber(int iNum) const;
 
 	// Complex belief convenience functions
-#ifdef AUI_CONSTIFY
-	int GetBeliefYieldForKill(YieldTypes eYield, int iX, int iY, PlayerTypes eWinningPlayer) const;
-#else
 	int GetBeliefYieldForKill(YieldTypes eYield, int iX, int iY, PlayerTypes eWinningPlayer);
-#endif
 
 	static void NotifyPlayer(PlayerTypes ePlayer, CvGameReligions::FOUNDING_RESULT eResult);
 
@@ -256,13 +229,8 @@ public:
 
 private:
 
-#ifdef AUI_CONSTIFY
-	bool HasBeenFounded(ReligionTypes eReligion) const;
-	bool IsPreferredByCivInGame(ReligionTypes eReligion) const;
-#else
 	bool HasBeenFounded(ReligionTypes eReligion);
 	bool IsPreferredByCivInGame(ReligionTypes eReligion);
-#endif
 
 	// Functions invoked each player turn
 	bool CheckSpawnGreatProphet(CvPlayer& kPlayer);
@@ -341,11 +309,7 @@ private:
 	CvPlayer* m_pPlayer;
 
 	int m_iNumProphetsSpawned;
-#ifdef AUI_WARNING_FIXES
-	bool m_bFoundingReligion;
-#else
 	int m_bFoundingReligion;
-#endif
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -359,32 +323,13 @@ private:
 class CvCityReligions
 {
 public:
-#ifdef AUI_CITY_FIX_COMPONENT_CONSTRUCTORS_CONTAIN_POINTERS
-	CvCityReligions(CvCity* pCity);
-#else
 	CvCityReligions(void);
-#endif
 	~CvCityReligions(void);
 	void Init(CvCity* pCity);
 	void Uninit();
 	void Copy(CvCityReligions* pOldCity);
 
 	// Data accessors
-#ifdef AUI_CONSTIFY
-	int GetNumFollowers(ReligionTypes eReligion) const;
-	int GetNumSimulatedFollowers(ReligionTypes eReligion) const;
-	int GetNumReligionsWithFollowers() const;
-	bool IsReligionInCity() const;
-	bool IsHolyCityForReligion(ReligionTypes eReligion) const;
-	bool IsHolyCityAnyReligion() const;
-	bool IsReligionHereOtherThan(ReligionTypes eReligion) const;
-	bool IsDefendedAgainstSpread(ReligionTypes eReligion) const;
-	ReligionTypes GetReligiousMajority() const;
-	ReligionTypes GetSimulatedReligiousMajority() const;
-	ReligionTypes GetSecondaryReligion() const;
-	BeliefTypes GetSecondaryReligionPantheonBelief() const;
-	int GetFollowersOtherReligions(ReligionTypes eReligion) const;
-#else
 	int GetNumFollowers(ReligionTypes eReligion);
 	int GetNumSimulatedFollowers(ReligionTypes eReligion);
 	int GetNumReligionsWithFollowers();
@@ -398,7 +343,6 @@ public:
 	ReligionTypes GetSecondaryReligion();
 	BeliefTypes GetSecondaryReligionPantheonBelief();
 	int GetFollowersOtherReligions(ReligionTypes eReligion);
-#endif
 	bool HasPaidAdoptionBonus() const
 	{
 		return m_bHasPaidAdoptionBonus;
@@ -419,19 +363,11 @@ public:
 	{
 		SetReligiousPressureModifier(m_iReligiousPressureModifier + iNewValue);
 	}
-#ifdef AUI_CONSTIFY
-	int GetTotalPressure() const;
-	int GetPressure(ReligionTypes eReligion) const;
-	int GetPressurePerTurn(ReligionTypes eReligion, int& iNumTradeRoutesInvolved) const;
-	int GetNumTradeRouteConnections(ReligionTypes eReligion) const;
-	bool WouldExertTradeRoutePressureToward(const CvCity* pTargetCity, ReligionTypes& eReligion, int& iAmount) const;
-#else
 	int GetTotalPressure();
 	int GetPressure(ReligionTypes eReligion);
 	int GetPressurePerTurn(ReligionTypes eReligion, int& iNumTradeRoutesInvolved);
 	int GetNumTradeRouteConnections (ReligionTypes eReligion);
 	bool WouldExertTradeRoutePressureToward (CvCity* pTargetCity, ReligionTypes& eReligion, int& iAmount);
-#endif
 
 	// Routines to update religious status of citizens
 	void DoPopulationChange(int iChange);
@@ -552,21 +488,12 @@ public:
 	BeliefTypes ChooseBonusBelief(int iExcludeBelief1, int iExcludeBelief2, int iExcludeBelief3);
 	BeliefTypes ChooseReformationBelief();
 
-#ifdef AUI_CONSTIFY
-	CvCity* ChooseMissionaryTargetCity(UnitHandle pUnit) const;
-	CvPlot* ChooseMissionaryTargetPlot(UnitHandle pUnit, int* piTurns = NULL) const;
-	CvCity* ChooseInquisitorTargetCity(UnitHandle pUnit) const;
-	CvPlot* ChooseInquisitorTargetPlot(UnitHandle pUnit, int* piTurns = NULL) const;
-	CvCity* ChooseProphetConversionCity(bool bOnlyBetterThanEnhancingReligion) const;
-	CvPlot* ChooseProphetTargetPlot(UnitHandle pUnit, int* piTurns = NULL) const;
-#else
 	CvCity* ChooseMissionaryTargetCity(UnitHandle pUnit);
 	CvPlot* ChooseMissionaryTargetPlot(UnitHandle pUnit, int* piTurns = NULL);
 	CvCity* ChooseInquisitorTargetCity(UnitHandle pUnit);
 	CvPlot* ChooseInquisitorTargetPlot(UnitHandle pUnit, int* piTurns = NULL);
 	CvCity *ChooseProphetConversionCity(bool bOnlyBetterThanEnhancingReligion) const;
 	CvPlot* ChooseProphetTargetPlot(UnitHandle pUnit, int* piTurns = NULL);
-#endif
 
 	CvPlayer* GetPlayer();
 	ReligionTypes GetReligionToSpread() const;
@@ -580,41 +507,20 @@ private:
 	bool BuyAnyAvailableNonFaithBuilding();
 	bool BuyAnyAvailableFaithBuilding();
 
-#if defined(AUI_CONSTIFY) || defined(AUI_RELIGION_SCORE_BELIEF_AT_PLOT_REMADE) || defined(AUI_RELIGION_SCORE_BELIEF_AT_CITY_REMADE) || defined(AUI_RELIGION_USE_DOUBLES)
-	int ScoreBelief(const CvBeliefEntry* pEntry) const;
-#else
 	int ScoreBelief(CvBeliefEntry* pEntry);
-#endif
-#if defined(AUI_CONSTIFY)
-	int ScoreBeliefAtPlot(const CvBeliefEntry* pEntry, const CvPlot* pPlot) const;
-	int ScoreBeliefAtCity(const CvBeliefEntry* pEntry, const CvCity* pCity) const;
-	int ScoreBeliefForPlayer(const CvBeliefEntry* pEntry) const;
-
-	int ScoreCityForMissionary(const CvCity* pCity, UnitHandle pUnit) const;
-	int ScoreCityForInquisitor(const CvCity* pCity, UnitHandle pUnit) const;
-#else
 	int ScoreBeliefAtPlot(CvBeliefEntry* pEntry, CvPlot* pPlot);
 	int ScoreBeliefAtCity(CvBeliefEntry* pEntry, CvCity* pCity);
 	int ScoreBeliefForPlayer(CvBeliefEntry* pEntry);
 
 	int ScoreCityForMissionary(CvCity* pCity, UnitHandle pUnit);
 	int ScoreCityForInquisitor(CvCity* pCity, UnitHandle pUnit);
-#endif
 
-#ifdef AUI_CONSTIFY
-	bool ShouldBecomeNewMajority(const CvCity* pCity, ReligionTypes eReligion, int iNewPressure) const;
-#else
 	bool ShouldBecomeNewMajority(CvCity* pCity, ReligionTypes eReligion, int iNewPressure) const;
-#endif
 	bool AreAllOurCitiesConverted(ReligionTypes eReligion, bool bIncludePuppets) const;
 	bool AreAllOurCitiesHaveFaithBuilding(ReligionTypes eReligion, bool bIncludePuppets) const;
 	bool HaveNearbyConversionTarget(ReligionTypes eReligion, bool bCanIncludeReligionStarter) const;
 	bool HaveEnoughInquisitors(ReligionTypes eReligion) const;
-#ifdef AUI_RELIGION_FIX_MULTIPLE_FAITH_BUILDINGS
-	std::vector<BuildingClassTypes> FaithBuildingAvailable(ReligionTypes eReligion) const;
-#else
 	BuildingClassTypes FaithBuildingAvailable(ReligionTypes eReligion) const;
-#endif
 	bool CanBuyNonFaithBuilding() const;
 	UnitTypes GetDesiredFaithGreatPerson() const;
 
