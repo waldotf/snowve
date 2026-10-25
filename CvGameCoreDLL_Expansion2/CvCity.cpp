@@ -3734,14 +3734,17 @@ int CvCity::getFoodTurnsLeft() const
 
 	iFoodLeft = (growthThreshold() * 100 - getFoodTimes100());
 
-	if(foodDifferenceTimes100() <= 0)
+	// Read the food difference once. UI Lua calls this from the app thread, so the city can change between
+	// calls, and a value checked > 0 here came back 0 as the divisor (Sentry SNOWVE-H1).
+	const int iFoodDifferenceTimes100 = foodDifferenceTimes100();
+	if(iFoodDifferenceTimes100 <= 0)
 	{
 		return iFoodLeft;
 	}
 
-	iTurnsLeft = (iFoodLeft / foodDifferenceTimes100());
+	iTurnsLeft = (iFoodLeft / iFoodDifferenceTimes100);
 
-	if((iTurnsLeft * foodDifferenceTimes100()) <  iFoodLeft)
+	if((iTurnsLeft * iFoodDifferenceTimes100) <  iFoodLeft)
 	{
 		iTurnsLeft++;
 	}
