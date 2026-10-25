@@ -35,12 +35,16 @@ struct SeenRandLocations
 static SeenRandLocations s_kSeen;
 
 // Firaxis's own desync check (the CvAssertMsg in get(), compiled out of release builds), made to report:
-// the synchronous RNG may only advance on the game core thread, or this client's seed silently diverges
-// from everyone else's. Counts every hit and reports each call site once per session -- the location
-// string names the culprit. Before the first turn slice, setup and map generation legitimately use it.
+// the app side must not advance the synchronous RNG while the game core is running, or this client's seed
+// silently diverges from everyone else's. Like Firaxis's assert, it ignores calls made while the game core
+// is idle: the app thread then runs game logic (combat, unit names, diplomacy rolls) the same way on every
+// client. Without that condition every such call was reported as an error (SNOWVE-GQ, ~2000 events, all
+// with game_core_executing=no and seen by several clients of the same game). Counts every hit and reports
+// each call site once per session -- the location string names the culprit. Before the first turn slice,
+// setup and map generation legitimately use it.
 static void SentryNoteOffThreadSyncRand(const char* pszLog)
 {
-	if(gDLL->IsGameCoreThread() || GC.getGame().getTurnSlice() <= 0)
+	if(gDLL->IsGameCoreThread() || !gDLL->IsGameCoreExecuting() || GC.getGame().getTurnSlice() <= 0)
 		return;
 
 	CvSentry::IncrementCounter("rng.off_game_core_thread");
