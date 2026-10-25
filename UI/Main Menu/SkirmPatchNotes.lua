@@ -5,8 +5,8 @@
 -- ModVersion is also shown at the bottom of the main menu. Keep it in sync with the chat line in InGame.lua.
 -------------------------------------------------
 g_PatchNotes = {
-	ID = "8.5.3-B3.2",
-	ModVersion = "Malros Mod 8.5.3-B3.2",
+	ID = "8.5.3-B3.3",
+	ModVersion = "Malros Mod 8.5.3-B3.3",
 	Subtitle = "Patch notes - changes since v8.5.3",
 	Sections = {
 		{
