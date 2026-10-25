@@ -317394,7 +317394,7 @@ Fruitstrike
 			<NukeModifier>0</NukeModifier>
 			<NukeExplosionRand>0</NukeExplosionRand>
 			<HealRateChange>0</HealRateChange>
-			<Happiness>1</Happiness>
+			<Happiness>0</Happiness>
 			<UnmoddedHappiness>0</UnmoddedHappiness>
 			<UnhappinessModifier>0</UnhappinessModifier>
 			<HappinessPerCity>0</HappinessPerCity>
@@ -317509,11 +317509,6 @@ Fruitstrike
 			<BuildingType>BUILDING_MC_TONGAN_LANGI</BuildingType>
 			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
 			<Flavor>20</Flavor>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MC_TONGAN_LANGI</BuildingType>
-			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
-			<Flavor>10</Flavor>
 		</Row>
 	</Building_Flavors>
 	<Building_ResourceYieldChanges>
