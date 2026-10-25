@@ -2066,13 +2066,16 @@ Unique Anti-Aircraft Gun with 3 Intercept range.
 ## Tonga
 **Leader**: 'Aho'eitu
 
-### Unique Ability: The Friendly Islands
-Every city receives +1 Gold and +1 Science for every 5 Citizens in that city.
+### Unique Ability: None
+Tonga has no unique ability. It has two unique buildings instead. (TRAIT_ISLANDS is kept as an empty trait.)
 
 ### Unique Buildings
 
 #### Mala'e (Replaces: Granary)
 +2 Food if the city is adjacent to at least three coastal tiles.
+
+#### Langi (Replaces: Stone Works)
+Costs 55 instead of 75 and needs no nearby Stone, Marble or Obsidian. Otherwise the same as the Stone Works (+1 Production, +1 Happiness, +1 Production from Stone, Marble and Obsidian). +2 Production if the city is adjacent to at least 3 Hills. The bonus is a hidden building (BUILDING_MC_LANGI_HILLS) that `UI/Civilizations/tonga.lua` sets on build, on sale and each turn.
 
 ### Unique Units
 

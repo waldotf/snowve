@@ -3305,6 +3305,24 @@
 		<Row Tag="TXT_KEY_BUILDING_MC_MALAE_FOOD">
 			<Text>Mala'e Food</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_LANGI">
+			<Text>Langi</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_LANGI_HELP">
+			<Text>+1 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness. Each source of [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian and [ICON_RES_STONE] Stone worked by this City produces +1 [ICON_PRODUCTION] Production. +2 [ICON_PRODUCTION] Production if the city is adjacent to at least 3 Hills. Needs no nearby resources to be built.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_LANGI_STRATEGY">
+			<Text>Unique Tongan Stone Works. It is cheaper, can be built in any city, and gives extra [ICON_PRODUCTION] Production to cities founded next to at least 3 Hills.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_LANGI_PEDIA">
+			<Text>The langi are the royal tombs of the Tu'i Tonga at Lapaha, beside the old capital of Mu'a on Tongatapu. Each is a terraced platform faced with great slabs of cut beachrock, some several metres long, fitted without mortar; the finest, the Paepae 'o Tele'a, has L-shaped corner stones carved to wrap around its edges. Without metal tools or draft animals, such works needed the labour of the whole kingdom, called up by the chiefs through the same tribute system that sent the first fruits of each harvest to the king.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MC_LANGI_HILLS">
+			<Text>Langi Quarries</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MC_LANGI_HILLS_HELP">
+			<Text>+2 [ICON_PRODUCTION] Production from a Langi in a city adjacent to at least 3 Hills.</Text>
+		</Row>
 		<!-- Improvements -->
 		
 	<Row Tag="TXT_KEY_MC_MAORI_PA">
@@ -3335,10 +3353,10 @@
 		<Text>Mana of Tumatauenga</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ISLANDS">
-		<Text>Every city in the empire receives +1 [ICON_GOLD] Gold and +1 [ICON_RESEARCH] Science for every 5 [ICON_CITIZEN] Citizens in that city.</Text>
+		<Text>No unique ability. Tonga has two unique buildings instead: the Mala'e and the Langi.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ISLANDS_SHORT">
-		<Text>The Friendly Islands</Text>
+		<Text>Two Unique Buildings</Text>
 	</Row>
 		<!-- Other -->
 		
