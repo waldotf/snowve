@@ -125,14 +125,20 @@ def exists(url):
         raise
 
 
-def create_release(info, auth):
-    """A release of the tag with the notes and a link to the zip. Only CI's job token may create it."""
+def create_release(info, installer_url, auth):
+    """A release of the tag with the notes and links to the zip and the installer. Only CI's job token may create it.
+    The links have fixed paths, so .../-/releases/permalink/latest/downloads/Malros-Mod-Installer.zip (and
+    .../Malros-Mod.zip) always give the files of the newest release."""
     body = json.dumps({
         'tag_name': info['version'],
         'name': 'Malros Mod ' + info['version'],
         'description': info['notes'] or info['version'],
-        'assets': {'links': [{'name': info['file'], 'link_type': 'package',
-                              'url': package_url(MOD_PACKAGE, info['version'], info['file'])}]},
+        'assets': {'links': [
+            {'name': 'Malros Mod Installer (recommended)', 'link_type': 'package', 'url': installer_url,
+             'direct_asset_path': '/Malros-Mod-Installer.zip'},
+            {'name': info['file'], 'link_type': 'package', 'url': package_url(MOD_PACKAGE, info['version'], info['file']),
+             'direct_asset_path': '/Malros-Mod.zip'},
+        ]},
     }).encode('utf-8')
     request = urllib.request.Request(PROJECT_API + '/releases', data=body, method='POST',
                                      headers=dict(auth, **{'Content-Type': 'application/json'}))
@@ -288,8 +294,6 @@ def main():
             info_url = package_url(MOD_PACKAGE, info['version'], INFO_FILE)
             upload(info_url, (json.dumps(info, indent=2, ensure_ascii=False) + '\n').encode('utf-8'), auth, INFO_FILE)
             check_public(info_url)
-            if args.tag and 'JOB-TOKEN' in auth:
-                create_release(info, auth)
 
     if args.installer or args.tag:
         version = installer_version()
@@ -302,6 +306,9 @@ def main():
             if not args.dry_run:
                 upload(url, installer_zip(), auth, name)
                 check_public(url)
+        # After the installer, which the release links to.
+        if args.tag and 'JOB-TOKEN' in auth:
+            create_release(info, url, auth)
 
     print('Dry run: nothing uploaded.' if args.dry_run else 'Done.')
 

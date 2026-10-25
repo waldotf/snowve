@@ -30,7 +30,12 @@ git tag -a 8.5.3-B3.3 -m "New since 8.5.3-B3.2
 git push fevzi skirm 8.5.3-B3.3
 ```
 
-GitLab CI (`.gitlab-ci.yml`, only in this project) then runs `publish.py --tag`. It zips the tagged tree with the top folder `Malros Mod <tag>`, leaving out `tools/`, `Map Pack/`, `.gitignore` and `.gitlab-ci.yml`. It adds a `TEST-BUILD.txt` from the tag message and `INSTALL.txt`, uploads the zip and `info.json` with the job token, creates a release with the notes, and publishes the installer if its version is not in the registry yet. Nobody needs a token, and the build shows up in the installer once the job is done (CI/CD > Pipelines). Jobs need the GitLab instance runners; on a free account GitLab may first ask to verify the account.
+GitLab CI (`.gitlab-ci.yml`, only in this project) then runs `publish.py --tag`. It zips the tagged tree with the top folder `Malros Mod <tag>`, leaving out `tools/`, `Map Pack/`, `.gitignore` and `.gitlab-ci.yml`. It adds a `TEST-BUILD.txt` from the tag message and `INSTALL.txt`, uploads the zip and `info.json` with the job token, publishes the installer if its version is not in the registry yet, and creates a release with the notes and links to both. These links always give the newest release's files, so they can be shared once:
+
+- installer: https://gitlab.com/FevziVila/snowve-bingusslopification/-/releases/permalink/latest/downloads/Malros-Mod-Installer.zip
+- build: https://gitlab.com/FevziVila/snowve-bingusslopification/-/releases/permalink/latest/downloads/Malros-Mod.zip
+
+Nobody needs a token, and the build shows up in the installer once the job is done (CI/CD > Pipelines). Jobs need the GitLab instance runners; on a free account GitLab may first ask to verify the account.
 
 By hand, for a zip built elsewhere, uploads use a deploy token, not a personal access token: it belongs to this one project and can only write its package registry, so it reaches no other project of the account. Create it under Settings > Repository > Deploy tokens with the scope `write_package_registry`, then:
 
