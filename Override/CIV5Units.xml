@@ -316997,17 +316997,17 @@ Fruitstrike
 		<Row>
 			<ID>369</ID>
 			<Type>COLOR_PLAYER_PRC_ICON</Type>
-			<Red>1</Red>
-			<Green>0.871</Green>
-			<Blue>0</Blue>
+			<Red>0.851</Red>
+			<Green>0.102</Green>
+			<Blue>0.102</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<Row>
 			<ID>370</ID>
 			<Type>COLOR_PLAYER_PRC_BACKGROUND</Type>
-			<Red>0.776</Red>
-			<Green>0.051</Green>
-			<Blue>0.051</Blue>
+			<Red>0.329</Red>
+			<Green>0.380</Green>
+			<Blue>0.169</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 	</Colors>
