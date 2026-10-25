@@ -123757,7 +123757,7 @@ Fruitstrike
 			<ArtStylePrefix>ASIAN</ArtStylePrefix>
 			<PortraitIndex>0</PortraitIndex>
 			<IconAtlas>VIETNAM_ICON</IconAtlas>
-			<AlphaIconAtlas>LEK_WHITE_ATLAS</AlphaIconAtlas>
+			<AlphaIconAtlas>VIETNAM_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>NamMap.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_CHINA_TEXT</DawnOfManQuote>
 			<DawnOfManImage>TrungDOMScreen.dds</DawnOfManImage>
@@ -124122,7 +124122,7 @@ Fruitstrike
 			<ArtStylePrefix>AFRICAN</ArtStylePrefix>
 			<PortraitIndex>0</PortraitIndex>
 			<IconAtlas>JFD_NRI_ATLAS</IconAtlas>
-			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
+			<AlphaIconAtlas>JFD_NRI_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapAbbasid512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ARABIA_TEXT</DawnOfManQuote>
 			<DawnOfManImage>DOM_AlRashid.dds</DawnOfManImage>
@@ -124640,8 +124640,8 @@ Fruitstrike
 			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
 			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
 			<ArtStylePrefix>EUROPEAN </ArtStylePrefix>
-			<PortraitIndex>1</PortraitIndex>
-			<IconAtlas>MC_POLYNESIA_ATLAS</IconAtlas>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>MC_NEW_ZEALAND_ATLAS</IconAtlas>
 			<AlphaIconAtlas>MC_NEW_ZEALAND_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MC_NEW_ZEALAND_Map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_MC_NEW_ZEALAND_TEXT</DawnOfManQuote>
@@ -124954,8 +124954,8 @@ Fruitstrike
 			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
 			<ArtStylePrefix>EUROPEAN</ArtStylePrefix>
 			<PortraitIndex>0</PortraitIndex>
-			<IconAtlas>CIV_COLOR_ATLAS</IconAtlas>
-			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
+			<IconAtlas>CALIFORNIA_ICON_ATLAS</IconAtlas>
+			<AlphaIconAtlas>CALIFORNIA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapAmerica512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_UNITEDSTATES_TEXT</DawnOfManQuote>
 			<DawnOfManImage>DOM_Washington.dds</DawnOfManImage>
@@ -317147,6 +317147,188 @@ Fruitstrike
 			<Atlas>PRC_ALPHA_ATLAS</Atlas>
 			<IconSize>16</IconSize>
 			<Filename>PRCAlpha16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ICON_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>CaliforniaAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ICON_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>CaliforniaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ICON_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>CaliforniaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ICON_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>CaliforniaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ICON_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>CaliforniaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ICON_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>CaliforniaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ICON_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>CaliforniaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ICON_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>CaliforniaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ICON_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>CaliforniaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ALPHA_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>CaliforniaAlpha256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>CaliforniaAlpha128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>CaliforniaAlpha80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>CaliforniaAlpha64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>CaliforniaAlpha48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>CaliforniaAlpha45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>CaliforniaAlpha32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>CaliforniaAlpha24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CALIFORNIA_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>CaliforniaAlpha16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VIETNAM_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>VietnamIconAlpha128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VIETNAM_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>VietnamIconAlpha80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VIETNAM_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>VietnamIconAlpha64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VIETNAM_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>VietnamIconAlpha48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VIETNAM_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>VietnamIconAlpha45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VIETNAM_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>VietnamIconAlpha32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VIETNAM_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>VietnamIconAlpha24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VIETNAM_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>VietnamIconAlpha16.dds</Filename>
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
