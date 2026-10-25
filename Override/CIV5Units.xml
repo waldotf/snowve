@@ -316408,10 +316408,10 @@ Fruitstrike
 			<DontShowYields>false</DontShowYields>
 			<ShowInPedia>true</ShowInPedia>
 			<MoveRate>WHEELED</MoveRate>
-			<UnitFlagIconOffset>57</UnitFlagIconOffset>
-			<PortraitIndex>13</PortraitIndex>
-			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
-			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>PRC_TYPE_59_ATLAS</IconAtlas>
+			<UnitFlagAtlas>PRC_TYPE_59_FLAG</UnitFlagAtlas>
 		</Row>
 	</Units>
 
@@ -317550,6 +317550,52 @@ Fruitstrike
 			<BuildingType>BUILDING_MC_TONGAN_LANGI</BuildingType>
 		</Row>
 	</Civilization_BuildingClassOverrides>
+
+	<!-- PRC Type 59 portrait and flag (Tank art with a red sky and a red star) -->
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>PRC_TYPE_59_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>Type59Atlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_TYPE_59_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>Type59Atlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_TYPE_59_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>Type59Atlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_TYPE_59_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>Type59Atlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_TYPE_59_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>Type59Atlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>PRC_TYPE_59_FLAG</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>Type59Flag32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
 
 </GameData>
 
