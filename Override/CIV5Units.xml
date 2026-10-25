@@ -140401,7 +140401,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Name>PLOT_INFLUENCE_RING_COST</Name>
-			<Value>100</Value>
+			<Value>500</Value>
 		</Row>
 		<Row>
 			<Name>PLOT_INFLUENCE_WATER_COST</Name>
