@@ -447,7 +447,9 @@ GameEvents.PlayerDoTurn.Add(BiologySnowAttrition)
 
 function FourYearPlanBuildingConstructed(playerId, cityId)
 	local player = Players[playerId]
-	if player:HasPolicy(GameInfo.Policies["POLICY_FOUR_YEAR_PLAN"].ID) then
+	local fourYearPlanID = GameInfoTypes["POLICY_FOUR_YEAR_PLAN"]
+	-- the policy row is commented out in CIV5Units.xml, so the ID can be nil
+	if fourYearPlanID and player:HasPolicy(fourYearPlanID) then
 		print('FourYearPlan: Building constructed, adding cost')
 		local city = player:GetCityByID(cityId)
 		local numBuildings = city:GetNumBuilding(GameInfoTypes["BUILDING_FOUR_YEAR_PLAN_GOLD"])
