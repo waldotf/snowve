@@ -1,43 +1,58 @@
 #!/usr/bin/env python3
 """Publishes Malros Mod builds for the installer (MalrosInstaller.ps1).
 
-Uploads a build zip to the generic package registry of the GitLab project FevziVila/snowve-bingusslopification, adds it
-to versions.json (next to this script) and uploads that list too; the installer reads it from the registry. With
---installer it zips and uploads the installer itself and records its version, so older installers show a link to it.
+Normally GitLab CI runs it (.gitlab-ci.yml) when a tag such as 8.5.3-B3.3 is pushed: --tag zips the tagged tree like
+the test builds (without tools/, Map Pack/ and the git files, plus a TEST-BUILD.txt from the tag message and
+INSTALL.txt), publishes it, creates a release and publishes the installer if its version is new. CI uploads with its
+job token, so nobody needs a token of their own.
 
-  export GITLAB_TOKEN=glpat-...        # personal access token with the "api" scope
+Uploads a build zip and its info.json (version, notes, size, SHA-256, longest path) to the generic package registry of
+the GitLab project FevziVila/snowve-bingusslopification. The installer lists the packages through the GitLab API, so
+there is no list of builds to keep: a build deleted in the registry is gone from the installer too. With --installer it
+zips and uploads the installer itself; older installers then show a link to the newest one.
+
+By hand, uploads use a deploy token of this project (Settings > Repository > Deploy tokens, scope
+write_package_registry). It reaches nothing else of the account.
+
+  export GITLAB_DEPLOY_USER=gitlab+deploy-token-...  GITLAB_DEPLOY_TOKEN=gldt-...
   python3 tools/installer/publish.py ~/Downloads/"Malros Mod 8.5.3-B3.zip"
   python3 tools/installer/publish.py --installer
-  python3 tools/installer/publish.py ~/Downloads/"Malros Mod 8.5.3-B3.zip" --dry-run   # only shows the entry
+  python3 tools/installer/publish.py ~/Downloads/"Malros Mod 8.5.3-B3.zip" --dry-run   # only shows info.json
 
 The version comes from the zip's top folder ("Malros Mod 8.5.3-B3" -> "8.5.3-B3"), the notes from the start of its
-TEST-BUILD.txt up to the "Install" section, unless --version or --notes-file are given. Commit versions.json afterwards.
+TEST-BUILD.txt up to the "Install" section, unless --version or --notes-file are given.
 """
 import argparse
+import base64
 import datetime
 import hashlib
 import io
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 
 PROJECT_API = 'https://gitlab.com/api/v4/projects/87808505'
 MOD_PACKAGE = 'malros-mod'
-INDEX_PACKAGE = 'malros-mod-index'
-INDEX_VERSION = 'index'
 INSTALLER_PACKAGE = 'malros-installer'
+INFO_FILE = 'info.json'
 HERE = os.path.dirname(os.path.abspath(__file__))
-INDEX_FILE = os.path.join(HERE, 'versions.json')
+REPO = os.path.dirname(os.path.dirname(HERE))
+# Left out of the build zips, like in the test builds made by hand.
+EXCLUDED = ['tools', 'Map Pack', '.gitignore', '.gitlab-ci.yml']
 INSTALLER_FILES = ['Install Malros Mod.cmd', 'MalrosInstaller.ps1', 'README.txt']
 INSTALLER_FOLDER = 'Malros Mod Installer'
 
 
 def package_url(package, version, file_name):
-    return '%s/packages/generic/%s/%s/%s' % (PROJECT_API, package, version, file_name)
+    return '%s/packages/generic/%s/%s/%s' % (PROJECT_API, package, urllib.parse.quote(version, safe=''),
+                                            urllib.parse.quote(file_name, safe=''))
 
 
 def registry_name(name):
@@ -74,13 +89,24 @@ class Progress(io.RawIOBase):
         return chunk
 
 
-def upload(url, data, token, label):
+def auth_headers():
+    """CI's job token, or a deploy token from the environment."""
+    if os.environ.get('CI_JOB_TOKEN'):
+        return {'JOB-TOKEN': os.environ['CI_JOB_TOKEN']}
+    user = os.environ.get('GITLAB_DEPLOY_USER', '')
+    token = os.environ.get('GITLAB_DEPLOY_TOKEN', '')
+    if not (user and token):
+        sys.exit('Set GITLAB_DEPLOY_USER and GITLAB_DEPLOY_TOKEN to a deploy token of the project with the '
+                 '"write_package_registry" scope (Settings > Repository > Deploy tokens).')
+    return {'Authorization': 'Basic ' + base64.b64encode(('%s:%s' % (user, token)).encode('utf-8')).decode('ascii')}
+
+
+def upload(url, data, auth, label):
     body = Progress(data, label)
-    request = urllib.request.Request(url, data=body, method='PUT', headers={
-        'PRIVATE-TOKEN': token,
+    request = urllib.request.Request(url, data=body, method='PUT', headers=dict(auth, **{
         'Content-Type': 'application/octet-stream',
         'Content-Length': str(body.size),
-    })
+    }))
     try:
         with urllib.request.urlopen(request, timeout=600) as response:
             response.read()
@@ -88,29 +114,45 @@ def upload(url, data, token, label):
         sys.exit('Upload failed (%s %s): %s' % (e.code, e.reason, e.read().decode('utf-8', 'replace')[:500]))
 
 
-def check_public(url):
-    """The installer downloads without a token, so the registry must be readable anonymously."""
+def exists(url):
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'MalrosPublish'}), timeout=60) as r:
             r.read(1)
         return True
     except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return False
+        raise
+
+
+def create_release(info, auth):
+    """A release of the tag with the notes and a link to the zip. Only CI's job token may create it."""
+    body = json.dumps({
+        'tag_name': info['version'],
+        'name': 'Malros Mod ' + info['version'],
+        'description': info['notes'] or info['version'],
+        'assets': {'links': [{'name': info['file'], 'link_type': 'package',
+                              'url': package_url(MOD_PACKAGE, info['version'], info['file'])}]},
+    }).encode('utf-8')
+    request = urllib.request.Request(PROJECT_API + '/releases', data=body, method='POST',
+                                     headers=dict(auth, **{'Content-Type': 'application/json'}))
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            response.read()
+        print('Created the release ' + info['version'])
+    except urllib.error.HTTPError as e:
+        # The build is published either way; a release that exists already (a re-run job) is fine.
+        print('WARNING: no release created (%s %s): %s' % (e.code, e.reason, e.read().decode('utf-8', 'replace')[:300]))
+
+
+def check_public(url):
+    """The installer downloads without a token, so the registry must be readable anonymously."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'MalrosPublish'}), timeout=60) as r:
+            r.read(1)
+    except urllib.error.HTTPError as e:
         print('WARNING: %s cannot be downloaded without a token (%s). In GitLab, set Settings > General > Visibility > '
               'Package registry to "Everyone with access", or the installer cannot download.' % (url, e.code))
-        return False
-
-
-def load_index():
-    if os.path.exists(INDEX_FILE):
-        with open(INDEX_FILE, encoding='utf-8') as f:
-            return json.load(f)
-    return {'installer': None, 'versions': []}
-
-
-def save_index(index):
-    with open(INDEX_FILE, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(index, f, indent=2, ensure_ascii=False)
-        f.write('\n')
 
 
 def default_notes(archive, folder):
@@ -128,7 +170,35 @@ def default_notes(archive, folder):
     return '\n'.join(out).strip()
 
 
-def build_entry(zip_path, version, notes):
+def git(*args):
+    return subprocess.run(['git'] + list(args), cwd=REPO, check=True, stdout=subprocess.PIPE).stdout.decode('utf-8')
+
+
+def tag_zip(tag, out_dir):
+    """Zips the tree of the tag like a test build; returns the zip's path and the notes (the tag message)."""
+    version = tag[1:] if re.match(r'^v\d', tag) else tag
+    folder = 'Malros Mod ' + version
+    # In CI the tag may only exist as the checked-out commit.
+    ref = os.environ['CI_COMMIT_SHA'] if os.environ.get('CI_COMMIT_TAG') == tag else tag
+    notes = os.environ.get('CI_COMMIT_TAG_MESSAGE') if os.environ.get('CI_COMMIT_TAG') == tag else None
+    if notes is None:
+        notes = git('tag', '-l', '--format=%(contents)', tag)
+    # Drop a signature, if the tag has one.
+    notes = notes.split('-----BEGIN', 1)[0].strip()
+    zip_path = os.path.join(out_dir, folder + '.zip')
+    print('Zipping %s as "%s"...' % (tag, folder))
+    git('archive', '--format=zip', '-9', '--prefix=' + folder + '/', '-o', zip_path, ref, '--', '.',
+        *[':(exclude)' + e for e in EXCLUDED])
+    with open(os.path.join(HERE, 'INSTALL.txt'), encoding='utf-8') as f:
+        install = f.read().strip()
+    title = folder
+    text = '%s\n%s\n\n%s\n\n%s\n' % (title, '=' * len(title), notes, install.replace('{folder}', folder))
+    with zipfile.ZipFile(zip_path, 'a', zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(folder + '/TEST-BUILD.txt', text.replace('\n', '\r\n'))
+    return zip_path, version, notes
+
+
+def build_info(zip_path, version, notes):
     with zipfile.ZipFile(zip_path) as archive:
         names = [i.filename for i in archive.infolist()]
         tops = {n.split('/', 1)[0] for n in names if n}
@@ -145,17 +215,17 @@ def build_entry(zip_path, version, notes):
         if not m:
             sys.exit('Cannot read the version from the top folder "%s"; give --version.' % folder)
         version = m.group(1)
+    if not re.match(r'^[\w+.-]+$', version) or '..' in version:
+        sys.exit('The version "%s" may only have letters, digits, ".", "+", "-" and "_".' % version)
     sha = hashlib.sha256()
     with open(zip_path, 'rb') as f:
         for chunk in iter(lambda: f.read(1 << 20), b''):
             sha.update(chunk)
-    file_name = registry_name(os.path.basename(zip_path))
     return {
         'version': version,
         'date': datetime.date.today().isoformat(),
         'folder': folder,
-        'file': file_name,
-        'url': package_url(MOD_PACKAGE, version, file_name),
+        'file': registry_name(os.path.basename(zip_path)),
         'size': os.path.getsize(zip_path),
         'sha256': sha.hexdigest(),
         'longest_path': longest,
@@ -180,51 +250,60 @@ def installer_zip():
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('zip', nargs='?', help='build zip, e.g. "Malros Mod 8.5.3-B3.zip"')
+    parser.add_argument('--tag', help='zip and publish the tree of this git tag, create a release and publish the '
+                                      'installer if its version is new (what CI runs)')
     parser.add_argument('--version', help='version shown in the installer (default: from the top folder)')
     parser.add_argument('--notes-file', help='text file with the notes shown for this build')
     parser.add_argument('--installer', action='store_true', help='also upload the installer itself')
     parser.add_argument('--dry-run', action='store_true', help='show what would be published, upload nothing')
     args = parser.parse_args()
-    if not args.zip and not args.installer:
-        parser.error('give a build zip, --installer, or both')
+    if not args.zip and not args.installer and not args.tag:
+        parser.error('give a build zip, --tag, --installer, or a combination')
+    if args.zip and args.tag:
+        parser.error('give a build zip or --tag, not both')
 
-    index = load_index()
-    token = os.environ.get('GITLAB_TOKEN', '')
-    if not args.dry_run and not token:
-        sys.exit('Set GITLAB_TOKEN to a GitLab personal access token with the "api" scope.')
+    auth = {} if args.dry_run else auth_headers()
+    temp = tempfile.TemporaryDirectory()
+    zip_path = os.path.expanduser(args.zip) if args.zip else None
+    version = args.version
+    notes = None
+    if args.notes_file:
+        with open(args.notes_file, encoding='utf-8') as f:
+            notes = f.read().strip()
+    if args.tag:
+        zip_path, tag_version, tag_notes = tag_zip(args.tag, temp.name)
+        version = version or tag_version
+        if notes is None:
+            notes = tag_notes
 
-    if args.zip:
-        notes = None
-        if args.notes_file:
-            with open(args.notes_file, encoding='utf-8') as f:
-                notes = f.read().strip()
-        entry = build_entry(os.path.expanduser(args.zip), args.version, notes)
-        shown = dict(entry)
-        shown['notes'] = (entry['notes'][:300] + '...') if len(entry['notes']) > 300 else entry['notes']
+    if zip_path:
+        info = build_info(zip_path, version, notes)
+        shown = dict(info)
+        shown['notes'] = (info['notes'][:300] + '...') if len(info['notes']) > 300 else info['notes']
         print(json.dumps(shown, indent=2, ensure_ascii=False))
         if not args.dry_run:
-            with open(os.path.expanduser(args.zip), 'rb') as f:
-                upload(entry['url'], f, token, entry['file'])
-            index['versions'] = [entry] + [v for v in index.get('versions', []) if v['version'] != entry['version']]
+            with open(zip_path, 'rb') as f:
+                upload(package_url(MOD_PACKAGE, info['version'], info['file']), f, auth, info['file'])
+            # info.json last: the installer skips a build without it, so a half-finished upload is not offered.
+            info_url = package_url(MOD_PACKAGE, info['version'], INFO_FILE)
+            upload(info_url, (json.dumps(info, indent=2, ensure_ascii=False) + '\n').encode('utf-8'), auth, INFO_FILE)
+            check_public(info_url)
+            if args.tag and 'JOB-TOKEN' in auth:
+                create_release(info, auth)
 
-    if args.installer:
+    if args.installer or args.tag:
         version = installer_version()
         name = registry_name(INSTALLER_FOLDER) + '.zip'
         url = package_url(INSTALLER_PACKAGE, version, name)
-        print('Installer %s -> %s' % (version, url))
-        if not args.dry_run:
-            upload(url, installer_zip(), token, name)
-            index['installer'] = {'version': version, 'url': url}
+        if not args.installer and not args.dry_run and exists(url):
+            print('Installer %s is published already.' % version)
+        else:
+            print('Installer %s -> %s' % (version, url))
+            if not args.dry_run:
+                upload(url, installer_zip(), auth, name)
+                check_public(url)
 
-    if args.dry_run:
-        print('Dry run: nothing uploaded, versions.json unchanged.')
-        return
-    save_index(index)
-    data = (json.dumps(index, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
-    index_url = package_url(INDEX_PACKAGE, INDEX_VERSION, 'versions.json')
-    upload(index_url, data, token, 'versions.json')
-    check_public(index_url)
-    print('Done. Commit tools/installer/versions.json.')
+    print('Dry run: nothing uploaded.' if args.dry_run else 'Done.')
 
 
 if __name__ == '__main__':

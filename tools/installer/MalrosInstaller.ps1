@@ -1,13 +1,14 @@
 # Malros Mod Installer. Start it with "Install Malros Mod.cmd" next to this file.
-# Downloads a build of the mod from the package registry of the GitLab project, moves older copies of the package out of
-# Assets\DLC, installs the new folder, clears the game cache and downloads the lobby ratings (UpdateRatings.ps1).
+# Lists the builds of the mod in the package registry of the GitLab project (each has an info.json from publish.py),
+# downloads the chosen one, moves older copies of the package out of Assets\DLC, installs the new folder, clears the game cache and downloads the lobby ratings (UpdateRatings.ps1).
 # Windows PowerShell 5.1 (Windows 10 and 11) with Windows Forms. Keep this file ASCII: PowerShell 5.1 reads scripts
 # without a byte order mark as ANSI.
 $ErrorActionPreference = 'Stop'
 
 $InstallerVersion = '1.0'
 $ProjectApi = 'https://gitlab.com/api/v4/projects/87808505'
-$IndexUrl = "$ProjectApi/packages/generic/malros-mod-index/index/versions.json"
+$ModPackage = 'malros-mod'
+$InstallerPackage = 'malros-installer'
 # The GUID in MPModsPack.Civ5Pkg. Every Malros build has it, so two of them in Assets\DLC would clash.
 $PackageGuid = '{b5932ae4-0f4f-498f-9333-e2d31b20e095}'
 $CivFolderName = "Sid Meier's Civilization V"
@@ -25,7 +26,6 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 # Older Windows versions do not offer TLS 1.2 by default.
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-$script:Index = $null
 $script:Versions = @()
 $script:Job = $null
 $script:Client = $null
@@ -175,34 +175,63 @@ function Update-Notes {
     $NotesBox.Text = ($notes -replace "`r?`n", "`r`n")
 }
 
+function Get-PackageUrl([string]$Package, [string]$Version, [string]$File) {
+    return '{0}/packages/generic/{1}/{2}/{3}' -f $ProjectApi, $Package, [Uri]::EscapeDataString($Version), [Uri]::EscapeDataString($File)
+}
+
+function Get-Json([string]$Url) {
+    $client = New-Object Net.WebClient
+    $client.Headers.Add('User-Agent', "MalrosInstaller/$InstallerVersion")
+    $client.Encoding = [Text.Encoding]::UTF8
+    return ($client.DownloadString($Url) | ConvertFrom-Json)
+}
+
+# The packages of the project, newest first. The name filter of the API also matches longer names, so the caller
+# compares the name exactly.
+function Get-Packages {
+    $packages = Get-Json "$ProjectApi/packages?package_type=generic&package_name=malros&status=default&order_by=created_at&sort=desc&per_page=100"
+    return $packages
+}
+
 function Load-Index {
     $VersionCombo.Items.Clear()
     $script:Versions = @()
     $NotesBox.Text = ''
+    $UpdateLink.Visible = $false
     Write-Log 'Getting the list of builds...'
     try {
-        $client = New-Object Net.WebClient
-        $client.Headers.Add('User-Agent', "MalrosInstaller/$InstallerVersion")
-        $client.Encoding = [Text.Encoding]::UTF8
-        $json = $client.DownloadString($IndexUrl)
-        $script:Index = $json | ConvertFrom-Json
+        $packages = Get-Packages
     } catch {
         Write-Log ('Could not get the list of builds: ' + $_.Exception.Message)
         return
     }
-    $script:Versions = @($script:Index.versions)
+    $versions = @()
+    $newest = $null
+    foreach ($p in $packages) {
+        if ($p.name -eq $InstallerPackage -and -not $newest) { $newest = [string]$p.version }
+        if ($p.name -ne $ModPackage) { continue }
+        # A build without info.json is still being uploaded (publish.py sends it last) or was not published by it.
+        try {
+            $info = Get-Json (Get-PackageUrl $ModPackage $p.version 'info.json')
+        } catch {
+            Write-Log ('Skipped build {0}: no info.json ({1})' -f $p.version, $_.Exception.Message)
+            continue
+        }
+        $info | Add-Member -NotePropertyName url -NotePropertyValue (Get-PackageUrl $ModPackage $p.version ([string]$info.file)) -Force
+        $versions += $info
+    }
+    $script:Versions = $versions
     foreach ($v in $script:Versions) {
         $VersionCombo.Items.Add(('{0}   ({1}, {2})' -f $v.version, $v.date, (Format-Size $v.size))) | Out-Null
     }
     if ($VersionCombo.Items.Count -gt 0) { $VersionCombo.SelectedIndex = 0 }
     Write-Log ('{0} build(s) available.' -f $script:Versions.Count)
-    if ($script:Index.PSObject.Properties['installer'] -and $script:Index.installer) {
-        $newest = [string]$script:Index.installer.version
+    if ($newest) {
         $isNewer = $false
         try { $isNewer = ([version]$newest -gt [version]$InstallerVersion) } catch { }
         if ($isNewer) {
             $UpdateLink.Text = "A newer installer (version $newest) is available. Click here to download it."
-            $UpdateLink.Tag = [string]$script:Index.installer.url
+            $UpdateLink.Tag = Get-PackageUrl $InstallerPackage $newest 'Malros-Mod-Installer.zip'
             $UpdateLink.Visible = $true
         }
     }
