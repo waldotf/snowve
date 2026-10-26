@@ -201,6 +201,23 @@
 			Rebase
 		</Text>
 	</Row>
+	<!-- Lobotomite insurance (UI/SnowveSettlerConfirm.lua + CvGame::selectionListGameNetMessage): on turn 0, before your
+	     first city, moving a settler asks first. Local UI only; nothing is sent until Yes. -->
+	<Row Tag="TXT_KEY_SNOWVE_SETTLER_MOVE_CONFIRM">
+		<Text>
+			Move your settler instead of founding a city? It is still turn 0.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLER_MOVE_YES">
+		<Text>
+			Move it
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLER_MOVE_NO">
+		<Text>
+			Cancel
+		</Text>
+	</Row>
 	<!-- City spot marks (UI/SnowveSettlePlans.lua): G on the tile under the mouse cycles its mark: a city spot for you,
 	     then for each teammate, then none. Teammates see a gold outline and the target's civ symbol, with the setter's
 	     symbol small in the corner when someone else set it. Max 40 marks per player;

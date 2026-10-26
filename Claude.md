@@ -211,3 +211,19 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   that is now Ctrl+G. G is hard-wired, not a Snowve hotkey-screen action, so a player who rebinds an action
   to plain G loses it to this context.
 - Text keys `TXT_KEY_SNOWVE_SETTLE_PLAN_*` in `Override/CIV5Units_Mongol.xml`. Loaded from `UI/InGame.lua`.
+
+## Turn-0 settler move confirmation (UI/SnowveSettlerConfirm.lua + .xml, CvGame.cpp)
+
+"Lobotomite insurance": on turn 0 (`getElapsedGameTurns() == 0`), while the owner has not founded a city,
+moving a settler (any `isFound()` unit) opens a Yes/Cancel popup instead of moving. Yes (or Enter) sends the same
+move; Cancel (or Esc) drops it. From turn 1, or once a city exists, nothing changes.
+
+- The check is in `CvGame::selectionListGameNetMessage`, the local function every UI move goes through (right-click,
+  Move mode, swaps) before `gDLL->sendPushMission`. For `PUSH_MISSION` + `MISSION_MOVE_TO` or `SWAP_UNITS` it calls
+  `GameEvents.SettlerMoveNeedsConfirm( eMessage, iData2, iData3, iData4, iFlags, bAlt, bShift )` (CallTestAny) and
+  returns without sending if a listener returns true. With no listener, the move goes through as before.
+- **Don't override `WorldView.lua` for this** (Ashwin, 2026-10-26): players may run their own version of it.
+- The popup context (loaded from `UI/InGame.lua`) returns true, and on Yes calls
+  `Game.SelectionListGameNetMessage( ..., bShift, true )`; the 8th argument `bSettlerMoveConfirmed` skips the check.
+  Nothing goes to the network before Yes, so it cannot desync in multiplayer. Needs a DLL rebuild.
+- Text keys `TXT_KEY_SNOWVE_SETTLER_MOVE_*` in `Override/CIV5Units_Mongol.xml`.
