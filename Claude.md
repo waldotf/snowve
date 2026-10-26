@@ -184,7 +184,11 @@ the open/close button, with hover tooltips added (policy names, belief descripti
 
 ## City spot marks (UI/SnowveSettlePlans.lua + .xml)
 
-G marks the tile under the mouse as a planned city spot for the team; G on a marked tile removes it.
+G on the tile under the mouse cycles its mark, one step per press: a city spot for you, then for each living
+teammate (player ID order), then no mark. A press on a teammate's mark continues from its current target and
+makes you the setter. The big civ symbol is the target; the setter's is drawn small (32px) in the bottom left
+corner when it differs. The limit counts marks you set. Chat codes carry setter and target: `{SKP+x,y,t}`,
+sync entries `x,y,s,t` (old `{SKP+x,y}` / `x,y,s` still read as the setter's own).
 Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header lists the chat codes.
 
 - No game state: marks travel as team chat (`Network.SendChat( text, team, -1 )`) ending in a `{SKP...}`
