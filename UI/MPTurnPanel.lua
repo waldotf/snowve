@@ -392,6 +392,11 @@ Events.ActivePlayerTurnStart.Add( OnActivePlayerTurnStart );
 ----------------------------------------------
 function ShowHide( isHide )
 	Controls.TurnTimeRoot:SetHide(not showEndTurnTimer());
+	-- The stack was sized at load with the turn timer still visible; without a turn timer that left
+	-- its 40px box + 5px padding as a gap under the Streamer Panel. Re-size so the panel sits flush
+	-- with the bottom of the screen.
+	Controls.MultiplayerStack:CalculateSize();
+	Controls.MultiplayerStack:ReprocessAnchoring();
 	if not isHide then
 		UpdateStreamerPanel();
 	end

@@ -1552,8 +1552,11 @@ void CvPlayerTechs::AddFlavorAsStrategies(int iPropagatePercent)
 	{
 		int iCurrentFlavorValue = GetLatestFlavorValue((FlavorTypes) iFlavor);
 
-		// Scale the current to the same scale as the personality
-		iCurrentFlavorValue = (iCurrentFlavorValue * 10) / iBiggestFlavor;
+		// Scale the current to the same scale as the personality. A leader with no positive flavor (no
+		// Leader_Flavors rows, as Brown and Dufour had) leaves iBiggestFlavor at 0 or below: there is nothing
+		// to scale, and dividing by it was the most frequent crash on record (Sentry SNOWVE-GV). Only the
+		// personality counts then.
+		iCurrentFlavorValue = (iBiggestFlavor > 0) ? (iCurrentFlavorValue * 10) / iBiggestFlavor : 0;
 
 		int iPersonalityFlavorValue = m_pPlayer->GetGrandStrategyAI()->GetPersonalityAndGrandStrategy((FlavorTypes) iFlavor);
 

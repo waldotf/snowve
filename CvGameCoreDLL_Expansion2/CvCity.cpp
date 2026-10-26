@@ -3734,14 +3734,17 @@ int CvCity::getFoodTurnsLeft() const
 
 	iFoodLeft = (growthThreshold() * 100 - getFoodTimes100());
 
-	if(foodDifferenceTimes100() <= 0)
+	// Read the food difference once. UI Lua calls this from the app thread, so the city can change between
+	// calls, and a value checked > 0 here came back 0 as the divisor (Sentry SNOWVE-H1).
+	const int iFoodDifferenceTimes100 = foodDifferenceTimes100();
+	if(iFoodDifferenceTimes100 <= 0)
 	{
 		return iFoodLeft;
 	}
 
-	iTurnsLeft = (iFoodLeft / foodDifferenceTimes100());
+	iTurnsLeft = (iFoodLeft / iFoodDifferenceTimes100);
 
-	if((iTurnsLeft * foodDifferenceTimes100()) <  iFoodLeft)
+	if((iTurnsLeft * iFoodDifferenceTimes100) <  iFoodLeft)
 	{
 		iTurnsLeft++;
 	}
@@ -11691,6 +11694,30 @@ static unsigned int BorderGrowthTiebreak(const CvPlot* pCityPlot, const CvPlot* 
 }
 
 //	--------------------------------------------------------------------------------
+/// The CityCanAcquirePlot Lua hook: false if any listener refuses the plot.
+static bool LuaCityCanAcquirePlot(const CvCity* pCity, const CvPlot* pPlot)
+{
+	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+	if (pkScriptSystem) 
+	{
+		CvLuaArgsHandle args;
+		args->Push(pCity->getOwner());
+		args->Push(pCity->GetID());
+		args->Push(pPlot->getX());
+		args->Push(pPlot->getY());
+
+		bool bResult = false;
+		if (LuaSupport::CallTestAll(pkScriptSystem, "CityCanAcquirePlot", args.get(), bResult))
+		{
+			if (bResult == false) {
+				return false;
+			}
+		}
+	}
+	return true;
+}
+
+//	--------------------------------------------------------------------------------
 void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 {
 	VALIDATE_OBJECT
@@ -11730,6 +11757,23 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 	int iBestBuyCost = MAX_INT;
 	unsigned int uiBestTiebreak = 0;
 
+	// Snowve: borders fill every workable plot (rings 1 to NUM_CITY_RINGS) before growing any farther out. While an
+	// unowned workable plot can still be acquired, plots beyond the workable rings are skipped below. Every plot is
+	// reachable by the influence pathfinder, so a workable plot left unowned always wins eventually and growth
+	// never stalls.
+	bool bWorkablePlotLeft = false;
+	for (iDX = -NUM_CITY_RINGS; iDX <= NUM_CITY_RINGS && !bWorkablePlotLeft; iDX++)
+	{
+		for (iDY = -NUM_CITY_RINGS; iDY <= NUM_CITY_RINGS && !bWorkablePlotLeft; iDY++)
+		{
+			pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, NUM_CITY_RINGS);
+			if (pLoopPlot != NULL && pLoopPlot->getOwner() == NO_PLAYER && LuaCityCanAcquirePlot(this, pLoopPlot))
+			{
+				bWorkablePlotLeft = true;
+			}
+		}
+	}
+
 	for (iDX = -iMaxRange; iDX <= iMaxRange; iDX++)
 	{
 		for (iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
@@ -11743,22 +11787,15 @@ void CvCity::GetBuyablePlotList(std::vector<int>& aiPlotList)
 				}
 
 
-				ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
-				if (pkScriptSystem) 
+				// Snowve: plots beyond the workable rings are not even assessed while a workable plot is left
+				if (bWorkablePlotLeft && plotDistance(getX(), getY(), pLoopPlot->getX(), pLoopPlot->getY()) > NUM_CITY_RINGS)
 				{
-					CvLuaArgsHandle args;
-					args->Push(getOwner());
-					args->Push(GetID());
-					args->Push(pLoopPlot->getX());
-					args->Push(pLoopPlot->getY());
+					continue;
+				}
 
-					bool bResult = false;
-					if (LuaSupport::CallTestAll(pkScriptSystem, "CityCanAcquirePlot", args.get(), bResult))
-					{
-						if (bResult == false) {
-							continue;
-						}
-					}
+				if (!LuaCityCanAcquirePlot(this, pLoopPlot))
+				{
+					continue;
 				}
 
 				// we can use the faster, but slightly inaccurate pathfinder here - after all we are using a rand in the equation

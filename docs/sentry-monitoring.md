@@ -132,9 +132,13 @@ debug ID.
   wrong, each once per session per client (these are per-client facts, so no host gating), with a
   counter for the rest:
   - `Synchronous RNG advanced off the game core thread` (error, counter `rng.off_game_core_thread`) --
-    Firaxis's own desync check from `CvRandom::get`, which is compiled out of release builds. Any hit is
-    a desync: that client's seed has moved and nobody else's has. Reported once per call site, tagged
-    `rng_location` (the RNG's log string, which names the caller) and `game_core_executing`.
+    Firaxis's own desync check from `CvRandom::get`, which is compiled out of release builds. Like
+    Firaxis's assert, it only fires while the game core is executing (`IsGameCoreExecuting()`); then any
+    hit is a desync: that client's seed has moved and nobody else's has. Reported once per call site,
+    tagged `rng_location` (the RNG's log string, which names the caller) and `game_core_executing`.
+    It originally skipped that condition and reported ~2000 events (SNOWVE-GQ), every one with
+    `game_core_executing=no`: the app thread running game logic (combat, unit names, diplomacy rolls)
+    while the core was idle, the same on every client of the game. Not desyncs.
   - `Lua called a method on a deleted unit` (warning, counter `lua.stale_unit`) -- a UI script used a
     unit after the game core deleted it. `CvLuaUnit::GetInstance` now refuses these instead of running
     on freed memory, so each hit is a crash that did not happen; `lua_location` is the script's file:line.

@@ -4433,12 +4433,10 @@ void CvPlayer::doTurnPostDiplomacy()
 					SetNumBuildingClassesBeingBuilt(eBuilding, GetNumBuildingClassesBeingBuilt(eBuilding)+1);
 					}
 
-					if(pOrderNode->eOrderType == ORDER_TRAIN)
+					// A city with an empty production queue has no head node (Sentry SNOWVE-H0, -H3).
+					if(pOrderNode != NULL && pOrderNode->eOrderType == ORDER_TRAIN)
 					{
-						if(pOrderNode != NULL)
-						{
-							iData1 = pOrderNode->iData1;
-						}
+						iData1 = pOrderNode->iData1;
 						const UnitTypes eUnit = (UnitTypes)iData1;
 						SetNumUnitClassesBeingBuilt(eUnit, GetNumUnitClassesBeingBuilt(eUnit)+1);
 					}
