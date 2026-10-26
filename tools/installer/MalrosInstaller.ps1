@@ -1,14 +1,13 @@
 # Malros Mod Installer. Start it with "Install Malros Mod.cmd" next to this file.
-# Lists the builds of the mod in the package registry of the GitLab project (each has an info.json from publish.py),
-# downloads the chosen one, moves older copies of the package out of Assets\DLC, installs the new folder, clears the game cache and downloads the lobby ratings (UpdateRatings.ps1).
+# Lists the releases of the GitLab project (publish.py creates one for every build; its zip and info.json are in the
+# package registry), downloads the chosen build, moves older copies of the package out of Assets\DLC, installs the new folder, clears the game cache and downloads the lobby ratings (UpdateRatings.ps1).
 # Windows PowerShell 5.1 (Windows 10 and 11) with Windows Forms. Keep this file ASCII: PowerShell 5.1 reads scripts
 # without a byte order mark as ANSI.
 $ErrorActionPreference = 'Stop'
 
-$InstallerVersion = '1.0'
+$InstallerVersion = '1.1'
 $ProjectApi = 'https://gitlab.com/api/v4/projects/87808505'
 $ModPackage = 'malros-mod'
-$InstallerPackage = 'malros-installer'
 # The GUID in MPModsPack.Civ5Pkg. Every Malros build has it, so two of them in Assets\DLC would clash.
 $PackageGuid = '{b5932ae4-0f4f-498f-9333-e2d31b20e095}'
 $CivFolderName = "Sid Meier's Civilization V"
@@ -186,13 +185,6 @@ function Get-Json([string]$Url) {
     return ($client.DownloadString($Url) | ConvertFrom-Json)
 }
 
-# The packages of the project, newest first. The name filter of the API also matches longer names, so the caller
-# compares the name exactly.
-function Get-Packages {
-    $packages = Get-Json "$ProjectApi/packages?package_type=generic&package_name=malros&status=default&order_by=created_at&sort=desc&per_page=100"
-    return $packages
-}
-
 function Load-Index {
     $VersionCombo.Items.Clear()
     $script:Versions = @()
@@ -200,24 +192,35 @@ function Load-Index {
     $UpdateLink.Visible = $false
     Write-Log 'Getting the list of builds...'
     try {
-        $packages = Get-Packages
+        # Newest first. A deleted release takes its build out of the list.
+        $releases = Get-Json "$ProjectApi/releases?per_page=100"
     } catch {
         Write-Log ('Could not get the list of builds: ' + $_.Exception.Message)
         return
     }
     $versions = @()
-    $newest = $null
-    foreach ($p in $packages) {
-        if ($p.name -eq $InstallerPackage -and -not $newest) { $newest = [string]$p.version }
-        if ($p.name -ne $ModPackage) { continue }
-        # A build without info.json is still being uploaded (publish.py sends it last) or was not published by it.
+    $installer = $null
+    foreach ($r in $releases) {
+        $tag = [string]$r.tag_name
+        $links = @()
+        if ($r.PSObject.Properties['assets'] -and $r.assets.links) { $links = @($r.assets.links) }
+        # The newest release's installer link, e.g. .../packages/generic/malros-installer/1.0/Malros-Mod-Installer.zip.
+        foreach ($l in $links) {
+            $m = [regex]::Match([string]$l.url, '/malros-installer/([^/]+)/')
+            if ($m.Success -and -not $installer) { $installer = @{ Version = [Uri]::UnescapeDataString($m.Groups[1].Value); Url = [string]$l.url } }
+        }
+        if (-not ($links | Where-Object { ([string]$_.url) -match '/malros-mod/' })) { continue }
         try {
-            $info = Get-Json (Get-PackageUrl $ModPackage $p.version 'info.json')
+            $info = Get-Json (Get-PackageUrl $ModPackage $tag 'info.json')
         } catch {
-            Write-Log ('Skipped build {0}: no info.json ({1})' -f $p.version, $_.Exception.Message)
+            Write-Log ('Skipped release {0}: no info.json ({1})' -f $tag, $_.Exception.Message)
             continue
         }
-        $info | Add-Member -NotePropertyName url -NotePropertyValue (Get-PackageUrl $ModPackage $p.version ([string]$info.file)) -Force
+        $info | Add-Member -NotePropertyName url -NotePropertyValue (Get-PackageUrl $ModPackage $tag ([string]$info.file)) -Force
+        # The release text, which can be edited in GitLab after publishing.
+        if ($r.PSObject.Properties['description'] -and $r.description) {
+            $info | Add-Member -NotePropertyName notes -NotePropertyValue ([string]$r.description) -Force
+        }
         $versions += $info
     }
     $script:Versions = $versions
@@ -226,12 +229,12 @@ function Load-Index {
     }
     if ($VersionCombo.Items.Count -gt 0) { $VersionCombo.SelectedIndex = 0 }
     Write-Log ('{0} build(s) available.' -f $script:Versions.Count)
-    if ($newest) {
+    if ($installer) {
         $isNewer = $false
-        try { $isNewer = ([version]$newest -gt [version]$InstallerVersion) } catch { }
+        try { $isNewer = ([version]$installer.Version -gt [version]$InstallerVersion) } catch { }
         if ($isNewer) {
-            $UpdateLink.Text = "A newer installer (version $newest) is available. Click here to download it."
-            $UpdateLink.Tag = Get-PackageUrl $InstallerPackage $newest 'Malros-Mod-Installer.zip'
+            $UpdateLink.Text = ('A newer installer (version {0}) is available. Click here to download it.' -f $installer.Version)
+            $UpdateLink.Tag = $installer.Url
             $UpdateLink.Visible = $true
         }
     }
