@@ -3,11 +3,45 @@
 --
 -- A small window with what the player knows about the map: strategic resources,
 -- luxuries and pantheon tiles on their side (cached by UI/RevealOptions.lua, and only
--- shown when the host turned on the matching count option) and how many players
+-- shown when the host turned on the Reveal Sides option) and how many players
 -- follow each ideology. Each section is a dropdown, closed at first: click its title to open it.
 -- Loaded from UI/InGame.lua, so it works with any UI; it is opened by
 -- LuaEvents.SnowveMapInfoOpen (minimap panel button).
 -------------------------------------------------
+
+local REGIONAL_MIN = 4
+
+
+local function isLuxury(resourceID)
+	return ( GameInfo.Resources[resourceID] ~= nil and GameInfo.Resources[resourceID].ResourceUsage == 2 )
+end
+
+local pantheonRes = {}
+
+for belief in GameInfo.Beliefs("Pantheon = 1") do
+	local beliefResources = {}
+	for row in GameInfo.Belief_ResourceYieldChanges{ BeliefType = belief.Type } do
+		beliefResources[GameInfo.Resources[row.ResourceType].ID] = true
+	end
+	for row in GameInfo.Belief_ImprovementYieldChanges{ BeliefType = belief.Type } do
+		for ir in GameInfo.Improvement_ResourceTypes{ ImprovementType = row.ImprovementType } do
+			beliefResources[GameInfo.Resources[ir.ResourceType].ID] = true
+		end
+	end
+	if (next(beliefResources)) then
+		pantheonRes[belief.Type] = beliefResources
+	end
+end
+
+local earthMother = pantheonRes["BELIEF_EARTH_MOTHER"]
+if earthMother then
+	local ironID = GameInfo.Resources["RESOURCE_IRON"].ID
+	for resourceID in pairs(earthMother) do
+		if not (isLuxury(resourceID) or resourceID == ironID) then
+			earthMother[resourceID] = nil
+		end
+	end
+end
 
 -- Each line is a { name, count } pair: the name sits on the left and the count is
 -- right-aligned in its own column, so the numbers line up.
@@ -52,6 +86,43 @@ local function GetIdeologyLines()
 	return lines, bAnyAdopted
 end
 
+
+local function GetTeamSize()
+	return Teams[Players[0]:GetTeam()]:GetNumMembers()
+end
+
+local function GetLuxuryCountSummary(resources)
+
+	local numSingles = 0
+	local numDupes = 0
+	local numTrips = 0
+	local numQuads = 0
+	for resourceID, count in pairs(resources) do
+		if isLuxury(resourceID) then
+			if count ~= 0 then 
+				if count == 1 then
+					numSingles = numSingles + 1
+				elseif count == 2 then
+					numDupes = numDupes + 1
+				elseif count == 3 then 
+					numTrips = numTrips + 1
+				elseif count >= 4 then 
+					numQuads = numQuads + 1
+				end
+			end
+		end
+	end
+
+	return {
+		teamSize = GetTeamSize(),
+		numLuxes = numSingles + numDupes + numTrips + numQuads,
+		numAtLeast2 = numDupes + numTrips + numQuads,
+		numAtLeast3 = numTrips + numQuads,
+		numAtLeast4 = numQuads,
+	}
+end
+
+
 local function GetResourceName(resourceID)
 	local resource = GameInfo.Resources[resourceID]
 	if resource == nil then
@@ -62,24 +133,23 @@ end
 
 local NOT_REVEALED = { { "Not revealed in this game.", "" } }
 
+local STRATEGICS = { "RESOURCE_IRON", "RESOURCE_HORSE" }
+
 local function GetStrategicLines(counts)
-	if not counts.bStratCount then
-		return NOT_REVEALED
-	end
 	local lines = {}
-	for _, strategic in ipairs(counts.strategics) do
-		table.insert(lines, { GetResourceName(strategic.ID), tostring(strategic.count) })
+	for _, strategic in ipairs(STRATEGICS) do
+		local id = GameInfo.Resources[strategic].ID
+		table.insert(lines, { GetResourceName(id), tostring(counts.resources[id] or 0 ) })
 	end
 	return lines
 end
 
 local function GetLuxuryLines(counts)
-	if not counts.bLuxuryCount then
-		return NOT_REVEALED
-	end
 	local luxuries = {}
-	for resourceID, count in pairs(counts.luxuries) do
-		table.insert(luxuries, { name = GetResourceName(resourceID), count = count })
+	for resourceID, count in pairs(counts.resources) do
+		if isLuxury(resourceID) then
+			table.insert(luxuries, { name = GetResourceName(resourceID), count = count })
+		end
 	end
 	-- Most copies first, then by name
 	table.sort(luxuries, function(a, b)
@@ -99,10 +169,7 @@ end
 -- Copies of each luxury per side, as the Luxury Count notification gives them:
 -- larger teams care about more copies.
 local function GetLuxuryCountLines(counts)
-	if not counts.bLuxuryCount then
-		return NOT_REVEALED
-	end
-	local summary = counts.luxuryCount
+	local summary = GetLuxuryCountSummary(counts.resources)
 	local lines = { { "Uniques", tostring(summary.numLuxes) } }
 	if summary.teamSize >= 2 then
 		table.insert(lines, { "At least 2", tostring(summary.numAtLeast2) })
@@ -116,18 +183,53 @@ local function GetLuxuryCountLines(counts)
 	return lines
 end
 
--- Goddess of the Hunt, Harvest Festival and Stone Circles (quarry) tiles, each followed by the resources
--- that make it up
+
+local ALWAYS_PANTHEONS = { "BELIEF_HARVEST", "BELIEF_STONE_CIRCLES", "BELIEF_OPEN_SKY", "BELIEF_SPIRIT_ANIMALS", "BELIEF_SUN_GOD"}
+
 local function GetPantheonLines(counts)
-	if not counts.bPantheonCount then
-		return NOT_REVEALED
-	end
 	local lines = {}
-	for _, pantheon in ipairs(counts.pantheons) do
-		table.insert(lines, { Locale.ConvertTextKey(pantheon.belief), tostring(pantheon.count) })
-		for _, resource in ipairs(pantheon.resources) do
-			table.insert(lines, { "    " .. GetResourceName(resource.ID), "x" .. resource.count })
+	local entries = {}
+	local shown = {}
+	for _, beliefType in ipairs(ALWAYS_PANTHEONS) do
+		shown[beliefType] = true
+	end
+	for resourceID, count in pairs(counts.resources) do
+		if isLuxury( resourceID ) and count >= REGIONAL_MIN then
+			for pantheon, resourceSet in pairs(pantheonRes) do
+				if resourceSet[resourceID] then
+					shown[pantheon] = true
+				end
+			end
 		end
+	end
+	for belief in GameInfo.Beliefs("Pantheon = 1") do        -- 1. what to show
+		if shown[belief.Type] then
+			local resourceSet = pantheonRes[belief.Type] or {}
+			local total = 0
+			local topID, topCount = nil, 0
+
+			for resourceID in pairs(resourceSet) do             -- 2. which resources
+				local count = counts.resources[resourceID] or 0 -- 3. how many
+				total = total + count
+				if count > topCount or (count == topCount and topID ~= nil and resourceID < topID) then
+					topID, topCount = resourceID, count
+				end
+			end
+
+			local name = Locale.ConvertTextKey(belief.ShortDescription)
+			table.insert(entries, { name = name, total = total, topID = topID})
+		end
+	end
+	table.sort(entries, function(a, b)
+		if a.total ~= b.total then return a.total > b.total end
+		return Locale.Compare(a.name, b.name) == -1
+	end)
+	for _, entry in ipairs(entries) do
+		local icon = ""
+		if entry.topID ~= nil then
+			icon = GameInfo.Resources[entry.topID].IconString .. " "
+		end
+		table.insert(lines, { icon .. entry.name,  tostring(entry.total) })
 	end
 	return lines
 end
@@ -172,20 +274,24 @@ local function AddSection(title, lines, bFirst)
 end
 
 local function Refresh()
-	-- RevealOptions fills this in; Lua contexts share tables through LuaEvents.
-	local counts = { bLuxuryCount = false, bStratCount = false, bPantheonCount = false, luxuries = {}, strategics = {}, pantheons = {} }
+	local counts = { resources = {} }
 	LuaEvents.SnowveRevealCountsRequest(counts)
 
 	Controls.InfoStack:DestroyAllChildren()
 	-- Ideologies go first once any player has adopted one
 	local ideologyLines, bAnyAdopted = GetIdeologyLines()
+	local bCounted = (next(counts.resources) ~= nil)
 	if bAnyAdopted then
 		AddSection("Ideology Count", ideologyLines, true)
 	end
-	AddSection("Luxury Count", GetLuxuryCountLines(counts), not bAnyAdopted)
-	AddSection("Strategics Count", GetStrategicLines(counts))
-	AddSection("Pantheon Count", GetPantheonLines(counts))
-	AddSection("Total Luxuries", GetLuxuryLines(counts))
+	if bCounted then 
+		AddSection("Luxury Count", GetLuxuryCountLines(counts), not bAnyAdopted)
+		AddSection("Pantheon Count", GetPantheonLines(counts))
+		AddSection("Strategics Count", GetStrategicLines(counts))
+		AddSection("Total Luxuries", GetLuxuryLines(counts))
+	else
+		AddSection("Resource Counts", NOT_REVEALED, not bAnyAdopted)
+	end
 	if not bAnyAdopted then
 		AddSection("Ideology Count", ideologyLines)
 	end
