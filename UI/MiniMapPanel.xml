@@ -24,9 +24,9 @@
 
         <Grid ID="OptionsPanel" Anchor="R,B" Size="300,300" Color="White.256" Style="Grid9DetailSix140" Padding="30,46" Hidden="true" ConsumeMouse="1" >
             <Stack Anchor="C,C" Padding="0" Offset="0,5" StackGrowth="Bottom" ID="MainStack" >
-                <!-- Strategic view toggle. It used to be its own button beside the minimap; it lives here so the turn timer button has room. -->
-                <GridButton Anchor="C,T" Offset="0,0" Size="210,32" Style="SmallButton" ID="StrategicViewButton" ToolTip="TXT_KEY_POP_STRATEGIC_VIEW_TT" >
-                    <Label ID="StrategicViewLabel" Anchor="C,C" Offset="0,0" String="Strategic View" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+                <!-- Opens the hotkey manager (UI/SnowveHotkeys). It lives in the map options panel so the strategic view toggle keeps its slot beside the minimap. -->
+                <GridButton Anchor="C,T" Offset="0,0" Size="210,32" Style="SmallButton" ID="HotkeysButton" ToolTip="TXT_KEY_SNOWVE_HOTKEYS_OPEN_TT" >
+                    <Label Anchor="C,C" Offset="0,0" String="Hotkey Manager" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
                 </GridButton>
                 <Box Anchor="C,T" Offset="0,5" Size="175,1" Color="Beige,120" />
                 <Stack Anchor="C,T" Offset="0,0" Padding="0" StackGrowth="Bottom" ID="StrategicStack" >
@@ -54,6 +54,13 @@
 
     <Stack Anchor="R,B" Offset="346,1" Padding="0" StackGrowth="Top" >
 
+        <Button ConsumeMouseOver="1" Anchor="C,T" Offset="0,0" Size="45.45" Texture="assets\UI\Art\Icons\MainStrategicButton.dds" ID="StrategicViewButton" Hidden="0" ToolTip="TXT_KEY_POP_STRATEGIC_VIEW_TT" >
+            <ShowOnMouseOver>
+                <Image Anchor="C,C" Offset="0,0" Size="45.45" Texture="assets\UI\Art\Icons\MainStrategicButton.dds" ID="StrategicMO" />
+                <AlphaAnim Anchor="C,C" Offset="0,0" Size="45.45"  TextureOffset="0.0" Texture="assets\UI\Art\Icons\MainStrategicButtonHL.dds" ID="StrategicHL"  Pause="0" Cycle="Bounce" Speed="2" AlphaStart="0.95" AlphaEnd="0.55"/>
+            </ShowOnMouseOver>
+        </Button>
+
         <Button ConsumeMouseOver="1" Anchor="C,T" Size="45.45" Texture="assets\UI\Art\Notification\NotificationNotes.dds" ID="MapOptionsButton" ToolTip="TXT_KEY_STRAT_MAP_OPTIONS_TT" Hidden="0" >
             <ShowOnMouseOver>
                 <Image Anchor="R,T" Offset="0,0" Size="45.45" Texture="assets\UI\Art\Notification\NotificationNotes.dds" />
@@ -78,31 +85,26 @@
 
     </Grid>
 
-	<Button Anchor="R,B" Offset="346,46" Size="45.45" Texture="DC45_ResetTurnTimerButtonImage.dds" ID="ResetTurnTimerButton" ToolTip="TXT_KEY_RESET_TURN_TIMER" >
+	<Button Anchor="R,B" Offset="346,91" Size="45.45" Texture="DC45_ResetTurnTimerButtonImage.dds" ID="ResetTurnTimerButton" ToolTip="TXT_KEY_RESET_TURN_TIMER" >
 	</Button>
 
 	<!-- Streamer Panel toggle. The panel itself lives in MPTurnPanel.xml; exactly one of these two is visible.
-	     This and the Keys and Map buttons are stacked above the timer button by LayoutButtonColumn in MiniMapPanel.lua -->
-	<Button ConsumeMouseOver="1" Anchor="R,B" Offset="346,91" Size="45.45" Texture="assets\UI\Art\Icons\MainOpen.dds" ID="StreamerViewButtonClose" ToolTip="TXT_KEY_TOGGLE_STREAMER_PANEL_CLOSE" >
+	     This and the Map button are stacked above the timer button by LayoutButtonColumn in MiniMapPanel.lua -->
+	<Button ConsumeMouseOver="1" Anchor="R,B" Offset="346,136" Size="45.45" Texture="assets\UI\Art\Icons\MainOpen.dds" ID="StreamerViewButtonClose" ToolTip="TXT_KEY_TOGGLE_STREAMER_PANEL_CLOSE" >
 		<ShowOnMouseOver>
 			<Image Anchor="R,T" Offset="0,0" Size="45.45" Texture="assets\UI\Art\Icons\MainOpen.dds" />
 			<AlphaAnim Anchor="R,T" Offset="0,0" Size="45.45" TextureOffset="0.0" Texture="assets\UI\Art\Icons\MainOpenHL.dds" Pause="0" Cycle="Bounce" Speed="2" AlphaStart="0.95" AlphaEnd="0.55" />
 		</ShowOnMouseOver>
 	</Button>
 
-	<Button ConsumeMouseOver="1" Anchor="R,B" Offset="346,91" Size="45.45" Texture="assets\UI\Art\Icons\MainClose.dds" ID="StreamerViewButtonOpen" ToolTip="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN" Hidden="true" >
+	<Button ConsumeMouseOver="1" Anchor="R,B" Offset="346,136" Size="45.45" Texture="assets\UI\Art\Icons\MainClose.dds" ID="StreamerViewButtonOpen" ToolTip="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN" Hidden="true" >
 		<ShowOnMouseOver>
 			<Image Anchor="R,T" Offset="0,0" Size="45.45" Texture="assets\UI\Art\Icons\MainClose.dds" />
 			<AlphaAnim Anchor="R,T" Offset="0,0" Size="45.45" TextureOffset="0.0" Texture="assets\UI\Art\Icons\MainCloseHL.dds" Pause="0" Cycle="Bounce" Speed="2" AlphaStart="0.95" AlphaEnd="0.55" />
 		</ShowOnMouseOver>
 	</Button>
 
-	<!-- Opens the hotkey manager (UI/SnowveHotkeys). Placed above the streamer panel toggle by MiniMapPanel.lua -->
-	<GridButton ConsumeMouseOver="1" Anchor="R,B" Offset="346,136" Size="45,45" Style="SmallButton" ID="HotkeysButton" ToolTip="TXT_KEY_SNOWVE_HOTKEYS_OPEN_TT" >
-		<Label Anchor="C,C" Offset="0,0" String="Keys" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-	</GridButton>
-
-	<!-- Opens the map info window (UI/SnowveMapInfo). Placed above the hotkey manager button by MiniMapPanel.lua -->
+	<!-- Opens the map info window (UI/SnowveMapInfo). Placed above the streamer panel toggle by MiniMapPanel.lua -->
 	<GridButton ConsumeMouseOver="1" Anchor="R,B" Offset="346,181" Size="45,45" Style="SmallButton" ID="MapInfoButton" ToolTip="Map info: strategic resources, luxuries and ideologies" >
 		<Label Anchor="C,C" Offset="0,0" String="Map" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
 	</GridButton>
