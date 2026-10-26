@@ -1,0 +1,22 @@
+Malros Mod 8.5.3-B3.3
+=====================
+
+New since 8.5.3-B3.2
+- Version 8.5.3-B3.3: shown as the lobby title, in the chat line at game
+  start and on the main menu. Otherwise the same game files as 8.5.3-B3.2.
+- First build published through the Malros Mod Installer.
+
+Install
+- Easiest: the Malros Mod Installer (Malros-Mod-Installer.zip) installs this
+  build, moves older Malros Mod builds out of Assets\DLC and clears the cache.
+- By hand: back up and remove your current Malros Mod folder (also any earlier
+  "Malros Mod 8.5.3-..." or "Defiance Mod v1" test build), then copy this
+  folder to the same place (usually ...\Sid Meier's Civilization V\Assets\DLC\).
+  Never keep both: they are the same package, so the game could load either.
+  Do not give the folder a longer name: some file paths would then be longer
+  than Windows allows (260 characters), and the game would miss files.
+- Then delete the contents of Documents\My Games\Sid Meier's Civilization 5\cache\
+  (leave the ModUserData folder next to it alone). Civ V rebuilds the cache on
+  the next start, which takes a bit longer. With an old cache the game can fail
+  to load.
+- Everyone in a game needs this build. The lobby title shows "Malros Mod 8.5.3-B3.3".

@@ -1,9 +1,0 @@
-{
-	"out_dir": "Mods/Skirmish Mod/Civilization Art/Oregon",
-	"alpha": {
-		"file": "OregonWagonFlag_{size}.dds",
-		"source": "src/wagon_flag.png",
-		"sizes": [32],
-		"fill": 0.82
-	}
-}

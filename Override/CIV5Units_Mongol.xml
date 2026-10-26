@@ -6,7 +6,7 @@
 	
 	<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B3.3[ENDCOLOR]
 			</Text>
 		</Replace>
 
@@ -5087,7 +5087,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CATHDEDRAL_HELP"> 
 			<Text>
-				Weed
+				+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. 1 slot for an Artist and 1 slot for a [ICON_GREAT_WORK] Great Work of Art or Artifact.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CATHEDRAL"> 
@@ -6484,12 +6484,12 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MONASTERY_HELP"> 
 			<Text>
-				Luxury resources worked by this City produce +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].
+				+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR]. Luxury resources worked by this City produce +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MONASTERY_STRATEGY"> 
 			<Text>
-				Monasteries increase a city's [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] output, especially if the city is near to improved Incense and/or Wine resources. Can only be built in cities following a religion with the Monasteries belief. Construct this building by purchasing it with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR].
+				Monasteries increase a city's [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] output, more for each Luxury resource the city works. Can only be built in cities following a religion with the Monasteries belief. Construct this building by purchasing it with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MONUMENT_DESC"> 
@@ -130664,7 +130664,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CATHEDRALS">
 			<Text>
-				Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Cathedrals[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], 1 [ICON_GREAT_PEOPLE] Artist Specialist)
+				Use 80 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Cathedrals[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], 1 [ICON_GREAT_PEOPLE] Artist Specialist)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CATHEDRALS_SHORT">
@@ -130824,7 +130824,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Shrines and +2 [ICON_FOOD] Food from Temples. +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED]Only 1 Temple Follower belief is allowed per religion.[ENDCOLOR]
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Shrines and +3 [ICON_FOOD] Food from Temples. +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED]Only 1 Temple Follower belief is allowed per religion.[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FEED_WORLD_SHORT">
@@ -130944,7 +130944,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GUG">
 			<Text>
-				Use 70 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Gurdwaras (+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from each Luxury Resource)
+				Use 80 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Gurdwaras (+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from each Luxury Resource)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GUG_SHORT">
@@ -131170,7 +131170,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KOTEL">
 			<Text>
-				+3 [ICON_HAPPINESS_1] Happiness from the Palace. +1 [ICON_HAPPINESS_1] Happiness from National Wonders.
+				+6 [ICON_HAPPINESS_1] Happiness.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KOTEL_SHORT">
@@ -131240,7 +131240,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MOSQUES">
 			<Text>
-				Use 100 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Mosques[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +6 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR])
+				Use 80 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Mosques[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +6 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MOSQUES_SHORT">
@@ -131640,7 +131640,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZODIAC">
 			<Text>
-				+3 [ICON_PEACE] Faith, +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills. These buildings may be constructed without their prerequisite technologies.
+				+1 [ICON_PEACE] Faith, +1 [ICON_PRODUCTION] Production, +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills. These buildings may be constructed without their prerequisite technologies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZODIAC_SHORT">
@@ -131700,7 +131700,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WORLD_CHURCH">
 			<Text>
-				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for every 5 followers of this religion in foreign cities
+				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for every 3 followers of this religion in foreign cities
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WORLD_CHURCH_SHORT">
@@ -131720,7 +131720,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS">
 			<Text>
-				Use 250 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
+				Use 200 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS_SHORT">
@@ -131730,7 +131730,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZAKAT">
 			<Text>
-				+10 [ICON_GOLD] Gold from the Palace.
+				+12 [ICON_GOLD] Gold from the Palace.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ZAKAT_SHORT">
@@ -134759,7 +134759,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		
 
 		<Row Tag="TXT_KEY_BELIEF_MONA">
-			<Text>Use 50 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Monasteries (+1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [ICON_PEACE] Faith, +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [ICON_PEACE] Faith from each Luxury Resource)</Text>
+			<Text>Use 50 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase Monasteries (+2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from each Luxury Resource)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_MONA_SHORT">
 			<Text>Monasteries</Text>
@@ -134798,7 +134798,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hofs</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SHINSENS">
-			<Text>Use 100 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Shinsens[ENDCOLOR] (+1 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_CITIZEN] Population)</Text>
+			<Text>Use 50 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Shinsens[ENDCOLOR] (+1 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness, and +1 [ICON_CITIZEN] Population)</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_SHINSENS_SHORT">
 			<Text>Shinsens</Text>
@@ -134957,7 +134957,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Stupa</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_STUPA">
-			<Text>Use 80 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Stupas[ENDCOLOR] (+2 [ICON_HAPPINESS_1] Happiness and +2 [ICON_PEACE] Faith)</Text>
+			<Text>Use 80 [ICON_PEACE] Faith to purchase [COLOR_POSITIVE_TEXT]Stupas[ENDCOLOR] (+2 [ICON_HAPPINESS_1] Happiness and +2 [ICON_FOOD] Food)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CREATIVE_DISCIPLES_SHORT">
 			<Text>Creative Disciples</Text>
@@ -134990,7 +134990,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>+20% [ICON_STRENGTH] Combat Strength when defending</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS">
-			<Text>+7 [ICON_PEACE] Faith and +2 [ICON_FOOD] Food from Aqueducts</Text>
+			<Text>+3 [ICON_GOLD] Gold and +3 [ICON_FOOD] Food from Aqueducts</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS_SHORT">
 			<Text>Hawk's Spirit</Text>
@@ -142755,7 +142755,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS] Newly trained units get +10% [ICON_STRENGTH] Combat Strength when defending.[NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR] in all cities, which grants +50% extra flanking to newly trained units, as well as a Writer Specialist and Great Work of Writing slot.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS] Newly trained units get +5 XP for every [ICON_GREAT_WORK] Great Work in their city.[NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR] in all cities, which grants +50% extra flanking to newly trained units, as well as a Writer Specialist and Great Work of Writing slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING">
 			<Text>Epic Training</Text>
@@ -145965,7 +145965,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Dinosaur</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_DINOSAUR_HELP">
-			<Text>Marks this unit as a Dinosaur for Olmec abilities and promotions.</Text>
+			<Text>+1 [ICON_MOVES] Movement in Olmec territory. Can earn the Pack Hunter, Thick Hide and Apex Predator promotions.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_OLMEC_TERROR">
 			<Text>Terror</Text>
@@ -146004,7 +146004,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Early exploration Unit. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Scout, which it replaces, and can earn unique promotions. Cannot be upgraded.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_STRATEGY">
-			<Text>The Raptor Scout is the Olmec unique unit, replacing the Scout. It has a higher [ICON_STRENGTH] Combat Strength than the Scout and can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. It cannot be upgraded.</Text>
+			<Text>The Raptor Scout is the Olmec unique unit, replacing the Scout. It has a higher [ICON_STRENGTH] Combat Strength than the Scout and +1 [ICON_MOVES] Movement in Olmec territory. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. It cannot be upgraded.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_RAPTOR_SCOUT_TEXT">
 			<Text>Velociraptor was a small, feathered hunter of the Late Cretaceous, about the size of a turkey, with a sickle-shaped claw on each foot. It lived some 75 million years ago, in what is now Mongolia, long before any human.</Text>
@@ -146013,10 +146013,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Triceratops Pikeman</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_TRICERATOPS_PIKEMAN">
-			<Text>Medieval melee Unit, strong against mounted Units. Only the Olmec may build it. It starts with Cover I, which improves its Defense against Ranged Attacks, and can earn unique promotions.</Text>
+			<Text>Medieval melee Unit, strong against mounted Units. Only the Olmec may build it. This Unit starts with Cover I and can earn unique promotions, unlike the Pikeman, which it replaces.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_STRATEGY">
-			<Text>The Triceratops Pikeman is the Olmec unique unit, replacing the Pikeman. It has the same [ICON_STRENGTH] Combat Strength and mounted-unit bonus as the Pikeman and starts with Cover I for +25% Defense against Ranged Attacks. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. Cover I and the Dinosaur promotions are kept when it upgrades.</Text>
+			<Text>The Triceratops Pikeman is the Olmec unique unit, replacing the Pikeman. It has the same [ICON_STRENGTH] Combat Strength and bonus against mounted Units as the Pikeman, costs more (120 instead of 110 [ICON_PRODUCTION] Production), starts with Cover I (+25% Defense against Ranged Attacks) and has +1 [ICON_MOVES] Movement in Olmec territory. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it keeps Cover I and the Dinosaur promotions it has earned, but can earn no further ones.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_TEXT">
 			<Text>Triceratops was a large plant-eater of the latest Cretaceous, about 68 to 66 million years ago, in western North America. Its huge head carried three horns and a bony frill. It was one of the last dinosaurs before the mass extinction at the end of the Cretaceous.</Text>
@@ -146028,7 +146028,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Powerful Medieval Mounted Unit, weak to Pikemen. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Knight, which it replaces, and weakens adjacent enemy Units.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_STRATEGY">
-			<Text>The Rex Rider is the Olmec unique unit, replacing the Knight. It has a higher [ICON_STRENGTH] Combat Strength than the Knight and requires Horses. Like the Knight it can move after attacking. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it loses Terror and keeps the Dinosaur promotions.</Text>
+			<Text>The Rex Rider is the Olmec unique unit, replacing the Knight. It has a higher [ICON_STRENGTH] Combat Strength than the Knight and requires Horses. Like the Knight it can move after attacking. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength. It has +1 [ICON_MOVES] Movement in Olmec territory. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it loses Terror and keeps the Dinosaur promotions it has earned, but can earn no further ones.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_TEXT">
 			<Text>Tyrannosaurus rex lived at the very end of the Cretaceous, about 68 to 66 million years ago, in western North America. Up to 12 metres long and weighing around 8 tonnes, it was one of the largest meat-eaters that ever walked on land, with a bite strong enough to crush bone.</Text>
@@ -146174,10 +146174,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Wagon Train</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_OREGON_WAGON_TRAIN">
-			<Text>Establishes land-based Trade Routes. Only Oregon may build it. It gains +25% [ICON_PRODUCTION] Production when trained.</Text>
+			<Text>Establishes land-based Trade Routes. Only Oregon may build it. Oregon receives +25% [ICON_PRODUCTION] Production towards this Unit, unlike the Caravan, which it replaces.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_STRATEGY">
-			<Text>The Wagon Train is the Oregonian unique unit, replacing the Caravan. It costs 80 [ICON_PRODUCTION] Production and gains +25% [ICON_PRODUCTION] Production while being trained. Otherwise it works like the Caravan. When its Trade Route ends, it returns as a Caravan.</Text>
+			<Text>The Wagon Train is the Oregonian unique unit, replacing the Caravan. It costs 80 [ICON_PRODUCTION] Production like the Caravan, and Oregon receives +25% [ICON_PRODUCTION] Production towards it. Otherwise it works like the Caravan. When its Trade Route ends, it returns as a Caravan.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_TEXT">
 			<Text>Between 1841 and 1869 several hundred thousand emigrants travelled the Oregon Trail, some 2,000 miles from the Missouri River to the Willamette Valley. Families joined in wagon trains of dozens of covered wagons, each pulled by oxen or mules and loaded with food, tools and seeds. The journey took four to six months; the travellers crossed prairies, rivers, deserts and the Blue Mountains, and many of them walked most of the way beside their wagons.</Text>
@@ -146519,6 +146519,25 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 		</Replace>
 		<Replace Tag="TXT_KEY_SPY_NAME_RLYEH_10">
 			<Text>Ambrose Dexter</Text>
+		</Replace>
+
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_TT">
+			<Text>City spot planned by {1_Name}.[NEWLINE]Ctrl+K on this tile removes the mark.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_LIMIT">
+			<Text>You already have {1_Num} city spot marks. Remove one with Ctrl+K to set a new one.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_ADD">
+			<Text>marked a city spot</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_REMOVE">
+			<Text>removed a city spot</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_REQUEST">
+			<Text>asks for the city spots</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_SYNC">
+			<Text>city spots</Text>
 		</Replace>
 
 	</Language_en_US>

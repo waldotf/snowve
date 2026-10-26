@@ -50,4 +50,9 @@
 
 	<style name="CityLimits" type="SplineBorder" width ="7" texture="hex_contour1.dds" color="0,0,0,164" />
 
+	<!-- Skirm city spot marks (SkirmSettlePlans.lua passes the player color) -->
+
+	<style name="SkirmSettlePlan" type="HexContour" width=".35" texture="hex_contour2.dds" />
+	<style name="SkirmSettlePlanFill" type="FilledHex" width ="1" color="255,255,255,90" />
+
 </Highlights>

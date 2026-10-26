@@ -1,13 +1,22 @@
 -- Skirm Olmec. Runs inside the game core's events on every client, so it must stay deterministic.
--- Pack Hunter, the first Dinosaur promotion, can be picked by Dinosaurs only (CanHavePromotion; recon, melee and mounted
--- units of other kinds would see it too). Dinosaurs trained or bought in a city with an Obsidian Altar get it for free in
+-- The Dinosaur promotions Pack Hunter, Thick Hide and Apex Predator can be picked by units with PROMOTION_OLMEC_DINOSAUR
+-- only (CanHavePromotion; recon, melee and mounted units of other kinds would see them too), each after the one before
+-- (also PromotionPrereq in the data). A Dinosaur upgraded to a Lancer or Cavalry loses PROMOTION_OLMEC_DINOSAUR, keeps the
+-- ones it has and can pick no further ones.
+-- Dinosaurs of an Olmec player have the hidden PROMOTION_OLMEC_HOME_TERRITORY (MovesChange 1) while they stand in their
+-- owner's territory, updated together with the Pack Hunter bonus below. A unit that has not moved yet gets its new
+-- maximum moves right away; a unit that already moved keeps its moves until its next turn starts.
+-- Dinosaurs trained or bought in a city with an Obsidian Altar get Pack Hunter for free in
 -- GameEvents.CityTrained (fired for training, Gold and Faith purchases). The building's TrainedFreePromotion cannot be
 -- used: it would reach every unit of the listed combat classes.
 -- Its +10% when attacking while a friendly Dinosaur (PROMOTION_OLMEC_DINOSAUR) stands on an adjacent tile: the DLL only
 -- has AdjacentMod, which counts any friendly unit, so every unit with PROMOTION_OLMEC_PACK_HUNTER gets or loses the
 -- hidden PROMOTION_OLMEC_PACK_HUNTER_BONUS (AttackMod 10) here: when one of its owner's units moves (UnitSetXY), is
 -- created, trained, upgraded or killed (UnitPrekill, the dying unit no longer counts), and at the start of each turn of
--- its owner.
+-- its owner. UnitSetXY fires for every step of every unit, so for players other than the Olmec it and UnitCreated only
+-- update when the unit itself is a Dinosaur or has Pack Hunter (a unit gifted to a City-State, for example).
+-- CvUnit::kill also fires UnitSetXY, after it took the unit off the map (coordinates below 0, no plot). Nothing is changed
+-- then: CvUnit::setMoves reads the unit's plot without checking it, so SetMoves on that unit would crash the game.
 
 local iDinosaur = GameInfoTypes.PROMOTION_OLMEC_DINOSAUR;
 local iHomeTerritory = GameInfoTypes.PROMOTION_OLMEC_HOME_TERRITORY;
@@ -23,8 +32,10 @@ local function UpdateHomeTerritoryPromotion( pUnit, pPlayer )
 		return;
 	end
 	local pPlot = pUnit:GetPlot();
-	local bWanted = pPlayer:GetCivilizationType() == iOlmec and pPlot ~= nil
-		and pPlot:GetOwner() == pPlayer:GetID() or false;
+	if pPlot == nil then
+		return;
+	end
+	local bWanted = pPlayer:GetCivilizationType() == iOlmec and pPlot:GetOwner() == pPlayer:GetID();
 	if pUnit:IsHasPromotion( iHomeTerritory ) ~= bWanted then
 		local iOldMoves = pUnit:MaxMoves();
 		local bFullMoves = pUnit:GetMoves() >= iOldMoves;
@@ -69,13 +80,30 @@ local function UpdatePlayer( iPlayer, iExcluded )
 	end
 end
 
+local function NeedsUpdate( iPlayer, iUnit )
+	local pPlayer = Players[ iPlayer ];
+	if pPlayer == nil then
+		return false;
+	end
+	if pPlayer:GetCivilizationType() == iOlmec then
+		return true;
+	end
+	local pUnit = pPlayer:GetUnitByID( iUnit );
+	return pUnit ~= nil and ( pUnit:IsHasPromotion( iDinosaur ) or pUnit:IsHasPromotion( iPackHunter ) );
+end
+
 function SkirmOlmecUnitSetXY( iPlayer, iUnit, iX, iY )
+	if iX < 0 or iY < 0 or not NeedsUpdate( iPlayer, iUnit ) then
+		return;
+	end
 	UpdatePlayer( iPlayer, -1 );
 end
 GameEvents.UnitSetXY.Add( SkirmOlmecUnitSetXY );
 
 function SkirmOlmecUnitCreated( iPlayer, iUnit )
-	UpdatePlayer( iPlayer, -1 );
+	if NeedsUpdate( iPlayer, iUnit ) then
+		UpdatePlayer( iPlayer, -1 );
+	end
 end
 GameEvents.UnitCreated.Add( SkirmOlmecUnitCreated );
 

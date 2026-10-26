@@ -1,9 +1,0 @@
-{
-	"out_dir": "Mods/Skirmish Mod/Civilization Art/Qin",
-	"alpha": {
-		"file": "QinFlag_{size}.dds",
-		"source": "src/flag.png",
-		"sizes": [32],
-		"fill": 0.82
-	}
-}
