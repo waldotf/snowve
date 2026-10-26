@@ -9,9 +9,6 @@
 -- LuaEvents.SnowveMapInfoOpen (minimap panel button).
 -------------------------------------------------
 
-local REGIONAL_MIN = 4
-
-
 local function isLuxury(resourceID)
 	return ( GameInfo.Resources[resourceID] ~= nil and GameInfo.Resources[resourceID].ResourceUsage == 2 )
 end
@@ -184,52 +181,34 @@ local function GetLuxuryCountLines(counts)
 end
 
 
-local ALWAYS_PANTHEONS = { "BELIEF_HARVEST", "BELIEF_STONE_CIRCLES", "BELIEF_OPEN_SKY", "BELIEF_SPIRIT_ANIMALS", "BELIEF_SUN_GOD"}
-
+-- Every pantheon with yields on your side, alphabetically, each with the icon of its
+-- most common resource
 local function GetPantheonLines(counts)
-	local lines = {}
 	local entries = {}
-	local shown = {}
-	for _, beliefType in ipairs(ALWAYS_PANTHEONS) do
-		shown[beliefType] = true
-	end
-	for resourceID, count in pairs(counts.resources) do
-		if isLuxury( resourceID ) and count >= REGIONAL_MIN then
-			for pantheon, resourceSet in pairs(pantheonRes) do
-				if resourceSet[resourceID] then
-					shown[pantheon] = true
-				end
+	for belief in GameInfo.Beliefs("Pantheon = 1") do
+		local resourceSet = pantheonRes[belief.Type] or {}
+		local total = 0
+		local topID, topCount = nil, 0
+		for resourceID in pairs(resourceSet) do
+			local count = counts.resources[resourceID] or 0
+			total = total + count
+			if count > topCount or (count == topCount and topID ~= nil and resourceID < topID) then
+				topID, topCount = resourceID, count
 			end
 		end
-	end
-	for belief in GameInfo.Beliefs("Pantheon = 1") do        -- 1. what to show
-		if shown[belief.Type] then
-			local resourceSet = pantheonRes[belief.Type] or {}
-			local total = 0
-			local topID, topCount = nil, 0
-
-			for resourceID in pairs(resourceSet) do             -- 2. which resources
-				local count = counts.resources[resourceID] or 0 -- 3. how many
-				total = total + count
-				if count > topCount or (count == topCount and topID ~= nil and resourceID < topID) then
-					topID, topCount = resourceID, count
-				end
-			end
-
+		if total > 0 then
 			local name = Locale.ConvertTextKey(belief.ShortDescription)
-			table.insert(entries, { name = name, total = total, topID = topID})
+			table.insert(entries, { name = name, total = total, topID = topID })
 		end
 	end
 	table.sort(entries, function(a, b)
-		if a.total ~= b.total then return a.total > b.total end
 		return Locale.Compare(a.name, b.name) == -1
 	end)
+
+	local lines = {}
 	for _, entry in ipairs(entries) do
-		local icon = ""
-		if entry.topID ~= nil then
-			icon = GameInfo.Resources[entry.topID].IconString .. " "
-		end
-		table.insert(lines, { icon .. entry.name,  tostring(entry.total) })
+		local icon = GameInfo.Resources[entry.topID].IconString .. " "
+		table.insert(lines, { icon .. entry.name, tostring(entry.total) })
 	end
 	return lines
 end
