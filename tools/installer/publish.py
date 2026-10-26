@@ -3,8 +3,9 @@
 
 Normally GitLab CI runs it (.gitlab-ci.yml) when a tag such as 8.5.3-B3.3 is pushed: --tag zips the tagged tree like
 the test builds (without tools/, Map Pack/ and the git files, plus a TEST-BUILD.txt from the tag message and
-INSTALL.txt), publishes it, creates a release and publishes the installer if its version is new. CI uploads with its
-job token, so nobody needs a token of their own.
+INSTALL.txt), publishes it, creates a release and publishes the installer if its version is new. A tag such as
+installer-1.1 publishes only the installer (its $InstallerVersion must match) with a release of its own. CI uploads with
+its job token, so nobody needs a token of their own.
 
 Uploads a build zip and its info.json (version, notes, size, SHA-256, longest path) to the generic package registry of
 the GitLab project FevziVila/snowve-bingusslopification. The installer lists the packages through the GitLab API, so
@@ -42,6 +43,7 @@ PROJECT_API = 'https://gitlab.com/api/v4/projects/87808505'
 MOD_PACKAGE = 'malros-mod'
 INSTALLER_PACKAGE = 'malros-installer'
 INFO_FILE = 'info.json'
+INSTALLER_TAG = 'installer-'
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 # Left out of the build zips, like in the test builds made by hand.
@@ -125,29 +127,55 @@ def exists(url):
         raise
 
 
-def create_release(info, installer_url, auth):
-    """A release of the tag with the notes and links to the zip and the installer. Only CI's job token may create it.
-    The links have fixed paths, so .../-/releases/permalink/latest/downloads/Malros-Mod-Installer.zip (and
-    .../Malros-Mod.zip) always give the files of the newest release."""
+def newest_version(package):
+    """The version of the package uploaded last, or None."""
+    url = '%s/packages?package_type=generic&package_name=%s&status=default&order_by=created_at&sort=desc&per_page=100' % (
+        PROJECT_API, package)
+    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'MalrosPublish'}), timeout=60) as r:
+        packages = json.load(r)
+    # The name filter also matches longer names.
+    return next((p['version'] for p in packages if p['name'] == package), None)
+
+
+def release_links(installer_version, build_version):
+    """Links to the installer and the build. Every release, of a build or of the installer, has both with fixed paths,
+    so .../-/releases/permalink/latest/downloads/Malros-Mod-Installer.zip and .../Malros-Mod.zip always give the
+    files of the newest release."""
+    links = []
+    if installer_version:
+        name = registry_name(INSTALLER_FOLDER) + '.zip'
+        links.append({'name': 'Malros Mod Installer %s (recommended)' % installer_version, 'link_type': 'package',
+                      'url': package_url(INSTALLER_PACKAGE, installer_version, name),
+                      'direct_asset_path': '/Malros-Mod-Installer.zip'})
+    if build_version:
+        try:
+            with urllib.request.urlopen(package_url(MOD_PACKAGE, build_version, INFO_FILE), timeout=60) as r:
+                file_name = json.load(r)['file']
+        except urllib.error.HTTPError:
+            file_name = None
+        if file_name:
+            links.append({'name': file_name, 'link_type': 'package',
+                          'url': package_url(MOD_PACKAGE, build_version, file_name),
+                          'direct_asset_path': '/Malros-Mod.zip'})
+    return links
+
+
+def create_release(tag, name, notes, links, auth):
+    """A release of the tag. Only CI's job token may create it."""
     body = json.dumps({
-        'tag_name': info['version'],
-        'name': 'Malros Mod ' + info['version'],
-        'description': info['notes'] or info['version'],
-        'assets': {'links': [
-            {'name': 'Malros Mod Installer (recommended)', 'link_type': 'package', 'url': installer_url,
-             'direct_asset_path': '/Malros-Mod-Installer.zip'},
-            {'name': info['file'], 'link_type': 'package', 'url': package_url(MOD_PACKAGE, info['version'], info['file']),
-             'direct_asset_path': '/Malros-Mod.zip'},
-        ]},
+        'tag_name': tag,
+        'name': name,
+        'description': notes or name,
+        'assets': {'links': links},
     }).encode('utf-8')
     request = urllib.request.Request(PROJECT_API + '/releases', data=body, method='POST',
                                      headers=dict(auth, **{'Content-Type': 'application/json'}))
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             response.read()
-        print('Created the release ' + info['version'])
+        print('Created the release ' + name)
     except urllib.error.HTTPError as e:
-        # The build is published either way; a release that exists already (a re-run job) is fine.
+        # The files are published either way; a release that exists already (a re-run job) is fine.
         print('WARNING: no release created (%s %s): %s' % (e.code, e.reason, e.read().decode('utf-8', 'replace')[:300]))
 
 
@@ -180,17 +208,22 @@ def git(*args):
     return subprocess.run(['git'] + list(args), cwd=REPO, check=True, stdout=subprocess.PIPE).stdout.decode('utf-8')
 
 
+def tag_notes(tag):
+    """The tag message (CI passes it in the environment, where the tag may only exist as the checked-out commit)."""
+    notes = os.environ.get('CI_COMMIT_TAG_MESSAGE') if os.environ.get('CI_COMMIT_TAG') == tag else None
+    if notes is None:
+        notes = git('tag', '-l', '--format=%(contents)', tag)
+    # Drop a signature, if the tag has one.
+    return notes.split('-----BEGIN', 1)[0].strip()
+
+
 def tag_zip(tag, out_dir):
     """Zips the tree of the tag like a test build; returns the zip's path and the notes (the tag message)."""
     version = tag[1:] if re.match(r'^v\d', tag) else tag
     folder = 'Malros Mod ' + version
     # In CI the tag may only exist as the checked-out commit.
     ref = os.environ['CI_COMMIT_SHA'] if os.environ.get('CI_COMMIT_TAG') == tag else tag
-    notes = os.environ.get('CI_COMMIT_TAG_MESSAGE') if os.environ.get('CI_COMMIT_TAG') == tag else None
-    if notes is None:
-        notes = git('tag', '-l', '--format=%(contents)', tag)
-    # Drop a signature, if the tag has one.
-    notes = notes.split('-----BEGIN', 1)[0].strip()
+    notes = tag_notes(tag)
     zip_path = os.path.join(out_dir, folder + '.zip')
     print('Zipping %s as "%s"...' % (tag, folder))
     git('archive', '--format=zip', '-9', '--prefix=' + folder + '/', '-o', zip_path, ref, '--', '.',
@@ -257,7 +290,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('zip', nargs='?', help='build zip, e.g. "Malros Mod 8.5.3-B3.zip"')
     parser.add_argument('--tag', help='zip and publish the tree of this git tag, create a release and publish the '
-                                      'installer if its version is new (what CI runs)')
+                                      'installer if its version is new (what CI runs); with a tag such as '
+                                      'installer-1.1 only the installer')
     parser.add_argument('--version', help='version shown in the installer (default: from the top folder)')
     parser.add_argument('--notes-file', help='text file with the notes shown for this build')
     parser.add_argument('--installer', action='store_true', help='also upload the installer itself')
@@ -268,6 +302,14 @@ def main():
     if args.zip and args.tag:
         parser.error('give a build zip or --tag, not both')
 
+    installer_tag = args.tag if args.tag and args.tag.startswith(INSTALLER_TAG) else None
+    if installer_tag:
+        if installer_tag[len(INSTALLER_TAG):] != installer_version():
+            sys.exit('The tag %s does not match $InstallerVersion = %s in MalrosInstaller.ps1.' % (
+                installer_tag, installer_version()))
+        args.tag = None
+        args.installer = True
+
     auth = {} if args.dry_run else auth_headers()
     temp = tempfile.TemporaryDirectory()
     zip_path = os.path.expanduser(args.zip) if args.zip else None
@@ -277,10 +319,10 @@ def main():
         with open(args.notes_file, encoding='utf-8') as f:
             notes = f.read().strip()
     if args.tag:
-        zip_path, tag_version, tag_notes = tag_zip(args.tag, temp.name)
+        zip_path, tag_version, zip_notes = tag_zip(args.tag, temp.name)
         version = version or tag_version
         if notes is None:
-            notes = tag_notes
+            notes = zip_notes
 
     if zip_path:
         info = build_info(zip_path, version, notes)
@@ -299,16 +341,22 @@ def main():
         version = installer_version()
         name = registry_name(INSTALLER_FOLDER) + '.zip'
         url = package_url(INSTALLER_PACKAGE, version, name)
-        if not args.installer and not args.dry_run and exists(url):
+        if (not args.installer or installer_tag) and not args.dry_run and exists(url):
             print('Installer %s is published already.' % version)
         else:
             print('Installer %s -> %s' % (version, url))
             if not args.dry_run:
                 upload(url, installer_zip(), auth, name)
                 check_public(url)
-        # After the installer, which the release links to.
-        if args.tag and 'JOB-TOKEN' in auth:
-            create_release(info, url, auth)
+        # After the installer, which the release links to. Both kinds of release link the newest build and the newest
+        # installer, so the permalinks of the latest release give both.
+        if 'JOB-TOKEN' in auth and (args.tag or installer_tag):
+            if installer_tag:
+                create_release(installer_tag, 'Malros Mod Installer ' + version, tag_notes(installer_tag),
+                               release_links(version, newest_version(MOD_PACKAGE)), auth)
+            else:
+                create_release(info['version'], 'Malros Mod ' + info['version'], info['notes'],
+                               release_links(newest_version(INSTALLER_PACKAGE), info['version']), auth)
 
     print('Dry run: nothing uploaded.' if args.dry_run else 'Done.')
 

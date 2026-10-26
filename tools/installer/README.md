@@ -49,6 +49,13 @@ python3 tools/installer/publish.py --tag 8.5.3-B3.3 --dry-run                   
 
 The version comes from the zip's top folder (or the tag), the notes from its `TEST-BUILD.txt` up to the "Install" section (or `--version`, `--notes-file`). Publishing the same version again replaces its files.
 
-After a change to `MalrosInstaller.ps1`, raise `$InstallerVersion` and publish with `--installer` or the next tag: older installers then show a link to the newest one.
+After a change to `MalrosInstaller.ps1`, raise `$InstallerVersion`, commit and push a tag `installer-<version>` (the job stops if it does not match `$InstallerVersion`):
+
+```sh
+git tag -a installer-1.1 -m "What changed in the installer"
+git push fevzi skirm installer-1.1
+```
+
+CI publishes only the installer and creates the release "Malros Mod Installer 1.1". Like a build's release it links the newest installer and the newest build, so the permalinks above keep giving both. Older installers then show a link to the new one. A build tag publishes the installer too when its version is new, and `--installer` does it by hand, but neither updates the permalink until the next release.
 
 The installer downloads without a token. If `publish.py` warns that a file cannot be downloaded anonymously, set Settings > General > Visibility > Package registry to "Everyone with access".
