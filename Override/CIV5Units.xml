@@ -261511,6 +261511,12 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
+			<TraitType>TRAIT_FIGHT_WELL_DAMAGED</TraitType>
+			<FeatureType>FEATURE_FUJI</FeatureType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>8</Yield>
+		</Row>
+		<Row>
 			<TraitType>TRAIT_DREAMTIME</TraitType>
 			<FeatureType>FEATURE_CRATER</FeatureType>
 			<YieldType>YIELD_CULTURE</YieldType>

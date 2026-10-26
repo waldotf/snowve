@@ -143182,7 +143182,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED"/>
 		<Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED"> 
 			<Text>
-				Units fight as though they were at full strength even when damaged. +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from each Fishing Boat and +2 [ICON_CULTURE] Culture from each Atoll.
+				Units fight as though they were at full strength even when damaged. +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from each Fishing Boat, +2 [ICON_CULTURE] Culture from each Atoll, and +8 [ICON_CULTURE] from Mt. Fuji.
 			</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_TRAIT_CITY_STATE_BONUSES"/>
