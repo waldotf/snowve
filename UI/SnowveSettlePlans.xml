@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Snowve city spot marks (G). Logic in SnowveSettlePlans.lua; ported from the skirm branch's SkirmSettlePlans.xml -->
+<Context>
+
+	<Instance Name="MarkInstance" >
+		<WorldAnchor ID="Anchor" Scaling="False" DepthAdjust="-25" >
+			<Box ID="Mark" Anchor="C,C" Size="64,64" Color="Black.0" >
+				<Image ID="CivIconBG" Anchor="C,C" Size="64,64" Texture="CivIconBGSizes.dds" />
+				<Image ID="CivIconShadow" Anchor="C,C" Size="48,48" Offset="1,1" Color="Black.128" />
+				<Image ID="CivIcon" Anchor="C,C" Size="48,48" />
+				<Image ID="CivIconHighlight" Anchor="C,C" Size="64,64" Texture="CivIconBGSizes_Highlight.dds" />
+			</Box>
+		</WorldAnchor>
+	</Instance>
+
+	<Container ID="MarkStore" />
+
+</Context>

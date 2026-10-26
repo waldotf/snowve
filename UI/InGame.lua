@@ -99,7 +99,7 @@ function( wParam, lParam )
 			pPlot:SetRevealed(team, bIsDebug);
 		end       
 		return true;
-    elseif ( wParam == Keys.G ) then
+    elseif ( wParam == Keys.G and UIManager:GetControl() ) then -- Snowve: Ctrl+G; plain G places city spot marks (SnowveSettlePlans.lua)
 		UI.ToggleGridVisibleMode();
 		return true;
     end
@@ -1269,6 +1269,7 @@ for addin in Modding.GetActivatedModEntryPoints("InGameUIAddin") do
 end
 ContextPtr:LoadNewContext("snowveutilities")
 ContextPtr:LoadNewContext("SnowveHotkeys")
+ContextPtr:LoadNewContext("SnowveSettlePlans")
 ContextPtr:LoadNewContext("Aesthetics0_OpenerAndFinisher")
 ContextPtr:LoadNewContext("Commerce4_Entrepreneurship")
 ContextPtr:LoadNewContext("Exploration1_Colonialism")

@@ -181,3 +181,29 @@ the open/close button, with hover tooltips added (policy names, belief descripti
 - It refreshes on `Events.SerialEventGameDataDirty`, which fires constantly, so
   `UpdateStreamerPanel` compares a signature of the text and only touches controls on a change.
 - Turn status per player is still shown by the scoreboard (`UI/UI/MPList.lua`).
+
+## City spot marks (UI/SnowveSettlePlans.lua + .xml)
+
+G marks the tile under the mouse as a planned city spot for the team; G on a marked tile removes it.
+Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header lists the chat codes.
+
+- No game state: marks travel as team chat (`Network.SendChat( text, team, -1 )`) ending in a `{SKP...}`
+  code and are read from `Events.GameMessageChat`, so they cannot desync and other teams never see them.
+  The chat panel hides these lines (no text, no ding): `UI/DiploCorner.lua` is a copy of the BNW file
+  (EUI ships only `DiploCorner.xml` and uses the BNW Lua) whose `OnChat` returns early for lines
+  containing `{SKP`. If EUI or BNW ever change `DiploCorner.lua`, re-copy it and redo that one edit.
+- Limit: 40 marks per player (`MAX_OWN_MARKS`), checked only by the player who sets a mark.
+- Highlights: two styles in `UI/Highlights.xml`: `SnowveSettlePlan` (HexContour, width .35, gold
+  231,213,0 = COLOR_YIELD_GOLD) and `SnowveSettlePlanFill` (FilledHex, white at alpha 26 = ~10%). That file is
+  a copy of EUI's `Core/Highlights.xml` (from `UI_bc1_xits`, a superset of the base game's) plus those styles;
+  Snowve's package priority 300 beats EUI's 250 (the same reason the `UI/MiniMapPanel.*` override works), so
+  it replaces EUI's file. Re-copy it if EUI changes its Highlights.xml.
+  **Set colors and opacity in the style, not in Lua**: tested in game, a FilledHex style is drawn in its own
+  color and the color/alpha passed to `SerialEventHexHighlight` is ignored (alpha 0.10 from Lua on an opaque
+  white style gave solid white tiles; the stock black `SampleFilledHex` darkened them). EUI passes `nil`
+  for its fills for the same reason. Never use the `""` style: InGame.lua/WorldView.lua clear it.
+- Key: plain G (skirm uses Ctrl+K). Every other letter already has a default action, and no action uses G
+  with any modifier (`Override/CIV5Controls.xml`). G used to toggle the hex grid (hard-coded in `UI/InGame.lua`);
+  that is now Ctrl+G. G is hard-wired, not a Snowve hotkey-screen action, so a player who rebinds an action
+  to plain G loses it to this context.
+- Text keys `TXT_KEY_SNOWVE_SETTLE_PLAN_*` in `Override/CIV5Units_Mongol.xml`. Loaded from `UI/InGame.lua`.
