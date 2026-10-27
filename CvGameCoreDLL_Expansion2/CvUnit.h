@@ -537,6 +537,10 @@ public:
 	int GetRoughTerrainEndsTurnCount() const;
 	void ChangeRoughTerrainEndsTurnCount(int iValue);
 
+	bool IsIgnoreTerrainCostExceptRivers() const;
+	int GetIgnoreTerrainCostExceptRiversCount() const;
+	void ChangeIgnoreTerrainCostExceptRiversCount(int iValue);
+
 	bool IsHoveringUnit() const;
 	int GetHoveringUnitCount() const;
 	void ChangeHoveringUnitCount(int iValue);
@@ -1413,6 +1417,7 @@ protected:
 
 	//
 	FAutoVariable<int, CvUnit> m_iRoughTerrainEndsTurnCount;
+	FAutoVariable<int, CvUnit> m_iIgnoreTerrainCostExceptRiversCount;
 	FAutoVariable<int, CvUnit> m_iEmbarkAbilityCount;
 	FAutoVariable<int, CvUnit> m_iHoveringUnitCount;
 	FAutoVariable<int, CvUnit> m_iFlatMovementCostCount;

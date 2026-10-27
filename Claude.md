@@ -234,9 +234,25 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   panels, chat and popups, and hide with the world view (e.g. diplomacy leader screens). `LoadNewContext` from
   `InGame.lua` would make it the last child of InGame, drawn over every panel. Draw order is child order.
 
+## Turn-0 settler move confirmation (UI/SnowveSettlerConfirm.lua + .xml, CvGame.cpp)
+
+"Lobotomite insurance": on turn 0 (`getElapsedGameTurns() == 0`), while the owner has not founded a city,
+moving a settler (any `isFound()` unit) opens a Yes/Cancel popup instead of moving. Yes (or Enter) sends the same
+move; Cancel (or Esc) drops it. From turn 1, or once a city exists, nothing changes.
+
+- The check is in `CvGame::selectionListGameNetMessage`, the local function every UI move goes through (right-click,
+  Move mode, swaps) before `gDLL->sendPushMission`. For `PUSH_MISSION` + `MISSION_MOVE_TO` or `SWAP_UNITS` it calls
+  `GameEvents.SettlerMoveNeedsConfirm( eMessage, iData2, iData3, iData4, iFlags, bAlt, bShift )` (CallTestAny) and
+  returns without sending if a listener returns true. With no listener, the move goes through as before.
+- **Don't override `WorldView.lua` for this** (Ashwin, 2026-10-26): players may run their own version of it.
+- The popup context (loaded from `UI/InGame.lua`) returns true, and on Yes calls
+  `Game.SelectionListGameNetMessage( ..., bShift, true )`; the 8th argument `bSettlerMoveConfirmed` skips the check.
+  Nothing goes to the network before Yes, so it cannot desync in multiplayer. Needs a DLL rebuild.
+- Text keys `TXT_KEY_SNOWVE_SETTLER_MOVE_*` in `Override/CIV5Units_Mongol.xml`.
+
 ## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
 
-The Keys, Map and Spots buttons in `UI/MiniMapPanel.xml` are plain `<Button Size="45.45" Texture=...>` with
+The Map and Spots buttons in `UI/MiniMapPanel.xml` are plain `<Button Size="45.45" Texture=...>` with
 EUI's DC45 layout, the same as EUI's DiploCorner buttons and `Art/DC45_ResetTurnTimerButtonImage.dds`: 45x180
 uncompressed BGRA, four 45px states stacked top to bottom (normal, hover = purple disc, pressed, disabled), and
 a 128-byte header copied byte-for-byte from EUI's `Art2/DC45_Generic.dds` (flags 0x100F, pitch 180, caps
@@ -244,3 +260,5 @@ a 128-byte header copied byte-for-byte from EUI's `Art2/DC45_Generic.dds` (flags
 nine DC45 icons (icon pixels left out); each glyph is drawn at 8x and downscaled onto all four states with a
 soft drop shadow. They live in `UI/Art/` because `UI` is one of the package's GameplaySkin directories.
 The hover description is the button's ToolTip: a gold title line, then one sentence.
+`UI/Art/DC45_SnowveHotkeys.dds` (keycaps) is currently unused: the hotkey manager is a text button in the map
+options panel, so the strategic view toggle keeps its slot beside the minimap.

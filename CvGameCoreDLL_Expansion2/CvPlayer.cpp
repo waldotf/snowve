@@ -8129,6 +8129,16 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 		iProductionNeeded += (pkBuildingInfo->GetNumCityCostMod() * getNumCities());
 	}
 
+	// Extra cost per finished building of a class (Canterbury Cathedral: +30 per Temple)
+	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		const int iExtraCost = pkBuildingInfo->GetExtraCostPerBuildingClass(iI);
+		if(iExtraCost != 0)
+		{
+			iProductionNeeded += iExtraCost * getBuildingClassCount((BuildingClassTypes)iI);
+		}
+	}
+
 	if(isMinorCiv())
 	{
 		iProductionNeeded *= GC.getMINOR_CIV_PRODUCTION_PERCENT();

@@ -148,6 +148,7 @@ public:
 
 	bool IsIgnoreTerrainCost() const;
 	bool IsRoughTerrainEndsTurn() const;
+	bool IsIgnoreTerrainCostExceptRivers() const;
 	bool IsHoveringUnit() const;
 	bool IsFlatMovementCost() const;
 	bool IsCanMoveImpassable() const;
@@ -317,6 +318,7 @@ protected:
 	bool m_bHillsDoubleMove;
 	bool m_bIgnoreTerrainCost;
 	bool m_bRoughTerrainEndsTurn;
+	bool m_bIgnoreTerrainCostExceptRivers;
 	bool m_bHoveringUnit;
 	bool m_bFlatMovementCost;
 	bool m_bCanMoveImpassable;

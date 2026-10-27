@@ -83,12 +83,16 @@ function OnStrategicViewStateChanged(bStrategicView)
 	if bStrategicView then
 		Controls.ShowResources:SetDisabled( true );
 		Controls.ShowResources:SetAlpha( 0.5 );
-		Controls.StrategicViewLabel:SetText( "World View" );
+		Controls.StrategicViewButton:SetTexture( "assets/UI/Art/Icons/MainWorldButton.dds" );
+		Controls.StrategicMO:SetTexture( "assets/UI/Art/Icons/MainWorldButton.dds" );
+		Controls.StrategicHL:SetTexture( "assets/UI/Art/Icons/MainWorldButtonHL.dds" );
 	else
 		Controls.ShowGrid:SetCheck(OptionsManager.GetGridOn());
 		Controls.ShowResources:SetDisabled( false );
 		Controls.ShowResources:SetAlpha( 1.0 );
-		Controls.StrategicViewLabel:SetText( "Strategic View" );
+		Controls.StrategicViewButton:SetTexture( "assets/UI/Art/Icons/MainStrategicButton.dds" );
+		Controls.StrategicMO:SetTexture( "assets/UI/Art/Icons/MainStrategicButton.dds" );
+		Controls.StrategicHL:SetTexture( "assets/UI/Art/Icons/MainStrategicButtonHL.dds" );
 	end
 
 	SetLegend();
@@ -552,7 +556,13 @@ end
 Controls.StreamerViewButtonOpen:RegisterCallback( Mouse.eLClick, function() SetStreamerPanelEnabled( true ); end );
 Controls.StreamerViewButtonClose:RegisterCallback( Mouse.eLClick, function() SetStreamerPanelEnabled( false ); end );
 
-Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveHotkeysOpen(); end );
+-- The hotkey manager button sits in the map options panel; close the panel when it opens the screen.
+Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function()
+	if not Controls.OptionsPanel:IsHidden() then
+		OnMapOptions();
+	end
+	LuaEvents.SnowveHotkeysOpen();
+end );
 Controls.MapInfoButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveMapInfoOpen(); end );
 
 ----------------------------------------------------------------
@@ -580,15 +590,14 @@ Controls.SettlePlanButton:RegisterCallback( Mouse.eLClick, function()
 end );
 
 ----------------------------------------------------------------
--- Button column beside the minimap, bottom to top: map options, turn timer
--- (only when the turn timer is on), streamer toggle, hotkey manager, map info,
--- Player Indicators panel toggle.
--- Every slot is placed here from one running offset so a new button can't land
--- on top of another one. The strategic view toggle used to sit at the bottom;
--- it now lives in the map options panel.
+-- Button column beside the minimap, bottom to top: strategic view and map
+-- options (both in the XML stack), then turn timer (only when the turn timer is
+-- on), streamer toggle, map info, Player Indicators toggle. Every slot above the
+-- stack is placed here from one running offset so a new button can't land on top
+-- of another one. The hotkey manager button lives in the map options panel.
 ----------------------------------------------------------------
 local BUTTON_COLUMN_X = 346;
-local BUTTON_COLUMN_FIRST_Y = 46;	-- directly above the map options button
+local BUTTON_COLUMN_FIRST_Y = 91;	-- directly above the map options button
 local BUTTON_SLOT_HEIGHT = 45;
 
 function LayoutButtonColumn()
@@ -599,8 +608,6 @@ function LayoutButtonColumn()
 	end
 	Controls.StreamerViewButtonOpen:SetOffsetVal( BUTTON_COLUMN_X, y );
 	Controls.StreamerViewButtonClose:SetOffsetVal( BUTTON_COLUMN_X, y );
-	y = y + BUTTON_SLOT_HEIGHT;
-	Controls.HotkeysButton:SetOffsetVal( BUTTON_COLUMN_X, y );
 	y = y + BUTTON_SLOT_HEIGHT;
 	Controls.MapInfoButton:SetOffsetVal( BUTTON_COLUMN_X, y );
 	y = y + BUTTON_SLOT_HEIGHT;

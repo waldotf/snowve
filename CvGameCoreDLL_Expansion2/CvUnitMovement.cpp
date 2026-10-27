@@ -26,7 +26,8 @@ void CvUnitMovement::GetCostsForMove(const CvUnit* pUnit, const CvPlot* pFromPlo
 	
 	
 
-	if	(bIgnoreTerrainCost || 
+	// Mark IV: flat cost on every tile, but the river check below still applies
+	if	(bIgnoreTerrainCost || pUnit->IsIgnoreTerrainCostExceptRivers() || 
 		(bFasterAlongRiver && pToPlot->isRiver() && pFromPlot->isRiver()) && !pUnit->IsCombatUnit() || 
 		(bFasterInHills && pToPlot->isHills() && !pUnit->IsCombatUnit()))
 	{

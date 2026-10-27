@@ -118,6 +118,7 @@ CvPromotionEntry::CvPromotionEntry():
 	m_bHillsDoubleMove(false),
 	m_bIgnoreTerrainCost(false),
 	m_bRoughTerrainEndsTurn(false),
+	m_bIgnoreTerrainCostExceptRivers(false),
 	m_bHoveringUnit(false),
 	m_bFlatMovementCost(false),
 	m_bCanMoveImpassable(false),
@@ -224,6 +225,7 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 	m_bHillsDoubleMove = kResults.GetBool("HillsDoubleMove");
 	m_bIgnoreTerrainCost = kResults.GetBool("IgnoreTerrainCost");
 	m_bRoughTerrainEndsTurn = kResults.GetBool("RoughTerrainEndsTurn");
+	m_bIgnoreTerrainCostExceptRivers = kResults.GetBool("IgnoreTerrainCostExceptRivers");
 	m_bHoveringUnit = kResults.GetBool("HoveringUnit");
 	m_bFlatMovementCost = kResults.GetBool("FlatMovementCost");
 	m_bCanMoveImpassable = kResults.GetBool("CanMoveImpassable");
@@ -1323,6 +1325,12 @@ bool CvPromotionEntry::IsIgnoreTerrainCost() const
 bool CvPromotionEntry::IsRoughTerrainEndsTurn() const
 {
 	return m_bRoughTerrainEndsTurn;
+}
+
+/// Accessor: Every tile costs 1 move, like IgnoreTerrainCost, but crossing a river still ends the move (Mark IV)
+bool CvPromotionEntry::IsIgnoreTerrainCostExceptRivers() const
+{
+	return m_bIgnoreTerrainCostExceptRivers;
 }
 
 /// Accessor: Unit may pass over coast and Mountains

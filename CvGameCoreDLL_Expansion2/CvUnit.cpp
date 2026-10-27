@@ -222,6 +222,7 @@ CvUnit::CvUnit() :
 	, m_iArmyId("CvUnit::m_iArmyId", m_syncArchive)
 	, m_iIgnoreTerrainCostCount("CvUnit::m_iIgnoreTerrainCostCount", m_syncArchive)
 	, m_iRoughTerrainEndsTurnCount("CvUnit::m_iRoughTerrainEndsTurnCount", m_syncArchive)
+	, m_iIgnoreTerrainCostExceptRiversCount("CvUnit::m_iIgnoreTerrainCostExceptRiversCount", m_syncArchive)
 	, m_iEmbarkAbilityCount("CvUnit::m_iEmbarkAbilityCount", m_syncArchive)
 	, m_iHoveringUnitCount("CvUnit::m_iHoveringUnitCount", m_syncArchive)
 	, m_iFlatMovementCostCount("CvUnit::m_iFlatMovementCostCount", m_syncArchive)
@@ -925,6 +926,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iIgnoreTerrainCostCount = 0;
 	m_eGiveDomain = NO_DOMAIN;
 	m_iRoughTerrainEndsTurnCount = 0;
+	m_iIgnoreTerrainCostExceptRiversCount = 0;
 	m_iEmbarkAbilityCount = 0;
 	m_iHoveringUnitCount = 0;
 	m_iFlatMovementCostCount = 0;
@@ -8903,6 +8905,10 @@ int CvUnit::getGivePoliciesCulture()
 			iValue = kPlayer.GetCultureYieldFromPreviousTurns(GC.getGame().getGameTurn(), iPreviousTurnsToCount);
 		}
 
+		// Trait bonus (Anglican England: +50%)
+		iValue *= (100 + kPlayer.GetPlayerTraits()->GetGreatWriterCultureModifier());
+		iValue /= 100;
+
 		// Modify based on game speed
 		iValue *= GC.getGame().getGameSpeedInfo().getCulturePercent();
 		iValue /= 100;
@@ -12464,6 +12470,30 @@ void CvUnit::ChangeRoughTerrainEndsTurnCount(int iValue)
 	if(iValue != 0)
 	{
 		m_iRoughTerrainEndsTurnCount += iValue;
+	}
+}
+
+//	--------------------------------------------------------------------------------
+bool CvUnit::IsIgnoreTerrainCostExceptRivers() const
+{
+	VALIDATE_OBJECT
+	return GetIgnoreTerrainCostExceptRiversCount() > 0;
+}
+
+//	--------------------------------------------------------------------------------
+int CvUnit::GetIgnoreTerrainCostExceptRiversCount() const
+{
+	VALIDATE_OBJECT
+	return m_iIgnoreTerrainCostExceptRiversCount;
+}
+
+//	--------------------------------------------------------------------------------
+void CvUnit::ChangeIgnoreTerrainCostExceptRiversCount(int iValue)
+{
+	VALIDATE_OBJECT
+	if(iValue != 0)
+	{
+		m_iIgnoreTerrainCostExceptRiversCount += iValue;
 	}
 }
 
@@ -18325,6 +18355,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		changeHillsDoubleMoveCount((thisPromotion.IsHillsDoubleMove()) ? iChange : 0);
 		changeIgnoreTerrainCostCount((thisPromotion.IsIgnoreTerrainCost()) ? iChange : 0);
 		ChangeRoughTerrainEndsTurnCount((thisPromotion.IsRoughTerrainEndsTurn()) ? iChange : 0);
+		ChangeIgnoreTerrainCostExceptRiversCount((thisPromotion.IsIgnoreTerrainCostExceptRivers()) ? iChange : 0);
 		ChangeHoveringUnitCount((thisPromotion.IsHoveringUnit()) ? iChange : 0);
 		changeFlatMovementCostCount((thisPromotion.IsFlatMovementCost()) ? iChange : 0);
 		changeCanMoveImpassableCount((thisPromotion.IsCanMoveImpassable()) ? iChange : 0);
