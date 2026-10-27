@@ -7088,7 +7088,7 @@ int CvPlot::getYield(YieldTypes eIndex) const
 
 
 //	--------------------------------------------------------------------------------
-int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnoreFeature) const
+int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnoreFeature, bool bIgnoreReligion) const
 {
 	ResourceTypes eResource;
 	int iYield;
@@ -7107,7 +7107,7 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 	const CvYieldInfo& kYield = *GC.getYieldInfo(eYield);
 
 	CvCity* pWorkingCity = getWorkingCity();
-	if(pWorkingCity)
+	if(pWorkingCity && !bIgnoreReligion)
 	{
 		eMajority = pWorkingCity->GetCityReligions()->GetReligiousMajority();
 		eSecondaryPantheon = pWorkingCity->GetCityReligions()->GetSecondaryReligionPantheonBelief();
@@ -7130,7 +7130,7 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 	if(isLake())
 	{
 		iYield += kYield.getLakeChange();
-		if (pWorkingCity != NULL)
+		if (pWorkingCity != NULL && !bIgnoreReligion)
 		{
 			const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, pWorkingCity->getOwner());
 			if (pReligion)
@@ -7297,7 +7297,7 @@ int CvPlot::calculateTotalBestNatureYield(TeamTypes eTeam) const
 
 
 //	--------------------------------------------------------------------------------
-int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, bool bOptimal, RouteTypes eAssumeThisRoute) const
+int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, bool bOptimal, RouteTypes eAssumeThisRoute, bool bIgnoreReligion) const
 {
 	ResourceTypes eResource;
 	int iBestYield;
@@ -7458,7 +7458,7 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 
 	// Working city
 	CvCity* pWorkingCity = getWorkingCity();
-	if(pWorkingCity)
+	if(pWorkingCity && !bIgnoreReligion)
 	{
 		ReligionTypes eMajority = pWorkingCity->GetCityReligions()->GetReligiousMajority();
 		if(eMajority != NO_RELIGION)
@@ -7516,7 +7516,7 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 
 
 //	--------------------------------------------------------------------------------
-int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
+int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay, bool bIgnoreReligion)
 {
 	CvCity* pCity = 0;
 	CvCity* pWorkingCity = 0;
@@ -7564,11 +7564,11 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 		eRoute = getRouteType();
 	}
 
-	iYield = calculateNatureYield(eYield, ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).getTeam() : NO_TEAM));
+	iYield = calculateNatureYield(eYield, ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).getTeam() : NO_TEAM), false, bIgnoreReligion);
 
 	if(eImprovement != NO_IMPROVEMENT && !IsImprovementPillaged())
 	{
-		int iCultureBoost = calculateImprovementYieldChange(eImprovement, eYield, ePlayer);
+		int iCultureBoost = calculateImprovementYieldChange(eImprovement, eYield, ePlayer, false, NUM_ROUTE_TYPES, bIgnoreReligion);
 		iYield += iCultureBoost;
 		if(eYield == YIELD_CULTURE)
 		{

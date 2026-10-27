@@ -330,6 +330,7 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetHappinessFromBuildings);
 	Method(GetHappiness);
 	Method(GetLocalHappiness);
+	Method(GetReligionYieldTimes100);
 
 	Method(IsNeverLost);
 	Method(SetNeverLost);
@@ -2720,6 +2721,17 @@ int CvLuaCity::lGetHappinessFromBuildings(lua_State* L)
 int CvLuaCity::lGetLocalHappiness(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetLocalHappiness);
+}
+//------------------------------------------------------------------------------
+//int GetReligionYieldTimes100(int iIndex); this turn's religion yield for testing (YieldTypes, or NUM_YIELD_TYPES for Happiness)
+int CvLuaCity::lGetReligionYieldTimes100(lua_State* L)
+{
+	CvCity* pkCity = GetInstance(L);
+	const int iIndex = lua_tointeger(L, 2);
+	int aiYields[NUM_YIELD_TYPES + 1];
+	pkCity->GetReligionYieldsTimes100(aiYields);
+	lua_pushinteger(L, (iIndex >= 0 && iIndex <= NUM_YIELD_TYPES) ? aiYields[iIndex] : 0);
+	return 1;
 }
 //------------------------------------------------------------------------------
 int CvLuaCity::lGetHappiness(lua_State* L)

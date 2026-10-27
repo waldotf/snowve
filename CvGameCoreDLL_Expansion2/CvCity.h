@@ -210,6 +210,7 @@ public:
 	int getGeneralProductionModifiers(_In_opt_ CvString* toolTipSink = NULL) const;
 	int getProductionModifier(UnitTypes eUnit, _In_opt_ CvString* toolTipSink = NULL) const;
 	int getProductionModifier(BuildingTypes eBuilding, _In_opt_ CvString* toolTipSink = NULL) const;
+	int GetReligionWonderProductionModifier(BuildingTypes eBuilding) const;
 	int getProductionModifier(ProjectTypes eProject, _In_opt_ CvString* toolTipSink = NULL) const;
 	int getProductionModifier(SpecialistTypes eSpecialist, _In_opt_ CvString* toolTipSink = NULL) const;
 	int getProductionModifier(ProcessTypes eProcess, _In_opt_ CvString* toolTipSink = NULL) const;
@@ -242,6 +243,8 @@ public:
 	void processSpecialist(SpecialistTypes eSpecialist, int iChange);
 
 	void UpdateReligion(ReligionTypes eNewMajority);
+	void GetReligionYieldsTimes100(int* aiYields);
+	int GetReligionFoodKeptPercent() const;
 
 	int GetCultureFromSpecialist(SpecialistTypes eSpecialist) const;
 
@@ -272,6 +275,7 @@ public:
 	int foodConsumption(bool bNoAngry = false, int iExtra = 0) const;
 	int foodDifference(bool bBottom = true) const;
 	int foodDifferenceTimes100(bool bBottom = true, CvString* toolTipSink = NULL) const;
+	int getGrowthModifier(CvString* toolTipSink = NULL, int* piReligionMod = NULL) const;
 	int growthThreshold() const;
 
 	int productionLeft() const;
@@ -364,6 +368,7 @@ public:
 
 	int getJONSCulturePerTurn() const;
 	int getJONSCulturePerTurnTimes100() const;
+	int getJONSCultureModifier() const;
 
 	int GetBaseJONSCulturePerTurn() const;
 
@@ -506,6 +511,9 @@ public:
 	void DoAnnex();
 
 	int GetLocalHappiness() const;
+	int GetUncappedLocalHappiness() const;
+	int GetLocalHappinessCap() const;
+	int GetLocalHappinessFromReligion() const;
 	int GetHappinessFromBuildings() const;
 	int GetBaseHappinessFromBuildings() const;
 	void ChangeBaseHappinessFromBuildings(int iChange);

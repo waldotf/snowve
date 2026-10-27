@@ -3938,6 +3938,7 @@ void CvCityReligions::CityConvertsReligion(ReligionTypes eMajority, ReligionType
 			if(iGoldBonus > 0)
 			{
 				GET_PLAYER(pNewReligion->m_eFounder).GetTreasury()->ChangeGold(iGoldBonus);
+				GET_PLAYER(pNewReligion->m_eFounder).ChangeReligionYieldTimes100(YIELD_GOLD, iGoldBonus * 100);
 				SetPaidAdoptionBonus(true);
 
 				if(pNewReligion->m_eFounder == GC.getGame().getActivePlayer())

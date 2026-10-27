@@ -248323,6 +248323,12 @@ Fruitstrike
 			<Type>REPLAYDATASET_TOTALKINGSDAYS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TOTALKINGSDAYS</Description>
 		</Row>
+		<!-- Religion yield comparison graph. The Replay Viewer computes it from the hidden REPLAYDATASET_RELIGION_* datasets. -->
+		<Row>
+			<ID>100</ID>
+			<Type>REPLAYDATASET_RELIGIONCOMPARE</Type>
+			<Description>TXT_KEY_REPLAY_DATA_RELIGIONCOMPARE</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

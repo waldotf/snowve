@@ -1074,6 +1074,13 @@ void CvPlayer::uninit()
 	m_iNumFreePolicies = 0;
 	m_iNumFreePoliciesEver = 0;
 	m_iNumFreeTenets = 0;
+	for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
+	{
+		m_aiReligionYieldPendingTimes100[iI] = 0;
+		m_aiReligionYieldLastTurnTimes100[iI] = 0;
+		m_aiReligionYieldTotalTimes100[iI] = 0;
+		m_aiReligionYieldDiscountedTimes100[iI] = 0;
+	}
 	m_iNumFreeGreatPeople = 0;
 	m_iNumMayaBoosts = 0;
 	m_iNumFaithGreatPeople = 0;
@@ -4550,6 +4557,8 @@ void CvPlayer::doTurnPostDiplomacy()
 	DoIncomingUnits();
 
 	const int iGameTurn = kGame.getGameTurn();
+
+	DoReligionYieldsTurn();
 
 	GatherPerTurnReplayStats(iGameTurn);
 
@@ -12311,6 +12320,64 @@ int CvPlayer::GetHappinessFromReligion()
 	}
 
 	return iHappinessFromReligion;
+}
+
+//	--------------------------------------------------------------------------------
+/// Add to this turn's religion yields (times 100). iIndex is a YieldTypes, or NUM_YIELD_TYPES for Happiness.
+void CvPlayer::ChangeReligionYieldTimes100(int iIndex, int iChange)
+{
+	CvAssertMsg(iIndex >= 0 && iIndex <= NUM_YIELD_TYPES, "invalid religion yield index");
+	if(iIndex >= 0 && iIndex <= NUM_YIELD_TYPES)
+	{
+		m_aiReligionYieldPendingTimes100[iIndex] += iChange;
+	}
+}
+
+//	--------------------------------------------------------------------------------
+int CvPlayer::GetReligionYieldTimes100(int iIndex, ReligionYieldKind eKind) const
+{
+	if(iIndex < 0 || iIndex > NUM_YIELD_TYPES)
+	{
+		return 0;
+	}
+
+	switch(eKind)
+	{
+	case RELIGION_YIELD_LAST_TURN:
+		return m_aiReligionYieldLastTurnTimes100[iIndex];
+	case RELIGION_YIELD_TOTAL:
+		return m_aiReligionYieldTotalTimes100[iIndex];
+	case RELIGION_YIELD_DISCOUNTED:
+		return m_aiReligionYieldDiscountedTimes100[iIndex];
+	default:
+		return 0;
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Add founder-belief yields paid to the player, then close this turn's religion yields
+void CvPlayer::DoReligionYieldsTurn()
+{
+	ChangeReligionYieldTimes100(YIELD_CULTURE, GetCulturePerTurnFromReligionTimes100());
+	ChangeReligionYieldTimes100(YIELD_FAITH, GetFaithPerTurnFromReligion() * 100);
+	ChangeReligionYieldTimes100(YIELD_GOLD, GetTreasury()->GetGoldPerTurnFromReligion() * 100);
+	ChangeReligionYieldTimes100(NUM_YIELD_TYPES, GetHappinessFromReligion() * 100);
+
+	// A yield on turn t is worth 2^(-t/20) of one on turn 0. Keep the sum discounted to the current turn,
+	// P = a * P + y with a = 2^(-1/20) ~ 0.965936: that is the turn-0 value times 2^(T/20), a factor every
+	// player shares, so angles are unchanged and late-game values don't round away. Integer math only (MP sync).
+	for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
+	{
+		const int iThisTurn = m_aiReligionYieldPendingTimes100[iI];
+
+		long long lDiscounted = (long long)m_aiReligionYieldDiscountedTimes100[iI] * 965936;
+		lDiscounted = (lDiscounted >= 0 ? lDiscounted + 500000 : lDiscounted - 500000) / 1000000;
+		m_aiReligionYieldDiscountedTimes100[iI] = (int)lDiscounted + iThisTurn;
+
+		m_aiReligionYieldTotalTimes100[iI] += iThisTurn;
+		m_aiReligionYieldLastTurnTimes100[iI] = iThisTurn;
+		m_aiReligionYieldPendingTimes100[iI] = 0;
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -24040,6 +24107,13 @@ void CvPlayer::Read(FDataStream& kStream)
 	{
 		m_iNumFreeTenets = 0;
 	}
+	for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
+	{
+		kStream >> m_aiReligionYieldPendingTimes100[iI];
+		kStream >> m_aiReligionYieldLastTurnTimes100[iI];
+		kStream >> m_aiReligionYieldTotalTimes100[iI];
+		kStream >> m_aiReligionYieldDiscountedTimes100[iI];
+	}
 	kStream >> m_iNumFreeGreatPeople;
 	kStream >> m_iNumMayaBoosts;
 	kStream >> m_iNumFaithGreatPeople;
@@ -24603,6 +24677,13 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iNumFreePolicies;
 	kStream << m_iNumFreePoliciesEver;
 	kStream << m_iNumFreeTenets;
+	for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
+	{
+		kStream << m_aiReligionYieldPendingTimes100[iI];
+		kStream << m_aiReligionYieldLastTurnTimes100[iI];
+		kStream << m_aiReligionYieldTotalTimes100[iI];
+		kStream << m_aiReligionYieldDiscountedTimes100[iI];
+	}
 	kStream << m_iNumFreeGreatPeople;
 	kStream << m_iNumMayaBoosts;
 	kStream << m_iNumFaithGreatPeople;
@@ -26928,6 +27009,23 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FAITHPERTURN"), iGameTurn, GetTotalFaithPerTurn());
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TOTALFAITH"), iGameTurn, GetFaith());
+
+		// Religion yield vectors (discounted, times 100) and team, read by the Replay Viewer's religion graphs
+		static const char* aszReligionYieldDataSets[NUM_YIELD_TYPES + 1] =
+		{
+			"REPLAYDATASET_RELIGION_FOOD",
+			"REPLAYDATASET_RELIGION_PRODUCTION",
+			"REPLAYDATASET_RELIGION_GOLD",
+			"REPLAYDATASET_RELIGION_SCIENCE",
+			"REPLAYDATASET_RELIGION_CULTURE",
+			"REPLAYDATASET_RELIGION_FAITH",
+			"REPLAYDATASET_RELIGION_HAPPINESS",
+		};
+		for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
+		{
+			setReplayDataValue(getReplayDataSetIndex(aszReligionYieldDataSets[iI]), iGameTurn, m_aiReligionYieldDiscountedTimes100[iI]);
+		}
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_RELIGION_TEAM"), iGameTurn, getTeam());
 
 		ReligionTypes eReligion = GetReligions()->GetReligionCreatedByPlayer();
 		const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eReligion, GetID());

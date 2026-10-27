@@ -1254,6 +1254,265 @@ function SetCurrentPanel(panelIndex)
 	CurrentPanelIndex = panelIndex;
 end
 
+-------------------------------------------------
+-- Religion Yield Comparison (see plans/religion-yields.md)
+-- Each player records its discounted religion yield vector (REPLAYDATASET_RELIGION_*, times 100) and its team.
+-- Vectors are compared with <x,y> = x^T A y, A = diag(c_i^2), c_i = the yield's worth in Food.
+-------------------------------------------------
+local RELIGION_COMPARE_DATASET = "REPLAYDATASET_RELIGIONCOMPARE";
+local RELIGION_COMPARE_SCORE = "RELIGIONCOMPARE_SCORE";	-- computed values are stored in Scores under this key
+
+-- true: plot cos(theta) * 1000; false: plot theta in milliradians
+local RELIGION_COMPARE_SHOW_COSINE = true;
+
+local g_ReligionYields = {
+	{ DataSet = "REPLAYDATASET_RELIGION_HAPPINESS",  Name = "Happiness",  Rate = 2 },
+	{ DataSet = "REPLAYDATASET_RELIGION_FOOD",       Name = "Food",       Rate = 1 },
+	{ DataSet = "REPLAYDATASET_RELIGION_PRODUCTION", Name = "Production", Rate = 1 },
+	{ DataSet = "REPLAYDATASET_RELIGION_CULTURE",    Name = "Culture",    Rate = 1/2 },
+	{ DataSet = "REPLAYDATASET_RELIGION_GOLD",       Name = "Gold",       Rate = 1/3 },
+	{ DataSet = "REPLAYDATASET_RELIGION_FAITH",      Name = "Faith",      Rate = 1/4 },
+	{ DataSet = "REPLAYDATASET_RELIGION_SCIENCE",    Name = "Science",    Rate = 1 },
+};
+local RELIGION_TEAM_DATASET = "REPLAYDATASET_RELIGION_TEAM";
+
+-- Yields pulldown: subsets compare directions; a single yield plots that yield in Food-equivalents
+local g_ReligionYieldChoices = {
+	{ Name = "All yields", Mask = { true, true, true, true, true, true, true } },
+	{ Name = "All except Faith", Mask = { true, true, true, true, true, false, true } },
+};
+for i, yield in ipairs(g_ReligionYields) do
+	table.insert(g_ReligionYieldChoices, { Name = yield.Name, Single = i });
+end
+
+local g_ReligionYieldChoice = 1;
+local g_ReligionCompareRef = nil;	-- { Player = playerInfo index } or { Team = team ID }
+
+-- Religion vector in Food-equivalents (C x), or nil if the turn has no data
+local function GetReligionVector(turnScores)
+	if(turnScores == nil) then
+		return nil;
+	end
+	local v = {};
+	for i, yield in ipairs(g_ReligionYields) do
+		local x = turnScores[yield.DataSet];
+		if(x == nil) then
+			return nil;
+		end
+		v[i] = x * yield.Rate / 100;
+	end
+	return v;
+end
+
+-- Compare u and v over the masked components: cos(theta) * 1000 or theta in milliradians; nil if either is zero
+local function CompareReligionVectors(u, v, mask)
+	local uu, vv = 0, 0;
+	for i = 1, #g_ReligionYields do
+		if(mask[i]) then
+			uu = uu + u[i] * u[i];
+			vv = vv + v[i] * v[i];
+		end
+	end
+	if(uu <= 0 or vv <= 0) then
+		return nil;
+	end
+	local nu, nv = math.sqrt(uu), math.sqrt(vv);
+
+	-- theta = 2 atan2(|u/|u| - v/|v||, |u/|u| + v/|v||) stays accurate near 0 and pi, unlike acos
+	local dot, diff, sum = 0, 0, 0;
+	for i = 1, #g_ReligionYields do
+		if(mask[i]) then
+			local a, b = u[i] / nu, v[i] / nv;
+			dot = dot + a * b;
+			diff = diff + (a - b) * (a - b);
+			sum = sum + (a + b) * (a + b);
+		end
+	end
+
+	if(RELIGION_COMPARE_SHOW_COSINE) then
+		return math.floor(dot * 1000 + 0.5);
+	end
+	local theta = 2 * math.atan2(math.sqrt(diff), math.sqrt(sum));
+	return math.floor(theta * 1000 + 0.5);
+end
+
+local function IsMajorPlayerInfo(playerInfo)
+	local civ = GameInfo.Civilizations[playerInfo.Civilization];
+	return civ ~= nil and civ.Type ~= "CIVILIZATION_MINOR";
+end
+
+local function GetPlayerInfoName(playerInfo)
+	if(playerInfo.CivShortDescription ~= nil) then
+		return Locale.Lookup(playerInfo.CivShortDescription);
+	end
+	return Locale.Lookup(GameInfo.Civilizations[playerInfo.Civilization].ShortDescription);
+end
+
+-- Teams by ID, each with its members (playerInfo indices, ascending); a team's line is drawn on its first member
+local function GetReligionTeams()
+	local teams = {};
+	local teamIDs = {};
+	for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
+		if(IsMajorPlayerInfo(playerInfo)) then
+			local team = nil;
+			for turn, turnScores in pairs(playerInfo.Scores) do
+				if(turnScores[RELIGION_TEAM_DATASET] ~= nil) then
+					team = turnScores[RELIGION_TEAM_DATASET];
+					break;
+				end
+			end
+			if(team ~= nil) then
+				if(teams[team] == nil) then
+					teams[team] = {};
+					table.insert(teamIDs, team);
+				end
+				table.insert(teams[team], i);
+			end
+		end
+	end
+	table.sort(teamIDs);
+	return teams, teamIDs;
+end
+
+-- Fill Scores[turn][RELIGION_COMPARE_SCORE] for the current reference and yield choice
+local function ComputeReligionComparison()
+	local playerInfos = g_ReplayInfo.PlayerInfo;
+	local choice = g_ReligionYieldChoices[g_ReligionYieldChoice];
+	local ref = g_ReligionCompareRef;
+	local teams, teamIDs = GetReligionTeams();
+
+	for i, playerInfo in ipairs(playerInfos) do
+		for turn, turnScores in pairs(playerInfo.Scores) do
+			turnScores[RELIGION_COMPARE_SCORE] = nil;
+		end
+	end
+
+	-- The lines being drawn: players, or teams (sum of members) when the reference is a team
+	local lines = {};
+	if(ref ~= nil and ref.Team ~= nil) then
+		for _, team in ipairs(teamIDs) do
+			table.insert(lines, { Team = team, Members = teams[team], Owner = teams[team][1] });
+		end
+	else
+		for i, playerInfo in ipairs(playerInfos) do
+			if(IsMajorPlayerInfo(playerInfo)) then
+				table.insert(lines, { Members = { i }, Owner = i });
+			end
+		end
+	end
+
+	local function LineVector(members, turn)
+		local sum = nil;
+		for _, i in ipairs(members) do
+			local v = GetReligionVector(playerInfos[i].Scores[turn]);
+			if(v ~= nil) then
+				if(sum == nil) then
+					sum = v;
+				else
+					for k = 1, #v do
+						sum[k] = sum[k] + v[k];
+					end
+				end
+			end
+		end
+		return sum;
+	end
+
+	local refMembers = nil;
+	if(ref ~= nil and ref.Team ~= nil) then
+		refMembers = teams[ref.Team];
+	elseif(ref ~= nil and ref.Player ~= nil) then
+		refMembers = { ref.Player };
+	end
+
+	for _, line in ipairs(lines) do
+		local isReference = (ref ~= nil) and ((ref.Team ~= nil and line.Team == ref.Team) or (ref.Player ~= nil and line.Owner == ref.Player));
+		for turn, turnScores in pairs(playerInfos[line.Owner].Scores) do
+			local v = LineVector(line.Members, turn);
+			if(v ~= nil) then
+				if(choice.Single ~= nil) then
+					turnScores[RELIGION_COMPARE_SCORE] = math.floor(v[choice.Single] + 0.5);
+				elseif(not isReference and refMembers ~= nil) then
+					local w = LineVector(refMembers, turn);
+					if(w ~= nil) then
+						turnScores[RELIGION_COMPARE_SCORE] = CompareReligionVectors(v, w, choice.Mask);
+					end
+				end
+			end
+		end
+	end
+end
+
+local function GetReligionCompareRefName(ref)
+	if(ref == nil) then
+		return "";
+	end
+	if(ref.Team ~= nil) then
+		local teams = GetReligionTeams();
+		local names = {};
+		for _, i in ipairs(teams[ref.Team] or {}) do
+			table.insert(names, GetPlayerInfoName(g_ReplayInfo.PlayerInfo[i]));
+		end
+		return "vs Team " .. (ref.Team + 1) .. " (" .. table.concat(names, ", ") .. ")";
+	end
+	return "vs " .. GetPlayerInfoName(g_ReplayInfo.PlayerInfo[ref.Player]);
+end
+
+local function RefreshReligionComparePulldowns()
+	-- Default reference: the active player, else the first major player
+	if(g_ReligionCompareRef == nil) then
+		local active = g_ReplayInfo.ActivePlayer;
+		if(active ~= nil and g_ReplayInfo.PlayerInfo[active] ~= nil and IsMajorPlayerInfo(g_ReplayInfo.PlayerInfo[active])) then
+			g_ReligionCompareRef = { Player = active };
+		else
+			for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
+				if(IsMajorPlayerInfo(playerInfo)) then
+					g_ReligionCompareRef = { Player = i };
+					break;
+				end
+			end
+		end
+	end
+
+	local comparePulldown = Controls.ReligionComparePulldown;
+	comparePulldown:ClearEntries();
+	local entries = {};
+	for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
+		if(IsMajorPlayerInfo(playerInfo)) then
+			table.insert(entries, { Player = i });
+		end
+	end
+	local teams, teamIDs = GetReligionTeams();
+	for _, team in ipairs(teamIDs) do
+		table.insert(entries, { Team = team });
+	end
+	for _, ref in ipairs(entries) do
+		local controlTable = {};
+		comparePulldown:BuildEntry( "InstanceOne", controlTable );
+		controlTable.Button:SetText(GetReligionCompareRefName(ref));
+		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
+			g_ReligionCompareRef = ref;
+			SetCurrentGraphDataSet(RELIGION_COMPARE_DATASET);
+		end);
+	end
+	comparePulldown:CalculateInternals();
+	comparePulldown:GetButton():SetText(GetReligionCompareRefName(g_ReligionCompareRef));
+
+	local yieldsPulldown = Controls.ReligionYieldsPulldown;
+	yieldsPulldown:ClearEntries();
+	for i, choice in ipairs(g_ReligionYieldChoices) do
+		local controlTable = {};
+		yieldsPulldown:BuildEntry( "InstanceOne", controlTable );
+		controlTable.Button:SetText(choice.Name);
+		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
+			g_ReligionYieldChoice = i;
+			SetCurrentGraphDataSet(RELIGION_COMPARE_DATASET);
+		end);
+	end
+	yieldsPulldown:CalculateInternals();
+	yieldsPulldown:GetButton():SetText(g_ReligionYieldChoices[g_ReligionYieldChoice].Name);
+end
+
 function SetCurrentGraphDataSet(dataSetIndex)
 
 	local ds = GameInfo.ReplayDataSets[dataSetIndex];
@@ -1261,12 +1520,24 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	graphDataSetPulldownButton:LocalizeAndSetText(ds.Description);
 	
 	local graphPanel = Panels[2];
-	graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
+	local isReligionCompare = (ds.Type == RELIGION_COMPARE_DATASET);
+	Controls.ReligionComparePulldown:SetHide(not isReligionCompare);
+	Controls.ReligionYieldsPulldown:SetHide(not isReligionCompare);
+	if(isReligionCompare) then
+		RefreshReligionComparePulldowns();
+		ComputeReligionComparison();
+		graphPanel.CurrentGraphDataSetIndex = RELIGION_COMPARE_SCORE;
+	else
+		graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
+	end
 	graphPanel:DrawGraph();
 end
 
 function Refresh()
 	print("Refreshing Replay Viewer");
+
+	-- Player indices differ between replays
+	g_ReligionCompareRef = nil;
 
 	local graphPanel = Panels[2];
 	graphPanel.XRangeBoundsMin = nil;

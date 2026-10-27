@@ -316,6 +316,8 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetHappinessFromResourceVariety);
 	Method(GetExtraHappinessPerLuxury);
 	Method(GetHappinessFromReligion);
+	Method(GetReligionYieldTimes100);
+	Method(ChangeReligionYieldTimes100);
 	Method(GetHappinessFromNaturalWonders);
 	Method(GetHappinessFromLeagues);
 
@@ -2943,6 +2945,29 @@ int CvLuaPlayer::lGetExtraHappinessPerLuxury(lua_State* L)
 int CvLuaPlayer::lGetHappinessFromReligion(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvPlayerAI::GetHappinessFromReligion);
+}
+
+//------------------------------------------------------------------------------
+//int GetReligionYieldTimes100(int iIndex, int iKind); iIndex = YieldTypes or YieldTypes.NUM_YIELD_TYPES for Happiness,
+//iKind: 0 last turn, 1 total, 2 discounted
+int CvLuaPlayer::lGetReligionYieldTimes100(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	const int iIndex = lua_tointeger(L, 2);
+	const int iKind = luaL_optint(L, 3, RELIGION_YIELD_LAST_TURN);
+	lua_pushinteger(L, pkPlayer->GetReligionYieldTimes100(iIndex, (ReligionYieldKind)iKind));
+	return 1;
+}
+
+//------------------------------------------------------------------------------
+//void ChangeReligionYieldTimes100(int iIndex, int iChange); for belief effects done in Lua
+int CvLuaPlayer::lChangeReligionYieldTimes100(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	const int iIndex = lua_tointeger(L, 2);
+	const int iChange = lua_tointeger(L, 3);
+	pkPlayer->ChangeReligionYieldTimes100(iIndex, iChange);
+	return 0;
 }
 
 //------------------------------------------------------------------------------

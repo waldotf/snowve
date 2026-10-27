@@ -330,6 +330,7 @@ protected:
 	static int lGetHappinessFromBuildings(lua_State* L);
 	static int lGetHappiness(lua_State* L);
 	static int lGetLocalHappiness(lua_State* L);
+	static int lGetReligionYieldTimes100(lua_State* L);
 
 	static int lIsNeverLost(lua_State* L);
 	static int lSetNeverLost(lua_State* L);

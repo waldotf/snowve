@@ -701,6 +701,7 @@ local function GrantFertilityRitesGrowthFaith(cityX, cityY, oldPopulation, newPo
 
 	print("FertilityRites: Granting", fertilityRitesFaithReward, "faith to player", ownerID)
 	owner:ChangeFaith(fertilityRitesFaithReward)
+	owner:ChangeReligionYieldTimes100(YieldTypes.YIELD_FAITH, fertilityRitesFaithReward * 100)
 
 	if owner:IsHuman() and ownerID == Game.GetActivePlayer() then
 		local hexPosition = ToHexFromGrid(Vector2(city:GetX(), city:GetY()))
