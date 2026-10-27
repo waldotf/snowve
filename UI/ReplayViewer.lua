@@ -1,6 +1,7 @@
 include("InstanceManager");
 include("IconSupport");
 include("GameCalendarUtilities.lua");
+include("SupportFunctions");
 
 -------------------------------------------------------------------
 -- Color Utilities
@@ -1279,7 +1280,6 @@ local RELIGION_TEAM_DATASET = "REPLAYDATASET_RELIGION_TEAM";
 -- Yields pulldown: subsets compare directions; a single yield plots that yield in Food-equivalents
 local g_ReligionYieldChoices = {
 	{ Name = "All yields", Mask = { true, true, true, true, true, true, true } },
-	{ Name = "All except Faith", Mask = { true, true, true, true, true, false, true } },
 };
 for i, yield in ipairs(g_ReligionYields) do
 	table.insert(g_ReligionYieldChoices, { Name = yield.Name, Single = i });
@@ -1448,14 +1448,14 @@ local function GetReligionCompareRefName(ref)
 		return "";
 	end
 	if(ref.Team ~= nil) then
-		local teams = GetReligionTeams();
-		local names = {};
-		for _, i in ipairs(teams[ref.Team] or {}) do
-			table.insert(names, GetPlayerInfoName(g_ReplayInfo.PlayerInfo[i]));
-		end
-		return "vs Team " .. (ref.Team + 1) .. " (" .. table.concat(names, ", ") .. ")";
+		return "vs Team " .. (ref.Team + 1);
 	end
 	return "vs " .. GetPlayerInfoName(g_ReplayInfo.PlayerInfo[ref.Player]);
+end
+
+-- Sets a pulldown button's text, cropped with "..." to fit the box
+local function SetPulldownButtonText(button, width, text)
+	TruncateString(button:GetTextControl(), width - 40, text);
 end
 
 local function RefreshReligionComparePulldowns()
@@ -1489,35 +1489,35 @@ local function RefreshReligionComparePulldowns()
 	for _, ref in ipairs(entries) do
 		local controlTable = {};
 		comparePulldown:BuildEntry( "InstanceOne", controlTable );
-		controlTable.Button:SetText(GetReligionCompareRefName(ref));
+		SetPulldownButtonText(controlTable.Button, comparePulldown:GetSizeX(), GetReligionCompareRefName(ref));
 		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
 			g_ReligionCompareRef = ref;
 			SetCurrentGraphDataSet(RELIGION_COMPARE_DATASET);
 		end);
 	end
 	comparePulldown:CalculateInternals();
-	comparePulldown:GetButton():SetText(GetReligionCompareRefName(g_ReligionCompareRef));
+	SetPulldownButtonText(comparePulldown:GetButton(), comparePulldown:GetSizeX(), GetReligionCompareRefName(g_ReligionCompareRef));
 
 	local yieldsPulldown = Controls.ReligionYieldsPulldown;
 	yieldsPulldown:ClearEntries();
 	for i, choice in ipairs(g_ReligionYieldChoices) do
 		local controlTable = {};
 		yieldsPulldown:BuildEntry( "InstanceOne", controlTable );
-		controlTable.Button:SetText(choice.Name);
+		SetPulldownButtonText(controlTable.Button, yieldsPulldown:GetSizeX(), choice.Name);
 		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
 			g_ReligionYieldChoice = i;
 			SetCurrentGraphDataSet(RELIGION_COMPARE_DATASET);
 		end);
 	end
 	yieldsPulldown:CalculateInternals();
-	yieldsPulldown:GetButton():SetText(g_ReligionYieldChoices[g_ReligionYieldChoice].Name);
+	SetPulldownButtonText(yieldsPulldown:GetButton(), yieldsPulldown:GetSizeX(), g_ReligionYieldChoices[g_ReligionYieldChoice].Name);
 end
 
 function SetCurrentGraphDataSet(dataSetIndex)
 
 	local ds = GameInfo.ReplayDataSets[dataSetIndex];
 	local graphDataSetPulldownButton = Controls.GraphDataSetPulldown:GetButton();
-	graphDataSetPulldownButton:LocalizeAndSetText(ds.Description);
+	SetPulldownButtonText(graphDataSetPulldownButton, Controls.GraphDataSetPulldown:GetSizeX(), Locale.ConvertTextKey(ds.Description));
 	
 	local graphPanel = Panels[2];
 	local isReligionCompare = (ds.Type == RELIGION_COMPARE_DATASET);
@@ -1727,7 +1727,7 @@ function RefreshGraphDataSets()
 	for i,v in ipairs(graphEntries) do
 		local controlTable = {};
 		graphDataSetPulldown:BuildEntry( "InstanceOne", controlTable );
-		controlTable.Button:LocalizeAndSetText(v[1]);
+		SetPulldownButtonText(controlTable.Button, graphDataSetPulldown:GetSizeX(), v[1]);
 
 		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
 			SetCurrentGraphDataSet(v[2]);
