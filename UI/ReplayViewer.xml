@@ -226,7 +226,9 @@
 				</Box>
 			</Box>
 
-			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="320,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="0,-35" ID="GraphDataSetPulldown" />
+			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="500,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="0,-35" ID="GraphDataSetPulldown" />
+			<!-- Narrower copy shown only on the religion graph, to make room for its pulldowns -->
+			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="320,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="0,-35" ID="GraphDataSetPulldownNarrow" Hidden="1" />
 			<!-- Religion Yield Comparison: reference player/team and which yields -->
 			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="220,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="325,-35" ID="ReligionComparePulldown" Hidden="1" />
 			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="210,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="550,-35" ID="ReligionYieldsPulldown" Hidden="1" />

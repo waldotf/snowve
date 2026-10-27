@@ -1458,10 +1458,6 @@ local function SetPulldownButtonText(button, width, text)
 	TruncateString(button:GetTextControl(), width - 40, text);
 end
 
--- Graph name box widths: next to the religion pulldowns, and the original width elsewhere
-local GRAPH_DATASET_PULLDOWN_NARROW = 320;
-local GRAPH_DATASET_PULLDOWN_WIDE = 500;
-
 local function RefreshReligionComparePulldowns()
 	-- Default reference: the active player, else the first major player
 	if(g_ReligionCompareRef == nil) then
@@ -1523,13 +1519,11 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	local isReligionCompare = (ds.Type == RELIGION_COMPARE_DATASET);
 
 	-- The graph name box shares its row with the religion pulldowns only on the religion graph
-	local graphDataSetPulldown = Controls.GraphDataSetPulldown;
-	local graphDataSetPulldownButton = graphDataSetPulldown:GetButton();
-	local width = isReligionCompare and GRAPH_DATASET_PULLDOWN_NARROW or GRAPH_DATASET_PULLDOWN_WIDE;
-	graphDataSetPulldown:SetSizeX(width);
-	graphDataSetPulldownButton:SetSizeX(width);
-	graphDataSetPulldown:CalculateInternals();
-	SetPulldownButtonText(graphDataSetPulldownButton, width, Locale.ConvertTextKey(ds.Description));
+	Controls.GraphDataSetPulldown:SetHide(isReligionCompare);
+	Controls.GraphDataSetPulldownNarrow:SetHide(not isReligionCompare);
+	for _, pulldown in ipairs({ Controls.GraphDataSetPulldown, Controls.GraphDataSetPulldownNarrow }) do
+		SetPulldownButtonText(pulldown:GetButton(), pulldown:GetSizeX(), Locale.ConvertTextKey(ds.Description));
+	end
 	
 	local graphPanel = Panels[2];
 	Controls.ReligionComparePulldown:SetHide(not isReligionCompare);
@@ -1725,9 +1719,6 @@ replayInfoPulldown:CalculateInternals();
 
 function RefreshGraphDataSets()		
 	
-	local graphDataSetPulldown = Controls.GraphDataSetPulldown;
-	graphDataSetPulldown:ClearEntries();
-	
 	local graphEntries = {};
 	for row in GameInfo.ReplayDataSets() do
 		table.insert(graphEntries, {Locale.Lookup(row.Description), row.Type});
@@ -1735,16 +1726,19 @@ function RefreshGraphDataSets()
 	
 	table.sort(graphEntries, function(a,b) return Locale.Compare(a[1], b[1]) == -1; end);
 	
-	for i,v in ipairs(graphEntries) do
-		local controlTable = {};
-		graphDataSetPulldown:BuildEntry( "InstanceOne", controlTable );
-		SetPulldownButtonText(controlTable.Button, GRAPH_DATASET_PULLDOWN_WIDE, v[1]);
+	for _, graphDataSetPulldown in ipairs({ Controls.GraphDataSetPulldown, Controls.GraphDataSetPulldownNarrow }) do
+		graphDataSetPulldown:ClearEntries();
+		for i,v in ipairs(graphEntries) do
+			local controlTable = {};
+			graphDataSetPulldown:BuildEntry( "InstanceOne", controlTable );
+			SetPulldownButtonText(controlTable.Button, graphDataSetPulldown:GetSizeX(), v[1]);
 
-		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
-			SetCurrentGraphDataSet(v[2]);
-		end);
+			controlTable.Button:RegisterCallback(Mouse.eLClick, function()
+				SetCurrentGraphDataSet(v[2]);
+			end);
+		end
+		graphDataSetPulldown:CalculateInternals();
 	end
-	graphDataSetPulldown:CalculateInternals();
 	
 end
 
