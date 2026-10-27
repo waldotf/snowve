@@ -120378,6 +120378,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Combat
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITSGROUP">
+			<Text>
+				Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_GREATPEOPLEGROUP">
+			<Text>
+				Great People
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
 			<Text>
 				No Graph Data

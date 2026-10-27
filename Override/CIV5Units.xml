@@ -248346,6 +248346,16 @@ Fruitstrike
 			<Type>REPLAYDATASET_COMBATGROUP</Type>
 			<Description>TXT_KEY_REPLAY_DATA_COMBATGROUP</Description>
 		</Row>
+		<Row>
+			<ID>104</ID>
+			<Type>REPLAYDATASET_UNITSGROUP</Type>
+			<Description>TXT_KEY_REPLAY_DATA_UNITSGROUP</Description>
+		</Row>
+		<Row>
+			<ID>105</ID>
+			<Type>REPLAYDATASET_GREATPEOPLEGROUP</Type>
+			<Description>TXT_KEY_REPLAY_DATA_GREATPEOPLEGROUP</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

@@ -1552,7 +1552,32 @@ local g_GraphGroups = {
 			{ Type = "REPLAYDATASET_NUMLOSTUNITS",        Name = "Units Lost" },
 		},
 	},
+	REPLAYDATASET_UNITSGROUP = {
+		Choice = 1,
+		Members = {
+			{ Type = "REPLAYDATASET_NUMTRAINEDUNITS",    Name = "Number Trained" },
+			{ Type = "REPLAYDATASET_UNITHAMMERSSPENT",   Name = "Hammers Spent" },
+			{ Type = "REPLAYDATASET_GOLDSPENTUPGRADES",  Name = "Gold Spent on Upgrades" },
+			{ Type = "REPLAYDATASET_UNITMAINTENANCE",    Name = "Unit Maintenance" },
+			{ Type = "REPLAYDATASET_MILITARYMIGHT",      Name = "Military Might" },
+		},
+	},
+	REPLAYDATASET_GREATPEOPLEGROUP = {
+		Choice = 1,
+		Members = {},	-- filled below
+	},
 };
+
+-- Great People: total, born and bought for each type (prophets are never born)
+for _, gp in ipairs({ "Scientists", "Engineers", "Merchants", "Writers", "Artists", "Musicians", "Generals", "Admirals", "Prophets" }) do
+	local members = g_GraphGroups.REPLAYDATASET_GREATPEOPLEGROUP.Members;
+	local key = string.upper(gp);
+	table.insert(members, { Type = "REPLAYDATASET_TOTALNUMOF" .. key, Name = gp .. ": Total" });
+	if(gp ~= "Prophets") then
+		table.insert(members, { Type = "REPLAYDATASET_NUMOFBORN" .. key, Name = gp .. ": Born" });
+	end
+	table.insert(members, { Type = "REPLAYDATASET_NUMOFBOUGHT" .. key, Name = gp .. ": Bought" });
+end
 
 -- Team-wide graphs: one line per team, drawn from the team's last player
 local g_TeamLastPlayerDataSets = {
