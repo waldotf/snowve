@@ -5146,6 +5146,7 @@
 		<Column name="HillsDoubleMove" type="boolean" default="0" />
 		<Column name="RoughTerrainEndsTurn" type="boolean" default="0" />
 		<Column name="IgnoreTerrainCost" type="boolean" default="0" />
+		<Column name="IgnoreTerrainCostExceptRivers" type="boolean" default="0" />
 		<Column name="HoveringUnit" type="boolean" default="0" />
 		<Column name="FlatMovementCost" type="boolean" default="0" />
 		<Column name="CanMoveImpassable" type="boolean" default="0" />
@@ -44930,6 +44931,20 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_AIRBORNE_LOGISTICS</PediaEntry>
 			<EnemyRouteAura>true</EnemyRouteAura>
+			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
+		<!-- Mark IV (Anglican England, Unit_FreePromotions): every tile costs 1 move, but crossing a river still ends the move.
+		     Needs IgnoreTerrainCostExceptRivers in the DLL (CvUnitMovement::GetCostsForMove). -->
+		<Row>
+			<ID>322</ID>
+			<Type>PROMOTION_TRENCH_CROSSER</Type>
+			<Description>TXT_KEY_PROMOTION_TRENCH_CROSSER</Description>
+			<Help>TXT_KEY_PROMOTION_TRENCH_CROSSER_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_TRENCH_CROSSER</PediaEntry>
+			<IgnoreTerrainCostExceptRivers>true</IgnoreTerrainCostExceptRivers>
 			<CannotBeChosen>true</CannotBeChosen>
 		</Row>
 	</UnitPromotions>

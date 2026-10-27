@@ -144065,6 +144065,21 @@ The ship has weather'd every rack; the prize we sought is won."
 	<Row Tag="TXT_KEY_BUILDING_ANGLICAN_NO_TEMPLE_HELP">
 		<Text>Temples cannot be built or bought in this city, because of Canterbury Cathedral.</Text>
 	</Row>
+	<Row Tag="TXT_KEY_UNIT_MARK_IV">
+		<Text>Mark IV</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_MARK_IV">
+		<Text>Unique Landship for Anglican England. Stronger than the Landship (65 [ICON_STRENGTH] instead of 60), and every tile costs it only 1 movement point, except that crossing a river still ends its move.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_MARK_IV_TEXT">
+		<Text>The Mark IV was Britain's main heavy tank of 1917 and the most-built tank of the First World War, with about 1,200 made. It improved on the Mark I with thicker armour and shorter guns that did not dig into the mud. At Cambrai in November 1917, nearly 500 tanks carried huge bundles of brushwood to drop into the wide trenches of the Hindenburg Line, and broke through about six kilometres on the first day. In April 1918 at Villers-Bretonneux, a Mark IV fought a German A7V in the first battle between tanks.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_TRENCH_CROSSER">
+		<Text>Trench Crosser</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_TRENCH_CROSSER_HELP">
+		<Text>Every tile costs 1 movement point, but crossing a river still ends the move.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_0">
 		<Text>Westminster</Text>
 	</Row>
