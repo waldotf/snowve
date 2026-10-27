@@ -1292,13 +1292,13 @@ local RELIGION_COMPARE_SCORE = "RELIGIONCOMPARE_SCORE";	-- computed values are s
 local RELIGION_COMPARE_SHOW_COSINE = true;
 
 local g_ReligionYields = {
-	{ DataSet = "REPLAYDATASET_RELIGION_HAPPINESS",  Name = "Happiness",  Rate = 2 },
-	{ DataSet = "REPLAYDATASET_RELIGION_FOOD",       Name = "Food",       Rate = 1 },
-	{ DataSet = "REPLAYDATASET_RELIGION_PRODUCTION", Name = "Production", Rate = 1 },
-	{ DataSet = "REPLAYDATASET_RELIGION_CULTURE",    Name = "Culture",    Rate = 1/2 },
-	{ DataSet = "REPLAYDATASET_RELIGION_GOLD",       Name = "Gold",       Rate = 1/3 },
-	{ DataSet = "REPLAYDATASET_RELIGION_FAITH",      Name = "Faith",      Rate = 1/4 },
-	{ DataSet = "REPLAYDATASET_RELIGION_SCIENCE",    Name = "Science",    Rate = 1 },
+	{ DataSet = "REPLAYDATASET_RELIGION_HAPPINESS",  Name = "Happiness [ICON_HAPPINESS_1]",  Rate = 2 },
+	{ DataSet = "REPLAYDATASET_RELIGION_FOOD",       Name = "Food [ICON_FOOD]",       Rate = 1 },
+	{ DataSet = "REPLAYDATASET_RELIGION_PRODUCTION", Name = "Production [ICON_PRODUCTION]", Rate = 1 },
+	{ DataSet = "REPLAYDATASET_RELIGION_CULTURE",    Name = "Culture [ICON_CULTURE]",    Rate = 1/2 },
+	{ DataSet = "REPLAYDATASET_RELIGION_GOLD",       Name = "Gold [ICON_GOLD]",       Rate = 1/3 },
+	{ DataSet = "REPLAYDATASET_RELIGION_FAITH",      Name = "Faith [ICON_PEACE]",      Rate = 1/4 },
+	{ DataSet = "REPLAYDATASET_RELIGION_SCIENCE",    Name = "Science [ICON_RESEARCH]",    Rate = 1 },
 };
 local RELIGION_TEAM_DATASET = "REPLAYDATASET_RELIGION_TEAM";
 
