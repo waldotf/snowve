@@ -248356,6 +248356,11 @@ Fruitstrike
 			<Type>REPLAYDATASET_GREATPEOPLEGROUP</Type>
 			<Description>TXT_KEY_REPLAY_DATA_GREATPEOPLEGROUP</Description>
 		</Row>
+		<Row>
+			<ID>106</ID>
+			<Type>REPLAYDATASET_GOLDGROUP</Type>
+			<Description>TXT_KEY_REPLAY_DATA_GOLDGROUP</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

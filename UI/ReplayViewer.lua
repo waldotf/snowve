@@ -1411,9 +1411,10 @@ local function ComputeReligionComparison()
 		end
 	end
 
-	-- The lines being drawn: players, or teams (sum of members) when the reference is a team
+	-- The lines being drawn: players, or teams (sum of members) when comparing against a team.
+	-- Single yields hide the reference pulldown and always draw one line per player.
 	local lines = {};
-	if(ref ~= nil and ref.Team ~= nil) then
+	if(ref ~= nil and ref.Team ~= nil and choice.Single == nil) then
 		for _, team in ipairs(teamIDs) do
 			table.insert(lines, { Team = team, Members = teams[team], Owner = teams[team][1] });
 		end
@@ -1474,7 +1475,16 @@ local function GetReligionCompareRefName(ref)
 	if(ref.Team ~= nil) then
 		return "vs Team " .. (ref.Team + 1);
 	end
-	return "vs " .. GetPlayerInfoName(g_ReplayInfo.PlayerInfo[ref.Player]);
+	local name = "vs " .. GetPlayerInfoName(g_ReplayInfo.PlayerInfo[ref.Player]);
+	local teams, teamIDs = GetReligionTeams();
+	for _, team in ipairs(teamIDs) do
+		for _, i in ipairs(teams[team]) do
+			if(i == ref.Player) then
+				return name .. " (Team " .. (team + 1) .. ")";
+			end
+		end
+	end
+	return name;
 end
 
 -- Sets a pulldown button's text, cropped with "..." to fit the box
@@ -1558,6 +1568,17 @@ local g_GraphGroups = {
 			{ Type = "REPLAYDATASET_UNITSDAMAGEHEALED",   Name = "Damage Healed" },
 			{ Type = "REPLAYDATASET_NUMKILLEDUNITS",      Name = "Units Killed" },
 			{ Type = "REPLAYDATASET_NUMLOSTUNITS",        Name = "Units Lost" },
+		},
+	},
+	REPLAYDATASET_GOLDGROUP = {
+		Choice = 1,
+		Members = {
+			{ Type = "REPLAYDATASET_GOLDPERTURN",          Name = "Gold per Turn" },
+			{ Type = "REPLAYDATASET_TOTALGOLD",            Name = "Total Gold" },
+			{ Type = "REPLAYDATASET_TOTALGOLDGENERATED",   Name = "Total Gold Generated" },
+			{ Type = "REPLAYDATASET_GPTCITYCONNECTIONS",   Name = "Gold from City Connections" },
+			{ Type = "REPLAYDATASET_IMPROVEMENTMAINTENANCE", Name = "Improvement Maintenance" },
+			{ Type = "REPLAYDATASET_GOLDSPENTBUYS",        Name = "Gold Spent on Buys" },
 		},
 	},
 	REPLAYDATASET_UNITSGROUP = {
@@ -1680,7 +1701,8 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	end
 	
 	local graphPanel = Panels[2];
-	Controls.ReligionComparePulldown:SetHide(not isReligionCompare);
+	-- The reference pulldown only matters when comparing directions (All yields)
+	Controls.ReligionComparePulldown:SetHide(not isReligionCompare or g_ReligionYieldChoices[g_ReligionYieldChoice].Single ~= nil);
 	Controls.ReligionYieldsPulldown:SetHide(not isReligionCompare);
 	Controls.GraphGroupPulldown:SetHide(group == nil or group.Kinds == nil);
 	Controls.GraphGroupPulldownWide:SetHide(group == nil or group.Kinds ~= nil);
@@ -1900,6 +1922,58 @@ function RefreshGraphDataSets()
 		end
 	end
 
+	-- Graph order: bundles first, then yields with Population (each total next to its per-turn graph),
+	-- then the rest; anything not listed goes alphabetically before the bottom group
+	local topOrder = {
+		"REPLAYDATASET_GOLDGROUP",
+		"REPLAYDATASET_HAPPINESSGROUP",
+		"REPLAYDATASET_UNITSGROUP",
+		"REPLAYDATASET_COMBATGROUP",
+		"REPLAYDATASET_GREATPEOPLEGROUP",
+		"REPLAYDATASET_RELIGIONCOMPARE",
+		"REPLAYDATASET_RELIGIONCOMPARE_TURN",
+		"REPLAYDATASET_SCORE",
+		"REPLAYDATASET_POPULATION",
+		"REPLAYDATASET_FOODPERTURN",
+		"REPLAYDATASET_PRODUCTIONPERTURN",
+		"REPLAYDATASET_SCIENCEPERTURN",
+		"REPLAYDATASET_TOTALSCIENCE",
+		"REPLAYDATASET_CULTUREPERTURN",
+		"REPLAYDATASET_TOTALCULTURE",
+		"REPLAYDATASET_FAITHPERTURN",
+		"REPLAYDATASET_TOTALFAITH",
+		"REPLAYDATASET_CITYCOUNT",
+		"REPLAYDATASET_TOTALLAND",
+		"REPLAYDATASET_WORKEDTILES",
+		"REPLAYDATASET_IMPROVEDTILES",
+		"REPLAYDATASET_NUMREVEALEDTILES",
+		"REPLAYDATASET_NUMBEROFWORKERS",
+		"REPLAYDATASET_TECHSKNOWN",
+		"REPLAYDATASET_NUMBEROFPOLICIES",
+		"REPLAYDATASET_GOLDENAGETURNS",
+		"REPLAYDATASET_KINGSDAYCOUNT",
+		"REPLAYDATASET_TOTALKINGSDAYS",
+		"REPLAYDATASET_NUMCITIESREL",
+		"REPLAYDATASET_NUMBUILTWONDERS",
+		"REPLAYDATASET_BUILDINGHAMMERSSPENT",
+		"REPLAYDATASET_BUILDINGMAINTENANCE",
+		"REPLAYDATASET_LOSTHAMMERSFROMLOSTWONDERS",
+		"REPLAYDATASET_TOTALCHOPS",
+		"REPLAYDATASET_TURNSSTAGNATED",
+	};
+	local bottomOrder = {
+		"REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS",
+		"REPLAYDATASET_TURNPAUSES",
+		"REPLAYDATASET_TURNRESETS",
+	};
+	local rank = {};
+	for i, dataSetType in ipairs(topOrder) do
+		rank[dataSetType] = i;
+	end
+	for i, dataSetType in ipairs(bottomOrder) do
+		rank[dataSetType] = 2000 + i;
+	end
+
 	local graphEntries = {};
 	for row in GameInfo.ReplayDataSets() do
 		if(not hiddenDataSets[row.Type]) then
@@ -1907,7 +1981,13 @@ function RefreshGraphDataSets()
 		end
 	end	
 	
-	table.sort(graphEntries, function(a,b) return Locale.Compare(a[1], b[1]) == -1; end);
+	table.sort(graphEntries, function(a,b)
+		local ra, rb = rank[a[2]] or 1000, rank[b[2]] or 1000;
+		if(ra ~= rb) then
+			return ra < rb;
+		end
+		return Locale.Compare(a[1], b[1]) == -1;
+	end);
 	
 	for _, graphDataSetPulldown in ipairs({ Controls.GraphDataSetPulldown, Controls.GraphDataSetPulldownNarrow }) do
 		graphDataSetPulldown:ClearEntries();

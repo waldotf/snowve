@@ -119970,7 +119970,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_CITYCOUNT"> 
 			<Text>
-				Number of Cities
+				Cities
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_CULTUREPERTURN"> 
@@ -120000,12 +120000,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GPTCITYCONNECTIONS"> 
 			<Text>
-				[ICON_GOLD]GPT - City Connections
+				Gold [ICON_GOLD] from City Connections
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GPTDEALS"> 
 			<Text>
-				[ICON_GOLD]GPT - Deals
+				Gold [ICON_GOLD] from Deals
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_HAPPINESS"> 
@@ -120030,12 +120030,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBEROFPOLICIES"> 
 			<Text>
-				Number of Policies
+				Policies
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBEROFWORKERS"> 
 			<Text>
-				Number of Workers
+				Workers
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_PRODUCTIONPERTURN"> 
@@ -120050,7 +120050,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TECHSKNOWN"> 
 			<Text>
-				Number of Known Techs
+				Known Techs
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCULTURE"> 
@@ -120245,7 +120245,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS"> 
 			<Text>
-				Number of Built Wonders
+				Built Wonders
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS"> 
@@ -120270,7 +120270,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCHOPS"> 
 			<Text>
-				Number of Chops
+				Hammers [ICON_PRODUCTION] from Chops
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS"> 
@@ -120280,12 +120280,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS"> 
 			<Text>
-				Number of Times Opened Demographics
+				Times Opened Demographics
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES"> 
 			<Text>
-				Number of Revealed Tiles
+				Revealed Tiles
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNSSTAGNATED"> 
@@ -120315,7 +120315,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMCITIESREL">
 			<Text>
-				Number of Cities Following Player's Religion
+				Cities Following Player's Religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALSCIENCE">
@@ -120381,6 +120381,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITSGROUP">
 			<Text>
 				Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDGROUP">
+			<Text>
+				Gold [ICON_GOLD]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GREATPEOPLEGROUP">
