@@ -110,6 +110,7 @@ public:
 	int GetBuildingClassTourism(int i) const;
 	int GetFeatureYieldChange(int i, int j) const;
 	int GetResourceYieldChange(int i, int j) const;
+	int GetImprovedResourceYieldChange(int i, int j) const;
 	int GetTerrainYieldChange(int i, int j) const;
 	int GetResourceHappiness(int i) const;
 	int GetYieldChangeAnySpecialist(int i) const;
@@ -206,6 +207,7 @@ protected:
 	int* m_paiBuildingClassTourism;
 	int** m_ppaiFeatureYieldChange;
 	int** m_ppaiResourceYieldChange;
+	int** m_ppaiImprovedResourceYieldChange;
 	int** m_ppaiTerrainYieldChange;
 	int* m_piResourceHappiness;
 	int* m_piYieldChangeAnySpecialist;
@@ -439,6 +441,7 @@ public:
 	int GetBuildingClassTourism(BuildingClassTypes eBuildingClass) const;
 	int GetFeatureYieldChange(FeatureTypes eFeature, YieldTypes eYieldType) const;
 	int GetResourceYieldChange(ResourceTypes eResource, YieldTypes eYieldType) const;
+	int GetImprovedResourceYieldChange(ResourceTypes eResource, YieldTypes eYieldType) const;
 	int GetTerrainYieldChange(TerrainTypes eTerrain, YieldTypes eYieldType) const;
 	int GetResourceHappiness(ResourceTypes eResource) const;
 	int GetYieldChangeAnySpecialist(YieldTypes eYieldType) const;

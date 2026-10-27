@@ -5,6 +5,8 @@ Source of truth used: `Override/CIV5Units.xml` + `Override/CIV5Units_Mongol.xml`
 Notes:
 - For requirements, this doc lists explicit policy prerequisites from `Policy_PrereqPolicies`.
 - For ideologies, tenets are grouped by `Level` (Tier 1/2/3).
+- Tenets with `Level` -1 (shown as Tier -1) are never offered: the ideology screen and the DLL only pick tenets of level 1 to 3 (`CvPolicyClasses.cpp`). Futurism and Autocracy's Universal Healthcare are currently level -1.
+- Audited on 2026-10-26 against the game's compiled database built from this repo. Keep this file in sync when a policy changes (see `Claude.md`).
 
 ## Table of Contents
 - [Tradition](#tradition)
@@ -121,7 +123,7 @@ Notes:
 ### Policies in this tree
 - **Cultural Diplomacy** (`POLICY_CULTURAL_DIPLOMACY`)
   - Requirements: none
-  - Effect: Cultural Diplomacy +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +2 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Manufactories, Holy Sites, Citadels, Festivals, and Farmer's Markets, and a free <img alt="Great Musician" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Musician.png" width="16" height="16" /> Great Musician.
+  - Effect: Cultural Diplomacy +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Manufactories, Holy Sites, Citadels, Festivals, and Farmer's Markets, and a free <img alt="Great Musician" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Musician.png" width="16" height="16" /> Great Musician.
 - **Philanthropy** (`POLICY_PHILANTHROPY`)
   - Requirements: POLICY_CULTURAL_DIPLOMACY
   - Effect: Philanthropy -12% <img alt="Unhappiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Malcontent.png" width="16" height="16" /> Unhappiness from <img alt="Citizen" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Population.png" width="16" height="16" /> Citizens in non-occupied Cities. Grants a free <img alt="Great Merchant" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Merchant.png" width="16" height="16" /> Great Merchant.
@@ -216,7 +218,7 @@ Notes:
   - Effect: Scientific Revolution +4 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +4 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from National College and Oxford University. +4 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from all National Wonders.
 - **Sovereignty** (`POLICY_SOVEREIGNTY`)
   - Requirements: POLICY_HUMANISM, POLICY_FREE_THOUGHT, POLICY_SCIENTIFIC_REVOLUTION
-  - Effect: Sovereignty +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science buildings.
+  - Effect: Sovereignty +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science buildings.
 - **Free Thought** (`POLICY_FREE_THOUGHT`)
   - Requirements: none
   - Effect: Free Thought +4 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from every Customs House and Academy and +1 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from every Citadel, Trading Post, Brazilwood Camp, Caer, Kasbah, Entrepot, Chateau, and Great Person tile.
@@ -231,6 +233,7 @@ Notes:
 - Era requirement: `ERA_INDUSTRIAL`
 - Opener (adopt branch): Upon adopting Freedom, the rate at which <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great People are born is increased by 25%.
 - Finisher (complete tree): Adopting all Policies in the Freedom tree will increase the base yield from Great Tile Improvements by 100% and length of <img alt="Golden Age" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitActionPortraits/StartGoldenAge.png" width="16" height="16" /> Golden Ages increased by 50%.
+- Faith purchase: May purchase Great Artists with Faith.
 - Policy/tenet requirements: must have adopted this ideology and have enough ideology tenets to unlock the target tier.
 
 ### Policies in this tree
@@ -255,9 +258,6 @@ Notes:
 - **(Tier 1) Avant Garde** (`POLICY_OPEN_SOCIETY`)
   - Requirements: none
   - Effect: Avant Garde The rate at which <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great People are born is increased by 20%.
-- **(Tier 1) Universal Suffrage** (`POLICY_UNIVERSAL_SUFFRAGE`)
-  - Requirements: none
-  - Effect: Universal Suffrage <img alt="Golden Age" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitActionPortraits/StartGoldenAge.png" width="16" height="16" /> Golden Ages last 50% longer.
 - **(Tier 2) Alternative Energy** (`POLICY_ALTERNATIVE_ENERGY`)
   - Requirements: none
   - Effect: Alternative Energy Build Hydro/Solar/Nuclear Plants at twice the rate. The latter two no longer have a technology requirement; the latter two also each provide an additional +10% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production. Provides a free Uranium Enrichment Plant in the Capital.
@@ -287,6 +287,7 @@ Notes:
 - Era requirement: `ERA_INDUSTRIAL`
 - Opener (adopt branch): Adopting Order will increase <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness by +1 per City.
 - Finisher (complete tree): Adopting all Policies in the Order tree will grant +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science, <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, and <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture per city.
+- Faith purchase: May purchase Great Engineers with Faith.
 - Policy/tenet requirements: must have adopted this ideology and have enough ideology tenets to unlock the target tier.
 
 ### Policies in this tree
@@ -343,6 +344,7 @@ Notes:
 - Era requirement: `ERA_INDUSTRIAL`
 - Opener (adopt branch): Adopting Autocracy reduces Unit <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold Maintenance costs by 33%, allowing an empire to field a larger military. Receive 10 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture as plunder for each point of <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture produced in the captured city. Workers ignore terrain movement costs.
 - Finisher (complete tree): Adopting all Policies in the Autocracy tree will grant a 25% attack bonus to all Military Units for 50 turns.
+- Faith purchase: May purchase Great Generals and Great Admirals with Faith.
 - Policy/tenet requirements: must have adopted this ideology and have enough ideology tenets to unlock the target tier.
 
 ### Policies in this tree
@@ -355,9 +357,6 @@ Notes:
 - **(Tier 1) Fascist Art** (`POLICY_FASCIST_ART`)
   - Requirements: none
   - Effect: Fascist Art Whenever you gain a <img alt="Great General" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20General.png" width="16" height="16" /> Great General, a free <img alt="Great Musician" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Musician.png" width="16" height="16" /> Great Musician appears in your <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital.
-- **(Tier 1) Four Year Plan** (`POLICY_FOUR_YEAR_PLAN`)
-  - Requirements: none
-  - Effect: Four Year Plan +50% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> production to building buildings, however all buildings constructed with this bonus cost an additional -2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold maintenance. Workers improve tiles 50% faster.
 - **(Tier 1) Iron Fist** (`POLICY_IRON_FIST`)
   - Requirements: none
   - Effect: Iron Fist All Units earn <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from Kills.
@@ -375,8 +374,8 @@ Notes:
   - Effect: Elite Forces All Military Units have +10% <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> increased Combat Strength and gain an extra 10 HP when healing.
 - **(Tier 2) Military Expansionism** (`POLICY_EXPANSIONISM`)
   - Requirements: none
-  - Effect: Military Expansionism Newly trained Military Units start with +15 XP. Barracks, Armories, and Military Academies each yield +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture.
-- **(Tier 2) Futurism** (`POLICY_FUTURISM`)
+  - Effect: Military Expansionism Newly trained Military Units start with +15 XP. Barracks, Armories, and Military Academies each yield +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and recieve a +100% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production modifier and can be built without the prerequisite technologies.
+- **(Tier -1) Futurism** (`POLICY_FUTURISM`)
   - Requirements: none
   - Effect: Futurism Receive 3 turns of <img alt="Golden Age" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitActionPortraits/StartGoldenAge.png" width="16" height="16" /> Golden Age immediately whenever a <img alt="Great Musician" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Musician.png" width="16" height="16" /> Musician, <img alt="Great Writer" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Writer.png" width="16" height="16" /> Writer or <img alt="Great Artist" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Artist.png" width="16" height="16" /> Artist is born.
 - **(Tier 2) Lightning Warfare** (`POLICY_LIGHTNING_WARFARE`)

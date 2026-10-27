@@ -22,6 +22,15 @@ The main XML files to use as a reference for the current implementations are `Ov
 
 If a change is made, please update the documentation of the feature in the CIV5Units_Mongol.
 
+## Player docs: keep docs/Civilizations.md, docs/Policies.md and docs/Religion.md in sync
+
+These three files tell players what is in the game: each civilization's leader, unique ability, units, buildings and improvements; each policy and tenet with its requirements and effect; each belief with its effect. They were audited on 2026-10-26 against the game's compiled database. When a change adds, removes, renames or rebalances a civilization, a policy or a belief, update its entry in the same commit:
+
+- Word the effect like the in-game text (the help text in `Override/CIV5Units_Mongol.xml`), converted to the file's style: `[ICON_*]` tags become the `<img alt="...">` tags the file already uses, other markup (`[COLOR_*]`, `[NEWLINE]`) is removed.
+- Keep each file's layout. Civilizations: alphabetical, each with a Table of Contents link (GitHub anchor), and `(Replaces: X)` on unique units, buildings and improvements. Policies: under the branch, with the `(POLICY_X)` type and, for tenets, `(Tier N)` from `Level`. Religion: under its kind (Pantheon, Follower, Founder, Enhancer, Reformation), heading `#### **Name** (BELIEF_X)`; follower buildings list the Faith cost on Quick speed as the game shows it (`FaithCost` * 67 / 100, rounded down to a multiple of 10).
+- If the change needs the DLL rebuild, say so in the entry (see Rite of Spring in Religion.md).
+- To re-audit: after the game has loaded the mod once, the cache folder (`Documents/My Games/Sid Meier's Civilization 5/cache`) holds `Civ5DebugDatabase.db` (all tables as the game sees them) and `Localization-Merged.db` (texts, table `LocalizedText`). Compare the docs against those, and against the repo for anything changed since the last game start.
+
 ## Working with new wonder/unit art (DDS pipeline)
 
 Art for wonders lives in `UI/Wonders/*.dds` and is wired up through `IconTextureAtlases` (one row per icon size, `Atlas` name referenced by the building's `IconAtlas` field) plus the building's `WonderSplashImage` field. A new wonder needs 5 icon sizes (256/128/80/64/45) and 1 splash image.
@@ -185,8 +194,9 @@ the open/close button, with hover tooltips added (policy names, belief descripti
 ## City spot marks (UI/SnowveSettlePlans.lua + .xml)
 
 G on the tile under the mouse cycles its mark, one step per press: a city spot for you, then for each living
-teammate (player ID order), then no mark. A press on a teammate's mark continues from its current target and
-makes you the setter. The big civ symbol is the target; the setter's is drawn small (32px) in the bottom left
+teammate (player ID order), then no mark. A press on a mark a teammate set clears it; the next press starts your own
+cycle, so you are always the setter of a mark you cycle. The tooltip hint (`HINT_NEXT` / `HINT_CLEAR`) is
+picked per viewer. The big civ symbol is the target; the setter's is drawn small (32px) in the bottom left
 corner when it differs. The limit counts marks you set. Chat codes carry setter and target: `{SKP+x,y,t}`,
 sync entries `x,y,s,t` (old `{SKP+x,y}` / `x,y,s` still read as the setter's own).
 Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header lists the chat codes.
@@ -197,6 +207,23 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   (EUI ships only `DiploCorner.xml` and uses the BNW Lua) whose `OnChat` returns early for lines
   containing `{SKP`. If EUI or BNW ever change `DiploCorner.lua`, re-copy it and redo that one edit.
 - Limit: 40 marks per player (`MAX_OWN_MARKS`), checked only by the player who sets a mark.
+- Arrows: hold G, drag, release on another tile. Built from dots in world space (`GetArrowDots`): a shaft every
+  1/5 hex (`ARROW_DOTS_PER_HEX`) and a triangle head filled with denser dots, so the head lines up with the shaft under the tilted
+  camera (a rotated head texture would not: the UI cannot rotate images and the screen angle is not the world
+  angle). Each dot is a dark disc (`ArrowShadowStore`) under a player-colored one (`ArrowFillStore`), both
+  inside `MarkStore` so they hide with it and draw under the mark icons. Texture `UI/Art/SnowveArrowDot.dds`
+  (64x32, DC45-style header). About 35 dots (70 anchors) for a 4-hex arrow, pooled and reused; 4 arrows per
+  player, at most 6 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; longer ones from chat are ignored). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
+  elsewhere it steps the mark cycle. Codes `{SKP>...}`, `{SKP<...}`, sync `{SKP#...}`; `{SKP*p}` clears both.
+- Player Indicators panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), a header row (title, then
+  column icons from `UI/Art/SnowvePanelIcons.dds`: city spot at 0,0, arrow at 32,0) and one row per player of
+  the team (you first, then living teammates, then anyone else who still has marks or arrows) with a city spot
+  count, an arrow count and a Clear button that clears all of
+  that player's marks for the team (`{SKP*p}`). Rows are built once per player and only hidden, never
+  destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Spots" button
+  in the minimap button column (`UI/MiniMapPanel.*`, `LuaEvents.SnowveSettlePlanPanelToggled`), saved as
+  `bEnabledSettlePlanPanel` in the `SnowveData` user data, on unless switched off. Hidden with no marks and
+  in the city screen.
 - Highlights: two styles in `UI/Highlights.xml`: `SnowveSettlePlan` (HexContour, width .35, gold
   231,213,0 = COLOR_YIELD_GOLD) and `SnowveSettlePlanFill` (FilledHex, white at alpha 26 = ~10%). That file is
   a copy of EUI's `Core/Highlights.xml` (from `UI_bc1_xits`, a superset of the base game's) plus those styles;
@@ -210,7 +237,11 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   with any modifier (`Override/CIV5Controls.xml`). G used to toggle the hex grid (hard-coded in `UI/InGame.lua`);
   that is now Ctrl+G. G is hard-wired, not a Snowve hotkey-screen action, so a player who rebinds an action
   to plain G loses it to this context.
-- Text keys `TXT_KEY_SNOWVE_SETTLE_PLAN_*` in `Override/CIV5Units_Mongol.xml`. Loaded from `UI/InGame.lua`.
+- Text keys `TXT_KEY_SNOWVE_SETTLE_PLAN_*` in `Override/CIV5Units_Mongol.xml`.
+- Layer: loaded from `UI/InGame.xml` (copy of the BNW file; EUI ships none) inside `WorldViewControls`, right
+  after `ResourceIconManager`, so marks draw over yield/resource icons and under unit flags, city banners,
+  panels, chat and popups, and hide with the world view (e.g. diplomacy leader screens). `LoadNewContext` from
+  `InGame.lua` would make it the last child of InGame, drawn over every panel. Draw order is child order.
 
 ## Turn-0 settler move confirmation (UI/SnowveSettlerConfirm.lua + .xml, CvGame.cpp)
 
@@ -227,3 +258,16 @@ move; Cancel (or Esc) drops it. From turn 1, or once a city exists, nothing chan
   `Game.SelectionListGameNetMessage( ..., bShift, true )`; the 8th argument `bSettlerMoveConfirmed` skips the check.
   Nothing goes to the network before Yes, so it cannot desync in multiplayer. Needs a DLL rebuild.
 - Text keys `TXT_KEY_SNOWVE_SETTLER_MOVE_*` in `Override/CIV5Units_Mongol.xml`.
+
+## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
+
+The Map and Spots buttons in `UI/MiniMapPanel.xml` are plain `<Button Size="45.45" Texture=...>` with
+EUI's DC45 layout, the same as EUI's DiploCorner buttons and `Art/DC45_ResetTurnTimerButtonImage.dds`: 45x180
+uncompressed BGRA, four 45px states stacked top to bottom (normal, hover = purple disc, pressed, disabled), and
+a 128-byte header copied byte-for-byte from EUI's `Art2/DC45_Generic.dds` (flags 0x100F, pitch 180, caps
+0x1000, no mipmaps). The empty gold-rim disc for each state was rebuilt from the per-pixel median of EUI's
+nine DC45 icons (icon pixels left out); each glyph is drawn at 8x and downscaled onto all four states with a
+soft drop shadow. They live in `UI/Art/` because `UI` is one of the package's GameplaySkin directories.
+The hover description is the button's ToolTip: a gold title line, then one sentence.
+`UI/Art/DC45_SnowveHotkeys.dds` (keycaps) is currently unused: the hotkey manager is a text button in the map
+options panel, so the strategic view toggle keeps its slot beside the minimap.
