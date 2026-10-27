@@ -5,8 +5,7 @@
 --
 -- G on a tile steps its mark through a cycle, one press per step: no mark -> a city spot for you -> a city spot for
 -- each living teammate in player order -> no mark. In a team of 3: 1 you, 2 teammate A, 3 teammate B, 4 removed.
--- G works on any mark of the team, also one a teammate set; the press continues the cycle from the mark's current
--- target and makes you its setter. A mark outlines the tile in gold, gives it an almost transparent white fill and
+-- G on a mark a teammate set clears it; the next press starts your own cycle. A mark outlines the tile in gold, gives it an almost transparent white fill and
 -- shows the target's civ symbol at a fixed screen size; when the setter is someone else, the setter's civ symbol is
 -- shown small in the bottom left corner. Each player can have at most MAX_OWN_MARKS marks that they set.
 --
@@ -160,14 +159,22 @@ local function ShowMark( iX, iY, iSetter, iTarget )
 	tMark.Target = iTarget;
 	local tInstance = tMark.Instance;
 	CivIconHookup( iTarget, 64, tInstance.CivIcon, tInstance.CivIconBG, tInstance.CivIconShadow, true, true, tInstance.CivIconHighlight );
+	local sToolTip;
 	if iSetter == iTarget then
 		tInstance.SetterIndicator:SetHide( true );
-		tInstance.Mark:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_TT", GetPlayerName( iTarget ) ) );
+		sToolTip = Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_TT", GetPlayerName( iTarget ) );
 	else
 		CivIconHookup( iSetter, 32, tInstance.SetterIcon, tInstance.SetterIconBG, tInstance.SetterIconShadow, true, true );
 		tInstance.SetterIndicator:SetHide( false );
-		tInstance.Mark:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_FOR_TT", GetPlayerName( iTarget ), GetPlayerName( iSetter ) ) );
+		sToolTip = Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_FOR_TT", GetPlayerName( iTarget ), GetPlayerName( iSetter ) );
 	end
+	-- What G does here for the viewer: step your own mark, clear someone else's
+	if iSetter == Game.GetActivePlayer() then
+		sToolTip = sToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_NEXT" );
+	else
+		sToolTip = sToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_CLEAR" );
+	end
+	tInstance.Mark:SetToolTipString( sToolTip );
 end
 
 local function HideMark( iX, iY )
@@ -187,11 +194,15 @@ local function CycleMark( pPlot )
 	local sKey = GetKey( iX, iY );
 	local tMark = tMarks[ sKey ];
 	local iActive = Game.GetActivePlayer();
-	local iNextTarget = GetNextTarget( tMark );
+	-- Someone else's mark: the first press only clears it
+	local iNextTarget = nil;
+	if tMark == nil or tMark.Setter == iActive then
+		iNextTarget = GetNextTarget( tMark );
+	end
 	if iNextTarget == nil then
 		HideMark( iX, iY );
 		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_REMOVE", "{SKP-" .. sKey .. "}" );
-	elseif ( tMark == nil or tMark.Setter ~= iActive ) and CountMarks( iActive ) >= MAX_OWN_MARKS then
+	elseif tMark == nil and CountMarks( iActive ) >= MAX_OWN_MARKS then
 		-- This press would add a mark to the ones you set
 		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_LIMIT", MAX_OWN_MARKS ) );
 	else

@@ -202,17 +202,27 @@
 		</Text>
 	</Row>
 	<!-- City spot marks (UI/SnowveSettlePlans.lua): G on the tile under the mouse cycles its mark: a city spot for you,
-	     then for each teammate, then none. Teammates see a gold outline and the target's civ symbol, with the setter's
+	     then for each teammate, then none; G on a mark a teammate set clears it. Teammates see a gold outline and the target's civ symbol, with the setter's
 	     symbol small in the corner when someone else set it. Max 40 marks per player;
 	     a mark clears when a teammate founds a city within 2 tiles. Sent as team chat, so no game state and no desync. -->
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_TT"> 
 		<Text>
-			City spot planned by {1_Name}.[NEWLINE]Press G on this tile to pick the next teammate; after the last one, G removes the mark.
+			City spot planned by {1_Name}.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_FOR_TT"> 
 		<Text>
-			City spot for {1_Target}, planned by {2_Setter}.[NEWLINE]Press G on this tile to pick the next teammate; after the last one, G removes the mark.
+			City spot for {1_Target}, planned by {2_Setter}.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_NEXT"> 
+		<Text>
+			Press G on this tile to pick the next teammate; after the last one, G removes the mark.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_CLEAR"> 
+		<Text>
+			Press G on this tile to clear the mark.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_LIMIT"> 

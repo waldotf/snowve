@@ -185,8 +185,9 @@ the open/close button, with hover tooltips added (policy names, belief descripti
 ## City spot marks (UI/SnowveSettlePlans.lua + .xml)
 
 G on the tile under the mouse cycles its mark, one step per press: a city spot for you, then for each living
-teammate (player ID order), then no mark. A press on a teammate's mark continues from its current target and
-makes you the setter. The big civ symbol is the target; the setter's is drawn small (32px) in the bottom left
+teammate (player ID order), then no mark. A press on a mark a teammate set clears it; the next press starts your own
+cycle, so you are always the setter of a mark you cycle. The tooltip hint (`HINT_NEXT` / `HINT_CLEAR`) is
+picked per viewer. The big civ symbol is the target; the setter's is drawn small (32px) in the bottom left
 corner when it differs. The limit counts marks you set. Chat codes carry setter and target: `{SKP+x,y,t}`,
 sync entries `x,y,s,t` (old `{SKP+x,y}` / `x,y,s` still read as the setter's own).
 Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header lists the chat codes.
