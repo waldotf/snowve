@@ -97,21 +97,18 @@
 		</ShowOnMouseOver>
 	</Button>
 
-	<!-- Opens the hotkey manager (UI/SnowveHotkeys). Placed above the streamer panel toggle by MiniMapPanel.lua -->
-	<GridButton ConsumeMouseOver="1" Anchor="R,B" Offset="346,136" Size="45,45" Style="SmallButton" ID="HotkeysButton" ToolTip="TXT_KEY_SNOWVE_HOTKEYS_OPEN_TT" >
-		<Label Anchor="C,C" Offset="0,0" String="Keys" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-	</GridButton>
+	<!-- Round icon buttons above the streamer toggle, placed by LayoutButtonColumn in MiniMapPanel.lua. The textures
+	     (UI/Art/DC45_Snowve*.dds) use the EUI DC45 layout: 45x180, four 45px states stacked (normal, hover, pressed,
+	     disabled), same header as EUI's DC45_*.dds. -->
 
-	<!-- Opens the map info window (UI/SnowveMapInfo). Placed above the hotkey manager button by MiniMapPanel.lua -->
-	<GridButton ConsumeMouseOver="1" Anchor="R,B" Offset="346,181" Size="45,45" Style="SmallButton" ID="MapInfoButton" ToolTip="Map info: strategic resources, luxuries and ideologies" >
-		<Label Anchor="C,C" Offset="0,0" String="Map" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-	</GridButton>
+	<!-- Opens the hotkey manager (UI/SnowveHotkeys) -->
+	<Button ConsumeMouseOver="1" Anchor="R,B" Offset="346,136" Size="45.45" Texture="DC45_SnowveHotkeys.dds" ID="HotkeysButton" ToolTip="TXT_KEY_SNOWVE_HOTKEYS_OPEN_TT" />
 
-	<!-- Shows/hides the city spots panel (UI/SnowveSettlePlans). Placed above the map info button by MiniMapPanel.lua;
-	     the label is dimmed while the panel is switched off -->
-	<GridButton ConsumeMouseOver="1" Anchor="R,B" Offset="346,226" Size="45,45" Style="SmallButton" ID="SettlePlanButton" ToolTip="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT" >
-		<Label ID="SettlePlanButtonLabel" Anchor="C,C" Offset="0,0" String="Spots" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-	</GridButton>
+	<!-- Opens the map info window (UI/SnowveMapInfo) -->
+	<Button ConsumeMouseOver="1" Anchor="R,B" Offset="346,181" Size="45.45" Texture="DC45_SnowveMapInfo.dds" ID="MapInfoButton" ToolTip="TXT_KEY_SNOWVE_MAPINFO_OPEN_TT" />
+
+	<!-- Shows/hides the Player Indicators panel (UI/SnowveSettlePlans); dimmed while the panel is switched off -->
+	<Button ConsumeMouseOver="1" Anchor="R,B" Offset="346,226" Size="45.45" Texture="DC45_SnowveSpots.dds" ID="SettlePlanButton" ToolTip="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT" />
 
 
 </Context>

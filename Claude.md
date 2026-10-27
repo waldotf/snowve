@@ -198,7 +198,7 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   (EUI ships only `DiploCorner.xml` and uses the BNW Lua) whose `OnChat` returns early for lines
   containing `{SKP`. If EUI or BNW ever change `DiploCorner.lua`, re-copy it and redo that one edit.
 - Limit: 40 marks per player (`MAX_OWN_MARKS`), checked only by the player who sets a mark.
-- Panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), one row per player of the team (you first, then
+- Player Indicators panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), one row per player of the team (you first, then
   living teammates, then anyone else who still has marks) with marks set and a Clear button that clears all of
   that player's marks for the team (`{SKP*p}`). Rows are built once per player and only hidden, never
   destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Spots" button
@@ -223,3 +223,14 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   after `ResourceIconManager`, so marks draw over yield/resource icons and under unit flags, city banners,
   panels, chat and popups, and hide with the world view (e.g. diplomacy leader screens). `LoadNewContext` from
   `InGame.lua` would make it the last child of InGame, drawn over every panel. Draw order is child order.
+
+## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
+
+The Keys, Map and Spots buttons in `UI/MiniMapPanel.xml` are plain `<Button Size="45.45" Texture=...>` with
+EUI's DC45 layout, the same as EUI's DiploCorner buttons and `Art/DC45_ResetTurnTimerButtonImage.dds`: 45x180
+uncompressed BGRA, four 45px states stacked top to bottom (normal, hover = purple disc, pressed, disabled), and
+a 128-byte header copied byte-for-byte from EUI's `Art2/DC45_Generic.dds` (flags 0x100F, pitch 180, caps
+0x1000, no mipmaps). The empty gold-rim disc for each state was rebuilt from the per-pixel median of EUI's
+nine DC45 icons (icon pixels left out); each glyph is drawn at 8x and downscaled onto all four states with a
+soft drop shadow. They live in `UI/Art/` because `UI` is one of the package's GameplaySkin directories.
+The hover description is the button's ToolTip: a gold title line, then one sentence.

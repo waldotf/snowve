@@ -21,7 +21,7 @@
 
 	<Container ID="MarkStore" />
 
-	<!-- City spots panel, top left under the top bar: one row per player of the team. Shown and filled by
+	<!-- Player Indicators panel, top left under the top bar: one row per player of the team. Shown and filled by
 	     SnowveSettlePlans.lua (RefreshPanel), which sizes the grid to the rows plus PANEL_PAD_Y (40 = the 32 above the
 	     stack + 8 below it). -->
 	<Instance Name="SpotRowInstance" >

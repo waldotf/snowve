@@ -22,7 +22,7 @@
 -- team founds a city within 2 tiles of it. Marks are not saved: after loading a game they are gone, and a player who
 -- rejoins gets them back from the teammates.
 --
--- City spots panel (top left of the screen): one row per player of the team with their civ symbol, name, the number
+-- Player Indicators panel (top left of the screen): one row per player of the team with their civ symbol, name, the number
 -- of marks they set and a Clear button that clears all of them for the whole team. It is toggled by the "Spots"
 -- button beside the minimap (MiniMapPanel.lua, LuaEvents.SnowveSettlePlanPanelToggled); the setting is saved per
 -- machine in the "SnowveData" user data as bEnabledSettlePlanPanel and is on unless switched off. The panel is
@@ -60,7 +60,7 @@ local tMarks = {};		-- [ "x,y" ] = { X, Y, Setter, Target, Instance }
 local tFreeInstances = {};
 local bKeyHeld = false;
 local bCityScreenOpen = false;
-local RefreshPanel;		-- the city spots panel, defined below the mark functions
+local RefreshPanel;		-- the Player Indicators panel, defined below the mark functions
 
 local function GetKey( iX, iY )
 	return iX .. "," .. iY;
@@ -216,7 +216,7 @@ local function ClearMarksOf( iSetter, bSend )
 end
 
 -------------------------------------------------
--- City spots panel (see the top of the file)
+-- Player Indicators panel (see the top of the file)
 -------------------------------------------------
 local PANEL_PAD_Y = 40;		-- title above the rows plus the bottom margin, see SnowveSettlePlans.xml
 local g_PanelUserData = Modding.OpenUserData( "SnowveData", 1 );

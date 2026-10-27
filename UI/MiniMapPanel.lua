@@ -556,19 +556,19 @@ Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.Sno
 Controls.MapInfoButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveMapInfoOpen(); end );
 
 ----------------------------------------------------------------
--- City spots panel toggle ("Spots")
+-- Player Indicators panel toggle ("Spots" icon)
 --
 -- The panel itself is drawn by SnowveSettlePlans (top left of the screen). This
 -- button flips the saved setting and tells that context through
 -- LuaEvents.SnowveSettlePlanPanelToggled. Same per-machine user data as the
--- streamer panel; on unless it was switched off. The label is dimmed while off.
+-- streamer panel; on unless it was switched off. The button is dimmed while off.
 ----------------------------------------------------------------
 local function IsSettlePlanPanelEnabled()
 	return g_StreamerUserData.GetValue( "bEnabledSettlePlanPanel" ) ~= 0;
 end
 
 local function UpdateSettlePlanButton( bEnabled )
-	Controls.SettlePlanButtonLabel:SetAlpha( bEnabled and 1.0 or 0.5 );
+	Controls.SettlePlanButton:SetAlpha( bEnabled and 1.0 or 0.5 );
 	Controls.SettlePlanButton:LocalizeAndSetToolTip( bEnabled and "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT" or "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SHOW_TT" );
 end
 
@@ -582,7 +582,7 @@ end );
 ----------------------------------------------------------------
 -- Button column beside the minimap, bottom to top: map options, turn timer
 -- (only when the turn timer is on), streamer toggle, hotkey manager, map info,
--- city spots panel toggle.
+-- Player Indicators panel toggle.
 -- Every slot is placed here from one running offset so a new button can't land
 -- on top of another one. The strategic view toggle used to sit at the bottom;
 -- it now lives in the map options panel.
