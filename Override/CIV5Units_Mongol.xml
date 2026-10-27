@@ -120360,7 +120360,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_RELIGIONCOMPARE">
 			<Text>
-				Religion Yield Comparison
+				Religion Yield Comparison (Cumulative)
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_RELIGIONCOMPARE_TURN">
+			<Text>
+				Religion Yield Comparison (Per Turn)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 

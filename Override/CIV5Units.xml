@@ -248329,6 +248329,11 @@ Fruitstrike
 			<Type>REPLAYDATASET_RELIGIONCOMPARE</Type>
 			<Description>TXT_KEY_REPLAY_DATA_RELIGIONCOMPARE</Description>
 		</Row>
+		<Row>
+			<ID>101</ID>
+			<Type>REPLAYDATASET_RELIGIONCOMPARE_TURN</Type>
+			<Description>TXT_KEY_REPLAY_DATA_RELIGIONCOMPARE_TURN</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

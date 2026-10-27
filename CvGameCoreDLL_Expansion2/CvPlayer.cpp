@@ -27010,7 +27010,7 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FAITHPERTURN"), iGameTurn, GetTotalFaithPerTurn());
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TOTALFAITH"), iGameTurn, GetFaith());
 
-		// Religion yield vectors (discounted, times 100) and team, read by the Replay Viewer's religion graphs
+		// Religion yield vectors (times 100; discounted cumulative, and _TURN for last turn) and team, read by the Replay Viewer's religion graphs
 		static const char* aszReligionYieldDataSets[NUM_YIELD_TYPES + 1] =
 		{
 			"REPLAYDATASET_RELIGION_FOOD",
@@ -27024,6 +27024,9 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
 		{
 			setReplayDataValue(getReplayDataSetIndex(aszReligionYieldDataSets[iI]), iGameTurn, m_aiReligionYieldDiscountedTimes100[iI]);
+			CvString strTurnDataSet = aszReligionYieldDataSets[iI];
+			strTurnDataSet += "_TURN";
+			setReplayDataValue(getReplayDataSetIndex(strTurnDataSet.c_str()), iGameTurn, m_aiReligionYieldLastTurnTimes100[iI]);
 		}
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_RELIGION_TEAM"), iGameTurn, getTeam());
 

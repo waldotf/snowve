@@ -1260,7 +1260,12 @@ end
 -- Each player records its discounted religion yield vector (REPLAYDATASET_RELIGION_*, times 100) and its team.
 -- Vectors are compared with <x,y> = x^T A y, A = diag(c_i^2), c_i = the yield's worth in Food.
 -------------------------------------------------
-local RELIGION_COMPARE_DATASET = "REPLAYDATASET_RELIGIONCOMPARE";
+-- Religion comparison graphs and the suffix of the yield datasets each one reads
+local RELIGION_COMPARE_DATASETS = {
+	REPLAYDATASET_RELIGIONCOMPARE = "",			-- cumulative (discounted)
+	REPLAYDATASET_RELIGIONCOMPARE_TURN = "_TURN",	-- per turn
+};
+local g_ReligionCompareDataSet = "REPLAYDATASET_RELIGIONCOMPARE";
 local RELIGION_COMPARE_SCORE = "RELIGIONCOMPARE_SCORE";	-- computed values are stored in Scores under this key
 
 -- true: plot cos(theta) * 1000; false: plot theta in milliradians
@@ -1295,7 +1300,7 @@ local function GetReligionVector(turnScores)
 	end
 	local v = {};
 	for i, yield in ipairs(g_ReligionYields) do
-		local x = turnScores[yield.DataSet];
+		local x = turnScores[yield.DataSet .. RELIGION_COMPARE_DATASETS[g_ReligionCompareDataSet]];
 		if(x == nil) then
 			return nil;
 		end
@@ -1492,7 +1497,7 @@ local function RefreshReligionComparePulldowns()
 		SetPulldownButtonText(controlTable.Button, comparePulldown:GetSizeX(), GetReligionCompareRefName(ref));
 		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
 			g_ReligionCompareRef = ref;
-			SetCurrentGraphDataSet(RELIGION_COMPARE_DATASET);
+			SetCurrentGraphDataSet(g_ReligionCompareDataSet);
 		end);
 	end
 	comparePulldown:CalculateInternals();
@@ -1506,7 +1511,7 @@ local function RefreshReligionComparePulldowns()
 		SetPulldownButtonText(controlTable.Button, yieldsPulldown:GetSizeX(), choice.Name);
 		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
 			g_ReligionYieldChoice = i;
-			SetCurrentGraphDataSet(RELIGION_COMPARE_DATASET);
+			SetCurrentGraphDataSet(g_ReligionCompareDataSet);
 		end);
 	end
 	yieldsPulldown:CalculateInternals();
@@ -1516,7 +1521,10 @@ end
 function SetCurrentGraphDataSet(dataSetIndex)
 
 	local ds = GameInfo.ReplayDataSets[dataSetIndex];
-	local isReligionCompare = (ds.Type == RELIGION_COMPARE_DATASET);
+	local isReligionCompare = (RELIGION_COMPARE_DATASETS[ds.Type] ~= nil);
+	if(isReligionCompare) then
+		g_ReligionCompareDataSet = ds.Type;
+	end
 
 	-- The graph name box shares its row with the religion pulldowns only on the religion graph
 	Controls.GraphDataSetPulldown:SetHide(isReligionCompare);
