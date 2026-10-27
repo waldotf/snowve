@@ -418,7 +418,11 @@ Panels = {
 							local turnScores = playerInfo.Scores[turn];
 							local value = turnScores and turnScores[scoreType];
 							if(value ~= nil) then
-								hoverEntry.HoverText:SetText(civName .. ": " .. Locale.ToNumber(value, "#,###,###,###"));
+								if(g_GraphFixedTop ~= nil) then
+									hoverEntry.HoverText:SetText(civName .. ": " .. string.format("%.3f", value));
+								else
+									hoverEntry.HoverText:SetText(civName .. ": " .. Locale.ToNumber(value, "#,###,###,###"));
+								end
 							else
 								hoverEntry.HoverText:SetText(civName .. ": -");
 							end
@@ -521,7 +525,9 @@ Panels = {
 				local increments = (maxValue - minValue) / (numVerticalMarkers - 1);
 							
 				for i,v in ipairs(g_GraphVerticalMarkers) do
-					if(i == 1) then
+					if(g_GraphFixedTop ~= nil) then
+						v:SetText(string.format("%.2f", minValue + (i - 1) * increments));
+					elseif(i == 1) then
 						v:SetText(minValue);
 					elseif(i == numVerticalMarkers) then
 						v:SetText(maxValue);
@@ -740,6 +746,11 @@ Panels = {
 				
 				Controls.NoGraphData:SetHide(true);
 				
+				if(g_GraphFixedTop ~= nil) then
+					-- Fractional graph (religion comparison): fixed top, bottom rounded down to a tenth
+					maxScore = g_GraphFixedTop;
+					minScore = math.min(math.floor(minScore * 10) / 10, maxScore - 0.1);
+				else
 				-- Add 5% buffer above the peak and below the minimum
 				local buffer = (maxScore - minScore) * 0.05;
 				maxScore = math.ceil(maxScore + buffer);
@@ -751,6 +762,7 @@ Panels = {
 				local newRange = range + numSegments - range % numSegments;		
 								
 				maxScore = newRange + minScore;
+				end
 				
 				local YScale = graphHeight / (maxScore - minScore);
 				
@@ -1268,7 +1280,7 @@ local RELIGION_COMPARE_DATASETS = {
 local g_ReligionCompareDataSet = "REPLAYDATASET_RELIGIONCOMPARE";
 local RELIGION_COMPARE_SCORE = "RELIGIONCOMPARE_SCORE";	-- computed values are stored in Scores under this key
 
--- true: plot cos(theta) * 1000; false: plot theta in milliradians
+-- true: plot cos(theta), from -1 to 1; false: plot theta in radians, from 0 to pi
 local RELIGION_COMPARE_SHOW_COSINE = true;
 
 local g_ReligionYields = {
@@ -1282,7 +1294,7 @@ local g_ReligionYields = {
 };
 local RELIGION_TEAM_DATASET = "REPLAYDATASET_RELIGION_TEAM";
 
--- Yields pulldown: subsets compare directions; a single yield plots that yield in Food-equivalents
+-- Yields pulldown: subsets compare directions; a single yield plots that raw yield
 local g_ReligionYieldChoices = {
 	{ Name = "All yields", Mask = { true, true, true, true, true, true, true } },
 };
@@ -1309,7 +1321,7 @@ local function GetReligionVector(turnScores)
 	return v;
 end
 
--- Compare u and v over the masked components: cos(theta) * 1000 or theta in milliradians; nil if either is zero
+-- Compare u and v over the masked components: cos(theta) or theta in radians; nil if either is zero
 local function CompareReligionVectors(u, v, mask)
 	local uu, vv = 0, 0;
 	for i = 1, #g_ReligionYields do
@@ -1335,10 +1347,9 @@ local function CompareReligionVectors(u, v, mask)
 	end
 
 	if(RELIGION_COMPARE_SHOW_COSINE) then
-		return math.floor(dot * 1000 + 0.5);
+		return math.max(-1, math.min(1, dot));
 	end
-	local theta = 2 * math.atan2(math.sqrt(diff), math.sqrt(sum));
-	return math.floor(theta * 1000 + 0.5);
+	return 2 * math.atan2(math.sqrt(diff), math.sqrt(sum));
 end
 
 local function IsMajorPlayerInfo(playerInfo)
@@ -1436,7 +1447,7 @@ local function ComputeReligionComparison()
 			local v = LineVector(line.Members, turn);
 			if(v ~= nil) then
 				if(choice.Single ~= nil) then
-					turnScores[RELIGION_COMPARE_SCORE] = math.floor(v[choice.Single] + 0.5);
+					turnScores[RELIGION_COMPARE_SCORE] = math.floor(v[choice.Single] / g_ReligionYields[choice.Single].Rate + 0.5);
 				elseif(not isReference and refMembers ~= nil) then
 					local w = LineVector(refMembers, turn);
 					if(w ~= nil) then
@@ -1536,6 +1547,11 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	local graphPanel = Panels[2];
 	Controls.ReligionComparePulldown:SetHide(not isReligionCompare);
 	Controls.ReligionYieldsPulldown:SetHide(not isReligionCompare);
+	-- Fractional axis with a fixed top for the cosine (or angle); integer axis otherwise
+	g_GraphFixedTop = nil;
+	if(isReligionCompare and g_ReligionYieldChoices[g_ReligionYieldChoice].Single == nil) then
+		g_GraphFixedTop = RELIGION_COMPARE_SHOW_COSINE and 1 or math.pi;
+	end
 	if(isReligionCompare) then
 		RefreshReligionComparePulldowns();
 		ComputeReligionComparison();
