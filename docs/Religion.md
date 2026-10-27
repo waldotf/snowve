@@ -85,7 +85,7 @@ Pantheon beliefs are the first religious choices available to civilizations and 
 - **Effect**: +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Tundra
 
 #### **Spring** (BELIEF_SPRING)
-- **Effect**: +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Deer and Bison
+- **Effect**: +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Deer and Bison, and +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from them once the tile has any improvement (Great Person improvements included). Uses the Snowve table `Belief_ImprovedResourceYieldChanges` (needs the DLL rebuild).
 
 ### City & Building-Based Pantheons
 

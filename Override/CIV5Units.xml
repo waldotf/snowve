@@ -30753,6 +30753,29 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 	</Belief_ResourceYieldChanges>
+	<!-- Snowve: yield on a resource tile only while it has an improvement (any type, Great Person ones too).
+	     Read by CvBeliefEntry::GetImprovedResourceYieldChange, applied in CvPlot::calculateImprovementYieldChange. -->
+	<Table name="Belief_ImprovedResourceYieldChanges">
+		<Column name="BeliefType" type="text" reference="Beliefs(Type)" />
+		<Column name="ResourceType" type="text" reference="Resources(Type)" />
+		<Column name="YieldType" type="text" reference="Yields(Type)" />
+		<Column name="Yield" type="integer" default="0" />
+	</Table>
+	<Belief_ImprovedResourceYieldChanges>
+		<!--Rite of Spring: +1 Production on improved Deer and Bison-->
+		<Row>
+			<BeliefType>BELIEF_SPRING</BeliefType>
+			<ResourceType>RESOURCE_DEER</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SPRING</BeliefType>
+			<ResourceType>RESOURCE_BISON</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Belief_ImprovedResourceYieldChanges>
 
 	<Table name="Belief_TerrainYieldChanges">
 		<Column name="BeliefType" type="text" />

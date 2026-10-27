@@ -7506,6 +7506,20 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 						iReligionChange += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetImprovementYieldChange(eImprovement, eYield);
 					}
 				}
+				// Belief_ImprovedResourceYieldChanges (Snowve, e.g. Rite of Spring): yield on a resource tile only while it has
+				// an improvement. Any improvement counts, Great Person ones too; pillaged ones never reach this function.
+				if (ePlayer != NO_PLAYER)
+				{
+					ResourceTypes eImprovedResource = getResourceType(GET_PLAYER(ePlayer).getTeam());
+					if (eImprovedResource != NO_RESOURCE)
+					{
+						iReligionChange += pReligion->m_Beliefs.GetImprovedResourceYieldChange(eImprovedResource, eYield);
+						if (eSecondaryPantheon != NO_BELIEF)
+						{
+							iReligionChange += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetImprovedResourceYieldChange(eImprovedResource, eYield);
+						}
+					}
+				}
 				iYield += iReligionChange;
 			}
 		}
