@@ -1458,9 +1458,9 @@ local function SetPulldownButtonText(button, width, text)
 	TruncateString(button:GetTextControl(), width - 40, text);
 end
 
--- Graph name box widths: next to the religion pulldowns, and up to the Messages/Graphs/Maps box
+-- Graph name box widths: next to the religion pulldowns, and the original width elsewhere
 local GRAPH_DATASET_PULLDOWN_NARROW = 320;
-local GRAPH_DATASET_PULLDOWN_WIDE = 765;
+local GRAPH_DATASET_PULLDOWN_WIDE = 500;
 
 local function RefreshReligionComparePulldowns()
 	-- Default reference: the active player, else the first major player
