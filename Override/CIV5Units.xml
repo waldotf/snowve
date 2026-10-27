@@ -248334,6 +248334,12 @@ Fruitstrike
 			<Type>REPLAYDATASET_RELIGIONCOMPARE_TURN</Type>
 			<Description>TXT_KEY_REPLAY_DATA_RELIGIONCOMPARE_TURN</Description>
 		</Row>
+		<!-- Happiness graph: the Replay Viewer picks Excess, From Luxuries, Total or Unhappiness in a second pulldown -->
+		<Row>
+			<ID>102</ID>
+			<Type>REPLAYDATASET_HAPPINESSGROUP</Type>
+			<Description>TXT_KEY_REPLAY_DATA_HAPPINESSGROUP</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

@@ -1529,6 +1529,35 @@ local function RefreshReligionComparePulldowns()
 	SetPulldownButtonText(yieldsPulldown:GetButton(), yieldsPulldown:GetSizeX(), g_ReligionYieldChoices[g_ReligionYieldChoice].Name);
 end
 
+-- Graphs that bundle several datasets behind one entry, picked with the graph group pulldown
+local g_GraphGroups = {
+	REPLAYDATASET_HAPPINESSGROUP = {
+		Choice = 1,
+		Members = {
+			{ Type = "REPLAYDATASET_EXCESSHAPINESS",        Name = "Excess" },
+			{ Type = "REPLAYDATASET_HAPPINESSFROMLUXURIES", Name = "From Luxuries" },
+			{ Type = "REPLAYDATASET_HAPPINESS",             Name = "Total" },
+			{ Type = "REPLAYDATASET_UNHAPPINESS",           Name = "Unhappiness" },
+		},
+	},
+};
+
+local function RefreshGraphGroupPulldown(groupType, group)
+	local pulldown = Controls.GraphGroupPulldown;
+	pulldown:ClearEntries();
+	for i, member in ipairs(group.Members) do
+		local controlTable = {};
+		pulldown:BuildEntry( "InstanceOne", controlTable );
+		SetPulldownButtonText(controlTable.Button, pulldown:GetSizeX(), member.Name);
+		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
+			group.Choice = i;
+			SetCurrentGraphDataSet(groupType);
+		end);
+	end
+	pulldown:CalculateInternals();
+	SetPulldownButtonText(pulldown:GetButton(), pulldown:GetSizeX(), group.Members[group.Choice].Name);
+end
+
 function SetCurrentGraphDataSet(dataSetIndex)
 
 	local ds = GameInfo.ReplayDataSets[dataSetIndex];
@@ -1536,10 +1565,12 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	if(isReligionCompare) then
 		g_ReligionCompareDataSet = ds.Type;
 	end
+	local group = g_GraphGroups[ds.Type];
 
-	-- The graph name box shares its row with the religion pulldowns only on the religion graph
-	Controls.GraphDataSetPulldown:SetHide(isReligionCompare);
-	Controls.GraphDataSetPulldownNarrow:SetHide(not isReligionCompare);
+	-- The graph name box shares its row with extra pulldowns only on the religion and grouped graphs
+	local hasExtraPulldowns = isReligionCompare or (group ~= nil);
+	Controls.GraphDataSetPulldown:SetHide(hasExtraPulldowns);
+	Controls.GraphDataSetPulldownNarrow:SetHide(not hasExtraPulldowns);
 	for _, pulldown in ipairs({ Controls.GraphDataSetPulldown, Controls.GraphDataSetPulldownNarrow }) do
 		SetPulldownButtonText(pulldown:GetButton(), pulldown:GetSizeX(), Locale.ConvertTextKey(ds.Description));
 	end
@@ -1547,6 +1578,7 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	local graphPanel = Panels[2];
 	Controls.ReligionComparePulldown:SetHide(not isReligionCompare);
 	Controls.ReligionYieldsPulldown:SetHide(not isReligionCompare);
+	Controls.GraphGroupPulldown:SetHide(group == nil);
 	-- Fractional axis with a fixed top for the cosine (or angle); integer axis otherwise
 	g_GraphFixedTop = nil;
 	if(isReligionCompare and g_ReligionYieldChoices[g_ReligionYieldChoice].Single == nil) then
@@ -1556,6 +1588,9 @@ function SetCurrentGraphDataSet(dataSetIndex)
 		RefreshReligionComparePulldowns();
 		ComputeReligionComparison();
 		graphPanel.CurrentGraphDataSetIndex = RELIGION_COMPARE_SCORE;
+	elseif(group ~= nil) then
+		RefreshGraphGroupPulldown(ds.Type, group);
+		graphPanel.CurrentGraphDataSetIndex = group.Members[group.Choice].Type;
 	else
 		graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
 	end
@@ -1747,6 +1782,12 @@ function RefreshGraphDataSets()
 	local hiddenDataSets = {
 		REPLAYDATASET_GPTDEALS = true,
 	};
+	-- Members of a graph group are reached through the group's entry
+	for _, group in pairs(g_GraphGroups) do
+		for _, member in ipairs(group.Members) do
+			hiddenDataSets[member.Type] = true;
+		end
+	end
 
 	local graphEntries = {};
 	for row in GameInfo.ReplayDataSets() do
