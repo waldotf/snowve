@@ -210,4 +210,8 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   with any modifier (`Override/CIV5Controls.xml`). G used to toggle the hex grid (hard-coded in `UI/InGame.lua`);
   that is now Ctrl+G. G is hard-wired, not a Snowve hotkey-screen action, so a player who rebinds an action
   to plain G loses it to this context.
-- Text keys `TXT_KEY_SNOWVE_SETTLE_PLAN_*` in `Override/CIV5Units_Mongol.xml`. Loaded from `UI/InGame.lua`.
+- Text keys `TXT_KEY_SNOWVE_SETTLE_PLAN_*` in `Override/CIV5Units_Mongol.xml`.
+- Layer: loaded from `UI/InGame.xml` (copy of the BNW file; EUI ships none) inside `WorldViewControls`, right
+  after `ResourceIconManager`, so marks draw over yield/resource icons and under unit flags, city banners,
+  panels, chat and popups, and hide with the world view (e.g. diplomacy leader screens). `LoadNewContext` from
+  `InGame.lua` would make it the last child of InGame, drawn over every panel. Draw order is child order.

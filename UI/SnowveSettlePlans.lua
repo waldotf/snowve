@@ -34,7 +34,9 @@
 --   Ctrl+G instead. G is hard-wired here and is not one of the actions in the Snowve hotkey screen: if a player
 --   rebinds an action to plain G there, this context gets the key first.
 --
--- Loaded from InGame.lua.
+-- Loaded from UI/InGame.xml (a copy of the BNW file) inside WorldViewControls, right after the resource icons, so
+-- the marks draw just above the map: under unit flags, city banners, panels, chat and popups. Do not load it from
+-- InGame.lua with LoadNewContext: that makes it the last child of InGame, drawn over everything.
 -------------------------------------------------
 include( "IconSupport" );
 
