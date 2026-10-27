@@ -420,6 +420,8 @@ Panels = {
 							if(value ~= nil) then
 								if(g_GraphFixedTop ~= nil) then
 									hoverEntry.HoverText:SetText(civName .. ": " .. string.format("%.3f", value));
+								elseif(g_GraphFractional) then
+									hoverEntry.HoverText:SetText(civName .. ": " .. string.format("%.2f", value));
 								else
 									hoverEntry.HoverText:SetText(civName .. ": " .. Locale.ToNumber(value, "#,###,###,###"));
 								end
@@ -525,7 +527,7 @@ Panels = {
 				local increments = (maxValue - minValue) / (numVerticalMarkers - 1);
 							
 				for i,v in ipairs(g_GraphVerticalMarkers) do
-					if(g_GraphFixedTop ~= nil) then
+					if(g_GraphFractional) then
 						v:SetText(string.format("%.2f", minValue + (i - 1) * increments));
 					elseif(i == 1) then
 						v:SetText(minValue);
@@ -750,6 +752,12 @@ Panels = {
 					-- Fractional graph (religion comparison): fixed top, bottom rounded down to a tenth
 					maxScore = g_GraphFixedTop;
 					minScore = math.min(math.floor(minScore * 10) / 10, maxScore - 0.1);
+				elseif(g_GraphFractional) then
+					-- Fractional graph (religion yields in hundredths): 5% buffer above the peak, no integer rounding
+					maxScore = maxScore + (maxScore - minScore) * 0.05;
+					if(maxScore <= minScore) then
+						maxScore = minScore + 1;
+					end
 				else
 				-- Add 5% buffer above the peak and below the minimum
 				local buffer = (maxScore - minScore) * 0.05;
@@ -1294,7 +1302,7 @@ local g_ReligionYields = {
 };
 local RELIGION_TEAM_DATASET = "REPLAYDATASET_RELIGION_TEAM";
 
--- Yields pulldown: subsets compare directions; a single yield plots that raw yield
+-- Yields pulldown: subsets compare directions; a single yield plots that raw yield (to the hundredth)
 local g_ReligionYieldChoices = {
 	{ Name = "All yields", Mask = { true, true, true, true, true, true, true } },
 };
@@ -1447,7 +1455,7 @@ local function ComputeReligionComparison()
 			local v = LineVector(line.Members, turn);
 			if(v ~= nil) then
 				if(choice.Single ~= nil) then
-					turnScores[RELIGION_COMPARE_SCORE] = math.floor(v[choice.Single] / g_ReligionYields[choice.Single].Rate + 0.5);
+					turnScores[RELIGION_COMPARE_SCORE] = v[choice.Single] / g_ReligionYields[choice.Single].Rate;
 				elseif(not isReference and refMembers ~= nil) then
 					local w = LineVector(refMembers, turn);
 					if(w ~= nil) then
@@ -1679,6 +1687,7 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	Controls.GraphGroupKindPulldown:SetHide(group == nil or group.Kinds == nil);
 	-- Fractional axis with a fixed top for the cosine (or angle); integer axis otherwise
 	g_GraphFixedTop = nil;
+	g_GraphFractional = isReligionCompare;	-- religion values are cosines or yields in hundredths
 	if(isReligionCompare and g_ReligionYieldChoices[g_ReligionYieldChoice].Single == nil) then
 		g_GraphFixedTop = RELIGION_COMPARE_SHOW_COSINE and 1 or math.pi;
 	end
