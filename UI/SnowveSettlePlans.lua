@@ -16,10 +16,17 @@
 --   {SKP?}                       the sender (re)joined a running game and asks for the marks
 --   {SKP=x,y,s,t;x,y,s,t;...}    answer to {SKP?}: the marks the sender knows, s = setter, t = target
 --                                (an entry x,y,s means t = s)
+--   {SKP*p}                      the sender cleared every mark that player p set (the panel's Clear button)
 -- The chat panel does not show these lines and does not ding for them: UI/DiploCorner.lua (a copy of the BNW
 -- file) skips any line with a {SKP code. A mark goes away by itself when a player of the
 -- team founds a city within 2 tiles of it. Marks are not saved: after loading a game they are gone, and a player who
 -- rejoins gets them back from the teammates.
+--
+-- City spots panel (top left of the screen): one row per player of the team with their civ symbol, name, the number
+-- of marks they set and a Clear button that clears all of them for the whole team. It is toggled by the "Spots"
+-- button beside the minimap (MiniMapPanel.lua, LuaEvents.SnowveSettlePlanPanelToggled); the setting is saved per
+-- machine in the "SnowveData" user data as bEnabledSettlePlanPanel and is on unless switched off. The panel is
+-- hidden while there are no marks and while the city screen is open.
 --
 -- Differences from the skirm version:
 -- - Hex highlight styles: SnowveSettlePlan (gold outline) and SnowveSettlePlanFill (white fill, about 10% opaque)
@@ -39,7 +46,7 @@
 -------------------------------------------------
 include( "IconSupport" );
 
-local CODE_PATTERN = "{SKP([%+%-%?=])([%d,;]*)}";
+local CODE_PATTERN = "{SKP([%+%-%?=%*])([%d,;]*)}";
 local MAX_CODE_LENGTH = 200;
 local CITY_CLEAR_DISTANCE = 2;
 local MAX_OWN_MARKS = 40;
@@ -53,6 +60,7 @@ local tMarks = {};		-- [ "x,y" ] = { X, Y, Setter, Target, Instance }
 local tFreeInstances = {};
 local bKeyHeld = false;
 local bCityScreenOpen = false;
+local RefreshPanel;		-- the city spots panel, defined below the mark functions
 
 local function GetKey( iX, iY )
 	return iX .. "," .. iY;
@@ -127,6 +135,7 @@ local function HighlightAllMarks( bOn )
 		Events.ClearHexHighlightStyle( FILL_STYLE );
 	end
 	Controls.MarkStore:SetHide( not bOn );
+	RefreshPanel();
 end
 
 local function CountMarks( iPlayer )
@@ -175,6 +184,7 @@ local function ShowMark( iX, iY, iSetter, iTarget )
 		sToolTip = sToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_CLEAR" );
 	end
 	tInstance.Mark:SetToolTipString( sToolTip );
+	RefreshPanel();
 end
 
 local function HideMark( iX, iY )
@@ -185,8 +195,98 @@ local function HideMark( iX, iY )
 		tMark.Instance.Anchor:SetHide( true );
 		table.insert( tFreeInstances, tMark.Instance );
 		tMarks[ sKey ] = nil;
+		RefreshPanel();
 	end
 end
+
+-- Clears every mark iSetter set; bSend tells the rest of the team (the panel's Clear button).
+local function ClearMarksOf( iSetter, bSend )
+	local tCleared = {};
+	for _, tMark in pairs( tMarks ) do
+		if tMark.Setter == iSetter then
+			table.insert( tCleared, tMark );
+		end
+	end
+	for _, tMark in ipairs( tCleared ) do
+		HideMark( tMark.X, tMark.Y );
+	end
+	if bSend then
+		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_CLEAR", "{SKP*" .. iSetter .. "}" );
+	end
+end
+
+-------------------------------------------------
+-- City spots panel (see the top of the file)
+-------------------------------------------------
+local PANEL_PAD_Y = 40;		-- title above the rows plus the bottom margin, see SnowveSettlePlans.xml
+local g_PanelUserData = Modding.OpenUserData( "SnowveData", 1 );
+local bPanelEnabled = g_PanelUserData.GetValue( "bEnabledSettlePlanPanel" ) ~= 0;
+local tPanelRows = {};		-- [ iPlayer ] = SpotRowInstance; built once per player and reused, never destroyed
+
+-- You, then the living teammates (the G cycle order), then anyone else who still has marks, e.g. a teammate who died.
+local function GetPanelPlayers()
+	local tPlayers = GetCycleOrder();
+	local tListed = {};
+	for _, iPlayer in ipairs( tPlayers ) do
+		tListed[ iPlayer ] = true;
+	end
+	local tOthers = {};
+	for _, tMark in pairs( tMarks ) do
+		if not tListed[ tMark.Setter ] then
+			tListed[ tMark.Setter ] = true;
+			table.insert( tOthers, tMark.Setter );
+		end
+	end
+	table.sort( tOthers );
+	for _, iPlayer in ipairs( tOthers ) do
+		table.insert( tPlayers, iPlayer );
+	end
+	return tPlayers;
+end
+
+local function GetPanelRow( iPlayer )
+	local tRow = tPanelRows[ iPlayer ];
+	if tRow == nil then
+		tRow = {};
+		ContextPtr:BuildInstanceForControl( "SpotRowInstance", tRow, Controls.SpotPanelStack );
+		CivIconHookup( iPlayer, 32, tRow.CivIcon, tRow.CivIconBG, tRow.CivIconShadow, true, true );
+		tRow.ClearButton:RegisterCallback( Mouse.eLClick, function() ClearMarksOf( iPlayer, true ); end );
+		tPanelRows[ iPlayer ] = tRow;
+	end
+	return tRow;
+end
+
+RefreshPanel = function()
+	local bAnyMarks = next( tMarks ) ~= nil;
+	local bShow = bPanelEnabled and bAnyMarks and not bCityScreenOpen;
+	Controls.SpotPanel:SetHide( not bShow );
+	if not bShow then
+		return;
+	end
+	for _, tRow in pairs( tPanelRows ) do
+		tRow.Row:SetHide( true );
+	end
+	for _, iPlayer in ipairs( GetPanelPlayers() ) do
+		local tRow = GetPanelRow( iPlayer );
+		local iCount = CountMarks( iPlayer );
+		local sName = GetPlayerName( iPlayer );
+		tRow.Row:SetHide( false );
+		tRow.Name:SetText( sName );
+		tRow.Count:SetText( tostring( iCount ) );
+		tRow.ClearButton:SetDisabled( iCount == 0 );
+		tRow.ClearButton:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR_TT", sName ) );
+	end
+	Controls.SpotPanelStack:CalculateSize();
+	Controls.SpotPanelStack:ReprocessAnchoring();
+	Controls.SpotPanel:SetSizeY( Controls.SpotPanelStack:GetSizeY() + PANEL_PAD_Y );
+end
+
+LuaEvents.SnowveSettlePlanPanelToggled.Add( function( bEnabled )
+	bPanelEnabled = bEnabled;
+	RefreshPanel();
+end );
+-- A teammate may have died since the last refresh
+Events.ActivePlayerTurnStart.Add( function() RefreshPanel(); end );
 
 -- One press of G on a tile: the next step of the cycle (see the top of the file).
 local function CycleMark( pPlot )
@@ -261,6 +361,11 @@ local function OnChat( iFromPlayer, iToPlayer, sText, eTargetType )
 				ShowMark( iX, iY, iSetter, iTarget );
 			end
 		end
+	elseif sType == "*" then
+		local iSetter = tonumber( string.match( sData, "^(%d+)$" ) );
+		if iSetter ~= nil then
+			ClearMarksOf( iSetter, false );
+		end
 	end
 end
 Events.GameMessageChat.Add( OnChat );
@@ -316,3 +421,4 @@ local function InputHandler( uiMsg, wParam, lParam )
 	return false;
 end
 ContextPtr:SetInputHandler( InputHandler );
+RefreshPanel();

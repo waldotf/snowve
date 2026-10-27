@@ -203,7 +203,8 @@
 	</Row>
 	<!-- City spot marks (UI/SnowveSettlePlans.lua): G on the tile under the mouse cycles its mark: a city spot for you,
 	     then for each teammate, then none; G on a mark a teammate set clears it. Teammates see a gold outline and the target's civ symbol, with the setter's
-	     symbol small in the corner when someone else set it. Max 40 marks per player;
+	     symbol small in the corner when someone else set it. A panel in the top left (toggled by the Spots button beside
+	     the minimap) counts each player's marks and has a Clear button per player. Max 40 marks per player;
 	     a mark clears when a teammate founds a city within 2 tiles. Sent as team chat, so no game state and no desync. -->
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_TT"> 
 		<Text>
@@ -248,6 +249,36 @@
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_SYNC"> 
 		<Text>
 			city spots
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_CLEAR"> 
+		<Text>
+			cleared city spots
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_TITLE"> 
+		<Text>
+			City Spots
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR"> 
+		<Text>
+			Clear
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR_TT"> 
+		<Text>
+			Clear every city spot {1_Name} placed, for the whole team.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SHOW_TT"> 
+		<Text>
+			Show the city spots panel
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT"> 
+		<Text>
+			Hide the city spots panel
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 

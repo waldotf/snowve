@@ -198,6 +198,13 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   (EUI ships only `DiploCorner.xml` and uses the BNW Lua) whose `OnChat` returns early for lines
   containing `{SKP`. If EUI or BNW ever change `DiploCorner.lua`, re-copy it and redo that one edit.
 - Limit: 40 marks per player (`MAX_OWN_MARKS`), checked only by the player who sets a mark.
+- Panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), one row per player of the team (you first, then
+  living teammates, then anyone else who still has marks) with marks set and a Clear button that clears all of
+  that player's marks for the team (`{SKP*p}`). Rows are built once per player and only hidden, never
+  destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Spots" button
+  in the minimap button column (`UI/MiniMapPanel.*`, `LuaEvents.SnowveSettlePlanPanelToggled`), saved as
+  `bEnabledSettlePlanPanel` in the `SnowveData` user data, on unless switched off. Hidden with no marks and
+  in the city screen.
 - Highlights: two styles in `UI/Highlights.xml`: `SnowveSettlePlan` (HexContour, width .35, gold
   231,213,0 = COLOR_YIELD_GOLD) and `SnowveSettlePlanFill` (FilledHex, white at alpha 26 = ~10%). That file is
   a copy of EUI's `Core/Highlights.xml` (from `UI_bc1_xits`, a superset of the base game's) plus those styles;

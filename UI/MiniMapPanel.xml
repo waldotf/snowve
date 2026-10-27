@@ -107,5 +107,11 @@
 		<Label Anchor="C,C" Offset="0,0" String="Map" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
 	</GridButton>
 
+	<!-- Shows/hides the city spots panel (UI/SnowveSettlePlans). Placed above the map info button by MiniMapPanel.lua;
+	     the label is dimmed while the panel is switched off -->
+	<GridButton ConsumeMouseOver="1" Anchor="R,B" Offset="346,226" Size="45,45" Style="SmallButton" ID="SettlePlanButton" ToolTip="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT" >
+		<Label ID="SettlePlanButtonLabel" Anchor="C,C" Offset="0,0" String="Spots" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+	</GridButton>
+
 
 </Context>
