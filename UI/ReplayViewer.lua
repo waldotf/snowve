@@ -1542,6 +1542,36 @@ local g_GraphGroups = {
 	},
 };
 
+-- Team-wide graphs: one line per team, drawn from the team's last player
+local g_TeamLastPlayerDataSets = {
+	REPLAYDATASET_TECHSKNOWN = true,
+};
+local TEAM_LAST_PLAYER_SCORE = "TEAMLASTPLAYER_SCORE";	-- computed values are stored in Scores under this key
+
+-- Copy dataSetType into Scores[turn][TEAM_LAST_PLAYER_SCORE] for each team's last player only.
+-- Returns false when the replay has no team data (recorded before REPLAYDATASET_RELIGION_TEAM existed).
+local function ComputeTeamLastPlayerScores(dataSetType)
+	local playerInfos = g_ReplayInfo.PlayerInfo;
+	for i, playerInfo in ipairs(playerInfos) do
+		for turn, turnScores in pairs(playerInfo.Scores) do
+			turnScores[TEAM_LAST_PLAYER_SCORE] = nil;
+		end
+	end
+
+	local teams, teamIDs = GetReligionTeams();
+	if(#teamIDs == 0) then
+		return false;
+	end
+	for _, team in ipairs(teamIDs) do
+		local members = teams[team];
+		local last = members[#members];
+		for turn, turnScores in pairs(playerInfos[last].Scores) do
+			turnScores[TEAM_LAST_PLAYER_SCORE] = turnScores[dataSetType];
+		end
+	end
+	return true;
+end
+
 local function RefreshGraphGroupPulldown(groupType, group)
 	local pulldown = Controls.GraphGroupPulldown;
 	pulldown:ClearEntries();
@@ -1591,6 +1621,8 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	elseif(group ~= nil) then
 		RefreshGraphGroupPulldown(ds.Type, group);
 		graphPanel.CurrentGraphDataSetIndex = group.Members[group.Choice].Type;
+	elseif(g_TeamLastPlayerDataSets[ds.Type] and ComputeTeamLastPlayerScores(ds.Type)) then
+		graphPanel.CurrentGraphDataSetIndex = TEAM_LAST_PLAYER_SCORE;
 	else
 		graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
 	end
