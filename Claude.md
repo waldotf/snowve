@@ -198,8 +198,18 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   (EUI ships only `DiploCorner.xml` and uses the BNW Lua) whose `OnChat` returns early for lines
   containing `{SKP`. If EUI or BNW ever change `DiploCorner.lua`, re-copy it and redo that one edit.
 - Limit: 40 marks per player (`MAX_OWN_MARKS`), checked only by the player who sets a mark.
-- Player Indicators panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), one row per player of the team (you first, then
-  living teammates, then anyone else who still has marks) with marks set and a Clear button that clears all of
+- Arrows: hold G, drag, release on another tile. Built from dots in world space (`GetArrowDots`): a shaft every
+  1/5 hex (`ARROW_DOTS_PER_HEX`) and a triangle head filled with denser dots, so the head lines up with the shaft under the tilted
+  camera (a rotated head texture would not: the UI cannot rotate images and the screen angle is not the world
+  angle). Each dot is a dark disc (`ArrowShadowStore`) under a player-colored one (`ArrowFillStore`), both
+  inside `MarkStore` so they hide with it and draw under the mark icons. Texture `UI/Art/SnowveArrowDot.dds`
+  (64x32, DC45-style header). About 35 dots (70 anchors) for a 4-hex arrow, pooled and reused; 4 arrows per
+  player, at most 6 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; longer ones from chat are ignored). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
+  elsewhere it steps the mark cycle. Codes `{SKP>...}`, `{SKP<...}`, sync `{SKP#...}`; `{SKP*p}` clears both.
+- Player Indicators panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), a header row (title, then
+  column icons from `UI/Art/SnowvePanelIcons.dds`: city spot at 0,0, arrow at 32,0) and one row per player of
+  the team (you first, then living teammates, then anyone else who still has marks or arrows) with a city spot
+  count, an arrow count and a Clear button that clears all of
   that player's marks for the team (`{SKP*p}`). Rows are built once per player and only hidden, never
   destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Spots" button
   in the minimap button column (`UI/MiniMapPanel.*`, `LuaEvents.SnowveSettlePlanPanelToggled`), saved as

@@ -208,7 +208,8 @@
 	</Row>
 	<!-- City spot marks (UI/SnowveSettlePlans.lua): G on the tile under the mouse cycles its mark: a city spot for you,
 	     then for each teammate, then none; G on a mark a teammate set clears it. Teammates see a gold outline and the target's civ symbol, with the setter's
-	     symbol small in the corner when someone else set it. A panel in the top left (toggled by the Spots button beside
+	     symbol small in the corner when someone else set it. Holding G and dragging draws an arrow in the player's color;
+	     G on an arrow's start or end tile clears it and that tile's mark. A panel in the top left (toggled by the Spots button beside
 	     the minimap) counts each player's marks and has a Clear button per player. Max 40 marks per player;
 	     a mark clears when a teammate founds a city within 2 tiles. Sent as team chat, so no game state and no desync. -->
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_TT"> 
@@ -261,9 +262,34 @@
 			cleared city spots
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_ADD"> 
+		<Text>
+			drew an arrow
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_REMOVE"> 
+		<Text>
+			removed an arrow
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_SYNC"> 
+		<Text>
+			arrows
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_ARROW_LIMIT"> 
+		<Text>
+			You already have {1_Num} arrows. Clear one (press G on its start or end tile) to draw a new one.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_ARROW_TOO_LONG"> 
+		<Text>
+			An arrow can be at most {1_Num} tiles long.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_TITLE"> 
 		<Text>
-			Player Indicators
+			Indicators
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR"> 
@@ -271,19 +297,29 @@
 			Clear
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SPOTS_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press G on a tile to mark it as a planned city spot.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_ARROWS_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]Arrows[ENDCOLOR][NEWLINE]Hold G on a tile, drag to another and release to draw an arrow.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR_TT"> 
 		<Text>
-			Clear every city spot {1_Name} placed, for the whole team.
+			Clear every city spot and arrow {1_Name} placed, for the whole team.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SHOW_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel that counts each teammate's city spot marks and clears them. Press G on a tile to mark a city spot.
+			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel that counts each teammate's city spots and arrows and clears them. Press G on a tile to mark a city spot, or hold G and drag to draw an arrow.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Hide the panel that counts each teammate's city spot marks and clears them. Press G on a tile to mark a city spot.
+			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Hide the panel that counts each teammate's city spots and arrows and clears them. Press G on a tile to mark a city spot, or hold G and drag to draw an arrow.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
