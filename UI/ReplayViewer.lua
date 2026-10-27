@@ -1743,9 +1743,16 @@ replayInfoPulldown:CalculateInternals();
 
 function RefreshGraphDataSets()		
 	
+	-- Datasets still recorded but not offered as graphs
+	local hiddenDataSets = {
+		REPLAYDATASET_GPTDEALS = true,
+	};
+
 	local graphEntries = {};
 	for row in GameInfo.ReplayDataSets() do
-		table.insert(graphEntries, {Locale.Lookup(row.Description), row.Type});
+		if(not hiddenDataSets[row.Type]) then
+			table.insert(graphEntries, {Locale.Lookup(row.Description), row.Type});
+		end
 	end	
 	
 	table.sort(graphEntries, function(a,b) return Locale.Compare(a[1], b[1]) == -1; end);
