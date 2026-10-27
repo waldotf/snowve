@@ -316903,8 +316903,8 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>360</Cost>
-			<FaithCost>533</FaithCost>
+			<Cost>270</Cost>
+			<FaithCost>400</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<UnlockedByLeague>false</UnlockedByLeague>
@@ -316980,7 +316980,7 @@ Fruitstrike
 			<LandmarksTourismPercent>0</LandmarksTourismPercent>
 			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
 			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
-			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
+			<XBuiltTriggersIdeologyChoice>4</XBuiltTriggersIdeologyChoice>
 			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
 			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
 			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
@@ -316990,7 +316990,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_FACTORY</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_FACTORY</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_SCIENTIFIC_THEORY</PrereqTech>
+			<PrereqTech>TECH_ARCHITECTURE</PrereqTech>
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<SpecialistCount>2</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
