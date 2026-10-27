@@ -188,7 +188,7 @@ Great Writers give 50% more Culture when they write a Political Treatise, includ
 ### Unique Building
 
 #### Canterbury Cathedral (Replaces: Grand Temple)
-Needs neither a religion nor Temples. When built, destroys all your Temples, and Temples can no longer be built or bought in your cities. Each city that lost a Temple, including Temples in cities captured later, gets +3 Production and +3 Food. +16 Faith, +4 Happiness and 2 Great Musician points. Costs 125 Production plus 30 per Temple in the empire, before game speed (`Building_ExtraCostPerBuildingClass`, DLL). `UI/Civilizations/anglican.lua` removes the Temples and sets two hidden buildings: `BUILDING_ANGLICAN_DISSOLVED` (+3/+3) and `BUILDING_ANGLICAN_NO_TEMPLE` (blocks the Temple through `Building_LockedBuildingClasses`).
+Needs neither a religion nor Temples. When built, destroys all your Temples, and Temples can no longer be built or bought in your cities. Each city that lost a Temple, including Temples in cities captured later, gets +3 Production and +3 Food. +16 Faith, +4 Happiness and 2 Great Musician points. Costs 125 Production plus 30 per Temple in the empire, before game speed (`Building_ExtraCostPerBuildingClass`, DLL). `UI/Civilizations/anglican.lua` removes the Temples (free ones too, such as Hagia Sophia's, through the Snowve Lua method `City:SetNumFreeBuilding`) and sets two hidden buildings: `BUILDING_ANGLICAN_DISSOLVED` (+3/+3) and `BUILDING_ANGLICAN_NO_TEMPLE` (blocks the Temple through `Building_LockedBuildingClasses`).
 
 ### Unique Unit
 None yet.

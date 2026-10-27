@@ -454,6 +454,7 @@ protected:
 	static int lGetNumRealBuilding(lua_State* L);
 	static int lSetNumRealBuilding(lua_State* L);
 	static int lGetNumFreeBuilding(lua_State* L);
+	static int lSetNumFreeBuilding(lua_State* L);
 	static int lIsBuildingSellable(lua_State* L);
 	static int lGetSellBuildingRefund(lua_State* L);
 	static int lGetTotalBaseBuildingMaintenance(lua_State* L);

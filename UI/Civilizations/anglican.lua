@@ -20,11 +20,15 @@ function AnglicanHasDissolved(player)
 end
 
 -- Remove the city's Temples (+3 Production/+3 Food dummy for each city that lost one) and lock Temples out.
+-- Free Temples (Hagia Sophia's) are a separate count, cleared with SetNumFreeBuilding (Snowve DLL).
 -- The lock is Building_LockedBuildingClasses: BUILDING_TEMPLE can't be built where BUILDING_ANGLICAN_NO_TEMPLE is.
 function AnglicanUpdateCity(city)
     for _, templeID in ipairs(temples) do
-        if city:GetNumRealBuilding(templeID) > 0 then
+        if city:GetNumRealBuilding(templeID) > 0 or city:GetNumFreeBuilding(templeID) > 0 then
             city:SetNumRealBuilding(templeID, 0)
+            if city:GetNumFreeBuilding(templeID) > 0 then
+                city:SetNumFreeBuilding(templeID, 0)
+            end
             city:SetNumRealBuilding(dissolved, 1)
         end
     end

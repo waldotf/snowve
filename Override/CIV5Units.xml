@@ -318979,9 +318979,9 @@ Fruitstrike
 			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
 			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
 			<ArtStylePrefix>EUROPEAN</ArtStylePrefix>
-			<PortraitIndex>6</PortraitIndex>
-			<IconAtlas>CIV_COLOR_ATLAS</IconAtlas>
-			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>ANGLICAN_ICON_ATLAS</IconAtlas>
+			<AlphaIconAtlas>ANGLICAN_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapEngland512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV_ANGLICAN_DAWN_TEXT</DawnOfManQuote>
 			<DawnOfManImage>DOM_Elizabeth.dds</DawnOfManImage>
@@ -319244,6 +319244,136 @@ Fruitstrike
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 	</PlayerColors>
+
+	<!-- Anglican England civ icon: white mitre on Tudor green (/mnt/project-files/art/anglican/make_anglican_icon.py) -->
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>ANGLICAN_ICON_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>AnglicanAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ICON_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>AnglicanAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ICON_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>AnglicanAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ICON_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>AnglicanAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ICON_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>AnglicanAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ICON_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>AnglicanAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ICON_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>AnglicanAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ICON_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>AnglicanAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ICON_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>AnglicanAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ALPHA_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>AnglicanAlpha256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>AnglicanAlpha128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>AnglicanAlpha80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>AnglicanAlpha64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>AnglicanAlpha48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>AnglicanAlpha45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>AnglicanAlpha32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>AnglicanAlpha24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>AnglicanAlpha16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
 
 </GameData>
 
