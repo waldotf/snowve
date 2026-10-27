@@ -144080,7 +144080,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Canterbury Cathedral</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CANTERBURY_HELP">
-		<Text>Unique Grand Temple for Anglican England. Needs neither a religion nor Temples. When built, destroys all your Temples, and Temples can no longer be built or bought in your cities. Each city that lost a Temple, including Temples in cities you capture later, gets +3 [ICON_PRODUCTION] Production and +3 [ICON_FOOD] Food. +16 [ICON_PEACE] Faith, +4 [ICON_HAPPINESS_1] Happiness and 2 Great Musician points. Costs 125 [ICON_PRODUCTION] Production, plus 30 for each Temple in your empire (before game speed).</Text>
+		<Text>Unique Grand Temple for Anglican England. Needs neither a religion nor Temples. When built, destroys all your Temples, and Temples can no longer be built or bought in your cities. +16 [ICON_PEACE] Faith, +4 [ICON_HAPPINESS_1] Happiness and 2 Great Musician points. Costs 125 [ICON_PRODUCTION] Production, plus 30 for each Temple in your empire (before game speed). Each city that lost a Temple, including Temples in cities you capture later, gets +3 [ICON_PRODUCTION] Production and +3 [ICON_FOOD] Food.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CANTERBURY_STRATEGY">
 		<Text>Canterbury Cathedral replaces your Temples with Production and Food, so it pays off most when you have many Temples to give up. Every Temple you finish first makes it more expensive.</Text>
