@@ -319462,10 +319462,10 @@ Fruitstrike
 			<DontShowYields>false</DontShowYields>
 			<ShowInPedia>true</ShowInPedia>
 			<MoveRate>WHEELED</MoveRate>
-			<UnitFlagIconOffset>23</UnitFlagIconOffset>
-			<PortraitIndex>23</PortraitIndex>
-			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas>
-			<UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>ANGLICAN_MARK_IV_ATLAS</IconAtlas>
+			<UnitFlagAtlas>ANGLICAN_MARK_IV_FLAG</UnitFlagAtlas>
 		</Row>
 	</Units>
 
@@ -319539,6 +319539,51 @@ Fruitstrike
 			<Cost>1</Cost>
 		</Row>
 	</Unit_ResourceQuantityRequirements>
+
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>ANGLICAN_MARK_IV_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>MarkIVAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_MARK_IV_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>MarkIVAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_MARK_IV_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>MarkIVAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_MARK_IV_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>MarkIVAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_MARK_IV_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>MarkIVAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANGLICAN_MARK_IV_FLAG</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>MarkIVFlag32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
 
 	<Civilization_UnitClassOverrides>
 		<Row>
