@@ -248340,6 +248340,12 @@ Fruitstrike
 			<Type>REPLAYDATASET_HAPPINESSGROUP</Type>
 			<Description>TXT_KEY_REPLAY_DATA_HAPPINESSGROUP</Description>
 		</Row>
+		<!-- Combat graph: the Replay Viewer picks damage, healing, kills or losses in a second pulldown -->
+		<Row>
+			<ID>103</ID>
+			<Type>REPLAYDATASET_COMBATGROUP</Type>
+			<Description>TXT_KEY_REPLAY_DATA_COMBATGROUP</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

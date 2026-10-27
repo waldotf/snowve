@@ -1540,6 +1540,18 @@ local g_GraphGroups = {
 			{ Type = "REPLAYDATASET_UNHAPPINESS",           Name = "Unhappiness" },
 		},
 	},
+	REPLAYDATASET_COMBATGROUP = {
+		Choice = 1,
+		Members = {
+			{ Type = "REPLAYDATASET_DAMAGEDEALTTOUNITS",  Name = "Damage Dealt to Units" },
+			{ Type = "REPLAYDATASET_DAMAGEDEALTTOCITIES", Name = "Damage Dealt to Cities" },
+			{ Type = "REPLAYDATASET_DAMAGETAKENBYUNITS",  Name = "Damage Taken by Units" },
+			{ Type = "REPLAYDATASET_DAMAGETAKENBYCITIES", Name = "Damage Taken by Cities" },
+			{ Type = "REPLAYDATASET_UNITSDAMAGEHEALED",   Name = "Damage Healed" },
+			{ Type = "REPLAYDATASET_NUMKILLEDUNITS",      Name = "Units Killed" },
+			{ Type = "REPLAYDATASET_NUMLOSTUNITS",        Name = "Units Lost" },
+		},
+	},
 };
 
 -- Team-wide graphs: one line per team, drawn from the team's last player

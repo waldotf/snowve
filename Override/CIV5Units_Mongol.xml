@@ -120373,6 +120373,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Happiness [ICON_HAPPINESS_1]
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_COMBATGROUP">
+			<Text>
+				Combat
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
 			<Text>
 				No Graph Data
