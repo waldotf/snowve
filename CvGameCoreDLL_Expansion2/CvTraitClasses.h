@@ -111,6 +111,7 @@ public:
 	int GetExtraHappinessPerLuxury() const; // NQMP GJS - New Netherlands UA
 	int GetExtraSpies() const;
 	int GetHappinessPerReligion() const; // NQMP GJS - New Ottoman UA
+	int GetGreatWriterCultureModifier() const;
 	int GetUnresearchedTechBonusFromKills() const;
 	int GetExtraFoundedCityTerritoryClaimRange() const;
 	int GetFreeSocialPoliciesPerEra() const;
@@ -265,6 +266,7 @@ protected:
 	int m_iExtraHappinessPerLuxury; // NQMP GJS - New Netherlands UA
 	int m_iExtraSpies;
 	int m_iHappinessPerReligion; // NQMP GJS - New Ottoman UA
+	int m_iGreatWriterCultureModifier;
 	int m_iUnresearchedTechBonusFromKills;
 	int m_iExtraFoundedCityTerritoryClaimRange;
 	int m_iFreeSocialPoliciesPerEra;
@@ -638,6 +640,10 @@ public:
 		return m_iHappinessPerReligion;
 	};
 	// NQMP GJS - New Ottoman UA end
+	int GetGreatWriterCultureModifier() const
+	{
+		return m_iGreatWriterCultureModifier;
+	};
 	int GetUnresearchedTechBonusFromKills() const
 	{
 		return m_iUnresearchedTechBonusFromKills;
@@ -1002,6 +1008,7 @@ private:
 	int m_iExtraHappinessPerLuxury; // NQMP GJS - New Netherlands UA
 	int m_iExtraSpies;
 	int m_iHappinessPerReligion; //NQMP GJS - New Ottoman UA
+	int m_iGreatWriterCultureModifier;
 	int m_iUnresearchedTechBonusFromKills;
 	int m_iExtraFoundedCityTerritoryClaimRange;
 	int m_iFreeSocialPoliciesPerEra;

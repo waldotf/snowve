@@ -162,6 +162,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_bAllowsProductionTradeRoutes(false),
 	m_bNullifyInfluenceModifier(false),
 	m_piLockedBuildingClasses(NULL),
+	m_piExtraCostPerBuildingClass(NULL),
 	m_piPrereqAndTechs(NULL),
 	m_piResourceQuantityRequirements(NULL),
 	m_piResourceQuantity(NULL),
@@ -214,6 +215,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 CvBuildingEntry::~CvBuildingEntry(void)
 {
 	SAFE_DELETE_ARRAY(m_piLockedBuildingClasses);
+	SAFE_DELETE_ARRAY(m_piExtraCostPerBuildingClass);
 	SAFE_DELETE_ARRAY(m_piPrereqAndTechs);
 	SAFE_DELETE_ARRAY(m_piResourceQuantityRequirements);
 	SAFE_DELETE_ARRAY(m_piResourceQuantity);
@@ -515,6 +517,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	kUtility.PopulateArrayByValue(m_paiBuildingClassHappiness, "BuildingClasses", "Building_BuildingClassHappiness", "BuildingClassType", "BuildingType", szBuildingType, "Happiness");
 
 	kUtility.PopulateArrayByExistence(m_piLockedBuildingClasses, "BuildingClasses", "Building_LockedBuildingClasses", "BuildingClassType", "BuildingType", szBuildingType);
+	kUtility.PopulateArrayByValue(m_piExtraCostPerBuildingClass, "BuildingClasses", "Building_ExtraCostPerBuildingClass", "BuildingClassType", "BuildingType", szBuildingType, "Cost");
 	kUtility.PopulateArrayByExistence(m_piPrereqAndTechs, "Technologies", "Building_TechAndPrereqs", "TechType", "BuildingType", szBuildingType);
 	kUtility.PopulateArrayByExistence(m_piLocalResourceAnds, "Resources", "Building_LocalResourceAnds", "ResourceType", "BuildingType", szBuildingType);
 	kUtility.PopulateArrayByExistence(m_piLocalResourceOrs, "Resources", "Building_LocalResourceOrs", "ResourceType", "BuildingType", szBuildingType);
@@ -1954,6 +1957,14 @@ int CvBuildingEntry::GetLockedBuildingClasses(int i) const
 	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_piLockedBuildingClasses ? m_piLockedBuildingClasses[i] : -1;
+}
+
+/// Extra Production cost for each building of this BuildingClass the player owns
+int CvBuildingEntry::GetExtraCostPerBuildingClass(int i) const
+{
+	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piExtraCostPerBuildingClass ? m_piExtraCostPerBuildingClass[i] : 0;
 }
 
 /// Prerequisite techs with AND

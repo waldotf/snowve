@@ -80,6 +80,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_iExtraHappinessPerLuxury(0), // NQMP GJS - New Netherlands UA
 	m_iExtraSpies(0),
 	m_iHappinessPerReligion(0), // NQMP GJS - New Ottoman UA
+	m_iGreatWriterCultureModifier(0),
 	m_iUnresearchedTechBonusFromKills(0),
 	m_iExtraFoundedCityTerritoryClaimRange(0),
 	m_iFreeSocialPoliciesPerEra(0),
@@ -505,6 +506,12 @@ int CvTraitEntry::GetHappinessPerReligion() const
 	return m_iHappinessPerReligion;
 }
 // NQMP GJS - New Ottoman UA end
+
+/// Accessor: percent bonus to the Culture from a Great Writer's Political Treatise (Anglican England)
+int CvTraitEntry::GetGreatWriterCultureModifier() const
+{
+	return m_iGreatWriterCultureModifier;
+}
 
 /// Accessor: modifier for beaker bonus towards unresearched tech upon killing unit from that tech
 int CvTraitEntry::GetUnresearchedTechBonusFromKills() const
@@ -1077,6 +1084,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_iExtraHappinessPerLuxury				= kResults.GetInt("ExtraHappinessPerLuxury"); // NQMP GJS - New Netherlands UA
 	m_iExtraSpies							= kResults.GetInt("ExtraSpies");
 	m_iHappinessPerReligion					= kResults.GetInt("HappinessPerReligion"); // NQMP GJS - New Ottoman UA
+	m_iGreatWriterCultureModifier			= kResults.GetInt("GreatWriterCultureModifier");
 	m_iUnresearchedTechBonusFromKills		= kResults.GetInt("UnresearchedTechBonusFromKills");
 	m_iExtraFoundedCityTerritoryClaimRange  = kResults.GetInt("ExtraFoundedCityTerritoryClaimRange");
 	m_iFreeSocialPoliciesPerEra				= kResults.GetInt("FreeSocialPoliciesPerEra");
@@ -1592,6 +1600,7 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_iExtraHappinessPerLuxury += trait->GetExtraHappinessPerLuxury(); // NQMP GJS - New Netherlands UA
 			m_iExtraSpies += trait->GetExtraSpies();
 			m_iHappinessPerReligion += trait->GetHappinessPerReligion(); // NQMP GJS - New Ottoman UA
+			m_iGreatWriterCultureModifier += trait->GetGreatWriterCultureModifier();
 			m_iUnresearchedTechBonusFromKills += trait->GetUnresearchedTechBonusFromKills();
 			m_iExtraFoundedCityTerritoryClaimRange += trait->GetExtraFoundedCityTerritoryClaimRange();
 			m_iFreeSocialPoliciesPerEra += trait->GetFreeSocialPoliciesPerEra();
@@ -1873,6 +1882,7 @@ void CvPlayerTraits::Reset()
 	m_iExtraHappinessPerLuxury = 0; // NQMP GJS - New Netherlands UA
 	m_iExtraSpies = 0;
 	m_iHappinessPerReligion = 0; // NQMP GJS - New Ottoman UA
+	m_iGreatWriterCultureModifier = 0;
 	m_iUnresearchedTechBonusFromKills = 0;
 	m_iExtraFoundedCityTerritoryClaimRange = 0;
 	m_iFreeSocialPoliciesPerEra = 0;
@@ -2906,6 +2916,8 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 
 	kStream >> m_iHappinessPerReligion; // NQMP GJS - New Ottoman UA
 
+	kStream >> m_iGreatWriterCultureModifier;
+
 	kStream >> m_iUnresearchedTechBonusFromKills;
 
 	if (uiVersion >= 4)
@@ -3272,6 +3284,7 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << m_iExtraHappinessPerLuxury; // NQMP GJS - New Netherlands UA
 	kStream << m_iExtraSpies;
 	kStream << m_iHappinessPerReligion; // NQMP GJS - New Ottoman UA
+	kStream << m_iGreatWriterCultureModifier;
 	kStream << m_iUnresearchedTechBonusFromKills;
 	kStream << m_iExtraFoundedCityTerritoryClaimRange;
 	kStream << m_iFreeSocialPoliciesPerEra;

@@ -143996,5 +143996,212 @@ The ship has weather'd every rack; the prize we sought is won."
 	<Row Tag="TXT_KEY_SPY_NAME_PRC_9">
 		<Text>Jian</Text>
 	</Row>
+
+	<!-- Anglican England (Henry VIII) -->
+
+	<Row Tag="TXT_KEY_CIV_ANGLICAN_DESC">
+		<Text>Anglican England</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANGLICAN_SHORT_DESC">
+		<Text>Anglican England</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANGLICAN_ADJECTIVE">
+		<Text>Anglican</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANGLICAN_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANGLICAN_PEDIA_TEXT_1">
+		<Text>In 1534 the Act of Supremacy made Henry VIII Supreme Head of the Church of England, ending the authority of the Pope over the English church. Between 1536 and 1541 the Crown dissolved more than eight hundred monasteries, priories and friaries, sold or granted away their lands, and pulled down many of their buildings. The English Bible was set up in every parish church, and under Henry's son Edward VI Archbishop Thomas Cranmer's Book of Common Prayer gave the new church a liturgy in English. After the turmoil of Mary I's reign, the Elizabethan Settlement of 1559 fixed the Church of England as a national church, Protestant in doctrine but keeping its bishops and cathedrals, with the Archbishop of Canterbury at its head.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANGLICAN_DAWN_TEXT">
+		<Text>Your Majesty King Henry, the realm is yours, and now the church is too. Rome would not grant you what you asked, so you have made yourself Supreme Head of the Church of England. The abbeys and priories that once answered to a foreign Pope stand empty, and their stones, lands and treasure belong to the Crown. Your archbishop at Canterbury will give the people a Bible and a prayer book in their own tongue. Will you build a kingdom fit for the faith you have made?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_HENRY_VIII">
+		<Text>Henry VIII</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_HENRY_VIII_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_HENRY_VIII_PEDIA_TEXT_1">
+		<Text>Henry VIII (1491-1547) became King of England in 1509, the second Tudor monarch. When Pope Clement VII refused to annul his marriage to Catherine of Aragon, Henry broke with Rome: the Act of Supremacy of 1534 made him head of the Church of England, and with his minister Thomas Cromwell he dissolved the monasteries and took their wealth for the Crown. He married six times, built up the Royal Navy, and joined Wales to England by the Laws in Wales Acts. He died in 1547 and was succeeded by his son Edward VI.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_HENRY_VIII_NAME">
+		<Text>Henry VIII</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_HENRY_VIII_SUBTITLE">
+		<Text>King of England and Supreme Head of the Church of England</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_HENRY_VIII_LIVED">
+		<Text>1491 - 1547</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_DESC">
+		<Text>Great Writers give 50% more [ICON_CULTURE] Culture when they write a Political Treatise, including Great Writers you are gifted.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_SHORT_DESC">
+		<Text>Book of Common Prayer</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CANTERBURY">
+		<Text>Canterbury Cathedral</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CANTERBURY_HELP">
+		<Text>Unique Grand Temple for Anglican England. Needs neither a religion nor Temples. When built, destroys all your Temples, and Temples can no longer be built or bought in your cities. Each city that lost a Temple, including Temples in cities you capture later, gets +3 [ICON_PRODUCTION] Production and +3 [ICON_FOOD] Food. +16 [ICON_PEACE] Faith, +4 [ICON_HAPPINESS_1] Happiness and 2 Great Musician points. Costs 125 [ICON_PRODUCTION] Production, plus 30 for each Temple in your empire (before game speed).</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CANTERBURY_STRATEGY">
+		<Text>Canterbury Cathedral replaces your Temples with Production and Food, so it pays off most when you have many Temples to give up. Every Temple you finish first makes it more expensive.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CANTERBURY_PEDIA">
+		<Text>Canterbury Cathedral is the seat of the Archbishop of Canterbury, the senior bishop of the Church of England. Augustine founded the first cathedral there in 597, and it was rebuilt in stone after the Norman Conquest. Thomas Becket was murdered in the cathedral in 1170, and his shrine drew pilgrims for centuries, among them those of Chaucer's Canterbury Tales, until Henry VIII had it destroyed in 1538. After the break with Rome, Canterbury became the mother church of the Church of England and, later, of the worldwide Anglican Communion.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANGLICAN_DISSOLVED">
+		<Text>Dissolved Temple</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANGLICAN_DISSOLVED_HELP">
+		<Text>+3 [ICON_PRODUCTION] Production and +3 [ICON_FOOD] Food in a city that lost its Temple to Canterbury Cathedral.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANGLICAN_NO_TEMPLE">
+		<Text>Church of England</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANGLICAN_NO_TEMPLE_HELP">
+		<Text>Temples cannot be built or bought in this city, because of Canterbury Cathedral.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_0">
+		<Text>Westminster</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_1">
+		<Text>Lambeth</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_2">
+		<Text>Durham</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_3">
+		<Text>Lincoln</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_4">
+		<Text>Ely</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_5">
+		<Text>Wells</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_6">
+		<Text>Lichfield</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_7">
+		<Text>Peterborough</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_8">
+		<Text>Chichester</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_9">
+		<Text>Rochester</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_10">
+		<Text>Worcester</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_11">
+		<Text>Hereford</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_12">
+		<Text>Ripon</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_13">
+		<Text>Chester</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_14">
+		<Text>Southwark</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_15">
+		<Text>St Albans</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_16">
+		<Text>Truro</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_17">
+		<Text>Wakefield</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_18">
+		<Text>Guildford</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_19">
+		<Text>Derby</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_20">
+		<Text>Chelmsford</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_21">
+		<Text>Greenwich</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_22">
+		<Text>Windsor</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_23">
+		<Text>Richmond</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_24">
+		<Text>Shrewsbury</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_25">
+		<Text>Tewkesbury</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_26">
+		<Text>Glastonbury</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_27">
+		<Text>Whitby</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_28">
+		<Text>Lindisfarne</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_29">
+		<Text>Beverley</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_30">
+		<Text>Southwell</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_31">
+		<Text>Sherborne</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_32">
+		<Text>Bradford</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_33">
+		<Text>Blackburn</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_34">
+		<Text>Malmesbury</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_35">
+		<Text>Stamford</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_0">
+		<Text>Thomas</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_1">
+		<Text>Anne</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_2">
+		<Text>Jane</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_3">
+		<Text>Edward</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_4">
+		<Text>Catherine</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_5">
+		<Text>Richard</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_6">
+		<Text>Margaret</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_7">
+		<Text>Francis</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_8">
+		<Text>Mary</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_9">
+		<Text>Walter</Text>
+	</Row>
 	</Language_en_US>
 </GameData>

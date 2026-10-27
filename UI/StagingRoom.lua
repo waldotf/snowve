@@ -2028,7 +2028,7 @@ end --]]
 -- this doesn't work for multiple reasons, first is that this loop is broken, second is that it references text keys instead of the result of the text keys, third is that some civs which are not selectable for mp still show up
 
 civilizations = {
-	"Akkad", "Aksum", "America", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Austria", "Ayyubids", "Aztecs"
+	"Akkad", "Aksum", "America", "Anglican England", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Austria", "Ayyubids", "Aztecs"
 	, "Babylon", "Belgium", "Boers", "Bolivia", "Brazil", "Brunei", "Bulgaria", "Burma", "Byzantium"
 	, "California", "Canada", "Carthage", "Celts", "Chile", "China", "Cuba"
 	, "Denmark"

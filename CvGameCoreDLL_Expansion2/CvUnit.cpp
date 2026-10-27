@@ -8903,6 +8903,10 @@ int CvUnit::getGivePoliciesCulture()
 			iValue = kPlayer.GetCultureYieldFromPreviousTurns(GC.getGame().getGameTurn(), iPreviousTurnsToCount);
 		}
 
+		// Trait bonus (Anglican England: +50%)
+		iValue *= (100 + kPlayer.GetPlayerTraits()->GetGreatWriterCultureModifier());
+		iValue /= 100;
+
 		// Modify based on game speed
 		iValue *= GC.getGame().getGameSpeedInfo().getCulturePercent();
 		iValue /= 100;
