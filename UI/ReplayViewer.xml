@@ -231,7 +231,7 @@
 			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="320,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="0,-35" ID="GraphDataSetPulldownNarrow" Hidden="1" />
 			<!-- Religion Yield Comparison: reference player/team and which yields -->
 			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="220,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="325,-35" ID="ReligionComparePulldown" Hidden="1" />
-			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="210,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="550,-35" ID="ReligionYieldsPulldown" Hidden="1" />
+			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="215,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="550,-35" ID="ReligionYieldsPulldown" Hidden="1" />
 			<Label Anchor="L,T" Offset="170,2" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="GraphStartTurnLabel" String="Start: Turn 0" />
 			<Slider ID="GraphStartTurnSlider" Anchor="L,T" Offset="290,3" Length="250" Style="Slider" WheelSteps="10" />
 			<Label Anchor="L,T" Offset="550,2" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="GraphEndTurnLabel" String="End: Turn 0" />
