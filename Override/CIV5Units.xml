@@ -319220,17 +319220,17 @@ Fruitstrike
 		<Row>
 			<ID>371</ID>
 			<Type>COLOR_PLAYER_ANGLICAN_ICON</Type>
-			<Red>1</Red>
-			<Green>1</Green>
-			<Blue>1</Blue>
+			<Red>0.871</Red>
+			<Green>0.698</Green>
+			<Blue>0.251</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<Row>
 			<ID>372</ID>
 			<Type>COLOR_PLAYER_ANGLICAN_BACKGROUND</Type>
-			<Red>0.106</Red>
-			<Green>0.333</Green>
-			<Blue>0.184</Blue>
+			<Red>0.62</Red>
+			<Green>0.06</Green>
+			<Blue>0.47</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 	</Colors>
@@ -319245,7 +319245,7 @@ Fruitstrike
 		</Row>
 	</PlayerColors>
 
-	<!-- Anglican England civ icon: white mitre on Tudor green (/mnt/project-files/art/anglican/make_anglican_icon.py) -->
+	<!-- Anglican England civ icon: gold mitre on bishop's purple (/mnt/project-files/art/anglican/make_anglican_icon.py) -->
 	<IconTextureAtlases>
 		<Row>
 			<Atlas>ANGLICAN_ICON_ATLAS</Atlas>
