@@ -234,6 +234,8 @@
 			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="215,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="550,-35" ID="ReligionYieldsPulldown" Hidden="1" />
 			<!-- Picks the dataset inside a grouped graph, e.g. Happiness -->
 			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="220,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="325,-35" ID="GraphGroupPulldown" Hidden="1" />
+			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="215,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="550,-35" ID="GraphGroupKindPulldown" Hidden="1" />
+			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="440,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="325,-35" ID="GraphGroupPulldownWide" Hidden="1" />
 			<Label Anchor="L,T" Offset="170,2" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="GraphStartTurnLabel" String="Start: Turn 0" />
 			<Slider ID="GraphStartTurnSlider" Anchor="L,T" Offset="290,3" Length="250" Style="Slider" WheelSteps="10" />
 			<Label Anchor="L,T" Offset="550,2" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="GraphEndTurnLabel" String="End: Turn 0" />

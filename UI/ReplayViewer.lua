@@ -1562,21 +1562,36 @@ local g_GraphGroups = {
 			{ Type = "REPLAYDATASET_MILITARYMIGHT",      Name = "Military Might" },
 		},
 	},
+	-- Two pulldowns: the Great Person type, then the kind (dataset = kind Prefix .. member Key).
+	-- There is no Born dataset for Prophets, so that pair shows no data.
 	REPLAYDATASET_GREATPEOPLEGROUP = {
 		Choice = 1,
-		Members = {},	-- filled below
+		Members = {
+			{ Key = "SCIENTISTS", Name = "Scientists" },
+			{ Key = "ENGINEERS",  Name = "Engineers" },
+			{ Key = "MERCHANTS",  Name = "Merchants" },
+			{ Key = "WRITERS",    Name = "Writers" },
+			{ Key = "ARTISTS",    Name = "Artists" },
+			{ Key = "MUSICIANS",  Name = "Musicians" },
+			{ Key = "GENERALS",   Name = "Generals" },
+			{ Key = "ADMIRALS",   Name = "Admirals" },
+			{ Key = "PROPHETS",   Name = "Prophets" },
+		},
+		KindChoice = 1,
+		Kinds = {
+			{ Prefix = "REPLAYDATASET_TOTALNUMOF",  Name = "Total" },
+			{ Prefix = "REPLAYDATASET_NUMOFBOUGHT", Name = "Bought" },
+			{ Prefix = "REPLAYDATASET_NUMOFBORN",   Name = "Born" },
+		},
 	},
 };
 
--- Great People: total, born and bought for each type (prophets are never born)
-for _, gp in ipairs({ "Scientists", "Engineers", "Merchants", "Writers", "Artists", "Musicians", "Generals", "Admirals", "Prophets" }) do
-	local members = g_GraphGroups.REPLAYDATASET_GREATPEOPLEGROUP.Members;
-	local key = string.upper(gp);
-	table.insert(members, { Type = "REPLAYDATASET_TOTALNUMOF" .. key, Name = gp .. ": Total" });
-	if(gp ~= "Prophets") then
-		table.insert(members, { Type = "REPLAYDATASET_NUMOFBORN" .. key, Name = gp .. ": Born" });
+-- Dataset type of a graph group's member (and kind, for two-pulldown groups)
+local function GetGraphGroupDataSet(group, choice, kindChoice)
+	if(group.Kinds ~= nil) then
+		return group.Kinds[kindChoice].Prefix .. group.Members[choice].Key;
 	end
-	table.insert(members, { Type = "REPLAYDATASET_NUMOFBOUGHT" .. key, Name = gp .. ": Bought" });
+	return group.Members[choice].Type;
 end
 
 -- Team-wide graphs: one line per team, drawn from the team's last player
@@ -1609,20 +1624,34 @@ local function ComputeTeamLastPlayerScores(dataSetType)
 	return true;
 end
 
-local function RefreshGraphGroupPulldown(groupType, group)
-	local pulldown = Controls.GraphGroupPulldown;
+-- Fill a pulldown with the names in entries; onPick(i) runs when entry i is clicked
+local function FillGraphGroupPulldown(pulldown, entries, current, onPick)
 	pulldown:ClearEntries();
-	for i, member in ipairs(group.Members) do
+	for i, entry in ipairs(entries) do
 		local controlTable = {};
 		pulldown:BuildEntry( "InstanceOne", controlTable );
-		SetPulldownButtonText(controlTable.Button, pulldown:GetSizeX(), member.Name);
+		SetPulldownButtonText(controlTable.Button, pulldown:GetSizeX(), entry.Name);
 		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
-			group.Choice = i;
-			SetCurrentGraphDataSet(groupType);
+			onPick(i);
 		end);
 	end
 	pulldown:CalculateInternals();
-	SetPulldownButtonText(pulldown:GetButton(), pulldown:GetSizeX(), group.Members[group.Choice].Name);
+	SetPulldownButtonText(pulldown:GetButton(), pulldown:GetSizeX(), entries[current].Name);
+end
+
+local function RefreshGraphGroupPulldowns(groupType, group)
+	-- Groups with one pulldown use the wide one, which spans the rest of the row
+	local pulldown = (group.Kinds ~= nil) and Controls.GraphGroupPulldown or Controls.GraphGroupPulldownWide;
+	FillGraphGroupPulldown(pulldown, group.Members, group.Choice, function(i)
+		group.Choice = i;
+		SetCurrentGraphDataSet(groupType);
+	end);
+	if(group.Kinds ~= nil) then
+		FillGraphGroupPulldown(Controls.GraphGroupKindPulldown, group.Kinds, group.KindChoice, function(i)
+			group.KindChoice = i;
+			SetCurrentGraphDataSet(groupType);
+		end);
+	end
 end
 
 function SetCurrentGraphDataSet(dataSetIndex)
@@ -1645,7 +1674,9 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	local graphPanel = Panels[2];
 	Controls.ReligionComparePulldown:SetHide(not isReligionCompare);
 	Controls.ReligionYieldsPulldown:SetHide(not isReligionCompare);
-	Controls.GraphGroupPulldown:SetHide(group == nil);
+	Controls.GraphGroupPulldown:SetHide(group == nil or group.Kinds == nil);
+	Controls.GraphGroupPulldownWide:SetHide(group == nil or group.Kinds ~= nil);
+	Controls.GraphGroupKindPulldown:SetHide(group == nil or group.Kinds == nil);
 	-- Fractional axis with a fixed top for the cosine (or angle); integer axis otherwise
 	g_GraphFixedTop = nil;
 	if(isReligionCompare and g_ReligionYieldChoices[g_ReligionYieldChoice].Single == nil) then
@@ -1656,8 +1687,8 @@ function SetCurrentGraphDataSet(dataSetIndex)
 		ComputeReligionComparison();
 		graphPanel.CurrentGraphDataSetIndex = RELIGION_COMPARE_SCORE;
 	elseif(group ~= nil) then
-		RefreshGraphGroupPulldown(ds.Type, group);
-		graphPanel.CurrentGraphDataSetIndex = group.Members[group.Choice].Type;
+		RefreshGraphGroupPulldowns(ds.Type, group);
+		graphPanel.CurrentGraphDataSetIndex = GetGraphGroupDataSet(group, group.Choice, group.KindChoice);
 	elseif(g_TeamLastPlayerDataSets[ds.Type] and ComputeTeamLastPlayerScores(ds.Type)) then
 		graphPanel.CurrentGraphDataSetIndex = TEAM_LAST_PLAYER_SCORE;
 	else
@@ -1853,8 +1884,10 @@ function RefreshGraphDataSets()
 	};
 	-- Members of a graph group are reached through the group's entry
 	for _, group in pairs(g_GraphGroups) do
-		for _, member in ipairs(group.Members) do
-			hiddenDataSets[member.Type] = true;
+		for i = 1, #group.Members do
+			for k = 1, (group.Kinds ~= nil and #group.Kinds or 1) do
+				hiddenDataSets[GetGraphGroupDataSet(group, i, k)] = true;
+			end
 		end
 	end
 
