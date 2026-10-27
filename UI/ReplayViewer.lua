@@ -1458,6 +1458,10 @@ local function SetPulldownButtonText(button, width, text)
 	TruncateString(button:GetTextControl(), width - 40, text);
 end
 
+-- Graph name box widths: next to the religion pulldowns, and up to the Messages/Graphs/Maps box
+local GRAPH_DATASET_PULLDOWN_NARROW = 320;
+local GRAPH_DATASET_PULLDOWN_WIDE = 765;
+
 local function RefreshReligionComparePulldowns()
 	-- Default reference: the active player, else the first major player
 	if(g_ReligionCompareRef == nil) then
@@ -1516,11 +1520,18 @@ end
 function SetCurrentGraphDataSet(dataSetIndex)
 
 	local ds = GameInfo.ReplayDataSets[dataSetIndex];
-	local graphDataSetPulldownButton = Controls.GraphDataSetPulldown:GetButton();
-	SetPulldownButtonText(graphDataSetPulldownButton, Controls.GraphDataSetPulldown:GetSizeX(), Locale.ConvertTextKey(ds.Description));
+	local isReligionCompare = (ds.Type == RELIGION_COMPARE_DATASET);
+
+	-- The graph name box shares its row with the religion pulldowns only on the religion graph
+	local graphDataSetPulldown = Controls.GraphDataSetPulldown;
+	local graphDataSetPulldownButton = graphDataSetPulldown:GetButton();
+	local width = isReligionCompare and GRAPH_DATASET_PULLDOWN_NARROW or GRAPH_DATASET_PULLDOWN_WIDE;
+	graphDataSetPulldown:SetSizeX(width);
+	graphDataSetPulldownButton:SetSizeX(width);
+	graphDataSetPulldown:CalculateInternals();
+	SetPulldownButtonText(graphDataSetPulldownButton, width, Locale.ConvertTextKey(ds.Description));
 	
 	local graphPanel = Panels[2];
-	local isReligionCompare = (ds.Type == RELIGION_COMPARE_DATASET);
 	Controls.ReligionComparePulldown:SetHide(not isReligionCompare);
 	Controls.ReligionYieldsPulldown:SetHide(not isReligionCompare);
 	if(isReligionCompare) then
@@ -1727,7 +1738,7 @@ function RefreshGraphDataSets()
 	for i,v in ipairs(graphEntries) do
 		local controlTable = {};
 		graphDataSetPulldown:BuildEntry( "InstanceOne", controlTable );
-		SetPulldownButtonText(controlTable.Button, graphDataSetPulldown:GetSizeX(), v[1]);
+		SetPulldownButtonText(controlTable.Button, GRAPH_DATASET_PULLDOWN_WIDE, v[1]);
 
 		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
 			SetCurrentGraphDataSet(v[2]);
