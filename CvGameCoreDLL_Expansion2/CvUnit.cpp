@@ -5737,6 +5737,9 @@ bool CvUnit::paradrop(int iX, int iY)
 		return false;
 	}
 
+	// Checked before the unit moves, though the answer does not depend on where it stands
+	const bool bTraitCivilianDrop = IsTraitCivilianParadrop();
+
 	changeMoves(-(GC.getMOVE_DENOMINATOR() / 2));
 	setMadeAttack(true);
 
@@ -5760,6 +5763,12 @@ bool CvUnit::paradrop(int iX, int iY)
 			gDLL->GameplayUnitParadrop(pDllUnit.get());
 		}
 		setXY(pPlot->getX(), pPlot->getY(), true, true, false);
+	}
+
+	// A civilian dropped by the trait spends its whole turn on the crossing (Tonga)
+	if(bTraitCivilianDrop)
+	{
+		finishMoves();
 	}
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();

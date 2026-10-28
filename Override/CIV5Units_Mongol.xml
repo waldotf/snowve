@@ -3491,7 +3491,7 @@
 		<Text>Mana of Tumatauenga</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ISLANDS">
-		<Text>Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal land tile.</Text>
+		<Text>Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal land tile. The drop uses the unit's whole turn.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ISLANDS_SHORT">
 		<Text>Voyagers</Text>
