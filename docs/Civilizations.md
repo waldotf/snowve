@@ -2144,7 +2144,7 @@ Tonga has no unique ability. It has two unique buildings instead.
 ### Unique Buildings
 
 #### Mala'e (Replaces: Granary)
-+2 Food if the city is adjacent to at least three coastal tiles.
+Available at Sailing instead of Pottery. +1 Faith. +2 Food and +2 Culture if the city is adjacent to at least three coastal tiles.
 
 #### Langi (Replaces: Stone Works)
 Needs no nearby Stone, Marble or Obsidian. No Happiness. Otherwise the same as the Stone Works (+1 Production, +1 Production from Stone, Marble and Obsidian). +2 Production if the city is adjacent to at least 3 Hills. That bonus is rechecked each turn, and when the building is bought or sold.
