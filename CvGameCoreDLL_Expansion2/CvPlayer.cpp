@@ -62,7 +62,7 @@
 // Version 1 
 //	 * CvPlayer save version reset for expansion pack 2.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 17;
+const int g_CurrentCvPlayerVersion = 18;
 
 //Simply empty check utility.
 bool isEmpty(const char* szString)
@@ -893,6 +893,7 @@ void CvPlayer::uninit()
 	m_iAttackBonusTurns = 0;
 	m_iCultureBonusTurns = 0;
 	m_iTourismBonusTurns = 0;
+	m_aiGreatWriterCultureBoostExpiry.clear();
 	m_iGoldenAgeProgressMeter = 0;
 	m_iGoldenAgeMeterMod = 0;
 	m_iNumGoldenAges = 0;
@@ -10354,7 +10355,7 @@ int CvPlayer::GetCulturePerTurnFromBonusTurnsTimes100() const
 /// Modifier for all Cities' culture
 int CvPlayer::GetJONSCultureCityModifier() const
 {
-	return m_iJONSCultureCityModifier;
+	return m_iJONSCultureCityModifier + GetGreatWriterCultureBoostModifier();
 }
 
 //	--------------------------------------------------------------------------------
@@ -13658,6 +13659,74 @@ int CvPlayer::GetTourismBonusTurns() const
 
 //	--------------------------------------------------------------------------------
 // Set Tourism Bonus for a certain period of time
+/// Culture modifier from this player's Political Treatise boosts that are still running (Anglican England)
+int CvPlayer::GetGreatWriterCultureBoostModifier() const
+{
+	const int iBoostPerTreatise = GetPlayerTraits()->GetGreatWriterCultureBoost();
+	if(iBoostPerTreatise == 0)
+	{
+		return 0;
+	}
+
+	const int iGameTurn = GC.getGame().getGameTurn();
+	int iModifier = 0;
+	for(std::vector<int>::const_iterator it = m_aiGreatWriterCultureBoostExpiry.begin(); it != m_aiGreatWriterCultureBoostExpiry.end(); ++it)
+	{
+		// Boosts are never removed as they run out, so expired ones are simply skipped here
+		if(*it > iGameTurn)
+		{
+			iModifier += iBoostPerTreatise;
+		}
+	}
+
+	return iModifier;
+}
+
+//	--------------------------------------------------------------------------------
+/// A Great Writer wrote a Political Treatise: start another Culture boost, on top of any already running (Anglican England)
+void CvPlayer::DoGreatWriterCultureBoost()
+{
+	CvPlayerTraits* pTraits = GetPlayerTraits();
+	if(pTraits->GetGreatWriterCultureBoost() == 0 || pTraits->GetGreatWriterCultureBoostTurns() <= 0)
+	{
+		return;
+	}
+
+	const int iGameTurn = GC.getGame().getGameTurn();
+
+	// Forget the boosts that have run out, so the list stays short over a long game
+	std::vector<int> aiStillRunning;
+	for(std::vector<int>::const_iterator it = m_aiGreatWriterCultureBoostExpiry.begin(); it != m_aiGreatWriterCultureBoostExpiry.end(); ++it)
+	{
+		if(*it > iGameTurn)
+		{
+			aiStillRunning.push_back(*it);
+		}
+	}
+	m_aiGreatWriterCultureBoostExpiry.swap(aiStillRunning);
+
+	// The trait's duration is the number of turns on Quick speed; slower speeds scale with their Culture rate
+	int iQuickCulturePercent = 67;
+	const GameSpeedTypes eQuickSpeed = (GameSpeedTypes)GC.getInfoTypeForString("GAMESPEED_QUICK", true);
+	if(eQuickSpeed != NO_GAMESPEED)
+	{
+		CvGameSpeedInfo* pkQuickSpeed = GC.getGameSpeedInfo(eQuickSpeed);
+		if(pkQuickSpeed != NULL && pkQuickSpeed->getCulturePercent() > 0)
+		{
+			iQuickCulturePercent = pkQuickSpeed->getCulturePercent();
+		}
+	}
+
+	int iTurns = pTraits->GetGreatWriterCultureBoostTurns() * GC.getGame().getGameSpeedInfo().getCulturePercent() / iQuickCulturePercent;
+	if(iTurns < 1)
+	{
+		iTurns = 1;
+	}
+
+	m_aiGreatWriterCultureBoostExpiry.push_back(iGameTurn + iTurns);
+}
+
+//	--------------------------------------------------------------------------------
 void CvPlayer::ChangeTourismBonusTurns(int iChange)
 {
 	if (iChange != 0)
@@ -24399,6 +24468,16 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_ppiImprovementYieldChange;
 		kStream >> m_ppiResourceYieldChange;
 
+	if(uiVersion >= 18)
+	{
+		int iNumCultureBoosts = 0;
+		kStream >> iNumCultureBoosts;
+		m_aiGreatWriterCultureBoostExpiry.resize(iNumCultureBoosts);
+		for(int iI = 0; iI < iNumCultureBoosts; iI++)
+		{
+			kStream >> m_aiGreatWriterCultureBoostExpiry[iI];
+		}
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -24882,6 +24961,12 @@ void CvPlayer::Write(FDataStream& kStream) const
 
 	kStream << m_ppiImprovementYieldChange;
 	kStream << m_ppiResourceYieldChange;
+
+	kStream << (int)m_aiGreatWriterCultureBoostExpiry.size();
+	for(unsigned int ui = 0; ui < m_aiGreatWriterCultureBoostExpiry.size(); ui++)
+	{
+		kStream << m_aiGreatWriterCultureBoostExpiry[ui];
+	}
 }
 
 //	--------------------------------------------------------------------------------

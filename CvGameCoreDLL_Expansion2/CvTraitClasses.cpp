@@ -92,6 +92,8 @@ CvTraitEntry::CvTraitEntry() :
 	m_iFoodFromChops(0),
 	m_iProdFromChops(0),
 	m_iCivilianParadropRange(0),
+	m_iGreatWriterCultureBoost(0),
+	m_iGreatWriterCultureBoostTurns(0),
 
 	m_eFreeUnitPrereqTech(NO_TECH),
 	m_eCivilianParadropPrereqTech(NO_TECH),
@@ -525,6 +527,18 @@ int CvTraitEntry::GetCivilianParadropRange() const
 TechTypes CvTraitEntry::GetCivilianParadropPrereqTech() const
 {
 	return m_eCivilianParadropPrereqTech;
+}
+
+/// Accessor: percent Culture the empire gains for a few turns when a Great Writer writes a Political Treatise (Anglican England)
+int CvTraitEntry::GetGreatWriterCultureBoost() const
+{
+	return m_iGreatWriterCultureBoost;
+}
+
+/// Accessor: how long one of those boosts lasts, in turns at Quick speed (Anglican England)
+int CvTraitEntry::GetGreatWriterCultureBoostTurns() const
+{
+	return m_iGreatWriterCultureBoostTurns;
 }
 
 /// Accessor: modifier for beaker bonus towards unresearched tech upon killing unit from that tech
@@ -1117,6 +1131,8 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_iFoodFromChops						= kResults.GetInt("FoodFromChops");
 	m_iProdFromChops						= kResults.GetInt("ProdFromChops");
 	m_iCivilianParadropRange				= kResults.GetInt("CivilianParadropRange");
+	m_iGreatWriterCultureBoost				= kResults.GetInt("GreatWriterCultureBoost");
+	m_iGreatWriterCultureBoostTurns			= kResults.GetInt("GreatWriterCultureBoostTurns");
 
 	const char* szTextVal = NULL;
 	szTextVal = kResults.GetText("FreeUnit");
@@ -1623,6 +1639,11 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_iHappinessPerReligion += trait->GetHappinessPerReligion(); // NQMP GJS - New Ottoman UA
 			m_iGreatWriterCultureModifier += trait->GetGreatWriterCultureModifier();
 			m_iCivilianParadropRange += trait->GetCivilianParadropRange();
+			m_iGreatWriterCultureBoost += trait->GetGreatWriterCultureBoost();
+			if(trait->GetGreatWriterCultureBoostTurns() > m_iGreatWriterCultureBoostTurns)
+			{
+				m_iGreatWriterCultureBoostTurns = trait->GetGreatWriterCultureBoostTurns();
+			}
 			if(trait->GetCivilianParadropPrereqTech() != NO_TECH)
 			{
 				m_eCivilianParadropPrereqTech = trait->GetCivilianParadropPrereqTech();
@@ -1911,6 +1932,8 @@ void CvPlayerTraits::Reset()
 	m_iGreatWriterCultureModifier = 0;
 	m_iCivilianParadropRange = 0;
 	m_eCivilianParadropPrereqTech = NO_TECH;
+	m_iGreatWriterCultureBoost = 0;
+	m_iGreatWriterCultureBoostTurns = 0;
 	m_iUnresearchedTechBonusFromKills = 0;
 	m_iExtraFoundedCityTerritoryClaimRange = 0;
 	m_iFreeSocialPoliciesPerEra = 0;
@@ -3252,13 +3275,19 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 		kStream >> m_iCivilianParadropRange;
 		kStream >> m_eCivilianParadropPrereqTech;
 	}
+
+	if (uiVersion >= 21)
+	{
+		kStream >> m_iGreatWriterCultureBoost;
+		kStream >> m_iGreatWriterCultureBoostTurns;
+	}
 }
 
 /// Serialization write
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-	uint uiVersion = 20;
+	uint uiVersion = 21;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -3430,6 +3459,9 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 
 	kStream << m_iCivilianParadropRange;
 	kStream << m_eCivilianParadropPrereqTech;
+
+	kStream << m_iGreatWriterCultureBoost;
+	kStream << m_iGreatWriterCultureBoostTurns;
 }
 
 // PRIVATE METHODS

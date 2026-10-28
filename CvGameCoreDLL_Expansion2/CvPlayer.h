@@ -697,6 +697,9 @@ public:
 	void ChangeAttackBonusTurns(int iChange);
 	int GetCultureBonusTurns() const;
 	void ChangeCultureBonusTurns(int iChange);
+
+	int GetGreatWriterCultureBoostModifier() const;
+	void DoGreatWriterCultureBoost();
 	int GetTourismBonusTurns() const;
 	void ChangeTourismBonusTurns(int iChange);
 
@@ -1850,6 +1853,10 @@ protected:
 	FAutoVariable<int, CvPlayer> m_iAdvancedStartPoints;
 	FAutoVariable<int, CvPlayer> m_iAttackBonusTurns;
 	int m_iCultureBonusTurns;
+	// Game turn each of this player's Political Treatise Culture boosts runs out on (Anglican England).
+	// Plain vector rather than a sync archive variable: it only ever changes when a Great Writer is
+	// expended, which every client runs from the same game event.
+	std::vector<int> m_aiGreatWriterCultureBoostExpiry;
 	int m_iTourismBonusTurns;
 	FAutoVariable<int, CvPlayer> m_iGoldenAgeProgressMeter;
 	FAutoVariable<int, CvPlayer> m_iGoldenAgeMeterMod;

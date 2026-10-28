@@ -185,7 +185,9 @@ Unique Settler replacement. Only The United States may build it. Ignores terrain
 **Leader**: Henry VIII
 
 ### Unique Ability: Book of Common Prayer
-Great Writers give 50% more Culture when they write a Political Treatise. This applies to Great Writers you were gifted as well as ones you generated.
+When a Great Writer writes a Political Treatise, every one of your cities produces +25% Culture for the next 5 turns.
+Boosts stack: writing three treatises in the same turn gives +75% Culture for 5 turns, and a treatise written while an earlier boost is still running adds to it without cutting it short.
+The 5 turns are counted at Quick speed; slower game speeds run proportionally longer. This applies to Great Writers you were gifted as well as ones you generated.
 
 ### Unique Building
 

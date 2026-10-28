@@ -114,6 +114,8 @@ public:
 	int GetGreatWriterCultureModifier() const;
 	int GetCivilianParadropRange() const;
 	TechTypes GetCivilianParadropPrereqTech() const;
+	int GetGreatWriterCultureBoost() const;
+	int GetGreatWriterCultureBoostTurns() const;
 	int GetUnresearchedTechBonusFromKills() const;
 	int GetExtraFoundedCityTerritoryClaimRange() const;
 	int GetFreeSocialPoliciesPerEra() const;
@@ -286,6 +288,8 @@ protected:
 	int m_iFoodFromChops;
 	int m_iProdFromChops;
 	int m_iCivilianParadropRange;
+	int m_iGreatWriterCultureBoost;
+	int m_iGreatWriterCultureBoostTurns;
 
 	TechTypes m_eFreeUnitPrereqTech;
 	TechTypes m_eCivilianParadropPrereqTech;
@@ -657,6 +661,16 @@ public:
 	TechTypes GetCivilianParadropPrereqTech() const
 	{
 		return m_eCivilianParadropPrereqTech;
+	};
+	// Culture the empire gains for a few turns each time a Great Writer writes a Political Treatise (Anglican England)
+	int GetGreatWriterCultureBoost() const
+	{
+		return m_iGreatWriterCultureBoost;
+	};
+	// How long one of those boosts lasts, in turns at Quick speed
+	int GetGreatWriterCultureBoostTurns() const
+	{
+		return m_iGreatWriterCultureBoostTurns;
 	};
 	int GetUnresearchedTechBonusFromKills() const
 	{
@@ -1076,6 +1090,8 @@ private:
 	TechTypes m_eFreeUnitPrereqTech;
 	int m_iCivilianParadropRange;
 	TechTypes m_eCivilianParadropPrereqTech;
+	int m_iGreatWriterCultureBoost;
+	int m_iGreatWriterCultureBoostTurns;
 	ImprovementTypes m_eCombatBonusImprovement;
 	BuildingTypes m_eFreeBuilding;
 	BuildingTypes m_eFreeCapitalBuilding;

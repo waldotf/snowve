@@ -8968,6 +8968,9 @@ bool CvUnit::givePolicies()
 		// Refresh - we might get to pick a policy this turn
 	}
 
+	// Anglican England: the treatise also boosts the whole empire's Culture for a few turns
+	kPlayer.DoGreatWriterCultureBoost();
+
 	// Free policies
 	int iFreePolicies = m_pUnitInfo->GetFreePolicies();
 	if (iFreePolicies != 0)
