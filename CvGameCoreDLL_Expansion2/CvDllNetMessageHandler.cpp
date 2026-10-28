@@ -225,10 +225,6 @@ void CvDllNetMessageHandler::ResponseDestroyUnit(PlayerTypes ePlayer, int iUnitI
 		game.setHasReceivedFirstMission(true);
 		game.setMPOrderedMoveOnTurnLoading(false);
 	}
-	float t1;
-	float t2;
-	game.GetTurnTimerData(t1, t2);
-	//SLOG("%f %f RESPONSE destroy unit player: %d unitID: %d", t1, t2, (int)ePlayer, iUnitID);
 
 	if(pkUnit)
 	{
@@ -260,10 +256,6 @@ void CvDllNetMessageHandler::ResponseDoCommand(PlayerTypes ePlayer, int iUnitID,
 		game.setHasReceivedFirstMission(true);
 		game.setMPOrderedMoveOnTurnLoading(false);
 	}
-	float t1;
-	float t2;
-	game.GetTurnTimerData(t1, t2);
-	//SLOG("%f %f RESPONSE push mission player: %d unitID: %d", t1, t2, (int)ePlayer, iUnitID);
 
 	if(pkUnit != NULL)
 	{
@@ -828,10 +820,6 @@ void CvDllNetMessageHandler::ResponsePushMission(PlayerTypes ePlayer, int iUnitI
 		game.setHasReceivedFirstMission(true);
 		game.setMPOrderedMoveOnTurnLoading(false);
 	}
-	float t1;
-	float t2;
-	game.GetTurnTimerData(t1, t2);
-	//SLOG("%f %f RESPONSE push mission player: %d unitID: %d", t1, t2, (int)ePlayer, iUnitID);
 	if (eMission == CvTypes::getMISSION_PARADROP())
 		eMission = (MissionTypes)-2;
 	if(pkUnit != NULL)

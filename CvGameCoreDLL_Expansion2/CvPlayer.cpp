@@ -4427,25 +4427,24 @@ void CvPlayer::doTurnPostDiplomacy()
 				int iLoop = 0;
 				for(CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 				{
-					const OrderData* pOrderNode = pLoopCity->headOrderQueueNode();
-					int iData1 = -1;
-					if(pLoopCity->isProductionBuilding())
-					{
-						if(pOrderNode != NULL)
-						{
-							iData1 = pOrderNode->iData1;
-						}
-
-					const BuildingTypes eBuilding = (BuildingTypes)iData1;
-					SetNumBuildingClassesBeingBuilt(eBuilding, GetNumBuildingClassesBeingBuilt(eBuilding)+1);
-					}
-
 					// A city with an empty production queue has no head node (Sentry SNOWVE-H0, -H3).
-					if(pOrderNode != NULL && pOrderNode->eOrderType == ORDER_TRAIN)
+					// Both branches test the node read here rather than calling isProductionBuilding(),
+					// which re-reads the head of the queue: when the two reads disagreed, iData1 stayed
+					// -1 and indexed m_paiBuildingClassesBeingBuilt at -1 -- an out-of-bounds read and
+					// write, which is worse than the null dereference it replaced.
+					const OrderData* pOrderNode = pLoopCity->headOrderQueueNode();
+					if(pOrderNode != NULL)
 					{
-						iData1 = pOrderNode->iData1;
-						const UnitTypes eUnit = (UnitTypes)iData1;
-						SetNumUnitClassesBeingBuilt(eUnit, GetNumUnitClassesBeingBuilt(eUnit)+1);
+						if(pOrderNode->eOrderType == ORDER_CONSTRUCT)
+						{
+							const BuildingTypes eBuilding = (BuildingTypes)pOrderNode->iData1;
+							SetNumBuildingClassesBeingBuilt(eBuilding, GetNumBuildingClassesBeingBuilt(eBuilding)+1);
+						}
+						else if(pOrderNode->eOrderType == ORDER_TRAIN)
+						{
+							const UnitTypes eUnit = (UnitTypes)pOrderNode->iData1;
+							SetNumUnitClassesBeingBuilt(eUnit, GetNumUnitClassesBeingBuilt(eUnit)+1);
+						}
 					}
 				}
 			}
@@ -17401,13 +17400,6 @@ void CvPlayer::setTurnActiveForPbem(bool bActive)
 //	--------------------------------------------------------------------------------
 void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 {
-	float t1;
-	float t2;
-	GC.getGame().GetTurnTimerData(t1, t2);
-	if (isHuman() && isAlive())
-	{
-		//SLOG("%f %f setTurnActive player: %d bNewValue: %d bDoTurn: %d", t1, t2, GetID(), bNewValue ? 1 : 0, bDoTurn ? 1 : 0);
-	}
 	if(isTurnActive() != bNewValue)
 	{
 		m_bTurnActive = bNewValue;
