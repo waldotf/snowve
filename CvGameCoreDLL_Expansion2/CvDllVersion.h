@@ -22,6 +22,6 @@ static const GUID CIV5_XP2_DLL_GUID =
 // Sentry's release normally comes from the SNOWVE_VERSION define in Override/CIV5Units.xml. This is
 // only the fallback for events sent before the game database loads, and the version the game itself
 // is told. Rebuilds are told apart automatically by the dll_build tag (see CvSentry.cpp).
-static const char* CIV5_XP2_DLL_VERSION = "8.0.1";
+static const char* CIV5_XP2_DLL_VERSION = "8.4.0";
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
