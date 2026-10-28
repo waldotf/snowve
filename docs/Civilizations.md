@@ -2138,8 +2138,9 @@ Unique Anti-Aircraft Gun with 3 Intercept range.
 ## Tonga
 **Leader**: 'Aho'eitu
 
-### Unique Ability: Two Unique Buildings
-Tonga has no unique ability. It has two unique buildings instead.
+### Unique Ability: Voyagers
+Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal land tile. As with a paratrooper, the unit must not have moved yet that turn, and the drop costs half its movement.
+Every non-combat land unit qualifies, Settlers and Workers included.
 
 ### Unique Buildings
 

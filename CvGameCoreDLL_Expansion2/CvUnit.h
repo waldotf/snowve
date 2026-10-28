@@ -270,6 +270,7 @@ public:
 	bool canNuke(const CvPlot* pPlot) const;
 	bool canNukeAt(const CvPlot* pPlot, int iX, int iY) const;
 
+	bool IsTraitCivilianParadrop() const;
 	bool canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const;
 	bool canParadropAt(const CvPlot* pPlot, int iX, int iY) const;
 	bool paradrop(int iX, int iY);

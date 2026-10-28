@@ -261940,6 +261940,9 @@ Fruitstrike
 		<Column name="SameTypeProductionModifier" type="int" default="0"/>
 		<Column name="FoodFromChops" type="int" default="0"/>
 		<Column name="ProdFromChops" type="int" default="0"/>
+		<!-- Tonga: civilian units can be dropped this many tiles onto coastal land, once CivilianParadropPrereqTech is in -->
+		<Column name="CivilianParadropRange" type="integer" default="0"/>
+		<Column name="CivilianParadropPrereqTech" type="text" default="NULL"/>
 	</Table>
 	<Traits>
 		<Delete />
@@ -271293,6 +271296,8 @@ Fruitstrike
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<CivilianParadropRange>5</CivilianParadropRange>
+			<CivilianParadropPrereqTech>TECH_SAILING</CivilianParadropPrereqTech>
 		</Row>
 		<Row>
 			<ID>101</ID>

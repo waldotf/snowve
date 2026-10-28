@@ -91,8 +91,10 @@ CvTraitEntry::CvTraitEntry() :
 	m_iSameTypeProductionModifier(0),
 	m_iFoodFromChops(0),
 	m_iProdFromChops(0),
+	m_iCivilianParadropRange(0),
 
 	m_eFreeUnitPrereqTech(NO_TECH),
+	m_eCivilianParadropPrereqTech(NO_TECH),
 	m_eFreeBuilding(NO_BUILDING),
 
 	m_eFreeCapitalBuilding(NO_BUILDING),
@@ -511,6 +513,18 @@ int CvTraitEntry::GetHappinessPerReligion() const
 int CvTraitEntry::GetGreatWriterCultureModifier() const
 {
 	return m_iGreatWriterCultureModifier;
+}
+
+/// Accessor: range at which this civ's civilian units can be dropped onto coastal land, 0 if they cannot (Tonga)
+int CvTraitEntry::GetCivilianParadropRange() const
+{
+	return m_iCivilianParadropRange;
+}
+
+/// Accessor: tech the civilian drop waits for, NO_TECH if it needs none (Tonga)
+TechTypes CvTraitEntry::GetCivilianParadropPrereqTech() const
+{
+	return m_eCivilianParadropPrereqTech;
 }
 
 /// Accessor: modifier for beaker bonus towards unresearched tech upon killing unit from that tech
@@ -1102,6 +1116,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_iSameTypeProductionModifier			= kResults.GetInt("SameTypeProductionModifier");
 	m_iFoodFromChops						= kResults.GetInt("FoodFromChops");
 	m_iProdFromChops						= kResults.GetInt("ProdFromChops");
+	m_iCivilianParadropRange				= kResults.GetInt("CivilianParadropRange");
 
 	const char* szTextVal = NULL;
 	szTextVal = kResults.GetText("FreeUnit");
@@ -1114,6 +1129,12 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	if(szTextVal)
 	{
 		m_eFreeUnitPrereqTech = (TechTypes)GC.getInfoTypeForString(szTextVal, true);
+	}
+
+	szTextVal = kResults.GetText("CivilianParadropPrereqTech");
+	if(szTextVal)
+	{
+		m_eCivilianParadropPrereqTech = (TechTypes)GC.getInfoTypeForString(szTextVal, true);
 	}
 
 	//// CMP DLL THING
@@ -1601,6 +1622,11 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_iExtraSpies += trait->GetExtraSpies();
 			m_iHappinessPerReligion += trait->GetHappinessPerReligion(); // NQMP GJS - New Ottoman UA
 			m_iGreatWriterCultureModifier += trait->GetGreatWriterCultureModifier();
+			m_iCivilianParadropRange += trait->GetCivilianParadropRange();
+			if(trait->GetCivilianParadropPrereqTech() != NO_TECH)
+			{
+				m_eCivilianParadropPrereqTech = trait->GetCivilianParadropPrereqTech();
+			}
 			m_iUnresearchedTechBonusFromKills += trait->GetUnresearchedTechBonusFromKills();
 			m_iExtraFoundedCityTerritoryClaimRange += trait->GetExtraFoundedCityTerritoryClaimRange();
 			m_iFreeSocialPoliciesPerEra += trait->GetFreeSocialPoliciesPerEra();
@@ -1883,6 +1909,8 @@ void CvPlayerTraits::Reset()
 	m_iExtraSpies = 0;
 	m_iHappinessPerReligion = 0; // NQMP GJS - New Ottoman UA
 	m_iGreatWriterCultureModifier = 0;
+	m_iCivilianParadropRange = 0;
+	m_eCivilianParadropPrereqTech = NO_TECH;
 	m_iUnresearchedTechBonusFromKills = 0;
 	m_iExtraFoundedCityTerritoryClaimRange = 0;
 	m_iFreeSocialPoliciesPerEra = 0;
@@ -3218,13 +3246,19 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 	{
 		m_aUniqueLuxuryAreas.clear();
 	}
+
+	if (uiVersion >= 20)
+	{
+		kStream >> m_iCivilianParadropRange;
+		kStream >> m_eCivilianParadropPrereqTech;
+	}
 }
 
 /// Serialization write
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-	uint uiVersion = 19;
+	uint uiVersion = 20;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -3393,6 +3427,9 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	{
 		kStream << m_aUniqueLuxuryAreas[iI];
 	}
+
+	kStream << m_iCivilianParadropRange;
+	kStream << m_eCivilianParadropPrereqTech;
 }
 
 // PRIVATE METHODS

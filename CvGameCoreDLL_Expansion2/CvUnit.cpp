@@ -5564,6 +5564,32 @@ bool CvUnit::canNukeAt(const CvPlot* pPlot, int iX, int iY) const
 }
 
 //	--------------------------------------------------------------------------------
+/// Can this unit be dropped because its owner's trait drops civilians (Tonga)?
+bool CvUnit::IsTraitCivilianParadrop() const
+{
+	VALIDATE_OBJECT
+	// Civilians only: anything that can fight keeps whatever drop range its promotions gave it.
+	if(IsCombatUnit() || GetBaseRangedCombatStrength() > 0 || getDomainType() != DOMAIN_LAND)
+	{
+		return false;
+	}
+
+	CvPlayerTraits* pTraits = GET_PLAYER(getOwner()).GetPlayerTraits();
+	if(pTraits->GetCivilianParadropRange() <= 0)
+	{
+		return false;
+	}
+
+	const TechTypes ePrereqTech = pTraits->GetCivilianParadropPrereqTech();
+	if(ePrereqTech != NO_TECH && !GET_TEAM(getTeam()).GetTeamTechs()->HasTech(ePrereqTech))
+	{
+		return false;
+	}
+
+	return true;
+}
+
+//	--------------------------------------------------------------------------------
 bool CvUnit::canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const
 {
 	VALIDATE_OBJECT
@@ -5668,6 +5694,12 @@ bool CvUnit::canParadropAt(const CvPlot* pPlot, int iX, int iY) const
 	}
 
 	if(plotDistance(pPlot->getX(), pPlot->getY(), iX, iY) > getDropRange())
+	{
+		return false;
+	}
+
+	// A civilian dropped by the trait lands on coastal land only (Tonga)
+	if(IsTraitCivilianParadrop() && !pTargetPlot->isCoastalLand())
 	{
 		return false;
 	}
@@ -19298,6 +19330,16 @@ bool CvUnit::isSuicide() const
 int CvUnit::getDropRange() const
 {
 	VALIDATE_OBJECT
+	// Tonga's civilians have no drop promotion; their range comes from the trait.
+	if(IsTraitCivilianParadrop())
+	{
+		const int iTraitRange = GET_PLAYER(getOwner()).GetPlayerTraits()->GetCivilianParadropRange();
+		if(iTraitRange > m_iDropRange)
+		{
+			return iTraitRange;
+		}
+	}
+
 	return m_iDropRange;
 }
 

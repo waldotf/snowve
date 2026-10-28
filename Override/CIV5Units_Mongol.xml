@@ -3491,10 +3491,10 @@
 		<Text>Mana of Tumatauenga</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ISLANDS">
-		<Text>No unique ability. Tonga has two unique buildings instead: the Mala'e and the Langi.</Text>
+		<Text>Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal land tile.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ISLANDS_SHORT">
-		<Text>Two Unique Buildings</Text>
+		<Text>Voyagers</Text>
 	</Row>
 		<!-- Other -->
 		

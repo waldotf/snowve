@@ -112,6 +112,8 @@ public:
 	int GetExtraSpies() const;
 	int GetHappinessPerReligion() const; // NQMP GJS - New Ottoman UA
 	int GetGreatWriterCultureModifier() const;
+	int GetCivilianParadropRange() const;
+	TechTypes GetCivilianParadropPrereqTech() const;
 	int GetUnresearchedTechBonusFromKills() const;
 	int GetExtraFoundedCityTerritoryClaimRange() const;
 	int GetFreeSocialPoliciesPerEra() const;
@@ -283,8 +285,10 @@ protected:
 	int m_iSameTypeProductionModifier;
 	int m_iFoodFromChops;
 	int m_iProdFromChops;
+	int m_iCivilianParadropRange;
 
 	TechTypes m_eFreeUnitPrereqTech;
+	TechTypes m_eCivilianParadropPrereqTech;
 	ImprovementTypes m_eCombatBonusImprovement;
 	BuildingTypes m_eFreeBuilding;
 	BuildingTypes m_eFreeCapitalBuilding;
@@ -643,6 +647,16 @@ public:
 	int GetGreatWriterCultureModifier() const
 	{
 		return m_iGreatWriterCultureModifier;
+	};
+	// Range at which this player's civilians can be dropped, 0 if they cannot (Tonga)
+	int GetCivilianParadropRange() const
+	{
+		return m_iCivilianParadropRange;
+	};
+	// Tech the civilian drop waits for, NO_TECH if it needs none
+	TechTypes GetCivilianParadropPrereqTech() const
+	{
+		return m_eCivilianParadropPrereqTech;
 	};
 	int GetUnresearchedTechBonusFromKills() const
 	{
@@ -1060,6 +1074,8 @@ private:
 	UnitTypes m_eCampGuardType;
 	unsigned int m_uiFreeUnitIndex;
 	TechTypes m_eFreeUnitPrereqTech;
+	int m_iCivilianParadropRange;
+	TechTypes m_eCivilianParadropPrereqTech;
 	ImprovementTypes m_eCombatBonusImprovement;
 	BuildingTypes m_eFreeBuilding;
 	BuildingTypes m_eFreeCapitalBuilding;
