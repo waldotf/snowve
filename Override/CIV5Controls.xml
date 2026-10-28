@@ -5137,6 +5137,8 @@
 		<Column name="River" type="boolean" default="0" />
 		<Column name="EnemyRoute" type="boolean" default="0" />
 		<Column name="EnemyRouteAura" type="boolean" default="0" />
+		<!-- Quebec: percent off the Gold cost of buying the tile this unit stands on (CvCity::GetBuyPlotCost) -->
+		<Column name="StandingPlotBuyCostDiscount" type="integer" default="0" />
 		<Column name="RivalTerritory" type="boolean" default="0" />
 		<Column name="MustSetUpToRangedAttack" type="boolean" default="0" />
 		<Column name="RangedSupportFire" type="boolean" default="0" />
@@ -44945,6 +44947,20 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_TRENCH_CROSSER</PediaEntry>
 			<IgnoreTerrainCostExceptRivers>true</IgnoreTerrainCostExceptRivers>
+			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
+		<!-- Champlain (Quebec, Unit_FreePromotions): tiles he stands on are half price to buy.
+		     Needs StandingPlotBuyCostDiscount in the DLL (CvCity::GetBuyPlotCost). -->
+		<Row>
+			<ID>323</ID>
+			<Type>PROMOTION_CHAMPLAIN</Type>
+			<Description>TXT_KEY_PROMOTION_CHAMPLAIN</Description>
+			<Help>TXT_KEY_PROMOTION_CHAMPLAIN_HELP</Help>
+			<PortraitIndex>9</PortraitIndex>
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_CHAMPLAIN</PediaEntry>
+			<StandingPlotBuyCostDiscount>50</StandingPlotBuyCostDiscount>
 			<CannotBeChosen>true</CannotBeChosen>
 		</Row>
 	</UnitPromotions>

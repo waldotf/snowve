@@ -92,29 +92,30 @@ This document provides comprehensive information about the civilizations availab
 83. [Polynesia](#polynesia)
 84. [Portugal](#portugal)
 85. [Prussia](#prussia)
-86. [Romania](#romania)
-87. [Rome](#rome)
-88. [Russia](#russia)
-89. [Scotland](#scotland)
-90. [Shoshone](#shoshone)
-91. [Siam](#siam)
-92. [Sioux](#sioux)
-93. [Songhai](#songhai)
-94. [Spain](#spain)
-95. [Sumeria](#sumeria)
-96. [Sweden](#sweden)
-97. [Switzerland](#switzerland)
-98. [The UAE](#the-uae)
-99. [Tibet](#tibet)
-100. [Timurids](#timurids)
-101. [Tonga](#tonga)
-102. [Turkey](#turkey)
-103. [Ukraine](#ukraine)
-104. [Venice](#venice)
-105. [Vietnam](#vietnam)
-106. [Wales](#wales)
-107. [Zimbabwe](#zimbabwe)
-108. [Zulus](#zulus)
+86. [Quebec](#quebec)
+87. [Romania](#romania)
+88. [Rome](#rome)
+89. [Russia](#russia)
+90. [Scotland](#scotland)
+91. [Shoshone](#shoshone)
+92. [Siam](#siam)
+93. [Sioux](#sioux)
+94. [Songhai](#songhai)
+95. [Spain](#spain)
+96. [Sumeria](#sumeria)
+97. [Sweden](#sweden)
+98. [Switzerland](#switzerland)
+99. [The UAE](#the-uae)
+100. [Tibet](#tibet)
+101. [Timurids](#timurids)
+102. [Tonga](#tonga)
+103. [Turkey](#turkey)
+104. [Ukraine](#ukraine)
+105. [Venice](#venice)
+106. [Vietnam](#vietnam)
+107. [Wales](#wales)
+108. [Zimbabwe](#zimbabwe)
+109. [Zulus](#zulus)
 
 ---
 
@@ -1836,6 +1837,28 @@ Receives a second attack, unlike the Rifleman it replaces.
 
 ---
 
+## Quebec
+**Leader**: Rene Levesque
+
+### Unique Ability: Company of One Hundred Associates
+Every 100 Gold invested in one of your cities gives that city +1 Culture and +1 Gold.
+Only Gold spent on the city itself counts: purchasing units, buildings and projects, hurrying production, and buying tiles. Each city keeps its own running total, so Gold left over waits for that city’s next purchase, and Gold spent on upgrades, City-State gifts or deals does not count at all.
+
+### Unique Building
+
+#### Cabane à Sucre (Replaces: Brewery)
+Available at Engineering. +2 Gold, +1 Happiness, and +2 Gold from Wine, Salt, Coffee and Tea. +1 Food and +1 Gold from every Lumbermill worked by the city.
+
+### Unique Unit
+
+#### Champlain (Replaces: Scout)
+Ignores terrain costs. While he stands on a tile, that tile costs half as much Gold to buy.
+
+
+---
+
+---
+
 ## Romania
 **Leader**: Carol I
 
@@ -2303,5 +2326,5 @@ Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a fi
 
 ## Notes
 
-- **Total Civilizations**: 108 playable civilizations.
+- **Total Civilizations**: 109 playable civilizations.
 - **Source**: last checked against the game on 26 October 2026.

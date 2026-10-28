@@ -144158,6 +144158,251 @@ The ship has weather'd every rack; the prize we sought is won."
 	<Row Tag="TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_SHORT_DESC">
 		<Text>Book of Common Prayer</Text>
 	</Row>
+	<!-- Quebec (Rene Levesque) -->
+	<Row Tag="TXT_KEY_CIV_ROC_QUEBEC_DESC">
+      <Text>Province of Quebec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_1">
+      <Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_10">
+      <Text>Canadian Confederation</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_2">
+      <Text>Climate and Terrain</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_3">
+      <Text>Indigenous Peoples and European Exploration</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_4">
+      <Text>New France</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_5">
+      <Text>Seven Years' War and Capitulation of New Francel</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_6">
+      <Text>Quebec Act</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_7">
+      <Text>Effects of the American Revolution</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_8">
+      <Text>Separation of the Province of Quebec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_9">
+      <Text>Patriotes' Rebellion in Lower Canada</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_1">
+      <Text>Quebec is a province in east-central Canada. It is the only Canadian province that has a predominantly French-speaking population, and the only one to have French as its sole provincial official language.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_10">
+      <Text>In the 1860s, the delegates from the colonies of British North America (Canada, New Brunswick, Nova Scotia, Prince Edward Island, and Newfoundland) met in a series of conferences to discuss self-governing status for a new confederation. The first Charlottetown Conference took place in Charlottetown, Prince Edward Island, followed by the Quebec Conference in Quebec City which led to a delegation going to London, Britain, to put forth a proposal for a national union.[NEWLINE][NEWLINE]As a result of those deliberations, in 1867 the Parliament of the United Kingdom passed the British North America Acts, providing for the Confederation of most of these provinces. The former Province of Canada was divided into its two previous parts as the provinces of Ontario (Upper Canada) and Quebec (Lower Canada). New Brunswick and Nova Scotia joined Ontario and Quebec in the new Dominion of Canada. The other provinces then joined the Confederation, one after the other: Manitoba and the Northwest Territories in 1870, British Columbia in 1871, Prince Edward Island in 1873, Yukon in 1898, Alberta and Saskatchewan in 1905, Newfoundland in 1949 and finally Nunavut in 1999.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_2">
+      <Text>Located in the eastern part of Canada, and (from a historical and political perspective) part of Central Canada, Quebec occupies a territory nearly three times the size of France or Texas, most of which is very sparsely populated. Its topography is very different from one region to another due to the varying composition of the ground, the climate (latitude and altitude), and the proximity to water. The Saint Lawrence Lowland (south) and the Canadian Shield (north) are the two main topographic regions, and are radically different.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_3">
+      <Text>At the time of first European contact and later colonization, Algonquian, Iroquois and Inuit nations controlled what is now Quebec. Their lifestyles and cultures reflected the land on which they lived. Algonquians organized into seven political entities lived nomadic lives based on hunting, gathering, and fishing in the rugged terrain of the Canadian Shield: (James Bay Cree, Innu, Algonquins) and Appalachian Mountains (Mi'kmaq, Abenaki). St. Lawrence Iroquoians, a branch of the Iroquois, lived more settled lives, growing corn, beans and squash in the fertile soils of the St. Lawrence Valley. They appear to have been later supplanted by the Mohawk nation. The Inuit continue to fish and hunt whale and seal in the harsh Arctic climate along the coasts of Hudson and Ungava Bay. These people traded fur and food and sometimes warred with each other.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_4">
+      <Text>Around 1522–1523, the Italian navigator Giovanni da Verrazzano persuaded King Francis I of France to commission an expedition to find a western route to Cathay (China). In 1534, Jacques Cartier planted a cross in the Gaspé Peninsula and claimed the land in the name of King Francis I. It was the first province of New France. However, initial French attempts at settling the region met with failure. French fishing fleets, however, continued to sail to the Atlantic coast and into the St. Lawrence River, making alliances with First Nations that would become important once France began to occupy the land.[NEWLINE][NEWLINE]Samuel de Champlain was part of a 1603 expedition from France that travelled into the St. Lawrence River. In 1608, he returned as head of an exploration party and founded Quebec City with the intention of making the area part of the French colonial empire. Champlain's Habitation de Québec, built as a permanent fur trading outpost, was where he would forge a trading, and ultimately a military alliance, with the Algonquin and Huron nations. First Nations traded their furs for many French goods such as metal objects, guns, alcohol, and clothing.[NEWLINE][NEWLINE]Coureurs des bois, voyageurs and Catholic missionaries used river canoes to explore the interior of the North American continent. They establishing fur trading forts on the Great Lakes (Étienne Brûlé 1615), Hudson Bay (Radisson and Groseilliers 1659–60), Ohio River and Mississippi River (La Salle 1682), as well as the Saskatchewan River and Missouri River (de la Verendrye 1734–1738)[NEWLINE][NEWLINE]After 1627, King Louis XIII of France allowed the Company of New France to introduced the seigneurial system and forbade settlement in New France by anyone other than Roman Catholics. New France became a Royal Province in 1663 under King Louis XIV of France with a Sovereign Council that included intendant Jean Talon. The population grew slowly under French rule, thus remained relatively low as growth was largely achieved through natural births, rather than by immigration. To encourage population growth and to redress the severe imbalance between single men and women, King Louis XIV sponsored the passage of approximately 800 young French women (known as les filles du roi) to the colony. Most of the French were farmers ("Canadiens" or "Habitants"), and the rate of population growth among the settlers themselves was very high.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_5">
+      <Text>Authorities in New France became more aggressive in their efforts to expel British traders and colonists from the Ohio Valley. They began construction of a series of fortifications to protect the area. In 1754, George Washington launched a surprise attack on a group of Canadien soldiers sleeping in the early morning hours. It came at a time when no declaration of war had been issued by either country. This frontier aggression known as the Jumonville affair set the stage for the French and Indian War (a US designation; in Canada it is usually referred to as the Seven Years' War, although French Canadians often call it La guerre de la Conquête ["The War of Conquest"]) in North America. By 1756, France and Britain were battling the Seven Years' War worldwide. In 1758, the British mounted an attack on New France by sea and took the French fort at Louisbourg.[NEWLINE][NEWLINE]On September 13, 1759, the British forces of General James Wolfe defeated those of French General Louis-Joseph de Montcalm on the Plains of Abraham outside Quebec City. With the exception of the small islands of Saint Pierre and Miquelon, located off the coast of Newfoundland, France ceded its North American possessions to Great Britain through the Treaty of Paris (1763) in favour of gaining the island of Guadeloupe for its then-lucrative sugar cane industry. The British Royal Proclamation of 1763 renamed Canada (part of New France) as the Province of Quebec.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_6">
+      <Text>With unrest growing in the colonies to the south, which would one day grow into the American Revolution, the British were worried that the French-speaking Canadians might also support the growing rebellion. At that time, French-speaking Canadians formed the vast majority of the population of the province of Quebec (more than 99%) and British immigration was not going well. To secure the allegiance of the approximately 90,000 French-speaking Canadians to the British crown, first Governor James Murray and later Governor Guy Carleton promoted the need for change. There was also a need to compromise between the conflicting demands of the French-speaking Canadian subjects and those of newly arrived British subjects. These efforts by the colonial governors eventually resulted in enactment of the Quebec Act of 1774.[NEWLINE][NEWLINE]The Quebec Act provided the people of Quebec their first Charter of Rights and paved the way to later official recognition of the French language and French culture. The act also allowed Canadiens to maintain French civil law and sanctioned freedom of religion, allowing the Roman Catholic Church to remain, one of the first cases in history of state-sanctioned freedom of religious practice.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_7">
+      <Text>Although the Quebec Act was unrelated to the events in Boston of 1773, and was not regarded as one of the Coercive Acts, the timing of its passage led British colonists to the south to believe that it was part of the program to punish them. The Quebec Act offended a variety of interest groups in the British colonies. Land speculators and settlers objected to the transfer of western lands previously claimed by the colonies to a non-representative government. Many feared the establishment of Catholicism in Quebec, and that the French Canadians were being courted to help oppress British Americans.[NEWLINE][NEWLINE]On June 27, 1775, General George Washington decided to attempt an invasion of Canada by the American Continental Army to wrest Quebec and the St. Lawrence River from the British. the invasion failed when British reinforcements came down the St. Lawrence in May 1776 and the Battle of Trois-Rivières turned into a disaster for the Americans. The army withdrew to Ticonderoga. Although some help was given to the Americans by the locals, Governor Carleton punished American sympathizers and public support of the American cause came to an end. In 1778, Frederick Haldimand took over for Guy Carleton as governor of Quebec.[NEWLINE][NEWLINE]The arrival of 10,000 Loyalists at Quebec in 1784 destroyed the political balance that Haldimand (and Carleton before him) had worked so hard to achieve. The swelling numbers of English encouraged them to make greater demands for recognition with the colonial government. To restore stability to his largest remaining North American colony, King George III sent Carleton back to Quebec to remedy the situation.[NEWLINE][NEWLINE]In ten years, Quebec had undergone a dramatic change. What worked for Carleton in 1774 was not likely to succeed in 1784. Specifically, there was no possibility of restoring the previous political balance – there were simply too many English people unwilling to reach a compromise with the 145,000 Canadiens or their colonial governor. The situation called for a more creative approach to problem solving.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_8">
+      <Text>Loyalists soon petitioned the government to be allowed to use the British legal system they were used to in the American colonies. The creation of Upper and Lower Canada in 1791 allowed most Loyalists to live under British laws and institutions, while the French-speaking population of Lower Canada could maintain their familiar French civil law and the Catholic religion. Therefore, Governor Haldimand (at the suggestion of Carleton) drew Loyalists away from Quebec City and Montreal by offering free land on the northern shore of Lake Ontario to anyone willing to swear allegiance to George III. The Loyalists were thus given land grants of 200 acres (81 ha) per person. Basically, this approach was designed with the intent of keeping French and English as far apart as possible. Therefore, after the separation of the Province of Quebec, Lower Canada and Upper Canada were formed, each with its own government.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_9">
+      <Text>In 1837, residents of Lower Canada – led by Louis-Joseph Papineau and Robert Nelson – formed an armed resistance group to seek an end to the unilateral control of the British governors. They made a Declaration of Rights with equality for all citizens without discrimination and a Declaration of Independence of Lower-Canada in 1838. Their actions resulted in rebellions in both Lower and Upper Canada. An unprepared British Army had to raise militia force; the rebel forces scored a victory in Saint-Denis but were soon defeated.[NEWLINE][NEWLINE]After the rebellions, Lord Durham was asked to undertake a study and prepare a report on the matter and to offer a solution for the British Parliament to assess. Following Durham's report, the British government merged the two colonial provinces into one Province of Canada in 1840 with the Act of Union.[95] The two colonies remained distinct in administration, election, and law.[NEWLINE][NEWLINE]In 1848, Baldwin and LaFontaine, allies and leaders of the Reformist party, were asked by Lord Elgin to form an administration together under the new policy of responsible government. The French language subsequently regained legal status in the Legislature.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TITLE">
+      <Text>Quebec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ROC_QUEBEC_SHORT_DESC">
+      <Text>Quebec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ROC_QUEBEC_ADJECTIVE">
+      <Text>Québécois</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_DAWN_ROC_QUEBEC_TEXT">
+      <Text>Long life and triumph to you, Sameul de Champlain, founder and governor of Quebec.  Born to a family of mariners, you explored North America at an early age. As you grew older, you helped found Port Royal, the first permenant Europena settlement  north of Florida, and what would come to be known as Quebec City.  You were also the first European to explore and describe the Great Lakes. When your king ordered you to cease exploring, you turned your efforts to improving New France, helping in it's growth and administration until your death in 1635.[NEWLINE][NEWLINE]Sameul de Champlain, Quebec yearns for you to rebuild your settlements, to help her thrive in a harsh world.  Governor, will you reclaim your title of Father of New France?  Can you build a civilization that will stand the test of time?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_0">
+      <Text>Ville de Québec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_1">
+      <Text>Ville-Marie</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_2">
+      <Text>Trois-Rivières</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_3">
+      <Text>Sorel-Tracy</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_4">
+      <Text>Saint-Jean</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_6">
+      <Text>Matane</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_7">
+      <Text>Rivière-du-Loup</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_8">
+      <Text>Chicoutimi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_9">
+      <Text>Sept-Îles</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_10">
+      <Text>Rimouski</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_11">
+      <Text>La Chute</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_12">
+      <Text>Saint-Georges</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_13">
+      <Text>Hyatt's Mills</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_14">
+      <Text>Nelsonville</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_15">
+      <Text>Granby</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_16">
+      <Text>Drummondville</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_17">
+      <Text>Wrightstown</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_18">
+      <Text>Joliette</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_19">
+      <Text>Victoriaville</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_20">
+      <Text>Laterrière</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_21">
+      <Text>Jonquière</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_22">
+      <Text>Saint-Hyacinthe</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_23">
+      <Text>Shawinigan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_24">
+      <Text>La Tuque</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_25">
+      <Text>St-Joseph-d'Alma</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_26">
+      <Text>Salaberry-de-Valleyfield</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_27">
+      <Text>Thetford Mines</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_28">
+      <Text>Dolbeau-Mistassini</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_0">
+      <Text>Maurice</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_1">
+      <Text>Celine</Text>
+      <Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_2">
+      <Text>Loui-Joseph</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_3">
+      <Text>Henri</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_4">
+      <Text>Marie</Text>
+      <Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_5">
+      <Text>Jaques</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_6">
+      <Text>Pierre</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_7">
+      <Text>Sieur</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_8">
+      <Text>Denise</Text>
+      <Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_9">
+      <Text>Armamd</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_CHAMPLAIN">
+      <Text>Rene Levesque</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_CHAMPLAIN_PEDIA">
+      <Text><!-- Add Civilopedia text here --></Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_HEADING_1">
+      <Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_LIVED">
+      <Text>1574 – 1635</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_NAME">
+      <Text>Samuel de Champlain</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_SUBTITLE">
+      <Text>Leader of Quebec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TEXT_1">
+      <Text>Samuel de Champlain (born Samuel Champlain; on or before August 13, 1574 – December 25, 1635), "The Father of New France", was a French navigator, cartographer, draughtsman, soldier, explorer, geographer, ethnologist, diplomat, and chronicler. He founded New France and Quebec City on July 3, 1608. He is important to Canadian history because he made the first accurate map of the coast and he helped establish the settlements.[NEWLINE][NEWLINE]Born into a family of mariners, Champlain, while still a young man, began exploring North America in 1603 under the guidance of François Gravé Du Pont, From 1604 to 1607 Champlain participated in the exploration and settlement of the first permanent European settlement north of Florida, Port Royal, Acadia (1605). Then, in 1608, he established the French settlement that is now Quebec City. Champlain was the first European to explore and describe the Great Lakes, and published maps of his journeys and accounts of what he learned from the natives and the French living among the Natives. He formed relationships with local Montagnais and Innu and later with others farther west (Ottawa River, Lake Nipissing, or Georgian Bay), with Algonquin and with Huron Wendat, and agreed to provide assistance in their wars against the Iroquois.[NEWLINE][NEWLINE]In 1620, Louis XIII ordered Champlain to cease exploration, return to Quebec, and devote himself to the administration of the country. In every way but formal title, Samuel de Champlain served as Governor of New France, a title that may have been formally unavailable to him owing to his non-noble status. He established trading companies that sent goods, primarily fur, to France, and oversaw the growth of New France in the St. Lawrence River valley until his death in 1635.[NEWLINE][NEWLINE]Champlain is memorialized as the "Father of New France" and "Father of Acadia", and many places, streets, and structures in northeastern North America bear his name, or have monuments established in his memory. The most notable of these is Lake Champlain, which straddles the border between northern New York and Vermont, extending slightly across the border into Canada. In 1609 he led an expedition up the Richelieu River and explored a long, narrow lake situated between the Green Mountains of present-day Vermont and the Adirondack Mountains of present-day New York; he named the lake after himself as the first European to map and describe it.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TITLES_1">
+      <Text>Governor of New France</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TITLES_2">
+      <Text>Father of New France</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE">
+      <Text>Every 100 [ICON_GOLD] Gold invested in one of your cities, whether purchasing, hurrying or buying tiles, gives that city +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE_SHORT">
+      <Text>Company of One Hundred Associates</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CABANE">
+      <Text>Cabane a Sucre</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CABANE_HELP">
+      <Text>Unique Brewery available to Quebec. Available at Engineering. +1 [ICON_HAPPINESS_1]. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from Lumbermills.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_CHAMPLAIN">
+      <Text>Champlain</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_CHAMPLAIN">
+      <Text>Tiles which this unit is standing on require 50% less [ICON_GOLD] to purchase.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_CHAMPLAIN">
+      <Text>Champlain</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_CHAMPLAIN_HELP">
+      <Text>Tiles which this unit is standing on require 50% less [ICON_GOLD] to purchase.</Text>
+	</Row>
+
 	<Row Tag="TXT_KEY_BUILDING_CANTERBURY">
 		<Text>Canterbury Cathedral</Text>
 	</Row>
