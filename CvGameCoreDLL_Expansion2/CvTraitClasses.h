@@ -182,6 +182,8 @@ public:
 	int GetExtraYieldThreshold(int i) const;
 	int GetYieldChange(int i) const;
 	int GetYieldChangeStrategicResources(int i) const;
+	int GetGoldSpentYieldChange(int i) const;
+	int GetBorderCivCityYieldChange(int i) const;
 	int GetYieldChangeLuxuryResources(int i) const; // NQMP GJS - New Netherlands UA
 	int GetYieldChangeNaturalWonder(int i) const;
 	int GetYieldChangePerTradePartner(int i) const;
@@ -335,6 +337,8 @@ protected:
 	int* m_paiExtraYieldThreshold;
 	int* m_paiYieldChange;
 	int* m_paiYieldChangeStrategicResources;
+	int* m_paiGoldSpentYieldChange;
+	int* m_paiBorderCivCityYieldChange;
 	int* m_paiYieldChangeLuxuryResources; // NQMP GJS - New Netherlands UA
 	int* m_paiYieldChangeNaturalWonder;
 	int* m_paiYieldChangePerTradePartner;
@@ -864,6 +868,18 @@ public:
 	{
 		return m_iYieldChangeStrategicResources[(int)eYield];
 	};
+	// Yield every city gets each time the player spends GOLD_SPENT_TRAIT_YIELD_THRESHOLD Gold (Quebec)
+	int GetGoldSpentYieldChange(YieldTypes eYield) const
+	{
+		return m_iGoldSpentYieldChange[(int)eYield];
+	};
+	bool IsAnyGoldSpentYieldChange() const;
+	// Yield a city gets while its territory touches another major civ's (Quebec)
+	int GetBorderCivCityYieldChange(YieldTypes eYield) const
+	{
+		return m_iBorderCivCityYieldChange[(int)eYield];
+	};
+	bool IsAnyBorderCivCityYieldChange() const;
 	// NQMP GJS - New Netherlands UA BEGIN
 	int GetYieldChangeLuxuryResources(YieldTypes eYield) const
 	{
@@ -1102,6 +1118,8 @@ private:
 	int m_iExtraYieldThreshold[NUM_YIELD_TYPES];
 	int m_iFreeCityYield[NUM_YIELD_TYPES];
 	int m_iYieldChangeStrategicResources[NUM_YIELD_TYPES];
+	int m_iGoldSpentYieldChange[NUM_YIELD_TYPES];
+	int m_iBorderCivCityYieldChange[NUM_YIELD_TYPES];
 	int m_iYieldChangeLuxuryResources[NUM_YIELD_TYPES]; // NQMP GJS - New Netherlands UA
 	int m_iYieldChangeNaturalWonder[NUM_YIELD_TYPES];
 	int m_iYieldChangePerTradePartner[NUM_YIELD_TYPES];

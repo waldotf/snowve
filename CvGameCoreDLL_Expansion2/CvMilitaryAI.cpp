@@ -876,7 +876,7 @@ CvUnit* CvMilitaryAI::BuyEmergencyUnit(UnitAITypes eUnitType, CvCity* pCity)
 					if (iResult != FFreeList::INVALID_INDEX)
 					{
 						CvUnit* pUnit = m_pPlayer->getUnit(iResult);
-						m_pPlayer->GetTreasury()->LogExpenditure((CvString)pUnit->getUnitInfo().GetText(), iGoldCost, 7);
+						m_pPlayer->GetTreasury()->DoExpenditure((CvString)pUnit->getUnitInfo().GetText(), iGoldCost, 7, pCity);
 						m_pPlayer->GetTreasury()->ChangeGold(-iGoldCost);
 
 						pUnit->setMoves(0);
@@ -943,7 +943,7 @@ bool CvMilitaryAI::BuyEmergencyBuilding(CvCity* pCity)
 					int iPriority = GC.getAI_GOLD_PRIORITY_DEFENSIVE_BUILDING();
 					if(m_pPlayer->GetEconomicAI()->CanWithdrawMoneyForPurchase(PURCHASE_TYPE_BUILDING, iGoldCost, iPriority))
 					{
-						m_pPlayer->GetTreasury()->LogExpenditure((CvString)pkBuildingInfo->GetText(), iGoldCost, 8);
+						m_pPlayer->GetTreasury()->DoExpenditure((CvString)pkBuildingInfo->GetText(), iGoldCost, 8, pCity);
 						m_pPlayer->GetTreasury()->ChangeGold(-iGoldCost);
 #ifdef CVASSERT_ENABLE
 						int iResult = pCity->CreateBuilding(eBldg);

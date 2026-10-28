@@ -384,6 +384,10 @@ public:
 	int GetJONSCulturePerTurnFromGreatWorks() const;
 
 	int GetJONSCulturePerTurnFromTraits() const;
+	int GetBorderCivTraitYield(YieldTypes eIndex) const;
+	void DoGoldSpentTraitYields(int iGoldSpent);
+	bool IsTouchingAnotherCivBorder() const;
+	void UpdateTouchingAnotherCivBorder();
 
 	int GetJONSCulturePerTurnFromReligion() const;
 	void ChangeJONSCulturePerTurnFromReligion(int iChange);
@@ -934,6 +938,11 @@ protected:
 	FAutoVariable<bool, CvCity> m_bOccupied;
 	FAutoVariable<bool, CvCity> m_bPuppet;
 	bool m_bIgnoreCityForHappiness;
+	// Gold spent on this city since its owner's trait last paid out for it, always below the payout step (Quebec)
+	int m_iGoldSpentTowardsTraitYields;
+	// Whether any tile this city owns sits next to another major civ's territory. Worked out once a
+	// turn in doTurn, so it lags a border change by a turn.
+	bool m_bTouchingAnotherCivBorder;
 	FAutoVariable<bool, CvCity> m_bEverCapital;
 	FAutoVariable<bool, CvCity> m_bIndustrialRouteToCapital;
 	FAutoVariable<bool, CvCity> m_bFeatureSurrounded;

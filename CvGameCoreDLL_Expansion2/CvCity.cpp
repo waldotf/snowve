@@ -940,6 +940,8 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_bOccupied = false;
 	m_bPuppet = false;
 	m_bIgnoreCityForHappiness = false;
+	m_bTouchingAnotherCivBorder = false;
+	m_iGoldSpentTowardsTraitYields = 0;
 	m_bEverCapital = false;
 	m_bIndustrialRouteToCapital = false;
 	m_bFeatureSurrounded = false;
@@ -1669,6 +1671,8 @@ void CvCity::doTurn()
 	VALIDATE_OBJECT
 	CvPlot* pLoopPlot;
 	int iI;
+
+	UpdateTouchingAnotherCivBorder();
 
 	if(getDamage() > 0)
 	{
@@ -6020,6 +6024,7 @@ void CvCity::hurry(HurryTypes eHurry)
 
 	changeProduction(hurryProduction(eHurry));
 
+	GET_PLAYER(getOwner()).GetTreasury()->DoExpenditure(getName(), iHurryGold, 10, this);
 	GET_PLAYER(getOwner()).GetTreasury()->ChangeGold(-(iHurryGold));
 	changePopulation(-(iHurryPopulation));
 
@@ -8739,7 +8744,103 @@ int CvCity::GetJONSCulturePerTurnFromGreatWorks() const
 int CvCity::GetJONSCulturePerTurnFromTraits() const
 {
 	VALIDATE_OBJECT
-	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus();
+	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderCivTraitYield(YIELD_CULTURE);
+}
+
+//	--------------------------------------------------------------------------------
+/// Yield this city gains or loses because its territory touches another major civ's (Quebec)
+int CvCity::GetBorderCivTraitYield(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	if(!m_bTouchingAnotherCivBorder)
+	{
+		return 0;
+	}
+
+	return GET_PLAYER(getOwner()).GetPlayerTraits()->GetBorderCivCityYieldChange(eIndex);
+}
+
+//	--------------------------------------------------------------------------------
+bool CvCity::IsTouchingAnotherCivBorder() const
+{
+	VALIDATE_OBJECT
+	return m_bTouchingAnotherCivBorder;
+}
+
+//	--------------------------------------------------------------------------------
+/// Gold spent on this city pays the city a yield for every full batch invested (Quebec)
+void CvCity::DoGoldSpentTraitYields(int iGoldSpent)
+{
+	VALIDATE_OBJECT
+	CvPlayer& kOwner = GET_PLAYER(getOwner());
+	if(iGoldSpent <= 0 || !kOwner.GetPlayerTraits()->IsAnyGoldSpentYieldChange())
+	{
+		return;
+	}
+
+	// Gold left over stays on this city's counter for its next purchase rather than being lost
+	m_iGoldSpentTowardsTraitYields += iGoldSpent;
+
+	// The trait pays out once per this much Gold invested in one city
+	const int iGoldPerPayout = 100;
+
+	const int iPayouts = m_iGoldSpentTowardsTraitYields / iGoldPerPayout;
+	if(iPayouts <= 0)
+	{
+		return;
+	}
+	m_iGoldSpentTowardsTraitYields -= iPayouts * iGoldPerPayout;
+
+	for(int iYieldLoop = 0; iYieldLoop < NUM_YIELD_TYPES; iYieldLoop++)
+	{
+		const YieldTypes eYield = (YieldTypes)iYieldLoop;
+		const int iValue = kOwner.GetPlayerTraits()->GetGoldSpentYieldChange(eYield) * iPayouts;
+		if(iValue != 0)
+		{
+			kOwner.DoInstantYieldInCity(this, eYield, iValue);
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Does any tile this city owns sit next to another major civ's territory? (Quebec)
+void CvCity::UpdateTouchingAnotherCivBorder()
+{
+	VALIDATE_OBJECT
+	const PlayerTypes eOwner = getOwner();
+	bool bTouching = false;
+
+	// Nothing reads the answer unless a trait pays for it, and the search is not free
+	if(GET_PLAYER(eOwner).GetPlayerTraits()->IsAnyBorderCivCityYieldChange())
+	{
+		for(int iCityPlotLoop = 0; iCityPlotLoop < NUM_CITY_PLOTS && !bTouching; iCityPlotLoop++)
+		{
+			CvPlot* pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
+			if(pLoopPlot == NULL || pLoopPlot->getOwner() != eOwner)
+			{
+				continue;
+			}
+
+			for(int iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; iDirectionLoop++)
+			{
+				CvPlot* pAdjacentPlot = plotDirection(pLoopPlot->getX(), pLoopPlot->getY(), (DirectionTypes)iDirectionLoop);
+				if(pAdjacentPlot == NULL)
+				{
+					continue;
+				}
+
+				const PlayerTypes eAdjacentOwner = pAdjacentPlot->getOwner();
+				if(eAdjacentOwner != NO_PLAYER && eAdjacentOwner != eOwner &&
+				        !GET_PLAYER(eAdjacentOwner).isMinorCiv() && !GET_PLAYER(eAdjacentOwner).isBarbarian())
+				{
+					bTouching = true;
+					break;
+				}
+			}
+		}
+	}
+
+	m_bTouchingAnotherCivBorder = bTouching;
 }
 
 //	--------------------------------------------------------------------------------
@@ -10611,6 +10712,12 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 	iValue += GetBaseYieldRateFromSpecialists(eIndex);
 	iValue += GetBaseYieldRateFromMisc(eIndex);
 	iValue += GetBaseYieldRateFromReligion(eIndex);
+	// Culture is totalled by GetBaseJONSCulturePerTurn instead, which picks this up through
+	// GetJONSCulturePerTurnFromTraits, so counting it here as well would double it
+	if(eIndex != YIELD_CULTURE)
+	{
+		iValue += GetBorderCivTraitYield(eIndex);
+	}
 	iValue += GetBaseYieldRateFromGreatWorks(eIndex); // NQMP GJS - Artistic Genius fix to add science to Great Works
 
 
@@ -12288,6 +12395,25 @@ int CvCity::GetBuyPlotCost(int iPlotX, int iPlotY) const
 	iCost *= (100 + getPlotBuyCostModifier());
 	iCost /= 100;
 
+	// A unit of ours standing on the tile can make it cheaper (Quebec's Champlain)
+	int iStandingDiscount = 0;
+	for(int iUnitLoop = 0; iUnitLoop < pPlot->getNumUnits(); iUnitLoop++)
+	{
+		const CvUnit* pLoopUnit = pPlot->getUnitByIndex(iUnitLoop);
+		if(pLoopUnit != NULL && pLoopUnit->getOwner() == getOwner() && pLoopUnit->GetStandingPlotBuyCostDiscount() > iStandingDiscount)
+		{
+			iStandingDiscount = pLoopUnit->GetStandingPlotBuyCostDiscount();
+		}
+	}
+	if(iStandingDiscount > 0)
+	{
+		if(iStandingDiscount > 100)
+		{
+			iStandingDiscount = 100;
+		}
+		iCost -= (iCost * iStandingDiscount) / 100;
+	}
+
 	// Now round so the number looks neat
 	int iDivisor = /*5*/ GC.getPLOT_COST_APPEARANCE_DIVISOR();
 	iCost /= iDivisor;
@@ -12309,7 +12435,7 @@ void CvCity::BuyPlot(int iPlotX, int iPlotY)
 
 	int iCost = GetBuyPlotCost(iPlotX, iPlotY);
 	CvPlayer& thisPlayer = GET_PLAYER(getOwner());
-	thisPlayer.GetTreasury()->LogExpenditure("", iCost, 1);
+	thisPlayer.GetTreasury()->DoExpenditure("", iCost, 1, this);
 	thisPlayer.GetTreasury()->ChangeGold(-iCost);
 	thisPlayer.ChangeGoldSpentBuys(iCost);
 	thisPlayer.ChangeNumPlotsBought(1);
@@ -13902,7 +14028,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			CvUnitEntry* pGameUnit = GC.getUnitInfo(eUnitType);
 			if(pGameUnit != NULL)
 			{
-				kPlayer.GetTreasury()->LogExpenditure((CvString)pGameUnit->GetText(), iGoldCost, 2);
+				kPlayer.GetTreasury()->DoExpenditure((CvString)pGameUnit->GetText(), iGoldCost, 2, this);
 			}
 		// Building
 		}else if(eBuildingType != NO_BUILDING){
@@ -13910,12 +14036,12 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			CvBuildingEntry* pGameBuilding = GC.getBuildingInfo(eBuildingType);
 			if(pGameBuilding != NULL)
 			{
-				kPlayer.GetTreasury()->LogExpenditure((CvString)pGameBuilding->GetText(), iGoldCost, 2);
+				kPlayer.GetTreasury()->DoExpenditure((CvString)pGameBuilding->GetText(), iGoldCost, 2, this);
 			}
 		// Project
 		} else if(eProjectType != NO_PROJECT){
 			iGoldCost = GetPurchaseCost(eProjectType);
-			kPlayer.GetTreasury()->LogExpenditure((CvString)GC.getProjectInfo(eProjectType)->GetText(), iGoldCost, 2);
+			kPlayer.GetTreasury()->DoExpenditure((CvString)GC.getProjectInfo(eProjectType)->GetText(), iGoldCost, 2, this);
 		}
 
 		GET_PLAYER(getOwner()).GetTreasury()->ChangeGold(-iGoldCost);
@@ -15187,6 +15313,12 @@ void CvCity::read(FDataStream& kStream)
 
 	kStream >> m_yieldChanges;
 
+	if(uiVersion >= 7)
+	{
+		kStream >> m_bTouchingAnotherCivBorder;
+		kStream >> m_iGoldSpentTowardsTraitYields;
+	}
+
 	CvCityManager::OnCityCreated(this);
 }
 
@@ -15196,7 +15328,7 @@ void CvCity::write(FDataStream& kStream) const
 	VALIDATE_OBJECT
 
 	// Current version number
-	uint uiVersion = 6;
+	uint uiVersion = 7;
 	kStream << uiVersion;
 
 	kStream << m_iID;
@@ -15411,6 +15543,9 @@ void CvCity::write(FDataStream& kStream) const
 	kStream << m_iExtraHitPoints;
 
 	kStream << m_yieldChanges;
+
+	kStream << m_bTouchingAnotherCivBorder;
+	kStream << m_iGoldSpentTowardsTraitYields;
 }
 
 

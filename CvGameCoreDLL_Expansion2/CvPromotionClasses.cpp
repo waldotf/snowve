@@ -87,6 +87,7 @@ CvPromotionEntry::CvPromotionEntry():
 	m_iAttackMod(0),
 	m_iDefenseMod(0),
 	m_iDropRange(0),
+	m_iStandingPlotBuyCostDiscount(0),
 	m_iExtraNavalMoves(0),
 	m_iHPHealedIfDefeatEnemy(0),
 	m_iGoldenAgeValueFromKills(0),
@@ -323,6 +324,7 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 	m_iAttackMod = kResults.GetInt("AttackMod");
 	m_iDefenseMod = kResults.GetInt("DefenseMod");
 	m_iDropRange = kResults.GetInt("DropRange");
+	m_iStandingPlotBuyCostDiscount = kResults.GetInt("StandingPlotBuyCostDiscount");
 	m_iExtraNavalMoves = kResults.GetInt("ExtraNavalMovement");
 	m_iHPHealedIfDefeatEnemy = kResults.GetInt("HPHealedIfDestroyEnemy");
 	m_iGoldenAgeValueFromKills = kResults.GetInt("GoldenAgeValueFromKills");
@@ -1138,6 +1140,12 @@ int CvPromotionEntry::GetDefenseMod() const
 int CvPromotionEntry::GetDropRange() const
 {
 	return m_iDropRange;
+}
+
+/// Accessor: Percent off the Gold cost of buying the tile this unit stands on
+int CvPromotionEntry::GetStandingPlotBuyCostDiscount() const
+{
+	return m_iStandingPlotBuyCostDiscount;
 }
 
 /// Accessor: Number of extra tiles of movement for naval vessels

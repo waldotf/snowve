@@ -134,6 +134,8 @@ CvTraitEntry::CvTraitEntry() :
 	m_paiExtraYieldThreshold(NULL),
 	m_paiYieldChange(NULL),
 	m_paiYieldChangeStrategicResources(NULL),
+	m_paiGoldSpentYieldChange(NULL),
+	m_paiBorderCivCityYieldChange(NULL),
 	m_paiYieldChangeLuxuryResources(NULL), // NQMP GJS - New Netherlands UA
 	m_paiYieldChangeNaturalWonder(NULL),
 	m_paiYieldChangePerTradePartner(NULL),
@@ -849,6 +851,18 @@ int CvTraitEntry::GetYieldChange(int i) const
 }
 
 /// Accessor:: Extra yield from strategic resources
+/// Accessor: yield every city gets each time the player spends a batch of Gold (Quebec)
+int CvTraitEntry::GetGoldSpentYieldChange(int i) const
+{
+	return m_paiGoldSpentYieldChange ? m_paiGoldSpentYieldChange[i] : 0;
+}
+
+/// Accessor: yield a city gets while its territory touches another major civ's (Quebec)
+int CvTraitEntry::GetBorderCivCityYieldChange(int i) const
+{
+	return m_paiBorderCivCityYieldChange ? m_paiBorderCivCityYieldChange[i] : 0;
+}
+
 int CvTraitEntry::GetYieldChangeStrategicResources(int i) const
 {
 	return m_paiYieldChangeStrategicResources ? m_paiYieldChangeStrategicResources[i] : -1;
@@ -1233,6 +1247,8 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 
 	kUtility.SetYields(m_paiYieldChange, "Trait_YieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeStrategicResources, "Trait_YieldChangesStrategicResources", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiGoldSpentYieldChange, "Trait_GoldSpentYieldChanges", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiBorderCivCityYieldChange, "Trait_BorderCivCityYieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeLuxuryResources, "Trait_YieldChangesLuxuryResources", "TraitType", szTraitType); // NQMP GJS - New Netherlands UA
 	kUtility.SetYields(m_paiYieldChangeNaturalWonder, "Trait_YieldChangesNaturalWonder", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangePerTradePartner, "Trait_YieldChangesPerTradePartner", "TraitType", szTraitType);
@@ -1763,6 +1779,8 @@ void CvPlayerTraits::InitPlayerTraits()
 				}
 				m_iFreeCityYield[iYield] = trait->GetYieldChange(iYield);
 				m_iYieldChangeStrategicResources[iYield] = trait->GetYieldChangeStrategicResources(iYield);
+				m_iGoldSpentYieldChange[iYield] = trait->GetGoldSpentYieldChange(iYield);
+				m_iBorderCivCityYieldChange[iYield] = trait->GetBorderCivCityYieldChange(iYield);
 				m_iYieldChangeLuxuryResources[iYield] = trait->GetYieldChangeLuxuryResources(iYield); // NQMP GJS - New Netherlands UA
 				m_iYieldChangeNaturalWonder[iYield] = trait->GetYieldChangeNaturalWonder(iYield);
 				m_iYieldChangePerTradePartner[iYield] = trait->GetYieldChangePerTradePartner(iYield);
@@ -1861,6 +1879,34 @@ void CvPlayerTraits::Uninit()
 	m_ppaaiSpecialistYieldChange.clear();
 	m_ppaaiUnimprovedFeatureYieldChange.clear();
 	m_aFreeResourceXCities.clear();
+}
+
+/// Does any of this player's traits pay out yields for Gold spent?
+bool CvPlayerTraits::IsAnyGoldSpentYieldChange() const
+{
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		if(m_iGoldSpentYieldChange[iYield] != 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/// Does any of this player's traits change yields in cities that touch another civ?
+bool CvPlayerTraits::IsAnyBorderCivCityYieldChange() const
+{
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		if(m_iBorderCivCityYieldChange[iYield] != 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
 }
 
 /// Reset data members
@@ -2001,6 +2047,8 @@ void CvPlayerTraits::Reset()
 		m_iExtraYieldThreshold[iYield] = 0;
 		m_iFreeCityYield[iYield] = 0;
 		m_iYieldChangeStrategicResources[iYield] = 0;
+		m_iGoldSpentYieldChange[iYield] = 0;
+		m_iBorderCivCityYieldChange[iYield] = 0;
 		m_iYieldChangeLuxuryResources[iYield] = 0; // NQMP GJS - New Netherlands UA
 		m_iYieldChangeNaturalWonder[iYield] = 0;
 		m_iYieldChangePerTradePartner[iYield] = 0;
@@ -3281,13 +3329,22 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 		kStream >> m_iGreatWriterCultureBoost;
 		kStream >> m_iGreatWriterCultureBoostTurns;
 	}
+
+	if (uiVersion >= 22)
+	{
+		ArrayWrapper<int> kGoldSpentYieldChangeWrapper(NUM_YIELD_TYPES, m_iGoldSpentYieldChange);
+		kStream >> kGoldSpentYieldChangeWrapper;
+
+		ArrayWrapper<int> kBorderCivCityYieldChangeWrapper(NUM_YIELD_TYPES, m_iBorderCivCityYieldChange);
+		kStream >> kBorderCivCityYieldChangeWrapper;
+	}
 }
 
 /// Serialization write
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-	uint uiVersion = 21;
+	uint uiVersion = 22;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -3462,6 +3519,9 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 
 	kStream << m_iGreatWriterCultureBoost;
 	kStream << m_iGreatWriterCultureBoostTurns;
+
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iGoldSpentYieldChange);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iBorderCivCityYieldChange);
 }
 
 // PRIVATE METHODS

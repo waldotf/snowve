@@ -214,6 +214,7 @@ CvUnit::CvUnit() :
 	, m_iUpgradeDiscount("CvUnit::m_iUpgradeDiscount", m_syncArchive)
 	, m_iExperiencePercent("CvUnit::m_iExperiencePercent", m_syncArchive)
 	, m_iDropRange("CvUnit::m_iDropRange", m_syncArchive)
+	, m_iStandingPlotBuyCostDiscount("CvUnit::m_iStandingPlotBuyCostDiscount", m_syncArchive)
 	, m_iAirSweepCapableCount("CvUnit::m_iAirSweepCapableCount", m_syncArchive)
 	, m_iExtraNavalMoves("CvUnit::m_iExtraNavalMoves", m_syncArchive)
 	, m_iKamikazePercent("CvUnit::m_iKamikazePercent", m_syncArchive)
@@ -919,6 +920,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iUpgradeDiscount = 0;
 	m_iExperiencePercent = 0;
 	m_iDropRange = 0;
+	m_iStandingPlotBuyCostDiscount = 0;
 	m_iAirSweepCapableCount = 0;
 	m_iExtraNavalMoves = 0;
 	m_iKamikazePercent = 0;
@@ -9925,7 +9927,7 @@ CvUnit* CvUnit::DoUpgrade()
 	// Gold Cost
 	int iUpgradeCost = upgradePrice(eUnitType);
 	CvPlayerAI& thisPlayer = GET_PLAYER(getOwner());
-	thisPlayer.GetTreasury()->LogExpenditure(getUnitInfo().GetText(), iUpgradeCost, 3);
+	thisPlayer.GetTreasury()->DoExpenditure(getUnitInfo().GetText(), iUpgradeCost, 3);
 	thisPlayer.GetTreasury()->ChangeGold(-iUpgradeCost);
 	thisPlayer.ChangeGoldSpentUpgrades(iUpgradeCost);
 
@@ -18434,6 +18436,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		ChangeTradeMissionInfluenceModifier((thisPromotion.GetTradeMissionInfluenceModifier()) * iChange);
 		ChangeTradeMissionGoldModifier((thisPromotion.GetTradeMissionGoldModifier()) * iChange);
 		changeDropRange(thisPromotion.GetDropRange() * iChange);
+		ChangeStandingPlotBuyCostDiscount(thisPromotion.GetStandingPlotBuyCostDiscount() * iChange);
 		changeExtraVisibilityRange(thisPromotion.GetVisibilityChange() * iChange);
 		changeExtraMoves(thisPromotion.GetMovesChange() * iChange);
 		changeExtraMoveDiscount(thisPromotion.GetMoveDiscountChange() * iChange);
@@ -19362,6 +19365,24 @@ void CvUnit::changeDropRange(int iChange)
 	if(iChange != 0)
 	{
 		m_iDropRange += iChange;
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Percent off the Gold cost of buying the tile this unit is standing on (Quebec's Champlain)
+int CvUnit::GetStandingPlotBuyCostDiscount() const
+{
+	VALIDATE_OBJECT
+	return m_iStandingPlotBuyCostDiscount;
+}
+
+//	--------------------------------------------------------------------------------
+void CvUnit::ChangeStandingPlotBuyCostDiscount(int iChange)
+{
+	VALIDATE_OBJECT
+	if(iChange != 0)
+	{
+		m_iStandingPlotBuyCostDiscount += iChange;
 	}
 }
 

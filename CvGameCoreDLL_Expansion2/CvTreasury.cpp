@@ -880,8 +880,17 @@ double CvTreasury::AverageIncome(int iTurns)
 	return 0;
 }
 
-void CvTreasury::LogExpenditure(CvString strExpenditure, int iAmount, int iColumn)
+void CvTreasury::DoExpenditure(CvString strExpenditure, int iAmount, int iColumn, CvCity* pCity)
 {
+	// Every deliberate purchase comes through here, so this is where spending is counted for the
+	// traits that pay out for it. Only spending aimed at one city counts as invested in it, so
+	// purchases, hurries and plot buys pass that city and upgrades, gifts and deals pass none.
+	// Gold lost to pillaging, theft or upkeep is not spending at all.
+	if(pCity != NULL)
+	{
+		pCity->DoGoldSpentTraitYields(iAmount);
+	}
+
 	if(!(GC.getLogging() && GC.getAILogging()))
 	{
 		return;
