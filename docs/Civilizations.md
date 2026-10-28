@@ -1,8 +1,8 @@
-# GIT_SNOWVE Mod - Civilizations Documentation
+# Snowve Mod - Civilizations Documentation
 
-This document provides comprehensive information about the civilizations available in the GIT_SNOWVE mod for Civilization V.
+This document provides comprehensive information about the civilizations available in Snowve, for Civilization V.
 
-**Note**: Leaders, unique abilities and the unique buildings, units and improvements (with what they replace) follow the game's data: the final database the game builds from `Override/CIV5Units.xml` and `Override/CIV5Units_Mongol.xml`. Effect descriptions follow the in-game text unless a note below adds implementation detail.
+**Note**: Leaders, unique abilities and the unique buildings, units and improvements (with what they replace) match what the game loads. Effects are described as the game describes them, with a note where the behaviour is easy to misread.
 
 ## Table of Contents (Alphabetically Sorted)
 
@@ -185,17 +185,17 @@ Unique Settler replacement. Only The United States may build it. Ignores terrain
 **Leader**: Henry VIII
 
 ### Unique Ability: Book of Common Prayer
-Great Writers give 50% more Culture when they write a Political Treatise, including gifted Great Writers. This is the `GreatWriterCultureModifier` trait column (DLL, `CvUnit::getGivePoliciesCulture`).
+Great Writers give 50% more Culture when they write a Political Treatise. This applies to Great Writers you were gifted as well as ones you generated.
 
 ### Unique Building
 
 #### Canterbury Cathedral (Replaces: Grand Temple)
-Needs neither a religion nor Temples. When built, destroys all your Temples, and Temples can no longer be built or bought in your cities. Each city that lost a Temple, including Temples in cities captured later, gets +3 Production and +3 Food. +16 Faith, +4 Happiness and 2 Great Musician points. Costs 125 Production plus 30 per Temple in the empire, before game speed (`Building_ExtraCostPerBuildingClass`, DLL). `UI/Civilizations/anglican.lua` removes the Temples (free ones too, such as Hagia Sophia's, through the Snowve Lua method `City:SetNumFreeBuilding`) and sets two hidden buildings: `BUILDING_ANGLICAN_DISSOLVED` (+3/+3) and `BUILDING_ANGLICAN_NO_TEMPLE` (blocks the Temple through `Building_LockedBuildingClasses`).
+Needs neither a religion nor Temples. When built, destroys all your Temples, and Temples can no longer be built or bought in your cities. Each city that lost a Temple, including Temples in cities captured later, gets +3 Production and +3 Food. +16 Faith, +4 Happiness and 2 Great Musician points. Costs 125 Production plus 30 for every Temple in the empire, before game speed. Temples granted free by a wonder, such as Hagia Sophia's, are destroyed along with the rest.
 
 ### Unique Unit
 
 #### Mark IV (Replaces: Landship)
-65 Combat Strength instead of 60, same cost. Starts with Trench Crosser: every tile costs 1 movement point, but crossing a river still ends the move (`IgnoreTerrainCostExceptRivers` promotion column, DLL, `CvUnitMovement::GetCostsForMove`).
+65 Combat Strength instead of 60, same cost. Starts with Trench Crosser: every tile costs 1 movement point, but crossing a river still ends the move.
 
 
 ---
@@ -1673,7 +1673,7 @@ Unlike the Landsknecht it replaces, does not require a policy and receives Medic
 ### Unique Building
 
 #### Township and Village Enterprise (Replaces: Factory)
-Available at Architecture instead of Industrialization, and costs 270 Production instead of 360. Building four unlocks Ideology (XBuiltTriggersIdeologyChoice 4). In addition to normal Factory effects, provides +2 Production for each building in the city which is enabled by luxuries or is a Lighthouse (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus), with no cap. The bonus is a hidden building (BUILDING_TVE_LUXURY) whose count `UI/Civilizations/prc.lua` keeps equal to the number of luxury buildings.
+Available at Architecture instead of Industrialization, and costs 270 Production instead of 360. Building four of them unlocks Ideology. In addition to normal Factory effects, provides +2 Production for each building in the city which is enabled by luxuries or is a Lighthouse (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus), with no cap. The bonus tracks the city's luxury buildings and updates as they are added or lost.
 
 ### Unique Unit
 
@@ -2139,7 +2139,7 @@ Unique Anti-Aircraft Gun with 3 Intercept range.
 **Leader**: 'Aho'eitu
 
 ### Unique Ability: Two Unique Buildings
-Tonga has no unique ability. It has two unique buildings instead. (TRAIT_ISLANDS is kept as an empty trait.)
+Tonga has no unique ability. It has two unique buildings instead.
 
 ### Unique Buildings
 
@@ -2147,7 +2147,7 @@ Tonga has no unique ability. It has two unique buildings instead. (TRAIT_ISLANDS
 +2 Food if the city is adjacent to at least three coastal tiles.
 
 #### Langi (Replaces: Stone Works)
-Needs no nearby Stone, Marble or Obsidian. No Happiness. Otherwise the same as the Stone Works (+1 Production, +1 Production from Stone, Marble and Obsidian). +2 Production if the city is adjacent to at least 3 Hills. The bonus is a hidden building (BUILDING_MC_LANGI_HILLS) that `UI/Civilizations/tonga.lua` sets on build, on sale and each turn.
+Needs no nearby Stone, Marble or Obsidian. No Happiness. Otherwise the same as the Stone Works (+1 Production, +1 Production from Stone, Marble and Obsidian). +2 Production if the city is adjacent to at least 3 Hills. That bonus is rechecked each turn, and when the building is bought or sold.
 
 ### Unique Unit
 
@@ -2232,7 +2232,7 @@ In addition to the regular effects of a Workshop, provides +10% Production to al
 ### Unique Unit
 
 #### Viet Cong (Replaces: Infantry)
-TXT_KEY_UNIT_VIETCONG_HELP
+85 Combat Strength instead of the Infantry's 75. Its in-game description is missing from the mod, so the unit's tooltip shows a placeholder instead of its help text.
 
 ---
 
@@ -2301,4 +2301,4 @@ Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a fi
 ## Notes
 
 - **Total Civilizations**: 108 playable civilizations.
-- **Source**: audited on 2026-10-26 against the game's compiled database (built from this repo) and the current `Override` XML. Keep this file in sync when a civilization changes (see `Claude.md`).
+- **Source**: last checked against the game on 26 October 2026.
