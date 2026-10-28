@@ -72,8 +72,6 @@ static void SentryReportReligionEvent(const char* pszWhat, PlayerTypes ePlayer, 
 	const char* pszNick = kPlayer.isHuman() ? kPlayer.getNickName() : NULL;	// AI slots carry a stale persona
 	const bool bHaveNick = (pszNick != NULL && pszNick[0] != '\0');
 	const char* pszLeader = kPlayer.getLeaderInfo().GetDescription();
-	const char* pszWho = bHaveNick ? pszNick : (pszLeader ? pszLeader : "?");
-	DEBUG_VARIABLE(pszWho);
 	const int iTeam = (int)kPlayer.getTeam() + 1;	// 1-based, matching the lobby's "Team 1/2/3"
 
 	std::ostringstream ossExtra;
