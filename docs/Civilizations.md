@@ -1838,7 +1838,7 @@ Receives a second attack, unlike the Rifleman it replaces.
 ## Quebec
 **Leader**: Rene Levesque
 
-### Unique Ability: Company of One Hundred Associates
+### Unique Ability: Maîtres chez nous
 Gain 1 Culture and 1 Gold in a city for every 100 Gold spent in that city. Gain +1 Food in cities that touch borders with an internal city; -1 Food in cities that touch a foreign border.
 
 ### Unique Building

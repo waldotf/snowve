@@ -144382,7 +144382,7 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Gain +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold in a city for every 100 [ICON_GOLD] Gold spent in that city. Gain +1 [ICON_FOOD] Food in cities that touch borders with an internal city, -1 [ICON_FOOD] Food in cities that touch a foreign border.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE_SHORT">
-      <Text>Company of One Hundred Associates</Text>
+      <Text>Maîtres chez nous</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CABANE">
       <Text>Cabane a Sucre</Text>
