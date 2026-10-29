@@ -64688,7 +64688,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_FEATURE_FALLOUT_HELP"> 
 			<Text>
-				Nuclear fallout left by a nuclear attack:[NEWLINE][ICON_BULLET]-3 [ICON_FOOD] Food, -3 [ICON_PRODUCTION] Production and -3 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]Land units that start their turn here take 20 damage[NEWLINE][ICON_BULLET]Replaces the tile's feature (forests, jungles and marshes are lost for good) and pillages its improvement; nothing can be built here while it lasts[NEWLINE][ICON_BULLET]Lasts the number of turns the nuke left (see each nuclear weapon's Civilopedia entry); another nuke adds more turns[NEWLINE][ICON_BULLET]Workers can scrub it away
+				Nuclear fallout left by a nuclear attack:[NEWLINE][ICON_BULLET]-3 [ICON_FOOD] Food, -3 [ICON_PRODUCTION] Production and -3 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]Land units that start their turn here take 20 damage[NEWLINE][ICON_BULLET]Replaces the tile's feature (forests, jungles and marshes are lost for good) and pillages its improvement; nothing can be built here while it lasts[NEWLINE][ICON_BULLET]Lasts the number of turns the nuke left (see each nuclear weapon's Civilopedia entry); another nuke adds more turns; it can't be cleaned up
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_FEATURE_FLOOD_PLAINS"> 

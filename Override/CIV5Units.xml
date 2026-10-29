@@ -45741,16 +45741,6 @@ Fruitstrike
 			<Quantity>2</Quantity>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_SLAVE</BuildingType>
-			<ResourceType>RESOURCE_SLAVES</ResourceType>
-			<Quantity>1</Quantity>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CAPSLAVE</BuildingType>
-			<ResourceType>RESOURCE_SLAVES</ResourceType>
-			<Quantity>100</Quantity>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_QARA</BuildingType>
 			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<Quantity>2</Quantity>
@@ -45816,11 +45806,6 @@ Fruitstrike
 			<BuildingType>BUILDING_SPACESHIP_FACTORY</BuildingType>
 			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
 			<Cost>1</Cost>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_SLAVE</BuildingType>
-			<ResourceType>RESOURCE_SLAVES</ResourceType>
-			<Cost>0</Cost>
 		</Row>
 		<!--
 		<Row>
@@ -252823,50 +252808,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>52</ID>
-			<Type>RESOURCE_SLAVES</Type>
-			<Description>TXT_KEY_RESOURCE_SLAVES</Description>
-			<Civilopedia>TXT_KEY_CIVIL_WAR_SCENARIO_RESOURCE_MANPOWER_TEXT</Civilopedia>
-			<Help>TXT_KEY_RESOURCE_SLAVES</Help>
-			<ResourceClassType>RESOURCECLASS_MODERN</ResourceClassType>
-			<ArtDefineTag>ART_DEF_RESOURCE_URANIUM</ArtDefineTag>
-			<AltArtDefineTag>ART_DEF_RESOURCE_URANIUM_MARSH</AltArtDefineTag>
-			<ArtDefineTagHeavy>ART_DEF_RESOURCE_URANIUM_HEAVY</ArtDefineTagHeavy>
-			<AltArtDefineTagHeavy>ART_DEF_RESOURCE_URANIUM_HEAVY_MARSH</AltArtDefineTagHeavy>
-			<TechCityTrade>TECH_FUTURE_TECH</TechCityTrade>
-			<Happiness>0</Happiness>
-			<WonderProductionMod>0</WonderProductionMod>
-			<StartingResourceQuantity>0</StartingResourceQuantity>
-			<AITradeModifier>30</AITradeModifier>
-			<AIObjective>1</AIObjective>
-			<PlacementOrder>2</PlacementOrder>
-			<ConstAppearance>100</ConstAppearance>
-			<MinAreaSize>3</MinAreaSize>
-			<MinLatitude>0</MinLatitude>
-			<MaxLatitude>90</MaxLatitude>
-			<RandApp1>10</RandApp1>
-			<RandApp2>10</RandApp2>
-			<RandApp3>0</RandApp3>
-			<RandApp4>0</RandApp4>
-			<Player>75</Player>
-			<TilesPer>0</TilesPer>
-			<MinLandPercent>0</MinLandPercent>
-			<Unique>6</Unique>
-			<GroupRange>0</GroupRange>
-			<GroupRand>0</GroupRand>
-			<ResourceUsage>0</ResourceUsage>
-			<PresentOnAllValidPlots>false</PresentOnAllValidPlots>
-			<Area>false</Area>
-			<Hills>false</Hills>
-			<Flatlands>true</Flatlands>
-			<NoRiverSide>true</NoRiverSide>
-			<Normalize>false</Normalize>
-			<OnlyMinorCivs>false</OnlyMinorCivs>
-			<IconString>[ICON_RES_MANPOWER]</IconString>
-			<PortraitIndex>0</PortraitIndex>
-			<IconAtlas>CIVIL_WAR_RESOURCE_ATLAS_EXP2</IconAtlas>
-		</Row>
-		<Row>
-			<ID>53</ID>
 			<Type>RESOURCE_OBSIDIAN</Type>
 			<Description>TXT_KEY_RESOURCE_OBSIDIAN</Description>
 			<Civilopedia>TXT_KEY_CIV5_RESOURCE_OBSIDIAN_TEXT</Civilopedia>
@@ -252906,7 +252847,7 @@ Fruitstrike
 			<IconAtlas>EVEN_MORE_RESOURCES_ATLAS_B</IconAtlas>
 		</Row>
 		<Row>
-			<ID>54</ID>
+			<ID>53</ID>
 			<Type>RESOURCE_HARDWOOD</Type>
 			<Description>TXT_KEY_RESOURCE_HARDWOOD</Description>
 			<Civilopedia>TXT_KEY_CIV5_RESOURCE_HARDWOOD_TEXT</Civilopedia>
@@ -252946,7 +252887,7 @@ Fruitstrike
 			<IconAtlas>EVEN_MORE_RESOURCES_ATLAS_B</IconAtlas>
 		</Row>
 		<Row>
-			<ID>55</ID>
+			<ID>54</ID>
 			<Type>RESOURCE_MAIZE</Type>
 			<Description>TXT_KEY_RESOURCE_MAIZE</Description>
 			<Civilopedia>TXT_KEY_CIV5_RESOURCE_MAIZE_TEXT</Civilopedia>
@@ -252986,7 +252927,7 @@ Fruitstrike
 			<IconAtlas>EVEN_MORE_RESOURCES_ATLAS_A</IconAtlas>
 		</Row>
 		<Row>
-			<ID>56</ID>
+			<ID>55</ID>
 			<Type>RESOURCE_RUBBER</Type>
 			<Description>TXT_KEY_RESOURCE_RUBBER</Description>
 			<Civilopedia>TXT_KEY_RESOURCE_RUBBER</Civilopedia>
@@ -253026,7 +252967,7 @@ Fruitstrike
 			<IconAtlas>EVEN_MORE_RESOURCES_ATLAS_A</IconAtlas>
 		</Row>
 		<Row>
-			<ID>57</ID>
+			<ID>56</ID>
 			<Type>RESOURCE_COCONUT</Type>
 			<Description>TXT_KEY_RESOURCE_COCONUT</Description>
 			<Civilopedia>TXT_KEY_CIV5_RESOURCE_COCONUT_TEXT</Civilopedia>
