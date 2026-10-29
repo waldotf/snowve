@@ -105,6 +105,8 @@ CvGame::CvGame() :
 	, m_curTurnTimer()
 	, m_timeSinceGameTurnStart()
 	, m_fCurrentTurnTimerPauseDelta(0.f)
+	, m_fLastPlayerTurnTimerAcceleration(0.f)
+	, m_fLastTurnTimerReading(-1.f)
 	, m_bIsPaused(false)
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
@@ -1180,6 +1182,8 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	uninit();
 
 	m_fCurrentTurnTimerPauseDelta = 0.f;
+	m_fLastPlayerTurnTimerAcceleration = 0.f;
+	m_fLastTurnTimerReading = -1.f;
 
 	CvString strUTF8DatabasePath = gDLL->GetCacheFolderPath();
 	strUTF8DatabasePath += "Civ5SavedGameDatabase.db";
@@ -2030,7 +2034,11 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 				//Time since the game (year) turn started.  Used for measuring time for players in simultaneous turn mode.
 				float timeSinceGameTurnStart = m_timeSinceGameTurnStart.Peek() + m_fCurrentTurnTimerPauseDelta; 
 				
-				setTimeElapsed((curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart));
+				//Once everyone but one player is done, the clock may run faster so a single
+				//player is not holding the whole game for the full timer.
+				const float fAcceleration = UpdateLastPlayerTurnTimerAcceleration(timeSinceGameTurnStart);
+
+				setTimeElapsed((curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart) + fAcceleration);
 				float timeElapsed = getTimeElapsed();
 				if(curPlayer.isTurnActive())
 				{//The timer is ticking for our turn
@@ -2112,6 +2120,64 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 	}
 
 	return gameTurnTimerExpired;
+}
+
+//	-----------------------------------------------------------------------------------------------
+/// How much faster the turn timer runs once only one player is left to move.
+static const float TURN_TIMER_LAST_PLAYER_FACTOR = 2.0f;
+
+//	-----------------------------------------------------------------------------------------------
+/// Is every human but one done with this game turn?
+bool CvGame::IsWaitingOnLastHumanPlayer() const
+{
+	int iHumans = 0;
+	int iStillMoving = 0;
+
+	for(int iI = 0; iI < MAX_CIV_PLAYERS; ++iI)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if(!kPlayer.isAlive() || !kPlayer.isHuman() || kPlayer.isObserver())
+		{
+			continue;
+		}
+
+		//Sequential turns hand the timer to one player at a time, so "everyone else is
+		//done" is the normal state there and would mean a permanent speed-up.
+		if(!kPlayer.isSimultaneousTurns())
+		{
+			return false;
+		}
+
+		++iHumans;
+		if(kPlayer.isTurnActive() && !gDLL->HasReceivedTurnComplete(kPlayer.GetID()))
+		{
+			++iStillMoving;
+		}
+	}
+
+	return iHumans > 1 && iStillMoving == 1;
+}
+
+//	-----------------------------------------------------------------------------------------------
+/// Elapsed time to add on top of the real clock because we are waiting on one player.
+/// Accrued against the timer's own reading rather than recomputed from a start mark, so the
+/// bar only ever changes rate -- it never jumps, and it does not matter how often this is called.
+float CvGame::UpdateLastPlayerTurnTimerAcceleration(float fTimerReading)
+{
+	if(!isOption("GAMEOPTION_LAST_PLAYER_DOUBLE_TIMER"))
+	{
+		return 0.f;
+	}
+
+	if(m_fLastTurnTimerReading >= 0.f && fTimerReading > m_fLastTurnTimerReading
+		&& IsWaitingOnLastHumanPlayer())
+	{
+		m_fLastPlayerTurnTimerAcceleration +=
+			(fTimerReading - m_fLastTurnTimerReading) * (TURN_TIMER_LAST_PLAYER_FACTOR - 1.f);
+	}
+
+	m_fLastTurnTimerReading = fTimerReading;
+	return m_fLastPlayerTurnTimerAcceleration;
 }
 
 //	-----------------------------------------------------------------------------------------------
@@ -4821,6 +4887,8 @@ void CvGame::resetTurnTimer(bool resetGameTurnStart)
 {
 	m_curTurnTimer.Start();
 	m_fCurrentTurnTimerPauseDelta = 0;
+	m_fLastPlayerTurnTimerAcceleration = 0.f;
+	m_fLastTurnTimerReading = -1.f;
 	if(resetGameTurnStart)
 	{
 		m_timeSinceGameTurnStart.Start();

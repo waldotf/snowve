@@ -116497,6 +116497,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP">
 			<Text>Units on Snow take 80 damage at the start of their turn, until their team discovers Biology. This can kill an already damaged unit.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_LAST_PLAYER_DOUBLE_TIMER">
+			<Text>Last Player Timer Runs Double</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_LAST_PLAYER_DOUBLE_TIMER_HELP">
+			<Text>Once every human player but one has ended their turn, the turn timer runs twice as fast, so a long timer set for holding a policy does not leave everyone waiting on one player. Pause the game if the last player needs the full time.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_BOER_WORKER">
 			<Text>Trekboer</Text>
 		</Replace>
