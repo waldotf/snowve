@@ -153860,7 +153860,7 @@ Fruitstrike
 			<Type>GAMEOPTION_LAST_PLAYER_DOUBLE_TIMER</Type>
 			<Description>TXT_KEY_GAME_OPTION_LAST_PLAYER_DOUBLE_TIMER</Description>
 			<Help>TXT_KEY_GAME_OPTION_LAST_PLAYER_DOUBLE_TIMER_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
