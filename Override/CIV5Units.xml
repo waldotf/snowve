@@ -320030,7 +320030,6 @@ Fruitstrike
 			<Happiness>1</Happiness>
 			<PortraitIndex>3</PortraitIndex>
 			<IconAtlas>CIV_COLOR_ATLAS_ROC_QUEBEC</IconAtlas>
-			<BeliefType>BELIEF_ZODIAC</BeliefType>
 		</Row>
 	</Buildings>
 

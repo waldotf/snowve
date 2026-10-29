@@ -529,6 +529,49 @@ def check_misplaced_rows(files, ctx):
                 ))
     return issues
 
+
+
+def check_unknown_columns(files, ctx):
+    """A <Row> child whose name is not a column of that table takes the WHOLE
+    database down: SQLite rejects the INSERT, the XMLSerializer gives up on the
+    file, and the game starts with no tables at all (incident: a building row
+    carried over from another branch kept its <BeliefType>, a column this repo's
+    Buildings table does not have, and every Civilopedia page came up blank).
+
+    Column declarations are pooled across every file, since a table is declared
+    once and written to from several, and rows are checked wherever they appear
+    rather than only in the block the schema was found next to."""
+    issues = []
+
+    declared = {}
+    for path in files:
+        for table_name, info in (ctx.schemas.get(path) or {}).items():
+            declared.setdefault(table_name, set()).update(col.name for col in info["columns"])
+
+    for path in files:
+        root = ctx.roots.get(path)
+        if root is None:
+            continue
+        for elem in root.iter():
+            columns = declared.get(local_tag(elem))
+            if not columns:
+                continue
+            for row in elem:
+                if local_tag(row) != "Row":
+                    continue
+                for field in row:
+                    name = local_tag(field)
+                    # comments and processing instructions are not fields
+                    if not isinstance(field.tag, str) or not name or name in columns:
+                        continue
+                    issues.append(Issue(
+                        "FAIL", path, line_of(field),
+                        "<%s> row (%s): <%s> is not a column of %s -- the game refuses the row with "
+                        "\"table %s has no column named %s\" and then loads no tables at all"
+                        % (local_tag(elem), row_identity(row), name, local_tag(elem),
+                           local_tag(elem), name),
+                    ))
+    return issues
 
 def check_line_endings(files, ctx):
     """This repo's XML is CRLF throughout; a stray bare LF is a common sign
@@ -559,6 +602,7 @@ CHECKS = [
     check_language_rows,
     check_misplaced_rows,
     check_references_exist,
+    check_unknown_columns,
     check_line_endings,
 ]
 
