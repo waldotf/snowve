@@ -116486,6 +116486,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				[NEWLINE][ICON_BULLET]Empire Modifier for National Wonders: {1_Num}%
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_PRODMOD_EMPIRE_SIZE">
+			<Text>
+				[NEWLINE][ICON_BULLET]Modifier for Empire Size: {1_Num}%
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_PRODMOD_PUPPET"> 
 			<Text>
 				[NEWLINE][ICON_BULLET]Modifier for Puppet: {1_Num}%

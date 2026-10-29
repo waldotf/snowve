@@ -140372,7 +140372,7 @@ Fruitstrike
 			<Name>COMBAT_EXPERIENCE_IN_BORDERS_PERCENT</Name>
 			<Value>100</Value>
 		</Row>
-		<!-- Science every city loses for each OTHER city in the empire -->
+		<!-- Percent of its Science every city loses for each OTHER city in the empire -->
 		<Row>
 			<Name>SCIENCE_PENALTY_PER_EXTRA_CITY</Name>
 			<Value>1</Value>
@@ -247116,6 +247116,7 @@ Fruitstrike
 	<Policy_GoldenAgeTurnsFromGreatPerson>
 		<Delete />
 
+		<!-- Futurism is not in this mod; these rows are kept for if it is added.
 		<Row>
 			<PolicyType>POLICY_FUTURISM</PolicyType>
 			<UnitClassType>UNITCLASS_WRITER</UnitClassType>
@@ -247131,6 +247132,7 @@ Fruitstrike
 			<UnitClassType>UNITCLASS_MUSICIAN</UnitClassType>
 			<Turns>3</Turns>
 		</Row>
+		-->
 	</Policy_GoldenAgeTurnsFromGreatPerson>
 
 	<Table name="Policy_UnitCombatFreeExperiences">

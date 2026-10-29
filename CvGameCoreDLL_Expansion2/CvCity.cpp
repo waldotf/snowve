@@ -8776,7 +8776,7 @@ int CvCity::GetBorderTraitYield(YieldTypes eIndex) const
 }
 
 //	--------------------------------------------------------------------------------
-/// A wider empire runs its science thinner: every city loses yield for each other city we hold.
+/// A wider empire runs its science thinner: every city loses this percent of its yield for each other city we hold.
 /// This used to be BUILDING_CITY_SCIENCE_PENALTY, stamped into each city on founding by Lua, which
 /// meant conquering, razing or losing a city left the count wrong until the next city was founded.
 int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
@@ -10678,6 +10678,12 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 		}
 	}
 
+	// Empire size: -1% per other city we hold (Science only)
+	iTempMod = GetEmpireSizeYieldPenalty(eIndex);
+	iModifier += iTempMod;
+	if(toolTipSink)
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_EMPIRE_SIZE", iTempMod);
+
 	iModifier += iExtra;
 
 	// note: player->invalidateYieldRankCache() must be called for anything that is checked here
@@ -10782,7 +10788,6 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 	{
 		iValue += GetBorderTraitYield(eIndex);
 	}
-	iValue += GetEmpireSizeYieldPenalty(eIndex);
 	iValue += GetBaseYieldRateFromGreatWorks(eIndex); // NQMP GJS - Artistic Genius fix to add science to Great Works
 
 
@@ -15771,7 +15776,7 @@ bool CvCity::isValidBuildingLocation(BuildingTypes eBuilding) const
 			CvPlot* pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
 
 			// A pillaged improvement is not standing, and a tile another of our cities holds is not ours to count
-			if(pLoopPlot != NULL && pLoopPlot->getOwningCity() == this &&
+			if(pLoopPlot != NULL && pLoopPlot->getWorkingCity() == this &&
 			        pLoopPlot->getImprovementType() == eImprovementRequired && !pLoopPlot->IsImprovementPillaged())
 			{
 				bFoundImprovement = true;
