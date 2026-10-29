@@ -175581,12 +175581,6 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
-			<TechType>TECH_CIVIL_DUMMY</TechType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
 			<TechType>TECH_CIVIL_SERVICE</TechType>
 			<YieldType>YIELD_FOOD</YieldType>
@@ -258494,61 +258488,6 @@ Fruitstrike
 			<AudioIntroHeader>AS2D_HEADING_TECH_AGRICULTURE</AudioIntroHeader>
 			<PolicyDiscountPercent>0</PolicyDiscountPercent>
 		</Row>
-		<Row>
-			<ID>83</ID>
-			<Type>TECH_CIVIL_DUMMY</Type>
-			<Description>TXT_KEY_TECH_AGRICULTURE_TITLE</Description>
-			<Civilopedia>TXT_KEY_TECH_AGRICULTURE_DESC</Civilopedia>
-			<Help>TXT_KEY_TECH_AGRICULTURE_HELP</Help>
-			<AIWeight>0</AIWeight>
-			<AITradeModifier>0</AITradeModifier>
-			<Cost>65535</Cost>
-			<AdvancedStartCost>-1</AdvancedStartCost>
-			<Era>ERA_ANCIENT</Era>
-			<FeatureProductionModifier>0</FeatureProductionModifier>
-			<UnitFortificationModifier>0</UnitFortificationModifier>
-			<UnitBaseHealModifier>0</UnitBaseHealModifier>
-			<WorkerSpeedModifier>0</WorkerSpeedModifier>
-			<FirstFreeTechs>0</FirstFreeTechs>
-			<EmbarkedMoveChange>0</EmbarkedMoveChange>
-			<InternationalTradeRoutesChange>0</InternationalTradeRoutesChange>
-			<InfluenceSpreadModifier>0</InfluenceSpreadModifier>
-			<ExtraVotesPerDiplomat>0</ExtraVotesPerDiplomat>
-			<EndsGame>false</EndsGame>
-			<AllowsEmbarking>false</AllowsEmbarking>
-			<AllowsDefensiveEmbarking>false</AllowsDefensiveEmbarking>
-			<EmbarkedAllWaterPassage>false</EmbarkedAllWaterPassage>
-			<AllowsBarbarianBoats>false</AllowsBarbarianBoats>
-			<Repeat>false</Repeat>
-			<Trade>false</Trade>
-			<Disable>true</Disable>
-			<GoodyTech>false</GoodyTech>
-			<ExtraWaterSeeFrom>false</ExtraWaterSeeFrom>
-			<MapCentering>false</MapCentering>
-			<MapVisible>false</MapVisible>
-			<MapTrading>false</MapTrading>
-			<TechTrading>false</TechTrading>
-			<GoldTrading>false</GoldTrading>
-			<AllowEmbassyTradingAllowed>false</AllowEmbassyTradingAllowed>
-			<OpenBordersTradingAllowed>false</OpenBordersTradingAllowed>
-			<DefensivePactTradingAllowed>false</DefensivePactTradingAllowed>
-			<ResearchAgreementTradingAllowed>false</ResearchAgreementTradingAllowed>
-			<TradeAgreementTradingAllowed>false</TradeAgreementTradingAllowed>
-			<PermanentAllianceTradingAllowed>false</PermanentAllianceTradingAllowed>
-			<BridgeBuilding>false</BridgeBuilding>
-			<WaterWork>false</WaterWork>
-			<TriggersArchaeologicalSites>false</TriggersArchaeologicalSites>
-			<AllowsWorldCongress>false</AllowsWorldCongress>
-			<GridX>0</GridX>
-			<GridY>-21</GridY>
-			<Quote>TXT_KEY_TECH_AGRICULTURE_QUOTE</Quote>
-			<PortraitIndex>0</PortraitIndex>
-			<ScenarioTechButton>-1</ScenarioTechButton>
-			<IconAtlas>TECH_ATLAS_1</IconAtlas>
-			<AudioIntro>AS2D_TECH_AGRICULTURE</AudioIntro>
-			<AudioIntroHeader>AS2D_HEADING_TECH_AGRICULTURE</AudioIntroHeader>
-			<PolicyDiscountPercent>0</PolicyDiscountPercent>
-		</Row>
 	</Technologies>
 
 	<Table name="Technology_DomainExtraMoves">
@@ -274201,11 +274140,6 @@ Fruitstrike
 			<FirstSelectionSound>AS2D_BIRTH_WORK_BOAT</FirstSelectionSound>
 		</Row>
 		<Row>
-			<UnitType>UNIT_CHILE_WORKBOAT</UnitType>
-			<SelectionSound>AS2D_SELECT_WORK_BOAT</SelectionSound>
-			<FirstSelectionSound>AS2D_BIRTH_WORK_BOAT</FirstSelectionSound>
-		</Row>
-		<Row>
 			<UnitType>UNIT_WORKER</UnitType>
 			<SelectionSound>AS2D_SELECT_WORKER</SelectionSound>
 			<FirstSelectionSound>AS2D_SELECT_WORKER</FirstSelectionSound>
@@ -278411,10 +278345,6 @@ Fruitstrike
 			<UnitAIType>UNITAI_WORKER_SEA</UnitAIType>
 		</Row>
 		<Row>
-			<UnitType>UNIT_CHILE_WORKBOAT</UnitType>
-			<UnitAIType>UNITAI_WORKER_SEA</UnitAIType>
-		</Row>
-		<Row>
 			<UnitType>UNIT_GALLEY</UnitType>
 			<UnitAIType>UNITAI_ATTACK_SEA</UnitAIType>
 		</Row>
@@ -279642,18 +279572,6 @@ Fruitstrike
 		</Row>
 
 		<Row>
-			<UnitType>UNIT_CHILE_WORKBOAT</UnitType>
-			<BuildType>BUILD_CHILE_FISHING_BOATS</BuildType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_CHILE_WORKBOAT</UnitType>
-			<BuildType>BUILD_OFFSHORE_PLATFORM</BuildType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_CHILE_WORKBOAT</UnitType>
-			<BuildType>BUILD_REPAIR</BuildType>
-		</Row>
-		<Row>
 			<UnitType>UNIT_ROMAN_LEGION</UnitType>
 			<BuildType>BUILD_ROAD</BuildType>
 		</Row>
@@ -280541,10 +280459,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_WORKBOAT</UnitType>
-			<BuildType>BUILD_PONTOON_BRIDGE</BuildType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_CHILE_WORKBOAT</UnitType>
 			<BuildType>BUILD_PONTOON_BRIDGE</BuildType>
 		</Row>
 		<Row>
@@ -281770,11 +281684,6 @@ Fruitstrike
 			<Flavor>9</Flavor>
 		</Row>
 		<Row>
-			<UnitType>UNIT_CHILE_WORKBOAT</UnitType>
-			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
-			<Flavor>9</Flavor>
-		</Row>
-		<Row>
 			<UnitType>UNIT_MUSKETMAN</UnitType>
 			<FlavorType>FLAVOR_OFFENSE</FlavorType>
 			<Flavor>7</Flavor>
@@ -282306,11 +282215,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_WORKBOAT</UnitType>
-			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
-			<Flavor>20</Flavor>
-		</Row>
-		<Row>
-			<UnitType>UNIT_CHILE_WORKBOAT</UnitType>
 			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
@@ -284353,10 +284257,6 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_WORKBOAT</UnitType>
-			<PromotionType>PROMOTION_OCEAN_IMPASSABLE_UNTIL_ASTRONOMY</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_CHILE_WORKBOAT</UnitType>
 			<PromotionType>PROMOTION_OCEAN_IMPASSABLE_UNTIL_ASTRONOMY</PromotionType>
 		</Row>
 		<Row>
@@ -309159,94 +309059,6 @@ Fruitstrike
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>CIV_COLOR_ATLAS_PINOCHET</IconAtlas>
 			<UnitFlagAtlas>CARDOEN_FLAG</UnitFlagAtlas>
-		</Row>
-		<Row>
-			<ID>236</ID>
-			<Type>UNIT_CHILE_WORKBOAT</Type>
-			<Description>TXT_KEY_UNIT_WORK_BOAT</Description>
-			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_WORKBOAT_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_WORK_BOAT_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_HELP_WORKBOAT</Help>
-			<Combat>0</Combat>
-			<RangedCombat>0</RangedCombat>
-			<Cost>-1</Cost>
-			<FaithCost>0</FaithCost>
-			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
-			<PurchaseOnly>false</PurchaseOnly>
-			<MoveAfterPurchase>false</MoveAfterPurchase>
-			<Moves>4</Moves>
-			<Immobile>false</Immobile>
-			<Range>0</Range>
-			<BaseSightRange>2</BaseSightRange>
-			<Class>UNITCLASS_WORKBOAT</Class>
-			<Domain>DOMAIN_SEA</Domain>
-			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority>
-			<DefaultUnitAI>UNITAI_WORKER_SEA</DefaultUnitAI>
-			<Food>false</Food>
-			<NoBadGoodies>false</NoBadGoodies>
-			<RivalTerritory>false</RivalTerritory>
-			<MilitarySupport>true</MilitarySupport>
-			<MilitaryProduction>true</MilitaryProduction>
-			<Pillage>false</Pillage>
-			<Found>false</Found>
-			<FoundAbroad>false</FoundAbroad>
-			<CultureBombRadius>0</CultureBombRadius>
-			<GoldenAgeTurns>0</GoldenAgeTurns>
-			<FreePolicies>0</FreePolicies>
-			<OneShotTourism>0</OneShotTourism>
-			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
-			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
-			<PrereqResources>true</PrereqResources>
-			<Mechanized>true</Mechanized>
-			<Suicide>false</Suicide>
-			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_SAILING</PrereqTech>
-			<HurryCostModifier>0</HurryCostModifier>
-			<AdvancedStartCost>10</AdvancedStartCost>
-			<MinAreaSize>6</MinAreaSize>
-			<AirInterceptRange>0</AirInterceptRange>
-			<AirUnitCap>0</AirUnitCap>
-			<NukeDamageLevel>-1</NukeDamageLevel>
-			<WorkRate>100</WorkRate>
-			<NumFreeTechs>0</NumFreeTechs>
-			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
-			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
-			<RushBuilding>false</RushBuilding>
-			<BaseHurry>0</BaseHurry>
-			<HurryMultiplier>0</HurryMultiplier>
-			<BaseGold>0</BaseGold>
-			<NumGoldPerEra>0</NumGoldPerEra>
-			<SpreadReligion>false</SpreadReligion>
-			<RemoveHeresy>false</RemoveHeresy>
-			<ReligionSpreads>0</ReligionSpreads>
-			<ReligiousStrength>0</ReligiousStrength>
-			<FoundReligion>false</FoundReligion>
-			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
-			<ProhibitsSpread>false</ProhibitsSpread>
-			<CanBuyCityState>false</CanBuyCityState>
-			<CombatLimit>0</CombatLimit>
-			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
-			<Trade>false</Trade>
-			<NumExoticGoods>0</NumExoticGoods>
-			<RangedCombatLimit>0</RangedCombatLimit>
-			<XPValueAttack>0</XPValueAttack>
-			<XPValueDefense>3</XPValueDefense>
-			<Conscription>0</Conscription>
-			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
-			<NoMaintenance>false</NoMaintenance>
-			<Unhappiness>0</Unhappiness>
-			<UnitArtInfo>ART_DEF_UNIT_WORKBOAT</UnitArtInfo>
-			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
-			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
-			<LeaderExperience>0</LeaderExperience>
-			<DontShowYields>false</DontShowYields>
-			<ShowInPedia>true</ShowInPedia>
-			<MoveRate>WOODEN_BOAT</MoveRate>
-			<UnitFlagIconOffset>2</UnitFlagIconOffset>
-			<PortraitIndex>2</PortraitIndex>
-			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
-			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 		<Row>
 			<ID>237</ID>
