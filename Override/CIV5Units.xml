@@ -320059,8 +320059,8 @@ Fruitstrike
 		<Row>
 			<Type>BUILDING_CABANE</Type>
 			<Description>TXT_KEY_BUILDING_CABANE</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MINT_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_BUILDING_CABANE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_CABANE_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_CABANE_HELP</Help>
 			<Cost>100</Cost>
 			<HurryCostModifier>25</HurryCostModifier>
@@ -320109,6 +320109,12 @@ Fruitstrike
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_CABANE</BuildingType>
+			<ResourceType>RESOURCE_SUGAR</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>2</Yield>
+		</Row>
 	</Building_ResourceYieldChanges>
 
 	<Building_LocalResourceOrs>
@@ -320127,6 +320133,10 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_CABANE</BuildingType>
 			<ResourceType>RESOURCE_TEA</ResourceType>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CABANE</BuildingType>
+			<ResourceType>RESOURCE_SUGAR</ResourceType>
 		</Row>
 	</Building_LocalResourceOrs>
 

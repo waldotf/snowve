@@ -144232,8 +144232,8 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Québécois</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CIV5_DAWN_ROC_QUEBEC_TEXT">
-      <Text>Long life and triumph to you, Sameul de Champlain, founder and governor of Quebec.  Born to a family of mariners, you explored North America at an early age. As you grew older, you helped found Port Royal, the first permenant Europena settlement  north of Florida, and what would come to be known as Quebec City.  You were also the first European to explore and describe the Great Lakes. When your king ordered you to cease exploring, you turned your efforts to improving New France, helping in it's growth and administration until your death in 1635.[NEWLINE][NEWLINE]Sameul de Champlain, Quebec yearns for you to rebuild your settlements, to help her thrive in a harsh world.  Governor, will you reclaim your title of Father of New France?  Can you build a civilization that will stand the test of time?</Text>
-	</Row>
+      <Text>Long life and triumph to you, René Lévesque, premier of Quebec and tribune of a people who would be masters in their own house. Raised on the Gaspé coast, you carried your nation's language first onto the airwaves and then into the halls of power, where you took the rivers of the north out of private hands and made them the common wealth of all Quebeckers. You gave your people a language of work and of law, and you put to them the question no one before you had dared ask aloud.[NEWLINE][NEWLINE]René Lévesque, your people look north to the forests and the great river and ask what may yet be built there. Will you make the cities of the St. Lawrence the equal of any in the world? Will you hold your language and your laws against every pressure? Can you build a civilization that will stand the test of time?</Text>
+    </Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_0">
       <Text>Ville de Québec</Text>
 	</Row>
@@ -144352,8 +144352,8 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Armamd</Text>
 	</Row>
 	<Row Tag="TXT_KEY_LEADER_CHAMPLAIN">
-      <Text>Rene Levesque</Text>
-	</Row>
+      <Text>René Lévesque</Text>
+    </Row>
 	<Row Tag="TXT_KEY_LEADER_CHAMPLAIN_PEDIA">
       <Text><!-- Add Civilopedia text here --></Text>
 	</Row>
@@ -144361,23 +144361,23 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>History</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_LIVED">
-      <Text>1574 – 1635</Text>
-	</Row>
+      <Text>1922 - 1987</Text>
+    </Row>
 	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_NAME">
-      <Text>Samuel de Champlain</Text>
-	</Row>
+      <Text>René Lévesque</Text>
+    </Row>
 	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_SUBTITLE">
       <Text>Leader of Quebec</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TEXT_1">
-      <Text>Samuel de Champlain (born Samuel Champlain; on or before August 13, 1574 – December 25, 1635), "The Father of New France", was a French navigator, cartographer, draughtsman, soldier, explorer, geographer, ethnologist, diplomat, and chronicler. He founded New France and Quebec City on July 3, 1608. He is important to Canadian history because he made the first accurate map of the coast and he helped establish the settlements.[NEWLINE][NEWLINE]Born into a family of mariners, Champlain, while still a young man, began exploring North America in 1603 under the guidance of François Gravé Du Pont, From 1604 to 1607 Champlain participated in the exploration and settlement of the first permanent European settlement north of Florida, Port Royal, Acadia (1605). Then, in 1608, he established the French settlement that is now Quebec City. Champlain was the first European to explore and describe the Great Lakes, and published maps of his journeys and accounts of what he learned from the natives and the French living among the Natives. He formed relationships with local Montagnais and Innu and later with others farther west (Ottawa River, Lake Nipissing, or Georgian Bay), with Algonquin and with Huron Wendat, and agreed to provide assistance in their wars against the Iroquois.[NEWLINE][NEWLINE]In 1620, Louis XIII ordered Champlain to cease exploration, return to Quebec, and devote himself to the administration of the country. In every way but formal title, Samuel de Champlain served as Governor of New France, a title that may have been formally unavailable to him owing to his non-noble status. He established trading companies that sent goods, primarily fur, to France, and oversaw the growth of New France in the St. Lawrence River valley until his death in 1635.[NEWLINE][NEWLINE]Champlain is memorialized as the "Father of New France" and "Father of Acadia", and many places, streets, and structures in northeastern North America bear his name, or have monuments established in his memory. The most notable of these is Lake Champlain, which straddles the border between northern New York and Vermont, extending slightly across the border into Canada. In 1609 he led an expedition up the Richelieu River and explored a long, narrow lake situated between the Green Mountains of present-day Vermont and the Adirondack Mountains of present-day New York; he named the lake after himself as the first European to map and describe it.</Text>
-	</Row>
+      <Text>René Lévesque (August 24, 1922 - November 1, 1987) was a journalist, cabinet minister and Premier of Quebec, and the founder of the Parti Québécois. Born in Campbellton, New Brunswick and raised in New Carlisle on the Gaspé coast, he spent the last year of the Second World War as a war correspondent attached to the United States Army, following the Allied advance into Germany and reaching Dachau in 1945.[NEWLINE][NEWLINE]He came home to become the best known broadcaster in the province. His current affairs programme Point de Mire made him a household name, and his part in the long Radio-Canada producers' strike of 1959 pushed him out of the studio and into politics.[NEWLINE][NEWLINE]Elected in 1960 as a Liberal under Jean Lesage, Lévesque became a driving force of the Quiet Revolution. As Minister of Natural Resources he carried the nationalisation of the province's private power companies into Hydro-Québec, fought on the slogan Maîtres chez nous (masters in our own house) which turned the question of who owned Quebec's economy into the central issue of its politics.[NEWLINE][NEWLINE]He broke with the Liberals in 1967 over sovereignty-association, a sovereign Quebec in economic partnership with Canada, and founded the Parti Québécois the following year. After two defeats the party took power in November 1976. His government passed the Charter of the French Language, which made French the language of work and public life, a public automobile insurance scheme, and a law restricting political donations to individual voters.[NEWLINE][NEWLINE]The sovereignty referendum he called in 1980 was lost by roughly three votes to two. The patriation of the Canadian constitution the following year, settled overnight without Quebec at the table, left him isolated in his own party as well as in the country. He resigned the leadership in 1985 and died in Montreal two years later.</Text>
+    </Row>
 	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TITLES_1">
-      <Text>Governor of New France</Text>
-	</Row>
+      <Text>Premier of Quebec</Text>
+    </Row>
 	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TITLES_2">
-      <Text>Father of New France</Text>
-	</Row>
+      <Text>Founder of the Parti Québécois</Text>
+    </Row>
 	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE">
       <Text>Gain +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold in a city for every 100 [ICON_GOLD] Gold spent in that city. Gain +1 [ICON_FOOD] Food in cities that touch borders with an internal city, -1 [ICON_FOOD] Food in cities that touch a foreign border.</Text>
 	</Row>
@@ -144385,11 +144385,17 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Maîtres chez nous</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CABANE">
-      <Text>Cabane a Sucre</Text>
+      <Text>Cabane à Sucre</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CABANE_HELP">
-      <Text>Unique Brewery available to Quebec. Available at Engineering. Requires a Lumbermill in the city. +1 [ICON_HAPPINESS_1]. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from Lumbermills.</Text>
+      <Text>Unique building for Quebec. Available at Engineering instead of Education. In addition to the usual effects of a Brewery, it provides +1 [ICON_HAPPINESS_1] Happiness, and gives the following bonuses:[NEWLINE][ICON_BULLET][ICON_RES_WINE] Wine: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_COFFEE] Coffee: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_TEA] Tea: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_SUGAR] Sugar: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_SALT] Salt: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]Lumbermills: +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold[NEWLINE][NEWLINE]Requires a Lumbermill in the city to build, and at least one of these resources improved.</Text>
 	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CABANE_STRATEGY">
+      <Text>The Cabane à Sucre pays a forested city for the Lumbermills it already works, and for the luxuries it has improved.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_CABANE_PEDIA">
+      <Text>Every spring, when the nights still freeze and the days run warm, the sap rises in Quebec's maple stands and the sugar shacks open. The technique was learned from the First Nations of the St. Lawrence, who tapped the trees and reduced the sap long before the French arrived, and by the eighteenth century the sugaring-off was a fixed point in the colonial year. A cabane a sucre is a plain building out in the bush where the sap is boiled over a long fire; it takes some forty litres of it to make one litre of syrup, which is why the work has always been done in the woods rather than carried home.[NEWLINE][NEWLINE]What began as a chore became an institution. Families and then whole parishes came out for the boiling, and the shacks grew tables, then kitchens, then dance floors, serving pea soup, beans, ham and eggs poached in syrup, finished with tire sur la neige, hot syrup poured on clean snow and wound onto a stick. Quebec now makes the great majority of the world's maple syrup, held in such quantity that the producers keep a strategic reserve against bad years, and the sugar shack remains the place where the province entertains itself at the end of winter.</Text>
+    </Row>
 	<Row Tag="TXT_KEY_UNIT_CHAMPLAIN">
       <Text>Champlain</Text>
 	</Row>

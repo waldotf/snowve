@@ -1836,7 +1836,7 @@ Receives a second attack, unlike the Rifleman it replaces.
 ---
 
 ## Quebec
-**Leader**: Rene Levesque
+**Leader**: René Lévesque
 
 ### Unique Ability: Maîtres chez nous
 Gain 1 Culture and 1 Gold in a city for every 100 Gold spent in that city. Gain +1 Food in cities that touch borders with an internal city; -1 Food in cities that touch a foreign border.
@@ -1844,7 +1844,7 @@ Gain 1 Culture and 1 Gold in a city for every 100 Gold spent in that city. Gain 
 ### Unique Building
 
 #### Cabane à Sucre (Replaces: Brewery)
-Available at Engineering, and only in a city that already has a Lumbermill. +2 Gold, +1 Happiness, +2 Gold from Wine, Salt, Coffee and Tea, and +1 Food and +1 Gold from each Lumbermill.
+Available at Engineering, and only in a city that already has a Lumbermill. +2 Gold, +1 Happiness, +2 Gold from Wine, Coffee, Tea, Sugar and Salt, and +1 Food and +1 Gold from each Lumbermill.
 
 ### Unique Unit
 
