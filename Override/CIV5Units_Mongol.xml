@@ -134672,7 +134672,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP"> 
 			<Text>
-				Garrisioned units provide +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold once Bronze Working is researched.
+				A city garrisoned by a Hoplite provides +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold once Bronze Working is researched. Starts with two Hoplites instead of a Warrior and a Scout.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP_SHORT"> 
@@ -137551,7 +137551,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_HOPLITE"> 
 			<Text>
-				Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Spearman which it replaces.
+				Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Spearman which it replaces, costs far less to build, and never becomes obsolete. Garrisoning one is what gives a Greek city its [ICON_FOOD] Food, [ICON_CULTURE] Culture and [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_HORSEMAN"> 

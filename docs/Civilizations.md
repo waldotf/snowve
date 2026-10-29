@@ -921,7 +921,8 @@ Built on Grassland, Plains, Desert, Tundra (unlocked at Mining). +1 Production. 
 **Leader**: Pericles
 
 ### Unique Ability: Hellenic League
-Garrisioned units provide +1 Food, +1 Culture and +1 Gold once Bronze Working is researched.
+A city garrisoned by a Hoplite produces +1 Food, +1 Culture and +1 Gold, once Bronze Working is researched. No other unit counts, so a Hoplite upgraded to a Pikeman stops paying for its city.
+Greece starts with two Hoplites instead of the usual Warrior and Scout. The garrison is rechecked at the start of each of your turns, when a city is founded or finishes a unit, and when a tech is researched.
 
 ### Unique Building
 
@@ -931,7 +932,7 @@ Replaces the Amphitheater. Gives additional Culture and +1 Writer slot. City mus
 ### Unique Unit
 
 #### Hoplite (Replaces: Spearman)
-Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks may build it. This Unit has a higher Combat Strength than the Spearman which it replaces.
+Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks may build it. 14 Combat Strength against the Spearman's 11, and far cheaper: 25 Production on Quick speed where the Spearman costs 37. Starts with Anti-Mounted I and both Medic promotions. Never becomes obsolete, so Greece can keep building the unit its ability depends on.
 
 ---
 

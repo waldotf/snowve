@@ -115566,6 +115566,12 @@ Fruitstrike
 			<Count>1</Count>
 		</Row>
 		<Row>
+			<CivilizationType>CIVILIZATION_GREECE</CivilizationType>
+			<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
+			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
+			<Count>2</Count>
+		</Row>
+		<Row>
 			<CivilizationType>CIVILIZATION_INDIA</CivilizationType>
 			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
@@ -262881,6 +262887,9 @@ Fruitstrike
 			<Type>TRAIT_CITY_STATE_FRIENDSHIP</Type>
 			<Description>TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP</Description>
 			<ShortDescription>TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP_SHORT</ShortDescription>
+			<!-- Opens with the two Hoplites in Civilization_FreeUnits instead of the era's Warrior and Scout -->
+			<StartingDefenseUnitChange>-1</StartingDefenseUnitChange>
+			<StartingExploreUnitChange>-1</StartingExploreUnitChange>
 			<LevelExperienceModifier>0</LevelExperienceModifier>
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GreatScientistRateModifier>0</GreatScientistRateModifier>
@@ -296489,7 +296498,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_HOPLITE</Help>
 			<Combat>14</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>56</Cost>
+			<Cost>38</Cost>
 			<FaithCost>112</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<PurchaseOnly>false</PurchaseOnly>
@@ -296521,7 +296530,6 @@ Fruitstrike
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
 			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
-			<ObsoleteTech>TECH_CIVIL_SERVICE</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_PIKEMAN</GoodyHutUpgradeUnitClass>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>15</AdvancedStartCost>

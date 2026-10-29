@@ -1,5 +1,6 @@
 local GREECE_CIVILIZATION = GameInfoTypes["CIVILIZATION_GREECE"]
 local GARRISION_BUILDING = GameInfoTypes["BUILDING_GREECE_GARRISON_BONUS"]
+local HOPLITE = GameInfoTypes["UNIT_GREEK_HOPLITE"]
 
 function CheckRequirementsForGarrision(playerID)
   -- Verify the player is on Greece and the Team has Bronze Working
@@ -13,17 +14,22 @@ function CheckRequirementsForGarrision(playerID)
   return false
 end 
 
--- Function to add a building if the city has a garrison and the player is Greece
+-- Function to add a building if the city is garrisoned by a Hoplite and the player is Greece.
+-- Only a Hoplite counts, so a Hoplite upgraded to a Pikeman stops paying for its city.
 function CheckAddBuildingIfGarrisoned(playerID, cityId)
     local player = Players[playerID]
     -- Check if the player is Greece
     if CheckRequirementsForGarrision(playerID) then
       local city = player:GetCityByID(cityId)
-      if city:GetGarrisonedUnit() then
-        print('city is garrisioned')
-        city:SetNumRealBuilding(GARRISION_BUILDING, 1)
-      else
-        city:SetNumRealBuilding(GARRISION_BUILDING, 0)  
+      if city then
+        local garrison = city:GetGarrisonedUnit()
+        local count = 0
+        if garrison and garrison:GetUnitType() == HOPLITE then
+          count = 1
+        end
+        if city:GetNumRealBuilding(GARRISION_BUILDING) ~= count then
+          city:SetNumRealBuilding(GARRISION_BUILDING, count)
+        end
       end
     end
 end
