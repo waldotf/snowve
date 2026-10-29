@@ -153852,6 +153852,17 @@ Fruitstrike
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>false</SupportsMultiplayer>
 		</Row>
+		<!-- Read by Terrains.TurnDamageGameOption (TERRAIN_SNOW). Network multiplayer only. -->
+		<Row>
+			<ID>52</ID>
+			<Type>GAMEOPTION_SNOW_PENALTY</Type>
+			<Description>TXT_KEY_GAME_OPTION_SNOW_PENALTY</Description>
+			<Help>TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP</Help>
+			<Default>true</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>false</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">

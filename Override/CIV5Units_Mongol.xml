@@ -116491,6 +116491,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				[NEWLINE][ICON_BULLET]Modifier for Empire Size: {1_Num}%
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY">
+			<Text>Snow Penalty</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP">
+			<Text>Units on Snow take 80 damage at the start of their turn, until their team discovers Biology. This can kill an already damaged unit.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_PRODMOD_PUPPET"> 
 			<Text>
 				[NEWLINE][ICON_BULLET]Modifier for Puppet: {1_Num}%
