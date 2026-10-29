@@ -1,6 +1,7 @@
-# Civ Lua helpers: what belongs in the DLL
+# Lua helpers: what belongs in the DLL
 
-An audit of the 61 scripts in `UI/Civilizations/`, prompted by the Philippine
+An audit of the 61 scripts in `UI/Civilizations/` and of `UI/prophetreplace.lua`,
+prompted by the Philippine
 worker-movement bug. The point is not that Lua is slow - it is that a handful of
 these scripts are standing in for engine state they cannot actually reach, and
 every one of them is wrong in the same few ways.
@@ -149,3 +150,52 @@ fire once, and express things the trait system has no column for
 (`italy.lua`, `indonesia.lua`, `lithuania.lua`, `vatican.lua`, `byzantium.lua`,
 `california.lua`, `norway.lua`, `nubia.lua`, `zulu.lua`, and the rest). Moving
 those into the DLL would buy nothing and cost a rebuild for every tweak.
+
+## UI/prophetreplace.lua
+
+The policy and global helpers, same three failure modes. Seven effects have moved into
+the DLL; what is left is genuinely event-driven.
+
+### Moved
+
+| Was | Now |
+| --- | --- |
+| Exploration finisher sea-luxury Happiness, a full `Map.GetNumPlots()` walk every turn | `Policies.HappinessPerImprovedSeaLuxury`, `CvPlayer::GetNumImprovedSeaLuxuries` |
+| Honor / Tradition / Fascism national-wonder Happiness, three dummy counters | `Policies.HappinessPerNationalWonder`, `CvPlayer::GetNumNationalWonders` |
+| Per-city science penalty, stamped on founding | `SCIENCE_PENALTY_PER_EXTRA_CITY`, `CvCity::GetEmpireSizeYieldPenalty` |
+| Fascist Art, a `UnitSetXY` listener sniffing new Great Generals | `Policies.GreatGeneralFreeUnitClass`, `CvPlayer::createGreatGeneral` |
+| Snow attrition, a per-turn sweep of every unit | `Terrains.TurnDamage`, `CvUnit::doTurn` |
+| Autocracy Workers, a dummy policy plus a per-turn promotion sweep | `PolicyBranchTypes.WorkerIgnoreTerrainCost`, `CvUnit::ignoreTerrainCost` |
+| Futurism, changing Golden Age turns from `Events.SerialEventUnitCreated` | `Policy_GoldenAgeTurnsFromGreatPerson`, `CvCityCitizens::DoSpawnGreatPerson` |
+
+The retired dummy buildings keep their rows with their yields zeroed. Deleting them would
+shift every later building ID and break existing saves; leaving them intact would let a
+copy already standing in a save stack with the new rule.
+
+Two of these were more than tidying. The sea-luxury count was the single most expensive
+thing in the file: a walk of every plot on the map, with a database lookup per resource
+tile, once per turn for each player holding the policy. And Futurism was mutating game
+state from `Events.SerialEventUnitCreated`, which fires per client on local visibility -
+a multiplayer desync, not just a slow path.
+
+### Fixed in place
+
+- **Arsenal of Democracy** only reached the cities standing when the policy was adopted.
+  It now also fires on `PlayerCityFounded` and `CityCaptureComplete`.
+- **Hoover Dam** kept `{x, y}` pairs forever: once the city was razed, `GetPlotCity()`
+  returned nil and the next `city:GetID()` threw. The list is now pruned each pass and
+  entries are deduplicated.
+- **Piety holy-city food** assigned to a global `city` and never checked it for nil.
+- **Alternative Energy** assumed the player had a capital.
+- Debug `print()`s that fired on every building any player finished (Golem), on every
+  building of a player holding a commented-out policy (Four Year Plan), and on load.
+- **Fertility Rites** had two empty branches and passed its own uninitialised local as an
+  argument to `Game.GetBeliefsInReligion`.
+
+### Left in Lua
+
+Economic Union still counts trade routes into dummy buildings on `PlayerDoTurn`; it belongs
+with the five civ trade-route counters above, in one shared trait/policy table, rather than
+being ported on its own. The rest - Patronage, Piety, City of God, the Golem notification,
+Fertility Rites, Hoover Dam - are event-driven one-shots or presentation, and the DLL has
+no column that would express them more cheaply.
