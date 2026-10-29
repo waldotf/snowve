@@ -186,7 +186,7 @@ Unique Settler replacement. Only The United States may build it. Ignores terrain
 **Leader**: Henry VIII
 
 ### Unique Ability: Book of Common Prayer
-When a Great Writer writes a Political Treatise, every city produces +25% Culture for the next 5 turns, and treatises written while a boost is running stack with it. The 5 turns are at Quick speed; slower speeds run longer.
+After using a Great Writer every one of your cities produces +25% Culture for the next 5 turns; this stacks with additional bulbs.
 
 ### Unique Building
 
@@ -2161,7 +2161,7 @@ Unique Anti-Aircraft Gun with 3 Intercept range.
 **Leader**: 'Aho'eitu
 
 ### Unique Ability: Voyagers
-Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal land tile. The unit must not have moved that turn, and the drop uses its whole turn.
+Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal tile consuming all movement.
 
 ### Unique Buildings
 

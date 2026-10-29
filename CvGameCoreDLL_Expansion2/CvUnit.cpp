@@ -5690,18 +5690,20 @@ bool CvUnit::canParadropAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
-	if(!canMoveInto(*pTargetPlot, MOVEFLAG_DESTINATION))
+	// A civilian dropped by the trait lands in the water, so the tile is checked as though the unit
+	// were already embarked, which it will be once it lands (Tonga)
+	const bool bTraitCivilianDrop = IsTraitCivilianParadrop();
+	if(bTraitCivilianDrop && !pTargetPlot->isShallowWater())
+	{
+		return false;
+	}
+
+	if(!canMoveInto(*pTargetPlot, bTraitCivilianDrop ? (MOVEFLAG_DESTINATION | MOVEFLAG_PRETEND_EMBARKED) : MOVEFLAG_DESTINATION))
 	{
 		return false;
 	}
 
 	if(plotDistance(pPlot->getX(), pPlot->getY(), iX, iY) > getDropRange())
-	{
-		return false;
-	}
-
-	// A civilian dropped by the trait lands on coastal land only (Tonga)
-	if(IsTraitCivilianParadrop() && !pTargetPlot->isCoastalLand())
 	{
 		return false;
 	}
@@ -5746,6 +5748,13 @@ bool CvUnit::paradrop(int iX, int iY)
 	setMadeAttack(true);
 
 	CvPlot* fromPlot = plot();
+
+	// Landing in the water means embarking, which setXY below will not do on its own (Tonga)
+	if(bTraitCivilianDrop && pPlot->isWater() && !isEmbarked())
+	{
+		embark(fromPlot);
+	}
+
 	//JON: CHECK FOR INTERCEPTION HERE
 
 #ifdef MP_ALWAYS_QUICK_COMBAT_AND_MOVEMENT

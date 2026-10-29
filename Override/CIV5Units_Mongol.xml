@@ -3491,7 +3491,7 @@
 		<Text>Mana of Tumatauenga</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ISLANDS">
-		<Text>Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal land tile. The drop uses the unit's whole turn.</Text>
+		<Text>Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal tile consuming all movement.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ISLANDS_SHORT">
 		<Text>Voyagers</Text>
@@ -144153,7 +144153,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1491 - 1547</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_DESC">
-		<Text>When a Great Writer writes a Political Treatise, every city produces +25% [ICON_CULTURE] Culture for the next 5 turns. Treatises written while a boost is running stack with it.</Text>
+		<Text>After using a Great Writer every one of your cities produces +25% [ICON_CULTURE] Culture for the next 5 turns; this stacks with additional bulbs.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_SHORT_DESC">
 		<Text>Book of Common Prayer</Text>
