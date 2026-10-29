@@ -669,11 +669,9 @@ Panels = {
 						if(s ~= 0) then
 							if turn < minTurn then
 								minTurn = turn;
-								print("updated min turn to " .. turn)
 							end
 							if turn > maxTurn then
 								maxTurn = turn;
-								print("updated max turn to " .. turn)
 							end
 						end
 					end
@@ -1302,9 +1300,9 @@ local g_ReligionYields = {
 };
 local RELIGION_TEAM_DATASET = "REPLAYDATASET_RELIGION_TEAM";
 
--- Yields pulldown: subsets compare directions; a single yield plots that raw yield (to the hundredth)
+-- Yields pulldown: All yields compares directions; a single yield plots that raw yield (to the hundredth)
 local g_ReligionYieldChoices = {
-	{ Name = "All yields", Mask = { true, true, true, true, true, true, true } },
+	{ Name = "All yields" },
 };
 for i, yield in ipairs(g_ReligionYields) do
 	table.insert(g_ReligionYieldChoices, { Name = yield.Name, Single = i });
@@ -1329,14 +1327,12 @@ local function GetReligionVector(turnScores)
 	return v;
 end
 
--- Compare u and v over the masked components: cos(theta) or theta in radians; nil if either is zero
-local function CompareReligionVectors(u, v, mask)
+-- Compare u and v: cos(theta) or theta in radians; nil if either is zero
+local function CompareReligionVectors(u, v)
 	local uu, vv = 0, 0;
 	for i = 1, #g_ReligionYields do
-		if(mask[i]) then
-			uu = uu + u[i] * u[i];
-			vv = vv + v[i] * v[i];
-		end
+		uu = uu + u[i] * u[i];
+		vv = vv + v[i] * v[i];
 	end
 	if(uu <= 0 or vv <= 0) then
 		return nil;
@@ -1346,12 +1342,10 @@ local function CompareReligionVectors(u, v, mask)
 	-- theta = 2 atan2(|u/|u| - v/|v||, |u/|u| + v/|v||) stays accurate near 0 and pi, unlike acos
 	local dot, diff, sum = 0, 0, 0;
 	for i = 1, #g_ReligionYields do
-		if(mask[i]) then
-			local a, b = u[i] / nu, v[i] / nv;
-			dot = dot + a * b;
-			diff = diff + (a - b) * (a - b);
-			sum = sum + (a + b) * (a + b);
-		end
+		local a, b = u[i] / nu, v[i] / nv;
+		dot = dot + a * b;
+		diff = diff + (a - b) * (a - b);
+		sum = sum + (a + b) * (a + b);
 	end
 
 	if(RELIGION_COMPARE_SHOW_COSINE) then
@@ -1460,7 +1454,7 @@ local function ComputeReligionComparison()
 				elseif(not isReference and refMembers ~= nil) then
 					local w = LineVector(refMembers, turn);
 					if(w ~= nil) then
-						turnScores[RELIGION_COMPARE_SCORE] = CompareReligionVectors(v, w, choice.Mask);
+						turnScores[RELIGION_COMPARE_SCORE] = CompareReligionVectors(v, w);
 					end
 				end
 			end

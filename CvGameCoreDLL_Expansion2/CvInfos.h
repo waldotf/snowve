@@ -633,6 +633,11 @@ public:
 	int getCivilizationFreeUnitsClass(int i) const;
 	int getCivilizationFreeUnitsDefaultUnitAI(int i) const;
 
+	// Civilization_UnitTypeSwaps: the unit this civ gets instead of eUnit, or NO_UNIT
+	UnitTypes GetUnitTypeSwap(UnitTypes eUnit) const;
+	// the unit another civ gets instead of this civ's eUnit (rows with OthersRevert), or NO_UNIT
+	UnitTypes GetUnitTypeSwapRevert(UnitTypes eUnit) const;
+
 	bool isLeaders(int i) const;
 	bool isCivilizationFreeBuildingClass(int i) const;
 	bool isCivilizationFreeTechs(int i) const;
@@ -689,6 +694,9 @@ protected:
 
 	std::vector<bool> m_CivilizationBuildingOverridden;
 	std::vector<bool> m_CivilizationUnitOverridden;
+
+	std::vector< std::pair<UnitTypes, UnitTypes> > m_aUnitTypeSwaps;			// (original, this civ's unit)
+	std::vector< std::pair<UnitTypes, UnitTypes> > m_aUnitTypeSwapsReverted;	// the rows other civs turn back
 
 private:
 	CvCivilizationInfo(const CvCivilizationInfo&);
