@@ -1300,9 +1300,9 @@ local g_ReligionYields = {
 };
 local RELIGION_TEAM_DATASET = "REPLAYDATASET_RELIGION_TEAM";
 
--- Yields pulldown: All yields compares directions; a single yield plots that raw yield (to the hundredth)
+-- Yields pulldown: Similarity compares directions (cosine of the angle); a single yield plots that raw yield (to the hundredth)
 local g_ReligionYieldChoices = {
-	{ Name = "All yields" },
+	{ Name = "Similarity" },
 };
 for i, yield in ipairs(g_ReligionYields) do
 	table.insert(g_ReligionYieldChoices, { Name = yield.Name, Single = i });
@@ -1695,7 +1695,7 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	end
 	
 	local graphPanel = Panels[2];
-	-- The reference pulldown only matters when comparing directions (All yields)
+	-- The reference pulldown only matters when comparing directions (Similarity)
 	Controls.ReligionComparePulldown:SetHide(not isReligionCompare or g_ReligionYieldChoices[g_ReligionYieldChoice].Single ~= nil);
 	Controls.ReligionYieldsPulldown:SetHide(not isReligionCompare);
 	Controls.GraphGroupPulldown:SetHide(group == nil or group.Kinds == nil);
