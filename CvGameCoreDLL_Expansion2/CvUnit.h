@@ -270,6 +270,7 @@ public:
 	bool canNuke(const CvPlot* pPlot) const;
 	bool canNukeAt(const CvPlot* pPlot, int iX, int iY) const;
 
+	bool IsTraitCivilianParadrop() const;
 	bool canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const;
 	bool canParadropAt(const CvPlot* pPlot, int iX, int iY) const;
 	bool paradrop(int iX, int iY);
@@ -986,6 +987,8 @@ public:
 	bool isTrade() const;
 
 	int getDropRange() const;
+	int GetStandingPlotBuyCostDiscount() const;
+	void ChangeStandingPlotBuyCostDiscount(int iChange);
 	void changeDropRange(int iChange);
 
 	bool isOutOfAttacks() const;
@@ -1400,6 +1403,7 @@ protected:
 	FAutoVariable<int, CvUnit> m_iUpgradeDiscount;
 	FAutoVariable<int, CvUnit> m_iExperiencePercent;
 	FAutoVariable<int, CvUnit> m_iDropRange;
+	FAutoVariable<int, CvUnit> m_iStandingPlotBuyCostDiscount;
 	FAutoVariable<int, CvUnit> m_iAirSweepCapableCount;
 	FAutoVariable<int, CvUnit> m_iExtraNavalMoves;
 	FAutoVariable<int, CvUnit> m_iKamikazePercent;

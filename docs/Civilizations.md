@@ -1,8 +1,8 @@
-# GIT_SNOWVE Mod - Civilizations Documentation
+# Snowve Mod - Civilizations Documentation
 
-This document provides comprehensive information about the civilizations available in the GIT_SNOWVE mod for Civilization V.
+This document provides comprehensive information about the civilizations available in Snowve, for Civilization V.
 
-**Note**: Leaders, unique abilities and the unique buildings, units and improvements (with what they replace) follow the game's data: the final database the game builds from `Override/CIV5Units.xml` and `Override/CIV5Units_Mongol.xml`. Effect descriptions follow the in-game text unless a note below adds implementation detail.
+**Note**: Leaders, unique abilities and the unique buildings, units and improvements (with what they replace) match what the game loads. Effects are described as the game describes them, with a note where the behaviour is easy to misread.
 
 ## Table of Contents (Alphabetically Sorted)
 
@@ -92,29 +92,30 @@ This document provides comprehensive information about the civilizations availab
 83. [Polynesia](#polynesia)
 84. [Portugal](#portugal)
 85. [Prussia](#prussia)
-86. [Romania](#romania)
-87. [Rome](#rome)
-88. [Russia](#russia)
-89. [Scotland](#scotland)
-90. [Shoshone](#shoshone)
-91. [Siam](#siam)
-92. [Sioux](#sioux)
-93. [Songhai](#songhai)
-94. [Spain](#spain)
-95. [Sumeria](#sumeria)
-96. [Sweden](#sweden)
-97. [Switzerland](#switzerland)
-98. [The UAE](#the-uae)
-99. [Tibet](#tibet)
-100. [Timurids](#timurids)
-101. [Tonga](#tonga)
-102. [Turkey](#turkey)
-103. [Ukraine](#ukraine)
-104. [Venice](#venice)
-105. [Vietnam](#vietnam)
-106. [Wales](#wales)
-107. [Zimbabwe](#zimbabwe)
-108. [Zulus](#zulus)
+86. [Quebec](#quebec)
+87. [Romania](#romania)
+88. [Rome](#rome)
+89. [Russia](#russia)
+90. [Scotland](#scotland)
+91. [Shoshone](#shoshone)
+92. [Siam](#siam)
+93. [Sioux](#sioux)
+94. [Songhai](#songhai)
+95. [Spain](#spain)
+96. [Sumeria](#sumeria)
+97. [Sweden](#sweden)
+98. [Switzerland](#switzerland)
+99. [The UAE](#the-uae)
+100. [Tibet](#tibet)
+101. [Timurids](#timurids)
+102. [Tonga](#tonga)
+103. [Turkey](#turkey)
+104. [Ukraine](#ukraine)
+105. [Venice](#venice)
+106. [Vietnam](#vietnam)
+107. [Wales](#wales)
+108. [Zimbabwe](#zimbabwe)
+109. [Zulus](#zulus)
 
 ---
 
@@ -185,17 +186,19 @@ Unique Settler replacement. Only The United States may build it. Ignores terrain
 **Leader**: Henry VIII
 
 ### Unique Ability: Book of Common Prayer
-Great Writers give 50% more Culture when they write a Political Treatise, including gifted Great Writers. This is the `GreatWriterCultureModifier` trait column (DLL, `CvUnit::getGivePoliciesCulture`).
+When a Great Writer writes a Political Treatise, every one of your cities produces +25% Culture for the next 5 turns.
+Boosts stack: writing three treatises in the same turn gives +75% Culture for 5 turns, and a treatise written while an earlier boost is still running adds to it without cutting it short.
+The 5 turns are counted at Quick speed; slower game speeds run proportionally longer. This applies to Great Writers you were gifted as well as ones you generated.
 
 ### Unique Building
 
 #### Canterbury Cathedral (Replaces: Grand Temple)
-Needs neither a religion nor Temples. When built, destroys all your Temples, and Temples can no longer be built or bought in your cities. Each city that lost a Temple, including Temples in cities captured later, gets +3 Production and +3 Food. +16 Faith, +4 Happiness and 2 Great Musician points. Costs 125 Production plus 30 per Temple in the empire, before game speed (`Building_ExtraCostPerBuildingClass`, DLL). `UI/Civilizations/anglican.lua` removes the Temples (free ones too, such as Hagia Sophia's, through the Snowve Lua method `City:SetNumFreeBuilding`) and sets two hidden buildings: `BUILDING_ANGLICAN_DISSOLVED` (+3/+3) and `BUILDING_ANGLICAN_NO_TEMPLE` (blocks the Temple through `Building_LockedBuildingClasses`).
+Needs neither a religion nor Temples. When built, destroys all your Temples, and Temples can no longer be built or bought in your cities. Each city that lost a Temple, including Temples in cities captured later, gets +3 Production and +3 Food. +16 Faith, +4 Happiness and 2 Great Musician points. Costs 125 Production plus 30 for every Temple in the empire, before game speed. Temples granted free by a wonder, such as Hagia Sophia's, are destroyed along with the rest.
 
 ### Unique Unit
 
 #### Mark IV (Replaces: Landship)
-65 Combat Strength instead of 60, same cost. Starts with Trench Crosser: every tile costs 1 movement point, but crossing a river still ends the move (`IgnoreTerrainCostExceptRivers` promotion column, DLL, `CvUnitMovement::GetCostsForMove`).
+65 Combat Strength instead of 60, same cost. Starts with Trench Crosser: every tile costs 1 movement point, but crossing a river still ends the move.
 
 
 ---
@@ -918,7 +921,8 @@ Built on Grassland, Plains, Desert, Tundra (unlocked at Mining). +1 Production. 
 **Leader**: Pericles
 
 ### Unique Ability: Hellenic League
-Garrisioned units provide +1 Food, +1 Culture and +1 Gold once Bronze Working is researched.
+A city garrisoned by a Hoplite produces +1 Food, +1 Culture and +1 Gold, once Bronze Working is researched. No other unit counts, so a Hoplite upgraded to a Pikeman stops paying for its city.
+Greece starts with two Hoplites instead of the usual Warrior and Scout. The garrison is rechecked at the start of each of your turns, when a city is founded or finishes a unit, and when a tech is researched.
 
 ### Unique Building
 
@@ -928,7 +932,7 @@ Replaces the Amphitheater. Gives additional Culture and +1 Writer slot. City mus
 ### Unique Unit
 
 #### Hoplite (Replaces: Spearman)
-Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks may build it. This Unit has a higher Combat Strength than the Spearman which it replaces.
+Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks may build it. 14 Combat Strength against the Spearman's 11, and far cheaper: 25 Production on Quick speed where the Spearman costs 37. Starts with Anti-Mounted I and both Medic promotions. Never becomes obsolete, so Greece can keep building the unit its ability depends on.
 
 ---
 
@@ -1673,7 +1677,7 @@ Unlike the Landsknecht it replaces, does not require a policy and receives Medic
 ### Unique Building
 
 #### Township and Village Enterprise (Replaces: Factory)
-Available at Architecture instead of Industrialization, and costs 270 Production instead of 360. Building four unlocks Ideology (XBuiltTriggersIdeologyChoice 4). In addition to normal Factory effects, provides +2 Production for each building in the city which is enabled by luxuries or is a Lighthouse (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus), with no cap. The bonus is a hidden building (BUILDING_TVE_LUXURY) whose count `UI/Civilizations/prc.lua` keeps equal to the number of luxury buildings.
+Available at Architecture instead of Industrialization, and costs 270 Production instead of 360. Building four of them unlocks Ideology. In addition to normal Factory effects, provides +2 Production for each building in the city which is enabled by luxuries or is a Lighthouse (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus), with no cap. The bonus tracks the city's luxury buildings and updates as they are added or lost.
 
 ### Unique Unit
 
@@ -1829,6 +1833,32 @@ Unique Building replacing the Factory. This building is cheaper; building three 
 
 #### Landwehr (Replaces: Rifleman)
 Receives a second attack, unlike the Rifleman it replaces.
+
+---
+
+---
+
+## Quebec
+**Leader**: Rene Levesque
+
+### Unique Ability: Company of One Hundred Associates
+Every 100 Gold invested in one of your cities gives that city +1 Culture and +1 Gold.
+Only Gold spent on the city itself counts: purchasing units, buildings and projects, hurrying production, and buying tiles. Each city keeps its own running total, so Gold left over waits for that city’s next purchase, and Gold spent on upgrades, City-State gifts or deals does not count at all.
+
+A city whose own borders touch another of your cities gains +1 Food, and a city whose borders touch another player loses 1 Food. A city hemmed in by both gets each, which cancels out. City-States and barbarians are not another player for this. Both are rechecked at the start of each of your turns, so a border that moves is picked up the following turn.
+
+Quebec also opens with two Warriors rather than the usual Warrior and Scout. The Champlain can still be built from the first turn.
+
+### Unique Building
+
+#### Cabane à Sucre (Replaces: Brewery)
+Available at Engineering. +2 Gold, +1 Happiness, and +2 Gold from Wine, Salt, Coffee and Tea. +1 Food and +1 Gold from every Lumbermill worked by the city.
+
+### Unique Unit
+
+#### Champlain (Replaces: Scout)
+Ignores terrain costs. While he stands on a tile, that tile costs half as much Gold to buy.
+
 
 ---
 
@@ -2138,16 +2168,17 @@ Unique Anti-Aircraft Gun with 3 Intercept range.
 ## Tonga
 **Leader**: 'Aho'eitu
 
-### Unique Ability: Two Unique Buildings
-Tonga has no unique ability. It has two unique buildings instead. (TRAIT_ISLANDS is kept as an empty trait.)
+### Unique Ability: Voyagers
+Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal land tile. As with a paratrooper, the unit must not have moved yet that turn, and the drop uses the whole turn: the unit cannot move again after landing.
+Every non-combat land unit qualifies, Settlers and Workers included.
 
 ### Unique Buildings
 
 #### Mala'e (Replaces: Granary)
-+2 Food if the city is adjacent to at least three coastal tiles.
+Available at Sailing instead of Pottery. +1 Faith. +2 Food and +2 Culture if the city is adjacent to at least three coastal tiles.
 
 #### Langi (Replaces: Stone Works)
-Needs no nearby Stone, Marble or Obsidian. No Happiness. Otherwise the same as the Stone Works (+1 Production, +1 Production from Stone, Marble and Obsidian). +2 Production if the city is adjacent to at least 3 Hills. The bonus is a hidden building (BUILDING_MC_LANGI_HILLS) that `UI/Civilizations/tonga.lua` sets on build, on sale and each turn.
+Needs no nearby Stone, Marble or Obsidian. No Happiness. Otherwise the same as the Stone Works (+1 Production, +1 Production from Stone, Marble and Obsidian). +2 Production if the city is adjacent to at least 3 Hills. That bonus is rechecked each turn, and when the building is bought or sold.
 
 ### Unique Unit
 
@@ -2232,7 +2263,7 @@ In addition to the regular effects of a Workshop, provides +10% Production to al
 ### Unique Unit
 
 #### Viet Cong (Replaces: Infantry)
-TXT_KEY_UNIT_VIETCONG_HELP
+85 Combat Strength instead of the Infantry's 75. Its in-game description is missing from the mod, so the unit's tooltip shows a placeholder instead of its help text.
 
 ---
 
@@ -2300,5 +2331,5 @@ Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a fi
 
 ## Notes
 
-- **Total Civilizations**: 108 playable civilizations.
-- **Source**: audited on 2026-10-26 against the game's compiled database (built from this repo) and the current `Override` XML. Keep this file in sync when a civilization changes (see `Claude.md`).
+- **Total Civilizations**: 109 playable civilizations.
+- **Source**: last checked against the game on 26 October 2026.

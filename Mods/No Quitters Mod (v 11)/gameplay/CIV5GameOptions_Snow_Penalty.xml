@@ -5,6 +5,7 @@
 			<Type>GAMEOPTION_SNOW_PENALTY</Type>
 			<Description>TXT_KEY_GAME_OPTION_SNOW_PENALTY</Description>
 			<Help>TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP</Help>
+			<Default>true</Default>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 		</Row>
 	</GameOptions>
@@ -13,7 +14,7 @@
 			<Text>Snow Penalty</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP">
-			<Text>Units on snow take 50 damage at the start of their turn until their team discovers Biology.</Text>
+			<Text>Units on Snow take 80 damage at the start of their turn, until their team discovers Biology. This can kill an already damaged unit.</Text>
 		</Row>
 	</Language_en_US>
 </GameData>

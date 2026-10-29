@@ -438,7 +438,7 @@ function BiologySnowAttrition(playerID)
 	for unit in player:Units() do
 		local unitPlot = unit:GetPlot()
 		if unitPlot and unitPlot:GetTerrainType() == snowTerrainID then
-			unit:ChangeDamage(50)
+			unit:ChangeDamage(80)
 		end
 	end
 end

@@ -114,6 +114,7 @@ public:
 	int GetDefenseMod() const;
 
 	int GetDropRange() const;
+	int GetStandingPlotBuyCostDiscount() const;
 	int GetExtraNavalMoves() const;
 	int GetHPHealedIfDefeatEnemy() const;
 	int GetGoldenAgeValueFromKills() const;
@@ -286,6 +287,7 @@ protected:
 	int m_iAttackMod;
 	int m_iDefenseMod;
 	int m_iDropRange;
+	int m_iStandingPlotBuyCostDiscount;
 	int m_iExtraNavalMoves;
 	int m_iHPHealedIfDefeatEnemy;
 	int m_iGoldenAgeValueFromKills;

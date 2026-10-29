@@ -214,6 +214,7 @@ CvUnit::CvUnit() :
 	, m_iUpgradeDiscount("CvUnit::m_iUpgradeDiscount", m_syncArchive)
 	, m_iExperiencePercent("CvUnit::m_iExperiencePercent", m_syncArchive)
 	, m_iDropRange("CvUnit::m_iDropRange", m_syncArchive)
+	, m_iStandingPlotBuyCostDiscount("CvUnit::m_iStandingPlotBuyCostDiscount", m_syncArchive)
 	, m_iAirSweepCapableCount("CvUnit::m_iAirSweepCapableCount", m_syncArchive)
 	, m_iExtraNavalMoves("CvUnit::m_iExtraNavalMoves", m_syncArchive)
 	, m_iKamikazePercent("CvUnit::m_iKamikazePercent", m_syncArchive)
@@ -919,6 +920,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iUpgradeDiscount = 0;
 	m_iExperiencePercent = 0;
 	m_iDropRange = 0;
+	m_iStandingPlotBuyCostDiscount = 0;
 	m_iAirSweepCapableCount = 0;
 	m_iExtraNavalMoves = 0;
 	m_iKamikazePercent = 0;
@@ -5564,6 +5566,32 @@ bool CvUnit::canNukeAt(const CvPlot* pPlot, int iX, int iY) const
 }
 
 //	--------------------------------------------------------------------------------
+/// Can this unit be dropped because its owner's trait drops civilians (Tonga)?
+bool CvUnit::IsTraitCivilianParadrop() const
+{
+	VALIDATE_OBJECT
+	// Civilians only: anything that can fight keeps whatever drop range its promotions gave it.
+	if(IsCombatUnit() || GetBaseRangedCombatStrength() > 0 || getDomainType() != DOMAIN_LAND)
+	{
+		return false;
+	}
+
+	CvPlayerTraits* pTraits = GET_PLAYER(getOwner()).GetPlayerTraits();
+	if(pTraits->GetCivilianParadropRange() <= 0)
+	{
+		return false;
+	}
+
+	const TechTypes ePrereqTech = pTraits->GetCivilianParadropPrereqTech();
+	if(ePrereqTech != NO_TECH && !GET_TEAM(getTeam()).GetTeamTechs()->HasTech(ePrereqTech))
+	{
+		return false;
+	}
+
+	return true;
+}
+
+//	--------------------------------------------------------------------------------
 bool CvUnit::canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const
 {
 	VALIDATE_OBJECT
@@ -5672,6 +5700,12 @@ bool CvUnit::canParadropAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
+	// A civilian dropped by the trait lands on coastal land only (Tonga)
+	if(IsTraitCivilianParadrop() && !pTargetPlot->isCoastalLand())
+	{
+		return false;
+	}
+
 	CvGame& kGame = GC.getGame();
 	if (kGame.isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && (kGame.isOption("GAMEOPTION_FAST_HAND")) && kGame.getElapsedGameTurns() > 0 && 
 		(kGame.getPitbossTurnTime() == 0 || kGame.isOption("GAMEOPTION_RELATIVE_TURN_TIMER")))
@@ -5705,6 +5739,9 @@ bool CvUnit::paradrop(int iX, int iY)
 		return false;
 	}
 
+	// Checked before the unit moves, though the answer does not depend on where it stands
+	const bool bTraitCivilianDrop = IsTraitCivilianParadrop();
+
 	changeMoves(-(GC.getMOVE_DENOMINATOR() / 2));
 	setMadeAttack(true);
 
@@ -5728,6 +5765,12 @@ bool CvUnit::paradrop(int iX, int iY)
 			gDLL->GameplayUnitParadrop(pDllUnit.get());
 		}
 		setXY(pPlot->getX(), pPlot->getY(), true, true, false);
+	}
+
+	// A civilian dropped by the trait spends its whole turn on the crossing (Tonga)
+	if(bTraitCivilianDrop)
+	{
+		finishMoves();
 	}
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
@@ -8936,6 +8979,9 @@ bool CvUnit::givePolicies()
 		// Refresh - we might get to pick a policy this turn
 	}
 
+	// Anglican England: the treatise also boosts the whole empire's Culture for a few turns
+	kPlayer.DoGreatWriterCultureBoost();
+
 	// Free policies
 	int iFreePolicies = m_pUnitInfo->GetFreePolicies();
 	if (iFreePolicies != 0)
@@ -9881,7 +9927,7 @@ CvUnit* CvUnit::DoUpgrade()
 	// Gold Cost
 	int iUpgradeCost = upgradePrice(eUnitType);
 	CvPlayerAI& thisPlayer = GET_PLAYER(getOwner());
-	thisPlayer.GetTreasury()->LogExpenditure(getUnitInfo().GetText(), iUpgradeCost, 3);
+	thisPlayer.GetTreasury()->DoExpenditure(getUnitInfo().GetText(), iUpgradeCost, 3);
 	thisPlayer.GetTreasury()->ChangeGold(-iUpgradeCost);
 	thisPlayer.ChangeGoldSpentUpgrades(iUpgradeCost);
 
@@ -18390,6 +18436,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		ChangeTradeMissionInfluenceModifier((thisPromotion.GetTradeMissionInfluenceModifier()) * iChange);
 		ChangeTradeMissionGoldModifier((thisPromotion.GetTradeMissionGoldModifier()) * iChange);
 		changeDropRange(thisPromotion.GetDropRange() * iChange);
+		ChangeStandingPlotBuyCostDiscount(thisPromotion.GetStandingPlotBuyCostDiscount() * iChange);
 		changeExtraVisibilityRange(thisPromotion.GetVisibilityChange() * iChange);
 		changeExtraMoves(thisPromotion.GetMovesChange() * iChange);
 		changeExtraMoveDiscount(thisPromotion.GetMoveDiscountChange() * iChange);
@@ -19298,6 +19345,16 @@ bool CvUnit::isSuicide() const
 int CvUnit::getDropRange() const
 {
 	VALIDATE_OBJECT
+	// Tonga's civilians have no drop promotion; their range comes from the trait.
+	if(IsTraitCivilianParadrop())
+	{
+		const int iTraitRange = GET_PLAYER(getOwner()).GetPlayerTraits()->GetCivilianParadropRange();
+		if(iTraitRange > m_iDropRange)
+		{
+			return iTraitRange;
+		}
+	}
+
 	return m_iDropRange;
 }
 
@@ -19308,6 +19365,24 @@ void CvUnit::changeDropRange(int iChange)
 	if(iChange != 0)
 	{
 		m_iDropRange += iChange;
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Percent off the Gold cost of buying the tile this unit is standing on (Quebec's Champlain)
+int CvUnit::GetStandingPlotBuyCostDiscount() const
+{
+	VALIDATE_OBJECT
+	return m_iStandingPlotBuyCostDiscount;
+}
+
+//	--------------------------------------------------------------------------------
+void CvUnit::ChangeStandingPlotBuyCostDiscount(int iChange)
+{
+	VALIDATE_OBJECT
+	if(iChange != 0)
+	{
+		m_iStandingPlotBuyCostDiscount += iChange;
 	}
 }
 

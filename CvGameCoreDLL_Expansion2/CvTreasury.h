@@ -19,6 +19,8 @@
 //!  - Consolidates a number of individual gold-related functions that were in CvPlayer
 //!  - Provides new historical tracking/trending of income and gold balances
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+class CvCity;
+
 class CvTreasury
 {
 public:
@@ -104,7 +106,7 @@ public:
 
 	// Methods to query financial history
 	double AverageIncome(int iTurns);
-	void CvTreasury::LogExpenditure(CvString strExpenditure, int iAmount, int iColumn);
+	void CvTreasury::DoExpenditure(CvString strExpenditure, int iAmount, int iColumn, CvCity* pCity = NULL);
 
 protected:
 	CvPlayer* m_pPlayer;

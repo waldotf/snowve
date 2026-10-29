@@ -2044,6 +2044,7 @@ civilizations = {
 	, "Nabataea", "Netherlands", "New Zealand", "Normandy", "Norway", "Nubia"
 	, "Oman", "Ottomans"
 	, "Papal States", "People's Republic of China", "Persia", "Philippines", "Poland", "Phoenicia", "Polynesia", "Portugal", "Prussia"
+	, "Quebec"
 	, "Romania", "Rome", "Russia"
 	, "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland"
 	, "The United Arab Emirates", "Tibet", "Timurids", "Tonga", "Turkey"
