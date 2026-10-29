@@ -5356,6 +5356,22 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 				verifyUnitValidPlot();
 			}
 
+			// A trait that speeds units up at home has to notice the ground changing hands
+			// under their feet, so a tile bought this turn is usable this turn (Philippines)
+			{
+				IDInfo* pMoveUnitNode = headUnitNode();
+				while(pMoveUnitNode != NULL)
+				{
+					CvUnit* pMoveUnit = ::getUnit(*pMoveUnitNode);
+					pMoveUnitNode = nextUnitNode(pMoveUnitNode);
+					if(pMoveUnit != NULL)
+					{
+						const int iOldExtraMoves = (eOldOwner == pMoveUnit->getOwner()) ? pMoveUnit->GetFriendlyTerritoryMoveTrait() : 0;
+						pMoveUnit->RefreshFriendlyTerritoryMoves(iOldExtraMoves);
+					}
+				}
+			}
+
 			if(GC.getGame().isDebugMode())
 			{
 				auto_ptr<ICvPlot1> pDllPlot = GC.WrapPlotPointer(this);

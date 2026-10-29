@@ -96,6 +96,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_iGreatWriterCultureBoostTurns(0),
 	m_iStartingDefenseUnitChange(0),
 	m_iStartingExploreUnitChange(0),
+	m_iFriendlyTerritoryMoveChange(0),
 
 	m_eFreeUnitPrereqTech(NO_TECH),
 	m_eCivilianParadropPrereqTech(NO_TECH),
@@ -556,6 +557,12 @@ int CvTraitEntry::GetStartingDefenseUnitChange() const
 int CvTraitEntry::GetStartingExploreUnitChange() const
 {
 	return m_iStartingExploreUnitChange;
+}
+
+/// Accessor: extra movement civilian and naval units get inside our own borders (Philippines)
+int CvTraitEntry::GetFriendlyTerritoryMoveChange() const
+{
+	return m_iFriendlyTerritoryMoveChange;
 }
 
 /// Accessor: modifier for beaker bonus towards unresearched tech upon killing unit from that tech
@@ -1170,6 +1177,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_iGreatWriterCultureBoostTurns			= kResults.GetInt("GreatWriterCultureBoostTurns");
 	m_iStartingDefenseUnitChange			= kResults.GetInt("StartingDefenseUnitChange");
 	m_iStartingExploreUnitChange			= kResults.GetInt("StartingExploreUnitChange");
+	m_iFriendlyTerritoryMoveChange			= kResults.GetInt("FriendlyTerritoryMoveChange");
 
 	const char* szTextVal = NULL;
 	szTextVal = kResults.GetText("FreeUnit");
@@ -1686,6 +1694,7 @@ void CvPlayerTraits::InitPlayerTraits()
 			}
 			m_iStartingDefenseUnitChange += trait->GetStartingDefenseUnitChange();
 			m_iStartingExploreUnitChange += trait->GetStartingExploreUnitChange();
+			m_iFriendlyTerritoryMoveChange += trait->GetFriendlyTerritoryMoveChange();
 			if(trait->GetCivilianParadropPrereqTech() != NO_TECH)
 			{
 				m_eCivilianParadropPrereqTech = trait->GetCivilianParadropPrereqTech();
@@ -2009,6 +2018,7 @@ void CvPlayerTraits::Reset()
 	m_iGreatWriterCultureBoostTurns = 0;
 	m_iStartingDefenseUnitChange = 0;
 	m_iStartingExploreUnitChange = 0;
+	m_iFriendlyTerritoryMoveChange = 0;
 	m_iUnresearchedTechBonusFromKills = 0;
 	m_iExtraFoundedCityTerritoryClaimRange = 0;
 	m_iFreeSocialPoliciesPerEra = 0;
@@ -3366,6 +3376,11 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 		kStream >> m_iStartingExploreUnitChange;
 	}
 
+	if (uiVersion >= 24)
+	{
+		kStream >> m_iFriendlyTerritoryMoveChange;
+	}
+
 	if (uiVersion >= 22)
 	{
 		ArrayWrapper<int> kGoldSpentYieldChangeWrapper(NUM_YIELD_TYPES, m_iGoldSpentYieldChange);
@@ -3383,7 +3398,7 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-	uint uiVersion = 23;
+	uint uiVersion = 24;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -3561,6 +3576,8 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 
 	kStream << m_iStartingDefenseUnitChange;
 	kStream << m_iStartingExploreUnitChange;
+
+	kStream << m_iFriendlyTerritoryMoveChange;
 
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iGoldSpentYieldChange);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iForeignBorderCityYieldChange);

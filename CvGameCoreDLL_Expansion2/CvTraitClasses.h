@@ -118,6 +118,7 @@ public:
 	int GetGreatWriterCultureBoostTurns() const;
 	int GetStartingDefenseUnitChange() const;
 	int GetStartingExploreUnitChange() const;
+	int GetFriendlyTerritoryMoveChange() const;
 	int GetUnresearchedTechBonusFromKills() const;
 	int GetExtraFoundedCityTerritoryClaimRange() const;
 	int GetFreeSocialPoliciesPerEra() const;
@@ -297,6 +298,7 @@ protected:
 	int m_iGreatWriterCultureBoostTurns;
 	int m_iStartingDefenseUnitChange;
 	int m_iStartingExploreUnitChange;
+	int m_iFriendlyTerritoryMoveChange;
 
 	TechTypes m_eFreeUnitPrereqTech;
 	TechTypes m_eCivilianParadropPrereqTech;
@@ -690,6 +692,11 @@ public:
 	int GetStartingExploreUnitChange() const
 	{
 		return m_iStartingExploreUnitChange;
+	};
+	// Extra movement civilian and naval units get while inside our own borders (Philippines)
+	int GetFriendlyTerritoryMoveChange() const
+	{
+		return m_iFriendlyTerritoryMoveChange;
 	};
 	int GetUnresearchedTechBonusFromKills() const
 	{
@@ -1130,6 +1137,7 @@ private:
 	int m_iGreatWriterCultureBoostTurns;
 	int m_iStartingDefenseUnitChange;
 	int m_iStartingExploreUnitChange;
+	int m_iFriendlyTerritoryMoveChange;
 	ImprovementTypes m_eCombatBonusImprovement;
 	BuildingTypes m_eFreeBuilding;
 	BuildingTypes m_eFreeCapitalBuilding;

@@ -271,6 +271,9 @@ public:
 	bool canNukeAt(const CvPlot* pPlot, int iX, int iY) const;
 
 	bool IsTraitCivilianParadrop() const;
+	int GetFriendlyTerritoryMoveTrait() const;
+	int GetFriendlyTerritoryExtraMoves(const CvPlot* pPlot) const;
+	void RefreshFriendlyTerritoryMoves(int iOldExtraMoves);
 	bool canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const;
 	bool canParadropAt(const CvPlot* pPlot, int iX, int iY) const;
 	bool paradrop(int iX, int iY);

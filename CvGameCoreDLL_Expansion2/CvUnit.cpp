@@ -5599,6 +5599,57 @@ bool CvUnit::IsTraitCivilianParadrop() const
 }
 
 //	--------------------------------------------------------------------------------
+/// How much extra movement this unit's trait would give it inside our own borders, 0 if it is not the kind of unit that gets it
+int CvUnit::GetFriendlyTerritoryMoveTrait() const
+{
+	VALIDATE_OBJECT
+	const int iTraitMoves = GET_PLAYER(getOwner()).GetPlayerTraits()->GetFriendlyTerritoryMoveChange();
+	if(iTraitMoves == 0)
+		return 0;
+
+	// Civilian and naval units only
+	if(getDomainType() != DOMAIN_SEA && (IsCombatUnit() || GetBaseRangedCombatStrength() > 0))
+		return 0;
+
+	return iTraitMoves;
+}
+
+//	--------------------------------------------------------------------------------
+/// The same bonus, but only if the plot handed in is ours
+int CvUnit::GetFriendlyTerritoryExtraMoves(const CvPlot* pPlot) const
+{
+	VALIDATE_OBJECT
+	if(pPlot == NULL || pPlot->getOwner() != getOwner())
+		return 0;
+
+	return GetFriendlyTerritoryMoveTrait();
+}
+
+//	--------------------------------------------------------------------------------
+/// Keep this turn's movement pool in step with a bonus that just came or went, instead of waiting for the next turn
+void CvUnit::RefreshFriendlyTerritoryMoves(int iOldExtraMoves)
+{
+	VALIDATE_OBJECT
+	const int iNewExtraMoves = GetFriendlyTerritoryExtraMoves(plot());
+	if(iNewExtraMoves == iOldExtraMoves)
+		return;
+
+	if(iNewExtraMoves > iOldExtraMoves)
+	{
+		// Crossing into our own borders pays out at once, but it cannot wake a unit that is already spent
+		if(getMoves() > 0)
+			changeMoves((iNewExtraMoves - iOldExtraMoves) * GC.getMOVE_DENOMINATOR());
+	}
+	else
+	{
+		// Losing it only caps what is left; moves already spent are not taken back
+		const int iMaxMoves = maxMoves();
+		if(getMoves() > iMaxMoves)
+			setMoves(iMaxMoves);
+	}
+}
+
+//	--------------------------------------------------------------------------------
 bool CvUnit::canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const
 {
 	VALIDATE_OBJECT
@@ -10208,7 +10259,8 @@ int CvUnit::baseMoves(DomainTypes eIntoDomain /* = NO_DOMAIN */) const
 	if((eIntoDomain == DOMAIN_SEA && CanEverEmbark()) || (eIntoDomain == NO_DOMAIN && isEmbarked()))
 	{
 		CvPlayerPolicies* pPolicies = thisPlayer.GetPlayerPolicies();
-		return GC.getEMBARKED_UNIT_MOVEMENT() + getExtraNavalMoves() + thisTeam.getEmbarkedExtraMoves() + thisTeam.getExtraMoves(eDomain) + pTraits->GetExtraEmbarkMoves() + pPolicies->GetNumericModifier(POLICYMOD_EMBARKED_EXTRA_MOVES);
+		const int iFriendlyTerritoryMoves = pTraits->GetFriendlyTerritoryMoveChange() != 0 ? GetFriendlyTerritoryExtraMoves(plot()) : 0;
+		return GC.getEMBARKED_UNIT_MOVEMENT() + getExtraNavalMoves() + thisTeam.getEmbarkedExtraMoves() + thisTeam.getExtraMoves(eDomain) + pTraits->GetExtraEmbarkMoves() + pPolicies->GetNumericModifier(POLICYMOD_EMBARKED_EXTRA_MOVES) + iFriendlyTerritoryMoves;
 	}
 
 	int m_iExtraNavalMoves = 0;
@@ -10264,7 +10316,11 @@ int CvUnit::baseMoves(DomainTypes eIntoDomain /* = NO_DOMAIN */) const
 		}
 	}
 
-	return (m_pUnitInfo->GetMoves() + getExtraMoves() + thisTeam.getExtraMoves(eDomain) + m_iExtraNavalMoves + iExtraGoldenAgeMoves + iExtraUnitCombatTypeMoves);
+	// Civilian and naval units of some civs move faster at home; read live off the plot so the
+	// bonus arrives the moment the unit crosses the border, not on the next turn (Philippines)
+	const int iFriendlyTerritoryMoves = pTraits->GetFriendlyTerritoryMoveChange() != 0 ? GetFriendlyTerritoryExtraMoves(plot()) : 0;
+
+	return (m_pUnitInfo->GetMoves() + getExtraMoves() + thisTeam.getExtraMoves(eDomain) + m_iExtraNavalMoves + iExtraGoldenAgeMoves + iExtraUnitCombatTypeMoves + iFriendlyTerritoryMoves);
 }
 
 
@@ -13799,6 +13855,9 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 
 	CvPlayerAI& kPlayer = GET_PLAYER(getOwner());
 
+	// A trait that speeds units up at home has to be settled against the plot we end on (Philippines)
+	const int iOldFriendlyTerritoryMoves = GetFriendlyTerritoryExtraMoves(plot());
+
 	bool bOwnerIsActivePlayer = GC.getGame().getActivePlayer() == getOwner();
 	// Delay any popups that might be caused by our movement (goody huts, natural wonders, etc.) so the unit movement event gets sent before the popup event.
 	if (bOwnerIsActivePlayer)
@@ -14506,6 +14565,11 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 	if((pNewPlot && pNewPlot->isCity()) || (pOldPlot && pOldPlot->isCity()))
 	{
 		GET_PLAYER(getOwner()).DoUpdateHappiness();
+	}
+
+	if(pOldPlot != NULL && pNewPlot != NULL)
+	{
+		RefreshFriendlyTerritoryMoves(iOldFriendlyTerritoryMoves);
 	}
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();

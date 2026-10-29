@@ -261998,6 +261998,8 @@ Fruitstrike
 		<!-- Quebec: starting units on top of the era's, which may be negative (CvPlayer::initFreeUnits) -->
 		<Column name="StartingDefenseUnitChange" type="integer" default="0"/>
 		<Column name="StartingExploreUnitChange" type="integer" default="0"/>
+		<!-- Philippines: extra movement civilian and naval units get while standing in our own borders -->
+		<Column name="FriendlyTerritoryMoveChange" type="integer" default="0"/>
 	</Table>
 	<Traits>
 		<Delete />
@@ -272017,6 +272019,7 @@ Fruitstrike
 			<Type>TRAIT_GOOD_FIGHT</Type>
 			<Description>TXT_KEY_TRAIT_GOOD_FIGHT</Description>
 			<ShortDescription>TXT_KEY_TRAIT_GOOD_FIGHT_SHORT</ShortDescription>
+			<FriendlyTerritoryMoveChange>2</FriendlyTerritoryMoveChange>
 			<LevelExperienceModifier>0</LevelExperienceModifier>
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GreatScientistRateModifier>0</GreatScientistRateModifier>
