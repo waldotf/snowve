@@ -150,6 +150,29 @@ check** -- it reads as coverage. Add a fixture whenever you add a check.
   a live hard error; that was wrong. Check for an enclosing `/* */` before trusting a
   `#define` in `_Defines.h`. lint_cpp.py now does this itself and reports it as a WARN.
 
+## Declared but never defined: `CvPlot::getOwningCity` (link error)
+
+`CvPlot.h` declares `CvCity* getOwningCity() const`, but stock Firaxis never defined it, so any
+call compiles cleanly and then fails at link with LNK2001/LNK2019 "unresolved external symbol
+CvPlot::getOwningCity". This has broken the build twice (b078593c Quebec borders, 4f21b4d7 the
+Cabane's Lumbermill check). Use `getWorkingCity()`, which returns the city a tile belongs to.
+More generally, when calling a CvPlot/CvCity/CvPlayer method you haven't used before, grep its
+.cpp for the definition (`CvPlot::name(`), not just the header, before relying on it.
+
+## Porting a Lua dummy building to the DLL: keep the table's semantics
+
+A Lua effect that just sets a dummy building's count (`SetNumRealBuilding`) keeps the real effect
+in that building's XML rows, so the port has to reproduce exactly what those rows do. Find every
+table the building appears in and read each one's header, which can be hundreds of lines above
+the row. Rows from different tables look the same (BuildingType / YieldType / Yield): in
+`Building_YieldChanges` the Yield is a flat amount, in `Building_YieldModifiers` it is a percent
+on the city's yield, and the `...Global` and per-resource tables apply elsewhere again. The
+science penalty (cbbfde39) was ported as a flat -1 Science per extra city, when its row sat in
+`Building_YieldModifiers` and meant -1%; it is now a modifier in
+`CvCity::getBaseYieldRateModifier` with its own tooltip line. Write the unit (flat, %, per what)
+in the define's XML comment and the function comment, and check the in-game tooltip number
+against the old building's before calling the port done.
+
 ## Don't panic at `git diff` through the Cowork Linux mount
 
 `git diff` from the Linux mount reports whole-file rewrites (e.g. `Override/CIV5Units.xml`
