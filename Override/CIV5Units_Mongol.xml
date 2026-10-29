@@ -116497,6 +116497,15 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP">
 			<Text>Units on Snow take 80 damage at the start of their turn, until their team discovers Biology. This can kill an already damaged unit.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_BOER_WORKER">
+			<Text>Trekboer</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_BOER_WORKER">
+			<Text>Unique Boer Worker. Builds Boer Farms in place of Farms, and cannot build ordinary Farms.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_BOER_WORKER_PEDIA">
+			<Text>The trekboere were semi-nomadic stock farmers of the Cape frontier in the 18th century, who moved their herds and households across the interior in search of grazing and water, settling and resettling as the land allowed.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_PRODMOD_PUPPET"> 
 			<Text>
 				[NEWLINE][ICON_BULLET]Modifier for Puppet: {1_Num}%

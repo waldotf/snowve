@@ -310040,10 +310040,10 @@ Fruitstrike
 		<Row>
 			<ID>249</ID>
 			<Type>UNIT_BOER_WORKER</Type>
-			<Description>TXT_KEY_UNIT_WORKER</Description>
-			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_WORKER_TEXT</Civilopedia>
+			<Description>TXT_KEY_UNIT_BOER_WORKER</Description>
+			<Civilopedia>TXT_KEY_UNIT_BOER_WORKER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_WORKER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_HELP_WORKER</Help>
+			<Help>TXT_KEY_UNIT_HELP_BOER_WORKER</Help>
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>48</Cost>
