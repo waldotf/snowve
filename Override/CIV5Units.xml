@@ -51385,11 +51385,8 @@ Fruitstrike
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>50</Yield>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_CITY_SCIENCE_PENALTY</BuildingType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>-1</Yield>
-		</Row>
+		<!-- Retired: the penalty is now the SCIENCE_PENALTY_PER_EXTRA_CITY define, applied live in
+		     CvCity::GetEmpireSizeYieldPenalty. The building row stays so IDs do not shift. -->
 		<Row>
 			<BuildingType>BUILDING_COFFEE_HOUSE</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
@@ -94482,7 +94479,9 @@ Fruitstrike
 			<MinAreaSize>-1</MinAreaSize>
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
 			<PortraitIndex>52</PortraitIndex>
-			<UnmoddedHappiness>2</UnmoddedHappiness>
+			<!-- Retired: the Happiness is now Policies.HappinessPerNationalWonder / HappinessPerImprovedSeaLuxury.
+			     Kept at 0 rather than deleted so building IDs do not shift under existing saves. -->
+			<UnmoddedHappiness>0</UnmoddedHappiness>
 			<GreatWorkCount>-1</GreatWorkCount>
 		</Row>
 		<Row> 
@@ -95107,7 +95106,9 @@ Fruitstrike
 			<MinAreaSize>-1</MinAreaSize>
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
 			<PortraitIndex>52</PortraitIndex>
-			<UnmoddedHappiness>4</UnmoddedHappiness>
+			<!-- Retired: the Happiness is now Policies.HappinessPerNationalWonder / HappinessPerImprovedSeaLuxury.
+			     Kept at 0 rather than deleted so building IDs do not shift under existing saves. -->
+			<UnmoddedHappiness>0</UnmoddedHappiness>
 		</Row>
 		<Row>
 			<Type>BUILDING_TRAD_GLOBAL_HAPPY</Type>
@@ -95122,7 +95123,9 @@ Fruitstrike
 			<MinAreaSize>-1</MinAreaSize>
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
 			<PortraitIndex>52</PortraitIndex>
-			<UnmoddedHappiness>1</UnmoddedHappiness>
+			<!-- Retired: the Happiness is now Policies.HappinessPerNationalWonder / HappinessPerImprovedSeaLuxury.
+			     Kept at 0 rather than deleted so building IDs do not shift under existing saves. -->
+			<UnmoddedHappiness>0</UnmoddedHappiness>
 			<GreatWorkCount>-1</GreatWorkCount>
 		</Row>
 		<Row>
@@ -95138,7 +95141,9 @@ Fruitstrike
 			<MinAreaSize>-1</MinAreaSize>
 			<IconAtlas>BW_ATLAS_1</IconAtlas>
 			<PortraitIndex>52</PortraitIndex>
-			<UnmoddedHappiness>1</UnmoddedHappiness>
+			<!-- Retired: the Happiness is now Policies.HappinessPerNationalWonder / HappinessPerImprovedSeaLuxury.
+			     Kept at 0 rather than deleted so building IDs do not shift under existing saves. -->
+			<UnmoddedHappiness>0</UnmoddedHappiness>
 		</Row>
 		<Row>
 			<Type>BUILDING_SUPERMARKET</Type>
@@ -140366,6 +140371,11 @@ Fruitstrike
 		<Row>
 			<Name>COMBAT_EXPERIENCE_IN_BORDERS_PERCENT</Name>
 			<Value>100</Value>
+		</Row>
+		<!-- Science every city loses for each OTHER city in the empire -->
+		<Row>
+			<Name>SCIENCE_PENALTY_PER_EXTRA_CITY</Name>
+			<Value>1</Value>
 		</Row>
 		<Row>
 			<Name>GREAT_GENERALS_THRESHOLD_INCREASE</Name>
@@ -220980,6 +220990,12 @@ Fruitstrike
 		<Column name="InternalTradeRouteGoldChange" type="INTEGER" default="0" />
 		<Column name="ExtraTerritoryClaim" type="INTEGER" default="0" />
 		<Column name="IdeologyPressureUnhappinessModifier" type="INTEGER" default="0" />
+		<!-- Exploration finisher: global Happiness per sea luxury this player has improved -->
+		<Column name="HappinessPerImprovedSeaLuxury" type="INTEGER" default="0" />
+		<!-- Honor / Tradition / Fascism: global Happiness per National Wonder this player owns -->
+		<Column name="HappinessPerNationalWonder" type="INTEGER" default="0" />
+		<!-- Fascist Art: unit class granted in the capital whenever a Great General is born -->
+		<Column name="GreatGeneralFreeUnitClass" type="text" default="NULL" />
 	</Table>
 	<Policies>
 		<Delete />
@@ -223560,6 +223576,7 @@ Fruitstrike
 		<Row>
 			<ID>16</ID>
 			<Type>POLICY_MILITARY_CASTE</Type>
+			<HappinessPerNationalWonder>4</HappinessPerNationalWonder>
 			<Description>TXT_KEY_POLICY_MILITARY_CASTE</Description>
 			<Civilopedia>TXT_KEY_POLICY_MILITARYCASTE_TEXT</Civilopedia>
 			<Help>TXT_KEY_POLICY_MILITARY_CASTE_HELP</Help>
@@ -227742,6 +227759,7 @@ Fruitstrike
 		<Row>
 			<ID>42</ID>
 			<Type>POLICY_TRADITION_FINISHER</Type>
+			<HappinessPerNationalWonder>1</HappinessPerNationalWonder>
 			<Description>TXT_KEY_POLICY_BRANCH_TRADITION</Description>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>0</CultureCost>
@@ -230921,6 +230939,7 @@ Fruitstrike
 		<Row>
 			<ID>62</ID>
 			<Type>POLICY_EXPLORATION_FINISHER</Type>
+			<HappinessPerImprovedSeaLuxury>1</HappinessPerImprovedSeaLuxury>
 			<Description>TXT_KEY_POLICY_BRANCH_EXPLORATION</Description>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>0</CultureCost>
@@ -236712,6 +236731,7 @@ Fruitstrike
 		<Row>
 			<ID>99</ID>
 			<Type>POLICY_FORTIFIED_BORDERS</Type>
+			<HappinessPerNationalWonder>2</HappinessPerNationalWonder>
 			<Description>TXT_KEY_POLICY_FORTIFIED_BORDERS</Description>
 			<Civilopedia>TXT_KEY_POLICY_FORTIFIED_BORDERS_TEXT</Civilopedia>
 			<Help>TXT_KEY_POLICY_FORTIFIED_BORDERS_HELP</Help>
@@ -242169,6 +242189,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Type>POLICY_FASCIST_ART</Type>
+			<GreatGeneralFreeUnitClass>UNITCLASS_MUSICIAN</GreatGeneralFreeUnitClass>
 			<Description>TXT_KEY_POLICY_FASCIST_ART</Description>
 			<Civilopedia>TXT_KEY_POLICY_FASCIST_ART_TEXT</Civilopedia>
 			<Help>TXT_KEY_POLICY_FASCIST_ART_HELP</Help>
@@ -242350,6 +242371,8 @@ Fruitstrike
 		<Column name="AIDelayNoCulture" type="boolean" default="0" />
 		<Column name="AIDelayNoCityStates" type="boolean" default="0" />
 		<Column name="AIDelayNoScience" type="boolean" default="0" />
+		<!-- Autocracy: an ideology has no opener policy, so the branch itself carries this -->
+		<Column name="WorkerIgnoreTerrainCost" type="boolean" default="0" />
 	</Table>
 	<PolicyBranchTypes>
 		<Delete />
@@ -242558,6 +242581,7 @@ Fruitstrike
 		<Row>
 			<ID>11</ID>
 			<Type>POLICY_BRANCH_AUTOCRACY</Type>
+			<WorkerIgnoreTerrainCost>true</WorkerIgnoreTerrainCost>
 			<Description>TXT_KEY_POLICY_BRANCH_AUTOCRACY</Description>
 			<Help>TXT_KEY_POLICY_BRANCH_AUTOCRACY_HELP</Help>
 			<Title>TXT_KEY_AUTOCRACY_TITLE</Title>
@@ -247081,6 +247105,33 @@ Fruitstrike
 		</Row> -->
 
 	</Policy_TourismOnUnitCreation>
+
+	<!-- Futurism: Golden Age turns each time a Great Person of this class is born.
+	     Handled in CvCityCitizens::DoSpawnGreatPerson, not Lua, so every client agrees. -->
+	<Table name="Policy_GoldenAgeTurnsFromGreatPerson">
+		<Column name="PolicyType" type="text" />
+		<Column name="UnitClassType" type="text" />
+		<Column name="Turns" type="integer" notnull="true" />
+	</Table>
+	<Policy_GoldenAgeTurnsFromGreatPerson>
+		<Delete />
+
+		<Row>
+			<PolicyType>POLICY_FUTURISM</PolicyType>
+			<UnitClassType>UNITCLASS_WRITER</UnitClassType>
+			<Turns>3</Turns>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FUTURISM</PolicyType>
+			<UnitClassType>UNITCLASS_ARTIST</UnitClassType>
+			<Turns>3</Turns>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FUTURISM</PolicyType>
+			<UnitClassType>UNITCLASS_MUSICIAN</UnitClassType>
+			<Turns>3</Turns>
+		</Row>
+	</Policy_GoldenAgeTurnsFromGreatPerson>
 
 	<Table name="Policy_UnitCombatFreeExperiences">
 		<Column name="PolicyType" type="text" />
@@ -260433,6 +260484,11 @@ Fruitstrike
 		<Column name="PortraitIndex" type="integer" default="-1" />
 		<Column name="EffectTypeTag" type="text" />
 		<Column name="IconAtlas" type="text" default="NULL" />
+		<!-- Attrition for a unit that ends its turn here, the terrain twin of Features.TurnDamage.
+		     Optionally switched off by a tech and/or gated behind a game option. -->
+		<Column name="TurnDamage" type="integer" default="0" />
+		<Column name="TurnDamageObsoleteTech" type="text" default="NULL" />
+		<Column name="TurnDamageGameOption" type="text" default="NULL" />
 	</Table>
 	<Terrains>
 		<Delete />
@@ -260536,6 +260592,9 @@ Fruitstrike
 		<Row>
 			<ID>4</ID>
 			<Type>TERRAIN_SNOW</Type>
+			<TurnDamage>80</TurnDamage>
+			<TurnDamageObsoleteTech>TECH_BIOLOGY</TurnDamageObsoleteTech>
+			<TurnDamageGameOption>GAMEOPTION_SNOW_PENALTY</TurnDamageGameOption>
 			<Description>TXT_KEY_TERRAIN_SNOW</Description>
 			<Civilopedia>TXT_KEY_CIV5_TERRAIN_SNOW_TEXT</Civilopedia>
 			<ArtDefineTag>ART_DEF_TERRAIN_SNOW</ArtDefineTag>

@@ -1836,6 +1836,8 @@ void CvUnit::doTurn()
 		}
 	}
 
+	DoTerrainTurnDamage();
+
 	// Only increase our Fortification level if we've actually been told to Fortify
 	if(IsFortifiedThisTurn())
 	{
@@ -5647,6 +5649,45 @@ void CvUnit::RefreshFriendlyTerritoryMoves(int iOldExtraMoves)
 		if(getMoves() > iMaxMoves)
 			setMoves(iMaxMoves);
 	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Terrain that wears a unit down for standing on it, the terrain twin of CvFeatureInfo's turn damage.
+/// A terrain can switch its attrition off once a tech is in, and sit behind a game option.
+void CvUnit::DoTerrainTurnDamage()
+{
+	VALIDATE_OBJECT
+	CvPlot* pPlot = plot();
+	if(pPlot == NULL || isEmbarked())
+	{
+		return;
+	}
+
+	const TerrainTypes eTerrain = pPlot->getTerrainType();
+	if(eTerrain == NO_TERRAIN)
+	{
+		return;
+	}
+
+	CvTerrainInfo* pkTerrain = GC.getTerrainInfo(eTerrain);
+	if(pkTerrain == NULL || pkTerrain->getTurnDamage() == 0)
+	{
+		return;
+	}
+
+	const char* szGameOption = pkTerrain->getTurnDamageGameOption();
+	if(szGameOption != NULL && szGameOption[0] != '\0' && !GC.getGame().isOption(szGameOption))
+	{
+		return;
+	}
+
+	const TechTypes eObsoleteTech = pkTerrain->getTurnDamageObsoleteTech();
+	if(eObsoleteTech != NO_TECH && GET_TEAM(getTeam()).GetTeamTechs()->HasTech(eObsoleteTech))
+	{
+		return;
+	}
+
+	changeDamage(pkTerrain->getTurnDamage(), NO_PLAYER);
 }
 
 //	--------------------------------------------------------------------------------
@@ -12510,7 +12551,20 @@ bool CvUnit::ignoreBuildingDefense() const
 bool CvUnit::ignoreTerrainCost() const
 {
 	VALIDATE_OBJECT
-	return getIgnoreTerrainCostCount() > 0 ? true : false;
+	if(getIgnoreTerrainCostCount() > 0)
+	{
+		return true;
+	}
+
+	// Autocracy: our Workers ignore terrain while we hold the branch. Read live off the current
+	// owner's policies so a Worker given away stops ignoring it, and the cheap test comes first
+	// because this sits in the movement cost path.
+	if(m_pUnitInfo->GetWorkRate() > 0 && GET_PLAYER(getOwner()).IsWorkerIgnoreTerrainCost())
+	{
+		return true;
+	}
+
+	return false;
 }
 
 //	--------------------------------------------------------------------------------

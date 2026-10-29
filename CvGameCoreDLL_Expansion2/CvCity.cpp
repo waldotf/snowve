@@ -8776,6 +8776,33 @@ int CvCity::GetBorderTraitYield(YieldTypes eIndex) const
 }
 
 //	--------------------------------------------------------------------------------
+/// A wider empire runs its science thinner: every city loses yield for each other city we hold.
+/// This used to be BUILDING_CITY_SCIENCE_PENALTY, stamped into each city on founding by Lua, which
+/// meant conquering, razing or losing a city left the count wrong until the next city was founded.
+int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	if(eIndex != YIELD_SCIENCE)
+	{
+		return 0;
+	}
+
+	const int iPenaltyPerExtraCity = GC.getSCIENCE_PENALTY_PER_EXTRA_CITY();
+	if(iPenaltyPerExtraCity <= 0)
+	{
+		return 0;
+	}
+
+	const int iExtraCities = GET_PLAYER(getOwner()).getNumCities() - 1;
+	if(iExtraCities <= 0)
+	{
+		return 0;
+	}
+
+	return -(iExtraCities * iPenaltyPerExtraCity);
+}
+
+//	--------------------------------------------------------------------------------
 bool CvCity::IsTouchingForeignBorder() const
 {
 	VALIDATE_OBJECT
@@ -10755,6 +10782,7 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 	{
 		iValue += GetBorderTraitYield(eIndex);
 	}
+	iValue += GetEmpireSizeYieldPenalty(eIndex);
 	iValue += GetBaseYieldRateFromGreatWorks(eIndex); // NQMP GJS - Artistic Genius fix to add science to Great Works
 
 

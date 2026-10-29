@@ -162,6 +162,9 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iTourismPerWonder(0), // NQMP GJS - Flourishing of the Arts
 	m_iTourismPerCity(0),
 	m_iIdeologyPressureUnhappinessModifier(0),
+	m_iHappinessPerImprovedSeaLuxury(0),
+	m_iHappinessPerNationalWonder(0),
+	m_eGreatGeneralFreeUnitClass(NO_UNITCLASS),
 
 	m_iProductionFromGarrison(0), // NQMP GJS - Military Caste
 	m_bGoldenAgeCultureBonusDisabled(false),
@@ -217,6 +220,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_paiBuildingClassHappiness(NULL),
 	m_paiFreeUnitClasses(NULL),
 	m_paiTourismOnUnitCreation(NULL),
+	m_paiGoldenAgeTurnsFromGreatPerson(NULL),
 	m_paiHurryModifier(NULL),
 	m_pabSpecialistValid(NULL),
 	m_ppiImprovementYieldChanges(NULL),
@@ -250,6 +254,7 @@ CvPolicyEntry::~CvPolicyEntry(void)
 	SAFE_DELETE_ARRAY(m_paiBuildingClassHappiness);
 	SAFE_DELETE_ARRAY(m_paiFreeUnitClasses);
 	SAFE_DELETE_ARRAY(m_paiTourismOnUnitCreation);
+	SAFE_DELETE_ARRAY(m_paiGoldenAgeTurnsFromGreatPerson);
 
 //	SAFE_DELETE_ARRAY(m_pabHurry);
 	SAFE_DELETE_ARRAY(m_paiHurryModifier);
@@ -428,6 +433,8 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iTourismPerWonder = kResults.GetInt("TourismPerWonder"); // NQMP GJS - Flourishing of the Arts
 	m_iTourismPerCity = kResults.GetInt("TourismPerCity");
 	m_iIdeologyPressureUnhappinessModifier = kResults.GetInt("IdeologyPressureUnhappinessModifier");
+	m_iHappinessPerImprovedSeaLuxury = kResults.GetInt("HappinessPerImprovedSeaLuxury");
+	m_iHappinessPerNationalWonder = kResults.GetInt("HappinessPerNationalWonder");
 
 	m_iProductionFromGarrison = kResults.GetInt("ProductionFromGarrison"); // NQMP GJS - Military Caste
 	m_bGoldenAgeCultureBonusDisabled = kResults.GetBool("GoldenAgeCultureBonusDisabled");
@@ -463,6 +470,13 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		m_eFreeBuildingOnConquest = (BuildingTypes)GC.getInfoTypeForString(szFreeBuilding, true);
 	}
 
+	// snowve - Fascist Art: unit class handed out in the capital when a Great General is born
+	const char* szGreatGeneralFreeUnitClass = kResults.GetText("GreatGeneralFreeUnitClass");
+	if(szGreatGeneralFreeUnitClass)
+	{
+		m_eGreatGeneralFreeUnitClass = (UnitClassTypes)GC.getInfoTypeForString(szGreatGeneralFreeUnitClass, true);
+	}
+
 	//Arrays
 	const char* szPolicyType = GetType();
 	kUtility.SetYields(m_piYieldModifier, "Policy_YieldModifiers", "PolicyType", szPolicyType);
@@ -491,6 +505,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 
 	kUtility.PopulateArrayByValue(m_paiFreeUnitClasses, "UnitClasses", "Policy_FreeUnitClasses", "UnitClassType", "PolicyType", szPolicyType, "Count");
 	kUtility.PopulateArrayByValue(m_paiTourismOnUnitCreation, "UnitClasses", "Policy_TourismOnUnitCreation", "UnitClassType", "PolicyType", szPolicyType, "Tourism");
+	kUtility.PopulateArrayByValue(m_paiGoldenAgeTurnsFromGreatPerson, "UnitClasses", "Policy_GoldenAgeTurnsFromGreatPerson", "UnitClassType", "PolicyType", szPolicyType, "Turns");
 
 	//BuildingYieldModifiers
 	{
@@ -1529,6 +1544,24 @@ int CvPolicyEntry::GetIdeologyPressureUnhappinessModifier() const
 	return m_iIdeologyPressureUnhappinessModifier;
 }
 
+/// Global Happiness for each sea luxury this player has improved (Exploration finisher)
+int CvPolicyEntry::GetHappinessPerImprovedSeaLuxury() const
+{
+	return m_iHappinessPerImprovedSeaLuxury;
+}
+
+/// Global Happiness for each National Wonder this player owns (Honor, Tradition, Fascism)
+int CvPolicyEntry::GetHappinessPerNationalWonder() const
+{
+	return m_iHappinessPerNationalWonder;
+}
+
+/// Unit class handed out free in the capital whenever a Great General is born (Fascist Art)
+UnitClassTypes CvPolicyEntry::GetGreatGeneralFreeUnitClass() const
+{
+	return m_eGreatGeneralFreeUnitClass;
+}
+
 // NQMP GJS - Military Caste
 /// Get production from garrison?
 int CvPolicyEntry::GetProductionFromGarrison() const
@@ -1944,6 +1977,14 @@ int CvPolicyEntry::GetTourismByUnitClassCreated(int i) const
 	return m_paiTourismOnUnitCreation ? m_paiTourismOnUnitCreation[i] : -1;
 }
 
+/// Golden Age turns gained when a Great Person of this class is born (Futurism)
+int CvPolicyEntry::GetGoldenAgeTurnsFromGreatPerson(int i) const
+{
+	CvAssertMsg(i < GC.getNumUnitClassInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_paiGoldenAgeTurnsFromGreatPerson ? m_paiGoldenAgeTurnsFromGreatPerson[i] : 0;
+}
+
 /// Is this hurry type now enabled?
 
 /// Modifier to Hurry cost
@@ -2042,6 +2083,7 @@ CvPolicyBranchEntry::CvPolicyBranchEntry(void):
 	m_iFreeFinishingPolicy(NO_POLICY),
 	m_iFirstAdopterFreePolicies(0),
 	m_iSecondAdopterFreePolicies(0),
+	m_bWorkerIgnoreTerrainCost(false),
 	m_piPolicyBranchDisables(NULL)
 {
 }
@@ -2081,6 +2123,7 @@ bool CvPolicyBranchEntry::CacheResults(Database::Results& kResults, CvDatabaseUt
 	m_bDelayWhenNoCulture = kResults.GetBool("AIDelayNoCulture");
 	m_bDelayWhenNoCityStates = kResults.GetBool("AIDelayNoCityStates");
 	m_bDelayWhenNoScience = kResults.GetBool("AIDelayNoScience");
+	m_bWorkerIgnoreTerrainCost = kResults.GetBool("WorkerIgnoreTerrainCost");
 
 	//PolicyBranch_Disables
 	{
@@ -2185,6 +2228,12 @@ bool CvPolicyBranchEntry::IsDelayWhenNoCityStates() const
 bool CvPolicyBranchEntry::IsDelayWhenNoScience() const
 {
 	return m_bDelayWhenNoScience;
+}
+
+/// Do this branch's Workers ignore terrain movement costs?
+bool CvPolicyBranchEntry::IsWorkerIgnoreTerrainCost() const
+{
+	return m_bWorkerIgnoreTerrainCost;
 }
 
 //=====================================
@@ -2794,6 +2843,14 @@ int CvPlayerPolicies::GetNumericModifier(PolicyModifierType eType)
 			case POLICYMOD_IDEOLOGY_PRESSURE_UNHAPPINESS_MODIFIER:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetIdeologyPressureUnhappinessModifier();
 				break;
+			// snowve begin
+			case POLICYMOD_HAPPINESS_PER_IMPROVED_SEA_LUXURY:
+				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetHappinessPerImprovedSeaLuxury();
+				break;
+			case POLICYMOD_HAPPINESS_PER_NATIONAL_WONDER:
+				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetHappinessPerNationalWonder();
+				break;
+			// snowve end
 			// NQMP GJS - Military Caste begin
 			case POLICYMOD_PRODUCTION_FROM_GARRISON:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetProductionFromGarrison();

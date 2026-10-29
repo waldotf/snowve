@@ -91,23 +91,8 @@ function isNationalWonder(buildingID)
 	return isNational
 end
 
-function countNationalWondersInCity(city)
-	local numNationalWonders = 0
-	-- This bugs currently on hermitage
-	-- for _, wonderClass in ipairs(NATIONAL_WONDER_CLASSES) do
-	-- 	if city:IsHasBuilding(GameInfoTypes[wonderClass]) then
-	-- 		print("Found National Wonder: " .. wonderClass)
-	-- 		numNationalWonders = numNationalWonders + 1
-	-- 	end
-	-- end
-	for building in GameInfo.Buildings() do
-		if (city:IsHasBuilding(building.ID) and isNationalWonder(building.ID)) then
-			print("Found National Wonder: " .. building.ID)
-			numNationalWonders = numNationalWonders + 1
-		end
-	end
-	return numNationalWonders
-end
+-- countNationalWondersInCity is gone: it walked every building row per city and kept its own
+-- list of wonder classes. CvPlayer::GetNumNationalWonders uses the game's isNationalWonderClass.
 
 local function ResolvePolicyID(policyTypeOrID)
   local policyID = policyTypeOrID

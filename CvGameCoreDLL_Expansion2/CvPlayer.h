@@ -556,6 +556,9 @@ public:
 	PlayerTypes GetMostUnhappyCityRecipient();
 
 	int GetHappinessFromPolicies() const;
+	int GetNumImprovedSeaLuxuries() const;
+	int GetNumNationalWonders() const;
+	bool IsWorkerIgnoreTerrainCost() const;
 	int GetHappinessFromCities() const;
 	int GetHappinessFromBuildings() const;
 

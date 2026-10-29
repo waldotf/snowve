@@ -12146,7 +12146,104 @@ int CvPlayer::GetHappinessFromPolicies() const
 
 	iHappiness += (getGreatPersonImprovementCount() * m_pPlayerPolicies->GetNumericModifier(POLICYMOD_HAPPINESS_FROM_GREAT_IMPROVEMENTS));
 
+	// Both counts cost something to work out, so only ask for them if a policy actually pays for them
+	const int iHappinessPerSeaLuxury = m_pPlayerPolicies->GetNumericModifier(POLICYMOD_HAPPINESS_PER_IMPROVED_SEA_LUXURY);
+	if(iHappinessPerSeaLuxury != 0)
+	{
+		iHappiness += (GetNumImprovedSeaLuxuries() * iHappinessPerSeaLuxury);
+	}
+
+	const int iHappinessPerNationalWonder = m_pPlayerPolicies->GetNumericModifier(POLICYMOD_HAPPINESS_PER_NATIONAL_WONDER);
+	if(iHappinessPerNationalWonder != 0)
+	{
+		iHappiness += (GetNumNationalWonders() * iHappinessPerNationalWonder);
+	}
+
 	return iHappiness;
+}
+
+//	--------------------------------------------------------------------------------
+/// Water tiles we hold that carry a luxury resource with the improvement that trades it (Exploration finisher)
+int CvPlayer::GetNumImprovedSeaLuxuries() const
+{
+	int iCount = 0;
+
+	const CvCity* pLoopCity;
+	int iLoop;
+	for(pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		for(int iCityPlotLoop = 0; iCityPlotLoop < NUM_CITY_PLOTS; iCityPlotLoop++)
+		{
+			// Count each tile once, under the city that holds it
+			CvPlot* pLoopPlot = plotCity(pLoopCity->getX(), pLoopCity->getY(), iCityPlotLoop);
+			if(pLoopPlot == NULL || pLoopPlot->getWorkingCity() != pLoopCity || !pLoopPlot->isWater())
+			{
+				continue;
+			}
+
+			const ResourceTypes eResource = pLoopPlot->getResourceType(getTeam());
+			if(eResource == NO_RESOURCE)
+			{
+				continue;
+			}
+
+			CvResourceInfo* pkResource = GC.getResourceInfo(eResource);
+			if(pkResource == NULL || pkResource->getResourceUsage() != RESOURCEUSAGE_LUXURY)
+			{
+				continue;
+			}
+
+			const ImprovementTypes eImprovement = pLoopPlot->getImprovementType();
+			if(eImprovement == NO_IMPROVEMENT || pLoopPlot->IsImprovementPillaged())
+			{
+				continue;
+			}
+
+			CvImprovementEntry* pkImprovement = GC.getImprovementInfo(eImprovement);
+			if(pkImprovement != NULL && pkImprovement->IsImprovementResourceTrade(eResource))
+			{
+				iCount++;
+			}
+		}
+	}
+
+	return iCount;
+}
+
+//	--------------------------------------------------------------------------------
+/// How many National Wonders we hold, by the game's own definition rather than a hand-kept list
+int CvPlayer::GetNumNationalWonders() const
+{
+	int iCount = 0;
+
+	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		const BuildingClassTypes eBuildingClass = static_cast<BuildingClassTypes>(iI);
+		CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo(eBuildingClass);
+		if(pkBuildingClassInfo != NULL && ::isNationalWonderClass(*pkBuildingClassInfo))
+		{
+			iCount += getBuildingClassCount(eBuildingClass);
+		}
+	}
+
+	return iCount;
+}
+
+//	--------------------------------------------------------------------------------
+/// Does a policy branch we have unlocked let our Workers ignore terrain movement costs? (Autocracy)
+bool CvPlayer::IsWorkerIgnoreTerrainCost() const
+{
+	for(int iI = 0; iI < GC.getNumPolicyBranchInfos(); iI++)
+	{
+		const PolicyBranchTypes eBranch = static_cast<PolicyBranchTypes>(iI);
+		CvPolicyBranchEntry* pkBranchInfo = GC.getPolicyBranchInfo(eBranch);
+		if(pkBranchInfo != NULL && pkBranchInfo->IsWorkerIgnoreTerrainCost() && m_pPlayerPolicies->IsPolicyBranchUnlocked(eBranch))
+		{
+			return true;
+		}
+	}
+
+	return false;
 }
 
 //	--------------------------------------------------------------------------------
@@ -25066,6 +25163,38 @@ void CvPlayer::createGreatGeneral(UnitTypes eGreatPersonUnit, int iX, int iY)
 	if (IsWarHero())
 	{
 		addFreeUnit((UnitTypes)GC.getInfoTypeForString("UNIT_ARTIST"));
+	}
+
+	// Fascist Art: a policy can hand out a Great Person of its own whenever a General is born.
+	// Only a General the player actually earns reaches this function, so a General given away
+	// or captured does not pay out a second time.
+	for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
+	{
+		const PolicyTypes ePolicy = static_cast<PolicyTypes>(iPolicyLoop);
+		if(!GetPlayerPolicies()->HasPolicy(ePolicy) || GetPlayerPolicies()->IsPolicyBlocked(ePolicy))
+		{
+			continue;
+		}
+
+		CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
+		if(pkPolicyInfo == NULL)
+		{
+			continue;
+		}
+
+		const UnitClassTypes eFreeUnitClass = pkPolicyInfo->GetGreatGeneralFreeUnitClass();
+		if(eFreeUnitClass == NO_UNITCLASS)
+		{
+			continue;
+		}
+
+		// This civ's own unit for that class, so a unique Great Person is respected
+		const UnitTypes eFreeUnit = (UnitTypes)getCivilizationInfo().getCivilizationUnits(eFreeUnitClass);
+		CvCity* pCapital = getCapitalCity();
+		if(eFreeUnit != NO_UNIT && pCapital != NULL)
+		{
+			initUnit(eFreeUnit, pCapital->getX(), pCapital->getY());
+		}
 	}
 
 	changeGreatGeneralsThresholdModifier(/*50*/ GC.getGREAT_GENERALS_THRESHOLD_INCREASE() * ((getGreatGeneralsCreated() / 10) + 1));

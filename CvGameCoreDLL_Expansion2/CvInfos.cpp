@@ -5430,6 +5430,8 @@ CvTerrainInfo::CvTerrainInfo() :
 	m_iBuildModifier(0),
 	m_iDefenseModifier(0),
 	m_iInfluenceCost(0),
+	m_iTurnDamage(0),
+	m_eTurnDamageObsoleteTech(NO_TECH),
 	m_bWater(false),
 	m_bImpassable(false),
 	m_bFound(false),
@@ -5449,6 +5451,21 @@ CvTerrainInfo::~CvTerrainInfo()
 	SAFE_DELETE_ARRAY(m_piRiverYieldChange);
 	SAFE_DELETE_ARRAY(m_piHillsYieldChange);
 	SAFE_DELETE_ARRAY(m_pi3DAudioScriptFootstepIndex);
+}
+//------------------------------------------------------------------------------
+int CvTerrainInfo::getTurnDamage() const
+{
+	return m_iTurnDamage;
+}
+//------------------------------------------------------------------------------
+TechTypes CvTerrainInfo::getTurnDamageObsoleteTech() const
+{
+	return m_eTurnDamageObsoleteTech;
+}
+//------------------------------------------------------------------------------
+const char* CvTerrainInfo::getTurnDamageGameOption() const
+{
+	return m_strTurnDamageGameOption.c_str();
 }
 //------------------------------------------------------------------------------
 int CvTerrainInfo::getMovementCost() const
@@ -5573,6 +5590,15 @@ bool CvTerrainInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iBuildModifier = kResults.GetInt("BuildModifier");
 	m_iDefenseModifier = kResults.GetInt("Defense");
 	m_iInfluenceCost = kResults.GetInt("InfluenceCost");
+	m_iTurnDamage = kResults.GetInt("TurnDamage");
+	const char* szTurnDamageGameOption = kResults.GetText("TurnDamageGameOption");
+	m_strTurnDamageGameOption = (szTurnDamageGameOption != NULL) ? szTurnDamageGameOption : "";
+
+	const char* szTurnDamageObsoleteTech = kResults.GetText("TurnDamageObsoleteTech");
+	if(szTurnDamageObsoleteTech)
+	{
+		m_eTurnDamageObsoleteTech = (TechTypes)GC.getInfoTypeForString(szTurnDamageObsoleteTech, true);
+	}
 
 	const char* szTextVal = kResults.GetText("WorldSoundscapeAudioScript");
 	if(szTextVal != NULL)

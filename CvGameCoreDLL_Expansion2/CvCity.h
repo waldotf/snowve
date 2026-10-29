@@ -385,6 +385,7 @@ public:
 
 	int GetJONSCulturePerTurnFromTraits() const;
 	int GetBorderTraitYield(YieldTypes eIndex) const;
+	int GetEmpireSizeYieldPenalty(YieldTypes eIndex) const;
 	void DoGoldSpentTraitYields(int iGoldSpent);
 	bool IsTouchingForeignBorder() const;
 	bool IsTouchingOwnCityBorder() const;

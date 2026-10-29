@@ -1629,6 +1629,12 @@ public:
 	int getDefenseModifier() const;
 	int getInfluenceCost() const;
 
+	// Attrition: damage a unit ending its turn on this terrain takes, mirroring CvFeatureInfo::getTurnDamage.
+	// Optionally switched off once a tech is in, and/or gated behind a game option.
+	int getTurnDamage() const;
+	TechTypes getTurnDamageObsoleteTech() const;
+	const char* getTurnDamageGameOption() const;
+
 	bool isWater() const;
 	bool isImpassable() const;
 	bool isFound() const;
@@ -1657,6 +1663,9 @@ protected:
 	int m_iBuildModifier;
 	int m_iDefenseModifier;
 	int m_iInfluenceCost;
+	int m_iTurnDamage;
+	TechTypes m_eTurnDamageObsoleteTech;
+	CvString m_strTurnDamageGameOption;
 
 	bool m_bWater;
 	bool m_bImpassable;

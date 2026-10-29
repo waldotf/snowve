@@ -174,6 +174,10 @@ public:
 	int GetTourismPerWonder() const; // NQMP GJS - Flourishing of the Arts
 	int GetTourismPerCity() const;
 	int GetIdeologyPressureUnhappinessModifier() const;
+	// snowve - Exploration finisher, Honor / Tradition / Fascism, Fascist Art
+	int GetHappinessPerImprovedSeaLuxury() const;
+	int GetHappinessPerNationalWonder() const;
+	UnitClassTypes GetGreatGeneralFreeUnitClass() const;
 	int GetProductionFromGarrison() const; // NQMP GJS - Military Caste
 	int GetPolicyBranchType() const;
 	int GetNumExtraBranches() const;
@@ -244,6 +248,8 @@ public:
 	int GetBuildingClassTourismModifier(int i) const;
 	int GetNumFreeUnitsByClass(int i) const;
 	int GetTourismByUnitClassCreated(int i) const;
+	// snowve - Futurism: Golden Age turns when a Great Person of this class is born
+	int GetGoldenAgeTurnsFromGreatPerson(int i) const;
 	int GetImprovementCultureChanges(int i) const;
 
 	int GetHurryModifier(int i) const;
@@ -399,6 +405,9 @@ private:
 	int m_iTourismPerWonder; // NQMP GJS - Flourishing of the Arts
 	int m_iTourismPerCity;
 	int m_iIdeologyPressureUnhappinessModifier;
+	int m_iHappinessPerImprovedSeaLuxury;
+	int m_iHappinessPerNationalWonder;
+	UnitClassTypes m_eGreatGeneralFreeUnitClass;
 
 	int m_iProductionFromGarrison; // NQMP GJS - Military Caste
 	int m_iFreeSpecialist;
@@ -468,6 +477,7 @@ private:
 	int* m_paiBuildingClassHappiness;
 	int* m_paiFreeUnitClasses;
 	int* m_paiTourismOnUnitCreation;
+	int* m_paiGoldenAgeTurnsFromGreatPerson;
 
 //	bool* m_pabHurry;
 	bool* m_pabSpecialistValid;
@@ -503,6 +513,8 @@ public:
 	bool IsDelayWhenNoCulture() const;
 	bool IsDelayWhenNoCityStates() const;
 	bool IsDelayWhenNoScience() const;
+	// snowve - Autocracy: an ideology has no opener policy to hang a promotion on, so the branch carries it
+	bool IsWorkerIgnoreTerrainCost() const;
 
 	// Accessor Functions (Arrays)
 	int GetPolicyBranchDisables(int i) const;
@@ -520,6 +532,7 @@ private:
 	bool m_bDelayWhenNoCulture;
 	bool m_bDelayWhenNoCityStates;
 	bool m_bDelayWhenNoScience;
+	bool m_bWorkerIgnoreTerrainCost;
 
 	// Arrays
 	int* m_piPolicyBranchDisables;
@@ -631,6 +644,8 @@ enum PolicyModifierType
 	POLICYMOD_TOURISM_PER_CITY,
 	POLICYMOD_IDEOLOGY_PRESSURE_UNHAPPINESS_MODIFIER,
 	POLICYMOD_INTERNAL_TRADE_GOLD_CHANGE, // NQMP GJS - Silk Road
+	POLICYMOD_HAPPINESS_PER_IMPROVED_SEA_LUXURY, // snowve - Exploration finisher
+	POLICYMOD_HAPPINESS_PER_NATIONAL_WONDER, // snowve - Honor / Tradition / Fascism
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
