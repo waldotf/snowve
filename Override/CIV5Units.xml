@@ -122629,7 +122629,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapAmerica512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_UNITEDSTATES_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Washington.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_UNITED_STATES</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122651,7 +122651,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapAbbasid512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ARABIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_AlRashid.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_ARABIA</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122673,7 +122673,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapAztec512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_AZTECS_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Monty.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_AZTEC</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122695,7 +122695,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapChina512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_CHINA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Wu.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_CHINA</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122717,7 +122717,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapEgypt512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_EGYPT_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Ramesess.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_EGYPT</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122739,7 +122739,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapEngland512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ENGLAND_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Elizabeth.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_ENGLAND</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122761,7 +122761,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapFrance512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_FRANCE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Napoleon.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_FRANCE</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122783,7 +122783,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapGermany512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_GERMANY_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Bizmark.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_GERMANY</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122805,7 +122805,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapMacedonia512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_GREECE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Alex.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_GREECE</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122827,7 +122827,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapIndia512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_INDIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Gandhi.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_INDIA</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122849,7 +122849,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapIroquoi512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_IROQUOIS_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Hiawatha.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_IROQUOIS</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122871,7 +122871,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapJapan512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_JAPAN_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Oda.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_JAPAN</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122893,7 +122893,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapOttoman512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_OTTOMANS_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Suleiman.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_OTTOMANS</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122915,7 +122915,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapPersia512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_PERSIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Darius.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_PERSIA</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122937,7 +122937,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapRome512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ROME_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Augustus.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_ROME</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122959,7 +122959,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapRussia512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_RUSSIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Catherine.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_RUSSIA</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -122981,7 +122981,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapSiam512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_SIAM_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Ramkamhaeng.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_SIAM</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -123003,7 +123003,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapSonghai512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_SONGHAI_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Askia.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_SONGIA</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -123055,7 +123055,7 @@ Fruitstrike
 			<AlphaIconAtlas>GENGHIS_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapMongolia360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_MONGOLIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Genghis.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_MONGOL</DawnOfManAudio>
 			<PackageID>293C1EE3117644F6AC1F59663826DE74</PackageID>
 		</Row>
@@ -123078,7 +123078,7 @@ Fruitstrike
 			<AlphaIconAtlas>PACHACUTI_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapInca360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_INCA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Pachacuti.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_INCA</DawnOfManAudio>
 			<PackageID>B685D5DE7CCA4E7581B42F60754E6330</PackageID>
 		</Row>
@@ -123101,7 +123101,7 @@ Fruitstrike
 			<AlphaIconAtlas>ISABELLA_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapSpain360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_SPAIN_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Isabella.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_SPAIN</DawnOfManAudio>
 			<PackageID>B685D5DE7CCA4E7581B42F60754E6330</PackageID>
 		</Row>
@@ -123124,7 +123124,7 @@ Fruitstrike
 			<AlphaIconAtlas>KAMEHAMEHA_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapPOLYNESIA360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_POLYNESIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_KAMEHAMEHA.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_POLYNESIA</DawnOfManAudio>
 			<PackageID>ECF7C605BA114CAC8D80D71306AAC471</PackageID>
 			<SoundtrackTag>Aztec</SoundtrackTag>
@@ -123148,7 +123148,7 @@ Fruitstrike
 			<AlphaIconAtlas>HARALD_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapDENMARK360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_DENMARK_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Harald.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_DENMARK</DawnOfManAudio>
 			<PackageID>B3030D39C0D84BC791B17AD1CAF585AB</PackageID>
 		</Row>
@@ -123171,7 +123171,7 @@ Fruitstrike
 			<AlphaIconAtlas>SEJONG_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapKorea360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_KOREA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_SEJONG.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_KOREA</DawnOfManAudio>
 			<PackageID>112C22B2530842B6B734171CCAB3037B</PackageID>
 		</Row>
@@ -123194,7 +123194,7 @@ Fruitstrike
 			<AlphaIconAtlas>NEB_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapBabylon512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_BABYLON_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Nebuchadnezzar.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_BABYLON</DawnOfManAudio>
 			<PackageID>7459BA32576444AE8E9501AD0E0EFD48</PackageID>
 		</Row>
@@ -123217,7 +123217,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapAustria512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_AUSTRIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Maria_Theresa.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_AUSTRIA</DawnOfManAudio>
 			<PackageID>0E3751A1F8404E1B9706519BF484E59D</PackageID>
 		</Row>
@@ -123240,7 +123240,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapByzantium512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_BYZANTIUM_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Theodora.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_BYZANTIUM</DawnOfManAudio>
 			<PackageID>0E3751A1F8404E1B9706519BF484E59D</PackageID>
 		</Row>
@@ -123263,7 +123263,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapCarthage512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_CARTHAGE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Dido.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_CARTHAGE</DawnOfManAudio>
 			<PackageID>0E3751A1F8404E1B9706519BF484E59D</PackageID>
 		</Row>
@@ -123286,7 +123286,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapCelts512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_CELTS_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Boudicca.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_CELTS</DawnOfManAudio>
 			<PackageID>0E3751A1F8404E1B9706519BF484E59D</PackageID>
 		</Row>
@@ -123309,7 +123309,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapEthiopia512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ETHIOPIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Haile_Selassie.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_ETHIOPIA</DawnOfManAudio>
 			<PackageID>0E3751A1F8404E1B9706519BF484E59D</PackageID>
 		</Row>
@@ -123332,7 +123332,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapHuns512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_HUNS_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Attila.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_HUNS</DawnOfManAudio>
 			<PackageID>0E3751A1F8404E1B9706519BF484E59D</PackageID>
 		</Row>
@@ -123355,7 +123355,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapMaya512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_MAYA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Pacal_the_Great.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_MAYA</DawnOfManAudio>
 			<PackageID>0E3751A1F8404E1B9706519BF484E59D</PackageID>
 		</Row>
@@ -123378,7 +123378,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapNetherlands512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_NETHERLANDS_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_William_of_Orange.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_NETHERLANDS</DawnOfManAudio>
 			<PackageID>0E3751A1F8404E1B9706519BF484E59D</PackageID>
 		</Row>
@@ -123401,7 +123401,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapSweden512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_SWEDEN_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Gustavus_Adolphus.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_SWEDEN</DawnOfManAudio>
 			<PackageID>0E3751A1F8404E1B9706519BF484E59D</PackageID>
 		</Row>
@@ -123424,7 +123424,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION2_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapAssyria360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ASSYRIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Ashurbanipal.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_ASSYRIA</DawnOfManAudio>
 			<PackageID>6DA0763641234018B6436575B4EC336B</PackageID>
 		</Row>
@@ -123447,7 +123447,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION2_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapBrazil360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_BRAZIL_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Pedro_II.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_BRAZIL</DawnOfManAudio>
 			<PackageID>6DA0763641234018B6436575B4EC336B</PackageID>
 		</Row>
@@ -123470,7 +123470,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION2_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapIndonesia360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_INDONESIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Gajah_Mada.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_INDONESIA</DawnOfManAudio>
 			<PackageID>6DA0763641234018B6436575B4EC336B</PackageID>
 		</Row>
@@ -123493,7 +123493,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION2_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapMorocco360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_MOROCCO_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Ahmed_AlMansur.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_MOROCCO</DawnOfManAudio>
 			<PackageID>6DA0763641234018B6436575B4EC336B</PackageID>
 		</Row>
@@ -123516,7 +123516,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION2_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapPoland360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_POLAND_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Casimir.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_POLAND</DawnOfManAudio>
 			<PackageID>6DA0763641234018B6436575B4EC336B</PackageID>
 		</Row>
@@ -123539,7 +123539,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION2_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapPortugal360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_PORTUGAL_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Maria_I.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_PORTUGAL</DawnOfManAudio>
 			<PackageID>6DA0763641234018B6436575B4EC336B</PackageID>
 		</Row>
@@ -123562,7 +123562,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION2_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapShoshone360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_SHOSHONE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Pocatello.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_SHOSHONE</DawnOfManAudio>
 			<PackageID>6DA0763641234018B6436575B4EC336B</PackageID>
 		</Row>
@@ -123585,7 +123585,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION2_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapVenice360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VENICE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Enrico_Dandolo.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_VENICE</DawnOfManAudio>
 			<PackageID>6DA0763641234018B6436575B4EC336B</PackageID>
 		</Row>
@@ -123608,7 +123608,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION2_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapZulu360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ZULU_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Shaka.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_ZULU</DawnOfManAudio>
 			<PackageID>6DA0763641234018B6436575B4EC336B</PackageID>
 		</Row>
@@ -123631,7 +123631,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_AYYUBIDS_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>Ayyubids_Map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_MEDIEVAL_SCENARIO_CIV5_DAWN_TEXT</DawnOfManQuote>
-			<DawnOfManImage>Ayyubids_DoM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_ARABIA</DawnOfManAudio>
 			<SoundtrackTag>Arabia</SoundtrackTag>
 		</Row>
@@ -123654,7 +123654,7 @@ Fruitstrike
 			<AlphaIconAtlas>JFD_BELGIUM_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapBelgium512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_SCRAMBLE_AFRICA_CIV5_DAWN_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Albert.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_SCENARIO_SPEECH_SCRAMBLE_FOR_AFRICA</DawnOfManAudio>
 			<SoundtrackTag>Venice</SoundtrackTag>
 		</Row>
@@ -123677,7 +123677,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION2_SCEN_CIV_SYMBOLS_WHITE_ATLAS</AlphaIconAtlas>
 			<MapImage>MapEngland512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_SCRAMBLE_AFRICA_CIV5_DAWN_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Paul_Kruger.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_SCENARIO_SPEECH_SCRAMBLE_FOR_AFRICA</DawnOfManAudio>
 			<SoundtrackTag>Sweden</SoundtrackTag>
 		</Row>
@@ -123700,7 +123700,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_MOD_ALPHA_LS_6_ATLAS</AlphaIconAtlas>
 			<MapImage>MapBulgariaLSMod.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_UNITEDSTATES_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DoMBulgariaLSMod.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_UNITED_STATES</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -123722,7 +123722,7 @@ Fruitstrike
 			<AlphaIconAtlas>JFD_ITALY_V_E_III_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>Tarcisio_MapItalyVEIII512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_FRANCE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>Tarcisio_VEIII_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_FRANCE</DawnOfManAudio>
 			<SoundtrackTag>Sweden</SoundtrackTag>
 		</Row>
@@ -123745,7 +123745,7 @@ Fruitstrike
 			<AlphaIconAtlas>ARMENIA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>ArmeniaMap512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_GREECE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>Tiridates_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_GREECE</DawnOfManAudio>
 			<SoundtrackTag>Arabia</SoundtrackTag>
 		</Row>
@@ -123768,7 +123768,7 @@ Fruitstrike
 			<AlphaIconAtlas>TIMURIDS_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>mapTimurids512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_MOROCCO_TEXT</DawnOfManQuote>
-			<DawnOfManImage>Timurids_DOM_Mod.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_MOROCCO</DawnOfManAudio>
 			<SoundtrackTag>Morocco</SoundtrackTag>
 		</Row>
@@ -123791,7 +123791,7 @@ Fruitstrike
 			<AlphaIconAtlas>HARALD_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapAmerica512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_1066_SCENARIO_CIV5_DAWN_VIKING_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Conqueror.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_SCENARIO_SPEECH_VIKING_FURY</DawnOfManAudio>
 			<SoundtrackTag>Sweden</SoundtrackTag>
 		</Row>
@@ -123814,7 +123814,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION_SCEN_CIV_SYMBOLS_WHITE_ATLAS</AlphaIconAtlas>
 			<MapImage>SiouxMapMod.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_SHOSHONE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>SiouxDoMMod.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_SHOSHONE</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -123836,7 +123836,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_MOD_ALPHA_LS_114_ATLAS</AlphaIconAtlas>
 			<MapImage>MapSumeria360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_WONDER_SCENARIO_CIV5_DAWN_ARABIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Gilgamesh.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_OTTOMANS</DawnOfManAudio>
 			<SoundtrackTag>Persia</SoundtrackTag>
 		</Row>
@@ -123859,7 +123859,7 @@ Fruitstrike
 			<AlphaIconAtlas>VIETNAM_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>NamMap.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_CHINA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>TrungDOMScreen.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_CHINA</DawnOfManAudio>
 			<SoundtrackTag>China</SoundtrackTag>
 		</Row>
@@ -123883,7 +123883,7 @@ Fruitstrike
 			<AlphaIconAtlas>WONDER_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapHittite360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_WONDER_SCENARIO_CIV5_DAWN_OTTOMANS_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Muwatallis.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Persia</SoundtrackTag>
 		</Row>
 		<Row>
@@ -123905,7 +123905,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_MOD_ALPHA_LS_6_ATLAS</AlphaIconAtlas>
 			<MapImage>MapLithuaniaLSMod.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_POLAND_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DoMLithuaniaLSMod.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_POLAND</DawnOfManAudio>
 			<SoundtrackTag>Poland</SoundtrackTag>
 		</Row>
@@ -123928,7 +123928,7 @@ Fruitstrike
 			<AlphaIconAtlas>CHAMPA_ALPHA_ATLAS_MOD</AlphaIconAtlas>
 			<MapImage>KhmerMap512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_SIAM_TEXT</DawnOfManQuote>
-			<DawnOfManImage>Jayavarman_VII_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_SIAM</DawnOfManAudio>
 			<SoundtrackTag>Siam</SoundtrackTag>
 		</Row>
@@ -123951,7 +123951,7 @@ Fruitstrike
 			<AlphaIconAtlas>EXPANSION2_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapVenice360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VENICE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Enrico_Dandolo.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_VENICE</DawnOfManAudio>
 			<SoundtrackTag>Venice</SoundtrackTag>
 		</Row>
@@ -123974,7 +123974,7 @@ Fruitstrike
 			<AlphaIconAtlas>BRUNE_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MalaysiaMap.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_INDONESIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>ParamesDOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_INDONESIA</DawnOfManAudio>
 			<SoundtrackTag>Indonesia</SoundtrackTag>
 		</Row>
@@ -123997,7 +123997,7 @@ Fruitstrike
 			<AlphaIconAtlas>LEK_WHITE_ATLAS</AlphaIconAtlas>
 			<MapImage>MapFranksLSMod.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_FOR_SCENARIO_CIV5_DAWN_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DoMFranksLSMod.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_FRANCE</DawnOfManAudio>
 			<SoundtrackTag>France</SoundtrackTag>
 		</Row>
@@ -124020,7 +124020,7 @@ Fruitstrike
 			<AlphaIconAtlas>AUSTRALIA_APLHA_ATLAS</AlphaIconAtlas>
 			<MapImage>CL_AustraliaMap.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_UNITEDSTATES_TEXT</DawnOfManQuote>
-			<DawnOfManImage>CL_AustraliaDOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_UNITED_STATES</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -124042,7 +124042,7 @@ Fruitstrike
 			<AlphaIconAtlas>ALPHA_DJSH_HUNGARY_CORVINUS</AlphaIconAtlas>
 			<MapImage>MapPoland360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_POLAND_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Godwinson.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_POLAND</DawnOfManAudio>
 			<SoundtrackTag>Poland</SoundtrackTag>
 		</Row>
@@ -124065,7 +124065,7 @@ Fruitstrike
 			<AlphaIconAtlas>UKRAINE_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>UkraineTymoshenkoMap.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_GERMANY_TEXT</DawnOfManQuote>
-			<DawnOfManImage>Tymoshenko_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_GERMANY</DawnOfManAudio>
 			<SoundtrackTag>Sweden</SoundtrackTag>
 		</Row>
@@ -124088,7 +124088,7 @@ Fruitstrike
 			<AlphaIconAtlas>LEK_WHITE_ATLAS</AlphaIconAtlas>
 			<MapImage>GermansMap512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_FOR_SCENARIO_CIV5_DAWN_TEXT</DawnOfManQuote>
-			<DawnOfManImage>Arminius_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_GERMANY</DawnOfManAudio>
 			<SoundtrackTag>Germany</SoundtrackTag>
 		</Row>
@@ -124111,7 +124111,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_TIBET_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>Tibet_Map512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_SIAM_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Tibet.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_SIAM</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -124133,7 +124133,7 @@ Fruitstrike
 			<AlphaIconAtlas>COLONIALCANADA_ALPHA</AlphaIconAtlas>
 			<MapImage>ColonialCanada_Map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_CANADA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>ColonialCanadaDOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_ENGLAND</DawnOfManAudio>
 			<SoundtrackTag>Sweden</SoundtrackTag>
 		</Row>
@@ -124156,7 +124156,7 @@ Fruitstrike
 			<AlphaIconAtlas>JFD_KONGO_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>JFD_MapKongo512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ZULU_TEXT</DawnOfManQuote>
-			<DawnOfManImage>JFD_DOM_Kongo.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_ZULU</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -124178,7 +124178,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_GREECE_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapMacedonia512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_GREECE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Alex.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_GREECE</DawnOfManAudio>
 			<SoundtrackTag>Greece</SoundtrackTag>
 		</Row>
@@ -124201,7 +124201,7 @@ Fruitstrike
 			<AlphaIconAtlas>MANCHURIA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>JFD_MapGreatQing512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_INDONESIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>JFD_DOM_GreatQing.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_INDONESIA</DawnOfManAudio>
 			<SoundtrackTag>China</SoundtrackTag>
 		</Row>
@@ -124224,7 +124224,7 @@ Fruitstrike
 			<AlphaIconAtlas>JFD_NRI_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapAbbasid512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ARABIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_AlRashid.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_ARABIA</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -124246,7 +124246,7 @@ Fruitstrike
 			<AlphaIconAtlas>BURMA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>BurmaMap512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_INDONESIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>Burma_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_INDONESIA</DawnOfManAudio>
 			<SoundtrackTag>Indonesia</SoundtrackTag>
 		</Row>
@@ -124269,7 +124269,7 @@ Fruitstrike
 			<AlphaIconAtlas>MEXICO_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>SantaAnnaMap.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_BRAZIL_TEXT</DawnOfManQuote>
-			<DawnOfManImage>SantaAnna_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_BRAZIL</DawnOfManAudio>
 			<SoundtrackTag>Brazil</SoundtrackTag>
 		</Row>
@@ -124292,7 +124292,7 @@ Fruitstrike
 			<AlphaIconAtlas>YAKUTIA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapMongolia360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_MONGOLIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Genghis.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_MONGOL</DawnOfManAudio>
 			<SoundtrackTag>Mongolia</SoundtrackTag>
 		</Row>
@@ -124315,7 +124315,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_JERUSALEM_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MC_Jerusalem_Map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ROME_TEXT</DawnOfManQuote>
-			<DawnOfManImage>MC_Jerusalem_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_ROME</DawnOfManAudio>
 		</Row>
 		<Row>
@@ -124337,7 +124337,7 @@ Fruitstrike
 			<AlphaIconAtlas>HARALD_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapAbbasid512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_1066_SCENARIO_CIV5_DAWN_VIKING_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Hardrada.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_SCENARIO_SPEECH_VIKING_FURY</DawnOfManAudio>
 			<SoundtrackTag>Sweden</SoundtrackTag>
 		</Row>
@@ -124360,7 +124360,7 @@ Fruitstrike
 			<AlphaIconAtlas>JFD_PRUSSIA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapPoland360x410.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_POLAND_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Casimir.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_POLAND</DawnOfManAudio>
 			<SoundtrackTag>Poland</SoundtrackTag>
 		</Row>
@@ -124383,7 +124383,7 @@ Fruitstrike
 			<AlphaIconAtlas>JFD_PAPAL_STATES_INNOCENT_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapRome512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ROME_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Augustus.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Sweden</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124405,7 +124405,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_LITE_NUBIA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MC_LITE_NUBIA_Map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_CARTHAGE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>MC_LITE_NUBIA_DoM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_CARTHAGE</DawnOfManAudio>
 			<SoundtrackTag>Arabia</SoundtrackTag>
 		</Row>
@@ -124428,7 +124428,7 @@ Fruitstrike
 			<AlphaIconAtlas>HYPEREON_FINNS_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapFinns512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_FINNS_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Mannerheim.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>France</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124451,7 +124451,7 @@ Fruitstrike
 			<ArtStylePrefix>AFRICAN </ArtStylePrefix>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_LITE_AKKAD_TEXT</DawnOfManQuote>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_LITE_AKKAD</DawnOfManAudio>
-			<DawnOfManImage>LITE_Akkad_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Persia</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124474,7 +124474,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_COLOR_ATLAS_ISRAEL_ALPHA</AlphaIconAtlas>
 			<MapImage>IsraelMap.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_ISRAEL_TEXT_1</DawnOfManQuote>
-			<DawnOfManImage>DavidDOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Arabia</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124497,7 +124497,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_COLOR_ATLAS_ARGENTINA_ALPHA</AlphaIconAtlas>
 			<MapImage>ArgentinaMap.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_ARGENTINA_DOM</DawnOfManQuote>
-			<DawnOfManImage>ArgentinaDOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>America</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124519,7 +124519,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_ROMANIA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MC_ROMANIA_Map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_MC_ROMANIA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>MC_ROMANIA_DoM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_MC_ROMANIA</DawnOfManAudio>
 			<SoundtrackTag>Russia</SoundtrackTag>
 		</Row>
@@ -124542,7 +124542,7 @@ Fruitstrike
 			<AlphaIconAtlas>AM_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>GAUL_MAP.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_GAUL_DAWN_OF_MAN</DawnOfManQuote>
-			<DawnOfManImage>GAUL_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_GAUL</DawnOfManAudio>
 			<SoundtrackTag>France</SoundtrackTag>
 		</Row>
@@ -124565,7 +124565,7 @@ Fruitstrike
 			<AlphaIconAtlas>AM_CIV_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>PHOENICIAN_MAP.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_PHOENICIAN_DAWN_OF_MAN</DawnOfManQuote>
-			<DawnOfManImage>PHOENICIAN_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_PHOENICIAN</DawnOfManAudio>
 			<SoundtrackTag>India</SoundtrackTag>
 		</Row>
@@ -124588,7 +124588,7 @@ Fruitstrike
 			<AlphaIconAtlas>WALES_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>Urdnot_Wales_Map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_US_WALES_TEXT</DawnOfManQuote>
-			<DawnOfManImage>Urdnot_Wales_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>England</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124610,7 +124610,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_SCOTLAND_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MC_SCOTLAND_Map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_MC_SCOTLAND_TEXT</DawnOfManQuote>
-			<DawnOfManImage>MC_SCOTLAND_DoM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_MC_SCOTLAND</DawnOfManAudio>
 			<SoundtrackTag>England</SoundtrackTag>
 		</Row>
@@ -124633,7 +124633,7 @@ Fruitstrike
 			<AlphaIconAtlas>DMS_IRELAND_OCONNELL_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>Ireland_Collins_Map512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_US_IRELAND_TEXT</DawnOfManQuote>
-			<DawnOfManImage>MichaelCollins_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>England</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124654,7 +124654,7 @@ Fruitstrike
 			<PortraitIndex>0</PortraitIndex>
 			<AlphaIconAtlas>UC_TURKEY_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>TurkeyMap.dds</MapImage>
-			<DawnOfManImage>TurkeyDOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_UC_TURKEY</DawnOfManQuote>
 			<SoundtrackTag>Ottomans</SoundtrackTag>
 		</Row>
@@ -124678,7 +124678,7 @@ Fruitstrike
 			<ArtStylePrefix>AFRICAN </ArtStylePrefix>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_MC_KILWA_TEXT</DawnOfManQuote>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_MC_KILWA</DawnOfManAudio>
-			<DawnOfManImage>DOM_Kilwa.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Arabia</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124700,7 +124700,7 @@ Fruitstrike
 			<ArtStyleSuffix>_AFRI</ArtStyleSuffix>
 			<ArtStylePrefix>AFRICAN</ArtStylePrefix>
 			<DawnOfManQuote>TXT_KEY_DOM_DMS_KALEB_AKSUM</DawnOfManQuote>
-			<DawnOfManImage>DMS_DOM_Kaleb.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Arabia</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124722,7 +124722,7 @@ Fruitstrike
 			<ArtStyleSuffix>_AFRI</ArtStyleSuffix>
 			<ArtStylePrefix>AFRICAN</ArtStylePrefix>
 			<DawnOfManQuote>TXT_KEY_CIV5_DOM_MC_ZIMBABWE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Zimbabwe.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Songhai</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124744,7 +124744,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_NEW_ZEALAND_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MC_NEW_ZEALAND_Map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_MC_NEW_ZEALAND_TEXT</DawnOfManQuote>
-			<DawnOfManImage>MC_NEW_ZEALAND_DoM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>England</SoundtrackTag>
 		</Row>
 
@@ -124767,7 +124767,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_POLYNESIA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>Map_MC_MAORI.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_MC_MAORI_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_MC_MAORI.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_MC_MAORI</DawnOfManAudio>
 			<SoundtrackTag>Aztec</SoundtrackTag>
 		</Row>
@@ -124790,7 +124790,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_POLYNESIA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>Map_MC_TONGA.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_MC_TONGA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_MC_TONGA.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_MC_TONGA</DawnOfManAudio>
 			<SoundtrackTag>Aztec</SoundtrackTag>
 		</Row>
@@ -124813,7 +124813,7 @@ Fruitstrike
 			<AlphaIconAtlas>LEU_CHILE_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>ChileMap.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_LEU_CHILE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>ChileDOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Spain</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124835,7 +124835,7 @@ Fruitstrike
 			<AlphaIconAtlas>LEU_BOLIVIA_BELZU_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>BoliviaMap.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_LEU_BOLIVIA_BELZU_TEXT</DawnOfManQuote>
-			<DawnOfManImage>BoliviaDOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Brazil</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124855,7 +124855,7 @@ Fruitstrike
 			<PortraitIndex>0</PortraitIndex>
 			<AlphaIconAtlas>UC_BATISTA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>CubaMap.dds</MapImage>
-			<DawnOfManImage>FidelDom.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_CL_UC_CUBA</DawnOfManQuote>
 			<DawnOfManAudio></DawnOfManAudio>
 			<SoundtrackTag>Brazil</SoundtrackTag>
@@ -124879,7 +124879,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_OMAN_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MC_Oman_Map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_MC_OMAN_TEXT</DawnOfManQuote>
-			<DawnOfManImage>MC_Oman_DoM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Arabia</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124901,7 +124901,7 @@ Fruitstrike
 			<AlphaIconAtlas>UAE_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>UAE_map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_UAE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>UAE_DoM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Arabia</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124924,7 +124924,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_LITE_MOORS_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MC_LITE_MoorsMap_512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_MOOR_TEXT</DawnOfManQuote>
-			<DawnOfManImage>AbdArRahmanIII_DOM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Morocco</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124946,7 +124946,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_NABATEA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>NabateaMap512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DOM_MC_NABATEA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Aretas.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Arabia</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124968,7 +124968,7 @@ Fruitstrike
 			<AlphaIconAtlas>CB_AGUINALDOPH_ALPHA</AlphaIconAtlas>
 			<MapImage>aguinaldomap.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_CB_AGUINALDOPH_TEXT</DawnOfManQuote>
-			<DawnOfManImage>aguinaldodom.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Spain</SoundtrackTag>
 		</Row>
 		<Row>
@@ -124990,7 +124990,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_INDIA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MC_MAURYA_Map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_MC_MAURYA_TEXT</DawnOfManQuote>
-			<DawnOfManImage>MC_MAURYA_DoM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_MC_MAURYA</DawnOfManAudio>
 			<SoundtrackTag>India</SoundtrackTag>
 		</Row>
@@ -125013,7 +125013,7 @@ Fruitstrike
 			<AlphaIconAtlas>MC_INDIA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MC_MUGHAL_Map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_MYSORE_TEXT</DawnOfManQuote>
-			<DawnOfManImage>MC_MUGHAL_DoM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_MC_MUGHAL</DawnOfManAudio>
 			<SoundtrackTag>India</SoundtrackTag>
 		</Row>
@@ -125036,7 +125036,7 @@ Fruitstrike
 			<AlphaIconAtlas>SWISS_FLAG</AlphaIconAtlas> 
 			<MapImage>DufourSwissMap.dds</MapImage> 
 			<DawnOfManQuote>TXT_KEY_CIV_SWISS_PEDIA_TEXT_1</DawnOfManQuote> 
-			<DawnOfManImage>DufourSwissDOM.dds</DawnOfManImage> 
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage> 
 		</Row>
 		<Row>
 			<ID>108</ID>
@@ -125057,7 +125057,7 @@ Fruitstrike
 			<AlphaIconAtlas>CALIFORNIA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapAmerica512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_UNITEDSTATES_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Washington.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 		</Row>
 	</Civilizations>
 
@@ -317757,7 +317757,7 @@ Fruitstrike
 			<AlphaIconAtlas>PRC_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapChina512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV_PRC_DAWN_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Wu.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 		</Row>
 	</Civilizations>
 
@@ -319189,7 +319189,7 @@ Fruitstrike
 			<AlphaIconAtlas>ANGLICAN_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>MapEngland512.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV_ANGLICAN_DAWN_TEXT</DawnOfManQuote>
-			<DawnOfManImage>DOM_Elizabeth.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>England</SoundtrackTag>
 		</Row>
 	</Civilizations>
@@ -320273,7 +320273,7 @@ Fruitstrike
 			<AlphaIconAtlas>CIV_COLOR_ATLAS_ROC_QUEBEC_ALPHA</AlphaIconAtlas>
 			<MapImage>generic_map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ROC_QUEBEC_TEXT</DawnOfManQuote>
-			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_GREECE</DawnOfManAudio>
 			<SoundtrackTag>Greece</SoundtrackTag>
 		</Row>
