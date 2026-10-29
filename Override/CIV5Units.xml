@@ -76007,8 +76007,8 @@ Fruitstrike
 			<ID>200</ID>
 			<Type>BUILDING_BARAY</Type>
 			<Description>TXT_KEY_BUILDING_BARAY</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_AQUEDUCT_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_AQUEDUCT_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_BUILDING_BARAY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_BARAY_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_BARAY_HELP</Help>
 			<GoldMaintenance>0</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
@@ -77505,8 +77505,8 @@ Fruitstrike
 			<ID>212</ID>
 			<Type>BUILDING_TIMMYS</Type>
 			<Description>TXT_KEY_BUILDING_TIMMYS_DESC</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_STOCK_EXCHANGE_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_CIV5_BUILDINGS_STOCK_EXCHANGE_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_BUILDING_TIMMYS_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_TIMMYS_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_TIMMYS_HELP</Help>
 			<GoldMaintenance>0</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
@@ -77778,7 +77778,7 @@ Fruitstrike
 			<ID>214</ID>
 			<Type>BUILDING_SLAVE</Type>
 			<Description>TXT_KEY_BUILDING_SLAVE</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_CARAVANSARY_TEXT</Civilopedia>
+			<Civilopedia>TXT_KEY_BUILDING_SLAVE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SLAVE_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_SLAVE_HELP</Help>
 			<GoldMaintenance>0</GoldMaintenance>
@@ -79003,7 +79003,7 @@ Fruitstrike
 			<ID>223</ID>
 			<Type>BUILDING_JARLIQ</Type>
 			<Description>TXT_KEY_BUILDING_JARLIQ</Description>
-			<Civilopedia>TXT_KEY_BUILDING_MARKET_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_BUILDING_JARLIQ_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MARKET_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_JARLIQ_HELP</Help>
 			<GoldMaintenance>0</GoldMaintenance>
@@ -79140,8 +79140,8 @@ Fruitstrike
 			<ID>224</ID>
 			<Type>BUILDING_OUTREMER</Type>
 			<Description>TXT_KEY_BUILDING_OUTREMER</Description>
-			<Civilopedia>TXT_KEY_BUILDING_COURTHOUSE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_COURTHOUSE_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_BUILDING_OUTREMER_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_OUTREMER_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_OUTREMER_HELP</Help>
 			<GoldMaintenance>0</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
@@ -80228,10 +80228,8 @@ Fruitstrike
 			<ID>232</ID> 
 			<Type>BUILDING_ODEON</Type> 
 			<Description>TXT_KEY_BUILDING_ODEON</Description> 
-			<Civilopedia>
-			TXT_KEY_CIV5_BUILDINGS_AMPHITHEATER_TEXT</Civilopedia> 
-			<Strategy>
-			TXT_KEY_BUILDING_AMPHITHEATER_STRATEGY</Strategy> | <Help>TXT_KEY_BUILDING_ODEON_HELP</Help>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_AMPHITHEATER_TEXT</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_AMPHITHEATER_STRATEGY</Strategy> | <Help>TXT_KEY_BUILDING_ODEON_HELP</Help>
 			<GoldMaintenance>
 			0</GoldMaintenance> 
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
@@ -80966,8 +80964,8 @@ Fruitstrike
 			<ID>237</ID>
 			<Type>BUILDING_GEMCUTTER</Type>
 			<Description>TXT_KEY_BUILDING_GEMCUTTER</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MINT_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_BUILDING_GEMCUTTER_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_GEMCUTTER_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_GEMCUTTER_HELP</Help>
 			<GoldMaintenance>1</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
@@ -81102,8 +81100,8 @@ Fruitstrike
 			<ID>238</ID>
 			<Type>BUILDING_TEXTILE</Type>
 			<Description>TXT_KEY_BUILDING_TEXTILE</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MINT_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_BUILDING_TEXTILE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_TEXTILE_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_TEXTILE_HELP</Help>
 			<GoldMaintenance>2</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
@@ -81238,8 +81236,8 @@ Fruitstrike
 			<ID>239</ID>
 			<Type>BUILDING_CENSER</Type>
 			<Description>TXT_KEY_BUILDING_CENSER</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MINT_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_BUILDING_CENSER_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_CENSER_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_CENSER_HELP</Help>
 			<GoldMaintenance>1</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
@@ -81374,8 +81372,8 @@ Fruitstrike
 			<ID>240</ID>
 			<Type>BUILDING_BREWERY</Type>
 			<Description>TXT_KEY_BUILDING_BREWERY</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MINT_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_BUILDING_BREWERY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_BREWERY_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_BREWERY_HELP</Help>
 			<GoldMaintenance>0</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
@@ -81510,8 +81508,8 @@ Fruitstrike
 			<ID>241</ID>
 			<Type>BUILDING_GROCER</Type>
 			<Description>TXT_KEY_BUILDING_GROCKER</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MINT_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_BUILDING_GROCER_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_GROCER_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_GROCKER_HELP</Help>
 			<GoldMaintenance>1</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
@@ -81646,8 +81644,8 @@ Fruitstrike
 			<ID>242</ID>
 			<Type>BUILDING_REFINERY</Type>
 			<Description>TXT_KEY_BUILDING_REFINERY</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MINT_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_BUILDING_REFINERY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_REFINERY_STRATEGY</Strategy>
 			<Help>TXT_KEY_BUILDING_REFINERY_HELP</Help>
 			<GoldMaintenance>0</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
@@ -84092,8 +84090,8 @@ Fruitstrike
 			<Type>BUILDING_ISRAEL_STABLE</Type>
 			<Help>TEXT_KEY_ISRAEL_STABLE_HELP</Help>
 			<Description>TEXT_KEY_ISRAEL_STABLE</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_TEMPLE_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_TEMPLE_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_BUILDING_ISRAEL_STABLE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_ISRAEL_STABLE_STRATEGY</Strategy>
 			<GoldMaintenance>1</GoldMaintenance>
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
 			<TeamShare>false</TeamShare>
@@ -320118,26 +320116,6 @@ Fruitstrike
 	</Building_ResourceYieldChanges>
 
 	<Building_LocalResourceOrs>
-		<Row>
-			<BuildingType>BUILDING_CABANE</BuildingType>
-			<ResourceType>RESOURCE_WINE</ResourceType>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CABANE</BuildingType>
-			<ResourceType>RESOURCE_SALT</ResourceType>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CABANE</BuildingType>
-			<ResourceType>RESOURCE_COFFEE</ResourceType>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CABANE</BuildingType>
-			<ResourceType>RESOURCE_TEA</ResourceType>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_CABANE</BuildingType>
-			<ResourceType>RESOURCE_SUGAR</ResourceType>
-		</Row>
 	</Building_LocalResourceOrs>
 
 	<Building_ImprovementYieldChanges>

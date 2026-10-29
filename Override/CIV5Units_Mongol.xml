@@ -144388,13 +144388,81 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Cabane à Sucre</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CABANE_HELP">
-      <Text>Unique building for Quebec. Available at Engineering instead of Education. In addition to the usual effects of a Brewery, it provides +1 [ICON_HAPPINESS_1] Happiness, and gives the following bonuses:[NEWLINE][ICON_BULLET][ICON_RES_WINE] Wine: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_COFFEE] Coffee: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_TEA] Tea: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_SUGAR] Sugar: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_SALT] Salt: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]Lumbermills: +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold[NEWLINE][NEWLINE]Requires a Lumbermill in the city to build, and at least one of these resources improved.</Text>
+      <Text>Unique building for Quebec. Available at Engineering instead of Education. In addition to the usual effects of a Brewery, it provides +1 [ICON_HAPPINESS_1] Happiness, and gives the following bonuses:[NEWLINE][ICON_BULLET][ICON_RES_WINE] Wine: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_COFFEE] Coffee: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_TEA] Tea: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_SUGAR] Sugar: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_SALT] Salt: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]Lumbermills: +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold[NEWLINE][NEWLINE]Requires a Lumbermill in the city to build.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CABANE_STRATEGY">
       <Text>The Cabane à Sucre pays a forested city for the Lumbermills it already works, and for the luxuries it has improved.</Text>
     </Row>
 	<Row Tag="TXT_KEY_BUILDING_CABANE_PEDIA">
       <Text>Every spring, when the nights still freeze and the days run warm, the sap rises in Quebec's maple stands and the sugar shacks open. The technique was learned from the First Nations of the St. Lawrence, who tapped the trees and reduced the sap long before the French arrived, and by the eighteenth century the sugaring-off was a fixed point in the colonial year. A cabane a sucre is a plain building out in the bush where the sap is boiled over a long fire; it takes some forty litres of it to make one litre of syrup, which is why the work has always been done in the woods rather than carried home.[NEWLINE][NEWLINE]What began as a chore became an institution. Families and then whole parishes came out for the boiling, and the shacks grew tables, then kitchens, then dance floors, serving pea soup, beans, ham and eggs poached in syrup, finished with tire sur la neige, hot syrup poured on clean snow and wound onto a stick. Quebec now makes the great majority of the world's maple syrup, held in such quantity that the producers keep a strategic reserve against bad years, and the sugar shack remains the place where the province entertains itself at the end of winter.</Text>
+    </Row>
+
+	<!-- Buildings that were pointing at another building's Civilopedia entry -->
+	<Row Tag="TXT_KEY_BUILDING_BREWERY_PEDIA">
+      <Text>Brewing is older than writing, and for most of that history it was housework: a household ration of weak beer, brewed at home, safer than the water. It left the house in the monasteries, whose brethren brewed at a scale that would feed travellers and sell the surplus, and whose rules about what might go into the pot became the first quality law. By the late Middle Ages brewing had passed to guilds and then to merchants, and the taxes levied on beer, wine, coffee, tea, sugar and salt had become one of the most dependable revenues a state could collect. Wars have been funded on drink and seasoning, and a few have been started by taxing them.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_BREWERY_STRATEGY">
+      <Text>The Brewery turns a city's drink and spice luxuries into Gold. Build it where Wine, Coffee, Tea, Sugar or Salt is already improved.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_CENSER_PEDIA">
+      <Text>A censer is a vessel for burning incense, swung on chains or set before an altar, and almost every religion has found a use for one. The resins it burns - frankincense and myrrh above all - grow in a narrow band of arid country, and the caravan routes that carried them north out of Arabia made cities rich along their whole length. Rome is said to have burned a year's harvest at a single imperial funeral. Where the smoke was valuable the vessels became valuable too, worked in bronze, silver and gold, and the censer maker's craft sat somewhere between the goldsmith's and the priest's.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_CENSER_STRATEGY">
+      <Text>The Censer Maker turns Incense, Tobacco and Perfume into Culture. Build it in a city working those luxuries.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_GEMCUTTER_PEDIA">
+      <Text>A rough gem is a dull pebble. Everything that makes it worth anything is done by the cutter, who reads the stone for its grain and its flaws and then grinds away most of its weight to get at the light inside. For most of history that meant polishing and shaping; the faceted cuts that make a diamond blaze are a late invention, worked out in Europe over the fifteenth and sixteenth centuries. The trade concentrated in a handful of towns that have held it for centuries - Antwerp, Jaipur, Idar-Oberstein - because the skill is passed hand to hand, and a cutter's reputation is worth more than the stone on the bench.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_GEMCUTTER_STRATEGY">
+      <Text>The Gemcutter turns Jade, Gems, Lapis Lazuli and Amber into Culture. Build it in a city working those luxuries.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_GROCER_PEDIA">
+      <Text>The grocer took his name from dealing in gross - by the whole sack and barrel rather than the handful - and in medieval London the Worshipful Company of Grocers held the right to weigh and inspect the spices coming into the city. That was a serious power. Pepper, cloves and nutmeg arrived from the far side of the world through a chain of intermediaries that fleets were later built to break, and whoever certified their weight stood at the end of it. The sack-and-barrel trade became the corner shop, then the supermarket, but the grocer's original business is unchanged: bringing distant food within reach of an ordinary kitchen.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_GROCER_STRATEGY">
+      <Text>The Grocer turns a city's food luxuries into Food. Build it where Truffles, Citrus, Olives, Coconuts, Cocoa or Spices are improved.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_REFINERY_PEDIA">
+      <Text>Crude oil out of the ground is nearly useless. A refinery heats it and separates it by weight: the lightest fractions off the top as gases and petrol, then kerosene, then diesel and fuel oils, with tar and asphalt left in the bottom of the column. The first refineries were built for kerosene, to light lamps, and petrol was a dangerous by-product they struggled to get rid of; the motor car reversed that within a generation. Cracking, which breaks heavy molecules into light ones, let refiners choose what to make rather than take what the crude gave them, and turned the refinery into the heart of an industrial economy.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_REFINERY_STRATEGY">
+      <Text>The Oil Refinery turns an improved source of Oil into Production and Gold. Build it in a city with Oil in its borders.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_TEXTILE_PEDIA">
+      <Text>Spinning and weaving were the great domestic labours, done by hand in every household that wore clothes, and the first industry to be taken out of the home and put under one roof with a water wheel to drive it. The mills that followed set the pattern for everything industrial after them: the working day measured by a bell, the division of a craft into a hundred repeated motions, towns that existed because a river fell fast enough to turn a wheel. They also set the pattern for the resistance, from machine breaking to the first factory acts, and the cloth they produced reached markets on the other side of the world.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_TEXTILE_STRATEGY">
+      <Text>The Textile Mill turns Dyes, Furs, Silk and Cotton into Production. Build it in a city working those luxuries.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_ISRAEL_STABLE_PEDIA">
+      <Text>A yeshiva is a house of study, where students work through the Talmud in pairs, arguing a passage aloud until it gives way. The great academies of Sura and Pumbedita in Babylonia held that tradition for centuries after the Second Temple fell, and their rulings travelled wherever Jewish communities had settled. The model was rebuilt in eastern Europe, at Volozhin and the yeshivas that followed it, and carried from there to Jerusalem and New York. What is learned in one is less a body of doctrine than a method: no text is read alone, and no reading is settled until it has survived an argument.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_ISRAEL_STABLE_STRATEGY">
+      <Text>The Yeshiva feeds a city from its herds and draws Faith from them. It needs no improved pasture, so it can be built early.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_OUTREMER_PEDIA">
+      <Text>Outremer - overseas - was what the French called the crusader states strung along the Levantine coast, four principalities holding a thin strip of land between the sea and the desert for the better part of two centuries. They survived on trade as much as on arms. The caravan roads from Damascus and the Red Sea ended at their ports, where Italian merchants were waiting, and the sugar, spices, glass and cotton that passed through made some of their lords far richer than their holdings in Europe. The settlers who stayed long enough took on the dress, the food and the building styles of the country, to the dismay of every new arrival from home.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_OUTREMER_STRATEGY">
+      <Text>The Outremer earns Culture and Faith alongside the Caravansary's trade. Build it in a city on your trade routes.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_SLAVE_PEDIA">
+      <Text>The Kingdom of Kongo met Portugal as a diplomatic equal in the 1480s, exchanged embassies with Lisbon and Rome, and adopted Christianity at its court. Within a generation that relationship had been bent almost entirely towards one commodity. Slaving raids on Kongo's frontiers, and eventually within it, fed the plantations of Brazil and the Caribbean; King Afonso I wrote to Lisbon in 1526 protesting that his kingdom was being emptied of its people and asking that the trade be stopped, and was ignored. The markets where captives were assembled and sold made particular towns wealthy and ruined the country they stood in, and the kingdom that had dealt with Europe on its own terms was broken by the traffic within two hundred years.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_TIMMYS_PEDIA">
+      <Text>Tim Horton was a defenceman who won four Stanley Cups with Toronto and opened a coffee and doughnut shop in Hamilton in 1964 as something to fall back on. He died in a car crash ten years later, by which time his partner Ron Joyce was buying out the family's share and turning forty shops into a national habit. There are now more of them in Canada than any other restaurant, in towns too small to hold anything else, and the country orders in a dialect of its own - a double-double, a box of Timbits, a large regular. Few national institutions are so thoroughly a matter of routine.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_TIMMYS_STRATEGY">
+      <Text>Tim Horton's banks a city's Gold and draws Culture from its rivers. Build it in a river city with a Market.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_BARAY_PEDIA">
+      <Text>A baray is a reservoir, built up rather than dug out: four earth embankments raised on the plain and filled, with a temple on an island at the centre. The Khmer built them on a scale nothing else in the medieval world approached - the West Baray at Angkor is eight kilometres long and still holds water after nine hundred years. What they were for is argued over to this day. They fed irrigation works and carried the city through the dry months, and they also stood for the ocean surrounding the world mountain, which is where the temple at the centre came in. A king who could command one was demonstrating both at once.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_JARLIQ_PEDIA">
+      <Text>A jarliq was a decree of the khan, written out, sealed and binding on everyone it reached. The Golden Horde ran a vast and mostly unsupervised territory on them: charters of appointment for subject princes, grants of safe conduct along the trade roads, and the exemptions from tax and requisition that the Russian church held for two centuries and guarded carefully. A merchant carrying the right jarliq could cross the steppe under the khan's protection, and a prince without one had no title worth anything. The marketplace and the chancery were the same institution here: what moved the caravans was not only the road but the piece of paper that said they could use it.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_BARAY_STRATEGY">
+      <Text>The Baray feeds a city while it grows and speeds its Great People. Build it in a city you mean to make large.</Text>
     </Row>
 	<Row Tag="TXT_KEY_UNIT_CHAMPLAIN">
       <Text>Champlain</Text>
