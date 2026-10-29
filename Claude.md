@@ -243,10 +243,11 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   the team (you first, then living teammates, then anyone else who still has marks or arrows) with a city spot
   count, an arrow count and a Clear button that clears all of
   that player's marks for the team (`{SKP*p}`). Rows are built once per player and only hidden, never
-  destroyed, because Clear rebuilds the panel from inside its own click callback. No toggle (Ashwin,
-  2026-10-29): it shows whenever there are marks or arrows, hidden with none and in the city screen. Mega's
-  "Spots" toggle button was a sixth slot in the minimap column and stuck out above the minimap with the turn
-  timer on.
+  destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Player
+  Indicators panel" checkbox in the map options panel (`UI/MiniMapPanel.*`, `LuaEvents.SnowveSettlePlanPanelToggled`;
+  a sixth button in the minimap column stuck out above the minimap with the turn timer on), saved as
+  `bEnabledSettlePlanPanel` in the `SnowveData` user data, on unless switched off. Hidden with no marks and
+  in the city screen.
 - Highlights: two styles in `UI/Highlights.xml`: `SnowveSettlePlan` (HexContour, width .35, gold
   231,213,0 = COLOR_YIELD_GOLD) and `SnowveSettlePlanFill` (FilledHex, white at alpha 26 = ~10%). That file is
   a copy of EUI's `Core/Highlights.xml` (from `UI_bc1_xits`, a superset of the base game's) plus those styles;
@@ -297,5 +298,5 @@ nine DC45 icons (icon pixels left out); each glyph is drawn at 8x and downscaled
 soft drop shadow. They live in `UI/Art/` because `UI` is one of the package's GameplaySkin directories.
 The hover description is the button's ToolTip: a gold title line, then one sentence.
 `UI/Art/DC45_SnowveHotkeys.dds` (keycaps) and `DC45_SnowveSpots.dds` are currently unused: the hotkey manager is
-a text button in the map options panel and the Player Indicators panel has no toggle, so the strategic view toggle
-keeps its slot beside the minimap and the column stays under the top of the minimap frame (five slots max).
+a text button and the Player Indicators toggle a checkbox in the map options panel, so the strategic view toggle
+keeps its slot beside the minimap and the column stays under the top of the minimap frame.

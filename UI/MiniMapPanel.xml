@@ -48,6 +48,8 @@
                 <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="ShowYield" String="TXT_KEY_MAP_OPTIONS_YIELD_ICONS" />
                 <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="ShowGrid" String="TXT_KEY_MAP_OPTIONS_HEX_GRID" />
                 <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="ShowTrade" String="TXT_KEY_MAP_OPTIONS_TRADE_ROUTES" />
+                <!-- Shows/hides the Player Indicators panel (UI/SnowveSettlePlans). It used to be a "Spots" button in the column beside the minimap, which stuck out above the minimap frame whenever the turn timer button was shown. -->
+                <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="1" ID="ShowSettlePlanPanel" String="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION" ToolTip="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION_TT" />
                 <Box Anchor="C,T" Size="210,1" Color="0,0,0,0" />
             </Stack>
         </Grid>
@@ -108,8 +110,8 @@
 
 	<!-- Round icon buttons above the streamer toggle, placed by LayoutButtonColumn in MiniMapPanel.lua. The textures
 	     (UI/Art/DC45_Snowve*.dds) use the EUI DC45 layout: 45x180, four 45px states stacked (normal, hover, pressed,
-	     disabled), same header as EUI's DC45_*.dds. The hotkey manager is a text button in the map options panel. Keep
-	     the column under the top of the minimap frame (see LayoutButtonColumn). -->
+	     disabled), same header as EUI's DC45_*.dds. The hotkey manager is a text button in the map options panel and the
+	     Player Indicators panel a checkbox there, so the column stays under the top of the minimap frame. -->
 
 	<!-- Opens the map info window (UI/SnowveMapInfo) -->
 	<Button ConsumeMouseOver="1" Anchor="R,B" Offset="346,181" Size="45.45" Texture="DC45_SnowveMapInfo.dds" ID="MapInfoButton" ToolTip="TXT_KEY_SNOWVE_MAPINFO_OPEN_TT" />
