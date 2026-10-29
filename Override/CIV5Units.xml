@@ -311596,9 +311596,9 @@ Fruitstrike
 			<ShowInPedia>true</ShowInPedia>
 			<MoveRate>BIPED</MoveRate>
 			<UnitFlagIconOffset>0</UnitFlagIconOffset>
-			<PortraitIndex>1</PortraitIndex>
-			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
-			<UnitFlagAtlas>ATLAS_RECON</UnitFlagAtlas>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>RECON_CORPS_ATLAS</IconAtlas>
+			<UnitFlagAtlas>RECON_CORPS_FLAG</UnitFlagAtlas>
 		</Row>
 		<Row>
 			<Type>UNIT_BURMA_SETTLER</Type>
@@ -311689,6 +311689,52 @@ Fruitstrike
 			<UnitFlagAtlas>ATLAS_RECON</UnitFlagAtlas>
 		</Row>
 	</Units>
+
+	<!-- Recon Corps portrait and flag (combat engineer digging; engineer castle flag) -->
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>RECON_CORPS_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ReconCorpsAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RECON_CORPS_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>ReconCorpsAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RECON_CORPS_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>ReconCorpsAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RECON_CORPS_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ReconCorpsAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RECON_CORPS_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ReconCorpsAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>RECON_CORPS_FLAG</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ReconCorpsFlag32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
 
 	<Table name="Victories">
 		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
