@@ -207491,7 +207491,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ALEXANDER</Description>
 			<Civilopedia>TXT_KEY_LEADER_ALEXANDER_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ALEXANDER</CivilopediaTag>
-			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>8</VictoryCompetitiveness>
 			<WonderCompetitiveness>7</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
@@ -207516,7 +207516,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ASKIA</Description>
 			<Civilopedia>TXT_KEY_LEADER_ASKIA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ASKIA</CivilopediaTag>
-			<ArtDefineTag>Askia_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>8</WonderCompetitiveness>
 			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
@@ -207541,7 +207541,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_AUGUSTUS</Description>
 			<Civilopedia>TXT_KEY_LEADER_AUGUSTUS_CAESAR_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_AUGUSTUS</CivilopediaTag>
-			<ArtDefineTag>Augustus_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>8</MinorCivCompetitiveness>
@@ -207589,7 +207589,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_BISMARCK</Description>
 			<Civilopedia>TXT_KEY_LEADER_BISMARCK_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BISMARCK</CivilopediaTag>
-			<ArtDefineTag>Bismark_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
@@ -207614,7 +207614,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_CATHERINE</Description>
 			<Civilopedia>TXT_KEY_LEADER_CATHERINE_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CATHERINE</CivilopediaTag>
-			<ArtDefineTag>Catherine_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>7</WonderCompetitiveness>
 			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
@@ -207639,7 +207639,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_DARIUS</Description>
 			<Civilopedia>TXT_KEY_LEADER_DARIUS_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_DARIUS</CivilopediaTag>
-			<ArtDefineTag>Darius_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
@@ -207664,7 +207664,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ELIZABETH</Description>
 			<Civilopedia>TXT_KEY_LEADER_ELIZABETH_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ELIZABETH</CivilopediaTag>
-			<ArtDefineTag>Elizabeth_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>8</MinorCivCompetitiveness>
@@ -207689,7 +207689,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_GANDHI</Description>
 			<Civilopedia>TXT_KEY_LEADER_GANDHI_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_GANDHI</CivilopediaTag>
-			<ArtDefineTag>Gandhi_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>2</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
@@ -207714,7 +207714,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_HARUN</Description>
 			<Civilopedia>TXT_KEY_LEADER_HARUN_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_HARUN</CivilopediaTag>
-			<ArtDefineTag>Al_Rashid_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>4</VictoryCompetitiveness>
 			<WonderCompetitiveness>7</WonderCompetitiveness>
 			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
@@ -207739,7 +207739,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_HIAWATHA</Description>
 			<Civilopedia>TXT_KEY_LEADER_HIAWATHA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_HIAWATHA</CivilopediaTag>
-			<ArtDefineTag>Hiawatha_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>3</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
@@ -207764,7 +207764,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MONTEZUMA</Description>
 			<Civilopedia>TXT_KEY_LEADER_MONTEZUMA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_MONTEZUMA</CivilopediaTag>
-			<ArtDefineTag>Montezuma_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>2</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -207789,7 +207789,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_NAPOLEON</Description>
 			<Civilopedia>TXT_KEY_LEADER_NAPOLEON_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_NAPOLEON</CivilopediaTag>
-			<ArtDefineTag>Napoleon_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>8</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
@@ -207814,7 +207814,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ODA_NOBUNAGA</Description>
 			<Civilopedia>TXT_KEY_LEADER_ODA_NOBUNAGA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ODA</CivilopediaTag>
-			<ArtDefineTag>OdaNobunaga_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -207839,7 +207839,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_RAMESSES</Description>
 			<Civilopedia>TXT_KEY_LEADER_RAMESSES_II_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_RAMESSES</CivilopediaTag>
-			<ArtDefineTag>Ramesses_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>4</VictoryCompetitiveness>
 			<WonderCompetitiveness>9</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -207864,7 +207864,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_RAMKHAMHAENG</Description>
 			<Civilopedia>TXT_KEY_LEADER_RAMKHAMHAENG_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_RAMKHAMHAENG</CivilopediaTag>
-			<ArtDefineTag>Ramkhamaeng_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>3</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
@@ -207889,7 +207889,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_SULEIMAN</Description>
 			<Civilopedia>TXT_KEY_LEADER_SULEIMAN_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_SULEIMAN</CivilopediaTag>
-			<ArtDefineTag>Sulieman_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -207914,7 +207914,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_WASHINGTON</Description>
 			<Civilopedia>TXT_KEY_LEADER_WASHINGTON_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_GEORGE</CivilopediaTag>
-			<ArtDefineTag>Washington_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>4</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -207939,7 +207939,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_WU_ZETIAN</Description>
 			<Civilopedia>TXT_KEY_LEADER_WU_ZETIAN_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_WUZETIAN</CivilopediaTag>
-			<ArtDefineTag>Wu_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>3</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
@@ -207964,7 +207964,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_GENGHIS_KHAN</Description>
 			<Civilopedia>TXT_KEY_LEADER_GENGHIS_KHAN_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIV5_GENGHIS</CivilopediaTag>
-			<ArtDefineTag>Genghis_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>8</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
@@ -207990,7 +207990,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ISABELLA</Description>
 			<Civilopedia>TXT_KEY_LEADER_ISABELLA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIV5_ISABELLA</CivilopediaTag>
-			<ArtDefineTag>Isabella_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
@@ -208016,7 +208016,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_PACHACUTI</Description>
 			<Civilopedia>TXT_KEY_LEADER_PACHACUTI_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIV5_PACHACUTI</CivilopediaTag>
-			<ArtDefineTag>Inca_Pachacuti_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>7</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
@@ -208042,7 +208042,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_KAMEHAMEHA</Description>
 			<Civilopedia>TXT_KEY_LEADER_KAMEHAMEHA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIV5_KAMEHAMEHA</CivilopediaTag>
-			<ArtDefineTag>Polynesia_Kamehameha_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>3</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208068,7 +208068,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_HARALD</Description>
 			<Civilopedia>TXT_KEY_LEADER_HARALD_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIV5_HARALD</CivilopediaTag>
-			<ArtDefineTag>Denmark_Bluetooth_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>3</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208094,7 +208094,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_SEJONG</Description>
 			<Civilopedia>TXT_KEY_LEADER_SEJONG_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIV5_SEJONG</CivilopediaTag>
-			<ArtDefineTag>Korea_Sejong_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
@@ -208120,7 +208120,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_NEBUCHADNEZZAR</Description>
 			<Civilopedia>TXT_KEY_LEADER_NEBUCHADNEZZAR_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIV5_NEBUCHADNEZZAR</CivilopediaTag>
-			<ArtDefineTag>NEBUCHADNEZZAR_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>8</WonderCompetitiveness>
 			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
@@ -208146,7 +208146,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ATTILA</Description>
 			<Civilopedia>TXT_KEY_LEADER_ATTILA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ATTILA</CivilopediaTag>
-			<ArtDefineTag>Huns_Attila_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
@@ -208172,7 +208172,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_BOUDICCA</Description>
 			<Civilopedia>TXT_KEY_LEADER_BOUDICCA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BOUDICCA</CivilopediaTag>
-			<ArtDefineTag>Celts_Boudicca_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208198,7 +208198,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_DIDO</Description>
 			<Civilopedia>TXT_KEY_LEADER_DIDO_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_DIDO</CivilopediaTag>
-			<ArtDefineTag>Carthage_Dido.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208224,7 +208224,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_GUSTAVUS_ADOLPHUS</Description>
 			<Civilopedia>TXT_KEY_LEADER_GUSTAVUS_ADOLPHUS_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_GUSTAVUS_ADOLPHUS</CivilopediaTag>
-			<ArtDefineTag>Sweden_Gustavus_Adolphus_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>4</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208250,7 +208250,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MARIA</Description>
 			<Civilopedia>TXT_KEY_LEADER_MARIA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_MARIA</CivilopediaTag>
-			<ArtDefineTag>Austria_Maria_Theresa_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>4</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>8</MinorCivCompetitiveness>
@@ -208276,7 +208276,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_PACAL</Description>
 			<Civilopedia>TXT_KEY_LEADER_PACAL_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_PACAL</CivilopediaTag>
-			<ArtDefineTag>Maya_Pacal_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>7</WonderCompetitiveness>
 			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
@@ -208302,7 +208302,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_THEODORA</Description>
 			<Civilopedia>TXT_KEY_LEADER_THEODORA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_THEODORA</CivilopediaTag>
-			<ArtDefineTag>Byzantium_Theodora_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>7</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -208328,7 +208328,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_SELASSIE</Description>
 			<Civilopedia>TXT_KEY_LEADER_SELASSIE_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_SELASSIE</CivilopediaTag>
-			<ArtDefineTag>Ethiopia_Selassie_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>3</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
@@ -208354,7 +208354,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_WILLIAM</Description>
 			<Civilopedia>TXT_KEY_LEADER_WILLIAM_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_WILLIAM</CivilopediaTag>
-			<ArtDefineTag>Netherlands_William_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -208380,7 +208380,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_AHMAD_ALMANSUR</Description>
 			<Civilopedia>TXT_KEY_LEADER_AHMAD_ALMANSUR_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_AHMAD_ALMANSUR</CivilopediaTag>
-			<ArtDefineTag>Morocco_Almansur_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208406,7 +208406,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ASHURBANIPAL</Description>
 			<Civilopedia>TXT_KEY_LEADER_ASHURBANIPAL_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ASHURBANIPAL</CivilopediaTag>
-			<ArtDefineTag>Assyria_Ashurbanipal_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
@@ -208432,7 +208432,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_CASIMIR</Description>
 			<Civilopedia>TXT_KEY_LEADER_CASIMIR_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CASIMIR</CivilopediaTag>
-			<ArtDefineTag>Poland_Casimir_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -208458,7 +208458,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ENRICO_DANDOLO</Description>
 			<Civilopedia>TXT_KEY_LEADER_ENRICO_DANDOLO_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ENRICO_DANDOLO</CivilopediaTag>
-			<ArtDefineTag>Venice_Dandolo_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
@@ -208484,7 +208484,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_GAJAH_MADA</Description>
 			<Civilopedia>TXT_KEY_LEADER_GAJAH_MADA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_GAJAH_MADA</CivilopediaTag>
-			<ArtDefineTag>Indonesia_Gajah_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208510,7 +208510,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MARIA_I</Description>
 			<Civilopedia>TXT_KEY_LEADER_MARIA_I_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_MARIA_I</CivilopediaTag>
-			<ArtDefineTag>Portugal_Maria_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -208536,7 +208536,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_PEDRO</Description>
 			<Civilopedia>TXT_KEY_LEADER_PEDRO_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_PEDRO</CivilopediaTag>
-			<ArtDefineTag>Brazil_Pedro_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208562,7 +208562,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_POCATELLO</Description>
 			<Civilopedia>TXT_KEY_LEADER_POCATELLO_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_POCATELLO</CivilopediaTag>
-			<ArtDefineTag>Shoshone_Pocatello_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208588,7 +208588,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_SHAKA</Description>
 			<Civilopedia>TXT_KEY_LEADER_SHAKA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_SHAKA</CivilopediaTag>
-			<ArtDefineTag>Zulu_Shaka_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>8</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208614,7 +208614,7 @@ Fruitstrike
 			<Description>TXT_KEY_MEDIEVAL_SCENARIO_LEADER_ASKIA</Description>
 			<Civilopedia>TXT_KEY_MEDIEVAL_SCENARIO_LEADER_SALADIN_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_MEDIEVAL_SCENARIO_LEADER_SALADIN</CivilopediaTag>
-			<ArtDefineTag>Ayyubids_Leaderhead.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208639,7 +208639,7 @@ Fruitstrike
 			<Description>TXT_KEY_SCRAMBLE_AFRICA_LEADER_PEDRO</Description>
 			<Civilopedia>TXT_KEY_SCRAMBLE_AFRICA_LEADER_PEDRO</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_NAPOLEON</CivilopediaTag>
-			<ArtDefineTag>Albert_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>8</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
@@ -208664,7 +208664,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_PAUL</Description>
 			<Civilopedia>TXT_KEY_SCRAMBLE_AFRICA_LEADER_WASHINGTON</Civilopedia>
 			<CivilopediaTag>TXT_KEY_SCRAMBLE_AFRICA_LEADER_WASHINGTON</CivilopediaTag>
-			<ArtDefineTag>Brazil_Pedro_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208689,7 +208689,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ASPARUKH</Description>
 			<Civilopedia>TXT_KEY_LEADER_ASPARUKH_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ASPARUKH</CivilopediaTag>
-			<ArtDefineTag>Bulgaria_Leader_Scene_LS_Mod.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -208714,7 +208714,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_VITTORIO</Description>
 			<Civilopedia>TXT_KEY_LEADER_ENRICO_DANDOLO_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ENRICO_DANDOLO</CivilopediaTag>
-			<ArtDefineTag>Tarcisio_VEIII_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
@@ -208739,7 +208739,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ARTAXIAS</Description>
 			<Civilopedia>TXT_KEY_LEADER_ASHURBANIPAL_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ASHURBANIPAL</CivilopediaTag>
-			<ArtDefineTag>Tiridates_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
@@ -208764,7 +208764,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_TIMUR</Description>
 			<Civilopedia>TXT_KEY_SCRAMBLE_AFRICA_LEADER_WASHINGTON</Civilopedia>
 			<CivilopediaTag>TXT_KEY_SCRAMBLE_AFRICA_LEADER_WASHINGTON</CivilopediaTag>
-			<ArtDefineTag>Timurids_Leader_Scene_Mod.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208789,7 +208789,7 @@ Fruitstrike
 			<Description>TXT_KEY_1066_SCENARIO_LEADER_NAPOLEON</Description>
 			<Civilopedia>TXT_KEY_1066_SCENARIO_LEADER_WILLIAM</Civilopedia>
 			<CivilopediaTag>TXT_KEY_1066_SCENARIO_LEADER_WILLIAM</CivilopediaTag>
-			<ArtDefineTag>Conqueror_Scenario_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
@@ -208814,7 +208814,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_SITTINGBULL</Description>
 			<Civilopedia>TXT_KEY_LEADER_POCATELLO_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_POCATELLO</CivilopediaTag>
-			<ArtDefineTag>SiouxLeaderScene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208839,7 +208839,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_GILGAMMESH</Description>
 			<Civilopedia>TXT_KEY_WONDER_SCENARIO_LEADER_GILGAMESH_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ASHURBANIPAL</CivilopediaTag>
-			<ArtDefineTag>Sumeria_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
@@ -208864,7 +208864,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_TRUNG</Description>
 			<Civilopedia>TXT_KEY_LEADER_GAJAH_MADA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_GAJAH_MADA</CivilopediaTag>
-			<ArtDefineTag>Trung_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -208889,7 +208889,7 @@ Fruitstrike
 			<Description>TXT_KEY_WONDER_SCENARIO_LEADER_SULEIMAN</Description>
 			<Civilopedia>TXT_KEY_WONDER_SCENARIO_LEADER_MUWATALLIS_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_WONDER_SCENARIO_LEADER_MUWATALLIS</CivilopediaTag>
-			<ArtDefineTag>Sulieman_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -208914,7 +208914,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_VYTAU</Description>
 			<Civilopedia>TXT_KEY_LEADER_CASIMIR_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CASIMIR</CivilopediaTag>
-			<ArtDefineTag>Lithuania_Leader_Scene_LS_Mod.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -208939,7 +208939,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_SURYA</Description>
 			<Civilopedia>TXT_KEY_LEADER_RAMKHAMHAENG_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_RAMKHAMHAENG</CivilopediaTag>
-			<ArtDefineTag>Champa_Leader_Scene_Mod.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>3</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
@@ -208964,7 +208964,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ENRICO_DANDOLO</Description>
 			<Civilopedia>TXT_KEY_LEADER_ENRICO_DANDOLO_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ENRICO_DANDOLO</CivilopediaTag>
-			<ArtDefineTag>Venice_Dandolo_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
@@ -208989,7 +208989,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_BRUNE</Description>
 			<Civilopedia>TXT_KEY_LEADER_GAJAH_MADA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_GAJAH_MADA</CivilopediaTag>
-			<ArtDefineTag>Parameswara_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209014,7 +209014,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_CHARLEMAGNE</Description>
 			<Civilopedia>TXT_KEY_LEADER_CASIMIR_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CASIMIR</CivilopediaTag>
-			<ArtDefineTag>Franks_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -209039,7 +209039,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_BARTON</Description>
 			<Civilopedia>TXT_KEY_LEADER_PEDRO_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_PEDRO</CivilopediaTag>
-			<ArtDefineTag>henry_parkes_scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209064,7 +209064,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ONDREJ</Description>
 			<Civilopedia>TXT_KEY_LEADER_CASIMIR_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CASIMIR</CivilopediaTag>
-			<ArtDefineTag>Godwinson_Scenario_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -209089,7 +209089,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_YAROSLAV</Description>
 			<Civilopedia>TXT_KEY_LEADER_CASIMIR_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CASIMIR</CivilopediaTag>
-			<ArtDefineTag>Tymoshenko_I_Diplo.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -209114,7 +209114,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ALARRIC</Description>
 			<Civilopedia>TXT_KEY_LEADER_CASIMIR_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_FOR_SCENARIO_LEADER_ALARIC</CivilopediaTag>
-			<ArtDefineTag>Arminius_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -209139,7 +209139,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_NGAWANG</Description>
 			<Civilopedia>TXT_KEY_LEADER_GAJAH_MADA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_NGAWANG</CivilopediaTag>
-			<ArtDefineTag>Tibet_Leaderhead.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209164,7 +209164,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ROBF</Description>
 			<Civilopedia>TXT_KEY_LEADER_PEDRO_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_PEDRO</CivilopediaTag>
-			<ArtDefineTag>Canada_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209189,7 +209189,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_NZINGA</Description>
 			<Civilopedia>TXT_KEY_LEADER_SHAKA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_SHAKA</CivilopediaTag>
-			<ArtDefineTag>JFD_Kongo_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>8</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209214,7 +209214,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MACEDON</Description>
 			<Civilopedia>TXT_KEY_LEADER_ALEXANDER_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ALEXANDER</CivilopediaTag>
-			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>8</VictoryCompetitiveness>
 			<WonderCompetitiveness>7</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
@@ -209239,7 +209239,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_NURHACHI</Description>
 			<Civilopedia>TXT_KEY_KOREA_SCENARIO_LEADER_NURHACI</Civilopedia>
 			<CivilopediaTag>TXT_KEY_KOREA_SCENARIO_LEADER_NURHACI</CivilopediaTag>
-			<ArtDefineTag>JFD_Cixi_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209264,7 +209264,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MALAGASY</Description>
 			<Civilopedia>TXT_KEY_LEADER_GAJAH_MADA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_AHMAD_ALMANSUR</CivilopediaTag>
-			<ArtDefineTag>Janboruta_Eri_Diplo.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209289,7 +209289,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_ANAWRAHTA</Description>
 			<Civilopedia>TXT_KEY_LEADER_GAJAH_MADA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_GAJAH_MADA</CivilopediaTag>
-			<ArtDefineTag>Burma_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209314,7 +209314,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_LEXICO</Description>
 			<Civilopedia>TXT_KEY_LEADER_PEDRO_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_PEDRO</CivilopediaTag>
-			<ArtDefineTag>SantaAnnaScene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209339,7 +209339,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_HORDE</Description>
 			<Civilopedia>TXT_KEY_LEADER_GENGHIS_KHAN_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIV5_GENGHIS</CivilopediaTag>
-			<ArtDefineTag>Genghis_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>8</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
@@ -209364,7 +209364,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_FULK</Description>
 			<Civilopedia>TXT_KEY_LEADER_FULK_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CASIMIR</CivilopediaTag>
-			<ArtDefineTag>Jer_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -209389,7 +209389,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_HARDASS</Description>
 			<Civilopedia>TXT_KEY_1066_SCENARIO_LEADER_HARDRADA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_1066_SCENARIO_LEADER_HARDRADA</CivilopediaTag>
-			<ArtDefineTag>Hardrada_Scenario_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -209414,7 +209414,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_PRUSSIA</Description>
 			<Civilopedia>TXT_KEY_LEADER_BISMARCK_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BISMARCK</CivilopediaTag>
-			<ArtDefineTag>Janboruta_Frederick_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
@@ -209439,7 +209439,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_VATICAN</Description>
 			<Civilopedia>TXT_KEY_LEADER_CASIMIR_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CASIMIR</CivilopediaTag>
-			<ArtDefineTag>Janboruta_InnocentIII_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -209464,7 +209464,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_AMANITORE</Description>
 			<Civilopedia>TXT_KEY_LEADER_AMANITORE_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_AMANITORE</CivilopediaTag>
-			<ArtDefineTag>Nubia_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209489,7 +209489,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MANNERHEIM</Description>
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_LEADERS_MANNERHEIM_TEXT_1</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_MANNERHEIM</CivilopediaTag>
-			<ArtDefineTag>Mannerheim_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209514,7 +209514,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_SARGON_DESC</Description>
 			<Civilopedia>TXT_KEY_LEADER_SARGON_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_LEADER_SARGON</CivilopediaTag>
-			<ArtDefineTag>Akkad_Leader_Scene_Mod.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>8</MinorCivCompetitiveness>
@@ -209537,7 +209537,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_DAVID</Description>
 			<Civilopedia>TXT_KEY_LEADER_DAVID_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADER_DAVID</CivilopediaTag>
-			<ArtDefineTag>David_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
@@ -209560,7 +209560,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_EVITA</Description>
 			<Civilopedia>TXT_KEY_LEADER_EVITA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADER_EVITA</CivilopediaTag>
-			<ArtDefineTag>eVITA_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>8</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>8</MinorCivCompetitiveness>
@@ -209583,7 +209583,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MC_CAROL_I_DESC</Description>
 			<Civilopedia>TXT_KEY_LEADER_MC_CAROL_I_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_LEADER_MC_CAROL_I</CivilopediaTag>
-			<ArtDefineTag>MC_ROMANIA_Leaderhead.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -209606,7 +209606,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_VERCINGETORIX</Description>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_VERCINGETORIX</CivilopediaTag>
 			<Civilopedia></Civilopedia>
-			<ArtDefineTag>gaul_scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>8</VictoryCompetitiveness>
 			<WonderCompetitiveness>8</WonderCompetitiveness>
 			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
@@ -209628,7 +209628,7 @@ Fruitstrike
 			<Type>LEADER_HIRAM</Type>
 			<Description>TXT_KEY_LEADER_HIRAM</Description>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_HIRAM</CivilopediaTag>
-			<ArtDefineTag>phoenician_scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<Civilopedia></Civilopedia>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
@@ -209652,7 +209652,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_OWAIN_GLYNDWR_DESC</Description>
 			<Civilopedia>TXT_KEY_LEADER_OWAIN_GLYNDWR_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_US_OWAIN</CivilopediaTag>
-			<ArtDefineTag>Wales_diplo.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>7</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209675,7 +209675,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MC_ROBERT_BRUS_DESC</Description>
 			<Civilopedia>TXT_KEY_LEADER_MC_ROBERT_BRUS_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_LEADER_MC_ROBERT_BRUS</CivilopediaTag>
-			<ArtDefineTag>MC_SCOTLAND_Leaderhead.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209698,7 +209698,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_US_MICHAEL_COLLINS</Description>
 			<Civilopedia>TXT_KEY_LEADER_US_MICHAEL_COLLINS_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_US_MICHAEL_COLLINS</CivilopediaTag>
-			<ArtDefineTag>MichaelCollins_Diplo.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>8</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209734,7 +209734,7 @@ Fruitstrike
 			<Forgiveness>4</Forgiveness>
 			<Chattiness>3</Chattiness>
 			<Meanness>2</Meanness>
-			<ArtDefineTag>AtaturkScene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<IconAtlas>UC_TURKEY_ATLAS</IconAtlas>
 			<PortraitIndex>1</PortraitIndex>
 		</Row>
@@ -209744,7 +209744,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MC_AL_HASSAN_DESC</Description>
 			<Civilopedia>TXT_KEY_LEADER_MC_AL_HASSAN_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_LEADER_MC_AL_HASSAN</CivilopediaTag>
-			<ArtDefineTag>Kilwa_Leaderhead.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>4</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>9</MinorCivCompetitiveness>
@@ -209767,7 +209767,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_EZANA_DESC</Description>
 			<Civilopedia>TXT_KEY_LEADER_EZANA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_LEADER_EZANA</CivilopediaTag>
-			<ArtDefineTag>Kaleb_Diplo.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>9</VictoryCompetitiveness>
 			<WonderCompetitiveness>7</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209790,7 +209790,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MC_NYATSIMBA_MUTOTA</Description>
 			<Civilopedia>TXT_KEY_LEADER_MC_NYATSIMBA_MUTOTA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_MC_NYATSIMBA_MUTOTA</CivilopediaTag>
-			<ArtDefineTag>Nyatsimba_Mutota_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>9</VictoryCompetitiveness>
 			<WonderCompetitiveness>9</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209813,7 +209813,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MC_SAVAGE_DESC</Description>
 			<Civilopedia>TXT_KEY_LEADER_MC_SAVAGE_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_LEADER_MC_SAVAGE</CivilopediaTag>
-			<ArtDefineTag>MC_NEW_ZEALAND_Leaderhead.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>5</VictoryCompetitiveness>
 			<WonderCompetitiveness>4</WonderCompetitiveness>
 			<MinorCivCompetitiveness>8</MinorCivCompetitiveness>
@@ -209836,7 +209836,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MC_TE_RAUPARAHA_DESC</Description>
 			<Civilopedia>TXT_KEY_LEADER_MC_TE_RAUPARAHA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_LEADER_MC_TE_RAUPARAHA</CivilopediaTag>
-			<ArtDefineTag>MC_MAORI_Leaderhead.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209859,7 +209859,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MC_AHO_EITU_DESC</Description>
 			<Civilopedia>TXT_KEY_LEADER_MC_AHO_EITU_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_LEADER_MC_AHO_EITU</CivilopediaTag>
-			<ArtDefineTag>MC_TONGA_Leaderhead.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209881,7 +209881,7 @@ Fruitstrike
 			<Type>LEADER_LEU_O_HIGGENS</Type>
 			<Description>TXT_KEY_LEADER_LEU_O_HIGGENS</Description>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_LEU_O_HIGGENS</CivilopediaTag>
-			<ArtDefineTag>Ohiggins_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>8</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>9</MinorCivCompetitiveness>
@@ -209904,7 +209904,7 @@ Fruitstrike
 			<Type>LEADER_LEU_BELZU</Type>
 			<Description>TXT_KEY_LEADER_LEU_BELZU</Description>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_LEU_BELZU</CivilopediaTag>
-			<ArtDefineTag>Belzu_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>3</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -209943,7 +209943,7 @@ Fruitstrike
 			<Forgiveness>4</Forgiveness>
 			<Chattiness>6</Chattiness>
 			<Meanness>5</Meanness>
-			<ArtDefineTag>FidelScene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<IconAtlas>CL_UC_CUBA_COLOR_ATLAS</IconAtlas>
 			<PortraitIndex>1</PortraitIndex>
 		</Row>
@@ -209968,7 +209968,7 @@ Fruitstrike
 			<Forgiveness>5</Forgiveness>
 			<Chattiness>6</Chattiness>
 			<Meanness>3</Meanness>
-			<ArtDefineTag>MC_Oman_Leaderhead.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<IconAtlas>MC_OMAN_ATLAS</IconAtlas>
 			<PortraitIndex>1</PortraitIndex>
 		</Row>
@@ -209978,7 +209978,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_SHEIKH_ZAYED_DESC</Description>
 			<Civilopedia>TXT_KEY_LEADER_SHEIKH_ZAYED_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_LEADER_SHEIKH_ZAYED</CivilopediaTag>
-			<ArtDefineTag>SheikhZayed_Diplo.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>11</WonderCompetitiveness>
 			<MinorCivCompetitiveness>9</MinorCivCompetitiveness>
@@ -210001,7 +210001,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MC_LITE_ABD_AR_RAHMAN_III</Description>
 			<Civilopedia>TXT_KEY_LEADER_MC_LITE_ABD_AR_RAHMAN_III</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_MC_LITE_ABD_AR_RAHMAN_III</CivilopediaTag>
-			<ArtDefineTag>AbdArRahmanIII_Diplo.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -210024,7 +210024,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MC_ARETAS</Description>
 			<Civilopedia>TXT_KEY_LEADER_MC_ARETAS</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADER_MC_ARETAS</CivilopediaTag>
-			<ArtDefineTag>Aretas_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -210047,7 +210047,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_CB_AGUINALDO</Description>
 			<Civilopedia>TXT_KEY_LEADER_CB_AGUINALDO_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CB_AGUINALDO</CivilopediaTag>
-			<ArtDefineTag>AguinaldoScene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
@@ -210072,7 +210072,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MC_ASHOKA_DESC</Description>
 			<Civilopedia>TXT_KEY_LEADER_MC_ASHOKA_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_LEADER_MC_ASHOKA</CivilopediaTag>
-			<ArtDefineTag>MC_MAURYA_Leaderhead.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -210095,7 +210095,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_MC_AKBAR_DESC</Description>
 			<Civilopedia>TXT_KEY_LEADER_MC_AKBAR_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_LEADER_MC_AKBAR</CivilopediaTag>
-			<ArtDefineTag>MC_MUGHAL_Leaderhead.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>7</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -210117,7 +210117,7 @@ Fruitstrike
 			<Type>LEADER_DUFOUR</Type> 
 			<Description>TXT_KEY_LEADER_DUFOUR</Description> 
 			<CivilopediaTag>TXT_KEY_LEADER_DUFOUR_PEDIA</CivilopediaTag>
-			<ArtDefineTag>Dufour_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>7</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
@@ -210140,7 +210140,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_BROWN</Description>
 			<Civilopedia>TXT_KEY_LEADER_BROWN_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADER_BROWN</CivilopediaTag>
-			<ArtDefineTag>Washington_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>4</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -317709,7 +317709,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_DENG</Description>
 			<Civilopedia>TXT_KEY_LEADER_DENG_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADER_DENG</CivilopediaTag>
-			<ArtDefineTag>Wu_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>3</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
@@ -318877,7 +318877,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_HENRY_VIII</Description>
 			<Civilopedia>TXT_KEY_LEADER_HENRY_VIII_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADER_HENRY_VIII</CivilopediaTag>
-			<ArtDefineTag>Elizabeth_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -319894,7 +319894,7 @@ Fruitstrike
 			<Description>TXT_KEY_LEADER_CHAMPLAIN</Description>
 			<Civilopedia>TXT_KEY_LEADER_CHAMPLAIN_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN</CivilopediaTag>
-			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>8</VictoryCompetitiveness>
 			<WonderCompetitiveness>7</WonderCompetitiveness>
 			<MinorCivCompetitiveness>3</MinorCivCompetitiveness>
