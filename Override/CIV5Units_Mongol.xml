@@ -144388,7 +144388,7 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Cabane a Sucre</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CABANE_HELP">
-      <Text>Unique Brewery available to Quebec. Available at Engineering. +1 [ICON_HAPPINESS_1]. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from Lumbermills.</Text>
+      <Text>Unique Brewery available to Quebec. Available at Engineering. Requires a Lumbermill in the city. +1 [ICON_HAPPINESS_1]. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from Lumbermills.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CHAMPLAIN">
       <Text>Champlain</Text>

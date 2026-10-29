@@ -51632,6 +51632,8 @@ Fruitstrike
 		<Column name="BuildingClass" type="text" default="NULL" />
 		<Column name="ArtDefineTag" type="text" default="NULL" />
 		<Column name="NearbyTerrainRequired" type="text" default="NULL" />
+		<!-- Quebec: the city cannot build this until one of its own tiles holds this improvement, unpillaged (CvCity::isValidBuildingLocation) -->
+		<Column name="RequiredImprovementInCity" type="text" default="NULL" reference="Improvements(Type)" />
 		<Column name="ProhibitedCityTerrain" type="text" default="NULL" />
 		<Column name="VictoryPrereq" type="text" default="NULL" />
 		<Column name="FreeStartEra" type="text" default="NULL" />
@@ -320024,6 +320026,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_BREWERY</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_BANK</ArtDefineTag>
 			<PrereqTech>TECH_ENGINEERING</PrereqTech>
+			<RequiredImprovementInCity>IMPROVEMENT_LUMBERMILL</RequiredImprovementInCity>
 			<Happiness>1</Happiness>
 			<PortraitIndex>3</PortraitIndex>
 			<IconAtlas>CIV_COLOR_ATLAS_ROC_QUEBEC</IconAtlas>

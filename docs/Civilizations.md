@@ -1852,7 +1852,8 @@ Quebec also opens with two Warriors rather than the usual Warrior and Scout. The
 ### Unique Building
 
 #### Cabane à Sucre (Replaces: Brewery)
-Available at Engineering. +2 Gold, +1 Happiness, and +2 Gold from Wine, Salt, Coffee and Tea. +1 Food and +1 Gold from every Lumbermill worked by the city.
+Available at Engineering, and only in a city that already has a Lumbermill standing on one of its own tiles. A pillaged Lumbermill does not count, and neither does one on a tile another of your cities holds.
++2 Gold, +1 Happiness, and +2 Gold from Wine, Salt, Coffee and Tea. +1 Food and +1 Gold from every Lumbermill worked by the city.
 
 ### Unique Unit
 

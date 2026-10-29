@@ -15732,6 +15732,29 @@ bool CvCity::isValidBuildingLocation(BuildingTypes eBuilding) const
 			return false;
 	}
 
+	// Requires an improvement already standing on one of the city's own tiles? (Quebec's Cabane a Sucre)
+	const ImprovementTypes eImprovementRequired = (ImprovementTypes) pkBuildingInfo->GetRequiredImprovementInCity();
+	if(eImprovementRequired != NO_IMPROVEMENT)
+	{
+		bool bFoundImprovement = false;
+
+		for(int iCityPlotLoop = 0; iCityPlotLoop < NUM_CITY_PLOTS; iCityPlotLoop++)
+		{
+			CvPlot* pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
+
+			// A pillaged improvement is not standing, and a tile another of our cities holds is not ours to count
+			if(pLoopPlot != NULL && pLoopPlot->getOwningCity() == this &&
+			        pLoopPlot->getImprovementType() == eImprovementRequired && !pLoopPlot->IsImprovementPillaged())
+			{
+				bFoundImprovement = true;
+				break;
+			}
+		}
+
+		if(!bFoundImprovement)
+			return false;
+	}
+
 	return true;
 }
 

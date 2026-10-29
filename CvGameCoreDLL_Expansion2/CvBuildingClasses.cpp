@@ -25,6 +25,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_iBuildingClassType(NO_BUILDINGCLASS),
 	m_pkBuildingClassInfo(NULL),
 	m_iNearbyTerrainRequired(NO_VICTORY),
+	m_iRequiredImprovementInCity(NO_IMPROVEMENT),
 	m_iProhibitedCityTerrain(NO_VICTORY),
 	m_iVictoryPrereq(NO_VICTORY),
 	m_iFreeStartEra(NO_ERA),
@@ -411,6 +412,9 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 
 	szTextVal = kResults.GetText("NearbyTerrainRequired");
 	m_iNearbyTerrainRequired = GC.getInfoTypeForString(szTextVal, true);
+
+	szTextVal = kResults.GetText("RequiredImprovementInCity");
+	m_iRequiredImprovementInCity = GC.getInfoTypeForString(szTextVal, true);
 
 	szTextVal = kResults.GetText("ProhibitedCityTerrain");
 	m_iProhibitedCityTerrain = GC.getInfoTypeForString(szTextVal, true);
@@ -805,6 +809,12 @@ ResourceTypes CvBuildingEntry::GetResourceToSpawn() const
 int CvBuildingEntry::GetNearbyTerrainRequired() const
 {
 	return m_iNearbyTerrainRequired;
+}
+
+/// Does this building require an improvement to already stand on one of the city's own tiles?
+int CvBuildingEntry::GetRequiredImprovementInCity() const
+{
+	return m_iRequiredImprovementInCity;
 }
 
 /// Does this building need the absence of a terrain under the city?

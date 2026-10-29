@@ -89,6 +89,7 @@ public:
 
 	ResourceTypes GetResourceToSpawn() const;
 	int GetNearbyTerrainRequired() const;
+	int GetRequiredImprovementInCity() const;
 	int GetProhibitedCityTerrain() const;
 	int GetVictoryPrereq() const;
 	int GetFreeStartEra() const;
@@ -324,6 +325,7 @@ private:
 	const CvBuildingClassInfo* m_pkBuildingClassInfo;
 
 	int m_iNearbyTerrainRequired;
+	int m_iRequiredImprovementInCity;
 	int m_iProhibitedCityTerrain;
 	int m_iVictoryPrereq;
 	int m_iFreeStartEra;
