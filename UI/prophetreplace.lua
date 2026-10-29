@@ -140,14 +140,12 @@ end
 
 local function Exploration_UpdateSeaLuxuryHappiness(playerID)
 	local player = Players[playerID]
-	print(string.format("Checking exploration finisher sea luxury happiness for Player %d (%s)", playerID, player:GetName()))
 	if not player:HasPolicy(EXPLORATION_FINISHER_POLICY) then
 		return
 	end
 
 	local pCapital = player:GetCapitalCity()
 	local iNumToSet = CountImprovedSeaLuxuryPlots(player)
-	print(string.format("Exploration finisher sea lux count - Player %d (%s): %d", playerID, player:GetName(), iNumToSet))
 	if pCapital then
 		pCapital:SetNumRealBuilding(EXPLORATION_SEA_LUX_HAPPY_BUILDING, iNumToSet)
 	end
@@ -619,45 +617,35 @@ local fertilityRitesFaithReward = 10
 local pantheonReligionID = GameInfoTypes["RELIGION_PANTHEON"]
 local function ReligionHasFertilityRites(religionID)
 	if not religionID or religionID == -1 or religionID == pantheonReligionID then
-		print("FertilityRites: ReligionHasFertilityRites -> invalid religion", religionID)
 		return false
 	end
 
 	local beliefs = Game.GetBeliefsInReligion(religionID, beliefs)
-	print(string.format("FertilityRites: Checking religion %d for Fertility Rites (%d beliefs)", religionID, #beliefs))
 	for _, beliefID in ipairs(beliefs) do
-		print("FertilityRites: belief", beliefID)
 		if beliefID == fertilityRitesBeliefID then
-			print("FertilityRites: Religion", religionID, "contains Fertility Rites")
 			return true
 		end
 	end
 
-	print("FertilityRites: Religion", religionID, "does not contain Fertility Rites")
 	return false
 end
 
 local function PlayerHasFertilityRites(player, city)
 	if not player or not player:IsAlive() then
-		print("FertilityRites: Invalid player passed to PlayerHasFertilityRites")
 		return false
 	end
 
 	if not city then
-		print("FertilityRites: No city provided for pantheon validation")
 		return false
 	end
 
 	local pantheonBelief = player:GetBeliefInPantheon()
 	if pantheonBelief and pantheonBelief ~= -1 and pantheonBelief == fertilityRitesBeliefID then
 		local majorityReligion = city:GetReligiousMajority()
-		print("FertilityRites: City majority for pantheon check", majorityReligion)
 		if majorityReligion == pantheonReligionID or majorityReligion == -1 then
-			print("FertilityRites: City is still following the pantheon; pantheon reward applicable")
 			return true
 		end
 
-		print("FertilityRites: City majority religion is not pantheon; pantheon reward skipped")
 	end
 
 	return false
@@ -674,32 +662,25 @@ local function GrantFertilityRitesGrowthFaith(cityX, cityY, oldPopulation, newPo
 	local owner = Players[ownerID]
 
 	if newPopulation <= oldPopulation or newPopulation == 1 then
-		print(string.format("FertilityRites: Population change not a growth (old: %s, new: %s)", tostring(oldPopulation), tostring(newPopulation)))
 		return
 	end
 
-	print(string.format("FertilityRites: City growth detected - Player %d (%s), City %s (%d -> %d)", ownerID, owner:GetName(), city:GetName(), oldPopulation, newPopulation))
 
 	local hasFertilityRites = PlayerHasFertilityRites(owner, city)
 	if hasFertilityRites then
-		print("FertilityRites: Owner already has Fertility Rites pantheon or religion")
 	end
 
 	if not hasFertilityRites then
 		local majorityReligion = city:GetReligiousMajority()
-		print("FertilityRites: City majority religion", majorityReligion)
 		if ReligionHasFertilityRites(majorityReligion) then
 			hasFertilityRites = true
-			print("FertilityRites: Majority religion grants Fertility Rites to city owner")
 		end
 	end
 
 	if not hasFertilityRites then
-		print("FertilityRites: No Fertility Rites found for this growth")
 		return
 	end
 
-	print("FertilityRites: Granting", fertilityRitesFaithReward, "faith to player", ownerID)
 	owner:ChangeFaith(fertilityRitesFaithReward)
 	owner:ChangeReligionYieldTimes100(YieldTypes.YIELD_FAITH, fertilityRitesFaithReward * 100)
 
@@ -708,7 +689,6 @@ local function GrantFertilityRitesGrowthFaith(cityX, cityY, oldPopulation, newPo
 		local worldPosition = HexToWorld(hexPosition)
 		Events.AddPopupTextEvent(worldPosition, Locale.ConvertTextKey("[COLOR_YIELD_FAITH]+{1_Num}[ENDCOLOR] [ICON_PEACE]", fertilityRitesFaithReward))
 	else
-		print("FertilityRites: Popup skipped for the player who did not grow", ownerID)
 	end
 
 end

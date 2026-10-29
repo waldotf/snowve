@@ -3408,11 +3408,41 @@ bool CvPlayer::CanLiberatePlayerCity(PlayerTypes ePlayer)
 }
 
 //	--------------------------------------------------------------------------------
+// Civilization_UnitTypeSwaps: this civ's own version of eUnit (Zulu Worker for a Worker), or the
+// original unit when eUnit is another civ's swapped unit that it gives back (a gifted Zulu Worker).
+// Done here, in game logic, so every client creates the same unit.
+UnitTypes CvPlayer::GetSwappedUnitType(UnitTypes eUnit) const
+{
+	const CivilizationTypes eCiv = getCivilizationType();
+	if(eUnit == NO_UNIT || eCiv == NO_CIVILIZATION)
+		return eUnit;
+
+	const UnitTypes eOwn = getCivilizationInfo().GetUnitTypeSwap(eUnit);
+	if(eOwn != NO_UNIT)
+		return eOwn;
+
+	for(int iCiv = 0; iCiv < GC.getNumCivilizationInfos(); iCiv++)
+	{
+		if(iCiv == eCiv)
+			continue;
+		const CvCivilizationInfo* pkCivInfo = GC.getCivilizationInfo((CivilizationTypes)iCiv);
+		if(pkCivInfo == NULL)
+			continue;
+		const UnitTypes eOriginal = pkCivInfo->GetUnitTypeSwapRevert(eUnit);
+		if(eOriginal != NO_UNIT)
+			return eOriginal;
+	}
+
+	return eUnit;
+}
+
 CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI, DirectionTypes eFacingDirection, bool bNoMove, bool bSetupGraphical, int iMapLayer /* = 0 */, int iNumGoodyHutsPopped)
 {
 	CvAssertMsg(eUnit != NO_UNIT, "Unit is not assigned a valid value");
 	if (eUnit == NO_UNIT)
 		return NULL;
+
+	eUnit = GetSwappedUnitType(eUnit);
 
 	CvUnitEntry* pkUnitDef = GC.getUnitInfo(eUnit);
 	CvAssertFmt(pkUnitDef != NULL, "Trying to create unit of type %d, which does not exist", eUnit);
@@ -3443,6 +3473,8 @@ CvUnit* CvPlayer::initUnitWithNameOffset(UnitTypes eUnit, int nameOffset, int iX
 	CvAssertMsg(eUnit != NO_UNIT, "Unit is not assigned a valid value");
 	if (eUnit == NO_UNIT)
 		return NULL;
+
+	eUnit = GetSwappedUnitType(eUnit);
 
 	CvUnitEntry* pkUnitDef = GC.getUnitInfo(eUnit);
 	CvAssertFmt(pkUnitDef != NULL, "Trying to create unit of type %d, which does not exist", eUnit);
