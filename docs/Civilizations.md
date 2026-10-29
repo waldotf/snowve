@@ -1844,6 +1844,8 @@ Receives a second attack, unlike the Rifleman it replaces.
 Every 100 Gold invested in one of your cities gives that city +1 Culture and +1 Gold.
 Only Gold spent on the city itself counts: purchasing units, buildings and projects, hurrying production, and buying tiles. Each city keeps its own running total, so Gold left over waits for that city’s next purchase, and Gold spent on upgrades, City-State gifts or deals does not count at all.
 
+A city whose own borders touch another of your cities gains +1 Food, and a city whose borders touch another player loses 1 Food. A city hemmed in by both gets each, which cancels out. City-States and barbarians are not another player for this. Both are rechecked at the start of each of your turns, so a border that moves is picked up the following turn.
+
 ### Unique Building
 
 #### Cabane à Sucre (Replaces: Brewery)

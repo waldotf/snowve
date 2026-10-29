@@ -144379,7 +144379,7 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Father of New France</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE">
-      <Text>Every 100 [ICON_GOLD] Gold invested in one of your cities, whether purchasing, hurrying or buying tiles, gives that city +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold.</Text>
+      <Text>Every 100 [ICON_GOLD] Gold invested in one of your cities, whether purchasing, hurrying or buying tiles, gives that city +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold.[NEWLINE]A city whose borders touch another of your cities gains +1 [ICON_FOOD] Food, and one whose borders touch another player loses 1 [ICON_FOOD] Food.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE_SHORT">
       <Text>Company of One Hundred Associates</Text>

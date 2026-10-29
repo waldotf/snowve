@@ -940,7 +940,8 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_bOccupied = false;
 	m_bPuppet = false;
 	m_bIgnoreCityForHappiness = false;
-	m_bTouchingAnotherCivBorder = false;
+	m_bTouchingForeignBorder = false;
+	m_bTouchingOwnCityBorder = false;
 	m_iGoldSpentTowardsTraitYields = 0;
 	m_bEverCapital = false;
 	m_bIndustrialRouteToCapital = false;
@@ -1672,7 +1673,7 @@ void CvCity::doTurn()
 	CvPlot* pLoopPlot;
 	int iI;
 
-	UpdateTouchingAnotherCivBorder();
+	UpdateBorderFlags();
 
 	if(getDamage() > 0)
 	{
@@ -8744,27 +8745,48 @@ int CvCity::GetJONSCulturePerTurnFromGreatWorks() const
 int CvCity::GetJONSCulturePerTurnFromTraits() const
 {
 	VALIDATE_OBJECT
-	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderCivTraitYield(YIELD_CULTURE);
+	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderTraitYield(YIELD_CULTURE);
 }
 
 //	--------------------------------------------------------------------------------
-/// Yield this city gains or loses because its territory touches another major civ's (Quebec)
-int CvCity::GetBorderCivTraitYield(YieldTypes eIndex) const
+/// Yield this city gains or loses because of whose territory its own borders run up against (Quebec).
+/// A city wedged between a neighbour of its own and a foreign one gets both, which may cancel out.
+int CvCity::GetBorderTraitYield(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
-	if(!m_bTouchingAnotherCivBorder)
+	if(!m_bTouchingForeignBorder && !m_bTouchingOwnCityBorder)
 	{
 		return 0;
 	}
 
-	return GET_PLAYER(getOwner()).GetPlayerTraits()->GetBorderCivCityYieldChange(eIndex);
+	CvPlayerTraits* pTraits = GET_PLAYER(getOwner()).GetPlayerTraits();
+	int iYield = 0;
+
+	if(m_bTouchingForeignBorder)
+	{
+		iYield += pTraits->GetForeignBorderCityYieldChange(eIndex);
+	}
+
+	if(m_bTouchingOwnCityBorder)
+	{
+		iYield += pTraits->GetDomesticBorderCityYieldChange(eIndex);
+	}
+
+	return iYield;
 }
 
 //	--------------------------------------------------------------------------------
-bool CvCity::IsTouchingAnotherCivBorder() const
+bool CvCity::IsTouchingForeignBorder() const
 {
 	VALIDATE_OBJECT
-	return m_bTouchingAnotherCivBorder;
+	return m_bTouchingForeignBorder;
+}
+
+//	--------------------------------------------------------------------------------
+bool CvCity::IsTouchingOwnCityBorder() const
+{
+	VALIDATE_OBJECT
+	return m_bTouchingOwnCityBorder;
 }
 
 //	--------------------------------------------------------------------------------
@@ -8803,20 +8825,22 @@ void CvCity::DoGoldSpentTraitYields(int iGoldSpent)
 }
 
 //	--------------------------------------------------------------------------------
-/// Does any tile this city owns sit next to another major civ's territory? (Quebec)
-void CvCity::UpdateTouchingAnotherCivBorder()
+/// Whose territory do this city's own borders run up against? (Quebec)
+void CvCity::UpdateBorderFlags()
 {
 	VALIDATE_OBJECT
 	const PlayerTypes eOwner = getOwner();
-	bool bTouching = false;
+	bool bTouchingForeign = false;
+	bool bTouchingOwnCity = false;
 
 	// Nothing reads the answer unless a trait pays for it, and the search is not free
-	if(GET_PLAYER(eOwner).GetPlayerTraits()->IsAnyBorderCivCityYieldChange())
+	if(GET_PLAYER(eOwner).GetPlayerTraits()->IsAnyBorderCityYieldChange())
 	{
-		for(int iCityPlotLoop = 0; iCityPlotLoop < NUM_CITY_PLOTS && !bTouching; iCityPlotLoop++)
+		for(int iCityPlotLoop = 0; iCityPlotLoop < NUM_CITY_PLOTS && !(bTouchingForeign && bTouchingOwnCity); iCityPlotLoop++)
 		{
+			// Only the tiles this city holds count as its border, not every tile of ours nearby
 			CvPlot* pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
-			if(pLoopPlot == NULL || pLoopPlot->getOwner() != eOwner)
+			if(pLoopPlot == NULL || pLoopPlot->getOwningCity() != this)
 			{
 				continue;
 			}
@@ -8830,17 +8854,30 @@ void CvCity::UpdateTouchingAnotherCivBorder()
 				}
 
 				const PlayerTypes eAdjacentOwner = pAdjacentPlot->getOwner();
-				if(eAdjacentOwner != NO_PLAYER && eAdjacentOwner != eOwner &&
-				        !GET_PLAYER(eAdjacentOwner).isMinorCiv() && !GET_PLAYER(eAdjacentOwner).isBarbarian())
+				if(eAdjacentOwner == NO_PLAYER)
 				{
-					bTouching = true;
-					break;
+					continue;
+				}
+
+				if(eAdjacentOwner == eOwner)
+				{
+					// One of ours, so it counts only if it belongs to a different city of ours
+					const CvCity* pAdjacentCity = pAdjacentPlot->getOwningCity();
+					if(pAdjacentCity != NULL && pAdjacentCity != this)
+					{
+						bTouchingOwnCity = true;
+					}
+				}
+				else if(!GET_PLAYER(eAdjacentOwner).isMinorCiv() && !GET_PLAYER(eAdjacentOwner).isBarbarian())
+				{
+					bTouchingForeign = true;
 				}
 			}
 		}
 	}
 
-	m_bTouchingAnotherCivBorder = bTouching;
+	m_bTouchingForeignBorder = bTouchingForeign;
+	m_bTouchingOwnCityBorder = bTouchingOwnCity;
 }
 
 //	--------------------------------------------------------------------------------
@@ -10716,7 +10753,7 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 	// GetJONSCulturePerTurnFromTraits, so counting it here as well would double it
 	if(eIndex != YIELD_CULTURE)
 	{
-		iValue += GetBorderCivTraitYield(eIndex);
+		iValue += GetBorderTraitYield(eIndex);
 	}
 	iValue += GetBaseYieldRateFromGreatWorks(eIndex); // NQMP GJS - Artistic Genius fix to add science to Great Works
 
@@ -15315,7 +15352,8 @@ void CvCity::read(FDataStream& kStream)
 
 	if(uiVersion >= 7)
 	{
-		kStream >> m_bTouchingAnotherCivBorder;
+		kStream >> m_bTouchingForeignBorder;
+		kStream >> m_bTouchingOwnCityBorder;
 		kStream >> m_iGoldSpentTowardsTraitYields;
 	}
 
@@ -15544,7 +15582,8 @@ void CvCity::write(FDataStream& kStream) const
 
 	kStream << m_yieldChanges;
 
-	kStream << m_bTouchingAnotherCivBorder;
+	kStream << m_bTouchingForeignBorder;
+	kStream << m_bTouchingOwnCityBorder;
 	kStream << m_iGoldSpentTowardsTraitYields;
 }
 

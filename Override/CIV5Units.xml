@@ -272246,6 +272246,12 @@ Fruitstrike
 			<Description>TXT_KEY_TRAIT_CALIFORNIA_DREAMING_DESC</Description> 
 			<ShortDescription>TXT_KEY_TRAIT_CALIFORNIA_DREAMING_SHORT_DESC</ShortDescription> 
 		</Row>
+		<Row>
+			<ID>115</ID>
+			<Type>TRAIT_NEW_FRANCE</Type>
+			<Description>TXT_KEY_TRAIT_NEW_FRANCE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_NEW_FRANCE_SHORT</ShortDescription>
+		</Row>
 	</Traits>
 
 	<Table name="TurnTimers">
@@ -319678,8 +319684,10 @@ Fruitstrike
 	     Trait_GoldSpentYieldChanges: every full 100 Gold invested in one city pays that city
 	     +1 Culture and +1 Gold (CvCity::DoGoldSpentTraitYields).
 	     Champlain's tile discount is UnitPromotions.StandingPlotBuyCostDiscount on PROMOTION_CHAMPLAIN
-	     in CIV5Controls.xml, applied by CvCity::GetBuyPlotCost. Skirm's border-city penalty is left out;
-	     the table it used, Trait_BorderCivCityYieldChanges, is declared here but empty. -->
+	     in CIV5Controls.xml, applied by CvCity::GetBuyPlotCost. Skirm's border-city penalty is replaced
+	     by a pair that cancels out: Trait_DomesticBorderCityYieldChanges pays a city whose borders meet
+	     another of ours, Trait_ForeignBorderCityYieldChanges charges one whose borders meet another
+	     player's, and a city between both gets each (CvCity::UpdateBorderFlags). -->
 
 	<Table name="Trait_GoldSpentYieldChanges">
 		<Column name="TraitType" type="text" reference="Traits(Type)"/>
@@ -319687,7 +319695,13 @@ Fruitstrike
 		<Column name="Yield" type="integer"/>
 	</Table>
 
-	<Table name="Trait_BorderCivCityYieldChanges">
+	<Table name="Trait_ForeignBorderCityYieldChanges">
+		<Column name="TraitType" type="text" reference="Traits(Type)"/>
+		<Column name="YieldType" type="text" reference="Yields(Type)"/>
+		<Column name="Yield" type="integer"/>
+	</Table>
+
+	<Table name="Trait_DomesticBorderCityYieldChanges">
 		<Column name="TraitType" type="text" reference="Traits(Type)"/>
 		<Column name="YieldType" type="text" reference="Yields(Type)"/>
 		<Column name="Yield" type="integer"/>
@@ -319722,14 +319736,8 @@ Fruitstrike
 		</Row>
 	</PlayerColors>
 
-	<Traits>
-		<Row>
-			<ID>115</ID>
-			<Type>TRAIT_NEW_FRANCE</Type>
-			<Description>TXT_KEY_TRAIT_NEW_FRANCE</Description>
-			<ShortDescription>TXT_KEY_TRAIT_NEW_FRANCE_SHORT</ShortDescription>
-		</Row>
-	</Traits>
+	<!-- TRAIT_NEW_FRANCE itself sits in the main Traits table above, so the rows below resolve
+	     against it both at load and in tests/verify_xml.py -->
 
 	<Trait_GoldSpentYieldChanges>
 		<Row>
@@ -319743,6 +319751,22 @@ Fruitstrike
 			<Yield>1</Yield>
 		</Row>
 	</Trait_GoldSpentYieldChanges>
+
+	<Trait_ForeignBorderCityYieldChanges>
+		<Row>
+			<TraitType>TRAIT_NEW_FRANCE</TraitType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>-1</Yield>
+		</Row>
+	</Trait_ForeignBorderCityYieldChanges>
+
+	<Trait_DomesticBorderCityYieldChanges>
+		<Row>
+			<TraitType>TRAIT_NEW_FRANCE</TraitType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Trait_DomesticBorderCityYieldChanges>
 
 	<Leaders>
 		<Row>

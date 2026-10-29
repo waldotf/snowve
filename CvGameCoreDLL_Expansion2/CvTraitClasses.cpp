@@ -135,7 +135,8 @@ CvTraitEntry::CvTraitEntry() :
 	m_paiYieldChange(NULL),
 	m_paiYieldChangeStrategicResources(NULL),
 	m_paiGoldSpentYieldChange(NULL),
-	m_paiBorderCivCityYieldChange(NULL),
+	m_paiForeignBorderCityYieldChange(NULL),
+	m_paiDomesticBorderCityYieldChange(NULL),
 	m_paiYieldChangeLuxuryResources(NULL), // NQMP GJS - New Netherlands UA
 	m_paiYieldChangeNaturalWonder(NULL),
 	m_paiYieldChangePerTradePartner(NULL),
@@ -858,9 +859,15 @@ int CvTraitEntry::GetGoldSpentYieldChange(int i) const
 }
 
 /// Accessor: yield a city gets while its territory touches another major civ's (Quebec)
-int CvTraitEntry::GetBorderCivCityYieldChange(int i) const
+int CvTraitEntry::GetForeignBorderCityYieldChange(int i) const
 {
-	return m_paiBorderCivCityYieldChange ? m_paiBorderCivCityYieldChange[i] : 0;
+	return m_paiForeignBorderCityYieldChange ? m_paiForeignBorderCityYieldChange[i] : 0;
+}
+
+/// Accessor: yield a city gets while its territory touches one of the player's other cities (Quebec)
+int CvTraitEntry::GetDomesticBorderCityYieldChange(int i) const
+{
+	return m_paiDomesticBorderCityYieldChange ? m_paiDomesticBorderCityYieldChange[i] : 0;
 }
 
 int CvTraitEntry::GetYieldChangeStrategicResources(int i) const
@@ -1248,7 +1255,8 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	kUtility.SetYields(m_paiYieldChange, "Trait_YieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeStrategicResources, "Trait_YieldChangesStrategicResources", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiGoldSpentYieldChange, "Trait_GoldSpentYieldChanges", "TraitType", szTraitType);
-	kUtility.SetYields(m_paiBorderCivCityYieldChange, "Trait_BorderCivCityYieldChanges", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiForeignBorderCityYieldChange, "Trait_ForeignBorderCityYieldChanges", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiDomesticBorderCityYieldChange, "Trait_DomesticBorderCityYieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeLuxuryResources, "Trait_YieldChangesLuxuryResources", "TraitType", szTraitType); // NQMP GJS - New Netherlands UA
 	kUtility.SetYields(m_paiYieldChangeNaturalWonder, "Trait_YieldChangesNaturalWonder", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangePerTradePartner, "Trait_YieldChangesPerTradePartner", "TraitType", szTraitType);
@@ -1780,7 +1788,8 @@ void CvPlayerTraits::InitPlayerTraits()
 				m_iFreeCityYield[iYield] = trait->GetYieldChange(iYield);
 				m_iYieldChangeStrategicResources[iYield] = trait->GetYieldChangeStrategicResources(iYield);
 				m_iGoldSpentYieldChange[iYield] = trait->GetGoldSpentYieldChange(iYield);
-				m_iBorderCivCityYieldChange[iYield] = trait->GetBorderCivCityYieldChange(iYield);
+				m_iForeignBorderCityYieldChange[iYield] = trait->GetForeignBorderCityYieldChange(iYield);
+				m_iDomesticBorderCityYieldChange[iYield] = trait->GetDomesticBorderCityYieldChange(iYield);
 				m_iYieldChangeLuxuryResources[iYield] = trait->GetYieldChangeLuxuryResources(iYield); // NQMP GJS - New Netherlands UA
 				m_iYieldChangeNaturalWonder[iYield] = trait->GetYieldChangeNaturalWonder(iYield);
 				m_iYieldChangePerTradePartner[iYield] = trait->GetYieldChangePerTradePartner(iYield);
@@ -1895,12 +1904,12 @@ bool CvPlayerTraits::IsAnyGoldSpentYieldChange() const
 	return false;
 }
 
-/// Does any of this player's traits change yields in cities that touch another civ?
-bool CvPlayerTraits::IsAnyBorderCivCityYieldChange() const
+/// Does any of this player's traits change yields in cities that touch a border?
+bool CvPlayerTraits::IsAnyBorderCityYieldChange() const
 {
 	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
 	{
-		if(m_iBorderCivCityYieldChange[iYield] != 0)
+		if(m_iForeignBorderCityYieldChange[iYield] != 0 || m_iDomesticBorderCityYieldChange[iYield] != 0)
 		{
 			return true;
 		}
@@ -2048,7 +2057,8 @@ void CvPlayerTraits::Reset()
 		m_iFreeCityYield[iYield] = 0;
 		m_iYieldChangeStrategicResources[iYield] = 0;
 		m_iGoldSpentYieldChange[iYield] = 0;
-		m_iBorderCivCityYieldChange[iYield] = 0;
+		m_iForeignBorderCityYieldChange[iYield] = 0;
+		m_iDomesticBorderCityYieldChange[iYield] = 0;
 		m_iYieldChangeLuxuryResources[iYield] = 0; // NQMP GJS - New Netherlands UA
 		m_iYieldChangeNaturalWonder[iYield] = 0;
 		m_iYieldChangePerTradePartner[iYield] = 0;
@@ -3335,8 +3345,11 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 		ArrayWrapper<int> kGoldSpentYieldChangeWrapper(NUM_YIELD_TYPES, m_iGoldSpentYieldChange);
 		kStream >> kGoldSpentYieldChangeWrapper;
 
-		ArrayWrapper<int> kBorderCivCityYieldChangeWrapper(NUM_YIELD_TYPES, m_iBorderCivCityYieldChange);
-		kStream >> kBorderCivCityYieldChangeWrapper;
+		ArrayWrapper<int> kForeignBorderCityYieldChangeWrapper(NUM_YIELD_TYPES, m_iForeignBorderCityYieldChange);
+		kStream >> kForeignBorderCityYieldChangeWrapper;
+
+		ArrayWrapper<int> kDomesticBorderCityYieldChangeWrapper(NUM_YIELD_TYPES, m_iDomesticBorderCityYieldChange);
+		kStream >> kDomesticBorderCityYieldChangeWrapper;
 	}
 }
 
@@ -3521,7 +3534,8 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << m_iGreatWriterCultureBoostTurns;
 
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iGoldSpentYieldChange);
-	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iBorderCivCityYieldChange);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iForeignBorderCityYieldChange);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iDomesticBorderCityYieldChange);
 }
 
 // PRIVATE METHODS
