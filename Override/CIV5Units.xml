@@ -258442,7 +258442,7 @@ Fruitstrike
 		<Row>
 			<ID>82</ID>
 			<Type>TECH_FRANKS</Type>
-			<Description>TXT_KEY_TECH_AGRICULTURE_TITLE</Description>
+			<Description>Franks: Road movement</Description>
 			<Civilopedia>TXT_KEY_TECH_AGRICULTURE_DESC</Civilopedia>
 			<Help>TXT_KEY_TECH_AGRICULTURE_HELP</Help>
 			<AIWeight>0</AIWeight>
