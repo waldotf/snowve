@@ -116,6 +116,8 @@ public:
 	TechTypes GetCivilianParadropPrereqTech() const;
 	int GetGreatWriterCultureBoost() const;
 	int GetGreatWriterCultureBoostTurns() const;
+	int GetStartingDefenseUnitChange() const;
+	int GetStartingExploreUnitChange() const;
 	int GetUnresearchedTechBonusFromKills() const;
 	int GetExtraFoundedCityTerritoryClaimRange() const;
 	int GetFreeSocialPoliciesPerEra() const;
@@ -293,6 +295,8 @@ protected:
 	int m_iCivilianParadropRange;
 	int m_iGreatWriterCultureBoost;
 	int m_iGreatWriterCultureBoostTurns;
+	int m_iStartingDefenseUnitChange;
+	int m_iStartingExploreUnitChange;
 
 	TechTypes m_eFreeUnitPrereqTech;
 	TechTypes m_eCivilianParadropPrereqTech;
@@ -677,6 +681,15 @@ public:
 	int GetGreatWriterCultureBoostTurns() const
 	{
 		return m_iGreatWriterCultureBoostTurns;
+	};
+	// Starting units this civ gets on top of the era's, which may be negative (Quebec)
+	int GetStartingDefenseUnitChange() const
+	{
+		return m_iStartingDefenseUnitChange;
+	};
+	int GetStartingExploreUnitChange() const
+	{
+		return m_iStartingExploreUnitChange;
 	};
 	int GetUnresearchedTechBonusFromKills() const
 	{
@@ -1115,6 +1128,8 @@ private:
 	TechTypes m_eCivilianParadropPrereqTech;
 	int m_iGreatWriterCultureBoost;
 	int m_iGreatWriterCultureBoostTurns;
+	int m_iStartingDefenseUnitChange;
+	int m_iStartingExploreUnitChange;
 	ImprovementTypes m_eCombatBonusImprovement;
 	BuildingTypes m_eFreeBuilding;
 	BuildingTypes m_eFreeCapitalBuilding;

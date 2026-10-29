@@ -1846,6 +1846,8 @@ Only Gold spent on the city itself counts: purchasing units, buildings and proje
 
 A city whose own borders touch another of your cities gains +1 Food, and a city whose borders touch another player loses 1 Food. A city hemmed in by both gets each, which cancels out. City-States and barbarians are not another player for this. Both are rechecked at the start of each of your turns, so a border that moves is picked up the following turn.
 
+Quebec also opens with two Warriors rather than the usual Warrior and Scout. The Champlain can still be built from the first turn.
+
 ### Unique Building
 
 #### Cabane à Sucre (Replaces: Brewery)

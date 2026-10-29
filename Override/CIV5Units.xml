@@ -261946,6 +261946,9 @@ Fruitstrike
 		<!-- Anglican England: each Political Treatise gives the empire this much extra Culture for GreatWriterCultureBoostTurns turns (counted at Quick speed), and the boosts stack -->
 		<Column name="GreatWriterCultureBoost" type="integer" default="0"/>
 		<Column name="GreatWriterCultureBoostTurns" type="integer" default="0"/>
+		<!-- Quebec: starting units on top of the era's, which may be negative (CvPlayer::initFreeUnits) -->
+		<Column name="StartingDefenseUnitChange" type="integer" default="0"/>
+		<Column name="StartingExploreUnitChange" type="integer" default="0"/>
 	</Table>
 	<Traits>
 		<Delete />
@@ -272251,6 +272254,9 @@ Fruitstrike
 			<Type>TRAIT_NEW_FRANCE</Type>
 			<Description>TXT_KEY_TRAIT_NEW_FRANCE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_NEW_FRANCE_SHORT</ShortDescription>
+			<!-- Opens with a second Warrior in place of the Scout the era would otherwise hand out -->
+			<StartingDefenseUnitChange>1</StartingDefenseUnitChange>
+			<StartingExploreUnitChange>-1</StartingExploreUnitChange>
 		</Row>
 	</Traits>
 

@@ -94,6 +94,8 @@ CvTraitEntry::CvTraitEntry() :
 	m_iCivilianParadropRange(0),
 	m_iGreatWriterCultureBoost(0),
 	m_iGreatWriterCultureBoostTurns(0),
+	m_iStartingDefenseUnitChange(0),
+	m_iStartingExploreUnitChange(0),
 
 	m_eFreeUnitPrereqTech(NO_TECH),
 	m_eCivilianParadropPrereqTech(NO_TECH),
@@ -542,6 +544,18 @@ int CvTraitEntry::GetGreatWriterCultureBoost() const
 int CvTraitEntry::GetGreatWriterCultureBoostTurns() const
 {
 	return m_iGreatWriterCultureBoostTurns;
+}
+
+/// Accessor: starting defensive units on top of the era's, which may be negative (Quebec)
+int CvTraitEntry::GetStartingDefenseUnitChange() const
+{
+	return m_iStartingDefenseUnitChange;
+}
+
+/// Accessor: starting exploring units on top of the era's, which may be negative (Quebec)
+int CvTraitEntry::GetStartingExploreUnitChange() const
+{
+	return m_iStartingExploreUnitChange;
 }
 
 /// Accessor: modifier for beaker bonus towards unresearched tech upon killing unit from that tech
@@ -1154,6 +1168,8 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_iCivilianParadropRange				= kResults.GetInt("CivilianParadropRange");
 	m_iGreatWriterCultureBoost				= kResults.GetInt("GreatWriterCultureBoost");
 	m_iGreatWriterCultureBoostTurns			= kResults.GetInt("GreatWriterCultureBoostTurns");
+	m_iStartingDefenseUnitChange			= kResults.GetInt("StartingDefenseUnitChange");
+	m_iStartingExploreUnitChange			= kResults.GetInt("StartingExploreUnitChange");
 
 	const char* szTextVal = NULL;
 	szTextVal = kResults.GetText("FreeUnit");
@@ -1668,6 +1684,8 @@ void CvPlayerTraits::InitPlayerTraits()
 			{
 				m_iGreatWriterCultureBoostTurns = trait->GetGreatWriterCultureBoostTurns();
 			}
+			m_iStartingDefenseUnitChange += trait->GetStartingDefenseUnitChange();
+			m_iStartingExploreUnitChange += trait->GetStartingExploreUnitChange();
 			if(trait->GetCivilianParadropPrereqTech() != NO_TECH)
 			{
 				m_eCivilianParadropPrereqTech = trait->GetCivilianParadropPrereqTech();
@@ -1989,6 +2007,8 @@ void CvPlayerTraits::Reset()
 	m_eCivilianParadropPrereqTech = NO_TECH;
 	m_iGreatWriterCultureBoost = 0;
 	m_iGreatWriterCultureBoostTurns = 0;
+	m_iStartingDefenseUnitChange = 0;
+	m_iStartingExploreUnitChange = 0;
 	m_iUnresearchedTechBonusFromKills = 0;
 	m_iExtraFoundedCityTerritoryClaimRange = 0;
 	m_iFreeSocialPoliciesPerEra = 0;
@@ -3340,6 +3360,12 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 		kStream >> m_iGreatWriterCultureBoostTurns;
 	}
 
+	if (uiVersion >= 23)
+	{
+		kStream >> m_iStartingDefenseUnitChange;
+		kStream >> m_iStartingExploreUnitChange;
+	}
+
 	if (uiVersion >= 22)
 	{
 		ArrayWrapper<int> kGoldSpentYieldChangeWrapper(NUM_YIELD_TYPES, m_iGoldSpentYieldChange);
@@ -3357,7 +3383,7 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-	uint uiVersion = 22;
+	uint uiVersion = 23;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -3532,6 +3558,9 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 
 	kStream << m_iGreatWriterCultureBoost;
 	kStream << m_iGreatWriterCultureBoostTurns;
+
+	kStream << m_iStartingDefenseUnitChange;
+	kStream << m_iStartingExploreUnitChange;
 
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iGoldSpentYieldChange);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iForeignBorderCityYieldChange);

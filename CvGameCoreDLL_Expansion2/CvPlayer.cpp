@@ -1559,6 +1559,7 @@ void CvPlayer::initFreeUnits(CvGameInitialItemsOverrides& /*kOverrides*/)
 	// Defensive units
 	iFreeCount = gameStartEra.getStartingDefenseUnits();
 	iFreeCount += playerHandicap.getStartingDefenseUnits();
+	iFreeCount += GetPlayerTraits()->GetStartingDefenseUnitChange();
 
 	if(!GC.getGame().isOption("GAMEOPTION_AI_HANDICAP_START"))
 	{
@@ -1585,6 +1586,7 @@ void CvPlayer::initFreeUnits(CvGameInitialItemsOverrides& /*kOverrides*/)
 	// Explore units
 	iFreeCount = gameStartEra.getStartingExploreUnits();
 	iFreeCount += playerHandicap.getStartingExploreUnits();
+	iFreeCount += GetPlayerTraits()->GetStartingExploreUnitChange();
 
 	if(!GC.getGame().isOption("GAMEOPTION_AI_HANDICAP_START"))
 	{
