@@ -273,7 +273,7 @@ public:
 	bool IsTraitCivilianParadrop() const;
 	int GetFriendlyTerritoryMoveTrait() const;
 	int GetFriendlyTerritoryExtraMoves(const CvPlot* pPlot) const;
-	void RefreshFriendlyTerritoryMoves(int iOldExtraMoves);
+	void UpdateFriendlyTerritoryTurnMoves();
 	void DoTerrainTurnDamage();
 	bool canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const;
 	bool canParadropAt(const CvPlot* pPlot, int iX, int iY) const;
@@ -1334,6 +1334,7 @@ protected:
 	FAutoVariable<int, CvUnit> m_iGameTurnCreated;
 	FAutoVariable<int, CvUnit> m_iDamage;
 	FAutoVariable<int, CvUnit> m_iMoves;
+	FAutoVariable<int, CvUnit> m_iFriendlyTerritoryTurnMoves;
 	FAutoVariable<bool, CvUnit> m_bHasMoved;
 	FAutoVariable<bool, CvUnit> m_bImmobile;
 	FAutoVariable<int, CvUnit> m_iExperience;

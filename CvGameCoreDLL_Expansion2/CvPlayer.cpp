@@ -4792,6 +4792,7 @@ void CvPlayer::DoUnitReset()
 		}
 
 		// Finally (now that healing is done), restore movement points
+		pLoopUnit->UpdateFriendlyTerritoryTurnMoves();
 		pLoopUnit->setMoves(pLoopUnit->maxMoves());
 		pLoopUnit->setHasMoved(false);
 		if(pLoopUnit->IsGreatGeneral())
