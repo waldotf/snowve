@@ -4580,6 +4580,17 @@ void CvPlayer::doTurnPostDiplomacy()
 	// Science
 	doResearch();
 
+	// Snowve: a city that finished an order this turn got no research-process science above (the
+	// overflow exploit fix in CvCity::doProduction). Science has now been collected, so release that
+	// latch; otherwise a city switched to Research during the coming turn shows no science for it.
+	{
+		int iLoop = 0;
+		for(CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			pLoopCity->SetFinishedOrderThisTurn(false);
+		}
+	}
+
 	GetEspionage()->DoTurn();
 
 	// Faith
