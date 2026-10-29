@@ -566,29 +566,13 @@ end );
 Controls.MapInfoButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveMapInfoOpen(); end );
 
 ----------------------------------------------------------------
--- Player Indicators panel checkbox (map options panel)
---
--- The panel itself is drawn by SnowveSettlePlans (top left of the screen). The
--- checkbox flips the saved setting and tells that context through
--- LuaEvents.SnowveSettlePlanPanelToggled. Same per-machine user data as the
--- streamer panel; on unless it was switched off.
-----------------------------------------------------------------
-local function IsSettlePlanPanelEnabled()
-	return g_StreamerUserData.GetValue( "bEnabledSettlePlanPanel" ) ~= 0;
-end
-
-Controls.ShowSettlePlanPanel:RegisterCheckHandler( function( bIsChecked )
-	g_StreamerUserData.SetValue( "bEnabledSettlePlanPanel", bIsChecked and 1 or 0 );
-	LuaEvents.SnowveSettlePlanPanelToggled( bIsChecked );
-end );
-
-----------------------------------------------------------------
 -- Button column beside the minimap, bottom to top: strategic view and map
 -- options (both in the XML stack), then turn timer (only when the turn timer is
 -- on), streamer toggle, map info. Every slot above the stack is placed here from
 -- one running offset so a new button can't land on top of another one. The
--- hotkey manager button and the Player Indicators checkbox live in the map
--- options panel. With the turn timer shown the column reaches 226, just under the
+-- hotkey manager button lives in the map options panel. The Player Indicators
+-- panel has no toggle: it shows whenever there are marks or arrows. With the
+-- turn timer shown the column reaches 226, just under the
 -- top of the minimap frame (237: its 276 height less the 39 it hangs below the
 -- screen); a sixth button would stick out above the minimap.
 ----------------------------------------------------------------
@@ -610,4 +594,3 @@ end
 LayoutButtonColumn();
 
 UpdateStreamerButtons( IsStreamerPanelEnabled() );
-Controls.ShowSettlePlanPanel:SetCheck( IsSettlePlanPanelEnabled() );

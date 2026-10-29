@@ -37,10 +37,8 @@
 --
 -- Player Indicators panel (top left of the screen): a header row with an icon over each count column, then one row per
 -- player of the team with their civ symbol, name, the number of city spot marks and of arrows they set, and a Clear
--- button that clears both for the whole team. It is toggled by the "Player Indicators panel"
--- checkbox in the map options panel (MiniMapPanel.lua, LuaEvents.SnowveSettlePlanPanelToggled); the setting is saved per
--- machine in the "SnowveData" user data as bEnabledSettlePlanPanel and is on unless switched off. The panel is
--- hidden while there are no marks or arrows and while the city screen is open.
+-- button that clears both for the whole team. There is no toggle: the panel shows whenever there are marks or arrows,
+-- and is hidden while there are none and while the city screen is open.
 --
 -- Differences from the skirm version:
 -- - Hex highlight styles: SnowveSettlePlan (gold outline) and SnowveSettlePlanFill (white fill, about 10% opaque)
@@ -427,8 +425,6 @@ end
 -- Player Indicators panel (see the top of the file)
 -------------------------------------------------
 local PANEL_PAD_Y = 34;		-- header row above the rows plus the bottom margin, see SnowveSettlePlans.xml
-local g_PanelUserData = Modding.OpenUserData( "SnowveData", 1 );
-local bPanelEnabled = g_PanelUserData.GetValue( "bEnabledSettlePlanPanel" ) ~= 0;
 local tPanelRows = {};		-- [ iPlayer ] = SpotRowInstance; built once per player and reused, never destroyed
 local bPanelMoved = false;
 
@@ -484,7 +480,7 @@ end
 RefreshPanel = function()
 	MovePanelUp();
 	local bAnyMarks = next( tMarks ) ~= nil or next( tArrows ) ~= nil;
-	local bShow = bPanelEnabled and bAnyMarks and not bCityScreenOpen;
+	local bShow = bAnyMarks and not bCityScreenOpen;
 	Controls.SpotPanel:SetHide( not bShow );
 	if not bShow then
 		return;
@@ -508,10 +504,6 @@ RefreshPanel = function()
 	Controls.SpotPanel:SetSizeY( Controls.SpotPanelStack:GetSizeY() + PANEL_PAD_Y );
 end
 
-LuaEvents.SnowveSettlePlanPanelToggled.Add( function( bEnabled )
-	bPanelEnabled = bEnabled;
-	RefreshPanel();
-end );
 -- A teammate may have died since the last refresh
 Events.ActivePlayerTurnStart.Add( function() RefreshPanel(); end );
 
