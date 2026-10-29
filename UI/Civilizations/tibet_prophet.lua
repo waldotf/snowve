@@ -1,29 +1,8 @@
 include("snowveutilities.lua")
 
-local iProphetID = GameInfo.Units.UNIT_PROPHET.ID
-local iProphetOverride = GameInfo.Units.UNIT_DALAILAMA.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_TIBET"].ID
+-- The Dalai Lama replacing the Great Prophet is the Civilization_UnitTypeSwaps table (Override/CIV5Units.xml), done in the DLL.
 local iCiv = GameInfoTypes["CIVILIZATION_TIBET"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
-
-function TibetOverride(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (pPlayer:GetCivilizationType() == iCivType) then
-      	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		pUnit = pPlayer:GetUnitByID(iUnit);
-               if (pUnit:GetUnitType() == iProphetID) then
-                   local newUnit = pPlayer:InitUnit(iProphetOverride, pUnit:GetX(), pUnit:GetY())
-                    newUnit:Convert(pUnit);
-                end
-            end
-        end
-    end
-end
-
-if bIsActive then
-	Events.SerialEventUnitCreated.Add(TibetOverride)
-end
 
 if bIsActive then
 local tTibetTechBuildings = {

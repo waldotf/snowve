@@ -8840,7 +8840,7 @@ void CvCity::UpdateBorderFlags()
 		{
 			// Only the tiles this city holds count as its border, not every tile of ours nearby
 			CvPlot* pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
-			if(pLoopPlot == NULL || pLoopPlot->getOwningCity() != this)
+			if(pLoopPlot == NULL || pLoopPlot->getWorkingCity() != this)
 			{
 				continue;
 			}
@@ -8862,7 +8862,7 @@ void CvCity::UpdateBorderFlags()
 				if(eAdjacentOwner == eOwner)
 				{
 					// One of ours, so it counts only if it belongs to a different city of ours
-					const CvCity* pAdjacentCity = pAdjacentPlot->getOwningCity();
+					const CvCity* pAdjacentCity = pAdjacentPlot->getWorkingCity();
 					if(pAdjacentCity != NULL && pAdjacentCity != this)
 					{
 						bTouchingOwnCity = true;

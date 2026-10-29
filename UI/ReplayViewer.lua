@@ -669,11 +669,9 @@ Panels = {
 						if(s ~= 0) then
 							if turn < minTurn then
 								minTurn = turn;
-								print("updated min turn to " .. turn)
 							end
 							if turn > maxTurn then
 								maxTurn = turn;
-								print("updated max turn to " .. turn)
 							end
 						end
 					end

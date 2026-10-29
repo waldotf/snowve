@@ -6,28 +6,8 @@ include("snowveutilities.lua")
 -- DateCreated: 12/17/2024
 --------------------------------------------------------------
 
-local iInquisitorID = GameInfoTypes["UNIT_INQUISITOR"]
 local iCiv = GameInfoTypes["CIVILIZATION_LITHUANIA"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
-local medic1 = GameInfoTypes["PROMOTION_MEDIC"]
-local medic2 = GameInfoTypes["PROMOTION_MEDIC_II"]
-
-function LithuaniaInquisitorPromotion(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer];
-    if (pPlayer:IsEverAlive()) then
-        if (pPlayer:GetCivilizationType() == iCiv) then
-       	    if pPlayer:GetUnitByID(iUnit) ~= nil then
-		        pUnit = pPlayer:GetUnitByID(iUnit);
-                if (pUnit:GetUnitType() == iInquisitorID) then
-                    pUnit:SetHasPromotion(medic1, true)
-                    pUnit:SetHasPromotion(medic2, true)
-                end
-            end
-        end
-    end
-end
-
-
 
 --Spawn a free Krivis at Philosophy
 local krivisTechs = {
@@ -80,7 +60,6 @@ function LithuaniaNationalBuildingBuiltSpawn(playerID, cityID, buildingID)
 end
 
 if bIsActive then
-	Events.SerialEventUnitCreated.Add(LithuaniaInquisitorPromotion)
     GameEvents.TeamSetHasTech.Add(LithuaniaKrivisSpawnTech)
     GameEvents.PlayerAdoptPolicy.Add(LithuaniaKrivisSpawnPolicy)
     GameEvents.CityConstructed.Add(LithuaniaNationalBuildingBuiltSpawn)

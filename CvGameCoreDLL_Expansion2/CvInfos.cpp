@@ -2190,6 +2190,26 @@ int CvCivilizationInfo::getCivilizationUnits(int i) const
 	return m_piCivilizationUnits ? m_piCivilizationUnits[i] : -1;
 }
 //------------------------------------------------------------------------------
+UnitTypes CvCivilizationInfo::GetUnitTypeSwap(UnitTypes eUnit) const
+{
+	for(size_t i = 0; i < m_aUnitTypeSwaps.size(); ++i)
+	{
+		if(m_aUnitTypeSwaps[i].first == eUnit)
+			return m_aUnitTypeSwaps[i].second;
+	}
+	return NO_UNIT;
+}
+//------------------------------------------------------------------------------
+UnitTypes CvCivilizationInfo::GetUnitTypeSwapRevert(UnitTypes eUnit) const
+{
+	for(size_t i = 0; i < m_aUnitTypeSwapsReverted.size(); ++i)
+	{
+		if(m_aUnitTypeSwapsReverted[i].second == eUnit)
+			return m_aUnitTypeSwapsReverted[i].first;
+	}
+	return NO_UNIT;
+}
+//------------------------------------------------------------------------------
 bool CvCivilizationInfo::isCivilizationBuildingOverridden(int i) const
 {
 	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
@@ -2429,6 +2449,32 @@ bool CvCivilizationInfo::CacheResults(Database::Results& kResults, CvDatabaseUti
 
 		pResults->Reset();
 
+	}
+
+	//Unit type swaps: CvPlayer::initUnit creates UnitType instead of OriginalUnitType for this civ,
+	//whichever way the unit comes (built, bought, free, upgraded, gifted)
+	{
+		m_aUnitTypeSwaps.clear();
+		m_aUnitTypeSwapsReverted.clear();
+
+		std::string key = "Civilization_UnitTypeSwaps";
+		Database::Results* pResults = kUtility.GetResults(key);
+		if(pResults == NULL)
+		{
+			pResults = kUtility.PrepareResults(key, "select a.ID, b.ID, OthersRevert from Civilization_UnitTypeSwaps inner join Units a on OriginalUnitType = a.Type inner join Units b on UnitType = b.Type where CivilizationType = ?");
+		}
+
+		pResults->Bind(1, szType);
+
+		while(pResults->Step())
+		{
+			const std::pair<UnitTypes, UnitTypes> kSwap((UnitTypes)pResults->GetInt(0), (UnitTypes)pResults->GetInt(1));
+			m_aUnitTypeSwaps.push_back(kSwap);
+			if(pResults->GetBool(2))
+				m_aUnitTypeSwapsReverted.push_back(kSwap);
+		}
+
+		pResults->Reset();
 	}
 
 	//FreeUnits

@@ -122294,11 +122294,6 @@ Fruitstrike
 			<UnitType>UNIT_DALAILAMA</UnitType>
 		</Row>
 		<Row>
-			<CivilizationType>CIVILIZATION_LITHUANIA</CivilizationType>
-			<UnitClassType>UNITCLASS_INQUISITOR</UnitClassType>
-			<UnitType>UNIT_KUNIGAS</UnitType>
-		</Row>
-		<Row>
 			<CivilizationType>CIVILIZATION_CANADA</CivilizationType>
 			<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType>
 			<UnitType>UNIT_RCE</UnitType>
@@ -122531,6 +122526,54 @@ Fruitstrike
 			<UnitType>UNIT_ROCKET_CORPS</UnitType>
 		</Row>
 	</Civilization_UnitClassOverrides>
+
+	<!-- Snowve DLL (CvPlayer::GetSwappedUnitType): a civ gets UnitType whenever it would get OriginalUnitType, however
+	     the unit comes (built, bought, free, upgraded, gifted). With OthersRevert, any other civ that gets UnitType
+	     gets OriginalUnitType instead. Replaces the Lua swaps on Events.SerialEventUnitCreated, which ran on each
+	     client's UI thread and could desync multiplayer. -->
+	<Table name="Civilization_UnitTypeSwaps">
+		<Column name="CivilizationType" type="text" reference="Civilizations(Type)" />
+		<Column name="OriginalUnitType" type="text" reference="Units(Type)" />
+		<Column name="UnitType" type="text" reference="Units(Type)" />
+		<Column name="OthersRevert" type="boolean" default="false" />
+	</Table>
+	<Civilization_UnitTypeSwaps>
+		<Row>
+			<CivilizationType>CIVILIZATION_ZULU</CivilizationType>
+			<OriginalUnitType>UNIT_WORKER</OriginalUnitType>
+			<UnitType>UNIT_ZULU_WORKER</UnitType>
+			<OthersRevert>true</OthersRevert>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_VIET</CivilizationType>
+			<OriginalUnitType>UNIT_WORKER</OriginalUnitType>
+			<UnitType>UNIT_VIETNAM_WORKER</UnitType>
+			<OthersRevert>true</OthersRevert>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ARGENTINA</CivilizationType>
+			<OriginalUnitType>UNIT_WORKER</OriginalUnitType>
+			<UnitType>UNIT_ARGENTINA_WORKER</UnitType>
+			<OthersRevert>true</OthersRevert>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MALAGASY</CivilizationType>
+			<OriginalUnitType>UNIT_INQUISITOR</OriginalUnitType>
+			<UnitType>UNIT_MPIAMBINA</UnitType>
+			<OthersRevert>true</OthersRevert>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CHILE</CivilizationType>
+			<OriginalUnitType>UNIT_GREAT_ADMIRAL</OriginalUnitType>
+			<UnitType>UNIT_CHILE_GREAT_ADMIRAL</UnitType>
+			<OthersRevert>true</OthersRevert>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_TIBET</CivilizationType>
+			<OriginalUnitType>UNIT_PROPHET</OriginalUnitType>
+			<UnitType>UNIT_DALAILAMA</UnitType>
+		</Row>
+	</Civilization_UnitTypeSwaps>
 
 	<Table name="Civilizations">
 		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
