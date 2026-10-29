@@ -186,9 +186,7 @@ Unique Settler replacement. Only The United States may build it. Ignores terrain
 **Leader**: Henry VIII
 
 ### Unique Ability: Book of Common Prayer
-When a Great Writer writes a Political Treatise, every one of your cities produces +25% Culture for the next 5 turns.
-Boosts stack: writing three treatises in the same turn gives +75% Culture for 5 turns, and a treatise written while an earlier boost is still running adds to it without cutting it short.
-The 5 turns are counted at Quick speed; slower game speeds run proportionally longer. This applies to Great Writers you were gifted as well as ones you generated.
+When a Great Writer writes a Political Treatise, every city produces +25% Culture for the next 5 turns, and treatises written while a boost is running stack with it. The 5 turns are at Quick speed; slower speeds run longer.
 
 ### Unique Building
 
@@ -921,8 +919,7 @@ Built on Grassland, Plains, Desert, Tundra (unlocked at Mining). +1 Production. 
 **Leader**: Pericles
 
 ### Unique Ability: Hellenic League
-A city garrisoned by a Hoplite produces +1 Food, +1 Culture and +1 Gold, once Bronze Working is researched. No other unit counts, so a Hoplite upgraded to a Pikeman stops paying for its city.
-Greece starts with two Hoplites instead of the usual Warrior and Scout. The garrison is rechecked at the start of each of your turns, when a city is founded or finishes a unit, and when a tech is researched.
+A city garrisoned by a Hoplite produces +1 Food, +1 Culture and +1 Gold, once Bronze Working is researched. No other unit counts, not even a Hoplite upgraded to a Pikeman. Starts with two Hoplites instead of a Warrior and a Scout.
 
 ### Unique Building
 
@@ -932,7 +929,7 @@ Replaces the Amphitheater. Gives additional Culture and +1 Writer slot. City mus
 ### Unique Unit
 
 #### Hoplite (Replaces: Spearman)
-Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks may build it. 14 Combat Strength against the Spearman's 11, and far cheaper: 25 Production on Quick speed where the Spearman costs 37. Starts with Anti-Mounted I and both Medic promotions. Never becomes obsolete, so Greece can keep building the unit its ability depends on.
+Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks may build it. 14 Combat Strength against the Spearman's 11, costs 25 Production on Quick speed instead of 37, and never becomes obsolete.
 
 ---
 
@@ -1842,18 +1839,12 @@ Receives a second attack, unlike the Rifleman it replaces.
 **Leader**: Rene Levesque
 
 ### Unique Ability: Company of One Hundred Associates
-Every 100 Gold invested in one of your cities gives that city +1 Culture and +1 Gold.
-Only Gold spent on the city itself counts: purchasing units, buildings and projects, hurrying production, and buying tiles. Each city keeps its own running total, so Gold left over waits for that city’s next purchase, and Gold spent on upgrades, City-State gifts or deals does not count at all.
-
-A city whose own borders touch another of your cities gains +1 Food, and a city whose borders touch another player loses 1 Food. A city hemmed in by both gets each, which cancels out. City-States and barbarians are not another player for this. Both are rechecked at the start of each of your turns, so a border that moves is picked up the following turn.
-
-Quebec also opens with two Warriors rather than the usual Warrior and Scout. The Champlain can still be built from the first turn.
+Gain 1 Culture and 1 Gold in a city for every 100 Gold spent in that city. Gain +1 Food in cities that touch borders with an internal city; -1 Food in cities that touch a foreign border.
 
 ### Unique Building
 
 #### Cabane à Sucre (Replaces: Brewery)
-Available at Engineering, and only in a city that already has a Lumbermill standing on one of its own tiles. A pillaged Lumbermill does not count, and neither does one on a tile another of your cities holds.
-+2 Gold, +1 Happiness, and +2 Gold from Wine, Salt, Coffee and Tea. +1 Food and +1 Gold from every Lumbermill worked by the city.
+Available at Engineering, and only in a city that already has a Lumbermill. +2 Gold, +1 Happiness, +2 Gold from Wine, Salt, Coffee and Tea, and +1 Food and +1 Gold from each Lumbermill.
 
 ### Unique Unit
 
@@ -2170,8 +2161,7 @@ Unique Anti-Aircraft Gun with 3 Intercept range.
 **Leader**: 'Aho'eitu
 
 ### Unique Ability: Voyagers
-Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal land tile. As with a paratrooper, the unit must not have moved yet that turn, and the drop uses the whole turn: the unit cannot move again after landing.
-Every non-combat land unit qualifies, Settlers and Workers included.
+Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal land tile. The unit must not have moved that turn, and the drop uses its whole turn.
 
 ### Unique Buildings
 
