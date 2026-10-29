@@ -1730,6 +1730,7 @@ CvBuildingClassInfo::CvBuildingClassInfo() :
 	m_iDefaultBuildingIndex(NO_BUILDING),
 	m_bNoLimit(false),
 	m_bMonument(false),
+	m_bCountsAsNationalWonder(false),
 	m_piVictoryThreshold(NULL)
 {
 }
@@ -1779,6 +1780,12 @@ bool CvBuildingClassInfo::isMonument() const
 	return m_bMonument;
 }
 //------------------------------------------------------------------------------
+/// Counted by the policies that pay Happiness per National Wonder (Honor, Tradition, Fascism)
+bool CvBuildingClassInfo::isCountsAsNationalWonder() const
+{
+	return m_bCountsAsNationalWonder;
+}
+//------------------------------------------------------------------------------
 int CvBuildingClassInfo::getVictoryThreshold(int i) const
 {
 	CvAssertMsg(i < GC.getNumVictoryInfos(), "Index out of bounds");
@@ -1799,6 +1806,7 @@ bool CvBuildingClassInfo::CacheResults(Database::Results& kResults, CvDatabaseUt
 
 	m_bNoLimit = kResults.GetBool("NoLimit");
 	m_bMonument = kResults.GetBool("Monument");
+	m_bCountsAsNationalWonder = kResults.GetBool("CountsAsNationalWonder");
 
 	//References
 	const char* szDefaultBuilding = kResults.GetText("DefaultBuilding");

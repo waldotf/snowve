@@ -3436,7 +3436,7 @@ UnitTypes CvPlayer::GetSwappedUnitType(UnitTypes eUnit) const
 	return eUnit;
 }
 
-CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI, DirectionTypes eFacingDirection, bool bNoMove, bool bSetupGraphical, int iMapLayer /* = 0 */, int iNumGoodyHutsPopped)
+CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI, DirectionTypes eFacingDirection, bool bNoMove, bool bSetupGraphical, int iMapLayer /* = 0 */, int iNumGoodyHutsPopped, bool bGift)
 {
 	CvAssertMsg(eUnit != NO_UNIT, "Unit is not assigned a valid value");
 	if (eUnit == NO_UNIT)
@@ -3461,6 +3461,12 @@ CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI,
 			m_bEverTrainedBuilder = true;
 		}
 		// end added for the tutorial
+
+		static const UnitClassTypes eGreatGeneralClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL", true);
+		if(!bGift && eGreatGeneralClass != NO_UNITCLASS && pUnit->getUnitClassType() == eGreatGeneralClass)
+		{
+			DoGreatGeneralFreeUnits();
+		}
 	}
 
 	m_kPlayerAchievements.AddUnit(pUnit);
@@ -12211,7 +12217,9 @@ int CvPlayer::GetNumImprovedSeaLuxuries() const
 }
 
 //	--------------------------------------------------------------------------------
-/// How many National Wonders we hold, by the game's own definition rather than a hand-kept list
+/// How many National Wonders we hold, for the policies that pay Happiness per National Wonder.
+/// Only classes marked CountsAsNationalWonder count: the game's own isNationalWonderClass also takes
+/// in the Palace, the guilds and every capped dummy building.
 int CvPlayer::GetNumNationalWonders() const
 {
 	int iCount = 0;
@@ -12220,13 +12228,49 @@ int CvPlayer::GetNumNationalWonders() const
 	{
 		const BuildingClassTypes eBuildingClass = static_cast<BuildingClassTypes>(iI);
 		CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo(eBuildingClass);
-		if(pkBuildingClassInfo != NULL && ::isNationalWonderClass(*pkBuildingClassInfo))
+		if(pkBuildingClassInfo != NULL && pkBuildingClassInfo->isCountsAsNationalWonder())
 		{
 			iCount += getBuildingClassCount(eBuildingClass);
 		}
 	}
 
 	return iCount;
+}
+
+//	--------------------------------------------------------------------------------
+/// Fascist Art: a policy can hand out a Great Person of its own whenever we gain a Great General,
+/// however it arrives (experience, Great Person points, Faith, a wonder's free unit, ...). Called
+/// from initUnit, which a gifted General skips, so passing one between teammates pays nothing.
+void CvPlayer::DoGreatGeneralFreeUnits()
+{
+	for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
+	{
+		const PolicyTypes ePolicy = static_cast<PolicyTypes>(iPolicyLoop);
+		if(!GetPlayerPolicies()->HasPolicy(ePolicy) || GetPlayerPolicies()->IsPolicyBlocked(ePolicy))
+		{
+			continue;
+		}
+
+		CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
+		if(pkPolicyInfo == NULL)
+		{
+			continue;
+		}
+
+		const UnitClassTypes eFreeUnitClass = pkPolicyInfo->GetGreatGeneralFreeUnitClass();
+		if(eFreeUnitClass == NO_UNITCLASS)
+		{
+			continue;
+		}
+
+		// This civ's own unit for that class, so a unique Great Person is respected
+		const UnitTypes eFreeUnit = (UnitTypes)getCivilizationInfo().getCivilizationUnits(eFreeUnitClass);
+		CvCity* pCapital = getCapitalCity();
+		if(eFreeUnit != NO_UNIT && pCapital != NULL)
+		{
+			initUnit(eFreeUnit, pCapital->getX(), pCapital->getY());
+		}
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -25163,38 +25207,6 @@ void CvPlayer::createGreatGeneral(UnitTypes eGreatPersonUnit, int iX, int iY)
 	if (IsWarHero())
 	{
 		addFreeUnit((UnitTypes)GC.getInfoTypeForString("UNIT_ARTIST"));
-	}
-
-	// Fascist Art: a policy can hand out a Great Person of its own whenever a General is born.
-	// Only a General the player actually earns reaches this function, so a General given away
-	// or captured does not pay out a second time.
-	for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-	{
-		const PolicyTypes ePolicy = static_cast<PolicyTypes>(iPolicyLoop);
-		if(!GetPlayerPolicies()->HasPolicy(ePolicy) || GetPlayerPolicies()->IsPolicyBlocked(ePolicy))
-		{
-			continue;
-		}
-
-		CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
-		if(pkPolicyInfo == NULL)
-		{
-			continue;
-		}
-
-		const UnitClassTypes eFreeUnitClass = pkPolicyInfo->GetGreatGeneralFreeUnitClass();
-		if(eFreeUnitClass == NO_UNITCLASS)
-		{
-			continue;
-		}
-
-		// This civ's own unit for that class, so a unique Great Person is respected
-		const UnitTypes eFreeUnit = (UnitTypes)getCivilizationInfo().getCivilizationUnits(eFreeUnitClass);
-		CvCity* pCapital = getCapitalCity();
-		if(eFreeUnit != NO_UNIT && pCapital != NULL)
-		{
-			initUnit(eFreeUnit, pCapital->getX(), pCapital->getY());
-		}
 	}
 
 	changeGreatGeneralsThresholdModifier(/*50*/ GC.getGREAT_GENERALS_THRESHOLD_INCREASE() * ((getGreatGeneralsCreated() / 10) + 1));

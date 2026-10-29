@@ -520,6 +520,7 @@ public:
 
 	bool isNoLimit() const;
 	bool isMonument() const;
+	bool isCountsAsNationalWonder() const;
 
 	// Arrays
 	int getVictoryThreshold(int i) const;
@@ -535,6 +536,7 @@ protected:
 
 	bool m_bNoLimit;
 	bool m_bMonument;
+	bool m_bCountsAsNationalWonder;
 
 	// Arrays
 	int* m_piVictoryThreshold;

@@ -104,7 +104,7 @@ public:
 	bool CanLiberatePlayer(PlayerTypes ePlayer);
 	bool CanLiberatePlayerCity(PlayerTypes ePlayer);
 
-	CvUnit* initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, bool bNoMove=false, bool bSetupGraphical=true, int iMapLayer = 0, int iNumGoodyHutsPopped = 0);
+	CvUnit* initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, bool bNoMove=false, bool bSetupGraphical=true, int iMapLayer = 0, int iNumGoodyHutsPopped = 0, bool bGift = false);
 	CvUnit* initUnitWithNameOffset(UnitTypes eUnit, int nameOffset, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, bool bNoMove = false, bool bSetupGraphical = true, int iMapLayer = 0, int iNumGoodyHutsPopped = 0);
 	UnitTypes GetSwappedUnitType(UnitTypes eUnit) const;
 
@@ -558,6 +558,7 @@ public:
 	int GetHappinessFromPolicies() const;
 	int GetNumImprovedSeaLuxuries() const;
 	int GetNumNationalWonders() const;
+	void DoGreatGeneralFreeUnits();
 	bool IsWorkerIgnoreTerrainCost() const;
 	int GetHappinessFromCities() const;
 	int GetHappinessFromBuildings() const;

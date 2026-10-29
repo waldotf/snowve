@@ -37590,6 +37590,8 @@ Fruitstrike
 		<Column name="ExtraPlayerInstances" type="integer" default="0" />
 		<Column name="NoLimit" type="boolean" default="0" />
 		<Column name="Monument" type="boolean" default="0" />
+		<!-- Counted by the policies that pay Happiness per National Wonder (Honor, Tradition, Fascism) -->
+		<Column name="CountsAsNationalWonder" type="boolean" default="0" />
 	</Table>
 	<BuildingClasses>
 		<Delete />
@@ -38149,6 +38151,7 @@ Fruitstrike
 		<Row>
 			<ID>47</ID>
 			<Type>BUILDINGCLASS_HEROIC_EPIC</Type>
+			<CountsAsNationalWonder>true</CountsAsNationalWonder>
 			<Description>TXT_KEY_BUILDING_HEROIC_EPIC</Description>
 			<DefaultBuilding>BUILDING_HEROIC_EPIC</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
@@ -38161,6 +38164,7 @@ Fruitstrike
 		<Row>
 			<ID>48</ID>
 			<Type>BUILDINGCLASS_NATIONAL_EPIC</Type>
+			<CountsAsNationalWonder>true</CountsAsNationalWonder>
 			<Description>TXT_KEY_BUILDING_NATIONAL_EPIC</Description>
 			<DefaultBuilding>BUILDING_NATIONAL_EPIC</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
@@ -38173,6 +38177,7 @@ Fruitstrike
 		<Row>
 			<ID>49</ID>
 			<Type>BUILDINGCLASS_CIRCUS_MAXIMUS</Type>
+			<CountsAsNationalWonder>true</CountsAsNationalWonder>
 			<Description>TXT_KEY_BUILDING_CIRCUS_MAXIMUS</Description>
 			<DefaultBuilding>BUILDING_CIRCUS_MAXIMUS</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
@@ -38185,6 +38190,7 @@ Fruitstrike
 		<Row>
 			<ID>50</ID>
 			<Type>BUILDINGCLASS_NATIONAL_TREASURY</Type>
+			<CountsAsNationalWonder>true</CountsAsNationalWonder>
 			<Description>TXT_KEY_BUILDING_NATIONAL_TREASURY</Description>
 			<DefaultBuilding>BUILDING_NATIONAL_TREASURY</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
@@ -38197,6 +38203,7 @@ Fruitstrike
 		<Row>
 			<ID>51</ID>
 			<Type>BUILDINGCLASS_NATIONAL_COLLEGE</Type>
+			<CountsAsNationalWonder>true</CountsAsNationalWonder>
 			<Description>TXT_KEY_BUILDING_NATIONAL_COLLEGE</Description>
 			<DefaultBuilding>BUILDING_NATIONAL_COLLEGE</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
@@ -38209,6 +38216,7 @@ Fruitstrike
 		<Row>
 			<ID>52</ID>
 			<Type>BUILDINGCLASS_IRONWORKS</Type>
+			<CountsAsNationalWonder>true</CountsAsNationalWonder>
 			<Description>TXT_KEY_BUILDING_IRONWORKS</Description>
 			<DefaultBuilding>BUILDING_IRONWORKS</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
@@ -38233,6 +38241,7 @@ Fruitstrike
 		<Row>
 			<ID>54</ID>
 			<Type>BUILDINGCLASS_HERMITAGE</Type>
+			<CountsAsNationalWonder>true</CountsAsNationalWonder>
 			<Description>TXT_KEY_BUILDING_HERMITAGE</Description>
 			<DefaultBuilding>BUILDING_HERMITAGE</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
@@ -38713,6 +38722,7 @@ Fruitstrike
 		<Row>
 			<ID>113</ID>
 			<Type>BUILDINGCLASS_INTELLIGENCE_AGENCY</Type>
+			<CountsAsNationalWonder>true</CountsAsNationalWonder>
 			<Description>TXT_KEY_BUILDING_INTELLIGENCE_AGENCY</Description>
 			<DefaultBuilding>BUILDING_INTELLIGENCE_AGENCY</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
@@ -38725,6 +38735,7 @@ Fruitstrike
 		<Row>
 			<ID>114</ID>
 			<Type>BUILDINGCLASS_GRAND_TEMPLE</Type>
+			<CountsAsNationalWonder>true</CountsAsNationalWonder>
 			<Description>TXT_KEY_BUILDING_GRAND_TEMPLE</Description>
 			<DefaultBuilding>BUILDING_GRAND_TEMPLE</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
@@ -38845,6 +38856,7 @@ Fruitstrike
 		<Row>
 			<ID>124</ID>
 			<Type>BUILDINGCLASS_TOURIST_CENTER</Type>
+			<CountsAsNationalWonder>true</CountsAsNationalWonder>
 			<Description>TXT_KEY_BUILDING_TOURIST_CENTER</Description>
 			<DefaultBuilding>BUILDING_TOURIST_CENTER</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
