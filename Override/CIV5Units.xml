@@ -94317,9 +94317,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row> 
 			<Type>BUILDING_VATICAN_TRAIT_SCIENTIST</Type> 
@@ -94338,9 +94338,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row> 
 			<Type>BUILDING_VATICAN_TRAIT_MERCHANT</Type> 
@@ -94359,9 +94359,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row> 
 			<Type>BUILDING_VATICAN_TRAIT_ENGINEER</Type> 
@@ -94380,9 +94380,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row> 
 			<Type>BUILDING_VATICAN_TRAIT_WRITER</Type> 
@@ -94401,9 +94401,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row> 
 			<Type>BUILDING_VATICAN_TRAIT_ARTIST</Type> 
@@ -94422,9 +94422,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row> 
 			<Type>BUILDING_VATICAN_TRAIT_MUSICIAN</Type> 
@@ -94443,9 +94443,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 
 		<Row> 
@@ -94465,9 +94465,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>0</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row>
 			<Type>BUILDING_FASCISM_NATIONAL_WONDER</Type>
@@ -94502,9 +94502,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 
 		<Delete Type="BUILDING_SYNAGOGUE" />
@@ -95248,9 +95248,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row> 
 			<Type>BUILDING_SWISS_TRAIT</Type> 
@@ -95269,9 +95269,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row> 
 			<Type>BUILDING_BABYLON_TRAIT</Type> 
@@ -95290,9 +95290,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row>
 			<Type>BUILDING_FOUR_YEAR_PLAN_GOLD</Type>
@@ -95311,9 +95311,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<GreatWorkCount>-1</GreatWorkCount>
 			<DisplayPosition>0</DisplayPosition>
-			<PortraitIndex>2</PortraitIndex>
+			<PortraitIndex>0</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas>
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas>
 			<GoldMaintenance>1</GoldMaintenance>
 		</Row>
 		<!-- Huey from LEKMOD, thanks EAP!-->
@@ -96005,9 +96005,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row> 
 			<Type>BUILDING_RIVER_GOLD</Type> 
@@ -96026,9 +96026,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row>
 			<Type>BUILDING_AUTOCRACY_GENERAL</Type>
@@ -97478,9 +97478,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row> 
 			<Type>BUILDING_KRIVIS_NATIONAL</Type> 
@@ -97499,9 +97499,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row>
 			<Type>BUILDING_WAR_MEMORIAL</Type>
@@ -97656,9 +97656,9 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
-			<PortraitIndex>2</PortraitIndex> 
+			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
-			<IconAtlas>LEKMOD_AKKAD_ATLAS</IconAtlas> 
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 		<Row>
 			<Type>BUILDING_SPECIALIZATION_CENTER</Type>

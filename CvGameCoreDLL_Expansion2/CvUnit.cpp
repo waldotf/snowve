@@ -1674,13 +1674,20 @@ bool CvUnit::getCaptureDefinition(CvUnitCaptureDefinition* pkCaptureDef, PlayerT
 
 					if(kCaptureDef.bEmbarked)
 					{
-						auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(pkCapturedUnit));
-						gDLL->GameplayUnitEmbark(pDllUnit.get(), true);
 						pkCapturedUnit->setEmbarked(true);
 						if (!pkCapturedUnit->jumpToNearestValidPlot())
 						{
 							pkCapturedUnit->kill(true);
 							pkCapturedUnit = NULL;
+						}
+						else
+						{
+							// Tell the UI once the unit has somewhere to be. This used to be sent first,
+							// so a capture at sea with nowhere to jump to queued a flag update for a unit
+							// that was destroyed on the next line; the UI thread then ran the update
+							// against its own cached handle to a freed unit (Sentry SNOWVE-GR).
+							auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(pkCapturedUnit));
+							gDLL->GameplayUnitEmbark(pDllUnit.get(), true);
 						}
 					}
 
