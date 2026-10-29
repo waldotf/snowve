@@ -71509,7 +71509,7 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -71782,7 +71782,7 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>1</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -72052,7 +72052,7 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -72868,7 +72868,7 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -73683,7 +73683,7 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -74223,7 +74223,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_BUILDING_WALLS</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -74357,7 +74357,7 @@ Fruitstrike
 			<ArtDefineTag>PALACE</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>1</ExtraLeagueVotes>
@@ -74491,7 +74491,7 @@ Fruitstrike
 			<ArtDefineTag>PALACE</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>1</ExtraLeagueVotes>
@@ -74625,7 +74625,7 @@ Fruitstrike
 			<ArtDefineTag>PALACE</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>1</ExtraLeagueVotes>
@@ -74759,7 +74759,7 @@ Fruitstrike
 			<ArtDefineTag>PALACE</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>1</ExtraLeagueVotes>
@@ -74893,7 +74893,7 @@ Fruitstrike
 			<ArtDefineTag>PALACE</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>1</ExtraLeagueVotes>
@@ -75028,7 +75028,7 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -75163,7 +75163,7 @@ Fruitstrike
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistType>SPECIALIST_WRITER</SpecialistType>
 			<SpecialistCount>1</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -75298,7 +75298,7 @@ Fruitstrike
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
 			<SpecialistCount>1</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -75434,7 +75434,7 @@ Fruitstrike
 			<TechEnhancedTourism>1</TechEnhancedTourism>
 			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType>
 			<SpecialistCount>1</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -75703,7 +75703,7 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -76273,7 +76273,7 @@ Fruitstrike
 		<Row>
 			<ID>202</ID>
 			<Type>BUILDING_BRUNE</Type>
-			<Description>TXT_KEY_BUILDING_BRUNE_DESC</Description>
+			<Description>Brunei: trait</Description>
 			<Civilopedia>TXT_KEY_BUILDING_BRUNE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BRUNE_STRATEGY</Strategy>
 			<Help>TXT_KEY_TRAIT_BRUNE_SHORT</Help>
@@ -78179,7 +78179,7 @@ Fruitstrike
 		<Row>
 			<ID>217</ID>
 			<Type>BUILDING_MACEDONIA</Type>
-			<Description>TXT_KEY_BUILDING_MACEDONIA_DESC</Description>
+			<Description>Macedonia: yields</Description>
 			<Civilopedia>TXT_KEY_BUILDING_MACEDONIA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MACEDONIA_STRATEGY</Strategy>
 			<Help>TXT_KEY_TRAIT_MACEDON_SHORT</Help>
@@ -78704,7 +78704,7 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
 			<TechEnhancedTourism>0</TechEnhancedTourism> 
 			<SpecialistCount>0</SpecialistCount> 
-			<GreatWorkCount>0</GreatWorkCount> 
+			<GreatWorkCount>-1</GreatWorkCount> 
 			<SpecialistExtraCulture>0</SpecialistExtraCulture> 
 			<GreatPeopleRateChange>0</GreatPeopleRateChange> 
 			<ExtraLeagueVotes>0</ExtraLeagueVotes> 
@@ -81912,7 +81912,7 @@ Fruitstrike
 		<Row>
 			<ID>244</ID>
 			<Type>BUILDING_TA_SETI</Type>
-			<Description>Trait</Description>
+			<Description>Arabia: trade route Gold</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -83400,7 +83400,7 @@ Fruitstrike
 		<Row>
 			<ID>255</ID>
 			<Type>BUILDING_MACEDONIA2</Type>
-			<Description>TXT_KEY_BUILDING_MACEDONIA_DESC</Description>
+			<Description>Macedonia: yields 2</Description>
 			<Civilopedia>TXT_KEY_BUILDING_MACEDONIA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MACEDONIA_STRATEGY</Strategy>
 			<Help>TXT_KEY_TRAIT_MACEDON_SHORT</Help>
@@ -83674,7 +83674,7 @@ Fruitstrike
 		<Row>
 			<ID>257</ID>
 			<Type>BUILDING_DENMARK</Type>
-			<Description>Denmark UA</Description>
+			<Description>Denmark: trait</Description>
 			<Civilopedia>TXT_KEY_BUILDING_TIBET_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TIBET_STRATEGY</Strategy>
 			<Help>Denmark UA</Help>
@@ -83926,7 +83926,7 @@ Fruitstrike
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
 			<GreatPeopleRateChange>0</GreatPeopleRateChange>
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
@@ -84496,7 +84496,7 @@ Fruitstrike
 		<Row>
 			<ID>263</ID>
 			<Type>BUILDING_MC_ROMANIA_CULTURE_TRAIT</Type>
-			<Description>Romania Trait</Description>
+			<Description>Romania: Culture</Description>
 			<Civilopedia>TXT_KEY_BUILDING_MACEDONIA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MACEDONIA_STRATEGY</Strategy>
 			<Help>Gives culture from shrines and temples</Help>
@@ -84631,7 +84631,7 @@ Fruitstrike
 		<Row>
 			<ID>264</ID>
 			<Type>BUILDING_UKRAINE_TRAIT</Type>
-			<Description>Ukraine Trait</Description>
+			<Description>Ukraine: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -84901,7 +84901,7 @@ Fruitstrike
 		<Row>
 			<ID>266</ID>
 			<Type>BUILDING_OTTO_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Ottomans: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<GoldMaintenance>0</GoldMaintenance>
@@ -85309,7 +85309,7 @@ Fruitstrike
 		<Row>
 			<ID>269</ID>
 			<Type>BUILDING_PHOENICIAN_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Phoenicia: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -85579,7 +85579,7 @@ Fruitstrike
 		<Row>
 			<ID>271</ID>
 			<Type>BUILDING_MONGOL_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Mongolia: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -85714,7 +85714,7 @@ Fruitstrike
 		<Row>
 			<ID>272</ID>
 			<Type>BUILDING_WALES_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Wales: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -85849,7 +85849,7 @@ Fruitstrike
 		<Row>
 			<ID>273</ID>
 			<Type>BUILDING_SCOTLAND_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Scotland: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -85984,7 +85984,7 @@ Fruitstrike
 		<Row>
 			<ID>274</ID>
 			<Type>BUILDING_VENEZ_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Venice: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -87212,7 +87212,7 @@ Fruitstrike
 		<Row>
 			<ID>284</ID>
 			<Type>BUILDING_KILWA_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Kilwa: Food</Description>
 			<Civilopedia>YepTrait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Growth</Help>
@@ -88697,7 +88697,7 @@ Fruitstrike
 		<Row>
 			<ID>295</ID>
 			<Type>BUILDING_AKSUM_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Aksum: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -88832,7 +88832,7 @@ Fruitstrike
 		<Row>
 			<ID>296</ID>
 			<Type>BUILDING_ZIMBABWE_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Zimbabwe: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -89373,7 +89373,7 @@ Fruitstrike
 		<Row>
 			<ID>300</ID>
 			<Type>BUILDING_TONGA_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Tonga: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -89645,7 +89645,7 @@ Fruitstrike
 		<Row>
 			<ID>302</ID>
 			<Type>BUILDING_ROMANIA_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Romania: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -89780,7 +89780,7 @@ Fruitstrike
 		<Row>
 			<ID>303</ID>
 			<Type>BUILDING_TOGTVORTOI</Type>
-			<Description>Trait</Description>
+			<Description>Mongolia: Togtvortoi</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -90053,7 +90053,7 @@ Fruitstrike
 		<Row>
 			<ID>305</ID>
 			<Type>BUILDING_BOLIVIA_TRAIT_FOOD</Type>
-			<Description>Trait</Description>
+			<Description>Bolivia: Food</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -90188,7 +90188,7 @@ Fruitstrike
 		<Row>
 			<ID>306</ID>
 			<Type>BUILDING_BOLIVIA_TRAIT_PRODUCTION</Type>
-			<Description>Trait</Description>
+			<Description>Bolivia: Production</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -90460,7 +90460,7 @@ Fruitstrike
 		<Row>
 			<ID>308</ID>
 			<Type>BUILDING_CUBA_TRAIT_UNHAPPY</Type>
-			<Description>Trait</Description>
+			<Description>Cuba: Unhappiness</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -90595,7 +90595,7 @@ Fruitstrike
 		<Row>
 			<ID>309</ID>
 			<Type>BUILDING_CUBA_TRAIT_UB</Type>
-			<Description>Trait</Description>
+			<Description>Cuba: UB Culture</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -90730,7 +90730,7 @@ Fruitstrike
 		<Row>
 			<ID>310</ID>
 			<Type>BUILDING_DUMMY_CULTURE</Type>
-			<Description>Trait</Description>
+			<Description>Cuba and UAE: Culture</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -90864,7 +90864,7 @@ Fruitstrike
 		</Row>
 <Row>
 			<Type>BUILDING_FINLAND_ALLIED_NEIGHBOUR</Type>
-			<Description>Trait</Description>
+			<Description>Finland: allied neighbour Culture</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -91272,7 +91272,7 @@ Fruitstrike
 		<Row>
 			<ID>314</ID>
 			<Type>BUILDING_OMAN_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Oman: Production</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -91544,7 +91544,7 @@ Fruitstrike
 		<Row>
 			<ID>316</ID>
 			<Type>BUILDING_MOORS_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Moors: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -91951,7 +91951,7 @@ Fruitstrike
 		<Row>
 			<ID>319</ID>
 			<Type>BUILDING_NABATEA_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Nabataea: Food</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -92497,7 +92497,7 @@ Fruitstrike
 		<Row>
 			<ID>323</ID>
 			<Type>BUILDING_CHILE_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Chile: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -92632,7 +92632,7 @@ Fruitstrike
 		<Row>
 			<ID>324</ID>
 			<Type>BUILDING_MOORS_TRAIT2</Type>
-			<Description>Trait</Description>
+			<Description>Moors: trait 2</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -93163,7 +93163,7 @@ Fruitstrike
 		<Row>
 			<ID>328</ID>
 			<Type>BUILDING_PHILIPPINES_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Philippines: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -93300,7 +93300,7 @@ Fruitstrike
 		<Row>
 			<ID>329</ID>
 			<Type>BUILDING_INDIA_TRAIT_1</Type>
-			<Description>Trait</Description>
+			<Description>India: trait 1</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -93436,7 +93436,7 @@ Fruitstrike
 		<Row>
 			<ID>330</ID>
 			<Type>BUILDING_INDIA_TRAIT_2</Type>
-			<Description>Trait</Description>
+			<Description>India: trait 2</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -93571,7 +93571,7 @@ Fruitstrike
 		<Row>
 			<ID>331</ID>
 			<Type>BUILDING_INDIA_TRAIT_3</Type>
-			<Description>Trait</Description>
+			<Description>India: trait 3</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -93844,7 +93844,7 @@ Fruitstrike
 		<Row>
 			<ID>333</ID>
 			<Type>BUILDING_BYZANTIUM_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Byzantium: Faith and Culture</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -93980,7 +93980,7 @@ Fruitstrike
 		<Row>
 			<ID>334</ID>
 			<Type>BUILDING_PORTO_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Portugal: Gold</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -94269,7 +94269,7 @@ Fruitstrike
 		<Row>
 			<ID>339</ID>
 			<Type>BUILDING_EU_FOOD</Type>
-			<Description>TXT_KEY_BUILDING_EU_FOOD</Description>
+			<Description>Economic Union: Food</Description>
 			<Civilopedia>TXT_KEY_BUILDING_EU_FOOD</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_EU_FOOD</Strategy>
 			<Help>TXT_KEY_BUILDING_EU_FOOD</Help>
@@ -94283,7 +94283,7 @@ Fruitstrike
 		<Row>
 			<ID>340</ID>
 			<Type>BUILDING_EU_PROD</Type>
-			<Description>TXT_KEY_BUILDING_EU_PROD</Description>
+			<Description>Economic Union: Production</Description>
 			<Civilopedia>TXT_KEY_BUILDING_EU_PROD</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_EU_PROD</Strategy>
 			<Help>TXT_KEY_BUILDING_EU_PROD</Help>
@@ -94296,7 +94296,7 @@ Fruitstrike
 
 		<Row> 
 			<Type>BUILDING_VATICAN_TRAIT_PROPHET</Type> 
-			<Description>VaticanFaithTrait</Description> 
+			<Description>Vatican: Great Prophet</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -94317,7 +94317,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_VATICAN_TRAIT_SCIENTIST</Type> 
-			<Description>VaticanFaithTrait</Description> 
+			<Description>Vatican: Great Scientist</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -94338,7 +94338,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_VATICAN_TRAIT_MERCHANT</Type> 
-			<Description>VaticanGoldTrait</Description> 
+			<Description>Vatican: Great Merchant</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -94359,7 +94359,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_VATICAN_TRAIT_ENGINEER</Type> 
-			<Description>VaticanFaithTrait</Description> 
+			<Description>Vatican: Great Engineer</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -94380,7 +94380,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_VATICAN_TRAIT_WRITER</Type> 
-			<Description>VaticanFaithTrait</Description> 
+			<Description>Vatican: Great Writer</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -94401,7 +94401,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_VATICAN_TRAIT_ARTIST</Type> 
-			<Description>VaticanFaithTrait</Description> 
+			<Description>Vatican: Great Artist</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -94422,7 +94422,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_VATICAN_TRAIT_MUSICIAN</Type> 
-			<Description>VaticanFaithTrait</Description> 
+			<Description>Vatican: Great Musician</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -94444,7 +94444,7 @@ Fruitstrike
 
 		<Row> 
 			<Type>BUILDING_ZULU_CITY_CONNECTION</Type> 
-			<Description>Zulu City Conected</Description> 
+			<Description>Zulu: city connection</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -94457,7 +94457,7 @@ Fruitstrike
 			<ConquestProb>0</ConquestProb>
 			<BuildingClass>BUILDINGCLASS_ZULU_CITY_CONNECTION</BuildingClass> 
 			<ArtDefineTag>MONUMENT</ArtDefineTag> 
-			<GreatWorkCount>0</GreatWorkCount> 
+			<GreatWorkCount>-1</GreatWorkCount> 
 			<DisplayPosition>0</DisplayPosition> 
 			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashAnchor>R,T</WonderSplashAnchor> 
@@ -94469,7 +94469,7 @@ Fruitstrike
 			<Cost>-1</Cost>
 			<NukeImmune>true</NukeImmune>
 			<Help>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Help>
-			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
+			<Description>Fascism: national wonder Happiness (old)</Description>
 			<Civilopedia>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Strategy>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
@@ -94483,7 +94483,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_CITY_SCIENCE_PENALTY</Type> 
-			<Description>Number of City Science Penalty Conected</Description> 
+			<Description>Empire size Science penalty (old)</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -94711,7 +94711,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Type>BUILDING_SIAM_TRAIT</Type>
-			<Description>Trait</Description>
+			<Description>Siam: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -94730,7 +94730,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Type>BUILDING_ARSENAL_DEMOCRACY</Type>
-			<Description>AD_Policy</Description>
+			<Description>Arsenal of Democracy</Description>
 			<Civilopedia>AD_Policy</Civilopedia>
 			<Strategy>AD_Policy</Strategy>
 			<Help>AD_POLICY</Help>
@@ -94794,7 +94794,8 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
 			<Cost>-1</Cost>
 			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
-			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Description>China: Yellow River Valley</Description>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
 			<ArtDefineTag>THEATRE</ArtDefineTag>
@@ -94809,7 +94810,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
 			<Cost>-1</Cost>
 			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
-			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Description>California: trait</Description>
 			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
 			<ArtDefineTag>THEATRE</ArtDefineTag>
@@ -94826,7 +94827,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
 			<Cost>-1</Cost>
 			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
-			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Description>California: Silicon Valley 1</Description>
 			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
 			<ArtDefineTag>THEATRE</ArtDefineTag>
@@ -94843,7 +94844,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
 			<Cost>-1</Cost>
 			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
-			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Description>California: Silicon Valley 2</Description>
 			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
 			<ArtDefineTag>THEATRE</ArtDefineTag>
@@ -94860,7 +94861,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
 			<Cost>-1</Cost>
 			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
-			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Description>Indonesia: Cloves</Description>
 			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
 			<ArtDefineTag>THEATRE</ArtDefineTag>
@@ -94877,7 +94878,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
 			<Cost>-1</Cost>
 			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
-			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Description>Indonesia: Nutmeg</Description>
 			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
 			<ArtDefineTag>THEATRE</ArtDefineTag>
@@ -94894,7 +94895,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_AKKAD</BuildingClass>
 			<Cost>-1</Cost>
 			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help>
-			<Description>TXT_KEY_TRAIT_ART_OF_WAR_SHORT</Description>
+			<Description>Indonesia: Pepper</Description>
 			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy>
 			<ArtDefineTag>THEATRE</ArtDefineTag>
@@ -95081,7 +95082,8 @@ Fruitstrike
 			<Cost>-1</Cost>
 			<NukeImmune>true</NukeImmune>
 			<Help>TXT_KEY_BUILDING_HONOR_GENERAL_STRATEGY</Help>
-			<Description>TXT_KEY_BUILDING_HONOR_GENERAL_DESC</Description>
+			<Description>Colonialism: Great General</Description>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<Civilopedia>TXT_KEY_BUILDING_HONOR_GENERAL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_HONOR_GENERAL_STRATEGY</Strategy>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
@@ -95096,7 +95098,8 @@ Fruitstrike
 			<Cost>-1</Cost>
 			<NukeImmune>true</NukeImmune>
 			<Help>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Help>
-			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
+			<Description>Honor: national wonder Happiness (old)</Description>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<Civilopedia>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Strategy>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
@@ -95113,7 +95116,7 @@ Fruitstrike
 			<Cost>-1</Cost>
 			<NukeImmune>true</NukeImmune>
 			<Help>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_STRATEGY</Help>
-			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
+			<Description>Tradition: national wonder Happiness (old)</Description>
 			<Civilopedia>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TRAD_GLOBAL_HAPPY_STRATEGY</Strategy>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
@@ -95131,7 +95134,8 @@ Fruitstrike
 			<Cost>-1</Cost>
 			<NukeImmune>true</NukeImmune>
 			<Help>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Help>
-			<Description>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_DESC</Description>
+			<Description>Exploration: sea luxury Happiness (old)</Description>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<Civilopedia>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_HONOR_GLOBAL_HAPPY_STRATEGY</Strategy>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
@@ -95186,6 +95190,7 @@ Fruitstrike
 			<NukeImmune>true</NukeImmune>
 			<Help>Capital Embassay</Help>
 			<Description>Capital Embassay</Description>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<Civilopedia>Capital Embassay</Civilopedia>
 			<Strategy>Capital Embassay</Strategy>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
@@ -95235,7 +95240,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_SWISS_SKI_RESORT_MOUNTAIN</Type> 
-			<Description>TraitSwiss</Description> 
+			<Description>Switzerland: ski resort</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -95256,7 +95261,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_SWISS_TRAIT</Type> 
-			<Description>TraitSwiss</Description> 
+			<Description>Switzerland: trait</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -95277,7 +95282,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_BABYLON_TRAIT</Type> 
-			<Description>TraitSwiss</Description> 
+			<Description>Babylon: trait</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -95298,7 +95303,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Type>BUILDING_FOUR_YEAR_PLAN_GOLD</Type>
-			<Description>FOUR_YEAR_PLAN</Description>
+			<Description>Four-Year Plan: Gold</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -95590,7 +95595,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_TUNDRA_HAMMERS</Type> 
-			<Description>TXT_KEY_TRAIT_NORDIC_BOUNTY_SHORT</Description> 
+			<Description>Norway: tundra Production</Description> 
 			<GoldMaintenance>0</GoldMaintenance> 
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup> 
 			<TeamShare>false</TeamShare> 
@@ -95992,7 +95997,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_RIVER_HAMMERS</Type> 
-			<Description>TraitSwiss</Description> 
+			<Description>Hoover Dam: river Production</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -96013,7 +96018,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_RIVER_GOLD</Type> 
-			<Description>TraitSwiss</Description> 
+			<Description>Hoover Dam: river Gold</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -96304,7 +96309,8 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Type>BUILDING_DUMMY_ETHIOPIA</Type>
-			<Description>National Wonder Food</Description>
+			<Description>Ethiopia: national wonder Food</Description>
+			<GreatWorkCount>-1</GreatWorkCount>
 			<Civilopedia>National Wonder Food</Civilopedia>
 			<Strategy>National Wonder Food</Strategy>
 			<Help>National Wonder Food</Help>
@@ -96318,7 +96324,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Type>BUILDING_DUMMY_FOOD</Type>
-			<Description>Trait</Description>
+			<Description>Piety and Indonesia: Food</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -96452,7 +96458,7 @@ Fruitstrike
 		</Row>
 		<Row>
 			<Type>BUILDING_GREECE_GARRISON_BONUS</Type>
-			<Description>Trait</Description>
+			<Description>Greece: Hoplite garrison</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -97332,7 +97338,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_MALA_TRAIT</Type> 
-			<Description>Trait</Description>
+			<Description>Madagascar: trait</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<GoldMaintenance>0</GoldMaintenance>
@@ -97465,7 +97471,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_KRIVIS_POLICY</Type> 
-			<Description>TraitSwiss</Description> 
+			<Description>Lithuania: Krivis policy</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -97486,7 +97492,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_KRIVIS_NATIONAL</Type> 
-			<Description>TraitSwiss</Description> 
+			<Description>Lithuania: Krivis national</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
@@ -97643,7 +97649,7 @@ Fruitstrike
 		</Row>
 		<Row> 
 			<Type>BUILDING_IRON_FIST</Type> 
-			<Description>TraitSwiss</Description> 
+			<Description>Iron Fist (old)</Description> 
 			<Civilopedia>Trait</Civilopedia> 
 			<Strategy>Trait</Strategy> 
 			<Help>Trait</Help> 
