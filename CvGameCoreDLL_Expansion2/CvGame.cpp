@@ -8115,6 +8115,9 @@ void CvGame::doTurn()
 	}
 
 	setHasReceivedFirstMission(false);
+	// Snowve: also clear the turn-loading move latch, so an order that set it without any response
+	// releasing it (e.g. one sent just as the turn ended) cannot block unit orders past this turn.
+	setMPOrderedMoveOnTurnLoading(false);
 
 	incrementGameTurn();
 	incrementElapsedGameTurns();
