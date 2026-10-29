@@ -1,0 +1,159 @@
+#ifndef SKIRM_NATIVE_CIVS_H
+#define SKIRM_NATIVE_CIVS_H
+
+#include "CvPlayerAI.h"
+#include "CvTraitClasses.h"
+#include "CvUnit.h"
+#include "CvCity.h"
+#include "CvBuildingClasses.h"
+#include "CvPlot.h"
+#include "CvTeam.h"
+#include "CvTechClasses.h"
+#include "CvGameCoreUtils.h"
+
+// Native Civs pre-release 1. No new serialized fields or database table IDs.
+// Names are resolved against the current database; no cross-game ID cache.
+namespace NativeCivs
+{
+inline int Id(const char* name) { return GC.getInfoTypeForString(name, true); }
+inline bool Trait(PlayerTypes owner, const char* name)
+{
+    const int id = Id(name);
+    return owner != NO_PLAYER && id >= 0 && GET_PLAYER(owner).GetPlayerTraits()->HasTrait((TraitTypes)id);
+}
+inline bool Civ(PlayerTypes owner, const char* name)
+{
+    const int id = Id(name);
+    return owner != NO_PLAYER && id >= 0 && GET_PLAYER(owner).getCivilizationType() == id;
+}
+inline bool Promo(const CvUnit* unit, const char* name)
+{
+    const int id = Id(name);
+    return id >= 0 && unit->isHasPromotion((PromotionTypes)id);
+}
+inline bool Building(const CvCity* city, const char* name)
+{
+    const int id = Id(name);
+    return id >= 0 && city->GetCityBuildings()->GetNumBuilding((BuildingTypes)id) > 0;
+}
+inline bool BuildingClass(const CvCity* city, const char* name)
+{
+    const int id = Id(name);
+    if (id < 0) return false;
+    for (int i = 0; i < GC.getNumBuildingInfos(); ++i)
+    {
+        CvBuildingEntry* info = GC.getBuildingInfo((BuildingTypes)i);
+        if (info && info->GetBuildingClassType() == id && city->GetCityBuildings()->GetNumBuilding((BuildingTypes)i) > 0)
+            return true;
+    }
+    return false;
+}
+inline int CityYield(const CvCity* city, YieldTypes yield)
+{
+    int bonus = 0;
+    if ((yield == YIELD_FOOD || yield == YIELD_PRODUCTION) &&
+        Building(city, "BUILDING_BINGUS_COLOSSEUM") && !BuildingClass(city, "BUILDINGCLASS_GRANARY"))
+        bonus += yield == YIELD_FOOD ? 1 : 2;
+    if (yield == YIELD_SCIENCE && Building(city, "BUILDING_RLYEH_BLOOD_SHRINE"))
+        bonus += std::min(2, city->getPopulation() / 3);
+    if (yield == YIELD_GOLD && city->GetGarrisonedUnit() && Trait(city->getOwner(), "TRAIT_TRIUMVIRATE"))
+        bonus += 2;
+    return bonus;
+}
+inline int RiverGold(const CvCity* city, YieldTypes yield)
+{
+    const int tech = Id("TECH_CIVIL_SERVICE");
+    return yield == YIELD_GOLD && tech >= 0 && Trait(city->getOwner(), "TRAIT_ATLANTIS") &&
+        GET_TEAM(city->getTeam()).GetTeamTechs()->HasTech((TechTypes)tech) ? 1 : 0;
+}
+inline int LandMoves(const CvUnit* unit)
+{
+    if (unit->getDomainType() != DOMAIN_LAND) return 0;
+    if (Civ(unit->getOwner(), "CIVILIZATION_OREGON") && unit->getUnitClassType() == Id("UNITCLASS_SETTLER"))
+        return 1;
+    const CvPlot* plot = unit->plot();
+    return plot && plot->getOwner() == unit->getOwner() && Civ(unit->getOwner(), "CIVILIZATION_OLMEC") &&
+        Promo(unit, "PROMOTION_OLMEC_DINOSAUR") ? 1 : 0;
+}
+inline int RiverCombat(const CvUnit* unit, const CvPlot* plot)
+{
+    return plot && plot->isRiver() && Promo(unit, "PROMOTION_ATLANTIS_RIVER_GUARDIAN") ? 20 : 0;
+}
+inline int PackAttack(const CvUnit* unit, const CvPlot* from)
+{
+    if (!from || !Promo(unit, "PROMOTION_OLMEC_PACK_HUNTER")) return 0;
+    for (int dir = 0; dir < NUM_DIRECTION_TYPES; ++dir)
+    {
+        const CvPlot* adjacent = plotDirection(from->getX(), from->getY(), (DirectionTypes)dir);
+        if (!adjacent) continue;
+        for (int i = 0; i < adjacent->getNumUnits(); ++i)
+        {
+            const CvUnit* other = adjacent->getUnitByIndex(i);
+            if (other && other != unit && other->getOwner() == unit->getOwner() && !other->isDelayedDeath() &&
+                Promo(other, "PROMOTION_OLMEC_DINOSAUR")) return 10;
+        }
+    }
+    return 0;
+}
+inline bool CanPromote(const CvUnit* unit, PromotionTypes promotion)
+{
+    if ((promotion == Id("PROMOTION_COVER_1") || promotion == Id("PROMOTION_COVER_2")) &&
+        Promo(unit, "PROMOTION_RLYEH_AMORPHOUS")) return false;
+    if (promotion == Id("PROMOTION_OLMEC_PACK_HUNTER") || promotion == Id("PROMOTION_OLMEC_THICK_HIDE") ||
+        promotion == Id("PROMOTION_OLMEC_APEX_PREDATOR"))
+    {
+        if (!Promo(unit, "PROMOTION_OLMEC_DINOSAUR")) return false;
+        if (promotion != Id("PROMOTION_OLMEC_PACK_HUNTER") && !Promo(unit, "PROMOTION_OLMEC_PACK_HUNTER")) return false;
+        if (promotion == Id("PROMOTION_OLMEC_APEX_PREDATOR") && !Promo(unit, "PROMOTION_OLMEC_THICK_HIDE")) return false;
+    }
+    return true;
+}
+inline void Converted(CvUnit* unit)
+{
+    if (!Promo(unit, "PROMOTION_RLYEH_AMORPHOUS")) return;
+    int removed = 0;
+    const char* covers[] = { "PROMOTION_COVER_2", "PROMOTION_COVER_1" };
+    for (int i = 0; i < 2; ++i)
+    {
+        const int id = Id(covers[i]);
+        if (id >= 0 && unit->isHasPromotion((PromotionTypes)id))
+        {
+            unit->setHasPromotion((PromotionTypes)id, false);
+            ++removed;
+        }
+    }
+    if (removed)
+    {
+        unit->setLevel(std::max(1, unit->getLevel() - removed));
+        unit->setPromotionReady(unit->getExperience() >= unit->experienceNeeded() && unit->canAcquirePromotionAny());
+    }
+}
+inline void Trained(const CvCity* city, CvUnit* unit)
+{
+    const int promotion = Id("PROMOTION_OLMEC_PACK_HUNTER");
+    if (promotion >= 0 && Promo(unit, "PROMOTION_OLMEC_DINOSAUR") && Building(city, "BUILDING_OLMEC_OBSIDIAN_ALTAR"))
+        unit->setHasPromotion((PromotionTypes)promotion, true);
+}
+inline int AjawRanged(const CvUnit* unit, int fallback)
+{
+    const int id = Id("UNIT_TIKAL_AJAW");
+    if (id < 0 || unit->getUnitType() != id) return fallback;
+    const int strengths[] = {12, 19, 25, 32, 43, 75, 120, 200};
+    const int era = (int)GET_PLAYER(unit->getOwner()).GetCurrentEra();
+    return strengths[std::max(0, std::min(7, era))];
+}
+inline void Lost(const CvUnit* unit, PlayerTypes killer)
+{
+    if (killer != NO_PLAYER && killer != unit->getOwner() && !unit->isDelayedDeath() &&
+        Trait(unit->getOwner(), "TRAIT_QIN"))
+        GET_PLAYER(unit->getOwner()).changeJONSCulture(std::max(0, unit->getUnitInfo().GetCombat()));
+}
+inline UnitTypes TradeUnit(UnitTypes fallback, PlayerTypes owner)
+{
+    if (fallback == NO_UNIT || owner == NO_PLAYER ||
+        !(Civ(owner, "CIVILIZATION_ATLANTIS") || Civ(owner, "CIVILIZATION_OREGON"))) return fallback;
+    return (UnitTypes)GET_PLAYER(owner).getCivilizationInfo().getCivilizationUnits(
+        (UnitClassTypes)GC.getUnitInfo(fallback)->GetUnitClassType());
+}
+}
+#endif

@@ -1,3 +1,5 @@
+-- Native Civs PR1 supplies this rule in the paired DLL.
+if Game.GetNativeCivRulesVersion and Game.GetNativeCivRulesVersion() == 1 then return; end
 -- Skirm Oregon. Runs inside the game core's events on every client, so it must stay deterministic.
 -- Manifest Destiny: Settlers have +1 Movement. Settlers have no unit combat type, so Trait_MovesChangeUnitCombats and
 -- Trait_FreePromotionUnitCombats cannot reach them; each Settler of an Oregon player gets PROMOTION_OREGON_SETTLER

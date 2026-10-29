@@ -5291,7 +5291,8 @@
 			<LandmarkType>Improvement</LandmarkType>
 			<FriendlyName>RlyehHolySite</FriendlyName>
 		</Row>
-	</ArtDefine_LandmarkTypes> 
+	  <Row><Type>ART_DEF_IMPROVEMENT_SKIRM_WALLACHIA_CHURCH</Type><LandmarkType>Improvement</LandmarkType><FriendlyName>Wallachian Fortified Church</FriendlyName></Row>
+</ArtDefine_LandmarkTypes>
 
 	<ArtDefine_Landmarks>
 		<Delete />
@@ -11565,7 +11566,12 @@
 			<Model>CryptBig_PL.fxsxml</Model>
 			<TerrainContour>1</TerrainContour>
 		</Row>
-	</ArtDefine_Landmarks> 
+	  <Row><Era>Any</Era><State>Constructed</State><Scale>0.0018</Scale><ImprovementType>ART_DEF_IMPROVEMENT_SKIRM_WALLACHIA_CHURCH</ImprovementType><LayoutHandler>RANDOM</LayoutHandler><ResourceType>ART_DEF_RESOURCE_ALL</ResourceType><Model>castro_01.fxsxml</Model></Row>
+  <Row><Era>Any</Era><State>Constructed</State><Scale>0.0018</Scale><ImprovementType>ART_DEF_IMPROVEMENT_SKIRM_WALLACHIA_CHURCH</ImprovementType><LayoutHandler>RANDOM</LayoutHandler><ResourceType>ART_DEF_RESOURCE_ALL</ResourceType><Model>castro_02.fxsxml</Model></Row>
+  <Row><Era>Any</Era><State>Constructed</State><Scale>0.0018</Scale><ImprovementType>ART_DEF_IMPROVEMENT_SKIRM_WALLACHIA_CHURCH</ImprovementType><LayoutHandler>RANDOM</LayoutHandler><ResourceType>ART_DEF_RESOURCE_ALL</ResourceType><Model>castro_03.fxsxml</Model></Row>
+  <Row><Era>Any</Era><State>UnderConstruction</State><Scale>0.0018</Scale><ImprovementType>ART_DEF_IMPROVEMENT_SKIRM_WALLACHIA_CHURCH</ImprovementType><LayoutHandler>SNAPSHOT</LayoutHandler><ResourceType>ART_DEF_RESOURCE_ALL</ResourceType><Model>castro_hb.fxsxml</Model></Row>
+  <Row><Era>Any</Era><State>Pillaged</State><Scale>0.0018</Scale><ImprovementType>ART_DEF_IMPROVEMENT_SKIRM_WALLACHIA_CHURCH</ImprovementType><LayoutHandler>SNAPSHOT</LayoutHandler><ResourceType>ART_DEF_RESOURCE_ALL</ResourceType><Model>castro_pl.fxsxml</Model></Row>
+</ArtDefine_Landmarks>
 
 	<ArtDefine_StrategicView>
 		<Delete />
@@ -13227,7 +13233,10 @@
 			<TileType>Improvement</TileType>
 			<Asset>SV_Holy_Site.dds</Asset>
 		</Row>
-	</ArtDefine_StrategicView> 
+	  <Row><StrategicViewType>ART_DEF_UNIT_POKEMON_PIKACHU</StrategicViewType><TileType>Unit</TileType><Asset>sv_pokemon_pikachu.dds</Asset></Row>
+  <Row><StrategicViewType>ART_DEF_UNIT_WALLACHIA_VITEAZ</StrategicViewType><TileType>Unit</TileType><Asset>sv_Calarasi.dds</Asset></Row>
+  <Row><StrategicViewType>ART_DEF_IMPROVEMENT_SKIRM_WALLACHIA_CHURCH</StrategicViewType><TileType>Improvement</TileType><Asset>sv_castro.dds</Asset></Row>
+</ArtDefine_StrategicView>
 
 	<ArtDefine_UnitInfoMemberInfos>
 		<Delete />
@@ -14949,7 +14958,9 @@
 			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_RLYEH_SHOGGOTH</UnitMemberInfoType>
 			<NumMembers>1</NumMembers>
 		</Row>
-	</ArtDefine_UnitInfoMemberInfos> 
+	  <Row><UnitInfoType>ART_DEF_UNIT_POKEMON_PIKACHU</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_POKEMON_PIKACHU</UnitMemberInfoType><NumMembers>6</NumMembers></Row>
+  <Row><UnitInfoType>ART_DEF_UNIT_WALLACHIA_VITEAZ</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</UnitMemberInfoType><NumMembers>3</NumMembers></Row>
+</ArtDefine_UnitInfoMemberInfos>
 
 	<ArtDefine_UnitInfos>
 		<Delete />
@@ -16131,7 +16142,9 @@
 			<DamageStates>1</DamageStates>
 			<Formation>UnFormed</Formation>
 		</Row>
-	</ArtDefine_UnitInfos> 
+	  <Row><Type>ART_DEF_UNIT_POKEMON_PIKACHU</Type><DamageStates>1</DamageStates><Formation>Archer</Formation></Row>
+  <Row><Type>ART_DEF_UNIT_WALLACHIA_VITEAZ</Type><DamageStates>1</DamageStates><Formation>DefaultCavalry</Formation></Row>
+</ArtDefine_UnitInfos>
 
 	<ArtDefine_UnitMemberCombatWeapons>
 		<Delete />
@@ -19033,7 +19046,11 @@
 			<WeaponTypeTag>BLUNT</WeaponTypeTag>
 			<WeaponTypeSoundOverrideTag>BLUNT</WeaponTypeSoundOverrideTag>
 		</Row>
-	</ArtDefine_UnitMemberCombatWeapons> 
+	  <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_POKEMON_PIKACHU</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>ARROW</WeaponTypeTag><WeaponTypeSoundOverrideTag>ARROW</WeaponTypeSoundOverrideTag><MissTargetSlopRadius>10</MissTargetSlopRadius></Row>
+  <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_POKEMON_PIKACHU</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10</VisKillStrengthMin><VisKillStrengthMax>20</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag><MissTargetSlopRadius>10</MissTargetSlopRadius></Row>
+  <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>METAL</WeaponTypeTag><WeaponTypeSoundOverrideTag>SWORD</WeaponTypeSoundOverrideTag></Row>
+  <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10</VisKillStrengthMin><VisKillStrengthMax>20</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag><MissTargetSlopRadius>10</MissTargetSlopRadius></Row>
+</ArtDefine_UnitMemberCombatWeapons>
 
 	<ArtDefine_UnitMemberCombats>
 		<Delete />
@@ -21855,7 +21872,9 @@
 			<ReformBeforeCombat>2</ReformBeforeCombat>
 			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions>
 		</Row>
-	</ArtDefine_UnitMemberCombats> 
+	  <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_POKEMON_PIKACHU</UnitMemberType><EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions><ShortMoveRadius>12</ShortMoveRadius><ShortMoveRate>0.34999999403954</ShortMoveRate><TargetHeight>8</TargetHeight><HasShortRangedAttack>1</HasShortRangedAttack><HasLongRangedAttack>1</HasLongRangedAttack><HasRefaceAfterCombat>1</HasRefaceAfterCombat><ReformBeforeCombat>1</ReformBeforeCombat></Row>
+  <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</UnitMemberType><EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions><ShortMoveRadius>24</ShortMoveRadius><ShortMoveRate>0.34999999403954</ShortMoveRate><TurnRateMin>0.5</TurnRateMin><TurnRateMax>0.75</TurnRateMax><TurnFacingRateMin>15</TurnFacingRateMin><TurnFacingRateMax>20</TurnFacingRateMax><TargetHeight>12</TargetHeight><HasStationaryMelee>1</HasStationaryMelee><HasRefaceAfterCombat>1</HasRefaceAfterCombat><ReformBeforeCombat>2</ReformBeforeCombat><OnlyTurnInMovementActions>1</OnlyTurnInMovementActions><RushAttackFormation>DefaultCavalry</RushAttackFormation></Row>
+</ArtDefine_UnitMemberCombats>
 
 	<ArtDefine_UnitMemberInfos>
 		<Delete />
@@ -24083,13 +24102,7 @@
 			<MaterialTypeTag>CLOTH</MaterialTypeTag> 
 			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag> 
 		</Row>
-		<Row> 
-			<Type>ART_DEF_UNIT_MEMBER_CL_PESILAT</Type> 
-			<Scale>0.1360800005793552‬</Scale> 
-			<Model>u_malaysian_silat.fxsxml</Model> 
-			<MaterialTypeTag>CLOTH</MaterialTypeTag> 
-			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag> 
-		</Row>
+
 		<Row>
 			<Type>ART_DEF_UNIT_MEMBER_MC_SCOTTISH_GALLOWGLASS</Type>
 			<Scale>0.14000000059605</Scale>
@@ -24189,7 +24202,10 @@
 			<MaterialTypeTag>CLOTH</MaterialTypeTag>
 			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag>
 		</Row>
-	</ArtDefine_UnitMemberInfos> 
+	  <Row><Type>ART_DEF_UNIT_MEMBER_CL_PESILAT</Type><Scale>0.1360800005793552â€¬</Scale><Model>u_malaysian_silat.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
+  <Row><Type>ART_DEF_UNIT_MEMBER_POKEMON_PIKACHU</Type><Scale>0.14000000059605</Scale><Model>PaviseCrossbowman.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
+  <Row><Type>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</Type><Scale>0.11999999731779</Scale><Model>Calarasi.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
+</ArtDefine_UnitMemberInfos>
 
 	<Table name="ArtStyleTypes">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -32690,7 +32706,10 @@
 			<Cost>0</Cost> 
 			<Remove>true</Remove> 
 		</Row>
-	</BuildFeatures> 
+	  <Row><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType><FeatureType>FEATURE_JUNGLE</FeatureType><PrereqTech>TECH_BRONZE_WORKING</PrereqTech><Time>550</Time><Production>20</Production><Cost>0</Cost><Remove>false</Remove></Row>
+  <Row><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType><FeatureType>FEATURE_FOREST</FeatureType><PrereqTech>TECH_MINING</PrereqTech><Time>400</Time><Production>0</Production><Cost>0</Cost><Remove>false</Remove></Row>
+  <Row><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType><FeatureType>FEATURE_MARSH</FeatureType><PrereqTech>TECH_MASONRY</PrereqTech><Time>600</Time><Production>20</Production><Cost>0</Cost><Remove>false</Remove></Row>
+</BuildFeatures>
 
 	<Table name="Build_TechTimeChanges">
 		<Column name="BuildType" type="text"  />
@@ -35014,7 +35033,53 @@
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
-	</BuildingClasses> 
+	  <Row><Type>BUILDINGCLASS_BINGUS_RIVER</Type><DefaultBuilding>BUILDING_BINGUS_RIVER</DefaultBuilding><Description>TXT_KEY_BUILDING_BINGUS_RIVER</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_BINGUS_COLOSSEUM_PRODUCTION</Type><DefaultBuilding>BUILDING_BINGUS_COLOSSEUM_PRODUCTION</DefaultBuilding><Description>TXT_KEY_BUILDING_BINGUS_COLOSSEUM_PRODUCTION</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_PICKED_FOOD</Type><DefaultBuilding>BUILDING_MINECRAFT_PICKED_FOOD</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_PICKED_PRODUCTION</Type><DefaultBuilding>BUILDING_MINECRAFT_PICKED_PRODUCTION</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_PICKED_GOLD</Type><DefaultBuilding>BUILDING_MINECRAFT_PICKED_GOLD</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_PICKED_CULTURE</Type><DefaultBuilding>BUILDING_MINECRAFT_PICKED_CULTURE</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_PICKED_FAITH</Type><DefaultBuilding>BUILDING_MINECRAFT_PICKED_FAITH</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_PICKED_GOLDEN_AGE</Type><DefaultBuilding>BUILDING_MINECRAFT_PICKED_GOLDEN_AGE</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_PICKED_ENGINEER</Type><DefaultBuilding>BUILDING_MINECRAFT_PICKED_ENGINEER</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_PICKED_TILES</Type><DefaultBuilding>BUILDING_MINECRAFT_PICKED_TILES</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_PICKED_UNIT</Type><DefaultBuilding>BUILDING_MINECRAFT_PICKED_UNIT</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_BONUS</Type><DefaultBuilding>BUILDING_MINECRAFT_BONUS</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_WAITED</Type><DefaultBuilding>BUILDING_MINECRAFT_WAITED</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_LAST_TECH</Type><DefaultBuilding>BUILDING_MINECRAFT_LAST_TECH</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_PENDING</Type><DefaultBuilding>BUILDING_MINECRAFT_PENDING</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_POKEMON_EVOLUTION</Type><DefaultBuilding>BUILDING_POKEMON_EVOLUTION</DefaultBuilding><Description>TXT_KEY_BUILDING_POKEMON_EVOLUTION</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_POKEMON_GYM_USED</Type><DefaultBuilding>BUILDING_POKEMON_GYM_USED</DefaultBuilding><Description>TXT_KEY_BUILDING_POKEMON_GYM_USED</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_TURN</Type><DefaultBuilding>BUILDING_MINECRAFT_TURN</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_FRAME_VALUE</Type><DefaultBuilding>BUILDING_MINECRAFT_FRAME_VALUE</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_FRAME_LENGTH</Type><DefaultBuilding>BUILDING_MINECRAFT_FRAME_LENGTH</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_BEGIN</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_BEGIN</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_0</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_DIGIT_0</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_1</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_DIGIT_1</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_2</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_DIGIT_2</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_3</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_DIGIT_3</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_4</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_DIGIT_4</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_5</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_DIGIT_5</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_6</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_DIGIT_6</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_7</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_DIGIT_7</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_8</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_DIGIT_8</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_9</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_DIGIT_9</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_FOOD</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_FOOD</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_PRODUCTION</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_PRODUCTION</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_GOLD</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_GOLD</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_CULTURE</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_CULTURE</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_FAITH</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_FAITH</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_GOLDEN_AGE</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_GOLDEN_AGE</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_ENGINEER</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_ENGINEER</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_TILES</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_TILES</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_UNIT</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_UNIT</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_FRAME_KIND</Type><DefaultBuilding>BUILDING_MINECRAFT_FRAME_KIND</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_FRAME_UNIT</Type><DefaultBuilding>BUILDING_MINECRAFT_FRAME_UNIT</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_FRAME_PLOT</Type><DefaultBuilding>BUILDING_MINECRAFT_FRAME_PLOT</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_STEVE_BEGIN</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_STEVE_BEGIN</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_STEVE_END</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_STEVE_END</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+  <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_STEVE_HURRY</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_STEVE_HURRY</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+</BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
 		<Column name="BuildingType" type="text"  />
@@ -38124,7 +38189,23 @@
 			<FlavorType>FLAVOR_RELIGION</FlavorType>
 			<Flavor>40</Flavor>
 		</Row>
-	</Building_Flavors> 
+	  <Row><BuildingType>BUILDING_BINGUS_COLOSSEUM</BuildingType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>5</Flavor></Row>
+  <Row><BuildingType>BUILDING_BINGUS_COLOSSEUM</BuildingType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>3</Flavor></Row>
+  <Row><BuildingType>BUILDING_BINGUS_COLOSSEUM</BuildingType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>50</Flavor></Row>
+  <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>5</Flavor></Row>
+  <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>5</Flavor></Row>
+  <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>30</Flavor></Row>
+  <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><FlavorType>FLAVOR_WONDER</FlavorType><Flavor>10</Flavor></Row>
+  <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><FlavorType>FLAVOR_SPACESHIP</FlavorType><Flavor>5</Flavor></Row>
+  <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>2</Flavor></Row>
+  <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><BuildingType>BUILDING_POKEMON_GYM</BuildingType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>5</Flavor></Row>
+  <Row><BuildingType>BUILDING_POKEMON_GYM</BuildingType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>3</Flavor></Row>
+  <Row><BuildingType>BUILDING_POKEMON_GYM</BuildingType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>50</Flavor></Row>
+  <Row><BuildingType>BUILDING_WALLACHIA_FORTIFIED_CHURCH</BuildingType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>40</Flavor></Row>
+  <Row><BuildingType>BUILDING_WALLACHIA_FORTIFIED_CHURCH</BuildingType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>30</Flavor></Row>
+</Building_Flavors>
 
 	<Table name="Building_FreeSpecialistCounts">
 		<Column name="BuildingType" type="text"  />
@@ -44168,7 +44249,10 @@
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
 		</Row>
-	</Building_YieldChanges> 
+	  <Row><BuildingType>BUILDING_BINGUS_COLOSSEUM_PRODUCTION</BuildingType><YieldType>YIELD_PRODUCTION</YieldType><Yield>2</Yield></Row>
+  <Row><BuildingType>BUILDING_BINGUS_COLOSSEUM_PRODUCTION</BuildingType><YieldType>YIELD_FOOD</YieldType><Yield>1</Yield></Row>
+  <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><YieldType>YIELD_PRODUCTION</YieldType><Yield>2</Yield></Row>
+</Building_YieldChanges>
 
 	<Table name="Building_YieldChangesPerPop">
 		<Column name="BuildingType" type="text"  />
@@ -44485,7 +44569,8 @@
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>10</Yield>
 		</Row>
-	</Building_YieldModifiers> 
+	  <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><YieldType>YIELD_PRODUCTION</YieldType><Yield>10</Yield></Row>
+</Building_YieldModifiers>
 
 <Table name="Building_LocalSpecialistExtraYield">
   <Column name="BuildingType" type="text" />
@@ -50992,7 +51077,57 @@
 			<PortraitIndex>4</PortraitIndex>
 			<IconAtlas>RLYEH_ATLAS</IconAtlas>
 		</Row>
-	</Buildings> 
+	  <Row><Type>BUILDING_BINGUS_COLOSSEUM</Type><Description>TXT_KEY_BUILDING_BINGUS_COLOSSEUM</Description><Civilopedia>TXT_KEY_BUILDING_BINGUS_COLOSSEUM_TEXT</Civilopedia><Strategy>TXT_KEY_BUILDING_BINGUS_COLOSSEUM_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_BINGUS_COLOSSEUM_HELP</Help><GoldMaintenance>1</GoldMaintenance><Cost>75</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><Happiness>2</Happiness><BuildingClass>BUILDINGCLASS_COLOSSEUM</BuildingClass><ArtDefineTag>COLESSEUM</ArtDefineTag><FreeStartEra>ERA_INDUSTRIAL</FreeStartEra><PrereqTech>TECH_CONSTRUCTION</PrereqTech><DisplayPosition>2</DisplayPosition><PortraitIndex>3</PortraitIndex><IconAtlas>BINGUS_ATLAS</IconAtlas><ArtInfoCulturalVariation>true</ArtInfoCulturalVariation></Row>
+  <Row><Type>BUILDING_BINGUS_RIVER</Type><Description>TXT_KEY_BUILDING_BINGUS_RIVER</Description><Civilopedia>TXT_KEY_BUILDING_BINGUS_RIVER_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_BINGUS_RIVER_HELP</Strategy><Help>TXT_KEY_BUILDING_BINGUS_RIVER_HELP</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><Happiness>1</Happiness><BuildingClass>BUILDINGCLASS_BINGUS_RIVER</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>0</PortraitIndex><IconAtlas>BINGUS_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_BINGUS_COLOSSEUM_PRODUCTION</Type><Description>TXT_KEY_BUILDING_BINGUS_COLOSSEUM_PRODUCTION</Description><Civilopedia>TXT_KEY_BUILDING_BINGUS_COLOSSEUM_PRODUCTION_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_BINGUS_COLOSSEUM_PRODUCTION_HELP</Strategy><Help>TXT_KEY_BUILDING_BINGUS_COLOSSEUM_PRODUCTION_HELP</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_BINGUS_COLOSSEUM_PRODUCTION</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>3</PortraitIndex><IconAtlas>BINGUS_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_CRAFTING_TABLE</Type><Description>TXT_KEY_BUILDING_MINECRAFT_CRAFTING_TABLE</Description><Civilopedia>TXT_KEY_BUILDING_MINECRAFT_CRAFTING_TABLE_TEXT</Civilopedia><Strategy>TXT_KEY_BUILDING_MINECRAFT_CRAFTING_TABLE_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_MINECRAFT_CRAFTING_TABLE_HELP</Help><GoldMaintenance>2</GoldMaintenance><Cost>122</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes><BuildingClass>BUILDINGCLASS_WORKSHOP</BuildingClass><ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag><FreeStartEra>ERA_INDUSTRIAL</FreeStartEra><PrereqTech>TECH_METAL_CASTING</PrereqTech><SpecialistType>SPECIALIST_ENGINEER</SpecialistType><SpecialistCount>1</SpecialistCount><PortraitIndex>4</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_PICKED_FOOD</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Civilopedia>TXT_KEY_TRAIT_MINECRAFT</Civilopedia><Help>TXT_KEY_TRAIT_MINECRAFT</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_MINECRAFT_PICKED_FOOD</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_PICKED_PRODUCTION</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Civilopedia>TXT_KEY_TRAIT_MINECRAFT</Civilopedia><Help>TXT_KEY_TRAIT_MINECRAFT</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_MINECRAFT_PICKED_PRODUCTION</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_PICKED_GOLD</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Civilopedia>TXT_KEY_TRAIT_MINECRAFT</Civilopedia><Help>TXT_KEY_TRAIT_MINECRAFT</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_MINECRAFT_PICKED_GOLD</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_PICKED_CULTURE</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Civilopedia>TXT_KEY_TRAIT_MINECRAFT</Civilopedia><Help>TXT_KEY_TRAIT_MINECRAFT</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_MINECRAFT_PICKED_CULTURE</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_PICKED_FAITH</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Civilopedia>TXT_KEY_TRAIT_MINECRAFT</Civilopedia><Help>TXT_KEY_TRAIT_MINECRAFT</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_MINECRAFT_PICKED_FAITH</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_PICKED_GOLDEN_AGE</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Civilopedia>TXT_KEY_TRAIT_MINECRAFT</Civilopedia><Help>TXT_KEY_TRAIT_MINECRAFT</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_MINECRAFT_PICKED_GOLDEN_AGE</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_PICKED_ENGINEER</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Civilopedia>TXT_KEY_TRAIT_MINECRAFT</Civilopedia><Help>TXT_KEY_TRAIT_MINECRAFT</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_MINECRAFT_PICKED_ENGINEER</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_PICKED_TILES</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Civilopedia>TXT_KEY_TRAIT_MINECRAFT</Civilopedia><Help>TXT_KEY_TRAIT_MINECRAFT</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_MINECRAFT_PICKED_TILES</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_PICKED_UNIT</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Civilopedia>TXT_KEY_TRAIT_MINECRAFT</Civilopedia><Help>TXT_KEY_TRAIT_MINECRAFT</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_MINECRAFT_PICKED_UNIT</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_BONUS</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Civilopedia>TXT_KEY_TRAIT_MINECRAFT</Civilopedia><Help>TXT_KEY_TRAIT_MINECRAFT</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_MINECRAFT_BONUS</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_WAITED</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Civilopedia>TXT_KEY_TRAIT_MINECRAFT</Civilopedia><Help>TXT_KEY_TRAIT_MINECRAFT</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_MINECRAFT_WAITED</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_LAST_TECH</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Civilopedia>TXT_KEY_TRAIT_MINECRAFT</Civilopedia><Help>TXT_KEY_TRAIT_MINECRAFT</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_MINECRAFT_LAST_TECH</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_PENDING</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Civilopedia>TXT_KEY_TRAIT_MINECRAFT</Civilopedia><Help>TXT_KEY_TRAIT_MINECRAFT</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_MINECRAFT_PENDING</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_POKEMON_GYM</Type><Description>TXT_KEY_BUILDING_POKEMON_GYM</Description><Civilopedia>TXT_KEY_BUILDING_POKEMON_GYM_TEXT</Civilopedia><Strategy>TXT_KEY_BUILDING_POKEMON_GYM_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_POKEMON_GYM_HELP</Help><GoldMaintenance>1</GoldMaintenance><Cost>100</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><Happiness>2</Happiness><BuildingClass>BUILDINGCLASS_COLOSSEUM</BuildingClass><ArtDefineTag>COLESSEUM</ArtDefineTag><FreeStartEra>ERA_INDUSTRIAL</FreeStartEra><PrereqTech>TECH_CONSTRUCTION</PrereqTech><DisplayPosition>2</DisplayPosition><PortraitIndex>3</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas><ArtInfoCulturalVariation>true</ArtInfoCulturalVariation></Row>
+  <Row><Type>BUILDING_POKEMON_EVOLUTION</Type><Description>TXT_KEY_BUILDING_POKEMON_EVOLUTION</Description><Civilopedia>TXT_KEY_BUILDING_POKEMON_EVOLUTION_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_POKEMON_EVOLUTION_HELP</Strategy><Help>TXT_KEY_BUILDING_POKEMON_EVOLUTION_HELP</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><UnitUpgradeCostMod>-33</UnitUpgradeCostMod><BuildingClass>BUILDINGCLASS_POKEMON_EVOLUTION</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>0</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_POKEMON_GYM_USED</Type><Description>TXT_KEY_BUILDING_POKEMON_GYM_USED</Description><Civilopedia>TXT_KEY_BUILDING_POKEMON_GYM_USED_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_POKEMON_GYM_USED_HELP</Strategy><Help>TXT_KEY_BUILDING_POKEMON_GYM_USED_HELP</Help><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>100</ConquestProb><BuildingClass>BUILDINGCLASS_POKEMON_GYM_USED</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>3</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_WALLACHIA_FORTIFIED_CHURCH</Type><Description>TXT_KEY_BUILDING_WALLACHIA_FORTIFIED_CHURCH</Description><Civilopedia>TXT_KEY_BUILDING_WALLACHIA_FORTIFIED_CHURCH_TEXT</Civilopedia><Strategy>TXT_KEY_BUILDING_WALLACHIA_FORTIFIED_CHURCH_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_WALLACHIA_FORTIFIED_CHURCH_HELP</Help><GoldMaintenance>2</GoldMaintenance><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass><ArtDefineTag>TEMPLE</ArtDefineTag><MaxStartEra>ERA_RENAISSANCE</MaxStartEra><PrereqTech>TECH_CONSTRUCTION</PrereqTech><PortraitIndex>3</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_TURN</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_TURN</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_FRAME_VALUE</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_FRAME_VALUE</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_FRAME_LENGTH</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_FRAME_LENGTH</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_BEGIN</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_BEGIN</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_DIGIT_0</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_0</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_DIGIT_1</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_1</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_DIGIT_2</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_2</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_DIGIT_3</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_3</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_DIGIT_4</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_4</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_DIGIT_5</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_5</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_DIGIT_6</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_6</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_DIGIT_7</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_7</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_DIGIT_8</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_8</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_DIGIT_9</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_DIGIT_9</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_FOOD</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_FOOD</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_PRODUCTION</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_PRODUCTION</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_GOLD</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_GOLD</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_CULTURE</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_CULTURE</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_FAITH</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_FAITH</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_GOLDEN_AGE</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_GOLDEN_AGE</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_ENGINEER</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_ENGINEER</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_TILES</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_TILES</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_UNIT</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_UNIT</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_FRAME_KIND</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_FRAME_KIND</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_FRAME_UNIT</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_FRAME_UNIT</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_FRAME_PLOT</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_FRAME_PLOT</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_STEVE_BEGIN</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_STEVE_BEGIN</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_STEVE_END</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_STEVE_END</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_MINECRAFT_SIGNAL_STEVE_HURRY</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_STEVE_HURRY</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+</Buildings>
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
 		<Column name="Type" type="text"  unique="true" notnull="true" />
@@ -52779,7 +52914,9 @@
 			<ShowInPedia>true</ShowInPedia> 
 			<ShowInTechTree>false</ShowInTechTree> 
 		</Row>
-	</Builds> 
+	  <Row><Type>BUILD_MINECRAFT_INSTANT</Type><Description>TXT_KEY_BUILD_MINECRAFT_INSTANT</Description><Help>TXT_KEY_BUILD_MINECRAFT_INSTANT_HELP</Help><OrderPriority>99</OrderPriority><Time>1</Time><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><EntityEvent>ENTITY_EVENT_BUILD</EntityEvent><IconIndex>5</IconIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><ShowInPedia>false</ShowInPedia><ShowInTechTree>false</ShowInTechTree></Row>
+  <Row><Type>BUILD_WALLACHIA_IMPALED_FOREST</Type><PrereqTech>TECH_CONSTRUCTION</PrereqTech><Time>800</Time><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><Description>TXT_KEY_BUILD_WALLACHIA_IMPALED_FOREST</Description><Help>TXT_KEY_BUILD_WALLACHIA_IMPALED_FOREST_HELP</Help><EntityEvent>ENTITY_EVENT_BUILD</EntityEvent><OrderPriority>1</OrderPriority><IconIndex>3</IconIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas><ShowInPedia>true</ShowInPedia></Row>
+</Builds>
 
 	<Table name="Calendars">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -54287,7 +54424,10 @@
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
 		</Row>
-	</Civilization_BuildingClassOverrides> 
+	  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType><BuildingType>BUILDING_BINGUS_COLOSSEUM</BuildingType></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType><BuildingType>BUILDING_POKEMON_GYM</BuildingType></Row>
+</Civilization_BuildingClassOverrides>
 
 	<Table name="Civilization_CityNames">
 		<Column name="CivilizationType" type="text"  />
@@ -72292,7 +72432,98 @@
 			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_RLYEH_20</CityName>
 		</Row>
-	</Civilization_CityNames> 
+	  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_1</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_2</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_3</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_4</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_5</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_6</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_7</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_8</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_9</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_10</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_11</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_12</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_13</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_14</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_15</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_16</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_17</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_18</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_19</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><CityName>TXT_KEY_CITY_NAME_BINGUS_20</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_1</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_2</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_3</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_4</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_5</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_6</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_7</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_8</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_9</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_10</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_11</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_12</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_13</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_14</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_15</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_16</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_17</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_18</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_19</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><CityName>TXT_KEY_CITY_NAME_MINECRAFT_20</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_1</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_2</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_3</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_4</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_5</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_6</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_7</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_8</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_9</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_10</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_11</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_12</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_13</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_14</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_15</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_16</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_17</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_18</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_19</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_20</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><CityName>TXT_KEY_CITY_NAME_POKEMON_21</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_1</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_2</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_3</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_4</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_5</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_6</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_7</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_8</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_9</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_10</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_11</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_12</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_13</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_14</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_15</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_16</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_17</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_18</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_19</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_20</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_21</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_22</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_23</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_24</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_25</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_26</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_27</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_28</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_29</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_30</CityName></Row>
+</Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
 		<Column name="CivilizationType" type="text"  />
@@ -72920,7 +73151,11 @@
 			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
-	</Civilization_FreeBuildingClasses> 
+	  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
+</Civilization_FreeBuildingClasses>
 
 	<Table name="Civilization_FreeTechs">
 		<Column name="CivilizationType" type="text"  />
@@ -73513,7 +73748,11 @@
 			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
 			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
-	</Civilization_FreeTechs> 
+	  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
+</Civilization_FreeTechs>
 
 	<Table name="Civilization_FreeUnits">
 		<Column name="CivilizationType" type="text"  />
@@ -74406,7 +74645,11 @@
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
 			<Count>1</Count>
 		</Row>
-	</Civilization_FreeUnits> 
+	  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
+</Civilization_FreeUnits>
 
 	<Table name="Civilization_Leaders">
 		<Column name="CivilizationType" type="text"  />
@@ -75003,7 +75246,11 @@
 			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
 			<LeaderheadType>LEADER_CTHULHU</LeaderheadType>
 		</Row>
-	</Civilization_Leaders> 
+	  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><LeaderheadType>LEADER_BINGUS</LeaderheadType></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><LeaderheadType>LEADER_MINECRAFT_STEVE</LeaderheadType></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><LeaderheadType>LEADER_POKEMON_ASH</LeaderheadType></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><LeaderheadType>LEADER_VLAD</LeaderheadType></Row>
+</Civilization_Leaders>
 
 	<Table name="Civilization_Religions">
 		<Column name="CivilizationType" type="text"  />
@@ -75576,7 +75823,11 @@
 			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
 			<ReligionType>RELIGION_ZOROASTRIANISM</ReligionType>
 		</Row>
-	</Civilization_Religions> 
+	  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><ReligionType>RELIGION_ISLAM</ReligionType></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><ReligionType>RELIGION_PROTESTANTISM</ReligionType></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><ReligionType>RELIGION_SHINTO</ReligionType></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><ReligionType>RELIGION_ORTHODOXY</ReligionType></Row>
+</Civilization_Religions>
 
 	<Table name="Civilization_SpyNames">
 		<Column name="CivilizationType" type="text"  />
@@ -81326,7 +81577,47 @@
 			<CivilizationType>CIVILIZATION_RLYEH</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_RLYEH_10</SpyName>
 		</Row>
-	</Civilization_SpyNames> 
+	  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><SpyName>TXT_KEY_SPY_NAME_BINGUS_1</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><SpyName>TXT_KEY_SPY_NAME_BINGUS_2</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><SpyName>TXT_KEY_SPY_NAME_BINGUS_3</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><SpyName>TXT_KEY_SPY_NAME_BINGUS_4</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><SpyName>TXT_KEY_SPY_NAME_BINGUS_5</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><SpyName>TXT_KEY_SPY_NAME_BINGUS_6</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><SpyName>TXT_KEY_SPY_NAME_BINGUS_7</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><SpyName>TXT_KEY_SPY_NAME_BINGUS_8</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><SpyName>TXT_KEY_SPY_NAME_BINGUS_9</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><SpyName>TXT_KEY_SPY_NAME_BINGUS_10</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><SpyName>TXT_KEY_SPY_NAME_MINECRAFT_1</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><SpyName>TXT_KEY_SPY_NAME_MINECRAFT_2</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><SpyName>TXT_KEY_SPY_NAME_MINECRAFT_3</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><SpyName>TXT_KEY_SPY_NAME_MINECRAFT_4</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><SpyName>TXT_KEY_SPY_NAME_MINECRAFT_5</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><SpyName>TXT_KEY_SPY_NAME_MINECRAFT_6</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><SpyName>TXT_KEY_SPY_NAME_MINECRAFT_7</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><SpyName>TXT_KEY_SPY_NAME_MINECRAFT_8</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><SpyName>TXT_KEY_SPY_NAME_MINECRAFT_9</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><SpyName>TXT_KEY_SPY_NAME_MINECRAFT_10</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><SpyName>TXT_KEY_SPY_NAME_POKEMON_1</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><SpyName>TXT_KEY_SPY_NAME_POKEMON_2</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><SpyName>TXT_KEY_SPY_NAME_POKEMON_3</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><SpyName>TXT_KEY_SPY_NAME_POKEMON_4</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><SpyName>TXT_KEY_SPY_NAME_POKEMON_5</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><SpyName>TXT_KEY_SPY_NAME_POKEMON_6</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><SpyName>TXT_KEY_SPY_NAME_POKEMON_7</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><SpyName>TXT_KEY_SPY_NAME_POKEMON_8</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><SpyName>TXT_KEY_SPY_NAME_POKEMON_9</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><SpyName>TXT_KEY_SPY_NAME_POKEMON_10</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_WALLACHIA_1</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_WALLACHIA_2</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_WALLACHIA_3</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_WALLACHIA_4</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_WALLACHIA_5</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_WALLACHIA_6</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_WALLACHIA_7</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_WALLACHIA_8</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_WALLACHIA_9</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_WALLACHIA_10</SpyName></Row>
+</Civilization_SpyNames>
 
 	<Table name="Civilization_Start_Along_Ocean">
 		<Column name="CivilizationType" type="text"  />
@@ -81374,7 +81665,8 @@
 			<CivilizationType>CIVILIZATION_ATLANTIS</CivilizationType>
 			<StartAlongRiver>true</StartAlongRiver>
 		</Row>
-	</Civilization_Start_Along_River> 
+	  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><StartAlongRiver>true</StartAlongRiver></Row>
+</Civilization_Start_Along_River>
 
 	<Table name="Civilization_Start_Place_First_Along_Ocean">
 		<Column name="CivilizationType" type="text"  />
@@ -82366,7 +82658,12 @@
 			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType>
 			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
 		</Row>
-	</Civilization_UnitClassOverrides> 
+	  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><UnitClassType>UNITCLASS_WORKER</UnitClassType><UnitType>UNIT_BINGUS_WORKER</UnitType></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><UnitClassType>UNITCLASS_WORKER</UnitClassType><UnitType>UNIT_MINECRAFT_STEVE</UnitType></Row>
+  <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><UnitClassType>UNITCLASS_CATAPULT</UnitClassType><UnitType>UNIT_MINECRAFT_CREEPER</UnitType></Row>
+  <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType><UnitType>UNIT_POKEMON_PIKACHU</UnitType></Row>
+  <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><UnitClassType>UNITCLASS_KNIGHT</UnitClassType><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType></Row>
+</Civilization_UnitClassOverrides>
 
 	<Table name="Civilizations">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -85628,7 +85925,11 @@
 			<DawnOfManImage>Rlyeh_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>Indonesia</SoundtrackTag>
 		</Row>
-	</Civilizations> 
+	  <Row><Type>CIVILIZATION_BINGUS</Type><Description>TXT_KEY_CIV_BINGUS_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_BINGUS</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_BINGUS_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_BINGUS_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_BINGUS</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_EGYPT</ArtDefineTag><ArtStyleType>ARTSTYLE_MIDDLE_EAST</ArtStyleType><ArtStyleSuffix>_AFRI</ArtStyleSuffix><ArtStylePrefix>AFRICAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>BINGUS_ATLAS</IconAtlas><AlphaIconAtlas>BINGUS_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_BINGUS_TEXT</DawnOfManQuote><DawnOfManImage>Bingus_DoM.dds</DawnOfManImage><SoundtrackTag>Egypt</SoundtrackTag></Row>
+  <Row><Type>CIVILIZATION_MINECRAFT</Type><Description>TXT_KEY_CIV_MINECRAFT_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_MINECRAFT</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_MINECRAFT_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_MINECRAFT_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_MINECRAFT</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_SWEDEN</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><AlphaIconAtlas>MINECRAFT_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_MINECRAFT_TEXT</DawnOfManQuote><DawnOfManImage>Minecraft_DoM.dds</DawnOfManImage><SoundtrackTag>Sweden</SoundtrackTag></Row>
+  <Row><Type>CIVILIZATION_POKEMON</Type><Description>TXT_KEY_CIV_POKEMON_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_POKEMON</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_POKEMON_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_POKEMON_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_POKEMON</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_ENGLAND</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas><AlphaIconAtlas>POKEMON_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_POKEMON_TEXT</DawnOfManQuote><DawnOfManImage>Pokemon_DoM.dds</DawnOfManImage><SoundtrackTag>Germany</SoundtrackTag></Row>
+  <Row><Type>CIVILIZATION_WALLACHIA</Type><Description>TXT_KEY_CIV_WALLACHIA_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_WALLACHIA</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_WALLACHIA_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_WALLACHIA_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_WALLACHIA</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_POLAND</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas><AlphaIconAtlas>WALLACHIA_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_WALLACHIA_TEXT</DawnOfManQuote><DawnOfManImage>Wallachia_DoM.dds</DawnOfManImage><SoundtrackTag>Poland</SoundtrackTag></Row>
+</Civilizations>
 
 	<Table name="Climates">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -89085,61 +89386,61 @@
 		<!-- Tikal -->
 		<Row>
 			<Type>COLOR_PLAYER_TIKAL_ICON</Type>
-			<Red>0.95</Red>
-			<Green>0.82</Green>
-			<Blue>0.5</Blue>
+			<Red>0.09019607843137255</Red>
+			<Green>0.42745098039215684</Green>
+			<Blue>0.5294117647058824</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<Row>
 			<Type>COLOR_PLAYER_TIKAL_BACKGROUND</Type>
-			<Red>0.1</Red>
-			<Green>0.38</Green>
-			<Blue>0.3</Blue>
+			<Red>0.9333333333333333</Red>
+			<Green>0.8431372549019608</Green>
+			<Blue>0.6588235294117647</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<!-- Paraguay -->
 		<Row>
 			<Type>COLOR_PLAYER_PARAGUAY_ICON</Type>
-			<Red>0.97</Red>
-			<Green>0.97</Green>
-			<Blue>0.95</Blue>
+			<Red>0.9411764705882353</Red>
+			<Green>0.9294117647058824</Green>
+			<Blue>0.8901960784313725</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<Row>
 			<Type>COLOR_PLAYER_PARAGUAY_BACKGROUND</Type>
-			<Red>0.0</Red>
-			<Green>0.22</Green>
-			<Blue>0.56</Blue>
+			<Red>0.0784313725490196</Red>
+			<Green>0.43529411764705883</Green>
+			<Blue>0.6392156862745098</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<!-- Olmec -->
 		<Row>
 			<Type>COLOR_PLAYER_OLMEC_ICON</Type>
-			<Red>0.96</Red>
-			<Green>0.86</Green>
-			<Blue>0.55</Blue>
+			<Red>0</Red>
+			<Green>0.5490196078431373</Green>
+			<Blue>0.47843137254901963</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<Row>
 			<Type>COLOR_PLAYER_OLMEC_BACKGROUND</Type>
-			<Red>0.12</Red>
-			<Green>0.35</Green>
-			<Blue>0.22</Blue>
+			<Red>0.9372549019607843</Red>
+			<Green>0.8823529411764706</Green>
+			<Blue>0.7019607843137254</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<!-- Oregon -->
 		<Row>
 			<Type>COLOR_PLAYER_OREGON_ICON</Type>
-			<Red>0.99</Red>
-			<Green>0.78</Green>
-			<Blue>0.18</Blue>
+			<Red>0.41568627450980394</Red>
+			<Green>0.24313725490196078</Green>
+			<Blue>0.1568627450980392</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<Row>
 			<Type>COLOR_PLAYER_OREGON_BACKGROUND</Type>
-			<Red>0.0</Red>
-			<Green>0.16</Green>
-			<Blue>0.39</Blue>
+			<Red>0.7137254901960784</Red>
+			<Green>0.807843137254902</Green>
+			<Blue>0.5098039215686274</Blue>
 			<Alpha>1</Alpha>
 		</Row>
 		<!-- R'lyeh -->
@@ -89157,7 +89458,15 @@
 			<Blue>0.2</Blue>
 			<Alpha>1</Alpha>
 		</Row>
-	</Colors> 
+	  <Row><Type>COLOR_PLAYER_BINGUS_ICON</Type><Red>0.98</Red><Green>0.78</Green><Blue>0.8</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_BINGUS_BACKGROUND</Type><Red>0.42</Red><Green>0.15</Green><Blue>0.33</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_MINECRAFT_ICON</Type><Red>0.1</Red><Green>0.1</Green><Blue>0.1</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_MINECRAFT_BACKGROUND</Type><Red>0.38</Red><Green>0.68</Green><Blue>0.26</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_POKEMON_ICON</Type><Red>1</Red><Green>0.8352941176470589</Green><Blue>0.1803921568627451</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_POKEMON_BACKGROUND</Type><Red>0.12941176470588237</Red><Green>0.3176470588235294</Green><Blue>0.6313725490196078</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_WALLACHIA_ICON</Type><Red>0.0784313725490196</Red><Green>0.0784313725490196</Green><Blue>0.09803921568627451</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_WALLACHIA_BACKGROUND</Type><Red>0.7450980392156863</Red><Green>0.611764705882353</Green><Blue>0.3137254901960784</Blue><Alpha>1</Alpha></Row>
+</Colors>
 
 	<Table name="Commands">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -136514,7 +136823,67 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
-	</IconTextureAtlases> 
+	  <Row><Atlas>BINGUS_ATLAS</Atlas><IconSize>256</IconSize><Filename>BingusAtlas_256.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_ATLAS</Atlas><IconSize>128</IconSize><Filename>BingusAtlas_128.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_ATLAS</Atlas><IconSize>80</IconSize><Filename>BingusAtlas_80.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_ATLAS</Atlas><IconSize>64</IconSize><Filename>BingusAtlas_64.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_ATLAS</Atlas><IconSize>45</IconSize><Filename>BingusAtlas_45.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_ATLAS</Atlas><IconSize>32</IconSize><Filename>BingusAtlas_32.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>BingusAlpha_128.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>BingusAlpha_80.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>BingusAlpha_64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>BingusAlpha_48.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_ALPHA_ATLAS</Atlas><IconSize>45</IconSize><Filename>BingusAlpha_45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>BingusAlpha_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>BingusAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>BingusAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>BINGUS_WORKER_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>BingusWorkerFlag_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ATLAS</Atlas><IconSize>256</IconSize><Filename>MinecraftAtlas_256.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ATLAS</Atlas><IconSize>128</IconSize><Filename>MinecraftAtlas_128.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ATLAS</Atlas><IconSize>80</IconSize><Filename>MinecraftAtlas_80.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ATLAS</Atlas><IconSize>64</IconSize><Filename>MinecraftAtlas_64.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ATLAS</Atlas><IconSize>45</IconSize><Filename>MinecraftAtlas_45.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ATLAS</Atlas><IconSize>32</IconSize><Filename>MinecraftAtlas_32.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>MinecraftAlpha_128.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>MinecraftAlpha_80.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>MinecraftAlpha_64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>MinecraftAlpha_48.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ALPHA_ATLAS</Atlas><IconSize>45</IconSize><Filename>MinecraftAlpha_45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>MinecraftAlpha_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>MinecraftAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>MinecraftAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>MINECRAFT_UNIT_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>MinecraftUnitFlags_32.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ATLAS</Atlas><IconSize>256</IconSize><Filename>PokemonAtlas_256.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ATLAS</Atlas><IconSize>128</IconSize><Filename>PokemonAtlas_128.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ATLAS</Atlas><IconSize>80</IconSize><Filename>PokemonAtlas_80.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ATLAS</Atlas><IconSize>64</IconSize><Filename>PokemonAtlas_64.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ATLAS</Atlas><IconSize>45</IconSize><Filename>PokemonAtlas_45.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ATLAS</Atlas><IconSize>32</IconSize><Filename>PokemonAtlas_32.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>PokemonAlpha_128.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>PokemonAlpha_80.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>PokemonAlpha_64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>PokemonAlpha_48.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ALPHA_ATLAS</Atlas><IconSize>45</IconSize><Filename>PokemonAlpha_45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>PokemonAlpha_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>PokemonAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>PokemonAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>POKEMON_PIKACHU_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>PokemonPikachuFlag_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ATLAS</Atlas><IconSize>256</IconSize><Filename>WallachiaAtlas_256.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ATLAS</Atlas><IconSize>128</IconSize><Filename>WallachiaAtlas_128.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ATLAS</Atlas><IconSize>80</IconSize><Filename>WallachiaAtlas_80.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ATLAS</Atlas><IconSize>64</IconSize><Filename>WallachiaAtlas_64.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ATLAS</Atlas><IconSize>45</IconSize><Filename>WallachiaAtlas_45.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ATLAS</Atlas><IconSize>32</IconSize><Filename>WallachiaAtlas_32.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>WallachiaAlpha_128.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>WallachiaAlpha_80.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>WallachiaAlpha_64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>WallachiaAlpha_48.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ALPHA_ATLAS</Atlas><IconSize>45</IconSize><Filename>WallachiaAlpha_45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>WallachiaAlpha_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>WallachiaAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>WallachiaAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>WALLACHIA_VITEAZ_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>WallachiaViteazFlag_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+</IconTextureAtlases>
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
 		<Column name="ImprovementType" type="text" reference="Improvements(Type)" default="NULL" />
@@ -139058,7 +139427,108 @@
 			<DiscoveryRand>0</DiscoveryRand> 
 			<QuantityRequirement>0</QuantityRequirement> 
 		</Row>
-	</Improvement_ResourceTypes> 
+	  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_ALUMINUM</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_AMBER</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_ARTIFACTS</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_BANANA</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_BISON</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_CATNIP</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_CITRUS</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_COAL</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_COCOA</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_COCONUT</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_COFFEE</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_COPPER</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_CORAL</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_COTTON</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_COW</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_CRAB</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_DEER</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_DYE</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_FISH</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_FUR</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_GEMS</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_GLASS</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_GOLD</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_HARDWOOD</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_HIDDEN_ARTIFACTS</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_HORSE</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_INCENSE</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_IRON</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_IVORY</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_JADE</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_LAPIS</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_MAIZE</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_MARBLE</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_OBSIDIAN</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_OIL</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_OLIVE</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_PEARLS</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_PERFUME</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_RUBBER</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_SALT</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_SHEEP</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_SILK</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_SILVER</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_SPICES</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_STONE</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_SUGAR</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_TEA</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_TOBACCO</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_TRUFFLES</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_URANIUM</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_WHALE</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_WHEAT</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><ResourceType>RESOURCE_WINE</ResourceType><ResourceMakesValid>true</ResourceMakesValid><ResourceTrade>false</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_ALUMINUM</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_AMBER</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_ARTIFACTS</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_BANANA</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_BISON</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_CATNIP</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_CITRUS</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_COAL</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_COCOA</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_COCONUT</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_COFFEE</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_COPPER</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_COTTON</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_COW</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_DEER</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_DYE</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_FUR</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_GEMS</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_GLASS</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_GOLD</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_HARDWOOD</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_HIDDEN_ARTIFACTS</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_HORSE</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_INCENSE</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_IRON</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_IVORY</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_JADE</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_LAPIS</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_MAIZE</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_MARBLE</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_OBSIDIAN</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_OIL</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_OLIVE</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_PERFUME</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_RUBBER</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_SALT</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_SHEEP</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_SILK</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_SILVER</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_SPICES</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_STONE</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_SUGAR</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_TEA</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_TOBACCO</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_TRUFFLES</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_URANIUM</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_WHEAT</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><ResourceType>RESOURCE_WINE</ResourceType><ResourceMakesValid>false</ResourceMakesValid><ResourceTrade>true</ResourceTrade></Row>
+</Improvement_ResourceTypes>
 
 	<Table name="Improvement_RiverSideYields">
 		<Column name="ImprovementType" type="text"  />
@@ -139711,7 +140181,10 @@
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
-	</Improvement_TechYieldChanges> 
+	  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><TechType>TECH_CHIVALRY</TechType><YieldType>YIELD_CULTURE</YieldType><Yield>1</Yield></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><TechType>TECH_GUILDS</TechType><YieldType>YIELD_GOLD</YieldType><Yield>1</Yield></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><TechType>TECH_CHEMISTRY</TechType><YieldType>YIELD_PRODUCTION</YieldType><Yield>1</Yield></Row>
+</Improvement_TechYieldChanges>
 
 	<Table name="Improvement_ValidFeatures">
 		<Column name="ImprovementType" type="text"  />
@@ -140253,7 +140726,12 @@
 			<ImprovementType>IMPROVEMENT_RLYEH_HOLY_SITE</ImprovementType> 
 			<TerrainType>TERRAIN_SNOW</TerrainType> 
 		</Row>
-	</Improvement_ValidTerrains> 
+	  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><TerrainType>TERRAIN_GRASS</TerrainType></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><TerrainType>TERRAIN_PLAINS</TerrainType></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><TerrainType>TERRAIN_DESERT</TerrainType></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><TerrainType>TERRAIN_TUNDRA</TerrainType></Row>
+  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><TerrainType>TERRAIN_SNOW</TerrainType></Row>
+</Improvement_ValidTerrains>
 
 	<Table name="Improvement_YieldPerEra">
 		<Column name="ImprovementType" type="text"  />
@@ -140565,7 +141043,8 @@
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
-	</Improvement_Yields> 
+	  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><YieldType>YIELD_PRODUCTION</YieldType><Yield>1</Yield></Row>
+</Improvement_Yields>
 
 	<Table name="Improvements">
 		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
@@ -142972,7 +143451,9 @@
 			<PortraitIndex>1</PortraitIndex> 
 			<IconAtlas>EXPANSION_TERRAIN_ATLAS</IconAtlas> 
 		</Row>
-	</Improvements> 
+	  <Row><Type>IMPROVEMENT_MINECRAFT_INSTANT</Type><Description>TXT_KEY_BUILD_MINECRAFT_INSTANT</Description><Civilopedia>TXT_KEY_BUILD_MINECRAFT_INSTANT_HELP</Civilopedia><Help>TXT_KEY_BUILD_MINECRAFT_INSTANT_HELP</Help><ArtDefineTag>ART_DEF_IMPROVEMENT_FARM</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</Type><Description>TXT_KEY_IMPROVEMENT_WALLACHIA_IMPALED_FOREST</Description><Civilopedia>TXT_KEY_CIV5_IMPROVEMENT_WALLACHIA_IMPALED_FOREST_TEXT</Civilopedia><Help>TXT_KEY_CIV5_IMPROVEMENT_WALLACHIA_IMPALED_FOREST_HELP</Help><ArtDefineTag>ART_DEF_IMPROVEMENT_SKIRM_WALLACHIA_CHURCH</ArtDefineTag><SpecificCivRequired>true</SpecificCivRequired><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><HillsMakesValid>true</HillsMakesValid><BuildableOnResources>true</BuildableOnResources><NoTwoAdjacent>true</NoTwoAdjacent><DefenseModifier>20</DefenseModifier><NearbyEnemyDamage>10</NearbyEnemyDamage><PillageGold>15</PillageGold><RequiresXAdjacentLand>-1</RequiresXAdjacentLand><PortraitIndex>3</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas></Row>
+</Improvements>
 
 	<Table name="InterfaceModes">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -167799,7 +168280,161 @@
 			<FlavorType>FLAVOR_TOURISM</FlavorType>
 			<Flavor>3</Flavor>
 		</Row>
-	</Leader_Flavors> 
+	  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_NAVAL</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_NAVAL_RECON</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_AIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_CULTURE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>9</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_WONDER</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_DIPLOMACY</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_SPACESHIP</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_WATER_CONNECTION</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_NUKE</FlavorType><Flavor>2</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_USE_NUKE</FlavorType><Flavor>1</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_ESPIONAGE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_ANTIAIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_AIR_CARRIER</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_BINGUS</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_NAVAL</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_NAVAL_RECON</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_AIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>9</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_CULTURE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_WONDER</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_DIPLOMACY</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_SPACESHIP</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_WATER_CONNECTION</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_NUKE</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_USE_NUKE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_ESPIONAGE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_ANTIAIR</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_AIR_CARRIER</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><FlavorType>FLAVOR_TOURISM</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_NAVAL</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_NAVAL_RECON</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_AIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_CULTURE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_WONDER</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>9</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_DIPLOMACY</FlavorType><Flavor>2</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_SPACESHIP</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_WATER_CONNECTION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_NUKE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_USE_NUKE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_ESPIONAGE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_ANTIAIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_AIR_CARRIER</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><FlavorType>FLAVOR_TOURISM</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_NAVAL</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_NAVAL_RECON</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_AIR</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_CULTURE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_WONDER</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_DIPLOMACY</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_SPACESHIP</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_WATER_CONNECTION</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_NUKE</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_USE_NUKE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_ESPIONAGE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_ANTIAIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_AIR_CARRIER</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>2</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType><Flavor>5</Flavor></Row>
+</Leader_Flavors>
 
 	<Table name="Leader_MajorCivApproachBiases">
 		<Column name="LeaderType" type="text"  />
@@ -171127,7 +171762,11 @@
 			<LeaderType>LEADER_CTHULHU</LeaderType>
 			<TraitType>TRAIT_RLYEH</TraitType>
 		</Row>
-	</Leader_Traits> 
+	  <Row><LeaderType>LEADER_BINGUS</LeaderType><TraitType>TRAIT_BINGUS</TraitType></Row>
+  <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><TraitType>TRAIT_MINECRAFT</TraitType></Row>
+  <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><TraitType>TRAIT_POKEMON</TraitType></Row>
+  <Row><LeaderType>LEADER_VLAD</LeaderType><TraitType>TRAIT_WALLACHIA</TraitType></Row>
+</Leader_Traits>
 
 	<Table name="Leaders">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -174652,7 +175291,11 @@
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>RLYEH_ATLAS</IconAtlas>
 		</Row>
-	</Leaders> 
+	  <Row><Type>LEADER_BINGUS</Type><Description>TXT_KEY_LEADER_BINGUS</Description><Civilopedia>TXT_KEY_LEADER_BINGUS_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BINGUS</CivilopediaTag><ArtDefineTag>Ramesses_Scene.xml</ArtDefineTag><VictoryCompetitiveness>5</VictoryCompetitiveness><WonderCompetitiveness>6</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>4</Boldness><DiploBalance>6</DiploBalance><WarmongerHate>7</WarmongerHate><DenounceWillingness>3</DenounceWillingness><DoFWillingness>8</DoFWillingness><Loyalty>8</Loyalty><Neediness>8</Neediness><Forgiveness>8</Forgiveness><Chattiness>8</Chattiness><Meanness>2</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>BINGUS_ATLAS</IconAtlas></Row>
+  <Row><Type>LEADER_MINECRAFT_STEVE</Type><Description>TXT_KEY_LEADER_MINECRAFT_STEVE</Description><Civilopedia>TXT_KEY_LEADER_MINECRAFT_STEVE_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_MINECRAFT_STEVE</CivilopediaTag><ArtDefineTag>Hiawatha_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>7</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>6</Boldness><DiploBalance>5</DiploBalance><WarmongerHate>5</WarmongerHate><DenounceWillingness>5</DenounceWillingness><DoFWillingness>6</DoFWillingness><Loyalty>6</Loyalty><Neediness>5</Neediness><Forgiveness>6</Forgiveness><Chattiness>4</Chattiness><Meanness>4</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>LEADER_POKEMON_ASH</Type><Description>TXT_KEY_LEADER_POKEMON_ASH</Description><Civilopedia>TXT_KEY_LEADER_POKEMON_ASH_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_POKEMON_ASH</CivilopediaTag><ArtDefineTag>Denmark_Bluetooth_Scene.xml</ArtDefineTag><VictoryCompetitiveness>8</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>8</Boldness><DiploBalance>4</DiploBalance><WarmongerHate>4</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>4</Neediness><Forgiveness>4</Forgiveness><Chattiness>5</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas></Row>
+  <Row><Type>LEADER_VLAD</Type><Description>TXT_KEY_LEADER_VLAD</Description><Civilopedia>TXT_KEY_LEADER_VLAD_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_VLAD</CivilopediaTag><ArtDefineTag>Poland_Casimir_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>2</WonderCompetitiveness><MinorCivCompetitiveness>2</MinorCivCompetitiveness><Boldness>10</Boldness><DiploBalance>6</DiploBalance><WarmongerHate>8</WarmongerHate><DenounceWillingness>9</DenounceWillingness><DoFWillingness>3</DoFWillingness><Loyalty>7</Loyalty><Neediness>6</Neediness><Forgiveness>1</Forgiveness><Chattiness>2</Chattiness><Meanness>9</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas></Row>
+</Leaders>
 
 	<Table name="LeagueNames">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -186866,7 +187509,11 @@
 			<SecondaryColor>COLOR_PLAYER_RLYEH_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
-	</PlayerColors> 
+	  <Row><Type>PLAYERCOLOR_BINGUS</Type><PrimaryColor>COLOR_PLAYER_BINGUS_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_BINGUS_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+  <Row><Type>PLAYERCOLOR_MINECRAFT</Type><PrimaryColor>COLOR_PLAYER_MINECRAFT_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_MINECRAFT_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+  <Row><Type>PLAYERCOLOR_POKEMON</Type><PrimaryColor>COLOR_PLAYER_POKEMON_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_POKEMON_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+  <Row><Type>PLAYERCOLOR_WALLACHIA</Type><PrimaryColor>COLOR_PLAYER_WALLACHIA_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_WALLACHIA_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+</PlayerColors>
 
 	<Table name="PlayerOptions">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -221978,7 +222625,9 @@
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 			<PromotionType>PROMOTION_GREENLAND</PromotionType>
 		</Row>
-	</Trait_FreePromotionUnitCombats> 
+	  <Row><TraitType>TRAIT_WALLACHIA</TraitType><UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType><PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType></Row>
+  <Row><TraitType>TRAIT_WALLACHIA</TraitType><UnitCombatType>UNITCOMBAT_GUN</UnitCombatType><PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType></Row>
+</Trait_FreePromotionUnitCombats>
 
 	<Table name="Trait_FreePromotions">
 		<Column name="TraitType" type="text"  />
@@ -231312,14 +231961,7 @@
 			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 		<!-- Triumvirate -->
-		<Row>
-			<Type>TRAIT_TRIUMVIRATE</Type>
-			<Description>TXT_KEY_TRAIT_TRIUMVIRATE</Description>
-			<ShortDescription>TXT_KEY_TRAIT_TRIUMVIRATE_SHORT</ShortDescription>
-			<FreeBuilding>BUILDING_TRIUMVIRATE_CLIENTELA</FreeBuilding>
-			<FreeBuildingOnConquest>BUILDING_TRIUMVIRATE_CLIENTELA</FreeBuildingOnConquest>
-			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
-		</Row>
+
 		<!-- Tikal -->
 		<Row>
 			<Type>TRAIT_TIKAL</Type>
@@ -231354,7 +231996,12 @@
 			<Description>TXT_KEY_TRAIT_RLYEH</Description>
 			<ShortDescription>TXT_KEY_TRAIT_RLYEH_SHORT</ShortDescription>
 		</Row>
-	</Traits> 
+	  <Row><Type>TRAIT_TRIUMVIRATE</Type><Description>TXT_KEY_TRAIT_TRIUMVIRATE</Description><ShortDescription>TXT_KEY_TRAIT_TRIUMVIRATE_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
+  <Row><Type>TRAIT_BINGUS</Type><Description>TXT_KEY_TRAIT_BINGUS</Description><ShortDescription>TXT_KEY_TRAIT_BINGUS_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
+  <Row><Type>TRAIT_MINECRAFT</Type><Description>TXT_KEY_TRAIT_MINECRAFT</Description><ShortDescription>TXT_KEY_TRAIT_MINECRAFT_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
+  <Row><Type>TRAIT_POKEMON</Type><Description>TXT_KEY_TRAIT_POKEMON</Description><ShortDescription>TXT_KEY_TRAIT_POKEMON_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
+  <Row><Type>TRAIT_WALLACHIA</Type><Description>TXT_KEY_TRAIT_WALLACHIA</Description><ShortDescription>TXT_KEY_TRAIT_WALLACHIA_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
+</Traits>
 
 	<Table name="TurnTimers">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -232591,7 +233238,8 @@
 			<InstanceCostModifier>0</InstanceCostModifier> 
 			<DefaultUnit>UNIT_GAWAIN</DefaultUnit> 
 		</Row>
-	</UnitClasses> 
+	  <Row><Type>UNITCLASS_MINECRAFT_CHOICE</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><InstanceCostModifier>0</InstanceCostModifier><DefaultUnit>UNIT_MINECRAFT_BONUS_FOOD</DefaultUnit></Row>
+</UnitClasses>
 
 	<Table name="UnitCombatInfos">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -233445,7 +234093,13 @@
 			<SelectionSound>AS2D_SELECT_LONGSWORDSMAN</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_LONGSWORDSMAN</FirstSelectionSound>
 		</Row>
-	</UnitGameplay2DScripts> 
+	  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><SelectionSound>AS2D_SELECT_WORKER</SelectionSound><FirstSelectionSound>AS2D_SELECT_WORKER</FirstSelectionSound></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><SelectionSound>AS2D_SELECT_WORKER</SelectionSound><FirstSelectionSound>AS2D_SELECT_WORKER</FirstSelectionSound></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><SelectionSound>AS2D_SELECT_WORKER</SelectionSound><FirstSelectionSound>AS2D_SELECT_WORKER</FirstSelectionSound></Row>
+  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><SelectionSound>AS2D_SELECT_CATAPULT</SelectionSound><FirstSelectionSound>AS2D_BIRTH_CATAPULT</FirstSelectionSound></Row>
+  <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><SelectionSound>AS2D_SELECT_CROSSBOWMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_CROSSBOWMAN</FirstSelectionSound></Row>
+  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><SelectionSound>AS2D_SELECT_KNIGHT</SelectionSound><FirstSelectionSound>AS2D_BIRTH_KNIGHT</FirstSelectionSound></Row>
+</UnitGameplay2DScripts>
 
 	<Table name="UnitPromotions">
 		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
@@ -267546,7 +268200,13 @@
 			<MovesChange>1</MovesChange>
 			<LostWithUpgrade>true</LostWithUpgrade>
 		</Row>
-	</UnitPromotions> 
+	  <Row><Type>PROMOTION_MINECRAFT_STEVE</Type><Description>TXT_KEY_PROMOTION_MINECRAFT_STEVE</Description><Help>TXT_KEY_PROMOTION_MINECRAFT_STEVE_HELP</Help><PortraitIndex>2</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_MINECRAFT_STEVE</PediaEntry></Row>
+  <Row><Type>PROMOTION_MINECRAFT_CREEPER</Type><Description>TXT_KEY_PROMOTION_MINECRAFT_CREEPER</Description><Help>TXT_KEY_PROMOTION_MINECRAFT_CREEPER_HELP</Help><PortraitIndex>3</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><DeathSplashDamage>10</DeathSplashDamage><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_MINECRAFT_CREEPER</PediaEntry></Row>
+  <Row><Type>PROMOTION_POKEMON_QUICK_JOLT</Type><Description>TXT_KEY_PROMOTION_POKEMON_QUICK_JOLT</Description><Help>TXT_KEY_PROMOTION_POKEMON_QUICK_JOLT_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_POKEMON_QUICK_JOLT</PediaEntry><MovesChange>1</MovesChange></Row>
+  <Row><Type>PROMOTION_POKEMON_SUPER_EFFECTIVE</Type><Description>TXT_KEY_PROMOTION_POKEMON_SUPER_EFFECTIVE</Description><Help>TXT_KEY_PROMOTION_POKEMON_SUPER_EFFECTIVE_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_POKEMON_SUPER_EFFECTIVE</PediaEntry></Row>
+  <Row><Type>PROMOTION_POKEMON_NOT_VERY_EFFECTIVE</Type><Description>TXT_KEY_PROMOTION_POKEMON_NOT_VERY_EFFECTIVE</Description><Help>TXT_KEY_PROMOTION_POKEMON_NOT_VERY_EFFECTIVE_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_POKEMON_NOT_VERY_EFFECTIVE</PediaEntry><CityAttack>-5</CityAttack></Row>
+  <Row><Type>PROMOTION_WALLACHIA_SIEGE_SPECIALTY</Type><Description>TXT_KEY_PROMOTION_VS_FORTIFIED</Description><Help>TXT_KEY_PROMOTION_WALLACHIA_SIEGE_SPECIALTY_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_VS_FORTIFIED</PediaEntry><AttackFortifiedMod>25</AttackFortifiedMod></Row>
+</UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
 		<Column name="PromotionType" type="text"  />
@@ -268128,7 +268788,8 @@
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 			<Modifier>25</Modifier>
 		</Row>
-	</UnitPromotions_UnitCombatMods> 
+	  <Row><PromotionType>PROMOTION_POKEMON_SUPER_EFFECTIVE</PromotionType><UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType><Modifier>5</Modifier></Row>
+</UnitPromotions_UnitCombatMods>
 
 	<Table name="UnitPromotions_UnitCombats">
 		<Column name="PromotionType" type="text"  />
@@ -271985,7 +272646,17 @@
 			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
 			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
 		</Row>
-	</Unit_AITypes> 
+	  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><UnitAIType>UNITAI_WORKER</UnitAIType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><UnitAIType>UNITAI_WORKER</UnitAIType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><UnitAIType>UNITAI_WORKER</UnitAIType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><UnitAIType>UNITAI_WORKER</UnitAIType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><UnitAIType>UNITAI_WORKER</UnitAIType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><UnitAIType>UNITAI_CITY_BOMBARD</UnitAIType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><UnitAIType>UNITAI_RANGED</UnitAIType></Row>
+  <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><UnitAIType>UNITAI_RANGED</UnitAIType></Row>
+  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
+  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><UnitAIType>UNITAI_FAST_ATTACK</UnitAIType></Row>
+</Unit_AITypes>
 
 	<Table name="Unit_BuildingClassRequireds">
 		<Column name="UnitType" type="text"  />
@@ -273044,7 +273715,142 @@
 			<UnitType>UNIT_DALAILAMA</UnitType> 
 			<BuildType>BUILD_RLYEH_HOLY_SITE</BuildType> 
 		</Row>
-	</Unit_Builds> 
+	  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_MC_SCOTTISH_CLAN_CASTLE</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_FARM_FAST</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_PASTURE_FAST</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_ROAD</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_RAILROAD</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_FARM</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_KIBBUTZ</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_BEACH</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_MINE</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_TRADING_POST</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_LUMBERMILL</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_PASTURE</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_CAMP</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_PLANTATION</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_QUARRY</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_WELL</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_FORT</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_REMOVE_JUNGLE</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_REMOVE_MARSH</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_REMOVE_FOREST</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_SCRUB_FALLOUT</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_REPAIR</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_REMOVE_ROUTE</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_FISHING_BOATS</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_OFFSHORE_PLATFORM</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_TERRACE_FARM</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_SCHLOSS</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_MC_MAORI_PA</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_ROCK_HEWN</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_POLAR_BEAR</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_MOAI</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_POLDER</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_BRAZILWOOD_CAMP</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_KASBAH</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_ENTREPOT</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_CHATEAU</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_MOTTE</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_TEPE</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_GOTH</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_TIBET</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_AYER</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_HOMESTEAD</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_OREGON_FRONTIER_POST</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_MC_SCOTTISH_CLAN_CASTLE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_FARM_FAST</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_PASTURE_FAST</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_ROAD</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_RAILROAD</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_FARM</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_KIBBUTZ</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_BEACH</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_MINE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_TRADING_POST</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_LUMBERMILL</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_PASTURE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_CAMP</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_PLANTATION</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_QUARRY</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_WELL</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_FORT</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_REMOVE_JUNGLE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_REMOVE_MARSH</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_REMOVE_FOREST</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_SCRUB_FALLOUT</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_REPAIR</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_REMOVE_ROUTE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_FISHING_BOATS</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_OFFSHORE_PLATFORM</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_TERRACE_FARM</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_SCHLOSS</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_MC_MAORI_PA</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_ROCK_HEWN</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_POLAR_BEAR</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_MOAI</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_POLDER</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_BRAZILWOOD_CAMP</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_KASBAH</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_ENTREPOT</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_CHATEAU</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_MOTTE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_TEPE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_GOTH</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_TIBET</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_AYER</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_BEACH</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_HOMESTEAD</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_OREGON_FRONTIER_POST</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_MC_SCOTTISH_CLAN_CASTLE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_FARM_FAST</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_PASTURE_FAST</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_ROAD</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_RAILROAD</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_FARM</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_KIBBUTZ</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_BEACH</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_MINE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_TRADING_POST</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_LUMBERMILL</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_PASTURE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_CAMP</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_PLANTATION</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_QUARRY</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_WELL</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_FORT</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_REMOVE_JUNGLE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_REMOVE_MARSH</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_REMOVE_FOREST</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_SCRUB_FALLOUT</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_REPAIR</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_REMOVE_ROUTE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_FISHING_BOATS</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_OFFSHORE_PLATFORM</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_TERRACE_FARM</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_SCHLOSS</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_MC_MAORI_PA</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_ROCK_HEWN</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_POLAR_BEAR</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_MOAI</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_POLDER</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_BRAZILWOOD_CAMP</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_KASBAH</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_ENTREPOT</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_CHATEAU</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_MOTTE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_TEPE</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_GOTH</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_TIBET</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_AYER</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_BEACH</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_HOMESTEAD</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_OREGON_FRONTIER_POST</BuildType></Row>
+  <Row><UnitType>UNIT_WORKER</UnitType><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType></Row>
+  <Row><UnitType>UNIT_FAST_WORKER</UnitType><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType></Row>
+  <Row><UnitType>UNIT_CALI_WORKER</UnitType><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_MINECRAFT_INSTANT</BuildType></Row>
+</Unit_Builds>
 
 	<Table name="Unit_ClassUpgrades">
 		<Column name="UnitType" type="text"  />
@@ -273800,7 +274606,10 @@
 			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
 			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType>
 		</Row>
-	</Unit_ClassUpgrades> 
+	  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><UnitClassType>UNITCLASS_TREBUCHET</UnitClassType></Row>
+  <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><UnitClassType>UNITCLASS_GATLINGGUN</UnitClassType></Row>
+  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><UnitClassType>UNITCLASS_CAVALRY</UnitClassType></Row>
+</Unit_ClassUpgrades>
 
 	<Table name="Unit_Flavors">
 		<Column name="UnitType" type="text"  />
@@ -275783,7 +276592,18 @@
 			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
 			<Flavor>3</Flavor>
 		</Row>
-	</Unit_Flavors> 
+	  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>30</Flavor></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>30</Flavor></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>30</Flavor></Row>
+  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>3</Flavor></Row>
+  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>4</Flavor></Row>
+  <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>8</Flavor></Row>
+  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>9</Flavor></Row>
+  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>3</Flavor></Row>
+  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>5</Flavor></Row>
+</Unit_Flavors>
 
 	<Table name="Unit_FreePromotions">
 		<Column name="UnitType" type="text"  />
@@ -278138,7 +278958,26 @@
 			<UnitType>UNIT_RLYEH_SHOGGOTH</UnitType>
 			<PromotionType>PROMOTION_RLYEH_AMORPHOUS</PromotionType>
 		</Row>
-	</Unit_FreePromotions> 
+	  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><PromotionType>PROMOTION_EMBARKATIO</PromotionType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><PromotionType>PROMOTION_EMBARKATIO</PromotionType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><PromotionType>PROMOTION_EMBARKATIO</PromotionType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><PromotionType>PROMOTION_CITY_SIEGE</PromotionType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><PromotionType>PROMOTION_MUST_SET_UP</PromotionType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><PromotionType>PROMOTION_SIGHT_PENALTY</PromotionType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><PromotionType>PROMOTION_INDIRECT_FIRE</PromotionType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><PromotionType>PROMOTION_MINECRAFT_CREEPER</PromotionType></Row>
+  <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType></Row>
+  <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><PromotionType>PROMOTION_POKEMON_QUICK_JOLT</PromotionType></Row>
+  <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><PromotionType>PROMOTION_POKEMON_SUPER_EFFECTIVE</PromotionType></Row>
+  <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><PromotionType>PROMOTION_POKEMON_NOT_VERY_EFFECTIVE</PromotionType></Row>
+  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType></Row>
+  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType></Row>
+  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><PromotionType>PROMOTION_CITY_PENALTY</PromotionType></Row>
+  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><PromotionType>PROMOTION_IGNORE_ZOC</PromotionType></Row>
+  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><PromotionType>PROMOTION_WALLACHIA_SIEGE_SPECIALTY</PromotionType></Row>
+</Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">
 		<Column name="UnitType" type="text"  />
@@ -278609,7 +279448,8 @@
 			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<Cost>1</Cost>
 		</Row>
-	</Unit_ResourceQuantityRequirements> 
+	  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><ResourceType>RESOURCE_HORSE</ResourceType><Cost>1</Cost></Row>
+</Unit_ResourceQuantityRequirements>
 
 	<Table name="Unit_TechTypes">
 		<Column name="UnitType" type="text"  />
@@ -289387,7 +290227,22 @@
 			<IconAtlas>RLYEH_ATLAS</IconAtlas>
 			<UnitFlagAtlas>RLYEH_SHOGGOTH_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
-	</Units> 
+	  <Row><Type>UNIT_BINGUS_WORKER</Type><Description>TXT_KEY_UNIT_BINGUS_WORKER</Description><Civilopedia>TXT_KEY_UNIT_BINGUS_WORKER_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_BINGUS_WORKER_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_BINGUS_WORKER</Help><Cost>44</Cost><Moves>2</Moves><Class>UNITCLASS_WORKER</Class><Capture>UNITCLASS_WORKER</Capture><Domain>DOMAIN_LAND</Domain><CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority><DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI><AdvancedStartCost>20</AdvancedStartCost><WorkRate>100</WorkRate><CombatLimit>0</CombatLimit><NoMaintenance>true</NoMaintenance><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><UnitArtInfoEraVariation>true</UnitArtInfoEraVariation><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>BINGUS_ATLAS</IconAtlas><UnitFlagAtlas>BINGUS_WORKER_FLAG_ATLAS</UnitFlagAtlas></Row>
+  <Row><Type>UNIT_MINECRAFT_CREEPER</Type><Description>TXT_KEY_UNIT_MINECRAFT_CREEPER</Description><Civilopedia>TXT_KEY_UNIT_MINECRAFT_CREEPER_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_MINECRAFT_CREEPER_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_MINECRAFT_CREEPER</Help><Combat>7</Combat><RangedCombat>9</RangedCombat><Cost>80</Cost><FaithCost>213</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Range>2</Range><Class>UNITCLASS_CATAPULT</Class><CombatClass>UNITCOMBAT_SIEGE</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_CITY_BOMBARD</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><Mechanized>true</Mechanized><PrereqTech>TECH_MATHEMATICS</PrereqTech><ObsoleteTech>TECH_PHYSICS</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_TREBUCHET</GoodyHutUpgradeUnitClass><HurryCostModifier>20</HurryCostModifier><AdvancedStartCost>20</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_CATAPULT</UnitArtInfo><MoveRate>ARTILLERY</MoveRate><UnitFlagIconOffset>1</UnitFlagIconOffset><PortraitIndex>3</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><UnitFlagAtlas>MINECRAFT_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
+  <Row><Type>UNIT_MINECRAFT_BONUS_FOOD</Type><Description>TXT_KEY_SKIRM_MINECRAFT_NAME_FOOD</Description><Cost>-1</Cost><Moves>1</Moves><Class>UNITCLASS_MINECRAFT_CHOICE</Class><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_UNKNOWN</DefaultUnitAI><AdvancedStartCost>-1</AdvancedStartCost><CombatLimit>0</CombatLimit><ShowInPedia>false</ShowInPedia><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>UNIT_MINECRAFT_BONUS_PRODUCTION</Type><Description>TXT_KEY_SKIRM_MINECRAFT_NAME_PRODUCTION</Description><Cost>-1</Cost><Moves>1</Moves><Class>UNITCLASS_MINECRAFT_CHOICE</Class><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_UNKNOWN</DefaultUnitAI><AdvancedStartCost>-1</AdvancedStartCost><CombatLimit>0</CombatLimit><ShowInPedia>false</ShowInPedia><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>UNIT_MINECRAFT_BONUS_GOLD</Type><Description>TXT_KEY_SKIRM_MINECRAFT_NAME_GOLD</Description><Cost>-1</Cost><Moves>1</Moves><Class>UNITCLASS_MINECRAFT_CHOICE</Class><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_UNKNOWN</DefaultUnitAI><AdvancedStartCost>-1</AdvancedStartCost><CombatLimit>0</CombatLimit><ShowInPedia>false</ShowInPedia><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>UNIT_MINECRAFT_BONUS_CULTURE</Type><Description>TXT_KEY_SKIRM_MINECRAFT_NAME_CULTURE</Description><Cost>-1</Cost><Moves>1</Moves><Class>UNITCLASS_MINECRAFT_CHOICE</Class><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_UNKNOWN</DefaultUnitAI><AdvancedStartCost>-1</AdvancedStartCost><CombatLimit>0</CombatLimit><ShowInPedia>false</ShowInPedia><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>UNIT_MINECRAFT_BONUS_FAITH</Type><Description>TXT_KEY_SKIRM_MINECRAFT_NAME_FAITH</Description><Cost>-1</Cost><Moves>1</Moves><Class>UNITCLASS_MINECRAFT_CHOICE</Class><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_UNKNOWN</DefaultUnitAI><AdvancedStartCost>-1</AdvancedStartCost><CombatLimit>0</CombatLimit><ShowInPedia>false</ShowInPedia><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>UNIT_MINECRAFT_BONUS_GOLDEN_AGE</Type><Description>TXT_KEY_SKIRM_MINECRAFT_NAME_GOLDEN_AGE</Description><Cost>-1</Cost><Moves>1</Moves><Class>UNITCLASS_MINECRAFT_CHOICE</Class><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_UNKNOWN</DefaultUnitAI><AdvancedStartCost>-1</AdvancedStartCost><CombatLimit>0</CombatLimit><ShowInPedia>false</ShowInPedia><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>UNIT_MINECRAFT_BONUS_ENGINEER</Type><Description>TXT_KEY_SKIRM_MINECRAFT_NAME_ENGINEER</Description><Cost>-1</Cost><Moves>1</Moves><Class>UNITCLASS_MINECRAFT_CHOICE</Class><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_UNKNOWN</DefaultUnitAI><AdvancedStartCost>-1</AdvancedStartCost><CombatLimit>0</CombatLimit><ShowInPedia>false</ShowInPedia><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>UNIT_MINECRAFT_BONUS_TILES</Type><Description>TXT_KEY_SKIRM_MINECRAFT_NAME_TILES</Description><Cost>-1</Cost><Moves>1</Moves><Class>UNITCLASS_MINECRAFT_CHOICE</Class><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_UNKNOWN</DefaultUnitAI><AdvancedStartCost>-1</AdvancedStartCost><CombatLimit>0</CombatLimit><ShowInPedia>false</ShowInPedia><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>UNIT_MINECRAFT_BONUS_UNIT</Type><Description>TXT_KEY_SKIRM_MINECRAFT_NAME_UNIT</Description><Cost>-1</Cost><Moves>1</Moves><Class>UNITCLASS_MINECRAFT_CHOICE</Class><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_UNKNOWN</DefaultUnitAI><AdvancedStartCost>-1</AdvancedStartCost><CombatLimit>0</CombatLimit><ShowInPedia>false</ShowInPedia><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+  <Row><Type>UNIT_POKEMON_PIKACHU</Type><Description>TXT_KEY_UNIT_POKEMON_PIKACHU</Description><Civilopedia>TXT_KEY_UNIT_POKEMON_PIKACHU_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_POKEMON_PIKACHU_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_POKEMON_PIKACHU</Help><Combat>13</Combat><RangedCombat>18</RangedCombat><Cost>135</Cost><FaithCost>363</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Range>2</Range><Class>UNITCLASS_CROSSBOWMAN</Class><CombatClass>UNITCOMBAT_ARCHER</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_RANGED</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_MACHINERY</PrereqTech><ObsoleteTech>TECH_INDUSTRIALIZATION</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_GATLINGGUN</GoodyHutUpgradeUnitClass><AdvancedStartCost>20</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_POKEMON_PIKACHU</UnitArtInfo><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas><UnitFlagAtlas>POKEMON_PIKACHU_FLAG_ATLAS</UnitFlagAtlas></Row>
+  <Row><Type>UNIT_WALLACHIA_VITEAZ</Type><Description>TXT_KEY_UNIT_WALLACHIA_VITEAZ</Description><Civilopedia>TXT_KEY_UNIT_WALLACHIA_VITEAZ_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_WALLACHIA_VITEAZ_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_WALLACHIA_VITEAZ</Help><Combat>20</Combat><Cost>150</Cost><FaithCost>363</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>4</Moves><Class>UNITCLASS_KNIGHT</Class><CombatClass>UNITCOMBAT_MOUNTED</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_CHIVALRY</PrereqTech><ObsoleteTech>TECH_MILITARY_SCIENCE</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_CAVALRY</GoodyHutUpgradeUnitClass><AdvancedStartCost>25</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_WALLACHIA_VITEAZ</UnitArtInfo><MoveRate>QUADRUPED</MoveRate><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas><UnitFlagAtlas>WALLACHIA_VITEAZ_FLAG_ATLAS</UnitFlagAtlas></Row>
+  <Row><Type>UNIT_MINECRAFT_STEVE</Type><Description>TXT_KEY_UNIT_MINECRAFT_STEVE</Description><Civilopedia>TXT_KEY_UNIT_MINECRAFT_STEVE_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_MINECRAFT_STEVE_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_MINECRAFT_STEVE</Help><Cost>63</Cost><Moves>2</Moves><Class>UNITCLASS_WORKER</Class><Capture>UNITCLASS_WORKER</Capture><Domain>DOMAIN_LAND</Domain><CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority><DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI><AdvancedStartCost>20</AdvancedStartCost><WorkRate>100</WorkRate><CombatLimit>0</CombatLimit><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><UnitArtInfoEraVariation>true</UnitArtInfoEraVariation><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><BaseHurry>10</BaseHurry><UnitFlagAtlas>MINECRAFT_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
+  <Row><Type>UNIT_MINECRAFT_STEVE_USED</Type><Description>TXT_KEY_UNIT_MINECRAFT_STEVE</Description><Civilopedia>TXT_KEY_UNIT_MINECRAFT_STEVE_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_MINECRAFT_STEVE_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_MINECRAFT_STEVE</Help><Cost>63</Cost><Moves>2</Moves><Class>UNITCLASS_WORKER</Class><Capture>UNITCLASS_WORKER</Capture><Domain>DOMAIN_LAND</Domain><CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority><DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI><AdvancedStartCost>20</AdvancedStartCost><WorkRate>100</WorkRate><CombatLimit>0</CombatLimit><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><UnitArtInfoEraVariation>true</UnitArtInfoEraVariation><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><BaseHurry>10</BaseHurry><UnitFlagAtlas>MINECRAFT_UNIT_FLAG_ATLAS</UnitFlagAtlas><ShowInPedia>false</ShowInPedia></Row>
+</Units>
 
 	<Table name="Victories">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />

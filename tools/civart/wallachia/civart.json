@@ -1,0 +1,28 @@
+{
+	"out_dir": "Mods/Skirmish Mod/Civilization Art/Wallachia",
+	"colors": {
+		"icon": [0.698, 0.690, 0.270],
+		"background": [0.070, 0.352, 0.352]
+	},
+	"atlas": {
+		"file": "WallachiaAtlas_{size}.dds",
+		"columns": 3,
+		"rows": 2,
+		"sizes": [256, 128, 80, 64, 45, 32],
+		"cells": [
+			{ "index": 0, "icon": "src/icon_civ.png" },
+			{ "index": 1, "icon": "src/icon_vlad.png" },
+			{ "index": 2, "icon": "src/icon_viteaz.png" },
+			{ "index": 3, "icon": "src/icon_church.png" },
+			{ "index": 4, "portrait": "src/impaled_forest.png" }
+		]
+	},
+	"flags": {
+		"file": "WallachiaViteazFlag_32.dds",
+		"columns": 1,
+		"rows": 1,
+		"cells": [
+			{ "index": 0, "shape": "image", "image": "src/flag_viteaz.png" }
+		]
+	}
+}

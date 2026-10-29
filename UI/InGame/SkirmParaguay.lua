@@ -1,3 +1,5 @@
+-- Native Civs PR1 supplies this rule in the paired DLL.
+if Game.GetNativeCivRulesVersion and Game.GetNativeCivRulesVersion() == 1 then return; end
 -- Skirm Paraguay. Runs inside the game core's events on every client, so it must stay deterministic.
 -- Baluarte Guaraní: enemy land units spend 1 extra Movement for each tile they enter in Paraguayan territory, and
 -- Paraguayan land units spend 50% more Movement for each tile they enter in enemy territory. "Enemy" means at war.

@@ -1,0 +1,87 @@
+{
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=354049390",
+  "author": "TarcisioCM; Oppidum model and icons by Leugi",
+  "original": "The Iberians, version 2",
+  "changes": [
+    "Original Castro art copied unchanged. No Iberian gameplay imported.",
+    "Display name and portrait come from JFD Wallachia: Fortified Church."
+  ],
+  "assets": [
+    {
+      "name": "black32.dds",
+      "sha256": "07b5864a1ac831773f214b1d031f1189f4aba9fcf201d46f24ef50b8ad4430b8"
+    },
+    {
+      "name": "castro_01.fxsxml",
+      "sha256": "714c88ec708e58ddbe410466f82869f1b64872ba909b8fa75a5b98288af9392c"
+    },
+    {
+      "name": "castro_01.gr2",
+      "sha256": "99c836dd95ad391dfc888ed307d9090a74b6684c9a2622cd755b26ddaa9dea78"
+    },
+    {
+      "name": "castro_02.fxsxml",
+      "sha256": "18e2e6c0dc1bca318536761e033b4034a223aa3ddc93f97126175a23d1280c23"
+    },
+    {
+      "name": "castro_02.gr2",
+      "sha256": "b037421420b6f3510ec32d1e880b68cd895457fe8a1915a49684e4670c0f0c63"
+    },
+    {
+      "name": "castro_03.fxsxml",
+      "sha256": "7e0e697b318c22b7eb924b0427e4a8306b354d355b5e4d55ae0469b355a272e0"
+    },
+    {
+      "name": "castro_03.gr2",
+      "sha256": "76dab862bae5fb60964fdcefc77530656d748b0604cecf5039442ccc2cd092d6"
+    },
+    {
+      "name": "castro_decal_01.dds",
+      "sha256": "059a993b12acd84301cb44aa563d6e1dfdca1faa2c07be641cedaadce1d906aa"
+    },
+    {
+      "name": "castro_decal_02.dds",
+      "sha256": "e9997afe93fbf4fb2d7effebd48e4d17dfd13474c9c1bc7c917754d5db29a299"
+    },
+    {
+      "name": "castro_decal_03.dds",
+      "sha256": "154f8198a93e18ef1f037f021e57aee7829c4823b0279d1b79111b85ea43dd11"
+    },
+    {
+      "name": "castro_diff.dds",
+      "sha256": "d23b4410800c9d84133aeb8a854859c60458c973c6d662bbd6e0aefc19671ae5"
+    },
+    {
+      "name": "castro_hb.fxsxml",
+      "sha256": "c12ed190d990bafd2b01b3132253923b3468d483ed7dcc6cd46e94a8b14189cd"
+    },
+    {
+      "name": "castro_hb.gr2",
+      "sha256": "921529ef525035478086aea658209d6f2b6874fb9404a1516ea1a09200bf21ff"
+    },
+    {
+      "name": "castro_hb_decal.dds",
+      "sha256": "7f9a609d36b3c2d58c1682467c39da51c500ae1465f293e5b4f719a422704e0a"
+    },
+    {
+      "name": "castro_pl.fxsxml",
+      "sha256": "e6cae4d10ef78cba1678c42558037a44c0c71960dfa0ba619bc603e0168bd27e"
+    },
+    {
+      "name": "castro_pl.gr2",
+      "sha256": "a39e1cf2358338b89833a0d2f928016f6289322b6fa8d4217c79fca2e9ac6f19"
+    },
+    {
+      "name": "castro_pl_decal.dds",
+      "sha256": "147486f06d15a6f321c91756969b63693c2ef0c628d4ac62fa93e99e06fae68b"
+    },
+    {
+      "name": "castro_pl_diff.dds",
+      "sha256": "d0502afa106cdadf3731ac4fa2d96e5b9b7d63ca43ab5de058a2720e20befdb2"
+    },
+    {
+      "name": "sv_castro.dds",
+      "sha256": "619a6f8c59c7c8de27fb45c5ca6b613478358d0810bfc46d48e39fe3bf296662"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "version": "8.5.3-B3.4",
+  "changes": [
+    {
+      "civ": "TIKAL",
+      "role": "primary",
+      "type": "COLOR_PLAYER_TIKAL_ICON",
+      "before": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "after": [
+        0.09019607843137255,
+        0.42745098039215684,
+        0.5294117647058824
+      ],
+      "hex": "#176D87"
+    },
+    {
+      "civ": "TIKAL",
+      "role": "secondary",
+      "type": "COLOR_PLAYER_TIKAL_BACKGROUND",
+      "before": [
+        0.1,
+        0.38,
+        0.3
+      ],
+      "after": [
+        0.9333333333333333,
+        0.8431372549019608,
+        0.6588235294117647
+      ],
+      "hex": "#EED7A8"
+    },
+    {
+      "civ": "OLMEC",
+      "role": "primary",
+      "type": "COLOR_PLAYER_OLMEC_ICON",
+      "before": [
+        0.96,
+        0.86,
+        0.55
+      ],
+      "after": [
+        0,
+        0.5490196078431373,
+        0.47843137254901963
+      ],
+      "hex": "#008C7A"
+    },
+    {
+      "civ": "OLMEC",
+      "role": "secondary",
+      "type": "COLOR_PLAYER_OLMEC_BACKGROUND",
+      "before": [
+        0.12,
+        0.35,
+        0.22
+      ],
+      "after": [
+        0.9372549019607843,
+        0.8823529411764706,
+        0.7019607843137254
+      ],
+      "hex": "#EFE1B3"
+    },
+    {
+      "civ": "WALLACHIA",
+      "role": "primary",
+      "type": "COLOR_PLAYER_WALLACHIA_ICON",
+      "before": [
+        0.698,
+        0.69,
+        0.27
+      ],
+      "after": [
+        0.0784313725490196,
+        0.0784313725490196,
+        0.09803921568627451
+      ],
+      "hex": "#141419"
+    },
+    {
+      "civ": "WALLACHIA",
+      "role": "secondary",
+      "type": "COLOR_PLAYER_WALLACHIA_BACKGROUND",
+      "before": [
+        0.07,
+        0.352,
+        0.352
+      ],
+      "after": [
+        0.7450980392156863,
+        0.611764705882353,
+        0.3137254901960784
+      ],
+      "hex": "#BE9C50"
+    },
+    {
+      "civ": "OREGON",
+      "role": "primary",
+      "type": "COLOR_PLAYER_OREGON_ICON",
+      "before": [
+        0.99,
+        0.78,
+        0.18
+      ],
+      "after": [
+        0.41568627450980394,
+        0.24313725490196078,
+        0.1568627450980392
+      ],
+      "hex": "#6A3E28"
+    },
+    {
+      "civ": "OREGON",
+      "role": "secondary",
+      "type": "COLOR_PLAYER_OREGON_BACKGROUND",
+      "before": [
+        0,
+        0.16,
+        0.39
+      ],
+      "after": [
+        0.7137254901960784,
+        0.807843137254902,
+        0.5098039215686274
+      ],
+      "hex": "#B6CE82"
+    },
+    {
+      "civ": "PARAGUAY",
+      "role": "primary",
+      "type": "COLOR_PLAYER_PARAGUAY_ICON",
+      "before": [
+        0.97,
+        0.97,
+        0.95
+      ],
+      "after": [
+        0.9411764705882353,
+        0.9294117647058824,
+        0.8901960784313725
+      ],
+      "hex": "#F0EDE3"
+    },
+    {
+      "civ": "PARAGUAY",
+      "role": "secondary",
+      "type": "COLOR_PLAYER_PARAGUAY_BACKGROUND",
+      "before": [
+        0,
+        0.22,
+        0.56
+      ],
+      "after": [
+        0.0784313725490196,
+        0.43529411764705883,
+        0.6392156862745098
+      ],
+      "hex": "#146FA3"
+    },
+    {
+      "civ": "POKEMON",
+      "role": "primary",
+      "type": "COLOR_PLAYER_POKEMON_ICON",
+      "before": [
+        0.86,
+        0.82,
+        0.72
+      ],
+      "after": [
+        1,
+        0.8352941176470589,
+        0.1803921568627451
+      ],
+      "hex": "#FFD52E"
+    },
+    {
+      "civ": "POKEMON",
+      "role": "secondary",
+      "type": "COLOR_PLAYER_POKEMON_BACKGROUND",
+      "before": [
+        0.3,
+        0.04,
+        0.05
+      ],
+      "after": [
+        0.12941176470588237,
+        0.3176470588235294,
+        0.6313725490196078
+      ],
+      "hex": "#2151A1"
+    }
+  ]
+}

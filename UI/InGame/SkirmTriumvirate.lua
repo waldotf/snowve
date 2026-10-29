@@ -1,3 +1,5 @@
+-- Native Civs PR1 supplies this rule in the paired DLL.
+if Game.GetNativeCivRulesVersion and Game.GetNativeCivRulesVersion() == 1 then return; end
 -- Skirm Triumvirate. Runs inside the game core's events on every client, so it must stay deterministic.
 -- Amicitia et Clientela: units purchased with Gold cost 20% less. Only policies change the purchase cost of units
 -- (Policies.UnitPurchaseCostModifier), so each Triumvirate player gets the hidden POLICY_TRIUMVIRATE_CLIENTELA. It has no

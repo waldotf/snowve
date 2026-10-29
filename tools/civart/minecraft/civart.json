@@ -1,0 +1,41 @@
+{
+	"out_dir": "Mods/Skirmish Mod/Civilization Art/Minecraft",
+	"colors": {
+		"icon": [0.1, 0.1, 0.1],
+		"background": [0.38, 0.68, 0.26]
+	},
+	"atlas": {
+		"file": "MinecraftAtlas_{size}.dds",
+		"columns": 3,
+		"rows": 2,
+		"sizes": [256, 128, 80, 64, 45, 32],
+		"cells": [
+			{ "index": 0, "emblem": "src/emblem.png" },
+			{ "index": 1, "portrait": "src/portrait.png" },
+			{ "index": 2, "portrait": "src/steve.png" },
+			{ "index": 3, "portrait": "src/creeper.png" },
+			{ "index": 4, "portrait": "src/crafting_table.png" },
+			{ "index": 5, "portrait": "src/grass.png" }
+		]
+	},
+	"flags": {
+		"file": "MinecraftUnitFlags_32.dds",
+		"columns": 2,
+		"rows": 1,
+		"cells": [
+			{ "index": 0, "shape": "symbol", "symbol": "src/flag_steve.png" },
+			{ "index": 1, "shape": "symbol", "symbol": "src/emblem.png" }
+		]
+	},
+	"alpha": {
+		"file": "MinecraftAlpha_{size}.dds",
+		"source": "src/emblem.png",
+		"sizes": [128, 80, 64, 48, 45, 32, 24, 16]
+	},
+	"dawn": {
+		"file": "Minecraft_DoM.dds",
+		"source": "src/dawn.png",
+		"width": 1024,
+		"height": 768
+	}
+}

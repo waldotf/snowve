@@ -1,0 +1,56 @@
+{
+  "version": "8.5.3-B3.4",
+  "recorder": false,
+  "civilizations": [
+    "Paraguay",
+    "Bingus",
+    "Atlantis",
+    "Qin",
+    "Triumvirate",
+    "Tikal",
+    "Olmec",
+    "Oregon",
+    "Rlyeh",
+    "Pokemon",
+    "Wallachia",
+    "Minecraft"
+  ],
+  "sourceManifest": "all transformed source hashes match compiled baseline",
+  "nativeBindings": "passed",
+  "palettes": {
+    "TIKAL": [
+      "#176D87",
+      "#EED7A8"
+    ],
+    "OLMEC": [
+      "#008C7A",
+      "#EFE1B3"
+    ],
+    "WALLACHIA": [
+      "#141419",
+      "#BE9C50"
+    ],
+    "OREGON": [
+      "#6A3E28",
+      "#B6CE82"
+    ],
+    "PARAGUAY": [
+      "#F0EDE3",
+      "#146FA3"
+    ],
+    "POKEMON": [
+      "#FFD52E",
+      "#2151A1"
+    ]
+  },
+  "resourceAndAdjacencyChecks": "see paired verify.mjs",
+  "creativePacketRoundTrips": 45000,
+  "gameplayTested": false,
+  "humanMultiplayerTested": false,
+  "luaSyntaxFiles": 77,
+  "nestedXmlRows": 0,
+  "primaryKeyTablesChecked": 97,
+  "connectedLandResources": 48,
+  "recorderToolingIncluded": false,
+  "releaseTests": "actual B3.4 runtime folder"
+}

@@ -1,5 +1,55 @@
 # Changelog
 
+## 8.5.3-B3.4
+
+Native civilizations, Creative Mode, Fortified Church and revised colors
+
+Includes all twelve custom civilizations. The local recorder is not included.
+
+Civilizations and gameplay
+- Add Bingus, Minecraft, Pokemon and Wallachia to the release alongside Atlantis, Qin, Triumvirate, Tikal, Paraguay, Olmec, Oregon and R'lyeh.
+- Move conditional civ gameplay into the paired native DLL, disabling the corresponding legacy Lua grants to avoid duplicate bonuses.
+- Paraguay: movement surcharges are included in native movement and route costs.
+- Bingus: river-city happiness and Colosseum +2 Production/+1 Food while no Granary-class building is present.
+- Atlantis: river Gold begins at Civil Service; River Guardian's river bonus is calculated live; returning trade units keep their unique type.
+- Triumvirate: 20% discount on all Gold unit purchases, +15 XP for military Gold purchases and +2 Gold per garrisoned city; no free-policy manipulation.
+- Tikal: exact Ajaw ranged strengths by era: 12/19/25/32/43/75/120/200.
+- Olmec and Oregon: native conditional movement, dinosaur promotion rules and returning Wagon Trains.
+- R'lyeh: population-based Blood Shrine Science capped at +2, Cover restrictions and promotion cleanup on Shoggoth conversion.
+- Qin: loss Culture is granted once from the native death path.
+- Pokemon: native 33% upgrade discount and one Gym unit reward per city, retained across rebuilding/capture.
+- Wallachia: native pillaged-tile effects and trained/purchased unit XP.
+
+Minecraft
+- Creative Mode uses a native calendar choice with Minecraft branding and icon, selection/OK confirmation and end-turn blocking while pending. Normal Maya choices stay separate.
+- Remove the invalid unit-portrait request identified in the earlier Minecraft turn-change crash.
+- Saved synchronized choice state rejects stale/duplicate choices. Each option once per cycle, unit last; yields grow by 5 and Engineer points by 2 per cycle; tile choice stays one tile.
+- Steve can instantly build a valid resource improvement once on own land; gifting/capture removes the charge. Crafting Table consumption gives exactly 10 Production at every game speed.
+
+Fortified Church tile improvement
+- Replace Forest of the Impaled presentation with the original Oppidum models, JFD's Fortified Church name and church portrait.
+- +20% Defense and 10 adjacent enemy damage. +1 base Production; +1 Gold at Guilds, +1 Culture at Chivalry, another +1 Production at Chemistry.
+- Connects land resources without copying Mine/Plantation resource yields. Resource technology requirements remain.
+- No two may be adjacent, including on resource tiles. Own-team territory only; existing terrain restrictions remain.
+- Remove the unique city-building Temple replacement and its free Walls. Wallachia builds the normal Temple.
+
+Colors
+- Tikal: Maya blue / limestone; Olmec: jade / ivory; Wallachia: black / aged gold.
+- Oregon: beaver brown / sage green; Paraguay: white / brighter blue; Pokemon: yellow / logo blue.
+- Bingus, Atlantis, Qin, Triumvirate, R'lyeh and Minecraft retain their colors.
+
+Lobby
+- Choose two or three drafted civs per player. Keep draft picks stable across slot changes, player joins and lobby refreshes.
+
+Validation and compatibility
+- Native source/DLL hashes, exports, data and asset checks passed. XML has no nested rows.
+- Native Creative state/cycle tests passed, including 45,000 packet round trips; staged Lua and Minecraft/Maya calendar tests passed.
+- Full gameplay, 3D rendering and human multiplayer tests remain pending. Start a NEW game and use the complete matching build on every client; legacy save-state helpers are not migrated.
+- Quebec is unchanged; its turn-only Gold investigation is not reported as fixed.
+
+Art credits: Oppidum by TarcisioCM/Leugi; Wallachia name and church portrait from JFD/Janboruta. Detailed provenance is included.
+
+
 ## 8.5.3-B3.3
 
 Not yet tested in a live game.

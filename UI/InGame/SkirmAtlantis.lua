@@ -1,3 +1,5 @@
+-- Native Civs PR1 supplies this rule in the paired DLL.
+if Game.GetNativeCivRulesVersion and Game.GetNativeCivRulesVersion() == 1 then return; end
 -- Skirm Atlantis. Runs inside the game core's events on every client, so it must stay deterministic.
 -- City of Riches: River tiles give +1 Gold after Civil Service. Traits cannot unlock a building in every city by tech,
 -- so each city of an Atlantis player gets the hidden BUILDING_ATLANTIS_RIVER_GOLD (Building_RiverPlotYieldChanges)

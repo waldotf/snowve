@@ -1,0 +1,38 @@
+{
+	"out_dir": "Mods/Skirmish Mod/Civilization Art/Bingus",
+	"colors": {
+		"icon": [0.98, 0.78, 0.80],
+		"background": [0.42, 0.15, 0.33]
+	},
+	"atlas": {
+		"file": "BingusAtlas_{size}.dds",
+		"columns": 2,
+		"rows": 2,
+		"sizes": [256, 128, 80, 64, 45, 32],
+		"cells": [
+			{ "index": 0, "emblem": "src/emblem.png" },
+			{ "index": 1, "portrait": "src/portrait.png" },
+			{ "index": 2, "portrait": "src/worker.png" },
+			{ "index": 3, "portrait": "src/colosseum.png" }
+		]
+	},
+	"flags": {
+		"file": "BingusWorkerFlag_32.dds",
+		"columns": 1,
+		"rows": 1,
+		"cells": [
+			{ "index": 0, "shape": "symbol", "symbol": "src/emblem.png" }
+		]
+	},
+	"alpha": {
+		"file": "BingusAlpha_{size}.dds",
+		"source": "src/emblem.png",
+		"sizes": [128, 80, 64, 48, 45, 32, 24, 16]
+	},
+	"dawn": {
+		"file": "Bingus_DoM.dds",
+		"source": "src/dawn.png",
+		"width": 1024,
+		"height": 768
+	}
+}

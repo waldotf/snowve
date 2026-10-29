@@ -1,3 +1,5 @@
+-- Native Civs PR1 supplies this rule in the paired DLL.
+if Game.GetNativeCivRulesVersion and Game.GetNativeCivRulesVersion() == 1 then return; end
 -- Skirm R'lyeh. Runs inside the game core's events on every client, so it must stay deterministic.
 -- Blood Shrine: +1 Science for every 3 Citizens, at most 2. Building_YieldChangesPerPop has no cap, so a city with a
 -- Blood Shrine holds that many copies of the hidden BUILDING_RLYEH_BLOOD_SHRINE_SCIENCE (+1 Science each), whoever owns
