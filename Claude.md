@@ -173,6 +173,14 @@ science penalty (cbbfde39) was ported as a flat -1 Science per extra city, when 
 in the define's XML comment and the function comment, and check the in-game tooltip number
 against the old building's before calling the port done.
 
+## DLL builds in CI (.gitlab-ci.yml)
+
+A push to `snowve-dev` that touches `CvGameCoreDLL_Expansion2/` is built by GitLab CI on a self-hosted
+Windows runner (tag `civ5-dll`, VS2008 `vcbuild` on the `.vcproj`), which commits the new
+`CvGameCore_Expansion2.dll`/`.pdb` back to `snowve-dev` as `recompile dll` and uploads the PDB to Sentry.
+So a DLL source change needs no hand-built DLL in the same commit; pull before committing on top of
+it. Setup and details: `docs/building-the-dll.md`, "CI pipeline".
+
 ## Committing
 
 - **Commit finished changes without waiting to be asked.** Once a change to the mod (XML,
