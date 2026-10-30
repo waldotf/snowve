@@ -44,6 +44,9 @@ build-dll:
     paths:
       - .vs2008-iso/
   script:
+    # Fail with `exit 1`, never `throw`: GitLab feeds this script to PowerShell on stdin, where a
+    # throw only ends the current statement and the job goes on to report success (seen in job
+    # 17600924614, which "passed" after the VC++ install failed).
     - |
       $ErrorActionPreference = 'Continue'
       $ProgressPreference = 'SilentlyContinue'
@@ -59,8 +62,8 @@ build-dll:
         if (-not (Test-Iso)) {
           Write-Host "Downloading $env:VS2008_ISO_URL"
           curl.exe -L --fail --retry 3 --retry-delay 10 -sS -o $iso $env:VS2008_ISO_URL
-          if ($LASTEXITCODE -ne 0) { throw "ISO download failed (curl exit $LASTEXITCODE)" }
-          if (-not (Test-Iso)) { throw "ISO size/SHA-1 do not match the archive.org listing; refusing to run anything from it" }
+          if ($LASTEXITCODE -ne 0) { Write-Host "ERROR: ISO download failed (curl exit $LASTEXITCODE)"; exit 1 }
+          if (-not (Test-Iso)) { Write-Host "ERROR: ISO size/SHA-1 do not match the archive.org listing; refusing to run anything from it"; exit 1 }
         } else { Write-Host 'Using cached ISO (size and SHA-1 match).' }
 
         # --- 2. Extract it and install Visual C++ 2008 Express (the job runs elevated) ---
@@ -68,35 +71,47 @@ build-dll:
         if (-not $sevenZip) { $sevenZip = 'C:\Program Files\7-Zip\7z.exe' }
         if (-not (Test-Path -LiteralPath $sevenZip)) { choco install 7zip.install -y --no-progress | Out-Host; $sevenZip = 'C:\Program Files\7-Zip\7z.exe' }
         & $sevenZip x -y -o"C:\vs2008" $iso | Out-Null
-        if ($LASTEXITCODE -ne 0) { throw "7z could not extract the ISO (exit $LASTEXITCODE)" }
+        if ($LASTEXITCODE -ne 0) { Write-Host "ERROR: 7z could not extract the ISO (exit $LASTEXITCODE)"; exit 1 }
         # A setup.exe or .msi altered after Microsoft signed it fails here (HashMismatch); old
         # SHA-1 signatures that the VM merely cannot chain are only reported.
         Get-ChildItem C:\vs2008\VCExpress -Include setup.exe, *.msi -Recurse | ForEach-Object {
           $s = Get-AuthenticodeSignature -LiteralPath $_.FullName
           Write-Host ("{0}: {1} {2}" -f $_.Name, $s.Status, $s.SignerCertificate.Subject)
-          if ($s.Status -eq 'HashMismatch') { throw "$($_.FullName) fails its Authenticode signature check" }
+          if ($s.Status -eq 'HashMismatch') { Write-Host "ERROR: $($_.FullName) fails its Authenticode signature check"; exit 1 }
         }
+        # VC++ 2008 Express needs .NET Framework 3.5, which Windows Server 2022 only has as an optional
+        # feature. GitHub's windows-2022 image (where Lekmod's CI installs this) ships with it on;
+        # GitLab's does not, and setup.exe then fails with 1603. DISM pulls it from Windows Update.
+        dism.exe /online /enable-feature /featurename:NetFx3 /all /norestart /quiet
+        Write-Host ".NET Framework 3.5 (NetFx3) enable: DISM exit $LASTEXITCODE"
+        if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne 3010) { Write-Host "ERROR: could not enable .NET Framework 3.5 (DISM exit $LASTEXITCODE)"; exit 1 }
         $p = Start-Process -FilePath C:\vs2008\VCExpress\setup.exe -ArgumentList '/q' -Wait -PassThru
         Write-Host "VC++ 2008 Express setup exit code: $($p.ExitCode)"
         if (-not (Test-Path -LiteralPath $vcbuild)) {
-          Get-ChildItem $env:TEMP -Filter 'VSMsi*.txt' -ErrorAction SilentlyContinue | Select-Object -First 1 | Get-Content -Tail 60 | Out-Host
-          throw "Visual C++ 2008 Express did not install (no $vcbuild); setup exit $($p.ExitCode)"
+          # VS2008 setup logs to %TEMP%\dd_*.txt: dd_error_* names the failing component, dd_install_*
+          # has the detail.
+          Get-ChildItem $env:TEMP -Filter 'dd_*' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | ForEach-Object {
+            Write-Host "===== $($_.Name) ====="
+            $n = if ($_.Name -like 'dd_error*') { 200 } else { 40 }
+            Get-Content -LiteralPath $_.FullName -Tail $n | Out-Host
+          }
+          Write-Host "ERROR: Visual C++ 2008 Express did not install (no $vcbuild); setup exit $($p.ExitCode)"; exit 1
         }
       }
 
       # --- 3. Build. $(SolutionDir) is the project folder, where the SDK folders are committed ---
       foreach ($d in 'CvWorldBuilderMap', 'CvGameCoreDLLUtil', 'CvLocalization', 'CvGameDatabase', 'FirePlace', 'ThirdPartyLibs') {
-        if (-not (Test-Path -LiteralPath "$proj\$d")) { throw "$proj\$d is missing from the repo" }
+        if (-not (Test-Path -LiteralPath "$proj\$d")) { Write-Host "ERROR: $proj\$d is missing from the repo"; exit 1 }
       }
       # cl reads extra options from %CL%: compile on both vCPUs.
       $env:CL = '/MP'
       & $vcbuild /nologo /rebuild "$proj\CvGameCoreDLL_Expansion2.vcproj" 'Mod|Win32'
-      if ($LASTEXITCODE -ne 0) { throw "vcbuild failed (exit $LASTEXITCODE); BuildLog.htm is in the job artifacts" }
+      if ($LASTEXITCODE -ne 0) { Write-Host "ERROR: vcbuild failed (exit $LASTEXITCODE); BuildLog.htm is in the job artifacts"; exit 1 }
 
       $out = "$proj\BuildOutput\VS2008_ModWin32"
       New-Item -ItemType Directory -Force dll-out | Out-Null
       foreach ($f in 'CvGameCore_Expansion2.dll', 'CvGameCore_Expansion2.pdb') {
-        if (-not (Test-Path -LiteralPath "$out\$f")) { throw "$out\$f was not produced" }
+        if (-not (Test-Path -LiteralPath "$out\$f")) { Write-Host "ERROR: $out\$f was not produced"; exit 1 }
         Copy-Item -LiteralPath "$out\$f" dll-out\
       }
       Get-ChildItem dll-out | Format-Table Name, Length -AutoSize | Out-String | Write-Host

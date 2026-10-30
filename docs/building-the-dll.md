@@ -174,9 +174,15 @@ occasionally down for maintenance.
 When it fails:
 - build-dll "ISO size/SHA-1 do not match": archive.org served something else (an error page,
   a truncated file) or the archived file changed. Do not just update the hash; find out why.
-- build-dll "Visual C++ 2008 Express did not install": the job prints the tail of the VS setup
-  log. Lekmod runs the same install on GitHub's Windows Server 2022 image, so a difference in
-  GitLab's image (for example .NET 3.5) is the first suspect.
+- build-dll "Visual C++ 2008 Express did not install": the job prints VS setup's own logs
+  (`%TEMP%\dd_*.txt`; `dd_error_*` names the failing component). The first run on GitLab's image
+  failed with setup exit 1603 and no other output; GitLab's Windows Server 2022 image lacks the
+  .NET Framework 3.5 feature that GitHub's (where Lekmod's CI installs the same ISO) has, so the
+  job now enables it with DISM first. If DISM fails, Windows Update was unreachable from the VM.
+- A job that says "passed" without `dll-out/` holding both files is a script bug: GitLab feeds
+  the PowerShell script on stdin, where `throw` only ends one statement and the job carries on
+  to report success. Every failure in build-dll uses `Write-Host "ERROR: ..."; exit 1` for that
+  reason; keep it that way.
 - build-dll compile or link errors: open `BuildLog.htm` from the job's artifacts. Express ships
   the Windows SDK 6.0A headers and libraries, which have `winhttp.h` and `DbgHelp.h`.
 - commit-dll 403 or "not allowed to push": the token's role cannot push to the protected branch,
