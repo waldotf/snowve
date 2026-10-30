@@ -317370,14 +317370,8 @@ Fruitstrike
 			<StrategicResourceMod>0</StrategicResourceMod>
 			<WonderProductionModifier>0</WonderProductionModifier>
 			<BuildingProductionModifier>0</BuildingProductionModifier>
-			<GreatPeopleRateModifier>33</GreatPeopleRateModifier>
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
 			<GreatAdmiralRateModifier>0</GreatAdmiralRateModifier>
-			<GreatWriterRateModifier>-33</GreatWriterRateModifier>
-			<GreatArtistRateModifier>-33</GreatArtistRateModifier>
-			<GreatMusicianRateModifier>-33</GreatMusicianRateModifier>
-			<GreatMerchantRateModifier>-33</GreatMerchantRateModifier>
-			<GreatScientistRateModifier>-33</GreatScientistRateModifier>
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier>
 			<ExtraHappiness>0</ExtraHappiness>
 			<ExtraHappinessPerCity>0</ExtraHappinessPerCity>
