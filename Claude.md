@@ -29,6 +29,27 @@ The main XML files to use as a reference for the current implementations are `Ov
 
 If a change is made, please update the documentation of the feature in the CIV5Units_Mongol.
 
+## Don't rely on EUI
+
+Players run the mod both with EUI (`UI_bc1`) and with the plain base game UI, so everything has to work without EUI.
+A UI file copied from EUI is paired with the base game's `.xml` of the same name when EUI is not installed, and EUI's
+includes (`EUI_utilities`, `PopulateUniques`), its `EUI.*` helpers and its control IDs are not there. One top-level
+error kills the whole context, with no visible message.
+
+9.0.0 shipped `UI/LoadScreen.lua` as a copy of EUI's. Without EUI it died on line 12 (`attempt to index global 'EUI'`
+in Lua.log) before it registered its handlers, so `Events.LoadScreenClose` never fired: the game sat on the loading
+screen with placeholder text ("BONUS LABEL"), and the in-game UI, loaded behind it, never showed. Fixed in d07d6d47:
+after `include( "EUI_utilities" )`, `if not EUI then` runs a copy of the base game's `Assets/UI/FrontEnd/LoadScreen.lua`
+with the same Snowve edit and returns before the EUI code.
+
+- Prefer copying the base game's file (BNW's if it has one, `Assets/DLC/Expansion2/UI/...`) over EUI's.
+- If a file must be EUI's, guard it the same way: `if not EUI then` base-game code, otherwise EUI's. Never index
+  `EUI` or call EUI-only helpers unguarded at the top level.
+- A `.lua` without its own `.xml` uses whichever `.xml` is loaded: EUI's with EUI, the base game's without. Check that
+  every `Controls.X` it touches exists in both, or keep the Lua to the base game's controls.
+- Test a UI change once with EUI removed from `Assets/DLC` (the loading screen and the in-game HUD at least), and
+  check `Lua.log` (`Documents/My Games/Sid Meier's Civilization 5/Logs`) for `Runtime Error` lines from `Assets\DLC\snowve`.
+
 ## Player docs: keep docs/Civilizations.md, docs/Policies.md and docs/Religion.md in sync
 
 These three files tell players what is in the game: each civilization's leader, unique ability, units, buildings and improvements; each policy and tenet with its requirements and effect; each belief with its effect. They were audited on 2026-10-26 against the game's compiled database. When a change adds, removes, renames or rebalances a civilization, a policy or a belief, update its entry in the same commit:
@@ -370,7 +391,8 @@ Eight painted splash screens, each in two sizes, all DXT1 with no mipmaps and a 
 - `Snowve_Load_*.dds`, 1440x1080: the loading screen's 4:3 image area. `UI/LoadScreen.lua` is a copy of EUI's
   `GameSetup/LoadScreen.lua` whose only change is `GetDawnOfManImage`: a civ whose `DawnOfManImage` is the blank
   `Snowve_DoM.dds` (every civ since 1de001b4) or missing gets a random one. A civ given real Dawn of Man art keeps it.
-  Re-copy the file if EUI changes its LoadScreen.lua and redo that edit.
+  Re-copy the file if EUI changes its LoadScreen.lua and redo that edit. Without EUI it runs a copy of the base game's
+  LoadScreen.lua instead (see "Don't rely on EUI").
 - `Snowve_Lobby_*.dds`, 1920x1200: the front end's `AtlasLogo` (main menu and lobbies). `Mods/No Quitters Mod (v 11)/FrontEnd.lua`
   cycles them with `ww1_tank.dds`, starting on a random one and moving on every 30 seconds (`BACKGROUND_SECONDS`),
   with a 1.4 second crossfade (`FADE_SECONDS`): the next one fades in on `AtlasLogoNext` over `AtlasLogo`, then AtlasLogo
