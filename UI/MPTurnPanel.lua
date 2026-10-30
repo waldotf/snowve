@@ -286,9 +286,13 @@ end
 -- 16x and back to 1x. The click goes out as gift unit code -9, which every
 -- client applies in CvDllNetMessageHandler::ResponseGiftUnit; the DLL keeps
 -- the speed and puts it back to 1x at the start of each turn. Everyone else
--- sees the button disabled.
+-- sees the button disabled. It is plain text in the middle of the timer
+-- circle; the "Timer Speed Button" checkbox in the map options panel
+-- (UI/MiniMapPanel) hides it through LuaEvents.TimerSpeedButtonToggled,
+-- saved as bEnabledTimerSpeedButton in the SnowveData user data.
 -------------------------------------------------------------------------
 local g_TimerSpeedSignature = nil;
+local g_TimerSpeedEnabled = g_StreamerUserData.GetValue( "bEnabledTimerSpeedButton" ) ~= 0;
 
 function GetTimerSpeedText( iPercent )
 	if iPercent % 100 == 0 then
@@ -314,7 +318,7 @@ function UpdateTimerSpeedButton()
 	g_TimerSpeedSignature = signature;
 
 	local speedText = GetTimerSpeedText( iPercent );
-	Controls.TimerSpeedLabel:SetText( speedText );
+	Controls.TimerSpeedButton:SetText( speedText );
 	Controls.TimerSpeedButton:SetDisabled( not bIsHost );
 	if bIsHost then
 		Controls.TimerSpeedButton:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_TURN_TIMER_SPEED_HOST_TT", speedText ) );
@@ -332,6 +336,21 @@ function OnTimerSpeedClicked()
 	end
 end
 Controls.TimerSpeedButton:RegisterCallback( Mouse.eLClick, OnTimerSpeedClicked );
+
+----------------------------------------------
+-- Shown only with a turn timer and while the map option is on.
+function RefreshTimerSpeedButton()
+	Controls.TimerSpeedButton:SetHide( not ( g_TimerSpeedEnabled and showEndTurnTimer() ) );
+	UpdateTimerSpeedButton();
+end
+
+----------------------------------------------
+-- The Timer Speed Button checkbox in the map options panel was clicked.
+function OnTimerSpeedButtonToggled( bEnabled )
+	g_TimerSpeedEnabled = bEnabled;
+	RefreshTimerSpeedButton();
+end
+LuaEvents.TimerSpeedButtonToggled.Add( OnTimerSpeedButtonToggled );
 
 
 -------------------------------------------------------------------------
@@ -448,8 +467,7 @@ Events.ActivePlayerTurnStart.Add( OnActivePlayerTurnStart );
 ----------------------------------------------
 function ShowHide( isHide )
 	Controls.TurnTimeRoot:SetHide(not showEndTurnTimer());
-	Controls.TimerSpeedButton:SetHide(not showEndTurnTimer());
-	UpdateTimerSpeedButton();
+	RefreshTimerSpeedButton();
 	-- The stack was sized at load with the turn timer still visible; without a turn timer that left
 	-- its 40px box + 5px padding as a gap under the Streamer Panel. Re-size so the panel sits flush
 	-- with the bottom of the screen.

@@ -56,6 +56,16 @@
 			[COLOR_POSITIVE_TEXT]Streamer Panel[ENDCOLOR][NEWLINE]Show the panel at the bottom of the screen with your policy branches and pick counts and your religion's beliefs. The setting is saved on this computer.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION"> 
+		<Text>
+			Timer Speed Button
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]Timer Speed Button[ENDCOLOR][NEWLINE]Show the turn timer speed (1x, 1.5x, 2x...) in the middle of the turn timer circle. The host clicks it to speed the timer up. The setting is saved on this computer.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_TITLE"> 
 		<Text>
 			HOTKEYS

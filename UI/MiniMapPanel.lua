@@ -548,6 +548,18 @@ Controls.ShowStreamerPanel:RegisterCheckHandler( function( bIsChecked )
 	LuaEvents.StreamerPanelToggled( bIsChecked );
 end );
 
+-- Timer Speed Button checkbox: the speed text in the turn timer circle is drawn by
+-- MPTurnPanel, which hears about it through LuaEvents.TimerSpeedButtonToggled.
+-- Same per-machine user data; on unless it was switched off.
+local function IsTimerSpeedButtonEnabled()
+	return g_StreamerUserData.GetValue( "bEnabledTimerSpeedButton" ) ~= 0;
+end
+
+Controls.ShowTimerSpeedButton:RegisterCheckHandler( function( bIsChecked )
+	g_StreamerUserData.SetValue( "bEnabledTimerSpeedButton", bIsChecked and 1 or 0 );
+	LuaEvents.TimerSpeedButtonToggled( bIsChecked );
+end );
+
 -- The hotkey manager button sits in the map options panel; close the panel when it opens the screen.
 Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function()
 	if not Controls.OptionsPanel:IsHidden() then
@@ -639,4 +651,5 @@ end
 LayoutButtonColumn();
 
 Controls.ShowStreamerPanel:SetCheck( IsStreamerPanelEnabled() );
+Controls.ShowTimerSpeedButton:SetCheck( IsTimerSpeedButtonEnabled() );
 Controls.ShowSettlePlanPanel:SetCheck( IsSettlePlanPanelEnabled() );
