@@ -173,6 +173,27 @@ science penalty (cbbfde39) was ported as a flat -1 Science per extra city, when 
 in the define's XML comment and the function comment, and check the in-game tooltip number
 against the old building's before calling the port done.
 
+## Committing
+
+- **One commit per change.** A fix, a feature, a doc update -- each lands on its own rather
+  than batched with unrelated work, so a bad change can be reverted by itself and `git log`
+  reads as a list of decisions.
+- **Amend while iterating; don't stack fixes.** If what you have in hand corrects or
+  continues a commit that is not yet on the remote, amend that commit instead of piling
+  another on top. `git log --oneline @{u}..HEAD` (here, `origin/snowve-dev..HEAD`) lists what
+  is still local and therefore safe to amend; anything already pushed gets a new commit.
+  "Fix the icon size", "actually fix it" and "fix it properly" should have been one commit.
+- **Put the work in the message.** The subject is the change in one line. The body says what
+  was wrong, what was changed, and anything the next reader would otherwise have to
+  rediscover: a value that was measured rather than guessed, a format constraint, a
+  deliberate omission, a thing that was tried and did not work. Little else in this repo
+  explains itself -- the XML is 300k lines of rows and the DLL is a 13MB fork -- so the
+  commit message is where the reasoning lives.
+- Every git call from the Linux mount needs `-c core.autocrlf=true` (see the next section),
+  and each one leaves `.git/*.lock` and `.git/objects/tmp_obj_*` behind unless deletion has
+  been granted for the folder. Clear them after committing, or the next git command -- yours
+  or the user's -- fails with `File exists`.
+
 ## Don't panic at `git diff` through the Cowork Linux mount
 
 `git diff` from the Linux mount reports whole-file rewrites (e.g. `Override/CIV5Units.xml`
