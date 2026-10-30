@@ -173,6 +173,10 @@ g_LineSegmentInstanceManager = InstanceManager:new("GraphLineInstance","LineSegm
 
 g_ReplayInfo = {};
 
+-- Team graphs draw each team's line on one of its members. When set, this maps those members' playerInfo
+-- indices to the team's name, and the legend and hover box leave out the other members (nil: one line per player).
+g_GraphLineLabels = nil;
+
 Panels = {
 	{
 		Title = Locale.Lookup("TXT_KEY_REPLAY_VIEWER_MESSAGES_TITLE"),
@@ -404,12 +408,15 @@ Panels = {
 					local civ = GameInfo.Civilizations[playerInfo.Civilization];
 					if(civ ~= nil and civ.Type ~= "CIVILIZATION_MINOR") then
 						local graphLegend = panel.GraphLegendsByPlayer[i];
-						if(graphLegend == nil or graphLegend.ShowHide:IsChecked()) then
+						local lineLabel = g_GraphLineLabels and g_GraphLineLabels[i];
+						if((g_GraphLineLabels == nil or lineLabel ~= nil) and (graphLegend == nil or graphLegend.ShowHide:IsChecked())) then
 							local hoverEntry = g_GraphHoverInstanceManager:GetInstance();
 							IconHookup(civ.PortraitIndex, 32, civ.IconAtlas, hoverEntry.HoverIcon);
 							
 							local civName;
-							if(playerInfo.CivShortDescription ~= nil) then
+							if(lineLabel ~= nil) then
+								civName = lineLabel;
+							elseif(playerInfo.CivShortDescription ~= nil) then
 								civName = Locale.Lookup(playerInfo.CivShortDescription);
 							else
 								civName = Locale.Lookup(civ.ShortDescription);
@@ -1396,6 +1403,32 @@ local function GetReligionTeams()
 	return teams, teamIDs;
 end
 
+-- "Team 2 (Rome, Inca, Aztec)"
+local function GetTeamLabel(team, members)
+	local names = {};
+	for _, i in ipairs(members) do
+		table.insert(names, GetPlayerInfoName(g_ReplayInfo.PlayerInfo[i]));
+	end
+	return "Team " .. (team + 1) .. " (" .. table.concat(names, ", ") .. ")";
+end
+
+-- True when some team has more than one major player
+local function IsTeamGame()
+	local teams, teamIDs = GetReligionTeams();
+	for _, team in ipairs(teamIDs) do
+		if(#teams[team] > 1) then
+			return true;
+		end
+	end
+	return false;
+end
+
+-- True for a team game with exactly two teams, which gets a single "Team vs Team" comparison
+local function IsTwoTeamGame()
+	local teams, teamIDs = GetReligionTeams();
+	return #teamIDs == 2 and IsTeamGame();
+end
+
 -- Fill Scores[turn][RELIGION_COMPARE_SCORE] for the current reference and yield choice
 local function ComputeReligionComparison()
 	local playerInfos = g_ReplayInfo.PlayerInfo;
@@ -1412,9 +1445,19 @@ local function ComputeReligionComparison()
 	-- The lines being drawn: players, or teams (sum of members) when comparing against a team.
 	-- Single yields hide the reference pulldown and always draw one line per player.
 	local lines = {};
-	if(ref ~= nil and ref.Team ~= nil and choice.Single == nil) then
+	local labels = nil;
+	local refMembers = nil;
+	if(ref ~= nil and ref.TeamVsTeam ~= nil and choice.Single == nil and #teamIDs == 2) then
+		-- One line, drawn on the second team's first member, comparing the two teams' summed vectors
+		local first, second = teams[teamIDs[1]], teams[teamIDs[2]];
+		table.insert(lines, { Members = second, Owner = second[1] });
+		refMembers = first;
+		labels = { [second[1]] = "Team " .. (teamIDs[1] + 1) .. " vs Team " .. (teamIDs[2] + 1) };
+	elseif(ref ~= nil and ref.Team ~= nil and choice.Single == nil) then
+		labels = {};
 		for _, team in ipairs(teamIDs) do
 			table.insert(lines, { Team = team, Members = teams[team], Owner = teams[team][1] });
+			labels[teams[team][1]] = GetTeamLabel(team, teams[team]);
 		end
 	else
 		for i, playerInfo in ipairs(playerInfos) do
@@ -1441,8 +1484,9 @@ local function ComputeReligionComparison()
 		return sum;
 	end
 
-	local refMembers = nil;
-	if(ref ~= nil and ref.Team ~= nil) then
+	if(refMembers ~= nil) then
+		-- Team vs Team, set above
+	elseif(ref ~= nil and ref.Team ~= nil) then
 		refMembers = teams[ref.Team];
 	elseif(ref ~= nil and ref.Player ~= nil) then
 		refMembers = { ref.Player };
@@ -1464,14 +1508,19 @@ local function ComputeReligionComparison()
 			end
 		end
 	end
+	return labels;
 end
 
 local function GetReligionCompareRefName(ref)
 	if(ref == nil) then
 		return "";
 	end
+	if(ref.TeamVsTeam ~= nil) then
+		return "Team vs Team";
+	end
 	if(ref.Team ~= nil) then
-		return "vs Team " .. (ref.Team + 1);
+		local teams = GetReligionTeams();
+		return "vs " .. GetTeamLabel(ref.Team, teams[ref.Team]);
 	end
 	local name = "vs " .. GetPlayerInfoName(g_ReplayInfo.PlayerInfo[ref.Player]);
 	local teams, teamIDs = GetReligionTeams();
@@ -1491,9 +1540,24 @@ local function SetPulldownButtonText(button, width, text)
 end
 
 local function RefreshReligionComparePulldowns()
-	-- Default reference: the active player, else the first major player
+	-- Default reference: Team vs Team in two-team games; in other team games the active player's team (else the first team).
+	-- Otherwise the active player, else the first major player.
+	local active = g_ReplayInfo.ActivePlayer;
+	if(g_ReligionCompareRef == nil and IsTwoTeamGame()) then
+		g_ReligionCompareRef = { TeamVsTeam = true };
+	end
+	if(g_ReligionCompareRef == nil and IsTeamGame()) then
+		local teams, teamIDs = GetReligionTeams();
+		g_ReligionCompareRef = { Team = teamIDs[1] };
+		for _, team in ipairs(teamIDs) do
+			for _, i in ipairs(teams[team]) do
+				if(i == active) then
+					g_ReligionCompareRef = { Team = team };
+				end
+			end
+		end
+	end
 	if(g_ReligionCompareRef == nil) then
-		local active = g_ReplayInfo.ActivePlayer;
 		if(active ~= nil and g_ReplayInfo.PlayerInfo[active] ~= nil and IsMajorPlayerInfo(g_ReplayInfo.PlayerInfo[active])) then
 			g_ReligionCompareRef = { Player = active };
 		else
@@ -1508,15 +1572,25 @@ local function RefreshReligionComparePulldowns()
 
 	local comparePulldown = Controls.ReligionComparePulldown;
 	comparePulldown:ClearEntries();
+	-- Teams first in team games; two-team games get one Team vs Team entry instead of one per team
 	local entries = {};
+	local teams, teamIDs = GetReligionTeams();
+	if(IsTwoTeamGame()) then
+		table.insert(entries, { TeamVsTeam = true });
+	elseif(IsTeamGame()) then
+		for _, team in ipairs(teamIDs) do
+			table.insert(entries, { Team = team });
+		end
+	end
 	for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
 		if(IsMajorPlayerInfo(playerInfo)) then
 			table.insert(entries, { Player = i });
 		end
 	end
-	local teams, teamIDs = GetReligionTeams();
-	for _, team in ipairs(teamIDs) do
-		table.insert(entries, { Team = team });
+	if(not IsTeamGame()) then
+		for _, team in ipairs(teamIDs) do
+			table.insert(entries, { Team = team });
+		end
 	end
 	for _, ref in ipairs(entries) do
 		local controlTable = {};
@@ -1628,7 +1702,7 @@ local g_TeamLastPlayerDataSets = {
 local TEAM_LAST_PLAYER_SCORE = "TEAMLASTPLAYER_SCORE";	-- computed values are stored in Scores under this key
 
 -- Copy dataSetType into Scores[turn][TEAM_LAST_PLAYER_SCORE] for each team's last player only.
--- Returns false when the replay has no team data (recorded before REPLAYDATASET_RELIGION_TEAM existed).
+-- Returns the team line labels, or nil when the replay has no team data (recorded before REPLAYDATASET_RELIGION_TEAM existed).
 local function ComputeTeamLastPlayerScores(dataSetType)
 	local playerInfos = g_ReplayInfo.PlayerInfo;
 	for i, playerInfo in ipairs(playerInfos) do
@@ -1639,16 +1713,31 @@ local function ComputeTeamLastPlayerScores(dataSetType)
 
 	local teams, teamIDs = GetReligionTeams();
 	if(#teamIDs == 0) then
-		return false;
+		return nil;
 	end
+	local labels = {};
 	for _, team in ipairs(teamIDs) do
 		local members = teams[team];
 		local last = members[#members];
+		labels[last] = GetTeamLabel(team, members);
 		for turn, turnScores in pairs(playerInfos[last].Scores) do
 			turnScores[TEAM_LAST_PLAYER_SCORE] = turnScores[dataSetType];
 		end
 	end
-	return true;
+	return labels;
+end
+
+-- Name the legend entries after g_GraphLineLabels (team names), hiding members whose team line is drawn elsewhere
+local function ApplyGraphLineLabels()
+	for i, graphLegend in pairs(Panels[2].GraphLegendsByPlayer) do
+		local playerInfo = g_ReplayInfo.PlayerInfo[i];
+		local label = g_GraphLineLabels and g_GraphLineLabels[i];
+		graphLegend.GraphLegend:SetHide(g_GraphLineLabels ~= nil and label == nil);
+		graphLegend.LegendName:SetText(label or GetPlayerInfoName(playerInfo));
+	end
+	Controls.GraphLegendStack:CalculateSize();
+	Controls.GraphLegendStack:ReprocessAnchoring();
+	Controls.GraphLegendScrollPanel:CalculateInternalSize();
 end
 
 -- Fill a pulldown with the names in entries; onPick(i) runs when entry i is clicked
@@ -1712,18 +1801,21 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	if(isReligionCompare and g_ReligionYieldChoices[g_ReligionYieldChoice].Single == nil) then
 		g_GraphFixedTop = RELIGION_COMPARE_SHOW_COSINE and 1 or math.pi;
 	end
+	g_GraphLineLabels = nil;
 	if(isReligionCompare) then
 		RefreshReligionComparePulldowns();
-		ComputeReligionComparison();
+		g_GraphLineLabels = ComputeReligionComparison();
 		graphPanel.CurrentGraphDataSetIndex = RELIGION_COMPARE_SCORE;
 	elseif(group ~= nil) then
 		RefreshGraphGroupPulldowns(ds.Type, group);
 		graphPanel.CurrentGraphDataSetIndex = GetGraphGroupDataSet(group, group.Choice, group.KindChoice);
-	elseif(g_TeamLastPlayerDataSets[ds.Type] and ComputeTeamLastPlayerScores(ds.Type)) then
-		graphPanel.CurrentGraphDataSetIndex = TEAM_LAST_PLAYER_SCORE;
+	elseif(g_TeamLastPlayerDataSets[ds.Type]) then
+		g_GraphLineLabels = ComputeTeamLastPlayerScores(ds.Type);
+		graphPanel.CurrentGraphDataSetIndex = g_GraphLineLabels and TEAM_LAST_PLAYER_SCORE or dataSetIndex;
 	else
 		graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
 	end
+	ApplyGraphLineLabels();
 	graphPanel:DrawGraph();
 end
 
