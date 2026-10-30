@@ -10,8 +10,8 @@ The DLL cannot be compiled from a Cowork session (no MSVC, and the shell runs in
 a Linux VM). Every C++ change sits inert until someone builds it here. Worse, a
 plain compile error can sit in HEAD unnoticed -- `nVersion` in `CvPlayer::Read`
 did exactly that. `tests/lint_cpp.py` is a stand-in; an actual build is the real gate.
-GitLab CI now builds every push to `snowve-dev` that touches the DLL source (see "CI
-pipeline" below), so a compile error shows up as a failed pipeline.
+GitLab CI now builds the DLL whenever a push to `snowve-dev` finds it older than its source
+(see "CI pipeline" below), so a compile error shows up as a failed pipeline.
 
 ## What the project needs (verified)
 
@@ -76,7 +76,7 @@ been shown to produce a working DLL.
 Usually unnecessary now: the CI pipeline below builds and commits the DLL. By hand:
 
 1. Install Visual C++ 2008 with SP1 (Express is enough: the CI installs the Express SP1 ISO
-   from the Internet Archive, see `VS2008_ISO_URL` in `.gitlab-ci.yml`).
+   from the Internet Archive, see `VS2008_ISO_URL` in `ci/dll-build.yml`).
 2. Build the `.vcproj` on its own, so `$(SolutionDir)` is `CvGameCoreDLL_Expansion2\` and the
    committed SDK folders resolve: open it in VS2008, or from a VS2008 command prompt run
    `vcbuild /rebuild CvGameCoreDLL_Expansion2.vcproj "Mod|Win32"` (the CI's command). A
@@ -114,19 +114,38 @@ after whatever thread it could walk, not the actual fault.
 
 See `docs/sentry-monitoring.md` for what the DLL actually reports and why.
 
-## CI pipeline (`.gitlab-ci.yml`)
+## CI pipeline (`.gitlab-ci.yml`, `ci/dll-build.yml`)
 
-A push to `snowve-dev` that changes anything under `CvGameCoreDLL_Expansion2/` rebuilds the DLL
-and PDB on GitLab's hosted runners. If they differ from the ones on the branch, it commits both
-back to `snowve-dev` as `recompile dll`, authored as whoever pushed, with the pipeline and source
-commit in the body. Then it uploads the symbols to Sentry. "Run pipeline" on `snowve-dev` in the
-GitLab UI forces a rebuild without a source change. There is no runner to host.
+Every push to `snowve-dev` checks whether any commit has changed `CvGameCoreDLL_Expansion2/` since
+the DLL was last rebuilt, and if so rebuilds the DLL and PDB on GitLab's hosted runners. If they
+differ from the ones on the branch, it commits both back to `snowve-dev` as `recompile dll`,
+authored as whoever pushed, with the pipeline and source commit in the body. Then it uploads the
+symbols to Sentry. "Run pipeline" on `snowve-dev` in the GitLab UI forces a rebuild even when the
+DLL is current. There is no runner to host.
+
+The check is on the branch, not on what one push touched. The build used to run only
+for a push that itself changed the DLL source, so after the Cabane push's build failed (CI
+setup, not code), the push fixing CI did not rebuild and the branch kept a DLL without the
+Cabane change. Now any later push picks it up, and a DLL hand-built and committed with its
+source (or after it) counts as current.
+
+- **dll-stale** (hosted Linux, `alpine`, seconds; every push to `snowve-dev`). Runs
+  `scripts/dll-stale.sh`, which finds the last commit that changed `CvGameCore_Expansion2.dll`,
+  compares `CvGameCoreDLL_Expansion2/` there and at the pushed commit, and lists the commits
+  that changed it since. It writes the child pipeline for dll-build: `ci/dll-build.yml` when the
+  DLL is stale (or the pipeline was started from the web UI), a one-job "up to date" pipeline when
+  not. The full history is about 2 GB of old DLLs and PDBs, so it clones with
+  `--filter=blob:none` (commits and trees, about 1 MB). Run the script locally to ask the same
+  question: `sh scripts/dll-stale.sh` (exit 0 stale, 1 up to date).
+- **dll-build** (trigger job). Starts that child pipeline once checks passes, and takes its
+  result (`strategy: depend`), so a failed Windows build turns the pipeline red. The three jobs
+  below make up the child pipeline (`ci/dll-build.yml`).
 
 - **checks** (hosted Linux, `python:3.12-slim`, about a minute). Runs the repo's checkers over the
   whole tree: `lint_cpp.py` and its self-test, `check_skipped_hooks.py` and its self-test,
   `luacheck_blocks.py` on every `.lua`, and `verify_xml.py`. The job passes only if all of them do,
   and its log ends with a PASS/FAIL line per checker. It runs on any push that touches the DLL
-  source, Lua, XML, `tests/` or this file, on every branch that has `.gitlab-ci.yml`. build-dll
+  source, Lua, XML, `tests/` or this file, on every branch that has `.gitlab-ci.yml`. dll-build
   waits for it (`needs`, optional), so a failed check stops the pipeline before the Windows build.
 - **build-dll** (hosted Windows VM, `saas-windows-medium-amd64`, 2 vCPU, fresh each run, job runs
   as admin). Downloads the Visual Studio 2008 Express SP1 ISO from the Internet Archive
