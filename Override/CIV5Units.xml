@@ -138933,7 +138933,7 @@ Fruitstrike
 		<!-- Mod version, reported to Sentry as the release. Bump it with each release; no DLL rebuild needed. -->
 		<Row>
 			<Name>SNOWVE_VERSION</Name>
-			<Value>9.0.0</Value>
+			<Value>9.0.1</Value>
 		</Row>
 
 		<Row>
