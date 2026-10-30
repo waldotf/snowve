@@ -23,8 +23,8 @@ local BELIEFS_ON_FIRST_LINE = 3;
 
 local g_LastSignature = nil;
 
--- Whether the panel is shown. Toggled by the buttons in MiniMapPanel, which
--- save the choice here; a missing value means it was never switched off.
+-- Whether the panel is shown. Toggled by the checkbox in MiniMapPanel's map
+-- options panel, which saves the choice here; a missing value means it was never switched off.
 local g_StreamerUserData = Modding.OpenUserData( "SnowveData", 1 );
 local g_StreamerEnabled = g_StreamerUserData.GetValue( "bEnabledStreamerPanel" ) ~= 0;
 
@@ -258,7 +258,7 @@ Events.SerialEventGameDataDirty.Add( UpdateStreamerPanel );
 Events.NewGameTurn.Add( UpdateStreamerPanel );
 
 ----------------------------------------------
--- The toggle buttons next to the minimap were clicked.
+-- The Streamer Panel checkbox in the map options panel was clicked.
 function OnStreamerPanelToggled( bEnabled )
 	g_StreamerEnabled = bEnabled;
 	Controls.StreamerPanel:SetHide( not bEnabled );

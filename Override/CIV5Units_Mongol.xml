@@ -46,14 +46,14 @@
 			[COLOR_YIELD_FOOD]Left-click:[ENDCOLOR] Pause/Unpause the Turn Timer[NEWLINE][COLOR_YIELD_FOOD]Right-click:[ENDCOLOR] Reset the Turn Timer
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
+	<Row Tag="TXT_KEY_SNOWVE_STREAMER_PANEL_OPTION"> 
 		<Text>
-			Open Streamer Panel
+			Streamer Panel
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_CLOSE"> 
+	<Row Tag="TXT_KEY_SNOWVE_STREAMER_PANEL_OPTION_TT"> 
 		<Text>
-			Close Streamer Panel
+			[COLOR_POSITIVE_TEXT]Streamer Panel[ENDCOLOR][NEWLINE]Show the panel at the bottom of the screen with your policy branches and pick counts and your religion's beliefs. The setting is saved on this computer.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_TITLE"> 

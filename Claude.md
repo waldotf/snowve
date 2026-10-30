@@ -207,6 +207,9 @@ is replaced by the Streamer Panel: three lines showing the active player's polic
 with pick counts ("Tradition 3, Liberty 2") and their beliefs by name. It is a port of the
 ffa branch's panel (`Lua/tmp/ui/MiniMapPanel/MiniMapPanel.*.ignore` on `origin/ffa`), minus
 the open/close button, with hover tooltips added (policy names, belief descriptions).
+Shown or hidden by the "Streamer Panel" checkbox in the map options panel (`UI/MiniMapPanel.*`,
+`LuaEvents.StreamerPanelToggled`), saved as `bEnabledStreamerPanel` in the `SnowveData` user data, on
+unless switched off. It used to be an open/close button in the column beside the minimap.
 
 - Counts only include policies that have a `PolicyBranchType`, so openers, finishers and
   every `POLICY_DUMMY_*` are not counted. Finishers are still named in the tooltip.
