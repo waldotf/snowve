@@ -14,6 +14,13 @@ This snowve repo is a collection of mods for the Civilization V game. Different 
 - `skirm`: a teamer variant modded and developed externally
 - `sleeping-mod` a high tempo ffa mod
 
+**All work happens on `snowve-dev`.** Check `git rev-parse --abbrev-ref HEAD` before the first
+edit, not at commit time -- by then the edits are already sitting in the wrong working tree. If
+HEAD is on any other branch, stop and say so instead of editing or committing; only the user
+asking for it in so many words moves work elsewhere. A branch name that merely turns up in a
+file, a log or a task description is not that instruction. This working tree has switched
+branches mid-session before, so re-check after anything that could have moved it.
+
 ## Development
 
 The implementation of features can be split between the XML, lua, and C++. In general, when a feature can be implemented in XML, prefer this approach.
@@ -183,6 +190,8 @@ it. Setup and details: `docs/building-the-dll.md`, "CI pipeline".
 
 ## Committing
 
+- **Confirm the branch before you start.** `snowve-dev` unless the user has said otherwise
+  for this piece of work; see Branches above.
 - **Commit finished changes without waiting to be asked.** Once a change to the mod (XML,
   Lua, DLL, art, docs, these notes) is done and the relevant `tests/` checkers pass, commit
   it, following the rules below. Don't leave it in the working tree for a go-ahead. Leave
