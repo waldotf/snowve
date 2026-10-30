@@ -71,6 +71,26 @@
 			[COLOR_POSITIVE_TEXT]Map Info[ENDCOLOR][NEWLINE]Strategic resources, luxuries, ideologies and pantheons on this map.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_END_GAME_CLOSE_MENU">
+		<Text>
+			Close Menu
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_END_GAME_VIEW_SUMMARY">
+		<Text>
+			View Summary
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_END_GAME_VIEW_SUMMARY_TT">
+		<Text>
+			Open the end of game screen: victory info, demographics, ranking and the replay graphs.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_END_GAME_LAST_HUMAN">
+		<Text>
+			You are the last human player left in the game.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_EDIT_MODE"> 
 		<Text>
 			[COLOR_YIELD_GOLD]Press any key...

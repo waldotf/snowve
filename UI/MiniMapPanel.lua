@@ -557,6 +557,46 @@ Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function()
 end );
 Controls.MapInfoButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveMapInfoOpen(); end );
 
+-- View Summary: opens UI/EndGameMenu. Shown while that screen is closed, once
+-- it has been closed with its Close Menu button (the game is over) or once the
+-- active player is the last human connected to a multiplayer game.
+local g_bEndGameMenuOpen = false;
+local g_bEndGameMenuClosed = false;
+
+local function IsLastHumanInGame()
+	if not Game.IsNetworkMultiPlayer() then
+		return false;
+	end
+	local iActivePlayer = Game.GetActivePlayer();
+	for iPlayer = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local pPlayer = Players[iPlayer];
+		if iPlayer ~= iActivePlayer and pPlayer:IsHuman() and Network.IsPlayerConnected( iPlayer ) then
+			return false;
+		end
+	end
+	return true;
+end
+
+local function UpdateViewSummaryButton()
+	local bShow = not g_bEndGameMenuOpen and (g_bEndGameMenuClosed or IsLastHumanInGame());
+	Controls.ViewSummaryButton:SetHide( not bShow );
+end
+
+Controls.ViewSummaryButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveEndGameMenuReopen(); end );
+LuaEvents.SnowveEndGameMenuClosed.Add( function()
+	g_bEndGameMenuOpen = false;
+	g_bEndGameMenuClosed = true;
+	UpdateViewSummaryButton();
+end );
+LuaEvents.SnowveEndGameMenuOpened.Add( function()
+	g_bEndGameMenuOpen = true;
+	UpdateViewSummaryButton();
+end );
+Events.MultiplayerGamePlayerDisconnected.Add( UpdateViewSummaryButton );
+Events.MultiplayerGamePlayerUpdated.Add( UpdateViewSummaryButton );
+Events.ActivePlayerTurnStart.Add( UpdateViewSummaryButton );
+UpdateViewSummaryButton();
+
 ----------------------------------------------------------------
 -- Player Indicators panel checkbox (map options panel)
 --

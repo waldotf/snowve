@@ -1310,6 +1310,10 @@ end
 
 local g_ReligionYieldChoice = 1;
 local g_ReligionCompareRef = nil;	-- { Player = playerInfo index } or { Team = team ID }
+local g_CurrentGraphDataSetType = nil;
+-- End game only: what was on screen when the end game screen was closed (Close Menu),
+-- put back when View Summary reopens it. Same game, so player indices still match.
+local g_EndGameRestore = nil;
 
 -- Religion vector in Food-equivalents (C x), or nil if the turn has no data
 local function GetReligionVector(turnScores)
@@ -1680,6 +1684,7 @@ end
 function SetCurrentGraphDataSet(dataSetIndex)
 
 	local ds = GameInfo.ReplayDataSets[dataSetIndex];
+	g_CurrentGraphDataSetType = ds.Type;
 	local isReligionCompare = (RELIGION_COMPARE_DATASETS[ds.Type] ~= nil);
 	if(isReligionCompare) then
 		g_ReligionCompareDataSet = ds.Type;
@@ -1738,6 +1743,23 @@ function Refresh()
 		v:Refresh();
 	end
 	
+	local restore = g_EndGameRestore;
+	g_EndGameRestore = nil;
+	if(restore ~= nil) then
+		g_ReligionCompareRef = restore.ReligionCompareRef;
+		graphPanel.XRangeMinTurn = restore.XRangeMinTurn;
+		graphPanel.XRangeMaxTurn = restore.XRangeMaxTurn;
+		for i, checked in pairs(restore.LegendChecks) do
+			local graphLegend = graphPanel.GraphLegendsByPlayer[i];
+			if(graphLegend ~= nil) then
+				graphLegend.ShowHide:SetCheck(checked);
+			end
+		end
+		SetCurrentPanel(restore.PanelIndex);
+		SetCurrentGraphDataSet(restore.GraphDataSetType);
+		return;
+	end
+
 	SetCurrentPanel(1);
 
 	-- Get First Dataset Type
@@ -1767,6 +1789,23 @@ function ShowHideHandler( bIsHide )
 			Refresh();
 		end
 	else
+		if(g_bIsEndGame and g_ReplayInfo ~= nil and g_CurrentGraphDataSetType ~= nil) then
+			local graphPanel = Panels[2];
+			local legendChecks = {};
+			for i, graphLegend in pairs(graphPanel.GraphLegendsByPlayer) do
+				legendChecks[i] = graphLegend.ShowHide:IsChecked();
+			end
+			g_EndGameRestore = {
+				PanelIndex = CurrentPanelIndex,
+				GraphDataSetType = g_CurrentGraphDataSetType,
+				XRangeMinTurn = graphPanel.XRangeMinTurn,
+				-- A range that ran to the last turn keeps running to it if the game went on (DrawGraph clamps it)
+				XRangeMaxTurn = (graphPanel.XRangeMaxTurn ~= nil and graphPanel.XRangeMaxTurn == graphPanel.XRangeBoundsMax) and math.huge or graphPanel.XRangeMaxTurn,
+				ReligionCompareRef = g_ReligionCompareRef,
+				LegendChecks = legendChecks,
+			};
+		end
+
 		-- Dispose of temporary data.
 		-- NOTE: This is all hard-coded here but could probably be better architected.
 		-- Free Instances
