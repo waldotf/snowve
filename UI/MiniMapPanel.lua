@@ -560,6 +560,19 @@ Controls.ShowTimerSpeedButton:RegisterCheckHandler( function( bIsChecked )
 	LuaEvents.TimerSpeedButtonToggled( bIsChecked );
 end );
 
+-- Notification Click Guard checkbox: shows RightCurtainBlock, an invisible 100px
+-- strip down the right edge of the screen that consumes clicks, so a click that
+-- misses a notification icon does not land on the map. Same per-machine user
+-- data; unlike the others it is off unless it was switched on.
+local function IsNotificationClickGuardEnabled()
+	return g_StreamerUserData.GetValue( "bEnabledNotificationClickGuard" ) == 1;
+end
+
+Controls.NotificationClickGuard:RegisterCheckHandler( function( bIsChecked )
+	g_StreamerUserData.SetValue( "bEnabledNotificationClickGuard", bIsChecked and 1 or 0 );
+	Controls.RightCurtainBlock:SetHide( not bIsChecked );
+end );
+
 -- The hotkey manager button sits in the map options panel; close the panel when it opens the screen.
 Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function()
 	if not Controls.OptionsPanel:IsHidden() then
@@ -653,3 +666,5 @@ LayoutButtonColumn();
 Controls.ShowStreamerPanel:SetCheck( IsStreamerPanelEnabled() );
 Controls.ShowTimerSpeedButton:SetCheck( IsTimerSpeedButtonEnabled() );
 Controls.ShowSettlePlanPanel:SetCheck( IsSettlePlanPanelEnabled() );
+Controls.NotificationClickGuard:SetCheck( IsNotificationClickGuardEnabled() );
+Controls.RightCurtainBlock:SetHide( not IsNotificationClickGuardEnabled() );

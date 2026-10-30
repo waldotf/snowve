@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- edit: Turn Timer reset&pause for EUI & vanilla UI -->
-<!-- edit: notifications misclick protection for EUI & vanilla UI -->
+<!-- edit: notifications misclick protection for EUI & vanilla UI (off unless the Notification Click Guard map option is ticked) -->
 <Context ColorSet="Beige_Black_Alpha" Font="TwCenMT18" FontStyle="Shadow" >
 
-    <Grid Anchor="R,C" Size="100,Full" ID="RightCurtainBlock" ConsumeMouseButton="1" Color="0,0,0,0" />
+    <Grid Anchor="R,C" Size="100,Full" ID="RightCurtainBlock" ConsumeMouseButton="1" Color="0,0,0,0" Hidden="1" />
 
     <Instance Name="LegendKey">
         <Stack ID="Item" StackGrowth="Right" >
@@ -54,6 +54,8 @@
                 <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="1" ID="ShowStreamerPanel" String="TXT_KEY_SNOWVE_STREAMER_PANEL_OPTION" ToolTip="TXT_KEY_SNOWVE_STREAMER_PANEL_OPTION_TT" />
                 <!-- Shows/hides the turn timer speed text in the middle of the turn timer circle (drawn by UI/MPTurnPanel). -->
                 <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="1" ID="ShowTimerSpeedButton" String="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION" ToolTip="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION_TT" />
+                <!-- Shows/hides RightCurtainBlock, the invisible strip down the right edge that eats clicks missing a notification. Off unless ticked. -->
+                <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="NotificationClickGuard" String="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION" ToolTip="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION_TT" />
                 <Box Anchor="C,T" Size="210,1" Color="0,0,0,0" />
             </Stack>
         </Grid>

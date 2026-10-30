@@ -66,6 +66,16 @@
 			[COLOR_POSITIVE_TEXT]Timer Speed Button[ENDCOLOR][NEWLINE]Show the turn timer speed (1x, 1.5x, 2x...) in the middle of the turn timer circle. The host clicks it to speed the timer up. The setting is saved on this computer.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION"> 
+		<Text>
+			Notification Click Guard
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]Notification Click Guard[ENDCOLOR][NEWLINE]Block clicks on the map along the right edge of the screen, where the notifications are, so a click that misses a notification does not move or order a unit. The setting is saved on this computer.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_TITLE"> 
 		<Text>
 			HOTKEYS
