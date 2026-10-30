@@ -111,6 +111,33 @@ build-dll:
       $proj = 'CvGameCoreDLL_Expansion2'
 
       $vcbuild = 'C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\vcpackages\vcbuild.exe'
+
+      # The job is meant to run elevated (GitLab's docs), yet DISM /online got "Access is denied"
+      # (exit 5) in job 17618383898: the session's token lacks rights Windows servicing wants. So
+      # servicing and the VC++ install run as SYSTEM through a one-off scheduled task, which gets a
+      # full token. Prints the job's own integrity level (High = elevated) for the next diagnosis.
+      whoami /groups | Select-String 'Mandatory Label' | Out-Host
+      New-Item -ItemType Directory -Force C:\snowve-ci | Out-Null
+      function Invoke-AsSystem([string]$CommandLine, [string]$Log, [int]$TimeoutMin = 60) {
+        # Returns the command's exit code (-1 on timeout) and prints the tail of its output.
+        $name = 'snowve-ci-' + [guid]::NewGuid().ToString('N')
+        $action = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument "/c $CommandLine > $Log 2>&1"
+        $principal = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest
+        Register-ScheduledTask -TaskName $name -Action $action -Principal $principal | Out-Null
+        if (-not (Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue)) { Write-Host "Could not register a SYSTEM scheduled task for: $CommandLine"; return -2 }
+        Start-ScheduledTask -TaskName $name
+        $deadline = (Get-Date).AddMinutes($TimeoutMin)
+        do {
+          Start-Sleep -Seconds 5
+          $state = (Get-ScheduledTask -TaskName $name).State
+          $code = (Get-ScheduledTaskInfo -TaskName $name).LastTaskResult
+          # 267011 (0x41303): not run yet; 267009 (0x41301): running
+        } while (($state -eq 'Running' -or $code -eq 267011 -or $code -eq 267009) -and (Get-Date) -lt $deadline)
+        if ($state -eq 'Running') { Stop-ScheduledTask -TaskName $name; $code = -1 }
+        Unregister-ScheduledTask -TaskName $name -Confirm:$false
+        if (Test-Path -LiteralPath $Log) { Get-Content -LiteralPath $Log -Tail 40 | Out-Host }
+        return $code
+      }
       # A machine that already has VC++ 2008 (a self-hosted runner) skips steps 1 and 2.
       if (-not (Test-Path -LiteralPath $vcbuild)) {
         # --- 1. Get the VS2008 Express SP1 ISO (cached) and check it is the archived file ---
@@ -140,20 +167,23 @@ build-dll:
         # VC++ 2008 Express needs .NET Framework 3.5, which Windows Server 2022 only has as an optional
         # feature. GitHub's windows-2022 image (where Lekmod's CI installs this) ships with it on;
         # GitLab's does not, and setup.exe then fails with 1603. DISM pulls it from Windows Update.
-        dism.exe /online /enable-feature /featurename:NetFx3 /all /norestart /quiet
-        Write-Host ".NET Framework 3.5 (NetFx3) enable: DISM exit $LASTEXITCODE"
-        if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne 3010) { Write-Host "ERROR: could not enable .NET Framework 3.5 (DISM exit $LASTEXITCODE)"; exit 1 }
-        $p = Start-Process -FilePath C:\vs2008\VCExpress\setup.exe -ArgumentList '/q' -Wait -PassThru
-        Write-Host "VC++ 2008 Express setup exit code: $($p.ExitCode)"
+        $rc = Invoke-AsSystem 'dism.exe /online /enable-feature /featurename:NetFx3 /all /norestart' 'C:\snowve-ci\dism.log'
+        Write-Host ".NET Framework 3.5 (NetFx3) enable as SYSTEM: DISM exit $rc"
+        if ($rc -ne 0 -and $rc -ne 3010) {
+          Get-Content -LiteralPath C:\Windows\Logs\DISM\dism.log -Tail 60 -ErrorAction SilentlyContinue | Out-Host
+          Write-Host "ERROR: could not enable .NET Framework 3.5 (DISM exit $rc)"; exit 1
+        }
+        $rc = Invoke-AsSystem 'C:\vs2008\VCExpress\setup.exe /q' 'C:\snowve-ci\vcsetup.log'
+        Write-Host "VC++ 2008 Express setup exit code: $rc"
         if (-not (Test-Path -LiteralPath $vcbuild)) {
-          # VS2008 setup logs to %TEMP%\dd_*.txt: dd_error_* names the failing component, dd_install_*
-          # has the detail.
-          Get-ChildItem $env:TEMP -Filter 'dd_*' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | ForEach-Object {
+          # VS2008 setup logs to %TEMP%\dd_*.txt, SYSTEM's being C:\Windows\Temp: dd_error_* names the
+          # failing component, dd_install_* has the detail.
+          Get-ChildItem $env:TEMP, C:\Windows\Temp -Filter 'dd_*' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | ForEach-Object {
             Write-Host "===== $($_.Name) ====="
             $n = if ($_.Name -like 'dd_error*') { 200 } else { 40 }
             Get-Content -LiteralPath $_.FullName -Tail $n | Out-Host
           }
-          Write-Host "ERROR: Visual C++ 2008 Express did not install (no $vcbuild); setup exit $($p.ExitCode)"; exit 1
+          Write-Host "ERROR: Visual C++ 2008 Express did not install (no $vcbuild); setup exit $rc"; exit 1
         }
       }
 

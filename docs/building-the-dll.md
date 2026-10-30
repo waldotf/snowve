@@ -132,7 +132,8 @@ GitLab UI forces a rebuild without a source change. There is no runner to host.
   as admin). Downloads the Visual Studio 2008 Express SP1 ISO from the Internet Archive
   (`VS2008_ISO_URL`), cached between runs, refuses it unless size and SHA-1 match the archive.org
   listing, extracts it with 7-Zip, fails if any `setup.exe`/`.msi` under `VCExpress` has an
-  Authenticode `HashMismatch`, installs Visual C++ 2008 Express with `setup.exe /q`, then runs
+  Authenticode `HashMismatch`, enables .NET Framework 3.5 with DISM and installs Visual C++ 2008
+  Express with `setup.exe /q` (both as SYSTEM through a one-off scheduled task), then runs
   `vcbuild /rebuild CvGameCoreDLL_Expansion2.vcproj "Mod|Win32"` with `CL=/MP` (both vCPUs). This
   is Lekmod's GitHub CI (`EnormousApplePie/Lekmod`, `.github/workflows/ci.yaml`) ported to GitLab.
   Keeps `dll-out/` and `BuildLog.htm` as artifacts for 30 days, also on failure.
@@ -184,7 +185,13 @@ When it fails:
   (`%TEMP%\dd_*.txt`; `dd_error_*` names the failing component). The first run on GitLab's image
   failed with setup exit 1603 and no other output; GitLab's Windows Server 2022 image lacks the
   .NET Framework 3.5 feature that GitHub's (where Lekmod's CI installs the same ISO) has, so the
-  job now enables it with DISM first. If DISM fails, Windows Update was unreachable from the VM.
+  job now enables it with DISM first.
+- build-dll "could not enable .NET Framework 3.5": the job prints the tail of Windows' own
+  `dism.log`. Run straight from the job script, DISM failed with exit 5, "Access is denied" (job
+  17618383898), although GitLab says the job runs elevated; the job prints its integrity level
+  (`whoami /groups`, High = elevated) next to that. Since then DISM and `setup.exe` run as SYSTEM
+  through a scheduled task (`Invoke-AsSystem` in the script). Error 0x800f0954 or a source error
+  instead means Windows Update was unreachable from the VM.
 - A job that says "passed" without `dll-out/` holding both files is a script bug: GitLab feeds
   the PowerShell script on stdin, where `throw` only ends one statement and the job carries on
   to report success. Every failure in build-dll uses `Write-Host "ERROR: ..."; exit 1` for that
