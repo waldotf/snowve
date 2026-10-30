@@ -399,6 +399,16 @@
 			Clear every city spot and arrow {1_Name} placed, for the whole team.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT"> 
+		<Text>
+			Hide the city spots and arrows {1_Name} placed. Only on your screen: the team still sees them.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SHOW_TT"> 
+		<Text>
+			Show the city spots and arrows {1_Name} placed again.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION"> 
 		<Text>
 			Player Indicators panel

@@ -36,8 +36,12 @@
 -- rejoins gets them back from the teammates.
 --
 -- Player Indicators panel (top left of the screen): a header row with an icon over each count column, then one row per
--- player of the team with their civ symbol, name, the number of city spot marks and of arrows they set, and a Clear
--- button that clears both for the whole team. It is toggled by the "Player Indicators panel"
+-- player of the team with their civ symbol, name, the number of city spot marks and of arrows they set, a Clear
+-- button that clears both for the whole team, and an eye. Clicking the eye takes that player's marks and arrows off
+-- your own screen only (the eye and the name turn grey); clicking it again brings them back (white). Nothing is sent:
+-- they stay in tMarks/tArrows (still counted, kept in sync, still sent to a rejoining teammate). Not saved: after a
+-- reload everyone is shown. G treats a hidden mark or arrow end as an empty tile, so a press never removes something
+-- you cannot see (a press on a hidden mark sets your own mark there, replacing it for the team). It is toggled by the "Player Indicators panel"
 -- checkbox in the map options panel (MiniMapPanel.lua, LuaEvents.SnowveSettlePlanPanelToggled); the setting is saved per
 -- machine in the "SnowveData" user data as bEnabledSettlePlanPanel and is on unless switched off. The panel is
 -- hidden while there are no marks or arrows and while the city screen is open.
@@ -79,9 +83,10 @@ local ARROW_HEAD_HALF_WIDTH = 0.42;	-- in hex steps
 local ARROW_HEAD_DENSITY = 0.8;		-- head dot spacing as a fraction of the shaft's, so the head reads as solid
 local ARROW_PREVIEW_ALPHA = 0.6;
 
-local tMarks = {};		-- [ "x,y" ] = { X, Y, Setter, Target, Instance }
+local tMarks = {};		-- [ "x,y" ] = { X, Y, Setter, Target, Instance, Visible }
 local tFreeInstances = {};
-local tArrows = {};		-- [ "x1,y1,x2,y2" ] = { X1, Y1, X2, Y2, Setter, Graphic }
+local tArrows = {};		-- [ "x1,y1,x2,y2" ] = { X1, Y1, X2, Y2, Setter, Graphic }; Graphic is nil while hidden
+local tHiddenSetters = {};	-- [ iPlayer ] = true: hidden with the panel's eye, on this machine only
 local tFreeShadowDots = {};
 local tFreeFillDots = {};
 local bKeyHeld = false;
@@ -157,7 +162,9 @@ local function HighlightAllMarks( bOn )
 	bCityScreenOpen = not bOn;
 	if bOn then
 		for _, tMark in pairs( tMarks ) do
-			HighlightMark( tMark, true );
+			if tMark.Visible then
+				HighlightMark( tMark, true );
+			end
 		end
 	else
 		Events.ClearHexHighlightStyle( OUTLINE_STYLE );
@@ -177,6 +184,16 @@ local function CountMarks( iPlayer )
 	return iCount;
 end
 
+-- Puts a mark on the map or takes it off (the panel's eye); the mark itself is kept either way.
+local function SetMarkVisible( tMark, bVisible )
+	if tMark.Visible == bVisible then
+		return;
+	end
+	tMark.Visible = bVisible;
+	tMark.Instance.Anchor:SetHide( not bVisible );
+	HighlightMark( tMark, bVisible );
+end
+
 local function ShowMark( iX, iY, iSetter, iTarget )
 	local sKey = GetKey( iX, iY );
 	local tMark = tMarks[ sKey ];
@@ -188,13 +205,13 @@ local function ShowMark( iX, iY, iSetter, iTarget )
 		end
 		local a, b, c = GridToWorld( iX, iY );
 		tInstance.Anchor:SetWorldPositionVal( a, b, c );
-		tInstance.Anchor:SetHide( false );
-		tMark = { X = iX, Y = iY, Instance = tInstance };
+		tInstance.Anchor:SetHide( true );
+		tMark = { X = iX, Y = iY, Instance = tInstance, Visible = false };
 		tMarks[ sKey ] = tMark;
-		HighlightMark( tMark, true );
 	end
 	tMark.Setter = iSetter;
 	tMark.Target = iTarget;
+	SetMarkVisible( tMark, not tHiddenSetters[ iSetter ] );
 	local tInstance = tMark.Instance;
 	CivIconHookup( iTarget, 64, tInstance.CivIcon, tInstance.CivIconBG, tInstance.CivIconShadow, true, true, tInstance.CivIconHighlight );
 	local sToolTip;
@@ -220,7 +237,9 @@ local function HideMark( iX, iY )
 	local sKey = GetKey( iX, iY );
 	local tMark = tMarks[ sKey ];
 	if tMark ~= nil then
-		HighlightMark( tMark, false );
+		if tMark.Visible then
+			HighlightMark( tMark, false );
+		end
 		tMark.Instance.Anchor:SetHide( true );
 		table.insert( tFreeInstances, tMark.Instance );
 		tMarks[ sKey ] = nil;
@@ -360,8 +379,11 @@ local function ShowArrow( iX1, iY1, iX2, iY2, iSetter )
 	if tArrows[ sKey ] ~= nil or ( iX1 == iX2 and iY1 == iY2 ) or IsArrowTooLong( iX1, iY1, iX2, iY2 ) then
 		return;
 	end
-	tArrows[ sKey ] = { X1 = iX1, Y1 = iY1, X2 = iX2, Y2 = iY2, Setter = iSetter,
-		Graphic = BuildGraphic( iX1, iY1, iX2, iY2, iSetter, 1 ) };
+	local tGraphic = nil;
+	if not tHiddenSetters[ iSetter ] then
+		tGraphic = BuildGraphic( iX1, iY1, iX2, iY2, iSetter, 1 );
+	end
+	tArrows[ sKey ] = { X1 = iX1, Y1 = iY1, X2 = iX2, Y2 = iY2, Setter = iSetter, Graphic = tGraphic };
 	RefreshPanel();
 end
 
@@ -384,11 +406,11 @@ local function CountArrows( iPlayer )
 	return iCount;
 end
 
--- Keys of the arrows that start or end on x,y
+-- Keys of the arrows on your screen (not hidden) that start or end on x,y
 local function GetArrowsAt( iX, iY )
 	local tKeys = {};
 	for sKey, tArrow in pairs( tArrows ) do
-		if ( tArrow.X1 == iX and tArrow.Y1 == iY ) or ( tArrow.X2 == iX and tArrow.Y2 == iY ) then
+		if tArrow.Graphic ~= nil and ( ( tArrow.X1 == iX and tArrow.Y1 == iY ) or ( tArrow.X2 == iX and tArrow.Y2 == iY ) ) then
 			table.insert( tKeys, sKey );
 		end
 	end
@@ -417,6 +439,27 @@ local function ClearIndicatorsOf( iSetter, bSend )
 	end
 end
 
+-- The panel's eye: takes every mark and arrow iSetter set off your screen, or puts them back. Local only.
+local function SetSetterHidden( iSetter, bHidden )
+	tHiddenSetters[ iSetter ] = bHidden or nil;
+	for _, tMark in pairs( tMarks ) do
+		if tMark.Setter == iSetter then
+			SetMarkVisible( tMark, not bHidden );
+		end
+	end
+	for _, tArrow in pairs( tArrows ) do
+		if tArrow.Setter == iSetter then
+			if bHidden then
+				ReleaseGraphic( tArrow.Graphic );
+				tArrow.Graphic = nil;
+			elseif tArrow.Graphic == nil then
+				tArrow.Graphic = BuildGraphic( tArrow.X1, tArrow.Y1, tArrow.X2, tArrow.Y2, iSetter, 1 );
+			end
+		end
+	end
+	RefreshPanel();
+end
+
 local function HidePreview()
 	ReleaseGraphic( tPreview );
 	tPreview = nil;
@@ -427,6 +470,8 @@ end
 -- Player Indicators panel (see the top of the file)
 -------------------------------------------------
 local PANEL_PAD_Y = 34;		-- header row above the rows plus the bottom margin, see SnowveSettlePlans.xml
+local EYE_SHOWN_COLOR = Vector4( 1, 1, 1, 1 );			-- the eye is drawn white in SnowvePanelIcons.dds
+local EYE_HIDDEN_COLOR = Vector4( 0.45, 0.45, 0.45, 1 );
 local g_PanelUserData = Modding.OpenUserData( "SnowveData", 1 );
 local bPanelEnabled = g_PanelUserData.GetValue( "bEnabledSettlePlanPanel" ) ~= 0;
 local tPanelRows = {};		-- [ iPlayer ] = SpotRowInstance; built once per player and reused, never destroyed
@@ -476,6 +521,7 @@ local function GetPanelRow( iPlayer )
 		ContextPtr:BuildInstanceForControl( "SpotRowInstance", tRow, Controls.SpotPanelStack );
 		CivIconHookup( iPlayer, 32, tRow.CivIcon, tRow.CivIconBG, tRow.CivIconShadow, true, true );
 		tRow.ClearButton:RegisterCallback( Mouse.eLClick, function() ClearIndicatorsOf( iPlayer, true ); end );
+		tRow.HideButton:RegisterCallback( Mouse.eLClick, function() SetSetterHidden( iPlayer, not tHiddenSetters[ iPlayer ] ); end );
 		tPanelRows[ iPlayer ] = tRow;
 	end
 	return tRow;
@@ -496,12 +542,19 @@ RefreshPanel = function()
 		local tRow = GetPanelRow( iPlayer );
 		local iSpots, iArrows = CountMarks( iPlayer ), CountArrows( iPlayer );
 		local sName = GetPlayerName( iPlayer );
+		local bHidden = tHiddenSetters[ iPlayer ] == true;
 		tRow.Row:SetHide( false );
-		tRow.Name:SetText( sName );
+		if bHidden then
+			tRow.Name:SetText( "[COLOR_GREY]" .. sName .. "[ENDCOLOR]" );
+		else
+			tRow.Name:SetText( sName );
+		end
 		tRow.SpotCount:SetText( tostring( iSpots ) );
 		tRow.ArrowCount:SetText( tostring( iArrows ) );
 		tRow.ClearButton:SetDisabled( iSpots + iArrows == 0 );
 		tRow.ClearButton:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR_TT", sName ) );
+		tRow.HideEye:SetColor( bHidden and EYE_HIDDEN_COLOR or EYE_SHOWN_COLOR );
+		tRow.HideButton:SetToolTipString( Locale.ConvertTextKey( bHidden and "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SHOW_TT" or "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT", sName ) );
 	end
 	Controls.SpotPanelStack:CalculateSize();
 	Controls.SpotPanelStack:ReprocessAnchoring();
@@ -521,6 +574,11 @@ local function CycleMark( pPlot )
 	local sKey = GetKey( iX, iY );
 	local tMark = tMarks[ sKey ];
 	local iActive = Game.GetActivePlayer();
+	-- A mark you hid (the panel's eye) is not on your screen: the press acts as on an empty tile, so it sets your
+	-- own mark there instead of removing one you cannot see
+	if tMark ~= nil and not tMark.Visible then
+		tMark = nil;
+	end
 	-- Someone else's mark: the first press only clears it
 	local iNextTarget = nil;
 	if tMark == nil or tMark.Setter == iActive then
