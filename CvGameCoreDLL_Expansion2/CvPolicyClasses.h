@@ -177,6 +177,7 @@ public:
 	// snowve - Exploration finisher, Honor / Tradition / Fascism, Fascist Art
 	int GetHappinessPerImprovedSeaLuxury() const;
 	int GetHappinessPerNationalWonder() const;
+	int GetNationalWonderUnitProductionModifier() const;
 	UnitClassTypes GetGreatGeneralFreeUnitClass() const;
 	int GetProductionFromGarrison() const; // NQMP GJS - Military Caste
 	int GetPolicyBranchType() const;
@@ -407,6 +408,7 @@ private:
 	int m_iIdeologyPressureUnhappinessModifier;
 	int m_iHappinessPerImprovedSeaLuxury;
 	int m_iHappinessPerNationalWonder;
+	int m_iNationalWonderUnitProductionModifier;
 	UnitClassTypes m_eGreatGeneralFreeUnitClass;
 
 	int m_iProductionFromGarrison; // NQMP GJS - Military Caste
@@ -646,6 +648,7 @@ enum PolicyModifierType
 	POLICYMOD_INTERNAL_TRADE_GOLD_CHANGE, // NQMP GJS - Silk Road
 	POLICYMOD_HAPPINESS_PER_IMPROVED_SEA_LUXURY, // snowve - Exploration finisher
 	POLICYMOD_HAPPINESS_PER_NATIONAL_WONDER, // snowve - Honor / Tradition / Fascism
+	POLICYMOD_NATIONAL_WONDER_UNIT_PRODUCTION_MODIFIER, // snowve - Fascism
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

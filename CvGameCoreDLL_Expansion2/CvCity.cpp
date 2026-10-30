@@ -5486,6 +5486,16 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_UNIT_DOMAIN", iTempMod);
 	}
 
+	// National Wonders in this city (Fascism). This used to be BUILDING_FASCISM_NATIONAL_WONDER's
+	// Building_DomainProductionModifiers, stamped into the city by Lua for each National Wonder.
+	iTempMod = thisPlayer.GetPlayerPolicies()->GetNumericModifier(POLICYMOD_NATIONAL_WONDER_UNIT_PRODUCTION_MODIFIER);
+	if(iTempMod != 0)
+	{
+		iTempMod *= GetNumNationalWonders();
+		iMultiplier += iTempMod;
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_NATIONAL_WONDER_POLICY", iTempMod);
+	}
+
 	// UnitCombat class bonus
 	UnitCombatTypes eUnitCombatType = (UnitCombatTypes)(pkUnitInfo->GetUnitCombatType());
 	if(eUnitCombatType != NO_UNITCOMBAT)
@@ -9922,6 +9932,34 @@ int CvCity::GetLocalHappinessCap() const
 	}
 
 	return iLocalHappinessCap;
+}
+
+//	--------------------------------------------------------------------------------
+/// How many National Wonders stand in this city, counting the classes marked CountsAsNationalWonder
+/// (the same ones CvPlayer::GetNumNationalWonders counts across the empire)
+int CvCity::GetNumNationalWonders() const
+{
+	VALIDATE_OBJECT
+	const CvCivilizationInfo& kCivInfo = GET_PLAYER(getOwner()).getCivilizationInfo();
+	int iCount = 0;
+
+	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		const BuildingClassTypes eBuildingClass = static_cast<BuildingClassTypes>(iI);
+		CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo(eBuildingClass);
+		if(pkBuildingClassInfo == NULL || !pkBuildingClassInfo->isCountsAsNationalWonder())
+		{
+			continue;
+		}
+
+		const BuildingTypes eBuilding = (BuildingTypes)kCivInfo.getCivilizationBuildings(eBuildingClass);
+		if(eBuilding != NO_BUILDING)
+		{
+			iCount += GetCityBuildings()->GetNumBuilding(eBuilding);
+		}
+	}
+
+	return iCount;
 }
 
 //	--------------------------------------------------------------------------------

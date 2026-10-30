@@ -12546,8 +12546,10 @@ bool CvUnit::ignoreTerrainCost() const
 
 	// Autocracy: our Workers ignore terrain while we hold the branch. Read live off the current
 	// owner's policies so a Worker given away stops ignoring it, and the cheap test comes first
-	// because this sits in the movement cost path.
-	if(m_pUnitInfo->GetWorkRate() > 0 && GET_PLAYER(getOwner()).IsWorkerIgnoreTerrainCost())
+	// because this sits in the movement cost path. Workers by class, as the old promotion was:
+	// WorkRate alone also takes in Great People and combat units that build (Legion, Samurai, ...).
+	static const UnitClassTypes eWorkerClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_WORKER", true);
+	if(eWorkerClass != NO_UNITCLASS && getUnitClassType() == eWorkerClass && GET_PLAYER(getOwner()).IsWorkerIgnoreTerrainCost())
 	{
 		return true;
 	}

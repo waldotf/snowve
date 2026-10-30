@@ -38229,6 +38229,7 @@ Fruitstrike
 		<Row>
 			<ID>53</ID>
 			<Type>BUILDINGCLASS_OXFORD_UNIVERSITY</Type>
+			<CountsAsNationalWonder>true</CountsAsNationalWonder>
 			<Description>TXT_KEY_BUILDING_OXFORD_UNIVERSITY</Description>
 			<DefaultBuilding>BUILDING_OXFORD_UNIVERSITY</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
@@ -41451,17 +41452,19 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_FASCISM_NATIONAL_WONDER</BuildingType>
 			<DomainType>DOMAIN_LAND</DomainType>
-			<Modifier>5</Modifier>
+			<!-- Retired: the unit Production is now Policies.NationalWonderUnitProductionModifier (CvCity::getProductionModifier).
+			     Kept at 0 rather than deleted, like the building's Happiness. -->
+			<Modifier>0</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FASCISM_NATIONAL_WONDER</BuildingType>
 			<DomainType>DOMAIN_AIR</DomainType>
-			<Modifier>5</Modifier>
+			<Modifier>0</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FASCISM_NATIONAL_WONDER</BuildingType>
 			<DomainType>DOMAIN_SEA</DomainType>
-			<Modifier>5</Modifier>
+			<Modifier>0</Modifier>
 		</Row>
 	</Building_DomainProductionModifiers>
 
@@ -221002,6 +221005,8 @@ Fruitstrike
 		<Column name="HappinessPerImprovedSeaLuxury" type="INTEGER" default="0" />
 		<!-- Honor / Tradition / Fascism: global Happiness per National Wonder this player owns -->
 		<Column name="HappinessPerNationalWonder" type="INTEGER" default="0" />
+		<!-- Fascism: percent Production towards units in a city for each National Wonder in that city -->
+		<Column name="NationalWonderUnitProductionModifier" type="INTEGER" default="0" />
 		<!-- Fascist Art: unit class granted in the capital whenever a Great General is born -->
 		<Column name="GreatGeneralFreeUnitClass" type="text" default="NULL" />
 	</Table>
@@ -236740,6 +236745,7 @@ Fruitstrike
 			<ID>99</ID>
 			<Type>POLICY_FORTIFIED_BORDERS</Type>
 			<HappinessPerNationalWonder>2</HappinessPerNationalWonder>
+			<NationalWonderUnitProductionModifier>5</NationalWonderUnitProductionModifier>
 			<Description>TXT_KEY_POLICY_FORTIFIED_BORDERS</Description>
 			<Civilopedia>TXT_KEY_POLICY_FORTIFIED_BORDERS_TEXT</Civilopedia>
 			<Help>TXT_KEY_POLICY_FORTIFIED_BORDERS_HELP</Help>

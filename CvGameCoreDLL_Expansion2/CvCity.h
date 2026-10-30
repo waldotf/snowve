@@ -520,6 +520,7 @@ public:
 	int GetUncappedLocalHappiness() const;
 	int GetLocalHappinessCap() const;
 	int GetLocalHappinessFromReligion() const;
+	int GetNumNationalWonders() const;
 	int GetHappinessFromBuildings() const;
 	int GetBaseHappinessFromBuildings() const;
 	void ChangeBaseHappinessFromBuildings(int iChange);

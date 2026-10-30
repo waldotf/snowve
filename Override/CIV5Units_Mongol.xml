@@ -91,6 +91,11 @@
 			You are the last human player left in the game.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_PRODMOD_NATIONAL_WONDER_POLICY">
+		<Text>
+			[NEWLINE][ICON_BULLET]Modifier for National Wonders in this City: {1_Num}%
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_EDIT_MODE"> 
 		<Text>
 			[COLOR_YIELD_GOLD]Press any key...
