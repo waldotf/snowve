@@ -657,6 +657,23 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		GET_PLAYER(ePlayer).ChangeNumTimesOpenedDemographics(1);
 	}
 	else
+	// -9 -- the host stepped the turn timer speed (the button beside the Streamer Panel, UI/MPTurnPanel.lua).
+	// Only the host's client shows the button enabled; this end cannot tell who the host is.
+	if (iUnitID == -9) {
+		CvGame& kGame = GC.getGame();
+		kGame.CycleTurnTimerSpeed();
+		const int iPercent = kGame.GetTurnTimerSpeedPercent();
+		CvString strSpeed;
+		if (iPercent % 100 == 0) {
+			strSpeed.Format("%dx", iPercent / 100);
+		}
+		else {
+			strSpeed.Format("%d.%dx", iPercent / 100, (iPercent % 100) / 10);
+		}
+		DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_MISC_TURN_TIMER_SPEED", GET_PLAYER(ePlayer).getName(), strSpeed.c_str()).GetCString());
+		DLLUI->setDirty(GameData_DIRTY_BIT, true);
+	}
+	else
 	{
 		CvUnit* pkUnit = GET_PLAYER(ePlayer).getUnit(iUnitID);
 		GET_PLAYER(eMinor).DoDistanceGift(ePlayer, pkUnit);

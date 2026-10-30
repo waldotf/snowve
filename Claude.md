@@ -213,6 +213,11 @@ the open/close button, with hover tooltips added (policy names, belief descripti
 - It refreshes on `Events.SerialEventGameDataDirty`, which fires constantly, so
   `UpdateStreamerPanel` compares a signature of the text and only touches controls on a change.
 - Turn status per player is still shown by the scoreboard (`UI/UI/MPList.lua`).
+- Turn timer speed button (`TimerSpeedButton`, right of the panel, hidden without a turn timer): the host
+  clicks to cycle 1x, 1.5x, 2x, 4x, 8x, 16x; it is disabled for everyone else. The click is
+  `Network.SendGiftUnit(-1, -9)`, applied on every client in `CvDllNetMessageHandler::ResponseGiftUnit`
+  (like pause -7 and reset -1). `CvGame::doTurn` puts it back to 1x each turn. The DLL cannot tell who
+  the host is, so only the UI enforces host-only. Needs a DLL rebuild.
 
 ## City spot marks (UI/SnowveSettlePlans.lua + .xml)
 

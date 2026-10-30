@@ -559,8 +559,9 @@ public:
 
 	void updateTurnTimer();
 	bool hasTurnTimerExpired(PlayerTypes playerID);
-	bool IsWaitingOnLastHumanPlayer() const;
-	float UpdateLastPlayerTurnTimerAcceleration(float fTimerReading);
+	int GetTurnTimerSpeedPercent() const;
+	void CycleTurnTimerSpeed();
+	float UpdateTurnTimerSpeedAcceleration(float fTimerReading);
 	void TurnTimerSync(float fCurTurnTime, float fTurnStartTime);
 	void GetTurnTimerData(float& fCurTurnTime, float& fTurnStartTime);
 
@@ -583,10 +584,12 @@ public:
 	FTimer  m_curTurnTimer;
 	FTimer  m_timeSinceGameTurnStart;		//time since game turn started for human players
 	float	m_fCurrentTurnTimerPauseDelta;
-	// Extra elapsed time handed to the turn timer because everyone but one player
-	// is done, and the reading it was last accrued against (GAMEOPTION_LAST_PLAYER_DOUBLE_TIMER)
-	float	m_fLastPlayerTurnTimerAcceleration;
+	// Extra elapsed time handed to the turn timer by the host-set timer speed, the reading
+	// it was last accrued against, and the speed (index into TURN_TIMER_SPEED_PERCENTS,
+	// back to 0 every turn). Not saved: a loaded game starts its turn at normal speed.
+	float	m_fTurnTimerSpeedAcceleration;
 	float	m_fLastTurnTimerReading;
+	int		m_iTurnTimerSpeedIndex;
 	bool m_bIsPaused;
 
 	bool AnyoneHasBuildingClass(BuildingClassTypes iBuildingClassType) const;

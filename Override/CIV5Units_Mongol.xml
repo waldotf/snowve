@@ -26,6 +26,21 @@
 			The Turn Timer has been unpaused by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_MISC_TURN_TIMER_SPEED"> 
+		<Text>
+			The Turn Timer speed has been set to [COLOR_POSITIVE_TEXT]{2_Speed}[ENDCOLOR] by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TURN_TIMER_SPEED_HOST_TT"> 
+		<Text>
+			[COLOR_YELLOW]Turn Timer Speed: {1_Speed}[ENDCOLOR][NEWLINE]Click to make the turn timer run faster (1x, 1.5x, 2x, 4x, 8x, 16x, then back to 1x), so a long timer does not leave everyone waiting on one player. Every turn starts at 1x.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TURN_TIMER_SPEED_TT"> 
+		<Text>
+			[COLOR_YELLOW]Turn Timer Speed: {1_Speed}[ENDCOLOR][NEWLINE]How fast the turn timer is running. Only the host can change it, and every turn starts at 1x.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_RESET_TURN_TIMER"> 
 		<Text>
 			[COLOR_YIELD_FOOD]Left-click:[ENDCOLOR] Pause/Unpause the Turn Timer[NEWLINE][COLOR_YIELD_FOOD]Right-click:[ENDCOLOR] Reset the Turn Timer
@@ -116496,12 +116511,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP">
 			<Text>Units on Snow take 80 damage at the start of their turn, until their team discovers Biology. This can kill an already damaged unit.</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_GAME_OPTION_LAST_PLAYER_DOUBLE_TIMER">
-			<Text>Slowpokes</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_GAME_OPTION_LAST_PLAYER_DOUBLE_TIMER_HELP">
-			<Text>Once every human player but one has ended their turn, the turn timer runs twice as fast, so a long timer set for holding a policy does not leave everyone waiting on one player. Pause the game if the last player needs the full time.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_BOER_WORKER">
 			<Text>Trekboer</Text>
