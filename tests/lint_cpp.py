@@ -58,6 +58,17 @@ from collections import namedtuple
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DLL_DIR = os.path.join(REPO_ROOT, "CvGameCoreDLL_Expansion2")
+# The Civ V SDK dependency trees committed inside DLL_DIR for the CI build (headers for the
+# prebuilt Firaxis .lib files, copied from Lekmod). Not snowve code: never linted, and kept
+# out of the context, since their declarations are defined in .lib files the checks cannot
+# see and Lekmod's FirePlace headers test flags (AUI_WARNING_FIXES) snowve never defines.
+VENDORED_SDK_DIRS = ("CvWorldBuilderMap", "CvGameCoreDLLUtil", "CvLocalization",
+                     "CvGameDatabase", "FirePlace", "ThirdPartyLibs")
+
+
+def is_vendored(path):
+    rel = os.path.relpath(os.path.abspath(path), DLL_DIR).replace(os.sep, "/")
+    return rel.split("/", 1)[0] in VENDORED_SDK_DIRS
 
 # `const` is not here: `char* const kFoo = ...` declares kFoo after a const.
 _KEYWORDS = (r"return|if|while|for|switch|case|else|sizeof|delete|new|throw|do"
@@ -411,7 +422,9 @@ class Context(object):
 
 def build_context(paths_for_xml=True):
     sources = {}
-    for root, _dirs, files in os.walk(DLL_DIR):
+    for root, dirs, files in os.walk(DLL_DIR):
+        if root == DLL_DIR:
+            dirs[:] = [d for d in dirs if d not in VENDORED_SDK_DIRS]
         for f in files:
             if f.endswith((".cpp", ".h", ".hpp", ".inl")):
                 p = os.path.join(root, f)
@@ -1122,7 +1135,7 @@ def _cpp_paths(names):
         rel = rel.strip()
         if rel.endswith((".cpp", ".h", ".hpp", ".inl")):
             p = os.path.normpath(os.path.join(REPO_ROOT, rel))
-            if os.path.exists(p):
+            if os.path.exists(p) and not is_vendored(p):
                 files.append(p)
     return files
 
@@ -1182,7 +1195,7 @@ def main(argv):
     else:
         explicit = [a for a in argv if not a.startswith("-")]
         if explicit:
-            targets = [os.path.abspath(a) for a in explicit]
+            targets = [os.path.abspath(a) for a in explicit if not is_vendored(a)]
         else:
             targets = sorted(ctx.sources.keys())
 
