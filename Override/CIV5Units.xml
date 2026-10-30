@@ -49395,11 +49395,6 @@ Fruitstrike
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_MC_TONGAN_MALAE</BuildingType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_IRISH_PUB</BuildingType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>3</Yield>

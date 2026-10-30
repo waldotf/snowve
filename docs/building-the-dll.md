@@ -10,11 +10,14 @@ The DLL cannot be compiled from a Cowork session (no MSVC, and the shell runs in
 a Linux VM). Every C++ change sits inert until someone builds it here. Worse, a
 plain compile error can sit in HEAD unnoticed -- `nVersion` in `CvPlayer::Read`
 did exactly that. `tests/lint_cpp.py` is a stand-in; an actual build is the real gate.
+GitLab CI now builds every push to `snowve-dev` that touches the DLL source (see "CI
+pipeline" below), so a compile error shows up as a failed pipeline.
 
 ## What the project needs (verified)
 
 `CvGameCoreDLL_Expansion2.vcxproj` and friends reference six dependency trees
-through `$(SolutionDir)`, and **none of them are in this repo**:
+through `$(SolutionDir)`. They are committed inside `CvGameCoreDLL_Expansion2/`, which is
+`$(SolutionDir)` when the `.vcproj` is built on its own (no `.sln`):
 
     CvWorldBuilderMap\      CvGameCoreDLLUtil\    CvLocalization\
     CvGameDatabase\         FirePlace\            ThirdPartyLibs\Lua51\
@@ -24,9 +27,14 @@ Each supplies headers (`\include\`) and a prebuilt Win32 import library
 `CvLocalizationWin32.lib`, `CvGameDatabaseWin32.lib`, `FireWorksWin32.lib`,
 `FLuaWin32.lib`, `lua51_Win32.lib`, plus `winmm.lib`.
 
-They ship with the **Sid Meier's Civilization V SDK**: Steam -> Library -> filter
-to Tools -> "Sid Meier's Civilization V SDK" -> install. It lays down a
-`CvGameCoreSource` tree containing those six folders and a solution.
+They ship with the **Sid Meier's Civilization V SDK** (Steam -> Library -> Tools ->
+"Sid Meier's Civilization V SDK", under `CvGameCoreSource`). The committed copies came from
+Lekmod (`EnormousApplePie/Lekmod` at 201df6c5, `LEKMOD_DLL/CvGameCoreDLL_Expansion2/`, where they
+sit in the same place and its CI builds against them), because the Steam SDK could not be read
+from the session that added them. They are not byte-identical to Vox Populi's copies
+(`LoneGazebo/Community-Patch-DLL`): several headers and `CvLocalizationWin32.lib` differ. Both
+mods ship DLLs built against their own copy. If a build ever fails inside one of these
+headers, diff it against the Steam SDK's `CvGameCoreSource` first.
 
 Other verified settings:
 
@@ -57,29 +65,27 @@ plain `.vcxproj` is the retargeted one: v120, i.e. it builds with VS2013's own
 compiler and needs no VS2008 at all. (Its `OutDir` still says `VS2008_`; that is
 a copy-paste leftover, harmless.)
 
-Prefer the plain `.vcxproj` + VS2013 unless you have a reason not to. Civ5
-shipped built with VC9, so v90 is the most conservative choice for ABI
-compatibility, but the v120 variant exists in this repo because someone already
-made it work.
+Use the native `.vcproj` with VC9 (VS2008 SP1, Express is enough). That is what the
+shipped DLL is (PE linker 9.0, imports MSVCR90/MSVCP90, embedded VC90 CRT manifest), what
+the CI builds, and what Lekmod builds: its `vs2012` project is also `v90`, so "compiles in
+2012" there means the 2012 IDE driving the 2008 compiler. The v120 `.vcxproj` here has never
+been shown to produce a working DLL.
 
 ## Steps
 
-1. Install the Civilization V SDK from Steam Tools (above). Note where it puts
-   `CvGameCoreSource` -- **confirm** the path.
-2. Install Visual Studio matching your chosen toolset (VS2013 for the plain
-   `.vcxproj`; otherwise VS2008 SP1, optionally hosted in a newer IDE).
-3. Put this repo's `CvGameCoreDLL_Expansion2` folder **as a sibling of the six
-   dependency folders**, so `$(SolutionDir)` resolves. Either:
-   - copy/symlink it into the SDK tree, or
-   - create a `.sln` in the SDK root that references
-     `<snowve>\CvGameCoreDLL_Expansion2\CvGameCoreDLL_Expansion2.vcxproj`.
-   There is no `.sln` in this repo, so one has to come from the SDK or be made.
-   A directory symlink avoids keeping two copies of the source:
-   `mklink /D "<SDK>\CvGameCoreDLL_Expansion2" "<snowve>\CvGameCoreDLL_Expansion2"`
-4. Build configuration `Mod`, platform `Win32`.
-5. Copy `BuildOutput\...\CvGameCore_Expansion2.dll` over the copy in this repo's
+Usually unnecessary now: the CI pipeline below builds and commits the DLL. By hand:
+
+1. Install Visual C++ 2008 with SP1 (Express is enough: the CI installs the Express SP1 ISO
+   from the Internet Archive, see `VS2008_ISO_URL` in `.gitlab-ci.yml`).
+2. Build the `.vcproj` on its own, so `$(SolutionDir)` is `CvGameCoreDLL_Expansion2\` and the
+   committed SDK folders resolve: open it in VS2008, or from a VS2008 command prompt run
+   `vcbuild /rebuild CvGameCoreDLL_Expansion2.vcproj "Mod|Win32"` (the CI's command). A
+   machine that kept its own SDK copies inside `CvGameCoreDLL_Expansion2\` must move them
+   aside before pulling, or git refuses to overwrite the untracked files.
+3. The output is in `CvGameCoreDLL_Expansion2\BuildOutput\VS2008_ModWin32\`.
+4. Copy `BuildOutput\...\CvGameCore_Expansion2.dll` over the copy in this repo's
    root, replacing it. Keep the old one until the new build is known good.
-6. Launch and check a variant actually behaves (Secret Societies is pure Lua and
+5. Launch and check a variant actually behaves (Secret Societies is pure Lua and
    proves nothing here -- use e.g. Expansionism, whose Settler/Worker costs are
    easy to eyeball).
 
@@ -111,116 +117,87 @@ See `docs/sentry-monitoring.md` for what the DLL actually reports and why.
 ## CI pipeline (`.gitlab-ci.yml`)
 
 A push to `snowve-dev` that changes anything under `CvGameCoreDLL_Expansion2/` rebuilds the DLL
-and PDB, and if they differ from the ones on the branch, commits both back to `snowve-dev` as
-`recompile dll` (authored as whoever pushed, body naming the pipeline and the source commit),
-then uploads the symbols to Sentry. "Run pipeline" on `snowve-dev` in the GitLab UI forces a
-rebuild without a source change.
+and PDB on GitLab's hosted runners. If they differ from the ones on the branch, it commits both
+back to `snowve-dev` as `recompile dll`, authored as whoever pushed, with the pipeline and source
+commit in the body. Then it uploads the symbols to Sentry. "Run pipeline" on `snowve-dev` in the
+GitLab UI forces a rebuild without a source change. There is no runner to host.
 
-- **build-dll** copies the SDK trees into `CvGameCoreDLL_Expansion2\` (the layout the last local
-  `BuildLog.htm` shows, since `vcbuild` on a bare `.vcproj` makes `$(SolutionDir)` the project
-  folder), runs `vcbuild /rebuild CvGameCoreDLL_Expansion2.vcproj "Mod|Win32"`, and keeps
-  `dll-out/` plus `BuildLog.htm` as job artifacts for 30 days (also on failure).
-- **commit-dll** builds the commit in a scratch index on top of the current branch tip, so it
-  never rewrites line endings or touches the checkout, and pushes it with `-o ci.skip`. That
-  commit only changes the two root binaries, so it never matches the job rules anyway. If
-  `snowve-dev` already has newer DLL source than the pipeline built, it commits nothing: the
-  newer push has its own pipeline. Rejected pushes retry 3 times on the new tip; a
-  `resource_group` keeps two pipelines from committing at once.
-- **upload-pdb** runs `sentry-cli debug-files upload --wait dll-out` (PDB and DLL; see "After every
-  build" above for why). It only exists when `SENTRY_AUTH_TOKEN` is set, and is
-  `allow_failure`, so a failed upload marks the pipeline "passed with warnings" without
-  undoing the commit. To redo one by hand, download `dll-out/` from that pipeline's build-dll
-  job and run the same command.
+- **checks** (hosted Linux, `python:3.12-slim`, about a minute). Runs the repo's checkers over the
+  whole tree: `lint_cpp.py` and its self-test, `check_skipped_hooks.py` and its self-test,
+  `luacheck_blocks.py` on every `.lua`, and `verify_xml.py`. The job passes only if all of them do,
+  and its log ends with a PASS/FAIL line per checker. It runs on any push that touches the DLL
+  source, Lua, XML, `tests/` or this file, on every branch that has `.gitlab-ci.yml`. build-dll
+  waits for it (`needs`, optional), so a failed check stops the pipeline before the Windows build.
+- **build-dll** (hosted Windows VM, `saas-windows-medium-amd64`, 2 vCPU, fresh each run, job runs
+  as admin). Downloads the Visual Studio 2008 Express SP1 ISO from the Internet Archive
+  (`VS2008_ISO_URL`), cached between runs, refuses it unless size and SHA-1 match the archive.org
+  listing, extracts it with 7-Zip, fails if any `setup.exe`/`.msi` under `VCExpress` has an
+  Authenticode `HashMismatch`, installs Visual C++ 2008 Express with `setup.exe /q`, then runs
+  `vcbuild /rebuild CvGameCoreDLL_Expansion2.vcproj "Mod|Win32"` with `CL=/MP` (both vCPUs). This
+  is Lekmod's GitHub CI (`EnormousApplePie/Lekmod`, `.github/workflows/ci.yaml`) ported to GitLab.
+  Keeps `dll-out/` and `BuildLog.htm` as artifacts for 30 days, also on failure.
+- **commit-dll** (hosted Linux, `alpine`). Builds the commit in a scratch index on top of the
+  current branch tip (plumbing only: the checkout's line endings are never involved) and pushes
+  with `-o ci.skip`. That commit only changes the two root binaries, so it never matches the job
+  rules anyway. If `snowve-dev` already has newer DLL source than the pipeline built, it commits
+  nothing: the newer push has its own pipeline. Rejected pushes retry 3 times on the new tip; a
+  `resource_group` keeps two pipelines from committing at once. Tested against a scratch repo
+  (new build, identical build, superseded build, branch moved before push).
+- **upload-pdb** (hosted Linux, `getsentry/sentry-cli`). `sentry-cli debug-files upload --wait
+  dll-out` (PDB and DLL; see "After every build" above). Only exists when `SENTRY_AUTH_TOKEN` is
+  set, and is `allow_failure`, so a failed upload marks the pipeline "passed with warnings"
+  without undoing the commit. To redo one by hand, download `dll-out/` from that pipeline's
+  build-dll job and run the same command.
 - The linker stamps a timestamp into every build, so a rebuild always differs and always
-  commits. Pull before committing a hand-built DLL, or better, stop committing them by hand
-  on `snowve-dev`: two DLL commits from different builds conflict on the binaries.
+  commits. Pull before committing a hand-built DLL, or better, stop committing them by hand on
+  `snowve-dev`: two DLL commits from different builds conflict on the binaries.
 
-### Runner setup (once)
+**Cost.** Hosted runners draw on the namespace's monthly compute minutes; on GitLab Free that
+is 400 a month, and a Windows minute costs the same as a Linux one. Expect a build to take
+roughly 25-40 minutes (about 5 to provision the VM, a few to install VC++ 2008, the rest
+compiling), so about 10-15 DLL builds a month before minutes have to be bought. Those
+timings are an estimate until the first runs; check the job durations. Hosted Windows
+runners are a GitLab Beta: jobs can sit in pending for a while and the fleet is
+occasionally down for maintenance.
 
-GitLab's hosted Windows runners have no VC++ 2008 compiler and no Civ V SDK, so the jobs run on
-a self-hosted runner: a Windows PC that can already build the DLL. Jobs wait as "pending"
-while that PC is off and start when it comes back.
+### Setup (once)
 
-**Which PC.** The one with Visual Studio 2008 installed: in practice whoever builds the DLL
-by hand today (the hand-built `dll recompilation` commits on `snowve-dev` came from Ashwin's
-PC). Having the SDK is not enough. Checked 2026-10-29 on Graeme's PC: SDK at the default path,
-Git, Visual Studio 2022 and VS2010 leftovers, but no `Microsoft Visual Studio 9.0` folder, so no
-`vcbuild.exe`, and the runner was not set up there. Visual Studio 2022 (or 2013) cannot stand
-in without a project and toolset change: the SDK's prebuilt Firaxis `.lib` files and the
-shipped DLL are VC9 (linker 9.0, MSVCR90), and mixing CRTs is the LNK2038 / runtime-crash risk
-described under "Known unknowns" below. VS2008 is no longer downloadable from Microsoft, so
-a PC without it needs an existing installer or ISO.
-
-1. **Check the PC** before installing anything. In PowerShell:
-
-       Test-Path 'C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\vcpackages\vcbuild.exe'
-       $sdk = "C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource"
-       'CvWorldBuilderMap','CvGameCoreDLLUtil','CvLocalization','CvGameDatabase','FirePlace','ThirdPartyLibs' | % { "$_ " + (Test-Path "$sdk\$_") }
-       git --version
-
-   Every check should say `True`, and Git should print a version. If VS2008 or the SDK live elsewhere,
-   for example on another drive or copied inside a local `CvGameCoreDLL_Expansion2` folder,
-   note the paths for `VCBUILD` / `CIV5_SDK_DIR` in step 5. A `False` for `vcbuild.exe` means
-   this is the wrong PC for the runner.
-2. **Create the runner in GitLab.** Project > Settings > CI/CD > Runners > New project runner:
-   platform Windows, tag `civ5-dll` (the only tag the jobs ask for), "Run untagged jobs" off so
-   the PC takes nothing else. Tick "Protected" only if `snowve-dev` is a protected branch (it
-   then runs jobs from protected branches only; on an unprotected branch the jobs would stay
-   pending). A full VC9 rebuild is single-threaded: if build-dll hits the 1 hour default job
-   timeout, raise "Maximum job timeout" there. Create it and copy the `glrt-...`
-   token from the next page. Create the runner while signed in on the PC that will host it and
-   paste the token straight into the register command; a token pasted anywhere else (a chat, a
-   ticket) lets whoever reads it register their own machine and receive this project's CI
-   variables, so delete that runner and make a new one.
-3. **Install and register** in an administrator PowerShell:
-
-       New-Item -ItemType Directory -Force C:\GitLab-Runner | Out-Null
-       Invoke-WebRequest https://s3.dualstack.us-east-1.amazonaws.com/gitlab-runner-downloads/latest/binaries/gitlab-runner-windows-amd64.exe -OutFile C:\GitLab-Runner\gitlab-runner.exe
-       cd C:\GitLab-Runner
-       .\gitlab-runner.exe register --non-interactive --url https://gitlab.com --token glrt-PASTE-TOKEN --executor shell --shell powershell --description civ5-dll
-       .\gitlab-runner.exe install
-       .\gitlab-runner.exe start
-
-   `--shell powershell` is Windows PowerShell 5.1, which every Windows has; new registrations
-   otherwise default to `pwsh` (PowerShell 7), which jobs fail on if it is not installed. The
-   job scripts work in both. Use your GitLab's URL if it is not gitlab.com. `install` runs the
-   service as the Local System account, which sees only the system PATH and the system Git
-   config; if VS2008 or the SDK sit under your user profile, install as your user instead:
-   `.\gitlab-runner.exe install --user ".\YOURNAME" --password "..."`. GitLab recommends
-   making `C:\GitLab-Runner` writable by administrators only, since the service runs
-   whatever is in it. The runner should show as online (green) on the Runners page.
-4. **Install sentry-cli** where the pipeline looks for it (`SENTRY_CLI`):
-
-       Invoke-WebRequest https://github.com/getsentry/sentry-cli/releases/latest/download/sentry-cli-Windows-x86_64.exe -OutFile C:\GitLab-Runner\sentry-cli.exe
-       C:\GitLab-Runner\sentry-cli.exe --version
-
-5. **Add the CI/CD variables.** Settings > CI/CD > Variables. Mark the tokens Masked; tick
-   Protected only if `snowve-dev` is a protected branch, since protected variables are not
-   passed to jobs on unprotected branches (commit-dll then fails, and upload-pdb vanishes).
+1. Push `snowve-dev` (with `.gitlab-ci.yml`) to GitLab. Hosted runners are on by default
+   (Settings > CI/CD > Runners > "Instance runners"); GitLab may ask you to verify your account
+   before a Free namespace can use them.
+2. Settings > CI/CD > Variables. Mark the tokens Masked; tick Protected only if `snowve-dev` is a
+   protected branch, since protected variables are not passed to jobs on unprotected branches
+   (commit-dll then fails, and upload-pdb vanishes).
    - `DLL_PUSH_TOKEN`: Settings > Access tokens > Add new token, scope `write_repository`, a role
      that may push to `snowve-dev` (Settings > Repository > Protected branches). The job token
      cannot push. Note its expiry date: commit-dll fails with a 403 once it lapses.
    - `SENTRY_AUTH_TOKEN`: an organization token from
      https://snowve.sentry.io/settings/auth-tokens/ (org `snowve`, project `snowve`).
-   - Only if the PC differs from the defaults in `.gitlab-ci.yml`: `CIV5_SDK_DIR` (e.g. a machine
-     that keeps the six folders inside its own `CvGameCoreDLL_Expansion2` folder), `VCBUILD`,
-     `SENTRY_CLI`.
-6. **Test it.** With `.gitlab-ci.yml` pushed to GitLab: Build > Pipelines > Run pipeline, branch
-   `snowve-dev`. Expect build-dll, then commit-dll printing `Pushed <sha> to snowve-dev.`, then
-   upload-pdb. Pull, and check Sentry > Settings > Projects > snowve > Debug Files lists the
-   new PDB.
+3. Build > Pipelines > Run pipeline, branch `snowve-dev`. Expect build-dll, then commit-dll
+   printing `Pushed <sha> to snowve-dev.`, then upload-pdb. Pull, and check Sentry > Settings >
+   Projects > snowve > Debug Files lists the new PDB.
 
 When it fails:
-- Job stuck in pending: the PC is off, the service is stopped (`.\gitlab-runner.exe status`),
-  or the runner lacks the `civ5-dll` tag.
-- `pwsh` not found: set `shell = "powershell"` in `C:\GitLab-Runner\config.toml`, then
-  `.\gitlab-runner.exe restart`.
-- build-dll `Cannot open include file`: the SDK folders were not found where `$(SolutionDir)`
-  points. Open `BuildLog.htm` from the job's artifacts and compare its `/I` paths with
-  `CIV5_SDK_DIR`.
-- commit-dll 403 or "not allowed to push": the token's role cannot push to the protected
-  branch, or it has expired.
-- Runner service logs are in the Windows Event Log under the source `gitlab-runner`.
+- build-dll "ISO size/SHA-1 do not match": archive.org served something else (an error page,
+  a truncated file) or the archived file changed. Do not just update the hash; find out why.
+- build-dll "Visual C++ 2008 Express did not install": the job prints VS setup's own logs
+  (`%TEMP%\dd_*.txt`; `dd_error_*` names the failing component). The first run on GitLab's image
+  failed with setup exit 1603 and no other output; GitLab's Windows Server 2022 image lacks the
+  .NET Framework 3.5 feature that GitHub's (where Lekmod's CI installs the same ISO) has, so the
+  job now enables it with DISM first. If DISM fails, Windows Update was unreachable from the VM.
+- A job that says "passed" without `dll-out/` holding both files is a script bug: GitLab feeds
+  the PowerShell script on stdin, where `throw` only ends one statement and the job carries on
+  to report success. Every failure in build-dll uses `Write-Host "ERROR: ..."; exit 1` for that
+  reason; keep it that way.
+- build-dll compile or link errors: open `BuildLog.htm` from the job's artifacts. Express ships
+  the Windows SDK 6.0A headers and libraries, which have `winhttp.h` and `DbgHelp.h`.
+- commit-dll 403 or "not allowed to push": the token's role cannot push to the protected branch,
+  or the token has expired.
+
+A self-hosted runner is still possible (it costs no compute minutes): register a Windows
+runner with the shell executor and the `saas-windows-medium-amd64` tag replaced by its own tag
+in `build-dll`. On a machine that already has VC++ 2008 (`vcbuild.exe` at the default path)
+the job skips the ISO download and install.
 
 ## Before the first build
 

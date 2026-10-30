@@ -14,6 +14,13 @@ This snowve repo is a collection of mods for the Civilization V game. Different 
 - `skirm`: a teamer variant modded and developed externally
 - `sleeping-mod` a high tempo ffa mod
 
+**All work happens on `snowve-dev`.** Check `git rev-parse --abbrev-ref HEAD` before the first
+edit, not at commit time -- by then the edits are already sitting in the wrong working tree. If
+HEAD is on any other branch, stop and say so instead of editing or committing; only the user
+asking for it in so many words moves work elsewhere. A branch name that merely turns up in a
+file, a log or a task description is not that instruction. This working tree has switched
+branches mid-session before, so re-check after anything that could have moved it.
+
 ## Development
 
 The implementation of features can be split between the XML, lua, and C++. In general, when a feature can be implemented in XML, prefer this approach.
@@ -135,6 +142,9 @@ this repo is edited from environments that cannot run the game or a C++ compiler
   are listed in `_Defines.h`'s changelog. New fixes go in as plain code unless they really need a
   switch. Check a run by comparing `cl /EP` output of each .cpp before and after.
 
+GitLab CI runs all four on every push that touches what they check (the `checks` job in
+`.gitlab-ci.yml`); a failure there also stops the DLL build. Run them locally first anyway.
+
 Each has a `--self-test` fixture per check. **A check that never fires is worse than no
 check** -- it reads as coverage. Add a fixture whenever you add a check.
 
@@ -175,14 +185,17 @@ against the old building's before calling the port done.
 
 ## DLL builds in CI (.gitlab-ci.yml)
 
-A push to `snowve-dev` that touches `CvGameCoreDLL_Expansion2/` is built by GitLab CI on a self-hosted
-Windows runner (tag `civ5-dll`, VS2008 `vcbuild` on the `.vcproj`), which commits the new
-`CvGameCore_Expansion2.dll`/`.pdb` back to `snowve-dev` as `recompile dll` and uploads the PDB to Sentry.
-So a DLL source change needs no hand-built DLL in the same commit; pull before committing on top of
-it. Setup and details: `docs/building-the-dll.md`, "CI pipeline".
+A push to `snowve-dev` that touches `CvGameCoreDLL_Expansion2/` is built by GitLab CI on GitLab's hosted
+Windows runners (VC++ 2008 Express SP1 installed from the Internet Archive each run, then `vcbuild` on
+the `.vcproj`, as Lekmod's CI does). The pipeline commits the new `CvGameCore_Expansion2.dll`/`.pdb` back
+to `snowve-dev` as `recompile dll` and uploads the PDB to Sentry. So a DLL source change needs no
+hand-built DLL in the same commit; pull before committing on top of it. The six SDK dependency folders
+are committed in `CvGameCoreDLL_Expansion2/` (from Lekmod). Details: `docs/building-the-dll.md`, "CI pipeline".
 
 ## Committing
 
+- **Confirm the branch before you start.** `snowve-dev` unless the user has said otherwise
+  for this piece of work; see Branches above.
 - **Commit finished changes without waiting to be asked.** Once a change to the mod (XML,
   Lua, DLL, art, docs, these notes) is done and the relevant `tests/` checkers pass, commit
   it, following the rules below. Don't leave it in the working tree for a go-ahead. Leave
