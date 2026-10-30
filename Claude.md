@@ -186,7 +186,11 @@ check** -- it reads as coverage. Add a fixture whenever you add a check.
 `CvPlot.h` declares `CvCity* getOwningCity() const`, but stock Firaxis never defined it, so any
 call compiles cleanly and then fails at link with LNK2001/LNK2019 "unresolved external symbol
 CvPlot::getOwningCity". This has broken the build twice (b078593c Quebec borders, 4f21b4d7 the
-Cabane's Lumbermill check). Use `getWorkingCity()`, which returns the city a tile belongs to.
+Cabane's Lumbermill check). Pick the replacement by what "the tile's city" means:
+`GetCityPurchaseID()` is the city that acquired the tile (founding, border growth, purchase; `-1` if none) and
+stays put; `getWorkingCity()` is the city allowed to work it, nearest city by default, and moves when the player
+hands the tile to an overlapping city. The Cabane used `getWorkingCity()` at first and could only be built by
+whichever city the Lumbermill was assigned to; it now uses `GetCityPurchaseID()`.
 More generally, when calling a CvPlot/CvCity/CvPlayer method you haven't used before, grep its
 .cpp for the definition (`CvPlot::name(`), not just the header, before relying on it.
 

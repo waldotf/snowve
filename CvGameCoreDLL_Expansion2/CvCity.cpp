@@ -15839,6 +15839,9 @@ bool CvCity::isValidBuildingLocation(BuildingTypes eBuilding) const
 	}
 
 	// Requires an improvement already standing on one of the city's own tiles? (Quebec's Cabane a Sucre)
+	// A tile is the city's own when the city acquired it (founding, border growth or purchase), like
+	// the tiles whose resources a Circus or Stoneworks counts. Which city works it, or may work it, does
+	// not matter: getWorkingCity() changes when the player hands a tile to an overlapping city.
 	const ImprovementTypes eImprovementRequired = (ImprovementTypes) pkBuildingInfo->GetRequiredImprovementInCity();
 	if(eImprovementRequired != NO_IMPROVEMENT)
 	{
@@ -15848,9 +15851,14 @@ bool CvCity::isValidBuildingLocation(BuildingTypes eBuilding) const
 		{
 			CvPlot* pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
 
-			// A pillaged improvement is not standing, and a tile another of our cities holds is not ours to count
-			if(pLoopPlot != NULL && pLoopPlot->getWorkingCity() == this &&
-			        pLoopPlot->getImprovementType() == eImprovementRequired && !pLoopPlot->IsImprovementPillaged())
+			// A pillaged improvement is not standing
+			if(pLoopPlot == NULL || pLoopPlot->getOwner() != getOwner() ||
+			        pLoopPlot->getImprovementType() != eImprovementRequired || pLoopPlot->IsImprovementPillaged())
+				continue;
+
+			// The acquiring city, or, for a tile of ours no city acquired (setOwner with no city), the city it is assigned to
+			const bool bAcquiredByUs = (pLoopPlot->GetCityPurchaseOwner() == getOwner() && pLoopPlot->GetCityPurchaseID() != -1);
+			if(bAcquiredByUs ? (pLoopPlot->GetCityPurchaseID() == GetID()) : (pLoopPlot->getWorkingCity() == this))
 			{
 				bFoundImprovement = true;
 				break;
