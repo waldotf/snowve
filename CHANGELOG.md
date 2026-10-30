@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+## 8.5.3-B3.5
+
+Not yet tested in a live game.
+
+### Social policies
+
+- Honor finisher: additionally grants +50% Production towards Armories, including unique replacements.
+- Tradition finisher: increases Growth in every city by 25%, up from 20%.
+- Legalism: additionally grants +1 Population in each of the first two founded cities after the Capital, whether founded before or after adopting the policy.
+
+### Wallachia
+
+- Fortified Church: replace +20% Defense and 10 adjacent-enemy HP damage with -10% Combat Strength for directly adjacent enemy units at war. Pillaged churches have no aura; multiple churches do not stack. Yields are unchanged.
+- Viteaz: replace +25% Strength against fortified units with 15 additional HP healed when pillaging a non-route improvement (normally 35 instead of 20, capped at missing HP). Ignores ZOC and retains both unique abilities on upgrade.
+- House of Dracul now grants +1 Culture and +1 Gold from each Market, Workshop and University, including unique replacements. Remove free pillaging movement, pillaged-tile unit Production/XP and accelerated Resistance/Razing.
+- Restore the missing House of Dracul effect: Markets, Universities and Workshops each reduce population Unhappiness in their own city by 10%, up to 30%; unique replacements count. City-count Unhappiness is unchanged.
+- Building a Fortified Church now removes Forest, Jungle and Marsh.
+
 ## 8.5.3-B3.4
 
 Native civilizations, Creative Mode, Fortified Church and revised colors

@@ -1,12 +1,29 @@
-# Native Civs — 8.5.3-B3.4
-
-Released source preparation: all twelve custom civilizations, the Civ-only native DLL, Fortified Church using Oppidum art, and the six approved color changes. No local recorder is included. See `RELEASE-NOTES-3.4.txt`, `APPLIED-COLORS.json` and `RELEASE-3.4-VALIDATION.json`.
-
-`stage.mjs` preserves the PR1.6 assembly step. The tagged runtime tree is the authoritative B3.4 build; GitLab CI archives that tree using the unchanged installer publisher. `sync-xml-rows.ps1` transferred effective XML rows while preserving unrelated original formatting. `apply-colors.mjs` applies the approved palettes. `audit-release.mjs` checks data/source wiring; it does not establish gameplay or MP correctness.
-
-## Historical prerelease notes
-
 # Native Civs PR1.6
+
+Current combat correction: Fortified Church has no Defense bonus or adjacent HP
+damage. Unpillaged churches give directly adjacent units at war with their owner
+-10% Combat Strength, without stacking across churches. Yields remain unchanged.
+Viteaz has no fortified-unit bonus; it heals 15 additional HP when pillaging a
+non-route improvement (normally 35 total, capped at missing HP). ZOC immunity
+and the healing promotion are retained on upgrade. Live testing remains pending.
+
+
+Current trait correction: Markets, Workshops and Universities each provide +1 Culture,
++1 Gold and -10% local population Unhappiness. All former pillaging bonuses
+(free pillaging movement, tile-based Production/XP and Resistance/Razing) are removed
+from the XML promotions, native hooks and legacy Lua. New-game testing is required.
+
+
+## Unreleased follow-up
+
+The paired candidate restores Dracula's local population Unhappiness reduction
+from Markets, Universities and Workshops (-10% each), adds the Legalism
+Population bonus, and updates Honor/Tradition finishers. Fortified Church
+construction now removes Forest, Jungle and Marsh. The DLL
+compiled and focused native tests pass; live-game validation remains pending.
+See [DRACULA-POLICIES.md](DRACULA-POLICIES.md). The PR1.6 notes below describe
+the earlier baseline.
+
 
 PR1.6 connects land resources through Improvement_ResourceTypes.ResourceTrade. It does not import Mine/Plantation/etc. yields, reveal resources early, or bypass resource trade technologies. NoTwoAdjacent remains true, including on resource tiles.
 

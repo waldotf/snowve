@@ -170,33 +170,28 @@ Ein bestandener Daten-/Quellcodecheck ist kein vollständiger Spieltest.
 
 ## 11. Walachei / Dracula
 
-- Nahkampf- und Schießpulvereinheiten plündern ohne Bewegungskosten.
-- Pro eigenem geplündertem Feld im Stadtradius: jede Runde −1 zusätzliche
-  Widerstands-/Niederbrenn-Runde, +2 Produktion für die gerade ausgebildete
-  Einheit und +2 XP für dort ausgebildete/gekaufte Kampfeinheiten.
-- Verbesserung und Straße auf demselben Feld zählen zusammen nur einmal.
-  Niederbrennen bleibt bis zur regulären Stadtzerstörung mindestens bei 1.
-- Viteaz ersetzt den Ritter: Stärke 20, Bewegung 4, Grundkosten 150, Pferde;
-  ignoriert ZOC und hat +25 % gegen befestigte Einheiten. Beide Beförderungen
-  bleiben beim Aufrüsten erhalten.
-- Das **Stadtgebäude** Befestigte Kirche ist entfernt. Normaler Tempel;
-  keine kostenlosen Stadtmauern.
-- **Fortified Church ist jetzt die Feldverbesserung**:
-  - Originales Oppidum-Modell: drei Varianten, Bau- und Plünderungszustand.
-  - JFDs Name und Kirchen-Portrait; eigene Strategieansicht.
-  - Bau durch Bautrupps ab Bauwesen, Bauzeit-Datenwert 800.
-  - +20 % Verteidigung und 10 Schaden für angrenzende Kriegsgegner.
-  - +1 Produktion; ab Gilden +1 Gold, ab Ritterlichkeit +1 Kultur;
-    ab Chemie noch +1 Produktion, also insgesamt +2.
-  - Erschließt Ressourcen auf dem Feld; keine zusätzlichen Minen-/Plantagen-
-    oder anderen Ressourcenverbesserungs-Erträge. 48 bestehende
-    Landressourcen-Verknüpfungen, normale Ressourcen-Technologien gelten.
-  - **Keine zwei dürfen direkt aneinandergrenzen**, auch nicht auf Ressourcen.
-  - Eigenes **Teamgebiet**, auch flaches Land/Hügel und Ressourcenfelder.
-    Keine Freigabe für neutrales oder fremdes Teamgebiet.
-  - Wald, Dschungel und Sumpf bleiben. Geplündert bleibt sie bestehen,
-    verliert ihre Wirkung bis zur Reparatur und zählt für die Fähigkeit.
-- Weder Obște noch European Fort 5 sind Teil der aktuellen Darstellung.
+- House of Dracul: Markets, Workshops and Universities each grant +1 Culture,
+  +1 Gold and -10% population Unhappiness in their own city. All three give
+  +3 Culture, +3 Gold and -30%; unique replacements count.
+- All former pillaging bonuses are removed: free pillaging movement,
+  pillaged-tile Production/XP and faster Resistance/Razing. No legacy Lua grants.
+- Viteaz replaces the Knight: Strength 20, Movement 4, Production cost 150,
+  one Horse; ignores ZOC and heals 15 additional HP when pillaging an improvement. Both unique
+  promotions are retained on upgrade to Cavalry.
+- The unique Temple replacement is disabled: normal Temple, no free Walls.
+- Fortified Church is a tile improvement, with original Oppidum models,
+  JFD's name and church portrait, and a strategic-view icon.
+- Workers build it with Construction (base build time 800), in team territory,
+  on flat land or Hills including resources; no two may be adjacent.
+- No Defense bonus or HP damage. Directly adjacent enemy units at war have
+  -10% Combat Strength while the church is unpillaged; multiple churches do not stack.
+- +1 base Production; +1 Gold at Guilds; +1 Culture at Chivalry;
+  +1 additional Production at Chemistry.
+- Connects 48 existing land-resource types without importing other improvement
+  yields; normal resource technologies apply.
+- Construction removes Forest, Jungle and Marsh. Pillaging does not destroy
+  the improvement, but disables its effects until repaired.
+- Effective XML and native source were checked; live-game validation remains pending.
 
 ## 12. Minecraft
 

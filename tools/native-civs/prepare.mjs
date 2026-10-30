@@ -1,3 +1,5 @@
+import {churchCombat} from './church-combat.mjs';
+import {applyBalance} from './balance.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -108,8 +110,6 @@ export async function prepare(sourceRoot, repoRoot) {
     replace(text, '#include "CvGameCoreDLLPCH.h"', '#include "CvGameCoreDLLPCH.h"\n#include "NativeExtraCivs.h"');
   await edit('CvCity.cpp', text => {
     text = extras(text);
-    text = replace(text, 'NativeCivs::Trained(this, pUnit);',
-      'NativeCivs::Trained(this, pUnit);\n\tif (pUnit->IsCombatUnit()) pUnit->changeExperience(NativeCivs::Pillaged(this) * 2);');
     return replace(text, 'm_pCityBuildings->SetNumRealBuilding(eBuildingType, m_pCityBuildings->GetNumRealBuilding(eBuildingType) + 1);',
       'm_pCityBuildings->SetNumRealBuilding(eBuildingType, m_pCityBuildings->GetNumRealBuilding(eBuildingType) + 1);\n\tNativeCivs::Gym(this, eBuildingType);');
   });
@@ -118,7 +118,7 @@ export async function prepare(sourceRoot, repoRoot) {
     text = replace(text, 'return m_iUnitUpgradeCostMod;',
       'return std::max(GC.getUNIT_UPGRADE_COST_DISCOUNT_MAX(), (int)m_iUnitUpgradeCostMod - (NativeCivs::Civ(GetID(), "CIVILIZATION_POKEMON") ? 33 : 0));');
     const hook = '\tICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();\n\tif(pkScriptSystem)\n\t{\n\t\tCvLuaArgsHandle args;\n\t\targs->Push(GetID());\n\n\t\tbool bResult;\n\t\tLuaSupport::CallHook(pkScriptSystem, "PlayerDoTurn", args.get(), bResult);';
-    return replace(text, hook, '\tNativeCivs::WallachiaTurn(*this);\n\tNativeCivs::CreativeTurn(*this);\n' + hook);
+    return replace(text, hook, '\tNativeCivs::CreativeTurn(*this);\n' + hook);
   });
   await edit('CvUnit.cpp', text => {
     text = extras(text);
@@ -189,6 +189,14 @@ export async function prepare(sourceRoot, repoRoot) {
     return replace(text,'bool CvNotifications::IsNotificationTypeEndOfTurnExpired(NotificationTypes eNotificationType, int iForSpecificEntry /*= -1*/)\n{',
       'bool CvNotifications::IsNotificationTypeEndOfTurnExpired(NotificationTypes eNotificationType, int iForSpecificEntry /*= -1*/)\n{\n\tif (eNotificationType == NativeCivs::CreativeNotificationType()) return false;');
   });
+  await applyBalance(sourceRoot, repoRoot);
+  await churchCombat(sourceRoot);
+  // Rehash files after the restored Dracula and Legalism changes.
+  for (const item of manifest.files) item.modified = hash((await fs.readFile(path.join(core,item.name))).toString('latin1'));
+  for (const name of ['CvPlayer.h','CvTraitClasses.cpp','CvTraitClasses.h']) {
+    const bytes=await fs.readFile(path.join(core,name));
+    manifest.files.push({name,modified:hash(bytes.toString('latin1'))});
+  }
   manifest.helpers = [];
   for (const name of ['NativeCivs.h','NativeExtraCivs.h','NativeCivState.h']) {
     const bytes = await fs.readFile(path.join(core,name));

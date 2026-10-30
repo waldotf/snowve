@@ -1,3 +1,5 @@
+import {churchData,churchText} from './church-data.mjs';
+import {balanceData,balanceText} from './balance-data.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -98,6 +100,8 @@ export async function stage(modRoot, sourceRoot, repoRoot, options = {}) {
   // Keep database IDs stable; unused legacy rows remain defined but ungranted.
   if (!/<UnitType>UNIT_MINECRAFT_STEVE<\/UnitType>\s*<BuildType>BUILD_MINECRAFT_INSTANT<\/BuildType>/.test(data))
     data=once(data,'</Unit_Builds>','<Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_MINECRAFT_INSTANT</BuildType></Row>\r\n</Unit_Builds>');
+  await fs.writeFile(path.join(destination,'UI/InGame/SkirmWallachia.lua'),"-- House of Dracul uses trait building yields and local population Unhappiness in the paired DLL.\r\n-- No Lua grants: the former pillaged-tile production, XP, Resistance and Razing bonuses are removed.\r\n");
+  data=churchData(balanceData(data));
   await fs.writeFile(dataFile,data);
   for (const file of ['Override/CIV5Units_Mongol.xml','MPModsPack.Civ5Pkg']) {
     const filePath=path.join(destination,file);
@@ -118,11 +122,12 @@ export async function stage(modRoot, sourceRoot, repoRoot, options = {}) {
         text=text.replace(pattern,(_,open,close)=>open+description+close);
       }
       text=text.replaceAll('Forest of the Impaled','Fortified Church');
+      text=churchText(balanceText(text));
     }
     await fs.writeFile(filePath,text);
   }
   const notes=`g_PatchNotes = {
- ID = "${version}", ModVersion = "Malros Mod ${version}",
+ ID = "${version}-church-aura-unreleased", ModVersion = "Malros Mod ${version}",
  Subtitle = "Native Civs - PR1.6 Wallachia balance",
  Sections = {
   { Header = "Before testing", Entries = {
@@ -139,8 +144,8 @@ export async function stage(modRoot, sourceRoot, repoRoot, options = {}) {
    "Olmec and Oregon: native movement and unit rules.",
    "Qin: Culture from lost units is granted by the game core.",
    "Pokemon: native upgrade discount and Gym reward.",
-   "Wallachia: the Fortified Church is removed. Wallachia builds the normal Temple, without free Walls. Native pillaged-tile effects and trained-unit XP remain.",
-   "Fortified Church: unique Wallachian tile improvement with its own model, icons and Civilopedia. Connects land resources without copying other improvements’ yields; no two may be adjacent. Previous defense, enemy damage and yields are retained: +1 base Production; +1 Gold with Guilds, +1 Culture with Chivalry, +1 additional Production with Chemistry. Oppidum art: TarcisioCM and Leugi. Name and church portrait: JFD and Janboruta.",
+   "Wallachia: the Fortified Church is removed. Wallachia builds the normal Temple, without free Walls. Markets, Workshops and Universities each provide +1 Culture, +1 Gold and -10% local population Unhappiness. Former pillaging bonuses are removed.",
+   "Fortified Church: unique Wallachian tile improvement with its own model, icons and Civilopedia. Connects land resources without copying other improvements’ yields; no two may be adjacent. Adjacent enemies have -10% Combat Strength; no defense bonus or HP damage. Yields remain: +1 base Production; +1 Gold with Guilds, +1 Culture with Chivalry, +1 additional Production with Chemistry. Oppidum art: TarcisioCM and Leugi. Name and church portrait: JFD and Janboruta.",
    "Minecraft: native Creative Mode state/rewards and Steve actions. Engineer points grow by 2 per cycle; one tile per tile choice."
   } }
  }

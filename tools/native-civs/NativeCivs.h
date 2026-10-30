@@ -31,6 +31,19 @@ inline bool Promo(const CvUnit* unit, const char* name)
     const int id = Id(name);
     return id >= 0 && unit->isHasPromotion((PromotionTypes)id);
 }
+// A church affects adjacent enemies only; multiple churches do not multiply the penalty.
+inline int ChurchCombatPenalty(const CvUnit* unit)
+{
+    const int church = Id("IMPROVEMENT_WALLACHIA_IMPALED_FOREST");
+    if (church < 0 || !unit->plot()) return 0;
+    for (int direction = 0; direction < NUM_DIRECTION_TYPES; ++direction)
+    {
+        const CvPlot* adjacent = plotDirection(unit->getX(), unit->getY(), (DirectionTypes)direction);
+        if (adjacent && adjacent->getImprovementType() == church && !adjacent->IsImprovementPillaged() &&
+            adjacent->getTeam() != NO_TEAM && GET_TEAM(unit->getTeam()).isAtWar(adjacent->getTeam())) return -10;
+    }
+    return 0;
+}
 inline bool Building(const CvCity* city, const char* name)
 {
     const int id = Id(name);

@@ -10,31 +10,6 @@
 
 namespace NativeCivs
 {
-inline int Pillaged(const CvCity* city)
-{
-    if (!Civ(city->getOwner(), "CIVILIZATION_WALLACHIA")) return 0;
-    int count = 0;
-    for (int i = 0; i < NUM_CITY_PLOTS; ++i)
-    {
-        const CvPlot* plot = plotCity(city->getX(), city->getY(), i);
-        if (plot && plot->getOwner() == city->getOwner() && !plot->isCity() &&
-            (plot->IsImprovementPillaged() || plot->IsRoutePillaged())) ++count;
-    }
-    return count;
-}
-inline void WallachiaTurn(CvPlayer& player)
-{
-    if (!Civ(player.GetID(), "CIVILIZATION_WALLACHIA")) return;
-    int loop;
-    for (CvCity* city = player.firstCity(&loop); city; city = player.nextCity(&loop))
-    {
-        const int count = Pillaged(city);
-        if (!count) continue;
-        city->ChangeResistanceTurns(-std::min(count, city->GetResistanceTurns()));
-        if (city->GetRazingTurns() > 1) city->ChangeRazingTurns(-std::min(count, city->GetRazingTurns() - 1));
-        if (city->getProductionUnit() != NO_UNIT) city->changeProduction(count * 2);
-    }
-}
 inline void Gym(CvCity* city, BuildingTypes building)
 {
     if (building != Id("BUILDING_POKEMON_GYM")) return;

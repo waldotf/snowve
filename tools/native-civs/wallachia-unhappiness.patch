@@ -1,0 +1,191 @@
+--- a/CvGameCoreDLL_Expansion2/CvPlayer.cpp
++++ b/CvGameCoreDLL_Expansion2/CvPlayer.cpp
+@@ -14272,6 +14272,32 @@
+ 
+ //	--------------------------------------------------------------------------------
+ /// Used for providing info to the player
++// Per-city, per-building-class trait modifier. Replacements and free buildings count;
++// multiple building types of one class count only once.
++int CvPlayer::GetCityBuildingPopulationUnhappinessModifier(const CvCity* pCity) const
++{
++    if(pCity == NULL || pCity->getOwner() != GetID())
++        return 0;
++    int iTotal = 0;
++    for(int iClass = 0; iClass < GC.getNumBuildingClassInfos(); ++iClass)
++    {
++        const int iModifier = GetPlayerTraits()->GetBuildingClassLocalPopulationUnhappinessModifier((BuildingClassTypes)iClass);
++        if(iModifier == 0)
++            continue;
++        for(int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); ++iBuilding)
++        {
++            const CvBuildingEntry* pInfo = GC.getBuildingInfo((BuildingTypes)iBuilding);
++            if(pInfo != NULL && pInfo->GetBuildingClassType() == iClass
++                && pCity->GetCityBuildings()->GetNumBuilding((BuildingTypes)iBuilding) > 0)
++            {
++                iTotal += iModifier;
++                break;
++            }
++        }
++    }
++    return std::max(-100, iTotal);
++}
++
+ int CvPlayer::GetUnhappinessFromCityForUI(CvCity* pCity) const
+ {
+ 	int iNumCitiesUnhappinessTimes100 = 0;
+@@ -14314,6 +14340,8 @@
+ 			iPopulationUnhappinessTimes100 *= (100 + GetOccupiedPopulationUnhappinessMod());
+ 			iPopulationUnhappinessTimes100 /= 100;
+ 		}
++        iPopulationUnhappinessTimes100 *= 100 + GetCityBuildingPopulationUnhappinessModifier(pCity);
++        iPopulationUnhappinessTimes100 /= 100;
+ 	}
+ 	// Normal City
+ 	else
+@@ -14327,6 +14355,8 @@
+ 			iPopulationUnhappinessTimes100 /= 100;
+ 		}
+ 
++        iPopulationUnhappinessTimes100 *= 100 + GetCityBuildingPopulationUnhappinessModifier(pCity);
++        iPopulationUnhappinessTimes100 /= 100;
+ 		iPopulationUnhappinessTimes100 *= (100 + GetUnhappinessMod());
+ 		iPopulationUnhappinessTimes100 /= 100;
+ 
+@@ -14544,6 +14574,8 @@
+ 				iUnhappinessFromThisCity /= 100;
+ 			}
+ 
++            iUnhappinessFromThisCity *= 100 + GetCityBuildingPopulationUnhappinessModifier(pLoopCity);
++            iUnhappinessFromThisCity /= 100;
+ 			iUnhappiness += iUnhappinessFromThisCity;
+ 		}
+ 	}
+@@ -14606,6 +14638,8 @@
+ 				iUnhappinessFromThisCity /= 100;
+ 			}
+ 
++            iUnhappinessFromThisCity *= 100 + GetCityBuildingPopulationUnhappinessModifier(pLoopCity);
++            iUnhappinessFromThisCity /= 100;
+ 			iUnhappiness += iUnhappinessFromThisCity;
+ 		}
+ 	}
+@@ -14682,6 +14716,8 @@
+ 				iUnhappinessFromThisCity /= 100;
+ 			}
+ 
++            iUnhappinessFromThisCity *= 100 + GetCityBuildingPopulationUnhappinessModifier(pLoopCity);
++            iUnhappinessFromThisCity /= 100;
+ 			iUnhappiness += iUnhappinessFromThisCity;
+ 		}
+ 	}
+@@ -14786,6 +14822,8 @@
+ 				iUnhappinessFromThisCity /= 100;
+ 			}
+ 
++            iUnhappinessFromThisCity *= 100 + GetCityBuildingPopulationUnhappinessModifier(pLoopCity);
++            iUnhappinessFromThisCity /= 100;
+ 			iUnhappiness += iUnhappinessFromThisCity;
+ 		}
+ 	}
+--- a/CvGameCoreDLL_Expansion2/CvPlayer.h
++++ b/CvGameCoreDLL_Expansion2/CvPlayer.h
+@@ -594,6 +594,7 @@
+ 	int GetUnhappiness(CvCity* pAssumeCityAnnexed = NULL, CvCity* pAssumeCityPuppeted = NULL) const;
+ 
+ 	int GetUnhappinessFromCityForUI(CvCity* pCity) const;
++	int GetCityBuildingPopulationUnhappinessModifier(const CvCity* pCity) const;
+ 
+ 	int GetUnhappinessFromCityCount(CvCity* pAssumeCityAnnexed = NULL, CvCity* pAssumeCityPuppeted = NULL) const;
+ 	int GetUnhappinessFromCapturedCityCount(CvCity* pAssumeCityAnnexed = NULL, CvCity* pAssumeCityPuppeted = NULL) const;
+--- a/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvTraitClasses.cpp
+@@ -639,6 +639,14 @@
+ }
+ 
+ /// Accessor:: Unhappiness change based on overall population
++int CvTraitEntry::GetBuildingClassLocalPopulationUnhappinessModifier(BuildingClassTypes eBuildingClass) const
++{
++    const int iClass = (int)eBuildingClass;
++    if(iClass < 0 || iClass >= (int)m_vBuildingClassLocalPopulationUnhappinessModifiers.size())
++        return 0;
++    return m_vBuildingClassLocalPopulationUnhappinessModifiers[iClass];
++}
++
+ int CvTraitEntry::GetPopulationUnhappinessModifier() const
+ {
+ 	return m_iPopulationUnhappinessModifier;
+@@ -2972,6 +2980,28 @@
+ 		}
+ 
+ 	}
++
++    // Database-derived trait data only: no additional serialized player/city state.
++    m_vBuildingClassLocalPopulationUnhappinessModifiers.assign(GC.getNumBuildingClassInfos(), 0);
++    {
++        const std::string strKey("Trait_BuildingClassLocalUnhappinessModifiers");
++        Database::Results* pResults = kUtility.GetResults(strKey);
++        if(pResults == NULL)
++            pResults = kUtility.PrepareResults(strKey,
++                "SELECT BuildingClasses.ID, Modifier FROM Trait_BuildingClassLocalUnhappinessModifiers "
++                "INNER JOIN BuildingClasses ON BuildingClassType = BuildingClasses.Type WHERE TraitType = ?");
++        if(pResults != NULL)
++        {
++            pResults->Bind(1, szTraitType);
++            while(pResults->Step())
++            {
++                const int iClass = pResults->GetInt(0);
++                if(iClass >= 0 && iClass < (int)m_vBuildingClassLocalPopulationUnhappinessModifiers.size())
++                    m_vBuildingClassLocalPopulationUnhappinessModifiers[iClass] += pResults->GetInt(1);
++            }
++            pResults->Reset();
++        }
++    }
+ 
+ 	// FreeResourceXCities
+ 	{
+@@ -4486,6 +4516,19 @@
+ }
+ 
+ /// Does this player possess a specific trait?
++int CvPlayerTraits::GetBuildingClassLocalPopulationUnhappinessModifier(BuildingClassTypes eBuildingClass) const
++{
++    int iModifier = 0;
++    for(size_t i = 0; i < m_vPotentiallyActiveLeaderTraits.size(); ++i)
++    {
++        const TraitTypes eTrait = m_vPotentiallyActiveLeaderTraits[i];
++        const CvTraitEntry* pTrait = GC.getTraitInfo(eTrait);
++        if(pTrait != NULL && HasTrait(eTrait))
++            iModifier += pTrait->GetBuildingClassLocalPopulationUnhappinessModifier(eBuildingClass);
++    }
++    return iModifier;
++}
++
+ bool CvPlayerTraits::HasTrait(TraitTypes eTrait) const
+ {
+ 	CvAssert(m_pPlayer);
+--- a/CvGameCoreDLL_Expansion2/CvTraitClasses.h
++++ b/CvGameCoreDLL_Expansion2/CvTraitClasses.h
+@@ -77,6 +77,7 @@
+ 	int GetMaxPlayerBuildingProductionModifier() const;
+ 	int GetCityUnhappinessModifier() const;
+ 	int GetPopulationUnhappinessModifier() const;
++	int GetBuildingClassLocalPopulationUnhappinessModifier(BuildingClassTypes eBuildingClass) const;
+ 	int GetCityStateBonusModifier() const;
+ 	int GetCityStateFriendshipModifier() const;
+ 	int GetCityStateCombatModifier() const;
+@@ -709,6 +710,7 @@
+ #ifdef SKIRM_TRAIT_FIRST_TWO_EXPAND_CITIES_POPULATION
+ 	int m_iFirstTwoExpandCitiesPopulation;
+ #endif
++	std::vector<int> m_vBuildingClassLocalPopulationUnhappinessModifiers;
+ 	int* m_paiYieldModifier;
+ 	int* m_piStrategicResourceQuantityModifier;
+ 	int* m_piResourceQuantityModifiers;
+@@ -846,6 +848,7 @@
+ 
+ 	// Accessor functions
+ 	bool HasTrait(TraitTypes eTrait) const;
++	int GetBuildingClassLocalPopulationUnhappinessModifier(BuildingClassTypes eBuildingClass) const;
+ #ifdef SKIRM_RANDOM_UA
+ 	TraitTypes GetRandomGrantedTrait() const;
+ 	UnitClassTypes GetRandomGrantedUUClass() const;

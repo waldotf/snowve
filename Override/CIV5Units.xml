@@ -32706,9 +32706,9 @@
 			<Cost>0</Cost> 
 			<Remove>true</Remove> 
 		</Row>
-	  <Row><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType><FeatureType>FEATURE_JUNGLE</FeatureType><PrereqTech>TECH_BRONZE_WORKING</PrereqTech><Time>550</Time><Production>20</Production><Cost>0</Cost><Remove>false</Remove></Row>
-  <Row><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType><FeatureType>FEATURE_FOREST</FeatureType><PrereqTech>TECH_MINING</PrereqTech><Time>400</Time><Production>0</Production><Cost>0</Cost><Remove>false</Remove></Row>
-  <Row><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType><FeatureType>FEATURE_MARSH</FeatureType><PrereqTech>TECH_MASONRY</PrereqTech><Time>600</Time><Production>20</Production><Cost>0</Cost><Remove>false</Remove></Row>
+	  <Row><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType><FeatureType>FEATURE_JUNGLE</FeatureType><PrereqTech>TECH_BRONZE_WORKING</PrereqTech><Time>550</Time><Production>20</Production><Cost>0</Cost><Remove>true</Remove></Row>
+  <Row><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType><FeatureType>FEATURE_FOREST</FeatureType><PrereqTech>TECH_MINING</PrereqTech><Time>400</Time><Production>0</Production><Cost>0</Cost><Remove>true</Remove></Row>
+  <Row><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType><FeatureType>FEATURE_MARSH</FeatureType><PrereqTech>TECH_MASONRY</PrereqTech><Time>600</Time><Production>20</Production><Cost>0</Cost><Remove>true</Remove></Row>
 </BuildFeatures>
 
 	<Table name="Build_TechTimeChanges">
@@ -143452,7 +143452,7 @@
 			<IconAtlas>EXPANSION_TERRAIN_ATLAS</IconAtlas> 
 		</Row>
 	  <Row><Type>IMPROVEMENT_MINECRAFT_INSTANT</Type><Description>TXT_KEY_BUILD_MINECRAFT_INSTANT</Description><Civilopedia>TXT_KEY_BUILD_MINECRAFT_INSTANT_HELP</Civilopedia><Help>TXT_KEY_BUILD_MINECRAFT_INSTANT_HELP</Help><ArtDefineTag>ART_DEF_IMPROVEMENT_FARM</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
-  <Row><Type>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</Type><Description>TXT_KEY_IMPROVEMENT_WALLACHIA_IMPALED_FOREST</Description><Civilopedia>TXT_KEY_CIV5_IMPROVEMENT_WALLACHIA_IMPALED_FOREST_TEXT</Civilopedia><Help>TXT_KEY_CIV5_IMPROVEMENT_WALLACHIA_IMPALED_FOREST_HELP</Help><ArtDefineTag>ART_DEF_IMPROVEMENT_SKIRM_WALLACHIA_CHURCH</ArtDefineTag><SpecificCivRequired>true</SpecificCivRequired><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><HillsMakesValid>true</HillsMakesValid><BuildableOnResources>true</BuildableOnResources><NoTwoAdjacent>true</NoTwoAdjacent><DefenseModifier>20</DefenseModifier><NearbyEnemyDamage>10</NearbyEnemyDamage><PillageGold>15</PillageGold><RequiresXAdjacentLand>-1</RequiresXAdjacentLand><PortraitIndex>3</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas></Row>
+  <Row><Type>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</Type><Description>TXT_KEY_IMPROVEMENT_WALLACHIA_IMPALED_FOREST</Description><Civilopedia>TXT_KEY_CIV5_IMPROVEMENT_WALLACHIA_IMPALED_FOREST_TEXT</Civilopedia><Help>TXT_KEY_CIV5_IMPROVEMENT_WALLACHIA_IMPALED_FOREST_HELP</Help><ArtDefineTag>ART_DEF_IMPROVEMENT_SKIRM_WALLACHIA_CHURCH</ArtDefineTag><SpecificCivRequired>true</SpecificCivRequired><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><HillsMakesValid>true</HillsMakesValid><BuildableOnResources>true</BuildableOnResources><NoTwoAdjacent>true</NoTwoAdjacent><DefenseModifier>0</DefenseModifier><NearbyEnemyDamage>0</NearbyEnemyDamage><PillageGold>15</PillageGold><RequiresXAdjacentLand>-1</RequiresXAdjacentLand><PortraitIndex>3</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas></Row>
 </Improvements>
 
 	<Table name="InterfaceModes">
@@ -194682,7 +194682,7 @@
 			<UnitSupplyMod>0</UnitSupplyMod>
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
 			<CityStrengthMod>0</CityStrengthMod>
-			<CityGrowthMod>20</CityGrowthMod>
+			<CityGrowthMod>25</CityGrowthMod>
 			<CapitalGrowthMod>0</CapitalGrowthMod>
 			<SettlerProductionModifier>0</SettlerProductionModifier>
 			<CapitalSettlerProductionModifier>0</CapitalSettlerProductionModifier>
@@ -206480,6 +206480,11 @@
 			<PolicyType>POLICY_HONOR</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
 			<ProductionModifier>100</ProductionModifier> 
+		</Row>
+		<Row>
+			<PolicyType>POLICY_HONOR_FINISHER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
 		</Row>
 	</Policy_BuildingClassProductionModifiers> 
 
@@ -222095,7 +222100,13 @@
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
-	</Trait_BuildingClassYieldChanges> 
+	<Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType><YieldType>YIELD_GOLD</YieldType><YieldChange>1</YieldChange></Row>
+<Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType><YieldType>YIELD_CULTURE</YieldType><YieldChange>1</YieldChange></Row>
+<Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType><YieldType>YIELD_GOLD</YieldType><YieldChange>1</YieldChange></Row>
+<Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType><YieldType>YIELD_CULTURE</YieldType><YieldChange>1</YieldChange></Row>
+<Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType><YieldType>YIELD_GOLD</YieldType><YieldChange>1</YieldChange></Row>
+<Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType><YieldType>YIELD_CULTURE</YieldType><YieldChange>1</YieldChange></Row>
+</Trait_BuildingClassYieldChanges>
 
 	<!--8.3.1 End New-->
 
@@ -222136,7 +222147,7 @@
 	</Table> 
 	<Trait_FreePromotionUnitCombats>
 		<Delete />
-		
+
 		<Row> 
 			<TraitType>TRAIT_SIEGE</TraitType> 
 			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType> 
@@ -222434,7 +222445,7 @@
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType> 
 			<PromotionType>PROMOTION_GEHORSAM</PromotionType> 
 		</Row>
-		
+
 		<Row> 
 			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType> 
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType> 
@@ -222625,8 +222636,8 @@
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 			<PromotionType>PROMOTION_GREENLAND</PromotionType>
 		</Row>
-	  <Row><TraitType>TRAIT_WALLACHIA</TraitType><UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType><PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType></Row>
-  <Row><TraitType>TRAIT_WALLACHIA</TraitType><UnitCombatType>UNITCOMBAT_GUN</UnitCombatType><PromotionType>PROMOTION_FREE_PILLAGE_MOVES</PromotionType></Row>
+
+
 </Trait_FreePromotionUnitCombats>
 
 	<Table name="Trait_FreePromotions">
@@ -268205,7 +268216,7 @@
   <Row><Type>PROMOTION_POKEMON_QUICK_JOLT</Type><Description>TXT_KEY_PROMOTION_POKEMON_QUICK_JOLT</Description><Help>TXT_KEY_PROMOTION_POKEMON_QUICK_JOLT_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_POKEMON_QUICK_JOLT</PediaEntry><MovesChange>1</MovesChange></Row>
   <Row><Type>PROMOTION_POKEMON_SUPER_EFFECTIVE</Type><Description>TXT_KEY_PROMOTION_POKEMON_SUPER_EFFECTIVE</Description><Help>TXT_KEY_PROMOTION_POKEMON_SUPER_EFFECTIVE_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_POKEMON_SUPER_EFFECTIVE</PediaEntry></Row>
   <Row><Type>PROMOTION_POKEMON_NOT_VERY_EFFECTIVE</Type><Description>TXT_KEY_PROMOTION_POKEMON_NOT_VERY_EFFECTIVE</Description><Help>TXT_KEY_PROMOTION_POKEMON_NOT_VERY_EFFECTIVE_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_POKEMON_NOT_VERY_EFFECTIVE</PediaEntry><CityAttack>-5</CityAttack></Row>
-  <Row><Type>PROMOTION_WALLACHIA_SIEGE_SPECIALTY</Type><Description>TXT_KEY_PROMOTION_VS_FORTIFIED</Description><Help>TXT_KEY_PROMOTION_WALLACHIA_SIEGE_SPECIALTY_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_VS_FORTIFIED</PediaEntry><AttackFortifiedMod>25</AttackFortifiedMod></Row>
+  <Row><Type>PROMOTION_WALLACHIA_SIEGE_SPECIALTY</Type><Description>TXT_KEY_PROMOTION_WALLACHIA_PILLAGE_HEAL</Description><Help>TXT_KEY_PROMOTION_WALLACHIA_SIEGE_SPECIALTY_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_WALLACHIA_PILLAGE_HEAL</PediaEntry><AttackFortifiedMod>0</AttackFortifiedMod></Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -290823,4 +290834,14 @@
 		</Row>
 	</Yields> 
 
+	<Table name="Trait_BuildingClassLocalUnhappinessModifiers">
+		<Column name="TraitType" type="text" reference="Traits(Type)" />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+		<Column name="Modifier" type="integer" default="0" />
+	</Table>
+	<Trait_BuildingClassLocalUnhappinessModifiers>
+		<Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType><Modifier>-10</Modifier></Row>
+		<Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType><Modifier>-10</Modifier></Row>
+		<Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType><Modifier>-10</Modifier></Row>
+	</Trait_BuildingClassLocalUnhappinessModifiers>
 </GameData> 

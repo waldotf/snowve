@@ -1,5 +1,27 @@
 # Walachei: Verbesserung, Grafik und Baugebiet
 
+Current combat correction: Fortified Church has no Defense bonus or adjacent HP
+damage. Unpillaged churches give directly adjacent units at war with their owner
+-10% Combat Strength, without stacking across churches. Yields remain unchanged.
+Viteaz has no fortified-unit bonus; it heals 15 additional HP when pillaging a
+non-route improvement (normally 35 total, capped at missing HP). ZOC immunity
+and the healing promotion are retained on upgrade. Live testing remains pending.
+
+
+Current trait correction: Markets, Workshops and Universities each provide +1 Culture,
++1 Gold and -10% local population Unhappiness. All former pillaging bonuses
+(free pillaging movement, tile-based Production/XP and Resistance/Razing) are removed
+from the XML promotions, native hooks and legacy Lua. New-game testing is required.
+
+
+## Unreleased follow-up
+
+Fortified Church construction now explicitly removes Forest, Jungle and Marsh. The paired DLL restores the missing -10% local population Unhappiness
+per Market, University and Workshop. See [DRACULA-POLICIES.md](DRACULA-POLICIES.md)
+for the recovered agreement, compiled candidate and pending game tests.
+The PR1.x investigation below is historical.
+
+
 ## Aktueller Stand: PR1.6 – Ressourcen erschließen
 
 Die Fortified Church erschließt die Ressource auf ihrem Feld. Dafür werden

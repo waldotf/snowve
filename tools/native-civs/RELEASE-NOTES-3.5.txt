@@ -1,0 +1,17 @@
+New since 8.5.3-B3.4
+
+Wallachia
+- House of Dracul: Markets, Workshops and Universities each provide +1 Culture, +1 Gold and -10% population Unhappiness in their own city (all three: +3 Culture, +3 Gold, -30%). Unique replacements count. Fixed city-count Unhappiness is unchanged.
+- Remove the old free pillaging movement and pillaged-tile Production, XP, Resistance and Razing bonuses.
+- Fortified Church: no Defense bonus or adjacent HP damage. Directly adjacent enemy units at war with its owner have -10% Combat Strength while it is unpillaged; multiple churches do not stack. Yields remain +1 Production, +1 Gold at Guilds, +1 Culture at Chivalry and another +1 Production at Chemistry. Connects resources; no adjacent churches. Construction removes Forest, Jungle and Marsh.
+- Viteaz: replaces +25% Strength against fortified units with 15 additional HP healed when pillaging a non-route improvement (normally 35 instead of 20, capped at missing HP). ZOC immunity and the healing ability are kept on upgrade.
+
+Social policies
+- Honor finisher: additionally +50% Production towards Armories, including unique replacements.
+- Tradition finisher: +25% Growth in every city, increased from +20%.
+- Legalism: additionally +1 Population in each of the first two founded cities after the Capital, including eligible cities founded before adoption. Later settlements do not replace lost cities.
+
+Validation and use
+- Paired x86 DLL compiled and linked with VC2008. XML, Lua 5.1 syntax, focused native tests and release archive checks passed.
+- Not yet tested in a live game or human multiplayer. Start a new game; all multiplayer players must use the complete same build. No old-save migration is provided.
+- No local recorder or Quebec gameplay changes are included.
