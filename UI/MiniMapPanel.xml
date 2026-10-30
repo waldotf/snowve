@@ -102,9 +102,10 @@
 	<!-- Opens the map info window (UI/SnowveMapInfo) -->
 	<Button ConsumeMouseOver="1" Anchor="R,B" Offset="346,136" Size="45.45" Texture="DC45_SnowveMapInfo.dds" ID="MapInfoButton" ToolTip="TXT_KEY_SNOWVE_MAPINFO_OPEN_TT" />
 
-	<!-- Once the game is over and the end game screen is closed, reopens it (UI/EndGameMenu). Sits on top of the
-	     minimap frame, left of its corner decoration. -->
-	<GridButton Anchor="R,B" Offset="112,240" Size="200,36" Style="BaseButton" ID="ViewSummaryButton" String="TXT_KEY_SNOWVE_END_GAME_VIEW_SUMMARY" ToolTip="TXT_KEY_SNOWVE_END_GAME_VIEW_SUMMARY_TT" Hidden="1" />
+	<!-- Once the game is over and the end game screen is closed, reopens it (UI/EndGameMenu). Sits right of the
+	     Streamer Panel (UI/MPTurnPanel, 540 wide, centered at the bottom of the screen), where the turn timer speed
+	     button used to be: left edge 270 + 8px gap past the center, vertically centered on the panel's 78px height. -->
+	<GridButton Anchor="C,B" Offset="368,21" Size="180,36" Style="BaseButton" ID="ViewSummaryButton" String="TXT_KEY_SNOWVE_END_GAME_VIEW_SUMMARY" ToolTip="TXT_KEY_SNOWVE_END_GAME_VIEW_SUMMARY_TT" Hidden="1" />
 
 
 </Context>

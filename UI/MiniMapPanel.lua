@@ -557,7 +557,7 @@ Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function()
 end );
 Controls.MapInfoButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveMapInfoOpen(); end );
 
--- View Summary: opens UI/EndGameMenu. Shown while that screen is closed, once
+-- View Game Summary (right of the Streamer Panel): opens UI/EndGameMenu. Shown while that screen is closed, once
 -- it has been closed with its Close Menu button (the game is over) or once the
 -- active player is the last human connected to a multiplayer game.
 local g_bEndGameMenuOpen = false;
