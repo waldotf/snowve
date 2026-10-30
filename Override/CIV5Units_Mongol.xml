@@ -26,19 +26,34 @@
 			The Turn Timer has been unpaused by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_MISC_TURN_TIMER_SPEED"> 
+		<Text>
+			The Turn Timer speed has been set to [COLOR_POSITIVE_TEXT]{2_Speed}[ENDCOLOR] by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TURN_TIMER_SPEED_HOST_TT"> 
+		<Text>
+			[COLOR_YELLOW]Turn Timer Speed: {1_Speed}[ENDCOLOR][NEWLINE]Click to make the turn timer run faster (1x, 1.5x, 2x, 4x, 8x, 16x, then back to 1x), so a long timer does not leave everyone waiting on one player. Every turn starts at 1x.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TURN_TIMER_SPEED_TT"> 
+		<Text>
+			[COLOR_YELLOW]Turn Timer Speed: {1_Speed}[ENDCOLOR][NEWLINE]How fast the turn timer is running. Only the host can change it, and every turn starts at 1x.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_RESET_TURN_TIMER"> 
 		<Text>
 			[COLOR_YIELD_FOOD]Left-click:[ENDCOLOR] Pause/Unpause the Turn Timer[NEWLINE][COLOR_YIELD_FOOD]Right-click:[ENDCOLOR] Reset the Turn Timer
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
+	<Row Tag="TXT_KEY_SNOWVE_STREAMER_PANEL_OPTION"> 
 		<Text>
-			Open Streamer Panel
+			Streamer Panel
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_CLOSE"> 
+	<Row Tag="TXT_KEY_SNOWVE_STREAMER_PANEL_OPTION_TT"> 
 		<Text>
-			Close Streamer Panel
+			[COLOR_POSITIVE_TEXT]Streamer Panel[ENDCOLOR][NEWLINE]Show the panel at the bottom of the screen with your policy branches and pick counts and your religion's beliefs. The setting is saved on this computer.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_TITLE"> 
@@ -54,6 +69,41 @@
 	<Row Tag="TXT_KEY_SNOWVE_MAPINFO_OPEN_TT"> 
 		<Text>
 			[COLOR_POSITIVE_TEXT]Map Info[ENDCOLOR][NEWLINE]Strategic resources, luxuries, ideologies and pantheons on this map.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_END_GAME_CLOSE_MENU">
+		<Text>
+			Close Menu
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_END_GAME_VIEW_SUMMARY">
+		<Text>
+			View Summary
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_END_GAME_VIEW_SUMMARY_TT">
+		<Text>
+			Open the end of game screen: victory info, demographics, ranking and the replay graphs.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_END_GAME_LAST_HUMAN">
+		<Text>
+			You are the last human player left in the game.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PRODMOD_NATIONAL_WONDER_POLICY">
+		<Text>
+			[NEWLINE][ICON_BULLET]Modifier for National Wonders in this City: {1_Num}%
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_YIELD_FROM_BORDERS">
+		<Text>
+			{1_Num} {2_IconString} from Borders
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_YIELD_FROM_GOLD_INVESTED">
+		<Text>
+			{1_Num} {2_IconString} from [ICON_GOLD] Gold invested
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_EDIT_MODE"> 
@@ -329,14 +379,14 @@
 			Clear every city spot and arrow {1_Name} placed, for the whole team.
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SHOW_TT"> 
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel that counts each teammate's city spots and arrows and clears them. Press G on a tile to mark a city spot, or hold G and drag to draw an arrow.
+			Player Indicators panel
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT"> 
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Hide the panel that counts each teammate's city spots and arrows and clears them. Press G on a tile to mark a city spot, or hold G and drag to draw an arrow.
+			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press G on a tile to mark a city spot, or hold G and drag to draw an arrow.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
@@ -116497,12 +116547,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP">
 			<Text>Units on Snow take 80 damage at the start of their turn, until their team discovers Biology. This can kill an already damaged unit.</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_GAME_OPTION_LAST_PLAYER_DOUBLE_TIMER">
-			<Text>Slowpokes</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_GAME_OPTION_LAST_PLAYER_DOUBLE_TIMER_HELP">
-			<Text>Once every human player but one has ended their turn, the turn timer runs twice as fast, so a long timer set for holding a policy does not leave everyone waiting on one player. Pause the game if the last player needs the full time.</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_BOER_WORKER">
 			<Text>Trekboer</Text>
 		</Replace>
@@ -144480,7 +144524,7 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Founder of the Parti Québécois</Text>
     </Row>
 	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE">
-      <Text>Gain +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold in a city for every 100 [ICON_GOLD] Gold spent in that city. Gain +1 [ICON_FOOD] Food in cities that touch borders with an internal city, -1 [ICON_FOOD] Food in cities that touch a foreign border.</Text>
+      <Text>+1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold per turn in a city for every 100 [ICON_GOLD] Gold spent in a city. Gain +1 [ICON_FOOD] Food in cities that touch borders with an internal city, -1 [ICON_FOOD] Food in cities that touch a foreign border.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE_SHORT">
       <Text>Maîtres chez nous</Text>

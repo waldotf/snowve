@@ -207,12 +207,20 @@ is replaced by the Streamer Panel: three lines showing the active player's polic
 with pick counts ("Tradition 3, Liberty 2") and their beliefs by name. It is a port of the
 ffa branch's panel (`Lua/tmp/ui/MiniMapPanel/MiniMapPanel.*.ignore` on `origin/ffa`), minus
 the open/close button, with hover tooltips added (policy names, belief descriptions).
+Shown or hidden by the "Streamer Panel" checkbox in the map options panel (`UI/MiniMapPanel.*`,
+`LuaEvents.StreamerPanelToggled`), saved as `bEnabledStreamerPanel` in the `SnowveData` user data, on
+unless switched off. It used to be an open/close button in the column beside the minimap.
 
 - Counts only include policies that have a `PolicyBranchType`, so openers, finishers and
   every `POLICY_DUMMY_*` are not counted. Finishers are still named in the tooltip.
 - It refreshes on `Events.SerialEventGameDataDirty`, which fires constantly, so
   `UpdateStreamerPanel` compares a signature of the text and only touches controls on a change.
 - Turn status per player is still shown by the scoreboard (`UI/UI/MPList.lua`).
+- Turn timer speed button (`TimerSpeedButton`, right of the panel, hidden without a turn timer): the host
+  clicks to cycle 1x, 1.5x, 2x, 4x, 8x, 16x; it is disabled for everyone else. The click is
+  `Network.SendGiftUnit(-1, -9)`, applied on every client in `CvDllNetMessageHandler::ResponseGiftUnit`
+  (like pause -7 and reset -1). `CvGame::doTurn` puts it back to 1x each turn. The DLL cannot tell who
+  the host is, so only the UI enforces host-only. Needs a DLL rebuild.
 
 ## City spot marks (UI/SnowveSettlePlans.lua + .xml)
 
@@ -243,8 +251,9 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   the team (you first, then living teammates, then anyone else who still has marks or arrows) with a city spot
   count, an arrow count and a Clear button that clears all of
   that player's marks for the team (`{SKP*p}`). Rows are built once per player and only hidden, never
-  destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Spots" button
-  in the minimap button column (`UI/MiniMapPanel.*`, `LuaEvents.SnowveSettlePlanPanelToggled`), saved as
+  destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Player
+  Indicators panel" checkbox in the map options panel (`UI/MiniMapPanel.*`, `LuaEvents.SnowveSettlePlanPanelToggled`;
+  a sixth button in the minimap column stuck out above the minimap with the turn timer on), saved as
   `bEnabledSettlePlanPanel` in the `SnowveData` user data, on unless switched off. Hidden with no marks and
   in the city screen.
 - Highlights: two styles in `UI/Highlights.xml`: `SnowveSettlePlan` (HexContour, width .35, gold
@@ -265,6 +274,10 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   after `ResourceIconManager`, so marks draw over yield/resource icons and under unit flags, city banners,
   panels, chat and popups, and hide with the world view (e.g. diplomacy leader screens). `LoadNewContext` from
   `InGame.lua` would make it the last child of InGame, drawn over every panel. Draw order is child order.
+  The Player Indicators panel can't stay at that layer (WorldView's panels drew over it), so `MovePanelUp`
+  `ChangeParent`s `SpotPanel` into the `SnowvePanels` container that `UI/InGame.xml` declares right after
+  WorldView: over the HUD panels, under popups and the top bar. The container is declared after this context,
+  so the lookup runs on first use (RefreshPanel, SequenceGameInitComplete), not while the file loads.
 
 ## Turn-0 settler move confirmation (UI/SnowveSettlerConfirm.lua + .xml, CvGame.cpp)
 
@@ -284,7 +297,7 @@ move; Cancel (or Esc) drops it. From turn 1, or once a city exists, nothing chan
 
 ## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
 
-The Map and Spots buttons in `UI/MiniMapPanel.xml` are plain `<Button Size="45.45" Texture=...>` with
+The Map button in `UI/MiniMapPanel.xml` is a plain `<Button Size="45.45" Texture=...>` with
 EUI's DC45 layout, the same as EUI's DiploCorner buttons and `Art/DC45_ResetTurnTimerButtonImage.dds`: 45x180
 uncompressed BGRA, four 45px states stacked top to bottom (normal, hover = purple disc, pressed, disabled), and
 a 128-byte header copied byte-for-byte from EUI's `Art2/DC45_Generic.dds` (flags 0x100F, pitch 180, caps
@@ -292,5 +305,6 @@ a 128-byte header copied byte-for-byte from EUI's `Art2/DC45_Generic.dds` (flags
 nine DC45 icons (icon pixels left out); each glyph is drawn at 8x and downscaled onto all four states with a
 soft drop shadow. They live in `UI/Art/` because `UI` is one of the package's GameplaySkin directories.
 The hover description is the button's ToolTip: a gold title line, then one sentence.
-`UI/Art/DC45_SnowveHotkeys.dds` (keycaps) is currently unused: the hotkey manager is a text button in the map
-options panel, so the strategic view toggle keeps its slot beside the minimap.
+`UI/Art/DC45_SnowveHotkeys.dds` (keycaps) and `DC45_SnowveSpots.dds` are currently unused: the hotkey manager is
+a text button and the Player Indicators toggle a checkbox in the map options panel, so the strategic view toggle
+keeps its slot beside the minimap and the column stays under the top of the minimap frame.

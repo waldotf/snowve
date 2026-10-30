@@ -164,6 +164,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iIdeologyPressureUnhappinessModifier(0),
 	m_iHappinessPerImprovedSeaLuxury(0),
 	m_iHappinessPerNationalWonder(0),
+	m_iNationalWonderUnitProductionModifier(0),
 	m_eGreatGeneralFreeUnitClass(NO_UNITCLASS),
 
 	m_iProductionFromGarrison(0), // NQMP GJS - Military Caste
@@ -435,6 +436,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iIdeologyPressureUnhappinessModifier = kResults.GetInt("IdeologyPressureUnhappinessModifier");
 	m_iHappinessPerImprovedSeaLuxury = kResults.GetInt("HappinessPerImprovedSeaLuxury");
 	m_iHappinessPerNationalWonder = kResults.GetInt("HappinessPerNationalWonder");
+	m_iNationalWonderUnitProductionModifier = kResults.GetInt("NationalWonderUnitProductionModifier");
 
 	m_iProductionFromGarrison = kResults.GetInt("ProductionFromGarrison"); // NQMP GJS - Military Caste
 	m_bGoldenAgeCultureBonusDisabled = kResults.GetBool("GoldenAgeCultureBonusDisabled");
@@ -1554,6 +1556,12 @@ int CvPolicyEntry::GetHappinessPerImprovedSeaLuxury() const
 int CvPolicyEntry::GetHappinessPerNationalWonder() const
 {
 	return m_iHappinessPerNationalWonder;
+}
+
+/// Percent Production towards units in a city for each National Wonder in that city (Fascism)
+int CvPolicyEntry::GetNationalWonderUnitProductionModifier() const
+{
+	return m_iNationalWonderUnitProductionModifier;
 }
 
 /// Unit class handed out free in the capital whenever a Great General is born (Fascist Art)
@@ -2849,6 +2857,9 @@ int CvPlayerPolicies::GetNumericModifier(PolicyModifierType eType)
 				break;
 			case POLICYMOD_HAPPINESS_PER_NATIONAL_WONDER:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetHappinessPerNationalWonder();
+				break;
+			case POLICYMOD_NATIONAL_WONDER_UNIT_PRODUCTION_MODIFIER:
+				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetNationalWonderUnitProductionModifier();
 				break;
 			// snowve end
 			// NQMP GJS - Military Caste begin

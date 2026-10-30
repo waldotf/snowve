@@ -32,5 +32,11 @@
     <!-- Streamer Panel End -->
 
   </Stack>
-  
+
+  <!-- Turn timer speed: right of the Streamer Panel (its 540 width centered, plus an 8px gap), vertically centered on it.
+       The host clicks to cycle 1x, 1.5x, 2x, 4x, 8x, 16x; everyone else sees it disabled. Hidden without a turn timer. -->
+  <GridButton Anchor="C,B" Offset="308,19" Size="60,40" Style="SmallButton" ID="TimerSpeedButton" Hidden="1" >
+    <Label Anchor="C,C" Offset="0,0" String="1x" Font="TwCenMT22" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="TimerSpeedLabel" />
+  </GridButton>
+
 </Context>

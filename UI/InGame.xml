@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Anton Strenger (Firaxis Games) -->
-<!-- Snowve: copy of the BNW file (Assets/DLC/Expansion2/UI/InGame/InGame.xml; EUI does not ship one). The one
-     change: SnowveSettlePlans (city spot marks) loads inside WorldViewControls, right after the resource icons,
+<!-- Snowve: copy of the BNW file (Assets/DLC/Expansion2/UI/InGame/InGame.xml; EUI does not ship one). Two
+     changes: SnowveSettlePlans (city spot marks) loads inside WorldViewControls, right after the resource icons,
      so the marks draw just above the map: over yield and resource icons, under unit flags, city banners, every
      panel, the chat and all popups. Loaded from InGame.lua with LoadNewContext it was the last child of InGame
-     and drew over everything. -->
+     and drew over everything. And the SnowvePanels container right after WorldView, which SnowveSettlePlans
+     moves its Player Indicators panel into so that panel draws over WorldView's panels and under the popups. -->
 <Context Name="InGame">
 	<LuaContext FileName="Assets/UI/Civilopedia/CivilopediaScreen" ID="CivilopediaScreen" Hidden="True"/>
 	<Container Size="F,F" ID="BulkUI">
@@ -21,6 +22,7 @@
 		</Container>
 		<Container ID="PopupTextContainer"/>
 		<LuaContext FileName="Assets/UI/InGame/WorldView/WorldView" ID="WorldView"/>
+		<Container ID="SnowvePanels" Size="F,F" />
 		<LuaContext FileName="Assets/UI/InGame/CityView/CityView" ID="CityView" Hidden="True"/>
 		<LuaContext FileName="Assets/UI/InGame/TechTree/TechTree" ID="TechTree" Hidden="True"/>
     <LuaContext FileName="Assets/UI/FrontEnd/Multiplayer/StagingRoom" ID="StagingRoom" Hidden="1"/>

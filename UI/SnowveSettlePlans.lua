@@ -37,8 +37,8 @@
 --
 -- Player Indicators panel (top left of the screen): a header row with an icon over each count column, then one row per
 -- player of the team with their civ symbol, name, the number of city spot marks and of arrows they set, and a Clear
--- button that clears both for the whole team. It is toggled by the "Spots"
--- button beside the minimap (MiniMapPanel.lua, LuaEvents.SnowveSettlePlanPanelToggled); the setting is saved per
+-- button that clears both for the whole team. It is toggled by the "Player Indicators panel"
+-- checkbox in the map options panel (MiniMapPanel.lua, LuaEvents.SnowveSettlePlanPanelToggled); the setting is saved per
 -- machine in the "SnowveData" user data as bEnabledSettlePlanPanel and is on unless switched off. The panel is
 -- hidden while there are no marks or arrows and while the city screen is open.
 --
@@ -56,7 +56,9 @@
 --
 -- Loaded from UI/InGame.xml (a copy of the BNW file) inside WorldViewControls, right after the resource icons, so
 -- the marks draw just above the map: under unit flags, city banners, panels, chat and popups. Do not load it from
--- InGame.lua with LoadNewContext: that makes it the last child of InGame, drawn over everything.
+-- InGame.lua with LoadNewContext: that makes it the last child of InGame, drawn over everything. The Player Indicators
+-- panel must not stay that low (it would sit under WorldView's panels), so MovePanelUp moves it into InGame.xml's
+-- SnowvePanels container, right after WorldView: over the HUD panels, under the popups and the top bar.
 -------------------------------------------------
 include( "IconSupport" );
 
@@ -428,6 +430,20 @@ local PANEL_PAD_Y = 34;		-- header row above the rows plus the bottom margin, se
 local g_PanelUserData = Modding.OpenUserData( "SnowveData", 1 );
 local bPanelEnabled = g_PanelUserData.GetValue( "bEnabledSettlePlanPanel" ) ~= 0;
 local tPanelRows = {};		-- [ iPlayer ] = SpotRowInstance; built once per player and reused, never destroyed
+local bPanelMoved = false;
+
+-- SnowvePanels is declared in InGame.xml after this context, so it does not exist yet while this file loads: move the
+-- panel on first use instead.
+local function MovePanelUp()
+	if bPanelMoved then
+		return;
+	end
+	local pContainer = ContextPtr:LookUpControl( "/InGame/SnowvePanels" );
+	if pContainer ~= nil then
+		Controls.SpotPanel:ChangeParent( pContainer );
+		bPanelMoved = true;
+	end
+end
 
 -- You, then the living teammates (the G cycle order), then anyone else who still has marks or arrows, e.g. a teammate
 -- who died.
@@ -466,6 +482,7 @@ local function GetPanelRow( iPlayer )
 end
 
 RefreshPanel = function()
+	MovePanelUp();
 	local bAnyMarks = next( tMarks ) ~= nil or next( tArrows ) ~= nil;
 	local bShow = bPanelEnabled and bAnyMarks and not bCityScreenOpen;
 	Controls.SpotPanel:SetHide( not bShow );
@@ -671,6 +688,7 @@ Events.SerialEventCityCreated.Add( OnCityCreated );
 
 -- A player who rejoins (or loads a running game) asks the teammates for their marks.
 local function OnGameInitComplete()
+	MovePanelUp();
 	if Game.GetElapsedGameTurns() > 0 then
 		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_REQUEST", "{SKP?}" );
 	end

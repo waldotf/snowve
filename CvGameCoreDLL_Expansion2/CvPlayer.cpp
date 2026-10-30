@@ -3430,7 +3430,11 @@ UnitTypes CvPlayer::GetSwappedUnitType(UnitTypes eUnit) const
 			continue;
 		const UnitTypes eOriginal = pkCivInfo->GetUnitTypeSwapRevert(eUnit);
 		if(eOriginal != NO_UNIT)
-			return eOriginal;
+		{
+			// Then our own version of it, if we have one (a Zulu Worker taken by Vietnam is a Vietnamese Worker)
+			const UnitTypes eOwnOfOriginal = getCivilizationInfo().GetUnitTypeSwap(eOriginal);
+			return (eOwnOfOriginal != NO_UNIT) ? eOwnOfOriginal : eOriginal;
+		}
 	}
 
 	return eUnit;
@@ -4579,6 +4583,17 @@ void CvPlayer::doTurnPostDiplomacy()
 
 	// Science
 	doResearch();
+
+	// Snowve: a city that finished an order this turn got no research-process science above (the
+	// overflow exploit fix in CvCity::doProduction). Science has now been collected, so release that
+	// latch; otherwise a city switched to Research during the coming turn shows no science for it.
+	{
+		int iLoop = 0;
+		for(CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			pLoopCity->SetFinishedOrderThisTurn(false);
+		}
+	}
 
 	GetEspionage()->DoTurn();
 
@@ -12170,47 +12185,47 @@ int CvPlayer::GetHappinessFromPolicies() const
 }
 
 //	--------------------------------------------------------------------------------
-/// Water tiles we hold that carry a luxury resource with the improvement that trades it (Exploration finisher)
+/// Water tiles we hold that carry a luxury resource with the improvement that trades it (Exploration finisher).
+/// Every tile we own counts, not just the ones a city can work: borders reach past the third ring.
 int CvPlayer::GetNumImprovedSeaLuxuries() const
 {
 	int iCount = 0;
 
-	const CvCity* pLoopCity;
-	int iLoop;
-	for(pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	for(uint uiPlotIndex = 0; uiPlotIndex < m_aiPlots.size(); uiPlotIndex++)
 	{
-		for(int iCityPlotLoop = 0; iCityPlotLoop < NUM_CITY_PLOTS; iCityPlotLoop++)
+		if(m_aiPlots[uiPlotIndex] == -1)
 		{
-			// Count each tile once, under the city that holds it
-			CvPlot* pLoopPlot = plotCity(pLoopCity->getX(), pLoopCity->getY(), iCityPlotLoop);
-			if(pLoopPlot == NULL || pLoopPlot->getWorkingCity() != pLoopCity || !pLoopPlot->isWater())
-			{
-				continue;
-			}
+			continue;
+		}
 
-			const ResourceTypes eResource = pLoopPlot->getResourceType(getTeam());
-			if(eResource == NO_RESOURCE)
-			{
-				continue;
-			}
+		CvPlot* pLoopPlot = GC.getMap().plotByIndex(m_aiPlots[uiPlotIndex]);
+		if(pLoopPlot == NULL || pLoopPlot->getOwner() != GetID() || !pLoopPlot->isWater())
+		{
+			continue;
+		}
 
-			CvResourceInfo* pkResource = GC.getResourceInfo(eResource);
-			if(pkResource == NULL || pkResource->getResourceUsage() != RESOURCEUSAGE_LUXURY)
-			{
-				continue;
-			}
+		const ResourceTypes eResource = pLoopPlot->getResourceType(getTeam());
+		if(eResource == NO_RESOURCE)
+		{
+			continue;
+		}
 
-			const ImprovementTypes eImprovement = pLoopPlot->getImprovementType();
-			if(eImprovement == NO_IMPROVEMENT || pLoopPlot->IsImprovementPillaged())
-			{
-				continue;
-			}
+		CvResourceInfo* pkResource = GC.getResourceInfo(eResource);
+		if(pkResource == NULL || pkResource->getResourceUsage() != RESOURCEUSAGE_LUXURY)
+		{
+			continue;
+		}
 
-			CvImprovementEntry* pkImprovement = GC.getImprovementInfo(eImprovement);
-			if(pkImprovement != NULL && pkImprovement->IsImprovementResourceTrade(eResource))
-			{
-				iCount++;
-			}
+		const ImprovementTypes eImprovement = pLoopPlot->getImprovementType();
+		if(eImprovement == NO_IMPROVEMENT || pLoopPlot->IsImprovementPillaged())
+		{
+			continue;
+		}
+
+		CvImprovementEntry* pkImprovement = GC.getImprovementInfo(eImprovement);
+		if(pkImprovement != NULL && pkImprovement->IsImprovementResourceTrade(eResource))
+		{
+			iCount++;
 		}
 	}
 
@@ -13900,52 +13915,6 @@ void CvPlayer::DoGreatWriterCultureBoost()
 	}
 
 	m_aiGreatWriterCultureBoostExpiry.push_back(iGameTurn + iTurns);
-}
-
-//	--------------------------------------------------------------------------------
-/// Hand a city a one-off yield. Food and Production land in the city; the rest have no city store, so they
-/// go to the player, which is where the city would have sent them anyway.
-void CvPlayer::DoInstantYieldInCity(CvCity* pCity, YieldTypes eYield, int iValue)
-{
-	if(pCity == NULL || iValue == 0)
-	{
-		return;
-	}
-
-	switch(eYield)
-	{
-	case YIELD_FOOD:
-		pCity->changeFood(iValue);
-		break;
-	case YIELD_PRODUCTION:
-		pCity->changeProduction(iValue);
-		break;
-	case YIELD_GOLD:
-		GetTreasury()->ChangeGold(iValue);
-		break;
-	case YIELD_CULTURE:
-		changeJONSCulture(iValue);
-		break;
-	case YIELD_FAITH:
-		ChangeFaith(iValue);
-		break;
-	case YIELD_SCIENCE:
-		{
-			const TechTypes eCurrentTech = GetPlayerTechs()->GetCurrentResearch();
-			if(eCurrentTech == NO_TECH)
-			{
-				changeOverflowResearch(iValue);
-			}
-			else
-			{
-				GET_TEAM(getTeam()).GetTeamTechs()->ChangeResearchProgress(eCurrentTech, iValue, GetID());
-			}
-		}
-		break;
-	default:
-		// Tourism and Golden Age points have no one-off form here
-		break;
-	}
 }
 
 //	--------------------------------------------------------------------------------

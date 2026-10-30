@@ -706,7 +706,6 @@ public:
 	int GetGreatWriterCultureBoostModifier() const;
 	void DoGreatWriterCultureBoost();
 
-	void DoInstantYieldInCity(CvCity* pCity, YieldTypes eYield, int iValue);
 	int GetTourismBonusTurns() const;
 	void ChangeTourismBonusTurns(int iChange);
 

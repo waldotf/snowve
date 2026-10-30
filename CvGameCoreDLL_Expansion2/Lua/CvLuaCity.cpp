@@ -373,6 +373,8 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(ChangeBaseYieldRateFromMisc);
 
 	Method(GetBaseYieldRateFromReligion);
+	Method(GetBorderTraitYield);
+	Method(GetGoldSpentTraitYield);
 	Method(ChangeBaseYieldRateFromReligion);
 
 	Method(GetYieldPerPopTimes100);
@@ -2949,6 +2951,20 @@ int CvLuaCity::lChangeBaseYieldRateFromMisc(lua_State* L)
 int CvLuaCity::lGetBaseYieldRateFromReligion(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetBaseYieldRateFromReligion);
+}
+
+//------------------------------------------------------------------------------
+//int GetBorderTraitYield(YieldTypes eYield); yield from the owner's border trait (Quebec)
+int CvLuaCity::lGetBorderTraitYield(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetBorderTraitYield);
+}
+
+//------------------------------------------------------------------------------
+//int GetGoldSpentTraitYield(YieldTypes eYield); yield per turn earned from Gold invested in the city (Quebec)
+int CvLuaCity::lGetGoldSpentTraitYield(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetGoldSpentTraitYield);
 }
 
 //------------------------------------------------------------------------------

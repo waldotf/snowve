@@ -105,8 +105,9 @@ CvGame::CvGame() :
 	, m_curTurnTimer()
 	, m_timeSinceGameTurnStart()
 	, m_fCurrentTurnTimerPauseDelta(0.f)
-	, m_fLastPlayerTurnTimerAcceleration(0.f)
+	, m_fTurnTimerSpeedAcceleration(0.f)
 	, m_fLastTurnTimerReading(-1.f)
+	, m_iTurnTimerSpeedIndex(0)
 	, m_bIsPaused(false)
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
@@ -1182,8 +1183,9 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	uninit();
 
 	m_fCurrentTurnTimerPauseDelta = 0.f;
-	m_fLastPlayerTurnTimerAcceleration = 0.f;
+	m_fTurnTimerSpeedAcceleration = 0.f;
 	m_fLastTurnTimerReading = -1.f;
+	m_iTurnTimerSpeedIndex = 0;
 
 	CvString strUTF8DatabasePath = gDLL->GetCacheFolderPath();
 	strUTF8DatabasePath += "Civ5SavedGameDatabase.db";
@@ -2034,9 +2036,9 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 				//Time since the game (year) turn started.  Used for measuring time for players in simultaneous turn mode.
 				float timeSinceGameTurnStart = m_timeSinceGameTurnStart.Peek() + m_fCurrentTurnTimerPauseDelta; 
 				
-				//Once everyone but one player is done, the clock may run faster so a single
-				//player is not holding the whole game for the full timer.
-				const float fAcceleration = UpdateLastPlayerTurnTimerAcceleration(timeSinceGameTurnStart);
+				//The host can speed the clock up (the button beside the Streamer Panel) so a long
+				//timer does not leave everyone waiting on one player.
+				const float fAcceleration = UpdateTurnTimerSpeedAcceleration(timeSinceGameTurnStart);
 
 				setTimeElapsed((curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart) + fAcceleration);
 				float timeElapsed = getTimeElapsed();
@@ -2123,61 +2125,39 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 }
 
 //	-----------------------------------------------------------------------------------------------
-/// How much faster the turn timer runs once only one player is left to move.
-static const float TURN_TIMER_LAST_PLAYER_FACTOR = 2.0f;
+/// The turn timer speeds the host cycles through, in percent of real time. Index 0 is normal speed.
+static const int TURN_TIMER_SPEED_PERCENTS[] = { 100, 150, 200, 400, 800, 1600 };
+static const int NUM_TURN_TIMER_SPEEDS = sizeof(TURN_TIMER_SPEED_PERCENTS) / sizeof(TURN_TIMER_SPEED_PERCENTS[0]);
 
 //	-----------------------------------------------------------------------------------------------
-/// Is every human but one done with this game turn?
-bool CvGame::IsWaitingOnLastHumanPlayer() const
+/// How fast the turn timer runs this turn, in percent of real time (100 = normal).
+int CvGame::GetTurnTimerSpeedPercent() const
 {
-	int iHumans = 0;
-	int iStillMoving = 0;
-
-	for(int iI = 0; iI < MAX_CIV_PLAYERS; ++iI)
-	{
-		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
-		if(!kPlayer.isAlive() || !kPlayer.isHuman() || kPlayer.isObserver())
-		{
-			continue;
-		}
-
-		//Sequential turns hand the timer to one player at a time, so "everyone else is
-		//done" is the normal state there and would mean a permanent speed-up.
-		if(!kPlayer.isSimultaneousTurns())
-		{
-			return false;
-		}
-
-		++iHumans;
-		if(kPlayer.isTurnActive() && !gDLL->HasReceivedTurnComplete(kPlayer.GetID()))
-		{
-			++iStillMoving;
-		}
-	}
-
-	return iHumans > 1 && iStillMoving == 1;
+	return TURN_TIMER_SPEED_PERCENTS[m_iTurnTimerSpeedIndex];
 }
 
 //	-----------------------------------------------------------------------------------------------
-/// Elapsed time to add on top of the real clock because we are waiting on one player.
+/// Step to the next speed, wrapping back to normal after the fastest. Runs on every client from
+/// the host's net message (CvDllNetMessageHandler::ResponseGiftUnit, code -9).
+void CvGame::CycleTurnTimerSpeed()
+{
+	m_iTurnTimerSpeedIndex = (m_iTurnTimerSpeedIndex + 1) % NUM_TURN_TIMER_SPEEDS;
+}
+
+//	-----------------------------------------------------------------------------------------------
+/// Elapsed time to add on top of the real clock for the host-set turn timer speed.
 /// Accrued against the timer's own reading rather than recomputed from a start mark, so the
 /// bar only ever changes rate -- it never jumps, and it does not matter how often this is called.
-float CvGame::UpdateLastPlayerTurnTimerAcceleration(float fTimerReading)
+float CvGame::UpdateTurnTimerSpeedAcceleration(float fTimerReading)
 {
-	if(!isOption("GAMEOPTION_LAST_PLAYER_DOUBLE_TIMER"))
+	if(m_fLastTurnTimerReading >= 0.f && fTimerReading > m_fLastTurnTimerReading)
 	{
-		return 0.f;
-	}
-
-	if(m_fLastTurnTimerReading >= 0.f && fTimerReading > m_fLastTurnTimerReading
-		&& IsWaitingOnLastHumanPlayer())
-	{
-		m_fLastPlayerTurnTimerAcceleration +=
-			(fTimerReading - m_fLastTurnTimerReading) * (TURN_TIMER_LAST_PLAYER_FACTOR - 1.f);
+		m_fTurnTimerSpeedAcceleration +=
+			(fTimerReading - m_fLastTurnTimerReading) * (GetTurnTimerSpeedPercent() - 100) / 100.f;
 	}
 
 	m_fLastTurnTimerReading = fTimerReading;
-	return m_fLastPlayerTurnTimerAcceleration;
+	return m_fTurnTimerSpeedAcceleration;
 }
 
 //	-----------------------------------------------------------------------------------------------
@@ -4887,7 +4867,7 @@ void CvGame::resetTurnTimer(bool resetGameTurnStart)
 {
 	m_curTurnTimer.Start();
 	m_fCurrentTurnTimerPauseDelta = 0;
-	m_fLastPlayerTurnTimerAcceleration = 0.f;
+	m_fTurnTimerSpeedAcceleration = 0.f;
 	m_fLastTurnTimerReading = -1.f;
 	if(resetGameTurnStart)
 	{
@@ -8125,6 +8105,8 @@ void CvGame::doTurn()
 
 	setPreviousTurnLen(static_cast<float>(getMaxTurnLen()));
 	GC.getGame().m_bIsPaused = false;
+	//Every turn starts at normal timer speed; the host speeds it up again if they want to.
+	m_iTurnTimerSpeedIndex = 0;
 	//We reset the turn timer now so that we know that the turn timer has been reset at least once for
 	//this turn.  CvGameController::Update() will continue to reset the timer if there is prolonged ai processing.
 	resetTurnTimer(true);
@@ -8183,6 +8165,9 @@ void CvGame::doTurn()
 	}
 
 	setHasReceivedFirstMission(false);
+	// Snowve: also clear the turn-loading move latch, so an order that set it without any response
+	// releasing it (e.g. one sent just as the turn ended) cannot block unit orders past this turn.
+	setMPOrderedMoveOnTurnLoading(false);
 
 	incrementGameTurn();
 	incrementElapsedGameTurns();

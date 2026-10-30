@@ -860,6 +860,20 @@ function GetYieldTooltip(pCity, iYieldType, iBase, iTotal, strIconString, strMod
 		strYieldBreakdown = strYieldBreakdown .. "[ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_YIELD_FROM_GREAT_WORKS", iYieldFromGreatWorks, strIconString);
 		strYieldBreakdown = strYieldBreakdown .. "[NEWLINE]";
 	end
+
+	-- Snowve: Quebec's trait yields (Culture shows under "from Traits" instead). The methods are new in the DLL, so check first.
+	if (iYieldType ~= YieldTypes.YIELD_CULTURE and pCity.GetBorderTraitYield ~= nil) then
+		local iYieldFromBorders = pCity:GetBorderTraitYield(iYieldType);
+		if (iYieldFromBorders ~= 0) then
+			strYieldBreakdown = strYieldBreakdown .. "[ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_YIELD_FROM_BORDERS", iYieldFromBorders, strIconString);
+			strYieldBreakdown = strYieldBreakdown .. "[NEWLINE]";
+		end
+		local iYieldFromGoldInvested = pCity:GetGoldSpentTraitYield(iYieldType);
+		if (iYieldFromGoldInvested ~= 0) then
+			strYieldBreakdown = strYieldBreakdown .. "[ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_YIELD_FROM_GOLD_INVESTED", iYieldFromGoldInvested, strIconString);
+			strYieldBreakdown = strYieldBreakdown .. "[NEWLINE]";
+		end
+	end
 	
 	if (iYieldType == YieldTypes.YIELD_FOOD) then
 		local iYieldFromTrade = pCity:GetYieldRate(YieldTypes.YIELD_FOOD, false) - pCity:GetYieldRate(YieldTypes.YIELD_FOOD, true);

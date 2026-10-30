@@ -532,9 +532,10 @@ UpdateStrategicViewToggleTT();
 -- Streamer Panel toggle
 --
 -- The panel itself is drawn by MPTurnPanel (it sits where the turn queue used
--- to be). These two buttons only flip the saved setting and tell that context
--- about it through LuaEvents.StreamerPanelToggled. The setting is per-machine
--- user data, read by both contexts, and is on unless it was switched off.
+-- to be). The checkbox in the map options panel only flips the saved setting and
+-- tells that context about it through LuaEvents.StreamerPanelToggled. The setting
+-- is per-machine user data, read by both contexts, and is on unless it was
+-- switched off.
 ----------------------------------------------------------------
 local g_StreamerUserData = Modding.OpenUserData( "SnowveData", 1 );
 
@@ -542,19 +543,10 @@ local function IsStreamerPanelEnabled()
 	return g_StreamerUserData.GetValue( "bEnabledStreamerPanel" ) ~= 0;
 end
 
-local function UpdateStreamerButtons( bEnabled )
-	Controls.StreamerViewButtonOpen:SetHide( bEnabled );
-	Controls.StreamerViewButtonClose:SetHide( not bEnabled );
-end
-
-local function SetStreamerPanelEnabled( bEnabled )
-	g_StreamerUserData.SetValue( "bEnabledStreamerPanel", bEnabled and 1 or 0 );
-	UpdateStreamerButtons( bEnabled );
-	LuaEvents.StreamerPanelToggled( bEnabled );
-end
-
-Controls.StreamerViewButtonOpen:RegisterCallback( Mouse.eLClick, function() SetStreamerPanelEnabled( true ); end );
-Controls.StreamerViewButtonClose:RegisterCallback( Mouse.eLClick, function() SetStreamerPanelEnabled( false ); end );
+Controls.ShowStreamerPanel:RegisterCheckHandler( function( bIsChecked )
+	g_StreamerUserData.SetValue( "bEnabledStreamerPanel", bIsChecked and 1 or 0 );
+	LuaEvents.StreamerPanelToggled( bIsChecked );
+end );
 
 -- The hotkey manager button sits in the map options panel; close the panel when it opens the screen.
 Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function()
@@ -565,36 +557,72 @@ Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function()
 end );
 Controls.MapInfoButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveMapInfoOpen(); end );
 
+-- View Summary: opens UI/EndGameMenu. Shown while that screen is closed, once
+-- it has been closed with its Close Menu button (the game is over) or once the
+-- active player is the last human connected to a multiplayer game.
+local g_bEndGameMenuOpen = false;
+local g_bEndGameMenuClosed = false;
+
+local function IsLastHumanInGame()
+	if not Game.IsNetworkMultiPlayer() then
+		return false;
+	end
+	local iActivePlayer = Game.GetActivePlayer();
+	for iPlayer = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local pPlayer = Players[iPlayer];
+		if iPlayer ~= iActivePlayer and pPlayer:IsHuman() and Network.IsPlayerConnected( iPlayer ) then
+			return false;
+		end
+	end
+	return true;
+end
+
+local function UpdateViewSummaryButton()
+	local bShow = not g_bEndGameMenuOpen and (g_bEndGameMenuClosed or IsLastHumanInGame());
+	Controls.ViewSummaryButton:SetHide( not bShow );
+end
+
+Controls.ViewSummaryButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveEndGameMenuReopen(); end );
+LuaEvents.SnowveEndGameMenuClosed.Add( function()
+	g_bEndGameMenuOpen = false;
+	g_bEndGameMenuClosed = true;
+	UpdateViewSummaryButton();
+end );
+LuaEvents.SnowveEndGameMenuOpened.Add( function()
+	g_bEndGameMenuOpen = true;
+	UpdateViewSummaryButton();
+end );
+Events.MultiplayerGamePlayerDisconnected.Add( UpdateViewSummaryButton );
+Events.MultiplayerGamePlayerUpdated.Add( UpdateViewSummaryButton );
+Events.ActivePlayerTurnStart.Add( UpdateViewSummaryButton );
+UpdateViewSummaryButton();
+
 ----------------------------------------------------------------
--- Player Indicators panel toggle ("Spots" icon)
+-- Player Indicators panel checkbox (map options panel)
 --
--- The panel itself is drawn by SnowveSettlePlans (top left of the screen). This
--- button flips the saved setting and tells that context through
+-- The panel itself is drawn by SnowveSettlePlans (top left of the screen). The
+-- checkbox flips the saved setting and tells that context through
 -- LuaEvents.SnowveSettlePlanPanelToggled. Same per-machine user data as the
--- streamer panel; on unless it was switched off. The button is dimmed while off.
+-- streamer panel; on unless it was switched off.
 ----------------------------------------------------------------
 local function IsSettlePlanPanelEnabled()
 	return g_StreamerUserData.GetValue( "bEnabledSettlePlanPanel" ) ~= 0;
 end
 
-local function UpdateSettlePlanButton( bEnabled )
-	Controls.SettlePlanButton:SetAlpha( bEnabled and 1.0 or 0.5 );
-	Controls.SettlePlanButton:LocalizeAndSetToolTip( bEnabled and "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT" or "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SHOW_TT" );
-end
-
-Controls.SettlePlanButton:RegisterCallback( Mouse.eLClick, function()
-	local bEnabled = not IsSettlePlanPanelEnabled();
-	g_StreamerUserData.SetValue( "bEnabledSettlePlanPanel", bEnabled and 1 or 0 );
-	UpdateSettlePlanButton( bEnabled );
-	LuaEvents.SnowveSettlePlanPanelToggled( bEnabled );
+Controls.ShowSettlePlanPanel:RegisterCheckHandler( function( bIsChecked )
+	g_StreamerUserData.SetValue( "bEnabledSettlePlanPanel", bIsChecked and 1 or 0 );
+	LuaEvents.SnowveSettlePlanPanelToggled( bIsChecked );
 end );
 
 ----------------------------------------------------------------
 -- Button column beside the minimap, bottom to top: strategic view and map
 -- options (both in the XML stack), then turn timer (only when the turn timer is
--- on), streamer toggle, map info, Player Indicators toggle. Every slot above the
--- stack is placed here from one running offset so a new button can't land on top
--- of another one. The hotkey manager button lives in the map options panel.
+-- on), map info. Every slot above the stack is placed here from
+-- one running offset so a new button can't land on top of another one. The
+-- hotkey manager button and the Player Indicators and Streamer Panel checkboxes
+-- live in the map options panel. With the turn timer shown the column reaches
+-- 181, under the top of the minimap frame (237: its 276 height less the 39 it
+-- hangs below the screen), which leaves room for one more button.
 ----------------------------------------------------------------
 local BUTTON_COLUMN_X = 346;
 local BUTTON_COLUMN_FIRST_Y = 91;	-- directly above the map options button
@@ -606,14 +634,9 @@ function LayoutButtonColumn()
 		Controls.ResetTurnTimerButton:SetOffsetVal( BUTTON_COLUMN_X, y );
 		y = y + BUTTON_SLOT_HEIGHT;
 	end
-	Controls.StreamerViewButtonOpen:SetOffsetVal( BUTTON_COLUMN_X, y );
-	Controls.StreamerViewButtonClose:SetOffsetVal( BUTTON_COLUMN_X, y );
-	y = y + BUTTON_SLOT_HEIGHT;
 	Controls.MapInfoButton:SetOffsetVal( BUTTON_COLUMN_X, y );
-	y = y + BUTTON_SLOT_HEIGHT;
-	Controls.SettlePlanButton:SetOffsetVal( BUTTON_COLUMN_X, y );
 end
 LayoutButtonColumn();
 
-UpdateStreamerButtons( IsStreamerPanelEnabled() );
-UpdateSettlePlanButton( IsSettlePlanPanelEnabled() );
+Controls.ShowStreamerPanel:SetCheck( IsStreamerPanelEnabled() );
+Controls.ShowSettlePlanPanel:SetCheck( IsSettlePlanPanelEnabled() );

@@ -23,8 +23,8 @@ local BELIEFS_ON_FIRST_LINE = 3;
 
 local g_LastSignature = nil;
 
--- Whether the panel is shown. Toggled by the buttons in MiniMapPanel, which
--- save the choice here; a missing value means it was never switched off.
+-- Whether the panel is shown. Toggled by the checkbox in MiniMapPanel's map
+-- options panel, which saves the choice here; a missing value means it was never switched off.
 local g_StreamerUserData = Modding.OpenUserData( "SnowveData", 1 );
 local g_StreamerEnabled = g_StreamerUserData.GetValue( "bEnabledStreamerPanel" ) ~= 0;
 
@@ -258,7 +258,7 @@ Events.SerialEventGameDataDirty.Add( UpdateStreamerPanel );
 Events.NewGameTurn.Add( UpdateStreamerPanel );
 
 ----------------------------------------------
--- The toggle buttons next to the minimap were clicked.
+-- The Streamer Panel checkbox in the map options panel was clicked.
 function OnStreamerPanelToggled( bEnabled )
 	g_StreamerEnabled = bEnabled;
 	Controls.StreamerPanel:SetHide( not bEnabled );
@@ -278,6 +278,60 @@ LuaEvents.StreamerPanelToggled.Add( OnStreamerPanelToggled );
 function showEndTurnTimer()
 	return Game.IsOption(GameOptionTypes.GAMEOPTION_END_TURN_TIMER_ENABLED);
 end
+
+-------------------------------------------------------------------------
+-- Turn Timer Speed Button
+--
+-- The host clicks it to step the turn timer through 1x, 1.5x, 2x, 4x, 8x,
+-- 16x and back to 1x. The click goes out as gift unit code -9, which every
+-- client applies in CvDllNetMessageHandler::ResponseGiftUnit; the DLL keeps
+-- the speed and puts it back to 1x at the start of each turn. Everyone else
+-- sees the button disabled.
+-------------------------------------------------------------------------
+local g_TimerSpeedSignature = nil;
+
+function GetTimerSpeedText( iPercent )
+	if iPercent % 100 == 0 then
+		return string.format( "%dx", iPercent / 100 );
+	end
+	return string.format( "%.1fx", iPercent / 100 );
+end
+
+----------------------------------------------
+-- Called from frequent events (every timer tick), so the controls are only
+-- touched when the speed or who is host has changed.
+function UpdateTimerSpeedButton()
+	if Controls.TimerSpeedButton:IsHidden() then
+		return;
+	end
+
+	local iPercent = Game.GetTurnTimerSpeedPercent();
+	local bIsHost = Matchmaking.IsHost();
+	local signature = tostring( iPercent ) .. "|" .. tostring( bIsHost );
+	if signature == g_TimerSpeedSignature then
+		return;
+	end
+	g_TimerSpeedSignature = signature;
+
+	local speedText = GetTimerSpeedText( iPercent );
+	Controls.TimerSpeedLabel:SetText( speedText );
+	Controls.TimerSpeedButton:SetDisabled( not bIsHost );
+	if bIsHost then
+		Controls.TimerSpeedButton:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_TURN_TIMER_SPEED_HOST_TT", speedText ) );
+	else
+		Controls.TimerSpeedButton:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_TURN_TIMER_SPEED_TT", speedText ) );
+	end
+end
+Events.SerialEventGameDataDirty.Add( UpdateTimerSpeedButton );
+Events.NewGameTurn.Add( UpdateTimerSpeedButton );
+
+----------------------------------------------
+function OnTimerSpeedClicked()
+	if Matchmaking.IsHost() then
+		Network.SendGiftUnit( -1, -9 );
+	end
+end
+Controls.TimerSpeedButton:RegisterCallback( Mouse.eLClick, OnTimerSpeedClicked );
 
 
 -------------------------------------------------------------------------
@@ -362,6 +416,8 @@ function OnEndTurnTimerUpdate(percentComplete)
   -- Resize overall multiplayer hud elements stack because we resized the Turn Time Panel.
   Controls.MultiplayerStack:CalculateSize(); 
   Controls.MultiplayerStack:ReprocessAnchoring();
+
+  UpdateTimerSpeedButton();
 end
 Events.EndTurnTimerUpdate.Add(OnEndTurnTimerUpdate);
 
@@ -392,6 +448,8 @@ Events.ActivePlayerTurnStart.Add( OnActivePlayerTurnStart );
 ----------------------------------------------
 function ShowHide( isHide )
 	Controls.TurnTimeRoot:SetHide(not showEndTurnTimer());
+	Controls.TimerSpeedButton:SetHide(not showEndTurnTimer());
+	UpdateTimerSpeedButton();
 	-- The stack was sized at load with the turn timer still visible; without a turn timer that left
 	-- its 40px box + 5px padding as a gap under the Streamer Panel. Re-size so the panel sits flush
 	-- with the bottom of the screen.
