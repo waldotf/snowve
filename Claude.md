@@ -182,11 +182,12 @@ against the old building's before calling the port done.
 
 ## DLL builds in CI (.gitlab-ci.yml)
 
-A push to `snowve-dev` that touches `CvGameCoreDLL_Expansion2/` is built by GitLab CI on a self-hosted
-Windows runner (tag `civ5-dll`, VS2008 `vcbuild` on the `.vcproj`), which commits the new
-`CvGameCore_Expansion2.dll`/`.pdb` back to `snowve-dev` as `recompile dll` and uploads the PDB to Sentry.
-So a DLL source change needs no hand-built DLL in the same commit; pull before committing on top of
-it. Setup and details: `docs/building-the-dll.md`, "CI pipeline".
+A push to `snowve-dev` that touches `CvGameCoreDLL_Expansion2/` is built by GitLab CI on GitLab's hosted
+Windows runners (VC++ 2008 Express SP1 installed from the Internet Archive each run, then `vcbuild` on
+the `.vcproj`, as Lekmod's CI does). The pipeline commits the new `CvGameCore_Expansion2.dll`/`.pdb` back
+to `snowve-dev` as `recompile dll` and uploads the PDB to Sentry. So a DLL source change needs no
+hand-built DLL in the same commit; pull before committing on top of it. The six SDK dependency folders
+are committed in `CvGameCoreDLL_Expansion2/` (from Lekmod). Details: `docs/building-the-dll.md`, "CI pipeline".
 
 ## Committing
 

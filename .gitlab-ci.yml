@@ -1,36 +1,26 @@
 # Rebuild CvGameCore_Expansion2.dll / .pdb whenever a push to snowve-dev touches
-# CvGameCoreDLL_Expansion2/, and commit the result back to snowve-dev as "recompile dll"
-# when the built files differ from the ones in the branch, then upload its symbols to Sentry.
+# CvGameCoreDLL_Expansion2/, commit the result back to snowve-dev as "recompile dll" when
+# the built files differ from the ones in the branch, then upload its symbols to Sentry.
 #
-# The DLL only builds with the VC++ 2008 compiler (the shipped DLL links MSVCR90) and the
-# Civ V SDK's prebuilt Firaxis libraries, neither of which a GitLab-hosted runner has, so
-# every job runs on a self-hosted Windows runner tagged `civ5-dll`. Runner setup, variables and
-# tokens: docs/building-the-dll.md, "CI pipeline".
+# Everything runs on GitLab's hosted runners; nothing to host. The DLL needs the VC++ 2008
+# compiler (the shipped DLL is VC9: PE linker 9.0, MSVCR90), so build-dll installs Visual C++
+# 2008 Express SP1 from the Internet Archive on a fresh hosted Windows VM each run, the way
+# Lekmod's GitHub CI does (github.com/EnormousApplePie/Lekmod, .github/workflows/ci.yaml),
+# and builds the native .vcproj with vcbuild. The six Civ V SDK dependency folders live in
+# CvGameCoreDLL_Expansion2/ (copied from Lekmod), which is where $(SolutionDir) points.
+# Details: docs/building-the-dll.md, "CI pipeline".
 
 stages:
   - build
   - publish
 
 variables:
-  # Folder holding the six SDK dependency trees: CvWorldBuilderMap, CvGameCoreDLLUtil,
-  # CvLocalization, CvGameDatabase, FirePlace, ThirdPartyLibs. Override per runner
-  # (CI/CD variable or the runner's `environment`) if the SDK lives elsewhere.
-  CIV5_SDK_DIR: 'C:\Program Files (x86)\Steam\steamapps\common\Sid Meier''s Civilization V SDK\CvGameCoreSource'
-  VCBUILD: 'C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\vcpackages\vcbuild.exe'
-  # Where docs/building-the-dll.md's runner setup puts it; `sentry-cli` if it is on PATH.
-  SENTRY_CLI: 'C:\GitLab-Runner\sentry-cli.exe'
   DLL_COMMIT_MESSAGE: recompile dll
-  # The SDK trees are copied into the checkout for each build; keep them across jobs so the
-  # copy is incremental (robocopy /MIR) instead of from scratch.
-  GIT_CLEAN_FLAGS: >-
-    -ffdx
-    -e /CvGameCoreDLL_Expansion2/CvWorldBuilderMap/
-    -e /CvGameCoreDLL_Expansion2/CvGameCoreDLLUtil/
-    -e /CvGameCoreDLL_Expansion2/CvLocalization/
-    -e /CvGameCoreDLL_Expansion2/CvGameDatabase/
-    -e /CvGameCoreDLL_Expansion2/FirePlace/
-    -e /CvGameCoreDLL_Expansion2/ThirdPartyLibs/
-  GIT_DEPTH: "20"
+  # Visual Studio 2008 Express Editions with SP1, as archived on the Internet Archive. Size and
+  # SHA-1 are the ones archive.org publishes for the file (archive.org/metadata/vs-2008-express-w-sp-1).
+  VS2008_ISO_URL: https://archive.org/download/vs-2008-express-w-sp-1/VS2008-Express-w-SP1.ISO
+  VS2008_ISO_SHA1: da6ee2ffa7831efe78f07f07ed82f3f81e55ac4c
+  VS2008_ISO_SIZE: "784924672"
 
 # Pushes to snowve-dev that change the DLL source, plus "Run pipeline" from the web UI on
 # snowve-dev to force a rebuild. The pipeline's own commit only touches the two binaries in
@@ -45,24 +35,62 @@ variables:
 build-dll:
   stage: build
   extends: .on-dll-change
-  tags: [civ5-dll]
+  tags: [saas-windows-medium-amd64]
   interruptible: true
+  timeout: 2h
+  # Keeps the 785 MB ISO between runs so archive.org is only hit when the cache is cold.
+  cache:
+    key: vs2008-express-sp1-iso
+    paths:
+      - .vs2008-iso/
   script:
     - |
       $ErrorActionPreference = 'Continue'
+      $ProgressPreference = 'SilentlyContinue'
       $proj = 'CvGameCoreDLL_Expansion2'
 
-      # vcbuild on a bare .vcproj resolves $(SolutionDir) to the project folder, so the SDK
-      # trees go next to the sources -- the same layout as the last local BuildLog.htm.
-      foreach ($d in 'CvWorldBuilderMap', 'CvGameCoreDLLUtil', 'CvLocalization', 'CvGameDatabase', 'FirePlace', 'ThirdPartyLibs') {
-        $src = Join-Path $env:CIV5_SDK_DIR $d
-        if (-not (Test-Path -LiteralPath $src)) { throw "Civ V SDK folder not found: $src (set CIV5_SDK_DIR)" }
-        robocopy $src (Join-Path $proj $d) /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
-        if ($LASTEXITCODE -ge 8) { throw "robocopy of $d failed (exit $LASTEXITCODE)" }
+      $vcbuild = 'C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\vcpackages\vcbuild.exe'
+      # A machine that already has VC++ 2008 (a self-hosted runner) skips steps 1 and 2.
+      if (-not (Test-Path -LiteralPath $vcbuild)) {
+        # --- 1. Get the VS2008 Express SP1 ISO (cached) and check it is the archived file ---
+        New-Item -ItemType Directory -Force .vs2008-iso | Out-Null
+        $iso = Join-Path (Resolve-Path .vs2008-iso) 'VS2008-Express-w-SP1.ISO'
+        function Test-Iso { (Test-Path -LiteralPath $iso) -and ((Get-Item -LiteralPath $iso).Length -eq [int64]$env:VS2008_ISO_SIZE) -and ((Get-FileHash -LiteralPath $iso -Algorithm SHA1).Hash -eq $env:VS2008_ISO_SHA1) }
+        if (-not (Test-Iso)) {
+          Write-Host "Downloading $env:VS2008_ISO_URL"
+          curl.exe -L --fail --retry 3 --retry-delay 10 -sS -o $iso $env:VS2008_ISO_URL
+          if ($LASTEXITCODE -ne 0) { throw "ISO download failed (curl exit $LASTEXITCODE)" }
+          if (-not (Test-Iso)) { throw "ISO size/SHA-1 do not match the archive.org listing; refusing to run anything from it" }
+        } else { Write-Host 'Using cached ISO (size and SHA-1 match).' }
+
+        # --- 2. Extract it and install Visual C++ 2008 Express (the job runs elevated) ---
+        $sevenZip = (Get-Command 7z.exe -ErrorAction SilentlyContinue).Source
+        if (-not $sevenZip) { $sevenZip = 'C:\Program Files\7-Zip\7z.exe' }
+        if (-not (Test-Path -LiteralPath $sevenZip)) { choco install 7zip.install -y --no-progress | Out-Host; $sevenZip = 'C:\Program Files\7-Zip\7z.exe' }
+        & $sevenZip x -y -o"C:\vs2008" $iso | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "7z could not extract the ISO (exit $LASTEXITCODE)" }
+        # A setup.exe or .msi altered after Microsoft signed it fails here (HashMismatch); old
+        # SHA-1 signatures that the VM merely cannot chain are only reported.
+        Get-ChildItem C:\vs2008\VCExpress -Include setup.exe, *.msi -Recurse | ForEach-Object {
+          $s = Get-AuthenticodeSignature -LiteralPath $_.FullName
+          Write-Host ("{0}: {1} {2}" -f $_.Name, $s.Status, $s.SignerCertificate.Subject)
+          if ($s.Status -eq 'HashMismatch') { throw "$($_.FullName) fails its Authenticode signature check" }
+        }
+        $p = Start-Process -FilePath C:\vs2008\VCExpress\setup.exe -ArgumentList '/q' -Wait -PassThru
+        Write-Host "VC++ 2008 Express setup exit code: $($p.ExitCode)"
+        if (-not (Test-Path -LiteralPath $vcbuild)) {
+          Get-ChildItem $env:TEMP -Filter 'VSMsi*.txt' -ErrorAction SilentlyContinue | Select-Object -First 1 | Get-Content -Tail 60 | Out-Host
+          throw "Visual C++ 2008 Express did not install (no $vcbuild); setup exit $($p.ExitCode)"
+        }
       }
 
-      if (-not (Test-Path -LiteralPath $env:VCBUILD)) { throw "vcbuild.exe not found at $env:VCBUILD (set VCBUILD)" }
-      & $env:VCBUILD /nologo /rebuild "$proj\CvGameCoreDLL_Expansion2.vcproj" 'Mod|Win32'
+      # --- 3. Build. $(SolutionDir) is the project folder, where the SDK folders are committed ---
+      foreach ($d in 'CvWorldBuilderMap', 'CvGameCoreDLLUtil', 'CvLocalization', 'CvGameDatabase', 'FirePlace', 'ThirdPartyLibs') {
+        if (-not (Test-Path -LiteralPath "$proj\$d")) { throw "$proj\$d is missing from the repo" }
+      }
+      # cl reads extra options from %CL%: compile on both vCPUs.
+      $env:CL = '/MP'
+      & $vcbuild /nologo /rebuild "$proj\CvGameCoreDLL_Expansion2.vcproj" 'Mod|Win32'
       if ($LASTEXITCODE -ne 0) { throw "vcbuild failed (exit $LASTEXITCODE); BuildLog.htm is in the job artifacts" }
 
       $out = "$proj\BuildOutput\VS2008_ModWin32"
@@ -71,7 +99,7 @@ build-dll:
         if (-not (Test-Path -LiteralPath "$out\$f")) { throw "$out\$f was not produced" }
         Copy-Item -LiteralPath "$out\$f" dll-out\
       }
-      Get-ChildItem dll-out | Format-Table Name, Length, LastWriteTime -AutoSize | Out-String | Write-Host
+      Get-ChildItem dll-out | Format-Table Name, Length -AutoSize | Out-String | Write-Host
   artifacts:
     when: always
     expire_in: 30 days
@@ -79,56 +107,72 @@ build-dll:
       - dll-out/
       - CvGameCoreDLL_Expansion2/BuildTemp/VS2008_CvGameCoreDLL_Expansion2ModWin32/BuildLog.htm
 
+# Plain git on a hosted Linux runner: it starts in seconds, where a Windows VM takes minutes.
 commit-dll:
   stage: publish
   extends: .on-dll-change
-  tags: [civ5-dll]
+  image: alpine:3.20
   needs: [build-dll]
   # One commit-back at a time, so two pipelines never race for the branch tip.
   resource_group: snowve-dev-dll
   script:
     - |
-      $ErrorActionPreference = 'Continue'
-      function Invoke-Git { & git.exe @args; if ($LASTEXITCODE -ne 0) { throw "git $($args -join ' ') failed (exit $LASTEXITCODE)" } }
-      function Out-Git { $o = & git.exe @args; if ($LASTEXITCODE -ne 0) { throw "git $($args -join ' ') failed (exit $LASTEXITCODE)" }; "$o".Trim() }
-
-      if (-not $env:DLL_PUSH_TOKEN) { throw 'DLL_PUSH_TOKEN is not set: add a project access token with write_repository as a masked CI/CD variable' }
-      $branch = 'snowve-dev'
-      $files = 'CvGameCore_Expansion2.dll', 'CvGameCore_Expansion2.pdb'
-      $pushUrl = $env:CI_REPOSITORY_URL -replace '^(https?://)[^@]*@', "`${1}oauth2:$($env:DLL_PUSH_TOKEN)@"
+      set -eu
+      if [ -z "${DLL_PUSH_TOKEN:-}" ]; then
+        echo "DLL_PUSH_TOKEN is not set: add a project access token with write_repository as a masked CI/CD variable" >&2
+        exit 1
+      fi
+      apk add --no-cache git >/dev/null
+      branch=snowve-dev
+      push_url=$(printf '%s' "$CI_REPOSITORY_URL" | sed -E "s#^(https?://)[^@]*@#\\1oauth2:${DLL_PUSH_TOKEN}@#")
 
       # Commit as whoever pushed the source change; the body says it was the pipeline.
-      $env:GIT_AUTHOR_NAME = $env:GITLAB_USER_NAME;  $env:GIT_COMMITTER_NAME = $env:GITLAB_USER_NAME
-      $env:GIT_AUTHOR_EMAIL = $env:GITLAB_USER_EMAIL; $env:GIT_COMMITTER_EMAIL = $env:GITLAB_USER_EMAIL
-      # Build the commit in a scratch index on top of the current branch tip: the checkout,
-      # its line endings and its working tree are never touched.
-      $env:GIT_INDEX_FILE = Join-Path $env:CI_PROJECT_DIR '.git\ci-dll-index'
+      export GIT_AUTHOR_NAME="$GITLAB_USER_NAME" GIT_COMMITTER_NAME="$GITLAB_USER_NAME"
+      email="${GITLAB_USER_EMAIL:-${GITLAB_USER_LOGIN}@users.noreply.gitlab.com}"
+      export GIT_AUTHOR_EMAIL="$email" GIT_COMMITTER_EMAIL="$email"
+      # Build the commit in a scratch index on top of the current branch tip; the checkout
+      # and its working tree are never touched.
+      export GIT_INDEX_FILE="$CI_PROJECT_DIR/.git/ci-dll-index"
 
-      for ($attempt = 1; ; $attempt++) {
-        Invoke-Git fetch --quiet --depth=1 origin "+refs/heads/${branch}:refs/remotes/origin/$branch"
-        $tip = Out-Git rev-parse "refs/remotes/origin/$branch"
+      attempt=1
+      while :; do
+        git fetch --quiet --depth=1 origin "+refs/heads/$branch:refs/remotes/origin/$branch"
+        tip=$(git rev-parse "refs/remotes/origin/$branch")
 
         # Someone pushed more DLL source since this pipeline's commit: that push has its own
         # pipeline, which will build and commit a newer DLL. Committing this one would be stale.
-        & git.exe diff --quiet $env:CI_COMMIT_SHA $tip -- CvGameCoreDLL_Expansion2
-        if ($LASTEXITCODE -eq 1) { Write-Host "snowve-dev has newer DLL source than $env:CI_COMMIT_SHORT_SHA; leaving the commit to its pipeline."; exit 0 }
-        if ($LASTEXITCODE -ne 0) { throw "git diff failed (exit $LASTEXITCODE)" }
+        set +e
+        git diff --quiet "$CI_COMMIT_SHA" "$tip" -- CvGameCoreDLL_Expansion2
+        rc=$?
+        set -e
+        if [ "$rc" -eq 1 ]; then
+          echo "snowve-dev has newer DLL source than $CI_COMMIT_SHORT_SHA; leaving the commit to its pipeline."
+          exit 0
+        elif [ "$rc" -ne 0 ]; then
+          echo "git diff failed (exit $rc)" >&2; exit 1
+        fi
 
-        Invoke-Git read-tree $tip
-        foreach ($f in $files) {
-          $blob = Out-Git hash-object -w --no-filters "dll-out\$f"
-          Invoke-Git update-index --add --cacheinfo "100644,$blob,$f"
-        }
-        $tree = Out-Git write-tree
-        if ($tree -eq (Out-Git rev-parse "$tip^{tree}")) { Write-Host 'Built DLL and PDB are identical to the ones on snowve-dev; nothing to commit.'; exit 0 }
+        git read-tree "$tip"
+        for f in CvGameCore_Expansion2.dll CvGameCore_Expansion2.pdb; do
+          blob=$(git hash-object -w --no-filters "dll-out/$f")
+          git update-index --add --cacheinfo "100644,$blob,$f"
+        done
+        tree=$(git write-tree)
+        if [ "$tree" = "$(git rev-parse "$tip^{tree}")" ]; then
+          echo "Built DLL and PDB are identical to the ones on snowve-dev; nothing to commit."
+          exit 0
+        fi
 
-        $commit = Out-Git commit-tree $tree -p $tip -m $env:DLL_COMMIT_MESSAGE -m "Built by pipeline $env:CI_PIPELINE_URL from $env:CI_COMMIT_SHA."
-        & git.exe push --quiet -o ci.skip $pushUrl "${commit}:refs/heads/$branch"
-        if ($LASTEXITCODE -eq 0) { Write-Host "Pushed $commit to $branch."; break }
-        if ($attempt -ge 3) { throw 'push to snowve-dev failed 3 times' }
-        Write-Host "Push rejected (branch moved?); retrying on the new tip."
-        Start-Sleep -Seconds 5
-      }
+        commit=$(git commit-tree "$tree" -p "$tip" -m "$DLL_COMMIT_MESSAGE" -m "Built by pipeline $CI_PIPELINE_URL from $CI_COMMIT_SHA.")
+        if git push --quiet -o ci.skip "$push_url" "$commit:refs/heads/$branch"; then
+          echo "Pushed $commit to $branch."
+          break
+        fi
+        if [ "$attempt" -ge 3 ]; then echo "push to snowve-dev failed 3 times" >&2; exit 1; fi
+        attempt=$((attempt + 1))
+        echo "Push rejected (branch moved?); retrying on the new tip."
+        sleep 5
+      done
 
 # Sentry matches crash dumps to symbols by debug ID, so the PDB of every DLL that ships has
 # to be uploaded or each DLL frame comes back <unknown>. Its own job, so a failed upload
@@ -137,7 +181,9 @@ commit-dll:
 # symbols of a build that was not committed is harmless, and Sentry skips files it has.
 upload-pdb:
   stage: publish
-  tags: [civ5-dll]
+  image:
+    name: getsentry/sentry-cli
+    entrypoint: [""]
   needs: [build-dll, commit-dll]
   allow_failure: true
   rules:
@@ -150,10 +196,6 @@ upload-pdb:
     SENTRY_ORG: snowve
     SENTRY_PROJECT: snowve
   script:
-    - |
-      $ErrorActionPreference = 'Continue'
-      if (-not (Get-Command $env:SENTRY_CLI -ErrorAction SilentlyContinue)) { throw "sentry-cli not found at '$env:SENTRY_CLI' (install it on the runner or set SENTRY_CLI to its full path)" }
-      # The DLL goes up too: Sentry pairs it with the PDB by code ID. --wait reports server-side
-      # processing errors instead of returning as soon as the bytes are sent.
-      & $env:SENTRY_CLI debug-files upload --wait dll-out
-      if ($LASTEXITCODE -ne 0) { throw "sentry-cli upload failed (exit $LASTEXITCODE); dll-out\ is in the build-dll job's artifacts for a manual upload" }
+    # The DLL goes up too: Sentry pairs it with the PDB by code ID. --wait reports
+    # server-side processing errors instead of returning as soon as the bytes are sent.
+    - sentry-cli debug-files upload --wait dll-out
