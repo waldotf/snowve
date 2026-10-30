@@ -122,6 +122,12 @@ back to `snowve-dev` as `recompile dll`, authored as whoever pushed, with the pi
 commit in the body. Then it uploads the symbols to Sentry. "Run pipeline" on `snowve-dev` in the
 GitLab UI forces a rebuild without a source change. There is no runner to host.
 
+- **checks** (hosted Linux, `python:3.12-slim`, about a minute). Runs the repo's checkers over the
+  whole tree: `lint_cpp.py` and its self-test, `check_skipped_hooks.py` and its self-test,
+  `luacheck_blocks.py` on every `.lua`, and `verify_xml.py`. The job passes only if all of them do,
+  and its log ends with a PASS/FAIL line per checker. It runs on any push that touches the DLL
+  source, Lua, XML, `tests/` or this file, on every branch that has `.gitlab-ci.yml`. build-dll
+  waits for it (`needs`, optional), so a failed check stops the pipeline before the Windows build.
 - **build-dll** (hosted Windows VM, `saas-windows-medium-amd64`, 2 vCPU, fresh each run, job runs
   as admin). Downloads the Visual Studio 2008 Express SP1 ISO from the Internet Archive
   (`VS2008_ISO_URL`), cached between runs, refuses it unless size and SHA-1 match the archive.org

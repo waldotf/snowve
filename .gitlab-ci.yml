@@ -11,6 +11,7 @@
 # Details: docs/building-the-dll.md, "CI pipeline".
 
 stages:
+  - test
   - build
   - publish
 
@@ -32,11 +33,68 @@ variables:
         - CvGameCoreDLL_Expansion2/**/*
     - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == "snowve-dev"
 
+# The repo's own checkers (tests/), the same ones the pre-commit hook runs on staged files, here
+# over the whole tree on every push that touches what they check. Hosted Linux, about a
+# minute. The job passes (green) only if every checker passes; the log ends with a
+# PASS/FAIL line per checker. build-dll waits for it, so a failed check stops the
+# pipeline before the 20+ minute Windows build.
+checks:
+  stage: test
+  image: python:3.12-slim
+  interruptible: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+      changes:
+        - CvGameCoreDLL_Expansion2/**/*
+        - "**/*.lua"
+        - "**/*.xml"
+        - tests/**/*
+        - .gitlab-ci.yml
+    - if: $CI_PIPELINE_SOURCE == "web"
+  script:
+    - |
+      set -u
+      status=0
+      summary=""
+      run() {
+        name="$1"; shift
+        echo ""
+        echo "===== $name"
+        if "$@"; then result=PASS; else result=FAIL; status=1; fi
+        echo ">>> $result  $name"
+        summary="$summary$result  $name
+      "
+      }
+      # Lua block structure: every tracked .lua file (paths contain spaces, hence -print0).
+      lua_blocks() {
+        out=$(find . -name '*.lua' -not -path './.git/*' -print0 | xargs -0 python3 tests/luacheck_blocks.py)
+        rc=$?
+        printf '%s\n' "$out" | grep -v '^ok ' || true
+        echo "$(printf '%s\n' "$out" | grep -c '^ok ') Lua file(s) ok"
+        return $rc
+      }
+      run "DLL C++ static checks (lint_cpp.py)"              python3 tests/lint_cpp.py
+      run "lint_cpp.py self-test"                              python3 tests/lint_cpp.py --self-test
+      run "Skipped Lua hooks vs listeners (check_skipped_hooks.py)" python3 tests/check_skipped_hooks.py
+      run "check_skipped_hooks.py self-test"                   python3 tests/check_skipped_hooks.py --self-test
+      run "Lua block structure (luacheck_blocks.py)"           lua_blocks
+      run "Game XML structure (verify_xml.py)"                 python3 tests/verify_xml.py
+      echo ""
+      echo "===== Summary"
+      printf '%s' "$summary"
+      if [ "$status" -eq 0 ]; then echo "PASS: all checks passed"; else echo "FAIL: see the checker output above"; fi
+      exit "$status"
+
 build-dll:
   stage: build
   extends: .on-dll-change
   tags: [saas-windows-medium-amd64]
   interruptible: true
+  # Skip the slow Windows build when the checks fail. Optional: a pipeline started without
+  # a checks job (it has its own rules) still builds.
+  needs:
+    - job: checks
+      optional: true
   timeout: 2h
   # Keeps the 785 MB ISO between runs so archive.org is only hit when the cache is cold.
   cache:

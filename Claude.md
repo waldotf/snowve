@@ -142,6 +142,9 @@ this repo is edited from environments that cannot run the game or a C++ compiler
   are listed in `_Defines.h`'s changelog. New fixes go in as plain code unless they really need a
   switch. Check a run by comparing `cl /EP` output of each .cpp before and after.
 
+GitLab CI runs all four on every push that touches what they check (the `checks` job in
+`.gitlab-ci.yml`); a failure there also stops the DLL build. Run them locally first anyway.
+
 Each has a `--self-test` fixture per check. **A check that never fires is worse than no
 check** -- it reads as coverage. Add a fixture whenever you add a check.
 
