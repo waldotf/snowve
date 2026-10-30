@@ -943,6 +943,10 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_bTouchingForeignBorder = false;
 	m_bTouchingOwnCityBorder = false;
 	m_iGoldSpentTowardsTraitYields = 0;
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		m_aiGoldSpentTraitYield[iYield] = 0;
+	}
 	m_bEverCapital = false;
 	m_bIndustrialRouteToCapital = false;
 	m_bFeatureSurrounded = false;
@@ -8755,7 +8759,7 @@ int CvCity::GetJONSCulturePerTurnFromGreatWorks() const
 int CvCity::GetJONSCulturePerTurnFromTraits() const
 {
 	VALIDATE_OBJECT
-	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderTraitYield(YIELD_CULTURE);
+	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderTraitYield(YIELD_CULTURE) + GetGoldSpentTraitYield(YIELD_CULTURE);
 }
 
 //	--------------------------------------------------------------------------------
@@ -8827,7 +8831,20 @@ bool CvCity::IsTouchingOwnCityBorder() const
 }
 
 //	--------------------------------------------------------------------------------
-/// Gold spent on this city pays the city a yield for every full batch invested (Quebec)
+/// Yield per turn this city has earned from Gold invested in it (Quebec). It stays for good while
+/// its owner holds the city; a captured city is a new CvCity (acquireCity), which starts from nothing.
+int CvCity::GetGoldSpentTraitYield(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	if(eIndex < 0 || eIndex >= NUM_YIELD_TYPES)
+	{
+		return 0;
+	}
+	return m_aiGoldSpentTraitYield[eIndex];
+}
+
+//	--------------------------------------------------------------------------------
+/// Gold spent on this city raises its yields per turn, for good, for every full batch invested (Quebec)
 void CvCity::DoGoldSpentTraitYields(int iGoldSpent)
 {
 	VALIDATE_OBJECT
@@ -8856,8 +8873,13 @@ void CvCity::DoGoldSpentTraitYields(int iGoldSpent)
 		const int iValue = kOwner.GetPlayerTraits()->GetGoldSpentYieldChange(eYield) * iPayouts;
 		if(iValue != 0)
 		{
-			kOwner.DoInstantYieldInCity(this, eYield, iValue);
+			m_aiGoldSpentTraitYield[iYieldLoop] += iValue;
 		}
+	}
+
+	if(getOwner() == GC.getGame().getActivePlayer())
+	{
+		GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
 	}
 }
 
@@ -10820,11 +10842,12 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 	iValue += GetBaseYieldRateFromSpecialists(eIndex);
 	iValue += GetBaseYieldRateFromMisc(eIndex);
 	iValue += GetBaseYieldRateFromReligion(eIndex);
-	// Culture is totalled by GetBaseJONSCulturePerTurn instead, which picks this up through
-	// GetJONSCulturePerTurnFromTraits, so counting it here as well would double it
+	// Culture is totalled by GetBaseJONSCulturePerTurn instead, which picks these up through
+	// GetJONSCulturePerTurnFromTraits, so counting them here as well would double them
 	if(eIndex != YIELD_CULTURE)
 	{
 		iValue += GetBorderTraitYield(eIndex);
+		iValue += GetGoldSpentTraitYield(eIndex);
 	}
 	iValue += GetBaseYieldRateFromGreatWorks(eIndex); // NQMP GJS - Artistic Genius fix to add science to Great Works
 
@@ -15428,6 +15451,14 @@ void CvCity::read(FDataStream& kStream)
 		kStream >> m_iGoldSpentTowardsTraitYields;
 	}
 
+	if(uiVersion >= 8)
+	{
+		for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+		{
+			kStream >> m_aiGoldSpentTraitYield[iYield];
+		}
+	}
+
 	CvCityManager::OnCityCreated(this);
 }
 
@@ -15437,7 +15468,7 @@ void CvCity::write(FDataStream& kStream) const
 	VALIDATE_OBJECT
 
 	// Current version number
-	uint uiVersion = 7;
+	uint uiVersion = 8;
 	kStream << uiVersion;
 
 	kStream << m_iID;
@@ -15656,6 +15687,10 @@ void CvCity::write(FDataStream& kStream) const
 	kStream << m_bTouchingForeignBorder;
 	kStream << m_bTouchingOwnCityBorder;
 	kStream << m_iGoldSpentTowardsTraitYields;
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		kStream << m_aiGoldSpentTraitYield[iYield];
+	}
 }
 
 

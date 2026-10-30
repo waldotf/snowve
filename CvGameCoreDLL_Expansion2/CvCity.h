@@ -385,6 +385,7 @@ public:
 
 	int GetJONSCulturePerTurnFromTraits() const;
 	int GetBorderTraitYield(YieldTypes eIndex) const;
+	int GetGoldSpentTraitYield(YieldTypes eIndex) const;
 	int GetEmpireSizeYieldPenalty(YieldTypes eIndex) const;
 	void DoGoldSpentTraitYields(int iGoldSpent);
 	bool IsTouchingForeignBorder() const;
@@ -943,6 +944,8 @@ protected:
 	bool m_bIgnoreCityForHappiness;
 	// Gold spent on this city since its owner's trait last paid out for it, always below the payout step (Quebec)
 	int m_iGoldSpentTowardsTraitYields;
+	// Yield per turn this city has earned for good from Gold invested in it (Quebec)
+	int m_aiGoldSpentTraitYield[NUM_YIELD_TYPES];
 	// Whether any tile this city owns sits next to another major civ's territory, and whether any sits
 	// next to another of this player's cities. Worked out once a turn in doTurn, so both lag a border
 	// change by a turn. A city can be touching both at once.

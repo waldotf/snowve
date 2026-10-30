@@ -96,6 +96,16 @@
 			[NEWLINE][ICON_BULLET]Modifier for National Wonders in this City: {1_Num}%
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_YIELD_FROM_BORDERS">
+		<Text>
+			{1_Num} {2_IconString} from Borders
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_YIELD_FROM_GOLD_INVESTED">
+		<Text>
+			{1_Num} {2_IconString} from [ICON_GOLD] Gold invested
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_EDIT_MODE"> 
 		<Text>
 			[COLOR_YIELD_GOLD]Press any key...
@@ -144439,7 +144449,7 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Founder of the Parti Québécois</Text>
     </Row>
 	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE">
-      <Text>Gain +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold in a city for every 100 [ICON_GOLD] Gold spent in that city. Gain +1 [ICON_FOOD] Food in cities that touch borders with an internal city, -1 [ICON_FOOD] Food in cities that touch a foreign border.</Text>
+      <Text>+1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold per turn in a city for every 100 [ICON_GOLD] Gold spent in a city. Gain +1 [ICON_FOOD] Food in cities that touch borders with an internal city, -1 [ICON_FOOD] Food in cities that touch a foreign border.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE_SHORT">
       <Text>Maîtres chez nous</Text>

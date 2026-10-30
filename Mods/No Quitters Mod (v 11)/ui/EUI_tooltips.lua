@@ -1880,6 +1880,12 @@ local function getYieldTooltip( city, yieldID, baseYield, totalYield, yieldIconS
 	-- Base Yield from Great Works
 	tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_GREAT_WORKS", city:GetBaseYieldRateFromGreatWorks( yieldID ), yieldIconString )
 
+	-- Snowve: Quebec's trait yields (Culture shows under "from Traits" instead). The methods are new in the DLL, so check first.
+	if yieldID ~= YieldTypes.YIELD_CULTURE and city.GetBorderTraitYield then
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_BORDERS", city:GetBorderTraitYield( yieldID ), yieldIconString )
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_GOLD_INVESTED", city:GetGoldSpentTraitYield( yieldID ), yieldIconString )
+	end
+
 	-- Base Yield from Misc
 	tips:insertLocalizedBulletIfNonZero( yieldID == YieldTypes.YIELD_SCIENCE and "TXT_KEY_YIELD_FROM_POP" or "TXT_KEY_YIELD_FROM_MISC", city:GetBaseYieldRateFromMisc( yieldID ), yieldIconString )
 

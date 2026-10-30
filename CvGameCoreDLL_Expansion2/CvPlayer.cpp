@@ -13918,52 +13918,6 @@ void CvPlayer::DoGreatWriterCultureBoost()
 }
 
 //	--------------------------------------------------------------------------------
-/// Hand a city a one-off yield. Food and Production land in the city; the rest have no city store, so they
-/// go to the player, which is where the city would have sent them anyway.
-void CvPlayer::DoInstantYieldInCity(CvCity* pCity, YieldTypes eYield, int iValue)
-{
-	if(pCity == NULL || iValue == 0)
-	{
-		return;
-	}
-
-	switch(eYield)
-	{
-	case YIELD_FOOD:
-		pCity->changeFood(iValue);
-		break;
-	case YIELD_PRODUCTION:
-		pCity->changeProduction(iValue);
-		break;
-	case YIELD_GOLD:
-		GetTreasury()->ChangeGold(iValue);
-		break;
-	case YIELD_CULTURE:
-		changeJONSCulture(iValue);
-		break;
-	case YIELD_FAITH:
-		ChangeFaith(iValue);
-		break;
-	case YIELD_SCIENCE:
-		{
-			const TechTypes eCurrentTech = GetPlayerTechs()->GetCurrentResearch();
-			if(eCurrentTech == NO_TECH)
-			{
-				changeOverflowResearch(iValue);
-			}
-			else
-			{
-				GET_TEAM(getTeam()).GetTeamTechs()->ChangeResearchProgress(eCurrentTech, iValue, GetID());
-			}
-		}
-		break;
-	default:
-		// Tourism and Golden Age points have no one-off form here
-		break;
-	}
-}
-
-//	--------------------------------------------------------------------------------
 void CvPlayer::ChangeTourismBonusTurns(int iChange)
 {
 	if (iChange != 0)
