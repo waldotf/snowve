@@ -320174,6 +320174,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_6</CityName>
 		</Row>
 		<Row>
@@ -320263,6 +320267,102 @@ Fruitstrike
 		<Row>
 			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_28</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_29</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_30</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_31</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_32</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_33</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_34</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_35</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_36</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_37</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_38</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_39</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_40</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_41</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_42</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_43</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_44</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_45</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_46</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_47</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_48</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_49</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_50</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_51</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ROC_QUEBEC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ROC_QUEBEC_52</CityName>
 		</Row>
 	</Civilization_CityNames>
 

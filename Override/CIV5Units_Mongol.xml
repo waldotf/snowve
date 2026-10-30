@@ -144261,88 +144261,163 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Long life and triumph to you, René Lévesque, premier of Quebec and tribune of a people who would be masters in their own house. Raised on the Gaspé coast, you carried your nation's language first onto the airwaves and then into the halls of power, where you took the rivers of the north out of private hands and made them the common wealth of all Quebeckers. You gave your people a language of work and of law, and you put to them the question no one before you had dared ask aloud.[NEWLINE][NEWLINE]René Lévesque, your people look north to the forests and the great river and ask what may yet be built there. Will you make the cities of the St. Lawrence the equal of any in the world? Will you hold your language and your laws against every pressure? Can you build a civilization that will stand the test of time?</Text>
     </Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_0">
-      <Text>Ville de Québec</Text>
-	</Row>
-	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_1">
       <Text>Ville-Marie</Text>
 	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_1">
+      <Text>Pointe-Saint-Charles</Text>
+	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_2">
-      <Text>Trois-Rivières</Text>
+      <Text>Verdun</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_3">
-      <Text>Sorel-Tracy</Text>
+      <Text>Westmount</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_4">
-      <Text>Saint-Jean</Text>
+      <Text>Dorval-L'Île-Dorval</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_5">
+      <Text>LaSalle</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_6">
-      <Text>Matane</Text>
+      <Text>Lachine</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_7">
-      <Text>Rivière-du-Loup</Text>
+      <Text>Sainte-Anne-de-Bellevue</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_8">
-      <Text>Chicoutimi</Text>
+      <Text>Senneville</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_9">
-      <Text>Sept-Îles</Text>
+      <Text>Pointe-aux-Trembles</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_10">
-      <Text>Rimouski</Text>
+      <Text>Longue-Pointe</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_11">
-      <Text>La Chute</Text>
+      <Text>Rivière-des-Prairies</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_12">
-      <Text>Saint-Georges</Text>
+      <Text>Outremont</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_13">
-      <Text>Hyatt's Mills</Text>
+      <Text>Ahuntsic-Cartierville</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_14">
-      <Text>Nelsonville</Text>
+      <Text>Sault-au-Récollet</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_15">
-      <Text>Granby</Text>
+      <Text>Côte-des-Neiges</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_16">
-      <Text>Drummondville</Text>
+      <Text>Notre-Dame-de-Grâce</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_17">
-      <Text>Wrightstown</Text>
+      <Text>Pointe-Claire</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_18">
-      <Text>Joliette</Text>
+      <Text>Villeray-Saint-Michel-Parc-Extension</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_19">
-      <Text>Victoriaville</Text>
+      <Text>Saint-Laurent</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_20">
-      <Text>Laterrière</Text>
+      <Text>Montréal-Nord</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_21">
-      <Text>Jonquière</Text>
+      <Text>Saint-Léonard</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_22">
-      <Text>Saint-Hyacinthe</Text>
+      <Text>Anjou</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_23">
-      <Text>Shawinigan</Text>
+      <Text>L'Île-Bizard-Sainte-Geneviève</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_24">
-      <Text>La Tuque</Text>
+      <Text>Pierrefonds-Roxboro</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_25">
-      <Text>St-Joseph-d'Alma</Text>
+      <Text>Le Plateau-Mont-Royal</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_26">
-      <Text>Salaberry-de-Valleyfield</Text>
+      <Text>Côte-Saint-Louis</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_27">
-      <Text>Thetford Mines</Text>
+      <Text>Saint-Jean-Baptiste</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_28">
-      <Text>Dolbeau-Mistassini</Text>
+      <Text>Saint-Louis-du-Mile-End</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_29">
+      <Text>Saint-Henri</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_30">
+      <Text>Saint-Gabriel</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_31">
+      <Text>Sainte-Cunégonde</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_32">
+      <Text>Mercier</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_33">
+      <Text>Hochelaga</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_34">
+      <Text>Maisonneuve</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_35">
+      <Text>Rosemont-La Petite-Patrie</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_36">
+      <Text>Saint-Paul</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_37">
+      <Text>Ville-Émard</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_38">
+      <Text>Saint-Pierre</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_39">
+      <Text>Bordeaux</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_40">
+      <Text>Cartierville</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_41">
+      <Text>De Lorimier</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_42">
+      <Text>Tétreaultville</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_43">
+      <Text>Beaconsfield-Baie-D'Urfé</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_44">
+      <Text>Côte-Saint-Luc</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_45">
+      <Text>Hampstead</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_46">
+      <Text>Montréal-Ouest</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_47">
+      <Text>Saraguay</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_48">
+      <Text>Montréal-Est</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_49">
+      <Text>Mont-Royal</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_50">
+      <Text>Dollard-des-Ormeaux</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_51">
+      <Text>Roxboro</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_52">
+      <Text>Kirkland</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_0">
       <Text>Maurice</Text>
