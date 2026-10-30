@@ -332,3 +332,25 @@ The hover description is the button's ToolTip: a gold title line, then one sente
 `UI/Art/DC45_SnowveHotkeys.dds` (keycaps) and `DC45_SnowveSpots.dds` are currently unused: the hotkey manager is
 a text button and the Player Indicators toggle a checkbox in the map options panel, so the strategic view toggle
 keeps its slot beside the minimap and the column stays under the top of the minimap frame.
+
+## Splash paintings: loading screen and main menu background (UI/Backgrounds/)
+
+Eight painted splash screens, each in two sizes, all DXT1 with no mipmaps and a header copied byte-for-byte from
+`UI/Art/Snowve_DoM.dds` (only width, height and linear size differ):
+- `Snowve_Load_*.dds`, 1440x1080: the loading screen's 4:3 image area. `UI/LoadScreen.lua` is a copy of EUI's
+  `GameSetup/LoadScreen.lua` whose only change is `GetDawnOfManImage`: a civ whose `DawnOfManImage` is the blank
+  `Snowve_DoM.dds` (every civ since 1de001b4) or missing gets a random one. A civ given real Dawn of Man art keeps it.
+  Re-copy the file if EUI changes its LoadScreen.lua and redo that edit.
+- `Snowve_Lobby_*.dds`, 1920x1200: the front end's `AtlasLogo` (main menu and lobbies). `Mods/No Quitters Mod (v 11)/FrontEnd.lua`
+  cycles them with `ww1_tank.dds`, starting on a random one and moving on every 30 seconds (`BACKGROUND_SECONDS`),
+  with a 1.4 second crossfade (`FADE_SECONDS`): the next one fades in on `AtlasLogoNext` over `AtlasLogo`, then AtlasLogo
+  takes its texture. `AtlasLogoNext` is the one addition in `Mods/No Quitters Mod (v 11)/FrontEnd.xml`, a copy of the base
+  game's `Assets/UI/FrontEnd/FrontEnd.xml` (EUI ships none); re-copy it if the base file ever changes.
+  Left/Right arrows on the main menu step back/forward (finishing any fade in progress): `MainMenu.lua` in the same
+  folder is a copy of the base game's with an input handler appended that sends `LuaEvents.SnowveFrontEndBackgroundStep`.
+  Each front end screen is a popup that takes its own keys, so a screen only steps the background if its own
+  InputHandler sends that event: the main menu, the server browser (`Lobby.lua` beside it, a copy of the base game's)
+  and the staging room (`UI/StagingRoom.lua`). The staging room only does it while `ChatEntry` (which keeps focus) is
+  empty, and the browser while `ConnectIPEdit` is, so the arrows still move the cursor in typed text.
+To add one, crop the source to each aspect, encode DXT1 and copy the header from an existing file, then add its name
+to `LOAD_SPLASHES` and `BACKGROUNDS`.

@@ -1232,6 +1232,12 @@ function InputHandler( uiMsg, wParam, lParam )
 			end
 			return true;
 		end
+		-- Snowve: Left/Right arrows step the front end background (FrontEnd.lua), like on the main menu. ChatEntry
+		-- keeps focus, so only while it is empty: with a message typed the arrows move its cursor.
+		if (wParam == Keys.VK_LEFT or wParam == Keys.VK_RIGHT) and (Controls.ChatEntry:GetText() or "") == "" then
+			LuaEvents.SnowveFrontEndBackgroundStep( wParam == Keys.VK_LEFT and -1 or 1 );
+			return true;
+		end
 	end
 	
     if( uiMsg == KeyEvents.KeyUp

@@ -2,6 +2,88 @@
 -- FrontEnd
 -------------------------------------------------
 
+-- Background: a slideshow of ww1_tank.dds and the Snowve splash paintings
+-- (UI/Backgrounds/Snowve_Lobby_*.dds, 1920x1200 like the AtlasLogo image that
+-- shows them). It starts on a random one and moves to the next every
+-- BACKGROUND_SECONDS while the front end (main menu, lobbies) is shown, fading
+-- the next one in over FADE_SECONDS on AtlasLogoNext (FrontEnd.xml), which sits
+-- on top of AtlasLogo; once it is fully shown AtlasLogo takes the texture.
+-- Left/Right arrows on the main menu (MainMenu.lua) step back/forward through
+-- LuaEvents.SnowveFrontEndBackgroundStep.
+local BACKGROUNDS = {
+	"ww1_tank.dds",
+	"Snowve_Lobby_Astronomy.dds",
+	"Snowve_Lobby_Castle.dds",
+	"Snowve_Lobby_Dawn.dds",
+	"Snowve_Lobby_Landships.dds",
+	"Snowve_Lobby_Nuked.dds",
+	"Snowve_Lobby_Port.dds",
+	"Snowve_Lobby_Railroad.dds",
+	"Snowve_Lobby_Tanks.dds",
+};
+local BACKGROUND_SECONDS = 30;
+local FADE_SECONDS = 1.4;
+local g_iBackground = nil;
+local g_fBackgroundTime = 0;
+local g_fFadeTime = nil; -- seconds into the fade, nil when not fading
+
+local function ShowBackground( i )
+	g_iBackground = i;
+	g_fBackgroundTime = 0;
+	g_fFadeTime = nil;
+	Controls.AtlasLogoNext:SetHide( true );
+	Controls.AtlasLogoNext:UnloadTexture();
+	Controls.AtlasLogo:SetTexture( BACKGROUNDS[i] );
+end
+
+local function FadeToBackground( i )
+	g_iBackground = i;
+	g_fBackgroundTime = 0;
+	g_fFadeTime = 0;
+	Controls.AtlasLogoNext:SetTexture( BACKGROUNDS[i] );
+	Controls.AtlasLogoNext:SetAlpha( 0 );
+	Controls.AtlasLogoNext:SetHide( false );
+end
+
+local function NextBackground()
+	if g_iBackground == nil then
+		-- os.time so the first one differs between launches
+		local iSeed = (os and os.time and os.time()) or math.random( #BACKGROUNDS );
+		return iSeed % #BACKGROUNDS + 1;
+	end
+	return g_iBackground % #BACKGROUNDS + 1;
+end
+
+local function OnBackgroundUpdate( fDTime )
+	if g_fFadeTime ~= nil then
+		g_fFadeTime = g_fFadeTime + fDTime;
+		if g_fFadeTime >= FADE_SECONDS then
+			ShowBackground( g_iBackground );
+		else
+			local t = g_fFadeTime / FADE_SECONDS;
+			Controls.AtlasLogoNext:SetAlpha( t * t * (3 - 2 * t) ); -- smoothstep: eases in and out
+		end
+		return;
+	end
+	g_fBackgroundTime = g_fBackgroundTime + fDTime;
+	if g_fBackgroundTime >= BACKGROUND_SECONDS then
+		FadeToBackground( NextBackground() );
+	end
+end
+
+-- iStep: -1 for the previous background, 1 for the next. A fade in progress is
+-- finished at once, and the 30 second timer restarts.
+local function StepBackground( iStep )
+	if g_iBackground == nil or ContextPtr:IsHidden() then
+		return;
+	end
+	if g_fFadeTime ~= nil then
+		ShowBackground( g_iBackground );
+	end
+	FadeToBackground( (g_iBackground - 1 + iStep) % #BACKGROUNDS + 1 );
+end
+LuaEvents.SnowveFrontEndBackgroundStep.Add( StepBackground );
+
 function ShowHideHandler( bIsHide, bIsInit )
 
 		-- Check for game invites first.  If we have a game invite, we will have flipped 
@@ -13,10 +95,15 @@ function ShowHideHandler( bIsHide, bIsInit )
     end
 
     if( not bIsHide ) then
-        Controls.AtlasLogo:SetTexture( "ww1_tank.dds" );
+        ShowBackground( NextBackground() );
+        ContextPtr:SetUpdate( OnBackgroundUpdate );
     	UIManager:SetUICursor( 0 );
         UIManager:QueuePopup( Controls.MainMenu, PopupPriority.MainMenu );
     else
+        ContextPtr:ClearUpdate();
+        g_fFadeTime = nil;
+        Controls.AtlasLogoNext:SetHide( true );
+        Controls.AtlasLogoNext:UnloadTexture();
         Controls.AtlasLogo:UnloadTexture();
     end
 end
