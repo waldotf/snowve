@@ -175,6 +175,11 @@ against the old building's before calling the port done.
 
 ## Committing
 
+- **Commit finished changes without waiting to be asked.** Once a change to the mod (XML,
+  Lua, DLL, art, docs, these notes) is done and the relevant `tests/` checkers pass, commit
+  it, following the rules below. Don't leave it in the working tree for a go-ahead. Leave
+  out only what the user says not to commit, such as release notes drafts (`9.0.0.md` was
+  kept out of the repo on request). Nothing is pushed: pushing is still the user's call.
 - **One commit per change.** A fix, a feature, a doc update -- each lands on its own rather
   than batched with unrelated work, so a bad change can be reverted by itself and `git log`
   reads as a list of decisions.
@@ -193,6 +198,10 @@ against the old building's before calling the port done.
   and each one leaves `.git/*.lock` and `.git/objects/tmp_obj_*` behind unless deletion has
   been granted for the folder. Clear them after committing, or the next git command -- yours
   or the user's -- fails with `File exists`.
+- The Linux mount has no git identity, so `commit-tree` fails with "Author identity unknown".
+  Commit as the repo owner by exporting `GIT_AUTHOR_NAME`/`GIT_COMMITTER_NAME="Graeme Yeates"`
+  and `GIT_AUTHOR_EMAIL`/`GIT_COMMITTER_EMAIL="megawac@gmail.com"` for that command, as the
+  existing history does; the `Co-Authored-By` trailer marks Claude's part.
 
 ## Don't panic at `git diff` through the Cowork Linux mount
 
