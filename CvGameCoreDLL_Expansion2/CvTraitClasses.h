@@ -111,6 +111,14 @@ public:
 	int GetExtraHappinessPerLuxury() const; // NQMP GJS - New Netherlands UA
 	int GetExtraSpies() const;
 	int GetHappinessPerReligion() const; // NQMP GJS - New Ottoman UA
+	int GetGreatWriterCultureModifier() const;
+	int GetCivilianParadropRange() const;
+	TechTypes GetCivilianParadropPrereqTech() const;
+	int GetGreatWriterCultureBoost() const;
+	int GetGreatWriterCultureBoostTurns() const;
+	int GetStartingDefenseUnitChange() const;
+	int GetStartingExploreUnitChange() const;
+	int GetFriendlyTerritoryMoveChange() const;
 	int GetUnresearchedTechBonusFromKills() const;
 	int GetExtraFoundedCityTerritoryClaimRange() const;
 	int GetFreeSocialPoliciesPerEra() const;
@@ -177,6 +185,9 @@ public:
 	int GetExtraYieldThreshold(int i) const;
 	int GetYieldChange(int i) const;
 	int GetYieldChangeStrategicResources(int i) const;
+	int GetGoldSpentYieldChange(int i) const;
+	int GetForeignBorderCityYieldChange(int i) const;
+	int GetDomesticBorderCityYieldChange(int i) const;
 	int GetYieldChangeLuxuryResources(int i) const; // NQMP GJS - New Netherlands UA
 	int GetYieldChangeNaturalWonder(int i) const;
 	int GetYieldChangePerTradePartner(int i) const;
@@ -265,6 +276,7 @@ protected:
 	int m_iExtraHappinessPerLuxury; // NQMP GJS - New Netherlands UA
 	int m_iExtraSpies;
 	int m_iHappinessPerReligion; // NQMP GJS - New Ottoman UA
+	int m_iGreatWriterCultureModifier;
 	int m_iUnresearchedTechBonusFromKills;
 	int m_iExtraFoundedCityTerritoryClaimRange;
 	int m_iFreeSocialPoliciesPerEra;
@@ -281,8 +293,15 @@ protected:
 	int m_iSameTypeProductionModifier;
 	int m_iFoodFromChops;
 	int m_iProdFromChops;
+	int m_iCivilianParadropRange;
+	int m_iGreatWriterCultureBoost;
+	int m_iGreatWriterCultureBoostTurns;
+	int m_iStartingDefenseUnitChange;
+	int m_iStartingExploreUnitChange;
+	int m_iFriendlyTerritoryMoveChange;
 
 	TechTypes m_eFreeUnitPrereqTech;
+	TechTypes m_eCivilianParadropPrereqTech;
 	ImprovementTypes m_eCombatBonusImprovement;
 	BuildingTypes m_eFreeBuilding;
 	BuildingTypes m_eFreeCapitalBuilding;
@@ -325,6 +344,9 @@ protected:
 	int* m_paiExtraYieldThreshold;
 	int* m_paiYieldChange;
 	int* m_paiYieldChangeStrategicResources;
+	int* m_paiGoldSpentYieldChange;
+	int* m_paiForeignBorderCityYieldChange;
+	int* m_paiDomesticBorderCityYieldChange;
 	int* m_paiYieldChangeLuxuryResources; // NQMP GJS - New Netherlands UA
 	int* m_paiYieldChangeNaturalWonder;
 	int* m_paiYieldChangePerTradePartner;
@@ -638,6 +660,44 @@ public:
 		return m_iHappinessPerReligion;
 	};
 	// NQMP GJS - New Ottoman UA end
+	int GetGreatWriterCultureModifier() const
+	{
+		return m_iGreatWriterCultureModifier;
+	};
+	// Range at which this player's civilians can be dropped, 0 if they cannot (Tonga)
+	int GetCivilianParadropRange() const
+	{
+		return m_iCivilianParadropRange;
+	};
+	// Tech the civilian drop waits for, NO_TECH if it needs none
+	TechTypes GetCivilianParadropPrereqTech() const
+	{
+		return m_eCivilianParadropPrereqTech;
+	};
+	// Culture the empire gains for a few turns each time a Great Writer writes a Political Treatise (Anglican England)
+	int GetGreatWriterCultureBoost() const
+	{
+		return m_iGreatWriterCultureBoost;
+	};
+	// How long one of those boosts lasts, in turns at Quick speed
+	int GetGreatWriterCultureBoostTurns() const
+	{
+		return m_iGreatWriterCultureBoostTurns;
+	};
+	// Starting units this civ gets on top of the era's, which may be negative (Quebec)
+	int GetStartingDefenseUnitChange() const
+	{
+		return m_iStartingDefenseUnitChange;
+	};
+	int GetStartingExploreUnitChange() const
+	{
+		return m_iStartingExploreUnitChange;
+	};
+	// Extra movement civilian and naval units get while inside our own borders (Philippines)
+	int GetFriendlyTerritoryMoveChange() const
+	{
+		return m_iFriendlyTerritoryMoveChange;
+	};
 	int GetUnresearchedTechBonusFromKills() const
 	{
 		return m_iUnresearchedTechBonusFromKills;
@@ -830,6 +890,23 @@ public:
 	{
 		return m_iYieldChangeStrategicResources[(int)eYield];
 	};
+	// Yield every city gets each time the player spends GOLD_SPENT_TRAIT_YIELD_THRESHOLD Gold (Quebec)
+	int GetGoldSpentYieldChange(YieldTypes eYield) const
+	{
+		return m_iGoldSpentYieldChange[(int)eYield];
+	};
+	bool IsAnyGoldSpentYieldChange() const;
+	// Yield a city gets while its territory touches another major civ's (Quebec)
+	int GetForeignBorderCityYieldChange(YieldTypes eYield) const
+	{
+		return m_iForeignBorderCityYieldChange[(int)eYield];
+	};
+	// Yield a city gets while its territory touches one of the player's other cities (Quebec)
+	int GetDomesticBorderCityYieldChange(YieldTypes eYield) const
+	{
+		return m_iDomesticBorderCityYieldChange[(int)eYield];
+	};
+	bool IsAnyBorderCityYieldChange() const;
 	// NQMP GJS - New Netherlands UA BEGIN
 	int GetYieldChangeLuxuryResources(YieldTypes eYield) const
 	{
@@ -1002,6 +1079,7 @@ private:
 	int m_iExtraHappinessPerLuxury; // NQMP GJS - New Netherlands UA
 	int m_iExtraSpies;
 	int m_iHappinessPerReligion; //NQMP GJS - New Ottoman UA
+	int m_iGreatWriterCultureModifier;
 	int m_iUnresearchedTechBonusFromKills;
 	int m_iExtraFoundedCityTerritoryClaimRange;
 	int m_iFreeSocialPoliciesPerEra;
@@ -1053,6 +1131,13 @@ private:
 	UnitTypes m_eCampGuardType;
 	unsigned int m_uiFreeUnitIndex;
 	TechTypes m_eFreeUnitPrereqTech;
+	int m_iCivilianParadropRange;
+	TechTypes m_eCivilianParadropPrereqTech;
+	int m_iGreatWriterCultureBoost;
+	int m_iGreatWriterCultureBoostTurns;
+	int m_iStartingDefenseUnitChange;
+	int m_iStartingExploreUnitChange;
+	int m_iFriendlyTerritoryMoveChange;
 	ImprovementTypes m_eCombatBonusImprovement;
 	BuildingTypes m_eFreeBuilding;
 	BuildingTypes m_eFreeCapitalBuilding;
@@ -1063,6 +1148,9 @@ private:
 	int m_iExtraYieldThreshold[NUM_YIELD_TYPES];
 	int m_iFreeCityYield[NUM_YIELD_TYPES];
 	int m_iYieldChangeStrategicResources[NUM_YIELD_TYPES];
+	int m_iGoldSpentYieldChange[NUM_YIELD_TYPES];
+	int m_iForeignBorderCityYieldChange[NUM_YIELD_TYPES];
+	int m_iDomesticBorderCityYieldChange[NUM_YIELD_TYPES];
 	int m_iYieldChangeLuxuryResources[NUM_YIELD_TYPES]; // NQMP GJS - New Netherlands UA
 	int m_iYieldChangeNaturalWonder[NUM_YIELD_TYPES];
 	int m_iYieldChangePerTradePartner[NUM_YIELD_TYPES];

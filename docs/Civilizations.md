@@ -1,8 +1,8 @@
-# GIT_SNOWVE Mod - Civilizations Documentation
+# Snowve Mod - Civilizations Documentation
 
-This document provides comprehensive information about the civilizations available in the GIT_SNOWVE mod for Civilization V.
+This document provides comprehensive information about the civilizations available in Snowve, for Civilization V.
 
-**Note**: This mod contains a massive collection of civilizations from various mod authors. The data is extracted from CIV5Units.xml and CIV5Units_Mongol.xml files.
+**Note**: Leaders, unique abilities and the unique buildings, units and improvements (with what they replace) match what the game loads. Effects are described as the game describes them, with a note where the behaviour is easy to misread.
 
 ## Table of Contents (Alphabetically Sorted)
 
@@ -10,63 +10,63 @@ This document provides comprehensive information about the civilizations availab
 1. [Akkad](#akkad)
 2. [Aksum](#aksum)
 3. [America](#america)
-4. [Arabia](#arabia)
-5. [Argentina](#argentina)
-6. [Armenia](#armenia)
-7. [Assyria](#assyria)
-8. [Australia](#australia)
-9. [Austria](#austria)
-10. [Ayyubids](#ayyubids)
-11. [Aztec](#aztec)
-12. [Babylon](#babylon)
-13. [Belgium](#belgium)
-14. [Boers](#boers)
-15. [Bolivia](#bolivia)
-16. [Brazil](#brazil)
-17. [Brunei](#brunei)
-18. [Bulgaria](#bulgaria)
-19. [Burma](#burma)
-20. [Byzantium](#byzantium)
-21. [California](#california)
-22. [Canada](#canada)
-23. [Carthage](#carthage)
-24. [Celts](#celts)
-25. [Chile](#chile)
-26. [China](#china)
-27. [Cuba](#cuba)
-28. [Denmark](#denmark)
-29. [Egypt](#egypt)
-30. [England](#england)
-31. [Ethiopia](#ethiopia)
-32. [Finland](#finland)
-33. [Franks](#franks)
+4. [Anglican England](#anglican-england)
+5. [Arabia](#arabia)
+6. [Argentina](#argentina)
+7. [Armenia](#armenia)
+8. [Assyria](#assyria)
+9. [Australia](#australia)
+10. [Austria](#austria)
+11. [Ayyubids](#ayyubids)
+12. [Aztecs](#aztecs)
+13. [Babylon](#babylon)
+14. [Belgium](#belgium)
+15. [Boers](#boers)
+16. [Bolivia](#bolivia)
+17. [Brazil](#brazil)
+18. [Brunei](#brunei)
+19. [Bulgaria](#bulgaria)
+20. [Burma](#burma)
+21. [Byzantium](#byzantium)
+22. [California](#california)
+23. [Canada](#canada)
+24. [Carthage](#carthage)
+25. [Celts](#celts)
+26. [Chile](#chile)
+27. [China](#china)
+28. [Cuba](#cuba)
+29. [Denmark](#denmark)
+30. [Egypt](#egypt)
+31. [England](#england)
+32. [Ethiopia](#ethiopia)
+33. [Finland](#finland)
 34. [France](#france)
-35. [Gaul](#gaul)
-36. [Germany](#germany)
-37. [Golden Horde](#golden-horde)
-38. [Goths](#goths)
-39. [Greece](#greece)
-40. [Hittites](#hittites)
-41. [Huns](#huns)
+35. [Franks](#franks)
+36. [Gauls](#gauls)
+37. [Germany](#germany)
+38. [Golden Horde](#golden-horde)
+39. [Goths](#goths)
+40. [Greece](#greece)
+41. [Hittites](#hittites)
 42. [Hungary](#hungary)
-43. [Inca](#inca)
-44. [India](#india)
-45. [Indonesia](#indonesia)
-46. [Ireland](#ireland)
-47. [Iroquois](#iroquois)
-48. [Israel](#israel)
-49. [Italy](#italy)
-50. [Japan](#japan)
-51. [Jerusalem](#jerusalem)
-52. [Jurchen](#jurchen)
+43. [Huns](#huns)
+44. [Inca](#inca)
+45. [India](#india)
+46. [Indonesia](#indonesia)
+47. [Ireland](#ireland)
+48. [Iroquois](#iroquois)
+49. [Israel](#israel)
+50. [Italy](#italy)
+51. [Japan](#japan)
+52. [Jerusalem](#jerusalem)
 53. [Khmer](#khmer)
 54. [Kilwa](#kilwa)
 55. [Kongo](#kongo)
 56. [Korea](#korea)
-57. [Lexico](#lexico)
-58. [Lithuania](#lithuania)
-59. [Macedon](#macedon)
-60. [Malagasy](#malagasy)
+57. [Lithuania](#lithuania)
+58. [Macedonia](#macedonia)
+59. [Madagascar](#madagascar)
+60. [Manchuria](#manchuria)
 61. [Maori](#maori)
 62. [Maurya](#maurya)
 63. [Maya](#maya)
@@ -75,51 +75,52 @@ This document provides comprehensive information about the civilizations availab
 66. [Moors](#moors)
 67. [Morocco](#morocco)
 68. [Mysore](#mysore)
-69. [Nabatea](#nabatea)
+69. [Nabataea](#nabataea)
 70. [Netherlands](#netherlands)
 71. [New Zealand](#new-zealand)
 72. [Normandy](#normandy)
 73. [Norway](#norway)
 74. [Nubia](#nubia)
 75. [Oman](#oman)
-76. [Ottoman](#ottoman)
-77. [People's Republic of China](#peoples-republic-of-china)
-78. [Persia](#persia)
-79. [Philippines](#philippines)
-80. [Phoenician](#phoenician)
-81. [Poland](#poland)
-82. [Polynesia](#polynesia)
-83. [Portugal](#portugal)
-84. [Prussia](#prussia)
-85. [Romania](#romania)
-86. [Rome](#rome)
-87. [Russia](#russia)
-88. [Scotland](#scotland)
-89. [Shoshone](#shoshone)
-90. [Siam](#siam)
-91. [Sioux](#sioux)
-92. [Songhai](#songhai)
-93. [Spain](#spain)
-94. [Sumer](#sumer)
-95. [Sweden](#sweden)
-96. [Switzerland](#switzerland)
-97. [Tibet](#tibet)
-98. [Timur](#timur)
-99. [Tonga](#tonga)
-100. [Turkey](#turkey)
-101. [UAE](#uae)
-102. [Ukraine](#ukraine)
-103. [Vatican](#vatican)
-104. [Venice](#venice)
-105. [Vietnam](#vietnam)
-106. [Wales](#wales)
-107. [Zimbabwe](#zimbabwe)
-108. [Zulu](#zulu)
+76. [Ottomans](#ottomans)
+77. [Papal States](#papal-states)
+78. [People's Republic of China](#peoples-republic-of-china)
+79. [Persia](#persia)
+80. [Philippines](#philippines)
+81. [Phoenicia](#phoenicia)
+82. [Poland](#poland)
+83. [Polynesia](#polynesia)
+84. [Portugal](#portugal)
+85. [Prussia](#prussia)
+86. [Quebec](#quebec)
+87. [Romania](#romania)
+88. [Rome](#rome)
+89. [Russia](#russia)
+90. [Scotland](#scotland)
+91. [Shoshone](#shoshone)
+92. [Siam](#siam)
+93. [Sioux](#sioux)
+94. [Songhai](#songhai)
+95. [Spain](#spain)
+96. [Sumeria](#sumeria)
+97. [Sweden](#sweden)
+98. [Switzerland](#switzerland)
+99. [The UAE](#the-uae)
+100. [Tibet](#tibet)
+101. [Timurids](#timurids)
+102. [Tonga](#tonga)
+103. [Turkey](#turkey)
+104. [Ukraine](#ukraine)
+105. [Venice](#venice)
+106. [Vietnam](#vietnam)
+107. [Wales](#wales)
+108. [Zimbabwe](#zimbabwe)
+109. [Zulus](#zulus)
 
 ---
 
 ## Akkad
-**Leader**: Sargon of Akkad
+**Leader**: Sargon
 
 ### Unique Ability: The Great Unification
 Chops yield both Production and Food.
@@ -129,7 +130,10 @@ Chops yield both Production and Food.
 #### Akkadian Library (Replaces: Library)
 Provides +2 Faith and +1 additional Science for every 2 Citizens in this City. 20% cheaper.
 
-### Unique Unit
+### Unique Units
+
+#### Great General (Replaces: Great General)
+The Great General can construct the special Citadel improvement which gives a big defensive bonus to any unit occupying it, damages enemy units moving adjacent, and puts all adjacent tiles into your territory. The Great General is consumed when it builds the Citadel. The Great General provides a 15% combat bonus to all player-owned land units within 2 tiles. The Great General is NOT consumed when he provides this bonus.
 
 #### Laputtu (Replaces: Spearman)
 Battle-hardened Ancient Era Unit that specializes in defeating Mounted Units. Greatly increases improvement speed in tiles it is stationed on.
@@ -139,12 +143,12 @@ Battle-hardened Ancient Era Unit that specializes in defeating Mounted Units. Gr
 ---
 
 ## Aksum
-**Leader**: Ezana of Axum (320s – c. 360 AD)
+**Leader**: Ezana of Axum
 
 ### Unique Ability: Saint Elesbaan's Blessing
 Any of your cities emanate 33% additional religious pressure if the City is sending a Trade Route.
 
-### Unique Buildings
+### Unique Building
 
 #### King Ezana's Stele (Replaces: National Epic)
 Must have built a Monument in all Cities. Upon Completion, every Monument receives +1 Food, +1 Production, +1 Faith and +1 Gold.
@@ -152,27 +156,48 @@ Must have built a Monument in all Cities. Upon Completion, every Monument receiv
 ### Unique Improvement
 
 #### Rock-Hewn
-Can only be built on Hills or on Quarry resources. Provides extra Production and Faith. Available at Mining, yields +1 Production and +2 Faith. +1 Faith at the Theology technology.
+Can only be built on Hills or on Quarry resources. Provides extra Production and Faith.
 
 ---
 
 ---
 
 ## America
-**Leader**: George Washington
+**Leader**: Washington
 
 ### Unique Ability: Manifest Destiny
 All land military units have +1 sight. 50% discount when purchasing tiles.
 
 ### Unique Building
 
-#### MCD (Replaces: Market)
-Replaces the Market. Provides additional Gold and trade route bonuses.
+#### McDonald's (Replaces: Market)
+Markets increase the amount of Gold a city generates. Trade routes other players make to a city with a Market will generate an extra 1 Gold for the city owner and the trade route owner gains an additional 1 Gold for the trade route.
 
 ### Unique Unit
 
 #### Pioneer (Replaces: Settler)
-Replaces the Settler. Allows America to settle faster and earlier than other civilizations.
+Unique Settler replacement. Only The United States may build it. Ignores terrain costs and can't be taken like a civilian unit.
+
+---
+
+---
+
+## Anglican England
+**Leader**: Henry VIII
+
+### Unique Ability: Book of Common Prayer
+After using a Great Writer every one of your cities produces +25% Culture for the next 5 turns; this stacks with additional bulbs.
+
+### Unique Building
+
+#### Canterbury Cathedral (Replaces: Grand Temple)
+Needs neither a religion nor Temples. When built, destroys all your Temples, and Temples can no longer be built or bought in your cities. Each city that lost a Temple, including Temples in cities captured later, gets +3 Production and +3 Food. +16 Faith, +4 Happiness and 2 Great Musician points. Costs 125 Production plus 30 for every Temple in the empire, before game speed. Temples granted free by a wonder, such as Hagia Sophia's, are destroyed along with the rest.
+
+### Unique Unit
+
+#### Mark IV (Replaces: Landship)
+65 Combat Strength instead of 60, same cost. Starts with Trench Crosser: every tile costs 1 movement point, but crossing a river still ends the move.
+
 
 ---
 
@@ -181,7 +206,7 @@ Replaces the Settler. Allows America to settle faster and earlier than other civ
 ## Arabia
 **Leader**: Harun al-Rashid
 
-### Unique Ability: Trade Caravans
+### Unique Ability: Ships of the Desert
 +1 Food from Desert tiles. Caravans gain 50% extended range. Your trade routes spread the home city's religion twice as effectively. Oil resources are doubled.
 
 ### Unique Buildings
@@ -189,28 +214,28 @@ Replaces the Settler. Allows America to settle faster and earlier than other civ
 #### Bazaar (Replaces: Market)
 Provides 1 extra copy of each improved luxury resource near this City. Each source of Oil and each Oasis provides +2 Gold. Trade routes other players make to a city with a Bazaar generate an extra 1 Gold for the city owner, and the trade route owner gains an additional 1 Gold for the trade route.
 
-#### House of Wisdom (Replaces: National College)
-Unique National Wonder. Replaces the National College. Only Arabia may build it. In addition to the effects of a regular National College, also provides +50% Culture in this City.
+#### Baghdad House of Wisdom (Replaces: National College)
+Unique National Wonder (only a specific civ may build one) Replaces the National College. Only Arabia may build it. In addition to the effects of a regular national college, also provides +50% Culture in this City.
 
 ### Unique Unit
 
-#### Camel Archer (Replaces: Heavy Chariot)
-Replaces the Heavy Chariot. Bonus against other ranged units.
+#### Camel Archer (Replaces: Knight)
+Fast Medieval ranged Unit, weak to Pikemen. Only the Arabians may build it. Has a lower defence, but a high Ranged strength, unlike the Knight which it replaces.
 
 ---
 
 ---
 
 ## Argentina
-**Leader**: Evita
+**Leader**: Eva Perón
 
 ### Unique Ability: Pride of the People
 Build Pastures and Farms more quickly.
 
 ### Unique Building
 
-#### Estable (Replaces: Stable)
-+15% Production when building Mounted Units. Each source of Horses, Sheep and Cattle worked by this City produce +1 Food and +1 Production. Additionally provides +1 Food and +1 Production to Maize. City must have at least one of these resources improved.
+#### Ocupada estable (Replaces: Stable)
++15% Production when building Mounted Units. Each source of Horses Sheep and Cow Cattle worked by this City produce +1 Food and +1 Production. Additionally provides +1 Food and +1 Production to Maize City must have at least one of these resources improved
 
 ### Unique Unit
 
@@ -227,14 +252,14 @@ Unique Unit replacing the Horseman. Receives an extra Movement and has an increa
 ### Unique Ability: Splendor of the Caucasus
 Mountains (including mountain natural wonders) provide +1 Food, +1 Gold and +2 Production.
 
-### Unique Buildings
+### Unique Building
 
 #### Darbas (Replaces: Observatory)
 Provides +2 Science, +2 Culture, and +1 Production from mountain tiles and mountain natural wonders.
 
-### Unique Units
+### Unique Unit
 
-#### Sparapet (Replaces: Horseman)
+#### Sparapet (Replaces: Knight)
 Armenia's replacement for Horsemen. Has higher combat strength but is more expensive and requires 2 Horses. Units surrounding it receive the Great General combat bonus. It does not become obsolete.
 
 ---
@@ -250,19 +275,19 @@ Siege units receive +1 Movement. Receive a free Great Writer upon the discovery 
 ### Unique Building
 
 #### Royal Library (Replaces: Library)
-Replaces the Library. Provides additional Culture and Science.
+Unique Assyrian Library replacement. +1 Science for every 2 Citizens in this City. Also has a slot for a Great Work of Writing which, when filled, gives 15 extra XP to trained Units.
 
 ### Unique Unit
 
 #### Siege Tower (Replaces: Catapult)
-Replaces the Catapult. Assyrian siege warfare unit.
+Powerful melee siege unit which grants a city attack bonus to nearby units when next to an enemy city. May only be built by the Assyrians.
 
 ---
 
 ---
 
 ## Australia
-**Leader**: (Colonial Era Leader)
+**Leader**: Henry Parker
 
 ### Unique Ability: Dreamtime
 +5 Culture from Natural Wonders.
@@ -275,7 +300,7 @@ It is available earlier, and provides +5% Production and +5% Gold in the city wh
 ### Unique Unit
 
 #### Ngangkari (Replaces: Worker)
-Unique Australian Worker replacement with +1 Movement.
+Unique unit which replaces the Worker. Only Australia may build it. Has +1 Movement.
 
 ---
 
@@ -284,18 +309,18 @@ Unique Australian Worker replacement with +1 Movement.
 ## Austria
 **Leader**: Maria Theresa
 
-### Unique Ability: Noble Patronage
-+20% Great Person points in all Cities.
+### Unique Ability: Diplomatic Marriage
++1 Culture from Culture buildings.
 
 ### Unique Building
 
 #### Coffee House (Replaces: Windmill)
-Replaces the Windmill. Much cheaper to construct. +20% Great People generation in this City. Increases the city's Production and speed at which Great People are generated by 25%.
+Replaces the Windmill. Much cheaper to construct. +20% Great People generation in this City.
 
 ### Unique Unit
 
-#### Austrian Hussar (Replaces: Cavalry)
-Unique unit which replaces the Cavalry. Has +1 Sight and +1 Movement. Has a higher combat bonus when flanking.
+#### Hussar (Replaces: Cavalry)
+Unique unit which replaces the Cavalry. Only the Austrians may build it. Has +1 Sight and +1 Movement. Has a higher combat bonus when flanking.
 
 ---
 
@@ -307,22 +332,22 @@ Unique unit which replaces the Cavalry. Has +1 Sight and +1 Movement. Has a high
 ### Unique Ability: Justice of Saladin
 +50% Worker improvement rates.
 
-### Unique Buildings
+### Unique Building
 
 #### Madrasah (Replaces: University)
 Provides +3 Faith in addition to normal yields. +1 Science from Flood Plains and +2 Science from Oases worked by this city. City must have a Library.
 
-### Unique Units
+### Unique Unit
 
 #### Mamluk (Replaces: Knight)
-Has the same statistics as the Knight, but is significantly better at attacking cities. The Mamluk can move after attacking.
+Unique units that replaces the Knight. Has a major combat bonus against Melee (50) and Gunpowder (25) units, but slightly more expensive.
 
 ---
 
 ---
 
-## Aztec
-**Leader**: Montezuma II
+## Aztecs
+**Leader**: Montezuma
 
 ### Unique Ability: Sacrificial Captives
 Gains Culture for the empire from each enemy unit killed. Whenever a unit is trained in a city, the borders of the city will grow.
@@ -330,12 +355,7 @@ Gains Culture for the empire from each enemy unit killed. Whenever a unit is tra
 ### Unique Building
 
 #### Floating Gardens (Replaces: Water Mill)
-City must be built next to a River or Lake. +10% Food. Each worked Lake tile provides +1 Food.
-
-### Unique Unit
-
-#### Jaguar (Replaces: Warrior)
-Replaces the Warrior. Stronger in forest and jungle terrain.
++10% Food. Each worked Lake tile provides +1 Food. City must be built next to a River or Lake.
 
 ---
 
@@ -344,21 +364,21 @@ Replaces the Warrior. Stronger in forest and jungle terrain.
 ## Babylon
 **Leader**: Nebuchadnezzar II
 
-### Unique Ability: Cradle of Civilization
-Receive a free Great Scientist when you discover Writing. All units pay just 1 movement point to enter any tile adjacent to a river.
+### Unique Ability: Ingenuity
+Recieve a free Great Scientist on the discovery of Philosophy. Great Scientist slots provide +1 Production when worked.
 
 ### Unique Buildings
 
-#### Walls of Babylon (Replaces: Library)
-Replaces the Library. Provides additional defense and Science.
+#### Babylonian Library (Replaces: Library)
+The Babylonian Library has a Scientist specialist slot, unlike the Library that it replaces.
 
-#### Babylon University (Replaces: University)
-Replaces the University. Provides additional Science.
+#### University (Replaces: University)
++2 Science from Jungle tiles worked by this City. Allows Archaeologists to be built in this city. City must have a Library.
 
 ### Unique Unit
 
-#### Bowman (Replaces: Archer)
-Replaces the Archer. Stronger ranged unit.
+#### Bowman (Replaces: Machine Gun)
+Unlike the Machine Gun that it replaces, the Babylonian Bowman has extra range and performs ranged pillages. It is, however, weaker.
 
 ---
 
@@ -367,56 +387,64 @@ Replaces the Archer. Stronger ranged unit.
 ## Belgium
 **Leader**: Leopold II
 
-### Unique Ability: New World Order
-Adopting new Social Policies costs 10% less Culture.
+### Unique Ability: Colonialist Riches
++1 Production from Plantations. +1 Gold from Strategic Resources.
 
 ### Unique Building
 
 #### Stade (Replaces: Zoo)
-Replaces the Zoo. Provides additional Happiness, Culture, and Gold. Requires no Gold maintenance and does not require a Colosseum in the city.
+Replaces the Zoo. It provides an extra Happiness Hapiness, Culture and Gold. Requires no Gold Maintenance and is cheaper to construct. It also does not require a Colosseum to be built in the City.
 
 ### Unique Unit
 
 #### Force Publique (Replaces: Great War Infantry)
-Belgian unique unit with stronger performance in rough terrain and against wounded enemies.
+Belgian unique unit. Replaces the Great war infantry. Receives the Rough Terrain Promotion which allows it to fight better in difficult terrain. This unit also has a promotion that increases its strength against wounded units.
 
 ---
 
 ---
 
 ## Boers
-**Leader**: Paul Kruger
+**Leader**: Stephanus Johannes Paulus Kruger
 
-### Unique Ability: Boer Commandos
+### Unique Ability: The Great Trek
 +1 Food from non-freshwater Boer Farms. +1 Culture from non-freshwater Boer Farms upon discovering Acoustics; +1 Culture from freshwater Boer Farms upon discovering Fertilizer.
+
+### Unique Building
+
+#### Staatsmuseum (Replaces: Opera House)
+Replaces the Opera House. Recieves a Great Artist Specialist slot.
+
+### Unique Units
+
+#### Voortrekker (Replaces: Great War Infantry)
+Unique unit for the Boers Republic. Replaces the Great War Infantry. Marginally cheaper and can build farms fast. Has a combat bonus when defending and heals completely upon killing a unit.
+
+#### Worker (Replaces: Worker)
+Improves Food Production and Gold by constructing Improvements on map tiles outside of Cities.
 
 ### Unique Improvement
 
 #### Boer Farm
-Can be built broadly on eligible land. Provides +2 Food on non-freshwater tiles and +1 Food on freshwater tiles, then also gains normal Farm yield scaling. Gains +1 Culture at Fertilizer.
-
-### Unique Unit
-
-#### Voortrekker (Replaces: Great War Infantry)
-Marginally cheaper and can build farms faster. Gains defensive combat benefits and heals fully on kill.
+The Boer farm can be built anywhere, at any time, for any reason, unless the game says you can't. It provides +2 Food on non-freshwater tiles, and +1 Food on freshwater tiles, then recieves the yield improvements of a farm. +1 Culture at Fertilizer.
 
 ---
 
 ---
 
 ## Bolivia
-**Leader**: Manuel Isidoro Belzu
+**Leader**: Manuel Belzu
 
 ### Unique Ability: Revolución Nacional
 Expending a Great Artist or unique Bolivian Great Musician improves the yield of Mines with +1 Production and expending a Great Writer improves them with +1 Food instead.
 
 ### Unique Units
 
-#### Comparsa Folklórica (Replaces: Great Artist)
-Unique Bolivian Great Artist.
-
 #### Colorado (Replaces: Anti-Tank Rifle)
 Weaker against armored units than the Anti-Tank Rifle it replaces, but has significantly higher base combat strength. +2 Combat Strength for every 5 excess Happiness in the empire.
+
+#### Comparsa Folklórica (Replaces: Great Musician)
+Unique unit for Bolivia. This unit may be used to Either start a Golden age, to generate culture in addition to the usual abilities of the Great Musician that it replaces.
 
 ---
 
@@ -428,25 +456,25 @@ Weaker against armored units than the Anti-Tank Rifle it replaces, but has signi
 ### Unique Ability: Carnival
 +100% Tourism and +100% Great Artist, Writer and Musician rates during a Golden Age.
 
+### Unique Unit
+
+#### Pracinha (Replaces: Infantry)
+Modern Era infantry unit that earns points toward a Golden Age when it defeats an enemy and has a combat bonus outside of friendly territory. May only be built by Brazil.
+
 ### Unique Improvement
 
 #### Brazilwood Camp
 A Brazilwood Camp can only be built on a Jungle tile. It provides additional Production. Also provides +1 Gold once Guilds has been researched, +1 Production once Machinery has been researched, and +2 Culture once Acoustics has been researched.
-
-### Unique Building
-
-#### Pracinha (Replaces: Infantry)
-Replaces the Infantry. Brazilian troops specially trained in jungle warfare.
 
 ---
 
 ---
 
 ## Brunei
-**Leader**: (Leader information not available)
+**Leader**: Bolkiah
 
 ### Unique Ability: Austronesian Thalassocracy
-Upon discovery of Optics, gain +3 Production from Lakes.
+Purchasing a building or unit with Gold begins a We Love the King Day in that city.
 
 ### Unique Building
 
@@ -456,14 +484,14 @@ Unique building for Brunei. Replaces the Oil Refinery. Requires no Oil resources
 ### Unique Improvement
 
 #### Kampong Ayer
-Available at Optics. May be built on a water tile next to at least 1 land tile. Yields +1 Culture, +1 Gold, and +1 Food. +1 Production at Astronomy.
+Land version: Built on Marsh, Flood Plains, Lake (unlocked at Guilds). +3 Production. +2 Faith at Theology. +1 Food and +1 Gold at Economics. Water version: Built on Coast, Ocean (unlocked at Guilds). +3 Production. +2 Faith at Theology. +1 Food and +1 Gold at Economics.
 
 ---
 
 ---
 
 ## Bulgaria
-**Leader**: Simeon I
+**Leader**: Asparukh Khan
 
 ### Unique Ability: Cyrillic Script
 Receive +3 Science from Writer Specialists. Receive +1 Culture from Libraries, +2 Culture from Universities, +3 Culture from Public Schools, and +4 Culture from Laboratories.
@@ -471,12 +499,12 @@ Receive +3 Science from Writer Specialists. Receive +1 Culture from Libraries, +
 ### Unique Building
 
 #### Khambar (Replaces: Granary)
-Replaces the Granary. Each Wheat, Banana, Deer, and Bison worked by the city provides +1 Food. Gains +1 Gold from Cattle and Wheat.
+Each source of Wheat, Bananas, Deer, and Bison worked by this City produce +1 Food. +1 Gold from each Cow Cattle and Wheat. Allows Food to be moved from this city along trade routes inside your civilization.
 
 ### Unique Unit
 
 #### Konnitsa (Replaces: Knight)
-Bulgarian unique unit that performs a ranged strike before its melee attack.
+Unique unit which replaces the Knight. Only Bulgaria may build it. This units peforms a Ranged attack before attacking.
 
 ---
 
@@ -488,18 +516,18 @@ Bulgarian unique unit that performs a ranged strike before its melee attack.
 ### Unique Ability: Pyu City States
 +1 Happiness per City.
 
-### Unique Buildings
+### Unique Building
 
 #### Kyawwat (Replaces: Stone Works)
 Each source of Marble, Obsidian, Stone, Salt and Iron worked by this city provides +1 Production.
 
 ### Unique Units
 
-#### Aahkyayhkya Sai (Replaces: Settler)
-40% cheaper to construct than a regular Settler, but removes a population from the city when finished.
-
 #### Akyat Cannon (Replaces: Cannon)
-Available earlier and receives +1 Range. Costs the same and has the same combat capabilities as a Trebuchet.
+Unique unit that replaces the Cannon. Only the Burmese may build it. It is available earlier and recieves +1 Range. Cost the same and has the same combat capabilites as a Trebuchet.
+
+#### Aahkyayhkya Sai (Replaces: Settler)
+Unique Settler replacement. Only Burma may build it. This unit is 40% cheaper to construct, but removes a population from the city when finished.
 
 ---
 
@@ -508,25 +536,25 @@ Available earlier and receives +1 Range. Costs the same and has the same combat 
 ## Byzantium
 **Leader**: Theodora
 
-### Unique Ability: Theodosian Legacy
-+10% Combat Strength bonus if within 2 tiles of a Fort. Great Generals spawn 50% faster and provide an additional 10% combat bonus.
+### Unique Ability: Patriarchate of Constantinople
+Gain +2 Faith and +2 Culture per turn for every great person expended (besides generals).
 
 ### Unique Building
 
 #### Hippodrome (Replaces: Amphitheater)
-City must have a Monument. Replaces the Amphitheater. Provides extra Faith and Happiness.
+The Amphitheater increases the Culture of a city, speeding the growth of the city's territory and the civilization's acquisition of Social Policies. The city must contain a Monument (or a Stele) before the Amphitheater can be constructed. Contains 1 slot for a Great Work of Writing.
 
 ### Unique Unit
 
-#### Cataphract (Replaces: Knight)
-Replaces the Knight. The Cataphract is a Byzantine unique unit, replacing the Horseman. Cataphracts are slower but more powerful than the Horseman unit, making them one of the most dangerous cavalry units until the arrival of the Knight. They can move after attacking. They are able to gain defensive bonuses, unlike the Horseman. Also their penalty for attacking cities is not as severe.
+#### Cataphract (Replaces: Horseman)
+This horseman acts as a missionary and can spread religion to friendly cities. Slightly cheaper to produce.
 
 ---
 
 ---
 
 ## California
-**Leader**: John C. Frémont
+**Leader**: Jerry Brown
 
 ### Unique Ability: Gold Rush
 Each time the Capital grows, gain Golden Age points equal to its population. The Capital receives an additional 10% Food carryover during Golden Ages.
@@ -534,17 +562,17 @@ Each time the Capital grows, gain Golden Age points equal to its population. The
 ### Unique Buildings
 
 #### Agricenter (Replaces: Grocer)
-In addition to normal Grocer effects, provides extra Happiness and Production, plus boosted yields on several California-linked resources.
+Unique building for California. In addition to the usual effects of a Grocer, it provides +1 Happiness and +1 Production, and gives the following bonuses to luxuries: - Wine: +2 Culture - Whales: +2 Culture - Furs: +2 Gold - Gold: +2 Production - Crabs: +2 Food - Citrus: +1 Production - Olives: +1 Production Does not require any nearby resources to build.
 
 #### Silicon Valley (Replaces: National Epic)
-Provides additional Gold and %Gold, then significant %Science and %Production bonuses later at Economics and Computers.
+Unique building for California. Replaces the National Epic. In addition to the normal effects, provides +4 Gold and +10% Gold. It also provides +20% Science and +20% Production in the city at Economics, and then another 30% of those yields at Computers.
 
 ---
 
 ---
 
 ## Canada
-**Leader**: Wilfrid Laurier
+**Leader**: John A. Macdonald
 
 ### Unique Ability: Canadian Fur Trade
 +2 Gold from Camps. +2 Gold and +1 Culture from Lakes.
@@ -552,12 +580,12 @@ Provides additional Gold and %Gold, then significant %Science and %Production bo
 ### Unique Building
 
 #### Tim Horton's (Replaces: Bank)
-Besides the regular effects of a Bank, provides +1 Culture from River tiles. City must have a Market.
+Canadian replacement for the Bank. Besides the regular effects of a Bank, the Tim Hortons gives +1 Culture from River tiles. City must have a Market.
 
 ### Unique Unit
 
 #### Combat Engineer (Replaces: Rifleman)
-Cheaper Rifleman replacement with +1 Movement that can also construct improvements and clear features.
+Strong, front-line land Unit of the mid-game.
 
 ---
 
@@ -567,7 +595,7 @@ Cheaper Rifleman replacement with +1 Movement that can also construct improvemen
 **Leader**: Dido
 
 ### Unique Ability: Phoenician Heritage
-The number of available Trade Routes is increased by 25% and Sea Trade Routes have a 50% Extended Range. Start with a Square Sail Ship.
+All coastal Cities get a free Harbor. Civilian units may cross mountains.
 
 ### Unique Buildings
 
@@ -575,12 +603,12 @@ The number of available Trade Routes is increased by 25% and Sea Trade Routes ha
 Replaces the Lighthouse. Cheaper to construct and provides an extra Production, Food and Gold.
 
 #### Temple of Baal (Replaces: National Epic)
-Unique National Wonder. Must have built a Monument in all Cities. Units trained in this city gain Hannibal's Charge. Permits training of African Forest Elephants in addition to the normal effects of a National Epic.
+Unique National Wonder (only a specific civ may build one) Must have built a Monument in all Cities. Units trained in this city gain Hannibal's Charge.
 
 ### Unique Unit
 
-#### African Forest Elephant (Replaces: War Elephant)
-Replaces the War Elephant. Stronger in hilly terrain.
+#### African Forest Elephant (Replaces: Horseman)
+Unique unit, available only to Carthage. Unlike the Horseman that it replaces, it is a Landship which deals more damage when attacking from higher elevation and can cross mountains, but cannot capture cities. It can only be built in a city with the Temple of Baal.
 
 ---
 
@@ -592,35 +620,27 @@ Replaces the War Elephant. Stronger in hilly terrain.
 ### Unique Ability: Druidic Lore
 +1 Food per city with an adjacent Forest. Bonus increases to +2 Food in Cities with 3 or more adjacent Forest tiles.
 
-### Unique Buildings
+### Unique Building
 
 #### Silversmith (Replaces: Mint)
 Replaces the Mint. Provides additional yields and does not require any improved resources nearby. Each source of Gold, Silver, and Copper worked by this City produces +2 Gold.
-
-#### Hill Fort (Replaces: Castle)
-Replaces the Castle. Provides additional defense on hills.
-
-### Unique Unit
-
-#### Pictish Warrior (Replaces: Swordsman)
-Replaces the Swordsman. Bonuses in forests.
 
 ---
 
 ---
 
 ## Chile
-**Leader**: Arturo Alessandri
+**Leader**: Bernardo O'Higgins
 
 ### Unique Ability: By Reason or By Force
 Fishing Boats and Dry Docks instantly claim all surrounding neutral tiles. Receive 2 Workers at Optics and a free Great Artist at Astronomy. Melee and Gunpowder units reduce nearby enemy Naval units' Combat Strength by 25%, and Naval Melee units reduce nearby enemy Land units' Combat Strength by 25%.
 
-### Unique Buildings
+### Unique Building
 
 #### Cooperative (Replaces: Factory)
 Unique Chilean Replacement for the Factory. Unlike the Factory, it unlocks at Economics instead of Industrialization. +2 Happiness, and +2 Gold from Rubber.
 
-### Unique Units
+### Unique Unit
 
 #### Cardoen (Replaces: Helicopter Gunship)
 Unique Unit for Chile. Similar to the Helicopter Gunship it replaces, but receives a major combat bonus against ranged attacks (+100%).
@@ -632,38 +652,35 @@ Unique Unit for Chile. Similar to the Helicopter Gunship it replaces, but receiv
 ## China
 **Leader**: Wu Zetian
 
-### Unique Ability: Scholars of the Jade Hall
-+1 Science from the Palace, and +15% Production towards Science buildings. National Wonder techs give a copy of the prerequisite building in the Capital.
+### Unique Ability: Yellow River Valley
++1 Production in cities on Rivers.
 
-### Unique Buildings
+### Unique Building
 
 #### Paper Maker (Replaces: Library)
 Replaces the Library. +1 Science for every 2 Citizens in this City. +2 Gold.
 
-#### Great Wall (Replaces: Wall)
-Replaces the Wall. Extends to adjacent tiles and provides defensive bonuses.
-
 ### Unique Unit
 
 #### Chu-Ko-Nu (Replaces: Crossbowman)
-Replaces the Crossbowman. Can attack multiple times per turn.
+Medieval ranged infantry Unit. Only the Chinese may build it. Slightly more expensive. This Unit may fire twice in one turn, unlike the Crossbowman which it replaces.
 
 ---
 
 ---
 
 ## Cuba
-**Leader**: Che Guevara
+**Leader**: Fidel Castro
 
 ### Unique Ability: ¡Viva la Revolución!
 For every other player on your team, receive +1 Culture in your Capital for every 3 Culture their Capital generates each turn. Receive 50% less Unhappiness from Ideology pressure.
 
-### Unique Buildings
+### Unique Building
 
 #### Dance Hall (Replaces: Opera House)
 Cheaper than the Opera House and provides +15% Military Production. If the Great Work slot is filled, it additionally provides +1 Happiness, +4 Culture, and +15 XP for units trained in the city.
 
-### Unique Units
+### Unique Unit
 
 #### Guerrillero (Replaces: Great War Infantry)
 Unique unit for Cuba. Different from the standard Great War Infantry it replaces: slightly weaker, available earlier, significantly cheaper, and receives +1 Movement.
@@ -673,23 +690,20 @@ Unique unit for Cuba. Different from the standard Great War Infantry it replaces
 ---
 
 ## Denmark
-**Leader**: Christian IX
+**Leader**: Harald Bluetooth
 
 ### Unique Ability: Viking Fury
-Embarked units have +1 Movement and pay just 1 movement point to move from sea to land. Melee units pay no movement point cost to pillage. +1 Production from Fish.
+Embarked units have +1 Movement Movement. Melee units pay no movement point cost to pillage. +1 Production from Fish.
 
-### Unique Buildings
+### Unique Building
 
-#### Rune (Replaces: Shrine)
-Replaces the Shrine. Provides additional Faith.
-
-#### Viking Longhouse (Replaces: Barracks)
-Replaces the Barracks. Naval units receive additional experience.
+#### Runic Altar (Replaces: Shrine)
+The Shrine is the earliest building that increases the Faith generated by a city, allowing you to found and spread religions.
 
 ### Unique Unit
 
-#### Berserker (Replaces: Swordsman)
-Strong, front-line land Unit of the Medieval Era that specializes in attacks from the sea. Only Denmark may build it. +1 Movement compared to the Longswordsman. Possesses Amphibious promotion, allowing it to attack onto land from a Coast tile with no penalty. Available after researching Metal Casting instead of Steel.
+#### Berserker (Replaces: Longswordsman)
+Strong, front-line land Unit of the Medieval Era that specializes in attacks from the sea. Only Denmark may build it. Replaces the Longswordsman, but is available earlier.
 
 ---
 
@@ -698,44 +712,38 @@ Strong, front-line land Unit of the Medieval Era that specializes in attacks fro
 ## Egypt
 **Leader**: Ramesses II
 
-### Unique Ability: Cult of Osiris
-+1 Culture from all buildings that provide Culture.
+### Unique Ability: Monument Builders
++15% Production towards Wonder construction.
 
 ### Unique Building
 
-#### Burial Tomb (Replaces: Monument)
+#### Obelisk (Replaces: Monument)
 Requires no Gold maintenance. Expands borders by 2 tiles upon completion, without the associated Culture cost. Gives +1 Food.
 
 ### Unique Unit
 
-#### Chariot Archer (Replaces: Heavy Chariot)
-Fast ranged units, deadly on open terrain. Slightly more powerful than the Archer and can move twice the distance. Suffer a movement penalty when entering Forest, Jungle or Hill hexes (unless roads have been constructed in them). Vulnerable to Spearmen as a mounted unit.
+#### War Chariot (Replaces: Chariot Archer)
+A fast Ranged Unit. Only the Egyptians may build it. This Unit does not require Horses to be built, unlike the Chariot Archer which it replaces.
 
 ---
 
 ---
 
 ## England
-**Leader**: Elizabeth I
+**Leader**: Elizabeth
 
 ### Unique Ability: Sun Never Sets
-+2 Movement for all naval units. Receives 1 extra Spy.
++1 Movement for all civilian units
 
 ### Unique Building
 
 #### Steam Mill (Replaces: Factory)
 In addition to the effects of a Factory, the Steam Mill is cheaper and provides +1 Production for every 2 Population instead of +4 Production.
 
-### Unique Units
+### Unique Unit
 
 #### Longbowman (Replaces: Crossbowman)
-The Longbowman is the English unique unit, replacing the Crossbowman. The Longbowman has a greater range than the Crossbowman, allowing it to attack enemies three hexes away, often destroying them before they can strike back. Like other ranged units, Longbowmen are vulnerable to melee attack.
-
-#### Ship of the Line (Replaces: Frigate)
-The Ship of the Line is the English unique unit, replacing the Frigate. The Ship of the Line has a slightly higher Ranged Combat strength than the Frigate, and it's slightly cheaper to produce. It can see one hex farther than the Frigate, allowing it to spot enemies in a significantly larger section of ocean.
-
-#### Huscarl (Replaces: Longswordsman)
-The Huscarl is the Unique Unit for Anglo-Saxon England, replacing the Longswordsman. This Unit gains the Cover I and Bonus vs. Mounted (50) promotions for its ability to create shield walls when faced with attack.
+Medieval ranged infantry Unit. Only the English may build it. Slightly more expensive and has +1 Range compared to the Crossbowman, which it replaces.
 
 ---
 
@@ -745,34 +753,34 @@ The Huscarl is the Unique Unit for Anglo-Saxon England, replacing the Longswords
 **Leader**: Haile Selassie
 
 ### Unique Ability: Spirit of Adwa
-Combat bonus (+20%) when fighting units from a Civilization with more Cities than Ethiopia.
+Whenever a National Wonder is completed, gain +1 Food in all Cities.
 
 ### Unique Building
 
 #### Stele (Replaces: Monument)
-Unique National Wonder. Must have built a Monument in all Cities. Upon Completion, every Monument receives +1 Food, +1 Production, +1 Faith and +1 Gold.
+Replaces the Monument. Provides additional Faith.
 
 ### Unique Unit
 
 #### Mehal Sefari (Replaces: Rifleman)
-Replaces the Rifleman. Strong defensive unit of the Modern Era.
+Unique Unit which replaces the Riflemen. Only the Ethiopians may build it. Has a combat bonus when fighting in rough terrain and defending near the Ethiopian capital.
 
 ---
 
 ---
 
 ## Finland
-**Leader**: Carl Gustaf Emil Mannerheim
+**Leader**: Mannerheim
 
-### Unique Ability: Finnish Mobility
+### Unique Ability: Havumetsä Pact
 All Melee and Mounted units have a 50% increased flanking bonus. +1 Culture from unimproved Forest tiles. Cities receive +1 Local Happiness and +1 Culture for each neighbouring allied Civilization (touching borders).
 
-### Unique Buildings
+### Unique Building
 
 #### Sauna (Replaces: Monument)
 Gives 2 Culture for every Lake tile worked by the city. Land units built in a city with Sauna heal +10 HP per turn within own borders. Costs no Maintenance.
 
-### Unique Units
+### Unique Unit
 
 #### Sissi (Replaces: Machine Gun)
 A Finnish Machine Gun replacement that ignores terrain cost and may pillage with no movement penalty. +33% strength against armor units.
@@ -782,20 +790,23 @@ A Finnish Machine Gun replacement that ignores terrain cost and may pillage with
 ---
 
 ## France
-**Leader**: Napoleon Bonaparte
+**Leader**: Napoleon
 
 ### Unique Ability: City of Light
 +2 Culture in the Capital upon the discovery of Writing. +15 Culture upon the discovery of Acoustics. Museum and World Wonder theming bonuses are doubled in the capital.
+
+### Unique Units
+
+#### Musketeer (Replaces: Musketman)
+One of the first gunpowder units of the game. Only the French may build it. This Unit has a higher Combat Strength than the Musketman, which it replaces.
+
+#### Leclerc (Replaces: Modern Armor)
+Unique Modern Armor, available only to the French.
 
 ### Unique Improvement
 
 #### Chateau
 A Chateau must be built adjacent to a Luxury resource. It may not be adjacent to another Chateau. It provides the same +50% defense bonus as a Fort. Must be built in French territory. When Flight is researched its Culture yield increases by 1 and its Gold output rises by 2.
-
-### Unique Unit
-
-#### Musketeer (Replaces: Musketman)
-Replaces the Musketman. Combat bonus against mounted units.
 
 ---
 
@@ -804,38 +815,38 @@ Replaces the Musketman. Combat bonus against mounted units.
 ## Franks
 **Leader**: Charlemagne
 
-### Unique Ability: Frankish Conquest
-Units ignore terrain costs when moving into any tile with Hills and move faster along rivers.
+### Unique Ability: Holy Roman Empire
++1 Faith from Farms. All units move faster through Roads and Railroads.
 
 ### Unique Building
 
 #### Mead Hall (Replaces: Colosseum)
-Provides +1 Happiness and +1 Culture. Cannot provide more Happiness than there are Citizens in a city.
+Replaces the Colosseum. Recieves extra Happiness and Culture. Cannot provide more Happiness than there are Citizens in a city.
 
 ### Unique Unit
 
-#### Seaxmann (Replaces: Swordsman)
-Slightly higher Combat Strength than the Swordsman. Does not require Iron and starts with Amphibious (can attack from the ocean and across rivers without penalty).
+#### Seaxman (Replaces: Longswordsman)
+Strong, front-line land Unit, which can only be built by the Gallic. This Unit has a higher Combat Strength than the Longswordsman, which it replaces. It starts with the Amphibious and Cover 1 promotions.
 
 ---
 
 ---
 
-## Gaul
+## Gauls
 **Leader**: Vercingetorix
 
 ### Unique Ability: Oppidum of Bibracte
 Receive a Murus Gallicus in the Capital.
 
-### Unique Buildings
+### Unique Building
 
-#### Murus Gallicus (Replaces: Wall)
-Increases city Defense Strength and Hit Points. Stronger and cheaper than normal Walls and provides extra Production. +1 Production after Metal Casting is researched.
+#### Murus Gallicus (Replaces: Walls)
+Murus Gallicus increases city's Defense Strength and Hit Points, making the city more difficult to capture. Besides providing extra Production the Murus Gallicus is stronger and cheaper than normal Walls which it replaces. +1 Production after Metal Casting is researched.
 
-### Unique Units
+### Unique Unit
 
 #### Noble Swordsman (Replaces: Longswordsman)
-Slightly weaker than the Longswordsman it replaces, but receives a major bonus when fighting on Forests and when attacking. Cheaper to build.
+Strong, front-line land unit of the Classical Era. Only the Gauls may build it. This unit is slightly weaker than the longswordsmen which it replaces, but receives a major bonus when fighting on Forest and when attacking. It is also cheaper.
 
 ---
 
@@ -855,7 +866,7 @@ Replaces the Bank. Provides additional +2 Production. City must have a market.
 ### Unique Unit
 
 #### Panzer (Replaces: Tank)
-Replaces the Tank. Stronger armor and movement.
+Unique unit which replaces the Tank. Only the Germans may build it. Has a lot higher Combat strength and +1 Movement.
 
 ---
 
@@ -864,7 +875,7 @@ Replaces the Tank. Stronger armor and movement.
 ## Golden Horde
 **Leader**: Batu Khan
 
-### Unique Ability: Jarliq
+### Unique Ability: Golden Conquest
 Receive a Jarliq in the Capital upon discovering Philosophy.
 
 ### Unique Buildings
@@ -872,40 +883,43 @@ Receive a Jarliq in the Capital upon discovering Philosophy.
 #### Jarliq (Replaces: Market)
 Unique Market. Yields 2 Gold and +25% Gold. Also gives +1 Food on each Pasture, +1 Production on each Plantation, and +1 Culture on each Camp.
 
-### Unique Units
+#### Zavod (Replaces: Factory)
+Unique Factory for Golden Horde. In addition to the usual effects of a Factory, it provides +10% Production towards Gunpowder and Siege units and +15 XP for Archery class units.
+
+### Unique Unit
 
 #### Ulan (Replaces: Tank)
-Weaker than the Tank it replaces, but receives a 25% combat bonus vs. Armor units.
+Unique unit for the Golden Horde. It is weaker than the Tank that it replaces, but enjoys 25% bonus vs. Armor units. Have fun building AT guns!
 
 ---
 
 ---
 
 ## Goths
-**Leader**: Alaric
+**Leader**: Alaric I
 
 ### Unique Ability: Drauhtinon
-+1 Culture from Horse tiles. Upon discovering Chivalry, a Horse tile is revealed in each city, and all Horse tiles yield +1 Food. All mounted and armor units receive +1 Movement.
+Melee and gunpowder units have +1 Movement.
+
+### Unique Unit
+
+#### Gadrauht (Replaces: Longswordsman)
+Strong, front-line land Unit, which can only be built by the Goths. This Unit has a higher Combat Strength and is slightly cheaper than the Longswordsman, which it replaces. It moves along enemy roads as if they were friendly roads.
 
 ### Unique Improvement
 
 #### Harjis
-Unique Goth improvement.
-
-### Unique Units
-
-#### Gadrauht (Replaces: Swordsman)
-Slightly higher Combat Strength than the Swordsman. Does not require Iron resources. May move along enemy roads as if they were friendly roads.
+Built on Grassland, Plains, Desert, Tundra (unlocked at Mining). +1 Production. +1 Production at Metal Casting. +1 Production at Gunpowder. +1 Production at Railroad. Cannot be built next to another one.
 
 ---
 
 ---
 
 ## Greece
-**Leader**: Alexander the Great
+**Leader**: Pericles
 
 ### Unique Ability: Hellenic League
-Garrisioned units provide +1 Food, +1 Culture and +1 Gold once Bronze Working is researched.
+A city garrisoned by a Hoplite produces +1 Food, +1 Culture and +1 Gold, once Bronze Working is researched. No other unit counts, not even a Hoplite upgraded to a Pikeman. Starts with two Hoplites instead of a Warrior and a Scout.
 
 ### Unique Building
 
@@ -915,44 +929,44 @@ Replaces the Amphitheater. Gives additional Culture and +1 Writer slot. City mus
 ### Unique Unit
 
 #### Hoplite (Replaces: Spearman)
-Replaces the Spearman. Ancient Greek warrior specializing in phalanx formations.
+Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks may build it. 14 Combat Strength against the Spearman's 11, costs 25 Production on Quick speed instead of 37, and never becomes obsolete.
 
 ---
 
 ---
 
 ## Hittites
-**Leader**: Suppiluliuma I
+**Leader**: Muwatallis
 
 ### Unique Ability: Bronze and Iron
 +1 Gold from Mines. Starts with Mining technology.
 
-### Unique Buildings
+### Unique Building
 
-#### Lion's Gate (Replaces: Wall)
-Increases city Defense Strength. Also increases cultural border growth by 25% and provides +2 Gold.
+#### Lion's Gate (Replaces: Walls)
+Replaces Walls. Gives extra Gold and Culture. Costs no Gold Maintenance and is cheaper to construct.
 
-### Unique Units
+### Unique Unit
 
 #### Heavy Chariot (Replaces: Chariot Archer)
-Powerful Ancient melee unit strong in open terrain. Starts with the Shock I promotion.
+Powerful Ancient Melee Unit, strong in open terrain. Possesses the Shock I promotion. Only the Hittites may build it. Replaces the Chariot Archer.
 
 ---
 
 ---
 
 ## Hungary
-**Leader**: Stephen I
+**Leader**: András II
 
 ### Unique Ability: Verszerzodes
 +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Walls, Castles, Arsenals and Military Bases.
 
-### Unique Buildings
+### Unique Building
 
 #### Orszaggyules (Replaces: Palace)
-Replaces the Palace. A second Palace may be constructed to move the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital and it may be sold. Provides +25% <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great People generation, +10% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards buildings, and after Chivalry is researched grants +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production.
+Replaces the Palace. A second Palace may be constructed to move the Capital. It may be sold. Provides +25% Great People generation, +10% Production towards buildings, +3 Culture, Food and Production after Chivalry is researched.
 
-### Unique Units
+### Unique Unit
 
 #### Black Arquebusier (Replaces: Musketman)
 Replaces the Musketman. Can perform both <img alt="Ranged Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/RangedStrength.png" width="16" height="16" /> Ranged and Melee attacks. Must be set up prior to firing. Has a combat bonus in open terrain.
@@ -969,13 +983,13 @@ Raze Cities at double speed. Borrow City names from other in-game Civs. Start wi
 
 ### Unique Building
 
-#### Qara (Replaces: Stable)
-Hunnic replacement for the Stable. +15% Production when building Mounted Units. Each source of Horses, Sheep and Cattle worked by this City produce +1 Production. Also provides +2 Horses and +1 Faith from Horses. City must have at least one pasture resource improved with a Pasture.
+#### Qara U'y (Replaces: Stable)
+Hunnic replacement for the Stable. +15% Production when building Mounted Units. Each source of Horses Sheep and Cow Cattle worked by this City produce +1 Production. Also provides +2 Horses and +1 Faith from Horses. Additionally provides +1 Food to Maize City must have at least one of these pasture resources improved with a Pasture
 
 ### Unique Unit
 
-#### Horse Archer (Replaces: Heavy Chariot)
-Replaces the Heavy Chariot. Ranged mounted unit with high mobility.
+#### Horse Archer (Replaces: Chariot Archer)
+A fast Ranged Unit used for hit-and-run attacks. Only the Huns may build it.
 
 ---
 
@@ -987,25 +1001,25 @@ Replaces the Heavy Chariot. Ranged mounted unit with high mobility.
 ### Unique Ability: Great Andean Road
 Civilian units ignore terrain costs when moving into any tile with Hills. No maintenance costs for improvements in Hills; half cost elsewhere.
 
+### Unique Unit
+
+#### Slinger (Replaces: Archer)
+One of the first available ranged Units, this Incan Unique Unit replaces the Archer. The Slinger is no more powerful than the Archer, and is even more fragile if subjected to a melee attack. However it possesses a promotion that gives it a good chance to withdraw to the rear before an enemy melee attack can occur.
+
 ### Unique Improvement
 
 #### Terrace Farm
 The Terrace Farm can only be built on hills and does not need a source of fresh water to do so. If built next to a mountain it will provide 2 additional food and 1 additional culture.
-
-### Unique Unit
-
-#### Slinger (Replaces: Archer)
-Replaces the Archer. Available earlier and effective in mountains.
 
 ---
 
 ---
 
 ## India
-**Leader**: Mahatma Gandhi
+**Leader**: Gandhi
 
 ### Unique Ability: Population Growth
-20% less Unhappiness from Population.
+-1 Food and +2 Production from Cow Cattle tiles. These tiles recieve an additional +2 Faith and +1 Culture at Theology. Spawn a Cow Cattle tile in each city at Chivalry.
 
 ### Unique Building
 
@@ -1014,8 +1028,8 @@ Replaces the Castle. Provides extra Culture and Happiness. Provides +2 Tourism a
 
 ### Unique Unit
 
-#### War Elephant (Replaces: Knight)
-Replaces the Knight. Stronger in forest and jungle.
+#### War Elephant (Replaces: Chariot Archer)
+A fast Ranged Unit highly effective on flat ground. Only the Indians may build it. This Unit has a higher Combat and Ranged Strength than the Chariot Archer, which it replaces.
 
 ---
 
@@ -1035,27 +1049,27 @@ Unique Indonesian Garden replacement. +20% Great People generation in this City,
 ### Unique Unit
 
 #### Kris Swordsman (Replaces: Swordsman)
-Replaces the Swordsman. The Kris Swordsman replaces the standard Swordsman. Try him out in combat as soon as possible to unlock the secret properties of his curvy Kris blade. Effective in jungle terrain.
+Classical Era Melee unit that has a mystical weapon whose abilities will be discovered the first time it is used in combat. May only be build by Indonesia.
 
 ---
 
 ---
 
 ## Ireland
-**Leader**: Brian Boru
+**Leader**: Michael Collins
 
 ### Unique Ability: Gaelic Revival
 +2 Happiness from National Wonders (excluding the Palace). +15% Production towards buildings required for National Wonders.
 
-### Unique Buildings
+### Unique Building
 
 #### Irish Pub (Replaces: Zoo)
-No Maintenance. Provides +3 Food and +1 Production from Tea, Wine, Coffee, Sugar and Tobacco.
+Unique Irish Zoo replacement. Does not require any maintenance and provides +3 Food and +1 Production from Tea, Wine, Coffee, Sugar and Tobacco
 
-### Unique Units
+### Unique Unit
 
 #### Fenian (Replaces: Great War Infantry)
-Much cheaper than the Great War Infantry it replaces.
+Unique Unit for the Irish. This unit is much cheaper than the Great War Infantry it replaces.
 
 ---
 
@@ -1074,25 +1088,25 @@ Replaces the Workshop. Cheaper to construct. +1 Production from each worked Fore
 
 ### Unique Unit
 
-#### Mohawk Warrior (Replaces: Warrior)
-Replaces the Warrior. Stronger in forests.
+#### Mohawk Warrior (Replaces: Swordsman)
+Replaces the Swordsman. This Unit is stronger an receives a major bonus when fighting on Forest and Jungle.
 
 ---
 
 ---
 
 ## Israel
-**Leader**: David Ben-Gurion
+**Leader**: David
 
-### Unique Ability: Holy Land
-+1 Faith from Luxury Resources upon the discovery of Philosophy.
+### Unique Ability: Promised Land
++1 Culture from Pastures.
 
-### Unique Buildings
+### Unique Building
 
 #### Yeshiva (Replaces: Stable)
 Replaces the Stable. Provides +1 Food and +1 Production, and also provides +1 Faith from Pasture resources. Available at Philosophy and does not require an improved Pasture.
 
-### Unique Units
+### Unique Unit
 
 #### Merkava (Replaces: Landship)
 Starts with the Mobility promotion and earns 100% of opponent strength as Faith.
@@ -1102,15 +1116,20 @@ Starts with the Mobility promotion and earns 100% of opponent strength as Faith.
 ---
 
 ## Italy
-**Leader**: Vittorio Emanuele II
+**Leader**: Vittorio Emmanuel III
 
 ### Unique Ability: Rinascimento
 +1 Culture from Specialists. Upon completing a policy tree, the empire immediately enters a Golden Age.
 
+### Unique Building
+
+#### Basilica (Replaces: Museum)
+The Museum is a mid-game building which increases the city's Culture output. The city must possess an Opera House (or a Ceilidh Hall) in order to construct the Museum. Contains 2 slots for Great Works of Art.
+
 ### Unique Unit
 
 #### Pittore (Replaces: Great Artist)
-Italian unique Great Artist replacement.
+A Great Artist can create a Great Work of Art (generates both Culture and Tourism) that is placed in the nearest city that has an appropriate building with an empty slot (like the Palace, a Museum, or a Cathedral). A Great Artist can also create a Golden Age. Great Artists are expended when used either of these ways.
 
 ---
 
@@ -1120,52 +1139,40 @@ Italian unique Great Artist replacement.
 **Leader**: Oda Nobunaga
 
 ### Unique Ability: Bushido
-Units fight as though they were at full strength even when damaged. +1 Culture, +1 Food and +1 Faith from each Fishing Boat and +2 Culture from each Atoll.
+Units fight as though they were at full strength even when damaged. +1 Culture, +1 Food and +1 Faith from each Fishing Boat, +2 Culture from each Atoll, and +8 Culture from Mt. Fuji.
 
 ### Unique Building
 
 #### Terakoya (Replaces: University)
 Unique University, available only to Japan. Provides 1 Production per each 4 Population in the city. Additionally provides +1 Culture from Luxuries.
 
-### Unique Unit
+### Unique Units
 
-#### Metal Gear (Replaces: Mech)
-Replaces the Mech unit. Advanced war machine.
+#### Metal Gear (Replaces: Giant Death Robot)
+Unique GDR, available only to Japan.
+
+#### Zero (Replaces: Fighter)
+Air Unit designed to wrest control of the skies and intercept incoming enemy aircraft. Only the Japanese may build it. This Unit has a bonus against other Fighters and does not require Oil.
 
 ---
 
 ---
 
 ## Jerusalem
-**Leader**: Solomon
+**Leader**: Fulk V
 
-### Unique Ability: The Good Fight
-All Civilian and Naval units have +2 Movement in your own Territory. Your first 2 Expands receive +1 Population.
+### Unique Ability: The Holy Land
++1 Faith from Luxury Resources upon the discovery of Philosophy.
 
-### Unique Buildings
+### Unique Building
 
 #### Outremer (Replaces: Caravansary)
 Replaces the Caravansary. In addition to the usual effects, provides +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +2 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith.
 
----
+### Unique Unit
 
----
-
-## Jurchen
-**Leader**: Nurhaci
-
-### Unique Ability: Eight Banners
-All Manchu Mounted and Bomber units receive the Volley promotion (+50% <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat strength vs fortified units and cities) and cost no maintenance. +100% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production bonus towards Stables and they yield +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold.
-
-### Unique Buildings
-
-#### East India Company (Replaces: National Treasury)
-Replaces the National Treasury. Increases <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold output and grants +1 Trade Route. Trade routes to this City yield +4 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold for the owner and +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold for the trade route owner.
-
-### Unique Units
-
-#### Qianlong Cavalry (Replaces: Cavalry)
-Replaces the Cavalry. Can move after attacking, ignores defensive bonuses, has a penalty against cities, and generates Great Generals faster.
+#### Crusader (Replaces: Longswordsman)
+Unique unit which replaces the Longswordsman. Only Jerusalem may build it. Has a lower Combat strength but available earlier and slightly cheaper to produce. Has a combat bonus outside friendly lands and can enter enemy territory in times of peace. Earns 200% of opponents' strength as Faith for kills.
 
 ---
 
@@ -1177,12 +1184,12 @@ Replaces the Cavalry. Can move after attacking, ignores defensive bonuses, has a
 ### Unique Ability: Grand Baray of Angkor
 Aqueducts are built 50% faster. Barays provide +2 Faith and +2 Food at Drama and Poetry.
 
-### Unique Buildings
+### Unique Building
 
 #### Baray (Replaces: Garden)
 Replaces the Garden. +25% Great Person generation in this city and 10% of Food is carried over after a new Citizen is born. Provides +2 Food and +2 Faith after Drama and Poetry is researched.
 
-### Unique Units
+### Unique Unit
 
 #### Ballista Elephant (Replaces: Trebuchet)
 Replaces the Trebuchet. Available at Machinery. It is considered a ranged mounted unit. Has much higher Melee and Ranged Strength, receives no vision penalty and has the Feared Elephant promotion.
@@ -1194,8 +1201,8 @@ Replaces the Trebuchet. Available at Machinery. It is considered a ranged mounte
 ## Kilwa
 **Leader**: Ali ibn al-Hassan
 
-### Unique Ability: Swahili Trade Empire
-Trade Route Gold bonus from Caravansaries and Harbors is doubled.
+### Unique Ability: Merchant Economy
++5% Food for every International Trade Route departing the city. +4 Gold from Internal Trade Routes
 
 ### Unique Building
 
@@ -1215,14 +1222,14 @@ Fast Medieval exploration Unit. Weaker, but available earlier, cheaper to produc
 **Leader**: Nzinga Mbemba
 
 ### Unique Ability: Heart of Africa
-Completing a building provides a one-time +5 Food in that City.
+Borders expand with Culture 33% faster.
 
-### Unique Buildings
+### Unique Building
 
 #### Slave Market (Replaces: Colosseum)
 Unique Building replacing the Colosseum. Only Kongo may build it. Provides no Happiness and removes 1 Population from the city where it is built. Provides +4 Production and +5 Gold, and gains an additional +3 Production and +2 Gold after Industrialization is researched.
 
-### Unique Units
+### Unique Unit
 
 #### Ngao Mbeba (Replaces: Swordsman)
 Unique Kongo unit which replaces the Swordsman. Has a higher Combat Strength and has +100% defence against ranged attacks but cannot melee attack.
@@ -1234,33 +1241,13 @@ Unique Kongo unit which replaces the Swordsman. Has a higher Combat Strength and
 ## Korea
 **Leader**: Sejong
 
-### Unique Ability: Righteous Army
-Never eliminated from the game, even when they lose their last city. Periodically receive free units to retake their captured cities. These include Turtle Ships and Archers with the ability to withdraw before facing a melee attack.
+### Unique Ability: Scholars of the Jade Hall
++1 Science from the Palace, and +15% Production towards Science buildings. National Wonder techs give a copy of the prerequisite building in the Capital.
 
 ### Unique Building
 
 #### Seowon (Replaces: Public School)
 In addition to the effects of a Public School, the Seowon provides +2 Science from Luxury Resources.
-
----
-
----
-
-## Lexico
-**Leader**: Antonio López de Santa Anna
-
-### Unique Ability: Encomienda System
-Receive a free Worker upon researching Pottery. Units are 50% more effective at tributing City-States. Gain +6 Influence per turn from City-States that you could demand tribute from but do not.
-
-### Unique Building
-
-#### Hacienda (Replaces: Windmill)
-Additionally provides +1 Gold to Bonus Resources, +1 Production to Luxury Resources, and +1 Food to Strategic Resources.
-
-### Unique Unit
-
-#### Ranchero (Replaces: Settler)
-Unlike the Settler it replaces, the Ranchero does not stop growth while being built.
 
 ---
 
@@ -1272,22 +1259,27 @@ Unlike the Settler it replaces, the Ranchero does not stop growth while being bu
 ### Unique Ability: Baltic Mythology
 Receive a Krivis at Engineering and whenever a policy tree is finished. Whenever a national wonder is built for the first time in a city, recieve a Krivis.
 
-### Unique Buildings
+### Unique Building
 
 #### Grand Cathedral of Vilnius (Replaces: Grand Temple)
 Unique National Wonder. Doubles religious pressure emanating from this City and spawns a free Great Prophet. The cost is fixed to one city cost and it only requires a Temple in this city. Provides +8 Faith.
 
-### Unique Units
+### Unique Unit
 
 #### Pestininkas (Replaces: Pikeman)
 Unique unit which replaces the Pikeman. Much cheaper to construct.
 
----
+### Unique Improvement
+
+#### Sacred Grove
+The Sacred Grove provides +1 Food, Production, Culture, Faith and Science. Those yields are increased by 1 upon discovering Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers and Particle Physics, for a total of 8 of each yield.
 
 ---
 
-## Macedon
-**Leader**: Philip II
+---
+
+## Macedonia
+**Leader**: Alexander
 
 ### Unique Ability: Macedonian Discipline
 Barracks and Armories provide +1 Culture, +1 Happiness and +1 Food. Receive a free Great General at Horseback Riding.
@@ -1295,14 +1287,14 @@ Barracks and Armories provide +1 Culture, +1 Happiness and +1 Food. Receive a fr
 ### Unique Unit
 
 #### Sarissophoroi (Replaces: Pikeman)
-Macedonian unique Pikeman replacement.
+Macedonian replacement for the Pikeman. Comes at Philosophy, has a 100% Combat bonus against mounted units.
 
 ---
 
 ---
 
-## Malagasy
-**Leader**: Andrianampoinimerina
+## Madagascar
+**Leader**: Ralambo
 
 ### Unique Ability: Sacred Hills of Imerina
 +1 Faith from hills upon discovery of Theology. Receive a Reformation upon enhancing a religion.
@@ -1310,7 +1302,30 @@ Macedonian unique Pikeman replacement.
 ### Unique Building
 
 #### Rova (Replaces: Walls)
-Replaces Walls. Provides +2 Food and +2 Faith, and can be purchased with Faith.
+Walls increase a city's Defense Strength by 5 and Hit Points by 50, making the city more difficult to capture. Walls are quite useful for cities located along a civilization's frontier.
+
+---
+
+---
+
+## Manchuria
+**Leader**: Nurhaci
+
+### Unique Ability: Eight Banners
++1 Food, +1 Production, +1 Culture and +1 Faith from Great People improvements (not generals). Receive a free Great Merchant whenever you complete the East India Company. +100% production to stables.
+
+### Unique Buildings
+
+#### Canton Factory (Replaces: Bank)
+City must have a Market.
+
+#### East India Company (Replaces: East India Company)
+National Wonder (each player may build one) Must have built a Market in all Cities. The cost goes up the more cities there are in the empire. Gain an additional trade route slot and +10% Gold in the city in which it is built. Trade routes other players make to a city with an East India Company will generate an extra 4 Gold for the city owner and the trade route owner gains an additional 2 Gold.
+
+### Unique Unit
+
+#### Qianlong Cavalry (Replaces: Cavalry)
+Mounted Unit capable of fighting toe-to-toe with contemporary infantry units.
 
 ---
 
@@ -1319,13 +1334,13 @@ Replaces Walls. Provides +2 Food and +2 Faith, and can be purchased with Faith.
 ## Maori
 **Leader**: Te Rauparaha
 
-### Unique Ability: Wayfinding
-Can embark and move over Oceans immediately. +1 Sight, +1 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement, and extra defense when embarked. +10% <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength bonus if within 2 tiles of a Moai.
+### Unique Ability: Mana of Tumatauenga
+During the first 5 turns, all non-recon and non-air units receive +2 Movement and +1 Sight. After this, they receive +2 Movement during the first turn they appear.
 
-### Unique Units
+### Unique Improvement
 
-#### Maori Battalion (Replaces: Paratrooper)
-Available earlier and is cheaper and weaker than the Paratrooper it replaces. Fights better the further it is from the Capital and fights better while Embarked. Inflicts Feared Opponent minus on nearby enemies. Only Maori may train it.
+#### Pa
+Provides a 40% Combat Strength Defensive bonus to units which are stationed on the tile. May only be built on a hill, and may not be built next to another Pa. Only the Maori can build it.
 
 ---
 
@@ -1335,17 +1350,17 @@ Available earlier and is cheaper and weaker than the Paratrooper it replaces. Fi
 **Leader**: Ashoka
 
 ### Unique Ability: Inscriptions of the Dharma
-Tile improvement construction rate doubled.
+You already have a worker and a monument, what more do you want? A cookie?
 
 ### Unique Building
 
 #### Pillar of Ashoka (Replaces: Monument)
-Replaces the Monument. Costs no <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold maintenance and costs half as much <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> to build.
+Unique building for the Mauryans. Unlike the Monument that it replaces, this building costs no Gold maintenance and costs twice as little Production to build
 
 ### Unique Unit
 
 #### Fast Worker (Replaces: Worker)
-Ignores terrain cost and is 25% cheaper to build.
+Unique Unit for the Mauryans. Unlike the worker that it replaces, it ignores terrain cost and is 25% cheaper
 
 ---
 
@@ -1365,7 +1380,7 @@ The Pyramid is an Ancient-era building unique to the Maya, replacing the Shrine.
 ### Unique Unit
 
 #### Atlatlist (Replaces: Archer)
-Replaces the Archer. Ancient ranged warrior using atlatl spear-thrower.
+Only the Maya may build this unit. It is cheaper and available sooner than the Archer, which it replaces.
 
 ---
 
@@ -1377,12 +1392,12 @@ Replaces the Archer. Ancient ranged warrior using atlatl spear-thrower.
 ### Unique Ability: Encomienda System
 Receive a free Worker upon researching Pottery. Units are 50% more effective at tributing City-States. Gain +6 Influence per turn from City-States that you could demand tribute from but do not.
 
-### Unique Buildings
+### Unique Building
 
 #### Hacienda (Replaces: Windmill)
 Additionally provides +1 Gold to Bonus Resources, +1 Production to Luxury Resources, and +1 Food to Strategic Resources.
 
-### Unique Units
+### Unique Unit
 
 #### Ranchero (Replaces: Settler)
 Unlike the Settler it replaces, the Ranchero does not stop growth while being built.
@@ -1395,7 +1410,7 @@ Unlike the Settler it replaces, the Ranchero does not stop growth while being bu
 **Leader**: Genghis Khan
 
 ### Unique Ability: Mongol Terror
-Upon destroying a Barbarian encampment, the former camp guard joins your side.
++1 Culture from Horse tiles. Upon discovering Chivalry, a Horse tile is revealed in each city, and all Horse tiles yield +1 Food. All mounted and armor units receive +1 Movement.
 
 ### Unique Building
 
@@ -1404,15 +1419,15 @@ In addition to the effects of a Stable, the Ger is cheaper and provides +1 Food 
 
 ### Unique Unit
 
-#### Keshik (Replaces: Knight)
-Replaces the Knight. Mounted archer from Genghis Khan's era.
+#### Khan (Replaces: Great General)
+This Mongolian Unique Great Person replaces the Great General. While providing the same combat bonuses as a normal Great General, the Khan moves at an increased rate and can heal adjacent units.
 
 ---
 
 ---
 
 ## Moors
-**Leader**: Abd-al-Rahman III
+**Leader**: Abd-ar-Rahman III
 
 ### Unique Ability: Glory of Al-Andalus
 All Cities have a 30% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production bonus towards buildings (except Wonders) in the Medieval Era and a 15% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production bonus in the Renaissance Era.
@@ -1420,12 +1435,12 @@ All Cities have a 30% <img alt="Production" src="https://raw.githubusercontent.c
 ### Unique Building
 
 #### Alcazaba (Replaces: Castle)
-In addition to normal Castle effects, provides extra Science and a +10% Food modifier.
+Unique Building for the Moors. In the addition of the usual effects of the Castle that it replaces, it provides +3 Science and +10% Food. City must have Walls.
 
 ### Unique Unit
 
 #### Granadine Cavalry (Replaces: Lancer)
-Ranged cavalry replacement with very high ranged strength and no city attack penalty, but cannot move after attacking.
+Unique Unit for the Moors. Unlike the Lancer that it replaces, this Unit is considered a Ranged Unit with a very high Ranged Combat Strength, sees not Combat Bonus against other Mounted units and may not move after it attacked. However, this unit also does not have a Combat Penalty against Cities.
 
 ---
 
@@ -1437,22 +1452,22 @@ Ranged cavalry replacement with very high ranged strength and no city attack pen
 ### Unique Ability: Gateway to Africa
 +3 Gold and +1 Culture for each Trade Route with a different civ or City-State, increasing by +1 Gold and +1 Culture each Era. Other civs gain +2 Gold for each Trade Route sent to Morocco.
 
+### Unique Unit
+
+#### Berber Cavalry (Replaces: Cavalry)
+Mounted unit that specializes in Desert warfare and protecting Moroccan lands. Receives combat bonuses when fighting both in Desert tiles and Moroccan territory. May only be built by Morocco.
+
 ### Unique Improvement
 
 #### Kasbah
 A Kasbah can only be built on Desert and Plains tiles. It provides 2 additional Food, one additional Production, and Gold. It also provides the same +50% defense bonus as a Fort. Must be built in Moroccan territory.
-
-### Unique Unit
-
-#### Berber Cavalry (Replaces: Cavalry)
-Replaces the Cavalry. Bonuses in desert terrain.
 
 ---
 
 ---
 
 ## Mysore
-**Leader**: Tipu Sultan
+**Leader**: Hyder Ali
 
 ### Unique Ability: Brahmin Elite
 Receive a free Mysore Walls in the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital at the discovery of Masonry.
@@ -1465,7 +1480,7 @@ Unique National Wonder. Only Mysore may build it. +50% <img alt="Culture" src="h
 #### Mysore Walls (Replaces: Walls)
 In addition to the effects of normal Walls, Mysore Walls provide +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and give +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food for each specialist worked in the city.
 
-### Unique Units
+### Unique Unit
 
 #### Rocket Corps (Replaces: Artillery)
 Unique unit for the Mysoreans. Unlike the Artillery that it replaces, this unit does not have to be set-up prior to firing, has increased <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Melee strength and has a +25% <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat bonus against Melee and Gunpowder units.
@@ -1474,13 +1489,13 @@ Unique unit for the Mysoreans. Unlike the Artillery that it replaces, this unit 
 
 ---
 
-## Nabatea
-**Leader**: Obodas I
+## Nabataea
+**Leader**: Aretas III
 
 ### Unique Ability: Spring of Moses
-All units have a +10% Combat bonus against wounded units. Cities generate 25% more Culture during Golden Ages.
+Receive a free Rock-Cut Tomb in your capital.
 
-### Unique Buildings
+### Unique Building
 
 #### Rock-Cut Tomb (Replaces: Circus)
 Unique Building for Nabataea. Unlike the Circus that it replaces, it provides +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and has no requirements though is more expensive. In addition, every Trade Route Departing the city yields an additional <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food.
@@ -1490,43 +1505,46 @@ Unique Building for Nabataea. Unlike the Circus that it replaces, it provides +2
 ---
 
 ## Netherlands
-**Leader**: William of Orange
+**Leader**: William
 
 ### Unique Ability: Dutch East India Company
 Each unique Luxury is worth +1 Happiness for the empire, and Luxury Resource tiles produce +1 Gold.
 
-### Unique Improvement
-
-#### Polder
-A Polder can only be built on Flood Plains and Marsh. It boosts food output immediately. It also provides +1 Production and +2 Gold once Economics is researched.
-
 ### Unique Unit
 
 #### Sea Beggar (Replaces: Privateer)
-Replaces the Privateer. Dutch naval raider specializing in commerce disruption.
+Slightly weaker at attacking Cities than the Privateer which it replaces, however, this unit is much stronger against other Naval units. Only the Dutch can build it.
+
+### Unique Improvement
+
+#### Polder
+Land version: Built on Marsh, Flood Plains, Lake (unlocked at Guilds). +3 Food. +1 Production and +2 Gold at Economics. Water version: Built on Coast, Ocean (unlocked at Guilds). +3 Food. +1 Production and +2 Gold at Economics.
 
 ---
 
 ---
 
 ## New Zealand
-**Leader**: Te Rauparaha
+**Leader**: Michael Joseph Savage
 
-### Unique Ability: By Reason or By Force
-Fishing Boats and Dry Docks instantly claim all surrounding Neutral Tiles. Receive 2 Workers at the Optics technology and a free Great Artist at the Astronomy technology. Melee and Gunpowder units reduce nearby enemy Naval units' Combat Strength, and Naval Melee units reduce nearby enemy Land units' Combat Strength.
+### Unique Ability: Where She Goes
+Cities grow to revealed Pasture tiles when they are founded. The Center of Progress requires Monuments instead of Factories.
 
 ### Unique Buildings
 
 #### National War Memorial (Replaces: National Epic)
-+25% Great People generation in this City. Must have built a Monument in all Cities. Units trained in this city get the Morale promotion. Upon completion, each Horse, Cow, and Sheep in the empire receives +1 Food.
+National Wonder (each player may build one) +25% Great People generation in this City. Must have built a Monument in all Cities. Units trained in this city get the Morale promotion. Upon completion, each Horse, Cow, and Sheep in the empire receives +1 Food.
 
-#### Centre of Progress (Replaces: Center of Progress)
-Culture from trade routes with City-States increases by 15%. Gain double yields from specialists.
+#### Center of Progress (Replaces: Center of Progress)
+Building the Center of Progress unlocks an Ideology for your civilization.
 
-### Unique Unit
+### Unique Units
 
 #### Maori Battalion (Replaces: Paratrooper)
 Available earlier and is cheaper and weaker than the Paratrooper it replaces. Fights better the further it is from the Capital and fights better while Embarked. Inflicts Feared Opponent minus on nearby enemies. Only New Zealand may train it.
+
+#### Walrus (Replaces: Fighter)
+Unique unit available only to New Zealand. Cheaper than the Fighter that it replaces, and is available earlier (at Electronics). Starts with the Range promotion for free.
 
 ---
 
@@ -1536,14 +1554,14 @@ Available earlier and is cheaper and weaker than the Paratrooper it replaces. Fi
 **Leader**: William the Conqueror
 
 ### Unique Ability: Castle Builders
-Swordsmen can construct the Motte and Bailey unique improvement in the same time it takes a Worker to build a Fort.
+All cities have +5 Combat Strength Strength.
 
-### Unique Units
+### Unique Unit
 
 #### Pedite (Replaces: Longswordsman)
 Replaces the Longswordsman. Cheaper to produce and available at Metal Casting. However, this unit is much weaker, but less weak on flat lands. May construct Motte and Baileys if you also play as Normandy.
 
-### Unique Improvements
+### Unique Improvement
 
 #### Motte and Bailey
 Motte and Baileys are buildiable on any terrain, but they're not allowed to be next to each other. Available at Construction, they provide +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold and +25% defense. Additionally they gain an extra +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production on Machinery and +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold at Flight.
@@ -1555,18 +1573,18 @@ Motte and Baileys are buildiable on any terrain, but they're not allowed to be n
 ## Norway
 **Leader**: Harald Hardrada
 
-### Unique Ability: Norse Sea Kings
-Embarked units have +1 Movement and pay just 1 movement point to move from sea to land.
+### Unique Ability: Nordic Bounty
++1 Production and Food from Snow. +1 Production from Tundra upon the discovery of Philosophy. Civilian, Recon, Range, Melee, Gunpowder, and Paradopper units recieve double movement in Tundra and Snow.
 
 ### Unique Building
 
 #### Stave Church (Replaces: Temple)
-The Stave Church increases the Faith of a city, speeding up the rate at which you can found and spread religions. The Stave Church has no maintenance cost, unlike the Temple it replaces, and does not require a Shrine. Additionally provides +1 Faith from Coastal Resources, +1 Faith from Tundra, +1 Food and +1 Faith from Snow.
++1 Faith from Coastal Resources, +1 Faith from Tundra, and +1 Food and +1 Faith from Snow.
 
-### Unique Units
+### Unique Unit
 
 #### Ski Infantry (Replaces: Great War Infantry)
-Norwegian unique Great War Infantry replacement.
+Strong, front-line land Unit of the mid-game that specializes in operating in Snow, Tundra and Hills. Only Denmark may build it. Replaces the Rifleman.
 
 ---
 
@@ -1581,9 +1599,9 @@ The Capital receives an Iron node beneath it when settled. Start with an extra A
 ### Unique Building
 
 #### Blast Furnace (Replaces: Forge)
-In addition to the regular effects of a Forge, provides +2 Culture from Iron and units trained in this city receive the Accuracy I promotion. Does not require a source of Iron nearby, unlike the Forge it replaces. Spawns an Iron tile in the city. +15% Production towards land units.
+Replaces the Forge. +2 Culture, and +1 Production and +2 Culture from Iron. Spawns an Iron tile in the city. Does not require Iron nearby to be built. +15% Production towards land units and units trained in this city receive the Accuracy I promotion.
 
-### Unique Units
+### Unique Unit
 
 #### Apedemak's Bow (Replaces: Scout)
 Unique unit which replaces the Scout. It's a Ranged unit with 3 range.
@@ -1593,12 +1611,12 @@ Unique unit which replaces the Scout. It's a Ranged unit with 3 range.
 ---
 
 ## Oman
-**Leader**: (Leader information not available)
+**Leader**: Saif bin Sultan
 
-### Unique Ability: Omani Merchants
-+5% Food for every International Trade Route departing the city. +4 Gold from Internal Trade Routes.
+### Unique Ability: Chain of the Earth
+All naval units ignore Zone of Control. Conquered Cities gain a Free Seaport. Cities get +5% Production for each other city building the same building; they get -5% Production for each other city building the same military unit.
 
-### Unique Buildings
+### Unique Building
 
 #### Minaa' (Replaces: Harbor)
 Unique Building for Oman. Unlike the Harbor that it replaces, this building gives the City additional defense and causes damage (30) to enemy naval units ending their turn next to this city. It does not require that the city is coastal, and provides +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness. +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production for every Trade Route departing this city. Forms a <img alt="City Connection" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/CityConnection.png" width="16" height="16" /> City Connection with the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital over water (if they're not already <img alt="City Connection" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/CityConnection.png" width="16" height="16" /> connected by land). Sea trade routes originating from this city have a 50% increase in range and produce an additional 1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold when connecting to another civilization.
@@ -1607,13 +1625,13 @@ Unique Building for Oman. Unlike the Harbor that it replaces, this building give
 
 ---
 
-## Ottoman
+## Ottomans
 **Leader**: Suleiman
 
 ### Unique Ability: Millets
--1 Food and +2 Production from Cattle tiles. These tiles receive an additional +2 Faith and +1 Culture at Theology. A Cattle tile is spawned in each city at Chivalry.
+Completing a building provides one time +5 Food in that City.
 
-### Unique Buildings
+### Unique Building
 
 #### Hammam (Replaces: Zoo)
 Unique Zoo, only available to the Ottomans. It provides additional +4 Gold, but is much more expensive; it may be bought with 130 Faith or 250 Gold. Units trained in this city earn Faith from kills.
@@ -1621,7 +1639,27 @@ Unique Zoo, only available to the Ottomans. It provides additional +4 Gold, but 
 ### Unique Unit
 
 #### Janissary (Replaces: Musketman)
-Replaces the Musketman. Stronger siege capability.
+One of the first gunpowder units of the game. Only the Ottomans may build it. This Unit is cheaper to train, stronger on offense and heals when it kills an enemy, unlike the Musketman which it replaces.
+
+---
+
+---
+
+## Papal States
+**Leader**: Urban II
+
+### Unique Ability: The Sacred Levy
+Whenever a player on your team expends Great People, receive some small yields in every city: +1 Science when a Scientist is expended, +1 Faith when a Prophet is expended, +1 Gold when a Merchant is expended, +1 Production when an Engineer is expended, +1 Culture when a Writer, Artist or Musician is used. These yields cap at the number of players on your team.
+
+### Unique Building
+
+#### St. Peter's Basilica (Replaces: Grand Temple)
+Replaces the Grand Temple. Doubles religious pressure emanating from this City and provides a free Cathedral. Does not need to be founded in a holy city. The city must have built a Temple, but it does not require Temples in all cities.
+
+### Unique Unit
+
+#### Swiss Guard (Replaces: Landsknecht)
+Unlike the Landsknecht it replaces, does not require a policy and receives Medic, Medic II and Faith and Gold from kills.
 
 ---
 
@@ -1636,12 +1674,13 @@ Replaces the Musketman. Stronger siege capability.
 ### Unique Building
 
 #### Township and Village Enterprise (Replaces: Factory)
-Available at Scientific Theory instead of Industrialization. In addition to normal Factory effects, provides +2 Production for each building in the city which is enabled by luxuries or is a Lighthouse (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus), with no cap. The bonus is a hidden building (BUILDING_TVE_LUXURY) whose count `UI/Civilizations/prc.lua` keeps equal to the number of luxury buildings.
+Available at Architecture instead of Industrialization, and costs 270 Production instead of 360. Building four of them unlocks Ideology. In addition to normal Factory effects, provides +2 Production for each building in the city which is enabled by luxuries or is a Lighthouse (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus), with no cap. The bonus tracks the city's luxury buildings and updates as they are added or lost.
 
 ### Unique Unit
 
 #### Type 59 (Replaces: Tank)
 Same as the Tank, but costs the same as a Landship (525 instead of 610) and upgrades to Modern Armor for free.
+
 
 ---
 
@@ -1653,15 +1692,15 @@ Same as the Tank, but costs the same as a Landship (525 instead of 610) and upgr
 ### Unique Ability: Achaemenid Legacy
 Golden Ages last 50% longer.
 
-### Unique Buildings
+### Unique Building
 
-#### Satraps Court (Replaces: Bank)
+#### Satrap's Court (Replaces: Bank)
 City must have a Market. Trade routes other players make to a city with a Satraps Court generate an extra 1 Gold for the city owner, and the trade route owner gains an additional 1 Gold for the trade route. The Satrap's Court also increases the civilization's Happiness.
 
 ### Unique Unit
 
-#### Immortal (Replaces: Swordsman)
-Replaces the Swordsman. Receives healing bonuses.
+#### Immortal (Replaces: Spearman)
+Ancient Era Unit which specializes in defeating Mounted Units. Only the Persians may build it. This Unit has a higher Combat Strength and heals more quickly than the Spearman, which it replaces.
 
 ---
 
@@ -1673,7 +1712,7 @@ Replaces the Swordsman. Receives healing bonuses.
 ### Unique Ability: The Good Fight
 All Civilian and Naval units have +2 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement in your own Territory. Your first 2 Expands Receive +1 <img alt="Citizen" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Population.png" width="16" height="16" /> Population.
 
-### Unique Buildings
+### Unique Building
 
 #### National Church (Replaces: Zoo)
 Unique building for the Philippines. Unlike the Zoo that it replaces, it requires a Temple to be built instead of a Colosseum, is available at the Compass technology instead of the Printing Press technology and provides +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +4 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith and +15 xp to Units trained in this City.
@@ -1681,22 +1720,22 @@ Unique building for the Philippines. Unlike the Zoo that it replaces, it require
 ### Unique Unit
 
 #### Gerilya (Replaces: Marine)
-Available earlier than the Marine, with +1 Movement and +3 additional Movement while embarked, but lower base strength.
+Unique Unit for the Philippines. Unlike the Marine that it replaces, it is available much earlier, has +1 Movement and +3 Movement when Embarked. Also starts with the Volley Promotion. However, it pays for these advantages by being much weaker.
 
 ---
 
 ---
 
-## Phoenician
-**Leader**: (Leader information not available)
+## Phoenicia
+**Leader**: Hiram
 
-### Unique Ability: Phoenician Heritage
-The number of available Trade Routes is increased by 25% and Sea Trade Routes have a 50% Extended Range. Start with a Square Sail Ship.
+### Unique Ability: Skillful Traders
+Gains 2 additional Trade Routes. Trade Routes is increased by 25% and Sea Trade Routes have an 50% Extended Range.
 
 ### Unique Building
 
 #### Trade Harbour (Replaces: Factory)
-In Addition to the regular effects of the Factory, this building gives +15% Production when building Naval Units and +1 Production from Sea Resources worked by this City. City must be built on the coast.
+Replacement for the Factory. In Addition to the regular effects of the Factory, this building gives +2 Production from all Luxury Resources
 
 ---
 
@@ -1716,7 +1755,7 @@ Unique Polish Stable replacement. +15% Production and +15 XP for Mounted Units. 
 ### Unique Unit
 
 #### Winged Hussar (Replaces: Lancer)
-The Winged Hussar is the Lancer replacement, and only the Polish may build it. Faster and more powerful than the Lancer, the Winged Hussar forces a defender to retreat when it inflicts more damage than it receives. A defender who cannot retreat instead takes extra damage.
+Heavy Mounted Unit specialized in defeating enemy mounted units. This unit is faster and more powerful than the Lancer, which it replaces. Forces defenders to retreat when it inflicts more damage than it receives. May only be built by the Polish.
 
 ---
 
@@ -1728,15 +1767,15 @@ The Winged Hussar is the Lancer replacement, and only the Polish may build it. F
 ### Unique Ability: Wayfinding
 Can embark and move over Oceans immediately. +1 Sight, +1 Movement, and extra defense when embarked. +10% Combat Strength bonus if within 2 tiles of a Moai.
 
+### Unique Unit
+
+#### Koa (Replaces: Longswordsman)
+Stronger Longswordsmen replacement. Does not require Iron. Begins with the Amphibious promotion. Only the Polynesians may build it.
+
 ### Unique Improvement
 
 #### Moai
 Moai can only be built along rivers. Provides +1 Food at Civil Service and at Fertilizer. If built next to another Moai, it provides additional Culture. After the Flight technology is researched it also provides extra Gold.
-
-### Unique Unit
-
-#### Polynesian Canoe (Replaces: Galley)
-Replaces the Galley. Faster ocean exploration.
 
 ---
 
@@ -1748,20 +1787,26 @@ Replaces the Galley. Faster ocean exploration.
 ### Unique Ability: Mare Clausum
 33% less Production cost for Caravans and Cargo Ships and resource diversity grants twice as much Gold for Portugal in Trade Routes.
 
-### Unique Improvement
-
-#### Feitoria
-The Feitoria can be built along river networks and the coast. They can be built on any tile, but not adjacent, and will improve both strategic and luxuries. The improvement will add +1 Production along with the normal yields for improving the resource under it. It will receive +1 Gold at Physics and +1 Culture at Civil Service.
-
 ### Unique Building
 
-#### Mercado do Bolhão (Replaces: National Treasury)
+#### Mercado do Bolhão (Replaces: East India Company)
 Unique National Wonder. Does not require markets. Gain 1 additional trade route slot and +25% Gold in the city in which it is built. The Mercado do Bolhão will generate an additional 1 Gold in the city each turn after being constructed.
 
-### Unique Unit
+### Unique Units
 
 #### Nau (Replaces: Caravel)
-Replaces the Caravel. Stronger coastal exploration vessel.
+Melee naval unit which excels at sea exploration. It has more Movement than the Caravel, which it replaces, and can perform a one-time ability next to foreign lands to earn Gold and XP. May only be built by the Portuguese.
+
+#### Caravan (Replaces: Caravan)
+Establishes land-based Trade Routes between two civilizations that yields Gold. Can also be used to deliver Food or Production within your own borders after building a Granary or a Workshop.
+
+#### Cargo Ship (Replaces: Cargo Ship)
+Establishes sea-based Trade Routes between two civilizations that yields Gold. Can also be used to deliver Food or Production within your own borders after building a Granary or a Workshop.
+
+### Unique Improvement
+
+#### Entrepot
+The Feitoria - Portuguese for "factory" - were trading posts established in foreign territories during the Middle Ages. A feitoria served simultaneously as marketplace, warehouse, settlement, and staging point for exploration. Often established with a grant from the Portuguese crown, these private enterprises repaid their debt through the buying and selling of goods on behalf of the crown and through collecting taxes on trade that passed through their gates. During the 15th and 16th centuries, a chain of over 50 feitoria were built along the coasts of west and east Africa, India, Malaya, China and Japan. The feitoria allowed Portugal to dominate the Atlantic and Indian Ocean trade routes for three centuries. A Feitoria can only be built in a City-State's lands, on a coastal tile without a resource. It provides one copy of each Luxury Resource type that the City-State has connected, regardless of your status with that City-State, but that copy cannot be traded. It also provides the same +50% defense bonus as a Fort. Can only be built by the Portuguese.
 
 ---
 
@@ -1773,24 +1818,48 @@ Replaces the Caravel. Stronger coastal exploration vessel.
 ### Unique Ability: Army with a State
 All Prussian-trained land units may choose Prussian Virtue promotions upon leveling up. +50% Food and Production from Internal Trade Routes.
 
-### Unique Units
-
-#### Landwehr (Replaces: Rifleman)
-Prussian unique Rifleman replacement.
-
 ### Unique Buildings
 
 #### Fabrik (Replaces: Factory)
 Unique Building replacing the Factory. This building is cheaper; building three unlocks Ideology. City must have a Workshop.
+
+#### Volksschule (Replaces: Public School)
++1 Science for every 2 Citizens in this City and +1 Science from Forest tiles worked by this City. Additionally provides +1 Production per 3 Citizens.
+
+### Unique Unit
+
+#### Landwehr (Replaces: Rifleman)
+Receives a second attack, unlike the Rifleman it replaces.
+
+---
+
+---
+
+## Quebec
+**Leader**: René Lévesque
+
+### Unique Ability: Maîtres chez nous
++1 Culture and +1 Gold per turn in a city for every 100 Gold spent in a city. Gain +1 Food in cities that touch borders with an internal city; -1 Food in cities that touch a foreign border.
+
+### Unique Building
+
+#### Cabane à Sucre (Replaces: Brewery)
+Available at Engineering, and only in a city that already has a Lumbermill. +2 Gold, +1 Happiness, +2 Gold from Wine, Coffee, Tea, Sugar and Salt, and +1 Food and +1 Gold from each Lumbermill.
+
+### Unique Unit
+
+#### Champlain (Replaces: Scout)
+Ignores terrain costs. While he stands on a tile, that tile costs half as much Gold to buy.
+
 
 ---
 
 ---
 
 ## Romania
-**Leader**: Vlad III
+**Leader**: Carol I
 
-### Unique Ability: Vlad's Legacy
+### Unique Ability: Nihil Sine Deo
 All units have a +10% Combat bonus against wounded units. Cities generate 25% more Culture during Golden Ages.
 
 ### Unique Building
@@ -1820,15 +1889,15 @@ National Wonder. Must have built a Colosseum in all Cities. The cost goes up the
 
 ### Unique Unit
 
-#### Legionary (Replaces: Swordsman)
-Replaces the Swordsman. Can build roads and forts.
+#### Legion (Replaces: Swordsman)
+Strong, front-line land Unit of the Classical Era. Only the Romans may build it. This Unit has a higher Combat Strength than the Swordsman, which it replaces.
 
 ---
 
 ---
 
 ## Russia
-**Leader**: Catherine the Great
+**Leader**: Catherine
 
 ### Unique Ability: Siberian Riches
 Strategic Resources provide +1 Production and Horse, Iron and Uranium Resources provide double quantity.
@@ -1841,14 +1910,14 @@ In addition to the normal effects of a Library, Culture and Gold costs of acquir
 ### Unique Unit
 
 #### Cossack (Replaces: Cavalry)
-The Cossack is a Russian unique unit, replacing the Cavalry. They are the same strength as Cavalry and can also move after attacking. However, Cossack units get a strong combat bonus when battling damaged units. This makes Cossacks exceptionally strong at counter-attacking - let the enemy chew up the front-line peasants, then tear the weakened foe apart with a Cossack charge!
+Mounted Unit capable of fighting toe-to-toe with contemporary infantry units. Only the Russians may build it. This Unit has a combat bonus when fighting enemies that have already taken damage.
 
 ---
 
 ---
 
 ## Scotland
-**Leader**: Robert the Bruce
+**Leader**: Robert I Bruce
 
 ### Unique Ability: Flower of Scotland
 +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +2 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science and +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Writer's, Artist's and Musician's Guilds. +33% <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great person generation in the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital.
@@ -1881,7 +1950,7 @@ Unique Granary available only to Shoshone. In addition to the usual effects of a
 ### Unique Unit
 
 #### Comanche Riders (Replaces: Cavalry)
-Replaces the Cavalry. Native American mounted warriors renowned for horse archery.
+Mounted unit that specializes in quick attacks. May only be built by the Shoshone.
 
 ---
 
@@ -1891,17 +1960,17 @@ Replaces the Cavalry. Native American mounted warriors renowned for horse archer
 **Leader**: Ramkhamhaeng
 
 ### Unique Ability: Father Governs Children
-City-State Influence degrades at two-thirds the usual rate and recovers 50% faster than normal.
++1 Food from rivers in the Capital.
 
 ### Unique Building
 
 #### Wat (Replaces: University)
-City must have a Library. +2 Science from Jungle tiles worked by this City.
++2 Science from Jungle tiles worked by this City. City must have a Library.
 
 ### Unique Unit
 
 #### Naresuan's Elephant (Replaces: Knight)
-This is the Siamese unique unit, replacing the Knight. The Naresuan's Elephant unit is slower than a Knight but it is more powerful. Like the Knight the Naresuan's Elephant can move after attacking. Equipped with spears, the Elephant gets a significant combat bonus when attacking other mounted units.
+Powerful Medieval Mounted Unit, weak to Pikemen. Only the Siamese may build it. This Unit receives a bonus against other mounted Units and has a higher Combat Strength than the Knight, which it replaces.
 
 ---
 
@@ -1913,30 +1982,35 @@ This is the Siamese unique unit, replacing the Knight. The Naresuan's Elephant u
 ### Unique Ability: Dwellers of the Prairie
 +15% Combat Bonus in Plains.
 
-### Unique Units
+### Unique Unit
 
 #### Buffalo Hunter (Replaces: Composite Bowman)
-Replaces the Composite Bowman and uses its base stats. Can build the Tepe improvement.
+Classical ranged infantry Unit.
+
+### Unique Improvement
+
+#### Tipi
++1 Food, +1 Faith. Can only be built on flat plains or flat Deer and Bison and must be adjacent to luxuries. +1 Culture when adjacent to a city, +1 Gold when adjacent to a river. +1 Faith, +1 Culture and +1 Food from adjacent Tipis.
 
 ---
 
 ---
 
 ## Songhai
-**Leader**: Askia Muhammad
+**Leader**: Askia
 
 ### Unique Ability: River Warlord
-The Great General combat bonus is increased by 15%, and their spawn rate is increased by 50%.
+Receive triple Gold from Barbarian encampments and pillaging Cities. Land units gain the Amphibious promotion; Civilian units ignore terrain costs when traveling along or across rivers.
 
 ### Unique Building
 
-#### Mud Pyramid Mosque (Replaces: Writers Guild)
-Replaces the Writers Guild. Requires no Gold maintenance. In addition to the normal effects of a Writer's Guild, it provides +1 Food from River tiles and +1 Production from Specialists.
+#### Mud Pyramid Mosque (Replaces: Writers' Guild)
+Requires no Gold maintenance.
 
 ### Unique Unit
 
 #### Mandekalu Cavalry (Replaces: Knight)
-This is a Songhai unique unit, replacing the Knight. This unit has the same statistics as the Knight, but it is significantly better at attacking cities. The Mandekalu Cavalry can move after attacking. Its speed makes it difficult for an enemy to build a defensive line before the Mandekalu Cavalry reaches the target.
+Powerful Medieval Mounted Unit, weak to Pikemen. Only the Songhai may build it. This Unit is not penalized when attacking Cities, unlike the Knight which it replaces.
 
 ---
 
@@ -1946,37 +2020,37 @@ This is a Songhai unique unit, replacing the Knight. This unit has the same stat
 **Leader**: Isabella
 
 ### Unique Ability: Seven Cities of Gold
-Gain 100 Gold whenever you discover a Natural Wonder. Culture, Happiness, and tile yields from Natural Wonders are doubled.
++2 Culture, +2 Food and +100% Happiness from Natural Wonders.
 
 ### Unique Building
 
 #### Plaza de Toros (Replaces: Circus)
-City must have an improved source of Horses, Ivory, or Cattle nearby. The Plaza de Toros increases a civilization's Happiness and Culture.
+City must have an improved source of Horses, Ivory, or Cows nearby.
 
 ### Unique Unit
 
 #### Tercio (Replaces: Musketman)
-Replaces the Musketman. Spanish pike and shot formation unit.
+Dominant military Unit of the Renaissance Era. Only Spain may build it. This Unit has a higher Combat Strength than the Musketman which it replaces, as well as the Bonus vs Mounted (50) promotion. However it is also more expensive to build.
 
 ---
 
 ---
 
-## Sumer
+## Sumeria
 **Leader**: Gilgamesh
 
 ### Unique Ability: Cradle of Civilization
-When a city is conquered, gain a free Great Work if you have any available slots. This can only happen once per enemy city.
++2 Culture from cities upon discovering Drama and Poetry.
 
-### Unique Buildings
+### Unique Building
 
 #### Ziggurat (Replaces: Library)
 Replaces the Library. Costs 1 less <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold maintenance and provides +5% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production.
 
-### Unique Units
+### Unique Unit
 
-#### Phalanxx (Replaces: Spearman)
-Replaces the Spearman. +50% combat bonus vs Mounted Units, +50% bonus to flanking, and is cheaper.
+#### Phalanx (Replaces: Spearman)
+The Phalanx has a +50% combat bonus vs Mounted Units and a 50% bonus to flanking. It is also cheaper.
 
 ---
 
@@ -1986,27 +2060,27 @@ Replaces the Spearman. +50% combat bonus vs Mounted Units, +50% bonus to flankin
 **Leader**: Gustavus Adolphus
 
 ### Unique Ability: Nobel Prize
-Golden Ages last 50% longer.
++20% Great Person points in all Cities.
 
 ### Unique Building
 
 #### Falu Gruva (Replaces: Ironworks)
 Unique National Wonder. Must have built a Workshop in all Cities. +1 Production for all hill tiles worked by this City. +6 Tourism once Flight is discovered. Cost does not scale with cities.
 
-### Unique Unit
+### Unique Units
+
+#### Bofors (Replaces: Anti-Aircraft Gun)
+Unique Anti-Aircraft Gun, available only to the Swedish. Can perform a Ranged attack and gets Accuracy I for free.
 
 #### Carolean (Replaces: Rifleman)
-Swedish replacement for the Rifleman, with one additional movement and the Drill and Charge promotions.
-
-#### Hakkapeliitta (Replaces: Lancer)
-Hakkapeliitta are the elite mounted units of the late Renaissance Swedish army. Stack a Great General with them if possible. The Great General receives the movement allowance of the Hakkapeliitta if they start the turn stacked. In addition, the Hakkapeliitta receive a 15% combat bonus when stacked with a Great General.
+First gunpowder Unit of the game. Fairly cheap and powerful.
 
 ---
 
 ---
 
 ## Switzerland
-**Leader**: William Tell
+**Leader**: Henri Dufour
 
 ### Unique Ability: Swiss Banking
 Merchant specialists provide +1 Production and +1 Science. Engineer specialists provide +1 Gold and +1 Science. Scientist specialists provide +1 Gold and +1 Production.
@@ -2014,49 +2088,69 @@ Merchant specialists provide +1 Production and +1 Science. Engineer specialists 
 ### Unique Buildings
 
 #### Reisläufer Post (Replaces: Armory)
-Replaces the Armory. Units trained in a City with a Reisläufer Post receive a combat and movement bonus while adjacent to Mountain tiles. Upon completion, a Reisläufer appears in the City. Costs no <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold maintenance.
+Unique building for Switzerland. Replaces the Armory. In addition to the typical perks, units trained in a City with a Reisläufer Post receive a combat and movement bonus while adjacent to Mountain tiles. Costs no Gold maintenance.
 
-#### Ski Resort (Replaces: Stadium)
-Available earlier at Electricity. Provides extra Happiness and Culture, lower construction cost, no Gold maintenance, and no Colosseum/Zoo prerequisite.
+#### Ski Resort (Replaces: Zoo)
+Unique building for Switzerland. Replaces the Zoo. In addition to the typical perks, provides an additional +1 Happiness and +1 Culture, and an additional +2 Gold and +2 Culture for each Mountain within 2 tiles of the city. Costs less to construct, costs no Gold maintenance, and may be built without a Colosseum in the City.
 
-### Unique Units
+---
 
-#### Reisläufer (Special Unit)
-Cannot be constructed, instead available only as a bonus for completing a Reisläufer Post. Comparable in Strength to a Longswordsman, but moves further and generates Gold equal to twice the strength of defeated foes. Upgrades into Riflemen.
+---
+
+## The UAE
+**Leader**: Zayed Bin Sultan Al-Nahyan
+
+### Unique Ability: Yallah Habibi
+Upon completing a National or Team Wonder, start a We Love The King Day and get +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture in the city where it is built. All Military Units gain 3 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold per turn and +1 Experience on tiles with a Trading Route.
+
+### Unique Building
+
+#### Burj (Replaces: Opera House)
+Cheaper Opera House replacement. Every non-Citadel Great Person Tile Improvement and Desert tile in the City yields +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold and +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture.
+
+### Unique Unit
+
+#### Qasimi Raider (Replaces: Privateer)
+Unique Unit for the U.A.E. Replaces the Privateer. +2 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement and gains +100% <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold when pillaging enemy trade routes and Cities.
 
 ---
 
 ---
 
 ## Tibet
-**Leader**: (Leader information not available)
+**Leader**: Ngawang Lobsang Gyatso
 
 ### Unique Ability: Eightfold Path to Nirvana
 Upon the Discovery of Drama and Poetry, receive a free Stupa in the Capital that provides +2 Culture, Science, Production, Food, Gold and Faith. Receive +1 of those yields at Education, Acoustics, Industrialization, Radio, Radar and Globalization.
 
 ### Unique Unit
 
-#### Dalai Lama (Replaces: Prophet)
+#### Dalai Lama (Replaces: Great Prophet)
 The Dalai Lama is the Tibetan replacement for the Prophet. It has 1 religion spread and 1 extra sight.
 
----
+### Unique Improvement
+
+#### Monastery
+Built on Hill (unlocked at Calendar). +2 Faith, +1 Culture. +1 Faith and +1 Culture at Theology. +2 Culture at Flight. +1 Culture at Archaeology.
 
 ---
 
-## Timur
+---
+
+## Timurids
 **Leader**: Timur
 
 ### Unique Ability: Ulugh Beg's Observatory
 +10% Production, +10% Science, +10% Culture, +10% Gold and +5 Combat Strength in the original Capital. This bonus is terminated if the Capital is captured.
 
-### Unique Buildings
+### Unique Building
 
 #### Serai (Replaces: Caravansary)
 In addition to the regular effects of a Caravansary, provides +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold per 4 <img alt="Citizen" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Population.png" width="16" height="16" /> Citizens, increases the city's air unit capacity by 1 and allows airlift between cities with Serais.
 
-### Unique Units
+### Unique Unit
 
-#### Anachronism (Replaces: Anti-Aircraft Gun)
+#### Timurid Anachronism (Replaces: Anti-Aircraft Gun)
 Unique Anti-Aircraft Gun with 3 Intercept range.
 
 ---
@@ -2066,18 +2160,18 @@ Unique Anti-Aircraft Gun with 3 Intercept range.
 ## Tonga
 **Leader**: 'Aho'eitu
 
-### Unique Ability: None
-Tonga has no unique ability. It has two unique buildings instead. (TRAIT_ISLANDS is kept as an empty trait.)
+### Unique Ability: Voyagers
+Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal tile consuming all movement.
 
 ### Unique Buildings
 
 #### Mala'e (Replaces: Granary)
-+2 Food if the city is adjacent to at least three coastal tiles.
+Available at Sailing instead of Pottery. +1 Faith. +2 Food and +2 Culture if the city is adjacent to at least three coastal tiles.
 
 #### Langi (Replaces: Stone Works)
-Needs no nearby Stone, Marble or Obsidian. No Happiness. Otherwise the same as the Stone Works (+1 Production, +1 Production from Stone, Marble and Obsidian). +2 Production if the city is adjacent to at least 3 Hills. The bonus is a hidden building (BUILDING_MC_LANGI_HILLS) that `UI/Civilizations/tonga.lua` sets on build, on sale and each turn.
+Needs no nearby Stone, Marble or Obsidian. No Happiness. Otherwise the same as the Stone Works (+1 Production, +1 Production from Stone, Marble and Obsidian). +2 Production if the city is adjacent to at least 3 Hills. That bonus is rechecked each turn, and when the building is bought or sold.
 
-### Unique Units
+### Unique Unit
 
 #### Matato'a (Replaces: Archer)
 Unique Archer. Available immediately. Has 1 additional Movement and Sight. Only Tonga may build it.
@@ -2087,17 +2181,17 @@ Unique Archer. Available immediately. Has 1 additional Movement and Sight. Only 
 ---
 
 ## Turkey
-**Leader**: Atatürk
+**Leader**: Ataturk
 
 ### Unique Ability: Westernization
 Amphitheaters, Opera Houses, Museums and Broadcast Towers are built 50% faster. These buildings and Great Works each provide +1 Science and +1 Production.
 
-### Unique Buildings
+### Unique Building
 
 #### Halkevleri (Replaces: Public School)
 Besides the regular yields of a Public School, the Halkevleri provides additional Culture and costs less.
 
-### Unique Units
+### Unique Unit
 
 #### Kuva-yi Milliye (Replaces: Great War Infantry)
 This Unit replaces the Great War Infantry. It is weaker, but receives +1 Movement and a major combat bonus when near a Great General and when Attacking. May Upgrade for Free.
@@ -2106,61 +2200,21 @@ This Unit replaces the Great War Infantry. It is weaker, but receives +1 Movemen
 
 ---
 
-## UAE
-**Leader**: (Leader information not available)
-
-### Unique Ability: Yallah Habibi
-Upon completing a National or Team Wonder, start a We Love The King Day and get +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture in the city where it is built. All Military Units gain 3 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold per turn and +1 Experience on tiles with a Trading Route.
-
-### Unique Buildings
-
-#### Burj (Replaces: Opera House)
-Cheaper Opera House replacement. Every non-Citadel Great Person Tile Improvement and Desert tile in the City yields +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold and +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture.
-
-### Unique Units
-
-#### Qasimi Raider (Replaces: Privateer)
-Unique Unit for the U.A.E. Replaces the Privateer. +2 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement and gains +100% <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold when pillaging enemy trade routes and Cities.
-
----
-
----
-
 ## Ukraine
-**Leader**: Bohdan Khmelnytsky
+**Leader**: Yaroslav
 
 ### Unique Ability: Chumatskyi Shliah
 Upon discovering Archery, cities receive +1 Food from Wheat, Maize, and Salt. +2 Gold from City Connections.
 
-### Unique Buildings
+### Unique Building
 
 #### Knyaz Court (Replaces: Market)
 Unique Ukrainian market replacement. Provides +25% Gold, and an additional +2 Culture compared to a normal Market.
 
-### Unique Units
+### Unique Unit
 
 #### Tachanka (Replaces: Gatling Gun)
 Replaces the Gatling Gun. Considered a Mounted Ranged unit with 2 Range and 4 Movement, and gains a combat bonus against other mounted units. Loses all Movement upon entering Rough Terrain and has no defensive terrain benefits.
-
----
-
----
-
-## Vatican
-**Leader**: Urban II
-
-### Unique Ability: The Sacred Levy
-Whenever a player on your team expends Great People, receive some small yields in every city: +1 Science when a Scientist is expended, +1 Faith when a Prophet is expended, +1 Gold when a Merchant is expended, +1 Production when an Engineer is expended, +1 Culture when a Writer, Artist or Musician is used. These yields cap at the number of players on your team.
-
-### Unique Building
-
-#### St. Peter's Basilica (Replaces: Grand Temple)
-Replaces the Grand Temple. Doubles religious pressure emanating from this City and provides a free Cathedral. Does not need to be founded in a holy city. The city must have built a Temple, but it does not require Temples in all cities.
-
-### Unique Units
-
-#### Swiss Guard (Replaces: Landsknecht)
-Unlike the Landsknecht it replaces, does not require a policy and receives Medic, Medic II and Faith and Gold from kills.
 
 ---
 
@@ -2170,40 +2224,37 @@ Unlike the Landsknecht it replaces, does not require a policy and receives Medic
 **Leader**: Enrico Dandolo
 
 ### Unique Ability: Serenissima
-Cannot gain settlers nor annex cities. Double the normal number of trade routes available. A Merchant of Venice appears after researching Optics. May purchase in puppeted cities. Puppets do not produce less science, gold, and faith than normal. Conquistadors can only settle abroad.
+Recieve +1 Culture for each net import or export of a luxury. Units may embark without sailing, recieve one bonus movement embarked, and may disembark for only one movement. Upon the discovery of Compass, receive a free trade route and a Cargo Ship appears in the Capital.
 
 ### Unique Building
 
 #### Tessitura (Replaces: Textile Mill)
-Available at Currency, yields +10% Gold, and does not require textile tiles to be improved.
+Each source of Dyes, Furs, Silk and Cotton worked by this City produce +2 Production. City must have at least one of these resources improved.
 
-### Unique Units
+### Unique Unit
 
 #### Great Galleass (Replaces: Galleass)
-The Great Galleass is the Galleass replacement, and only the Venetians may build it. Has a stronger ranged attack, is more resilient in battle, and is more costly than the base Galleass.
-
-#### Venetian Merchant (Replaces: Merchant)
-The Merchant of Venice is a unique Great Merchant replacement. Aside from the normal Great Merchant abilities, the Merchant of Venice can acquire a City-State outright, bringing it under Venetian control as a puppet. The Merchant of Venice is expended when used in this way.
+A brutally powerful Medieval Era Naval Unit used to wrest control of the seas with its ranged attack. Better at attacking and defending than the normal Galleass it replaces, but more expensive. May only be built by Venice.
 
 ---
 
 ---
 
 ## Vietnam
-**Leader**: Trung Sisters
+**Leader**: Nhi and Trac Trung
 
-### Unique Ability: Tam Giáo
-+2 Food and +1 Production from Marsh and +1 Faith from Jungle. All Units receive double Movement and a Combat bonus on Marsh and Jungle tiles.
+### Unique Ability: Tam Giaiào
++2 Food and +2 Production from Marsh. +1 Food from Jungle. Workers may improve Plantations without removing Jungle and Marsh; they improve Oil Wells without removing Jungle and Marsh.
 
-### Unique Buildings
+### Unique Building
 
-#### Vokhi (Replaces: Workshop)
+#### Vo Khi (Replaces: Workshop)
 In addition to the regular effects of a Workshop, provides +10% Production to all land military units, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Jungle, and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food from Marsh. Cheaper than a normal Workshop.
 
-### Unique Units
+### Unique Unit
 
-#### Vietcong (Replaces: Infantry)
-Unique Infantry replacement. Higher Combat Strength and a bonus against Aircraft.
+#### Viet Cong (Replaces: Infantry)
+85 Combat Strength instead of the Infantry's 75. Its in-game description is missing from the mod, so the unit's tooltip shows a placeholder instead of its help text.
 
 ---
 
@@ -2213,17 +2264,17 @@ Unique Infantry replacement. Higher Combat Strength and a bonus against Aircraft
 **Leader**: Owain Glyndwr
 
 ### Unique Ability: Rhyfelgyrch Gwyr Harlech
-Sheep tiles yield +1 Food and +1 Gold.
+Sheep tiles yield +1 Food.
 
 ### Unique Unit
 
 #### Saethwyr (Replaces: Crossbowman)
 The Saethwyr replaces the Crossbowmen. It can withstand attacks better and has a bonus when attacking units on a Hill. Ignores Terrain Difficulty when performing a ranged attack.
 
-### Unique Building
+### Unique Improvement
 
-#### Caer (Replaces: Castle)
-Replaces the Castle. Provides stronger city defense and Great Work of Music capacity, with additional Culture and Tourism bonuses during Golden Ages.
+#### Caer
+Boosts defensive strength of units on the tile, as well as the gold yield. +1 Culture with Architecture and +1 Production with Gunpowder.
 
 ---
 
@@ -2249,7 +2300,7 @@ Replaces the Warrior. This unit is slightly stronger and may build farms and qua
 
 ---
 
-## Zulu
+## Zulus
 **Leader**: Shaka
 
 ### Unique Ability: Iklwa
@@ -2262,8 +2313,8 @@ Unique Zulu Barracks replacement. Grants unique promotions to pre-gunpowder mele
 
 ### Unique Unit
 
-#### Impi (Replaces: Swordsman)
-Replaces the Swordsman. Stronger melee combat.
+#### Impi (Replaces: Pikeman)
+Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a first-strike ranged attack before combat and has a bonus against gunpowder units.
 
 ---
 
@@ -2271,11 +2322,5 @@ Replaces the Swordsman. Stronger melee combat.
 
 ## Notes
 
-**Complete Civilization Documentation:**
-- **Total Civilizations**: 107 fully documented
-
-This documentation is now comprehensive and covers all playable civilizations in the GIT_SNOWVE mod. Each civilization includes leader names, unique abilities, and unique units/buildings where applicable.
-
-**Data Source**: Extracted from CIV5Units.xml and CIV5Units_Mongol.xml files (109 civilization definitions processed).
-
-**Last Updated**: March 2026 — Corrected against CIV5Units_Mongol.xml and CIV5Units.xml
+- **Total Civilizations**: 109 playable civilizations.
+- **Source**: last checked against the game on 26 October 2026.

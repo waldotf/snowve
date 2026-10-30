@@ -91,23 +91,8 @@ function isNationalWonder(buildingID)
 	return isNational
 end
 
-function countNationalWondersInCity(city)
-	local numNationalWonders = 0
-	-- This bugs currently on hermitage
-	-- for _, wonderClass in ipairs(NATIONAL_WONDER_CLASSES) do
-	-- 	if city:IsHasBuilding(GameInfoTypes[wonderClass]) then
-	-- 		print("Found National Wonder: " .. wonderClass)
-	-- 		numNationalWonders = numNationalWonders + 1
-	-- 	end
-	-- end
-	for building in GameInfo.Buildings() do
-		if (city:IsHasBuilding(building.ID) and isNationalWonder(building.ID)) then
-			print("Found National Wonder: " .. building.ID)
-			numNationalWonders = numNationalWonders + 1
-		end
-	end
-	return numNationalWonders
-end
+-- countNationalWondersInCity is gone: it walked every building row per city and kept its own
+-- list of wonder classes. CvPlayer::GetNumNationalWonders uses the game's isNationalWonderClass.
 
 local function ResolvePolicyID(policyTypeOrID)
   local policyID = policyTypeOrID
@@ -208,45 +193,4 @@ function GiveDummyPolicy(playerOrPolicy, policyTypeOrID)
   end
 
   return didGrant
-end
-
-function replaceUnitType(originalUnitId, newUnitId, civType, civId)
-  local bIsActive = JFD_IsCivilisationActive(civType)
-
-  function replaceOldUnit(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer]
-    if (pPlayer:IsEverAlive()) then
-      if (pPlayer:GetCivilizationType() == civId) then
-        if pPlayer:GetUnitByID(iUnit) ~= nil then
-          local pUnit = pPlayer:GetUnitByID(iUnit)
-          if (pUnit:GetUnitType() == originalUnitId) then
-            local newUnit = pPlayer:InitUnit(newUnitId, pUnit:GetX(), pUnit:GetY())
-            newUnit:Convert(pUnit)
-          end
-        end
-      end
-    end
-  end
-
-  -- Same thing as above but for if it's a worker getting captured
-  function replaceNewUnit(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer]
-    if (pPlayer:IsEverAlive()) then
-      if (not (pPlayer:GetCivilizationType() == civId)) then
-        if pPlayer:GetUnitByID(iUnit) ~= nil then
-          local pUnit = pPlayer:GetUnitByID(iUnit)
-          if (pUnit:GetUnitType() == newUnitId) then
-            local newUnit = pPlayer:InitUnit(originalUnitId, pUnit:GetX(), pUnit:GetY())
-            newUnit:Convert(pUnit)
-          end
-        end
-      end
-    end
-  end
-
-  if bIsActive then
-    print("Unit replacement active for civ " .. civId)
-    Events.SerialEventUnitCreated.Add(replaceOldUnit)
-    Events.SerialEventUnitCreated.Add(replaceNewUnit)
-  end
 end

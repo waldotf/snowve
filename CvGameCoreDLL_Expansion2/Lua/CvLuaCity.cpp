@@ -330,6 +330,7 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetHappinessFromBuildings);
 	Method(GetHappiness);
 	Method(GetLocalHappiness);
+	Method(GetReligionYieldTimes100);
 
 	Method(IsNeverLost);
 	Method(SetNeverLost);
@@ -372,6 +373,8 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(ChangeBaseYieldRateFromMisc);
 
 	Method(GetBaseYieldRateFromReligion);
+	Method(GetBorderTraitYield);
+	Method(GetGoldSpentTraitYield);
 	Method(ChangeBaseYieldRateFromReligion);
 
 	Method(GetYieldPerPopTimes100);
@@ -450,6 +453,7 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetNumRealBuilding);
 	Method(SetNumRealBuilding);
 	Method(GetNumFreeBuilding);
+	Method(SetNumFreeBuilding);
 	Method(IsBuildingSellable);
 	Method(GetSellBuildingRefund);
 	Method(GetTotalBaseBuildingMaintenance);
@@ -2721,6 +2725,17 @@ int CvLuaCity::lGetLocalHappiness(lua_State* L)
 	return BasicLuaMethod(L, &CvCity::GetLocalHappiness);
 }
 //------------------------------------------------------------------------------
+//int GetReligionYieldTimes100(int iIndex); this turn's religion yield for testing (YieldTypes, or NUM_YIELD_TYPES for Happiness)
+int CvLuaCity::lGetReligionYieldTimes100(lua_State* L)
+{
+	CvCity* pkCity = GetInstance(L);
+	const int iIndex = lua_tointeger(L, 2);
+	int aiYields[NUM_YIELD_TYPES + 1];
+	pkCity->GetReligionYieldsTimes100(aiYields);
+	lua_pushinteger(L, (iIndex >= 0 && iIndex <= NUM_YIELD_TYPES) ? aiYields[iIndex] : 0);
+	return 1;
+}
+//------------------------------------------------------------------------------
 int CvLuaCity::lGetHappiness(lua_State* L)
 {
 	CvCity* pkCity = GetInstance(L);
@@ -2936,6 +2951,20 @@ int CvLuaCity::lChangeBaseYieldRateFromMisc(lua_State* L)
 int CvLuaCity::lGetBaseYieldRateFromReligion(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetBaseYieldRateFromReligion);
+}
+
+//------------------------------------------------------------------------------
+//int GetBorderTraitYield(YieldTypes eYield); yield from the owner's border trait (Quebec)
+int CvLuaCity::lGetBorderTraitYield(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetBorderTraitYield);
+}
+
+//------------------------------------------------------------------------------
+//int GetGoldSpentTraitYield(YieldTypes eYield); yield per turn earned from Gold invested in the city (Quebec)
+int CvLuaCity::lGetGoldSpentTraitYield(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetGoldSpentTraitYield);
 }
 
 //------------------------------------------------------------------------------
@@ -3643,6 +3672,20 @@ int CvLuaCity::lGetNumFreeBuilding(lua_State* L)
 	{
 		lua_pushinteger(L, 0);
 	}
+	return 1;
+}
+//------------------------------------------------------------------------------
+//void setNumFreeBuilding(BuildingTypes iIndex, int iNewValue);
+int CvLuaCity::lSetNumFreeBuilding(lua_State* L)
+{
+	CvCity* pkCity = GetInstance(L);
+	const BuildingTypes iIndex = toValue<BuildingTypes>(L, 2);
+	if(iIndex != NO_BUILDING)
+	{
+		const int iNewValue = lua_tointeger(L, 3);
+		pkCity->GetCityBuildings()->SetNumFreeBuilding(iIndex, iNewValue);
+	}
+
 	return 1;
 }
 //------------------------------------------------------------------------------

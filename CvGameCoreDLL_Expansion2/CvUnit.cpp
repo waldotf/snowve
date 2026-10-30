@@ -136,6 +136,7 @@ CvUnit::CvUnit() :
 	, m_iGameTurnCreated("CvUnit::m_iGameTurnCreated", m_syncArchive)
 	, m_iDamage("CvUnit::m_iDamage", m_syncArchive, true)
 	, m_iMoves("CvUnit::m_iMoves", m_syncArchive, true)
+	, m_iFriendlyTerritoryTurnMoves("CvUnit::m_iFriendlyTerritoryTurnMoves", m_syncArchive)
 	, m_bHasMoved("CvUnit::m_bHasMoved", m_syncArchive)
 	, m_bImmobile("CvUnit::m_bImmobile", m_syncArchive)
 	, m_iExperience("CvUnit::m_iExperience", m_syncArchive)
@@ -214,6 +215,7 @@ CvUnit::CvUnit() :
 	, m_iUpgradeDiscount("CvUnit::m_iUpgradeDiscount", m_syncArchive)
 	, m_iExperiencePercent("CvUnit::m_iExperiencePercent", m_syncArchive)
 	, m_iDropRange("CvUnit::m_iDropRange", m_syncArchive)
+	, m_iStandingPlotBuyCostDiscount("CvUnit::m_iStandingPlotBuyCostDiscount", m_syncArchive)
 	, m_iAirSweepCapableCount("CvUnit::m_iAirSweepCapableCount", m_syncArchive)
 	, m_iExtraNavalMoves("CvUnit::m_iExtraNavalMoves", m_syncArchive)
 	, m_iKamikazePercent("CvUnit::m_iKamikazePercent", m_syncArchive)
@@ -222,6 +224,7 @@ CvUnit::CvUnit() :
 	, m_iArmyId("CvUnit::m_iArmyId", m_syncArchive)
 	, m_iIgnoreTerrainCostCount("CvUnit::m_iIgnoreTerrainCostCount", m_syncArchive)
 	, m_iRoughTerrainEndsTurnCount("CvUnit::m_iRoughTerrainEndsTurnCount", m_syncArchive)
+	, m_iIgnoreTerrainCostExceptRiversCount("CvUnit::m_iIgnoreTerrainCostExceptRiversCount", m_syncArchive)
 	, m_iEmbarkAbilityCount("CvUnit::m_iEmbarkAbilityCount", m_syncArchive)
 	, m_iHoveringUnitCount("CvUnit::m_iHoveringUnitCount", m_syncArchive)
 	, m_iFlatMovementCostCount("CvUnit::m_iFlatMovementCostCount", m_syncArchive)
@@ -617,6 +620,7 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 		SetImmobile(true);
 	}
 
+	UpdateFriendlyTerritoryTurnMoves();
 	setMoves(maxMoves());
 
 	// Religious unit? If so takes religion from city
@@ -846,6 +850,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iGameTurnCreated = 0;
 	m_iDamage = 0;
 	m_iMoves = 0;
+	m_iFriendlyTerritoryTurnMoves = 0;
 	m_bHasMoved = false;
 	m_bImmobile = false;
 	m_iExperience = 0;
@@ -918,6 +923,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iUpgradeDiscount = 0;
 	m_iExperiencePercent = 0;
 	m_iDropRange = 0;
+	m_iStandingPlotBuyCostDiscount = 0;
 	m_iAirSweepCapableCount = 0;
 	m_iExtraNavalMoves = 0;
 	m_iKamikazePercent = 0;
@@ -925,6 +931,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iIgnoreTerrainCostCount = 0;
 	m_eGiveDomain = NO_DOMAIN;
 	m_iRoughTerrainEndsTurnCount = 0;
+	m_iIgnoreTerrainCostExceptRiversCount = 0;
 	m_iEmbarkAbilityCount = 0;
 	m_iHoveringUnitCount = 0;
 	m_iFlatMovementCostCount = 0;
@@ -1670,13 +1677,20 @@ bool CvUnit::getCaptureDefinition(CvUnitCaptureDefinition* pkCaptureDef, PlayerT
 
 					if(kCaptureDef.bEmbarked)
 					{
-						auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(pkCapturedUnit));
-						gDLL->GameplayUnitEmbark(pDllUnit.get(), true);
 						pkCapturedUnit->setEmbarked(true);
 						if (!pkCapturedUnit->jumpToNearestValidPlot())
 						{
 							pkCapturedUnit->kill(true);
 							pkCapturedUnit = NULL;
+						}
+						else
+						{
+							// Tell the UI once the unit has somewhere to be. This used to be sent first,
+							// so a capture at sea with nowhere to jump to queued a flag update for a unit
+							// that was destroyed on the next line; the UI thread then ran the update
+							// against its own cached handle to a freed unit (Sentry SNOWVE-GR).
+							auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(pkCapturedUnit));
+							gDLL->GameplayUnitEmbark(pDllUnit.get(), true);
 						}
 					}
 
@@ -1824,6 +1838,8 @@ void CvUnit::doTurn()
 			changeDamage(GC.getFeatureInfo(eFeature)->getTurnDamage(), NO_PLAYER);
 		}
 	}
+
+	DoTerrainTurnDamage();
 
 	// Only increase our Fortification level if we've actually been told to Fortify
 	if(IsFortifiedThisTurn())
@@ -3596,7 +3612,7 @@ void CvUnit::gift(bool bTestTransport)
 	}
 
 	CvAssertMsg(plot()->getOwner() != NO_PLAYER, "plot()->getOwner() is not expected to be equal with NO_PLAYER");
-	pGiftUnit = GET_PLAYER(plot()->getOwner()).initUnit(getUnitType(), getX(), getY(), AI_getUnitAIType(), NO_DIRECTION, false, false);
+	pGiftUnit = GET_PLAYER(plot()->getOwner()).initUnit(getUnitType(), getX(), getY(), AI_getUnitAIType(), NO_DIRECTION, false, false, 0, 0, /*bGift*/ true);
 
 	CvAssertMsg(pGiftUnit != NULL, "GiftUnit is not assigned a valid value");
 
@@ -5562,6 +5578,108 @@ bool CvUnit::canNukeAt(const CvPlot* pPlot, int iX, int iY) const
 }
 
 //	--------------------------------------------------------------------------------
+/// Can this unit be dropped because its owner's trait drops civilians (Tonga)?
+bool CvUnit::IsTraitCivilianParadrop() const
+{
+	VALIDATE_OBJECT
+	// Civilians only: anything that can fight keeps whatever drop range its promotions gave it.
+	if(IsCombatUnit() || GetBaseRangedCombatStrength() > 0 || getDomainType() != DOMAIN_LAND)
+	{
+		return false;
+	}
+
+	CvPlayerTraits* pTraits = GET_PLAYER(getOwner()).GetPlayerTraits();
+	if(pTraits->GetCivilianParadropRange() <= 0)
+	{
+		return false;
+	}
+
+	const TechTypes ePrereqTech = pTraits->GetCivilianParadropPrereqTech();
+	if(ePrereqTech != NO_TECH && !GET_TEAM(getTeam()).GetTeamTechs()->HasTech(ePrereqTech))
+	{
+		return false;
+	}
+
+	return true;
+}
+
+//	--------------------------------------------------------------------------------
+/// How much extra movement this unit's trait would give it inside our own borders, 0 if it is not the kind of unit that gets it
+int CvUnit::GetFriendlyTerritoryMoveTrait() const
+{
+	VALIDATE_OBJECT
+	const int iTraitMoves = GET_PLAYER(getOwner()).GetPlayerTraits()->GetFriendlyTerritoryMoveChange();
+	if(iTraitMoves == 0)
+		return 0;
+
+	// Civilian and naval units only
+	if(getDomainType() != DOMAIN_SEA && (IsCombatUnit() || GetBaseRangedCombatStrength() > 0))
+		return 0;
+
+	return iTraitMoves;
+}
+
+//	--------------------------------------------------------------------------------
+/// The same bonus, but only if the plot handed in is ours
+int CvUnit::GetFriendlyTerritoryExtraMoves(const CvPlot* pPlot) const
+{
+	VALIDATE_OBJECT
+	if(pPlot == NULL || pPlot->getOwner() != getOwner())
+		return 0;
+
+	return GetFriendlyTerritoryMoveTrait();
+}
+
+//	--------------------------------------------------------------------------------
+/// Settle the home-territory bonus for this turn, from where the unit stands when its moves are filled
+/// (start of turn, or when it is created). It then holds for the whole turn: walking out of our borders
+/// or buying the tile underneath changes nothing until the next refill, so moves only go down by moving.
+void CvUnit::UpdateFriendlyTerritoryTurnMoves()
+{
+	VALIDATE_OBJECT
+	m_iFriendlyTerritoryTurnMoves = GetFriendlyTerritoryExtraMoves(plot());
+}
+
+//	--------------------------------------------------------------------------------
+/// Terrain that wears a unit down for standing on it, the terrain twin of CvFeatureInfo's turn damage.
+/// A terrain can switch its attrition off once a tech is in, and sit behind a game option.
+void CvUnit::DoTerrainTurnDamage()
+{
+	VALIDATE_OBJECT
+	CvPlot* pPlot = plot();
+	if(pPlot == NULL || isEmbarked())
+	{
+		return;
+	}
+
+	const TerrainTypes eTerrain = pPlot->getTerrainType();
+	if(eTerrain == NO_TERRAIN)
+	{
+		return;
+	}
+
+	CvTerrainInfo* pkTerrain = GC.getTerrainInfo(eTerrain);
+	if(pkTerrain == NULL || pkTerrain->getTurnDamage() == 0)
+	{
+		return;
+	}
+
+	const char* szGameOption = pkTerrain->getTurnDamageGameOption();
+	if(szGameOption != NULL && szGameOption[0] != '\0' && !GC.getGame().isOption(szGameOption))
+	{
+		return;
+	}
+
+	const TechTypes eObsoleteTech = pkTerrain->getTurnDamageObsoleteTech();
+	if(eObsoleteTech != NO_TECH && GET_TEAM(getTeam()).GetTeamTechs()->HasTech(eObsoleteTech))
+	{
+		return;
+	}
+
+	changeDamage(pkTerrain->getTurnDamage(), NO_PLAYER);
+}
+
+//	--------------------------------------------------------------------------------
 bool CvUnit::canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const
 {
 	VALIDATE_OBJECT
@@ -5660,7 +5778,15 @@ bool CvUnit::canParadropAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
-	if(!canMoveInto(*pTargetPlot, MOVEFLAG_DESTINATION))
+	// A civilian dropped by the trait lands in the water, so the tile is checked as though the unit
+	// were already embarked, which it will be once it lands (Tonga)
+	const bool bTraitCivilianDrop = IsTraitCivilianParadrop();
+	if(bTraitCivilianDrop && !pTargetPlot->isShallowWater())
+	{
+		return false;
+	}
+
+	if(!canMoveInto(*pTargetPlot, bTraitCivilianDrop ? (MOVEFLAG_DESTINATION | MOVEFLAG_PRETEND_EMBARKED) : MOVEFLAG_DESTINATION))
 	{
 		return false;
 	}
@@ -5703,10 +5829,20 @@ bool CvUnit::paradrop(int iX, int iY)
 		return false;
 	}
 
+	// Checked before the unit moves, though the answer does not depend on where it stands
+	const bool bTraitCivilianDrop = IsTraitCivilianParadrop();
+
 	changeMoves(-(GC.getMOVE_DENOMINATOR() / 2));
 	setMadeAttack(true);
 
 	CvPlot* fromPlot = plot();
+
+	// Landing in the water means embarking, which setXY below will not do on its own (Tonga)
+	if(bTraitCivilianDrop && pPlot->isWater() && !isEmbarked())
+	{
+		embark(fromPlot);
+	}
+
 	//JON: CHECK FOR INTERCEPTION HERE
 
 #ifdef MP_ALWAYS_QUICK_COMBAT_AND_MOVEMENT
@@ -5726,6 +5862,12 @@ bool CvUnit::paradrop(int iX, int iY)
 			gDLL->GameplayUnitParadrop(pDllUnit.get());
 		}
 		setXY(pPlot->getX(), pPlot->getY(), true, true, false);
+	}
+
+	// A civilian dropped by the trait spends its whole turn on the crossing (Tonga)
+	if(bTraitCivilianDrop)
+	{
+		finishMoves();
 	}
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
@@ -8903,6 +9045,10 @@ int CvUnit::getGivePoliciesCulture()
 			iValue = kPlayer.GetCultureYieldFromPreviousTurns(GC.getGame().getGameTurn(), iPreviousTurnsToCount);
 		}
 
+		// Trait bonus (Anglican England: +50%)
+		iValue *= (100 + kPlayer.GetPlayerTraits()->GetGreatWriterCultureModifier());
+		iValue /= 100;
+
 		// Modify based on game speed
 		iValue *= GC.getGame().getGameSpeedInfo().getCulturePercent();
 		iValue /= 100;
@@ -8929,6 +9075,9 @@ bool CvUnit::givePolicies()
 		kPlayer.changeJONSCulture(iCultureBonus);
 		// Refresh - we might get to pick a policy this turn
 	}
+
+	// Anglican England: the treatise also boosts the whole empire's Culture for a few turns
+	kPlayer.DoGreatWriterCultureBoost();
 
 	// Free policies
 	int iFreePolicies = m_pUnitInfo->GetFreePolicies();
@@ -9875,7 +10024,7 @@ CvUnit* CvUnit::DoUpgrade()
 	// Gold Cost
 	int iUpgradeCost = upgradePrice(eUnitType);
 	CvPlayerAI& thisPlayer = GET_PLAYER(getOwner());
-	thisPlayer.GetTreasury()->LogExpenditure(getUnitInfo().GetText(), iUpgradeCost, 3);
+	thisPlayer.GetTreasury()->DoExpenditure(getUnitInfo().GetText(), iUpgradeCost, 3);
 	thisPlayer.GetTreasury()->ChangeGold(-iUpgradeCost);
 	thisPlayer.ChangeGoldSpentUpgrades(iUpgradeCost);
 
@@ -10140,7 +10289,8 @@ int CvUnit::baseMoves(DomainTypes eIntoDomain /* = NO_DOMAIN */) const
 	if((eIntoDomain == DOMAIN_SEA && CanEverEmbark()) || (eIntoDomain == NO_DOMAIN && isEmbarked()))
 	{
 		CvPlayerPolicies* pPolicies = thisPlayer.GetPlayerPolicies();
-		return GC.getEMBARKED_UNIT_MOVEMENT() + getExtraNavalMoves() + thisTeam.getEmbarkedExtraMoves() + thisTeam.getExtraMoves(eDomain) + pTraits->GetExtraEmbarkMoves() + pPolicies->GetNumericModifier(POLICYMOD_EMBARKED_EXTRA_MOVES);
+		const int iFriendlyTerritoryMoves = m_iFriendlyTerritoryTurnMoves;
+		return GC.getEMBARKED_UNIT_MOVEMENT() + getExtraNavalMoves() + thisTeam.getEmbarkedExtraMoves() + thisTeam.getExtraMoves(eDomain) + pTraits->GetExtraEmbarkMoves() + pPolicies->GetNumericModifier(POLICYMOD_EMBARKED_EXTRA_MOVES) + iFriendlyTerritoryMoves;
 	}
 
 	int m_iExtraNavalMoves = 0;
@@ -10196,7 +10346,10 @@ int CvUnit::baseMoves(DomainTypes eIntoDomain /* = NO_DOMAIN */) const
 		}
 	}
 
-	return (m_pUnitInfo->GetMoves() + getExtraMoves() + thisTeam.getExtraMoves(eDomain) + m_iExtraNavalMoves + iExtraGoldenAgeMoves + iExtraUnitCombatTypeMoves);
+	// Civilian and naval units of some civs move faster at home, settled once per turn (Philippines)
+	const int iFriendlyTerritoryMoves = m_iFriendlyTerritoryTurnMoves;
+
+	return (m_pUnitInfo->GetMoves() + getExtraMoves() + thisTeam.getExtraMoves(eDomain) + m_iExtraNavalMoves + iExtraGoldenAgeMoves + iExtraUnitCombatTypeMoves + iFriendlyTerritoryMoves);
 }
 
 
@@ -12386,7 +12539,22 @@ bool CvUnit::ignoreBuildingDefense() const
 bool CvUnit::ignoreTerrainCost() const
 {
 	VALIDATE_OBJECT
-	return getIgnoreTerrainCostCount() > 0 ? true : false;
+	if(getIgnoreTerrainCostCount() > 0)
+	{
+		return true;
+	}
+
+	// Autocracy: our Workers ignore terrain while we hold the branch. Read live off the current
+	// owner's policies so a Worker given away stops ignoring it, and the cheap test comes first
+	// because this sits in the movement cost path. Workers by class, as the old promotion was:
+	// WorkRate alone also takes in Great People and combat units that build (Legion, Samurai, ...).
+	static const UnitClassTypes eWorkerClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_WORKER", true);
+	if(eWorkerClass != NO_UNITCLASS && getUnitClassType() == eWorkerClass && GET_PLAYER(getOwner()).IsWorkerIgnoreTerrainCost())
+	{
+		return true;
+	}
+
+	return false;
 }
 
 //	--------------------------------------------------------------------------------
@@ -12464,6 +12632,30 @@ void CvUnit::ChangeRoughTerrainEndsTurnCount(int iValue)
 	if(iValue != 0)
 	{
 		m_iRoughTerrainEndsTurnCount += iValue;
+	}
+}
+
+//	--------------------------------------------------------------------------------
+bool CvUnit::IsIgnoreTerrainCostExceptRivers() const
+{
+	VALIDATE_OBJECT
+	return GetIgnoreTerrainCostExceptRiversCount() > 0;
+}
+
+//	--------------------------------------------------------------------------------
+int CvUnit::GetIgnoreTerrainCostExceptRiversCount() const
+{
+	VALIDATE_OBJECT
+	return m_iIgnoreTerrainCostExceptRiversCount;
+}
+
+//	--------------------------------------------------------------------------------
+void CvUnit::ChangeIgnoreTerrainCostExceptRiversCount(int iValue)
+{
+	VALIDATE_OBJECT
+	if(iValue != 0)
+	{
+		m_iIgnoreTerrainCostExceptRiversCount += iValue;
 	}
 }
 
@@ -18325,6 +18517,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		changeHillsDoubleMoveCount((thisPromotion.IsHillsDoubleMove()) ? iChange : 0);
 		changeIgnoreTerrainCostCount((thisPromotion.IsIgnoreTerrainCost()) ? iChange : 0);
 		ChangeRoughTerrainEndsTurnCount((thisPromotion.IsRoughTerrainEndsTurn()) ? iChange : 0);
+		ChangeIgnoreTerrainCostExceptRiversCount((thisPromotion.IsIgnoreTerrainCostExceptRivers()) ? iChange : 0);
 		ChangeHoveringUnitCount((thisPromotion.IsHoveringUnit()) ? iChange : 0);
 		changeFlatMovementCostCount((thisPromotion.IsFlatMovementCost()) ? iChange : 0);
 		changeCanMoveImpassableCount((thisPromotion.IsCanMoveImpassable()) ? iChange : 0);
@@ -18359,6 +18552,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		ChangeTradeMissionInfluenceModifier((thisPromotion.GetTradeMissionInfluenceModifier()) * iChange);
 		ChangeTradeMissionGoldModifier((thisPromotion.GetTradeMissionGoldModifier()) * iChange);
 		changeDropRange(thisPromotion.GetDropRange() * iChange);
+		ChangeStandingPlotBuyCostDiscount(thisPromotion.GetStandingPlotBuyCostDiscount() * iChange);
 		changeExtraVisibilityRange(thisPromotion.GetVisibilityChange() * iChange);
 		changeExtraMoves(thisPromotion.GetMovesChange() * iChange);
 		changeExtraMoveDiscount(thisPromotion.GetMoveDiscountChange() * iChange);
@@ -19267,6 +19461,16 @@ bool CvUnit::isSuicide() const
 int CvUnit::getDropRange() const
 {
 	VALIDATE_OBJECT
+	// Tonga's civilians have no drop promotion; their range comes from the trait.
+	if(IsTraitCivilianParadrop())
+	{
+		const int iTraitRange = GET_PLAYER(getOwner()).GetPlayerTraits()->GetCivilianParadropRange();
+		if(iTraitRange > m_iDropRange)
+		{
+			return iTraitRange;
+		}
+	}
+
 	return m_iDropRange;
 }
 
@@ -19277,6 +19481,24 @@ void CvUnit::changeDropRange(int iChange)
 	if(iChange != 0)
 	{
 		m_iDropRange += iChange;
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Percent off the Gold cost of buying the tile this unit is standing on (Quebec's Champlain)
+int CvUnit::GetStandingPlotBuyCostDiscount() const
+{
+	VALIDATE_OBJECT
+	return m_iStandingPlotBuyCostDiscount;
+}
+
+//	--------------------------------------------------------------------------------
+void CvUnit::ChangeStandingPlotBuyCostDiscount(int iChange)
+{
+	VALIDATE_OBJECT
+	if(iChange != 0)
+	{
+		m_iStandingPlotBuyCostDiscount += iChange;
 	}
 }
 

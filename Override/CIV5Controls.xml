@@ -5137,6 +5137,8 @@
 		<Column name="River" type="boolean" default="0" />
 		<Column name="EnemyRoute" type="boolean" default="0" />
 		<Column name="EnemyRouteAura" type="boolean" default="0" />
+		<!-- Quebec: percent off the Gold cost of buying the tile this unit stands on (CvCity::GetBuyPlotCost) -->
+		<Column name="StandingPlotBuyCostDiscount" type="integer" default="0" />
 		<Column name="RivalTerritory" type="boolean" default="0" />
 		<Column name="MustSetUpToRangedAttack" type="boolean" default="0" />
 		<Column name="RangedSupportFire" type="boolean" default="0" />
@@ -5146,6 +5148,7 @@
 		<Column name="HillsDoubleMove" type="boolean" default="0" />
 		<Column name="RoughTerrainEndsTurn" type="boolean" default="0" />
 		<Column name="IgnoreTerrainCost" type="boolean" default="0" />
+		<Column name="IgnoreTerrainCostExceptRivers" type="boolean" default="0" />
 		<Column name="HoveringUnit" type="boolean" default="0" />
 		<Column name="FlatMovementCost" type="boolean" default="0" />
 		<Column name="CanMoveImpassable" type="boolean" default="0" />
@@ -39244,7 +39247,7 @@
 			<Sapper>false</Sapper>
 			<HeavyCharge>false</HeavyCharge>
 			<PediaType>PEDIA_RANGED</PediaType>
-			<PediaEntry>PROMOTION_ANTI_NAVAL_1</PediaEntry>
+			<PediaEntry>TXT_KEY_ANTINAVAL_PROMO_1</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement>
 			<HeavyChargeDownhill>0</HeavyChargeDownhill>
@@ -39378,7 +39381,7 @@
 			<HeavyCharge>false</HeavyCharge>
 			<PromotionPrereqOr1>PROMOTION_ANTI_NAVAL_1</PromotionPrereqOr1>
 			<PediaType>PEDIA_RANGED</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_ANTI_NAVAL_2</PediaEntry>
+			<PediaEntry>TXT_KEY_ANTINAVAL_PROMO_2</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement>
 			<HeavyChargeDownhill>0</HeavyChargeDownhill>
@@ -39512,7 +39515,7 @@
 			<HeavyCharge>false</HeavyCharge>
 			<PromotionPrereqOr1>PROMOTION_ANTI_NAVAL_2</PromotionPrereqOr1>
 			<PediaType>PEDIA_RANGED</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_ANIT_NAVAL_3</PediaEntry>
+			<PediaEntry>TXT_KEY_ANTINAVAL_PROMO_3</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
 			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement>
 			<HeavyChargeDownhill>0</HeavyChargeDownhill>
@@ -40182,272 +40185,6 @@
 			<HeavyChargeDownhill>0</HeavyChargeDownhill>
 			<PortraitIndex>6</PortraitIndex>
 			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas>
-		</Row>
-		<Row>
-			<ID>279</ID>
-			<Type>PROMOTION_URDNOT_SAETHWYR</Type>
-			<Description>TXT_KEY_PROMOTION_URDNOT_SAETHWYR</Description>
-			<Help>TXT_KEY_PROMOTION_URDNOT_SAETHWYR_HELP</Help>
-			<HotKeyPriority>0</HotKeyPriority>
-			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
-			<OrderPriority>0</OrderPriority>
-			<AltDown>false</AltDown>
-			<AltDownAlt>false</AltDownAlt>
-			<ShiftDown>false</ShiftDown>
-			<ShiftDownAlt>false</ShiftDownAlt>
-			<CtrlDown>false</CtrlDown>
-			<CtrlDownAlt>false</CtrlDownAlt>
-			<Sound>AS2D_IF_LEVELUP</Sound>
-			<CannotBeChosen>true</CannotBeChosen>
-			<LostWithUpgrade>false</LostWithUpgrade>
-			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>true</InstaHeal>
-			<Leader>false</Leader>
-			<Blitz>false</Blitz>
-			<Amphib>false</Amphib>
-			<River>false</River>
-			<EnemyRoute>false</EnemyRoute>
-			<RivalTerritory>false</RivalTerritory>
-			<MustSetUpToRangedAttack>false</MustSetUpToRangedAttack>
-			<RangedSupportFire>false</RangedSupportFire>
-			<CanMoveAfterAttacking>false</CanMoveAfterAttacking>
-			<AlwaysHeal>false</AlwaysHeal>
-			<HealOutsideFriendly>false</HealOutsideFriendly>
-			<HillsDoubleMove>false</HillsDoubleMove>
-			<RoughTerrainEndsTurn>false</RoughTerrainEndsTurn>
-			<IgnoreTerrainCost>false</IgnoreTerrainCost>
-			<HoveringUnit>false</HoveringUnit>
-			<FlatMovementCost>false</FlatMovementCost>
-			<CanMoveImpassable>false</CanMoveImpassable>
-			<NoCapture>false</NoCapture>
-			<OnlyDefensive>false</OnlyDefensive>
-			<NoDefensiveBonus>false</NoDefensiveBonus>
-			<NukeImmune>false</NukeImmune>
-			<HiddenNationality>false</HiddenNationality>
-			<AlwaysHostile>false</AlwaysHostile>
-			<NoRevealMap>false</NoRevealMap>
-			<Recon>false</Recon>
-			<CanMoveAllTerrain>false</CanMoveAllTerrain>
-			<FreePillageMoves>false</FreePillageMoves>
-			<AirSweepCapable>false</AirSweepCapable>
-			<AllowsEmbarkation>false</AllowsEmbarkation>
-			<EmbarkedAllWater>false</EmbarkedAllWater>
-			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians>
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
-			<CityAttackOnly>false</CityAttackOnly>
-			<CaptureDefeatedEnemy>false</CaptureDefeatedEnemy>
-			<HealOnPillage>false</HealOnPillage>
-			<IgnoreGreatGeneralBenefit>false</IgnoreGreatGeneralBenefit>
-			<IgnoreZOC>false</IgnoreZOC>
-			<HasPostCombatPromotions>false</HasPostCombatPromotions>
-			<PostCombatPromotionsExclusive>false</PostCombatPromotionsExclusive>
-			<RangedAttackModifier>0</RangedAttackModifier>
-			<InterceptionCombatModifier>0</InterceptionCombatModifier>
-			<InterceptionDefenseDamageModifier>0</InterceptionDefenseDamageModifier>
-			<AirSweepCombatModifier>0</AirSweepCombatModifier>
-			<ExtraAttacks>0</ExtraAttacks>
-			<ExtraNavalMovement>0</ExtraNavalMovement>
-			<VisibilityChange>0</VisibilityChange>
-			<MovesChange>0</MovesChange>
-			<MoveDiscountChange>0</MoveDiscountChange>
-			<RangeChange>0</RangeChange>
-			<InterceptChanceChange>0</InterceptChanceChange>
-			<NumInterceptionChange>0</NumInterceptionChange>
-			<EvasionChange>0</EvasionChange>
-			<CargoChange>0</CargoChange>
-			<EnemyHealChange>0</EnemyHealChange>
-			<NeutralHealChange>0</NeutralHealChange>
-			<FriendlyHealChange>0</FriendlyHealChange>
-			<SameTileHealChange>0</SameTileHealChange>
-			<AdjacentTileHealChange>0</AdjacentTileHealChange>
-			<EnemyDamageChance>0</EnemyDamageChance>
-			<NeutralDamageChance>0</NeutralDamageChance>
-			<EnemyDamage>0</EnemyDamage>
-			<NeutralDamage>0</NeutralDamage>
-			<CombatPercent>0</CombatPercent>
-			<CityAttack>0</CityAttack>
-			<CityDefense>0</CityDefense>
-			<RangedDefenseMod>0</RangedDefenseMod>
-			<HillsAttack>15</HillsAttack>
-			<HillsDefense>15</HillsDefense>
-			<OpenAttack>0</OpenAttack>
-			<OpenRangedAttackMod>0</OpenRangedAttackMod>
-			<OpenDefense>0</OpenDefense>
-			<RoughAttack>0</RoughAttack>
-			<RoughRangedAttackMod>0</RoughRangedAttackMod>
-			<RoughDefense>0</RoughDefense>
-			<AttackFortifiedMod>0</AttackFortifiedMod>
-			<AttackWoundedMod>0</AttackWoundedMod>
-			<FlankAttackModifier>0</FlankAttackModifier>
-			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod>
-			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange>
-			<UpgradeDiscount>0</UpgradeDiscount>
-			<ExperiencePercent>0</ExperiencePercent>
-			<AdjacentMod>0</AdjacentMod>
-			<AttackMod>0</AttackMod>
-			<DefenseMod>0</DefenseMod>
-			<DropRange>0</DropRange>
-			<GreatGeneral>false</GreatGeneral>
-			<GreatAdmiral>false</GreatAdmiral>
-			<GreatGeneralModifier>0</GreatGeneralModifier>
-			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement>
-			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier>
-			<FriendlyLandsModifier>0</FriendlyLandsModifier>
-			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier>
-			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier>
-			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy>
-			<ExtraWithdrawal>0</ExtraWithdrawal>
-			<EmbarkExtraVisibility>0</EmbarkExtraVisibility>
-			<EmbarkDefenseModifier>0</EmbarkDefenseModifier>
-			<CapitalDefenseModifier>0</CapitalDefenseModifier>
-			<CapitalDefenseFalloff>0</CapitalDefenseFalloff>
-			<CityAttackPlunderModifier>0</CityAttackPlunderModifier>
-			<ReligiousStrengthLossRivalTerritory>0</ReligiousStrengthLossRivalTerritory>
-			<TradeMissionInfluenceModifier>0</TradeMissionInfluenceModifier>
-			<TradeMissionGoldModifier>0</TradeMissionGoldModifier>
-			<GoldenAgeValueFromKills>0</GoldenAgeValueFromKills>
-			<Sapper>false</Sapper>
-			<HeavyCharge>false</HeavyCharge>
-			<PediaType>PEDIA_SHARED</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_URDNOT_SAETHWYR</PediaEntry>
-			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
-			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement>
-			<HeavyChargeDownhill>0</HeavyChargeDownhill>
-			<PortraitIndex>59</PortraitIndex>
-			<IconAtlas>ABILITY_ATLAS</IconAtlas>
-		</Row>
-		<Row>
-			<ID>280</ID>
-			<Type>PROMOTION_IRISH_DEFENCE</Type>
-			<Description>TXT_KEY_PROMOTION_HILL_ATTACK</Description>
-			<Help>TXT_KEY_PROMOTION_HILL_ATTACK</Help>
-			<HotKeyPriority>0</HotKeyPriority>
-			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
-			<OrderPriority>0</OrderPriority>
-			<AltDown>false</AltDown>
-			<AltDownAlt>false</AltDownAlt>
-			<ShiftDown>false</ShiftDown>
-			<ShiftDownAlt>false</ShiftDownAlt>
-			<CtrlDown>false</CtrlDown>
-			<CtrlDownAlt>false</CtrlDownAlt>
-			<Sound>AS2D_IF_LEVELUP</Sound>
-			<CannotBeChosen>true</CannotBeChosen>
-			<LostWithUpgrade>false</LostWithUpgrade>
-			<NotWithUpgrade>false</NotWithUpgrade>
-			<InstaHeal>true</InstaHeal>
-			<Leader>false</Leader>
-			<Blitz>false</Blitz>
-			<Amphib>false</Amphib>
-			<River>false</River>
-			<EnemyRoute>false</EnemyRoute>
-			<RivalTerritory>false</RivalTerritory>
-			<MustSetUpToRangedAttack>false</MustSetUpToRangedAttack>
-			<RangedSupportFire>false</RangedSupportFire>
-			<CanMoveAfterAttacking>false</CanMoveAfterAttacking>
-			<AlwaysHeal>false</AlwaysHeal>
-			<HealOutsideFriendly>false</HealOutsideFriendly>
-			<HillsDoubleMove>false</HillsDoubleMove>
-			<RoughTerrainEndsTurn>false</RoughTerrainEndsTurn>
-			<IgnoreTerrainCost>false</IgnoreTerrainCost>
-			<HoveringUnit>false</HoveringUnit>
-			<FlatMovementCost>false</FlatMovementCost>
-			<CanMoveImpassable>false</CanMoveImpassable>
-			<NoCapture>false</NoCapture>
-			<OnlyDefensive>false</OnlyDefensive>
-			<NoDefensiveBonus>false</NoDefensiveBonus>
-			<NukeImmune>false</NukeImmune>
-			<HiddenNationality>false</HiddenNationality>
-			<AlwaysHostile>false</AlwaysHostile>
-			<NoRevealMap>false</NoRevealMap>
-			<Recon>false</Recon>
-			<CanMoveAllTerrain>false</CanMoveAllTerrain>
-			<FreePillageMoves>false</FreePillageMoves>
-			<AirSweepCapable>false</AirSweepCapable>
-			<AllowsEmbarkation>false</AllowsEmbarkation>
-			<EmbarkedAllWater>false</EmbarkedAllWater>
-			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians>
-			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
-			<CityAttackOnly>false</CityAttackOnly>
-			<CaptureDefeatedEnemy>false</CaptureDefeatedEnemy>
-			<HealOnPillage>false</HealOnPillage>
-			<IgnoreGreatGeneralBenefit>false</IgnoreGreatGeneralBenefit>
-			<IgnoreZOC>false</IgnoreZOC>
-			<HasPostCombatPromotions>false</HasPostCombatPromotions>
-			<PostCombatPromotionsExclusive>false</PostCombatPromotionsExclusive>
-			<RangedAttackModifier>0</RangedAttackModifier>
-			<InterceptionCombatModifier>0</InterceptionCombatModifier>
-			<InterceptionDefenseDamageModifier>0</InterceptionDefenseDamageModifier>
-			<AirSweepCombatModifier>0</AirSweepCombatModifier>
-			<ExtraAttacks>0</ExtraAttacks>
-			<ExtraNavalMovement>0</ExtraNavalMovement>
-			<VisibilityChange>0</VisibilityChange>
-			<MovesChange>0</MovesChange>
-			<MoveDiscountChange>0</MoveDiscountChange>
-			<RangeChange>0</RangeChange>
-			<InterceptChanceChange>0</InterceptChanceChange>
-			<NumInterceptionChange>0</NumInterceptionChange>
-			<EvasionChange>0</EvasionChange>
-			<CargoChange>0</CargoChange>
-			<EnemyHealChange>0</EnemyHealChange>
-			<NeutralHealChange>0</NeutralHealChange>
-			<FriendlyHealChange>0</FriendlyHealChange>
-			<SameTileHealChange>0</SameTileHealChange>
-			<AdjacentTileHealChange>0</AdjacentTileHealChange>
-			<EnemyDamageChance>0</EnemyDamageChance>
-			<NeutralDamageChance>0</NeutralDamageChance>
-			<EnemyDamage>0</EnemyDamage>
-			<NeutralDamage>0</NeutralDamage>
-			<CombatPercent>0</CombatPercent>
-			<CityAttack>0</CityAttack>
-			<CityDefense>0</CityDefense>
-			<RangedDefenseMod>0</RangedDefenseMod>
-			<HillsAttack>0</HillsAttack>
-			<HillsDefense>0</HillsDefense>
-			<OpenAttack>0</OpenAttack>
-			<OpenRangedAttackMod>0</OpenRangedAttackMod>
-			<OpenDefense>0</OpenDefense>
-			<RoughAttack>0</RoughAttack>
-			<RoughRangedAttackMod>0</RoughRangedAttackMod>
-			<RoughDefense>0</RoughDefense>
-			<AttackFortifiedMod>0</AttackFortifiedMod>
-			<AttackWoundedMod>0</AttackWoundedMod>
-			<FlankAttackModifier>0</FlankAttackModifier>
-			<NearbyEnemyCombatMod>0</NearbyEnemyCombatMod>
-			<NearbyEnemyCombatRange>0</NearbyEnemyCombatRange>
-			<UpgradeDiscount>0</UpgradeDiscount>
-			<ExperiencePercent>0</ExperiencePercent>
-			<AdjacentMod>0</AdjacentMod>
-			<AttackMod>0</AttackMod>
-			<DefenseMod>0</DefenseMod>
-			<DropRange>0</DropRange>
-			<GreatGeneral>false</GreatGeneral>
-			<GreatAdmiral>false</GreatAdmiral>
-			<GreatGeneralModifier>0</GreatGeneralModifier>
-			<GreatGeneralReceivesMovement>false</GreatGeneralReceivesMovement>
-			<GreatGeneralCombatModifier>0</GreatGeneralCombatModifier>
-			<FriendlyLandsModifier>20</FriendlyLandsModifier>
-			<FriendlyLandsAttackModifier>0</FriendlyLandsAttackModifier>
-			<OutsideFriendlyLandsModifier>0</OutsideFriendlyLandsModifier>
-			<HPHealedIfDestroyEnemy>0</HPHealedIfDestroyEnemy>
-			<ExtraWithdrawal>0</ExtraWithdrawal>
-			<EmbarkExtraVisibility>0</EmbarkExtraVisibility>
-			<EmbarkDefenseModifier>0</EmbarkDefenseModifier>
-			<CapitalDefenseModifier>0</CapitalDefenseModifier>
-			<CapitalDefenseFalloff>0</CapitalDefenseFalloff>
-			<CityAttackPlunderModifier>0</CityAttackPlunderModifier>
-			<ReligiousStrengthLossRivalTerritory>0</ReligiousStrengthLossRivalTerritory>
-			<TradeMissionInfluenceModifier>0</TradeMissionInfluenceModifier>
-			<TradeMissionGoldModifier>0</TradeMissionGoldModifier>
-			<GoldenAgeValueFromKills>0</GoldenAgeValueFromKills>
-			<Sapper>false</Sapper>
-			<HeavyCharge>false</HeavyCharge>
-			<PediaType>PEDIA_SHARED</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_URDNOT_SAETHWYR</PediaEntry>
-			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
-			<EmbarkedUnitReceivesMovement>false</EmbarkedUnitReceivesMovement>
-			<HeavyChargeDownhill>0</HeavyChargeDownhill>
-			<PortraitIndex>59</PortraitIndex>
-			<IconAtlas>ABILITY_ATLAS</IconAtlas>
 		</Row>
 		<Row>
 			<ID>281</ID>
@@ -44930,6 +44667,34 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_AIRBORNE_LOGISTICS</PediaEntry>
 			<EnemyRouteAura>true</EnemyRouteAura>
+			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
+		<!-- Mark IV (Anglican England, Unit_FreePromotions): every tile costs 1 move, but crossing a river still ends the move.
+		     Needs IgnoreTerrainCostExceptRivers in the DLL (CvUnitMovement::GetCostsForMove). -->
+		<Row>
+			<ID>322</ID>
+			<Type>PROMOTION_TRENCH_CROSSER</Type>
+			<Description>TXT_KEY_PROMOTION_TRENCH_CROSSER</Description>
+			<Help>TXT_KEY_PROMOTION_TRENCH_CROSSER_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_TRENCH_CROSSER</PediaEntry>
+			<IgnoreTerrainCostExceptRivers>true</IgnoreTerrainCostExceptRivers>
+			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
+		<!-- Champlain (Quebec, Unit_FreePromotions): tiles he stands on are half price to buy.
+		     Needs StandingPlotBuyCostDiscount in the DLL (CvCity::GetBuyPlotCost). -->
+		<Row>
+			<ID>323</ID>
+			<Type>PROMOTION_CHAMPLAIN</Type>
+			<Description>TXT_KEY_PROMOTION_CHAMPLAIN</Description>
+			<Help>TXT_KEY_PROMOTION_CHAMPLAIN_HELP</Help>
+			<PortraitIndex>9</PortraitIndex>
+			<IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_CHAMPLAIN</PediaEntry>
+			<StandingPlotBuyCostDiscount>50</StandingPlotBuyCostDiscount>
 			<CannotBeChosen>true</CannotBeChosen>
 		</Row>
 	</UnitPromotions>

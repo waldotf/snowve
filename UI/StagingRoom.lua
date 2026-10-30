@@ -1232,6 +1232,12 @@ function InputHandler( uiMsg, wParam, lParam )
 			end
 			return true;
 		end
+		-- Snowve: Left/Right arrows step the front end background (FrontEnd.lua), like on the main menu. ChatEntry
+		-- keeps focus, so only while it is empty: with a message typed the arrows move its cursor.
+		if (wParam == Keys.VK_LEFT or wParam == Keys.VK_RIGHT) and (Controls.ChatEntry:GetText() or "") == "" then
+			LuaEvents.SnowveFrontEndBackgroundStep( wParam == Keys.VK_LEFT and -1 or 1 );
+			return true;
+		end
 	end
 	
     if( uiMsg == KeyEvents.KeyUp
@@ -2028,7 +2034,7 @@ end --]]
 -- this doesn't work for multiple reasons, first is that this loop is broken, second is that it references text keys instead of the result of the text keys, third is that some civs which are not selectable for mp still show up
 
 civilizations = {
-	"Akkad", "Aksum", "America", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Austria", "Ayyubids", "Aztecs"
+	"Akkad", "Aksum", "America", "Anglican England", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Austria", "Ayyubids", "Aztecs"
 	, "Babylon", "Belgium", "Boers", "Bolivia", "Brazil", "Brunei", "Bulgaria", "Burma", "Byzantium"
 	, "California", "Canada", "Carthage", "Celts", "Chile", "China", "Cuba"
 	, "Denmark"
@@ -2044,6 +2050,7 @@ civilizations = {
 	, "Nabataea", "Netherlands", "New Zealand", "Normandy", "Norway", "Nubia"
 	, "Oman", "Ottomans"
 	, "Papal States", "People's Republic of China", "Persia", "Philippines", "Poland", "Phoenicia", "Polynesia", "Portugal", "Prussia"
+	, "Quebec"
 	, "Romania", "Rome", "Russia"
 	, "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland"
 	, "The United Arab Emirates", "Tibet", "Timurids", "Tonga", "Turkey"

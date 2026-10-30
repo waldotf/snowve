@@ -5,8 +5,6 @@ include("PlotIterators")
 include("FLuaVector.lua")
 include("snowveutilities.lua")
 
-print("snowve: loaded UI/prophetreplace.lua (sea-lux fix v2026-05-14)")
-
 --=================================================================================================================
 --=================================================================================================================
 --									UA					UB				UU			
@@ -32,19 +30,30 @@ print("snowve: loaded UI/prophetreplace.lua (sea-lux fix v2026-05-14)")
 -- Author: Glossen
 --DateCreated: 3/19/2023 11:38:ish PM
 --------------------------------------------------------------
-function Arsenal_Democracy_OnPolicyAdopted(playerID, policyID)
+local iArsenalDemocracyPolicy = GameInfoTypes["POLICY_ARSENAL_DEMOCRACY"]
+local iArsenalDemocracyBuilding = GameInfoTypes["BUILDING_ARSENAL_DEMOCRACY"]
 
+-- Every city, not just the ones standing when the policy was adopted: a city founded or
+-- captured later went without the building until the player adopted something else.
+function Arsenal_Democracy_Sync(playerID)
 	local player = Players[playerID]
-	local hasArsenal_Democracy = (policyID==GameInfo.Policies["POLICY_ARSENAL_DEMOCRACY"].ID)
+	if player == nil or not player:IsAlive() or not player:HasPolicy(iArsenalDemocracyPolicy) then
+		return
+	end
 
-	if	(hasArsenal_Democracy) then
-
-		for pCity in player:Cities() do
-			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ARSENAL_DEMOCRACY"], 1)
+	for pCity in player:Cities() do
+		if pCity:GetNumBuilding(iArsenalDemocracyBuilding) < 1 then
+			pCity:SetNumRealBuilding(iArsenalDemocracyBuilding, 1)
 		end
 	end
 end
-GameEvents.PlayerAdoptPolicy.Add(Arsenal_Democracy_OnPolicyAdopted);
+
+GameEvents.PlayerAdoptPolicy.Add(Arsenal_Democracy_Sync);
+GameEvents.PlayerCityFounded.Add(Arsenal_Democracy_Sync);
+function Arsenal_Democracy_OnCityCaptured(oldOwnerID, bCapital, iX, iY, newOwnerID)
+	Arsenal_Democracy_Sync(newOwnerID)
+end
+GameEvents.CityCaptureComplete.Add(Arsenal_Democracy_OnCityCaptured);
 
 -- Alternative Energy Uranium spawn
 -- Author: Ashwin 
@@ -57,8 +66,10 @@ function Alternative_Energy_OnPolicyAdopted(playerID, policyID)
 	if (policyID == GameInfo.Policies["POLICY_ALTERNATIVE_ENERGY"].ID) then 
 		local UraniumBuilding = GameInfoTypes["BUILDING_URANIUM_ENRICHMENT_PLANT"];
 		local pCity = player:GetCapitalCity(); 
-		local iNumToSet = pCity:GetNumBuilding(UraniumBuilding) + 1
-		pCity:SetNumRealBuilding(UraniumBuilding, iNumToSet)
+		if pCity ~= nil then
+			local iNumToSet = pCity:GetNumBuilding(UraniumBuilding) + 1
+			pCity:SetNumRealBuilding(UraniumBuilding, iNumToSet)
+		end
 	end
 end
 
@@ -113,48 +124,8 @@ end
 GameEvents.PlayerDoTurn.Add(Economic_Union_OnPlayerDoTurn);
 GameEvents.PlayerAdoptPolicy.Add(Economic_Union_OnPlayerAdoptPolicy);
 
--- Exploration finisher: +1 global happiness per improved sea luxury
-local EXPLORATION_FINISHER_POLICY = GameInfoTypes["POLICY_EXPLORATION_FINISHER"]
-local EXPLORATION_SEA_LUX_HAPPY_BUILDING = GameInfoTypes["BUILDING_EXPLORATION_SEA_LUX_HAPPY"]
-local IMPROVEMENT_FISHING_BOATS = GameInfoTypes["IMPROVEMENT_FISHING_BOATS"]
-
-local function CountImprovedSeaLuxuryPlots(player)
-	local iCount = 0
-	for iPlot = 0, Map.GetNumPlots() - 1 do
-		local plot = Map.GetPlotByIndex(iPlot)
-		if plot and plot:GetOwner() == player:GetID() and plot:IsWater() then
-			local resourceID = plot:GetResourceType(-1)
-			if resourceID ~= -1 then
-				local resource = GameInfo.Resources[resourceID]
-				if IsLuxuryResource(resource) then
-					local improvementID = plot:GetImprovementType()
-					if improvementID == IMPROVEMENT_FISHING_BOATS and not plot:IsImprovementPillaged() then
-						iCount = iCount + 1
-					end
-				end
-			end
-		end
-	end
-	return iCount
-end
-
-local function Exploration_UpdateSeaLuxuryHappiness(playerID)
-	local player = Players[playerID]
-	print(string.format("Checking exploration finisher sea luxury happiness for Player %d (%s)", playerID, player:GetName()))
-	if not player:HasPolicy(EXPLORATION_FINISHER_POLICY) then
-		return
-	end
-
-	local pCapital = player:GetCapitalCity()
-	local iNumToSet = CountImprovedSeaLuxuryPlots(player)
-	print(string.format("Exploration finisher sea lux count - Player %d (%s): %d", playerID, player:GetName(), iNumToSet))
-	if pCapital then
-		pCapital:SetNumRealBuilding(EXPLORATION_SEA_LUX_HAPPY_BUILDING, iNumToSet)
-	end
-end
-
-GameEvents.PlayerDoTurn.Add(Exploration_UpdateSeaLuxuryHappiness)
-GameEvents.PlayerAdoptPolicy.Add(Exploration_UpdateSeaLuxuryHappiness)
+-- Exploration finisher sea-luxury Happiness is now Policies.HappinessPerImprovedSeaLuxury,
+-- counted live in CvPlayer::GetNumImprovedSeaLuxuries. It used to walk every plot on the map each turn.
 
 -- Iron Fist
 -- Author: Ashwin
@@ -215,91 +186,9 @@ function Honor_OnPolicyAdopted(playerID, policyID)
 end
 GameEvents.PlayerAdoptPolicy.Add(Honor_OnPolicyAdopted); --]]
 
-local HONOR_HAPPY_BUILDING = GameInfoTypes["BUILDING_HONOR_GLOBAL_HAPPY"]
-
-function Honor_CheckBuiltBuildingIsNationalWonder(playerID, cityID, buildingID)
-	local player = Players[playerID]
-	if (player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_CASTE"].ID)) then
-		if (isNationalWonder(buildingID)) then
-			print('National Wonder constructed, applying honor happiness')
-			local city = player:GetCityByID(cityID)
-			local iNumToSet = city:GetNumBuilding(HONOR_HAPPY_BUILDING) + 1
-			city:SetNumRealBuilding(HONOR_HAPPY_BUILDING, iNumToSet)
-		end
-	end
-end
-GameEvents.CityConstructed.Add(Honor_CheckBuiltBuildingIsNationalWonder);
-
-function Honor_AddGlobalHappinessFromWondersOnPolicy(playerID, policyId)
-	local player = Players[playerID]
-	if (player:IsEverAlive() and policyId == GameInfo.Policies["POLICY_MILITARY_CASTE"].ID) then
-		for city in player:Cities() do
-			local numNationalWonders = countNationalWondersInCity(city)
-      		city:SetNumRealBuilding(HONOR_HAPPY_BUILDING, numNationalWonders)
-		end
-	end
-end
-GameEvents.PlayerAdoptPolicy.Add(Honor_AddGlobalHappinessFromWondersOnPolicy);
-
-local TRAD_HAPPY_BUILDING = GameInfoTypes["BUILDING_TRAD_GLOBAL_HAPPY"]
-
-function Trad_CheckBuiltBuildingIsNationalWonder(playerID, cityID, buildingID)
-	local player = Players[playerID]
-	if (player:HasPolicy(GameInfo.Policies["POLICY_TRADITION_FINISHER"].ID)) then
-		if (isNationalWonder(buildingID)) then
-			print('National Wonder constructed, applying trad happiness')
-			local city = player:GetCityByID(cityID)
-			local iNumToSet = city:GetNumBuilding(TRAD_HAPPY_BUILDING) + 1
-			city:SetNumRealBuilding(TRAD_HAPPY_BUILDING, iNumToSet)
-		end
-	end
-end
-GameEvents.CityConstructed.Add(Trad_CheckBuiltBuildingIsNationalWonder);
-
-function Trad_AddGlobalHappinessFromWondersOnPolicy(playerID, policyID)
-    local player = Players[playerID]
-    local policy = GameInfo.Policies[policyID]
-    local policy_branch = GameInfo.PolicyBranchTypes[policy.PolicyBranchType]
-
-    if player:IsEverAlive() then
-        if policy_branch.ID == GameInfoTypes["POLICY_BRANCH_TRADITION"] then
-			if player:HasPolicy(GameInfoTypes["POLICY_TRADITION_FINISHER"]) then
-				print('tradition finished, adding happiness')
-				for city in player:Cities() do
-					local numNationalWonders = countNationalWondersInCity(city)
-					city:SetNumRealBuilding(TRAD_HAPPY_BUILDING, numNationalWonders)
-				end
-			end
-		end
-	end
-end
-GameEvents.PlayerAdoptPolicy.Add(Trad_AddGlobalHappinessFromWondersOnPolicy);
-
-local FASCISM_DUMMY_BUILDING = GameInfoTypes["BUILDING_FASCISM_NATIONAL_WONDER"]
-
-function Fascism_CheckBuiltBuildingIsNationalWonder(playerID, cityID, buildingID)
-	local player = Players[playerID]
-	if (player:HasPolicy(GameInfo.Policies["POLICY_FORTIFIED_BORDERS"].ID)) then
-		if (isNationalWonder(buildingID)) then
-			print('National Wonder constructed, applying fascism happiness')
-			local city = player:GetCityByID(cityID)
-			local iNumToSet = city:GetNumBuilding(FASCISM_DUMMY_BUILDING) + 1
-			city:SetNumRealBuilding(FASCISM_DUMMY_BUILDING, iNumToSet)
-		end
-	end
-end
-GameEvents.CityConstructed.Add(Fascism_CheckBuiltBuildingIsNationalWonder);
-
-function Fascism_AddGlobalHappinessFromWondersOnPolicy(playerID, policyID)
-	local player = Players[playerID]
-	if (player:IsEverAlive() and policyID == GameInfo.Policies["POLICY_FORTIFIED_BORDERS"].ID) then
-		for city in player:Cities() do
-			local numNationalWonders = countNationalWondersInCity(city)
-			city:SetNumRealBuilding(FASCISM_DUMMY_BUILDING, numNationalWonders)
-		end
-	end
-end
-GameEvents.PlayerAdoptPolicy.Add(Fascism_AddGlobalHappinessFromWondersOnPolicy);
+-- Honor, Tradition and Fascism national-wonder Happiness is now
+-- Policies.HappinessPerNationalWonder, counted live in CvPlayer::GetNumNationalWonders off the
+-- game's own isNationalWonderClass. The dummy-building counters went stale on conquest and razing.
 
 
 -- piety reformation food changes
@@ -323,9 +212,11 @@ function Piety_AddHolyCityFoodOnFound(playerID, holyCityID, belief1, belief2, be
 	local player = Players[playerID]
 	local foodBuilding = GameInfoTypes["BUILDING_DUMMY_FOOD"]
 	if (player:IsEverAlive() and player:HasPolicy(GameInfoTypes["POLICY_REFORMATION"])) then
-		city = player:GetCityByID(holyCityID)
-		local iNumToSet = city:GetNumBuilding(foodBuilding) + 2
-		city:SetNumRealBuilding(foodBuilding, iNumToSet)
+		local city = player:GetCityByID(holyCityID)
+		if city ~= nil then
+			local iNumToSet = city:GetNumBuilding(foodBuilding) + 2
+			city:SetNumRealBuilding(foodBuilding, iNumToSet)
+		end
 	end
 end
 GameEvents.ReligionFounded.Add(Piety_AddHolyCityFoodOnFound)
@@ -372,17 +263,25 @@ local riverGold = GameInfoTypes["BUILDING_RIVER_GOLD"]
 
 local buildingHoover = GameInfoTypes["BUILDING_HYDRO_WONDER"];
 hooverCities = {};
+local function rememberHooverCity(plotX, plotY)
+	for _, v in ipairs(hooverCities) do
+		if v[1] == plotX and v[2] == plotY then
+			return
+		end
+	end
+	table.insert(hooverCities, {plotX, plotY})
+end
+
 function addHoover(playerID, cityID, buildingID)
 
 	local building = GameInfo.Buildings[buildingID]
     if building.Type == "BUILDING_HYDRO_WONDER" then
 		local player = Players[playerID]
 		local city = player:GetCityByID(cityID)
-		local plotX = city:GetX()
-		local plotY = city:GetY()
-		city:SetNumRealBuilding(riverHammers, 1)
-		table.insert(hooverCities, {plotX, plotY})
-		print(string.format('added to hoover table at x: %d, y: %d', plotX, plotY))
+		if city ~= nil then
+			city:SetNumRealBuilding(riverHammers, 1)
+			rememberHooverCity(city:GetX(), city:GetY())
+		end
 	end
 end
 
@@ -392,8 +291,7 @@ function fillHooverTable()
 	for playerID, player in pairs(Players) do
 		for city in player:Cities() do
 			if city:GetNumBuilding(buildingHoover) > 0 then
-				table.insert(hooverCities, {city:GetX(), city:GetY()})
-				print(string.format('added to hoover table at x: %d, y: %d', city:GetX(), city:GetY()))
+				rememberHooverCity(city:GetX(), city:GetY())
 			end
 		end
 	end
@@ -404,53 +302,37 @@ Events.SequenceGameInitComplete.Add(fillHooverTable)
 
 -- hoover dam alternates river hammers and river gold
 function HooverHammerSwitch(playerID)
-	for i, v in ipairs(hooverCities) do
+	local player = Players[playerID]
+	local stillStanding = {}
+
+	for _, v in ipairs(hooverCities) do
 		local plot = Map.GetPlot(v[1], v[2])
-		local city = plot:GetPlotCity()
-		local player = Players[playerID]
-		if player:GetCityByID(city:GetID()) == city then
-			--print("running hoover switch at " plot.getX() " and " plot.getY())
-			local countHammerBuilding = city:GetNumBuilding(riverHammers)
-			local countGoldBuilding = city:GetNumBuilding(riverGold)
-			city:SetNumRealBuilding(riverHammers, countGoldBuilding)
-			city:SetNumRealBuilding(riverGold, countHammerBuilding)
+		-- The city can have been razed or the wonder destroyed since it went on this list
+		local city = plot and plot:GetPlotCity()
+		if city ~= nil and city:GetNumBuilding(buildingHoover) > 0 then
+			table.insert(stillStanding, v)
+			if city:GetOwner() == playerID and player ~= nil then
+				local countHammerBuilding = city:GetNumBuilding(riverHammers)
+				local countGoldBuilding = city:GetNumBuilding(riverGold)
+				city:SetNumRealBuilding(riverHammers, countGoldBuilding)
+				city:SetNumRealBuilding(riverGold, countHammerBuilding)
+			end
 		end
 	end
+
+	hooverCities = stillStanding
 end
 
 GameEvents.PlayerDoTurn.Add(HooverHammerSwitch)
 
-local biologyTechID = GameInfoTypes["TECH_BIOLOGY"]
-local snowTerrainID = TerrainTypes.TERRAIN_SNOW
-
-function BiologySnowAttrition(playerID)
-	local player = Players[playerID]
-
-	if not Game.IsOption("GAMEOPTION_SNOW_PENALTY") then
-		return
-	end
-
-	local team = Teams[player:GetTeam()]
-	if team:IsHasTech(biologyTechID) then
-		return
-	end
-
-	for unit in player:Units() do
-		local unitPlot = unit:GetPlot()
-		if unitPlot and unitPlot:GetTerrainType() == snowTerrainID then
-			unit:ChangeDamage(50)
-		end
-	end
-end
-
-GameEvents.PlayerDoTurn.Add(BiologySnowAttrition)
+-- Snow attrition is now Terrains.TurnDamage / TurnDamageObsoleteTech / TurnDamageGameOption,
+-- applied in CvUnit::doTurn beside the feature turn damage so a unit it kills dies properly.
 
 function FourYearPlanBuildingConstructed(playerId, cityId)
 	local player = Players[playerId]
 	local fourYearPlanID = GameInfoTypes["POLICY_FOUR_YEAR_PLAN"]
 	-- the policy row is commented out in CIV5Units.xml, so the ID can be nil
 	if fourYearPlanID and player:HasPolicy(fourYearPlanID) then
-		print('FourYearPlan: Building constructed, adding cost')
 		local city = player:GetCityByID(cityId)
 		local numBuildings = city:GetNumBuilding(GameInfoTypes["BUILDING_FOUR_YEAR_PLAN_GOLD"])
 		city:SetNumRealBuilding(GameInfoTypes["BUILDING_FOUR_YEAR_PLAN_GOLD"], numBuildings + 1)
@@ -459,114 +341,14 @@ end
 
 GameEvents.CityConstructed.Add(FourYearPlanBuildingConstructed)
 
--- Fascist Art: whenever the player gains a Great General, a free Great Musician appears in their capital.
--- There is no "unit created" GameEvent, so this listens to UnitSetXY. The DLL fires it once from inside
--- CvUnit::init when a new unit is first placed, and at that point the unit's GetGameTurnCreated() is still 0
--- (init sets the real turn a few lines later). That tells a brand-new Great General apart from one that is
--- just moving, and covers every way a general appears: experience, faith, Great Person points, free units.
-local iFascistArtPolicy = GameInfoTypes["POLICY_FASCIST_ART"]
-local iGreatGeneralClass = GameInfoTypes["UNITCLASS_GREAT_GENERAL"]
-
--- This civ's unit for a unit class: its unique unit if it has one, otherwise the class default.
--- Returns nil if the civ can't have that class at all.
-function FascistArt_GetCivUnit(player, unitClassType)
-	local civType = GameInfo.Civilizations[player:GetCivilizationType()].Type
-	for row in GameInfo.Civilization_UnitClassOverrides{CivilizationType = civType, UnitClassType = unitClassType} do
-		if row.UnitType == nil then
-			return nil
-		end
-		return GameInfoTypes[row.UnitType]
-	end
-	return GameInfoTypes[GameInfo.UnitClasses[unitClassType].DefaultUnit]
-end
-
-function FascistArt_OnUnitSetXY(playerID, unitID, x, y)
-	local player = Players[playerID]
-	if player == nil or not player:HasPolicy(iFascistArtPolicy) or player:IsPolicyBlocked(iFascistArtPolicy) then
-		return
-	end
-	local unit = player:GetUnitByID(unitID)
-	if unit == nil or unit:GetUnitClassType() ~= iGreatGeneralClass or unit:GetGameTurnCreated() ~= 0 then
-		return
-	end
-	-- A gifted unit is a new copy created on the tile while the giver's original still stands there; it is
-	-- removed only after the copy is set up. A newly earned General never shares a tile with another player's
-	-- General, so skip it to stop a General passed between teammates from producing a Musician each time.
-	local plot = unit:GetPlot()
-	if plot ~= nil then
-		for i = 0, plot:GetNumUnits() - 1 do
-			local other = plot:GetUnit(i)
-			if other ~= nil and other:GetOwner() ~= playerID and other:GetUnitClassType() == iGreatGeneralClass then
-				return
-			end
-		end
-	end
-	local capital = player:GetCapitalCity()
-	if capital == nil then
-		return
-	end
-	local musicianType = FascistArt_GetCivUnit(player, "UNITCLASS_MUSICIAN")
-	if musicianType ~= nil then
-		player:InitUnit(musicianType, capital:GetX(), capital:GetY())
-	end
-end
-
--- UnitSetXY fires on every step of every unit's move, so only start listening once some player actually
--- has Fascist Art: when it is adopted, on load if a player already has it, or at the start of a turn of a player
--- who has it. Tenets taken normally go through doAdoptPolicy, which fires PlayerAdoptPolicy; the turn check
--- catches policies granted without it (SetHasPolicy, e.g. from IGE), from that player's next turn on. Every
--- client sees the same adoptions, turns and save, so all clients register the listener at the same point.
-local bFascistArtListening = false
-
-function FascistArt_StartListening()
-	if not bFascistArtListening then
-		bFascistArtListening = true
-		GameEvents.UnitSetXY.Add(FascistArt_OnUnitSetXY)
-	end
-end
-
-function FascistArt_OnPolicyAdopted(playerID, policyID)
-	if policyID == iFascistArtPolicy then
-		FascistArt_StartListening()
-	end
-end
-
-function FascistArt_CheckExistingPlayers()
-	for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
-		local player = Players[playerID]
-		if player ~= nil and player:IsAlive() and player:HasPolicy(iFascistArtPolicy) then
-			FascistArt_StartListening()
-			return
-		end
-	end
-end
-
-function FascistArt_OnPlayerDoTurn(playerID)
-	if not bFascistArtListening then
-		local player = Players[playerID]
-		if player ~= nil and player:HasPolicy(iFascistArtPolicy) then
-			FascistArt_StartListening()
-		end
-	end
-end
-
-GameEvents.PlayerAdoptPolicy.Add(FascistArt_OnPolicyAdopted)
-GameEvents.PlayerDoTurn.Add(FascistArt_OnPlayerDoTurn)
-Events.SequenceGameInitComplete.Add(FascistArt_CheckExistingPlayers)
+-- Fascist Art is now Policies.GreatGeneralFreeUnitClass, handed out in
+-- CvPlayer::createGreatGeneral. That is the only route a General is earned, so the old
+-- UnitSetXY listener and its gifted-General heuristic are gone.
 
 
-local sciencePenaltyBuildingId = GameInfoTypes["BUILDING_CITY_SCIENCE_PENALTY"]
-function OnCitySettledSciencePenalty(playerID, plotX, plotY)
-    local player = Players[playerID]
-    if player:IsAlive() then
-        local numCities = player:GetNumCities()
-        for city in player:Cities() do
-            city:SetNumRealBuilding(sciencePenaltyBuildingId, numCities - 1)
-        end
-    end
-end
-
-GameEvents.PlayerCityFounded.Add(OnCitySettledSciencePenalty)
+-- The per-city science penalty is now the SCIENCE_PENALTY_PER_EXTRA_CITY define, applied live
+-- in CvCity::GetEmpireSizeYieldPenalty. Stamping it on founding left it wrong after a
+-- conquest, a razing or a city lost.
 
 -- Golem Sacrifice Notifications
 -- Author: GitHub Copilot
@@ -575,7 +357,6 @@ GameEvents.PlayerCityFounded.Add(OnCitySettledSciencePenalty)
 function GolemSacrificeNotification(playerID, cityID, buildingID)
     local player = Players[playerID]
     local city = player:GetCityByID(cityID)
-    print(buildingID)
     if buildingID == GameInfoTypes["BUILDING_GOLEM_SACRIFICE_GENERAL"] then
         -- Notification for General sacrifice
         local message = string.format("mét! %s has sacrificed the Golem!", 
@@ -589,8 +370,6 @@ function GolemSacrificeNotification(playerID, cityID, buildingID)
                 end
             end
         end
-        
-        print("Golem General Sacrifice: " .. message)
         
     elseif buildingID == GameInfoTypes["BUILDING_GOLEM_SACRIFICE_DECLINE"] then
         -- Notification for decline sacrifice
@@ -606,7 +385,6 @@ function GolemSacrificeNotification(playerID, cityID, buildingID)
             end
         end
         
-        print("Golem Decline: " .. message)
     end
 end
 
@@ -619,45 +397,35 @@ local fertilityRitesFaithReward = 10
 local pantheonReligionID = GameInfoTypes["RELIGION_PANTHEON"]
 local function ReligionHasFertilityRites(religionID)
 	if not religionID or religionID == -1 or religionID == pantheonReligionID then
-		print("FertilityRites: ReligionHasFertilityRites -> invalid religion", religionID)
 		return false
 	end
 
-	local beliefs = Game.GetBeliefsInReligion(religionID, beliefs)
-	print(string.format("FertilityRites: Checking religion %d for Fertility Rites (%d beliefs)", religionID, #beliefs))
+	local beliefs = Game.GetBeliefsInReligion(religionID)
 	for _, beliefID in ipairs(beliefs) do
-		print("FertilityRites: belief", beliefID)
 		if beliefID == fertilityRitesBeliefID then
-			print("FertilityRites: Religion", religionID, "contains Fertility Rites")
 			return true
 		end
 	end
 
-	print("FertilityRites: Religion", religionID, "does not contain Fertility Rites")
 	return false
 end
 
 local function PlayerHasFertilityRites(player, city)
 	if not player or not player:IsAlive() then
-		print("FertilityRites: Invalid player passed to PlayerHasFertilityRites")
 		return false
 	end
 
 	if not city then
-		print("FertilityRites: No city provided for pantheon validation")
 		return false
 	end
 
 	local pantheonBelief = player:GetBeliefInPantheon()
 	if pantheonBelief and pantheonBelief ~= -1 and pantheonBelief == fertilityRitesBeliefID then
 		local majorityReligion = city:GetReligiousMajority()
-		print("FertilityRites: City majority for pantheon check", majorityReligion)
 		if majorityReligion == pantheonReligionID or majorityReligion == -1 then
-			print("FertilityRites: City is still following the pantheon; pantheon reward applicable")
 			return true
 		end
 
-		print("FertilityRites: City majority religion is not pantheon; pantheon reward skipped")
 	end
 
 	return false
@@ -674,125 +442,39 @@ local function GrantFertilityRitesGrowthFaith(cityX, cityY, oldPopulation, newPo
 	local owner = Players[ownerID]
 
 	if newPopulation <= oldPopulation or newPopulation == 1 then
-		print(string.format("FertilityRites: Population change not a growth (old: %s, new: %s)", tostring(oldPopulation), tostring(newPopulation)))
 		return
 	end
 
-	print(string.format("FertilityRites: City growth detected - Player %d (%s), City %s (%d -> %d)", ownerID, owner:GetName(), city:GetName(), oldPopulation, newPopulation))
 
 	local hasFertilityRites = PlayerHasFertilityRites(owner, city)
-	if hasFertilityRites then
-		print("FertilityRites: Owner already has Fertility Rites pantheon or religion")
-	end
-
 	if not hasFertilityRites then
 		local majorityReligion = city:GetReligiousMajority()
-		print("FertilityRites: City majority religion", majorityReligion)
 		if ReligionHasFertilityRites(majorityReligion) then
 			hasFertilityRites = true
-			print("FertilityRites: Majority religion grants Fertility Rites to city owner")
 		end
 	end
 
 	if not hasFertilityRites then
-		print("FertilityRites: No Fertility Rites found for this growth")
 		return
 	end
 
-	print("FertilityRites: Granting", fertilityRitesFaithReward, "faith to player", ownerID)
 	owner:ChangeFaith(fertilityRitesFaithReward)
+	owner:ChangeReligionYieldTimes100(YieldTypes.YIELD_FAITH, fertilityRitesFaithReward * 100)
 
 	if owner:IsHuman() and ownerID == Game.GetActivePlayer() then
 		local hexPosition = ToHexFromGrid(Vector2(city:GetX(), city:GetY()))
 		local worldPosition = HexToWorld(hexPosition)
 		Events.AddPopupTextEvent(worldPosition, Locale.ConvertTextKey("[COLOR_YIELD_FAITH]+{1_Num}[ENDCOLOR] [ICON_PEACE]", fertilityRitesFaithReward))
-	else
-		print("FertilityRites: Popup skipped for the player who did not grow", ownerID)
 	end
 
 end
 
 GameEvents.SetPopulation.Add(GrantFertilityRitesGrowthFaith)
 
-local iPolicyFuturism = GameInfoTypes["POLICY_FUTURISM"]
-local iWriter = GameInfoTypes["UNIT_WRITER"]
-local iArtist = GameInfoTypes["UNIT_ARTIST"]
-local iMusician = GameInfoTypes["UNIT_MUSICIAN"]
+-- Futurism is now Policy_GoldenAgeTurnsFromGreatPerson, applied in
+-- CvCityCitizens::DoSpawnGreatPerson. It used to change Golden Age turns from
+-- Events.SerialEventUnitCreated, a per-client event, which can desync a multiplayer game.
 
-function FuturismGoldenAgeOnGreatWorkUnitSpawn(iPlayer, iUnit)
-	local pPlayer = Players[iPlayer]
-
-	if not pPlayer:HasPolicy(iPolicyFuturism) then
-		return
-	end
-
-	local pUnit = pPlayer:GetUnitByID(iUnit)
-	if not pUnit then
-		return
-	end
-	local unitType = pUnit:GetUnitType()
-	if unitType == iWriter or unitType == iArtist or unitType == iMusician then
-		pPlayer:ChangeGoldenAgeTurns(3)
-	end
-end
-
-Events.SerialEventUnitCreated.Add(FuturismGoldenAgeOnGreatWorkUnitSpawn)
-
--- Autocracy: every UNITCLASS_WORKER unit ignores terrain movement costs.
--- Autocracy is an ideology, so it has no opener policy to hang the promotion on.
--- POLICY_DUMMY_AUTOCRACY carries it instead (Policy_FreePromotions ->
--- PROMOTION_AUTOCRACY_WORKER, valid for the worker unit types only) and is kept in
--- step with whether the player currently has the Autocracy branch.
-local iAutocracyBranch = GameInfoTypes["POLICY_BRANCH_AUTOCRACY"]
-local iAutocracyWorkerPolicy = GameInfoTypes["POLICY_DUMMY_AUTOCRACY"]
-
--- The policy only hands the promotion out; it never takes it back, and a gifted
--- unit keeps its old owner's promotions (CvUnit::convert copies them across). So
--- make every worker match its current owner: a worker gifted away by an Autocracy
--- player loses the promotion, one gifted to an Autocracy player has it.
-local iAutocracyWorkerPromotion = GameInfoTypes["PROMOTION_AUTOCRACY_WORKER"]
-local iWorkerClass = GameInfoTypes["UNITCLASS_WORKER"]
-
-function Autocracy_SyncWorkerPromotions(pPlayer, bHasAutocracy)
-	if not iAutocracyWorkerPromotion or not iWorkerClass then
-		return
-	end
-
-	for pUnit in pPlayer:Units() do
-		if pUnit:GetUnitClassType() == iWorkerClass and pUnit:IsHasPromotion(iAutocracyWorkerPromotion) ~= bHasAutocracy then
-			pUnit:SetHasPromotion(iAutocracyWorkerPromotion, bHasAutocracy)
-		end
-	end
-end
-
-function Autocracy_SyncWorkerPolicy(playerID)
-	local pPlayer = Players[playerID]
-	if not pPlayer or not pPlayer:IsAlive() then
-		return
-	end
-	if not iAutocracyBranch or not iAutocracyWorkerPolicy then
-		return
-	end
-	if pPlayer:IsMinorCiv() or pPlayer:IsBarbarian() then
-		-- never has Autocracy, but can be gifted (or capture) a worker that does
-		Autocracy_SyncWorkerPromotions(pPlayer, false)
-		return
-	end
-
-	local bHasAutocracy = pPlayer:IsPolicyBranchUnlocked(iAutocracyBranch)
-	local bHasDummy = pPlayer:HasPolicy(iAutocracyWorkerPolicy)
-	if bHasAutocracy and not bHasDummy then
-		-- same free-policy dance as GiveDummyPolicy in snowveutilities.lua
-		pPlayer:SetNumFreePolicies(1)
-		pPlayer:SetNumFreePolicies(0)
-		pPlayer:SetHasPolicy(iAutocracyWorkerPolicy, true)
-	elseif bHasDummy and not bHasAutocracy then
-		-- switched ideology: stop handing the promotion to new workers
-		pPlayer:SetHasPolicy(iAutocracyWorkerPolicy, false)
-	end
-
-	Autocracy_SyncWorkerPromotions(pPlayer, bHasAutocracy)
-end
-GameEvents.PlayerDoTurn.Add(Autocracy_SyncWorkerPolicy)
-GameEvents.PlayerAdoptPolicyBranch.Add(Autocracy_SyncWorkerPolicy)
-GameEvents.PlayerAdoptPolicy.Add(Autocracy_SyncWorkerPolicy)
+-- Autocracy Workers ignoring terrain is now PolicyBranchTypes.WorkerIgnoreTerrainCost, read live
+-- in CvUnit::ignoreTerrainCost. No dummy policy, no per-turn unit sweep, and a Worker given
+-- away loses it because the check follows the current owner.

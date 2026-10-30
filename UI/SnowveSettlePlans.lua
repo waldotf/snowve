@@ -5,10 +5,19 @@
 --
 -- G on a tile steps its mark through a cycle, one press per step: no mark -> a city spot for you -> a city spot for
 -- each living teammate in player order -> no mark. In a team of 3: 1 you, 2 teammate A, 3 teammate B, 4 removed.
--- G works on any mark of the team, also one a teammate set; the press continues the cycle from the mark's current
--- target and makes you its setter. A mark outlines the tile in gold, gives it an almost transparent white fill and
+-- G on a mark a teammate set clears it; the next press starts your own cycle. A mark outlines the tile in gold, gives it an almost transparent white fill and
 -- shows the target's civ symbol at a fixed screen size; when the setter is someone else, the setter's civ symbol is
 -- shown small in the bottom left corner. Each player can have at most MAX_OWN_MARKS marks that they set.
+--
+-- Arrows: hold G on a tile, drag the mouse to another tile and release G: an arrow is drawn from the first tile to
+-- the last, in the drawing player's color (a preview follows the mouse while G is held). An arrow can be at most
+-- MAX_ARROW_TILES tiles long: past that the preview disappears and releasing G draws nothing (with a message). G tapped on a tile where an
+-- arrow starts or ends clears every arrow that starts or ends there (anyone's) and the mark on that tile, if any;
+-- only a tap on a tile with no arrow end steps the mark cycle above. Each player can have at most MAX_OWN_ARROWS
+-- arrows. An arrow is a chain of dots placed in world space (a dark dot under a colored one, so the line has a clean
+-- outline) with a triangle of dots as its head; built in world space, the head always lines up with the shaft
+-- whatever the camera tilt. The dots keep their screen size (Scaling="False"), so zoomed far in the line can show
+-- small gaps. Texture: UI/Art/SnowveArrowDot.dds (white disc at 0,0 for the colored dot, dark disc at 32,0).
 --
 -- The marks are no game state: they travel as team chat lines that end in a {SKP...} code, which every client of the
 -- team reads here. So they cannot cause a desync, and players of other teams never receive them. Codes:
@@ -17,10 +26,21 @@
 --   {SKP?}                       the sender (re)joined a running game and asks for the marks
 --   {SKP=x,y,s,t;x,y,s,t;...}    answer to {SKP?}: the marks the sender knows, s = setter, t = target
 --                                (an entry x,y,s means t = s)
+--   {SKP*p}                      the sender cleared every mark and arrow that player p set (the panel's Clear button)
+--   {SKP>x1,y1,x2,y2}            the sender drew an arrow from x1,y1 to x2,y2
+--   {SKP<x1,y1,x2,y2}            the sender removed the arrow from x1,y1 to x2,y2
+--   {SKP#x1,y1,x2,y2,s;...}      answer to {SKP?} for arrows, s = the player who drew it
 -- The chat panel does not show these lines and does not ding for them: UI/DiploCorner.lua (a copy of the BNW
 -- file) skips any line with a {SKP code. A mark goes away by itself when a player of the
 -- team founds a city within 2 tiles of it. Marks are not saved: after loading a game they are gone, and a player who
 -- rejoins gets them back from the teammates.
+--
+-- Player Indicators panel (top left of the screen): a header row with an icon over each count column, then one row per
+-- player of the team with their civ symbol, name, the number of city spot marks and of arrows they set, and a Clear
+-- button that clears both for the whole team. It is toggled by the "Player Indicators panel"
+-- checkbox in the map options panel (MiniMapPanel.lua, LuaEvents.SnowveSettlePlanPanelToggled); the setting is saved per
+-- machine in the "SnowveData" user data as bEnabledSettlePlanPanel and is on unless switched off. The panel is
+-- hidden while there are no marks or arrows and while the city screen is open.
 --
 -- Differences from the skirm version:
 -- - Hex highlight styles: SnowveSettlePlan (gold outline) and SnowveSettlePlanFill (white fill, about 10% opaque)
@@ -34,11 +54,15 @@
 --   Ctrl+G instead. G is hard-wired here and is not one of the actions in the Snowve hotkey screen: if a player
 --   rebinds an action to plain G there, this context gets the key first.
 --
--- Loaded from InGame.lua.
+-- Loaded from UI/InGame.xml (a copy of the BNW file) inside WorldViewControls, right after the resource icons, so
+-- the marks draw just above the map: under unit flags, city banners, panels, chat and popups. Do not load it from
+-- InGame.lua with LoadNewContext: that makes it the last child of InGame, drawn over everything. The Player Indicators
+-- panel must not stay that low (it would sit under WorldView's panels), so MovePanelUp moves it into InGame.xml's
+-- SnowvePanels container, right after WorldView: over the HUD panels, under the popups and the top bar.
 -------------------------------------------------
 include( "IconSupport" );
 
-local CODE_PATTERN = "{SKP([%+%-%?=])([%d,;]*)}";
+local CODE_PATTERN = "{SKP([%+%-%?=%*<>#])([%d,;]*)}";
 local MAX_CODE_LENGTH = 200;
 local CITY_CLEAR_DISTANCE = 2;
 local MAX_OWN_MARKS = 40;
@@ -47,11 +71,25 @@ local FILL_STYLE = "SnowveSettlePlanFill";
 -- The real colors are in UI/Highlights.xml (see above); these only match them
 local OUTLINE_COLOR = Vector4( 231 / 255, 213 / 255, 0, 1 );	-- gold (COLOR_YIELD_GOLD)
 local FILL_COLOR = Vector4( 1, 1, 1, 1 );
+local MAX_OWN_ARROWS = 4;
+local MAX_ARROW_TILES = 6;		-- longest arrow, in tiles from start to end (Map.PlotDistance)
+local ARROW_DOTS_PER_HEX = 5;		-- dot spacing along the shaft: 1/5 of the distance between two hex centers
+local ARROW_HEAD_LENGTH = 0.8;		-- in hex steps
+local ARROW_HEAD_HALF_WIDTH = 0.42;	-- in hex steps
+local ARROW_HEAD_DENSITY = 0.8;		-- head dot spacing as a fraction of the shaft's, so the head reads as solid
+local ARROW_PREVIEW_ALPHA = 0.6;
 
 local tMarks = {};		-- [ "x,y" ] = { X, Y, Setter, Target, Instance }
 local tFreeInstances = {};
+local tArrows = {};		-- [ "x1,y1,x2,y2" ] = { X1, Y1, X2, Y2, Setter, Graphic }
+local tFreeShadowDots = {};
+local tFreeFillDots = {};
 local bKeyHeld = false;
+local pDragStart = nil;		-- plot where G went down
+local sPreviewEnd = nil;	-- "x,y" of the tile the preview arrow points to
+local tPreview = nil;		-- graphic of the preview arrow
 local bCityScreenOpen = false;
+local RefreshPanel;		-- the Player Indicators panel, defined below the mark functions
 
 local function GetKey( iX, iY )
 	return iX .. "," .. iY;
@@ -126,6 +164,7 @@ local function HighlightAllMarks( bOn )
 		Events.ClearHexHighlightStyle( FILL_STYLE );
 	end
 	Controls.MarkStore:SetHide( not bOn );
+	RefreshPanel();
 end
 
 local function CountMarks( iPlayer )
@@ -158,14 +197,23 @@ local function ShowMark( iX, iY, iSetter, iTarget )
 	tMark.Target = iTarget;
 	local tInstance = tMark.Instance;
 	CivIconHookup( iTarget, 64, tInstance.CivIcon, tInstance.CivIconBG, tInstance.CivIconShadow, true, true, tInstance.CivIconHighlight );
+	local sToolTip;
 	if iSetter == iTarget then
 		tInstance.SetterIndicator:SetHide( true );
-		tInstance.Mark:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_TT", GetPlayerName( iTarget ) ) );
+		sToolTip = Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_TT", GetPlayerName( iTarget ) );
 	else
 		CivIconHookup( iSetter, 32, tInstance.SetterIcon, tInstance.SetterIconBG, tInstance.SetterIconShadow, true, true );
 		tInstance.SetterIndicator:SetHide( false );
-		tInstance.Mark:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_FOR_TT", GetPlayerName( iTarget ), GetPlayerName( iSetter ) ) );
+		sToolTip = Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_FOR_TT", GetPlayerName( iTarget ), GetPlayerName( iSetter ) );
 	end
+	-- What G does here for the viewer: step your own mark, clear someone else's
+	if iSetter == Game.GetActivePlayer() then
+		sToolTip = sToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_NEXT" );
+	else
+		sToolTip = sToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_CLEAR" );
+	end
+	tInstance.Mark:SetToolTipString( sToolTip );
+	RefreshPanel();
 end
 
 local function HideMark( iX, iY )
@@ -176,8 +224,296 @@ local function HideMark( iX, iY )
 		tMark.Instance.Anchor:SetHide( true );
 		table.insert( tFreeInstances, tMark.Instance );
 		tMarks[ sKey ] = nil;
+		RefreshPanel();
 	end
 end
+
+-- Clears every mark iSetter set (ClearIndicatorsOf below also clears their arrows).
+local function ClearMarksOf( iSetter, bSend )
+	local tCleared = {};
+	for _, tMark in pairs( tMarks ) do
+		if tMark.Setter == iSetter then
+			table.insert( tCleared, tMark );
+		end
+	end
+	for _, tMark in ipairs( tCleared ) do
+		HideMark( tMark.X, tMark.Y );
+	end
+end
+
+-------------------------------------------------
+-- Arrows (see the top of the file)
+-------------------------------------------------
+local function GetArrowKey( iX1, iY1, iX2, iY2 )
+	return iX1 .. "," .. iY1 .. "," .. iX2 .. "," .. iY2;
+end
+
+local function GetPlayerColor( iPlayer )
+	if EUI ~= nil and EUI.PrimaryColors ~= nil and EUI.PrimaryColors[ iPlayer ] ~= nil then
+		return EUI.PrimaryColors[ iPlayer ];
+	end
+	local pPlayer = Players[ iPlayer ];
+	local vPrimary = pPlayer ~= nil and pPlayer:GetPlayerColors() or nil;
+	return vPrimary or Vector4( 1, 1, 1, 1 );
+end
+
+-- World distance between two neighboring hex centers
+local fHexStep = nil;
+local function GetHexStep()
+	if fHexStep == nil then
+		local ax, ay = GridToWorld( 0, 0 );
+		local bx, by = GridToWorld( 1, 0 );
+		fHexStep = math.sqrt( ( bx - ax ) ^ 2 + ( by - ay ) ^ 2 );
+	end
+	return fHexStep;
+end
+
+-- World positions of the dots of an arrow from the center of x1,y1 to the center of x2,y2: the shaft, then the head.
+local function GetArrowDots( iX1, iY1, iX2, iY2 )
+	local ax, ay, az = GridToWorld( iX1, iY1 );
+	local bx, by, bz = GridToWorld( iX2, iY2 );
+	local dx, dy = bx - ax, by - ay;
+	local fLength = math.sqrt( dx * dx + dy * dy );
+	local tDots = {};
+	if fLength <= 0 then
+		return tDots;
+	end
+	local ux, uy = dx / fLength, dy / fLength;		-- along the arrow
+	local px, py = -uy, ux;							-- across it
+	local fStep = GetHexStep();
+	local fSpacing = fStep / ARROW_DOTS_PER_HEX;
+	local fHead = math.min( ARROW_HEAD_LENGTH * fStep, fLength * 0.6 );
+	local fHalfWidth = ARROW_HEAD_HALF_WIDTH * fStep;
+	-- Shaft, from the start to the base of the head
+	local fShaft = fLength - fHead;
+	local iShaftDots = math.max( 1, math.ceil( fShaft / fSpacing ) );
+	for i = 0, iShaftDots do
+		local t = ( fShaft * i / iShaftDots ) / fLength;
+		table.insert( tDots, { ax + dx * t, ay + dy * t, az + ( bz - az ) * t } );
+	end
+	-- Head: rows across the arrow from the base to the tip, each narrower than the last
+	local fHeadSpacing = fSpacing * ARROW_HEAD_DENSITY;
+	local iRows = math.max( 1, math.ceil( fHead / fHeadSpacing ) );
+	for r = 0, iRows do
+		local f = r / iRows;
+		local fAlong = fShaft + fHead * f;
+		local cx, cy, cz = ax + ux * fAlong, ay + uy * fAlong, az + ( bz - az ) * ( fAlong / fLength );
+		local fHalf = fHalfWidth * ( 1 - f );
+		local iAcross = math.floor( fHalf / fHeadSpacing );
+		for j = -iAcross, iAcross do
+			local fOff = ( iAcross > 0 ) and ( fHalf * j / iAcross ) or 0;
+			table.insert( tDots, { cx + px * fOff, cy + py * fOff, cz } );
+		end
+	end
+	return tDots;
+end
+
+-- A graphic is the dot instances of one arrow: { Shadows = {...}, Fills = {...} }
+local function ReleaseGraphic( tGraphic )
+	if tGraphic == nil then
+		return;
+	end
+	for _, tDot in ipairs( tGraphic.Shadows ) do
+		tDot.Anchor:SetHide( true );
+		table.insert( tFreeShadowDots, tDot );
+	end
+	for _, tDot in ipairs( tGraphic.Fills ) do
+		tDot.Anchor:SetHide( true );
+		table.insert( tFreeFillDots, tDot );
+	end
+end
+
+local function BuildGraphic( iX1, iY1, iX2, iY2, iPlayer, fAlpha )
+	local tGraphic = { Shadows = {}, Fills = {} };
+	local vColor = GetPlayerColor( iPlayer );
+	local vFill = Vector4( vColor.x, vColor.y, vColor.z, fAlpha );
+	local vShadow = Vector4( 1, 1, 1, fAlpha );
+	for _, tPos in ipairs( GetArrowDots( iX1, iY1, iX2, iY2 ) ) do
+		local tShadow = table.remove( tFreeShadowDots );
+		if tShadow == nil then
+			tShadow = {};
+			ContextPtr:BuildInstanceForControl( "ArrowShadowInstance", tShadow, Controls.ArrowShadowStore );
+		end
+		local tFill = table.remove( tFreeFillDots );
+		if tFill == nil then
+			tFill = {};
+			ContextPtr:BuildInstanceForControl( "ArrowFillInstance", tFill, Controls.ArrowFillStore );
+		end
+		tShadow.Anchor:SetWorldPositionVal( tPos[ 1 ], tPos[ 2 ], tPos[ 3 ] );
+		tShadow.Dot:SetColor( vShadow );
+		tShadow.Anchor:SetHide( false );
+		tFill.Anchor:SetWorldPositionVal( tPos[ 1 ], tPos[ 2 ], tPos[ 3 ] );
+		tFill.Dot:SetColor( vFill );
+		tFill.Anchor:SetHide( false );
+		table.insert( tGraphic.Shadows, tShadow );
+		table.insert( tGraphic.Fills, tFill );
+	end
+	return tGraphic;
+end
+
+local function IsArrowTooLong( iX1, iY1, iX2, iY2 )
+	return Map.PlotDistance( iX1, iY1, iX2, iY2 ) > MAX_ARROW_TILES;
+end
+
+local function ShowArrow( iX1, iY1, iX2, iY2, iSetter )
+	local sKey = GetArrowKey( iX1, iY1, iX2, iY2 );
+	if tArrows[ sKey ] ~= nil or ( iX1 == iX2 and iY1 == iY2 ) or IsArrowTooLong( iX1, iY1, iX2, iY2 ) then
+		return;
+	end
+	tArrows[ sKey ] = { X1 = iX1, Y1 = iY1, X2 = iX2, Y2 = iY2, Setter = iSetter,
+		Graphic = BuildGraphic( iX1, iY1, iX2, iY2, iSetter, 1 ) };
+	RefreshPanel();
+end
+
+local function HideArrow( sKey )
+	local tArrow = tArrows[ sKey ];
+	if tArrow ~= nil then
+		ReleaseGraphic( tArrow.Graphic );
+		tArrows[ sKey ] = nil;
+		RefreshPanel();
+	end
+end
+
+local function CountArrows( iPlayer )
+	local iCount = 0;
+	for _, tArrow in pairs( tArrows ) do
+		if tArrow.Setter == iPlayer then
+			iCount = iCount + 1;
+		end
+	end
+	return iCount;
+end
+
+-- Keys of the arrows that start or end on x,y
+local function GetArrowsAt( iX, iY )
+	local tKeys = {};
+	for sKey, tArrow in pairs( tArrows ) do
+		if ( tArrow.X1 == iX and tArrow.Y1 == iY ) or ( tArrow.X2 == iX and tArrow.Y2 == iY ) then
+			table.insert( tKeys, sKey );
+		end
+	end
+	return tKeys;
+end
+
+-- Clears every arrow iSetter drew; ClearMarksOf calls it for the panel's Clear button.
+local function ClearArrowsOf( iSetter )
+	local tCleared = {};
+	for sKey, tArrow in pairs( tArrows ) do
+		if tArrow.Setter == iSetter then
+			table.insert( tCleared, sKey );
+		end
+	end
+	for _, sKey in ipairs( tCleared ) do
+		HideArrow( sKey );
+	end
+end
+
+-- Clears every mark and arrow iSetter set; bSend tells the rest of the team (the panel's Clear button).
+local function ClearIndicatorsOf( iSetter, bSend )
+	ClearMarksOf( iSetter );
+	ClearArrowsOf( iSetter );
+	if bSend then
+		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_CLEAR", "{SKP*" .. iSetter .. "}" );
+	end
+end
+
+local function HidePreview()
+	ReleaseGraphic( tPreview );
+	tPreview = nil;
+	sPreviewEnd = nil;
+end
+
+-------------------------------------------------
+-- Player Indicators panel (see the top of the file)
+-------------------------------------------------
+local PANEL_PAD_Y = 34;		-- header row above the rows plus the bottom margin, see SnowveSettlePlans.xml
+local g_PanelUserData = Modding.OpenUserData( "SnowveData", 1 );
+local bPanelEnabled = g_PanelUserData.GetValue( "bEnabledSettlePlanPanel" ) ~= 0;
+local tPanelRows = {};		-- [ iPlayer ] = SpotRowInstance; built once per player and reused, never destroyed
+local bPanelMoved = false;
+
+-- SnowvePanels is declared in InGame.xml after this context, so it does not exist yet while this file loads: move the
+-- panel on first use instead.
+local function MovePanelUp()
+	if bPanelMoved then
+		return;
+	end
+	local pContainer = ContextPtr:LookUpControl( "/InGame/SnowvePanels" );
+	if pContainer ~= nil then
+		Controls.SpotPanel:ChangeParent( pContainer );
+		bPanelMoved = true;
+	end
+end
+
+-- You, then the living teammates (the G cycle order), then anyone else who still has marks or arrows, e.g. a teammate
+-- who died.
+local function GetPanelPlayers()
+	local tPlayers = GetCycleOrder();
+	local tListed = {};
+	for _, iPlayer in ipairs( tPlayers ) do
+		tListed[ iPlayer ] = true;
+	end
+	local tOthers = {};
+	for _, tList in ipairs( { tMarks, tArrows } ) do
+		for _, tItem in pairs( tList ) do
+			if not tListed[ tItem.Setter ] then
+				tListed[ tItem.Setter ] = true;
+				table.insert( tOthers, tItem.Setter );
+			end
+		end
+	end
+	table.sort( tOthers );
+	for _, iPlayer in ipairs( tOthers ) do
+		table.insert( tPlayers, iPlayer );
+	end
+	return tPlayers;
+end
+
+local function GetPanelRow( iPlayer )
+	local tRow = tPanelRows[ iPlayer ];
+	if tRow == nil then
+		tRow = {};
+		ContextPtr:BuildInstanceForControl( "SpotRowInstance", tRow, Controls.SpotPanelStack );
+		CivIconHookup( iPlayer, 32, tRow.CivIcon, tRow.CivIconBG, tRow.CivIconShadow, true, true );
+		tRow.ClearButton:RegisterCallback( Mouse.eLClick, function() ClearIndicatorsOf( iPlayer, true ); end );
+		tPanelRows[ iPlayer ] = tRow;
+	end
+	return tRow;
+end
+
+RefreshPanel = function()
+	MovePanelUp();
+	local bAnyMarks = next( tMarks ) ~= nil or next( tArrows ) ~= nil;
+	local bShow = bPanelEnabled and bAnyMarks and not bCityScreenOpen;
+	Controls.SpotPanel:SetHide( not bShow );
+	if not bShow then
+		return;
+	end
+	for _, tRow in pairs( tPanelRows ) do
+		tRow.Row:SetHide( true );
+	end
+	for _, iPlayer in ipairs( GetPanelPlayers() ) do
+		local tRow = GetPanelRow( iPlayer );
+		local iSpots, iArrows = CountMarks( iPlayer ), CountArrows( iPlayer );
+		local sName = GetPlayerName( iPlayer );
+		tRow.Row:SetHide( false );
+		tRow.Name:SetText( sName );
+		tRow.SpotCount:SetText( tostring( iSpots ) );
+		tRow.ArrowCount:SetText( tostring( iArrows ) );
+		tRow.ClearButton:SetDisabled( iSpots + iArrows == 0 );
+		tRow.ClearButton:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR_TT", sName ) );
+	end
+	Controls.SpotPanelStack:CalculateSize();
+	Controls.SpotPanelStack:ReprocessAnchoring();
+	Controls.SpotPanel:SetSizeY( Controls.SpotPanelStack:GetSizeY() + PANEL_PAD_Y );
+end
+
+LuaEvents.SnowveSettlePlanPanelToggled.Add( function( bEnabled )
+	bPanelEnabled = bEnabled;
+	RefreshPanel();
+end );
+-- A teammate may have died since the last refresh
+Events.ActivePlayerTurnStart.Add( function() RefreshPanel(); end );
 
 -- One press of G on a tile: the next step of the cycle (see the top of the file).
 local function CycleMark( pPlot )
@@ -185,17 +521,58 @@ local function CycleMark( pPlot )
 	local sKey = GetKey( iX, iY );
 	local tMark = tMarks[ sKey ];
 	local iActive = Game.GetActivePlayer();
-	local iNextTarget = GetNextTarget( tMark );
+	-- Someone else's mark: the first press only clears it
+	local iNextTarget = nil;
+	if tMark == nil or tMark.Setter == iActive then
+		iNextTarget = GetNextTarget( tMark );
+	end
 	if iNextTarget == nil then
 		HideMark( iX, iY );
 		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_REMOVE", "{SKP-" .. sKey .. "}" );
-	elseif ( tMark == nil or tMark.Setter ~= iActive ) and CountMarks( iActive ) >= MAX_OWN_MARKS then
+	elseif tMark == nil and CountMarks( iActive ) >= MAX_OWN_MARKS then
 		-- This press would add a mark to the ones you set
 		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_LIMIT", MAX_OWN_MARKS ) );
 	else
 		ShowMark( iX, iY, iActive, iNextTarget );
 		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ADD", "{SKP+" .. sKey .. "," .. iNextTarget .. "}" );
 	end
+end
+
+-- G pressed and released on the same tile. Arrow ends there: clear those arrows and the tile's mark. Otherwise the cycle.
+local function TapTile( pPlot )
+	local iX, iY = pPlot:GetX(), pPlot:GetY();
+	local tKeys = GetArrowsAt( iX, iY );
+	if #tKeys == 0 then
+		CycleMark( pPlot );
+		return;
+	end
+	for _, sKey in ipairs( tKeys ) do
+		HideArrow( sKey );
+		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_REMOVE", "{SKP<" .. sKey .. "}" );
+	end
+	local sKey = GetKey( iX, iY );
+	if tMarks[ sKey ] ~= nil then
+		HideMark( iX, iY );
+		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_REMOVE", "{SKP-" .. sKey .. "}" );
+	end
+end
+
+-- G pressed on one tile and released on another
+local function DrawArrow( pStart, pEnd )
+	local iX1, iY1, iX2, iY2 = pStart:GetX(), pStart:GetY(), pEnd:GetX(), pEnd:GetY();
+	local sKey = GetArrowKey( iX1, iY1, iX2, iY2 );
+	local iActive = Game.GetActivePlayer();
+	if tArrows[ sKey ] ~= nil then
+		return;
+	elseif IsArrowTooLong( iX1, iY1, iX2, iY2 ) then
+		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_ARROW_TOO_LONG", MAX_ARROW_TILES ) );
+		return;
+	elseif CountArrows( iActive ) >= MAX_OWN_ARROWS then
+		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_ARROW_LIMIT", MAX_OWN_ARROWS ) );
+		return;
+	end
+	ShowArrow( iX1, iY1, iX2, iY2, iActive );
+	SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_ADD", "{SKP>" .. sKey .. "}" );
 end
 
 -- Answer to {SKP?}, split into several lines if there are many marks.
@@ -215,6 +592,22 @@ local function SendAllMarks()
 	end
 	if sData ~= "" then
 		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_SYNC", "{SKP=" .. sData .. "}" );
+	end
+	sData = "";
+	for sKey, tArrow in pairs( tArrows ) do
+		local sEntry = sKey .. "," .. tArrow.Setter;
+		if sData ~= "" and #sData + #sEntry + 7 > MAX_CODE_LENGTH then
+			SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_SYNC", "{SKP#" .. sData .. "}" );
+			sData = "";
+		end
+		if sData == "" then
+			sData = sEntry;
+		else
+			sData = sData .. ";" .. sEntry;
+		end
+	end
+	if sData ~= "" then
+		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_SYNC", "{SKP#" .. sData .. "}" );
 	end
 end
 
@@ -248,6 +641,30 @@ local function OnChat( iFromPlayer, iToPlayer, sText, eTargetType )
 				ShowMark( iX, iY, iSetter, iTarget );
 			end
 		end
+	elseif sType == "*" then
+		local iSetter = tonumber( string.match( sData, "^(%d+)$" ) );
+		if iSetter ~= nil then
+			ClearIndicatorsOf( iSetter, false );
+		end
+	elseif sType == ">" or sType == "<" then
+		local sX1, sY1, sX2, sY2 = string.match( sData, "^(%d+),(%d+),(%d+),(%d+)$" );
+		local iX1, iY1, iX2, iY2 = tonumber( sX1 ), tonumber( sY1 ), tonumber( sX2 ), tonumber( sY2 );
+		if iX1 ~= nil and Map.GetPlot( iX1, iY1 ) ~= nil and Map.GetPlot( iX2, iY2 ) ~= nil then
+			if sType == ">" then
+				ShowArrow( iX1, iY1, iX2, iY2, iFromPlayer );
+			else
+				HideArrow( GetArrowKey( iX1, iY1, iX2, iY2 ) );
+			end
+		end
+	elseif sType == "#" then
+		for sEntry in string.gmatch( sData, "[^;]+" ) do
+			local sX1, sY1, sX2, sY2, sSetter = string.match( sEntry, "^(%d+),(%d+),(%d+),(%d+),(%d+)$" );
+			local iX1, iY1, iX2, iY2 = tonumber( sX1 ), tonumber( sY1 ), tonumber( sX2 ), tonumber( sY2 );
+			local iSetter = tonumber( sSetter );
+			if iX1 ~= nil and Map.GetPlot( iX1, iY1 ) ~= nil and Map.GetPlot( iX2, iY2 ) ~= nil and IsTeammate( iSetter ) then
+				ShowArrow( iX1, iY1, iX2, iY2, iSetter );
+			end
+		end
 	end
 end
 Events.GameMessageChat.Add( OnChat );
@@ -271,6 +688,7 @@ Events.SerialEventCityCreated.Add( OnCityCreated );
 
 -- A player who rejoins (or loads a running game) asks the teammates for their marks.
 local function OnGameInitComplete()
+	MovePanelUp();
 	if Game.GetElapsedGameTurns() > 0 then
 		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_REQUEST", "{SKP?}" );
 	end
@@ -280,26 +698,60 @@ Events.SequenceGameInitComplete.Add( OnGameInitComplete );
 Events.SerialEventEnterCityScreen.Add( function() HighlightAllMarks( false ); end );
 Events.SerialEventExitCityScreen.Add( function() HighlightAllMarks( true ); end );
 
+-- G goes down: remember the tile. G comes up: same tile -> TapTile, another tile -> DrawArrow.
+-- Holding the key repeats KeyDown; only the first one starts the drag. If a KeyUp is ever missed (focus lost while
+-- G was held), the next press only ends the old drag, and the press after that works normally.
 local function InputHandler( uiMsg, wParam, lParam )
 	if wParam ~= Keys.G then
 		return false;
 	end
 	if uiMsg == KeyEvents.KeyUp then
-		bKeyHeld = false;
+		if bKeyHeld then
+			bKeyHeld = false;
+			HidePreview();
+			local pStart = pDragStart;
+			pDragStart = nil;
+			local pEnd = Map.GetPlot( UI.GetMouseOverHex() );
+			if pStart ~= nil and pEnd ~= nil then
+				if pStart:GetX() == pEnd:GetX() and pStart:GetY() == pEnd:GetY() then
+					TapTile( pStart );
+				else
+					DrawArrow( pStart, pEnd );
+				end
+			end
+		end
 		return false;
 	end
 	-- Plain G only: Ctrl+G is the grid toggle (InGame.lua)
 	if uiMsg == KeyEvents.KeyDown and not UIManager:GetControl() and not UIManager:GetAlt() and not UIManager:GetShift() then
-		-- Holding the key repeats KeyDown; only the first one steps the cycle.
 		if not bKeyHeld then
 			bKeyHeld = true;
-			local pPlot = Map.GetPlot( UI.GetMouseOverHex() );
-			if pPlot ~= nil then
-				CycleMark( pPlot );
-			end
+			pDragStart = Map.GetPlot( UI.GetMouseOverHex() );
 		end
 		return true;
 	end
 	return false;
 end
 ContextPtr:SetInputHandler( InputHandler );
+
+-- While G is held, the preview arrow follows the mouse from tile to tile.
+ContextPtr:SetUpdate( function()
+	if not bKeyHeld or pDragStart == nil then
+		return;
+	end
+	local pPlot = Map.GetPlot( UI.GetMouseOverHex() );
+	if pPlot == nil then
+		return;
+	end
+	local iX, iY = pPlot:GetX(), pPlot:GetY();
+	local sEnd = GetKey( iX, iY );
+	if sEnd == sPreviewEnd then
+		return;
+	end
+	HidePreview();
+	if ( iX ~= pDragStart:GetX() or iY ~= pDragStart:GetY() ) and not IsArrowTooLong( pDragStart:GetX(), pDragStart:GetY(), iX, iY ) then
+		tPreview = BuildGraphic( pDragStart:GetX(), pDragStart:GetY(), iX, iY, Game.GetActivePlayer(), ARROW_PREVIEW_ALPHA );
+	end
+	sPreviewEnd = sEnd;
+end );
+RefreshPanel();

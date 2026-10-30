@@ -6,7 +6,7 @@
 
 	<!-- One line: name on the left, count right-aligned in its own column -->
 	<Instance Name="InfoLine" >
-		<Container ID="Root" Anchor="L,T" Size="360,26" >
+		<Container ID="Root" Anchor="L,T" Size="485,26" >
 			<Label ID="NameLabel" Anchor="L,C" Offset="0,0" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="" />
 			<Label ID="CountLabel" Anchor="R,C" Offset="20,0" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="" />
 		</Container>
@@ -14,10 +14,10 @@
 
 	<!-- Dropdown title: click to collapse or expand the SectionBody below it -->
 	<Instance Name="SectionHeader" >
-		<Button ID="Root" Anchor="L,T" Size="360,28" >
+		<Button ID="Root" Anchor="L,T" Size="485,28" >
 			<ShowOnMouseOver>
-				<AlphaAnim Anchor="C,C" Size="360,28" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
-					<Grid Anchor="C,C" Size="360,28" Offset="0,0" Padding="0,0" Style="Grid9FrameTurnsHL"/>
+				<AlphaAnim Anchor="C,C" Size="485,28" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
+					<Grid Anchor="C,C" Size="485,28" Offset="0,0" Padding="0,0" Style="Grid9FrameTurnsHL"/>
 				</AlphaAnim>
 			</ShowOnMouseOver>
 			<Label ID="TitleLabel" Anchor="L,C" Offset="0,0" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="" />
@@ -29,10 +29,10 @@
 	</Instance>
 
 	<Instance Name="SectionGap" >
-		<Box ID="Root" Anchor="L,T" Size="360,14" Color="0,0,0,0" />
+		<Box ID="Root" Anchor="L,T" Size="485,14" Color="0,0,0,0" />
 	</Instance>
 
-	<Grid Size="460,600" Anchor="C,C" Offset="0,0" Padding="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
+	<Grid Size="585,720" Anchor="C,C" Offset="0,0" Padding="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
 
 		<!-- Side treatments -->
 		<Box Style="MenuLeftSideTreatment"/>
@@ -42,10 +42,10 @@
 
 		<Label Anchor="C,T" Offset="0,20" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="Map Info" />
 
-		<ScrollPanel Anchor="C,T" Size="380,430" Offset="0,64" Vertical="1" ID="ScrollPanel" >
+		<ScrollPanel Anchor="C,T" Size="505,550" Offset="0,64" Vertical="1" ID="ScrollPanel" >
 			<Stack ID="InfoStack" Anchor="L,T" Padding="0" StackGrowth="Bottom">
 			</Stack>
-			<ScrollBar  Offset="0,18" Anchor="R,T" AnchorSide="O,I" Style="VertSlider" Length="394" />
+			<ScrollBar  Offset="0,18" Anchor="R,T" AnchorSide="O,I" Style="VertSlider" Length="514" />
 			<UpButton   Offset="0,0"  Anchor="R,T" AnchorSide="O,I" Style="ScrollBarUp" />
 			<DownButton Offset="0,1"  Anchor="R,B" AnchorSide="O,I" Style="ScrollBarDown" />
 		</ScrollPanel>

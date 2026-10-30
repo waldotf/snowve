@@ -22,6 +22,15 @@ The main XML files to use as a reference for the current implementations are `Ov
 
 If a change is made, please update the documentation of the feature in the CIV5Units_Mongol.
 
+## Player docs: keep docs/Civilizations.md, docs/Policies.md and docs/Religion.md in sync
+
+These three files tell players what is in the game: each civilization's leader, unique ability, units, buildings and improvements; each policy and tenet with its requirements and effect; each belief with its effect. They were audited on 2026-10-26 against the game's compiled database. When a change adds, removes, renames or rebalances a civilization, a policy or a belief, update its entry in the same commit:
+
+- Word the effect like the in-game text (the help text in `Override/CIV5Units_Mongol.xml`), converted to the file's style: `[ICON_*]` tags become the `<img alt="...">` tags the file already uses, other markup (`[COLOR_*]`, `[NEWLINE]`) is removed.
+- Keep each file's layout. Civilizations: alphabetical, each with a Table of Contents link (GitHub anchor), and `(Replaces: X)` on unique units, buildings and improvements. Policies: under the branch, with the `(POLICY_X)` type and, for tenets, `(Tier N)` from `Level`. Religion: under its kind (Pantheon, Follower, Founder, Enhancer, Reformation), heading `#### **Name** (BELIEF_X)`; follower buildings list the Faith cost on Quick speed as the game shows it (`FaithCost` * 67 / 100, rounded down to a multiple of 10).
+- If the change needs the DLL rebuild, say so in the entry (see Rite of Spring in Religion.md).
+- To re-audit: after the game has loaded the mod once, the cache folder (`Documents/My Games/Sid Meier's Civilization 5/cache`) holds `Civ5DebugDatabase.db` (all tables as the game sees them) and `Localization-Merged.db` (texts, table `LocalizedText`). Compare the docs against those, and against the repo for anything changed since the last game start.
+
 ## Working with new wonder/unit art (DDS pipeline)
 
 Art for wonders lives in `UI/Wonders/*.dds` and is wired up through `IconTextureAtlases` (one row per icon size, `Atlas` name referenced by the building's `IconAtlas` field) plus the building's `WonderSplashImage` field. A new wonder needs 5 icon sizes (256/128/80/64/45) and 1 splash image.
@@ -72,7 +81,7 @@ A `UNIT_BOROBUDUR_MISSIONARY` / `UNITCLASS_BOROBUDUR_MISSIONARY` row that left `
 
 Before assuming a one-off triggered effect (grant a free unit, change a building count, etc, tied to a specific belief/policy/event) needs a C++ change, check UI/prophetreplace.lua first. The DLL already fires a good number of Lua hooks via LuaSupport::CallHook (search CvReligionClasses.cpp, CvPlayer.cpp etc for CallHook calls to see what is available - ReligionFounded, PantheonFounded, ReligionEnhanced, ReformationAdded, PlayerAdoptPolicy, CityConstructed, and more), and this mod already has a live, loaded Lua file (UI/prophetreplace.lua) full of GameEvents.<HookName>.Add(function) listeners implementing exactly this kind of thing (e.g. Piety_AddHolyCityFoodOnFound listens to GameEvents.ReligionFounded). Adding a new function + GameEvents.<HookName>.Add(...) call to this file requires no DLL rebuild and takes effect immediately.
 
-Useful proven patterns already in this file: GameInfoTypes["SOME_TYPE"] resolves any Type string (BUILDING_/POLICY_/BELIEF_/UNIT_/etc, from any DB table) to its integer ID. player:InitUnit(unitTypeID, x, y) spawns a free unit (see also UI/Civilizations/tibet_prophet.lua and UI/snowveutilities.lua for other InitUnit usages). player:Cities() iterates a player's cities; city:IsHolyCityAnyReligion() finds the Holy City. Game.GetHolyCityForReligion(eReligion, ePlayer) is also exposed from CvLuaGame.cpp as an alternative way to get the Holy City directly.
+Useful proven patterns already in this file: GameInfoTypes["SOME_TYPE"] resolves any Type string (BUILDING_/POLICY_/BELIEF_/UNIT_/etc, from any DB table) to its integer ID. player:InitUnit(unitTypeID, x, y) spawns a free unit. Never call InitUnit (or change units at all) from an `Events.*` UI event such as SerialEventUnitCreated: those run on each client's UI thread and desync multiplayer. To give a civ its own version of a unit however it is created, add a row to Civilization_UnitTypeSwaps (Override/CIV5Units.xml, read by CvPlayer::GetSwappedUnitType in the DLL). player:Cities() iterates a player's cities; city:IsHolyCityAnyReligion() finds the Holy City. Game.GetHolyCityForReligion(eReligion, ePlayer) is also exposed from CvLuaGame.cpp as an alternative way to get the Holy City directly.
 
 This file uses CRLF line endings like the XML files - edit it the same byte-exact, CRLF-preserving way (see the XML editing note above), and there is no local Lua interpreter in the cloud sandbox to syntax-check with (apt/pip installs for a lua5.1 interpreter are blocked by the sandbox's egress allowlist) - verify new code by closely mirroring an existing, already-working function's structure/style rather than by execution, and do a manual balanced block-keyword check (function/if/for/while/do vs end counts, paren/bracket counts) before considering it done.
 
@@ -141,6 +150,67 @@ check** -- it reads as coverage. Add a fixture whenever you add a check.
   a live hard error; that was wrong. Check for an enclosing `/* */` before trusting a
   `#define` in `_Defines.h`. lint_cpp.py now does this itself and reports it as a WARN.
 
+## Declared but never defined: `CvPlot::getOwningCity` (link error)
+
+`CvPlot.h` declares `CvCity* getOwningCity() const`, but stock Firaxis never defined it, so any
+call compiles cleanly and then fails at link with LNK2001/LNK2019 "unresolved external symbol
+CvPlot::getOwningCity". This has broken the build twice (b078593c Quebec borders, 4f21b4d7 the
+Cabane's Lumbermill check). Use `getWorkingCity()`, which returns the city a tile belongs to.
+More generally, when calling a CvPlot/CvCity/CvPlayer method you haven't used before, grep its
+.cpp for the definition (`CvPlot::name(`), not just the header, before relying on it.
+
+## Porting a Lua dummy building to the DLL: keep the table's semantics
+
+A Lua effect that just sets a dummy building's count (`SetNumRealBuilding`) keeps the real effect
+in that building's XML rows, so the port has to reproduce exactly what those rows do. Find every
+table the building appears in and read each one's header, which can be hundreds of lines above
+the row. Rows from different tables look the same (BuildingType / YieldType / Yield): in
+`Building_YieldChanges` the Yield is a flat amount, in `Building_YieldModifiers` it is a percent
+on the city's yield, and the `...Global` and per-resource tables apply elsewhere again. The
+science penalty (cbbfde39) was ported as a flat -1 Science per extra city, when its row sat in
+`Building_YieldModifiers` and meant -1%; it is now a modifier in
+`CvCity::getBaseYieldRateModifier` with its own tooltip line. Write the unit (flat, %, per what)
+in the define's XML comment and the function comment, and check the in-game tooltip number
+against the old building's before calling the port done.
+
+## DLL builds in CI (.gitlab-ci.yml)
+
+A push to `snowve-dev` that touches `CvGameCoreDLL_Expansion2/` is built by GitLab CI on a self-hosted
+Windows runner (tag `civ5-dll`, VS2008 `vcbuild` on the `.vcproj`), which commits the new
+`CvGameCore_Expansion2.dll`/`.pdb` back to `snowve-dev` as `recompile dll` and uploads the PDB to Sentry.
+So a DLL source change needs no hand-built DLL in the same commit; pull before committing on top of
+it. Setup and details: `docs/building-the-dll.md`, "CI pipeline".
+
+## Committing
+
+- **Commit finished changes without waiting to be asked.** Once a change to the mod (XML,
+  Lua, DLL, art, docs, these notes) is done and the relevant `tests/` checkers pass, commit
+  it, following the rules below. Don't leave it in the working tree for a go-ahead. Leave
+  out only what the user says not to commit, such as release notes drafts (`9.0.0.md` was
+  kept out of the repo on request). Nothing is pushed: pushing is still the user's call.
+- **One commit per change.** A fix, a feature, a doc update -- each lands on its own rather
+  than batched with unrelated work, so a bad change can be reverted by itself and `git log`
+  reads as a list of decisions.
+- **Amend while iterating; don't stack fixes.** If what you have in hand corrects or
+  continues a commit that is not yet on the remote, amend that commit instead of piling
+  another on top. `git log --oneline @{u}..HEAD` (here, `origin/snowve-dev..HEAD`) lists what
+  is still local and therefore safe to amend; anything already pushed gets a new commit.
+  "Fix the icon size", "actually fix it" and "fix it properly" should have been one commit.
+- **Put the work in the message.** The subject is the change in one line. The body says what
+  was wrong, what was changed, and anything the next reader would otherwise have to
+  rediscover: a value that was measured rather than guessed, a format constraint, a
+  deliberate omission, a thing that was tried and did not work. Little else in this repo
+  explains itself -- the XML is 300k lines of rows and the DLL is a 13MB fork -- so the
+  commit message is where the reasoning lives.
+- Every git call from the Linux mount needs `-c core.autocrlf=true` (see the next section),
+  and each one leaves `.git/*.lock` and `.git/objects/tmp_obj_*` behind unless deletion has
+  been granted for the folder. Clear them after committing, or the next git command -- yours
+  or the user's -- fails with `File exists`.
+- The Linux mount has no git identity, so `commit-tree` fails with "Author identity unknown".
+  Commit as the repo owner by exporting `GIT_AUTHOR_NAME`/`GIT_COMMITTER_NAME="Graeme Yeates"`
+  and `GIT_AUTHOR_EMAIL`/`GIT_COMMITTER_EMAIL="megawac@gmail.com"` for that command, as the
+  existing history does; the `Co-Authored-By` trailer marks Claude's part.
+
 ## Don't panic at `git diff` through the Cowork Linux mount
 
 `git diff` from the Linux mount reports whole-file rewrites (e.g. `Override/CIV5Units.xml`
@@ -175,18 +245,30 @@ is replaced by the Streamer Panel: three lines showing the active player's polic
 with pick counts ("Tradition 3, Liberty 2") and their beliefs by name. It is a port of the
 ffa branch's panel (`Lua/tmp/ui/MiniMapPanel/MiniMapPanel.*.ignore` on `origin/ffa`), minus
 the open/close button, with hover tooltips added (policy names, belief descriptions).
+Shown or hidden by the "Streamer Panel" checkbox in the map options panel (`UI/MiniMapPanel.*`,
+`LuaEvents.StreamerPanelToggled`), saved as `bEnabledStreamerPanel` in the `SnowveData` user data, on
+unless switched off. It used to be an open/close button in the column beside the minimap.
 
 - Counts only include policies that have a `PolicyBranchType`, so openers, finishers and
   every `POLICY_DUMMY_*` are not counted. Finishers are still named in the tooltip.
 - It refreshes on `Events.SerialEventGameDataDirty`, which fires constantly, so
   `UpdateStreamerPanel` compares a signature of the text and only touches controls on a change.
 - Turn status per player is still shown by the scoreboard (`UI/UI/MPList.lua`).
+- Turn timer speed button (`TimerSpeedButton`): a plain `TextButton` (hover = `MouseOverStyle="SoftShadow"`) in the
+  middle of the timer circle, the last child of `EndTurnTimerButton` so it draws on top and takes clicks before it.
+  Hidden without a turn timer, or when the "Timer Speed Button" map option is off (`UI/MiniMapPanel.*`,
+  `LuaEvents.TimerSpeedButtonToggled`, saved as `bEnabledTimerSpeedButton` in `SnowveData`, on unless switched off). The host
+  clicks to cycle 1x, 1.5x, 2x, 4x, 8x, 16x; it is disabled for everyone else. The click is
+  `Network.SendGiftUnit(-1, -9)`, applied on every client in `CvDllNetMessageHandler::ResponseGiftUnit`
+  (like pause -7 and reset -1). `CvGame::doTurn` puts it back to 1x each turn. The DLL cannot tell who
+  the host is, so only the UI enforces host-only. Needs a DLL rebuild.
 
 ## City spot marks (UI/SnowveSettlePlans.lua + .xml)
 
 G on the tile under the mouse cycles its mark, one step per press: a city spot for you, then for each living
-teammate (player ID order), then no mark. A press on a teammate's mark continues from its current target and
-makes you the setter. The big civ symbol is the target; the setter's is drawn small (32px) in the bottom left
+teammate (player ID order), then no mark. A press on a mark a teammate set clears it; the next press starts your own
+cycle, so you are always the setter of a mark you cycle. The tooltip hint (`HINT_NEXT` / `HINT_CLEAR`) is
+picked per viewer. The big civ symbol is the target; the setter's is drawn small (32px) in the bottom left
 corner when it differs. The limit counts marks you set. Chat codes carry setter and target: `{SKP+x,y,t}`,
 sync entries `x,y,s,t` (old `{SKP+x,y}` / `x,y,s` still read as the setter's own).
 Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header lists the chat codes.
@@ -197,6 +279,24 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   (EUI ships only `DiploCorner.xml` and uses the BNW Lua) whose `OnChat` returns early for lines
   containing `{SKP`. If EUI or BNW ever change `DiploCorner.lua`, re-copy it and redo that one edit.
 - Limit: 40 marks per player (`MAX_OWN_MARKS`), checked only by the player who sets a mark.
+- Arrows: hold G, drag, release on another tile. Built from dots in world space (`GetArrowDots`): a shaft every
+  1/5 hex (`ARROW_DOTS_PER_HEX`) and a triangle head filled with denser dots, so the head lines up with the shaft under the tilted
+  camera (a rotated head texture would not: the UI cannot rotate images and the screen angle is not the world
+  angle). Each dot is a dark disc (`ArrowShadowStore`) under a player-colored one (`ArrowFillStore`), both
+  inside `MarkStore` so they hide with it and draw under the mark icons. Texture `UI/Art/SnowveArrowDot.dds`
+  (64x32, DC45-style header). About 35 dots (70 anchors) for a 4-hex arrow, pooled and reused; 4 arrows per
+  player, at most 6 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; longer ones from chat are ignored). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
+  elsewhere it steps the mark cycle. Codes `{SKP>...}`, `{SKP<...}`, sync `{SKP#...}`; `{SKP*p}` clears both.
+- Player Indicators panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), a header row (title, then
+  column icons from `UI/Art/SnowvePanelIcons.dds`: city spot at 0,0, arrow at 32,0) and one row per player of
+  the team (you first, then living teammates, then anyone else who still has marks or arrows) with a city spot
+  count, an arrow count and a Clear button that clears all of
+  that player's marks for the team (`{SKP*p}`). Rows are built once per player and only hidden, never
+  destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Player
+  Indicators panel" checkbox in the map options panel (`UI/MiniMapPanel.*`, `LuaEvents.SnowveSettlePlanPanelToggled`;
+  a sixth button in the minimap column stuck out above the minimap with the turn timer on), saved as
+  `bEnabledSettlePlanPanel` in the `SnowveData` user data, on unless switched off. Hidden with no marks and
+  in the city screen.
 - Highlights: two styles in `UI/Highlights.xml`: `SnowveSettlePlan` (HexContour, width .35, gold
   231,213,0 = COLOR_YIELD_GOLD) and `SnowveSettlePlanFill` (FilledHex, white at alpha 26 = ~10%). That file is
   a copy of EUI's `Core/Highlights.xml` (from `UI_bc1_xits`, a superset of the base game's) plus those styles;
@@ -210,4 +310,64 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   with any modifier (`Override/CIV5Controls.xml`). G used to toggle the hex grid (hard-coded in `UI/InGame.lua`);
   that is now Ctrl+G. G is hard-wired, not a Snowve hotkey-screen action, so a player who rebinds an action
   to plain G loses it to this context.
-- Text keys `TXT_KEY_SNOWVE_SETTLE_PLAN_*` in `Override/CIV5Units_Mongol.xml`. Loaded from `UI/InGame.lua`.
+- Text keys `TXT_KEY_SNOWVE_SETTLE_PLAN_*` in `Override/CIV5Units_Mongol.xml`.
+- Layer: loaded from `UI/InGame.xml` (copy of the BNW file; EUI ships none) inside `WorldViewControls`, right
+  after `ResourceIconManager`, so marks draw over yield/resource icons and under unit flags, city banners,
+  panels, chat and popups, and hide with the world view (e.g. diplomacy leader screens). `LoadNewContext` from
+  `InGame.lua` would make it the last child of InGame, drawn over every panel. Draw order is child order.
+  The Player Indicators panel can't stay at that layer (WorldView's panels drew over it), so `MovePanelUp`
+  `ChangeParent`s `SpotPanel` into the `SnowvePanels` container that `UI/InGame.xml` declares right after
+  WorldView: over the HUD panels, under popups and the top bar. The container is declared after this context,
+  so the lookup runs on first use (RefreshPanel, SequenceGameInitComplete), not while the file loads.
+
+## Turn-0 settler move confirmation (UI/SnowveSettlerConfirm.lua + .xml, CvGame.cpp)
+
+"Lobotomite insurance": on turn 0 (`getElapsedGameTurns() == 0`), while the owner has not founded a city,
+moving a settler (any `isFound()` unit) opens a Yes/Cancel popup instead of moving. Yes (or Enter) sends the same
+move; Cancel (or Esc) drops it. From turn 1, or once a city exists, nothing changes.
+
+- The check is in `CvGame::selectionListGameNetMessage`, the local function every UI move goes through (right-click,
+  Move mode, swaps) before `gDLL->sendPushMission`. For `PUSH_MISSION` + `MISSION_MOVE_TO` or `SWAP_UNITS` it calls
+  `GameEvents.SettlerMoveNeedsConfirm( eMessage, iData2, iData3, iData4, iFlags, bAlt, bShift )` (CallTestAny) and
+  returns without sending if a listener returns true. With no listener, the move goes through as before.
+- **Don't override `WorldView.lua` for this** (Ashwin, 2026-10-26): players may run their own version of it.
+- The popup context (loaded from `UI/InGame.lua`) returns true, and on Yes calls
+  `Game.SelectionListGameNetMessage( ..., bShift, true )`; the 8th argument `bSettlerMoveConfirmed` skips the check.
+  Nothing goes to the network before Yes, so it cannot desync in multiplayer. Needs a DLL rebuild.
+- Text keys `TXT_KEY_SNOWVE_SETTLER_MOVE_*` in `Override/CIV5Units_Mongol.xml`.
+
+## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
+
+The Map button in `UI/MiniMapPanel.xml` is a plain `<Button Size="45.45" Texture=...>` with
+EUI's DC45 layout, the same as EUI's DiploCorner buttons and `Art/DC45_ResetTurnTimerButtonImage.dds`: 45x180
+uncompressed BGRA, four 45px states stacked top to bottom (normal, hover = purple disc, pressed, disabled), and
+a 128-byte header copied byte-for-byte from EUI's `Art2/DC45_Generic.dds` (flags 0x100F, pitch 180, caps
+0x1000, no mipmaps). The empty gold-rim disc for each state was rebuilt from the per-pixel median of EUI's
+nine DC45 icons (icon pixels left out); each glyph is drawn at 8x and downscaled onto all four states with a
+soft drop shadow. They live in `UI/Art/` because `UI` is one of the package's GameplaySkin directories.
+The hover description is the button's ToolTip: a gold title line, then one sentence.
+`UI/Art/DC45_SnowveHotkeys.dds` (keycaps) and `DC45_SnowveSpots.dds` are currently unused: the hotkey manager is
+a text button and the Player Indicators toggle a checkbox in the map options panel, so the strategic view toggle
+keeps its slot beside the minimap and the column stays under the top of the minimap frame.
+
+## Splash paintings: loading screen and main menu background (UI/Backgrounds/)
+
+Eight painted splash screens, each in two sizes, all DXT1 with no mipmaps and a header copied byte-for-byte from
+`UI/Art/Snowve_DoM.dds` (only width, height and linear size differ):
+- `Snowve_Load_*.dds`, 1440x1080: the loading screen's 4:3 image area. `UI/LoadScreen.lua` is a copy of EUI's
+  `GameSetup/LoadScreen.lua` whose only change is `GetDawnOfManImage`: a civ whose `DawnOfManImage` is the blank
+  `Snowve_DoM.dds` (every civ since 1de001b4) or missing gets a random one. A civ given real Dawn of Man art keeps it.
+  Re-copy the file if EUI changes its LoadScreen.lua and redo that edit.
+- `Snowve_Lobby_*.dds`, 1920x1200: the front end's `AtlasLogo` (main menu and lobbies). `Mods/No Quitters Mod (v 11)/FrontEnd.lua`
+  cycles them with `ww1_tank.dds`, starting on a random one and moving on every 30 seconds (`BACKGROUND_SECONDS`),
+  with a 1.4 second crossfade (`FADE_SECONDS`): the next one fades in on `AtlasLogoNext` over `AtlasLogo`, then AtlasLogo
+  takes its texture. `AtlasLogoNext` is the one addition in `Mods/No Quitters Mod (v 11)/FrontEnd.xml`, a copy of the base
+  game's `Assets/UI/FrontEnd/FrontEnd.xml` (EUI ships none); re-copy it if the base file ever changes.
+  Left/Right arrows on the main menu step back/forward (finishing any fade in progress): `MainMenu.lua` in the same
+  folder is a copy of the base game's with an input handler appended that sends `LuaEvents.SnowveFrontEndBackgroundStep`.
+  Each front end screen is a popup that takes its own keys, so a screen only steps the background if its own
+  InputHandler sends that event: the main menu, the server browser (`Lobby.lua` beside it, a copy of the base game's)
+  and the staging room (`UI/StagingRoom.lua`). The staging room only does it while `ChatEntry` (which keeps focus) is
+  empty, and the browser while `ConnectIPEdit` is, so the arrows still move the cursor in typed text.
+To add one, crop the source to each aspect, encode DXT1 and copy the header from an existing file, then add its name
+to `LOAD_SPLASHES` and `BACKGROUNDS`.

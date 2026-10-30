@@ -210,6 +210,7 @@ public:
 	int getGeneralProductionModifiers(_In_opt_ CvString* toolTipSink = NULL) const;
 	int getProductionModifier(UnitTypes eUnit, _In_opt_ CvString* toolTipSink = NULL) const;
 	int getProductionModifier(BuildingTypes eBuilding, _In_opt_ CvString* toolTipSink = NULL) const;
+	int GetReligionWonderProductionModifier(BuildingTypes eBuilding) const;
 	int getProductionModifier(ProjectTypes eProject, _In_opt_ CvString* toolTipSink = NULL) const;
 	int getProductionModifier(SpecialistTypes eSpecialist, _In_opt_ CvString* toolTipSink = NULL) const;
 	int getProductionModifier(ProcessTypes eProcess, _In_opt_ CvString* toolTipSink = NULL) const;
@@ -242,6 +243,8 @@ public:
 	void processSpecialist(SpecialistTypes eSpecialist, int iChange);
 
 	void UpdateReligion(ReligionTypes eNewMajority);
+	void GetReligionYieldsTimes100(int* aiYields);
+	int GetReligionFoodKeptPercent() const;
 
 	int GetCultureFromSpecialist(SpecialistTypes eSpecialist) const;
 
@@ -272,6 +275,7 @@ public:
 	int foodConsumption(bool bNoAngry = false, int iExtra = 0) const;
 	int foodDifference(bool bBottom = true) const;
 	int foodDifferenceTimes100(bool bBottom = true, CvString* toolTipSink = NULL) const;
+	int getGrowthModifier(CvString* toolTipSink = NULL, int* piReligionMod = NULL) const;
 	int growthThreshold() const;
 
 	int productionLeft() const;
@@ -364,6 +368,7 @@ public:
 
 	int getJONSCulturePerTurn() const;
 	int getJONSCulturePerTurnTimes100() const;
+	int getJONSCultureModifier() const;
 
 	int GetBaseJONSCulturePerTurn() const;
 
@@ -379,6 +384,13 @@ public:
 	int GetJONSCulturePerTurnFromGreatWorks() const;
 
 	int GetJONSCulturePerTurnFromTraits() const;
+	int GetBorderTraitYield(YieldTypes eIndex) const;
+	int GetGoldSpentTraitYield(YieldTypes eIndex) const;
+	int GetEmpireSizeYieldPenalty(YieldTypes eIndex) const;
+	void DoGoldSpentTraitYields(int iGoldSpent);
+	bool IsTouchingForeignBorder() const;
+	bool IsTouchingOwnCityBorder() const;
+	void UpdateBorderFlags();
 
 	int GetJONSCulturePerTurnFromReligion() const;
 	void ChangeJONSCulturePerTurnFromReligion(int iChange);
@@ -506,6 +518,10 @@ public:
 	void DoAnnex();
 
 	int GetLocalHappiness() const;
+	int GetUncappedLocalHappiness() const;
+	int GetLocalHappinessCap() const;
+	int GetLocalHappinessFromReligion() const;
+	int GetNumNationalWonders() const;
 	int GetHappinessFromBuildings() const;
 	int GetBaseHappinessFromBuildings() const;
 	void ChangeBaseHappinessFromBuildings(int iChange);
@@ -926,6 +942,15 @@ protected:
 	FAutoVariable<bool, CvCity> m_bOccupied;
 	FAutoVariable<bool, CvCity> m_bPuppet;
 	bool m_bIgnoreCityForHappiness;
+	// Gold spent on this city since its owner's trait last paid out for it, always below the payout step (Quebec)
+	int m_iGoldSpentTowardsTraitYields;
+	// Yield per turn this city has earned for good from Gold invested in it (Quebec)
+	int m_aiGoldSpentTraitYield[NUM_YIELD_TYPES];
+	// Whether any tile this city owns sits next to another major civ's territory, and whether any sits
+	// next to another of this player's cities. Worked out once a turn in doTurn, so both lag a border
+	// change by a turn. A city can be touching both at once.
+	bool m_bTouchingForeignBorder;
+	bool m_bTouchingOwnCityBorder;
 	FAutoVariable<bool, CvCity> m_bEverCapital;
 	FAutoVariable<bool, CvCity> m_bIndustrialRouteToCapital;
 	FAutoVariable<bool, CvCity> m_bFeatureSurrounded;

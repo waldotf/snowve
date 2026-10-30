@@ -7788,7 +7788,7 @@ void CvMinorCivAI::DoBuyout(PlayerTypes eMajor)
 
 	// Pay the cost
 	const int iBuyoutCost = GetBuyoutCost(eMajor);
-	GET_PLAYER(eMajor).GetTreasury()->LogExpenditure(GetPlayer()->GetMinorCivAI()->GetNamesListAsString(0), iBuyoutCost,6);
+	GET_PLAYER(eMajor).GetTreasury()->DoExpenditure(GetPlayer()->GetMinorCivAI()->GetNamesListAsString(0), iBuyoutCost,6);
 	GET_PLAYER(eMajor).GetTreasury()->ChangeGold(-iBuyoutCost);
 
 	int iNumUnits = 0;
@@ -8899,7 +8899,7 @@ void CvMinorCivAI::DoGoldGiftFromMajor(PlayerTypes ePlayer, int iGold)
 	{
 		int iFriendshipChange = GetFriendshipFromGoldGift(ePlayer, iGold);
 		if(iFriendshipChange > 0)
-			GET_PLAYER(ePlayer).GetTreasury()->LogExpenditure(GetPlayer()->GetMinorCivAI()->GetNamesListAsString(0), iGold,4);
+			GET_PLAYER(ePlayer).GetTreasury()->DoExpenditure(GetPlayer()->GetMinorCivAI()->GetNamesListAsString(0), iGold,4);
 
 		GET_PLAYER(ePlayer).GetTreasury()->ChangeGold(-iGold);
 		
@@ -8976,7 +8976,7 @@ void CvMinorCivAI::DoFaithGiftFromMajor(PlayerTypes ePlayer, int iFaith)
 
 		// GJS: not sure what this part here does, but I am going to skip it for now.
 		//if(iFriendshipChange > 0)
-			//GET_PLAYER(ePlayer).GetTreasury()->LogExpenditure(GetPlayer()->GetMinorCivAI()->GetNamesListAsString(0), iGold,4);
+			//GET_PLAYER(ePlayer).GetTreasury()->DoExpenditure(GetPlayer()->GetMinorCivAI()->GetNamesListAsString(0), iGold,4);
 
 		GET_PLAYER(ePlayer).ChangeFaith(-iFaith);
 		
@@ -9154,7 +9154,7 @@ void CvMinorCivAI::DoTileImprovementGiftFromMajor(PlayerTypes eMajor, int iPlotX
 	gDLL->GameplayDoFX(pDllPlot.get());
 
 	const int iCost = GetGiftTileImprovementCost(eMajor);
-	GET_PLAYER(eMajor).GetTreasury()->LogExpenditure(GetPlayer()->GetMinorCivAI()->GetNamesListAsString(0), iCost,5);
+	GET_PLAYER(eMajor).GetTreasury()->DoExpenditure(GetPlayer()->GetMinorCivAI()->GetNamesListAsString(0), iCost,5);
 	pPlayer->GetTreasury()->ChangeGold(-iCost);
 }
 

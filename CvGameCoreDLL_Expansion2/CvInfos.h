@@ -520,6 +520,7 @@ public:
 
 	bool isNoLimit() const;
 	bool isMonument() const;
+	bool isCountsAsNationalWonder() const;
 
 	// Arrays
 	int getVictoryThreshold(int i) const;
@@ -535,6 +536,7 @@ protected:
 
 	bool m_bNoLimit;
 	bool m_bMonument;
+	bool m_bCountsAsNationalWonder;
 
 	// Arrays
 	int* m_piVictoryThreshold;
@@ -633,6 +635,11 @@ public:
 	int getCivilizationFreeUnitsClass(int i) const;
 	int getCivilizationFreeUnitsDefaultUnitAI(int i) const;
 
+	// Civilization_UnitTypeSwaps: the unit this civ gets instead of eUnit, or NO_UNIT
+	UnitTypes GetUnitTypeSwap(UnitTypes eUnit) const;
+	// the unit another civ gets instead of this civ's eUnit (rows with OthersRevert), or NO_UNIT
+	UnitTypes GetUnitTypeSwapRevert(UnitTypes eUnit) const;
+
 	bool isLeaders(int i) const;
 	bool isCivilizationFreeBuildingClass(int i) const;
 	bool isCivilizationFreeTechs(int i) const;
@@ -689,6 +696,9 @@ protected:
 
 	std::vector<bool> m_CivilizationBuildingOverridden;
 	std::vector<bool> m_CivilizationUnitOverridden;
+
+	std::vector< std::pair<UnitTypes, UnitTypes> > m_aUnitTypeSwaps;			// (original, this civ's unit)
+	std::vector< std::pair<UnitTypes, UnitTypes> > m_aUnitTypeSwapsReverted;	// the rows other civs turn back
 
 private:
 	CvCivilizationInfo(const CvCivilizationInfo&);
@@ -1621,6 +1631,12 @@ public:
 	int getDefenseModifier() const;
 	int getInfluenceCost() const;
 
+	// Attrition: damage a unit ending its turn on this terrain takes, mirroring CvFeatureInfo::getTurnDamage.
+	// Optionally switched off once a tech is in, and/or gated behind a game option.
+	int getTurnDamage() const;
+	TechTypes getTurnDamageObsoleteTech() const;
+	const char* getTurnDamageGameOption() const;
+
 	bool isWater() const;
 	bool isImpassable() const;
 	bool isFound() const;
@@ -1649,6 +1665,9 @@ protected:
 	int m_iBuildModifier;
 	int m_iDefenseModifier;
 	int m_iInfluenceCost;
+	int m_iTurnDamage;
+	TechTypes m_eTurnDamageObsoleteTech;
+	CvString m_strTurnDamageGameOption;
 
 	bool m_bWater;
 	bool m_bImpassable;

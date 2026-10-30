@@ -3,6 +3,7 @@
 include( "IconSupport" );
 include( "SupportFunctions"  );
 include( "InstanceManager" );
+include( "ScoreVisibility" );	-- Snowve: hide other teams' scores like the scoreboard (UI/ScoreVisibility.lua)
 
 -- Domination Variables
 local g_DominationRowsIM = InstanceManager:new( "DominationRow", "RowStack", Controls.DominationStack );
@@ -710,7 +711,18 @@ function PopulateScoreScreen()
 		end
 	end
 	
-	table.sort(sortedPlayerList, function(a, b) return Players[b]:GetScore() < Players[a]:GetScore() end);
+	-- Snowve: while GAMEOPTION_HIDE_ENEMY_SCORES hides other teams (ScoreVisibility.lua), sort only the visible
+	-- players by score and list the hidden ones after them by player ID, so neither score nor ranking leaks.
+	local function GetSortScore( iPlayer )
+		return CanSeePlayerScore( iPlayer ) and Players[ iPlayer ]:GetScore() or -1;
+	end
+	table.sort(sortedPlayerList, function(a, b)
+		local iScoreA, iScoreB = GetSortScore( a ), GetSortScore( b );
+		if iScoreA ~= iScoreB then
+			return iScoreA > iScoreB;
+		end
+		return a < b;
+	end);
 	
 	for i, v in ipairs(sortedPlayerList) do	
 		local pPlayer = Players[v];
@@ -723,15 +735,25 @@ function PopulateScoreScreen()
 		SetCivLeader(pPlayer, 64, controlTable.Portrait);
 	
 		-- Set Civ Name
+		local bScoreVisible = CanSeePlayerScore( v );
 		SetCivName(pPlayer, i, controlTable.Score, PreGame.IsMultiplayerGame(), 730);
-		controlTable.Name:SetText(controlTable.Score:GetText());
+		local sName = controlTable.Score:GetText();
+		if not bScoreVisible then
+			-- no rank number for a hidden score: drop the "N." prefix SetCivName adds
+			sName = string.gsub( sName, "^%S+%.%s+", "" );
+		end
+		controlTable.Name:SetText(sName);
 		
 		-- Set Civ Icon
 		SetCivIcon(pPlayer, 64, controlTable.Icon, nil, controlTable.IconOut, not pPlayer:IsAlive(), 
 				   controlTable.CivIconBG, controlTable.CivIconShadow);
 		
-		-- Set Civ Score
-		controlTable.Score:SetText(pPlayer:GetScore());
+		-- Set Civ Score (hidden for other teams until the reveal turn, see ScoreVisibility.lua)
+		if bScoreVisible then
+			controlTable.Score:SetText(pPlayer:GetScore());
+		else
+			controlTable.Score:SetText("?");
+		end
 	end	
 	
 	Controls.ScoreStack:CalculateSize();

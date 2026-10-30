@@ -27,6 +27,13 @@ It grew out of real incidents in this repo:
      declaration-anywhere check passed it; the build failed. Declarations now
      only count where the code is live, and _Defines.h is read the way the
      compiler reads it.
+  5. `pLoopPlot->getOwningCity()` in CvCity::UpdateBorderFlags. CvPlot.h
+     declares getOwningCity (and getOwningCityID, updateOwningCity,
+     getOwningCityOverride, setOwningCityOverride) but nothing in the tree
+     ever defines them -- they are dead declarations left over from an
+     upstream merge. The call compiled and failed at link, which is the one
+     class of error that gets past both a reading of the header and every
+     check above.
 
 Usage:
     python3 tests/lint_cpp.py                  # whole DLL
@@ -733,10 +740,155 @@ def check_cpplint(files, ctx):
     return issues
 
 
+
+# A member function declaration inside a class body: one line, ends in `;`,
+# has a return type, and takes an argument list with no nested parens. Both
+# limits only cost findings. `(?!keyword)` keeps `return Foo(x);` inside an
+# inline body from reading as a declaration of Foo.
+MEMBER_DECL_RE = re.compile(
+    r"^[ \t]*(?:(?:virtual|static|explicit|inline|const|unsigned|signed)\s+)*"
+    r"(?!(?:" + _KEYWORDS + r")\b)"
+    r"[A-Za-z_][\w:]*(?:\s*<[^<>;{}]*>)?[\s*&]+"
+    r"(\w+)\s*\(([^;{}()]*)\)\s*(?:const\s*)?(=\s*0)?\s*;[ \t\r]*$",
+    re.M)
+
+# Not function names: `void operator delete(void*);` and friends.
+MEMBER_DECL_SKIP = frozenset(("operator", "delete", "new"))
+
+
+def _class_bodies(text):
+    """Yield (class name, body text, body start offset) for each `class CvX {`."""
+    for cm in re.finditer(r"\bclass\s+(Cv\w+)[^;{]*\{", text):
+        open_at = text.find("{", cm.start())
+        if open_at == -1:
+            continue
+        depth = 0
+        i = open_at
+        while i < len(text):
+            if text[i] == "{":
+                depth += 1
+            elif text[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            i += 1
+        yield cm.group(1), text[open_at:i], open_at
+
+
+def _opens_a_body(text, paren_at):
+    """True if the `(` at paren_at belongs to a definition rather than a call.
+
+    `CvPlot::getOwningCity()` can appear as an explicitly qualified *call*,
+    which must not be mistaken for the definition it is missing. A definition
+    reaches `{` before `;`, across a trailing `const` or a constructor's
+    initializer list.
+    """
+    depth = 0
+    i = paren_at
+    end = min(len(text), paren_at + 4000)
+    while i < end:
+        c = text[i]
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+            if depth == 0:
+                i += 1
+                break
+        i += 1
+    else:
+        return False
+    while i < end:
+        c = text[i]
+        if c == "{":
+            return True
+        if c == ";":
+            return False
+        i += 1
+    return False
+
+
+def _undefined_members(ctx):
+    """{name: (class, header, line)} for member functions nothing defines.
+
+    Only names declared in exactly one class in the whole tree are kept. A
+    name that several classes declare cannot be judged from a call site,
+    because `p->Reset()` says nothing about p's type, and a wrong FAIL is
+    worse than a missed one.
+    """
+    cached = getattr(ctx, "_undefined_members", None)
+    if cached is not None:
+        return cached
+
+    defined = set()
+    for text in ctx.stripped.values():
+        for m in re.finditer(r"\b\w+\s*::\s*(~?\w+)\s*\(", text):
+            if _opens_a_body(text, m.end() - 1):
+                defined.add(m.group(1))
+
+    owners = {}
+    site = {}
+    for path, text in ctx.stripped.items():
+        if not path.endswith((".h", ".hpp", ".inl")):
+            continue
+        for cls, body, offset in _class_bodies(text):
+            for m in MEMBER_DECL_RE.finditer(body):
+                name = m.group(1)
+                # A name starting with Cv is a type the regex mistook for a name.
+                if name in MEMBER_DECL_SKIP or name.startswith("Cv"):
+                    continue
+                # Pure virtuals are called through the base on purpose.
+                owners.setdefault(name, set()).add(
+                    "<pure>" if m.group(3) else cls)
+                site.setdefault(name, (path, line_of(text, offset + m.start())))
+
+    out = {}
+    for name, cls_set in owners.items():
+        if "<pure>" in cls_set or len(cls_set) != 1 or name in defined:
+            continue
+        path, line = site[name]
+        out[name] = (next(iter(cls_set)), path, line)
+    ctx._undefined_members = out
+    return out
+
+
+def check_undefined_member_calls(files, ctx):
+    """A call to a member function that is declared but never defined.
+
+    This is the `getOwningCity` bug: CvPlot.h declares it, nothing defines it,
+    so the call compiles and the DLL fails to link. Nothing else here catches
+    that -- the name resolves, the types are right, and the header reads as if
+    the function exists.
+
+    The fix is almost always a different name that does exist
+    (`getWorkingCity`), so the finding names the dead declaration's own line.
+    """
+    undefined = _undefined_members(ctx)
+    if not undefined:
+        return []
+    call_re = re.compile(r"(?:->|\.|::)\s*(%s)\s*\("
+                         % "|".join(re.escape(n) for n in sorted(undefined)))
+    issues = []
+    for path in files:
+        text = ctx.stripped.get(path)
+        if text is None:
+            continue
+        for m in call_re.finditer(text):
+            name = m.group(1)
+            cls, decl_path, decl_line = undefined[name]
+            issues.append(Issue("FAIL", path, line_of(text, m.start()),
+                "`%s` is declared in %s:%d (%s) but defined nowhere in the "
+                "tree -- this call compiles and fails at link"
+                % (name, os.path.relpath(decl_path, REPO_ROOT).replace("\\", "/"),
+                   decl_line, cls)))
+    return issues
+
+
 CHECKS = [
     check_undeclared_identifiers,
     check_unknown_feature_flags,
     check_serialization_symmetry,
+    check_undefined_member_calls,
     check_variant_master_toggle,
     check_variant_options_registered,
     check_bracket_balance,
@@ -923,6 +1075,29 @@ def self_test():
             and live_bracket_balance(dropped, j) != live_bracket_balance(after, j))
     if not good: ok = False
     print("   bracket_balance/live-only    %s" % ("ok" if good else "MISFIRE"))
+
+    # 14. a call to a declared-but-never-defined member function
+    hdr = ("class CvPlot\n{\npublic:\n\tCvCity* getWorkingCity() const;\n"
+           "\tCvCity* getOwningCity() const;\n"
+           "\tbool IsCity()\n\t{\n\t\treturn IsFriendlyCity() || IsEnemyCity();\n\t}\n};\n")
+    impl = "CvCity* CvPlot::getWorkingCity() const\n{\n\treturn NULL;\n}\n"
+    for label, call, expect in (
+            ("good", "\tCvCity* p = pPlot->getWorkingCity();\n", 0),
+            ("bad", "\tCvCity* p = pPlot->getOwningCity();\n", 1),
+            ("bad-qualified", "\tCvCity* p = this->CvPlot::getOwningCity();\n", 1)):
+        ctx = Context({"p.h": hdr, "p.cpp": impl + "void f()\n{\n" + call + "}\n"})
+        n = len(check_undefined_member_calls(["p.cpp"], ctx))
+        got = "ok" if n == expect else "MISFIRE"
+        if got == "MISFIRE": ok = False
+        print("   undefined_member_calls/%-14s found=%d  %s" % (label, n, got))
+    # an inline body in the header is a definition, and `return Foo();` inside
+    # one is a call, not a declaration -- neither may be reported
+    ctx = Context({"q.h": hdr, "q.cpp": impl})
+    stray = sorted(_undefined_members(ctx))
+    if stray != ["getOwningCity"]:
+        ok = False
+    print("   undefined_member_calls/index         %s"
+          % ("ok" if stray == ["getOwningCity"] else "MISFIRE %s" % stray))
 
     print("self-test:", "PASSED" if ok else "FAILED")
     return 0 if ok else 1

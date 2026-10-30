@@ -89,6 +89,7 @@ public:
 
 	ResourceTypes GetResourceToSpawn() const;
 	int GetNearbyTerrainRequired() const;
+	int GetRequiredImprovementInCity() const;
 	int GetProhibitedCityTerrain() const;
 	int GetVictoryPrereq() const;
 	int GetFreeStartEra() const;
@@ -277,6 +278,7 @@ public:
 	int GetDomainFreeExperiencePerGreatWork(int i) const;
 	int GetDomainProductionModifier(int i) const;
 	int GetLockedBuildingClasses(int i) const;
+	int GetExtraCostPerBuildingClass(int i) const;
 	int GetPrereqAndTechs(int i) const;
 	int GetResourceQuantityRequirement(int i) const;
 	int GetResourceQuantity(int i) const;
@@ -323,6 +325,7 @@ private:
 	const CvBuildingClassInfo* m_pkBuildingClassInfo;
 
 	int m_iNearbyTerrainRequired;
+	int m_iRequiredImprovementInCity;
 	int m_iProhibitedCityTerrain;
 	int m_iVictoryPrereq;
 	int m_iFreeStartEra;
@@ -482,6 +485,7 @@ private:
 	// Arrays
 
 	int* m_piLockedBuildingClasses;
+	int* m_piExtraCostPerBuildingClass;
 	int* m_piPrereqAndTechs;
 	int* m_piResourceQuantityRequirements;
 	int* m_piResourceQuantity;

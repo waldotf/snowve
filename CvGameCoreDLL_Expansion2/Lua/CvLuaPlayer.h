@@ -299,6 +299,8 @@ protected:
 	static int lGetHappinessFromResourceVariety(lua_State* L);
 	static int lGetExtraHappinessPerLuxury(lua_State* L);
 	static int lGetHappinessFromReligion(lua_State* L);
+	static int lGetReligionYieldTimes100(lua_State* L);
+	static int lChangeReligionYieldTimes100(lua_State* L);
 	static int lGetHappinessFromNaturalWonders(lua_State* L);
 	static int lGetHappinessFromLeagues(lua_State* L);
 

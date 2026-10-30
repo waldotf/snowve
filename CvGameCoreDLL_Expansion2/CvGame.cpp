@@ -105,6 +105,9 @@ CvGame::CvGame() :
 	, m_curTurnTimer()
 	, m_timeSinceGameTurnStart()
 	, m_fCurrentTurnTimerPauseDelta(0.f)
+	, m_fTurnTimerSpeedAcceleration(0.f)
+	, m_fLastTurnTimerReading(-1.f)
+	, m_iTurnTimerSpeedIndex(0)
 	, m_bIsPaused(false)
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
@@ -1180,6 +1183,9 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	uninit();
 
 	m_fCurrentTurnTimerPauseDelta = 0.f;
+	m_fTurnTimerSpeedAcceleration = 0.f;
+	m_fLastTurnTimerReading = -1.f;
+	m_iTurnTimerSpeedIndex = 0;
 
 	CvString strUTF8DatabasePath = gDLL->GetCacheFolderPath();
 	strUTF8DatabasePath += "Civ5SavedGameDatabase.db";
@@ -2030,7 +2036,11 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 				//Time since the game (year) turn started.  Used for measuring time for players in simultaneous turn mode.
 				float timeSinceGameTurnStart = m_timeSinceGameTurnStart.Peek() + m_fCurrentTurnTimerPauseDelta; 
 				
-				setTimeElapsed((curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart));
+				//The host can speed the clock up (the button beside the Streamer Panel) so a long
+				//timer does not leave everyone waiting on one player.
+				const float fAcceleration = UpdateTurnTimerSpeedAcceleration(timeSinceGameTurnStart);
+
+				setTimeElapsed((curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart) + fAcceleration);
 				float timeElapsed = getTimeElapsed();
 				if(curPlayer.isTurnActive())
 				{//The timer is ticking for our turn
@@ -2112,6 +2122,42 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 	}
 
 	return gameTurnTimerExpired;
+}
+
+//	-----------------------------------------------------------------------------------------------
+/// The turn timer speeds the host cycles through, in percent of real time. Index 0 is normal speed.
+static const int TURN_TIMER_SPEED_PERCENTS[] = { 100, 150, 200, 400, 800, 1600 };
+static const int NUM_TURN_TIMER_SPEEDS = sizeof(TURN_TIMER_SPEED_PERCENTS) / sizeof(TURN_TIMER_SPEED_PERCENTS[0]);
+
+//	-----------------------------------------------------------------------------------------------
+/// How fast the turn timer runs this turn, in percent of real time (100 = normal).
+int CvGame::GetTurnTimerSpeedPercent() const
+{
+	return TURN_TIMER_SPEED_PERCENTS[m_iTurnTimerSpeedIndex];
+}
+
+//	-----------------------------------------------------------------------------------------------
+/// Step to the next speed, wrapping back to normal after the fastest. Runs on every client from
+/// the host's net message (CvDllNetMessageHandler::ResponseGiftUnit, code -9).
+void CvGame::CycleTurnTimerSpeed()
+{
+	m_iTurnTimerSpeedIndex = (m_iTurnTimerSpeedIndex + 1) % NUM_TURN_TIMER_SPEEDS;
+}
+
+//	-----------------------------------------------------------------------------------------------
+/// Elapsed time to add on top of the real clock for the host-set turn timer speed.
+/// Accrued against the timer's own reading rather than recomputed from a start mark, so the
+/// bar only ever changes rate -- it never jumps, and it does not matter how often this is called.
+float CvGame::UpdateTurnTimerSpeedAcceleration(float fTimerReading)
+{
+	if(m_fLastTurnTimerReading >= 0.f && fTimerReading > m_fLastTurnTimerReading)
+	{
+		m_fTurnTimerSpeedAcceleration +=
+			(fTimerReading - m_fLastTurnTimerReading) * (GetTurnTimerSpeedPercent() - 100) / 100.f;
+	}
+
+	m_fLastTurnTimerReading = fTimerReading;
+	return m_fTurnTimerSpeedAcceleration;
 }
 
 //	-----------------------------------------------------------------------------------------------
@@ -2688,10 +2734,38 @@ void CvGame::selectionListMove(CvPlot* pPlot, bool bShift)
 
 
 //	--------------------------------------------------------------------------------
-void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, int iData4, int iFlags, bool bAlt, bool bShift)
+void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, int iData4, int iFlags, bool bAlt, bool bShift, bool bSettlerMoveConfirmed)
 {
 	auto_ptr<ICvUnit1> pSelectedUnit(GC.GetEngineUserInterface()->GetHeadSelectedUnit());
 	CvUnit* pkSelectedUnit = GC.UnwrapUnitPointer(pSelectedUnit.get());
+
+	// Snowve: on turn 0, before the first city, moving a settler asks first (UI/SnowveSettlerConfirm.lua).
+	// The SettlerMoveNeedsConfirm listener opens a popup on this client only and returns true; its Yes resends
+	// the same message with bSettlerMoveConfirmed. Nothing is sent before then, so it cannot desync.
+	// With no listener (or one returning false), the move goes through as before.
+	if(pkSelectedUnit != NULL && !bSettlerMoveConfirmed && pkSelectedUnit->isFound() && getElapsedGameTurns() == 0
+		&& pkSelectedUnit->getOwner() == getActivePlayer() && !GET_PLAYER(pkSelectedUnit->getOwner()).isFoundedFirstCity()
+		&& ((eMessage == GAMEMESSAGE_PUSH_MISSION && iData2 == CvTypes::getMISSION_MOVE_TO()) || eMessage == GAMEMESSAGE_SWAP_UNITS))
+	{
+		ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+		if(pkScriptSystem)
+		{
+			CvLuaArgsHandle args;
+			args->Push(eMessage);
+			args->Push(iData2);
+			args->Push(iData3);
+			args->Push(iData4);
+			args->Push(iFlags);
+			args->Push(bAlt);
+			args->Push(bShift);
+
+			bool bResult = false;
+			if(LuaSupport::CallTestAny(pkScriptSystem, "SettlerMoveNeedsConfirm", args.get(), bResult) && bResult)
+			{
+				return;
+			}
+		}
+	}
 
 	if(pkSelectedUnit != NULL)
 	{
@@ -2699,10 +2773,6 @@ void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, i
 		{
 			if (isGameMultiPlayer())
 			{
-				float t1;
-				float t2;
-				GetTurnTimerData(t1, t2);
-
 				bool bAllComplete = true;  // replace gDLL->HasReceivedTurnAllComplete as it breaks after hj
 				for (uint i = 0; i < MAX_CIV_PLAYERS; i++)
 				{
@@ -2717,7 +2787,7 @@ void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, i
 				// both is false means turn just started
 				if (bAllComplete == getHasReceivedFirstMission()) {
 					if (isMPOrderedMoveOnTurnLoading()) {
-						//SLOG("--- subsequent move order REJECTED %f %f", t1, t2);
+						//SLOG("--- subsequent move order REJECTED");
 						//SLOG("HasReceivedTurnAllComplete %d bAllComplete %d getHasReceivedFirstMission %d", gDLL->HasReceivedTurnAllComplete(getActivePlayer()) ? 1 : 0, bAllComplete ? 1 : 0, getHasReceivedFirstMission() ? 1 : 0);
 						return;
 					}
@@ -2727,7 +2797,7 @@ void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, i
 					}
 				}
 
-				//SLOG("%f %f selectionListGameNetMessage player: %d eMessage: %d", t1, t2, (int)getActivePlayer(), eMessage);
+				//SLOG("selectionListGameNetMessage player: %d eMessage: %d", (int)getActivePlayer(), eMessage);
 				//SLOG("HasReceivedTurnAllComplete: %d bAllComplete: %d", gDLL->HasReceivedTurnAllComplete(getActivePlayer()) ? 1 : 0, bAllComplete ? 1 : 0);
 			}
 
@@ -4797,6 +4867,8 @@ void CvGame::resetTurnTimer(bool resetGameTurnStart)
 {
 	m_curTurnTimer.Start();
 	m_fCurrentTurnTimerPauseDelta = 0;
+	m_fTurnTimerSpeedAcceleration = 0.f;
+	m_fLastTurnTimerReading = -1.f;
 	if(resetGameTurnStart)
 	{
 		m_timeSinceGameTurnStart.Start();
@@ -8033,6 +8105,8 @@ void CvGame::doTurn()
 
 	setPreviousTurnLen(static_cast<float>(getMaxTurnLen()));
 	GC.getGame().m_bIsPaused = false;
+	//Every turn starts at normal timer speed; the host speeds it up again if they want to.
+	m_iTurnTimerSpeedIndex = 0;
 	//We reset the turn timer now so that we know that the turn timer has been reset at least once for
 	//this turn.  CvGameController::Update() will continue to reset the timer if there is prolonged ai processing.
 	resetTurnTimer(true);
@@ -8091,6 +8165,9 @@ void CvGame::doTurn()
 	}
 
 	setHasReceivedFirstMission(false);
+	// Snowve: also clear the turn-loading move latch, so an order that set it without any response
+	// releasing it (e.g. one sent just as the turn ended) cannot block unit orders past this turn.
+	setMPOrderedMoveOnTurnLoading(false);
 
 	incrementGameTurn();
 	incrementElapsedGameTurns();

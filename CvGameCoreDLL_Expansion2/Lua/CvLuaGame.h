@@ -178,6 +178,7 @@ protected:
 	static int lSetPausePlayer(lua_State* L);
 	static int lIsPaused(lua_State* L);
 	static int lIsTurnTimerPaused(lua_State* L);
+	static int lGetTurnTimerSpeedPercent(lua_State* L);
 	static int lGetBestLandUnit(lua_State* L);
 	static int lGetBestLandUnitCombat(lua_State* L);
 

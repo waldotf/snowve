@@ -41,12 +41,20 @@ static void SentryNoteStaleUnit(lua_State* L)
 	lua_Debug ar;
 	if(lua_getstack(L, 1, &ar) && lua_getinfo(L, "Sl", &ar))
 		sprintf_s(szWhere, "%s:%d", ar.short_src, ar.currentline);
+
+	// The method being called narrows a report down to one line of script, which the caller's
+	// file and line alone did not when several unit calls sat on the same line
+	char szMethod[64] = "?";
+	lua_Debug arCall;
+	if(lua_getstack(L, 0, &arCall) && lua_getinfo(L, "n", &arCall) && arCall.name != NULL)
+		sprintf_s(szMethod, "%s", arCall.name);
+
 	CvSentry::AddBreadcrumb("lua.stale_unit", szWhere);
 
 	static volatile LONG s_lReported = 0;
 	if(InterlockedExchange(&s_lReported, 1) == 0)
 	{
-		const char* pTags[] = { "lua_location", szWhere, NULL };
+		const char* pTags[] = { "lua_location", szWhere, "lua_method", szMethod, NULL };
 		CvSentry::CaptureMessage("warning", "Lua called a method on a deleted unit", pTags);
 	}
 }

@@ -2231,7 +2231,7 @@ bool CvGameDeals::FinalizeDeal(PlayerTypes eFromPlayer, PlayerTypes eToPlayer, b
 				else if(it->m_eItemType == TRADE_ITEM_RESEARCH_AGREEMENT)
 				{
 					GET_TEAM(eFromTeam).SetHasResearchAgreement(eToTeam, true);
-					GET_PLAYER(eAcceptedFromPlayer).GetTreasury()->LogExpenditure(GET_PLAYER(eAcceptedToPlayer).getCivilizationShortDescription(), iCost, 9);
+					GET_PLAYER(eAcceptedFromPlayer).GetTreasury()->DoExpenditure(GET_PLAYER(eAcceptedToPlayer).getCivilizationShortDescription(), iCost, 9);
 
 					if(!bSentResearchAgreementNotification)
 					{

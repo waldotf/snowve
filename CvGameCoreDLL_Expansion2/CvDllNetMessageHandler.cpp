@@ -225,10 +225,6 @@ void CvDllNetMessageHandler::ResponseDestroyUnit(PlayerTypes ePlayer, int iUnitI
 		game.setHasReceivedFirstMission(true);
 		game.setMPOrderedMoveOnTurnLoading(false);
 	}
-	float t1;
-	float t2;
-	game.GetTurnTimerData(t1, t2);
-	//SLOG("%f %f RESPONSE destroy unit player: %d unitID: %d", t1, t2, (int)ePlayer, iUnitID);
 
 	if(pkUnit)
 	{
@@ -260,10 +256,6 @@ void CvDllNetMessageHandler::ResponseDoCommand(PlayerTypes ePlayer, int iUnitID,
 		game.setHasReceivedFirstMission(true);
 		game.setMPOrderedMoveOnTurnLoading(false);
 	}
-	float t1;
-	float t2;
-	game.GetTurnTimerData(t1, t2);
-	//SLOG("%f %f RESPONSE push mission player: %d unitID: %d", t1, t2, (int)ePlayer, iUnitID);
 
 	if(pkUnit != NULL)
 	{
@@ -665,6 +657,23 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		GET_PLAYER(ePlayer).ChangeNumTimesOpenedDemographics(1);
 	}
 	else
+	// -9 -- the host stepped the turn timer speed (the button beside the Streamer Panel, UI/MPTurnPanel.lua).
+	// Only the host's client shows the button enabled; this end cannot tell who the host is.
+	if (iUnitID == -9) {
+		CvGame& kGame = GC.getGame();
+		kGame.CycleTurnTimerSpeed();
+		const int iPercent = kGame.GetTurnTimerSpeedPercent();
+		CvString strSpeed;
+		if (iPercent % 100 == 0) {
+			strSpeed.Format("%dx", iPercent / 100);
+		}
+		else {
+			strSpeed.Format("%d.%dx", iPercent / 100, (iPercent % 100) / 10);
+		}
+		DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_MISC_TURN_TIMER_SPEED", GET_PLAYER(ePlayer).getName(), strSpeed.c_str()).GetCString());
+		DLLUI->setDirty(GameData_DIRTY_BIT, true);
+	}
+	else
 	{
 		CvUnit* pkUnit = GET_PLAYER(ePlayer).getUnit(iUnitID);
 		GET_PLAYER(eMinor).DoDistanceGift(ePlayer, pkUnit);
@@ -828,10 +837,6 @@ void CvDllNetMessageHandler::ResponsePushMission(PlayerTypes ePlayer, int iUnitI
 		game.setHasReceivedFirstMission(true);
 		game.setMPOrderedMoveOnTurnLoading(false);
 	}
-	float t1;
-	float t2;
-	game.GetTurnTimerData(t1, t2);
-	//SLOG("%f %f RESPONSE push mission player: %d unitID: %d", t1, t2, (int)ePlayer, iUnitID);
 	if (eMission == CvTypes::getMISSION_PARADROP())
 		eMission = (MissionTypes)-2;
 	if(pkUnit != NULL)

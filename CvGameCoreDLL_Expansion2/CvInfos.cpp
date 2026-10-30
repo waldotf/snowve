@@ -1730,6 +1730,7 @@ CvBuildingClassInfo::CvBuildingClassInfo() :
 	m_iDefaultBuildingIndex(NO_BUILDING),
 	m_bNoLimit(false),
 	m_bMonument(false),
+	m_bCountsAsNationalWonder(false),
 	m_piVictoryThreshold(NULL)
 {
 }
@@ -1779,6 +1780,12 @@ bool CvBuildingClassInfo::isMonument() const
 	return m_bMonument;
 }
 //------------------------------------------------------------------------------
+/// Counted by the policies that pay Happiness per National Wonder (Honor, Tradition, Fascism)
+bool CvBuildingClassInfo::isCountsAsNationalWonder() const
+{
+	return m_bCountsAsNationalWonder;
+}
+//------------------------------------------------------------------------------
 int CvBuildingClassInfo::getVictoryThreshold(int i) const
 {
 	CvAssertMsg(i < GC.getNumVictoryInfos(), "Index out of bounds");
@@ -1799,6 +1806,7 @@ bool CvBuildingClassInfo::CacheResults(Database::Results& kResults, CvDatabaseUt
 
 	m_bNoLimit = kResults.GetBool("NoLimit");
 	m_bMonument = kResults.GetBool("Monument");
+	m_bCountsAsNationalWonder = kResults.GetBool("CountsAsNationalWonder");
 
 	//References
 	const char* szDefaultBuilding = kResults.GetText("DefaultBuilding");
@@ -2190,6 +2198,26 @@ int CvCivilizationInfo::getCivilizationUnits(int i) const
 	return m_piCivilizationUnits ? m_piCivilizationUnits[i] : -1;
 }
 //------------------------------------------------------------------------------
+UnitTypes CvCivilizationInfo::GetUnitTypeSwap(UnitTypes eUnit) const
+{
+	for(size_t i = 0; i < m_aUnitTypeSwaps.size(); ++i)
+	{
+		if(m_aUnitTypeSwaps[i].first == eUnit)
+			return m_aUnitTypeSwaps[i].second;
+	}
+	return NO_UNIT;
+}
+//------------------------------------------------------------------------------
+UnitTypes CvCivilizationInfo::GetUnitTypeSwapRevert(UnitTypes eUnit) const
+{
+	for(size_t i = 0; i < m_aUnitTypeSwapsReverted.size(); ++i)
+	{
+		if(m_aUnitTypeSwapsReverted[i].second == eUnit)
+			return m_aUnitTypeSwapsReverted[i].first;
+	}
+	return NO_UNIT;
+}
+//------------------------------------------------------------------------------
 bool CvCivilizationInfo::isCivilizationBuildingOverridden(int i) const
 {
 	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
@@ -2429,6 +2457,32 @@ bool CvCivilizationInfo::CacheResults(Database::Results& kResults, CvDatabaseUti
 
 		pResults->Reset();
 
+	}
+
+	//Unit type swaps: CvPlayer::initUnit creates UnitType instead of OriginalUnitType for this civ,
+	//whichever way the unit comes (built, bought, free, upgraded, gifted)
+	{
+		m_aUnitTypeSwaps.clear();
+		m_aUnitTypeSwapsReverted.clear();
+
+		std::string key = "Civilization_UnitTypeSwaps";
+		Database::Results* pResults = kUtility.GetResults(key);
+		if(pResults == NULL)
+		{
+			pResults = kUtility.PrepareResults(key, "select a.ID, b.ID, OthersRevert from Civilization_UnitTypeSwaps inner join Units a on OriginalUnitType = a.Type inner join Units b on UnitType = b.Type where CivilizationType = ?");
+		}
+
+		pResults->Bind(1, szType);
+
+		while(pResults->Step())
+		{
+			const std::pair<UnitTypes, UnitTypes> kSwap((UnitTypes)pResults->GetInt(0), (UnitTypes)pResults->GetInt(1));
+			m_aUnitTypeSwaps.push_back(kSwap);
+			if(pResults->GetBool(2))
+				m_aUnitTypeSwapsReverted.push_back(kSwap);
+		}
+
+		pResults->Reset();
 	}
 
 	//FreeUnits
@@ -5384,6 +5438,8 @@ CvTerrainInfo::CvTerrainInfo() :
 	m_iBuildModifier(0),
 	m_iDefenseModifier(0),
 	m_iInfluenceCost(0),
+	m_iTurnDamage(0),
+	m_eTurnDamageObsoleteTech(NO_TECH),
 	m_bWater(false),
 	m_bImpassable(false),
 	m_bFound(false),
@@ -5403,6 +5459,21 @@ CvTerrainInfo::~CvTerrainInfo()
 	SAFE_DELETE_ARRAY(m_piRiverYieldChange);
 	SAFE_DELETE_ARRAY(m_piHillsYieldChange);
 	SAFE_DELETE_ARRAY(m_pi3DAudioScriptFootstepIndex);
+}
+//------------------------------------------------------------------------------
+int CvTerrainInfo::getTurnDamage() const
+{
+	return m_iTurnDamage;
+}
+//------------------------------------------------------------------------------
+TechTypes CvTerrainInfo::getTurnDamageObsoleteTech() const
+{
+	return m_eTurnDamageObsoleteTech;
+}
+//------------------------------------------------------------------------------
+const char* CvTerrainInfo::getTurnDamageGameOption() const
+{
+	return m_strTurnDamageGameOption.c_str();
 }
 //------------------------------------------------------------------------------
 int CvTerrainInfo::getMovementCost() const
@@ -5527,6 +5598,15 @@ bool CvTerrainInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iBuildModifier = kResults.GetInt("BuildModifier");
 	m_iDefenseModifier = kResults.GetInt("Defense");
 	m_iInfluenceCost = kResults.GetInt("InfluenceCost");
+	m_iTurnDamage = kResults.GetInt("TurnDamage");
+	const char* szTurnDamageGameOption = kResults.GetText("TurnDamageGameOption");
+	m_strTurnDamageGameOption = (szTurnDamageGameOption != NULL) ? szTurnDamageGameOption : "";
+
+	const char* szTurnDamageObsoleteTech = kResults.GetText("TurnDamageObsoleteTech");
+	if(szTurnDamageObsoleteTech)
+	{
+		m_eTurnDamageObsoleteTech = (TechTypes)GC.getInfoTypeForString(szTurnDamageObsoleteTech, true);
+	}
 
 	const char* szTextVal = kResults.GetText("WorldSoundscapeAudioScript");
 	if(szTextVal != NULL)

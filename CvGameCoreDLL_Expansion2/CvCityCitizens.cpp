@@ -2485,6 +2485,36 @@ void CvCityCitizens::DoSpawnGreatPerson(UnitTypes eUnit, bool bIncrementCount, b
 
 	CvPlayer& kPlayer = GET_PLAYER(GetCity()->getOwner());
 	CvUnit* newUnit = kPlayer.initUnit(eUnit, GetCity()->getX(), GetCity()->getY());
+
+	// Futurism: some policies stretch a Golden Age each time a Great Person of a given class is born.
+	// This used to hang off Events.SerialEventUnitCreated in Lua, which fires per client.
+	{
+		CvUnitEntry* pkSpawnedInfo = GC.getUnitInfo(eUnit);
+		const UnitClassTypes eSpawnedClass = (pkSpawnedInfo != NULL) ? (UnitClassTypes)pkSpawnedInfo->GetUnitClassType() : NO_UNITCLASS;
+		if(eSpawnedClass != NO_UNITCLASS)
+		{
+			int iGoldenAgeTurns = 0;
+			for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
+			{
+				const PolicyTypes ePolicy = static_cast<PolicyTypes>(iPolicyLoop);
+				if(!kPlayer.GetPlayerPolicies()->HasPolicy(ePolicy) || kPlayer.GetPlayerPolicies()->IsPolicyBlocked(ePolicy))
+				{
+					continue;
+				}
+
+				CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
+				if(pkPolicyInfo != NULL)
+				{
+					iGoldenAgeTurns += std::max(0, pkPolicyInfo->GetGoldenAgeTurnsFromGreatPerson(eSpawnedClass));
+				}
+			}
+
+			if(iGoldenAgeTurns > 0)
+			{
+				kPlayer.changeGoldenAgeTurns(iGoldenAgeTurns);
+			}
+		}
+	}
 	// Gold gained
 	int iExpendGold = kPlayer.GetGreatPersonExpendGold();
 	if(iExpendGold > 0)

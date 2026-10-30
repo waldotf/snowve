@@ -26,19 +26,54 @@
 			The Turn Timer has been unpaused by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_MISC_TURN_TIMER_SPEED"> 
+		<Text>
+			The Turn Timer speed has been set to [COLOR_POSITIVE_TEXT]{2_Speed}[ENDCOLOR] by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TURN_TIMER_SPEED_HOST_TT"> 
+		<Text>
+			[COLOR_YELLOW]Turn Timer Speed: {1_Speed}[ENDCOLOR][NEWLINE]Click to make the turn timer run faster (1x, 1.5x, 2x, 4x, 8x, 16x, then back to 1x), so a long timer does not leave everyone waiting on one player. Every turn starts at 1x.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TURN_TIMER_SPEED_TT"> 
+		<Text>
+			[COLOR_YELLOW]Turn Timer Speed: {1_Speed}[ENDCOLOR][NEWLINE]How fast the turn timer is running. Only the host can change it, and every turn starts at 1x.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_RESET_TURN_TIMER"> 
 		<Text>
 			[COLOR_YIELD_FOOD]Left-click:[ENDCOLOR] Pause/Unpause the Turn Timer[NEWLINE][COLOR_YIELD_FOOD]Right-click:[ENDCOLOR] Reset the Turn Timer
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
+	<Row Tag="TXT_KEY_SNOWVE_STREAMER_PANEL_OPTION"> 
 		<Text>
-			Open Streamer Panel
+			Streamer Panel
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_CLOSE"> 
+	<Row Tag="TXT_KEY_SNOWVE_STREAMER_PANEL_OPTION_TT"> 
 		<Text>
-			Close Streamer Panel
+			[COLOR_POSITIVE_TEXT]Streamer Panel[ENDCOLOR][NEWLINE]Show the panel at the bottom of the screen with your policy branches and pick counts and your religion's beliefs. The setting is saved on this computer.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION"> 
+		<Text>
+			Timer Speed Button
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]Timer Speed Button[ENDCOLOR][NEWLINE]Show the turn timer speed (1x, 1.5x, 2x...) in the middle of the turn timer circle. The host clicks it to speed the timer up. The setting is saved on this computer.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION"> 
+		<Text>
+			Notification Click Guard
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]Notification Click Guard[ENDCOLOR][NEWLINE]Block clicks on the map along the right edge of the screen, where the notifications are, so a click that misses a notification does not move or order a unit. The setting is saved on this computer.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_TITLE"> 
@@ -48,7 +83,47 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_OPEN_TT"> 
 		<Text>
-			Change Hotkeys
+			[COLOR_POSITIVE_TEXT]Hotkeys[ENDCOLOR][NEWLINE]Change the keyboard shortcuts for unit actions, builds and screens.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_MAPINFO_OPEN_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]Map Info[ENDCOLOR][NEWLINE]Strategic resources, luxuries, ideologies and pantheons on this map.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_END_GAME_CLOSE_MENU">
+		<Text>
+			Close Menu
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_END_GAME_VIEW_SUMMARY">
+		<Text>
+			View Game Summary
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_END_GAME_VIEW_SUMMARY_TT">
+		<Text>
+			Open the end of game screen: victory info, demographics, ranking and the replay graphs.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_END_GAME_LAST_HUMAN">
+		<Text>
+			You are the last human player left in the game.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PRODMOD_NATIONAL_WONDER_POLICY">
+		<Text>
+			[NEWLINE][ICON_BULLET]Modifier for National Wonders in this City: {1_Num}%
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_YIELD_FROM_BORDERS">
+		<Text>
+			{1_Num} {2_IconString} from Borders
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_YIELD_FROM_GOLD_INVESTED">
+		<Text>
+			{1_Num} {2_IconString} from [ICON_GOLD] Gold invested
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_EDIT_MODE"> 
@@ -201,18 +276,47 @@
 			Rebase
 		</Text>
 	</Row>
+	<!-- Lobotomite insurance (UI/SnowveSettlerConfirm.lua + CvGame::selectionListGameNetMessage): on turn 0, before your
+	     first city, moving a settler asks first. Local UI only; nothing is sent until Yes. -->
+	<Row Tag="TXT_KEY_SNOWVE_SETTLER_MOVE_CONFIRM">
+		<Text>
+			Move your settler instead of founding a city? It is still turn 0.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLER_MOVE_YES">
+		<Text>
+			Move it
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLER_MOVE_NO">
+		<Text>
+			Cancel
+		</Text>
+	</Row>
 	<!-- City spot marks (UI/SnowveSettlePlans.lua): G on the tile under the mouse cycles its mark: a city spot for you,
-	     then for each teammate, then none. Teammates see a gold outline and the target's civ symbol, with the setter's
-	     symbol small in the corner when someone else set it. Max 40 marks per player;
+	     then for each teammate, then none; G on a mark a teammate set clears it. Teammates see a gold outline and the target's civ symbol, with the setter's
+	     symbol small in the corner when someone else set it. Holding G and dragging draws an arrow in the player's color;
+	     G on an arrow's start or end tile clears it and that tile's mark. A panel in the top left (toggled by the Spots button beside
+	     the minimap) counts each player's marks and has a Clear button per player. Max 40 marks per player;
 	     a mark clears when a teammate founds a city within 2 tiles. Sent as team chat, so no game state and no desync. -->
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_TT"> 
 		<Text>
-			City spot planned by {1_Name}.[NEWLINE]Press G on this tile to pick the next teammate; after the last one, G removes the mark.
+			City spot planned by {1_Name}.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_FOR_TT"> 
 		<Text>
-			City spot for {1_Target}, planned by {2_Setter}.[NEWLINE]Press G on this tile to pick the next teammate; after the last one, G removes the mark.
+			City spot for {1_Target}, planned by {2_Setter}.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_NEXT"> 
+		<Text>
+			Press G on this tile to pick the next teammate; after the last one, G removes the mark.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_CLEAR"> 
+		<Text>
+			Press G on this tile to clear the mark.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_LIMIT"> 
@@ -238,6 +342,71 @@
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_SYNC"> 
 		<Text>
 			city spots
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_CLEAR"> 
+		<Text>
+			cleared city spots
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_ADD"> 
+		<Text>
+			drew an arrow
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_REMOVE"> 
+		<Text>
+			removed an arrow
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_SYNC"> 
+		<Text>
+			arrows
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_ARROW_LIMIT"> 
+		<Text>
+			You already have {1_Num} arrows. Clear one (press G on its start or end tile) to draw a new one.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_ARROW_TOO_LONG"> 
+		<Text>
+			An arrow can be at most {1_Num} tiles long.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_TITLE"> 
+		<Text>
+			Indicators
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR"> 
+		<Text>
+			Clear
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SPOTS_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press G on a tile to mark it as a planned city spot.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_ARROWS_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]Arrows[ENDCOLOR][NEWLINE]Hold G on a tile, drag to another and release to draw an arrow.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR_TT"> 
+		<Text>
+			Clear every city spot and arrow {1_Name} placed, for the whole team.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION"> 
+		<Text>
+			Player Indicators panel
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press G on a tile to mark a city spot, or hold G and drag to draw an arrow.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
@@ -3333,7 +3502,7 @@
 			<Text>Mala'e</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_MALAE_HELP">
-			<Text>+2 [ICON_FOOD] Food if the city is adjacent to at least three coastal tiles.</Text>
+			<Text>+2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture if the city is adjacent to at least three coastal tiles.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_MALAE_PEDIA">
 			<Text>The Tongan nobility maintained large fenced compounds in their capital. These compounds were multifaceted, but their largest features are the mala’e, expansive grassy areas containing a falu hau, or meeting house. Here the Tonga Tu’i hosted the ‘inasi festivals, held meetings, and accepted tribute. Toward the rear of mala’e, the nobility built yet another fenced and gated compound for their personal residence, between 15-18 meters in length and over 6 meters tall. Surrounding the mala’e were the houses of the nobleman’s wives and his retainers, storehouses, baths, ornamental trees and other luxuries befitting the noble’s position.</Text>
@@ -3392,10 +3561,10 @@
 		<Text>Mana of Tumatauenga</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ISLANDS">
-		<Text>No unique ability. Tonga has two unique buildings instead: the Mala'e and the Langi.</Text>
+		<Text>Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal tile consuming all movement.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ISLANDS_SHORT">
-		<Text>Two Unique Buildings</Text>
+		<Text>Voyagers</Text>
 	</Row>
 		<!-- Other -->
 		
@@ -14533,7 +14702,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPRING"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from Deer and Bison
+				+1 [ICON_CULTURE] Culture from Deer and Bison, and +1 [ICON_PRODUCTION] Production from them once the tile has any improvement (Great Person improvements included)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPRING_SHORT"> 
@@ -64589,7 +64758,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_FEATURE_FALLOUT_HELP"> 
 			<Text>
-				Nuclear fallout left by a nuclear attack:[NEWLINE][ICON_BULLET]-3 [ICON_FOOD] Food, -3 [ICON_PRODUCTION] Production and -3 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]Land units that start their turn here take 20 damage[NEWLINE][ICON_BULLET]Replaces the tile's feature (forests, jungles and marshes are lost for good) and pillages its improvement; nothing can be built here while it lasts[NEWLINE][ICON_BULLET]Lasts the number of turns the nuke left (see each nuclear weapon's Civilopedia entry); another nuke adds more turns[NEWLINE][ICON_BULLET]Workers can scrub it away
+				Nuclear fallout left by a nuclear attack:[NEWLINE][ICON_BULLET]-3 [ICON_FOOD] Food, -3 [ICON_PRODUCTION] Production and -3 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]Land units that start their turn here take 20 damage[NEWLINE][ICON_BULLET]Replaces the tile's feature (forests, jungles and marshes are lost for good) and pillages its improvement; nothing can be built here while it lasts[NEWLINE][ICON_BULLET]Lasts the number of turns the nuke left (see each nuclear weapon's Civilopedia entry); another nuke adds more turns; it can't be cleaned up
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_FEATURE_FLOOD_PLAINS"> 
@@ -116387,6 +116556,26 @@ The ship has weather'd every rack; the prize we sought is won."
 				[NEWLINE][ICON_BULLET]Empire Modifier for National Wonders: {1_Num}%
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_PRODMOD_EMPIRE_SIZE">
+			<Text>
+				[NEWLINE][ICON_BULLET]Modifier for Empire Size: {1_Num}%
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY">
+			<Text>Snow Penalty</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP">
+			<Text>Units on Snow take 80 damage at the start of their turn, until their team discovers Biology. This can kill an already damaged unit.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_BOER_WORKER">
+			<Text>Trekboer</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_BOER_WORKER">
+			<Text>Unique Boer Worker. Builds Boer Farms in place of Farms, and cannot build ordinary Farms.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_BOER_WORKER_PEDIA">
+			<Text>The trekboere were semi-nomadic stock farmers of the Cape frontier in the 18th century, who moved their herds and households across the interior in search of grazing and water, settling and resettling as the land allowed.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_PRODMOD_PUPPET"> 
 			<Text>
 				[NEWLINE][ICON_BULLET]Modifier for Puppet: {1_Num}%
@@ -119953,7 +120142,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_CITYCOUNT"> 
 			<Text>
-				Number of Cities
+				Cities
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_CULTUREPERTURN"> 
@@ -119983,12 +120172,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GPTCITYCONNECTIONS"> 
 			<Text>
-				[ICON_GOLD]GPT - City Connections
+				Gold [ICON_GOLD] from City Connections
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GPTDEALS"> 
 			<Text>
-				[ICON_GOLD]GPT - Deals
+				Gold [ICON_GOLD] from Deals
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_HAPPINESS"> 
@@ -120013,12 +120202,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBEROFPOLICIES"> 
 			<Text>
-				Number of Policies
+				Policies
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBEROFWORKERS"> 
 			<Text>
-				Number of Workers
+				Workers
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_PRODUCTIONPERTURN"> 
@@ -120033,7 +120222,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TECHSKNOWN"> 
 			<Text>
-				Number of Known Techs
+				Known Techs
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCULTURE"> 
@@ -120228,7 +120417,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS"> 
 			<Text>
-				Number of Built Wonders
+				Built Wonders
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS"> 
@@ -120253,7 +120442,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCHOPS"> 
 			<Text>
-				Number of Chops
+				Hammers [ICON_PRODUCTION] from Chops
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS"> 
@@ -120263,12 +120452,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS"> 
 			<Text>
-				Number of Times Opened Demographics
+				Times Opened Demographics
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES"> 
 			<Text>
-				Number of Revealed Tiles
+				Revealed Tiles
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNSSTAGNATED"> 
@@ -120298,7 +120487,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMCITIESREL">
 			<Text>
-				Number of Cities Following Player's Religion
+				Cities Following Player's Religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALSCIENCE">
@@ -120339,6 +120528,41 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALKINGSDAYS">
 			<Text>
 				Total Kingsdays
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_RELIGIONCOMPARE">
+			<Text>
+				Religion Yield Comparison (Cumulative)
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_RELIGIONCOMPARE_TURN">
+			<Text>
+				Religion Yield Comparison (Per Turn)
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_HAPPINESSGROUP">
+			<Text>
+				Happiness [ICON_HAPPINESS_1]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_COMBATGROUP">
+			<Text>
+				Combat
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITSGROUP">
+			<Text>
+				Units
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDGROUP">
+			<Text>
+				Gold [ICON_GOLD]
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_GREATPEOPLEGROUP">
+			<Text>
+				Great People
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
@@ -134538,7 +134762,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP"> 
 			<Text>
-				Garrisioned units provide +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold once Bronze Working is researched.
+				A city garrisoned by a Hoplite provides +1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold once Bronze Working is researched. Starts with two Hoplites instead of a Warrior and a Scout.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CITY_STATE_FRIENDSHIP_SHORT"> 
@@ -137417,7 +137641,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_HOPLITE"> 
 			<Text>
-				Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Spearman which it replaces.
+				Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Spearman which it replaces, costs far less to build, and never becomes obsolete. Garrisoning one is what gives a Greek city its [ICON_FOOD] Food, [ICON_CULTURE] Culture and [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_HORSEMAN"> 
@@ -143182,7 +143406,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Delete Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED"/>
 		<Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED"> 
 			<Text>
-				Units fight as though they were at full strength even when damaged. +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from each Fishing Boat and +2 [ICON_CULTURE] Culture from each Atoll.
+				Units fight as though they were at full strength even when damaged. +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from each Fishing Boat, +2 [ICON_CULTURE] Culture from each Atoll, and +8 [ICON_CULTURE] from Mt. Fuji.
 			</Text>
 		</Replace>
 		<Delete Tag="TXT_KEY_TRAIT_CITY_STATE_BONUSES"/>
@@ -143821,7 +144045,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Township and Village Enterprise</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_TVE_HELP">
-		<Text>Unique Factory for the PRC. Available at Scientific Theory instead of Industrialization. In addition to the usual effects of a Factory, it provides +2 [ICON_PRODUCTION] Production for each building in the city which is enabled by luxuries or is a Lighthouse.[NEWLINE][NEWLINE]City must have a Workshop.</Text>
+		<Text>Unique Factory for the PRC. Available at Architecture instead of Industrialization, and cheaper than a Factory. In addition to the usual effects of a Factory, it provides +2 [ICON_PRODUCTION] Production for each building in the city which is enabled by luxuries or is a Lighthouse. Building four unlocks Ideology.[NEWLINE][NEWLINE]City must have a Workshop.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_TVE_PEDIA">
 		<Text>Township and village enterprises were market-oriented firms owned by township and village governments in rural China. Outside the state plan, and staffed by the labor freed up by the household responsibility system, they made consumer goods, building materials and processed food for the new markets. From 1978 to the mid-1990s they grew to roughly a third of China's industrial output and employed more than a hundred million people.</Text>
@@ -143978,6 +144202,622 @@ The ship has weather'd every rack; the prize we sought is won."
 	</Row>
 	<Row Tag="TXT_KEY_SPY_NAME_PRC_9">
 		<Text>Jian</Text>
+	</Row>
+
+	<!-- Anglican England (Henry VIII) -->
+
+	<Row Tag="TXT_KEY_CIV_ANGLICAN_DESC">
+		<Text>Anglican England</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANGLICAN_SHORT_DESC">
+		<Text>Anglican England</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANGLICAN_ADJECTIVE">
+		<Text>Anglican</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANGLICAN_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANGLICAN_PEDIA_TEXT_1">
+		<Text>In 1534 the Act of Supremacy made Henry VIII Supreme Head of the Church of England, ending the authority of the Pope over the English church. Between 1536 and 1541 the Crown dissolved more than eight hundred monasteries, priories and friaries, sold or granted away their lands, and pulled down many of their buildings. The English Bible was set up in every parish church, and under Henry's son Edward VI Archbishop Thomas Cranmer's Book of Common Prayer gave the new church a liturgy in English. After the turmoil of Mary I's reign, the Elizabethan Settlement of 1559 fixed the Church of England as a national church, Protestant in doctrine but keeping its bishops and cathedrals, with the Archbishop of Canterbury at its head.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANGLICAN_DAWN_TEXT">
+		<Text>Your Majesty King Henry, the realm is yours, and now the church is too. Rome would not grant you what you asked, so you have made yourself Supreme Head of the Church of England. The abbeys and priories that once answered to a foreign Pope stand empty, and their stones, lands and treasure belong to the Crown. Your archbishop at Canterbury will give the people a Bible and a prayer book in their own tongue. Will you build a kingdom fit for the faith you have made?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_HENRY_VIII">
+		<Text>Henry VIII</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_HENRY_VIII_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_HENRY_VIII_PEDIA_TEXT_1">
+		<Text>Henry VIII (1491-1547) became King of England in 1509, the second Tudor monarch. When Pope Clement VII refused to annul his marriage to Catherine of Aragon, Henry broke with Rome: the Act of Supremacy of 1534 made him head of the Church of England, and with his minister Thomas Cromwell he dissolved the monasteries and took their wealth for the Crown. He married six times, built up the Royal Navy, and joined Wales to England by the Laws in Wales Acts. He died in 1547 and was succeeded by his son Edward VI.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_HENRY_VIII_NAME">
+		<Text>Henry VIII</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_HENRY_VIII_SUBTITLE">
+		<Text>Supreme Head of the Church of England</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_HENRY_VIII_LIVED">
+		<Text>1491 - 1547</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_DESC">
+		<Text>After using a Great Writer every one of your cities produces +25% [ICON_CULTURE] Culture for the next 5 turns; this stacks with additional bulbs.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_SHORT_DESC">
+		<Text>Book of Common Prayer</Text>
+	</Row>
+	<!-- Quebec (Rene Levesque) -->
+	<Row Tag="TXT_KEY_CIV_ROC_QUEBEC_DESC">
+      <Text>Province of Quebec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_1">
+      <Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_10">
+      <Text>Canadian Confederation</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_2">
+      <Text>Climate and Terrain</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_3">
+      <Text>Indigenous Peoples and European Exploration</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_4">
+      <Text>New France</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_5">
+      <Text>Seven Years' War and Capitulation of New Francel</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_6">
+      <Text>Quebec Act</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_7">
+      <Text>Effects of the American Revolution</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_8">
+      <Text>Separation of the Province of Quebec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_HEADING_9">
+      <Text>Patriotes' Rebellion in Lower Canada</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_1">
+      <Text>Quebec is a province in east-central Canada. It is the only Canadian province that has a predominantly French-speaking population, and the only one to have French as its sole provincial official language.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_10">
+      <Text>In the 1860s, the delegates from the colonies of British North America (Canada, New Brunswick, Nova Scotia, Prince Edward Island, and Newfoundland) met in a series of conferences to discuss self-governing status for a new confederation. The first Charlottetown Conference took place in Charlottetown, Prince Edward Island, followed by the Quebec Conference in Quebec City which led to a delegation going to London, Britain, to put forth a proposal for a national union.[NEWLINE][NEWLINE]As a result of those deliberations, in 1867 the Parliament of the United Kingdom passed the British North America Acts, providing for the Confederation of most of these provinces. The former Province of Canada was divided into its two previous parts as the provinces of Ontario (Upper Canada) and Quebec (Lower Canada). New Brunswick and Nova Scotia joined Ontario and Quebec in the new Dominion of Canada. The other provinces then joined the Confederation, one after the other: Manitoba and the Northwest Territories in 1870, British Columbia in 1871, Prince Edward Island in 1873, Yukon in 1898, Alberta and Saskatchewan in 1905, Newfoundland in 1949 and finally Nunavut in 1999.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_2">
+      <Text>Located in the eastern part of Canada, and (from a historical and political perspective) part of Central Canada, Quebec occupies a territory nearly three times the size of France or Texas, most of which is very sparsely populated. Its topography is very different from one region to another due to the varying composition of the ground, the climate (latitude and altitude), and the proximity to water. The Saint Lawrence Lowland (south) and the Canadian Shield (north) are the two main topographic regions, and are radically different.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_3">
+      <Text>At the time of first European contact and later colonization, Algonquian, Iroquois and Inuit nations controlled what is now Quebec. Their lifestyles and cultures reflected the land on which they lived. Algonquians organized into seven political entities lived nomadic lives based on hunting, gathering, and fishing in the rugged terrain of the Canadian Shield: (James Bay Cree, Innu, Algonquins) and Appalachian Mountains (Mi'kmaq, Abenaki). St. Lawrence Iroquoians, a branch of the Iroquois, lived more settled lives, growing corn, beans and squash in the fertile soils of the St. Lawrence Valley. They appear to have been later supplanted by the Mohawk nation. The Inuit continue to fish and hunt whale and seal in the harsh Arctic climate along the coasts of Hudson and Ungava Bay. These people traded fur and food and sometimes warred with each other.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_4">
+      <Text>Around 1522–1523, the Italian navigator Giovanni da Verrazzano persuaded King Francis I of France to commission an expedition to find a western route to Cathay (China). In 1534, Jacques Cartier planted a cross in the Gaspé Peninsula and claimed the land in the name of King Francis I. It was the first province of New France. However, initial French attempts at settling the region met with failure. French fishing fleets, however, continued to sail to the Atlantic coast and into the St. Lawrence River, making alliances with First Nations that would become important once France began to occupy the land.[NEWLINE][NEWLINE]Samuel de Champlain was part of a 1603 expedition from France that travelled into the St. Lawrence River. In 1608, he returned as head of an exploration party and founded Quebec City with the intention of making the area part of the French colonial empire. Champlain's Habitation de Québec, built as a permanent fur trading outpost, was where he would forge a trading, and ultimately a military alliance, with the Algonquin and Huron nations. First Nations traded their furs for many French goods such as metal objects, guns, alcohol, and clothing.[NEWLINE][NEWLINE]Coureurs des bois, voyageurs and Catholic missionaries used river canoes to explore the interior of the North American continent. They establishing fur trading forts on the Great Lakes (Étienne Brûlé 1615), Hudson Bay (Radisson and Groseilliers 1659–60), Ohio River and Mississippi River (La Salle 1682), as well as the Saskatchewan River and Missouri River (de la Verendrye 1734–1738)[NEWLINE][NEWLINE]After 1627, King Louis XIII of France allowed the Company of New France to introduced the seigneurial system and forbade settlement in New France by anyone other than Roman Catholics. New France became a Royal Province in 1663 under King Louis XIV of France with a Sovereign Council that included intendant Jean Talon. The population grew slowly under French rule, thus remained relatively low as growth was largely achieved through natural births, rather than by immigration. To encourage population growth and to redress the severe imbalance between single men and women, King Louis XIV sponsored the passage of approximately 800 young French women (known as les filles du roi) to the colony. Most of the French were farmers ("Canadiens" or "Habitants"), and the rate of population growth among the settlers themselves was very high.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_5">
+      <Text>Authorities in New France became more aggressive in their efforts to expel British traders and colonists from the Ohio Valley. They began construction of a series of fortifications to protect the area. In 1754, George Washington launched a surprise attack on a group of Canadien soldiers sleeping in the early morning hours. It came at a time when no declaration of war had been issued by either country. This frontier aggression known as the Jumonville affair set the stage for the French and Indian War (a US designation; in Canada it is usually referred to as the Seven Years' War, although French Canadians often call it La guerre de la Conquête ["The War of Conquest"]) in North America. By 1756, France and Britain were battling the Seven Years' War worldwide. In 1758, the British mounted an attack on New France by sea and took the French fort at Louisbourg.[NEWLINE][NEWLINE]On September 13, 1759, the British forces of General James Wolfe defeated those of French General Louis-Joseph de Montcalm on the Plains of Abraham outside Quebec City. With the exception of the small islands of Saint Pierre and Miquelon, located off the coast of Newfoundland, France ceded its North American possessions to Great Britain through the Treaty of Paris (1763) in favour of gaining the island of Guadeloupe for its then-lucrative sugar cane industry. The British Royal Proclamation of 1763 renamed Canada (part of New France) as the Province of Quebec.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_6">
+      <Text>With unrest growing in the colonies to the south, which would one day grow into the American Revolution, the British were worried that the French-speaking Canadians might also support the growing rebellion. At that time, French-speaking Canadians formed the vast majority of the population of the province of Quebec (more than 99%) and British immigration was not going well. To secure the allegiance of the approximately 90,000 French-speaking Canadians to the British crown, first Governor James Murray and later Governor Guy Carleton promoted the need for change. There was also a need to compromise between the conflicting demands of the French-speaking Canadian subjects and those of newly arrived British subjects. These efforts by the colonial governors eventually resulted in enactment of the Quebec Act of 1774.[NEWLINE][NEWLINE]The Quebec Act provided the people of Quebec their first Charter of Rights and paved the way to later official recognition of the French language and French culture. The act also allowed Canadiens to maintain French civil law and sanctioned freedom of religion, allowing the Roman Catholic Church to remain, one of the first cases in history of state-sanctioned freedom of religious practice.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_7">
+      <Text>Although the Quebec Act was unrelated to the events in Boston of 1773, and was not regarded as one of the Coercive Acts, the timing of its passage led British colonists to the south to believe that it was part of the program to punish them. The Quebec Act offended a variety of interest groups in the British colonies. Land speculators and settlers objected to the transfer of western lands previously claimed by the colonies to a non-representative government. Many feared the establishment of Catholicism in Quebec, and that the French Canadians were being courted to help oppress British Americans.[NEWLINE][NEWLINE]On June 27, 1775, General George Washington decided to attempt an invasion of Canada by the American Continental Army to wrest Quebec and the St. Lawrence River from the British. the invasion failed when British reinforcements came down the St. Lawrence in May 1776 and the Battle of Trois-Rivières turned into a disaster for the Americans. The army withdrew to Ticonderoga. Although some help was given to the Americans by the locals, Governor Carleton punished American sympathizers and public support of the American cause came to an end. In 1778, Frederick Haldimand took over for Guy Carleton as governor of Quebec.[NEWLINE][NEWLINE]The arrival of 10,000 Loyalists at Quebec in 1784 destroyed the political balance that Haldimand (and Carleton before him) had worked so hard to achieve. The swelling numbers of English encouraged them to make greater demands for recognition with the colonial government. To restore stability to his largest remaining North American colony, King George III sent Carleton back to Quebec to remedy the situation.[NEWLINE][NEWLINE]In ten years, Quebec had undergone a dramatic change. What worked for Carleton in 1774 was not likely to succeed in 1784. Specifically, there was no possibility of restoring the previous political balance – there were simply too many English people unwilling to reach a compromise with the 145,000 Canadiens or their colonial governor. The situation called for a more creative approach to problem solving.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_8">
+      <Text>Loyalists soon petitioned the government to be allowed to use the British legal system they were used to in the American colonies. The creation of Upper and Lower Canada in 1791 allowed most Loyalists to live under British laws and institutions, while the French-speaking population of Lower Canada could maintain their familiar French civil law and the Catholic religion. Therefore, Governor Haldimand (at the suggestion of Carleton) drew Loyalists away from Quebec City and Montreal by offering free land on the northern shore of Lake Ontario to anyone willing to swear allegiance to George III. The Loyalists were thus given land grants of 200 acres (81 ha) per person. Basically, this approach was designed with the intent of keeping French and English as far apart as possible. Therefore, after the separation of the Province of Quebec, Lower Canada and Upper Canada were formed, each with its own government.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TEXT_9">
+      <Text>In 1837, residents of Lower Canada – led by Louis-Joseph Papineau and Robert Nelson – formed an armed resistance group to seek an end to the unilateral control of the British governors. They made a Declaration of Rights with equality for all citizens without discrimination and a Declaration of Independence of Lower-Canada in 1838. Their actions resulted in rebellions in both Lower and Upper Canada. An unprepared British Army had to raise militia force; the rebel forces scored a victory in Saint-Denis but were soon defeated.[NEWLINE][NEWLINE]After the rebellions, Lord Durham was asked to undertake a study and prepare a report on the matter and to offer a solution for the British Parliament to assess. Following Durham's report, the British government merged the two colonial provinces into one Province of Canada in 1840 with the Act of Union.[95] The two colonies remained distinct in administration, election, and law.[NEWLINE][NEWLINE]In 1848, Baldwin and LaFontaine, allies and leaders of the Reformist party, were asked by Lord Elgin to form an administration together under the new policy of responsible government. The French language subsequently regained legal status in the Legislature.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ROC_QUEBEC_TITLE">
+      <Text>Quebec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ROC_QUEBEC_SHORT_DESC">
+      <Text>Quebec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ROC_QUEBEC_ADJECTIVE">
+      <Text>Québécois</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_DAWN_ROC_QUEBEC_TEXT">
+      <Text>Long life and triumph to you, René Lévesque, premier of Quebec and tribune of a people who would be masters in their own house. Raised on the Gaspé coast, you carried your nation's language first onto the airwaves and then into the halls of power, where you took the rivers of the north out of private hands and made them the common wealth of all Quebeckers. You gave your people a language of work and of law, and you put to them the question no one before you had dared ask aloud.[NEWLINE][NEWLINE]René Lévesque, your people look north to the forests and the great river and ask what may yet be built there. Will you make the cities of the St. Lawrence the equal of any in the world? Will you hold your language and your laws against every pressure? Can you build a civilization that will stand the test of time?</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_0">
+      <Text>Ville-Marie</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_1">
+      <Text>Pointe-Saint-Charles</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_2">
+      <Text>Verdun</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_3">
+      <Text>Westmount</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_4">
+      <Text>Dorval-L'Île-Dorval</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_5">
+      <Text>LaSalle</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_6">
+      <Text>Lachine</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_7">
+      <Text>Sainte-Anne-de-Bellevue</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_8">
+      <Text>Senneville</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_9">
+      <Text>Pointe-aux-Trembles</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_10">
+      <Text>Longue-Pointe</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_11">
+      <Text>Rivière-des-Prairies</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_12">
+      <Text>Outremont</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_13">
+      <Text>Ahuntsic-Cartierville</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_14">
+      <Text>Sault-au-Récollet</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_15">
+      <Text>Côte-des-Neiges</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_16">
+      <Text>Notre-Dame-de-Grâce</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_17">
+      <Text>Pointe-Claire</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_18">
+      <Text>Villeray-Saint-Michel-Parc-Extension</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_19">
+      <Text>Saint-Laurent</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_20">
+      <Text>Montréal-Nord</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_21">
+      <Text>Saint-Léonard</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_22">
+      <Text>Anjou</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_23">
+      <Text>L'Île-Bizard-Sainte-Geneviève</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_24">
+      <Text>Pierrefonds-Roxboro</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_25">
+      <Text>Le Plateau-Mont-Royal</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_26">
+      <Text>Côte-Saint-Louis</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_27">
+      <Text>Saint-Jean-Baptiste</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_28">
+      <Text>Saint-Louis-du-Mile-End</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_29">
+      <Text>Saint-Henri</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_30">
+      <Text>Saint-Gabriel</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_31">
+      <Text>Sainte-Cunégonde</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_32">
+      <Text>Mercier</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_33">
+      <Text>Hochelaga</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_34">
+      <Text>Maisonneuve</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_35">
+      <Text>Rosemont-La Petite-Patrie</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_36">
+      <Text>Saint-Paul</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_37">
+      <Text>Ville-Émard</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_38">
+      <Text>Saint-Pierre</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_39">
+      <Text>Bordeaux</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_40">
+      <Text>Cartierville</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_41">
+      <Text>De Lorimier</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_42">
+      <Text>Tétreaultville</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_43">
+      <Text>Beaconsfield-Baie-D'Urfé</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_44">
+      <Text>Côte-Saint-Luc</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_45">
+      <Text>Hampstead</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_46">
+      <Text>Montréal-Ouest</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_47">
+      <Text>Saraguay</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_48">
+      <Text>Montréal-Est</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_49">
+      <Text>Mont-Royal</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_50">
+      <Text>Dollard-des-Ormeaux</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_51">
+      <Text>Roxboro</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_52">
+      <Text>Kirkland</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_0">
+      <Text>Maurice</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_1">
+      <Text>Celine</Text>
+      <Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_2">
+      <Text>Loui-Joseph</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_3">
+      <Text>Henri</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_4">
+      <Text>Marie</Text>
+      <Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_5">
+      <Text>Jaques</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_6">
+      <Text>Pierre</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_7">
+      <Text>Sieur</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_8">
+      <Text>Denise</Text>
+      <Gender>feminine</Gender>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ROC_QUEBEC_9">
+      <Text>Armamd</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_CHAMPLAIN">
+      <Text>René Lévesque</Text>
+    </Row>
+	<Row Tag="TXT_KEY_LEADER_CHAMPLAIN_PEDIA">
+      <Text><!-- Add Civilopedia text here --></Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_HEADING_1">
+      <Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_LIVED">
+      <Text>1922 - 1987</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_NAME">
+      <Text>René Lévesque</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_SUBTITLE">
+      <Text>Leader of Quebec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TEXT_1">
+      <Text>René Lévesque (August 24, 1922 - November 1, 1987) was a journalist, cabinet minister and Premier of Quebec, and the founder of the Parti Québécois. Born in Campbellton, New Brunswick and raised in New Carlisle on the Gaspé coast, he spent the last year of the Second World War as a war correspondent attached to the United States Army, following the Allied advance into Germany and reaching Dachau in 1945.[NEWLINE][NEWLINE]He came home to become the best known broadcaster in the province. His current affairs programme Point de Mire made him a household name, and his part in the long Radio-Canada producers' strike of 1959 pushed him out of the studio and into politics.[NEWLINE][NEWLINE]Elected in 1960 as a Liberal under Jean Lesage, Lévesque became a driving force of the Quiet Revolution. As Minister of Natural Resources he carried the nationalisation of the province's private power companies into Hydro-Québec, fought on the slogan Maîtres chez nous (masters in our own house) which turned the question of who owned Quebec's economy into the central issue of its politics.[NEWLINE][NEWLINE]He broke with the Liberals in 1967 over sovereignty-association, a sovereign Quebec in economic partnership with Canada, and founded the Parti Québécois the following year. After two defeats the party took power in November 1976. His government passed the Charter of the French Language, which made French the language of work and public life, a public automobile insurance scheme, and a law restricting political donations to individual voters.[NEWLINE][NEWLINE]The sovereignty referendum he called in 1980 was lost by roughly three votes to two. The patriation of the Canadian constitution the following year, settled overnight without Quebec at the table, left him isolated in his own party as well as in the country. He resigned the leadership in 1985 and died in Montreal two years later.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TITLES_1">
+      <Text>Premier of Quebec</Text>
+    </Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TITLES_2">
+      <Text>Founder of the Parti Québécois</Text>
+    </Row>
+	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE">
+      <Text>+1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold per turn in a city for every 100 [ICON_GOLD] Gold spent in a city. Gain +1 [ICON_FOOD] Food in cities that touch borders with an internal city, -1 [ICON_FOOD] Food in cities that touch a foreign border.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE_SHORT">
+      <Text>Maîtres chez nous</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CABANE">
+      <Text>Cabane à Sucre</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CABANE_HELP">
+      <Text>Unique building for Quebec. Available at Engineering instead of Education. In addition to the usual effects of a Brewery, it provides +1 [ICON_HAPPINESS_1] Happiness, and gives the following bonuses:[NEWLINE][ICON_BULLET][ICON_RES_WINE] Wine: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_COFFEE] Coffee: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_TEA] Tea: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_SUGAR] Sugar: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET][ICON_RES_SALT] Salt: +2 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]Lumbermills: +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold[NEWLINE][NEWLINE]Requires a Lumbermill in the city to build.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CABANE_STRATEGY">
+      <Text>The Cabane à Sucre pays a forested city for the Lumbermills it already works, and for the luxuries it has improved.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_CABANE_PEDIA">
+      <Text>Every spring, when the nights still freeze and the days run warm, the sap rises in Quebec's maple stands and the sugar shacks open. The technique was learned from the First Nations of the St. Lawrence, who tapped the trees and reduced the sap long before the French arrived, and by the eighteenth century the sugaring-off was a fixed point in the colonial year. A cabane a sucre is a plain building out in the bush where the sap is boiled over a long fire; it takes some forty litres of it to make one litre of syrup, which is why the work has always been done in the woods rather than carried home.[NEWLINE][NEWLINE]What began as a chore became an institution. Families and then whole parishes came out for the boiling, and the shacks grew tables, then kitchens, then dance floors, serving pea soup, beans, ham and eggs poached in syrup, finished with tire sur la neige, hot syrup poured on clean snow and wound onto a stick. Quebec now makes the great majority of the world's maple syrup, held in such quantity that the producers keep a strategic reserve against bad years, and the sugar shack remains the place where the province entertains itself at the end of winter.</Text>
+    </Row>
+
+	<!-- Buildings that were pointing at another building's Civilopedia entry -->
+	<Row Tag="TXT_KEY_BUILDING_BREWERY_PEDIA">
+      <Text>Brewing is older than writing, and for most of that history it was housework: a household ration of weak beer, brewed at home, safer than the water. It left the house in the monasteries, whose brethren brewed at a scale that would feed travellers and sell the surplus, and whose rules about what might go into the pot became the first quality law. By the late Middle Ages brewing had passed to guilds and then to merchants, and the taxes levied on beer, wine, coffee, tea, sugar and salt had become one of the most dependable revenues a state could collect. Wars have been funded on drink and seasoning, and a few have been started by taxing them.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_BREWERY_STRATEGY">
+      <Text>The Brewery turns a city's drink and spice luxuries into Gold. Build it where Wine, Coffee, Tea, Sugar or Salt is already improved.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_CENSER_PEDIA">
+      <Text>A censer is a vessel for burning incense, swung on chains or set before an altar, and almost every religion has found a use for one. The resins it burns - frankincense and myrrh above all - grow in a narrow band of arid country, and the caravan routes that carried them north out of Arabia made cities rich along their whole length. Rome is said to have burned a year's harvest at a single imperial funeral. Where the smoke was valuable the vessels became valuable too, worked in bronze, silver and gold, and the censer maker's craft sat somewhere between the goldsmith's and the priest's.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_CENSER_STRATEGY">
+      <Text>The Censer Maker turns Incense, Tobacco and Perfume into Culture. Build it in a city working those luxuries.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_GEMCUTTER_PEDIA">
+      <Text>A rough gem is a dull pebble. Everything that makes it worth anything is done by the cutter, who reads the stone for its grain and its flaws and then grinds away most of its weight to get at the light inside. For most of history that meant polishing and shaping; the faceted cuts that make a diamond blaze are a late invention, worked out in Europe over the fifteenth and sixteenth centuries. The trade concentrated in a handful of towns that have held it for centuries - Antwerp, Jaipur, Idar-Oberstein - because the skill is passed hand to hand, and a cutter's reputation is worth more than the stone on the bench.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_GEMCUTTER_STRATEGY">
+      <Text>The Gemcutter turns Jade, Gems, Lapis Lazuli and Amber into Culture. Build it in a city working those luxuries.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_GROCER_PEDIA">
+      <Text>The grocer took his name from dealing in gross - by the whole sack and barrel rather than the handful - and in medieval London the Worshipful Company of Grocers held the right to weigh and inspect the spices coming into the city. That was a serious power. Pepper, cloves and nutmeg arrived from the far side of the world through a chain of intermediaries that fleets were later built to break, and whoever certified their weight stood at the end of it. The sack-and-barrel trade became the corner shop, then the supermarket, but the grocer's original business is unchanged: bringing distant food within reach of an ordinary kitchen.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_GROCER_STRATEGY">
+      <Text>The Grocer turns a city's food luxuries into Food. Build it where Truffles, Citrus, Olives, Coconuts, Cocoa or Spices are improved.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_REFINERY_PEDIA">
+      <Text>Crude oil out of the ground is nearly useless. A refinery heats it and separates it by weight: the lightest fractions off the top as gases and petrol, then kerosene, then diesel and fuel oils, with tar and asphalt left in the bottom of the column. The first refineries were built for kerosene, to light lamps, and petrol was a dangerous by-product they struggled to get rid of; the motor car reversed that within a generation. Cracking, which breaks heavy molecules into light ones, let refiners choose what to make rather than take what the crude gave them, and turned the refinery into the heart of an industrial economy.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_REFINERY_STRATEGY">
+      <Text>The Oil Refinery turns an improved source of Oil into Production and Gold. Build it in a city with Oil in its borders.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_TEXTILE_PEDIA">
+      <Text>Spinning and weaving were the great domestic labours, done by hand in every household that wore clothes, and the first industry to be taken out of the home and put under one roof with a water wheel to drive it. The mills that followed set the pattern for everything industrial after them: the working day measured by a bell, the division of a craft into a hundred repeated motions, towns that existed because a river fell fast enough to turn a wheel. They also set the pattern for the resistance, from machine breaking to the first factory acts, and the cloth they produced reached markets on the other side of the world.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_TEXTILE_STRATEGY">
+      <Text>The Textile Mill turns Dyes, Furs, Silk and Cotton into Production. Build it in a city working those luxuries.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_ISRAEL_STABLE_PEDIA">
+      <Text>A yeshiva is a house of study, where students work through the Talmud in pairs, arguing a passage aloud until it gives way. The great academies of Sura and Pumbedita in Babylonia held that tradition for centuries after the Second Temple fell, and their rulings travelled wherever Jewish communities had settled. The model was rebuilt in eastern Europe, at Volozhin and the yeshivas that followed it, and carried from there to Jerusalem and New York. What is learned in one is less a body of doctrine than a method: no text is read alone, and no reading is settled until it has survived an argument.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_ISRAEL_STABLE_STRATEGY">
+      <Text>The Yeshiva feeds a city from its herds and draws Faith from them. It needs no improved pasture, so it can be built early.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_OUTREMER_PEDIA">
+      <Text>Outremer - overseas - was what the French called the crusader states strung along the Levantine coast, four principalities holding a thin strip of land between the sea and the desert for the better part of two centuries. They survived on trade as much as on arms. The caravan roads from Damascus and the Red Sea ended at their ports, where Italian merchants were waiting, and the sugar, spices, glass and cotton that passed through made some of their lords far richer than their holdings in Europe. The settlers who stayed long enough took on the dress, the food and the building styles of the country, to the dismay of every new arrival from home.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_OUTREMER_STRATEGY">
+      <Text>The Outremer earns Culture and Faith alongside the Caravansary's trade. Build it in a city on your trade routes.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_SLAVE_PEDIA">
+      <Text>The Kingdom of Kongo met Portugal as a diplomatic equal in the 1480s, exchanged embassies with Lisbon and Rome, and adopted Christianity at its court. Within a generation that relationship had been bent almost entirely towards one commodity. Slaving raids on Kongo's frontiers, and eventually within it, fed the plantations of Brazil and the Caribbean; King Afonso I wrote to Lisbon in 1526 protesting that his kingdom was being emptied of its people and asking that the trade be stopped, and was ignored. The markets where captives were assembled and sold made particular towns wealthy and ruined the country they stood in, and the kingdom that had dealt with Europe on its own terms was broken by the traffic within two hundred years.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_TIMMYS_PEDIA">
+      <Text>Tim Horton was a defenceman who won four Stanley Cups with Toronto and opened a coffee and doughnut shop in Hamilton in 1964 as something to fall back on. He died in a car crash ten years later, by which time his partner Ron Joyce was buying out the family's share and turning forty shops into a national habit. There are now more of them in Canada than any other restaurant, in towns too small to hold anything else, and the country orders in a dialect of its own - a double-double, a box of Timbits, a large regular. Few national institutions are so thoroughly a matter of routine.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_TIMMYS_STRATEGY">
+      <Text>Tim Horton's banks a city's Gold and draws Culture from its rivers. Build it in a river city with a Market.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_BARAY_PEDIA">
+      <Text>A baray is a reservoir, built up rather than dug out: four earth embankments raised on the plain and filled, with a temple on an island at the centre. The Khmer built them on a scale nothing else in the medieval world approached - the West Baray at Angkor is eight kilometres long and still holds water after nine hundred years. What they were for is argued over to this day. They fed irrigation works and carried the city through the dry months, and they also stood for the ocean surrounding the world mountain, which is where the temple at the centre came in. A king who could command one was demonstrating both at once.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_JARLIQ_PEDIA">
+      <Text>A jarliq was a decree of the khan, written out, sealed and binding on everyone it reached. The Golden Horde ran a vast and mostly unsupervised territory on them: charters of appointment for subject princes, grants of safe conduct along the trade roads, and the exemptions from tax and requisition that the Russian church held for two centuries and guarded carefully. A merchant carrying the right jarliq could cross the steppe under the khan's protection, and a prince without one had no title worth anything. The marketplace and the chancery were the same institution here: what moved the caravans was not only the road but the piece of paper that said they could use it.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_BUILDING_BARAY_STRATEGY">
+      <Text>The Baray feeds a city while it grows and speeds its Great People. Build it in a city you mean to make large.</Text>
+    </Row>
+	<Row Tag="TXT_KEY_UNIT_CHAMPLAIN">
+      <Text>Champlain</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_CHAMPLAIN">
+      <Text>Tiles which this unit is standing on require 50% less [ICON_GOLD] to purchase.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_CHAMPLAIN">
+      <Text>Champlain</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_CHAMPLAIN_HELP">
+      <Text>Tiles which this unit is standing on require 50% less [ICON_GOLD] to purchase.</Text>
+	</Row>
+
+	<Row Tag="TXT_KEY_BUILDING_CANTERBURY">
+		<Text>Canterbury Cathedral</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CANTERBURY_HELP">
+		<Text>Unique Grand Temple for Anglican England. Needs neither a religion nor Temples. When built, destroys all your Temples, and Temples can no longer be built or bought in your cities. +16 [ICON_PEACE] Faith, +4 [ICON_HAPPINESS_1] Happiness and 2 Great Musician points. Costs 125 [ICON_PRODUCTION] Production, plus 30 for each Temple in your empire (before game speed). Each city that lost a Temple, including Temples in cities you capture later, gets +3 [ICON_PRODUCTION] Production and +3 [ICON_FOOD] Food.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CANTERBURY_STRATEGY">
+		<Text>Canterbury Cathedral replaces your Temples with Production and Food, so it pays off most when you have many Temples to give up. Every Temple you finish first makes it more expensive.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CANTERBURY_PEDIA">
+		<Text>Canterbury Cathedral is the seat of the Archbishop of Canterbury, the senior bishop of the Church of England. Augustine founded the first cathedral there in 597, and it was rebuilt in stone after the Norman Conquest. Thomas Becket was murdered in the cathedral in 1170, and his shrine drew pilgrims for centuries, among them those of Chaucer's Canterbury Tales, until Henry VIII had it destroyed in 1538. After the break with Rome, Canterbury became the mother church of the Church of England and, later, of the worldwide Anglican Communion.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANGLICAN_DISSOLVED">
+		<Text>Dissolved Temple</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANGLICAN_DISSOLVED_HELP">
+		<Text>+3 [ICON_PRODUCTION] Production and +3 [ICON_FOOD] Food in a city that lost its Temple to Canterbury Cathedral.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANGLICAN_NO_TEMPLE">
+		<Text>Church of England</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANGLICAN_NO_TEMPLE_HELP">
+		<Text>Temples cannot be built or bought in this city, because of Canterbury Cathedral.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_MARK_IV">
+		<Text>Mark IV</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_MARK_IV">
+		<Text>Unique Landship for Anglican England. Stronger than the Landship (65 [ICON_STRENGTH] instead of 60), and every tile costs it only 1 movement point, except that crossing a river still ends its move.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_MARK_IV_TEXT">
+		<Text>The Mark IV was Britain's main heavy tank of 1917 and the most-built tank of the First World War, with about 1,200 made. It improved on the Mark I with thicker armour and shorter guns that did not dig into the mud. At Cambrai in November 1917, nearly 500 tanks carried huge bundles of brushwood to drop into the wide trenches of the Hindenburg Line, and broke through about six kilometres on the first day. In April 1918 at Villers-Bretonneux, a Mark IV fought a German A7V in the first battle between tanks.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_TRENCH_CROSSER">
+		<Text>Trench Crosser</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_TRENCH_CROSSER_HELP">
+		<Text>Every tile costs 1 movement point, but crossing a river still ends the move.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_0">
+		<Text>Westminster</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_1">
+		<Text>Lambeth</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_2">
+		<Text>Durham</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_3">
+		<Text>Lincoln</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_4">
+		<Text>Ely</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_5">
+		<Text>Wells</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_6">
+		<Text>Lichfield</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_7">
+		<Text>Peterborough</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_8">
+		<Text>Chichester</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_9">
+		<Text>Rochester</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_10">
+		<Text>Worcester</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_11">
+		<Text>Hereford</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_12">
+		<Text>Ripon</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_13">
+		<Text>Chester</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_14">
+		<Text>Southwark</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_15">
+		<Text>St Albans</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_16">
+		<Text>Truro</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_17">
+		<Text>Wakefield</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_18">
+		<Text>Guildford</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_19">
+		<Text>Derby</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_20">
+		<Text>Chelmsford</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_21">
+		<Text>Greenwich</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_22">
+		<Text>Windsor</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_23">
+		<Text>Richmond</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_24">
+		<Text>Shrewsbury</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_25">
+		<Text>Tewkesbury</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_26">
+		<Text>Glastonbury</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_27">
+		<Text>Whitby</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_28">
+		<Text>Lindisfarne</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_29">
+		<Text>Beverley</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_30">
+		<Text>Southwell</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_31">
+		<Text>Sherborne</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_32">
+		<Text>Bradford</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_33">
+		<Text>Blackburn</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_34">
+		<Text>Malmesbury</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANGLICAN_35">
+		<Text>Stamford</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_0">
+		<Text>Thomas</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_1">
+		<Text>Anne</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_2">
+		<Text>Jane</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_3">
+		<Text>Edward</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_4">
+		<Text>Catherine</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_5">
+		<Text>Richard</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_6">
+		<Text>Margaret</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_7">
+		<Text>Francis</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_8">
+		<Text>Mary</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_9">
+		<Text>Walter</Text>
 	</Row>
 	</Language_en_US>
 </GameData>

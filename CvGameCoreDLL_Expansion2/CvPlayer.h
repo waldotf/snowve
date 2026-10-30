@@ -62,6 +62,14 @@ typedef std::vector< std::pair<UnitClassTypes, PromotionTypes> > UnitClassPromot
 typedef std::vector< std::pair<CivilizationTypes, LeaderHeadTypes> > CivLeaderArray;
 typedef FStaticVector<int, 152* 96, true, c_eCiv5GameplayDLL, 0> CvPlotsVector; // allocate the size of HUGE Terra world just in case (this is max that we ship with)
 
+// Which religion yield total CvPlayer::GetReligionYieldTimes100 returns
+enum ReligionYieldKind
+{
+	RELIGION_YIELD_LAST_TURN,
+	RELIGION_YIELD_TOTAL,
+	RELIGION_YIELD_DISCOUNTED
+};
+
 class CvPlayer
 {
 	friend class CvPlayerPolicies;
@@ -96,8 +104,9 @@ public:
 	bool CanLiberatePlayer(PlayerTypes ePlayer);
 	bool CanLiberatePlayerCity(PlayerTypes ePlayer);
 
-	CvUnit* initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, bool bNoMove=false, bool bSetupGraphical=true, int iMapLayer = 0, int iNumGoodyHutsPopped = 0);
+	CvUnit* initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, bool bNoMove=false, bool bSetupGraphical=true, int iMapLayer = 0, int iNumGoodyHutsPopped = 0, bool bGift = false);
 	CvUnit* initUnitWithNameOffset(UnitTypes eUnit, int nameOffset, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, bool bNoMove = false, bool bSetupGraphical = true, int iMapLayer = 0, int iNumGoodyHutsPopped = 0);
+	UnitTypes GetSwappedUnitType(UnitTypes eUnit) const;
 
 	void disbandUnit(bool bAnnounce);
 	void killUnits();
@@ -547,6 +556,10 @@ public:
 	PlayerTypes GetMostUnhappyCityRecipient();
 
 	int GetHappinessFromPolicies() const;
+	int GetNumImprovedSeaLuxuries() const;
+	int GetNumNationalWonders() const;
+	void DoGreatGeneralFreeUnits();
+	bool IsWorkerIgnoreTerrainCost() const;
 	int GetHappinessFromCities() const;
 	int GetHappinessFromBuildings() const;
 
@@ -558,6 +571,11 @@ public:
 	int GetHappinessFromResources() const;
 	int GetHappinessFromResourceVariety() const;
 	int GetHappinessFromReligion();
+
+	// Religion yields (see plans/religion-yields.md). iIndex is a YieldTypes, or NUM_YIELD_TYPES for Happiness.
+	void ChangeReligionYieldTimes100(int iIndex, int iChange);
+	int GetReligionYieldTimes100(int iIndex, ReligionYieldKind eKind) const;
+	void DoReligionYieldsTurn();
 	int GetHappinessFromNaturalWonders() const;
 
 	int GetExtraHappinessPerLuxury() const;
@@ -684,6 +702,10 @@ public:
 	void ChangeAttackBonusTurns(int iChange);
 	int GetCultureBonusTurns() const;
 	void ChangeCultureBonusTurns(int iChange);
+
+	int GetGreatWriterCultureBoostModifier() const;
+	void DoGreatWriterCultureBoost();
+
 	int GetTourismBonusTurns() const;
 	void ChangeTourismBonusTurns(int iChange);
 
@@ -1837,6 +1859,10 @@ protected:
 	FAutoVariable<int, CvPlayer> m_iAdvancedStartPoints;
 	FAutoVariable<int, CvPlayer> m_iAttackBonusTurns;
 	int m_iCultureBonusTurns;
+	// Game turn each of this player's Political Treatise Culture boosts runs out on (Anglican England).
+	// Plain vector rather than a sync archive variable: it only ever changes when a Great Writer is
+	// expended, which every client runs from the same game event.
+	std::vector<int> m_aiGreatWriterCultureBoostExpiry;
 	int m_iTourismBonusTurns;
 	FAutoVariable<int, CvPlayer> m_iGoldenAgeProgressMeter;
 	FAutoVariable<int, CvPlayer> m_iGoldenAgeMeterMod;
@@ -2020,6 +2046,10 @@ protected:
 	FAutoVariable<int, CvPlayer> m_iNumFreePolicies;
 	FAutoVariable<int, CvPlayer> m_iNumFreePoliciesEver; 
 	int m_iNumFreeTenets;
+	int m_aiReligionYieldPendingTimes100[NUM_YIELD_TYPES + 1];		// this turn so far
+	int m_aiReligionYieldLastTurnTimes100[NUM_YIELD_TYPES + 1];
+	int m_aiReligionYieldTotalTimes100[NUM_YIELD_TYPES + 1];
+	int m_aiReligionYieldDiscountedTimes100[NUM_YIELD_TYPES + 1];	// sum of y_t * 2^((t-T)/20) up to turn T
     int m_iMaxEffectiveCities;
 
 	int m_iLastSliceMoved;

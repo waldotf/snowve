@@ -1,6 +1,7 @@
 include("InstanceManager");
 include("IconSupport");
 include("GameCalendarUtilities.lua");
+include("SupportFunctions");
 
 -------------------------------------------------------------------
 -- Color Utilities
@@ -417,7 +418,13 @@ Panels = {
 							local turnScores = playerInfo.Scores[turn];
 							local value = turnScores and turnScores[scoreType];
 							if(value ~= nil) then
-								hoverEntry.HoverText:SetText(civName .. ": " .. Locale.ToNumber(value, "#,###,###,###"));
+								if(g_GraphFixedTop ~= nil) then
+									hoverEntry.HoverText:SetText(civName .. ": " .. string.format("%.3f", value));
+								elseif(g_GraphFractional) then
+									hoverEntry.HoverText:SetText(civName .. ": " .. string.format("%.2f", value));
+								else
+									hoverEntry.HoverText:SetText(civName .. ": " .. Locale.ToNumber(value, "#,###,###,###"));
+								end
 							else
 								hoverEntry.HoverText:SetText(civName .. ": -");
 							end
@@ -520,7 +527,9 @@ Panels = {
 				local increments = (maxValue - minValue) / (numVerticalMarkers - 1);
 							
 				for i,v in ipairs(g_GraphVerticalMarkers) do
-					if(i == 1) then
+					if(g_GraphFractional) then
+						v:SetText(string.format("%.2f", minValue + (i - 1) * increments));
+					elseif(i == 1) then
 						v:SetText(minValue);
 					elseif(i == numVerticalMarkers) then
 						v:SetText(maxValue);
@@ -660,11 +669,9 @@ Panels = {
 						if(s ~= 0) then
 							if turn < minTurn then
 								minTurn = turn;
-								print("updated min turn to " .. turn)
 							end
 							if turn > maxTurn then
 								maxTurn = turn;
-								print("updated max turn to " .. turn)
 							end
 						end
 					end
@@ -739,6 +746,17 @@ Panels = {
 				
 				Controls.NoGraphData:SetHide(true);
 				
+				if(g_GraphFixedTop ~= nil) then
+					-- Fractional graph (religion comparison): fixed top, bottom rounded down to a tenth
+					maxScore = g_GraphFixedTop;
+					minScore = math.min(math.floor(minScore * 10) / 10, maxScore - 0.1);
+				elseif(g_GraphFractional) then
+					-- Fractional graph (religion yields in hundredths): 5% buffer above the peak, no integer rounding
+					maxScore = maxScore + (maxScore - minScore) * 0.05;
+					if(maxScore <= minScore) then
+						maxScore = minScore + 1;
+					end
+				else
 				-- Add 5% buffer above the peak and below the minimum
 				local buffer = (maxScore - minScore) * 0.05;
 				maxScore = math.ceil(maxScore + buffer);
@@ -750,6 +768,7 @@ Panels = {
 				local newRange = range + numSegments - range % numSegments;		
 								
 				maxScore = newRange + minScore;
+				end
 				
 				local YScale = graphHeight / (maxScore - minScore);
 				
@@ -1254,19 +1273,465 @@ function SetCurrentPanel(panelIndex)
 	CurrentPanelIndex = panelIndex;
 end
 
+-------------------------------------------------
+-- Religion Yield Comparison (see plans/religion-yields.md)
+-- Each player records its discounted religion yield vector (REPLAYDATASET_RELIGION_*, times 100) and its team.
+-- Vectors are compared with <x,y> = x^T A y, A = diag(c_i^2), c_i = the yield's worth in Food.
+-------------------------------------------------
+-- Religion comparison graphs and the suffix of the yield datasets each one reads
+local RELIGION_COMPARE_DATASETS = {
+	REPLAYDATASET_RELIGIONCOMPARE = "",			-- cumulative (discounted)
+	REPLAYDATASET_RELIGIONCOMPARE_TURN = "_TURN",	-- per turn
+};
+local g_ReligionCompareDataSet = "REPLAYDATASET_RELIGIONCOMPARE";
+local RELIGION_COMPARE_SCORE = "RELIGIONCOMPARE_SCORE";	-- computed values are stored in Scores under this key
+
+-- true: plot cos(theta), from -1 to 1; false: plot theta in radians, from 0 to pi
+local RELIGION_COMPARE_SHOW_COSINE = true;
+
+local g_ReligionYields = {
+	{ DataSet = "REPLAYDATASET_RELIGION_HAPPINESS",  Name = "Happiness [ICON_HAPPINESS_1]",  Rate = 2 },
+	{ DataSet = "REPLAYDATASET_RELIGION_FOOD",       Name = "Food [ICON_FOOD]",       Rate = 1 },
+	{ DataSet = "REPLAYDATASET_RELIGION_PRODUCTION", Name = "Production [ICON_PRODUCTION]", Rate = 1 },
+	{ DataSet = "REPLAYDATASET_RELIGION_CULTURE",    Name = "Culture [ICON_CULTURE]",    Rate = 1/2 },
+	{ DataSet = "REPLAYDATASET_RELIGION_GOLD",       Name = "Gold [ICON_GOLD]",       Rate = 1/3 },
+	{ DataSet = "REPLAYDATASET_RELIGION_FAITH",      Name = "Faith [ICON_PEACE]",      Rate = 1/4 },
+	{ DataSet = "REPLAYDATASET_RELIGION_SCIENCE",    Name = "Science [ICON_RESEARCH]",    Rate = 1 },
+};
+local RELIGION_TEAM_DATASET = "REPLAYDATASET_RELIGION_TEAM";
+
+-- Yields pulldown: Similarity compares directions (cosine of the angle); a single yield plots that raw yield (to the hundredth)
+local g_ReligionYieldChoices = {
+	{ Name = "Similarity" },
+};
+for i, yield in ipairs(g_ReligionYields) do
+	table.insert(g_ReligionYieldChoices, { Name = yield.Name, Single = i });
+end
+
+local g_ReligionYieldChoice = 1;
+local g_ReligionCompareRef = nil;	-- { Player = playerInfo index } or { Team = team ID }
+local g_CurrentGraphDataSetType = nil;
+-- End game only: what was on screen when the end game screen was closed (Close Menu),
+-- put back when View Summary reopens it. Same game, so player indices still match.
+local g_EndGameRestore = nil;
+
+-- Religion vector in Food-equivalents (C x), or nil if the turn has no data
+local function GetReligionVector(turnScores)
+	if(turnScores == nil) then
+		return nil;
+	end
+	local v = {};
+	for i, yield in ipairs(g_ReligionYields) do
+		local x = turnScores[yield.DataSet .. RELIGION_COMPARE_DATASETS[g_ReligionCompareDataSet]];
+		if(x == nil) then
+			return nil;
+		end
+		v[i] = x * yield.Rate / 100;
+	end
+	return v;
+end
+
+-- Compare u and v: cos(theta) or theta in radians; nil if either is zero
+local function CompareReligionVectors(u, v)
+	local uu, vv = 0, 0;
+	for i = 1, #g_ReligionYields do
+		uu = uu + u[i] * u[i];
+		vv = vv + v[i] * v[i];
+	end
+	if(uu <= 0 or vv <= 0) then
+		return nil;
+	end
+	local nu, nv = math.sqrt(uu), math.sqrt(vv);
+
+	-- theta = 2 atan2(|u/|u| - v/|v||, |u/|u| + v/|v||) stays accurate near 0 and pi, unlike acos
+	local dot, diff, sum = 0, 0, 0;
+	for i = 1, #g_ReligionYields do
+		local a, b = u[i] / nu, v[i] / nv;
+		dot = dot + a * b;
+		diff = diff + (a - b) * (a - b);
+		sum = sum + (a + b) * (a + b);
+	end
+
+	if(RELIGION_COMPARE_SHOW_COSINE) then
+		return math.max(-1, math.min(1, dot));
+	end
+	return 2 * math.atan2(math.sqrt(diff), math.sqrt(sum));
+end
+
+local function IsMajorPlayerInfo(playerInfo)
+	local civ = GameInfo.Civilizations[playerInfo.Civilization];
+	return civ ~= nil and civ.Type ~= "CIVILIZATION_MINOR";
+end
+
+local function GetPlayerInfoName(playerInfo)
+	if(playerInfo.CivShortDescription ~= nil) then
+		return Locale.Lookup(playerInfo.CivShortDescription);
+	end
+	return Locale.Lookup(GameInfo.Civilizations[playerInfo.Civilization].ShortDescription);
+end
+
+-- Teams by ID, each with its members (playerInfo indices, ascending); a team's line is drawn on its first member
+local function GetReligionTeams()
+	local teams = {};
+	local teamIDs = {};
+	for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
+		if(IsMajorPlayerInfo(playerInfo)) then
+			local team = nil;
+			for turn, turnScores in pairs(playerInfo.Scores) do
+				if(turnScores[RELIGION_TEAM_DATASET] ~= nil) then
+					team = turnScores[RELIGION_TEAM_DATASET];
+					break;
+				end
+			end
+			if(team ~= nil) then
+				if(teams[team] == nil) then
+					teams[team] = {};
+					table.insert(teamIDs, team);
+				end
+				table.insert(teams[team], i);
+			end
+		end
+	end
+	table.sort(teamIDs);
+	return teams, teamIDs;
+end
+
+-- Fill Scores[turn][RELIGION_COMPARE_SCORE] for the current reference and yield choice
+local function ComputeReligionComparison()
+	local playerInfos = g_ReplayInfo.PlayerInfo;
+	local choice = g_ReligionYieldChoices[g_ReligionYieldChoice];
+	local ref = g_ReligionCompareRef;
+	local teams, teamIDs = GetReligionTeams();
+
+	for i, playerInfo in ipairs(playerInfos) do
+		for turn, turnScores in pairs(playerInfo.Scores) do
+			turnScores[RELIGION_COMPARE_SCORE] = nil;
+		end
+	end
+
+	-- The lines being drawn: players, or teams (sum of members) when comparing against a team.
+	-- Single yields hide the reference pulldown and always draw one line per player.
+	local lines = {};
+	if(ref ~= nil and ref.Team ~= nil and choice.Single == nil) then
+		for _, team in ipairs(teamIDs) do
+			table.insert(lines, { Team = team, Members = teams[team], Owner = teams[team][1] });
+		end
+	else
+		for i, playerInfo in ipairs(playerInfos) do
+			if(IsMajorPlayerInfo(playerInfo)) then
+				table.insert(lines, { Members = { i }, Owner = i });
+			end
+		end
+	end
+
+	local function LineVector(members, turn)
+		local sum = nil;
+		for _, i in ipairs(members) do
+			local v = GetReligionVector(playerInfos[i].Scores[turn]);
+			if(v ~= nil) then
+				if(sum == nil) then
+					sum = v;
+				else
+					for k = 1, #v do
+						sum[k] = sum[k] + v[k];
+					end
+				end
+			end
+		end
+		return sum;
+	end
+
+	local refMembers = nil;
+	if(ref ~= nil and ref.Team ~= nil) then
+		refMembers = teams[ref.Team];
+	elseif(ref ~= nil and ref.Player ~= nil) then
+		refMembers = { ref.Player };
+	end
+
+	for _, line in ipairs(lines) do
+		local isReference = (ref ~= nil) and ((ref.Team ~= nil and line.Team == ref.Team) or (ref.Player ~= nil and line.Owner == ref.Player));
+		for turn, turnScores in pairs(playerInfos[line.Owner].Scores) do
+			local v = LineVector(line.Members, turn);
+			if(v ~= nil) then
+				if(choice.Single ~= nil) then
+					turnScores[RELIGION_COMPARE_SCORE] = v[choice.Single] / g_ReligionYields[choice.Single].Rate;
+				elseif(not isReference and refMembers ~= nil) then
+					local w = LineVector(refMembers, turn);
+					if(w ~= nil) then
+						turnScores[RELIGION_COMPARE_SCORE] = CompareReligionVectors(v, w);
+					end
+				end
+			end
+		end
+	end
+end
+
+local function GetReligionCompareRefName(ref)
+	if(ref == nil) then
+		return "";
+	end
+	if(ref.Team ~= nil) then
+		return "vs Team " .. (ref.Team + 1);
+	end
+	local name = "vs " .. GetPlayerInfoName(g_ReplayInfo.PlayerInfo[ref.Player]);
+	local teams, teamIDs = GetReligionTeams();
+	for _, team in ipairs(teamIDs) do
+		for _, i in ipairs(teams[team]) do
+			if(i == ref.Player) then
+				return name .. " (Team " .. (team + 1) .. ")";
+			end
+		end
+	end
+	return name;
+end
+
+-- Sets a pulldown button's text, cropped with "..." to fit the box
+local function SetPulldownButtonText(button, width, text)
+	TruncateString(button:GetTextControl(), width - 40, text);
+end
+
+local function RefreshReligionComparePulldowns()
+	-- Default reference: the active player, else the first major player
+	if(g_ReligionCompareRef == nil) then
+		local active = g_ReplayInfo.ActivePlayer;
+		if(active ~= nil and g_ReplayInfo.PlayerInfo[active] ~= nil and IsMajorPlayerInfo(g_ReplayInfo.PlayerInfo[active])) then
+			g_ReligionCompareRef = { Player = active };
+		else
+			for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
+				if(IsMajorPlayerInfo(playerInfo)) then
+					g_ReligionCompareRef = { Player = i };
+					break;
+				end
+			end
+		end
+	end
+
+	local comparePulldown = Controls.ReligionComparePulldown;
+	comparePulldown:ClearEntries();
+	local entries = {};
+	for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
+		if(IsMajorPlayerInfo(playerInfo)) then
+			table.insert(entries, { Player = i });
+		end
+	end
+	local teams, teamIDs = GetReligionTeams();
+	for _, team in ipairs(teamIDs) do
+		table.insert(entries, { Team = team });
+	end
+	for _, ref in ipairs(entries) do
+		local controlTable = {};
+		comparePulldown:BuildEntry( "InstanceOne", controlTable );
+		SetPulldownButtonText(controlTable.Button, comparePulldown:GetSizeX(), GetReligionCompareRefName(ref));
+		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
+			g_ReligionCompareRef = ref;
+			SetCurrentGraphDataSet(g_ReligionCompareDataSet);
+		end);
+	end
+	comparePulldown:CalculateInternals();
+	SetPulldownButtonText(comparePulldown:GetButton(), comparePulldown:GetSizeX(), GetReligionCompareRefName(g_ReligionCompareRef));
+
+	local yieldsPulldown = Controls.ReligionYieldsPulldown;
+	yieldsPulldown:ClearEntries();
+	for i, choice in ipairs(g_ReligionYieldChoices) do
+		local controlTable = {};
+		yieldsPulldown:BuildEntry( "InstanceOne", controlTable );
+		SetPulldownButtonText(controlTable.Button, yieldsPulldown:GetSizeX(), choice.Name);
+		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
+			g_ReligionYieldChoice = i;
+			SetCurrentGraphDataSet(g_ReligionCompareDataSet);
+		end);
+	end
+	yieldsPulldown:CalculateInternals();
+	SetPulldownButtonText(yieldsPulldown:GetButton(), yieldsPulldown:GetSizeX(), g_ReligionYieldChoices[g_ReligionYieldChoice].Name);
+end
+
+-- Graphs that bundle several datasets behind one entry, picked with the graph group pulldown
+local g_GraphGroups = {
+	REPLAYDATASET_HAPPINESSGROUP = {
+		Choice = 1,
+		Members = {
+			{ Type = "REPLAYDATASET_EXCESSHAPINESS",        Name = "Excess" },
+			{ Type = "REPLAYDATASET_HAPPINESSFROMLUXURIES", Name = "From Luxuries" },
+			{ Type = "REPLAYDATASET_HAPPINESS",             Name = "Total" },
+			{ Type = "REPLAYDATASET_UNHAPPINESS",           Name = "Unhappiness" },
+		},
+	},
+	REPLAYDATASET_COMBATGROUP = {
+		Choice = 1,
+		Members = {
+			{ Type = "REPLAYDATASET_DAMAGEDEALTTOUNITS",  Name = "Damage Dealt to Units" },
+			{ Type = "REPLAYDATASET_DAMAGEDEALTTOCITIES", Name = "Damage Dealt to Cities" },
+			{ Type = "REPLAYDATASET_DAMAGETAKENBYUNITS",  Name = "Damage Taken by Units" },
+			{ Type = "REPLAYDATASET_DAMAGETAKENBYCITIES", Name = "Damage Taken by Cities" },
+			{ Type = "REPLAYDATASET_UNITSDAMAGEHEALED",   Name = "Damage Healed" },
+			{ Type = "REPLAYDATASET_NUMKILLEDUNITS",      Name = "Units Killed" },
+			{ Type = "REPLAYDATASET_NUMLOSTUNITS",        Name = "Units Lost" },
+		},
+	},
+	REPLAYDATASET_GOLDGROUP = {
+		Choice = 1,
+		Members = {
+			{ Type = "REPLAYDATASET_GOLDPERTURN",          Name = "Gold per Turn" },
+			{ Type = "REPLAYDATASET_TOTALGOLD",            Name = "Total Gold" },
+			{ Type = "REPLAYDATASET_TOTALGOLDGENERATED",   Name = "Total Gold Generated" },
+			{ Type = "REPLAYDATASET_GPTCITYCONNECTIONS",   Name = "Gold from City Connections" },
+			{ Type = "REPLAYDATASET_IMPROVEMENTMAINTENANCE", Name = "Improvement Maintenance" },
+			{ Type = "REPLAYDATASET_GOLDSPENTBUYS",        Name = "Gold Spent on Buys" },
+		},
+	},
+	REPLAYDATASET_UNITSGROUP = {
+		Choice = 1,
+		Members = {
+			{ Type = "REPLAYDATASET_NUMTRAINEDUNITS",    Name = "Number Trained" },
+			{ Type = "REPLAYDATASET_UNITHAMMERSSPENT",   Name = "Hammers Spent" },
+			{ Type = "REPLAYDATASET_GOLDSPENTUPGRADES",  Name = "Gold Spent on Upgrades" },
+			{ Type = "REPLAYDATASET_UNITMAINTENANCE",    Name = "Unit Maintenance" },
+			{ Type = "REPLAYDATASET_MILITARYMIGHT",      Name = "Military Might" },
+		},
+	},
+	-- Two pulldowns: the Great Person type, then the kind (dataset = kind Prefix .. member Key).
+	-- There is no Born dataset for Prophets, so that pair shows no data.
+	REPLAYDATASET_GREATPEOPLEGROUP = {
+		Choice = 1,
+		Members = {
+			{ Key = "SCIENTISTS", Name = "Scientists" },
+			{ Key = "ENGINEERS",  Name = "Engineers" },
+			{ Key = "MERCHANTS",  Name = "Merchants" },
+			{ Key = "WRITERS",    Name = "Writers" },
+			{ Key = "ARTISTS",    Name = "Artists" },
+			{ Key = "MUSICIANS",  Name = "Musicians" },
+			{ Key = "GENERALS",   Name = "Generals" },
+			{ Key = "ADMIRALS",   Name = "Admirals" },
+			{ Key = "PROPHETS",   Name = "Prophets" },
+		},
+		KindChoice = 1,
+		Kinds = {
+			{ Prefix = "REPLAYDATASET_TOTALNUMOF",  Name = "Total" },
+			{ Prefix = "REPLAYDATASET_NUMOFBOUGHT", Name = "Bought" },
+			{ Prefix = "REPLAYDATASET_NUMOFBORN",   Name = "Born" },
+		},
+	},
+};
+
+-- Dataset type of a graph group's member (and kind, for two-pulldown groups)
+local function GetGraphGroupDataSet(group, choice, kindChoice)
+	if(group.Kinds ~= nil) then
+		return group.Kinds[kindChoice].Prefix .. group.Members[choice].Key;
+	end
+	return group.Members[choice].Type;
+end
+
+-- Team-wide graphs: one line per team, drawn from the team's last player
+local g_TeamLastPlayerDataSets = {
+	REPLAYDATASET_TECHSKNOWN = true,
+};
+local TEAM_LAST_PLAYER_SCORE = "TEAMLASTPLAYER_SCORE";	-- computed values are stored in Scores under this key
+
+-- Copy dataSetType into Scores[turn][TEAM_LAST_PLAYER_SCORE] for each team's last player only.
+-- Returns false when the replay has no team data (recorded before REPLAYDATASET_RELIGION_TEAM existed).
+local function ComputeTeamLastPlayerScores(dataSetType)
+	local playerInfos = g_ReplayInfo.PlayerInfo;
+	for i, playerInfo in ipairs(playerInfos) do
+		for turn, turnScores in pairs(playerInfo.Scores) do
+			turnScores[TEAM_LAST_PLAYER_SCORE] = nil;
+		end
+	end
+
+	local teams, teamIDs = GetReligionTeams();
+	if(#teamIDs == 0) then
+		return false;
+	end
+	for _, team in ipairs(teamIDs) do
+		local members = teams[team];
+		local last = members[#members];
+		for turn, turnScores in pairs(playerInfos[last].Scores) do
+			turnScores[TEAM_LAST_PLAYER_SCORE] = turnScores[dataSetType];
+		end
+	end
+	return true;
+end
+
+-- Fill a pulldown with the names in entries; onPick(i) runs when entry i is clicked
+local function FillGraphGroupPulldown(pulldown, entries, current, onPick)
+	pulldown:ClearEntries();
+	for i, entry in ipairs(entries) do
+		local controlTable = {};
+		pulldown:BuildEntry( "InstanceOne", controlTable );
+		SetPulldownButtonText(controlTable.Button, pulldown:GetSizeX(), entry.Name);
+		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
+			onPick(i);
+		end);
+	end
+	pulldown:CalculateInternals();
+	SetPulldownButtonText(pulldown:GetButton(), pulldown:GetSizeX(), entries[current].Name);
+end
+
+local function RefreshGraphGroupPulldowns(groupType, group)
+	-- Groups with one pulldown use the wide one, which spans the rest of the row
+	local pulldown = (group.Kinds ~= nil) and Controls.GraphGroupPulldown or Controls.GraphGroupPulldownWide;
+	FillGraphGroupPulldown(pulldown, group.Members, group.Choice, function(i)
+		group.Choice = i;
+		SetCurrentGraphDataSet(groupType);
+	end);
+	if(group.Kinds ~= nil) then
+		FillGraphGroupPulldown(Controls.GraphGroupKindPulldown, group.Kinds, group.KindChoice, function(i)
+			group.KindChoice = i;
+			SetCurrentGraphDataSet(groupType);
+		end);
+	end
+end
+
 function SetCurrentGraphDataSet(dataSetIndex)
 
 	local ds = GameInfo.ReplayDataSets[dataSetIndex];
-	local graphDataSetPulldownButton = Controls.GraphDataSetPulldown:GetButton();
-	graphDataSetPulldownButton:LocalizeAndSetText(ds.Description);
+	g_CurrentGraphDataSetType = ds.Type;
+	local isReligionCompare = (RELIGION_COMPARE_DATASETS[ds.Type] ~= nil);
+	if(isReligionCompare) then
+		g_ReligionCompareDataSet = ds.Type;
+	end
+	local group = g_GraphGroups[ds.Type];
+
+	-- The graph name box shares its row with extra pulldowns only on the religion and grouped graphs
+	local hasExtraPulldowns = isReligionCompare or (group ~= nil);
+	Controls.GraphDataSetPulldown:SetHide(hasExtraPulldowns);
+	Controls.GraphDataSetPulldownNarrow:SetHide(not hasExtraPulldowns);
+	for _, pulldown in ipairs({ Controls.GraphDataSetPulldown, Controls.GraphDataSetPulldownNarrow }) do
+		SetPulldownButtonText(pulldown:GetButton(), pulldown:GetSizeX(), Locale.ConvertTextKey(ds.Description));
+	end
 	
 	local graphPanel = Panels[2];
-	graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
+	-- The reference pulldown only matters when comparing directions (Similarity)
+	Controls.ReligionComparePulldown:SetHide(not isReligionCompare or g_ReligionYieldChoices[g_ReligionYieldChoice].Single ~= nil);
+	Controls.ReligionYieldsPulldown:SetHide(not isReligionCompare);
+	Controls.GraphGroupPulldown:SetHide(group == nil or group.Kinds == nil);
+	Controls.GraphGroupPulldownWide:SetHide(group == nil or group.Kinds ~= nil);
+	Controls.GraphGroupKindPulldown:SetHide(group == nil or group.Kinds == nil);
+	-- Fractional axis with a fixed top for the cosine (or angle); integer axis otherwise
+	g_GraphFixedTop = nil;
+	g_GraphFractional = isReligionCompare;	-- religion values are cosines or yields in hundredths
+	if(isReligionCompare and g_ReligionYieldChoices[g_ReligionYieldChoice].Single == nil) then
+		g_GraphFixedTop = RELIGION_COMPARE_SHOW_COSINE and 1 or math.pi;
+	end
+	if(isReligionCompare) then
+		RefreshReligionComparePulldowns();
+		ComputeReligionComparison();
+		graphPanel.CurrentGraphDataSetIndex = RELIGION_COMPARE_SCORE;
+	elseif(group ~= nil) then
+		RefreshGraphGroupPulldowns(ds.Type, group);
+		graphPanel.CurrentGraphDataSetIndex = GetGraphGroupDataSet(group, group.Choice, group.KindChoice);
+	elseif(g_TeamLastPlayerDataSets[ds.Type] and ComputeTeamLastPlayerScores(ds.Type)) then
+		graphPanel.CurrentGraphDataSetIndex = TEAM_LAST_PLAYER_SCORE;
+	else
+		graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
+	end
 	graphPanel:DrawGraph();
 end
 
 function Refresh()
 	print("Refreshing Replay Viewer");
+
+	-- Player indices differ between replays
+	g_ReligionCompareRef = nil;
 
 	local graphPanel = Panels[2];
 	graphPanel.XRangeBoundsMin = nil;
@@ -1278,6 +1743,23 @@ function Refresh()
 		v:Refresh();
 	end
 	
+	local restore = g_EndGameRestore;
+	g_EndGameRestore = nil;
+	if(restore ~= nil) then
+		g_ReligionCompareRef = restore.ReligionCompareRef;
+		graphPanel.XRangeMinTurn = restore.XRangeMinTurn;
+		graphPanel.XRangeMaxTurn = restore.XRangeMaxTurn;
+		for i, checked in pairs(restore.LegendChecks) do
+			local graphLegend = graphPanel.GraphLegendsByPlayer[i];
+			if(graphLegend ~= nil) then
+				graphLegend.ShowHide:SetCheck(checked);
+			end
+		end
+		SetCurrentPanel(restore.PanelIndex);
+		SetCurrentGraphDataSet(restore.GraphDataSetType);
+		return;
+	end
+
 	SetCurrentPanel(1);
 
 	-- Get First Dataset Type
@@ -1307,6 +1789,23 @@ function ShowHideHandler( bIsHide )
 			Refresh();
 		end
 	else
+		if(g_bIsEndGame and g_ReplayInfo ~= nil and g_CurrentGraphDataSetType ~= nil) then
+			local graphPanel = Panels[2];
+			local legendChecks = {};
+			for i, graphLegend in pairs(graphPanel.GraphLegendsByPlayer) do
+				legendChecks[i] = graphLegend.ShowHide:IsChecked();
+			end
+			g_EndGameRestore = {
+				PanelIndex = CurrentPanelIndex,
+				GraphDataSetType = g_CurrentGraphDataSetType,
+				XRangeMinTurn = graphPanel.XRangeMinTurn,
+				-- A range that ran to the last turn keeps running to it if the game went on (DrawGraph clamps it)
+				XRangeMaxTurn = (graphPanel.XRangeMaxTurn ~= nil and graphPanel.XRangeMaxTurn == graphPanel.XRangeBoundsMax) and math.huge or graphPanel.XRangeMaxTurn,
+				ReligionCompareRef = g_ReligionCompareRef,
+				LegendChecks = legendChecks,
+			};
+		end
+
 		-- Dispose of temporary data.
 		-- NOTE: This is all hard-coded here but could probably be better architected.
 		-- Free Instances
@@ -1443,26 +1942,99 @@ replayInfoPulldown:CalculateInternals();
 
 function RefreshGraphDataSets()		
 	
-	local graphDataSetPulldown = Controls.GraphDataSetPulldown;
-	graphDataSetPulldown:ClearEntries();
-	
+	-- Datasets still recorded but not offered as graphs
+	local hiddenDataSets = {
+		REPLAYDATASET_GPTDEALS = true,
+	};
+	-- Members of a graph group are reached through the group's entry
+	for _, group in pairs(g_GraphGroups) do
+		for i = 1, #group.Members do
+			for k = 1, (group.Kinds ~= nil and #group.Kinds or 1) do
+				hiddenDataSets[GetGraphGroupDataSet(group, i, k)] = true;
+			end
+		end
+	end
+
+	-- Graph order: bundles first, then yields with Population (each total next to its per-turn graph),
+	-- then the rest; anything not listed goes alphabetically before the bottom group
+	local topOrder = {
+		"REPLAYDATASET_GOLDGROUP",
+		"REPLAYDATASET_HAPPINESSGROUP",
+		"REPLAYDATASET_UNITSGROUP",
+		"REPLAYDATASET_COMBATGROUP",
+		"REPLAYDATASET_GREATPEOPLEGROUP",
+		"REPLAYDATASET_RELIGIONCOMPARE",
+		"REPLAYDATASET_RELIGIONCOMPARE_TURN",
+		"REPLAYDATASET_SCORE",
+		"REPLAYDATASET_POPULATION",
+		"REPLAYDATASET_FOODPERTURN",
+		"REPLAYDATASET_PRODUCTIONPERTURN",
+		"REPLAYDATASET_SCIENCEPERTURN",
+		"REPLAYDATASET_TOTALSCIENCE",
+		"REPLAYDATASET_CULTUREPERTURN",
+		"REPLAYDATASET_TOTALCULTURE",
+		"REPLAYDATASET_FAITHPERTURN",
+		"REPLAYDATASET_TOTALFAITH",
+		"REPLAYDATASET_CITYCOUNT",
+		"REPLAYDATASET_TOTALLAND",
+		"REPLAYDATASET_WORKEDTILES",
+		"REPLAYDATASET_IMPROVEDTILES",
+		"REPLAYDATASET_NUMREVEALEDTILES",
+		"REPLAYDATASET_NUMBEROFWORKERS",
+		"REPLAYDATASET_TECHSKNOWN",
+		"REPLAYDATASET_NUMBEROFPOLICIES",
+		"REPLAYDATASET_GOLDENAGETURNS",
+		"REPLAYDATASET_KINGSDAYCOUNT",
+		"REPLAYDATASET_TOTALKINGSDAYS",
+		"REPLAYDATASET_NUMCITIESREL",
+		"REPLAYDATASET_NUMBUILTWONDERS",
+		"REPLAYDATASET_BUILDINGHAMMERSSPENT",
+		"REPLAYDATASET_BUILDINGMAINTENANCE",
+		"REPLAYDATASET_LOSTHAMMERSFROMLOSTWONDERS",
+		"REPLAYDATASET_TOTALCHOPS",
+		"REPLAYDATASET_TURNSSTAGNATED",
+	};
+	local bottomOrder = {
+		"REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS",
+		"REPLAYDATASET_TURNPAUSES",
+		"REPLAYDATASET_TURNRESETS",
+	};
+	local rank = {};
+	for i, dataSetType in ipairs(topOrder) do
+		rank[dataSetType] = i;
+	end
+	for i, dataSetType in ipairs(bottomOrder) do
+		rank[dataSetType] = 2000 + i;
+	end
+
 	local graphEntries = {};
 	for row in GameInfo.ReplayDataSets() do
-		table.insert(graphEntries, {Locale.Lookup(row.Description), row.Type});
+		if(not hiddenDataSets[row.Type]) then
+			table.insert(graphEntries, {Locale.Lookup(row.Description), row.Type});
+		end
 	end	
 	
-	table.sort(graphEntries, function(a,b) return Locale.Compare(a[1], b[1]) == -1; end);
+	table.sort(graphEntries, function(a,b)
+		local ra, rb = rank[a[2]] or 1000, rank[b[2]] or 1000;
+		if(ra ~= rb) then
+			return ra < rb;
+		end
+		return Locale.Compare(a[1], b[1]) == -1;
+	end);
 	
-	for i,v in ipairs(graphEntries) do
-		local controlTable = {};
-		graphDataSetPulldown:BuildEntry( "InstanceOne", controlTable );
-		controlTable.Button:LocalizeAndSetText(v[1]);
+	for _, graphDataSetPulldown in ipairs({ Controls.GraphDataSetPulldown, Controls.GraphDataSetPulldownNarrow }) do
+		graphDataSetPulldown:ClearEntries();
+		for i,v in ipairs(graphEntries) do
+			local controlTable = {};
+			graphDataSetPulldown:BuildEntry( "InstanceOne", controlTable );
+			SetPulldownButtonText(controlTable.Button, graphDataSetPulldown:GetSizeX(), v[1]);
 
-		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
-			SetCurrentGraphDataSet(v[2]);
-		end);
+			controlTable.Button:RegisterCallback(Mouse.eLClick, function()
+				SetCurrentGraphDataSet(v[2]);
+			end);
+		end
+		graphDataSetPulldown:CalculateInternals();
 	end
-	graphDataSetPulldown:CalculateInternals();
 	
 end
 

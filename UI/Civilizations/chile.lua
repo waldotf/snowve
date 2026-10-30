@@ -18,8 +18,3 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 	end
 end);
 end
-
-local oldUnitID = GameInfo.Units.UNIT_GREAT_ADMIRAL.ID
-local newUnitID = GameInfo.Units.UNIT_CHILE_GREAT_ADMIRAL.ID
-local iCivType = GameInfo.Civilizations["CIVILIZATION_CHILE"].ID
-replaceUnitType(oldUnitID, newUnitID, iCiv, iCivType)

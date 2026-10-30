@@ -114,6 +114,7 @@ public:
 	int GetDefenseMod() const;
 
 	int GetDropRange() const;
+	int GetStandingPlotBuyCostDiscount() const;
 	int GetExtraNavalMoves() const;
 	int GetHPHealedIfDefeatEnemy() const;
 	int GetGoldenAgeValueFromKills() const;
@@ -148,6 +149,7 @@ public:
 
 	bool IsIgnoreTerrainCost() const;
 	bool IsRoughTerrainEndsTurn() const;
+	bool IsIgnoreTerrainCostExceptRivers() const;
 	bool IsHoveringUnit() const;
 	bool IsFlatMovementCost() const;
 	bool IsCanMoveImpassable() const;
@@ -285,6 +287,7 @@ protected:
 	int m_iAttackMod;
 	int m_iDefenseMod;
 	int m_iDropRange;
+	int m_iStandingPlotBuyCostDiscount;
 	int m_iExtraNavalMoves;
 	int m_iHPHealedIfDefeatEnemy;
 	int m_iGoldenAgeValueFromKills;
@@ -317,6 +320,7 @@ protected:
 	bool m_bHillsDoubleMove;
 	bool m_bIgnoreTerrainCost;
 	bool m_bRoughTerrainEndsTurn;
+	bool m_bIgnoreTerrainCostExceptRivers;
 	bool m_bHoveringUnit;
 	bool m_bFlatMovementCost;
 	bool m_bCanMoveImpassable;

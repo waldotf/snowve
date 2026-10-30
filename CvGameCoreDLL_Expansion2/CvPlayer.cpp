@@ -62,7 +62,7 @@
 // Version 1 
 //	 * CvPlayer save version reset for expansion pack 2.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 17;
+const int g_CurrentCvPlayerVersion = 18;
 
 //Simply empty check utility.
 bool isEmpty(const char* szString)
@@ -893,6 +893,7 @@ void CvPlayer::uninit()
 	m_iAttackBonusTurns = 0;
 	m_iCultureBonusTurns = 0;
 	m_iTourismBonusTurns = 0;
+	m_aiGreatWriterCultureBoostExpiry.clear();
 	m_iGoldenAgeProgressMeter = 0;
 	m_iGoldenAgeMeterMod = 0;
 	m_iNumGoldenAges = 0;
@@ -1074,6 +1075,13 @@ void CvPlayer::uninit()
 	m_iNumFreePolicies = 0;
 	m_iNumFreePoliciesEver = 0;
 	m_iNumFreeTenets = 0;
+	for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
+	{
+		m_aiReligionYieldPendingTimes100[iI] = 0;
+		m_aiReligionYieldLastTurnTimes100[iI] = 0;
+		m_aiReligionYieldTotalTimes100[iI] = 0;
+		m_aiReligionYieldDiscountedTimes100[iI] = 0;
+	}
 	m_iNumFreeGreatPeople = 0;
 	m_iNumMayaBoosts = 0;
 	m_iNumFaithGreatPeople = 0;
@@ -1551,6 +1559,7 @@ void CvPlayer::initFreeUnits(CvGameInitialItemsOverrides& /*kOverrides*/)
 	// Defensive units
 	iFreeCount = gameStartEra.getStartingDefenseUnits();
 	iFreeCount += playerHandicap.getStartingDefenseUnits();
+	iFreeCount += GetPlayerTraits()->GetStartingDefenseUnitChange();
 
 	if(!GC.getGame().isOption("GAMEOPTION_AI_HANDICAP_START"))
 	{
@@ -1577,6 +1586,7 @@ void CvPlayer::initFreeUnits(CvGameInitialItemsOverrides& /*kOverrides*/)
 	// Explore units
 	iFreeCount = gameStartEra.getStartingExploreUnits();
 	iFreeCount += playerHandicap.getStartingExploreUnits();
+	iFreeCount += GetPlayerTraits()->GetStartingExploreUnitChange();
 
 	if(!GC.getGame().isOption("GAMEOPTION_AI_HANDICAP_START"))
 	{
@@ -3398,11 +3408,45 @@ bool CvPlayer::CanLiberatePlayerCity(PlayerTypes ePlayer)
 }
 
 //	--------------------------------------------------------------------------------
-CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI, DirectionTypes eFacingDirection, bool bNoMove, bool bSetupGraphical, int iMapLayer /* = 0 */, int iNumGoodyHutsPopped)
+// Civilization_UnitTypeSwaps: this civ's own version of eUnit (Zulu Worker for a Worker), or the
+// original unit when eUnit is another civ's swapped unit that it gives back (a gifted Zulu Worker).
+// Done here, in game logic, so every client creates the same unit.
+UnitTypes CvPlayer::GetSwappedUnitType(UnitTypes eUnit) const
+{
+	const CivilizationTypes eCiv = getCivilizationType();
+	if(eUnit == NO_UNIT || eCiv == NO_CIVILIZATION)
+		return eUnit;
+
+	const UnitTypes eOwn = getCivilizationInfo().GetUnitTypeSwap(eUnit);
+	if(eOwn != NO_UNIT)
+		return eOwn;
+
+	for(int iCiv = 0; iCiv < GC.getNumCivilizationInfos(); iCiv++)
+	{
+		if(iCiv == eCiv)
+			continue;
+		const CvCivilizationInfo* pkCivInfo = GC.getCivilizationInfo((CivilizationTypes)iCiv);
+		if(pkCivInfo == NULL)
+			continue;
+		const UnitTypes eOriginal = pkCivInfo->GetUnitTypeSwapRevert(eUnit);
+		if(eOriginal != NO_UNIT)
+		{
+			// Then our own version of it, if we have one (a Zulu Worker taken by Vietnam is a Vietnamese Worker)
+			const UnitTypes eOwnOfOriginal = getCivilizationInfo().GetUnitTypeSwap(eOriginal);
+			return (eOwnOfOriginal != NO_UNIT) ? eOwnOfOriginal : eOriginal;
+		}
+	}
+
+	return eUnit;
+}
+
+CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI, DirectionTypes eFacingDirection, bool bNoMove, bool bSetupGraphical, int iMapLayer /* = 0 */, int iNumGoodyHutsPopped, bool bGift)
 {
 	CvAssertMsg(eUnit != NO_UNIT, "Unit is not assigned a valid value");
 	if (eUnit == NO_UNIT)
 		return NULL;
+
+	eUnit = GetSwappedUnitType(eUnit);
 
 	CvUnitEntry* pkUnitDef = GC.getUnitInfo(eUnit);
 	CvAssertFmt(pkUnitDef != NULL, "Trying to create unit of type %d, which does not exist", eUnit);
@@ -3421,6 +3465,12 @@ CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI,
 			m_bEverTrainedBuilder = true;
 		}
 		// end added for the tutorial
+
+		static const UnitClassTypes eGreatGeneralClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL", true);
+		if(!bGift && eGreatGeneralClass != NO_UNITCLASS && pUnit->getUnitClassType() == eGreatGeneralClass)
+		{
+			DoGreatGeneralFreeUnits();
+		}
 	}
 
 	m_kPlayerAchievements.AddUnit(pUnit);
@@ -3433,6 +3483,8 @@ CvUnit* CvPlayer::initUnitWithNameOffset(UnitTypes eUnit, int nameOffset, int iX
 	CvAssertMsg(eUnit != NO_UNIT, "Unit is not assigned a valid value");
 	if (eUnit == NO_UNIT)
 		return NULL;
+
+	eUnit = GetSwappedUnitType(eUnit);
 
 	CvUnitEntry* pkUnitDef = GC.getUnitInfo(eUnit);
 	CvAssertFmt(pkUnitDef != NULL, "Trying to create unit of type %d, which does not exist", eUnit);
@@ -4420,25 +4472,24 @@ void CvPlayer::doTurnPostDiplomacy()
 				int iLoop = 0;
 				for(CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 				{
-					const OrderData* pOrderNode = pLoopCity->headOrderQueueNode();
-					int iData1 = -1;
-					if(pLoopCity->isProductionBuilding())
-					{
-						if(pOrderNode != NULL)
-						{
-							iData1 = pOrderNode->iData1;
-						}
-
-					const BuildingTypes eBuilding = (BuildingTypes)iData1;
-					SetNumBuildingClassesBeingBuilt(eBuilding, GetNumBuildingClassesBeingBuilt(eBuilding)+1);
-					}
-
 					// A city with an empty production queue has no head node (Sentry SNOWVE-H0, -H3).
-					if(pOrderNode != NULL && pOrderNode->eOrderType == ORDER_TRAIN)
+					// Both branches test the node read here rather than calling isProductionBuilding(),
+					// which re-reads the head of the queue: when the two reads disagreed, iData1 stayed
+					// -1 and indexed m_paiBuildingClassesBeingBuilt at -1 -- an out-of-bounds read and
+					// write, which is worse than the null dereference it replaced.
+					const OrderData* pOrderNode = pLoopCity->headOrderQueueNode();
+					if(pOrderNode != NULL)
 					{
-						iData1 = pOrderNode->iData1;
-						const UnitTypes eUnit = (UnitTypes)iData1;
-						SetNumUnitClassesBeingBuilt(eUnit, GetNumUnitClassesBeingBuilt(eUnit)+1);
+						if(pOrderNode->eOrderType == ORDER_CONSTRUCT)
+						{
+							const BuildingTypes eBuilding = (BuildingTypes)pOrderNode->iData1;
+							SetNumBuildingClassesBeingBuilt(eBuilding, GetNumBuildingClassesBeingBuilt(eBuilding)+1);
+						}
+						else if(pOrderNode->eOrderType == ORDER_TRAIN)
+						{
+							const UnitTypes eUnit = (UnitTypes)pOrderNode->iData1;
+							SetNumUnitClassesBeingBuilt(eUnit, GetNumUnitClassesBeingBuilt(eUnit)+1);
+						}
 					}
 				}
 			}
@@ -4533,6 +4584,17 @@ void CvPlayer::doTurnPostDiplomacy()
 	// Science
 	doResearch();
 
+	// Snowve: a city that finished an order this turn got no research-process science above (the
+	// overflow exploit fix in CvCity::doProduction). Science has now been collected, so release that
+	// latch; otherwise a city switched to Research during the coming turn shows no science for it.
+	{
+		int iLoop = 0;
+		for(CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			pLoopCity->SetFinishedOrderThisTurn(false);
+		}
+	}
+
 	GetEspionage()->DoTurn();
 
 	// Faith
@@ -4550,6 +4612,8 @@ void CvPlayer::doTurnPostDiplomacy()
 	DoIncomingUnits();
 
 	const int iGameTurn = kGame.getGameTurn();
+
+	DoReligionYieldsTurn();
 
 	GatherPerTurnReplayStats(iGameTurn);
 
@@ -4743,6 +4807,7 @@ void CvPlayer::DoUnitReset()
 		}
 
 		// Finally (now that healing is done), restore movement points
+		pLoopUnit->UpdateFriendlyTerritoryTurnMoves();
 		pLoopUnit->setMoves(pLoopUnit->maxMoves());
 		pLoopUnit->setHasMoved(false);
 		if(pLoopUnit->IsGreatGeneral())
@@ -8129,6 +8194,16 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 		iProductionNeeded += (pkBuildingInfo->GetNumCityCostMod() * getNumCities());
 	}
 
+	// Extra cost per finished building of a class (Canterbury Cathedral: +30 per Temple)
+	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		const int iExtraCost = pkBuildingInfo->GetExtraCostPerBuildingClass(iI);
+		if(iExtraCost != 0)
+		{
+			iProductionNeeded += iExtraCost * getBuildingClassCount((BuildingClassTypes)iI);
+		}
+	}
+
 	if(isMinorCiv())
 	{
 		iProductionNeeded *= GC.getMINOR_CIV_PRODUCTION_PERCENT();
@@ -10336,7 +10411,7 @@ int CvPlayer::GetCulturePerTurnFromBonusTurnsTimes100() const
 /// Modifier for all Cities' culture
 int CvPlayer::GetJONSCultureCityModifier() const
 {
-	return m_iJONSCultureCityModifier;
+	return m_iJONSCultureCityModifier + GetGreatWriterCultureBoostModifier();
 }
 
 //	--------------------------------------------------------------------------------
@@ -12093,7 +12168,142 @@ int CvPlayer::GetHappinessFromPolicies() const
 
 	iHappiness += (getGreatPersonImprovementCount() * m_pPlayerPolicies->GetNumericModifier(POLICYMOD_HAPPINESS_FROM_GREAT_IMPROVEMENTS));
 
+	// Both counts cost something to work out, so only ask for them if a policy actually pays for them
+	const int iHappinessPerSeaLuxury = m_pPlayerPolicies->GetNumericModifier(POLICYMOD_HAPPINESS_PER_IMPROVED_SEA_LUXURY);
+	if(iHappinessPerSeaLuxury != 0)
+	{
+		iHappiness += (GetNumImprovedSeaLuxuries() * iHappinessPerSeaLuxury);
+	}
+
+	const int iHappinessPerNationalWonder = m_pPlayerPolicies->GetNumericModifier(POLICYMOD_HAPPINESS_PER_NATIONAL_WONDER);
+	if(iHappinessPerNationalWonder != 0)
+	{
+		iHappiness += (GetNumNationalWonders() * iHappinessPerNationalWonder);
+	}
+
 	return iHappiness;
+}
+
+//	--------------------------------------------------------------------------------
+/// Water tiles we hold that carry a luxury resource with the improvement that trades it (Exploration finisher).
+/// Every tile we own counts, not just the ones a city can work: borders reach past the third ring.
+int CvPlayer::GetNumImprovedSeaLuxuries() const
+{
+	int iCount = 0;
+
+	for(uint uiPlotIndex = 0; uiPlotIndex < m_aiPlots.size(); uiPlotIndex++)
+	{
+		if(m_aiPlots[uiPlotIndex] == -1)
+		{
+			continue;
+		}
+
+		CvPlot* pLoopPlot = GC.getMap().plotByIndex(m_aiPlots[uiPlotIndex]);
+		if(pLoopPlot == NULL || pLoopPlot->getOwner() != GetID() || !pLoopPlot->isWater())
+		{
+			continue;
+		}
+
+		const ResourceTypes eResource = pLoopPlot->getResourceType(getTeam());
+		if(eResource == NO_RESOURCE)
+		{
+			continue;
+		}
+
+		CvResourceInfo* pkResource = GC.getResourceInfo(eResource);
+		if(pkResource == NULL || pkResource->getResourceUsage() != RESOURCEUSAGE_LUXURY)
+		{
+			continue;
+		}
+
+		const ImprovementTypes eImprovement = pLoopPlot->getImprovementType();
+		if(eImprovement == NO_IMPROVEMENT || pLoopPlot->IsImprovementPillaged())
+		{
+			continue;
+		}
+
+		CvImprovementEntry* pkImprovement = GC.getImprovementInfo(eImprovement);
+		if(pkImprovement != NULL && pkImprovement->IsImprovementResourceTrade(eResource))
+		{
+			iCount++;
+		}
+	}
+
+	return iCount;
+}
+
+//	--------------------------------------------------------------------------------
+/// How many National Wonders we hold, for the policies that pay Happiness per National Wonder.
+/// Only classes marked CountsAsNationalWonder count: the game's own isNationalWonderClass also takes
+/// in the Palace, the guilds and every capped dummy building.
+int CvPlayer::GetNumNationalWonders() const
+{
+	int iCount = 0;
+
+	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		const BuildingClassTypes eBuildingClass = static_cast<BuildingClassTypes>(iI);
+		CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo(eBuildingClass);
+		if(pkBuildingClassInfo != NULL && pkBuildingClassInfo->isCountsAsNationalWonder())
+		{
+			iCount += getBuildingClassCount(eBuildingClass);
+		}
+	}
+
+	return iCount;
+}
+
+//	--------------------------------------------------------------------------------
+/// Fascist Art: a policy can hand out a Great Person of its own whenever we gain a Great General,
+/// however it arrives (experience, Great Person points, Faith, a wonder's free unit, ...). Called
+/// from initUnit, which a gifted General skips, so passing one between teammates pays nothing.
+void CvPlayer::DoGreatGeneralFreeUnits()
+{
+	for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
+	{
+		const PolicyTypes ePolicy = static_cast<PolicyTypes>(iPolicyLoop);
+		if(!GetPlayerPolicies()->HasPolicy(ePolicy) || GetPlayerPolicies()->IsPolicyBlocked(ePolicy))
+		{
+			continue;
+		}
+
+		CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
+		if(pkPolicyInfo == NULL)
+		{
+			continue;
+		}
+
+		const UnitClassTypes eFreeUnitClass = pkPolicyInfo->GetGreatGeneralFreeUnitClass();
+		if(eFreeUnitClass == NO_UNITCLASS)
+		{
+			continue;
+		}
+
+		// This civ's own unit for that class, so a unique Great Person is respected
+		const UnitTypes eFreeUnit = (UnitTypes)getCivilizationInfo().getCivilizationUnits(eFreeUnitClass);
+		CvCity* pCapital = getCapitalCity();
+		if(eFreeUnit != NO_UNIT && pCapital != NULL)
+		{
+			initUnit(eFreeUnit, pCapital->getX(), pCapital->getY());
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Does a policy branch we have unlocked let our Workers ignore terrain movement costs? (Autocracy)
+bool CvPlayer::IsWorkerIgnoreTerrainCost() const
+{
+	for(int iI = 0; iI < GC.getNumPolicyBranchInfos(); iI++)
+	{
+		const PolicyBranchTypes eBranch = static_cast<PolicyBranchTypes>(iI);
+		CvPolicyBranchEntry* pkBranchInfo = GC.getPolicyBranchInfo(eBranch);
+		if(pkBranchInfo != NULL && pkBranchInfo->IsWorkerIgnoreTerrainCost() && m_pPlayerPolicies->IsPolicyBranchUnlocked(eBranch))
+		{
+			return true;
+		}
+	}
+
+	return false;
 }
 
 //	--------------------------------------------------------------------------------
@@ -12301,6 +12511,64 @@ int CvPlayer::GetHappinessFromReligion()
 	}
 
 	return iHappinessFromReligion;
+}
+
+//	--------------------------------------------------------------------------------
+/// Add to this turn's religion yields (times 100). iIndex is a YieldTypes, or NUM_YIELD_TYPES for Happiness.
+void CvPlayer::ChangeReligionYieldTimes100(int iIndex, int iChange)
+{
+	CvAssertMsg(iIndex >= 0 && iIndex <= NUM_YIELD_TYPES, "invalid religion yield index");
+	if(iIndex >= 0 && iIndex <= NUM_YIELD_TYPES)
+	{
+		m_aiReligionYieldPendingTimes100[iIndex] += iChange;
+	}
+}
+
+//	--------------------------------------------------------------------------------
+int CvPlayer::GetReligionYieldTimes100(int iIndex, ReligionYieldKind eKind) const
+{
+	if(iIndex < 0 || iIndex > NUM_YIELD_TYPES)
+	{
+		return 0;
+	}
+
+	switch(eKind)
+	{
+	case RELIGION_YIELD_LAST_TURN:
+		return m_aiReligionYieldLastTurnTimes100[iIndex];
+	case RELIGION_YIELD_TOTAL:
+		return m_aiReligionYieldTotalTimes100[iIndex];
+	case RELIGION_YIELD_DISCOUNTED:
+		return m_aiReligionYieldDiscountedTimes100[iIndex];
+	default:
+		return 0;
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Add founder-belief yields paid to the player, then close this turn's religion yields
+void CvPlayer::DoReligionYieldsTurn()
+{
+	ChangeReligionYieldTimes100(YIELD_CULTURE, GetCulturePerTurnFromReligionTimes100());
+	ChangeReligionYieldTimes100(YIELD_FAITH, GetFaithPerTurnFromReligion() * 100);
+	ChangeReligionYieldTimes100(YIELD_GOLD, GetTreasury()->GetGoldPerTurnFromReligion() * 100);
+	ChangeReligionYieldTimes100(NUM_YIELD_TYPES, GetHappinessFromReligion() * 100);
+
+	// A yield on turn t is worth 2^(-t/20) of one on turn 0. Keep the sum discounted to the current turn,
+	// P = a * P + y with a = 2^(-1/20) ~ 0.965936: that is the turn-0 value times 2^(T/20), a factor every
+	// player shares, so angles are unchanged and late-game values don't round away. Integer math only (MP sync).
+	for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
+	{
+		const int iThisTurn = m_aiReligionYieldPendingTimes100[iI];
+
+		long long lDiscounted = (long long)m_aiReligionYieldDiscountedTimes100[iI] * 965936;
+		lDiscounted = (lDiscounted >= 0 ? lDiscounted + 500000 : lDiscounted - 500000) / 1000000;
+		m_aiReligionYieldDiscountedTimes100[iI] = (int)lDiscounted + iThisTurn;
+
+		m_aiReligionYieldTotalTimes100[iI] += iThisTurn;
+		m_aiReligionYieldLastTurnTimes100[iI] = iThisTurn;
+		m_aiReligionYieldPendingTimes100[iI] = 0;
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -13582,6 +13850,74 @@ int CvPlayer::GetTourismBonusTurns() const
 
 //	--------------------------------------------------------------------------------
 // Set Tourism Bonus for a certain period of time
+/// Culture modifier from this player's Political Treatise boosts that are still running (Anglican England)
+int CvPlayer::GetGreatWriterCultureBoostModifier() const
+{
+	const int iBoostPerTreatise = GetPlayerTraits()->GetGreatWriterCultureBoost();
+	if(iBoostPerTreatise == 0)
+	{
+		return 0;
+	}
+
+	const int iGameTurn = GC.getGame().getGameTurn();
+	int iModifier = 0;
+	for(std::vector<int>::const_iterator it = m_aiGreatWriterCultureBoostExpiry.begin(); it != m_aiGreatWriterCultureBoostExpiry.end(); ++it)
+	{
+		// Boosts are never removed as they run out, so expired ones are simply skipped here
+		if(*it > iGameTurn)
+		{
+			iModifier += iBoostPerTreatise;
+		}
+	}
+
+	return iModifier;
+}
+
+//	--------------------------------------------------------------------------------
+/// A Great Writer wrote a Political Treatise: start another Culture boost, on top of any already running (Anglican England)
+void CvPlayer::DoGreatWriterCultureBoost()
+{
+	CvPlayerTraits* pTraits = GetPlayerTraits();
+	if(pTraits->GetGreatWriterCultureBoost() == 0 || pTraits->GetGreatWriterCultureBoostTurns() <= 0)
+	{
+		return;
+	}
+
+	const int iGameTurn = GC.getGame().getGameTurn();
+
+	// Forget the boosts that have run out, so the list stays short over a long game
+	std::vector<int> aiStillRunning;
+	for(std::vector<int>::const_iterator it = m_aiGreatWriterCultureBoostExpiry.begin(); it != m_aiGreatWriterCultureBoostExpiry.end(); ++it)
+	{
+		if(*it > iGameTurn)
+		{
+			aiStillRunning.push_back(*it);
+		}
+	}
+	m_aiGreatWriterCultureBoostExpiry.swap(aiStillRunning);
+
+	// The trait's duration is the number of turns on Quick speed; slower speeds scale with their Culture rate
+	int iQuickCulturePercent = 67;
+	const GameSpeedTypes eQuickSpeed = (GameSpeedTypes)GC.getInfoTypeForString("GAMESPEED_QUICK", true);
+	if(eQuickSpeed != NO_GAMESPEED)
+	{
+		CvGameSpeedInfo* pkQuickSpeed = GC.getGameSpeedInfo(eQuickSpeed);
+		if(pkQuickSpeed != NULL && pkQuickSpeed->getCulturePercent() > 0)
+		{
+			iQuickCulturePercent = pkQuickSpeed->getCulturePercent();
+		}
+	}
+
+	int iTurns = pTraits->GetGreatWriterCultureBoostTurns() * GC.getGame().getGameSpeedInfo().getCulturePercent() / iQuickCulturePercent;
+	if(iTurns < 1)
+	{
+		iTurns = 1;
+	}
+
+	m_aiGreatWriterCultureBoostExpiry.push_back(iGameTurn + iTurns);
+}
+
+//	--------------------------------------------------------------------------------
 void CvPlayer::ChangeTourismBonusTurns(int iChange)
 {
 	if (iChange != 0)
@@ -17324,13 +17660,6 @@ void CvPlayer::setTurnActiveForPbem(bool bActive)
 //	--------------------------------------------------------------------------------
 void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 {
-	float t1;
-	float t2;
-	GC.getGame().GetTurnTimerData(t1, t2);
-	if (isHuman() && isAlive())
-	{
-		//SLOG("%f %f setTurnActive player: %d bNewValue: %d bDoTurn: %d", t1, t2, GetID(), bNewValue ? 1 : 0, bDoTurn ? 1 : 0);
-	}
 	if(isTurnActive() != bNewValue)
 	{
 		m_bTurnActive = bNewValue;
@@ -24030,6 +24359,13 @@ void CvPlayer::Read(FDataStream& kStream)
 	{
 		m_iNumFreeTenets = 0;
 	}
+	for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
+	{
+		kStream >> m_aiReligionYieldPendingTimes100[iI];
+		kStream >> m_aiReligionYieldLastTurnTimes100[iI];
+		kStream >> m_aiReligionYieldTotalTimes100[iI];
+		kStream >> m_aiReligionYieldDiscountedTimes100[iI];
+	}
 	kStream >> m_iNumFreeGreatPeople;
 	kStream >> m_iNumMayaBoosts;
 	kStream >> m_iNumFaithGreatPeople;
@@ -24323,6 +24659,16 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_ppiImprovementYieldChange;
 		kStream >> m_ppiResourceYieldChange;
 
+	if(uiVersion >= 18)
+	{
+		int iNumCultureBoosts = 0;
+		kStream >> iNumCultureBoosts;
+		m_aiGreatWriterCultureBoostExpiry.resize(iNumCultureBoosts);
+		for(int iI = 0; iI < iNumCultureBoosts; iI++)
+		{
+			kStream >> m_aiGreatWriterCultureBoostExpiry[iI];
+		}
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -24593,6 +24939,13 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iNumFreePolicies;
 	kStream << m_iNumFreePoliciesEver;
 	kStream << m_iNumFreeTenets;
+	for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
+	{
+		kStream << m_aiReligionYieldPendingTimes100[iI];
+		kStream << m_aiReligionYieldLastTurnTimes100[iI];
+		kStream << m_aiReligionYieldTotalTimes100[iI];
+		kStream << m_aiReligionYieldDiscountedTimes100[iI];
+	}
 	kStream << m_iNumFreeGreatPeople;
 	kStream << m_iNumMayaBoosts;
 	kStream << m_iNumFaithGreatPeople;
@@ -24799,6 +25152,12 @@ void CvPlayer::Write(FDataStream& kStream) const
 
 	kStream << m_ppiImprovementYieldChange;
 	kStream << m_ppiResourceYieldChange;
+
+	kStream << (int)m_aiGreatWriterCultureBoostExpiry.size();
+	for(unsigned int ui = 0; ui < m_aiGreatWriterCultureBoostExpiry.size(); ui++)
+	{
+		kStream << m_aiGreatWriterCultureBoostExpiry[ui];
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -26918,6 +27277,26 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FAITHPERTURN"), iGameTurn, GetTotalFaithPerTurn());
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TOTALFAITH"), iGameTurn, GetFaith());
+
+		// Religion yield vectors (times 100; discounted cumulative, and _TURN for last turn) and team, read by the Replay Viewer's religion graphs
+		static const char* aszReligionYieldDataSets[NUM_YIELD_TYPES + 1] =
+		{
+			"REPLAYDATASET_RELIGION_FOOD",
+			"REPLAYDATASET_RELIGION_PRODUCTION",
+			"REPLAYDATASET_RELIGION_GOLD",
+			"REPLAYDATASET_RELIGION_SCIENCE",
+			"REPLAYDATASET_RELIGION_CULTURE",
+			"REPLAYDATASET_RELIGION_FAITH",
+			"REPLAYDATASET_RELIGION_HAPPINESS",
+		};
+		for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
+		{
+			setReplayDataValue(getReplayDataSetIndex(aszReligionYieldDataSets[iI]), iGameTurn, m_aiReligionYieldDiscountedTimes100[iI]);
+			CvString strTurnDataSet = aszReligionYieldDataSets[iI];
+			strTurnDataSet += "_TURN";
+			setReplayDataValue(getReplayDataSetIndex(strTurnDataSet.c_str()), iGameTurn, m_aiReligionYieldLastTurnTimes100[iI]);
+		}
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_RELIGION_TEAM"), iGameTurn, getTeam());
 
 		ReligionTypes eReligion = GetReligions()->GetReligionCreatedByPlayer();
 		const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eReligion, GetID());

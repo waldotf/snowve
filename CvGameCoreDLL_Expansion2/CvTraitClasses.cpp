@@ -80,6 +80,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_iExtraHappinessPerLuxury(0), // NQMP GJS - New Netherlands UA
 	m_iExtraSpies(0),
 	m_iHappinessPerReligion(0), // NQMP GJS - New Ottoman UA
+	m_iGreatWriterCultureModifier(0),
 	m_iUnresearchedTechBonusFromKills(0),
 	m_iExtraFoundedCityTerritoryClaimRange(0),
 	m_iFreeSocialPoliciesPerEra(0),
@@ -90,8 +91,15 @@ CvTraitEntry::CvTraitEntry() :
 	m_iSameTypeProductionModifier(0),
 	m_iFoodFromChops(0),
 	m_iProdFromChops(0),
+	m_iCivilianParadropRange(0),
+	m_iGreatWriterCultureBoost(0),
+	m_iGreatWriterCultureBoostTurns(0),
+	m_iStartingDefenseUnitChange(0),
+	m_iStartingExploreUnitChange(0),
+	m_iFriendlyTerritoryMoveChange(0),
 
 	m_eFreeUnitPrereqTech(NO_TECH),
+	m_eCivilianParadropPrereqTech(NO_TECH),
 	m_eFreeBuilding(NO_BUILDING),
 
 	m_eFreeCapitalBuilding(NO_BUILDING),
@@ -129,6 +137,9 @@ CvTraitEntry::CvTraitEntry() :
 	m_paiExtraYieldThreshold(NULL),
 	m_paiYieldChange(NULL),
 	m_paiYieldChangeStrategicResources(NULL),
+	m_paiGoldSpentYieldChange(NULL),
+	m_paiForeignBorderCityYieldChange(NULL),
+	m_paiDomesticBorderCityYieldChange(NULL),
 	m_paiYieldChangeLuxuryResources(NULL), // NQMP GJS - New Netherlands UA
 	m_paiYieldChangeNaturalWonder(NULL),
 	m_paiYieldChangePerTradePartner(NULL),
@@ -506,6 +517,54 @@ int CvTraitEntry::GetHappinessPerReligion() const
 }
 // NQMP GJS - New Ottoman UA end
 
+/// Accessor: percent bonus to the Culture from a Great Writer's Political Treatise (Anglican England)
+int CvTraitEntry::GetGreatWriterCultureModifier() const
+{
+	return m_iGreatWriterCultureModifier;
+}
+
+/// Accessor: range at which this civ's civilian units can be dropped onto coastal land, 0 if they cannot (Tonga)
+int CvTraitEntry::GetCivilianParadropRange() const
+{
+	return m_iCivilianParadropRange;
+}
+
+/// Accessor: tech the civilian drop waits for, NO_TECH if it needs none (Tonga)
+TechTypes CvTraitEntry::GetCivilianParadropPrereqTech() const
+{
+	return m_eCivilianParadropPrereqTech;
+}
+
+/// Accessor: percent Culture the empire gains for a few turns when a Great Writer writes a Political Treatise (Anglican England)
+int CvTraitEntry::GetGreatWriterCultureBoost() const
+{
+	return m_iGreatWriterCultureBoost;
+}
+
+/// Accessor: how long one of those boosts lasts, in turns at Quick speed (Anglican England)
+int CvTraitEntry::GetGreatWriterCultureBoostTurns() const
+{
+	return m_iGreatWriterCultureBoostTurns;
+}
+
+/// Accessor: starting defensive units on top of the era's, which may be negative (Quebec)
+int CvTraitEntry::GetStartingDefenseUnitChange() const
+{
+	return m_iStartingDefenseUnitChange;
+}
+
+/// Accessor: starting exploring units on top of the era's, which may be negative (Quebec)
+int CvTraitEntry::GetStartingExploreUnitChange() const
+{
+	return m_iStartingExploreUnitChange;
+}
+
+/// Accessor: extra movement civilian and naval units get inside our own borders (Philippines)
+int CvTraitEntry::GetFriendlyTerritoryMoveChange() const
+{
+	return m_iFriendlyTerritoryMoveChange;
+}
+
 /// Accessor: modifier for beaker bonus towards unresearched tech upon killing unit from that tech
 int CvTraitEntry::GetUnresearchedTechBonusFromKills() const
 {
@@ -814,6 +873,24 @@ int CvTraitEntry::GetYieldChange(int i) const
 }
 
 /// Accessor:: Extra yield from strategic resources
+/// Accessor: yield every city gets each time the player spends a batch of Gold (Quebec)
+int CvTraitEntry::GetGoldSpentYieldChange(int i) const
+{
+	return m_paiGoldSpentYieldChange ? m_paiGoldSpentYieldChange[i] : 0;
+}
+
+/// Accessor: yield a city gets while its territory touches another major civ's (Quebec)
+int CvTraitEntry::GetForeignBorderCityYieldChange(int i) const
+{
+	return m_paiForeignBorderCityYieldChange ? m_paiForeignBorderCityYieldChange[i] : 0;
+}
+
+/// Accessor: yield a city gets while its territory touches one of the player's other cities (Quebec)
+int CvTraitEntry::GetDomesticBorderCityYieldChange(int i) const
+{
+	return m_paiDomesticBorderCityYieldChange ? m_paiDomesticBorderCityYieldChange[i] : 0;
+}
+
 int CvTraitEntry::GetYieldChangeStrategicResources(int i) const
 {
 	return m_paiYieldChangeStrategicResources ? m_paiYieldChangeStrategicResources[i] : -1;
@@ -1077,6 +1154,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_iExtraHappinessPerLuxury				= kResults.GetInt("ExtraHappinessPerLuxury"); // NQMP GJS - New Netherlands UA
 	m_iExtraSpies							= kResults.GetInt("ExtraSpies");
 	m_iHappinessPerReligion					= kResults.GetInt("HappinessPerReligion"); // NQMP GJS - New Ottoman UA
+	m_iGreatWriterCultureModifier			= kResults.GetInt("GreatWriterCultureModifier");
 	m_iUnresearchedTechBonusFromKills		= kResults.GetInt("UnresearchedTechBonusFromKills");
 	m_iExtraFoundedCityTerritoryClaimRange  = kResults.GetInt("ExtraFoundedCityTerritoryClaimRange");
 	m_iFreeSocialPoliciesPerEra				= kResults.GetInt("FreeSocialPoliciesPerEra");
@@ -1094,6 +1172,12 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_iSameTypeProductionModifier			= kResults.GetInt("SameTypeProductionModifier");
 	m_iFoodFromChops						= kResults.GetInt("FoodFromChops");
 	m_iProdFromChops						= kResults.GetInt("ProdFromChops");
+	m_iCivilianParadropRange				= kResults.GetInt("CivilianParadropRange");
+	m_iGreatWriterCultureBoost				= kResults.GetInt("GreatWriterCultureBoost");
+	m_iGreatWriterCultureBoostTurns			= kResults.GetInt("GreatWriterCultureBoostTurns");
+	m_iStartingDefenseUnitChange			= kResults.GetInt("StartingDefenseUnitChange");
+	m_iStartingExploreUnitChange			= kResults.GetInt("StartingExploreUnitChange");
+	m_iFriendlyTerritoryMoveChange			= kResults.GetInt("FriendlyTerritoryMoveChange");
 
 	const char* szTextVal = NULL;
 	szTextVal = kResults.GetText("FreeUnit");
@@ -1106,6 +1190,12 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	if(szTextVal)
 	{
 		m_eFreeUnitPrereqTech = (TechTypes)GC.getInfoTypeForString(szTextVal, true);
+	}
+
+	szTextVal = kResults.GetText("CivilianParadropPrereqTech");
+	if(szTextVal)
+	{
+		m_eCivilianParadropPrereqTech = (TechTypes)GC.getInfoTypeForString(szTextVal, true);
 	}
 
 	//// CMP DLL THING
@@ -1188,6 +1278,9 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 
 	kUtility.SetYields(m_paiYieldChange, "Trait_YieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeStrategicResources, "Trait_YieldChangesStrategicResources", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiGoldSpentYieldChange, "Trait_GoldSpentYieldChanges", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiForeignBorderCityYieldChange, "Trait_ForeignBorderCityYieldChanges", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiDomesticBorderCityYieldChange, "Trait_DomesticBorderCityYieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeLuxuryResources, "Trait_YieldChangesLuxuryResources", "TraitType", szTraitType); // NQMP GJS - New Netherlands UA
 	kUtility.SetYields(m_paiYieldChangeNaturalWonder, "Trait_YieldChangesNaturalWonder", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangePerTradePartner, "Trait_YieldChangesPerTradePartner", "TraitType", szTraitType);
@@ -1592,6 +1685,20 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_iExtraHappinessPerLuxury += trait->GetExtraHappinessPerLuxury(); // NQMP GJS - New Netherlands UA
 			m_iExtraSpies += trait->GetExtraSpies();
 			m_iHappinessPerReligion += trait->GetHappinessPerReligion(); // NQMP GJS - New Ottoman UA
+			m_iGreatWriterCultureModifier += trait->GetGreatWriterCultureModifier();
+			m_iCivilianParadropRange += trait->GetCivilianParadropRange();
+			m_iGreatWriterCultureBoost += trait->GetGreatWriterCultureBoost();
+			if(trait->GetGreatWriterCultureBoostTurns() > m_iGreatWriterCultureBoostTurns)
+			{
+				m_iGreatWriterCultureBoostTurns = trait->GetGreatWriterCultureBoostTurns();
+			}
+			m_iStartingDefenseUnitChange += trait->GetStartingDefenseUnitChange();
+			m_iStartingExploreUnitChange += trait->GetStartingExploreUnitChange();
+			m_iFriendlyTerritoryMoveChange += trait->GetFriendlyTerritoryMoveChange();
+			if(trait->GetCivilianParadropPrereqTech() != NO_TECH)
+			{
+				m_eCivilianParadropPrereqTech = trait->GetCivilianParadropPrereqTech();
+			}
 			m_iUnresearchedTechBonusFromKills += trait->GetUnresearchedTechBonusFromKills();
 			m_iExtraFoundedCityTerritoryClaimRange += trait->GetExtraFoundedCityTerritoryClaimRange();
 			m_iFreeSocialPoliciesPerEra += trait->GetFreeSocialPoliciesPerEra();
@@ -1707,6 +1814,9 @@ void CvPlayerTraits::InitPlayerTraits()
 				}
 				m_iFreeCityYield[iYield] = trait->GetYieldChange(iYield);
 				m_iYieldChangeStrategicResources[iYield] = trait->GetYieldChangeStrategicResources(iYield);
+				m_iGoldSpentYieldChange[iYield] = trait->GetGoldSpentYieldChange(iYield);
+				m_iForeignBorderCityYieldChange[iYield] = trait->GetForeignBorderCityYieldChange(iYield);
+				m_iDomesticBorderCityYieldChange[iYield] = trait->GetDomesticBorderCityYieldChange(iYield);
 				m_iYieldChangeLuxuryResources[iYield] = trait->GetYieldChangeLuxuryResources(iYield); // NQMP GJS - New Netherlands UA
 				m_iYieldChangeNaturalWonder[iYield] = trait->GetYieldChangeNaturalWonder(iYield);
 				m_iYieldChangePerTradePartner[iYield] = trait->GetYieldChangePerTradePartner(iYield);
@@ -1807,6 +1917,34 @@ void CvPlayerTraits::Uninit()
 	m_aFreeResourceXCities.clear();
 }
 
+/// Does any of this player's traits pay out yields for Gold spent?
+bool CvPlayerTraits::IsAnyGoldSpentYieldChange() const
+{
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		if(m_iGoldSpentYieldChange[iYield] != 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/// Does any of this player's traits change yields in cities that touch a border?
+bool CvPlayerTraits::IsAnyBorderCityYieldChange() const
+{
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		if(m_iForeignBorderCityYieldChange[iYield] != 0 || m_iDomesticBorderCityYieldChange[iYield] != 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 /// Reset data members
 void CvPlayerTraits::Reset()
 {
@@ -1873,6 +2011,14 @@ void CvPlayerTraits::Reset()
 	m_iExtraHappinessPerLuxury = 0; // NQMP GJS - New Netherlands UA
 	m_iExtraSpies = 0;
 	m_iHappinessPerReligion = 0; // NQMP GJS - New Ottoman UA
+	m_iGreatWriterCultureModifier = 0;
+	m_iCivilianParadropRange = 0;
+	m_eCivilianParadropPrereqTech = NO_TECH;
+	m_iGreatWriterCultureBoost = 0;
+	m_iGreatWriterCultureBoostTurns = 0;
+	m_iStartingDefenseUnitChange = 0;
+	m_iStartingExploreUnitChange = 0;
+	m_iFriendlyTerritoryMoveChange = 0;
 	m_iUnresearchedTechBonusFromKills = 0;
 	m_iExtraFoundedCityTerritoryClaimRange = 0;
 	m_iFreeSocialPoliciesPerEra = 0;
@@ -1940,6 +2086,9 @@ void CvPlayerTraits::Reset()
 		m_iExtraYieldThreshold[iYield] = 0;
 		m_iFreeCityYield[iYield] = 0;
 		m_iYieldChangeStrategicResources[iYield] = 0;
+		m_iGoldSpentYieldChange[iYield] = 0;
+		m_iForeignBorderCityYieldChange[iYield] = 0;
+		m_iDomesticBorderCityYieldChange[iYield] = 0;
 		m_iYieldChangeLuxuryResources[iYield] = 0; // NQMP GJS - New Netherlands UA
 		m_iYieldChangeNaturalWonder[iYield] = 0;
 		m_iYieldChangePerTradePartner[iYield] = 0;
@@ -2906,6 +3055,8 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 
 	kStream >> m_iHappinessPerReligion; // NQMP GJS - New Ottoman UA
 
+	kStream >> m_iGreatWriterCultureModifier;
+
 	kStream >> m_iUnresearchedTechBonusFromKills;
 
 	if (uiVersion >= 4)
@@ -3206,13 +3357,48 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 	{
 		m_aUniqueLuxuryAreas.clear();
 	}
+
+	if (uiVersion >= 20)
+	{
+		kStream >> m_iCivilianParadropRange;
+		kStream >> m_eCivilianParadropPrereqTech;
+	}
+
+	if (uiVersion >= 21)
+	{
+		kStream >> m_iGreatWriterCultureBoost;
+		kStream >> m_iGreatWriterCultureBoostTurns;
+	}
+
+	if (uiVersion >= 23)
+	{
+		kStream >> m_iStartingDefenseUnitChange;
+		kStream >> m_iStartingExploreUnitChange;
+	}
+
+	if (uiVersion >= 24)
+	{
+		kStream >> m_iFriendlyTerritoryMoveChange;
+	}
+
+	if (uiVersion >= 22)
+	{
+		ArrayWrapper<int> kGoldSpentYieldChangeWrapper(NUM_YIELD_TYPES, m_iGoldSpentYieldChange);
+		kStream >> kGoldSpentYieldChangeWrapper;
+
+		ArrayWrapper<int> kForeignBorderCityYieldChangeWrapper(NUM_YIELD_TYPES, m_iForeignBorderCityYieldChange);
+		kStream >> kForeignBorderCityYieldChangeWrapper;
+
+		ArrayWrapper<int> kDomesticBorderCityYieldChangeWrapper(NUM_YIELD_TYPES, m_iDomesticBorderCityYieldChange);
+		kStream >> kDomesticBorderCityYieldChangeWrapper;
+	}
 }
 
 /// Serialization write
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-	uint uiVersion = 19;
+	uint uiVersion = 24;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -3272,6 +3458,7 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << m_iExtraHappinessPerLuxury; // NQMP GJS - New Netherlands UA
 	kStream << m_iExtraSpies;
 	kStream << m_iHappinessPerReligion; // NQMP GJS - New Ottoman UA
+	kStream << m_iGreatWriterCultureModifier;
 	kStream << m_iUnresearchedTechBonusFromKills;
 	kStream << m_iExtraFoundedCityTerritoryClaimRange;
 	kStream << m_iFreeSocialPoliciesPerEra;
@@ -3380,6 +3567,21 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	{
 		kStream << m_aUniqueLuxuryAreas[iI];
 	}
+
+	kStream << m_iCivilianParadropRange;
+	kStream << m_eCivilianParadropPrereqTech;
+
+	kStream << m_iGreatWriterCultureBoost;
+	kStream << m_iGreatWriterCultureBoostTurns;
+
+	kStream << m_iStartingDefenseUnitChange;
+	kStream << m_iStartingExploreUnitChange;
+
+	kStream << m_iFriendlyTerritoryMoveChange;
+
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iGoldSpentYieldChange);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iForeignBorderCityYieldChange);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iDomesticBorderCityYieldChange);
 }
 
 // PRIVATE METHODS

@@ -81,7 +81,7 @@ public:
 	bool cyclePlotUnits(CvPlot* pPlot, bool bForward = true, bool bAuto = false, int iCount = -1);
 
 	void selectionListMove(CvPlot* pPlot, bool bShift);
-	void selectionListGameNetMessage(int eMessage, int iData2 = -1, int iData3 = -1, int iData4 = -1, int iFlags = 0, bool bAlt = false, bool bShift = false);
+	void selectionListGameNetMessage(int eMessage, int iData2 = -1, int iData3 = -1, int iData4 = -1, int iFlags = 0, bool bAlt = false, bool bShift = false, bool bSettlerMoveConfirmed = false);
 	void selectedCitiesGameNetMessage(int eMessage, int iData2 = -1, int iData3 = -1, int iData4 = -1, bool bOption = false, bool bAlt = false, bool bShift = false, bool bCtrl = false);
 	void cityPushOrder(CvCity* pCity, OrderTypes eOrder, int iData, bool bAlt = false, bool bShift = false, bool bCtrl = false);
 	void CityPurchase(CvCity* pCity, UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectTypes eProjectType, YieldTypes ePurchaseYield);
@@ -559,6 +559,9 @@ public:
 
 	void updateTurnTimer();
 	bool hasTurnTimerExpired(PlayerTypes playerID);
+	int GetTurnTimerSpeedPercent() const;
+	void CycleTurnTimerSpeed();
+	float UpdateTurnTimerSpeedAcceleration(float fTimerReading);
 	void TurnTimerSync(float fCurTurnTime, float fTurnStartTime);
 	void GetTurnTimerData(float& fCurTurnTime, float& fTurnStartTime);
 
@@ -581,6 +584,12 @@ public:
 	FTimer  m_curTurnTimer;
 	FTimer  m_timeSinceGameTurnStart;		//time since game turn started for human players
 	float	m_fCurrentTurnTimerPauseDelta;
+	// Extra elapsed time handed to the turn timer by the host-set timer speed, the reading
+	// it was last accrued against, and the speed (index into TURN_TIMER_SPEED_PERCENTS,
+	// back to 0 every turn). Not saved: a loaded game starts its turn at normal speed.
+	float	m_fTurnTimerSpeedAcceleration;
+	float	m_fLastTurnTimerReading;
+	int		m_iTurnTimerSpeedIndex;
 	bool m_bIsPaused;
 
 	bool AnyoneHasBuildingClass(BuildingClassTypes iBuildingClassType) const;

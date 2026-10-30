@@ -83,8 +83,6 @@ static void SentryReportWonderBuilt(CvCity& kCity, CvBuildingEntry* pkBuildingIn
 	const char* pszNick = kPlayer.isHuman() ? kPlayer.getNickName() : NULL;	// AI slots carry a stale persona
 	const bool bHaveNick = (pszNick != NULL && pszNick[0] != '\0');
 	const char* pszLeader = kPlayer.getLeaderInfo().GetDescription();
-	const char* pszWho = bHaveNick ? pszNick : (pszLeader ? pszLeader : "?");
-	DEBUG_VARIABLE(pszWho);
 	const int iTeam = (int)kPlayer.getTeam() + 1;	// 1-based, matching the lobby's "Team 1/2/3"
 
 	std::ostringstream ossExtra;
@@ -942,6 +940,13 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_bOccupied = false;
 	m_bPuppet = false;
 	m_bIgnoreCityForHappiness = false;
+	m_bTouchingForeignBorder = false;
+	m_bTouchingOwnCityBorder = false;
+	m_iGoldSpentTowardsTraitYields = 0;
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		m_aiGoldSpentTraitYield[iYield] = 0;
+	}
 	m_bEverCapital = false;
 	m_bIndustrialRouteToCapital = false;
 	m_bFeatureSurrounded = false;
@@ -1672,6 +1677,8 @@ void CvCity::doTurn()
 	CvPlot* pLoopPlot;
 	int iI;
 
+	UpdateBorderFlags();
+
 	if(getDamage() > 0)
 	{
 		CvAssertMsg(m_iDamage <= GetMaxHitPoints(), "Somehow a city has more damage than hit points. Please show this to a gameplay programmer immediately.");
@@ -1713,6 +1720,14 @@ void CvCity::doTurn()
 		DoResistanceTurn();
 
 		bool bAllowNoProduction = !doCheckProduction();
+
+		// Religion yields (see plans/religion-yields.md), measured with the same state that growth and production use
+		int aiReligionYields[NUM_YIELD_TYPES + 1];
+		GetReligionYieldsTimes100(aiReligionYields);
+		for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
+		{
+			GET_PLAYER(getOwner()).ChangeReligionYieldTimes100(iI, aiReligionYields[iI]);
+		}
 
 		doGrowth();
 
@@ -5475,6 +5490,16 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_UNIT_DOMAIN", iTempMod);
 	}
 
+	// National Wonders in this city (Fascism). This used to be BUILDING_FASCISM_NATIONAL_WONDER's
+	// Building_DomainProductionModifiers, stamped into the city by Lua for each National Wonder.
+	iTempMod = thisPlayer.GetPlayerPolicies()->GetNumericModifier(POLICYMOD_NATIONAL_WONDER_UNIT_PRODUCTION_MODIFIER);
+	if(iTempMod != 0)
+	{
+		iTempMod *= GetNumNationalWonders();
+		iMultiplier += iTempMod;
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_NATIONAL_WONDER_POLICY", iTempMod);
+	}
+
 	// UnitCombat class bonus
 	UnitCombatTypes eUnitCombatType = (UnitCombatTypes)(pkUnitInfo->GetUnitCombatType());
 	if(eUnitCombatType != NO_UNITCOMBAT)
@@ -5593,41 +5618,11 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding, CvString* toolTipSink
 		iTempMod = GetLocalResourceWonderProductionMod(eBuilding, toolTipSink);
 		iMultiplier += iTempMod;
 
-		ReligionTypes eMajority = GetCityReligions()->GetReligiousMajority();
-		if(eMajority != NO_RELIGION)
+		iTempMod = GetReligionWonderProductionModifier(eBuilding);
+		iMultiplier += iTempMod;
+		if(toolTipSink && iTempMod)
 		{
-			const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, getOwner());
-			if(pReligion)
-			{
-				// Depends on era of wonder
-				EraTypes eEra;
-				TechTypes eTech = (TechTypes)thisBuildingEntry->GetPrereqAndTech();
-				if(eTech != NO_TECH)
-				{
-					CvTechEntry* pEntry = GC.GetGameTechs()->GetEntry(eTech);
-					if(pEntry)
-					{
-						eEra = (EraTypes)pEntry->GetEra();
-						if(eEra != NO_ERA)
-						{
-							iTempMod = pReligion->m_Beliefs.GetWonderProductionModifier(eEra);
-							BeliefTypes eSecondaryPantheon = GetCityReligions()->GetSecondaryReligionPantheonBelief();
-							if (eSecondaryPantheon != NO_BELIEF)
-							{
-								if((int)eEra < GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetObsoleteEra())
-								{
-									iTempMod += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetWonderProductionModifier();
-								}
-							}
-							iMultiplier += iTempMod;
-							if(toolTipSink && iTempMod)
-							{
-								GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_WONDER_RELIGION", iTempMod);
-							}
-						}
-					}
-				}
-			}
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_WONDER_RELIGION", iTempMod);
 		}
 	}
 	// Not-wonder bonus
@@ -5670,6 +5665,48 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding, CvString* toolTipSink
 	}
 
 	return iMultiplier;
+}
+
+//	--------------------------------------------------------------------------------
+/// Wonder production modifier from beliefs (e.g. Monument to the Gods), by the wonder's era
+int CvCity::GetReligionWonderProductionModifier(BuildingTypes eBuilding) const
+{
+	VALIDATE_OBJECT
+	int iMod = 0;
+
+	CvBuildingEntry* thisBuildingEntry = GC.getBuildingInfo(eBuilding);
+	ReligionTypes eMajority = GetCityReligions()->GetReligiousMajority();
+	if(thisBuildingEntry != NULL && eMajority != NO_RELIGION)
+	{
+		const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, getOwner());
+		if(pReligion)
+		{
+			// Depends on era of wonder
+			TechTypes eTech = (TechTypes)thisBuildingEntry->GetPrereqAndTech();
+			if(eTech != NO_TECH)
+			{
+				CvTechEntry* pEntry = GC.GetGameTechs()->GetEntry(eTech);
+				if(pEntry)
+				{
+					EraTypes eEra = (EraTypes)pEntry->GetEra();
+					if(eEra != NO_ERA)
+					{
+						iMod = pReligion->m_Beliefs.GetWonderProductionModifier(eEra);
+						BeliefTypes eSecondaryPantheon = GetCityReligions()->GetSecondaryReligionPantheonBelief();
+						if (eSecondaryPantheon != NO_BELIEF)
+						{
+							if((int)eEra < GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetObsoleteEra())
+							{
+								iMod += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetWonderProductionModifier();
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	return iMod;
 }
 
 //	--------------------------------------------------------------------------------
@@ -6002,6 +6039,7 @@ void CvCity::hurry(HurryTypes eHurry)
 
 	changeProduction(hurryProduction(eHurry));
 
+	GET_PLAYER(getOwner()).GetTreasury()->DoExpenditure(getName(), iHurryGold, 10, this);
 	GET_PLAYER(getOwner()).GetTreasury()->ChangeGold(-(iHurryGold));
 	changePopulation(-(iHurryPopulation));
 
@@ -7214,6 +7252,230 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 }
 
 //	--------------------------------------------------------------------------------
+/// Religion's share of this city's yields this turn, times 100 (see plans/religion-yields.md).
+/// Counts belief yields on worked tiles and in the city, buildings unlocked by beliefs (FaithBuilding),
+/// and belief % modifiers. aiYields needs NUM_YIELD_TYPES + 1 entries; the last one is Happiness.
+void CvCity::GetReligionYieldsTimes100(int* aiYields)
+{
+	VALIDATE_OBJECT
+	CvPlayer& kPlayer = GET_PLAYER(getOwner());
+
+	int aiBase[NUM_YIELD_TYPES];	// religion's yields before modifiers
+	int aiMod[NUM_YIELD_TYPES];		// religion's own % modifiers
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		aiBase[iYield] = 0;
+		aiMod[iYield] = 0;
+	}
+
+	// Worked tiles: yield with the city's religion minus yield without it
+	for(int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+	{
+		CvPlot* pLoopPlot = GetCityCitizens()->GetCityPlotFromIndex(iI);
+		if(pLoopPlot != NULL && GetCityCitizens()->IsWorkingPlot(pLoopPlot))
+		{
+			for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+			{
+				aiBase[iYield] += pLoopPlot->calculateYield((YieldTypes)iYield) - pLoopPlot->calculateYield((YieldTypes)iYield, false, true);
+			}
+		}
+	}
+
+	// City belief yields from UpdateReligion, which also folds in per-religion building yields (not beliefs)
+	const int iNumReligions = GetCityReligions()->GetNumReligionsWithFollowers();
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		switch(iYield)
+		{
+		case YIELD_CULTURE:
+			aiBase[iYield] += GetJONSCulturePerTurnFromReligion();
+			break;
+		case YIELD_FAITH:
+			aiBase[iYield] += GetFaithPerTurnFromReligion();
+			break;
+		default:
+			aiBase[iYield] += GetBaseYieldRateFromReligion((YieldTypes)iYield);
+			break;
+		}
+
+		int iYieldPerReligion = GetYieldPerReligionTimes100((YieldTypes)iYield);
+		if(iYieldPerReligion > 0)
+		{
+			aiBase[iYield] -= (iNumReligions * iYieldPerReligion) / 100;
+		}
+	}
+
+	// Belief yield modifiers (e.g. Religious Community)
+	ReligionTypes eMajority = GetCityReligions()->GetReligiousMajority();
+	const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, getOwner());
+	if(pReligion)
+	{
+		for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+		{
+			int iReligionYieldMaxFollowers = pReligion->m_Beliefs.GetMaxYieldModifierPerFollower((YieldTypes)iYield);
+			if(iReligionYieldMaxFollowers > 0)
+			{
+				aiMod[iYield] += std::min(GetCityReligions()->GetNumFollowers(eMajority), iReligionYieldMaxFollowers);
+			}
+		}
+	}
+
+	// Buildings unlocked by beliefs (Pagoda, Cathedral, ...)
+	int iHappinessFromFaithBuildings = 0;
+	int iFaithBuildingProductionMod = 0;
+	for(int iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
+	{
+		const BuildingTypes eBuilding = (BuildingTypes)iBuildingLoop;
+		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+		if(pkBuildingInfo == NULL || !pkBuildingInfo->IsFaithBuilding())
+		{
+			continue;
+		}
+
+		const int iNum = GetCityBuildings()->GetNumActiveBuilding(eBuilding);
+		if(iNum <= 0)
+		{
+			continue;
+		}
+
+		const BuildingClassTypes eBuildingClass = (BuildingClassTypes)pkBuildingInfo->GetBuildingClassType();
+		for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+		{
+			// Same as processBuilding
+			int iChange = pkBuildingInfo->GetYieldChange(iYield);
+			if(iYield == YIELD_CULTURE)
+			{
+				if(iChange > 0)
+				{
+					iChange += kPlayer.GetPlayerTraits()->GetCultureBuildingYieldChange();
+				}
+			}
+			else if(iYield != YIELD_FAITH)
+			{
+				iChange += GetCityBuildings()->GetBuildingYieldChange(eBuildingClass, (YieldTypes)iYield);
+			}
+			aiBase[iYield] += iChange * iNum;
+			aiMod[iYield] += pkBuildingInfo->GetYieldModifier(iYield) * iNum;
+		}
+
+		// Resource yields on worked tiles (e.g. Man)
+		for(int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+		{
+			CvPlot* pLoopPlot = GetCityCitizens()->GetCityPlotFromIndex(iI);
+			if(pLoopPlot != NULL && GetCityCitizens()->IsWorkingPlot(pLoopPlot))
+			{
+				ResourceTypes eResource = pLoopPlot->getResourceType(getTeam());
+				if(eResource != NO_RESOURCE)
+				{
+					for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+					{
+						aiBase[iYield] += pkBuildingInfo->GetResourceYieldChange(eResource, iYield) * iNum;
+					}
+				}
+			}
+		}
+
+		if(pkBuildingInfo->GetHappiness() > 0)
+		{
+			iHappinessFromFaithBuildings += pkBuildingInfo->GetHappiness() * iNum;
+		}
+		iFaithBuildingProductionMod += pkBuildingInfo->GetBuildingProductionModifier() * iNum;
+	}
+
+	const bool bNoYields = IsResistance() || IsRazing();
+
+	// Food, Production, Gold, Science: religion's base gets every modifier; the rest of the base gets religion's modifiers
+	for(int iYield = 0; iYield <= YIELD_SCIENCE; iYield++)
+	{
+		const YieldTypes eYield = (YieldTypes)iYield;
+		int iBaseTimes100 = getBaseYieldRate(eYield) * 100;
+		iBaseTimes100 += GetYieldPerPopTimes100(eYield) * getPopulation();
+		iBaseTimes100 += GetYieldPerReligionTimes100(eYield) * iNumReligions;
+
+		int iReligionMod = aiMod[iYield];
+		int iExtraMod = 0;
+		if(eYield == YIELD_PRODUCTION)
+		{
+			iExtraMod = getProductionModifier();
+
+			const OrderData* pOrderNode = headOrderQueueNode();
+			if(pOrderNode != NULL && pOrderNode->eOrderType == ORDER_CONSTRUCT)
+			{
+				const BuildingTypes eBuilding = (BuildingTypes)pOrderNode->iData1;
+				CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+				if(pkBuildingInfo != NULL)
+				{
+					const CvBuildingClassInfo& kBuildingClassInfo = pkBuildingInfo->GetBuildingClassInfo();
+					if(::isWorldWonderClass(kBuildingClassInfo) || ::isTeamWonderClass(kBuildingClassInfo) || ::isNationalWonderClass(kBuildingClassInfo))
+					{
+						iReligionMod += GetReligionWonderProductionModifier(eBuilding);
+					}
+					else
+					{
+						iReligionMod += iFaithBuildingProductionMod;
+					}
+				}
+			}
+		}
+
+		aiYields[iYield] = aiBase[iYield] * getBaseYieldRateModifier(eYield, iExtraMod);
+		aiYields[iYield] += (iBaseTimes100 - aiBase[iYield] * 100) * iReligionMod / 100;
+
+		if(bNoYields && eYield != YIELD_FOOD)
+		{
+			aiYields[iYield] = 0;
+		}
+		if(eYield == YIELD_PRODUCTION && kPlayer.IsAnarchy())
+		{
+			aiYields[iYield] = 0;
+		}
+	}
+
+	// Food: growth modifiers only apply to the surplus
+	if(!isFoodProduction())
+	{
+		const int iSurplusTimes100 = getYieldRateTimes100(YIELD_FOOD, false) - foodConsumption() * 100;
+		if(iSurplusTimes100 > 0)
+		{
+			int iReligionGrowthMod = 0;
+			const int iGrowthMod = getGrowthModifier(NULL, &iReligionGrowthMod);
+			const int iReligionFood = aiYields[YIELD_FOOD];
+			const int iReligionSurplus = std::max(0, std::min(iReligionFood, iSurplusTimes100));
+			aiYields[YIELD_FOOD] += iReligionSurplus * (iGrowthMod - 100) / 100;
+			aiYields[YIELD_FOOD] += (iSurplusTimes100 - iReligionSurplus) * iReligionGrowthMod / 100;
+		}
+	}
+
+	// Culture and Faith use their own modifiers
+	aiYields[YIELD_CULTURE] = bNoYields ? 0 : aiBase[YIELD_CULTURE] * getJONSCultureModifier();
+	aiYields[YIELD_FAITH] = bNoYields ? 0 : aiBase[YIELD_FAITH] * (IsPuppet() ? 100 + GC.getPUPPET_FAITH_MODIFIER() : 100);
+
+	// Happiness: local happiness with religion minus without it, both under the local cap
+	const int iReligionHappiness = GetLocalHappinessFromReligion() + iHappinessFromFaithBuildings;
+	const int iUncappedHappiness = GetUncappedLocalHappiness();
+	const int iHappinessCap = GetLocalHappinessCap();
+	aiYields[NUM_YIELD_TYPES] = (std::min(iHappinessCap, iUncappedHappiness) - std::min(iHappinessCap, iUncappedHappiness - iReligionHappiness)) * 100;
+}
+
+//	--------------------------------------------------------------------------------
+/// Food kept on growth (percent) from buildings unlocked by beliefs (Pagoda)
+int CvCity::GetReligionFoodKeptPercent() const
+{
+	VALIDATE_OBJECT
+	int iPercent = 0;
+	for(int iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
+	{
+		const BuildingTypes eBuilding = (BuildingTypes)iBuildingLoop;
+		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+		if(pkBuildingInfo != NULL && pkBuildingInfo->IsFaithBuilding() && pkBuildingInfo->GetFoodKept() != 0)
+		{
+			iPercent += pkBuildingInfo->GetFoodKept() * GetCityBuildings()->GetNumActiveBuilding(eBuilding);
+		}
+	}
+	return iPercent;
+}
+
+//	--------------------------------------------------------------------------------
 /// Culture from eSpecialist
 int CvCity::GetCultureFromSpecialist(SpecialistTypes eSpecialist) const
 {
@@ -7427,68 +7689,7 @@ int CvCity::foodDifferenceTimes100(bool bBottom, CvString* toolTipSink) const
 	// Growth Mods - Only apply if the City is growing (and not starving, otherwise it would actually have the OPPOSITE of the intended effect!)
 	if(iDifference > 0)
 	{
-		int iTotalMod = 100;
-
-		// Capital Mod for player. Used for Policies and such
-		if(isCapital())
-		{
-			int iCapitalGrowthMod = GET_PLAYER(getOwner()).GetCapitalGrowthMod();
-			if(iCapitalGrowthMod != 0)
-			{
-				iTotalMod += iCapitalGrowthMod;
-				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_CAPITAL", iCapitalGrowthMod);
-			}
-		}
-
-		// City Mod for player. Used for Policies and such
-		int iCityGrowthMod = GET_PLAYER(getOwner()).GetCityGrowthMod();
-		if(iCityGrowthMod != 0)
-		{
-			iTotalMod += iCityGrowthMod;
-			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_PLAYER", iCityGrowthMod);
-		}
-
-		// Religion growth mod
-		int iReligionGrowthMod = 0;
-		ReligionTypes eMajority = GetCityReligions()->GetReligiousMajority();
-		if(eMajority != NO_RELIGION)
-		{
-			const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, getOwner());
-			if(pReligion)
-			{
-				bool bAtPeace = GET_TEAM(getTeam()).getAtWarCount(false) == 0;
-				iReligionGrowthMod = pReligion->m_Beliefs.GetCityGrowthModifier(bAtPeace);
-				BeliefTypes eSecondaryPantheon = GetCityReligions()->GetSecondaryReligionPantheonBelief();
-				if (eSecondaryPantheon != NO_BELIEF)
-				{
-					iReligionGrowthMod += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetCityGrowthModifier();
-				}
-				iTotalMod += iReligionGrowthMod;
-				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_RELIGION", iReligionGrowthMod);
-			}
-		}
-
-		// Cities stop growing when empire is very unhappy
-		if(GET_PLAYER(getOwner()).IsEmpireVeryUnhappy())
-		{
-			int iMod = /*-100*/ GC.getVERY_UNHAPPY_GROWTH_PENALTY();
-			iTotalMod += iMod;
-			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_UNHAPPY", iMod);
-		}
-		// Cities grow slower if the player is over his Happiness Limit
-		else if(GET_PLAYER(getOwner()).IsEmpireUnhappy())
-		{
-			int iMod = /*-75*/ GC.getUNHAPPY_GROWTH_PENALTY();
-			iTotalMod += iMod;
-			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_UNHAPPY", iMod);
-		}
-		// WLTKD Growth Bonus
-		else if(GetWeLoveTheKingDayCounter() > 0)
-		{
-			int iMod = /*25*/ GC.getWLTKD_GROWTH_MULTIPLIER();
-			iTotalMod += iMod;
-			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_WLTKD", iMod);
-		}
+		int iTotalMod = getGrowthModifier(toolTipSink);
 
 		iDifference *= iTotalMod;
 		iDifference /= 100;
@@ -7497,6 +7698,82 @@ int CvCity::foodDifferenceTimes100(bool bBottom, CvString* toolTipSink) const
 	return iDifference;
 }
 
+
+//	--------------------------------------------------------------------------------
+/// Growth modifier (100 = none) applied to a positive food surplus; piReligionMod gets the part from beliefs
+int CvCity::getGrowthModifier(CvString* toolTipSink, int* piReligionMod) const
+{
+	VALIDATE_OBJECT
+	if(piReligionMod)
+		*piReligionMod = 0;
+
+	int iTotalMod = 100;
+
+	// Capital Mod for player. Used for Policies and such
+	if(isCapital())
+	{
+		int iCapitalGrowthMod = GET_PLAYER(getOwner()).GetCapitalGrowthMod();
+		if(iCapitalGrowthMod != 0)
+		{
+			iTotalMod += iCapitalGrowthMod;
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_CAPITAL", iCapitalGrowthMod);
+		}
+	}
+
+	// City Mod for player. Used for Policies and such
+	int iCityGrowthMod = GET_PLAYER(getOwner()).GetCityGrowthMod();
+	if(iCityGrowthMod != 0)
+	{
+		iTotalMod += iCityGrowthMod;
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_PLAYER", iCityGrowthMod);
+	}
+
+	// Religion growth mod
+	int iReligionGrowthMod = 0;
+	ReligionTypes eMajority = GetCityReligions()->GetReligiousMajority();
+	if(eMajority != NO_RELIGION)
+	{
+		const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, getOwner());
+		if(pReligion)
+		{
+			bool bAtPeace = GET_TEAM(getTeam()).getAtWarCount(false) == 0;
+			iReligionGrowthMod = pReligion->m_Beliefs.GetCityGrowthModifier(bAtPeace);
+			BeliefTypes eSecondaryPantheon = GetCityReligions()->GetSecondaryReligionPantheonBelief();
+			if (eSecondaryPantheon != NO_BELIEF)
+			{
+				iReligionGrowthMod += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetCityGrowthModifier();
+			}
+			iTotalMod += iReligionGrowthMod;
+			if(piReligionMod)
+				*piReligionMod = iReligionGrowthMod;
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_RELIGION", iReligionGrowthMod);
+		}
+	}
+
+	// Cities stop growing when empire is very unhappy
+	if(GET_PLAYER(getOwner()).IsEmpireVeryUnhappy())
+	{
+		int iMod = /*-100*/ GC.getVERY_UNHAPPY_GROWTH_PENALTY();
+		iTotalMod += iMod;
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_UNHAPPY", iMod);
+	}
+	// Cities grow slower if the player is over his Happiness Limit
+	else if(GET_PLAYER(getOwner()).IsEmpireUnhappy())
+	{
+		int iMod = /*-75*/ GC.getUNHAPPY_GROWTH_PENALTY();
+		iTotalMod += iMod;
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_UNHAPPY", iMod);
+	}
+	// WLTKD Growth Bonus
+	else if(GetWeLoveTheKingDayCounter() > 0)
+	{
+		int iMod = /*25*/ GC.getWLTKD_GROWTH_MULTIPLIER();
+		iTotalMod += iMod;
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_WLTKD", iMod);
+	}
+
+	return iTotalMod;
+}
 
 //	--------------------------------------------------------------------------------
 int CvCity::growthThreshold() const
@@ -8373,6 +8650,16 @@ int CvCity::getJONSCulturePerTurnTimes100() const
 
 	int iCulture = GetBaseJONSCulturePerTurn();
 
+	iCulture *= getJONSCultureModifier();
+
+	return iCulture;
+}
+
+//	--------------------------------------------------------------------------------
+/// Culture modifier (100 = none) applied to this city's base culture
+int CvCity::getJONSCultureModifier() const
+{
+	VALIDATE_OBJECT
 	int iModifier = 100;
 
 	// City modifier
@@ -8390,9 +8677,7 @@ int CvCity::getJONSCulturePerTurnTimes100() const
 		iModifier += GC.getPUPPET_CULTURE_MODIFIER();
 	}
 
-	iCulture *= iModifier;
-
-	return iCulture;
+	return iModifier;
 }
 
 //	--------------------------------------------------------------------------------
@@ -8474,7 +8759,184 @@ int CvCity::GetJONSCulturePerTurnFromGreatWorks() const
 int CvCity::GetJONSCulturePerTurnFromTraits() const
 {
 	VALIDATE_OBJECT
-	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus();
+	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderTraitYield(YIELD_CULTURE) + GetGoldSpentTraitYield(YIELD_CULTURE);
+}
+
+//	--------------------------------------------------------------------------------
+/// Yield this city gains or loses because of whose territory its own borders run up against (Quebec).
+/// A city wedged between a neighbour of its own and a foreign one gets both, which may cancel out.
+int CvCity::GetBorderTraitYield(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	if(!m_bTouchingForeignBorder && !m_bTouchingOwnCityBorder)
+	{
+		return 0;
+	}
+
+	CvPlayerTraits* pTraits = GET_PLAYER(getOwner()).GetPlayerTraits();
+	int iYield = 0;
+
+	if(m_bTouchingForeignBorder)
+	{
+		iYield += pTraits->GetForeignBorderCityYieldChange(eIndex);
+	}
+
+	if(m_bTouchingOwnCityBorder)
+	{
+		iYield += pTraits->GetDomesticBorderCityYieldChange(eIndex);
+	}
+
+	return iYield;
+}
+
+//	--------------------------------------------------------------------------------
+/// A wider empire runs its science thinner: every city loses this percent of its yield for each other city we hold.
+/// This used to be BUILDING_CITY_SCIENCE_PENALTY, stamped into each city on founding by Lua, which
+/// meant conquering, razing or losing a city left the count wrong until the next city was founded.
+int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	if(eIndex != YIELD_SCIENCE)
+	{
+		return 0;
+	}
+
+	const int iPenaltyPerExtraCity = GC.getSCIENCE_PENALTY_PER_EXTRA_CITY();
+	if(iPenaltyPerExtraCity <= 0)
+	{
+		return 0;
+	}
+
+	const int iExtraCities = GET_PLAYER(getOwner()).getNumCities() - 1;
+	if(iExtraCities <= 0)
+	{
+		return 0;
+	}
+
+	return -(iExtraCities * iPenaltyPerExtraCity);
+}
+
+//	--------------------------------------------------------------------------------
+bool CvCity::IsTouchingForeignBorder() const
+{
+	VALIDATE_OBJECT
+	return m_bTouchingForeignBorder;
+}
+
+//	--------------------------------------------------------------------------------
+bool CvCity::IsTouchingOwnCityBorder() const
+{
+	VALIDATE_OBJECT
+	return m_bTouchingOwnCityBorder;
+}
+
+//	--------------------------------------------------------------------------------
+/// Yield per turn this city has earned from Gold invested in it (Quebec). It stays for good while
+/// its owner holds the city; a captured city is a new CvCity (acquireCity), which starts from nothing.
+int CvCity::GetGoldSpentTraitYield(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	if(eIndex < 0 || eIndex >= NUM_YIELD_TYPES)
+	{
+		return 0;
+	}
+	return m_aiGoldSpentTraitYield[eIndex];
+}
+
+//	--------------------------------------------------------------------------------
+/// Gold spent on this city raises its yields per turn, for good, for every full batch invested (Quebec)
+void CvCity::DoGoldSpentTraitYields(int iGoldSpent)
+{
+	VALIDATE_OBJECT
+	CvPlayer& kOwner = GET_PLAYER(getOwner());
+	if(iGoldSpent <= 0 || !kOwner.GetPlayerTraits()->IsAnyGoldSpentYieldChange())
+	{
+		return;
+	}
+
+	// Gold left over stays on this city's counter for its next purchase rather than being lost
+	m_iGoldSpentTowardsTraitYields += iGoldSpent;
+
+	// The trait pays out once per this much Gold invested in one city
+	const int iGoldPerPayout = 100;
+
+	const int iPayouts = m_iGoldSpentTowardsTraitYields / iGoldPerPayout;
+	if(iPayouts <= 0)
+	{
+		return;
+	}
+	m_iGoldSpentTowardsTraitYields -= iPayouts * iGoldPerPayout;
+
+	for(int iYieldLoop = 0; iYieldLoop < NUM_YIELD_TYPES; iYieldLoop++)
+	{
+		const YieldTypes eYield = (YieldTypes)iYieldLoop;
+		const int iValue = kOwner.GetPlayerTraits()->GetGoldSpentYieldChange(eYield) * iPayouts;
+		if(iValue != 0)
+		{
+			m_aiGoldSpentTraitYield[iYieldLoop] += iValue;
+		}
+	}
+
+	if(getOwner() == GC.getGame().getActivePlayer())
+	{
+		GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Whose territory do this city's own borders run up against? (Quebec)
+void CvCity::UpdateBorderFlags()
+{
+	VALIDATE_OBJECT
+	const PlayerTypes eOwner = getOwner();
+	bool bTouchingForeign = false;
+	bool bTouchingOwnCity = false;
+
+	// Nothing reads the answer unless a trait pays for it, and the search is not free
+	if(GET_PLAYER(eOwner).GetPlayerTraits()->IsAnyBorderCityYieldChange())
+	{
+		for(int iCityPlotLoop = 0; iCityPlotLoop < NUM_CITY_PLOTS && !(bTouchingForeign && bTouchingOwnCity); iCityPlotLoop++)
+		{
+			// Only the tiles this city holds count as its border, not every tile of ours nearby
+			CvPlot* pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
+			if(pLoopPlot == NULL || pLoopPlot->getWorkingCity() != this)
+			{
+				continue;
+			}
+
+			for(int iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; iDirectionLoop++)
+			{
+				CvPlot* pAdjacentPlot = plotDirection(pLoopPlot->getX(), pLoopPlot->getY(), (DirectionTypes)iDirectionLoop);
+				if(pAdjacentPlot == NULL)
+				{
+					continue;
+				}
+
+				const PlayerTypes eAdjacentOwner = pAdjacentPlot->getOwner();
+				if(eAdjacentOwner == NO_PLAYER)
+				{
+					continue;
+				}
+
+				if(eAdjacentOwner == eOwner)
+				{
+					// One of ours, so it counts only if it belongs to a different city of ours
+					const CvCity* pAdjacentCity = pAdjacentPlot->getWorkingCity();
+					if(pAdjacentCity != NULL && pAdjacentCity != this)
+					{
+						bTouchingOwnCity = true;
+					}
+				}
+				else if(!GET_PLAYER(eAdjacentOwner).isMinorCiv() && !GET_PLAYER(eAdjacentOwner).isBarbarian())
+				{
+					bTouchingForeign = true;
+				}
+			}
+		}
+	}
+
+	m_bTouchingForeignBorder = bTouchingForeign;
+	m_bTouchingOwnCityBorder = bTouchingOwnCity;
 }
 
 //	--------------------------------------------------------------------------------
@@ -9412,6 +9874,12 @@ void CvCity::DoAnnex()
 //	--------------------------------------------------------------------------------
 int CvCity::GetLocalHappiness() const
 {
+	return std::min(GetLocalHappinessCap(), GetUncappedLocalHappiness());
+}
+
+//	--------------------------------------------------------------------------------
+int CvCity::GetUncappedLocalHappiness() const
+{
 	CvPlayer& kPlayer = GET_PLAYER(m_eOwner);
 
 	int iLocalHappiness = GetBaseHappinessFromBuildings();
@@ -9430,6 +9898,98 @@ int CvCity::GetLocalHappiness() const
 	// NQMP GJS - New Ottoman UA end
 
 	// Follower beliefs
+	iLocalHappiness += GetLocalHappinessFromReligion();
+
+	// Policy Building Mods
+	int iSpecialPolicyBuildingHappiness = 0;
+	int iBuildingClassLoop;
+	BuildingClassTypes eBuildingClass;
+	for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
+	{
+		PolicyTypes ePolicy = (PolicyTypes)iPolicyLoop;
+		CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
+		if(pkPolicyInfo)
+		{
+			if(kPlayer.GetPlayerPolicies()->HasPolicy(ePolicy) && !kPlayer.GetPlayerPolicies()->IsPolicyBlocked(ePolicy))
+			{
+				for(iBuildingClassLoop = 0; iBuildingClassLoop < GC.getNumBuildingClassInfos(); iBuildingClassLoop++)
+				{
+					eBuildingClass = (BuildingClassTypes) iBuildingClassLoop;
+
+					CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo(eBuildingClass);
+					if(!pkBuildingClassInfo)
+					{
+						continue;
+					}
+
+					BuildingTypes eBuilding = (BuildingTypes)kPlayer.getCivilizationInfo().getCivilizationBuildings(eBuildingClass);
+					if(eBuilding != NO_BUILDING && GetCityBuildings()->GetNumBuilding(eBuilding) > 0) // slewis - added the NO_BUILDING check for the ConquestDLX scenario which has civ specific wonders
+					{
+						if(pkPolicyInfo->GetBuildingClassHappiness(eBuildingClass) != 0)
+						{
+							iSpecialPolicyBuildingHappiness += pkPolicyInfo->GetBuildingClassHappiness(eBuildingClass);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	iLocalHappiness += iSpecialPolicyBuildingHappiness;
+
+	return iLocalHappiness;
+}
+
+//	--------------------------------------------------------------------------------
+int CvCity::GetLocalHappinessCap() const
+{
+	int iLocalHappinessCap = getPopulation();
+
+	// India has unique way to compute local happiness cap
+	if(GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityUnhappinessModifier() != 0)
+	{
+		// 0.67 per population, rounded up
+		iLocalHappinessCap = (iLocalHappinessCap * 20) + 15;
+		iLocalHappinessCap /= 30;
+	}
+
+	return iLocalHappinessCap;
+}
+
+//	--------------------------------------------------------------------------------
+/// How many National Wonders stand in this city, counting the classes marked CountsAsNationalWonder
+/// (the same ones CvPlayer::GetNumNationalWonders counts across the empire)
+int CvCity::GetNumNationalWonders() const
+{
+	VALIDATE_OBJECT
+	const CvCivilizationInfo& kCivInfo = GET_PLAYER(getOwner()).getCivilizationInfo();
+	int iCount = 0;
+
+	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		const BuildingClassTypes eBuildingClass = static_cast<BuildingClassTypes>(iI);
+		CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo(eBuildingClass);
+		if(pkBuildingClassInfo == NULL || !pkBuildingClassInfo->isCountsAsNationalWonder())
+		{
+			continue;
+		}
+
+		const BuildingTypes eBuilding = (BuildingTypes)kCivInfo.getCivilizationBuildings(eBuildingClass);
+		if(eBuilding != NO_BUILDING)
+		{
+			iCount += GetCityBuildings()->GetNumBuilding(eBuilding);
+		}
+	}
+
+	return iCount;
+}
+
+//	--------------------------------------------------------------------------------
+/// Local happiness from follower beliefs of the city's majority religion (before the local happiness cap)
+int CvCity::GetLocalHappinessFromReligion() const
+{
+	CvPlayer& kPlayer = GET_PLAYER(m_eOwner);
+
 	int iHappinessFromReligion = 0;
 	CvGameReligions* pReligions = GC.getGame().GetGameReligions();
 
@@ -9479,63 +10039,9 @@ int CvCity::GetLocalHappiness() const
 				}
 			}
 		}
-		iLocalHappiness += iHappinessFromReligion;
 	}
 
-	// Policy Building Mods
-	int iSpecialPolicyBuildingHappiness = 0;
-	int iBuildingClassLoop;
-	BuildingClassTypes eBuildingClass;
-	for(int iPolicyLoop = 0; iPolicyLoop < GC.getNumPolicyInfos(); iPolicyLoop++)
-	{
-		PolicyTypes ePolicy = (PolicyTypes)iPolicyLoop;
-		CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
-		if(pkPolicyInfo)
-		{
-			if(kPlayer.GetPlayerPolicies()->HasPolicy(ePolicy) && !kPlayer.GetPlayerPolicies()->IsPolicyBlocked(ePolicy))
-			{
-				for(iBuildingClassLoop = 0; iBuildingClassLoop < GC.getNumBuildingClassInfos(); iBuildingClassLoop++)
-				{
-					eBuildingClass = (BuildingClassTypes) iBuildingClassLoop;
-
-					CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo(eBuildingClass);
-					if(!pkBuildingClassInfo)
-					{
-						continue;
-					}
-
-					BuildingTypes eBuilding = (BuildingTypes)kPlayer.getCivilizationInfo().getCivilizationBuildings(eBuildingClass);
-					if(eBuilding != NO_BUILDING && GetCityBuildings()->GetNumBuilding(eBuilding) > 0) // slewis - added the NO_BUILDING check for the ConquestDLX scenario which has civ specific wonders
-					{
-						if(pkPolicyInfo->GetBuildingClassHappiness(eBuildingClass) != 0)
-						{
-							iSpecialPolicyBuildingHappiness += pkPolicyInfo->GetBuildingClassHappiness(eBuildingClass);
-						}
-					}
-				}
-			}
-		}
-	}
-
-	iLocalHappiness += iSpecialPolicyBuildingHappiness;
-	int iLocalHappinessCap = getPopulation();
-
-	// India has unique way to compute local happiness cap
-	if(kPlayer.GetPlayerTraits()->GetCityUnhappinessModifier() != 0)
-	{
-		// 0.67 per population, rounded up
-		iLocalHappinessCap = (iLocalHappinessCap * 20) + 15;
-		iLocalHappinessCap /= 30;
-	}
-
-	if(iLocalHappinessCap < iLocalHappiness)
-	{
-		return iLocalHappinessCap;
-	}
-	else
-	{
-		return iLocalHappiness;
-	}
+	return iHappinessFromReligion;
 }
 
 //	--------------------------------------------------------------------------------
@@ -10232,6 +10738,12 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 		}
 	}
 
+	// Empire size: -1% per other city we hold (Science only)
+	iTempMod = GetEmpireSizeYieldPenalty(eIndex);
+	iModifier += iTempMod;
+	if(toolTipSink)
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_EMPIRE_SIZE", iTempMod);
+
 	iModifier += iExtra;
 
 	// note: player->invalidateYieldRankCache() must be called for anything that is checked here
@@ -10330,6 +10842,13 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 	iValue += GetBaseYieldRateFromSpecialists(eIndex);
 	iValue += GetBaseYieldRateFromMisc(eIndex);
 	iValue += GetBaseYieldRateFromReligion(eIndex);
+	// Culture is totalled by GetBaseJONSCulturePerTurn instead, which picks these up through
+	// GetJONSCulturePerTurnFromTraits, so counting them here as well would double them
+	if(eIndex != YIELD_CULTURE)
+	{
+		iValue += GetBorderTraitYield(eIndex);
+		iValue += GetGoldSpentTraitYield(eIndex);
+	}
 	iValue += GetBaseYieldRateFromGreatWorks(eIndex); // NQMP GJS - Artistic Genius fix to add science to Great Works
 
 
@@ -12007,6 +12526,25 @@ int CvCity::GetBuyPlotCost(int iPlotX, int iPlotY) const
 	iCost *= (100 + getPlotBuyCostModifier());
 	iCost /= 100;
 
+	// A unit of ours standing on the tile can make it cheaper (Quebec's Champlain)
+	int iStandingDiscount = 0;
+	for(int iUnitLoop = 0; iUnitLoop < pPlot->getNumUnits(); iUnitLoop++)
+	{
+		const CvUnit* pLoopUnit = pPlot->getUnitByIndex(iUnitLoop);
+		if(pLoopUnit != NULL && pLoopUnit->getOwner() == getOwner() && pLoopUnit->GetStandingPlotBuyCostDiscount() > iStandingDiscount)
+		{
+			iStandingDiscount = pLoopUnit->GetStandingPlotBuyCostDiscount();
+		}
+	}
+	if(iStandingDiscount > 0)
+	{
+		if(iStandingDiscount > 100)
+		{
+			iStandingDiscount = 100;
+		}
+		iCost -= (iCost * iStandingDiscount) / 100;
+	}
+
 	// Now round so the number looks neat
 	int iDivisor = /*5*/ GC.getPLOT_COST_APPEARANCE_DIVISOR();
 	iCost /= iDivisor;
@@ -12028,7 +12566,7 @@ void CvCity::BuyPlot(int iPlotX, int iPlotY)
 
 	int iCost = GetBuyPlotCost(iPlotX, iPlotY);
 	CvPlayer& thisPlayer = GET_PLAYER(getOwner());
-	thisPlayer.GetTreasury()->LogExpenditure("", iCost, 1);
+	thisPlayer.GetTreasury()->DoExpenditure("", iCost, 1, this);
 	thisPlayer.GetTreasury()->ChangeGold(-iCost);
 	thisPlayer.ChangeGoldSpentBuys(iCost);
 	thisPlayer.ChangeNumPlotsBought(1);
@@ -13621,7 +14159,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			CvUnitEntry* pGameUnit = GC.getUnitInfo(eUnitType);
 			if(pGameUnit != NULL)
 			{
-				kPlayer.GetTreasury()->LogExpenditure((CvString)pGameUnit->GetText(), iGoldCost, 2);
+				kPlayer.GetTreasury()->DoExpenditure((CvString)pGameUnit->GetText(), iGoldCost, 2, this);
 			}
 		// Building
 		}else if(eBuildingType != NO_BUILDING){
@@ -13629,12 +14167,12 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			CvBuildingEntry* pGameBuilding = GC.getBuildingInfo(eBuildingType);
 			if(pGameBuilding != NULL)
 			{
-				kPlayer.GetTreasury()->LogExpenditure((CvString)pGameBuilding->GetText(), iGoldCost, 2);
+				kPlayer.GetTreasury()->DoExpenditure((CvString)pGameBuilding->GetText(), iGoldCost, 2, this);
 			}
 		// Project
 		} else if(eProjectType != NO_PROJECT){
 			iGoldCost = GetPurchaseCost(eProjectType);
-			kPlayer.GetTreasury()->LogExpenditure((CvString)GC.getProjectInfo(eProjectType)->GetText(), iGoldCost, 2);
+			kPlayer.GetTreasury()->DoExpenditure((CvString)GC.getProjectInfo(eProjectType)->GetText(), iGoldCost, 2, this);
 		}
 
 		GET_PLAYER(getOwner()).GetTreasury()->ChangeGold(-iGoldCost);
@@ -14000,6 +14538,7 @@ void CvCity::doGrowth()
 				iFaith *= GC.getGame().getGameSpeedInfo().getTrainPercent();
 				iFaith /= 100;
 				GET_PLAYER(getOwner()).ChangeFaith(iFaith);
+				GET_PLAYER(getOwner()).ChangeReligionYieldTimes100(YIELD_FAITH, iFaith * 100);
 				if(getOwner() == GC.getGame().getActivePlayer())
 				{
 					char text[256] = {0};
@@ -14008,6 +14547,17 @@ void CvCity::doGrowth()
 					GC.GetEngineUserInterface()->AddPopupText(getX(), getY(), text, 0.0);//fDelay);
 				}
 
+			}
+
+			// Food kept by buildings unlocked by beliefs (Pagoda) is religion food
+			const int iMaxFoodKeptPercent = getMaxFoodKeptPercent();
+			if(iMaxFoodKeptPercent > 0 && getFoodKept() > 0)
+			{
+				const int iReligionFoodKeptPercent = std::min(GetReligionFoodKeptPercent(), iMaxFoodKeptPercent);
+				if(iReligionFoodKeptPercent > 0)
+				{
+					GET_PLAYER(getOwner()).ChangeReligionYieldTimes100(YIELD_FOOD, getFoodKept() * 100 * iReligionFoodKeptPercent / iMaxFoodKeptPercent);
+				}
 			}
 
 			changeFood(-(std::max(0, (growthThreshold() - getFoodKept()))));
@@ -14894,6 +15444,21 @@ void CvCity::read(FDataStream& kStream)
 
 	kStream >> m_yieldChanges;
 
+	if(uiVersion >= 7)
+	{
+		kStream >> m_bTouchingForeignBorder;
+		kStream >> m_bTouchingOwnCityBorder;
+		kStream >> m_iGoldSpentTowardsTraitYields;
+	}
+
+	if(uiVersion >= 8)
+	{
+		for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+		{
+			kStream >> m_aiGoldSpentTraitYield[iYield];
+		}
+	}
+
 	CvCityManager::OnCityCreated(this);
 }
 
@@ -14903,7 +15468,7 @@ void CvCity::write(FDataStream& kStream) const
 	VALIDATE_OBJECT
 
 	// Current version number
-	uint uiVersion = 6;
+	uint uiVersion = 8;
 	kStream << uiVersion;
 
 	kStream << m_iID;
@@ -15118,6 +15683,14 @@ void CvCity::write(FDataStream& kStream) const
 	kStream << m_iExtraHitPoints;
 
 	kStream << m_yieldChanges;
+
+	kStream << m_bTouchingForeignBorder;
+	kStream << m_bTouchingOwnCityBorder;
+	kStream << m_iGoldSpentTowardsTraitYields;
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		kStream << m_aiGoldSpentTraitYield[iYield];
+	}
 }
 
 
@@ -15262,6 +15835,29 @@ bool CvCity::isValidBuildingLocation(BuildingTypes eBuilding) const
 
 		// Didn't find nearby required terrain
 		if(!bFoundTerrain)
+			return false;
+	}
+
+	// Requires an improvement already standing on one of the city's own tiles? (Quebec's Cabane a Sucre)
+	const ImprovementTypes eImprovementRequired = (ImprovementTypes) pkBuildingInfo->GetRequiredImprovementInCity();
+	if(eImprovementRequired != NO_IMPROVEMENT)
+	{
+		bool bFoundImprovement = false;
+
+		for(int iCityPlotLoop = 0; iCityPlotLoop < NUM_CITY_PLOTS; iCityPlotLoop++)
+		{
+			CvPlot* pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
+
+			// A pillaged improvement is not standing, and a tile another of our cities holds is not ours to count
+			if(pLoopPlot != NULL && pLoopPlot->getWorkingCity() == this &&
+			        pLoopPlot->getImprovementType() == eImprovementRequired && !pLoopPlot->IsImprovementPillaged())
+			{
+				bFoundImprovement = true;
+				break;
+			}
+		}
+
+		if(!bFoundImprovement)
 			return false;
 	}
 

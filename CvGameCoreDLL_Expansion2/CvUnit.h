@@ -270,6 +270,11 @@ public:
 	bool canNuke(const CvPlot* pPlot) const;
 	bool canNukeAt(const CvPlot* pPlot, int iX, int iY) const;
 
+	bool IsTraitCivilianParadrop() const;
+	int GetFriendlyTerritoryMoveTrait() const;
+	int GetFriendlyTerritoryExtraMoves(const CvPlot* pPlot) const;
+	void UpdateFriendlyTerritoryTurnMoves();
+	void DoTerrainTurnDamage();
 	bool canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const;
 	bool canParadropAt(const CvPlot* pPlot, int iX, int iY) const;
 	bool paradrop(int iX, int iY);
@@ -536,6 +541,10 @@ public:
 	bool IsRoughTerrainEndsTurn() const;
 	int GetRoughTerrainEndsTurnCount() const;
 	void ChangeRoughTerrainEndsTurnCount(int iValue);
+
+	bool IsIgnoreTerrainCostExceptRivers() const;
+	int GetIgnoreTerrainCostExceptRiversCount() const;
+	void ChangeIgnoreTerrainCostExceptRiversCount(int iValue);
 
 	bool IsHoveringUnit() const;
 	int GetHoveringUnitCount() const;
@@ -982,6 +991,8 @@ public:
 	bool isTrade() const;
 
 	int getDropRange() const;
+	int GetStandingPlotBuyCostDiscount() const;
+	void ChangeStandingPlotBuyCostDiscount(int iChange);
 	void changeDropRange(int iChange);
 
 	bool isOutOfAttacks() const;
@@ -1323,6 +1334,7 @@ protected:
 	FAutoVariable<int, CvUnit> m_iGameTurnCreated;
 	FAutoVariable<int, CvUnit> m_iDamage;
 	FAutoVariable<int, CvUnit> m_iMoves;
+	FAutoVariable<int, CvUnit> m_iFriendlyTerritoryTurnMoves;
 	FAutoVariable<bool, CvUnit> m_bHasMoved;
 	FAutoVariable<bool, CvUnit> m_bImmobile;
 	FAutoVariable<int, CvUnit> m_iExperience;
@@ -1396,6 +1408,7 @@ protected:
 	FAutoVariable<int, CvUnit> m_iUpgradeDiscount;
 	FAutoVariable<int, CvUnit> m_iExperiencePercent;
 	FAutoVariable<int, CvUnit> m_iDropRange;
+	FAutoVariable<int, CvUnit> m_iStandingPlotBuyCostDiscount;
 	FAutoVariable<int, CvUnit> m_iAirSweepCapableCount;
 	FAutoVariable<int, CvUnit> m_iExtraNavalMoves;
 	FAutoVariable<int, CvUnit> m_iKamikazePercent;
@@ -1413,6 +1426,7 @@ protected:
 
 	//
 	FAutoVariable<int, CvUnit> m_iRoughTerrainEndsTurnCount;
+	FAutoVariable<int, CvUnit> m_iIgnoreTerrainCostExceptRiversCount;
 	FAutoVariable<int, CvUnit> m_iEmbarkAbilityCount;
 	FAutoVariable<int, CvUnit> m_iHoveringUnitCount;
 	FAutoVariable<int, CvUnit> m_iFlatMovementCostCount;

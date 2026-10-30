@@ -96,6 +96,7 @@ CvBeliefEntry::CvBeliefEntry() :
 	m_paiBuildingClassTourism(NULL),
 	m_ppaiFeatureYieldChange(NULL),
 	m_ppaiResourceYieldChange(NULL),
+	m_ppaiImprovedResourceYieldChange(NULL),
 	m_ppaiTerrainYieldChange(NULL),
 	m_piResourceHappiness(NULL),
 	m_piYieldChangeAnySpecialist(NULL),
@@ -117,6 +118,7 @@ CvBeliefEntry::~CvBeliefEntry()
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiFaithBuildingYieldChanges);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppaiFeatureYieldChange);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppaiResourceYieldChange);
+	CvDatabaseUtility::SafeDelete2DArray(m_ppaiImprovedResourceYieldChange);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppaiTerrainYieldChange);
 }
 
@@ -602,6 +604,16 @@ int CvBeliefEntry::GetResourceYieldChange(int i, int j) const
 	return m_ppaiResourceYieldChange ? m_ppaiResourceYieldChange[i][j] : -1;
 }
 
+/// Change to Resource yield by type, only while the tile has an improvement (any type, Great Person ones too)
+int CvBeliefEntry::GetImprovedResourceYieldChange(int i, int j) const
+{
+	CvAssertMsg(i < GC.getNumResourceInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	CvAssertMsg(j < NUM_YIELD_TYPES, "Index out of bounds");
+	CvAssertMsg(j > -1, "Index out of bounds");
+	return m_ppaiImprovedResourceYieldChange ? m_ppaiImprovedResourceYieldChange[i][j] : 0;
+}
+
 /// Change to yield by terrain
 int CvBeliefEntry::GetTerrainYieldChange(int i, int j) const // GJS - make a new one of these? combination
 {
@@ -892,6 +904,29 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int yield = pResults->GetInt(2);
 
 			m_ppaiResourceYieldChange[ResourceID][YieldID] = yield;
+		}
+	}
+
+	//ImprovedResourceYieldChanges (Snowve): like ResourceYieldChanges, but only while the tile has an improvement
+	{
+		kUtility.Initialize2DArray(m_ppaiImprovedResourceYieldChange, "Resources", "Yields");
+
+		std::string strKey("Belief_ImprovedResourceYieldChanges");
+		Database::Results* pResults = kUtility.GetResults(strKey);
+		if(pResults == NULL)
+		{
+			pResults = kUtility.PrepareResults(strKey, "select Resources.ID as ResourceID, Yields.ID as YieldID, Yield from Belief_ImprovedResourceYieldChanges inner join Resources on Resources.Type = ResourceType inner join Yields on Yields.Type = YieldType where BeliefType = ?");
+		}
+
+		pResults->Bind(1, szBeliefType);
+
+		while(pResults->Step())
+		{
+			const int ResourceID = pResults->GetInt(0);
+			const int YieldID = pResults->GetInt(1);
+			const int yield = pResults->GetInt(2);
+
+			m_ppaiImprovedResourceYieldChange[ResourceID][YieldID] = yield;
 		}
 	}
 
@@ -1666,6 +1701,23 @@ int CvReligionBeliefs::GetResourceYieldChange(ResourceTypes eResource, YieldType
 		if(HasBelief((BeliefTypes)i))
 		{
 			rtnValue += pBeliefs->GetEntry(i)->GetResourceYieldChange(eResource, eYieldType);
+		}
+	}
+
+	return rtnValue;
+}
+
+/// Get yield change from beliefs for a specific resource on an improved tile
+int CvReligionBeliefs::GetImprovedResourceYieldChange(ResourceTypes eResource, YieldTypes eYieldType) const
+{
+	CvBeliefXMLEntries* pBeliefs = GC.GetGameBeliefs();
+	int rtnValue = 0;
+
+	for(int i = 0; i < pBeliefs->GetNumBeliefs(); i++)
+	{
+		if(HasBelief((BeliefTypes)i))
+		{
+			rtnValue += pBeliefs->GetEntry(i)->GetImprovedResourceYieldChange(eResource, eYieldType);
 		}
 	}
 

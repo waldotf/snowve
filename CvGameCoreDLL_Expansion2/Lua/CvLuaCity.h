@@ -330,6 +330,7 @@ protected:
 	static int lGetHappinessFromBuildings(lua_State* L);
 	static int lGetHappiness(lua_State* L);
 	static int lGetLocalHappiness(lua_State* L);
+	static int lGetReligionYieldTimes100(lua_State* L);
 
 	static int lIsNeverLost(lua_State* L);
 	static int lSetNeverLost(lua_State* L);
@@ -374,6 +375,8 @@ protected:
 	static int lChangeBaseYieldRateFromMisc(lua_State* L);
 
 	static int lGetBaseYieldRateFromReligion(lua_State* L);
+	static int lGetBorderTraitYield(lua_State* L);
+	static int lGetGoldSpentTraitYield(lua_State* L);
 	static int lChangeBaseYieldRateFromReligion(lua_State* L);
 
 	static int lGetYieldPerPopTimes100(lua_State* L);
@@ -454,6 +457,7 @@ protected:
 	static int lGetNumRealBuilding(lua_State* L);
 	static int lSetNumRealBuilding(lua_State* L);
 	static int lGetNumFreeBuilding(lua_State* L);
+	static int lSetNumFreeBuilding(lua_State* L);
 	static int lIsBuildingSellable(lua_State* L);
 	static int lGetSellBuildingRefund(lua_State* L);
 	static int lGetTotalBaseBuildingMaintenance(lua_State* L);

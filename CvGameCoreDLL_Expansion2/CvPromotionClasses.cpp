@@ -87,6 +87,7 @@ CvPromotionEntry::CvPromotionEntry():
 	m_iAttackMod(0),
 	m_iDefenseMod(0),
 	m_iDropRange(0),
+	m_iStandingPlotBuyCostDiscount(0),
 	m_iExtraNavalMoves(0),
 	m_iHPHealedIfDefeatEnemy(0),
 	m_iGoldenAgeValueFromKills(0),
@@ -118,6 +119,7 @@ CvPromotionEntry::CvPromotionEntry():
 	m_bHillsDoubleMove(false),
 	m_bIgnoreTerrainCost(false),
 	m_bRoughTerrainEndsTurn(false),
+	m_bIgnoreTerrainCostExceptRivers(false),
 	m_bHoveringUnit(false),
 	m_bFlatMovementCost(false),
 	m_bCanMoveImpassable(false),
@@ -224,6 +226,7 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 	m_bHillsDoubleMove = kResults.GetBool("HillsDoubleMove");
 	m_bIgnoreTerrainCost = kResults.GetBool("IgnoreTerrainCost");
 	m_bRoughTerrainEndsTurn = kResults.GetBool("RoughTerrainEndsTurn");
+	m_bIgnoreTerrainCostExceptRivers = kResults.GetBool("IgnoreTerrainCostExceptRivers");
 	m_bHoveringUnit = kResults.GetBool("HoveringUnit");
 	m_bFlatMovementCost = kResults.GetBool("FlatMovementCost");
 	m_bCanMoveImpassable = kResults.GetBool("CanMoveImpassable");
@@ -321,6 +324,7 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 	m_iAttackMod = kResults.GetInt("AttackMod");
 	m_iDefenseMod = kResults.GetInt("DefenseMod");
 	m_iDropRange = kResults.GetInt("DropRange");
+	m_iStandingPlotBuyCostDiscount = kResults.GetInt("StandingPlotBuyCostDiscount");
 	m_iExtraNavalMoves = kResults.GetInt("ExtraNavalMovement");
 	m_iHPHealedIfDefeatEnemy = kResults.GetInt("HPHealedIfDestroyEnemy");
 	m_iGoldenAgeValueFromKills = kResults.GetInt("GoldenAgeValueFromKills");
@@ -1138,6 +1142,12 @@ int CvPromotionEntry::GetDropRange() const
 	return m_iDropRange;
 }
 
+/// Accessor: Percent off the Gold cost of buying the tile this unit stands on
+int CvPromotionEntry::GetStandingPlotBuyCostDiscount() const
+{
+	return m_iStandingPlotBuyCostDiscount;
+}
+
 /// Accessor: Number of extra tiles of movement for naval vessels
 int CvPromotionEntry::GetExtraNavalMoves() const
 {
@@ -1323,6 +1333,12 @@ bool CvPromotionEntry::IsIgnoreTerrainCost() const
 bool CvPromotionEntry::IsRoughTerrainEndsTurn() const
 {
 	return m_bRoughTerrainEndsTurn;
+}
+
+/// Accessor: Every tile costs 1 move, like IgnoreTerrainCost, but crossing a river still ends the move (Mark IV)
+bool CvPromotionEntry::IsIgnoreTerrainCostExceptRivers() const
+{
+	return m_bIgnoreTerrainCostExceptRivers;
 }
 
 /// Accessor: Unit may pass over coast and Mountains
