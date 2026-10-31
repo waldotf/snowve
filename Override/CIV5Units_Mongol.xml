@@ -3502,13 +3502,13 @@
 			<Text>Mala'e</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_MALAE_HELP">
-			<Text>+2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture if the city is adjacent to at least three coastal tiles.</Text>
+			<Text>In addition to the normal effects of a Granary, provides +2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture if the city is adjacent to at least three water tiles. Cheaper and available later.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_MALAE_PEDIA">
 			<Text>The Tongan nobility maintained large fenced compounds in their capital. These compounds were multifaceted, but their largest features are the mala’e, expansive grassy areas containing a falu hau, or meeting house. Here the Tonga Tu’i hosted the ‘inasi festivals, held meetings, and accepted tribute. Toward the rear of mala’e, the nobility built yet another fenced and gated compound for their personal residence, between 15-18 meters in length and over 6 meters tall. Surrounding the mala’e were the houses of the nobleman’s wives and his retainers, storehouses, baths, ornamental trees and other luxuries befitting the noble’s position.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_MALAE_STRATEGY">
-			<Text>Available later, but in addition to being much cheaper, the Mala'e provides extra [ICON_FOOD] if the city is adjacent to at least 3 coastal tiles.</Text>
+			<Text>Available later, but much cheaper, the Mala'e provides extra [ICON_FOOD] Food and [ICON_CULTURE] Culture if the city is adjacent to at least 3 water tiles.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MC_MALAE_FOOD">
 			<Text>Mala'e Food</Text>
