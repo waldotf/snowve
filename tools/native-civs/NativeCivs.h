@@ -160,6 +160,64 @@ inline void Lost(const CvUnit* unit, PlayerTypes killer)
     if (killer != NO_PLAYER && killer != unit->getOwner() && !unit->isDelayedDeath() &&
         Trait(unit->getOwner(), "TRAIT_QIN"))
         GET_PLAYER(unit->getOwner()).changeJONSCulture(std::max(0, unit->getUnitInfo().GetCombat()));
+    // Sovngarde: units trained in its city return half their base strength as Faith.
+    if (killer != NO_PLAYER && killer != unit->getOwner() && !unit->isDelayedDeath() &&
+        Promo(unit, "PROMOTION_SKYRIM_SOVNGARDE"))
+        GET_PLAYER(unit->getOwner()).ChangeFaith(std::max(0, unit->getUnitInfo().GetCombat()) / 2);
+}
+// Fus Ro Dah: the positive terrain part of CvPlot::defenseModifier (Hills/Mountain or feature).
+// Flat-land penalties, improvements and the defender's own promotions are unchanged.
+inline int FusRoDahTerrain(const CvUnit* attacker, const CvPlot* plot)
+{
+    if (!attacker || !plot || !Promo(attacker, "PROMOTION_SKYRIM_FUS_RO_DAH")) return 0;
+    int terrain = 0;
+    if (plot->isHills() || plot->isMountain()) terrain = GC.getHILLS_EXTRA_DEFENSE();
+    else if (plot->getFeatureType() != NO_FEATURE) terrain = GC.getFeatureInfo(plot->getFeatureType())->getDefenseModifier();
+    return std::max(0, terrain);
+}
+// Combat runs on every client; only the owner's client (the host for AI players) sends the line.
+inline void SkyrimChat(PlayerTypes owner, const CvString& text)
+{
+    CvGame& game = GC.getGame();
+    if (!game.isNetworkMultiPlayer())
+    {
+        if (game.getActivePlayer() != NO_PLAYER)
+            DLLUI->AddMessage(0, game.getActivePlayer(), false, GC.getEVENT_MESSAGE_TIME(), text.c_str());
+        return;
+    }
+    if (owner == game.getActivePlayer() || (gDLL->IsHost() && !GET_PLAYER(owner).isHuman()))
+        gDLL->sendChat(text, CHATTARGET_ALL, NO_PLAYER);
+}
+inline void ArrowToTheKnee(const CvUnit* victim, const CvUnit* killer)
+{
+    if (!victim || !killer || !victim->isDelayedDeath() || killer->getOwner() == victim->getOwner() ||
+        !Civ(victim->getOwner(), "CIVILIZATION_SKYRIM")) return;
+    const int unitClass = killer->getUnitClassType();
+    if (unitClass != Id("UNITCLASS_ARCHER") && unitClass != Id("UNITCLASS_COMPOSITE_BOWMAN") &&
+        unitClass != Id("UNITCLASS_CROSSBOWMAN")) return;
+    const CvString name = GetLocalizedText(victim->getUnitInfo().GetDescriptionKey());
+    const char first = name.empty() ? 'x' : (char)tolower(name[0]);
+    const CvString unit = CvString(strchr("aeiou", first) ? "an " : "a ") + name;
+    SkyrimChat(victim->getOwner(), GetLocalizedText("TXT_KEY_SKIRM_SKYRIM_ARROW", unit.c_str()));
+}
+inline void CombatDeaths(const CvUnit* attacker, const CvUnit* defender)
+{
+    ArrowToTheKnee(defender, attacker);
+    ArrowToTheKnee(attacker, defender);
+}
+inline void FellBack(const CvUnit* attacker)
+{
+    if (Promo(attacker, "PROMOTION_SKYRIM_FUS_RO_DAH"))
+        SkyrimChat(attacker->getOwner(), GetLocalizedText("TXT_KEY_SKIRM_SKYRIM_FUS_RO_DAH"));
+}
+// Dragonborn: +1 Faith for each city whose current production is a unit.
+inline void SkyrimTurn(CvPlayer& player)
+{
+    if (!Civ(player.GetID(), "CIVILIZATION_SKYRIM")) return;
+    int faith = 0, loop = 0;
+    for (const CvCity* city = player.firstCity(&loop); city; city = player.nextCity(&loop))
+        if (city->isProductionUnit()) ++faith;
+    if (faith) player.ChangeFaith(faith);
 }
 inline UnitTypes TradeUnit(UnitTypes fallback, PlayerTypes owner)
 {

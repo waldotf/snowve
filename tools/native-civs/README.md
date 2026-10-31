@@ -88,6 +88,7 @@ unchanged by this work.
 | Pokemon | Native upgrade discount, capped with other discounts; Gym reward once per city. |
 | Wallachia | Pillaged tile counting, post-turn city effects, trained/purchased unit XP. |
 | Minecraft | Saved Creative state, rewards, cycle eligibility, missed-turn handling, tech unit tracking; native Steve instant-build and exact-ten-production hurry. |
+| Skyrim (Unreleased) | Per-turn Faith for cities producing units; Fus Ro Dah ignores positive defender terrain (Hills/Mountain/feature); Sovngarde death Faith in the unit-death path; arrow-to-the-knee and FUS RO DAH chat lines (`skyrim.mjs`). Chat goes through `sendChat` from the owner's client, or the host for AI owners; single player shows a local message. |
 
 Most removed helper buildings/promotions remain **defined** in XML to avoid
 renumbering database IDs, but no longer supply gameplay effects in a new game.

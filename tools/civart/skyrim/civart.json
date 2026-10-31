@@ -1,0 +1,38 @@
+{
+	"out_dir": "Mods/Skirmish Mod/Civilization Art/Skyrim",
+	"colors": {
+		"icon": [0.88, 0.88, 0.86],
+		"background": [0.16, 0.23, 0.32]
+	},
+	"atlas": {
+		"file": "SkyrimAtlas_{size}.dds",
+		"columns": 2,
+		"rows": 2,
+		"sizes": [256, 128, 80, 64, 45, 32],
+		"cells": [
+			{ "index": 0, "emblem": "src/emblem.png" },
+			{ "index": 1, "unit": "src/dragonborn.png", "symbol": "src/emblem.png" },
+			{ "index": 2, "unit": "src/dragonborn.png", "symbol": "src/emblem.png", "badge": true },
+			{ "index": 3, "unit": "src/sovngarde.png", "symbol": "src/emblem.png" }
+		]
+	},
+	"flags": {
+		"file": "SkyrimDovahkiinFlag_32.dds",
+		"columns": 1,
+		"rows": 1,
+		"cells": [
+			{ "index": 0, "shape": "symbol", "symbol": "src/emblem.png" }
+		]
+	},
+	"alpha": {
+		"file": "SkyrimAlpha_{size}.dds",
+		"source": "src/emblem.png",
+		"sizes": [128, 80, 64, 48, 45, 32, 24, 16]
+	},
+	"dawn": {
+		"file": "Skyrim_DoM.dds",
+		"source": "src/scene.jpg",
+		"width": 1024,
+		"height": 768
+	}
+}

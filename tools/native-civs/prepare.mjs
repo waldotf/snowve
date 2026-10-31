@@ -1,4 +1,5 @@
 import {churchCombat} from './church-combat.mjs';
+import {skyrim} from './skyrim.mjs';
 import {applyBalance} from './balance.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -191,9 +192,10 @@ export async function prepare(sourceRoot, repoRoot) {
   });
   await applyBalance(sourceRoot, repoRoot);
   await churchCombat(sourceRoot);
+  await skyrim(sourceRoot);
   // Rehash files after the restored Dracula and Legalism changes.
   for (const item of manifest.files) item.modified = hash((await fs.readFile(path.join(core,item.name))).toString('latin1'));
-  for (const name of ['CvPlayer.h','CvTraitClasses.cpp','CvTraitClasses.h']) {
+  for (const name of ['CvPlayer.h','CvTraitClasses.cpp','CvTraitClasses.h','CvUnitCombat.cpp']) {
     const bytes=await fs.readFile(path.join(core,name));
     manifest.files.push({name,modified:hash(bytes.toString('latin1'))});
   }

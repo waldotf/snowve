@@ -38192,6 +38192,9 @@
 	  <Row><BuildingType>BUILDING_BINGUS_COLOSSEUM</BuildingType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>5</Flavor></Row>
   <Row><BuildingType>BUILDING_BINGUS_COLOSSEUM</BuildingType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>3</Flavor></Row>
   <Row><BuildingType>BUILDING_BINGUS_COLOSSEUM</BuildingType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>50</Flavor></Row>
+  <Row><BuildingType>BUILDING_SKYRIM_SOVNGARDE</BuildingType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>25</Flavor></Row>
+  <Row><BuildingType>BUILDING_SKYRIM_SOVNGARDE</BuildingType><FlavorType>FLAVOR_CULTURE</FlavorType><Flavor>10</Flavor></Row>
+  <Row><BuildingType>BUILDING_SKYRIM_SOVNGARDE</BuildingType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
   <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>5</Flavor></Row>
   <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>5</Flavor></Row>
   <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>30</Flavor></Row>
@@ -44251,6 +44254,9 @@
 		</Row>
 	  <Row><BuildingType>BUILDING_BINGUS_COLOSSEUM_PRODUCTION</BuildingType><YieldType>YIELD_PRODUCTION</YieldType><Yield>2</Yield></Row>
   <Row><BuildingType>BUILDING_BINGUS_COLOSSEUM_PRODUCTION</BuildingType><YieldType>YIELD_FOOD</YieldType><Yield>1</Yield></Row>
+  <Row><BuildingType>BUILDING_SKYRIM_SOVNGARDE</BuildingType><YieldType>YIELD_FAITH</YieldType><Yield>1</Yield></Row>
+  <Row><BuildingType>BUILDING_SKYRIM_SOVNGARDE</BuildingType><YieldType>YIELD_CULTURE</YieldType><Yield>1</Yield></Row>
+  <Row><BuildingType>BUILDING_SKYRIM_SOVNGARDE</BuildingType><YieldType>YIELD_GOLD</YieldType><Yield>1</Yield></Row>
   <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><YieldType>YIELD_PRODUCTION</YieldType><Yield>2</Yield></Row>
 </Building_YieldChanges>
 
@@ -51098,6 +51104,7 @@
   <Row><Type>BUILDING_POKEMON_EVOLUTION</Type><Description>TXT_KEY_BUILDING_POKEMON_EVOLUTION</Description><Civilopedia>TXT_KEY_BUILDING_POKEMON_EVOLUTION_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_POKEMON_EVOLUTION_HELP</Strategy><Help>TXT_KEY_BUILDING_POKEMON_EVOLUTION_HELP</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><UnitUpgradeCostMod>-33</UnitUpgradeCostMod><BuildingClass>BUILDINGCLASS_POKEMON_EVOLUTION</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>0</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas></Row>
   <Row><Type>BUILDING_POKEMON_GYM_USED</Type><Description>TXT_KEY_BUILDING_POKEMON_GYM_USED</Description><Civilopedia>TXT_KEY_BUILDING_POKEMON_GYM_USED_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_POKEMON_GYM_USED_HELP</Strategy><Help>TXT_KEY_BUILDING_POKEMON_GYM_USED_HELP</Help><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>100</ConquestProb><BuildingClass>BUILDINGCLASS_POKEMON_GYM_USED</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>3</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas></Row>
   <Row><Type>BUILDING_WALLACHIA_FORTIFIED_CHURCH</Type><Description>TXT_KEY_BUILDING_WALLACHIA_FORTIFIED_CHURCH</Description><Civilopedia>TXT_KEY_BUILDING_WALLACHIA_FORTIFIED_CHURCH_TEXT</Civilopedia><Strategy>TXT_KEY_BUILDING_WALLACHIA_FORTIFIED_CHURCH_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_WALLACHIA_FORTIFIED_CHURCH_HELP</Help><GoldMaintenance>2</GoldMaintenance><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass><ArtDefineTag>TEMPLE</ArtDefineTag><MaxStartEra>ERA_RENAISSANCE</MaxStartEra><PrereqTech>TECH_CONSTRUCTION</PrereqTech><PortraitIndex>3</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_SKYRIM_SOVNGARDE</Type><Description>TXT_KEY_BUILDING_SKYRIM_SOVNGARDE</Description><Civilopedia>TXT_KEY_BUILDING_SKYRIM_SOVNGARDE_TEXT</Civilopedia><Strategy>TXT_KEY_BUILDING_SKYRIM_SOVNGARDE_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_SKYRIM_SOVNGARDE_HELP</Help><GoldMaintenance>1</GoldMaintenance><Cost>40</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><BuildingClass>BUILDINGCLASS_SHRINE</BuildingClass><ArtDefineTag>TEMPLE</ArtDefineTag><FreeStartEra>ERA_MEDIEVAL</FreeStartEra><MaxStartEra>ERA_RENAISSANCE</MaxStartEra><PrereqTech>TECH_POTTERY</PrereqTech><TrainedFreePromotion>PROMOTION_SKYRIM_SOVNGARDE</TrainedFreePromotion><PortraitIndex>3</PortraitIndex><IconAtlas>SKYRIM_ATLAS</IconAtlas></Row>
   <Row><Type>BUILDING_MINECRAFT_TURN</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_TURN</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
   <Row><Type>BUILDING_MINECRAFT_FRAME_VALUE</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_FRAME_VALUE</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
   <Row><Type>BUILDING_MINECRAFT_FRAME_LENGTH</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_FRAME_LENGTH</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
@@ -54425,6 +54432,7 @@
 			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
 		</Row>
 	  <Row><CivilizationType>CIVILIZATION_BINGUS</CivilizationType><BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType><BuildingType>BUILDING_BINGUS_COLOSSEUM</BuildingType></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType><BuildingType>BUILDING_SKYRIM_SOVNGARDE</BuildingType></Row>
   <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType></Row>
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType><BuildingType>BUILDING_POKEMON_GYM</BuildingType></Row>
 </Civilization_BuildingClassOverrides>
@@ -72523,6 +72531,26 @@
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_28</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_29</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_WALLACHIA_30</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_1</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_2</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_3</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_4</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_5</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_6</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_7</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_8</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_9</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_10</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_11</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_12</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_13</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_14</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_15</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_16</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_17</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_18</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_19</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_20</CityName></Row>
 </Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -73155,6 +73183,7 @@
   <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
 </Civilization_FreeBuildingClasses>
 
 	<Table name="Civilization_FreeTechs">
@@ -73752,6 +73781,7 @@
   <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
 </Civilization_FreeTechs>
 
 	<Table name="Civilization_FreeUnits">
@@ -74649,6 +74679,7 @@
   <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
 </Civilization_FreeUnits>
 
 	<Table name="Civilization_Leaders">
@@ -75250,6 +75281,7 @@
   <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><LeaderheadType>LEADER_MINECRAFT_STEVE</LeaderheadType></Row>
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><LeaderheadType>LEADER_POKEMON_ASH</LeaderheadType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><LeaderheadType>LEADER_VLAD</LeaderheadType></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><LeaderheadType>LEADER_SKYRIM_DRAGONBORN</LeaderheadType></Row>
 </Civilization_Leaders>
 
 	<Table name="Civilization_Religions">
@@ -75827,6 +75859,7 @@
   <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><ReligionType>RELIGION_PROTESTANTISM</ReligionType></Row>
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><ReligionType>RELIGION_SHINTO</ReligionType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><ReligionType>RELIGION_ORTHODOXY</ReligionType></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><ReligionType>RELIGION_CHRISTIANITY</ReligionType></Row>
 </Civilization_Religions>
 
 	<Table name="Civilization_SpyNames">
@@ -81617,6 +81650,16 @@
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_WALLACHIA_8</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_WALLACHIA_9</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_WALLACHIA_10</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_1</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_2</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_3</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_4</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_5</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_6</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_7</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_8</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_9</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_10</SpyName></Row>
 </Civilization_SpyNames>
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -82663,6 +82706,7 @@
   <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><UnitClassType>UNITCLASS_CATAPULT</UnitClassType><UnitType>UNIT_MINECRAFT_CREEPER</UnitType></Row>
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType><UnitType>UNIT_POKEMON_PIKACHU</UnitType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><UnitClassType>UNITCLASS_KNIGHT</UnitClassType><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType></Row>
+  <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><UnitClassType>UNITCLASS_SPEARMAN</UnitClassType><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType></Row>
 </Civilization_UnitClassOverrides>
 
 	<Table name="Civilizations">
@@ -85929,6 +85973,7 @@
   <Row><Type>CIVILIZATION_MINECRAFT</Type><Description>TXT_KEY_CIV_MINECRAFT_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_MINECRAFT</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_MINECRAFT_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_MINECRAFT_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_MINECRAFT</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_SWEDEN</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><AlphaIconAtlas>MINECRAFT_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_MINECRAFT_TEXT</DawnOfManQuote><DawnOfManImage>Minecraft_DoM.dds</DawnOfManImage><SoundtrackTag>Sweden</SoundtrackTag></Row>
   <Row><Type>CIVILIZATION_POKEMON</Type><Description>TXT_KEY_CIV_POKEMON_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_POKEMON</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_POKEMON_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_POKEMON_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_POKEMON</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_ENGLAND</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas><AlphaIconAtlas>POKEMON_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_POKEMON_TEXT</DawnOfManQuote><DawnOfManImage>Pokemon_DoM.dds</DawnOfManImage><SoundtrackTag>Germany</SoundtrackTag></Row>
   <Row><Type>CIVILIZATION_WALLACHIA</Type><Description>TXT_KEY_CIV_WALLACHIA_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_WALLACHIA</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_WALLACHIA_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_WALLACHIA_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_WALLACHIA</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_POLAND</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas><AlphaIconAtlas>WALLACHIA_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_WALLACHIA_TEXT</DawnOfManQuote><DawnOfManImage>Wallachia_DoM.dds</DawnOfManImage><SoundtrackTag>Poland</SoundtrackTag></Row>
+  <Row><Type>CIVILIZATION_SKYRIM</Type><Description>TXT_KEY_CIV_SKYRIM_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_SKYRIM</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_SKYRIM_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_SKYRIM_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_SKYRIM</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_DENMARK</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>SKYRIM_ATLAS</IconAtlas><AlphaIconAtlas>SKYRIM_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_SKYRIM_TEXT</DawnOfManQuote><DawnOfManImage>Skyrim_DoM.dds</DawnOfManImage><SoundtrackTag>Denmark</SoundtrackTag></Row>
 </Civilizations>
 
 	<Table name="Climates">
@@ -89466,6 +89511,8 @@
   <Row><Type>COLOR_PLAYER_POKEMON_BACKGROUND</Type><Red>0.12941176470588237</Red><Green>0.3176470588235294</Green><Blue>0.6313725490196078</Blue><Alpha>1</Alpha></Row>
   <Row><Type>COLOR_PLAYER_WALLACHIA_ICON</Type><Red>0.0784313725490196</Red><Green>0.0784313725490196</Green><Blue>0.09803921568627451</Blue><Alpha>1</Alpha></Row>
   <Row><Type>COLOR_PLAYER_WALLACHIA_BACKGROUND</Type><Red>0.7450980392156863</Red><Green>0.611764705882353</Green><Blue>0.3137254901960784</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_SKYRIM_ICON</Type><Red>0.88</Red><Green>0.88</Green><Blue>0.86</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_SKYRIM_BACKGROUND</Type><Red>0.16</Red><Green>0.23</Green><Blue>0.32</Blue><Alpha>1</Alpha></Row>
 </Colors>
 
 	<Table name="Commands">
@@ -136883,6 +136930,21 @@
   <Row><Atlas>WALLACHIA_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>WallachiaAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
   <Row><Atlas>WALLACHIA_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>WallachiaAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
   <Row><Atlas>WALLACHIA_VITEAZ_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>WallachiaViteazFlag_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ATLAS</Atlas><IconSize>256</IconSize><Filename>SkyrimAtlas_256.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ATLAS</Atlas><IconSize>128</IconSize><Filename>SkyrimAtlas_128.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ATLAS</Atlas><IconSize>80</IconSize><Filename>SkyrimAtlas_80.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ATLAS</Atlas><IconSize>64</IconSize><Filename>SkyrimAtlas_64.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ATLAS</Atlas><IconSize>45</IconSize><Filename>SkyrimAtlas_45.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ATLAS</Atlas><IconSize>32</IconSize><Filename>SkyrimAtlas_32.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>SkyrimAlpha_128.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>SkyrimAlpha_80.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>SkyrimAlpha_64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>SkyrimAlpha_48.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ALPHA_ATLAS</Atlas><IconSize>45</IconSize><Filename>SkyrimAlpha_45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>SkyrimAlpha_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>SkyrimAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>SkyrimAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SKYRIM_DOVAHKIIN_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>SkyrimDovahkiinFlag_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
 </IconTextureAtlases>
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -168434,6 +168496,44 @@
   <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
   <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
   <Row><LeaderType>LEADER_VLAD</LeaderType><FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_NAVAL</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_NAVAL_RECON</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_AIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_CULTURE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_WONDER</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_DIPLOMACY</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_SPACESHIP</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_WATER_CONNECTION</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_NUKE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_USE_NUKE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_ESPIONAGE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_ANTIAIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_AIR_CARRIER</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>3</Flavor></Row>
 </Leader_Flavors>
 
 	<Table name="Leader_MajorCivApproachBiases">
@@ -171766,6 +171866,7 @@
   <Row><LeaderType>LEADER_MINECRAFT_STEVE</LeaderType><TraitType>TRAIT_MINECRAFT</TraitType></Row>
   <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><TraitType>TRAIT_POKEMON</TraitType></Row>
   <Row><LeaderType>LEADER_VLAD</LeaderType><TraitType>TRAIT_WALLACHIA</TraitType></Row>
+  <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><TraitType>TRAIT_SKYRIM</TraitType></Row>
 </Leader_Traits>
 
 	<Table name="Leaders">
@@ -175295,6 +175396,7 @@
   <Row><Type>LEADER_MINECRAFT_STEVE</Type><Description>TXT_KEY_LEADER_MINECRAFT_STEVE</Description><Civilopedia>TXT_KEY_LEADER_MINECRAFT_STEVE_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_MINECRAFT_STEVE</CivilopediaTag><ArtDefineTag>Hiawatha_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>7</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>6</Boldness><DiploBalance>5</DiploBalance><WarmongerHate>5</WarmongerHate><DenounceWillingness>5</DenounceWillingness><DoFWillingness>6</DoFWillingness><Loyalty>6</Loyalty><Neediness>5</Neediness><Forgiveness>6</Forgiveness><Chattiness>4</Chattiness><Meanness>4</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
   <Row><Type>LEADER_POKEMON_ASH</Type><Description>TXT_KEY_LEADER_POKEMON_ASH</Description><Civilopedia>TXT_KEY_LEADER_POKEMON_ASH_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_POKEMON_ASH</CivilopediaTag><ArtDefineTag>Denmark_Bluetooth_Scene.xml</ArtDefineTag><VictoryCompetitiveness>8</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>8</Boldness><DiploBalance>4</DiploBalance><WarmongerHate>4</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>4</Neediness><Forgiveness>4</Forgiveness><Chattiness>5</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas></Row>
   <Row><Type>LEADER_VLAD</Type><Description>TXT_KEY_LEADER_VLAD</Description><Civilopedia>TXT_KEY_LEADER_VLAD_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_VLAD</CivilopediaTag><ArtDefineTag>Poland_Casimir_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>2</WonderCompetitiveness><MinorCivCompetitiveness>2</MinorCivCompetitiveness><Boldness>10</Boldness><DiploBalance>6</DiploBalance><WarmongerHate>8</WarmongerHate><DenounceWillingness>9</DenounceWillingness><DoFWillingness>3</DoFWillingness><Loyalty>7</Loyalty><Neediness>6</Neediness><Forgiveness>1</Forgiveness><Chattiness>2</Chattiness><Meanness>9</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas></Row>
+  <Row><Type>LEADER_SKYRIM_DRAGONBORN</Type><Description>TXT_KEY_LEADER_SKYRIM_DRAGONBORN</Description><Civilopedia>TXT_KEY_LEADER_SKYRIM_DRAGONBORN_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_SKYRIM_DRAGONBORN</CivilopediaTag><ArtDefineTag>Denmark_Bluetooth_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>4</MinorCivCompetitiveness><Boldness>9</Boldness><DiploBalance>5</DiploBalance><WarmongerHate>5</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>5</Neediness><Forgiveness>5</Forgiveness><Chattiness>5</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>SKYRIM_ATLAS</IconAtlas></Row>
 </Leaders>
 
 	<Table name="LeagueNames">
@@ -187513,6 +187615,7 @@
   <Row><Type>PLAYERCOLOR_MINECRAFT</Type><PrimaryColor>COLOR_PLAYER_MINECRAFT_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_MINECRAFT_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
   <Row><Type>PLAYERCOLOR_POKEMON</Type><PrimaryColor>COLOR_PLAYER_POKEMON_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_POKEMON_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
   <Row><Type>PLAYERCOLOR_WALLACHIA</Type><PrimaryColor>COLOR_PLAYER_WALLACHIA_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_WALLACHIA_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+  <Row><Type>PLAYERCOLOR_SKYRIM</Type><PrimaryColor>COLOR_PLAYER_SKYRIM_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_SKYRIM_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
 </PlayerColors>
 
 	<Table name="PlayerOptions">
@@ -222638,6 +222741,7 @@
 		</Row>
 
 
+  <Row><TraitType>TRAIT_SKYRIM</TraitType><UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType><PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType></Row>
 </Trait_FreePromotionUnitCombats>
 
 	<Table name="Trait_FreePromotions">
@@ -232012,6 +232116,7 @@
   <Row><Type>TRAIT_MINECRAFT</Type><Description>TXT_KEY_TRAIT_MINECRAFT</Description><ShortDescription>TXT_KEY_TRAIT_MINECRAFT_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
   <Row><Type>TRAIT_POKEMON</Type><Description>TXT_KEY_TRAIT_POKEMON</Description><ShortDescription>TXT_KEY_TRAIT_POKEMON_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
   <Row><Type>TRAIT_WALLACHIA</Type><Description>TXT_KEY_TRAIT_WALLACHIA</Description><ShortDescription>TXT_KEY_TRAIT_WALLACHIA_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
+  <Row><Type>TRAIT_SKYRIM</Type><Description>TXT_KEY_TRAIT_SKYRIM</Description><ShortDescription>TXT_KEY_TRAIT_SKYRIM_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
 </Traits>
 
 	<Table name="TurnTimers">
@@ -234110,6 +234215,7 @@
   <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><SelectionSound>AS2D_SELECT_CATAPULT</SelectionSound><FirstSelectionSound>AS2D_BIRTH_CATAPULT</FirstSelectionSound></Row>
   <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><SelectionSound>AS2D_SELECT_CROSSBOWMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_CROSSBOWMAN</FirstSelectionSound></Row>
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><SelectionSound>AS2D_SELECT_KNIGHT</SelectionSound><FirstSelectionSound>AS2D_BIRTH_KNIGHT</FirstSelectionSound></Row>
+  <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><SelectionSound>AS2D_SELECT_PIKEMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_PIKEMAN</FirstSelectionSound></Row>
 </UnitGameplay2DScripts>
 
 	<Table name="UnitPromotions">
@@ -268217,6 +268323,8 @@
   <Row><Type>PROMOTION_POKEMON_SUPER_EFFECTIVE</Type><Description>TXT_KEY_PROMOTION_POKEMON_SUPER_EFFECTIVE</Description><Help>TXT_KEY_PROMOTION_POKEMON_SUPER_EFFECTIVE_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_POKEMON_SUPER_EFFECTIVE</PediaEntry></Row>
   <Row><Type>PROMOTION_POKEMON_NOT_VERY_EFFECTIVE</Type><Description>TXT_KEY_PROMOTION_POKEMON_NOT_VERY_EFFECTIVE</Description><Help>TXT_KEY_PROMOTION_POKEMON_NOT_VERY_EFFECTIVE_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_POKEMON_NOT_VERY_EFFECTIVE</PediaEntry><CityAttack>-5</CityAttack></Row>
   <Row><Type>PROMOTION_WALLACHIA_SIEGE_SPECIALTY</Type><Description>TXT_KEY_PROMOTION_WALLACHIA_PILLAGE_HEAL</Description><Help>TXT_KEY_PROMOTION_WALLACHIA_SIEGE_SPECIALTY_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_WALLACHIA_PILLAGE_HEAL</PediaEntry><AttackFortifiedMod>0</AttackFortifiedMod></Row>
+  <Row><Type>PROMOTION_SKYRIM_FUS_RO_DAH</Type><Description>TXT_KEY_PROMOTION_SKYRIM_FUS_RO_DAH</Description><Help>TXT_KEY_PROMOTION_SKYRIM_FUS_RO_DAH_HELP</Help><PortraitIndex>4</PortraitIndex><IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><HeavyCharge>true</HeavyCharge><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_SKYRIM_FUS_RO_DAH</PediaEntry></Row>
+  <Row><Type>PROMOTION_SKYRIM_SOVNGARDE</Type><Description>TXT_KEY_PROMOTION_SKYRIM_SOVNGARDE</Description><Help>TXT_KEY_PROMOTION_SKYRIM_SOVNGARDE_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_SKYRIM_SOVNGARDE</PediaEntry></Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -272667,6 +272775,9 @@
   <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><UnitAIType>UNITAI_RANGED</UnitAIType></Row>
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><UnitAIType>UNITAI_FAST_ATTACK</UnitAIType></Row>
+  <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><UnitAIType>UNITAI_COUNTER</UnitAIType></Row>
+  <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
+  <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><UnitAIType>UNITAI_EXPLORE</UnitAIType></Row>
 </Unit_AITypes>
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -274620,6 +274731,7 @@
 	  <Row><UnitType>UNIT_MINECRAFT_CREEPER</UnitType><UnitClassType>UNITCLASS_TREBUCHET</UnitClassType></Row>
   <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><UnitClassType>UNITCLASS_GATLINGGUN</UnitClassType></Row>
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><UnitClassType>UNITCLASS_CAVALRY</UnitClassType></Row>
+  <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><UnitClassType>UNITCLASS_PIKEMAN</UnitClassType></Row>
 </Unit_ClassUpgrades>
 
 	<Table name="Unit_Flavors">
@@ -276614,6 +276726,8 @@
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>9</Flavor></Row>
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>3</Flavor></Row>
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>4</Flavor></Row>
 </Unit_Flavors>
 
 	<Table name="Unit_FreePromotions">
@@ -278988,6 +279102,8 @@
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><PromotionType>PROMOTION_CITY_PENALTY</PromotionType></Row>
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><PromotionType>PROMOTION_IGNORE_ZOC</PromotionType></Row>
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><PromotionType>PROMOTION_WALLACHIA_SIEGE_SPECIALTY</PromotionType></Row>
+  <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><PromotionType>PROMOTION_ANTI_MOUNTED</PromotionType></Row>
+  <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><PromotionType>PROMOTION_SKYRIM_FUS_RO_DAH</PromotionType></Row>
 </Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">
@@ -290251,6 +290367,7 @@
   <Row><Type>UNIT_MINECRAFT_BONUS_UNIT</Type><Description>TXT_KEY_SKIRM_MINECRAFT_NAME_UNIT</Description><Cost>-1</Cost><Moves>1</Moves><Class>UNITCLASS_MINECRAFT_CHOICE</Class><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_UNKNOWN</DefaultUnitAI><AdvancedStartCost>-1</AdvancedStartCost><CombatLimit>0</CombatLimit><ShowInPedia>false</ShowInPedia><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
   <Row><Type>UNIT_POKEMON_PIKACHU</Type><Description>TXT_KEY_UNIT_POKEMON_PIKACHU</Description><Civilopedia>TXT_KEY_UNIT_POKEMON_PIKACHU_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_POKEMON_PIKACHU_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_POKEMON_PIKACHU</Help><Combat>13</Combat><RangedCombat>18</RangedCombat><Cost>135</Cost><FaithCost>363</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Range>2</Range><Class>UNITCLASS_CROSSBOWMAN</Class><CombatClass>UNITCOMBAT_ARCHER</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_RANGED</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_MACHINERY</PrereqTech><ObsoleteTech>TECH_INDUSTRIALIZATION</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_GATLINGGUN</GoodyHutUpgradeUnitClass><AdvancedStartCost>20</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_POKEMON_PIKACHU</UnitArtInfo><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas><UnitFlagAtlas>POKEMON_PIKACHU_FLAG_ATLAS</UnitFlagAtlas></Row>
   <Row><Type>UNIT_WALLACHIA_VITEAZ</Type><Description>TXT_KEY_UNIT_WALLACHIA_VITEAZ</Description><Civilopedia>TXT_KEY_UNIT_WALLACHIA_VITEAZ_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_WALLACHIA_VITEAZ_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_WALLACHIA_VITEAZ</Help><Combat>20</Combat><Cost>150</Cost><FaithCost>363</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>4</Moves><Class>UNITCLASS_KNIGHT</Class><CombatClass>UNITCOMBAT_MOUNTED</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_CHIVALRY</PrereqTech><ObsoleteTech>TECH_MILITARY_SCIENCE</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_CAVALRY</GoodyHutUpgradeUnitClass><AdvancedStartCost>25</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_WALLACHIA_VITEAZ</UnitArtInfo><MoveRate>QUADRUPED</MoveRate><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas><UnitFlagAtlas>WALLACHIA_VITEAZ_FLAG_ATLAS</UnitFlagAtlas></Row>
+  <Row><Type>UNIT_SKYRIM_DOVAHKIIN</Type><Description>TXT_KEY_UNIT_SKYRIM_DOVAHKIIN</Description><Civilopedia>TXT_KEY_UNIT_SKYRIM_DOVAHKIIN_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_SKYRIM_DOVAHKIIN_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_SKYRIM_DOVAHKIIN</Help><Combat>11</Combat><Cost>75</Cost><FaithCost>185</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_SPEARMAN</Class><CombatClass>UNITCOMBAT_MELEE</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_BRONZE_WORKING</PrereqTech><ObsoleteTech>TECH_CIVIL_SERVICE</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_PIKEMAN</GoodyHutUpgradeUnitClass><AdvancedStartCost>15</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><Conscription>2</Conscription><UnitArtInfo>ART_DEF_UNIT_SPEARMAN</UnitArtInfo><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>SKYRIM_ATLAS</IconAtlas><UnitFlagAtlas>SKYRIM_DOVAHKIIN_FLAG_ATLAS</UnitFlagAtlas></Row>
   <Row><Type>UNIT_MINECRAFT_STEVE</Type><Description>TXT_KEY_UNIT_MINECRAFT_STEVE</Description><Civilopedia>TXT_KEY_UNIT_MINECRAFT_STEVE_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_MINECRAFT_STEVE_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_MINECRAFT_STEVE</Help><Cost>63</Cost><Moves>2</Moves><Class>UNITCLASS_WORKER</Class><Capture>UNITCLASS_WORKER</Capture><Domain>DOMAIN_LAND</Domain><CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority><DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI><AdvancedStartCost>20</AdvancedStartCost><WorkRate>100</WorkRate><CombatLimit>0</CombatLimit><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><UnitArtInfoEraVariation>true</UnitArtInfoEraVariation><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><BaseHurry>10</BaseHurry><UnitFlagAtlas>MINECRAFT_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
   <Row><Type>UNIT_MINECRAFT_STEVE_USED</Type><Description>TXT_KEY_UNIT_MINECRAFT_STEVE</Description><Civilopedia>TXT_KEY_UNIT_MINECRAFT_STEVE_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_MINECRAFT_STEVE_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_MINECRAFT_STEVE</Help><Cost>63</Cost><Moves>2</Moves><Class>UNITCLASS_WORKER</Class><Capture>UNITCLASS_WORKER</Capture><Domain>DOMAIN_LAND</Domain><CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority><DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI><AdvancedStartCost>20</AdvancedStartCost><WorkRate>100</WorkRate><CombatLimit>0</CombatLimit><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><UnitArtInfoEraVariation>true</UnitArtInfoEraVariation><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><BaseHurry>10</BaseHurry><UnitFlagAtlas>MINECRAFT_UNIT_FLAG_ATLAS</UnitFlagAtlas><ShowInPedia>false</ShowInPedia></Row>
 </Units>

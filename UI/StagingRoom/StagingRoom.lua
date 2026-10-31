@@ -2670,7 +2670,8 @@ local ccivs = {
     "Romania",
     "Spain", "Switzerland",
     "Venice",
-	"Morocco"
+	"Morocco",
+	"Skyrim"
 }
 
 local dcivs = {

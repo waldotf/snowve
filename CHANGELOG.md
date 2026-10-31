@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+Not yet tested in a live game.
+
+### New civilization: Skyrim (C tier)
+
+- Leader: the Dragonborn. Denmark's city art, leader screen (Harald) and music. City names are Skyrim's holds and towns (Whiterun, Solitude, Windhelm, ...).
+- Dragonborn (UA): +1 Faith per turn in each city that is producing a unit. Melee units may move after attacking.
+- Whenever a Skyrim unit is killed in combat by an enemy Archer, Composite Bowman or Crossbowman (including their unique replacements), the chat shows "[Skyrim] I used to be a/an <unit> like you, but then I took an arrow to the knee."
+- Dovahkiin (replaces the Spearman): 11 Strength like the Spearman, 75 Production instead of 65. Fus Ro Dah: Heavy Charge, and the enemy it attacks gets no terrain defense from Hills, Mountains or features (Forest, Jungle, ...). Each successful push-back posts "[Skyrim] FUS RO DAH!" in the chat.
+- Sovngarde (replaces the Shrine): the Shrine's +1 Faith plus +1 Culture and +1 Gold. Units trained in its city give Faith equal to half their base Combat Strength when an enemy kills them.
+
 ## 8.5.3-B3.5
 
 Not yet tested in a live game.
