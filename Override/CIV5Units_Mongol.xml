@@ -144036,7 +144036,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1904 - 1997</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_PRC_HRS_DESC">
-		<Text>+25% [ICON_PRODUCTION] Production toward buildings that may provide [ICON_FOOD] Food.</Text>
+		<Text>+25% [ICON_PRODUCTION] Production toward Granary, Water Mill, Lighthouse, Aqueduct, Grocer, Stable, Hospital, Medical Lab, and Supermarket.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_PRC_HRS_SHORT_DESC">
 		<Text>Household Responsibility System</Text>
