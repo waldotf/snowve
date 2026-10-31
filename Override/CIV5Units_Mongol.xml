@@ -144816,6 +144816,197 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Ambrose Dexter</Text>
 		</Replace>
 
+		<!-- Call of Duty -->
+		<Replace Tag="TXT_KEY_CIV_COD_DESC">
+			<Text>Call of Duty</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_COD_SHORT_DESC">
+			<Text>Call of Duty</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV_COD_ADJECTIVE">
+			<Text>Call of Duty</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_COD_PRICE">
+			<Text>Captain Price</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_COD_SHORT">
+			<Text>Tactical Insertion</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_TRAIT_COD">
+			<Text>Gunpowder units have +50% [ICON_STRENGTH] Combat Strength, but are removed 10 turns after they were created; upgrading does not restart the count. After 25 enemy units killed in combat in a row without losing a unit in combat, an Atomic Bomb appears in the [ICON_CAPITAL] Capital.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_COD_TACTICAL_INSERTION">
+			<Text>Tactical Insertion</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_COD_TACTICAL_INSERTION_HELP">
+			<Text>+50% [ICON_STRENGTH] Combat Strength. This unit is removed 10 turns after it was created.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_COD_KILLSTREAK">
+			<Text>Killstreak</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_COD_KILLSTREAK_HELP">
+			<Text>Each copy is one enemy unit killed in combat in a row. At 25, an Atomic Bomb appears in the [ICON_CAPITAL] Capital.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_COD_KILLSTREAK_NUKE">
+			<Text>Killstreak of 25: an Atomic Bomb is ready in your [ICON_CAPITAL] Capital.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_COD_KILLSTREAK_NUKE_SHORT">
+			<Text>Tactical Nuke incoming</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_COD_LOBBY">
+			<Text>COD Lobby</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_COD_LOBBY_HELP">
+			<Text>Unique Call of Duty Monument replacement. +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_COD_LOBBY_STRATEGY">
+			<Text>In addition to the regular abilities of the Monument which it replaces, the COD Lobby provides +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production. Only Call of Duty may build it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_COD_LOBBY_TEXT">
+			<Text>The Lobby is where every match begins: a countdown, a map vote that nobody agrees with and a dozen voices on the open microphone. Veterans use the time to change their loadout; everyone else uses it to explain, loudly, why the last round was not their fault.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_COD_NO_SCOPER">
+			<Text>360 No-scoper</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_COD_NO_SCOPER">
+			<Text>Ranged unit of the Medieval Era. Only Call of Duty may build it. Unlike the Crossbowman, which it replaces, it starts with Indirect Fire and has +10% [ICON_STRENGTH] Combat Strength against ranged units.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_COD_NO_SCOPER_STRATEGY">
+			<Text>The 360 No-scoper is the Call of Duty unique unit, replacing the Crossbowman. It starts with Indirect Fire, so it can attack targets it cannot see as long as another unit can, and it has +10% [ICON_STRENGTH] Combat Strength against Archer, Mounted Ranged and Siege units. Otherwise it is the same as the Crossbowman.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_COD_NO_SCOPER_TEXT">
+			<Text>Nobody knows who first spun all the way around before taking a shot, and nobody knows why it works. Military advisers call it reckless; the troops call it content. Every 360 No-scoper carries a crossbow without a scope and a recording of the moment it last hit something.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_COD_NO_SCOPE">
+			<Text>No Scope</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_PROMOTION_COD_NO_SCOPE_HELP">
+			<Text>+10% [ICON_STRENGTH] Combat Strength against Archer, Mounted Ranged and Siege units.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_DAWN_COD_TEXT">
+			<Text>Captain Price, the squad is waiting for your call. Your soldiers have fought on the beaches of Normandy, in the streets of Pripyat and on battlefields of the far future, and they have respawned every time. Their weapons are the best ever made, but the next match always starts soon. Will you lead them to victory, or will you blame the lag?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_COD_HEADING_1">
+			<Text>History</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIV5_COD_TEXT_1">
+			<Text>Call of Duty is a series of first-person shooter video games that began in 2003 with a game set in the Second World War. Over the following decades it moved to the Cold War, the present day and the future, and released a new title almost every year. Its online multiplayer, with killstreak rewards, lobbies and fast matches, became one of the most played in the world.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_LEADER_COD_PRICE_PEDIA">
+			<Text>Captain Price is a British special forces officer and one of the best-known characters of the series, recognisable by his moustache and his boonie hat. He leads his task force through one impossible mission after another and expects his soldiers to keep up.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_COD_PRICE_NAME">
+			<Text>Captain Price</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_COD_PRICE_SUBTITLE">
+			<Text>Leader of the Task Force</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_COD_PRICE_LIVED">
+			<Text>from 2003</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_COD_PRICE_TITLES_1">
+			<Text>Captain</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_1">
+			<Text>Call of Duty</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_2">
+			<Text>United Offensive</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_3">
+			<Text>Call of Duty 2</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_4">
+			<Text>Call of Duty 3</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_5">
+			<Text>Modern Warfare</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_6">
+			<Text>World at War</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_7">
+			<Text>Modern Warfare 2</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_8">
+			<Text>Black Ops</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_9">
+			<Text>Modern Warfare 3</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_10">
+			<Text>Black Ops II</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_11">
+			<Text>Ghosts</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_12">
+			<Text>Advanced Warfare</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_13">
+			<Text>Black Ops III</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_14">
+			<Text>Infinite Warfare</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_15">
+			<Text>WWII</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_16">
+			<Text>Black Ops 4</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_17">
+			<Text>Modern Warfare (2019)</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_18">
+			<Text>Black Ops Cold War</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_19">
+			<Text>Vanguard</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_20">
+			<Text>Modern Warfare II</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_21">
+			<Text>Modern Warfare III</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_22">
+			<Text>Black Ops 6</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CITY_NAME_COD_23">
+			<Text>Black Ops 7</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_COD_1">
+			<Text>Soap</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_COD_2">
+			<Text>Ghost</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_COD_3">
+			<Text>Gaz</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_COD_4">
+			<Text>Roach</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_COD_5">
+			<Text>Mason</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_COD_6">
+			<Text>Woods</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_COD_7">
+			<Text>Hudson</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_COD_8">
+			<Text>Reznov</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_COD_9">
+			<Text>Frost</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SPY_NAME_COD_10">
+			<Text>Yuri</Text>
+		</Replace>
+
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_TT">
 			<Text>City spot planned by {1_Name}.[NEWLINE]Ctrl+K on this tile removes the mark.</Text>
 		</Replace>
@@ -144836,7 +145027,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 
 	  <Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"><Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B3.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B3.6[ENDCOLOR]
 			</Text></Replace>
   <Replace Tag="TXT_KEY_1066_SCENARIO_CIV_ENGLAND_TEXT_1"><Text>
 				With the death of Edward the Confessor in 1065, the English throne was quickly awarded to Harold Godwinson by the council of English noblemen known as the â€œWitenagemotâ€. Not long after, invasions by the Norwegian King Harald Hardrada and more importantly William, Duke of Normandy, would change the political landscape of England forever. Successfully defeating Harald at the Battle of Stamford Bridge in September of 1066, Godwinson would have to quickly regroup and head south to face William only a few short weeks later. However, the Norman armies led by William would prove too much for Godwinson. They would crush Harold's forces at the Battle of Hastings in 1066, leaving Harold dead and England open for the taking.

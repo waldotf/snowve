@@ -35079,6 +35079,18 @@
   <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_STEVE_BEGIN</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_STEVE_BEGIN</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
   <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_STEVE_END</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_STEVE_END</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
   <Row><Type>BUILDINGCLASS_MINECRAFT_SIGNAL_STEVE_HURRY</Type><DefaultBuilding>BUILDING_MINECRAFT_SIGNAL_STEVE_HURRY</DefaultBuilding><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<Type>BUILDINGCLASS_COD_KILLSTREAK</Type>
+			<DefaultBuilding>BUILDING_COD_KILLSTREAK</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_COD_KILLSTREAK</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
 </BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -38208,6 +38220,22 @@
   <Row><BuildingType>BUILDING_POKEMON_GYM</BuildingType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>50</Flavor></Row>
   <Row><BuildingType>BUILDING_WALLACHIA_FORTIFIED_CHURCH</BuildingType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>40</Flavor></Row>
   <Row><BuildingType>BUILDING_WALLACHIA_FORTIFIED_CHURCH</BuildingType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>30</Flavor></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<BuildingType>BUILDING_COD_LOBBY</BuildingType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_COD_LOBBY</BuildingType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_COD_LOBBY</BuildingType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
 </Building_Flavors>
 
 	<Table name="Building_FreeSpecialistCounts">
@@ -44258,6 +44286,22 @@
   <Row><BuildingType>BUILDING_SKYRIM_SOVNGARDE</BuildingType><YieldType>YIELD_CULTURE</YieldType><Yield>1</Yield></Row>
   <Row><BuildingType>BUILDING_SKYRIM_SOVNGARDE</BuildingType><YieldType>YIELD_GOLD</YieldType><Yield>1</Yield></Row>
   <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><YieldType>YIELD_PRODUCTION</YieldType><Yield>2</Yield></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<BuildingType>BUILDING_COD_LOBBY</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_COD_LOBBY</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_COD_LOBBY</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
 </Building_YieldChanges>
 
 	<Table name="Building_YieldChangesPerPop">
@@ -51134,6 +51178,41 @@
   <Row><Type>BUILDING_MINECRAFT_SIGNAL_STEVE_BEGIN</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_STEVE_BEGIN</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
   <Row><Type>BUILDING_MINECRAFT_SIGNAL_STEVE_END</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_STEVE_END</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
   <Row><Type>BUILDING_MINECRAFT_SIGNAL_STEVE_HURRY</Type><BuildingClass>BUILDINGCLASS_MINECRAFT_SIGNAL_STEVE_HURRY</BuildingClass><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><Cost>-1</Cost><GoldMaintenance>0</GoldMaintenance><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><GreatWorkCount>-1</GreatWorkCount><ArtDefineTag>MONUMENT</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<Type>BUILDING_COD_LOBBY</Type>
+			<Description>TXT_KEY_BUILDING_COD_LOBBY</Description>
+			<Civilopedia>TXT_KEY_BUILDING_COD_LOBBY_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_COD_LOBBY_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_COD_LOBBY_HELP</Help>
+			<GoldMaintenance>1</GoldMaintenance>
+			<NeverCapture>true</NeverCapture>
+			<Cost>40</Cost>
+			<HurryCostModifier>40</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<BuildingClass>BUILDINGCLASS_MONUMENT</BuildingClass>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<FreeStartEra>ERA_MEDIEVAL</FreeStartEra>
+			<PortraitIndex>21</PortraitIndex>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+		</Row>
+		<Row>
+			<Type>BUILDING_COD_KILLSTREAK</Type>
+			<Description>TXT_KEY_BUILDING_COD_KILLSTREAK</Description>
+			<Civilopedia>TXT_KEY_BUILDING_COD_KILLSTREAK_HELP</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_COD_KILLSTREAK_HELP</Strategy>
+			<Help>TXT_KEY_BUILDING_COD_KILLSTREAK_HELP</Help>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<Cost>-1</Cost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<BuildingClass>BUILDINGCLASS_COD_KILLSTREAK</BuildingClass>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<PortraitIndex>21</PortraitIndex>
+			<IconAtlas>BW_ATLAS_1</IconAtlas>
+		</Row>
 </Buildings>
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -54435,6 +54514,12 @@
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType><BuildingType>BUILDING_SKYRIM_SOVNGARDE</BuildingType></Row>
   <Row><CivilizationType>CIVILIZATION_MINECRAFT</CivilizationType><BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType></Row>
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType><BuildingType>BUILDING_POKEMON_GYM</BuildingType></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
+			<BuildingType>BUILDING_COD_LOBBY</BuildingType>
+		</Row>
 </Civilization_BuildingClassOverrides>
 
 	<Table name="Civilization_CityNames">
@@ -72551,6 +72636,99 @@
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_18</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_19</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_20</CityName></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_1</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_2</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_3</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_4</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_6</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_7</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_8</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_9</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_10</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_12</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_17</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_18</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_19</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_20</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_21</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_22</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_COD_23</CityName>
+		</Row>
 </Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -73184,6 +73362,11 @@
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
 </Civilization_FreeBuildingClasses>
 
 	<Table name="Civilization_FreeTechs">
@@ -73782,6 +73965,11 @@
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
 </Civilization_FreeTechs>
 
 	<Table name="Civilization_FreeUnits">
@@ -74680,6 +74868,13 @@
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
 </Civilization_FreeUnits>
 
 	<Table name="Civilization_Leaders">
@@ -75282,6 +75477,11 @@
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><LeaderheadType>LEADER_POKEMON_ASH</LeaderheadType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><LeaderheadType>LEADER_VLAD</LeaderheadType></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><LeaderheadType>LEADER_SKYRIM_DRAGONBORN</LeaderheadType></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<LeaderheadType>LEADER_COD_PRICE</LeaderheadType>
+		</Row>
 </Civilization_Leaders>
 
 	<Table name="Civilization_Religions">
@@ -75860,6 +76060,11 @@
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><ReligionType>RELIGION_SHINTO</ReligionType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><ReligionType>RELIGION_ORTHODOXY</ReligionType></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><ReligionType>RELIGION_CHRISTIANITY</ReligionType></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<ReligionType>RELIGION_PROTESTANTISM</ReligionType>
+		</Row>
 </Civilization_Religions>
 
 	<Table name="Civilization_SpyNames">
@@ -81660,6 +81865,47 @@
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_8</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_9</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_10</SpyName></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_COD_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_COD_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_COD_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_COD_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_COD_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_COD_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_COD_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_COD_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_COD_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_COD_10</SpyName>
+		</Row>
 </Civilization_SpyNames>
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -82707,6 +82953,12 @@
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType><UnitType>UNIT_POKEMON_PIKACHU</UnitType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><UnitClassType>UNITCLASS_KNIGHT</UnitClassType><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><UnitClassType>UNITCLASS_SPEARMAN</UnitClassType><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<CivilizationType>CIVILIZATION_COD</CivilizationType>
+			<UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType>
+			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
+		</Row>
 </Civilization_UnitClassOverrides>
 
 	<Table name="Civilizations">
@@ -85974,6 +86226,28 @@
   <Row><Type>CIVILIZATION_POKEMON</Type><Description>TXT_KEY_CIV_POKEMON_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_POKEMON</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_POKEMON_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_POKEMON_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_POKEMON</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_ENGLAND</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas><AlphaIconAtlas>POKEMON_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_POKEMON_TEXT</DawnOfManQuote><DawnOfManImage>Pokemon_DoM.dds</DawnOfManImage><SoundtrackTag>Germany</SoundtrackTag></Row>
   <Row><Type>CIVILIZATION_WALLACHIA</Type><Description>TXT_KEY_CIV_WALLACHIA_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_WALLACHIA</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_WALLACHIA_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_WALLACHIA_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_WALLACHIA</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_POLAND</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas><AlphaIconAtlas>WALLACHIA_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_WALLACHIA_TEXT</DawnOfManQuote><DawnOfManImage>Wallachia_DoM.dds</DawnOfManImage><SoundtrackTag>Poland</SoundtrackTag></Row>
   <Row><Type>CIVILIZATION_SKYRIM</Type><Description>TXT_KEY_CIV_SKYRIM_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_SKYRIM</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_SKYRIM_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_SKYRIM_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_SKYRIM</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_DENMARK</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>SKYRIM_ATLAS</IconAtlas><AlphaIconAtlas>SKYRIM_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_SKYRIM_TEXT</DawnOfManQuote><DawnOfManImage>Skyrim_DoM.dds</DawnOfManImage><SoundtrackTag>Denmark</SoundtrackTag></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<Type>CIVILIZATION_COD</Type>
+			<Description>TXT_KEY_CIV_COD_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_COD</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_COD_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_COD_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_COD</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>CIV_COLOR_ATLAS</IconAtlas>
+			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>generic_map.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_COD_TEXT</DawnOfManQuote>
+			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
 </Civilizations>
 
 	<Table name="Climates">
@@ -89513,6 +89787,21 @@
   <Row><Type>COLOR_PLAYER_WALLACHIA_BACKGROUND</Type><Red>0.7450980392156863</Red><Green>0.611764705882353</Green><Blue>0.3137254901960784</Blue><Alpha>1</Alpha></Row>
   <Row><Type>COLOR_PLAYER_SKYRIM_ICON</Type><Red>0.88</Red><Green>0.88</Green><Blue>0.86</Blue><Alpha>1</Alpha></Row>
   <Row><Type>COLOR_PLAYER_SKYRIM_BACKGROUND</Type><Red>0.16</Red><Green>0.23</Green><Blue>0.32</Blue><Alpha>1</Alpha></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<Type>COLOR_PLAYER_COD_ICON</Type>
+			<Red>0.62</Red>
+			<Green>0.66</Green>
+			<Blue>0.36</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<Type>COLOR_PLAYER_COD_BACKGROUND</Type>
+			<Red>0.1</Red>
+			<Green>0.1</Green>
+			<Blue>0.09</Blue>
+			<Alpha>1</Alpha>
+		</Row>
 </Colors>
 
 	<Table name="Commands">
@@ -168534,6 +168823,197 @@
   <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>5</Flavor></Row>
   <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>5</Flavor></Row>
   <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>3</Flavor></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>9</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_RECON</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_RANGED</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_NAVAL</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_RECON</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_AIR</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_WATER_CONNECTION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_NUKE</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_USE_NUKE</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_ANTIAIR</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_AIR_CARRIER</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
 </Leader_Flavors>
 
 	<Table name="Leader_MajorCivApproachBiases">
@@ -171867,6 +172347,11 @@
   <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><TraitType>TRAIT_POKEMON</TraitType></Row>
   <Row><LeaderType>LEADER_VLAD</LeaderType><TraitType>TRAIT_WALLACHIA</TraitType></Row>
   <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><TraitType>TRAIT_SKYRIM</TraitType></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<LeaderType>LEADER_COD_PRICE</LeaderType>
+			<TraitType>TRAIT_COD</TraitType>
+		</Row>
 </Leader_Traits>
 
 	<Table name="Leaders">
@@ -175397,6 +175882,29 @@
   <Row><Type>LEADER_POKEMON_ASH</Type><Description>TXT_KEY_LEADER_POKEMON_ASH</Description><Civilopedia>TXT_KEY_LEADER_POKEMON_ASH_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_POKEMON_ASH</CivilopediaTag><ArtDefineTag>Denmark_Bluetooth_Scene.xml</ArtDefineTag><VictoryCompetitiveness>8</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>8</Boldness><DiploBalance>4</DiploBalance><WarmongerHate>4</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>4</Neediness><Forgiveness>4</Forgiveness><Chattiness>5</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas></Row>
   <Row><Type>LEADER_VLAD</Type><Description>TXT_KEY_LEADER_VLAD</Description><Civilopedia>TXT_KEY_LEADER_VLAD_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_VLAD</CivilopediaTag><ArtDefineTag>Poland_Casimir_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>2</WonderCompetitiveness><MinorCivCompetitiveness>2</MinorCivCompetitiveness><Boldness>10</Boldness><DiploBalance>6</DiploBalance><WarmongerHate>8</WarmongerHate><DenounceWillingness>9</DenounceWillingness><DoFWillingness>3</DoFWillingness><Loyalty>7</Loyalty><Neediness>6</Neediness><Forgiveness>1</Forgiveness><Chattiness>2</Chattiness><Meanness>9</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas></Row>
   <Row><Type>LEADER_SKYRIM_DRAGONBORN</Type><Description>TXT_KEY_LEADER_SKYRIM_DRAGONBORN</Description><Civilopedia>TXT_KEY_LEADER_SKYRIM_DRAGONBORN_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_SKYRIM_DRAGONBORN</CivilopediaTag><ArtDefineTag>Denmark_Bluetooth_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>4</MinorCivCompetitiveness><Boldness>9</Boldness><DiploBalance>5</DiploBalance><WarmongerHate>5</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>5</Neediness><Forgiveness>5</Forgiveness><Chattiness>5</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>SKYRIM_ATLAS</IconAtlas></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<Type>LEADER_COD_PRICE</Type>
+			<Description>TXT_KEY_LEADER_COD_PRICE</Description>
+			<Civilopedia>TXT_KEY_LEADER_COD_PRICE_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_COD_PRICE</CivilopediaTag>
+			<ArtDefineTag>Washington_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>3</WonderCompetitiveness>
+			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
+			<Boldness>9</Boldness>
+			<DiploBalance>4</DiploBalance>
+			<WarmongerHate>3</WarmongerHate>
+			<DenounceWillingness>7</DenounceWillingness>
+			<DoFWillingness>5</DoFWillingness>
+			<Loyalty>7</Loyalty>
+			<Neediness>4</Neediness>
+			<Forgiveness>3</Forgiveness>
+			<Chattiness>4</Chattiness>
+			<Meanness>7</Meanness>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>LEADER_ATLAS</IconAtlas>
+		</Row>
 </Leaders>
 
 	<Table name="LeagueNames">
@@ -187616,6 +188124,13 @@
   <Row><Type>PLAYERCOLOR_POKEMON</Type><PrimaryColor>COLOR_PLAYER_POKEMON_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_POKEMON_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
   <Row><Type>PLAYERCOLOR_WALLACHIA</Type><PrimaryColor>COLOR_PLAYER_WALLACHIA_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_WALLACHIA_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
   <Row><Type>PLAYERCOLOR_SKYRIM</Type><PrimaryColor>COLOR_PLAYER_SKYRIM_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_SKYRIM_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<Type>PLAYERCOLOR_COD</Type>
+			<PrimaryColor>COLOR_PLAYER_COD_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_COD_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
 </PlayerColors>
 
 	<Table name="PlayerOptions">
@@ -222742,6 +223257,17 @@
 
 
   <Row><TraitType>TRAIT_SKYRIM</TraitType><UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType><PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<TraitType>TRAIT_COD</TraitType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+			<PromotionType>PROMOTION_COD_TACTICAL_INSERTION</PromotionType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_COD</TraitType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+			<PromotionType>PROMOTION_COD_TACTICAL_INSERTION</PromotionType>
+		</Row>
 </Trait_FreePromotionUnitCombats>
 
 	<Table name="Trait_FreePromotions">
@@ -232117,6 +232643,13 @@
   <Row><Type>TRAIT_POKEMON</Type><Description>TXT_KEY_TRAIT_POKEMON</Description><ShortDescription>TXT_KEY_TRAIT_POKEMON_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
   <Row><Type>TRAIT_WALLACHIA</Type><Description>TXT_KEY_TRAIT_WALLACHIA</Description><ShortDescription>TXT_KEY_TRAIT_WALLACHIA_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
   <Row><Type>TRAIT_SKYRIM</Type><Description>TXT_KEY_TRAIT_SKYRIM</Description><ShortDescription>TXT_KEY_TRAIT_SKYRIM_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<Type>TRAIT_COD</Type>
+			<Description>TXT_KEY_TRAIT_COD</Description>
+			<ShortDescription>TXT_KEY_TRAIT_COD_SHORT</ShortDescription>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
 </Traits>
 
 	<Table name="TurnTimers">
@@ -234216,6 +234749,12 @@
   <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><SelectionSound>AS2D_SELECT_CROSSBOWMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_CROSSBOWMAN</FirstSelectionSound></Row>
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><SelectionSound>AS2D_SELECT_KNIGHT</SelectionSound><FirstSelectionSound>AS2D_BIRTH_KNIGHT</FirstSelectionSound></Row>
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><SelectionSound>AS2D_SELECT_PIKEMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_PIKEMAN</FirstSelectionSound></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
+			<SelectionSound>AS2D_SELECT_CROSSBOWMAN</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_CROSSBOWMAN</FirstSelectionSound>
+		</Row>
 </UnitGameplay2DScripts>
 
 	<Table name="UnitPromotions">
@@ -268325,6 +268864,30 @@
   <Row><Type>PROMOTION_WALLACHIA_SIEGE_SPECIALTY</Type><Description>TXT_KEY_PROMOTION_WALLACHIA_PILLAGE_HEAL</Description><Help>TXT_KEY_PROMOTION_WALLACHIA_SIEGE_SPECIALTY_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_WALLACHIA_PILLAGE_HEAL</PediaEntry><AttackFortifiedMod>0</AttackFortifiedMod></Row>
   <Row><Type>PROMOTION_SKYRIM_FUS_RO_DAH</Type><Description>TXT_KEY_PROMOTION_SKYRIM_FUS_RO_DAH</Description><Help>TXT_KEY_PROMOTION_SKYRIM_FUS_RO_DAH_HELP</Help><PortraitIndex>4</PortraitIndex><IconAtlas>EXPANSION2_PROMOTION_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><HeavyCharge>true</HeavyCharge><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_SKYRIM_FUS_RO_DAH</PediaEntry></Row>
   <Row><Type>PROMOTION_SKYRIM_SOVNGARDE</Type><Description>TXT_KEY_PROMOTION_SKYRIM_SOVNGARDE</Description><Help>TXT_KEY_PROMOTION_SKYRIM_SOVNGARDE_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_SKYRIM_SOVNGARDE</PediaEntry></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<Type>PROMOTION_COD_TACTICAL_INSERTION</Type>
+			<Description>TXT_KEY_PROMOTION_COD_TACTICAL_INSERTION</Description>
+			<Help>TXT_KEY_PROMOTION_COD_TACTICAL_INSERTION_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_COD_TACTICAL_INSERTION</PediaEntry>
+			<CombatPercent>50</CombatPercent>
+		</Row>
+		<Row>
+			<Type>PROMOTION_COD_NO_SCOPE</Type>
+			<Description>TXT_KEY_PROMOTION_COD_NO_SCOPE</Description>
+			<Help>TXT_KEY_PROMOTION_COD_NO_SCOPE_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_COD_NO_SCOPE</PediaEntry>
+		</Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -268908,6 +269471,22 @@
 			<Modifier>25</Modifier>
 		</Row>
 	  <Row><PromotionType>PROMOTION_POKEMON_SUPER_EFFECTIVE</PromotionType><UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType><Modifier>5</Modifier></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<PromotionType>PROMOTION_COD_NO_SCOPE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+			<Modifier>10</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_COD_NO_SCOPE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<Modifier>10</Modifier>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_COD_NO_SCOPE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+			<Modifier>10</Modifier>
+		</Row>
 </UnitPromotions_UnitCombatMods>
 
 	<Table name="UnitPromotions_UnitCombats">
@@ -272778,6 +273357,11 @@
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><UnitAIType>UNITAI_COUNTER</UnitAIType></Row>
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><UnitAIType>UNITAI_EXPLORE</UnitAIType></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
+			<UnitAIType>UNITAI_RANGED</UnitAIType>
+		</Row>
 </Unit_AITypes>
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -274732,6 +275316,11 @@
   <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><UnitClassType>UNITCLASS_GATLINGGUN</UnitClassType></Row>
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><UnitClassType>UNITCLASS_CAVALRY</UnitClassType></Row>
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><UnitClassType>UNITCLASS_PIKEMAN</UnitClassType></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
+			<UnitClassType>UNITCLASS_GATLINGGUN</UnitClassType>
+		</Row>
 </Unit_ClassUpgrades>
 
 	<Table name="Unit_Flavors">
@@ -276728,6 +277317,22 @@
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>5</Flavor></Row>
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>4</Flavor></Row>
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>4</Flavor></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
+			<FlavorType>FLAVOR_RANGED</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
 </Unit_Flavors>
 
 	<Table name="Unit_FreePromotions">
@@ -279104,6 +279709,19 @@
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><PromotionType>PROMOTION_WALLACHIA_SIEGE_SPECIALTY</PromotionType></Row>
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><PromotionType>PROMOTION_ANTI_MOUNTED</PromotionType></Row>
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><PromotionType>PROMOTION_SKYRIM_FUS_RO_DAH</PromotionType></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
+			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
+			<PromotionType>PROMOTION_INDIRECT_FIRE</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
+			<PromotionType>PROMOTION_COD_NO_SCOPE</PromotionType>
+		</Row>
 </Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">
@@ -290370,6 +290988,38 @@
   <Row><Type>UNIT_SKYRIM_DOVAHKIIN</Type><Description>TXT_KEY_UNIT_SKYRIM_DOVAHKIIN</Description><Civilopedia>TXT_KEY_UNIT_SKYRIM_DOVAHKIIN_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_SKYRIM_DOVAHKIIN_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_SKYRIM_DOVAHKIIN</Help><Combat>11</Combat><Cost>75</Cost><FaithCost>185</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_SPEARMAN</Class><CombatClass>UNITCOMBAT_MELEE</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_BRONZE_WORKING</PrereqTech><ObsoleteTech>TECH_CIVIL_SERVICE</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_PIKEMAN</GoodyHutUpgradeUnitClass><AdvancedStartCost>15</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><Conscription>2</Conscription><UnitArtInfo>ART_DEF_UNIT_SPEARMAN</UnitArtInfo><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>SKYRIM_ATLAS</IconAtlas><UnitFlagAtlas>SKYRIM_DOVAHKIIN_FLAG_ATLAS</UnitFlagAtlas></Row>
   <Row><Type>UNIT_MINECRAFT_STEVE</Type><Description>TXT_KEY_UNIT_MINECRAFT_STEVE</Description><Civilopedia>TXT_KEY_UNIT_MINECRAFT_STEVE_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_MINECRAFT_STEVE_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_MINECRAFT_STEVE</Help><Cost>63</Cost><Moves>2</Moves><Class>UNITCLASS_WORKER</Class><Capture>UNITCLASS_WORKER</Capture><Domain>DOMAIN_LAND</Domain><CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority><DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI><AdvancedStartCost>20</AdvancedStartCost><WorkRate>100</WorkRate><CombatLimit>0</CombatLimit><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><UnitArtInfoEraVariation>true</UnitArtInfoEraVariation><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><BaseHurry>10</BaseHurry><UnitFlagAtlas>MINECRAFT_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
   <Row><Type>UNIT_MINECRAFT_STEVE_USED</Type><Description>TXT_KEY_UNIT_MINECRAFT_STEVE</Description><Civilopedia>TXT_KEY_UNIT_MINECRAFT_STEVE_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_MINECRAFT_STEVE_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_MINECRAFT_STEVE</Help><Cost>63</Cost><Moves>2</Moves><Class>UNITCLASS_WORKER</Class><Capture>UNITCLASS_WORKER</Capture><Domain>DOMAIN_LAND</Domain><CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority><DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI><AdvancedStartCost>20</AdvancedStartCost><WorkRate>100</WorkRate><CombatLimit>0</CombatLimit><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><UnitArtInfoEraVariation>true</UnitArtInfoEraVariation><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><BaseHurry>10</BaseHurry><UnitFlagAtlas>MINECRAFT_UNIT_FLAG_ATLAS</UnitFlagAtlas><ShowInPedia>false</ShowInPedia></Row>
+		<!-- Call of Duty -->
+		<Row>
+			<Type>UNIT_COD_NO_SCOPER</Type>
+			<Description>TXT_KEY_UNIT_COD_NO_SCOPER</Description>
+			<Civilopedia>TXT_KEY_UNIT_COD_NO_SCOPER_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_COD_NO_SCOPER_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_COD_NO_SCOPER</Help>
+			<Combat>13</Combat>
+			<RangedCombat>18</RangedCombat>
+			<Cost>135</Cost>
+			<FaithCost>363</FaithCost>
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
+			<Moves>2</Moves>
+			<Range>2</Range>
+			<Class>UNITCLASS_CROSSBOWMAN</Class>
+			<CombatClass>UNITCOMBAT_ARCHER</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_RANGED</DefaultUnitAI>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<PrereqTech>TECH_MACHINERY</PrereqTech>
+			<ObsoleteTech>TECH_INDUSTRIALIZATION</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_GATLINGGUN</GoodyHutUpgradeUnitClass>
+			<AdvancedStartCost>20</AdvancedStartCost>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<UnitArtInfo>ART_DEF_UNIT_CROSSBOWMAN</UnitArtInfo>
+			<UnitFlagIconOffset>29</UnitFlagIconOffset>
+			<PortraitIndex>30</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+		</Row>
 </Units>
 
 	<Table name="Victories">

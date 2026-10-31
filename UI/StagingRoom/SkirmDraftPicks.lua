@@ -42,6 +42,7 @@ local CIV_TYPES = {
 	["Burma"] = "CIVILIZATION_BURMA",
 	["Byzantium"] = "CIVILIZATION_BYZANTIUM",
 	["California"] = "CIVILIZATION_CALIFORNIA",
+	["Call of Duty"] = "CIVILIZATION_COD",
 	["Canada"] = "CIVILIZATION_CANADA",
 	["Canada 2"] = "CIVILIZATION_CANADIAN_DOMINION",
 	["Carthage"] = "CIVILIZATION_CARTHAGE",
