@@ -755,8 +755,13 @@ Panels = {
 				
 				if(g_GraphFixedTop ~= nil) then
 					-- Fractional graph (religion comparison): fixed top, bottom rounded down to a tenth
-					maxScore = g_GraphFixedTop;
-					minScore = math.min(math.floor(minScore * 10) / 10, maxScore - 0.1);
+					-- (angles: axis from 0, top raised past pi/2 only if a negative component pushes an angle above it)
+					maxScore = math.max(g_GraphFixedTop, maxScore);
+					if(g_GraphFixedBottom ~= nil) then
+						minScore = g_GraphFixedBottom;
+					else
+						minScore = math.min(math.floor(minScore * 10) / 10, maxScore - 0.1);
+					end
 				elseif(g_GraphFractional) then
 					-- Fractional graph (religion yields in hundredths): 5% buffer above the peak, no integer rounding
 					maxScore = maxScore + (maxScore - minScore) * 0.05;
@@ -1293,8 +1298,8 @@ local RELIGION_COMPARE_DATASETS = {
 local g_ReligionCompareDataSet = "REPLAYDATASET_RELIGIONCOMPARE";
 local RELIGION_COMPARE_SCORE = "RELIGIONCOMPARE_SCORE";	-- computed values are stored in Scores under this key
 
--- true: plot cos(theta), from -1 to 1; false: plot theta in radians, from 0 to pi
-local RELIGION_COMPARE_SHOW_COSINE = true;
+-- true: plot cos(theta), from -1 to 1; false: plot theta in radians (Dissimilarity), from 0 to pi/2 (higher if a vector has a negative component)
+local RELIGION_COMPARE_SHOW_COSINE = false;
 
 local g_ReligionYields = {
 	{ DataSet = "REPLAYDATASET_RELIGION_HAPPINESS",  Name = "Happiness [ICON_HAPPINESS_1]",  Rate = 2 },
@@ -1307,9 +1312,9 @@ local g_ReligionYields = {
 };
 local RELIGION_TEAM_DATASET = "REPLAYDATASET_RELIGION_TEAM";
 
--- Yields pulldown: Similarity compares directions (cosine of the angle); a single yield plots that raw yield (to the hundredth)
+-- Yields pulldown: Dissimilarity compares directions (the angle between them, in radians); a single yield plots that raw yield (to the hundredth)
 local g_ReligionYieldChoices = {
-	{ Name = "Similarity" },
+	{ Name = "Dissimilarity" },
 };
 for i, yield in ipairs(g_ReligionYields) do
 	table.insert(g_ReligionYieldChoices, { Name = yield.Name, Single = i });
@@ -1789,7 +1794,7 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	end
 	
 	local graphPanel = Panels[2];
-	-- The reference pulldown only matters when comparing directions (Similarity)
+	-- The reference pulldown only matters when comparing directions (Dissimilarity)
 	Controls.ReligionComparePulldown:SetHide(not isReligionCompare or g_ReligionYieldChoices[g_ReligionYieldChoice].Single ~= nil);
 	Controls.ReligionYieldsPulldown:SetHide(not isReligionCompare);
 	Controls.GraphGroupPulldown:SetHide(group == nil or group.Kinds == nil);
@@ -1797,9 +1802,11 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	Controls.GraphGroupKindPulldown:SetHide(group == nil or group.Kinds == nil);
 	-- Fractional axis with a fixed top for the cosine (or angle); integer axis otherwise
 	g_GraphFixedTop = nil;
+	g_GraphFixedBottom = nil;
 	g_GraphFractional = isReligionCompare;	-- religion values are cosines or yields in hundredths
 	if(isReligionCompare and g_ReligionYieldChoices[g_ReligionYieldChoice].Single == nil) then
-		g_GraphFixedTop = RELIGION_COMPARE_SHOW_COSINE and 1 or math.pi;
+		g_GraphFixedTop = RELIGION_COMPARE_SHOW_COSINE and 1 or math.pi / 2;
+		g_GraphFixedBottom = (not RELIGION_COMPARE_SHOW_COSINE) and 0 or nil;
 	end
 	g_GraphLineLabels = nil;
 	if(isReligionCompare) then
