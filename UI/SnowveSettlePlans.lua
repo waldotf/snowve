@@ -470,8 +470,8 @@ end
 -- Player Indicators panel (see the top of the file)
 -------------------------------------------------
 local PANEL_PAD_Y = 34;		-- header row above the rows plus the bottom margin, see SnowveSettlePlans.xml
-local EYE_SHOWN_COLOR = Vector4( 1, 1, 1, 1 );			-- the eye is drawn white in SnowvePanelIcons.dds
-local EYE_HIDDEN_COLOR = Vector4( 0.45, 0.45, 0.45, 1 );
+local EYE_SHOWN_COLOR = Vector4( 1, 1, 1, 1 );			-- the eye and the clear X are drawn white in SnowvePanelIcons.dds
+local EYE_HIDDEN_COLOR = Vector4( 0.45, 0.45, 0.45, 1 );	-- also the X with nothing to clear
 local g_PanelUserData = Modding.OpenUserData( "SnowveData", 1 );
 local bPanelEnabled = g_PanelUserData.GetValue( "bEnabledSettlePlanPanel" ) ~= 0;
 local tPanelRows = {};		-- [ iPlayer ] = SpotRowInstance; built once per player and reused, never destroyed
@@ -552,6 +552,7 @@ RefreshPanel = function()
 		tRow.SpotCount:SetText( tostring( iSpots ) );
 		tRow.ArrowCount:SetText( tostring( iArrows ) );
 		tRow.ClearButton:SetDisabled( iSpots + iArrows == 0 );
+		tRow.ClearX:SetColor( iSpots + iArrows == 0 and EYE_HIDDEN_COLOR or EYE_SHOWN_COLOR );
 		tRow.ClearButton:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR_TT", sName ) );
 		tRow.HideEye:SetColor( bHidden and EYE_HIDDEN_COLOR or EYE_SHOWN_COLOR );
 		tRow.HideButton:SetToolTipString( Locale.ConvertTextKey( bHidden and "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SHOW_TT" or "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT", sName ) );

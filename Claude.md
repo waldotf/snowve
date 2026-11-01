@@ -327,12 +327,12 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   player, at most 6 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; longer ones from chat are ignored). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
   elsewhere it steps the mark cycle. Codes `{SKP>...}`, `{SKP<...}`, sync `{SKP#...}`; `{SKP*p}` clears both.
 - Player Indicators panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), a header row (title, then
-  column icons from `UI/Art/SnowvePanelIcons.dds`, 96x32: city spot at 0,0, arrow at 32,0, eye at 64,0) and one
+  column icons from `UI/Art/SnowvePanelIcons.dds`, 128x32: city spot at 0,0, arrow at 32,0, eye at 64,0, X at 96,0) and one
   row per player of the team (you first, then living teammates, then anyone else who still has marks or arrows)
-  with a city spot count, an arrow count, a Clear button that clears all of
+  with a city spot count, an arrow count, an X button that clears all of
   that player's marks for the team (`{SKP*p}`), and an eye that hides that player's marks and arrows on your own
-  screen only (`tHiddenSetters`; nothing sent, not saved). The eye is drawn white with a dark outline and tinted
-  from Lua with `SetColor`: white shown, grey hidden. G treats a hidden mark or arrow end as an empty tile. Rows are built once per player and only hidden, never
+  screen only (`tHiddenSetters`; nothing sent, not saved). The eye and X are drawn white with a dark outline and
+  tinted from Lua with `SetColor`: eye white shown, grey hidden; X grey (and disabled) with nothing to clear. G treats a hidden mark or arrow end as an empty tile. Rows are built once per player and only hidden, never
   destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Player
   Indicators panel" checkbox in the map options panel (`UI/MiniMapPanel.*`, `LuaEvents.SnowveSettlePlanPanelToggled`;
   a sixth button in the minimap column stuck out above the minimap with the turn timer on), saved as
