@@ -13181,6 +13181,14 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 			if(bFinish)
 			{
+				// Overflow is computed before the building is created and CityConstructed runs: Lua effects there
+				// can lower the cost (Canterbury Cathedral removes the Temples its cost scales with), which would
+				// otherwise turn the difference into surplus overflow.
+				iProductionNeeded = getProductionNeeded(eConstructBuilding) * 100;
+				// max overflow is the value of the item produced (to eliminate prebuild exploits)
+				int iOverflow = m_pCityBuildings->GetBuildingProductionTimes100(eConstructBuilding) - iProductionNeeded;
+				int iMaxOverflow = std::max(iProductionNeeded, getCurrentProductionDifferenceTimes100(false, false));
+
 #ifndef CVASSERT_ENABLE
 				CreateBuilding(eConstructBuilding);
 #else
@@ -13207,10 +13215,6 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				SentryReportWonderBuilt(*this, pkBuildingInfo);
 #endif
 
-				iProductionNeeded = getProductionNeeded(eConstructBuilding) * 100;
-				// max overflow is the value of the item produced (to eliminate prebuild exploits)
-				int iOverflow = m_pCityBuildings->GetBuildingProductionTimes100(eConstructBuilding) - iProductionNeeded;
-				int iMaxOverflow = std::max(iProductionNeeded, getCurrentProductionDifferenceTimes100(false, false));
 				int iLostProduction = std::max(0, iOverflow - iMaxOverflow);
 				iOverflow = std::min(iMaxOverflow, iOverflow);
 				if(iOverflow > 0)
