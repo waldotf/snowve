@@ -153806,7 +153806,7 @@ Fruitstrike
 			<Type>GAMEOPTION_SCORE_REVEAL_TURN</Type>
 			<Description>TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES</Description>
 			<Help>TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_HELP</Help>
-			<Default>30</Default>
+			<Default>10</Default>
 			<Visible>false</Visible>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>false</SupportsMultiplayer>
