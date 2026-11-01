@@ -1748,7 +1748,8 @@ void CvCityCitizens::ChangeNumForcedWorkingPlots(int iChange)
 }
 
 /// Can our City work a particular CvPlot?
-bool CvCityCitizens::IsCanWork(CvPlot* pPlot) const
+/// bIgnoreNoYield skips the "tile yields something" check; only city:CanWork from Lua sets it (see CvLuaCity::lCanWork).
+bool CvCityCitizens::IsCanWork(CvPlot* pPlot, bool bIgnoreNoYield) const
 {
 	if(pPlot->getWorkingCity() != m_pCity)
 	{
@@ -1771,7 +1772,7 @@ bool CvCityCitizens::IsCanWork(CvPlot* pPlot) const
 
 	}
 
-	if(!pPlot->hasYield())
+	if(!bIgnoreNoYield && !pPlot->hasYield())
 	{
 		return false;
 	}

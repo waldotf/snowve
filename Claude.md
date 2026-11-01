@@ -82,6 +82,18 @@ Workflow: get the reference image into the conversation (ask the user to attach 
 Text edits to these XML files (and to `CIV5Units_Mongol.xml`) should be done as byte-exact CRLF-preserving replacements (read/write in binary, assert the anchor string is unique before replacing, assert the resulting length change) rather than naive line-based text tools, since these files use `\r\n` line endings and `\t` indentation throughout.
 
 
+## Swapping tiles between your cities: `city:CanWork` ignores yields
+
+In the city screen, clicking a tile owned by another of your cities moves it to this city (`DoAlterWorkingPlot` ->
+`setWorkingCityOverride`; the DLL checks nothing about terrain or yield). The base game's city screen puts a button on
+every such tile. EUI's only does if the owning city `CanWork` it, and `IsCanWork` requires the tile to yield
+something. Mountains here are `FEATURE_ARARAT_MOUNTAIN` (`UI/mountain.lua`) and only yield through
+`Building_FeatureYieldChanges` (Observatory, Ararat, Darbas, Maragheh), so a mountain owned by a city without one had
+no button under EUI and could not be moved to the city with the Observatory. Fix: `CvLuaCity::lCanWork` calls
+`IsCanWork( pPlot, /*bIgnoreNoYield*/ true )`, so **`city:CanWork` from Lua does not check yields**; citizen
+assignment, the AI and the engine's `CvDllCity::CanWork` still do. Side effect, accepted: both city screens also show
+a clickable unworked-tile icon on a city's own zero-yield tiles (mountains, snow), and clicking it does nothing.
+
 ## Mountain-tile yields for buildings (correction)
 
 A previous version of this file (and the initial Maragheh Observatory implementation) claimed that yield from Mountain tiles needs a DLL change, because Building_TerrainYieldChanges explicitly excludes Mountain terrain in CvPlot.cpp (the check is `!isMountain()`). That exclusion is real, but there is an XML-only workaround already used in this mod: Building_FeatureYieldChanges (BuildingType/FeatureType/YieldType/Yield) is NOT subject to that exclusion, and mountain natural wonders (Ararat, Fuji, Kilimanjaro, Uluru, Mesa, Mt. Sinai, Mt. Kailash, Sri Pada, Potosi, Gibraltar, Volcano) are Feature-typed tiles. See the BUILDING_ARARAT rows in Building_FeatureYieldChanges (and BUILDING_MARAGHEH, added the same way) for the pattern: one row per FeatureType per YieldType, granting the yield only when the city actually works that specific tile. This only covers mountain natural wonders, not generic Mountain terrain tiles, but it is the established convention here for mountain-flavored wonders, and it needs no DLL rebuild.
