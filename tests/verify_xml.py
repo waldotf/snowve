@@ -23,6 +23,7 @@ Usage:
     python3 tests/verify_xml.py                 # check every .xml in the repo
     python3 tests/verify_xml.py path/to/a.xml b.xml   # check specific files
     python3 tests/verify_xml.py --changed        # check files git reports as changed
+    python3 tests/verify_xml.py --self-test      # each check with a fixture must fire on it
 
 Exit code is 0 if there are no FAILs (WARNs are fine -- they usually mean "this
 references base-game content we can't verify offline"). Non-zero if any FAIL.
@@ -531,6 +532,74 @@ def check_misplaced_rows(files, ctx):
 
 
 
+def check_duplicate_ids(files, ctx):
+    """Two rows of a table ending up with the same ID make SQLite refuse the
+    second ("PRIMARY KEY must be unique"), and the game then loads no tables at
+    all: a blank Civilopedia full of "text goes here" (incident: the Han civ took
+    Units 271, Builds 69 and Improvements 49, the next numbers after the highest
+    explicit IDs, but rows elsewhere with no <ID> had already been auto-numbered
+    onto them).
+
+    An ID column declared primarykey + autoincrement gives an ID-less row the
+    highest ID used so far + 1, so this replays every row in load order and
+    reports the first row that lands on an ID already taken. Only Override/ is
+    loaded into the database, and the game reads its files in name order
+    (CIV5Controls.xml before CIV5Units.xml, confirmed in Database.log). A bare
+    <Delete /> empties the table but not the counter."""
+    issues = []
+    target = set(os.path.abspath(f) for f in files)
+    loaded = sorted(p for p in ctx.roots if os.sep + "Override" + os.sep in os.path.abspath(p))
+
+    id_tables = set()
+    for path in loaded:
+        for table_name, info in (ctx.schemas.get(path) or {}).items():
+            for col in info["columns"]:
+                if col.name == "ID" and col.primarykey and col.autoincrement:
+                    id_tables.add(table_name)
+
+    taken = defaultdict(dict)   # table -> {id: (path, line, label)}
+    highest = defaultdict(lambda: -1)
+    for path in loaded:
+        root = ctx.roots.get(path)
+        if root is None:
+            continue
+        for block in root:
+            table_name = local_tag(block)
+            if table_name not in id_tables:
+                continue
+            for row in block:
+                tag = local_tag(row)
+                if tag == "Delete" and not row.attrib:
+                    taken[table_name].clear()
+                    continue
+                if tag != "Row":
+                    continue
+                text = child_text(row, "ID")
+                if text:
+                    try:
+                        row_id = int(text)
+                    except ValueError:
+                        continue
+                else:
+                    row_id = highest[table_name] + 1
+                label = row_identity(row)
+                if row_id in taken[table_name]:
+                    other_path, other_line, other_label = taken[table_name][row_id]
+                    if os.path.abspath(path) in target or os.path.abspath(other_path) in target:
+                        issues.append(Issue(
+                            "FAIL", path, line_of(row),
+                            "<%s> row (%s) gets ID %d, already taken by (%s) at %s:%s%s -- the game refuses the row "
+                            "and then loads no tables at all; use an ID above every row's, ID-less rows included"
+                            % (table_name, label, row_id, other_label, os.path.relpath(other_path, REPO_ROOT),
+                               other_line, "" if text else " (this row has no <ID>, so it was auto-numbered)"),
+                        ))
+                else:
+                    taken[table_name][row_id] = (path, line_of(row), label)
+                highest[table_name] = max(highest[table_name], row_id)
+    return issues
+
+
+
 def check_unknown_columns(files, ctx):
     """A <Row> child whose name is not a column of that table takes the WHOLE
     database down: SQLite rejects the INSERT, the XMLSerializer gives up on the
@@ -604,6 +673,7 @@ CHECKS = [
     check_references_exist,
     check_unknown_columns,
     check_line_endings,
+    check_duplicate_ids,
 ]
 
 
@@ -611,8 +681,41 @@ CHECKS = [
 # Runner
 # ---------------------------------------------------------------------------
 
+def self_test():
+    """Each check that has a fixture must fire on it, and stay quiet on the fixed version."""
+    import tempfile
+    head = ('<?xml version="1.0" encoding="utf-8"?>\r\n<GameData>\r\n'
+            '<Table name="Units">\r\n<Column name="ID" type="integer" primarykey="true" autoincrement="true" />\r\n'
+            '<Column name="Type" type="text" unique="true" notnull="true" />\r\n</Table>\r\n')
+    cases = [
+        # explicit 3 after an ID-less row that was auto-numbered to 3
+        ("check_duplicate_ids", check_duplicate_ids, True,
+         head + '<Units>\r\n<Row><ID>2</ID><Type>UNIT_A</Type></Row>\r\n<Row><Type>UNIT_B</Type></Row>\r\n'
+                '<Row><ID>3</ID><Type>UNIT_C</Type></Row>\r\n</Units>\r\n</GameData>\r\n'),
+        ("check_duplicate_ids", check_duplicate_ids, False,
+         head + '<Units>\r\n<Row><ID>2</ID><Type>UNIT_A</Type></Row>\r\n<Row><Type>UNIT_B</Type></Row>\r\n'
+                '<Row><ID>4</ID><Type>UNIT_C</Type></Row>\r\n</Units>\r\n</GameData>\r\n'),
+    ]
+    ok = True
+    for name, check, should_fire, text in cases:
+        tmp = tempfile.mkdtemp()
+        os.mkdir(os.path.join(tmp, "Override"))
+        path = os.path.join(tmp, "Override", "fixture.xml")
+        with open(path, "wb") as f:
+            f.write(text.encode("utf-8"))
+        ctx = build_context([path])
+        fired = any(i.level == "FAIL" for i in check([path], ctx))
+        good = fired == should_fire
+        ok = ok and good
+        print("%-4s %s on %s fixture" % ("ok" if good else "FAIL", name, "bad" if should_fire else "good"))
+    print("self-test passed" if ok else "self-test FAILED")
+    return 0 if ok else 1
+
+
 def main(argv):
     args = argv[1:]
+    if "--self-test" in args:
+        return self_test()
     if "--changed" in args:
         args.remove("--changed")
         target_files = find_changed_xml_files() if not args else None
