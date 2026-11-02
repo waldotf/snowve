@@ -80,25 +80,30 @@ end
 ContextPtr:SetInputHandler( InputHandler );
 
 -------------------------------------------------
--- Beliefs with the same MutuallyExclusiveGroup (Beliefs table, >= 0) cannot be in one religion:
--- the Temple beliefs (Feed the World, Choral Music, Religious Center) and the Caravansary beliefs
--- (Fukujin, Wikala). The DLL refuses such a religion (CvGameReligions::CanFoundReligion and
--- CanEnhanceReligion), so they are greyed out here. iSlot is the g_Beliefs index being chosen:
--- the belief already in it is the one being replaced, so it does not count.
+-- A religion cannot hold the same belief twice, nor two beliefs with the same MutuallyExclusiveGroup
+-- (Beliefs table, >= 0): the Temple beliefs (Feed the World, Choral Music, Religious Center) and the
+-- Caravansary beliefs (Fukujin, Wikala). The DLL refuses such a religion (CvGameReligions::CanFoundReligion
+-- and CanEnhanceReligion), so they are greyed out here. Duplicates can show up as available with
+-- GAMEOPTION_ALLOW_SAMETURN_BELIEFS, which ignores beliefs adopted this turn, your own included.
+-- iSlot is the g_Beliefs index being chosen: the belief already in it is the one being replaced,
+-- so it does not count.
 -------------------------------------------------
-function IsBeliefExclusiveWithChosen(info, iSlot)
+function IsBeliefBlockedByChosen(info, iSlot)
 	local iGroup = info.MutuallyExclusiveGroup;
-	if (iGroup == nil or iGroup < 0) then
-		return false;
-	end
 
-	local function SameGroup(eOther)
+	local function Clashes(eOther)
 		local other = GameInfo.Beliefs[eOther];
-		return other ~= nil and other.ID ~= info.ID and other.MutuallyExclusiveGroup == iGroup;
+		if (other == nil) then
+			return false;
+		end
+		if (other.ID == info.ID) then
+			return true;
+		end
+		return iGroup ~= nil and iGroup >= 0 and other.MutuallyExclusiveGroup == iGroup;
 	end
 
 	for i, v in pairs(g_Beliefs) do
-		if (i ~= iSlot and SameGroup(v)) then
+		if (i ~= iSlot and Clashes(v)) then
 			return true;
 		end
 	end
@@ -106,7 +111,7 @@ function IsBeliefExclusiveWithChosen(info, iSlot)
 	local pPlayer = Players[Game.GetActivePlayer()];
 	if (pPlayer:HasCreatedReligion()) then
 		for i, v in ipairs(Game.GetBeliefsInReligion(pPlayer:GetReligionCreatedByPlayer())) do
-			if (SameGroup(v)) then
+			if (Clashes(v)) then
 				return true;
 			end
 		end
@@ -128,7 +133,7 @@ function OnPantheonBeliefClick()
 						break;
 					end
 				end
-				if (available and IsBeliefExclusiveWithChosen(info, 1)) then
+				if (available and IsBeliefBlockedByChosen(info, 1)) then
 					available = false;
 				end
 				if (available == true) then
@@ -186,7 +191,7 @@ function OnFounderBeliefClick()
 						break;
 					end
 				end
-				if (available and IsBeliefExclusiveWithChosen(info, 2)) then
+				if (available and IsBeliefBlockedByChosen(info, 2)) then
 					available = false;
 				end
 				if (available == true) then
@@ -244,7 +249,7 @@ function OnFollowerBeliefClick()
 						break;
 					end
 				end
-				if (available and IsBeliefExclusiveWithChosen(info, 3)) then
+				if (available and IsBeliefBlockedByChosen(info, 3)) then
 					available = false;
 				end
 				if (available == true) then
@@ -302,7 +307,7 @@ function OnFollowerBelief2Click()
 						break;
 					end
 				end
-				if (available and IsBeliefExclusiveWithChosen(info, 4)) then
+				if (available and IsBeliefBlockedByChosen(info, 4)) then
 					available = false;
 				end
 				if (available == true) then
@@ -360,7 +365,7 @@ function OnEnhancerBeliefClick()
 						break;
 					end
 				end
-				if (available and IsBeliefExclusiveWithChosen(info, 5)) then
+				if (available and IsBeliefBlockedByChosen(info, 5)) then
 					available = false;
 				end
 				if (available == true) then
@@ -418,7 +423,7 @@ function OnBonusBeliefClick()
 						break;
 					end
 				end
-				if (available and IsBeliefExclusiveWithChosen(info, 6)) then
+				if (available and IsBeliefBlockedByChosen(info, 6)) then
 					available = false;
 				end
 				if (available == true) then

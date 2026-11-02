@@ -1120,12 +1120,15 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanFoundReligion(PlayerTypes e
 		}
 	}
 
-	// No two beliefs from the same MutuallyExclusiveGroup in one religion (the pantheon belief counts)
+	// No belief twice, and no two beliefs from the same MutuallyExclusiveGroup, in one religion (the pantheon belief counts).
+	// The duplicate check matters with GAMEOPTION_ALLOW_SAMETURN_BELIEFS, where IsInSomeReligion ignores beliefs adopted this turn.
 	const BeliefTypes aeBeliefs[5] = { GetBeliefInPantheon(ePlayer), eBelief1, eBelief2, eBelief3, eBelief4 };
 	for(int iI = 0; iI < 5; iI++)
 	{
 		for(int iJ = iI + 1; iJ < 5; iJ++)
 		{
+			if(aeBeliefs[iI] != NO_BELIEF && aeBeliefs[iI] == aeBeliefs[iJ])
+				return FOUNDING_BELIEF_IN_USE;
 			if(AreBeliefsMutuallyExclusive(aeBeliefs[iI], aeBeliefs[iJ]))
 				return FOUNDING_BELIEF_IN_USE;
 		}
@@ -1247,6 +1250,12 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanEnhanceReligion(PlayerTypes
 		if(eBelief1 != NO_BELIEF && IsInSomeReligion(eBelief1))
 			return FOUNDING_BELIEF_IN_USE;
 		if(eBelief2 != NO_BELIEF && IsInSomeReligion(eBelief2))
+			return FOUNDING_BELIEF_IN_USE;
+
+		// No belief twice in one religion (IsInSomeReligion ignores beliefs adopted this turn with GAMEOPTION_ALLOW_SAMETURN_BELIEFS)
+		if(eBelief1 != NO_BELIEF && (eBelief1 == eBelief2 || it->m_Beliefs.HasBelief(eBelief1)))
+			return FOUNDING_BELIEF_IN_USE;
+		if(eBelief2 != NO_BELIEF && it->m_Beliefs.HasBelief(eBelief2))
 			return FOUNDING_BELIEF_IN_USE;
 
 		// No two beliefs from the same MutuallyExclusiveGroup in one religion
@@ -4449,7 +4458,7 @@ BeliefTypes CvReligionAI::ChoosePantheonBelief()
 	{
 		const BeliefTypes eBelief = (*it);
 		CvBeliefEntry* pEntry = m_pBeliefs->GetEntry(eBelief);
-		if(pEntry && !IsBeliefExclusiveWithOwnBeliefs(eBelief))
+		if(pEntry && !IsBeliefBlockedByOwnBeliefs(eBelief))
 		{
 			const int iScore = ScoreBelief(pEntry);
 			if(iScore > 0)
@@ -4482,7 +4491,7 @@ BeliefTypes CvReligionAI::ChooseFounderBelief()
 	{
 		const BeliefTypes eBelief = (*it);
 		CvBeliefEntry* pEntry = m_pBeliefs->GetEntry(eBelief);
-		if(pEntry && !IsBeliefExclusiveWithOwnBeliefs(eBelief))
+		if(pEntry && !IsBeliefBlockedByOwnBeliefs(eBelief))
 		{
 			const int iScore = ScoreBelief(pEntry);
 			if(iScore > 0)
@@ -4515,7 +4524,7 @@ BeliefTypes CvReligionAI::ChooseFollowerBelief()
 	{
 		const BeliefTypes eBelief = (*it);
 		CvBeliefEntry* pEntry = m_pBeliefs->GetEntry(eBelief);
-		if(pEntry && !IsBeliefExclusiveWithOwnBeliefs(eBelief))
+		if(pEntry && !IsBeliefBlockedByOwnBeliefs(eBelief))
 		{
 			const int iScore = ScoreBelief(pEntry);
 			if(iScore > 0)
@@ -4548,7 +4557,7 @@ BeliefTypes CvReligionAI::ChooseEnhancerBelief()
 	{
 		const BeliefTypes eBelief = (*it);
 		CvBeliefEntry* pEntry = m_pBeliefs->GetEntry(eBelief);
-		if(pEntry && !IsBeliefExclusiveWithOwnBeliefs(eBelief))
+		if(pEntry && !IsBeliefBlockedByOwnBeliefs(eBelief))
 		{
 			const int iScore = ScoreBelief(pEntry);
 			if(iScore > 0)
@@ -4584,7 +4593,7 @@ BeliefTypes CvReligionAI::ChooseBonusBelief(int iExcludeBelief1, int iExcludeBel
 		if(pEntry)
 		{
 			if (pEntry->GetID() != iExcludeBelief1 && pEntry->GetID() != iExcludeBelief2 && pEntry->GetID() != iExcludeBelief3
-				&& !IsBeliefExclusiveWithOwnBeliefs(eBelief)
+				&& !IsBeliefBlockedByOwnBeliefs(eBelief)
 				&& !CvGameReligions::AreBeliefsMutuallyExclusive(eBelief, (BeliefTypes)iExcludeBelief1)
 				&& !CvGameReligions::AreBeliefsMutuallyExclusive(eBelief, (BeliefTypes)iExcludeBelief2)
 				&& !CvGameReligions::AreBeliefsMutuallyExclusive(eBelief, (BeliefTypes)iExcludeBelief3))
@@ -4621,7 +4630,7 @@ BeliefTypes CvReligionAI::ChooseReformationBelief()
 	{
 		const BeliefTypes eBelief = (*it);
 		CvBeliefEntry* pEntry = m_pBeliefs->GetEntry(eBelief);
-		if(pEntry && !IsBeliefExclusiveWithOwnBeliefs(eBelief))
+		if(pEntry && !IsBeliefBlockedByOwnBeliefs(eBelief))
 		{
 			const int iScore = ScoreBelief(pEntry);
 			if(iScore > 0)
@@ -4641,8 +4650,9 @@ BeliefTypes CvReligionAI::ChooseReformationBelief()
 	return rtnValue;
 }
 
-/// Would this belief share a MutuallyExclusiveGroup with one already in our religion (or our pantheon, before we found one)?
-bool CvReligionAI::IsBeliefExclusiveWithOwnBeliefs(BeliefTypes eBelief) const
+/// Is this belief already in our religion (or our pantheon, before we found one), or does it share a MutuallyExclusiveGroup with one there?
+/// (With GAMEOPTION_ALLOW_SAMETURN_BELIEFS the available lists can hold beliefs we adopted this turn.)
+bool CvReligionAI::IsBeliefBlockedByOwnBeliefs(BeliefTypes eBelief) const
 {
 	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
 	const PlayerTypes ePlayer = m_pPlayer->GetID();
@@ -4650,9 +4660,10 @@ bool CvReligionAI::IsBeliefExclusiveWithOwnBeliefs(BeliefTypes eBelief) const
 	if(eReligion > RELIGION_PANTHEON)
 	{
 		const CvReligion* pReligion = pGameReligions->GetReligion(eReligion, ePlayer);
-		return pReligion != NULL && CvGameReligions::IsBeliefExclusiveWithReligion(eBelief, pReligion->m_Beliefs);
+		return pReligion != NULL && (pReligion->m_Beliefs.HasBelief(eBelief) || CvGameReligions::IsBeliefExclusiveWithReligion(eBelief, pReligion->m_Beliefs));
 	}
-	return CvGameReligions::AreBeliefsMutuallyExclusive(eBelief, pGameReligions->GetBeliefInPantheon(ePlayer));
+	const BeliefTypes ePantheonBelief = pGameReligions->GetBeliefInPantheon(ePlayer);
+	return (eBelief != NO_BELIEF && eBelief == ePantheonBelief) || CvGameReligions::AreBeliefsMutuallyExclusive(eBelief, ePantheonBelief);
 }
 
 /// Find the city where a missionary should next spread his religion

@@ -489,7 +489,7 @@ public:
 	BeliefTypes ChooseEnhancerBelief();
 	BeliefTypes ChooseBonusBelief(int iExcludeBelief1, int iExcludeBelief2, int iExcludeBelief3);
 	BeliefTypes ChooseReformationBelief();
-	bool IsBeliefExclusiveWithOwnBeliefs(BeliefTypes eBelief) const;
+	bool IsBeliefBlockedByOwnBeliefs(BeliefTypes eBelief) const;
 
 	CvCity* ChooseMissionaryTargetCity(UnitHandle pUnit);
 	CvPlot* ChooseMissionaryTargetPlot(UnitHandle pUnit, int* piTurns = NULL);
