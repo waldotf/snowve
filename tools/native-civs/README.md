@@ -41,7 +41,10 @@ an unapplied proposal compared against all 149 defined civ palettes.
 `WALLACHIA-REVIEW.md` records model candidates and territorial build rules.
 
 PR1.2 follows the native Maya calendar flow with a dedicated Creative Mode
-notification hash and Minecraft icon. Pending choices block end turn and cannot
+notification hash. The package does not override `NotificationPanel`: other
+UIs such as EUI replace that panel and EUI hosts its diplomacy list there, so
+an override broke EUI's diplomacy panel. Stock and EUI show the unknown
+Creative type as a generic notice. Pending choices block end turn and cannot
 be dismissed. Activation uses the calendar popup channel with a distinct marker;
 the normal Maya popup ignores only that marker. Confirmation uses the existing
 Maya network choice packet, intercepted only for reserved Creative payloads.
@@ -49,7 +52,7 @@ No Maya boost/free-GP counters are modified. The title, tooltip, icon and reward
 are Minecraft's. The two missing text clarifications from `2d57452e` are included;
 the missed-turn description retains actual loss/random-fallback behavior.
 
-`calendar-ui.mjs` derives minimal notification-panel, end-turn-label and normal
+`calendar-ui.mjs` derives minimal end-turn-label and normal
 Maya-popup adaptations from the installed stock Expansion2 UI. The Minecraft
 popup uses the native popup shown/processed and timer lifecycle. Automated
 tests execute the staged UI and verify separate Minecraft/Maya controls,

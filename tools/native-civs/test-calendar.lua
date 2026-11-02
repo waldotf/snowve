@@ -63,19 +63,9 @@ local function fixture()
 end
 local function load(env,name)local f=assert(loadfile(release..name));setfenv(f,env);return f();end;
 
-local panel=fixture();
-load(panel,"UI/InGame/WorldView/NotificationPanel.lua");
-panel.OnNotificationAdded(1,-2016289436,"Creative notice","Creative Mode",-1,42,1);
-assert(not panel.Controls.MinecraftCreativeButton.hidden);
-local icon=panel.iconCalls[#panel.iconCalls];
-assert(icon.index==0 and icon.size==80 and icon.atlas=="MINECRAFT_ATLAS" and icon.target==panel.Controls.MinecraftCreativeIcon);
-panel.OnNotificationAdded(2,panel.NotificationTypes.NOTIFICATION_MAYA_LONG_COUNT,"Maya notice","Maya",-1,42,1);
-assert(not panel.Controls.FreeGreatPersonButton.hidden);
-panel.RemoveNotificationID(1);
-assert(panel.Controls.MinecraftCreativeButton.hidden and not panel.Controls.FreeGreatPersonButton.hidden);
-panel.OnNotificationAdded(3,-2016289436+4294967296,"Creative notice","Creative Mode",-1,42,1);
-assert(not panel.Controls.MinecraftCreativeButton.hidden);
-panel.RemoveNotificationID(3);
+-- The staged package must not override NotificationPanel (EUI compatibility).
+assert(io.open(release.."UI/InGame/WorldView/NotificationPanel.lua")==nil);
+assert(io.open(release.."UI/InGame/WorldView/NotificationPanel.xml")==nil);
 
 local popup=fixture();
 load(popup,"UI/Utilities/SkirmMinecraftCore.lua");
@@ -98,4 +88,4 @@ assert(not popup.ContextPtr.hidden); -- Wait for synchronized confirmation.
 popup.pending=0;popup.Events.SerialEventGameDataDirty();
 assert(popup.ContextPtr.hidden and popup.timer==0);
 assert(popup.Events.SerialEventGameMessagePopupProcessed.calls==1);
-print("Calendar UI: Minecraft icon, Maya isolation, selection/OK, synchronized acknowledgement and timer balancing passed.");
+print("Calendar UI: no NotificationPanel override, Maya isolation, selection/OK, synchronized acknowledgement and timer balancing passed.");

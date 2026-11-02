@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixes
+
+- Minecraft: the mod no longer replaces the notification panel. With an alternative interface such as EUI, this replacement disabled EUI's diplomacy panel (EUI shows the list of civilizations there). The Creative Mode notice now appears as a normal generic notification instead of with its own Minecraft icon; clicking it or the blocked End Turn button still opens the choice. Not yet tested in a live game.
+
 ## 8.5.3-B3.6
 
 Not yet tested in a live game.

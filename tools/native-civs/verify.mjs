@@ -41,9 +41,8 @@ export async function verify(repoRoot,options={}) {
   const popup=await fs.readFile(path.join(folder,'UI/InGame/SkirmMinecraftPopup.lua'),'utf8');
   assert.ok(popup.includes('Events.SerialEventGameMessagePopup.Add'));
   assert.ok(popup.includes('info.Data2 ~= 1296257618'));
-  const panel=await fs.readFile(path.join(folder,'UI/InGame/WorldView/NotificationPanel.lua'),'utf8');
-  assert.ok(panel.includes('g_NameTable[creativeType] = "MinecraftCreative"'));
-  assert.ok(panel.includes('IconHookup(0, 80, "MINECRAFT_ATLAS", Controls.MinecraftCreativeIcon)'));
+  for(const ext of ['lua','xml'])
+    await assert.rejects(fs.access(path.join(folder,`UI/InGame/WorldView/NotificationPanel.${ext}`)),`NotificationPanel.${ext} must not be overridden`);
   const nativeNotifications=await fs.readFile(path.join(repoRoot,'tools/native-civs/local/source/CvGameCoreDLL_Expansion2/CvNotifications.cpp'),'utf8');
   assert.ok(nativeNotifications.includes('eBlockingType = ENDTURN_BLOCKING_MAYA_LONG_COUNT;'));
   assert.ok(nativeNotifications.includes('CvPopupInfo popup(BUTTONPOPUP_CHOOSE_MAYA_BONUS, m_ePlayer, 1296257618'));
