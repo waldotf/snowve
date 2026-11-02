@@ -1,3 +1,5 @@
+-- Native Civs PR1 supplies this rule in the paired DLL.
+if Game.GetNativeCivRulesVersion and Game.GetNativeCivRulesVersion() == 1 then return; end
 -- Skirm Olmec. Runs inside the game core's events on every client, so it must stay deterministic.
 -- The Dinosaur promotions Pack Hunter, Thick Hide and Apex Predator can be picked by units with PROMOTION_OLMEC_DINOSAUR
 -- only (CanHavePromotion; recon, melee and mounted units of other kinds would see them too), each after the one before

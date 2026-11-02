@@ -1,10 +1,24 @@
-Malros Mod 8.5.3-B3.3
+Malros Mod 8.5.3-B3.6
 =====================
 
-New since 8.5.3-B3.2
-- Version 8.5.3-B3.3: shown as the lobby title, in the chat line at game
-  start and on the main menu. Otherwise the same game files as 8.5.3-B3.2.
-- First build published through the Malros Mod Installer.
+New since 8.5.3-B3.5
+
+Skyrim (the Dragonborn), C tier
+- Dragonborn: +1 Faith per turn in each city producing a unit. Melee units may move after attacking.
+- Dovahkiin (replaces the Spearman): 11 Strength, 75 Production. Fus Ro Dah: Heavy Charge; the attacked enemy gets no defense from Hills, Mountains or features. Chat line on each push-back.
+- Sovngarde (replaces the Shrine): +1 Faith, +1 Culture, +1 Gold. Units trained in its city give Faith equal to half their base Combat Strength when an enemy kills them.
+- Chat line "arrow to the knee" when an enemy archer-class unit kills a Skyrim unit.
+
+Call of Duty (Captain Price), A tier
+- Tactical Insertion: gunpowder units (including Paratroopers) +50% Combat Strength, but removed 10 turns after they were created; upgrading does not restart the count. 25 enemy units killed in combat in a row without losing a unit in combat: an Atomic Bomb in the Capital.
+- COD Lobby (replaces the Monument): +1 Food, +1 Production.
+- 360 No-scoper (replaces the Crossbowman): Indirect Fire, +10% Combat Strength against Archer, Mounted Ranged and Siege units.
+- Uses America's art as placeholders. Cities are named after the Call of Duty titles in release order.
+
+Validation and use
+- New DLL for Skyrim's native hooks. XML well-formedness checked; no Lua syntax check or native tests were run for this build.
+- Not yet tested in a live game or human multiplayer. Start a new game; all multiplayer players must use the complete same build.
+- No local recorder or Quebec gameplay changes are included.
 
 Install
 - Easiest: the Malros Mod Installer (Malros-Mod-Installer.zip) installs this
@@ -19,4 +33,4 @@ Install
   (leave the ModUserData folder next to it alone). Civ V rebuilds the cache on
   the next start, which takes a bit longer. With an old cache the game can fail
   to load.
-- Everyone in a game needs this build. The lobby title shows "Malros Mod 8.5.3-B3.3".
+- Everyone in a game needs this build. The lobby title shows "Malros Mod 8.5.3-B3.6".

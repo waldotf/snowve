@@ -1,0 +1,3 @@
+# Preserve original hashed Oppidum asset wrappers.
+"Mods/Skirmish Mod/Civilization Art/Wallachia/Oppidum/*.fxsxml" -text
+tools/native-civs/assets/wallachia-oppidum/*.fxsxml -text

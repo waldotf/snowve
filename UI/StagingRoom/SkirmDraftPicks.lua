@@ -1,8 +1,9 @@
--- Draft picks: a human player picks one of the two civs the lobby drafter gave them, or mirrors the civ
--- their pair opponent picked. Each drafter pair has one player of each team (see GetPairing), so with
--- the default teams slot 5 can mirror slot 6 and the other way round. The game option "Free Civ Pick"
--- turns this off. The lobby offers only these civs in the player's civ pulldown, blocks their ready
--- check until their civ is allowed, and the host starts no countdown before every pick is allowed.
+-- Draft picks: a human player picks one of the civs the lobby drafter gave them (2 or 3, as the host
+-- chose), or mirrors the civ their pair opponent picked. Each drafter pair has one player of each team
+-- (see GetPairing), so with the default teams slot 5 can mirror slot 6 and the other way round. The
+-- game option "Free Civ Pick" turns this off. The lobby offers only these civs in the player's civ
+-- pulldown, blocks their ready check until their civ is allowed, and the host starts no countdown
+-- before every pick is allowed.
 
 SkirmDraft = SkirmDraft or {};
 local M = SkirmDraft;
@@ -30,6 +31,7 @@ local CIV_TYPES = {
 	["Bavaria"] = "CIVILIZATION_JFD_BAVARIA_LUDWIG_II",
 	["Belgium"] = "CIVILIZATION_BELGIUM",
 	["Bengal"] = "CIVILIZATION_BENGAL",
+	["Bingus"] = "CIVILIZATION_BINGUS",
 	["Blackfoot"] = "CIVILIZATION_SAS_BLACKFOOT",
 	["Boers"] = "CIVILIZATION_LEKBOERS",
 	["Bohemia"] = "CIVILIZATION_JFD_BOHEMIA_VACLAV_II",
@@ -40,6 +42,7 @@ local CIV_TYPES = {
 	["Burma"] = "CIVILIZATION_BURMA",
 	["Byzantium"] = "CIVILIZATION_BYZANTIUM",
 	["California"] = "CIVILIZATION_CALIFORNIA",
+	["Call of Duty"] = "CIVILIZATION_COD",
 	["Canada"] = "CIVILIZATION_CANADA",
 	["Canada 2"] = "CIVILIZATION_CANADIAN_DOMINION",
 	["Carthage"] = "CIVILIZATION_CARTHAGE",
@@ -92,6 +95,7 @@ local CIV_TYPES = {
 	["Maurya"] = "CIVILIZATION_MAURYA",
 	["Maya"] = "CIVILIZATION_MAYA",
 	["Mexico"] = "CIVILIZATION_LEXICO",
+	["Minecraft"] = "CIVILIZATION_MINECRAFT",
 	["Missouri"] = "CIVILIZATION_SOMISSOURI",
 	["Moldova"] = "CIVILIZATION_MOLDOVA",
 	["Mongolia"] = "CIVILIZATION_MONGOL",
@@ -112,6 +116,7 @@ local CIV_TYPES = {
 	["Paraguay"] = "CIVILIZATION_PARAGUAY",
 	["Persia"] = "CIVILIZATION_PERSIA",
 	["Philippines"] = "CIVILIZATION_CB_AGUINALDOPH",
+	["Pokemon"] = "CIVILIZATION_POKEMON",
 	["Poland"] = "CIVILIZATION_POLAND",
 	["Polynesia"] = "CIVILIZATION_POLYNESIA",
 	["Portugal"] = "CIVILIZATION_PORTUGALE",
@@ -127,6 +132,7 @@ local CIV_TYPES = {
 	["Shoshone"] = "CIVILIZATION_SHOSHONE",
 	["Siam"] = "CIVILIZATION_SIAM",
 	["Sioux"] = "CIVILIZATION_SIOUX",
+	["Skyrim"] = "CIVILIZATION_SKYRIM",
 	["Songhai"] = "CIVILIZATION_SONGHAI",
 	["Soviet Union"] = "CIVILIZATION_SOVIET",
 	["Spain"] = "CIVILIZATION_SPAIN",
@@ -149,6 +155,7 @@ local CIV_TYPES = {
 	["Vandals"] = "CIVILIZATION_VANDALS",
 	["Venice"] = "CIVILIZATION_VENEZ",
 	["Wales"] = "CIVILIZATION_WALES",
+	["Wallachia"] = "CIVILIZATION_WALLACHIA",
 	["Washington"] = "CIVILIZATION_SOWASHINGTON",
 	["Zimbabwe"] = "CIVILIZATION_ZIMBABWE",
 	["Zulu"] = "CIVILIZATION_ZULU",
@@ -175,6 +182,9 @@ end
 -- Open slots count in their default team, after the players, so the drafter can show them and the
 -- players' pairs do not depend on who still joins. Returns the two lists of player IDs, or nil when
 -- the slots are not in exactly two teams (free for all): then the pairs are the slots 1 & 2, 3 & 4...
+-- A player who just took a slot is still in the slot's own team (Team 5 for slot 5) until their team
+-- update arrives; they count in their default team, so they do not turn the lobby into a free for all
+-- for a moment and take the other players' picks (and ready checks) away.
 local function GetPairing()
 	local teams, teamIDs = {}, {};
 	for playerID = 0, GetMaxPlayersForCurrentMap() - 1 do
@@ -182,6 +192,9 @@ local function GetPairing()
 		local teamID, bOpen = nil, false;
 		if status == SlotStatus.SS_TAKEN or status == SlotStatus.SS_COMPUTER then
 			teamID = PreGame.GetTeam( playerID );
+			if teamID == playerID then
+				teamID = GetDefaultSkirmishTeam( playerID );
+			end
 		elseif status == SlotStatus.SS_OPEN then
 			teamID, bOpen = GetDefaultSkirmishTeam( playerID ), true;
 		end
@@ -255,7 +268,7 @@ function M.IsActive()
 		and PreGame.GetGameOption( FREE_PICK_OPTION ) ~= 1;
 end
 
--- What the player may pick: { Own = { civID, civID }, OpponentID = playerID or nil, Mirror = civID or nil }.
+-- What the player may pick: { Own = { civID, ... }, OpponentID = playerID or nil, Mirror = civID or nil }.
 -- Nil when they pick freely: AI, observer, free pick, in no pair, or no draft for their pair yet.
 function M.GetPicks( playerID )
 	if not M.IsActive() or PreGame.GetSlotStatus( playerID ) ~= SlotStatus.SS_TAKEN then
@@ -340,9 +353,14 @@ function M.AllPicksValid()
 	return true;
 end
 
--- "Draft civs: Rome or Sparta. Mirror of P6: Carthage."
+-- "Draft civs: Rome, Sparta or Zulu. Mirror of P6: Carthage."
 function M.Describe( picks )
-	local text = "Draft civs: " .. CivName( picks.Own[1] ) .. " or " .. CivName( picks.Own[2] ) .. ".";
+	local names = {};
+	for _, civID in ipairs( picks.Own ) do
+		table.insert( names, CivName( civID ) );
+	end
+	local last = table.remove( names );
+	local text = "Draft civs: " .. ( #names > 0 and ( table.concat( names, ", " ) .. " or " ) or "" ) .. last .. ".";
 	if picks.OpponentID == nil then
 		return text;
 	end

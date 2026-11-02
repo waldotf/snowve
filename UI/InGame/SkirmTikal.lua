@@ -1,3 +1,5 @@
+-- Native Civs PR1 supplies this rule in the paired DLL.
+if Game.GetNativeCivRulesVersion and Game.GetNativeCivRulesVersion() == 1 then return; end
 -- Skirm Tikal. Runs inside the game core's events on every client, so it must stay deterministic.
 -- Ajaw: Ranged Combat Strength by era. The DLL scales only Combat by era (Units.CombatMedieval .. CombatModern, read
 -- live in CvUnit::GetBaseCombatStrength), RangedCombat is fixed, and Lua cannot set it. So the Ajaw keeps

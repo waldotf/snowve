@@ -39,7 +39,12 @@ local CIV_PULLDOWN_SEARCH_VOID = -2;
 -- CURSORSTART
 local MALROS_TIER_DRAFT_SEED_OPTION = "MALROS_TIER_DRAFT_SEED";
 local MALROS_GAME_RANK_OPTION = "MALROS_GAME_RANK";
-local MALROS_TIER_DRAFT_REROLL_OPTION_PREFIX = "MALROS_TIER_DRAFT_REROLL_";
+-- The host stores the draft itself in game options: per pair the tier and the civs, and how many civs
+-- each player gets (2 or 3). The engine compares only as many characters as the stored option name
+-- has, so a stored "X_1" also answers "X_10"; none of these names starts with another one.
+local DRAFT_CIVS_OPTION = "SKIRMDRAFT_CIVS";
+local DRAFT_MAX_PAIRS = 12; -- GetMalrosTierDraftPairCount allows at most 12 pairs
+local DRAFT_MAX_CIVS_PER_PLAYER = 3;
 
 local function GetMalrosTierDraftPairCount()
 	if PreGame.IsRandomWorldSize() then
@@ -1730,7 +1735,8 @@ function ShowHideHandler( bIsHide, bIsInit )
 		g_bPediaOpen = false;
 		if( not bBackFromPedia ) then
 			g_iLocalDefaultTeamSlot = nil; -- new lobby: take the default team of the slot again
-			g_HostLobbyDraftInitialized = false; -- new lobby: the host rolls a new draft
+			-- No new draft here: the screen can also show again within the same lobby. Leaving the
+			-- lobby (HandleExitRequest) and the reload of the front end after a game reset the draft.
 			SkirmElo.NewLobby(); -- new lobby: the host shares all its ratings again
 		end
 
@@ -2581,7 +2587,8 @@ local scivs = {
 	"Uruguay",
 	"Hawaii",
 	"Wales",
-	"Atlantis"
+	"Atlantis",
+	"Minecraft"
 }
 
 local acivs = {
@@ -2608,7 +2615,9 @@ local acivs = {
 	"Polynesia",
     "Zulu",
 	"Brunei",
-	"Tikal"
+	"Tikal",
+	"Pokemon",
+	"Call of Duty"
 }
 
 local bcivs = {
@@ -2636,6 +2645,8 @@ local bcivs = {
 	"Olmec",
 	"Oregon",
 	"R'lyeh",
+	"Bingus",
+	"Wallachia",
     "Iroquois",
     "Normandy",
     "Zimbabwe"
@@ -2660,7 +2671,8 @@ local ccivs = {
     "Romania",
     "Spain", "Switzerland",
     "Venice",
-	"Morocco"
+	"Morocco",
+	"Skyrim"
 }
 
 local dcivs = {
@@ -2772,13 +2784,21 @@ local function CreateTierDraftRNG( seed, skip )
 	return nextRand;
 end
 
--- Each pair draft draws from its own block of the lobby's random stream (pair + 16 * reroll), so pairs
--- and rerolls do not share numbers. A pair draft draws at most 5 numbers: the tier and 4 civs.
-local DRAFT_RNG_BLOCK = 16;
-local DRAFT_RNG_PAIR_BLOCKS = 16; -- more than the 12 pairs GetMalrosTierDraftPairCount allows
+-- Random numbers for the host's drafts. Only the host draws: it stores the draft in game options, and
+-- the other players read it from there.
+local g_DraftRand = nil;
 
-local function GetTierDraftRNGSkip( pairIndex, rerollCount )
-	return DRAFT_RNG_BLOCK * ( pairIndex + DRAFT_RNG_PAIR_BLOCKS * rerollCount );
+local function DraftRand()
+	if( g_DraftRand == nil ) then
+		local seed = math.random( 1, 2147483646 );
+		local ok, now = pcall( function() return os.time(); end );
+		if( ok and tonumber( now ) ~= nil ) then
+			seed = ( seed + tonumber( now ) ) % 2147483646 + 1;
+		end
+		g_DraftRand = CreateTierDraftRNG( seed );
+	end
+
+	return g_DraftRand();
 end
 
 local function GameRankValueFromTierKey( tierKey )
@@ -2975,22 +2995,122 @@ local function GetRandomCivsFromListSeeded( list, count, nextRand )
 	return chosen;
 end
 
-local function GetTierDraftRerollOptionName( pairIndex )
-	return MALROS_TIER_DRAFT_REROLL_OPTION_PREFIX .. tostring( pairIndex );
-end
-
-local function GetSyncedTierDraftPairReroll( pairIndex )
-	local rerollCount = NormalizeGameOptionInt( PreGame.GetGameOption( GetTierDraftRerollOptionName( pairIndex ) ) );
-	if( rerollCount == nil or rerollCount < 0 ) then
+-- Value of a draft game option, or 0 when it is not set. A client can read one before the host's
+-- update arrives, so a failed read counts as not set.
+local function GetDraftOption( key )
+	local ok, value = pcall( PreGame.GetGameOption, key );
+	value = ok and tonumber( value ) or nil;
+	if( value == nil or value <= 0 ) then
 		return 0;
 	end
 
-	return rerollCount;
+	return value;
 end
 
-local function ResetTierDraftRerolls()
-	for pairIndex = 0, GetMalrosTierDraftPairCount() - 1 do
-		PreGame.SetGameOption( GetTierDraftRerollOptionName( pairIndex ), 0 );
+-- Writes only changed values, so the refresh that the broadcast causes writes nothing. Returns true
+-- when the value changed.
+local function SetDraftOption( key, value )
+	if( GetDraftOption( key ) == value ) then
+		return false;
+	end
+
+	PreGame.SetGameOption( key, value );
+	return true;
+end
+
+local function GetDraftTierOptionName( pairIndex )
+	return string.format( "SKIRMDRAFT_P%02dTR", pairIndex + 1 );
+end
+
+local function GetDraftCivOptionName( pairIndex, civSlot )
+	return string.format( "SKIRMDRAFT_P%02dC%d", pairIndex + 1, civSlot );
+end
+
+-- Civs each player of a pair gets: 2 or 3, chosen by the host.
+local function GetDraftCivsPerPlayer()
+	return ( GetDraftOption( DRAFT_CIVS_OPTION ) == 3 ) and 3 or 2;
+end
+
+-- Tier values in the game options: 1 to 6 for S to F, 7 for mixed tiers.
+local DRAFT_MIXED_TIER = #g_TierDraftTierOrder + 1;
+
+-- Every drafter civ name, in the order of the tier lists; the stored draft holds positions in this
+-- list. (No sort: Lua sorts strings by the system locale, which can differ between players.)
+local g_DraftCivNames = nil;
+local g_DraftCivIndex = nil;
+
+local function GetDraftCivNames()
+	if( g_DraftCivNames == nil ) then
+		g_DraftCivNames, g_DraftCivIndex = {}, {};
+		for _, tierKey in ipairs( g_TierDraftTierOrder ) do
+			for _, civName in ipairs( g_TierPools[ tierKey ] or {} ) do
+				if( g_DraftCivIndex[ civName ] == nil ) then
+					table.insert( g_DraftCivNames, civName );
+					g_DraftCivIndex[ civName ] = #g_DraftCivNames;
+				end
+			end
+		end
+	end
+
+	return g_DraftCivNames, g_DraftCivIndex;
+end
+
+-- Stored draft of a pair: { pairIndex, tierKey, player1Civs, player2Civs }, or nil when the host has
+-- not drafted the pair for the current number of civs per player.
+local function ReadStoredDraft( pairIndex, civsPerPlayer )
+	local tierValue = GetDraftOption( GetDraftTierOptionName( pairIndex ) );
+	local tierKey = ( tierValue == DRAFT_MIXED_TIER ) and "Mixed" or g_TierDraftTierOrder[ tierValue ];
+	if( tierKey == nil ) then
+		return nil;
+	end
+
+	local civNames = GetDraftCivNames();
+	local draft = { pairIndex = pairIndex, tierKey = tierKey, player1Civs = {}, player2Civs = {} };
+	for civSlot = 1, 2 * DRAFT_MAX_CIVS_PER_PLAYER do
+		local value = GetDraftOption( GetDraftCivOptionName( pairIndex, civSlot ) );
+		if( civSlot <= 2 * civsPerPlayer ) then
+			local civName = civNames[ value ];
+			if( civName == nil ) then
+				return nil;
+			end
+			table.insert( ( civSlot <= civsPerPlayer ) and draft.player1Civs or draft.player2Civs, civName );
+		elseif( value ~= 0 ) then
+			return nil; -- drafted for more civs per player
+		end
+	end
+
+	return draft;
+end
+
+-- Host: stores a pair's draft (nil clears it). Returns true when a game option changed.
+local function WriteStoredDraft( pairIndex, draft, civsPerPlayer )
+	local _, civIndex = GetDraftCivNames();
+	local bChanged = false;
+
+	for civSlot = 1, 2 * DRAFT_MAX_CIVS_PER_PLAYER do
+		local civName = nil;
+		if( draft ~= nil ) then
+			if( civSlot <= civsPerPlayer ) then
+				civName = draft.player1Civs[ civSlot ];
+			else
+				civName = draft.player2Civs[ civSlot - civsPerPlayer ];
+			end
+		end
+		bChanged = SetDraftOption( GetDraftCivOptionName( pairIndex, civSlot ), civName and civIndex[ civName ] or 0 ) or bChanged;
+	end
+
+	local tierValue = 0;
+	if( draft ~= nil ) then
+		tierValue = ( draft.tierKey == "Mixed" ) and DRAFT_MIXED_TIER or g_TierDraftTierIndex[ draft.tierKey ];
+	end
+	bChanged = SetDraftOption( GetDraftTierOptionName( pairIndex ), tierValue ) or bChanged;
+
+	return bChanged;
+end
+
+local function ClearStoredDrafts()
+	for pairIndex = 0, DRAFT_MAX_PAIRS - 1 do
+		WriteStoredDraft( pairIndex, nil, DRAFT_MAX_CIVS_PER_PLAYER );
 	end
 end
 
@@ -3048,6 +3168,27 @@ local function PopulateLobbyTierPulldown()
 	end
 end
 
+local g_DraftCivsPulldownInitialized = false;
+
+local function PopulateDraftCivsPulldown()
+	if( Controls.DraftCivsPulldown == nil or g_DraftCivsPulldownInitialized ) then
+		return;
+	end
+
+	local pullDown = Controls.DraftCivsPulldown;
+	pullDown:ClearEntries();
+	for civsPerPlayer = 2, DRAFT_MAX_CIVS_PER_PLAYER do
+		local controlTable = {};
+		pullDown:BuildEntry( "InstanceOne", controlTable );
+		controlTable.Button:SetText( civsPerPlayer .. " Civs" );
+		controlTable.Button:SetToolTipString( "Each player gets " .. civsPerPlayer .. " civs from the drafter." );
+		controlTable.Button:SetVoids( civsPerPlayer, 0 );
+	end
+	pullDown:CalculateInternals();
+	pullDown:RegisterSelectionCallback( OnDraftCivsSelected );
+	g_DraftCivsPulldownInitialized = true;
+end
+
 local function UpdateLobbyTierPulldownDisplay()
 	if( Controls.LobbyTierPulldown == nil and Controls.LobbyTierDisplay == nil ) then
 		return;
@@ -3055,6 +3196,7 @@ local function UpdateLobbyTierPulldownDisplay()
 
 	local rankValue = GetSyncedLobbyTierRankValue();
 	local displayText = GetLobbyTierPulldownDisplayText( rankValue );
+	local civsText = GetDraftCivsPerPlayer() .. " Civs";
 	local bHostControls = Matchmaking.IsHost() and not PreGame.GameStarted();
 
 	if( Controls.LobbyTierPulldown ~= nil ) then
@@ -3073,9 +3215,17 @@ local function UpdateLobbyTierPulldownDisplay()
 		end
 	end
 
+	if( Controls.DraftCivsPulldown ~= nil ) then
+		Controls.DraftCivsPulldown:SetHide( not bHostControls );
+		if( bHostControls ) then
+			PopulateDraftCivsPulldown();
+			Controls.DraftCivsPulldown:GetButton():SetText( civsText );
+		end
+	end
+
 	if( Controls.LobbyTierDisplay ~= nil ) then
 		Controls.LobbyTierDisplay:SetHide( bHostControls );
-		Controls.LobbyTierDisplay:SetText( displayText );
+		Controls.LobbyTierDisplay:SetText( displayText .. ", " .. civsText );
 	end
 end
 
@@ -3097,13 +3247,19 @@ local function ApplyHostLobbyTierSelection( rankValue )
 		return false;
 	end
 
-	local newSeed = math.random( 1, 2147483646 );
-	PreGame.SetGameOption( MALROS_TIER_DRAFT_SEED_OPTION, newSeed );
+	-- A new draft for the new rank; TryAutoUpdateTierDraftDisplay drafts the pairs and sends it.
+	PreGame.SetGameOption( MALROS_TIER_DRAFT_SEED_OPTION, DraftRand() % 2147483646 + 1 );
 	PreGame.SetGameOption( MALROS_GAME_RANK_OPTION, rankValue );
-	ResetTierDraftRerolls();
-	SendGameOptionChanged();
-	g_LastDisplayedTierDraftKey = nil;
+	ClearStoredDrafts();
 	return true;
+end
+
+-- After a host change of the draft: draft and send, then update the civ pulldowns and the ready checks.
+local function RefreshAfterHostDraftChange()
+	g_LastDisplayedTierDraftKey = nil;
+	SafeTryAutoUpdateTierDraftDisplay();
+	UpdateDisplay();
+	CheckGameAutoStart();
 end
 
 function OnLobbyTierSelected( rankValue )
@@ -3113,22 +3269,36 @@ function OnLobbyTierSelected( rankValue )
 
 	if( ApplyHostLobbyTierSelection( rankValue ) ) then
 		UpdateLobbyTierPulldownDisplay();
-		SafeTryAutoUpdateTierDraftDisplay();
+		RefreshAfterHostDraftChange();
 	end
+end
+
+function OnDraftCivsSelected( civsPerPlayer )
+	if( not Matchmaking.IsHost() or PreGame.GameStarted() or civsPerPlayer == GetDraftCivsPerPlayer() ) then
+		return;
+	end
+
+	-- Every pair gets a new draft with the new number of civs.
+	PreGame.SetGameOption( DRAFT_CIVS_OPTION, civsPerPlayer );
+	ClearStoredDrafts();
+	UpdateLobbyTierPulldownDisplay();
+	RefreshAfterHostDraftChange();
 end
 
 function ClearLobbyTierDraft()
 	PreGame.SetGameOption( MALROS_TIER_DRAFT_SEED_OPTION, 0 );
 	PreGame.SetGameOption( MALROS_GAME_RANK_OPTION, 0 );
-	ResetTierDraftRerolls();
+	SetDraftOption( DRAFT_CIVS_OPTION, 0 );
+	ClearStoredDrafts();
 	g_LastDisplayedTierDraftKey = nil;
 end
 
-local function BuildTierDraftDisplayKey( seed, gameRankKey )
-	local parts = { tostring( seed ), tostring( gameRankKey ) };
+-- Changes whenever the drafter panel has to show something else.
+local function BuildTierDraftDisplayKey( draftResults, gameRankKey )
+	local parts = { tostring( gameRankKey ), tostring( GetMalrosTierDraftPairCount() ), tostring( Matchmaking.IsHost() ) };
 
-	for pairIndex = 0, GetMalrosTierDraftPairCount() - 1 do
-		table.insert( parts, tostring( GetSyncedTierDraftPairReroll( pairIndex ) ) );
+	for _, draft in ipairs( draftResults or {} ) do
+		table.insert( parts, draft.pairIndex .. draft.tierKey .. table.concat( draft.player1Civs, "," ) .. "/" .. table.concat( draft.player2Civs, "," ) );
 	end
 
 	return table.concat( parts, ":" );
@@ -3147,121 +3317,141 @@ local function FilterUsedCivs( list, usedCivs )
 	return filtered;
 end
 
-local function GeneratePairTierDraft( pairIndex, seed, rerollCount, gameRankKey, usedCivs )
-	rerollCount = rerollCount or 0;
+local function DraftHasCiv( draft, civs )
+	for _, list in ipairs( { draft.player1Civs, draft.player2Civs } ) do
+		for _, civ in ipairs( list ) do
+			if( civs[ civ ] ) then
+				return true;
+			end
+		end
+	end
+	return false;
+end
 
+local function MarkDraftCivs( draft, civs )
+	for _, list in ipairs( { draft.player1Civs, draft.player2Civs } ) do
+		for _, civ in ipairs( list ) do
+			civs[ civ ] = true;
+		end
+	end
+end
+
+-- Host: a new draft for a pair, civsPerPlayer civs for each player and none of usedCivs. Only tiers the
+-- lobby rank allows with enough unused civs, weighted by those civs, so all civs come from the tier the
+-- drafter names. bAllowMixed: when no tier has enough civs left, any allowed civs, shown as mixed.
+local function GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, bAllowMixed )
 	if( gameRankKey == nil ) then
 		return nil;
 	end
 
-	-- Only tiers with at least 4 civs no other pair shows, weighted by those civs, so all 4 civs come
-	-- from the tier the drafter names.
+	local civCount = 2 * civsPerPlayer;
 	local tierPools = BuildFilteredTierPoolsForGameRank( gameRankKey );
 	for poolTierKey, civList in pairs( tierPools ) do
 		local unusedCivs = FilterUsedCivs( civList, usedCivs );
-		tierPools[ poolTierKey ] = ( #unusedCivs >= 4 ) and unusedCivs or {};
+		tierPools[ poolTierKey ] = ( #unusedCivs >= civCount ) and unusedCivs or {};
 	end
 
-	local nextRand = CreateTierDraftRNG( seed, GetTierDraftRNGSkip( pairIndex, rerollCount ) );
-	local tierKey = GetWeightedRandomTierKeyOrdered( tierPools, nextRand );
-	local civs;
+	local tierKey = GetWeightedRandomTierKeyOrdered( tierPools, DraftRand );
+	local civs = {};
 	if( tierKey ~= nil ) then
-		civs = GetRandomCivsFromListSeeded( tierPools[ tierKey ], 4, nextRand );
-	else
-		-- No tier has 4 civs left (only with very short tier lists): any allowed civs, shown as mixed.
+		civs = GetRandomCivsFromListSeeded( tierPools[ tierKey ], civCount, DraftRand );
+	elseif( bAllowMixed ) then
 		tierKey = "Mixed";
-		civs = GetRandomCivsFromListSeeded( FilterUsedCivs( BuildAllowedCivPoolForGameRank( gameRankKey ), usedCivs ), 4, nextRand );
+		civs = GetRandomCivsFromListSeeded( FilterUsedCivs( BuildAllowedCivPoolForGameRank( gameRankKey ), usedCivs ), civCount, DraftRand );
 	end
 
-	if( #civs < 4 ) then
+	if( #civs < civCount ) then
 		return nil;
 	end
 
-	if( usedCivs ~= nil ) then
-		for _, civ in ipairs( civs ) do
-			usedCivs[ civ ] = true;
-		end
+	local draft = { pairIndex = pairIndex, tierKey = tierKey, player1Civs = {}, player2Civs = {} };
+	for index, civ in ipairs( civs ) do
+		table.insert( ( index <= civsPerPlayer ) and draft.player1Civs or draft.player2Civs, civ );
 	end
-
-	return {
-		pairIndex = pairIndex,
-		tierKey = tierKey,
-		player1Civs = { civs[ 1 ], civs[ 2 ] },
-		player2Civs = { civs[ 3 ], civs[ 4 ] },
-	};
+	return draft;
 end
 
 local function GetSyncedTierDraftSeed()
-	local seed = NormalizeGameOptionInt( PreGame.GetGameOption( MALROS_TIER_DRAFT_SEED_OPTION ) );
-	if( seed == nil or seed <= 0 ) then
+	local seed = GetDraftOption( MALROS_TIER_DRAFT_SEED_OPTION );
+	if( seed <= 0 ) then
 		return nil;
 	end
 
 	return seed;
 end
 
-local function BuildTierDraftResults( seed, gameRankKey )
-	local results = {};
-
-	if( gameRankKey == nil or seed == nil ) then
-		return results;
-	end
-
-	-- Pairs without a reroll keep the reroll-0 drafts, each without the civs of the pairs above it, so
-	-- rerolling one pair does not reshuffle the others.
+-- Host: drafts every pair of the map size that has no draft yet (new lobby, more slots, another rank or
+-- number of civs) and keeps all other pairs, so joining players and more slots change no drafted pair.
+-- A pair that shares a civ with a pair above it (possible after fewer slots hid it) is drafted again.
+-- Returns true when a game option changed.
+local function EnsureHostDraft( gameRankKey )
+	local civsPerPlayer = GetDraftCivsPerPlayer();
 	local pairCount = GetMalrosTierDraftPairCount();
-	local baseline = {};
-	local baselineUsedCivs = {};
+	local drafts, usedCivs = {}, {};
+
 	for pairIndex = 0, pairCount - 1 do
-		baseline[ pairIndex ] = GeneratePairTierDraft( pairIndex, seed, 0, gameRankKey, baselineUsedCivs );
+		local draft = ReadStoredDraft( pairIndex, civsPerPlayer );
+		if( draft ~= nil and not DraftHasCiv( draft, usedCivs ) ) then
+			drafts[ pairIndex ] = draft;
+			MarkDraftCivs( draft, usedCivs );
+		end
 	end
 
-	-- A rerolled pair leaves out the civs every other pair shows (rerolled pairs further down: their
-	-- reroll-0 civs), so no civ is shown twice.
-	local drafts = {};
+	local bChanged = false;
 	for pairIndex = 0, pairCount - 1 do
-		local rerollCount = GetSyncedTierDraftPairReroll( pairIndex );
-		if( rerollCount == 0 ) then
-			drafts[ pairIndex ] = baseline[ pairIndex ];
-		else
-			local usedCivs = {};
-			for otherIndex = 0, pairCount - 1 do
-				local other = ( otherIndex < pairIndex and drafts[ otherIndex ] ) or baseline[ otherIndex ];
-				if( otherIndex ~= pairIndex and other ~= nil ) then
-					for _, civ in ipairs( other.player1Civs ) do usedCivs[ civ ] = true; end
-					for _, civ in ipairs( other.player2Civs ) do usedCivs[ civ ] = true; end
-				end
+		if( drafts[ pairIndex ] == nil ) then
+			local draft = GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, true );
+			if( draft ~= nil ) then
+				MarkDraftCivs( draft, usedCivs );
 			end
-			drafts[ pairIndex ] = GeneratePairTierDraft( pairIndex, seed, rerollCount, gameRankKey, usedCivs );
+			bChanged = WriteStoredDraft( pairIndex, draft, civsPerPlayer ) or bChanged;
 		end
+	end
 
-		if( drafts[ pairIndex ] ~= nil ) then
-			table.insert( results, drafts[ pairIndex ] );
+	return bChanged;
+end
+
+-- Host: a new draft for one pair, without the civs of the other pairs and, when a tier still has
+-- enough civs, without its own. The other pairs keep theirs.
+local function RerollHostDraftPair( pairIndex, gameRankKey )
+	local civsPerPlayer = GetDraftCivsPerPlayer();
+	local otherCivs, usedCivs = {}, {};
+	for otherIndex = 0, GetMalrosTierDraftPairCount() - 1 do
+		local draft = ReadStoredDraft( otherIndex, civsPerPlayer );
+		if( draft ~= nil ) then
+			MarkDraftCivs( draft, usedCivs );
+			if( otherIndex ~= pairIndex ) then
+				MarkDraftCivs( draft, otherCivs );
+			end
+		end
+	end
+
+	local draft = GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, false )
+		or GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, otherCivs, true );
+	if( draft == nil ) then
+		return false;
+	end
+
+	return WriteStoredDraft( pairIndex, draft, civsPerPlayer );
+end
+
+-- Draft of the lobby, as the host stored it: the drafted pairs of the map size. Nil until the host has
+-- rolled the lobby. Every player's drafter and SkirmDraftPicks.lua read it.
+function GetSyncedTierDraftResults()
+	if( GetSyncedTierDraftSeed() == nil ) then
+		return nil;
+	end
+
+	local civsPerPlayer = GetDraftCivsPerPlayer();
+	local results = {};
+	for pairIndex = 0, GetMalrosTierDraftPairCount() - 1 do
+		local draft = ReadStoredDraft( pairIndex, civsPerPlayer );
+		if( draft ~= nil ) then
+			table.insert( results, draft );
 		end
 	end
 
 	return results;
-end
-
--- Draft of the lobby for SkirmDraftPicks.lua: the same pairs every player's drafter shows, from the
--- synced seed, rank and rerolls. Nil until the host has rolled it.
-local g_SyncedDraftKey = nil;
-local g_SyncedDraftResults = nil;
-
-function GetSyncedTierDraftResults()
-	local seed = GetSyncedTierDraftSeed();
-	local gameRankKey = GetSyncedGameRankTierKey( seed );
-	if( seed == nil or gameRankKey == nil ) then
-		return nil;
-	end
-
-	local key = BuildTierDraftDisplayKey( seed, gameRankKey );
-	if( key ~= g_SyncedDraftKey ) then
-		g_SyncedDraftKey = key;
-		g_SyncedDraftResults = BuildTierDraftResults( seed, gameRankKey );
-	end
-
-	return g_SyncedDraftResults;
 end
 
 function InitializeTierDraftPanel()
@@ -3298,7 +3488,8 @@ function ApplyTierDraftPanelLayout()
 
 	local listBottom = GetListingPanelBottomY( mainGridHeight );
 	local pairCount = GetMalrosTierDraftPairCount();
-	local panelHeight = 72 + ( 76 * pairCount );
+	local pairHeight = ( GetDraftCivsPerPlayer() == 3 ) and 112 or 76; -- 3 civs often wrap a line
+	local panelHeight = 72 + ( pairHeight * pairCount );
 	
 	local maxPanelHeight = listBottom - listTop;
 	if panelHeight > maxPanelHeight and maxPanelHeight > 120 then
@@ -3395,18 +3586,14 @@ function RenderTierDraftPanel( draftResults, gameRankKey )
 			slot2,
 			tierLabel
 		) );
-		instance.Player1Line:SetText( string.format(
-			"P%s: %s, %s",
-			slot1,
-			draft.player1Civs[ 1 ],
-			draft.player1Civs[ 2 ]
-		) );
-		instance.Player2Line:SetText( string.format(
-			"P%s: %s, %s",
-			slot2,
-			draft.player2Civs[ 1 ],
-			draft.player2Civs[ 2 ]
-		) );
+		instance.Player1Line:SetText( "P" .. slot1 .. ": " .. table.concat( draft.player1Civs, ", " ) );
+		instance.Player2Line:SetText( "P" .. slot2 .. ": " .. table.concat( draft.player2Civs, ", " ) );
+
+		-- With 3 civs a line can wrap: the pair grows with its lines.
+		if( instance.Lines ~= nil ) then
+			instance.Lines:CalculateSize();
+			instance.Root:SetSizeY( math.max( 72, instance.Lines:GetSizeY() + 4 ) );
+		end
 
 		if( instance.RerollButton ~= nil ) then
 			local bCanReroll = Matchmaking.IsHost() and not PreGame.GameStarted();
@@ -3434,16 +3621,15 @@ function OnTierDraftPairRerollClicked( voidPairIndex )
 		return;
 	end
 
-	if( GetSyncedTierDraftSeed() == nil ) then
+	local seed = GetSyncedTierDraftSeed();
+	if( seed == nil ) then
 		return;
 	end
 
-	local rerollCount = GetSyncedTierDraftPairReroll( pairIndex );
-	PreGame.SetGameOption( GetTierDraftRerollOptionName( pairIndex ), rerollCount + 1 );
-	SendGameOptionChanged();
-
-	g_LastDisplayedTierDraftKey = nil;
-	SafeTryAutoUpdateTierDraftDisplay();
+	if( RerollHostDraftPair( pairIndex, GetSyncedGameRankTierKey( seed ) ) ) then
+		SendGameOptionChanged();
+		RefreshAfterHostDraftChange();
+	end
 end
 
 function TryAutoUpdateTierDraftDisplay()
@@ -3453,37 +3639,44 @@ function TryAutoUpdateTierDraftDisplay()
 
 	InitializeTierDraftPanel();
 
-	local hostSeed = nil;
-	local hostGameRankKey = nil;
-
 	if( Matchmaking.IsHost() and not PreGame.GameStarted() ) then
+		local bChanged = false;
+
 		if( not g_HostLobbyDraftInitialized ) then
 			-- Ensure fresh rank/seed for each newly created pregame lobby.
 			ClearLobbyTierDraft();
 			g_HostLobbyDraftInitialized = true;
+			bChanged = true;
 		end
 
 		if( GetSyncedTierDraftSeed() == nil ) then
-			hostSeed = math.random( 1, 2147483646 );
-			hostGameRankKey = RollGameRankTierKeyFromSeed( hostSeed );
-
-			PreGame.SetGameOption( MALROS_TIER_DRAFT_SEED_OPTION, hostSeed );
+			PreGame.SetGameOption( MALROS_TIER_DRAFT_SEED_OPTION, DraftRand() % 2147483646 + 1 );
 			PreGame.SetGameOption( MALROS_GAME_RANK_OPTION, MALROS_GAME_RANK_RANDOM_VALUE );
-			ResetTierDraftRerolls();
+			bChanged = true;
+		end
+
+		-- Pairs without a draft get one; drafted pairs stay as they are.
+		local hostGameRankKey = GetSyncedGameRankTierKey( GetSyncedTierDraftSeed() );
+		if( hostGameRankKey ~= nil and EnsureHostDraft( hostGameRankKey ) ) then
+			bChanged = true;
+		end
+
+		if( bChanged ) then
 			SendGameOptionChanged();
 		end
 	else
 		-- The draft belongs to this lobby: a player who becomes host when the host leaves keeps it.
-		-- Reset when the lobby opens or is left.
+		-- Reset when the lobby is left.
 		g_HostLobbyDraftInitialized = true;
 	end
 
 	UpdateLobbyTierPulldownDisplay();
 
-	local seed = hostSeed or GetSyncedTierDraftSeed();
-	local gameRankKey = hostGameRankKey or GetSyncedGameRankTierKey( seed );
+	local seed = GetSyncedTierDraftSeed();
+	local gameRankKey = GetSyncedGameRankTierKey( seed );
+	local draftResults = GetSyncedTierDraftResults();
 	-- The pairs follow the teams, so team changes redraw the panel too.
-	local displayKey = BuildTierDraftDisplayKey( seed, gameRankKey ) .. "|" .. SkirmDraft.GetPairingKey();
+	local displayKey = BuildTierDraftDisplayKey( draftResults, gameRankKey ) .. "|" .. SkirmDraft.GetPairingKey();
 
 	if( displayKey == g_LastDisplayedTierDraftKey ) then
 		return;
@@ -3491,21 +3684,13 @@ function TryAutoUpdateTierDraftDisplay()
 
 	g_LastDisplayedTierDraftKey = displayKey;
 
-	if( seed == nil ) then
+	if( seed == nil or gameRankKey == nil ) then
 		RenderTierDraftPanel( nil );
 		return;
 	end
 
-	if( gameRankKey == nil ) then
-		gameRankKey = GetGameRankTierKeyForSeed( seed );
-	end
-
-	if( gameRankKey == nil ) then
-		RenderTierDraftPanel( nil );
-		return;
-	end
-
-	RenderTierDraftPanel( BuildTierDraftResults( seed, gameRankKey ), gameRankKey );
+	RenderTierDraftPanel( draftResults, gameRankKey );
+	ApplyTierDraftPanelLayout(); -- the panel height follows the number of civs per player
 end
 
 function SafeTryAutoUpdateTierDraftDisplay()

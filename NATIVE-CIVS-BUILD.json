@@ -1,0 +1,288 @@
+{
+  "version": "8.5.3-B3.4",
+  "dllSha256": "fe7bfec3206d5d1cf01d98edb695f04b38e49fefe9b4adcd9470111e03498af4",
+  "civilizations": [
+    "Paraguay",
+    "Bingus",
+    "Atlantis",
+    "Triumvirate",
+    "Tikal",
+    "Olmec",
+    "Oregon",
+    "Rlyeh",
+    "Pokemon",
+    "Wallachia",
+    "Minecraft",
+    "Qin"
+  ],
+  "sourceChanges": {
+    "version": 1,
+    "files": [
+      {
+        "name": "CvUnitMovement.cpp",
+        "original": "fe5fa60984daae5193c5d4d437d26fbd6eb6a545682674121a11802d71d7b9b1",
+        "modified": "18b308b0657357dc44ec253955d7c0007ef718e4e2f8db76ff784bd23ccfd5a2"
+      },
+      {
+        "name": "CvCity.cpp",
+        "original": "7c192c4daf92b17296424a4c38a35fe7daf214b4d55d651280918990289d846b",
+        "modified": "c61752e54be69ceb2c7289b2932c7914defd494bde334330236cbf61333ebc76"
+      },
+      {
+        "name": "CvPlayer.cpp",
+        "original": "413dacca5253d497489921b5bdcd5f0f9772b50e90a9c98c8b759ccfad6adcc4",
+        "modified": "049e5f5329c1914793657abe68c765e63deaf9752b0b95f767eff29ea3bde521"
+      },
+      {
+        "name": "CvUnit.cpp",
+        "original": "6885936944e390686c3021b06c85762527ac7e4f43da3a0ee278ebcc36819e9c",
+        "modified": "7578f6b61a0253d51138d887a805dde15dd465b279a7ae7132f16a15c8e2c6ce"
+      },
+      {
+        "name": "CvTradeClasses.h",
+        "original": "4ec93ffe1223d10dde2caa58a3868bc0894ced686f39ac73fe1eb1bf3409eb06",
+        "modified": "f8e449bdd0767a8f4e95eb018ad8c6d70c38a80369b26348d35d0fe4a4edc0cb"
+      },
+      {
+        "name": "CvTradeClasses.cpp",
+        "original": "7b9dd86569dd2c67a1ba134a840cec9f03658f517fbf2149cc6fa158fac5f88d",
+        "modified": "8e1ddf5ac56355a595273f2475e77c4f90c640b89064e8be29663b799312a1a6"
+      },
+      {
+        "name": "Lua/CvLuaGame.cpp",
+        "original": "5e319736653eaead9ed7f8d2ba984a50fea3e2d295de5f50d392888617d24319",
+        "modified": "b847e25943006b39efec9eed5370b62520f9ad9db6cc078f34cefd0d8f026c90"
+      },
+      {
+        "name": "CvTeam.cpp",
+        "original": "0b74fbcf0c2cfca6582064692e38020761827abd80eded899bf26bb5d7ed5d98",
+        "modified": "3e1a726ab86daeed0bb18e763580ca3940d4c14ab6c618009d7b68526da88895"
+      },
+      {
+        "name": "CvDllNetMessageHandler.cpp",
+        "original": "13ba76a822a65bb20cc5fdc5dbde4007249d8fff9829c84b62ba9db3d5fafb21",
+        "modified": "b4905ee92b655e029f42e0dda398a97b636285212391a37ddd5ff62e34ad461b"
+      },
+      {
+        "name": "CvNotifications.cpp",
+        "original": "9e4e6d4bc85f7b5ba7456c4d2578ee2dd7068083caa94bbc0458a5c448342714",
+        "modified": "fdf8b548cb9226d1f61428cf44cd48a9e19227f6e7f407afecca0b6332feed26"
+      }
+    ],
+    "helpers": [
+      {
+        "name": "NativeCivs.h",
+        "sha256": "13f2c2d66204051e2f1020d93702ed44b54355f1f6b16937b5f51fd904cf98ac"
+      },
+      {
+        "name": "NativeExtraCivs.h",
+        "sha256": "62e6dfc00b7ed303d625f8b67c4b43f0a0da8715ed39d058d62f312f36e0c390"
+      },
+      {
+        "name": "NativeCivState.h",
+        "sha256": "e0c71dd01fa53241137b95dbb64d6d76d5d5580fd395be0b9106be91351fff1b"
+      }
+    ]
+  },
+  "validation": {
+    "compiled": true,
+    "gameplay": false,
+    "multiplayer": false,
+    "oldSaveMigration": false
+  },
+  "recorder": false,
+  "colors": [
+    {
+      "civ": "TIKAL",
+      "role": "primary",
+      "type": "COLOR_PLAYER_TIKAL_ICON",
+      "before": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "after": [
+        0.09019607843137255,
+        0.42745098039215684,
+        0.5294117647058824
+      ],
+      "hex": "#176D87"
+    },
+    {
+      "civ": "TIKAL",
+      "role": "secondary",
+      "type": "COLOR_PLAYER_TIKAL_BACKGROUND",
+      "before": [
+        0.1,
+        0.38,
+        0.3
+      ],
+      "after": [
+        0.9333333333333333,
+        0.8431372549019608,
+        0.6588235294117647
+      ],
+      "hex": "#EED7A8"
+    },
+    {
+      "civ": "OLMEC",
+      "role": "primary",
+      "type": "COLOR_PLAYER_OLMEC_ICON",
+      "before": [
+        0.96,
+        0.86,
+        0.55
+      ],
+      "after": [
+        0,
+        0.5490196078431373,
+        0.47843137254901963
+      ],
+      "hex": "#008C7A"
+    },
+    {
+      "civ": "OLMEC",
+      "role": "secondary",
+      "type": "COLOR_PLAYER_OLMEC_BACKGROUND",
+      "before": [
+        0.12,
+        0.35,
+        0.22
+      ],
+      "after": [
+        0.9372549019607843,
+        0.8823529411764706,
+        0.7019607843137254
+      ],
+      "hex": "#EFE1B3"
+    },
+    {
+      "civ": "WALLACHIA",
+      "role": "primary",
+      "type": "COLOR_PLAYER_WALLACHIA_ICON",
+      "before": [
+        0.698,
+        0.69,
+        0.27
+      ],
+      "after": [
+        0.0784313725490196,
+        0.0784313725490196,
+        0.09803921568627451
+      ],
+      "hex": "#141419"
+    },
+    {
+      "civ": "WALLACHIA",
+      "role": "secondary",
+      "type": "COLOR_PLAYER_WALLACHIA_BACKGROUND",
+      "before": [
+        0.07,
+        0.352,
+        0.352
+      ],
+      "after": [
+        0.7450980392156863,
+        0.611764705882353,
+        0.3137254901960784
+      ],
+      "hex": "#BE9C50"
+    },
+    {
+      "civ": "OREGON",
+      "role": "primary",
+      "type": "COLOR_PLAYER_OREGON_ICON",
+      "before": [
+        0.99,
+        0.78,
+        0.18
+      ],
+      "after": [
+        0.41568627450980394,
+        0.24313725490196078,
+        0.1568627450980392
+      ],
+      "hex": "#6A3E28"
+    },
+    {
+      "civ": "OREGON",
+      "role": "secondary",
+      "type": "COLOR_PLAYER_OREGON_BACKGROUND",
+      "before": [
+        0,
+        0.16,
+        0.39
+      ],
+      "after": [
+        0.7137254901960784,
+        0.807843137254902,
+        0.5098039215686274
+      ],
+      "hex": "#B6CE82"
+    },
+    {
+      "civ": "PARAGUAY",
+      "role": "primary",
+      "type": "COLOR_PLAYER_PARAGUAY_ICON",
+      "before": [
+        0.97,
+        0.97,
+        0.95
+      ],
+      "after": [
+        0.9411764705882353,
+        0.9294117647058824,
+        0.8901960784313725
+      ],
+      "hex": "#F0EDE3"
+    },
+    {
+      "civ": "PARAGUAY",
+      "role": "secondary",
+      "type": "COLOR_PLAYER_PARAGUAY_BACKGROUND",
+      "before": [
+        0,
+        0.22,
+        0.56
+      ],
+      "after": [
+        0.0784313725490196,
+        0.43529411764705883,
+        0.6392156862745098
+      ],
+      "hex": "#146FA3"
+    },
+    {
+      "civ": "POKEMON",
+      "role": "primary",
+      "type": "COLOR_PLAYER_POKEMON_ICON",
+      "before": [
+        0.86,
+        0.82,
+        0.72
+      ],
+      "after": [
+        1,
+        0.8352941176470589,
+        0.1803921568627451
+      ],
+      "hex": "#FFD52E"
+    },
+    {
+      "civ": "POKEMON",
+      "role": "secondary",
+      "type": "COLOR_PLAYER_POKEMON_BACKGROUND",
+      "before": [
+        0.3,
+        0.04,
+        0.05
+      ],
+      "after": [
+        0.12941176470588237,
+        0.3176470588235294,
+        0.6313725490196078
+      ],
+      "hex": "#2151A1"
+    }
+  ]
+}

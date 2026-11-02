@@ -1,5 +1,94 @@
 # Changelog
 
+## Unreleased
+
+## 8.5.3-B3.6
+
+Not yet tested in a live game.
+
+### New civilization: Skyrim (C tier)
+
+- Leader: the Dragonborn. Denmark's city art, leader screen (Harald) and music. City names are Skyrim's holds and towns (Whiterun, Solitude, Windhelm, ...).
+- Dragonborn (UA): +1 Faith per turn in each city that is producing a unit. Melee units may move after attacking.
+- Whenever a Skyrim unit is killed in combat by an enemy Archer, Composite Bowman or Crossbowman (including their unique replacements), the chat shows "[Skyrim] I used to be a/an <unit> like you, but then I took an arrow to the knee."
+- Dovahkiin (replaces the Spearman): 11 Strength like the Spearman, 75 Production instead of 65. Fus Ro Dah: Heavy Charge, and the enemy it attacks gets no terrain defense from Hills, Mountains or features (Forest, Jungle, ...). Each successful push-back posts "[Skyrim] FUS RO DAH!" in the chat.
+- Sovngarde (replaces the Shrine): the Shrine's +1 Faith plus +1 Culture and +1 Gold. Units trained in its city give Faith equal to half their base Combat Strength when an enemy kills them.
+
+### New civilization: Call of Duty (A tier)
+
+- Leader: Captain Price. Uses America's icons, leader screen, city art and music as placeholders. Cities are named after the Call of Duty titles in order of release.
+- Tactical Insertion (UA): gunpowder units (including Paratroopers) have +50% Combat Strength, but are removed 10 turns after they were created. Upgrading does not restart the count. After 25 enemy units killed in combat in a row without losing a unit in combat, an Atomic Bomb appears in the Capital and the count starts again. Captured, upgraded or removed units do not count.
+- COD Lobby (replaces the Monument): +1 Food and +1 Production in addition to the Monument's 2 Culture.
+- 360 No-scoper (replaces the Crossbowman): starts with Indirect Fire and has +10% Combat Strength against Archer, Mounted Ranged and Siege units.
+
+## 8.5.3-B3.5
+
+Not yet tested in a live game.
+
+### Social policies
+
+- Honor finisher: additionally grants +50% Production towards Armories, including unique replacements.
+- Tradition finisher: increases Growth in every city by 25%, up from 20%.
+- Legalism: additionally grants +1 Population in each of the first two founded cities after the Capital, whether founded before or after adopting the policy.
+
+### Wallachia
+
+- Fortified Church: replace +20% Defense and 10 adjacent-enemy HP damage with -10% Combat Strength for directly adjacent enemy units at war. Pillaged churches have no aura; multiple churches do not stack. Yields are unchanged.
+- Viteaz: replace +25% Strength against fortified units with 15 additional HP healed when pillaging a non-route improvement (normally 35 instead of 20, capped at missing HP). Ignores ZOC and retains both unique abilities on upgrade.
+- House of Dracul now grants +1 Culture and +1 Gold from each Market, Workshop and University, including unique replacements. Remove free pillaging movement, pillaged-tile unit Production/XP and accelerated Resistance/Razing.
+- Restore the missing House of Dracul effect: Markets, Universities and Workshops each reduce population Unhappiness in their own city by 10%, up to 30%; unique replacements count. City-count Unhappiness is unchanged.
+- Building a Fortified Church now removes Forest, Jungle and Marsh.
+
+## 8.5.3-B3.4
+
+Native civilizations, Creative Mode, Fortified Church and revised colors
+
+Includes all twelve custom civilizations. The local recorder is not included.
+
+Civilizations and gameplay
+- Add Bingus, Minecraft, Pokemon and Wallachia to the release alongside Atlantis, Qin, Triumvirate, Tikal, Paraguay, Olmec, Oregon and R'lyeh.
+- Move conditional civ gameplay into the paired native DLL, disabling the corresponding legacy Lua grants to avoid duplicate bonuses.
+- Paraguay: movement surcharges are included in native movement and route costs.
+- Bingus: river-city happiness and Colosseum +2 Production/+1 Food while no Granary-class building is present.
+- Atlantis: river Gold begins at Civil Service; River Guardian's river bonus is calculated live; returning trade units keep their unique type.
+- Triumvirate: 20% discount on all Gold unit purchases, +15 XP for military Gold purchases and +2 Gold per garrisoned city; no free-policy manipulation.
+- Tikal: exact Ajaw ranged strengths by era: 12/19/25/32/43/75/120/200.
+- Olmec and Oregon: native conditional movement, dinosaur promotion rules and returning Wagon Trains.
+- R'lyeh: population-based Blood Shrine Science capped at +2, Cover restrictions and promotion cleanup on Shoggoth conversion.
+- Qin: loss Culture is granted once from the native death path.
+- Pokemon: native 33% upgrade discount and one Gym unit reward per city, retained across rebuilding/capture.
+- Wallachia: native pillaged-tile effects and trained/purchased unit XP.
+
+Minecraft
+- Creative Mode uses a native calendar choice with Minecraft branding and icon, selection/OK confirmation and end-turn blocking while pending. Normal Maya choices stay separate.
+- Remove the invalid unit-portrait request identified in the earlier Minecraft turn-change crash.
+- Saved synchronized choice state rejects stale/duplicate choices. Each option once per cycle, unit last; yields grow by 5 and Engineer points by 2 per cycle; tile choice stays one tile.
+- Steve can instantly build a valid resource improvement once on own land; gifting/capture removes the charge. Crafting Table consumption gives exactly 10 Production at every game speed.
+
+Fortified Church tile improvement
+- Replace Forest of the Impaled presentation with the original Oppidum models, JFD's Fortified Church name and church portrait.
+- +20% Defense and 10 adjacent enemy damage. +1 base Production; +1 Gold at Guilds, +1 Culture at Chivalry, another +1 Production at Chemistry.
+- Connects land resources without copying Mine/Plantation resource yields. Resource technology requirements remain.
+- No two may be adjacent, including on resource tiles. Own-team territory only; existing terrain restrictions remain.
+- Remove the unique city-building Temple replacement and its free Walls. Wallachia builds the normal Temple.
+
+Colors
+- Tikal: Maya blue / limestone; Olmec: jade / ivory; Wallachia: black / aged gold.
+- Oregon: beaver brown / sage green; Paraguay: white / brighter blue; Pokemon: yellow / logo blue.
+- Bingus, Atlantis, Qin, Triumvirate, R'lyeh and Minecraft retain their colors.
+
+Lobby
+- Choose two or three drafted civs per player. Keep draft picks stable across slot changes, player joins and lobby refreshes.
+
+Validation and compatibility
+- Native source/DLL hashes, exports, data and asset checks passed. XML has no nested rows.
+- Native Creative state/cycle tests passed, including 45,000 packet round trips; staged Lua and Minecraft/Maya calendar tests passed.
+- Full gameplay, 3D rendering and human multiplayer tests remain pending. Start a NEW game and use the complete matching build on every client; legacy save-state helpers are not migrated.
+- Quebec is unchanged; its turn-only Gold investigation is not reported as fixed.
+
+Art credits: Oppidum by TarcisioCM/Leugi; Wallachia name and church portrait from JFD/Janboruta. Detailed provenance is included.
+
+
 ## 8.5.3-B3.3
 
 Not yet tested in a live game.

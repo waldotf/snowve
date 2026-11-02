@@ -30,7 +30,7 @@ function SkirmQinUnitPrekill( iPlayer, iUnit, iUnitType, iX, iY, bDelay, iByPlay
 	if iCulture <= 0 then
 		return;
 	end
-	pPlayer:ChangeJONSCulture( iCulture );
+	if not (Game.GetNativeCivRulesVersion and Game.GetNativeCivRulesVersion() == 1) then pPlayer:ChangeJONSCulture( iCulture ); end
 
 	-- Floating text for the Qin player only. UI, no game state.
 	if iPlayer == Game.GetActivePlayer() and iX >= 0 and iY >= 0 then

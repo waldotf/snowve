@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow">
+  <!-- Instances are attached to UnitPanel/PrimaryStack, beside the native actions. -->
+  <Instance Name="SteveAction">
+    <GridButton ID="Button" Anchor="R,T" Size="50,50" Style="BaseButton" Hidden="1">
+      <Image ID="Icon" Anchor="C,C" Size="64,64"/>
+    </GridButton>
+  </Instance>
+</Context>

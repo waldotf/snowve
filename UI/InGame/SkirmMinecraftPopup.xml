@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maya Long Count presentation: framed list, portraits, selection highlight and OK. -->
+<Context Font="TwCenMT14" FontStyle="Base" Color="Beige" Color1="Black">
+  <Instance Name="CreativeOption">
+    <Box Anchor="L,T" Size="500,53" Color="255,255,255,0">
+      <Button ID="Button" Anchor="L,C" Size="500,53" StateOffsetIncrement="0,0">
+        <ShowOnMouseOver>
+          <AlphaAnim Anchor="L,C" Size="500,53" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
+            <Grid Size="500,53" Style="Grid9FrameTurnsHL"/>
+          </AlphaAnim>
+        </ShowOnMouseOver>
+        <AlphaAnim ID="SelectionAnim" Anchor="L,C" Size="500,53" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1" Hidden="1">
+          <Grid Size="500,53" Style="Grid9FrameTurnsHL"/>
+        </AlphaAnim>
+        <Image ID="Icon64" Anchor="L,C" Size="64,64"/>
+        <Label ID="YieldIcon" Anchor="L,C" Offset="18,0" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+        <Label ID="Name" Anchor="L,C" Offset="74,0" WrapWidth="412" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+
+        <Image Anchor="C,B" Texture="bar340x2.dds" Size="340,1"/>
+      </Button>
+    </Box>
+  </Instance>
+  <Box Style="BGBlock_ClearTopBar" ConsumeMouseButton="1" ConsumeMouseOver="1"/>
+  <Grid Anchor="C,C" Size="560,650" Offset="0,100" Style="Grid9DetailFive140" ConsumeMouse="1">
+    <Box Style="MenuLeftSideTreatment"/>
+    <Box Style="MenuRightSideTreatment"/>
+    <Image ID="CivilizationIcon" Anchor="C,T" Offset="-210,8" Size="80,80"/>
+    <Label ID="TitleLabel" Style="MenuTitleCaption" String="TXT_KEY_TRAIT_MINECRAFT_SHORT"/>
+
+    <Label ID="Round" Anchor="C,T" Offset="0,58" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+    <ScrollPanel ID="ItemScrollPanel" Anchor="L,T" Offset="15,94" Size="500,430" Vertical="1">
+      <ScrollBar Style="VertSlider" Length="400" Offset="0,18" Anchor="R,T" AnchorSide="O,I"/>
+      <UpButton Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I"/>
+      <DownButton Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
+      <Stack ID="ItemStack" Anchor="L,T" StackGrowth="Bottom" Padding="0"/>
+    </ScrollPanel>
+
+    <GridButton ID="ConfirmButton" Anchor="R,B" Offset="30,20" Size="150,32" Style="SmallButton">
+      <Label Anchor="C,C" String="TXT_KEY_OK_BUTTON" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+    </GridButton>
+  </Grid>
+</Context>

@@ -1,0 +1,2 @@
+-- House of Dracul uses trait building yields and local population Unhappiness in the paired DLL.
+-- No Lua grants: the former pillaged-tile production, XP, Resistance and Razing bonuses are removed.
