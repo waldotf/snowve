@@ -30988,6 +30988,8 @@ Fruitstrike
 		<Column name="SpreadModifierOwnedCities" type="INTEGER" default="0" />
 		<Column name="SpreadModifierUnownedCities" type="INTEGER" default="0" />
 		<Column name="GoldenAgeTurns" type="INTEGER" default="0" />
+		<!-- Snowve: beliefs with the same group (>= 0) cannot be in the same religion (CvGameReligions::AreBeliefsMutuallyExclusive). 0 = Temple beliefs, 1 = Caravansary beliefs. -->
+		<Column name="MutuallyExclusiveGroup" type="integer" default="-1" />
 	</Table>
 	<Beliefs>
 		<Delete />
@@ -31282,6 +31284,7 @@ Fruitstrike
 			<Type>BELIEF_FEED_WORLD</Type>
 			<Description>TXT_KEY_BELIEF_FEED_WORLD</Description>
 			<ShortDescription>TXT_KEY_BELIEF_FEED_WORLD_SHORT</ShortDescription>
+			<MutuallyExclusiveGroup>0</MutuallyExclusiveGroup>
 			<Pantheon>false</Pantheon>
 			<Founder>false</Founder>
 			<Follower>true</Follower>
@@ -32651,6 +32654,7 @@ Fruitstrike
 			<Type>BELIEF_RELIGIOUS_CENTER</Type>
 			<Description>TXT_KEY_BELIEF_RELIGIOUS_CENTER</Description>
 			<ShortDescription>TXT_KEY_BELIEF_RELIGIOUS_CENTER_SHORT</ShortDescription>
+			<MutuallyExclusiveGroup>0</MutuallyExclusiveGroup>
 			<Pantheon>false</Pantheon>
 			<Founder>false</Founder>
 			<Follower>true</Follower>
@@ -36426,6 +36430,7 @@ Fruitstrike
 			<Description>TXT_KEY_BELIEF_FUK2</Description>
 			<ShortDescription>TXT_KEY_BELIEF_FUK2_SHORT</ShortDescription>
 			<Follower>true</Follower>
+			<MutuallyExclusiveGroup>1</MutuallyExclusiveGroup>
 		</Row>
 		<Delete Type="BELIEF_HOLY_ORDER" />
 		<Delete Type="BELIEF_ITINERANT_PREACHERS" />
@@ -36545,6 +36550,7 @@ Fruitstrike
 			<Description>TXT_KEY_BELIEF_CHORAL_MUSIQ</Description>
 			<ShortDescription>TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT</ShortDescription>
 			<Follower>true</Follower>
+			<MutuallyExclusiveGroup>0</MutuallyExclusiveGroup>
 		</Row>
 		<Row>
 			<Type>BELIEF_BLESSED_ARM</Type>
@@ -36563,6 +36569,7 @@ Fruitstrike
 			<Description>TXT_KEY_BELIEF_FUKUJIN</Description>
 			<ShortDescription>TXT_KEY_BELIEF_FUKUJIN_SHORT</ShortDescription>
 			<Follower>true</Follower>
+			<MutuallyExclusiveGroup>1</MutuallyExclusiveGroup>
 		</Row>
 		<Row>
 			<Type>BELIEF_GREED</Type>

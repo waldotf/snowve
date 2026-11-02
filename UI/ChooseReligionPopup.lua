@@ -79,6 +79,42 @@ function InputHandler( uiMsg, wParam, lParam )
 end
 ContextPtr:SetInputHandler( InputHandler );
 
+-------------------------------------------------
+-- Beliefs with the same MutuallyExclusiveGroup (Beliefs table, >= 0) cannot be in one religion:
+-- the Temple beliefs (Feed the World, Choral Music, Religious Center) and the Caravansary beliefs
+-- (Fukujin, Wikala). The DLL refuses such a religion (CvGameReligions::CanFoundReligion and
+-- CanEnhanceReligion), so they are greyed out here. iSlot is the g_Beliefs index being chosen:
+-- the belief already in it is the one being replaced, so it does not count.
+-------------------------------------------------
+function IsBeliefExclusiveWithChosen(info, iSlot)
+	local iGroup = info.MutuallyExclusiveGroup;
+	if (iGroup == nil or iGroup < 0) then
+		return false;
+	end
+
+	local function SameGroup(eOther)
+		local other = GameInfo.Beliefs[eOther];
+		return other ~= nil and other.ID ~= info.ID and other.MutuallyExclusiveGroup == iGroup;
+	end
+
+	for i, v in pairs(g_Beliefs) do
+		if (i ~= iSlot and SameGroup(v)) then
+			return true;
+		end
+	end
+
+	local pPlayer = Players[Game.GetActivePlayer()];
+	if (pPlayer:HasCreatedReligion()) then
+		for i, v in ipairs(Game.GetBeliefsInReligion(pPlayer:GetReligionCreatedByPlayer())) do
+			if (SameGroup(v)) then
+				return true;
+			end
+		end
+	end
+
+	return false;
+end
+
 function OnPantheonBeliefClick()
 
 	if(ToggleBeliefContext("PantheonBelief")) then
@@ -91,6 +127,9 @@ function OnPantheonBeliefClick()
 						available = true;
 						break;
 					end
+				end
+				if (available and IsBeliefExclusiveWithChosen(info, 1)) then
+					available = false;
 				end
 				if (available == true) then
 					table.insert(availablePantheonBeliefs, {
@@ -147,6 +186,9 @@ function OnFounderBeliefClick()
 						break;
 					end
 				end
+				if (available and IsBeliefExclusiveWithChosen(info, 2)) then
+					available = false;
+				end
 				if (available == true) then
 					table.insert(availableFounderBeliefs, {
 						ID = info.ID,
@@ -201,6 +243,9 @@ function OnFollowerBeliefClick()
 						available = true;
 						break;
 					end
+				end
+				if (available and IsBeliefExclusiveWithChosen(info, 3)) then
+					available = false;
 				end
 				if (available == true) then
 					table.insert(availableFollowerBeliefs, {
@@ -257,6 +302,9 @@ function OnFollowerBelief2Click()
 						break;
 					end
 				end
+				if (available and IsBeliefExclusiveWithChosen(info, 4)) then
+					available = false;
+				end
 				if (available == true) then
 					table.insert(availableFollowerBeliefs, {
 						ID = info.ID,
@@ -312,6 +360,9 @@ function OnEnhancerBeliefClick()
 						break;
 					end
 				end
+				if (available and IsBeliefExclusiveWithChosen(info, 5)) then
+					available = false;
+				end
 				if (available == true) then
 					table.insert(availableEnhancerBeliefs, {
 						ID = info.ID,
@@ -366,6 +417,9 @@ function OnBonusBeliefClick()
 						available = true;
 						break;
 					end
+				end
+				if (available and IsBeliefExclusiveWithChosen(info, 6)) then
+					available = false;
 				end
 				if (available == true) then
 					table.insert(availableBonusBeliefs, {
