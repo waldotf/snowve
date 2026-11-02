@@ -42,3 +42,8 @@ it ships.
   and Isengard; import them once.
 - Icons are packed in the MEC atlases; extract the cells per civ into
   `src/` and build per-civ atlases with `build_civ_art.py` like the other civs.
+
+## Rohirrim model
+
+`rohirrim/` holds a Rohan cavalry model converted from Chuggi's Civ4 "Rohan Units"
+onto the Knight skeleton (MEC has no Rohan models). See `rohirrim/README.md`.
