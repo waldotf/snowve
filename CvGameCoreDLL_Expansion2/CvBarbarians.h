@@ -35,6 +35,7 @@ private:
 	static bool IsPlotValidForBarbCamp(CvPlot* pPlot);
 	static UnitTypes GetRandomBarbarianUnitType(CvArea* pArea, UnitAITypes eUnitAI);
 	static void DoCampActivationNotice(CvPlot* pPlot);
+	static void DoCampBuiltByPlayer(CvPlot* pPlot);
 
 	static short* m_aiPlotBarbCampSpawnCounter;
 	static short* m_aiPlotBarbCampNumUnitsSpawned;

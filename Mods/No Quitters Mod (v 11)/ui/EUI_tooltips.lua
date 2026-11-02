@@ -1885,6 +1885,10 @@ local function getYieldTooltip( city, yieldID, baseYield, totalYield, yieldIconS
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_BORDERS", city:GetBorderTraitYield( yieldID ), yieldIconString )
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_GOLD_INVESTED", city:GetGoldSpentTraitYield( yieldID ), yieldIconString )
 	end
+	-- Snowve: Han's road connection yields, same rules as above
+	if yieldID ~= YieldTypes.YIELD_CULTURE and city.GetRoadConnectionTraitYield then
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_ROAD_CONNECTION", city:GetRoadConnectionTraitYield( yieldID ), yieldIconString )
+	end
 
 	-- Base Yield from Misc
 	tips:insertLocalizedBulletIfNonZero( yieldID == YieldTypes.YIELD_SCIENCE and "TXT_KEY_YIELD_FROM_POP" or "TXT_KEY_YIELD_FROM_MISC", city:GetBaseYieldRateFromMisc( yieldID ), yieldIconString )

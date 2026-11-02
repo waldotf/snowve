@@ -375,6 +375,7 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetBaseYieldRateFromReligion);
 	Method(GetBorderTraitYield);
 	Method(GetGoldSpentTraitYield);
+	Method(GetRoadConnectionTraitYield);
 	Method(ChangeBaseYieldRateFromReligion);
 
 	Method(GetYieldPerPopTimes100);
@@ -2970,6 +2971,13 @@ int CvLuaCity::lGetBorderTraitYield(lua_State* L)
 int CvLuaCity::lGetGoldSpentTraitYield(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetGoldSpentTraitYield);
+}
+
+//------------------------------------------------------------------------------
+//int GetRoadConnectionTraitYield(YieldTypes eYield); yield from the cities a road or railroad links this one to directly (Han)
+int CvLuaCity::lGetRoadConnectionTraitYield(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetRoadConnectionTraitYield);
 }
 
 //------------------------------------------------------------------------------

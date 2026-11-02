@@ -2275,6 +2275,12 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 			return false;
 		}
 
+		// An improvement that becomes a barbarian camp is no use without barbarians (Han Border Tribe)
+		if(GC.getImprovementInfo(eImprovement)->IsBecomesBarbarianCamp() && GC.getGame().isOption(GAMEOPTION_NO_BARBARIANS))
+		{
+			return false;
+		}
+
 		// Already an improvement here
 		if(getImprovementType() != NO_IMPROVEMENT)
 		{
@@ -2359,8 +2365,16 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 				// Gifts for minors can ignore borders requirements
 				if(bTestPlotOwner)
 				{
+					// Just Outside Borders - Only on an unowned tile next to our team's lands, a teammate's included (Han Border Tribe)
+					if(GC.getImprovementInfo(eImprovement)->IsJustOutsideBorders())
+					{
+						if(isOwned() || !isAdjacentTeam(eTeam))
+						{
+							return false;
+						}
+					}
 					// Outside Borders - Can be built in or outside our lands, but not in other lands
-					if(GC.getImprovementInfo(eImprovement)->IsOutsideBorders())
+					else if(GC.getImprovementInfo(eImprovement)->IsOutsideBorders())
 					{
 						if (getTeam() != eTeam && getTeam() != NO_TEAM)
 						{
@@ -9203,6 +9217,12 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 			if(pkBuildInfo->IsRemoveRoute())
 			{
 				setRouteType(NO_ROUTE);
+			}
+
+			// A finished Border Tribe (Han) is replaced at once by a real barbarian camp
+			if(eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement)->IsBecomesBarbarianCamp())
+			{
+				CvBarbarians::DoCampBuiltByPlayer(this);
 			}
 
 			bFinished = true;

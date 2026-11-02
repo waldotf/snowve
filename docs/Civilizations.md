@@ -47,75 +47,76 @@ This document provides comprehensive information about the civilizations availab
 38. [Golden Horde](#golden-horde)
 39. [Goths](#goths)
 40. [Greece](#greece)
-41. [Hittites](#hittites)
-42. [Hungary](#hungary)
-43. [Huns](#huns)
-44. [Inca](#inca)
-45. [India](#india)
-46. [Indonesia](#indonesia)
-47. [Ireland](#ireland)
-48. [Iroquois](#iroquois)
-49. [Israel](#israel)
-50. [Italy](#italy)
-51. [Japan](#japan)
-52. [Jerusalem](#jerusalem)
-53. [Khmer](#khmer)
-54. [Kilwa](#kilwa)
-55. [Kongo](#kongo)
-56. [Korea](#korea)
-57. [Lithuania](#lithuania)
-58. [Macedonia](#macedonia)
-59. [Madagascar](#madagascar)
-60. [Manchuria](#manchuria)
-61. [Maori](#maori)
-62. [Maurya](#maurya)
-63. [Maya](#maya)
-64. [Mexico](#mexico)
-65. [Mongolia](#mongolia)
-66. [Moors](#moors)
-67. [Morocco](#morocco)
-68. [Mysore](#mysore)
-69. [Nabataea](#nabataea)
-70. [Netherlands](#netherlands)
-71. [New Zealand](#new-zealand)
-72. [Normandy](#normandy)
-73. [Norway](#norway)
-74. [Nubia](#nubia)
-75. [Oman](#oman)
-76. [Ottomans](#ottomans)
-77. [Papal States](#papal-states)
-78. [People's Republic of China](#peoples-republic-of-china)
-79. [Persia](#persia)
-80. [Philippines](#philippines)
-81. [Phoenicia](#phoenicia)
-82. [Poland](#poland)
-83. [Polynesia](#polynesia)
-84. [Portugal](#portugal)
-85. [Prussia](#prussia)
-86. [Quebec](#quebec)
-87. [Romania](#romania)
-88. [Rome](#rome)
-89. [Russia](#russia)
-90. [Scotland](#scotland)
-91. [Shoshone](#shoshone)
-92. [Siam](#siam)
-93. [Sioux](#sioux)
-94. [Songhai](#songhai)
-95. [Spain](#spain)
-96. [Sumeria](#sumeria)
-97. [Sweden](#sweden)
-98. [Switzerland](#switzerland)
-99. [The UAE](#the-uae)
-100. [Tibet](#tibet)
-101. [Timurids](#timurids)
-102. [Tonga](#tonga)
-103. [Turkey](#turkey)
-104. [Ukraine](#ukraine)
-105. [Venice](#venice)
-106. [Vietnam](#vietnam)
-107. [Wales](#wales)
-108. [Zimbabwe](#zimbabwe)
-109. [Zulus](#zulus)
+41. [Han](#han)
+42. [Hittites](#hittites)
+43. [Hungary](#hungary)
+44. [Huns](#huns)
+45. [Inca](#inca)
+46. [India](#india)
+47. [Indonesia](#indonesia)
+48. [Ireland](#ireland)
+49. [Iroquois](#iroquois)
+50. [Israel](#israel)
+51. [Italy](#italy)
+52. [Japan](#japan)
+53. [Jerusalem](#jerusalem)
+54. [Khmer](#khmer)
+55. [Kilwa](#kilwa)
+56. [Kongo](#kongo)
+57. [Korea](#korea)
+58. [Lithuania](#lithuania)
+59. [Macedonia](#macedonia)
+60. [Madagascar](#madagascar)
+61. [Manchuria](#manchuria)
+62. [Maori](#maori)
+63. [Maurya](#maurya)
+64. [Maya](#maya)
+65. [Mexico](#mexico)
+66. [Mongolia](#mongolia)
+67. [Moors](#moors)
+68. [Morocco](#morocco)
+69. [Mysore](#mysore)
+70. [Nabataea](#nabataea)
+71. [Netherlands](#netherlands)
+72. [New Zealand](#new-zealand)
+73. [Normandy](#normandy)
+74. [Norway](#norway)
+75. [Nubia](#nubia)
+76. [Oman](#oman)
+77. [Ottomans](#ottomans)
+78. [Papal States](#papal-states)
+79. [People's Republic of China](#peoples-republic-of-china)
+80. [Persia](#persia)
+81. [Philippines](#philippines)
+82. [Phoenicia](#phoenicia)
+83. [Poland](#poland)
+84. [Polynesia](#polynesia)
+85. [Portugal](#portugal)
+86. [Prussia](#prussia)
+87. [Quebec](#quebec)
+88. [Romania](#romania)
+89. [Rome](#rome)
+90. [Russia](#russia)
+91. [Scotland](#scotland)
+92. [Shoshone](#shoshone)
+93. [Siam](#siam)
+94. [Sioux](#sioux)
+95. [Songhai](#songhai)
+96. [Spain](#spain)
+97. [Sumeria](#sumeria)
+98. [Sweden](#sweden)
+99. [Switzerland](#switzerland)
+100. [The UAE](#the-uae)
+101. [Tibet](#tibet)
+102. [Timurids](#timurids)
+103. [Tonga](#tonga)
+104. [Turkey](#turkey)
+105. [Ukraine](#ukraine)
+106. [Venice](#venice)
+107. [Vietnam](#vietnam)
+108. [Wales](#wales)
+109. [Zimbabwe](#zimbabwe)
+110. [Zulus](#zulus)
 
 ---
 
@@ -930,6 +931,28 @@ Replaces the Amphitheater. Gives additional Culture and +1 Writer slot. City mus
 
 #### Hoplite (Replaces: Spearman)
 Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks may build it. 14 Combat Strength against the Spearman's 11, costs 25 Production on Quick speed instead of 37, and never becomes obsolete.
+
+---
+
+---
+
+## Han
+**Leader**: Liu Bang
+
+### Unique Ability: Silk Road
++1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold for every land connection to another city (including other players' cities).
+
++10 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold and +10 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith for each enemy unit killed in or next to Han territory.
+
+### Unique Unit
+
+#### Zhuge Nu (Replaces: Composite Bowman)
+Unique Composite Bowman for the Han. 30% cheaper, and starts with Logistics: it may attack twice per turn and move after attacking. Cannot be upgraded.
+
+### Unique Improvement
+
+#### Border Tribe
+Available at Construction. Can only be built on an unowned tile next to the territory of the Han or a teammate. When finished it becomes a barbarian encampment guarded by a barbarian Warrior, and from then on it is an ordinary encampment: it spawns barbarian units, pays the usual gold when cleared, and disappears if borders grow over it. Cannot be built when barbarians are turned off.
 
 ---
 
@@ -2322,5 +2345,5 @@ Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a fi
 
 ## Notes
 
-- **Total Civilizations**: 109 playable civilizations.
+- **Total Civilizations**: 110 playable civilizations.
 - **Source**: last checked against the game on 26 October 2026.

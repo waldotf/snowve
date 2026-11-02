@@ -2041,7 +2041,7 @@ civilizations = {
 	, "Egypt", "England", "Ethiopia"
 	, "Finland", "France", "Franks"
 	, "Gauls", "Germany", "Golden Horde", "Greece"
-	, "Hittites", "Hungary", "Huns"
+	, "Han", "Hittites", "Hungary", "Huns"
 	, "Inca", "India", "Indonesia", "Ireland", "Iroquois", "Israel", "Italy"
 	, "Japan", "Jerusalem"
 	, "Khmer", "Kilwa", "Kongo", "Korea"

@@ -391,6 +391,9 @@ public:
 	bool IsTouchingForeignBorder() const;
 	bool IsTouchingOwnCityBorder() const;
 	void UpdateBorderFlags();
+	int GetRoadConnectionTraitYield(YieldTypes eIndex) const;
+	int GetNumRoadConnectedCities() const;
+	void UpdateRoadConnectedCities();
 
 	int GetJONSCulturePerTurnFromReligion() const;
 	void ChangeJONSCulturePerTurnFromReligion(int iChange);
@@ -951,6 +954,10 @@ protected:
 	// change by a turn. A city can be touching both at once.
 	bool m_bTouchingForeignBorder;
 	bool m_bTouchingOwnCityBorder;
+	// How many other cities, anyone's, a road or railroad leads to from this city without passing through
+	// another city. Worked out once a turn in doTurn like the border flags, so it lags a new or pillaged
+	// road by a turn (Han).
+	int m_iNumRoadConnectedCities;
 	FAutoVariable<bool, CvCity> m_bEverCapital;
 	FAutoVariable<bool, CvCity> m_bIndustrialRouteToCapital;
 	FAutoVariable<bool, CvCity> m_bFeatureSurrounded;
