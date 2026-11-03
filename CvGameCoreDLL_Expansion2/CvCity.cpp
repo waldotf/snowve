@@ -8795,10 +8795,11 @@ int CvCity::GetBorderTraitYield(YieldTypes eIndex) const
 /// A wider empire runs its science thinner: every city loses this percent of its yield for each other city we hold.
 /// This used to be BUILDING_CITY_SCIENCE_PENALTY, stamped into each city on founding by Lua, which
 /// meant conquering, razing or losing a city left the count wrong until the next city was founded.
+/// Off unless the CITY_COUNT_SCIENCE_PENALTY define is non-zero (it is 0 by default).
 int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
-	if(eIndex != YIELD_SCIENCE)
+	if(eIndex != YIELD_SCIENCE || !GC.getCITY_COUNT_SCIENCE_PENALTY())
 	{
 		return 0;
 	}
@@ -8816,6 +8817,44 @@ int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
 	}
 
 	return -(iExtraCities * iPenaltyPerExtraCity);
+}
+
+//	--------------------------------------------------------------------------------
+/// The University's Science bonus shrinks as the empire grows: a city with a University-class building (University,
+/// Wat, Terakoya, Babylon's University, Madrasah) loses UNIVERSITY_SCIENCE_PENALTY_PER_CITY percent of Science
+/// modifier (a percent, added to the +33% from Building_YieldModifiers, not flat Science) for each city we hold.
+/// Cities are counted as for Policy costs (CvPlayer::GetMaxEffectiveCities): no puppets, no cities being razed or
+/// awaiting the annex/raze decision, and it is the most we have ever held, so losing a city does not lower it.
+/// Never more than the building's own Science modifier, so a University can never cost Science. Cities without one
+/// are not affected. Off unless the UNIVERSITY_CITY_COUNT_SCIENCE_PENALTY define is non-zero.
+int CvCity::GetUniversityEmpireSizeYieldPenalty(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	if(eIndex != YIELD_SCIENCE || !GC.getUNIVERSITY_CITY_COUNT_SCIENCE_PENALTY())
+	{
+		return 0;
+	}
+
+	const int iPenaltyPerCity = GC.getUNIVERSITY_SCIENCE_PENALTY_PER_CITY();
+	if(iPenaltyPerCity <= 0)
+	{
+		return 0;
+	}
+
+	const BuildingClassTypes eUniversityClass = (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_UNIVERSITY", true);
+	if(eUniversityClass == NO_BUILDINGCLASS)
+	{
+		return 0;
+	}
+
+	const int iUniversityModifier = m_pCityBuildings->GetYieldModifierFromBuildingClass(eUniversityClass, eIndex);
+	if(iUniversityModifier <= 0)
+	{
+		return 0;
+	}
+
+	const int iPenalty = GET_PLAYER(getOwner()).GetMaxEffectiveCities() * iPenaltyPerCity;
+	return -std::min(iPenalty, iUniversityModifier);
 }
 
 //	--------------------------------------------------------------------------------
@@ -10856,11 +10895,18 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 		}
 	}
 
-	// Empire size: -1% per other city we hold (Science only)
+	// Empire size: -1% per other city we hold (Science only, and only with CITY_COUNT_SCIENCE_PENALTY on)
 	iTempMod = GetEmpireSizeYieldPenalty(eIndex);
 	iModifier += iTempMod;
 	if(toolTipSink)
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_EMPIRE_SIZE", iTempMod);
+
+	// University: -1% of its Science modifier per city we hold, as counted for Policy costs (Science only, and only
+	// with UNIVERSITY_CITY_COUNT_SCIENCE_PENALTY on)
+	iTempMod = GetUniversityEmpireSizeYieldPenalty(eIndex);
+	iModifier += iTempMod;
+	if(toolTipSink)
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_UNIVERSITY_EMPIRE_SIZE", iTempMod);
 
 	iModifier += iExtra;
 

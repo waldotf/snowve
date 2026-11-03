@@ -2544,6 +2544,28 @@ bool CvCityBuildings::HasBuildingClass(BuildingClassTypes eIndex) const
 	}
 	return false;
 }
+/// The largest yield modifier (percent, Building_YieldModifiers) among the buildings of this class in the city,
+/// 0 if it has none. Walks every building info: HasBuildingClass above reads m_buildingsThatExistAtLeastOnce,
+/// which nothing fills, so it always answers false. (snowve)
+int CvCityBuildings::GetYieldModifierFromBuildingClass(BuildingClassTypes eIndex, YieldTypes eYield) const
+{
+	int iBest = 0;
+	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		const BuildingTypes eBuilding = (BuildingTypes)iI;
+		CvBuildingEntry* pkInfo = GC.getBuildingInfo(eBuilding);
+		if(pkInfo && pkInfo->GetBuildingClassType() == eIndex && GetNumBuilding(eBuilding) > 0)
+		{
+			const int iMod = pkInfo->GetYieldModifier(eYield);
+			if(iMod > iBest)
+			{
+				iBest = iMod;
+			}
+		}
+	}
+	return iBest;
+}
+
 /// Accessor: How many of these buildings are not obsolete?
 int CvCityBuildings::GetNumActiveBuilding(BuildingTypes eIndex) const
 {

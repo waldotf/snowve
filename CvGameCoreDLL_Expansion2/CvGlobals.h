@@ -6369,6 +6369,21 @@ public:
 	{
 		return m_iSCIENCE_PENALTY_PER_EXTRA_CITY;
 	}
+	// Feature flag: apply SCIENCE_PENALTY_PER_EXTRA_CITY at all (0 = off, the default) (snowve)
+	inline bool getCITY_COUNT_SCIENCE_PENALTY()
+	{
+		return m_iCITY_COUNT_SCIENCE_PENALTY != 0;
+	}
+	// Percent of its Science modifier a University-class building loses per city in the empire (snowve)
+	inline int getUNIVERSITY_SCIENCE_PENALTY_PER_CITY()
+	{
+		return m_iUNIVERSITY_SCIENCE_PENALTY_PER_CITY;
+	}
+	// Feature flag: apply UNIVERSITY_SCIENCE_PENALTY_PER_CITY at all (0 = off, the default) (snowve)
+	inline bool getUNIVERSITY_CITY_COUNT_SCIENCE_PENALTY()
+	{
+		return m_iUNIVERSITY_CITY_COUNT_SCIENCE_PENALTY != 0;
+	}
 	inline int getGREAT_GENERALS_THRESHOLD_INCREASE_TEAM()
 	{
 		return m_iGREAT_GENERALS_THRESHOLD_INCREASE_TEAM;
@@ -9068,6 +9083,9 @@ protected:
 	int m_iCOMBAT_EXPERIENCE_IN_BORDERS_PERCENT;
 	int m_iGREAT_GENERALS_THRESHOLD_INCREASE;
 	int m_iSCIENCE_PENALTY_PER_EXTRA_CITY;
+	int m_iCITY_COUNT_SCIENCE_PENALTY;
+	int m_iUNIVERSITY_SCIENCE_PENALTY_PER_CITY;
+	int m_iUNIVERSITY_CITY_COUNT_SCIENCE_PENALTY;
 	int m_iGREAT_GENERALS_THRESHOLD_INCREASE_TEAM;
 	int m_iGREAT_GENERALS_THRESHOLD;
 	int m_iUNIT_DEATH_XP_GREAT_GENERAL_LOSS;
