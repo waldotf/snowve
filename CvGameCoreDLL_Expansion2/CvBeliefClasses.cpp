@@ -58,6 +58,7 @@ CvBeliefEntry::CvBeliefEntry() :
 	m_iGoldenAgeTurns(0),
 	m_iMissionaryCostModifier(0),
 	m_iFriendlyCityStateSpreadModifier(0),
+	m_iMutuallyExclusiveGroup(-1),
 	m_iGreatPersonExpendedFaith(0),
 	m_iCityStateMinimumInfluence(0),
 	m_iCityStateInfluenceModifier(0),
@@ -354,6 +355,12 @@ int CvBeliefEntry::GetMissionaryCostModifier() const
 int CvBeliefEntry::GetFriendlyCityStateSpreadModifier() const
 {
 	return m_iFriendlyCityStateSpreadModifier;
+}
+
+/// Accessor: beliefs with the same group (-1 = none) cannot be in the same religion
+int CvBeliefEntry::GetMutuallyExclusiveGroup() const
+{
+	return m_iMutuallyExclusiveGroup;
 }
 
 /// Accessor: faith earned for each GP expended
@@ -744,6 +751,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iGoldenAgeTurns				  = kResults.GetInt("GoldenAgeTurns");
 	m_iMissionaryCostModifier         = kResults.GetInt("MissionaryCostModifier");
 	m_iFriendlyCityStateSpreadModifier= kResults.GetInt("FriendlyCityStateSpreadModifier");
+	m_iMutuallyExclusiveGroup         = kResults.GetInt("MutuallyExclusiveGroup");
 	m_iGreatPersonExpendedFaith       = kResults.GetInt("GreatPersonExpendedFaith");
 	m_iCityStateMinimumInfluence      = kResults.GetInt("CityStateMinimumInfluence");
 	m_iCityStateInfluenceModifier     = kResults.GetInt("CityStateInfluenceModifier");

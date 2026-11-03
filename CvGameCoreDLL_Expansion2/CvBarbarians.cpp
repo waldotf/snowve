@@ -124,6 +124,61 @@ void CvBarbarians::DoCampActivationNotice(CvPlot* pPlot)
 }
 
 //	--------------------------------------------------------------------------------
+/// A player's improvement finished here and becomes a real camp (Han Border Tribe). It skips DoCamps'
+/// placement rules, since the builder chose the tile, and always starts with a barbarian Warrior rather than
+/// DoCamps' random defender. From then on it is an ordinary camp in every way: spawn timer, units, and the
+/// gold for clearing it. Nothing records that a player built it.
+/// Units on the tile are moved off first, since the camp's tile belongs to the barbarians.
+void CvBarbarians::DoCampBuiltByPlayer(CvPlot* pPlot)
+{
+	const ImprovementTypes eCamp = (ImprovementTypes)GC.getBARBARIAN_CAMP_IMPROVEMENT();
+	if(pPlot == NULL || eCamp == NO_IMPROVEMENT)
+	{
+		return;
+	}
+
+	// Collected first, because each jump changes the plot's unit list
+	std::vector<IDInfo> aUnitsToMove;
+	for(int iUnitLoop = 0; iUnitLoop < pPlot->getNumUnits(); iUnitLoop++)
+	{
+		const CvUnit* pLoopUnit = pPlot->getUnitByIndex(iUnitLoop);
+		if(pLoopUnit != NULL && !pLoopUnit->isBarbarian())
+		{
+			aUnitsToMove.push_back(pLoopUnit->GetIDInfo());
+		}
+	}
+	for(uint uiUnitLoop = 0; uiUnitLoop < aUnitsToMove.size(); uiUnitLoop++)
+	{
+		CvUnit* pLoopUnit = ::getUnit(aUnitsToMove[uiUnitLoop]);
+		if(pLoopUnit != NULL && !pLoopUnit->jumpToNearestValidPlot())
+		{
+			pLoopUnit->kill(false);
+		}
+	}
+
+	pPlot->setImprovementType(eCamp);
+	pPlot->SetPlayerResponsibleForImprovement(NO_PLAYER);
+	DoCampActivationNotice(pPlot);
+
+	// The barbarians' own unit for the Warrior class (UNIT_BARBARIAN_WARRIOR), falling back to a random
+	// defender only if the barbarians have none
+	UnitTypes eDefender = NO_UNIT;
+	const int iWarriorClass = GC.getInfoTypeForString("UNITCLASS_WARRIOR", true /*bHideAssert*/);
+	if(iWarriorClass != NO_UNITCLASS)
+	{
+		eDefender = (UnitTypes)GET_PLAYER(BARBARIAN_PLAYER).getCivilizationInfo().getCivilizationUnits(iWarriorClass);
+	}
+	if(eDefender == NO_UNIT)
+	{
+		eDefender = GetRandomBarbarianUnitType(GC.getMap().getArea(pPlot->getArea()), UNITAI_DEFENSE);
+	}
+	if(eDefender != NO_UNIT)
+	{
+		GET_PLAYER(BARBARIAN_PLAYER).initUnit(eDefender, pPlot->getX(), pPlot->getY(), (UnitAITypes) GC.getUnitInfo(eDefender)->GetDefaultUnitAIType());
+	}
+}
+
+//	--------------------------------------------------------------------------------
 /// Gameplay informing a camp has been attacked - make it more likely to spawn
 void CvBarbarians::DoCampAttacked(CvPlot* pPlot)
 {
@@ -619,13 +674,8 @@ UnitTypes CvBarbarians::GetRandomBarbarianUnitType(CvArea* pArea, UnitAITypes eU
 //	--------------------------------------------------------------------------------
 void CvBarbarians::DoUnits()
 {
-	CvGame& kGame = GC.getGame();
-
-	if(kGame.isOption(GAMEOPTION_NO_BARBARIANS))
-	{
-		return;
-	}
-
+	// No early return for GAMEOPTION_NO_BARBARIANS: with barbarians off DoCamps places no camps, so
+	// every camp left to spawn from is a Han Border Tribe, and those work in any game
 	if(!CanBarbariansSpawn())
 	{
 		return;

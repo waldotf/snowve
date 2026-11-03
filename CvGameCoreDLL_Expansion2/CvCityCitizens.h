@@ -86,7 +86,7 @@ public:
 	int GetNumForcedWorkingPlots() const;
 	void ChangeNumForcedWorkingPlots(int iChange);
 
-	bool IsCanWork(CvPlot* pPlot) const;
+	bool IsCanWork(CvPlot* pPlot, bool bIgnoreNoYield = false) const;
 	bool IsPlotBlockaded(CvPlot* pPlot) const;
 	bool IsAnyPlotBlockaded() const;
 

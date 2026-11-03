@@ -10913,7 +10913,19 @@ void CvPlayer::DoYieldBonusFromKill(YieldTypes eYield, UnitTypes eAttackingUnitT
 			iTraitValue = (iTraitValue * iCombatStrength) / 100;
 			iBeliefValue = min((iBeliefValue * iCombatStrength) / 100, 30);
 			iOtherValue = (iOtherValue * iCombatStrength) / 100;
-			int iTotalValue = iPolicyValue + iTraitValue + iBeliefValue + iOtherValue;
+
+			// Flat, whatever the killed unit's strength, when it died on our territory or next to it (Han)
+			int iNearBordersValue = GetPlayerTraits()->GetYieldFromKillsNearBorders(eYield);
+			if(iNearBordersValue != 0)
+			{
+				const CvPlot* pKillPlot = GC.getMap().plot(iX, iY);
+				if(pKillPlot == NULL || (pKillPlot->getOwner() != GetID() && !pKillPlot->isAdjacentPlayer(GetID())))
+				{
+					iNearBordersValue = 0;
+				}
+			}
+
+			int iTotalValue = iPolicyValue + iTraitValue + iBeliefValue + iOtherValue + iNearBordersValue;
 
 			if(iTotalValue > 0)
 			{

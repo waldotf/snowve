@@ -3639,6 +3639,38 @@
 			<ShowInPedia>false</ShowInPedia>
 			<ShowInTechTree>false</ShowInTechTree>
 		</Row>
+		<Row>
+			<ID>75</ID>
+			<Type>BUILD_HAN_BORDER_TRIBE</Type>
+			<Description>TXT_KEY_BUILD_HAN_BORDER_TRIBE</Description>
+			<Help>TXT_KEY_BUILD_HAN_BORDER_TRIBE_HELP</Help>
+			<Recommendation>TXT_KEY_BUILD_HAN_BORDER_TRIBE_REC</Recommendation>
+			<HotKey>KB_K</HotKey>
+			<HotKeyPriority>0</HotKeyPriority>
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
+			<OrderPriority>1</OrderPriority>
+			<AltDown>false</AltDown>
+			<AltDownAlt>false</AltDownAlt>
+			<ShiftDown>false</ShiftDown>
+			<ShiftDownAlt>false</ShiftDownAlt>
+			<CtrlDown>false</CtrlDown>
+			<CtrlDownAlt>false</CtrlDownAlt>
+			<Time>1200</Time>
+			<Cost>0</Cost>
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
+			<Kill>false</Kill>
+			<Repair>false</Repair>
+			<RemoveRoute>false</RemoveRoute>
+			<Water>false</Water>
+			<CanBeEmbarked>false</CanBeEmbarked>
+			<PrereqTech>TECH_CONSTRUCTION</PrereqTech>
+			<ImprovementType>IMPROVEMENT_HAN_BORDER_TRIBE</ImprovementType>
+			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
+			<IconIndex>0</IconIndex>
+			<IconAtlas>HAN_BORDER_TRIBE_ACTION_ATLAS</IconAtlas>
+			<ShowInPedia>true</ShowInPedia>
+			<ShowInTechTree>true</ShowInTechTree>
+		</Row>
 	</Builds>
 	<Table name="Commands">
 		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />

@@ -140,6 +140,8 @@ CvTraitEntry::CvTraitEntry() :
 	m_paiGoldSpentYieldChange(NULL),
 	m_paiForeignBorderCityYieldChange(NULL),
 	m_paiDomesticBorderCityYieldChange(NULL),
+	m_paiRoadConnectedCityYieldChange(NULL),
+	m_paiYieldFromKillsNearBorders(NULL),
 	m_paiYieldChangeLuxuryResources(NULL), // NQMP GJS - New Netherlands UA
 	m_paiYieldChangeNaturalWonder(NULL),
 	m_paiYieldChangePerTradePartner(NULL),
@@ -891,6 +893,18 @@ int CvTraitEntry::GetDomesticBorderCityYieldChange(int i) const
 	return m_paiDomesticBorderCityYieldChange ? m_paiDomesticBorderCityYieldChange[i] : 0;
 }
 
+/// Accessor: yield a city gets for each other city a road or railroad links it to directly (Han)
+int CvTraitEntry::GetRoadConnectedCityYieldChange(int i) const
+{
+	return m_paiRoadConnectedCityYieldChange ? m_paiRoadConnectedCityYieldChange[i] : 0;
+}
+
+/// Accessor: flat yield for each enemy killed on or next to our territory (Han)
+int CvTraitEntry::GetYieldFromKillsNearBorders(int i) const
+{
+	return m_paiYieldFromKillsNearBorders ? m_paiYieldFromKillsNearBorders[i] : 0;
+}
+
 int CvTraitEntry::GetYieldChangeStrategicResources(int i) const
 {
 	return m_paiYieldChangeStrategicResources ? m_paiYieldChangeStrategicResources[i] : -1;
@@ -1281,6 +1295,8 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	kUtility.SetYields(m_paiGoldSpentYieldChange, "Trait_GoldSpentYieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiForeignBorderCityYieldChange, "Trait_ForeignBorderCityYieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiDomesticBorderCityYieldChange, "Trait_DomesticBorderCityYieldChanges", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiRoadConnectedCityYieldChange, "Trait_RoadConnectedCityYieldChanges", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiYieldFromKillsNearBorders, "Trait_YieldFromKillsNearBorders", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeLuxuryResources, "Trait_YieldChangesLuxuryResources", "TraitType", szTraitType); // NQMP GJS - New Netherlands UA
 	kUtility.SetYields(m_paiYieldChangeNaturalWonder, "Trait_YieldChangesNaturalWonder", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangePerTradePartner, "Trait_YieldChangesPerTradePartner", "TraitType", szTraitType);
@@ -1817,6 +1833,8 @@ void CvPlayerTraits::InitPlayerTraits()
 				m_iGoldSpentYieldChange[iYield] = trait->GetGoldSpentYieldChange(iYield);
 				m_iForeignBorderCityYieldChange[iYield] = trait->GetForeignBorderCityYieldChange(iYield);
 				m_iDomesticBorderCityYieldChange[iYield] = trait->GetDomesticBorderCityYieldChange(iYield);
+				m_iRoadConnectedCityYieldChange[iYield] = trait->GetRoadConnectedCityYieldChange(iYield);
+				m_iYieldFromKillsNearBorders[iYield] = trait->GetYieldFromKillsNearBorders(iYield);
 				m_iYieldChangeLuxuryResources[iYield] = trait->GetYieldChangeLuxuryResources(iYield); // NQMP GJS - New Netherlands UA
 				m_iYieldChangeNaturalWonder[iYield] = trait->GetYieldChangeNaturalWonder(iYield);
 				m_iYieldChangePerTradePartner[iYield] = trait->GetYieldChangePerTradePartner(iYield);
@@ -1937,6 +1955,20 @@ bool CvPlayerTraits::IsAnyBorderCityYieldChange() const
 	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
 	{
 		if(m_iForeignBorderCityYieldChange[iYield] != 0 || m_iDomesticBorderCityYieldChange[iYield] != 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/// Does any of this player's traits pay cities for a road or railroad to another city?
+bool CvPlayerTraits::IsAnyRoadConnectedCityYieldChange() const
+{
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		if(m_iRoadConnectedCityYieldChange[iYield] != 0)
 		{
 			return true;
 		}
@@ -2089,6 +2121,8 @@ void CvPlayerTraits::Reset()
 		m_iGoldSpentYieldChange[iYield] = 0;
 		m_iForeignBorderCityYieldChange[iYield] = 0;
 		m_iDomesticBorderCityYieldChange[iYield] = 0;
+		m_iRoadConnectedCityYieldChange[iYield] = 0;
+		m_iYieldFromKillsNearBorders[iYield] = 0;
 		m_iYieldChangeLuxuryResources[iYield] = 0; // NQMP GJS - New Netherlands UA
 		m_iYieldChangeNaturalWonder[iYield] = 0;
 		m_iYieldChangePerTradePartner[iYield] = 0;
@@ -3392,13 +3426,22 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 		ArrayWrapper<int> kDomesticBorderCityYieldChangeWrapper(NUM_YIELD_TYPES, m_iDomesticBorderCityYieldChange);
 		kStream >> kDomesticBorderCityYieldChangeWrapper;
 	}
+
+	if (uiVersion >= 25)
+	{
+		ArrayWrapper<int> kRoadConnectedCityYieldChangeWrapper(NUM_YIELD_TYPES, m_iRoadConnectedCityYieldChange);
+		kStream >> kRoadConnectedCityYieldChangeWrapper;
+
+		ArrayWrapper<int> kYieldFromKillsNearBordersWrapper(NUM_YIELD_TYPES, m_iYieldFromKillsNearBorders);
+		kStream >> kYieldFromKillsNearBordersWrapper;
+	}
 }
 
 /// Serialization write
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-	uint uiVersion = 24;
+	uint uiVersion = 25;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -3582,6 +3625,8 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iGoldSpentYieldChange);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iForeignBorderCityYieldChange);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iDomesticBorderCityYieldChange);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iRoadConnectedCityYieldChange);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldFromKillsNearBorders);
 }
 
 // PRIVATE METHODS

@@ -82,6 +82,18 @@ Workflow: get the reference image into the conversation (ask the user to attach 
 Text edits to these XML files (and to `CIV5Units_Mongol.xml`) should be done as byte-exact CRLF-preserving replacements (read/write in binary, assert the anchor string is unique before replacing, assert the resulting length change) rather than naive line-based text tools, since these files use `\r\n` line endings and `\t` indentation throughout.
 
 
+## Swapping tiles between your cities: `city:CanWork` ignores yields
+
+In the city screen, clicking a tile owned by another of your cities moves it to this city (`DoAlterWorkingPlot` ->
+`setWorkingCityOverride`; the DLL checks nothing about terrain or yield). The base game's city screen puts a button on
+every such tile. EUI's only does if the owning city `CanWork` it, and `IsCanWork` requires the tile to yield
+something. Mountains here are `FEATURE_ARARAT_MOUNTAIN` (`UI/mountain.lua`) and only yield through
+`Building_FeatureYieldChanges` (Observatory, Ararat, Darbas, Maragheh), so a mountain owned by a city without one had
+no button under EUI and could not be moved to the city with the Observatory. Fix: `CvLuaCity::lCanWork` calls
+`IsCanWork( pPlot, /*bIgnoreNoYield*/ true )`, so **`city:CanWork` from Lua does not check yields**; citizen
+assignment, the AI and the engine's `CvDllCity::CanWork` still do. Side effect, accepted: both city screens also show
+a clickable unworked-tile icon on a city's own zero-yield tiles (mountains, snow), and clicking it does nothing.
+
 ## Mountain-tile yields for buildings (correction)
 
 A previous version of this file (and the initial Maragheh Observatory implementation) claimed that yield from Mountain tiles needs a DLL change, because Building_TerrainYieldChanges explicitly excludes Mountain terrain in CvPlot.cpp (the check is `!isMountain()`). That exclusion is real, but there is an XML-only workaround already used in this mod: Building_FeatureYieldChanges (BuildingType/FeatureType/YieldType/Yield) is NOT subject to that exclusion, and mountain natural wonders (Ararat, Fuji, Kilimanjaro, Uluru, Mesa, Mt. Sinai, Mt. Kailash, Sri Pada, Potosi, Gibraltar, Volcano) are Feature-typed tiles. See the BUILDING_ARARAT rows in Building_FeatureYieldChanges (and BUILDING_MARAGHEH, added the same way) for the pattern: one row per FeatureType per YieldType, granting the yield only when the city actually works that specific tile. This only covers mountain natural wonders, not generic Mountain terrain tiles, but it is the established convention here for mountain-flavored wonders, and it needs no DLL rebuild.
@@ -102,7 +114,7 @@ Safer anchor choice: prefer anchoring on the TABLE's own closing tag (e.g. `</Bu
 
 ## New rows: always set an explicit ID; omitting default-matching fields is fine
 
-A `UNIT_BOROBUDUR_MISSIONARY` / `UNITCLASS_BOROBUDUR_MISSIONARY` row that left `<ID>` out of the `<Row>` entirely (relying on the `primarykey autoincrement="true"` schema declaration) broke the mod. The fix was restoring an explicit `<ID>` - that alone, confirmed in-game, is what mattered: a same-shape row that keeps its explicit `<ID>` but omits fields whose value already matches the table schema's declared `default="..."` for that column has also been confirmed working. So: always give a new row its own explicit `<ID>` (never omit it, even though the column is autoincrement) - scan the table's existing `<ID>` values (e.g. `grep -o "<ID>[0-9]*</ID>"` within that `<TableName>...</TableName>` data block) and pick one higher than the max. Once the `<ID>` is set, it's fine to leave out any field whose desired value equals that column's schema default; only include fields that need to differ from default (plus `Type` and anything else with no usable default).
+A `UNIT_BOROBUDUR_MISSIONARY` / `UNITCLASS_BOROBUDUR_MISSIONARY` row that left `<ID>` out of the `<Row>` entirely (relying on the `primarykey autoincrement="true"` schema declaration) broke the mod. The fix was restoring an explicit `<ID>` - that alone, confirmed in-game, is what mattered: a same-shape row that keeps its explicit `<ID>` but omits fields whose value already matches the table schema's declared `default="..."` for that column has also been confirmed working. So: always give a new row its own explicit `<ID>` (never omit it, even though the column is autoincrement) - pick one higher than every row the table will hold, counting rows that have no `<ID>`: SQLite auto-numbers those at load (highest ID so far + 1, files in name order, CIV5Controls.xml before CIV5Units.xml), so the max of the explicit IDs is not enough. The Han civ took Units 271, Builds 69 and Improvements 49 that way, all already given to ID-less rows (UNIT_CHAMPLAIN, BUILD_AKKAD_CITADEL, IMPROVEMENT_FARMERS_MARKET); the duplicate key made the game load no tables at all (blank Civilopedia, "PRIMARY KEY must be unique" in Database.log). `tests/verify_xml.py` replays the numbering and fails on a collision (`check_duplicate_ids`). Once the `<ID>` is set, it's fine to leave out any field whose desired value equals that column's schema default; only include fields that need to differ from default (plus `Type` and anything else with no usable default).
 
 
 ## Triggering an effect on a specific action (belief pick, policy pick, etc) without a DLL change
@@ -132,7 +144,8 @@ this repo is edited from environments that cannot run the game or a C++ compiler
 - **verify_xml.py** -- structural/load-safety checks for the game XML: well-formedness, a
   `<Row>` nested inside another `<Row>` (legal XML, broken Civilopedia), a row whose Type
   prefix does not match its table's convention, missing notnull fields, and localization
-  rows with no Tag or Text. Also wired in as a git pre-commit hook; run
+  rows with no Tag or Text, and two rows of a table landing on the same `ID` once ID-less
+  rows are auto-numbered (the game then loads nothing). `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
   `sh tests/install-hooks.sh` after a fresh checkout or after editing the hook scripts.
   Note the hook parses all 900+ XML files, so a commit touching no XML is faster with
   `--no-verify`.
@@ -142,7 +155,8 @@ this repo is edited from environments that cannot run the game or a C++ compiler
   It strips comments and all string forms including `[==[long]==]` brackets, then walks the
   keyword stream against a real block stack.
 - **lint_cpp.py** -- static checks for the DLL: undeclared identifiers, Read/Write
-  serialization symmetry, bracket balance vs HEAD, and line endings. Preprocessor-aware:
+  serialization symmetry, bracket balance vs HEAD, line endings, and `CvX::Name(...)` calls
+  to a private member from another class (C2248, the CvBarbarians::DoCampBuiltByPlayer build failure). Preprocessor-aware:
   an undeclared identifier in live code is FAIL, the same inside a disabled `#ifdef` is WARN.
   It reads `_Defines.h` the way the compiler does (a `#define` inside
   `/* */` is off), evaluates `#if defined(A) || defined(B)`, and only counts declarations
@@ -304,9 +318,11 @@ unless switched off. It used to be an open/close button in the column beside the
 
 ## City spot marks (UI/SnowveSettlePlans.lua + .xml)
 
-G on the tile under the mouse cycles its mark, one step per press: a city spot for you, then for each living
-teammate (player ID order), then no mark. A press on a mark a teammate set clears it; the next press starts your own
-cycle, so you are always the setter of a mark you cycle. The tooltip hint (`HINT_NEXT` / `HINT_CLEAR`) is
+G on an empty tile under the mouse sets a city spot for you. For 5 seconds after each press (`ACTIVE_SECONDS`) the
+mark is active and G steps it: for each living teammate (player ID order), then no mark. G on a stale mark of yours
+removes it in one press, so clearing no longer means cycling through the team. The window is a local `os.clock()`
+deadline (`ActiveUntil`), not sent, so marks from before a reload are stale. A press on a mark a teammate set clears
+it; the next press starts your own cycle, so you are always the setter of a mark you cycle. The tooltip hint (`HINT_NEXT` / `HINT_CLEAR`) is
 picked per viewer. The big civ symbol is the target; the setter's is drawn small (32px) in the bottom left
 corner when it differs. The limit counts marks you set. Chat codes carry setter and target: `{SKP+x,y,t}`,
 sync entries `x,y,s,t` (old `{SKP+x,y}` / `x,y,s` still read as the setter's own).
@@ -327,10 +343,12 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   player, at most 6 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; longer ones from chat are ignored). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
   elsewhere it steps the mark cycle. Codes `{SKP>...}`, `{SKP<...}`, sync `{SKP#...}`; `{SKP*p}` clears both.
 - Player Indicators panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), a header row (title, then
-  column icons from `UI/Art/SnowvePanelIcons.dds`: city spot at 0,0, arrow at 32,0) and one row per player of
-  the team (you first, then living teammates, then anyone else who still has marks or arrows) with a city spot
-  count, an arrow count and a Clear button that clears all of
-  that player's marks for the team (`{SKP*p}`). Rows are built once per player and only hidden, never
+  column icons from `UI/Art/SnowvePanelIcons.dds`, 128x32: city spot at 0,0, arrow at 32,0, eye at 64,0, X at 96,0) and one
+  row per player of the team (you first, then living teammates, then anyone else who still has marks or arrows)
+  with a city spot count, an arrow count, an X button that clears all of
+  that player's marks for the team (`{SKP*p}`), and an eye that hides that player's marks and arrows on your own
+  screen only (`tHiddenSetters`; nothing sent, not saved). The eye and X are drawn white with a dark outline and
+  tinted from Lua with `SetColor`: eye white shown, grey hidden; X grey (and disabled) with nothing to clear. G treats a hidden mark or arrow end as an empty tile. Rows are built once per player and only hidden, never
   destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Player
   Indicators panel" checkbox in the map options panel (`UI/MiniMapPanel.*`, `LuaEvents.SnowveSettlePlanPanelToggled`;
   a sixth button in the minimap column stuck out above the minimap with the turn timer on), saved as
@@ -391,7 +409,7 @@ keeps its slot beside the minimap and the column stays under the top of the mini
 
 ## Splash paintings: loading screen and main menu background (UI/Backgrounds/)
 
-Eight painted splash screens, each in two sizes, all DXT1 with no mipmaps and a header copied byte-for-byte from
+Eight painted splash screens (seven in use: Nuked is left out of both lists on request, its files kept), each in two sizes, all DXT1 with no mipmaps and a header copied byte-for-byte from
 `UI/Art/Snowve_DoM.dds` (only width, height and linear size differ):
 - `Snowve_Load_*.dds`, 1440x1080: the loading screen's 4:3 image area. `UI/LoadScreen.lua` is a copy of EUI's
   `GameSetup/LoadScreen.lua` whose only change is `GetDawnOfManImage`: a civ whose `DawnOfManImage` is the blank

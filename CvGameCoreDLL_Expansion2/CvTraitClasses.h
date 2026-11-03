@@ -188,6 +188,8 @@ public:
 	int GetGoldSpentYieldChange(int i) const;
 	int GetForeignBorderCityYieldChange(int i) const;
 	int GetDomesticBorderCityYieldChange(int i) const;
+	int GetRoadConnectedCityYieldChange(int i) const;
+	int GetYieldFromKillsNearBorders(int i) const;
 	int GetYieldChangeLuxuryResources(int i) const; // NQMP GJS - New Netherlands UA
 	int GetYieldChangeNaturalWonder(int i) const;
 	int GetYieldChangePerTradePartner(int i) const;
@@ -347,6 +349,8 @@ protected:
 	int* m_paiGoldSpentYieldChange;
 	int* m_paiForeignBorderCityYieldChange;
 	int* m_paiDomesticBorderCityYieldChange;
+	int* m_paiRoadConnectedCityYieldChange;
+	int* m_paiYieldFromKillsNearBorders;
 	int* m_paiYieldChangeLuxuryResources; // NQMP GJS - New Netherlands UA
 	int* m_paiYieldChangeNaturalWonder;
 	int* m_paiYieldChangePerTradePartner;
@@ -907,6 +911,17 @@ public:
 		return m_iDomesticBorderCityYieldChange[(int)eYield];
 	};
 	bool IsAnyBorderCityYieldChange() const;
+	// Yield a city gets for each other city, anyone's, a road or railroad links it to directly (Han)
+	int GetRoadConnectedCityYieldChange(YieldTypes eYield) const
+	{
+		return m_iRoadConnectedCityYieldChange[(int)eYield];
+	};
+	bool IsAnyRoadConnectedCityYieldChange() const;
+	// Flat yield for each enemy we kill on or next to our territory (Han)
+	int GetYieldFromKillsNearBorders(YieldTypes eYield) const
+	{
+		return m_iYieldFromKillsNearBorders[(int)eYield];
+	};
 	// NQMP GJS - New Netherlands UA BEGIN
 	int GetYieldChangeLuxuryResources(YieldTypes eYield) const
 	{
@@ -1151,6 +1166,8 @@ private:
 	int m_iGoldSpentYieldChange[NUM_YIELD_TYPES];
 	int m_iForeignBorderCityYieldChange[NUM_YIELD_TYPES];
 	int m_iDomesticBorderCityYieldChange[NUM_YIELD_TYPES];
+	int m_iRoadConnectedCityYieldChange[NUM_YIELD_TYPES];
+	int m_iYieldFromKillsNearBorders[NUM_YIELD_TYPES];
 	int m_iYieldChangeLuxuryResources[NUM_YIELD_TYPES]; // NQMP GJS - New Netherlands UA
 	int m_iYieldChangeNaturalWonder[NUM_YIELD_TYPES];
 	int m_iYieldChangePerTradePartner[NUM_YIELD_TYPES];

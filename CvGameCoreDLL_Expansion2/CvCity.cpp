@@ -942,6 +942,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_bIgnoreCityForHappiness = false;
 	m_bTouchingForeignBorder = false;
 	m_bTouchingOwnCityBorder = false;
+	m_iNumRoadConnectedCities = 0;
 	m_iGoldSpentTowardsTraitYields = 0;
 	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
 	{
@@ -1678,6 +1679,7 @@ void CvCity::doTurn()
 	int iI;
 
 	UpdateBorderFlags();
+	UpdateRoadConnectedCities();
 
 	if(getDamage() > 0)
 	{
@@ -8759,7 +8761,7 @@ int CvCity::GetJONSCulturePerTurnFromGreatWorks() const
 int CvCity::GetJONSCulturePerTurnFromTraits() const
 {
 	VALIDATE_OBJECT
-	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderTraitYield(YIELD_CULTURE) + GetGoldSpentTraitYield(YIELD_CULTURE);
+	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderTraitYield(YIELD_CULTURE) + GetGoldSpentTraitYield(YIELD_CULTURE) + GetRoadConnectionTraitYield(YIELD_CULTURE);
 }
 
 //	--------------------------------------------------------------------------------
@@ -8937,6 +8939,122 @@ void CvCity::UpdateBorderFlags()
 
 	m_bTouchingForeignBorder = bTouchingForeign;
 	m_bTouchingOwnCityBorder = bTouchingOwnCity;
+}
+
+//	--------------------------------------------------------------------------------
+/// Yield this city gets for each other city, anyone's, that a road or railroad links it to directly (Han)
+int CvCity::GetRoadConnectionTraitYield(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	if(m_iNumRoadConnectedCities <= 0)
+	{
+		return 0;
+	}
+
+	return m_iNumRoadConnectedCities * GET_PLAYER(getOwner()).GetPlayerTraits()->GetRoadConnectedCityYieldChange(eIndex);
+}
+
+//	--------------------------------------------------------------------------------
+int CvCity::GetNumRoadConnectedCities() const
+{
+	VALIDATE_OBJECT
+	return m_iNumRoadConnectedCities;
+}
+
+//	--------------------------------------------------------------------------------
+/// How many other cities, anyone's, does a road or railroad link this city to directly? (Han)
+/// Depth-first over unpillaged route tiles from this city's tile. Each other city reached counts once,
+/// and the walk stops there rather than passing through it, so in a chain a - b - c, a counts b but
+/// not c, unless a separate road reaches c without passing through b. A road tile next to another city
+/// counts as reaching that city and stops the walk too: on a hex map the tiles around a city all touch
+/// their neighbours, so two roads that arrive at Pei from neighbouring sides touch each other just
+/// outside it, and without this Chang'an and Pengcheng would each count the other through that corner
+/// instead of meeting only through Pei. Only land routes count, so harbors and water connections do not.
+void CvCity::UpdateRoadConnectedCities()
+{
+	VALIDATE_OBJECT
+	int iNumConnected = 0;
+
+	// Nothing reads the answer unless a trait pays for it, and the search is not free
+	if(GET_PLAYER(getOwner()).GetPlayerTraits()->IsAnyRoadConnectedCityYieldChange())
+	{
+		CvMap& kMap = GC.getMap();
+		std::vector<bool> abVisited(kMap.numPlots(), false);
+		std::vector<bool> abCityCounted(kMap.numPlots(), false);
+		std::vector<int> aiStack;
+
+		const int iStartIndex = plot()->GetPlotIndex();
+		abVisited[iStartIndex] = true;
+		aiStack.push_back(iStartIndex);
+
+		while(!aiStack.empty())
+		{
+			const CvPlot* pPlot = kMap.plotByIndexUnchecked(aiStack.back());
+			aiStack.pop_back();
+
+			for(int iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; iDirectionLoop++)
+			{
+				const CvPlot* pAdjacentPlot = plotDirection(pPlot->getX(), pPlot->getY(), (DirectionTypes)iDirectionLoop);
+				if(pAdjacentPlot == NULL)
+				{
+					continue;
+				}
+
+				const int iIndex = pAdjacentPlot->GetPlotIndex();
+				if(abVisited[iIndex])
+				{
+					continue;
+				}
+				abVisited[iIndex] = true;
+
+				if(pAdjacentPlot->isCity())
+				{
+					if(!abCityCounted[iIndex])
+					{
+						abCityCounted[iIndex] = true;
+						iNumConnected++;
+					}
+					continue;
+				}
+
+				if(pAdjacentPlot->getRouteType() == NO_ROUTE || pAdjacentPlot->IsRoutePillaged())
+				{
+					continue;
+				}
+
+				// A road tile next to another city belongs to that city: count it and go no further this way
+				bool bNextToOtherCity = false;
+				for(int iRingLoop = 0; iRingLoop < NUM_DIRECTION_TYPES; iRingLoop++)
+				{
+					const CvPlot* pRingPlot = plotDirection(pAdjacentPlot->getX(), pAdjacentPlot->getY(), (DirectionTypes)iRingLoop);
+					if(pRingPlot == NULL || !pRingPlot->isCity())
+					{
+						continue;
+					}
+
+					const int iCityIndex = pRingPlot->GetPlotIndex();
+					if(iCityIndex == iStartIndex)
+					{
+						continue;
+					}
+
+					bNextToOtherCity = true;
+					if(!abCityCounted[iCityIndex])
+					{
+						abCityCounted[iCityIndex] = true;
+						iNumConnected++;
+					}
+				}
+
+				if(!bNextToOtherCity)
+				{
+					aiStack.push_back(iIndex);
+				}
+			}
+		}
+	}
+
+	m_iNumRoadConnectedCities = iNumConnected;
 }
 
 //	--------------------------------------------------------------------------------
@@ -10848,6 +10966,7 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 	{
 		iValue += GetBorderTraitYield(eIndex);
 		iValue += GetGoldSpentTraitYield(eIndex);
+		iValue += GetRoadConnectionTraitYield(eIndex);
 	}
 	iValue += GetBaseYieldRateFromGreatWorks(eIndex); // NQMP GJS - Artistic Genius fix to add science to Great Works
 
@@ -15463,6 +15582,11 @@ void CvCity::read(FDataStream& kStream)
 		}
 	}
 
+	if(uiVersion >= 9)
+	{
+		kStream >> m_iNumRoadConnectedCities;
+	}
+
 	CvCityManager::OnCityCreated(this);
 }
 
@@ -15472,7 +15596,7 @@ void CvCity::write(FDataStream& kStream) const
 	VALIDATE_OBJECT
 
 	// Current version number
-	uint uiVersion = 8;
+	uint uiVersion = 9;
 	kStream << uiVersion;
 
 	kStream << m_iID;
@@ -15695,6 +15819,7 @@ void CvCity::write(FDataStream& kStream) const
 	{
 		kStream << m_aiGoldSpentTraitYield[iYield];
 	}
+	kStream << m_iNumRoadConnectedCities;
 }
 
 

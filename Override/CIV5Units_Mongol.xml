@@ -126,6 +126,21 @@
 			{1_Num} {2_IconString} from [ICON_GOLD] Gold invested
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_YIELD_FROM_ROAD_CONNECTION">
+		<Text>
+			{1_Num} {2_IconString} from Road Connections
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_GREAT_ENGINEER_PATRO">
+		<Text>
+			Great Engineer (Patronage)
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_GREAT_ENGINEER_PATRO_STRATEGY">
+		<Text>
+			The Patronage Great Engineer, from Scholasticism and Consulates, can only build a Manufactory. Unlike a true Great Engineer it cannot hurry production.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_EDIT_MODE"> 
 		<Text>
 			[COLOR_YIELD_GOLD]Press any key...
@@ -311,7 +326,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_NEXT"> 
 		<Text>
-			Press G on this tile to pick the next teammate; after the last one, G removes the mark.
+			Press G on this tile to clear the mark. Within {1_Num} seconds of your last press on it, G picks the next teammate instead.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_CLEAR"> 
@@ -321,7 +336,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_LIMIT"> 
 		<Text>
-			You already have {1_Num} city spot marks. Clear one (press G on it until it goes away) to set a new one.
+			You already have {1_Num} city spot marks. Clear one (press G on it) to set a new one.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ADD"> 
@@ -379,11 +394,6 @@
 			Indicators
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR"> 
-		<Text>
-			Clear
-		</Text>
-	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SPOTS_TT"> 
 		<Text>
 			[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press G on a tile to mark it as a planned city spot.
@@ -397,6 +407,16 @@
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR_TT"> 
 		<Text>
 			Clear every city spot and arrow {1_Name} placed, for the whole team.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT"> 
+		<Text>
+			Hide the city spots and arrows {1_Name} placed. Only on your screen: the team still sees them.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SHOW_TT"> 
+		<Text>
+			Show the city spots and arrows {1_Name} placed again.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION"> 
@@ -137266,7 +137286,7 @@ The ship has weather'd every rack; the prize we sought is won."
 				Great Musician (Patronage)
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_UNIT_GREAT_MUSICIAN_PATRON_STRATEGY">
+		<Replace Tag="TXT_KEY_UNIT_GREAT_MUSICIAN_PATRO_STRATEGY">
 			<Text>
 				Unlike its big brother, the true Great Musician, the Patronage Great Musician has no unique units. All it does is make Great Works and plant for Festivals. It spends its whole life playing second fiddle.
 			</Text>
@@ -143709,7 +143729,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SCHOLASTICISM_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Scholasticism[ENDCOLOR][NEWLINE] +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_RESEARCH] Science from Manufactories, Holy Sites, Festivals, and Farmer's Markets. Provides a free [ICON_GREAT_ENGINEER] Great Engineer.
+				[COLOR_POSITIVE_TEXT]Scholasticism[ENDCOLOR][NEWLINE] +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_RESEARCH] Science from Manufactories, Holy Sites, Festivals, and Farmer's Markets. Provides a free [ICON_GREAT_ENGINEER] Great Engineer, which can build a Manufactory but cannot hurry production.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP">
@@ -143724,7 +143744,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CONSULATES_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Consulates[ENDCOLOR][NEWLINE]Grants a free [ICON_GREAT_PEOPLE] Great Patron, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_ARTIST] Great Artist, and Great Prophet.
+				[COLOR_POSITIVE_TEXT]Consulates[ENDCOLOR][NEWLINE]Grants a free [ICON_GREAT_PEOPLE] Great Patron, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_ARTIST] Great Artist, and Great Prophet. The Great Engineer can build a Manufactory but cannot hurry production.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP">
@@ -144818,6 +144838,198 @@ The ship has weather'd every rack; the prize we sought is won."
 	</Row>
 	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_9">
 		<Text>Walter</Text>
+	</Row>
+
+	<!-- Han (Liu Bang) -->
+
+	<Row Tag="TXT_KEY_CIV_HAN_DESC">
+		<Text>Han Dynasty</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_HAN_SHORT_DESC">
+		<Text>Han</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_HAN_ADJECTIVE">
+		<Text>Han</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_HAN_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_HAN_PEDIA_TEXT_1">
+		<Text>The Han dynasty ruled China from 202 BC to AD 220, broken only by Wang Mang's short-lived Xin dynasty (AD 9-23). Its founder, Liu Bang, rose from a minor official in Pei to win the civil war that followed the collapse of the Qin. The Western Han ruled from Chang'an and the Eastern Han from Luoyang. Under Emperor Wu (141-87 BC) the empire turned on the Xiongnu confederation of the northern steppe, and the envoy Zhang Qian's journeys into Central Asia opened the overland routes later called the Silk Road, guarded by new commanderies at Wuwei, Zhangye, Jiuquan and Dunhuang along the Hexi Corridor. Confucian learning became the path into state service, paper came into use, and the dynasty gave the Han Chinese their name. Court factions, the power of the palace eunuchs and the Yellow Turban rebellion of 184 broke the central government, and in 220 the empire split into the Three Kingdoms.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_HAN_DAWN_TEXT">
+		<Text>Liu Bang, the people of Pei knew you as a village constable fond of his wine, yet when the Qin fell you outlasted every lord who rose against it. At Gaixia you broke Xiang Yu, and from Chang'an you swept away the harsh laws of the old dynasty. Beyond the frontier the horsemen of the steppe gather, and far to the west lie lands of jade and fine horses. Will you hold the border, open the roads, and build an empire whose name its people will still carry two thousand years from now?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_LIU_BANG">
+		<Text>Liu Bang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_LIU_BANG_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_LIU_BANG_PEDIA_TEXT_1">
+		<Text>Liu Bang (c. 256-195 BC), Emperor Gaozu of Han, was born to a farming family in Pei. Under the Qin he served as a precinct chief, a minor local post, before joining the revolts that broke out after the First Emperor's death. He was the first rebel leader to reach the Qin heartland, accepting the surrender of Xianyang in 206 BC, and Xiang Yu made him King of Han. The two then fought for four years until Liu Bang's armies defeated Xiang Yu at Gaixia in 202 BC and Liu Bang took the title of emperor. He eased the harsh Qin laws and taxes and relied on capable ministers such as Xiao He, Zhang Liang and Han Xin. After the Xiongnu surrounded him at Baideng in 200 BC, he made peace with them through heqin, a policy of marriage alliances and yearly gifts. He died in 195 BC.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_LIU_BANG_NAME">
+		<Text>Liu Bang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_LIU_BANG_SUBTITLE">
+		<Text>Emperor Gaozu of Han</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_LIU_BANG_LIVED">
+		<Text>c. 256 - 195 BC</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_HAN_SILK_ROAD_DESC">
+		<Text>+1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold for every land connection to another city (including other players' cities).[NEWLINE]+10 [ICON_CULTURE] Culture, +10 [ICON_GOLD] Gold and +10 [ICON_PEACE] Faith for each enemy unit killed in or next to Han territory.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_HAN_SILK_ROAD_SHORT_DESC">
+		<Text>Silk Road</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_ZHUGE_NU">
+		<Text>Zhuge Nu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_ZHUGE_NU">
+		<Text>Unique Composite Bowman for the Han. 30% cheaper, and starts with Logistics: it may attack twice per turn and move after attacking. Cannot be upgraded.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ZHUGE_NU_TEXT">
+		<Text>Repeating crossbows, which drew a fresh bolt from a magazine with each pull of a lever, were used in China from at least the Warring States period: an early example was found in a 4th-century BC tomb of the state of Chu. Later tradition credits Zhuge Liang, chancellor of Shu Han in the third century AD, with an improved design, and the weapon took his name. It loosed light bolts quickly at short range and could be handled by troops with little training.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_IMPROVEMENT_HAN_BORDER_TRIBE">
+		<Text>Border Tribe</Text>
+	</Row>
+	<Row Tag="TXT_KEY_IMPROVEMENT_HAN_BORDER_TRIBE_HELP">
+		<Text>Available at Construction; a Worker takes 8 turns on Quick speed. Can only be built on an unowned tile next to the territory of the Han or a teammate. When finished it becomes a barbarian encampment guarded by a barbarian Warrior, and from then on it is an ordinary encampment: it spawns barbarian units, pays the usual gold when cleared, and disappears if borders grow over it. Works even with barbarians turned off: its camps are then the only ones.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_IMPROVEMENT_HAN_BORDER_TRIBE_PEDIA">
+		<Text>Throughout the Han period the court settled surrendered and allied frontier peoples, among them groups of Xiongnu, Qiang and Wuhuan, in dependent states along its borders. They kept their own chiefs, served the empire as auxiliary cavalry, and stood between the settled provinces and the raiders beyond them, though more than once they turned on the Han themselves.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILD_HAN_BORDER_TRIBE">
+		<Text>Construct a Border Tribe</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILD_HAN_BORDER_TRIBE_HELP">
+		<Text>Only on an unowned tile next to your or a teammate's territory. When finished it becomes a barbarian encampment, guarded by a Warrior, that spawns barbarian units next to your borders.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILD_HAN_BORDER_TRIBE_REC">
+		<Text>It will become a barbarian encampment, giving your units barbarians to fight near your borders.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_0">
+		<Text>Chang'an</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_1">
+		<Text>Luoyang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_2">
+		<Text>Pei</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_3">
+		<Text>Pengcheng</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_4">
+		<Text>Xiapi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_5">
+		<Text>Handan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_6">
+		<Text>Linzi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_7">
+		<Text>Chengdu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_8">
+		<Text>Wan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_9">
+		<Text>Jiangling</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_10">
+		<Text>Shouchun</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_11">
+		<Text>Ye</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_12">
+		<Text>Jinyang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_13">
+		<Text>Ji</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_14">
+		<Text>Xiangping</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_15">
+		<Text>Panyu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_16">
+		<Text>Wuwei</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_17">
+		<Text>Zhangye</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_18">
+		<Text>Jiuquan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_19">
+		<Text>Dunhuang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_20">
+		<Text>Nanzheng</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_21">
+		<Text>Changsha</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_22">
+		<Text>Wu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_23">
+		<Text>Kuaiji</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_24">
+		<Text>Danyang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_25">
+		<Text>Longxi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_26">
+		<Text>Tianshui</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_27">
+		<Text>Lelang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_28">
+		<Text>Yangzhai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_29">
+		<Text>Gaixia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_0">
+		<Text>Liang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_1">
+		<Text>He</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_2">
+		<Text>Xin</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_3">
+		<Text>Ping</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_4">
+		<Text>Kuai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_5">
+		<Text>Shen</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_6">
+		<Text>Bo</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_7">
+		<Text>Jia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_8">
+		<Text>Ying</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_9">
+		<Text>Shiqi</Text>
 	</Row>
 	</Language_en_US>
 </GameData>

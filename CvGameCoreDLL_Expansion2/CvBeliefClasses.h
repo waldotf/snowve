@@ -68,6 +68,7 @@ public:
 	int GetGoldenAgeTurns() const;
 	int GetMissionaryCostModifier() const;
 	int GetFriendlyCityStateSpreadModifier() const;
+	int GetMutuallyExclusiveGroup() const;
 	int GetGreatPersonExpendedFaith() const;
 	int GetCityStateMinimumInfluence() const;
 	int GetCityStateInfluenceModifier() const;
@@ -166,6 +167,7 @@ protected:
 	int m_iGoldenAgeTurns;
 	int m_iMissionaryCostModifier;
 	int m_iFriendlyCityStateSpreadModifier;
+	int m_iMutuallyExclusiveGroup;
 	int m_iGreatPersonExpendedFaith;
 	int m_iCityStateMinimumInfluence;
 	int m_iCityStateInfluenceModifier;

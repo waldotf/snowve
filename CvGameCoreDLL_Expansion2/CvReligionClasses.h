@@ -176,6 +176,8 @@ public:
 	// General religion information functions
 	const CvReligion* GetReligion(ReligionTypes eReligion, PlayerTypes ePlayer) const;
 	bool IsInSomeReligion(BeliefTypes eBelief) const;
+	static bool AreBeliefsMutuallyExclusive(BeliefTypes eBelief1, BeliefTypes eBelief2);
+	static bool IsBeliefExclusiveWithReligion(BeliefTypes eBelief, const CvReligionBeliefs& kBeliefs);
 
 	// Pantheon information functions
 	void SetMinimumFaithNextPantheon(int iMinFaith)
@@ -487,6 +489,7 @@ public:
 	BeliefTypes ChooseEnhancerBelief();
 	BeliefTypes ChooseBonusBelief(int iExcludeBelief1, int iExcludeBelief2, int iExcludeBelief3);
 	BeliefTypes ChooseReformationBelief();
+	bool IsBeliefBlockedByOwnBeliefs(BeliefTypes eBelief) const;
 
 	CvCity* ChooseMissionaryTargetCity(UnitHandle pUnit);
 	CvPlot* ChooseMissionaryTargetPlot(UnitHandle pUnit, int* piTurns = NULL);
