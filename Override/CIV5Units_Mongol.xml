@@ -316,7 +316,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_NEXT"> 
 		<Text>
-			Press G on this tile to pick the next teammate; after the last one, G removes the mark.
+			Press G on this tile to clear the mark. Within {1_Num} seconds of your last press on it, G picks the next teammate instead.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_CLEAR"> 
@@ -326,7 +326,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_LIMIT"> 
 		<Text>
-			You already have {1_Num} city spot marks. Clear one (press G on it until it goes away) to set a new one.
+			You already have {1_Num} city spot marks. Clear one (press G on it) to set a new one.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ADD"> 

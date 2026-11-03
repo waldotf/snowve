@@ -318,9 +318,11 @@ unless switched off. It used to be an open/close button in the column beside the
 
 ## City spot marks (UI/SnowveSettlePlans.lua + .xml)
 
-G on the tile under the mouse cycles its mark, one step per press: a city spot for you, then for each living
-teammate (player ID order), then no mark. A press on a mark a teammate set clears it; the next press starts your own
-cycle, so you are always the setter of a mark you cycle. The tooltip hint (`HINT_NEXT` / `HINT_CLEAR`) is
+G on an empty tile under the mouse sets a city spot for you. For 5 seconds after each press (`ACTIVE_SECONDS`) the
+mark is active and G steps it: for each living teammate (player ID order), then no mark. G on a stale mark of yours
+removes it in one press, so clearing no longer means cycling through the team. The window is a local `os.clock()`
+deadline (`ActiveUntil`), not sent, so marks from before a reload are stale. A press on a mark a teammate set clears
+it; the next press starts your own cycle, so you are always the setter of a mark you cycle. The tooltip hint (`HINT_NEXT` / `HINT_CLEAR`) is
 picked per viewer. The big civ symbol is the target; the setter's is drawn small (32px) in the bottom left
 corner when it differs. The limit counts marks you set. Chat codes carry setter and target: `{SKP+x,y,t}`,
 sync entries `x,y,s,t` (old `{SKP+x,y}` / `x,y,s` still read as the setter's own).

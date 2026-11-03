@@ -3,9 +3,13 @@
 --
 -- Ported from the skirm branch (UI/InGame/SkirmSettlePlans.lua).
 --
--- G on a tile steps its mark through a cycle, one press per step: no mark -> a city spot for you -> a city spot for
--- each living teammate in player order -> no mark. In a team of 3: 1 you, 2 teammate A, 3 teammate B, 4 removed.
--- G on a mark a teammate set clears it; the next press starts your own cycle. A mark outlines the tile in gold, gives it an almost transparent white fill and
+-- G on an empty tile sets a city spot for you. A mark you set stays active for ACTIVE_SECONDS after each press: G on
+-- it while active steps it to the next living teammate in player order (after the last one it is removed), and
+-- each step starts the window again. G on a mark that is no longer active (stale) removes it. So a quick run of
+-- presses picks the target (team of 3: 1 you, 2 teammate A, 3 teammate B, 4 removed), and a single press later
+-- clears it. The window is kept only on the setter's machine (os.clock, not sent), so a mark from before a reload
+-- or one of yours received in a sync is stale. G on a mark a teammate set clears it; the next press starts your own
+-- cycle. A mark outlines the tile in gold, gives it an almost transparent white fill and
 -- shows the target's civ symbol at a fixed screen size; when the setter is someone else, the setter's civ symbol is
 -- shown small in the bottom left corner. Each player can have at most MAX_OWN_MARKS marks that they set.
 --
@@ -70,6 +74,7 @@ local CODE_PATTERN = "{SKP([%+%-%?=%*<>#])([%d,;]*)}";
 local MAX_CODE_LENGTH = 200;
 local CITY_CLEAR_DISTANCE = 2;
 local MAX_OWN_MARKS = 40;
+local ACTIVE_SECONDS = 5;		-- how long after a press G on your mark steps it instead of removing it
 local OUTLINE_STYLE = "SnowveSettlePlan";
 local FILL_STYLE = "SnowveSettlePlanFill";
 -- The real colors are in UI/Highlights.xml (see above); these only match them
@@ -83,7 +88,8 @@ local ARROW_HEAD_HALF_WIDTH = 0.42;	-- in hex steps
 local ARROW_HEAD_DENSITY = 0.8;		-- head dot spacing as a fraction of the shaft's, so the head reads as solid
 local ARROW_PREVIEW_ALPHA = 0.6;
 
-local tMarks = {};		-- [ "x,y" ] = { X, Y, Setter, Target, Instance, Visible }
+local tMarks = {};		-- [ "x,y" ] = { X, Y, Setter, Target, Instance, Visible, ActiveUntil }; ActiveUntil (os.clock) is
+				-- set only by your own presses, see the top of the file
 local tFreeInstances = {};
 local tArrows = {};		-- [ "x1,y1,x2,y2" ] = { X1, Y1, X2, Y2, Setter, Graphic }; Graphic is nil while hidden
 local tHiddenSetters = {};	-- [ iPlayer ] = true: hidden with the panel's eye, on this machine only
@@ -225,7 +231,7 @@ local function ShowMark( iX, iY, iSetter, iTarget )
 	end
 	-- What G does here for the viewer: step your own mark, clear someone else's
 	if iSetter == Game.GetActivePlayer() then
-		sToolTip = sToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_NEXT" );
+		sToolTip = sToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_NEXT", ACTIVE_SECONDS );
 	else
 		sToolTip = sToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_CLEAR" );
 	end
@@ -580,9 +586,9 @@ local function CycleMark( pPlot )
 	if tMark ~= nil and not tMark.Visible then
 		tMark = nil;
 	end
-	-- Someone else's mark: the first press only clears it
+	-- Someone else's mark, or your own once it is stale: the press only clears it
 	local iNextTarget = nil;
-	if tMark == nil or tMark.Setter == iActive then
+	if tMark == nil or ( tMark.Setter == iActive and tMark.ActiveUntil ~= nil and os.clock() < tMark.ActiveUntil ) then
 		iNextTarget = GetNextTarget( tMark );
 	end
 	if iNextTarget == nil then
@@ -593,6 +599,7 @@ local function CycleMark( pPlot )
 		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_LIMIT", MAX_OWN_MARKS ) );
 	else
 		ShowMark( iX, iY, iActive, iNextTarget );
+		tMarks[ sKey ].ActiveUntil = os.clock() + ACTIVE_SECONDS;
 		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ADD", "{SKP+" .. sKey .. "," .. iNextTarget .. "}" );
 	end
 end
