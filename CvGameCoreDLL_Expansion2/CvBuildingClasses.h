@@ -592,6 +592,7 @@ public:
 	/// CMP
 	bool HasBuildingClass(BuildingClassTypes eIndex) const;
 	BuildingTypes GetBuildingTypeFromClass(BuildingClassTypes eIndex) const;
+	int GetYieldModifierFromBuildingClass(BuildingClassTypes eIndex, YieldTypes eYield) const;
 
 	int GetNumActiveBuilding(BuildingTypes eIndex) const;
 

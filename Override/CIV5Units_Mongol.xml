@@ -15993,7 +15993,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_HELP"> 
 			<Text>
-				Unique University, available only to Japan. Provides 1 [ICON_PRODUCTION] Production per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.
+				Unique University, available only to Japan. Provides 1 [ICON_PRODUCTION] Production per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries. Its +33% [ICON_RESEARCH] Science is reduced by 1% for each city in your empire, counted as for Policy costs (puppets and cities being razed do not count).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_STRATEGY"> 
@@ -17026,7 +17026,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MADRASAH_HELP"> 
 			<Text>
-				Replaces the University. Provides +3 [ICON_PEACE] Faith in addition to normal yields. +1 [ICON_RESEARCH] Science from Flood Plain tiles and +2 [ICON_RESEARCH] Science from Oases worked by this City.[NEWLINE][NEWLINE]City must have a Library.
+				Replaces the University. Provides +3 [ICON_PEACE] Faith in addition to normal yields. +1 [ICON_RESEARCH] Science from Flood Plain tiles and +2 [ICON_RESEARCH] Science from Oases worked by this City. Its +33% [ICON_RESEARCH] Science is reduced by 1% for each city in your empire, counted as for Policy costs (puppets and cities being razed do not count).[NEWLINE][NEWLINE]City must have a Library.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MADRASAH_STRATEGY"> 
@@ -18599,7 +18599,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_UNIVERSITY_HELP"> 
 			<Text>
-				+2 [ICON_RESEARCH] Science from Jungle tiles worked by this City. Allows Archaeologists to be built in this city.[NEWLINE][NEWLINE]City must have a Library.
+				+2 [ICON_RESEARCH] Science from Jungle tiles worked by this City. Allows Archaeologists to be built in this city. Its +33% [ICON_RESEARCH] Science is reduced by 1% for each city in your empire, counted as for Policy costs (puppets and cities being razed do not count).[NEWLINE][NEWLINE]City must have a Library.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_UNIVERSITY_STRATEGY"> 
@@ -18711,7 +18711,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WAT_HELP"> 
 			<Text>
-				+2 [ICON_RESEARCH] Science from Jungle tiles worked by this City.[NEWLINE][NEWLINE]City must have a Library.
+				+2 [ICON_RESEARCH] Science from Jungle tiles worked by this City. Its +33% [ICON_RESEARCH] Science is reduced by 1% for each city in your empire, counted as for Policy costs (puppets and cities being razed do not count).[NEWLINE][NEWLINE]City must have a Library.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WAT_PEDIA"> 
@@ -116581,6 +116581,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				[NEWLINE][ICON_BULLET]Modifier for Empire Size: {1_Num}%
 			</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_PRODMOD_UNIVERSITY_EMPIRE_SIZE">
+			<Text>
+				[NEWLINE][ICON_BULLET]University Modifier for Empire Size: {1_Num}%
+			</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY">
 			<Text>Snow Penalty</Text>
 		</Replace>
