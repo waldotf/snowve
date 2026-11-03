@@ -321071,8 +321071,9 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_HAN</CivilizationType>
 			<JustOutsideBorders>true</JustOutsideBorders>
 			<BecomesBarbarianCamp>true</BecomesBarbarianCamp>
-			<PortraitIndex>21</PortraitIndex>
-			<IconAtlas>TERRAIN_ATLAS</IconAtlas>
+			<BuildableOnResources>true</BuildableOnResources>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>HAN_BORDER_TRIBE_ATLAS</IconAtlas>
 		</Row>
 	</Improvements>
 
@@ -321092,6 +321093,10 @@ Fruitstrike
 		<Row>
 			<ImprovementType>IMPROVEMENT_HAN_BORDER_TRIBE</ImprovementType>
 			<TerrainType>TERRAIN_TUNDRA</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_HAN_BORDER_TRIBE</ImprovementType>
+			<TerrainType>TERRAIN_SNOW</TerrainType>
 		</Row>
 	</Improvement_ValidTerrains>
 
@@ -321349,8 +321354,59 @@ Fruitstrike
 		</Row>
 	</Civilization_SpyNames>
 
-	<!-- Han civ icon: gold dragon around a scroll on red; the alpha atlas is the dragon and scroll alone. Liu Bang portrait. -->
+	<!-- Han civ icon: gold dragon around a scroll on red; the alpha atlas is the dragon and scroll alone. Liu Bang portrait.
+	     Border Tribe: the barbarian camp portrait at every size the UI asks for (TERRAIN_ATLAS has only 64 and 256, so the
+	     45 px build button and tech tree slot were blank); the Action atlas fills more of the cell, like other build buttons. -->
 	<IconTextureAtlases>
+		<Row>
+			<Atlas>HAN_BORDER_TRIBE_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>HanBorderTribe256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HAN_BORDER_TRIBE_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>HanBorderTribe128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HAN_BORDER_TRIBE_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>HanBorderTribe80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HAN_BORDER_TRIBE_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>HanBorderTribe64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HAN_BORDER_TRIBE_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>HanBorderTribe45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HAN_BORDER_TRIBE_ACTION_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>HanBorderTribeAction64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>HAN_BORDER_TRIBE_ACTION_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>HanBorderTribeAction45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 		<Row>
 			<Atlas>HAN_ICON_ATLAS</Atlas>
 			<IconSize>256</IconSize>

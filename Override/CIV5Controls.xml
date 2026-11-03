@@ -3666,8 +3666,8 @@
 			<PrereqTech>TECH_CONSTRUCTION</PrereqTech>
 			<ImprovementType>IMPROVEMENT_HAN_BORDER_TRIBE</ImprovementType>
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
-			<IconIndex>21</IconIndex>
-			<IconAtlas>TERRAIN_ATLAS</IconAtlas>
+			<IconIndex>0</IconIndex>
+			<IconAtlas>HAN_BORDER_TRIBE_ACTION_ATLAS</IconAtlas>
 			<ShowInPedia>true</ShowInPedia>
 			<ShowInTechTree>true</ShowInTechTree>
 		</Row>
