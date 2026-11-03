@@ -2275,12 +2275,6 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 			return false;
 		}
 
-		// An improvement that becomes a barbarian camp is no use without barbarians (Han Border Tribe)
-		if(GC.getImprovementInfo(eImprovement)->IsBecomesBarbarianCamp() && GC.getGame().isOption(GAMEOPTION_NO_BARBARIANS))
-		{
-			return false;
-		}
-
 		// Already an improvement here
 		if(getImprovementType() != NO_IMPROVEMENT)
 		{

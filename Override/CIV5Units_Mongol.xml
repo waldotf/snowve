@@ -144887,7 +144887,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Border Tribe</Text>
 	</Row>
 	<Row Tag="TXT_KEY_IMPROVEMENT_HAN_BORDER_TRIBE_HELP">
-		<Text>Available at Construction. Can only be built on an unowned tile next to the territory of the Han or a teammate. When finished it becomes a barbarian encampment guarded by a barbarian Warrior, and from then on it is an ordinary encampment: it spawns barbarian units, pays the usual gold when cleared, and disappears if borders grow over it. Cannot be built when barbarians are turned off.</Text>
+		<Text>Available at Construction; a Worker takes 8 turns on Quick speed. Can only be built on an unowned tile next to the territory of the Han or a teammate. When finished it becomes a barbarian encampment guarded by a barbarian Warrior, and from then on it is an ordinary encampment: it spawns barbarian units, pays the usual gold when cleared, and disappears if borders grow over it. Works even with barbarians turned off: its camps are then the only ones.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_IMPROVEMENT_HAN_BORDER_TRIBE_PEDIA">
 		<Text>Throughout the Han period the court settled surrendered and allied frontier peoples, among them groups of Xiongnu, Qiang and Wuhuan, in dependent states along its borders. They kept their own chiefs, served the empire as auxiliary cavalry, and stood between the settled provinces and the raiders beyond them, though more than once they turned on the Han themselves.</Text>

@@ -674,13 +674,8 @@ UnitTypes CvBarbarians::GetRandomBarbarianUnitType(CvArea* pArea, UnitAITypes eU
 //	--------------------------------------------------------------------------------
 void CvBarbarians::DoUnits()
 {
-	CvGame& kGame = GC.getGame();
-
-	if(kGame.isOption(GAMEOPTION_NO_BARBARIANS))
-	{
-		return;
-	}
-
+	// No early return for GAMEOPTION_NO_BARBARIANS: with barbarians off DoCamps places no camps, so
+	// every camp left to spawn from is a Han Border Tribe, and those work in any game
 	if(!CanBarbariansSpawn())
 	{
 		return;
