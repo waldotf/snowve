@@ -155,7 +155,8 @@ this repo is edited from environments that cannot run the game or a C++ compiler
   It strips comments and all string forms including `[==[long]==]` brackets, then walks the
   keyword stream against a real block stack.
 - **lint_cpp.py** -- static checks for the DLL: undeclared identifiers, Read/Write
-  serialization symmetry, bracket balance vs HEAD, and line endings. Preprocessor-aware:
+  serialization symmetry, bracket balance vs HEAD, line endings, and `CvX::Name(...)` calls
+  to a private member from another class (C2248, the CvBarbarians::DoCampBuiltByPlayer build failure). Preprocessor-aware:
   an undeclared identifier in live code is FAIL, the same inside a disabled `#ifdef` is WARN.
   It reads `_Defines.h` the way the compiler does (a `#define` inside
   `/* */` is off), evaluates `#if defined(A) || defined(B)`, and only counts declarations
