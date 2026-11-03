@@ -8964,9 +8964,12 @@ int CvCity::GetNumRoadConnectedCities() const
 //	--------------------------------------------------------------------------------
 /// How many other cities, anyone's, does a road or railroad link this city to directly? (Han)
 /// Depth-first over unpillaged route tiles from this city's tile. Each other city reached counts once,
-/// and its tile ends that branch rather than being walked through, so in a chain a - b - c, a counts b
-/// but not c, unless a separate road reaches c without passing through b. Only land routes count, so
-/// harbors and water connections do not.
+/// and the walk stops there rather than passing through it, so in a chain a - b - c, a counts b but
+/// not c, unless a separate road reaches c without passing through b. A road tile next to another city
+/// counts as reaching that city and stops the walk too: on a hex map the tiles around a city all touch
+/// their neighbours, so two roads that arrive at Pei from neighbouring sides touch each other just
+/// outside it, and without this Chang'an and Pengcheng would each count the other through that corner
+/// instead of meeting only through Pei. Only land routes count, so harbors and water connections do not.
 void CvCity::UpdateRoadConnectedCities()
 {
 	VALIDATE_OBJECT
@@ -8977,6 +8980,7 @@ void CvCity::UpdateRoadConnectedCities()
 	{
 		CvMap& kMap = GC.getMap();
 		std::vector<bool> abVisited(kMap.numPlots(), false);
+		std::vector<bool> abCityCounted(kMap.numPlots(), false);
 		std::vector<int> aiStack;
 
 		const int iStartIndex = plot()->GetPlotIndex();
@@ -9005,11 +9009,44 @@ void CvCity::UpdateRoadConnectedCities()
 
 				if(pAdjacentPlot->isCity())
 				{
-					iNumConnected++;
+					if(!abCityCounted[iIndex])
+					{
+						abCityCounted[iIndex] = true;
+						iNumConnected++;
+					}
 					continue;
 				}
 
-				if(pAdjacentPlot->getRouteType() != NO_ROUTE && !pAdjacentPlot->IsRoutePillaged())
+				if(pAdjacentPlot->getRouteType() == NO_ROUTE || pAdjacentPlot->IsRoutePillaged())
+				{
+					continue;
+				}
+
+				// A road tile next to another city belongs to that city: count it and go no further this way
+				bool bNextToOtherCity = false;
+				for(int iRingLoop = 0; iRingLoop < NUM_DIRECTION_TYPES; iRingLoop++)
+				{
+					const CvPlot* pRingPlot = plotDirection(pAdjacentPlot->getX(), pAdjacentPlot->getY(), (DirectionTypes)iRingLoop);
+					if(pRingPlot == NULL || !pRingPlot->isCity())
+					{
+						continue;
+					}
+
+					const int iCityIndex = pRingPlot->GetPlotIndex();
+					if(iCityIndex == iStartIndex)
+					{
+						continue;
+					}
+
+					bNextToOtherCity = true;
+					if(!abCityCounted[iCityIndex])
+					{
+						abCityCounted[iCityIndex] = true;
+						iNumConnected++;
+					}
+				}
+
+				if(!bNextToOtherCity)
 				{
 					aiStack.push_back(iIndex);
 				}
