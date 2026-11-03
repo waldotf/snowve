@@ -16,6 +16,7 @@ class CvBarbarians
 {
 public:
 	static void DoBarbCampCleared(CvPlot* pPlot, PlayerTypes ePlayer);
+	static void DoCampBuiltByPlayer(CvPlot* pPlot);
 	static bool ShouldSpawnBarbFromCamp(CvPlot* pPlot);
 	static void DoCampAttacked(CvPlot* pPlot);
 	static void BeginTurn();
@@ -35,7 +36,6 @@ private:
 	static bool IsPlotValidForBarbCamp(CvPlot* pPlot);
 	static UnitTypes GetRandomBarbarianUnitType(CvArea* pArea, UnitAITypes eUnitAI);
 	static void DoCampActivationNotice(CvPlot* pPlot);
-	static void DoCampBuiltByPlayer(CvPlot* pPlot);
 
 	static short* m_aiPlotBarbCampSpawnCounter;
 	static short* m_aiPlotBarbCampNumUnitsSpawned;
