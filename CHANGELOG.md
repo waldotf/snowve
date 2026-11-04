@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Call of Duty artwork
+
+- Replaces generic civilization, Captain Price, 360 No-scoper, COD Lobby, Killstreak and promotion portraits with custom MW2-inspired artwork. Adds a monochrome civilization emblem, a static Captain Price diplomacy scene and a Dawn of Man illustration.
+
+Not yet tested in a live game.
+
 ### Main menu
 
 - Removes Dante, Artillery and KnightKitten from the background selection. Khan, Clermont and StarrySky remain available.

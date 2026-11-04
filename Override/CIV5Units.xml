@@ -51193,8 +51193,8 @@
 			<BuildingClass>BUILDINGCLASS_MONUMENT</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<FreeStartEra>ERA_MEDIEVAL</FreeStartEra>
-			<PortraitIndex>21</PortraitIndex>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
 		<Row>
 			<Type>BUILDING_COD_KILLSTREAK</Type>
@@ -51210,8 +51210,8 @@
 			<BuildingClass>BUILDINGCLASS_COD_KILLSTREAK</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<GreatWorkCount>-1</GreatWorkCount>
-			<PortraitIndex>21</PortraitIndex>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>5</PortraitIndex>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
 </Buildings>
 	<Table name="Builds">
@@ -86241,11 +86241,11 @@
 			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
 			<ArtStylePrefix>EUROPEAN</ArtStylePrefix>
 			<PortraitIndex>0</PortraitIndex>
-			<IconAtlas>CIV_COLOR_ATLAS</IconAtlas>
-			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
+			<AlphaIconAtlas>COD_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>generic_map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_COD_TEXT</DawnOfManQuote>
-			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<DawnOfManImage>CodDawn.dds</DawnOfManImage>
 			<SoundtrackTag>America</SoundtrackTag>
 		</Row>
 </Civilizations>
@@ -137234,6 +137234,147 @@
   <Row><Atlas>SKYRIM_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>SkyrimAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
   <Row><Atlas>SKYRIM_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>SkyrimAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
   <Row><Atlas>SKYRIM_DOVAHKIIN_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>SkyrimDovahkiinFlag_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+		<!-- Call of Duty artwork: tools/cod-art/README.md -->
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>CodAtlas256.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>CodAlpha256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>CodAtlas128.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>CodAlpha128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>CodAtlas80.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>CodAlpha80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>CodAtlas64.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>CodAlpha64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>CodAtlas48.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>CodAlpha48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>CodAtlas45.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>CodAlpha45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>CodAtlas32.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>CodAlpha32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>CodAtlas24.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>CodAlpha24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>22</IconSize>
+			<Filename>CodAtlas22.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>22</IconSize>
+			<Filename>CodAlpha22.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>CodAtlas16.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>CodAlpha16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 </IconTextureAtlases>
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -175888,7 +176029,7 @@
 			<Description>TXT_KEY_LEADER_COD_PRICE</Description>
 			<Civilopedia>TXT_KEY_LEADER_COD_PRICE_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_COD_PRICE</CivilopediaTag>
-			<ArtDefineTag>Washington_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>CodPrice_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
@@ -175902,8 +176043,8 @@
 			<Forgiveness>3</Forgiveness>
 			<Chattiness>4</Chattiness>
 			<Meanness>7</Meanness>
-			<PortraitIndex>0</PortraitIndex>
-			<IconAtlas>LEADER_ATLAS</IconAtlas>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
 </Leaders>
 
@@ -268869,8 +269010,8 @@
 			<Type>PROMOTION_COD_TACTICAL_INSERTION</Type>
 			<Description>TXT_KEY_PROMOTION_COD_TACTICAL_INSERTION</Description>
 			<Help>TXT_KEY_PROMOTION_COD_TACTICAL_INSERTION_HELP</Help>
-			<PortraitIndex>59</PortraitIndex>
-			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PortraitIndex>4</PortraitIndex>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<CannotBeChosen>true</CannotBeChosen>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
@@ -268881,8 +269022,8 @@
 			<Type>PROMOTION_COD_NO_SCOPE</Type>
 			<Description>TXT_KEY_PROMOTION_COD_NO_SCOPE</Description>
 			<Help>TXT_KEY_PROMOTION_COD_NO_SCOPE_HELP</Help>
-			<PortraitIndex>59</PortraitIndex>
-			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<CannotBeChosen>true</CannotBeChosen>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
@@ -291017,8 +291158,8 @@
 			<XPValueDefense>3</XPValueDefense>
 			<UnitArtInfo>ART_DEF_UNIT_CROSSBOWMAN</UnitArtInfo>
 			<UnitFlagIconOffset>29</UnitFlagIconOffset>
-			<PortraitIndex>30</PortraitIndex>
-			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
 </Units>
 
