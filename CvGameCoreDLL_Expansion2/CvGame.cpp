@@ -929,6 +929,7 @@ void CvGame::DoGameStarted()
 #ifdef SNOWVE_SENTRY_MONITORING
 	// Set on every client, not just the reporter: each client tags its own crash/wonder/religion events.
 	CvSentry::SetGameId(CvPreGame::syncRandomSeed());
+	CvSentry::SetGameContext(getGameTurn(), getActivePlayer());
 
 	if(SentryIsDesignatedReporter())
 	{
@@ -4672,6 +4673,7 @@ void CvGame::setGameTurn(int iNewValue)
 
 		CvPreGame::setGameTurn(iNewValue);
 		CvAssert(getGameTurn() >= 0);
+		CvSentry::SetGameContext(iNewValue, getActivePlayer());
 
 		setScoreDirty(true);
 
