@@ -207267,6 +207267,61 @@
 			<ProductionModifier>20</ProductionModifier> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HOTEL</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
 			<ProductionModifier>100</ProductionModifier> 
