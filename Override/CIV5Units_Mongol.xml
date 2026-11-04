@@ -120172,7 +120172,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_CULTUREPERTURN"> 
 			<Text>
-				Culture [ICON_CULTURE] Per Turn
+				Culture [ICON_CULTURE] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_EXCESSHAPPINESS"> 
@@ -120182,7 +120182,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_FOODPERTURN"> 
 			<Text>
-				Food [ICON_FOOD] Per Turn
+				Food [ICON_FOOD] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDAGETURNS"> 
@@ -120192,7 +120192,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDPERTURN"> 
 			<Text>
-				Gold [ICON_GOLD] Per Turn
+				Gold [ICON_GOLD] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GPTCITYCONNECTIONS"> 
@@ -120237,12 +120237,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_PRODUCTIONPERTURN"> 
 			<Text>
-				Production [ICON_PRODUCTION] Per Turn
+				Production [ICON_PRODUCTION] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_SCIENCEPERTURN"> 
 			<Text>
-				Science [ICON_RESEARCH] Per Turn
+				Science [ICON_RESEARCH] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TECHSKNOWN"> 
@@ -120287,7 +120287,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_FAITHPERTURN"> 
 			<Text>
-				Faith [ICON_PEACE] Per Turn
+				Faith [ICON_PEACE] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALFAITH"> 
@@ -120297,152 +120297,152 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS"> 
 			<Text>
-				Number of Born Scientists [ICON_GREAT_SCIENTIST]
+				Great Scientists [ICON_GREAT_SCIENTIST] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS"> 
 			<Text>
-				Number of Bought Scientists [ICON_GREAT_SCIENTIST]
+				Great Scientists [ICON_GREAT_SCIENTIST] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS"> 
 			<Text>
-				Total Number of Scientists [ICON_GREAT_SCIENTIST]
+				Total Great Scientists [ICON_GREAT_SCIENTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS"> 
 			<Text>
-				Number of Born Engineers [ICON_GREAT_ENGINEER]
+				Great Engineers [ICON_GREAT_ENGINEER] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS"> 
 			<Text>
-				Number of Bought Engineers [ICON_GREAT_ENGINEER]
+				Great Engineers [ICON_GREAT_ENGINEER] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS"> 
 			<Text>
-				Total Number of Engineers [ICON_GREAT_ENGINEER]
+				Total Great Engineers [ICON_GREAT_ENGINEER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS"> 
 			<Text>
-				Number of Born Merchants [ICON_GREAT_MERCHANT]
+				Great Merchants [ICON_GREAT_MERCHANT] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS"> 
 			<Text>
-				Number of Bought Merchants [ICON_GREAT_MERCHANT]
+				Great Merchants [ICON_GREAT_MERCHANT] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS"> 
 			<Text>
-				Total Number of Merchants [ICON_GREAT_MERCHANT]
+				Total Great Merchants [ICON_GREAT_MERCHANT]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS"> 
 			<Text>
-				Number of Born Writers [ICON_GREAT_WRITER]
+				Great Writers [ICON_GREAT_WRITER] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS"> 
 			<Text>
-				Number of Bought Writers [ICON_GREAT_WRITER]
+				Great Writers [ICON_GREAT_WRITER] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS"> 
 			<Text>
-				Total Number of Writers [ICON_GREAT_WRITER]
+				Total Great Writers [ICON_GREAT_WRITER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS"> 
 			<Text>
-				Number of Born Artists [ICON_GREAT_ARTIST]
+				Great Artists [ICON_GREAT_ARTIST] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS"> 
 			<Text>
-				Number of Bought Artists [ICON_GREAT_ARTIST]
+				Great Artists [ICON_GREAT_ARTIST] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS"> 
 			<Text>
-				Total Number of Artists [ICON_GREAT_ARTIST]
+				Total Great Artists [ICON_GREAT_ARTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS"> 
 			<Text>
-				Number of Born Musicians [ICON_GREAT_MUSICIAN]
+				Great Musicians [ICON_GREAT_MUSICIAN] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS"> 
 			<Text>
-				Number of Bought Musicians [ICON_GREAT_MUSICIAN]
+				Great Musicians [ICON_GREAT_MUSICIAN] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS"> 
 			<Text>
-				Total Number of Musicians [ICON_GREAT_MUSICIAN]
+				Total Great Musicians [ICON_GREAT_MUSICIAN]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS"> 
 			<Text>
-				Number of Born Generals [ICON_GREAT_GENERAL]
+				Great Generals [ICON_GREAT_GENERAL] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS"> 
 			<Text>
-				Number of Bought Generals [ICON_GREAT_GENERAL]
+				Great Generals [ICON_GREAT_GENERAL] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS"> 
 			<Text>
-				Total Number of Generals [ICON_GREAT_GENERAL]
+				Total Great Generals [ICON_GREAT_GENERAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS"> 
 			<Text>
-				Number of Born Admirals [ICON_GREAT_ADMIRAL]
+				Great Admirals [ICON_GREAT_ADMIRAL] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS"> 
 			<Text>
-				Number of Bought Admirals [ICON_GREAT_ADMIRAL]
+				Great Admirals [ICON_GREAT_ADMIRAL] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS"> 
 			<Text>
-				Total Number of Admirals [ICON_GREAT_ADMIRAL]
+				Total Great Admirals [ICON_GREAT_ADMIRAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS"> 
 			<Text>
-				Number of Bought Prophets
+				Great Prophets [ICON_PROPHET] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS"> 
 			<Text>
-				Total Number of Prophets
+				Total Great Prophets [ICON_PROPHET]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS"> 
 			<Text>
-				Number of Trained Units
+				Units Trained
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMLOSTUNITS"> 
 			<Text>
-				Number of Lost Units
+				Units Lost
 			</Text>
 		</Replace>	
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS"> 
 			<Text>
-				Number of Killed Units
+				Units Killed
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS"> 
 			<Text>
-				Built Wonders
+				Wonders Built
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS"> 
@@ -120457,27 +120457,27 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYUNITS"> 
 			<Text>
-				Damage Taken By Units
+				Damage Taken by Units
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYCITIES"> 
 			<Text>
-				Damage Taken By Cities
+				Damage Taken by Cities
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCHOPS"> 
 			<Text>
-				Hammers [ICON_PRODUCTION] from Chops
+				Production [ICON_PRODUCTION] from Chops
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS"> 
 			<Text>
-				Lost Hammers From Lost Wonders
+				Production [ICON_PRODUCTION] Lost from Lost Wonders
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS"> 
 			<Text>
-				Times Opened Demographics
+				Demographics Opened
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES"> 
@@ -120487,7 +120487,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNSSTAGNATED"> 
 			<Text>
-				Turns of Cities Stagnated
+				City Turns Stagnated
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED"> 
@@ -120497,7 +120497,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDSPENTBUYS"> 
 			<Text>
-				Gold [ICON_GOLD] Spent on Buys
+				Gold [ICON_GOLD] Spent on Purchases
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES"> 
@@ -120517,17 +120517,17 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALSCIENCE">
 			<Text>
-				Total [ICON_RESEARCH] Science
+				Total Science [ICON_RESEARCH]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_BUILDINGHAMMERSSPENT">
 			<Text>
-				Building [ICON_PRODUCTION] Hammers Spent
+				Production [ICON_PRODUCTION] Spent on Buildings
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITHAMMERSSPENT">
 			<Text>
-				Unit [ICON_PRODUCTION] Hammers Spent
+				Production [ICON_PRODUCTION] Spent on Units
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNPAUSES">
@@ -120542,7 +120542,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_HAPPINESSFROMLUXURIES">
 			<Text>
-				Happiness [ICON_HAPPINESS_1] From Luxuries
+				Happiness [ICON_HAPPINESS_1] from Luxuries
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALGOLDGENERATED">
@@ -120587,7 +120587,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GREATPEOPLEGROUP">
 			<Text>
-				Great People
+				Great People [ICON_GREAT_PEOPLE]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
