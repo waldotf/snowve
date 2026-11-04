@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Liberty
+
+- The Liberty finisher now also gives +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels (previously no bonus on these buildings). The +20% towards National Wonders stays unchanged.
+
+Not yet tested in a live game.
+
 ### Religion
 
 - Houses of Worship (Reformation belief): Art Houses, Music Houses and Drama Houses now cost 80 Faith each on Quick speed, down from 100 (base Faith cost 120, down from 150).
