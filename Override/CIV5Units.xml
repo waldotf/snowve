@@ -176155,7 +176155,7 @@
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
-  <Row><Type>LEADER_ASSASSIN_EZIO</Type><Description>TXT_KEY_LEADER_ASSASSIN_EZIO</Description><Civilopedia>TXT_KEY_LEADER_ASSASSIN_EZIO_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ASSASSIN_EZIO</CivilopediaTag><ArtDefineTag>Venice_Dandolo_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>7</Boldness><DiploBalance>5</DiploBalance><WarmongerHate>5</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>5</Neediness><Forgiveness>4</Forgiveness><Chattiness>4</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas></Row>
+  <Row><Type>LEADER_ASSASSIN_EZIO</Type><Description>TXT_KEY_LEADER_ASSASSIN_EZIO</Description><Civilopedia>TXT_KEY_LEADER_ASSASSIN_EZIO_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ASSASSIN_EZIO</CivilopediaTag><ArtDefineTag>AssassinEzio_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>7</Boldness><DiploBalance>5</DiploBalance><WarmongerHate>5</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>5</Neediness><Forgiveness>4</Forgiveness><Chattiness>4</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas></Row>
 </Leaders>
 
 	<Table name="LeagueNames">

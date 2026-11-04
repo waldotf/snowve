@@ -24,7 +24,7 @@ Not yet tested in a live game.
 
 Not yet tested in a live game; requires the DLL rebuilt with `tools/native-civs/assassin.mjs`.
 
-- Leader: Ezio Auditore. Own icons from game-icons.net shapes in the civ colors (eagle emblem, hooded leader, stiletto, temple, hood map flag) and an own Dawn of Man picture; the leader screen (Dandolo), city art and music are Venice's. Cities are the series' locations (Masyaf, Monteriggioni, Florence, Venice, ...).
+- Leader: Ezio Auditore. Own painted art: a dagger emblem, a hooded figure as leader icon and leader screen, a Dawn of Man over a domed city at dusk, and own unit and building icons. City art and music come from Venice.
 - Behind Enemy Lines (UA): starting on turn 10, at the start of every turn divisible by 5 you get spy surveillance vision around one random city of a civilization you are at war with, until the start of your next turn. As with a spy in the city, its city screen can be opened by clicking its banner during that time. Without a war nothing is revealed.
 - Assassin (replaces the Scout): deals 33% more damage (not Combat Strength) in melee combat against Ancient and Classical Era units, when attacking and when defending. Units without a required tech count as Ancient. 33 Production instead of 26. The combat preview shows the extra damage. Uses its own hooded 3D model instead of the Scout model.
 - Stonemason's Temple (replaces the Temple): the Temple's +3 Faith. Units trained in its city get +5% Combat Strength for the turn when they start their turn next to one of your Assassins.

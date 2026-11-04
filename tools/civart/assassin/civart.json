@@ -11,9 +11,9 @@
 		"sizes": [256, 128, 80, 64, 45, 32],
 		"cells": [
 			{ "index": 0, "emblem": "src/emblem.png" },
-			{ "index": 1, "unit": "src/leader.png", "symbol": "src/emblem.png" },
-			{ "index": 2, "unit": "src/assassin.png", "symbol": "src/emblem.png", "badge": true },
-			{ "index": 3, "unit": "src/temple.png", "symbol": "src/emblem.png" }
+			{ "index": 1, "portrait": "src/leader.png" },
+			{ "index": 2, "portrait": "src/assassin.png" },
+			{ "index": 3, "portrait": "src/temple.png" }
 		]
 	},
 	"flags": {
@@ -34,5 +34,12 @@
 		"source": "src/dawn.png",
 		"width": 1024,
 		"height": 768
+	},
+	"diplo": {
+		"out_dir": "Mods/Lek Mod/Civilization Art/Assassin",
+		"file": "AssassinEzio_Diplo.dds",
+		"source": "src/diplo.png",
+		"width": 1600,
+		"height": 900
 	}
 }

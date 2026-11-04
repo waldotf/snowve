@@ -19,8 +19,9 @@ without mipmaps, the same format as the other civ atlases in Mods/Skirmish Mod.
 - alpha:  white emblem silhouette on transparent background (AlphaIconAtlas, or a unit flag
           atlas). Optional "fill": share of the cell the shape fills (default 0.67, like the disc).
 - dawn:   Dawn of Man image.
+- diplo:  optional static leader screen image, with its own out_dir (Mods/Lek Mod, see below).
 
-There is no leader screen: the game does not load LeaderScene XMLs from this package ("Could
+Without diplo there is no leader screen: the game does not load LeaderScene XMLs from this package ("Could
 not load font XML file"), so leaders use a scene of the base game (Leaders.ArtDefineTag).
 
 Emblem sources are a white shape on a transparent background; only their alpha is used.
@@ -341,6 +342,13 @@ def main(config_path):
 	if dawn:
 		path = out_dir / dawn["file"]
 		write_dds(cover(base / dawn["source"], dawn["width"], dawn["height"]), path)
+		written.append(path)
+
+	diplo = config.get("diplo")
+	if diplo:
+		path = REPO_ROOT / diplo["out_dir"] / diplo["file"]
+		path.parent.mkdir(parents=True, exist_ok=True)
+		write_dds(cover(base / diplo["source"], diplo["width"], diplo["height"]), path)
 		written.append(path)
 
 	for path in written:
