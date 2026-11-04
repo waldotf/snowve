@@ -146569,7 +146569,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_CIV_ASSASSIN_ADJECTIVE"><Text>Assassin</Text></Replace>
   <Replace Tag="TXT_KEY_LEADER_ASSASSIN_EZIO"><Text>Ezio Auditore</Text></Replace>
   <Replace Tag="TXT_KEY_TRAIT_ASSASSIN_SHORT"><Text>Behind Enemy Lines</Text></Replace>
-  <Replace Tag="TXT_KEY_TRAIT_ASSASSIN"><Text>Starting on turn 10, on every turn divisible by 5 you get spy surveillance vision around one random city of a civilization you are at war with, until the start of your next turn.</Text></Replace>
+  <Replace Tag="TXT_KEY_TRAIT_ASSASSIN"><Text>Starting on turn 10, on every turn divisible by 5 you get spy surveillance vision around one random city of a civilization you are at war with, until the start of your next turn. As with a spy in the city, you can open that city by clicking its banner.</Text></Replace>
   <Replace Tag="TXT_KEY_UNIT_ASSASSIN_ASSASSIN"><Text>Assassin</Text></Replace>
   <Replace Tag="TXT_KEY_UNIT_HELP_ASSASSIN_ASSASSIN"><Text>Assassin's Creed Scout replacement. Deals 33% more damage (not [ICON_STRENGTH] Combat Strength) in melee combat against Ancient and Classical Era units. Costs 33 [ICON_PRODUCTION] Production instead of 26.</Text></Replace>
   <Replace Tag="TXT_KEY_UNIT_ASSASSIN_ASSASSIN_STRATEGY"><Text>The Assassin replaces the Scout. It deals 33% more damage in melee combat against Ancient and Classical Era units, whether it attacks or defends. Units trained in a city with a Stonemason's Temple fight better while they start their turn next to an Assassin.</Text></Replace>

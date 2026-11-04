@@ -285,6 +285,14 @@ inline void AssassinTurn(CvPlayer& player)
     StoreCoordinate(player, storeX, x);
     StoreCoordinate(player, storeY, y);
 }
+// Behind Enemy Lines: like a spy in the city, the revealed city's screen can be opened while the sight lasts.
+inline bool AssassinCanOpenCity(PlayerTypes opener, const CvCity* city)
+{
+    const int storeX = Id("BUILDING_ASSASSIN_TARGET_X"), storeY = Id("BUILDING_ASSASSIN_TARGET_Y");
+    if (storeX < 0 || storeY < 0 || !city || opener < 0 || opener >= MAX_MAJOR_CIVS || !Civ(opener, "CIVILIZATION_ASSASSIN")) return false;
+    CvPlayer& player = GET_PLAYER(opener);
+    return city->getX() == StoredCoordinate(player, storeX) && city->getY() == StoredCoordinate(player, storeY);
+}
 // Stonemason's Temple: units trained there carry the marker promotion (TrainedFreePromotion). At the start of the
 // owner's turn they get the +5% promotion if they stand next to an own Assassin, otherwise lose it.
 inline void StonemasonTurn(CvPlayer& player)

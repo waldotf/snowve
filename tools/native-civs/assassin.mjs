@@ -20,4 +20,13 @@ export async function assassin(sourceRoot) {
    '\t\tiDefenderDamageInflicted = NativeCivs::AssassinDamage(pkDefender, &kAttacker, iDefenderDamageInflicted);\n');
   return s.slice(0,start)+body+s.slice(end);
  });
+ await edit('CvGame.cpp',s=>{
+  s=once(s,'#include "CvGameCoreDLLPCH.h"','#include "CvGameCoreDLLPCH.h"\n#include "NativeCivs.h"');
+  const start=s.indexOf('bool CvGame::CanOpenCityScreen(PlayerTypes eOpener, CvCity* pCity)');
+  if(start<0)throw Error('Missing CanOpenCityScreen');
+  const anchor='#ifdef SKIRM_CONTROLCHANGES\n';
+  const at=s.indexOf(anchor,start);
+  if(at<0||at-start>400)throw Error('Unexpected CanOpenCityScreen body');
+  return s.slice(0,at)+'\tif (NativeCivs::AssassinCanOpenCity(eOpener, pCity))\n\t{\n\t\treturn true;\n\t}\n'+s.slice(at);
+ });
 }
