@@ -39,12 +39,12 @@ Not yet tested in a live game; requires the DLL rebuilt with `tools/native-civs/
 
 ### Player Indicators (from Snowve)
 
-Taken over from Snowve's `snowve-dev` branch, which built these on top of the Skirm city spot marks. The key stays Ctrl+K.
+Taken over from Snowve's `snowve-dev` branch, which built these on top of the Skirm city spot marks. As in Snowve, the key is now G (previously Ctrl+K); the hex grid toggle moves from G to Ctrl+G.
 
 - **Chat stays clean:** marking, clearing and syncing no longer show as team chat lines (previously e.g. "marked a city spot {SKP+12,34}") and do not ding.
-- **Mark spots for teammates:** Ctrl+K on an empty tile marks it for you. Pressing Ctrl+K again on your mark within 5 seconds passes it to the next teammate, then the next, then removes it; a later press removes it. Ctrl+K on a teammate's mark clears it. The mark shows the civ symbol of the player it is for, and the setter's symbol small in the corner when that is someone else.
+- **Mark spots for teammates:** G on an empty tile marks it for you. Pressing G again on your mark within 5 seconds passes it to the next teammate, then the next, then removes it; a later press removes it. G on a teammate's mark clears it. The mark shows the civ symbol of the player it is for, and the setter's symbol small in the corner when that is someone else.
 - **New look:** a gold outline with a light white fill for every mark (previously tinted and outlined in the setter's color).
-- **Arrows:** hold Ctrl+K on a tile, drag to another tile within 6 tiles and release to draw an arrow in your color; a preview follows the mouse. At most 4 arrows per player. Ctrl+K tapped on an arrow's start or end clears the arrows there.
+- **Arrows:** hold G on a tile, drag to another tile within 6 tiles and release to draw an arrow in your color; a preview follows the mouse. At most 4 arrows per player. G tapped on an arrow's start or end clears the arrows there.
 - **Player Indicators panel** (top left, while there are marks or arrows): each teammate's number of city spots and arrows, an X that clears them for the whole team, and an eye that hides them on your own screen only. A "Player Indicators panel" checkbox in the map options turns the panel off.
 - The limit for city spot marks rises from 15 to 40 per player.
 
@@ -68,6 +68,12 @@ Not yet tested in a live game.
 - Tactical Insertion (UA): gunpowder units (including Paratroopers) have +50% Combat Strength, but are removed 10 turns after they were created. Upgrading does not restart the count. After 25 enemy units killed in combat in a row without losing a unit in combat, an Atomic Bomb appears in the Capital and the count starts again. Captured, upgraded or removed units do not count.
 - COD Lobby (replaces the Monument): +1 Food and +1 Production in addition to the Monument's 2 Culture.
 - 360 No-scoper (replaces the Crossbowman): starts with Indirect Fire and has +10% Combat Strength against Archer, Mounted Ranged and Siege units.
+
+### Social policies
+
+- Commerce finisher: Markets, Banks and Stock Exchanges (including unique replacements) each provide +5 Gold and +5 Science. The 1:1 Gold-to-Science conversion is removed.
+
+Not yet tested in a live game.
 
 ## 8.5.3-B3.5
 
