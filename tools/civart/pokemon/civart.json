@@ -1,8 +1,8 @@
 {
 	"out_dir": "Mods/Skirmish Mod/Civilization Art/Pokemon",
 	"colors": {
-		"icon": [0.86, 0.82, 0.72],
-		"background": [0.30, 0.04, 0.05]
+		"icon": [1.00, 0.84, 0.18],
+		"background": [0.13, 0.32, 0.63]
 	},
 	"atlas": {
 		"file": "PokemonAtlas_{size}.dds",
@@ -12,7 +12,7 @@
 		"cells": [
 			{ "index": 0, "emblem": "src/emblem.png" },
 			{ "index": 1, "unit": "src/bc_leader_cell.png", "symbol": "src/emblem.png" },
-			{ "index": 2, "unit": "src/pikachu.png", "symbol": "src/emblem.png", "badge": true },
+			{ "index": 2, "unit": "src/pikachu.png", "symbol": "src/emblem.png" },
 			{ "index": 3, "unit": "src/bc_company_cell.png", "symbol": "src/emblem.png", "badge": true }
 		]
 	},
