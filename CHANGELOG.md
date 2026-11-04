@@ -69,6 +69,12 @@ Not yet tested in a live game.
 - COD Lobby (replaces the Monument): +1 Food and +1 Production in addition to the Monument's 2 Culture.
 - 360 No-scoper (replaces the Crossbowman): starts with Indirect Fire and has +10% Combat Strength against Archer, Mounted Ranged and Siege units.
 
+### Social policies
+
+- Commerce finisher: Markets, Banks and Stock Exchanges (including unique replacements) each provide +5 Gold and +5 Science. The 1:1 Gold-to-Science conversion is removed.
+
+Not yet tested in a live game.
+
 ## 8.5.3-B3.5
 
 Not yet tested in a live game.
