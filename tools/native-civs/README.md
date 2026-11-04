@@ -92,6 +92,7 @@ unchanged by this work.
 | Wallachia | Pillaged tile counting, post-turn city effects, trained/purchased unit XP. |
 | Minecraft | Saved Creative state, rewards, cycle eligibility, missed-turn handling, tech unit tracking; native Steve instant-build and exact-ten-production hurry. |
 | Skyrim (Unreleased) | Per-turn Faith for cities producing units; Fus Ro Dah ignores positive defender terrain (Hills/Mountain/feature); Sovngarde death Faith in the unit-death path; arrow-to-the-knee and FUS RO DAH chat lines (`skyrim.mjs`). Chat goes through `sendChat` from the owner's client, or the host for AI owners; single player shows a local message. |
+| Sim City (Unreleased) | +100% Food/Production modifier while the team is at war with no civilization or city-state, +1 Science per constructed building (Cost > 0), City Founder Gold/Golden Age points in `CvUnit::found`, Rocket Scientists as the Sim City Apollo Program: blocks Apollo for Sim City, also counts as Apollo for the team, +15% Science for the Sim City player (`simcity.mjs`). No new database columns or saved fields.
 
 Most removed helper buildings/promotions remain **defined** in XML to avoid
 renumbering database IDs, but no longer supply gameplay effects in a new game.

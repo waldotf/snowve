@@ -131,6 +131,7 @@ local CIV_TYPES = {
 	["Scotland"] = "CIVILIZATION_SCOTLAND",
 	["Shoshone"] = "CIVILIZATION_SHOSHONE",
 	["Siam"] = "CIVILIZATION_SIAM",
+	["Sim City"] = "CIVILIZATION_SIMCITY",
 	["Sioux"] = "CIVILIZATION_SIOUX",
 	["Skyrim"] = "CIVILIZATION_SKYRIM",
 	["Songhai"] = "CIVILIZATION_SONGHAI",

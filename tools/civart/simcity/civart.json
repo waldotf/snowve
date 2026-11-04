@@ -1,0 +1,38 @@
+{
+	"out_dir": "Mods/Skirmish Mod/Civilization Art/SimCity",
+	"colors": {
+		"icon": [0.95, 0.76, 0.19],
+		"background": [0.12, 0.35, 0.66]
+	},
+	"atlas": {
+		"file": "SimCityAtlas_{size}.dds",
+		"columns": 2,
+		"rows": 2,
+		"sizes": [256, 128, 80, 64, 45, 32],
+		"cells": [
+			{ "index": 0, "emblem": "src/emblem.png" },
+			{ "index": 1, "unit": "src/mayor.png", "symbol": "src/emblem.png" },
+			{ "index": 2, "unit": "src/founder.png", "symbol": "src/emblem.png", "badge": true },
+			{ "index": 3, "unit": "src/rocket.png", "symbol": "src/emblem.png" }
+		]
+	},
+	"flags": {
+		"file": "SimCityFounderFlag_32.dds",
+		"columns": 1,
+		"rows": 1,
+		"cells": [
+			{ "index": 0, "shape": "symbol", "symbol": "src/emblem.png" }
+		]
+	},
+	"alpha": {
+		"file": "SimCityAlpha_{size}.dds",
+		"source": "src/emblem.png",
+		"sizes": [128, 80, 64, 48, 45, 32, 24, 16]
+	},
+	"dawn": {
+		"file": "SimCity_DoM.dds",
+		"source": "src/scene.jpg",
+		"width": 1024,
+		"height": 768
+	}
+}

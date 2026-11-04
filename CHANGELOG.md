@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### New civilization: Sim City (A tier)
+
+Not yet tested in a live game.
+
+- Leader: the Mayor. America's city art, leader screen (Washington) and music. Original icons, map flag and Dawn of Man drawn for the mod.
+- Simming to Space (UA): while not at war with any civilization or city-state, +100% Food and +100% Production in all cities (barbarians do not count). +1 Science in each city for every building and wonder in it.
+- City Founder (replaces the Settler): same cost (119 Production) and abilities as the Settler. Each city it founds, including the capital, gives +10 Gold and +10 Golden Age points.
+- Rocket Scientists (replaces the Apollo Program): 375 Production instead of 750. Unlocks the spaceship parts like the Apollo Program and gives +15% Science in all Sim City cities. If a teammate completes the Apollo Program first, Rocket Scientists can no longer be built.
+- Native DLL rules (`tools/native-civs/simcity.mjs`), rebuilt DLL.
+
 ### Call of Duty artwork
 
 - Replaces generic civilization, Captain Price, 360 No-scoper, COD Lobby, Killstreak and promotion portraits with custom MW2-inspired artwork. Adds a monochrome civilization emblem, a static Captain Price diplomacy scene and a Dawn of Man illustration.
