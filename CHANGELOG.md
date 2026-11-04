@@ -2,9 +2,12 @@
 
 ## Unreleased
 
-### Liberty
+## 8.5.3-B3.7
+
+### Policy finishers
 
 - The Liberty finisher now also gives +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels (previously no bonus on these buildings). The +20% towards National Wonders stays unchanged.
+- The Commerce finisher now gives: Markets, Banks and Stock Exchanges each give +5 Gold and +5 Science. The Gold-to-Science conversion is removed.
 
 Not yet tested in a live game.
 
