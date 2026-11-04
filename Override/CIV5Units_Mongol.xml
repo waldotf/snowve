@@ -143128,7 +143128,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SUN_GOD" />
 		<Row Tag="TXT_KEY_BELIEF_SUN_GOD">
-			<Text>+1 [ICON_FOOD] Food from Gems, Bananas, Olives, Citrus and Cocoa</Text>
+			<Text>+1 [ICON_FOOD] Food from Gems, Bananas, Olives, Citrus, Cocoa and Coconuts</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_PATH" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_PATH">
@@ -143520,7 +143520,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD"> 
 			<Text>
-				+1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, and +1 [ICON_PEACE] Faith from Gems, Bananas, Citrus, Olives and Cocoa
+				+1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, and +1 [ICON_PEACE] Faith from Gems, Bananas, Citrus, Olives, Cocoa and Coconuts
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
