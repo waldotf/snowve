@@ -109,7 +109,7 @@ function( wParam, lParam )
 			pPlot:SetRevealed(team, bIsDebug);
 		end       
 		return true;
-    elseif ( wParam == Keys.G ) then
+    elseif ( wParam == Keys.G and UIManager:GetControl() ) then -- Ctrl+G; plain G places city spot marks and arrows (SkirmSettlePlans.lua)
 		UI.ToggleGridVisibleMode();
 		return true;
     end
