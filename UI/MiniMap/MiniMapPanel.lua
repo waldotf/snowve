@@ -697,6 +697,17 @@ function OnRecommendationChecked( bIsChecked )
 end
 Controls.HideRecommendation:RegisterCheckHandler( OnRecommendationChecked );
 
+----------------------------------------------------------------
+-- Player Indicators panel checkbox. The panel itself is drawn by
+-- SkirmSettlePlans (top left of the screen); the setting is saved per machine
+-- in LekmodData and is on unless it was switched off.
+----------------------------------------------------------------
+Controls.ShowSettlePlanPanel:SetCheck( LekmodData.GetValue( "bEnabledSettlePlanPanel" ) ~= 0 );
+Controls.ShowSettlePlanPanel:RegisterCheckHandler( function( bIsChecked )
+	LekmodData.SetValue( "bEnabledSettlePlanPanel", bIsChecked and 1 or 0 );
+	LuaEvents.SkirmSettlePlanPanelToggled( bIsChecked );
+end );
+
 ----------------------------------------------------------------        
 ----------------------------------------------------------------   
 function UpdateStrategicViewToggleTT()
