@@ -1,0 +1,38 @@
+{
+	"out_dir": "Mods/Skirmish Mod/Civilization Art/Assassin",
+	"colors": {
+		"icon": [0.92, 0.92, 0.92],
+		"background": [0.55, 0.06, 0.08]
+	},
+	"atlas": {
+		"file": "AssassinAtlas_{size}.dds",
+		"columns": 2,
+		"rows": 2,
+		"sizes": [256, 128, 80, 64, 45, 32],
+		"cells": [
+			{ "index": 0, "emblem": "src/emblem.png" },
+			{ "index": 1, "unit": "src/leader.png", "symbol": "src/emblem.png" },
+			{ "index": 2, "unit": "src/assassin.png", "symbol": "src/emblem.png", "badge": true },
+			{ "index": 3, "unit": "src/temple.png", "symbol": "src/emblem.png" }
+		]
+	},
+	"flags": {
+		"file": "AssassinFlag_32.dds",
+		"columns": 1,
+		"rows": 1,
+		"cells": [
+			{ "index": 0, "shape": "symbol", "symbol": "src/hood.png" }
+		]
+	},
+	"alpha": {
+		"file": "AssassinAlpha_{size}.dds",
+		"source": "src/emblem.png",
+		"sizes": [128, 80, 64, 48, 45, 32, 24, 16]
+	},
+	"dawn": {
+		"file": "Assassin_DoM.dds",
+		"source": "src/dawn.png",
+		"width": 1024,
+		"height": 768
+	}
+}

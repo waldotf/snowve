@@ -2647,6 +2647,7 @@ local bcivs = {
 	"R'lyeh",
 	"Bingus",
 	"Wallachia",
+	"Assassin's Creed",
     "Iroquois",
     "Normandy",
     "Zimbabwe"
