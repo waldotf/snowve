@@ -145008,10 +145008,61 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_TT">
-			<Text>City spot planned by {1_Name}.[NEWLINE]Ctrl+K on this tile removes the mark.</Text>
+			<Text>City spot planned by {1_Name}.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_FOR_TT">
+			<Text>City spot for {1_Target}, planned by {2_Setter}.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_HINT_NEXT">
+			<Text>Press Ctrl+K on this tile to clear the mark. Within {1_Num} seconds of your last press on it, Ctrl+K picks the next teammate instead.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_HINT_CLEAR">
+			<Text>Press Ctrl+K on this tile to clear the mark.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_LIMIT">
-			<Text>You already have {1_Num} city spot marks. Remove one with Ctrl+K to set a new one.</Text>
+			<Text>You already have {1_Num} city spot marks. Clear one (press Ctrl+K on it) to set a new one.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_CLEAR">
+			<Text>cleared city spots</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_ARROW_ADD">
+			<Text>drew an arrow</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_ARROW_REMOVE">
+			<Text>removed an arrow</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_ARROW_SYNC">
+			<Text>arrows</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_ARROW_LIMIT">
+			<Text>You already have {1_Num} arrows. Clear one (press Ctrl+K on its start or end tile) to draw a new one.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_ARROW_TOO_LONG">
+			<Text>An arrow can be at most {1_Num} tiles long.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_TITLE">
+			<Text>Indicators</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_SPOTS_TT">
+			<Text>[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press Ctrl+K on a tile to mark it as a planned city spot.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_ARROWS_TT">
+			<Text>[COLOR_POSITIVE_TEXT]Arrows[ENDCOLOR][NEWLINE]Hold Ctrl+K on a tile, drag to another and release to draw an arrow.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_CLEAR_TT">
+			<Text>Clear every city spot and arrow {1_Name} placed, for the whole team.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_HIDE_TT">
+			<Text>Hide the city spots and arrows {1_Name} placed. Only on your screen: the team still sees them.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_SHOW_TT">
+			<Text>Show the city spots and arrows {1_Name} placed again.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_OPTION">
+			<Text>Player Indicators panel</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_OPTION_TT">
+			<Text>[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press Ctrl+K on a tile to mark a city spot, or hold Ctrl+K and drag to draw an arrow.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_ADD">
 			<Text>marked a city spot</Text>
