@@ -18,6 +18,10 @@ Not yet tested in a live game.
 
 - New look in the civ colors (yellow on blue) instead of the dark Black Company look: a lightning bolt replaces the crowned skull as the civ emblem, the Pikachu icon shows a yellow mouse with a bolt on a blue disc, and the Pikachu model is yellow with blue instead of dark grey with blood red. Leader portrait, Pokemon Gym icon and Dawn of Man are unchanged. Not yet checked in a live game.
 
+### Fixes
+
+- Minecraft: the mod no longer replaces the notification panel. With an alternative interface such as EUI, this replacement disabled EUI's diplomacy panel (EUI shows the list of civilizations there). The Creative Mode notice now appears as a normal generic notification instead of with its own Minecraft icon; clicking it or the blocked End Turn button still opens the choice. Not yet tested in a live game.
+
 ## 8.5.3-B3.6
 
 Not yet tested in a live game.
