@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Main menu
+
+- Removes Dante, Artillery and KnightKitten from the background selection. Khan, Clermont and StarrySky remain available.
+
+Not yet tested in a live game.
+
 ## 8.5.3-B3.6
 
 Not yet tested in a live game.

@@ -4,10 +4,7 @@
 -------------------------------------------------
 
 local tValidBGs = {
-    "civilzationvatlas_Dante.dds",
-    "civilzationvatlas_Artillery.dds",
     "civilzationvatlas_Khan.dds",
-    "civilzationvatlas_KnightKitten.dds",
     "civilzationvatlas_Clermont.dds",
     "civilzationvatlas_StarrySky.dds",
 }
