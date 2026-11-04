@@ -129644,7 +129644,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_ART_HOUSE">
 			<Text>
-				Use 100 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to Purchase [COLOR_POSITIVE_TEXT]Art Houses[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]), [COLOR_POSITIVE_TEXT]Music Houses[ENDCOLOR] (+3[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +2 [ICON_PEACE] Faith, +1 Artist Specialist Slot), and [COLOR_POSITIVE_TEXT]Drama Houses[ENDCOLOR] (+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +5 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]). These buildings are excluded from Sacred Sites/ Faith Sites.
+				Use 80 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to Purchase [COLOR_POSITIVE_TEXT]Art Houses[ENDCOLOR] (+1 [ICON_HAPPINESS_1] Happiness, +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]), [COLOR_POSITIVE_TEXT]Music Houses[ENDCOLOR] (+3[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +2 [ICON_PEACE] Faith, +1 Artist Specialist Slot), and [COLOR_POSITIVE_TEXT]Drama Houses[ENDCOLOR] (+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +5 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]). These buildings are excluded from Sacred Sites/ Faith Sites.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ART_HOUSE_SHORT">

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Religion
+
+- Houses of Worship (Reformation belief): Art Houses, Music Houses and Drama Houses now cost 80 Faith each on Quick speed, down from 100 (base Faith cost 120, down from 150).
+
+Not yet tested in a live game.
+
 ### Call of Duty artwork
 
 - Replaces generic civilization, Captain Price, 360 No-scoper, COD Lobby, Killstreak and promotion portraits with custom MW2-inspired artwork. Adds a monochrome civilization emblem, a static Captain Price diplomacy scene and a Dawn of Man illustration.
