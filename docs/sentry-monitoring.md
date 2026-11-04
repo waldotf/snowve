@@ -50,6 +50,25 @@ with a different `session` is a reload or a player takeover -- not a duplicate r
 was added after two "Wonder built" events for the same wonder, city and turn turned out to be one game
 played twice, which nothing in the payload could then distinguish from a double-send.
 
+Every event also carries a Sentry **user id**: a random install id made on the first run and kept in
+`%LOCALAPPDATA%\snowve\install-id`. It is derived from nothing about the player or the machine; it
+exists so one machine can be followed across releases and so the "Users" counts mean something. Before
+it, the only way to tell machines apart was the location Sentry derives from the sender's IP, which for
+a crash is where the report was *uploaded* from on the next launch, and which Discover cannot filter
+on reliably. The user object sends `ip_address: {{auto}}` so that location is still filled in. The
+`exe` tag says which executable is running: `CivilizationV.exe` is DirectX 9, `CivilizationV_DX11.exe`
+DirectX 11.
+
+**Crash reports** carry what the crash handler can read without a lock: `session`, `game_id`, `turn`,
+`local_player` (this client's slot, matching `slot` in the game-start roster), `exe`, and the faulting
+module and offset as `crash_module` / `crash_location` (e.g. `CivilizationV_DX11.exe+0x952d36`), also
+written into the message. Sentry shows `<unknown>` frames for the game executable, which has no
+symbols, so `crash_location` is the only place such a crash says where it was; it is stable across
+machines where the absolute address is not. These come from fixed buffers set by `SetGameId` and
+`SetGameContext` (called from `CvGame::DoGameStarted` and `CvGame::setGameTurn`). Crash reports from
+DLLs before this change have none of them, which is why crashes then had to be matched to games by
+timestamp.
+
 Player payloads carry `slot` and `team` as well as civ and Steam name, because **teammates share a civ**
 in this mod's teamer setup -- and since city names come from the civ's list per player, both Chinese
 players name their capital Beijing. Civ plus city does not identify a player; slot does. `team` is
