@@ -219,6 +219,96 @@ inline void SkyrimTurn(CvPlayer& player)
         if (city->isProductionUnit()) ++faith;
     if (faith) player.ChangeFaith(faith);
 }
+// Assassin: +33% damage dealt to Ancient and Classical Era units (Era of the PrereqTech; no tech counts as Ancient).
+inline bool AncientOrClassical(const CvUnit* unit)
+{
+    const TechTypes tech = (TechTypes)unit->getUnitInfo().GetPrereqAndTech();
+    if (tech == NO_TECH) return true;
+    const CvTechEntry* info = GC.getTechInfo(tech);
+    const int classical = Id("ERA_CLASSICAL");
+    return info && classical >= 0 && info->GetEra() <= classical;
+}
+inline int AssassinDamage(const CvUnit* dealer, const CvUnit* target, int damage)
+{
+    const int assassin = Id("UNIT_ASSASSIN_ASSASSIN");
+    return assassin >= 0 && dealer && target && dealer->getUnitType() == assassin && AncientOrClassical(target) ?
+        damage * 133 / 100 : damage;
+}
+// Behind Enemy Lines: on every turn divisible by 5 from turn 10, spy surveillance sight of one random city of a
+// civ at war with the Assassin player, until the start of its next turn. The revealed city plot is kept as
+// X+1/Y+1 copies of two hidden buildings in the Capital, so the sight is removed correctly after loading.
+inline int StoredCoordinate(CvPlayer& player, int building)
+{
+    int count = 0, loop = 0;
+    for (const CvCity* city = player.firstCity(&loop); city; city = player.nextCity(&loop))
+        count += city->GetCityBuildings()->GetNumRealBuilding((BuildingTypes)building);
+    return count - 1;
+}
+inline void StoreCoordinate(CvPlayer& player, int building, int value)
+{
+    const CvCity* capital = player.getCapitalCity();
+    int loop = 0;
+    for (CvCity* city = player.firstCity(&loop); city; city = player.nextCity(&loop))
+    {
+        const int wanted = capital && city->GetID() == capital->GetID() ? value + 1 : 0;
+        if (city->GetCityBuildings()->GetNumRealBuilding((BuildingTypes)building) != wanted)
+            city->GetCityBuildings()->SetNumRealBuilding((BuildingTypes)building, wanted);
+    }
+}
+inline void AssassinTurn(CvPlayer& player)
+{
+    const int storeX = Id("BUILDING_ASSASSIN_TARGET_X"), storeY = Id("BUILDING_ASSASSIN_TARGET_Y");
+    if (storeX < 0 || storeY < 0 || !Civ(player.GetID(), "CIVILIZATION_ASSASSIN") || !player.getCapitalCity()) return;
+    const int range = GC.getESPIONAGE_SURVEILLANCE_SIGHT_RANGE();
+    CvPlot* previous = GC.getMap().plot(StoredCoordinate(player, storeX), StoredCoordinate(player, storeY));
+    if (previous) previous->changeAdjacentSight(player.getTeam(), range, false, NO_INVISIBLE, NO_DIRECTION, false);
+    int x = -1, y = -1;
+    const int turn = GC.getGame().getGameTurn();
+    if (turn >= 10 && turn % 5 == 0)
+    {
+        std::vector<CvCity*> targets;
+        for (int other = 0; other < MAX_CIV_PLAYERS; ++other)
+        {
+            CvPlayer& enemy = GET_PLAYER((PlayerTypes)other);
+            if (!enemy.isAlive() || enemy.getTeam() == player.getTeam() || !GET_TEAM(player.getTeam()).isAtWar(enemy.getTeam())) continue;
+            int loop = 0;
+            for (CvCity* city = enemy.firstCity(&loop); city; city = enemy.nextCity(&loop)) targets.push_back(city);
+        }
+        if (!targets.empty())
+        {
+            CvPlot* plot = targets[GC.getGame().getJonRandNum(targets.size(), "Assassin Behind Enemy Lines")]->plot();
+            plot->changeAdjacentSight(player.getTeam(), range, true, NO_INVISIBLE, NO_DIRECTION, false);
+            x = plot->getX();
+            y = plot->getY();
+        }
+    }
+    StoreCoordinate(player, storeX, x);
+    StoreCoordinate(player, storeY, y);
+}
+// Stonemason's Temple: units trained there carry the marker promotion (TrainedFreePromotion). At the start of the
+// owner's turn they get the +5% promotion if they stand next to an own Assassin, otherwise lose it.
+inline void StonemasonTurn(CvPlayer& player)
+{
+    const int marker = Id("PROMOTION_ASSASSIN_STONEMASON"), active = Id("PROMOTION_ASSASSIN_STONEMASON_ACTIVE");
+    const int assassin = Id("UNIT_ASSASSIN_ASSASSIN");
+    if (marker < 0 || active < 0 || assassin < 0) return;
+    int loop = 0;
+    for (CvUnit* unit = player.firstUnit(&loop); unit; unit = player.nextUnit(&loop))
+    {
+        bool nextToAssassin = false;
+        if (unit->isHasPromotion((PromotionTypes)marker) && unit->plot())
+            for (int direction = 0; direction < NUM_DIRECTION_TYPES && !nextToAssassin; ++direction)
+            {
+                const CvPlot* adjacent = plotDirection(unit->getX(), unit->getY(), (DirectionTypes)direction);
+                for (int i = 0; adjacent && i < adjacent->getNumUnits() && !nextToAssassin; ++i)
+                {
+                    const CvUnit* other = adjacent->getUnitByIndex(i);
+                    nextToAssassin = other && other->getOwner() == player.GetID() && other->getUnitType() == assassin && !other->isDelayedDeath();
+                }
+            }
+        if (unit->isHasPromotion((PromotionTypes)active) != nextToAssassin) unit->setHasPromotion((PromotionTypes)active, nextToAssassin);
+    }
+}
 inline UnitTypes TradeUnit(UnitTypes fallback, PlayerTypes owner)
 {
     if (fallback == NO_UNIT || owner == NO_PLAYER ||

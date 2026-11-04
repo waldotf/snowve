@@ -35091,6 +35091,8 @@
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
+  <Row><Type>BUILDINGCLASS_ASSASSIN_TARGET_X</Type><DefaultBuilding>BUILDING_ASSASSIN_TARGET_X</DefaultBuilding><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_ASSASSIN_TARGET_Y</Type><DefaultBuilding>BUILDING_ASSASSIN_TARGET_Y</DefaultBuilding><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
 </BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -35545,6 +35547,7 @@
 			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 		</Row>
+  <Row><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType><BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType></Row>
 	</Building_ClassesNeededInCity> 
 
 	<Table name="Building_DomainFreeExperiencePerGreatWork">
@@ -38236,6 +38239,8 @@
 			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
 			<Flavor>10</Flavor>
 		</Row>
+  <Row><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>40</Flavor></Row>
+  <Row><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>10</Flavor></Row>
 </Building_Flavors>
 
 	<Table name="Building_FreeSpecialistCounts">
@@ -44302,6 +44307,7 @@
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
+  <Row><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType><YieldType>YIELD_FAITH</YieldType><Yield>3</Yield></Row>
 </Building_YieldChanges>
 
 	<Table name="Building_YieldChangesPerPop">
@@ -51213,6 +51219,9 @@
 			<PortraitIndex>5</PortraitIndex>
 			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
+  <Row><Type>BUILDING_ASSASSIN_STONEMASON</Type><Description>TXT_KEY_BUILDING_ASSASSIN_STONEMASON</Description><Civilopedia>TXT_KEY_BUILDING_ASSASSIN_STONEMASON_TEXT</Civilopedia><Strategy>TXT_KEY_BUILDING_ASSASSIN_STONEMASON_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_ASSASSIN_STONEMASON_HELP</Help><GoldMaintenance>2</GoldMaintenance><Cost>100</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass><ArtDefineTag>TEMPLE</ArtDefineTag><MaxStartEra>ERA_RENAISSANCE</MaxStartEra><PrereqTech>TECH_PHILOSOPHY</PrereqTech><TrainedFreePromotion>PROMOTION_ASSASSIN_STONEMASON</TrainedFreePromotion><PortraitIndex>3</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_ASSASSIN_TARGET_X</Type><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><Civilopedia>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Strategy><Help>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_ASSASSIN_TARGET_X</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>21</PortraitIndex><IconAtlas>BW_ATLAS_1</IconAtlas></Row>
+  <Row><Type>BUILDING_ASSASSIN_TARGET_Y</Type><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><Civilopedia>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Strategy><Help>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_ASSASSIN_TARGET_Y</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>21</PortraitIndex><IconAtlas>BW_ATLAS_1</IconAtlas></Row>
 </Buildings>
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -54520,6 +54529,7 @@
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<BuildingType>BUILDING_COD_LOBBY</BuildingType>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType></Row>
 </Civilization_BuildingClassOverrides>
 
 	<Table name="Civilization_CityNames">
@@ -72729,6 +72739,26 @@
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_COD_23</CityName>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_1</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_2</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_3</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_4</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_5</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_6</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_7</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_8</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_9</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_10</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_11</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_12</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_13</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_14</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_15</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_16</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_17</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_18</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_19</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_20</CityName></Row>
 </Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -73367,6 +73397,7 @@
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
 </Civilization_FreeBuildingClasses>
 
 	<Table name="Civilization_FreeTechs">
@@ -73970,6 +74001,7 @@
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
 			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
 </Civilization_FreeTechs>
 
 	<Table name="Civilization_FreeUnits">
@@ -74875,6 +74907,7 @@
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
 			<Count>1</Count>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
 </Civilization_FreeUnits>
 
 	<Table name="Civilization_Leaders">
@@ -75482,6 +75515,7 @@
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
 			<LeaderheadType>LEADER_COD_PRICE</LeaderheadType>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><LeaderheadType>LEADER_ASSASSIN_EZIO</LeaderheadType></Row>
 </Civilization_Leaders>
 
 	<Table name="Civilization_Religions">
@@ -76065,6 +76099,7 @@
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
 			<ReligionType>RELIGION_PROTESTANTISM</ReligionType>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><ReligionType>RELIGION_CHRISTIANITY</ReligionType></Row>
 </Civilization_Religions>
 
 	<Table name="Civilization_SpyNames">
@@ -81906,6 +81941,16 @@
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_COD_10</SpyName>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_1</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_2</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_3</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_4</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_5</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_6</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_7</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_8</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_9</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_10</SpyName></Row>
 </Civilization_SpyNames>
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -82959,6 +83004,7 @@
 			<UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType>
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><UnitClassType>UNITCLASS_SCOUT</UnitClassType><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType></Row>
 </Civilization_UnitClassOverrides>
 
 	<Table name="Civilizations">
@@ -86248,6 +86294,7 @@
 			<DawnOfManImage>CodDawn.dds</DawnOfManImage>
 			<SoundtrackTag>America</SoundtrackTag>
 		</Row>
+  <Row><Type>CIVILIZATION_ASSASSIN</Type><Description>TXT_KEY_CIV_ASSASSIN_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_ASSASSIN</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_ASSASSIN_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_ASSASSIN_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_ASSASSIN</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_VENICE</ArtDefineTag><ArtStyleType>ARTSTYLE_GRECO_ROMAN</ArtStyleType><ArtStyleSuffix>_MED</ArtStyleSuffix><ArtStylePrefix>MEDITERRANEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas><AlphaIconAtlas>ASSASSIN_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_ASSASSIN_TEXT</DawnOfManQuote><DawnOfManImage>Assassin_DoM.dds</DawnOfManImage><SoundtrackTag>Venice</SoundtrackTag></Row>
 </Civilizations>
 
 	<Table name="Climates">
@@ -89802,6 +89849,8 @@
 			<Blue>0.09</Blue>
 			<Alpha>1</Alpha>
 		</Row>
+  <Row><Type>COLOR_PLAYER_ASSASSIN_ICON</Type><Red>0.92</Red><Green>0.92</Green><Blue>0.92</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_ASSASSIN_BACKGROUND</Type><Red>0.55</Red><Green>0.06</Green><Blue>0.08</Blue><Alpha>1</Alpha></Row>
 </Colors>
 
 	<Table name="Commands">
@@ -137375,6 +137424,21 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+  <Row><Atlas>ASSASSIN_ATLAS</Atlas><IconSize>256</IconSize><Filename>AssassinAtlas_256.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ATLAS</Atlas><IconSize>128</IconSize><Filename>AssassinAtlas_128.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ATLAS</Atlas><IconSize>80</IconSize><Filename>AssassinAtlas_80.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ATLAS</Atlas><IconSize>64</IconSize><Filename>AssassinAtlas_64.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ATLAS</Atlas><IconSize>45</IconSize><Filename>AssassinAtlas_45.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ATLAS</Atlas><IconSize>32</IconSize><Filename>AssassinAtlas_32.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>AssassinAlpha_128.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>AssassinAlpha_80.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>AssassinAlpha_64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>AssassinAlpha_48.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>45</IconSize><Filename>AssassinAlpha_45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>AssassinAlpha_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>AssassinAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>AssassinAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>AssassinFlag_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
 </IconTextureAtlases>
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -169155,6 +169219,44 @@
 			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
 			<Flavor>4</Flavor>
 		</Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_NAVAL</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_NAVAL_RECON</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_AIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_CULTURE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_WONDER</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_DIPLOMACY</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_SPACESHIP</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_WATER_CONNECTION</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_NUKE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_USE_NUKE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_ESPIONAGE</FlavorType><Flavor>9</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_ANTIAIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_AIR_CARRIER</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>3</Flavor></Row>
 </Leader_Flavors>
 
 	<Table name="Leader_MajorCivApproachBiases">
@@ -172493,6 +172595,7 @@
 			<LeaderType>LEADER_COD_PRICE</LeaderType>
 			<TraitType>TRAIT_COD</TraitType>
 		</Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><TraitType>TRAIT_ASSASSIN</TraitType></Row>
 </Leader_Traits>
 
 	<Table name="Leaders">
@@ -176046,6 +176149,7 @@
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
+  <Row><Type>LEADER_ASSASSIN_EZIO</Type><Description>TXT_KEY_LEADER_ASSASSIN_EZIO</Description><Civilopedia>TXT_KEY_LEADER_ASSASSIN_EZIO_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ASSASSIN_EZIO</CivilopediaTag><ArtDefineTag>Venice_Dandolo_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>7</Boldness><DiploBalance>5</DiploBalance><WarmongerHate>5</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>5</Neediness><Forgiveness>4</Forgiveness><Chattiness>4</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas></Row>
 </Leaders>
 
 	<Table name="LeagueNames">
@@ -188272,6 +188376,7 @@
 			<SecondaryColor>COLOR_PLAYER_COD_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
+  <Row><Type>PLAYERCOLOR_ASSASSIN</Type><PrimaryColor>COLOR_PLAYER_ASSASSIN_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_ASSASSIN_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
 </PlayerColors>
 
 	<Table name="PlayerOptions">
@@ -232791,6 +232896,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_COD_SHORT</ShortDescription>
 			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
+  <Row><Type>TRAIT_ASSASSIN</Type><Description>TXT_KEY_TRAIT_ASSASSIN</Description><ShortDescription>TXT_KEY_TRAIT_ASSASSIN_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
 </Traits>
 
 	<Table name="TurnTimers">
@@ -234896,6 +235002,7 @@
 			<SelectionSound>AS2D_SELECT_CROSSBOWMAN</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_CROSSBOWMAN</FirstSelectionSound>
 		</Row>
+  <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><SelectionSound>AS2D_SELECT_SCOUT</SelectionSound><FirstSelectionSound>AS2D_BIRTH_SCOUT</FirstSelectionSound></Row>
 </UnitGameplay2DScripts>
 
 	<Table name="UnitPromotions">
@@ -269029,6 +269136,8 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_COD_NO_SCOPE</PediaEntry>
 		</Row>
+  <Row><Type>PROMOTION_ASSASSIN_STONEMASON</Type><Description>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON</Description><Help>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON</PediaEntry></Row>
+  <Row><Type>PROMOTION_ASSASSIN_STONEMASON_ACTIVE</Type><Description>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON_ACTIVE</Description><Help>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON_ACTIVE_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><CombatPercent>5</CombatPercent><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON_ACTIVE</PediaEntry></Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -273503,6 +273612,7 @@
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
 			<UnitAIType>UNITAI_RANGED</UnitAIType>
 		</Row>
+  <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><UnitAIType>UNITAI_EXPLORE</UnitAIType></Row>
 </Unit_AITypes>
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -275462,6 +275572,7 @@
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
 			<UnitClassType>UNITCLASS_GATLINGGUN</UnitClassType>
 		</Row>
+  <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><UnitClassType>UNITCLASS_AIRSHIP</UnitClassType></Row>
 </Unit_ClassUpgrades>
 
 	<Table name="Unit_Flavors">
@@ -277474,6 +277585,7 @@
 			<FlavorType>FLAVOR_RANGED</FlavorType>
 			<Flavor>8</Flavor>
 		</Row>
+  <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>7</Flavor></Row>
 </Unit_Flavors>
 
 	<Table name="Unit_FreePromotions">
@@ -279863,6 +279975,7 @@
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
 			<PromotionType>PROMOTION_COD_NO_SCOPE</PromotionType>
 		</Row>
+  <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType></Row>
 </Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">
@@ -291161,6 +291274,7 @@
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
+  <Row><Type>UNIT_ASSASSIN_ASSASSIN</Type><Description>TXT_KEY_UNIT_ASSASSIN_ASSASSIN</Description><Civilopedia>TXT_KEY_UNIT_ASSASSIN_ASSASSIN_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_ASSASSIN_ASSASSIN_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_ASSASSIN_ASSASSIN</Help><Combat>5</Combat><Cost>33</Cost><FaithCost>100</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_SCOUT</Class><CombatClass>UNITCOMBAT_RECON</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI><NoBadGoodies>true</NoBadGoodies><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><ObsoleteTech>TECH_SCIENTIFIC_THEORY</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_ARCHER</GoodyHutUpgradeUnitClass><AdvancedStartCost>10</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_SCOUT</UnitArtInfo><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas><UnitFlagAtlas>ASSASSIN_FLAG_ATLAS</UnitFlagAtlas></Row>
 </Units>
 
 	<Table name="Victories">

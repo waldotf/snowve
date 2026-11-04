@@ -12,6 +12,20 @@ local g_lastUnitID = -1;		-- Used to determine if a different pUnit has been sel
 
 local maxUnitHitPoints = GameDefines["MAX_HIT_POINTS"];
 
+-- Mirrors NativeCivs::AssassinDamage: the Assassin deals 33% more melee damage to Ancient and Classical Era units.
+local iAssassinUnit = GameInfoTypes.UNIT_ASSASSIN_ASSASSIN;
+local iClassicalEra = GameInfoTypes.ERA_CLASSICAL;
+local function AssassinDamage(pDealer, pTarget, iDamage)
+	if iAssassinUnit == nil or iClassicalEra == nil or pDealer:GetUnitType() ~= iAssassinUnit then
+		return iDamage;
+	end
+	local tech = GameInfo.Units[pTarget:GetUnitType()].PrereqTech;
+	if tech ~= nil and GameInfoTypes[GameInfo.Technologies[tech].Era] > iClassicalEra then
+		return iDamage;
+	end
+	return math.floor(iDamage * 133 / 100);
+end
+
 local defaultErrorTextureSheet = "TechAtlasSmall.dds";
 local nullOffset = Vector2( 0, 0 );
 
@@ -738,6 +752,8 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 				
 				iMyDamageInflicted = pMyUnit:GetCombatDamage(iMyStrength, iTheirStrength, pMyUnit:GetDamage() + iTheirFireSupportCombatDamage, false, false, false);
 				iTheirDamageInflicted = pTheirUnit:GetCombatDamage(iTheirStrength, iMyStrength, pTheirUnit:GetDamage(), false, false, false);
+				iMyDamageInflicted = AssassinDamage(pMyUnit, pTheirUnit, iMyDamageInflicted);
+				iTheirDamageInflicted = AssassinDamage(pTheirUnit, pMyUnit, iTheirDamageInflicted);
 				iTheirDamageInflicted = iTheirDamageInflicted + iTheirFireSupportCombatDamage;
 				
 			end
