@@ -2,22 +2,22 @@
 -- Skirm settle plans (city spot marks and arrows)
 --
 -- Player Indicators from Snowve (megawac1/snowve, snowve-dev, UI/SnowveSettlePlans.lua), which built them on top of
--- the first version of this file. Here the key stays Ctrl+K: plain G is the grid toggle in InGame.lua.
+-- the first version of this file. Like Snowve, the key is plain G; the grid toggle in InGame.lua is Ctrl+G.
 --
--- Ctrl+K on an empty tile sets a city spot for you. A mark you set stays active for ACTIVE_SECONDS after each press:
--- Ctrl+K on it while active steps it to the next living teammate in player order (after the last one it is removed),
--- and each step starts the window again. Ctrl+K on a mark that is no longer active (stale) removes it. So a quick run
+-- G on an empty tile sets a city spot for you. A mark you set stays active for ACTIVE_SECONDS after each press:
+-- G on it while active steps it to the next living teammate in player order (after the last one it is removed),
+-- and each step starts the window again. G on a mark that is no longer active (stale) removes it. So a quick run
 -- of presses picks the target (team of 3: 1 you, 2 teammate A, 3 teammate B, 4 removed), and a single press later
 -- clears it. The window is kept only on the setter's machine (os.clock, not sent), so a mark from before a reload
--- or one of yours received in a sync is stale. Ctrl+K on a mark a teammate set clears it; the next press starts your
+-- or one of yours received in a sync is stale. G on a mark a teammate set clears it; the next press starts your
 -- own cycle. A mark outlines the tile in gold, gives it an almost transparent white fill and
 -- shows the target's civ symbol at a fixed screen size; when the setter is someone else, the setter's civ symbol is
 -- shown small in the bottom left corner. Each player can have at most MAX_OWN_MARKS marks that they set.
 --
--- Arrows: hold Ctrl+K on a tile, drag the mouse to another tile and release K: an arrow is drawn from the first tile
--- to the last, in the drawing player's color (a preview follows the mouse while K is held). An arrow can be at most
--- MAX_ARROW_TILES tiles long: past that the preview disappears and releasing K draws nothing (with a message).
--- Ctrl+K tapped on a tile where an arrow starts or ends clears every arrow that starts or ends there (anyone's) and
+-- Arrows: hold G on a tile, drag the mouse to another tile and release G: an arrow is drawn from the first tile
+-- to the last, in the drawing player's color (a preview follows the mouse while G is held). An arrow can be at most
+-- MAX_ARROW_TILES tiles long: past that the preview disappears and releasing G draws nothing (with a message).
+-- G tapped on a tile where an arrow starts or ends clears every arrow that starts or ends there (anyone's) and
 -- the mark on that tile, if any; only a tap on a tile with no arrow end steps the mark cycle above. Each player can
 -- have at most MAX_OWN_ARROWS arrows. An arrow is a chain of dots placed in world space (a dark dot under a colored
 -- one, so the line has a clean outline) with a triangle of dots as its head; built in world space, the head always
@@ -46,7 +46,7 @@
 -- button that clears both for the whole team, and an eye. Clicking the eye takes that player's marks and arrows off
 -- your own screen only (the eye and the name turn grey); clicking it again brings them back (white). Nothing is sent:
 -- they stay in tMarks/tArrows (still counted, kept in sync, still sent to a rejoining teammate). Not saved: after a
--- reload everyone is shown. Ctrl+K treats a hidden mark or arrow end as an empty tile, so a press never removes
+-- reload everyone is shown. G treats a hidden mark or arrow end as an empty tile, so a press never removes
 -- something you cannot see (a press on a hidden mark sets your own mark there, replacing it for the team). It is
 -- toggled by the "Player Indicators panel" checkbox in the map options panel (UI/MiniMap/MiniMapPanel.lua,
 -- LuaEvents.SkirmSettlePlanPanelToggled); the setting is saved per machine in the "LekmodData" user data as
@@ -67,7 +67,7 @@ local CODE_PATTERN = "{SKP([%+%-%?=%*<>#])([%d,;]*)}";
 local MAX_CODE_LENGTH = 200;
 local CITY_CLEAR_DISTANCE = 2;
 local MAX_OWN_MARKS = 40;
-local ACTIVE_SECONDS = 5;		-- how long after a press Ctrl+K on your mark steps it instead of removing it
+local ACTIVE_SECONDS = 5;		-- how long after a press G on your mark steps it instead of removing it
 local OUTLINE_STYLE = "SkirmSettlePlan";
 local FILL_STYLE = "SkirmSettlePlanFill";
 -- The real colors are in UI/Core/Highlights.xml (see above); these only match them
@@ -89,7 +89,7 @@ local tHiddenSetters = {};	-- [ iPlayer ] = true: hidden with the panel's eye, o
 local tFreeShadowDots = {};
 local tFreeFillDots = {};
 local bKeyHeld = false;
-local pDragStart = nil;		-- plot where Ctrl+K went down
+local pDragStart = nil;		-- plot where G went down
 local sPreviewEnd = nil;	-- "x,y" of the tile the preview arrow points to
 local tPreview = nil;		-- graphic of the preview arrow
 local bCityScreenOpen = false;
@@ -113,7 +113,7 @@ local function GetPlayerName( iPlayer )
 	return sName;
 end
 
--- The order Ctrl+K steps through: the active player first, then the living teammates by player ID.
+-- The order G steps through: the active player first, then the living teammates by player ID.
 local function GetCycleOrder()
 	local iActive = Game.GetActivePlayer();
 	local tOrder = { iActive };
@@ -222,7 +222,7 @@ local function ShowMark( iX, iY, iSetter, iTarget )
 		tInstance.SetterIndicator:SetHide( false );
 		sToolTip = Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_FOR_TT", GetPlayerName( iTarget ), GetPlayerName( iSetter ) );
 	end
-	-- What Ctrl+K does here for the viewer: step your own mark, clear someone else's
+	-- What G does here for the viewer: step your own mark, clear someone else's
 	if iSetter == Game.GetActivePlayer() then
 		sToolTip = sToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_HINT_NEXT", ACTIVE_SECONDS );
 	else
@@ -475,7 +475,7 @@ local g_PanelUserData = Modding.OpenUserData( "LekmodData", 1 );
 local bPanelEnabled = g_PanelUserData.GetValue( "bEnabledSettlePlanPanel" ) ~= 0;
 local tPanelRows = {};		-- [ iPlayer ] = SpotRowInstance; built once per player and reused, never destroyed
 
--- You, then the living teammates (the Ctrl+K cycle order), then anyone else who still has marks or arrows, e.g. a teammate
+-- You, then the living teammates (the G cycle order), then anyone else who still has marks or arrows, e.g. a teammate
 -- who died.
 local function GetPanelPlayers()
 	local tPlayers = GetCycleOrder();
@@ -553,7 +553,7 @@ end );
 -- A teammate may have died since the last refresh
 Events.ActivePlayerTurnStart.Add( function() RefreshPanel(); end );
 
--- One press of Ctrl+K on a tile: the next step of the cycle (see the top of the file).
+-- One press of G on a tile: the next step of the cycle (see the top of the file).
 local function CycleMark( pPlot )
 	local iX, iY = pPlot:GetX(), pPlot:GetY();
 	local sKey = GetKey( iX, iY );
@@ -582,7 +582,7 @@ local function CycleMark( pPlot )
 	end
 end
 
--- K pressed and released on the same tile. Arrow ends there: clear those arrows and the tile's mark. Otherwise the cycle.
+-- G pressed and released on the same tile. Arrow ends there: clear those arrows and the tile's mark. Otherwise the cycle.
 local function TapTile( pPlot )
 	local iX, iY = pPlot:GetX(), pPlot:GetY();
 	local tKeys = GetArrowsAt( iX, iY );
@@ -601,7 +601,7 @@ local function TapTile( pPlot )
 	end
 end
 
--- K pressed on one tile and released on another
+-- G pressed on one tile and released on another
 local function DrawArrow( pStart, pEnd )
 	local iX1, iY1, iX2, iY2 = pStart:GetX(), pStart:GetY(), pEnd:GetX(), pEnd:GetY();
 	local sKey = GetArrowKey( iX1, iY1, iX2, iY2 );
@@ -741,11 +741,11 @@ Events.SequenceGameInitComplete.Add( OnGameInitComplete );
 Events.SerialEventEnterCityScreen.Add( function() HighlightAllMarks( false ); end );
 Events.SerialEventExitCityScreen.Add( function() HighlightAllMarks( true ); end );
 
--- Ctrl+K goes down: remember the tile. K comes up (Ctrl may already be released): same tile -> TapTile, another
+-- G goes down: remember the tile. G comes up: same tile -> TapTile, another
 -- tile -> DrawArrow. Holding the key repeats KeyDown; only the first one starts the drag. If a KeyUp is ever missed
--- (focus lost while K was held), the next press only ends the old drag, and the press after that works normally.
+-- (focus lost while G was held), the next press only ends the old drag, and the press after that works normally.
 local function InputHandler( uiMsg, wParam, lParam )
-	if wParam ~= Keys.K then
+	if wParam ~= Keys.G then
 		return false;
 	end
 	if uiMsg == KeyEvents.KeyUp then
@@ -765,7 +765,8 @@ local function InputHandler( uiMsg, wParam, lParam )
 		end
 		return false;
 	end
-	if uiMsg == KeyEvents.KeyDown and UIManager:GetControl() and not UIManager:GetAlt() and not UIManager:GetShift() then
+	-- Plain G only: Ctrl+G is the grid toggle (InGame.lua)
+	if uiMsg == KeyEvents.KeyDown and not UIManager:GetControl() and not UIManager:GetAlt() and not UIManager:GetShift() then
 		if not bKeyHeld then
 			bKeyHeld = true;
 			pDragStart = Map.GetPlot( UI.GetMouseOverHex() );
@@ -776,7 +777,7 @@ local function InputHandler( uiMsg, wParam, lParam )
 end
 ContextPtr:SetInputHandler( InputHandler );
 
--- While K is held, the preview arrow follows the mouse from tile to tile.
+-- While G is held, the preview arrow follows the mouse from tile to tile.
 ContextPtr:SetUpdate( function()
 	if not bKeyHeld or pDragStart == nil then
 		return;
