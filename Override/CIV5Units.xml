@@ -98330,7 +98330,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>80</Cost>
+			<Cost>120</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -98425,9 +98425,9 @@ Fruitstrike
 			<ExtraLeagueVotes>0</ExtraLeagueVotes>
 			<CityWall>false</CityWall>
 			<DisplayPosition>1</DisplayPosition>
-			<PortraitIndex>33</PortraitIndex>
+			<PortraitIndex>3</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<IconAtlas>WALES_ATLAS</IconAtlas>
 			<ArtInfoCulturalVariation>true</ArtInfoCulturalVariation>
 			<ArtInfoEraVariation>false</ArtInfoEraVariation>
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
@@ -98564,7 +98564,7 @@ Fruitstrike
 			<DisplayPosition>0</DisplayPosition>
 			<PortraitIndex>3</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<IconAtlas>CIV_COLOR_ATLAS_ALLENDE</IconAtlas>
 			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
 			<ArtInfoEraVariation>false</ArtInfoEraVariation>
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
@@ -322239,7 +322239,7 @@ Fruitstrike
 	<!-- Croatia (Josip Jelačić). Unique ability Catholic Followers: Trait_YieldChangesInCitiesWithReligion pays a
 	     city while its religious majority is a founded religion, anyone's (CvCity::GetReligionTraitYield), and
 	     Traits.FreeCapitalBuildingOnReligion gives the capital a free Cathedral when it goes from no religion to one
-	     (CvCityReligions::CityConvertsReligion). Utvrda: the Castle row at half the Cost (80), at Civil Service, plus
+	     (CvCityReligions::CityConvertsReligion). Utvrda: the Castle row at Cost 120 (80 on Quick, the Castle 160), at Civil Service, plus
 	     Building_NearbyHillYieldChanges (worked Hills on or next to the city), Building_RiverCityYieldChanges (city on
 	     a river), Building_CoastalCityYieldChanges (coastal city, the Harbor rule) and +10% toward Mounted units.
 	     Tvornica: the Factory row with LocalPopulationChange -1, FoodKept 10 and Building_YieldChangesPerGrowth
