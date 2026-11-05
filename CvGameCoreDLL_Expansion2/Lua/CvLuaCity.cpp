@@ -376,6 +376,7 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetBorderTraitYield);
 	Method(GetGoldSpentTraitYield);
 	Method(GetRoadConnectionTraitYield);
+	Method(GetReligionTraitYield);
 	Method(ChangeBaseYieldRateFromReligion);
 
 	Method(GetYieldPerPopTimes100);
@@ -2978,6 +2979,13 @@ int CvLuaCity::lGetGoldSpentTraitYield(lua_State* L)
 int CvLuaCity::lGetRoadConnectionTraitYield(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetRoadConnectionTraitYield);
+}
+
+//------------------------------------------------------------------------------
+//int GetReligionTraitYield(YieldTypes eYield); yield from the owner's trait while the city follows a religion (Croatia)
+int CvLuaCity::lGetReligionTraitYield(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetReligionTraitYield);
 }
 
 //------------------------------------------------------------------------------

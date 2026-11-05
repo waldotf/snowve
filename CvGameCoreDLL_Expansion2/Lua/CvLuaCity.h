@@ -378,6 +378,7 @@ protected:
 	static int lGetBorderTraitYield(lua_State* L);
 	static int lGetGoldSpentTraitYield(lua_State* L);
 	static int lGetRoadConnectionTraitYield(lua_State* L);
+	static int lGetReligionTraitYield(lua_State* L);
 	static int lChangeBaseYieldRateFromReligion(lua_State* L);
 
 	static int lGetYieldPerPopTimes100(lua_State* L);
