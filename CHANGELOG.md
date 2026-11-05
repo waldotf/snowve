@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 8.5.3-B3.7
+
 ### New civilization: Sim City (A tier)
 
 Not yet tested in a live game.
@@ -17,8 +19,6 @@ Not yet tested in a live game.
 - Special characters display correctly again in about 580 game texts, such as Jönköping, Die Walküre and typographic quotes and dashes. Since 8.5.3-B3.4 they appeared garbled (for example JÃ¶nkÃ¶ping) because the texts were stored double-encoded.
 
 Not yet tested in a live game.
-
-## 8.5.3-B3.7
 
 ### Policy finishers
 
