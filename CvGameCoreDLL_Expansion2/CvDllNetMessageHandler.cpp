@@ -942,6 +942,14 @@ void CvDllNetMessageHandler::ResponseResearch(PlayerTypes ePlayer, TechTypes eTe
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseResearch(PlayerTypes ePlayer, TechTypes eTech, int iDiscover, PlayerTypes ePlayerToStealFrom, bool bShift)
 {
+	// A research message for a slot with no valid player or civilization (SNOWVE-HQ) crashed in
+	// CanEverResearch: getCivilizationInfo() only asserts on a NULL civ, then dereferences it.
+	// Every client checks the same game state, so dropping the message cannot desync.
+	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS || GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()) == NULL)
+	{
+		return;
+	}
+
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvTeam& kTeam = GET_TEAM(kPlayer.getTeam());
 
