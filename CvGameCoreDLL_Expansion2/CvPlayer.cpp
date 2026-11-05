@@ -61,8 +61,10 @@
 // CvPlayer Version History
 // Version 1 
 //	 * CvPlayer save version reset for expansion pack 2.
+// Version 19
+//	 * Fighting Ability counters (m_iFightingKillValue ... m_iFightingHealed), appended at the end.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 18;
+const int g_CurrentCvPlayerVersion = 19;
 
 //Simply empty check utility.
 bool isEmpty(const char* szString)
@@ -179,6 +181,11 @@ CvPlayer::CvPlayer() :
 	, m_iNumChops(0)
 	, m_iNumTimesOpenedDemographics(0)
 	, m_iUnitsDamageHealed(0)
+	, m_iFightingKillValue(0)
+	, m_iFightingLossValue(0)
+	, m_iFightingDamageDealt(0)
+	, m_iFightingDamageTaken(0)
+	, m_iFightingHealed(0)
 	, m_iTurnsStagnated(0)
 	, m_iGoldSpentBuys(0)
 	, m_iGoldSpentUpgrades(0)
@@ -866,6 +873,11 @@ void CvPlayer::uninit()
 	m_iNumChops = 0;
 	m_iNumTimesOpenedDemographics = 0;
 	m_iUnitsDamageHealed = 0;
+	m_iFightingKillValue = 0;
+	m_iFightingLossValue = 0;
+	m_iFightingDamageDealt = 0;
+	m_iFightingDamageTaken = 0;
+	m_iFightingHealed = 0;
 	m_iTurnsStagnated = 0;
 	m_iGoldSpentBuys = 0;
 	m_iGoldSpentUpgrades = 0;
@@ -9432,6 +9444,59 @@ int CvPlayer::GetUnitsDamageHealed() const
 void CvPlayer::ChangeUnitsDamageHealed(int iChange)
 {
 	m_iUnitsDamageHealed += iChange;
+}
+
+//	--------------------------------------------------------------------------------
+// Fighting Ability (replay graph, ported from skirm 8.4.3, whose DLL source is not in this repo; the formula was
+// read from its compiled DLL). Every amount is weighted by the unit involved (CvUnit::GetFightingValue): a kill or
+// loss adds the unit's value, damage dealt/taken and healing add 10000 * HP / value. Damage to a city adds
+// 10000 * HP / (50 * its strength value). Barbarians count on neither side.
+void CvPlayer::ChangeFightingKillValue(int iChange)
+{
+	m_iFightingKillValue += iChange;
+}
+
+void CvPlayer::ChangeFightingLossValue(int iChange)
+{
+	m_iFightingLossValue += iChange;
+}
+
+void CvPlayer::ChangeFightingDamageDealt(int iChange)
+{
+	m_iFightingDamageDealt += iChange;
+}
+
+void CvPlayer::ChangeFightingDamageTaken(int iChange)
+{
+	m_iFightingDamageTaken += iChange;
+}
+
+void CvPlayer::ChangeFightingHealed(int iChange)
+{
+	m_iFightingHealed += iChange;
+}
+
+/// eAttacker's unit did iDamage to pCity, which this player owns
+void CvPlayer::RecordFightingCityDamage(const CvCity* pCity, int iDamage, PlayerTypes eAttacker)
+{
+	if(pCity == NULL || iDamage <= 0 || isBarbarian() || eAttacker == NO_PLAYER || eAttacker == BARBARIAN_PLAYER || !GET_PLAYER(eAttacker).isAlive())
+	{
+		return;
+	}
+
+	const int iWeighted = iDamage * 10000 / std::max(1, pCity->getStrengthValue() * 50);
+	GET_PLAYER(eAttacker).ChangeFightingDamageDealt(iWeighted);
+	ChangeFightingDamageTaken(iWeighted);
+}
+
+/// -100 to 100: 50% kills vs losses, 30% damage dealt vs taken, 20% healing vs damage taken, each as
+/// 100 * (a - b) / (a + b) (0 while a + b is 0). Integer math rounding toward zero, as skirm's.
+int CvPlayer::GetFightingAbility() const
+{
+	const int iKills = (m_iFightingKillValue + m_iFightingLossValue > 0) ? 100 * (m_iFightingKillValue - m_iFightingLossValue) / (m_iFightingKillValue + m_iFightingLossValue) : 0;
+	const int iDamage = (m_iFightingDamageDealt + m_iFightingDamageTaken > 0) ? 100 * (m_iFightingDamageDealt - m_iFightingDamageTaken) / (m_iFightingDamageDealt + m_iFightingDamageTaken) : 0;
+	const int iHealing = (m_iFightingHealed + m_iFightingDamageTaken > 0) ? 100 * (m_iFightingHealed - m_iFightingDamageTaken) / (m_iFightingHealed + m_iFightingDamageTaken) : 0;
+	return (50 * iKills + 30 * iDamage + 20 * iHealing) / 100;
 }
 
 int CvPlayer::GetTurnsStagnated() const
@@ -24681,6 +24746,15 @@ void CvPlayer::Read(FDataStream& kStream)
 			kStream >> m_aiGreatWriterCultureBoostExpiry[iI];
 		}
 	}
+
+	if(uiVersion >= 19)
+	{
+		kStream >> m_iFightingKillValue;
+		kStream >> m_iFightingLossValue;
+		kStream >> m_iFightingDamageDealt;
+		kStream >> m_iFightingDamageTaken;
+		kStream >> m_iFightingHealed;
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -25170,6 +25244,12 @@ void CvPlayer::Write(FDataStream& kStream) const
 	{
 		kStream << m_aiGreatWriterCultureBoostExpiry[ui];
 	}
+
+	kStream << m_iFightingKillValue;
+	kStream << m_iFightingLossValue;
+	kStream << m_iFightingDamageDealt;
+	kStream << m_iFightingDamageTaken;
+	kStream << m_iFightingHealed;
 }
 
 //	--------------------------------------------------------------------------------
@@ -27409,6 +27489,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS"), iGameTurn, GetNumTimesOpenedDemographics());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_UNITSDAMAGEHEALED"), iGameTurn, GetUnitsDamageHealed());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FIGHTINGABILITY"), iGameTurn, GetFightingAbility());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNSSTAGNATED"), iGameTurn, GetTurnsStagnated());
 

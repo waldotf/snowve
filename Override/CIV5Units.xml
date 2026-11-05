@@ -248515,7 +248515,7 @@ Fruitstrike
 			<Type>REPLAYDATASET_HAPPINESSGROUP</Type>
 			<Description>TXT_KEY_REPLAY_DATA_HAPPINESSGROUP</Description>
 		</Row>
-		<!-- Combat graph: the Replay Viewer picks damage, healing, kills or losses in a second pulldown -->
+		<!-- Combat graph: the Replay Viewer picks damage, healing, kills, losses or Fighting Ability in a second pulldown -->
 		<Row>
 			<ID>103</ID>
 			<Type>REPLAYDATASET_COMBATGROUP</Type>
@@ -248535,6 +248535,12 @@ Fruitstrike
 			<ID>106</ID>
 			<Type>REPLAYDATASET_GOLDGROUP</Type>
 			<Description>TXT_KEY_REPLAY_DATA_GOLDGROUP</Description>
+		</Row>
+		<!-- Fighting Ability (from skirm), -100 to 100, shown in the Combat graph; see CvPlayer::GetFightingAbility -->
+		<Row>
+			<ID>107</ID>
+			<Type>REPLAYDATASET_FIGHTINGABILITY</Type>
+			<Description>TXT_KEY_REPLAY_DATA_FIGHTINGABILITY</Description>
 		</Row>
 	</ReplayDataSets>
 

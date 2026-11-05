@@ -120585,6 +120585,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Gold [ICON_GOLD]
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_FIGHTINGABILITY">
+			<Text>
+				Fighting Ability
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GREATPEOPLEGROUP">
 			<Text>
 				Great People [ICON_GREAT_PEOPLE]
