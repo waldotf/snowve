@@ -56,7 +56,7 @@ These three files tell players what is in the game: each civilization's leader, 
 
 - Word the effect like the in-game text (the help text in `Override/CIV5Units_Mongol.xml`), converted to the file's style: `[ICON_*]` tags become the `<img alt="...">` tags the file already uses, other markup (`[COLOR_*]`, `[NEWLINE]`) is removed.
 - Keep each file's layout. Civilizations: alphabetical, each with a Table of Contents link (GitHub anchor), and `(Replaces: X)` on unique units, buildings and improvements. Policies: under the branch, with the `(POLICY_X)` type and, for tenets, `(Tier N)` from `Level`. Religion: under its kind (Pantheon, Follower, Founder, Enhancer, Reformation), heading `#### **Name** (BELIEF_X)`; follower buildings list the Faith cost on Quick speed as the game shows it (`FaithCost` * 67 / 100, rounded down to a multiple of 10).
-- If the change needs the DLL rebuild, say so in the entry (see Rite of Spring in Religion.md).
+- Don't put build notes ("needs the DLL rebuilt", "CI builds it") in these files: they are easy to forget and go stale. That belongs in the commit message.
 - To re-audit: after the game has loaded the mod once, the cache folder (`Documents/My Games/Sid Meier's Civilization 5/cache`) holds `Civ5DebugDatabase.db` (all tables as the game sees them) and `Localization-Merged.db` (texts, table `LocalizedText`). Compare the docs against those, and against the repo for anything changed since the last game start.
 
 ## Working with new wonder/unit art (DDS pipeline)
