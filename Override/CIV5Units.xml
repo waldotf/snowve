@@ -273579,6 +273579,17 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_PATRO_ENGINEER</DefaultUnit>
 		</Row>
+		<!-- City of God's free Great Prophet: it can spread or build a Holy Site, not found or enhance -->
+		<Row>
+			<ID>118</ID>
+			<Type>UNITCLASS_COG_PROPHET</Type>
+			<Description>TXT_KEY_UNIT_GREAT_PROPHET</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<InstanceCostModifier>0</InstanceCostModifier>
+			<DefaultUnit>UNIT_COG_PROPHET</DefaultUnit>
+		</Row>
 		<Row> 
 			<ID>108</ID> 
 			<Type>UNITCLASS_SWISS_REISLAUFER</Type> 
@@ -274472,6 +274483,11 @@ Fruitstrike
 			<FirstSelectionSound>AS2D_BUILD_UNIT</FirstSelectionSound>
 		</Row>
 		<Row>
+			<UnitType>UNIT_COG_PROPHET</UnitType>
+			<SelectionSound>AS2D_BUILD_UNIT</SelectionSound>
+			<FirstSelectionSound>AS2D_BUILD_UNIT</FirstSelectionSound>
+		</Row>
+		<Row>
 			<UnitType>UNIT_TRIPLANE</UnitType>
 			<SelectionSound>AS2D_SELECT_FIGHTER</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_FIGHTER</FirstSelectionSound>
@@ -274720,6 +274736,10 @@ Fruitstrike
 			<UnitType>UNIT_PROPHET</UnitType>
 		</Row>
 		<Row>
+			<PromotionType>PROMOTION_MAORI_CIVILIAN</PromotionType>
+			<UnitType>UNIT_COG_PROPHET</UnitType>
+		</Row>
+		<Row>
 			<PromotionType>PROMOTION_VIETNAM_CIVILIAN</PromotionType>
 			<UnitType>UNIT_WORKER</UnitType>
 		</Row>
@@ -274770,6 +274790,10 @@ Fruitstrike
 		<Row>
 			<PromotionType>PROMOTION_VIETNAM_CIVILIAN</PromotionType>
 			<UnitType>UNIT_PROPHET</UnitType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_VIETNAM_CIVILIAN</PromotionType>
+			<UnitType>UNIT_COG_PROPHET</UnitType>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_VIETNAM_CIVILIAN</PromotionType>
@@ -274826,6 +274850,10 @@ Fruitstrike
 		<Row>
 			<PromotionType>PROMOTION_TUNDRA_DOUBLE_MOVE_CIVILIAN</PromotionType>
 			<UnitType>UNIT_PROPHET</UnitType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_TUNDRA_DOUBLE_MOVE_CIVILIAN</PromotionType>
+			<UnitType>UNIT_COG_PROPHET</UnitType>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_TUNDRA_DOUBLE_MOVE_CIVILIAN</PromotionType>
@@ -278921,6 +278949,10 @@ Fruitstrike
 			<UnitAIType>UNITAI_PROPHET</UnitAIType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_COG_PROPHET</UnitType>
+			<UnitAIType>UNITAI_PROPHET</UnitAIType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_MISSIONARY</UnitType>
 			<UnitAIType>UNITAI_MISSIONARY</UnitAIType>
 		</Row>
@@ -279772,6 +279804,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_PROPHET</UnitType>
+			<BuildType>BUILD_HOLY_SITE</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_COG_PROPHET</UnitType>
 			<BuildType>BUILD_HOLY_SITE</BuildType>
 		</Row>
 		<Row>
@@ -284877,7 +284913,15 @@ Fruitstrike
 			<PromotionType>PROMOTION_RIVAL_TERRITORY</PromotionType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_COG_PROPHET</UnitType>
+			<PromotionType>PROMOTION_RIVAL_TERRITORY</PromotionType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_PROPHET</UnitType>
+			<PromotionType>PROMOTION_SIGHT_PENALTY</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_COG_PROPHET</UnitType>
 			<PromotionType>PROMOTION_SIGHT_PENALTY</PromotionType>
 		</Row>
 		<Row>
@@ -310530,6 +310574,96 @@ Fruitstrike
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
+		<!-- City of God's free Great Prophet (UI/prophetreplace.lua): the Great Prophet with FoundReligion off, so it can
+		     spread the religion or build a Holy Site but not found or enhance one. Capture keeps it this unit. -->
+		<Row>
+			<ID>291</ID>
+			<Type>UNIT_COG_PROPHET</Type>
+			<Description>TXT_KEY_UNIT_GREAT_PROPHET_COG</Description>
+			<Civilopedia>TXT_KEY_CIV5_GREATPROPHETS_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_GREAT_PROPHET_COG_STRATEGY</Strategy>
+			<Combat>0</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>-1</Cost>
+			<FaithCost>0</FaithCost>
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>4</Moves>
+			<Immobile>false</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_COG_PROPHET</Class>
+			<Special>SPECIALUNIT_PEOPLE</Special>
+			<Capture>UNITCLASS_COG_PROPHET</Capture>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority>
+			<DefaultUnitAI>UNITAI_PROPHET</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>false</MilitarySupport>
+			<MilitaryProduction>false</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>false</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>-1</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>1</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>true</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>4</ReligionSpreads>
+			<ReligiousStrength>1000</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>0</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>0</XPValueAttack>
+			<XPValueDefense>0</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_GREAT_PROPHET</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>GREAT_PERSON</MoveRate>
+			<UnitFlagIconOffset>16</UnitFlagIconOffset>
+			<PortraitIndex>16</PortraitIndex>
+			<IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas>
+			<UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
 		<Delete Type="UNIT_OTTOMAN_SIPAHI" />
 		<Delete Type="UNIT_ENGLISH_SHIPOFTHELINE" />
 		<Delete Type="UNIT_MONGOLIAN_KESHIK" />
@@ -314893,6 +315027,10 @@ Fruitstrike
 		<Row>
 			<PromotionType>PROMOTION_CIVIL_MOVES</PromotionType>
 			<UnitType>UNIT_PROPHET</UnitType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_CIVIL_MOVES</PromotionType>
+			<UnitType>UNIT_COG_PROPHET</UnitType>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_CIVIL_MOVES</PromotionType>

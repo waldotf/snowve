@@ -11,7 +11,7 @@ function VaticanGreatLeachTrait(playerID, unitID)
         for otherPlayerID, otherPlayer in pairs(Players) do
             if otherPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_VATICAN"] and otherPlayer:GetTeam() == player:GetTeam() then
                 local buildingType = nil
-                if unitID == GameInfoTypes["UNIT_PROPHET"] then
+                if unitID == GameInfoTypes["UNIT_PROPHET"] or unitID == GameInfoTypes["UNIT_COG_PROPHET"] then
                     buildingType = "BUILDING_VATICAN_TRAIT_PROPHET"
                 elseif unitID == GameInfoTypes["UNIT_SCIENTIST"] then
                     buildingType = "BUILDING_VATICAN_TRAIT_SCIENTIST"

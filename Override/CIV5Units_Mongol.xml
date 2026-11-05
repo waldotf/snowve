@@ -141,6 +141,16 @@
 			The Patronage Great Engineer, from Scholasticism and Consulates, can only build a Manufactory. Unlike a true Great Engineer it cannot hurry production.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_UNIT_GREAT_PROPHET_COG">
+		<Text>
+			Great Prophet (City of God)
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_GREAT_PROPHET_COG_STRATEGY">
+		<Text>
+			The free Great Prophet from City of God can spread your religion or build a Holy Site. Unlike a true Great Prophet it cannot found or enhance a religion.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_EDIT_MODE"> 
 		<Text>
 			[COLOR_YIELD_GOLD]Press any key...
@@ -143521,7 +143531,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources. +1 [ICON_CULTURE] Culture from Cities</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD" >
-			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold. Grants a free [ICON_GREAT_PROPHET] Great Prophet if picked as a Reformation belief, and Prophets are generated 25% faster.</Text>
+			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold. Grants a free [ICON_GREAT_PROPHET] Great Prophet and Prophets are generated 25% faster.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD"> 
 			<Text>
