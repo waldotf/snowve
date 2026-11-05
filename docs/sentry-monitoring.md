@@ -164,6 +164,20 @@ debug ID.
   - `Sync check ran while the game core was executing` (warning, counter
     `sync.concurrent_with_game_core`) -- would mean the unlocked unit/plot/player sync sets race unit
     creation and deletion.
+- **Player sub-object links** -- `Player sub-object no longer points back to its player` (error). Every
+  sub-object a `CvPlayer` owns is linked back to it (`m_pPlayer`) by the Init calls in `CvPlayer::reset`,
+  and nothing clears that link during a game, so a broken one means memory damage. SNOWVE-HQ was one:
+  `CvPlayerTechs::m_pPlayer` was NULL when a research message reached `CanEverResearch`.
+  `CvPlayer::CheckSubObjectLinks` checks 14 links (the ten sub-objects with a defined `GetPlayer()`, the
+  four with a public `m_pPlayer`; `CvReligionAI::GetPlayer()` is declared but never defined) and the
+  player's own ID, reading through SEH so a garbage pointer gives a report rather than a crash. It runs
+  for every ever-alive player at the start of `CvGame::doTurn` (tag `check=turn_start`) and on every
+  research message (`check=research_message`), which `ResponseResearch` drops when the techs link is
+  broken. Dropping it trades the crash for a desync, since only the damaged PC drops it. Tags `player`,
+  `turn`, `bad_fields`, `first_bad`; `extra.links` lists every field with the object and link addresses
+  and, for a bad one, what the link holds (`null`, `player_N`, `other`, `unreadable`, `no_object`), so
+  several fields bad at once reads as a block overwrite. One event per newly bad field per player per
+  DLL load. Per-client, so no host gating.
 - **Upgrades** -- every upgrade leaves a `unit.upgrade` breadcrumb (`OLD -> NEW`) and bumps a counter, so
   a crash or report after a mass-upgrade turn shows the burst.
 

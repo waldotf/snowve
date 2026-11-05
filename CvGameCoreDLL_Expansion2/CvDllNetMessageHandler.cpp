@@ -942,10 +942,16 @@ void CvDllNetMessageHandler::ResponseResearch(PlayerTypes ePlayer, TechTypes eTe
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseResearch(PlayerTypes ePlayer, TechTypes eTech, int iDiscover, PlayerTypes ePlayerToStealFrom, bool bShift)
 {
-	// A research message for a slot with no valid player or civilization (SNOWVE-HQ) crashed in
-	// CanEverResearch: getCivilizationInfo() only asserts on a NULL civ, then dereferences it.
-	// Every client checks the same game state, so dropping the message cannot desync.
-	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS || GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()) == NULL)
+	// SNOWVE-HQ crashed below, in CanEverResearch, because this player's CvPlayerTechs no longer pointed
+	// back to the player (its m_pPlayer was NULL). Nothing sets that link to NULL during a game, so it is
+	// memory damage on this PC, not a bad message; CheckSubObjectLinks reports it to Sentry. Dropping the
+	// message keeps this PC from crashing, but only this PC drops it, so the crash becomes a desync.
+	// (The civilization check that was here first never saw this case: the pregame civ stays valid.)
+	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
+	{
+		return;
+	}
+	if(GET_PLAYER(ePlayer).CheckSubObjectLinks(ePlayer, true) & CvPlayer::SUBOBJECT_LINK_PLAYERTECHS)
 	{
 		return;
 	}

@@ -1664,6 +1664,15 @@ public:
 	CvPlayerTrade* GetTrade() const;
 	CvTradeAI* GetTradeAI() const;
 	CvLeagueAI* GetLeagueAI() const;
+
+	// SNOWVE: the sub-object links that no longer point back to this player (0 = all fine), reporting
+	// newly damaged ones to Sentry. eSlot is this player's index in the player array. See CvPlayer.cpp.
+	enum
+	{
+		SUBOBJECT_LINK_ID = 1 << 0,			// GetID() != eSlot
+		SUBOBJECT_LINK_PLAYERTECHS = 1 << 1	// GetPlayerTechs()->GetPlayer() != this
+	};
+	unsigned int CheckSubObjectLinks(PlayerTypes eSlot, bool bFromResearchMessage);
 	CvNotifications* GetNotifications() const;
 	CvDiplomacyRequests* GetDiplomacyRequests() const;
 	bool HasActiveDiplomacyRequests() const;

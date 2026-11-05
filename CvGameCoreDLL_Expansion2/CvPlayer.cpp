@@ -53,6 +53,7 @@
 #include "CvDllCity.h"
 #include "CvGoodyHuts.h"
 #include "CvVotingClasses.h"
+#include "CvSentry.h"
 // Include this after all other headers.
 #define LINT_WARNINGS_ONLY
 #include "LintFree.h"
@@ -27559,3 +27560,199 @@ void CvPlayer::SetNumUnitClassesBeingBuilt(UnitTypes eUnitType, int iNum)
 	m_paiUnitClassesBeingBuilt.setAt(eUnitType, iNum);
 }
 
+//------------------------------------------------------------------------------
+// Player sub-object links (SNOWVE-HQ)
+//
+// Each sub-object a CvPlayer owns (techs, policies, the AIs, ...) is built in the constructor with its
+// m_pPlayer set to NULL, and linked back to this player by the Init calls in reset(), which run for every
+// slot from CvPlayer::init and again from CvPlayer::Read. Nothing clears or reassigns a link during a
+// game, so a link that no longer points back to its player means that memory was overwritten or freed.
+// SNOWVE-HQ was that: CvPlayerTechs::m_pPlayer was NULL when a research message reached
+// CanEverResearch. The damage is on one PC only, so it desyncs too; reporting it when it is first seen,
+// rather than when something crashes on it, is meant to tie it to the resyncs.
+//
+// Checked: the ten sub-objects with a defined GetPlayer() and the four whose m_pPlayer is public.
+// CvReligionAI::GetPlayer() is declared but never defined (a link error if called), and the others keep
+// m_pPlayer private with no accessor, so they are left out.
+//------------------------------------------------------------------------------
+namespace
+{
+struct SubObjectLink
+{
+	const char* szName;
+	const void* pObject;
+	const CvPlayer* pLink;
+	bool bReadable;
+};
+
+// The reads go through SEH, so a sub-object pointer that is itself garbage gives a report instead of a
+// crash inside the check. No objects with destructors in these two (C4509), as in CvSentry.cpp.
+template<class T>
+const CvPlayer* ReadSubObjectLinkViaGetter(T* pObject, bool& bReadable)
+{
+	__try
+	{
+		return pObject->GetPlayer();
+	}
+	__except(EXCEPTION_EXECUTE_HANDLER)
+	{
+		bReadable = false;
+		return NULL;
+	}
+}
+
+template<class T>
+const CvPlayer* ReadSubObjectLinkViaMember(T* pObject, bool& bReadable)
+{
+	__try
+	{
+		return pObject->m_pPlayer;
+	}
+	__except(EXCEPTION_EXECUTE_HANDLER)
+	{
+		bReadable = false;
+		return NULL;
+	}
+}
+
+template<class T>
+void AddSubObjectLinkViaGetter(SubObjectLink* aLinks, int& iNumLinks, const char* szName, T* pObject)
+{
+	SubObjectLink& kLink = aLinks[iNumLinks++];
+	kLink.szName = szName;
+	kLink.pObject = pObject;
+	kLink.bReadable = true;
+	kLink.pLink = pObject ? ReadSubObjectLinkViaGetter(pObject, kLink.bReadable) : NULL;
+}
+
+template<class T>
+void AddSubObjectLinkViaMember(SubObjectLink* aLinks, int& iNumLinks, const char* szName, T* pObject)
+{
+	SubObjectLink& kLink = aLinks[iNumLinks++];
+	kLink.szName = szName;
+	kLink.pObject = pObject;
+	kLink.bReadable = true;
+	kLink.pLink = pObject ? ReadSubObjectLinkViaMember(pObject, kLink.bReadable) : NULL;
+}
+
+const int NUM_SUBOBJECT_LINKS = 14;
+
+// Bits already reported, per caller (0 = turn start, 1 = research message) and player: one event per
+// newly damaged field per DLL load, not one every turn.
+unsigned int s_aauiSubObjectLinksReported[2][MAX_PLAYERS];
+}
+
+unsigned int CvPlayer::CheckSubObjectLinks(PlayerTypes eSlot, bool bFromResearchMessage)
+{
+	if(eSlot < 0 || eSlot >= MAX_PLAYERS)
+	{
+		return SUBOBJECT_LINK_ID;
+	}
+
+	// aLinks[i] is bit (1 << (i + 1)), so PlayerTechs has to stay first (SUBOBJECT_LINK_PLAYERTECHS).
+	SubObjectLink aLinks[NUM_SUBOBJECT_LINKS];
+	int iNumLinks = 0;
+	AddSubObjectLinkViaGetter(aLinks, iNumLinks, "PlayerTechs", m_pPlayerTechs);
+	AddSubObjectLinkViaGetter(aLinks, iNumLinks, "PlayerPolicies", m_pPlayerPolicies);
+	AddSubObjectLinkViaGetter(aLinks, iNumLinks, "EconomicAI", m_pEconomicAI);
+	AddSubObjectLinkViaGetter(aLinks, iNumLinks, "MilitaryAI", m_pMilitaryAI);
+	AddSubObjectLinkViaGetter(aLinks, iNumLinks, "CitySpecializationAI", m_pCitySpecializationAI);
+	AddSubObjectLinkViaGetter(aLinks, iNumLinks, "GrandStrategyAI", m_pGrandStrategyAI);
+	AddSubObjectLinkViaGetter(aLinks, iNumLinks, "DiplomacyAI", m_pDiplomacyAI);
+	AddSubObjectLinkViaGetter(aLinks, iNumLinks, "MinorCivAI", m_pMinorCivAI);
+	AddSubObjectLinkViaGetter(aLinks, iNumLinks, "DealAI", m_pDealAI);
+	AddSubObjectLinkViaGetter(aLinks, iNumLinks, "LeagueAI", m_pLeagueAI);
+	AddSubObjectLinkViaMember(aLinks, iNumLinks, "CityConnections", m_pCityConnections);
+	AddSubObjectLinkViaMember(aLinks, iNumLinks, "EspionageAI", m_pEspionageAI);
+	AddSubObjectLinkViaMember(aLinks, iNumLinks, "Trade", m_pTrade);
+	AddSubObjectLinkViaMember(aLinks, iNumLinks, "TradeAI", m_pTradeAI);
+	CvAssert(iNumLinks == NUM_SUBOBJECT_LINKS);
+
+	unsigned int uiBad = 0;
+	if(GetID() != eSlot)
+	{
+		uiBad |= SUBOBJECT_LINK_ID;
+	}
+	for(int i = 0; i < iNumLinks; i++)
+	{
+		if(aLinks[i].pObject == NULL || !aLinks[i].bReadable || aLinks[i].pLink != this)
+		{
+			uiBad |= (1u << (i + 1));
+		}
+	}
+
+	unsigned int& uiReported = s_aauiSubObjectLinksReported[bFromResearchMessage ? 1 : 0][eSlot];
+	if((uiBad & ~uiReported) == 0)
+	{
+		return uiBad;
+	}
+	uiReported |= uiBad;
+
+	// One event listing every field, good and bad: several bad at once points to a block overwrite
+	// rather than one stray store. "problem" says what the link holds instead of this player.
+	int iNumBad = (uiBad & SUBOBJECT_LINK_ID) ? 1 : 0;
+	const char* szFirstBad = (uiBad & SUBOBJECT_LINK_ID) ? "ID" : NULL;
+	std::ostringstream ossExtra;
+	ossExtra << "{\"player\":" << (int)eSlot
+	         << ",\"player_id\":" << (int)GetID()
+	         << ",\"player_address\":\"" << (const void*)this << "\""
+	         << ",\"alive\":" << (isAlive() ? "true" : "false")
+	         << ",\"links\":[";
+	for(int i = 0; i < iNumLinks; i++)
+	{
+		const SubObjectLink& kLink = aLinks[i];
+		const bool bOk = (uiBad & (1u << (i + 1))) == 0;
+		std::ostringstream ossProblem;
+		if(kLink.pObject == NULL)
+			ossProblem << "no_object";
+		else if(!kLink.bReadable)
+			ossProblem << "unreadable";
+		else if(kLink.pLink == NULL)
+			ossProblem << "null";
+		else if(kLink.pLink != this)
+		{
+			ossProblem << "other";
+			for(int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+			{
+				if(kLink.pLink == &GET_PLAYER((PlayerTypes)iPlayer))
+				{
+					ossProblem.str("");
+					ossProblem << "player_" << iPlayer;
+					break;
+				}
+			}
+		}
+		if(!bOk)
+		{
+			iNumBad++;
+			if(szFirstBad == NULL)
+				szFirstBad = kLink.szName;
+		}
+		ossExtra << (i > 0 ? "," : "")
+		         << "{\"field\":\"" << kLink.szName << "\",\"ok\":" << (bOk ? "true" : "false")
+		         << ",\"object\":\"" << kLink.pObject << "\",\"link\":\"" << (const void*)kLink.pLink << "\"";
+		if(!bOk)
+			ossExtra << ",\"problem\":\"" << ossProblem.str() << "\"";
+		ossExtra << "}";
+	}
+	ossExtra << "]}";
+
+	std::ostringstream ossPlayer, ossTurn, ossNumBad;
+	ossPlayer << (int)eSlot;
+	ossTurn << GC.getGame().getGameTurn();
+	ossNumBad << iNumBad;
+	const std::string strPlayer = ossPlayer.str();
+	const std::string strTurn = ossTurn.str();
+	const std::string strNumBad = ossNumBad.str();
+	const char* pTags[] = {
+		"check", bFromResearchMessage ? "research_message" : "turn_start",
+		"player", strPlayer.c_str(),
+		"turn", strTurn.c_str(),
+		"bad_fields", strNumBad.c_str(),
+		"first_bad", szFirstBad ? szFirstBad : "?",
+		NULL };
+	CvSentry::CaptureMessage("error", "Player sub-object no longer points back to its player", pTags,
+	                         ossExtra.str().c_str());
+
+	return uiBad;
+}
