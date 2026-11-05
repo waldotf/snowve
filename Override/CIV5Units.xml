@@ -318646,7 +318646,7 @@ Fruitstrike
 		</Row>
 	</IconTextureAtlases>
 
-	<!-- Anglican England (Henry VIII): see TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_DESC and TXT_KEY_BUILDING_CANTERBURY_HELP in CIV5Units_Mongol.xml. The Great Writer bonus is Traits.GreatWriterCultureBoost and GreatWriterCultureBoostTurns (CvPlayer::DoGreatWriterCultureBoost, applied in CvPlayer::GetJONSCultureCityModifier); the per-Temple cost is Building_ExtraCostPerBuildingClass (CvPlayer::getProductionNeeded). Removing Temples, the +3/+3 (BUILDING_ANGLICAN_DISSOLVED) and the Temple lock (BUILDING_ANGLICAN_NO_TEMPLE, via Building_LockedBuildingClasses) are set by UI/Civilizations/anglican.lua -->
+	<!-- Anglican England (Henry VIII): see TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_DESC and TXT_KEY_BUILDING_CANTERBURY_HELP in CIV5Units_Mongol.xml. The Great Writer bonus is Traits.GreatWriterCultureModifier (CvUnit::getGivePoliciesCulture); the per-Temple cost is Building_ExtraCostPerBuildingClass (CvPlayer::getProductionNeeded). Removing Temples, the +3/+3 (BUILDING_ANGLICAN_DISSOLVED) and the Temple lock (BUILDING_ANGLICAN_NO_TEMPLE, via Building_LockedBuildingClasses) are set by UI/Civilizations/anglican.lua -->
 
 	<Buildings>
 		<Row>
@@ -318926,8 +318926,7 @@ Fruitstrike
 			<Type>TRAIT_ANGLICAN_PRAYER_BOOK</Type>
 			<Description>TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_DESC</Description>
 			<ShortDescription>TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_SHORT_DESC</ShortDescription>
-			<GreatWriterCultureBoost>25</GreatWriterCultureBoost>
-			<GreatWriterCultureBoostTurns>5</GreatWriterCultureBoostTurns>
+			<GreatWriterCultureModifier>50</GreatWriterCultureModifier>
 		</Row>
 	</Traits>
 

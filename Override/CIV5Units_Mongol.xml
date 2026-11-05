@@ -144268,7 +144268,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1491 - 1547</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_DESC">
-		<Text>After using a Great Writer every one of your cities produces +25% [ICON_CULTURE] Culture for the next 5 turns; this stacks with additional bulbs.</Text>
+		<Text>Great Writers give 50% more [ICON_CULTURE] Culture when they write a Political Treatise, including Great Writers you are gifted.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_SHORT_DESC">
 		<Text>Book of Common Prayer</Text>

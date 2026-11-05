@@ -187,7 +187,7 @@ Unique Settler replacement. Only The United States may build it. Ignores terrain
 **Leader**: Henry VIII
 
 ### Unique Ability: Book of Common Prayer
-After using a Great Writer every one of your cities produces +25% Culture for the next 5 turns; this stacks with additional bulbs.
+Great Writers give 50% more Culture when they write a Political Treatise. This applies to Great Writers you were gifted as well as ones you generated.
 
 ### Unique Building
 
