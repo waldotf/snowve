@@ -393,6 +393,39 @@ move; Cancel (or Esc) drops it. From turn 1, or once a city exists, nothing chan
   Nothing goes to the network before Yes, so it cannot desync in multiplayer. Needs a DLL rebuild.
 - Text keys `TXT_KEY_SNOWVE_SETTLER_MOVE_*` in `Override/CIV5Units_Mongol.xml`.
 
+## Lobby patch check (UI/SnowvePatchCheck.lua, CvDllDatabaseUtility.cpp)
+
+The engine only checks the game's own version, so players on different Snowve patches could join and desync.
+`GetSnowvePatchFingerprint` (CvDllDatabaseUtility.cpp) hashes the files in the DLL's own folder that change what the
+game runs -- every `.xml`, `.lua`, `.sql` and `.dll`, skipping `.`-folders and the top-level `CvGameCoreDLL_Expansion2`,
+`tests`, `docs`, `ci`, `scripts` -- and `PerformDatabasePostProcessing` writes it into Defines as
+`SNOWVE_PATCH_FINGERPRINT` / `SNOWVE_PATCH_FILES` / `SNOWVE_PATCH_PARTS` (per top-level folder, `root` = the DLLs). So any
+pull, CI-rebuilt DLL or local edit changes it, whether or not `SNOWVE_VERSION` was bumped. CR bytes are dropped from
+text files, so a CRLF git checkout and an LF zip of the same commit agree; paths are lowercased and sorted.
+`python3 scripts/patch-fingerprint.py [folder]` prints the same values from a checkout (`--files` lists every file):
+keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.lua`, add it to both skip lists.
+
+- The front end has no `Game`, so the Lua reads the defines with `DB.Query`. Without them (a DLL older than the check)
+  stamps fall back to comparing `SNOWVE_VERSION`.
+- Stamps travel as lobby chat, `{SNV=version|fingerprint|files|parts}` and `{SNV?}` (ask everyone to announce);
+  `OnChat` in `UI/StagingRoom.lua` drops any line containing `{SNV`. No game state, nothing to desync.
+- Host: a player on another patch is named in chat for everyone; one who has not answered in 15 s (older Snowve,
+  other mod) likewise. A joiner's UI is frozen while it activates the DLC; one frozen longer than 15 s is removed
+  too (kept short on request; it was 45 s). 4 s after the chat line
+  (1 s for no answer) the host sends `{SNV!<playerID>|m}` (`|n` for no answer), and kicks 2 s after that if they
+  are still there. The ready countdown and `LaunchGame` wait for `SnowvePatch_IsLobbyVerified()`.
+- Client: checks only the host. Another patch, or the host's `{SNV!}` naming it -> "Version mismatch with host"
+  popup (both stamps, the folders that differ) and it leaves by itself, so it never sees the engine's "You were
+  kicked"; `OnAbandoned` skips its popup when `SnowvePatch_LeftForPatch()`. No answer from the host is only a
+  chat note. Clients on a patch older than the check still get "You were kicked".
+- Only for a new game's lobby: off in hot seat, for a loaded save (`PreGame.GetLoadFileName()` set, also checked
+  every update in case the host picks a save from the lobby) and once `PreGame.GameStarted()` (hot joins, the in-game
+  server screen). A joiner may not know the lobby is for a save, so the skipping host sends `{SNV-}` on entering, on
+  every connect and to every `{SNV?}`; a client that gets it from the host stops checking too.
+- `StagingRoom.lua`'s `OnUpdate` now runs whenever the screen is shown (`SetUpdate` in ShowHideHandler, not in
+  `StartCountdown`), and the countdown part returns early when `g_fCountdownTimer == -1`.
+- Texts `TXT_KEY_SNOWVE_PATCH_*` in `Override/CIV5Units_Mongol.xml`.
+
 ## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
 
 The Map button in `UI/MiniMapPanel.xml` is a plain `<Button Size="45.45" Texture=...>` with

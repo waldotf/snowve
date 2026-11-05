@@ -323,6 +323,50 @@
 			Cancel
 		</Text>
 	</Row>
+	<!-- Lobby patch check (UI/SnowvePatchCheck.lua, included by UI/StagingRoom.lua): the DLL hashes the mod's
+	     .xml/.lua/.sql/.dll files into the SNOWVE_PATCH_* defines; every player sends that stamp as hidden lobby chat.
+	     The host removes a player on another patch, or one who does not answer in 15 seconds, and the launch waits until
+	     every player is verified; a client on another patch than the host gets a popup saying what differs and leaves. -->
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_LOCAL">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Patch check:[ENDCOLOR] you are on {1_Stamp}.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_KICK_MISMATCH">
+		<Text>
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] {1_Name} is on {2_Theirs}, the host on {3_Host} (different: {4_Parts}). {1_Name} is removed from the lobby: update Snowve to the host's patch, restart Civilization V and join again.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_KICK_NO_REPLY">
+		<Text>
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] {1_Name} did not answer within {2_Num} seconds, so they are on a Snowve older than the patch check, or not on Snowve. {1_Name} is removed from the lobby: the host is on {3_Host}.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_HOST_NO_REPLY">
+		<Text>
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] the host did not answer within {1_Num} seconds. They may be on a Snowve older than the patch check; if your patches differ, the game will desync.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_LAUNCH_WAIT">
+		<Text>
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] waiting until every player is confirmed on the host's Snowve patch.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_MISMATCH_POPUP">
+		<Text>
+			Version mismatch with host[NEWLINE][NEWLINE]You are on a different Snowve patch from the host, and the game would desync.[NEWLINE][NEWLINE]You: {1_Yours}[NEWLINE]Host: {2_Host}[NEWLINE]Different: {3_Parts}[NEWLINE][NEWLINE]Update Snowve to the host's patch (or the host to yours), restart Civilization V and join again.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_NO_REPLY_POPUP">
+		<Text>
+			Version mismatch with host[NEWLINE][NEWLINE]Your game did not answer the host's Snowve patch check in time, so the host removed you from the lobby. If you are on the same patch as the host, join again.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_DIFF_UNKNOWN">
+		<Text>
+			not reported (a DLL older than the patch check)
+		</Text>
+	</Row>
 	<!-- City spot marks (UI/SnowveSettlePlans.lua): G on the tile under the mouse cycles its mark: a city spot for you,
 	     then for each teammate, then none; G on a mark a teammate set clears it. Teammates see a gold outline and the target's civ symbol, with the setter's
 	     symbol small in the corner when someone else set it. Holding G and dragging draws an arrow in the player's color;
