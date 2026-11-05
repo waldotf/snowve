@@ -14,6 +14,11 @@ This snowve repo is a collection of mods for the Civilization V game. Different 
 - `skirm`: a teamer variant modded and developed externally
 - `sleeping-mod` a high tempo ffa mod
 
+Version labels lag on `snowve-dev`, and that is expected: the `SNOWVE_VERSION` define and the
+`[COLOR_POSITIVE_TEXT]Snowve X.Y.Z[ENDCOLOR]` labels in `Override/CIV5Units_Mongol.xml` are bumped on the
+`snowve` branch at release (`scripts/create-release.sh`), so here they can be stale or disagree (8.1.1 labels
+beside an 8.4.0 define). Don't flag or fix them on `snowve-dev`.
+
 **All work happens on `snowve-dev`.** Check `git rev-parse --abbrev-ref HEAD` before the first
 edit, not at commit time -- by then the edits are already sitting in the wrong working tree. If
 HEAD is on any other branch, stop and say so instead of editing or committing; only the user
