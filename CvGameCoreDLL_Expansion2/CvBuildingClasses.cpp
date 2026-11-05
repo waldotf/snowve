@@ -173,6 +173,10 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_piSeaPlotYieldChange(NULL),
 	m_piRiverPlotYieldChange(NULL),
 	m_piLakePlotYieldChange(NULL),
+	m_piRiverCityYieldChange(NULL),
+	m_piCoastalCityYieldChange(NULL),
+	m_piNearbyHillYieldChange(NULL),
+	m_piYieldChangePerGrowth(NULL),
 	m_piSeaResourceYieldChange(NULL),
 	m_piYieldChange(NULL),
 	m_piYieldChangePerPop(NULL),
@@ -226,6 +230,10 @@ CvBuildingEntry::~CvBuildingEntry(void)
 	SAFE_DELETE_ARRAY(m_piSeaPlotYieldChange);
 	SAFE_DELETE_ARRAY(m_piRiverPlotYieldChange);
 	SAFE_DELETE_ARRAY(m_piLakePlotYieldChange);
+	SAFE_DELETE_ARRAY(m_piRiverCityYieldChange);
+	SAFE_DELETE_ARRAY(m_piCoastalCityYieldChange);
+	SAFE_DELETE_ARRAY(m_piNearbyHillYieldChange);
+	SAFE_DELETE_ARRAY(m_piYieldChangePerGrowth);
 	SAFE_DELETE_ARRAY(m_piSeaResourceYieldChange);
 	SAFE_DELETE_ARRAY(m_piYieldChange);
 	SAFE_DELETE_ARRAY(m_piYieldChangePerPop);
@@ -489,6 +497,10 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	kUtility.SetYields(m_piSeaPlotYieldChange, "Building_SeaPlotYieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piRiverPlotYieldChange, "Building_RiverPlotYieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piLakePlotYieldChange, "Building_LakePlotYieldChanges", "BuildingType", szBuildingType);
+	kUtility.SetYields(m_piRiverCityYieldChange, "Building_RiverCityYieldChanges", "BuildingType", szBuildingType);
+	kUtility.SetYields(m_piCoastalCityYieldChange, "Building_CoastalCityYieldChanges", "BuildingType", szBuildingType);
+	kUtility.SetYields(m_piNearbyHillYieldChange, "Building_NearbyHillYieldChanges", "BuildingType", szBuildingType);
+	kUtility.SetYields(m_piYieldChangePerGrowth, "Building_YieldChangesPerGrowth", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piSeaResourceYieldChange, "Building_SeaResourceYieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piYieldChange, "Building_YieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piYieldChangePerPop, "Building_YieldChangesPerPop", "BuildingType", szBuildingType);
@@ -1905,6 +1917,38 @@ int CvBuildingEntry::GetLakePlotYieldChange(int i) const
 int* CvBuildingEntry::GetLakePlotYieldChangeArray() const
 {
 	return m_piLakePlotYieldChange;
+}
+
+/// Flat yield change, only in a city on a river (Croatia's Utvrda)
+int CvBuildingEntry::GetRiverCityYieldChange(int i) const
+{
+	CvAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piRiverCityYieldChange ? m_piRiverCityYieldChange[i] : 0;
+}
+
+/// Flat yield change, only in a coastal city, by the same rule as a Harbor (Croatia's Utvrda)
+int CvBuildingEntry::GetCoastalCityYieldChange(int i) const
+{
+	CvAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piCoastalCityYieldChange ? m_piCoastalCityYieldChange[i] : 0;
+}
+
+/// Yield change on each Hills tile the city works that is the city tile or next to it (Croatia's Utvrda)
+int CvBuildingEntry::GetNearbyHillYieldChange(int i) const
+{
+	CvAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piNearbyHillYieldChange ? m_piNearbyHillYieldChange[i] : 0;
+}
+
+/// Flat yield the city gains for good each time it grows while it has this building (Croatia's Tvornica)
+int CvBuildingEntry::GetYieldChangePerGrowth(int i) const
+{
+	CvAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piYieldChangePerGrowth ? m_piYieldChangePerGrowth[i] : 0;
 }
 
 /// Sea resource yield changes by type

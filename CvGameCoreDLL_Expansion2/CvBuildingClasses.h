@@ -268,6 +268,10 @@ public:
 	int* GetRiverPlotYieldChangeArray() const;
 	int GetLakePlotYieldChange(int i) const;
 	int* GetLakePlotYieldChangeArray() const;
+	int GetRiverCityYieldChange(int i) const;
+	int GetCoastalCityYieldChange(int i) const;
+	int GetNearbyHillYieldChange(int i) const;
+	int GetYieldChangePerGrowth(int i) const;
 	int GetSeaResourceYieldChange(int i) const;
 	int* GetSeaResourceYieldChangeArray() const;
 	int GetSpecialistCount(int i) const;
@@ -495,6 +499,10 @@ private:
 	int* m_piSeaPlotYieldChange;
 	int* m_piRiverPlotYieldChange;
 	int* m_piLakePlotYieldChange;
+	int* m_piRiverCityYieldChange;
+	int* m_piCoastalCityYieldChange;
+	int* m_piNearbyHillYieldChange;
+	int* m_piYieldChangePerGrowth;
 	int* m_piSeaResourceYieldChange;
 	int* m_piYieldChange;
 	int* m_piYieldChangePerPop;

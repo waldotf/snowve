@@ -145,6 +145,7 @@ public:
 	ImprovementTypes GetCombatBonusImprovement() const;
 	BuildingTypes GetFreeBuilding() const;
 	BuildingTypes GetFreeCapitalBuilding() const;
+	BuildingTypes GetFreeCapitalBuildingOnReligion() const;
 	BuildingTypes GetFreeBuildingOnConquest() const;
 
 	bool IsFightWellDamaged() const;
@@ -190,6 +191,7 @@ public:
 	int GetDomesticBorderCityYieldChange(int i) const;
 	int GetRoadConnectedCityYieldChange(int i) const;
 	int GetYieldFromKillsNearBorders(int i) const;
+	int GetYieldChangeInCitiesWithReligion(int i) const;
 	int GetYieldChangeLuxuryResources(int i) const; // NQMP GJS - New Netherlands UA
 	int GetYieldChangeNaturalWonder(int i) const;
 	int GetYieldChangePerTradePartner(int i) const;
@@ -309,6 +311,7 @@ protected:
 	BuildingTypes m_eFreeCapitalBuilding;
 	TechTypes m_eFreeBuildingPrereqTech;
 	TechTypes m_eCapitalFreeBuildingPrereqTech;
+	BuildingTypes m_eFreeCapitalBuildingOnReligion;
 	BuildingTypes m_eFreeBuildingOnConquest;
 
 	bool m_bFightWellDamaged;
@@ -351,6 +354,7 @@ protected:
 	int* m_paiDomesticBorderCityYieldChange;
 	int* m_paiRoadConnectedCityYieldChange;
 	int* m_paiYieldFromKillsNearBorders;
+	int* m_paiYieldChangeInCitiesWithReligion;
 	int* m_paiYieldChangeLuxuryResources; // NQMP GJS - New Netherlands UA
 	int* m_paiYieldChangeNaturalWonder;
 	int* m_paiYieldChangePerTradePartner;
@@ -922,6 +926,11 @@ public:
 	{
 		return m_iYieldFromKillsNearBorders[(int)eYield];
 	};
+	// Yield a city gets while it follows a religion, any religion (Croatia)
+	int GetYieldChangeInCitiesWithReligion(YieldTypes eYield) const
+	{
+		return m_iYieldChangeInCitiesWithReligion[(int)eYield];
+	};
 	// NQMP GJS - New Netherlands UA BEGIN
 	int GetYieldChangeLuxuryResources(YieldTypes eYield) const
 	{
@@ -989,6 +998,7 @@ public:
 
 	BuildingTypes GetFreeBuilding() const;
 	BuildingTypes GetFreeCapitalBuilding() const;
+	BuildingTypes GetFreeCapitalBuildingOnReligion() const;
 	BuildingTypes GetFreeBuildingOnConquest() const;
 	void SetDefeatedBarbarianCampGuardType(UnitTypes eType)
 	{
@@ -1168,6 +1178,7 @@ private:
 	int m_iDomesticBorderCityYieldChange[NUM_YIELD_TYPES];
 	int m_iRoadConnectedCityYieldChange[NUM_YIELD_TYPES];
 	int m_iYieldFromKillsNearBorders[NUM_YIELD_TYPES];
+	int m_iYieldChangeInCitiesWithReligion[NUM_YIELD_TYPES];
 	int m_iYieldChangeLuxuryResources[NUM_YIELD_TYPES]; // NQMP GJS - New Netherlands UA
 	int m_iYieldChangeNaturalWonder[NUM_YIELD_TYPES];
 	int m_iYieldChangePerTradePartner[NUM_YIELD_TYPES];
