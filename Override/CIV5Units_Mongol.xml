@@ -114340,19 +114340,19 @@ The ship has weather'd every rack; the prize we sought is won."
 				The Soviet Union dedicated significant resources to its space program, viewing it as a race against the United States and a chance to prove to the world its scientific and technologic superiority. A number of courageous "cosmonauts" were the first human beings to reach space and orbit the Earth in small capsules. In April 1961 Yuri Gagarin was the first man to reach orbit and circled the world for 108 minutes about the spacecraft Vostok 1; the first woman launched into space was Valentina Tereshkova in 1963, orbiting the Earth for almost three days.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_NATION_WEALTH"> 
+		<Replace Tag="TXT_KEY_POLICY_FEDERALISM"> 
 			<Text>
-				Wealth of Nations
+				Federalism
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_NATION_WEALTH_HELP"> 
+		<Replace Tag="TXT_KEY_POLICY_FEDERALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Wealth of Nations[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold from Trading Posts, Chateaus, Entrepots, Kasbahs, Caers, Brazilwood Camps, and Mottes, +5 [ICON_GOLD] Gold from Customs Houses. Provides a free Great Merchant.
+				[COLOR_POSITIVE_TEXT]Federalism[ENDCOLOR][NEWLINE]Each National Wonder strengthens the city it stands in:[NEWLINE][ICON_BULLET]Heroic Epic: units built in the city get +30 Experience.[NEWLINE][ICON_BULLET]Circus Maximus: +25 [ICON_HAPPINESS_1] local Happiness.[NEWLINE][ICON_BULLET]Palace: +25% [ICON_FOOD] Growth in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_BULLET]National Epic: +25% [ICON_GREAT_PEOPLE] Great People generation.[NEWLINE][ICON_BULLET]Ironworks: +25% [ICON_PRODUCTION] Production.[NEWLINE][ICON_BULLET]East India Company: +25% [ICON_GOLD] Gold.[NEWLINE][ICON_BULLET]Hermitage: +25% [ICON_CULTURE] Culture.[NEWLINE][ICON_BULLET]National College: +25% [ICON_RESEARCH] Science.[NEWLINE][ICON_BULLET]Oxford University: +25 [ICON_RESEARCH] Science.[NEWLINE][ICON_BULLET]Grand Temple: +25 [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_NATION_WEALTH_TEXT"> 
+		<Replace Tag="TXT_KEY_POLICY_FEDERALISM_TEXT"> 
 			<Text>
-				An Inquiry into the Nature and Causes of the Wealth of Nations, generally referred to by its shortened title The Wealth of Nations, is the magnum opus of the Scottish economist and moral philosopher Adam Smith (1723-1790). First published in 1776, the book offers one of the world's first connected accounts of what builds nations' wealth, and has become a fundamental work in classical economics. This is the first formulation of a comprehensive system of political economy. Reflecting upon economics at the beginning of the Industrial Revolution, Smith addresses topics such as the division of labour, productivity, and free markets. [NEWLINE] Wikipedia, "The Wealth of Nations", 2025
+				Federalism is a system of government in which power is divided between a central authority and its constituent regions, each with institutions of its own. Federal states such as the United States, Switzerland and Germany entrust their provinces with real authority over education, culture and local affairs, so that great institutions flourish across the nation rather than in its capital alone.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SPACE_PROCUREMENTS_TEXT"> 

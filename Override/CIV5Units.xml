@@ -40426,6 +40426,39 @@ Fruitstrike
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
+		<Row>
+			<ID>297</ID>
+			<Type>BUILDINGCLASS_FEDERALISM_HEROIC_EPIC</Type>
+			<DefaultBuilding>BUILDING_FEDERALISM_HEROIC_EPIC</DefaultBuilding>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
+		<Row>
+			<ID>298</ID>
+			<Type>BUILDINGCLASS_FEDERALISM_NATIONAL_EPIC</Type>
+			<DefaultBuilding>BUILDING_FEDERALISM_NATIONAL_EPIC</DefaultBuilding>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
+		<Row>
+			<ID>299</ID>
+			<Type>BUILDINGCLASS_FEDERALISM_HERMITAGE</Type>
+			<DefaultBuilding>BUILDING_FEDERALISM_HERMITAGE</DefaultBuilding>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
 		<Row> 
 			<Type>BUILDINGCLASS_LAKE_WONDER</Type> 
 			<DefaultBuilding>BUILDING_LAKE_WONDER</DefaultBuilding> 
@@ -95327,6 +95360,75 @@ Fruitstrike
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
 			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas>
 			<GoldMaintenance>1</GoldMaintenance>
+		</Row>
+		<Row>
+			<ID>437</ID>
+			<Type>BUILDING_FEDERALISM_HEROIC_EPIC</Type>
+			<Description>Federalism: Heroic Epic</Description>
+			<Civilopedia>Trait</Civilopedia>
+			<Strategy>Trait</Strategy>
+			<Help>Trait</Help>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<Cost>-1</Cost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_FEDERALISM_HEROIC_EPIC</BuildingClass>
+			<Experience>30</Experience>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<DisplayPosition>0</DisplayPosition>
+			<PortraitIndex>0</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas>
+		</Row>
+		<Row>
+			<ID>438</ID>
+			<Type>BUILDING_FEDERALISM_NATIONAL_EPIC</Type>
+			<Description>Federalism: National Epic</Description>
+			<Civilopedia>Trait</Civilopedia>
+			<Strategy>Trait</Strategy>
+			<Help>Trait</Help>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<Cost>-1</Cost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_FEDERALISM_NATIONAL_EPIC</BuildingClass>
+			<GreatPeopleRateModifier>25</GreatPeopleRateModifier>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<DisplayPosition>0</DisplayPosition>
+			<PortraitIndex>0</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas>
+		</Row>
+		<Row>
+			<ID>439</ID>
+			<Type>BUILDING_FEDERALISM_HERMITAGE</Type>
+			<Description>Federalism: Hermitage</Description>
+			<Civilopedia>Trait</Civilopedia>
+			<Strategy>Trait</Strategy>
+			<Help>Trait</Help>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<Cost>-1</Cost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>0</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_FEDERALISM_HERMITAGE</BuildingClass>
+			<CultureRateModifier>25</CultureRateModifier>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<DisplayPosition>0</DisplayPosition>
+			<PortraitIndex>0</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas>
 		</Row>
 		<!-- Huey from LEKMOD, thanks EAP!-->
 		<Row> 
@@ -233662,10 +233764,10 @@ Fruitstrike
 		</Row>
 		<Row>
 			<ID>77</ID>
-			<Type>POLICY_NATION_WEALTH</Type>
-			<Description>TXT_KEY_POLICY_NATION_WEALTH</Description>
-			<Civilopedia>TXT_KEY_POLICY_NATION_WEALTH_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_NATION_WEALTH_HELP</Help>
+			<Type>POLICY_FEDERALISM</Type>
+			<Description>TXT_KEY_POLICY_FEDERALISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_FEDERALISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_FEDERALISM_HELP</Help>
 			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
@@ -233750,7 +233852,7 @@ Fruitstrike
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
 			<CityStrengthMod>0</CityStrengthMod>
 			<CityGrowthMod>0</CityGrowthMod>
-			<CapitalGrowthMod>0</CapitalGrowthMod>
+			<CapitalGrowthMod>25</CapitalGrowthMod>
 			<SettlerProductionModifier>0</SettlerProductionModifier>
 			<CapitalSettlerProductionModifier>0</CapitalSettlerProductionModifier>
 			<NewCityExtraPopulation>0</NewCityExtraPopulation>
@@ -233806,7 +233908,7 @@ Fruitstrike
 			<EnablesSSPartPurchase>false</EnablesSSPartPurchase>
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<OneShot>false</OneShot>
-			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<IncludesOneShotFreeUnits>false</IncludesOneShotFreeUnits>
 			<PortraitIndex>25</PortraitIndex>
 			<IconAtlas>POLICY_ATLAS</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
@@ -243600,6 +243702,11 @@ Fruitstrike
 			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
+		<Row>
+			<PolicyType>POLICY_FEDERALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+			<Happiness>25</Happiness>
+		</Row>
 	</Policy_BuildingClassHappiness>
 
 	<Table name="Policy_BuildingClassProductionModifiers">
@@ -244994,6 +245101,18 @@ Fruitstrike
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
+		<Row>
+			<PolicyType>POLICY_FEDERALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>25</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FEDERALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>25</YieldChange>
+		</Row>
 	</Policy_BuildingClassYieldChanges>
 
 	<Table name="Policy_BuildingClassYieldModifiers">
@@ -245020,6 +245139,24 @@ Fruitstrike
 		<Row>
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldMod>25</YieldMod>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FEDERALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldMod>25</YieldMod>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FEDERALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldMod>25</YieldMod>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FEDERALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldMod>25</YieldMod>
 		</Row>
@@ -245778,7 +245915,7 @@ Fruitstrike
 			<Flavor>66</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
+			<PolicyType>POLICY_FEDERALISM</PolicyType>
 			<FlavorType>FLAVOR_GOLD</FlavorType>
 			<Flavor>66</Flavor>
 		</Row>
@@ -246162,11 +246299,6 @@ Fruitstrike
 			<Count>2</Count>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<UnitClassType>UNITCLASS_MERCHANT</UnitClassType>
-			<Count>1</Count>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_SPACEFLIGHT_PIONEERS</PolicyType>
 			<UnitClassType>UNITCLASS_ENGINEER</UnitClassType>
 			<Count>1</Count>
@@ -246449,54 +246581,6 @@ Fruitstrike
 			<PolicyType>POLICY_FREE_THOUGHT</PolicyType>
 			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>5</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_KASBAH</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>

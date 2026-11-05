@@ -479,3 +479,59 @@ GameEvents.SetPopulation.Add(GrantFertilityRitesGrowthFaith)
 -- Autocracy Workers ignoring terrain is now PolicyBranchTypes.WorkerIgnoreTerrainCost, read live
 -- in CvUnit::ignoreTerrainCost. No dummy policy, no per-turn unit sweep, and a Worker given
 -- away loses it because the check follows the current owner.
+
+
+-- Federalism (Freedom Tier 3)
+-- Most of the tenet is XML (Policy_BuildingClass* rows and CapitalGrowthMod). Three effects have no
+-- per-building policy table, so a hidden building carries each one in the city that holds the wonder:
+-- Heroic Epic +30 Experience, National Epic +25% Great People, Hermitage +25% Culture.
+-- The sync both adds and removes, so it is safe to run any time: a wonder lost with its city, rebuilt
+-- elsewhere, or the tenet lost to an ideology switch (no Lua hook; caught on the next PlayerDoTurn).
+local iFederalismPolicy = GameInfoTypes["POLICY_FEDERALISM"]
+local tFederalismDummies = {}
+for _, pair in ipairs({
+	{ "BUILDINGCLASS_HEROIC_EPIC", "BUILDING_FEDERALISM_HEROIC_EPIC" },
+	{ "BUILDINGCLASS_NATIONAL_EPIC", "BUILDING_FEDERALISM_NATIONAL_EPIC" },
+	{ "BUILDINGCLASS_HERMITAGE", "BUILDING_FEDERALISM_HERMITAGE" },
+}) do
+	local tWonders = {}
+	-- every building of the class, so a civ's unique replacement counts too
+	for row in GameInfo.Buildings{ BuildingClass = pair[1] } do
+		table.insert(tWonders, row.ID)
+	end
+	table.insert(tFederalismDummies, { wonders = tWonders, dummy = GameInfoTypes[pair[2]] })
+end
+
+function Federalism_Sync(playerID)
+	local player = Players[playerID]
+	if iFederalismPolicy == nil or player == nil or not player:IsAlive() then
+		return
+	end
+
+	local bHasPolicy = player:HasPolicy(iFederalismPolicy)
+	for pCity in player:Cities() do
+		for _, entry in ipairs(tFederalismDummies) do
+			local iWant = 0
+			if bHasPolicy then
+				for _, iWonder in ipairs(entry.wonders) do
+					if pCity:GetNumBuilding(iWonder) > 0 then
+						iWant = 1
+						break
+					end
+				end
+			end
+			if pCity:GetNumRealBuilding(entry.dummy) ~= iWant then
+				pCity:SetNumRealBuilding(entry.dummy, iWant)
+			end
+		end
+	end
+end
+
+GameEvents.PlayerAdoptPolicy.Add(Federalism_Sync)
+GameEvents.CityConstructed.Add(Federalism_Sync)
+GameEvents.PlayerDoTurn.Add(Federalism_Sync)
+function Federalism_OnCityCaptured(oldOwnerID, bCapital, iX, iY, newOwnerID)
+	Federalism_Sync(oldOwnerID)
+	Federalism_Sync(newOwnerID)
+end
+GameEvents.CityCaptureComplete.Add(Federalism_OnCityCaptured)
