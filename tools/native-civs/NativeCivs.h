@@ -317,6 +317,64 @@ inline void StonemasonTurn(CvPlayer& player)
         if (unit->isHasPromotion((PromotionTypes)active) != nextToAssassin) unit->setHasPromotion((PromotionTypes)active, nextToAssassin);
     }
 }
+// Simming to Space: +100% Food/Production while the team is at war with no civilization or
+// city-state (barbarians do not count). Rocket Scientists: +15% Science for the Sim City player.
+inline int SimCityModifier(const CvCity* city, YieldTypes yield, CvString* tip)
+{
+    if (!Civ(city->getOwner(), "CIVILIZATION_SIMCITY")) return 0;
+    int modifier = 0;
+    if ((yield == YIELD_FOOD || yield == YIELD_PRODUCTION) && GET_TEAM(city->getTeam()).getAtWarCount(false) == 0)
+    {
+        modifier += 100;
+        if (tip) GC.getGame().BuildProdModHelpText(tip, "TXT_KEY_PRODMOD_SIMCITY_PEACE", 100);
+    }
+    const int rocket = Id("PROJECT_SIMCITY_ROCKET_SCIENTISTS");
+    if (yield == YIELD_SCIENCE && rocket >= 0 && GET_TEAM(city->getTeam()).getProjectCount((ProjectTypes)rocket) > 0)
+    {
+        modifier += 15;
+        if (tip) GC.getGame().BuildProdModHelpText(tip, "TXT_KEY_PRODMOD_SIMCITY_ROCKET", 15);
+    }
+    return modifier;
+}
+// +1 Science per constructed building or wonder; hidden helper buildings (Cost -1) do not count.
+inline int SimCityBuildingScience(const CvCity* city, YieldTypes yield)
+{
+    if (yield != YIELD_SCIENCE || !Civ(city->getOwner(), "CIVILIZATION_SIMCITY")) return 0;
+    int count = 0;
+    for (int i = 0; i < GC.getNumBuildingInfos(); ++i)
+    {
+        CvBuildingEntry* info = GC.getBuildingInfo((BuildingTypes)i);
+        if (info && info->GetProductionCost() > 0 && city->GetCityBuildings()->GetNumBuilding((BuildingTypes)i) > 0)
+            ++count;
+    }
+    return count;
+}
+// City Founder: +10 Gold and +10 Golden Age points once its city exists.
+inline void SimCityFounded(const CvUnit* unit, const CvPlot* plot)
+{
+    if (unit->getUnitType() != Id("UNIT_SIMCITY_CITY_FOUNDER") || !plot->isCity() || plot->getOwner() != unit->getOwner()) return;
+    CvPlayer& player = GET_PLAYER(unit->getOwner());
+    player.GetTreasury()->ChangeGold(10);
+    player.ChangeGoldenAgeProgressMeter(10);
+}
+// Rocket Scientists replaces the Apollo Program for Sim City. Either one fills the team's Apollo slot.
+inline bool SimCityCanCreate(PlayerTypes owner, ProjectTypes project)
+{
+    const int apollo = Id("PROJECT_APOLLO_PROGRAM"), rocket = Id("PROJECT_SIMCITY_ROCKET_SCIENTISTS");
+    if (rocket < 0 || owner == NO_PLAYER) return true;
+    const bool simCity = Civ(owner, "CIVILIZATION_SIMCITY");
+    if (project == apollo) return !simCity;
+    if (project == rocket)
+        return simCity && apollo >= 0 && GET_TEAM(GET_PLAYER(owner).getTeam()).getProjectCount((ProjectTypes)apollo) == 0;
+    return true;
+}
+// Completing Rocket Scientists also counts as the Apollo Program (spaceship parts, victory screen).
+inline void SimCityProjectCount(CvTeam& team, ProjectTypes project, int change)
+{
+    const int apollo = Id("PROJECT_APOLLO_PROGRAM");
+    if (apollo >= 0 && project == Id("PROJECT_SIMCITY_ROCKET_SCIENTISTS"))
+        team.changeProjectCount((ProjectTypes)apollo, change);
+}
 inline UnitTypes TradeUnit(UnitTypes fallback, PlayerTypes owner)
 {
     if (fallback == NO_UNIT || owner == NO_PLAYER ||

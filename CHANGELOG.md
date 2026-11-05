@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+### New civilization: Sim City (A tier)
+
+Not yet tested in a live game.
+
+- Leader: the Mayor. America's city art, leader screen (Washington) and music. Original icons, map flag and Dawn of Man drawn for the mod.
+- Simming to Space (UA): while not at war with any civilization or city-state, +100% Food and +100% Production in all cities (barbarians do not count). +1 Science in each city for every building and wonder in it.
+- City Founder (replaces the Settler): same cost (119 Production) and abilities as the Settler. Each city it founds, including the capital, gives +10 Gold and +10 Golden Age points.
+- Rocket Scientists (replaces the Apollo Program): 375 Production instead of 750. Unlocks the spaceship parts like the Apollo Program and gives +15% Science in all Sim City cities. If a teammate completes the Apollo Program first, Rocket Scientists can no longer be built.
+- Native DLL rules (`tools/native-civs/simcity.mjs`), rebuilt DLL.
+
+### Text encoding
+
+- Special characters display correctly again in about 580 game texts, such as Jönköping, Die Walküre and typographic quotes and dashes. Since 8.5.3-B3.4 they appeared garbled (for example JÃ¶nkÃ¶ping) because the texts were stored double-encoded.
+
+Not yet tested in a live game.
+
 ## 8.5.3-B3.7
 
 ### Policy finishers
