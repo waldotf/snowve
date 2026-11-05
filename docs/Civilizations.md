@@ -1720,7 +1720,11 @@ Unlike the Landsknecht it replaces, does not require a policy and receives Medic
 ### Unique Building
 
 #### Township and Village Enterprise (Replaces: Factory)
-Available at Architecture instead of Industrialization, and costs 270 Production instead of 360. Building four of them unlocks Ideology. In addition to normal Factory effects, provides +2 Production for each building in the city which is enabled by luxuries or is a Lighthouse (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus), with no cap. The bonus tracks the city's luxury buildings and updates as they are added or lost.
+25% cheaper than a Factory. Like the Factory, one is needed in every city for the Center of Progress, which unlocks Ideology. City must have a Workshop.
+
+Needs no technology: each Renaissance era technology known allows constructing one, and each Industrial era technology three more (Banking, Printing Press, Economics and Industrialization allow six).
+
+In addition to normal Factory effects, provides +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production for each building in the city which is enabled by luxuries or is a Lighthouse (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus).
 
 ### Unique Unit
 

@@ -1361,6 +1361,7 @@ public:
 
 	int getBuildingClassCount(BuildingClassTypes eIndex) const;
 	bool isBuildingClassMaxedOut(BuildingClassTypes eIndex, int iExtra = 0) const;
+	int GetBuildingInstancesFromEraTechs(BuildingTypes eBuilding) const;
 	void changeBuildingClassCount(BuildingClassTypes eIndex, int iChange);
 	int getBuildingClassMaking(BuildingClassTypes eIndex) const;
 	void changeBuildingClassMaking(BuildingClassTypes eIndex, int iChange);

@@ -7613,6 +7613,13 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 		return false;
 	}
 
+	// Building_InstancesPerEraTech (PRC's TVE): hidden until a tech of a listed era allows the first one
+	const int iEraTechInstances = GetBuildingInstancesFromEraTechs(eBuilding);
+	if(iEraTechInstances == 0)
+	{
+		return false;
+	}
+
 	///////////////////////////////////////////////////////////////////////////////////
 	// Everything above this is what is checked to see if Building shows up in the list of construction items
 	///////////////////////////////////////////////////////////////////////////////////
@@ -7693,6 +7700,15 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 		if(isBuildingClassMaxedOut(eBuildingClass, (getBuildingClassMaking(eBuildingClass) + ((bContinue) ? -1 : 0))))
 		{
 			GC.getGame().BuildCannotPerformActionHelpText(toolTipSink, "TXT_KEY_NO_ACTION_PLAYER_COUNT_MAX", "", "", kBuildingClass.getMaxPlayerInstances());
+			if(toolTipSink == NULL)
+				return false;
+		}
+
+		// Owned plus queued anywhere (less the order being continued) must stay under the era tech allowance,
+		// counted like MaxPlayerInstances just above, so two cities cannot both start the last one
+		if(iEraTechInstances > 0 && getBuildingClassCount(eBuildingClass) + getBuildingClassMaking(eBuildingClass) + ((bContinue) ? -1 : 0) >= iEraTechInstances)
+		{
+			GC.getGame().BuildCannotPerformActionHelpText(toolTipSink, "TXT_KEY_SNOWVE_NO_ACTION_ERA_TECH_COUNT_MAX", "", "", iEraTechInstances);
 			if(toolTipSink == NULL)
 				return false;
 		}
@@ -20414,6 +20430,40 @@ bool CvPlayer::isBuildingClassMaxedOut(BuildingClassTypes eIndex, int iExtra) co
 	CvAssertMsg(getBuildingClassCount(eIndex) <= (pkBuildingClassInfo->getMaxPlayerInstances() + pkBuildingClassInfo->getExtraPlayerInstances()), "BuildingClassCount is expected to be less than or match the number of max player instances plus extra player instances");
 
 	return ((getBuildingClassCount(eIndex) + iExtra) >= (pkBuildingClassInfo->getMaxPlayerInstances() + pkBuildingClassInfo->getExtraPlayerInstances()));
+}
+
+//	--------------------------------------------------------------------------------
+/// How many of eBuilding this player may own: the sum, over every tech the team knows, of the building's
+/// Building_InstancesPerEraTech value for that tech's era (PRC's TVE: 1 per Renaissance tech, 3 per Industrial tech).
+/// -1 if the building has no such rows and is not limited this way.
+int CvPlayer::GetBuildingInstancesFromEraTechs(BuildingTypes eBuilding) const
+{
+	CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+	if(pkBuildingInfo == NULL || !pkBuildingInfo->IsLimitedByEraTechs())
+	{
+		return -1;
+	}
+
+	const CvTeamTechs* pTeamTechs = GET_TEAM(getTeam()).GetTeamTechs();
+	const int iNumEras = GC.getNumEraInfos();
+	int iInstances = 0;
+	for(int iTech = 0; iTech < GC.getNumTechInfos(); iTech++)
+	{
+		const TechTypes eTech = static_cast<TechTypes>(iTech);
+		CvTechEntry* pkTechInfo = GC.getTechInfo(eTech);
+		if(pkTechInfo == NULL || !pTeamTechs->HasTech(eTech))
+		{
+			continue;
+		}
+
+		const int iEra = pkTechInfo->GetEra();
+		if(iEra >= 0 && iEra < iNumEras)
+		{
+			iInstances += pkBuildingInfo->GetInstancesPerEraTech(iEra);
+		}
+	}
+
+	return iInstances;
 }
 
 

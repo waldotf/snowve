@@ -177,6 +177,8 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_piCoastalCityYieldChange(NULL),
 	m_piNearbyHillYieldChange(NULL),
 	m_piYieldChangePerGrowth(NULL),
+	m_piInstancesPerEraTech(NULL),
+	m_bLimitedByEraTechs(false),
 	m_piSeaResourceYieldChange(NULL),
 	m_piYieldChange(NULL),
 	m_piYieldChangePerPop(NULL),
@@ -234,6 +236,7 @@ CvBuildingEntry::~CvBuildingEntry(void)
 	SAFE_DELETE_ARRAY(m_piCoastalCityYieldChange);
 	SAFE_DELETE_ARRAY(m_piNearbyHillYieldChange);
 	SAFE_DELETE_ARRAY(m_piYieldChangePerGrowth);
+	SAFE_DELETE_ARRAY(m_piInstancesPerEraTech);
 	SAFE_DELETE_ARRAY(m_piSeaResourceYieldChange);
 	SAFE_DELETE_ARRAY(m_piYieldChange);
 	SAFE_DELETE_ARRAY(m_piYieldChangePerPop);
@@ -501,6 +504,17 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	kUtility.SetYields(m_piCoastalCityYieldChange, "Building_CoastalCityYieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piNearbyHillYieldChange, "Building_NearbyHillYieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piYieldChangePerGrowth, "Building_YieldChangesPerGrowth", "BuildingType", szBuildingType);
+
+	// Building_InstancesPerEraTech: how many of this building the player may own per known tech of each era (PRC's TVE)
+	kUtility.PopulateArrayByValue(m_piInstancesPerEraTech, "Eras", "Building_InstancesPerEraTech", "EraType", "BuildingType", szBuildingType, "Instances");
+	{
+		const int iNumEras = kUtility.MaxRows("Eras");
+		for(int iEra = 0; iEra < iNumEras; iEra++)
+		{
+			if(m_piInstancesPerEraTech[iEra] != 0)
+				m_bLimitedByEraTechs = true;
+		}
+	}
 	kUtility.SetYields(m_piSeaResourceYieldChange, "Building_SeaResourceYieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piYieldChange, "Building_YieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piYieldChangePerPop, "Building_YieldChangesPerPop", "BuildingType", szBuildingType);
@@ -1949,6 +1963,20 @@ int CvBuildingEntry::GetYieldChangePerGrowth(int i) const
 	CvAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_piYieldChangePerGrowth ? m_piYieldChangePerGrowth[i] : 0;
+}
+
+/// How many of this building the player may own for each tech of era i they know (Building_InstancesPerEraTech, PRC's TVE)
+int CvBuildingEntry::GetInstancesPerEraTech(int i) const
+{
+	CvAssertMsg(i < GC.getNumEraInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piInstancesPerEraTech ? m_piInstancesPerEraTech[i] : 0;
+}
+
+/// Does Building_InstancesPerEraTech cap how many of this building a player may own?
+bool CvBuildingEntry::IsLimitedByEraTechs() const
+{
+	return m_bLimitedByEraTechs;
 }
 
 /// Sea resource yield changes by type

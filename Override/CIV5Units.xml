@@ -317567,7 +317567,7 @@ Fruitstrike
 		</Row>
 	</Building_BuildingClassYieldChanges>
 
-	<!-- PRC (Deng Xiaoping): see TXT_KEY_TRAIT_PRC_HRS_DESC, TXT_KEY_BUILDING_TVE_HELP and TXT_KEY_UNIT_HELP_TYPE_59 in CIV5Units_Mongol.xml. TVE luxury bonus is set by UI/Civilizations/prc.lua -->
+	<!-- PRC (Deng Xiaoping): see TXT_KEY_TRAIT_PRC_HRS_DESC, TXT_KEY_BUILDING_TVE_HELP and TXT_KEY_UNIT_HELP_TYPE_59 in CIV5Units_Mongol.xml. TVE luxury bonus is set by UI/Civilizations/prc.lua. The TVE has no PrereqTech: Building_InstancesPerEraTech (below) caps how many the player may own at 1 per known Renaissance tech plus 3 per known Industrial tech, checked in CvPlayer::canConstruct -->
 
 	<Buildings>
 		<Row>
@@ -317688,7 +317688,6 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_FACTORY</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_FACTORY</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_SCIENTIFIC_THEORY</PrereqTech>
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<SpecialistCount>2</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
@@ -317796,6 +317795,27 @@ Fruitstrike
 			<Yield>10</Yield>
 		</Row>
 	</Building_YieldModifiers>
+
+	<!-- A building with rows here may be owned (plus queued) at most sum(Instances * techs the team knows of that EraType) times;
+	     with none of those techs it is hidden from the build list. Read by CvBuildingEntry::GetInstancesPerEraTech,
+	     enforced in CvPlayer::canConstruct. Instances is a count of buildings per tech, not a percent. -->
+	<Table name="Building_InstancesPerEraTech">
+		<Column name="BuildingType" type="text" reference="Buildings(Type)"/>
+		<Column name="EraType" type="text" reference="Eras(Type)"/>
+		<Column name="Instances" type="integer"/>
+	</Table>
+	<Building_InstancesPerEraTech>
+		<Row>
+			<BuildingType>BUILDING_TVE</BuildingType>
+			<EraType>ERA_RENAISSANCE</EraType>
+			<Instances>1</Instances>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TVE</BuildingType>
+			<EraType>ERA_INDUSTRIAL</EraType>
+			<Instances>3</Instances>
+		</Row>
+	</Building_InstancesPerEraTech>
 
 	<Civilization_BuildingClassOverrides>
 		<Row>

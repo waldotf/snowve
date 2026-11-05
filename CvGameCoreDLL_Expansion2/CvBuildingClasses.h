@@ -272,6 +272,8 @@ public:
 	int GetCoastalCityYieldChange(int i) const;
 	int GetNearbyHillYieldChange(int i) const;
 	int GetYieldChangePerGrowth(int i) const;
+	int GetInstancesPerEraTech(int i) const;
+	bool IsLimitedByEraTechs() const;
 	int GetSeaResourceYieldChange(int i) const;
 	int* GetSeaResourceYieldChangeArray() const;
 	int GetSpecialistCount(int i) const;
@@ -503,6 +505,8 @@ private:
 	int* m_piCoastalCityYieldChange;
 	int* m_piNearbyHillYieldChange;
 	int* m_piYieldChangePerGrowth;
+	int* m_piInstancesPerEraTech;
+	bool m_bLimitedByEraTechs;
 	int* m_piSeaResourceYieldChange;
 	int* m_piYieldChange;
 	int* m_piYieldChangePerPop;

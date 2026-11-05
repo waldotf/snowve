@@ -144134,7 +144134,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Township and Village Enterprise</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_TVE_HELP">
-		<Text>Unique Factory for the PRC. Available at Scientific Theory instead of Industrialization, and cheaper than a Factory. In addition to the usual effects of a Factory, it provides +2 [ICON_PRODUCTION] Production for each building in the city which is enabled by luxuries or is a Lighthouse. [NEWLINE][NEWLINE]City must have a Workshop.</Text>
+		<Text>Unique Factory for the PRC which is cheaper than a Factory. Like the Factory, one is needed in every city for the Center of Progress, which unlocks Ideology. City must have a Workshop.[NEWLINE][NEWLINE]It needs no technology: each Renaissance era technology you know allows one, and each Industrial era technology three more. In addition to the usual effects of a Factory, it provides +2 [ICON_PRODUCTION] Production for each building in the city which is enabled by luxuries or is a Lighthouse.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_TVE_PEDIA">
 		<Text>Township and village enterprises were market-oriented firms owned by township and village governments in rural China. Outside the state plan, and staffed by the labor freed up by the household responsibility system, they made consumer goods, building materials and processed food for the new markets. From 1978 to the mid-1990s they grew to roughly a third of China's industrial output and employed more than a hundred million people.</Text>
@@ -144144,6 +144144,9 @@ The ship has weather'd every rack; the prize we sought is won."
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_TVE_LUXURY_HELP">
 		<Text>In a city with a Township and Village Enterprise, +2 [ICON_PRODUCTION] Production for each building which is enabled by luxuries or is a Lighthouse.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_NO_ACTION_ERA_TECH_COUNT_MAX">
+		<Text>[NEWLINE]Only {1_Num} allowed by the technologies you know. Discover more to build more.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_TYPE_59">
 		<Text>Type 59</Text>
