@@ -65713,7 +65713,7 @@ Fruitstrike
 			<BuildingClass>BUILDINGCLASS_BOMB_SHELTER</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<PrereqTech>TECH_ADVANCED_BALLISTICS</PrereqTech>
+			<PrereqTech>TECH_ROCKETRY</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
