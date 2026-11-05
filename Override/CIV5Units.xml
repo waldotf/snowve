@@ -322260,7 +322260,7 @@ Fruitstrike
 	     Traits.FreeCapitalBuildingOnReligion gives the capital a free Cathedral when it goes from no religion to one
 	     (CvCityReligions::CityConvertsReligion). Utvrda: the Castle row at Cost 120 (80 on Quick, the Castle 160), at Civil Service, plus
 	     Building_NearbyHillYieldChanges (worked Hills on or next to the city), Building_RiverCityYieldChanges (city on
-	     a river), Building_CoastalCityYieldChanges (coastal city, the Harbor rule) and +10% toward Mounted units.
+	     a river) and Building_CoastalCityYieldChanges (coastal city, the Harbor rule).
 	     Tvornica: the Factory row with LocalPopulationChange -1, FoodKept 10 and Building_YieldChangesPerGrowth
 	     (+1 Production and +1 Gold kept for good each time the city grows; CvCity::doGrowth). Icons in
 	     UI/Civilizations/Croatia. -->
@@ -322711,14 +322711,6 @@ Fruitstrike
 			<Flavor>5</Flavor>
 		</Row>
 	</Building_Flavors>
-
-	<Building_UnitCombatProductionModifiers>
-		<Row>
-			<BuildingType>BUILDING_UTVRDA</BuildingType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-			<Modifier>10</Modifier>
-		</Row>
-	</Building_UnitCombatProductionModifiers>
 
 	<Building_YieldChanges>
 		<Row>
