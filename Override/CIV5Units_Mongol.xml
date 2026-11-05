@@ -131,6 +131,11 @@
 			{1_Num} {2_IconString} from Road Connections
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_YIELD_FROM_RELIGION_TRAIT">
+		<Text>
+			{1_Num} {2_IconString} from following a Religion
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_UNIT_GREAT_ENGINEER_PATRO">
 		<Text>
 			Great Engineer (Patronage)
@@ -139,6 +144,16 @@
 	<Row Tag="TXT_KEY_UNIT_GREAT_ENGINEER_PATRO_STRATEGY">
 		<Text>
 			The Patronage Great Engineer, from Scholasticism and Consulates, can only build a Manufactory. Unlike a true Great Engineer it cannot hurry production.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_GREAT_PROPHET_COG">
+		<Text>
+			Great Prophet (City of God)
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_GREAT_PROPHET_COG_STRATEGY">
+		<Text>
+			The free Great Prophet from City of God can spread your religion or build a Holy Site. Unlike a true Great Prophet it cannot found or enhance a religion.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_EDIT_MODE"> 
@@ -120172,7 +120187,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_CULTUREPERTURN"> 
 			<Text>
-				Culture [ICON_CULTURE] Per Turn
+				Culture [ICON_CULTURE] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_EXCESSHAPPINESS"> 
@@ -120182,7 +120197,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_FOODPERTURN"> 
 			<Text>
-				Food [ICON_FOOD] Per Turn
+				Food [ICON_FOOD] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDAGETURNS"> 
@@ -120192,7 +120207,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDPERTURN"> 
 			<Text>
-				Gold [ICON_GOLD] Per Turn
+				Gold [ICON_GOLD] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GPTCITYCONNECTIONS"> 
@@ -120237,12 +120252,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_PRODUCTIONPERTURN"> 
 			<Text>
-				Production [ICON_PRODUCTION] Per Turn
+				Production [ICON_PRODUCTION] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_SCIENCEPERTURN"> 
 			<Text>
-				Science [ICON_RESEARCH] Per Turn
+				Science [ICON_RESEARCH] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TECHSKNOWN"> 
@@ -120287,7 +120302,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_FAITHPERTURN"> 
 			<Text>
-				Faith [ICON_PEACE] Per Turn
+				Faith [ICON_PEACE] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALFAITH"> 
@@ -120297,152 +120312,152 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS"> 
 			<Text>
-				Number of Born Scientists [ICON_GREAT_SCIENTIST]
+				Great Scientists [ICON_GREAT_SCIENTIST] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS"> 
 			<Text>
-				Number of Bought Scientists [ICON_GREAT_SCIENTIST]
+				Great Scientists [ICON_GREAT_SCIENTIST] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS"> 
 			<Text>
-				Total Number of Scientists [ICON_GREAT_SCIENTIST]
+				Total Great Scientists [ICON_GREAT_SCIENTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS"> 
 			<Text>
-				Number of Born Engineers [ICON_GREAT_ENGINEER]
+				Great Engineers [ICON_GREAT_ENGINEER] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS"> 
 			<Text>
-				Number of Bought Engineers [ICON_GREAT_ENGINEER]
+				Great Engineers [ICON_GREAT_ENGINEER] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS"> 
 			<Text>
-				Total Number of Engineers [ICON_GREAT_ENGINEER]
+				Total Great Engineers [ICON_GREAT_ENGINEER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS"> 
 			<Text>
-				Number of Born Merchants [ICON_GREAT_MERCHANT]
+				Great Merchants [ICON_GREAT_MERCHANT] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS"> 
 			<Text>
-				Number of Bought Merchants [ICON_GREAT_MERCHANT]
+				Great Merchants [ICON_GREAT_MERCHANT] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS"> 
 			<Text>
-				Total Number of Merchants [ICON_GREAT_MERCHANT]
+				Total Great Merchants [ICON_GREAT_MERCHANT]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS"> 
 			<Text>
-				Number of Born Writers [ICON_GREAT_WRITER]
+				Great Writers [ICON_GREAT_WRITER] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS"> 
 			<Text>
-				Number of Bought Writers [ICON_GREAT_WRITER]
+				Great Writers [ICON_GREAT_WRITER] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS"> 
 			<Text>
-				Total Number of Writers [ICON_GREAT_WRITER]
+				Total Great Writers [ICON_GREAT_WRITER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS"> 
 			<Text>
-				Number of Born Artists [ICON_GREAT_ARTIST]
+				Great Artists [ICON_GREAT_ARTIST] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS"> 
 			<Text>
-				Number of Bought Artists [ICON_GREAT_ARTIST]
+				Great Artists [ICON_GREAT_ARTIST] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS"> 
 			<Text>
-				Total Number of Artists [ICON_GREAT_ARTIST]
+				Total Great Artists [ICON_GREAT_ARTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS"> 
 			<Text>
-				Number of Born Musicians [ICON_GREAT_MUSICIAN]
+				Great Musicians [ICON_GREAT_MUSICIAN] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS"> 
 			<Text>
-				Number of Bought Musicians [ICON_GREAT_MUSICIAN]
+				Great Musicians [ICON_GREAT_MUSICIAN] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS"> 
 			<Text>
-				Total Number of Musicians [ICON_GREAT_MUSICIAN]
+				Total Great Musicians [ICON_GREAT_MUSICIAN]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS"> 
 			<Text>
-				Number of Born Generals [ICON_GREAT_GENERAL]
+				Great Generals [ICON_GREAT_GENERAL] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS"> 
 			<Text>
-				Number of Bought Generals [ICON_GREAT_GENERAL]
+				Great Generals [ICON_GREAT_GENERAL] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS"> 
 			<Text>
-				Total Number of Generals [ICON_GREAT_GENERAL]
+				Total Great Generals [ICON_GREAT_GENERAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS"> 
 			<Text>
-				Number of Born Admirals [ICON_GREAT_ADMIRAL]
+				Great Admirals [ICON_GREAT_ADMIRAL] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS"> 
 			<Text>
-				Number of Bought Admirals [ICON_GREAT_ADMIRAL]
+				Great Admirals [ICON_GREAT_ADMIRAL] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS"> 
 			<Text>
-				Total Number of Admirals [ICON_GREAT_ADMIRAL]
+				Total Great Admirals [ICON_GREAT_ADMIRAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS"> 
 			<Text>
-				Number of Bought Prophets
+				Great Prophets [ICON_PROPHET] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS"> 
 			<Text>
-				Total Number of Prophets
+				Total Great Prophets [ICON_PROPHET]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS"> 
 			<Text>
-				Number of Trained Units
+				Units Trained
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMLOSTUNITS"> 
 			<Text>
-				Number of Lost Units
+				Units Lost
 			</Text>
 		</Replace>	
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS"> 
 			<Text>
-				Number of Killed Units
+				Units Killed
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS"> 
 			<Text>
-				Built Wonders
+				Wonders Built
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS"> 
@@ -120457,27 +120472,27 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYUNITS"> 
 			<Text>
-				Damage Taken By Units
+				Damage Taken by Units
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYCITIES"> 
 			<Text>
-				Damage Taken By Cities
+				Damage Taken by Cities
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCHOPS"> 
 			<Text>
-				Hammers [ICON_PRODUCTION] from Chops
+				Production [ICON_PRODUCTION] from Chops
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS"> 
 			<Text>
-				Lost Hammers From Lost Wonders
+				Production [ICON_PRODUCTION] Lost from Lost Wonders
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS"> 
 			<Text>
-				Times Opened Demographics
+				Demographics Opened
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES"> 
@@ -120487,7 +120502,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNSSTAGNATED"> 
 			<Text>
-				Turns of Cities Stagnated
+				City Turns Stagnated
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED"> 
@@ -120497,7 +120512,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDSPENTBUYS"> 
 			<Text>
-				Gold [ICON_GOLD] Spent on Buys
+				Gold [ICON_GOLD] Spent on Purchases
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES"> 
@@ -120517,17 +120532,17 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALSCIENCE">
 			<Text>
-				Total [ICON_RESEARCH] Science
+				Total Science [ICON_RESEARCH]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_BUILDINGHAMMERSSPENT">
 			<Text>
-				Building [ICON_PRODUCTION] Hammers Spent
+				Production [ICON_PRODUCTION] Spent on Buildings
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITHAMMERSSPENT">
 			<Text>
-				Unit [ICON_PRODUCTION] Hammers Spent
+				Production [ICON_PRODUCTION] Spent on Units
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNPAUSES">
@@ -120542,7 +120557,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_HAPPINESSFROMLUXURIES">
 			<Text>
-				Happiness [ICON_HAPPINESS_1] From Luxuries
+				Happiness [ICON_HAPPINESS_1] from Luxuries
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALGOLDGENERATED">
@@ -120585,9 +120600,14 @@ The ship has weather'd every rack; the prize we sought is won."
 				Gold [ICON_GOLD]
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_FIGHTINGABILITY">
+			<Text>
+				Fighting Ability
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GREATPEOPLEGROUP">
 			<Text>
-				Great People
+				Great People [ICON_GREAT_PEOPLE]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
@@ -143516,7 +143536,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources. +1 [ICON_CULTURE] Culture from Cities</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD" >
-			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold. Grants a free [ICON_GREAT_PROPHET] Great Prophet if picked as a Reformation belief, and Prophets are generated 25% faster.</Text>
+			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold. Grants a free [ICON_PROPHET] Great Prophet and Prophets are generated 25% faster.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD"> 
 			<Text>
@@ -145035,6 +145055,210 @@ The ship has weather'd every rack; the prize we sought is won."
 	</Row>
 	<Row Tag="TXT_KEY_SPY_NAME_HAN_9">
 		<Text>Shiqi</Text>
+	</Row>
+
+	<!-- Croatia (Josip Jelacic) -->
+
+	<Row Tag="TXT_KEY_CIV_CROATIA_DESC">
+		<Text>Kingdom of Croatia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CROATIA_SHORT_DESC">
+		<Text>Croatia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CROATIA_ADJECTIVE">
+		<Text>Croatian</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CROATIA_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CROATIA_PEDIA_TEXT_1">
+		<Text>The Croats settled along the eastern shore of the Adriatic and in the lands between the Sava and Drava rivers in the seventh century, and were converted to Christianity over the following two hundred years, taking their faith and their liturgy from Rome. Their dukes ruled from towns such as Nin, Knin and Biograd until Tomislav took the title of king around 925. In 1102 the crown passed to the kings of Hungary, and in 1527, after the Ottoman victory at Mohács, the Croatian nobles chose the Habsburgs. For the next two centuries Croatia was a frontier: the Habsburgs set up the Military Frontier along its border with the Ottoman Empire, Pope Leo X called it the bulwark of Christendom, and its towns lived behind walls such as those of Karlovac, a star fortress founded in 1579. Croatia joined the Kingdom of Serbs, Croats and Slovenes in 1918, was part of Yugoslavia for most of the twentieth century, and declared independence in 1991.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CROATIA_DAWN_TEXT">
+		<Text>Ban Jelacic, the Croats have kept their kingdom through a thousand years of storms. Their kings gave way to the crowns of Hungary and of the Habsburgs, and for centuries their men stood guard along the Military Frontier, the bulwark of Christendom. Now it is 1848: thrones shake from Paris to Vienna, the Magyars demand that Croatia bow to Budapest, and the peasants still owe their lords the labour of their hands. Will you free your people, call the Sabor, raise the red and white banner and lead the frontier regiments into history?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_JOSIP_JELACIC">
+		<Text>Ban Josip Jelacic von Buzim</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_JOSIP_JELACIC_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_JOSIP_JELACIC_PEDIA_TEXT_1">
+		<Text>Count Josip Jelacic of Buzim was born in 1801 at Petrovaradin, the son of an officer of the Military Frontier, and spent his life in the Habsburg army, rising through the frontier regiments to the rank of colonel and then general. In March 1848, as revolution spread across the Habsburg lands, the emperor named him Ban of Croatia, the kingdom's viceroy. Within weeks he abolished serfdom in Croatia, and he summoned the Croatian Sabor, which met in Zagreb that June. He refused to submit to the new revolutionary government in Budapest, and in September 1848 led his army across the Drava into Hungary, then turned north to help put down the uprising in Vienna that October. He remained ban until his death in Zagreb in 1859. An equestrian statue of him was unveiled in the city's main square in 1866; the post-war authorities removed it in 1947, and it was put back in 1990. The square bears his name.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_JOSIP_JELACIC_NAME">
+		<Text>Ban Josip Jelacic von Buzim</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_JOSIP_JELACIC_SUBTITLE">
+		<Text>Ban of Croatia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_JOSIP_JELACIC_LIVED">
+		<Text>1801 - 1859 AD</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_CROATIA_CATHOLIC_FOLLOWERS_DESC">
+		<Text>+1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture in cities following a religion. The [ICON_CAPITAL] Capital receives a free Cathedral when it first follows a religion.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_CROATIA_CATHOLIC_FOLLOWERS_SHORT_DESC">
+		<Text>Catholic Followers</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_UTVRDA">
+		<Text>Utvrda</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_UTVRDA_HELP">
+		<Text>Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 [ICON_PRODUCTION] Production on Hills tiles on or next to the city, +2 [ICON_FOOD] Food if the city is next to a river, +4 [ICON_GOLD] Gold if the city is on the coast, and +10% [ICON_PRODUCTION] Production towards Mounted units.[NEWLINE][NEWLINE]City must have Walls.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_UTVRDA_STRATEGY">
+		<Text>Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 [ICON_PRODUCTION] Production on Hills tiles on or next to the city, +2 [ICON_FOOD] Food if the city is next to a river, +4 [ICON_GOLD] Gold if the city is on the coast, and +10% [ICON_PRODUCTION] Production towards Mounted units.[NEWLINE][NEWLINE]City must have Walls.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_UTVRDA_PEDIA">
+		<Text>An utvrda is a fortress. For more than two hundred years Croatia was a frontier between the Habsburg lands and the Ottoman Empire, and its people built and rebuilt strongholds on hilltops and headlands: Klis above Split, held against the Ottomans until 1537; Nehaj, raised above Senj in 1558 by the Uskoks who raided the Adriatic from it; and Karlovac, a six-pointed star fortress laid out in 1579 between two rivers as the seat of the Military Frontier. Garrisons of hussars and border infantry rode out from these walls to meet raiders before they reached the villages behind them.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_TVORNICA">
+		<Text>Tvornica</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_TVORNICA_HELP">
+		<Text>Unique Factory for Croatia. In addition to the usual effects of a Factory: when completed the city loses 1 [ICON_CITIZEN] Citizen, 10% of the [ICON_FOOD] Food is carried over after a new Citizen is born, and each time the city grows it gains +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold, which it keeps for as long as it has the Tvornica.[NEWLINE][NEWLINE]City must have a Workshop.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_TVORNICA_STRATEGY">
+		<Text>Unique Factory for Croatia. In addition to the usual effects of a Factory: when completed the city loses 1 [ICON_CITIZEN] Citizen, 10% of the [ICON_FOOD] Food is carried over after a new Citizen is born, and each time the city grows it gains +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold, which it keeps for as long as it has the Tvornica.[NEWLINE][NEWLINE]City must have a Workshop.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_TVORNICA_PEDIA">
+		<Text>A tvornica is a factory. Industry reached Croatia late: the railway came to Zagreb in 1862, and the first large mills, tanneries and engineering works grew up beside it in the following decades, drawing workers in from the countryside. Their new districts later became the city's quarters. After the Second World War, Yugoslavia built heavy industry across Croatia and, from 1950, handed the running of its factories to councils of their own workers. Shipyards at Pula, Rijeka and Split, and the electrical works of Zagreb, became the centres of the country's economy.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_0">
+		<Text>Gornji Grad–Medvescak</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_1">
+		<Text>Donji Grad</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_2">
+		<Text>Trnje</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_3">
+		<Text>Maksimir</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_4">
+		<Text>Pescenica–Zitnjak</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_5">
+		<Text>Novi Zagreb–istok</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_6">
+		<Text>Novi Zagreb–zapad</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_7">
+		<Text>Tresnjevka–sjever</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_8">
+		<Text>Tresnjevka–jug</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_9">
+		<Text>Crnomerec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_10">
+		<Text>Gornja Dubrava</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_11">
+		<Text>Donja Dubrava</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_12">
+		<Text>Stenjevec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_13">
+		<Text>Podsused–Vrapce</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_14">
+		<Text>Podsljeme</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_15">
+		<Text>Sesvete</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_16">
+		<Text>Brezovica</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_17">
+		<Text>Kaptol</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_18">
+		<Text>Gradec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_19">
+		<Text>Cucerje</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_20">
+		<Text>Oporovec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_21">
+		<Text>Vugrovec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_22">
+		<Text>Kasina</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_23">
+		<Text>Dedici</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_24">
+		<Text>Sestine</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_25">
+		<Text>Gracani</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_26">
+		<Text>Remete</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_27">
+		<Text>Buzin</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_28">
+		<Text>Otok</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_29">
+		<Text>Jakusevec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_30">
+		<Text>Hrelic</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_31">
+		<Text>Odra</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_32">
+		<Text>Donja Kustosija</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_33">
+		<Text>Podsused</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_34">
+		<Text>Vrapce</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_0">
+		<Text>Ivan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_1">
+		<Text>Marko</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_2">
+		<Text>Ana</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_3">
+		<Text>Luka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_4">
+		<Text>Petra</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_5">
+		<Text>Josip</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_6">
+		<Text>Mateja</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_7">
+		<Text>Nikola</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_8">
+		<Text>Iva</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_9">
+		<Text>Ante</Text>
 	</Row>
 	</Language_en_US>
 </GameData>

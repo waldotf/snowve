@@ -947,6 +947,9 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
 	{
 		m_aiGoldSpentTraitYield[iYield] = 0;
+		m_aiNearbyHillPlotYield[iYield] = 0;
+		m_aiYieldPerGrowth[iYield] = 0;
+		m_aiYieldFromGrowth[iYield] = 0;
 	}
 	m_bEverCapital = false;
 	m_bIndustrialRouteToCapital = false;
@@ -6917,6 +6920,25 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 			changeSeaPlotYield(eYield, (pBuildingInfo->GetSeaPlotYieldChange(eYield) * iChange));
 			changeRiverPlotYield(eYield, (pBuildingInfo->GetRiverPlotYieldChange(eYield) * iChange));
 			changeLakePlotYield(eYield, (pBuildingInfo->GetLakePlotYieldChange(eYield) * iChange));
+			changeNearbyHillPlotYield(eYield, (pBuildingInfo->GetNearbyHillYieldChange(eYield) * iChange));
+			if(plot()->isRiver())
+			{
+				ChangeBaseYieldRateFromBuildings(eYield, (pBuildingInfo->GetRiverCityYieldChange(eYield) * iChange));
+			}
+			if(isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+			{
+				ChangeBaseYieldRateFromBuildings(eYield, (pBuildingInfo->GetCoastalCityYieldChange(eYield) * iChange));
+			}
+			if(pBuildingInfo->GetYieldChangePerGrowth(eYield) != 0)
+			{
+				m_aiYieldPerGrowth[eYield] += pBuildingInfo->GetYieldChangePerGrowth(eYield) * iChange;
+				// The last building that paid for growth is gone: so is what the city earned from it
+				if(m_aiYieldPerGrowth[eYield] <= 0 && m_aiYieldFromGrowth[eYield] != 0)
+				{
+					ChangeBaseYieldRateFromBuildings(eYield, -m_aiYieldFromGrowth[eYield]);
+					m_aiYieldFromGrowth[eYield] = 0;
+				}
+			}
 			changeSeaResourceYield(eYield, (pBuildingInfo->GetSeaResourceYieldChange(eYield) * iChange));
 			ChangeBaseYieldRateFromBuildings(eYield, ((pBuildingInfo->GetYieldChange(eYield) + m_pCityBuildings->GetBuildingYieldChange(eBuildingClass, eYield)) * iChange));
 			ChangeYieldPerPopTimes100(eYield, pBuildingInfo->GetYieldChangePerPop(eYield) * iChange);
@@ -8761,7 +8783,7 @@ int CvCity::GetJONSCulturePerTurnFromGreatWorks() const
 int CvCity::GetJONSCulturePerTurnFromTraits() const
 {
 	VALIDATE_OBJECT
-	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderTraitYield(YIELD_CULTURE) + GetGoldSpentTraitYield(YIELD_CULTURE) + GetRoadConnectionTraitYield(YIELD_CULTURE);
+	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderTraitYield(YIELD_CULTURE) + GetGoldSpentTraitYield(YIELD_CULTURE) + GetRoadConnectionTraitYield(YIELD_CULTURE) + GetReligionTraitYield(YIELD_CULTURE);
 }
 
 //	--------------------------------------------------------------------------------
@@ -8994,6 +9016,25 @@ int CvCity::GetRoadConnectionTraitYield(YieldTypes eIndex) const
 }
 
 //	--------------------------------------------------------------------------------
+/// Yield this city gets from its owner's trait while it follows a religion, any religion (Croatia).
+/// Following means the religious majority is a founded religion; a pantheon alone does not count.
+int CvCity::GetReligionTraitYield(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	const int iYield = GET_PLAYER(getOwner()).GetPlayerTraits()->GetYieldChangeInCitiesWithReligion(eIndex);
+	if(iYield == 0)
+	{
+		return 0;
+	}
+
+	if(GetCityReligions()->GetReligiousMajority() <= RELIGION_PANTHEON)
+	{
+		return 0;
+	}
+
+	return iYield;
+}
+
 int CvCity::GetNumRoadConnectedCities() const
 {
 	VALIDATE_OBJECT
@@ -10726,6 +10767,51 @@ void CvCity::changeRiverPlotYield(YieldTypes eIndex, int iChange)
 }
 
 //	--------------------------------------------------------------------------------
+int CvCity::getNearbyHillPlotYield(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
+	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
+	return m_aiNearbyHillPlotYield[eIndex];
+}
+
+//	--------------------------------------------------------------------------------
+void CvCity::changeNearbyHillPlotYield(YieldTypes eIndex, int iChange)
+{
+	VALIDATE_OBJECT
+	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
+	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
+
+	if(iChange != 0)
+	{
+		m_aiNearbyHillPlotYield[eIndex] += iChange;
+		CvAssert(getNearbyHillPlotYield(eIndex) >= 0);
+
+		updateYield();
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Yield the city gains for good each time it grows (Croatia's Tvornica)
+int CvCity::GetYieldPerGrowth(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
+	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
+	return m_aiYieldPerGrowth[eIndex];
+}
+
+//	--------------------------------------------------------------------------------
+/// Yield the city has gained so far from growing (Croatia's Tvornica); already part of the yield from buildings
+int CvCity::GetYieldFromGrowth(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
+	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
+	return m_aiYieldFromGrowth[eIndex];
+}
+
+//	--------------------------------------------------------------------------------
 int CvCity::getLakePlotYield(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
@@ -11013,6 +11099,7 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 		iValue += GetBorderTraitYield(eIndex);
 		iValue += GetGoldSpentTraitYield(eIndex);
 		iValue += GetRoadConnectionTraitYield(eIndex);
+		iValue += GetReligionTraitYield(eIndex);
 	}
 	iValue += GetBaseYieldRateFromGreatWorks(eIndex); // NQMP GJS - Artistic Genius fix to add science to Great Works
 
@@ -14732,6 +14819,17 @@ void CvCity::doGrowth()
 			changeFood(-(std::max(0, (growthThreshold() - getFoodKept()))));
 			changePopulation(1);
 
+			// Buildings that pay for each growth (Croatia's Tvornica): the city keeps the yield for good
+			for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+			{
+				const int iPerGrowth = m_aiYieldPerGrowth[iYield];
+				if(iPerGrowth > 0)
+				{
+					m_aiYieldFromGrowth[iYield] += iPerGrowth;
+					ChangeBaseYieldRateFromBuildings((YieldTypes)iYield, iPerGrowth);
+				}
+			}
+
 			// Only show notification if the city is small
 				CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
 				if(pNotifications)
@@ -15633,6 +15731,16 @@ void CvCity::read(FDataStream& kStream)
 		kStream >> m_iNumRoadConnectedCities;
 	}
 
+	if(uiVersion >= 10)
+	{
+		for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+		{
+			kStream >> m_aiNearbyHillPlotYield[iYield];
+			kStream >> m_aiYieldPerGrowth[iYield];
+			kStream >> m_aiYieldFromGrowth[iYield];
+		}
+	}
+
 	CvCityManager::OnCityCreated(this);
 }
 
@@ -15642,7 +15750,7 @@ void CvCity::write(FDataStream& kStream) const
 	VALIDATE_OBJECT
 
 	// Current version number
-	uint uiVersion = 9;
+	uint uiVersion = 10;
 	kStream << uiVersion;
 
 	kStream << m_iID;
@@ -15866,6 +15974,12 @@ void CvCity::write(FDataStream& kStream) const
 		kStream << m_aiGoldSpentTraitYield[iYield];
 	}
 	kStream << m_iNumRoadConnectedCities;
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		kStream << m_aiNearbyHillPlotYield[iYield];
+		kStream << m_aiYieldPerGrowth[iYield];
+		kStream << m_aiYieldFromGrowth[iYield];
+	}
 }
 
 

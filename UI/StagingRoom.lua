@@ -2036,7 +2036,7 @@ end --]]
 civilizations = {
 	"Akkad", "Aksum", "America", "Anglican England", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Austria", "Ayyubids", "Aztecs"
 	, "Babylon", "Belgium", "Boers", "Bolivia", "Brazil", "Brunei", "Bulgaria", "Burma", "Byzantium"
-	, "California", "Canada", "Carthage", "Celts", "Chile", "China", "Cuba"
+	, "California", "Canada", "Carthage", "Celts", "Chile", "China", "Croatia", "Cuba"
 	, "Denmark"
 	, "Egypt", "England", "Ethiopia"
 	, "Finland", "France", "Franks"

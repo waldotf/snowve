@@ -7712,6 +7712,15 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay, bool bIgnoreReligio
 			}
 		}
 
+		// Hills on or next to the city, from buildings (Croatia's Utvrda)
+		if(isHills() && NULL != pWorkingCity && plotDistance(getX(), getY(), pWorkingCity->getX(), pWorkingCity->getY()) <= 1)
+		{
+			if(!bDisplay || pWorkingCity->isRevealed(GC.getGame().getActiveTeam(), false))
+			{
+				iYield += pWorkingCity->getNearbyHillPlotYield(eYield);
+			}
+		}
+
 		// Extra yield for features
 		if(getFeatureType() != NO_FEATURE)
 		{
@@ -10549,6 +10558,15 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 			if (NULL != pWorkingCity)
 			{
 				iYield += pWorkingCity->getHillYieldChangesFromBuildings(eYield);
+			}
+		}
+
+		// Hills on or next to the city, from buildings (Croatia's Utvrda)
+		if(isHills() && NULL != pWorkingCity && plotDistance(getX(), getY(), pWorkingCity->getX(), pWorkingCity->getY()) <= 1)
+		{
+			if(pWorkingCity->isRevealed(eTeam, false))
+			{
+				iYield += pWorkingCity->getNearbyHillPlotYield(eYield);
 			}
 		}
 

@@ -1624,56 +1624,63 @@ local function RefreshReligionComparePulldowns()
 	SetPulldownButtonText(yieldsPulldown:GetButton(), yieldsPulldown:GetSizeX(), g_ReligionYieldChoices[g_ReligionYieldChoice].Name);
 end
 
--- Graphs that bundle several datasets behind one entry, picked with the graph group pulldown
+-- Graph names without icons or other [] markup, for sorting
+local function GetGraphSortName(name)
+	return (name:gsub("%[[^%]]*%]", ""):gsub("%s+", " "):gsub("^ ", ""):gsub(" $", ""));
+end
+
+local function IsGraphNameBefore(a, b)
+	return Locale.Compare(GetGraphSortName(a), GetGraphSortName(b)) == -1;
+end
+
+-- Graphs that bundle several datasets behind one entry, picked with the graph group pulldown.
+-- Members with a Type are named after their dataset. Every pulldown is sorted by name; Default marks
+-- the entry shown first.
 local g_GraphGroups = {
 	REPLAYDATASET_HAPPINESSGROUP = {
-		Choice = 1,
 		Members = {
-			{ Type = "REPLAYDATASET_EXCESSHAPINESS",        Name = "Excess" },
-			{ Type = "REPLAYDATASET_HAPPINESSFROMLUXURIES", Name = "From Luxuries" },
-			{ Type = "REPLAYDATASET_HAPPINESS",             Name = "Total" },
-			{ Type = "REPLAYDATASET_UNHAPPINESS",           Name = "Unhappiness" },
+			{ Type = "REPLAYDATASET_EXCESSHAPINESS", Default = true },
+			{ Type = "REPLAYDATASET_HAPPINESSFROMLUXURIES" },
+			{ Type = "REPLAYDATASET_HAPPINESS" },
+			{ Type = "REPLAYDATASET_UNHAPPINESS" },
 		},
 	},
 	REPLAYDATASET_COMBATGROUP = {
-		Choice = 1,
 		Members = {
-			{ Type = "REPLAYDATASET_DAMAGEDEALTTOUNITS",  Name = "Damage Dealt to Units" },
-			{ Type = "REPLAYDATASET_DAMAGEDEALTTOCITIES", Name = "Damage Dealt to Cities" },
-			{ Type = "REPLAYDATASET_DAMAGETAKENBYUNITS",  Name = "Damage Taken by Units" },
-			{ Type = "REPLAYDATASET_DAMAGETAKENBYCITIES", Name = "Damage Taken by Cities" },
-			{ Type = "REPLAYDATASET_UNITSDAMAGEHEALED",   Name = "Damage Healed" },
-			{ Type = "REPLAYDATASET_NUMKILLEDUNITS",      Name = "Units Killed" },
-			{ Type = "REPLAYDATASET_NUMLOSTUNITS",        Name = "Units Lost" },
+			{ Type = "REPLAYDATASET_DAMAGEDEALTTOUNITS", Default = true },
+			{ Type = "REPLAYDATASET_DAMAGEDEALTTOCITIES" },
+			{ Type = "REPLAYDATASET_DAMAGETAKENBYUNITS" },
+			{ Type = "REPLAYDATASET_DAMAGETAKENBYCITIES" },
+			{ Type = "REPLAYDATASET_UNITSDAMAGEHEALED" },
+			{ Type = "REPLAYDATASET_NUMKILLEDUNITS" },
+			{ Type = "REPLAYDATASET_NUMLOSTUNITS" },
+			{ Type = "REPLAYDATASET_FIGHTINGABILITY" },
 		},
 	},
 	REPLAYDATASET_GOLDGROUP = {
-		Choice = 1,
 		Members = {
-			{ Type = "REPLAYDATASET_GOLDPERTURN",          Name = "Gold per Turn" },
-			{ Type = "REPLAYDATASET_TOTALGOLD",            Name = "Total Gold" },
-			{ Type = "REPLAYDATASET_TOTALGOLDGENERATED",   Name = "Total Gold Generated" },
-			{ Type = "REPLAYDATASET_GPTCITYCONNECTIONS",   Name = "Gold from City Connections" },
-			{ Type = "REPLAYDATASET_IMPROVEMENTMAINTENANCE", Name = "Improvement Maintenance" },
-			{ Type = "REPLAYDATASET_GOLDSPENTBUYS",        Name = "Gold Spent on Buys" },
+			{ Type = "REPLAYDATASET_GOLDPERTURN", Default = true },
+			{ Type = "REPLAYDATASET_TOTALGOLD" },
+			{ Type = "REPLAYDATASET_TOTALGOLDGENERATED" },
+			{ Type = "REPLAYDATASET_GPTCITYCONNECTIONS" },
+			{ Type = "REPLAYDATASET_IMPROVEMENTMAINTENANCE" },
+			{ Type = "REPLAYDATASET_GOLDSPENTBUYS" },
 		},
 	},
 	REPLAYDATASET_UNITSGROUP = {
-		Choice = 1,
 		Members = {
-			{ Type = "REPLAYDATASET_NUMTRAINEDUNITS",    Name = "Number Trained" },
-			{ Type = "REPLAYDATASET_UNITHAMMERSSPENT",   Name = "Hammers Spent" },
-			{ Type = "REPLAYDATASET_GOLDSPENTUPGRADES",  Name = "Gold Spent on Upgrades" },
-			{ Type = "REPLAYDATASET_UNITMAINTENANCE",    Name = "Unit Maintenance" },
-			{ Type = "REPLAYDATASET_MILITARYMIGHT",      Name = "Military Might" },
+			{ Type = "REPLAYDATASET_NUMTRAINEDUNITS", Default = true },
+			{ Type = "REPLAYDATASET_UNITHAMMERSSPENT" },
+			{ Type = "REPLAYDATASET_GOLDSPENTUPGRADES" },
+			{ Type = "REPLAYDATASET_UNITMAINTENANCE" },
+			{ Type = "REPLAYDATASET_MILITARYMIGHT" },
 		},
 	},
 	-- Two pulldowns: the Great Person type, then the kind (dataset = kind Prefix .. member Key).
 	-- There is no Born dataset for Prophets, so that pair shows no data.
 	REPLAYDATASET_GREATPEOPLEGROUP = {
-		Choice = 1,
 		Members = {
-			{ Key = "SCIENTISTS", Name = "Scientists" },
+			{ Key = "SCIENTISTS", Name = "Scientists", Default = true },
 			{ Key = "ENGINEERS",  Name = "Engineers" },
 			{ Key = "MERCHANTS",  Name = "Merchants" },
 			{ Key = "WRITERS",    Name = "Writers" },
@@ -1683,14 +1690,36 @@ local g_GraphGroups = {
 			{ Key = "ADMIRALS",   Name = "Admirals" },
 			{ Key = "PROPHETS",   Name = "Prophets" },
 		},
-		KindChoice = 1,
 		Kinds = {
-			{ Prefix = "REPLAYDATASET_TOTALNUMOF",  Name = "Total" },
+			{ Prefix = "REPLAYDATASET_TOTALNUMOF",  Name = "Total", Default = true },
 			{ Prefix = "REPLAYDATASET_NUMOFBOUGHT", Name = "Bought" },
 			{ Prefix = "REPLAYDATASET_NUMOFBORN",   Name = "Born" },
 		},
 	},
 };
+
+-- Sort entries by name and return the index of the Default one
+local function SortGraphGroupEntries(entries)
+	table.sort(entries, function(a, b) return IsGraphNameBefore(a.Name, b.Name); end);
+	for i, entry in ipairs(entries) do
+		if(entry.Default) then
+			return i;
+		end
+	end
+	return 1;
+end
+
+for _, group in pairs(g_GraphGroups) do
+	for _, member in ipairs(group.Members) do
+		if(member.Name == nil) then
+			member.Name = Locale.ConvertTextKey(GameInfo.ReplayDataSets[member.Type].Description);
+		end
+	end
+	group.Choice = SortGraphGroupEntries(group.Members);
+	if(group.Kinds ~= nil) then
+		group.KindChoice = SortGraphGroupEntries(group.Kinds);
+	end
+end
 
 -- Dataset type of a graph group's member (and kind, for two-pulldown groups)
 local function GetGraphGroupDataSet(group, choice, kindChoice)
@@ -2054,71 +2083,16 @@ function RefreshGraphDataSets()
 		end
 	end
 
-	-- Graph order: bundles first, then yields with Population (each total next to its per-turn graph),
-	-- then the rest; anything not listed goes alphabetically before the bottom group
-	local topOrder = {
-		"REPLAYDATASET_GOLDGROUP",
-		"REPLAYDATASET_HAPPINESSGROUP",
-		"REPLAYDATASET_UNITSGROUP",
-		"REPLAYDATASET_COMBATGROUP",
-		"REPLAYDATASET_GREATPEOPLEGROUP",
-		"REPLAYDATASET_RELIGIONCOMPARE",
-		"REPLAYDATASET_RELIGIONCOMPARE_TURN",
-		"REPLAYDATASET_SCORE",
-		"REPLAYDATASET_POPULATION",
-		"REPLAYDATASET_FOODPERTURN",
-		"REPLAYDATASET_PRODUCTIONPERTURN",
-		"REPLAYDATASET_SCIENCEPERTURN",
-		"REPLAYDATASET_TOTALSCIENCE",
-		"REPLAYDATASET_CULTUREPERTURN",
-		"REPLAYDATASET_TOTALCULTURE",
-		"REPLAYDATASET_FAITHPERTURN",
-		"REPLAYDATASET_TOTALFAITH",
-		"REPLAYDATASET_CITYCOUNT",
-		"REPLAYDATASET_TOTALLAND",
-		"REPLAYDATASET_WORKEDTILES",
-		"REPLAYDATASET_IMPROVEDTILES",
-		"REPLAYDATASET_NUMREVEALEDTILES",
-		"REPLAYDATASET_NUMBEROFWORKERS",
-		"REPLAYDATASET_TECHSKNOWN",
-		"REPLAYDATASET_NUMBEROFPOLICIES",
-		"REPLAYDATASET_GOLDENAGETURNS",
-		"REPLAYDATASET_KINGSDAYCOUNT",
-		"REPLAYDATASET_TOTALKINGSDAYS",
-		"REPLAYDATASET_NUMCITIESREL",
-		"REPLAYDATASET_NUMBUILTWONDERS",
-		"REPLAYDATASET_BUILDINGHAMMERSSPENT",
-		"REPLAYDATASET_BUILDINGMAINTENANCE",
-		"REPLAYDATASET_LOSTHAMMERSFROMLOSTWONDERS",
-		"REPLAYDATASET_TOTALCHOPS",
-		"REPLAYDATASET_TURNSSTAGNATED",
-	};
-	local bottomOrder = {
-		"REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS",
-		"REPLAYDATASET_TURNPAUSES",
-		"REPLAYDATASET_TURNRESETS",
-	};
-	local rank = {};
-	for i, dataSetType in ipairs(topOrder) do
-		rank[dataSetType] = i;
-	end
-	for i, dataSetType in ipairs(bottomOrder) do
-		rank[dataSetType] = 2000 + i;
-	end
-
 	local graphEntries = {};
 	for row in GameInfo.ReplayDataSets() do
 		if(not hiddenDataSets[row.Type]) then
 			table.insert(graphEntries, {Locale.Lookup(row.Description), row.Type});
 		end
-	end	
-	
+	end
+
+	-- Alphabetical by name, ignoring icons
 	table.sort(graphEntries, function(a,b)
-		local ra, rb = rank[a[2]] or 1000, rank[b[2]] or 1000;
-		if(ra ~= rb) then
-			return ra < rb;
-		end
-		return Locale.Compare(a[1], b[1]) == -1;
+		return IsGraphNameBefore(a[1], b[1]);
 	end);
 	
 	for _, graphDataSetPulldown in ipairs({ Controls.GraphDataSetPulldown, Controls.GraphDataSetPulldownNarrow }) do

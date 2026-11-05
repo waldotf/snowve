@@ -3966,6 +3966,18 @@ void CvCityReligions::CityConvertsReligion(ReligionTypes eMajority, ReligionType
 
 	m_pCity->UpdateReligion(eMajority);
 
+	// Croatia: the capital gets a free building (a Cathedral) when it first comes to follow a religion,
+	// whether it founded one or was converted. Only on the change from no religion, so a capital that
+	// lost the building gets another only after losing and regaining its religion.
+	if(eMajority > RELIGION_PANTHEON && eOldMajority <= RELIGION_PANTHEON && m_pCity->isCapital())
+	{
+		const BuildingTypes eFreeBuilding = GET_PLAYER(m_pCity->getOwner()).GetPlayerTraits()->GetFreeCapitalBuildingOnReligion();
+		if(eFreeBuilding != NO_BUILDING && m_pCity->GetCityBuildings()->GetNumBuilding(eFreeBuilding) == 0)
+		{
+			m_pCity->GetCityBuildings()->SetNumFreeBuilding(eFreeBuilding, 1);
+		}
+	}
+
 	if(eOldMajority > RELIGION_PANTHEON)
 	{
 		const CvReligion* pOldReligion = pReligions->GetReligion(eOldMajority, NO_PLAYER);

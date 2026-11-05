@@ -469,6 +469,7 @@ void CvUnitCombat::ResolveMeleeCombat(const CvCombatInfo& kCombatInfo, uint uiPa
 				if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+					pkAttacker->RecordFightingKill(pkDefender->getOwner());
 				}
 				if (pkAttacker->getOwner() != NO_PLAYER)
 				{
@@ -868,6 +869,7 @@ void CvUnitCombat::ResolveRangedUnitVsCombat(const CvCombatInfo& kCombatInfo, ui
 					pCity->changeDamage(iDamage);
 					GET_PLAYER(pCity->getOwner()).ChangeCitiesDamageTaken(iDamage);
 					GET_PLAYER(pkAttacker->getOwner()).ChangeCitiesDamageDealt(iDamage);
+					GET_PLAYER(pCity->getOwner()).RecordFightingCityDamage(pCity, iDamage, pkAttacker->getOwner());
 
 					if(pCity->getOwner() == GC.getGame().getActivePlayer())
 					{
@@ -1039,6 +1041,7 @@ void CvUnitCombat::ResolveCityMeleeCombat(const CvCombatInfo& kCombatInfo, uint 
 		pkDefender->changeDamage(iAttackerDamageInflicted);
 		GET_PLAYER(pkDefender->getOwner()).ChangeCitiesDamageTaken(iAttackerDamageInflicted);
 		GET_PLAYER(pkAttacker->getOwner()).ChangeCitiesDamageDealt(iAttackerDamageInflicted);
+		GET_PLAYER(pkDefender->getOwner()).RecordFightingCityDamage(pkDefender, iAttackerDamageInflicted, pkAttacker->getOwner());
 
 		pkAttacker->changeExperience(kCombatInfo.getExperience(BATTLE_UNIT_ATTACKER),
 		                             kCombatInfo.getMaxExperienceAllowed(BATTLE_UNIT_ATTACKER),
@@ -1068,6 +1071,7 @@ void CvUnitCombat::ResolveCityMeleeCombat(const CvCombatInfo& kCombatInfo, uint 
 				if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+					pkAttacker->RecordFightingKill(pkDefender->getOwner());
 				}
 				if (pkAttacker->getOwner() != NO_PLAYER)
 				{
@@ -1117,6 +1121,7 @@ void CvUnitCombat::ResolveCityMeleeCombat(const CvCombatInfo& kCombatInfo, uint 
 				if (pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+					pkAttacker->RecordFightingKill(pkDefender->getOwner());
 				}
 				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
 			}
@@ -1546,6 +1551,7 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 					pCity->changeDamage(iAttackerDamageInflicted);
 					GET_PLAYER(pCity->getOwner()).ChangeCitiesDamageTaken(iAttackerDamageInflicted);
 					GET_PLAYER(pkAttacker->getOwner()).ChangeCitiesDamageDealt(iAttackerDamageInflicted);
+					GET_PLAYER(pCity->getOwner()).RecordFightingCityDamage(pCity, iAttackerDamageInflicted, pkAttacker->getOwner());
 					pkAttacker->changeDamage(iDefenderDamageInflicted, pCity->getOwner());
 
 					//		iUnitDamage = std::max(pCity->getDamage(), pCity->getDamage() + iDamage);
@@ -1592,6 +1598,7 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 					if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 					{
 						GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+						pkAttacker->RecordFightingKill(pkDefender->getOwner());
 					}
 				}
 				else
@@ -1600,6 +1607,7 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 					if (pCity != NULL && pCity->getOwner() != NO_PLAYER)
 					{
 						GET_PLAYER(pCity->getOwner()).ChangeNumKilledUnits(1);
+						pkAttacker->RecordFightingKill(pCity->getOwner());
 					}
 				}
 				if (pkAttacker->getOwner() != NO_PLAYER)
