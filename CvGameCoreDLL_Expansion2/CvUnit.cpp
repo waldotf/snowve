@@ -634,7 +634,9 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 			{
 				GetReligionData()->SetReligion(eReligion);
 				int iSpreadsLeft = getUnitInfo().GetReligionSpreads();
-				if (!getUnitInfo().IsFoundReligion())
+				// Missionary bonuses: not for a unit that can found a religion, nor for a Great Person (City of God's
+				// UNIT_COG_PROPHET has FoundReligion off but is still a Great Prophet)
+				if (!getUnitInfo().IsFoundReligion() && !IsGreatPerson())
 				{
 					iSpreadsLeft += pPlotCity->GetCityBuildings()->GetMissionaryExtraSpreads();
 					

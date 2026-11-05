@@ -221,7 +221,8 @@ function Piety_AddHolyCityFoodOnFound(playerID, holyCityID, belief1, belief2, be
 end
 GameEvents.ReligionFounded.Add(Piety_AddHolyCityFoodOnFound)
 
--- City of God: free Great Prophet when this Reformation belief is picked
+-- City of God: free Great Prophet when this Reformation belief is picked. It is UNIT_COG_PROPHET, the Great Prophet
+-- with FoundReligion off: it can spread or build a Holy Site but cannot enhance the religion.
 -- author: snowve
 function CityOfGod_FreeProphetOnReformation(playerID, religionID, beliefID)
 	local player = Players[playerID]
@@ -237,7 +238,7 @@ function CityOfGod_FreeProphetOnReformation(playerID, religionID, beliefID)
 			pCity = player:GetCapitalCity()
 		end
 		if pCity ~= nil then
-			player:InitUnit(GameInfoTypes["UNIT_PROPHET"], pCity:GetX(), pCity:GetY())
+			player:InitUnit(GameInfoTypes["UNIT_COG_PROPHET"], pCity:GetX(), pCity:GetY())
 		end
 	end
 end
