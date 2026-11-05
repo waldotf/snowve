@@ -36743,7 +36743,7 @@ Fruitstrike
 			<Description>TXT_KEY_BELIEF_FERTILITY_RITES</Description>
 			<ShortDescription>TXT_KEY_BELIEF_FERTILITY_RITES_SHORT</ShortDescription>
 			<Pantheon>true</Pantheon>
-			<CityGrowthModifier>5</CityGrowthModifier>
+			<CityGrowthModifier>7</CityGrowthModifier>
 		</Row>
 
 	</Beliefs>
