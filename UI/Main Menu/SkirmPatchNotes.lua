@@ -1,10 +1,15 @@
 g_PatchNotes = {
- ID = "8.5.3-B3.7-2", ModVersion = "Malros Mod 8.5.3-B3.7",
- Subtitle = "Assassin's Creed, Sim City and Player Indicators",
+ ID = "8.5.3-B3.7.1", ModVersion = "Malros Mod 8.5.3-B3.7.1",
+ Subtitle = "Fix for B3.7: EUI compatibility and Behind Enemy Lines",
  Sections = {
   { Header = "Build information", Entries = {
    "Start a new game. All multiplayer players must use this complete build, including the new DLL. Live-game and human multiplayer tests remain pending.",
-   "Includes everything from B3.6."
+   "Includes everything from B3.7 and B3.6."
+  } },
+  { Header = "Fix for B3.7", Entries = {
+   "Works with EUI: the mod no longer replaces the city banners. City marks and arrows draw under the interface.",
+   "Behind Enemy Lines: a notification opens the revealed city, as often as you like until your next turn. You must open it once before ending your turn.",
+   "Bingus is now named Bingus Empire. The leftover Gold-to-Science button is removed."
   } },
   { Header = "Assassin's Creed", Entries = {
    "[COLOR_YELLOW]Assassin's Creed[ENDCOLOR] (Ezio Auditore), B tier: from turn 10, every 5 turns you see around a random city of a civilization you are at war with.",
