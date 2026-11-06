@@ -2646,7 +2646,7 @@ local bcivs = {
 	"Olmec",
 	"Oregon",
 	"R'lyeh",
-	"Bingus",
+	"Bingus Empire",
 	"Wallachia",
 	"Assassin's Creed",
     "Iroquois",

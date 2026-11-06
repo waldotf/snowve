@@ -1,15 +1,22 @@
 # Changelog
 
-## Unreleased
+## 8.5.3-B3.7.1
+
+Fix for 8.5.3-B3.7.
 
 ### Compatibility with EUI
 
 Not yet tested in a live game.
 
 - City banners: the mod no longer ships its own city banner script. It ran against EUI's layout and broke the interface. Banners now come from EUI or the standard interface.
-- Assassin's Creed: Behind Enemy Lines now shows a notification with the spy icon when a city is revealed. It is mandatory like the Minecraft Creative Mode choice: it blocks ending the turn and cannot be dismissed until it is clicked. Clicking it or the blocked End Turn button opens the city, with any interface; previously the city was opened by clicking its banner, which was optional.
+- Assassin's Creed: Behind Enemy Lines now shows a notification with the spy icon when a city is revealed. It is mandatory like the Minecraft Creative Mode choice: it blocks ending the turn until the city was opened once. Clicking it or the blocked End Turn button opens the city, with any interface. The notification cannot be dismissed and stays until the vision ends at the start of your next turn, so the city can be opened again as often as you like; previously the city was opened by clicking its banner, which was optional.
 - City spot marks and arrows now draw above the map but under unit flags, city banners, panels, chat and popups; the Player Indicators panel draws over the HUD and under popups. Previously all of them drew over every panel.
 - Removed the leftover Gold-to-Science conversion button and popup from the policy screen. The conversion had already been removed as a Commerce finisher reward.
+
+### Texts
+
+- The civilization Bingus is now named Bingus Empire, also in the lobby drafter. Its leader remains Bingus.
+- Assassin's Creed ability, unit, building, promotion and notification texts are shorter and list only their effects.
 
 ## 8.5.3-B3.7
 
@@ -59,7 +66,7 @@ Not yet tested in a live game.
 Not yet tested in a live game; requires the DLL rebuilt with `tools/native-civs/assassin.mjs`.
 
 - Leader: Ezio Auditore. Own painted art: a dagger emblem, a hooded figure as leader icon and leader screen, a Dawn of Man over a domed city at dusk, and own unit and building icons. City art and music come from Venice.
-- Behind Enemy Lines (UA): starting on turn 10, at the start of every turn divisible by 5 you get spy surveillance vision around one random city of a civilization you are at war with, until the start of your next turn. As with a spy in the city, you must open its city screen with a notification before you can end your turn. Without a war nothing is revealed.
+- Behind Enemy Lines (UA): starting on turn 10, at the start of every turn divisible by 5 you get spy surveillance vision around one random city of a civilization you are at war with, until the start of your next turn. As with a spy in the city, its city screen can be opened by clicking its banner during that time. Without a war nothing is revealed.
 - Assassin (replaces the Scout): deals 33% more damage (not Combat Strength) in melee combat against Ancient and Classical Era units, when attacking and when defending. Units without a required tech count as Ancient. 33 Production instead of 26. The combat preview shows the extra damage. Uses its own hooded 3D model instead of the Scout model.
 - Stonemason's Temple (replaces the Temple): the Temple's +3 Faith. Units trained in its city get +5% Combat Strength for the turn when they start their turn next to one of your Assassins.
 
