@@ -1,11 +1,10 @@
 g_PatchNotes = {
- ID = "8.5.3-B3.7.1-2", ModVersion = "Malros Mod 8.5.3-B3.7.1",
- Subtitle = "Fix for B3.7: EUI compatibility, Behind Enemy Lines and Sim City",
+ ID = "8.5.3-B3.7.2", ModVersion = "Malros Mod 8.5.3-B3.7.2",
+ Subtitle = "Sim City with Cirria, EUI compatibility and Behind Enemy Lines",
  Sections = {
   { Header = "Build information", Entries = {
-   "Replaces the first 8.5.3-B3.7.1 build: everyone must reinstall, the DLL differs under the same version name.",
-   "Start a new game. All multiplayer players must use this complete build, including the new DLL. Live-game and human multiplayer tests remain pending.",
-   "Includes everything from B3.7 and B3.6."
+   "Start a new game. All multiplayer players must use this complete build, including its DLL. Live-game and human multiplayer tests remain pending.",
+   "Includes everything from B3.7.1, B3.7 and B3.6."
   } },
   { Header = "Fix for B3.7", Entries = {
    "Works with EUI: the mod no longer replaces the city banners. City marks and arrows draw under the interface.",
@@ -19,7 +18,7 @@ g_PatchNotes = {
   { Header = "Sim City", Entries = {
    "[COLOR_YELLOW]Sim City[ENDCOLOR] (Cirria), A tier: while not at war with any civilization or city-state, +100% [ICON_FOOD] Food and +100% [ICON_PRODUCTION] Production in all cities (barbarians do not count). +1 [ICON_RESEARCH] Science in each city for every building and wonder in it.",
    "City Founder (Settler): each city it founds, including the capital, gives +10 [ICON_GOLD] Gold and +10 Golden Age points. Rocket Scientists (Apollo Program): 375 [ICON_PRODUCTION] Production instead of 750, unlocks the spaceship parts and gives +15% [ICON_RESEARCH] Science in all Sim City cities.",
-   "New in this build: the new leader Cirria with new art. Rocket Scientists no longer also completes the Apollo Program and is shown with the civilization's unique abilities."
+   "New leader: Cirria. Rocket Scientists no longer also completes the Apollo Program and appears with its icon among Sim City's uniques."
   } },
   { Header = "Player Indicators", Entries = {
    "Press G to mark tiles for teammates, hold G and drag to draw arrows. The hex grid toggle moves to Ctrl+G. A panel top left shows and clears the marks."
