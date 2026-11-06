@@ -436,6 +436,9 @@ local function GetHelpTextForUnit( unitID ) -- isIncludeRequirementsInfo )
 		buildings:insertIf( item and BuildingColor( L(item.Description) ) )
 	end
 	item = unit.ProjectPrereq and GameInfo.Projects[ unit.ProjectPrereq ]
+	if item and item.Type == "PROJECT_APOLLO_PROGRAM" and activeCivilizationType == "CIVILIZATION_SIMCITY" then
+		item = GameInfo.Projects.PROJECT_SIMCITY_ROCKET_SCIENTISTS or item
+	end
 	buildings:insertIf( item and BuildingColor( L(item.Description) ) )
 	tips:insertIf( #buildings > 0 and L"TXT_KEY_PEDIA_REQ_BLDG_LABEL" .. " " .. buildings:concat(", ") ) -- TXT_KEY_NO_ACTION_UNIT_REQUIRES_BUILDING
 

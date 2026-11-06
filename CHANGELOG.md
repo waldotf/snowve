@@ -1,33 +1,40 @@
 # Changelog
 
+## Unreleased
+
+Not yet tested in a live game. Everyone must reinstall this build and start a new game.
+
+### Sim City
+
+- Rocket Scientists now appears with its icon among Sim City's uniques when choosing a civilization, on the loading screen and in the Civilopedia.
+- With EUI, the spaceship parts' tooltip names Rocket Scientists as the requirement for Sim City.
+
 ## 8.5.3-B3.7.1
 
-Fix for 8.5.3-B3.7. This build replaces the first 8.5.3-B3.7.1 build; everyone must reinstall because the DLL differs under the same version name.
+Fix for 8.5.3-B3.7. Not yet tested in a live game. Everyone must reinstall this build and start a new game.
 
-### Compatibility with EUI
+### Sim City
 
-Not yet tested in a live game.
+- New leader: Cirria, First Citizen of Sim City.
+- Rocket Scientists no longer also completes the Apollo Program.
+- A team can complete only one of the two, once. Neither can be started while a teammate is building the other.
+- The victory screen counts Rocket Scientists as the Apollo Program.
+- Rocket Scientists has a new icon.
+- At Rocketry, the tech tree shows only the project your civilization can build.
 
-- City banners: the mod no longer ships its own city banner script. It ran against EUI's layout and broke the interface. Banners now come from EUI or the standard interface.
-- Assassin's Creed: Behind Enemy Lines now shows a notification with the spy icon when a city is revealed. It is mandatory like the Minecraft Creative Mode choice: it blocks ending the turn until the city was opened once. Clicking it or the blocked End Turn button opens the city, with any interface. The notification cannot be dismissed and stays until the vision ends at the start of your next turn, so the city can be opened again as often as you like; previously the city was opened by clicking its banner, which was optional.
-- City spot marks and arrows now draw above the map but under unit flags, city banners, panels, chat and popups; the Player Indicators panel draws over the HUD and under popups. Previously all of them drew over every panel.
-- Removed the leftover Gold-to-Science conversion button and popup from the policy screen. The conversion had already been removed as a Commerce finisher reward.
+### Assassin's Creed
 
-### Texts
+- Behind Enemy Lines: a notification now opens the revealed city. You must open it once before ending your turn and can reopen it until your next turn. Previously, opening the city was optional and worked through its banner.
 
-- The civilization Bingus is now named Bingus Empire, also in the lobby drafter. Its leader remains Bingus.
-- Assassin's Creed ability, unit, building, promotion and notification texts are shorter and list only their effects.
+### Bingus
 
-### Sim City rework
+- Bingus is now named Bingus Empire. The leader is still Bingus.
 
-Not yet tested in a live game.
+### Interface
 
-- New leader: Cirria, First Citizen of Sim City, with a new leader icon and a static leader screen instead of Washington's. The city name list has Cirria's Landing.
-- Completing Rocket Scientists no longer also completes the Apollo Program. Previously it did, with a second completion message to all players.
-- A team can complete one of the two, once, like a single project: neither is available after the other is complete or while a teammate is building it. Previously only a completed project blocked the other.
-- Rocket Scientists still unlocks the spaceship parts for the team and starts the capital's spaceship art. The AI and the victory screen treat it as the start of the space race, so the victory screen shows the Apollo Program as done for a team that has only Rocket Scientists.
-- Rocket Scientists is shown with the unique abilities when choosing a civilization and on the loading screen, and has its own section on the Sim City Civilopedia page. Its icon now shows Cirria in a space helmet.
-- The Rocketry entry in the tech tree shows only the project the civilization can build: Rocket Scientists for Sim City, the Apollo Program for everyone else.
+- The mod works with EUI again: city banners no longer break the interface.
+- City marks and arrows no longer cover unit flags, city banners, panels, chat or popups.
+- Removed the leftover Gold-to-Science button from the policy screen.
 
 ## 8.5.3-B3.7
 
