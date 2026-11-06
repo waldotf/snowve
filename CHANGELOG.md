@@ -2,7 +2,7 @@
 
 ## 8.5.3-B3.7.1
 
-Fix for 8.5.3-B3.7.
+Fix for 8.5.3-B3.7. This build replaces the first 8.5.3-B3.7.1 build; everyone must reinstall because the DLL differs under the same version name.
 
 ### Compatibility with EUI
 
@@ -17,6 +17,17 @@ Not yet tested in a live game.
 
 - The civilization Bingus is now named Bingus Empire, also in the lobby drafter. Its leader remains Bingus.
 - Assassin's Creed ability, unit, building, promotion and notification texts are shorter and list only their effects.
+
+### Sim City rework
+
+Not yet tested in a live game.
+
+- New leader: Cirria, First Citizen of Sim City, with a new leader icon and a static leader screen instead of Washington's. The city name list has Cirria's Landing.
+- Completing Rocket Scientists no longer also completes the Apollo Program. Previously it did, with a second completion message to all players.
+- A team can complete one of the two, once, like a single project: neither is available after the other is complete or while a teammate is building it. Previously only a completed project blocked the other.
+- Rocket Scientists still unlocks the spaceship parts for the team and starts the capital's spaceship art. The AI and the victory screen treat it as the start of the space race, so the victory screen shows the Apollo Program as done for a team that has only Rocket Scientists.
+- Rocket Scientists is shown with the unique abilities when choosing a civilization and on the loading screen, and has its own section on the Sim City Civilopedia page. Its icon now shows Cirria in a space helmet.
+- The Rocketry entry in the tech tree shows only the project the civilization can build: Rocket Scientists for Sim City, the Apollo Program for everyone else.
 
 ## 8.5.3-B3.7
 

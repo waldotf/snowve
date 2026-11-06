@@ -11,9 +11,9 @@
 		"sizes": [256, 128, 80, 64, 45, 32],
 		"cells": [
 			{ "index": 0, "emblem": "src/emblem.png" },
-			{ "index": 1, "unit": "src/mayor.png", "symbol": "src/emblem.png" },
+			{ "index": 1, "portrait": "src/leader.png" },
 			{ "index": 2, "unit": "src/founder.png", "symbol": "src/emblem.png", "badge": true },
-			{ "index": 3, "unit": "src/rocket.png", "symbol": "src/emblem.png" }
+			{ "index": 3, "portrait": "src/rocket.png" }
 		]
 	},
 	"flags": {
@@ -34,5 +34,12 @@
 		"source": "src/scene.jpg",
 		"width": 1024,
 		"height": 768
+	},
+	"diplo": {
+		"out_dir": "Mods/Lek Mod/Civilization Art/SimCity",
+		"file": "SimCityCirria_Diplo.dds",
+		"source": "src/diplo.png",
+		"width": 1600,
+		"height": 900
 	}
 }

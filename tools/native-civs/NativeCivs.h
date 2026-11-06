@@ -379,23 +379,32 @@ inline void SimCityFounded(const CvUnit* unit, const CvPlot* plot)
     player.GetTreasury()->ChangeGold(10);
     player.ChangeGoldenAgeProgressMeter(10);
 }
-// Rocket Scientists replaces the Apollo Program for Sim City. Either one fills the team's Apollo slot.
-inline bool SimCityCanCreate(PlayerTypes owner, ProjectTypes project)
+// Rocket Scientists replaces the Apollo Program for Sim City: Sim City cannot build Apollo and only
+// Sim City can build Rocket Scientists. A team gets one of the two, with the same limits as one project
+// (MaxTeamInstances 1): hidden once the other is complete, unavailable while a teammate is making the other.
+inline bool SimCityCanCreate(PlayerTypes owner, ProjectTypes project, bool bContinue, bool bTestVisible)
 {
     const int apollo = Id("PROJECT_APOLLO_PROGRAM"), rocket = Id("PROJECT_SIMCITY_ROCKET_SCIENTISTS");
-    if (rocket < 0 || owner == NO_PLAYER) return true;
-    const bool simCity = Civ(owner, "CIVILIZATION_SIMCITY");
-    if (project == apollo) return !simCity;
-    if (project == rocket)
-        return simCity && apollo >= 0 && GET_TEAM(GET_PLAYER(owner).getTeam()).getProjectCount((ProjectTypes)apollo) == 0;
-    return true;
+    if (rocket < 0 || owner == NO_PLAYER || (project != apollo && project != rocket)) return true;
+    if (Civ(owner, "CIVILIZATION_SIMCITY") != (project == rocket)) return false;
+    const CvTeam& team = GET_TEAM(GET_PLAYER(owner).getTeam());
+    const ProjectTypes other = (ProjectTypes)(project == rocket ? apollo : rocket);
+    if (team.getProjectCount(other) > 0) return false;
+    return bTestVisible || bContinue || team.getProjectMaking(other) == 0;
 }
-// Completing Rocket Scientists also counts as the Apollo Program (spaceship parts, victory screen).
-inline void SimCityProjectCount(CvTeam& team, ProjectTypes project, int change)
+// Project count for rules that need "the space race has started" (spaceship parts, AI, capital art,
+// victory screen): Rocket Scientists counts as the Apollo Program there, without changing the Apollo count.
+inline int SpaceRaceProjectCount(const CvTeam& team, ProjectTypes project)
 {
-    const int apollo = Id("PROJECT_APOLLO_PROGRAM");
-    if (apollo >= 0 && project == Id("PROJECT_SIMCITY_ROCKET_SCIENTISTS"))
-        team.changeProjectCount((ProjectTypes)apollo, change);
+    const int count = team.getProjectCount(project);
+    if (count > 0 || project != (ProjectTypes)Id("PROJECT_APOLLO_PROGRAM")) return count;
+    const int rocket = Id("PROJECT_SIMCITY_ROCKET_SCIENTISTS");
+    return rocket >= 0 && team.getProjectCount((ProjectTypes)rocket) > 0 ? 1 : 0;
+}
+inline bool IsRocketScientists(ProjectTypes project)
+{
+    const int rocket = Id("PROJECT_SIMCITY_ROCKET_SCIENTISTS");
+    return rocket >= 0 && project == (ProjectTypes)rocket;
 }
 inline UnitTypes TradeUnit(UnitTypes fallback, PlayerTypes owner)
 {

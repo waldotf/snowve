@@ -1,4 +1,4 @@
-"""Draws the original Sim City art sources (src/*.png, src/scene.jpg) from simple shapes.
+"""Draws the Sim City art sources (src/*.png, src/scene.jpg): simple shapes, plus the leader art from src/cirria.png.
 
 Run from the repository root: python tools/civart/simcity/draw_sources.py
 """
@@ -63,31 +63,42 @@ def blueprint(size, grid=64):
 	return img, d
 
 
-def mayor():
-	img, d = blueprint(S)
-	skyline(d, 1024, 1, (22, 66, 128, 255), seed=7)
-	skin = (232, 186, 150, 255)
-	suit = (40, 44, 58, 255)
-	# Shoulders and suit.
-	d.ellipse([170, 700, 854, 1300], fill=suit)
-	d.polygon([(450, 700), (574, 700), (512, 880)], fill=WHITE + (255,))
-	d.polygon([(495, 720), (529, 720), (540, 860), (512, 900), (484, 860)], fill=(190, 30, 40, 255))
-	# Sash of office.
-	d.polygon([(250, 790), (330, 760), (720, 1024), (620, 1024)], fill=YELLOW + (255,))
-	# Neck and head.
-	d.rectangle([450, 600, 574, 720], fill=skin)
-	d.ellipse([352, 330, 672, 690], fill=skin)
-	d.ellipse([430, 480, 470, 520], fill=(40, 40, 40, 255))
-	d.ellipse([554, 480, 594, 520], fill=(40, 40, 40, 255))
-	d.arc([440, 540, 584, 640], 20, 160, fill=(120, 60, 50, 255), width=10)
-	# Hard hat.
-	d.chord([330, 250, 694, 560], 180, 360, fill=YELLOW + (255,))
-	d.rectangle([300, 395, 724, 435], fill=(220, 168, 30, 255))
-	d.rectangle([497, 260, 527, 400], fill=(220, 168, 30, 255))
-	# Rolled plan under the arm.
-	d.rounded_rectangle([640, 760, 900, 830], radius=35, fill=(225, 235, 250, 255))
-	d.ellipse([870, 760, 940, 830], fill=(180, 200, 230, 255))
-	img.save(OUT / "mayor.png")
+def cirria_head():
+	# The cat from src/cirria.png, cut out along the outline of the head and ears.
+	cat = Image.open(OUT / "cirria.png").convert("RGBA")
+	outline = [(172, 150), (205, 122), (250, 145), (305, 195), (400, 190), (475, 190), (560, 125), (625, 95), (650, 120), (625, 195), (590, 270), (600, 400), (585, 500), (540, 570), (470, 620), (380, 625), (290, 590), (215, 520), (165, 430), (150, 340), (175, 280)]
+	mask = Image.new("L", cat.size, 0)
+	ImageDraw.Draw(mask).polygon(outline, fill=255)
+	cat.putalpha(mask.filter(ImageFilter.GaussianBlur(5)))
+	return cat
+
+
+def cirria_portrait():
+	# Leader icon: the face fills the round icon.
+	Image.open(OUT / "cirria.png").convert("RGB").crop((76, 25, 716, 665)).save(OUT / "leader.png")
+
+
+def cirria_diplo():
+	# Leader screen: the photo in the middle on its own wall (the cat-free top strip), sides fading to dark.
+	cat = Image.open(OUT / "cirria.png").convert("RGB")
+	wall = cat.crop((0, 0, 716, 90)).resize((1600, 900), Image.BICUBIC).filter(ImageFilter.GaussianBlur(40))
+	size = round(cat.width * 900 / cat.height)
+	photo = cat.resize((size, 900), Image.LANCZOS)
+	feather = Image.new("L", (size, 900), 255)
+	d = ImageDraw.Draw(feather)
+	for i in range(120):
+		d.line([(i, 0), (i, 900)], fill=i * 255 // 120)
+		d.line([(size - 1 - i, 0), (size - 1 - i, 900)], fill=i * 255 // 120)
+	left = (1600 - size) // 2
+	wall.paste(photo, (left, 0), feather)
+	shade = Image.new("L", (1600, 900), 0)
+	d = ImageDraw.Draw(shade)
+	for x in range(left + 140):
+		alpha = 235 * (left + 140 - x) // (left + 140)
+		d.line([(x, 0), (x, 900)], fill=alpha)
+		d.line([(1599 - x, 0), (1599 - x, 900)], fill=alpha)
+	wall.paste((8, 8, 12), (0, 0), shade)
+	wall.save(OUT / "diplo.png")
 
 
 def founder():
@@ -111,12 +122,17 @@ def founder():
 
 
 def rocket_scientists():
+	# Cirria in a space helmet on the launch blueprint, the rocket rising behind.
 	img, d = blueprint(S)
-	d.ellipse([212, 212, 812, 812], outline=WHITE + (255,), width=10)
-	d.line([(150, 512), (874, 512)], fill=(200, 220, 245, 255), width=4)
-	d.line([(512, 150), (512, 874)], fill=(200, 220, 245, 255), width=4)
-	rocket(d, 512, 150, 600, (240, 240, 245, 255), (210, 50, 50, 255), BLUE + (255,))
-	d.polygon([(460, 750), (564, 750), (512, 900)], fill=YELLOW + (255,))
+	rocket(d, 790, 40, 560, (240, 240, 245, 255), (210, 50, 50, 255), BLUE + (255,))
+	d.polygon([(745, 610), (835, 610), (790, 780)], fill=YELLOW + (255,))
+	head = cirria_head().crop((130, 80, 670, 640)).resize((610, 633), Image.LANCZOS)
+	img.alpha_composite(head, (120, 300))
+	glass = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+	g = ImageDraw.Draw(glass)
+	g.ellipse([65, 225, 790, 985], fill=(190, 225, 255, 38), outline=WHITE + (255,), width=24)
+	g.arc([130, 290, 720, 920], 195, 250, fill=WHITE + (170,), width=20)
+	img.alpha_composite(glass)
 	img.save(OUT / "rocket.png")
 
 
@@ -150,7 +166,8 @@ def scene():
 if __name__ == "__main__":
 	OUT.mkdir(exist_ok=True)
 	emblem()
-	mayor()
+	cirria_portrait()
+	cirria_diplo()
 	founder()
 	rocket_scientists()
 	scene()
