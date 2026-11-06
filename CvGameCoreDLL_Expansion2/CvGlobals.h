@@ -6364,10 +6364,15 @@ public:
 	{
 		return m_iGREAT_GENERALS_THRESHOLD_INCREASE;
 	}
-	// Science every city loses for each OTHER city in the empire (snowve)
+	// Science every city loses for each city in the empire beyond SCIENCE_PENALTY_FREE_CITIES (snowve)
 	inline int getSCIENCE_PENALTY_PER_EXTRA_CITY()
 	{
 		return m_iSCIENCE_PENALTY_PER_EXTRA_CITY;
+	}
+	// Cities the empire can hold before SCIENCE_PENALTY_PER_EXTRA_CITY starts (snowve)
+	inline int getSCIENCE_PENALTY_FREE_CITIES()
+	{
+		return m_iSCIENCE_PENALTY_FREE_CITIES;
 	}
 	// Feature flag: apply SCIENCE_PENALTY_PER_EXTRA_CITY at all (0 = off, the default) (snowve)
 	inline bool getCITY_COUNT_SCIENCE_PENALTY()
@@ -9083,6 +9088,7 @@ protected:
 	int m_iCOMBAT_EXPERIENCE_IN_BORDERS_PERCENT;
 	int m_iGREAT_GENERALS_THRESHOLD_INCREASE;
 	int m_iSCIENCE_PENALTY_PER_EXTRA_CITY;
+	int m_iSCIENCE_PENALTY_FREE_CITIES;
 	int m_iCITY_COUNT_SCIENCE_PENALTY;
 	int m_iUNIVERSITY_SCIENCE_PENALTY_PER_CITY;
 	int m_iUNIVERSITY_CITY_COUNT_SCIENCE_PENALTY;

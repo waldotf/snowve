@@ -8814,10 +8814,11 @@ int CvCity::GetBorderTraitYield(YieldTypes eIndex) const
 }
 
 //	--------------------------------------------------------------------------------
-/// A wider empire runs its science thinner: every city loses this percent of its yield for each other city we hold.
+/// A wider empire runs its science thinner: every city loses this percent of its yield for each city we hold beyond
+/// the first SCIENCE_PENALTY_FREE_CITIES (getNumCities, so puppets and conquered cities count).
 /// This used to be BUILDING_CITY_SCIENCE_PENALTY, stamped into each city on founding by Lua, which
 /// meant conquering, razing or losing a city left the count wrong until the next city was founded.
-/// Off unless the CITY_COUNT_SCIENCE_PENALTY define is non-zero (it is 0 by default).
+/// Off unless the CITY_COUNT_SCIENCE_PENALTY define is non-zero.
 int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
@@ -8832,7 +8833,7 @@ int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
 		return 0;
 	}
 
-	const int iExtraCities = GET_PLAYER(getOwner()).getNumCities() - 1;
+	const int iExtraCities = GET_PLAYER(getOwner()).getNumCities() - GC.getSCIENCE_PENALTY_FREE_CITIES();
 	if(iExtraCities <= 0)
 	{
 		return 0;
@@ -10981,7 +10982,7 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 		}
 	}
 
-	// Empire size: -1% per other city we hold (Science only, and only with CITY_COUNT_SCIENCE_PENALTY on)
+	// Empire size: -1% per city we hold beyond SCIENCE_PENALTY_FREE_CITIES (Science only, and only with CITY_COUNT_SCIENCE_PENALTY on)
 	iTempMod = GetEmpireSizeYieldPenalty(eIndex);
 	iModifier += iTempMod;
 	if(toolTipSink)
