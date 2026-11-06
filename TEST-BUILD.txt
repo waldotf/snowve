@@ -1,22 +1,36 @@
-Malros Mod 8.5.3-B3.6
+Malros Mod 8.5.3-B3.7
 =====================
 
-New since 8.5.3-B3.5
+Replaces the first 8.5.3-B3.7 build. Everyone must reinstall: the DLL differs under the same version name.
 
-Skyrim (the Dragonborn), C tier
-- Dragonborn: +1 Faith per turn in each city producing a unit. Melee units may move after attacking.
-- Dovahkiin (replaces the Spearman): 11 Strength, 75 Production. Fus Ro Dah: Heavy Charge; the attacked enemy gets no defense from Hills, Mountains or features. Chat line on each push-back.
-- Sovngarde (replaces the Shrine): +1 Faith, +1 Culture, +1 Gold. Units trained in its city give Faith equal to half their base Combat Strength when an enemy kills them.
-- Chat line "arrow to the knee" when an enemy archer-class unit kills a Skyrim unit.
+New since 8.5.3-B3.6
 
-Call of Duty (Captain Price), A tier
-- Tactical Insertion: gunpowder units (including Paratroopers) +50% Combat Strength, but removed 10 turns after they were created; upgrading does not restart the count. 25 enemy units killed in combat in a row without losing a unit in combat: an Atomic Bomb in the Capital.
-- COD Lobby (replaces the Monument): +1 Food, +1 Production.
-- 360 No-scoper (replaces the Crossbowman): Indirect Fire, +10% Combat Strength against Archer, Mounted Ranged and Siege units.
-- Uses America's art as placeholders. Cities are named after the Call of Duty titles in release order.
+Assassin's Creed (Ezio Auditore), B tier
+- Behind Enemy Lines: from turn 10, every 5 turns you see around a random city of a civilization you are at war with, until your next turn.
+- Assassin (replaces the Scout): 33% more damage in melee combat against Ancient and Classical Era units.
+- Stonemason's Temple (replaces the Temple): +3 Faith; units trained there get +5% Combat Strength next to your Assassins.
+- Own painted art; city art and music come from Venice.
+
+Sim City (the Mayor), A tier
+- Simming to Space: while not at war with any civilization or city-state, +100% Food and +100% Production in all cities (barbarians do not count). +1 Science in each city for every building and wonder in it.
+- City Founder (replaces the Settler): each city it founds, including the capital, gives +10 Gold and +10 Golden Age points.
+- Rocket Scientists (replaces the Apollo Program): 375 Production instead of 750, unlocks the spaceship parts and gives +15% Science in all Sim City cities.
+
+Player Indicators
+- Press G to mark tiles for teammates, hold G and drag to draw arrows. The hex grid toggle moves to Ctrl+G. A panel top left shows and clears the marks. Up to 40 city spot marks per player.
+
+Balance
+- Liberty finisher: +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels. National Wonders stay at +20%.
+- Commerce finisher: Markets, Banks and Stock Exchanges each give +5 Gold and +5 Science. The Gold-to-Science conversion is removed.
+- Houses of Worship: Art, Music and Drama Houses cost 80 Faith on Quick (was 100).
+
+Art and fixes
+- New Call of Duty artwork and new Pokemon art in the civ colors. Dante, Artillery and KnightKitten are removed from the menu backgrounds.
+- Minecraft no longer replaces the notification panel, so EUI's diplomacy panel works again.
+- Special characters such as umlauts display correctly again in about 580 game texts (garbled since B3.4).
 
 Validation and use
-- New DLL for Skyrim's native hooks. XML well-formedness checked; no Lua syntax check or native tests were run for this build.
+- New DLL for Assassin's Creed and Sim City. XML well-formedness checked; no Lua syntax check or native tests were run for this build.
 - Not yet tested in a live game or human multiplayer. Start a new game; all multiplayer players must use the complete same build.
 - No local recorder or Quebec gameplay changes are included.
 
@@ -33,4 +47,4 @@ Install
   (leave the ModUserData folder next to it alone). Civ V rebuilds the cache on
   the next start, which takes a bit longer. With an old cache the game can fail
   to load.
-- Everyone in a game needs this build. The lobby title shows "Malros Mod 8.5.3-B3.6".
+- Everyone in a game needs this build. The lobby title shows "Malros Mod 8.5.3-B3.7".

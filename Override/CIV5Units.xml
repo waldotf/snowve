@@ -13236,6 +13236,7 @@
 	  <Row><StrategicViewType>ART_DEF_UNIT_POKEMON_PIKACHU</StrategicViewType><TileType>Unit</TileType><Asset>sv_pokemon_pikachu.dds</Asset></Row>
   <Row><StrategicViewType>ART_DEF_UNIT_WALLACHIA_VITEAZ</StrategicViewType><TileType>Unit</TileType><Asset>sv_Calarasi.dds</Asset></Row>
   <Row><StrategicViewType>ART_DEF_IMPROVEMENT_SKIRM_WALLACHIA_CHURCH</StrategicViewType><TileType>Improvement</TileType><Asset>sv_castro.dds</Asset></Row>
+  <Row><StrategicViewType>ART_DEF_UNIT_ASSASSIN_ASSASSIN</StrategicViewType><TileType>Unit</TileType><Asset>SV_Scout.dds</Asset></Row>
 </ArtDefine_StrategicView>
 
 	<ArtDefine_UnitInfoMemberInfos>
@@ -14960,6 +14961,7 @@
 		</Row>
 	  <Row><UnitInfoType>ART_DEF_UNIT_POKEMON_PIKACHU</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_POKEMON_PIKACHU</UnitMemberInfoType><NumMembers>6</NumMembers></Row>
   <Row><UnitInfoType>ART_DEF_UNIT_WALLACHIA_VITEAZ</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</UnitMemberInfoType><NumMembers>3</NumMembers></Row>
+  <Row><UnitInfoType>ART_DEF_UNIT_ASSASSIN_ASSASSIN</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_ASSASSIN_ASSASSIN</UnitMemberInfoType><NumMembers>4</NumMembers></Row>
 </ArtDefine_UnitInfoMemberInfos>
 
 	<ArtDefine_UnitInfos>
@@ -16144,6 +16146,7 @@
 		</Row>
 	  <Row><Type>ART_DEF_UNIT_POKEMON_PIKACHU</Type><DamageStates>1</DamageStates><Formation>Archer</Formation></Row>
   <Row><Type>ART_DEF_UNIT_WALLACHIA_VITEAZ</Type><DamageStates>1</DamageStates><Formation>DefaultCavalry</Formation></Row>
+  <Row><Type>ART_DEF_UNIT_ASSASSIN_ASSASSIN</Type><DamageStates>1</DamageStates><Formation>Scout</Formation></Row>
 </ArtDefine_UnitInfos>
 
 	<ArtDefine_UnitMemberCombatWeapons>
@@ -19050,6 +19053,7 @@
   <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_POKEMON_PIKACHU</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10</VisKillStrengthMin><VisKillStrengthMax>20</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag><MissTargetSlopRadius>10</MissTargetSlopRadius></Row>
   <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>METAL</WeaponTypeTag><WeaponTypeSoundOverrideTag>SWORD</WeaponTypeSoundOverrideTag></Row>
   <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10</VisKillStrengthMin><VisKillStrengthMax>20</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag><MissTargetSlopRadius>10</MissTargetSlopRadius></Row>
+  <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_ASSASSIN_ASSASSIN</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>BLUNT</WeaponTypeTag><WeaponTypeSoundOverrideTag>SPEAR</WeaponTypeSoundOverrideTag></Row>
 </ArtDefine_UnitMemberCombatWeapons>
 
 	<ArtDefine_UnitMemberCombats>
@@ -21874,6 +21878,7 @@
 		</Row>
 	  <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_POKEMON_PIKACHU</UnitMemberType><EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions><ShortMoveRadius>12</ShortMoveRadius><ShortMoveRate>0.34999999403954</ShortMoveRate><TargetHeight>8</TargetHeight><HasShortRangedAttack>1</HasShortRangedAttack><HasLongRangedAttack>1</HasLongRangedAttack><HasRefaceAfterCombat>1</HasRefaceAfterCombat><ReformBeforeCombat>1</ReformBeforeCombat></Row>
   <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</UnitMemberType><EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions><ShortMoveRadius>24</ShortMoveRadius><ShortMoveRate>0.34999999403954</ShortMoveRate><TurnRateMin>0.5</TurnRateMin><TurnRateMax>0.75</TurnRateMax><TurnFacingRateMin>15</TurnFacingRateMin><TurnFacingRateMax>20</TurnFacingRateMax><TargetHeight>12</TargetHeight><HasStationaryMelee>1</HasStationaryMelee><HasRefaceAfterCombat>1</HasRefaceAfterCombat><ReformBeforeCombat>2</ReformBeforeCombat><OnlyTurnInMovementActions>1</OnlyTurnInMovementActions><RushAttackFormation>DefaultCavalry</RushAttackFormation></Row>
+  <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_ASSASSIN_ASSASSIN</UnitMemberType><EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions><ShortMoveRadius>12</ShortMoveRadius><ShortMoveRate>0.34999999403954</ShortMoveRate><TargetHeight>8</TargetHeight><HasRefaceAfterCombat>1</HasRefaceAfterCombat></Row>
 </ArtDefine_UnitMemberCombats>
 
 	<ArtDefine_UnitMemberInfos>
@@ -24205,6 +24210,7 @@
 	  <Row><Type>ART_DEF_UNIT_MEMBER_CL_PESILAT</Type><Scale>0.1360800005793552â€¬</Scale><Model>u_malaysian_silat.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
   <Row><Type>ART_DEF_UNIT_MEMBER_POKEMON_PIKACHU</Type><Scale>0.14000000059605</Scale><Model>PaviseCrossbowman.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
   <Row><Type>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</Type><Scale>0.11999999731779</Scale><Model>Calarasi.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
+  <Row><Type>ART_DEF_UNIT_MEMBER_ASSASSIN_ASSASSIN</Type><Scale>1.35</Scale><Model>Assassin.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
 </ArtDefine_UnitMemberInfos>
 
 	<Table name="ArtStyleTypes">
@@ -35091,6 +35097,8 @@
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
+  <Row><Type>BUILDINGCLASS_ASSASSIN_TARGET_X</Type><DefaultBuilding>BUILDING_ASSASSIN_TARGET_X</DefaultBuilding><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+  <Row><Type>BUILDINGCLASS_ASSASSIN_TARGET_Y</Type><DefaultBuilding>BUILDING_ASSASSIN_TARGET_Y</DefaultBuilding><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
 </BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -35545,6 +35553,7 @@
 			<BuildingType>BUILDING_RLYEH_NAMELESS_TEMPLE</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 		</Row>
+  <Row><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType><BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType></Row>
 	</Building_ClassesNeededInCity> 
 
 	<Table name="Building_DomainFreeExperiencePerGreatWork">
@@ -38236,6 +38245,8 @@
 			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
 			<Flavor>10</Flavor>
 		</Row>
+  <Row><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>40</Flavor></Row>
+  <Row><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>10</Flavor></Row>
 </Building_Flavors>
 
 	<Table name="Building_FreeSpecialistCounts">
@@ -44302,6 +44313,7 @@
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
+  <Row><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType><YieldType>YIELD_FAITH</YieldType><Yield>3</Yield></Row>
 </Building_YieldChanges>
 
 	<Table name="Building_YieldChangesPerPop">
@@ -49437,7 +49449,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
 			<Cost>-1</Cost>
-			<FaithCost>150</FaithCost>
+			<FaithCost>120</FaithCost>
 			<Happiness>1</Happiness>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<MinAreaSize>-1</MinAreaSize>
@@ -49454,7 +49466,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
 			<Cost>-1</Cost>
-			<FaithCost>150</FaithCost>
+			<FaithCost>120</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>100</ConquestProb>
@@ -49472,7 +49484,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
 			<Cost>-1</Cost>
-			<FaithCost>150</FaithCost>
+			<FaithCost>120</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>100</ConquestProb>
@@ -51193,8 +51205,8 @@
 			<BuildingClass>BUILDINGCLASS_MONUMENT</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<FreeStartEra>ERA_MEDIEVAL</FreeStartEra>
-			<PortraitIndex>21</PortraitIndex>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
 		<Row>
 			<Type>BUILDING_COD_KILLSTREAK</Type>
@@ -51210,9 +51222,12 @@
 			<BuildingClass>BUILDINGCLASS_COD_KILLSTREAK</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<GreatWorkCount>-1</GreatWorkCount>
-			<PortraitIndex>21</PortraitIndex>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<PortraitIndex>5</PortraitIndex>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
+  <Row><Type>BUILDING_ASSASSIN_STONEMASON</Type><Description>TXT_KEY_BUILDING_ASSASSIN_STONEMASON</Description><Civilopedia>TXT_KEY_BUILDING_ASSASSIN_STONEMASON_TEXT</Civilopedia><Strategy>TXT_KEY_BUILDING_ASSASSIN_STONEMASON_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_ASSASSIN_STONEMASON_HELP</Help><GoldMaintenance>2</GoldMaintenance><Cost>100</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass><ArtDefineTag>TEMPLE</ArtDefineTag><MaxStartEra>ERA_RENAISSANCE</MaxStartEra><PrereqTech>TECH_PHILOSOPHY</PrereqTech><TrainedFreePromotion>PROMOTION_ASSASSIN_STONEMASON</TrainedFreePromotion><PortraitIndex>3</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas></Row>
+  <Row><Type>BUILDING_ASSASSIN_TARGET_X</Type><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><Civilopedia>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Strategy><Help>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_ASSASSIN_TARGET_X</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>21</PortraitIndex><IconAtlas>BW_ATLAS_1</IconAtlas></Row>
+  <Row><Type>BUILDING_ASSASSIN_TARGET_Y</Type><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><Civilopedia>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Strategy><Help>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_ASSASSIN_TARGET_Y</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>21</PortraitIndex><IconAtlas>BW_ATLAS_1</IconAtlas></Row>
 </Buildings>
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -54520,6 +54535,7 @@
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<BuildingType>BUILDING_COD_LOBBY</BuildingType>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType></Row>
 </Civilization_BuildingClassOverrides>
 
 	<Table name="Civilization_CityNames">
@@ -72636,6 +72652,26 @@
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_18</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_19</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><CityName>TXT_KEY_CITY_NAME_SKYRIM_20</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_1</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_2</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_3</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_4</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_5</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_6</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_7</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_8</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_9</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_10</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_11</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_12</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_13</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_14</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_15</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_16</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_17</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_18</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_19</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><CityName>TXT_KEY_CITY_NAME_SIMCITY_20</CityName></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
@@ -72729,6 +72765,26 @@
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_COD_23</CityName>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_1</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_2</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_3</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_4</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_5</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_6</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_7</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_8</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_9</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_10</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_11</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_12</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_13</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_14</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_15</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_16</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_17</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_18</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_19</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_20</CityName></Row>
 </Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -73362,11 +73418,13 @@
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
 </Civilization_FreeBuildingClasses>
 
 	<Table name="Civilization_FreeTechs">
@@ -73965,11 +74023,13 @@
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
 			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
 </Civilization_FreeTechs>
 
 	<Table name="Civilization_FreeUnits">
@@ -74868,6 +74928,7 @@
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
@@ -74875,6 +74936,7 @@
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
 			<Count>1</Count>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
 </Civilization_FreeUnits>
 
 	<Table name="Civilization_Leaders">
@@ -75477,11 +75539,13 @@
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><LeaderheadType>LEADER_POKEMON_ASH</LeaderheadType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><LeaderheadType>LEADER_VLAD</LeaderheadType></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><LeaderheadType>LEADER_SKYRIM_DRAGONBORN</LeaderheadType></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><LeaderheadType>LEADER_SIMCITY_MAYOR</LeaderheadType></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
 			<LeaderheadType>LEADER_COD_PRICE</LeaderheadType>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><LeaderheadType>LEADER_ASSASSIN_EZIO</LeaderheadType></Row>
 </Civilization_Leaders>
 
 	<Table name="Civilization_Religions">
@@ -76060,11 +76124,13 @@
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><ReligionType>RELIGION_SHINTO</ReligionType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><ReligionType>RELIGION_ORTHODOXY</ReligionType></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><ReligionType>RELIGION_CHRISTIANITY</ReligionType></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><ReligionType>RELIGION_PROTESTANTISM</ReligionType></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
 			<ReligionType>RELIGION_PROTESTANTISM</ReligionType>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><ReligionType>RELIGION_CHRISTIANITY</ReligionType></Row>
 </Civilization_Religions>
 
 	<Table name="Civilization_SpyNames">
@@ -81865,6 +81931,16 @@
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_8</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_9</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SKYRIM_10</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SIMCITY_1</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SIMCITY_2</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SIMCITY_3</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SIMCITY_4</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SIMCITY_5</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SIMCITY_6</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SIMCITY_7</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SIMCITY_8</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SIMCITY_9</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><SpyName>TXT_KEY_SPY_NAME_SIMCITY_10</SpyName></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
@@ -81906,6 +81982,16 @@
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_COD_10</SpyName>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_1</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_2</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_3</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_4</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_5</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_6</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_7</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_8</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_9</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_10</SpyName></Row>
 </Civilization_SpyNames>
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -82953,12 +83039,14 @@
   <Row><CivilizationType>CIVILIZATION_POKEMON</CivilizationType><UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType><UnitType>UNIT_POKEMON_PIKACHU</UnitType></Row>
   <Row><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><UnitClassType>UNITCLASS_KNIGHT</UnitClassType><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType></Row>
   <Row><CivilizationType>CIVILIZATION_SKYRIM</CivilizationType><UnitClassType>UNITCLASS_SPEARMAN</UnitClassType><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType></Row>
+  <Row><CivilizationType>CIVILIZATION_SIMCITY</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitType>UNIT_SIMCITY_CITY_FOUNDER</UnitType></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<CivilizationType>CIVILIZATION_COD</CivilizationType>
 			<UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType>
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
 		</Row>
+  <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><UnitClassType>UNITCLASS_SCOUT</UnitClassType><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType></Row>
 </Civilization_UnitClassOverrides>
 
 	<Table name="Civilizations">
@@ -86226,6 +86314,7 @@
   <Row><Type>CIVILIZATION_POKEMON</Type><Description>TXT_KEY_CIV_POKEMON_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_POKEMON</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_POKEMON_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_POKEMON_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_POKEMON</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_ENGLAND</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas><AlphaIconAtlas>POKEMON_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_POKEMON_TEXT</DawnOfManQuote><DawnOfManImage>Pokemon_DoM.dds</DawnOfManImage><SoundtrackTag>Germany</SoundtrackTag></Row>
   <Row><Type>CIVILIZATION_WALLACHIA</Type><Description>TXT_KEY_CIV_WALLACHIA_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_WALLACHIA</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_WALLACHIA_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_WALLACHIA_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_WALLACHIA</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_POLAND</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas><AlphaIconAtlas>WALLACHIA_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_WALLACHIA_TEXT</DawnOfManQuote><DawnOfManImage>Wallachia_DoM.dds</DawnOfManImage><SoundtrackTag>Poland</SoundtrackTag></Row>
   <Row><Type>CIVILIZATION_SKYRIM</Type><Description>TXT_KEY_CIV_SKYRIM_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_SKYRIM</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_SKYRIM_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_SKYRIM_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_SKYRIM</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_DENMARK</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>SKYRIM_ATLAS</IconAtlas><AlphaIconAtlas>SKYRIM_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_SKYRIM_TEXT</DawnOfManQuote><DawnOfManImage>Skyrim_DoM.dds</DawnOfManImage><SoundtrackTag>Denmark</SoundtrackTag></Row>
+  <Row><Type>CIVILIZATION_SIMCITY</Type><Description>TXT_KEY_CIV_SIMCITY_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_SIMCITY</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_SIMCITY_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_SIMCITY_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_SIMCITY</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>SIMCITY_ATLAS</IconAtlas><AlphaIconAtlas>SIMCITY_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_SIMCITY_TEXT</DawnOfManQuote><DawnOfManImage>SimCity_DoM.dds</DawnOfManImage><SoundtrackTag>America</SoundtrackTag></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<Type>CIVILIZATION_COD</Type>
@@ -86241,13 +86330,14 @@
 			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
 			<ArtStylePrefix>EUROPEAN</ArtStylePrefix>
 			<PortraitIndex>0</PortraitIndex>
-			<IconAtlas>CIV_COLOR_ATLAS</IconAtlas>
-			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
+			<AlphaIconAtlas>COD_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>generic_map.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_COD_TEXT</DawnOfManQuote>
-			<DawnOfManImage>generic_DoM.dds</DawnOfManImage>
+			<DawnOfManImage>CodDawn.dds</DawnOfManImage>
 			<SoundtrackTag>America</SoundtrackTag>
 		</Row>
+  <Row><Type>CIVILIZATION_ASSASSIN</Type><Description>TXT_KEY_CIV_ASSASSIN_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_ASSASSIN</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_ASSASSIN_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_ASSASSIN_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_ASSASSIN</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_VENICE</ArtDefineTag><ArtStyleType>ARTSTYLE_GRECO_ROMAN</ArtStyleType><ArtStyleSuffix>_MED</ArtStyleSuffix><ArtStylePrefix>MEDITERRANEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas><AlphaIconAtlas>ASSASSIN_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_ASSASSIN_TEXT</DawnOfManQuote><DawnOfManImage>Assassin_DoM.dds</DawnOfManImage><SoundtrackTag>Venice</SoundtrackTag></Row>
 </Civilizations>
 
 	<Table name="Climates">
@@ -89787,6 +89877,8 @@
   <Row><Type>COLOR_PLAYER_WALLACHIA_BACKGROUND</Type><Red>0.7450980392156863</Red><Green>0.611764705882353</Green><Blue>0.3137254901960784</Blue><Alpha>1</Alpha></Row>
   <Row><Type>COLOR_PLAYER_SKYRIM_ICON</Type><Red>0.88</Red><Green>0.88</Green><Blue>0.86</Blue><Alpha>1</Alpha></Row>
   <Row><Type>COLOR_PLAYER_SKYRIM_BACKGROUND</Type><Red>0.16</Red><Green>0.23</Green><Blue>0.32</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_SIMCITY_ICON</Type><Red>0.95</Red><Green>0.76</Green><Blue>0.19</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_SIMCITY_BACKGROUND</Type><Red>0.12</Red><Green>0.35</Green><Blue>0.66</Blue><Alpha>1</Alpha></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<Type>COLOR_PLAYER_COD_ICON</Type>
@@ -89802,6 +89894,8 @@
 			<Blue>0.09</Blue>
 			<Alpha>1</Alpha>
 		</Row>
+  <Row><Type>COLOR_PLAYER_ASSASSIN_ICON</Type><Red>0.92</Red><Green>0.92</Green><Blue>0.92</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_ASSASSIN_BACKGROUND</Type><Red>0.55</Red><Green>0.06</Green><Blue>0.08</Blue><Alpha>1</Alpha></Row>
 </Colors>
 
 	<Table name="Commands">
@@ -137234,6 +137328,177 @@
   <Row><Atlas>SKYRIM_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>SkyrimAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
   <Row><Atlas>SKYRIM_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>SkyrimAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
   <Row><Atlas>SKYRIM_DOVAHKIIN_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>SkyrimDovahkiinFlag_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ATLAS</Atlas><IconSize>256</IconSize><Filename>SimCityAtlas_256.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ATLAS</Atlas><IconSize>128</IconSize><Filename>SimCityAtlas_128.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ATLAS</Atlas><IconSize>80</IconSize><Filename>SimCityAtlas_80.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ATLAS</Atlas><IconSize>64</IconSize><Filename>SimCityAtlas_64.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ATLAS</Atlas><IconSize>45</IconSize><Filename>SimCityAtlas_45.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ATLAS</Atlas><IconSize>32</IconSize><Filename>SimCityAtlas_32.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>SimCityAlpha_128.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>SimCityAlpha_80.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>SimCityAlpha_64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>SimCityAlpha_48.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ALPHA_ATLAS</Atlas><IconSize>45</IconSize><Filename>SimCityAlpha_45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>SimCityAlpha_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>SimCityAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>SimCityAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>SIMCITY_FOUNDER_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>SimCityFounderFlag_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+		<!-- Call of Duty artwork: tools/cod-art/README.md -->
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>CodAtlas256.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>CodAlpha256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>CodAtlas128.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>CodAlpha128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>CodAtlas80.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>CodAlpha80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>CodAtlas64.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>CodAlpha64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>CodAtlas48.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>CodAlpha48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>CodAtlas45.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>CodAlpha45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>CodAtlas32.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>CodAlpha32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>CodAtlas24.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>CodAlpha24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>22</IconSize>
+			<Filename>CodAtlas22.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>22</IconSize>
+			<Filename>CodAlpha22.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_COLOR_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>CodAtlas16.dds</Filename>
+			<IconsPerRow>4</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>COD_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>CodAlpha16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+  <Row><Atlas>ASSASSIN_ATLAS</Atlas><IconSize>256</IconSize><Filename>AssassinAtlas_256.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ATLAS</Atlas><IconSize>128</IconSize><Filename>AssassinAtlas_128.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ATLAS</Atlas><IconSize>80</IconSize><Filename>AssassinAtlas_80.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ATLAS</Atlas><IconSize>64</IconSize><Filename>AssassinAtlas_64.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ATLAS</Atlas><IconSize>45</IconSize><Filename>AssassinAtlas_45.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ATLAS</Atlas><IconSize>32</IconSize><Filename>AssassinAtlas_32.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>AssassinAlpha_128.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>AssassinAlpha_80.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>AssassinAlpha_64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>AssassinAlpha_48.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>45</IconSize><Filename>AssassinAlpha_45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>AssassinAlpha_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>AssassinAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>AssassinAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ASSASSIN_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>AssassinFlag_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
 </IconTextureAtlases>
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -168823,6 +169088,44 @@
   <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>5</Flavor></Row>
   <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>5</Flavor></Row>
   <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_NAVAL</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_NAVAL_RECON</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_AIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_CULTURE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_WONDER</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_DIPLOMACY</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_SPACESHIP</FlavorType><Flavor>10</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_WATER_CONNECTION</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_NUKE</FlavorType><Flavor>2</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_USE_NUKE</FlavorType><Flavor>1</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_ESPIONAGE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_ANTIAIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_AIR_CARRIER</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>3</Flavor></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<LeaderType>LEADER_COD_PRICE</LeaderType>
@@ -169014,6 +169317,44 @@
 			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
 			<Flavor>4</Flavor>
 		</Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>8</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_NAVAL</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_NAVAL_RECON</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_AIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_CULTURE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_WONDER</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_DIPLOMACY</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_SPACESHIP</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_WATER_CONNECTION</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_NUKE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_USE_NUKE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_ESPIONAGE</FlavorType><Flavor>9</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_ANTIAIR</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_AIR_CARRIER</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>3</Flavor></Row>
 </Leader_Flavors>
 
 	<Table name="Leader_MajorCivApproachBiases">
@@ -172347,11 +172688,13 @@
   <Row><LeaderType>LEADER_POKEMON_ASH</LeaderType><TraitType>TRAIT_POKEMON</TraitType></Row>
   <Row><LeaderType>LEADER_VLAD</LeaderType><TraitType>TRAIT_WALLACHIA</TraitType></Row>
   <Row><LeaderType>LEADER_SKYRIM_DRAGONBORN</LeaderType><TraitType>TRAIT_SKYRIM</TraitType></Row>
+  <Row><LeaderType>LEADER_SIMCITY_MAYOR</LeaderType><TraitType>TRAIT_SIMCITY</TraitType></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<LeaderType>LEADER_COD_PRICE</LeaderType>
 			<TraitType>TRAIT_COD</TraitType>
 		</Row>
+  <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><TraitType>TRAIT_ASSASSIN</TraitType></Row>
 </Leader_Traits>
 
 	<Table name="Leaders">
@@ -175882,13 +176225,14 @@
   <Row><Type>LEADER_POKEMON_ASH</Type><Description>TXT_KEY_LEADER_POKEMON_ASH</Description><Civilopedia>TXT_KEY_LEADER_POKEMON_ASH_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_POKEMON_ASH</CivilopediaTag><ArtDefineTag>Denmark_Bluetooth_Scene.xml</ArtDefineTag><VictoryCompetitiveness>8</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>8</Boldness><DiploBalance>4</DiploBalance><WarmongerHate>4</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>4</Neediness><Forgiveness>4</Forgiveness><Chattiness>5</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas></Row>
   <Row><Type>LEADER_VLAD</Type><Description>TXT_KEY_LEADER_VLAD</Description><Civilopedia>TXT_KEY_LEADER_VLAD_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_VLAD</CivilopediaTag><ArtDefineTag>Poland_Casimir_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>2</WonderCompetitiveness><MinorCivCompetitiveness>2</MinorCivCompetitiveness><Boldness>10</Boldness><DiploBalance>6</DiploBalance><WarmongerHate>8</WarmongerHate><DenounceWillingness>9</DenounceWillingness><DoFWillingness>3</DoFWillingness><Loyalty>7</Loyalty><Neediness>6</Neediness><Forgiveness>1</Forgiveness><Chattiness>2</Chattiness><Meanness>9</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas></Row>
   <Row><Type>LEADER_SKYRIM_DRAGONBORN</Type><Description>TXT_KEY_LEADER_SKYRIM_DRAGONBORN</Description><Civilopedia>TXT_KEY_LEADER_SKYRIM_DRAGONBORN_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_SKYRIM_DRAGONBORN</CivilopediaTag><ArtDefineTag>Denmark_Bluetooth_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>4</MinorCivCompetitiveness><Boldness>9</Boldness><DiploBalance>5</DiploBalance><WarmongerHate>5</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>5</Neediness><Forgiveness>5</Forgiveness><Chattiness>5</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>SKYRIM_ATLAS</IconAtlas></Row>
+  <Row><Type>LEADER_SIMCITY_MAYOR</Type><Description>TXT_KEY_LEADER_SIMCITY_MAYOR</Description><Civilopedia>TXT_KEY_LEADER_SIMCITY_MAYOR_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_SIMCITY_MAYOR</CivilopediaTag><ArtDefineTag>Washington_Scene.xml</ArtDefineTag><VictoryCompetitiveness>7</VictoryCompetitiveness><WonderCompetitiveness>7</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>3</Boldness><DiploBalance>7</DiploBalance><WarmongerHate>8</WarmongerHate><DenounceWillingness>4</DenounceWillingness><DoFWillingness>7</DoFWillingness><Loyalty>6</Loyalty><Neediness>5</Neediness><Forgiveness>6</Forgiveness><Chattiness>6</Chattiness><Meanness>3</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>SIMCITY_ATLAS</IconAtlas></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<Type>LEADER_COD_PRICE</Type>
 			<Description>TXT_KEY_LEADER_COD_PRICE</Description>
 			<Civilopedia>TXT_KEY_LEADER_COD_PRICE_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_COD_PRICE</CivilopediaTag>
-			<ArtDefineTag>Washington_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>CodPrice_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>3</WonderCompetitiveness>
 			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
@@ -175902,9 +176246,10 @@
 			<Forgiveness>3</Forgiveness>
 			<Chattiness>4</Chattiness>
 			<Meanness>7</Meanness>
-			<PortraitIndex>0</PortraitIndex>
-			<IconAtlas>LEADER_ATLAS</IconAtlas>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
+  <Row><Type>LEADER_ASSASSIN_EZIO</Type><Description>TXT_KEY_LEADER_ASSASSIN_EZIO</Description><Civilopedia>TXT_KEY_LEADER_ASSASSIN_EZIO_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ASSASSIN_EZIO</CivilopediaTag><ArtDefineTag>AssassinEzio_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>7</Boldness><DiploBalance>5</DiploBalance><WarmongerHate>5</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>5</Neediness><Forgiveness>4</Forgiveness><Chattiness>4</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas></Row>
 </Leaders>
 
 	<Table name="LeagueNames">
@@ -188124,6 +188469,7 @@
   <Row><Type>PLAYERCOLOR_POKEMON</Type><PrimaryColor>COLOR_PLAYER_POKEMON_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_POKEMON_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
   <Row><Type>PLAYERCOLOR_WALLACHIA</Type><PrimaryColor>COLOR_PLAYER_WALLACHIA_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_WALLACHIA_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
   <Row><Type>PLAYERCOLOR_SKYRIM</Type><PrimaryColor>COLOR_PLAYER_SKYRIM_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_SKYRIM_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+  <Row><Type>PLAYERCOLOR_SIMCITY</Type><PrimaryColor>COLOR_PLAYER_SIMCITY_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_SIMCITY_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<Type>PLAYERCOLOR_COD</Type>
@@ -188131,6 +188477,7 @@
 			<SecondaryColor>COLOR_PLAYER_COD_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
+  <Row><Type>PLAYERCOLOR_ASSASSIN</Type><PrimaryColor>COLOR_PLAYER_ASSASSIN_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_ASSASSIN_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
 </PlayerColors>
 
 	<Table name="PlayerOptions">
@@ -196006,7 +196353,7 @@
 			<GridY>0</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
-			<AllowsGoldScienceConversion>true</AllowsGoldScienceConversion>
+			<AllowsGoldScienceConversion>false</AllowsGoldScienceConversion>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
@@ -207015,6 +207362,61 @@
 			<ProductionModifier>20</ProductionModifier> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HOTEL</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_LIBERTY_FINISHER</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
+			<ProductionModifier>15</ProductionModifier> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
 			<ProductionModifier>100</ProductionModifier> 
@@ -207378,6 +207780,42 @@
 			<YieldChange>2</YieldChange>
 		</Row>
 		
+		<Row>
+			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>5</YieldChange>
+		</Row>
 	</Policy_BuildingClassYieldChanges> 
 
 	<Table name="Policy_BuildingClassYieldModifiers">
@@ -209811,6 +210249,21 @@
 			<FlavorType>FLAVOR_DEFENSE</FlavorType> 
 			<Flavor>20</Flavor> 
 		</Row>
+		<Row> <!-- Sim City -->
+			<ProjectType>PROJECT_SIMCITY_ROCKET_SCIENTISTS</ProjectType> 
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType> 
+			<Flavor>250</Flavor> 
+		</Row>
+		<Row> <!-- Sim City -->
+			<ProjectType>PROJECT_SIMCITY_ROCKET_SCIENTISTS</ProjectType> 
+			<FlavorType>FLAVOR_WONDER</FlavorType> 
+			<Flavor>10</Flavor> 
+		</Row>
+		<Row> <!-- Sim City -->
+			<ProjectType>PROJECT_SIMCITY_ROCKET_SCIENTISTS</ProjectType> 
+			<FlavorType>FLAVOR_SCIENCE</FlavorType> 
+			<Flavor>25</Flavor> 
+		</Row>
 	</Project_Flavors> 
 
 	<Table name="Project_Prereqs">
@@ -210044,6 +210497,28 @@
 			<VictoryPrereq>VICTORY_SPACE_RACE</VictoryPrereq> 
 			<PortraitIndex>35</PortraitIndex> 
 			<IconAtlas>BW_ATLAS_2</IconAtlas> 
+		</Row>
+		<Row> <!-- Sim City -->
+			<ID>6</ID> 
+			<Type>PROJECT_SIMCITY_ROCKET_SCIENTISTS</Type> 
+			<Description>TXT_KEY_PROJECT_SIMCITY_ROCKET_SCIENTISTS</Description> 
+			<Civilopedia>TXT_KEY_PROJECT_SIMCITY_ROCKET_SCIENTISTS_PEDIA</Civilopedia> 
+			<Strategy>TXT_KEY_PROJECT_SIMCITY_ROCKET_SCIENTISTS_STRATEGY</Strategy> 
+			<Help>TXT_KEY_PROJECT_SIMCITY_ROCKET_SCIENTISTS_HELP</Help> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>1</MaxTeamInstances> 
+			<Cost>375</Cost> 
+			<NukeInterception>0</NukeInterception> 
+			<CultureBranchesRequired>0</CultureBranchesRequired> 
+			<TechShare>0</TechShare> 
+			<VictoryDelayPercent>0</VictoryDelayPercent> 
+			<Spaceship>false</Spaceship> 
+			<Religious>false</Religious> 
+			<AllowsNukes>false</AllowsNukes> 
+			<VictoryPrereq>VICTORY_SPACE_RACE</VictoryPrereq> 
+			<TechPrereq>TECH_ROCKETRY</TechPrereq> 
+			<PortraitIndex>3</PortraitIndex> 
+			<IconAtlas>SIMCITY_ATLAS</IconAtlas> 
 		</Row>
 	</Projects> 
 
@@ -232643,6 +233118,7 @@
   <Row><Type>TRAIT_POKEMON</Type><Description>TXT_KEY_TRAIT_POKEMON</Description><ShortDescription>TXT_KEY_TRAIT_POKEMON_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
   <Row><Type>TRAIT_WALLACHIA</Type><Description>TXT_KEY_TRAIT_WALLACHIA</Description><ShortDescription>TXT_KEY_TRAIT_WALLACHIA_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
   <Row><Type>TRAIT_SKYRIM</Type><Description>TXT_KEY_TRAIT_SKYRIM</Description><ShortDescription>TXT_KEY_TRAIT_SKYRIM_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
+  <Row><Type>TRAIT_SIMCITY</Type><Description>TXT_KEY_TRAIT_SIMCITY</Description><ShortDescription>TXT_KEY_TRAIT_SIMCITY_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<Type>TRAIT_COD</Type>
@@ -232650,6 +233126,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_COD_SHORT</ShortDescription>
 			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
+  <Row><Type>TRAIT_ASSASSIN</Type><Description>TXT_KEY_TRAIT_ASSASSIN</Description><ShortDescription>TXT_KEY_TRAIT_ASSASSIN_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
 </Traits>
 
 	<Table name="TurnTimers">
@@ -234749,12 +235226,14 @@
   <Row><UnitType>UNIT_POKEMON_PIKACHU</UnitType><SelectionSound>AS2D_SELECT_CROSSBOWMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_CROSSBOWMAN</FirstSelectionSound></Row>
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><SelectionSound>AS2D_SELECT_KNIGHT</SelectionSound><FirstSelectionSound>AS2D_BIRTH_KNIGHT</FirstSelectionSound></Row>
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><SelectionSound>AS2D_SELECT_PIKEMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_PIKEMAN</FirstSelectionSound></Row>
+  <Row><UnitType>UNIT_SIMCITY_CITY_FOUNDER</UnitType><SelectionSound>AS2D_SELECT_SETTLER</SelectionSound><FirstSelectionSound>AS2D_BIRTH_SETTLER</FirstSelectionSound></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
 			<SelectionSound>AS2D_SELECT_CROSSBOWMAN</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_CROSSBOWMAN</FirstSelectionSound>
 		</Row>
+  <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><SelectionSound>AS2D_SELECT_SCOUT</SelectionSound><FirstSelectionSound>AS2D_BIRTH_SCOUT</FirstSelectionSound></Row>
 </UnitGameplay2DScripts>
 
 	<Table name="UnitPromotions">
@@ -268869,8 +269348,8 @@
 			<Type>PROMOTION_COD_TACTICAL_INSERTION</Type>
 			<Description>TXT_KEY_PROMOTION_COD_TACTICAL_INSERTION</Description>
 			<Help>TXT_KEY_PROMOTION_COD_TACTICAL_INSERTION_HELP</Help>
-			<PortraitIndex>59</PortraitIndex>
-			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PortraitIndex>4</PortraitIndex>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<CannotBeChosen>true</CannotBeChosen>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
@@ -268881,13 +269360,15 @@
 			<Type>PROMOTION_COD_NO_SCOPE</Type>
 			<Description>TXT_KEY_PROMOTION_COD_NO_SCOPE</Description>
 			<Help>TXT_KEY_PROMOTION_COD_NO_SCOPE_HELP</Help>
-			<PortraitIndex>59</PortraitIndex>
-			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<CannotBeChosen>true</CannotBeChosen>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_COD_NO_SCOPE</PediaEntry>
 		</Row>
+  <Row><Type>PROMOTION_ASSASSIN_STONEMASON</Type><Description>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON</Description><Help>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON</PediaEntry></Row>
+  <Row><Type>PROMOTION_ASSASSIN_STONEMASON_ACTIVE</Type><Description>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON_ACTIVE</Description><Help>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON_ACTIVE_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><CombatPercent>5</CombatPercent><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON_ACTIVE</PediaEntry></Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -273357,11 +273838,13 @@
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><UnitAIType>UNITAI_COUNTER</UnitAIType></Row>
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><UnitAIType>UNITAI_EXPLORE</UnitAIType></Row>
+  <Row><UnitType>UNIT_SIMCITY_CITY_FOUNDER</UnitType><UnitAIType>UNITAI_SETTLE</UnitAIType></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
 			<UnitAIType>UNITAI_RANGED</UnitAIType>
 		</Row>
+  <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><UnitAIType>UNITAI_EXPLORE</UnitAIType></Row>
 </Unit_AITypes>
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -275321,6 +275804,7 @@
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
 			<UnitClassType>UNITCLASS_GATLINGGUN</UnitClassType>
 		</Row>
+  <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><UnitClassType>UNITCLASS_AIRSHIP</UnitClassType></Row>
 </Unit_ClassUpgrades>
 
 	<Table name="Unit_Flavors">
@@ -277317,6 +277801,7 @@
   <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>5</Flavor></Row>
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>4</Flavor></Row>
   <Row><UnitType>UNIT_SKYRIM_DOVAHKIIN</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><UnitType>UNIT_SIMCITY_CITY_FOUNDER</UnitType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>21</Flavor></Row>
 		<!-- Call of Duty -->
 		<Row>
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
@@ -277333,6 +277818,7 @@
 			<FlavorType>FLAVOR_RANGED</FlavorType>
 			<Flavor>8</Flavor>
 		</Row>
+  <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>7</Flavor></Row>
 </Unit_Flavors>
 
 	<Table name="Unit_FreePromotions">
@@ -279722,6 +280208,7 @@
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
 			<PromotionType>PROMOTION_COD_NO_SCOPE</PromotionType>
 		</Row>
+  <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType></Row>
 </Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">
@@ -290986,6 +291473,7 @@
   <Row><Type>UNIT_POKEMON_PIKACHU</Type><Description>TXT_KEY_UNIT_POKEMON_PIKACHU</Description><Civilopedia>TXT_KEY_UNIT_POKEMON_PIKACHU_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_POKEMON_PIKACHU_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_POKEMON_PIKACHU</Help><Combat>13</Combat><RangedCombat>18</RangedCombat><Cost>135</Cost><FaithCost>363</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Range>2</Range><Class>UNITCLASS_CROSSBOWMAN</Class><CombatClass>UNITCOMBAT_ARCHER</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_RANGED</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_MACHINERY</PrereqTech><ObsoleteTech>TECH_INDUSTRIALIZATION</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_GATLINGGUN</GoodyHutUpgradeUnitClass><AdvancedStartCost>20</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_POKEMON_PIKACHU</UnitArtInfo><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>POKEMON_ATLAS</IconAtlas><UnitFlagAtlas>POKEMON_PIKACHU_FLAG_ATLAS</UnitFlagAtlas></Row>
   <Row><Type>UNIT_WALLACHIA_VITEAZ</Type><Description>TXT_KEY_UNIT_WALLACHIA_VITEAZ</Description><Civilopedia>TXT_KEY_UNIT_WALLACHIA_VITEAZ_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_WALLACHIA_VITEAZ_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_WALLACHIA_VITEAZ</Help><Combat>20</Combat><Cost>150</Cost><FaithCost>363</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>4</Moves><Class>UNITCLASS_KNIGHT</Class><CombatClass>UNITCOMBAT_MOUNTED</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_CHIVALRY</PrereqTech><ObsoleteTech>TECH_MILITARY_SCIENCE</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_CAVALRY</GoodyHutUpgradeUnitClass><AdvancedStartCost>25</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_WALLACHIA_VITEAZ</UnitArtInfo><MoveRate>QUADRUPED</MoveRate><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas><UnitFlagAtlas>WALLACHIA_VITEAZ_FLAG_ATLAS</UnitFlagAtlas></Row>
   <Row><Type>UNIT_SKYRIM_DOVAHKIIN</Type><Description>TXT_KEY_UNIT_SKYRIM_DOVAHKIIN</Description><Civilopedia>TXT_KEY_UNIT_SKYRIM_DOVAHKIIN_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_SKYRIM_DOVAHKIIN_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_SKYRIM_DOVAHKIIN</Help><Combat>11</Combat><Cost>75</Cost><FaithCost>185</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_SPEARMAN</Class><CombatClass>UNITCOMBAT_MELEE</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_BRONZE_WORKING</PrereqTech><ObsoleteTech>TECH_CIVIL_SERVICE</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_PIKEMAN</GoodyHutUpgradeUnitClass><AdvancedStartCost>15</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><Conscription>2</Conscription><UnitArtInfo>ART_DEF_UNIT_SPEARMAN</UnitArtInfo><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>SKYRIM_ATLAS</IconAtlas><UnitFlagAtlas>SKYRIM_DOVAHKIIN_FLAG_ATLAS</UnitFlagAtlas></Row>
+  <Row><Type>UNIT_SIMCITY_CITY_FOUNDER</Type><Description>TXT_KEY_UNIT_SIMCITY_CITY_FOUNDER</Description><Civilopedia>TXT_KEY_UNIT_SIMCITY_CITY_FOUNDER_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_SIMCITY_CITY_FOUNDER_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_SIMCITY_CITY_FOUNDER</Help><Requirements>TXT_KEY_NO_ACTION_SETTLER_SIZE_LIMIT_HARDCODED</Requirements><Cost>119</Cost><Moves>2</Moves><Class>UNITCLASS_SETTLER</Class><Capture>UNITCLASS_WORKER</Capture><Domain>DOMAIN_LAND</Domain><CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH_EARLY_GAME_ONLY</CivilianAttackPriority><DefaultUnitAI>UNITAI_SETTLE</DefaultUnitAI><Food>true</Food><Found>true</Found><HurryCostModifier>20</HurryCostModifier><CombatLimit>0</CombatLimit><UnitArtInfo>ART_DEF_UNIT__SETTLER</UnitArtInfo><UnitArtInfoCulturalVariation>true</UnitArtInfoCulturalVariation><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>SIMCITY_ATLAS</IconAtlas><UnitFlagAtlas>SIMCITY_FOUNDER_FLAG_ATLAS</UnitFlagAtlas></Row>
   <Row><Type>UNIT_MINECRAFT_STEVE</Type><Description>TXT_KEY_UNIT_MINECRAFT_STEVE</Description><Civilopedia>TXT_KEY_UNIT_MINECRAFT_STEVE_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_MINECRAFT_STEVE_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_MINECRAFT_STEVE</Help><Cost>63</Cost><Moves>2</Moves><Class>UNITCLASS_WORKER</Class><Capture>UNITCLASS_WORKER</Capture><Domain>DOMAIN_LAND</Domain><CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority><DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI><AdvancedStartCost>20</AdvancedStartCost><WorkRate>100</WorkRate><CombatLimit>0</CombatLimit><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><UnitArtInfoEraVariation>true</UnitArtInfoEraVariation><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><BaseHurry>10</BaseHurry><UnitFlagAtlas>MINECRAFT_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
   <Row><Type>UNIT_MINECRAFT_STEVE_USED</Type><Description>TXT_KEY_UNIT_MINECRAFT_STEVE</Description><Civilopedia>TXT_KEY_UNIT_MINECRAFT_STEVE_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_MINECRAFT_STEVE_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_MINECRAFT_STEVE</Help><Cost>63</Cost><Moves>2</Moves><Class>UNITCLASS_WORKER</Class><Capture>UNITCLASS_WORKER</Capture><Domain>DOMAIN_LAND</Domain><CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority><DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI><AdvancedStartCost>20</AdvancedStartCost><WorkRate>100</WorkRate><CombatLimit>0</CombatLimit><UnitArtInfo>ART_DEF_UNIT__WORKER</UnitArtInfo><UnitArtInfoEraVariation>true</UnitArtInfoEraVariation><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><BaseHurry>10</BaseHurry><UnitFlagAtlas>MINECRAFT_UNIT_FLAG_ATLAS</UnitFlagAtlas><ShowInPedia>false</ShowInPedia></Row>
 		<!-- Call of Duty -->
@@ -291017,9 +291505,10 @@
 			<XPValueDefense>3</XPValueDefense>
 			<UnitArtInfo>ART_DEF_UNIT_CROSSBOWMAN</UnitArtInfo>
 			<UnitFlagIconOffset>29</UnitFlagIconOffset>
-			<PortraitIndex>30</PortraitIndex>
-			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
+  <Row><Type>UNIT_ASSASSIN_ASSASSIN</Type><Description>TXT_KEY_UNIT_ASSASSIN_ASSASSIN</Description><Civilopedia>TXT_KEY_UNIT_ASSASSIN_ASSASSIN_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_ASSASSIN_ASSASSIN_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_ASSASSIN_ASSASSIN</Help><Combat>5</Combat><Cost>33</Cost><FaithCost>100</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_SCOUT</Class><CombatClass>UNITCOMBAT_RECON</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI><NoBadGoodies>true</NoBadGoodies><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><ObsoleteTech>TECH_SCIENTIFIC_THEORY</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_ARCHER</GoodyHutUpgradeUnitClass><AdvancedStartCost>10</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_ASSASSIN_ASSASSIN</UnitArtInfo><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas><UnitFlagAtlas>ASSASSIN_FLAG_ATLAS</UnitFlagAtlas></Row>
 </Units>
 
 	<Table name="Victories">

@@ -2,6 +2,79 @@
 
 ## Unreleased
 
+## 8.5.3-B3.7
+
+### New civilization: Sim City (A tier)
+
+Not yet tested in a live game.
+
+- Leader: the Mayor. America's city art, leader screen (Washington) and music. Original icons, map flag and Dawn of Man drawn for the mod.
+- Simming to Space (UA): while not at war with any civilization or city-state, +100% Food and +100% Production in all cities (barbarians do not count). +1 Science in each city for every building and wonder in it.
+- City Founder (replaces the Settler): same cost (119 Production) and abilities as the Settler. Each city it founds, including the capital, gives +10 Gold and +10 Golden Age points.
+- Rocket Scientists (replaces the Apollo Program): 375 Production instead of 750. Unlocks the spaceship parts like the Apollo Program and gives +15% Science in all Sim City cities. If a teammate completes the Apollo Program first, Rocket Scientists can no longer be built.
+- Native DLL rules (`tools/native-civs/simcity.mjs`), rebuilt DLL.
+
+### Text encoding
+
+- Special characters display correctly again in about 580 game texts, such as Jönköping, Die Walküre and typographic quotes and dashes. Since 8.5.3-B3.4 they appeared garbled (for example JÃ¶nkÃ¶ping) because the texts were stored double-encoded.
+
+Not yet tested in a live game.
+
+### Policy finishers
+
+- The Liberty finisher now also gives +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels (previously no bonus on these buildings). The +20% towards National Wonders stays unchanged.
+- The Commerce finisher now gives: Markets, Banks and Stock Exchanges each give +5 Gold and +5 Science. The Gold-to-Science conversion is removed.
+
+Not yet tested in a live game.
+
+### Religion
+
+- Houses of Worship (Reformation belief): Art Houses, Music Houses and Drama Houses now cost 80 Faith each on Quick speed, down from 100 (base Faith cost 120, down from 150).
+
+Not yet tested in a live game.
+
+### Call of Duty artwork
+
+- Replaces generic civilization, Captain Price, 360 No-scoper, COD Lobby, Killstreak and promotion portraits with custom MW2-inspired artwork. Adds a monochrome civilization emblem, a static Captain Price diplomacy scene and a Dawn of Man illustration.
+
+Not yet tested in a live game.
+
+### Main menu
+
+- Removes Dante, Artillery and KnightKitten from the background selection. Khan, Clermont and StarrySky remain available.
+
+Not yet tested in a live game.
+
+### New civilization: Assassin's Creed (B tier)
+
+Not yet tested in a live game; requires the DLL rebuilt with `tools/native-civs/assassin.mjs`.
+
+- Leader: Ezio Auditore. Own painted art: a dagger emblem, a hooded figure as leader icon and leader screen, a Dawn of Man over a domed city at dusk, and own unit and building icons. City art and music come from Venice.
+- Behind Enemy Lines (UA): starting on turn 10, at the start of every turn divisible by 5 you get spy surveillance vision around one random city of a civilization you are at war with, until the start of your next turn. As with a spy in the city, its city screen can be opened by clicking its banner during that time. Without a war nothing is revealed.
+- Assassin (replaces the Scout): deals 33% more damage (not Combat Strength) in melee combat against Ancient and Classical Era units, when attacking and when defending. Units without a required tech count as Ancient. 33 Production instead of 26. The combat preview shows the extra damage. Uses its own hooded 3D model instead of the Scout model.
+- Stonemason's Temple (replaces the Temple): the Temple's +3 Faith. Units trained in its city get +5% Combat Strength for the turn when they start their turn next to one of your Assassins.
+
+### Pokemon art
+
+- New look in the civ colors (yellow on blue) instead of the dark Black Company look: a lightning bolt replaces the crowned skull as the civ emblem, the Pikachu icon shows a yellow mouse with a bolt on a blue disc, and the Pikachu model is yellow with blue instead of dark grey with blood red. Leader portrait, Pokemon Gym icon and Dawn of Man are unchanged. Not yet checked in a live game.
+
+### Fixes
+
+- Minecraft: the mod no longer replaces the notification panel. With an alternative interface such as EUI, this replacement disabled EUI's diplomacy panel (EUI shows the list of civilizations there). The Creative Mode notice now appears as a normal generic notification instead of with its own Minecraft icon; clicking it or the blocked End Turn button still opens the choice. Not yet tested in a live game.
+
+### Player Indicators (from Snowve)
+
+Taken over from Snowve's `snowve-dev` branch, which built these on top of the Skirm city spot marks. As in Snowve, the key is now G (previously Ctrl+K); the hex grid toggle moves from G to Ctrl+G.
+
+- **Chat stays clean:** marking, clearing and syncing no longer show as team chat lines (previously e.g. "marked a city spot {SKP+12,34}") and do not ding.
+- **Mark spots for teammates:** G on an empty tile marks it for you. Pressing G again on your mark within 5 seconds passes it to the next teammate, then the next, then removes it; a later press removes it. G on a teammate's mark clears it. The mark shows the civ symbol of the player it is for, and the setter's symbol small in the corner when that is someone else.
+- **New look:** a gold outline with a light white fill for every mark (previously tinted and outlined in the setter's color).
+- **Arrows:** hold G on a tile, drag to another tile within 6 tiles and release to draw an arrow in your color; a preview follows the mouse. At most 4 arrows per player. G tapped on an arrow's start or end clears the arrows there.
+- **Player Indicators panel** (top left, while there are marks or arrows): each teammate's number of city spots and arrows, an X that clears them for the whole team, and an eye that hides them on your own screen only. A "Player Indicators panel" checkbox in the map options turns the panel off.
+- The limit for city spot marks rises from 15 to 40 per player.
+
+Not yet tested in a live game.
+
 ## 8.5.3-B3.6
 
 Not yet tested in a live game.
@@ -20,6 +93,12 @@ Not yet tested in a live game.
 - Tactical Insertion (UA): gunpowder units (including Paratroopers) have +50% Combat Strength, but are removed 10 turns after they were created. Upgrading does not restart the count. After 25 enemy units killed in combat in a row without losing a unit in combat, an Atomic Bomb appears in the Capital and the count starts again. Captured, upgraded or removed units do not count.
 - COD Lobby (replaces the Monument): +1 Food and +1 Production in addition to the Monument's 2 Culture.
 - 360 No-scoper (replaces the Crossbowman): starts with Indirect Fire and has +10% Combat Strength against Archer, Mounted Ranged and Siege units.
+
+### Social policies
+
+- Commerce finisher: Markets, Banks and Stock Exchanges (including unique replacements) each provide +5 Gold and +5 Science. The 1:1 Gold-to-Science conversion is removed.
+
+Not yet tested in a live game.
 
 ## 8.5.3-B3.5
 
