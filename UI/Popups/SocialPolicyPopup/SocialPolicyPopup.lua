@@ -219,20 +219,6 @@ Events.SerialEventGameMessagePopup.Add( OnPopupMessage );
 -------------------------------------------------
 -------------------------------------------------
 
-local function RefreshGoldScienceButton()
-    local iPlayer = Game.GetActivePlayer()
-    if iPlayer < 0 then
-        Controls.GoldScienceConvertButton:SetHide(true)
-        return
-    end
-    local pPlayer = Players[iPlayer]
-    local bShow = (pPlayer and pPlayer.IsGoldScienceConversionUnlocked and pPlayer:IsGoldScienceConversionUnlocked()) or false
-    Controls.GoldScienceConvertButton:SetHide(not bShow)
-end
-
--------------------------------------------------
--------------------------------------------------
-
 function UpdateDisplay()
 
     local player = Players[Game.GetActivePlayer()];
@@ -242,7 +228,6 @@ function UpdateDisplay()
 
     local pTeam = Teams[player:GetTeam()];
 	
-	RefreshGoldScienceButton()
     
     if player == nil then
 		return;
@@ -866,14 +851,6 @@ function OnClose()
     UIManager:DequeuePopup( ContextPtr );
 end
 Controls.CloseButton:RegisterCallback( Mouse.eLClick, OnClose );
-
--------------------------------------------------------------------------------
--------------------------------------------------------------------------------
-function OnGoldScienceConvertButtonClicked()
-    -- Open your custom slider popup context
-    LuaEvents.SKIRM_OpenGoldScienceConvertPopup()
-end
-Controls.GoldScienceConvertButton:RegisterCallback(Mouse.eLClick, OnGoldScienceConvertButtonClicked)
 
 ----------------------------------------------------------------
 ----------------------------------------------------------------

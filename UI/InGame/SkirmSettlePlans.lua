@@ -58,8 +58,9 @@
 -- its own color and the color/alpha passed from Lua is ignored. Lua passes matching colors anyway. Do not switch to
 -- the "" style: InGame.lua and WorldView.lua clear it.
 --
--- Loaded from UI/InGame/InGame.lua with LoadNewContext, so the marks, arrows and the panel draw over the other
--- in-game panels. (Snowve loads it from a copy of InGame.xml to draw the marks under unit flags and banners.)
+-- Loaded from UI/InGame/InGame.xml inside WorldViewControls, so the marks and arrows draw just above the map, under unit
+-- flags, city banners, panels, chat and popups. The panel must not stay that low, so MovePanelUp moves it into the
+-- SkirmPanels container: over the HUD panels, under the popups and the top bar.
 -------------------------------------------------
 include( "IconSupport" );
 
@@ -512,7 +513,20 @@ local function GetPanelRow( iPlayer )
 	return tRow;
 end
 
+local bPanelMoved = false;
+local function MovePanelUp()
+	if bPanelMoved then
+		return;
+	end
+	local pContainer = ContextPtr:LookUpControl( "/InGame/SkirmPanels" );
+	if pContainer ~= nil then
+		Controls.SpotPanel:ChangeParent( pContainer );
+		bPanelMoved = true;
+	end
+end
+
 RefreshPanel = function()
+	MovePanelUp();
 	local bAnyMarks = next( tMarks ) ~= nil or next( tArrows ) ~= nil;
 	local bShow = bPanelEnabled and bAnyMarks and not bCityScreenOpen;
 	Controls.SpotPanel:SetHide( not bShow );

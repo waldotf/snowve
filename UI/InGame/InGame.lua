@@ -481,6 +481,15 @@ function SkirmOnSetPopulation( x, y, oldPop, newPop )
 end
 GameEvents.SetPopulation.Add( SkirmOnSetPopulation );
 
+-- Assassin's Creed, Behind Enemy Lines: the DLL fires this when its notification is clicked. Lives here because
+-- alternative interfaces such as EUI replace CityBannerManager, not InGame.
+GameEvents.SkirmAssassinOpenCity.Add( function( iX, iY )
+	local pPlot = Map.GetPlot( iX, iY );
+	if pPlot ~= nil and pPlot:GetPlotCity() ~= nil then
+		UI.DoSelectCityAtPlot( pPlot );
+	end
+end );
+
 ----------------------------------------------------------------        
 -- Allow Lua to do any post and pre-processing of the InterfaceMode change
 ----------------------------------------------------------------       
@@ -1308,7 +1317,6 @@ for addin in Modding.GetActivatedModEntryPoints("InGameUIAddin") do
 	
 	table.insert(g_uiAddins, ContextPtr:LoadNewContext(path));
 end
-ContextPtr:LoadNewContext("GoldScienceConvertPopup")
 ContextPtr:LoadNewContext("ConcedeConfirmPopup")
 ContextPtr:LoadNewContext("ConcedeChooseWinnerPopup")
 ContextPtr:LoadNewContext("SkirmAutoPromoPopup")
@@ -1329,7 +1337,6 @@ ContextPtr:LoadNewContext("SkirmMinecraft")
 ContextPtr:LoadNewContext("SkirmMinecraftPopup")
 ContextPtr:LoadNewContext("SkirmBingus")
 ContextPtr:LoadNewContext("SkirmPokemon")
-ContextPtr:LoadNewContext("SkirmSettlePlans")
 ContextPtr:LoadNewContext("SkirmWallachia")
 ContextPtr:LoadNewContext("SkirmCod")
 ContextPtr:LoadNewContext("revealsides")

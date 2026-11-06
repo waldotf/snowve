@@ -14,6 +14,14 @@ Current trait correction: Markets, Workshops and Universities each provide +1 Cu
 from the XML promotions, native hooks and legacy Lua. New-game testing is required.
 
 
+## EUI rules
+
+From Snowve's `Claude.md` (gitlab.com/megawac1/snowve). The package has priority 300 and wins over EUI (250).
+
+- A `.lua` without its own `.xml` gets EUI's `.xml` with EUI and the stock one without; every `Controls.X` must exist in both, otherwise ship the pair. This is what broke our former `CityBannerManager.lua`.
+- Prefer copying the stock file over EUI's, and guard EUI-only code with `if not EUI`.
+- Test UI changes once with EUI removed from `Assets/DLC`, and check `Lua.log` for runtime errors.
+
 ## Unreleased follow-up
 
 The paired candidate restores Dracula's local population Unhappiness reduction

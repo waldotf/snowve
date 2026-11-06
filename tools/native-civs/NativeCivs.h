@@ -10,6 +10,7 @@
 #include "CvTeam.h"
 #include "CvTechClasses.h"
 #include "CvGameCoreUtils.h"
+#include "CvNotifications.h"
 
 // Native Civs pre-release 1. No new serialized fields or database table IDs.
 // Names are resolved against the current database; no cross-game ID cache.
@@ -255,6 +256,12 @@ inline void StoreCoordinate(CvPlayer& player, int building, int value)
             city->GetCityBuildings()->SetNumRealBuilding((BuildingTypes)building, wanted);
     }
 }
+// The spy notification type gives the spy icon in the stock UI and EUI; a custom type could only show the generic icon
+// without replacing NotificationPanel. The marker in its extra data keeps real spy notifications untouched.
+inline bool IsAssassinNotification(NotificationTypes type, int extraData)
+{
+    return type == NOTIFICATION_SPY_REPLACEMENT && extraData == 1096979265;
+}
 inline void AssassinTurn(CvPlayer& player)
 {
     const int storeX = Id("BUILDING_ASSASSIN_TARGET_X"), storeY = Id("BUILDING_ASSASSIN_TARGET_Y");
@@ -283,9 +290,24 @@ inline void AssassinTurn(CvPlayer& player)
         }
     }
     StoreCoordinate(player, storeX, x);
-    StoreCoordinate(player, storeY, y);
+StoreCoordinate(player, storeY, y);
+    // A notification of its own, so it works with any interface. Clicking it opens the city, see CvNotifications::Activate.
+    CvPlot* revealed = GC.getMap().plot(x, y);
+    if (revealed && revealed->getPlotCity() && player.isHuman() && player.GetNotifications())
+        player.GetNotifications()->Add(NOTIFICATION_SPY_REPLACEMENT,
+            GetLocalizedText("TXT_KEY_SKIRM_ASSASSIN_NOTIFICATION", revealed->getPlotCity()->getNameKey()),
+            GetLocalizedText("TXT_KEY_SKIRM_ASSASSIN_NOTIFICATION_SHORT"), x, y, -1, 1096979265);
 }
 // Behind Enemy Lines: like a spy in the city, the revealed city's screen can be opened while the sight lasts.
+inline bool AssassinNotificationExpired(PlayerTypes owner, int x, int y)
+{
+    const int storeX = Id("BUILDING_ASSASSIN_TARGET_X"), storeY = Id("BUILDING_ASSASSIN_TARGET_Y");
+    if (storeX < 0 || storeY < 0 || owner < 0 || owner >= MAX_MAJOR_CIVS) return true;
+    CvPlayer& player = GET_PLAYER(owner);
+    if (x != StoredCoordinate(player, storeX) || y != StoredCoordinate(player, storeY)) return true;
+    const CvPlot* plot = GC.getMap().plot(x, y);
+    return !plot || !plot->getPlotCity();
+}
 inline bool AssassinCanOpenCity(PlayerTypes opener, const CvCity* city)
 {
     const int storeX = Id("BUILDING_ASSASSIN_TARGET_X"), storeY = Id("BUILDING_ASSASSIN_TARGET_Y");
