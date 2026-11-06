@@ -107,6 +107,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_eCapitalFreeBuildingPrereqTech(NO_TECH),
 
 	m_eFreeBuildingOnConquest(NO_BUILDING),
+	m_eFreeCapitalBuildingOnReligion(NO_BUILDING),
 	m_bFightWellDamaged(false),
 	m_bMoveFriendlyWoodsAsRoad(false),
 	m_bFasterAlongRiver(false),
@@ -140,6 +141,9 @@ CvTraitEntry::CvTraitEntry() :
 	m_paiGoldSpentYieldChange(NULL),
 	m_paiForeignBorderCityYieldChange(NULL),
 	m_paiDomesticBorderCityYieldChange(NULL),
+	m_paiRoadConnectedCityYieldChange(NULL),
+	m_paiYieldFromKillsNearBorders(NULL),
+	m_paiYieldChangeInCitiesWithReligion(NULL),
 	m_paiYieldChangeLuxuryResources(NULL), // NQMP GJS - New Netherlands UA
 	m_paiYieldChangeNaturalWonder(NULL),
 	m_paiYieldChangePerTradePartner(NULL),
@@ -690,6 +694,12 @@ BuildingTypes CvTraitEntry::GetFreeBuildingOnConquest() const
 	return m_eFreeBuildingOnConquest;
 }
 
+/// Accessor: building the capital gets free once it comes to follow a religion (Croatia)
+BuildingTypes CvTraitEntry::GetFreeCapitalBuildingOnReligion() const
+{
+	return m_eFreeCapitalBuildingOnReligion;
+}
+
 /// Accessor:: does this civ get combat bonuses when damaged?
 bool CvTraitEntry::IsFightWellDamaged() const
 {
@@ -889,6 +899,23 @@ int CvTraitEntry::GetForeignBorderCityYieldChange(int i) const
 int CvTraitEntry::GetDomesticBorderCityYieldChange(int i) const
 {
 	return m_paiDomesticBorderCityYieldChange ? m_paiDomesticBorderCityYieldChange[i] : 0;
+}
+
+/// Accessor: yield a city gets for each other city a road or railroad links it to directly (Han)
+int CvTraitEntry::GetRoadConnectedCityYieldChange(int i) const
+{
+	return m_paiRoadConnectedCityYieldChange ? m_paiRoadConnectedCityYieldChange[i] : 0;
+}
+
+/// Accessor: flat yield for each enemy killed on or next to our territory (Han)
+int CvTraitEntry::GetYieldFromKillsNearBorders(int i) const
+{
+	return m_paiYieldFromKillsNearBorders ? m_paiYieldFromKillsNearBorders[i] : 0;
+}
+
+int CvTraitEntry::GetYieldChangeInCitiesWithReligion(int i) const
+{
+	return m_paiYieldChangeInCitiesWithReligion ? m_paiYieldChangeInCitiesWithReligion[i] : 0;
 }
 
 int CvTraitEntry::GetYieldChangeStrategicResources(int i) const
@@ -1250,6 +1277,12 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 		m_eFreeBuildingOnConquest = (BuildingTypes)GC.getInfoTypeForString(szTextVal, true);
 	}
 
+	szTextVal = kResults.GetText("FreeCapitalBuildingOnReligion");
+	if(szTextVal)
+	{
+		m_eFreeCapitalBuildingOnReligion = (BuildingTypes)GC.getInfoTypeForString(szTextVal, true);
+	}
+
 	m_bFightWellDamaged = kResults.GetBool("FightWellDamaged");
 	m_bMoveFriendlyWoodsAsRoad = kResults.GetBool("MoveFriendlyWoodsAsRoad");
 	m_bFasterAlongRiver = kResults.GetBool("FasterAlongRiver");
@@ -1281,6 +1314,9 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	kUtility.SetYields(m_paiGoldSpentYieldChange, "Trait_GoldSpentYieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiForeignBorderCityYieldChange, "Trait_ForeignBorderCityYieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiDomesticBorderCityYieldChange, "Trait_DomesticBorderCityYieldChanges", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiRoadConnectedCityYieldChange, "Trait_RoadConnectedCityYieldChanges", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiYieldFromKillsNearBorders, "Trait_YieldFromKillsNearBorders", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiYieldChangeInCitiesWithReligion, "Trait_YieldChangesInCitiesWithReligion", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeLuxuryResources, "Trait_YieldChangesLuxuryResources", "TraitType", szTraitType); // NQMP GJS - New Netherlands UA
 	kUtility.SetYields(m_paiYieldChangeNaturalWonder, "Trait_YieldChangesNaturalWonder", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangePerTradePartner, "Trait_YieldChangesPerTradePartner", "TraitType", szTraitType);
@@ -1817,6 +1853,9 @@ void CvPlayerTraits::InitPlayerTraits()
 				m_iGoldSpentYieldChange[iYield] = trait->GetGoldSpentYieldChange(iYield);
 				m_iForeignBorderCityYieldChange[iYield] = trait->GetForeignBorderCityYieldChange(iYield);
 				m_iDomesticBorderCityYieldChange[iYield] = trait->GetDomesticBorderCityYieldChange(iYield);
+				m_iRoadConnectedCityYieldChange[iYield] = trait->GetRoadConnectedCityYieldChange(iYield);
+				m_iYieldFromKillsNearBorders[iYield] = trait->GetYieldFromKillsNearBorders(iYield);
+				m_iYieldChangeInCitiesWithReligion[iYield] = trait->GetYieldChangeInCitiesWithReligion(iYield);
 				m_iYieldChangeLuxuryResources[iYield] = trait->GetYieldChangeLuxuryResources(iYield); // NQMP GJS - New Netherlands UA
 				m_iYieldChangeNaturalWonder[iYield] = trait->GetYieldChangeNaturalWonder(iYield);
 				m_iYieldChangePerTradePartner[iYield] = trait->GetYieldChangePerTradePartner(iYield);
@@ -1937,6 +1976,20 @@ bool CvPlayerTraits::IsAnyBorderCityYieldChange() const
 	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
 	{
 		if(m_iForeignBorderCityYieldChange[iYield] != 0 || m_iDomesticBorderCityYieldChange[iYield] != 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/// Does any of this player's traits pay cities for a road or railroad to another city?
+bool CvPlayerTraits::IsAnyRoadConnectedCityYieldChange() const
+{
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		if(m_iRoadConnectedCityYieldChange[iYield] != 0)
 		{
 			return true;
 		}
@@ -2089,6 +2142,9 @@ void CvPlayerTraits::Reset()
 		m_iGoldSpentYieldChange[iYield] = 0;
 		m_iForeignBorderCityYieldChange[iYield] = 0;
 		m_iDomesticBorderCityYieldChange[iYield] = 0;
+		m_iRoadConnectedCityYieldChange[iYield] = 0;
+		m_iYieldFromKillsNearBorders[iYield] = 0;
+		m_iYieldChangeInCitiesWithReligion[iYield] = 0;
 		m_iYieldChangeLuxuryResources[iYield] = 0; // NQMP GJS - New Netherlands UA
 		m_iYieldChangeNaturalWonder[iYield] = 0;
 		m_iYieldChangePerTradePartner[iYield] = 0;
@@ -2366,6 +2422,24 @@ BuildingTypes CvPlayerTraits::GetFreeBuildingOnConquest() const
 			if(pkTraitInfo->GetFreeBuildingOnConquest()!=NO_BUILDING)
 			{
 				return pkTraitInfo->GetFreeBuildingOnConquest();
+			}
+		}
+	}
+
+	return NO_BUILDING;
+}
+
+/// Building the capital gets free once it comes to follow a religion (Croatia)
+BuildingTypes CvPlayerTraits::GetFreeCapitalBuildingOnReligion() const
+{
+	for(size_t iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
+	{
+		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
+		{
+			if(pkTraitInfo->GetFreeCapitalBuildingOnReligion() != NO_BUILDING)
+			{
+				return pkTraitInfo->GetFreeCapitalBuildingOnReligion();
 			}
 		}
 	}
@@ -3392,13 +3466,28 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 		ArrayWrapper<int> kDomesticBorderCityYieldChangeWrapper(NUM_YIELD_TYPES, m_iDomesticBorderCityYieldChange);
 		kStream >> kDomesticBorderCityYieldChangeWrapper;
 	}
+
+	if (uiVersion >= 25)
+	{
+		ArrayWrapper<int> kRoadConnectedCityYieldChangeWrapper(NUM_YIELD_TYPES, m_iRoadConnectedCityYieldChange);
+		kStream >> kRoadConnectedCityYieldChangeWrapper;
+
+		ArrayWrapper<int> kYieldFromKillsNearBordersWrapper(NUM_YIELD_TYPES, m_iYieldFromKillsNearBorders);
+		kStream >> kYieldFromKillsNearBordersWrapper;
+	}
+
+	if (uiVersion >= 26)
+	{
+		ArrayWrapper<int> kYieldChangeInCitiesWithReligionWrapper(NUM_YIELD_TYPES, m_iYieldChangeInCitiesWithReligion);
+		kStream >> kYieldChangeInCitiesWithReligionWrapper;
+	}
 }
 
 /// Serialization write
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-	uint uiVersion = 24;
+	uint uiVersion = 26;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -3582,6 +3671,9 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iGoldSpentYieldChange);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iForeignBorderCityYieldChange);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iDomesticBorderCityYieldChange);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iRoadConnectedCityYieldChange);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldFromKillsNearBorders);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldChangeInCitiesWithReligion);
 }
 
 // PRIVATE METHODS

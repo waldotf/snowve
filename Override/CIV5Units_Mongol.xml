@@ -126,6 +126,36 @@
 			{1_Num} {2_IconString} from [ICON_GOLD] Gold invested
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_YIELD_FROM_ROAD_CONNECTION">
+		<Text>
+			{1_Num} {2_IconString} from Road Connections
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_YIELD_FROM_RELIGION_TRAIT">
+		<Text>
+			{1_Num} {2_IconString} from following a Religion
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_GREAT_ENGINEER_PATRO">
+		<Text>
+			Great Engineer (Patronage)
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_GREAT_ENGINEER_PATRO_STRATEGY">
+		<Text>
+			The Patronage Great Engineer, from Scholasticism and Consulates, can only build a Manufactory. Unlike a true Great Engineer it cannot hurry production.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_GREAT_PROPHET_COG">
+		<Text>
+			Great Prophet (City of God)
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_GREAT_PROPHET_COG_STRATEGY">
+		<Text>
+			The free Great Prophet from City of God can spread your religion or build a Holy Site. Unlike a true Great Prophet it cannot found or enhance a religion.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_EDIT_MODE"> 
 		<Text>
 			[COLOR_YIELD_GOLD]Press any key...
@@ -293,6 +323,50 @@
 			Cancel
 		</Text>
 	</Row>
+	<!-- Lobby patch check (UI/SnowvePatchCheck.lua, included by UI/StagingRoom.lua): the DLL hashes the mod's
+	     .xml/.lua/.sql/.dll files into the SNOWVE_PATCH_* defines; every player sends that stamp as hidden lobby chat.
+	     The host removes a player on another patch, or one who does not answer in 15 seconds, and the launch waits until
+	     every player is verified; a client on another patch than the host gets a popup saying what differs and leaves. -->
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_LOCAL">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Patch check:[ENDCOLOR] you are on {1_Stamp}.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_KICK_MISMATCH">
+		<Text>
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] {1_Name} is on {2_Theirs}, the host on {3_Host} (different: {4_Parts}). {1_Name} is removed from the lobby: update Snowve to the host's patch, restart Civilization V and join again.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_KICK_NO_REPLY">
+		<Text>
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] {1_Name} did not answer within {2_Num} seconds, so they are on a Snowve older than the patch check, or not on Snowve. {1_Name} is removed from the lobby: the host is on {3_Host}.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_HOST_NO_REPLY">
+		<Text>
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] the host did not answer within {1_Num} seconds. They may be on a Snowve older than the patch check; if your patches differ, the game will desync.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_LAUNCH_WAIT">
+		<Text>
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] waiting until every player is confirmed on the host's Snowve patch.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_MISMATCH_POPUP">
+		<Text>
+			Version mismatch with host[NEWLINE][NEWLINE]You are on a different Snowve patch from the host, and the game would desync.[NEWLINE][NEWLINE]You: {1_Yours}[NEWLINE]Host: {2_Host}[NEWLINE]Different: {3_Parts}[NEWLINE][NEWLINE]Update Snowve to the host's patch (or the host to yours), restart Civilization V and join again.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_NO_REPLY_POPUP">
+		<Text>
+			Version mismatch with host[NEWLINE][NEWLINE]Your game did not answer the host's Snowve patch check in time, so the host removed you from the lobby. If you are on the same patch as the host, join again.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_DIFF_UNKNOWN">
+		<Text>
+			not reported (a DLL older than the patch check)
+		</Text>
+	</Row>
 	<!-- City spot marks (UI/SnowveSettlePlans.lua): G on the tile under the mouse cycles its mark: a city spot for you,
 	     then for each teammate, then none; G on a mark a teammate set clears it. Teammates see a gold outline and the target's civ symbol, with the setter's
 	     symbol small in the corner when someone else set it. Holding G and dragging draws an arrow in the player's color;
@@ -311,7 +385,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_NEXT"> 
 		<Text>
-			Press G on this tile to pick the next teammate; after the last one, G removes the mark.
+			Press G on this tile to clear the mark. Within {1_Num} seconds of your last press on it, G picks the next teammate instead.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_CLEAR"> 
@@ -321,7 +395,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_LIMIT"> 
 		<Text>
-			You already have {1_Num} city spot marks. Clear one (press G on it until it goes away) to set a new one.
+			You already have {1_Num} city spot marks. Clear one (press G on it) to set a new one.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ADD"> 
@@ -379,11 +453,6 @@
 			Indicators
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR"> 
-		<Text>
-			Clear
-		</Text>
-	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SPOTS_TT"> 
 		<Text>
 			[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press G on a tile to mark it as a planned city spot.
@@ -397,6 +466,16 @@
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR_TT"> 
 		<Text>
 			Clear every city spot and arrow {1_Name} placed, for the whole team.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT"> 
+		<Text>
+			Hide the city spots and arrows {1_Name} placed. Only on your screen: the team still sees them.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SHOW_TT"> 
+		<Text>
+			Show the city spots and arrows {1_Name} placed again.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION"> 
@@ -3502,13 +3581,13 @@
 			<Text>Mala'e</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_MALAE_HELP">
-			<Text>+2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture if the city is adjacent to at least three coastal tiles.</Text>
+			<Text>In addition to the normal effects of a Granary, provides +2 [ICON_FOOD] Food and +2 [ICON_CULTURE] Culture if the city is adjacent to at least three water tiles. Cheaper and available later.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_MALAE_PEDIA">
 			<Text>The Tongan nobility maintained large fenced compounds in their capital. These compounds were multifaceted, but their largest features are the mala’e, expansive grassy areas containing a falu hau, or meeting house. Here the Tonga Tu’i hosted the ‘inasi festivals, held meetings, and accepted tribute. Toward the rear of mala’e, the nobility built yet another fenced and gated compound for their personal residence, between 15-18 meters in length and over 6 meters tall. Surrounding the mala’e were the houses of the nobleman’s wives and his retainers, storehouses, baths, ornamental trees and other luxuries befitting the noble’s position.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MC_TONGAN_MALAE_STRATEGY">
-			<Text>Available later, but in addition to being much cheaper, the Mala'e provides extra [ICON_FOOD] if the city is adjacent to at least 3 coastal tiles.</Text>
+			<Text>Available later, but much cheaper, the Mala'e provides extra [ICON_FOOD] Food and [ICON_CULTURE] Culture if the city is adjacent to at least 3 water tiles.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MC_MALAE_FOOD">
 			<Text>Mala'e Food</Text>
@@ -13622,7 +13701,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANCESTOR_WORSHIP"> 
 			<Text>
-				+2 [ICON_PEACE] Faith from Monuments, +1 [ICON_CULTURE] Culture from Granaries.
+				+2 [ICON_PEACE] Faith from Monuments, +1 [ICON_GOLD] Gold from Granaries.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANCESTOR_WORSHIP_SHORT"> 
@@ -13897,7 +13976,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES"> 
 			<Text>
-				5% faster [ICON_FOOD] Growth Rate. +10 [ICON_PEACE] Faith whenever a city grows.
+				7% faster [ICON_FOOD] Growth Rate. +7 [ICON_PEACE] Faith whenever a city grows.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES_SHORT"> 
@@ -116561,6 +116640,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				[NEWLINE][ICON_BULLET]Modifier for Empire Size: {1_Num}%
 			</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_PRODMOD_UNIVERSITY_EMPIRE_SIZE">
+			<Text>
+				[NEWLINE][ICON_BULLET]University Modifier for Empire Size: {1_Num}%
+			</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY">
 			<Text>Snow Penalty</Text>
 		</Replace>
@@ -120147,7 +120231,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_CULTUREPERTURN"> 
 			<Text>
-				Culture [ICON_CULTURE] Per Turn
+				Culture [ICON_CULTURE] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_EXCESSHAPPINESS"> 
@@ -120157,7 +120241,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_FOODPERTURN"> 
 			<Text>
-				Food [ICON_FOOD] Per Turn
+				Food [ICON_FOOD] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDAGETURNS"> 
@@ -120167,7 +120251,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDPERTURN"> 
 			<Text>
-				Gold [ICON_GOLD] Per Turn
+				Gold [ICON_GOLD] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GPTCITYCONNECTIONS"> 
@@ -120212,12 +120296,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_PRODUCTIONPERTURN"> 
 			<Text>
-				Production [ICON_PRODUCTION] Per Turn
+				Production [ICON_PRODUCTION] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_SCIENCEPERTURN"> 
 			<Text>
-				Science [ICON_RESEARCH] Per Turn
+				Science [ICON_RESEARCH] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TECHSKNOWN"> 
@@ -120262,7 +120346,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_FAITHPERTURN"> 
 			<Text>
-				Faith [ICON_PEACE] Per Turn
+				Faith [ICON_PEACE] per Turn
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALFAITH"> 
@@ -120272,152 +120356,152 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNSCIENTISTS"> 
 			<Text>
-				Number of Born Scientists [ICON_GREAT_SCIENTIST]
+				Great Scientists [ICON_GREAT_SCIENTIST] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTSCIENTISTS"> 
 			<Text>
-				Number of Bought Scientists [ICON_GREAT_SCIENTIST]
+				Great Scientists [ICON_GREAT_SCIENTIST] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFSCIENTISTS"> 
 			<Text>
-				Total Number of Scientists [ICON_GREAT_SCIENTIST]
+				Total Great Scientists [ICON_GREAT_SCIENTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNENGINEERS"> 
 			<Text>
-				Number of Born Engineers [ICON_GREAT_ENGINEER]
+				Great Engineers [ICON_GREAT_ENGINEER] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTENGINEERS"> 
 			<Text>
-				Number of Bought Engineers [ICON_GREAT_ENGINEER]
+				Great Engineers [ICON_GREAT_ENGINEER] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFENGINEERS"> 
 			<Text>
-				Total Number of Engineers [ICON_GREAT_ENGINEER]
+				Total Great Engineers [ICON_GREAT_ENGINEER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMERCHANTS"> 
 			<Text>
-				Number of Born Merchants [ICON_GREAT_MERCHANT]
+				Great Merchants [ICON_GREAT_MERCHANT] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMERCHANTS"> 
 			<Text>
-				Number of Bought Merchants [ICON_GREAT_MERCHANT]
+				Great Merchants [ICON_GREAT_MERCHANT] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMERCHANTS"> 
 			<Text>
-				Total Number of Merchants [ICON_GREAT_MERCHANT]
+				Total Great Merchants [ICON_GREAT_MERCHANT]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNWRITERS"> 
 			<Text>
-				Number of Born Writers [ICON_GREAT_WRITER]
+				Great Writers [ICON_GREAT_WRITER] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTWRITERS"> 
 			<Text>
-				Number of Bought Writers [ICON_GREAT_WRITER]
+				Great Writers [ICON_GREAT_WRITER] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFWRITERS"> 
 			<Text>
-				Total Number of Writers [ICON_GREAT_WRITER]
+				Total Great Writers [ICON_GREAT_WRITER]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNARTISTS"> 
 			<Text>
-				Number of Born Artists [ICON_GREAT_ARTIST]
+				Great Artists [ICON_GREAT_ARTIST] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTARTISTS"> 
 			<Text>
-				Number of Bought Artists [ICON_GREAT_ARTIST]
+				Great Artists [ICON_GREAT_ARTIST] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFARTISTS"> 
 			<Text>
-				Total Number of Artists [ICON_GREAT_ARTIST]
+				Total Great Artists [ICON_GREAT_ARTIST]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNMUSICIANS"> 
 			<Text>
-				Number of Born Musicians [ICON_GREAT_MUSICIAN]
+				Great Musicians [ICON_GREAT_MUSICIAN] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTMUSICIANS"> 
 			<Text>
-				Number of Bought Musicians [ICON_GREAT_MUSICIAN]
+				Great Musicians [ICON_GREAT_MUSICIAN] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFMUSICIANS"> 
 			<Text>
-				Total Number of Musicians [ICON_GREAT_MUSICIAN]
+				Total Great Musicians [ICON_GREAT_MUSICIAN]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNGENERALS"> 
 			<Text>
-				Number of Born Generals [ICON_GREAT_GENERAL]
+				Great Generals [ICON_GREAT_GENERAL] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTGENERALS"> 
 			<Text>
-				Number of Bought Generals [ICON_GREAT_GENERAL]
+				Great Generals [ICON_GREAT_GENERAL] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFGENERALS"> 
 			<Text>
-				Total Number of Generals [ICON_GREAT_GENERAL]
+				Total Great Generals [ICON_GREAT_GENERAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBORNADMIRALS"> 
 			<Text>
-				Number of Born Admirals [ICON_GREAT_ADMIRAL]
+				Great Admirals [ICON_GREAT_ADMIRAL] Born
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTADMIRALS"> 
 			<Text>
-				Number of Bought Admirals [ICON_GREAT_ADMIRAL]
+				Great Admirals [ICON_GREAT_ADMIRAL] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFADMIRALS"> 
 			<Text>
-				Total Number of Admirals [ICON_GREAT_ADMIRAL]
+				Total Great Admirals [ICON_GREAT_ADMIRAL]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMOFBOUGHTPROPHETS"> 
 			<Text>
-				Number of Bought Prophets
+				Great Prophets [ICON_PROPHET] Bought
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALNUMOFPROPHETS"> 
 			<Text>
-				Total Number of Prophets
+				Total Great Prophets [ICON_PROPHET]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS"> 
 			<Text>
-				Number of Trained Units
+				Units Trained
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMLOSTUNITS"> 
 			<Text>
-				Number of Lost Units
+				Units Lost
 			</Text>
 		</Replace>	
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS"> 
 			<Text>
-				Number of Killed Units
+				Units Killed
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMBUILTWONDERS"> 
 			<Text>
-				Built Wonders
+				Wonders Built
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGEDEALTTOUNITS"> 
@@ -120432,27 +120516,27 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYUNITS"> 
 			<Text>
-				Damage Taken By Units
+				Damage Taken by Units
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_DAMAGETAKENBYCITIES"> 
 			<Text>
-				Damage Taken By Cities
+				Damage Taken by Cities
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALCHOPS"> 
 			<Text>
-				Hammers [ICON_PRODUCTION] from Chops
+				Production [ICON_PRODUCTION] from Chops
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTHAMMERSFROMLOSTWONDERS"> 
 			<Text>
-				Lost Hammers From Lost Wonders
+				Production [ICON_PRODUCTION] Lost from Lost Wonders
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTIMESOPENEDDEMOGRAPHICS"> 
 			<Text>
-				Times Opened Demographics
+				Demographics Opened
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMREVEALEDTILES"> 
@@ -120462,7 +120546,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNSSTAGNATED"> 
 			<Text>
-				Turns of Cities Stagnated
+				City Turns Stagnated
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITSDAMAGEHEALED"> 
@@ -120472,7 +120556,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDSPENTBUYS"> 
 			<Text>
-				Gold [ICON_GOLD] Spent on Buys
+				Gold [ICON_GOLD] Spent on Purchases
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDSPENTUPGRADES"> 
@@ -120492,17 +120576,17 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALSCIENCE">
 			<Text>
-				Total [ICON_RESEARCH] Science
+				Total Science [ICON_RESEARCH]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_BUILDINGHAMMERSSPENT">
 			<Text>
-				Building [ICON_PRODUCTION] Hammers Spent
+				Production [ICON_PRODUCTION] Spent on Buildings
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITHAMMERSSPENT">
 			<Text>
-				Unit [ICON_PRODUCTION] Hammers Spent
+				Production [ICON_PRODUCTION] Spent on Units
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNPAUSES">
@@ -120517,7 +120601,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_HAPPINESSFROMLUXURIES">
 			<Text>
-				Happiness [ICON_HAPPINESS_1] From Luxuries
+				Happiness [ICON_HAPPINESS_1] from Luxuries
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TOTALGOLDGENERATED">
@@ -120560,9 +120644,14 @@ The ship has weather'd every rack; the prize we sought is won."
 				Gold [ICON_GOLD]
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_FIGHTINGABILITY">
+			<Text>
+				Fighting Ability
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GREATPEOPLEGROUP">
 			<Text>
-				Great People
+				Great People [ICON_GREAT_PEOPLE]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_NOGRAPHDATA"> 
@@ -137266,7 +137355,7 @@ The ship has weather'd every rack; the prize we sought is won."
 				Great Musician (Patronage)
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_UNIT_GREAT_MUSICIAN_PATRON_STRATEGY">
+		<Replace Tag="TXT_KEY_UNIT_GREAT_MUSICIAN_PATRO_STRATEGY">
 			<Text>
 				Unlike its big brother, the true Great Musician, the Patronage Great Musician has no unique units. All it does is make Great Works and plant for Festivals. It spends its whole life playing second fiddle.
 			</Text>
@@ -143103,7 +143192,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SUN_GOD" />
 		<Row Tag="TXT_KEY_BELIEF_SUN_GOD">
-			<Text>+1 [ICON_FOOD] Food from Gems, Bananas, Olives, Citrus and Cocoa</Text>
+			<Text>+1 [ICON_FOOD] Food from Gems, Bananas, Olives, Citrus, Cocoa and Coconuts</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_PATH" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_PATH">
@@ -143491,11 +143580,11 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>+1 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith from Luxury Resources. +1 [ICON_CULTURE] Culture from Cities</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_CITY_OF_GOD" >
-			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold. Grants a free [ICON_GREAT_PROPHET] Great Prophet if picked as a Reformation belief, and Prophets are generated 25% faster.</Text>
+			<Text>Holy Sites provide +3 [ICON_PEACE] Faith, +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_GOLD] Gold. Grants a free [ICON_PROPHET] Great Prophet and Prophets are generated 25% faster.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SUN_GOD"> 
 			<Text>
-				+1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, and +1 [ICON_PEACE] Faith from Gems, Bananas, Citrus, Olives and Cocoa
+				+1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, and +1 [ICON_PEACE] Faith from Gems, Bananas, Citrus, Olives, Cocoa and Coconuts
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT"> 
@@ -143709,7 +143798,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SCHOLASTICISM_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Scholasticism[ENDCOLOR][NEWLINE] +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_RESEARCH] Science from Manufactories, Holy Sites, Festivals, and Farmer's Markets. Provides a free [ICON_GREAT_ENGINEER] Great Engineer.
+				[COLOR_POSITIVE_TEXT]Scholasticism[ENDCOLOR][NEWLINE] +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food, and +1 [ICON_RESEARCH] Science from Manufactories, Holy Sites, Festivals, and Farmer's Markets. Provides a free [ICON_GREAT_ENGINEER] Great Engineer, which can build a Manufactory but cannot hurry production.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_DIPLOMACY_HELP">
@@ -143724,7 +143813,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CONSULATES_HELP">
 			<Text>
-				[COLOR_POSITIVE_TEXT]Consulates[ENDCOLOR][NEWLINE]Grants a free [ICON_GREAT_PEOPLE] Great Patron, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_ARTIST] Great Artist, and Great Prophet.
+				[COLOR_POSITIVE_TEXT]Consulates[ENDCOLOR][NEWLINE]Grants a free [ICON_GREAT_PEOPLE] Great Patron, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_ARTIST] Great Artist, and Great Prophet. The Great Engineer can build a Manufactory but cannot hurry production.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP">
@@ -144036,7 +144125,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1904 - 1997</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_PRC_HRS_DESC">
-		<Text>+25% [ICON_PRODUCTION] Production toward buildings that may provide [ICON_FOOD] Food.</Text>
+		<Text>+25% [ICON_PRODUCTION] Production toward Granary, Water Mill, Lighthouse, Aqueduct, Grocer, Stable, Hospital, Medical Lab, and Supermarket.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_PRC_HRS_SHORT_DESC">
 		<Text>Household Responsibility System</Text>
@@ -144045,7 +144134,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Township and Village Enterprise</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_TVE_HELP">
-		<Text>Unique Factory for the PRC. Available at Architecture instead of Industrialization, and cheaper than a Factory. In addition to the usual effects of a Factory, it provides +2 [ICON_PRODUCTION] Production for each building in the city which is enabled by luxuries or is a Lighthouse. Building four unlocks Ideology.[NEWLINE][NEWLINE]City must have a Workshop.</Text>
+		<Text>Unique Factory for the PRC which is cheaper than a Factory. Like the Factory, one is needed in every city for the Center of Progress, which unlocks Ideology. City must have a Workshop.[NEWLINE][NEWLINE]It needs no technology: each Renaissance era technology you know allows one, and each Industrial era technology three more. In addition to the usual effects of a Factory, it provides +2 [ICON_PRODUCTION] Production for each building in the city which is enabled by luxuries or is a Lighthouse.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_TVE_PEDIA">
 		<Text>Township and village enterprises were market-oriented firms owned by township and village governments in rural China. Outside the state plan, and staffed by the labor freed up by the household responsibility system, they made consumer goods, building materials and processed food for the new markets. From 1978 to the mid-1990s they grew to roughly a third of China's industrial output and employed more than a hundred million people.</Text>
@@ -144055,6 +144144,9 @@ The ship has weather'd every rack; the prize we sought is won."
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_TVE_LUXURY_HELP">
 		<Text>In a city with a Township and Village Enterprise, +2 [ICON_PRODUCTION] Production for each building which is enabled by luxuries or is a Lighthouse.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_NO_ACTION_ERA_TECH_COUNT_MAX">
+		<Text>[NEWLINE]Only {1_Num} allowed by the technologies you know. Discover more to build more.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_TYPE_59">
 		<Text>Type 59</Text>
@@ -144243,7 +144335,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1491 - 1547</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_DESC">
-		<Text>After using a Great Writer every one of your cities produces +25% [ICON_CULTURE] Culture for the next 5 turns; this stacks with additional bulbs.</Text>
+		<Text>Great Writers give 50% more [ICON_CULTURE] Culture when they write a Political Treatise, including Great Writers you are gifted.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_SHORT_DESC">
 		<Text>Book of Common Prayer</Text>
@@ -144818,6 +144910,402 @@ The ship has weather'd every rack; the prize we sought is won."
 	</Row>
 	<Row Tag="TXT_KEY_SPY_NAME_ANGLICAN_9">
 		<Text>Walter</Text>
+	</Row>
+
+	<!-- Han (Liu Bang) -->
+
+	<Row Tag="TXT_KEY_CIV_HAN_DESC">
+		<Text>Han Dynasty</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_HAN_SHORT_DESC">
+		<Text>Han</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_HAN_ADJECTIVE">
+		<Text>Han</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_HAN_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_HAN_PEDIA_TEXT_1">
+		<Text>The Han dynasty ruled China from 202 BC to AD 220, broken only by Wang Mang's short-lived Xin dynasty (AD 9-23). Its founder, Liu Bang, rose from a minor official in Pei to win the civil war that followed the collapse of the Qin. The Western Han ruled from Chang'an and the Eastern Han from Luoyang. Under Emperor Wu (141-87 BC) the empire turned on the Xiongnu confederation of the northern steppe, and the envoy Zhang Qian's journeys into Central Asia opened the overland routes later called the Silk Road, guarded by new commanderies at Wuwei, Zhangye, Jiuquan and Dunhuang along the Hexi Corridor. Confucian learning became the path into state service, paper came into use, and the dynasty gave the Han Chinese their name. Court factions, the power of the palace eunuchs and the Yellow Turban rebellion of 184 broke the central government, and in 220 the empire split into the Three Kingdoms.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_HAN_DAWN_TEXT">
+		<Text>Liu Bang, the people of Pei knew you as a village constable fond of his wine, yet when the Qin fell you outlasted every lord who rose against it. At Gaixia you broke Xiang Yu, and from Chang'an you swept away the harsh laws of the old dynasty. Beyond the frontier the horsemen of the steppe gather, and far to the west lie lands of jade and fine horses. Will you hold the border, open the roads, and build an empire whose name its people will still carry two thousand years from now?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_LIU_BANG">
+		<Text>Liu Bang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_LIU_BANG_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_LIU_BANG_PEDIA_TEXT_1">
+		<Text>Liu Bang (c. 256-195 BC), Emperor Gaozu of Han, was born to a farming family in Pei. Under the Qin he served as a precinct chief, a minor local post, before joining the revolts that broke out after the First Emperor's death. He was the first rebel leader to reach the Qin heartland, accepting the surrender of Xianyang in 206 BC, and Xiang Yu made him King of Han. The two then fought for four years until Liu Bang's armies defeated Xiang Yu at Gaixia in 202 BC and Liu Bang took the title of emperor. He eased the harsh Qin laws and taxes and relied on capable ministers such as Xiao He, Zhang Liang and Han Xin. After the Xiongnu surrounded him at Baideng in 200 BC, he made peace with them through heqin, a policy of marriage alliances and yearly gifts. He died in 195 BC.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_LIU_BANG_NAME">
+		<Text>Liu Bang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_LIU_BANG_SUBTITLE">
+		<Text>Emperor Gaozu of Han</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_LIU_BANG_LIVED">
+		<Text>c. 256 - 195 BC</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_HAN_SILK_ROAD_DESC">
+		<Text>+1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold for every land connection to another city (including other players' cities).[NEWLINE]+10 [ICON_CULTURE] Culture, +10 [ICON_GOLD] Gold and +10 [ICON_PEACE] Faith for each enemy unit killed in or next to Han territory.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_HAN_SILK_ROAD_SHORT_DESC">
+		<Text>Silk Road</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_ZHUGE_NU">
+		<Text>Zhuge Nu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_ZHUGE_NU">
+		<Text>Unique Composite Bowman for the Han. 30% cheaper, and starts with Logistics: it may attack twice per turn and move after attacking. Cannot be upgraded.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ZHUGE_NU_TEXT">
+		<Text>Repeating crossbows, which drew a fresh bolt from a magazine with each pull of a lever, were used in China from at least the Warring States period: an early example was found in a 4th-century BC tomb of the state of Chu. Later tradition credits Zhuge Liang, chancellor of Shu Han in the third century AD, with an improved design, and the weapon took his name. It loosed light bolts quickly at short range and could be handled by troops with little training.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_IMPROVEMENT_HAN_BORDER_TRIBE">
+		<Text>Border Tribe</Text>
+	</Row>
+	<Row Tag="TXT_KEY_IMPROVEMENT_HAN_BORDER_TRIBE_HELP">
+		<Text>Available at Construction; a Worker takes 8 turns on Quick speed. Can only be built on an unowned tile next to the territory of the Han or a teammate. When finished it becomes a barbarian encampment guarded by a barbarian Warrior, and from then on it is an ordinary encampment: it spawns barbarian units, pays the usual gold when cleared, and disappears if borders grow over it. Works even with barbarians turned off: its camps are then the only ones.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_IMPROVEMENT_HAN_BORDER_TRIBE_PEDIA">
+		<Text>Throughout the Han period the court settled surrendered and allied frontier peoples, among them groups of Xiongnu, Qiang and Wuhuan, in dependent states along its borders. They kept their own chiefs, served the empire as auxiliary cavalry, and stood between the settled provinces and the raiders beyond them, though more than once they turned on the Han themselves.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILD_HAN_BORDER_TRIBE">
+		<Text>Construct a Border Tribe</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILD_HAN_BORDER_TRIBE_HELP">
+		<Text>Only on an unowned tile next to your or a teammate's territory. When finished it becomes a barbarian encampment, guarded by a Warrior, that spawns barbarian units next to your borders.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILD_HAN_BORDER_TRIBE_REC">
+		<Text>It will become a barbarian encampment, giving your units barbarians to fight near your borders.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_0">
+		<Text>Chang'an</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_1">
+		<Text>Luoyang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_2">
+		<Text>Pei</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_3">
+		<Text>Pengcheng</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_4">
+		<Text>Xiapi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_5">
+		<Text>Handan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_6">
+		<Text>Linzi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_7">
+		<Text>Chengdu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_8">
+		<Text>Wan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_9">
+		<Text>Jiangling</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_10">
+		<Text>Shouchun</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_11">
+		<Text>Ye</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_12">
+		<Text>Jinyang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_13">
+		<Text>Ji</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_14">
+		<Text>Xiangping</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_15">
+		<Text>Panyu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_16">
+		<Text>Wuwei</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_17">
+		<Text>Zhangye</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_18">
+		<Text>Jiuquan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_19">
+		<Text>Dunhuang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_20">
+		<Text>Nanzheng</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_21">
+		<Text>Changsha</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_22">
+		<Text>Wu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_23">
+		<Text>Kuaiji</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_24">
+		<Text>Danyang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_25">
+		<Text>Longxi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_26">
+		<Text>Tianshui</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_27">
+		<Text>Lelang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_28">
+		<Text>Yangzhai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_HAN_29">
+		<Text>Gaixia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_0">
+		<Text>Liang</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_1">
+		<Text>He</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_2">
+		<Text>Xin</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_3">
+		<Text>Ping</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_4">
+		<Text>Kuai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_5">
+		<Text>Shen</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_6">
+		<Text>Bo</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_7">
+		<Text>Jia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_8">
+		<Text>Ying</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_HAN_9">
+		<Text>Shiqi</Text>
+	</Row>
+
+	<!-- Croatia (Josip Jelacic) -->
+
+	<Row Tag="TXT_KEY_CIV_CROATIA_DESC">
+		<Text>Kingdom of Croatia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CROATIA_SHORT_DESC">
+		<Text>Croatia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CROATIA_ADJECTIVE">
+		<Text>Croatian</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CROATIA_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CROATIA_PEDIA_TEXT_1">
+		<Text>The Croats settled along the eastern shore of the Adriatic and in the lands between the Sava and Drava rivers in the seventh century, and were converted to Christianity over the following two hundred years, taking their faith and their liturgy from Rome. Their dukes ruled from towns such as Nin, Knin and Biograd until Tomislav took the title of king around 925. In 1102 the crown passed to the kings of Hungary, and in 1527, after the Ottoman victory at Mohács, the Croatian nobles chose the Habsburgs. For the next two centuries Croatia was a frontier: the Habsburgs set up the Military Frontier along its border with the Ottoman Empire, Pope Leo X called it the bulwark of Christendom, and its towns lived behind walls such as those of Karlovac, a star fortress founded in 1579. Croatia joined the Kingdom of Serbs, Croats and Slovenes in 1918, was part of Yugoslavia for most of the twentieth century, and declared independence in 1991.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_CROATIA_DAWN_TEXT">
+		<Text>Ban Jelacic, the Croats have kept their kingdom through a thousand years of storms. Their kings gave way to the crowns of Hungary and of the Habsburgs, and for centuries their men stood guard along the Military Frontier, the bulwark of Christendom. Now it is 1848: thrones shake from Paris to Vienna, the Magyars demand that Croatia bow to Budapest, and the peasants still owe their lords the labour of their hands. Will you free your people, call the Sabor, raise the red and white banner and lead the frontier regiments into history?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_JOSIP_JELACIC">
+		<Text>Ban Josip Jelacic von Buzim</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_JOSIP_JELACIC_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_JOSIP_JELACIC_PEDIA_TEXT_1">
+		<Text>Count Josip Jelacic of Buzim was born in 1801 at Petrovaradin, the son of an officer of the Military Frontier, and spent his life in the Habsburg army, rising through the frontier regiments to the rank of colonel and then general. In March 1848, as revolution spread across the Habsburg lands, the emperor named him Ban of Croatia, the kingdom's viceroy. Within weeks he abolished serfdom in Croatia, and he summoned the Croatian Sabor, which met in Zagreb that June. He refused to submit to the new revolutionary government in Budapest, and in September 1848 led his army across the Drava into Hungary, then turned north to help put down the uprising in Vienna that October. He remained ban until his death in Zagreb in 1859. An equestrian statue of him was unveiled in the city's main square in 1866; the post-war authorities removed it in 1947, and it was put back in 1990. The square bears his name.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_JOSIP_JELACIC_NAME">
+		<Text>Ban Josip Jelacic von Buzim</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_JOSIP_JELACIC_SUBTITLE">
+		<Text>Ban of Croatia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_JOSIP_JELACIC_LIVED">
+		<Text>1801 - 1859 AD</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_CROATIA_CATHOLIC_FOLLOWERS_DESC">
+		<Text>+1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture in cities following a religion. The [ICON_CAPITAL] Capital receives a free Cathedral when it first follows a religion.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_CROATIA_CATHOLIC_FOLLOWERS_SHORT_DESC">
+		<Text>Catholic Followers</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_UTVRDA">
+		<Text>Utvrda</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_UTVRDA_HELP">
+		<Text>Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 [ICON_PRODUCTION] Production on Hills tiles on or next to the city, +2 [ICON_FOOD] Food if the city is next to a river, and +4 [ICON_GOLD] Gold if the city is on the coast.[NEWLINE][NEWLINE]City must have Walls.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_UTVRDA_STRATEGY">
+		<Text>Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 [ICON_PRODUCTION] Production on Hills tiles on or next to the city, +2 [ICON_FOOD] Food if the city is next to a river, and +4 [ICON_GOLD] Gold if the city is on the coast.[NEWLINE][NEWLINE]City must have Walls.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_UTVRDA_PEDIA">
+		<Text>An utvrda is a fortress. For more than two hundred years Croatia was a frontier between the Habsburg lands and the Ottoman Empire, and its people built and rebuilt strongholds on hilltops and headlands: Klis above Split, held against the Ottomans until 1537; Nehaj, raised above Senj in 1558 by the Uskoks who raided the Adriatic from it; and Karlovac, a six-pointed star fortress laid out in 1579 between two rivers as the seat of the Military Frontier. Garrisons of hussars and border infantry rode out from these walls to meet raiders before they reached the villages behind them.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_TVORNICA">
+		<Text>Tvornica</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_TVORNICA_HELP">
+		<Text>Unique Factory for Croatia. In addition to the usual effects of a Factory: when completed the city loses 1 [ICON_CITIZEN] Citizen, 10% of the [ICON_FOOD] Food is carried over after a new Citizen is born, and each time the city grows it gains +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold, which it keeps for as long as it has the Tvornica.[NEWLINE][NEWLINE]City must have a Workshop.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_TVORNICA_STRATEGY">
+		<Text>Unique Factory for Croatia. In addition to the usual effects of a Factory: when completed the city loses 1 [ICON_CITIZEN] Citizen, 10% of the [ICON_FOOD] Food is carried over after a new Citizen is born, and each time the city grows it gains +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold, which it keeps for as long as it has the Tvornica.[NEWLINE][NEWLINE]City must have a Workshop.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_TVORNICA_PEDIA">
+		<Text>A tvornica is a factory. Industry reached Croatia late: the railway came to Zagreb in 1862, and the first large mills, tanneries and engineering works grew up beside it in the following decades, drawing workers in from the countryside. Their new districts later became the city's quarters. After the Second World War, Yugoslavia built heavy industry across Croatia and, from 1950, handed the running of its factories to councils of their own workers. Shipyards at Pula, Rijeka and Split, and the electrical works of Zagreb, became the centres of the country's economy.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_0">
+		<Text>Gornji Grad–Medvescak</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_1">
+		<Text>Donji Grad</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_2">
+		<Text>Trnje</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_3">
+		<Text>Maksimir</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_4">
+		<Text>Pescenica–Zitnjak</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_5">
+		<Text>Novi Zagreb–istok</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_6">
+		<Text>Novi Zagreb–zapad</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_7">
+		<Text>Tresnjevka–sjever</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_8">
+		<Text>Tresnjevka–jug</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_9">
+		<Text>Crnomerec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_10">
+		<Text>Gornja Dubrava</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_11">
+		<Text>Donja Dubrava</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_12">
+		<Text>Stenjevec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_13">
+		<Text>Podsused–Vrapce</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_14">
+		<Text>Podsljeme</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_15">
+		<Text>Sesvete</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_16">
+		<Text>Brezovica</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_17">
+		<Text>Kaptol</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_18">
+		<Text>Gradec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_19">
+		<Text>Cucerje</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_20">
+		<Text>Oporovec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_21">
+		<Text>Vugrovec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_22">
+		<Text>Kasina</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_23">
+		<Text>Dedici</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_24">
+		<Text>Sestine</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_25">
+		<Text>Gracani</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_26">
+		<Text>Remete</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_27">
+		<Text>Buzin</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_28">
+		<Text>Otok</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_29">
+		<Text>Jakusevec</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_30">
+		<Text>Hrelic</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_31">
+		<Text>Odra</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_32">
+		<Text>Donja Kustosija</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_33">
+		<Text>Podsused</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_CROATIA_34">
+		<Text>Vrapce</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_0">
+		<Text>Ivan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_1">
+		<Text>Marko</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_2">
+		<Text>Ana</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_3">
+		<Text>Luka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_4">
+		<Text>Petra</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_5">
+		<Text>Josip</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_6">
+		<Text>Mateja</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_7">
+		<Text>Nikola</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_8">
+		<Text>Iva</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_9">
+		<Text>Ante</Text>
 	</Row>
 	</Language_en_US>
 </GameData>

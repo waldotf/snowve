@@ -111,6 +111,8 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_bOnlyCityStateTerritory(false),
 	m_bNoTwoAdjacent(false),
 	m_bAdjacentLuxury(false),
+	m_bJustOutsideBorders(false),
+	m_bBecomesBarbarianCamp(false),
 	m_bAllowsWalkWater(false),
 	m_bAllowsSailLand(false),
 	m_bCreatedByGreatPerson(false),
@@ -239,6 +241,8 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	m_bOnlyCityStateTerritory = kResults.GetBool("OnlyCityStateTerritory");
 	m_bNoTwoAdjacent = kResults.GetBool("NoTwoAdjacent");
 	m_bAdjacentLuxury = kResults.GetBool("AdjacentLuxury");
+	m_bJustOutsideBorders = kResults.GetBool("JustOutsideBorders");
+	m_bBecomesBarbarianCamp = kResults.GetBool("BecomesBarbarianCamp");
 	m_bAllowsWalkWater = kResults.GetBool("AllowsWalkWater");
 	m_bAllowsSailLand = kResults.GetBool("AllowsSailLand"); // from Izy
 	m_bCreatedByGreatPerson = kResults.GetBool("CreatedByGreatPerson");
@@ -770,6 +774,18 @@ bool CvImprovementEntry::IsNoTwoAdjacent() const
 bool CvImprovementEntry::IsAdjacentLuxury() const
 {
 	return m_bAdjacentLuxury;
+}
+
+/// Can this improvement only be built on an unowned tile next to the builder's own territory? (Han Border Tribe)
+bool CvImprovementEntry::IsJustOutsideBorders() const
+{
+	return m_bJustOutsideBorders;
+}
+
+/// Does this improvement turn into a barbarian camp as soon as it is finished? (Han Border Tribe)
+bool CvImprovementEntry::IsBecomesBarbarianCamp() const
+{
+	return m_bBecomesBarbarianCamp;
 }
 
 /// Does this improvement allows land units to cross water?

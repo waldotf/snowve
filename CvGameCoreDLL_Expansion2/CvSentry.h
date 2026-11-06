@@ -64,6 +64,10 @@ namespace CvSentry
 	// as a reload or a player takeover rather than a duplicate report.
 	void SetGameId(unsigned int uiSeed);
 
+	// The current turn and this client's player slot, put on crash reports only (message events pass
+	// their own turn tag). Call when the turn changes and when a game starts or loads.
+	void SetGameContext(int iTurn, int iLocalPlayer);
+
 	// Sets the Sentry release from the SNOWVE_VERSION XML define. Until this is called, or if the
 	// value is empty, events fall back to CIV5_XP2_DLL_VERSION; the version_source tag says which.
 	void SetModVersion(const char* pszVersion);
@@ -92,6 +96,7 @@ namespace CvSentry
 	inline std::string CountersJson() { return "{}"; }
 	inline void ResetCounters() {}
 	inline void SetGameId(unsigned int) {}
+	inline void SetGameContext(int, int) {}
 	inline void SetModVersion(const char*) {}
 }
 

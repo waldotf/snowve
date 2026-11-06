@@ -897,11 +897,101 @@ def check_undefined_member_calls(files, ctx):
     return issues
 
 
+def _private_static_members(ctx):
+    """{class: ({private or protected member names}, {friend class names})} from the headers.
+
+    A `class` body starts private; `public:`, `protected:` and `private:` at the
+    body's own depth switch it. Only declarations at that depth count, so a
+    `return Foo();` inside an inline body is not mistaken for one. A name with
+    any public overload is left out (CvUnitCombat::ApplyNuclearExplosionDamage
+    has one of each), and so are constructors and destructors.
+    """
+    cached = getattr(ctx, "_private_members", None)
+    if cached is not None:
+        return cached
+    out = {}
+    label_re = re.compile(r"\b(public|protected|private)\s*:(?!:)")
+    for path, text in ctx.stripped.items():
+        if not path.endswith((".h", ".hpp", ".inl")):
+            continue
+        for cls, body, offset in _class_bodies(text):
+            hidden, friends = out.setdefault(cls, (set(), set()))
+            for fm in re.finditer(r"\bfriend\s+(?:class\s+)?(\w+)", body):
+                friends.add(fm.group(1))
+            # access in force at each depth-1 position
+            events = []
+            depth = 0
+            for i, ch in enumerate(body):
+                if ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                events.append(depth)
+            sections = [(m.start(), m.group(1)) for m in label_re.finditer(body) if events[m.start()] == 1]
+            public = set()
+            for m in MEMBER_DECL_RE.finditer(body):
+                if events[m.start()] != 1 or m.group(1) == cls:
+                    continue
+                access = "private"
+                for pos, label in sections:
+                    if pos < m.start():
+                        access = label
+                if access == "public":
+                    public.add(m.group(1))
+                else:
+                    hidden.add(m.group(1))
+            hidden -= public
+    ctx._private_members = out
+    return out
+
+
+def check_private_member_calls(files, ctx):
+    """`CvX::Name(...)` called from outside class CvX when Name is private or protected.
+
+    This is the CvBarbarians::DoCampBuiltByPlayer bug: the declaration went in
+    next to a private helper, CvPlot.cpp called it, and the DLL failed to
+    compile in CI with C2248. Only explicitly qualified calls are checked,
+    since `p->Name()` says nothing about p's class. A call inside a member
+    function of the same class (or of a friend) is fine.
+    """
+    hidden = _private_static_members(ctx)
+    if not hidden:
+        return []
+    issues = []
+    call_re = re.compile(r"\b(Cv\w+)\s*::\s*(\w+)\s*\(")
+    def_re = re.compile(r"^[^\s#][^\n;]*?\b(\w+)\s*::\s*~?\w+\s*\(", re.M)
+    for path in files:
+        text = ctx.stripped.get(path)
+        if text is None or not path.endswith((".cpp", ".inl")):
+            continue
+        defs = [(m.start(), m.group(1)) for m in def_re.finditer(text) if _opens_a_body(text, m.end() - 1)]
+        for m in call_re.finditer(text):
+            cls, name = m.group(1), m.group(2)
+            if cls not in hidden or name not in hidden[cls][0] or name == cls:
+                continue
+            if _opens_a_body(text, m.end() - 1):
+                continue  # its own definition
+            owner = None
+            for pos, c in defs:
+                if pos <= m.start():
+                    owner = c
+                else:
+                    break
+            if owner == cls or owner in hidden[cls][1]:
+                continue
+            issues.append(Issue("FAIL", path, line_of(text, m.start()),
+                "`%s::%s` is private or protected in %s, so this call from %s fails to compile "
+                "(C2248) -- declare it under public: if other classes need it"
+                % (cls, name, cls, owner or "outside any member function")))
+    return issues
+
+
 CHECKS = [
     check_undeclared_identifiers,
     check_unknown_feature_flags,
     check_serialization_symmetry,
     check_undefined_member_calls,
+    check_private_member_calls,
     check_variant_master_toggle,
     check_variant_options_registered,
     check_bracket_balance,
@@ -1111,6 +1201,19 @@ def self_test():
         ok = False
     print("   undefined_member_calls/index         %s"
           % ("ok" if stray == ["getOwningCity"] else "MISFIRE %s" % stray))
+
+    # 15. a qualified call to a private member from another class (C2248)
+    hdr = ("class CvBarbarians\n{\npublic:\n\tstatic void DoCamps();\n"
+           "private:\n\tstatic void DoCampBuiltByPlayer(CvPlot* pPlot);\n};\n")
+    own = "void CvBarbarians::DoCamps()\n{\n\tCvBarbarians::DoCampBuiltByPlayer(NULL);\n}\n"
+    for label, call, expect in (
+            ("good", "\tCvBarbarians::DoCamps();\n", 0),
+            ("bad", "\tCvBarbarians::DoCampBuiltByPlayer(this);\n", 1)):
+        ctx = Context({"b.h": hdr, "b.cpp": own, "p.cpp": "bool CvPlot::changeBuildProgress(int i)\n{\n" + call + "\treturn true;\n}\n"})
+        n = len(check_private_member_calls(["b.cpp", "p.cpp"], ctx))
+        got = "ok" if n == expect else "MISFIRE"
+        if got == "MISFIRE": ok = False
+        print("   private_member_calls/%-5s found=%d  %s" % (label, n, got))
 
     print("self-test:", "PASSED" if ok else "FAILED")
     return 0 if ok else 1

@@ -34,88 +34,90 @@ This document provides comprehensive information about the civilizations availab
 25. [Celts](#celts)
 26. [Chile](#chile)
 27. [China](#china)
-28. [Cuba](#cuba)
-29. [Denmark](#denmark)
-30. [Egypt](#egypt)
-31. [England](#england)
-32. [Ethiopia](#ethiopia)
-33. [Finland](#finland)
-34. [France](#france)
-35. [Franks](#franks)
-36. [Gauls](#gauls)
-37. [Germany](#germany)
-38. [Golden Horde](#golden-horde)
-39. [Goths](#goths)
-40. [Greece](#greece)
-41. [Hittites](#hittites)
-42. [Hungary](#hungary)
-43. [Huns](#huns)
-44. [Inca](#inca)
-45. [India](#india)
-46. [Indonesia](#indonesia)
-47. [Ireland](#ireland)
-48. [Iroquois](#iroquois)
-49. [Israel](#israel)
-50. [Italy](#italy)
-51. [Japan](#japan)
-52. [Jerusalem](#jerusalem)
-53. [Khmer](#khmer)
-54. [Kilwa](#kilwa)
-55. [Kongo](#kongo)
-56. [Korea](#korea)
-57. [Lithuania](#lithuania)
-58. [Macedonia](#macedonia)
-59. [Madagascar](#madagascar)
-60. [Manchuria](#manchuria)
-61. [Maori](#maori)
-62. [Maurya](#maurya)
-63. [Maya](#maya)
-64. [Mexico](#mexico)
-65. [Mongolia](#mongolia)
-66. [Moors](#moors)
-67. [Morocco](#morocco)
-68. [Mysore](#mysore)
-69. [Nabataea](#nabataea)
-70. [Netherlands](#netherlands)
-71. [New Zealand](#new-zealand)
-72. [Normandy](#normandy)
-73. [Norway](#norway)
-74. [Nubia](#nubia)
-75. [Oman](#oman)
-76. [Ottomans](#ottomans)
-77. [Papal States](#papal-states)
-78. [People's Republic of China](#peoples-republic-of-china)
-79. [Persia](#persia)
-80. [Philippines](#philippines)
-81. [Phoenicia](#phoenicia)
-82. [Poland](#poland)
-83. [Polynesia](#polynesia)
-84. [Portugal](#portugal)
-85. [Prussia](#prussia)
-86. [Quebec](#quebec)
-87. [Romania](#romania)
-88. [Rome](#rome)
-89. [Russia](#russia)
-90. [Scotland](#scotland)
-91. [Shoshone](#shoshone)
-92. [Siam](#siam)
-93. [Sioux](#sioux)
-94. [Songhai](#songhai)
-95. [Spain](#spain)
-96. [Sumeria](#sumeria)
-97. [Sweden](#sweden)
-98. [Switzerland](#switzerland)
-99. [The UAE](#the-uae)
-100. [Tibet](#tibet)
-101. [Timurids](#timurids)
-102. [Tonga](#tonga)
-103. [Turkey](#turkey)
-104. [Ukraine](#ukraine)
-105. [Venice](#venice)
-106. [Vietnam](#vietnam)
-107. [Wales](#wales)
-108. [Zimbabwe](#zimbabwe)
-109. [Zulus](#zulus)
+28. [Croatia](#croatia)
+29. [Cuba](#cuba)
+30. [Denmark](#denmark)
+31. [Egypt](#egypt)
+32. [England](#england)
+33. [Ethiopia](#ethiopia)
+34. [Finland](#finland)
+35. [France](#france)
+36. [Franks](#franks)
+37. [Gauls](#gauls)
+38. [Germany](#germany)
+39. [Golden Horde](#golden-horde)
+40. [Goths](#goths)
+41. [Greece](#greece)
+42. [Han](#han)
+43. [Hittites](#hittites)
+44. [Hungary](#hungary)
+45. [Huns](#huns)
+46. [Inca](#inca)
+47. [India](#india)
+48. [Indonesia](#indonesia)
+49. [Ireland](#ireland)
+50. [Iroquois](#iroquois)
+51. [Israel](#israel)
+52. [Italy](#italy)
+53. [Japan](#japan)
+54. [Jerusalem](#jerusalem)
+55. [Khmer](#khmer)
+56. [Kilwa](#kilwa)
+57. [Kongo](#kongo)
+58. [Korea](#korea)
+59. [Lithuania](#lithuania)
+60. [Macedonia](#macedonia)
+61. [Madagascar](#madagascar)
+62. [Manchuria](#manchuria)
+63. [Maori](#maori)
+64. [Maurya](#maurya)
+65. [Maya](#maya)
+66. [Mexico](#mexico)
+67. [Mongolia](#mongolia)
+68. [Moors](#moors)
+69. [Morocco](#morocco)
+70. [Mysore](#mysore)
+71. [Nabataea](#nabataea)
+72. [Netherlands](#netherlands)
+73. [New Zealand](#new-zealand)
+74. [Normandy](#normandy)
+75. [Norway](#norway)
+76. [Nubia](#nubia)
+77. [Oman](#oman)
+78. [Ottomans](#ottomans)
+79. [Papal States](#papal-states)
+80. [People's Republic of China](#peoples-republic-of-china)
+81. [Persia](#persia)
+82. [Philippines](#philippines)
+83. [Phoenicia](#phoenicia)
+84. [Poland](#poland)
+85. [Polynesia](#polynesia)
+86. [Portugal](#portugal)
+87. [Prussia](#prussia)
+88. [Quebec](#quebec)
+89. [Romania](#romania)
+90. [Rome](#rome)
+91. [Russia](#russia)
+92. [Scotland](#scotland)
+93. [Shoshone](#shoshone)
+94. [Siam](#siam)
+95. [Sioux](#sioux)
+96. [Songhai](#songhai)
+97. [Spain](#spain)
+98. [Sumeria](#sumeria)
+99. [Sweden](#sweden)
+100. [Switzerland](#switzerland)
+101. [The UAE](#the-uae)
+102. [Tibet](#tibet)
+103. [Timurids](#timurids)
+104. [Tonga](#tonga)
+105. [Turkey](#turkey)
+106. [Ukraine](#ukraine)
+107. [Venice](#venice)
+108. [Vietnam](#vietnam)
+109. [Wales](#wales)
+110. [Zimbabwe](#zimbabwe)
+111. [Zulus](#zulus)
 
 ---
 
@@ -186,7 +188,7 @@ Unique Settler replacement. Only The United States may build it. Ignores terrain
 **Leader**: Henry VIII
 
 ### Unique Ability: Book of Common Prayer
-After using a Great Writer every one of your cities produces +25% Culture for the next 5 turns; this stacks with additional bulbs.
+Great Writers give 50% more Culture when they write a Political Treatise. This applies to Great Writers you were gifted as well as ones you generated.
 
 ### Unique Building
 
@@ -669,6 +671,28 @@ Medieval ranged infantry Unit. Only the Chinese may build it. Slightly more expe
 
 ---
 
+## Croatia
+**Leader**: Ban Josip Jelačić von Bužim
+
+### Unique Ability: Catholic Followers
++1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture in cities following a religion. The <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital receives a free Cathedral when it first follows a religion.
+
+### Unique Buildings
+
+#### Utvrda (Replaces: Castle)
+Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production on Hills tiles on or next to the city, +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food if the city is next to a river, and +4 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold if the city is on the coast.
+
+City must have Walls.
+
+#### Tvornica (Replaces: Factory)
+Unique Factory for Croatia. In addition to the usual effects of a Factory: when completed the city loses 1 <img alt="Citizen" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Population.png" width="16" height="16" /> Citizen, 10% of the <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food is carried over after a new Citizen is born, and each time the city grows it gains +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, which it keeps for as long as it has the Tvornica.
+
+City must have a Workshop.
+
+---
+
+---
+
 ## Cuba
 **Leader**: Fidel Castro
 
@@ -930,6 +954,28 @@ Replaces the Amphitheater. Gives additional Culture and +1 Writer slot. City mus
 
 #### Hoplite (Replaces: Spearman)
 Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks may build it. 14 Combat Strength against the Spearman's 11, costs 25 Production on Quick speed instead of 37, and never becomes obsolete.
+
+---
+
+---
+
+## Han
+**Leader**: Liu Bang
+
+### Unique Ability: Silk Road
++1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold for every land connection to another city (including other players' cities).
+
++10 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold and +10 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith for each enemy unit killed in or next to Han territory.
+
+### Unique Unit
+
+#### Zhuge Nu (Replaces: Composite Bowman)
+Unique Composite Bowman for the Han. 30% cheaper, and starts with Logistics: it may attack twice per turn and move after attacking. Cannot be upgraded.
+
+### Unique Improvement
+
+#### Border Tribe
+Available at Construction; a Worker takes 8 turns on Quick speed. Can only be built on an unowned tile next to the territory of the Han or a teammate. When finished it becomes a barbarian encampment guarded by a barbarian Warrior, and from then on it is an ordinary encampment: it spawns barbarian units, pays the usual gold when cleared, and disappears if borders grow over it. Works even with barbarians turned off: its camps are then the only ones.
 
 ---
 
@@ -1674,7 +1720,11 @@ Unlike the Landsknecht it replaces, does not require a policy and receives Medic
 ### Unique Building
 
 #### Township and Village Enterprise (Replaces: Factory)
-Available at Architecture instead of Industrialization, and costs 270 Production instead of 360. Building four of them unlocks Ideology. In addition to normal Factory effects, provides +2 Production for each building in the city which is enabled by luxuries or is a Lighthouse (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus), with no cap. The bonus tracks the city's luxury buildings and updates as they are added or lost.
+25% cheaper than a Factory. Like the Factory, one is needed in every city for the Center of Progress, which unlocks Ideology. City must have a Workshop.
+
+Needs no technology: each Renaissance era technology known allows constructing one, and each Industrial era technology three more (Banking, Printing Press, Economics and Industrialization allow six).
+
+In addition to normal Factory effects, provides +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production for each building in the city which is enabled by luxuries or is a Lighthouse (Stone Works, Mint, Gemcutter, Censer, Grocer, Brewery, Textile Mill, Lighthouse, Circus).
 
 ### Unique Unit
 
@@ -2322,5 +2372,5 @@ Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a fi
 
 ## Notes
 
-- **Total Civilizations**: 109 playable civilizations.
+- **Total Civilizations**: 111 playable civilizations.
 - **Source**: last checked against the game on 26 October 2026.

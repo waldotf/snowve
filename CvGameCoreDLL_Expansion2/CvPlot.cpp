@@ -2359,8 +2359,16 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 				// Gifts for minors can ignore borders requirements
 				if(bTestPlotOwner)
 				{
+					// Just Outside Borders - Only on an unowned tile next to our team's lands, a teammate's included (Han Border Tribe)
+					if(GC.getImprovementInfo(eImprovement)->IsJustOutsideBorders())
+					{
+						if(isOwned() || !isAdjacentTeam(eTeam))
+						{
+							return false;
+						}
+					}
 					// Outside Borders - Can be built in or outside our lands, but not in other lands
-					if(GC.getImprovementInfo(eImprovement)->IsOutsideBorders())
+					else if(GC.getImprovementInfo(eImprovement)->IsOutsideBorders())
 					{
 						if (getTeam() != eTeam && getTeam() != NO_TEAM)
 						{
@@ -7704,6 +7712,15 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay, bool bIgnoreReligio
 			}
 		}
 
+		// Hills on or next to the city, from buildings (Croatia's Utvrda)
+		if(isHills() && NULL != pWorkingCity && plotDistance(getX(), getY(), pWorkingCity->getX(), pWorkingCity->getY()) <= 1)
+		{
+			if(!bDisplay || pWorkingCity->isRevealed(GC.getGame().getActiveTeam(), false))
+			{
+				iYield += pWorkingCity->getNearbyHillPlotYield(eYield);
+			}
+		}
+
 		// Extra yield for features
 		if(getFeatureType() != NO_FEATURE)
 		{
@@ -9205,6 +9222,12 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 				setRouteType(NO_ROUTE);
 			}
 
+			// A finished Border Tribe (Han) is replaced at once by a real barbarian camp
+			if(eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement)->IsBecomesBarbarianCamp())
+			{
+				CvBarbarians::DoCampBuiltByPlayer(this);
+			}
+
 			bFinished = true;
 
 			ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
@@ -10535,6 +10558,15 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 			if (NULL != pWorkingCity)
 			{
 				iYield += pWorkingCity->getHillYieldChangesFromBuildings(eYield);
+			}
+		}
+
+		// Hills on or next to the city, from buildings (Croatia's Utvrda)
+		if(isHills() && NULL != pWorkingCity && plotDistance(getX(), getY(), pWorkingCity->getX(), pWorkingCity->getY()) <= 1)
+		{
+			if(pWorkingCity->isRevealed(eTeam, false))
+			{
+				iYield += pWorkingCity->getNearbyHillPlotYield(eYield);
 			}
 		}
 

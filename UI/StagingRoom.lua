@@ -7,6 +7,7 @@ include( "InstanceManager" );
 include( "UniqueBonuses" );
 include( "MPGameOptions" );
 include( "TurnStatusBehavior" ); -- for turn status button behavior
+include( "SnowvePatchCheck" ); -- Snowve: lobby patch check, see the file header
 
 -------------------------------------------------
 -- Globals
@@ -216,7 +217,12 @@ Controls.RemoveButton:RegisterCallback( Mouse.eLClick, OnCancel );
 -- Context OnUpdate
 -------------------------------------------------
 function OnUpdate( fDTime )
-	-- OnUpdate only runs when the game start countdown is ticking down.
+	-- Snowve: runs while the screen is shown (set in ShowHideHandler), for the patch check;
+	-- the countdown part only while it is ticking down.
+	SnowvePatch_Update();
+	if( g_fCountdownTimer == -1 ) then
+		return;
+	end
 	g_fCountdownTimer = g_fCountdownTimer - fDTime;
 	if( not Network.IsEveryoneConnected() ) then
 		-- not all players are connected anymore.  This is probably due to a player join in progress.
@@ -241,7 +247,6 @@ end
 -------------------------------------------------
 function StartCountdown()
 	g_fCountdownTimer = 10;
-	ContextPtr:SetUpdate( OnUpdate );
 end
 
 -------------------------------------------------
@@ -250,7 +255,6 @@ end
 function StopCountdown()
 	Controls.CountdownButton:SetHide(true);
 	g_fCountdownTimer = -1;
-	ContextPtr:ClearUpdate();
 end
 
 
@@ -258,6 +262,12 @@ end
 -- Launch Game
 -------------------------------------------------
 function LaunchGame()
+
+	-- Snowve: not before every player is on the host's patch (UI/SnowvePatchCheck.lua).
+	if( not SnowvePatch_IsLobbyVerified() ) then
+		AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_LAUNCH_WAIT" ) );
+		return;
+	end
 
 	if (PreGame.IsHotSeatGame()) then
 		-- In case they changed the DLC.  This won't do anything if it is already setup properly.
@@ -1048,10 +1058,8 @@ function OnConnect( playerID )
     	UpdateDisplay();
       BuildPlayerNames();
     	OnChat( playerID, -1, Locale.ConvertTextKey( "TXT_KEY_CONNECTED" ) );
-
-			local versionText = Locale.ConvertTextKey( "TXT_KEY_MULTIPLAYER_STAGING_ROOM" );
-			OnChat(playerID, -1, "Mod version: " .. versionText );
     end
+	SnowvePatch_OnConnect( playerID );
 end
 Events.ConnectedToNetworkHost.Add( OnConnect );
 
@@ -1142,7 +1150,7 @@ function CheckGameAutoStart()
 	local maxPlayers = GetMaxPlayersForCurrentMap();
 	local bPlayerCountValid = (totalPlayers <= maxPlayers);
 		
-	if(m_bLaunchReady and m_bTeamsValid and bPlayerCountValid and not PreGame.GameStarted() and Network.IsEveryoneConnected()) then
+	if(m_bLaunchReady and m_bTeamsValid and bPlayerCountValid and not PreGame.GameStarted() and Network.IsEveryoneConnected() and SnowvePatch_IsLobbyVerified()) then
 		-- Everyone has readied up and we can start.
 		if(PreGame.IsHotSeatGame()) then
 			-- Hotseat skips the countdown.
@@ -1331,6 +1339,8 @@ function ShowHideHandler( bIsHide, bIsInit )
 		--print("ShowHideHandler Hide: " .. tostring(bIsHide) .. " Init: " .. tostring(bIsInit));
     if( bIsHide ) then
 			Controls.ChatStack:DestroyAllChildren();
+			ContextPtr:ClearUpdate();
+			SnowvePatch_OnHide();
     end
     
     -- Create slot instances.
@@ -1393,6 +1403,9 @@ function ShowHideHandler( bIsHide, bIsInit )
 		UpdateDisplay();
 		ShowHideSaveButton();
 		UIManager:SetUICursor( 0 );
+
+		SnowvePatch_OnShow();
+		ContextPtr:SetUpdate( OnUpdate );
 	end
 
 end
@@ -1801,8 +1814,8 @@ end
 -------------------------------------------------
 -------------------------------------------------
 local bFlipper = false;
-function OnChat( fromPlayer, toPlayer, text, eTargetType )
-	if( ContextPtr:IsHidden() == false and m_PlayerNames[ fromPlayer ] ~= nil ) then
+function AddChatLine( text )
+	if( ContextPtr:IsHidden() == false ) then
 		local controlTable = {};
 		ContextPtr:BuildInstanceForControl( "ChatEntry", controlTable, Controls.ChatStack );
 	    
@@ -1813,7 +1826,7 @@ function OnChat( fromPlayer, toPlayer, text, eTargetType )
 			table.remove( g_ChatInstances, 1 );
 		end
 	    
-		controlTable.String:SetText( m_PlayerNames[ fromPlayer ] .. ": " .. text );
+		controlTable.String:SetText( text );
 		controlTable.Box:SetSizeY( controlTable.String:GetSizeY() + 15 );
 		controlTable.Box:ReprocessAnchoring();
 
@@ -1829,7 +1842,21 @@ function OnChat( fromPlayer, toPlayer, text, eTargetType )
 		Controls.ChatScroll:SetScrollValue( 1 );
 	end
 end
+
+function OnChat( fromPlayer, toPlayer, text, eTargetType )
+	if( SnowvePatch_OnChat( fromPlayer, text ) ) then
+		return;	-- a patch check line (UI/SnowvePatchCheck.lua), not for the chat panel
+	end
+	if( m_PlayerNames[ fromPlayer ] ~= nil ) then
+		AddChatLine( m_PlayerNames[ fromPlayer ] .. ": " .. text );
+	end
+end
 Events.GameMessageChat.Add( OnChat );
+
+-- Snowve: a chat panel line sent by no one (patch check notes).
+function AddChatNote( text )
+	AddChatLine( text );
+end
 
 
 -------------------------------------------------
@@ -2000,6 +2027,9 @@ Events.SystemUpdateUI.Add( OnUpdateUI );
 
 -------------------------------------------------
 function OnAbandoned(eReason)
+	if( eReason == NetKicked.BY_HOST and SnowvePatch_LeftForPatch() ) then
+		return;	-- Snowve: already left with "Version mismatch with host" (UI/SnowvePatchCheck.lua)
+	end
 	if( UI.GetCurrentGameState() == GameStateTypes.CIV5_GS_MAIN_MENU ) then
 		-- Still in the front end
 		if (eReason == NetKicked.BY_HOST) then
@@ -2036,12 +2066,12 @@ end --]]
 civilizations = {
 	"Akkad", "Aksum", "America", "Anglican England", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Austria", "Ayyubids", "Aztecs"
 	, "Babylon", "Belgium", "Boers", "Bolivia", "Brazil", "Brunei", "Bulgaria", "Burma", "Byzantium"
-	, "California", "Canada", "Carthage", "Celts", "Chile", "China", "Cuba"
+	, "California", "Canada", "Carthage", "Celts", "Chile", "China", "Croatia", "Cuba"
 	, "Denmark"
 	, "Egypt", "England", "Ethiopia"
 	, "Finland", "France", "Franks"
 	, "Gauls", "Germany", "Golden Horde", "Greece"
-	, "Hittites", "Hungary", "Huns"
+	, "Han", "Hittites", "Hungary", "Huns"
 	, "Inca", "India", "Indonesia", "Ireland", "Iroquois", "Israel", "Italy"
 	, "Japan", "Jerusalem"
 	, "Khmer", "Kilwa", "Kongo", "Korea"

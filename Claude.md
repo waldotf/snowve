@@ -14,6 +14,11 @@ This snowve repo is a collection of mods for the Civilization V game. Different 
 - `skirm`: a teamer variant modded and developed externally
 - `sleeping-mod` a high tempo ffa mod
 
+Version labels lag on `snowve-dev`, and that is expected: the `SNOWVE_VERSION` define and the
+`[COLOR_POSITIVE_TEXT]Snowve X.Y.Z[ENDCOLOR]` labels in `Override/CIV5Units_Mongol.xml` are bumped on the
+`snowve` branch at release (`scripts/create-release.sh`), so here they can be stale or disagree (8.1.1 labels
+beside an 8.4.0 define). Don't flag or fix them on `snowve-dev`.
+
 **All work happens on `snowve-dev`.** Check `git rev-parse --abbrev-ref HEAD` before the first
 edit, not at commit time -- by then the edits are already sitting in the wrong working tree. If
 HEAD is on any other branch, stop and say so instead of editing or committing; only the user
@@ -29,13 +34,34 @@ The main XML files to use as a reference for the current implementations are `Ov
 
 If a change is made, please update the documentation of the feature in the CIV5Units_Mongol.
 
+## Don't rely on EUI
+
+Players run the mod both with EUI (`UI_bc1`) and with the plain base game UI, so everything has to work without EUI.
+A UI file copied from EUI is paired with the base game's `.xml` of the same name when EUI is not installed, and EUI's
+includes (`EUI_utilities`, `PopulateUniques`), its `EUI.*` helpers and its control IDs are not there. One top-level
+error kills the whole context, with no visible message.
+
+9.0.0 shipped `UI/LoadScreen.lua` as a copy of EUI's. Without EUI it died on line 12 (`attempt to index global 'EUI'`
+in Lua.log) before it registered its handlers, so `Events.LoadScreenClose` never fired: the game sat on the loading
+screen with placeholder text ("BONUS LABEL"), and the in-game UI, loaded behind it, never showed. Fixed in d07d6d47:
+after `include( "EUI_utilities" )`, `if not EUI then` runs a copy of the base game's `Assets/UI/FrontEnd/LoadScreen.lua`
+with the same Snowve edit and returns before the EUI code.
+
+- Prefer copying the base game's file (BNW's if it has one, `Assets/DLC/Expansion2/UI/...`) over EUI's.
+- If a file must be EUI's, guard it the same way: `if not EUI then` base-game code, otherwise EUI's. Never index
+  `EUI` or call EUI-only helpers unguarded at the top level.
+- A `.lua` without its own `.xml` uses whichever `.xml` is loaded: EUI's with EUI, the base game's without. Check that
+  every `Controls.X` it touches exists in both, or keep the Lua to the base game's controls.
+- Test a UI change once with EUI removed from `Assets/DLC` (the loading screen and the in-game HUD at least), and
+  check `Lua.log` (`Documents/My Games/Sid Meier's Civilization 5/Logs`) for `Runtime Error` lines from `Assets\DLC\snowve`.
+
 ## Player docs: keep docs/Civilizations.md, docs/Policies.md and docs/Religion.md in sync
 
 These three files tell players what is in the game: each civilization's leader, unique ability, units, buildings and improvements; each policy and tenet with its requirements and effect; each belief with its effect. They were audited on 2026-10-26 against the game's compiled database. When a change adds, removes, renames or rebalances a civilization, a policy or a belief, update its entry in the same commit:
 
 - Word the effect like the in-game text (the help text in `Override/CIV5Units_Mongol.xml`), converted to the file's style: `[ICON_*]` tags become the `<img alt="...">` tags the file already uses, other markup (`[COLOR_*]`, `[NEWLINE]`) is removed.
 - Keep each file's layout. Civilizations: alphabetical, each with a Table of Contents link (GitHub anchor), and `(Replaces: X)` on unique units, buildings and improvements. Policies: under the branch, with the `(POLICY_X)` type and, for tenets, `(Tier N)` from `Level`. Religion: under its kind (Pantheon, Follower, Founder, Enhancer, Reformation), heading `#### **Name** (BELIEF_X)`; follower buildings list the Faith cost on Quick speed as the game shows it (`FaithCost` * 67 / 100, rounded down to a multiple of 10).
-- If the change needs the DLL rebuild, say so in the entry (see Rite of Spring in Religion.md).
+- Don't put build notes ("needs the DLL rebuilt", "CI builds it") in these files: they are easy to forget and go stale. That belongs in the commit message.
 - To re-audit: after the game has loaded the mod once, the cache folder (`Documents/My Games/Sid Meier's Civilization 5/cache`) holds `Civ5DebugDatabase.db` (all tables as the game sees them) and `Localization-Merged.db` (texts, table `LocalizedText`). Compare the docs against those, and against the repo for anything changed since the last game start.
 
 ## Working with new wonder/unit art (DDS pipeline)
@@ -61,6 +87,18 @@ Workflow: get the reference image into the conversation (ask the user to attach 
 Text edits to these XML files (and to `CIV5Units_Mongol.xml`) should be done as byte-exact CRLF-preserving replacements (read/write in binary, assert the anchor string is unique before replacing, assert the resulting length change) rather than naive line-based text tools, since these files use `\r\n` line endings and `\t` indentation throughout.
 
 
+## Swapping tiles between your cities: `city:CanWork` ignores yields
+
+In the city screen, clicking a tile owned by another of your cities moves it to this city (`DoAlterWorkingPlot` ->
+`setWorkingCityOverride`; the DLL checks nothing about terrain or yield). The base game's city screen puts a button on
+every such tile. EUI's only does if the owning city `CanWork` it, and `IsCanWork` requires the tile to yield
+something. Mountains here are `FEATURE_ARARAT_MOUNTAIN` (`UI/mountain.lua`) and only yield through
+`Building_FeatureYieldChanges` (Observatory, Ararat, Darbas, Maragheh), so a mountain owned by a city without one had
+no button under EUI and could not be moved to the city with the Observatory. Fix: `CvLuaCity::lCanWork` calls
+`IsCanWork( pPlot, /*bIgnoreNoYield*/ true )`, so **`city:CanWork` from Lua does not check yields**; citizen
+assignment, the AI and the engine's `CvDllCity::CanWork` still do. Side effect, accepted: both city screens also show
+a clickable unworked-tile icon on a city's own zero-yield tiles (mountains, snow), and clicking it does nothing.
+
 ## Mountain-tile yields for buildings (correction)
 
 A previous version of this file (and the initial Maragheh Observatory implementation) claimed that yield from Mountain tiles needs a DLL change, because Building_TerrainYieldChanges explicitly excludes Mountain terrain in CvPlot.cpp (the check is `!isMountain()`). That exclusion is real, but there is an XML-only workaround already used in this mod: Building_FeatureYieldChanges (BuildingType/FeatureType/YieldType/Yield) is NOT subject to that exclusion, and mountain natural wonders (Ararat, Fuji, Kilimanjaro, Uluru, Mesa, Mt. Sinai, Mt. Kailash, Sri Pada, Potosi, Gibraltar, Volcano) are Feature-typed tiles. See the BUILDING_ARARAT rows in Building_FeatureYieldChanges (and BUILDING_MARAGHEH, added the same way) for the pattern: one row per FeatureType per YieldType, granting the yield only when the city actually works that specific tile. This only covers mountain natural wonders, not generic Mountain terrain tiles, but it is the established convention here for mountain-flavored wonders, and it needs no DLL rebuild.
@@ -81,7 +119,7 @@ Safer anchor choice: prefer anchoring on the TABLE's own closing tag (e.g. `</Bu
 
 ## New rows: always set an explicit ID; omitting default-matching fields is fine
 
-A `UNIT_BOROBUDUR_MISSIONARY` / `UNITCLASS_BOROBUDUR_MISSIONARY` row that left `<ID>` out of the `<Row>` entirely (relying on the `primarykey autoincrement="true"` schema declaration) broke the mod. The fix was restoring an explicit `<ID>` - that alone, confirmed in-game, is what mattered: a same-shape row that keeps its explicit `<ID>` but omits fields whose value already matches the table schema's declared `default="..."` for that column has also been confirmed working. So: always give a new row its own explicit `<ID>` (never omit it, even though the column is autoincrement) - scan the table's existing `<ID>` values (e.g. `grep -o "<ID>[0-9]*</ID>"` within that `<TableName>...</TableName>` data block) and pick one higher than the max. Once the `<ID>` is set, it's fine to leave out any field whose desired value equals that column's schema default; only include fields that need to differ from default (plus `Type` and anything else with no usable default).
+A `UNIT_BOROBUDUR_MISSIONARY` / `UNITCLASS_BOROBUDUR_MISSIONARY` row that left `<ID>` out of the `<Row>` entirely (relying on the `primarykey autoincrement="true"` schema declaration) broke the mod. The fix was restoring an explicit `<ID>` - that alone, confirmed in-game, is what mattered: a same-shape row that keeps its explicit `<ID>` but omits fields whose value already matches the table schema's declared `default="..."` for that column has also been confirmed working. So: always give a new row its own explicit `<ID>` (never omit it, even though the column is autoincrement) - pick one higher than every row the table will hold, counting rows that have no `<ID>`: SQLite auto-numbers those at load (highest ID so far + 1, files in name order, CIV5Controls.xml before CIV5Units.xml), so the max of the explicit IDs is not enough. The Han civ took Units 271, Builds 69 and Improvements 49 that way, all already given to ID-less rows (UNIT_CHAMPLAIN, BUILD_AKKAD_CITADEL, IMPROVEMENT_FARMERS_MARKET); the duplicate key made the game load no tables at all (blank Civilopedia, "PRIMARY KEY must be unique" in Database.log). `tests/verify_xml.py` replays the numbering and fails on a collision (`check_duplicate_ids`). Once the `<ID>` is set, it's fine to leave out any field whose desired value equals that column's schema default; only include fields that need to differ from default (plus `Type` and anything else with no usable default).
 
 
 ## Triggering an effect on a specific action (belief pick, policy pick, etc) without a DLL change
@@ -111,7 +149,8 @@ this repo is edited from environments that cannot run the game or a C++ compiler
 - **verify_xml.py** -- structural/load-safety checks for the game XML: well-formedness, a
   `<Row>` nested inside another `<Row>` (legal XML, broken Civilopedia), a row whose Type
   prefix does not match its table's convention, missing notnull fields, and localization
-  rows with no Tag or Text. Also wired in as a git pre-commit hook; run
+  rows with no Tag or Text, and two rows of a table landing on the same `ID` once ID-less
+  rows are auto-numbered (the game then loads nothing). `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
   `sh tests/install-hooks.sh` after a fresh checkout or after editing the hook scripts.
   Note the hook parses all 900+ XML files, so a commit touching no XML is faster with
   `--no-verify`.
@@ -121,7 +160,8 @@ this repo is edited from environments that cannot run the game or a C++ compiler
   It strips comments and all string forms including `[==[long]==]` brackets, then walks the
   keyword stream against a real block stack.
 - **lint_cpp.py** -- static checks for the DLL: undeclared identifiers, Read/Write
-  serialization symmetry, bracket balance vs HEAD, and line endings. Preprocessor-aware:
+  serialization symmetry, bracket balance vs HEAD, line endings, and `CvX::Name(...)` calls
+  to a private member from another class (C2248, the CvBarbarians::DoCampBuiltByPlayer build failure). Preprocessor-aware:
   an undeclared identifier in live code is FAIL, the same inside a disabled `#ifdef` is WARN.
   It reads `_Defines.h` the way the compiler does (a `#define` inside
   `/* */` is off), evaluates `#if defined(A) || defined(B)`, and only counts declarations
@@ -165,7 +205,11 @@ check** -- it reads as coverage. Add a fixture whenever you add a check.
 `CvPlot.h` declares `CvCity* getOwningCity() const`, but stock Firaxis never defined it, so any
 call compiles cleanly and then fails at link with LNK2001/LNK2019 "unresolved external symbol
 CvPlot::getOwningCity". This has broken the build twice (b078593c Quebec borders, 4f21b4d7 the
-Cabane's Lumbermill check). Use `getWorkingCity()`, which returns the city a tile belongs to.
+Cabane's Lumbermill check). Pick the replacement by what "the tile's city" means:
+`GetCityPurchaseID()` is the city that acquired the tile (founding, border growth, purchase; `-1` if none) and
+stays put; `getWorkingCity()` is the city allowed to work it, nearest city by default, and moves when the player
+hands the tile to an overlapping city. The Cabane used `getWorkingCity()` at first and could only be built by
+whichever city the Lumbermill was assigned to; it now uses `GetCityPurchaseID()`.
 More generally, when calling a CvPlot/CvCity/CvPlayer method you haven't used before, grep its
 .cpp for the definition (`CvPlot::name(`), not just the header, before relying on it.
 
@@ -185,8 +229,9 @@ against the old building's before calling the port done.
 
 ## DLL builds in CI (.gitlab-ci.yml)
 
-A push to `snowve-dev` that touches `CvGameCoreDLL_Expansion2/` is built by GitLab CI on GitLab's hosted
-Windows runners (VC++ 2008 Express SP1 installed from the Internet Archive each run, then `vcbuild` on
+When a push to `snowve-dev` finds that a commit changed `CvGameCoreDLL_Expansion2/` since the DLL was last
+rebuilt (`scripts/dll-stale.sh`; run it locally to ask the same: exit 0 stale, 1 up to date), GitLab CI
+builds the DLL (`ci/dll-build.yml`, a child pipeline) on GitLab's hosted Windows runners (VC++ 2008 Express SP1 installed from the Internet Archive each run, then `vcbuild` on
 the `.vcproj`, as Lekmod's CI does). The pipeline commits the new `CvGameCore_Expansion2.dll`/`.pdb` back
 to `snowve-dev` as `recompile dll` and uploads the PDB to Sentry. So a DLL source change needs no
 hand-built DLL in the same commit; pull before committing on top of it. The six SDK dependency folders
@@ -278,9 +323,11 @@ unless switched off. It used to be an open/close button in the column beside the
 
 ## City spot marks (UI/SnowveSettlePlans.lua + .xml)
 
-G on the tile under the mouse cycles its mark, one step per press: a city spot for you, then for each living
-teammate (player ID order), then no mark. A press on a mark a teammate set clears it; the next press starts your own
-cycle, so you are always the setter of a mark you cycle. The tooltip hint (`HINT_NEXT` / `HINT_CLEAR`) is
+G on an empty tile under the mouse sets a city spot for you. For 5 seconds after each press (`ACTIVE_SECONDS`) the
+mark is active and G steps it: for each living teammate (player ID order), then no mark. G on a stale mark of yours
+removes it in one press, so clearing no longer means cycling through the team. The window is a local `os.clock()`
+deadline (`ActiveUntil`), not sent, so marks from before a reload are stale. A press on a mark a teammate set clears
+it; the next press starts your own cycle, so you are always the setter of a mark you cycle. The tooltip hint (`HINT_NEXT` / `HINT_CLEAR`) is
 picked per viewer. The big civ symbol is the target; the setter's is drawn small (32px) in the bottom left
 corner when it differs. The limit counts marks you set. Chat codes carry setter and target: `{SKP+x,y,t}`,
 sync entries `x,y,s,t` (old `{SKP+x,y}` / `x,y,s` still read as the setter's own).
@@ -301,10 +348,12 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   player, at most 6 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; longer ones from chat are ignored). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
   elsewhere it steps the mark cycle. Codes `{SKP>...}`, `{SKP<...}`, sync `{SKP#...}`; `{SKP*p}` clears both.
 - Player Indicators panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), a header row (title, then
-  column icons from `UI/Art/SnowvePanelIcons.dds`: city spot at 0,0, arrow at 32,0) and one row per player of
-  the team (you first, then living teammates, then anyone else who still has marks or arrows) with a city spot
-  count, an arrow count and a Clear button that clears all of
-  that player's marks for the team (`{SKP*p}`). Rows are built once per player and only hidden, never
+  column icons from `UI/Art/SnowvePanelIcons.dds`, 128x32: city spot at 0,0, arrow at 32,0, eye at 64,0, X at 96,0) and one
+  row per player of the team (you first, then living teammates, then anyone else who still has marks or arrows)
+  with a city spot count, an arrow count, an X button that clears all of
+  that player's marks for the team (`{SKP*p}`), and an eye that hides that player's marks and arrows on your own
+  screen only (`tHiddenSetters`; nothing sent, not saved). The eye and X are drawn white with a dark outline and
+  tinted from Lua with `SetColor`: eye white shown, grey hidden; X grey (and disabled) with nothing to clear. G treats a hidden mark or arrow end as an empty tile. Rows are built once per player and only hidden, never
   destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Player
   Indicators panel" checkbox in the map options panel (`UI/MiniMapPanel.*`, `LuaEvents.SnowveSettlePlanPanelToggled`;
   a sixth button in the minimap column stuck out above the minimap with the turn timer on), saved as
@@ -349,6 +398,39 @@ move; Cancel (or Esc) drops it. From turn 1, or once a city exists, nothing chan
   Nothing goes to the network before Yes, so it cannot desync in multiplayer. Needs a DLL rebuild.
 - Text keys `TXT_KEY_SNOWVE_SETTLER_MOVE_*` in `Override/CIV5Units_Mongol.xml`.
 
+## Lobby patch check (UI/SnowvePatchCheck.lua, CvDllDatabaseUtility.cpp)
+
+The engine only checks the game's own version, so players on different Snowve patches could join and desync.
+`GetSnowvePatchFingerprint` (CvDllDatabaseUtility.cpp) hashes the files in the DLL's own folder that change what the
+game runs -- every `.xml`, `.lua`, `.sql` and `.dll`, skipping `.`-folders and the top-level `CvGameCoreDLL_Expansion2`,
+`tests`, `docs`, `ci`, `scripts` -- and `PerformDatabasePostProcessing` writes it into Defines as
+`SNOWVE_PATCH_FINGERPRINT` / `SNOWVE_PATCH_FILES` / `SNOWVE_PATCH_PARTS` (per top-level folder, `root` = the DLLs). So any
+pull, CI-rebuilt DLL or local edit changes it, whether or not `SNOWVE_VERSION` was bumped. CR bytes are dropped from
+text files, so a CRLF git checkout and an LF zip of the same commit agree; paths are lowercased and sorted.
+`python3 scripts/patch-fingerprint.py [folder]` prints the same values from a checkout (`--files` lists every file):
+keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.lua`, add it to both skip lists.
+
+- The front end has no `Game`, so the Lua reads the defines with `DB.Query`. Without them (a DLL older than the check)
+  stamps fall back to comparing `SNOWVE_VERSION`.
+- Stamps travel as lobby chat, `{SNV=version|fingerprint|files|parts}` and `{SNV?}` (ask everyone to announce);
+  `OnChat` in `UI/StagingRoom.lua` drops any line containing `{SNV`. No game state, nothing to desync.
+- Host: a player on another patch is named in chat for everyone; one who has not answered in 15 s (older Snowve,
+  other mod) likewise. A joiner's UI is frozen while it activates the DLC; one frozen longer than 15 s is removed
+  too (kept short on request; it was 45 s). 4 s after the chat line
+  (1 s for no answer) the host sends `{SNV!<playerID>|m}` (`|n` for no answer), and kicks 2 s after that if they
+  are still there. The ready countdown and `LaunchGame` wait for `SnowvePatch_IsLobbyVerified()`.
+- Client: checks only the host. Another patch, or the host's `{SNV!}` naming it -> "Version mismatch with host"
+  popup (both stamps, the folders that differ) and it leaves by itself, so it never sees the engine's "You were
+  kicked"; `OnAbandoned` skips its popup when `SnowvePatch_LeftForPatch()`. No answer from the host is only a
+  chat note. Clients on a patch older than the check still get "You were kicked".
+- Only for a new game's lobby: off in hot seat, for a loaded save (`PreGame.GetLoadFileName()` set, also checked
+  every update in case the host picks a save from the lobby) and once `PreGame.GameStarted()` (hot joins, the in-game
+  server screen). A joiner may not know the lobby is for a save, so the skipping host sends `{SNV-}` on entering, on
+  every connect and to every `{SNV?}`; a client that gets it from the host stops checking too.
+- `StagingRoom.lua`'s `OnUpdate` now runs whenever the screen is shown (`SetUpdate` in ShowHideHandler, not in
+  `StartCountdown`), and the countdown part returns early when `g_fCountdownTimer == -1`.
+- Texts `TXT_KEY_SNOWVE_PATCH_*` in `Override/CIV5Units_Mongol.xml`.
+
 ## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
 
 The Map button in `UI/MiniMapPanel.xml` is a plain `<Button Size="45.45" Texture=...>` with
@@ -365,12 +447,13 @@ keeps its slot beside the minimap and the column stays under the top of the mini
 
 ## Splash paintings: loading screen and main menu background (UI/Backgrounds/)
 
-Eight painted splash screens, each in two sizes, all DXT1 with no mipmaps and a header copied byte-for-byte from
+Eight painted splash screens (seven in use: Nuked is left out of both lists on request, its files kept), each in two sizes, all DXT1 with no mipmaps and a header copied byte-for-byte from
 `UI/Art/Snowve_DoM.dds` (only width, height and linear size differ):
 - `Snowve_Load_*.dds`, 1440x1080: the loading screen's 4:3 image area. `UI/LoadScreen.lua` is a copy of EUI's
   `GameSetup/LoadScreen.lua` whose only change is `GetDawnOfManImage`: a civ whose `DawnOfManImage` is the blank
   `Snowve_DoM.dds` (every civ since 1de001b4) or missing gets a random one. A civ given real Dawn of Man art keeps it.
-  Re-copy the file if EUI changes its LoadScreen.lua and redo that edit.
+  Re-copy the file if EUI changes its LoadScreen.lua and redo that edit. Without EUI it runs a copy of the base game's
+  LoadScreen.lua instead (see "Don't rely on EUI").
 - `Snowve_Lobby_*.dds`, 1920x1200: the front end's `AtlasLogo` (main menu and lobbies). `Mods/No Quitters Mod (v 11)/FrontEnd.lua`
   cycles them with `ww1_tank.dds`, starting on a random one and moving on every 30 seconds (`BACKGROUND_SECONDS`),
   with a 1.4 second crossfade (`FADE_SECONDS`): the next one fades in on `AtlasLogoNext` over `AtlasLogo`, then AtlasLogo

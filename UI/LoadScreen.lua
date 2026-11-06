@@ -21,7 +21,7 @@ local LOAD_SPLASHES = {
 	"Snowve_Load_Castle.dds",
 	"Snowve_Load_Dawn.dds",
 	"Snowve_Load_Landships.dds",
-	"Snowve_Load_Nuked.dds",
+	-- "Snowve_Load_Nuked.dds", -- left out on request; the file stays in UI/Backgrounds
 	"Snowve_Load_Port.dds",
 	"Snowve_Load_Railroad.dds",
 	"Snowve_Load_Tanks.dds",

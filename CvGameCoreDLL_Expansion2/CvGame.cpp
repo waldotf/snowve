@@ -929,6 +929,7 @@ void CvGame::DoGameStarted()
 #ifdef SNOWVE_SENTRY_MONITORING
 	// Set on every client, not just the reporter: each client tags its own crash/wonder/religion events.
 	CvSentry::SetGameId(CvPreGame::syncRandomSeed());
+	CvSentry::SetGameContext(getGameTurn(), getActivePlayer());
 
 	if(SentryIsDesignatedReporter())
 	{
@@ -4672,6 +4673,7 @@ void CvGame::setGameTurn(int iNewValue)
 
 		CvPreGame::setGameTurn(iNewValue);
 		CvAssert(getGameTurn() >= 0);
+		CvSentry::SetGameContext(iNewValue, getActivePlayer());
 
 		setScoreDirty(true);
 
@@ -8102,6 +8104,17 @@ void CvGame::doTurn()
 	}
 
 	// END OF TURN
+
+	// Report any player whose sub-objects no longer point back to it: memory damage that desyncs and
+	// later crashes (SNOWVE-HQ). It only reads, so it cannot change the game.
+	for(iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayerAI& kLinkPlayer = GET_PLAYER((PlayerTypes)iI);
+		if(kLinkPlayer.isEverAlive())
+		{
+			kLinkPlayer.CheckSubObjectLinks((PlayerTypes)iI, false);
+		}
+	}
 
 	setPreviousTurnLen(static_cast<float>(getMaxTurnLen()));
 	GC.getGame().m_bIsPaused = false;

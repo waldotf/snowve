@@ -387,10 +387,15 @@ public:
 	int GetBorderTraitYield(YieldTypes eIndex) const;
 	int GetGoldSpentTraitYield(YieldTypes eIndex) const;
 	int GetEmpireSizeYieldPenalty(YieldTypes eIndex) const;
+	int GetUniversityEmpireSizeYieldPenalty(YieldTypes eIndex) const;
 	void DoGoldSpentTraitYields(int iGoldSpent);
 	bool IsTouchingForeignBorder() const;
 	bool IsTouchingOwnCityBorder() const;
 	void UpdateBorderFlags();
+	int GetRoadConnectionTraitYield(YieldTypes eIndex) const;
+	int GetReligionTraitYield(YieldTypes eIndex) const;
+	int GetNumRoadConnectedCities() const;
+	void UpdateRoadConnectedCities();
 
 	int GetJONSCulturePerTurnFromReligion() const;
 	void ChangeJONSCulturePerTurnFromReligion(int iChange);
@@ -596,6 +601,12 @@ public:
 
 	int getLakePlotYield(YieldTypes eIndex) const;
 	void changeLakePlotYield(YieldTypes eIndex, int iChange);
+
+	int getNearbyHillPlotYield(YieldTypes eIndex) const;
+	void changeNearbyHillPlotYield(YieldTypes eIndex, int iChange);
+
+	int GetYieldPerGrowth(YieldTypes eIndex) const;
+	int GetYieldFromGrowth(YieldTypes eIndex) const;
 
 	int getSeaResourceYield(YieldTypes eIndex) const;
 	void changeSeaResourceYield(YieldTypes eIndex, int iChange);
@@ -951,6 +962,18 @@ protected:
 	// change by a turn. A city can be touching both at once.
 	bool m_bTouchingForeignBorder;
 	bool m_bTouchingOwnCityBorder;
+	// How many other cities, anyone's, a road or railroad leads to from this city without passing through
+	// another city. Worked out once a turn in doTurn like the border flags, so it lags a new or pillaged
+	// road by a turn (Han).
+	int m_iNumRoadConnectedCities;
+	// Yield on each Hills tile this city works that is the city tile or next to it, from buildings
+	// (Building_NearbyHillYieldChanges, Croatia's Utvrda).
+	int m_aiNearbyHillPlotYield[NUM_YIELD_TYPES];
+	// Yield the city gains for good each time it grows, from buildings (Building_YieldChangesPerGrowth,
+	// Croatia's Tvornica), and what it has gained so far. The gains are already in
+	// m_aiBaseYieldRateFromBuildings; they are taken out again when the last such building goes.
+	int m_aiYieldPerGrowth[NUM_YIELD_TYPES];
+	int m_aiYieldFromGrowth[NUM_YIELD_TYPES];
 	FAutoVariable<bool, CvCity> m_bEverCapital;
 	FAutoVariable<bool, CvCity> m_bIndustrialRouteToCapital;
 	FAutoVariable<bool, CvCity> m_bFeatureSurrounded;

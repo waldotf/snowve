@@ -102,6 +102,8 @@ public:
 	bool IsOnlyCityStateTerritory() const;
 	bool IsNoTwoAdjacent() const;
 	bool IsAdjacentLuxury() const;
+	bool IsJustOutsideBorders() const;
+	bool IsBecomesBarbarianCamp() const;
 	bool IsAllowsWalkWater() const;
 	bool IsAllowsSailLand() const;
 	bool IsCreatedByGreatPerson() const;
@@ -215,6 +217,8 @@ protected:
 	bool m_bOnlyCityStateTerritory;
 	bool m_bNoTwoAdjacent;
     bool m_bAdjacentLuxury;
+	bool m_bJustOutsideBorders;
+	bool m_bBecomesBarbarianCamp;
 	bool m_bAllowsWalkWater;
 	bool m_bAllowsSailLand;
 	bool m_bCreatedByGreatPerson;

@@ -173,6 +173,10 @@ g_LineSegmentInstanceManager = InstanceManager:new("GraphLineInstance","LineSegm
 
 g_ReplayInfo = {};
 
+-- Team graphs draw each team's line on one of its members. When set, this maps those members' playerInfo
+-- indices to the team's name, and the legend and hover box leave out the other members (nil: one line per player).
+g_GraphLineLabels = nil;
+
 Panels = {
 	{
 		Title = Locale.Lookup("TXT_KEY_REPLAY_VIEWER_MESSAGES_TITLE"),
@@ -404,12 +408,15 @@ Panels = {
 					local civ = GameInfo.Civilizations[playerInfo.Civilization];
 					if(civ ~= nil and civ.Type ~= "CIVILIZATION_MINOR") then
 						local graphLegend = panel.GraphLegendsByPlayer[i];
-						if(graphLegend == nil or graphLegend.ShowHide:IsChecked()) then
+						local lineLabel = g_GraphLineLabels and g_GraphLineLabels[i];
+						if((g_GraphLineLabels == nil or lineLabel ~= nil) and (graphLegend == nil or graphLegend.ShowHide:IsChecked())) then
 							local hoverEntry = g_GraphHoverInstanceManager:GetInstance();
 							IconHookup(civ.PortraitIndex, 32, civ.IconAtlas, hoverEntry.HoverIcon);
 							
 							local civName;
-							if(playerInfo.CivShortDescription ~= nil) then
+							if(lineLabel ~= nil) then
+								civName = lineLabel;
+							elseif(playerInfo.CivShortDescription ~= nil) then
 								civName = Locale.Lookup(playerInfo.CivShortDescription);
 							else
 								civName = Locale.Lookup(civ.ShortDescription);
@@ -748,8 +755,13 @@ Panels = {
 				
 				if(g_GraphFixedTop ~= nil) then
 					-- Fractional graph (religion comparison): fixed top, bottom rounded down to a tenth
-					maxScore = g_GraphFixedTop;
-					minScore = math.min(math.floor(minScore * 10) / 10, maxScore - 0.1);
+					-- (angles: axis from 0, top raised past pi/2 only if a negative component pushes an angle above it)
+					maxScore = math.max(g_GraphFixedTop, maxScore);
+					if(g_GraphFixedBottom ~= nil) then
+						minScore = g_GraphFixedBottom;
+					else
+						minScore = math.min(math.floor(minScore * 10) / 10, maxScore - 0.1);
+					end
 				elseif(g_GraphFractional) then
 					-- Fractional graph (religion yields in hundredths): 5% buffer above the peak, no integer rounding
 					maxScore = maxScore + (maxScore - minScore) * 0.05;
@@ -1286,8 +1298,8 @@ local RELIGION_COMPARE_DATASETS = {
 local g_ReligionCompareDataSet = "REPLAYDATASET_RELIGIONCOMPARE";
 local RELIGION_COMPARE_SCORE = "RELIGIONCOMPARE_SCORE";	-- computed values are stored in Scores under this key
 
--- true: plot cos(theta), from -1 to 1; false: plot theta in radians, from 0 to pi
-local RELIGION_COMPARE_SHOW_COSINE = true;
+-- true: plot cos(theta), from -1 to 1; false: plot theta in radians (Dissimilarity), from 0 to pi/2 (higher if a vector has a negative component)
+local RELIGION_COMPARE_SHOW_COSINE = false;
 
 local g_ReligionYields = {
 	{ DataSet = "REPLAYDATASET_RELIGION_HAPPINESS",  Name = "Happiness [ICON_HAPPINESS_1]",  Rate = 2 },
@@ -1300,9 +1312,9 @@ local g_ReligionYields = {
 };
 local RELIGION_TEAM_DATASET = "REPLAYDATASET_RELIGION_TEAM";
 
--- Yields pulldown: Similarity compares directions (cosine of the angle); a single yield plots that raw yield (to the hundredth)
+-- Yields pulldown: Dissimilarity compares directions (the angle between them, in radians); a single yield plots that raw yield (to the hundredth)
 local g_ReligionYieldChoices = {
-	{ Name = "Similarity" },
+	{ Name = "Dissimilarity" },
 };
 for i, yield in ipairs(g_ReligionYields) do
 	table.insert(g_ReligionYieldChoices, { Name = yield.Name, Single = i });
@@ -1396,6 +1408,32 @@ local function GetReligionTeams()
 	return teams, teamIDs;
 end
 
+-- "Team 2 (Rome, Inca, Aztec)"
+local function GetTeamLabel(team, members)
+	local names = {};
+	for _, i in ipairs(members) do
+		table.insert(names, GetPlayerInfoName(g_ReplayInfo.PlayerInfo[i]));
+	end
+	return "Team " .. (team + 1) .. " (" .. table.concat(names, ", ") .. ")";
+end
+
+-- True when some team has more than one major player
+local function IsTeamGame()
+	local teams, teamIDs = GetReligionTeams();
+	for _, team in ipairs(teamIDs) do
+		if(#teams[team] > 1) then
+			return true;
+		end
+	end
+	return false;
+end
+
+-- True for a team game with exactly two teams, which gets a single "Team vs Team" comparison
+local function IsTwoTeamGame()
+	local teams, teamIDs = GetReligionTeams();
+	return #teamIDs == 2 and IsTeamGame();
+end
+
 -- Fill Scores[turn][RELIGION_COMPARE_SCORE] for the current reference and yield choice
 local function ComputeReligionComparison()
 	local playerInfos = g_ReplayInfo.PlayerInfo;
@@ -1412,9 +1450,19 @@ local function ComputeReligionComparison()
 	-- The lines being drawn: players, or teams (sum of members) when comparing against a team.
 	-- Single yields hide the reference pulldown and always draw one line per player.
 	local lines = {};
-	if(ref ~= nil and ref.Team ~= nil and choice.Single == nil) then
+	local labels = nil;
+	local refMembers = nil;
+	if(ref ~= nil and ref.TeamVsTeam ~= nil and choice.Single == nil and #teamIDs == 2) then
+		-- One line, drawn on the second team's first member, comparing the two teams' summed vectors
+		local first, second = teams[teamIDs[1]], teams[teamIDs[2]];
+		table.insert(lines, { Members = second, Owner = second[1] });
+		refMembers = first;
+		labels = { [second[1]] = "Team " .. (teamIDs[1] + 1) .. " vs Team " .. (teamIDs[2] + 1) };
+	elseif(ref ~= nil and ref.Team ~= nil and choice.Single == nil) then
+		labels = {};
 		for _, team in ipairs(teamIDs) do
 			table.insert(lines, { Team = team, Members = teams[team], Owner = teams[team][1] });
+			labels[teams[team][1]] = GetTeamLabel(team, teams[team]);
 		end
 	else
 		for i, playerInfo in ipairs(playerInfos) do
@@ -1441,8 +1489,9 @@ local function ComputeReligionComparison()
 		return sum;
 	end
 
-	local refMembers = nil;
-	if(ref ~= nil and ref.Team ~= nil) then
+	if(refMembers ~= nil) then
+		-- Team vs Team, set above
+	elseif(ref ~= nil and ref.Team ~= nil) then
 		refMembers = teams[ref.Team];
 	elseif(ref ~= nil and ref.Player ~= nil) then
 		refMembers = { ref.Player };
@@ -1464,14 +1513,19 @@ local function ComputeReligionComparison()
 			end
 		end
 	end
+	return labels;
 end
 
 local function GetReligionCompareRefName(ref)
 	if(ref == nil) then
 		return "";
 	end
+	if(ref.TeamVsTeam ~= nil) then
+		return "Team vs Team";
+	end
 	if(ref.Team ~= nil) then
-		return "vs Team " .. (ref.Team + 1);
+		local teams = GetReligionTeams();
+		return "vs " .. GetTeamLabel(ref.Team, teams[ref.Team]);
 	end
 	local name = "vs " .. GetPlayerInfoName(g_ReplayInfo.PlayerInfo[ref.Player]);
 	local teams, teamIDs = GetReligionTeams();
@@ -1491,9 +1545,24 @@ local function SetPulldownButtonText(button, width, text)
 end
 
 local function RefreshReligionComparePulldowns()
-	-- Default reference: the active player, else the first major player
+	-- Default reference: Team vs Team in two-team games; in other team games the active player's team (else the first team).
+	-- Otherwise the active player, else the first major player.
+	local active = g_ReplayInfo.ActivePlayer;
+	if(g_ReligionCompareRef == nil and IsTwoTeamGame()) then
+		g_ReligionCompareRef = { TeamVsTeam = true };
+	end
+	if(g_ReligionCompareRef == nil and IsTeamGame()) then
+		local teams, teamIDs = GetReligionTeams();
+		g_ReligionCompareRef = { Team = teamIDs[1] };
+		for _, team in ipairs(teamIDs) do
+			for _, i in ipairs(teams[team]) do
+				if(i == active) then
+					g_ReligionCompareRef = { Team = team };
+				end
+			end
+		end
+	end
 	if(g_ReligionCompareRef == nil) then
-		local active = g_ReplayInfo.ActivePlayer;
 		if(active ~= nil and g_ReplayInfo.PlayerInfo[active] ~= nil and IsMajorPlayerInfo(g_ReplayInfo.PlayerInfo[active])) then
 			g_ReligionCompareRef = { Player = active };
 		else
@@ -1508,15 +1577,25 @@ local function RefreshReligionComparePulldowns()
 
 	local comparePulldown = Controls.ReligionComparePulldown;
 	comparePulldown:ClearEntries();
+	-- Teams first in team games; two-team games get one Team vs Team entry instead of one per team
 	local entries = {};
+	local teams, teamIDs = GetReligionTeams();
+	if(IsTwoTeamGame()) then
+		table.insert(entries, { TeamVsTeam = true });
+	elseif(IsTeamGame()) then
+		for _, team in ipairs(teamIDs) do
+			table.insert(entries, { Team = team });
+		end
+	end
 	for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
 		if(IsMajorPlayerInfo(playerInfo)) then
 			table.insert(entries, { Player = i });
 		end
 	end
-	local teams, teamIDs = GetReligionTeams();
-	for _, team in ipairs(teamIDs) do
-		table.insert(entries, { Team = team });
+	if(not IsTeamGame()) then
+		for _, team in ipairs(teamIDs) do
+			table.insert(entries, { Team = team });
+		end
 	end
 	for _, ref in ipairs(entries) do
 		local controlTable = {};
@@ -1545,56 +1624,63 @@ local function RefreshReligionComparePulldowns()
 	SetPulldownButtonText(yieldsPulldown:GetButton(), yieldsPulldown:GetSizeX(), g_ReligionYieldChoices[g_ReligionYieldChoice].Name);
 end
 
--- Graphs that bundle several datasets behind one entry, picked with the graph group pulldown
+-- Graph names without icons or other [] markup, for sorting
+local function GetGraphSortName(name)
+	return (name:gsub("%[[^%]]*%]", ""):gsub("%s+", " "):gsub("^ ", ""):gsub(" $", ""));
+end
+
+local function IsGraphNameBefore(a, b)
+	return Locale.Compare(GetGraphSortName(a), GetGraphSortName(b)) == -1;
+end
+
+-- Graphs that bundle several datasets behind one entry, picked with the graph group pulldown.
+-- Members with a Type are named after their dataset. Every pulldown is sorted by name; Default marks
+-- the entry shown first.
 local g_GraphGroups = {
 	REPLAYDATASET_HAPPINESSGROUP = {
-		Choice = 1,
 		Members = {
-			{ Type = "REPLAYDATASET_EXCESSHAPINESS",        Name = "Excess" },
-			{ Type = "REPLAYDATASET_HAPPINESSFROMLUXURIES", Name = "From Luxuries" },
-			{ Type = "REPLAYDATASET_HAPPINESS",             Name = "Total" },
-			{ Type = "REPLAYDATASET_UNHAPPINESS",           Name = "Unhappiness" },
+			{ Type = "REPLAYDATASET_EXCESSHAPINESS", Default = true },
+			{ Type = "REPLAYDATASET_HAPPINESSFROMLUXURIES" },
+			{ Type = "REPLAYDATASET_HAPPINESS" },
+			{ Type = "REPLAYDATASET_UNHAPPINESS" },
 		},
 	},
 	REPLAYDATASET_COMBATGROUP = {
-		Choice = 1,
 		Members = {
-			{ Type = "REPLAYDATASET_DAMAGEDEALTTOUNITS",  Name = "Damage Dealt to Units" },
-			{ Type = "REPLAYDATASET_DAMAGEDEALTTOCITIES", Name = "Damage Dealt to Cities" },
-			{ Type = "REPLAYDATASET_DAMAGETAKENBYUNITS",  Name = "Damage Taken by Units" },
-			{ Type = "REPLAYDATASET_DAMAGETAKENBYCITIES", Name = "Damage Taken by Cities" },
-			{ Type = "REPLAYDATASET_UNITSDAMAGEHEALED",   Name = "Damage Healed" },
-			{ Type = "REPLAYDATASET_NUMKILLEDUNITS",      Name = "Units Killed" },
-			{ Type = "REPLAYDATASET_NUMLOSTUNITS",        Name = "Units Lost" },
+			{ Type = "REPLAYDATASET_DAMAGEDEALTTOUNITS", Default = true },
+			{ Type = "REPLAYDATASET_DAMAGEDEALTTOCITIES" },
+			{ Type = "REPLAYDATASET_DAMAGETAKENBYUNITS" },
+			{ Type = "REPLAYDATASET_DAMAGETAKENBYCITIES" },
+			{ Type = "REPLAYDATASET_UNITSDAMAGEHEALED" },
+			{ Type = "REPLAYDATASET_NUMKILLEDUNITS" },
+			{ Type = "REPLAYDATASET_NUMLOSTUNITS" },
+			{ Type = "REPLAYDATASET_FIGHTINGABILITY" },
 		},
 	},
 	REPLAYDATASET_GOLDGROUP = {
-		Choice = 1,
 		Members = {
-			{ Type = "REPLAYDATASET_GOLDPERTURN",          Name = "Gold per Turn" },
-			{ Type = "REPLAYDATASET_TOTALGOLD",            Name = "Total Gold" },
-			{ Type = "REPLAYDATASET_TOTALGOLDGENERATED",   Name = "Total Gold Generated" },
-			{ Type = "REPLAYDATASET_GPTCITYCONNECTIONS",   Name = "Gold from City Connections" },
-			{ Type = "REPLAYDATASET_IMPROVEMENTMAINTENANCE", Name = "Improvement Maintenance" },
-			{ Type = "REPLAYDATASET_GOLDSPENTBUYS",        Name = "Gold Spent on Buys" },
+			{ Type = "REPLAYDATASET_GOLDPERTURN", Default = true },
+			{ Type = "REPLAYDATASET_TOTALGOLD" },
+			{ Type = "REPLAYDATASET_TOTALGOLDGENERATED" },
+			{ Type = "REPLAYDATASET_GPTCITYCONNECTIONS" },
+			{ Type = "REPLAYDATASET_IMPROVEMENTMAINTENANCE" },
+			{ Type = "REPLAYDATASET_GOLDSPENTBUYS" },
 		},
 	},
 	REPLAYDATASET_UNITSGROUP = {
-		Choice = 1,
 		Members = {
-			{ Type = "REPLAYDATASET_NUMTRAINEDUNITS",    Name = "Number Trained" },
-			{ Type = "REPLAYDATASET_UNITHAMMERSSPENT",   Name = "Hammers Spent" },
-			{ Type = "REPLAYDATASET_GOLDSPENTUPGRADES",  Name = "Gold Spent on Upgrades" },
-			{ Type = "REPLAYDATASET_UNITMAINTENANCE",    Name = "Unit Maintenance" },
-			{ Type = "REPLAYDATASET_MILITARYMIGHT",      Name = "Military Might" },
+			{ Type = "REPLAYDATASET_NUMTRAINEDUNITS", Default = true },
+			{ Type = "REPLAYDATASET_UNITHAMMERSSPENT" },
+			{ Type = "REPLAYDATASET_GOLDSPENTUPGRADES" },
+			{ Type = "REPLAYDATASET_UNITMAINTENANCE" },
+			{ Type = "REPLAYDATASET_MILITARYMIGHT" },
 		},
 	},
 	-- Two pulldowns: the Great Person type, then the kind (dataset = kind Prefix .. member Key).
 	-- There is no Born dataset for Prophets, so that pair shows no data.
 	REPLAYDATASET_GREATPEOPLEGROUP = {
-		Choice = 1,
 		Members = {
-			{ Key = "SCIENTISTS", Name = "Scientists" },
+			{ Key = "SCIENTISTS", Name = "Scientists", Default = true },
 			{ Key = "ENGINEERS",  Name = "Engineers" },
 			{ Key = "MERCHANTS",  Name = "Merchants" },
 			{ Key = "WRITERS",    Name = "Writers" },
@@ -1604,14 +1690,36 @@ local g_GraphGroups = {
 			{ Key = "ADMIRALS",   Name = "Admirals" },
 			{ Key = "PROPHETS",   Name = "Prophets" },
 		},
-		KindChoice = 1,
 		Kinds = {
-			{ Prefix = "REPLAYDATASET_TOTALNUMOF",  Name = "Total" },
+			{ Prefix = "REPLAYDATASET_TOTALNUMOF",  Name = "Total", Default = true },
 			{ Prefix = "REPLAYDATASET_NUMOFBOUGHT", Name = "Bought" },
 			{ Prefix = "REPLAYDATASET_NUMOFBORN",   Name = "Born" },
 		},
 	},
 };
+
+-- Sort entries by name and return the index of the Default one
+local function SortGraphGroupEntries(entries)
+	table.sort(entries, function(a, b) return IsGraphNameBefore(a.Name, b.Name); end);
+	for i, entry in ipairs(entries) do
+		if(entry.Default) then
+			return i;
+		end
+	end
+	return 1;
+end
+
+for _, group in pairs(g_GraphGroups) do
+	for _, member in ipairs(group.Members) do
+		if(member.Name == nil) then
+			member.Name = Locale.ConvertTextKey(GameInfo.ReplayDataSets[member.Type].Description);
+		end
+	end
+	group.Choice = SortGraphGroupEntries(group.Members);
+	if(group.Kinds ~= nil) then
+		group.KindChoice = SortGraphGroupEntries(group.Kinds);
+	end
+end
 
 -- Dataset type of a graph group's member (and kind, for two-pulldown groups)
 local function GetGraphGroupDataSet(group, choice, kindChoice)
@@ -1628,7 +1736,7 @@ local g_TeamLastPlayerDataSets = {
 local TEAM_LAST_PLAYER_SCORE = "TEAMLASTPLAYER_SCORE";	-- computed values are stored in Scores under this key
 
 -- Copy dataSetType into Scores[turn][TEAM_LAST_PLAYER_SCORE] for each team's last player only.
--- Returns false when the replay has no team data (recorded before REPLAYDATASET_RELIGION_TEAM existed).
+-- Returns the team line labels, or nil when the replay has no team data (recorded before REPLAYDATASET_RELIGION_TEAM existed).
 local function ComputeTeamLastPlayerScores(dataSetType)
 	local playerInfos = g_ReplayInfo.PlayerInfo;
 	for i, playerInfo in ipairs(playerInfos) do
@@ -1639,16 +1747,31 @@ local function ComputeTeamLastPlayerScores(dataSetType)
 
 	local teams, teamIDs = GetReligionTeams();
 	if(#teamIDs == 0) then
-		return false;
+		return nil;
 	end
+	local labels = {};
 	for _, team in ipairs(teamIDs) do
 		local members = teams[team];
 		local last = members[#members];
+		labels[last] = GetTeamLabel(team, members);
 		for turn, turnScores in pairs(playerInfos[last].Scores) do
 			turnScores[TEAM_LAST_PLAYER_SCORE] = turnScores[dataSetType];
 		end
 	end
-	return true;
+	return labels;
+end
+
+-- Name the legend entries after g_GraphLineLabels (team names), hiding members whose team line is drawn elsewhere
+local function ApplyGraphLineLabels()
+	for i, graphLegend in pairs(Panels[2].GraphLegendsByPlayer) do
+		local playerInfo = g_ReplayInfo.PlayerInfo[i];
+		local label = g_GraphLineLabels and g_GraphLineLabels[i];
+		graphLegend.GraphLegend:SetHide(g_GraphLineLabels ~= nil and label == nil);
+		graphLegend.LegendName:SetText(label or GetPlayerInfoName(playerInfo));
+	end
+	Controls.GraphLegendStack:CalculateSize();
+	Controls.GraphLegendStack:ReprocessAnchoring();
+	Controls.GraphLegendScrollPanel:CalculateInternalSize();
 end
 
 -- Fill a pulldown with the names in entries; onPick(i) runs when entry i is clicked
@@ -1700,7 +1823,7 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	end
 	
 	local graphPanel = Panels[2];
-	-- The reference pulldown only matters when comparing directions (Similarity)
+	-- The reference pulldown only matters when comparing directions (Dissimilarity)
 	Controls.ReligionComparePulldown:SetHide(not isReligionCompare or g_ReligionYieldChoices[g_ReligionYieldChoice].Single ~= nil);
 	Controls.ReligionYieldsPulldown:SetHide(not isReligionCompare);
 	Controls.GraphGroupPulldown:SetHide(group == nil or group.Kinds == nil);
@@ -1708,22 +1831,27 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	Controls.GraphGroupKindPulldown:SetHide(group == nil or group.Kinds == nil);
 	-- Fractional axis with a fixed top for the cosine (or angle); integer axis otherwise
 	g_GraphFixedTop = nil;
+	g_GraphFixedBottom = nil;
 	g_GraphFractional = isReligionCompare;	-- religion values are cosines or yields in hundredths
 	if(isReligionCompare and g_ReligionYieldChoices[g_ReligionYieldChoice].Single == nil) then
-		g_GraphFixedTop = RELIGION_COMPARE_SHOW_COSINE and 1 or math.pi;
+		g_GraphFixedTop = RELIGION_COMPARE_SHOW_COSINE and 1 or math.pi / 2;
+		g_GraphFixedBottom = (not RELIGION_COMPARE_SHOW_COSINE) and 0 or nil;
 	end
+	g_GraphLineLabels = nil;
 	if(isReligionCompare) then
 		RefreshReligionComparePulldowns();
-		ComputeReligionComparison();
+		g_GraphLineLabels = ComputeReligionComparison();
 		graphPanel.CurrentGraphDataSetIndex = RELIGION_COMPARE_SCORE;
 	elseif(group ~= nil) then
 		RefreshGraphGroupPulldowns(ds.Type, group);
 		graphPanel.CurrentGraphDataSetIndex = GetGraphGroupDataSet(group, group.Choice, group.KindChoice);
-	elseif(g_TeamLastPlayerDataSets[ds.Type] and ComputeTeamLastPlayerScores(ds.Type)) then
-		graphPanel.CurrentGraphDataSetIndex = TEAM_LAST_PLAYER_SCORE;
+	elseif(g_TeamLastPlayerDataSets[ds.Type]) then
+		g_GraphLineLabels = ComputeTeamLastPlayerScores(ds.Type);
+		graphPanel.CurrentGraphDataSetIndex = g_GraphLineLabels and TEAM_LAST_PLAYER_SCORE or dataSetIndex;
 	else
 		graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
 	end
+	ApplyGraphLineLabels();
 	graphPanel:DrawGraph();
 end
 
@@ -1955,71 +2083,16 @@ function RefreshGraphDataSets()
 		end
 	end
 
-	-- Graph order: bundles first, then yields with Population (each total next to its per-turn graph),
-	-- then the rest; anything not listed goes alphabetically before the bottom group
-	local topOrder = {
-		"REPLAYDATASET_GOLDGROUP",
-		"REPLAYDATASET_HAPPINESSGROUP",
-		"REPLAYDATASET_UNITSGROUP",
-		"REPLAYDATASET_COMBATGROUP",
-		"REPLAYDATASET_GREATPEOPLEGROUP",
-		"REPLAYDATASET_RELIGIONCOMPARE",
-		"REPLAYDATASET_RELIGIONCOMPARE_TURN",
-		"REPLAYDATASET_SCORE",
-		"REPLAYDATASET_POPULATION",
-		"REPLAYDATASET_FOODPERTURN",
-		"REPLAYDATASET_PRODUCTIONPERTURN",
-		"REPLAYDATASET_SCIENCEPERTURN",
-		"REPLAYDATASET_TOTALSCIENCE",
-		"REPLAYDATASET_CULTUREPERTURN",
-		"REPLAYDATASET_TOTALCULTURE",
-		"REPLAYDATASET_FAITHPERTURN",
-		"REPLAYDATASET_TOTALFAITH",
-		"REPLAYDATASET_CITYCOUNT",
-		"REPLAYDATASET_TOTALLAND",
-		"REPLAYDATASET_WORKEDTILES",
-		"REPLAYDATASET_IMPROVEDTILES",
-		"REPLAYDATASET_NUMREVEALEDTILES",
-		"REPLAYDATASET_NUMBEROFWORKERS",
-		"REPLAYDATASET_TECHSKNOWN",
-		"REPLAYDATASET_NUMBEROFPOLICIES",
-		"REPLAYDATASET_GOLDENAGETURNS",
-		"REPLAYDATASET_KINGSDAYCOUNT",
-		"REPLAYDATASET_TOTALKINGSDAYS",
-		"REPLAYDATASET_NUMCITIESREL",
-		"REPLAYDATASET_NUMBUILTWONDERS",
-		"REPLAYDATASET_BUILDINGHAMMERSSPENT",
-		"REPLAYDATASET_BUILDINGMAINTENANCE",
-		"REPLAYDATASET_LOSTHAMMERSFROMLOSTWONDERS",
-		"REPLAYDATASET_TOTALCHOPS",
-		"REPLAYDATASET_TURNSSTAGNATED",
-	};
-	local bottomOrder = {
-		"REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS",
-		"REPLAYDATASET_TURNPAUSES",
-		"REPLAYDATASET_TURNRESETS",
-	};
-	local rank = {};
-	for i, dataSetType in ipairs(topOrder) do
-		rank[dataSetType] = i;
-	end
-	for i, dataSetType in ipairs(bottomOrder) do
-		rank[dataSetType] = 2000 + i;
-	end
-
 	local graphEntries = {};
 	for row in GameInfo.ReplayDataSets() do
 		if(not hiddenDataSets[row.Type]) then
 			table.insert(graphEntries, {Locale.Lookup(row.Description), row.Type});
 		end
-	end	
-	
+	end
+
+	-- Alphabetical by name, ignoring icons
 	table.sort(graphEntries, function(a,b)
-		local ra, rb = rank[a[2]] or 1000, rank[b[2]] or 1000;
-		if(ra ~= rb) then
-			return ra < rb;
-		end
-		return Locale.Compare(a[1], b[1]) == -1;
+		return IsGraphNameBefore(a[1], b[1]);
 	end);
 	
 	for _, graphDataSetPulldown in ipairs({ Controls.GraphDataSetPulldown, Controls.GraphDataSetPulldownNarrow }) do

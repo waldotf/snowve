@@ -942,10 +942,14 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_bIgnoreCityForHappiness = false;
 	m_bTouchingForeignBorder = false;
 	m_bTouchingOwnCityBorder = false;
+	m_iNumRoadConnectedCities = 0;
 	m_iGoldSpentTowardsTraitYields = 0;
 	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
 	{
 		m_aiGoldSpentTraitYield[iYield] = 0;
+		m_aiNearbyHillPlotYield[iYield] = 0;
+		m_aiYieldPerGrowth[iYield] = 0;
+		m_aiYieldFromGrowth[iYield] = 0;
 	}
 	m_bEverCapital = false;
 	m_bIndustrialRouteToCapital = false;
@@ -1678,6 +1682,7 @@ void CvCity::doTurn()
 	int iI;
 
 	UpdateBorderFlags();
+	UpdateRoadConnectedCities();
 
 	if(getDamage() > 0)
 	{
@@ -6915,6 +6920,25 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 			changeSeaPlotYield(eYield, (pBuildingInfo->GetSeaPlotYieldChange(eYield) * iChange));
 			changeRiverPlotYield(eYield, (pBuildingInfo->GetRiverPlotYieldChange(eYield) * iChange));
 			changeLakePlotYield(eYield, (pBuildingInfo->GetLakePlotYieldChange(eYield) * iChange));
+			changeNearbyHillPlotYield(eYield, (pBuildingInfo->GetNearbyHillYieldChange(eYield) * iChange));
+			if(plot()->isRiver())
+			{
+				ChangeBaseYieldRateFromBuildings(eYield, (pBuildingInfo->GetRiverCityYieldChange(eYield) * iChange));
+			}
+			if(isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+			{
+				ChangeBaseYieldRateFromBuildings(eYield, (pBuildingInfo->GetCoastalCityYieldChange(eYield) * iChange));
+			}
+			if(pBuildingInfo->GetYieldChangePerGrowth(eYield) != 0)
+			{
+				m_aiYieldPerGrowth[eYield] += pBuildingInfo->GetYieldChangePerGrowth(eYield) * iChange;
+				// The last building that paid for growth is gone: so is what the city earned from it
+				if(m_aiYieldPerGrowth[eYield] <= 0 && m_aiYieldFromGrowth[eYield] != 0)
+				{
+					ChangeBaseYieldRateFromBuildings(eYield, -m_aiYieldFromGrowth[eYield]);
+					m_aiYieldFromGrowth[eYield] = 0;
+				}
+			}
 			changeSeaResourceYield(eYield, (pBuildingInfo->GetSeaResourceYieldChange(eYield) * iChange));
 			ChangeBaseYieldRateFromBuildings(eYield, ((pBuildingInfo->GetYieldChange(eYield) + m_pCityBuildings->GetBuildingYieldChange(eBuildingClass, eYield)) * iChange));
 			ChangeYieldPerPopTimes100(eYield, pBuildingInfo->GetYieldChangePerPop(eYield) * iChange);
@@ -8759,7 +8783,7 @@ int CvCity::GetJONSCulturePerTurnFromGreatWorks() const
 int CvCity::GetJONSCulturePerTurnFromTraits() const
 {
 	VALIDATE_OBJECT
-	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderTraitYield(YIELD_CULTURE) + GetGoldSpentTraitYield(YIELD_CULTURE);
+	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderTraitYield(YIELD_CULTURE) + GetGoldSpentTraitYield(YIELD_CULTURE) + GetRoadConnectionTraitYield(YIELD_CULTURE) + GetReligionTraitYield(YIELD_CULTURE);
 }
 
 //	--------------------------------------------------------------------------------
@@ -8790,13 +8814,15 @@ int CvCity::GetBorderTraitYield(YieldTypes eIndex) const
 }
 
 //	--------------------------------------------------------------------------------
-/// A wider empire runs its science thinner: every city loses this percent of its yield for each other city we hold.
+/// A wider empire runs its science thinner: every city loses this percent of its yield for each city we hold beyond
+/// the first SCIENCE_PENALTY_FREE_CITIES (getNumCities, so puppets and conquered cities count).
 /// This used to be BUILDING_CITY_SCIENCE_PENALTY, stamped into each city on founding by Lua, which
 /// meant conquering, razing or losing a city left the count wrong until the next city was founded.
+/// Off unless the CITY_COUNT_SCIENCE_PENALTY define is non-zero.
 int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
-	if(eIndex != YIELD_SCIENCE)
+	if(eIndex != YIELD_SCIENCE || !GC.getCITY_COUNT_SCIENCE_PENALTY())
 	{
 		return 0;
 	}
@@ -8807,13 +8833,51 @@ int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
 		return 0;
 	}
 
-	const int iExtraCities = GET_PLAYER(getOwner()).getNumCities() - 1;
+	const int iExtraCities = GET_PLAYER(getOwner()).getNumCities() - GC.getSCIENCE_PENALTY_FREE_CITIES();
 	if(iExtraCities <= 0)
 	{
 		return 0;
 	}
 
 	return -(iExtraCities * iPenaltyPerExtraCity);
+}
+
+//	--------------------------------------------------------------------------------
+/// The University's Science bonus shrinks as the empire grows: a city with a University-class building (University,
+/// Wat, Terakoya, Babylon's University, Madrasah) loses UNIVERSITY_SCIENCE_PENALTY_PER_CITY percent of Science
+/// modifier (a percent, added to the +33% from Building_YieldModifiers, not flat Science) for each city we hold.
+/// Cities are counted as for Policy costs (CvPlayer::GetMaxEffectiveCities): no puppets, no cities being razed or
+/// awaiting the annex/raze decision, and it is the most we have ever held, so losing a city does not lower it.
+/// Never more than the building's own Science modifier, so a University can never cost Science. Cities without one
+/// are not affected. Off unless the UNIVERSITY_CITY_COUNT_SCIENCE_PENALTY define is non-zero.
+int CvCity::GetUniversityEmpireSizeYieldPenalty(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	if(eIndex != YIELD_SCIENCE || !GC.getUNIVERSITY_CITY_COUNT_SCIENCE_PENALTY())
+	{
+		return 0;
+	}
+
+	const int iPenaltyPerCity = GC.getUNIVERSITY_SCIENCE_PENALTY_PER_CITY();
+	if(iPenaltyPerCity <= 0)
+	{
+		return 0;
+	}
+
+	const BuildingClassTypes eUniversityClass = (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_UNIVERSITY", true);
+	if(eUniversityClass == NO_BUILDINGCLASS)
+	{
+		return 0;
+	}
+
+	const int iUniversityModifier = m_pCityBuildings->GetYieldModifierFromBuildingClass(eUniversityClass, eIndex);
+	if(iUniversityModifier <= 0)
+	{
+		return 0;
+	}
+
+	const int iPenalty = GET_PLAYER(getOwner()).GetMaxEffectiveCities() * iPenaltyPerCity;
+	return -std::min(iPenalty, iUniversityModifier);
 }
 
 //	--------------------------------------------------------------------------------
@@ -8937,6 +9001,141 @@ void CvCity::UpdateBorderFlags()
 
 	m_bTouchingForeignBorder = bTouchingForeign;
 	m_bTouchingOwnCityBorder = bTouchingOwnCity;
+}
+
+//	--------------------------------------------------------------------------------
+/// Yield this city gets for each other city, anyone's, that a road or railroad links it to directly (Han)
+int CvCity::GetRoadConnectionTraitYield(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	if(m_iNumRoadConnectedCities <= 0)
+	{
+		return 0;
+	}
+
+	return m_iNumRoadConnectedCities * GET_PLAYER(getOwner()).GetPlayerTraits()->GetRoadConnectedCityYieldChange(eIndex);
+}
+
+//	--------------------------------------------------------------------------------
+/// Yield this city gets from its owner's trait while it follows a religion, any religion (Croatia).
+/// Following means the religious majority is a founded religion; a pantheon alone does not count.
+int CvCity::GetReligionTraitYield(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	const int iYield = GET_PLAYER(getOwner()).GetPlayerTraits()->GetYieldChangeInCitiesWithReligion(eIndex);
+	if(iYield == 0)
+	{
+		return 0;
+	}
+
+	if(GetCityReligions()->GetReligiousMajority() <= RELIGION_PANTHEON)
+	{
+		return 0;
+	}
+
+	return iYield;
+}
+
+int CvCity::GetNumRoadConnectedCities() const
+{
+	VALIDATE_OBJECT
+	return m_iNumRoadConnectedCities;
+}
+
+//	--------------------------------------------------------------------------------
+/// How many other cities, anyone's, does a road or railroad link this city to directly? (Han)
+/// Depth-first over unpillaged route tiles from this city's tile. Each other city reached counts once,
+/// and the walk stops there rather than passing through it, so in a chain a - b - c, a counts b but
+/// not c, unless a separate road reaches c without passing through b. A road tile next to another city
+/// counts as reaching that city and stops the walk too: on a hex map the tiles around a city all touch
+/// their neighbours, so two roads that arrive at Pei from neighbouring sides touch each other just
+/// outside it, and without this Chang'an and Pengcheng would each count the other through that corner
+/// instead of meeting only through Pei. Only land routes count, so harbors and water connections do not.
+void CvCity::UpdateRoadConnectedCities()
+{
+	VALIDATE_OBJECT
+	int iNumConnected = 0;
+
+	// Nothing reads the answer unless a trait pays for it, and the search is not free
+	if(GET_PLAYER(getOwner()).GetPlayerTraits()->IsAnyRoadConnectedCityYieldChange())
+	{
+		CvMap& kMap = GC.getMap();
+		std::vector<bool> abVisited(kMap.numPlots(), false);
+		std::vector<bool> abCityCounted(kMap.numPlots(), false);
+		std::vector<int> aiStack;
+
+		const int iStartIndex = plot()->GetPlotIndex();
+		abVisited[iStartIndex] = true;
+		aiStack.push_back(iStartIndex);
+
+		while(!aiStack.empty())
+		{
+			const CvPlot* pPlot = kMap.plotByIndexUnchecked(aiStack.back());
+			aiStack.pop_back();
+
+			for(int iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; iDirectionLoop++)
+			{
+				const CvPlot* pAdjacentPlot = plotDirection(pPlot->getX(), pPlot->getY(), (DirectionTypes)iDirectionLoop);
+				if(pAdjacentPlot == NULL)
+				{
+					continue;
+				}
+
+				const int iIndex = pAdjacentPlot->GetPlotIndex();
+				if(abVisited[iIndex])
+				{
+					continue;
+				}
+				abVisited[iIndex] = true;
+
+				if(pAdjacentPlot->isCity())
+				{
+					if(!abCityCounted[iIndex])
+					{
+						abCityCounted[iIndex] = true;
+						iNumConnected++;
+					}
+					continue;
+				}
+
+				if(pAdjacentPlot->getRouteType() == NO_ROUTE || pAdjacentPlot->IsRoutePillaged())
+				{
+					continue;
+				}
+
+				// A road tile next to another city belongs to that city: count it and go no further this way
+				bool bNextToOtherCity = false;
+				for(int iRingLoop = 0; iRingLoop < NUM_DIRECTION_TYPES; iRingLoop++)
+				{
+					const CvPlot* pRingPlot = plotDirection(pAdjacentPlot->getX(), pAdjacentPlot->getY(), (DirectionTypes)iRingLoop);
+					if(pRingPlot == NULL || !pRingPlot->isCity())
+					{
+						continue;
+					}
+
+					const int iCityIndex = pRingPlot->GetPlotIndex();
+					if(iCityIndex == iStartIndex)
+					{
+						continue;
+					}
+
+					bNextToOtherCity = true;
+					if(!abCityCounted[iCityIndex])
+					{
+						abCityCounted[iCityIndex] = true;
+						iNumConnected++;
+					}
+				}
+
+				if(!bNextToOtherCity)
+				{
+					aiStack.push_back(iIndex);
+				}
+			}
+		}
+	}
+
+	m_iNumRoadConnectedCities = iNumConnected;
 }
 
 //	--------------------------------------------------------------------------------
@@ -10569,6 +10768,51 @@ void CvCity::changeRiverPlotYield(YieldTypes eIndex, int iChange)
 }
 
 //	--------------------------------------------------------------------------------
+int CvCity::getNearbyHillPlotYield(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
+	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
+	return m_aiNearbyHillPlotYield[eIndex];
+}
+
+//	--------------------------------------------------------------------------------
+void CvCity::changeNearbyHillPlotYield(YieldTypes eIndex, int iChange)
+{
+	VALIDATE_OBJECT
+	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
+	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
+
+	if(iChange != 0)
+	{
+		m_aiNearbyHillPlotYield[eIndex] += iChange;
+		CvAssert(getNearbyHillPlotYield(eIndex) >= 0);
+
+		updateYield();
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Yield the city gains for good each time it grows (Croatia's Tvornica)
+int CvCity::GetYieldPerGrowth(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
+	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
+	return m_aiYieldPerGrowth[eIndex];
+}
+
+//	--------------------------------------------------------------------------------
+/// Yield the city has gained so far from growing (Croatia's Tvornica); already part of the yield from buildings
+int CvCity::GetYieldFromGrowth(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
+	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
+	return m_aiYieldFromGrowth[eIndex];
+}
+
+//	--------------------------------------------------------------------------------
 int CvCity::getLakePlotYield(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
@@ -10738,11 +10982,18 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 		}
 	}
 
-	// Empire size: -1% per other city we hold (Science only)
+	// Empire size: -1% per city we hold beyond SCIENCE_PENALTY_FREE_CITIES (Science only, and only with CITY_COUNT_SCIENCE_PENALTY on)
 	iTempMod = GetEmpireSizeYieldPenalty(eIndex);
 	iModifier += iTempMod;
 	if(toolTipSink)
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_EMPIRE_SIZE", iTempMod);
+
+	// University: -1% of its Science modifier per city we hold, as counted for Policy costs (Science only, and only
+	// with UNIVERSITY_CITY_COUNT_SCIENCE_PENALTY on)
+	iTempMod = GetUniversityEmpireSizeYieldPenalty(eIndex);
+	iModifier += iTempMod;
+	if(toolTipSink)
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_UNIVERSITY_EMPIRE_SIZE", iTempMod);
 
 	iModifier += iExtra;
 
@@ -10848,6 +11099,8 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 	{
 		iValue += GetBorderTraitYield(eIndex);
 		iValue += GetGoldSpentTraitYield(eIndex);
+		iValue += GetRoadConnectionTraitYield(eIndex);
+		iValue += GetReligionTraitYield(eIndex);
 	}
 	iValue += GetBaseYieldRateFromGreatWorks(eIndex); // NQMP GJS - Artistic Genius fix to add science to Great Works
 
@@ -13181,6 +13434,14 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 
 			if(bFinish)
 			{
+				// Overflow is computed before the building is created and CityConstructed runs: Lua effects there
+				// can lower the cost (Canterbury Cathedral removes the Temples its cost scales with), which would
+				// otherwise turn the difference into surplus overflow.
+				iProductionNeeded = getProductionNeeded(eConstructBuilding) * 100;
+				// max overflow is the value of the item produced (to eliminate prebuild exploits)
+				int iOverflow = m_pCityBuildings->GetBuildingProductionTimes100(eConstructBuilding) - iProductionNeeded;
+				int iMaxOverflow = std::max(iProductionNeeded, getCurrentProductionDifferenceTimes100(false, false));
+
 #ifndef CVASSERT_ENABLE
 				CreateBuilding(eConstructBuilding);
 #else
@@ -13207,10 +13468,6 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				SentryReportWonderBuilt(*this, pkBuildingInfo);
 #endif
 
-				iProductionNeeded = getProductionNeeded(eConstructBuilding) * 100;
-				// max overflow is the value of the item produced (to eliminate prebuild exploits)
-				int iOverflow = m_pCityBuildings->GetBuildingProductionTimes100(eConstructBuilding) - iProductionNeeded;
-				int iMaxOverflow = std::max(iProductionNeeded, getCurrentProductionDifferenceTimes100(false, false));
 				int iLostProduction = std::max(0, iOverflow - iMaxOverflow);
 				iOverflow = std::min(iMaxOverflow, iOverflow);
 				if(iOverflow > 0)
@@ -14563,6 +14820,17 @@ void CvCity::doGrowth()
 			changeFood(-(std::max(0, (growthThreshold() - getFoodKept()))));
 			changePopulation(1);
 
+			// Buildings that pay for each growth (Croatia's Tvornica): the city keeps the yield for good
+			for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+			{
+				const int iPerGrowth = m_aiYieldPerGrowth[iYield];
+				if(iPerGrowth > 0)
+				{
+					m_aiYieldFromGrowth[iYield] += iPerGrowth;
+					ChangeBaseYieldRateFromBuildings((YieldTypes)iYield, iPerGrowth);
+				}
+			}
+
 			// Only show notification if the city is small
 				CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
 				if(pNotifications)
@@ -15459,6 +15727,21 @@ void CvCity::read(FDataStream& kStream)
 		}
 	}
 
+	if(uiVersion >= 9)
+	{
+		kStream >> m_iNumRoadConnectedCities;
+	}
+
+	if(uiVersion >= 10)
+	{
+		for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+		{
+			kStream >> m_aiNearbyHillPlotYield[iYield];
+			kStream >> m_aiYieldPerGrowth[iYield];
+			kStream >> m_aiYieldFromGrowth[iYield];
+		}
+	}
+
 	CvCityManager::OnCityCreated(this);
 }
 
@@ -15468,7 +15751,7 @@ void CvCity::write(FDataStream& kStream) const
 	VALIDATE_OBJECT
 
 	// Current version number
-	uint uiVersion = 8;
+	uint uiVersion = 10;
 	kStream << uiVersion;
 
 	kStream << m_iID;
@@ -15691,6 +15974,13 @@ void CvCity::write(FDataStream& kStream) const
 	{
 		kStream << m_aiGoldSpentTraitYield[iYield];
 	}
+	kStream << m_iNumRoadConnectedCities;
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		kStream << m_aiNearbyHillPlotYield[iYield];
+		kStream << m_aiYieldPerGrowth[iYield];
+		kStream << m_aiYieldFromGrowth[iYield];
+	}
 }
 
 
@@ -15839,6 +16129,9 @@ bool CvCity::isValidBuildingLocation(BuildingTypes eBuilding) const
 	}
 
 	// Requires an improvement already standing on one of the city's own tiles? (Quebec's Cabane a Sucre)
+	// A tile is the city's own when the city acquired it (founding, border growth or purchase), like
+	// the tiles whose resources a Circus or Stoneworks counts. Which city works it, or may work it, does
+	// not matter: getWorkingCity() changes when the player hands a tile to an overlapping city.
 	const ImprovementTypes eImprovementRequired = (ImprovementTypes) pkBuildingInfo->GetRequiredImprovementInCity();
 	if(eImprovementRequired != NO_IMPROVEMENT)
 	{
@@ -15848,9 +16141,14 @@ bool CvCity::isValidBuildingLocation(BuildingTypes eBuilding) const
 		{
 			CvPlot* pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
 
-			// A pillaged improvement is not standing, and a tile another of our cities holds is not ours to count
-			if(pLoopPlot != NULL && pLoopPlot->getWorkingCity() == this &&
-			        pLoopPlot->getImprovementType() == eImprovementRequired && !pLoopPlot->IsImprovementPillaged())
+			// A pillaged improvement is not standing
+			if(pLoopPlot == NULL || pLoopPlot->getOwner() != getOwner() ||
+			        pLoopPlot->getImprovementType() != eImprovementRequired || pLoopPlot->IsImprovementPillaged())
+				continue;
+
+			// The acquiring city, or, for a tile of ours no city acquired (setOwner with no city), the city it is assigned to
+			const bool bAcquiredByUs = (pLoopPlot->GetCityPurchaseOwner() == getOwner() && pLoopPlot->GetCityPurchaseID() != -1);
+			if(bAcquiredByUs ? (pLoopPlot->GetCityPurchaseID() == GetID()) : (pLoopPlot->getWorkingCity() == this))
 			{
 				bFoundImprovement = true;
 				break;

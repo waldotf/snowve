@@ -945,7 +945,7 @@ Controls.TurnTimerCheck:RegisterCallback( Mouse.eLClick, OnTurnTimerChecked );
 -- sharing a prefix with any other option: CvPreGame matches option names with
 -- strncmp over the stored name's length, so "X" would also match "X_TURNS".
 -------------------------------------------------
-local DEFAULT_SCORE_REVEAL_TURN = 30;
+local DEFAULT_SCORE_REVEAL_TURN = 10;
 
 function GetScoreRevealTurnOption()
 	local iTurn = PreGame.GetGameOption("GAMEOPTION_SCORE_REVEAL_TURN");

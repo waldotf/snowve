@@ -375,6 +375,8 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetBaseYieldRateFromReligion);
 	Method(GetBorderTraitYield);
 	Method(GetGoldSpentTraitYield);
+	Method(GetRoadConnectionTraitYield);
+	Method(GetReligionTraitYield);
 	Method(ChangeBaseYieldRateFromReligion);
 
 	Method(GetYieldPerPopTimes100);
@@ -573,11 +575,16 @@ int CvLuaCity::lGetCityIndexPlot(lua_State* L)
 }
 //------------------------------------------------------------------------------
 //bool canWork(CyPlot* pPlot);
+// Ignores whether the tile yields anything. EUI's city screen only puts a button on a tile owned by another of your
+// cities if that city CanWork it, and that button is the only way to swap the tile over. A tile that yields nothing
+// for its owner failed that: above all a mountain whose city has no Observatory, since UI/mountain.lua turns mountains
+// into FEATURE_ARARAT_MOUNTAIN, which only yields through Building_FeatureYieldChanges. So it could not be moved to the
+// city with the Observatory. Citizen assignment and the AI still call IsCanWork with the yield check.
 int CvLuaCity::lCanWork(lua_State* L)
 {
 	CvCity* pkCity = GetInstance(L);
 	CvPlot* pkPlot = CvLuaPlot::GetInstance(L, 2);
-	const bool bResult = pkCity->GetCityCitizens()->IsCanWork(pkPlot);
+	const bool bResult = pkCity->GetCityCitizens()->IsCanWork(pkPlot, /*bIgnoreNoYield*/ true);
 
 	lua_pushboolean(L, bResult);
 	return 1;
@@ -2965,6 +2972,20 @@ int CvLuaCity::lGetBorderTraitYield(lua_State* L)
 int CvLuaCity::lGetGoldSpentTraitYield(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetGoldSpentTraitYield);
+}
+
+//------------------------------------------------------------------------------
+//int GetRoadConnectionTraitYield(YieldTypes eYield); yield from the cities a road or railroad links this one to directly (Han)
+int CvLuaCity::lGetRoadConnectionTraitYield(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetRoadConnectionTraitYield);
+}
+
+//------------------------------------------------------------------------------
+//int GetReligionTraitYield(YieldTypes eYield); yield from the owner's trait while the city follows a religion (Croatia)
+int CvLuaCity::lGetReligionTraitYield(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetReligionTraitYield);
 }
 
 //------------------------------------------------------------------------------

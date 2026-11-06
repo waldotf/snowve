@@ -78,6 +78,19 @@ static const char*    const kSentryPublicKey = "603167f844f1fd83e86b56756a1c1fc3
 static char g_szModVersion[64] = "";
 static char g_szDllBuild[32] = "";
 
+// Context for crash reports, kept in fixed buffers for the same reason: the crash handler reads them
+// without a lock. g_szInstallId is random, made on the first run and kept in
+// %LOCALAPPDATA%\snowve\install-id; it is sent as the Sentry user id on every event so one machine can be
+// followed across releases (it is derived from nothing about the player or the machine). g_szExeName
+// is the game executable: CivilizationV.exe (DirectX 9), CivilizationV_DX11.exe or
+// CivilizationV_Tablet.exe. Game id, turn and local player are set from CvGame (SetGameId,
+// SetGameContext) and only go on crash reports; message events already carry their own turn tag.
+static char g_szInstallId[33] = "";
+static char g_szExeName[64] = "";
+static char g_szGameIdFixed[16] = "";
+static volatile LONG g_iTurn = -1;
+static volatile LONG g_iLocalPlayer = -1;
+
 void SetModVersion(const char* pszVersion)
 {
 	char szClean[sizeof(g_szModVersion)];
@@ -207,12 +220,17 @@ static std::string IsoTimestampNow()
 	return oss.str();
 }
 
-static std::wstring GetCrashFolder()
+static std::wstring GetSnowveFolder()
 {
 	wchar_t szLocalAppData[MAX_PATH] = { 0 };
 	DWORD dwLen = GetEnvironmentVariableW(L"LOCALAPPDATA", szLocalAppData, MAX_PATH);
 	std::wstring base = (dwLen > 0 && dwLen < MAX_PATH) ? szLocalAppData : L".";
-	return base + L"\\snowve\\crash-reports\\";
+	return base + L"\\snowve\\";
+}
+
+static std::wstring GetCrashFolder()
+{
+	return GetSnowveFolder() + L"crash-reports\\";
 }
 
 static void EnsureDirectoryExists(const std::wstring& path)
@@ -230,6 +248,102 @@ static void EnsureDirectoryExists(const std::wstring& path)
 		if(pos != std::wstring::npos)
 			++pos;
 	}
+}
+
+// File name (no folder) of a loaded module, UTF-8. False if hModule is not a module.
+static bool ModuleFileBaseName(HMODULE hModule, char* pszOut, int iOutSize)
+{
+	wchar_t szPath[MAX_PATH] = { 0 };
+	DWORD dwLen = GetModuleFileNameW(hModule, szPath, MAX_PATH);
+	if(dwLen == 0 || dwLen >= MAX_PATH)
+		return false;
+	const wchar_t* pName = wcsrchr(szPath, L'\\');
+	pName = (pName != NULL) ? pName + 1 : szPath;
+	if(WideCharToMultiByte(CP_UTF8, 0, pName, -1, pszOut, iOutSize, NULL, NULL) == 0)
+	{
+		pszOut[0] = '\0';
+		return false;
+	}
+	return true;
+}
+
+static void InitExeName()
+{
+	ModuleFileBaseName(NULL, g_szExeName, sizeof(g_szExeName));
+}
+
+static bool IsHex32(const char* p)
+{
+	for(int i = 0; i < 32; ++i)
+	{
+		if(!isxdigit((unsigned char)p[i]))
+			return false;
+	}
+	return true;
+}
+
+// Reads the install id, or makes one on the first run. If the file cannot be written the id still
+// holds for this session; the next launch makes another.
+static void InitInstallId()
+{
+	const std::wstring folder = GetSnowveFolder();
+	const std::wstring path = folder + L"install-id";
+
+	char szId[33] = { 0 };
+	HANDLE hFile = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+	if(hFile != INVALID_HANDLE_VALUE)
+	{
+		DWORD dwRead = 0;
+		BOOL bRead = ReadFile(hFile, szId, 32, &dwRead, NULL);
+		CloseHandle(hFile);
+		if(bRead && dwRead == 32 && IsHex32(szId))
+		{
+			memcpy(g_szInstallId, szId, sizeof(g_szInstallId));
+			return;
+		}
+	}
+
+	const std::string id = GenerateEventId();
+	EnsureDirectoryExists(folder);
+	hFile = CreateFileW(path.c_str(), GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+	if(hFile != INVALID_HANDLE_VALUE)
+	{
+		DWORD dwWritten = 0;
+		WriteFile(hFile, id.data(), (DWORD)id.size(), &dwWritten, NULL);
+		CloseHandle(hFile);
+	}
+	strncpy_s(g_szInstallId, sizeof(g_szInstallId), id.c_str(), _TRUNCATE);
+}
+
+// The Sentry "user" object. ip_address {{auto}} keeps Sentry filling in the location from the
+// sender's address, as it did before events had a user object.
+static std::string UserJson()
+{
+	std::ostringstream oss;
+	oss << "{\"ip_address\":\"{{auto}}\"";
+	if(g_szInstallId[0] != '\0')
+		oss << ",\"id\":\"" << g_szInstallId << "\"";
+	oss << "}";
+	return oss.str();
+}
+
+// "CivilizationV_DX11.exe+0x952d36" for a code address, from the module whose image contains it.
+// Sentry shows <unknown> for frames in modules it has no symbols for (the game executable), so this
+// is the only place a crash in one of those says where it was. VirtualQuery and GetModuleFileNameW
+// read loader state only, the same as MiniDumpWriteDump just before. Leaves both strings empty if
+// the address is in no module.
+static void DescribeAddress(void* pAddress, std::string& strModule, std::string& strLocation)
+{
+	MEMORY_BASIC_INFORMATION mbi;
+	if(pAddress == NULL || VirtualQuery(pAddress, &mbi, sizeof(mbi)) == 0 || mbi.AllocationBase == NULL)
+		return;
+	char szName[MAX_PATH] = { 0 };
+	if(!ModuleFileBaseName((HMODULE)mbi.AllocationBase, szName, sizeof(szName)))
+		return;
+	strModule = szName;
+	std::ostringstream oss;
+	oss << szName << "+0x" << std::hex << (unsigned long)((ULONG_PTR)pAddress - (ULONG_PTR)mbi.AllocationBase);
+	strLocation = oss.str();
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -325,11 +439,18 @@ void SetGameId(unsigned int uiSeed)
 {
 	std::ostringstream oss;
 	oss << std::hex << uiSeed;
+	strncpy_s(g_szGameIdFixed, sizeof(g_szGameIdFixed), oss.str().c_str(), _TRUNCATE);
 	if(!g_bBreadcrumbsCsReady)
 		return;
 	EnterCriticalSection(&g_csBreadcrumbs);
 	g_gameId = oss.str();
 	LeaveCriticalSection(&g_csBreadcrumbs);
+}
+
+void SetGameContext(int iTurn, int iLocalPlayer)
+{
+	InterlockedExchange(&g_iTurn, iTurn);
+	InterlockedExchange(&g_iLocalPlayer, iLocalPlayer);
 }
 
 static std::string IdentityTagsJson()
@@ -339,6 +460,8 @@ static std::string IdentityTagsJson()
 	oss << ",\"version_source\":\"" << VersionSource() << "\"";
 	if(g_szDllBuild[0] != '\0')
 		oss << ",\"dll_build\":\"" << g_szDllBuild << "\"";
+	if(g_szExeName[0] != '\0')
+		oss << ",\"exe\":\"" << JsonEscape(g_szExeName) << "\"";
 	if(g_bBreadcrumbsCsReady)
 	{
 		EnterCriticalSection(&g_csBreadcrumbs);
@@ -511,6 +634,7 @@ static std::string BuildEventJson(const std::string& eventId, const char* pszLev
 	    << "\"level\":\"" << JsonEscape(pszLevel ? pszLevel : "info") << "\","
 	    << "\"release\":\"" << JsonEscape(ReleaseString()) << "\","
 	    << "\"message\":{\"formatted\":\"" << JsonEscape(pszMessage ? pszMessage : "") << "\"},"
+	    << "\"user\":" << UserJson() << ","
 	    << "\"breadcrumbs\":" << SnapshotBreadcrumbsJson(false);
 
 	// Tags are always emitted: session/game_id go on every event, caller tags follow.
@@ -573,13 +697,6 @@ void CaptureMessageWithAttachment(const char* pszLevel, const char* pszMessage, 
 
 static LPTOP_LEVEL_EXCEPTION_FILTER g_pPreviousFilter = NULL;
 
-static std::wstring HexAddress(void* p)
-{
-	std::wostringstream oss;
-	oss << L"0x" << std::hex << (unsigned long)(ULONG_PTR)p;
-	return oss.str();
-}
-
 // Does all the real (C++, destructor-owning) work. Kept separate from SentryExceptionFilter on purpose:
 // mixing __try/__except with local objects that have destructors in the same function is a well-known
 // MSVC foot-gun (warning C4509 -- SEH cannot guarantee those destructors run), so the SEH wrapper below
@@ -612,29 +729,52 @@ static void WriteCrashReportToDisk(EXCEPTION_POINTERS* pExceptionInfo)
 	void* pAddress = pExceptionInfo && pExceptionInfo->ExceptionRecord
 	                     ? pExceptionInfo->ExceptionRecord->ExceptionAddress : NULL;
 
-	std::wostringstream jsonOss;
-	jsonOss << L"{"
-	        << L"\"event_id\":\"" << wideEventId << L"\","
-	        << L"\"timestamp\":\"" << Utf8ToWide(IsoTimestampNow()) << L"\","
-	        << L"\"platform\":\"native\","
-	        << L"\"level\":\"fatal\","
-	        << L"\"release\":\"" << Utf8ToWide(ReleaseString()) << L"\","
-	        << L"\"message\":{\"formatted\":\"Native crash 0x" << std::hex << dwCode
-	        << L" at " << HexAddress(pAddress) << L"\"},"
-	        << L"\"tags\":{\"exception_code\":\"0x" << std::hex << dwCode << L"\","
-	        << L"\"version_source\":\"" << Utf8ToWide(VersionSource()) << L"\","
-	        << L"\"dll_build\":\"" << Utf8ToWide(g_szDllBuild) << L"\"},"
-	        << L"\"breadcrumbs\":" << Utf8ToWide(SnapshotBreadcrumbsJson(/*bTryOnly=*/true))
-	        << L"}";
+	std::ostringstream ossCode;
+	ossCode << "0x" << std::hex << (unsigned long)dwCode;
+	std::ostringstream ossAddress;
+	ossAddress << "0x" << std::hex << (unsigned long)(ULONG_PTR)pAddress;
+
+	// Module + offset is stable across machines and launches where the absolute address is not (a
+	// relocated module moves it), so it goes in the message and in its own tags for searching.
+	std::string strModule, strLocation;
+	DescribeAddress(pAddress, strModule, strLocation);
+	const std::string strWhere = strLocation.empty() ? ossAddress.str() : strLocation + " (" + ossAddress.str() + ")";
+
+	const LONG iTurn = g_iTurn;
+	const LONG iLocalPlayer = g_iLocalPlayer;
+
+	std::ostringstream json;
+	json << "{"
+	     << "\"event_id\":\"" << eventId << "\","
+	     << "\"timestamp\":\"" << IsoTimestampNow() << "\","
+	     << "\"platform\":\"native\","
+	     << "\"level\":\"fatal\","
+	     << "\"release\":\"" << JsonEscape(ReleaseString()) << "\","
+	     << "\"message\":{\"formatted\":\"Native crash " << ossCode.str() << " at " << JsonEscape(strWhere) << "\"},"
+	     << "\"user\":" << UserJson() << ","
+	     << "\"tags\":{\"exception_code\":\"" << ossCode.str() << "\","
+	     << "\"version_source\":\"" << VersionSource() << "\","
+	     << "\"dll_build\":\"" << g_szDllBuild << "\","
+	     << "\"session\":\"" << JsonEscape(g_sessionId) << "\"";
+	if(g_szExeName[0] != '\0')
+		json << ",\"exe\":\"" << JsonEscape(g_szExeName) << "\"";
+	if(g_szGameIdFixed[0] != '\0')
+		json << ",\"game_id\":\"" << JsonEscape(g_szGameIdFixed) << "\"";
+	if(iTurn >= 0)
+		json << ",\"turn\":\"" << std::dec << iTurn << "\"";
+	if(iLocalPlayer >= 0)
+		json << ",\"local_player\":\"" << std::dec << iLocalPlayer << "\"";
+	if(!strModule.empty())
+		json << ",\"crash_module\":\"" << JsonEscape(strModule) << "\""
+		     << ",\"crash_location\":\"" << JsonEscape(strLocation) << "\"";
+	json << "},"
+	     << "\"breadcrumbs\":" << SnapshotBreadcrumbsJson(/*bTryOnly=*/true)
+	     << "}";
 
 	HANDLE hJson = CreateFileW(jsonPath.c_str(), GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
 	if(hJson != INVALID_HANDLE_VALUE)
 	{
-		std::string utf8;
-		std::wstring wide = jsonOss.str();
-		int iLen = WideCharToMultiByte(CP_UTF8, 0, wide.c_str(), (int)wide.size(), NULL, 0, NULL, NULL);
-		utf8.resize(iLen);
-		WideCharToMultiByte(CP_UTF8, 0, wide.c_str(), (int)wide.size(), &utf8[0], iLen, NULL, NULL);
+		const std::string utf8 = json.str();
 
 		DWORD dwWritten = 0;
 		WriteFile(hJson, utf8.data(), (DWORD)utf8.size(), &dwWritten, NULL);
@@ -747,6 +887,8 @@ void Init()
 	if(g_sessionId.empty())
 		g_sessionId = GenerateEventId();	// one per DLL load; a reload gets a new one
 	InitDllBuild();
+	InitExeName();
+	InitInstallId();
 
 	g_pPreviousFilter = SetUnhandledExceptionFilter(SentryExceptionFilter);
 

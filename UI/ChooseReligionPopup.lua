@@ -79,6 +79,47 @@ function InputHandler( uiMsg, wParam, lParam )
 end
 ContextPtr:SetInputHandler( InputHandler );
 
+-------------------------------------------------
+-- A religion cannot hold the same belief twice, nor two beliefs with the same MutuallyExclusiveGroup
+-- (Beliefs table, >= 0): the Temple beliefs (Feed the World, Choral Music, Religious Center) and the
+-- Caravansary beliefs (Fukujin, Wikala). The DLL refuses such a religion (CvGameReligions::CanFoundReligion
+-- and CanEnhanceReligion), so they are greyed out here. Duplicates can show up as available with
+-- GAMEOPTION_ALLOW_SAMETURN_BELIEFS, which ignores beliefs adopted this turn, your own included.
+-- iSlot is the g_Beliefs index being chosen: the belief already in it is the one being replaced,
+-- so it does not count.
+-------------------------------------------------
+function IsBeliefBlockedByChosen(info, iSlot)
+	local iGroup = info.MutuallyExclusiveGroup;
+
+	local function Clashes(eOther)
+		local other = GameInfo.Beliefs[eOther];
+		if (other == nil) then
+			return false;
+		end
+		if (other.ID == info.ID) then
+			return true;
+		end
+		return iGroup ~= nil and iGroup >= 0 and other.MutuallyExclusiveGroup == iGroup;
+	end
+
+	for i, v in pairs(g_Beliefs) do
+		if (i ~= iSlot and Clashes(v)) then
+			return true;
+		end
+	end
+
+	local pPlayer = Players[Game.GetActivePlayer()];
+	if (pPlayer:HasCreatedReligion()) then
+		for i, v in ipairs(Game.GetBeliefsInReligion(pPlayer:GetReligionCreatedByPlayer())) do
+			if (Clashes(v)) then
+				return true;
+			end
+		end
+	end
+
+	return false;
+end
+
 function OnPantheonBeliefClick()
 
 	if(ToggleBeliefContext("PantheonBelief")) then
@@ -91,6 +132,9 @@ function OnPantheonBeliefClick()
 						available = true;
 						break;
 					end
+				end
+				if (available and IsBeliefBlockedByChosen(info, 1)) then
+					available = false;
 				end
 				if (available == true) then
 					table.insert(availablePantheonBeliefs, {
@@ -147,6 +191,9 @@ function OnFounderBeliefClick()
 						break;
 					end
 				end
+				if (available and IsBeliefBlockedByChosen(info, 2)) then
+					available = false;
+				end
 				if (available == true) then
 					table.insert(availableFounderBeliefs, {
 						ID = info.ID,
@@ -201,6 +248,9 @@ function OnFollowerBeliefClick()
 						available = true;
 						break;
 					end
+				end
+				if (available and IsBeliefBlockedByChosen(info, 3)) then
+					available = false;
 				end
 				if (available == true) then
 					table.insert(availableFollowerBeliefs, {
@@ -257,6 +307,9 @@ function OnFollowerBelief2Click()
 						break;
 					end
 				end
+				if (available and IsBeliefBlockedByChosen(info, 4)) then
+					available = false;
+				end
 				if (available == true) then
 					table.insert(availableFollowerBeliefs, {
 						ID = info.ID,
@@ -312,6 +365,9 @@ function OnEnhancerBeliefClick()
 						break;
 					end
 				end
+				if (available and IsBeliefBlockedByChosen(info, 5)) then
+					available = false;
+				end
 				if (available == true) then
 					table.insert(availableEnhancerBeliefs, {
 						ID = info.ID,
@@ -366,6 +422,9 @@ function OnBonusBeliefClick()
 						available = true;
 						break;
 					end
+				end
+				if (available and IsBeliefBlockedByChosen(info, 6)) then
+					available = false;
 				end
 				if (available == true) then
 					table.insert(availableBonusBeliefs, {

@@ -173,6 +173,12 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_piSeaPlotYieldChange(NULL),
 	m_piRiverPlotYieldChange(NULL),
 	m_piLakePlotYieldChange(NULL),
+	m_piRiverCityYieldChange(NULL),
+	m_piCoastalCityYieldChange(NULL),
+	m_piNearbyHillYieldChange(NULL),
+	m_piYieldChangePerGrowth(NULL),
+	m_piInstancesPerEraTech(NULL),
+	m_bLimitedByEraTechs(false),
 	m_piSeaResourceYieldChange(NULL),
 	m_piYieldChange(NULL),
 	m_piYieldChangePerPop(NULL),
@@ -226,6 +232,11 @@ CvBuildingEntry::~CvBuildingEntry(void)
 	SAFE_DELETE_ARRAY(m_piSeaPlotYieldChange);
 	SAFE_DELETE_ARRAY(m_piRiverPlotYieldChange);
 	SAFE_DELETE_ARRAY(m_piLakePlotYieldChange);
+	SAFE_DELETE_ARRAY(m_piRiverCityYieldChange);
+	SAFE_DELETE_ARRAY(m_piCoastalCityYieldChange);
+	SAFE_DELETE_ARRAY(m_piNearbyHillYieldChange);
+	SAFE_DELETE_ARRAY(m_piYieldChangePerGrowth);
+	SAFE_DELETE_ARRAY(m_piInstancesPerEraTech);
 	SAFE_DELETE_ARRAY(m_piSeaResourceYieldChange);
 	SAFE_DELETE_ARRAY(m_piYieldChange);
 	SAFE_DELETE_ARRAY(m_piYieldChangePerPop);
@@ -489,6 +500,21 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	kUtility.SetYields(m_piSeaPlotYieldChange, "Building_SeaPlotYieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piRiverPlotYieldChange, "Building_RiverPlotYieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piLakePlotYieldChange, "Building_LakePlotYieldChanges", "BuildingType", szBuildingType);
+	kUtility.SetYields(m_piRiverCityYieldChange, "Building_RiverCityYieldChanges", "BuildingType", szBuildingType);
+	kUtility.SetYields(m_piCoastalCityYieldChange, "Building_CoastalCityYieldChanges", "BuildingType", szBuildingType);
+	kUtility.SetYields(m_piNearbyHillYieldChange, "Building_NearbyHillYieldChanges", "BuildingType", szBuildingType);
+	kUtility.SetYields(m_piYieldChangePerGrowth, "Building_YieldChangesPerGrowth", "BuildingType", szBuildingType);
+
+	// Building_InstancesPerEraTech: how many of this building the player may own per known tech of each era (PRC's TVE)
+	kUtility.PopulateArrayByValue(m_piInstancesPerEraTech, "Eras", "Building_InstancesPerEraTech", "EraType", "BuildingType", szBuildingType, "Instances");
+	{
+		const int iNumEras = kUtility.MaxRows("Eras");
+		for(int iEra = 0; iEra < iNumEras; iEra++)
+		{
+			if(m_piInstancesPerEraTech[iEra] != 0)
+				m_bLimitedByEraTechs = true;
+		}
+	}
 	kUtility.SetYields(m_piSeaResourceYieldChange, "Building_SeaResourceYieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piYieldChange, "Building_YieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piYieldChangePerPop, "Building_YieldChangesPerPop", "BuildingType", szBuildingType);
@@ -1907,6 +1933,52 @@ int* CvBuildingEntry::GetLakePlotYieldChangeArray() const
 	return m_piLakePlotYieldChange;
 }
 
+/// Flat yield change, only in a city on a river (Croatia's Utvrda)
+int CvBuildingEntry::GetRiverCityYieldChange(int i) const
+{
+	CvAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piRiverCityYieldChange ? m_piRiverCityYieldChange[i] : 0;
+}
+
+/// Flat yield change, only in a coastal city, by the same rule as a Harbor (Croatia's Utvrda)
+int CvBuildingEntry::GetCoastalCityYieldChange(int i) const
+{
+	CvAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piCoastalCityYieldChange ? m_piCoastalCityYieldChange[i] : 0;
+}
+
+/// Yield change on each Hills tile the city works that is the city tile or next to it (Croatia's Utvrda)
+int CvBuildingEntry::GetNearbyHillYieldChange(int i) const
+{
+	CvAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piNearbyHillYieldChange ? m_piNearbyHillYieldChange[i] : 0;
+}
+
+/// Flat yield the city gains for good each time it grows while it has this building (Croatia's Tvornica)
+int CvBuildingEntry::GetYieldChangePerGrowth(int i) const
+{
+	CvAssertMsg(i < NUM_YIELD_TYPES, "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piYieldChangePerGrowth ? m_piYieldChangePerGrowth[i] : 0;
+}
+
+/// How many of this building the player may own for each tech of era i they know (Building_InstancesPerEraTech, PRC's TVE)
+int CvBuildingEntry::GetInstancesPerEraTech(int i) const
+{
+	CvAssertMsg(i < GC.getNumEraInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piInstancesPerEraTech ? m_piInstancesPerEraTech[i] : 0;
+}
+
+/// Does Building_InstancesPerEraTech cap how many of this building a player may own?
+bool CvBuildingEntry::IsLimitedByEraTechs() const
+{
+	return m_bLimitedByEraTechs;
+}
+
 /// Sea resource yield changes by type
 int CvBuildingEntry::GetSeaResourceYieldChange(int i) const
 {
@@ -2544,6 +2616,28 @@ bool CvCityBuildings::HasBuildingClass(BuildingClassTypes eIndex) const
 	}
 	return false;
 }
+/// The largest yield modifier (percent, Building_YieldModifiers) among the buildings of this class in the city,
+/// 0 if it has none. Walks every building info: HasBuildingClass above reads m_buildingsThatExistAtLeastOnce,
+/// which nothing fills, so it always answers false. (snowve)
+int CvCityBuildings::GetYieldModifierFromBuildingClass(BuildingClassTypes eIndex, YieldTypes eYield) const
+{
+	int iBest = 0;
+	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		const BuildingTypes eBuilding = (BuildingTypes)iI;
+		CvBuildingEntry* pkInfo = GC.getBuildingInfo(eBuilding);
+		if(pkInfo && pkInfo->GetBuildingClassType() == eIndex && GetNumBuilding(eBuilding) > 0)
+		{
+			const int iMod = pkInfo->GetYieldModifier(eYield);
+			if(iMod > iBest)
+			{
+				iBest = iMod;
+			}
+		}
+	}
+	return iBest;
+}
+
 /// Accessor: How many of these buildings are not obsolete?
 int CvCityBuildings::GetNumActiveBuilding(BuildingTypes eIndex) const
 {

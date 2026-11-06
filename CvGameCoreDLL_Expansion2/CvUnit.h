@@ -1219,6 +1219,10 @@ public:
 		return (m_iBaseCombat > 0);
 	}
 
+	// Fighting Ability replay graph (see CvPlayer::GetFightingAbility)
+	int GetFightingValue() const;
+	void RecordFightingKill(PlayerTypes eKiller) const;
+
 	bool IsCanAttackWithMove() const;
 	bool IsCanAttackRanged() const;
 	bool IsCanAttack() const;

@@ -30,19 +30,19 @@ Notes:
 
 ### Policies in this tree
 - **Aristocracy**
-  - Requirements: none
+  - Requirements: none
   - Effect: Aristocracy +33% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production when building National Wonders and +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness for every 9 <img alt="Citizen" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Population.png" width="16" height="16" /> Citizens in a City.
 - **Landed Elite**
   - Requirements: Legalism
   - Effect: Landed Elite +15% <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Growth and +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food in the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital.
 - **Legalism**
-  - Requirements: none
+  - Requirements: none
   - Effect: Legalism Provides a free culture building in your first 5 cities, and greatly expands the rate and reduces the cost of border growth in all cities. +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from National Wonders. Provides a free Worker.
 - **Monarchy**
   - Requirements: Legalism
   - Effect: Monarchy +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and -1 <img alt="Unhappiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Malcontent.png" width="16" height="16" /> Unhappiness for every 2 <img alt="Citizen" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Population.png" width="16" height="16" /> Citizens in the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital.
 - **Oligarchy**
-  - Requirements: none
+  - Requirements: none
   - Effect: Oligarchy +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food from Specialists. Garrisoned units cost no maintenance and cities with a garrison gain +50% <img alt="Ranged Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/RangedStrength.png" width="16" height="16" /> Ranged Combat Strength.
 
 ## Liberty
@@ -53,7 +53,7 @@ Notes:
 
 ### Policies in this tree
 - **Republic**
-  - Requirements: none
+  - Requirements: none
   - Effect: Republic +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production in every City and +5% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production in cities when constructing Buildings.
 - **Collective Rule**
   - Requirements: Republic
@@ -62,7 +62,7 @@ Notes:
   - Requirements: Citizenship
   - Effect: Representation Each city you found will increase the <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture cost of policies by 33% less than normal. Starts a <img alt="Golden Age" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitActionPortraits/StartGoldenAge.png" width="16" height="16" /> Golden Age.
 - **Citizenship**
-  - Requirements: none
+  - Requirements: none
   - Effect: Citizenship Tile improvement construction rate increased by 25% and a Worker appears near the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital.
 - **Meritocracy**
   - Requirements: Citizenship
@@ -79,13 +79,13 @@ Notes:
   - Requirements: Warrior Code
   - Effect: Military Tradition +50% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> towards building Colosseums. Colosseums provide +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> food and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> gold. Courthouses provide +3 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +3 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, and +3 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold and are built in half the usual time.
 - **Warrior Code**
-  - Requirements: none
+  - Requirements: none
   - Effect: Warrior Code 4 units are maintenance free. Citadels provide +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold.
 - **Discipline**
   - Requirements: Warrior Code, Professional Army
   - Effect: Discipline Citadels provide +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food. Provides a free <img alt="Great General" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20General.png" width="16" height="16" /> Great General.
 - **Professional Army**
-  - Requirements: none
+  - Requirements: none
   - Effect: Professional Army +100% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Towards Barracks; 50% Production Towards Armories and Military Academies. They each provide +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture.
 - **Military Caste**
   - Requirements: Professional Army
@@ -99,19 +99,19 @@ Notes:
 
 ### Policies in this tree
 - **Mandate of Heaven**
-  - Requirements: none
+  - Requirements: none
   - Effect: Mandate of Heaven +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith in the Capital and +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness from each Temple. 20% discount on all purchases of religious units and buildings with <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith.
 - **Reformation**
   - Requirements: Organized Religion
   - Effect: Reformation +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from Temples. +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food from the Palace, +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> from the Holy City, and +6 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from the Grand Temple. If you founded a religion, gain a bonus Reformation belief.
 - **Organized Religion**
-  - Requirements: none
+  - Requirements: none
   - Effect: Organized Religion +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Shrines and Temples. +4 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith and +4 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from the Grand Temple.
 - **Religious Tolerance**
   - Requirements: Organized Religion
   - Effect: Religious Tolerance Cities with a majority religion also get the Pantheon belief bonus of that city's second most popular religion. +2 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from each Temple. +25% <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from the Grand Temple.
 - **Theocracy**
-  - Requirements: none
+  - Requirements: none
   - Effect: Theocracy +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from each Shrine and Temple. Holy Sites provide +3 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. The Grand Temple boosts <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold output in its city by 33%.
 
 ## Patronage
@@ -122,20 +122,20 @@ Notes:
 
 ### Policies in this tree
 - **Cultural Diplomacy**
-  - Requirements: none
+  - Requirements: none
   - Effect: Cultural Diplomacy +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Manufactories, Holy Sites, Citadels, Festivals, and Farmer's Markets, and a free <img alt="Great Musician" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Musician.png" width="16" height="16" /> Great Musician.
 - **Philanthropy**
   - Requirements: Cultural Diplomacy
   - Effect: Philanthropy -12% <img alt="Unhappiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Malcontent.png" width="16" height="16" /> Unhappiness from <img alt="Citizen" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Population.png" width="16" height="16" /> Citizens in non-occupied Cities. Grants a free <img alt="Great Merchant" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Merchant.png" width="16" height="16" /> Great Merchant.
 - **Consulates**
   - Requirements: Scholasticism, Philanthropy
-  - Effect: Consulates Grants a free <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great Patron, <img alt="Great Musician" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Musician.png" width="16" height="16" /> Great Musician, <img alt="Great Engineer" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Engineer.png" width="16" height="16" /> Great Engineer, <img alt="Great Artist" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Artist.png" width="16" height="16" /> Great Artist, and Great Prophet.
+  - Effect: Consulates Grants a free <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great Patron, <img alt="Great Musician" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Musician.png" width="16" height="16" /> Great Musician, <img alt="Great Engineer" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Engineer.png" width="16" height="16" /> Great Engineer, <img alt="Great Artist" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Artist.png" width="16" height="16" /> Great Artist, and Great Prophet. The Great Engineer can build a Manufactory but cannot hurry production.
 - **Merchant Confederacy**
-  - Requirements: none
+  - Requirements: none
   - Effect: Merchant Confederacy The rate at which <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great People are born in the capital is increased by 20%. The Embassy provides +10% <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, and <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science. Provides a free <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great Patron.
 - **Scholasticism**
   - Requirements: Merchant Confederacy, Cultural Diplomacy
-  - Effect: Scholasticism +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, and +1 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from Manufactories, Holy Sites, Festivals, and Farmer's Markets. Provides a free <img alt="Great Engineer" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Engineer.png" width="16" height="16" /> Great Engineer.
+  - Effect: Scholasticism +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, and +1 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from Manufactories, Holy Sites, Festivals, and Farmer's Markets. Provides a free <img alt="Great Engineer" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Engineer.png" width="16" height="16" /> Great Engineer, which can build a Manufactory but cannot hurry production.
 
 ## Aesthetics
 - Era requirement: Classical era
@@ -151,7 +151,7 @@ Notes:
   - Requirements: Cultural Exchange
   - Effect: Fine Arts Provides a free Scriptorium, Gallery, and Conservatory in all cities. Amphitheaters, Opera Houses, Museums, and Broadcast Towers increase city <img alt="Tourism" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/ResourcePortraits/Tourism.png" width="16" height="16" /> Tourism output by 20%.
 - **Cultural Centers**
-  - Requirements: none
+  - Requirements: none
   - Effect: Cultural Centers + 100% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards Amphiteaters, Opera Houses, Museums, and Broadcast Towers.
 - **Artistic Genius**
   - Requirements: Cultural Centers
@@ -171,7 +171,7 @@ Notes:
   - Requirements: Entrepreneurship
   - Effect: Silk Road +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food from Trading Posts, Caers, Chateaus, Motte and Baileys, Kasbahs, Entrepot, and Brazilwood Camps. Maintenance paid on Roads and Railroads reduced by 50%.
 - **Entrepreneurship**
-  - Requirements: none
+  - Requirements: none
   - Effect: Entrepreneurship +2 <img alt="Trade Route" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/ResourcePortraits/Trade%20Route.png" width="16" height="16" /> Trade Routes. +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from every Market, Bank, and Stock Exchange. +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness from every Bank and Stock Exchange.
 - **Protectionism**
   - Requirements: Entrepreneurship
@@ -180,7 +180,7 @@ Notes:
   - Requirements: Protectionism
   - Effect: Mercantilism Purchasing items in Cities requires 20% less <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, purchasing Buildings in Cities requires an additional 10% less <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Maintenance paid on Buildings reduced by 25%.
 - **Mercenary Army**
-  - Requirements: none
+  - Requirements: none
   - Effect: Mercenary Army Allows the purchasing of Landsknechts at Civil Service and Foreign Legions at Replaceable Parts. +100%<img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> towards Markets, Banks, and Stock Exchanges. +1 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from every Market, Bank, and Stock Exchange.
 
 ## Exploration
@@ -191,7 +191,7 @@ Notes:
 
 ### Policies in this tree
 - **Maritime Infrastructure**
-  - Requirements: none
+  - Requirements: none
   - Effect: Maritime Infrastructure +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from fishing boats and Drydocks.
 - **Naval Tradition**
   - Requirements: Maritime Infrastructure
@@ -200,7 +200,7 @@ Notes:
   - Requirements: Navigation School, Naval Tradition
   - Effect: Treasure Fleets +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from Fishing Boats and Drydocks.
 - **Fortified Ports**
-  - Requirements: none
+  - Requirements: none
   - Effect: Fortified Ports +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> production from coastal cities, Harbors and Seaports. Harbors and Seaports are constructed 50% faster.
 - **Navigation School**
   - Requirements: Fortified Ports
@@ -214,19 +214,19 @@ Notes:
 
 ### Policies in this tree
 - **Scientific Revolution**
-  - Requirements: none
+  - Requirements: none
   - Effect: Scientific Revolution +4 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +4 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from National College and Oxford University. +4 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from all National Wonders.
 - **Sovereignty**
   - Requirements: Humanism, Free Thought, Scientific Revolution
   - Effect: Sovereignty +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science buildings.
 - **Free Thought**
-  - Requirements: none
+  - Requirements: none
   - Effect: Free Thought +4 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from every Customs House and Academy and +1 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from every Citadel, Trading Post, Brazilwood Camp, Caer, Kasbah, Entrepot, Chateau, and Great Person tile.
 - **Secularism**
   - Requirements: Humanism, Free Thought, Scientific Revolution
   - Effect: Secularism +2 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from Specialists.
 - **Humanism**
-  - Requirements: none
+  - Requirements: none
   - Effect: Humanism +50% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards Libraries, Universities, Observatories, Public Schools, and Research Labs.
 
 ## Freedom
@@ -238,49 +238,49 @@ Notes:
 
 ### Policies in this tree
 - **(Tier 1) Capitalism**
-  - Requirements: none
+  - Requirements: none
   - Effect: Capitalism +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> from Markets, Banks, and Stock Exchanges. +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> from Banks, +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> from Stock Exchanges.
 - **(Tier 1) Captive Markets**
-  - Requirements: none
+  - Requirements: none
   - Effect: Captive Markets +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> and +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> from Mints, Breweries, Grocers, Censer Makers, Textile Mills, Circuses, Stone Works, and Lighthouses.
 - **(Tier 1) Creative Expression**
-  - Requirements: none
+  - Requirements: none
   - Effect: Creative Expression +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +3 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from each Great Work.
 - **(Tier 1) Economic Union**
-  - Requirements: none
+  - Requirements: none
   - Effect: Economic Union 50% longer Golden Ages <img alt="Golden Age" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitActionPortraits/StartGoldenAge.png" width="16" height="16" />. +5% <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food for each external and +5% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production for each internal trade route departing that city.
 - **(Tier 1) Free Mind**
-  - Requirements: none
+  - Requirements: none
   - Effect: Free Mind +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness from Monuments, Amphitheaters, Opera Houses.
 - **(Tier 1) New Deal**
-  - Requirements: none
+  - Requirements: none
   - Effect: New Deal +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> from Landmarks and Great Person tile improvements, except Citadels and Farmer's Markets.
 - **(Tier 1) Avant Garde**
-  - Requirements: none
+  - Requirements: none
   - Effect: Avant Garde The rate at which <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great People are born is increased by 20%.
 - **(Tier 2) Alternative Energy**
-  - Requirements: none
+  - Requirements: none
   - Effect: Alternative Energy Build Hydro/Solar/Nuclear Plants at twice the rate. The latter two no longer have a technology requirement; the latter two also each provide an additional +10% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production. Provides a free Uranium Enrichment Plant in the Capital.
 - **(Tier 2) Arsenal of Democracy**
-  - Requirements: none
+  - Requirements: none
   - Effect: Arsenal of Democracy +25% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards Air Units, Helicopters; +50% toward Nukes. Air and Helicopter Units recieve +15 Experience.
 - **(Tier 2) Civil Society**
-  - Requirements: none
+  - Requirements: none
   - Effect: Civil Society Each specialist yields +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and half <img alt="Unhappiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Malcontent.png" width="16" height="16" /> Unhappiness.
 - **(Tier 2) Universal Healthcare**
-  - Requirements: none
+  - Requirements: none
   - Effect: Universal Healthcare +100% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards Hospital/Medlab. Each gets +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +3 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science.
 - **(Tier 2) Urbanization**
-  - Requirements: none
+  - Requirements: none
   - Effect: Urbanization +2 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science and +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from Workshops and Factories. +3 of each from Windmills.
 - **(Tier 3) Wealth of Nations**
-  - Requirements: none
+  - Requirements: none
   - Effect: Wealth of Nations +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Trading Posts, Chateaus, Entrepots, Kasbahs, Caers, Brazilwood Camps, and Mottes, +5 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Customs Houses. Provides a free Great Merchant.
 - **(Tier 3) Operation Paperclip**
-  - Requirements: none
+  - Requirements: none
   - Effect: Operation Paperclip Provides a free Great Merchant and Great Scientist.
 - **(Tier 3) Specialization Centers**
-  - Requirements: none
+  - Requirements: none
   - Effect: Specialization May buy up to 5 Specialization Centers. These buildings provide +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, and <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold for each specialist worked in the city.
 
 ## Order
@@ -292,52 +292,52 @@ Notes:
 
 ### Policies in this tree
 - **(Tier 1) Hero of the People**
-  - Requirements: none
+  - Requirements: none
   - Effect: Hero of the People The rate at which <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great People are born is increased by 20%.
 - **(Tier 1) Party Leadership**
-  - Requirements: none
+  - Requirements: none
   - Effect: Party Leadership +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +1 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold per city.
 - **(Tier 1) Patriotic War**
-  - Requirements: none
+  - Requirements: none
   - Effect: Patriotic War +15% attack bonus when fighting in friendly territory. Units gain 50% more experience from combat
 - **(Tier 1) Resettlement**
-  - Requirements: none
+  - Requirements: none
   - Effect: Resettlement New Cities start with an extra 4 <img alt="Citizen" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Population.png" width="16" height="16" /> Population.
 - **(Tier 1) Socialist Realism**
-  - Requirements: none
+  - Requirements: none
   - Effect: Socialist Realism +2 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Local Happiness from Monuments. +100% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards Monuments
 - **(Tier 1) Universal Healthcare**
-  - Requirements: none
+  - Requirements: none
   - Effect: Universal Healthcare +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Local Happiness from every National Wonder.
 - **(Tier 1) Young Pioneers**
-  - Requirements: none
+  - Requirements: none
   - Effect: Young Pioneers +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Local Happiness from every Workshop, Factory, and Solar/Nuclear/Hydro Plant.
 - **(Tier 2) Academy of Sciences**
-  - Requirements: none
+  - Requirements: none
   - Effect: Academy of Sciences +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Local Happiness from every Observatory, Public School, and Research Lab.
 - **(Tier 2) Five-Year Plan**
-  - Requirements: none
+  - Requirements: none
   - Effect: Five-Year Plan +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production per City and +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production for every Mine and Quarry.
 - **(Tier 2) Great Leap Forward**
-  - Requirements: none
+  - Requirements: none
   - Effect: Great Leap Forward Pastures and Plantations LOSE 1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and get +3 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production.
 - **(Tier 2) People's Army**
-  - Requirements: none
+  - Requirements: none
   - Effect: People's Army +50% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards Military Academies and Armories. Barracks provide +1 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture; Armories provide +2 of each of these yields, and Military Academies provide +3 of each of these yields.
 - **(Tier 2) Skyscrapers**
-  - Requirements: none
+  - Requirements: none
   - Effect: Skyscrapers <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold cost of purchasing buildings reduced by 50%. +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Industrial and later era buildings.
 - **(Tier 2) Workers' Faculties**
-  - Requirements: none
+  - Requirements: none
   - Effect: Workers' Faculties Factories increase a City's <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science output by 20%.
 - **(Tier 3) Communism**
-  - Requirements: none
+  - Requirements: none
   - Effect: Communism Increased <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science costs for number of cities reduced by 20%.
 - **(Tier 3) Iron Curtain**
-  - Requirements: none
+  - Requirements: none
   - Effect: Iron Curtain Internal trade routes provide +12 more <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food or <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, and an additional +1 extra per era after Industrial.
 - **(Tier 3) Spaceflight Pioneers**
-  - Requirements: none
+  - Requirements: none
   - Effect: Spaceflight Pioneers A Great Engineer and a Great Scientist appear outside the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital.
 
 ## Autocracy
@@ -349,53 +349,53 @@ Notes:
 
 ### Policies in this tree
 - **Universal Healthcare** (not currently offered)
-  - Requirements: none
+  - Requirements: none
   - Effect: Universal Healthcare +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Local Happiness from every National Wonder.
 - **(Tier 1) Fascism**
-  - Requirements: none
+  - Requirements: none
   - Effect: Fascism +2 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness and +5% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards units for each National Wonder in a City.
 - **(Tier 1) Fascist Art**
-  - Requirements: none
+  - Requirements: none
   - Effect: Fascist Art Whenever you gain a <img alt="Great General" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20General.png" width="16" height="16" /> Great General, a free <img alt="Great Musician" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Musician.png" width="16" height="16" /> Great Musician appears in your <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital.
 - **(Tier 1) Iron Fist**
-  - Requirements: none
+  - Requirements: none
   - Effect: Iron Fist All Units earn <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from Kills.
 - **(Tier 1) Nationalism**
-  - Requirements: none
+  - Requirements: none
   - Effect: Nationalism Reduces Unit <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold Maintenance costs by 33%, and reduces Unit upgrade costs by 10%.
 - **(Tier 1) Third Alternative**
-  - Requirements: none
+  - Requirements: none
   - Effect: Third Alternative Quantity of Strategic Resources produced is increased by 100%. +5 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +5 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science in <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital.
 - **(Tier 1) United Front**
-  - Requirements: none
+  - Requirements: none
   - Effect: United Front +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from defensive buildings. +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" />, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> from Citadels.
 - **(Tier 2) Elite Forces**
-  - Requirements: none
+  - Requirements: none
   - Effect: Elite Forces All Military Units have +10% <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> increased Combat Strength and gain an extra 10 HP when healing.
 - **(Tier 2) Military Expansionism**
-  - Requirements: none
+  - Requirements: none
   - Effect: Military Expansionism Newly trained Military Units start with +15 XP. Barracks, Armories, and Military Academies each yield +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and recieve a +100% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production modifier and can be built without the prerequisite technologies.
 - **Futurism** (not currently offered)
-  - Requirements: none
+  - Requirements: none
   - Effect: Futurism Receive 3 turns of <img alt="Golden Age" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitActionPortraits/StartGoldenAge.png" width="16" height="16" /> Golden Age immediately whenever a <img alt="Great Musician" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Musician.png" width="16" height="16" /> Musician, <img alt="Great Writer" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Writer.png" width="16" height="16" /> Writer or <img alt="Great Artist" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Artist.png" width="16" height="16" /> Artist is born.
 - **(Tier 2) Lightning Warfare**
-  - Requirements: none
+  - Requirements: none
   - Effect: Lightning Warfare +1 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement and +10% attack bonus for Great Generals, Mounted Units, Armored Units, Gunpowder Units and Workers.
 - **(Tier 2) Militarism**
-  - Requirements: none
+  - Requirements: none
   - Effect: Militarism +2 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Local Happiness from every Barracks, Armory and Military Academy.
 - **(Tier 2) Mobilization**
-  - Requirements: none
+  - Requirements: none
   - Effect: Mobilization <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold costs of purchasing units reduced by 25%.
 - **(Tier 2) Total War**
-  - Requirements: none
+  - Requirements: none
   - Effect: Total War +33% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production when building Military Units.
 - **(Tier 3) Cult of Personality**
-  - Requirements: none
+  - Requirements: none
   - Effect: Cult of Personality Obtain a free Great General. Great Generals may be sacrificed to heal units in a 1-tile radius.
 - **(Tier 3) Gunboat Diplomacy**
-  - Requirements: none
+  - Requirements: none
   - Effect: Gunboat Diplomacy Gain 6 more <img alt="Influence" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Diplomacy.png" width="16" height="16" /> Influence (at Standard speed) per turn with City-States you could demand tribute from. Your military forces are 50% more effective at intimidating City-States.
 - **(Tier 3) Clausewitz's Legacy**
-  - Requirements: none
+  - Requirements: none
   - Effect: Clausewitz's Legacy Receive a 25% attack bonus to all melee attacks. All Units earn <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from Kills. Provides one <img alt="Great General" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20General.png" width="16" height="16" /> Great General.

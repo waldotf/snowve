@@ -42,33 +42,43 @@
 	<!-- Player Indicators panel, top left under the top bar: a header row (title, then the column icons for city spots
 	     and arrows) and one row per player of the team. Shown and filled by SnowveSettlePlans.lua (RefreshPanel), which
 	     sizes the grid to the rows plus PANEL_PAD_Y (34 = the 28 above the stack + 6 below it). Columns, from the right
-	     edge of a row: Clear button (0..44), arrow count (centered on 60), city spot count (centered on 86).
-	     Icons: UI/Art/SnowvePanelIcons.dds, city spot at 0,0 and arrow at 32,0, 24x24 each. SpotPanel is moved at run
+	     edge of a row: eye button (0..24), clear X button (28..52), arrow count (centered on 68), city spot count
+	     (centered on 94).
+	     Icons: UI/Art/SnowvePanelIcons.dds (128x32), city spot at 0,0, arrow at 32,0, eye at 64,0 and X at 96,0, 24x24
+	     each; the eye and X are drawn white with a dark outline so Lua can tint them (eye white: shown, grey: hidden;
+	     X white: something to clear, grey: nothing to clear). SpotPanel is moved at run
 	     time into InGame.xml's SnowvePanels container (MovePanelUp), so it draws over WorldView's panels. -->
 	<Instance Name="SpotRowInstance" >
-		<Container ID="Row" Size="204,30" >
+		<Container ID="Row" Size="232,30" >
 			<Image ID="CivIconBG" Anchor="L,C" Size="32,32" Texture="CivIconBGSizes.dds" >
 				<Image ID="CivIconShadow" Anchor="C,C" Size="24,24" Offset="1,1" Color="Black.128" />
 				<Image ID="CivIcon" Anchor="C,C" Size="24,24" />
 			</Image>
-			<Label ID="Name" Anchor="L,C" Offset="34,0" TruncateWidth="70" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-			<Box Anchor="R,C" Offset="74,0" Size="24,24" Color="0,0,0,0" >
+			<Label ID="Name" Anchor="L,C" Offset="34,0" TruncateWidth="90" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+			<Box Anchor="R,C" Offset="82,0" Size="24,24" Color="0,0,0,0" >
 				<Label ID="SpotCount" Anchor="C,C" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
 			</Box>
-			<Box Anchor="R,C" Offset="48,0" Size="24,24" Color="0,0,0,0" >
+			<Box Anchor="R,C" Offset="56,0" Size="24,24" Color="0,0,0,0" >
 				<Label ID="ArrowCount" Anchor="C,C" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
 			</Box>
-			<GridButton ID="ClearButton" Anchor="R,C" Offset="0,0" Size="44,22" Style="SmallButton" >
-				<Label Anchor="C,C" String="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-			</GridButton>
+			<!-- X: clear this player's marks and arrows for the whole team. RefreshPanel tints it white, or grey and
+			     disables it when the player has nothing to clear -->
+			<Button ID="ClearButton" Anchor="R,C" Offset="28,0" Size="24,24" >
+				<Image ID="ClearX" Anchor="C,C" Size="24,24" Texture="SnowvePanelIcons.dds" TextureOffset="96,0" />
+			</Button>
+			<!-- Eye: hide or show this player's marks and arrows on your own screen. RefreshPanel tints it white (shown)
+			     or grey (hidden) -->
+			<Button ID="HideButton" Anchor="R,C" Offset="0,0" Size="24,24" >
+				<Image ID="HideEye" Anchor="C,C" Size="24,24" Texture="SnowvePanelIcons.dds" TextureOffset="64,0" />
+			</Button>
 		</Container>
 	</Instance>
 
-	<Grid ID="SpotPanel" Anchor="L,T" Offset="8,110" Size="220,64" Padding="0,0" Style="GridBlack8" ConsumeMouse="1" Hidden="1" >
-		<Container Anchor="L,T" Offset="8,4" Size="204,24" >
+	<Grid ID="SpotPanel" Anchor="L,T" Offset="8,110" Size="248,64" Padding="0,0" Style="GridBlack8" ConsumeMouse="1" Hidden="1" >
+		<Container Anchor="L,T" Offset="8,4" Size="232,24" >
 			<Label Anchor="L,C" Offset="2,0" String="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_TITLE" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-			<Image Anchor="R,C" Offset="74,0" Size="24,24" Texture="SnowvePanelIcons.dds" TextureOffset="0,0" ToolTip="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SPOTS_TT" />
-			<Image Anchor="R,C" Offset="48,0" Size="24,24" Texture="SnowvePanelIcons.dds" TextureOffset="32,0" ToolTip="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_ARROWS_TT" />
+			<Image Anchor="R,C" Offset="82,0" Size="24,24" Texture="SnowvePanelIcons.dds" TextureOffset="0,0" ToolTip="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SPOTS_TT" />
+			<Image Anchor="R,C" Offset="56,0" Size="24,24" Texture="SnowvePanelIcons.dds" TextureOffset="32,0" ToolTip="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_ARROWS_TT" />
 		</Container>
 		<Stack ID="SpotPanelStack" Anchor="L,T" Offset="8,28" StackGrowth="Bottom" Padding="0" />
 	</Grid>

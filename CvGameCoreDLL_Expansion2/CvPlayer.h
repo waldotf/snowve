@@ -325,6 +325,14 @@ public:
 	void ChangeNumTimesOpenedDemographics(int Change);
 	int GetUnitsDamageHealed() const;
 	void ChangeUnitsDamageHealed(int iChange);
+	// Fighting Ability replay graph (ported from skirm): kills, damage and healing weighted by CvUnit::GetFightingValue
+	void ChangeFightingKillValue(int iChange);
+	void ChangeFightingLossValue(int iChange);
+	void ChangeFightingDamageDealt(int iChange);
+	void ChangeFightingDamageTaken(int iChange);
+	void ChangeFightingHealed(int iChange);
+	void RecordFightingCityDamage(const CvCity* pCity, int iDamage, PlayerTypes eAttacker);
+	int GetFightingAbility() const;
 	int GetTurnsStagnated() const;
 	void ChangeTurnsStagnated(int iChange);
 	int GetGoldSpentBuys() const;
@@ -1353,6 +1361,7 @@ public:
 
 	int getBuildingClassCount(BuildingClassTypes eIndex) const;
 	bool isBuildingClassMaxedOut(BuildingClassTypes eIndex, int iExtra = 0) const;
+	int GetBuildingInstancesFromEraTechs(BuildingTypes eBuilding) const;
 	void changeBuildingClassCount(BuildingClassTypes eIndex, int iChange);
 	int getBuildingClassMaking(BuildingClassTypes eIndex) const;
 	void changeBuildingClassMaking(BuildingClassTypes eIndex, int iChange);
@@ -1656,6 +1665,15 @@ public:
 	CvPlayerTrade* GetTrade() const;
 	CvTradeAI* GetTradeAI() const;
 	CvLeagueAI* GetLeagueAI() const;
+
+	// SNOWVE: the sub-object links that no longer point back to this player (0 = all fine), reporting
+	// newly damaged ones to Sentry. eSlot is this player's index in the player array. See CvPlayer.cpp.
+	enum
+	{
+		SUBOBJECT_LINK_ID = 1 << 0,			// GetID() != eSlot
+		SUBOBJECT_LINK_PLAYERTECHS = 1 << 1	// GetPlayerTechs()->GetPlayer() != this
+	};
+	unsigned int CheckSubObjectLinks(PlayerTypes eSlot, bool bFromResearchMessage);
 	CvNotifications* GetNotifications() const;
 	CvDiplomacyRequests* GetDiplomacyRequests() const;
 	bool HasActiveDiplomacyRequests() const;
@@ -1841,6 +1859,11 @@ protected:
 	int m_iNumChops;
 	int m_iNumTimesOpenedDemographics;
 	int m_iUnitsDamageHealed;
+	int m_iFightingKillValue;
+	int m_iFightingLossValue;
+	int m_iFightingDamageDealt;
+	int m_iFightingDamageTaken;
+	int m_iFightingHealed;
 	int m_iTurnsStagnated;
 	int m_iGoldSpentBuys;
 	int m_iGoldSpentUpgrades;

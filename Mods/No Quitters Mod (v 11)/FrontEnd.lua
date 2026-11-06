@@ -16,7 +16,7 @@ local BACKGROUNDS = {
 	"Snowve_Lobby_Castle.dds",
 	"Snowve_Lobby_Dawn.dds",
 	"Snowve_Lobby_Landships.dds",
-	"Snowve_Lobby_Nuked.dds",
+	-- "Snowve_Lobby_Nuked.dds", -- left out on request; the file stays in UI/Backgrounds
 	"Snowve_Lobby_Port.dds",
 	"Snowve_Lobby_Railroad.dds",
 	"Snowve_Lobby_Tanks.dds",

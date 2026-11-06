@@ -15,6 +15,7 @@
 //
 #include "CvGameCoreDLLPCH.h"
 #include <algorithm>
+#include <cwctype>
 #include "CvDLLDatabaseUtility.h"
 #include "CvDllContext.h"
 #include "CvGlobals.h"
@@ -38,6 +39,202 @@
 
 
 #define GAMEPLAYXML_PATH "Gameplay\\XML\\"
+
+
+//------------------------------------------------------------------------------
+// Snowve patch fingerprint, for the lobby patch check (UI/SnowvePatchCheck.lua).
+//
+// A hash of the files in this DLL's own folder (Assets/DLC/snowve) that change what the game runs:
+// every .xml, .lua and .sql, and the .dll files. Two players with the same fingerprint run the same
+// patch, whether or not SNOWVE_VERSION was bumped (a snowve-dev pull, a CI-rebuilt DLL, one edited
+// file). Skipped: folders starting with '.', and the top-level folders listed in
+// SnowveIsSkippedTopDir (DLL source, tests, docs, CI); art (.dds) and everything else.
+// CR bytes are dropped from text files, so a Windows git checkout (core.autocrlf, CRLF) and a
+// GitLab zip (LF) of the same commit hash the same. Paths are hashed lowercased and sorted.
+// Computed once per run (the files can't change under a loaded DLL) and written into Defines by
+// PerformDatabasePostProcessing as SNOWVE_PATCH_FINGERPRINT (16 hex digits),
+// SNOWVE_PATCH_FILES (number of files hashed) and SNOWVE_PATCH_PARTS ("group=6 hex;..." per
+// top-level folder, "root" for the files beside the DLL), so the front end can read them with
+// DB.Query (Game is not there in the front end).
+//------------------------------------------------------------------------------
+extern "C" IMAGE_DOS_HEADER __ImageBase;	// this DLL's own image, to find its folder
+
+namespace
+{
+typedef unsigned __int64 SnowveHash;
+const SnowveHash SNOWVE_FNV_OFFSET = 14695981039346656037ULL;	// FNV-1a 64
+const SnowveHash SNOWVE_FNV_PRIME = 1099511628211ULL;
+
+struct SnowvePatchFingerprint
+{
+	std::string strHash;	// empty if the folder could not be read
+	std::string strParts;
+	int iNumFiles;
+};
+
+void SnowveHashBytes(SnowveHash& h, const unsigned char* p, size_t n)
+{
+	for(size_t i = 0; i < n; ++i)
+	{
+		h ^= p[i];
+		h *= SNOWVE_FNV_PRIME;
+	}
+}
+
+void SnowveHashU64(SnowveHash& h, SnowveHash v)
+{
+	unsigned char a[8];
+	for(int i = 0; i < 8; ++i)
+		a[i] = (unsigned char)(v >> (8 * i));
+	SnowveHashBytes(h, a, 8);
+}
+
+// 0 = not hashed, 1 = text (CR bytes dropped), 2 = binary. szName is lowercase.
+int SnowveFileKind(const std::wstring& szName)
+{
+	const size_t iDot = szName.rfind(L'.');
+	if(iDot == std::wstring::npos)
+		return 0;
+	const std::wstring szExt = szName.substr(iDot);
+	if(szExt == L".xml" || szExt == L".lua" || szExt == L".sql")
+		return 1;
+	if(szExt == L".dll")
+		return 2;
+	return 0;
+}
+
+bool SnowveIsSkippedTopDir(const std::wstring& szName)
+{
+	return szName == L"cvgamecoredll_expansion2" || szName == L"tests" || szName == L"docs"
+	       || szName == L"ci" || szName == L"scripts";
+}
+
+// Appends the lowercase paths (relative to szRoot, '\\'-separated) of every hashed file under szRel.
+void SnowveCollectFiles(const std::wstring& szRoot, const std::wstring& szRel, std::vector<std::wstring>& aFiles)
+{
+	WIN32_FIND_DATAW kFind;
+	HANDLE hFind = FindFirstFileW((szRoot + szRel + L"*").c_str(), &kFind);
+	if(hFind == INVALID_HANDLE_VALUE)
+		return;
+	do
+	{
+		std::wstring szName(kFind.cFileName);
+		if(szName.empty() || szName[0] == L'.')
+			continue;
+		for(size_t i = 0; i < szName.size(); ++i)
+			szName[i] = (wchar_t)towlower(szName[i]);
+		if(kFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+		{
+			if(kFind.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT)
+				continue;	// a junction could loop
+			if(szRel.empty() && SnowveIsSkippedTopDir(szName))
+				continue;
+			SnowveCollectFiles(szRoot, szRel + szName + L"\\", aFiles);
+		}
+		else if(SnowveFileKind(szName) != 0)
+		{
+			aFiles.push_back(szRel + szName);
+		}
+	}
+	while(FindNextFileW(hFind, &kFind));
+	FindClose(hFind);
+}
+
+bool SnowveHashFile(const std::wstring& szPath, bool bText, SnowveHash& h)
+{
+	HANDLE hFile = CreateFileW(szPath.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+	                           NULL, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, NULL);
+	if(hFile == INVALID_HANDLE_VALUE)
+		return false;
+	h = SNOWVE_FNV_OFFSET;
+	std::vector<unsigned char> aBuffer(1 << 16);
+	DWORD uiRead = 0;
+	while(ReadFile(hFile, &aBuffer[0], (DWORD)aBuffer.size(), &uiRead, NULL) && uiRead > 0)
+	{
+		for(DWORD i = 0; i < uiRead; ++i)
+		{
+			const unsigned char c = aBuffer[i];
+			if(bText && c == '\r')
+				continue;
+			h ^= c;
+			h *= SNOWVE_FNV_PRIME;
+		}
+	}
+	CloseHandle(hFile);
+	return true;
+}
+
+std::string SnowveToUtf8(const std::wstring& sz)
+{
+	if(sz.empty())
+		return std::string();
+	const int iLen = WideCharToMultiByte(CP_UTF8, 0, sz.c_str(), (int)sz.size(), NULL, 0, NULL, NULL);
+	if(iLen <= 0)
+		return std::string();
+	std::string szOut(iLen, '\0');
+	WideCharToMultiByte(CP_UTF8, 0, sz.c_str(), (int)sz.size(), &szOut[0], iLen, NULL, NULL);
+	return szOut;
+}
+
+const SnowvePatchFingerprint& GetSnowvePatchFingerprint()
+{
+	static bool s_bDone = false;
+	static SnowvePatchFingerprint s_kFingerprint;
+	if(s_bDone)
+		return s_kFingerprint;
+	s_bDone = true;
+	s_kFingerprint.iNumFiles = 0;
+
+	wchar_t szModule[MAX_PATH * 4];
+	const DWORD uiLen = GetModuleFileNameW((HMODULE)&__ImageBase, szModule, sizeof(szModule) / sizeof(szModule[0]));
+	if(uiLen == 0 || uiLen >= sizeof(szModule) / sizeof(szModule[0]))
+		return s_kFingerprint;
+	std::wstring szRoot(szModule, uiLen);
+	const size_t iSlash = szRoot.find_last_of(L"\\/");
+	if(iSlash == std::wstring::npos)
+		return s_kFingerprint;
+	szRoot.erase(iSlash + 1);
+
+	std::vector<std::wstring> aFiles;
+	SnowveCollectFiles(szRoot, L"", aFiles);
+	std::sort(aFiles.begin(), aFiles.end());
+	if(aFiles.empty())
+		return s_kFingerprint;
+
+	SnowveHash hAll = SNOWVE_FNV_OFFSET;
+	std::map<std::string, SnowveHash> kParts;
+	for(size_t i = 0; i < aFiles.size(); ++i)
+	{
+		SnowveHash hFile;
+		if(!SnowveHashFile(szRoot + aFiles[i], SnowveFileKind(aFiles[i]) == 1, hFile))
+			continue;
+		const std::string szPath = SnowveToUtf8(aFiles[i]);
+		const size_t iSep = szPath.find('\\');
+		const std::string szGroup = (iSep == std::string::npos) ? std::string("root") : szPath.substr(0, iSep);
+		std::map<std::string, SnowveHash>::iterator it = kParts.find(szGroup);
+		if(it == kParts.end())
+			it = kParts.insert(std::make_pair(szGroup, SNOWVE_FNV_OFFSET)).first;
+
+		SnowveHashBytes(hAll, (const unsigned char*)szPath.c_str(), szPath.size() + 1);
+		SnowveHashU64(hAll, hFile);
+		SnowveHashBytes(it->second, (const unsigned char*)szPath.c_str(), szPath.size() + 1);
+		SnowveHashU64(it->second, hFile);
+		++s_kFingerprint.iNumFiles;
+	}
+
+	char szHex[32];
+	sprintf_s(szHex, "%016I64x", hAll);
+	s_kFingerprint.strHash = szHex;
+	for(std::map<std::string, SnowveHash>::const_iterator it = kParts.begin(); it != kParts.end(); ++it)
+	{
+		sprintf_s(szHex, "%06x", (unsigned int)(it->second & 0xFFFFFF));
+		if(!s_kFingerprint.strParts.empty())
+			s_kFingerprint.strParts += ";";
+		s_kFingerprint.strParts += it->first + "=" + szHex;
+	}
+	return s_kFingerprint;
+}
+}
 
 
 //Just a quick utility function to save from writing lots of verbose code.
@@ -265,6 +462,30 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 		InsertGameDefine(kInsertDefine, "CITY_HOME_PLOT", CITY_HOME_PLOT);
 		InsertGameDefine(kInsertDefine, "CITY_PLOTS_RADIUS", CITY_PLOTS_RADIUS);
 		InsertGameDefine(kInsertDefine, "CITY_PLOTS_DIAMETER", CITY_PLOTS_DIAMETER);
+	}
+
+	// Snowve patch check: the fingerprint of this DLC folder's files (see GetSnowvePatchFingerprint).
+	{
+		cvStopWatch kPerfTest("SnowvePatchFingerprint", "xml-perf.log");
+		const SnowvePatchFingerprint& kFingerprint = GetSnowvePatchFingerprint();
+		Database::Results kInsertPatch;
+		if(!kFingerprint.strHash.empty() && db->Execute(kInsertPatch, "INSERT OR REPLACE INTO Defines(Name, Value) VALUES(?, ?);"))
+		{
+			kInsertPatch.Bind(1, "SNOWVE_PATCH_FINGERPRINT");
+			kInsertPatch.Bind(2, kFingerprint.strHash.c_str());
+			kInsertPatch.Execute();
+			kInsertPatch.Reset();
+			kInsertPatch.Bind(1, "SNOWVE_PATCH_PARTS");
+			kInsertPatch.Bind(2, kFingerprint.strParts.c_str());
+			kInsertPatch.Execute();
+			kInsertPatch.Reset();
+			InsertGameDefine(kInsertPatch, "SNOWVE_PATCH_FILES", kFingerprint.iNumFiles);
+			LogMsg("Snowve patch fingerprint %s (%d files): %s", kFingerprint.strHash.c_str(), kFingerprint.iNumFiles, kFingerprint.strParts.c_str());
+		}
+		else
+		{
+			LogMsg("Snowve patch fingerprint unavailable: the lobby patch check falls back to SNOWVE_VERSION");
+		}
 	}
 
 	db->EndTransaction();

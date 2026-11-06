@@ -874,6 +874,22 @@ function GetYieldTooltip(pCity, iYieldType, iBase, iTotal, strIconString, strMod
 			strYieldBreakdown = strYieldBreakdown .. "[NEWLINE]";
 		end
 	end
+	-- Snowve: Han's road connection yields, same rules as above
+	if (iYieldType ~= YieldTypes.YIELD_CULTURE and pCity.GetRoadConnectionTraitYield ~= nil) then
+		local iYieldFromRoads = pCity:GetRoadConnectionTraitYield(iYieldType);
+		if (iYieldFromRoads ~= 0) then
+			strYieldBreakdown = strYieldBreakdown .. "[ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_YIELD_FROM_ROAD_CONNECTION", iYieldFromRoads, strIconString);
+			strYieldBreakdown = strYieldBreakdown .. "[NEWLINE]";
+		end
+	end
+	-- Snowve: Croatia's yields in cities following a religion, same rules as above
+	if (iYieldType ~= YieldTypes.YIELD_CULTURE and pCity.GetReligionTraitYield ~= nil) then
+		local iYieldFromReligionTrait = pCity:GetReligionTraitYield(iYieldType);
+		if (iYieldFromReligionTrait ~= 0) then
+			strYieldBreakdown = strYieldBreakdown .. "[ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_YIELD_FROM_RELIGION_TRAIT", iYieldFromReligionTrait, strIconString);
+			strYieldBreakdown = strYieldBreakdown .. "[NEWLINE]";
+		end
+	end
 	
 	if (iYieldType == YieldTypes.YIELD_FOOD) then
 		local iYieldFromTrade = pCity:GetYieldRate(YieldTypes.YIELD_FOOD, false) - pCity:GetYieldRate(YieldTypes.YIELD_FOOD, true);
