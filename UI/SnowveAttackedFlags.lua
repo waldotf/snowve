@@ -7,7 +7,8 @@
 --
 -- Lekmod puts the icon into the unit flag itself. Here the flag files (UnitFlagManager.lua/.xml) are left to EUI or
 -- the base game, so this context draws its own world-anchored icons at the flag positions instead. It is loaded in
--- UI/InGame.xml right after UnitFlagManager, so the icons draw over the flags and under the city banners.
+-- UI/InGame.xml after SelectedUnitContainer (where UnitFlagManager moves the selected unit's flag), so the icons draw
+-- over every flag, the selected one too.
 -- The offsets match the base game's flag layout (UnitFlagManager.lua: flag 64x64 centered on the anchor, z + 35;
 -- garrison and city offsets); EUI places flags in cities a little differently.
 -- Needs Unit:GetNumAttacksMadeThisTurn from the DLL; without it the context does nothing.
@@ -20,7 +21,7 @@ local g_IconIM = InstanceManager:new( "AttackedIcon", "Anchor", Controls.IconCon
 local g_Icons = {}; -- unitID -> instance, for the active player's units
 
 local FLAG_Z = 35;                     -- flags float this high above the unit (CityWorldPositionOffset)
-local ICON_OFFSET = { x = -13, y = 13 }; -- the icon's place on the flag, from the flag's center
+local ICON_OFFSET = { x = -13, y = 16 }; -- the icon's place on the flag, from the flag's center
 local GARRISON_OFFSET = { x = -43, y = -39 };
 local CITY_NON_GARRISON_OFFSET = { x = 45, y = -45 };
 
