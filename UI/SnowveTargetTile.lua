@@ -7,6 +7,7 @@
 --   - the unit list and the Military Overview show a "Dist." column for air units and sort by it
 --     (UI/SnowveTargetDistance.lua, LuaEvents.SnowveTargetTileChanged);
 --   - Tab selects the next plane in strike range that can still attack, in the order of those lists.
+-- Shift+F3 opens the unit list, and closes it again.
 -- Local to this player's screen: nothing is sent over the network, so it cannot desync.
 -- Loaded from UI/InGame.lua.
 -------------------------------------------------
@@ -109,7 +110,20 @@ Events.ActivePlayerTurnStart.Add( function() g_TabLast = nil; end );
 Events.GameplaySetActivePlayer.Add( function() SetTargetTile( nil ); end );
 
 -- Tab (plain, while a tile is tagged): next plane in range. Without a tagged tile Tab is left alone.
+-- Shift+F3: open the unit list, or close it when it is open
+local g_InfoCorner = nil;
+Events.OpenInfoCorner.Add( function( iInfoType ) g_InfoCorner = iInfoType; end );
+
 ContextPtr:SetInputHandler( function( uiMsg, wParam, lParam )
+	if uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_F3 and UIManager:GetShift()
+		and not UIManager:GetAlt() and not UIManager:GetControl() then
+		if g_InfoCorner == InfoCornerID.Units then
+			Events.OpenInfoCorner( InfoCornerID.None );
+		else
+			Events.OpenInfoCorner( InfoCornerID.Units );
+		end
+		return true;
+	end
 	if uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_TAB and g_TargetPlot ~= nil
 		and not UIManager:GetAlt() and not UIManager:GetControl() and not UIManager:GetShift() then
 		TabNextPlane();
