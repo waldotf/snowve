@@ -640,6 +640,20 @@ Controls.ShowSettlePlanPanel:RegisterCheckHandler( function( bIsChecked )
 end );
 
 ----------------------------------------------------------------
+-- Promotion templates checkbox (map options panel): keeps the templates open
+-- (UI/SnowvePromotionTemplates). Same per-machine user data; that context
+-- switches it off at the start of every game and on Alt+T tells us through
+-- LuaEvents.SnowvePromoTemplatesShownChanged.
+----------------------------------------------------------------
+Controls.ShowPromoTemplates:RegisterCheckHandler( function( bIsChecked )
+	g_StreamerUserData.SetValue( "bPromoTemplatesShown", bIsChecked and 1 or 0 );
+	LuaEvents.SnowvePromoTemplatesShownChanged( bIsChecked );
+end );
+LuaEvents.SnowvePromoTemplatesShownChanged.Add( function( bOn )
+	Controls.ShowPromoTemplates:SetCheck( bOn == true );
+end );
+
+----------------------------------------------------------------
 -- Button column beside the minimap, bottom to top: strategic view and map
 -- options (both in the XML stack), then turn timer (only when the turn timer is
 -- on), map info. Every slot above the stack is placed here from
