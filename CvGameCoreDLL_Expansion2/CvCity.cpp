@@ -13875,8 +13875,10 @@ int CvCity::CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType, bool bUseToSati
 		return FFreeList::INVALID_INDEX;
 	}
 
+	CvUnit::SnowveHoldPromotionNotification(); // promotion templates: no notification before the Auto template
 	addProductionExperience(pUnit);
 	thisPlayer.ApplyAutoPromotionTemplate(pUnit); // promotion templates: the Auto template, after the experience
+	pUnit->SnowveEndHoldPromotionNotification();
 
 	CvPlot* pRallyPlot = getRallyPlot();
 	if(pRallyPlot != NULL)
