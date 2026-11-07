@@ -1889,6 +1889,8 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 			pNotifications->Add(NOTIFICATION_CITY_LOST, locString.toUTF8(), locSummary.toUTF8(), pOldCity->getX(), pOldCity->getY(), -1);
 		}
 
+		RecordFightingCityCapture(pOldCity);
+
 		if(!isBarbarian() && !pOldCity->isBarbarian())
 		{
 			int iDefaultCityValue = /*150*/ GC.getWAR_DAMAGE_LEVEL_CITY_WEIGHT();
@@ -9467,7 +9469,8 @@ void CvPlayer::ChangeUnitsDamageHealed(int iChange)
 // Fighting Ability (replay graph, ported from skirm 8.4.3, whose DLL source is not in this repo; the formula was
 // read from its compiled DLL). Every amount is weighted by the unit involved (CvUnit::GetFightingValue): a kill or
 // loss adds the unit's value, damage dealt/taken and healing add 10000 * HP / value. Damage to a city adds
-// 10000 * HP / (50 * its strength value). Barbarians count on neither side.
+// 10000 * HP / (50 * its strength value); conquering one adds 50 * its strength value to kills/losses (snowve's
+// addition, RecordFightingCityCapture). Barbarians count on neither side.
 void CvPlayer::ChangeFightingKillValue(int iChange)
 {
 	m_iFightingKillValue += iChange;
@@ -9506,13 +9509,37 @@ void CvPlayer::RecordFightingCityDamage(const CvCity* pCity, int iDamage, Player
 	ChangeFightingDamageTaken(iWeighted);
 }
 
+/// This player conquered pCity (called from acquireCity before the city changes hands). The city counts as a kill
+/// for this player and a loss for its old owner, worth 50 * its strength value: the same worth damage to it is
+/// weighted by, and on the same scale as a unit's 50 * Cost, so a city is about 15-25 units of its era (strength
+/// value ~1000 early, ~6000+ late, against unit Costs of 40-100 early, ~400 late). Not in skirm. Only conquest;
+/// gifts, trades, annexing and revolts do not count, and barbarians count on neither side.
+void CvPlayer::RecordFightingCityCapture(const CvCity* pCity)
+{
+	if(pCity == NULL || isBarbarian() || pCity->isBarbarian() || pCity->getOwner() == GetID())
+	{
+		return;
+	}
+
+	const int iValue = std::max(1, pCity->getStrengthValue() * 50);
+	ChangeFightingKillValue(iValue);
+	GET_PLAYER(pCity->getOwner()).ChangeFightingLossValue(iValue);
+}
+
 /// -100 to 100: 50% kills vs losses, 30% damage dealt vs taken, 20% healing vs damage taken, each as
-/// 100 * (a - b) / (a + b) (0 while a + b is 0). Integer math rounding toward zero, as skirm's.
+/// 100 * (a - b) / (a + b) (0 while a + b is 0). Integer math rounding toward zero, as skirm's, but in 64 bits:
+/// 100 * a overflows an int past ~21M, which kill values reach in a long war now that cities count (~300k each late).
+static int FightingRatio(int iA, int iB)
+{
+	const long long iSum = (long long)iA + iB;
+	return (iSum > 0) ? (int)(100 * ((long long)iA - iB) / iSum) : 0;
+}
+
 int CvPlayer::GetFightingAbility() const
 {
-	const int iKills = (m_iFightingKillValue + m_iFightingLossValue > 0) ? 100 * (m_iFightingKillValue - m_iFightingLossValue) / (m_iFightingKillValue + m_iFightingLossValue) : 0;
-	const int iDamage = (m_iFightingDamageDealt + m_iFightingDamageTaken > 0) ? 100 * (m_iFightingDamageDealt - m_iFightingDamageTaken) / (m_iFightingDamageDealt + m_iFightingDamageTaken) : 0;
-	const int iHealing = (m_iFightingHealed + m_iFightingDamageTaken > 0) ? 100 * (m_iFightingHealed - m_iFightingDamageTaken) / (m_iFightingHealed + m_iFightingDamageTaken) : 0;
+	const int iKills = FightingRatio(m_iFightingKillValue, m_iFightingLossValue);
+	const int iDamage = FightingRatio(m_iFightingDamageDealt, m_iFightingDamageTaken);
+	const int iHealing = FightingRatio(m_iFightingHealed, m_iFightingDamageTaken);
 	return (50 * iKills + 30 * iDamage + 20 * iHealing) / 100;
 }
 

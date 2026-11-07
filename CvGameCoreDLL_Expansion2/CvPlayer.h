@@ -332,6 +332,7 @@ public:
 	void ChangeFightingDamageTaken(int iChange);
 	void ChangeFightingHealed(int iChange);
 	void RecordFightingCityDamage(const CvCity* pCity, int iDamage, PlayerTypes eAttacker);
+	void RecordFightingCityCapture(const CvCity* pCity);
 	int GetFightingAbility() const;
 	int GetTurnsStagnated() const;
 	void ChangeTurnsStagnated(int iChange);
