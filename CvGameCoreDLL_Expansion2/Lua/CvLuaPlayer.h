@@ -943,6 +943,7 @@ protected:
 	//Espionage Methods
 	static int lGetEspionageCityStatus(lua_State* L);
 	static int lGetNumSpies(lua_State* L);
+	static int lGetPromotionTemplate(lua_State* L);
 	static int lGetNumUnassignedSpies(lua_State* L);
 	static int lGetEspionageSpies(lua_State* L);
 	static int lHasSpyEstablishedSurveillance(lua_State* L);

@@ -944,6 +944,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 
 	Method(GetEspionageCityStatus);
 	Method(GetNumSpies);
+	Method(GetPromotionTemplate);
 	Method(GetNumUnassignedSpies);
 	Method(GetEspionageSpies);
 	Method(HasSpyEstablishedSurveillance);
@@ -10668,6 +10669,18 @@ int CvLuaPlayer::lGetEspionageCityStatus(lua_State* L)
 	}
 
 	return 1;
+}
+//------------------------------------------------------------------------------
+// int, int, int, int, int GetPromotionTemplate(int iCombat, int iSlot): the template's 4 promotion IDs (-1 = empty)
+// and its Auto flag (0/1)
+int CvLuaPlayer::lGetPromotionTemplate(lua_State* L)
+{
+	CvPlayerAI* pkThisPlayer = GetInstance(L);
+	const int iCombat = lua_tointeger(L, 2);
+	const int iSlot = lua_tointeger(L, 3);
+	for (int iField = 0; iField < CvPlayer::PROMOTION_TEMPLATE_FIELDS; iField++)
+		lua_pushinteger(L, pkThisPlayer->GetPromotionTemplateEntry(iCombat, iSlot, iField));
+	return CvPlayer::PROMOTION_TEMPLATE_FIELDS;
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetNumSpies(lua_State* L)

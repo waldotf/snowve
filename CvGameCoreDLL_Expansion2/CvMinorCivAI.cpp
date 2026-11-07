@@ -7577,6 +7577,7 @@ void CvMinorCivAI::DoSpawnUnit(PlayerTypes eMajor)
 				{
 					if(GetPlayer()->getCapitalCity())
 						GetPlayer()->getCapitalCity()->addProductionExperience(pNewUnit);
+					GET_PLAYER(eMajor).ApplyAutoPromotionTemplate(pNewUnit); // promotion templates: the Auto template
 
 					Localization::String strMessage = Localization::Lookup("TXT_KEY_NOTIFICATION_CITY_STATE_UNIT_SPAWN");
 					strMessage << GetPlayer()->getNameKey();

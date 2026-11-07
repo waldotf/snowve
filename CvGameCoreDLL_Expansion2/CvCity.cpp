@@ -13876,6 +13876,7 @@ int CvCity::CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType, bool bUseToSati
 	}
 
 	addProductionExperience(pUnit);
+	thisPlayer.ApplyAutoPromotionTemplate(pUnit); // promotion templates: the Auto template, after the experience
 
 	CvPlot* pRallyPlot = getRallyPlot();
 	if(pRallyPlot != NULL)
