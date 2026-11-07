@@ -144,6 +144,7 @@ end
 ----------------------------------------------------------------
 local g_CombatPromos = {};   -- combat type -> list of promotion rows, in ID order
 local g_OrPrereqs = nil;     -- promotion type -> list of types (any one of them)
+-- Snowve: InstaHeal is set on almost every promotion (every promotion heals), so only the heal promotion itself is skipped
 local function CombatPromotions( combatType )
 	if g_CombatPromos[combatType] ~= nil then
 		return g_CombatPromos[combatType];
@@ -151,7 +152,7 @@ local function CombatPromotions( combatType )
 	local list, seen = {}, {};
 	for row in GameInfo.UnitPromotions_UnitCombats{ UnitCombatType = combatType } do
 		local promo = GameInfo.UnitPromotions[row.PromotionType];
-		if promo ~= nil and not seen[promo.ID] and not promo.CannotBeChosen and not promo.InstaHeal then
+		if promo ~= nil and not seen[promo.ID] and not promo.CannotBeChosen and promo.Type ~= "PROMOTION_INSTA_HEAL" then
 			seen[promo.ID] = true;
 			table.insert( list, promo );
 		end
