@@ -248827,6 +248827,12 @@ Fruitstrike
 			<Type>REPLAYDATASET_NUKEUNITSKILLED</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUKEUNITSKILLED</Description>
 		</Row>
+		<!-- Unemployed citizens (default specialists) in all cities on the turn -->
+		<Row>
+			<ID>110</ID>
+			<Type>REPLAYDATASET_UNEMPLOYEDCITIZENS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_UNEMPLOYEDCITIZENS</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

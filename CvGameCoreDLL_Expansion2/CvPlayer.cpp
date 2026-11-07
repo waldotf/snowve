@@ -27478,6 +27478,15 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_IMPROVEDTILES"), iGameTurn, iImprovedTiles);
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_WORKEDTILES"), iGameTurn, iWorkedTiles);
+
+		// unemployed citizens: default specialists in all cities, puppets included, as they stand when the turn is recorded
+		int iUnemployedCitizens = 0;
+		int iUnemployedCityLoop;
+		for(CvCity* pUnemployedCity = firstCity(&iUnemployedCityLoop); pUnemployedCity != NULL; pUnemployedCity = nextCity(&iUnemployedCityLoop))
+		{
+			iUnemployedCitizens += pUnemployedCity->GetCityCitizens()->GetNumDefaultSpecialists();
+		}
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_UNEMPLOYEDCITIZENS"), iGameTurn, iUnemployedCitizens);
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMBEROFWORKERS"), iGameTurn, iWorkerCount);
 
 

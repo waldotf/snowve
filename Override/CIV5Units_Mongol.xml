@@ -120659,6 +120659,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Units Killed with Nukes
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_UNEMPLOYEDCITIZENS">
+			<Text>
+				Unemployed Citizens
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GREATPEOPLEGROUP">
 			<Text>
 				Great People [ICON_GREAT_PEOPLE]
