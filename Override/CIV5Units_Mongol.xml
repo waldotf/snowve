@@ -116707,6 +116707,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_SUMMARY">
 			<Text>University Science Cost</Text>
 		</Row>
+		<Replace Tag="TXT_KEY_SNOWVE_DISMISS_ALL">
+			<Text>Dismiss all</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_DISMISS_ALL_TT">
+			<Text>Dismiss all notifications except the research and production prompts (Shift+D).</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SNOWVE_UNIT_LIST_DISTANCE">
 			<Text>Dist.</Text>
 		</Replace>
