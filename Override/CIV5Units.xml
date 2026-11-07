@@ -154188,6 +154188,17 @@ Fruitstrike
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<!-- Read by CvGame::InitPlayers. -->
+		<Row>
+			<ID>55</ID>
+			<Type>GAMEOPTION_HIGH_CONTRAST_CIV_COLORS</Type>
+			<Description>TXT_KEY_GAME_OPTION_HIGH_CONTRAST_CIV_COLORS</Description>
+			<Help>TXT_KEY_GAME_OPTION_HIGH_CONTRAST_CIV_COLORS_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">
