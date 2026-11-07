@@ -248789,7 +248789,7 @@ Fruitstrike
 			<Type>REPLAYDATASET_HAPPINESSGROUP</Type>
 			<Description>TXT_KEY_REPLAY_DATA_HAPPINESSGROUP</Description>
 		</Row>
-		<!-- Combat graph: the Replay Viewer picks damage, healing, kills, losses or Fighting Ability in a second pulldown -->
+		<!-- Combat graph: the Replay Viewer picks damage, healing, kills, losses, nukes or Fighting Ability in a second pulldown -->
 		<Row>
 			<ID>103</ID>
 			<Type>REPLAYDATASET_COMBATGROUP</Type>
@@ -248815,6 +248815,17 @@ Fruitstrike
 			<ID>107</ID>
 			<Type>REPLAYDATASET_FIGHTINGABILITY</Type>
 			<Description>TXT_KEY_REPLAY_DATA_FIGHTINGABILITY</Description>
+		</Row>
+		<!-- Nukes, shown in the Combat graph; see CvPlayer::GetNukeDamageDealt / GetNukeUnitsKilled -->
+		<Row>
+			<ID>108</ID>
+			<Type>REPLAYDATASET_NUKEDAMAGEDEALT</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUKEDAMAGEDEALT</Description>
+		</Row>
+		<Row>
+			<ID>109</ID>
+			<Type>REPLAYDATASET_NUKEUNITSKILLED</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUKEUNITSKILLED</Description>
 		</Row>
 	</ReplayDataSets>
 

@@ -64,8 +64,10 @@
 //	 * CvPlayer save version reset for expansion pack 2.
 // Version 19
 //	 * Fighting Ability counters (m_iFightingKillValue ... m_iFightingHealed), appended at the end.
+// Version 20
+//	 * Nuke replay graph counters (m_iNukeDamageDealt, m_iNukeUnitsKilled), appended at the end.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 19;
+const int g_CurrentCvPlayerVersion = 20;
 
 //Simply empty check utility.
 bool isEmpty(const char* szString)
@@ -187,6 +189,8 @@ CvPlayer::CvPlayer() :
 	, m_iFightingDamageDealt(0)
 	, m_iFightingDamageTaken(0)
 	, m_iFightingHealed(0)
+	, m_iNukeDamageDealt(0)
+	, m_iNukeUnitsKilled(0)
 	, m_iTurnsStagnated(0)
 	, m_iGoldSpentBuys(0)
 	, m_iGoldSpentUpgrades(0)
@@ -879,6 +883,8 @@ void CvPlayer::uninit()
 	m_iFightingDamageDealt = 0;
 	m_iFightingDamageTaken = 0;
 	m_iFightingHealed = 0;
+	m_iNukeDamageDealt = 0;
+	m_iNukeUnitsKilled = 0;
 	m_iTurnsStagnated = 0;
 	m_iGoldSpentBuys = 0;
 	m_iGoldSpentUpgrades = 0;
@@ -9541,6 +9547,30 @@ int CvPlayer::GetFightingAbility() const
 	const int iDamage = FightingRatio(m_iFightingDamageDealt, m_iFightingDamageTaken);
 	const int iHealing = FightingRatio(m_iFightingHealed, m_iFightingDamageTaken);
 	return (50 * iKills + 30 * iDamage + 20 * iHealing) / 100;
+}
+
+//	--------------------------------------------------------------------------------
+// Nuke replay graphs, counted in CvUnitCombat::ApplyNuclearExplosionDamage. Damage is HP off units and cities of
+// any other player (all a city has left if the blast destroys it); kills are units with a CombatClass, like
+// REPLAYDATASET_NUMKILLEDUNITS, including those wiped out with a destroyed city. Not population.
+int CvPlayer::GetNukeDamageDealt() const
+{
+	return m_iNukeDamageDealt;
+}
+
+void CvPlayer::ChangeNukeDamageDealt(int iChange)
+{
+	m_iNukeDamageDealt += iChange;
+}
+
+int CvPlayer::GetNukeUnitsKilled() const
+{
+	return m_iNukeUnitsKilled;
+}
+
+void CvPlayer::ChangeNukeUnitsKilled(int iChange)
+{
+	m_iNukeUnitsKilled += iChange;
 }
 
 int CvPlayer::GetTurnsStagnated() const
@@ -24833,6 +24863,12 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iFightingDamageTaken;
 		kStream >> m_iFightingHealed;
 	}
+
+	if(uiVersion >= 20)
+	{
+		kStream >> m_iNukeDamageDealt;
+		kStream >> m_iNukeUnitsKilled;
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -25328,6 +25364,8 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iFightingDamageDealt;
 	kStream << m_iFightingDamageTaken;
 	kStream << m_iFightingHealed;
+	kStream << m_iNukeDamageDealt;
+	kStream << m_iNukeUnitsKilled;
 }
 
 //	--------------------------------------------------------------------------------
@@ -27569,6 +27607,9 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_UNITSDAMAGEHEALED"), iGameTurn, GetUnitsDamageHealed());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FIGHTINGABILITY"), iGameTurn, GetFightingAbility());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUKEDAMAGEDEALT"), iGameTurn, GetNukeDamageDealt());
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUKEUNITSKILLED"), iGameTurn, GetNukeUnitsKilled());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNSSTAGNATED"), iGameTurn, GetTurnsStagnated());
 

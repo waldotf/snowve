@@ -334,6 +334,11 @@ public:
 	void RecordFightingCityDamage(const CvCity* pCity, int iDamage, PlayerTypes eAttacker);
 	void RecordFightingCityCapture(const CvCity* pCity);
 	int GetFightingAbility() const;
+	// Nuke replay graphs: HP this player's nukes took off other players' units and cities, and the military units they killed
+	int GetNukeDamageDealt() const;
+	void ChangeNukeDamageDealt(int iChange);
+	int GetNukeUnitsKilled() const;
+	void ChangeNukeUnitsKilled(int iChange);
 	int GetTurnsStagnated() const;
 	void ChangeTurnsStagnated(int iChange);
 	int GetGoldSpentBuys() const;
@@ -1865,6 +1870,8 @@ protected:
 	int m_iFightingDamageDealt;
 	int m_iFightingDamageTaken;
 	int m_iFightingHealed;
+	int m_iNukeDamageDealt;
+	int m_iNukeUnitsKilled;
 	int m_iTurnsStagnated;
 	int m_iGoldSpentBuys;
 	int m_iGoldSpentUpgrades;

@@ -2087,7 +2087,20 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 
 				// Civilians take nuclear damage the same way military units do and die at 0 HP, instead of dying outright
 				// once the damage reaches NUKE_NON_COMBAT_DEATH_THRESHOLD. A Bomb Shelter's damage reduction covers them too.
-				pkUnit->changeDamage(kEntry.GetDamage(), eAttackerOwner);
+				const int iNukeDamage = pkUnit->changeDamage(kEntry.GetDamage(), eAttackerOwner);
+
+				// Nuke replay graphs: other players' units only
+				if(eAttackerOwner != NO_PLAYER && pkUnit->getOwner() != eAttackerOwner)
+				{
+					if(iNukeDamage > 0)
+					{
+						GET_PLAYER(eAttackerOwner).ChangeNukeDamageDealt(iNukeDamage);
+					}
+					if(pkUnit->isDelayedDeath() && pkUnit->getUnitCombatType() != NO_UNITCOMBAT)
+					{
+						GET_PLAYER(eAttackerOwner).ChangeNukeUnitsKilled(1);
+					}
+				}
 
 				GET_PLAYER(kEntry.GetPlayer()).GetDiplomacyAI()->ChangeNumTimesNuked(pkAttacker->getOwner(), 1);
 			}
@@ -2175,6 +2188,12 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 				if(eAttackerOwner == NO_PLAYER || pkCity->getOwner() != eAttackerOwner)
 					uiOpposingDamageCount++;
 
+				// Nuke replay graph: HP the blast takes off another player's city (all it has left if it is destroyed)
+				if(eAttackerOwner != NO_PLAYER && pkCity->getOwner() != eAttackerOwner)
+				{
+					GET_PLAYER(eAttackerOwner).ChangeNukeDamageDealt(std::max(0, std::min(kEntry.GetFinalDamage(), pkCity->GetMaxHitPoints()) - pkCity->getDamage()));
+				}
+
 				if(kEntry.GetFinalDamage() >= pkCity->GetMaxHitPoints() && !pkCity->IsOriginalCapital())
 				{
 					auto_ptr<ICvCity1> pkDllCity(new CvDllCity(pkCity));
@@ -2199,6 +2218,10 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 							pCityUnitNode = cityUnits.next(pCityUnitNode);
 							if (pCityUnit != NULL && !pCityUnit->isDelayedDeath())
 							{
+								if (eAttackerOwner != NO_PLAYER && pCityUnit->getOwner() != eAttackerOwner && pCityUnit->getUnitCombatType() != NO_UNITCOMBAT)
+								{
+									GET_PLAYER(eAttackerOwner).ChangeNukeUnitsKilled(1);	// nuke replay graph
+								}
 								pCityUnit->kill(false, eAttackerOwner);
 							}
 						}
