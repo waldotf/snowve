@@ -332,7 +332,8 @@ public:
 	void ChangeFightingDamageTaken(int iChange);
 	void ChangeFightingHealed(int iChange);
 	void RecordFightingCityDamage(const CvCity* pCity, int iDamage, PlayerTypes eAttacker);
-	void RecordFightingCityCapture(const CvCity* pCity);
+	int GetFightingUnitValue(PlayerTypes eOther) const;
+	void RecordFightingCityCapture(const CvCity* pCity, int iUnitsTimes1000);
 	int GetFightingAbility() const;
 	// Nuke replay graphs: HP this player's nukes took off other players' units and cities, and the military units they killed
 	int GetNukeDamageDealt() const;
@@ -526,7 +527,7 @@ public:
 	bool CanFaithGiftMinors();
 	void DoReligionOneShots(ReligionTypes eReligion);
 	void DoGreatWorkFromCityConquer(CvCity* pConqueredCity);
-	void DoTechFromCityConquer(CvCity* pConqueredCity);
+	TechTypes DoTechFromCityConquer(CvCity* pConqueredCity);
 
 	// Faith
 	int GetTotalFaithPerTurn() const;

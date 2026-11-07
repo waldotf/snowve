@@ -69,6 +69,12 @@
 //------------------------------------------------------------------------------
 const int g_CurrentCvPlayerVersion = 20;
 
+// Fighting Ability: what a city conquest counts as a kill for the conqueror and a loss for the old owner, in units
+// (CvPlayer::GetFightingUnitValue); see RecordFightingCityCapture
+static const int FIGHTING_CITY_CAPTURE_UNITS = 8;				// taking someone else's city
+static const int FIGHTING_CITY_RECAPTURE_UNITS = 1;				// taking back a city your team founded
+static const int FIGHTING_SPOILS_UNITS_PER_1000_SCIENCE = 3;	// plus this per 1000 Science of a tech taken by Spoils of War
+
 //Simply empty check utility.
 bool isEmpty(const char* szString)
 {
@@ -1895,7 +1901,9 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 			pNotifications->Add(NOTIFICATION_CITY_LOST, locString.toUTF8(), locSummary.toUTF8(), pOldCity->getX(), pOldCity->getY(), -1);
 		}
 
-		RecordFightingCityCapture(pOldCity);
+		// Fighting Ability: 8 units for a capture, 1 for taking back a city your team founded
+		const bool bFightingRecapture = (GET_PLAYER(pOldCity->getOriginalOwner()).getTeam() == getTeam());
+		RecordFightingCityCapture(pOldCity, 1000 * (bFightingRecapture ? FIGHTING_CITY_RECAPTURE_UNITS : FIGHTING_CITY_CAPTURE_UNITS));
 
 		if(!isBarbarian() && !pOldCity->isBarbarian())
 		{
@@ -2038,7 +2046,12 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 		}
 		if (!bTeamHasCaptured && !GET_PLAYER(pOldCity->getOriginalOwner()).isMinorCiv())
 		{
-			DoTechFromCityConquer(pOldCity);
+			const TechTypes eSpoilsTech = DoTechFromCityConquer(pOldCity);
+			if (eSpoilsTech != NO_TECH)
+			{
+				// Fighting Ability: 3 units more per 1000 Science the tech would have cost this team
+				RecordFightingCityCapture(pOldCity, FIGHTING_SPOILS_UNITS_PER_1000_SCIENCE * GET_TEAM(getTeam()).GetTeamTechs()->GetResearchCost(eSpoilsTech));
+			}
 		}
 	//}
 		if (GetPlayerTraits()->IsTechFromCityConquer())
@@ -9475,7 +9488,7 @@ void CvPlayer::ChangeUnitsDamageHealed(int iChange)
 // Fighting Ability (replay graph, ported from skirm 8.4.3, whose DLL source is not in this repo; the formula was
 // read from its compiled DLL). Every amount is weighted by the unit involved (CvUnit::GetFightingValue): a kill or
 // loss adds the unit's value, damage dealt/taken and healing add 10000 * HP / value. Damage to a city adds
-// 10000 * HP / (50 * its strength value); conquering one adds 50 * its strength value to kills/losses (snowve's
+// 10000 * HP / (50 * its strength value); conquering one adds a number of units to kills/losses (snowve's
 // addition, RecordFightingCityCapture). Barbarians count on neither side.
 void CvPlayer::ChangeFightingKillValue(int iChange)
 {
@@ -9515,26 +9528,60 @@ void CvPlayer::RecordFightingCityDamage(const CvCity* pCity, int iDamage, Player
 	ChangeFightingDamageTaken(iWeighted);
 }
 
-/// This player conquered pCity (called from acquireCity before the city changes hands). The city counts as a kill
-/// for this player and a loss for its old owner, worth 50 * its strength value: the same worth damage to it is
-/// weighted by, and on the same scale as a unit's 50 * Cost, so a city is about 15-25 units of its era (strength
-/// value ~1000 early, ~6000+ late, against unit Costs of 40-100 early, ~400 late). Not in skirm. Only conquest;
-/// gifts, trades, annexing and revolts do not count, and barbarians count on neither side.
-void CvPlayer::RecordFightingCityCapture(const CvCity* pCity)
+/// Fighting Ability: what one unit is worth when a city changes hands, the average GetFightingValue of the combat
+/// units this player and eOther own right now (both armies; promotions and the half value at sea included). In
+/// acquireCity the conqueror always has at least the unit that took the city, so the average is never empty.
+int CvPlayer::GetFightingUnitValue(PlayerTypes eOther) const
 {
-	if(pCity == NULL || isBarbarian() || pCity->isBarbarian() || pCity->getOwner() == GetID())
+	long long iTotal = 0;
+	int iCount = 0;
+	for(int iSide = 0; iSide < 2; iSide++)
+	{
+		const PlayerTypes ePlayer = (iSide == 0) ? GetID() : eOther;
+		if(ePlayer == NO_PLAYER || (iSide == 1 && ePlayer == GetID()))
+		{
+			continue;
+		}
+		const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		int iLoop;
+		for(const CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+		{
+			const int iValue = pLoopUnit->IsCombatUnit() ? pLoopUnit->GetFightingValue() : 0;
+			if(iValue > 0)
+			{
+				iTotal += iValue;
+				iCount++;
+			}
+		}
+	}
+	return (iCount > 0) ? (int)(iTotal / iCount) : 0;
+}
+
+/// This player conquered pCity (called from acquireCity before the city changes hands). Counts iUnitsTimes1000 / 1000
+/// units (GetFightingUnitValue) as a kill for this player and a loss for its old owner. acquireCity passes 8 units
+/// for a capture, 1 for taking back a city your team founded, and on a Spoils of War tech another 3 per 1000 Science
+/// the tech would have cost (the FIGHTING_* constants at the top of this file). Not in skirm. Only conquest; gifts,
+/// trades, annexing and revolts do not count, and barbarians count on neither side.
+void CvPlayer::RecordFightingCityCapture(const CvCity* pCity, int iUnitsTimes1000)
+{
+	if(pCity == NULL || iUnitsTimes1000 <= 0 || isBarbarian() || pCity->isBarbarian() || pCity->getOwner() == GetID())
 	{
 		return;
 	}
 
-	const int iValue = std::max(1, pCity->getStrengthValue() * 50);
-	ChangeFightingKillValue(iValue);
-	GET_PLAYER(pCity->getOwner()).ChangeFightingLossValue(iValue);
+	const long long iValue = (long long)GetFightingUnitValue(pCity->getOwner()) * iUnitsTimes1000 / 1000;
+	if(iValue <= 0)
+	{
+		return;
+	}
+	const int iClamped = (int)std::min(iValue, (long long)100000000);	// a sanity cap; real values are under 1M
+	ChangeFightingKillValue(iClamped);
+	GET_PLAYER(pCity->getOwner()).ChangeFightingLossValue(iClamped);
 }
 
 /// -100 to 100: 50% kills vs losses, 30% damage dealt vs taken, 20% healing vs damage taken, each as
 /// 100 * (a - b) / (a + b) (0 while a + b is 0). Integer math rounding toward zero, as skirm's, but in 64 bits:
-/// 100 * a overflows an int past ~21M, which kill values reach in a long war now that cities count (~300k each late).
+/// 100 * a overflows an int past ~21M, which kill values can reach in a long war now that cities count.
 static int FightingRatio(int iA, int iB)
 {
 	const long long iSum = (long long)iA + iB;
@@ -11452,7 +11499,8 @@ void CvPlayer::DoGreatWorkFromCityConquer(CvCity* pConqueredCity)
 
 //	--------------------------------------------------------------------------------
 /// Each a technology from conquering a city
-void CvPlayer::DoTechFromCityConquer(CvCity* pConqueredCity)
+/// Returns the tech taken, NO_TECH if none
+TechTypes CvPlayer::DoTechFromCityConquer(CvCity* pConqueredCity)
 {
 	PlayerTypes eOpponent = pConqueredCity->getOwner();
 	FStaticVector<TechTypes, 128, true, c_eCiv5GameplayDLL> vePossibleTechs;
@@ -11497,8 +11545,10 @@ void CvPlayer::DoTechFromCityConquer(CvCity* pConqueredCity)
 		{
 			GET_TEAM(getTeam()).setHasTech(eFreeTech, true, GetID(), true, true);
 			GET_TEAM(getTeam()).GetTeamTechs()->SetNoTradeTech(eFreeTech, true);
+			return eFreeTech;
 		}
 	}
+	return NO_TECH;
 }
 
 //	--------------------------------------------------------------------------------
