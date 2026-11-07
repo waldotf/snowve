@@ -31,7 +31,7 @@
 						</AlphaAnim>
 					</ShowOnMouseOver>
 				</Button>
-				<Button Anchor="C,C" Size="300,24" Offset="0.-3" String="TXT_KEY_STATUS" ToolTip="TXT_KEY_MO_SORT_STATUS" ID="SortStatus">
+				<Button Anchor="C,C" Size="300,24" Offset="0.-3" String="TXT_KEY_SNOWVE_UNIT_LIST_PROMOTIONS" ToolTip="TXT_KEY_SNOWVE_MO_SORT_PROMOTIONS" ID="SortStatus">
 					<ShowOnMouseOver>
 						<AlphaAnim Anchor="C,C" Offset="0,0" Size="320,27" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1" ID="SortStatusAnim">
 							<Grid Size="320,27" Anchor="C,C" Offset="0,0" Padding="0,0" Style="Grid9FrameTurnsHL" ID="SortStatusHL"/>
@@ -199,6 +199,19 @@
 				<Box Anchor="L,C" Color="255.255.255.0" Offset="0,0" Size="162,24">
                 </Box>
 				<Box Anchor="L,C" Color="255.255.255.0" Offset="0,0" Size="300,24" ID="StatusBox">
+					<!-- Snowve: the promotions the player chose (placed by SnowveShowPromotions); the Status label stays hidden -->
+					<Box ID="PromoBox" Anchor="L,C" Color="255.255.255.0" Offset="4,0" Size="296,32" >
+						<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo1"/>
+						<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo2"/>
+						<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo3"/>
+						<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo4"/>
+						<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo5"/>
+						<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo6"/>
+						<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo7"/>
+						<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo8"/>
+						<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo9"/>
+						<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo10"/>
+					</Box>
 					<Label Anchor="C,C" Hidden="1" ID="Status"/>
 				</Box>
 				<!-- Snowve: distance to the target tile -->

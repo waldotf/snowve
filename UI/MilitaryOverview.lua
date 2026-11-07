@@ -2,11 +2,13 @@
 -- Military
 -- Snowve: copy of the base game's (BNW) MilitaryOverview.lua; EUI ships none. Changes, marked "Snowve":
 -- the target tile "Dist." column, a "Clear tagged tile" button and the "Air units only" filter
--- (UI/SnowveTargetTile.lua, UI/SnowveTargetDistance.lua).
+-- (UI/SnowveTargetTile.lua, UI/SnowveTargetDistance.lua), and the chosen promotions in the Status
+-- column (UI/SnowveUnitPromotions.lua).
 -------------------------------------------------
 include( "IconSupport" );
 include( "InstanceManager" );
 include( "SnowveTargetDistance" );
+include( "SnowveUnitPromotions" ); -- Snowve: promotions column
 
 local m_MilitaryIM = InstanceManager:new( "UnitInstance", "Root", Controls.MilitaryStack );
 local m_CivilianIM = InstanceManager:new( "UnitInstance", "Root", Controls.CivilianStack );
@@ -46,6 +48,7 @@ end
 function ShowDistance( instance, unit, sortEntry )
     local bOn = g_Target ~= nil;
     instance.StatusBox:SetSizeX( bOn and 246 or 300 );
+    instance.PromoBox:SetSizeX( bOn and 242 or 296 );
     instance.DistBox:SetHide( not bOn );
     local iDist, bInRange = SnowveTargetDistance( unit, sortEntry, g_Target );
     SnowveSetDistanceLabel( instance.Dist, iDist, bInRange );
@@ -301,7 +304,17 @@ function BuildUnitList()
         else
             instance.Status:SetText( "" );
         end
-        ShowDistance( instance, unit, sortEntry ); -- Snowve
+        -- Snowve: the Status column shows the chosen promotions instead; the row grows for the icons (instances are
+        -- reused, so always set the size)
+        instance.Status:SetHide( true );
+        ShowDistance( instance, unit, sortEntry ); -- Snowve: before the promotions, it narrows their box
+        sortEntry.promoCount = SnowveShowPromotions( instance, unit );
+        local rowY = 24;
+        if sortEntry.promoCount > 0 then rowY = 32; end
+        instance.StatusBox:SetSizeY( rowY );
+        instance.Root:SetSizeY( rowY );
+        instance.Button:SetSizeY( rowY );
+        instance.SelectionFrame:SetSizeY( rowY );
         
                
 	    local move_denominator = GameDefines["MOVE_DENOMINATOR"];
@@ -379,18 +392,9 @@ function SortFunction( a, b )
 		if( m_SortMode == eName ) then
 			valueA = entryA.DisplayName;
 			valueB = entryB.DisplayName;
-		elseif( m_SortMode == eStatus ) then
-			valueA = entryA.status or "";
-			valueB = entryB.status or "";
-			
-			if(valueA ~= valueB) then
-				if(m_bSortReverse) then
-					return Locale.Compare(valueA, valueB) == -1;
-				else
-					return Locale.Compare(valueA, valueB) == 1;
-				end
-			end
-			
+		elseif( m_SortMode == eStatus ) then -- Snowve: the promotions column, by number of chosen promotions
+			valueA = entryA.promoCount;
+			valueB = entryB.promoCount;
 		elseif( m_SortMode == eMovement ) then
 			valueA = entryA.movement;
 			valueB = entryB.movement;

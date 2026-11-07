@@ -116782,6 +116782,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SNOWVE_UNIT_LIST_DISTANCE_TT">
 			<Text>Distance of your air units to the tagged tile.[NEWLINE]Dimmed: out of strike range.[NEWLINE][NEWLINE]Alt + click a tile to tag it.[NEWLINE]Alt + click it again to clear it.[NEWLINE]Tab selects the next plane in range that can still attack.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_UNIT_LIST_PROMOTIONS">
+			<Text>Promotions</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_MO_SORT_PROMOTIONS">
+			<Text>Sort by number of chosen promotions</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SNOWVE_MO_CLEAR_TARGET">
 			<Text>Clear tagged tile</Text>
 		</Replace>

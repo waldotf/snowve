@@ -7,6 +7,7 @@
 include( "InstanceManager" );
 include( "SupportFunctions" );
 include( "SnowveTargetDistance" );
+include( "SnowveUnitPromotions" ); -- Snowve: promotions column
 local m_MilitaryIM = InstanceManager:new( "UnitInstance", "Root", Controls.MilitaryStack );
 local m_CivilianIM = InstanceManager:new( "UnitInstance", "Root", Controls.CivilianStack );
 
@@ -117,6 +118,7 @@ function ShowDistance( instance, unit, sortEntry )
     local bOn = g_Target ~= nil;
     instance.StatusBox:SetSizeX( bOn and 124 or 160 );
     instance.Status:SetWrapWidth( bOn and 124 or 160 );
+    instance.PromoBox:SetSizeX( bOn and 116 or 152 );
     instance.DistBox:SetHide( not bOn );
     local iDist, bInRange = SnowveTargetDistance( unit, sortEntry, g_Target );
     SnowveSetDistanceLabel( instance.Dist, iDist, bInRange );
@@ -291,17 +293,19 @@ function UpdateDisplay()
 		    instance.Status:SetText( "" );
 	    end
 	    
-	    ShowDistance( instance, unit, sortEntry ); -- Snowve: before the row height, the status may wrap narrower
-	    local statusY = instance.Status:GetSizeY();
-	    statusY = statusY + 10;
-	    --print(statusY);
-	    if(statusY > 24)then
-		   instance.StatusBox:SetSizeY(statusY); 
-		   instance.SelectionFrame:SetSizeY(statusY);
-		   instance.Root:SetSizeY(statusY);
-		   instance.SelectHL:SetSizeY(statusY);
-		   instance.SelectAnim:SetSizeY(statusY);
-        end
+	    -- Snowve: the Status column shows the chosen promotions instead (the status still breaks ties when sorting by
+	    -- name); the row grows for the icons (instances are reused, so always set the size)
+	    instance.Status:SetHide( true );
+	    ShowDistance( instance, unit, sortEntry ); -- Snowve: before the promotions, it narrows their box
+	    sortEntry.promoCount = SnowveShowPromotions( instance, unit );
+	    local rowY = 24;
+	    if sortEntry.promoCount > 0 then rowY = 32; end
+	    instance.StatusBox:SetSizeY(rowY);
+	    instance.SelectionFrame:SetSizeY(rowY);
+	    instance.Root:SetSizeY(rowY);
+	    instance.Button:SetSizeY(rowY);
+	    instance.SelectHL:SetSizeY(rowY);
+	    instance.SelectAnim:SetSizeY(rowY);
 
         local iHealth = 100 - unit:GetDamage()
         if iHealth == 100 then
@@ -382,9 +386,9 @@ function SortFunction( a, b )
             valueD = entryB.status;
             healthA = entryA.unit:GetDamage();
             healthB = entryB.unit:GetDamage();
-		elseif( m_SortMode == eStatus ) then
-			valueA = entryA.status;
-			valueB = entryB.status;
+		elseif( m_SortMode == eStatus ) then -- Snowve: the promotions column, by number of chosen promotions
+			valueA = entryA.promoCount;
+			valueB = entryB.promoCount;
 		else -- health
 			valueA = entryA.unit:GetDamage();
 			valueB = entryB.unit:GetDamage();
