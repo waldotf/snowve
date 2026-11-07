@@ -396,6 +396,7 @@ protected:
 	static int lGetKamikazePercent(lua_State* L);
 
 	static int lIsOutOfAttacks(lua_State* L);
+	static int lGetNumAttacksMadeThisTurn(lua_State* L);
 	static int lSetMadeAttack(lua_State* L);
 	static int lisOutOfInterceptions(lua_State* L);
 	static int lSetMadeInterception(lua_State* L);

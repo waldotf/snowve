@@ -996,6 +996,11 @@ public:
 	void changeDropRange(int iChange);
 
 	bool isOutOfAttacks() const;
+	// Attacks made this turn (Lua: unit flags mark units that attacked and can still move)
+	int GetNumAttacksMadeThisTurn() const
+	{
+		return m_iAttacksMade;
+	}
 	void setMadeAttack(bool bNewValue);
 
 	int GetNumInterceptions() const;

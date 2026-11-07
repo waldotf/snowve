@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Snowve: crossed swords at the flags of your units that attacked this turn and can still move. Logic in SnowveAttackedFlags.lua. -->
+<Context>
+
+	<Instance Name="AttackedIcon" >
+		<WorldAnchor ID="Anchor" >
+			<Label ID="Icon" Anchor="C,C" Offset="-13,13" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="[ICON_WAR]" />
+		</WorldAnchor>
+	</Instance>
+
+	<Container ID="IconContainer" Size="Full,Full" />
+
+</Context>
