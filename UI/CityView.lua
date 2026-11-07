@@ -14,9 +14,10 @@
 -------------------------------------------------
 include( "EUI_utilities" )
 
--- great person points with up to two decimals (trailing zeros dropped)
+-- great person points with up to two decimals (trailing zeros dropped). The game keeps them in hundredths and
+-- cuts off the rest, so the shown value is cut off too, not rounded (the tiny addition guards against float error).
 function SnowveFormatGPPoints( fValue )
-	local s = string.format( "%.2f", fValue );
+	local s = string.format( "%.2f", math.floor( fValue * 100 + 0.000001 ) / 100 );
 	s = s:gsub( "0+$", "" ):gsub( "%.$", "" );
 	return s;
 end
