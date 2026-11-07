@@ -453,7 +453,7 @@ public:
 	bool CheckTradeConnectionWasPlundered(const TradeConnection& kTradeConnection);
 #endif
 
-	static UnitTypes GetTradeUnit (DomainTypes eDomain);
+	static UnitTypes GetTradeUnit (DomainTypes eDomain, PlayerTypes eOwner = NO_PLAYER);
 
 #ifdef AUI_CONSTIFY
 	std::vector<CvString> GetPlotToolTips(CvPlot* pPlot) const;

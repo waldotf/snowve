@@ -7,6 +7,7 @@
 	------------------------------------------------------------------------------------------------------- */
 
 #include "CvGameCoreDLLPCH.h"
+#include "NativeExtraCivs.h"
 #include "CvGlobals.h"
 #include "CvArea.h"
 #include "CvMap.h"
@@ -5045,6 +5046,10 @@ void CvPlayer::doTurn()
 		doTurnPostDiplomacy();
 	}
 
+	NativeCivs::CreativeTurn(*this);
+	NativeCivs::SkyrimTurn(*this);
+	NativeCivs::AssassinTurn(*this);
+	NativeCivs::StonemasonTurn(*this);
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if(pkScriptSystem)
 	{
@@ -8014,6 +8019,10 @@ void CvPlayer::found(int iX, int iY, UnitTypes eSettlerUnit)
 
 #ifdef SKIRM_TRADITION
 	pCity->SetSettlerFoundedOrder(GetNumCitiesFounded());
+	// Legalism: first two founded expansions, independently of when the policy is adopted.
+	if (GetNumCitiesFounded() >= 2 && GetNumCitiesFounded() <= 3 &&
+	    GetPlayerPolicies()->HasPolicy((PolicyTypes)GC.getInfoTypeForString("POLICY_LEGALISM")))
+	    pCity->changePopulation(1);
 #endif
 
 #ifdef SKIRM_TRAIT_FIRST_TWO_EXPAND_CITIES_POPULATION
@@ -8442,7 +8451,7 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 			CvProjectEntry* pkProjectInfo = GC.getProjectInfo(ePrereqProject);
 			if(pkProjectInfo)
 			{
-				if(GET_TEAM(getTeam()).getProjectCount(ePrereqProject) == 0)
+				if(NativeCivs::SpaceRaceProjectCount(GET_TEAM(getTeam()), ePrereqProject) == 0)
 				{
 					GC.getGame().BuildCannotPerformActionHelpText(toolTipSink, "TXT_KEY_NO_ACTION_UNIT_PROJECT_REQUIRED", pkProjectInfo->GetDescription());
 					if(toolTipSink == NULL)
@@ -8952,6 +8961,8 @@ bool CvPlayer::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisibl
 	int iI;
 #endif
 
+	if (!NativeCivs::SimCityCanCreate(GetID(), eProject, bContinue, bTestVisible)) return false;
+
 	// No projects for barbs
 	if(isBarbarian())
 	{
@@ -9073,7 +9084,7 @@ bool CvPlayer::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisibl
 
 		for(iI = 0; iI < GC.getNumProjectInfos(); iI++)
 		{
-			if(GET_TEAM(getTeam()).getProjectCount((ProjectTypes)iI) < pProjectInfo.GetProjectsNeeded(iI))
+			if(NativeCivs::SpaceRaceProjectCount(GET_TEAM(getTeam()), (ProjectTypes)iI) < pProjectInfo.GetProjectsNeeded(iI))
 			{
 				return false;
 			}
@@ -14272,6 +14283,32 @@ int CvPlayer::GetUnhappiness(CvCity* pAssumeCityAnnexed, CvCity* pAssumeCityPupp
 
 //	--------------------------------------------------------------------------------
 /// Used for providing info to the player
+// Per-city, per-building-class trait modifier. Replacements and free buildings count;
+// multiple building types of one class count only once.
+int CvPlayer::GetCityBuildingPopulationUnhappinessModifier(const CvCity* pCity) const
+{
+    if(pCity == NULL || pCity->getOwner() != GetID())
+        return 0;
+    int iTotal = 0;
+    for(int iClass = 0; iClass < GC.getNumBuildingClassInfos(); ++iClass)
+    {
+        const int iModifier = GetPlayerTraits()->GetBuildingClassLocalPopulationUnhappinessModifier((BuildingClassTypes)iClass);
+        if(iModifier == 0)
+            continue;
+        for(int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); ++iBuilding)
+        {
+            const CvBuildingEntry* pInfo = GC.getBuildingInfo((BuildingTypes)iBuilding);
+            if(pInfo != NULL && pInfo->GetBuildingClassType() == iClass
+                && pCity->GetCityBuildings()->GetNumBuilding((BuildingTypes)iBuilding) > 0)
+            {
+                iTotal += iModifier;
+                break;
+            }
+        }
+    }
+    return std::max(-100, iTotal);
+}
+
 int CvPlayer::GetUnhappinessFromCityForUI(CvCity* pCity) const
 {
 	int iNumCitiesUnhappinessTimes100 = 0;
@@ -14314,6 +14351,8 @@ int CvPlayer::GetUnhappinessFromCityForUI(CvCity* pCity) const
 			iPopulationUnhappinessTimes100 *= (100 + GetOccupiedPopulationUnhappinessMod());
 			iPopulationUnhappinessTimes100 /= 100;
 		}
+        iPopulationUnhappinessTimes100 *= 100 + GetCityBuildingPopulationUnhappinessModifier(pCity);
+        iPopulationUnhappinessTimes100 /= 100;
 	}
 	// Normal City
 	else
@@ -14327,6 +14366,8 @@ int CvPlayer::GetUnhappinessFromCityForUI(CvCity* pCity) const
 			iPopulationUnhappinessTimes100 /= 100;
 		}
 
+        iPopulationUnhappinessTimes100 *= 100 + GetCityBuildingPopulationUnhappinessModifier(pCity);
+        iPopulationUnhappinessTimes100 /= 100;
 		iPopulationUnhappinessTimes100 *= (100 + GetUnhappinessMod());
 		iPopulationUnhappinessTimes100 /= 100;
 
@@ -14544,6 +14585,8 @@ int CvPlayer::GetUnhappinessFromCityPopulation(CvCity* pAssumeCityAnnexed, CvCit
 				iUnhappinessFromThisCity /= 100;
 			}
 
+            iUnhappinessFromThisCity *= 100 + GetCityBuildingPopulationUnhappinessModifier(pLoopCity);
+            iUnhappinessFromThisCity /= 100;
 			iUnhappiness += iUnhappinessFromThisCity;
 		}
 	}
@@ -14606,6 +14649,8 @@ int CvPlayer::GetUnhappinessFromPuppetCityPopulation() const
 				iUnhappinessFromThisCity /= 100;
 			}
 
+            iUnhappinessFromThisCity *= 100 + GetCityBuildingPopulationUnhappinessModifier(pLoopCity);
+            iUnhappinessFromThisCity /= 100;
 			iUnhappiness += iUnhappinessFromThisCity;
 		}
 	}
@@ -14682,6 +14727,8 @@ int CvPlayer::GetUnhappinessFromCitySpecialists(CvCity* pAssumeCityAnnexed, CvCi
 				iUnhappinessFromThisCity /= 100;
 			}
 
+            iUnhappinessFromThisCity *= 100 + GetCityBuildingPopulationUnhappinessModifier(pLoopCity);
+            iUnhappinessFromThisCity /= 100;
 			iUnhappiness += iUnhappinessFromThisCity;
 		}
 	}
@@ -14786,6 +14833,8 @@ int CvPlayer::GetUnhappinessFromOccupiedCities(CvCity* pAssumeCityAnnexed, CvCit
 				iUnhappinessFromThisCity /= 100;
 			}
 
+            iUnhappinessFromThisCity *= 100 + GetCityBuildingPopulationUnhappinessModifier(pLoopCity);
+            iUnhappinessFromThisCity /= 100;
 			iUnhappiness += iUnhappinessFromThisCity;
 		}
 	}
@@ -15161,7 +15210,7 @@ void CvPlayer::ChangeWoundedUnitDamageMod(int iChange)
 /// Unit upgrade cost mod
 int CvPlayer::GetUnitUpgradeCostMod() const
 {
-	return m_iUnitUpgradeCostMod;
+	return std::max(GC.getUNIT_UPGRADE_COST_DISCOUNT_MAX(), (int)m_iUnitUpgradeCostMod - (NativeCivs::Civ(GetID(), "CIVILIZATION_POKEMON") ? 33 : 0));
 }
 
 //	--------------------------------------------------------------------------------
@@ -15283,6 +15332,18 @@ void CvPlayer::setHasPolicy(PolicyTypes eIndex, bool bNewValue)
 	{
 		m_pPlayerPolicies->SetPolicy(eIndex, bNewValue);
 		processPolicies(eIndex, bNewValue ? 1 : -1);
+#ifdef SKIRM_TRADITION
+		if (bNewValue && eIndex == GC.getInfoTypeForString("POLICY_LEGALISM"))
+		{
+			int iLoop;
+			for (CvCity* city = firstCity(&iLoop); city; city = nextCity(&iLoop))
+			{
+				const int order = city->GetSettlerFoundedOrder();
+				if (city->getOriginalOwner() == GetID() && order >= 2 && order <= 3)
+					city->changePopulation(1);
+			}
+		}
+#endif
 	}
 }
 
@@ -29780,7 +29841,7 @@ void CvPlayer::ChangeGarrisonedCityRangeStrikeModifier(int iChange)
 /// Cost of purchasing units modified?
 int CvPlayer::GetUnitPurchaseCostModifier() const
 {
-	return m_iUnitPurchaseCostModifier;
+	return m_iUnitPurchaseCostModifier + (NativeCivs::Trait(GetID(), "TRAIT_TRIUMVIRATE") ? -20 : 0);
 }
 
 //	--------------------------------------------------------------------------------

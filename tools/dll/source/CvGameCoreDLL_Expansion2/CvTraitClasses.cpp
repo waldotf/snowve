@@ -639,6 +639,14 @@ int CvTraitEntry::GetCityUnhappinessModifier() const
 }
 
 /// Accessor:: Unhappiness change based on overall population
+int CvTraitEntry::GetBuildingClassLocalPopulationUnhappinessModifier(BuildingClassTypes eBuildingClass) const
+{
+    const int iClass = (int)eBuildingClass;
+    if(iClass < 0 || iClass >= (int)m_vBuildingClassLocalPopulationUnhappinessModifiers.size())
+        return 0;
+    return m_vBuildingClassLocalPopulationUnhappinessModifiers[iClass];
+}
+
 int CvTraitEntry::GetPopulationUnhappinessModifier() const
 {
 	return m_iPopulationUnhappinessModifier;
@@ -2973,6 +2981,28 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 
 	}
 
+    // Database-derived trait data only: no additional serialized player/city state.
+    m_vBuildingClassLocalPopulationUnhappinessModifiers.assign(GC.getNumBuildingClassInfos(), 0);
+    {
+        const std::string strKey("Trait_BuildingClassLocalUnhappinessModifiers");
+        Database::Results* pResults = kUtility.GetResults(strKey);
+        if(pResults == NULL)
+            pResults = kUtility.PrepareResults(strKey,
+                "SELECT BuildingClasses.ID, Modifier FROM Trait_BuildingClassLocalUnhappinessModifiers "
+                "INNER JOIN BuildingClasses ON BuildingClassType = BuildingClasses.Type WHERE TraitType = ?");
+        if(pResults != NULL)
+        {
+            pResults->Bind(1, szTraitType);
+            while(pResults->Step())
+            {
+                const int iClass = pResults->GetInt(0);
+                if(iClass >= 0 && iClass < (int)m_vBuildingClassLocalPopulationUnhappinessModifiers.size())
+                    m_vBuildingClassLocalPopulationUnhappinessModifiers[iClass] += pResults->GetInt(1);
+            }
+            pResults->Reset();
+        }
+    }
+
 	// FreeResourceXCities
 	{
 		// Init vector
@@ -4486,6 +4516,19 @@ void CvPlayerTraits::Reset()
 }
 
 /// Does this player possess a specific trait?
+int CvPlayerTraits::GetBuildingClassLocalPopulationUnhappinessModifier(BuildingClassTypes eBuildingClass) const
+{
+    int iModifier = 0;
+    for(size_t i = 0; i < m_vPotentiallyActiveLeaderTraits.size(); ++i)
+    {
+        const TraitTypes eTrait = m_vPotentiallyActiveLeaderTraits[i];
+        const CvTraitEntry* pTrait = GC.getTraitInfo(eTrait);
+        if(pTrait != NULL && HasTrait(eTrait))
+            iModifier += pTrait->GetBuildingClassLocalPopulationUnhappinessModifier(eBuildingClass);
+    }
+    return iModifier;
+}
+
 bool CvPlayerTraits::HasTrait(TraitTypes eTrait) const
 {
 	CvAssert(m_pPlayer);

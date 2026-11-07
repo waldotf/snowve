@@ -6,6 +6,7 @@
 	All rights reserved. 
 	------------------------------------------------------------------------------------------------------- */
 #include "CvGameCoreDLLPCH.h"
+#include "NativeExtraCivs.h"
 #include "CvNotifications.h"
 #include "CvPlayer.h"
 #include "CvDiplomacyAI.h"
@@ -568,6 +569,8 @@ bool CvNotifications::MayUserDismiss(int iLookupIndex)
 	{
 		if(m_aNotifications[iIndex].m_iLookupIndex == iLookupIndex)
 		{
+			if (NativeCivs::IsAssassinNotification(m_aNotifications[iIndex].m_eNotificationType, m_aNotifications[iIndex].m_iExtraGameData)) return false;
+			if (m_aNotifications[iIndex].m_eNotificationType == NativeCivs::CreativeNotificationType()) return !NativeCivs::CreativePending(GET_PLAYER(m_ePlayer));
 			switch(m_aNotifications[iIndex].m_eNotificationType)
 			{
 			case NOTIFICATION_DIPLO_VOTE:
@@ -647,6 +650,18 @@ bool CvNotifications::GetEndTurnBlockedType(EndTurnBlockingTypes& eBlockingType,
 	{
 		if(!m_aNotifications[iIndex].m_bDismissed)
 		{
+			if (NativeCivs::IsAssassinNotification(m_aNotifications[iIndex].m_eNotificationType, m_aNotifications[iIndex].m_iExtraGameData) && m_aNotifications[iIndex].m_iGameDataIndex != 1 && !IsNotificationExpired(iIndex))
+			{
+				eBlockingType = ENDTURN_BLOCKING_MAYA_LONG_COUNT;
+				iNotificationIndex = m_aNotifications[iIndex].m_iLookupIndex;
+				return true;
+			}
+			if (m_aNotifications[iIndex].m_eNotificationType == NativeCivs::CreativeNotificationType() && !IsNotificationExpired(iIndex))
+			{
+				eBlockingType = ENDTURN_BLOCKING_MAYA_LONG_COUNT;
+				iNotificationIndex = m_aNotifications[iIndex].m_iLookupIndex;
+				return true;
+			}
 			switch(m_aNotifications[iIndex].m_eNotificationType)
 			{
 			case NOTIFICATION_CITY_RANGE_ATTACK:
@@ -832,6 +847,34 @@ bool CvNotifications::IsNotificationDismissed(int iZeroBasedIndex)
 
 void CvNotifications::Activate(Notification& notification)
 {
+	if (NativeCivs::IsAssassinNotification(notification.m_eNotificationType, notification.m_iExtraGameData))
+	{
+		if (m_ePlayer == GC.getGame().getActivePlayer() && !NativeCivs::AssassinNotificationExpired(m_ePlayer, notification.m_iX, notification.m_iY))
+		{
+			// UI/InGame/InGame.lua opens the city like a banner click; CvGame::CanOpenCityScreen allows it
+			ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+			if (pkScriptSystem)
+			{
+				CvLuaArgsHandle args;
+				args->Push(notification.m_iX);
+				args->Push(notification.m_iY);
+				bool bResult;
+				LuaSupport::CallHook(pkScriptSystem, "SkirmAssassinOpenCity", args.get(), bResult);
+			}
+			// Blocks only until first opened, then stays so the city can be reopened until the sight ends; notifications are local to this machine
+			notification.m_iGameDataIndex = 1;
+		}
+		return;
+	}
+	if (notification.m_eNotificationType == NativeCivs::CreativeNotificationType())
+	{
+		if (NativeCivs::CreativePending(GET_PLAYER(m_ePlayer)) && notification.m_iExtraGameData == GC.getGame().getGameTurn())
+		{
+			CvPopupInfo popup(BUTTONPOPUP_CHOOSE_MAYA_BONUS, m_ePlayer, 1296257618, notification.m_iExtraGameData);
+			GC.GetEngineUserInterface()->AddPopup(popup);
+		}
+		return;
+	}
 	GC.GetEngineUserInterface()->ActivateNotification(notification.m_iLookupIndex, notification.m_eNotificationType, notification.m_strMessage, notification.m_iX, notification.m_iY, notification.m_iGameDataIndex, notification.m_iExtraGameData, m_ePlayer);
 
 	gDLL->GameplayMinimapNotification(notification.m_iX, notification.m_iY, notification.m_iLookupIndex+1);	// The index is used to uniquely identify each flashing dot on the minimap. We're adding 1 since the selected unit is always 0. It ain't pretty, but it'll work
@@ -1497,6 +1540,10 @@ bool CvNotifications::IsNotificationRedundant(Notification& notification)
 
 bool CvNotifications::IsNotificationExpired(int iIndex)
 {
+	if (NativeCivs::IsAssassinNotification(m_aNotifications[iIndex].m_eNotificationType, m_aNotifications[iIndex].m_iExtraGameData))
+		return NativeCivs::AssassinNotificationExpired(m_ePlayer, m_aNotifications[iIndex].m_iX, m_aNotifications[iIndex].m_iY);
+	if (m_aNotifications[iIndex].m_eNotificationType == NativeCivs::CreativeNotificationType())
+		return m_aNotifications[iIndex].m_iExtraGameData != GC.getGame().getGameTurn() || !NativeCivs::CreativePending(GET_PLAYER(m_ePlayer));
 	switch(m_aNotifications[iIndex].m_eNotificationType)
 	{
 	case NOTIFICATION_BUY_TILE:
@@ -1879,6 +1926,7 @@ bool CvNotifications::IsNotificationExpired(int iIndex)
 //	---------------------------------------------------------------------------
 bool CvNotifications::IsNotificationTypeEndOfTurnExpired(NotificationTypes eNotificationType, int iForSpecificEntry /*= -1*/)
 {
+	if (eNotificationType == NativeCivs::CreativeNotificationType()) return false;
 	switch(eNotificationType)
 	{
 	case NOTIFICATION_POLICY:

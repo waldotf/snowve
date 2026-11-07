@@ -594,6 +594,7 @@ public:
 	int GetUnhappiness(CvCity* pAssumeCityAnnexed = NULL, CvCity* pAssumeCityPuppeted = NULL) const;
 
 	int GetUnhappinessFromCityForUI(CvCity* pCity) const;
+	int GetCityBuildingPopulationUnhappinessModifier(const CvCity* pCity) const;
 
 	int GetUnhappinessFromCityCount(CvCity* pAssumeCityAnnexed = NULL, CvCity* pAssumeCityPuppeted = NULL) const;
 	int GetUnhappinessFromCapturedCityCount(CvCity* pAssumeCityAnnexed = NULL, CvCity* pAssumeCityPuppeted = NULL) const;

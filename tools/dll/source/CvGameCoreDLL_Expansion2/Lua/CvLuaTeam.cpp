@@ -13,6 +13,7 @@
 //!
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 #include <CvGameCoreDLLPCH.h>
+#include "../NativeCivs.h"
 #include "CvLuaSupport.h"
 #include "CvLuaTeam.h"
 #include "CvLuaTeamTech.h"
@@ -1028,7 +1029,9 @@ int CvLuaTeam::lChangeRouteChange(lua_State* L)
 //int getProjectCount(ProjectTypes eIndex);
 int CvLuaTeam::lGetProjectCount(lua_State* L)
 {
-	return BasicLuaMethod(L, &CvTeam::getProjectCount);
+	CvTeam* pkTeam = GetInstance(L);
+	lua_pushinteger(L, NativeCivs::SpaceRaceProjectCount(*pkTeam, (ProjectTypes)lua_tointeger(L, 2)));
+	return 1;
 }
 
 //------------------------------------------------------------------------------

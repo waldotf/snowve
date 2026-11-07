@@ -77,6 +77,7 @@ public:
 	int GetMaxPlayerBuildingProductionModifier() const;
 	int GetCityUnhappinessModifier() const;
 	int GetPopulationUnhappinessModifier() const;
+	int GetBuildingClassLocalPopulationUnhappinessModifier(BuildingClassTypes eBuildingClass) const;
 	int GetCityStateBonusModifier() const;
 	int GetCityStateFriendshipModifier() const;
 	int GetCityStateCombatModifier() const;
@@ -709,6 +710,7 @@ protected:
 #ifdef SKIRM_TRAIT_FIRST_TWO_EXPAND_CITIES_POPULATION
 	int m_iFirstTwoExpandCitiesPopulation;
 #endif
+	std::vector<int> m_vBuildingClassLocalPopulationUnhappinessModifiers;
 	int* m_paiYieldModifier;
 	int* m_piStrategicResourceQuantityModifier;
 	int* m_piResourceQuantityModifiers;
@@ -846,6 +848,7 @@ public:
 
 	// Accessor functions
 	bool HasTrait(TraitTypes eTrait) const;
+	int GetBuildingClassLocalPopulationUnhappinessModifier(BuildingClassTypes eBuildingClass) const;
 #ifdef SKIRM_RANDOM_UA
 	TraitTypes GetRandomGrantedTrait() const;
 	UnitClassTypes GetRandomGrantedUUClass() const;

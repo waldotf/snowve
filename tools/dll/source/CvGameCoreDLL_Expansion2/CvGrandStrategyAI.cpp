@@ -6,6 +6,7 @@
 	All rights reserved. 
 	------------------------------------------------------------------------------------------------------- */
 #include "CvGameCoreDLLPCH.h"
+#include "NativeCivs.h"
 #include "CvGrandStrategyAI.h"
 #include "CvEconomicAI.h"
 #include "CvCitySpecializationAI.h"
@@ -805,7 +806,7 @@ int CvGrandStrategyAI::GetSpaceshipPriority()
 	ProjectTypes eApolloProgram = (ProjectTypes) GC.getInfoTypeForString("PROJECT_APOLLO_PROGRAM", true);
 	if(eApolloProgram != NO_PROJECT)
 	{
-		if(GET_TEAM(m_pPlayer->getTeam()).getProjectCount(eApolloProgram) > 0)
+		if(NativeCivs::SpaceRaceProjectCount(GET_TEAM(m_pPlayer->getTeam()), eApolloProgram) > 0)
 		{
 			iPriority += /*150*/ GC.getAI_GS_SS_HAS_APOLLO_PROGRAM();
 		}
@@ -1219,7 +1220,7 @@ int CvGrandStrategyAI::GetGuessOtherPlayerSpaceshipPriority(PlayerTypes ePlayer,
 	ProjectTypes eApolloProgram = (ProjectTypes) GC.getInfoTypeForString("PROJECT_APOLLO_PROGRAM", true);
 	if(eApolloProgram != NO_PROJECT)
 	{
-		if(GET_TEAM(eTeam).getProjectCount(eApolloProgram) > 0)
+		if(NativeCivs::SpaceRaceProjectCount(GET_TEAM(eTeam), eApolloProgram) > 0)
 		{
 			return /*150*/ GC.getAI_GS_SS_HAS_APOLLO_PROGRAM();
 		}

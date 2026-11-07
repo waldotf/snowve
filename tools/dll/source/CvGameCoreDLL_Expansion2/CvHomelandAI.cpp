@@ -6,6 +6,7 @@
 	All rights reserved. 
 	------------------------------------------------------------------------------------------------------- */
 #include "CvGameCoreDLLPCH.h"
+#include "NativeCivs.h"
 #include "FFastVector.h"
 #include "CvGameCoreUtils.h"
 #include "CvHomelandAI.h"
@@ -4006,7 +4007,7 @@ void CvHomelandAI::ExecuteGeneralMoves()
 	ProjectTypes eApolloProgram = (ProjectTypes) GC.getSPACE_RACE_TRIGGER_PROJECT();
 	if(eApolloProgram != NO_PROJECT)
 	{
-		if(GET_TEAM(m_pPlayer->getTeam()).getProjectCount(eApolloProgram) > 0)
+		if(NativeCivs::SpaceRaceProjectCount(GET_TEAM(m_pPlayer->getTeam()), eApolloProgram) > 0)
 		{
 			bHaveApolloInCapital = true;
 		}
@@ -4211,7 +4212,7 @@ void CvHomelandAI::ExecuteAdmiralMoves()
 	ProjectTypes eApolloProgram = (ProjectTypes) GC.getSPACE_RACE_TRIGGER_PROJECT();
 	if(eApolloProgram != NO_PROJECT)
 	{
-		if(GET_TEAM(m_pPlayer->getTeam()).getProjectCount(eApolloProgram) > 0)
+		if(NativeCivs::SpaceRaceProjectCount(GET_TEAM(m_pPlayer->getTeam()), eApolloProgram) > 0)
 		{
 			bHaveApolloInCapital = true;
 		}

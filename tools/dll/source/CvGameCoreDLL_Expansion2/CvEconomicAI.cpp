@@ -7,6 +7,7 @@
 	------------------------------------------------------------------------------------------------------- */
 
 #include "CvGameCoreDLLPCH.h"
+#include "NativeCivs.h"
 #include "CvEconomicAI.h"
 #include "ICvDLLUserInterface.h"
 #include "CvGameCoreUtils.h"
@@ -4144,7 +4145,7 @@ bool EconomicAIHelpers::IsTestStrategy_GS_SpaceshipHomestretch(CvPlayer* pPlayer
 	ProjectTypes eApolloProgram = (ProjectTypes) GC.getInfoTypeForString("PROJECT_APOLLO_PROGRAM", true);
 	if(eApolloProgram != NO_PROJECT)
 	{
-		if(GET_TEAM(pPlayer->getTeam()).getProjectCount(eApolloProgram) > 0)
+		if(NativeCivs::SpaceRaceProjectCount(GET_TEAM(pPlayer->getTeam()), eApolloProgram) > 0)
 		{
 			return true;
 		}

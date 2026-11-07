@@ -7,6 +7,7 @@
 	------------------------------------------------------------------------------------------------------- */
 
 #include "CvGameCoreDLLPCH.h"
+#include "NativeCivs.h"
 #include "CvGameCoreUtils.h"
 #ifdef SKIRM_GAME_SNAPSHOT_UPLOAD
 #include "CvSkirmSnapshotTracker.h"
@@ -5855,6 +5856,10 @@ bool CvGame::CanOpenCityScreen(PlayerTypes eOpener, CvCity* pCity)
 		return false;
 	}
 #endif
+	if (NativeCivs::AssassinCanOpenCity(eOpener, pCity))
+	{
+		return true;
+	}
 #ifdef SKIRM_CONTROLCHANGES
 	if (GET_PLAYER(eOpener).getTeam() == pCity->getTeam())
 	{

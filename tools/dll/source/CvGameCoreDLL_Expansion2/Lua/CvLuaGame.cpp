@@ -51,8 +51,31 @@ CvGame* CvLuaGame::GetInstance(lua_State* L, int idx)
 	return &GC.getGame();
 }
 //------------------------------------------------------------------------------
+#include "../NativeExtraCivs.h"
+
+static int NativeMinecraftState(lua_State* L)
+{
+	lua_pushinteger(L, NativeCivs::CreativeStateValue((PlayerTypes)lua_tointeger(L, 1), (int)lua_tointeger(L, 2)));
+	return 1;
+}
+
+static int NativeCreativeNotificationType(lua_State* L)
+{
+	lua_pushinteger(L, (int)NativeCivs::CreativeNotificationType());
+	return 1;
+}
+
+static int NativeCivRulesVersion(lua_State* L)
+{
+	lua_pushinteger(L, 1);
+	return 1;
+}
+
 void CvLuaGame::RegisterMembers(lua_State* L)
 {
+	RegisterMethod(L, NativeCivRulesVersion, "GetNativeCivRulesVersion");
+	RegisterMethod(L, NativeMinecraftState, "GetNativeMinecraftState");
+	RegisterMethod(L, NativeCreativeNotificationType, "GetNativeCreativeNotificationType");
 	Method(CanHandleAction);
 	Method(HandleAction);
 	Method(UpdateScore);

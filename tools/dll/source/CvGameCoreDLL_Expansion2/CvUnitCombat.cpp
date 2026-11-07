@@ -6,6 +6,7 @@
 	All rights reserved. 
 	------------------------------------------------------------------------------------------------------- */
 #include "CvGameCoreDLLPCH.h"
+#include "NativeCivs.h"
 #include "CvUnit.h"
 #include "CvUnitCombat.h"
 #include "CvUnitMission.h"
@@ -221,6 +222,8 @@ void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender
 
 		int iAttackerDamageInflicted = kAttacker.getCombatDamage(iAttackerStrength, iDefenderStrength, kAttacker.getDamage(), /*bIncludeRand*/ false, /*bAttackerIsCity*/ false, /*bDefenderIsCity*/ false);
 		int iDefenderDamageInflicted = pkDefender->getCombatDamage(iDefenderStrength, iAttackerStrength, pkDefender->getDamage(), /*bIncludeRand*/ false, /*bAttackerIsCity*/ false, /*bDefenderIsCity*/ false);
+		iAttackerDamageInflicted = NativeCivs::AssassinDamage(&kAttacker, pkDefender, iAttackerDamageInflicted);
+		iDefenderDamageInflicted = NativeCivs::AssassinDamage(pkDefender, &kAttacker, iDefenderDamageInflicted);
 
 		if(kAttacker.getDomainType() == DOMAIN_AIR && pkDefender->getDomainType() != DOMAIN_AIR)
 		{
@@ -374,6 +377,7 @@ void CvUnitCombat::ResolveMeleeCombat(const CvCombatInfo& kCombatInfo, uint uiPa
 
 		pkDefender->changeDamage(iAttackerDamageInflicted, pkAttacker->getOwner());
 		iAttackerDamageDelta = pkAttacker->changeDamage(iDefenderDamageInflicted, pkDefender->getOwner(), -1.f);		// Signal that we don't want the popup text.  It will be added later when the unit is at its final location
+		NativeCivs::CombatDeaths(pkAttacker, pkDefender);
 
 		// Update experience for both sides.
 		pkDefender->changeExperience(
@@ -574,7 +578,7 @@ void CvUnitCombat::ResolveMeleeCombat(const CvCombatInfo& kCombatInfo, uint uiPa
 				if (pkAttacker->IsCanHeavyCharge() && !pkDefender->isDelayedDeath() && bAttackerDidMoreDamage)
 #endif
 				{
-					pkDefender->DoFallBackFromMelee(*pkAttacker);
+					if (pkDefender->DoFallBackFromMelee(*pkAttacker)) NativeCivs::FellBack(pkAttacker);
 				}
 
 				bool bCanAdvance = kCombatInfo.getAttackerAdvances() && pkTargetPlot->getNumVisibleEnemyDefenders(pkAttacker) == 0;
@@ -1030,6 +1034,7 @@ void CvUnitCombat::ResolveRangedUnitVsCombat(const CvCombatInfo& kCombatInfo, ui
 #ifdef DEL_RANGED_COUNTERATTACKS
 					pkDefender->changeDamage(iDamage, pkAttacker->getOwner());
 					pkAttacker->changeDamage(iDamageToAttacker, pkDefender->getOwner());
+					NativeCivs::CombatDeaths(pkAttacker, pkDefender);
 
 					pkDefender->changeExperience(
 						kCombatInfo.getExperience(BATTLE_UNIT_DEFENDER),
@@ -1144,6 +1149,7 @@ void CvUnitCombat::ResolveRangedUnitVsCombat(const CvCombatInfo& kCombatInfo, ui
 #ifndef DEL_RANGED_COUNTERATTACKS
 					//set damage but don't update entity damage visibility
 					pkDefender->changeDamage(iDamage, pkAttacker->getOwner());
+					NativeCivs::CombatDeaths(pkAttacker, pkDefender);
 
 					// Update experience
 					pkDefender->changeExperience(

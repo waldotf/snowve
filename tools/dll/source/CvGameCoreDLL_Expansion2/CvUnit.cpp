@@ -7,6 +7,7 @@
 	------------------------------------------------------------------------------------------------------- */
 
 #include "CvGameCoreDLLPCH.h"
+#include "NativeExtraCivs.h"
 #include "CvUnit.h"
 #include "CvArea.h"
 #include "CvPlot.h"
@@ -1001,6 +1002,8 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 		LuaSupport::CallHook(pkScriptSystem, "UnitCreated", args.get(), bResult);
 	}
 
+	NativeCivs::SteveCreated(this);
+
 	if(bSetupGraphical)
 		setupGraphical();
 
@@ -1584,6 +1587,8 @@ void CvUnit::convert(CvUnit* pUnit, bool bIsUpgrade)
 	int iOurModifier = std::max(1, 100 + GET_PLAYER(getOwner()).getLevelExperienceModifier());
 	setExperience(std::max(0, (pUnit->getExperience() * iOurModifier) / iOldModifier));
 
+	NativeCivs::Converted(this);
+	NativeCivs::SteveOwner(this);
 	setName(pUnit->getNameNoDesc());
 	setLeaderUnitType(pUnit->getLeaderUnitType());
 	ChangeNumGoodyHutsPopped(pUnit->GetNumGoodyHutsPopped());
@@ -1780,6 +1785,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 		}
 	}
 
+	NativeCivs::Lost(this, ePlayer);
 	if (pkScriptSystem) 
 	{
 		CvLuaArgsHandle args;
@@ -8696,6 +8702,8 @@ bool CvUnit::pillage()
 				iHealAmount = min(getDamage(), iHealAmount * 2);
 			}
 #endif
+			if (NativeCivs::Promo(this, "PROMOTION_WALLACHIA_SIEGE_SPECIALTY"))
+				iHealAmount = min(getDamage(), iHealAmount + 15);
 			changeDamage(-iHealAmount);
 		}
 	}
@@ -8765,6 +8773,7 @@ bool CvUnit::found()
 #else
 	kPlayer.found(getX(), getY());
 #endif
+	NativeCivs::SimCityFounded(this, pPlot);
 
 	if(pPlot->isActiveVisible(false))
 	{
@@ -9833,6 +9842,7 @@ int CvUnit::getMaxHurryProduction(CvCity* pCity) const
 //	--------------------------------------------------------------------------------
 int CvUnit::getHurryProduction(const CvPlot* pPlot) const
 {
+	if (getUnitType() == NativeCivs::Id("UNIT_MINECRAFT_STEVE") || getUnitType() == NativeCivs::Id("UNIT_MINECRAFT_STEVE_USED")) return 10;
 	CvCity* pCity;
 	int iProduction;
 
@@ -9869,6 +9879,11 @@ int CvUnit::getHurryProduction(const CvPlot* pPlot) const
 //	--------------------------------------------------------------------------------
 bool CvUnit::canHurry(const CvPlot* pPlot, bool bTestVisible) const
 {
+	if (getUnitType() == NativeCivs::Id("UNIT_MINECRAFT_STEVE") || getUnitType() == NativeCivs::Id("UNIT_MINECRAFT_STEVE_USED"))
+	{
+		const CvCity* city = pPlot ? pPlot->getPlotCity() : NULL;
+		return !isDelayedDeath() && movesLeft() > 0 && NativeCivs::Civ(getOwner(), "CIVILIZATION_MINECRAFT") && city && city->getOwner() == getOwner() && NativeCivs::Building(city, "BUILDING_MINECRAFT_CRAFTING_TABLE") && city->isProduction() && !city->isProductionProcess();
+	}
 	if(isDelayedDeath())
 	{
 		return false;
@@ -11195,6 +11210,8 @@ bool CvUnit::blastTourism()
 bool CvUnit::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible, bool bTestGold) const
 {
 	VALIDATE_OBJECT
+	if (eBuild == NativeCivs::Id("BUILD_MINECRAFT_INSTANT"))
+		return getUnitType() == NativeCivs::Id("UNIT_MINECRAFT_STEVE") && NativeCivs::SteveResourceBuild(this, pPlot) != NO_BUILD;
 	CvAssertMsg(eBuild < GC.getNumBuildInfos() && eBuild >= 0, "Index out of bounds");
 
 #ifdef SKIRM_MERCHANTUPGRADE
@@ -11272,6 +11289,7 @@ bool CvUnit::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible,
 bool CvUnit::build(BuildTypes eBuild)
 {
 	VALIDATE_OBJECT
+	if (eBuild == NativeCivs::Id("BUILD_MINECRAFT_INSTANT")) return NativeCivs::SteveBuild(this);
 	bool bFinished;
 
 	CvAssertMsg(eBuild < GC.getNumBuildInfos(), "Invalid Build");
@@ -12456,7 +12474,7 @@ int CvUnit::baseMoves(DomainTypes eIntoDomain /* = NO_DOMAIN */) const
 #endif
 
 #ifdef AUI_WARNING_FIXES
-	return (m_pUnitInfo->GetMoves() + getExtraMoves() + thisTeam.getExtraMoves(eDomain) + iExtraNavalMoves + iExtraGoldenAgeMoves + iExtraUnitCombatTypeMoves
+	return (m_pUnitInfo->GetMoves() + NativeCivs::LandMoves(this) + getExtraMoves() + thisTeam.getExtraMoves(eDomain) + iExtraNavalMoves + iExtraGoldenAgeMoves + iExtraUnitCombatTypeMoves
 #ifdef SKIRM_RIVERMOVE
 		+ iMoves
 #endif
@@ -12480,7 +12498,7 @@ int CvUnit::baseMoves(DomainTypes eIntoDomain /* = NO_DOMAIN */) const
 #endif
 		);
 #else
-	return (m_pUnitInfo->GetMoves() + getExtraMoves() + thisTeam.getExtraMoves(eDomain) + m_iExtraNavalMoves + iExtraGoldenAgeMoves + iExtraUnitCombatTypeMoves
+	return (m_pUnitInfo->GetMoves() + NativeCivs::LandMoves(this) + getExtraMoves() + thisTeam.getExtraMoves(eDomain) + m_iExtraNavalMoves + iExtraGoldenAgeMoves + iExtraUnitCombatTypeMoves
 #ifdef SKIRM_RIVERMOVE
 		+ iMoves
 #endif
@@ -13158,6 +13176,7 @@ int CvUnit::GetGenericMaxStrengthModifier(const CvUnit* pOtherUnit, const CvPlot
 	int iTempModifier;
 
 	// Generic combat bonus
+	iModifier += NativeCivs::RiverCombat(this, plot());
 	iTempModifier = getExtraCombatPercent();
 	iModifier += iTempModifier;
 
@@ -13493,6 +13512,7 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 	int iModifier = GetGenericMaxStrengthModifier(pDefender, pToPlot, /*bIgnoreFlanking*/ false);
 
 	// Generic Attack bonus
+	iModifier += NativeCivs::PackAttack(this, pFromPlot ? pFromPlot : plot());
 	iTempModifier = getAttackModifier();
 	iModifier += iTempModifier;
 
@@ -13743,6 +13763,7 @@ int CvUnit::GetMaxDefenseStrength(const CvPlot* pInPlot, const CvUnit* pAttacker
 	{
 		// No TERRAIN bonuses for this Unit?
 		iTempModifier = pInPlot->defenseModifier(getTeam(), (pAttacker != NULL) ? pAttacker->ignoreBuildingDefense() : true);
+		iTempModifier -= NativeCivs::FusRoDahTerrain(pAttacker, pInPlot);
 
 		// If we receive normal defensive bonuses OR iTempModifier is actually a PENALTY, then add in the mod
 		if(!noDefensiveBonus() || iTempModifier < 0)
@@ -13890,7 +13911,7 @@ bool CvUnit::canSiege(TeamTypes eTeam) const
 int CvUnit::GetBaseRangedCombatStrength() const
 {
 	VALIDATE_OBJECT
-	return m_pUnitInfo->GetRangedCombat();
+	return NativeCivs::AjawRanged(this, m_pUnitInfo->GetRangedCombat());
 }
 
 
@@ -13919,7 +13940,8 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 	}
 
 	// Extra combat percent
-	iModifier = getExtraCombatPercent();
+	iModifier = getExtraCombatPercent() + NativeCivs::RiverCombat(this, plot());
+	if (bAttacking) iModifier += NativeCivs::PackAttack(this, plot());
 
 #ifdef SKIRM_PROMO_COMBAT_PER_LEVEL
 	iModifier += GetCombatBonusFromPromotionLevel();
@@ -20170,6 +20192,7 @@ int CvUnit::GetEmbarkedUnitStackMovement() const
 int CvUnit::GetReverseGreatGeneralModifier()const
 {
 	VALIDATE_OBJECT
+	const int churchPenalty = NativeCivs::ChurchCombatPenalty(this);
 
 	int iGreatGeneralRange = /*2*/ GC.getGREAT_GENERAL_RANGE();
 
@@ -20230,7 +20253,7 @@ int CvUnit::GetReverseGreatGeneralModifier()const
 									if(plotDistance(getX(), getY(), pLoopPlot->getX(), pLoopPlot->getY()) <= iRange)
 #endif
 									{
-										return iMod;
+										return iMod + churchPenalty;
 									}
 								}
 							}
@@ -20242,7 +20265,7 @@ int CvUnit::GetReverseGreatGeneralModifier()const
 		}
 	}
 
-	return 0;
+	return churchPenalty;
 }
 
 //	--------------------------------------------------------------------------------
@@ -21119,6 +21142,7 @@ PlayerTypes CvUnit::GetOriginalOwner() const
 void CvUnit::SetOriginalOwner(PlayerTypes ePlayer)
 {
 	m_eOriginalOwner = ePlayer;
+	NativeCivs::SteveOwner(this);
 }
 
 //	--------------------------------------------------------------------------------
@@ -21833,6 +21857,7 @@ void CvUnit::changeUnitClassModifier(UnitClassTypes eIndex, int iChange)
 bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion) const
 {
 	VALIDATE_OBJECT
+	if (!NativeCivs::CanPromote(this, ePromotion)) return false;
 	CvAssertMsg(ePromotion >= 0, "ePromotion is expected to be non-negative (invalid Index)");
 	CvAssertMsg(ePromotion < GC.getNumPromotionInfos(), "ePromotion is expected to be within maximum bounds (invalid Index)");
 

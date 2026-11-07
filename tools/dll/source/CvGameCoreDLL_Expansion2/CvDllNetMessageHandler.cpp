@@ -6,6 +6,7 @@
 	All rights reserved. 
 	------------------------------------------------------------------------------------------------------- */
 #include "CvGameCoreDLLPCH.h"
+#include "NativeExtraCivs.h"
 #include "CvDllNetMessageHandler.h"
 #include "CvDllContext.h"
 
@@ -1560,6 +1561,7 @@ void CvDllNetMessageHandler::ResponsePushMission(PlayerTypes ePlayer, int iUnitI
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseGreatPersonChoice(PlayerTypes ePlayer, UnitTypes eGreatPersonUnit)
 {
+	if (NativeCivs::CreativeChoice(ePlayer, eGreatPersonUnit)) return;
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -1582,6 +1584,7 @@ void CvDllNetMessageHandler::ResponseGreatPersonChoice(PlayerTypes ePlayer, Unit
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseMayaBonusChoice(PlayerTypes ePlayer, UnitTypes eGreatPersonUnit)
 {
+	if (NativeCivs::CreativeChoice(ePlayer, eGreatPersonUnit)) return;
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{

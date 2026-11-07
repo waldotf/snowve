@@ -7,6 +7,7 @@
 	------------------------------------------------------------------------------------------------------- */
 
 #include "CvGameCoreDLLPCH.h"
+#include "NativeExtraCivs.h"
 #include "CvPlayerAI.h"
 #include "CvDefines.h"
 #include "CvGameCoreUtils.h"
@@ -6894,6 +6895,7 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 	}
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+	NativeCivs::CreativeTech(GetID(), eTech, iChange);
 	if(pkScriptSystem)
 	{
 		CvLuaArgsHandle args(3);

@@ -5,7 +5,8 @@
 	All other marks and trademarks are the property of their respective owners.  
 	All rights reserved. 
 	------------------------------------------------------------------------------------------------------- */
-#include "CvGameCoreDLLPCH.h" 
+#include "CvGameCoreDLLPCH.h"
+#include "NativeCivs.h" 
 #include "CvTypes.h"
 #include "CvGameCoreDLLUtil.h" 
 #include "ICvDLLUserInterface.h" 
@@ -1185,7 +1186,7 @@ void CvGameTrade::ClearAllCityTradeRoutes (CvPlot* pPlot)
 				// if the destination was wiped, the origin gets a trade unit back
 				if (bMatchesDest && GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).isAlive())
 				{
-					UnitTypes eUnitType = GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).GetTrade()->GetTradeUnit(m_aTradeConnections[ui].m_eDomain);
+					UnitTypes eUnitType = GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).GetTrade()->GetTradeUnit(m_aTradeConnections[ui].m_eDomain, m_aTradeConnections[ui].m_eOriginOwner);
 					CvAssertMsg(eUnitType != NO_UNIT, "No trade unit found");
 					if (eUnitType != NO_UNIT)
 					{
@@ -1226,7 +1227,7 @@ void CvGameTrade::ClearAllCivTradeRoutes (PlayerTypes ePlayer)
 				// if the destination was wiped, the origin gets a trade unit back
 				if (GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).isAlive())
 				{
-					UnitTypes eUnitType = GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).GetTrade()->GetTradeUnit(m_aTradeConnections[ui].m_eDomain);
+					UnitTypes eUnitType = GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).GetTrade()->GetTradeUnit(m_aTradeConnections[ui].m_eDomain, m_aTradeConnections[ui].m_eOriginOwner);
 					CvAssertMsg(eUnitType != NO_UNIT, "No trade unit found");
 					if (eUnitType != NO_UNIT)
 					{
@@ -1257,7 +1258,7 @@ void CvGameTrade::ClearAllCityStateTradeRoutes (void)
 			// if the destination was wiped, the origin gets a trade unit back
 			if (GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).isAlive())
 			{
-				UnitTypes eUnitType = GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).GetTrade()->GetTradeUnit(m_aTradeConnections[ui].m_eDomain);
+				UnitTypes eUnitType = GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).GetTrade()->GetTradeUnit(m_aTradeConnections[ui].m_eDomain, m_aTradeConnections[ui].m_eOriginOwner);
 				CvAssertMsg(eUnitType != NO_UNIT, "No trade unit found");
 				if (eUnitType != NO_UNIT)
 				{
@@ -1298,7 +1299,7 @@ void CvGameTrade::CancelTradeBetweenTeams (TeamTypes eTeam1, TeamTypes eTeam2)
 #ifdef NQM_TEAM_TRADE_ROUTES_CANCELLED_NOT_DESTROYED_FOR_WAR_DEFENDER_ON_DOW
 			if (bReturnUnits)
 			{
-				UnitTypes eUnitType = GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).GetTrade()->GetTradeUnit(m_aTradeConnections[ui].m_eDomain);
+				UnitTypes eUnitType = GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).GetTrade()->GetTradeUnit(m_aTradeConnections[ui].m_eDomain, m_aTradeConnections[ui].m_eOriginOwner);
 				CvAssertMsg(eUnitType != NO_UNIT, "No trade unit found");
 				if (eUnitType != NO_UNIT)
 				{
@@ -1332,7 +1333,7 @@ void CvGameTrade::InvalidateTradeBetweenTeams(TeamTypes eOriginTeam, TeamTypes e
 		TeamTypes eLoopDestTeam = GET_PLAYER(m_aTradeConnections[ui].m_eDestOwner).getTeam();
 		if (eOriginTeam == eLoopOriginTeam && eLoopDestTeam == eDestinationTeam)
 		{
-			UnitTypes eUnitType = GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).GetTrade()->GetTradeUnit(m_aTradeConnections[ui].m_eDomain);
+			UnitTypes eUnitType = GET_PLAYER(m_aTradeConnections[ui].m_eOriginOwner).GetTrade()->GetTradeUnit(m_aTradeConnections[ui].m_eDomain, m_aTradeConnections[ui].m_eOriginOwner);
 			CvAssertMsg(eUnitType != NO_UNIT, "No trade unit found");
 			if (eUnitType != NO_UNIT)
 			{
@@ -2322,7 +2323,7 @@ void CvGameTrade::CreateVis(int iIndex)
 
 	if (kTradeConnection.m_unitID == -1)
 	{
-		UnitTypes eUnitType = CvPlayerTrade::GetTradeUnit(kTradeConnection.m_eDomain);
+		UnitTypes eUnitType = CvPlayerTrade::GetTradeUnit(kTradeConnection.m_eDomain, kTradeConnection.m_eOriginOwner);
 		if (eUnitType != NO_UNIT)
 		{
 			CvPlayer& kPlayer = GET_PLAYER(kTradeConnection.m_eOriginOwner);
@@ -2769,7 +2770,7 @@ void CvPlayerTrade::MoveUnits (void)
 				pTrade->EmptyTradeRoute(ui);
 				
 				// create new unit
-				UnitTypes eUnitType = GetTradeUnit(eDomain);
+				UnitTypes eUnitType = GetTradeUnit(eDomain, m_pPlayer->GetID());
 #ifdef SKIRM_TRADE_ROUTE_AUTO_REPEAT
 				CvUnit* pRebornUnit = m_pPlayer->initUnit(eUnitType, iOriginX, iOriginY, UNITAI_TRADE_UNIT);
 				CvAssertMsg(pRebornUnit, "pRebornUnit is null. This is bad!!");
@@ -5188,7 +5189,7 @@ bool CvPlayerTrade::CheckTradeConnectionWasPlundered(const TradeConnection& kTra
 }
 
 //	--------------------------------------------------------------------------------
-UnitTypes CvPlayerTrade::GetTradeUnit (DomainTypes eDomain)
+UnitTypes CvPlayerTrade::GetTradeUnit (DomainTypes eDomain, PlayerTypes eOwner)
 {
 	UnitTypes eUnitType = NO_UNIT;
 	if (eDomain == DOMAIN_LAND)
@@ -5200,7 +5201,7 @@ UnitTypes CvPlayerTrade::GetTradeUnit (DomainTypes eDomain)
 		eUnitType = (UnitTypes)GC.getInfoTypeForString("UNIT_CARGO_SHIP");
 	}
 
-	return eUnitType;
+	return eDomain == DOMAIN_LAND ? NativeCivs::TradeUnit(eUnitType, eOwner) : eUnitType;
 }
 
 //	--------------------------------------------------------------------------------
@@ -5387,7 +5388,7 @@ std::vector<CvString> CvPlayerTrade::GetPlotMouseoverToolTips (CvPlot* pPlot)
 					if (uiPlotIndex == pConnection->m_iTradeUnitLocationIndex)
 					{
 #ifdef AUI_WARNING_FIXES
-						CvUnitEntry* pTradeUnitInfo = GC.getUnitInfo(GetTradeUnit(pConnection->m_eDomain));
+						CvUnitEntry* pTradeUnitInfo = GC.getUnitInfo(GetTradeUnit(pConnection->m_eDomain, pConnection->m_eOriginOwner));
 #endif
 						Localization::String strLine;
 						if(strcmp(GET_PLAYER(pConnection->m_eOriginOwner).getNickName(), "") != 0)
@@ -5399,7 +5400,7 @@ std::vector<CvString> CvPlayerTrade::GetPlotMouseoverToolTips (CvPlot* pPlot)
 							if (pTradeUnitInfo)
 								strLine << pTradeUnitInfo->GetDescription();
 #else
-							strLine << GC.getUnitInfo(GetTradeUnit(pConnection->m_eDomain))->GetDescription();
+							strLine << GC.getUnitInfo(GetTradeUnit(pConnection->m_eDomain, pConnection->m_eOriginOwner))->GetDescription();
 #endif
 						}
 						else
@@ -5410,7 +5411,7 @@ std::vector<CvString> CvPlayerTrade::GetPlotMouseoverToolTips (CvPlot* pPlot)
 							if (pTradeUnitInfo)
 								strLine << pTradeUnitInfo->GetDescription();
 #else
-							strLine << GC.getUnitInfo(GetTradeUnit(pConnection->m_eDomain))->GetDescription();
+							strLine << GC.getUnitInfo(GetTradeUnit(pConnection->m_eDomain, pConnection->m_eOriginOwner))->GetDescription();
 #endif
 						}
 

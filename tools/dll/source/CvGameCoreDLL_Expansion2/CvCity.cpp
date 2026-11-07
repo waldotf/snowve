@@ -7,6 +7,7 @@
 	------------------------------------------------------------------------------------------------------- */
 
 #include "CvGameCoreDLLPCH.h"
+#include "NativeExtraCivs.h"
 #include "CvGlobals.h"
 #include "CvCity.h"
 #include "CvArea.h"
@@ -1647,7 +1648,7 @@ void CvCity::setupSpaceshipGraphics()
 
 	int spaceshipState = 0;
 
-	if(isCapital() && thisTeam.getProjectCount((ProjectTypes)ApolloProgram) == 1)
+	if(isCapital() && NativeCivs::SpaceRaceProjectCount(thisTeam, (ProjectTypes)ApolloProgram) == 1)
 	{
 		ProjectTypes capsuleID = (ProjectTypes) GC.getSPACESHIP_CAPSULE();
 		ProjectTypes boosterID = (ProjectTypes) GC.getSPACESHIP_BOOSTER();
@@ -12374,6 +12375,7 @@ int CvCity::GetLocalHappiness() const
 	CvPlayer& kPlayer = GET_PLAYER(m_eOwner);
 
 	int iLocalHappiness = GetBaseHappinessFromBuildings();
+	if (plot()->isRiver() && NativeCivs::Civ(getOwner(), "CIVILIZATION_BINGUS")) ++iLocalHappiness;
 
 	int iHappinessPerGarrison = kPlayer.GetHappinessPerGarrisonedUnit();
 	if(iHappinessPerGarrison > 0)
@@ -13117,7 +13119,7 @@ int CvCity::getRiverPlotYield(YieldTypes eIndex) const
 	VALIDATE_OBJECT
 	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
-	return m_aiRiverPlotYield[eIndex];
+	return m_aiRiverPlotYield[eIndex] + NativeCivs::RiverGold(this, eIndex);
 }
 
 //	--------------------------------------------------------------------------------
@@ -13292,6 +13294,9 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 	iModifier += iTempMod;
 	if(toolTipSink)
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_YIELD_PLAYER", iTempMod);
+
+	// Sim City: peace and Rocket Scientists modifiers
+	iModifier += NativeCivs::SimCityModifier(this, eIndex, toolTipSink);
 
 	// Player Capital Yield Rate Modifier
 	if(isCapital())
@@ -13646,11 +13651,11 @@ int CvCity::GetBaseYieldRateFromBuildings(YieldTypes eIndex) const
 	//Skirm Garrison
 	if (GetGarrisonedUnit())
 	{
-		return m_aiBaseYieldRateFromBuildings[eIndex] + GetGarrisonYieldBonus(eIndex);
+		return m_aiBaseYieldRateFromBuildings[eIndex] + GetGarrisonYieldBonus(eIndex) + NativeCivs::CityYield(this, eIndex) + NativeCivs::SimCityBuildingScience(this, eIndex);
 	}
 	else
 	{
-		return m_aiBaseYieldRateFromBuildings[eIndex];
+		return m_aiBaseYieldRateFromBuildings[eIndex] + NativeCivs::CityYield(this, eIndex) + NativeCivs::SimCityBuildingScience(this, eIndex);
 	}
 }
 
@@ -16764,6 +16769,7 @@ int CvCity::CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType, bool bUseToSati
 	}
 #endif
 
+	NativeCivs::Trained(this, pUnit);
 	addProductionExperience(pUnit, false, true);
 
 #ifdef SKIRM_HONOR
@@ -16929,6 +16935,7 @@ bool CvCity::CreateBuilding(BuildingTypes eBuildingType)
 	}
 
 	m_pCityBuildings->SetNumRealBuilding(eBuildingType, m_pCityBuildings->GetNumRealBuilding(eBuildingType) + 1);
+	NativeCivs::Gym(this, eBuildingType);
 
 	//Achievements
 #ifdef CLEANING_TRASH
@@ -16997,7 +17004,7 @@ bool CvCity::CreateProject(ProjectTypes eProjectType)
 	    eConstructed		= 0x0080,
 	};
 
-	if(eProjectType == ApolloProgram)
+	if(eProjectType == ApolloProgram || NativeCivs::IsRocketScientists(eProjectType))
 	{
 		CvCity* theCapital = thisPlayer.getCapitalCity();
 		if(theCapital)
@@ -17588,6 +17595,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			if (iResult != FFreeList::INVALID_INDEX)
 			{
 				CvUnit* pUnit = kPlayer.getUnit(iResult);
+				if (pUnit->IsCombatUnit() && NativeCivs::Trait(getOwner(), "TRAIT_TRIUMVIRATE")) pUnit->changeExperience(15);
 #ifdef SKIRM_COMMERCE
 				const int iGoldPurchaseUpgradeXp = kPlayer.GetGoldUnitPurchaseUpgradeXp();
 				if(iGoldPurchaseUpgradeXp != 0)
