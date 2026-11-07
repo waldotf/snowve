@@ -123,6 +123,11 @@ function ClickSelect( wParam, lParam )
 		local bShift = UIManager:GetShift();
 		local bAlt = UIManager:GetAlt();
 		local bCtrl = UIManager:GetControl();
+		-- Snowve: Alt + click tags a target tile instead of selecting (UI/SnowveTargetTile.lua)
+		if bAlt and not bCtrl and not bShift then
+			LuaEvents.SnowveTargetTileClick( plot:GetX(), plot:GetY() );
+			return true;
+		end
 		UI.LocationSelect(plot, bCtrl, bAlt, bShift);
 	end
 	return true;
@@ -1270,6 +1275,7 @@ end
 ContextPtr:LoadNewContext("snowveutilities")
 ContextPtr:LoadNewContext("SnowveHotkeys")
 ContextPtr:LoadNewContext("SnowveSettlerConfirm")
+ContextPtr:LoadNewContext("SnowveTargetTile")
 ContextPtr:LoadNewContext("Aesthetics0_OpenerAndFinisher")
 ContextPtr:LoadNewContext("Commerce4_Entrepreneurship")
 ContextPtr:LoadNewContext("Exploration1_Colonialism")
