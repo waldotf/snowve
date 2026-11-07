@@ -5,6 +5,8 @@
 -- tile this turn, the panel showed one turn too many (e.g. "2" for a build that finishes next turn):
 -- GetBuildTurnsLeft already leaves this turn's work out only for workers that can still act, and the panel added 1
 -- always. It now adds 1 only while the worker can still move. EUI computes the turns itself and is unchanged.
+-- Snowve: hotkey labels next to the promotion and worker build buttons, base game UI
+-- only: the buttons sit in wider columns, and UI/SnowveActionHotKeys.lua draws the labels on them.
 --
 -- This file holds two copies, because Snowve's package beats EUI's and this file replaces EUI's UnitPanel.lua too:
 --   1. without EUI: the base game's (BNW) Assets/DLC/Expansion2/UI/InGame/WorldView/UnitPanel.lua, then return;
@@ -157,6 +159,70 @@ end
 --------------------------------------------------------------------------------
 -- Refresh unit actions
 --------------------------------------------------------------------------------
+-- Snowve: hotkey labels next to the promotion and worker build buttons (the labels are
+-- drawn by UI/SnowveActionHotKeys.lua). The game's key text ("Alt-R", "Shift-Alt-C") becomes the modifiers ("Alt",
+-- "Shift+Alt") and the key ("R"); long key names are shortened. Buttons sit in fixed columns with room for a label;
+-- a button whose label needs more room takes two columns, and one that doesn't fit starts a new row.
+local g_SnowveShortKeyNames = { SPACE = "Spc", BACKSPACE = "Bksp", DELETE = "Del", INSERT = "Ins", RETURN = "Ent", ENTER = "Ent", ESCAPE = "Esc", TAB = "Tab", HOME = "Home", END = "End" };
+local g_SnowveModifierNames = { alt = "Alt", shift = "Shift", ctrl = "Ctrl", control = "Ctrl" };
+local function SnowveShortHotKey( strHotKey )
+	if strHotKey == nil or strHotKey == "" then
+		return "", "";
+	end
+	local mods = {};
+	local key = "";
+	for token in string.gmatch( tostring( strHotKey ), "[^%+%s%-]+" ) do
+		local mod = g_SnowveModifierNames[string.lower( token )];
+		if mod ~= nil then
+			table.insert( mods, mod );
+		else
+			key = token;
+		end
+	end
+	if key == "" and string.find( tostring( strHotKey ), "%-%s*$" ) then
+		key = "-";
+	end
+	key = string.gsub( key, "^KB_", "" );
+	key = g_SnowveShortKeyNames[string.upper( key )] or key;
+	return table.concat( mods, "+" ), key;
+end
+
+-- the action's current key (rebinds in the hotkey screen included); promotions fall back to their default key
+local function SnowveActionKey( action )
+	local strMods, strKey = SnowveShortHotKey( action.HotKey );
+	if strKey == "" and action.SubType == ActionSubTypes.ACTIONSUBTYPE_PROMOTION then
+		local promotion = GameInfo.UnitPromotions[action.Type];
+		if promotion ~= nil and promotion.HotKey ~= nil then
+			strMods, strKey = SnowveShortHotKey( promotion.HotKey );
+		end
+	end
+	return strMods, strKey;
+end
+
+local g_SnowveFlow = { col = 0, row = 0, cols = 4, colW = 60 };
+local function SnowveFlowReset( panelWidth, x0, buttonSize, minColW )
+	local inner = panelWidth - x0 - 12;
+	g_SnowveFlow.cols = math.max( 1, math.floor( inner / minColW ) );
+	g_SnowveFlow.colW = math.max( buttonSize, math.floor( inner / g_SnowveFlow.cols ) );
+	g_SnowveFlow.col = 0;
+	g_SnowveFlow.row = 0;
+end
+
+-- sets the button's label and places the button; label widths are estimated (the labels live in another context)
+local function SnowveFlowPlace( instance, action, buttonSize, x0, y0, bSmall )
+	local strMods, strKey = SnowveActionKey( action );
+	LuaEvents.SnowveActionHotKey( instance.UnitActionButton, strMods, strKey, bSmall );
+	local labelW = math.max( #strKey * (bSmall and 9 or 11), #strMods * 7 );
+	local w = buttonSize + ((labelW > 0) and (labelW + 4) or 0);
+	local span = math.min( g_SnowveFlow.cols, math.max( 1, math.ceil( w / g_SnowveFlow.colW ) ) );
+	if g_SnowveFlow.col > 0 and g_SnowveFlow.col + span > g_SnowveFlow.cols then
+		g_SnowveFlow.col = 0;
+		g_SnowveFlow.row = g_SnowveFlow.row + 1;
+	end
+	instance.UnitActionButton:SetOffsetVal( g_SnowveFlow.col * g_SnowveFlow.colW + x0, g_SnowveFlow.row * buttonSize + y0 );
+	g_SnowveFlow.col = g_SnowveFlow.col + span;
+end
+
 function UpdateUnitActions( unit )
 
     g_PrimaryIM:ResetInstances();
@@ -212,6 +278,9 @@ function UpdateUnitActions( unit )
 		buttonPadding = 6;
 		workerPanelSizeOffsetY = 86;
 	end
+	-- Snowve: columns with room for a hotkey label (fewer buttons per row; the panel grows by rows)
+	local bSnowveSmall = numberOfButtonsPerRow == 6;
+	SnowveFlowReset( Controls.WorkerActionPanel:GetSizeX(), buttonPadding + buttonOffsetX, buttonSize, buttonSize + (bSnowveSmall and 14 or 16) );
 
     local recommendedBuild = nil;
     
@@ -263,7 +332,7 @@ function UpdateUnitActions( unit )
 				bPromotion = true;
                 instance = g_PromotionIM:GetInstance();
                 instance.UnitActionButton:SetAnchor( "L,B" );
-				instance.UnitActionButton:SetOffsetVal( (numBuildActions % numberOfButtonsPerRow) * buttonSize + buttonPadding + buttonOffsetX + extraXOffset, math.floor(numBuildActions / numberOfButtonsPerRow) * buttonSize + buttonPadding + buttonOffsetY );				
+				SnowveFlowPlace( instance, action, buttonSize, buttonPadding + buttonOffsetX + extraXOffset, buttonPadding + buttonOffsetY, bSnowveSmall ); -- Snowve: hotkey label
                 numBuildActions = numBuildActions + 1;
                 
             elseif( (action.SubType == ActionSubTypes.ACTIONSUBTYPE_BUILD or action.Type == "INTERFACEMODE_ROUTE_TO") and hasPromotion == false) then
@@ -272,7 +341,7 @@ function UpdateUnitActions( unit )
 				iBuildID = action.MissionData;
 				instance = g_BuildIM:GetInstance();
 				instance.UnitActionButton:SetAnchor( "L,B" );
-				instance.UnitActionButton:SetOffsetVal( (numBuildActions % numberOfButtonsPerRow) * buttonSize + buttonPadding + buttonOffsetX + extraXOffset, math.floor(numBuildActions / numberOfButtonsPerRow) * buttonSize + buttonPadding + buttonOffsetY );				
+				SnowveFlowPlace( instance, action, buttonSize, buttonPadding + buttonOffsetX + extraXOffset, buttonPadding + buttonOffsetY, bSnowveSmall ); -- Snowve: hotkey label
 				numBuildActions = numBuildActions + 1;
 				if recommendedBuild == nil and unit:IsActionRecommended( iAction ) then
 				
@@ -397,7 +466,8 @@ function UpdateUnitActions( unit )
 			Controls.PromotionAnimation:SetHide(true);
 			Controls.EditButton:SetHide(true);
 		end
-		Controls.WorkerActionPanel:SetSizeVal( stackSize.x, math.floor((numBuildActions-1) / numberOfButtonsPerRow) * buttonSize + buttonPadding + buttonOffsetY + rbOffset + workerPanelSizeOffsetY );
+		Controls.WorkerActionPanel:SetSizeVal( stackSize.x, g_SnowveFlow.row * buttonSize + -- Snowve: rows of the hotkey layout
+			 buttonPadding + buttonOffsetY + rbOffset + workerPanelSizeOffsetY );
     else
 		Controls.WorkerActionPanel:SetHide( true );
 		g_bWorkerActionPanelOpen = false;
