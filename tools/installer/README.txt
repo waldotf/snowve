@@ -1,16 +1,24 @@
 Malros Mod Installer
 ====================
 
-1. Close Civilization V.
+1. Unpack this zip (right-click, "Extract All...") and close Civilization V.
 2. Double-click "Install Malros Mod.cmd". If Windows warns about a file from the
    internet, click "More info" and "Run anyway".
-3. Check the Civilization V folder (the installer looks for it in Steam; use
-   Browse... if it is somewhere else), pick a build and click Install.
+3. The installer finds Civilization V in Steam (use Browse... if it is somewhere
+   else) and selects the newest build. Click the big button (Install, Update or
+   Reinstall). When it is done, it offers to start the game.
 
 The installer downloads the build, moves older Malros Mod builds out of
 Assets\DLC into the folder MalrosBackup next to Assets (only the latest backup
-is kept), installs the new one, clears the game cache and downloads the lobby
-ratings. Other mod packs such as LEKMOD stay where they are; the installer only
-lists them, because the game would load them together with this mod.
+is kept) and installs the new one. The Defiance maps are part of the build. If
+you copied an older Defiance Map Pack to
+Documents\My Games\Sid Meier's Civilization 5\Maps, the installer moves those
+map scripts to MalrosMapsBackup next to that folder, so the game cannot use the
+old ones. Then it clears the game cache and downloads the lobby ratings; both
+can be switched off under Options.
 
-A log of the last run is in %TEMP%\MalrosInstaller.log.
+Other mod packs such as LEKMOD stay where they are; the installer only lists
+them, because the game would load them together with this mod.
+
+"Show details" shows what the installer did. A log of the last run is in
+%TEMP%\MalrosInstaller.log.

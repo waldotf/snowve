@@ -7,7 +7,12 @@ Players download `Malros-Mod-Installer.zip`, unpack it and double-click `Install
 2. lists the releases of the project through the GitLab API, newest first, and shows each one's text as the build's notes (size, SHA-256 and longest path come from the build's `info.json`),
 3. downloads the chosen zip next to `Assets` (`MalrosTmp`), checks size and SHA-256 and unpacks it there,
 4. moves every folder in `Assets\DLC` whose `.Civ5Pkg` has the Malros GUID `{b5932ae4-0f4f-498f-9333-e2d31b20e095}` to `MalrosBackup` next to `Assets` (the previous backup is deleted), and moves the new folder into `Assets\DLC`,
-5. clears `Documents\My Games\Sid Meier's Civilization 5\cache` and runs the installed `UpdateRatings.ps1` (both can be switched off).
+5. moves older copies of the build's map scripts out of the game's map folders: every `.lua` file in `Documents\My Games\Sid Meier's Civilization 5\Maps` or `Assets\Maps` with the name of a file in the build's `Maps` folder goes to `MalrosMapsBackup` next to `Documents\...\Maps` (the previous backup is deleted). Players used to copy the Defiance Map Pack there; the scripts include each other by file name, so such a copy could be loaded instead of the build's,
+6. clears `Documents\My Games\Sid Meier's Civilization 5\cache` and runs the installed `UpdateRatings.ps1` (both can be switched off under Options).
+
+The Defiance maps are part of the build: they are in its `Maps` folder, which `MPModsPack.Civ5Pkg` declares with `<MapDirectory>Maps</MapDirectory>`, the way the game's own map packs (`Assets\DLC\DLC_SP_Maps`) do. So every player with the same build has the same maps, also without the installer. The window guides through three steps (folder, build, options); the main button says Install, Update to or Reinstall depending on the installed build. A download can be cancelled; if the game is running, the installer asks to close it and retry. When it is done, it offers to start the game (`steam://rungameid/8930`). "Show details" shows the log.
+
+If `Install Malros Mod.cmd` is opened straight from the zip, Windows unpacks only that file; the script then asks to unpack the zip first.
 
 Other mod packs (`MPModsPack.Civ5Pkg` with another GUID, such as LEKMOD) are only listed. The installer warns when the longest path of the build (`longest_path` in `info.json`) would pass 259 characters. The folder picked last is saved in `%APPDATA%\MalrosInstaller.txt`, the log of the last run in `%TEMP%\MalrosInstaller.log`.
 
@@ -25,7 +30,7 @@ git tag -a 8.5.3-B3.4 -m "New since 8.5.3-B3.3
 git push fevzi skirm 8.5.3-B3.4
 ```
 
-GitLab CI (`.gitlab-ci.yml`, only in this project) then runs `publish.py --tag`. It stops unless `MPModsPack.Civ5Pkg` of the tagged commit names the tag's version, so a tag on the wrong commit publishes nothing. It zips the tagged tree with the top folder `Malros Mod <tag>`, leaving out `tools/`, `Map Pack/`, `.gitignore` and `.gitlab-ci.yml`, and adds a `TEST-BUILD.txt` from the tag message and `INSTALL.txt`. With the job token it uploads to the generic package registry of the public project `FevziVila/snowve-bingusslopification` (ID 87808505):
+GitLab CI (`.gitlab-ci.yml`, only in this project) then runs `publish.py --tag`. It stops unless `MPModsPack.Civ5Pkg` of the tagged commit names the tag's version, so a tag on the wrong commit publishes nothing. It zips the tagged tree with the top folder `Malros Mod <tag>`, leaving out `tools/`, `.gitignore` and `.gitlab-ci.yml`, and adds a `TEST-BUILD.txt` from the tag message and `INSTALL.txt`. With the job token it uploads to the generic package registry of the public project `FevziVila/snowve-bingusslopification` (ID 87808505):
 
 - the build: `malros-mod/<version>/<zip name>` and `malros-mod/<version>/info.json` (version, date, folder, size, SHA-256, longest path, notes)
 - the installer, if its `$InstallerVersion` is not there yet: `malros-installer/<installer version>/Malros-Mod-Installer.zip`

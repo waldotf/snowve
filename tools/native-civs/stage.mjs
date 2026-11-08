@@ -17,7 +17,7 @@ function once(text, old, next) {
 export async function stage(modRoot, sourceRoot, repoRoot, options = {}) {
   const destination = path.join(repoRoot,'tools/native-civs/local/release',folderName);
   await fs.mkdir(destination,{recursive:true});
-  for (const dir of ['Mods','Override','UI','Map Pack'])
+  for (const dir of ['Mods','Override','UI','Maps'])
     await fs.cp(path.join(modRoot,dir),path.join(destination,dir),{recursive:true});
   for (const file of ['MPModsPack.Civ5Pkg','zlib1.dll','UpdateRatings.cmd','UpdateRatings.ps1'])
     await fs.copyFile(path.join(modRoot,file),path.join(destination,file));

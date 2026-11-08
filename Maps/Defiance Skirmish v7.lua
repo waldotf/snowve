@@ -16,7 +16,7 @@ include("SKITerrainGeneratorW");
 function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	return {
-		Name = "[COLOR_POSITIVE_TEXT]Defiance Skirmish v7[ENDCOLOR]",
+		Name = "[COLOR_POSITIVE_TEXT]Defiance Skirmish v7 (Desert Citrus Fix)[ENDCOLOR]",
 		Description = "HellBlazers Teamer Map combined with Skirmish. Uses Leszek Deska's mirroring algorithm. Frankensteined together by Meota.",
 		SupportsMultiplayer = true,
 		IconIndex = 18,

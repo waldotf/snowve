@@ -7,16 +7,15 @@
 --	Copyright (c) 2010 Firaxis Games, Inc. All rights reserved.
 ------------------------------------------------------------------------------
 
-include("SKIMapGenerator2");
+include("SKIMapGeneratorW");
 include("SKIMultilayeredFractalW");
 include("SKIFeatureGeneratorW");
 include("SKITerrainGeneratorW");
-
 ------------------------------------------------------------------------------
 function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	return {
-		Name = "[COLOR_POSITIVE_TEXT]Defiance North vs South v1[ENDCOLOR]",
+		Name = "[COLOR_POSITIVE_TEXT]Defiance Ball v0.1 (Desert Citrus Fix)[ENDCOLOR]",
 		Description = "HellBlazers Teamer Map combined with Skirmish. Uses Leszek Deska's mirroring algorithm. Frankensteined together by Meota.",
 		SupportsMultiplayer = true,
 		IconIndex = 18,
@@ -67,7 +66,7 @@ function GetMapScriptInfo()
 				SortPriority = -96,
 			},
 			{
-				Name = "Side Distance", -- 7 minimum distance a capital can spawn from the back (7)
+				Name = "Back Distance", -- 7 minimum distance a capital can spawn from the back (7)
 				Values = {
 					"0",
 					"1",
@@ -89,10 +88,10 @@ function GetMapScriptInfo()
 			{
 				Name = "Mirrored Map", -- (8)
 				Values = {
-					"Yes ~~ bugged",
-					"[COLOR_POSITIVE_TEXT]No[ENDCOLOR]",
+					"[COLOR_POSITIVE_TEXT]Yes[ENDCOLOR]",
+					"No",
 				},
-				DefaultValue = 2,
+				DefaultValue = 1,
 				SortPriority = -98,
 			},
 			{
@@ -112,8 +111,8 @@ function GetMapScriptInfo()
 			{
 				Name = "Natural Wonders", -- 9 number of natural wonders to spawn -- (10)
 				Values = {
-					"[COLOR_POSITIVE_TEXT]0[ENDCOLOR]",
-					"Not Mirrored!! 1",
+					"0",
+					"1",
 					"2",
 					"3",
 					"4",
@@ -123,16 +122,42 @@ function GetMapScriptInfo()
 					"8",
 					"9",
 					"Random 4v4",
-					"Random 2v2, 3v3[",
+					"[COLOR_POSITIVE_TEXT]Random 2v2, 3v3[ENDCOLOR]",
 					"Random 1v1",
 					"Random",
 					"Default",
 				},
-				DefaultValue = 1,
+				DefaultValue = 12,
 				SortPriority = -99,
 			},
 			{
 				Name = "Land Size X",	-- add setting for land type (11) + 18
+				Values = {
+					"20 - [COLOR_POSITIVE_TEXT](1v1)[ENDCOLOR]",
+					"22",
+					"24",
+					"26",
+					"28 - [COLOR_POSITIVE_TEXT](2v2)[ENDCOLOR]",
+					"30 - [COLOR_POSITIVE_TEXT](3v3)[ENDCOLOR]",
+					"32",
+					"34",
+					"36",
+					"38 - [COLOR_POSITIVE_TEXT](4v4)[ENDCOLOR]",
+					"40",
+					"42",
+					"44",
+					"46",
+					"48",
+					"50",
+					"52",
+					"54",
+				},
+
+				DefaultValue = 6,
+				SortPriority = -103,
+			},
+			{
+				Name = "Land Size Y",	-- add setting for land type (12) + 12
 				Values = {
 					"14 - [COLOR_POSITIVE_TEXT](1v1)[ENDCOLOR]",
 					"16",
@@ -148,38 +173,9 @@ function GetMapScriptInfo()
 					"36",
 					"38",
 					"40",
-					"42",
-					"44",
-					"46",
-					"48",
-					"50",
-					"52",
-					"54",
 				},
 
 				DefaultValue = 8,
-				SortPriority = -103,
-			},
-			{
-				Name = "Land Size Y",	-- add setting for land type (12) + 12
-				Values = {
-					"14",
-					"16",
-					"18",
-					"20 - [COLOR_POSITIVE_TEXT](1v1)[ENDCOLOR]",
-					"22",
-					"24",
-					"26",
-					"28 - [COLOR_POSITIVE_TEXT](2v2)[ENDCOLOR]",
-					"30 - [COLOR_POSITIVE_TEXT](3v3)[ENDCOLOR]",
-					"32",
-					"34",
-					"36",
-					"38 - [COLOR_POSITIVE_TEXT](4v4)[ENDCOLOR]",
-					"40",
-				},
-
-				DefaultValue = 9,
 				SortPriority = -104,
 			},
 			{
@@ -192,10 +188,10 @@ function GetMapScriptInfo()
 				SortPriority = -100,
 			},
 			{
-				Name = "Sides", -- (14)
+				Name = "Back", -- (14)
 				Values = {
-					"Snow - (add +6 to LSize X)",
-					"Ocean - (add +4 to LSize X)",
+					"Snow - (add +6 to LSize X and Back Distance)",
+					"Ocean - (add +4 to LSize X and Back Distance)",
 					"[COLOR_POSITIVE_TEXT]Normal Land[ENDCOLOR]",
 				},
 				DefaultValue = 3,
@@ -218,26 +214,17 @@ function GetMapScriptInfo()
 				DefaultValue = 4,
 				SortPriority = -99,
 			},
-			{
-				Name = "Monoliths", -- (16)
-				Values = {
-					"Yes",
-					"[COLOR_POSITIVE_TEXT]No[ENDCOLOR]",
-				},
-				DefaultValue = 2,
-				SortPriority = -99,
-			},
 		},
 	}
 end
----------------------------------------------------------------------------------
+------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
 function GetMapInitData(worldSize)
 	-- This function can reset map grid sizes or world wrap settings.
 	--
 	-- East vs West is an extremely compact multiplayer map type.
-	local LandSizeX = 12 + (Map.GetCustomOption(11) * 2);
+	local LandSizeX = 18 + (Map.GetCustomOption(11) * 2);
 	local LandSizeY = 12 + (Map.GetCustomOption(12) * 2);
 	local AnyTruers = Map.GetCustomOption(13);
 	local ShouldWrap = false;
@@ -268,115 +255,77 @@ function GetMapInitData(worldSize)
 end
 -------------------------------------------------------------------------------
 function MultilayeredFractal:GeneratePlotsByRegion()
-	-- Sirian's MultilayeredFractal controlling function.
-	-- You -MUST- customize this function for each script using MultilayeredFractal.
-	--
-	-- This implementation is specific to West vs East.
-	local iW, iH = Map.GetGridSize();
-	local fracFlags = {};
-	local SplitOps = Map.GetCustomOption(9);
+	-- Entirely land map with a circular playable area whose perimeter
+	-- touches the west, east, north, and south edges of the (square) map.
 
-	-- Fill all rows with land plots.
-	self.wholeworldPlotTypes = table.fill(PlotTypes.PLOT_LAND, iW * iH);
+	local iW, iH = Map.GetGridSize()
+	local fracFlags = {FRAC_WRAP_X = false, FRAC_POLAR = false}
+	local terrainFrac = Fractal.Create(iW, iH, 4, fracFlags, -1, -1)
 
-	if SplitOps == 1 then
-	
-		-- Add strip of ocean to middle of map --- Always start with this for civ placements
-		for y = 0, iH - 1 do
-			for x = math.floor(iW / 2) - 2, math.floor(iW / 2) + 1 do
-				local plotIndex = y * iW + x + 1;
-				--if y >= math.floor(iH / 2) - 2 and y <= math.floor(iH / 2) + 1 then
-					--if x == math.floor(iW / 2) or x == math.floor(iW / 2) - 1 then
-						--self.wholeworldPlotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
-					--end
-				--else
-					self.wholeworldPlotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
-				--end
-			end
-		end
-	elseif SplitOps == 2 then
-		
-		-- Add strip of ocean to middle of map --- Always start with this for civ placements
-		for y = 4, iH - 5 do
-			for x = math.floor(iW / 2) - 2, math.floor(iW / 2) + 1 do
-				local plotIndex = y * iW + x + 1;
-				if y >= math.floor(iH / 2) - 2 and y <= math.floor(iH / 2) + 1 then
-					if x == math.floor(iW / 2) or x == math.floor(iW / 2) - 1 then
-						--self.wholeworldPlotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
-					end
-				else
-					self.wholeworldPlotTypes[plotIndex] = PlotTypes.PLOT_OCEAN;
-				end
-			end
+	-- Terrain thresholds for hills/mountains *inside* the playable circle.
+	local iHillsThreshold     = terrainFrac:GetHeight(70)
+	local iMountainsThreshold = terrainFrac:GetHeight(92)
+
+	-- Helper: set interior terrain (land/hills/mountains) based on fractal.
+	local function setInteriorPlot(i, terrainVal)
+		if terrainVal >= iMountainsThreshold then
+			self.wholeworldPlotTypes[i] = PlotTypes.PLOT_MOUNTAIN
+		elseif terrainVal >= iHillsThreshold then
+			self.wholeworldPlotTypes[i] = PlotTypes.PLOT_HILLS
+		else
+			self.wholeworldPlotTypes[i] = PlotTypes.PLOT_LAND
 		end
 	end
 
-	-- Add lakes.
-	local lakesFrac = Fractal.Create(iW, iH, lake_grain, fracFlags, 6, 6);
-	local iLakesThreshold = lakesFrac:GetHeight(92);
+	-- Initialize everything as land (no ocean anywhere).
+	self.wholeworldPlotTypes = {}
+	for i = 1, iW * iH do
+		self.wholeworldPlotTypes[i] = PlotTypes.PLOT_LAND
+	end
+
+	-- Circle geometry.
+	-- Use fractional center so the circle looks symmetric on the grid.
+	local centerX = (iW - 1) / 2.0
+	local centerY = (iH - 1) / 2.0
+
+	-- Because map is square with your settings, this radius makes the
+	-- circle's perimeter touch ALL four edges exactly (on the center row/column).
+	-- (For safety, we still compute min distance to edges.)
+	local distWest   = centerX         -- from center to x = 0
+	local distEast   = (iW - 1) - centerX
+	local distNorth  = centerY         -- from center to y = 0
+	local distSouth  = (iH - 1) - centerY
+	local radius     = math.min(distWest, distEast, distNorth, distSouth)
+
+	-- Thickness of the mountain ring around the playable circle.
+	local ringThickness = 1.2
+	local borderInner   = radius - ringThickness
+	local borderOuter   = radius + ringThickness
+
 	for y = 0, iH - 1 do
 		for x = 0, iW - 1 do
-			local i = y * iW + x + 1; -- add one because Lua arrays start at 1
-			local lakeVal = lakesFrac:GetHeight(x, y);
-			if lakeVal >= iLakesThreshold then
-				--self.wholeworldPlotTypes[i] = PlotTypes.PLOT_OCEAN;
+			local i = y * iW + x + 1
+
+			local dx   = x - centerX
+			local dy   = y - centerY
+			local dist = math.sqrt(dx * dx + dy * dy)
+
+			if dist >= borderInner and dist <= borderOuter then
+				-- Mountain ring: the “wall” whose perimeter hits all four edges.
+				self.wholeworldPlotTypes[i] = PlotTypes.PLOT_MOUNTAIN
+
+			elseif dist < borderInner then
+				-- Inside circle: normal land/hills/mountains per fractal.
+				local terrainVal = terrainFrac:GetHeight(x, y)
+				setInteriorPlot(i, terrainVal)
+
+			else
+				-- Outside circle: keep as mountains too (impassable, but still land).
+				self.wholeworldPlotTypes[i] = PlotTypes.PLOT_MOUNTAIN
 			end
 		end
 	end
 
-
-	-- Land and water are set. Now apply hills and mountains.
-	local world_age = Map.GetCustomOption(1)
-	if world_age == 4 then
-		world_age = 1 + Map.Rand(3, "Random World Age - Lua");
-	end
-	local args = {world_age = world_age};
-	self:ApplyTectonics(args)
-	
-	
-	if SplitOps == 5 then 
-	local randomValue = Map.Rand(100, "")
-
-    if randomValue <= 2 then -- skirmish middle - 2% chance
-	for playerID, player in pairs(Players) do
-	player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, "Skirmish (mountainous)", "Center Split", -1, -1, -1)
-	end
-		for x = iW / 2 - 2, iW / 2 + 1 do
-			for y = 1, iH - 2 do
-				local i = y * iW + x + 1;
-				self.wholeworldPlotTypes[i] = PlotTypes.PLOT_LAND;
-			end
-		end
-		for x = iW / 2 - 2, iW / 2 + 1 do
-			local i = x + 1;
-			self.wholeworldPlotTypes[i] = PlotTypes.PLOT_MOUNTAIN;
-			local i = (iH - 1) * iW + x + 1;
-			self.wholeworldPlotTypes[i] = PlotTypes.PLOT_MOUNTAIN;
-		end
-		local west_half, east_half = {}, {};
-		for loop = 1, iH - 2 do
-			table.insert(west_half, loop);
-			table.insert(east_half, loop);
-		end
-		local west_shuffled = GetShuffledCopyOfTable(west_half)
-		local east_shuffled = GetShuffledCopyOfTable(east_half)
-		local iNumMountainsPerColumn = math.max(math.floor(iH * 0.225), math.floor((iH / 4) - 1));
-		local x_west, x_east = iW / 2 - 1, iW / 2;
-		for loop = 1, iNumMountainsPerColumn do
-			local y_west, y_east = west_shuffled[loop], iH - 1- west_shuffled[loop];
-			local i_west_plot = y_west * iW + x_west + 1;
-			local i_east_plot = y_east * iW + x_east + 1;
-			self.wholeworldPlotTypes[i_west_plot] = PlotTypes.PLOT_MOUNTAIN;
-			self.wholeworldPlotTypes[i_east_plot] = PlotTypes.PLOT_MOUNTAIN;
-		end
-	else
-	for playerID, player in pairs(Players) do
-	player:AddNotification(NotificationTypes.NOTIFICATION_GENERIC, "Normal Land", "Center Split", -1, -1, -1)
-	end
-    end
-	end
-
-	-- Plot Type generation completed. Return global plot array.
 	return self.wholeworldPlotTypes
 end
 ------------------------------------------------------------------------------
@@ -479,109 +428,6 @@ function AddFeatures()
 	local featuregen = FeatureGenerator.Create(args);
 
 	featuregen:AddFeatures(false);
-end
-------------------------------------------------------------------------------
-------------------------------------------------------------------------------
--- Helper: is this feature a Natural Wonder?
-------------------------------------------------------------------------------
-local function IsNaturalWonderFeature(featureID)
-	if featureID == nil or featureID < 0 then
-		return false
-	end
-
-	local featureInfo = GameInfo.Features[featureID]
-	if featureInfo == nil then
-		return false
-	end
-
-	-- In Civ 5 DB, Natural Wonders have the boolean column "NaturalWonder"
-	return featureInfo.NaturalWonder == true
-end
-
-------------------------------------------------------------------------------
--- Count Natural Wonders west vs east; also collect west-side plots
-------------------------------------------------------------------------------
-function CountNaturalWondersWestEast()
-	local iW, iH = Map.GetGridSize()
-	local centerX = math.floor(iW / 2)
-
-	local westCount = 0
-	local eastCount = 0
-	local westPlots = {}
-
-	for x = 0, iW - 1 do
-		for y = 0, iH - 1 do
-			local plot = Map.GetPlot(x, y)
-			if plot ~= nil then
-				local featureID = plot:GetFeatureType()
-				if IsNaturalWonderFeature(featureID) then
-					if x < centerX then
-						westCount = westCount + 1
-						table.insert(westPlots, plot)
-					else
-						eastCount = eastCount + 1
-					end
-				end
-			end
-		end
-	end
-
-	return westCount, eastCount, westPlots
-end
-
-------------------------------------------------------------------------------
--- Ensure east side has at least as many Natural Wonders as west side.
--- Logic: West count is the baseline; if east has fewer, clone west-side
--- wonders onto their mirrored east plots (using getMirroredPlot).
-------------------------------------------------------------------------------
-function BalanceNaturalWondersWestEast()
-	-- If full mirroring is enabled, the later mirror pass already handles
-	-- natural wonders, so do nothing here.
-	local mirroringOption = Map.GetCustomOption(8) -- "Mirrored Map"
-	if mirroringOption == 1 then
-		return
-	end
-
-	local iW, iH = Map.GetGridSize()
-	local centerX = math.floor(iW / 2)
-
-	local westCount, eastCount, westPlots = CountNaturalWondersWestEast()
-
-	-- Nothing to do if no west-side wonders, or east is already >= west.
-	if westCount == 0 or westCount <= eastCount then
-		return
-	end
-
-	local needed = westCount - eastCount
-	local placed = 0
-
-	for _, westPlot in ipairs(westPlots) do
-		if placed >= needed then
-			break
-		end
-
-		local mirrorPlot = getMirroredPlot(westPlot)
-		if mirrorPlot ~= nil then
-			local mx = mirrorPlot:GetX()
-
-			-- Only care about east half
-			if mx >= centerX then
-				local currentFeatureID = mirrorPlot:GetFeatureType()
-				-- Skip if there's already a Natural Wonder here
-				if not IsNaturalWonderFeature(currentFeatureID) then
-					-- Copy base plot type & terrain from the west plot
-					mirrorPlot:SetPlotType(westPlot:GetPlotType(), false, false)
-					mirrorPlot:SetTerrainType(westPlot:GetTerrainType(), false, false)
-
-					-- Copy the Natural Wonder feature itself
-					local nwFeatureID = westPlot:GetFeatureType()
-					mirrorPlot:SetFeatureType(nwFeatureID, -1)
-
-					placed = placed + 1
-				end
-			end
-		end
-	end
 end
 ------------------------------------------------------------------------------
 ------------------------------------------------------------------------------
@@ -942,6 +788,8 @@ function AssignStartingPlots:GenerateRegions(args)
 	local setback = Map.GetCustomOption(6)-1;
 
 	local setforward = Map.GetCustomOption(7)-1;
+
+	local setrange = setforward + setback;
 	
 	local setmiddle = Map.GetCustomOption(15)-1;
 
@@ -974,13 +822,11 @@ function AssignStartingPlots:GenerateRegions(args)
 		iNumCivsInWest = self.number_civs_per_team[teamWestID];		-- GLOBAL
 		iNumCivsInEast = self.number_civs_per_team[teamEastID];		-- GLOBAL
 
-		-- X starts at Side Distance; Width is Total Width minus both sides.
-    self.inhabited_WestX = 0 + setforward;
-    self.inhabited_Width = iW - (2 * setforward);
-    
-    -- Y starts at Bottom Backline; Height is half-map minus frontline and backline.
-    self.inhabited_SouthY = 0 + setmiddle;
-    self.inhabited_Height = (math.floor(iH / 2)) - setback - setmiddle;
+		-- Process the team in the west.
+		self.inhabited_WestX = 0 + setforward;
+		self.inhabited_SouthY = 0 + setmiddle;
+		self.inhabited_Width = (math.floor(iW / 2)) - setrange;
+		self.inhabited_Height = iH - 2 * setmiddle;
 		-- Obtain "Start Placement Fertility" inside the rectangle.
 		-- Data returned is: fertility table, sum of all fertility, plot count.
 		local fert_table, fertCount, plotCount = self:MeasureStartPlacementFertilityInRectangle(self.inhabited_WestX, 
@@ -991,14 +837,11 @@ function AssignStartingPlots:GenerateRegions(args)
 		-- Divide the rectangle.
 		self:DivideIntoRegions(iNumCivsInWest, fert_table, rect_table)
 
-		-- X and Width remain the same as the South team.
-    self.inhabited_WestX = 0 + setforward;
-    self.inhabited_Width = iW - (2 * setforward);
-    
-    -- Y starts at the middle point plus the frontline setback.
-    -- Height is half-map minus frontline and top backline.
-    self.inhabited_SouthY = (math.floor(iH / 2)) + setback;
-    self.inhabited_Height = (math.floor(iH / 2)) - setback - setmiddle;
+		-- Process the team in the east.
+		self.inhabited_WestX = (math.floor(iW / 2)) + setback;
+		self.inhabited_SouthY = 0 + setmiddle;
+		self.inhabited_Width = math.floor(iW / 2) - setrange;
+		self.inhabited_Height = iH - 2 * setmiddle;
 		-- Obtain "Start Placement Fertility" inside the rectangle.
 		-- Data returned is: fertility table, sum of all fertility, plot count.
 		local fert_table, fertCount, plotCount = self:MeasureStartPlacementFertilityInRectangle(self.inhabited_WestX, 
@@ -1452,10 +1295,6 @@ function StartPlotSystem()
 	};
 
 	start_plot_database:PlaceNaturalWonders(wonderargs)
-	
-	-- New: ensure east side has at least as many Natural Wonders as west side
-	BalanceNaturalWondersWestEast()
-
 
 	print("Placing Resources and City States.");
 	start_plot_database:PlaceResourcesAndCityStates()
@@ -1532,13 +1371,30 @@ function StartPlotSystem()
 			end
 		end
 	end
+	-- mirrorize starting positions
+	local playerStartPlot;
+	local searchMode = 0;
+	for i = 0, GameDefines.MAX_MAJOR_CIVS + GameDefines.MAX_MINOR_CIVS - 1 do
+		local player = Players[i];
+		if (isValidPlayer(player)) then
+			if player:IsEverAlive() then
+				if( searchMode == 0 ) then
+					searchMode = 1;
+					player = Players[i];
+					playerStartPlot = player:GetStartingPlot();
+				else
+					searchMode = 0;
+					player = Players[i];
+					player:SetStartingPlot(getMirroredPlot(playerStartPlot));
+				end
+			end
+		end
+	end
 		Map:RecalculateAreas();
 		Game.SetOption(1, true);
 	
 	end
-	if Map.GetCustomOption(16) == 1 then
 	SetMonoliths()
-	end
 end
 ------------------------------------------------------------------------------
 function SetMonoliths()

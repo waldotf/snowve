@@ -1,21 +1,29 @@
 # Malros Mod Installer. Start it with "Install Malros Mod.cmd" next to this file.
 # Lists the releases of the GitLab project (publish.py creates one for every build; its zip and info.json are in the
-# package registry), downloads the chosen build, moves older copies of the package out of Assets\DLC, installs the new folder, clears the game cache and downloads the lobby ratings (UpdateRatings.ps1).
+# package registry), downloads the chosen build, moves older copies of the package out of Assets\DLC, installs the new
+# folder (the Defiance maps are in it), moves older copies of the map scripts out of Documents\...\Maps, clears the game
+# cache and downloads the lobby ratings (UpdateRatings.ps1).
 # Windows PowerShell 5.1 (Windows 10 and 11) with Windows Forms. Keep this file ASCII: PowerShell 5.1 reads scripts
 # without a byte order mark as ANSI.
 $ErrorActionPreference = 'Stop'
 
-$InstallerVersion = '1.1'
+$InstallerVersion = '1.2'
 $ProjectApi = 'https://gitlab.com/api/v4/projects/87808505'
 $ModPackage = 'malros-mod'
 # The GUID in MPModsPack.Civ5Pkg. Every Malros build has it, so two of them in Assets\DLC would clash.
 $PackageGuid = '{b5932ae4-0f4f-498f-9333-e2d31b20e095}'
 $CivFolderName = "Sid Meier's Civilization V"
+$SteamAppId = 8930
 # Next to Assets, on the same drive as the game, so moving folders into Assets\DLC is a rename. The names are about as
 # long as "Assets\DLC", so the longest file paths stay the same length.
 $StagingName = 'MalrosTmp'
 $BackupName = 'MalrosBackup'
 $MaxPath = 259
+# The game's folder in Documents: cache, and Maps for the player's own map scripts. Older copies of the build's map
+# scripts go to MalrosMapsBackup next to Maps, where the game does not look.
+$CivUserFolder = Join-Path ([Environment]::GetFolderPath('MyDocuments')) "My Games\Sid Meier's Civilization 5"
+$MapsFolder = Join-Path $CivUserFolder 'Maps'
+$MapsBackupFolder = Join-Path $CivUserFolder 'MalrosMapsBackup'
 
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -28,9 +36,16 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $script:Versions = @()
 $script:Job = $null
 $script:Client = $null
+$script:Busy = $false
+$script:Downloading = $false
+$script:InstalledVersion = ''
 $LogFile = Join-Path ([IO.Path]::GetTempPath()) 'MalrosInstaller.log'
 # The Civilization V folder picked last time.
 $SettingsFile = Join-Path $env:APPDATA 'MalrosInstaller.txt'
+
+$ColorGood = [System.Drawing.Color]::FromArgb(0, 110, 40)
+$ColorBad = [System.Drawing.Color]::FromArgb(180, 20, 20)
+$ColorHint = [System.Drawing.Color]::FromArgb(70, 70, 70)
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Finding the game
@@ -80,8 +95,8 @@ function Test-CivFolder([string]$Path) {
 
 function Find-CivFolder {
     $candidates = @()
-    foreach ($key in @('HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 8930',
-                       'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 8930')) {
+    foreach ($key in @("HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Steam App $SteamAppId",
+                       "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Steam App $SteamAppId")) {
         try {
             $item = Get-ItemProperty -Path $key -ErrorAction Stop
             if ($item.PSObject.Properties['InstallLocation'] -and $item.InstallLocation) { $candidates += $item.InstallLocation }
@@ -125,8 +140,83 @@ function Get-DlcPackages([string]$CivPath) {
     return $result
 }
 
+# "MP ModsPack - Malros 8.5.3-B3.7.2" in the Civ5Pkg, or the folder name "Malros Mod 8.5.3-B3.7.2".
+function Get-PackageVersion($Package) {
+    $m = [regex]::Match([string]$Package.PackageName, 'Malros\s+(\S+)\s*$')
+    if ($m.Success) { return $m.Groups[1].Value }
+    $m = [regex]::Match([string]$Package.Folder, '^Malros Mod\s+(\S+)$')
+    if ($m.Success) { return $m.Groups[1].Value }
+    return ''
+}
+
+function Start-Game {
+    Write-Log 'Starting Civilization V...'
+    try {
+        Start-Process "steam://rungameid/$SteamAppId"
+        return
+    } catch {
+        Write-Log ('Could not start the game through Steam: ' + $_.Exception.Message)
+    }
+    $civ = $PathBox.Text.Trim().TrimEnd('\')
+    foreach ($exe in @('Launcher.exe', 'CivilizationV.exe')) {
+        $path = Join-Path $civ $exe
+        if (Test-Path -LiteralPath $path) {
+            try { Start-Process -FilePath $path -WorkingDirectory $civ; return } catch { }
+        }
+    }
+    [System.Windows.Forms.MessageBox]::Show($Form, 'Could not start Civilization V. Start it from Steam.', 'Malros Mod Installer', 'OK', 'Information') | Out-Null
+}
+
 # ---------------------------------------------------------------------------------------------------------------------
-# Window
+# Maps. The Defiance map scripts come with the build, in its Maps folder (MapDirectory in MPModsPack.Civ5Pkg, like the
+# game's own map packs). Players used to copy them to Documents\...\Maps. The scripts include each other by file name,
+# so such an older copy could be loaded instead: every .lua file there (and in the game's Assets\Maps) with one of the
+# build's map file names goes to MalrosMapsBackup next to Maps.
+
+function Remove-EmptyFolders([string]$Dir, [string]$Root) {
+    while ($Dir -and $Dir.Length -gt $Root.Length -and $Dir.StartsWith($Root, [StringComparison]::OrdinalIgnoreCase) -and
+           (Test-Path -LiteralPath $Dir) -and -not (Get-ChildItem -LiteralPath $Dir -Force | Select-Object -First 1)) {
+        Remove-Item -LiteralPath $Dir -Force
+        $Dir = Split-Path -Parent $Dir
+    }
+}
+
+# Returns the number of files moved to the backup.
+function Move-OldMapCopies([string]$BuildMaps, [string]$Civ) {
+    $names = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+    foreach ($f in Get-ChildItem -LiteralPath $BuildMaps -Recurse -File -Filter '*.lua') { [void]$names.Add($f.Name) }
+    if ($names.Count -eq 0) { return 0 }
+
+    $roots = @(
+        @{ Path = $MapsFolder; Label = 'Documents Maps' },
+        @{ Path = (Join-Path $Civ 'Assets\Maps'); Label = 'Game Assets Maps' }
+    )
+    $old = @()
+    foreach ($root in $roots) {
+        if (-not (Test-Path -LiteralPath $root.Path -PathType Container)) { continue }
+        $full = [IO.Path]::GetFullPath($root.Path).TrimEnd('\')
+        foreach ($f in Get-ChildItem -LiteralPath $full -Recurse -File -Filter '*.lua' -ErrorAction SilentlyContinue) {
+            if ($names.Contains($f.Name)) {
+                $old += [pscustomobject]@{ Root = $full; Label = $root.Label; File = $f.FullName; Relative = $f.FullName.Substring($full.Length).TrimStart('\') }
+            }
+        }
+    }
+    if ($old.Count -eq 0) { return 0 }
+    # Only the latest backup is kept.
+    Remove-FolderQuietly $MapsBackupFolder
+    foreach ($o in $old) {
+        $backupFile = Join-Path (Join-Path $MapsBackupFolder $o.Label) $o.Relative
+        [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($backupFile)) | Out-Null
+        # File.Move also works across drives.
+        [IO.File]::Move($o.File, $backupFile)
+        Write-Log ('Moved the old map file {0} to the backup' -f $o.File)
+        Remove-EmptyFolders ([IO.Path]::GetDirectoryName($o.File)) $o.Root
+    }
+    return $old.Count
+}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Window state
 
 function Write-Log([string]$Text) {
     $line = (Get-Date).ToString('HH:mm:ss') + '  ' + $Text
@@ -138,37 +228,108 @@ function Format-Size($Bytes) {
     return ('{0:N0} MB' -f ([double]$Bytes / 1MB))
 }
 
-function Set-Busy([bool]$Busy) {
-    $InstallButton.Enabled = -not $Busy
-    $RefreshButton.Enabled = -not $Busy
-    $BrowseButton.Enabled = -not $Busy
-    $PathBox.Enabled = -not $Busy
-    $VersionCombo.Enabled = -not $Busy
-    $CacheCheck.Enabled = -not $Busy
-    $RatingsCheck.Enabled = -not $Busy
-    if ($Busy) { $Form.Cursor = [System.Windows.Forms.Cursors]::AppStarting } else { $Form.Cursor = [System.Windows.Forms.Cursors]::Default }
+function Pump { [System.Windows.Forms.Application]::DoEvents() }
+
+function Set-Status([string]$Text, $Color = $null) {
+    $StatusLabel.Text = $Text
+    if ($Color) { $StatusLabel.ForeColor = $Color } else { $StatusLabel.ForeColor = $ColorHint }
 }
 
-function Update-InstalledLabel {
-    $path = $PathBox.Text.Trim()
-    if (-not (Test-CivFolder $path)) {
-        $InstalledLabel.Text = 'Civilization V not found in this folder. Pick the folder that holds CivilizationV.exe.'
-        $InstalledLabel.ForeColor = [System.Drawing.Color]::DarkRed
+function Set-Details([bool]$Show) {
+    $LogBox.Visible = $Show
+    if ($Show) {
+        $Form.ClientSize = New-Object System.Drawing.Size(640, 766)
+        $DetailsLink.Text = 'Hide details'
+    } else {
+        $Form.ClientSize = New-Object System.Drawing.Size(640, 608)
+        $DetailsLink.Text = 'Show details'
+    }
+}
+
+function Get-SelectedBuild {
+    $i = $VersionCombo.SelectedIndex
+    if ($i -lt 0 -or $i -ge $script:Versions.Count) { return $null }
+    return $script:Versions[$i]
+}
+
+function Set-Busy([bool]$Busy) {
+    $script:Busy = $Busy
+    foreach ($c in @($PathBox, $BrowseButton, $VersionCombo, $RefreshButton, $CacheCheck, $RatingsCheck, $InstallButton, $PlayButton)) {
+        $c.Enabled = -not $Busy
+    }
+    $CancelButton.Visible = $Busy
+    $CancelButton.Enabled = $Busy
+    if ($Busy) {
+        $Form.Cursor = [System.Windows.Forms.Cursors]::AppStarting
+    } else {
+        $Form.Cursor = [System.Windows.Forms.Cursors]::Default
+        Update-Status
+    }
+}
+
+# The folder line, the install button's text and the hint below the button, from the folder and the selected build.
+function Update-Status {
+    if ($script:Busy) { return }
+    $path = $PathBox.Text.Trim().TrimEnd('\')
+    $civOk = Test-CivFolder $path
+    $malros = @()
+    $script:InstalledVersion = ''
+    if (-not $civOk) {
+        $FolderLabel.Text = 'Civilization V was not found in this folder. Click Browse... and pick the folder that holds CivilizationV.exe.'
+        $FolderLabel.ForeColor = $ColorBad
+    } else {
+        $malros = @(Get-DlcPackages $path | Where-Object { $_.IsMalros })
+        if ($malros.Count -eq 0) {
+            $FolderLabel.Text = 'Civilization V found. The Malros Mod is not installed yet.'
+        } else {
+            $script:InstalledVersion = Get-PackageVersion $malros[0]
+            $FolderLabel.Text = 'Civilization V found. Installed: ' + (($malros | ForEach-Object { $_.Folder }) -join ', ')
+        }
+        $FolderLabel.ForeColor = $ColorGood
+    }
+
+    $v = Get-SelectedBuild
+    $PlayButton.Enabled = $civOk -and $malros.Count -gt 0
+
+    if (-not $civOk) {
+        $InstallButton.Text = 'Install'
+        $InstallButton.Enabled = $false
+        Set-Status 'Step 1: pick the Civilization V folder.' $ColorBad
         return
     }
-    $malros = @(Get-DlcPackages $path | Where-Object { $_.IsMalros })
-    if ($malros.Count -eq 0) {
-        $InstalledLabel.Text = 'Installed: no Malros Mod build.'
-    } else {
-        $InstalledLabel.Text = 'Installed: ' + (($malros | ForEach-Object { $_.Folder }) -join ', ')
+    if (-not $v) {
+        $InstallButton.Text = 'Install'
+        $InstallButton.Enabled = $false
+        if ($script:Versions.Count -eq 0) { Set-Status 'No builds listed. Check your internet connection and click Refresh.' $ColorBad }
+        else { Set-Status 'Step 2: pick a build.' }
+        return
     }
-    $InstalledLabel.ForeColor = [System.Drawing.Color]::DarkGreen
+    $InstallButton.Enabled = $true
+    $installed = $script:InstalledVersion
+    $selected = [string]$v.version
+    if (-not $installed) {
+        $InstallButton.Text = 'Install ' + $selected
+        Set-Status 'Ready to install.'
+    } elseif ($installed -eq $selected) {
+        $InstallButton.Text = 'Reinstall ' + $selected
+        Set-Status ('{0} is installed already. Reinstalling repairs a damaged installation.' -f $selected) $ColorGood
+    } else {
+        # The list is newest first.
+        $installedIndex = -1
+        for ($i = 0; $i -lt $script:Versions.Count; $i++) { if ([string]$script:Versions[$i].version -eq $installed) { $installedIndex = $i } }
+        if ($installedIndex -ge 0 -and $installedIndex -lt $VersionCombo.SelectedIndex) {
+            $InstallButton.Text = 'Install ' + $selected
+            Set-Status ('Note: {0} is older than the installed {1}.' -f $selected, $installed) $ColorBad
+        } else {
+            $InstallButton.Text = 'Update to ' + $selected
+            Set-Status ('Updates {0} to {1}.' -f $installed, $selected)
+        }
+    }
 }
 
 function Update-Notes {
-    $i = $VersionCombo.SelectedIndex
-    if ($i -lt 0 -or $i -ge $script:Versions.Count) { $NotesBox.Text = ''; return }
-    $v = $script:Versions[$i]
+    $v = Get-SelectedBuild
+    if (-not $v) { return }
     $notes = ''
     if ($v.PSObject.Properties['notes'] -and $v.notes) { $notes = [string]$v.notes }
     $NotesBox.Text = ($notes -replace "`r?`n", "`r`n")
@@ -188,14 +349,20 @@ function Get-Json([string]$Url) {
 function Load-Index {
     $VersionCombo.Items.Clear()
     $script:Versions = @()
-    $NotesBox.Text = ''
+    $NotesBox.Text = 'Getting the list of builds...'
     $UpdateLink.Visible = $false
+    Set-Status 'Getting the list of builds...'
+    $Form.Cursor = [System.Windows.Forms.Cursors]::WaitCursor
+    Pump
     Write-Log 'Getting the list of builds...'
     try {
         # Newest first. A deleted release takes its build out of the list.
         $releases = Get-Json "$ProjectApi/releases?per_page=100"
     } catch {
         Write-Log ('Could not get the list of builds: ' + $_.Exception.Message)
+        $NotesBox.Text = "Could not get the list of builds from GitLab:`r`n" + $_.Exception.Message + "`r`n`r`nCheck your internet connection and click Refresh."
+        $Form.Cursor = [System.Windows.Forms.Cursors]::Default
+        Update-Status
         return
     }
     $versions = @()
@@ -224,11 +391,16 @@ function Load-Index {
         $versions += $info
     }
     $script:Versions = $versions
-    foreach ($v in $script:Versions) {
-        $VersionCombo.Items.Add(('{0}   ({1}, {2})' -f $v.version, $v.date, (Format-Size $v.size))) | Out-Null
+    $NotesBox.Text = ''
+    for ($i = 0; $i -lt $script:Versions.Count; $i++) {
+        $v = $script:Versions[$i]
+        $text = '{0}     {1}, {2}' -f $v.version, $v.date, (Format-Size $v.size)
+        if ($i -eq 0) { $text += '     (newest)' }
+        $VersionCombo.Items.Add($text) | Out-Null
     }
-    if ($VersionCombo.Items.Count -gt 0) { $VersionCombo.SelectedIndex = 0 }
     Write-Log ('{0} build(s) available.' -f $script:Versions.Count)
+    $Form.Cursor = [System.Windows.Forms.Cursors]::Default
+    if ($VersionCombo.Items.Count -gt 0) { $VersionCombo.SelectedIndex = 0 } else { Update-Status }
     if ($installer) {
         $isNewer = $false
         try { $isNewer = ([version]$installer.Version -gt [version]$InstallerVersion) } catch { }
@@ -246,8 +418,11 @@ function Load-Index {
 
 function Fail([string]$Text) {
     Write-Log ('ERROR: ' + $Text)
+    $script:Downloading = $false
     $Progress.Value = 0
     Set-Busy $false
+    Set-Status 'Not installed. See the details below.' $ColorBad
+    Set-Details $true
     [System.Windows.Forms.MessageBox]::Show($Form, $Text, 'Malros Mod Installer', 'OK', 'Error') | Out-Null
 }
 
@@ -263,16 +438,16 @@ function Start-Install {
         Fail 'This is not a Civilization V folder. Pick the folder that holds CivilizationV.exe and the Assets folder.'
         return
     }
-    $i = $VersionCombo.SelectedIndex
-    if ($i -lt 0 -or $i -ge $script:Versions.Count) {
+    $v = Get-SelectedBuild
+    if (-not $v) {
         Fail 'No build selected. Click Refresh to get the list of builds.'
         return
     }
-    $v = $script:Versions[$i]
 
-    if (@(Get-Process -Name 'CivilizationV*' -ErrorAction SilentlyContinue).Count -gt 0) {
-        Fail 'Civilization V is running. Close the game first.'
-        return
+    while (@(Get-Process -Name 'CivilizationV*' -ErrorAction SilentlyContinue).Count -gt 0) {
+        $answer = [System.Windows.Forms.MessageBox]::Show($Form, "Civilization V is still running.`r`n`r`nClose the game, then click Retry.",
+            'Malros Mod Installer', 'RetryCancel', 'Warning')
+        if ($answer -ne 'Retry') { return }
     }
 
     $dlc = Join-Path $civ 'Assets\DLC'
@@ -287,7 +462,7 @@ function Start-Install {
         return
     }
 
-    # Longest path once installed: the index stores the longest path inside the zip, top folder included.
+    # Longest path once installed: the index stores the longest path inside the mod's folder, top folder included.
     if ($v.PSObject.Properties['longest_path'] -and $v.longest_path) {
         $longest = [Math]::Max($dlc.Length, $staging.Length) + 1 + [int]$v.longest_path
         if ($longest -gt $MaxPath) {
@@ -307,15 +482,15 @@ function Start-Install {
         if ($answer -ne 'Yes') { return }
     }
 
-    $text = "Install Malros Mod {0} into`r`n{1}?" -f $v.version, $dlc
+    $text = "Install Malros Mod {0}?`r`n`r`nThe mod goes to:`r`n  {1}" -f $v.version, $dlc
     if ($malros.Count -gt 0) {
-        $text += "`r`n`r`nThese builds will be moved to the folder {0} next to Assets (the game does not load them there; an earlier backup in it is deleted):`r`n  {1}" -f $BackupName, (($malros | ForEach-Object { $_.Folder }) -join "`r`n  ")
+        $text += "`r`n`r`nThe installed build is moved to the backup folder {0} next to Assets (the game does not load it there; an older backup is deleted):`r`n  {1}" -f $BackupName, (($malros | ForEach-Object { $_.Folder }) -join "`r`n  ")
     }
     if ($others.Count -gt 0) {
-        $text += "`r`n`r`nOther mod packs in Assets\DLC (they stay; the game loads them together with this mod, which usually does not work):`r`n  {0}" -f (($others | ForEach-Object { $_.Folder + '  (' + $_.PackageName + ')' }) -join "`r`n  ")
+        $text += "`r`n`r`nOther mod packs in Assets\DLC stay where they are. The game loads them together with this mod, which usually does not work:`r`n  {0}" -f (($others | ForEach-Object { $_.Folder + '  (' + $_.PackageName + ')' }) -join "`r`n  ")
     }
-    $answer = [System.Windows.Forms.MessageBox]::Show($Form, $text, 'Malros Mod Installer', 'YesNo', 'Question')
-    if ($answer -ne 'Yes') { return }
+    $answer = [System.Windows.Forms.MessageBox]::Show($Form, $text, 'Malros Mod Installer', 'OKCancel', 'Question')
+    if ($answer -ne 'OK') { return }
 
     Set-Busy $true
     $LogBox.Clear()
@@ -328,29 +503,39 @@ function Start-Install {
     $script:Job = @{ Version = $v; Civ = $civ; Dlc = $dlc; Staging = $staging; Backup = $backup; Zip = $zip; Malros = $malros }
 
     Write-Log ("Downloading {0} ({1})..." -f $v.file, (Format-Size $v.size))
+    Set-Status 'Downloading...'
     $script:Client = New-Object Net.WebClient
     $script:Client.Headers.Add('User-Agent', "MalrosInstaller/$InstallerVersion")
     $script:Client.add_DownloadProgressChanged({
         param($s, $e)
         $Progress.Value = [Math]::Min(70, [int]($e.ProgressPercentage * 0.7))
-        $StatusLabel.Text = ('Downloading: {0} of {1}' -f (Format-Size $e.BytesReceived), (Format-Size $script:Job.Version.size))
+        Set-Status ('Downloading: {0} of {1}' -f (Format-Size $e.BytesReceived), (Format-Size $script:Job.Version.size))
     })
     $script:Client.add_DownloadFileCompleted({
         param($s, $e)
-        if ($e.Error) { Fail ('The download failed: ' + $e.Error.Message); return }
-        if ($e.Cancelled) { Fail 'The download was cancelled.'; return }
+        $script:Downloading = $false
+        $CancelButton.Enabled = $false
+        if ($e.Cancelled) { Stop-Install; return }
+        if ($e.Error) { Fail ('The download failed: ' + $e.Error.Message + "`r`n`r`nCheck your internet connection and try again."); return }
         Complete-Install
     })
+    $script:Downloading = $true
     $script:Client.DownloadFileAsync([Uri][string]$v.url, $zip)
 }
 
-function Pump { [System.Windows.Forms.Application]::DoEvents() }
+function Stop-Install {
+    Write-Log 'Download cancelled. Nothing was changed.'
+    Remove-FolderQuietly $script:Job.Staging
+    $Progress.Value = 0
+    Set-Busy $false
+    Set-Status 'Cancelled. Nothing was changed.'
+}
 
 function Complete-Install {
     $job = $script:Job
     $v = $job.Version
     try {
-        $StatusLabel.Text = 'Checking the download...'
+        Set-Status 'Checking the download...'
         Pump
         $length = (Get-Item -LiteralPath $job.Zip).Length
         if ($length -ne [long]$v.size) { Fail ("The download has {0} bytes instead of {1}. Try again." -f $length, $v.size); return }
@@ -359,7 +544,7 @@ function Complete-Install {
         Write-Log 'Download complete and checked.'
 
         # Unpack entry by entry, so the progress bar moves and the window stays responsive.
-        $StatusLabel.Text = 'Unpacking...'
+        Set-Status 'Unpacking...'
         $root = [IO.Path]::GetFullPath($job.Staging) + '\'
         $archive = [IO.Compression.ZipFile]::OpenRead($job.Zip)
         try {
@@ -377,8 +562,8 @@ function Complete-Install {
                 }
                 $n++
                 if ($n % 40 -eq 0) {
-                    $Progress.Value = 70 + [int](20 * $n / $count)
-                    $StatusLabel.Text = ('Unpacking: {0} of {1} files' -f $n, $count)
+                    $Progress.Value = 70 + [int](18 * $n / $count)
+                    Set-Status ('Unpacking: {0} of {1} files' -f $n, $count)
                     Pump
                 }
             }
@@ -391,9 +576,9 @@ function Complete-Install {
         Remove-Item -LiteralPath $job.Zip -Force
 
         # Older builds out of Assets\DLC. Only the latest backup is kept.
-        $Progress.Value = 92
+        $Progress.Value = 90
         if ($job.Malros.Count -gt 0) {
-            $StatusLabel.Text = 'Moving older builds to the backup...'
+            Set-Status 'Moving the old build to the backup...'
             Pump
             Remove-FolderQuietly $job.Backup
             New-Item -ItemType Directory -Path $job.Backup -Force | Out-Null
@@ -406,13 +591,30 @@ function Complete-Install {
         $installed = Join-Path $job.Dlc ([string]$v.folder)
         [IO.Directory]::Move($unpacked, $installed)
         Write-Log ('Installed to ' + $installed)
+
         Remove-FolderQuietly $job.Staging
+
+        # The maps come with the build (its Maps folder); older copies in Documents would clash with them.
+        $Progress.Value = 92
+        $hasMaps = Test-Path -LiteralPath (Join-Path $installed 'Maps') -PathType Container
+        $movedMaps = 0
+        $mapsProblem = $false
+        if ($hasMaps) {
+            Set-Status 'Moving old copies of the maps to the backup...'
+            Pump
+            try {
+                $movedMaps = Move-OldMapCopies (Join-Path $installed 'Maps') $job.Civ
+            } catch {
+                $mapsProblem = $true
+                Write-Log ('Could not move the old map files: ' + $_.Exception.Message)
+            }
+        }
 
         $Progress.Value = 95
         if ($CacheCheck.Checked) {
-            $cache = Join-Path ([Environment]::GetFolderPath('MyDocuments')) "My Games\Sid Meier's Civilization 5\cache"
+            $cache = Join-Path $CivUserFolder 'cache'
             if (Test-Path -LiteralPath $cache) {
-                $StatusLabel.Text = 'Clearing the game cache...'
+                Set-Status 'Clearing the game cache...'
                 Pump
                 foreach ($item in Get-ChildItem -LiteralPath $cache -Force) {
                     try { Remove-Item -LiteralPath $item.FullName -Recurse -Force } catch { Write-Log ("Could not delete {0}: {1}" -f $item.FullName, $_.Exception.Message) }
@@ -427,7 +629,7 @@ function Complete-Install {
         if ($RatingsCheck.Checked) {
             $ratings = Join-Path $installed 'UpdateRatings.ps1'
             if (Test-Path -LiteralPath $ratings) {
-                $StatusLabel.Text = 'Downloading the lobby ratings...'
+                Set-Status 'Downloading the lobby ratings...'
                 Pump
                 $powershell = Join-Path $PSHOME 'powershell.exe'
                 $output = & $powershell -NoProfile -ExecutionPolicy Bypass -File $ratings 2>&1
@@ -436,11 +638,21 @@ function Complete-Install {
         }
 
         $Progress.Value = 100
-        $StatusLabel.Text = 'Done.'
-        Write-Log ("Malros Mod {0} is installed. Start Civilization V." -f $v.version)
+        Write-Log ("Malros Mod {0} is installed." -f $v.version)
         Set-Busy $false
-        Update-InstalledLabel
-        [System.Windows.Forms.MessageBox]::Show($Form, ("Malros Mod {0} is installed.`r`n`r`nEveryone in a game needs the same build." -f $v.version), 'Malros Mod Installer', 'OK', 'Information') | Out-Null
+        $done = "Malros Mod {0} is installed." -f $v.version
+        if ($hasMaps) { $done = "Malros Mod {0} and the Defiance maps are installed." -f $v.version }
+        Set-Status $done $ColorGood
+        $message = $done + "`r`n`r`nEveryone in a game needs the same build."
+        if ($movedMaps -gt 0) {
+            $message += "`r`n`r`n{0} old copies of the map scripts were moved from your Maps folder to:`r`n  {1}" -f $movedMaps, $MapsBackupFolder
+        }
+        if ($mapsProblem) {
+            $message += "`r`n`r`nOld copies of the Defiance maps in your Maps folder could not be moved; see the details. Remove them by hand, or the game may use the old scripts."
+            Set-Details $true
+        }
+        $answer = [System.Windows.Forms.MessageBox]::Show($Form, $message + "`r`n`r`nStart Civilization V now?", 'Malros Mod Installer', 'YesNo', 'Information')
+        if ($answer -eq 'Yes') { Start-Game }
     } catch {
         Fail ('Installation failed: ' + $_.Exception.Message)
     }
@@ -451,118 +663,100 @@ function Complete-Install {
 
 $Form = New-Object System.Windows.Forms.Form
 $Form.Text = "Malros Mod Installer $InstallerVersion"
-$Form.ClientSize = New-Object System.Drawing.Size(620, 600)
 $Form.StartPosition = 'CenterScreen'
 $Form.FormBorderStyle = 'FixedSingle'
 $Form.MaximizeBox = $false
 $Form.Font = New-Object System.Drawing.Font('Segoe UI', 9)
 
-function New-Label([string]$Text, [int]$X, [int]$Y, [int]$W) {
-    $l = New-Object System.Windows.Forms.Label
-    $l.Text = $Text
-    $l.Location = New-Object System.Drawing.Point($X, $Y)
-    $l.Size = New-Object System.Drawing.Size($W, 20)
-    $Form.Controls.Add($l)
-    return $l
+function New-Control([string]$Type, $Parent, [int]$X, [int]$Y, [int]$W, [int]$H, [string]$Text = '') {
+    $c = New-Object ('System.Windows.Forms.' + $Type)
+    $c.Location = New-Object System.Drawing.Point($X, $Y)
+    $c.Size = New-Object System.Drawing.Size($W, $H)
+    if ($Text) { $c.Text = $Text }
+    $Parent.Controls.Add($c)
+    return $c
 }
 
-New-Label 'Civilization V folder (the one with CivilizationV.exe):' 12 12 596 | Out-Null
-$PathBox = New-Object System.Windows.Forms.TextBox
-$PathBox.Location = New-Object System.Drawing.Point(12, 34)
-$PathBox.Size = New-Object System.Drawing.Size(500, 24)
-$Form.Controls.Add($PathBox)
-$BrowseButton = New-Object System.Windows.Forms.Button
-$BrowseButton.Text = 'Browse...'
-$BrowseButton.Location = New-Object System.Drawing.Point(518, 32)
-$BrowseButton.Size = New-Object System.Drawing.Size(90, 27)
-$Form.Controls.Add($BrowseButton)
+$Header = New-Control 'Panel' $Form 0 0 640 64
+$Header.BackColor = [System.Drawing.Color]::White
+$Title = New-Control 'Label' $Header 16 8 600 30 'Malros Mod Installer'
+$Title.Font = New-Object System.Drawing.Font('Segoe UI', 15, [System.Drawing.FontStyle]::Bold)
+$Subtitle = New-Control 'Label' $Header 18 38 600 20 'Installs the Malros Mod and the Defiance maps for Civilization V. Close the game first.'
+$Subtitle.ForeColor = $ColorHint
 
-$InstalledLabel = New-Label '' 12 64 596
+$FolderGroup = New-Control 'GroupBox' $Form 12 74 616 92 '1. Civilization V folder'
+$PathBox = New-Control 'TextBox' $FolderGroup 12 24 486 24
+$BrowseButton = New-Control 'Button' $FolderGroup 506 22 98 27 'Browse...'
+$FolderLabel = New-Control 'Label' $FolderGroup 12 54 592 34
 
-New-Label 'Build:' 12 96 596 | Out-Null
-$VersionCombo = New-Object System.Windows.Forms.ComboBox
+$BuildGroup = New-Control 'GroupBox' $Form 12 174 616 224 '2. Build'
+$VersionCombo = New-Control 'ComboBox' $BuildGroup 12 24 486 24
 $VersionCombo.DropDownStyle = 'DropDownList'
-$VersionCombo.Location = New-Object System.Drawing.Point(12, 118)
-$VersionCombo.Size = New-Object System.Drawing.Size(500, 24)
-$Form.Controls.Add($VersionCombo)
-$RefreshButton = New-Object System.Windows.Forms.Button
-$RefreshButton.Text = 'Refresh'
-$RefreshButton.Location = New-Object System.Drawing.Point(518, 116)
-$RefreshButton.Size = New-Object System.Drawing.Size(90, 27)
-$Form.Controls.Add($RefreshButton)
-
-$NotesBox = New-Object System.Windows.Forms.TextBox
+$RefreshButton = New-Control 'Button' $BuildGroup 506 22 98 27 'Refresh'
+$NotesBox = New-Control 'TextBox' $BuildGroup 12 56 592 156
 $NotesBox.Multiline = $true
 $NotesBox.ReadOnly = $true
 $NotesBox.ScrollBars = 'Vertical'
-$NotesBox.Location = New-Object System.Drawing.Point(12, 150)
-$NotesBox.Size = New-Object System.Drawing.Size(596, 130)
-$Form.Controls.Add($NotesBox)
+$NotesBox.BackColor = [System.Drawing.SystemColors]::Window
 
-$CacheCheck = New-Object System.Windows.Forms.CheckBox
-$CacheCheck.Text = 'Clear the game cache (recommended after every update)'
+$OptionsGroup = New-Control 'GroupBox' $Form 12 406 616 74 '3. Options'
+$CacheCheck = New-Control 'CheckBox' $OptionsGroup 12 22 592 22 'Clear the game cache (recommended after every update)'
 $CacheCheck.Checked = $true
-$CacheCheck.Location = New-Object System.Drawing.Point(12, 290)
-$CacheCheck.Size = New-Object System.Drawing.Size(596, 22)
-$Form.Controls.Add($CacheCheck)
-$RatingsCheck = New-Object System.Windows.Forms.CheckBox
-$RatingsCheck.Text = 'Download the lobby ratings (UpdateRatings, only the host needs them)'
+$RatingsCheck = New-Control 'CheckBox' $OptionsGroup 12 46 592 22 'Download the lobby ratings (only the host needs them)'
 $RatingsCheck.Checked = $true
-$RatingsCheck.Location = New-Object System.Drawing.Point(12, 314)
-$RatingsCheck.Size = New-Object System.Drawing.Size(596, 22)
-$Form.Controls.Add($RatingsCheck)
 
-$InstallButton = New-Object System.Windows.Forms.Button
-$InstallButton.Text = 'Install'
-$InstallButton.Location = New-Object System.Drawing.Point(12, 344)
-$InstallButton.Size = New-Object System.Drawing.Size(120, 32)
-$Form.Controls.Add($InstallButton)
-$StatusLabel = New-Label '' 142 351 466
+$InstallButton = New-Control 'Button' $Form 12 490 236 40 'Install'
+$InstallButton.Font = New-Object System.Drawing.Font('Segoe UI', 10, [System.Drawing.FontStyle]::Bold)
+$CancelButton = New-Control 'Button' $Form 256 490 100 40 'Cancel'
+$CancelButton.Visible = $false
+$PlayButton = New-Control 'Button' $Form 460 490 168 40 'Start Civilization V'
 
-$Progress = New-Object System.Windows.Forms.ProgressBar
-$Progress.Location = New-Object System.Drawing.Point(12, 384)
-$Progress.Size = New-Object System.Drawing.Size(596, 18)
+$StatusLabel = New-Control 'Label' $Form 12 538 616 20
+$Progress = New-Control 'ProgressBar' $Form 12 560 616 16
 $Progress.Maximum = 100
-$Form.Controls.Add($Progress)
 
-$LogBox = New-Object System.Windows.Forms.TextBox
+$UpdateLink = New-Control 'LinkLabel' $Form 12 584 500 20
+$UpdateLink.Visible = $false
+$DetailsLink = New-Control 'LinkLabel' $Form 528 584 100 20 'Show details'
+$DetailsLink.TextAlign = 'TopRight'
+
+$LogBox = New-Control 'TextBox' $Form 12 610 616 146
 $LogBox.Multiline = $true
 $LogBox.ReadOnly = $true
 $LogBox.ScrollBars = 'Vertical'
-$LogBox.Location = New-Object System.Drawing.Point(12, 410)
-$LogBox.Size = New-Object System.Drawing.Size(596, 150)
-$Form.Controls.Add($LogBox)
-
-$UpdateLink = New-Object System.Windows.Forms.LinkLabel
-$UpdateLink.Location = New-Object System.Drawing.Point(12, 568)
-$UpdateLink.Size = New-Object System.Drawing.Size(596, 22)
-$UpdateLink.Visible = $false
-$Form.Controls.Add($UpdateLink)
+$LogBox.BackColor = [System.Drawing.SystemColors]::Window
+Set-Details $false
 
 $BrowseButton.add_Click({
     $dialog = New-Object System.Windows.Forms.FolderBrowserDialog
     $dialog.Description = 'Pick the Civilization V folder (it holds CivilizationV.exe and the Assets folder).'
     if (Test-Path -LiteralPath $PathBox.Text) { $dialog.SelectedPath = $PathBox.Text }
-    if ($dialog.ShowDialog($Form) -eq 'OK') {
-        $PathBox.Text = $dialog.SelectedPath
-        Update-InstalledLabel
+    if ($dialog.ShowDialog($Form) -eq 'OK') { $PathBox.Text = $dialog.SelectedPath }
+})
+$PathBox.add_TextChanged({ Update-Status })
+$RefreshButton.add_Click({ try { Load-Index } catch { Fail ('Could not read the list of builds: ' + $_.Exception.Message) } })
+$VersionCombo.add_SelectedIndexChanged({ Update-Notes; Update-Status })
+$InstallButton.add_Click({ try { Start-Install } catch { Fail ('Installation failed: ' + $_.Exception.Message) } })
+$CancelButton.add_Click({
+    if ($script:Downloading -and $script:Client) {
+        $CancelButton.Enabled = $false
+        Set-Status 'Cancelling...'
+        $script:Client.CancelAsync()
     }
 })
-$PathBox.add_Leave({ Update-InstalledLabel })
-$RefreshButton.add_Click({ try { Load-Index } catch { Fail ('Could not read the list of builds: ' + $_.Exception.Message) } })
-$VersionCombo.add_SelectedIndexChanged({ Update-Notes })
-$InstallButton.add_Click({ try { Start-Install } catch { Fail ('Installation failed: ' + $_.Exception.Message) } })
+$PlayButton.add_Click({ Start-Game })
 $UpdateLink.add_LinkClicked({ if ($UpdateLink.Tag) { Start-Process ([string]$UpdateLink.Tag) } })
+$DetailsLink.add_LinkClicked({ Set-Details (-not $LogBox.Visible) })
 $Form.add_FormClosing({
     param($s, $e)
-    if (-not $InstallButton.Enabled -and $script:Job) {
+    if ($script:Busy -and $script:Job) {
         $answer = [System.Windows.Forms.MessageBox]::Show($Form, 'The installation is still running. Close anyway?', 'Malros Mod Installer', 'YesNo', 'Warning')
         if ($answer -ne 'Yes') { $e.Cancel = $true; return }
         if ($script:Client) { $script:Client.CancelAsync() }
     }
 })
 $Form.add_Shown({
-    Write-Log "Malros Mod Installer $InstallerVersion"
+    Write-Log "Malros Mod Installer $InstallerVersion (log: $LogFile)"
     $found = $null
     try {
         if (Test-Path -LiteralPath $SettingsFile) {
@@ -578,7 +772,8 @@ $Form.add_Shown({
         $PathBox.Text = "C:\Program Files (x86)\Steam\steamapps\common\$CivFolderName"
         Write-Log 'Civilization V was not found automatically. Pick its folder with Browse...'
     }
-    Update-InstalledLabel
+    Update-Status
+    Pump
     try { Load-Index } catch { Write-Log ('Could not read the list of builds: ' + $_.Exception.Message) }
 })
 
