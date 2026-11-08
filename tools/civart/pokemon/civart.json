@@ -1,29 +1,33 @@
 {
 	"out_dir": "Mods/Skirmish Mod/Civilization Art/Pokemon",
-	"colors": {
-		"icon": [1.00, 0.84, 0.18],
-		"background": [0.13, 0.32, 0.63]
-	},
 	"atlas": {
 		"file": "PokemonAtlas_{size}.dds",
 		"columns": 2,
 		"rows": 2,
 		"sizes": [256, 128, 80, 64, 45, 32],
 		"cells": [
-			{ "index": 0, "emblem": "src/emblem.png" },
-			{ "index": 1, "unit": "src/bc_leader_cell.png", "symbol": "src/emblem.png" },
-			{ "index": 2, "unit": "src/pikachu.png", "symbol": "src/emblem.png" },
-			{ "index": 3, "unit": "src/bc_company_cell.png", "symbol": "src/emblem.png", "badge": true }
+			{ "index": 0, "portrait": "src/cartoon/pokeball.png" },
+			{ "index": 1, "portrait": "src/cartoon/ash.png" },
+			{ "index": 2, "portrait": "src/cartoon/pikachu.png" },
+			{ "index": 3, "portrait": "src/cartoon/gym.png" }
+		]
+	},
+	"flags": {
+		"file": "PokemonPikachuFlag_32.dds",
+		"columns": 1,
+		"rows": 1,
+		"cells": [
+			{ "index": 0, "shape": "symbol", "symbol": "src/cartoon/flag.png" }
 		]
 	},
 	"alpha": {
 		"file": "PokemonAlpha_{size}.dds",
-		"source": "src/emblem.png",
+		"source": "src/cartoon/emblem.png",
 		"sizes": [128, 80, 64, 48, 45, 32, 24, 16]
 	},
 	"dawn": {
 		"file": "Pokemon_DoM.dds",
-		"source": "src/dawn.png",
+		"source": "src/cartoon/dawn.png",
 		"width": 1024,
 		"height": 768
 	}

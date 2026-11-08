@@ -9,6 +9,10 @@ Not yet tested in a live game.
 - 360 No-scoper no longer starts with Indirect Fire. It keeps +10% Combat Strength against Archer, Mounted Ranged and Siege units.
 - The Call of Duty icons are smaller and now match the size of the other civilizations' icons.
 
+### Pokemon
+
+- New artwork in a Pokemon anime look: Poke Ball civilization icon and emblem, Ash leader icon, Pikachu icon and map flag, Pokemon Gym icon and a Dawn of Man with Pikachu. Replaces the dark fantasy artwork.
+
 ## 8.5.3-B3.7.2
 
 Not yet tested in a live game. Everyone must reinstall this build and start a new game.
