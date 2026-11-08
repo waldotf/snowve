@@ -2406,6 +2406,16 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 					}
 				}
 			}
+
+			// Own Land Restriction - never on a tile another player owns, a teammate's included (civ-unique improvements).
+			// Unowned tiles are left to the rules above. Checked even with IgnoreOwnership; gifts to minors (!bTestPlotOwner) skip it.
+			if(bTestPlotOwner && GC.getImprovementInfo(eImprovement)->IsOwnLandRestriction())
+			{
+				if(isOwned() && getOwner() != ePlayer)
+				{
+					return false;
+				}
+			}
 		}
 
 		bValid = true;

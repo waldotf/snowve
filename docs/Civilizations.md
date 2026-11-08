@@ -4,6 +4,8 @@ This document provides comprehensive information about the civilizations availab
 
 **Note**: Leaders, unique abilities and the unique buildings, units and improvements (with what they replace) match what the game loads. Effects are described as the game describes them, with a note where the behaviour is easy to misread.
 
+**Unique improvements** can only be built in your own territory (or on unowned tiles, where the improvement allows it), never in a teammate's.
+
 ## Table of Contents (Alphabetically Sorted)
 
 ### Civilizations

@@ -177284,6 +177284,9 @@ Fruitstrike
 		     BecomesBarbarianCamp = a real barbarian camp replaces it when finished (CvBarbarians::DoCampBuiltByPlayer). Han Border Tribe. -->
 		<Column name="JustOutsideBorders" type="boolean" default="false" />
 		<Column name="BecomesBarbarianCamp" type="boolean" default="false" />
+		<!-- Snowve: OwnLandRestriction = can't be built on a tile another player owns, a teammate's included (CvPlot::canBuild).
+		     Set on every civ-unique (SpecificCivRequired) improvement; false for general ones, which teammates may build in each other's land. -->
+		<Column name="OwnLandRestriction" type="boolean" default="false" />
 	</Table>
 	<Improvements>
 		<Delete />
@@ -178378,6 +178381,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_TERRACE_FARM</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_INCA</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>true</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178434,6 +178438,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MOAI_STATUES</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>true</RiverSideMakesValid>
@@ -178544,6 +178549,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_POLDER</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_NETHERLANDS</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178654,6 +178660,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_BRAZILWOOD_CAMP</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_BRAZIL</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178710,6 +178717,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_KASBAH</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_MOROCCO</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178766,6 +178774,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_CHATEAU</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_FRANCE</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178822,6 +178831,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MOTTE_BAILEY</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_NORM</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178878,6 +178888,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_TIPIS</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_SIOUX</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178934,6 +178945,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MONOLITH_EURO</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_LITHUANIA</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178990,6 +179002,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_CL_KAMPUNG</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_BRUNE</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179045,6 +179058,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_BARBARIAN_CAMP</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_GOTH</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179100,6 +179114,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_ARCHAEOLOGICAL_DIG</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_TIBET</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>true</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179267,6 +179282,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_US_WALES</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>true</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179323,6 +179339,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_POLDER</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_NETHERLANDS</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179379,6 +179396,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MONOLITHIC_CHURCH</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_AKSUM</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179543,6 +179561,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MC_MAORI_PA</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_MC_MAORI</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>true</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179767,6 +179786,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_TERRACE_FARM</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_LEKBOERS</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179823,6 +179843,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FEITORIA</ArtDefineTag> 
 			<SpecificCivRequired>true</SpecificCivRequired> 
 			<CivilizationType>CIVILIZATION_PORTUGAL</CivilizationType> 
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid> 
 			<FreshWaterMakesValid>false</FreshWaterMakesValid> 
 			<RiverSideMakesValid>true</RiverSideMakesValid> 
@@ -179881,6 +179902,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_CL_KAMPUNG</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_BRUNE</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -321757,6 +321779,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_BARBARIAN_CAMP</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_HAN</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<JustOutsideBorders>true</JustOutsideBorders>
 			<BecomesBarbarianCamp>true</BecomesBarbarianCamp>
 			<BuildableOnResources>true</BuildableOnResources>
