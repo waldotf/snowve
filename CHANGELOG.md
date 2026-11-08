@@ -14,6 +14,10 @@ Not yet tested in a live game.
 - Art of War – Epic Training: Newly trained units get +7 XP for every Great Work in their city (was +5).
 - Feudalism – Landed Knights: +15% Production when building Mounted and Armored units.
 
+### Workers
+
+- Repairing a pillaged road or improvement takes the normal time again (was 1 turn).
+
 ## 8.5.3-B3.7.2
 
 Not yet tested in a live game. Everyone must reinstall this build and start a new game.
