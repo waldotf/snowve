@@ -2,6 +2,8 @@
 
 The built-in ImageGen tool produced the diplomacy scene, Dawn of Man painting, Education Center icon and Tokwon icon for this mod. The leader portrait is cropped from the diplomacy scene. Tokwon uses Tibet's existing improvement model on the map.
 
+The North Korea emblem uses a five-point star mask, drawn for this mod. The full-color medal is a red star on a light disc. The alpha atlas supplies the star shape for team-colored UI markers.
+
 Rebuild with `python tools/civart/build_civ_art.py tools/civart/north-korea/civart.json`.
 
 ## ImageGen prompts

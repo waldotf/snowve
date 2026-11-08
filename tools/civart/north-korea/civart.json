@@ -14,6 +14,10 @@
     ],
     "cells": [
       {
+        "index": 0,
+        "emblem": "src/emblem.png"
+      },
+      {
         "index": 1,
         "portrait": "src/leader.png"
       },
@@ -39,5 +43,31 @@
     "source": "src/diplo.png",
     "width": 1600,
     "height": 900
+  },
+  "colors": {
+    "icon": [
+      0.74,
+      0.09,
+      0.13
+    ],
+    "background": [
+      0.96,
+      0.96,
+      0.96
+    ]
+  },
+  "alpha": {
+    "file": "NorthKoreaAlpha_{size}.dds",
+    "source": "src/emblem.png",
+    "sizes": [
+      128,
+      80,
+      64,
+      48,
+      45,
+      32,
+      24,
+      16
+    ]
   }
 }
