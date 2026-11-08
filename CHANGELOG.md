@@ -9,6 +9,19 @@ Not yet tested in a live game.
 - 360 No-scoper no longer starts with Indirect Fire. It keeps +10% Combat Strength against Archer, Mounted Ranged and Siege units.
 - The Call of Duty icons are smaller and now match the size of the other civilizations' icons.
 
+### Defiance maps
+
+- The maps fixed in 8.5.3-B3.7.2 (no Citrus and no forest on desert) now show "(Desert Citrus Fix)" in their name in the lobby: Defiance Skirmish v7, Ball, Donut, Seton's Clutch and North vs South. A player who sees the name without it has an old map pack. Defiance Pangea is unchanged.
+- The maps are now part of the mod, in its Maps folder, the way the game's own map packs come with their DLC. Everyone with the same build has the same maps; copying a map pack to Documents\My Games\Sid Meier's Civilization 5\Maps is no longer needed. Remove such an old copy, or let the installer move it away: it uses the same file names, so the game could load the old scripts.
+
+### Installer 1.2
+
+- Moves old copies of the Defiance map scripts out of Documents\My Games\Sid Meier's Civilization 5\Maps into MalrosMapsBackup next to that folder, so the game uses the maps that come with the build.
+- Clearer window in three steps. The main button says Install, Update to or Reinstall, depending on the installed build, and a line below it says what will happen.
+- A download can be cancelled. If Civilization V is still running, the installer asks to close it and retry instead of stopping.
+- After installing, it offers to start Civilization V. The log is hidden behind "Show details" and opens by itself on an error.
+- Opening "Install Malros Mod.cmd" straight from the zip now explains that the zip has to be unpacked first.
+
 ### Olmec
 
 - Triceratops Pikeman no longer starts with Cover I.

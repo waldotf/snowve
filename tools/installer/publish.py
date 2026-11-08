@@ -4,8 +4,8 @@
   python3 tools/installer/publish.py --tag 8.5.3-B3.3             # what CI runs
   python3 tools/installer/publish.py --tag 8.5.3-B3.3 --dry-run   # zip locally, show info.json, upload nothing
 
-It zips the tagged tree like the test builds (top folder "Malros Mod <tag>", without tools/, Map Pack/ and the git
-files, plus a TEST-BUILD.txt from the tag message and INSTALL.txt) and uploads the zip and its info.json (size, SHA-256,
+It zips the tagged tree like the test builds (top folder "Malros Mod <tag>" with the Defiance maps in
+Maps/, without tools/ and the git files, plus a TEST-BUILD.txt from the tag message and INSTALL.txt) and uploads the zip and its info.json (size, SHA-256,
 longest path, notes) to the generic package registry of FevziVila/snowve-bingusslopification. It publishes the installer
 too if its $InstallerVersion is not there yet, and creates a release of the tag with links to both. The installer
 (MalrosInstaller.ps1) offers the builds that have a release, so deleting a release takes its build out of the installer.
@@ -33,7 +33,7 @@ INFO_FILE = 'info.json'
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 # Left out of the build zips, like in the test builds made by hand.
-EXCLUDED = ['tools', 'Map Pack', '.gitignore', '.gitlab-ci.yml']
+EXCLUDED = ['tools', '.gitignore', '.gitlab-ci.yml']
 INSTALLER_FILES = ['Install Malros Mod.cmd', 'MalrosInstaller.ps1', 'README.txt']
 INSTALLER_FOLDER = 'Malros Mod Installer'
 
