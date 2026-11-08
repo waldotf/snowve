@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "name": "CvUnitMovement.cpp",
+      "original": "fe5fa60984daae5193c5d4d437d26fbd6eb6a545682674121a11802d71d7b9b1",
+      "modified": "18b308b0657357dc44ec253955d7c0007ef718e4e2f8db76ff784bd23ccfd5a2"
+    },
+    {
+      "name": "CvCity.cpp",
+      "original": "7c192c4daf92b17296424a4c38a35fe7daf214b4d55d651280918990289d846b",
+      "modified": "a58a3696e0947b14664ff879f40bd3aff4199a138dfc69cfafa6a2e805d82a3d"
+    },
+    {
+      "name": "CvPlayer.cpp",
+      "original": "413dacca5253d497489921b5bdcd5f0f9772b50e90a9c98c8b759ccfad6adcc4",
+      "modified": "da81eb853d9f1e25b2769069ad3c9340ea416d7226718d53a366c3a5fd709918"
+    },
+    {
+      "name": "CvUnit.cpp",
+      "original": "6885936944e390686c3021b06c85762527ac7e4f43da3a0ee278ebcc36819e9c",
+      "modified": "32497e634cd68c36a9a2e9a6b8a82eeda3478bbb4d2cdbbfec7a441e23446e1e"
+    },
+    {
+      "name": "CvTradeClasses.h",
+      "original": "4ec93ffe1223d10dde2caa58a3868bc0894ced686f39ac73fe1eb1bf3409eb06",
+      "modified": "f8e449bdd0767a8f4e95eb018ad8c6d70c38a80369b26348d35d0fe4a4edc0cb"
+    },
+    {
+      "name": "CvTradeClasses.cpp",
+      "original": "7b9dd86569dd2c67a1ba134a840cec9f03658f517fbf2149cc6fa158fac5f88d",
+      "modified": "8e1ddf5ac56355a595273f2475e77c4f90c640b89064e8be29663b799312a1a6"
+    },
+    {
+      "name": "Lua/CvLuaGame.cpp",
+      "original": "5e319736653eaead9ed7f8d2ba984a50fea3e2d295de5f50d392888617d24319",
+      "modified": "b847e25943006b39efec9eed5370b62520f9ad9db6cc078f34cefd0d8f026c90"
+    },
+    {
+      "name": "CvTeam.cpp",
+      "original": "0b74fbcf0c2cfca6582064692e38020761827abd80eded899bf26bb5d7ed5d98",
+      "modified": "3e1a726ab86daeed0bb18e763580ca3940d4c14ab6c618009d7b68526da88895"
+    },
+    {
+      "name": "CvDllNetMessageHandler.cpp",
+      "original": "13ba76a822a65bb20cc5fdc5dbde4007249d8fff9829c84b62ba9db3d5fafb21",
+      "modified": "b4905ee92b655e029f42e0dda398a97b636285212391a37ddd5ff62e34ad461b"
+    },
+    {
+      "name": "CvNotifications.cpp",
+      "original": "9e4e6d4bc85f7b5ba7456c4d2578ee2dd7068083caa94bbc0458a5c448342714",
+      "modified": "fdf8b548cb9226d1f61428cf44cd48a9e19227f6e7f407afecca0b6332feed26"
+    },
+    {
+      "name": "CvPlayer.h",
+      "modified": "740bae15f8b0c468b6cac94b53f76390205b4f589d6f3104ed5b87ff0e9defee"
+    },
+    {
+      "name": "CvTraitClasses.cpp",
+      "modified": "5b1c50ab69b430c3a166b07aabde9c58ac77be13292d5b6aee51af93cacba6b3"
+    },
+    {
+      "name": "CvTraitClasses.h",
+      "modified": "f7921d77aee9240016e28929da693c57aa0ee0c0ba1828f0787ea51b81773476"
+    },
+    {
+      "name": "CvUnitCombat.cpp",
+      "modified": "4ff4583589c6ba0eab89fbaad9a9b25c01f0e8bff39380e506e2192b00efbcba"
+    }
+  ],
+  "helpers": [
+    {
+      "name": "NativeCivs.h",
+      "sha256": "455c8c435c964477ee59da4078d7a87a06d618cfee69177937f0960c87173488"
+    },
+    {
+      "name": "NativeExtraCivs.h",
+      "sha256": "24a1ca00255f3c4fe734d830f5b9ce61098fd0cb260c61badf03d93e299ab0a9"
+    },
+    {
+      "name": "NativeCivState.h",
+      "sha256": "8b3bf23ad6e6d42ecf041cec6b745ef728598a5a2de6c047c1e923cd5332547a"
+    }
+  ]
+}

@@ -154,12 +154,6 @@
 		<YieldType>YIELD_GOLD</YieldType>
 		<Yield>1</Yield>
 	</Row>
-	<Row>
-		<BuildingType>BUILDING_CABANE</BuildingType>
-		<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType>
-		<YieldType>YIELD_CULTURE</YieldType>
-		<Yield>1</Yield>
-	</Row>
 	
 	
 		<!-- R'lyeh -->
@@ -38674,23 +38668,7 @@
 			<BuildingType>BUILDING_BREWERY</BuildingType> 
 			<ResourceType>RESOURCE_TEA</ResourceType> 
 		</Row>
-
-		<Row> 
-			<BuildingType>BUILDING_CABANE</BuildingType> 
-			<ResourceType>RESOURCE_WINE</ResourceType> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_CABANE</BuildingType> 
-			<ResourceType>RESOURCE_SALT</ResourceType> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_CABANE</BuildingType> 
-			<ResourceType>RESOURCE_COFFEE</ResourceType> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_CABANE</BuildingType> 
-			<ResourceType>RESOURCE_TEA</ResourceType> 
-		</Row>
+		<!-- Cabane a Sucre needs a Lumbermill instead (UI/InGame/SkirmQuebec.lua). -->
 		<Row> 
 			<BuildingType>BUILDING_GROCER</BuildingType> 
 			<ResourceType>RESOURCE_COCOA</ResourceType> 
@@ -40301,6 +40279,12 @@
 		<Row> 
 			<BuildingType>BUILDING_CABANE</BuildingType> 
 			<ResourceType>RESOURCE_TEA</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_CABANE</BuildingType> 
+			<ResourceType>RESOURCE_SUGAR</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
@@ -224876,13 +224860,13 @@
 <Trait_GoldSpentYieldChanges>
     <Row>
         <TraitType>TRAIT_NEW_FRANCE</TraitType>
-        <YieldType>YIELD_PRODUCTION</YieldType>
-        <Yield>1</Yield>  <!-- +1 science per 100 gold spent -->
+        <YieldType>YIELD_CULTURE</YieldType>
+        <Yield>1</Yield>  <!-- per 100 gold spent -->
     </Row>
 	<Row>
         <TraitType>TRAIT_NEW_FRANCE</TraitType>
-        <YieldType>YIELD_CULTURE</YieldType>
-        <Yield>1</Yield>  <!-- +1 science per 100 gold spent -->
+        <YieldType>YIELD_GOLD</YieldType>
+        <Yield>1</Yield>  <!-- per 100 gold spent -->
     </Row>
 </Trait_GoldSpentYieldChanges>
 
@@ -224893,23 +224877,27 @@
 </Table>
 <Trait_BorderCivCityYieldChanges>
     <Delete />
-    <!-- Example: +2 culture per bordering civ -->
+    <!-- once in a city whose tiles touch tiles of another player (major civ or city-state) -->
     <Row>
         <TraitType>TRAIT_NEW_FRANCE</TraitType>
-        <YieldType>YIELD_PRODUCTION</YieldType>
+        <YieldType>YIELD_FOOD</YieldType>
         <Yield>-1</Yield>
-    </Row>
-	<Row>
-        <TraitType>TRAIT_NEW_FRANCE</TraitType>
-        <YieldType>YIELD_CULTURE</YieldType>
-        <Yield>-1</Yield>
-    </Row>
-	<Row>
-        <TraitType>TRAIT_NEW_FRANCE</TraitType>
-        <YieldType>YIELD_SCIENCE</YieldType>
-        <Yield>25</Yield>
     </Row>
 </Trait_BorderCivCityYieldChanges>
+
+<Table name="Trait_OwnBorderCityYieldChanges">
+    <Column name="TraitType" type="text" reference="Traits(Type)"/>
+    <Column name="YieldType" type="text" reference="Yields(Type)"/>
+    <Column name="Yield" type="integer"/>
+</Table>
+<Trait_OwnBorderCityYieldChanges>
+    <!-- once in a city whose tiles touch tiles of another city of the same player -->
+    <Row>
+        <TraitType>TRAIT_NEW_FRANCE</TraitType>
+        <YieldType>YIELD_FOOD</YieldType>
+        <Yield>1</Yield>
+    </Row>
+</Trait_OwnBorderCityYieldChanges>
 
 <Table name="Trait_YieldChangesPerImportedLuxury">
   <Column name="TraitType" type="text" />
