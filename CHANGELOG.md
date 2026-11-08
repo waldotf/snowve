@@ -4,10 +4,19 @@
 
 Not yet tested in a live game.
 
+### Call of Duty
+
+- 360 No-scoper no longer starts with Indirect Fire. It keeps +10% Combat Strength against Archer, Mounted Ranged and Siege units.
+- The Call of Duty icons are smaller and now match the size of the other civilizations' icons.
+
 ### Olmec
 
 - Triceratops Pikeman no longer starts with Cover I.
 - Rex Rider no longer has Terror (-10% Combat Strength for adjacent enemy units).
+
+### Pokemon
+
+- New artwork in a Pokemon anime look: Poke Ball civilization icon and emblem, Ash leader icon, Pikachu icon and map flag, Pokemon Gym icon and a Dawn of Man with Pikachu, Bulbasaur, Charmander, Squirtle and Pidgey. Replaces the dark fantasy artwork.
 
 ### Skyrim
 

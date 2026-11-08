@@ -280272,10 +280272,6 @@
 		</Row>
 		<Row>
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
-			<PromotionType>PROMOTION_INDIRECT_FIRE</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
 			<PromotionType>PROMOTION_COD_NO_SCOPE</PromotionType>
 		</Row>
   <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType></Row>
