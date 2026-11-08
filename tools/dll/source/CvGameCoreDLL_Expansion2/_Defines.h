@@ -821,10 +821,12 @@
 //#define SKIRM_IMPROVEMENT_DESERT_GRAPHIC
 /// Promotion int StandingPlotBuyCostDiscount: while a unit with this promotion occupies a tile, any player's gold cost to buy that tile is reduced by this percent (50 = 50% less); undef SKIRM_CHAMPLAIN to compile out.
 #define SKIRM_CHAMPLAIN
-/// Trait_GoldSpentYieldChanges (TraitType, YieldType, Yield): flat yield per 100 gold spent via ChangeGold throughout the game; undef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES to compile out.
+/// Trait_GoldSpentYieldChanges (TraitType, YieldType, Yield): flat yield in a city per 100 gold spent in that city (gold purchases there and tiles it bought, counted per city in CvCity::m_iGoldSpentInCity); undef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES to compile out.
 #define SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES
-/// Trait_BorderCivCityYieldChanges (TraitType, YieldType, Yield): flat yield per unique major civ whose territory borders this city's owned tiles; undef SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES to compile out.
+/// Trait_BorderCivCityYieldChanges (TraitType, YieldType, Yield): flat yield, once, in a city whose own tiles touch tiles of another player (major civ or city-state); undef SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES to compile out.
 #define SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES
+/// Trait_OwnBorderCityYieldChanges (TraitType, YieldType, Yield): flat yield, once, in a city whose own tiles touch tiles of another city of the same player; needs SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES; undef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES to compile out.
+#define SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
 /// Traits.ForeignConversionHolyCityPopulation: population added to the founder's holy city the first time each foreign city adopts that religion as majority; undef SKIRM_TRAIT_FOREIGN_CONVERSION_HOLY_CITY_POPULATION to compile out.
 #define SKIRM_TRAIT_FOREIGN_CONVERSION_HOLY_CITY_POPULATION
 /// Units.FoundStealsAdjacentTiles: founding city claims all adjacent tiles, including those owned by other players; undef SKIRM_UNIT_FOUND_STEAL_ADJACENT to compile out.

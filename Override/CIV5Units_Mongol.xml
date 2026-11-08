@@ -139514,7 +139514,7 @@ The ship has weather'd every rack; the prize we sought is won."
     </Row>
 
     <Row Tag="TXT_KEY_CIV5_DAWN_ROC_QUEBEC_TEXT">
-      <Text>Long life and triumph to you, Sameul de Champlain, founder and governor of Quebec.  Born to a family of mariners, you explored North America at an early age. As you grew older, you helped found Port Royal, the first permenant Europena settlement  north of Florida, and what would come to be known as Quebec City.  You were also the first European to explore and describe the Great Lakes. When your king ordered you to cease exploring, you turned your efforts to improving New France, helping in it's growth and administration until your death in 1635.[NEWLINE][NEWLINE]Sameul de Champlain, Quebec yearns for you to rebuild your settlements, to help her thrive in a harsh world.  Governor, will you reclaim your title of Father of New France?  Can you build a civilization that will stand the test of time?</Text>
+      <Text>Long life and triumph to you, René Lévesque, Premier of Quebec. As a war correspondent you saw the fall of tyranny in Europe, and as a journalist you explained the world to your people. As a minister of the Quiet Revolution you placed the rivers and the power of Quebec in the hands of its own people, and you won an election on the promise that Quebecers would be maîtres chez nous, masters in their own house. Then you founded the Parti Québécois, led it to power and made French the language of your nation.[NEWLINE][NEWLINE]Monsieur Lévesque, your people still long to decide their own future. Will you lead them there? Can you build a civilization that will stand the test of time?</Text>
     </Row>
 
     <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_1">
@@ -139622,7 +139622,7 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Armamd</Text>
     </Row>
 	 <Row Tag="TXT_KEY_LEADER_CHAMPLAIN">
-      <Text>Rene Levesque</Text>
+      <Text>René Lévesque</Text>
     </Row>
     <Row Tag="TXT_KEY_LEADER_CHAMPLAIN_PEDIA">
       <Text><!-- Add Civilopedia text here --></Text>
@@ -139632,41 +139632,41 @@ The ship has weather'd every rack; the prize we sought is won."
     </Row>
 
     <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_NAME">
-      <Text>Samuel de Champlain</Text>
+      <Text>René Lévesque</Text>
     </Row>
     <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_SUBTITLE">
       <Text>Leader of Quebec</Text>
     </Row>
 
     <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TITLES_1">
-      <Text>Governor of New France</Text>
+      <Text>Premier of Quebec</Text>
     </Row>
     <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TITLES_2">
-      <Text>Father of New France</Text>
+      <Text>Founder of the Parti Québécois</Text>
     </Row>
 	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE">
-      <Text>+1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture in all cities whenever you spend 100 [ICON_GOLD] Gold. -1 [ICON_PRODUCTION] Production and -1 [ICON_CULTURE] Culture in cities touching borders with another player.</Text>
+      <Text>+1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold in a city for every 100 [ICON_GOLD] Gold spent in it. +1 [ICON_FOOD] Food in cities whose borders touch another of your cities. -1 [ICON_FOOD] Food in cities whose borders touch another player's.</Text>
     </Row>
     <Row Tag="TXT_KEY_TRAIT_NEW_FRANCE_SHORT">
-      <Text>Company of One Hundred Associates</Text>
+      <Text>Maîtres chez nous</Text>
     </Row>
 	<Row Tag="TXT_KEY_BUILDING_CABANE">
-      <Text>Cabane a Sucre</Text>
+      <Text>Cabane à Sucre</Text>
     </Row>
     <Row Tag="TXT_KEY_BUILDING_CABANE_HELP">
-      <Text>Unique Brewery available to Quebec. Available at Engineering. +1 [ICON_HAPPINESS_1]. +1 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, and +1 [ICON_CULTURE] Culture from Lumbermills.</Text>
+      <Text>Unique Brewery available to Quebec. Available at Engineering, only in a city with a Lumbermill. +2 [ICON_GOLD] Gold, +1 [ICON_HAPPINESS_1] Happiness. +2 [ICON_GOLD] Gold from Wine, Coffee, Tea, Sugar and Salt. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from each Lumbermill.</Text>
     </Row>
 	<Row Tag="TXT_KEY_UNIT_CHAMPLAIN">
       <Text>Champlain</Text>
     </Row>
     <Row Tag="TXT_KEY_UNIT_HELP_CHAMPLAIN">
-      <Text>Tiles which this unit is standing on require 50% less [ICON_GOLD] to purchase.</Text>
+      <Text>Ignores terrain costs. The tile it stands on costs 50% less [ICON_GOLD] Gold to buy.</Text>
     </Row>
 	<Row Tag="TXT_KEY_PROMOTION_CHAMPLAIN">
       <Text>Champlain</Text>
     </Row>
     <Row Tag="TXT_KEY_PROMOTION_CHAMPLAIN_HELP">
-      <Text>Tiles which this unit is standing on require 50% less [ICON_GOLD] to purchase.</Text>
+      <Text>The tile this unit stands on costs 50% less [ICON_GOLD] Gold to buy.</Text>
     </Row>
 		
 
@@ -144316,10 +144316,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Triceratops Pikeman</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_TRICERATOPS_PIKEMAN">
-			<Text>Medieval melee Unit, strong against mounted Units. Only the Olmec may build it. This Unit starts with Cover I and can earn unique promotions, unlike the Pikeman, which it replaces.</Text>
+			<Text>Medieval melee Unit, strong against mounted Units. Only the Olmec may build it. This Unit can earn unique promotions, unlike the Pikeman, which it replaces.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_STRATEGY">
-			<Text>The Triceratops Pikeman is the Olmec unique unit, replacing the Pikeman. It has the same [ICON_STRENGTH] Combat Strength and bonus against mounted Units as the Pikeman, costs more (120 instead of 110 [ICON_PRODUCTION] Production), starts with Cover I (+25% Defense against Ranged Attacks) and has +1 [ICON_MOVES] Movement in Olmec territory. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it keeps Cover I and the Dinosaur promotions it has earned, but can earn no further ones.</Text>
+			<Text>The Triceratops Pikeman is the Olmec unique unit, replacing the Pikeman. It has the same [ICON_STRENGTH] Combat Strength and bonus against mounted Units as the Pikeman, costs more (120 instead of 110 [ICON_PRODUCTION] Production) and has +1 [ICON_MOVES] Movement in Olmec territory. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it keeps the Dinosaur promotions it has earned, but can earn no further ones.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_TRICERATOPS_PIKEMAN_TEXT">
 			<Text>Triceratops was a large plant-eater of the latest Cretaceous, about 68 to 66 million years ago, in western North America. Its huge head carried three horns and a bony frill. It was one of the last dinosaurs before the mass extinction at the end of the Cretaceous.</Text>
@@ -144328,10 +144328,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Rex Rider</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_OLMEC_REX_RIDER">
-			<Text>Powerful Medieval Mounted Unit, weak to Pikemen. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Knight, which it replaces, and weakens adjacent enemy Units.</Text>
+			<Text>Powerful Medieval Mounted Unit, weak to Pikemen. Only the Olmec may build it. This Unit has a higher [ICON_STRENGTH] Combat Strength than the Knight, which it replaces, and can earn unique promotions.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_STRATEGY">
-			<Text>The Rex Rider is the Olmec unique unit, replacing the Knight. It has a higher [ICON_STRENGTH] Combat Strength than the Knight and requires Horses. Like the Knight it can move after attacking. Enemy Units adjacent to it receive -10% [ICON_STRENGTH] Combat Strength. It has +1 [ICON_MOVES] Movement in Olmec territory. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it loses Terror and keeps the Dinosaur promotions it has earned, but can earn no further ones.</Text>
+			<Text>The Rex Rider is the Olmec unique unit, replacing the Knight. It has a higher [ICON_STRENGTH] Combat Strength than the Knight and requires Horses. Like the Knight it can move after attacking. It has +1 [ICON_MOVES] Movement in Olmec territory. It can earn the Pack Hunter, Thick Hide and Apex Predator promotions; built or purchased in a city with an Obsidian Altar, it starts with Pack Hunter. When it upgrades, it keeps the Dinosaur promotions it has earned, but can earn no further ones.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_OLMEC_REX_RIDER_TEXT">
 			<Text>Tyrannosaurus rex lived at the very end of the Cretaceous, about 68 to 66 million years ago, in western North America. Up to 12 metres long and weighing around 8 tonnes, it was one of the largest meat-eaters that ever walked on land, with a bite strong enough to crush bone.</Text>
@@ -144863,10 +144863,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>360 No-scoper</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_COD_NO_SCOPER">
-			<Text>Ranged unit of the Medieval Era. Only Call of Duty may build it. Unlike the Crossbowman, which it replaces, it starts with Indirect Fire and has +10% [ICON_STRENGTH] Combat Strength against ranged units.</Text>
+			<Text>Ranged unit of the Medieval Era. Only Call of Duty may build it. Unlike the Crossbowman, which it replaces, it has +10% [ICON_STRENGTH] Combat Strength against ranged units.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_COD_NO_SCOPER_STRATEGY">
-			<Text>The 360 No-scoper is the Call of Duty unique unit, replacing the Crossbowman. It starts with Indirect Fire, so it can attack targets it cannot see as long as another unit can, and it has +10% [ICON_STRENGTH] Combat Strength against Archer, Mounted Ranged and Siege units. Otherwise it is the same as the Crossbowman.</Text>
+			<Text>The 360 No-scoper is the Call of Duty unique unit, replacing the Crossbowman. It has +10% [ICON_STRENGTH] Combat Strength against Archer, Mounted Ranged and Siege units. Otherwise it is the same as the Crossbowman.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_COD_NO_SCOPER_TEXT">
 			<Text>Nobody knows who first spun all the way around before taking a shot, and nobody knows why it works. Military advisers call it reckless; the troops call it content. Every 360 No-scoper carries a crossbow without a scope and a recording of the moment it last hit something.</Text>
@@ -146128,8 +146128,8 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_9"><Text>Sept-Îles</Text></Row>
   <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_20"><Text>Laterrière</Text></Row>
   <Row Tag="TXT_KEY_CITY_NAME_ROC_QUEBEC_21"><Text>Jonquière</Text></Row>
-  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_LIVED"><Text>1574 – 1635</Text></Row>
-  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TEXT_1"><Text>Samuel de Champlain (born Samuel Champlain; on or before August 13, 1574 – December 25, 1635), "The Father of New France", was a French navigator, cartographer, draughtsman, soldier, explorer, geographer, ethnologist, diplomat, and chronicler. He founded New France and Quebec City on July 3, 1608. He is important to Canadian history because he made the first accurate map of the coast and he helped establish the settlements.[NEWLINE][NEWLINE]Born into a family of mariners, Champlain, while still a young man, began exploring North America in 1603 under the guidance of François Gravé Du Pont, From 1604 to 1607 Champlain participated in the exploration and settlement of the first permanent European settlement north of Florida, Port Royal, Acadia (1605). Then, in 1608, he established the French settlement that is now Quebec City. Champlain was the first European to explore and describe the Great Lakes, and published maps of his journeys and accounts of what he learned from the natives and the French living among the Natives. He formed relationships with local Montagnais and Innu and later with others farther west (Ottawa River, Lake Nipissing, or Georgian Bay), with Algonquin and with Huron Wendat, and agreed to provide assistance in their wars against the Iroquois.[NEWLINE][NEWLINE]In 1620, Louis XIII ordered Champlain to cease exploration, return to Quebec, and devote himself to the administration of the country. In every way but formal title, Samuel de Champlain served as Governor of New France, a title that may have been formally unavailable to him owing to his non-noble status. He established trading companies that sent goods, primarily fur, to France, and oversaw the growth of New France in the St. Lawrence River valley until his death in 1635.[NEWLINE][NEWLINE]Champlain is memorialized as the "Father of New France" and "Father of Acadia", and many places, streets, and structures in northeastern North America bear his name, or have monuments established in his memory. The most notable of these is Lake Champlain, which straddles the border between northern New York and Vermont, extending slightly across the border into Canada. In 1609 he led an expedition up the Richelieu River and explored a long, narrow lake situated between the Green Mountains of present-day Vermont and the Adirondack Mountains of present-day New York; he named the lake after himself as the first European to map and describe it.</Text></Row>
+  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_LIVED"><Text>1922 – 1987</Text></Row>
+  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_CHAMPLAIN_TEXT_1"><Text>René Lévesque (August 24, 1922 – November 1, 1987) was a journalist and politician who founded the Parti Québécois and served as the 23rd Premier of Quebec from 1976 to 1985. Born in Campbellton, New Brunswick, and raised in New Carlisle on the Gaspé Peninsula, he left his law studies at Université Laval to work in radio. During the Second World War he served as a war correspondent with the American forces in Europe, and he later reported from the Korean War for Radio-Canada. In the late 1950s his television program Point de mire made him one of the best-known faces in Quebec.[NEWLINE][NEWLINE]In 1960 Lévesque was elected to the National Assembly as a Liberal and joined the cabinet of Jean Lesage, whose government launched the Quiet Revolution. As minister of natural resources he championed the takeover of the private electricity companies by Hydro-Québec. The Liberals called an early election on the question in 1962 and won it under the slogan "Maîtres chez nous" ("Masters in our own house").[NEWLINE][NEWLINE]Convinced that Quebec should become a sovereign country in an economic association with Canada, Lévesque left the Liberal Party in 1967 and founded the Mouvement Souveraineté-Association, which merged with other groups into the Parti Québécois in 1968. The party won the election of 1976. His government passed the Charter of the French Language, which made French the official language of Quebec, and banned corporate donations to political parties. In the referendum of 1980, about 60 percent of voters rejected his proposal of sovereignty-association, but his party was re-elected in 1981. Lévesque resigned in 1985 and died in Montreal two years later.</Text></Row>
   <Row Tag="TXT_KEY_CIV_GEORGIA_PEDIA_TEXT_1"><Text>The Kingdom of Georgia reached its zenith in the 12th to early 13th centuries. This period during the reigns of David IV (r. 1089–1125) and his great-granddaughter Tamar (r. 1184–1213) has been widely termed as Georgia's Golden Age or the Georgian Renaissance. This early Georgian renaissance, which preceded its Western European analogue, was characterized by impressive military victories, territorial expansion, and a cultural renaissance in architecture, literature, philosophy and the sciences. The Golden age of Georgia left a legacy of great cathedrals, romantic poetry and literature, and the epic poem The Knight in the Panther's Skin, the latter which is considered a national epic. (Wikipedia)</Text></Row>
   <Row Tag="TXT_KEY_UNIT_GEORGIA_KHEVSUR_PEDIA"><Text>Historically, Georgian highlander communities enjoyed a degree of autonomy. Khevsurs never accepted local lords; they elected their leaders or Khevisberi (ხევისბერი, elder) and council of elders and submitted themselves only to the monarch (see List of the Kings of Georgia). They were exceptional warriors with traditional Georgian qualities of courage, openness and honesty, fraternity, independence and love of freedom, who were often promoted as royal bodyguards. Kings regarded them as reliable guardians of the Caucasus Mountains and the northern border of the kingdom. In the battles Khevsurs wore flags adorned with crosses and considered themselves permanent members of the army of the sacred flags and guardians of Georgian Kings.</Text></Row>
   <Row Tag="TXT_KEY_LEADER_TAMAR_PEDIA_TEXT_1"><Text>Tamar was proclaimed heir and co-ruler by her reigning father George III in 1178, but she faced significant opposition from the aristocracy upon her ascension to full ruling powers after George's death. Tamar was successful in neutralizing this opposition and embarked on an energetic foreign policy aided by the decline of the hostile Seljuq Turks. Relying on a powerful military élite, Tamar was able to build on the successes of her predecessors to consolidate an empire which dominated the Caucasus until its collapse under the Mongol attacks within two decades after Tamar's death. Stand time test. (Wikipedia)</Text></Row>

@@ -11,6 +11,9 @@ not imported. No external artwork license is asserted by this provenance note.
   skull/dagger civ emblem, classic Captain Price, crossbow with circular arrows,
   headset/player lobby, tactical insertion flare, nuclear missile/trefoil.
 - `source/price.png`: landscape Captain Price illustration.
+- `source/cells/cell0.png` .. `cell5.png`, `source/emblem.png`: cut from
+  `icons.png` by `split_icons.py` (the emblem is the winged skull, alpha from
+  brightness).
 - `preview.png`: actual circular atlas at 256 pixels per icon.
 - Runtime DDS files and `CodPrice_Scene.xml` are under
   `Mods/Lek Mod/Civilization Art/CallOfDuty/`.
@@ -20,17 +23,26 @@ not imported. No external artwork license is asserted by this provenance note.
 - `CodPrice_Scene.xml` uses the same static FallbackImage mechanism as the
   existing Zenobia scene. It is not an animated leader scene.
 
-Rebuild with Windows PowerShell:
+Rebuild the icon atlases (needs Pillow):
+
+```
+python3 tools/cod-art/split_icons.py
+python3 tools/civart/build_civ_art.py tools/cod-art/civart.json
+```
+
+The icons are "portrait" cells of the shared civ art builder: the art is cut to
+a disc of 67% of the cell with a dark rim, the same size as the other civs'
+icons. The first version filled the whole cell and looked too large in game.
+The alpha emblem also fills 67%. Atlas cells use indices 0 through 5 in a 4 by
+2 texture. Sizes: 256, 128, 80, 64, 48, 45, 32, 24, 22 and 16 pixels.
+
+Rebuild the leader scene and Dawn of Man, and re-apply the XML bindings, with
+Windows PowerShell:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/cod-art/build.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/cod-art/apply.ps1
 ```
-
-`build.ps1` slices and resizes the source artwork, masks circular portraits,
-derives a white alpha emblem and writes uncompressed BGRA8 DDS surfaces.
-Atlas cells use indices 0 through 5 in a 4 by 2 texture. Sizes:
-256, 128, 80, 64, 48, 45, 32, 24, 22 and 16 pixels.
 The source PNGs are retained so rebuilding needs no network or generation call.
 
 ## Generation prompts

@@ -355,6 +355,9 @@ public:
 #ifdef SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES
 	int GetBorderCivCityYieldChange(int i) const;
 #endif
+#ifdef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
+	int GetOwnBorderCityYieldChange(int i) const;
+#endif
 #ifdef SKIRM_TRAIT_GREAT_WORK_YIELD_CHANGES
 	int GetGreatWorkYieldChange(int i) const;
 #endif
@@ -695,6 +698,9 @@ protected:
 #endif
 #ifdef SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES
 	int* m_paiBorderCivCityYieldChange;
+#endif
+#ifdef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
+	int* m_paiOwnBorderCityYieldChange;
 #endif
 #ifdef SKIRM_TRAIT_GREAT_WORK_YIELD_CHANGES
 	int* m_piGreatWorkYieldChange;
@@ -1554,6 +1560,12 @@ public:
 		return m_iBorderCivCityYieldChange[(int)eYield];
 	};
 #endif
+#ifdef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
+	int GetOwnBorderCityYieldChange(YieldTypes eYield) const
+	{
+		return m_iOwnBorderCityYieldChange[(int)eYield];
+	};
+#endif
 #ifdef SKIRM_TRAIT_GREAT_WORK_YIELD_CHANGES
 	int GetGreatWorkYieldChange(YieldTypes eYield) const
 	{
@@ -1565,7 +1577,6 @@ public:
 	{
 		return m_iGoldSpentYieldChange[(int)eYield];
 	};
-	int GetGoldSpentTraitYield(YieldTypes eYield) const;
 #endif
 #ifdef SKIRM_TRAIT_MAJORITY_RELIGION_YIELD_MODIFIERS
 	int GetMajorityReligionYieldModifier(YieldTypes eYield) const
@@ -2017,6 +2028,9 @@ private:
 #endif
 #ifdef SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES
 	int m_iBorderCivCityYieldChange[NUM_YIELD_TYPES];
+#endif
+#ifdef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
+	int m_iOwnBorderCityYieldChange[NUM_YIELD_TYPES];
 #endif
 #ifdef SKIRM_TRAIT_GREAT_WORK_YIELD_CHANGES
 	int m_iGreatWorkYieldChange[NUM_YIELD_TYPES];

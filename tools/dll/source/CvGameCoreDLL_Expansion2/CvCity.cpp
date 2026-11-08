@@ -216,6 +216,9 @@ CvCity::CvCity() :
 #ifdef SKIRM_TRADITION
 	, m_iSettlerFoundedOrder("CvCity::m_iSettlerFoundedOrder", m_syncArchive)
 #endif
+#ifdef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES
+	, m_iGoldSpentInCity("CvCity::m_iGoldSpentInCity", m_syncArchive)
+#endif
 	, m_iWonderProductionModifier("CvCity::m_iWonderProductionModifier", m_syncArchive)
 	, m_iCapturePlunderModifier("CvCity::m_iCapturePlunderModifier", m_syncArchive)
 	, m_iPlotCultureCostModifier("CvCity::m_iPlotCultureCostModifier", m_syncArchive)
@@ -1081,6 +1084,9 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iNumNationalWonders = 0;
 #ifdef SKIRM_TRADITION
 	m_iSettlerFoundedOrder = 0;
+#endif
+#ifdef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES
+	m_iGoldSpentInCity = 0;
 #endif
 	m_iWonderProductionModifier = 0;
 	m_iCapturePlunderModifier = 0;
@@ -10890,6 +10896,7 @@ int CvCity::GetFaithPerTurnFromTraits() const
 
 #ifdef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES
 //	--------------------------------------------------------------------------------
+/// Trait_GoldSpentYieldChanges: yield per 100 Gold spent in this city
 int CvCity::GetTraitYieldChangeFromGoldSpent(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
@@ -10899,91 +10906,120 @@ int CvCity::GetTraitYieldChangeFromGoldSpent(YieldTypes eIndex) const
 		return 0;
 	}
 
-	return pTraits->GetGoldSpentTraitYield(eIndex);
+	const int iYieldPer100Gold = pTraits->GetGoldSpentYieldChange(eIndex);
+	if (iYieldPer100Gold == 0)
+	{
+		return 0;
+	}
+
+	return (m_iGoldSpentInCity / 100) * iYieldPer100Gold;
+}
+
+//	--------------------------------------------------------------------------------
+/// Gold spent in this city: gold purchases here and tiles this city bought
+int CvCity::GetGoldSpentInCity() const
+{
+	VALIDATE_OBJECT
+	return m_iGoldSpentInCity;
+}
+
+//	--------------------------------------------------------------------------------
+void CvCity::ChangeGoldSpentInCity(int iChange)
+{
+	VALIDATE_OBJECT
+	if (iChange > 0)
+	{
+		m_iGoldSpentInCity += iChange;
+	}
 }
 #endif
 
 #ifdef SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES
 //	--------------------------------------------------------------------------------
-int CvCity::GetNumBorderingMajorCivs() const
+/// Does a tile of this city touch a tile of another player (bForeign) or of another city of the owner (!bForeign)?
+bool CvCity::IsCityBorderTouching(bool bForeign) const
 {
 	VALIDATE_OBJECT
 	const PlayerTypes eOwner = getOwner();
 	if (eOwner == NO_PLAYER)
 	{
-		return 0;
+		return false;
 	}
+	const CvPlayer& kOwner = GET_PLAYER(eOwner);
+	const int iID = GetID();
+	const int iRange = GC.getMAXIMUM_ACQUIRE_PLOT_DISTANCE();
 
-	bool abTouching[MAX_PLAYERS];
-	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
 	{
-		abTouching[iPlayer] = false;
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pCityPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iRange);
+			if (pCityPlot == NULL || pCityPlot->getOwner() != eOwner || pCityPlot->GetCityPurchaseID() != iID)
+			{
+				continue;
+			}
+
+			for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+			{
+				CvPlot* pAdjacentPlot = plotDirection(pCityPlot->getX(), pCityPlot->getY(), (DirectionTypes)iDir);
+				if (pAdjacentPlot == NULL)
+				{
+					continue;
+				}
+
+				const PlayerTypes eAdjacentOwner = pAdjacentPlot->getOwner();
+				if (eAdjacentOwner == NO_PLAYER)
+				{
+					continue;
+				}
+
+				if (bForeign)
+				{
+					if (eAdjacentOwner != eOwner)
+					{
+						return true;
+					}
+				}
+				else if (eAdjacentOwner == eOwner)
+				{
+					const int iAdjacentCityID = pAdjacentPlot->GetCityPurchaseID();
+					if (iAdjacentCityID != iID && kOwner.getCity(iAdjacentCityID) != NULL)
+					{
+						return true;
+					}
+				}
+			}
+		}
 	}
 
-	int iNumUnique = 0;
-
-	for (int iCityPlot = 0; iCityPlot < NUM_CITY_PLOTS; iCityPlot++)
-	{
-		CvPlot* pCityPlot = plotCity(getX(), getY(), iCityPlot);
-		if (pCityPlot == NULL || pCityPlot->getOwner() != eOwner)
-		{
-			continue;
-		}
-
-		for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
-		{
-			CvPlot* pAdjacentPlot = plotDirection(pCityPlot->getX(), pCityPlot->getY(), (DirectionTypes)iDir);
-			if (pAdjacentPlot == NULL)
-			{
-				continue;
-			}
-
-			const PlayerTypes eAdjacentOwner = pAdjacentPlot->getOwner();
-			if (eAdjacentOwner == NO_PLAYER || eAdjacentOwner == eOwner)
-			{
-				continue;
-			}
-
-			CvPlayer& kAdjacentPlayer = GET_PLAYER(eAdjacentOwner);
-			if (!kAdjacentPlayer.isAlive() || !kAdjacentPlayer.isMajorCiv())
-			{
-				continue;
-			}
-
-			if (!abTouching[eAdjacentOwner])
-			{
-				abTouching[eAdjacentOwner] = true;
-				iNumUnique++;
-			}
-		}
-	}
-
-	return iNumUnique;
+	return false;
 }
 
 //	--------------------------------------------------------------------------------
+/// Trait_BorderCivCityYieldChanges (borders touch another player) and Trait_OwnBorderCityYieldChanges (borders touch another own city)
 int CvCity::GetTraitYieldChangeFromBorderingCivs(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
-	const int iBorderingCivs = GetNumBorderingMajorCivs();
-	if (iBorderingCivs <= 0)
-	{
-		return 0;
-	}
-
 	CvPlayerTraits* pTraits = GET_PLAYER(getOwner()).GetPlayerTraits();
 	if (pTraits == NULL)
 	{
 		return 0;
 	}
 
-	const int iYieldPerCiv = pTraits->GetBorderCivCityYieldChange(eIndex);
-	if (iYieldPerCiv == 0)
+	int iValue = 0;
+	const int iForeignYield = pTraits->GetBorderCivCityYieldChange(eIndex);
+	if (iForeignYield != 0 && IsCityBorderTouching(true))
 	{
-		return 0;
+		iValue += iForeignYield;
 	}
-
-	return iYieldPerCiv * iBorderingCivs;
+#ifdef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
+	const int iOwnYield = pTraits->GetOwnBorderCityYieldChange(eIndex);
+	if (iOwnYield != 0 && IsCityBorderTouching(false))
+	{
+		iValue += iOwnYield;
+	}
+#endif
+	return iValue;
 }
 #endif
 
@@ -15474,6 +15510,9 @@ void CvCity::BuyPlot(int iPlotX, int iPlotY)
 #ifdef ENHANCED_GRAPHS
 	thisPlayer.ChangeGoldSpentBuys(iCost);
 #endif
+#ifdef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES
+	ChangeGoldSpentInCity(iCost);
+#endif
 	thisPlayer.ChangeNumPlotsBought(1);
 
 	// See if there's anyone else nearby that could get upset by this action
@@ -17600,6 +17639,9 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 #ifdef ENHANCED_GRAPHS
 		GET_PLAYER(getOwner()).ChangeGoldSpentBuys(iGoldCost);
 #endif
+#ifdef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES
+		ChangeGoldSpentInCity(iGoldCost);
+#endif
 
 		bool bResult = false;
 		if(eUnitType >= 0)
@@ -19147,6 +19189,17 @@ void CvCity::read(FDataStream& kStream)
 	}
 #endif
 
+#ifdef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES
+	if (uiVersion >= 11)
+	{
+		kStream >> m_iGoldSpentInCity;
+	}
+	else
+	{
+		m_iGoldSpentInCity = 0;
+	}
+#endif
+
 	kStream >> m_yieldChanges;
 
 	CvCityManager::OnCityCreated(this);
@@ -19158,7 +19211,9 @@ void CvCity::write(FDataStream& kStream) const
 	VALIDATE_OBJECT
 
 	// Current version number
-#if defined(SKIRM_BOLIVIA_UA)
+#if defined(SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES)
+	uint uiVersion = 11;
+#elif defined(SKIRM_BOLIVIA_UA)
 	uint uiVersion = 10;
 #elif defined(SKIRM_CITY_AUTO_TRAIN_PROMOTIONS)
 	uint uiVersion = 9;
@@ -19411,6 +19466,9 @@ void CvCity::write(FDataStream& kStream) const
 	kStream << m_skirmAutoTrainPromotionUnitCombatPlan;
 #endif
 
+#ifdef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES
+	kStream << m_iGoldSpentInCity;
+#endif
 	kStream << m_yieldChanges;
 }
 

@@ -420,6 +420,9 @@ CvTraitEntry::CvTraitEntry() :
 #ifdef SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES
 	m_paiBorderCivCityYieldChange(NULL),
 #endif
+#ifdef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
+	m_paiOwnBorderCityYieldChange(NULL),
+#endif
 #ifdef SKIRM_TRAIT_GREAT_WORK_YIELD_CHANGES
 	m_piGreatWorkYieldChange(NULL),
 #endif
@@ -1599,6 +1602,13 @@ int CvTraitEntry::GetBorderCivCityYieldChange(int i) const
 }
 #endif
 
+#ifdef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
+int CvTraitEntry::GetOwnBorderCityYieldChange(int i) const
+{
+	return m_paiOwnBorderCityYieldChange ? m_paiOwnBorderCityYieldChange[i] : 0;
+}
+#endif
+
 #ifdef SKIRM_TRAIT_GREAT_WORK_YIELD_CHANGES
 int CvTraitEntry::GetGreatWorkYieldChange(int i) const
 {
@@ -2345,6 +2355,9 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 #endif
 #ifdef SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES
 	kUtility.SetYields(m_paiBorderCivCityYieldChange, "Trait_BorderCivCityYieldChanges", "TraitType", szTraitType);
+#endif
+#ifdef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
+	kUtility.SetYields(m_paiOwnBorderCityYieldChange, "Trait_OwnBorderCityYieldChanges", "TraitType", szTraitType);
 #endif
 #ifdef SKIRM_TRAIT_GREAT_WORK_YIELD_CHANGES
 	kUtility.SetYields(m_piGreatWorkYieldChange, "Trait_GreatWorkYieldChanges", "TraitType", szTraitType);
@@ -3581,6 +3594,9 @@ void CvPlayerTraits::InitPlayerTraits()
 #ifdef SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES
 				m_iBorderCivCityYieldChange[iYield] += trait->GetBorderCivCityYieldChange(iYield);
 #endif
+#ifdef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
+				m_iOwnBorderCityYieldChange[iYield] += trait->GetOwnBorderCityYieldChange(iYield);
+#endif
 #ifdef SKIRM_TRAIT_GREAT_WORK_YIELD_CHANGES
 				m_iGreatWorkYieldChange[iYield] += trait->GetGreatWorkYieldChange(iYield);
 #endif
@@ -4325,6 +4341,9 @@ void CvPlayerTraits::Reset()
 #ifdef SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES
 		m_iBorderCivCityYieldChange[iYield] = 0;
 #endif
+#ifdef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
+		m_iOwnBorderCityYieldChange[iYield] = 0;
+#endif
 #ifdef SKIRM_TRAIT_GREAT_WORK_YIELD_CHANGES
 		m_iGreatWorkYieldChange[iYield] = 0;
 #endif
@@ -4958,19 +4977,6 @@ void CvPlayerTraits::ApplyRandomUATrait()
 			m_vPotentiallyActiveLeaderTraits.push_back(m_eRandomGrantedTrait);
 		}
 	}
-}
-#endif
-
-#ifdef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES
-int CvPlayerTraits::GetGoldSpentTraitYield(YieldTypes eYield) const
-{
-	const int iYieldPer100Gold = GetGoldSpentYieldChange(eYield);
-	if (iYieldPer100Gold == 0 || m_pPlayer == NULL)
-	{
-		return 0;
-	}
-
-	return (m_pPlayer->GetGoldSpentTotal() / 100) * iYieldPer100Gold;
 }
 #endif
 
@@ -7235,6 +7241,20 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 			m_iFirstTwoExpandCitiesPopulation = 0;
 		}
 #endif
+#ifdef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
+		if (uiVersion >= 34)
+		{
+			ArrayWrapper<int> kOwnBorderCityYieldChangeWrapper(NUM_YIELD_TYPES, m_iOwnBorderCityYieldChange);
+			kStream >> kOwnBorderCityYieldChangeWrapper;
+		}
+		else
+		{
+			for (int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+			{
+				m_iOwnBorderCityYieldChange[iYield] = 0;
+			}
+		}
+#endif
 
 		ArrayWrapper<int> kYieldChangePerImportedLuxuryWrapper(NUM_YIELD_TYPES, m_iYieldChangePerImportedLuxury);
 		kStream >> kYieldChangePerImportedLuxuryWrapper;
@@ -7256,6 +7276,9 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 #endif
 #ifdef SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES
 			m_iBorderCivCityYieldChange[iYield] = 0;
+#endif
+#ifdef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
+			m_iOwnBorderCityYieldChange[iYield] = 0;
 #endif
 #ifdef SKIRM_TRAIT_GREAT_WORK_YIELD_CHANGES
 			m_iGreatWorkYieldChange[iYield] = 0;
@@ -7470,9 +7493,9 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
 #ifdef SKIRM_RANDOM_UA
-	const uint uiVersion = 33;
+	const uint uiVersion = 34;
 #else
-	const uint uiVersion = 33;
+	const uint uiVersion = 34;
 #endif
 	kStream << uiVersion;
 
@@ -7730,6 +7753,9 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 #endif
 #ifdef SKIRM_TRAIT_FIRST_TWO_EXPAND_CITIES_POPULATION
 	kStream << m_iFirstTwoExpandCitiesPopulation;
+#endif
+#ifdef SKIRM_TRAIT_OWN_BORDER_CITY_YIELD_CHANGES
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iOwnBorderCityYieldChange);
 #endif
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldChangePerImportedLuxury);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldChangePerExportedLuxury);

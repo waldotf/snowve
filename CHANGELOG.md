@@ -4,6 +4,11 @@
 
 Not yet tested in a live game.
 
+### Call of Duty
+
+- 360 No-scoper no longer starts with Indirect Fire. It keeps +10% Combat Strength against Archer, Mounted Ranged and Siege units.
+- The Call of Duty icons are smaller and now match the size of the other civilizations' icons.
+
 ### North Korea (new civilization)
 
 - Leader Kim Il-sung, with a custom civ emblem, diplomacy screen, Dawn of Man illustration and portraits for the leader, Education Center and Tokwon. Tokwon uses Tibet's improvement model on the map.
@@ -11,6 +16,25 @@ Not yet tested in a live game.
 - Education Center replaces the University: half the cost (95 Production, 145 Faith). Each Scientist working in it uses 2 citizens but counts as one specialist. Captured cities get a normal University.
 - Tokwon (Chivalry): can only be built next to a Natural Wonder, not on resources. Yields the same as the adjacent Natural Wonder (the one with the highest total yield if there are several); nothing while pillaged.
 - New DLL: `Traits.MourningInterval/MourningTurns`, `Buildings.SpecialistPopCost`, `Improvements.RequiresAdjacentNaturalWonder/AdjacentNaturalWonderYields`, Lua `Player:GetMourningTurns()`. Saves from older DLLs load with no mourning running.
+
+### Olmec
+
+- Triceratops Pikeman no longer starts with Cover I.
+- Rex Rider no longer has Terror (-10% Combat Strength for adjacent enemy units).
+
+### Pokemon
+
+- New artwork in a Pokemon anime look: Poke Ball civilization icon and emblem, Ash leader icon, Pikachu icon and map flag, Pokemon Gym icon and a Dawn of Man with Pikachu, Bulbasaur, Charmander, Squirtle and Pidgey. Replaces the dark fantasy artwork.
+
+### Quebec
+
+- The leader is René Lévesque, also in the Civilopedia and the Dawn of Man text.
+- The unique ability is now called Maîtres chez nous.
+- A city gets +1 Culture and +1 Gold for every 100 Gold spent in it (was +1 Production and +1 Culture in all cities for every 100 Gold spent anywhere). Gold spent in a city is what you pay to buy units, buildings and projects there and tiles for it. Each city keeps its own count; a captured city starts at 0.
+- New: +1 Food in cities whose borders touch the borders of another Quebec city.
+- Cities whose borders touch another player's lose 1 Food, once, also next to city-states (was -1 Production, -1 Culture and +25 Science for each bordering civilization, city-states not counted).
+- Cabane à Sucre: needs a Lumbermill on one of the city's tiles instead of Wine, Salt, Coffee or Tea nearby. Lumbermills give +1 Food and +1 Gold (no longer +1 Culture). Sugar also gives +2 Gold. Its description now also lists the +2 Gold and the +2 Gold from Wine, Coffee, Tea and Salt, which it already gave.
+- Champlain: unchanged, its description now mentions that it ignores terrain costs.
 
 ### Skyrim
 

@@ -747,9 +747,11 @@ public:
 #endif
 #ifdef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES
 	int GetTraitYieldChangeFromGoldSpent(YieldTypes eIndex) const;
+	int GetGoldSpentInCity() const;
+	void ChangeGoldSpentInCity(int iChange);
 #endif
 #ifdef SKIRM_TRAIT_BORDER_CIV_CITY_YIELD_CHANGES
-	int GetNumBorderingMajorCivs() const;
+	bool IsCityBorderTouching(bool bForeign) const;
 	int GetTraitYieldChangeFromBorderingCivs(YieldTypes eIndex) const;
 #endif
 #ifdef SKIRM_TRAIT_GOLD_PER_CAPITAL_PASSING_TRADE_ROUTE
@@ -1107,6 +1109,9 @@ protected:
 	FAutoVariable<int, CvCity> m_iNumNationalWonders;
 #ifdef SKIRM_TRADITION
 	FAutoVariable<int, CvCity> m_iSettlerFoundedOrder;
+#endif
+#ifdef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES
+	FAutoVariable<int, CvCity> m_iGoldSpentInCity;
 #endif
 	FAutoVariable<int, CvCity> m_iWonderProductionModifier;
 	FAutoVariable<int, CvCity> m_iCapturePlunderModifier;
