@@ -37,12 +37,42 @@ local aFounderSuggestHighlightPlots;
 local bCityScreenOpen = false;
 
 -- Keep the status next to TopPanel so both the stock UI and EUI can supply their own panel.
+-- Kim Dynasty: shortest Traits.MourningInterval among the leader's traits (0 = this player never mourns), like CvPlayerTraits::GetMourningInterval
+local tMourningIntervalByLeader = {};
+local function GetMourningInterval(player)
+	local leaderType = player:GetLeaderType();
+	if tMourningIntervalByLeader[leaderType] ~= nil then
+		return tMourningIntervalByLeader[leaderType];
+	end
+	local interval = 0;
+	local leader = GameInfo.Leaders[leaderType];
+	if leader then
+		for row in GameInfo.Leader_Traits{ LeaderType = leader.Type } do
+			local trait = GameInfo.Traits[row.TraitType];
+			local value = trait and trait.MourningInterval or 0;
+			if value > 0 and (interval == 0 or value < interval) then
+				interval = value;
+			end
+		end
+	end
+	tMourningIntervalByLeader[leaderType] = interval;
+	return interval;
+end
+
+-- Shows the mourning turns left, otherwise the turns until the next mourning. The DLL starts a mourning
+-- at the start of every turn whose elapsed turn count is a multiple of the interval.
 local function RefreshMourningBanner()
 	local player = Players[Game.GetActivePlayer()];
 	local turns = player and player.GetMourningTurns and player:GetMourningTurns() or 0;
-	local visible = turns > 0 and not bCityScreenOpen;
+	local interval = player and player.GetMourningTurns and GetMourningInterval(player) or 0;
+	local visible = (turns > 0 or interval > 0) and not bCityScreenOpen;
 	if visible then
-		Controls.SkirmMourningText:LocalizeAndSetText("TXT_KEY_KIM_MOURNING_BANNER", turns);
+		if turns > 0 then
+			Controls.SkirmMourningText:LocalizeAndSetText("TXT_KEY_KIM_MOURNING_BANNER", turns);
+		else
+			Controls.SkirmMourningText:LocalizeAndSetText("TXT_KEY_KIM_MOURNING_COUNTDOWN", interval - (Game.GetElapsedGameTurns() % interval));
+		end
+		Controls.SkirmMourningText:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_TRAIT_DPRK_KIM_DYNASTY"));
 	end
 	Controls.SkirmMourningBanner:SetHide(not visible);
 end

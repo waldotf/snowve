@@ -146679,6 +146679,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_TRAIT_DPRK_KIM_DYNASTY_SHORT"><Text>Kim Dynasty</Text></Replace>
   <Replace Tag="TXT_KEY_TRAIT_DPRK_KIM_DYNASTY"><Text>+1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production from Monuments, Amphitheaters, Opera Houses, Museums and Broadcast Towers. Every 20 turns the Supreme Leader dies and the empire mourns for 2 turns: no [ICON_PRODUCTION] Production and no [ICON_CULTURE] Culture.</Text></Replace>
   <Replace Tag="TXT_KEY_KIM_MOURNING_BANNER"><Text>Mourning ({1_Num} {1_Num: plural 1?turn; other?turns;})</Text></Replace>
+  <Replace Tag="TXT_KEY_KIM_MOURNING_COUNTDOWN"><Text>Mourning in {1_Num} {1_Num: plural 1?turn; other?turns;}</Text></Replace>
   <Replace Tag="TXT_KEY_NOTIFICATION_SUMMARY_KIM_MOURNING"><Text>The Supreme Leader has died</Text></Replace>
   <Replace Tag="TXT_KEY_NOTIFICATION_KIM_MOURNING"><Text>The Supreme Leader has died. The empire mourns for {1_Num} turns: no [ICON_PRODUCTION] Production and no [ICON_CULTURE] Culture.</Text></Replace>
   <Replace Tag="TXT_KEY_BUILDING_DPRK_EDUCATION_CENTER"><Text>Education Center</Text></Replace>
