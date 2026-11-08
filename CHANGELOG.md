@@ -4,6 +4,10 @@
 
 Not yet tested in a live game.
 
+### Bingus Empire
+
+- Moves from B tier to S tier in the lobby's tier list.
+
 ### Call of Duty
 
 - 360 No-scoper no longer starts with Indirect Fire. It keeps +10% Combat Strength against Archer, Mounted Ranged and Siege units.

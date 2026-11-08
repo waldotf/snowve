@@ -2588,7 +2588,8 @@ local scivs = {
 	"Hawaii",
 	"Wales",
 	"Atlantis",
-	"Minecraft"
+	"Minecraft",
+	"Bingus Empire"
 }
 
 local acivs = {
@@ -2646,7 +2647,6 @@ local bcivs = {
 	"Olmec",
 	"Oregon",
 	"R'lyeh",
-	"Bingus Empire",
 	"Wallachia",
 	"Assassin's Creed",
     "Iroquois",
