@@ -263,12 +263,6 @@ end
 -------------------------------------------------
 function LaunchGame()
 
-	-- Snowve: not before every player is on the host's patch (UI/SnowvePatchCheck.lua).
-	if( not SnowvePatch_IsLobbyVerified() ) then
-		AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_LAUNCH_WAIT" ) );
-		return;
-	end
-
 	if (PreGame.IsHotSeatGame()) then
 		-- In case they changed the DLC.  This won't do anything if it is already setup properly.
 		local prevCursor = UIManager:SetUICursor( 1 );
@@ -1150,7 +1144,7 @@ function CheckGameAutoStart()
 	local maxPlayers = GetMaxPlayersForCurrentMap();
 	local bPlayerCountValid = (totalPlayers <= maxPlayers);
 		
-	if(m_bLaunchReady and m_bTeamsValid and bPlayerCountValid and not PreGame.GameStarted() and Network.IsEveryoneConnected() and SnowvePatch_IsLobbyVerified()) then
+	if(m_bLaunchReady and m_bTeamsValid and bPlayerCountValid and not PreGame.GameStarted() and Network.IsEveryoneConnected()) then
 		-- Everyone has readied up and we can start.
 		if(PreGame.IsHotSeatGame()) then
 			-- Hotseat skips the countdown.
@@ -1853,7 +1847,7 @@ function OnChat( fromPlayer, toPlayer, text, eTargetType )
 end
 Events.GameMessageChat.Add( OnChat );
 
--- Snowve: a chat panel line sent by no one (patch check notes).
+-- Snowve: a chat panel line sent by no one (the patch check's notes).
 function AddChatNote( text )
 	AddChatLine( text );
 end
@@ -2027,9 +2021,6 @@ Events.SystemUpdateUI.Add( OnUpdateUI );
 
 -------------------------------------------------
 function OnAbandoned(eReason)
-	if( eReason == NetKicked.BY_HOST and SnowvePatch_LeftForPatch() ) then
-		return;	-- Snowve: already left with "Version mismatch with host" (UI/SnowvePatchCheck.lua)
-	end
 	if( UI.GetCurrentGameState() == GameStateTypes.CIV5_GS_MAIN_MENU ) then
 		-- Still in the front end
 		if (eReason == NetKicked.BY_HOST) then

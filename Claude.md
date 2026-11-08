@@ -412,21 +412,24 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
 
 - The front end has no `Game`, so the Lua reads the defines with `DB.Query`. Without them (a DLL older than the check)
   stamps fall back to comparing `SNOWVE_VERSION`.
-- Stamps travel as lobby chat, `{SNV=version|fingerprint|files|parts}` and `{SNV?}` (ask everyone to announce);
-  `OnChat` in `UI/StagingRoom.lua` drops any line containing `{SNV`. No game state, nothing to desync.
-- Host: a player on another patch is named in chat for everyone; one who has not answered in 15 s (older Snowve,
-  other mod) likewise. A joiner's UI is frozen while it activates the DLC; one frozen longer than 15 s is removed
-  too (kept short on request; it was 45 s). 4 s after the chat line
-  (1 s for no answer) the host sends `{SNV!<playerID>|m}` (`|n` for no answer), and kicks 2 s after that if they
-  are still there. The ready countdown and `LaunchGame` wait for `SnowvePatch_IsLobbyVerified()`.
-- Client: checks only the host. Another patch, or the host's `{SNV!}` naming it -> "Version mismatch with host"
-  popup (both stamps, the folders that differ) and it leaves by itself, so it never sees the engine's "You were
-  kicked"; `OnAbandoned` skips its popup when `SnowvePatch_LeftForPatch()`. No answer from the host is only a
-  chat note. Clients on a patch older than the check still get "You were kicked".
+- Everything is in chat: nobody is kicked and the launch is never held up (chosen over kicking, which removed
+  players on the right patch who were still loading the mod).
+- Stamps travel as lobby chat, `{SNV=version|fingerprint|files|parts}` and `{SNV?}` ("send me yours"), only between
+  the host and each player; `OnChat` in `UI/StagingRoom.lua` drops any line containing `{SNV`. No game state, nothing
+  to desync.
+- A player sends both when its lobby opens, which is when it has fully connected and loaded the mod; the host answers.
+  The host also sends both when it sees a player connect and every 5 s until that player's stamp arrives, for 30 s.
+- Same patch: the host and that player each get a local note, "Patch check verified <fingerprint> for <player>".
+  Another patch: the host tells the whole lobby, with both stamps and the folders that differ.
+- No stamp from a connected player after 30 s: the host alone gets a warning that the check completes once they have
+  loaded, and to have them verify their install if "Patch check verified" never shows. A stamp arriving later still
+  completes the check. A patch older than the check, or another mod, never answers, so that warning is all you get.
+- No stamp from the host 15 s after the player's lobby opened: the player alone gets a warning that the host may be
+  on another patch, one older than the check (the host answers at once when it runs the check).
 - Only for a new game's lobby: off in hot seat, for a loaded save (`PreGame.GetLoadFileName()` set, also checked
   every update in case the host picks a save from the lobby) and once `PreGame.GameStarted()` (hot joins, the in-game
-  server screen). A joiner may not know the lobby is for a save, so the skipping host sends `{SNV-}` on entering, on
-  every connect and to every `{SNV?}`; a client that gets it from the host stops checking too.
+  server screen). A player may not know the lobby is for a save, so there the host answers `{SNV?}` with `{SNV-}`,
+  which stops the player asking and keeps it from warning that the host did not answer.
 - `StagingRoom.lua`'s `OnUpdate` now runs whenever the screen is shown (`SetUpdate` in ShowHideHandler, not in
   `StartCountdown`), and the countdown part returns early when `g_fCountdownTimer == -1`.
 - Texts `TXT_KEY_SNOWVE_PATCH_*` in `Override/CIV5Units_Mongol.xml`.

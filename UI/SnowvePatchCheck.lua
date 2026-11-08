@@ -1,61 +1,65 @@
 -------------------------------------------------
 -- Snowve patch check for the staging room. Included by UI/StagingRoom.lua, which calls
--- SnowvePatch_OnShow / _OnHide / _OnConnect / _OnChat / _Update and gates the launch on
--- SnowvePatch_IsLobbyVerified.
+-- SnowvePatch_OnShow / _OnHide / _OnConnect / _OnChat / _Update.
 --
 -- Players on different Snowve patches desync, and the engine only compares the game's own
 -- version. The DLL hashes this DLC folder's .xml/.lua/.sql/.dll files when the database loads
 -- (GetSnowvePatchFingerprint in CvDllDatabaseUtility.cpp) into the SNOWVE_PATCH_* defines, so
--- any pull, CI-rebuilt DLL or edited file changes it, a version bump or not. Each player sends
--- their stamp as lobby chat, hidden from the chat panel (StagingRoom's OnChat drops lines with
--- "{SNV"):
---   {SNV=<SNOWVE_VERSION>|<fingerprint>|<files hashed>|<group=hash;...>}   announce
---   {SNV?}                                                                ask everyone to announce
---   {SNV-}                                                                host: no check in this lobby (a loaded save)
---   {SNV!<playerID>|m or n}                                               host: removing that player (m = other patch,
---                                                                         n = no answer); kicked REMOVE_NOTICE_SECONDS later
--- Stamps match when the fingerprints are equal; if either side has none (a DLL older than the
--- check), when the SNOWVE_VERSIONs are equal.
+-- any pull, CI-rebuilt DLL or edited file changes it, a version bump or not.
 --
--- Host: checks every connected player. A player with another patch, or who has not answered
--- within NO_REPLY_SECONDS (a patch older than this check, or not Snowve at all), is named in
--- chat for everyone. LEAVE_GRACE_SECONDS later the host sends them {SNV!...}, and kicks them
--- REMOVE_NOTICE_SECONDS after that if still there. A client running this file has left by then with
--- its own "Version mismatch with host" popup, not the engine's "You were kicked" (StagingRoom's
--- OnAbandoned skips its popup when SnowvePatch_LeftForPatch()). The ready countdown and the Launch button wait
--- until every connected player is verified.
--- Everyone else: checks only the host. On another patch, a popup says which and the client leaves
--- the lobby. No answer is only noted in chat: the host may be on a patch without this check.
--- Only for a new game's lobby: not run in hot seat, for a loaded save (PreGame.GetLoadFileName() set) or once the
--- game has started (hot joins, the in-game server screen). A joiner may not know the lobby is for a loaded save, so a
--- host that skips answers {SNV-} on entering the lobby, to every request and to every connect; the joiner then
--- stops too, without its "host did not answer" note.
+-- Everything happens in chat; nobody is kicked and the launch is never held up. The host and each
+-- player exchange stamps as lobby chat, hidden from the chat panel (StagingRoom's OnChat drops
+-- every line containing "{SNV"):
+--   {SNV=<SNOWVE_VERSION>|<fingerprint>|<files hashed>|<group=hash;...>}   a stamp
+--   {SNV?}                                                                "send me yours"
+--   {SNV-}                                                                host: no check here (a loaded save)
+-- A player sends both when its lobby opens, i.e. once it has fully connected and loaded the mod;
+-- the host answers with its own stamp. The host sends both when it sees a player connect and every
+-- REQUEST_EVERY_SECONDS until that player's stamp arrives (for SLOW_SECONDS); the player answers.
+--  - Same patch: the host and that player each get a note, "Patch check verified <checksum> for
+--    <player>" (TXT_KEY_SNOWVE_PATCH_VERIFIED). Nobody else sees it.
+--  - Another patch: the host tells the whole lobby (TXT_KEY_SNOWVE_PATCH_MISMATCH), naming both
+--    stamps and the folders that differ.
+--  - No stamp from a connected player after SLOW_SECONDS: the host alone gets a warning
+--    (TXT_KEY_SNOWVE_PATCH_SLOW) that the check finishes when they have loaded, and to check
+--    their install if "Patch check verified" never shows. A patch older than this check, or
+--    another mod, never answers, so the warning is all the host gets for them.
+--  - No stamp from the host HOST_NO_ANSWER_SECONDS after this player's lobby opened: the player alone
+--    gets a warning (TXT_KEY_SNOWVE_PATCH_HOST_NO_ANSWER) that the host may be on another patch, one
+--    older than this check. A later stamp still completes the check.
+-- Stamps match when the fingerprints are equal; if either has none (a DLL older than the check),
+-- when the SNOWVE_VERSIONs are equal.
+-- Only in a new game's lobby: not in hot seat, for a loaded save (PreGame.GetLoadFileName() set)
+-- or once the game has started (hot joins, the in-game server screen). A player may not know the
+-- lobby is for a loaded save, so there the host answers {SNV?} with {SNV-}, which stops the player
+-- asking and keeps it from warning that the host did not answer.
 -------------------------------------------------
 
 local SNV_CODE = "{SNV";
 local SNV_REQUEST = "{SNV?}";
 local SNV_SKIP = "{SNV-}";
-local SNV_REMOVE = "{SNV!";
-local REQUEST_EVERY_SECONDS = 5;	-- re-ask a player who has not answered
-local NO_REPLY_SECONDS = 15;		-- then give up on them. A joiner frozen longer than this activating the DLC is removed too.
-local LEAVE_GRACE_SECONDS = 4;		-- time for a mismatched client to see the host's stamp and leave by itself
-local REMOVE_NOTICE_SECONDS = 2;	-- from the {SNV!...} notice to the kick, for the notice to arrive first
-local ANNOUNCE_MIN_SECONDS = 1;		-- at most one announce per second; a request inside the window is answered at its end
+local SLOW_SECONDS = 30;			-- host: warn about a player whose stamp has not arrived by then
+local HOST_NO_ANSWER_SECONDS = 15;	-- player: warn when the host has not answered by then (it answers at once)
+local REQUEST_EVERY_SECONDS = 5;	-- ask again until then
 local UPDATE_EVERY_SECONDS = 0.5;
 
-local g_SnvActive = false;
-local g_SnvLeftForPatch = false;	-- this client left the lobby over the patch check (popup already shown)
-local g_SnvSkipped = false;			-- a lobby for a loaded save: no check, but the host still tells joiners so ({SNV-})
+local g_SnvShown = false;			-- in a lobby the check could run in (not hot seat, not started)
+local g_SnvActive = false;			-- ...and a new game's (as far as this machine can tell)
+local g_SnvHostWarned = false;		-- player: warned that the host did not answer
 local g_SnvLocal = nil;				-- { Version, Fingerprint, Files, Parts }
-local g_SnvPeers = {};				-- [playerID] = { Name, FirstSeen, LastRequest, Stamp, Verdict ("ok"/"mismatch"/"noreply"), KickAt, Kicked }
-local g_SnvLastAnnounce = -100;
+local g_SnvPeers = {};				-- host: [playerID] = { Name, FirstSeen, LastRequest, Stamp, Warned }
+local g_SnvHostChecked = nil;		-- player: the host whose stamp was compared
+local g_SnvShownAt = 0;
 local g_SnvLastRequest = -100;
-local g_SnvAnnouncePending = false;
 local g_SnvNextUpdate = 0;
 
 local PART_NAMES = { root = "DLL", override = "Override", ui = "UI", mods = "Mods", cultureoverview = "CultureOverview" };
 
 -------------------------------------------------
+local function IsNewGameLobby()
+	return not PreGame.IsHotSeatGame() and not PreGame.GameStarted() and PreGame.GetLoadFileName() == "";
+end
+
 local function ReadDefine( name )
 	for row in DB.Query( "SELECT Value FROM Defines WHERE Name = '" .. name .. "'" ) do
 		if( row.Value ~= nil ) then
@@ -96,11 +100,16 @@ local function StampsMatch( a, b )
 	return a.Version == b.Version;
 end
 
+-- The checksum as the notes show it: the fingerprint, or the version without one.
+local function ChecksumText( stamp )
+	if( stamp.Fingerprint ~= "" ) then
+		return stamp.Fingerprint;
+	end
+	return "Snowve " .. (stamp.Version ~= "" and stamp.Version or "?");
+end
+
 -- "Snowve 8.4.0 (1a2b3c4d, 1082 files)"
 local function DescribeStamp( stamp )
-	if( stamp == nil ) then
-		return "?";
-	end
 	local text = "Snowve " .. (stamp.Version ~= "" and stamp.Version or "?");
 	if( stamp.Fingerprint ~= "" ) then
 		text = text .. " (" .. string.sub( stamp.Fingerprint, 1, 8 ) .. ", " .. stamp.Files .. " files)";
@@ -110,12 +119,12 @@ end
 
 -- "DLL, Override": the folders whose files differ.
 local function DescribeDifference( a, b )
-	if( (a.Parts or "") == "" or (b.Parts or "") == "" ) then
+	if( a.Parts == "" or b.Parts == "" ) then
 		return Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_DIFF_UNKNOWN" );
 	end
 	local ta, tb = {}, {};
-	for k, v in string.gmatch( a.Parts or "", "([^;=]+)=([^;]+)" ) do ta[k] = v; end
-	for k, v in string.gmatch( b.Parts or "", "([^;=]+)=([^;]+)" ) do tb[k] = v; end
+	for k, v in string.gmatch( a.Parts, "([^;=]+)=([^;]+)" ) do ta[k] = v; end
+	for k, v in string.gmatch( b.Parts, "([^;=]+)=([^;]+)" ) do tb[k] = v; end
 	local names = {};
 	for k, v in pairs( ta ) do
 		if( tb[k] ~= v ) then table.insert( names, PART_NAMES[k] or k ); end
@@ -142,148 +151,70 @@ local function GetPlayerName( playerID )
 	return "Player " .. tostring( playerID );
 end
 
--------------------------------------------------
-local function Announce( bRequest )
-	local now = os.clock();
-	if( now - g_SnvLastAnnounce >= ANNOUNCE_MIN_SECONDS ) then
-		local stamp = GetLocalStamp();
-		Network.SendChat( "{SNV=" .. stamp.Version .. "|" .. stamp.Fingerprint .. "|" .. stamp.Files .. "|" .. stamp.Parts .. "}" );
-		g_SnvLastAnnounce = now;
-		g_SnvAnnouncePending = false;
-	else
-		g_SnvAnnouncePending = true;
-	end
-	if( bRequest and now - g_SnvLastRequest >= ANNOUNCE_MIN_SECONDS ) then
-		Network.SendChat( SNV_REQUEST );
-		g_SnvLastRequest = now;
-	end
+local function SendStamp()
+	local stamp = GetLocalStamp();
+	Network.SendChat( "{SNV=" .. stamp.Version .. "|" .. stamp.Fingerprint .. "|" .. stamp.Files .. "|" .. stamp.Parts .. "}" );
 end
 
+-- Our stamp, and ask for theirs.
+local function Exchange()
+	g_SnvLastRequest = os.clock();
+	SendStamp();
+	Network.SendChat( SNV_REQUEST );
+end
+
+-- Host: the peer entry for a connected player; a new one when another player took the ID.
 local function GetPeer( playerID, now )
 	local name = GetPlayerName( playerID );
 	local peer = g_SnvPeers[ playerID ];
 	if( peer == nil or peer.Name ~= name ) then
-		-- New, or another player in this slot (swaps change IDs): check from scratch.
-		peer = { Name = name, FirstSeen = now, LastRequest = now };
+		peer = { Name = name, FirstSeen = now, LastRequest = -100 };
 		g_SnvPeers[ playerID ] = peer;
 	end
 	return peer;
 end
 
--- "Version mismatch with host", both stamps and what differs. hostStamp may be nil (not received).
-local function MismatchPopupText( hostStamp )
-	local stamp = GetLocalStamp();
-	local diff = hostStamp ~= nil and DescribeDifference( stamp, hostStamp ) or Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_DIFF_UNKNOWN" );
-	return Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_MISMATCH_POPUP", DescribeStamp( stamp ), DescribeStamp( hostStamp ), diff );
-end
-
--- Client: leave the lobby with our own message rather than wait for the host's kick.
-local function LeaveForPatch( text )
-	g_SnvActive = false;
-	g_SnvLeftForPatch = true;
-	Events.FrontEndPopup.CallImmediate( text );
-	HandleExitRequest();
-end
-
-local function OnVerdict( playerID, peer, now, bIsHost )
-	local stamp = GetLocalStamp();
-	if( peer.Verdict == "ok" ) then
-		if( bIsHost ) then
-			CheckGameAutoStart();	-- a ready countdown may have waited on this player
-		end
-	elseif( bIsHost ) then
-		local text;
-		if( peer.Verdict == "mismatch" ) then
-			text = Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_KICK_MISMATCH", peer.Name, DescribeStamp( peer.Stamp ), DescribeStamp( stamp ), DescribeDifference( peer.Stamp, stamp ) );
-			peer.KickAt = now + LEAVE_GRACE_SECONDS;
-		else
-			text = Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_KICK_NO_REPLY", peer.Name, NO_REPLY_SECONDS, DescribeStamp( stamp ) );
-			peer.KickAt = now + 1;	-- the notice; an answer arriving before it cancels the removal
-		end
-		Network.SendChat( text );
-		CheckGameAutoStart();
-	elseif( peer.Verdict == "mismatch" ) then
-		LeaveForPatch( MismatchPopupText( peer.Stamp ) );
+-- Host: a player's stamp arrived.
+local function CheckPlayerStamp( peer, stamp )
+	local hostStamp = GetLocalStamp();
+	if( StampsMatch( stamp, hostStamp ) ) then
+		AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_VERIFIED", ChecksumText( stamp ), peer.Name ) );
 	else
-		AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_HOST_NO_REPLY", NO_REPLY_SECONDS ) );
+		Network.SendChat( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_MISMATCH", peer.Name,
+			DescribeStamp( stamp ), DescribeStamp( hostStamp ), DescribeDifference( stamp, hostStamp ) ) );
 	end
-end
-
-local function CheckPeer( playerID, peer, now, bIsHost )
-	if( peer.Verdict == nil ) then
-		if( peer.Stamp ~= nil ) then
-			peer.Verdict = StampsMatch( peer.Stamp, GetLocalStamp() ) and "ok" or "mismatch";
-			OnVerdict( playerID, peer, now, bIsHost );
-		elseif( now - peer.FirstSeen >= NO_REPLY_SECONDS ) then
-			peer.Verdict = "noreply";
-			OnVerdict( playerID, peer, now, bIsHost );
-		elseif( now - peer.LastRequest >= REQUEST_EVERY_SECONDS ) then
-			peer.LastRequest = now;
-			Announce( true );
-		end
-	end
-	if( bIsHost and peer.KickAt ~= nil and not peer.Kicked and now >= peer.KickAt ) then
-		if( not peer.Notified ) then
-			-- Tell them first, so a client running this file leaves with "Version mismatch with host"
-			-- instead of the engine's "You were kicked"; the kick is for anyone still here after that.
-			peer.Notified = true;
-			peer.KickAt = now + REMOVE_NOTICE_SECONDS;
-			Network.SendChat( SNV_REMOVE .. playerID .. "|" .. (peer.Verdict == "mismatch" and "m" or "n") .. "}" );
-		else
-			peer.Kicked = true;
-			if( Network.IsPlayerConnected( playerID ) ) then
-				Matchmaking.KickPlayer( playerID );
-			end
-		end
-	end
-end
-
-local function SendSkip()
-	local now = os.clock();
-	if( Matchmaking.IsHost() and now - g_SnvLastAnnounce >= ANNOUNCE_MIN_SECONDS ) then
-		Network.SendChat( SNV_SKIP );
-		g_SnvLastAnnounce = now;
-	end
-end
-
--- The lobby turned out to be for a loaded save (or the host says so): stop checking.
-local function Skip()
-	g_SnvActive = false;
-	g_SnvSkipped = true;
-	g_SnvPeers = {};
-	SendSkip();
 end
 
 -------------------------------------------------
 function SnowvePatch_OnShow()
-	local bLobby = not PreGame.IsHotSeatGame() and not PreGame.GameStarted();
-	g_SnvActive = bLobby;
-	g_SnvSkipped = false;
-	g_SnvLeftForPatch = false;
+	g_SnvShown = not PreGame.IsHotSeatGame() and not PreGame.GameStarted();
+	g_SnvActive = IsNewGameLobby();
+	g_SnvHostWarned = false;
 	g_SnvLocal = nil;	-- reread: entering the lobby can reload the database (ActivateAllowedDLC)
 	g_SnvPeers = {};
+	g_SnvHostChecked = nil;
+	g_SnvShownAt = os.clock();
+	g_SnvLastRequest = -100;
 	g_SnvNextUpdate = 0;
-	if( bLobby and PreGame.GetLoadFileName() ~= "" ) then
-		Skip();
-	elseif( g_SnvActive ) then
+	if( g_SnvActive ) then
 		AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_LOCAL", DescribeStamp( GetLocalStamp() ) ) );
-		Announce( true );
+		if( not Matchmaking.IsHost() ) then
+			Exchange();	-- this lobby is up, so we have fully connected
+		end
 	end
 end
 
 function SnowvePatch_OnHide()
+	g_SnvShown = false;
 	g_SnvActive = false;
-	g_SnvSkipped = false;
 	g_SnvPeers = {};
 end
 
--- Someone connected: they need our stamp, and we theirs.
+-- Host: start on a new player at once (the update loop would within UPDATE_EVERY_SECONDS).
 function SnowvePatch_OnConnect( playerID )
-	if( g_SnvSkipped ) then
-		SendSkip();
-	elseif( g_SnvActive ) then
+	if( g_SnvActive and Matchmaking.IsHost() ) then
 		g_SnvPeers[ playerID ] = nil;
-		Announce( true );
+		g_SnvNextUpdate = 0;
 	end
 end
 
@@ -292,52 +223,47 @@ function SnowvePatch_OnChat( fromPlayer, text )
 	if( type( text ) ~= "string" or string.find( text, SNV_CODE, 1, true ) == nil ) then
 		return false;
 	end
-	if( fromPlayer == Matchmaking.GetLocalID() ) then
+	if( not g_SnvShown or fromPlayer == Matchmaking.GetLocalID() ) then
 		return true;
 	end
-	local removedID, reason = string.match( text, "{SNV!(%d+)|(%a)}" );
-	if( removedID ~= nil ) then
-		if( tonumber( removedID ) == Matchmaking.GetLocalID() and fromPlayer == Matchmaking.GetHostID()
-			and not g_SnvLeftForPatch and not ContextPtr:IsHidden() ) then
-			if( reason == "m" ) then
-				local hostPeer = g_SnvPeers[ fromPlayer ];
-				LeaveForPatch( MismatchPopupText( hostPeer and hostPeer.Stamp ) );
-			else
-				LeaveForPatch( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_NO_REPLY_POPUP" ) );
-			end
-		end
-		return true;
+	local bIsHost = Matchmaking.IsHost();
+	local hostID = Matchmaking.GetHostID();
+	if( not bIsHost and fromPlayer ~= hostID ) then
+		return true;	-- players only talk to the host
 	end
-	if( g_SnvSkipped ) then
-		if( string.find( text, SNV_REQUEST, 1, true ) ~= nil ) then
-			SendSkip();
+	local bRequest = string.find( text, SNV_REQUEST, 1, true ) ~= nil;
+	if( not IsNewGameLobby() ) then
+		if( bIsHost and bRequest ) then
+			Network.SendChat( SNV_SKIP );	-- a loaded save: tell the player not to wait for us
 		end
 		return true;
 	end
 	if( not g_SnvActive ) then
 		return true;
 	end
-	if( string.find( text, SNV_SKIP, 1, true ) ~= nil and fromPlayer == Matchmaking.GetHostID() ) then
-		Skip();
+	if( not bIsHost and string.find( text, SNV_SKIP, 1, true ) ~= nil ) then
+		g_SnvHostChecked = fromPlayer;	-- the host is loading a save: no check, no warning
 		return true;
 	end
-	if( string.find( text, SNV_REQUEST, 1, true ) ~= nil ) then
-		Announce( false );
+	if( bRequest ) then
+		SendStamp();
 	end
 	local stamp = ParseStamp( text );
-	if( stamp ~= nil ) then
+	if( stamp == nil ) then
+		return true;
+	end
+	if( bIsHost ) then
 		local peer = GetPeer( fromPlayer, os.clock() );
 		if( peer.Stamp == nil or peer.Stamp.Version ~= stamp.Version or peer.Stamp.Fingerprint ~= stamp.Fingerprint ) then
 			peer.Stamp = stamp;
-			if( peer.KickAt == nil ) then
-				peer.Verdict = nil;	-- (re)check on the next update; a late answer clears "noreply" until the kick is due
-			end
+			CheckPlayerStamp( peer, stamp );
 		end
-		if( peer.Verdict == "noreply" and not peer.Notified ) then
-			peer.Verdict = nil;
-			peer.KickAt = nil;
+	elseif( g_SnvHostChecked ~= fromPlayer ) then
+		g_SnvHostChecked = fromPlayer;
+		-- On another patch the host tells the whole lobby; on the same one, this player gets its own note.
+		if( StampsMatch( stamp, GetLocalStamp() ) ) then
+			AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_VERIFIED", ChecksumText( stamp ), GetPlayerName( Matchmaking.GetLocalID() ) ) );
 		end
-		g_SnvNextUpdate = 0;
 	end
 	return true;
 end
@@ -351,53 +277,46 @@ function SnowvePatch_Update()
 		return;
 	end
 	g_SnvNextUpdate = now + UPDATE_EVERY_SECONDS;
-
-	if( PreGame.GetLoadFileName() ~= "" ) then
-		Skip();	-- the host picked a save to load from this lobby
+	if( not IsNewGameLobby() ) then
+		g_SnvActive = false;	-- the host picked a save to load from this lobby
 		return;
 	end
 
-	if( g_SnvAnnouncePending ) then
-		Announce( false );
+	if( not Matchmaking.IsHost() ) then
+		-- Player: ask again until the host's stamp arrives, and warn if it is slow to.
+		if( g_SnvHostChecked ~= Matchmaking.GetHostID() ) then
+			if( now - g_SnvShownAt < SLOW_SECONDS and now - g_SnvLastRequest >= REQUEST_EVERY_SECONDS ) then
+				Exchange();
+			end
+			if( not g_SnvHostWarned and now - g_SnvShownAt >= HOST_NO_ANSWER_SECONDS ) then
+				g_SnvHostWarned = true;
+				AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_HOST_NO_ANSWER", HOST_NO_ANSWER_SECONDS ) );
+			end
+		end
+		return;
 	end
 
 	local localID = Matchmaking.GetLocalID();
-	local hostID = Matchmaking.GetHostID();
-	local bIsHost = Matchmaking.IsHost();
+	local bRequest = false;
 	for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
 		if( playerID ~= localID and Network.IsPlayerConnected( playerID ) ) then
 			local peer = GetPeer( playerID, now );
-			if( bIsHost or playerID == hostID ) then
-				CheckPeer( playerID, peer, now, bIsHost );
-				if( not g_SnvActive ) then
-					return;	-- left the lobby
+			if( peer.Stamp == nil ) then
+				if( now - peer.FirstSeen >= SLOW_SECONDS ) then
+					if( not peer.Warned ) then
+						peer.Warned = true;
+						AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_SLOW", peer.Name, SLOW_SECONDS ) );
+					end
+				elseif( now - peer.LastRequest >= REQUEST_EVERY_SECONDS ) then
+					peer.LastRequest = now;
+					bRequest = true;
 				end
 			end
 		else
 			g_SnvPeers[ playerID ] = nil;
 		end
 	end
-end
-
--- True once this client has left the lobby over the patch check: its popup is already up, so a
--- kick arriving anyway must not replace it with "You were kicked".
-function SnowvePatch_LeftForPatch()
-	return g_SnvLeftForPatch;
-end
-
--- Host: true once every connected player runs the host's patch.
-function SnowvePatch_IsLobbyVerified()
-	if( not g_SnvActive or not Matchmaking.IsHost() ) then
-		return true;
+	if( bRequest ) then
+		Exchange();	-- one broadcast covers every player still waiting
 	end
-	local localID = Matchmaking.GetLocalID();
-	for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
-		if( playerID ~= localID and Network.IsPlayerConnected( playerID ) ) then
-			local peer = g_SnvPeers[ playerID ];
-			if( peer == nil or peer.Verdict ~= "ok" ) then
-				return false;
-			end
-		end
-	end
-	return true;
 end

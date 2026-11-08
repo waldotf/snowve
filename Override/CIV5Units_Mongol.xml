@@ -324,42 +324,33 @@
 		</Text>
 	</Row>
 	<!-- Lobby patch check (UI/SnowvePatchCheck.lua, included by UI/StagingRoom.lua): the DLL hashes the mod's
-	     .xml/.lua/.sql/.dll files into the SNOWVE_PATCH_* defines; every player sends that stamp as hidden lobby chat.
-	     The host removes a player on another patch, or one who does not answer in 15 seconds, and the launch waits until
-	     every player is verified; a client on another patch than the host gets a popup saying what differs and leaves. -->
+	     .xml/.lua/.sql/.dll files into the SNOWVE_PATCH_* defines; the host and each player exchange them as hidden
+	     lobby chat once the player has loaded into the lobby. Same patch: both get a "verified" note. Another patch:
+	     the host tells the whole lobby. No answer after 30 seconds: the host gets a warning; no answer from the host
+	     after 15 seconds: the player gets one. Nobody is kicked. -->
 	<Row Tag="TXT_KEY_SNOWVE_PATCH_LOCAL">
 		<Text>
 			[COLOR_POSITIVE_TEXT]Patch check:[ENDCOLOR] you are on {1_Stamp}.
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_PATCH_KICK_MISMATCH">
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_VERIFIED">
 		<Text>
-			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] {1_Name} is on {2_Theirs}, the host on {3_Host} (different: {4_Parts}). {1_Name} is removed from the lobby: update Snowve to the host's patch, restart Civilization V and join again.
+			[COLOR_POSITIVE_TEXT]Patch check verified {1_Checksum} for {2_Name}[ENDCOLOR]
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_PATCH_KICK_NO_REPLY">
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_MISMATCH">
 		<Text>
-			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] {1_Name} did not answer within {2_Num} seconds, so they are on a Snowve older than the patch check, or not on Snowve. {1_Name} is removed from the lobby: the host is on {3_Host}.
+			[COLOR_NEGATIVE_TEXT]Patch check: {1_Name} is on a different Snowve patch from the host[ENDCOLOR] ({2_Theirs}, host {3_Host}; different: {4_Parts}). The game will desync: {1_Name} should update Snowve to the host's patch, restart Civilization V and rejoin.
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_PATCH_HOST_NO_REPLY">
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_SLOW">
 		<Text>
-			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] the host did not answer within {1_Num} seconds. They may be on a Snowve older than the patch check; if your patches differ, the game will desync.
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] {1_Name} has not finished the patch check after {2_Num} seconds. It completes once they have fully loaded into the lobby. If you do not see "Patch check verified" for {1_Name}, ask them to verify their Snowve install.
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_PATCH_LAUNCH_WAIT">
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_HOST_NO_ANSWER">
 		<Text>
-			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] waiting until every player is confirmed on the host's Snowve patch.
-		</Text>
-	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_PATCH_MISMATCH_POPUP">
-		<Text>
-			Version mismatch with host[NEWLINE][NEWLINE]You are on a different Snowve patch from the host, and the game would desync.[NEWLINE][NEWLINE]You: {1_Yours}[NEWLINE]Host: {2_Host}[NEWLINE]Different: {3_Parts}[NEWLINE][NEWLINE]Update Snowve to the host's patch (or the host to yours), restart Civilization V and join again.
-		</Text>
-	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_PATCH_NO_REPLY_POPUP">
-		<Text>
-			Version mismatch with host[NEWLINE][NEWLINE]Your game did not answer the host's Snowve patch check in time, so the host removed you from the lobby. If you are on the same patch as the host, join again.
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] the host has not answered the patch check after {1_Num} seconds. The host may be on a different Snowve patch, one older than the patch check: compare versions with them before starting, or the game may desync.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_PATCH_DIFF_UNKNOWN">
