@@ -152,7 +152,9 @@ def update_release(release, links, auth):
         api('PUT', tag, auth, {'name': release['name'], 'description': release['description']})
         existing = api('GET', tag + '/assets/links', auth) or []
         for link in links:
-            same = [l for l in existing if l.get('direct_asset_path') == link['direct_asset_path'] or l.get('name') == link['name']]
+            # The API returns the path only inside direct_asset_url (.../-/releases/<tag>/downloads/Malros-Mod.zip).
+            same = [l for l in existing if (l.get('direct_asset_url') or '').endswith('/downloads' + link['direct_asset_path'])
+                    or l.get('direct_asset_path') == link['direct_asset_path'] or l.get('name') == link['name']]
             if same:
                 api('PUT', '%s/assets/links/%s' % (tag, same[0]['id']), auth, link)
             else:
