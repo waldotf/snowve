@@ -51830,7 +51830,7 @@
 			<ShiftDownAlt>false</ShiftDownAlt> 
 			<CtrlDown>true</CtrlDown> 
 			<CtrlDownAlt>false</CtrlDownAlt> 
-			<Time>1</Time> 
+			<Time>350</Time> 
 			<Cost>0</Cost> 
 			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>false</Kill> 
@@ -197155,7 +197155,7 @@
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<FreeBuildingAllCities>BUILDING_SCRIPTORIUM</FreeBuildingAllCities>
-			<GreatWorkBuildingTrainedUnitXP>5</GreatWorkBuildingTrainedUnitXP>
+			<GreatWorkBuildingTrainedUnitXP>7</GreatWorkBuildingTrainedUnitXP>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
@@ -209487,7 +209487,21 @@
 	</Table> 
 	<Policy_UnitCombatProductionModifiers>
 		<Delete />
-
+		<Row>
+			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row>
 	</Policy_UnitCombatProductionModifiers> 
 
 	<Table name="Policy_ValidSpecialists">
@@ -272416,6 +272430,70 @@
 		<Row>
 			<PromotionType>PROMOTION_OLMEC_APEX_PREDATOR</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
 		</Row>
 	</UnitPromotions_UnitCombats> 
 
