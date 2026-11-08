@@ -51345,27 +51345,27 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_UNIVERSITY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
+			<Yield>28</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_WAT</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
+			<Yield>28</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TERAKOYA</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
+			<Yield>28</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_BABYLON_UNIVERSITY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
+			<Yield>28</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MADRASA</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
+			<Yield>28</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_OBSERVATORY</BuildingType>
@@ -140654,19 +140654,24 @@ Fruitstrike
 			<Name>COMBAT_EXPERIENCE_IN_BORDERS_PERCENT</Name>
 			<Value>100</Value>
 		</Row>
-		<!-- Old empire-size penalty: percent of its Science every city loses for each OTHER city in the
-		     empire (getNumCities, puppets included). Only applied while CITY_COUNT_SCIENCE_PENALTY is on.
-		     Replaced by the University penalty below. -->
+		<!-- Empire-size penalty: percent of its Science every city loses for each city in the empire beyond the
+		     first SCIENCE_PENALTY_FREE_CITIES (getNumCities, puppets and conquered cities included). Only applied
+		     while CITY_COUNT_SCIENCE_PENALTY is on. -->
 		<Row>
 			<Name>SCIENCE_PENALTY_PER_EXTRA_CITY</Name>
 			<Value>1</Value>
 		</Row>
-		<!-- Feature flag (0 = off, 1 = on): the old per-city Science penalty above. Off. -->
+		<!-- Cities the empire can hold before the penalty above starts: 7 means the 8th city costs 1% in every city. -->
+		<Row>
+			<Name>SCIENCE_PENALTY_FREE_CITIES</Name>
+			<Value>7</Value>
+		</Row>
+		<!-- Feature flag (0 = off, 1 = on): the per-city Science penalty above. On. -->
 		<Row>
 			<Name>CITY_COUNT_SCIENCE_PENALTY</Name>
-			<Value>0</Value>
+			<Value>1</Value>
 		</Row>
-		<!-- Percent of Science modifier a University-class building (+33% in Building_YieldModifiers) loses for
+		<!-- Percent of Science modifier a University-class building (Building_YieldModifiers) loses for
 		     each city in the empire, counted as for Policy costs (CvPlayer::GetMaxEffectiveCities: no puppets, no
 		     cities being razed, the most ever held). Stops at 0%: a University never costs Science. Cities without
 		     one are not affected. Only applied while UNIVERSITY_CITY_COUNT_SCIENCE_PENALTY is on. -->
@@ -140674,10 +140679,10 @@ Fruitstrike
 			<Name>UNIVERSITY_SCIENCE_PENALTY_PER_CITY</Name>
 			<Value>1</Value>
 		</Row>
-		<!-- Feature flag (0 = off, 1 = on): the University penalty above. On. -->
+		<!-- Feature flag (0 = off, 1 = on): the University penalty above. Off. -->
 		<Row>
 			<Name>UNIVERSITY_CITY_COUNT_SCIENCE_PENALTY</Name>
-			<Value>1</Value>
+			<Value>0</Value>
 		</Row>
 		<Row>
 			<Name>GREAT_GENERALS_THRESHOLD_INCREASE</Name>
