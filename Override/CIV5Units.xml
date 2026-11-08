@@ -197155,7 +197155,7 @@
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<FreeBuildingAllCities>BUILDING_SCRIPTORIUM</FreeBuildingAllCities>
-			<GreatWorkBuildingTrainedUnitXP>5</GreatWorkBuildingTrainedUnitXP>
+			<GreatWorkBuildingTrainedUnitXP>7</GreatWorkBuildingTrainedUnitXP>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
@@ -209487,7 +209487,21 @@
 	</Table> 
 	<Policy_UnitCombatProductionModifiers>
 		<Delete />
-
+		<Row>
+			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row>
 	</Policy_UnitCombatProductionModifiers> 
 
 	<Table name="Policy_ValidSpecialists">
