@@ -1362,6 +1362,16 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 
 				-- Plot Defense
 				iModifier = pToPlot:DefenseModifier(pTheirUnit:GetTeam(), false, false);
+				local iFusRoDah = GameInfoTypes["PROMOTION_SKYRIM_FUS_RO_DAH"];
+				if (iFusRoDah ~= nil and pMyUnit:IsHasPromotion(iFusRoDah)) then
+					local iTerrain = 0;
+					if (pToPlot:IsHills() or pToPlot:IsMountain()) then
+						iTerrain = GameDefines.HILLS_EXTRA_DEFENSE;
+					elseif (pToPlot:GetFeatureType() ~= -1) then
+						iTerrain = GameInfo.Features[pToPlot:GetFeatureType()].Defense;
+					end
+					iModifier = iModifier - math.max(0, iTerrain);
+				end
 				if (iModifier < 0 or not pTheirUnit:NoDefensiveBonus()) then
 
 					if (iModifier ~= 0) then
