@@ -7,7 +7,7 @@
 # without a byte order mark as ANSI.
 $ErrorActionPreference = 'Stop'
 
-$InstallerVersion = '1.3'
+$InstallerVersion = '1.2'
 $ProjectApi = 'https://gitlab.com/api/v4/projects/87808505'
 $ModPackage = 'malros-mod'
 # The GUID in MPModsPack.Civ5Pkg. Every Malros build has it, so two of them in Assets\DLC would clash.

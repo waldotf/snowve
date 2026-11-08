@@ -28,9 +28,9 @@ Not yet tested in a live game. Everyone must reinstall this build and start a ne
 ### Defiance maps
 
 - The Defiance Map Pack v2.0.2 (the maps fixed in 8.5.3-B3.7.2: no Citrus and no forest on desert) now comes with the mod, in Maps\Defiance Map Pack v2.0.2, so everyone with the same build has the same maps. It is installed like a downloaded map pack: the folder goes to Sid Meier's Civilization V\Assets\Maps, where the game lists the maps; the installer does this. Remove older copies of the map pack: they use the same file names, so the game could load the old scripts. The map names are unchanged.
-- The first upload of this build declared the Maps folder in MPModsPack.Civ5Pkg instead, and Installer 1.2 moved the old map pack away: the Defiance maps were then missing from the list. Install this build again with Installer 1.3, or copy Maps\Defiance Map Pack v2.0.2 to Assets\Maps.
+- The first upload of this build declared the Maps folder in MPModsPack.Civ5Pkg instead, and the first Installer 1.2 moved the old map pack away: the Defiance maps were then missing from the list. Download the installer again (still 1.2) and install this build again, or copy Maps\Defiance Map Pack v2.0.2 to Assets\Maps.
 
-### Installer 1.3
+### Installer 1.2
 
 - Copies the Defiance Map Pack from the build to Assets\Maps. Older copies of the map pack (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps) go to MalrosMapsBackup next to the Documents Maps folder first; a pack folder left with only its readme goes there too. The final message says where the maps are and where the old files went.
 - Clearer window in three steps. The main button says Install, Update to or Reinstall, depending on the installed build, and a line below it says what will happen.

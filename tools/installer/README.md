@@ -44,6 +44,6 @@ Nobody needs a token; the job (CI/CD > Pipelines) takes a few minutes. `python3 
 
 To fix a published build without a new version, commit the fix on `skirm`, move the tag there and push it again (`git tag -a -f <version> -m "..."`, `git push -f origin <version>`). The job uploads the zip and `info.json` again under the same names (the registry serves the newest upload) and updates the existing release: its notes and links, including the installer link. Players who installed the first upload have to install again.
 
-After a change to `MalrosInstaller.ps1`, raise `$InstallerVersion`; the next build publishes it, and older installers then show a link to it.
+After a change to `MalrosInstaller.ps1`, raise `$InstallerVersion`; the next build publishes it, and older installers then show a link to it. If the installer files differ from the zip published under the same version, the job uploads them again under that version (the registry serves the newest upload), so a fix can keep the version number; installers already downloaded then show no notice.
 
 The installer downloads without a token. If the job warns that a file cannot be downloaded anonymously, set Settings > General > Visibility > Package registry to "Everyone with access".

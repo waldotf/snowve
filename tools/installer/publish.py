@@ -247,6 +247,22 @@ def installer_zip():
     return buffer.getvalue()
 
 
+def installer_published(url):
+    """Whether the installer zip at url has the same files as this checkout."""
+    if not exists(url):
+        return False
+    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'MalrosPublish'}), timeout=120) as r:
+        published = zipfile.ZipFile(io.BytesIO(r.read()))
+    for name in INSTALLER_FILES:
+        with open(os.path.join(HERE, name), 'rb') as f:
+            try:
+                if published.read(INSTALLER_FOLDER + '/' + name) != f.read():
+                    return False
+            except KeyError:
+                return False
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('--tag', required=True, help='the git tag to publish, e.g. 8.5.3-B3.3')
@@ -273,9 +289,10 @@ def main():
     info_url = package_url(MOD_PACKAGE, info['version'], INFO_FILE)
     upload(info_url, (json.dumps(info, indent=2, ensure_ascii=False) + '\n').encode('utf-8'), auth, INFO_FILE)
     check_public(info_url)
-    if exists(installer_url):
+    if installer_published(installer_url):
         print('Installer %s is published already.' % installer)
     else:
+        # A fix under the same version replaces the published zip: the registry serves the newest upload.
         upload(installer_url, installer_zip(), auth, name)
         check_public(installer_url)
     # Last: the installer offers a build once its release exists.
