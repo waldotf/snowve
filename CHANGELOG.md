@@ -4,6 +4,14 @@
 
 Not yet tested in a live game.
 
+### North Korea (new civilization)
+
+- Leader Kim Il-sung. Placeholder art: Korea's icons, Sejong's leader screen and the University icon; the Tokwon uses the Tibet improvement art.
+- Kim Dynasty: +1 Food and +1 Production from Monuments, Amphitheaters, Opera Houses, Museums and Broadcast Towers. Every 20 turns the Supreme Leader dies and the empire mourns for 2 turns: no Production and no Culture (counted like the Anarchy after an ideology switch; a notification announces it).
+- Education Center replaces the University: half the cost (95 Production, 145 Faith). Each Scientist working in it uses 2 citizens but counts as one specialist. Captured cities get a normal University.
+- Tokwon (Chivalry): can only be built next to a Natural Wonder, not on resources. Yields the same as the adjacent Natural Wonder (the one with the highest total yield if there are several); nothing while pillaged.
+- New DLL: `Traits.MourningInterval/MourningTurns`, `Buildings.SpecialistPopCost`, `Improvements.RequiresAdjacentNaturalWonder/AdjacentNaturalWonderYields`, Lua `Player:GetMourningTurns()`. Saves from older DLLs load with no mourning running.
+
 ### Skyrim
 
 - Sovngarde: units trained in its city now actually get the Sovngarde promotion, so they give Faith when killed. Before, the promotion was never granted because no unit types were allowed to receive it.

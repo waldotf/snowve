@@ -125,6 +125,9 @@ public:
 	int GetBeliefType() const;
 	int GetSpecialistType() const;
 	int GetSpecialistCount() const;
+#ifdef SKIRM_BUILDING_SPECIALIST_POP_COST
+	int GetSpecialistPopCost() const;
+#endif
 	int GetSpecialistExtraCulture() const;
 	int GetGreatPeopleRateChange() const;
 	GreatWorkSlotType GetGreatWorkSlotType() const;
@@ -450,6 +453,9 @@ private:
 	int m_iPolicyType;
 	int m_iSpecialistType;
 	int m_iSpecialistCount;
+#ifdef SKIRM_BUILDING_SPECIALIST_POP_COST
+	int m_iSpecialistPopCost;
+#endif
 	int m_iSpecialistExtraCulture;
 	int m_iGreatPeopleRateChange;
 	GreatWorkSlotType m_eGreatWorkSlotType;

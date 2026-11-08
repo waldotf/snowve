@@ -101,6 +101,10 @@ public:
 	bool IsOnlyCityStateTerritory() const;
 	bool IsNoTwoAdjacent() const;
 	bool IsAdjacentLuxury() const;
+#ifdef SKIRM_IMPROVEMENT_ADJACENT_NATURAL_WONDER
+	bool IsRequiresAdjacentNaturalWonder() const;
+	bool IsAdjacentNaturalWonderYields() const;
+#endif
 	bool IsAllowsWalkWater() const;
 	bool IsAllowsSailLand() const;
 	bool IsCreatedByGreatPerson() const;
@@ -226,6 +230,10 @@ protected:
 	bool m_bOnlyCityStateTerritory;
 	bool m_bNoTwoAdjacent;
     bool m_bAdjacentLuxury;
+#ifdef SKIRM_IMPROVEMENT_ADJACENT_NATURAL_WONDER
+	bool m_bRequiresAdjacentNaturalWonder;
+	bool m_bAdjacentNaturalWonderYields;
+#endif
 	bool m_bAllowsWalkWater;
 	bool m_bAllowsSailLand;
 	bool m_bCreatedByGreatPerson;

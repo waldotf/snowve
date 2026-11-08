@@ -93,8 +93,10 @@
 //	 * SKIRM_TRAIT_REVEAL_NON_TEAM_TREBUCHETS trebuchet vision plot tracking (m_aiNonTeamTrebuchetVisibilityPlots).
 // Version 30
 //	 * SKIRM_POLICY_FOOD_WHILE_CONSTRUCTING_SHRINE_TEMPLE Policies.FoodWhileConstructingShrineOrTemple (player aggregate m_iFoodWhileConstructingShrineOrTemple).
+// Version 31
+//	 * SKIRM_TRAIT_MOURNING Kim Dynasty mourning turns left (m_iMourningTurns).
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 30;
+const int g_CurrentCvPlayerVersion = 31;
 
 //Simply empty check utility.
 bool isEmpty(const char* szString)
@@ -290,6 +292,9 @@ CvPlayer::CvPlayer() :
 	, m_iGreatAdmiralsThresholdModifier(0)
 	, m_iGreatGeneralCombatBonus(0)
 	, m_iAnarchyNumTurns("CvPlayer::m_iAnarchyNumTurns", m_syncArchive)
+#ifdef SKIRM_TRAIT_MOURNING
+	, m_iMourningTurns("CvPlayer::m_iMourningTurns", m_syncArchive)
+#endif
 	, m_iPolicyCostModifier("CvPlayer::m_iPolicyCostModifier", m_syncArchive)
 	, m_iGreatPeopleRateModifier("CvPlayer::m_iGreatPeopleRateModifier", m_syncArchive)
 	, m_iGreatPeopleRateModFromBldgs("CvPlayer::m_iGreatPeopleRateModFromBldgs", m_syncArchive)
@@ -1129,6 +1134,9 @@ void CvPlayer::uninit()
 	m_iGreatAdmiralsThresholdModifier = 0;
 	m_iGreatGeneralCombatBonus = 0;
 	m_iAnarchyNumTurns = 0;
+#ifdef SKIRM_TRAIT_MOURNING
+	m_iMourningTurns = 0;
+#endif
 	m_iPolicyCostModifier = 0;
 	m_iGreatPeopleRateModifier = 0;
 	m_iGreatPeopleRateModFromBldgs = 0;
@@ -5280,6 +5288,11 @@ void CvPlayer::doTurnPostDiplomacy()
 	// Anarchy counter
 	if(GetAnarchyNumTurns() > 0)
 		ChangeAnarchyNumTurns(-1);
+
+#ifdef SKIRM_TRAIT_MOURNING
+	// Kim Dynasty mourning: counted down and started like Anarchy, so it lasts exactly MourningTurns turn processings
+	DoUpdateMourning();
+#endif
 
 #ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 	GetEspionage()->CacheSpyStats();
@@ -11545,6 +11558,13 @@ int CvPlayer::GetTotalJONSCulturePerTurnTimes100() const
 	{
 		return 0;
 	}
+#ifdef SKIRM_TRAIT_MOURNING
+	// No culture while mourning
+	if(IsMourning())
+	{
+		return 0;
+	}
+#endif
 
 	int iCulturePerTurn = 0;
 
@@ -15462,6 +15482,57 @@ void CvPlayer::ChangeAnarchyNumTurns(int iChange)
 {
 	SetAnarchyNumTurns(GetAnarchyNumTurns() + iChange);
 }
+
+#ifdef SKIRM_TRAIT_MOURNING
+//	--------------------------------------------------------------------------------
+/// Kim Dynasty: empire mourning its Supreme Leader? (no Production, no Culture)
+bool CvPlayer::IsMourning() const
+{
+	return GetMourningTurns() > 0;
+}
+
+int CvPlayer::GetMourningTurns() const
+{
+	return m_iMourningTurns;
+}
+
+void CvPlayer::SetMourningTurns(int iValue)
+{
+	if(iValue != GetMourningTurns())
+	{
+		m_iMourningTurns = iValue;
+
+		if(GetID() == GC.getGame().getActivePlayer())
+		{
+			GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
+		}
+	}
+}
+
+/// Called once per turn processing, right after the Anarchy counter: count down, then start a new mourning every MourningInterval elapsed turns
+void CvPlayer::DoUpdateMourning()
+{
+	if(GetMourningTurns() > 0)
+		SetMourningTurns(GetMourningTurns() - 1);
+
+	const int iInterval = GetPlayerTraits()->GetMourningInterval();
+	const int iTurns = GetPlayerTraits()->GetMourningTurns();
+	const int iElapsed = GC.getGame().getElapsedGameTurns();
+	if(iInterval <= 0 || iTurns <= 0 || iElapsed <= 0 || (iElapsed % iInterval) != 0)
+		return;
+
+	SetMourningTurns(iTurns);
+
+	CvNotifications* pNotifications = GetNotifications();
+	if(pNotifications)
+	{
+		Localization::String locString = Localization::Lookup("TXT_KEY_NOTIFICATION_KIM_MOURNING");
+		locString << iTurns;
+		Localization::String locSummary = Localization::Lookup("TXT_KEY_NOTIFICATION_SUMMARY_KIM_MOURNING");
+		pNotifications->Add(NOTIFICATION_GENERIC, locString.toUTF8(), locSummary.toUTF8(), -1, -1, -1);
+	}
+}
+#endif
 
 //	--------------------------------------------------------------------------------
 int CvPlayer::getAdvancedStartPoints() const
@@ -28235,6 +28306,16 @@ void CvPlayer::Read(FDataStream& kStream)
 		m_aiNonTeamTrebuchetVisibilityPlots.clear();
 	}
 #endif
+#ifdef SKIRM_TRAIT_MOURNING
+	if (uiVersion >= 31)
+	{
+		kStream >> m_iMourningTurns;
+	}
+	else
+	{
+		m_iMourningTurns = 0;
+	}
+#endif
 	kStream >> m_aiExtraYieldThreshold;
 	kStream >> m_aiSpecialistExtraYield;
 	kStream >> m_aiProximityToPlayer;
@@ -28878,6 +28959,9 @@ void CvPlayer::Write(FDataStream& kStream) const
 #endif
 #ifdef SKIRM_TRAIT_REVEAL_NON_TEAM_TREBUCHETS
 	kStream << m_aiNonTeamTrebuchetVisibilityPlots;
+#endif
+#ifdef SKIRM_TRAIT_MOURNING
+	kStream << m_iMourningTurns;
 #endif
 	kStream << m_aiExtraYieldThreshold;
 	kStream << m_aiSpecialistExtraYield;

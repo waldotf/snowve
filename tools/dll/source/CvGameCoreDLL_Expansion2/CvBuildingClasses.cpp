@@ -48,6 +48,9 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_iBeliefType(NO_BELIEF),
 	m_iSpecialistType(NO_SPECIALIST),
 	m_iSpecialistCount(0),
+#ifdef SKIRM_BUILDING_SPECIALIST_POP_COST
+	m_iSpecialistPopCost(1),
+#endif
 	m_iSpecialistExtraCulture(0),
 	m_iGreatPeopleRateChange(0),
 	m_eGreatWorkSlotType(NO_GREAT_WORK_SLOT),
@@ -659,6 +662,9 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	szTextVal = kResults.GetText("SpecialistType");
 	m_iSpecialistType = GC.getInfoTypeForString(szTextVal, true);
 	m_iSpecialistCount = kResults.GetInt("SpecialistCount");
+#ifdef SKIRM_BUILDING_SPECIALIST_POP_COST
+	m_iSpecialistPopCost = std::max(1, kResults.GetInt("SpecialistPopCost"));
+#endif
 	m_iSpecialistExtraCulture = kResults.GetInt("SpecialistExtraCulture");
 	m_iGreatPeopleRateChange= kResults.GetInt("GreatPeopleRateChange");
 
@@ -1367,6 +1373,14 @@ int CvBuildingEntry::GetSpecialistCount() const
 {
 	return m_iSpecialistCount;
 }
+
+#ifdef SKIRM_BUILDING_SPECIALIST_POP_COST
+/// Population one specialist in this building occupies (Kim Dynasty Education Center: 2)
+int CvBuildingEntry::GetSpecialistPopCost() const
+{
+	return m_iSpecialistPopCost;
+}
+#endif
 
 /// Extra culture from every specialist
 int CvBuildingEntry::GetSpecialistExtraCulture() const

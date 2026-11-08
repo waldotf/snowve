@@ -7530,6 +7530,13 @@ int CvCity::getProductionDifference(int /*iProductionNeeded*/, int /*iProduction
 	{
 		return 0;
 	}
+#ifdef SKIRM_TRAIT_MOURNING
+	// Kim Dynasty: no Production while mourning
+	if(GET_PLAYER(getOwner()).IsMourning())
+	{
+		return 0;
+	}
+#endif
 	// If we're in Resistance, then no Production is done!
 	if(IsResistance() || IsRazing())
 	{
@@ -7626,6 +7633,13 @@ int CvCity::getProductionDifferenceTimes100(int /*iProductionNeeded*/, int /*iPr
 	{
 		return 0;
 	}
+#ifdef SKIRM_TRAIT_MOURNING
+	// Kim Dynasty: no Production while mourning
+	if(GET_PLAYER(getOwner()).IsMourning())
+	{
+		return 0;
+	}
+#endif
 	// If we're in Resistance, then no Production is done!
 	if(IsResistance() || IsRazing())
 	{

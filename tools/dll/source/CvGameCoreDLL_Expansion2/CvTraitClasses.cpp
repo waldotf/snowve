@@ -432,6 +432,10 @@ CvTraitEntry::CvTraitEntry() :
 #ifdef SKIRM_TRAIT_MAJORITY_RELIGION_POPULATION_LOSS
 	m_iMajorityReligionPopulationLoss(0),
 #endif
+#ifdef SKIRM_TRAIT_MOURNING
+	m_iMourningInterval(0),
+	m_iMourningTurns(0),
+#endif
 #ifdef SKIRM_TRAIT_FOREIGN_CONVERSION_HOLY_CITY_POPULATION
 	m_iForeignConversionHolyCityPopulation(0),
 #endif
@@ -1623,6 +1627,20 @@ int CvTraitEntry::GetMajorityReligionPopulationLoss() const
 }
 #endif
 
+#ifdef SKIRM_TRAIT_MOURNING
+/// Kim Dynasty: elapsed turns between two mournings (0 = never)
+int CvTraitEntry::GetMourningInterval() const
+{
+	return m_iMourningInterval;
+}
+
+/// Kim Dynasty: length of one mourning in turns
+int CvTraitEntry::GetMourningTurns() const
+{
+	return m_iMourningTurns;
+}
+#endif
+
 #ifdef SKIRM_TRAIT_FOREIGN_CONVERSION_HOLY_CITY_POPULATION
 int CvTraitEntry::GetForeignConversionHolyCityPopulation() const
 {
@@ -2339,6 +2357,10 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 #endif
 #ifdef SKIRM_TRAIT_MAJORITY_RELIGION_POPULATION_LOSS
 	m_iMajorityReligionPopulationLoss			= kResults.GetInt("MajorityReligionPopulationLoss");
+#endif
+#ifdef SKIRM_TRAIT_MOURNING
+	m_iMourningInterval = kResults.GetInt("MourningInterval");
+	m_iMourningTurns = kResults.GetInt("MourningTurns");
 #endif
 #ifdef SKIRM_TRAIT_FOREIGN_CONVERSION_HOLY_CITY_POPULATION
 	m_iForeignConversionHolyCityPopulation		= kResults.GetInt("ForeignConversionHolyCityPopulation");
@@ -4528,6 +4550,35 @@ int CvPlayerTraits::GetBuildingClassLocalPopulationUnhappinessModifier(BuildingC
     }
     return iModifier;
 }
+
+#ifdef SKIRM_TRAIT_MOURNING
+/// Kim Dynasty: read from the active traits on demand, nothing to save
+int CvPlayerTraits::GetMourningInterval() const
+{
+	int iInterval = 0;
+	for(size_t i = 0; i < m_vPotentiallyActiveLeaderTraits.size(); ++i)
+	{
+		const TraitTypes eTrait = m_vPotentiallyActiveLeaderTraits[i];
+		const CvTraitEntry* pTrait = GC.getTraitInfo(eTrait);
+		if(pTrait != NULL && HasTrait(eTrait) && pTrait->GetMourningInterval() > 0)
+			iInterval = (iInterval == 0) ? pTrait->GetMourningInterval() : std::min(iInterval, pTrait->GetMourningInterval());
+	}
+	return iInterval;
+}
+
+int CvPlayerTraits::GetMourningTurns() const
+{
+	int iTurns = 0;
+	for(size_t i = 0; i < m_vPotentiallyActiveLeaderTraits.size(); ++i)
+	{
+		const TraitTypes eTrait = m_vPotentiallyActiveLeaderTraits[i];
+		const CvTraitEntry* pTrait = GC.getTraitInfo(eTrait);
+		if(pTrait != NULL && HasTrait(eTrait))
+			iTurns = std::max(iTurns, pTrait->GetMourningTurns());
+	}
+	return iTurns;
+}
+#endif
 
 bool CvPlayerTraits::HasTrait(TraitTypes eTrait) const
 {

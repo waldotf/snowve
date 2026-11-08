@@ -675,6 +675,15 @@
 #define SKIRM_TRAIT_MAJORITY_RELIGION_POPULATION_LOSS
 /// Trait_BuildingClassYieldChanges (TraitType, BuildingClassType, YieldType, YieldChange): flat yield per building of that class in each city (culture supported); undef to compile out.
 #define SKIRM_TRAIT_BUILDING_CLASS_YIELD_CHANGES
+/// Traits.MourningInterval / Traits.MourningTurns (Kim Dynasty): every MourningInterval elapsed turns the empire mourns for MourningTurns turns,
+/// counted like Anarchy (CvPlayer::m_iMourningTurns, saved from CvPlayer version 31). While mourning, no Production and no Culture; undef to compile out.
+#define SKIRM_TRAIT_MOURNING
+/// Buildings.SpecialistPopCost (Kim Dynasty Education Center): population one specialist in this building occupies (default 1). The specialist
+/// still counts as one specialist for yields, Great People points and per-specialist effects; undef to compile out.
+#define SKIRM_BUILDING_SPECIALIST_POP_COST
+/// Improvements.RequiresAdjacentNaturalWonder / Improvements.AdjacentNaturalWonderYields (Kim Dynasty Tokwon): may only be built next to a
+/// natural wonder; yields the Feature_YieldChanges of the adjacent natural wonder with the highest total (pillaged: none); undef to compile out.
+#define SKIRM_IMPROVEMENT_ADJACENT_NATURAL_WONDER
 /// Trait_EnhancedImprovementYieldChanges (TraitType, ImprovementType, YieldType, YieldChange) gated by Traits.EnhancedImprovementYieldTech; undef to compile out.
 #define SKIRM_TRAIT_ENHANCED_IMPROVEMENT_YIELD_CHANGES
 /// Trait_BuildingClassHappiness (TraitType, BuildingClassType, Happiness): local happiness per building of that class in each city; undef to compile out.

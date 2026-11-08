@@ -2618,7 +2618,8 @@ local acivs = {
 	"Tikal",
 	"Pokemon",
 	"Call of Duty",
-	"Sim City"
+	"Sim City",
+	"North Korea"
 }
 
 local bcivs = {

@@ -110,6 +110,10 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_bOnlyCityStateTerritory(false),
 	m_bNoTwoAdjacent(false),
 	m_bAdjacentLuxury(false),
+#ifdef SKIRM_IMPROVEMENT_ADJACENT_NATURAL_WONDER
+	m_bRequiresAdjacentNaturalWonder(false),
+	m_bAdjacentNaturalWonderYields(false),
+#endif
 	m_bAllowsWalkWater(false),
 	m_bAllowsSailLand(false),
 	m_bCreatedByGreatPerson(false),
@@ -290,6 +294,10 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	m_bOnlyCityStateTerritory = kResults.GetBool("OnlyCityStateTerritory");
 	m_bNoTwoAdjacent = kResults.GetBool("NoTwoAdjacent");
 	m_bAdjacentLuxury = kResults.GetBool("AdjacentLuxury");
+#ifdef SKIRM_IMPROVEMENT_ADJACENT_NATURAL_WONDER
+	m_bRequiresAdjacentNaturalWonder = kResults.GetBool("RequiresAdjacentNaturalWonder");
+	m_bAdjacentNaturalWonderYields = kResults.GetBool("AdjacentNaturalWonderYields");
+#endif
 	m_bAllowsWalkWater = kResults.GetBool("AllowsWalkWater");
 	m_bAllowsSailLand = kResults.GetBool("AllowsSailLand"); // from Izy
 	m_bCreatedByGreatPerson = kResults.GetBool("CreatedByGreatPerson");
@@ -948,6 +956,20 @@ bool CvImprovementEntry::IsAdjacentLuxury() const
 {
 	return m_bAdjacentLuxury;
 }
+
+#ifdef SKIRM_IMPROVEMENT_ADJACENT_NATURAL_WONDER
+/// Kim Dynasty Tokwon: may only be built next to a natural wonder
+bool CvImprovementEntry::IsRequiresAdjacentNaturalWonder() const
+{
+	return m_bRequiresAdjacentNaturalWonder;
+}
+
+/// Kim Dynasty Tokwon: yields what the adjacent natural wonder yields
+bool CvImprovementEntry::IsAdjacentNaturalWonderYields() const
+{
+	return m_bAdjacentNaturalWonderYields;
+}
+#endif
 
 /// Does this improvement allows land units to cross water?
 bool CvImprovementEntry::IsAllowsWalkWater() const

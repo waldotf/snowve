@@ -395,6 +395,9 @@ protected:
 	static int lGetAnarchyNumTurns(lua_State* L);
 	static int lSetAnarchyNumTurns(lua_State* L);
 	static int lChangeAnarchyNumTurns(lua_State* L);
+#ifdef SKIRM_TRAIT_MOURNING
+	static int lGetMourningTurns(lua_State* L);
+#endif
 
 	static int lGetAdvancedStartPoints(lua_State* L);
 	static int lSetAdvancedStartPoints(lua_State* L);

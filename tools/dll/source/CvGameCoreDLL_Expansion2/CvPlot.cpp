@@ -39,6 +39,37 @@
 // Include this after all other headers.
 #include "LintFree.h"
 
+#ifdef SKIRM_IMPROVEMENT_ADJACENT_NATURAL_WONDER
+/// Kim Dynasty Tokwon: the adjacent natural wonder with the highest total Feature_YieldChanges (first in direction order on a tie)
+static FeatureTypes GetBestAdjacentNaturalWonder(const CvPlot* pPlot)
+{
+	FeatureTypes eBest = NO_FEATURE;
+	int iBestTotal = -1;
+	for(int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; ++iDirection)
+	{
+		const CvPlot* pAdjacentPlot = plotDirection(pPlot->getX(), pPlot->getY(), (DirectionTypes)iDirection);
+		if(pAdjacentPlot == NULL || !pAdjacentPlot->IsNaturalWonder())
+			continue;
+
+		const FeatureTypes eFeature = pAdjacentPlot->getFeatureType();
+		const CvFeatureInfo* pkFeatureInfo = GC.getFeatureInfo(eFeature);
+		if(pkFeatureInfo == NULL)
+			continue;
+
+		int iTotal = 0;
+		for(int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+			iTotal += pkFeatureInfo->getYieldChange(iYield);
+
+		if(iTotal > iBestTotal)
+		{
+			iBestTotal = iTotal;
+			eBest = eFeature;
+		}
+	}
+	return eBest;
+}
+#endif
+
 #ifdef SKIRM_MOUNTAIN_FEATURE
 namespace
 {
@@ -2594,6 +2625,13 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 		// Requirements on adjacent plots?
 		if (!bTestVisible)
 		{
+#ifdef SKIRM_IMPROVEMENT_ADJACENT_NATURAL_WONDER
+			const CvImprovementEntry* pkTokwonInfo = GC.getImprovementInfo(eImprovement);
+			if (pkTokwonInfo && pkTokwonInfo->IsRequiresAdjacentNaturalWonder() && GetBestAdjacentNaturalWonder(this) == NO_FEATURE)
+			{
+				return false;
+			}
+#endif
 #ifdef AUI_WARNING_FIXES
 			bool bHasLuxuryRequirement = pkImprovement->IsAdjacentLuxury();
 			bool bHasNoAdjacencyRequirement = pkImprovement->IsNoTwoAdjacent();
@@ -8086,6 +8124,15 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 
 	iYield = pImprovement->GetYieldChange(eYield);
 
+#ifdef SKIRM_IMPROVEMENT_ADJACENT_NATURAL_WONDER
+	if(pImprovement->IsAdjacentNaturalWonderYields())
+	{
+		const FeatureTypes eWonder = GetBestAdjacentNaturalWonder(this);
+		if(eWonder != NO_FEATURE)
+			iYield += GC.getFeatureInfo(eWonder)->getYieldChange(eYield);
+	}
+
+#endif
 	int iYieldChangePerEra = pImprovement->GetYieldChangePerEra(eYield);
 	if (ePlayer != NO_PLAYER && iYieldChangePerEra > 0)
 	{

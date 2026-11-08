@@ -414,6 +414,9 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetAnarchyNumTurns);
 	Method(SetAnarchyNumTurns);
 	Method(ChangeAnarchyNumTurns);
+#ifdef SKIRM_TRAIT_MOURNING
+	Method(GetMourningTurns);
+#endif
 
 	Method(GetAdvancedStartPoints);
 	Method(SetAdvancedStartPoints);
@@ -5255,6 +5258,14 @@ int CvLuaPlayer::lChangeAnarchyNumTurns(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvPlayerAI::ChangeAnarchyNumTurns);
 }
+#ifdef SKIRM_TRAIT_MOURNING
+//------------------------------------------------------------------------------
+//int GetMourningTurns(); Kim Dynasty: turns of mourning left (0 = not mourning)
+int CvLuaPlayer::lGetMourningTurns(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvPlayerAI::GetMourningTurns);
+}
+#endif
 
 //------------------------------------------------------------------------------
 //int getAdvancedStartPoints();

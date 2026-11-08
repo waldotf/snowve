@@ -367,6 +367,10 @@ public:
 #ifdef SKIRM_TRAIT_MAJORITY_RELIGION_POPULATION_LOSS
 	int GetMajorityReligionPopulationLoss() const;
 #endif
+#ifdef SKIRM_TRAIT_MOURNING
+	int GetMourningInterval() const;
+	int GetMourningTurns() const;
+#endif
 #ifdef SKIRM_TRAIT_FOREIGN_CONVERSION_HOLY_CITY_POPULATION
 	int GetForeignConversionHolyCityPopulation() const;
 #endif
@@ -704,6 +708,10 @@ protected:
 #ifdef SKIRM_TRAIT_MAJORITY_RELIGION_POPULATION_LOSS
 	int m_iMajorityReligionPopulationLoss;
 #endif
+#ifdef SKIRM_TRAIT_MOURNING
+	int m_iMourningInterval;
+	int m_iMourningTurns;
+#endif
 #ifdef SKIRM_TRAIT_FOREIGN_CONVERSION_HOLY_CITY_POPULATION
 	int m_iForeignConversionHolyCityPopulation;
 #endif
@@ -849,6 +857,10 @@ public:
 	// Accessor functions
 	bool HasTrait(TraitTypes eTrait) const;
 	int GetBuildingClassLocalPopulationUnhappinessModifier(BuildingClassTypes eBuildingClass) const;
+#ifdef SKIRM_TRAIT_MOURNING
+	int GetMourningInterval() const;
+	int GetMourningTurns() const;
+#endif
 #ifdef SKIRM_RANDOM_UA
 	TraitTypes GetRandomGrantedTrait() const;
 	UnitClassTypes GetRandomGrantedUUClass() const;
