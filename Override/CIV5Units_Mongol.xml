@@ -144863,10 +144863,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>360 No-scoper</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_COD_NO_SCOPER">
-			<Text>Ranged unit of the Medieval Era. Only Call of Duty may build it. Unlike the Crossbowman, which it replaces, it starts with Indirect Fire and has +10% [ICON_STRENGTH] Combat Strength against ranged units.</Text>
+			<Text>Ranged unit of the Medieval Era. Only Call of Duty may build it. Unlike the Crossbowman, which it replaces, it has +10% [ICON_STRENGTH] Combat Strength against ranged units.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_COD_NO_SCOPER_STRATEGY">
-			<Text>The 360 No-scoper is the Call of Duty unique unit, replacing the Crossbowman. It starts with Indirect Fire, so it can attack targets it cannot see as long as another unit can, and it has +10% [ICON_STRENGTH] Combat Strength against Archer, Mounted Ranged and Siege units. Otherwise it is the same as the Crossbowman.</Text>
+			<Text>The 360 No-scoper is the Call of Duty unique unit, replacing the Crossbowman. It has +10% [ICON_STRENGTH] Combat Strength against Archer, Mounted Ranged and Siege units. Otherwise it is the same as the Crossbowman.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_COD_NO_SCOPER_TEXT">
 			<Text>Nobody knows who first spun all the way around before taking a shot, and nobody knows why it works. Military advisers call it reckless; the troops call it content. Every 360 No-scoper carries a crossbow without a scope and a recording of the moment it last hit something.</Text>

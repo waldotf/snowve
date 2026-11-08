@@ -1,0 +1,22 @@
+{
+	"out_dir": "Mods/Lek Mod/Civilization Art/CallOfDuty",
+	"atlas": {
+		"file": "CodAtlas{size}.dds",
+		"columns": 4,
+		"rows": 2,
+		"sizes": [256, 128, 80, 64, 48, 45, 32, 24, 22, 16],
+		"cells": [
+			{ "index": 0, "portrait": "source/cells/cell0.png" },
+			{ "index": 1, "portrait": "source/cells/cell1.png" },
+			{ "index": 2, "portrait": "source/cells/cell2.png" },
+			{ "index": 3, "portrait": "source/cells/cell3.png" },
+			{ "index": 4, "portrait": "source/cells/cell4.png" },
+			{ "index": 5, "portrait": "source/cells/cell5.png" }
+		]
+	},
+	"alpha": {
+		"file": "CodAlpha{size}.dds",
+		"source": "source/emblem.png",
+		"sizes": [256, 128, 80, 64, 48, 45, 32, 24, 22, 16]
+	}
+}
