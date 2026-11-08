@@ -11,7 +11,7 @@ Not yet tested in a live game.
 
 ### Pokemon
 
-- New artwork in a Pokemon anime look: Poke Ball civilization icon and emblem, Ash leader icon, Pikachu icon and map flag, Pokemon Gym icon and a Dawn of Man with Pikachu. Replaces the dark fantasy artwork.
+- New artwork in a Pokemon anime look: Poke Ball civilization icon and emblem, Ash leader icon, Pikachu icon and map flag, Pokemon Gym icon and a Dawn of Man with Pikachu, Bulbasaur, Charmander, Squirtle and Pidgey. Replaces the dark fantasy artwork.
 
 ## 8.5.3-B3.7.2
 

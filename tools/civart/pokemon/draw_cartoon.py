@@ -10,7 +10,7 @@ Writes into src/cartoon/:
 - pikachu.png:   Pikachu, head and shoulders (unit icon of the Pikachu).
 - gym.png:       a Pokemon Gym building (icon of the Pokemon Gym).
 - flag.png:      Pikachu head silhouette, white on transparent (unit flag).
-- dawn.png:      Pikachu and a Poke Ball on a sunny hill (Dawn of Man).
+- dawn.png:      Pikachu and a Poke Ball on a sunny hill (fallback; the Dawn of Man uses src/codex/dawn.png).
 
 Everything is drawn here from ellipses and polygons; no outside artwork. Requires Pillow.
 """

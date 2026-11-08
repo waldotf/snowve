@@ -27,7 +27,7 @@
 	},
 	"dawn": {
 		"file": "Pokemon_DoM.dds",
-		"source": "src/cartoon/dawn.png",
+		"source": "src/codex/dawn.png",
 		"width": 1024,
 		"height": 768
 	}
