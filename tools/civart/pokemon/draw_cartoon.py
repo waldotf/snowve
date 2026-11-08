@@ -4,11 +4,11 @@ Usage (from the repo root):  python3 tools/civart/pokemon/draw_cartoon.py
 Then build the DDS files:    python3 tools/civart/build_civ_art.py tools/civart/pokemon/civart.json
 
 Writes into src/cartoon/:
-- pokeball.png:  Poke Ball on a sky background (civ icon).
+- pokeball.png:  Poke Ball on a sky background (fallback; the civ icon uses src/codex/pokeball.png).
 - emblem.png:    Poke Ball silhouette, white on transparent (alpha icon).
 - ash.png:       the trainer, head and shoulders (leader icon).
 - pikachu.png:   Pikachu, head and shoulders (unit icon of the Pikachu).
-- gym.png:       a Pokemon Gym building (icon of the Pokemon Gym).
+- gym.png:       a Pokemon Gym building (fallback; the Gym icon uses src/codex/gym.png).
 - flag.png:      Pikachu head silhouette, white on transparent (unit flag).
 - dawn.png:      Pikachu and a Poke Ball on a sunny hill (fallback; the Dawn of Man uses src/codex/dawn.png).
 

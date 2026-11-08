@@ -6,10 +6,10 @@
 		"rows": 2,
 		"sizes": [256, 128, 80, 64, 45, 32],
 		"cells": [
-			{ "index": 0, "portrait": "src/cartoon/pokeball.png" },
+			{ "index": 0, "portrait": "src/codex/pokeball.png" },
 			{ "index": 1, "portrait": "src/cartoon/ash.png" },
 			{ "index": 2, "portrait": "src/cartoon/pikachu.png" },
-			{ "index": 3, "portrait": "src/cartoon/gym.png" }
+			{ "index": 3, "portrait": "src/codex/gym.png" }
 		]
 	},
 	"flags": {
