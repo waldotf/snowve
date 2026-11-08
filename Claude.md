@@ -375,7 +375,8 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   others (`hk_Snowve_<Type>`) and sent as `LuaEvents.SnowveCustomHotkeyChanged( Type, VK code or nil, ctrl, alt,
   shift, display text )` on load, on rebind, and on `LuaEvents.SnowveHotkeysRequestCustom`, which this context sends
   when it loads (either context can load first). Only that key with exactly its modifiers counts; bound to a key a
-  game action also uses, this context still gets it first. The texts that name the key take it as a parameter
+  game action also uses, this context still gets it first (the hotkey manager warns before binding a key another
+  action has: `FindClashes`, `ClashPopup`). The texts that name the key take it as a parameter
   (`{1_Key}`/`{2_Key}`). Another Lua-read key goes in `g_CustomActions` the same way.
 - Text keys `TXT_KEY_SNOWVE_SETTLE_PLAN_*` in `Override/CIV5Units_Mongol.xml`.
 - Layer: loaded from `UI/InGame.xml` (copy of the BNW file; EUI ships none) inside `WorldViewControls`, right

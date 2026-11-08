@@ -241,6 +241,21 @@
 			Unit Missions
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CLASH">
+		<Text>
+			[COLOR_YIELD_GOLD]{1_Key}[ENDCOLOR] is already used by: {2_Actions}.[NEWLINE][NEWLINE]Bind {3_Action} to it anyway? Where both can be used at the same moment, only one of them will work.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CLASH_MORE">
+		<Text>
+			and {1_Num} more
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CLASH_YES">
+		<Text>
+			Bind anyway
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_SNOWVE">
 		<Text>
 			Snowve
