@@ -4,6 +4,16 @@
 
 Not yet tested in a live game.
 
+### Quebec
+
+- The leader is René Lévesque, also in the Civilopedia and the Dawn of Man text.
+- The unique ability is now called Maîtres chez nous.
+- A city gets +1 Culture and +1 Gold for every 100 Gold spent in it (was +1 Production and +1 Culture in all cities for every 100 Gold spent anywhere). Gold spent in a city is what you pay to buy units, buildings and projects there and tiles for it. Each city keeps its own count; a captured city starts at 0.
+- New: +1 Food in cities whose borders touch the borders of another Quebec city.
+- Cities whose borders touch another player's lose 1 Food, once, also next to city-states (was -1 Production, -1 Culture and +25 Science for each bordering civilization, city-states not counted).
+- Cabane à Sucre: needs a Lumbermill on one of the city's tiles instead of Wine, Salt, Coffee or Tea nearby. Lumbermills give +1 Food and +1 Gold (no longer +1 Culture). Sugar also gives +2 Gold. Its description now also lists the +2 Gold and the +2 Gold from Wine, Coffee, Tea and Salt, which it already gave.
+- Champlain: unchanged, its description now mentions that it ignores terrain costs.
+
 ### Skyrim
 
 - Sovngarde: units trained in its city now actually get the Sovngarde promotion, so they give Faith when killed. Before, the promotion was never granted because no unit types were allowed to receive it.
