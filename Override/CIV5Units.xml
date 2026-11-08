@@ -193639,7 +193639,7 @@
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<CulturePerCity>0</CulturePerCity> 
 			<TradingPostBuildSpeedModifier>25</TradingPostBuildSpeedModifier>
-			<WorkerUnitClassGoldPurchaseCostModifier>80</WorkerUnitClassGoldPurchaseCostModifier>
+			<WorkerUnitClassGoldPurchaseCostModifier>60</WorkerUnitClassGoldPurchaseCostModifier>
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
 			<CulturePerTechResearched>0</CulturePerTechResearched> 
