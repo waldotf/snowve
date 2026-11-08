@@ -106,6 +106,7 @@ local CIV_TYPES = {
 	["Netherlands"] = "CIVILIZATION_NETHERLANDS",
 	["Nigeria"] = "CIVILIZATION_NIGERIA",
 	["Normandy"] = "CIVILIZATION_NORM",
+	["North Korea"] = "CIVILIZATION_DPRK",
 	["Norway"] = "CIVILIZATION_NORSK",
 	["Nubia"] = "CIVILIZATION_NUBIA",
 	["Olmec"] = "CIVILIZATION_OLMEC",

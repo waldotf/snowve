@@ -28,7 +28,7 @@ local GetHelpTextForImprovement = EUI.GetHelpTextForImprovement
 
 -- List the textures that we will need here
 local defaultErrorTextureSheet = "IconFrame64.dds";
-local nullOffset = Vector2( 0, 0 );
+local nullOffset = { x = 0, y = 0 };
 
 -- A unique project replaces a normal project in native code, there is no override table for it.
 local uniqueProjects = { CIVILIZATION_SIMCITY = "PROJECT_SIMCITY_ROCKET_SCIENTISTS" };

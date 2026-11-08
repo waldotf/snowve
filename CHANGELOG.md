@@ -1,8 +1,20 @@
 # Changelog
 
-## Unreleased
+## 8.5.3-B3.8
 
-Not yet tested in a live game.
+Not yet tested in a live game. Everyone must reinstall this build and start a new game.
+
+### North Korea (new civilization)
+
+- Leader Kim Il-sung, with a custom civ emblem, diplomacy screen, Dawn of Man illustration and portraits for the leader, Education Center and Tokwon. Tokwon uses Tibet's improvement model on the map.
+- Kim Dynasty: +1 Food and +1 Production from Monuments, Amphitheaters, Opera Houses, Museums and Broadcast Towers. Every 20 turns the Supreme Leader dies and the empire mourns for 2 turns: no Production and no Culture (counted like the Anarchy after an ideology switch; a notification announces it).
+- Education Center replaces the University: half the cost (95 Production, 145 Faith). Each Scientist working in it uses 2 citizens but counts as one specialist. Captured cities get a normal University.
+- Tokwon (Chivalry): can only be built next to a Natural Wonder, not on resources. Yields the same as the adjacent Natural Wonder (the one with the highest total yield if there are several); nothing while pillaged.
+- New DLL: `Traits.MourningInterval/MourningTurns`, `Buildings.SpecialistPopCost`, `Improvements.RequiresAdjacentNaturalWonder/AdjacentNaturalWonderYields`, Lua `Player:GetMourningTurns()`. Saves from older DLLs load with no mourning running.
+
+### Assassin's Creed
+
+- Shorter Behind Enemy Lines description. The ability is unchanged.
 
 ### Bingus Empire
 
@@ -54,6 +66,7 @@ Not yet tested in a live game.
 
 - Art of War – Epic Training: Newly trained units get +7 XP for every Great Work in their city (was +5).
 - Feudalism – Landed Knights: +15% Production when building Mounted and Armored units.
+- Commerce: Workers bought with Gold get a 60% discount (was 80%). They cost 70 Gold on Quick, 50 with Mercantilism.
 
 ### Workers
 

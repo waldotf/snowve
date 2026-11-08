@@ -36,6 +36,53 @@ local aWorkerSuggestHighlightPlots;
 local aFounderSuggestHighlightPlots;
 local bCityScreenOpen = false;
 
+-- Keep the status next to TopPanel so both the stock UI and EUI can supply their own panel.
+-- Kim Dynasty: shortest Traits.MourningInterval among the leader's traits (0 = this player never mourns), like CvPlayerTraits::GetMourningInterval
+local tMourningIntervalByLeader = {};
+local function GetMourningInterval(player)
+	local leaderType = player:GetLeaderType();
+	if tMourningIntervalByLeader[leaderType] ~= nil then
+		return tMourningIntervalByLeader[leaderType];
+	end
+	local interval = 0;
+	local leader = GameInfo.Leaders[leaderType];
+	if leader then
+		for row in GameInfo.Leader_Traits{ LeaderType = leader.Type } do
+			local trait = GameInfo.Traits[row.TraitType];
+			local value = trait and trait.MourningInterval or 0;
+			if value > 0 and (interval == 0 or value < interval) then
+				interval = value;
+			end
+		end
+	end
+	tMourningIntervalByLeader[leaderType] = interval;
+	return interval;
+end
+
+-- Shows the mourning turns left, otherwise the turns until the next mourning. The DLL starts a mourning
+-- at the start of every turn whose elapsed turn count is a multiple of the interval.
+local function RefreshMourningBanner()
+	local player = Players[Game.GetActivePlayer()];
+	local turns = player and player.GetMourningTurns and player:GetMourningTurns() or 0;
+	local interval = player and player.GetMourningTurns and GetMourningInterval(player) or 0;
+	local visible = (turns > 0 or interval > 0) and not bCityScreenOpen;
+	if visible then
+		if turns > 0 then
+			Controls.SkirmMourningText:LocalizeAndSetText("TXT_KEY_KIM_MOURNING_BANNER", turns);
+		else
+			local turnsUntil = interval - (Game.GetElapsedGameTurns() % interval);
+			Controls.SkirmMourningText:LocalizeAndSetText(turnsUntil <= 2 and "TXT_KEY_KIM_MOURNING_COUNTDOWN_SOON" or "TXT_KEY_KIM_MOURNING_COUNTDOWN", turnsUntil);
+		end
+		Controls.SkirmMourningText:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_TRAIT_DPRK_KIM_DYNASTY"));
+		Controls.SkirmMourningBanner:SetSizeX(Controls.SkirmMourningText:GetSizeX() + 36);
+	end
+	Controls.SkirmMourningBanner:SetHide(not visible);
+end
+
+Events.SequenceGameInitComplete.Add(RefreshMourningBanner);
+Events.SerialEventGameDataDirty.Add(RefreshMourningBanner);
+Events.GameplaySetActivePlayer.Add(RefreshMourningBanner);
+
 local genericUnitHexBorder = "GUHB";
 local pathBorderStyle = "MovementRangeBorder";
 local attackPathBorderStyle = "AMRBorder"; -- attack move
@@ -376,6 +423,7 @@ function OnEnterCityScreen()
 	end
 	
 	bCityScreenOpen = true;
+	RefreshMourningBanner();
 	
 	--UI.LookAt(lastCityEntered:Plot(), 1);
 	
@@ -433,6 +481,7 @@ function OnExitCityScreen()
 	UI.ClearSelectedCities();
 	lastCityEntered = nil;
 	bCityScreenOpen = false;
+	RefreshMourningBanner();
 	
 	UI.SetDirty(InterfaceDirtyBits.GameData_DIRTY_BIT, true);
 end

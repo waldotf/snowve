@@ -697,6 +697,12 @@ public:
 	int GetAnarchyNumTurns() const;
 	void SetAnarchyNumTurns(int iValue);
 	void ChangeAnarchyNumTurns(int iChange);
+#ifdef SKIRM_TRAIT_MOURNING
+	bool IsMourning() const;
+	int GetMourningTurns() const;
+	void SetMourningTurns(int iValue);
+	void DoUpdateMourning();
+#endif
 
 	int getAdvancedStartPoints() const;
 	void setAdvancedStartPoints(int iNewValue);
@@ -2153,6 +2159,9 @@ protected:
 	int m_iGreatAdmiralsThresholdModifier;
 	int m_iGreatGeneralCombatBonus;
 	FAutoVariable<int, CvPlayer> m_iAnarchyNumTurns;
+#ifdef SKIRM_TRAIT_MOURNING
+	FAutoVariable<int, CvPlayer> m_iMourningTurns;
+#endif
 	FAutoVariable<int, CvPlayer> m_iPolicyCostModifier;
 	FAutoVariable<int, CvPlayer> m_iGreatPeopleRateModifier;
 	FAutoVariable<int, CvPlayer> m_iGreatPeopleRateModFromBldgs;

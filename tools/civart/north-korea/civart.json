@@ -1,0 +1,73 @@
+{
+  "out_dir": "Mods/Skirmish Mod/Civilization Art/NorthKorea",
+  "atlas": {
+    "file": "NorthKoreaAtlas_{size}.dds",
+    "columns": 2,
+    "rows": 2,
+    "sizes": [
+      256,
+      128,
+      80,
+      64,
+      45,
+      32
+    ],
+    "cells": [
+      {
+        "index": 0,
+        "emblem": "src/emblem.png"
+      },
+      {
+        "index": 1,
+        "portrait": "src/leader.png"
+      },
+      {
+        "index": 2,
+        "portrait": "src/education-center.png"
+      },
+      {
+        "index": 3,
+        "portrait": "src/tokwon.png"
+      }
+    ]
+  },
+  "dawn": {
+    "file": "NorthKorea_DoM.dds",
+    "source": "src/dawn.png",
+    "width": 1024,
+    "height": 768
+  },
+  "diplo": {
+    "out_dir": "Mods/Lek Mod/Civilization Art/NorthKorea",
+    "file": "NorthKorea_KimIlSung_Diplo.dds",
+    "source": "src/diplo.png",
+    "width": 1600,
+    "height": 900
+  },
+  "colors": {
+    "icon": [
+      0.74,
+      0.09,
+      0.13
+    ],
+    "background": [
+      0.96,
+      0.96,
+      0.96
+    ]
+  },
+  "alpha": {
+    "file": "NorthKoreaAlpha_{size}.dds",
+    "source": "src/emblem.png",
+    "sizes": [
+      128,
+      80,
+      64,
+      48,
+      45,
+      32,
+      24,
+      16
+    ]
+  }
+}

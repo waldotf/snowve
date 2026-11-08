@@ -18,6 +18,27 @@
 // must be included after all other headers
 #include "LintFree.h"
 
+#ifdef SKIRM_BUILDING_SPECIALIST_POP_COST
+/// Population one specialist in eBuilding occupies (Buildings.SpecialistPopCost, at least 1)
+static int SpecialistPopCost(BuildingTypes eBuilding)
+{
+	const CvBuildingEntry* pkBuildingInfo = (eBuilding != NO_BUILDING) ? GC.getBuildingInfo(eBuilding) : NULL;
+	return pkBuildingInfo ? std::max(1, pkBuildingInfo->GetSpecialistPopCost()) : 1;
+}
+
+/// The citizens a removed specialist occupied beyond the first become default specialists, so every
+/// caller that refills one unassigned citizen still finds a consistent city (they are reassigned on the next reallocation)
+static void ReleaseExtraSpecialistPop(CvCityCitizens* pCitizens, BuildingTypes eBuilding)
+{
+	const int iExtra = SpecialistPopCost(eBuilding) - 1;
+	if(iExtra > 0)
+	{
+		pCitizens->ChangeNumUnassignedCitizens(iExtra);
+		pCitizens->ChangeNumDefaultSpecialists(iExtra);
+	}
+}
+#endif
+
 
 //=====================================
 // CvCityCitizens
@@ -1235,6 +1256,10 @@ BuildingTypes CvCityCitizens::GetAIBestSpecialistBuilding(int& iSpecialistValue)
 					iValue = GetSpecialistValue(eSpecialist, bIsWorked);
 #else
 					iValue = GetSpecialistValue(eSpecialist);
+#endif
+#ifdef SKIRM_BUILDING_SPECIALIST_POP_COST
+					// Kim Dynasty: weigh a specialist by the value per citizen it occupies
+					iValue /= SpecialistPopCost(eBuilding);
 #endif
 
 #ifndef NQM_PRUNING
@@ -3199,7 +3224,11 @@ bool CvCityCitizens::IsCanAddSpecialistToBuilding(BuildingTypes eBuilding)
 
 	int iNumSpecialistsAssigned = GetNumSpecialistsInBuilding(eBuilding);
 
+#ifdef SKIRM_BUILDING_SPECIALIST_POP_COST
+	if((iNumSpecialistsAssigned + 1) * SpecialistPopCost(eBuilding) <= GetCity()->getPopulation() &&	// Limit based on Pop of City
+#else
 	if(iNumSpecialistsAssigned < GetCity()->getPopulation() &&	// Limit based on Pop of City
+#endif
 #ifdef AUI_WARNING_FIXES
 		iNumSpecialistsAssigned < pBuildingInfo->GetSpecialistCount() &&				// Limit for this particular Building
 #else
@@ -3237,6 +3266,20 @@ void CvCityCitizens::DoAddSpecialistToBuilding(BuildingTypes eBuilding, bool bFo
 				ChangeNumForcedDefaultSpecialists(-1);
 		}
 
+#ifdef SKIRM_BUILDING_SPECIALIST_POP_COST
+		// Kim Dynasty: a specialist here occupies more than one citizen; free the extra ones first
+		const int iPopCost = SpecialistPopCost(eBuilding);
+		if(iPopCost > 1)
+		{
+			for(int iGuard = 0; GetNumUnassignedCitizens() < iPopCost && iGuard <= GetCity()->getPopulation(); iGuard++)
+			{
+				if(!DoRemoveWorstCitizen(true, /*Don't remove this type*/ eSpecialist) && !DoRemoveWorstSpecialist(NO_SPECIALIST, eBuilding))
+					break;
+			}
+			if(GetNumUnassignedCitizens() < iPopCost)
+				return; // not enough citizens could be freed; the freed ones stay unassigned for the caller's reallocation
+		}
+#endif
 		// If we don't already have an Unassigned Citizen to turn into a Specialist, find one from somewhere
 		if(GetNumUnassignedCitizens() == 0)
 		{
@@ -3263,7 +3306,11 @@ void CvCityCitizens::DoAddSpecialistToBuilding(BuildingTypes eBuilding, bool bFo
 		GetCity()->processSpecialist(eSpecialist, 1);
 		GetCity()->UpdateReligion(GetCity()->GetCityReligions()->GetReligiousMajority());
 
+#ifdef SKIRM_BUILDING_SPECIALIST_POP_COST
+		ChangeNumUnassignedCitizens(-SpecialistPopCost(eBuilding));
+#else
 		ChangeNumUnassignedCitizens(-1);
+#endif
 
 		ICvUserInterface2* pkIFace = GC.GetEngineUserInterface();
 		pkIFace->setDirty(GameData_DIRTY_BIT, true);
@@ -3319,6 +3366,9 @@ void CvCityCitizens::DoRemoveSpecialistFromBuilding(BuildingTypes eBuilding, boo
 		{
 			ChangeNumUnassignedCitizens(1);
 		}
+#ifdef SKIRM_BUILDING_SPECIALIST_POP_COST
+		ReleaseExtraSpecialistPop(this, eBuilding);
+#endif
 
 #ifdef AUI_WARNING_FIXES
 		ICvUserInterface2* pkIFace = GC.GetEngineUserInterface();
@@ -3382,6 +3432,9 @@ void CvCityCitizens::DoRemoveAllSpecialistsFromBuilding(BuildingTypes eBuilding,
 		{
 			ChangeNumUnassignedCitizens(1);
 		}
+#ifdef SKIRM_BUILDING_SPECIALIST_POP_COST
+		ReleaseExtraSpecialistPop(this, eBuilding);
+#endif
 
 #ifdef AUI_WARNING_FIXES
 		ICvUserInterface2* pkIFace = GC.GetEngineUserInterface();
