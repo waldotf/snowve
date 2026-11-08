@@ -280211,10 +280211,6 @@
 			<PromotionType>PROMOTION_OLMEC_DINOSAUR</PromotionType>
 		</Row>
 		<Row>
-			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
-			<PromotionType>PROMOTION_COVER_1</PromotionType>
-		</Row>
-		<Row>
 			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
 			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType>
 		</Row>
@@ -280229,10 +280225,6 @@
 		<Row>
 			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
 			<PromotionType>PROMOTION_OLMEC_DINOSAUR</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
-			<PromotionType>PROMOTION_OLMEC_TERROR</PromotionType>
 		</Row>
 		<!-- Oregon -->
 		<Row>

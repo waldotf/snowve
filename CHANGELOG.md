@@ -4,6 +4,11 @@
 
 Not yet tested in a live game.
 
+### Olmec
+
+- Triceratops Pikeman no longer starts with Cover I.
+- Rex Rider no longer has Terror (-10% Combat Strength for adjacent enemy units).
+
 ### Skyrim
 
 - Sovngarde: units trained in its city now actually get the Sovngarde promotion, so they give Faith when killed. Before, the promotion was never granted because no unit types were allowed to receive it.
