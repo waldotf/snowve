@@ -16,6 +16,13 @@
 --
 -- Loaded from InGame.lua. Saved bindings are applied when the context loads;
 -- the screen is opened by LuaEvents.SnowveHotkeysOpen (minimap panel button).
+--
+-- Snowve actions (CUSTOM_CAT, listed first as "Snowve"): keys that another Snowve context reads itself, which the
+-- DLL knows nothing about. Saved in the same store (hk_Snowve_<Type>); applying one sends
+-- LuaEvents.SnowveCustomHotkeyChanged( Type, virtual key code (nil when unbound), ctrl, alt, shift, display text )
+-- instead of calling the DLL. All of them are sent when this context loads and again on
+-- LuaEvents.SnowveHotkeysRequestCustom, which a listener calls when it loads, so load order does not matter.
+--   SNOWVE_PLAYER_INDICATOR   city spot marks and arrows (UI/SnowveSettlePlans.lua), G by default
 -------------------------------------------------
 include( "IconSupport" );
 
@@ -35,7 +42,41 @@ local CategoryText = {
 	UnitPromotions = "TXT_KEY_SNOWVE_HOTKEYS_CAT_UNITPROMOTIONS",
 	Controls = "TXT_KEY_SNOWVE_HOTKEYS_CAT_CONTROLS",
 	Missions = "TXT_KEY_SNOWVE_HOTKEYS_CAT_MISSIONS",
+	Snowve = "TXT_KEY_SNOWVE_HOTKEYS_CAT_SNOWVE",
 };
+
+-- Snowve actions (see the header). 8 is past the DLL's ActionSubTypes; ApplyHotkey never sends this category there.
+-- Rows look like database rows (ID, Type, Description, Help, HotKey, CtrlDown, AltDown, ShiftDown), keyed by ID.
+local CUSTOM_CAT = 8;
+local CUSTOM_CATEGORY = "Snowve";
+local g_CustomActions = {
+	[0] = { ID = 0, Type = "SNOWVE_PLAYER_INDICATOR", Description = "TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR", Help = "TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_HELP",
+		HotKey = "KB_G", CtrlDown = false, AltDown = false, ShiftDown = false, IconTexture = "SnowvePanelIcons.dds" },
+};
+
+local function CategoryName( cat )
+	if cat == CUSTOM_CAT then
+		return CUSTOM_CATEGORY;
+	end
+	return Categories[cat];
+end
+
+-- The action's row (a GameInfo row, or one of g_CustomActions) by ID or by Type
+local function GetActionRow( cat, id )
+	if cat == CUSTOM_CAT then
+		if type( id ) == "string" then
+			for _, row in pairs( g_CustomActions ) do
+				if row.Type == id then
+					return row;
+				end
+			end
+			return nil;
+		end
+		return g_CustomActions[id];
+	end
+	local category = Categories[cat];
+	return category and GameInfo[category][id];
+end
 
 local g_StackChildren = {};		-- [cat][id] = KeyEntry instance
 local g_CategoryStacks = {};	-- [cat] = CategoryStackInstance
@@ -276,7 +317,7 @@ end
 -------------------------------------------------
 -- The game database is never changed, so GameInfo always has the default
 local function GetDefaultHotkey( cat, id )
-	local row = GameInfo[Categories[cat]][id];
+	local row = GetActionRow( cat, id );
 	if row == nil then
 		return {};
 	end
@@ -284,7 +325,7 @@ local function GetDefaultHotkey( cat, id )
 end
 
 local function StoreName( cat, actionType )
-	return STORE_PREFIX .. Categories[cat] .. "_" .. actionType;
+	return STORE_PREFIX .. CategoryName( cat ) .. "_" .. actionType;
 end
 
 -- Value format: KEY|ctrl|alt|shift, e.g. "KB_F|1|0|0"
@@ -305,6 +346,10 @@ end
 
 -- returns cat, actionType for a store name, or nil
 local function ParseStoreName( name )
+	local customPrefix = STORE_PREFIX .. CUSTOM_CATEGORY .. "_";
+	if string.sub( name, 1, #customPrefix ) == customPrefix then
+		return CUSTOM_CAT, string.sub( name, #customPrefix + 1 );
+	end
 	for cat, category in pairs( Categories ) do
 		local prefix = STORE_PREFIX .. category .. "_";
 		if string.sub( name, 1, #prefix ) == prefix then
@@ -315,7 +360,7 @@ local function ParseStoreName( name )
 end
 
 local function GetSavedHotkey( cat, id )
-	local row = GameInfo[Categories[cat]][id];
+	local row = GetActionRow( cat, id );
 	if row == nil then
 		return nil;
 	end
@@ -327,7 +372,7 @@ local function GetHotkey( cat, id )
 end
 
 local function SaveHotkey( cat, id, HK )
-	local row = GameInfo[Categories[cat]][id];
+	local row = GetActionRow( cat, id );
 	if row ~= nil then
 		g_HotkeyData.SetValue( StoreName( cat, row.Type ), EncodeHotkey( HK.HotKey, HK.CtrlDown, HK.AltDown, HK.ShiftDown ) );
 	end
@@ -341,6 +386,14 @@ end
 -- Pack the arguments into one integer and send them to the DLL through PreGame.SetLeaderKey:
 -- bits 28-31 = 0001 (hotkey channel), 24-27 = category, 8-23 = action ID, 6 = Ctrl, 5 = Alt, 4 = Shift
 local function ApplyHotkey( cat, id, HK )
+	if cat == CUSTOM_CAT then
+		local row = g_CustomActions[id];
+		if row ~= nil then
+			local keyInfo = HK.HotKey and g_KeyMap[HK.HotKey];
+			LuaEvents.SnowveCustomHotkeyChanged( row.Type, keyInfo and keyInfo[1], HK.CtrlDown == true, HK.AltDown == true, HK.ShiftDown == true, HotkeyToString( HK ) );
+		end
+		return;
+	end
 	if cat < 0 or cat > 15 or id < 0 or id > 65535 then
 		print( "SnowveHotkeys: action out of range", cat, id );
 		return;
@@ -355,7 +408,7 @@ local function ApplySavedHotkeys()
 	for row in g_HotkeyData.Query( "SELECT Name, Value FROM SimpleValues WHERE Name LIKE '" .. STORE_PREFIX .. "%'" ) do
 		local cat, actionType = ParseStoreName( row.Name );
 		local HK = DecodeHotkey( row.Value );
-		local info = cat and GameInfo[Categories[cat]][actionType];
+		local info = cat and GetActionRow( cat, actionType );
 		if info ~= nil and HK ~= nil then
 			ApplyHotkey( cat, info.ID, HK );
 			applied = applied + 1;
@@ -363,6 +416,14 @@ local function ApplySavedHotkeys()
 	end
 	print( string.format( "SnowveHotkeys: applied %d saved binding(s)", applied ) );
 end
+
+-- Send every Snowve action's binding, saved or default, to the contexts that read it
+local function SendCustomHotkeys()
+	for id in pairs( g_CustomActions ) do
+		ApplyHotkey( CUSTOM_CAT, id, GetHotkey( CUSTOM_CAT, id ) );
+	end
+end
+LuaEvents.SnowveHotkeysRequestCustom.Add( SendCustomHotkeys );
 
 -------------------------------------------------
 -- Linked actions
@@ -469,7 +530,7 @@ end
 function OnResetHotkeyClick( cat, id )
 	g_ListenInput = false;
 	for _, member in ipairs( GetLinkedActions( cat, id ) ) do
-		local row = GameInfo[Categories[member[1]]][member[2]];
+		local row = GetActionRow( member[1], member[2] );
 		if row ~= nil then
 			DeleteSavedHotkey( StoreName( member[1], row.Type ) );
 		end
@@ -493,7 +554,7 @@ function OnResetAllHotkeysClick()
 	for _, name in ipairs( names ) do
 		DeleteSavedHotkey( name );
 		local cat, actionType = ParseStoreName( name );
-		local info = cat and GameInfo[Categories[cat]][actionType];
+		local info = cat and GetActionRow( cat, actionType );
 		if info ~= nil then
 			local HK = GetDefaultHotkey( cat, info.ID );
 			ApplyHotkey( cat, info.ID, HK );
@@ -563,9 +624,9 @@ function OnShowHiddenCheckbox( bIsChecked )
 	g_bShowHidden = bIsChecked;
 	g_HotkeyData.SetValue( SHOW_HIDDEN_KEY, bIsChecked and 1 or 0 );
 	for cat, entries in pairs( g_StackChildren ) do
-		local category = Categories[cat];
+		local category = CategoryName( cat );
 		for id, entry in pairs( entries ) do
-			if IsHiddenAction( category, GameInfo[category][id] ) then
+			if IsHiddenAction( category, GetActionRow( cat, id ) ) then
 				entry.Root:SetHide( not bIsChecked );
 			end
 		end
@@ -580,7 +641,12 @@ function OnCategoryButtonClick( cat )
 end
 
 local function SetActionIcon( instance, category, row )
-	if category == "Controls" then
+	if row.IconTexture ~= nil then	-- Snowve actions: the 32px icon at the top left of the texture
+		instance.HotkeyDescriptionIcon32:SetTexture( row.IconTexture );
+		instance.HotkeyDescriptionIcon32:SetTextureOffsetVal( 0, 0 );
+		instance.HotkeyDescriptionIcon:SetHide( true );
+		instance.HotkeyDescriptionIcon32:SetHide( false );
+	elseif category == "Controls" then
 		instance.HotkeyDescriptionIcon:SetHide( true );
 	elseif category == "UnitPromotions" then
 		if row.PortraitIndex ~= -1 then
@@ -605,8 +671,12 @@ local function SetActionIcon( instance, category, row )
 end
 
 local function BuildHotkeyList()
+	local cats = { CUSTOM_CAT };
 	for cat = 0, #Categories do
-		local category = Categories[cat];
+		table.insert( cats, cat );
+	end
+	for _, cat in ipairs( cats ) do
+		local category = CategoryName( cat );
 		if not HiddenCategories[category] then
 			local separator = {};
 			ContextPtr:BuildInstanceForControl( "CategorySeparator", separator, Controls.HotkeysStack );
@@ -620,8 +690,14 @@ local function BuildHotkeyList()
 			g_StackChildren[cat] = {};
 
 			local rows = {};
-			for row in GameInfo[category]() do
-				table.insert( rows, row );
+			if cat == CUSTOM_CAT then
+				for _, row in pairs( g_CustomActions ) do
+					table.insert( rows, row );
+				end
+			else
+				for row in GameInfo[category]() do
+					table.insert( rows, row );
+				end
 			end
 			table.sort( rows, function( a, b ) return a.ID < b.ID; end );
 
@@ -719,5 +795,6 @@ end );
 -- Init
 -------------------------------------------------
 ApplySavedHotkeys();
+SendCustomHotkeys();
 BuildHotkeyList();
 ContextPtr:SetHide( true );

@@ -368,10 +368,15 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   color and the color/alpha passed to `SerialEventHexHighlight` is ignored (alpha 0.10 from Lua on an opaque
   white style gave solid white tiles; the stock black `SampleFilledHex` darkened them). EUI passes `nil`
   for its fills for the same reason. Never use the `""` style: InGame.lua/WorldView.lua clear it.
-- Key: plain G (skirm uses Ctrl+K). Every other letter already has a default action, and no action uses G
+- Key: plain G by default (skirm uses Ctrl+K). Every other letter already has a default action, and no action uses G
   with any modifier (`Override/CIV5Controls.xml`). G used to toggle the hex grid (hard-coded in `UI/InGame.lua`);
-  that is now Ctrl+G. G is hard-wired, not a Snowve hotkey-screen action, so a player who rebinds an action
-  to plain G loses it to this context.
+  that is now Ctrl+G. Players can rebind it as "Player Indicator" in the hotkey manager: `UI/SnowveHotkeys.lua` has a
+  Lua-only "Snowve" category (`CUSTOM_CAT`, `g_CustomActions`) that the DLL never sees. Its bindings are saved like the
+  others (`hk_Snowve_<Type>`) and sent as `LuaEvents.SnowveCustomHotkeyChanged( Type, VK code or nil, ctrl, alt,
+  shift, display text )` on load, on rebind, and on `LuaEvents.SnowveHotkeysRequestCustom`, which this context sends
+  when it loads (either context can load first). Only that key with exactly its modifiers counts; bound to a key a
+  game action also uses, this context still gets it first. The texts that name the key take it as a parameter
+  (`{1_Key}`/`{2_Key}`). Another Lua-read key goes in `g_CustomActions` the same way.
 - Text keys `TXT_KEY_SNOWVE_SETTLE_PLAN_*` in `Override/CIV5Units_Mongol.xml`.
 - Layer: loaded from `UI/InGame.xml` (copy of the BNW file; EUI ships none) inside `WorldViewControls`, right
   after `ResourceIconManager`, so marks draw over yield/resource icons and under unit flags, city banners,

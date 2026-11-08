@@ -241,6 +241,21 @@
 			Unit Missions
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_SNOWVE">
+		<Text>
+			Snowve
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR">
+		<Text>
+			Player Indicator
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_HELP">
+		<Text>
+			Press on a tile to mark a city spot for your team (press again to pick a teammate or clear it). Hold, drag to another tile and release to draw an arrow.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_DIPLOMACY"> 
 		<Text>
 			Diplomacy Overview
@@ -376,17 +391,17 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_NEXT"> 
 		<Text>
-			Press G on this tile to clear the mark. Within {1_Num} seconds of your last press on it, G picks the next teammate instead.
+			Press {2_Key} on this tile to clear the mark. Within {1_Num} seconds of your last press on it, {2_Key} picks the next teammate instead.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_CLEAR"> 
 		<Text>
-			Press G on this tile to clear the mark.
+			Press {1_Key} on this tile to clear the mark.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_LIMIT"> 
 		<Text>
-			You already have {1_Num} city spot marks. Clear one (press G on it) to set a new one.
+			You already have {1_Num} city spot marks. Clear one (press {2_Key} on it) to set a new one.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ADD"> 
@@ -431,7 +446,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_ARROW_LIMIT"> 
 		<Text>
-			You already have {1_Num} arrows. Clear one (press G on its start or end tile) to draw a new one.
+			You already have {1_Num} arrows. Clear one (press {2_Key} on its start or end tile) to draw a new one.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_ARROW_TOO_LONG"> 
@@ -446,12 +461,12 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SPOTS_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press G on a tile to mark it as a planned city spot.
+			[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press {1_Key} on a tile to mark it as a planned city spot.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_ARROWS_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Arrows[ENDCOLOR][NEWLINE]Hold G on a tile, drag to another and release to draw an arrow.
+			[COLOR_POSITIVE_TEXT]Arrows[ENDCOLOR][NEWLINE]Hold {1_Key} on a tile, drag to another and release to draw an arrow.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR_TT"> 
@@ -476,7 +491,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press G on a tile to mark a city spot, or hold G and drag to draw an arrow.
+			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press the Player Indicator key (G unless changed in the hotkey manager) on a tile to mark a city spot, or hold it and drag to draw an arrow.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
