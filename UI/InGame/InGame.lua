@@ -70,9 +70,11 @@ local function RefreshMourningBanner()
 		if turns > 0 then
 			Controls.SkirmMourningText:LocalizeAndSetText("TXT_KEY_KIM_MOURNING_BANNER", turns);
 		else
-			Controls.SkirmMourningText:LocalizeAndSetText("TXT_KEY_KIM_MOURNING_COUNTDOWN", interval - (Game.GetElapsedGameTurns() % interval));
+			local turnsUntil = interval - (Game.GetElapsedGameTurns() % interval);
+			Controls.SkirmMourningText:LocalizeAndSetText(turnsUntil <= 2 and "TXT_KEY_KIM_MOURNING_COUNTDOWN_SOON" or "TXT_KEY_KIM_MOURNING_COUNTDOWN", turnsUntil);
 		end
 		Controls.SkirmMourningText:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_TRAIT_DPRK_KIM_DYNASTY"));
+		Controls.SkirmMourningBanner:SetSizeX(Controls.SkirmMourningText:GetSizeX() + 36);
 	end
 	Controls.SkirmMourningBanner:SetHide(not visible);
 end
