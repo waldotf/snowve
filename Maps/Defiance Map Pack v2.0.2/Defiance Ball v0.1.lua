@@ -11,91 +11,48 @@ include("SKIMapGeneratorW");
 include("SKIMultilayeredFractalW");
 include("SKIFeatureGeneratorW");
 include("SKITerrainGeneratorW");
-
 ------------------------------------------------------------------------------
 function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	return {
-		Name = "Defiance Donut v0.1 (Desert Citrus Fix)",
+		Name = "[COLOR_POSITIVE_TEXT]Defiance Ball v0.1[ENDCOLOR]",
 		Description = "HellBlazers Teamer Map combined with Skirmish. Uses Leszek Deska's mirroring algorithm. Frankensteined together by Meota.",
 		SupportsMultiplayer = true,
 		IconIndex = 18,
 		CustomOptions = {world_age, temperature, rainfall,
 			{
-				Name = "TXT_KEY_MAP_OPTION_RESOURCES",	-- Customizing the Resource setting to Default to Strategic Balance.
+				Name = "TXT_KEY_MAP_OPTION_RESOURCES",	-- Customizing the Resource setting to Default to Strategic Balance. (4)
 				Values = {
-					"TXT_KEY_MAP_OPTION_SPARSE",
-					"TXT_KEY_MAP_OPTION_STANDARD",
-					"TXT_KEY_MAP_OPTION_ABUNDANT",
-					"Legendary Start - Strat Balance",
-					"TXT_KEY_MAP_OPTION_STRATEGIC_BALANCE",
+					"Sparse",
+					"Standard",
+					"Abundant",
+					"[COLOR_POSITIVE_TEXT]Legendary Start - Strat Balance[ENDCOLOR]",
+					"Strategic Balance",
 					"Strategic Balance With Coal",
 					"Strategic Balance With Aluminum",
 					"Strategic Balance With Coal & Aluminum",
-					"TXT_KEY_MAP_OPTION_RANDOM",
+					"Random",
 				},
-				DefaultValue = 5,
+				DefaultValue = 4,
 				SortPriority = -95,
 			},
 			{
-				Name = "TXT_KEY_MAP_OPTION_TEAM_SETTING",
+				Name = "TXT_KEY_MAP_OPTION_TEAM_SETTING", -- (5)
 				Values = {
-					"TXT_KEY_MAP_OPTION_START_TOGETHER",
---					"TXT_KEY_MAP_OPTION_START_SEPARATED",
-					"TXT_KEY_MAP_OPTION_START_ANYWHERE",
+					"[COLOR_POSITIVE_TEXT]Start Together[ENDCOLOR]",
+					"Start Anywhere",
 				},
 				DefaultValue = 1,
 				SortPriority = 1,
 			},
 			{
-				Name = "Frontline Distance", -- 6 minimum distance a capital can spawn from the front
-				Values = {
-					"0",
-					"1",
-					"2 - Default",
-					"3",
-					"4",
-					"5",
-					"6",
-				},
-				DefaultValue = 3,
-				SortPriority = -96,
-			},
-			{
-				Name = "Back Distance", -- 7 minimum distance a capital can spawn from the back
-				Values = {
-					"0 - Default",
-					"1",
-					"2",
-					"3",
-					"4",
-					"5",
-					"6",
-					"7",
-					"8",
-					"9",
-					"10",
-				},
-				DefaultValue = 1,
-				SortPriority = -97,
-			},
-			{
-				Name = "Mirrored Map",
-				Values = {
-					"Yes",
-					"No",
-				},
-				DefaultValue = 1,
-				SortPriority = -98,
-			},
-			{
-				Name = "Natural Wonders", -- 9 number of natural wonders to spawn
+				Name = "Frontline Distance", -- 6 minimum distance a capital can spawn from the front (6)
 				Values = {
 					"0",
 					"1",
 					"2",
 					"3",
-					"4",
+					"[COLOR_POSITIVE_TEXT]4[ENDCOLOR]",
 					"5",
 					"6",
 					"7",
@@ -104,14 +61,55 @@ function GetMapScriptInfo()
 					"10",
 					"11",
 					"12",
-					"Random",
-					"Default",
 				},
-				DefaultValue = 15,
+				DefaultValue = 5,
+				SortPriority = -96,
+			},
+			{
+				Name = "Back Distance", -- 7 minimum distance a capital can spawn from the back (7)
+				Values = {
+					"0",
+					"1",
+					"2",
+					"3",
+					"[COLOR_POSITIVE_TEXT]4[ENDCOLOR]",
+					"5",
+					"6 - Default 4v4",
+					"7",
+					"8",
+					"9",
+					"10",
+					"11",
+					"12",
+				},
+				DefaultValue = 5,
+				SortPriority = -97,
+			},
+			{
+				Name = "Mirrored Map", -- (8)
+				Values = {
+					"[COLOR_POSITIVE_TEXT]Yes[ENDCOLOR]",
+					"No",
+				},
+				DefaultValue = 1,
+				SortPriority = -98,
+			},
+			{
+				Name = "Center Split", -- (9)
+				Values = {
+					"Ocean Strip",
+					"Landbridges",
+					"Marsh",
+					"Desert",
+					"[COLOR_POSITIVE_TEXT]Normal Land[ENDCOLOR]",
+					"Skirmish",
+					"Plains",
+				},
+				DefaultValue = 5,
 				SortPriority = -99,
 			},
 			{
-				Name = "Top/Bottom distance", -- 10 distance from the edge of the map
+				Name = "Natural Wonders", -- 9 number of natural wonders to spawn -- (10)
 				Values = {
 					"0",
 					"1",
@@ -123,23 +121,98 @@ function GetMapScriptInfo()
 					"7",
 					"8",
 					"9",
-					"10",
+					"Random 4v4",
+					"[COLOR_POSITIVE_TEXT]Random 2v2, 3v3[ENDCOLOR]",
+					"Random 1v1",
+					"Random",
+					"Default",
 				},
-				DefaultValue = 7,
+				DefaultValue = 12,
 				SortPriority = -99,
 			},
 			{
-				Name = "TXT_KEY_MAP_OPTION_CENTER_REGION",
+				Name = "Land Size X",	-- add setting for land type (11) + 18
 				Values = {
-					"TXT_KEY_MAP_OPTION_HILLS",
-					"TXT_KEY_MAP_OPTION_MOUNTAINS",
-					"TXT_KEY_MAP_OPTION_OCEAN",
-					"TXT_KEY_MAP_OPTION_DESERT",
-					"TXT_KEY_MAP_OPTION_STANDARD",
-					"TXT_KEY_MAP_OPTION_RANDOM",
+					"20 - [COLOR_POSITIVE_TEXT](1v1)[ENDCOLOR]",
+					"22",
+					"24",
+					"26",
+					"28 - [COLOR_POSITIVE_TEXT](2v2)[ENDCOLOR]",
+					"30 - [COLOR_POSITIVE_TEXT](3v3)[ENDCOLOR]",
+					"32",
+					"34",
+					"36",
+					"38 - [COLOR_POSITIVE_TEXT](4v4)[ENDCOLOR]",
+					"40",
+					"42",
+					"44",
+					"46",
+					"48",
+					"50",
+					"52",
+					"54",
+				},
+
+				DefaultValue = 6,
+				SortPriority = -103,
+			},
+			{
+				Name = "Land Size Y",	-- add setting for land type (12) + 12
+				Values = {
+					"14 - [COLOR_POSITIVE_TEXT](1v1)[ENDCOLOR]",
+					"16",
+					"18",
+					"20 - [COLOR_POSITIVE_TEXT](2v2)[ENDCOLOR]",
+					"22",
+					"24",
+					"26",
+					"28 - [COLOR_POSITIVE_TEXT](3v3)[ENDCOLOR]",
+					"30",
+					"32 - [COLOR_POSITIVE_TEXT](4v4)[ENDCOLOR]",
+					"34",
+					"36",
+					"38",
+					"40",
+				},
+
+				DefaultValue = 8,
+				SortPriority = -104,
+			},
+			{
+				Name = "World Wrap", -- decide whether or not the map should wrap over the x world borders (13)
+				Values = {
+					"Yes",
+					"[COLOR_POSITIVE_TEXT]No[ENDCOLOR]",
+				},
+				DefaultValue = 2,
+				SortPriority = -100,
+			},
+			{
+				Name = "Back", -- (14)
+				Values = {
+					"Snow - (add +6 to LSize X and Back Distance)",
+					"Ocean - (add +4 to LSize X and Back Distance)",
+					"[COLOR_POSITIVE_TEXT]Normal Land[ENDCOLOR]",
 				},
 				DefaultValue = 3,
-				SortPriority = 1,
+				SortPriority = -100,
+			},
+			{
+				Name = "Top/Bottom distance", -- (15)
+				Values = {
+					"0",
+					"1",
+					"2",
+					"[COLOR_POSITIVE_TEXT]3[ENDCOLOR]",
+					"4",
+					"5",
+					"6",
+					"7",
+					"8",
+					"9",
+				},
+				DefaultValue = 4,
+				SortPriority = -99,
 			},
 		},
 	}
@@ -151,13 +224,23 @@ function GetMapInitData(worldSize)
 	-- This function can reset map grid sizes or world wrap settings.
 	--
 	-- East vs West is an extremely compact multiplayer map type.
+	local LandSizeX = 18 + (Map.GetCustomOption(11) * 2);
+	local LandSizeY = 12 + (Map.GetCustomOption(12) * 2);
+	local AnyTruers = Map.GetCustomOption(13);
+	local ShouldWrap = false;
+
+	if AnyTruers == 1 then
+		ShouldWrap = true;
+	elseif AnyTruers == 2 then
+		ShouldWrap = false;
+	end
 	local worldsizes = {
-		[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = {24, 24},
-		[GameInfo.Worlds.WORLDSIZE_TINY.ID] = {36, 36},
-		[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = {44, 44},
-		[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = {52, 52},
-		[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = {64, 64},
-		[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = {80, 80}
+		[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = {LandSizeX, LandSizeY}, -- 720
+		[GameInfo.Worlds.WORLDSIZE_TINY.ID] = {LandSizeX, LandSizeY}, -- 1664
+		[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = {LandSizeX, LandSizeY}, -- 2480
+		[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = {LandSizeX, LandSizeY}, -- 3900
+		[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = {LandSizeX, LandSizeY}, -- 6076
+		[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = {LandSizeX, LandSizeY} -- 9424
 		}
 	local grid_size = worldsizes[worldSize];
 	--
@@ -166,101 +249,130 @@ function GetMapInitData(worldSize)
 	return {
 		Width = grid_size[1],
 		Height = grid_size[2],
-		WrapX = false,
+		WrapX = ShouldWrap,
 	};      
      end
 end
 -------------------------------------------------------------------------------
-------------------------------------------------------------------------------
 function MultilayeredFractal:GeneratePlotsByRegion()
-	-- Sirian's MultilayeredFractal controlling function.
-	-- You -MUST- customize this function for each script using MultilayeredFractal.
-	--
-	-- This implementation is specific to Donut.
-	local iW, iH = Map.GetGridSize();
-	local fracFlags = {FRAC_WRAP_X = false, FRAC_POLAR = true};
+	-- Entirely land map with a circular playable area whose perimeter
+	-- touches the west, east, north, and south edges of the (square) map.
 
-	-- Get user input.
-	hole_type = Map.GetCustomOption(11) -- Global
-	if hole_type == 6 then
-		hole_type = 1 + Map.Rand(5, "Random terrain type for center region - Donut Lua");
+	local iW, iH = Map.GetGridSize()
+	local fracFlags = {FRAC_WRAP_X = false, FRAC_POLAR = false}
+	local terrainFrac = Fractal.Create(iW, iH, 4, fracFlags, -1, -1)
+
+	-- Terrain thresholds for hills/mountains *inside* the playable circle.
+	local iHillsThreshold     = terrainFrac:GetHeight(70)
+	local iMountainsThreshold = terrainFrac:GetHeight(92)
+
+	-- Helper: set interior terrain (land/hills/mountains) based on fractal.
+	local function setInteriorPlot(i, terrainVal)
+		if terrainVal >= iMountainsThreshold then
+			self.wholeworldPlotTypes[i] = PlotTypes.PLOT_MOUNTAIN
+		elseif terrainVal >= iHillsThreshold then
+			self.wholeworldPlotTypes[i] = PlotTypes.PLOT_HILLS
+		else
+			self.wholeworldPlotTypes[i] = PlotTypes.PLOT_LAND
+		end
 	end
 
-	local worldsizes = {
-		[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = 3,
-		[GameInfo.Worlds.WORLDSIZE_TINY.ID] = 4,
-		[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = 4,
-		[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = 5,
-		[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = 5,
-		[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = 6,
-		};
-	local grain = worldsizes[Map.GetWorldSize()];
+	-- Initialize everything as land (no ocean anywhere).
+	self.wholeworldPlotTypes = {}
+	for i = 1, iW * iH do
+		self.wholeworldPlotTypes[i] = PlotTypes.PLOT_LAND
+	end
 
-	local terrainFrac = Fractal.Create(iW, iH, grain, fracFlags, -1, -1);
-	local iHillsThreshold = terrainFrac:GetHeight(91);
-	local iPeaksThreshold = terrainFrac:GetHeight(96);
-	local iHillsClumps = terrainFrac:GetHeight(4);
+	-- Circle geometry.
+	-- Use fractional center so the circle looks symmetric on the grid.
+	local centerX = (iW - 1) / 2.0
+	local centerY = (iH - 1) / 2.0
 
-	local hillsFrac = Fractal.Create(iW, iH, grain, fracFlags, -1, -1);
-	local iHillsBottom1 = hillsFrac:GetHeight(20);
-	local iHillsTop1 = hillsFrac:GetHeight(30);
-	local iHillsBottom2 = hillsFrac:GetHeight(70);
-	local iHillsTop2 = hillsFrac:GetHeight(80);
+	-- Because map is square with your settings, this radius makes the
+	-- circle's perimeter touch ALL four edges exactly (on the center row/column).
+	-- (For safety, we still compute min distance to edges.)
+	local distWest   = centerX         -- from center to x = 0
+	local distEast   = (iW - 1) - centerX
+	local distNorth  = centerY         -- from center to y = 0
+	local distSouth  = (iH - 1) - centerY
+	local radius     = math.min(distWest, distEast, distNorth, distSouth)
 
-	local iCenterX = math.floor(iW / 2);
-	local iCenterY = math.floor(iH / 2);
-	local iRadius = iCenterX - 4;
-	local iHoleRadius = math.floor(iRadius / 2);
+	-- Thickness of the mountain ring around the playable circle.
+	local ringThickness = 1.2
+	local borderInner   = radius - ringThickness
+	local borderOuter   = radius + ringThickness
 
 	for y = 0, iH - 1 do
 		for x = 0, iW - 1 do
-			local i = y * iW + x + 1;
-			local fDistance = 0;
-			if x ~= iCenterX or y ~= iCenterY then
-				fDistance = math.sqrt(((x - iCenterX) ^ 2) + ((y - iCenterY) ^ 2));
-			end
-			if fDistance > iRadius then
-				self.wholeworldPlotTypes[i] = PlotTypes.PLOT_OCEAN;
-			elseif fDistance < iHoleRadius and hole_type < 4 then -- Plot is in hole of donut.
-				if hole_type == 1 then
-					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_HILLS;
-				elseif hole_type == 2 then
-					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_MOUNTAIN;
-				else
-					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_OCEAN;
-				end
+			local i = y * iW + x + 1
+
+			local dx   = x - centerX
+			local dy   = y - centerY
+			local dist = math.sqrt(dx * dx + dy * dy)
+
+			if dist >= borderInner and dist <= borderOuter then
+				-- Mountain ring: the “wall” whose perimeter hits all four edges.
+				self.wholeworldPlotTypes[i] = PlotTypes.PLOT_MOUNTAIN
+
+			elseif dist < borderInner then
+				-- Inside circle: normal land/hills/mountains per fractal.
+				local terrainVal = terrainFrac:GetHeight(x, y)
+				setInteriorPlot(i, terrainVal)
+
 			else
-				local val = terrainFrac:GetHeight(x, y);
-				local hillsVal = hillsFrac:GetHeight(x, y);
-				if val >= iPeaksThreshold then
-					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_MOUNTAIN;
-				elseif val >= iHillsThreshold or val <= iHillsClumps then
-					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_HILLS;
-				elseif hillsVal >= iHillsBottom1 and hillsVal <= iHillsTop1 then
-					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_HILLS;
-				elseif hillsVal >= iHillsBottom2 and hillsVal <= iHillsTop2 then
-					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_HILLS;
+				-- Outside circle: keep as mountains too (impassable, but still land).
+				self.wholeworldPlotTypes[i] = PlotTypes.PLOT_MOUNTAIN
+			end
+		end
+	end
+
+	return self.wholeworldPlotTypes
+end
+------------------------------------------------------------------------------
+function GeneratePlotTypes()
+	print("Setting Plot Types (Lua West vs East) ...");
+
+	local layered_world = MultilayeredFractal.Create();
+	local plot_list = layered_world:GeneratePlotsByRegion();
+	
+	SetPlotTypes(plot_list);
+
+	local iW, iH = Map.GetGridSize();
+	local firstRingYIsEven = {{0, 1}, {1, 0}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
+	local firstRingYIsOdd = {{1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, 0}, {0, 1}};
+	for x = iW / 2 - 2, iW / 2 + 1 do
+		for y = 1, iH - 2 do
+			local plot = Map.GetPlot(x, y)
+			if plot:IsFlatlands() then -- Check for adjacent Mountain plot; if found, change this plot to Hills.
+				local isEvenY, search_table = true, {};
+				if y / 2 > math.floor(y / 2) then
+					isEvenY = false;
+				end
+				if isEvenY then
+					search_table = firstRingYIsEven;
 				else
-					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_LAND;
+					search_table = firstRingYIsOdd;
+				end
+
+				for loop, plot_adjustments in ipairs(search_table) do
+					local searchX, searchY;
+					searchX = x + plot_adjustments[1];
+					searchY = y + plot_adjustments[2];
+					local searchPlot = Map.GetPlot(searchX, searchY)
+					local plotType = searchPlot:GetPlotType()
+					if plotType == PlotTypes.PLOT_MOUNTAIN then
+						plot:SetPlotType(PlotTypes.PLOT_HILLS, false, false)
+						break
+					end
 				end
 			end
 		end
 	end
 
-	-- Plot Type generation completed. Return global plot array.
-	return self.wholeworldPlotTypes
+	local args = {bExpandCoasts = false};
+	GenerateCoasts(args);
 end
-------------------------------------------------------------------------------
-function GeneratePlotTypes()
-	print("Setting Plot Types (Lua Donut) ...");
-
-	local layered_world = MultilayeredFractal.Create();
-	local plotsDonut = layered_world:GeneratePlotsByRegion();
-	
-	SetPlotTypes(plotsDonut);
-
-	GenerateCoasts();
-end
+----------------------------------------------------------------------------------
 
 ----------------------------------------------------------------------------------
 function TerrainGenerator:GetLatitudeAtPlot(iX, iY)
@@ -319,14 +431,13 @@ function AddFeatures()
 end
 ------------------------------------------------------------------------------
 ------------------------------------------------------------------------------
-
 function GetRiverValueAtPlot(plot)
 	-- Custom method to force rivers to flow away from the map center.
 	local iW, iH = Map.GetGridSize()
 	local x = plot:GetX()
 	local y = plot:GetY()
 	local random_factor = Map.Rand(3, "River direction random factor - Skirmish LUA");
-	local direction_influence_value = 0;--(math.abs(iW - (x - (iW / 2))) + ((math.abs(y - (iH / 2))) / 3)) * random_factor;
+	local direction_influence_value = (math.abs(iW - (x - (iW / 2))) + ((math.abs(y - (iH / 2))) / 3)) * random_factor;
 
 	local numPlots = PlotTypes.NUM_PLOT_TYPES;
 	local sum = ((numPlots - plot:GetPlotType()) * 20) + direction_influence_value;
@@ -627,7 +738,7 @@ function AddRivers()
 			local current_y = plot:GetY()
 			if current_x < 1 or current_x >= iW - 2 or current_y < 2 or current_y >= iH - 1 then
 				-- Plot too close to edge, ignore it.
-			elseif current_x >= (iW / 2) - 3 and current_x <= (iW / 2) + 2 then
+			elseif current_x >= (iW / 2) - 1 and current_x <= (iW / 2) + 1 then
 				-- Plot in buffer zone, ignore it.
 			elseif (not plot:IsWater()) then
 				if(passCondition(plot)) then
@@ -660,7 +771,9 @@ function AddRivers()
 		end
 	end		
 end
-------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
 function AssignStartingPlots:GenerateRegions(args)
 	print("Map Generation - Dividing the map in to Regions");
 	-- This is a customized version for West vs East.
@@ -677,10 +790,10 @@ function AssignStartingPlots:GenerateRegions(args)
 	local setforward = Map.GetCustomOption(7)-1;
 
 	local setrange = setforward + setback;
+	
+	local setmiddle = Map.GetCustomOption(15)-1;
 
 	print("Moveback: ", setback);
-
-	local setmiddle = Map.GetCustomOption(10)-1;
 
 	self.resource_setting = res; -- Each map script has to pass in parameter for Resource setting chosen by user.
 	self.method = 3; -- Flag the map as using a Rectangular division method.
@@ -988,6 +1101,119 @@ function AssignStartingPlots:CanPlaceCityStateAt(x, y, area_ID, force_it, ignore
 	end
 	return true
 end
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+function SetDivide()
+
+	local SplitOps = Map.GetCustomOption(9);
+	local iW, iH = Map.GetGridSize();
+	local BackOps = Map.GetCustomOption(14);
+
+	if SplitOps == 2 then
+		-- check landbridges have no lakes or moutains
+
+		--check bottom land bridge
+		for y = 0, 2 do
+			for x = math.floor(iW / 2) - 4, math.floor(iW / 2) + 3 do
+				local plot = Map.GetPlot(x, y)
+				
+				--check for mountain or lake
+				if plot:GetPlotType() == PlotTypes.PLOT_MOUNTAIN then
+					plot:SetPlotType(PlotTypes.PLOT_HILLS, false, false);
+				elseif plot:IsLake() then
+					plot:SetPlotType(PlotTypes.PLOT_LAND, false, false);
+				end
+			end
+		end
+
+		--check the top landbridge
+		for y = (iH-3), (iH-1) do
+			for x = math.floor(iW / 2) - 4, math.floor(iW / 2) + 3 do
+				local plot = Map.GetPlot(x, y)
+				
+				--check for mountain or lake
+				if plot:GetPlotType() == PlotTypes.PLOT_MOUNTAIN then
+					plot:SetPlotType(PlotTypes.PLOT_HILLS, false, false);
+				elseif plot:IsLake() then
+					plot:SetPlotType(PlotTypes.PLOT_LAND, false, false);
+				end
+			end
+		end
+
+		--check the middle landbridge
+		for y = math.floor(iH / 2) - 1, math.floor(iH / 2) + 1 do
+			for x = math.floor(iW / 2) - 4, math.floor(iW / 2) + 3 do
+				local plot = Map.GetPlot(x, y)
+				
+				--check for mountain or lake
+				if plot:GetPlotType() == PlotTypes.PLOT_MOUNTAIN then
+					plot:SetPlotType(PlotTypes.PLOT_HILLS, false, false);
+				elseif plot:IsLake() then
+					plot:SetPlotType(PlotTypes.PLOT_LAND, false, false);
+				end
+			end
+		end
+	elseif SplitOps == 3 then
+		--Marsh
+		
+		-- Add strip of marsh to middle of map
+		for y = 0, iH - 1 do
+			for x = math.floor(iW / 2) - 2, math.floor(iW / 2) + 1 do
+				local plot = Map.GetPlot(x, y)
+				plot:SetPlotType(PlotTypes.PLOT_LAND, false, false);
+				plot:SetTerrainType(TerrainTypes.TERRAIN_GRASS, false, false);
+				plot:SetFeatureType(FeatureTypes.FEATURE_MARSH, -1);
+			end
+		end
+	elseif SplitOps == 4 then
+		--Desert
+
+		-- Add strip of desert to middle of map
+		for y = 0, iH - 1 do
+			for x = math.floor(iW / 2) - 2, math.floor(iW / 2) + 1 do
+				local plot = Map.GetPlot(x, y)
+				if plot:GetPlotType() == PlotTypes.PLOT_MOUNTAIN then
+					plot:SetPlotType(PlotTypes.PLOT_HILLS, false, false);
+				elseif plot:IsLake() then
+					plot:SetPlotType(PlotTypes.PLOT_LAND, false, false);
+				end
+				plot:SetFeatureType(FeatureTypes.NO_FEATURE, -1);
+				plot:SetTerrainType(TerrainTypes.TERRAIN_DESERT, false, false);
+			end
+		end
+	elseif SplitOps == 7 then
+	    --Plains
+	    for y = 0, iH - 1 do
+			for x = math.floor(iW / 2) - 2, math.floor(iW / 2) + 1 do
+				local plot = Map.GetPlot(x, y)
+				plot:SetPlotType(PlotTypes.PLOT_LAND, false, false);
+				plot:SetTerrainType(TerrainTypes.TERRAIN_PLAINS, false, false);
+				plot:SetFeatureType(FeatureTypes.NO_FEATURE, -1);
+			end
+		end
+	end 
+	
+	
+	if BackOps == 1 then 
+		for y = 0, iH - 1 do
+			for x = 0, 1 do
+				local plot = Map.GetPlot(x, y)
+				plot:SetPlotType(PlotTypes.PLOT_LAND, false, false);
+				plot:SetTerrainType(TerrainTypes.TERRAIN_SNOW, false, false);
+				plot:SetFeatureType(FeatureTypes.NO_FEATURE, -1);
+			end
+		end
+	elseif BackOps == 2 then
+	    for y = 0, iH - 1 do
+			for x = 0, 1 do
+				local plot = Map.GetPlot(x, y)
+				plot:SetPlotType(PlotTypes.PLOT_OCEAN, false, false);
+			end
+		end
+	end
+end
+
+------------------------------------------------------------------------------
+
 ------------------------------------------------------------------------------
 function getMirroredPlot(plot)
 	local iW, iH = Map.GetGridSize();
@@ -1019,7 +1245,9 @@ function StartPlotSystem()
 		};
 	start_plot_database:GenerateRegions()
 
-
+	-- need a way to add the middle split options here
+	print("Setting divide section of map");
+	SetDivide()
 
 	print("Choosing start locations for civilizations.");
 	start_plot_database:ChooseLocations()
@@ -1031,9 +1259,30 @@ function StartPlotSystem()
 	--start_plot_database:PlaceNaturalWonders()
 
 	print("Placing Natural Wonders.");
-	local wonders = Map.GetCustomOption(9)
-	if wonders == 14 then
-		wonders = Map.Rand(13, "Number of Wonders To Spawn - Lua");
+	local randomValue = Map.Rand(100, "")
+	local wonders = Map.GetCustomOption(10)
+	if wonders == 13 then
+	    if randomValue <= 50 then
+		wonders = 1
+		else
+		wonders = 2
+		end
+    elseif wonders == 12 then
+	    if randomValue <= 33 then
+		wonders = 1
+		elseif randomValue <= 66 then
+		wonders = 2
+		else
+		wonders = 3
+		end
+	elseif wonders == 11 then
+	    if randomValue <= 33 then
+		wonders = 2
+		elseif randomValue <= 66 then
+		wonders = 3
+		else
+		wonders = 4
+		end
 	else
 		wonders = wonders - 1;
 	end
@@ -1145,6 +1394,72 @@ function StartPlotSystem()
 		Game.SetOption(1, true);
 	
 	end
+	SetMonoliths()
 end
 ------------------------------------------------------------------------------
+function SetMonoliths()
+	local iW, iH = Map.GetGridSize()
+	local centerX = math.floor(iW / 2)
+	local centerY = math.floor(iH / 2)
+	local monolithID = GameInfoTypes.IMPROVEMENT_MONOLITH
 
+	local xMain, xSide
+	if iW % 2 == 0 then
+		-- even width: push main to the right, sides to the left
+		xMain = centerX 
+		xSide = centerX - 1
+	else
+		-- odd width: all in the middle
+		xMain = centerX
+		xSide = centerX
+	end
+   
+   local function PreparePlot(plot)
+		if not plot then return end
+
+		-- Check terrain and features
+		local terrainType = plot:GetTerrainType()
+		local featureType = plot:GetFeatureType()
+
+		-- Remove mountains, ocean, ice — replace with land terrain
+		if plot:IsMountain() or plot:IsWater() then
+			plot:SetTerrainType(GameInfoTypes.TERRAIN_GRASS, false, true)
+			plot:SetPlotType(PlotTypes.PLOT_HILLS, false, true)
+		elseif featureType == GameInfoTypes.FEATURE_ICE then
+			plot:SetFeatureType(-1) -- remove ice
+			plot:SetTerrainType(GameInfoTypes.TERRAIN_GRASS, false, true)
+		end
+
+		-- Ensure not impassable anymore
+		if plot:IsImpassable() then
+			plot:SetPlotType(PlotTypes.PLOT_LAND, false, true)
+		end
+	end
+	
+	
+	-- Center-right Monolith
+	local plotCenter = Map.GetPlot(xMain, centerY)
+	PreparePlot(plotCenter)
+	if plotCenter then
+
+
+		plotCenter:SetImprovementType(monolithID)
+	end
+
+	-- Top-half Monolith (halfway from center to top)
+	local plotTop = Map.GetPlot(xSide, math.floor(iH * 0.25))
+	PreparePlot(plotTop)
+	if plotTop then
+	       
+		plotTop:SetImprovementType(monolithID)
+	end
+
+	-- Bottom-half Monolith (halfway from center to bottom)
+	local plotBottom = Map.GetPlot(xSide, math.floor(iH * 0.75))
+	PreparePlot(plotBottom)
+	if plotBottom then
+	           
+		plotBottom:SetImprovementType(monolithID)
+	end
+end
+------------------------------------------------------------------------------

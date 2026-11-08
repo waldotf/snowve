@@ -16,7 +16,7 @@ include("SKITerrainGeneratorW");
 function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	return {
-		Name = "Defiance Seton's Clutch v0.1 (Desert Citrus Fix)",
+		Name = "Defiance Donut v0.1",
 		Description = "HellBlazers Teamer Map combined with Skirmish. Uses Leszek Deska's mirroring algorithm. Frankensteined together by Meota.",
 		SupportsMultiplayer = true,
 		IconIndex = 18,
@@ -128,6 +128,19 @@ function GetMapScriptInfo()
 				DefaultValue = 7,
 				SortPriority = -99,
 			},
+			{
+				Name = "TXT_KEY_MAP_OPTION_CENTER_REGION",
+				Values = {
+					"TXT_KEY_MAP_OPTION_HILLS",
+					"TXT_KEY_MAP_OPTION_MOUNTAINS",
+					"TXT_KEY_MAP_OPTION_OCEAN",
+					"TXT_KEY_MAP_OPTION_DESERT",
+					"TXT_KEY_MAP_OPTION_STANDARD",
+					"TXT_KEY_MAP_OPTION_RANDOM",
+				},
+				DefaultValue = 3,
+				SortPriority = 1,
+			},
 		},
 	}
 end
@@ -139,10 +152,10 @@ function GetMapInitData(worldSize)
 	--
 	-- East vs West is an extremely compact multiplayer map type.
 	local worldsizes = {
-		[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = {22, 22},
-		[GameInfo.Worlds.WORLDSIZE_TINY.ID] = {32, 32},
-		[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = {40, 40},
-		[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = {48, 48},
+		[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = {24, 24},
+		[GameInfo.Worlds.WORLDSIZE_TINY.ID] = {36, 36},
+		[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = {44, 44},
+		[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = {52, 52},
 		[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = {64, 64},
 		[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = {80, 80}
 		}
@@ -160,85 +173,84 @@ end
 -------------------------------------------------------------------------------
 ------------------------------------------------------------------------------
 function MultilayeredFractal:GeneratePlotsByRegion()
-	local iW, iH = Map.GetGridSize()
-	local fracFlags = {FRAC_WRAP_X = false, FRAC_POLAR = true}
-	local terrainFrac = Fractal.Create(iW, iH, 4, fracFlags, -1, -1)
+	-- Sirian's MultilayeredFractal controlling function.
+	-- You -MUST- customize this function for each script using MultilayeredFractal.
+	--
+	-- This implementation is specific to Donut.
+	local iW, iH = Map.GetGridSize();
+	local fracFlags = {FRAC_WRAP_X = false, FRAC_POLAR = true};
 
-	local iHillsThreshold = terrainFrac:GetHeight(85)
-	local iMountainsThreshold = terrainFrac:GetHeight(95)
-
-	local function setPlot(i, terrainVal)
-		if terrainVal >= iMountainsThreshold then
-			self.wholeworldPlotTypes[i] = PlotTypes.PLOT_MOUNTAIN
-		elseif terrainVal >= iHillsThreshold then
-			self.wholeworldPlotTypes[i] = PlotTypes.PLOT_HILLS
-		else
-			self.wholeworldPlotTypes[i] = PlotTypes.PLOT_LAND
-		end
+	-- Get user input.
+	hole_type = Map.GetCustomOption(11) -- Global
+	if hole_type == 6 then
+		hole_type = 1 + Map.Rand(5, "Random terrain type for center region - Donut Lua");
 	end
 
-	local function isEllipticalBlob(x, y, cx, cy, rx, ry)
-		local dx, dy = (x - cx) / rx, (y - cy) / ry
-		return dx * dx + dy * dy <= 1.0 + Map.Rand(20, "") * 0.01
-	end
+	local worldsizes = {
+		[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = 3,
+		[GameInfo.Worlds.WORLDSIZE_TINY.ID] = 4,
+		[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = 4,
+		[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = 5,
+		[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = 5,
+		[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = 6,
+		};
+	local grain = worldsizes[Map.GetWorldSize()];
 
-	local centerX, centerY = iW / 2, iH / 2
-	local slope = (iH - 1) / (iW - 1)
+	local terrainFrac = Fractal.Create(iW, iH, grain, fracFlags, -1, -1);
+	local iHillsThreshold = terrainFrac:GetHeight(91);
+	local iPeaksThreshold = terrainFrac:GetHeight(96);
+	local iHillsClumps = terrainFrac:GetHeight(4);
 
-	-- Default to ocean
+	local hillsFrac = Fractal.Create(iW, iH, grain, fracFlags, -1, -1);
+	local iHillsBottom1 = hillsFrac:GetHeight(20);
+	local iHillsTop1 = hillsFrac:GetHeight(30);
+	local iHillsBottom2 = hillsFrac:GetHeight(70);
+	local iHillsTop2 = hillsFrac:GetHeight(80);
+
+	local iCenterX = math.floor(iW / 2);
+	local iCenterY = math.floor(iH / 2);
+	local iRadius = iCenterX - 4;
+	local iHoleRadius = math.floor(iRadius / 2);
+
 	for y = 0, iH - 1 do
 		for x = 0, iW - 1 do
-			local i = y * iW + x + 1
-			self.wholeworldPlotTypes[i] = PlotTypes.PLOT_OCEAN
-		end
-	end
-
-	-- Draw thin diagonal land bridge SW -> NE
-	for x = 0, iW - 1 do
-		local y = math.floor(x * slope)
-		for dx = -1, 1 do
-			for dy = -1, 1 do
-				local xx = x + dx
-				local yy = y + dy
-				if xx >= 0 and xx < iW and yy >= 0 and yy < iH then
-					local i = yy * iW + xx + 1
-					local terrainVal = terrainFrac:GetHeight(xx, yy)
-					setPlot(i, terrainVal)
+			local i = y * iW + x + 1;
+			local fDistance = 0;
+			if x ~= iCenterX or y ~= iCenterY then
+				fDistance = math.sqrt(((x - iCenterX) ^ 2) + ((y - iCenterY) ^ 2));
+			end
+			if fDistance > iRadius then
+				self.wholeworldPlotTypes[i] = PlotTypes.PLOT_OCEAN;
+			elseif fDistance < iHoleRadius and hole_type < 4 then -- Plot is in hole of donut.
+				if hole_type == 1 then
+					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_HILLS;
+				elseif hole_type == 2 then
+					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_MOUNTAIN;
+				else
+					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_OCEAN;
+				end
+			else
+				local val = terrainFrac:GetHeight(x, y);
+				local hillsVal = hillsFrac:GetHeight(x, y);
+				if val >= iPeaksThreshold then
+					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_MOUNTAIN;
+				elseif val >= iHillsThreshold or val <= iHillsClumps then
+					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_HILLS;
+				elseif hillsVal >= iHillsBottom1 and hillsVal <= iHillsTop1 then
+					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_HILLS;
+				elseif hillsVal >= iHillsBottom2 and hillsVal <= iHillsTop2 then
+					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_HILLS;
+				else
+					self.wholeworldPlotTypes[i] = PlotTypes.PLOT_LAND;
 				end
 			end
 		end
 	end
 
-	-- Define spawn zones (larger now)
-	local spawnAX, spawnAY = math.floor(iW * 0.15), math.floor(iH * 0.15)
-	local spawnBX, spawnBY = math.floor(iW * 0.85), math.floor(iH * 0.85)
-	local spawnRadiusX, spawnRadiusY = 6, 6  -- Expanded from 4x4 to 6x6
-
-	-- Expanded spawn zones for both teams (rx and ry increased by 2 tiles)
-for y = 0, iH - 1 do
-	for x = 0, iW - 1 do
-		local i = y * iW + x + 1
-		local terrainVal = terrainFrac:GetHeight(x, y)
-
-		-- Expanded Team A (SW) spawn zone
-		if isEllipticalBlob(x, y, math.floor(iW * 0.15), math.floor(iH * 0.15), 6, 6) then
-			setPlot(i, terrainVal)
-
-		-- Expanded Team B (NE) spawn zone
-		elseif isEllipticalBlob(x, y, math.floor(iW * 0.85), math.floor(iH * 0.85), 6, 6) then
-			setPlot(i, terrainVal)
-
-		-- Edge water strip preservation
-		elseif x < iW * 0.15 or x > iW * 0.85 then
-			self.wholeworldPlotTypes[i] = PlotTypes.PLOT_OCEAN
-		end
-	end
-end
-
+	-- Plot Type generation completed. Return global plot array.
 	return self.wholeworldPlotTypes
 end
-----------------------------------------------------------------
-
+------------------------------------------------------------------------------
 function GeneratePlotTypes()
 	print("Setting Plot Types (Lua Donut) ...");
 

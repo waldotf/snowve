@@ -27,12 +27,12 @@ Not yet tested in a live game. Everyone must reinstall this build and start a ne
 
 ### Defiance maps
 
-- The maps fixed in 8.5.3-B3.7.2 (no Citrus and no forest on desert) now show "(Desert Citrus Fix)" in their name in the lobby: Defiance Skirmish v7, Ball, Donut, Seton's Clutch and North vs South. A player who sees the name without it has an old map pack. Defiance Pangea is unchanged.
-- The maps are now part of the mod, in its Maps folder, the way the game's own map packs come with their DLC. Everyone with the same build has the same maps; copying a map pack to Documents\My Games\Sid Meier's Civilization 5\Maps is no longer needed. Remove such an old copy, or let the installer move it away: it uses the same file names, so the game could load the old scripts.
+- The Defiance Map Pack v2.0.2 (the maps fixed in 8.5.3-B3.7.2: no Citrus and no forest on desert) now comes with the mod, in Maps\Defiance Map Pack v2.0.2, so everyone with the same build has the same maps. It is installed like a downloaded map pack: the folder goes to Sid Meier's Civilization V\Assets\Maps, where the game lists the maps; the installer does this. Remove older copies of the map pack: they use the same file names, so the game could load the old scripts. The map names are unchanged.
+- The first upload of this build declared the Maps folder in MPModsPack.Civ5Pkg instead, and Installer 1.2 moved the old map pack away: the Defiance maps were then missing from the list. Install this build again with Installer 1.3, or copy Maps\Defiance Map Pack v2.0.2 to Assets\Maps.
 
-### Installer 1.2
+### Installer 1.3
 
-- Moves old copies of the Defiance map scripts out of Documents\My Games\Sid Meier's Civilization 5\Maps into MalrosMapsBackup next to that folder, so the game uses the maps that come with the build.
+- Copies the Defiance Map Pack from the build to Assets\Maps. Older copies of the map pack (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps) go to MalrosMapsBackup next to the Documents Maps folder first; a pack folder left with only its readme goes there too. The final message says where the maps are and where the old files went.
 - Clearer window in three steps. The main button says Install, Update to or Reinstall, depending on the installed build, and a line below it says what will happen.
 - A download can be cancelled. If Civilization V is still running, the installer asks to close it and retry instead of stopping.
 - After installing, it offers to start Civilization V. The log is hidden behind "Show details" and opens by itself on an error.

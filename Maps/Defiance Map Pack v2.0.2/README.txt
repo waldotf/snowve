@@ -1,0 +1,24 @@
+Defiance Map Pack v2.0.2
+========================
+
+Defiance Map Pack v2.0.1 with fixes for the Malros skirmish mod. It comes with
+the Malros Mod (folder Maps); the Malros Mod Installer copies it to the game's
+Maps folder.
+
+Changes
+- Citrus is no longer placed on Flood Plains, which are always desert. It now
+  goes on forested or jungle hills instead, like Coconut and Rubber.
+  Affects Defiance Skirmish v7, Ball, Donut, Seton's Clutch and North vs South.
+- Deer, Fur, Citrus, Dye, Truffles and Cocoa no longer get a forest on desert
+  tiles. A typo had disabled that check.
+
+Install by hand
+- Remove older copies of the map pack (such as "Defiance Map Pack v2.0.1") from
+  ...\Sid Meier's Civilization V\Assets\Maps and from
+  Documents\My Games\Sid Meier's Civilization 5\Maps. All versions use the same
+  file names, so keeping an old one lets the game pick either.
+- Copy this folder to ...\Sid Meier's Civilization V\Assets\Maps.
+- Every player in a game needs this version.
+
+Not changed
+- Defiance Pangea uses the base game's resource placement and was not checked.

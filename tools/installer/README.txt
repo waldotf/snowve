@@ -10,12 +10,13 @@ Malros Mod Installer
 
 The installer downloads the build, moves older Malros Mod builds out of
 Assets\DLC into the folder MalrosBackup next to Assets (only the latest backup
-is kept) and installs the new one. The Defiance maps are part of the build. If
-you copied an older Defiance Map Pack to
-Documents\My Games\Sid Meier's Civilization 5\Maps, the installer moves those
-map scripts to MalrosMapsBackup next to that folder, so the game cannot use the
-old ones. Then it clears the game cache and downloads the lobby ratings; both
-can be switched off under Options.
+is kept) and installs the new one. The Defiance maps come with the build; the
+installer copies the folder "Defiance Map Pack v2.0.2" to Assets\Maps, where
+the game lists them. Older copies of the map pack (in Assets\Maps or in
+Documents\My Games\Sid Meier's Civilization 5\Maps) go to MalrosMapsBackup next
+to the Documents Maps folder first, so the game cannot use the old scripts.
+Then it clears the game cache and downloads the lobby ratings; both can be
+switched off under Options.
 
 Other mod packs such as LEKMOD stay where they are; the installer only lists
 them, because the game would load them together with this mod.

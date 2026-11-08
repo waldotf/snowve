@@ -7,10 +7,12 @@ Install
   Never keep both: they are the same package, so the game could load either.
   Do not give the folder a longer name: some file paths would then be longer
   than Windows allows (260 characters), and the game would miss files.
-- The Defiance maps are part of this build (folder Maps). If you copied a
-  Defiance Map Pack to Documents\My Games\Sid Meier's Civilization 5\Maps,
-  remove it: it uses the same file names, so the game could use the old
-  scripts. The fixed maps show "(Desert Citrus Fix)" in their name.
+- The Defiance maps are in Maps\Defiance Map Pack v2.0.2 in this build. The
+  game only lists them from its own Maps folder: copy the folder
+  "Defiance Map Pack v2.0.2" to ...\Sid Meier's Civilization V\Assets\Maps\.
+  Remove older copies of the map pack first (in Assets\Maps or in
+  Documents\My Games\Sid Meier's Civilization 5\Maps): they use the same file
+  names, so the game could use the old scripts.
 - Then delete the contents of Documents\My Games\Sid Meier's Civilization 5\cache\
   (leave the ModUserData folder next to it alone). Civ V rebuilds the cache on
   the next start, which takes a bit longer. With an old cache the game can fail

@@ -5,9 +5,10 @@
   python3 tools/installer/publish.py --tag 8.5.3-B3.3 --dry-run   # zip locally, show info.json, upload nothing
 
 It zips the tagged tree like the test builds (top folder "Malros Mod <tag>" with the Defiance maps in
-Maps/, without tools/ and the git files, plus a TEST-BUILD.txt from the tag message and INSTALL.txt) and uploads the zip and its info.json (size, SHA-256,
+Maps/, which the installer copies to Assets\\Maps, without tools/ and the git files, plus a TEST-BUILD.txt from the tag message and INSTALL.txt) and uploads the zip and its info.json (size, SHA-256,
 longest path, notes) to the generic package registry of FevziVila/snowve-bingusslopification. It publishes the installer
-too if its $InstallerVersion is not there yet, and creates a release of the tag with links to both. The installer
+too if its $InstallerVersion is not there yet, and creates a release of the tag with links to both (or updates the
+release, if the tag was moved to a fixed commit and pushed again). The installer
 (MalrosInstaller.ps1) offers the builds that have a release, so deleting a release takes its build out of the installer.
 CI uploads with its job token; nobody needs a token of their own.
 """
@@ -112,26 +113,54 @@ def create_release(info, installer_version, installer_url, auth):
     """A release of the tag with the notes and links to the zip and the installer. The links have fixed paths, so
     .../-/releases/permalink/latest/downloads/Malros-Mod-Installer.zip (and .../Malros-Mod.zip) always give the files of
     the newest release. The installer reads the newest installer version from the URL of the first link."""
-    body = json.dumps({
+    links = [
+        {'name': 'Malros Mod Installer %s (recommended)' % installer_version, 'link_type': 'package', 'url': installer_url,
+         'direct_asset_path': '/Malros-Mod-Installer.zip'},
+        {'name': info['file'], 'link_type': 'package', 'url': package_url(MOD_PACKAGE, info['version'], info['file']),
+         'direct_asset_path': '/Malros-Mod.zip'},
+    ]
+    release = {
         'tag_name': info['version'],
         'name': 'Malros Mod ' + info['version'],
         'description': info['notes'] or info['version'],
-        'assets': {'links': [
-            {'name': 'Malros Mod Installer %s (recommended)' % installer_version, 'link_type': 'package', 'url': installer_url,
-             'direct_asset_path': '/Malros-Mod-Installer.zip'},
-            {'name': info['file'], 'link_type': 'package', 'url': package_url(MOD_PACKAGE, info['version'], info['file']),
-             'direct_asset_path': '/Malros-Mod.zip'},
-        ]},
-    }).encode('utf-8')
-    request = urllib.request.Request(PROJECT_API + '/releases', data=body, method='POST',
-                                     headers=dict(auth, **{'Content-Type': 'application/json'}))
+    }
     try:
-        with urllib.request.urlopen(request, timeout=60) as response:
-            response.read()
+        api('POST', '/releases', auth, dict(release, assets={'links': links}))
         print('Created the release ' + info['version'])
     except urllib.error.HTTPError as e:
-        # Without a release the installer does not offer the build.
-        sys.exit('No release created (%s %s): %s' % (e.code, e.reason, e.read().decode('utf-8', 'replace')[:300]))
+        if e.code != 409:
+            # Without a release the installer does not offer the build.
+            sys.exit('No release created (%s %s): %s' % (e.code, e.reason, e.read().decode('utf-8', 'replace')[:300]))
+        update_release(release, links, auth)
+
+
+def api(method, path, auth, data=None):
+    body = None if data is None else json.dumps(data).encode('utf-8')
+    request = urllib.request.Request(PROJECT_API + path, data=body, method=method,
+                                     headers=dict(auth, **{'Content-Type': 'application/json'}))
+    with urllib.request.urlopen(request, timeout=60) as response:
+        text = response.read().decode('utf-8')
+    return json.loads(text) if text.strip() else None
+
+
+def update_release(release, links, auth):
+    """The tag was moved to a fixed commit and published again: the release keeps its tag, gets the new notes, and its
+    links point to the files uploaded now (a newer installer, for example). The new zip and info.json have the same
+    names as the first ones; the package registry then serves the newest upload."""
+    tag = '/releases/' + urllib.parse.quote(release['tag_name'], safe='')
+    try:
+        api('PUT', tag, auth, {'name': release['name'], 'description': release['description']})
+        existing = api('GET', tag + '/assets/links', auth) or []
+        for link in links:
+            same = [l for l in existing if l.get('direct_asset_path') == link['direct_asset_path'] or l.get('name') == link['name']]
+            if same:
+                api('PUT', '%s/assets/links/%s' % (tag, same[0]['id']), auth, link)
+            else:
+                api('POST', tag + '/assets/links', auth, link)
+        print('Updated the existing release ' + release['tag_name'])
+    except urllib.error.HTTPError as e:
+        sys.exit('The release %s exists, but could not be updated (%s %s): %s. Edit its notes and links in GitLab '
+                 '(Deploy > Releases).' % (release['tag_name'], e.code, e.reason, e.read().decode('utf-8', 'replace')[:300]))
 
 
 def check_public(url):

@@ -14,9 +14,6 @@
   <Description>
 	<Value language="en_US">Multiplayer Modspack</Value>
   </Description>
-  <Gameplay>
-	<MapDirectory>Maps</MapDirectory>
-  </Gameplay>
   <UISkin name="Expansion2Primary" set="Expansion2" platform="Common">
 	<GameplaySkin>
 		<Directory>UI</Directory>
