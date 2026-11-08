@@ -73,6 +73,9 @@
     <LuaContext FileName="Assets/DLC/Expansion2/UI/InGame/Popups/ChooseAdmiralNewPort" ID="ChooseAdmiralNewPort" Hidden="True"/>
     <LuaContext FileName="Assets/DLC/Expansion2/UI/InGame/Popups/LeagueSplash" ID="LeagueSplash" Hidden="True"/>
 		<LuaContext FileName="Assets/UI/InGame/TopPanel" ID="TopPanel"/>
+		<Box ID="SkirmMourningBanner" Anchor="C,T" Offset="0,34" Size="200,26" Color="0,0,0,210" Hidden="True">
+			<Label ID="SkirmMourningText" Anchor="C,C" Font="TwCenMT18" FontStyle="Stroke" ColorSet="White_Black"/>
+		</Box>
 		<Stack Anchor="C,T" Size="Full,Full" StackGrowth="B" Padding="16" ID="AlertStack" Offset="0,129"/>
 		<LuaContext FileName="Assets/UI/InGame/Menus/GameMenu" ID="GameMenu" Hidden="True"/>
 		<LuaContext FileName="Assets/UI/InGame/PlayerChange" ID="PlayerChange" Hidden="True"/>

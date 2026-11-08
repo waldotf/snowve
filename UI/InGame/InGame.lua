@@ -36,6 +36,21 @@ local aWorkerSuggestHighlightPlots;
 local aFounderSuggestHighlightPlots;
 local bCityScreenOpen = false;
 
+-- Keep the status next to TopPanel so both the stock UI and EUI can supply their own panel.
+local function RefreshMourningBanner()
+	local player = Players[Game.GetActivePlayer()];
+	local turns = player and player.GetMourningTurns and player:GetMourningTurns() or 0;
+	local visible = turns > 0 and not bCityScreenOpen;
+	if visible then
+		Controls.SkirmMourningText:LocalizeAndSetText("TXT_KEY_KIM_MOURNING_BANNER", turns);
+	end
+	Controls.SkirmMourningBanner:SetHide(not visible);
+end
+
+Events.SequenceGameInitComplete.Add(RefreshMourningBanner);
+Events.SerialEventGameDataDirty.Add(RefreshMourningBanner);
+Events.GameplaySetActivePlayer.Add(RefreshMourningBanner);
+
 local genericUnitHexBorder = "GUHB";
 local pathBorderStyle = "MovementRangeBorder";
 local attackPathBorderStyle = "AMRBorder"; -- attack move
@@ -376,6 +391,7 @@ function OnEnterCityScreen()
 	end
 	
 	bCityScreenOpen = true;
+	RefreshMourningBanner();
 	
 	--UI.LookAt(lastCityEntered:Plot(), 1);
 	
@@ -433,6 +449,7 @@ function OnExitCityScreen()
 	UI.ClearSelectedCities();
 	lastCityEntered = nil;
 	bCityScreenOpen = false;
+	RefreshMourningBanner();
 	
 	UI.SetDirty(InterfaceDirtyBits.GameData_DIRTY_BIT, true);
 end
