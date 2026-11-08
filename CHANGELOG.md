@@ -2,10 +2,17 @@
 
 ## Unreleased
 
+Not yet tested in a live game.
+
 ### Skyrim
 
 - Sovngarde: units trained in its city now actually get the Sovngarde promotion, so they give Faith when killed. Before, the promotion was never granted because no unit types were allowed to receive it.
 - Dovahkiin: the combat preview no longer lists the enemy's Hills, Mountain or feature defense as a Terrain modifier. The combat itself already ignored it.
+
+### Social policies
+
+- Art of War – Epic Training: Newly trained units get +7 XP for every Great Work in their city (was +5).
+- Feudalism – Landed Knights: +15% Production when building Mounted and Armored units.
 
 ## 8.5.3-B3.7.2
 
