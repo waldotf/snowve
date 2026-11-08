@@ -146563,7 +146563,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_CIV_ASSASSIN_ADJECTIVE"><Text>Assassin</Text></Replace>
   <Replace Tag="TXT_KEY_LEADER_ASSASSIN_EZIO"><Text>Ezio Auditore</Text></Replace>
   <Replace Tag="TXT_KEY_TRAIT_ASSASSIN_SHORT"><Text>Behind Enemy Lines</Text></Replace>
-  <Replace Tag="TXT_KEY_TRAIT_ASSASSIN"><Text>From turn 10, every 5 turns you get spy vision of a random city of a civilization you are at war with, until your next turn. You must open it once before ending your turn.</Text></Replace>
+  <Replace Tag="TXT_KEY_TRAIT_ASSASSIN"><Text>From turn 10, every 5 turns you get spy vision of a random city of a civilization you are at war with, until your next turn.</Text></Replace>
   <Replace Tag="TXT_KEY_UNIT_ASSASSIN_ASSASSIN"><Text>Assassin</Text></Replace>
   <Replace Tag="TXT_KEY_UNIT_HELP_ASSASSIN_ASSASSIN"><Text>33% more melee damage against Ancient and Classical Era units. Costs 33 [ICON_PRODUCTION] Production.</Text></Replace>
   <Replace Tag="TXT_KEY_UNIT_ASSASSIN_ASSASSIN_STRATEGY"><Text>Replaces the Scout. 33% more melee damage against Ancient and Classical Era units.</Text></Replace>
