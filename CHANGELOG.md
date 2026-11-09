@@ -7,6 +7,7 @@ Not yet tested in a live game.
 ### Social policies
 
 - Art of War – Epic Training: Newly trained units get +8 XP for every Great Work in their city (was +7).
+- Art of War finisher: the free Military Academy goes to your first 3 cities only (was all cities). Works like Tradition's free Aqueducts: the first 3 cities in your city list when you finish the tree, and if you have fewer, your next founded cities (not conquered ones) until there are 3. A Military Academy already built in one of those cities is sold for the usual sell refund. DLL: new `Policies` column `FreeBuildingNumCities` limits `FreeBuildingAllCities` to that many cities.
 - Commerce: Workers bought with Gold get a 70% discount (was 60%). They cost 50 Gold on Quick, 40 with Silk Road.
 - Tradition – Aristocracy: +25% Production towards World Wonders as well (National Wonders stay at +25%). Added as a production modifier per wonder class for all 52 World Wonders. A World Wonder added later needs its own row.
 

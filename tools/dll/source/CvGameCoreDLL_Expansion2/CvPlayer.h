@@ -1491,6 +1491,9 @@ public:
 	int getFreeCapitalBuildingCount(BuildingTypes eIndex) const;
 	bool isCapitalBuildingFree(BuildingTypes eIndex) const;
 	void changeFreeCapitalBuildingCount(BuildingTypes eIndex, int iChange);
+	int GetNumCitiesFreePolicyBuilding(BuildingTypes eIndex) const;
+	void ChangeNumCitiesFreePolicyBuilding(BuildingTypes eIndex, int iChange);
+	void GivePolicyFreeBuilding(CvCity* pCity, BuildingTypes eBuilding, bool bExistingCity);
 	void DoRefreshPolicyFreeCapitalBuildings(CvCity* pOldCapital, CvCity* pNewCapital);
 	void SetPolicyFreeCapitalBuildingInCity(CvCity* pCity, BuildingTypes eBuilding, bool bAdd);
 #if defined(SKIRM_TRAIT_CAPITAL_BUILDING)
@@ -2454,6 +2457,7 @@ protected:
 	FAutoVariable<std::vector<int>, CvPlayer> m_paiFreeBuildingCount;
 #ifdef SKIRM_POLICY_BUILDING
 	FAutoVariable<std::vector<int>, CvPlayer> m_paiFreeCapitalBuildingCount;
+	FAutoVariable<std::vector<int>, CvPlayer> m_paiNumCitiesFreePolicyBuilding;
 #endif
 	FAutoVariable<std::vector<int>, CvPlayer> m_paiFreePromotionCount;
 	FAutoVariable<std::vector<int>, CvPlayer> m_paiUnitCombatProductionModifiers;

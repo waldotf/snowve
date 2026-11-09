@@ -408,6 +408,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_piFlavorValue(NULL),
 #ifdef SKIRM_POLICY_BUILDING
 	m_eFreeBuildingAllCities(NO_BUILDING),
+	m_iFreeBuildingNumCities(0),
 	m_eFreeBuildingCapital(NO_BUILDING),
 #endif
 #ifdef SKIRM_POLICY_TECH
@@ -850,6 +851,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	{
 		m_eFreeBuildingAllCities = (BuildingTypes)GC.getInfoTypeForString(szFreeBuildingAllCities, true);
 	}
+	m_iFreeBuildingNumCities = kResults.GetInt("FreeBuildingNumCities");
 	m_eFreeBuildingCapital = NO_BUILDING;
 	const char* szFreeBuildingCapital = kResults.GetText("FreeBuildingCapital");
 	if(szFreeBuildingCapital)
@@ -3034,6 +3036,11 @@ BuildingTypes CvPolicyEntry::GetFreeBuildingOnConquest() const
 BuildingTypes CvPolicyEntry::GetFreeBuildingAllCities() const
 {
 	return m_eFreeBuildingAllCities;
+}
+
+int CvPolicyEntry::GetFreeBuildingNumCities() const
+{
+	return m_iFreeBuildingNumCities;
 }
 
 BuildingTypes CvPolicyEntry::GetFreeBuildingCapital() const
