@@ -116142,6 +116142,26 @@
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<Row>
+			<ID>38</ID>
+			<Type>GAMEOPTION_AI_NO_VOTE</Type>
+			<Description>TXT_KEY_GAME_OPTION_AI_NO_VOTE</Description>
+			<Help>TXT_KEY_GAME_OPTION_AI_NO_VOTE_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>40</ID>
+			<Type>GAMEOPTION_AI_HANDICAP_START</Type>
+			<Description>TXT_KEY_GAME_OPTION_AI_HANDICAP_START</Description>
+			<Help>TXT_KEY_GAME_OPTION_AI_HANDICAP_START_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 
 
 	</GameOptions> 

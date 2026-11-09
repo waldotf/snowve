@@ -140,7 +140,7 @@ void CvUnitMission::PushMission(UnitHandle hUnit, MissionTypes eMission, int iDa
 #ifndef SKIRM_OPTIMIZATIONS_3
 				if (GET_PLAYER(hUnit->getOwner()).IsPlotUnderImmediateThreat(*(hUnit->plot())))
 #else
-				if (!SKIRM_MP_HUMAN_ONLY_MATCH() && GET_PLAYER(hUnit->getOwner()).IsPlotUnderImmediateThreat(*(hUnit->plot())))
+				if (!(CvPreGame::isHuman(hUnit->getOwner()) && SKIRM_MP_HUMAN_ONLY_MATCH()) && GET_PLAYER(hUnit->getOwner()).IsPlotUnderImmediateThreat(*(hUnit->plot())))
 #endif
 				{
 					if(hUnit->plot()->getNumDefenders(hUnit->getOwner()) <= 0)

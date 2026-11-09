@@ -54882,6 +54882,26 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 				AI players cannot build world projects or wonders.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_NO_VOTE">
+			<Text>
+				AI Cannot Vote In Congress
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_NO_VOTE_HELP">
+			<Text>
+				AI players cannot vote on World Congress resolutions. They can still propose resolutions.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_HANDICAP_START">
+			<Text>
+				No AI Start Advantage
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AI_HANDICAP_START_HELP">
+			<Text>
+				AI players do not start the game with extra Units and Technologies.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_ALLOW_EXTRA_RELIGIONS"> 
 			<Text>
 				[COLOR_POSITIVE_TEXT]All Players Can Found Religions[ENDCOLOR]
