@@ -476,9 +476,10 @@ function AddSmallButtonsToTechButton( thisTechButtonInstance, tech, maxSmallButt
 		end
 	end
 
-	-- projects unlocked by this tech
+	-- projects unlocked by this tech (Sim City builds Rocket Scientists instead of the Apollo Program)
+	local hiddenProject = validUnitBuilds.UNITCLASS_SETTLER == "UNIT_SIMCITY_CITY_FOUNDER" and "PROJECT_APOLLO_PROGRAM" or "PROJECT_SIMCITY_ROCKET_SCIENTISTS"
 	for row in GameInfo.Projects( thisTechPrereq ) do
-		if not addSmallArtButton( AdjustArtOnGrantedProjectButton, row ) then
+		if row.Type ~= hiddenProject and not addSmallArtButton( AdjustArtOnGrantedProjectButton, row ) then
 			break
 		end
 	end

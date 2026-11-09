@@ -1,38 +1,13 @@
-Malros Mod 8.5.3-B3.7
-=====================
+Malros Mod 8.5.3-B3.7.2
+=======================
 
-Replaces the first 8.5.3-B3.7 build. Everyone must reinstall: the DLL differs under the same version name.
+New since 8.5.3-B3.7.1
 
-New since 8.5.3-B3.6
+Not yet tested in a live game. Everyone must reinstall this build and start a new game.
 
-Assassin's Creed (Ezio Auditore), B tier
-- Behind Enemy Lines: from turn 10, every 5 turns you see around a random city of a civilization you are at war with, until your next turn.
-- Assassin (replaces the Scout): 33% more damage in melee combat against Ancient and Classical Era units.
-- Stonemason's Temple (replaces the Temple): +3 Faith; units trained there get +5% Combat Strength next to your Assassins.
-- Own painted art; city art and music come from Venice.
-
-Sim City (the Mayor), A tier
-- Simming to Space: while not at war with any civilization or city-state, +100% Food and +100% Production in all cities (barbarians do not count). +1 Science in each city for every building and wonder in it.
-- City Founder (replaces the Settler): each city it founds, including the capital, gives +10 Gold and +10 Golden Age points.
-- Rocket Scientists (replaces the Apollo Program): 375 Production instead of 750, unlocks the spaceship parts and gives +15% Science in all Sim City cities.
-
-Player Indicators
-- Press G to mark tiles for teammates, hold G and drag to draw arrows. The hex grid toggle moves to Ctrl+G. A panel top left shows and clears the marks. Up to 40 city spot marks per player.
-
-Balance
-- Liberty finisher: +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels. National Wonders stay at +20%.
-- Commerce finisher: Markets, Banks and Stock Exchanges each give +5 Gold and +5 Science. The Gold-to-Science conversion is removed.
-- Houses of Worship: Art, Music and Drama Houses cost 80 Faith on Quick (was 100).
-
-Art and fixes
-- New Call of Duty artwork and new Pokemon art in the civ colors. Dante, Artillery and KnightKitten are removed from the menu backgrounds.
-- Minecraft no longer replaces the notification panel, so EUI's diplomacy panel works again.
-- Special characters such as umlauts display correctly again in about 580 game texts (garbled since B3.4).
-
-Validation and use
-- New DLL for Assassin's Creed and Sim City. XML well-formedness checked; no Lua syntax check or native tests were run for this build.
-- Not yet tested in a live game or human multiplayer. Start a new game; all multiplayer players must use the complete same build.
-- No local recorder or Quebec gameplay changes are included.
+Sim City
+- Rocket Scientists now appears with its icon among Sim City's uniques when choosing a civilization, on the loading screen and in the Civilopedia.
+- With EUI, the spaceship parts' tooltip names Rocket Scientists as the requirement for Sim City.
 
 Install
 - Easiest: the Malros Mod Installer (Malros-Mod-Installer.zip) installs this
@@ -47,4 +22,4 @@ Install
   (leave the ModUserData folder next to it alone). Civ V rebuilds the cache on
   the next start, which takes a bit longer. With an old cache the game can fail
   to load.
-- Everyone in a game needs this build. The lobby title shows "Malros Mod 8.5.3-B3.7".
+- Everyone in a game needs this build. The lobby title shows "Malros Mod 8.5.3-B3.7.2".

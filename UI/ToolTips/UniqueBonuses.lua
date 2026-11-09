@@ -30,6 +30,9 @@ local GetHelpTextForImprovement = EUI.GetHelpTextForImprovement
 local defaultErrorTextureSheet = "IconFrame64.dds";
 local nullOffset = Vector2( 0, 0 );
 
+-- A unique project replaces a normal project in native code, there is no override table for it.
+local uniqueProjects = { CIVILIZATION_SIMCITY = "PROJECT_SIMCITY_ROCKET_SCIENTISTS" };
+
 questionOffset, questionTextureSheet = IconLookup( 23, 64, "CIV_COLOR_ATLAS" );
 unknownString = Locale.ConvertTextKey( "TXT_KEY_MISC_UNKNOWN" );
 
@@ -117,6 +120,32 @@ function AdjustArtOnUniqueImprovementButton( thisButton, thisFrame, thisImprovme
 end
 
 ------------------------------------------------------------------
+------------------------------------------------------------------
+local function AdjustArtOnUniqueProjectButton( thisButton, thisFrame, thisProjectInfo, textureSize )
+	if thisButton then
+		local ok, tip = pcall( EUI.GetHelpTextForProject, thisProjectInfo.ID, true );
+		if ok and tip then
+			thisButton:SetToolTipString( tip );
+		else
+			thisButton:LocalizeAndSetToolTip( thisProjectInfo.Description );
+		end
+		if thisButton.RegisterCallback then
+			thisButton:RegisterCallback( Mouse.eRClick, function() Events.SearchForPediaEntry(thisProjectInfo.Description) end );
+		end
+
+		local textureOffset, textureSheet = IconLookup( thisProjectInfo.PortraitIndex, textureSize, thisProjectInfo.IconAtlas );
+		if textureOffset == nil then
+			textureSheet = defaultErrorTextureSheet;
+			textureOffset = nullOffset;
+		end
+		thisButton:SetTexture( textureSheet );
+		thisButton:SetTextureOffset( textureOffset );
+		thisButton:SetHide( false );
+		thisFrame:SetHide( false );
+	end
+end
+
+------------------------------------------------------------------
 -- Developer Note:
 -- The argument noTooltip is an additional argument to specify no tooltip should be used.
 -- This is an additional argument instead of modifying extendedTooltip so that pre-existing calls
@@ -149,6 +178,12 @@ function PopulateUniqueBonuses( controlTable, civ, _, extendedTooltip, noTooltip
 		for row in DB.Query([[SELECT ID, Description, PortraitIndex, IconAtlas from Improvements where CivilizationType = ?]], civ.Type) do
 			AdjustArtOnUniqueImprovementButton( button, buttonFrame, row, textureSize, extendedTooltip, noTooltip);
 			button, buttonFrame = coroutine.yield(row.Description);
+		end
+
+		local project = GameInfo.Projects[ uniqueProjects[civ.Type] or "" ];
+		if project then
+			AdjustArtOnUniqueProjectButton( button, buttonFrame, project, textureSize );
+			button, buttonFrame = coroutine.yield(project.Description);
 		end
 	end
 
@@ -222,6 +257,14 @@ function PopulateUniqueBonuses_CreateCached()
 					end);
 				end
 			end
+		end
+
+		local project = GameInfo.Projects[ uniqueProjects[civType] or "" ];
+		if project and #buttonFuncs < maxSmallButtons then
+			table_insert(buttonFuncs, function(button, buttonFrame)
+				AdjustArtOnUniqueProjectButton( button, buttonFrame, project, textureSize );
+				return project.Description;
+			end);
 		end
 
 		for buttonNum = 1, maxSmallButtons, 1 do

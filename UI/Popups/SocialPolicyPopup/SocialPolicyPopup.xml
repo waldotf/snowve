@@ -555,9 +555,6 @@
 			<GridButton Anchor="L,B" Style="SmallButton" Size="150,32" Offset="32,44" StateOffsetIncrement="0,0" ID="CloseButton">
 				<Label Anchor="C,C" Offset="0,0" String="TXT_KEY_CLOSE" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
 			</GridButton>
-			<GridButton Anchor="L,B" Style="SmallButton" Size="250,32" Offset="190,44" StateOffsetIncrement="0,0" ID="GoldScienceConvertButton">
-				<Label Anchor="C,C" Offset="0,0" String="TXT_KEY_SKIRM_GOLD_SCIENCE_BUTTON" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
-			</GridButton>
 		</Grid>
 	</Box>
 	<!-- Confirmation Popup -->

@@ -13,7 +13,7 @@ include( "Bombardment");
 -------------------------------------------------
 function OutputVersionChecker()
 if Game.IsNetworkMultiPlayer() then
-    local message = "[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B3.7[ENDCOLOR]"
+    local message = "[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B3.7.2[ENDCOLOR]"
     Network.SendChat(message)  
 end
 end
@@ -480,6 +480,15 @@ function SkirmOnSetPopulation( x, y, oldPop, newPop )
 	end
 end
 GameEvents.SetPopulation.Add( SkirmOnSetPopulation );
+
+-- Assassin's Creed, Behind Enemy Lines: the DLL fires this when its notification is clicked. Lives here because
+-- alternative interfaces such as EUI replace CityBannerManager, not InGame.
+GameEvents.SkirmAssassinOpenCity.Add( function( iX, iY )
+	local pPlot = Map.GetPlot( iX, iY );
+	if pPlot ~= nil and pPlot:GetPlotCity() ~= nil then
+		UI.DoSelectCityAtPlot( pPlot );
+	end
+end );
 
 ----------------------------------------------------------------        
 -- Allow Lua to do any post and pre-processing of the InterfaceMode change
@@ -1308,7 +1317,6 @@ for addin in Modding.GetActivatedModEntryPoints("InGameUIAddin") do
 	
 	table.insert(g_uiAddins, ContextPtr:LoadNewContext(path));
 end
-ContextPtr:LoadNewContext("GoldScienceConvertPopup")
 ContextPtr:LoadNewContext("ConcedeConfirmPopup")
 ContextPtr:LoadNewContext("ConcedeChooseWinnerPopup")
 ContextPtr:LoadNewContext("SkirmAutoPromoPopup")
@@ -1329,12 +1337,11 @@ ContextPtr:LoadNewContext("SkirmMinecraft")
 ContextPtr:LoadNewContext("SkirmMinecraftPopup")
 ContextPtr:LoadNewContext("SkirmBingus")
 ContextPtr:LoadNewContext("SkirmPokemon")
-ContextPtr:LoadNewContext("SkirmSettlePlans")
 ContextPtr:LoadNewContext("SkirmWallachia")
 ContextPtr:LoadNewContext("SkirmCod")
 ContextPtr:LoadNewContext("revealsides")
 Events.SequenceGameInitComplete.Add(function()
 	if not Game.GetNativeCivRulesVersion or Game.GetNativeCivRulesVersion() ~= 1 or not Game.GetNativeCreativeNotificationType then
-		Events.GameplayAlertMessage("[COLOR_NEGATIVE_TEXT]Malros 8.5.3-B3.7: wrong DLL installed. Use the DLL supplied with this test build.[ENDCOLOR]");
+		Events.GameplayAlertMessage("[COLOR_NEGATIVE_TEXT]Malros 8.5.3-B3.7.2: wrong DLL installed. Use the DLL supplied with this test build.[ENDCOLOR]");
 	end
 end);

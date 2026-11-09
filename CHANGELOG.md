@@ -1,6 +1,40 @@
 # Changelog
 
-## Unreleased
+## 8.5.3-B3.7.2
+
+Not yet tested in a live game. Everyone must reinstall this build and start a new game.
+
+### Sim City
+
+- Rocket Scientists now appears with its icon among Sim City's uniques when choosing a civilization, on the loading screen and in the Civilopedia.
+- With EUI, the spaceship parts' tooltip names Rocket Scientists as the requirement for Sim City.
+
+## 8.5.3-B3.7.1
+
+Fix for 8.5.3-B3.7. Not yet tested in a live game. Everyone must reinstall this build and start a new game.
+
+### Sim City
+
+- New leader: Cirria, First Citizen of Sim City.
+- Rocket Scientists no longer also completes the Apollo Program.
+- A team can complete only one of the two, once. Neither can be started while a teammate is building the other.
+- The victory screen counts Rocket Scientists as the Apollo Program.
+- Rocket Scientists has a new icon.
+- At Rocketry, the tech tree shows only the project your civilization can build.
+
+### Assassin's Creed
+
+- Behind Enemy Lines: a notification now opens the revealed city. You must open it once before ending your turn and can reopen it until your next turn. Previously, opening the city was optional and worked through its banner.
+
+### Bingus
+
+- Bingus is now named Bingus Empire. The leader is still Bingus.
+
+### Interface
+
+- The mod works with EUI again: city banners no longer break the interface.
+- City marks and arrows no longer cover unit flags, city banners, panels, chat or popups.
+- Removed the leftover Gold-to-Science button from the policy screen.
 
 ## 8.5.3-B3.7
 

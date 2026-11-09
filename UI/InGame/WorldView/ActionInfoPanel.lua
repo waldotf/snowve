@@ -449,6 +449,15 @@ function OnEndTurnDirty()
 		if Game.GetNativeCreativeNotificationType and SkirmMinecraft.IsMinecraft(creativePlayer) and SkirmMinecraft.IsPending(creativePlayer) then
 			strEndTurnMessage = Locale.ConvertTextKey("TXT_KEY_TRAIT_MINECRAFT_SHORT");
 			strButtonToolTip = Locale.ConvertTextKey("TXT_KEY_SKIRM_MINECRAFT_NOTIFICATION");
+		elseif creativePlayer:GetCivilizationType() == GameInfoTypes.CIVILIZATION_ASSASSIN then
+			-- Behind Enemy Lines blocks through this channel too; its notification carries the texts
+			local blockingNotificationIndex = creativePlayer:GetEndTurnBlockingNotificationIndex();
+			for i = 0, creativePlayer:GetNumNotifications() - 1 do
+				if creativePlayer:GetNotificationIndex(i) == blockingNotificationIndex then
+					strEndTurnMessage = creativePlayer:GetNotificationSummaryStr(i);
+					strButtonToolTip = creativePlayer:GetNotificationStr(i);
+				end
+			end
 		else
 			strEndTurnMessage = Locale.ConvertTextKey("TXT_KEY_NOTIFICATION_MAYA_LONG_COUNT");
 			strButtonToolTip = Locale.ConvertTextKey("TXT_KEY_NOTIFICATION_MAYA_LONG_COUNT_TT");
