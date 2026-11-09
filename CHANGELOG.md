@@ -4,6 +4,13 @@
 
 Not yet tested in a live game.
 
+### AI options
+
+- These game options now work; before, the DLL ignored them: AI Cannot Build Settlers, AI Cannot Build World Wonders, AI Cannot Spread Religion to Humans, AI Always Accepts White Peace.
+- New game options: AI Cannot Vote In Congress, and No AI Start Advantage (AI players start without extra Units and Technologies; later start eras still give everyone their extra starting Units).
+- In network multiplayer, AI Workers again react to immediate threats when they start a build. Before, this check was skipped for every player; it now stays skipped for human players only.
+- Barbarians and City-States are unchanged: they stay inactive in network multiplayer, and the option AI Cannot Spread Religion to City-States was not added.
+
 ### Social policies
 
 - Art of War – Epic Training: Newly trained units get +8 XP for every Great Work in their city (was +7).

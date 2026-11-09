@@ -394,11 +394,19 @@
 #define NQ_PATRONAGE_GREAT_PEOPLE_FIX
 
 // GAME OPTION: AI's can't vote in the World Congress
-//#define NQ_AI_NO_VOTE
+#define NQ_AI_NO_VOTE
 // GAME OPTION: AI's don't start with more units and techs than the players.
-//#define NQ_AI_HANDICAP_START
+#define NQ_AI_HANDICAP_START
 // GAME OPTIONS: AI CANNOT Spread minor (city-state
 //#define NQ_AI_GIMP_NO_MINOR_SPREAD
+// GAME OPTION: AI players will no longer spread their religion to human players' cities
+#define NQM_AI_GIMP_NO_RELIGION_SPREAD
+// GAME OPTION: AI players will no longer attempt to build any world wonders or world projects
+#define NQM_AI_GIMP_NO_WORLD_WONDERS
+// GAME OPTION: AI players will always accept white peace offered by human players
+#define NQM_AI_GIMP_ALWAYS_WHITE_PEACE
+// GAME OPTION: AI players will not build units that can settle
+#define NQM_AI_GIMP_NO_BUILDING_SETTLERS
 
 // Resource production similar to Marble additions for v28 -- From Community Patch DLL
 
