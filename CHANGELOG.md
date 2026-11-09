@@ -23,6 +23,10 @@ Not yet tested in a live game.
 - Forbidden Palace: costs 400 Production (was 600). +1 Production from every Workshop, Windmill and Factory in all cities (was +50% Production towards building them). Unique replacements of these buildings count too. The old bonus came at Chemistry, when most Workshops and Windmills were already built, and did nothing once the Factories stood.
 - Terracotta Army: only land units trained in its city are duplicated. Units bought there with Gold or Faith no longer get a copy. The copy of a bought unit could move and attack on the turn it was bought, Faith purchases skipped the +80% cost, and Gold purchases came out about 22% cheaper per unit. DLL: the duplicate code is gone from the Gold and Faith purchase paths in `CvCity::Purchase`; trained units are unchanged.
 
+### North Korea
+
+- Moves from A tier to D tier in the lobby's tier list.
+
 ## 8.5.3-B3.8
 
 Not yet tested in a live game. Everyone must reinstall this build and start a new game.
