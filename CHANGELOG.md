@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 8.5.3-B3.9
 
-Not yet tested in a live game.
+Not yet tested in a live game. Everyone must reinstall this build and start a new game.
 
 ### AI options
 
@@ -26,6 +26,10 @@ Not yet tested in a live game.
 ### North Korea
 
 - Moves from A tier to D tier in the lobby's tier list.
+
+### Installer 1.2
+
+- A copy of the Defiance Map Pack with the same map scripts as the build (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps, under any folder name, such as Defiance Map Pack v2.0.2-test) is left as it is, and the pack is not copied again. Only other copies, which are older versions, go to MalrosMapsBackup. Before, every copy went there, and a copy under another folder name was replaced by Defiance Map Pack v2.0.2. The installer keeps the version number 1.2; download it again.
 
 ## 8.5.3-B3.8
 
@@ -59,7 +63,7 @@ Not yet tested in a live game. Everyone must reinstall this build and start a ne
 
 ### Installer 1.2
 
-- Copies the Defiance Map Pack from the build to Assets\Maps, unless a copy with the same map scripts is there already (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps, under any folder name, such as Defiance Map Pack v2.0.2-test): that copy is left as it is. Other copies of the map pack are older versions and go to MalrosMapsBackup next to the Documents Maps folder; a pack folder left with only its readme goes there too. The final message says where the maps are and where the old files went.
+- Copies the Defiance Map Pack from the build to Assets\Maps. Older copies of the map pack (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps) go to MalrosMapsBackup next to the Documents Maps folder first; a pack folder left with only its readme goes there too. The final message says where the maps are and where the old files went.
 - Clearer window in three steps. The main button says Install, Update to or Reinstall, depending on the installed build, and a line below it says what will happen.
 - A download can be cancelled. If Civilization V is still running, the installer asks to close it and retry instead of stopping.
 - After installing, it offers to start Civilization V. The log is hidden behind "Show details" and opens by itself on an error.
