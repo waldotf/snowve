@@ -2433,6 +2433,12 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 				return false;
 			}
 
+			// A pillaged Route has to be repaired before any Route (Road or Railroad) is built here
+			if(IsRoutePillaged())
+			{
+				return false;
+			}
+
 			CvRouteInfo* pkPlotRoute = GC.getRouteInfo(getRouteType());
 			CvRouteInfo* pkBuildRoute = GC.getRouteInfo(eRoute);
 			if(pkPlotRoute && pkBuildRoute)
@@ -2440,10 +2446,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 				// Can't build an older, less useful Route over the top of an existing one
 				if(pkPlotRoute->getValue() >= pkBuildRoute->getValue())
 				{
-					if(!IsRoutePillaged())
-					{
-						return false;
-					}
+					return false;
 				}
 			}
 		}
@@ -2499,32 +2502,15 @@ int CvPlot::getBuildTime(BuildTypes eBuild, PlayerTypes ePlayer) const
 		}
 	}
 
-	// Repair is either 3 turns or the original build time, whichever is shorter
+	// Repair takes BUILD_REPAIR's Time as it stands, on every tile, game speed and start era: no
+	// feature, terrain, speed or era scaling, and no shortcut to a cheaper route's build time
+	// (that made repairs on a Railroad 1 turn on Quick). Time 250 is 2 turns for a Worker with
+	// no speed bonus (100 on the turn it is ordered, then 100 at the start of each turn: done at
+	// the start of the second) and 1 turn with any bonus, the smallest being +25% (125 + 125).
 	if(GC.getBuildInfo(eBuild)->isRepair())
 	{
-		RouteTypes eRoute = getRouteType();
-
-		if(eRoute != NO_ROUTE)
-		{
-			for(int iBuildLoop = 0; iBuildLoop < GC.getNumBuildInfos(); iBuildLoop++)
-			{
-				CvBuildInfo* pkBuildInfo = GC.getBuildInfo((BuildTypes) iBuildLoop);
-				if(!pkBuildInfo)
-				{
-					continue;
-				}
-
-				if(pkBuildInfo->getRoute() == eRoute)
-				{
-					if(pkBuildInfo->getTime() < iTime)
-					{
-						iTime = pkBuildInfo->getTime();
-					}
-				}
-			}
-		}
+		return iTime;
 	}
-	// End Repair time mod
 
 	if(getFeatureType() != NO_FEATURE)
 	{
