@@ -128845,7 +128845,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TERRA_COTTA_ARMY_HELP"> 
 			<Text>
-				Lands units trained in this city cost an extra 80% base [ICON_PRODUCTION] Production. Gain a duplicate unit upon the completion of a land unit.
+				Land units trained in this city cost an extra 80% base [ICON_PRODUCTION] Production. Gain a duplicate unit upon the completion of a land unit (not when bought).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEXCOTZINGO_DESC"> 

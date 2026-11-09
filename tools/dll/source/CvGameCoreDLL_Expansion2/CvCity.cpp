@@ -17696,32 +17696,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 					pUnit->setMoves(0);
 				}
 
-				//Skirm Terracotta
-				CvUnitEntry* pkPurchasedUnitInfo = GC.getUnitInfo(eUnitType);
-				UnitCombatTypes ePurchasedUnitCombat = (UnitCombatTypes)pkPurchasedUnitInfo->GetUnitCombatType();
-				if (ePurchasedUnitCombat != NO_UNITCOMBAT)
-				{
-					int iTotalExtraProduction = 0;
-
-					for (int iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-					{
-						const BuildingTypes eBuilding = static_cast<BuildingTypes>(iBuildingLoop);
-
-						if (GetCityBuildings()->GetNumActiveBuilding(eBuilding) > 0)
-						{
-							CvBuildingEntry* pkBuilding = GC.getBuildingInfo(eBuilding);
-							if (pkBuilding)
-							{
-								iTotalExtraProduction += pkBuilding->GetUnitCombatExtraProduction((int)ePurchasedUnitCombat);
-							}
-						}
-					}
-
-					for (int i = 0; i < iTotalExtraProduction; i++)
-					{
-						CreateUnit(eUnitType, NO_UNITAI, true);
-					}
-				}
+				// Skirm Terracotta: units bought with gold are not duplicated, only trained ones (see ORDER_TRAIN).
 
 				ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 				if (pkScriptSystem) 
@@ -17812,32 +17787,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			CvUnit* pUnit = kPlayer.getUnit(iResult);
 			pUnit->setMoves(0);
 
-			//Skirm Terracotta
-			CvUnitEntry* pkPurchasedUnitInfo = GC.getUnitInfo(eUnitType);
-			UnitCombatTypes ePurchasedUnitCombat = (UnitCombatTypes)pkPurchasedUnitInfo->GetUnitCombatType();
-			if (ePurchasedUnitCombat != NO_UNITCOMBAT)
-			{
-				int iTotalExtraProduction = 0;
-
-				for (int iBuildingLoop = 0; iBuildingLoop < GC.getNumBuildingInfos(); iBuildingLoop++)
-				{
-					const BuildingTypes eBuilding = static_cast<BuildingTypes>(iBuildingLoop);
-
-					if (GetCityBuildings()->GetNumActiveBuilding(eBuilding) > 0)
-					{
-						CvBuildingEntry* pkBuilding = GC.getBuildingInfo(eBuilding);
-						if (pkBuilding)
-						{
-							iTotalExtraProduction += pkBuilding->GetUnitCombatExtraProduction((int)ePurchasedUnitCombat);
-						}
-					}
-				}
-
-				for (int i = 0; i < iTotalExtraProduction; i++)
-				{
-					CreateUnit(eUnitType);
-				}
-			}
+			// Skirm Terracotta: units bought with faith are not duplicated, only trained ones (see ORDER_TRAIN).
 
 			ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 			if (pkScriptSystem) 
