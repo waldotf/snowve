@@ -1,8 +1,8 @@
 # Malros Mod Installer. Start it with "Install Malros Mod.cmd" next to this file.
 # Lists the releases of the GitLab project (publish.py creates one for every build; its zip and info.json are in the
 # package registry), downloads the chosen build, moves older copies of the package out of Assets\DLC, installs the new
-# folder, copies the Defiance Map Pack from its Maps folder to Assets\Maps after moving older copies of the map scripts
-# to a backup, clears the game cache and downloads the lobby ratings (UpdateRatings.ps1).
+# folder, copies the Defiance Map Pack from its Maps folder to Assets\Maps unless the same maps are there already (older
+# copies of the map scripts go to a backup), clears the game cache and downloads the lobby ratings (UpdateRatings.ps1).
 # Windows PowerShell 5.1 (Windows 10 and 11) with Windows Forms. Keep this file ASCII: PowerShell 5.1 reads scripts
 # without a byte order mark as ANSI.
 $ErrorActionPreference = 'Stop'
@@ -169,9 +169,10 @@ function Start-Game {
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Maps. The Defiance Map Pack comes with the build, in its Maps folder, and is copied to Assets\Maps like a downloaded
-# map pack (the game does not list map scripts from a DLC folder). Players used to copy older versions to Assets\Maps or
-# Documents\...\Maps. The scripts include each other by file name, so such an older copy could be loaded instead: every
-# .lua file there with one of the build's map file names goes to MalrosMapsBackup next to Documents\...\Maps.
+# map pack (the game does not list map scripts from a DLC folder). Players may have a copy already, in Assets\Maps or
+# Documents\...\Maps, under any folder name. A copy with the same map scripts as the build stays as it is. Any other
+# copy is an older version: the scripts include each other by file name, so it could be loaded instead. Its files go
+# to MalrosMapsBackup next to Documents\...\Maps, and the build's pack is installed unless a matching copy is left.
 
 function Remove-EmptyFolders([string]$Dir, [string]$Root) {
     while ($Dir -and $Dir.Length -gt $Root.Length -and $Dir.StartsWith($Root, [StringComparison]::OrdinalIgnoreCase) -and
@@ -181,81 +182,114 @@ function Remove-EmptyFolders([string]$Dir, [string]$Root) {
     }
 }
 
-# Returns the number of files moved to the backup.
-function Move-OldMapCopies([string]$BuildMaps, [string]$Civ) {
-    $names = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
-    foreach ($f in Get-ChildItem -LiteralPath $BuildMaps -Recurse -File -Filter '*.lua') { [void]$names.Add($f.Name) }
-    if ($names.Count -eq 0) { return 0 }
+# A map script's text without carriage returns, so a copy that only differs in line endings counts as the same.
+function Get-MapScriptText([string]$Path) {
+    return [IO.File]::ReadAllText($Path).Replace("`r", '')
+}
 
+# Moves a file to the map backup, keeping its path below the map folder it was in.
+function Move-ToMapsBackup([string]$File, $Pack) {
+    $backupFile = Join-Path (Join-Path $MapsBackupFolder $Pack.Label) $File.Substring($Pack.Root.Length).TrimStart('\')
+    [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($backupFile)) | Out-Null
+    # File.Move also works across drives.
+    [IO.File]::Move($File, $backupFile)
+    Remove-EmptyFolders ([IO.Path]::GetDirectoryName($File)) $Pack.Root
+}
+
+# Installs the build's map packs where needed. Returns the folders with the current maps, whether they were there
+# already, and how many old map files went to the backup.
+function Update-MapPacks([string]$BuildMaps, [string]$Civ) {
+    $build = @{}
+    foreach ($f in Get-ChildItem -LiteralPath $BuildMaps -Recurse -File -Filter '*.lua') { $build[$f.Name] = Get-MapScriptText $f.FullName }
+    $result = [pscustomobject]@{ Folders = @(); Kept = $false; Moved = 0 }
+    if ($build.Count -eq 0) { return $result }
+
+    # Every copy of the build's map scripts, grouped by map pack: the folder right below Maps (such as
+    # "Defiance Map Pack v2.0.1"), or Maps itself for loose files.
+    $packs = [ordered]@{}
     $roots = @(
-        @{ Path = $MapsFolder; Label = 'Documents Maps' },
-        @{ Path = (Join-Path $Civ 'Assets\Maps'); Label = 'Game Assets Maps' }
+        @{ Path = (Join-Path $Civ 'Assets\Maps'); Label = 'Game Assets Maps' },
+        @{ Path = $MapsFolder; Label = 'Documents Maps' }
     )
-    $old = @()
     foreach ($root in $roots) {
         if (-not (Test-Path -LiteralPath $root.Path -PathType Container)) { continue }
         $full = [IO.Path]::GetFullPath($root.Path).TrimEnd('\')
         foreach ($f in Get-ChildItem -LiteralPath $full -Recurse -File -Filter '*.lua' -ErrorAction SilentlyContinue) {
-            if ($names.Contains($f.Name)) {
-                $old += [pscustomobject]@{ Root = $full; Label = $root.Label; File = $f.FullName; Relative = $f.FullName.Substring($full.Length).TrimStart('\') }
+            if (-not $build.ContainsKey($f.Name)) { continue }
+            $relative = $f.FullName.Substring($full.Length).TrimStart('\')
+            $top = $relative.Split('\')[0]
+            $dir = $full
+            if ($top -ne $relative) { $dir = Join-Path $full $top }
+            if (-not $packs.Contains($dir)) { $packs[$dir] = [pscustomobject]@{ Dir = $dir; Root = $full; Label = $root.Label; Files = @() } }
+            $packs[$dir].Files += $f.FullName
+        }
+    }
+
+    # A pack is current if it has each of the build's map scripts once, with the same text.
+    $current = @()
+    $old = @()
+    foreach ($pack in $packs.Values) {
+        $same = $pack.Files.Count -eq $build.Count
+        if ($same) {
+            $seen = @{}
+            foreach ($file in $pack.Files) {
+                $name = [IO.Path]::GetFileName($file)
+                if ($seen.ContainsKey($name) -or (Get-MapScriptText $file) -ne $build[$name]) { $same = $false; break }
+                $seen[$name] = $true
+            }
+        }
+        if ($same) {
+            $current += $pack
+            Write-Log ('The current Defiance maps are already in {0}; left as they are.' -f $pack.Dir)
+        } else {
+            $old += $pack
+        }
+    }
+
+    if ($old.Count -gt 0) {
+        # Only the latest backup is kept.
+        Remove-FolderQuietly $MapsBackupFolder
+        foreach ($pack in $old) {
+            foreach ($file in $pack.Files) {
+                Move-ToMapsBackup $file $pack
+                Write-Log ('Moved the old map file {0} to the backup' -f $file)
+                $result.Moved++
+            }
+            # A pack folder left with only its readme goes to the backup as well, so it does not look like an empty
+            # map pack.
+            if ($pack.Dir -ne $pack.Root -and (Test-Path -LiteralPath $pack.Dir -PathType Container)) {
+                $rest = @(Get-ChildItem -LiteralPath $pack.Dir -Recurse -File -Force)
+                if (-not ($rest | Where-Object { $_.Extension -notin @('.txt', '.md', '.url') })) {
+                    foreach ($f in $rest) { Move-ToMapsBackup $f.FullName $pack }
+                    Remove-EmptyFolders $pack.Dir $pack.Root
+                    Write-Log ('Moved the rest of the old map pack {0} to the backup' -f $pack.Dir)
+                }
             }
         }
     }
-    if ($old.Count -eq 0) { return 0 }
-    # Only the latest backup is kept.
-    Remove-FolderQuietly $MapsBackupFolder
-    $packs = @{}
-    foreach ($o in $old) {
-        $backupFile = Join-Path (Join-Path $MapsBackupFolder $o.Label) $o.Relative
-        [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($backupFile)) | Out-Null
-        # File.Move also works across drives.
-        [IO.File]::Move($o.File, $backupFile)
-        Write-Log ('Moved the old map file {0} to the backup' -f $o.File)
-        Remove-EmptyFolders ([IO.Path]::GetDirectoryName($o.File)) $o.Root
-        # The map pack's own folder (such as "Defiance Map Pack v2.0.1"), if the file was in one.
-        $top = $o.Relative.Split('\')[0]
-        if ($top -ne $o.Relative) { $packs[(Join-Path $o.Root $top)] = $o }
-    }
-    # A pack folder left with only its readme goes to the backup as well, so it does not look like an empty map pack.
-    foreach ($pack in $packs.Keys) {
-        if (-not (Test-Path -LiteralPath $pack -PathType Container)) { continue }
-        $rest = @(Get-ChildItem -LiteralPath $pack -Recurse -File -Force)
-        if ($rest | Where-Object { $_.Extension -notin @('.txt', '.md', '.url') }) { continue }
-        $o = $packs[$pack]
-        foreach ($f in $rest) {
-            $backupFile = Join-Path (Join-Path $MapsBackupFolder $o.Label) $f.FullName.Substring($o.Root.Length).TrimStart('\')
-            [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($backupFile)) | Out-Null
-            [IO.File]::Move($f.FullName, $backupFile)
-            Remove-EmptyFolders $f.DirectoryName $o.Root
-        }
-        Remove-EmptyFolders $pack $o.Root
-        Write-Log ('Moved the rest of the old map pack {0} to the backup' -f $pack)
-    }
-    return $old.Count
-}
 
-# The map pack folders in the build's Maps folder (such as "Defiance Map Pack v2.0.2") and where they go in Assets\Maps.
-function Get-MapPackTargets([string]$BuildMaps, [string]$Civ) {
+    if ($current.Count -gt 0) {
+        $result.Folders = @($current | ForEach-Object { $_.Dir })
+        $result.Kept = $true
+        return $result
+    }
+
+    # No current copy: the build's pack folders go to Assets\Maps, the way a player installs a downloaded map pack.
     foreach ($d in Get-ChildItem -LiteralPath $BuildMaps -Directory) {
-        [pscustomobject]@{ Source = $d.FullName; Target = (Join-Path $Civ ('Assets\Maps\' + $d.Name)) }
-    }
-}
-
-# Copies the map pack folders to Assets\Maps, the way a player installs a downloaded map pack; the game lists the map
-# scripts there. A folder of the same name is the same pack: it is replaced, not backed up.
-function Install-Maps($Packs) {
-    foreach ($pack in $Packs) {
-        Remove-FolderQuietly $pack.Target
-        $source = [IO.Path]::GetFullPath($pack.Source).TrimEnd('\')
+        $target = Join-Path $Civ ('Assets\Maps\' + $d.Name)
+        Remove-FolderQuietly $target
+        $source = $d.FullName.TrimEnd('\')
         $count = 0
         foreach ($f in Get-ChildItem -LiteralPath $source -Recurse -File) {
-            $file = Join-Path $pack.Target $f.FullName.Substring($source.Length).TrimStart('\')
+            $file = Join-Path $target $f.FullName.Substring($source.Length).TrimStart('\')
             [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($file)) | Out-Null
             [IO.File]::Copy($f.FullName, $file, $true)
             $count++
         }
-        Write-Log ('Installed {0} map files to {1}' -f $count, $pack.Target)
+        Write-Log ('Installed {0} map files to {1}' -f $count, $target)
+        $result.Folders += $target
     }
+    return $result
 }
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -637,23 +671,22 @@ function Complete-Install {
 
         Remove-FolderQuietly $job.Staging
 
-        # The map pack comes with the build (its Maps folder) and goes to Assets\Maps; older copies there or in Documents
-        # would clash with it. A folder with the pack's own name is removed first, so it is not taken for an old copy.
+        # The map pack comes with the build (its Maps folder) and goes to Assets\Maps, unless a copy with the same map
+        # scripts is there already; older copies there or in Documents would clash with it.
         $Progress.Value = 92
         $buildMaps = Join-Path $installed 'Maps'
-        $packs = @()
-        if (Test-Path -LiteralPath $buildMaps -PathType Container) { $packs = @(Get-MapPackTargets $buildMaps $job.Civ) }
         $movedMaps = 0
         $mapsTarget = $null
+        $mapsKept = $false
         $mapsProblem = $false
-        if ($packs.Count -gt 0) {
-            Set-Status 'Installing the Defiance maps...'
+        if (Test-Path -LiteralPath $buildMaps -PathType Container) {
+            Set-Status 'Checking the Defiance maps...'
             Pump
             try {
-                foreach ($pack in $packs) { Remove-FolderQuietly $pack.Target }
-                $movedMaps = Move-OldMapCopies $buildMaps $job.Civ
-                Install-Maps $packs
-                $mapsTarget = ($packs | ForEach-Object { $_.Target }) -join "`r`n  "
+                $maps = Update-MapPacks $buildMaps $job.Civ
+                $movedMaps = $maps.Moved
+                $mapsKept = $maps.Kept
+                if ($maps.Folders.Count -gt 0) { $mapsTarget = $maps.Folders -join "`r`n  " }
             } catch {
                 $mapsProblem = $true
                 Write-Log ('Could not install the maps: ' + $_.Exception.Message)
@@ -694,11 +727,13 @@ function Complete-Install {
         if ($mapsTarget) { $done = "Malros Mod {0} and the Defiance maps are installed." -f $v.version }
         Set-Status $done $ColorGood
         $message = $done + "`r`n`r`nEveryone in a game needs the same build."
-        if ($mapsTarget) {
+        if ($mapsTarget -and $mapsKept) {
+            $message += "`r`n`r`nThe current Defiance maps were already installed and were left as they are:`r`n  {0}" -f $mapsTarget
+        } elseif ($mapsTarget) {
             $message += "`r`n`r`nThe Defiance maps are in:`r`n  {0}" -f $mapsTarget
         }
         if ($movedMaps -gt 0) {
-            $message += "`r`n`r`n{0} files of an older Defiance Map Pack were replaced. The old files are in:`r`n  {1}" -f $movedMaps, $MapsBackupFolder
+            $message += "`r`n`r`n{0} files of an older Defiance Map Pack were moved to:`r`n  {1}" -f $movedMaps, $MapsBackupFolder
         }
         if ($mapsProblem) {
             $message += "`r`n`r`nThe Defiance maps could not be installed; see the details. Copy the folders in the build's Maps folder to Assets\Maps by hand and remove older copies of the map pack."

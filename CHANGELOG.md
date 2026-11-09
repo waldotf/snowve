@@ -48,7 +48,7 @@ Not yet tested in a live game. Everyone must reinstall this build and start a ne
 
 ### Installer 1.2
 
-- Copies the Defiance Map Pack from the build to Assets\Maps. Older copies of the map pack (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps) go to MalrosMapsBackup next to the Documents Maps folder first; a pack folder left with only its readme goes there too. The final message says where the maps are and where the old files went.
+- Copies the Defiance Map Pack from the build to Assets\Maps, unless a copy with the same map scripts is there already (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps, under any folder name, such as Defiance Map Pack v2.0.2-test): that copy is left as it is. Other copies of the map pack are older versions and go to MalrosMapsBackup next to the Documents Maps folder; a pack folder left with only its readme goes there too. The final message says where the maps are and where the old files went.
 - Clearer window in three steps. The main button says Install, Update to or Reinstall, depending on the installed build, and a line below it says what will happen.
 - A download can be cancelled. If Civilization V is still running, the installer asks to close it and retry instead of stopping.
 - After installing, it offers to start Civilization V. The log is hidden behind "Show details" and opens by itself on an error.
