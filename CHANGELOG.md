@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Not yet tested in a live game.
+
+### Social policies
+
+- Art of War – Epic Training: Newly trained units get +8 XP for every Great Work in their city (was +7).
+- Commerce: Workers bought with Gold get a 70% discount (was 60%). They cost 50 Gold on Quick, 40 with Silk Road.
+
 ## 8.5.3-B3.8
 
 Not yet tested in a live game. Everyone must reinstall this build and start a new game.

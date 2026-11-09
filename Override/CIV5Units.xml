@@ -193850,7 +193850,7 @@
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<CulturePerCity>0</CulturePerCity> 
 			<TradingPostBuildSpeedModifier>25</TradingPostBuildSpeedModifier>
-			<WorkerUnitClassGoldPurchaseCostModifier>60</WorkerUnitClassGoldPurchaseCostModifier>
+			<WorkerUnitClassGoldPurchaseCostModifier>70</WorkerUnitClassGoldPurchaseCostModifier>
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
 			<CulturePerTechResearched>0</CulturePerTechResearched> 
@@ -197366,7 +197366,7 @@
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<FreeBuildingAllCities>BUILDING_SCRIPTORIUM</FreeBuildingAllCities>
-			<GreatWorkBuildingTrainedUnitXP>7</GreatWorkBuildingTrainedUnitXP>
+			<GreatWorkBuildingTrainedUnitXP>8</GreatWorkBuildingTrainedUnitXP>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
