@@ -35167,8 +35167,26 @@
 	<Building_BuildingClassYieldChanges>
 		<Delete />
 
-		<Row> 
-			<BuildingType>BUILDING_NEUSCHWANSTEIN</BuildingType> 
+		<Row>
+			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_NEUSCHWANSTEIN</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<YieldChange>3</YieldChange> 
@@ -42713,22 +42731,6 @@
 	<Building_BuildingClassProductionModifiers>
 	    <Delete />
 
-		<Row> 
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType> 
-			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
-			<ProductionModifier>50</ProductionModifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType> 
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
-			<ProductionModifier>50</ProductionModifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType> 
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
-			<ProductionModifier>50</ProductionModifier> 
-		</Row>
-		
 	</Building_BuildingClassProductionModifiers>
 
 
@@ -46604,9 +46606,9 @@
 			<Description>TXT_KEY_BUILDING_FORBIDDEN_PALACE</Description> 
 			<Civilopedia>TXT_KEY_WONDER_FORBIDDENPALACE_DESC</Civilopedia> 
 			<Help>TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP</Help> 
-			<Quote>TXT_KEY_WONDER_FORBIDDENPALACE_QUOTE</Quote> 
-			<NukeImmune>true</NukeImmune> 
-			<Cost>600</Cost> 
+			<Quote>TXT_KEY_WONDER_FORBIDDENPALACE_QUOTE</Quote>
+			<NukeImmune>true</NukeImmune>
+			<Cost>400</Cost>
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 

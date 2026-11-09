@@ -127694,7 +127694,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP"> 
 			<Text>
-				Requires Expansion. +50% [ICON_PRODUCTION] Production towards Workshops, Windmills, and Factories in all cities.
+				Requires Expansion. +1 [ICON_PRODUCTION] Production from Workshops, Windmills and Factories in all cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_GLOBE_THEATER_HELP"> 
