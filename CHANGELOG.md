@@ -8,6 +8,7 @@ Not yet tested in a live game.
 
 - Art of War – Epic Training: Newly trained units get +8 XP for every Great Work in their city (was +7).
 - Commerce: Workers bought with Gold get a 70% discount (was 60%). They cost 50 Gold on Quick, 40 with Silk Road.
+- Tradition – Aristocracy: +25% Production towards World Wonders as well (National Wonders stay at +25%). Added as a production modifier per wonder class for all 52 World Wonders. A World Wonder added later needs its own row.
 
 ## 8.5.3-B3.8
 
