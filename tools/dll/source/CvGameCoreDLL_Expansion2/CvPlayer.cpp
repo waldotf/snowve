@@ -534,6 +534,7 @@ CvPlayer::CvPlayer() :
 	, m_paiFreeBuildingCount("CvPlayer::m_paiFreeBuildingCount", m_syncArchive)
 #ifdef SKIRM_POLICY_BUILDING
 	, m_paiFreeCapitalBuildingCount("CvPlayer::m_paiFreeCapitalBuildingCount", m_syncArchive)
+	, m_paiNumCitiesFreePolicyBuilding("CvPlayer::m_paiNumCitiesFreePolicyBuilding", m_syncArchive)
 #endif
 	, m_paiFreePromotionCount("CvPlayer::m_paiFreePromotionCount", m_syncArchive)
 	, m_paiUnitCombatProductionModifiers("CvPlayer::m_paiUnitCombatProductionModifiers", m_syncArchive)
@@ -1532,6 +1533,8 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 #ifdef SKIRM_POLICY_BUILDING
 		m_paiFreeCapitalBuildingCount.clear();
 		m_paiFreeCapitalBuildingCount.resize(GC.getNumBuildingInfos(), 0);
+		m_paiNumCitiesFreePolicyBuilding.clear();
+		m_paiNumCitiesFreePolicyBuilding.resize(GC.getNumBuildingInfos(), 0);
 #endif
 
 		m_paiFreePromotionCount.clear();
@@ -7963,6 +7966,19 @@ void CvPlayer::AwardFreeBuildings(CvCity* pCity)
 
 		ChangeNumCitiesFreeFoodBuilding(-1);
 	}
+
+#ifdef SKIRM_POLICY_BUILDING
+	// Policy FreeBuildingAllCities limited by FreeBuildingNumCities: cities left over when the policy was adopted.
+	for (int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
+		if (GetNumCitiesFreePolicyBuilding(eBuilding) > 0)
+		{
+			GivePolicyFreeBuilding(pCity, eBuilding, false);
+			ChangeNumCitiesFreePolicyBuilding(eBuilding, -1);
+		}
+	}
+#endif
 }
 
 //	--------------------------------------------------------------------------------
@@ -22863,6 +22879,44 @@ void CvPlayer::changeFreeCapitalBuildingCount(BuildingTypes eIndex, int iChange)
 		}
 	}
 }
+
+/// Cities that still get a policy's FreeBuildingAllCities limited by FreeBuildingNumCities (like NumCitiesFreeFoodBuilding).
+int CvPlayer::GetNumCitiesFreePolicyBuilding(BuildingTypes eIndex) const
+{
+	CvAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	CvAssertMsg(eIndex < GC.getNumBuildingInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_paiNumCitiesFreePolicyBuilding[eIndex];
+}
+
+void CvPlayer::ChangeNumCitiesFreePolicyBuilding(BuildingTypes eIndex, int iChange)
+{
+	CvAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	CvAssertMsg(eIndex < GC.getNumBuildingInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	if(iChange != 0)
+	{
+		m_paiNumCitiesFreePolicyBuilding.setAt(eIndex, m_paiNumCitiesFreePolicyBuilding[eIndex] + iChange);
+		CvAssert(GetNumCitiesFreePolicyBuilding(eIndex) >= 0);
+	}
+}
+
+/// Same as Tradition's free Aqueducts: existing cities lose the queued order, new cities lose a real copy.
+void CvPlayer::GivePolicyFreeBuilding(CvCity* pCity, BuildingTypes eBuilding, bool bExistingCity)
+{
+	if(pCity == NULL || eBuilding == NO_BUILDING)
+	{
+		return;
+	}
+	if(!bExistingCity)
+	{
+		pCity->GetCityBuildings()->SetNumRealBuilding(eBuilding, 0);
+	}
+	pCity->GetCityBuildings()->SetNumFreeBuilding(eBuilding, 1);
+	if(bExistingCity && pCity->getFirstBuildingOrder(eBuilding) == 0)
+	{
+		pCity->clearOrderQueue();
+		pCity->chooseProduction();
+	}
+}
 #endif
 
 //	--------------------------------------------------------------------------------
@@ -26224,7 +26278,23 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 #ifdef SKIRM_POLICY_BUILDING
 	{
 		const BuildingTypes eFreeAllCities = pPolicy->GetFreeBuildingAllCities();
-		if(eFreeAllCities != NO_BUILDING)
+		const int iFreeNumCities = pPolicy->GetFreeBuildingNumCities();
+		if(eFreeAllCities != NO_BUILDING && iFreeNumCities > 0)
+		{
+			// Only the first iFreeNumCities cities, the rest go to the next new cities (AwardFreeBuildings).
+			if(iChange > 0)
+			{
+				int iCitiesLeft = iFreeNumCities;
+				int iCityLoop;
+				for(CvCity* pFreeCity = firstCity(&iCityLoop); pFreeCity != NULL && iCitiesLeft > 0; pFreeCity = nextCity(&iCityLoop))
+				{
+					GivePolicyFreeBuilding(pFreeCity, eFreeAllCities, true);
+					iCitiesLeft--;
+				}
+				ChangeNumCitiesFreePolicyBuilding(eFreeAllCities, iCitiesLeft);
+			}
+		}
+		else if(eFreeAllCities != NO_BUILDING)
 		{
 			changeFreeBuildingCount(eFreeAllCities, iChange);
 		}
@@ -28374,6 +28444,7 @@ void CvPlayer::Read(FDataStream& kStream)
 	CvInfosSerializationHelper::ReadHashedDataArray(kStream, m_paiFreeBuildingCount.dirtyGet());
 #ifdef SKIRM_POLICY_BUILDING
 	CvInfosSerializationHelper::ReadHashedDataArray(kStream, m_paiFreeCapitalBuildingCount.dirtyGet());
+	CvInfosSerializationHelper::ReadHashedDataArray(kStream, m_paiNumCitiesFreePolicyBuilding.dirtyGet());
 #endif
 	CvInfosSerializationHelper::ReadHashedDataArray(kStream, m_paiFreePromotionCount.dirtyGet());
 
@@ -28993,6 +29064,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 	CvInfosSerializationHelper::WriteHashedDataArray<BuildingTypes, int>(kStream, m_paiFreeBuildingCount);
 #ifdef SKIRM_POLICY_BUILDING
 	CvInfosSerializationHelper::WriteHashedDataArray<BuildingTypes, int>(kStream, m_paiFreeCapitalBuildingCount);
+	CvInfosSerializationHelper::WriteHashedDataArray<BuildingTypes, int>(kStream, m_paiNumCitiesFreePolicyBuilding);
 #endif
 
 	CvInfosSerializationHelper::WriteHashedDataArray<PromotionTypes, int>(kStream, m_paiFreePromotionCount);

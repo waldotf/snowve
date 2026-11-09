@@ -429,6 +429,8 @@ public:
 #ifdef SKIRM_POLICY_BUILDING
 	/// BuildingType granted as a free building in every owned city while this policy is active (Policies.FreeBuildingAllCities); refcount via CvPlayer::changeFreeBuildingCount.
 	BuildingTypes GetFreeBuildingAllCities() const;
+	/// If > 0, FreeBuildingAllCities goes only to this many cities, like Tradition's free Aqueducts (Policies.FreeBuildingNumCities).
+	int GetFreeBuildingNumCities() const;
 	/// BuildingType granted as a free building in the current capital only (Policies.FreeBuildingCapital); moves when capital changes.
 	BuildingTypes GetFreeBuildingCapital() const;
 #endif
@@ -780,6 +782,7 @@ private:
 	BuildingTypes m_eFreeBuildingOnConquest;
 #ifdef SKIRM_POLICY_BUILDING
 	BuildingTypes m_eFreeBuildingAllCities;
+	int m_iFreeBuildingNumCities;
 	BuildingTypes m_eFreeBuildingCapital;
 #endif
 #ifdef SKIRM_POLICY_TECH

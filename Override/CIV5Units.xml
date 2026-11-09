@@ -188981,6 +188981,7 @@
 		<Column name="InternationalTradeRoutesChange" type="INTEGER" default="0" />
 		<Column name="TrainedUnitPromotionType" type="text"  default="NULL"/>
 		<Column name="FreeBuildingAllCities" type="text"  default="NULL"/>
+		<Column name="FreeBuildingNumCities" type="INTEGER" default="0" />
 		<Column name="FreeBuildingCapital" type="text"  default="NULL"/>
 		<Column name="HappinessPerGreatWork" type="INTEGER" default="0" />
 		<Column name="NumFreeMountedUnits" type="INTEGER" default="0" />
@@ -197844,6 +197845,7 @@
 			<Type>POLICY_AESTHETICS_FINISHER</Type> 
 			<Description>TXT_KEY_POLICY_BRANCH_AESTHETICS</Description> 
 			<FreeBuildingAllCities>BUILDING_MILITARY_ACADEMY</FreeBuildingAllCities>
+			<FreeBuildingNumCities>3</FreeBuildingNumCities>
 			<NumExtraBranches>0</NumExtraBranches> 
 			<CultureCost>0</CultureCost> 
 			<GridX>0</GridX> 
