@@ -12492,6 +12492,7 @@ void CvPlayer::DoGreatGeneralFreeUnits()
 
 //	--------------------------------------------------------------------------------
 /// Does a policy branch we have unlocked let our Workers ignore terrain movement costs? (Autocracy)
+/// Only while the "Autocracy Worker Terrain Bonus" game option is on (it is by default).
 bool CvPlayer::IsWorkerIgnoreTerrainCost() const
 {
 	for(int iI = 0; iI < GC.getNumPolicyBranchInfos(); iI++)
@@ -12500,7 +12501,7 @@ bool CvPlayer::IsWorkerIgnoreTerrainCost() const
 		CvPolicyBranchEntry* pkBranchInfo = GC.getPolicyBranchInfo(eBranch);
 		if(pkBranchInfo != NULL && pkBranchInfo->IsWorkerIgnoreTerrainCost() && m_pPlayerPolicies->IsPolicyBranchUnlocked(eBranch))
 		{
-			return true;
+			return GC.getGame().IsAutocracyWorkerTerrainOption();
 		}
 	}
 

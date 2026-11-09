@@ -112777,7 +112777,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AUTOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Autocracy[ENDCOLOR] is for militaristic civilizations, dreaming of world conquest.[NEWLINE][NEWLINE]Adopting Autocracy reduces Unit [ICON_GOLD] Gold Maintenance costs by 33%, allowing an empire to field a larger military. Receive 10 [ICON_CULTURE] Culture as plunder for each point of [ICON_CULTURE] Culture produced in the captured city.[NEWLINE][NEWLINE]Adopting all Policies in the Autocracy tree Workers ignore terrain movement costs. will grant a 25% attack bonus to all Military Units for 50 turns.[NEWLINE][NEWLINE]May purchase Great Generals and Great Admirals with [ICON_PEACE] Faith.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]This branch cannot be active at the same time as Freedom or Order.[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Autocracy[ENDCOLOR] is for militaristic civilizations, dreaming of world conquest.[NEWLINE][NEWLINE]Adopting Autocracy reduces Unit [ICON_GOLD] Gold Maintenance costs by 33%, allowing an empire to field a larger military. Receive 10 [ICON_CULTURE] Culture as plunder for each point of [ICON_CULTURE] Culture produced in the captured city. Workers ignore terrain movement costs (game option, on by default).[NEWLINE][NEWLINE]Adopting all Policies in the Autocracy tree will grant a 25% attack bonus to all Military Units for 50 turns.[NEWLINE][NEWLINE]May purchase Great Generals and Great Admirals with [ICON_PEACE] Faith.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]This branch cannot be active at the same time as Freedom or Order.[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_BLOCKED"> 
@@ -116671,6 +116671,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP">
 			<Text>Units on Snow take 80 damage at the start of their turn, until their team discovers Biology. This can kill an already damaged unit.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AUTOCRACY_WORKER_TERRAIN">
+			<Text>Autocracy Worker Terrain Bonus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AUTOCRACY_WORKER_TERRAIN_HELP">
+			<Text>Adopting Autocracy makes your Workers ignore terrain movement costs. Uncheck to turn that bonus off for this game; the rest of Autocracy is unchanged.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_BOER_WORKER">
 			<Text>Trekboer</Text>

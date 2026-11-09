@@ -385,6 +385,7 @@ public:
 	bool isOption(const char* pszOption) const;
 	void setOption(GameOptionTypes eIndex, bool bEnabled);
 	void setOption(const char* pszOption, bool bEnabled);
+	bool IsAutocracyWorkerTerrainOption() const;
 
 	bool isMPOption(MultiplayerOptionTypes eIndex) const;
 	void setMPOption(MultiplayerOptionTypes eIndex, bool bEnabled);
@@ -591,6 +592,10 @@ public:
 	float	m_fLastTurnTimerReading;
 	int		m_iTurnTimerSpeedIndex;
 	bool m_bIsPaused;
+	// GAMEOPTION_AUTOCRACY_WORKER_TERRAIN, read on first use: -1 not read yet, else 0/1. The
+	// option is read in the movement cost path, and an option the lobby never set is looked
+	// up in SQL. Not saved; reset() and setOption clear it.
+	mutable int m_iAutocracyWorkerTerrainOption;
 
 	bool AnyoneHasBuildingClass(BuildingClassTypes iBuildingClassType) const;
 

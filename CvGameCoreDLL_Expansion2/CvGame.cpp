@@ -109,6 +109,7 @@ CvGame::CvGame() :
 	, m_fLastTurnTimerReading(-1.f)
 	, m_iTurnTimerSpeedIndex(0)
 	, m_bIsPaused(false)
+	, m_iAutocracyWorkerTerrainOption(-1)
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
 	, m_pDiploResponseQuery(NULL)
@@ -1187,6 +1188,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_fTurnTimerSpeedAcceleration = 0.f;
 	m_fLastTurnTimerReading = -1.f;
 	m_iTurnTimerSpeedIndex = 0;
+	m_iAutocracyWorkerTerrainOption = -1;
 
 	CvString strUTF8DatabasePath = gDLL->GetCacheFolderPath();
 	strUTF8DatabasePath += "Civ5SavedGameDatabase.db";
@@ -7760,15 +7762,30 @@ bool CvGame::isOption(const char* pszOption) const
 }
 
 //	--------------------------------------------------------------------------------
+/// Do Autocracy's Workers ignore terrain movement costs in this game? Lobby option, on by
+/// default; a save from before the option has no value and gets the default (on).
+bool CvGame::IsAutocracyWorkerTerrainOption() const
+{
+	if(m_iAutocracyWorkerTerrainOption < 0)
+	{
+		m_iAutocracyWorkerTerrainOption = isOption("GAMEOPTION_AUTOCRACY_WORKER_TERRAIN") ? 1 : 0;
+	}
+
+	return m_iAutocracyWorkerTerrainOption == 1;
+}
+
+//	--------------------------------------------------------------------------------
 void CvGame::setOption(GameOptionTypes eIndex, bool bEnabled)
 {
 	CvPreGame::SetGameOption(eIndex, (int)bEnabled);
+	m_iAutocracyWorkerTerrainOption = -1;
 }
 
 //	--------------------------------------------------------------------------------
 void CvGame::setOption(const char* pszOption, bool bEnabled)
 {
 	CvPreGame::SetGameOption(pszOption, (int)bEnabled);
+	m_iAutocracyWorkerTerrainOption = -1;
 }
 
 

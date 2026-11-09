@@ -154158,6 +154158,18 @@ Fruitstrike
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<!-- Read by CvGame::IsAutocracyWorkerTerrainOption (PolicyBranchTypes.WorkerIgnoreTerrainCost).
+		     On by default: a save from before this option has no value and reads this Default. -->
+		<Row>
+			<ID>53</ID>
+			<Type>GAMEOPTION_AUTOCRACY_WORKER_TERRAIN</Type>
+			<Description>TXT_KEY_GAME_OPTION_AUTOCRACY_WORKER_TERRAIN</Description>
+			<Help>TXT_KEY_GAME_OPTION_AUTOCRACY_WORKER_TERRAIN_HELP</Help>
+			<Default>true</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">
