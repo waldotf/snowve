@@ -11,6 +11,10 @@ Not yet tested in a live game.
 - Commerce: Workers bought with Gold get a 70% discount (was 60%). They cost 50 Gold on Quick, 40 with Silk Road.
 - Tradition – Aristocracy: +25% Production towards World Wonders as well (National Wonders stay at +25%). Added as a production modifier per wonder class for all 52 World Wonders. A World Wonder added later needs its own row.
 
+### Wonders
+
+- Terracotta Army: only land units trained in its city are duplicated. Units bought there with Gold or Faith no longer get a copy. The copy of a bought unit could move and attack on the turn it was bought, Faith purchases skipped the +80% cost, and Gold purchases came out about 22% cheaper per unit. DLL: the duplicate code is gone from the Gold and Faith purchase paths in `CvCity::Purchase`; trained units are unchanged.
+
 ## 8.5.3-B3.8
 
 Not yet tested in a live game. Everyone must reinstall this build and start a new game.
