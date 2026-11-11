@@ -16,56 +16,6 @@
 	</Table>
 
 	<Building_UnitCombatProductionCostModifiers>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-			<CostModifier>80</CostModifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
-			<CostModifier>80</CostModifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-			<CostModifier>80</CostModifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-			<CostModifier>80</CostModifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-			<CostModifier>80</CostModifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-			<CostModifier>80</CostModifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-			<CostModifier>80</CostModifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-			<CostModifier>80</CostModifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
-			<CostModifier>80</CostModifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
-			<CostModifier>80</CostModifier>
-		</Row>
 	</Building_UnitCombatProductionCostModifiers>
 
     <!-- Building_UnitCombatExtraProduction -->
@@ -77,46 +27,6 @@
 	</Table>
 
 	<Building_UnitCombatExtraProduction>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-			<ExtraProduction>1</ExtraProduction>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
-			<ExtraProduction>1</ExtraProduction>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-			<ExtraProduction>1</ExtraProduction>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-			<ExtraProduction>1</ExtraProduction>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-			<ExtraProduction>1</ExtraProduction>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-			<ExtraProduction>1</ExtraProduction>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-			<ExtraProduction>1</ExtraProduction>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-			<ExtraProduction>1</ExtraProduction>
-		</Row>
 	</Building_UnitCombatExtraProduction>
 	
 	
@@ -13231,6 +13141,11 @@
   <Row><StrategicViewType>ART_DEF_UNIT_WALLACHIA_VITEAZ</StrategicViewType><TileType>Unit</TileType><Asset>sv_Calarasi.dds</Asset></Row>
   <Row><StrategicViewType>ART_DEF_IMPROVEMENT_SKIRM_WALLACHIA_CHURCH</StrategicViewType><TileType>Improvement</TileType><Asset>sv_castro.dds</Asset></Row>
   <Row><StrategicViewType>ART_DEF_UNIT_ASSASSIN_ASSASSIN</StrategicViewType><TileType>Unit</TileType><Asset>SV_Scout.dds</Asset></Row>
+		<Row> 
+			<StrategicViewType>ART_DEF_UNIT_TERRACOTTA_WARRIOR</StrategicViewType> 
+			<TileType>Unit</TileType> 
+			<Asset>SV_Longswordsman.dds</Asset> 
+		</Row>
 </ArtDefine_StrategicView>
 
 	<ArtDefine_UnitInfoMemberInfos>
@@ -14956,6 +14871,11 @@
 	  <Row><UnitInfoType>ART_DEF_UNIT_POKEMON_PIKACHU</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_POKEMON_PIKACHU</UnitMemberInfoType><NumMembers>6</NumMembers></Row>
   <Row><UnitInfoType>ART_DEF_UNIT_WALLACHIA_VITEAZ</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</UnitMemberInfoType><NumMembers>3</NumMembers></Row>
   <Row><UnitInfoType>ART_DEF_UNIT_ASSASSIN_ASSASSIN</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_ASSASSIN_ASSASSIN</UnitMemberInfoType><NumMembers>4</NumMembers></Row>
+		<Row> 
+			<UnitInfoType>ART_DEF_UNIT_TERRACOTTA_WARRIOR</UnitInfoType> 
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_TERRACOTTA_WARRIOR</UnitMemberInfoType> 
+			<NumMembers>6</NumMembers> 
+		</Row>
 </ArtDefine_UnitInfoMemberInfos>
 
 	<ArtDefine_UnitInfos>
@@ -16141,6 +16061,11 @@
 	  <Row><Type>ART_DEF_UNIT_POKEMON_PIKACHU</Type><DamageStates>1</DamageStates><Formation>Archer</Formation></Row>
   <Row><Type>ART_DEF_UNIT_WALLACHIA_VITEAZ</Type><DamageStates>1</DamageStates><Formation>DefaultCavalry</Formation></Row>
   <Row><Type>ART_DEF_UNIT_ASSASSIN_ASSASSIN</Type><DamageStates>1</DamageStates><Formation>Scout</Formation></Row>
+		<Row> 
+			<Type>ART_DEF_UNIT_TERRACOTTA_WARRIOR</Type> 
+			<DamageStates>1</DamageStates> 
+			<Formation>DefaultMelee</Formation> 
+		</Row>
 </ArtDefine_UnitInfos>
 
 	<ArtDefine_UnitMemberCombatWeapons>
@@ -19048,6 +18973,22 @@
   <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>METAL</WeaponTypeTag><WeaponTypeSoundOverrideTag>SWORD</WeaponTypeSoundOverrideTag></Row>
   <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10</VisKillStrengthMin><VisKillStrengthMax>20</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag><MissTargetSlopRadius>10</MissTargetSlopRadius></Row>
   <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_ASSASSIN_ASSASSIN</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>BLUNT</WeaponTypeTag><WeaponTypeSoundOverrideTag>SPEAR</WeaponTypeSoundOverrideTag></Row>
+		<Row> 
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_TERRACOTTA_WARRIOR</UnitMemberType> 
+			<Index>0</Index> 
+			<SubIndex>0</SubIndex> 
+			<WeaponTypeTag>METAL</WeaponTypeTag> 
+			<WeaponTypeSoundOverrideTag>SWORD</WeaponTypeSoundOverrideTag> 
+		</Row>
+		<Row> 
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_TERRACOTTA_WARRIOR</UnitMemberType> 
+			<Index>1</Index> 
+			<SubIndex>0</SubIndex> 
+			<VisKillStrengthMin>10</VisKillStrengthMin> 
+			<VisKillStrengthMax>20</VisKillStrengthMax> 
+			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag> 
+			<MissTargetSlopRadius>10</MissTargetSlopRadius> 
+		</Row>
 </ArtDefine_UnitMemberCombatWeapons>
 
 	<ArtDefine_UnitMemberCombats>
@@ -21873,6 +21814,14 @@
 	  <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_POKEMON_PIKACHU</UnitMemberType><EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions><ShortMoveRadius>12</ShortMoveRadius><ShortMoveRate>0.34999999403954</ShortMoveRate><TargetHeight>8</TargetHeight><HasShortRangedAttack>1</HasShortRangedAttack><HasLongRangedAttack>1</HasLongRangedAttack><HasRefaceAfterCombat>1</HasRefaceAfterCombat><ReformBeforeCombat>1</ReformBeforeCombat></Row>
   <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</UnitMemberType><EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions><ShortMoveRadius>24</ShortMoveRadius><ShortMoveRate>0.34999999403954</ShortMoveRate><TurnRateMin>0.5</TurnRateMin><TurnRateMax>0.75</TurnRateMax><TurnFacingRateMin>15</TurnFacingRateMin><TurnFacingRateMax>20</TurnFacingRateMax><TargetHeight>12</TargetHeight><HasStationaryMelee>1</HasStationaryMelee><HasRefaceAfterCombat>1</HasRefaceAfterCombat><ReformBeforeCombat>2</ReformBeforeCombat><OnlyTurnInMovementActions>1</OnlyTurnInMovementActions><RushAttackFormation>DefaultCavalry</RushAttackFormation></Row>
   <Row><UnitMemberType>ART_DEF_UNIT_MEMBER_ASSASSIN_ASSASSIN</UnitMemberType><EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions><ShortMoveRadius>12</ShortMoveRadius><ShortMoveRate>0.34999999403954</ShortMoveRate><TargetHeight>8</TargetHeight><HasRefaceAfterCombat>1</HasRefaceAfterCombat></Row>
+		<Row> 
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_TERRACOTTA_WARRIOR</UnitMemberType> 
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions> 
+			<ShortMoveRadius>12</ShortMoveRadius> 
+			<ShortMoveRate>0.34999999403954</ShortMoveRate> 
+			<TargetHeight>8</TargetHeight> 
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat> 
+		</Row>
 </ArtDefine_UnitMemberCombats>
 
 	<ArtDefine_UnitMemberInfos>
@@ -24205,6 +24154,13 @@
   <Row><Type>ART_DEF_UNIT_MEMBER_POKEMON_PIKACHU</Type><Scale>0.14000000059605</Scale><Model>PaviseCrossbowman.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
   <Row><Type>ART_DEF_UNIT_MEMBER_WALLACHIA_VITEAZ</Type><Scale>0.11999999731779</Scale><Model>Calarasi.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
   <Row><Type>ART_DEF_UNIT_MEMBER_ASSASSIN_ASSASSIN</Type><Scale>1.35</Scale><Model>Assassin.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
+		<Row> 
+			<Type>ART_DEF_UNIT_MEMBER_TERRACOTTA_WARRIOR</Type> 
+			<Scale>0.14000000059605</Scale> 
+			<Model>Longswordsman_China_v2.fxsxml</Model> 
+			<MaterialTypeTag>ARMOR</MaterialTypeTag> 
+			<MaterialTypeSoundOverrideTag>ARMOR</MaterialTypeSoundOverrideTag> 
+		</Row>
 </ArtDefine_UnitMemberInfos>
 
 	<Table name="ArtStyleTypes">
@@ -38332,8 +38288,13 @@
 	<Building_FreeUnits>
 		<Delete />
 
-		<Row> 
-			<BuildingType>BUILDING_BRANDENBURG_GATE</BuildingType> 
+		<Row>
+			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType>
+			<UnitType>UNIT_TERRACOTTA_WARRIOR</UnitType>
+			<NumUnits>1</NumUnits>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BRANDENBURG_GATE</BuildingType>
 			<UnitType>UNIT_GREAT_GENERAL</UnitType> 
 			<NumUnits>1</NumUnits> 
 		</Row>
@@ -42731,6 +42692,22 @@
 	<Building_BuildingClassProductionModifiers>
 	    <Delete />
 
+		<Row>
+			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+
 	</Building_BuildingClassProductionModifiers>
 
 
@@ -43773,11 +43750,6 @@
 			<BuildingType>BUILDING_GRAND_TEMPLE</BuildingType> 
 			<YieldType>YIELD_FAITH</YieldType> 
 			<Yield>8</Yield> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_TERRACOTTA_ARMY</BuildingType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>1</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_CANDI</BuildingType> 
@@ -47362,15 +47334,15 @@
 			<Quote>TXT_KEY_WONDER_TERRACOTTA_ARMY_QUOTE</Quote> 
 			 
 			<NukeImmune>true</NukeImmune> 
-			<Cost>260</Cost> 
-			<HurryCostModifier>-1</HurryCostModifier> 
-			<MinAreaSize>-1</MinAreaSize> 
-			<ConquestProb>100</ConquestProb> 
-			<BuildingClass>BUILDINGCLASS_TERRACOTTA_ARMY</BuildingClass> 
-			<ArtDefineTag>TERRACOTTA ARMY</ArtDefineTag> 
-			<MaxStartEra>ERA_MEDIEVAL</MaxStartEra> 
-			<TrainedFreePromotion>PROMOTION_NO_EXPERIENCE</TrainedFreePromotion>  
-			<PrereqTech>TECH_CONSTRUCTION</PrereqTech> 
+			<Cost>315</Cost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>100</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_TERRACOTTA_ARMY</BuildingClass>
+			<ArtDefineTag>TERRACOTTA ARMY</ArtDefineTag>
+			<MaxStartEra>ERA_MEDIEVAL</MaxStartEra>
+			<FreeBuildingThisCity>BUILDINGCLASS_ARMORY</FreeBuildingThisCity>
+			<PrereqTech>TECH_METAL_CASTING</PrereqTech>
             <SpecialistType>SPECIALIST_ENGINEER</SpecialistType> 			
 			<GreatPeopleRateChange>1</GreatPeopleRateChange> 
 			<DisplayPosition>2</DisplayPosition> 
@@ -137654,6 +137626,48 @@
   <Row><Atlas>DPRK_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>NorthKoreaAlpha_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
   <Row><Atlas>DPRK_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>NorthKoreaAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
   <Row><Atlas>DPRK_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>NorthKoreaAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+		<Row>
+			<Atlas>TERRACOTTA_WARRIOR_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>TerracottaWarriorAtlas_256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TERRACOTTA_WARRIOR_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>TerracottaWarriorAtlas_128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TERRACOTTA_WARRIOR_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>TerracottaWarriorAtlas_80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TERRACOTTA_WARRIOR_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>TerracottaWarriorAtlas_64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TERRACOTTA_WARRIOR_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>TerracottaWarriorAtlas_45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TERRACOTTA_WARRIOR_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TerracottaWarriorAtlas_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 </IconTextureAtlases>
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -234891,6 +234905,15 @@
 			<DefaultUnit>UNIT_GAWAIN</DefaultUnit> 
 		</Row>
 	  <Row><Type>UNITCLASS_MINECRAFT_CHOICE</Type><Description>TXT_KEY_TRAIT_MINECRAFT_SHORT</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><InstanceCostModifier>0</InstanceCostModifier><DefaultUnit>UNIT_MINECRAFT_BONUS_FOOD</DefaultUnit></Row>
+		<Row> 
+			<Type>UNITCLASS_TERRACOTTA_WARRIOR</Type> 
+			<Description>TXT_KEY_UNIT_TERRACOTTA_WARRIOR</Description> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>-1</MaxTeamInstances> 
+			<MaxPlayerInstances>-1</MaxPlayerInstances> 
+			<InstanceCostModifier>0</InstanceCostModifier> 
+			<DefaultUnit>UNIT_TERRACOTTA_WARRIOR</DefaultUnit> 
+		</Row>
 </UnitClasses>
 
 	<Table name="UnitCombatInfos">
@@ -273017,6 +273040,14 @@
 		<Delete />
 
 		<Row> 
+			<UnitType>UNIT_TERRACOTTA_WARRIOR</UnitType> 
+			<UnitAIType>UNITAI_ATTACK</UnitAIType> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_TERRACOTTA_WARRIOR</UnitType> 
+			<UnitAIType>UNITAI_DEFENSE</UnitAIType> 
+		</Row>
+		<Row> 
 			<UnitType>UNIT_SETTLER</UnitType> 
 			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
 		</Row>
@@ -275646,6 +275677,10 @@
 	<Unit_ClassUpgrades>
 		<Delete />
 
+		<Row> 
+			<UnitType>UNIT_TERRACOTTA_WARRIOR</UnitType> 
+			<UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType> 
+		</Row>
 		<Row> 
 			<UnitType>UNIT_ENGLISH_SHIPOFTHELINE</UnitType> 
 			<UnitClassType>UNITCLASS_BATTLESHIP</UnitClassType> 
@@ -278426,6 +278461,10 @@
 	<Unit_FreePromotions>
 		<Delete />
 
+		<Row> 
+			<UnitType>UNIT_TERRACOTTA_WARRIOR</UnitType> 
+			<PromotionType>PROMOTION_MARCH</PromotionType> 
+		</Row>
 		<Row> 
 			<UnitType>UNIT_AZTEC_JAGUAR</UnitType> 
 			<PromotionType>PROMOTION_JAGUAR</PromotionType> 
@@ -292095,6 +292134,34 @@
 			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
   <Row><Type>UNIT_ASSASSIN_ASSASSIN</Type><Description>TXT_KEY_UNIT_ASSASSIN_ASSASSIN</Description><Civilopedia>TXT_KEY_UNIT_ASSASSIN_ASSASSIN_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_ASSASSIN_ASSASSIN_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_ASSASSIN_ASSASSIN</Help><Combat>5</Combat><Cost>33</Cost><FaithCost>100</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_SCOUT</Class><CombatClass>UNITCOMBAT_RECON</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI><NoBadGoodies>true</NoBadGoodies><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><ObsoleteTech>TECH_SCIENTIFIC_THEORY</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_ARCHER</GoodyHutUpgradeUnitClass><AdvancedStartCost>10</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_ASSASSIN_ASSASSIN</UnitArtInfo><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas><UnitFlagAtlas>ASSASSIN_FLAG_ATLAS</UnitFlagAtlas></Row>
+		<!-- Terracotta Army -->
+		<Row>
+			<Type>UNIT_TERRACOTTA_WARRIOR</Type>
+			<Description>TXT_KEY_UNIT_TERRACOTTA_WARRIOR</Description>
+			<Civilopedia>TXT_KEY_UNIT_TERRACOTTA_WARRIOR_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_TERRACOTTA_WARRIOR_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_TERRACOTTA_WARRIOR</Help>
+			<Combat>20</Combat>
+			<Cost>-1</Cost>
+			<FaithCost>-1</FaithCost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<Moves>2</Moves>
+			<Class>UNITCLASS_TERRACOTTA_WARRIOR</Class>
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_MUSKETMAN</GoodyHutUpgradeUnitClass>
+			<AdvancedStartCost>-1</AdvancedStartCost>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<UnitArtInfo>ART_DEF_UNIT_TERRACOTTA_WARRIOR</UnitArtInfo>
+			<UnitFlagIconOffset>35</UnitFlagIconOffset>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>TERRACOTTA_WARRIOR_ATLAS</IconAtlas>
+		</Row>
 </Units>
 
 	<Table name="Victories">

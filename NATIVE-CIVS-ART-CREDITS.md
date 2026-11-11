@@ -7,3 +7,7 @@ Display name and existing church portrait: [JFD’s Wallachia](https://steamcomm
 # Assassin (Assassin's Creed unique unit)
 
 3D model and animations: Assassin unit by Kwadjh, retextured by EclipZe in [Assassins (Assassins creed)](https://forums.civfanatics.com/resources/assassins-assassins-creed.21203/). No license is stated there.
+
+# Terracotta Warrior (Terracotta Army unit)
+
+3D model and textures: "Longswordsman China v2" from danrell's [Civ5 Ancient Unit Pack 07: China](https://forums.civfanatics.com/resources/civ5-ancient-unit-pack-07-china.19554/) on CivFanatics. danrell notes that some units of the pack come from Bakuel's Civ4 units. Files copied unchanged (`.fxsxml`, `.gr2`, `.dds`, `_gloss.dds`); it uses the base game's Roman Legion animations. The unit icon is cropped from the pack's preview render of the same model. No license is stated there; CivFanatics content is shared for use by the community with credit.

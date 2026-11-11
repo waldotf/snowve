@@ -127714,7 +127714,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP"> 
 			<Text>
-				Requires Expansion. +1 [ICON_PRODUCTION] Production from Workshops, Windmills and Factories in all cities.
+				Requires Expansion. +1 [ICON_PRODUCTION] Production from Workshops, Windmills and Factories, and +50% [ICON_PRODUCTION] Production towards building them, in all cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_GLOBE_THEATER_HELP"> 
@@ -128865,7 +128865,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TERRA_COTTA_ARMY_HELP"> 
 			<Text>
-				Land units trained in this city cost an extra 80% base [ICON_PRODUCTION] Production. Gain a duplicate unit upon the completion of a land unit (not when bought).
+				Provides a free Armory in this city and 1 Terracotta Warrior.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEXCOTZINGO_DESC"> 
@@ -143631,6 +143631,18 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_QIN_NU_BING_TEXT">
 			<Text>The nu bing were the crossbowmen of the Qin armies. Their bronze trigger mechanisms were cast to standard measures, so a broken part could be replaced from any armoury. In battle they are thought to have shot in alternating ranks, one rank loosing while the next reloaded. In the tomb of the First Emperor, a formation of kneeling and standing crossbowmen still guards the second pit of the Terracotta Army.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TERRACOTTA_WARRIOR">
+			<Text>Terracotta Warrior</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_TERRACOTTA_WARRIOR">
+			<Text>Medieval melee Unit, only from the Terracotta Army. Heals every turn, even after moving or attacking. Needs no Iron.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TERRACOTTA_WARRIOR_STRATEGY">
+			<Text>The Terracotta Warrior comes from the Terracotta Army wonder and cannot be built or bought. It is about as strong as a Longswordsman, needs no Iron and starts with March, so it heals every turn even after moving or attacking. Lead an attack with it, or keep it in a city under siege. It upgrades to the Musketman and keeps March.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TERRACOTTA_WARRIOR_TEXT">
+			<Text>In 1974 farmers digging a well near Xi'an broke into the edge of a pit filled with broken clay soldiers. It was part of the tomb of Qin Shi Huang, the first emperor of China, who died in 210 BC. Archaeologists estimate that the pits hold about 8,000 life-sized figures of infantry, archers, charioteers and officers, each with its own face and hairstyle. The figures were once painted in bright colours and carried real bronze weapons: swords, spears, dagger-axes and crossbows. They stand in battle order, facing east, to guard the emperor in the afterlife.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_DAWN_QIN_TEXT">
 			<Text>Hail, Ying Zheng, King of Qin! From the valley of the Wei River your armies march east against the six Warring States. Han, Zhao, Wei, Chu, Yan and Qi will fall one after another, and you will take a title no one has held before: Shi Huangdi, the First Emperor. One script, one currency, one law and one measure for all under Heaven; roads and canals across the land, and a great wall against the nomads of the north. But the empire must outlast its founder. Will your dynasty endure ten thousand generations?</Text>
