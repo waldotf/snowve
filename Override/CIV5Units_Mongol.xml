@@ -141048,7 +141048,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_WONDER_LAKE_QUOTE"> 
 			<Text>
-				Huey Teocalli
+				[NEWLINE][TAB][TAB]"We were amazed and said that it was like the enchantments they tell of in the legend of Amadis, on account of the great towers and cues and buildings rising from the water, and all built of masonry."[NEWLINE]- Bernal Diaz del Castillo[NEWLINE][TAB]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_LAKE_WONDER"> 
@@ -141632,6 +141632,33 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_NINE_GARRISONS_HELP">
 			<Text>Requires Art of War. Has 2 empty [ICON_GREAT_WORK] Great Work of Art slots. +15% Military [ICON_PRODUCTION] Production in this city.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_ALTHING_QUOTE">
+			<Text>[NEWLINE][TAB][TAB]"With law shall our land be built up, but with lawlessness laid waste."[NEWLINE]- Njal's Saga[NEWLINE][TAB]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_ALTHING_TEXT">
+			<Text>The Althing is the national assembly of Iceland and one of the oldest parliaments in the world. It was founded around 930 AD, some sixty years after the first Norse settlers arrived, when the chieftains of the island agreed to meet each summer at Thingvellir, a plain in a rift valley east of present-day Reykjavik.[NEWLINE][NEWLINE]For two weeks every year free men gathered there to make laws and settle disputes. The Lawspeaker stood on the Law Rock and recited a third of the laws from memory each year, so that all of them were heard over his three-year term. In the year 1000 the assembly decided that Iceland would adopt Christianity, while allowing pagan worship in private for a time.[NEWLINE][NEWLINE]After Iceland came under the Norwegian crown in 1262, the Althing lost most of its power and served mainly as a court. It was abolished in 1800 and restored in 1845 as an advisory assembly in Reykjavik. It regained legislative power in 1874 and became the parliament of the independent republic in 1944. Thingvellir has been a UNESCO World Heritage Site since 2004.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_TINTAGEL_QUOTE">
+			<Text>[NEWLINE][TAB][TAB]"They found a naked child upon the sands of dark Tintagil by the Cornish sea; and that was Arthur."[NEWLINE]- Alfred Tennyson, Idylls of the King[NEWLINE][TAB]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_TINTAGEL_TEXT">
+			<Text>Tintagel Castle stands on a rocky headland on the north coast of Cornwall. Long before the castle was built, the headland held an important settlement between the fifth and seventh centuries. Large amounts of pottery imported from the Mediterranean have been found there, suggesting the seat of local rulers who traded far beyond Britain.[NEWLINE][NEWLINE]Around 1136 Geoffrey of Monmouth wrote in his History of the Kings of Britain that King Arthur was conceived at Tintagel, after the wizard Merlin disguised Uther Pendragon as Gorlois, Duke of Cornwall. The legend made the place famous. In the 1230s Richard, Earl of Cornwall and brother of King Henry III, acquired the headland and built a castle there, probably more for its fame than for any military value.[NEWLINE][NEWLINE]The castle fell into ruin over the following centuries. In the nineteenth century Alfred Tennyson's Idylls of the King renewed interest in the Arthurian legends, and Tintagel became a destination for visitors. A footbridge connecting the mainland to the island opened in 2019.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_NINE_GARRISONS_QUOTE">
+			<Text>[NEWLINE][TAB][TAB]"To secure ourselves against defeat lies in our own hands, but the opportunity of defeating the enemy is provided by the enemy himself."[NEWLINE]- Sun Tzu, The Art of War[NEWLINE][TAB]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_NINE_GARRISONS_TEXT">
+			<Text>The Nine Garrisons, or Nine Border Towns, were the military commands that guarded the northern frontier of Ming China. After the Mongols were driven out of China in 1368, they remained a constant threat from the steppe, and in 1449 a Mongol army even captured the Zhengtong Emperor at the Battle of Tumu Fortress.[NEWLINE][NEWLINE]Over the following century the Ming organized their northern defences into nine commands stretching from Liaodong in the east to Gansu in the west, among them Jizhou, Xuanfu, Datong and Ningxia. Each command held its own garrison, fortresses and stretch of wall, and much of the brick-faced Great Wall that survives today was built under their command. Supplying so many soldiers in barren frontier lands was a heavy burden on the empire, met by military farms and by merchants who received salt licences in return for delivering grain.[NEWLINE][NEWLINE]The garrisons held the frontier for most of the dynasty, but they could not stop the Manchu, who entered China through Shanhai Pass in 1644 and founded the Qing dynasty.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_APPIAN_QUOTE">
+			<Text>[NEWLINE][TAB][TAB]"Appia longarum teritur regina viarum. (The Appian Way, queen of the long roads, is well trodden.)"[NEWLINE]- Statius, Silvae[NEWLINE][TAB]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_APPIAN_TEXT">
+			<Text>The Via Appia was the first of the great Roman roads. It was begun in 312 BC by the censor Appius Claudius Caecus, after whom it is named, to link Rome with Capua and move armies quickly south during the wars against the Samnites. It was later extended to Brundisium on the Adriatic coast, the main port for ships to Greece and the East.[NEWLINE][NEWLINE]Roman engineers laid the road as straight as the land allowed, on a bed of rubble and gravel topped with closely fitted stone blocks. Milestones, inns and stations for changing horses lined its route, and wealthy Romans built their tombs along it outside the city. In 71 BC, after the slave revolt of Spartacus was crushed, six thousand captured rebels were crucified along the road between Capua and Rome.[NEWLINE][NEWLINE]Long stretches of the original paving can still be walked today, and in 2024 the Via Appia was added to the list of UNESCO World Heritage Sites.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_LAKE_TEXT">
+			<Text>Huey Teocalli, the Great Temple, stood at the heart of Tenochtitlan, the Aztec capital built on an island in Lake Texcoco. Today it is known as the Templo Mayor. The pyramid carried two shrines at its summit, one dedicated to Huitzilopochtli, god of war and the sun, and the other to Tlaloc, god of rain and agriculture.[NEWLINE][NEWLINE]The temple was enlarged at least seven times, each new structure built over the old one. Its rededication under the ruler Ahuitzotl in 1487 was accompanied by great numbers of human sacrifices. Causeways connected the island city to the shores of the lake, and the Spanish who arrived in 1519 were astonished by a city of towers rising from the water.[NEWLINE][NEWLINE]After the conquest of 1521 the Spanish tore down the temple and built Mexico City over its ruins. In 1978 workers digging for electrical cables found a great stone disc of the goddess Coyolxauhqui, and the excavations that followed uncovered the remains of the temple in the centre of the city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_RESOURCE_EXCALIBUR">
 			<Text>Excalibur</Text>
