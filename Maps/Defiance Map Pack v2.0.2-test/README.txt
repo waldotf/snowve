@@ -13,12 +13,15 @@ Changes
   tiles. A typo had disabled that check.
 
 Install by hand
-- Remove older copies of the map pack (such as "Defiance Map Pack v2.0.1") from
+- Remove other copies of the map pack (such as "Defiance Map Pack v2.0.1") from
   ...\Sid Meier's Civilization V\Assets\Maps and from
   Documents\My Games\Sid Meier's Civilization 5\Maps. All versions use the same
   file names, so keeping an old one lets the game pick either.
-- Copy this folder to ...\Sid Meier's Civilization V\Assets\Maps.
-- Every player in a game needs this version.
+- Copy this folder to ...\Sid Meier's Civilization V\Assets\Maps and keep its
+  name, "Defiance Map Pack v2.0.2-test".
+- Every player in a game needs this version in this folder. In multiplayer the
+  game finds the map by its folder: with another folder name the map shows in
+  red in the lobby.
 
 Not changed
 - Defiance Pangea uses the base game's resource placement and was not checked.

@@ -18,6 +18,9 @@ g_PatchNotes = {
   } },
   { Header = "Civilizations", Entries = {
    "[COLOR_YELLOW]North Korea[ENDCOLOR] moves from A tier to D tier."
+  } },
+  { Header = "Defiance maps", Entries = {
+   "The Defiance maps belong in Assets\\Maps\\Defiance Map Pack v2.0.2-test. Everyone needs them in this folder; otherwise the map shows in red in the lobby."
   } }
  }
 };

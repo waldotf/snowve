@@ -47,9 +47,11 @@ Not yet tested in a live game. Everyone must reinstall this build and start a ne
 
 - Moves from A tier to D tier in the lobby's tier list.
 
-### Installer 1.2
+### Defiance maps and Installer 1.2
 
-- A copy of the Defiance Map Pack with the same map scripts as the build (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps, under any folder name, such as Defiance Map Pack v2.0.2-test) is left as it is, and the pack is not copied again. Only other copies, which are older versions, go to MalrosMapsBackup. Before, every copy went there, and a copy under another folder name was replaced by Defiance Map Pack v2.0.2. The installer keeps the version number 1.2; download it again.
+- The Defiance maps belong in Sid Meier's Civilization V\Assets\Maps\Defiance Map Pack v2.0.2-test, the folder of the test pack most players have. In multiplayer the game finds a map by its folder: a player with the same maps in another folder (such as Defiance Map Pack v2.0.2 from the 8.5.3-B3.8 installer) sees the map in red in the lobby. The build has the pack in Maps\Defiance Map Pack v2.0.2-test now; the map scripts are unchanged.
+- The installer leaves Defiance Map Pack v2.0.2-test as it is if it has the same map scripts as the build, and installs it otherwise. Every other copy of the map pack (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps) goes to MalrosMapsBackup, whatever its version. Before, every copy went there, and the pack was installed as Defiance Map Pack v2.0.2. The installer keeps the version number 1.2; download it again.
+- Updated build: the first upload of 8.5.3-B3.9 had the pack in Maps\Defiance Map Pack v2.0.2. If you installed it with the installer, download the installer again (still 1.2) and install again.
 
 ## 8.5.3-B3.8
 

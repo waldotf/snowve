@@ -169,10 +169,11 @@ function Start-Game {
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Maps. The Defiance Map Pack comes with the build, in its Maps folder, and is copied to Assets\Maps like a downloaded
-# map pack (the game does not list map scripts from a DLC folder). Players may have a copy already, in Assets\Maps or
-# Documents\...\Maps, under any folder name. A copy with the same map scripts as the build stays as it is. Any other
-# copy is an older version: the scripts include each other by file name, so it could be loaded instead. Its files go
-# to MalrosMapsBackup next to Documents\...\Maps, and the build's pack is installed unless a matching copy is left.
+# map pack (the game does not list map scripts from a DLC folder). In multiplayer the game finds a map script by its
+# path, so every player needs the pack in the same folder: Assets\Maps\<folder name in the build>. A copy there with
+# the same map scripts as the build stays as it is. Every other copy, in Assets\Maps or Documents\...\Maps, goes to
+# MalrosMapsBackup next to Documents\...\Maps, whatever its version: the scripts include each other by file name, so
+# the game could load it instead.
 
 function Remove-EmptyFolders([string]$Dir, [string]$Root) {
     while ($Dir -and $Dir.Length -gt $Root.Length -and $Dir.StartsWith($Root, [StringComparison]::OrdinalIgnoreCase) -and
@@ -225,11 +226,17 @@ function Update-MapPacks([string]$BuildMaps, [string]$Civ) {
         }
     }
 
-    # A pack is current if it has each of the build's map scripts once, with the same text.
+    # Where the build's packs belong.
+    $targets = @{}
+    foreach ($d in Get-ChildItem -LiteralPath $BuildMaps -Directory) {
+        $targets[[IO.Path]::GetFullPath((Join-Path $Civ ('Assets\Maps\' + $d.Name))).TrimEnd('\').ToLowerInvariant()] = $d
+    }
+
+    # A pack is current if it is in its folder and has each of the build's map scripts once, with the same text.
     $current = @()
     $old = @()
     foreach ($pack in $packs.Values) {
-        $same = $pack.Files.Count -eq $build.Count
+        $same = $targets.ContainsKey($pack.Dir.ToLowerInvariant()) -and $pack.Files.Count -eq $build.Count
         if ($same) {
             $seen = @{}
             foreach ($file in $pack.Files) {
@@ -268,14 +275,14 @@ function Update-MapPacks([string]$BuildMaps, [string]$Civ) {
         }
     }
 
-    if ($current.Count -gt 0) {
-        $result.Folders = @($current | ForEach-Object { $_.Dir })
-        $result.Kept = $true
-        return $result
-    }
+    $result.Folders = @($current | ForEach-Object { $_.Dir })
+    $result.Kept = $current.Count -gt 0
+    $kept = @($current | ForEach-Object { $_.Dir.ToLowerInvariant() })
 
-    # No current copy: the build's pack folders go to Assets\Maps, the way a player installs a downloaded map pack.
-    foreach ($d in Get-ChildItem -LiteralPath $BuildMaps -Directory) {
+    # The build's other packs go to Assets\Maps, the way a player installs a downloaded map pack.
+    foreach ($key in @($targets.Keys)) {
+        if ($kept -contains $key) { continue }
+        $d = $targets[$key]
         $target = Join-Path $Civ ('Assets\Maps\' + $d.Name)
         Remove-FolderQuietly $target
         $source = $d.FullName.TrimEnd('\')
@@ -671,8 +678,8 @@ function Complete-Install {
 
         Remove-FolderQuietly $job.Staging
 
-        # The map pack comes with the build (its Maps folder) and goes to Assets\Maps, unless a copy with the same map
-        # scripts is there already; older copies there or in Documents would clash with it.
+        # The map pack comes with the build (its Maps folder) and goes to Assets\Maps, unless it is there already in its
+        # folder; other copies there or in Documents would clash with it.
         $Progress.Value = 92
         $buildMaps = Join-Path $installed 'Maps'
         $movedMaps = 0
@@ -733,7 +740,7 @@ function Complete-Install {
             $message += "`r`n`r`nThe Defiance maps are in:`r`n  {0}" -f $mapsTarget
         }
         if ($movedMaps -gt 0) {
-            $message += "`r`n`r`n{0} files of an older Defiance Map Pack were moved to:`r`n  {1}" -f $movedMaps, $MapsBackupFolder
+            $message += "`r`n`r`n{0} files of other copies of the Defiance maps were moved to:`r`n  {1}" -f $movedMaps, $MapsBackupFolder
         }
         if ($mapsProblem) {
             $message += "`r`n`r`nThe Defiance maps could not be installed; see the details. Copy the folders in the build's Maps folder to Assets\Maps by hand and remove older copies of the map pack."
