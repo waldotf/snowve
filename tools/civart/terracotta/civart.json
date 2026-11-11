@@ -1,0 +1,12 @@
+{
+	"out_dir": "Mods/Skirmish Mod/Unit Art/Terracotta Warrior",
+	"atlas": {
+		"file": "TerracottaWarriorAtlas_{size}.dds",
+		"columns": 1,
+		"rows": 1,
+		"sizes": [256, 128, 80, 64, 45, 32],
+		"cells": [
+			{ "index": 0, "portrait": "src/terracotta_warrior.png" }
+		]
+	}
+}

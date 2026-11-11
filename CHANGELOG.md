@@ -6,6 +6,13 @@
 
 - Atlantis, Olmec, Oregon, Tikal and Triumvirate: new painted leader icons (lobby, diplomacy, Civilopedia) instead of photos of statues and artefacts, and their own leader screens instead of the borrowed ones of Alexander, Montezuma, Washington, Pacal and Augustus.
 
+### Wonders
+
+- Forbidden Palace: +50% Production towards Workshops, Windmills and Factories in all cities again, on top of the +1 Production from each of them (B3.9 had replaced the +50% with the +1). Cost stays at 400.
+- Terracotta Army: reworked. Now needs Metal Casting (was Construction) and costs 315 Production (was 260). Gives a free Armory in its city (no maintenance, no Barracks needed) and 1 Terracotta Warrior. It no longer duplicates trained land units, no longer adds +80% to their cost, no longer gives them -50% XP, and no longer yields +1 Culture. It keeps +1 Great Engineer point. Construction now has no World Wonder.
+- New unit Terracotta Warrior: only from the Terracotta Army, cannot be built or bought, own unit class (every civilization gets the same unit). 20 Combat Strength, 2 Moves, melee, needs no Iron. Starts with March (heals every turn, even after moving or attacking). Upgrades to Musketman and keeps March. 3D model "Longswordsman China v2" from danrell's Civ5 Ancient Unit Pack 07: China (CivFanatics), in `Mods/Skirmish Mod/Unit Art/Terracotta Warrior/`, with its own art define `ART_DEF_UNIT_TERRACOTTA_WARRIOR` (values of the Longswordsman). Own icon (`TERRACOTTA_WARRIOR_ATLAS`), built from the pack's preview render with `tools/civart/terracotta/civart.json`. Unit flag and strategic-view symbol are still the Longswordsman's. Credits in `NATIVE-CIVS-ART-CREDITS.md` and `tools/civart/terracotta/SOURCES.md`.
+- `PROMOTION_NO_EXPERIENCE` ("Terracotta Unit") is no longer given by anything; its row stays so the promotion IDs after it do not shift. The DLL tables `Building_UnitCombatProductionCostModifiers` and `Building_UnitCombatExtraProduction` stay but are empty.
+
 ## 8.5.3-B3.9
 
 Not yet tested in a live game. Everyone must reinstall this build and start a new game.
