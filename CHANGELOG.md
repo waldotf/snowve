@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Not yet tested in a live game.
+
+### Social policies
+
+- Commerce finisher: Markets (including unique replacements) provide +2 Gold and +2 Science (was +5 each). Banks and Stock Exchanges keep +5 Gold and +5 Science.
+- Commerce finisher: the tooltip now names its -25% building maintenance, which it always had.
+
 ## 8.5.3-B3.9
 
 Not yet tested in a live game. Everyone must reinstall this build and start a new game.
