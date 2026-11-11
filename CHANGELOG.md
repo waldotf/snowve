@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Leader art
+
+- Atlantis, Olmec, Oregon, Tikal and Triumvirate: new painted leader icons (lobby, diplomacy, Civilopedia) instead of photos of statues and artefacts, and their own leader screens instead of the borrowed ones of Alexander, Montezuma, Washington, Pacal and Augustus.
+
 ## 8.5.3-B3.9
 
 Not yet tested in a live game. Everyone must reinstall this build and start a new game.

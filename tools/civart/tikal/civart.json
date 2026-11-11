@@ -4,6 +4,10 @@
 		"icon": [0.95, 0.82, 0.5],
 		"background": [0.1, 0.38, 0.3]
 	},
+	"leader_icon": {
+		"figure": "src/leader_cutout.png",
+		"out": "src/leader_icon.png"
+	},
 	"atlas": {
 		"file": "TikalAtlas_{size}.dds",
 		"columns": 2,
@@ -11,7 +15,7 @@
 		"sizes": [256, 128, 80, 64, 45, 32],
 		"cells": [
 			{ "index": 0, "emblem": "src/emblem.png" },
-			{ "index": 1, "portrait": "src/portrait.jpg" },
+			{ "index": 1, "unit": "src/leader_icon.png", "symbol": "src/emblem.png" },
 			{ "index": 2, "unit": "src/ajaw.png", "symbol": "src/emblem.png" },
 			{ "index": 3, "unit": "src/kuh_nah.png", "symbol": "src/emblem.png" }
 		]
@@ -26,5 +30,12 @@
 		"source": "src/scene.jpg",
 		"width": 1024,
 		"height": 768
+	},
+	"diplo": {
+		"out_dir": "Mods/Lek Mod/Civilization Art/Tikal",
+		"file": "TikalChakTokIchaak_Diplo.dds",
+		"source": "src/diplo.png",
+		"width": 1600,
+		"height": 900
 	}
 }

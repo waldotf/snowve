@@ -176273,7 +176273,7 @@
 			<Description>TXT_KEY_LEADER_AMPHITRITE</Description>
 			<Civilopedia>TXT_KEY_LEADER_AMPHITRITE_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_AMPHITRITE</CivilopediaTag>
-			<ArtDefineTag>Alexander_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>AtlantisAmphitrite_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -176319,7 +176319,7 @@
 			<Description>TXT_KEY_LEADER_CRASSUS</Description>
 			<Civilopedia>TXT_KEY_LEADER_CRASSUS_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CRASSUS</CivilopediaTag>
-			<ArtDefineTag>Augustus_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>TriumvirateCrassus_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>8</MinorCivCompetitiveness>
@@ -176342,7 +176342,7 @@
 			<Description>TXT_KEY_LEADER_CHAK_TOK_ICHAAK</Description>
 			<Civilopedia>TXT_KEY_LEADER_CHAK_TOK_ICHAAK_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_CHAK_TOK_ICHAAK</CivilopediaTag>
-			<ArtDefineTag>Maya_Pacal_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>TikalChakTokIchaak_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>6</WonderCompetitiveness>
 			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
@@ -176388,7 +176388,7 @@
 			<Description>TXT_KEY_LEADER_LO_POK</Description>
 			<Civilopedia>TXT_KEY_LEADER_LO_POK_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_LO_POK</CivilopediaTag>
-			<ArtDefineTag>Montezuma_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>OlmecLoPok_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>7</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
@@ -176411,7 +176411,7 @@
 			<Description>TXT_KEY_LEADER_JOHN_MCLOUGHLIN</Description>
 			<Civilopedia>TXT_KEY_LEADER_JOHN_MCLOUGHLIN_PEDIA</Civilopedia>
 			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN</CivilopediaTag>
-			<ArtDefineTag>Washington_Scene.xml</ArtDefineTag>
+			<ArtDefineTag>OregonMcLoughlin_Scene.xml</ArtDefineTag>
 			<VictoryCompetitiveness>6</VictoryCompetitiveness>
 			<WonderCompetitiveness>5</WonderCompetitiveness>
 			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
