@@ -4,6 +4,10 @@
 		"icon": [0.95, 0.8, 0.4],
 		"background": [0.47, 0.05, 0.27]
 	},
+	"leader_icon": {
+		"figure": "src/leader_cutout.png",
+		"out": "src/leader_icon.png"
+	},
 	"atlas": {
 		"file": "TriumvirateAtlas_{size}.dds",
 		"columns": 2,
@@ -11,7 +15,7 @@
 		"sizes": [256, 128, 80, 64, 45, 32],
 		"cells": [
 			{ "index": 0, "emblem": "src/emblem.png" },
-			{ "index": 1, "portrait": "src/portrait.jpg" },
+			{ "index": 1, "unit": "src/leader_icon.png", "symbol": "src/emblem.png" },
 			{ "index": 2, "unit": "src/legio.png", "symbol": "src/emblem.png" }
 		]
 	},
@@ -25,5 +29,12 @@
 		"source": "src/scene.jpg",
 		"width": 1024,
 		"height": 768
+	},
+	"diplo": {
+		"out_dir": "Mods/Lek Mod/Civilization Art/Triumvirate",
+		"file": "TriumvirateCrassus_Diplo.dds",
+		"source": "src/diplo.png",
+		"width": 1600,
+		"height": 900
 	}
 }
