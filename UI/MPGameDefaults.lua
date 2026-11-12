@@ -22,6 +22,28 @@ local SNOWVE_DEFAULT_MAP_OPTIONS = {
 	[11] = 2,	-- Front Mountain %: 25%
 };
 
+-- Snowve's multiplayer values for game options whose GameOptions Default differs.
+-- Set here rather than in the table so single player keeps the table's defaults
+-- (the AI options especially). gameoptions.md lists every lobby default.
+local SNOWVE_MP_GAME_OPTIONS = {
+	GAMEOPTION_END_TURN_TIMER_ENABLED = true,
+	GAMEOPTION_STRAT_REVEAL = true,
+	GAMEOPTION_SNOW_PENALTY = true,
+	GAMEOPTION_SIMULTANEOUS_PLAYER_TURN_ACTIVATION_ORDER_RANDOMIZED = true,
+	GAMEOPTION_AI_GIMP_NO_RELIGION_SPREAD = true,
+	GAMEOPTION_AI_GIMP_NO_MINOR_RELIGION_SPREAD = true,
+	GAMEOPTION_AI_GIMP_NO_WORLD_WONDER = true,
+	GAMEOPTION_AI_GIMP_ALWAYS_WHITE_PEACE = true,
+	GAMEOPTION_AI_GIMP_NO_BUILDING_SETTLERS = true,
+	GAMEOPTION_AI_NO_VOTE = true,
+	GAMEOPTION_AI_HANDICAP_START = true,
+};
+
+-- Turn timer length. With GAMEOPTION_RELATIVE_TURN_TIMER on (its default) this is a
+-- percent of the per-city and per-unit extra time, not hours or seconds
+-- (CvGame::getMaxTurnLen), so 100 is the standard relative timer.
+local SNOWVE_MP_TURN_TIME = 100;
+
 -- FileName of the default map script, or nil if no multiplayer map script is loaded.
 function GetSnowveDefaultMapScript()
 	local mapScript = GameInfo.MapScripts{Name = SNOWVE_DEFAULT_MAP_NAME, SupportsMultiplayer = 1}();
@@ -60,7 +82,7 @@ function ResetMultiplayerOptions()
 	end
 	PreGame.SetRandomWorldSize( false );
 	PreGame.SetWorldSize( worldSize.ID );
-	PreGame.SetNumMinorCivs( worldSize.DefaultMinorCivs );
+	PreGame.SetNumMinorCivs( 0 );	-- Snowve: no City States by default (was worldSize.DefaultMinorCivs)
 	
 	-- Default Map Type
 	PreGame.SetLoadWBScenario(false);
@@ -90,6 +112,16 @@ function ResetMultiplayerOptions()
 		end
 	end
 	
+	-- Snowve: game options and victories that differ from the table's defaults
+	for optionType, bValue in pairs(SNOWVE_MP_GAME_OPTIONS) do
+		PreGame.SetGameOption(optionType, bValue);
+	end
+	PreGame.SetPitbossTurnTime(SNOWVE_MP_TURN_TIME);
+	local diplomaticVictory = GameInfo.Victories["VICTORY_DIPLOMATIC"];
+	if(diplomaticVictory ~= nil) then
+		PreGame.SetVictory(diplomaticVictory.ID, false);
+	end
+
 	-- Default Game Options
 	if (PreGame.IsHotSeatGame()) then
 		PreGame.SetGameOption("GAMEOPTION_DYNAMIC_TURNS", false);
