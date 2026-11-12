@@ -145235,10 +145235,10 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Utvrda</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_UTVRDA_HELP">
-		<Text>Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 [ICON_PRODUCTION] Production on Hills tiles on or next to the city, +2 [ICON_FOOD] Food if the city is next to a river, and +4 [ICON_GOLD] Gold if the city is on the coast.[NEWLINE][NEWLINE]City must have Walls.</Text>
+		<Text>Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 [ICON_PRODUCTION] Production on Hills tiles on or next to the city, +2 [ICON_FOOD] Food if the city is next to a river, and +4 [ICON_GOLD] Gold if the city is on the coast. Unlike the Castle, it does not need Walls.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_UTVRDA_STRATEGY">
-		<Text>Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 [ICON_PRODUCTION] Production on Hills tiles on or next to the city, +2 [ICON_FOOD] Food if the city is next to a river, and +4 [ICON_GOLD] Gold if the city is on the coast.[NEWLINE][NEWLINE]City must have Walls.</Text>
+		<Text>Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 [ICON_PRODUCTION] Production on Hills tiles on or next to the city, +2 [ICON_FOOD] Food if the city is next to a river, and +4 [ICON_GOLD] Gold if the city is on the coast. Unlike the Castle, it does not need Walls.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_UTVRDA_PEDIA">
 		<Text>An utvrda is a fortress. For more than two hundred years Croatia was a frontier between the Habsburg lands and the Ottoman Empire, and its people built and rebuilt strongholds on hilltops and headlands: Klis above Split, held against the Ottomans until 1537; Nehaj, raised above Senj in 1558 by the Uskoks who raided the Adriatic from it; and Karlovac, a six-pointed star fortress laid out in 1579 between two rivers as the seat of the Military Frontier. Garrisons of hussars and border infantry rode out from these walls to meet raiders before they reached the villages behind them.</Text>

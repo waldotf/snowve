@@ -322745,10 +322745,6 @@ Fruitstrike
 
 	<Building_ClassesNeededInCity>
 		<Row>
-			<BuildingType>BUILDING_UTVRDA</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_TVORNICA</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
 		</Row>
