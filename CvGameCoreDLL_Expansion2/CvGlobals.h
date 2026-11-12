@@ -6364,30 +6364,30 @@ public:
 	{
 		return m_iGREAT_GENERALS_THRESHOLD_INCREASE;
 	}
-	// Science every city loses for each city in the empire beyond SCIENCE_PENALTY_FREE_CITIES (snowve)
+	// City science cost: Science every city loses for each city in the empire beyond the free cities (snowve)
 	inline int getSCIENCE_PENALTY_PER_EXTRA_CITY()
 	{
 		return m_iSCIENCE_PENALTY_PER_EXTRA_CITY;
 	}
-	// Cities the empire can hold before SCIENCE_PENALTY_PER_EXTRA_CITY starts (snowve)
+	// City science cost: default for the lobby's free cities, when a game never set them (snowve)
 	inline int getSCIENCE_PENALTY_FREE_CITIES()
 	{
 		return m_iSCIENCE_PENALTY_FREE_CITIES;
 	}
-	// Feature flag: apply SCIENCE_PENALTY_PER_EXTRA_CITY at all (0 = off, the default) (snowve)
-	inline bool getCITY_COUNT_SCIENCE_PENALTY()
-	{
-		return m_iCITY_COUNT_SCIENCE_PENALTY != 0;
-	}
-	// Percent of its Science modifier a University-class building loses per city in the empire (snowve)
+	// University science cost: percent of its Science modifier a University-class building loses per city (snowve)
 	inline int getUNIVERSITY_SCIENCE_PENALTY_PER_CITY()
 	{
 		return m_iUNIVERSITY_SCIENCE_PENALTY_PER_CITY;
 	}
-	// Feature flag: apply UNIVERSITY_SCIENCE_PENALTY_PER_CITY at all (0 = off, the default) (snowve)
-	inline bool getUNIVERSITY_CITY_COUNT_SCIENCE_PENALTY()
+	// City science cost: a University-class building gives this percent Science minus the free cities (snowve)
+	inline int getUNIVERSITY_SCIENCE_MODIFIER_BASE()
 	{
-		return m_iUNIVERSITY_CITY_COUNT_SCIENCE_PENALTY != 0;
+		return m_iUNIVERSITY_SCIENCE_MODIFIER_BASE;
+	}
+	// University science cost: a University-class building's percent Science before its per-city loss (snowve)
+	inline int getUNIVERSITY_COST_SCIENCE_MODIFIER()
+	{
+		return m_iUNIVERSITY_COST_SCIENCE_MODIFIER;
 	}
 	inline int getGREAT_GENERALS_THRESHOLD_INCREASE_TEAM()
 	{
@@ -9089,9 +9089,9 @@ protected:
 	int m_iGREAT_GENERALS_THRESHOLD_INCREASE;
 	int m_iSCIENCE_PENALTY_PER_EXTRA_CITY;
 	int m_iSCIENCE_PENALTY_FREE_CITIES;
-	int m_iCITY_COUNT_SCIENCE_PENALTY;
 	int m_iUNIVERSITY_SCIENCE_PENALTY_PER_CITY;
-	int m_iUNIVERSITY_CITY_COUNT_SCIENCE_PENALTY;
+	int m_iUNIVERSITY_SCIENCE_MODIFIER_BASE;
+	int m_iUNIVERSITY_COST_SCIENCE_MODIFIER;
 	int m_iGREAT_GENERALS_THRESHOLD_INCREASE_TEAM;
 	int m_iGREAT_GENERALS_THRESHOLD;
 	int m_iUNIT_DEATH_XP_GREAT_GENERAL_LOSS;

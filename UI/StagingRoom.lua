@@ -1563,6 +1563,16 @@ function UpdateOptions()
 				end
 			end
 		end
+
+		-- Snowve Advanced Options: the science cost is always listed (MPGameOptions.lua)
+		local controlTable = g_AdvancedOptionIM:GetInstance();
+		g_AdvancedOptionsList[count] = controlTable;
+		if(IsUniversityScienceCostOption()) then
+			controlTable.Text:LocalizeAndSetText("TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_SUMMARY");
+		else
+			controlTable.Text:LocalizeAndSetText("TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_SUMMARY", GetScienceCostCitiesOption());
+		end
+		count = count + 1;
 		
 		-- Update scrollable panel
 		Controls.AdvancedOptions:CalculateSize();

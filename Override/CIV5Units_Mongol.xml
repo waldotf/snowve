@@ -116666,6 +116666,38 @@ The ship has weather'd every rack; the prize we sought is won."
 				[NEWLINE][ICON_BULLET]University Modifier for Empire Size: {1_Num}%
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_PRODMOD_UNIVERSITY_SCIENCE_COST">
+			<Text>
+				[NEWLINE][ICON_BULLET]University Modifier for Free Cities: {1_Num}%
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_ADVANCED">
+			<Text>Advanced Options</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_ADVANCED_HELP">
+			<Text>Click to show or hide balance settings that most games leave at their defaults.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST">
+			<Text>City Science Cost</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_HELP">
+			<Text>Every city loses 1% [ICON_RESEARCH] Science for each city in your empire beyond the number in the box (7 by default; puppets and conquered cities count). Universities give +(35 minus that number)% [ICON_RESEARCH] Science: +28% with 7. Cannot be combined with University Science Cost.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_UNITS">
+			<Text>free cities</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_SUMMARY">
+			<Text>City Science Cost: {1_Num} free cities</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST">
+			<Text>University Science Cost</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_HELP">
+			<Text>Universities give +33% [ICON_RESEARCH] Science, reduced by 1% for each city in your empire, counted as for Policy costs (puppets and cities being razed do not count). Cities without a University lose nothing. Cannot be combined with City Science Cost.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_SUMMARY">
+			<Text>University Science Cost</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY">
 			<Text>Snow Penalty</Text>
 		</Replace>
