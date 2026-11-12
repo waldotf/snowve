@@ -1,7 +1,7 @@
 # Child pipeline: build CvGameCore_Expansion2.dll / .pdb on Windows, commit them back to
 # snowve-dev as "recompile dll", upload the symbols to Sentry. Started by the dll-build job in
 # .gitlab-ci.yml only when scripts/dll-stale.sh finds that a commit changed the DLL source
-# since the DLL was last rebuilt (or when the pipeline was started from the web UI), so the
+# since the DLL was last rebuilt (or when FORCE_DLL_BUILD is set), so the
 # jobs here have no rules of their own. It runs on the parent's commit: $CI_COMMIT_SHA,
 # $GITLAB_USER_* and the project's CI/CD variables (DLL_PUSH_TOKEN, SENTRY_AUTH_TOKEN) are the
 # parent's. Details: docs/building-the-dll.md, "CI pipeline".
@@ -155,7 +155,7 @@ commit-dll:
       branch=snowve-dev
       push_url=$(printf '%s' "$CI_REPOSITORY_URL" | sed -E "s#^(https?://)[^@]*@#\\1oauth2:${DLL_PUSH_TOKEN}@#")
 
-      # Commit as whoever pushed the source change; the body says it was the pipeline.
+      # Commit as whoever ran the pipeline; the body says it was the pipeline.
       export GIT_AUTHOR_NAME="$GITLAB_USER_NAME" GIT_COMMITTER_NAME="$GITLAB_USER_NAME"
       email="${GITLAB_USER_EMAIL:-${GITLAB_USER_LOGIN}@users.noreply.gitlab.com}"
       export GIT_AUTHOR_EMAIL="$email" GIT_COMMITTER_EMAIL="$email"
@@ -168,14 +168,14 @@ commit-dll:
         git fetch --quiet --depth=1 origin "+refs/heads/$branch:refs/remotes/origin/$branch"
         tip=$(git rev-parse "refs/remotes/origin/$branch")
 
-        # Someone pushed more DLL source since this pipeline's commit: that push has its own
-        # pipeline, which will build and commit a newer DLL. Committing this one would be stale.
+        # Someone pushed more DLL source since this pipeline's commit. Committing this DLL would
+        # be stale; run the pipeline again to build the newer source.
         set +e
         git diff --quiet "$CI_COMMIT_SHA" "$tip" -- CvGameCoreDLL_Expansion2
         rc=$?
         set -e
         if [ "$rc" -eq 1 ]; then
-          echo "snowve-dev has newer DLL source than $CI_COMMIT_SHORT_SHA; leaving the commit to its pipeline."
+          echo "snowve-dev has newer DLL source than $CI_COMMIT_SHORT_SHA; not committing. Run the pipeline again to build it."
           exit 0
         elif [ "$rc" -ne 0 ]; then
           echo "git diff failed (exit $rc)" >&2; exit 1

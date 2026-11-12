@@ -1,11 +1,11 @@
-# Rebuild CvGameCore_Expansion2.dll / .pdb whenever a commit has changed the DLL source since
-# the DLL was last rebuilt: on every push to snowve-dev, dll-stale runs scripts/dll-stale.sh,
-# which compares CvGameCoreDLL_Expansion2/ at the last commit that changed the DLL with the
-# pushed commit. If they differ, dll-build starts ci/dll-build.yml as a child pipeline: build
-# on Windows, commit the result back to snowve-dev as "recompile dll", upload its symbols to
-# Sentry. Deciding by that, not by what one push touched, means a build that failed is retried
-# by the next push whatever it changes (a push that only fixed CI did not rebuild before), and
-# a DLL hand-built and committed with its source counts as current.
+# Rebuild CvGameCore_Expansion2.dll / .pdb on demand: pushes start no pipeline. Build >
+# Pipelines > Run pipeline on snowve-dev runs the checks, then dll-stale runs
+# scripts/dll-stale.sh, which compares CvGameCoreDLL_Expansion2/ at the last commit that changed
+# the DLL with the branch tip. If they differ (or FORCE_DLL_BUILD is set), dll-build starts
+# ci/dll-build.yml as a child pipeline: build on Windows, commit the result back to snowve-dev as
+# "recompile dll", upload its symbols to Sentry. Deciding by that, not by what one push touched,
+# means one run picks up every DLL change pushed since the last build, and a DLL hand-built and
+# committed with its source counts as current.
 #
 # Everything runs on GitLab's hosted runners; nothing to host. The DLL needs the VC++ 2008
 # compiler (the shipped DLL is VC9: PE linker 9.0, MSVCR90), so build-dll installs Visual C++
@@ -19,15 +19,20 @@ stages:
   - test
   - build
 
-# Pushes to snowve-dev, and "Run pipeline" from the web UI on snowve-dev.
+# Shown in the Run pipeline form. Any non-empty value rebuilds even when the DLL is current.
+variables:
+  FORCE_DLL_BUILD:
+    value: ""
+    description: "Set to 1 to rebuild the DLL even if no commit changed its source since the last build."
+
+# Only "Run pipeline" from the web UI on snowve-dev; a push starts nothing.
 .on-snowve-dev:
   rules:
-    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "snowve-dev"
     - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == "snowve-dev"
 
 # Has any commit changed the DLL source since the DLL was last rebuilt? Writes the child
-# pipeline dll-build starts: ci/dll-build.yml if so (and always for a pipeline started from
-# the web UI, which is how to force a rebuild), a one-job "up to date" pipeline if not. The
+# pipeline dll-build starts: ci/dll-build.yml if so (or if FORCE_DLL_BUILD is set), a one-job
+# "up to date" pipeline if not. The
 # full history is about 2 GB of old DLLs and PDBs, so this clones commits and trees only
 # (--filter=blob:none, about 1 MB). The "recompile dll" commit is pushed with ci.skip, so it
 # does not start another round.
@@ -51,8 +56,8 @@ dll-stale:
       rc=$?
       set -e
       if [ "$rc" -gt 1 ]; then exit 1; fi
-      if [ "$rc" -eq 1 ] && [ "$CI_PIPELINE_SOURCE" = "web" ]; then
-        echo "Started from the web UI: building anyway."
+      if [ "$rc" -eq 1 ] && [ -n "${FORCE_DLL_BUILD:-}" ]; then
+        echo "FORCE_DLL_BUILD is set: building anyway."
         git show "$CI_COMMIT_SHA:ci/dll-build.yml" > "$CI_PROJECT_DIR/dll-pipeline.yml"
       fi
   artifacts:
@@ -60,15 +65,13 @@ dll-stale:
     paths:
       - dll-pipeline.yml
 
-# Starts the child pipeline dll-stale wrote, once the checks pass (optional: a push that
-# touched nothing they check has no checks job). strategy: depend gives this job, and so the
+# Starts the child pipeline dll-stale wrote, once the checks pass. strategy: depend gives this job, and so the
 # pipeline, the child's result: a failed Windows build turns the pipeline red.
 dll-build:
   stage: build
   extends: .on-snowve-dev
   needs:
     - job: checks
-      optional: true
     - job: dll-stale
   trigger:
     include:
@@ -77,8 +80,7 @@ dll-build:
     strategy: depend
 
 # The repo's own checkers (tests/), the same ones the pre-commit hook runs on staged files, here
-# over the whole tree on every push that touches what they check. Hosted Linux, about a
-# minute. The job passes (green) only if every checker passes; the log ends with a
+# over the whole tree on every manual run. Hosted Linux, about a minute. The job passes (green) only if every checker passes; the log ends with a
 # PASS/FAIL line per checker. dll-build waits for it, so a failed check stops the
 # pipeline before the 20+ minute Windows build.
 checks:
@@ -86,13 +88,6 @@ checks:
   image: python:3.12-slim
   interruptible: true
   rules:
-    - if: $CI_PIPELINE_SOURCE == "push"
-      changes:
-        - CvGameCoreDLL_Expansion2/**/*
-        - "**/*.lua"
-        - "**/*.xml"
-        - tests/**/*
-        - .gitlab-ci.yml
     - if: $CI_PIPELINE_SOURCE == "web"
   script:
     - |
