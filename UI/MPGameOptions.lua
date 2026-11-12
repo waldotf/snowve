@@ -245,9 +245,10 @@ function RefreshMapTypeDisplay()
 					foundMapEntry = g_MapEntries[1];
 				end
 				
-				-- See if the continents is available though, that one is a better default
+				-- Snowve: prefer the default map (Weevee, then Continents; MPGameDefaults.lua)
+				local defaultFileName = GetSnowveDefaultMapScript();
 				for i, mapEntry in ipairs(g_MapEntries) do
-					if(string.find(Locale.ToLower(mapEntry.FileName), "continents") ~= nil) then
+					if(mapEntry.FileName == defaultFileName) then
 						foundMapEntry = mapEntry;
 						break;
 					end
