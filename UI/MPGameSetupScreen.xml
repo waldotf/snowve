@@ -31,17 +31,13 @@
 
           <Stack ID="GameOptionsFullStack" Anchor="L,T" Offset="0,0" Padding="0" StackGrowth="Bottom" >
 
-            <!-- City State Options -->
-            <Box Anchor="L,T" Size="480,36" Offset="0,0" Color="255.255.255.0" >
-              <Stack ID="CityStateStack" Anchor="L,T" Size="463,32" StackGrowth="Right">
-                <Box Anchor="L,C" Size="160,32" Offset="10,5" Color="255.255.255.0" >
-                  <Label Anchor="L,T" Offset="10,0" Font="TwCenMT20" String="" ID="MinorCivsLabel" />
-                </Box>
-                <Slider Anchor="L,C" Offset="0,0" Length="300" Style="Slider" ID="MinorCivsSlider" WheelSteps="10" />
-              </Stack>
+            <!-- Map Settings: map type and size, then every option the map script adds (dropdowns in
+                 DropDownOptionsStack, checkboxes in MapCheckOptionsStack; MPGameOptions.lua) -->
+            <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" >
+              <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+              <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_SNOWVE_MAP_SETTINGS" Font="TwCenMT20" />
+              <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
             </Box>
-
-            <!-- List of Combo Box Options -->
             <Stack Anchor="L,T" Offset="0,3" Padding="0" StackGrowth="Bottom" ID="DropDownOptionsStack" >
 
               <Container Anchor="L,T" Size="450,32" Offset="20,0">
@@ -53,6 +49,26 @@
                 <Label Anchor="L,C" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" String="TXT_KEY_AD_SETUP_MAP_SIZE" />
                 <PullDown Style="GenericPullDown" ScrollThreshold="400" Offset="150,0" Size="300,27" SpaceForScroll="0" ID="MapSizePullDown"/>
               </Container>
+            </Stack>
+            <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="MapCheckOptionsStack" />
+
+            <!-- Game Settings: everything that is not the map -->
+            <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" >
+              <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+              <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_SNOWVE_GAME_SETTINGS" Font="TwCenMT20" />
+              <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+            </Box>
+            <!-- City State Options -->
+            <Box Anchor="L,T" Size="480,36" Offset="0,0" Color="255.255.255.0" >
+              <Stack ID="CityStateStack" Anchor="L,T" Size="463,32" StackGrowth="Right">
+                <Box Anchor="L,C" Size="160,32" Offset="10,5" Color="255.255.255.0" >
+                  <Label Anchor="L,T" Offset="10,0" Font="TwCenMT20" String="" ID="MinorCivsLabel" />
+                </Box>
+                <Slider Anchor="L,C" Offset="0,0" Length="300" Style="Slider" ID="MinorCivsSlider" WheelSteps="10" />
+              </Stack>
+            </Box>
+
+            <Stack Anchor="L,T" Offset="0,3" Padding="0" StackGrowth="Bottom" ID="GameSettingsStack" >
 
               <Container Anchor="L,T" Size="450,32" Offset="20,0">
                 <Label Anchor="L,C" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" String="TXT_KEY_AD_SETUP_GAME_SPEED" />
@@ -73,7 +89,6 @@
                 <Label Anchor="L,C" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" String="Beliefs Sameturns" />
                 <PullDown Style="GenericPullDown" ScrollThreshold="400" Offset="150,0" Size="300,27" SpaceForScroll="0" ID="AllowSameturnBeliefsPull"/>
               </Container>
-
             </Stack>
 
             <!-- Victory Conditions -->

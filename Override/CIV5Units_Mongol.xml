@@ -116680,6 +116680,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS">
 			<Text>AI Settings</Text>
 		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_MAP_SETTINGS">
+			<Text>Map Settings</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_GAME_SETTINGS">
+			<Text>Game Settings</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST">
 			<Text>City Science Cost</Text>
 		</Row>

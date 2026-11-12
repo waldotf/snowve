@@ -7,6 +7,9 @@ g_GameOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot
 g_DropDownOptionsManager = InstanceManager:new("DropDownOptionInstance", "DropDownOptionRoot", Controls.DropDownOptionsStack);
 g_VictoryCondtionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.VictoryConditionsStack);
 g_DLCAllowedManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.DLCAllowedStack);
+-- Map Settings section: the map script's checkbox options (its dropdowns go in DropDownOptionsStack, which
+-- now holds only map settings; game speed, era, turn mode and beliefs are in GameSettingsStack)
+g_MapCheckOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.MapCheckOptionsStack);
 -- Snowve Advanced Options section: checkbox options listed there instead of in GameOptionsStack
 g_SnowveAdvancedOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.SnowveAdvancedOptionsStack);
 g_SnowveAIOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.SnowveAIOptionsStack);
@@ -1209,6 +1212,7 @@ end
 function RefreshGameOptions()
 
 	g_GameOptionsManager:ResetInstances();
+	g_MapCheckOptionsManager:ResetInstances();
 	g_SnowveAdvancedOptionsManager:ResetInstances();
 	g_SnowveAIOptionsManager:ResetInstances();
 	g_iSnowveAIOptionCount = 0;
@@ -1303,10 +1307,12 @@ function RefreshGameOptions()
 	local sizeY = 0;
 	for _, option in ipairs(options) do
 		local manager = g_GameOptionsManager;
-		if(option.GameOption == true and g_SnowveAIOptionTypes[option.Type]) then
+		if(option.GameOption ~= true) then
+			manager = g_MapCheckOptionsManager;
+		elseif(g_SnowveAIOptionTypes[option.Type]) then
 			manager = g_SnowveAIOptionsManager;
 			g_iSnowveAIOptionCount = g_iSnowveAIOptionCount + 1;
-		elseif(option.GameOption == true and g_SnowveAdvancedOptionTypes[option.Type]) then
+		elseif(g_SnowveAdvancedOptionTypes[option.Type]) then
 			manager = g_SnowveAdvancedOptionsManager;
 		end
 		local gameOption = manager:GetInstance();
@@ -1394,6 +1400,12 @@ function RefreshGameOptions()
 
 	Controls.DropDownOptionsStack:CalculateSize();
 	Controls.DropDownOptionsStack:ReprocessAnchoring();
+
+	Controls.MapCheckOptionsStack:CalculateSize();
+	Controls.MapCheckOptionsStack:ReprocessAnchoring();
+
+	Controls.GameSettingsStack:CalculateSize();
+	Controls.GameSettingsStack:ReprocessAnchoring();
 
 	Controls.VictoryConditionsStack:CalculateSize();
 	Controls.VictoryConditionsStack:ReprocessAnchoring();
