@@ -17424,28 +17424,6 @@ bool CvUnit::isPromotionReady() const
 
 
 //	--------------------------------------------------------------------------------
-// promotion templates: a new unit gets its experience and then the Auto template. While that runs, no "promotion
-// available" notification is added: added and removed again at once, it stayed on screen (the unit couldn't promote).
-// SnowveEndHoldPromotionNotification adds it if the unit still has a promotion to pick.
-static bool s_bSnowveHoldPromotionNotification = false;
-
-void CvUnit::SnowveHoldPromotionNotification()
-{
-	s_bSnowveHoldPromotionNotification = true;
-}
-
-void CvUnit::SnowveEndHoldPromotionNotification()
-{
-	VALIDATE_OBJECT
-	s_bSnowveHoldPromotionNotification = false;
-	if(isPromotionReady())
-	{
-		m_bPromotionReady = false;
-		setPromotionReady(true);
-	}
-}
-
-//	--------------------------------------------------------------------------------
 void CvUnit::setPromotionReady(bool bNewValue)
 {
 	VALIDATE_OBJECT
@@ -17460,7 +17438,7 @@ void CvUnit::setPromotionReady(bool bNewValue)
 			SetActivityType(ACTIVITY_AWAKE);
 		}
 
-		if(bNewValue && !s_bSnowveHoldPromotionNotification)
+		if(bNewValue)
 		{
 			CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
 			if(pNotifications)

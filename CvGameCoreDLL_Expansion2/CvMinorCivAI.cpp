@@ -7566,7 +7566,6 @@ void CvMinorCivAI::DoSpawnUnit(PlayerTypes eMajor)
 			{
 				// NQMP GJS - the code inside this for loop is pre-existing, it was put inside the for loop for the mod
 				CvUnit* pNewUnit = GET_PLAYER(eMajor).initUnit(eUnit, iX, iY);
-				CvUnit::SnowveHoldPromotionNotification(); // promotion templates: no notification before the Auto template
 
 				// If player trait is to enhance minor bonuses, give this unit some free experience
 				if(GET_PLAYER(eMajor).GetPlayerTraits()->GetCityStateBonusModifier() > 0)
@@ -7578,8 +7577,6 @@ void CvMinorCivAI::DoSpawnUnit(PlayerTypes eMajor)
 				{
 					if(GetPlayer()->getCapitalCity())
 						GetPlayer()->getCapitalCity()->addProductionExperience(pNewUnit);
-					GET_PLAYER(eMajor).ApplyAutoPromotionTemplate(pNewUnit); // promotion templates: the Auto template
-					pNewUnit->SnowveEndHoldPromotionNotification();
 
 					Localization::String strMessage = Localization::Lookup("TXT_KEY_NOTIFICATION_CITY_STATE_UNIT_SPAWN");
 					strMessage << GetPlayer()->getNameKey();
@@ -7590,7 +7587,6 @@ void CvMinorCivAI::DoSpawnUnit(PlayerTypes eMajor)
 				}
 				else
 				{
-					pNewUnit->SnowveEndHoldPromotionNotification();
 					pNewUnit->kill(false);	// Could not find a spot!
 				}
 			} // NQMP GJS - Patronage Finisher end

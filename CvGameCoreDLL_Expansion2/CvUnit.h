@@ -1016,8 +1016,6 @@ public:
 	bool isPromotionReady() const;
 	void setPromotionReady(bool bNewValue);
 	void testPromotionReady();
-	void SnowveEndHoldPromotionNotification(); // promotion templates
-	static void SnowveHoldPromotionNotification();
 
 	bool isDelayedDeath() const;
 	bool isDelayedDeathExported() const;

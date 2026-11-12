@@ -323,14 +323,6 @@ public:
 	void ChangeNumChops(int iChange);
 	int GetNumTimesOpenedDemographics() const;
 	void ChangeNumTimesOpenedDemographics(int Change);
-
-	// Promotion templates (UI/SnowvePromotionTemplates.lua): per unit combat type PROMOTION_TEMPLATE_SLOTS slots of
-	// PROMOTION_TEMPLATE_FIELDS entries: 4 promotions (-1 = empty), then the Auto flag (0/1). Saved (player version 20).
-	enum { PROMOTION_TEMPLATE_SLOTS = 2, PROMOTION_TEMPLATE_FIELDS = 5 };
-	int GetPromotionTemplateEntry(int iCombat, int iSlot, int iField) const;
-	void SetPromotionTemplateEntry(int iCombat, int iSlot, int iField, int iValue);
-	bool ApplyPromotionTemplate(CvUnit* pUnit, int iSlot);
-	void ApplyAutoPromotionTemplate(CvUnit* pUnit);
 	int GetUnitsDamageHealed() const;
 	void ChangeUnitsDamageHealed(int iChange);
 	// Fighting Ability replay graph (ported from skirm): kills, damage and healing weighted by CvUnit::GetFightingValue
@@ -1903,7 +1895,6 @@ protected:
 	// Plain vector rather than a sync archive variable: it only ever changes when a Great Writer is
 	// expended, which every client runs from the same game event.
 	std::vector<int> m_aiGreatWriterCultureBoostExpiry;
-	std::vector<int> m_aiPromotionTemplates; // (combat * SLOTS + slot) * FIELDS + field, see GetPromotionTemplateEntry
 	int m_iTourismBonusTurns;
 	FAutoVariable<int, CvPlayer> m_iGoldenAgeProgressMeter;
 	FAutoVariable<int, CvPlayer> m_iGoldenAgeMeterMod;

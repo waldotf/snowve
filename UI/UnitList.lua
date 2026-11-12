@@ -6,7 +6,6 @@
 -------------------------------------------------
 include( "InstanceManager" );
 include( "SupportFunctions" );
-include( "SnowveTargetDistance" );
 include( "SnowveUnitPromotions" ); -- Snowve: promotions column
 local m_MilitaryIM = InstanceManager:new( "UnitInstance", "Root", Controls.MilitaryStack );
 local m_CivilianIM = InstanceManager:new( "UnitInstance", "Root", Controls.CivilianStack );
@@ -15,7 +14,6 @@ local m_SortTable;
 local eName     = 0;
 local eStatus   = 1;
 local eHealth = 2;
-local eDistance = 3; -- Snowve: distance to the target tile (UI/SnowveTargetTile.lua)
 
 local m_SortMode = eName;
 local m_bSortReverse = false;
@@ -97,61 +95,6 @@ Events.SerialEventUnitTeleportedToHex.Add( OnChangeEvent );
 Events.GameplaySetActivePlayer.Add(OnChangeEvent);
 
 -------------------------------------------------
--- Snowve: target tile (Alt + click a tile) and "Air units only" filter.
--- While a tile is tagged, a "Dist." column takes its room from the Status column and the list sorts by it
--- (order in UI/SnowveTargetDistance.lua). Clearing the tile goes back to sorting by name.
--------------------------------------------------
-local g_Target = nil;
-local g_AirOnly = false;
-
-function ApplyDistanceColumn()
-    local bOn = g_Target ~= nil;
-    Controls.SortDistance:SetHide( not bOn );
-    Controls.SortStatus:SetSizeX( bOn and 114 or 150 );
-    Controls.SortStatusAnim:SetSizeX( bOn and 114 or 150 );
-    Controls.SortStatusHL:SetSizeX( bOn and 114 or 150 );
-    Controls.HeaderStack:CalculateSize();
-    Controls.HeaderStack:ReprocessAnchoring();
-end
-
-function ShowDistance( instance, unit, sortEntry )
-    local bOn = g_Target ~= nil;
-    instance.StatusBox:SetSizeX( bOn and 124 or 160 );
-    instance.Status:SetWrapWidth( bOn and 124 or 160 );
-    instance.PromoBox:SetSizeX( bOn and 116 or 152 );
-    instance.DistBox:SetHide( not bOn );
-    local iDist, bInRange = SnowveTargetDistance( unit, sortEntry, g_Target );
-    SnowveSetDistanceLabel( instance.Dist, iDist, bInRange );
-end
-
-LuaEvents.SnowveTargetTileChanged.Add( function( x, y )
-    if x < 0 then
-        g_Target = nil;
-        if m_SortMode == eDistance then
-            m_SortMode = eName;
-            m_bSortReverse = false;
-        end
-    else
-        g_Target = { x = x, y = y };
-        m_SortMode = eDistance;
-    end
-    ApplyDistanceColumn();
-    if not ContextPtr:IsHidden() then
-        UpdateDisplay();
-    end
-end );
-
--- kept in step with the checkbox of the Military Overview
-LuaEvents.SnowveAirOnlyChanged.Add( function( bOn )
-    g_AirOnly = bOn;
-    Controls.AirOnlyCheck:SetCheck( bOn );
-    if not ContextPtr:IsHidden() then
-        UpdateDisplay();
-    end
-end );
-Controls.AirOnlyCheck:RegisterCheckHandler( function( bChecked ) LuaEvents.SnowveAirOnlyChanged( bChecked ); end );
-
--------------------------------------------------
 -------------------------------------------------
 function UpdateDisplay()
 
@@ -171,8 +114,7 @@ function UpdateDisplay()
     m_MilitaryIM:ResetInstances();
     m_CivilianIM:ResetInstances();
    
-    ApplyDistanceColumn();
-    for unit in SnowveListedUnits( pPlayer, g_AirOnly ) -- Snowve: "Air units only" filter
+    for unit in pPlayer:Units()
     do
         local instance;
         local iUnit = unit:GetID();
@@ -296,7 +238,6 @@ function UpdateDisplay()
 	    -- Snowve: the Status column shows the chosen promotions instead (the status still breaks ties when sorting by
 	    -- name); the row grows for the icons (instances are reused, so always set the size)
 	    instance.Status:SetHide( true );
-	    ShowDistance( instance, unit, sortEntry ); -- Snowve: before the promotions, it narrows their box
 	    sortEntry.promoCount = SnowveShowPromotions( instance, unit );
 	    local rowY = 24;
 	    if sortEntry.promoCount > 0 then rowY = 32; end
@@ -376,9 +317,6 @@ function SortFunction( a, b )
 			end
         end;
     else
-		if( m_SortMode == eDistance ) then -- Snowve: target tile
-			return SnowveDistanceLess( entryA, entryB, entryA.name, entryB.name );
-		end
 		if( m_SortMode == eName ) then
 			valueA = Locale.ConvertTextKey( entryA.unit:GetNameKey() );
 			valueB = Locale.ConvertTextKey( entryB.unit:GetNameKey() );
@@ -468,8 +406,6 @@ Controls.SortHealth:RegisterCallback( Mouse.eLClick, OnSort );
 Controls.SortName:SetVoid1( eName );
 Controls.SortStatus:SetVoid1( eStatus );
 Controls.SortHealth:SetVoid1( eHealth );
-Controls.SortDistance:RegisterCallback( Mouse.eLClick, OnSort );
-Controls.SortDistance:SetVoid1( eDistance );
 
 	
 -------------------------------------------------

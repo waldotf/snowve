@@ -58,7 +58,5 @@
 	     thicker than the stock .2 contours) and a white fill at 26/255 = about 10% opacity. -->
 	<style name="SnowveSettlePlan" type="HexContour" width=".35" texture="hex_contour2.dds" color="231,213,0,255" />
 	<style name="SnowveSettlePlanFill" type="FilledHex" width ="1" color="255,255,255,26" />
-	<!-- Snowve target tile (Alt + click; UI/SnowveTargetTile.lua), white outline -->
-	<style name="SnowveTargetTile" type="HexContour" width=".25" texture="hex_contour2.dds" color="255,255,255,255" />
 
 </Highlights>

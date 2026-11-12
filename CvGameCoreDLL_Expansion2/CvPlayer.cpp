@@ -66,10 +66,8 @@
 //	 * Fighting Ability counters (m_iFightingKillValue ... m_iFightingHealed), appended at the end.
 // Version 20
 //	 * Nuke replay graph counters (m_iNukeDamageDealt, m_iNukeUnitsKilled), appended at the end.
-// Version 21
-//	 * Promotion templates (m_aiPromotionTemplates), appended at the end.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 21;
+const int g_CurrentCvPlayerVersion = 20;
 
 // Fighting Ability: what a city conquest counts as a kill for the conqueror and a loss for the old owner, in units
 // (CvPlayer::GetFightingUnitValue); see RecordFightingCityCapture
@@ -921,7 +919,6 @@ void CvPlayer::uninit()
 	m_iCultureBonusTurns = 0;
 	m_iTourismBonusTurns = 0;
 	m_aiGreatWriterCultureBoostExpiry.clear();
-	m_aiPromotionTemplates.clear();
 	m_iGoldenAgeProgressMeter = 0;
 	m_iGoldenAgeMeterMod = 0;
 	m_iNumGoldenAges = 0;
@@ -9475,96 +9472,6 @@ int CvPlayer::GetNumTimesOpenedDemographics() const
 void CvPlayer::ChangeNumTimesOpenedDemographics(int iChange)
 {
 	m_iNumTimesOpenedDemographics = (m_iNumTimesOpenedDemographics + iChange);
-}
-
-//	--------------------------------------------------------------------------------
-// Promotion templates. The templates live on each player's PC; the UI sends them here
-// (network -10, only entries that differ) so the game has them in the save and can apply the Auto one by itself.
-int CvPlayer::GetPromotionTemplateEntry(int iCombat, int iSlot, int iField) const
-{
-	const int iEmpty = (iField == PROMOTION_TEMPLATE_FIELDS - 1) ? 0 : -1;
-	if (iCombat < 0 || iSlot < 0 || iSlot >= PROMOTION_TEMPLATE_SLOTS || iField < 0 || iField >= PROMOTION_TEMPLATE_FIELDS)
-		return iEmpty;
-	const int iIndex = (iCombat * PROMOTION_TEMPLATE_SLOTS + iSlot) * PROMOTION_TEMPLATE_FIELDS + iField;
-	if (iIndex >= (int)m_aiPromotionTemplates.size())
-		return iEmpty;
-	return m_aiPromotionTemplates[iIndex];
-}
-
-//	--------------------------------------------------------------------------------
-void CvPlayer::SetPromotionTemplateEntry(int iCombat, int iSlot, int iField, int iValue)
-{
-	if (iCombat < 0 || iCombat >= GC.getNumUnitCombatClassInfos() || iSlot < 0 || iSlot >= PROMOTION_TEMPLATE_SLOTS || iField < 0 || iField >= PROMOTION_TEMPLATE_FIELDS)
-		return;
-	const bool bAutoField = (iField == PROMOTION_TEMPLATE_FIELDS - 1);
-	if (bAutoField)
-		iValue = (iValue != 0) ? 1 : 0;
-	else if (iValue < -1 || iValue >= GC.getNumPromotionInfos())
-		return;
-
-	const int iNeeded = GC.getNumUnitCombatClassInfos() * PROMOTION_TEMPLATE_SLOTS * PROMOTION_TEMPLATE_FIELDS;
-	const int iOldSize = (int)m_aiPromotionTemplates.size();
-	if (iOldSize < iNeeded)
-	{
-		m_aiPromotionTemplates.resize(iNeeded);
-		for (int i = iOldSize; i < iNeeded; i++)
-			m_aiPromotionTemplates[i] = ((i % PROMOTION_TEMPLATE_FIELDS) == PROMOTION_TEMPLATE_FIELDS - 1) ? 0 : -1;
-	}
-	m_aiPromotionTemplates[(iCombat * PROMOTION_TEMPLATE_SLOTS + iSlot) * PROMOTION_TEMPLATE_FIELDS + iField] = iValue;
-
-	// only one Auto slot per unit combat type
-	if (bAutoField && iValue == 1)
-	{
-		for (int iOther = 0; iOther < PROMOTION_TEMPLATE_SLOTS; iOther++)
-			if (iOther != iSlot)
-				m_aiPromotionTemplates[(iCombat * PROMOTION_TEMPLATE_SLOTS + iOther) * PROMOTION_TEMPLATE_FIELDS + iField] = 0;
-	}
-}
-
-//	--------------------------------------------------------------------------------
-// gives the unit the template's promotions in order while it can pick one; promotions it has or can't take are skipped
-bool CvPlayer::ApplyPromotionTemplate(CvUnit* pUnit, int iSlot)
-{
-	if (pUnit == NULL || pUnit->getOwner() != GetID())
-		return false;
-	const int iCombat = (int)pUnit->getUnitCombatType();
-	if (iCombat < 0)
-		return false;
-
-	bool bAny = false;
-	for (int iField = 0; iField < PROMOTION_TEMPLATE_FIELDS - 1; iField++)
-	{
-		if (!pUnit->isPromotionReady())
-			break;
-		const PromotionTypes ePromotion = (PromotionTypes)GetPromotionTemplateEntry(iCombat, iSlot, iField);
-		if (ePromotion == NO_PROMOTION || pUnit->isHasPromotion(ePromotion))
-			continue;
-		if (pUnit->canPromote(ePromotion, -1))
-		{
-			pUnit->promote(ePromotion, -1);
-			bAny = true;
-		}
-	}
-	return bAny;
-}
-
-//	--------------------------------------------------------------------------------
-// a unit was trained, bought or gifted by a City-State: apply the slot marked Auto for its combat type, if any
-void CvPlayer::ApplyAutoPromotionTemplate(CvUnit* pUnit)
-{
-	if (pUnit == NULL || !isHuman())
-		return;
-	const int iCombat = (int)pUnit->getUnitCombatType();
-	if (iCombat < 0)
-		return;
-	for (int iSlot = 0; iSlot < PROMOTION_TEMPLATE_SLOTS; iSlot++)
-	{
-		if (GetPromotionTemplateEntry(iCombat, iSlot, PROMOTION_TEMPLATE_FIELDS - 1) == 1)
-		{
-			ApplyPromotionTemplate(pUnit, iSlot);
-			return;
-		}
-	}
 }
 
 int CvPlayer::GetUnitsDamageHealed() const
@@ -25013,18 +24920,6 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iNukeDamageDealt;
 		kStream >> m_iNukeUnitsKilled;
 	}
-
-	m_aiPromotionTemplates.clear();
-	if(uiVersion >= 21)
-	{
-		int iNumTemplateEntries = 0;
-		kStream >> iNumTemplateEntries;
-		m_aiPromotionTemplates.resize(iNumTemplateEntries);
-		for(int iI = 0; iI < iNumTemplateEntries; iI++)
-		{
-			kStream >> m_aiPromotionTemplates[iI];
-		}
-	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -25522,12 +25417,6 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iFightingHealed;
 	kStream << m_iNukeDamageDealt;
 	kStream << m_iNukeUnitsKilled;
-
-	kStream << (int)m_aiPromotionTemplates.size();
-	for(unsigned int ui = 0; ui < m_aiPromotionTemplates.size(); ui++)
-	{
-		kStream << m_aiPromotionTemplates[ui];
-	}
 }
 
 //	--------------------------------------------------------------------------------

@@ -154188,7 +154188,7 @@ Fruitstrike
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
-		<!-- Read by CvGame::InitPlayers. -->
+		<!-- Read by CvGame::InitPlayers (MR !41). -->
 		<Row>
 			<ID>55</ID>
 			<Type>GAMEOPTION_HIGH_CONTRAST_CIV_COLORS</Type>

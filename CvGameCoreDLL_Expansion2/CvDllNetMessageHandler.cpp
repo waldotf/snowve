@@ -674,27 +674,6 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		DLLUI->setDirty(GameData_DIRTY_BIT, true);
 	}
 	else
-	// -10 -- promotion template entry (UI/SnowvePromotionTemplates.lua):
-	// eMinor = ((combat * SLOTS + slot) * FIELDS + field) * 1024 + value + 1
-	if (iUnitID == -10) {
-		const int iData = (int)eMinor;
-		if (iData >= 0) {
-			const int iValue = (iData % 1024) - 1;
-			const int iKey = iData / 1024;
-			const int iField = iKey % CvPlayer::PROMOTION_TEMPLATE_FIELDS;
-			const int iSlot = (iKey / CvPlayer::PROMOTION_TEMPLATE_FIELDS) % CvPlayer::PROMOTION_TEMPLATE_SLOTS;
-			const int iCombat = iKey / (CvPlayer::PROMOTION_TEMPLATE_FIELDS * CvPlayer::PROMOTION_TEMPLATE_SLOTS);
-			GET_PLAYER(ePlayer).SetPromotionTemplateEntry(iCombat, iSlot, iField, iValue);
-		}
-	}
-	else
-	// -11 / -12 -- apply promotion template slot 1 / 2 to a unit (eMinor = unit ID)
-	if (iUnitID == -11 || iUnitID == -12) {
-		CvUnit* pUnit = GET_PLAYER(ePlayer).getUnit((int)eMinor);
-		if (pUnit != NULL)
-			GET_PLAYER(ePlayer).ApplyPromotionTemplate(pUnit, (iUnitID == -11) ? 0 : 1);
-	}
-	else
 	{
 		CvUnit* pkUnit = GET_PLAYER(ePlayer).getUnit(iUnitID);
 		GET_PLAYER(eMinor).DoDistanceGift(ePlayer, pkUnit);
