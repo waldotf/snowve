@@ -1016,6 +1016,10 @@ public:
 	bool isPromotionReady() const;
 	void setPromotionReady(bool bNewValue);
 	void testPromotionReady();
+	// Auto-promotion wishlists (CvCity::CreateUnit): no "promotion available" notification while the wishlist is applied;
+	// RefreshPromotionNotification then adds it if the unit still has a promotion to pick.
+	static void SetHoldPromotionNotification(bool bHold);
+	void RefreshPromotionNotification();
 
 	bool isDelayedDeath() const;
 	bool isDelayedDeathExported() const;

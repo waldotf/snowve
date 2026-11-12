@@ -17424,6 +17424,25 @@ bool CvUnit::isPromotionReady() const
 
 
 //	--------------------------------------------------------------------------------
+static bool s_bHoldPromotionNotification = false;
+
+void CvUnit::SetHoldPromotionNotification(bool bHold)
+{
+	s_bHoldPromotionNotification = bHold;
+}
+
+//	--------------------------------------------------------------------------------
+void CvUnit::RefreshPromotionNotification()
+{
+	VALIDATE_OBJECT
+	if(isPromotionReady())
+	{
+		m_bPromotionReady = false;
+		setPromotionReady(true);
+	}
+}
+
+//	--------------------------------------------------------------------------------
 void CvUnit::setPromotionReady(bool bNewValue)
 {
 	VALIDATE_OBJECT
@@ -17438,7 +17457,7 @@ void CvUnit::setPromotionReady(bool bNewValue)
 			SetActivityType(ACTIVITY_AWAKE);
 		}
 
-		if(bNewValue)
+		if(bNewValue && !s_bHoldPromotionNotification)
 		{
 			CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
 			if(pNotifications)

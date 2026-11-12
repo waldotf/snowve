@@ -271,6 +271,43 @@
 			Press on a tile to mark a city spot for your team (press again to pick a teammate or clear it). Hold, drag to another tile and release to draw an arrow.
 		</Text>
 	</Row>
+	<!-- Auto-promotion wishlists (UI/SkirmAutoPromoCore.lua, texts from the skirm branch) -->
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TITLE">
+		<Text>Auto-promotions</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT">
+		<Text>Choose a unit type this city can train.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT_COMBAT">
+		<Text>Choose a unit combat class this city can train.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TAB_UNITS">
+		<Text>Unit Types</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TAB_COMBAT">
+		<Text>Combat Classes</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COMBAT_PREFIX">
+		<Text>[Combat]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVED_EMPTY">
+		<Text>Empty</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVED_HEADER">
+		<Text>Saved Wishlists</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_CLEAR">
+		<Text>Clear Wishlist</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVE">
+		<Text>Save Wishlist</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COPY_ALL">
+		<Text>Copy to all Cities</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COPY_ALL_TT">
+		<Text>Give every city you own (puppets excepted) this wishlist.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_DISMISS_ALL">
 		<Text>
 			Dismiss All Notifications

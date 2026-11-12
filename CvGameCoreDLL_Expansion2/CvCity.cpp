@@ -951,6 +951,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		m_aiYieldPerGrowth[iYield] = 0;
 		m_aiYieldFromGrowth[iYield] = 0;
 	}
+	m_aiAutoPromotions.clear();
 	m_bEverCapital = false;
 	m_bIndustrialRouteToCapital = false;
 	m_bFeatureSurrounded = false;
@@ -2135,6 +2136,22 @@ CityTaskResult CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOpt
 
 	case TASK_ANNEX_PUPPET:
 		DoAnnex();
+		break;
+
+	case TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT:
+		ClearAutoPromotions(AUTO_PROMOTION_FOR_UNIT, iData1);
+		break;
+
+	case TASK_SKIRM_APPEND_AUTO_PROMOTION:
+		AppendAutoPromotion(AUTO_PROMOTION_FOR_UNIT, iData1, iData2);
+		break;
+
+	case TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT_COMBAT:
+		ClearAutoPromotions(AUTO_PROMOTION_FOR_UNIT_COMBAT, iData1);
+		break;
+
+	case TASK_SKIRM_APPEND_AUTO_PROMOTION_FOR_UNIT_COMBAT:
+		AppendAutoPromotion(AUTO_PROMOTION_FOR_UNIT_COMBAT, iData1, iData2);
 		break;
 
 	default:
@@ -8891,6 +8908,154 @@ int CvCity::GetUniversityScienceCostModifier(YieldTypes eIndex) const
 }
 
 //	--------------------------------------------------------------------------------
+// A promotion can go on a unit combat class's wishlist if units of that class can ever pick it. Whether a given unit
+// can take it (prerequisites, experience) is only known when it is trained, and CvUnit::canPromote checks that then.
+static bool IsAutoPromotionChoosable(int iUnitCombat, int iPromotion)
+{
+	if(iUnitCombat < 0 || iUnitCombat >= GC.getNumUnitCombatClassInfos() || iPromotion < 0 || iPromotion >= GC.getNumPromotionInfos())
+	{
+		return false;
+	}
+	CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo((PromotionTypes)iPromotion);
+	return pkPromotionInfo != NULL && !pkPromotionInfo->IsCannotBeChosen() && pkPromotionInfo->GetUnitCombatClass(iUnitCombat);
+}
+
+//	--------------------------------------------------------------------------------
+/// Can iPromotion go on this city's wishlist for iUnitType? (Lua: City:IsSkirmAutoTrainPromotionAllowed)
+bool CvCity::IsAutoTrainPromotionAllowed(int iUnitType, int iPromotion) const
+{
+	VALIDATE_OBJECT
+	if(iUnitType < 0 || iUnitType >= GC.getNumUnitInfos())
+	{
+		return false;
+	}
+	CvUnitEntry* pkUnitInfo = GC.getUnitInfo((UnitTypes)iUnitType);
+	return pkUnitInfo != NULL && IsAutoPromotionChoosable(pkUnitInfo->GetUnitCombatType(), iPromotion);
+}
+
+//	--------------------------------------------------------------------------------
+/// Can iPromotion go on this city's wishlist for iUnitCombat? (Lua: City:IsSkirmAutoTrainPromotionAllowedForUnitCombat)
+bool CvCity::IsAutoTrainPromotionAllowedForUnitCombat(int iUnitCombat, int iPromotion) const
+{
+	VALIDATE_OBJECT
+	return IsAutoPromotionChoosable(iUnitCombat, iPromotion);
+}
+
+//	--------------------------------------------------------------------------------
+/// Empties the wishlist of one unit type or combat class (TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_*)
+void CvCity::ClearAutoPromotions(int iKind, int iTarget)
+{
+	VALIDATE_OBJECT
+	std::vector<int> aiKept;
+	for(uint ui = 0; ui + 2 < m_aiAutoPromotions.size(); ui += 3)
+	{
+		if(m_aiAutoPromotions[ui] != iKind || m_aiAutoPromotions[ui + 1] != iTarget)
+		{
+			aiKept.push_back(m_aiAutoPromotions[ui]);
+			aiKept.push_back(m_aiAutoPromotions[ui + 1]);
+			aiKept.push_back(m_aiAutoPromotions[ui + 2]);
+		}
+	}
+	m_aiAutoPromotions.swap(aiKept);
+}
+
+//	--------------------------------------------------------------------------------
+/// Adds a promotion to the end of a wishlist (TASK_SKIRM_APPEND_AUTO_PROMOTION*). Ignored if it can't go on that list,
+/// is on it already, or the list is full.
+void CvCity::AppendAutoPromotion(int iKind, int iTarget, int iPromotion)
+{
+	VALIDATE_OBJECT
+	if(iKind == AUTO_PROMOTION_FOR_UNIT ? !IsAutoTrainPromotionAllowed(iTarget, iPromotion) : (iKind != AUTO_PROMOTION_FOR_UNIT_COMBAT || !IsAutoTrainPromotionAllowedForUnitCombat(iTarget, iPromotion)))
+	{
+		return;
+	}
+	int iOnList = 0;
+	for(uint ui = 0; ui + 2 < m_aiAutoPromotions.size(); ui += 3)
+	{
+		if(m_aiAutoPromotions[ui] == iKind && m_aiAutoPromotions[ui + 1] == iTarget)
+		{
+			if(m_aiAutoPromotions[ui + 2] == iPromotion)
+			{
+				return;
+			}
+			iOnList++;
+		}
+	}
+	if(iOnList >= MAX_AUTO_PROMOTIONS_PER_LIST)
+	{
+		return;
+	}
+	m_aiAutoPromotions.push_back(iKind);
+	m_aiAutoPromotions.push_back(iTarget);
+	m_aiAutoPromotions.push_back(iPromotion);
+}
+
+//	--------------------------------------------------------------------------------
+const std::vector<int>& CvCity::GetAutoPromotionEntries() const
+{
+	VALIDATE_OBJECT
+	return m_aiAutoPromotions;
+}
+
+//	--------------------------------------------------------------------------------
+/// Is there a wishlist for this unit's type or combat class?
+bool CvCity::HasAutoPromotionsFor(const CvUnit* pUnit) const
+{
+	VALIDATE_OBJECT
+	if(pUnit == NULL)
+	{
+		return false;
+	}
+	const int iUnitType = pUnit->getUnitType();
+	const int iUnitCombat = pUnit->getUnitCombatType();
+	for(uint ui = 0; ui + 2 < m_aiAutoPromotions.size(); ui += 3)
+	{
+		if((m_aiAutoPromotions[ui] == AUTO_PROMOTION_FOR_UNIT && m_aiAutoPromotions[ui + 1] == iUnitType)
+		        || (m_aiAutoPromotions[ui] == AUTO_PROMOTION_FOR_UNIT_COMBAT && m_aiAutoPromotions[ui + 1] == iUnitCombat))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+//	--------------------------------------------------------------------------------
+/// A unit was trained or bought here: give it its unit type's wishlist, then its combat class's, in order, while it can
+/// pick a promotion. Promotions it has (a free one, or on both lists) or can't take yet (prerequisites) are skipped.
+void CvCity::ApplyAutoPromotions(CvUnit* pUnit)
+{
+	VALIDATE_OBJECT
+	if(pUnit == NULL)
+	{
+		return;
+	}
+	for(int iKind = AUTO_PROMOTION_FOR_UNIT; iKind <= AUTO_PROMOTION_FOR_UNIT_COMBAT; iKind++)
+	{
+		const int iTarget = (iKind == AUTO_PROMOTION_FOR_UNIT) ? (int)pUnit->getUnitType() : (int)pUnit->getUnitCombatType();
+		if(iTarget < 0)
+		{
+			continue;
+		}
+		for(uint ui = 0; ui + 2 < m_aiAutoPromotions.size(); ui += 3)
+		{
+			if(m_aiAutoPromotions[ui] != iKind || m_aiAutoPromotions[ui + 1] != iTarget)
+			{
+				continue;
+			}
+			if(!pUnit->isPromotionReady())
+			{
+				return;
+			}
+			const PromotionTypes ePromotion = (PromotionTypes)m_aiAutoPromotions[ui + 2];
+			if(!pUnit->isHasPromotion(ePromotion) && pUnit->canPromote(ePromotion, -1))
+			{
+				pUnit->promote(ePromotion, -1);
+			}
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
 bool CvCity::IsTouchingForeignBorder() const
 {
 	VALIDATE_OBJECT
@@ -13875,7 +14040,20 @@ int CvCity::CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType, bool bUseToSati
 		return FFreeList::INVALID_INDEX;
 	}
 
+	// Auto-promotion wishlist: the experience first, then the list. The "promotion available" notification waits until
+	// both are done, else it stays on screen after the list has used the promotions up.
+	const bool bAutoPromotions = HasAutoPromotionsFor(pUnit);
+	if(bAutoPromotions)
+	{
+		CvUnit::SetHoldPromotionNotification(true);
+	}
 	addProductionExperience(pUnit);
+	if(bAutoPromotions)
+	{
+		ApplyAutoPromotions(pUnit);
+		CvUnit::SetHoldPromotionNotification(false);
+		pUnit->RefreshPromotionNotification();
+	}
 
 	CvPlot* pRallyPlot = getRallyPlot();
 	if(pRallyPlot != NULL)
@@ -15751,6 +15929,17 @@ void CvCity::read(FDataStream& kStream)
 		}
 	}
 
+	if(uiVersion >= 11)
+	{
+		int iNumEntries = 0;
+		kStream >> iNumEntries;
+		m_aiAutoPromotions.resize(iNumEntries > 0 ? iNumEntries : 0);
+		for(int iI = 0; iI < iNumEntries; iI++)
+		{
+			kStream >> m_aiAutoPromotions[iI];
+		}
+	}
+
 	CvCityManager::OnCityCreated(this);
 }
 
@@ -15759,8 +15948,8 @@ void CvCity::write(FDataStream& kStream) const
 {
 	VALIDATE_OBJECT
 
-	// Current version number
-	uint uiVersion = 10;
+	// Current version number (11: auto-promotion wishlists)
+	uint uiVersion = 11;
 	kStream << uiVersion;
 
 	kStream << m_iID;
@@ -15989,6 +16178,11 @@ void CvCity::write(FDataStream& kStream) const
 		kStream << m_aiNearbyHillPlotYield[iYield];
 		kStream << m_aiYieldPerGrowth[iYield];
 		kStream << m_aiYieldFromGrowth[iYield];
+	}
+	kStream << (int)m_aiAutoPromotions.size();
+	for(uint ui = 0; ui < m_aiAutoPromotions.size(); ui++)
+	{
+		kStream << m_aiAutoPromotions[ui];
 	}
 }
 

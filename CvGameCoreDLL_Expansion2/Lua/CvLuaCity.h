@@ -325,6 +325,9 @@ protected:
 	static int lSetOccupied(lua_State* L);
 
 	static int lIsPuppet(lua_State* L);
+	static int lIsSkirmAutoTrainPromotionAllowed(lua_State* L);
+	static int lIsSkirmAutoTrainPromotionAllowedForUnitCombat(lua_State* L);
+	static int lGetSkirmAutoPromotionWishlists(lua_State* L);
 	static int lSetPuppet(lua_State* L);
 
 	static int lGetHappinessFromBuildings(lua_State* L);
