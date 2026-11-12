@@ -169,6 +169,16 @@
                 <CheckBox ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" Font="TwCenMT20" Anchor="L,C" TextAnchorSide="Right" TextOffset="40,0" String="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST" ToolTip="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_HELP" IsChecked="0" ID="UniversityScienceCostCheck" ConsumeMouse="1" />
               </Box>
 
+              <!-- Checkbox options moved here from the main list (MPGameOptions.lua, g_SnowveAdvancedOptionTypes) -->
+              <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="SnowveAdvancedOptionsStack" />
+
+              <!-- AI Settings (MPGameOptions.lua, g_SnowveAIOptionTypes) -->
+              <Box Anchor="L,T" Size="500,30" Offset="0,0" Color="White.0" ID="SnowveAIOptionsHeader" >
+                <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS" Font="TwCenMT20" />
+                <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+              </Box>
+              <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="SnowveAIOptionsStack" />
+
             </Stack>
 
             <!-- DLC -->

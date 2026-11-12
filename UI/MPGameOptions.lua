@@ -7,6 +7,31 @@ g_GameOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot
 g_DropDownOptionsManager = InstanceManager:new("DropDownOptionInstance", "DropDownOptionRoot", Controls.DropDownOptionsStack);
 g_VictoryCondtionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.VictoryConditionsStack);
 g_DLCAllowedManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.DLCAllowedStack);
+-- Snowve Advanced Options section: checkbox options listed there instead of in GameOptionsStack
+g_SnowveAdvancedOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.SnowveAdvancedOptionsStack);
+g_SnowveAIOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.SnowveAIOptionsStack);
+
+-- Game options shown in the Advanced Options section rather than the main checkbox
+-- list: rarely changed balance switches and turn mechanics, and, under its "AI
+-- Settings" heading, the options that only matter with AI players. Where an option
+-- is shown is all this changes; its value, default and summary line are the same.
+local g_SnowveAdvancedOptionTypes = {
+	GAMEOPTION_TWEAKED_SCORING = true,
+	GAMEOPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER = true,
+	GAMEOPTION_AUTOCRACY_WORKER_TERRAIN = true,
+	GAMEOPTION_SIMULTANEOUS_PLAYER_TURN_ACTIVATION_ORDER_RANDOMIZED = true,
+	GAMEOPTION_RELATIVE_TURN_TIMER = true,
+};
+local g_SnowveAIOptionTypes = {
+	GAMEOPTION_AI_GIMP_NO_RELIGION_SPREAD = true,
+	GAMEOPTION_AI_GIMP_NO_MINOR_RELIGION_SPREAD = true,
+	GAMEOPTION_AI_GIMP_NO_WORLD_WONDER = true,
+	GAMEOPTION_AI_GIMP_ALWAYS_WHITE_PEACE = true,
+	GAMEOPTION_AI_GIMP_NO_BUILDING_SETTLERS = true,
+	GAMEOPTION_AI_NO_VOTE = true,
+	GAMEOPTION_AI_HANDICAP_START = true,
+};
+local g_iSnowveAIOptionCount = 0;	-- shown under AI Settings by the last RefreshGameOptions
 
 
 -- Global Variables
@@ -1027,6 +1052,12 @@ function RefreshSnowveAdvancedOptions()
 
 	Controls.CityScienceCostStack:CalculateSize();
 	Controls.CityScienceCostStack:ReprocessAnchoring();
+	Controls.SnowveAdvancedOptionsStack:CalculateSize();
+	Controls.SnowveAdvancedOptionsStack:ReprocessAnchoring();
+	-- No heading over an empty list (a hot seat game shows only single player options).
+	Controls.SnowveAIOptionsHeader:SetHide( g_iSnowveAIOptionCount == 0 );
+	Controls.SnowveAIOptionsStack:CalculateSize();
+	Controls.SnowveAIOptionsStack:ReprocessAnchoring();
 	Controls.SnowveAdvancedStack:CalculateSize();
 	Controls.SnowveAdvancedStack:ReprocessAnchoring();
 end
@@ -1178,6 +1209,9 @@ end
 function RefreshGameOptions()
 
 	g_GameOptionsManager:ResetInstances();
+	g_SnowveAdvancedOptionsManager:ResetInstances();
+	g_SnowveAIOptionsManager:ResetInstances();
+	g_iSnowveAIOptionCount = 0;
 	g_VictoryCondtionsManager:ResetInstances();
 	g_DLCAllowedManager:ResetInstances();
 
@@ -1268,7 +1302,14 @@ function RefreshGameOptions()
 	-- Add Options to UI.
 	local sizeY = 0;
 	for _, option in ipairs(options) do
-		local gameOption = g_GameOptionsManager:GetInstance();
+		local manager = g_GameOptionsManager;
+		if(option.GameOption == true and g_SnowveAIOptionTypes[option.Type]) then
+			manager = g_SnowveAIOptionsManager;
+			g_iSnowveAIOptionCount = g_iSnowveAIOptionCount + 1;
+		elseif(option.GameOption == true and g_SnowveAdvancedOptionTypes[option.Type]) then
+			manager = g_SnowveAdvancedOptionsManager;
+		end
+		local gameOption = manager:GetInstance();
 		
 		local gameOptionTextButton = gameOption.GameOptionRoot:GetTextButton();
 		gameOptionTextButton:SetText(option.Name);
