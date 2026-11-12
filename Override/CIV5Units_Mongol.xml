@@ -4937,7 +4937,7 @@
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_HELP">
-			<Text>With this option enabled, the score and demographics of players on other teams are hidden for the number of turns set in the box next to this option (30 by default), and become visible on that turn. You can always see the score and demographics of your own team. With this option disabled, nothing is hidden.</Text>
+			<Text>With this option enabled, the score and demographics of players on other teams are hidden for the number of turns set in the box next to this option (10 by default), and become visible on that turn. You can always see the score and demographics of your own team. With this option disabled, nothing is hidden.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_UNITS">
 			<Text>turns</Text>
