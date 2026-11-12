@@ -1,14 +1,29 @@
 -------------------------------------------------
--- Shift+F3 opens the unit list in the info corner, and closes it again. No action in the game's tables uses
--- Shift+F3 (plain F3 opens the Military Overview).
+-- A key opens the unit list in the info corner, and closes it again: Shift+F3 by default (no action in the game's
+-- tables uses it; plain F3 opens the Military Overview). Players can rebind it as "Unit List" in the Snowve hotkey
+-- screen (UI/SnowveHotkeys.lua), which sends it with LuaEvents.SnowveCustomHotkeyChanged. This context asks for it
+-- on load (LuaEvents.SnowveHotkeysRequestCustom) and keeps Shift+F3 until it hears back.
 -- Loaded from UI/InGame.lua.
 -------------------------------------------------
 local g_InfoCorner = nil;
 Events.OpenInfoCorner.Add( function( iInfoType ) g_InfoCorner = iInfoType; end );
 
+-- the key (virtual key code, nil = unbound) and its modifiers
+local g_iKey = Keys.VK_F3;
+local g_bCtrl, g_bAlt, g_bShift = false, false, true;
+
+LuaEvents.SnowveCustomHotkeyChanged.Add( function( sType, iKey, bCtrl, bAlt, bShift, sText )
+	if sType ~= "SNOWVE_UNIT_LIST" then
+		return;
+	end
+	g_iKey = iKey;
+	g_bCtrl, g_bAlt, g_bShift = bCtrl == true, bAlt == true, bShift == true;
+end );
+
+-- the key, with exactly its modifiers
 ContextPtr:SetInputHandler( function( uiMsg, wParam, lParam )
-	if uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_F3 and UIManager:GetShift()
-		and not UIManager:GetAlt() and not UIManager:GetControl() then
+	if uiMsg == KeyEvents.KeyDown and g_iKey ~= nil and wParam == g_iKey and UIManager:GetShift() == g_bShift
+		and UIManager:GetAlt() == g_bAlt and UIManager:GetControl() == g_bCtrl then
 		if g_InfoCorner == InfoCornerID.Units then
 			Events.OpenInfoCorner( InfoCornerID.None );
 		else
@@ -18,3 +33,5 @@ ContextPtr:SetInputHandler( function( uiMsg, wParam, lParam )
 	end
 	return false;
 end );
+
+LuaEvents.SnowveHotkeysRequestCustom();

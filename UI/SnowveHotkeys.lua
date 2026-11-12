@@ -23,6 +23,8 @@
 -- instead of calling the DLL. All of them are sent when this context loads and again on
 -- LuaEvents.SnowveHotkeysRequestCustom, which a listener calls when it loads, so load order does not matter.
 --   SNOWVE_PLAYER_INDICATOR   city spot marks and arrows (UI/SnowveSettlePlans.lua), G by default
+--   SNOWVE_DISMISS_ALL        dismiss all notifications (UI/SnowveDismissAll.lua), Shift+D by default
+--   SNOWVE_UNIT_LIST          open or close the unit list (UI/SnowveUnitListKey.lua), Shift+F3 by default
 --
 -- Clash warning: confirming a key, or resetting an action to its default, when another action already has that key
 -- (with the same modifiers) opens ClashPopup, which names the others and asks before binding (FindClashes).
@@ -55,6 +57,10 @@ local CUSTOM_CATEGORY = "Snowve";
 local g_CustomActions = {
 	[0] = { ID = 0, Type = "SNOWVE_PLAYER_INDICATOR", Description = "TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR", Help = "TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_HELP",
 		HotKey = "KB_G", CtrlDown = false, AltDown = false, ShiftDown = false, IconTexture = "SnowvePanelIcons.dds" },
+	[1] = { ID = 1, Type = "SNOWVE_DISMISS_ALL", Description = "TXT_KEY_SNOWVE_HOTKEYS_DISMISS_ALL", Help = "TXT_KEY_SNOWVE_HOTKEYS_DISMISS_ALL_HELP",
+		HotKey = "KB_D", CtrlDown = false, AltDown = false, ShiftDown = true },
+	[2] = { ID = 2, Type = "SNOWVE_UNIT_LIST", Description = "TXT_KEY_SNOWVE_HOTKEYS_UNIT_LIST", Help = "TXT_KEY_SNOWVE_HOTKEYS_UNIT_LIST_HELP",
+		HotKey = "KB_F3", CtrlDown = false, AltDown = false, ShiftDown = true },
 };
 
 local function CategoryName( cat )

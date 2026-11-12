@@ -9,6 +9,9 @@
 -- UI.RemoveNotification. Its button is moved into the panel's BigStack (ChangeParent), so it sits on top of the big
 -- prompts and the panel's own layout counts its height. With EUI the BigStack grows to the left, so the button sits
 -- left of the big prompts there.
+-- The key is Shift+D by default; players can rebind it as "Dismiss All Notifications" in the Snowve hotkey screen
+-- (UI/SnowveHotkeys.lua), which sends it with LuaEvents.SnowveCustomHotkeyChanged. This context asks for it on load
+-- (LuaEvents.SnowveHotkeysRequestCustom) and keeps Shift+D until it hears back.
 -- Loaded from UI/InGame.lua. Nothing goes over the network beyond what a right click on each notification sends.
 -------------------------------------------------
 include( "EUI_utilities" );
@@ -19,6 +22,11 @@ local g_Active = {}; -- notification ID -> type
 local g_BigStack = nil;
 local g_SmallScrollPanel = nil;
 local g_bMoved = false;
+
+-- the Dismiss all key (virtual key code, nil = unbound) and its modifiers, and its text for the tooltip
+local g_iKey = Keys.D;
+local g_bCtrl, g_bAlt, g_bShift = false, false, true;
+local g_sKeyText = "Shift + D";
 
 local function IsDismissable( type )
 	return type ~= NotificationTypes.NOTIFICATION_TECH and type ~= NotificationTypes.NOTIFICATION_PRODUCTION;
@@ -79,6 +87,10 @@ local function DismissAll()
 end
 Controls.DismissAll:RegisterCallback( Mouse.eLClick, DismissAll );
 
+local function RefreshKeyText()
+	Controls.DismissAll:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_DISMISS_ALL_TT", g_sKeyText ) );
+end
+
 Events.NotificationAdded.Add( function( id, type )
 	g_Active[ id ] = type;
 	Refresh();
@@ -93,11 +105,27 @@ Events.GameplaySetActivePlayer.Add( function()
 end );
 Events.SequenceGameInitComplete.Add( Refresh );
 
--- Shift+D
+-- The key from the Snowve hotkey screen: sent when that context loads, when the player rebinds it, and in answer to
+-- LuaEvents.SnowveHotkeysRequestCustom (sent at the end of this file, for when this context loads last)
+LuaEvents.SnowveCustomHotkeyChanged.Add( function( sType, iKey, bCtrl, bAlt, bShift, sText )
+	if sType ~= "SNOWVE_DISMISS_ALL" then
+		return;
+	end
+	g_iKey = iKey;
+	g_bCtrl, g_bAlt, g_bShift = bCtrl == true, bAlt == true, bShift == true;
+	g_sKeyText = sText or "--";
+	RefreshKeyText();
+end );
+
+-- the Dismiss all key, with exactly its modifiers
 ContextPtr:SetInputHandler( function( uiMsg, wParam, lParam )
-	if uiMsg == KeyEvents.KeyDown and wParam == Keys.D and UIManager:GetShift() and not UIManager:GetControl() and not UIManager:GetAlt() then
+	if uiMsg == KeyEvents.KeyDown and g_iKey ~= nil and wParam == g_iKey and UIManager:GetShift() == g_bShift
+		and UIManager:GetControl() == g_bCtrl and UIManager:GetAlt() == g_bAlt then
 		DismissAll();
 		return true;
 	end
 	return false;
 end );
+
+RefreshKeyText();
+LuaEvents.SnowveHotkeysRequestCustom();
