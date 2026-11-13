@@ -642,12 +642,13 @@ end );
 ----------------------------------------------------------------
 -- Button column beside the minimap, bottom to top: strategic view and map
 -- options (both in the XML stack), then turn timer (only when the turn timer is
--- on), map info. Every slot above the stack is placed here from
+-- on), map info, reset turn. Every slot above the stack is placed here from
 -- one running offset so a new button can't land on top of another one. The
 -- hotkey manager button and the Player Indicators and Streamer Panel checkboxes
 -- live in the map options panel. With the turn timer shown the column reaches
 -- 181, under the top of the minimap frame (237: its 276 height less the 39 it
--- hangs below the screen), which leaves room for one more button.
+-- hangs below the screen), which left room for one more button: reset turn,
+-- which ends at 226. The column is full now.
 ----------------------------------------------------------------
 local BUTTON_COLUMN_X = 346;
 local BUTTON_COLUMN_FIRST_Y = 91;	-- directly above the map options button
@@ -660,6 +661,8 @@ function LayoutButtonColumn()
 		y = y + BUTTON_SLOT_HEIGHT;
 	end
 	Controls.MapInfoButton:SetOffsetVal( BUTTON_COLUMN_X, y );
+	y = y + BUTTON_SLOT_HEIGHT;
+	Controls.TurnResetButton:SetOffsetVal( BUTTON_COLUMN_X, y );
 end
 LayoutButtonColumn();
 
@@ -668,3 +671,62 @@ Controls.ShowTimerSpeedButton:SetCheck( IsTimerSpeedButtonEnabled() );
 Controls.ShowSettlePlanPanel:SetCheck( IsSettlePlanPanelEnabled() );
 Controls.NotificationClickGuard:SetCheck( IsNotificationClickGuardEnabled() );
 Controls.RightCurtainBlock:SetHide( not IsNotificationClickGuardEnabled() );
+
+----------------------------------------------------------------
+-- Reset Turn (top of the button column): sends Network.SendGiftUnit( -1, -10 ),
+-- which CvDllNetMessageHandler::ResponseGiftUnit turns into CvPlayer::DoTurnReset
+-- (CvTurnReset.cpp) on every client: units back where they started the turn,
+-- cities founded this turn back to settlers, tile work and chops undone, deals
+-- made this turn broken. Player:GetTurnResetBlocker() says why it can't be used
+-- now; the DLL checks it again when the message arrives. Hidden for observers,
+-- in games where the lobby turned the Reset Turn option off, and for good once
+-- the game is past the option's last turn (Game.GetTurnResetLastTurn, -1 = off).
+----------------------------------------------------------------
+local TURN_RESET_REASONS = {	-- CvPlayer::TurnResetBlocker
+	[2] = "TXT_KEY_SNOWVE_TURN_RESET_AT_WAR",
+	[3] = "TXT_KEY_SNOWVE_TURN_RESET_TURN_OVER",
+	[4] = "TXT_KEY_SNOWVE_TURN_RESET_NOTHING_TO_RESET",
+	[5] = "TXT_KEY_SNOWVE_TURN_RESET_TILE_TAKEN",
+	[6] = "TXT_KEY_SNOWVE_TURN_RESET_CITY_PURCHASE",
+	[7] = "TXT_KEY_SNOWVE_TURN_RESET_DEAL_LOCKED",
+};
+local g_iTurnResetBlocker = nil;
+
+local function UpdateTurnResetButton()
+	local iPlayer = Game.GetActivePlayer();
+	local pPlayer = Players[iPlayer];
+	local bIsObserver = PreGame.GetSlotStatus( iPlayer ) == SlotStatus.SS_OBSERVER;
+	local iLastTurn = Game.GetTurnResetLastTurn();
+	if bIsObserver or pPlayer == nil or not pPlayer:IsAlive() or iLastTurn < 0 or Game.GetElapsedGameTurns() > iLastTurn then
+		Controls.TurnResetButton:SetHide( true );
+		return;
+	end
+	Controls.TurnResetButton:SetHide( false );
+	local iBlocker = pPlayer:GetTurnResetBlocker();
+	if iBlocker == g_iTurnResetBlocker then
+		return;
+	end
+	g_iTurnResetBlocker = iBlocker;
+	Controls.TurnResetButton:SetDisabled( iBlocker ~= 0 );
+	local sTip = Locale.ConvertTextKey( "TXT_KEY_SNOWVE_TURN_RESET_TT", iLastTurn );
+	if TURN_RESET_REASONS[iBlocker] then
+		sTip = sTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( TURN_RESET_REASONS[iBlocker] );
+	end
+	Controls.TurnResetButton:SetToolTipString( sTip );
+end
+
+Controls.TurnResetButton:RegisterCallback( Mouse.eLClick, function()
+	local pPlayer = Players[Game.GetActivePlayer()];
+	if pPlayer ~= nil and pPlayer:GetTurnResetBlocker() == 0 then
+		Network.SendGiftUnit( -1, -10 );
+	end
+end );
+
+-- SerialEventGameDataDirty fires constantly; UpdateTurnResetButton only touches the controls on a change.
+Events.SerialEventGameDataDirty.Add( UpdateTurnResetButton );
+Events.SerialEventUnitInfoDirty.Add( UpdateTurnResetButton );
+Events.ActivePlayerTurnStart.Add( UpdateTurnResetButton );
+Events.ActivePlayerTurnEnd.Add( UpdateTurnResetButton );
+Events.WarStateChanged.Add( UpdateTurnResetButton );
+Events.GameplaySetActivePlayer.Add( function() g_iTurnResetBlocker = nil; UpdateTurnResetButton(); end );
+UpdateTurnResetButton();

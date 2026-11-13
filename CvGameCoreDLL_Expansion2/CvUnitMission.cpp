@@ -1655,7 +1655,14 @@ void CvUnitMission::StartMission(UnitHandle hUnit)
 			else if(pkQueueData->eMissionType == CvTypes::getMISSION_BUILD())
 			{
 				// Gold cost for Improvement construction
-				kUnitOwner.GetTreasury()->ChangeGold(-(kUnitOwner.getBuildCost(hUnit->plot(), (BuildTypes)(hUnit->HeadMissionQueueNode()->iData1))));
+				const BuildTypes eMissionBuild = (BuildTypes)(hUnit->HeadMissionQueueNode()->iData1);
+				const int iBuildGoldCost = kUnitOwner.getBuildCost(hUnit->plot(), eMissionBuild);
+				kUnitOwner.GetTreasury()->ChangeGold(-iBuildGoldCost);
+				// Turn reset: given back if the work is undone
+				if(kUnitOwner.IsTurnResetBuild(*(hUnit.pointer()), eMissionBuild))
+				{
+					kUnitOwner.RecordTurnResetGoldSpent(iBuildGoldCost);
+				}
 
 				auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(hUnit.pointer()));
 				gDLL->GameplayUnitWork(pDllUnit.get(), (hUnit->HeadMissionQueueNode()->iData1));

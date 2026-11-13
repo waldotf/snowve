@@ -112,6 +112,8 @@ CvGame::CvGame() :
 	, m_iAutocracyWorkerTerrainOption(-1)
 	, m_iUniversityScienceCostOption(-1)
 	, m_iScienceCostFreeCitiesOption(-1)
+	, m_iTurnResetOption(-1)
+	, m_iTurnResetLastTurnOption(-1)
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
 	, m_pDiploResponseQuery(NULL)
@@ -1230,6 +1232,8 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iAutocracyWorkerTerrainOption = -1;
 	m_iUniversityScienceCostOption = -1;
 	m_iScienceCostFreeCitiesOption = -1;
+	m_iTurnResetOption = -1;
+	m_iTurnResetLastTurnOption = -1;
 
 	CvString strUTF8DatabasePath = gDLL->GetCacheFolderPath();
 	strUTF8DatabasePath += "Civ5SavedGameDatabase.db";
@@ -7850,12 +7854,45 @@ int CvGame::GetScienceCostFreeCitiesOption() const
 }
 
 //	--------------------------------------------------------------------------------
+/// Is the Reset Turn button on in this game? Lobby checkbox, on by default (its GameOptions row), so a save from
+/// before the option reads the default.
+bool CvGame::IsTurnResetOption() const
+{
+	if(m_iTurnResetOption < 0)
+	{
+		m_iTurnResetOption = isOption("GAMEOPTION_RESET_TURN_BUTTON") ? 1 : 0;
+	}
+
+	return m_iTurnResetOption == 1;
+}
+
+//	--------------------------------------------------------------------------------
+/// The last elapsed turn (0 = the first) the Reset Turn button works on: the number box next to its checkbox in
+/// the lobby. An integer option with no GameOptions row, so a game that never set it gets 50.
+int CvGame::GetTurnResetLastTurnOption() const
+{
+	if(m_iTurnResetLastTurnOption < 0)
+	{
+		int iValue = -1;
+		if(!CvPreGame::GetGameOption("GAMEOPTION_RESET_TURN_LIMIT", iValue) || iValue < 0)
+		{
+			iValue = 50;
+		}
+		m_iTurnResetLastTurnOption = iValue;
+	}
+
+	return m_iTurnResetLastTurnOption;
+}
+
+//	--------------------------------------------------------------------------------
 void CvGame::setOption(GameOptionTypes eIndex, bool bEnabled)
 {
 	CvPreGame::SetGameOption(eIndex, (int)bEnabled);
 	m_iAutocracyWorkerTerrainOption = -1;
 	m_iUniversityScienceCostOption = -1;
 	m_iScienceCostFreeCitiesOption = -1;
+	m_iTurnResetOption = -1;
+	m_iTurnResetLastTurnOption = -1;
 }
 
 //	--------------------------------------------------------------------------------
@@ -7865,6 +7902,8 @@ void CvGame::setOption(const char* pszOption, bool bEnabled)
 	m_iAutocracyWorkerTerrainOption = -1;
 	m_iUniversityScienceCostOption = -1;
 	m_iScienceCostFreeCitiesOption = -1;
+	m_iTurnResetOption = -1;
+	m_iTurnResetLastTurnOption = -1;
 }
 
 

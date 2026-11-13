@@ -388,6 +388,9 @@ public:
 	bool IsAutocracyWorkerTerrainOption() const;
 	bool IsUniversityScienceCostOption() const;
 	int GetScienceCostFreeCitiesOption() const;
+	// Reset Turn button (CvTurnReset.cpp): on in this game, and the last elapsed turn it works on
+	bool IsTurnResetOption() const;
+	int GetTurnResetLastTurnOption() const;
 
 	bool isMPOption(MultiplayerOptionTypes eIndex) const;
 	void setMPOption(MultiplayerOptionTypes eIndex, bool bEnabled);
@@ -603,6 +606,8 @@ public:
 	// Science modifier. Not saved; reset() and setOption clear them.
 	mutable int m_iUniversityScienceCostOption;
 	mutable int m_iScienceCostFreeCitiesOption;
+	mutable int m_iTurnResetOption;
+	mutable int m_iTurnResetLastTurnOption;
 
 	bool AnyoneHasBuildingClass(BuildingClassTypes iBuildingClassType) const;
 

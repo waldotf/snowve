@@ -153,6 +153,21 @@
               </Stack>
             </Box>
 
+            <!-- Reset Turn Check & Edit Box (last turn it works on): GAMEOPTION_RESET_TURN_BUTTON, GAMEOPTION_RESET_TURN_LIMIT -->
+            <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" >
+
+              <Stack ID="ResetTurnStack" Anchor="L,T" Size="463,32" Offset="0,0" StackGrowth="Right">
+                <Box Anchor="L,C"  Size="220,32" Color="255,255,200,0" >
+                  <CheckBox ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" Font="TwCenMT20" Anchor="L,C" TextAnchorSide="Right" TextOffset="40,0" String="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON" ToolTip="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_HELP" IsChecked="1" ID="ResetTurnCheck" ConsumeMouse="1" />
+                </Box>
+                <Box Anchor="L,C"  Size="34,24" Color="255,255,200,255" ID="ResetTurnEditbox">
+                  <Box Anchor="C,C"  Offset="0,0" Size="32,22" Color="0,0,0,255" >
+                    <EditBox Size="30,18" Anchor="L,C" ID="ResetTurnEdit" Font="TwCenMT14" NumberInput="1" MaxLength="3" CallOnChar="1" />
+                  </Box>
+                </Box>
+              </Stack>
+            </Box>
+
             <!-- List of Check Boxes -->
             <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="GameOptionsStack" />
 

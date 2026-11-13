@@ -468,6 +468,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\CvTurnReset.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\CvTypes.cpp"
 				>
 			</File>

@@ -674,6 +674,16 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		DLLUI->setDirty(GameData_DIRTY_BIT, true);
 	}
 	else
+	// -10 -- the player reset their turn (the Reset Turn button, UI/MiniMapPanel.lua; CvTurnReset.cpp).
+	// CvPlayer::DoTurnReset checks again here whether it is allowed, so every client decides the same way.
+	if (iUnitID == -10) {
+		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		if (kPlayer.DoTurnReset()) {
+			DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SNOWVE_TURN_RESET_DONE", kPlayer.getName()).GetCString());
+			DLLUI->setDirty(GameData_DIRTY_BIT, true);
+		}
+	}
+	else
 	{
 		CvUnit* pkUnit = GET_PLAYER(ePlayer).getUnit(iUnitID);
 		GET_PLAYER(eMinor).DoDistanceGift(ePlayer, pkUnit);

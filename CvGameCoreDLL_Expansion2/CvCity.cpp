@@ -12997,6 +12997,7 @@ void CvCity::BuyPlot(int iPlotX, int iPlotY)
 	thisPlayer.GetTreasury()->ChangeGold(-iCost);
 	thisPlayer.ChangeGoldSpentBuys(iCost);
 	thisPlayer.ChangeNumPlotsBought(1);
+	thisPlayer.RecordTurnResetCityPurchase(*this);	// a city founded this turn can no longer be undone
 
 	// See if there's anyone else nearby that could get upset by this action
 	CvCity* pNearbyCity;
@@ -14621,6 +14622,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 
 		GET_PLAYER(getOwner()).GetTreasury()->ChangeGold(-iGoldCost);
 		GET_PLAYER(getOwner()).ChangeGoldSpentBuys(iGoldCost);
+		GET_PLAYER(getOwner()).RecordTurnResetCityPurchase(*this);	// a city founded this turn can no longer be undone
 
 		bool bResult = false;
 		if(eUnitType >= 0)
@@ -14778,6 +14780,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			}
 
 			kPlayer.ChangeFaith(-iFaithCost);
+			kPlayer.RecordTurnResetCityPurchase(*this);	// a city founded this turn can no longer be undone
 
 			// Gold gained (Mausoleum of Halicarnassus) - faith-bought great people count as spawned too
 			if (pUnit->IsGreatPerson())
@@ -14892,6 +14895,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			}
 
 			kPlayer.ChangeFaith(-iFaithCost);
+			kPlayer.RecordTurnResetCityPurchase(*this);	// a city founded this turn can no longer be undone
 
 			if(GC.getLogging())
 			{

@@ -66,8 +66,11 @@
 //	 * Fighting Ability counters (m_iFightingKillValue ... m_iFightingHealed), appended at the end.
 // Version 20
 //	 * Nuke replay graph counters (m_iNukeDamageDealt, m_iNukeUnitsKilled), appended at the end.
+// Version 21
+//	 * Turn reset state (CvPlayer::WriteTurnReset in CvTurnReset.cpp), appended at the end.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 20;
+const int g_CurrentCvPlayerVersion = 21;
+
 
 // Fighting Ability: what a city conquest counts as a kill for the conqueror and a loss for the old owner, in units
 // (CvPlayer::GetFightingUnitValue); see RecordFightingCityCapture
@@ -197,6 +200,13 @@ CvPlayer::CvPlayer() :
 	, m_iFightingHealed(0)
 	, m_iNukeDamageDealt(0)
 	, m_iNukeUnitsKilled(0)
+	, m_iTurnResetTurn(-1)
+	, m_iTurnResetGold(0)
+	, m_iTurnResetImprovementsBuilt(0)
+	, m_iActionResetCount(0)
+	, m_iTurnResetFoundDepth(0)
+	, m_iTurnResetFoundFirstPlot(0)
+	, m_bTurnResetBuildActive(false)
 	, m_iTurnsStagnated(0)
 	, m_iGoldSpentBuys(0)
 	, m_iGoldSpentUpgrades(0)
@@ -891,6 +901,19 @@ void CvPlayer::uninit()
 	m_iFightingHealed = 0;
 	m_iNukeDamageDealt = 0;
 	m_iNukeUnitsKilled = 0;
+	m_iTurnResetTurn = -1;
+	m_aTurnResetUnits.clear();
+	m_aTurnResetPlots.clear();
+	m_aTurnResetCities.clear();
+	m_aTurnResetChops.clear();
+	m_aiTurnResetCreatedUnits.clear();
+	m_iTurnResetGold = 0;
+	m_iTurnResetImprovementsBuilt = 0;
+	m_iActionResetCount = 0;
+	m_iTurnResetFoundDepth = 0;
+	m_iTurnResetFoundFirstPlot = 0;
+	m_aiTurnResetFoundCounters.clear();
+	m_bTurnResetBuildActive = false;
 	m_iTurnsStagnated = 0;
 	m_iGoldSpentBuys = 0;
 	m_iGoldSpentUpgrades = 0;
@@ -3493,6 +3516,12 @@ CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI,
 	{
 		pUnit->init(pUnit->GetID(), eUnit, ((eUnitAI == NO_UNITAI) ? ((UnitAITypes)(pkUnitDef->GetDefaultUnitAIType())) : eUnitAI), GetID(), iX, iY, eFacingDirection, bNoMove, bSetupGraphical, iMapLayer, iNumGoodyHutsPopped);
 
+		// Turn reset: a unit that appears while a city is being founded (a free unit) goes away if the founding is undone
+		if(m_iTurnResetFoundDepth > 0)
+		{
+			RecordTurnResetUnitCreated(*pUnit);
+		}
+
 		// slewis - added for the tutorial
 		if(pUnit->getUnitInfo().GetWorkRate() > 0 && pUnit->getUnitInfo().GetDomainType() == DOMAIN_LAND)
 		{
@@ -3530,6 +3559,12 @@ CvUnit* CvPlayer::initUnitWithNameOffset(UnitTypes eUnit, int nameOffset, int iX
 	if(NULL != pUnit)
 	{
 		pUnit->initWithNameOffset(pUnit->GetID(), eUnit, nameOffset, ((eUnitAI == NO_UNITAI) ? ((UnitAITypes)(pkUnitDef->GetDefaultUnitAIType())) : eUnitAI), GetID(), iX, iY, eFacingDirection, bNoMove, bSetupGraphical, iMapLayer, iNumGoodyHutsPopped);
+
+		// Turn reset: a unit that appears while a city is being founded (a free unit) goes away if the founding is undone
+		if(m_iTurnResetFoundDepth > 0)
+		{
+			RecordTurnResetUnitCreated(*pUnit);
+		}
 
 		// slewis - added for the tutorial
 		if(pUnit->getUnitInfo().GetWorkRate() > 0 && pUnit->getUnitInfo().GetDomainType() == DOMAIN_LAND)
@@ -24920,6 +24955,11 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iNukeDamageDealt;
 		kStream >> m_iNukeUnitsKilled;
 	}
+
+	if(uiVersion >= 21)
+	{
+		ReadTurnReset(kStream);
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -25417,6 +25457,8 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iFightingHealed;
 	kStream << m_iNukeDamageDealt;
 	kStream << m_iNukeUnitsKilled;
+
+	WriteTurnReset(kStream);
 }
 
 //	--------------------------------------------------------------------------------
@@ -27692,6 +27734,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNPAUSES"), iGameTurn, GetTurnPauseCount());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNRESETS"), iGameTurn, GetTurnResetCount());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_ACTIONRESETS"), iGameTurn, GetActionResetCount());
 
 	}
 }

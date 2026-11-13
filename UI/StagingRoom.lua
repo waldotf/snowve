@@ -1558,6 +1558,8 @@ function UpdateOptions()
 					controlTable.Text:LocalizeAndSetText(option.Description);
 					if(option.Type == "GAMEOPTION_HIDE_ENEMY_SCORES") then
 						controlTable.Text:LocalizeAndSetText("TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_SUMMARY", GetScoreRevealTurnOption());
+					elseif(option.Type == "GAMEOPTION_RESET_TURN_BUTTON") then
+						controlTable.Text:LocalizeAndSetText("TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_SUMMARY", GetResetTurnLimitOption());
 					end
 					count = count + 1;
 				end

@@ -2639,6 +2639,135 @@ void CvGameDeals::DoCancelDealsBetweenPlayers(PlayerTypes eFromPlayer, PlayerTyp
 	}
 }
 
+/// Turn reset: did ePlayer make a deal this game turn that is still running?
+bool CvGameDeals::HasTurnResetDeal(PlayerTypes ePlayer)
+{
+	const int iTurn = GC.getGame().getGameTurn();
+	DealList::iterator it;
+	for(it = m_CurrentDeals.begin(); it != m_CurrentDeals.end(); ++it)
+	{
+		if((it->m_eFromPlayer == ePlayer || it->m_eToPlayer == ePlayer) && (int)it->GetStartTurn() == iTurn)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+/// Turn reset: does a deal ePlayer made this turn hold something that can't be handed back? A city changed owner,
+/// peace was made or war declared, or votes were promised in the World Congress.
+bool CvGameDeals::HasTurnResetLockedDeal(PlayerTypes ePlayer)
+{
+	const int iTurn = GC.getGame().getGameTurn();
+	DealList::iterator it;
+	for(it = m_CurrentDeals.begin(); it != m_CurrentDeals.end(); ++it)
+	{
+		if((it->m_eFromPlayer == ePlayer || it->m_eToPlayer == ePlayer) && (int)it->GetStartTurn() == iTurn)
+		{
+			TradedItemList::iterator itemIter;
+			for(itemIter = it->m_TradedItems.begin(); itemIter != it->m_TradedItems.end(); ++itemIter)
+			{
+				switch(itemIter->m_eItemType)
+				{
+				case TRADE_ITEM_CITIES:
+				case TRADE_ITEM_PEACE_TREATY:
+				case TRADE_ITEM_THIRD_PARTY_PEACE:
+				case TRADE_ITEM_THIRD_PARTY_WAR:
+				case TRADE_ITEM_VOTE_COMMITMENT:
+					return true;
+				default:
+					break;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+/// Turn reset: breaks every deal ePlayer made this turn, on both sides. Lasting items (gold per turn, resources,
+/// open borders, pacts, agreements) end the way they end when a deal is cancelled; lump-sum gold, the deal's gold
+/// costs, embassies and declarations of friendship are handed back. Items carried over from a renewed deal end too
+/// (the old deal was already closed). HasTurnResetLockedDeal must be false: those items are not undone here.
+void CvGameDeals::DoCancelTurnResetDeals(PlayerTypes ePlayer)
+{
+	const int iTurn = GC.getGame().getGameTurn();
+	DealList::iterator it;
+	DealList tempDeals;
+	bool bSomethingChanged = false;
+
+	for(it = m_CurrentDeals.begin(); it != m_CurrentDeals.end(); ++it)
+	{
+		tempDeals.push_back(*it);
+	}
+	m_CurrentDeals.clear();
+
+	for(it = tempDeals.begin(); it != tempDeals.end(); ++it)
+	{
+		if(!((it->m_eFromPlayer == ePlayer || it->m_eToPlayer == ePlayer) && (int)it->GetStartTurn() == iTurn))
+		{
+			m_CurrentDeals.push_back(*it);
+			continue;
+		}
+
+		it->m_iFinalTurn = iTurn;
+		TradedItemList::iterator itemIter;
+		for(itemIter = it->m_TradedItems.begin(); itemIter != it->m_TradedItems.end(); ++itemIter)
+		{
+			bSomethingChanged = true;
+			itemIter->m_iFinalTurn = iTurn;
+
+			const PlayerTypes eItemFrom = itemIter->m_eFromPlayer;
+			const PlayerTypes eItemTo = it->GetOtherPlayer(eItemFrom);
+			CvPlayerAI& kFrom = GET_PLAYER(eItemFrom);
+			CvPlayerAI& kTo = GET_PLAYER(eItemTo);
+
+			// FinalizeDeal skipped renewed items entirely (no cost, no effect), so only end what they carried over
+			if(!itemIter->m_bToRenewed)
+			{
+				kFrom.GetTreasury()->ChangeGold(GetTradeItemGoldCost(itemIter->m_eItemType, eItemFrom, eItemTo));
+
+				if(itemIter->m_eItemType == TRADE_ITEM_GOLD)
+				{
+					kFrom.GetTreasury()->ChangeGold(itemIter->m_iData1);
+					kTo.GetTreasury()->ChangeGold(-itemIter->m_iData1);
+					continue;
+				}
+				else if(itemIter->m_eItemType == TRADE_ITEM_ALLOW_EMBASSY)
+				{
+					GET_TEAM(kTo.getTeam()).SetHasEmbassyAtTeam(kFrom.getTeam(), false);
+					continue;
+				}
+				else if(itemIter->m_eItemType == TRADE_ITEM_DECLARATION_OF_FRIENDSHIP)
+				{
+					kFrom.GetDiplomacyAI()->SetDoFAccepted(eItemTo, false);
+					kTo.GetDiplomacyAI()->SetDoFAccepted(eItemFrom, false);
+					continue;
+				}
+			}
+
+			switch(itemIter->m_eItemType)
+			{
+			case TRADE_ITEM_GOLD_PER_TURN:
+			case TRADE_ITEM_RESOURCES:
+			case TRADE_ITEM_OPEN_BORDERS:
+			case TRADE_ITEM_DEFENSIVE_PACT:
+			case TRADE_ITEM_RESEARCH_AGREEMENT:
+			case TRADE_ITEM_TRADE_AGREEMENT:
+				DoEndTradedItem(&*itemIter, eItemTo, true);
+				break;
+			default:
+				break;
+			}
+		}
+		m_HistoricalDeals.push_back(*it);
+	}
+
+	if(bSomethingChanged)
+	{
+		GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
+	}
+}
+
 /// End EVERYONE's deals with eCancelPlayer (typically upon death)
 void CvGameDeals::DoCancelAllDealsWithPlayer(PlayerTypes eCancelPlayer)
 {

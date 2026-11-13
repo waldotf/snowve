@@ -617,6 +617,9 @@ public:
 	bool changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePlayer = NO_PLAYER);
 	bool getAnyBuildProgress() const;
 	void SilentlyResetAllBuildProgress();
+	// Turn reset (CvTurnReset.cpp): the tile's build progress as pairs (build, progress), and putting it back
+	void GetBuildProgressForTurnReset(int& iImprovementUnderConstruction, std::vector<int>& aiBuildProgress) const;
+	void SetBuildProgressForTurnReset(int iImprovementUnderConstruction, const std::vector<int>& aiBuildProgress);
 
 	bool isLayoutDirty() const;							// The plot layout contains resources, routes, and improvements
 	void setLayoutDirty(bool bDirty);

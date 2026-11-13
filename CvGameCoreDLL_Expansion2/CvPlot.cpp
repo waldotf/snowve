@@ -8984,6 +8984,52 @@ bool CvPlot::setRevealedRouteType(TeamTypes eTeam, RouteTypes eNewValue)
 }
 
 //	--------------------------------------------------------------------------------
+// Turn reset: every build with progress on this tile, as pairs (build, progress), and the improvement it was for
+void CvPlot::GetBuildProgressForTurnReset(int& iImprovementUnderConstruction, std::vector<int>& aiBuildProgress) const
+{
+	iImprovementUnderConstruction = m_eImprovementTypeUnderConstruction;
+	aiBuildProgress.clear();
+	if(NULL != m_paiBuildProgress)
+	{
+		for(int iI = 0; iI < GC.getNumBuildInfos(); iI++)
+		{
+			if(m_paiBuildProgress[iI] != 0)
+			{
+				aiBuildProgress.push_back(iI);
+				aiBuildProgress.push_back(m_paiBuildProgress[iI]);
+			}
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+// Turn reset: puts back what GetBuildProgressForTurnReset read; every other build goes back to no progress
+void CvPlot::SetBuildProgressForTurnReset(int iImprovementUnderConstruction, const std::vector<int>& aiBuildProgress)
+{
+	m_eImprovementTypeUnderConstruction = (char)iImprovementUnderConstruction;
+	if(NULL == m_paiBuildProgress)
+	{
+		if(aiBuildProgress.empty())
+		{
+			return;
+		}
+		m_paiBuildProgress = FNEW(short[GC.getNumBuildInfos()], c_eCiv5GameplayDLL, 0);
+	}
+	for(int iI = 0; iI < GC.getNumBuildInfos(); iI++)
+	{
+		m_paiBuildProgress[iI] = 0;
+	}
+	for(unsigned int ui = 0; ui + 1 < aiBuildProgress.size(); ui += 2)
+	{
+		const int iBuild = aiBuildProgress[ui];
+		if(iBuild >= 0 && iBuild < GC.getNumBuildInfos())
+		{
+			m_paiBuildProgress[iBuild] = (short)aiBuildProgress[ui + 1];
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
 void CvPlot::SilentlyResetAllBuildProgress()
 {
 	if(NULL != m_paiBuildProgress)  // if it doesn't exist no point in clearing it out
@@ -9194,6 +9240,7 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 					{
 						GET_PLAYER(pCity->getOwner()).ChangeNumChops(iProduction);
 						pCity->changeFeatureProduction(iProduction);
+						kPlayer.RecordTurnResetChop(*pCity, iProduction, 0);
 						if(pCity->getOwner() == GC.getGame().getActivePlayer())
 						{
 							strBuffer = GetLocalizedText("TXT_KEY_MISC_CLEARING_FEATURE_RESOURCE", GC.getFeatureInfo(getFeatureType())->GetTextKey(), iProduction, pCity->getNameKey());
@@ -9204,6 +9251,7 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 					if (iFood > 0)
 					{
 						pCity->changeFood(iFood);
+						kPlayer.RecordTurnResetChop(*pCity, 0, iFood);
 						if(pCity->getOwner() == GC.getGame().getActivePlayer())
 						{
 							strBuffer = GetLocalizedText("TXT_KEY_MISC_CLEARING_FEATURE_FOOD", GC.getFeatureInfo(getFeatureType())->GetTextKey(), iFood, pCity->getNameKey());

@@ -31,6 +31,30 @@
 			The Turn Timer speed has been set to [COLOR_POSITIVE_TEXT]{2_Speed}[ENDCOLOR] by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_DONE">
+		<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] reset their actions for the turn.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TT">
+		<Text>[COLOR_YELLOW]Reset Turn[ENDCOLOR][NEWLINE]Undo this turn: your units go back to where they started it with their movement restored, cities you founded become settlers again, tile work and chops are taken back, and deals you made this turn are broken for both sides. Gold spent elsewhere, production and research stay as they are. Work by Great People and Archaeologists can't be undone. Available until turn {1_Turn}, never while you are at war.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_AT_WAR">
+		<Text>[COLOR_NEGATIVE_TEXT]Not available while you are at war.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TURN_OVER">
+		<Text>[COLOR_NEGATIVE_TEXT]Your turn is over.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_NOTHING_TO_RESET">
+		<Text>[COLOR_NEGATIVE_TEXT]Nothing to undo yet this turn.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TILE_TAKEN">
+		<Text>[COLOR_NEGATIVE_TEXT]Another player's unit or city is now on a tile one of your units started on.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_CITY_PURCHASE">
+		<Text>[COLOR_NEGATIVE_TEXT]You bought something in a city you founded this turn.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_DEAL_LOCKED">
+		<Text>[COLOR_NEGATIVE_TEXT]A deal you made this turn traded a city, made peace or war, or promised votes, which can't be undone.[ENDCOLOR]</Text>
+	</Row>
 	<Row Tag="TXT_KEY_TURN_TIMER_SPEED_HOST_TT"> 
 		<Text>
 			[COLOR_YELLOW]Turn Timer Speed: {1_Speed}[ENDCOLOR][NEWLINE]Click to make the turn timer run faster (1x, 1.5x, 2x, 4x, 8x, 16x, then back to 1x), so a long timer does not leave everyone waiting on one player. Every turn starts at 1x.
@@ -5001,6 +5025,15 @@
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_SUMMARY">
 			<Text>Hide Enemy Scores: {1_Num} turns</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON">
+			<Text>Reset Turn until turn</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_HELP">
+			<Text>Players get a Reset Turn button beside the minimap that undoes their turn: units go back to where they started it, cities founded become settlers again, tile work is taken back and deals made that turn are broken. It works up to the turn in the box (0 = the first turn only) and never while the player is at war.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_SUMMARY">
+			<Text>Reset Turn: until turn {1_Num}</Text>
 		</Row>
 	<!-- --> 
 
@@ -120740,6 +120773,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNRESETS">
 			<Text>
 				Turn Resets
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_ACTIONRESETS">
+			<Text>
+				Actions Reset
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_HAPPINESSFROMLUXURIES">

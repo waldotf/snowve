@@ -396,6 +396,8 @@ function PopulateGameOptions()
 					iRevealTurn = 10;
 				end
 				controlTable.Text:LocalizeAndSetText("TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_SUMMARY", iRevealTurn);
+			elseif(option.Type == "GAMEOPTION_RESET_TURN_BUTTON") then
+				controlTable.Text:LocalizeAndSetText("TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_SUMMARY", math.max(0, Game.GetTurnResetLastTurn()));
 			end
 			count = count + 1;
 		end

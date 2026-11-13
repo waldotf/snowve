@@ -303,6 +303,7 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 	Method(GetResearchAgreementCost);
 
 	Method(GetCustomOption);
+	Method(GetTurnResetLastTurn);
 
 	Method(GetNumCitiesPolicyCostMod);
 	Method(GetNumCitiesTechCostMod);
@@ -2027,6 +2028,14 @@ int CvLuaGame::lGetCustomOption(lua_State* L)
 	}
 
 	return 0;
+}
+//------------------------------------------------------------------------------
+//int GetTurnResetLastTurn();
+int CvLuaGame::lGetTurnResetLastTurn(lua_State* L)
+{
+	const CvGame& kGame = GC.getGame();
+	lua_pushinteger(L, kGame.IsTurnResetOption() ? kGame.GetTurnResetLastTurnOption() : -1);
+	return 1;
 }
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetNumCitiesPolicyCostMod(lua_State* L)

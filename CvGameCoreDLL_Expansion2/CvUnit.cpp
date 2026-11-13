@@ -3061,6 +3061,8 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 	CvPlot* pOldPlot = plot();
 	CvAssertMsg(pOldPlot, "pOldPlot needs to have a value");
 
+	// Turn reset: remember where this unit started the turn, before moves are spent or it (dis)embarks
+	GET_PLAYER(getOwner()).RecordUnitTurnStart(*this);
 
 	bool bShouldDeductCost = true;
 	int iMoveCost = targetPlot.movementCost(this, plot(), getMoves());
@@ -7079,7 +7081,11 @@ bool CvUnit::found()
 	CvPlayerAI& kPlayer = GET_PLAYER(getOwner());
 	CvPlayerAI& kActivePlayer = GET_PLAYER(eActivePlayer);
 
+	// Turn reset: the settler (or whatever founded) can be rebuilt and the city undone
+	kPlayer.RecordUnitConsumed(*this);
+	kPlayer.BeginTurnResetFound(getX(), getY());
 	kPlayer.found(getX(), getY());
+	kPlayer.EndTurnResetFound(*this);
 
 	if(pPlot->isActiveVisible(false))
 	{
@@ -9342,6 +9348,13 @@ bool CvUnit::build(BuildTypes eBuild)
 		}
 	}
 
+	// Turn reset: remember the tile and the unit before the work, if this work can be undone
+	const bool bTurnResetBuild = kPlayer.IsTurnResetBuild(*this, eBuild);
+	if(bTurnResetBuild)
+	{
+		kPlayer.BeginTurnResetBuild(*this);
+	}
+
 	int iStartedYet = pPlot->getBuildProgress(eBuild);
 
 	// if we are starting something new wipe out the old thing immediately
@@ -9375,6 +9388,13 @@ bool CvUnit::build(BuildTypes eBuild)
 	bFinished = pPlot->changeBuildProgress(eBuild, workRate(false), getOwner());
 
 	finishMoves(); // needs to be at bottom because movesLeft() can affect workRate()...
+
+	// Turn reset: work that can't be undone stays on the tile, so this unit stays where it worked with its moves
+	// spent (giving them back would let it work twice)
+	if(!bTurnResetBuild)
+	{
+		kPlayer.DropUnitFromTurnReset(GetID());
+	}
 
 	if(bFinished)
 	{
@@ -9437,6 +9457,12 @@ bool CvUnit::build(BuildTypes eBuild)
 
 			if(pkBuildInfo->isKill())
 			{
+				// Turn reset: a Work Boat used up by its build is rebuilt if the work is undone
+				if(bTurnResetBuild)
+				{
+					kPlayer.RecordUnitConsumed(*this);
+				}
+
 				if (pPlot->isActiveVisible(false))
 				{
 				}
@@ -9493,6 +9519,11 @@ bool CvUnit::build(BuildTypes eBuild)
 				}
 			}
 		}
+	}
+
+	if(bTurnResetBuild)
+	{
+		kPlayer.EndTurnResetBuild(bFinished && pkBuildInfo != NULL && (pkBuildInfo->getImprovement() != NO_IMPROVEMENT || pkBuildInfo->getRoute() != NO_ROUTE));
 	}
 
 	return bFinished;

@@ -1010,6 +1010,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetWarmongerPreviewString);
 	Method(GetLiberationPreviewString);
 	Method(AddReplayOpenedDemographics);
+	Method(GetTurnResetBlocker);
 
 
 }
@@ -11105,5 +11106,14 @@ int CvLuaPlayer::lAddReplayOpenedDemographics(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	pkPlayer->ChangeNumTimesOpenedDemographics(1);
+	return 1;
+}
+
+//------------------------------------------------------------------------------
+//int GetTurnResetBlocker();
+int CvLuaPlayer::lGetTurnResetBlocker(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	lua_pushinteger(L, pkPlayer->GetTurnResetBlocker());
 	return 1;
 }

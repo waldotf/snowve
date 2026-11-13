@@ -1010,6 +1010,62 @@ end
 Controls.HideScoresCheck:RegisterCallback( Mouse.eLClick, OnHideScoresChecked );
 
 -------------------------------------------------
+-- Reset Turn: checkbox + the last turn the button works on (CvTurnReset.cpp).
+-- The checkbox is GAMEOPTION_RESET_TURN_BUTTON, on by default (its GameOptions
+-- row, which PreGame.GetGameOption falls back to while it is unset). The turn
+-- is the integer option GAMEOPTION_RESET_TURN_LIMIT, which has no row: until it
+-- is set it reads nil here and 50 in the DLL (CvGame::GetTurnResetLastTurnOption).
+-- 0 means turn 0 only. Same prefix caveat as GAMEOPTION_SCORE_REVEAL_TURN above.
+-- At war the button never works, whatever is set here.
+-------------------------------------------------
+local DEFAULT_RESET_TURN_LIMIT = 50;
+
+function GetResetTurnLimitOption()
+	local iTurn = PreGame.GetGameOption("GAMEOPTION_RESET_TURN_LIMIT");
+	if(iTurn == nil or iTurn < 0) then
+		iTurn = DEFAULT_RESET_TURN_LIMIT;
+	end
+	return iTurn;
+end
+
+function IsResetTurnOption()
+	local iValue = PreGame.GetGameOption("GAMEOPTION_RESET_TURN_BUTTON");
+	return iValue == nil or iValue == 1;
+end
+
+function RefreshResetTurnOption()
+	local bOn = IsResetTurnOption();
+	Controls.ResetTurnCheck:SetCheck( bOn );
+	Controls.ResetTurnCheck:SetDisabled( not CanEditGameOptions() );
+	Controls.ResetTurnEditbox:SetHide( not bOn );
+	Controls.ResetTurnEdit:SetText( GetResetTurnLimitOption() );
+	Controls.ResetTurnStack:CalculateSize();
+	Controls.ResetTurnStack:ReprocessAnchoring();
+end
+
+function OnResetTurnChecked()
+	if(CanEditGameOptions()) then
+		PreGame.SetGameOption("GAMEOPTION_RESET_TURN_BUTTON", Controls.ResetTurnCheck:IsChecked());
+		SendGameOptionChanged();
+	end
+	RefreshResetTurnOption();
+end
+Controls.ResetTurnCheck:RegisterCallback( Mouse.eLClick, OnResetTurnChecked );
+
+-- An empty box changes nothing.
+function OnResetTurnEditBoxChange()
+	if(not CanEditGameOptions()) then
+		return;
+	end
+	local iTurn = tonumber( Controls.ResetTurnEdit:GetText() );
+	if(iTurn ~= nil and iTurn >= 0) then
+		PreGame.SetGameOption("GAMEOPTION_RESET_TURN_LIMIT", iTurn);
+		SendGameOptionChanged();
+	end
+end
+Controls.ResetTurnEdit:RegisterCallback( OnResetTurnEditBoxChange )
+
+-------------------------------------------------
 -- Snowve Advanced Options: a section below the game options, collapsed until its
 -- header is clicked (not remembered: each screen opens it collapsed).
 -- Science cost, exactly one of the two checkboxes, read by the DLL in
@@ -1260,7 +1316,8 @@ function RefreshGameOptions()
 		if( option.Type ~= "GAMEOPTION_END_TURN_TIMER_ENABLED" 
 				and option.Type ~= "GAMEOPTION_SIMULTANEOUS_TURNS"
 				and option.Type ~= "GAMEOPTION_DYNAMIC_TURNS"
-				and option.Type ~= "GAMEOPTION_HIDE_ENEMY_SCORES") then 
+				and option.Type ~= "GAMEOPTION_HIDE_ENEMY_SCORES"
+				and option.Type ~= "GAMEOPTION_RESET_TURN_BUTTON") then 
 			local savedValue = PreGame.GetGameOption(option.Type);
 			if(savedValue ~= nil) then
 				option.Checked = savedValue == 1;
@@ -1370,6 +1427,9 @@ function RefreshGameOptions()
 	Controls.HideScoresCheck:SetCheck(PreGame.GetGameOption("GAMEOPTION_HIDE_ENEMY_SCORES") == 1);
 	SetHideScoresOption();
 	Controls.HideScoresCheck:SetDisabled( not bCanEdit );
+
+	-- Configure the Reset Turn checkbox and its last turn.
+	RefreshResetTurnOption();
 
 	RefreshSnowveAdvancedOptions();
 

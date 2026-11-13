@@ -1,0 +1,928 @@
+/*	-------------------------------------------------------------------------------------------------------
+	CvTurnReset.cpp -- the Reset Turn button (UI/MiniMapPanel.lua)
+
+	While at peace, a player can undo what they did this turn, up to the turn set in the lobby (the Reset Turn
+	checkbox and its number box: CvGame::IsTurnResetOption, GetTurnResetLastTurnOption, 50 unless changed):
+	- unit moves: back to the tile, moves and embarked state each unit had before its first move
+	- cities founded: destroyed, and the settler (or whatever founded it) rebuilt on its start tile
+	- tile work: progress taken off, finished improvements, roads and chopped features put back, chop
+	  production and food taken back from the city, build gold refunded, a Work Boat used up rebuilt
+	- deals made this turn: broken on both sides (CvGameDeals::DoCancelTurnResetDeals)
+	Everything else (gold spent elsewhere, production, research, promotions) stays.
+
+	Recording happens as the turn goes:
+	- CvUnit::move -> RecordUnitTurnStart, before moves are spent, so the first call is the start of turn
+	- CvUnit::found -> RecordUnitConsumed, BeginTurnResetFound, CvPlayer::found, EndTurnResetFound
+	- CvUnit::build -> IsTurnResetBuild, BeginTurnResetBuild, the work, RecordUnitConsumed for a unit the build
+	  uses up, EndTurnResetBuild; CvPlot::changeBuildProgress -> RecordTurnResetChop; the build mission's
+	  gold cost -> RecordTurnResetGoldSpent
+	- CvPlayer::initUnit while founding -> RecordTurnResetUnitCreated (free units: Honor's Great General)
+	- CvCity::Purchase / BuyPlot -> RecordTurnResetCityPurchase (a city with purchases can't be undone)
+	For humans, queued multi-turn orders (ongoing builds, long moves) only run once the turn is ended, when the
+	reset is no longer available, so everything recorded while the turn is active came from this turn's orders.
+
+	The state is per game turn (PrepareTurnReset clears it when the turn changes), saved with the player
+	(CvPlayer version 21), and applied on every client from CvDllNetMessageHandler::ResponseGiftUnit (-10).
+	------------------------------------------------------------------------------------------------------- */
+#include "CvGameCoreDLLPCH.h"
+#include "CvGlobals.h"
+#include "CvMap.h"
+#include "CvPlot.h"
+#include "CvCity.h"
+#include "CvUnit.h"
+#include "CvTeam.h"
+#include "CvPlayerAI.h"
+#include "CvPlayer.h"
+#include "CvGameCoreUtils.h"
+#include "CvDealClasses.h"
+#include "CvImprovementClasses.h"
+#include "CvTreasury.h"
+
+// How far from a new city its founding can claim tiles: the first ring, more from Colonialism and civ traits, and
+// New Zealand's Lua claims resources within 2. Only tiles the founding actually changed are kept.
+static const int TURN_RESET_FOUND_RADIUS = 5;
+
+//	--------------------------------------------------------------------------------
+/// Starts this game turn's record if the turn changed. False when the game has no Reset Turn or is past its last
+/// turn: nothing is recorded.
+bool CvPlayer::PrepareTurnReset()
+{
+	CvGame& kGame = GC.getGame();
+	if(!kGame.IsTurnResetOption() || kGame.getElapsedGameTurns() > kGame.GetTurnResetLastTurnOption())
+	{
+		return false;
+	}
+	const int iTurn = kGame.getGameTurn();
+	if(m_iTurnResetTurn != iTurn)
+	{
+		m_iTurnResetTurn = iTurn;
+		m_aTurnResetUnits.clear();
+		m_aTurnResetPlots.clear();
+		m_aTurnResetCities.clear();
+		m_aTurnResetChops.clear();
+		m_aiTurnResetCreatedUnits.clear();
+		m_iTurnResetGold = 0;
+		m_iTurnResetImprovementsBuilt = 0;
+	}
+	return true;
+}
+
+//	--------------------------------------------------------------------------------
+/// The unit's tile, moves and embarked state, unless it was already recorded this turn
+void CvPlayer::RecordUnitTurnStart(const CvUnit& kUnit)
+{
+	if(kUnit.getOwner() != GetID() || !PrepareTurnReset())
+	{
+		return;
+	}
+	const int iUnitID = kUnit.GetID();
+	for(unsigned int ui = 0; ui < m_aTurnResetUnits.size(); ui++)
+	{
+		if(m_aTurnResetUnits[ui].iUnitID == iUnitID)
+		{
+			return;
+		}
+	}
+	TurnResetUnit kEntry;
+	kEntry.iUnitID = iUnitID;
+	kEntry.iX = kUnit.getX();
+	kEntry.iY = kUnit.getY();
+	kEntry.iMoves = kUnit.getMoves();
+	kEntry.bEmbarked = kUnit.isEmbarked();
+	kEntry.bConsumed = false;
+	kEntry.iUnitType = kUnit.getUnitType();
+	kEntry.iUnitAI = kUnit.AI_getUnitAIType();
+	kEntry.iExperience = 0;
+	kEntry.iLevel = 0;
+	kEntry.iDamage = 0;
+	m_aTurnResetUnits.push_back(kEntry);
+}
+
+//	--------------------------------------------------------------------------------
+/// The unit is about to be used up (founding a city, or a build that uses it up): remember what it takes to rebuild it
+void CvPlayer::RecordUnitConsumed(const CvUnit& kUnit)
+{
+	RecordUnitTurnStart(kUnit);
+	if(kUnit.getOwner() != GetID() || !PrepareTurnReset())
+	{
+		return;
+	}
+	for(unsigned int ui = 0; ui < m_aTurnResetUnits.size(); ui++)
+	{
+		TurnResetUnit& kEntry = m_aTurnResetUnits[ui];
+		if(kEntry.iUnitID == kUnit.GetID())
+		{
+			kEntry.bConsumed = true;
+			kEntry.iUnitType = kUnit.getUnitType();
+			kEntry.iUnitAI = kUnit.AI_getUnitAIType();
+			kEntry.iExperience = kUnit.getExperience();
+			kEntry.iLevel = kUnit.getLevel();
+			kEntry.iDamage = kUnit.getDamage();
+			kEntry.strName = kUnit.getNameNoDesc();
+			kEntry.aiPromotions.clear();
+			for(int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+			{
+				if(kUnit.isHasPromotion((PromotionTypes)iI))
+				{
+					kEntry.aiPromotions.push_back(iI);
+				}
+			}
+			return;
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// The unit did something that can't be undone (tile work by a Great Person, say): it stays where it is, moves spent
+void CvPlayer::DropUnitFromTurnReset(int iUnitID)
+{
+	for(unsigned int ui = 0; ui < m_aTurnResetUnits.size(); ui++)
+	{
+		if(m_aTurnResetUnits[ui].iUnitID == iUnitID)
+		{
+			m_aTurnResetUnits.erase(m_aTurnResetUnits.begin() + ui);
+			return;
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Can work of eBuild by this unit be undone? Not by Great People or Archaeologists (they are used up and their
+/// improvements do more than the tile: culture bombs, Great Works), nor improvements that ask for an archaeology
+/// choice, turn into a barbarian camp (Han Border Tribe) or claim tiles.
+bool CvPlayer::IsTurnResetBuild(const CvUnit& kUnit, BuildTypes eBuild) const
+{
+	if(kUnit.IsGreatPerson())
+	{
+		return false;
+	}
+	static const UnitClassTypes eArchaeologistClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_ARCHAEOLOGIST", true);
+	if(eArchaeologistClass != NO_UNITCLASS && kUnit.getUnitClassType() == eArchaeologistClass)
+	{
+		return false;
+	}
+	CvBuildInfo* pkBuildInfo = (eBuild != NO_BUILD) ? GC.getBuildInfo(eBuild) : NULL;
+	if(pkBuildInfo == NULL)
+	{
+		return false;
+	}
+	const ImprovementTypes eImprovement = (ImprovementTypes)pkBuildInfo->getImprovement();
+	if(eImprovement != NO_IMPROVEMENT)
+	{
+		CvImprovementEntry* pkImprovementInfo = GC.getImprovementInfo(eImprovement);
+		if(pkImprovementInfo == NULL || pkImprovementInfo->IsPromptWhenComplete() || pkImprovementInfo->IsBecomesBarbarianCamp() ||
+		        pkImprovementInfo->IsCultureBomb() || pkImprovementInfo->GetCultureBombRadiusNeutral() > 0)
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+//	--------------------------------------------------------------------------------
+/// Before undoable tile work: the unit as it was, the tile as it was, and chops count from here to EndTurnResetBuild
+void CvPlayer::BeginTurnResetBuild(const CvUnit& kUnit)
+{
+	if(!PrepareTurnReset())
+	{
+		return;
+	}
+	RecordUnitTurnStart(kUnit);
+	if(kUnit.plot() != NULL)
+	{
+		RecordPlotTurnStart(*kUnit.plot(), /*bRestoreOwner*/ false);
+	}
+	m_bTurnResetBuildActive = true;
+}
+
+//	--------------------------------------------------------------------------------
+/// After undoable tile work. bImprovementOrRouteBuilt: it finished an improvement or road, which
+/// CvUnit::build counted in changeTotalImprovementsBuilt (that count raises the gold cost of later builds)
+void CvPlayer::EndTurnResetBuild(bool bImprovementOrRouteBuilt)
+{
+	if(m_bTurnResetBuildActive && bImprovementOrRouteBuilt)
+	{
+		m_iTurnResetImprovementsBuilt++;
+	}
+	m_bTurnResetBuildActive = false;
+}
+
+//	--------------------------------------------------------------------------------
+void CvPlayer::RecordTurnResetGoldSpent(int iGold)
+{
+	if(iGold > 0 && PrepareTurnReset())
+	{
+		m_iTurnResetGold += iGold;
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// A chop during undoable tile work gave kCity production or food
+void CvPlayer::RecordTurnResetChop(const CvCity& kCity, int iProduction, int iFood)
+{
+	if(!m_bTurnResetBuildActive || !PrepareTurnReset() || (iProduction == 0 && iFood == 0))
+	{
+		return;
+	}
+	TurnResetChop kChop;
+	kChop.iCityOwner = kCity.getOwner();
+	kChop.iCityID = kCity.GetID();
+	kChop.iProduction = iProduction;
+	kChop.iFood = iFood;
+	m_aTurnResetChops.push_back(kChop);
+}
+
+//	--------------------------------------------------------------------------------
+/// The tile as it is now, unless it was already recorded this turn (the first record is the start of the turn).
+/// bRestoreOwner: a founding may claim it, so its owner is put back too.
+void CvPlayer::RecordPlotTurnStart(const CvPlot& kPlot, bool bRestoreOwner)
+{
+	const int iPlotIndex = kPlot.GetPlotIndex();
+	for(unsigned int ui = 0; ui < m_aTurnResetPlots.size(); ui++)
+	{
+		if(m_aTurnResetPlots[ui].iPlotIndex == iPlotIndex)
+		{
+			if(bRestoreOwner)
+			{
+				m_aTurnResetPlots[ui].bRestoreOwner = true;
+			}
+			return;
+		}
+	}
+	CvPlot& kMutablePlot = const_cast<CvPlot&>(kPlot);	// GetCityPurchaseID is not const
+	TurnResetPlot kEntry;
+	kEntry.iPlotIndex = iPlotIndex;
+	kEntry.bRestoreOwner = bRestoreOwner;
+	kEntry.iOwner = kPlot.getOwner();
+	kEntry.iCityPurchaseID = kMutablePlot.GetCityPurchaseID();
+	kEntry.iFeature = kPlot.getFeatureType();
+	kEntry.iFeatureVariety = kPlot.getFeatureVariety();
+	kEntry.iResource = kPlot.getResourceType();
+	kEntry.iResourceNum = kPlot.getNumResource();
+	kEntry.iImprovement = kPlot.getImprovementType();
+	kEntry.bImprovementPillaged = kPlot.IsImprovementPillaged();
+	kEntry.iImprovementResponsible = kPlot.GetPlayerResponsibleForImprovement();
+	kEntry.iRoute = kPlot.getRouteType();
+	kEntry.bRoutePillaged = kPlot.IsRoutePillaged();
+	kEntry.iRouteResponsible = kPlot.GetPlayerResponsibleForRoute();
+	kPlot.GetBuildProgressForTurnReset(kEntry.iImprovementUnderConstruction, kEntry.aiBuildProgress);
+	m_aTurnResetPlots.push_back(kEntry);
+}
+
+//	--------------------------------------------------------------------------------
+/// The player counters founding a city can change, in a fixed order (ApplyTurnResetCounterDeltas reads the same order)
+void CvPlayer::GetTurnResetCounters(std::vector<int>& aiCounters) const
+{
+	aiCounters.clear();
+	aiCounters.push_back(GetNumCitiesFounded());
+	aiCounters.push_back(isFoundedFirstCity() ? 1 : 0);
+	aiCounters.push_back(GetNumCitiesFreeAestheticsSchools());
+	aiCounters.push_back(GetNumCitiesFreePietyGardens());
+	aiCounters.push_back(GetNumCitiesFreeWalls());
+	aiCounters.push_back(GetNumCitiesFreeCultureBuilding());
+	aiCounters.push_back(GetNumCitiesFreeFoodBuilding());
+	aiCounters.push_back(GetNumGeneralsTotal());
+	aiCounters.push_back(GetNumAdmiralsTotal());
+	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		aiCounters.push_back(GetNumCitiesFreeChosenBuilding((BuildingClassTypes)iI));
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Adds iSign * aiDeltas to the counters GetTurnResetCounters reads (iSign -1 undoes a founding)
+void CvPlayer::ApplyTurnResetCounterDeltas(const std::vector<int>& aiDeltas, int iSign)
+{
+	const int iFixed = 9;
+	if((int)aiDeltas.size() < iFixed)
+	{
+		return;
+	}
+	ChangeNumCitiesFounded(iSign * aiDeltas[0]);
+	if(aiDeltas[1] != 0)
+	{
+		setFoundedFirstCity((isFoundedFirstCity() ? 1 : 0) + iSign * aiDeltas[1] > 0);
+	}
+	ChangeNumCitiesFreeAestheticsSchools(iSign * aiDeltas[2]);
+	ChangeNumCitiesFreePietyGardens(iSign * aiDeltas[3]);
+	ChangeNumCitiesFreeWalls(iSign * aiDeltas[4]);
+	ChangeNumCitiesFreeCultureBuilding(iSign * aiDeltas[5]);
+	ChangeNumCitiesFreeFoodBuilding(iSign * aiDeltas[6]);
+	ChangeNumGeneralsTotal(iSign * aiDeltas[7]);
+	ChangeNumAdmiralsTotal(iSign * aiDeltas[8]);
+	for(int iI = 0; iI < GC.getNumBuildingClassInfos() && iFixed + iI < (int)aiDeltas.size(); iI++)
+	{
+		if(aiDeltas[iFixed + iI] != 0)
+		{
+			ChangeNumCitiesFreeChosenBuilding((BuildingClassTypes)iI, iSign * aiDeltas[iFixed + iI]);
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Before CvPlayer::found: every tile the founding could claim, and the counters it could change
+void CvPlayer::BeginTurnResetFound(int iX, int iY)
+{
+	m_iTurnResetFoundDepth++;	// always, so EndTurnResetFound's decrement matches
+	if(!PrepareTurnReset())
+	{
+		return;
+	}
+	m_iTurnResetFoundFirstPlot = (int)m_aTurnResetPlots.size();
+	for(int iDX = -TURN_RESET_FOUND_RADIUS; iDX <= TURN_RESET_FOUND_RADIUS; iDX++)
+	{
+		for(int iDY = -TURN_RESET_FOUND_RADIUS; iDY <= TURN_RESET_FOUND_RADIUS; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXYWithRangeCheck(iX, iY, iDX, iDY, TURN_RESET_FOUND_RADIUS);
+			if(pLoopPlot != NULL)
+			{
+				RecordPlotTurnStart(*pLoopPlot, /*bRestoreOwner*/ true);
+			}
+		}
+	}
+	GetTurnResetCounters(m_aiTurnResetFoundCounters);
+}
+
+//	--------------------------------------------------------------------------------
+/// After CvPlayer::found (and its PlayerCityFounded Lua hooks): keep the tiles the founding changed and how the
+/// counters moved. If no city came of it, forget the unit being used up.
+void CvPlayer::EndTurnResetFound(const CvUnit& kUnit)
+{
+	if(m_iTurnResetFoundDepth > 0)
+	{
+		m_iTurnResetFoundDepth--;
+	}
+	if(!PrepareTurnReset())
+	{
+		return;
+	}
+
+	CvPlot* pPlot = kUnit.plot();
+	CvCity* pCity = (pPlot != NULL) ? pPlot->getPlotCity() : NULL;
+	const bool bFounded = (pCity != NULL && pCity->getOwner() == GetID());
+
+	// Tiles first recorded by this founding that it left as they were: drop them, so a tile bought later this
+	// turn isn't taken back
+	for(int iI = (int)m_aTurnResetPlots.size() - 1; iI >= m_iTurnResetFoundFirstPlot && iI >= 0; iI--)
+	{
+		const TurnResetPlot& kEntry = m_aTurnResetPlots[iI];
+		CvPlot* pLoopPlot = GC.getMap().plotByIndex(kEntry.iPlotIndex);
+		bool bUnchanged = !bFounded;
+		if(pLoopPlot != NULL && bFounded)
+		{
+			int iUnderConstruction = 0;
+			std::vector<int> aiBuildProgress;
+			pLoopPlot->GetBuildProgressForTurnReset(iUnderConstruction, aiBuildProgress);
+			bUnchanged = pLoopPlot->getOwner() == kEntry.iOwner && pLoopPlot->GetCityPurchaseID() == kEntry.iCityPurchaseID &&
+			             pLoopPlot->getFeatureType() == kEntry.iFeature && pLoopPlot->getResourceType() == kEntry.iResource &&
+			             pLoopPlot->getNumResource() == kEntry.iResourceNum && pLoopPlot->getImprovementType() == kEntry.iImprovement &&
+			             pLoopPlot->getRouteType() == kEntry.iRoute && aiBuildProgress == kEntry.aiBuildProgress;
+		}
+		if(bUnchanged)
+		{
+			m_aTurnResetPlots.erase(m_aTurnResetPlots.begin() + iI);
+		}
+	}
+
+	if(!bFounded)
+	{
+		for(unsigned int ui = 0; ui < m_aTurnResetUnits.size(); ui++)
+		{
+			if(m_aTurnResetUnits[ui].iUnitID == kUnit.GetID())
+			{
+				m_aTurnResetUnits[ui].bConsumed = false;
+			}
+		}
+		return;
+	}
+
+	std::vector<int> aiAfter;
+	GetTurnResetCounters(aiAfter);
+	TurnResetCity kEntry;
+	kEntry.iCityID = pCity->GetID();
+	kEntry.bPurchased = false;
+	for(unsigned int ui = 0; ui < aiAfter.size(); ui++)
+	{
+		kEntry.aiCounterDeltas.push_back(aiAfter[ui] - (ui < m_aiTurnResetFoundCounters.size() ? m_aiTurnResetFoundCounters[ui] : 0));
+	}
+	m_aTurnResetCities.push_back(kEntry);
+}
+
+//	--------------------------------------------------------------------------------
+/// A unit appeared while a city was being founded (a free unit from the founding)
+void CvPlayer::RecordTurnResetUnitCreated(const CvUnit& kUnit)
+{
+	if(PrepareTurnReset())
+	{
+		m_aiTurnResetCreatedUnits.push_back(kUnit.GetID());
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Gold or faith was spent in kCity; if it was founded this turn, the founding can no longer be undone
+void CvPlayer::RecordTurnResetCityPurchase(const CvCity& kCity)
+{
+	if(m_iTurnResetTurn != GC.getGame().getGameTurn())
+	{
+		return;
+	}
+	for(unsigned int ui = 0; ui < m_aTurnResetCities.size(); ui++)
+	{
+		if(m_aTurnResetCities[ui].iCityID == kCity.GetID())
+		{
+			m_aTurnResetCities[ui].bPurchased = true;
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Why this player can't reset their turn now (TURN_RESET_OK if they can). The UI greys the button out with the
+/// matching tooltip; DoTurnReset checks again on every client when the message arrives.
+int CvPlayer::GetTurnResetBlocker() const
+{
+	CvGame& kGame = GC.getGame();
+	if(!kGame.IsTurnResetOption())
+	{
+		return TURN_RESET_DISABLED;
+	}
+	if(kGame.getElapsedGameTurns() > kGame.GetTurnResetLastTurnOption())
+	{
+		return TURN_RESET_TOO_LATE;
+	}
+	// Never while at war, whatever the lobby set: civs and city-states (the barbarian team is outside
+	// MAX_CIV_TEAMS, so barbarians don't count)
+	if(GET_TEAM(getTeam()).getAtWarCount(false) > 0)
+	{
+		return TURN_RESET_AT_WAR;
+	}
+	if(!isTurnActive())
+	{
+		return TURN_RESET_TURN_OVER;
+	}
+
+	CvGameDeals* pDeals = kGame.GetGameDeals();
+	const bool bDeals = (pDeals != NULL && pDeals->HasTurnResetDeal(GetID()));
+	const bool bRecorded = (m_iTurnResetTurn == kGame.getGameTurn()) &&
+	                       (!m_aTurnResetUnits.empty() || !m_aTurnResetPlots.empty() || !m_aTurnResetCities.empty() ||
+	                        !m_aTurnResetChops.empty() || m_iTurnResetGold > 0);
+	if(!bDeals && !bRecorded)
+	{
+		return TURN_RESET_NOTHING_TO_RESET;
+	}
+	if(bDeals && pDeals->HasTurnResetLockedDeal(GetID()))
+	{
+		return TURN_RESET_DEAL_LOCKED;
+	}
+	if(!bRecorded)
+	{
+		return TURN_RESET_OK;
+	}
+
+	for(unsigned int ui = 0; ui < m_aTurnResetCities.size(); ui++)
+	{
+		if(m_aTurnResetCities[ui].bPurchased)
+		{
+			return TURN_RESET_CITY_PURCHASE;
+		}
+	}
+
+	// a tile a unit started on may hold another team's unit or city now
+	CvMap& kMap = GC.getMap();
+	for(unsigned int ui = 0; ui < m_aTurnResetUnits.size(); ui++)
+	{
+		const TurnResetUnit& kEntry = m_aTurnResetUnits[ui];
+		CvPlot* pPlot = kMap.plot(kEntry.iX, kEntry.iY);
+		if(pPlot == NULL)
+		{
+			continue;
+		}
+		if(!kEntry.bConsumed)
+		{
+			const CvUnit* pUnit = getUnit(kEntry.iUnitID);
+			if(pUnit == NULL || pUnit->at(kEntry.iX, kEntry.iY))
+			{
+				continue;
+			}
+		}
+		if(pPlot->isCity() && pPlot->getPlotCity()->getTeam() != getTeam())
+		{
+			return TURN_RESET_TILE_TAKEN;
+		}
+		for(int iI = 0; iI < pPlot->getNumUnits(); iI++)
+		{
+			const CvUnit* pLoopUnit = pPlot->getUnitByIndex(iI);
+			if(pLoopUnit != NULL && pLoopUnit->getTeam() != getTeam())
+			{
+				return TURN_RESET_TILE_TAKEN;
+			}
+		}
+	}
+	return TURN_RESET_OK;
+}
+
+//	--------------------------------------------------------------------------------
+/// Undoes this turn (see the top of this file). Runs on every client from ResponseGiftUnit (-10).
+bool CvPlayer::DoTurnReset()
+{
+	if(GetTurnResetBlocker() != TURN_RESET_OK)
+	{
+		return false;
+	}
+	CvGame& kGame = GC.getGame();
+	CvMap& kMap = GC.getMap();
+
+	// Deals made this turn, on both sides
+	if(kGame.GetGameDeals() != NULL)
+	{
+		kGame.GetGameDeals()->DoCancelTurnResetDeals(GetID());
+	}
+
+	if(m_iTurnResetTurn == kGame.getGameTurn())
+	{
+		// Cities founded this turn, latest first, with the counters their founding moved and the units it created
+		for(int iI = (int)m_aTurnResetCities.size() - 1; iI >= 0; iI--)
+		{
+			CvCity* pCity = getCity(m_aTurnResetCities[iI].iCityID);
+			if(pCity != NULL)
+			{
+				pCity->kill();
+			}
+			ApplyTurnResetCounterDeltas(m_aTurnResetCities[iI].aiCounterDeltas, -1);
+		}
+		for(unsigned int ui = 0; ui < m_aiTurnResetCreatedUnits.size(); ui++)
+		{
+			CvUnit* pUnit = getUnit(m_aiTurnResetCreatedUnits[ui]);
+			if(pUnit != NULL)
+			{
+				pUnit->kill(false);
+			}
+		}
+
+		// Tiles: owners a founding claimed, then what tile work or the city changed
+		for(unsigned int ui = 0; ui < m_aTurnResetPlots.size(); ui++)
+		{
+			const TurnResetPlot& kEntry = m_aTurnResetPlots[ui];
+			CvPlot* pPlot = kMap.plotByIndex(kEntry.iPlotIndex);
+			if(pPlot == NULL)
+			{
+				continue;
+			}
+			if(kEntry.bRestoreOwner)
+			{
+				if(pPlot->getOwner() != kEntry.iOwner)
+				{
+					pPlot->setOwner((PlayerTypes)kEntry.iOwner, kEntry.iCityPurchaseID, /*bCheckUnits*/ false);
+				}
+				if(pPlot->GetCityPurchaseID() != kEntry.iCityPurchaseID)
+				{
+					pPlot->SetCityPurchaseID(kEntry.iCityPurchaseID);
+				}
+			}
+			if(pPlot->getFeatureType() != kEntry.iFeature)
+			{
+				pPlot->setFeatureType((FeatureTypes)kEntry.iFeature, kEntry.iFeatureVariety);
+			}
+			if(pPlot->getResourceType() != kEntry.iResource || pPlot->getNumResource() != kEntry.iResourceNum)
+			{
+				pPlot->setResourceType((ResourceTypes)kEntry.iResource, kEntry.iResourceNum);
+			}
+			if(pPlot->getImprovementType() != kEntry.iImprovement)
+			{
+				const PlayerTypes eBuilder = (kEntry.iImprovementResponsible != NO_PLAYER) ? (PlayerTypes)kEntry.iImprovementResponsible : pPlot->getOwner();
+				pPlot->setImprovementType((ImprovementTypes)kEntry.iImprovement, eBuilder);
+				// an improvement on an unowned tile: whoever built it pays its maintenance again
+				const PlayerTypes eResponsible = (PlayerTypes)kEntry.iImprovementResponsible;
+				if(eResponsible != NO_PLAYER && kEntry.iImprovement != NO_IMPROVEMENT && pPlot->GetPlayerResponsibleForImprovement() != eResponsible)
+				{
+					pPlot->SetPlayerResponsibleForImprovement(eResponsible);
+					if(pPlot->MustPayMaintenanceHere(eResponsible))
+					{
+						GET_PLAYER(eResponsible).GetTreasury()->ChangeBaseImprovementGoldMaintenance(GC.getImprovementInfo((ImprovementTypes)kEntry.iImprovement)->GetGoldMaintenance());
+					}
+				}
+			}
+			if(pPlot->IsImprovementPillaged() != kEntry.bImprovementPillaged)
+			{
+				pPlot->SetImprovementPillaged(kEntry.bImprovementPillaged);
+			}
+			if(pPlot->getRouteType() != kEntry.iRoute)
+			{
+				pPlot->setRouteType((RouteTypes)kEntry.iRoute);
+				const PlayerTypes eResponsible = (PlayerTypes)kEntry.iRouteResponsible;
+				if(eResponsible != NO_PLAYER && kEntry.iRoute != NO_ROUTE && pPlot->GetPlayerResponsibleForRoute() != eResponsible)
+				{
+					pPlot->SetPlayerResponsibleForRoute(eResponsible);
+					if(pPlot->MustPayMaintenanceHere(eResponsible))
+					{
+						GET_PLAYER(eResponsible).GetTreasury()->ChangeBaseImprovementGoldMaintenance(GC.getRouteInfo((RouteTypes)kEntry.iRoute)->GetGoldMaintenance());
+					}
+				}
+			}
+			if(pPlot->IsRoutePillaged() != kEntry.bRoutePillaged)
+			{
+				pPlot->SetRoutePillaged(kEntry.bRoutePillaged);
+			}
+			pPlot->SetBuildProgressForTurnReset(kEntry.iImprovementUnderConstruction, kEntry.aiBuildProgress);
+		}
+
+		// Chops: take the production and food back (a city founded this turn is gone already)
+		for(unsigned int ui = 0; ui < m_aTurnResetChops.size(); ui++)
+		{
+			const TurnResetChop& kChop = m_aTurnResetChops[ui];
+			if(kChop.iCityOwner < 0 || kChop.iCityOwner >= MAX_PLAYERS)
+			{
+				continue;
+			}
+			CvPlayer& kCityOwner = GET_PLAYER((PlayerTypes)kChop.iCityOwner);
+			CvCity* pCity = kCityOwner.getCity(kChop.iCityID);
+			if(pCity == NULL)
+			{
+				continue;
+			}
+			if(kChop.iProduction != 0)
+			{
+				pCity->changeFeatureProduction(-kChop.iProduction);
+				kCityOwner.ChangeNumChops(-kChop.iProduction);
+			}
+			if(kChop.iFood != 0)
+			{
+				pCity->changeFood(-kChop.iFood);
+			}
+		}
+
+		GetTreasury()->ChangeGold(m_iTurnResetGold);
+		changeTotalImprovementsBuilt(-m_iTurnResetImprovementsBuilt);
+
+		// Units: back to where they started; units used up are rebuilt there
+		for(unsigned int ui = 0; ui < m_aTurnResetUnits.size(); ui++)
+		{
+			const TurnResetUnit& kEntry = m_aTurnResetUnits[ui];
+			CvPlot* pPlot = kMap.plot(kEntry.iX, kEntry.iY);
+			if(pPlot == NULL)
+			{
+				continue;
+			}
+			CvUnit* pUnit = NULL;
+			if(kEntry.bConsumed)
+			{
+				pUnit = initUnit((UnitTypes)kEntry.iUnitType, kEntry.iX, kEntry.iY, (UnitAITypes)kEntry.iUnitAI);
+				if(pUnit == NULL)
+				{
+					continue;
+				}
+				for(unsigned int uj = 0; uj < kEntry.aiPromotions.size(); uj++)
+				{
+					if(!pUnit->isHasPromotion((PromotionTypes)kEntry.aiPromotions[uj]))
+					{
+						pUnit->setHasPromotion((PromotionTypes)kEntry.aiPromotions[uj], true);
+					}
+				}
+				pUnit->setLevel(kEntry.iLevel);
+				pUnit->setExperience(kEntry.iExperience);
+				if(kEntry.iDamage > 0)
+				{
+					pUnit->setDamage(kEntry.iDamage);
+				}
+				if(!kEntry.strName.empty())
+				{
+					pUnit->setName(kEntry.strName);
+				}
+				if(!pUnit->at(kEntry.iX, kEntry.iY))	// initUnit may have bumped it off a full tile
+				{
+					pUnit->setXY(kEntry.iX, kEntry.iY);
+				}
+			}
+			else
+			{
+				pUnit = getUnit(kEntry.iUnitID);
+				if(pUnit == NULL)
+				{
+					continue;
+				}
+				pUnit->ClearMissionQueue();
+				if(!pUnit->at(kEntry.iX, kEntry.iY))
+				{
+					pUnit->setXY(kEntry.iX, kEntry.iY);
+				}
+			}
+			if(kEntry.bEmbarked && !pUnit->isEmbarked())
+			{
+				pUnit->embark(pPlot);
+			}
+			else if(!kEntry.bEmbarked && pUnit->isEmbarked())
+			{
+				pUnit->disembark(pPlot);
+			}
+			pUnit->setMoves(kEntry.iMoves);
+		}
+	}
+
+	m_iActionResetCount++;
+
+	// Start the turn's record over: what happens next is recorded from where things are now
+	m_iTurnResetTurn = -1;
+	PrepareTurnReset();
+
+	if(GetID() == kGame.getActivePlayer())
+	{
+		GetUnitCycler().Rebuild();
+		DLLUI->setDirty(UnitInfo_DIRTY_BIT, true);
+		DLLUI->setDirty(GameData_DIRTY_BIT, true);
+	}
+	return true;
+}
+
+//	--------------------------------------------------------------------------------
+void CvPlayer::ReadTurnReset(FDataStream& kStream)
+{
+	int iCount = 0;
+	kStream >> m_iTurnResetTurn;
+
+	kStream >> iCount;
+	m_aTurnResetUnits.resize(iCount);
+	for(int iI = 0; iI < iCount; iI++)
+	{
+		TurnResetUnit& kEntry = m_aTurnResetUnits[iI];
+		kStream >> kEntry.iUnitID;
+		kStream >> kEntry.iX;
+		kStream >> kEntry.iY;
+		kStream >> kEntry.iMoves;
+		kStream >> kEntry.bEmbarked;
+		kStream >> kEntry.bConsumed;
+		kStream >> kEntry.iUnitType;
+		kStream >> kEntry.iUnitAI;
+		kStream >> kEntry.iExperience;
+		kStream >> kEntry.iLevel;
+		kStream >> kEntry.iDamage;
+		kStream >> kEntry.strName;
+		int iNum = 0;
+		kStream >> iNum;
+		kEntry.aiPromotions.resize(iNum);
+		for(int iJ = 0; iJ < iNum; iJ++)
+		{
+			kStream >> kEntry.aiPromotions[iJ];
+		}
+	}
+
+	kStream >> iCount;
+	m_aTurnResetPlots.resize(iCount);
+	for(int iI = 0; iI < iCount; iI++)
+	{
+		TurnResetPlot& kEntry = m_aTurnResetPlots[iI];
+		kStream >> kEntry.iPlotIndex;
+		kStream >> kEntry.bRestoreOwner;
+		kStream >> kEntry.iOwner;
+		kStream >> kEntry.iCityPurchaseID;
+		kStream >> kEntry.iFeature;
+		kStream >> kEntry.iFeatureVariety;
+		kStream >> kEntry.iResource;
+		kStream >> kEntry.iResourceNum;
+		kStream >> kEntry.iImprovement;
+		kStream >> kEntry.bImprovementPillaged;
+		kStream >> kEntry.iImprovementResponsible;
+		kStream >> kEntry.iRoute;
+		kStream >> kEntry.bRoutePillaged;
+		kStream >> kEntry.iRouteResponsible;
+		kStream >> kEntry.iImprovementUnderConstruction;
+		int iNum = 0;
+		kStream >> iNum;
+		kEntry.aiBuildProgress.resize(iNum);
+		for(int iJ = 0; iJ < iNum; iJ++)
+		{
+			kStream >> kEntry.aiBuildProgress[iJ];
+		}
+	}
+
+	kStream >> iCount;
+	m_aTurnResetCities.resize(iCount);
+	for(int iI = 0; iI < iCount; iI++)
+	{
+		TurnResetCity& kEntry = m_aTurnResetCities[iI];
+		kStream >> kEntry.iCityID;
+		kStream >> kEntry.bPurchased;
+		int iNum = 0;
+		kStream >> iNum;
+		kEntry.aiCounterDeltas.resize(iNum);
+		for(int iJ = 0; iJ < iNum; iJ++)
+		{
+			kStream >> kEntry.aiCounterDeltas[iJ];
+		}
+	}
+
+	kStream >> iCount;
+	m_aTurnResetChops.resize(iCount);
+	for(int iI = 0; iI < iCount; iI++)
+	{
+		TurnResetChop& kEntry = m_aTurnResetChops[iI];
+		kStream >> kEntry.iCityOwner;
+		kStream >> kEntry.iCityID;
+		kStream >> kEntry.iProduction;
+		kStream >> kEntry.iFood;
+	}
+
+	kStream >> iCount;
+	m_aiTurnResetCreatedUnits.resize(iCount);
+	for(int iI = 0; iI < iCount; iI++)
+	{
+		kStream >> m_aiTurnResetCreatedUnits[iI];
+	}
+
+	kStream >> m_iTurnResetGold;
+	kStream >> m_iTurnResetImprovementsBuilt;
+	kStream >> m_iActionResetCount;
+}
+
+//	--------------------------------------------------------------------------------
+void CvPlayer::WriteTurnReset(FDataStream& kStream) const
+{
+	kStream << m_iTurnResetTurn;
+
+	kStream << (int)m_aTurnResetUnits.size();
+	for(unsigned int ui = 0; ui < m_aTurnResetUnits.size(); ui++)
+	{
+		const TurnResetUnit& kEntry = m_aTurnResetUnits[ui];
+		kStream << kEntry.iUnitID;
+		kStream << kEntry.iX;
+		kStream << kEntry.iY;
+		kStream << kEntry.iMoves;
+		kStream << kEntry.bEmbarked;
+		kStream << kEntry.bConsumed;
+		kStream << kEntry.iUnitType;
+		kStream << kEntry.iUnitAI;
+		kStream << kEntry.iExperience;
+		kStream << kEntry.iLevel;
+		kStream << kEntry.iDamage;
+		kStream << kEntry.strName;
+		kStream << (int)kEntry.aiPromotions.size();
+		for(unsigned int uj = 0; uj < kEntry.aiPromotions.size(); uj++)
+		{
+			kStream << kEntry.aiPromotions[uj];
+		}
+	}
+
+	kStream << (int)m_aTurnResetPlots.size();
+	for(unsigned int ui = 0; ui < m_aTurnResetPlots.size(); ui++)
+	{
+		const TurnResetPlot& kEntry = m_aTurnResetPlots[ui];
+		kStream << kEntry.iPlotIndex;
+		kStream << kEntry.bRestoreOwner;
+		kStream << kEntry.iOwner;
+		kStream << kEntry.iCityPurchaseID;
+		kStream << kEntry.iFeature;
+		kStream << kEntry.iFeatureVariety;
+		kStream << kEntry.iResource;
+		kStream << kEntry.iResourceNum;
+		kStream << kEntry.iImprovement;
+		kStream << kEntry.bImprovementPillaged;
+		kStream << kEntry.iImprovementResponsible;
+		kStream << kEntry.iRoute;
+		kStream << kEntry.bRoutePillaged;
+		kStream << kEntry.iRouteResponsible;
+		kStream << kEntry.iImprovementUnderConstruction;
+		kStream << (int)kEntry.aiBuildProgress.size();
+		for(unsigned int uj = 0; uj < kEntry.aiBuildProgress.size(); uj++)
+		{
+			kStream << kEntry.aiBuildProgress[uj];
+		}
+	}
+
+	kStream << (int)m_aTurnResetCities.size();
+	for(unsigned int ui = 0; ui < m_aTurnResetCities.size(); ui++)
+	{
+		const TurnResetCity& kEntry = m_aTurnResetCities[ui];
+		kStream << kEntry.iCityID;
+		kStream << kEntry.bPurchased;
+		kStream << (int)kEntry.aiCounterDeltas.size();
+		for(unsigned int uj = 0; uj < kEntry.aiCounterDeltas.size(); uj++)
+		{
+			kStream << kEntry.aiCounterDeltas[uj];
+		}
+	}
+
+	kStream << (int)m_aTurnResetChops.size();
+	for(unsigned int ui = 0; ui < m_aTurnResetChops.size(); ui++)
+	{
+		const TurnResetChop& kEntry = m_aTurnResetChops[ui];
+		kStream << kEntry.iCityOwner;
+		kStream << kEntry.iCityID;
+		kStream << kEntry.iProduction;
+		kStream << kEntry.iFood;
+	}
+
+	kStream << (int)m_aiTurnResetCreatedUnits.size();
+	for(unsigned int ui = 0; ui < m_aiTurnResetCreatedUnits.size(); ui++)
+	{
+		kStream << m_aiTurnResetCreatedUnits[ui];
+	}
+
+	kStream << m_iTurnResetGold;
+	kStream << m_iTurnResetImprovementsBuilt;
+	kStream << m_iActionResetCount;
+}
+
+//	--------------------------------------------------------------------------------
+/// How many times this player used Reset Turn this game, for the "Actions Reset" replay graph
+int CvPlayer::GetActionResetCount() const
+{
+	return m_iActionResetCount;
+}

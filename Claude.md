@@ -404,6 +404,55 @@ move; Cancel (or Esc) drops it. From turn 1, or once a city exists, nothing chan
   Nothing goes to the network before Yes, so it cannot desync in multiplayer. Needs a DLL rebuild.
 - Text keys `TXT_KEY_SNOWVE_SETTLER_MOVE_*` in `Override/CIV5Units_Mongol.xml`.
 
+## Reset Turn button (CvTurnReset.cpp, UI/MiniMapPanel.lua)
+
+The top button of the minimap column undoes the player's turn: units back where they started it (tile, moves,
+embarked state, orders cleared), cities founded this turn destroyed and their settler rebuilt, tile work and chops
+taken back, deals made this turn broken on both sides. Never while at war with a civ or city-state (barbarians
+don't count), whatever the lobby set; otherwise as often as the player likes, up to a turn the host picks.
+
+- **Lobby option:** "Reset Turn until turn [50]", a checkbox with a number box beside Hide Enemy Scores, built the
+  same way (`MPGameOptions.lua`, `RefreshResetTurnOption`). The checkbox is `GAMEOPTION_RESET_TURN_BUTTON`
+  (GameOptions row ID 56, Default on, kept out of the generic checkbox list); the number is the integer option
+  `GAMEOPTION_RESET_TURN_LIMIT` (no row; elapsed turns, 0 = the first turn only). The DLL reads them through
+  `CvGame::IsTurnResetOption` / `GetTurnResetLastTurnOption` (cached, 50 if unset); Lua through
+  `Game.GetTurnResetLastTurn()` (-1 when off). The button is hidden when off or past the turn (blockers 8 and 1).
+  The lobby summary and the in-game options list show "Reset Turn: until turn N". Gold spent elsewhere, production, research and promotions stay. The file header of
+`CvTurnReset.cpp` lists every recording hook; the state is per game turn and saved with the player (version 21).
+
+- **Why "everything while the turn is active" is safe to undo:** for humans, queued multi-turn orders (ongoing
+  builds, long moves) only run in `CvGame::updateMoves` once the player has ended the turn, when the reset is no
+  longer available. So all tile work recorded while the turn is active came from this turn's orders.
+- **Moves:** `CvUnit::move` records each unit before its first step (before moves are spent or it (dis)embarks).
+  Swaps and automated moves go through `move()`; units the game moves itself through `setXY` are not recorded.
+- **Founding** (`CvUnit::found`): the founding unit's type, unit AI, XP, level, damage, name and promotions are
+  saved so it can be rebuilt; this covers every unique settler, the Conquistador (`FoundAbroad`) and the Dalai
+  Lama, since the DLL has no per-unit founding code. Tiles within 5 are recorded before and only those the
+  founding changed are kept (its own claims, Colonialism/trait claims, New Zealand's Lua claims, Nubia's iron on
+  the capital tile, the city tile's feature/improvement/dig site). Player counters it moves are kept as deltas:
+  cities founded, first city, the "free X in your first N cities" counts, Great General/Admiral totals. Units
+  created during the founding are removed on reset: Honor's opener gives each city founded by turn 80 a building
+  with a free Great General (`Exploration1_Colonialism.lua`), which would otherwise repeat on every re-found.
+  Buying anything in the new city (gold, faith, tiles) blocks the reset (`TURN_RESET_CITY_PURCHASE`).
+- **Tile work** (`CvUnit::build`): progress goes on the tile when the order is given, so the tile (improvement,
+  pillage state, road, feature, resource, all build progress) is recorded first; chop production/food
+  (`CvPlot::changeBuildProgress`), build gold (`CvUnitMission`) and the improvements-built count are taken back.
+  A Work Boat used up by its build is rebuilt. Not undoable, so the unit just stays put with its moves spent:
+  Great People, Archaeologists, and improvements that prompt for archaeology, become a barbarian camp (Han Border
+  Tribe) or culture-bomb. Akkad's Great General points from `BuildFinished` are not taken back.
+- **Deals** (`CvGameDeals::DoCancelTurnResetDeals`): every deal the player made this game turn, either side.
+  Lasting items end as on cancellation; lump-sum gold, the deal's gold costs, embassies and friendship are
+  handed back. A deal with a city, peace, third-party war/peace or votes blocks the reset (`TURN_RESET_DEAL_LOCKED`).
+- **Refused** when a tile a unit started on now holds another team's unit or city (`TURN_RESET_TILE_TAKEN`).
+- Network: `Network.SendGiftUnit( -1, -10 )`; `ResponseGiftUnit` runs `DoTurnReset` on every client, which checks
+  `GetTurnResetBlocker` again (`Player:GetTurnResetBlocker()` in Lua for the tooltip) and posts
+  `TXT_KEY_SNOWVE_TURN_RESET_DONE` ("<Player> reset their actions for the turn.") to everyone, like a timer reset.
+- Replay graph "Actions Reset" (`REPLAYDATASET_ACTIONRESETS`, ID 111, ungrouped like the timer's "Turn Resets"):
+  `m_iActionResetCount`, counted in `DoTurnReset` on every client and saved with the turn reset state.
+- Icon `UI/Art/DC45_SnowveTurnReset.dds` (undo arrow, DC45 layout as below). Its disc was rebuilt from the three
+  other Snowve DC45 icons: pixels where they agree are kept, pixels where they disagree (glyphs) are filled in
+  from their neighbours. A plain per-pixel median left bits of the other glyphs, which overlap in the middle.
+
 ## Lobby patch check (UI/SnowvePatchCheck.lua, CvDllDatabaseUtility.cpp)
 
 The engine only checks the game's own version, so players on different Snowve patches could join and desync.

@@ -154199,6 +154199,20 @@ Fruitstrike
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<!-- Read by CvGame::IsTurnResetOption (the Reset Turn button, CvTurnReset.cpp). On by default. Shown as a checkbox
+		     with a number box in the lobby (MPGameOptions.lua), not in the checkbox list. The box is the last turn the
+		     button works on, GAMEOPTION_RESET_TURN_LIMIT: an integer with no row here (CvGame::GetTurnResetLastTurnOption
+		     falls back to 50). Neither name may be a prefix of another option's: CvPreGame matches names with strncmp. -->
+		<Row>
+			<ID>56</ID>
+			<Type>GAMEOPTION_RESET_TURN_BUTTON</Type>
+			<Description>TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON</Description>
+			<Help>TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_HELP</Help>
+			<Default>true</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">
@@ -248827,6 +248841,12 @@ Fruitstrike
 		<Row>
 			<Type>REPLAYDATASET_TURNRESETS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TURNRESETS</Description>
+		</Row>
+		<!-- Reset Turn button uses (CvPlayer::GetActionResetCount, CvTurnReset.cpp); TURNRESETS above is the turn timer's -->
+		<Row>
+			<ID>111</ID>
+			<Type>REPLAYDATASET_ACTIONRESETS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_ACTIONRESETS</Description>
 		</Row>
 		<Row>
 			<Type>REPLAYDATASET_HAPPINESSFROMLUXURIES</Type>
