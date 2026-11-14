@@ -311301,7 +311301,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_HEAVY_ARTILLERY_STRATEGY</Strategy>
 			<Help>TXT_KEY_HEAVY_ARTILLERY_HELP</Help>
 			<Combat>30</Combat>
-			<RangedCombat>40</RangedCombat>
+			<RangedCombat>42</RangedCombat>
 			<Cost>500</Cost>
 			<FaithCost>900</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
