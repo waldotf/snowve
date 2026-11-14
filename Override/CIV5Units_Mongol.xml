@@ -31,6 +31,13 @@
 			The Turn Timer speed has been set to [COLOR_POSITIVE_TEXT]{2_Speed}[ENDCOLOR] by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
 		</Text>
 	</Row>
+	<!-- CvGame::UpdateNoHumansPause: every human left a network game, so the next turn is held -->
+	<Row Tag="TXT_KEY_SNOWVE_NO_HUMANS_PAUSE">
+		<Text>No human players are left in the game: the next turn won't start (no AI turns, no new autosaves) until one comes back.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_NO_HUMANS_RESUME">
+		<Text>A human player is back in the game: turns go on.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_DONE">
 		<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] reset their actions for the turn (resets this game: {2_Num}).</Text>
 	</Row>

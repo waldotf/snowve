@@ -391,6 +391,7 @@ public:
 	// Reset Turn button (CvTurnReset.cpp): on in this game, and the last elapsed turn it works on
 	bool IsTurnResetOption() const;
 	int GetTurnResetLastTurnOption() const;
+	bool UpdateNoHumansPause();
 
 	bool isMPOption(MultiplayerOptionTypes eIndex) const;
 	void setMPOption(MultiplayerOptionTypes eIndex, bool bEnabled);
@@ -608,6 +609,9 @@ public:
 	mutable int m_iScienceCostFreeCitiesOption;
 	mutable int m_iTurnResetOption;
 	mutable int m_iTurnResetLastTurnOption;
+	// Snowve: no human players are left in a network game, so turns are held (UpdateNoHumansPause). Not saved:
+	// every client works it out again from the slots.
+	bool m_bNoHumansPause;
 
 	bool AnyoneHasBuildingClass(BuildingClassTypes iBuildingClassType) const;
 

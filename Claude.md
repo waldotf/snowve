@@ -440,6 +440,15 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   other Snowve DC45 icons: pixels where they agree are kept, pixels where they disagree (glyphs) are filled in
   from their neighbours. A plain per-pixel median left bits of the other glyphs, which overlap in the middle.
 
+## No humans left: turns held (CvGame::UpdateNoHumansPause)
+
+In a network game, once no alive civ is played by a human (everyone left, so `CvPlayer::disconnected` handed their
+civs to the AI, and only observers remain), `CvGame::update` stops calling `doTurn`: the next turn never starts,
+so there are no AI turns and no new autosaves overwriting the real saves after a game is over. It goes on by itself
+once a human takes a civ back. Not saved; every client works it out from the slots. Messages
+`TXT_KEY_SNOWVE_NO_HUMANS_PAUSE` / `_RESUME` (`Override/CIV5Units_Mongol.xml`). Pitboss keeps disconnected civs
+human, so it is unaffected; AI autoplay and autorun skip the check.
+
 ## Lobby patch check (UI/SnowvePatchCheck.lua, CvDllDatabaseUtility.cpp)
 
 The engine only checks the game's own version, so players on different Snowve patches could join and desync.
