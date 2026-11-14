@@ -8361,7 +8361,7 @@
 			<CombatPercent>0</CombatPercent>
 			<CityAttack>0</CityAttack>
 			<CityDefense>0</CityDefense>
-			<RangedDefenseMod>33</RangedDefenseMod>
+			<RangedDefenseMod>25</RangedDefenseMod>
 			<HillsAttack>0</HillsAttack>
 			<HillsDefense>0</HillsDefense>
 			<OpenAttack>0</OpenAttack>
@@ -8499,7 +8499,7 @@
 			<CombatPercent>0</CombatPercent>
 			<CityAttack>0</CityAttack>
 			<CityDefense>0</CityDefense>
-			<RangedDefenseMod>33</RangedDefenseMod>
+			<RangedDefenseMod>25</RangedDefenseMod>
 			<HillsAttack>0</HillsAttack>
 			<HillsDefense>0</HillsDefense>
 			<OpenAttack>0</OpenAttack>
