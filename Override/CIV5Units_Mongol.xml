@@ -38,6 +38,10 @@
 	<Row Tag="TXT_KEY_SNOWVE_NO_HUMANS_RESUME">
 		<Text>A human player is back in the game: turns go on.</Text>
 	</Row>
+	<!-- CvDllNetMessageHandler::ResponseGiftUnit -11: the host loaded the game from a save (UI/MiniMapPanel.lua) -->
+	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD">
+		<Text>The Turn Timer is paused: this game was loaded from a save. Press the pause button to start it.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_DONE">
 		<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] reset their actions for the turn (resets this game: {2_Num}).</Text>
 	</Row>

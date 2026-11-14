@@ -652,6 +652,29 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		}
 	}
 	else
+	// -11 -- the host loaded this game from a save (UI/MiniMapPanel.lua, once on LoadScreenClose): pause the turn
+	// timer like -7, so a game reloaded to look at graphs, or after a crash, doesn't run the clock out. Only pauses,
+	// counts toward nobody's Turn Pauses, and anyone unpauses it with the usual button. Sent by the host alone, so
+	// every client pauses at the same point; a player rejoining later sends nothing.
+	if (iUnitID == -11) {
+		CvGame& kGame = GC.getGame();
+		if(kGame.isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && !kGame.m_bIsPaused)
+		{
+			kGame.m_fCurrentTurnTimerPauseDelta += kGame.m_curTurnTimer.Stop();
+			kGame.m_timeSinceGameTurnStart.Stop();
+			kGame.m_bIsPaused = true;
+			DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD").GetCString());
+			ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+			if (pkScriptSystem)
+			{
+				CvLuaArgsHandle args;
+				bool bResult;
+				args->Push(kGame.m_bIsPaused);
+				LuaSupport::CallHook(pkScriptSystem, "EndTurnTimerPause", args.get(), bResult);
+			}
+		}
+	}
+	else
 	// -8 -- increment num times opened demographics
 	if (iUnitID == -8) {
 		GET_PLAYER(ePlayer).ChangeNumTimesOpenedDemographics(1);

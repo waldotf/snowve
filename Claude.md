@@ -484,6 +484,15 @@ the units, and `CvGame::updateMoves`' once-per-turn `activatePlayers` step (next
 processings for a 25-turn route instead of 24). `ExpireRoutes` only ends routes still there, so a rerun after a
 load is harmless.
 
+## Turn timer paused when a network game is loaded from a save (gift unit -11)
+
+The host's `UI/MiniMapPanel.lua`, once on `Events.LoadScreenClose`, sends `Network.SendGiftUnit( -1, -11 )` when the
+game is a network one loaded from a save (`UI:IsLoadedGame()`) with the turn timer on and not already paused.
+`CvDllNetMessageHandler::ResponseGiftUnit` pauses the timer on every client like -7 does, but counts toward nobody's
+Turn Pauses graph, and posts `TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD`. The usual pause button unpauses. Main use:
+reloading a game to look at the graphs without the clock running out; also after a crash. Only the host sends it,
+so every client pauses at the same point in the message stream, and a player rejoining later sends nothing.
+
 ## No humans left: turns held (CvGame::UpdateNoHumansPause)
 
 In a network game, once no alive civ is played by a human (everyone left, so `CvPlayer::disconnected` handed their
