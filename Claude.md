@@ -445,6 +445,14 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   other Snowve DC45 icons: pixels where they agree are kept, pixels where they disagree (glyphs) are filled in
   from their neighbours. A plain per-pixel median left bits of the other glyphs, which overlap in the middle.
 
+## Trade route length (CvGameTrade::GetTradeRouteDurationTurns, CvTradeClasses.cpp)
+
+Every trade route lasts the same number of turns whatever its length: the `TRADE_ROUTE_DURATION_QUICK` define
+(`Override/CIV5Units.xml`, 25) on Quick, other speeds scaled by CulturePercent against Quick's. New routes get
+`m_iCircuitsToComplete = INT_MAX` and `CvPlayerTrade::MoveUnits` ends every route once the game turn reaches
+`m_iTurnRouteComplete` (which the UI's turns-left also reads); the unit loops until then. The base game ran a whole
+number of round trips (at least 2), so routes lasted 13 to 59 turns on Quick.
+
 ## No humans left: turns held (CvGame::UpdateNoHumansPause)
 
 In a network game, once no alive civ is played by a human (everyone left, so `CvPlayer::disconnected` handed their

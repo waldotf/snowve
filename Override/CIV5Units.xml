@@ -139217,6 +139217,12 @@ Fruitstrike
 			<Value>8.4.0</Value>
 		</Row>
 
+		<!-- Snowve: every trade route lasts this many turns on Quick speed, whatever its length (other speeds scale
+		     it by CulturePercent; CvGameTrade::GetTradeRouteDurationTurns). Needs no DLL rebuild to change. -->
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK</Name>
+			<Value>25</Value>
+		</Row>
 		<Row>
 			<Name>CAN_WORK_WATER_FROM_GAME_START</Name>
 			<Value>1</Value>
