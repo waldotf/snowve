@@ -689,8 +689,8 @@ Controls.NotificationClickGuard:SetCheck( IsNotificationClickGuardEnabled() );
 Controls.RightCurtainBlock:SetHide( not IsNotificationClickGuardEnabled() );
 
 ----------------------------------------------------------------
--- Reset Turn (top of the button column): sends Network.SendGiftUnit( -1, -10 ),
--- which CvDllNetMessageHandler::ResponseGiftUnit turns into CvPlayer::DoTurnReset
+-- Reset Turn (top of the button column): sends Network.SendGiftUnit( -1, -1000 - fingerprint )
+-- (Player:GetTurnResetFingerprint()), which CvDllNetMessageHandler::ResponseGiftUnit turns into CvPlayer::DoTurnReset
 -- (CvTurnReset.cpp) on every client: units back where they started the turn,
 -- cities founded this turn back to settlers, tile work and chops undone, deals
 -- made this turn broken. Player:GetTurnResetBlocker() says why it can't be used
@@ -735,7 +735,9 @@ end
 Controls.TurnResetButton:RegisterCallback( Mouse.eLClick, function()
 	local pPlayer = Players[Game.GetActivePlayer()];
 	if pPlayer ~= nil and pPlayer:GetTurnResetBlocker() == 0 then
-		Network.SendGiftUnit( -1, -10 );
+		-- CvPlayer::TURN_RESET_MESSAGE_BASE (-1000) minus a checksum of what the reset will undo, as this machine
+		-- sees it: a client that sees something else warns in chat that the game may have desynced
+		Network.SendGiftUnit( -1, -1000 - pPlayer:GetTurnResetFingerprint() );
 	end
 end );
 

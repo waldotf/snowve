@@ -42,6 +42,9 @@
 	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD">
 		<Text>The Turn Timer is paused: this game was loaded from a save. Press the pause button to start it.</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_MISMATCH">
+		<Text>Reset Turn check: {1_PlyrName}'s reset looked different on this machine than on theirs, so the game may have desynced. Consider reloading.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_DONE">
 		<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] reset their actions for the turn (resets this game: {2_Num}).</Text>
 	</Row>

@@ -275,6 +275,7 @@ public:
 
 	// Turn reset (CvPlayer::DoTurnReset): the deals ePlayer made this game turn
 	bool HasTurnResetDeal(PlayerTypes ePlayer);
+	unsigned int GetTurnResetDealFingerprint(PlayerTypes ePlayer, unsigned int uiHash);
 	bool HasTurnResetLockedDeal(PlayerTypes ePlayer);
 	void DoCancelTurnResetDeals(PlayerTypes ePlayer);
 

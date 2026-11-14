@@ -446,7 +446,12 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
 - **Refused** for the rest of the turn once a Great Person is used up (planted, bulbed, trade mission, golden age,
   religion, gifted or deleted): `CvUnit::kill` -> `RecordTurnResetUnitKilled` sets `m_bTurnResetGreatPersonUsed`
   (`TURN_RESET_GREAT_PERSON`, saved with the player). A Prophet spreading with charges left isn't used up.
-- Network: `Network.SendGiftUnit( -1, -10 )`; `ResponseGiftUnit` runs `DoTurnReset` on every client, which checks
+- Network: `Network.SendGiftUnit( -1, -1000 - Player:GetTurnResetFingerprint() )` (codes from
+  `CvPlayer::TURN_RESET_MESSAGE_BASE` down). The fingerprint hashes whether the reset is allowed, the turn's whole
+  record (units, tiles, cities, chops, created units, trade routes, gold) and the deals it would cancel. Each client
+  compares its own before applying; a client that differs (another player's message reached it in another order)
+  still applies the reset but sends `TXT_KEY_SNOWVE_TURN_RESET_MISMATCH` to chat, so the players know to reload.
+  `ResponseGiftUnit` runs `DoTurnReset` on every client, which checks
   `GetTurnResetBlocker` again (`Player:GetTurnResetBlocker()` in Lua for the tooltip) and posts
   `TXT_KEY_SNOWVE_TURN_RESET_DONE` ("<Player> reset their actions for the turn (resets this game: N).") to everyone, like a timer reset.
 - Replay graph "Actions Reset" (`REPLAYDATASET_ACTIONRESETS`, ID 111, ungrouped like the timer's "Turn Resets"):

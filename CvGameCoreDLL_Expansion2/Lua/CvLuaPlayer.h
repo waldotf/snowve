@@ -1015,6 +1015,7 @@ protected:
 	static int lAddReplayOpenedDemographics(lua_State* L);
 	// Turn reset (UI/MiniMapPanel.lua): CvPlayer::TurnResetBlocker, 0 = can reset now
 	static int lGetTurnResetBlocker(lua_State* L);
+	static int lGetTurnResetFingerprint(lua_State* L);
 };
 
 #endif //CVLUAPLAYER_H

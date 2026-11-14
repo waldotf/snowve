@@ -697,10 +697,17 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		DLLUI->setDirty(GameData_DIRTY_BIT, true);
 	}
 	else
-	// -10 -- the player reset their turn (the Reset Turn button, UI/MiniMapPanel.lua; CvTurnReset.cpp).
-	// CvPlayer::DoTurnReset checks again here whether it is allowed, so every client decides the same way.
-	if (iUnitID == -10) {
+	// -1000 and below -- the player reset their turn (the Reset Turn button, UI/MiniMapPanel.lua; CvTurnReset.cpp):
+	// unit ID CvPlayer::TURN_RESET_MESSAGE_BASE - the sender's GetTurnResetFingerprint. CvPlayer::DoTurnReset checks
+	// again here whether it is allowed. A client whose own fingerprint differs saw this turn differently from the
+	// sender (another player's message reached it in another order): it still goes ahead, but says so in chat, from
+	// that client, so everyone knows the game may have desynced and can reload. Snowve's players decide for themselves.
+	if (iUnitID <= CvPlayer::TURN_RESET_MESSAGE_BASE) {
 		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		const int iSentFingerprint = CvPlayer::TURN_RESET_MESSAGE_BASE - iUnitID;
+		if (kPlayer.GetTurnResetFingerprint() != iSentFingerprint) {
+			gDLL->sendChat(GetLocalizedText("TXT_KEY_SNOWVE_TURN_RESET_MISMATCH", kPlayer.getName()), CHATTARGET_ALL, NO_PLAYER);
+		}
 		if (kPlayer.DoTurnReset()) {
 			DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SNOWVE_TURN_RESET_DONE", kPlayer.getName(), kPlayer.GetActionResetCount()).GetCString());
 			DLLUI->setDirty(GameData_DIRTY_BIT, true);

@@ -1011,6 +1011,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetLiberationPreviewString);
 	Method(AddReplayOpenedDemographics);
 	Method(GetTurnResetBlocker);
+	Method(GetTurnResetFingerprint);
 
 
 }
@@ -11115,5 +11116,14 @@ int CvLuaPlayer::lGetTurnResetBlocker(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	lua_pushinteger(L, pkPlayer->GetTurnResetBlocker());
+	return 1;
+}
+
+//------------------------------------------------------------------------------
+//int GetTurnResetFingerprint(); sent with the Reset Turn request (UI/MiniMapPanel.lua)
+int CvLuaPlayer::lGetTurnResetFingerprint(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	lua_pushinteger(L, pkPlayer->GetTurnResetFingerprint());
 	return 1;
 }

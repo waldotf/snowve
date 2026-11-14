@@ -2654,6 +2654,32 @@ bool CvGameDeals::HasTurnResetDeal(PlayerTypes ePlayer)
 	return false;
 }
 
+/// Turn reset: folds the deals ePlayer made this turn (the ones a reset would cancel) into uiHash, for
+/// CvPlayer::GetTurnResetFingerprint: who, and every item with its data
+unsigned int CvGameDeals::GetTurnResetDealFingerprint(PlayerTypes ePlayer, unsigned int uiHash)
+{
+	const int iTurn = GC.getGame().getGameTurn();
+	DealList::iterator it;
+	for(it = m_CurrentDeals.begin(); it != m_CurrentDeals.end(); ++it)
+	{
+		if((it->m_eFromPlayer == ePlayer || it->m_eToPlayer == ePlayer) && (int)it->GetStartTurn() == iTurn)
+		{
+			uiHash = (uiHash ^ (unsigned int)(it->m_eFromPlayer + 1)) * 16777619u;
+			uiHash = (uiHash ^ (unsigned int)(it->m_eToPlayer + 1)) * 16777619u;
+			TradedItemList::iterator itemIter;
+			for(itemIter = it->m_TradedItems.begin(); itemIter != it->m_TradedItems.end(); ++itemIter)
+			{
+				uiHash = (uiHash ^ (unsigned int)(itemIter->m_eItemType + 1)) * 16777619u;
+				uiHash = (uiHash ^ (unsigned int)(itemIter->m_eFromPlayer + 1)) * 16777619u;
+				uiHash = (uiHash ^ (unsigned int)itemIter->m_iData1) * 16777619u;
+				uiHash = (uiHash ^ (unsigned int)itemIter->m_iData2) * 16777619u;
+				uiHash = (uiHash ^ (unsigned int)itemIter->m_iData3) * 16777619u;
+			}
+		}
+	}
+	return uiHash;
+}
+
 /// Turn reset: does a deal ePlayer made this turn hold something that can't be handed back? A city changed owner,
 /// peace was made or war declared, or votes were promised in the World Congress.
 bool CvGameDeals::HasTurnResetLockedDeal(PlayerTypes ePlayer)

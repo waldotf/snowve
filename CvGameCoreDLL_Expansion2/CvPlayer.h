@@ -339,6 +339,13 @@ public:
 		TURN_RESET_DISABLED = 8,		// the lobby turned the Reset Turn option off
 		TURN_RESET_GREAT_PERSON = 9,	// a Great Person was used up this turn (planted, bulbed, ...)
 	};
+	// The Reset Turn request is the gift-unit message with unit ID TURN_RESET_MESSAGE_BASE - fingerprint
+	// (CvDllNetMessageHandler::ResponseGiftUnit, UI/MiniMapPanel.lua): codes from -1000 down, clear of -1 to -11.
+	enum
+	{
+		TURN_RESET_MESSAGE_BASE = -1000,
+		TURN_RESET_FINGERPRINT_MAX = 0x3FFFFFFF
+	};
 	void RecordUnitTurnStart(const CvUnit& kUnit);
 	void RecordUnitConsumed(const CvUnit& kUnit);
 	void RecordTurnResetUnitKilled(const CvUnit& kUnit);
@@ -354,6 +361,7 @@ public:
 	void RecordTurnResetUnitCreated(const CvUnit& kUnit);
 	void RecordTurnResetCityPurchase(const CvCity& kCity);
 	int GetTurnResetBlocker() const;
+	int GetTurnResetFingerprint() const;
 	bool DoTurnReset();
 	int GetActionResetCount() const;	// Reset Turn uses this game (REPLAYDATASET_ACTIONRESETS)
 	int GetUnitsDamageHealed() const;

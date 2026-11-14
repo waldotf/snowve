@@ -10,6 +10,9 @@
 	- tile work: progress taken off, finished improvements, roads and chopped features put back, chop
 	  production and food taken back from the city, build gold refunded, a Work Boat used up rebuilt
 	- deals made this turn: broken on both sides (CvGameDeals::DoCancelTurnResetDeals)
+	The button sends GetTurnResetFingerprint with the request; a client that works out a different one (its view of
+	the turn differs from the sender's: a message from another player reached it in another order) still applies the
+	reset but warns in chat that the game may have desynced.
 	Everything else (gold spent elsewhere, production, research, promotions) stays.
 
 	Recording happens as the turn goes:
@@ -28,7 +31,7 @@
 	reset is no longer available, so everything recorded while the turn is active came from this turn's orders.
 
 	The state is per game turn (PrepareTurnReset clears it when the turn changes), saved with the player
-	(CvPlayer version 21), and applied on every client from CvDllNetMessageHandler::ResponseGiftUnit (-10).
+	(CvPlayer version 21), and applied on every client from CvDllNetMessageHandler::ResponseGiftUnit (TURN_RESET_MESSAGE_BASE - fingerprint).
 	------------------------------------------------------------------------------------------------------- */
 #include "CvGameCoreDLLPCH.h"
 #include "CvGlobals.h"
@@ -564,7 +567,69 @@ int CvPlayer::GetTurnResetBlocker() const
 }
 
 //	--------------------------------------------------------------------------------
-/// Undoes this turn (see the top of this file). Runs on every client from ResponseGiftUnit (-10).
+static inline unsigned int TurnResetHash(unsigned int uiHash, int iValue)
+{
+	return (uiHash ^ (unsigned int)iValue) * 16777619u;	// FNV-1a over whole ints
+}
+
+/// A checksum of what a reset would do right now: whether it's allowed, and everything recorded for this turn
+/// (units, tiles, cities, chops, created units, trade routes, gold) plus the deals it would cancel. The button sends
+/// it with the request (UI/MiniMapPanel.lua); every client compares it with its own before applying
+/// (CvDllNetMessageHandler::ResponseGiftUnit). 0 to TURN_RESET_FINGERPRINT_MAX, so it fits in the message's unit ID.
+int CvPlayer::GetTurnResetFingerprint() const
+{
+	CvGame& kGame = GC.getGame();
+	unsigned int uiHash = 2166136261u;
+	uiHash = TurnResetHash(uiHash, GetTurnResetBlocker() == TURN_RESET_OK ? 1 : 0);
+	if(m_iTurnResetTurn == kGame.getGameTurn())
+	{
+		for(unsigned int ui = 0; ui < m_aTurnResetUnits.size(); ui++)
+		{
+			const TurnResetUnit& kEntry = m_aTurnResetUnits[ui];
+			uiHash = TurnResetHash(uiHash, kEntry.iUnitID);
+			uiHash = TurnResetHash(uiHash, kEntry.iX);
+			uiHash = TurnResetHash(uiHash, kEntry.iY);
+			uiHash = TurnResetHash(uiHash, kEntry.iMoves);
+			uiHash = TurnResetHash(uiHash, (kEntry.bEmbarked ? 1 : 0) + (kEntry.bConsumed ? 2 : 0));
+		}
+		for(unsigned int ui = 0; ui < m_aTurnResetPlots.size(); ui++)
+		{
+			const TurnResetPlot& kEntry = m_aTurnResetPlots[ui];
+			uiHash = TurnResetHash(uiHash, kEntry.iPlotIndex);
+			uiHash = TurnResetHash(uiHash, kEntry.iOwner);
+			uiHash = TurnResetHash(uiHash, kEntry.iImprovement);
+			uiHash = TurnResetHash(uiHash, kEntry.iRoute);
+			uiHash = TurnResetHash(uiHash, kEntry.iFeature);
+		}
+		for(unsigned int ui = 0; ui < m_aTurnResetCities.size(); ui++)
+		{
+			uiHash = TurnResetHash(uiHash, m_aTurnResetCities[ui].iCityID);
+		}
+		for(unsigned int ui = 0; ui < m_aTurnResetChops.size(); ui++)
+		{
+			uiHash = TurnResetHash(uiHash, m_aTurnResetChops[ui].iCityID);
+			uiHash = TurnResetHash(uiHash, m_aTurnResetChops[ui].iProduction);
+			uiHash = TurnResetHash(uiHash, m_aTurnResetChops[ui].iFood);
+		}
+		for(unsigned int ui = 0; ui < m_aiTurnResetCreatedUnits.size(); ui++)
+		{
+			uiHash = TurnResetHash(uiHash, m_aiTurnResetCreatedUnits[ui]);
+		}
+		for(unsigned int ui = 0; ui < m_aiTurnResetTradeRoutes.size(); ui++)
+		{
+			uiHash = TurnResetHash(uiHash, m_aiTurnResetTradeRoutes[ui]);
+		}
+		uiHash = TurnResetHash(uiHash, m_iTurnResetGold);
+	}
+	if(kGame.GetGameDeals() != NULL)
+	{
+		uiHash = kGame.GetGameDeals()->GetTurnResetDealFingerprint(GetID(), uiHash);
+	}
+	return (int)(uiHash % ((unsigned int)TURN_RESET_FINGERPRINT_MAX + 1));
+}
+
+//	--------------------------------------------------------------------------------
+/// Undoes this turn (see the top of this file). Runs on every client from ResponseGiftUnit.
 bool CvPlayer::DoTurnReset()
 {
 	if(GetTurnResetBlocker() != TURN_RESET_OK)
