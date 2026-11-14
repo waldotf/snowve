@@ -728,6 +728,7 @@ Events.SerialEventGameDataDirty.Add( UpdateTurnResetButton );
 Events.SerialEventUnitInfoDirty.Add( UpdateTurnResetButton );
 Events.ActivePlayerTurnStart.Add( UpdateTurnResetButton );
 Events.ActivePlayerTurnEnd.Add( UpdateTurnResetButton );
+Events.RemotePlayerTurnEnd.Add( UpdateTurnResetButton );	-- any player's End Turn pressed or cancelled, ours too
 Events.WarStateChanged.Add( UpdateTurnResetButton );
 Events.GameplaySetActivePlayer.Add( function() g_iTurnResetBlocker = nil; UpdateTurnResetButton(); end );
 UpdateTurnResetButton();

@@ -439,6 +439,10 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   Lasting items end as on cancellation; lump-sum gold, the deal's gold costs, embassies and friendship are
   handed back. A deal with a city, peace, third-party war/peace or votes blocks the reset (`TURN_RESET_DEAL_LOCKED`).
 - **Refused** when a tile a unit started on now holds another team's unit or city (`TURN_RESET_TILE_TAKEN`).
+- **Refused** once the player has pressed End Turn in a network game (`gDLL->HasReceivedTurnComplete`,
+  `TURN_RESET_TURN_OVER`; cancelling End Turn allows it again). Otherwise a reset sent then could reach some clients
+  before the turn rolls and others after, and be applied on only some. `UI/MiniMapPanel.lua` refreshes the button on
+  `Events.RemotePlayerTurnEnd`, which fires for any player's End Turn, ours included.
 - **Refused** for the rest of the turn once a Great Person is used up (planted, bulbed, trade mission, golden age,
   religion, gifted or deleted): `CvUnit::kill` -> `RecordTurnResetUnitKilled` sets `m_bTurnResetGreatPersonUsed`
   (`TURN_RESET_GREAT_PERSON`, saved with the player). A Prophet spreading with charges left isn't used up.

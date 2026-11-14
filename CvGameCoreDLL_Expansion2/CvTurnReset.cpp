@@ -490,7 +490,11 @@ int CvPlayer::GetTurnResetBlocker() const
 	{
 		return TURN_RESET_AT_WAR;
 	}
-	if(!isTurnActive())
+	// Not once the player has pressed End Turn either: from then on the turn can roll at any moment, and a reset
+	// arriving at some clients before the roll and at others after it would be applied on only some of them. One
+	// player's messages should reach every client in the order sent, so every client sees this player's reset and
+	// End Turn in the same order. Cancelling End Turn makes the reset available again.
+	if(!isTurnActive() || (kGame.isNetworkMultiPlayer() && gDLL->HasReceivedTurnComplete(GetID())))
 	{
 		return TURN_RESET_TURN_OVER;
 	}

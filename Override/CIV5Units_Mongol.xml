@@ -48,7 +48,7 @@
 		<Text>[COLOR_NEGATIVE_TEXT]Not available while you are at war.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TURN_OVER">
-		<Text>[COLOR_NEGATIVE_TEXT]Your turn is over.[ENDCOLOR]</Text>
+		<Text>[COLOR_NEGATIVE_TEXT]Your turn is over, or you have pressed End Turn (cancel it to reset).[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_NOTHING_TO_RESET">
 		<Text>[COLOR_NEGATIVE_TEXT]Nothing to undo yet this turn.[ENDCOLOR]</Text>

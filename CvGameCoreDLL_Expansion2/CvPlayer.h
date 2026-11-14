@@ -331,7 +331,7 @@ public:
 		TURN_RESET_OK = 0,
 		TURN_RESET_TOO_LATE = 1,		// past CvGame::GetTurnResetLastTurnOption
 		TURN_RESET_AT_WAR = 2,			// at war with a civ or city-state (barbarians don't count)
-		TURN_RESET_TURN_OVER = 3,		// turn not active (ended, or between turns)
+		TURN_RESET_TURN_OVER = 3,		// turn not active, or End Turn pressed (network games)
 		TURN_RESET_NOTHING_TO_RESET = 4,
 		TURN_RESET_TILE_TAKEN = 5,		// another team's unit or city is on a tile one of our units started on
 		TURN_RESET_CITY_PURCHASE = 6,	// gold or faith was spent in a city founded this turn
