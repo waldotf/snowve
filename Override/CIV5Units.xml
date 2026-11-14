@@ -154219,6 +154219,18 @@ Fruitstrike
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<!-- Read by CvGame::IsDealsEndAfterTurnOption: deals end after the turn processing of their last turn (in
+		     CvGame::updateMoves) instead of before it. Off by default. Not a prefix of another option's name. -->
+		<Row>
+			<ID>57</ID>
+			<Type>GAMEOPTION_DEALS_END_AFTER_TURN</Type>
+			<Description>TXT_KEY_GAME_OPTION_DEALS_END_AFTER_TURN</Description>
+			<Help>TXT_KEY_GAME_OPTION_DEALS_END_AFTER_TURN_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">

@@ -114,6 +114,8 @@ CvGame::CvGame() :
 	, m_iScienceCostFreeCitiesOption(-1)
 	, m_iTurnResetOption(-1)
 	, m_iTurnResetLastTurnOption(-1)
+	, m_iDealsEndAfterTurnOption(-1)
+	, m_iDealsTurnDone(-1)
 	, m_bNoHumansPause(false)
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
@@ -1235,6 +1237,8 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iScienceCostFreeCitiesOption = -1;
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
+	m_iDealsEndAfterTurnOption = -1;
+	m_iDealsTurnDone = -1;
 	m_bNoHumansPause = false;
 
 	CvString strUTF8DatabasePath = gDLL->GetCacheFolderPath();
@@ -7861,6 +7865,36 @@ int CvGame::GetTurnResetLastTurnOption() const
 }
 
 //	--------------------------------------------------------------------------------
+/// Snowve: GAMEOPTION_DEALS_END_AFTER_TURN (advanced lobby option, off by default). On: a deal's last turn ends
+/// after the players' turn processing for that turn (food, production, growth with the deal still in place), in
+/// updateMoves, so its loss shows during the player's turn, when they can still act on it, rather than at the
+/// turn processing before it. Deals last the same number of turn processings either way.
+bool CvGame::IsDealsEndAfterTurnOption() const
+{
+	if(m_iDealsEndAfterTurnOption < 0)
+	{
+		m_iDealsEndAfterTurnOption = isOption("GAMEOPTION_DEALS_END_AFTER_TURN") ? 1 : 0;
+	}
+
+	return m_iDealsEndAfterTurnOption == 1;
+}
+
+//	--------------------------------------------------------------------------------
+/// Ends deal items whose last turn is this one (CvGameDeals::DoTurn), at most once per game turn: called from
+/// doTurn every turn (the base game's timing, and a fallback with the option on), from updateMoves with the option
+/// on, and updateMoves' activation step runs again after a load.
+void CvGame::DoDealsTurn()
+{
+	const int iTurn = getGameTurn();
+	if(m_iDealsTurnDone == iTurn)
+	{
+		return;
+	}
+	m_iDealsTurnDone = iTurn;
+	m_kGameDeals.DoTurn();
+}
+
+//	--------------------------------------------------------------------------------
 /// Snowve: true while no human player is left in a network game (all left, so their civs went to the AI, and
 /// only observers remain). The next turn then never starts: no AI turns, no new autosaves over the real saves
 /// after the game is over. Starts again by itself once a human takes a civ back. Slots change the same way on
@@ -7900,6 +7934,7 @@ void CvGame::setOption(GameOptionTypes eIndex, bool bEnabled)
 	m_iScienceCostFreeCitiesOption = -1;
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
+	m_iDealsEndAfterTurnOption = -1;
 }
 
 //	--------------------------------------------------------------------------------
@@ -7911,6 +7946,7 @@ void CvGame::setOption(const char* pszOption, bool bEnabled)
 	m_iScienceCostFreeCitiesOption = -1;
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
+	m_iDealsEndAfterTurnOption = -1;
 }
 
 
@@ -8279,7 +8315,9 @@ void CvGame::doTurn()
 
 	updateScore();
 
-	m_kGameDeals.DoTurn();
+	// Snowve: with GAMEOPTION_DEALS_END_AFTER_TURN, deals ending this turn already ended in updateMoves, after the
+	// turn processing at its start, and DoDealsTurn skips; this call is then only a fallback in case that didn't run
+	DoDealsTurn();
 
 	for(iI = 0; iI < MAX_TEAMS; iI++)
 	{
@@ -9156,6 +9194,14 @@ void CvGame::updateMoves()
 					player.setTurnActive(true);
 				}
 			}
+		}
+
+		// Snowve: GAMEOPTION_DEALS_END_AFTER_TURN. Every AI's and every simultaneous human's CvPlayer::doTurn has now
+		// run for this turn (cities grew and built with the deal's luxuries), so end the deals whose last turn this
+		// is. Players on sequential turns who haven't started yet get theirs after, as without the option.
+		if(IsDealsEndAfterTurnOption())
+		{
+			DoDealsTurn();
 		}
 	}
 }
@@ -10226,6 +10272,7 @@ void CvGame::Read(FDataStream& kStream)
 	kStream >> *m_pGameCulture;
 	kStream >> *m_pGameLeagues;
 	kStream >> *m_pGameTrade;
+	kStream >> m_iDealsTurnDone;
 
 	unsigned int lSize = 0;
 	kStream >> lSize;
@@ -10407,6 +10454,7 @@ void CvGame::Write(FDataStream& kStream) const
 	kStream << *m_pGameCulture;
 	kStream << *m_pGameLeagues;
 	kStream << *m_pGameTrade;
+	kStream << m_iDealsTurnDone;
 
 	//In Version 8, Serialize Saved Game database
 	CvString strPath = gDLL->GetCacheFolderPath();

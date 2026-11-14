@@ -453,6 +453,17 @@ Every trade route lasts the same number of turns whatever its length: the `TRADE
 `m_iTurnRouteComplete` (which the UI's turns-left also reads); the unit loops until then. The base game ran a whole
 number of round trips (at least 2), so routes lasted 13 to 59 turns on Quick.
 
+## Deals End After Turn Processing (GAMEOPTION_DEALS_END_AFTER_TURN, CvGame::DoDealsTurn)
+
+Advanced lobby checkbox, off by default (`GameOptions` ID 57; the generic checkbox list shows it). Off: deals end in
+`CvGame::doTurn` at the end of their last turn, before the next turn's `CvPlayer::doTurn` (city food/production), so
+that processing already lacks the luxuries. On: `CvGame::updateMoves` ends them in its once-per-turn
+`activatePlayers` step, after every AI's and simultaneous human's `doTurn` for the deal's last turn: cities still
+process with the deal, and the player sees it gone during that turn with time to replace it. Same number of turn
+processings either way. `DoDealsTurn` runs `CvGameDeals::DoTurn` at most once per game turn (`m_iDealsTurnDone`,
+saved), and `doTurn` always calls it too as a fallback. Sequential-turn players who haven't started yet are
+processed after, as without the option.
+
 ## No humans left: turns held (CvGame::UpdateNoHumansPause)
 
 In a network game, once no alive civ is played by a human (everyone left, so `CvPlayer::disconnected` handed their

@@ -5028,6 +5028,12 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_SUMMARY">
 			<Text>Reset Turn: until turn {1_Num}</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_DEALS_END_AFTER_TURN">
+			<Text>Deals End After Turn Processing</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_DEALS_END_AFTER_TURN_HELP">
+			<Text>A deal's last turn ends after every city's food and production for that turn are processed, rather than before. Cities still grow and build with the traded luxuries on that turn, and you see the deal gone at the start of your turn, with the whole turn to replace it before the next turn processing.</Text>
+		</Row>
 	<!-- --> 
 
 		<Row Tag="TXT_KEY_GAME_OPTION_DISABLE_RECKLESS_EXPANDER">
