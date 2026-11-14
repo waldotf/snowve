@@ -235,7 +235,7 @@ against the old building's before calling the port done.
 
 ## DLL builds in CI (.gitlab-ci.yml)
 
-When the pipeline is run by hand on `snowve-dev` (Build > Pipelines > Run pipeline; pushes start nothing)
+When the pipeline is run by hand on `snowve-dev` (Build > Pipelines > Run pipeline, or `glab ci run -b snowve-dev`; pushes start nothing)
 and finds that a commit changed `CvGameCoreDLL_Expansion2/` since the DLL was last rebuilt (`scripts/dll-stale.sh`; run it locally to ask the same: exit 0 stale, 1 up to date), GitLab CI
 builds the DLL (`ci/dll-build.yml`, a child pipeline) on GitLab's hosted Windows runners (VC++ 2008 Express SP1 installed from the Internet Archive each run, then `vcbuild` on
 the `.vcproj`, as Lekmod's CI does). The pipeline commits the new `CvGameCore_Expansion2.dll`/`.pdb` back

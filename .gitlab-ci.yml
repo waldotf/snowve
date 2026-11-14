@@ -25,10 +25,11 @@ variables:
     value: ""
     description: "Set to 1 to rebuild the DLL even if no commit changed its source since the last build."
 
-# Only "Run pipeline" from the web UI on snowve-dev; a push starts nothing.
+# Only a pipeline started by hand on snowve-dev: "Run pipeline" in the web UI (source "web") or the API, e.g.
+# `glab ci run -b snowve-dev` (source "api"). A push starts nothing.
 .on-snowve-dev:
   rules:
-    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == "snowve-dev"
+    - if: $CI_PIPELINE_SOURCE =~ /^(web|api)$/ && $CI_COMMIT_BRANCH == "snowve-dev"
 
 # Has any commit changed the DLL source since the DLL was last rebuilt? Writes the child
 # pipeline dll-build starts: ci/dll-build.yml if so (or if FORCE_DLL_BUILD is set), a one-job
@@ -88,7 +89,7 @@ checks:
   image: python:3.12-slim
   interruptible: true
   rules:
-    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE =~ /^(web|api)$/
   script:
     - |
       set -u

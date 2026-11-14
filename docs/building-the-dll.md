@@ -124,6 +124,10 @@ whoever ran the pipeline, with the pipeline and source commit in the body. Then 
 symbols to Sentry. Set `FORCE_DLL_BUILD` to `1` in the Run pipeline form to rebuild even when the
 DLL is current. There is no runner to host.
 
+It can also be started through the API, e.g. `glab ci run -b snowve-dev` (add
+`--variables FORCE_DLL_BUILD:1` to force a rebuild): the rules accept pipeline source `web` or `api`.
+The token needs permission to create pipelines (`api` scope).
+
 The check is on the branch, not on what one push touched, so one run picks up every DLL change
 pushed since the last build (including after a failed build), and a DLL hand-built and
 committed with its source (or after it) counts as current.
