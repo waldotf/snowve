@@ -116,7 +116,8 @@ See `docs/sentry-monitoring.md` for what the DLL actually reports and why.
 
 ## CI pipeline (`.gitlab-ci.yml`, `ci/dll-build.yml`)
 
-The pipeline is manual: pushing starts nothing. Build > Pipelines > Run pipeline on `snowve-dev`
+The DLL build is manual: a push only runs the `checks` job (when it touches C++, Lua, XML, `tests/` or the CI
+config). Build > Pipelines > Run pipeline on `snowve-dev`
 in the GitLab UI checks whether any commit has changed `CvGameCoreDLL_Expansion2/` since the DLL
 was last rebuilt, and if so rebuilds the DLL and PDB on GitLab's hosted runners. If they differ
 from the ones on the branch, it commits both back to `snowve-dev` as `recompile dll`, authored as

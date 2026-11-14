@@ -26,7 +26,7 @@ variables:
     description: "Set to 1 to rebuild the DLL even if no commit changed its source since the last build."
 
 # Only a pipeline started by hand on snowve-dev: "Run pipeline" in the web UI (source "web") or the API, e.g.
-# `glab ci run -b snowve-dev` (source "api"). A push starts nothing.
+# `glab ci run -b snowve-dev` (source "api"). A push runs only the checks job below.
 .on-snowve-dev:
   rules:
     - if: $CI_PIPELINE_SOURCE =~ /^(web|api)$/ && $CI_COMMIT_BRANCH == "snowve-dev"
@@ -81,14 +81,26 @@ dll-build:
     strategy: depend
 
 # The repo's own checkers (tests/), the same ones the pre-commit hook runs on staged files, here
-# over the whole tree on every manual run. Hosted Linux, about a minute. The job passes (green) only if every checker passes; the log ends with a
+# over the whole tree: on every push that touches what they check (only this job runs then; the
+# DLL build stays manual), and on every manual run. Hosted Linux, under a minute; most of it used
+# to be cloning the repo's history of DLL/PDB binaries, so it fetches only the pushed commit
+# (GIT_DEPTH 1). The job passes (green) only if every checker passes; the log ends with a
 # PASS/FAIL line per checker. dll-build waits for it, so a failed check stops the
 # pipeline before the 20+ minute Windows build.
 checks:
   stage: test
   image: python:3.12-slim
   interruptible: true
+  variables:
+    GIT_DEPTH: "1"
   rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+      changes:
+        - CvGameCoreDLL_Expansion2/**/*
+        - "**/*.lua"
+        - "**/*.xml"
+        - tests/**/*
+        - .gitlab-ci.yml
     - if: $CI_PIPELINE_SOURCE =~ /^(web|api)$/
   script:
     - |
