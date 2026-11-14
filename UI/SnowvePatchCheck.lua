@@ -12,7 +12,6 @@
 -- every line containing "{SNV"):
 --   {SNV=<SNOWVE_VERSION>|<fingerprint>|<files hashed>|<group=hash;...>}   a stamp
 --   {SNV?}                                                                "send me yours"
---   {SNV-}                                                                host: no check here (a loaded save)
 -- A player sends both when its lobby opens, i.e. once it has fully connected and loaded the mod;
 -- the host answers with its own stamp. The host sends both when it sees a player connect and every
 -- REQUEST_EVERY_SECONDS until that player's stamp arrives (for SLOW_SECONDS); the player answers.
@@ -29,22 +28,19 @@
 --    older than this check. A later stamp still completes the check.
 -- Stamps match when the fingerprints are equal; if either has none (a DLL older than the check),
 -- when the SNOWVE_VERSIONs are equal.
--- Only in a new game's lobby: not in hot seat, for a loaded save (PreGame.GetLoadFileName() set)
--- or once the game has started (hot joins, the in-game server screen). A player may not know the
--- lobby is for a loaded save, so there the host answers {SNV?} with {SNV-}, which stops the player
--- asking and keeps it from warning that the host did not answer.
+-- In every network lobby, a new game's or a loaded save's (a mismatch matters most when reloading a
+-- game after someone updated); not in hot seat or once the game has started (hot joins, the in-game
+-- server screen). It only warns: snowve's players are experienced and decide for themselves.
 -------------------------------------------------
 
 local SNV_CODE = "{SNV";
 local SNV_REQUEST = "{SNV?}";
-local SNV_SKIP = "{SNV-}";
 local SLOW_SECONDS = 30;			-- host: warn about a player whose stamp has not arrived by then
 local HOST_NO_ANSWER_SECONDS = 15;	-- player: warn when the host has not answered by then (it answers at once)
 local REQUEST_EVERY_SECONDS = 5;	-- ask again until then
 local UPDATE_EVERY_SECONDS = 0.5;
 
-local g_SnvShown = false;			-- in a lobby the check could run in (not hot seat, not started)
-local g_SnvActive = false;			-- ...and a new game's (as far as this machine can tell)
+local g_SnvActive = false;			-- in a lobby the check runs in (not hot seat, not started)
 local g_SnvHostWarned = false;		-- player: warned that the host did not answer
 local g_SnvLocal = nil;				-- { Version, Fingerprint, Files, Parts }
 local g_SnvPeers = {};				-- host: [playerID] = { Name, FirstSeen, LastRequest, Stamp, Warned }
@@ -56,8 +52,8 @@ local g_SnvNextUpdate = 0;
 local PART_NAMES = { root = "DLL", override = "Override", ui = "UI", mods = "Mods", cultureoverview = "CultureOverview" };
 
 -------------------------------------------------
-local function IsNewGameLobby()
-	return not PreGame.IsHotSeatGame() and not PreGame.GameStarted() and PreGame.GetLoadFileName() == "";
+local function IsCheckedLobby()
+	return not PreGame.IsHotSeatGame() and not PreGame.GameStarted();
 end
 
 local function ReadDefine( name )
@@ -187,8 +183,7 @@ end
 
 -------------------------------------------------
 function SnowvePatch_OnShow()
-	g_SnvShown = not PreGame.IsHotSeatGame() and not PreGame.GameStarted();
-	g_SnvActive = IsNewGameLobby();
+	g_SnvActive = IsCheckedLobby();
 	g_SnvHostWarned = false;
 	g_SnvLocal = nil;	-- reread: entering the lobby can reload the database (ActivateAllowedDLC)
 	g_SnvPeers = {};
@@ -205,7 +200,6 @@ function SnowvePatch_OnShow()
 end
 
 function SnowvePatch_OnHide()
-	g_SnvShown = false;
 	g_SnvActive = false;
 	g_SnvPeers = {};
 end
@@ -223,7 +217,7 @@ function SnowvePatch_OnChat( fromPlayer, text )
 	if( type( text ) ~= "string" or string.find( text, SNV_CODE, 1, true ) == nil ) then
 		return false;
 	end
-	if( not g_SnvShown or fromPlayer == Matchmaking.GetLocalID() ) then
+	if( not g_SnvActive or fromPlayer == Matchmaking.GetLocalID() ) then
 		return true;
 	end
 	local bIsHost = Matchmaking.IsHost();
@@ -232,19 +226,6 @@ function SnowvePatch_OnChat( fromPlayer, text )
 		return true;	-- players only talk to the host
 	end
 	local bRequest = string.find( text, SNV_REQUEST, 1, true ) ~= nil;
-	if( not IsNewGameLobby() ) then
-		if( bIsHost and bRequest ) then
-			Network.SendChat( SNV_SKIP );	-- a loaded save: tell the player not to wait for us
-		end
-		return true;
-	end
-	if( not g_SnvActive ) then
-		return true;
-	end
-	if( not bIsHost and string.find( text, SNV_SKIP, 1, true ) ~= nil ) then
-		g_SnvHostChecked = fromPlayer;	-- the host is loading a save: no check, no warning
-		return true;
-	end
 	if( bRequest ) then
 		SendStamp();
 	end
@@ -277,10 +258,6 @@ function SnowvePatch_Update()
 		return;
 	end
 	g_SnvNextUpdate = now + UPDATE_EVERY_SECONDS;
-	if( not IsNewGameLobby() ) then
-		g_SnvActive = false;	-- the host picked a save to load from this lobby
-		return;
-	end
 
 	if( not Matchmaking.IsHost() ) then
 		-- Player: ask again until the host's stamp arrives, and warn if it is slow to.

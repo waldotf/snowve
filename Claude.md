@@ -517,10 +517,9 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
   completes the check. A patch older than the check, or another mod, never answers, so that warning is all you get.
 - No stamp from the host 15 s after the player's lobby opened: the player alone gets a warning that the host may be
   on another patch, one older than the check (the host answers at once when it runs the check).
-- Only for a new game's lobby: off in hot seat, for a loaded save (`PreGame.GetLoadFileName()` set, also checked
-  every update in case the host picks a save from the lobby) and once `PreGame.GameStarted()` (hot joins, the in-game
-  server screen). A player may not know the lobby is for a save, so there the host answers `{SNV?}` with `{SNV-}`,
-  which stops the player asking and keeps it from warning that the host did not answer.
+- In every network lobby, a new game's or a loaded save's (reloading after someone updated is the likeliest
+  mismatch); off in hot seat and once `PreGame.GameStarted()` (hot joins, the in-game server screen). Warn only:
+  snowve's players are experienced and decide for themselves whether to go ahead.
 - `StagingRoom.lua`'s `OnUpdate` now runs whenever the screen is shown (`SetUpdate` in ShowHideHandler, not in
   `StartCountdown`), and the countdown part returns early when `g_fCountdownTimer == -1`.
 - Texts `TXT_KEY_SNOWVE_PATCH_*` in `Override/CIV5Units_Mongol.xml`.
