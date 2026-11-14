@@ -5985,6 +5985,10 @@ bool CvUnit::makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType)
 		return false;
 	}
 
+	// Snowve: Reset Turn cancels the route and rebuilds this unit (CvTurnReset.cpp)
+	CvPlayer& kOwner = GET_PLAYER(getOwner());
+	kOwner.RecordUnitConsumed(*this);
+
 	kill(true);
 
 	CvCity* pFromCity = NULL;
@@ -6001,7 +6005,15 @@ bool CvUnit::makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType)
 		pToCity = pToPlot->getPlotCity();
 	}
 
-	bool bResult = GET_PLAYER(getOwner()).GetTrade()->CreateTradeRoute(pFromCity, pToCity, getDomainType(), eConnectionType);
+	bool bResult = kOwner.GetTrade()->CreateTradeRoute(pFromCity, pToCity, getDomainType(), eConnectionType);
+	if(bResult)
+	{
+		kOwner.RecordTurnResetTradeRoute(GC.getGame().GetGameTrade()->m_iNextID - 1, *this);
+	}
+	else
+	{
+		kOwner.DropUnitFromTurnReset(GetID());
+	}
 	return bResult;
 }
 
@@ -6102,6 +6114,8 @@ bool CvUnit::changeTradeUnitHomeCity(int iX, int iY)
 		return false;
 	}
 
+	// Snowve: setXY doesn't go through move(), so record the start of turn here for Reset Turn
+	GET_PLAYER(getOwner()).RecordUnitTurnStart(*this);
 	setXY(iX, iY);
 	setMoves(0);
 	return true;

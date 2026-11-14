@@ -424,6 +424,11 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   A Work Boat used up by its build is rebuilt. Not undoable, so the unit just stays put with its moves spent:
   Great People, Archaeologists, and improvements that prompt for archaeology, become a barbarian camp (Han Border
   Tribe) or culture-bomb. Akkad's Great General points from `BuildFinished` are not taken back.
+- **Trade routes** (`CvUnit::makeTradeRoute`): the caravan/cargo ship is recorded as used up and the route's ID
+  (`CvGameTrade::m_iNextID - 1`) kept in `m_aiTurnResetTradeRoutes` (saved with the player). The reset runs
+  `CvGameTrade::EmptyTradeRoute` first (a route can start in a city founded this turn) and rebuilds the unit unsent.
+  Route yields and city-state route quests only happen in turn processing, so nothing else needs undoing. Moving a
+  trade unit to a new home city (`changeTradeUnitHomeCity`, a `setXY` teleport) records its start of turn too.
 - **Deals** (`CvGameDeals::DoCancelTurnResetDeals`): every deal the player made this game turn, either side.
   Lasting items end as on cancellation; lump-sum gold, the deal's gold costs, embassies and friendship are
   handed back. A deal with a city, peace, third-party war/peace or votes blocks the reset (`TURN_RESET_DEAL_LOCKED`).

@@ -342,6 +342,7 @@ public:
 	void RecordUnitTurnStart(const CvUnit& kUnit);
 	void RecordUnitConsumed(const CvUnit& kUnit);
 	void RecordTurnResetUnitKilled(const CvUnit& kUnit);
+	void RecordTurnResetTradeRoute(int iRouteID, const CvUnit& kUnit);
 	void DropUnitFromTurnReset(int iUnitID);
 	bool IsTurnResetBuild(const CvUnit& kUnit, BuildTypes eBuild) const;
 	void BeginTurnResetBuild(const CvUnit& kUnit);
@@ -1971,6 +1972,7 @@ protected:
 	std::vector<TurnResetCity> m_aTurnResetCities;
 	std::vector<TurnResetChop> m_aTurnResetChops;
 	std::vector<int> m_aiTurnResetCreatedUnits;		// units that appeared while a city was being founded
+	std::vector<int> m_aiTurnResetTradeRoutes;		// trade routes sent this turn: (route ID, caravan's unit ID) pairs
 	int m_iTurnResetGold;							// gold paid for tile work
 	int m_iTurnResetImprovementsBuilt;				// changeTotalImprovementsBuilt calls from tile work
 	int m_iActionResetCount;						// Reset Turn uses this game, kept across turns

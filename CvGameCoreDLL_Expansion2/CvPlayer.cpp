@@ -908,6 +908,7 @@ void CvPlayer::uninit()
 	m_aTurnResetCities.clear();
 	m_aTurnResetChops.clear();
 	m_aiTurnResetCreatedUnits.clear();
+	m_aiTurnResetTradeRoutes.clear();
 	m_iTurnResetGold = 0;
 	m_iTurnResetImprovementsBuilt = 0;
 	m_bTurnResetGreatPersonUsed = false;

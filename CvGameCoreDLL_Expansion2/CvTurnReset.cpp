@@ -5,6 +5,8 @@
 	checkbox and its number box: CvGame::IsTurnResetOption, GetTurnResetLastTurnOption, 50 unless changed):
 	- unit moves: back to the tile, moves and embarked state each unit had before its first move
 	- cities founded: destroyed, and the settler (or whatever founded it) rebuilt on its start tile
+	- trade routes sent: cancelled, and the caravan or cargo ship rebuilt unsent on its start tile; one moved to a
+	  new home city goes back to where it started the turn
 	- tile work: progress taken off, finished improvements, roads and chopped features put back, chop
 	  production and food taken back from the city, build gold refunded, a Work Boat used up rebuilt
 	- deals made this turn: broken on both sides (CvGameDeals::DoCancelTurnResetDeals)
@@ -18,6 +20,8 @@
 	  gold cost -> RecordTurnResetGoldSpent
 	- CvPlayer::initUnit while founding -> RecordTurnResetUnitCreated (free units: Honor's Great General)
 	- CvCity::Purchase / BuyPlot -> RecordTurnResetCityPurchase (a city with purchases can't be undone)
+	- CvUnit::makeTradeRoute -> RecordUnitConsumed, the route, RecordTurnResetTradeRoute;
+	  CvUnit::changeTradeUnitHomeCity -> RecordUnitTurnStart (it teleports rather than moves)
 	- CvUnit::kill -> RecordTurnResetUnitKilled: a Great Person used up during the turn (planted, bulbed, trade
 	  mission, golden age, ...) blocks the reset for the rest of the turn, since its effect can't be undone
 	For humans, queued multi-turn orders (ongoing builds, long moves) only run once the turn is ended, when the
@@ -63,6 +67,7 @@ bool CvPlayer::PrepareTurnReset()
 		m_aTurnResetCities.clear();
 		m_aTurnResetChops.clear();
 		m_aiTurnResetCreatedUnits.clear();
+		m_aiTurnResetTradeRoutes.clear();
 		m_iTurnResetGold = 0;
 		m_iTurnResetImprovementsBuilt = 0;
 		m_bTurnResetGreatPersonUsed = false;
@@ -133,6 +138,19 @@ void CvPlayer::RecordUnitConsumed(const CvUnit& kUnit)
 			return;
 		}
 	}
+}
+
+//	--------------------------------------------------------------------------------
+/// From CvUnit::makeTradeRoute once the route exists (the unit was already recorded as used up): the reset
+/// cancels the route and rebuilds the unit
+void CvPlayer::RecordTurnResetTradeRoute(int iRouteID, const CvUnit& kUnit)
+{
+	if(kUnit.getOwner() != GetID() || !PrepareTurnReset())
+	{
+		return;
+	}
+	m_aiTurnResetTradeRoutes.push_back(iRouteID);
+	m_aiTurnResetTradeRoutes.push_back(kUnit.GetID());
 }
 
 //	--------------------------------------------------------------------------------
@@ -560,6 +578,23 @@ bool CvPlayer::DoTurnReset()
 
 	if(m_iTurnResetTurn == kGame.getGameTurn())
 	{
+		// Trade routes sent this turn, before the cities (one can start in a city founded this turn, and killing
+		// the city would end it first). EmptyTradeRoute removes the route's moving unit and line, and recomputes
+		// both sides' trade yields. A route already gone (its city lost) leaves its caravan unbuilt.
+		CvGameTrade* pGameTrade = kGame.GetGameTrade();
+		for(unsigned int ui = 0; ui + 1 < m_aiTurnResetTradeRoutes.size(); ui += 2)
+		{
+			const int iRouteIndex = (pGameTrade != NULL) ? pGameTrade->GetIndexFromID(m_aiTurnResetTradeRoutes[ui]) : -1;
+			if(iRouteIndex >= 0 && !pGameTrade->IsTradeRouteIndexEmpty(iRouteIndex))
+			{
+				pGameTrade->EmptyTradeRoute(iRouteIndex);
+			}
+			else
+			{
+				DropUnitFromTurnReset(m_aiTurnResetTradeRoutes[ui + 1]);
+			}
+		}
+
 		// Cities founded this turn, latest first, with the counters their founding moved and the units it created
 		for(int iI = (int)m_aTurnResetCities.size() - 1; iI >= 0; iI--)
 		{
@@ -852,6 +887,13 @@ void CvPlayer::ReadTurnReset(FDataStream& kStream)
 	kStream >> m_iTurnResetImprovementsBuilt;
 	kStream >> m_iActionResetCount;
 	kStream >> m_bTurnResetGreatPersonUsed;
+
+	kStream >> iCount;
+	m_aiTurnResetTradeRoutes.resize(iCount);
+	for(int iI = 0; iI < iCount; iI++)
+	{
+		kStream >> m_aiTurnResetTradeRoutes[iI];
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -941,6 +983,12 @@ void CvPlayer::WriteTurnReset(FDataStream& kStream) const
 	kStream << m_iTurnResetImprovementsBuilt;
 	kStream << m_iActionResetCount;
 	kStream << m_bTurnResetGreatPersonUsed;
+
+	kStream << (int)m_aiTurnResetTradeRoutes.size();
+	for(unsigned int ui = 0; ui < m_aiTurnResetTradeRoutes.size(); ui++)
+	{
+		kStream << m_aiTurnResetTradeRoutes[ui];
+	}
 }
 
 //	--------------------------------------------------------------------------------
