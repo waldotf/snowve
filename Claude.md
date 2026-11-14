@@ -464,6 +464,16 @@ processings either way. `DoDealsTurn` runs `CvGameDeals::DoTurn` at most once pe
 saved), and `doTurn` always calls it too as a fallback. Sequential-turn players who haven't started yet are
 processed after, as without the option.
 
+## Trade Routes End After Turn Processing (GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN)
+
+Advanced lobby checkbox, off by default (`GameOptions` ID 58). Off: `CvPlayerTrade::MoveUnits`, early in the origin
+player's `CvPlayer::doTurn`, ends routes whose `m_iTurnRouteComplete` has come (`CvPlayerTrade::ExpireRoutes`), so
+that turn's city processing (and the destination's, if it runs later) is without them. On: `MoveUnits` only moves
+the units, and `CvGame::updateMoves`' once-per-turn `activatePlayers` step (next to the deals option) calls
+`ExpireRoutes` for every major civ after all players' processing: one more turn of route yields than off (25
+processings for a 25-turn route instead of 24). `ExpireRoutes` only ends routes still there, so a rerun after a
+load is harmless. The returned unit appears during the turn; an AI has already moved for that turn.
+
 ## No humans left: turns held (CvGame::UpdateNoHumansPause)
 
 In a network game, once no alive civ is played by a human (everyone left, so `CvPlayer::disconnected` handed their

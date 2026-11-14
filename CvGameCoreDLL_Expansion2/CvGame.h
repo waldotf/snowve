@@ -391,6 +391,7 @@ public:
 	// Reset Turn button (CvTurnReset.cpp): on in this game, and the last elapsed turn it works on
 	bool IsTurnResetOption() const;
 	bool IsDealsEndAfterTurnOption() const;
+	bool IsTradeRoutesEndAfterTurnOption() const;
 	void DoDealsTurn();
 	int GetTurnResetLastTurnOption() const;
 	bool UpdateNoHumansPause();
@@ -612,6 +613,7 @@ public:
 	mutable int m_iTurnResetOption;
 	mutable int m_iTurnResetLastTurnOption;
 	mutable int m_iDealsEndAfterTurnOption;	// GAMEOPTION_DEALS_END_AFTER_TURN: -1 not read yet, else 0/1
+	mutable int m_iTradeRoutesEndAfterTurnOption;	// GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN, the same way
 	int m_iDealsTurnDone;					// last game turn DoDealsTurn ran for (saved)
 	// Snowve: no human players are left in a network game, so turns are held (UpdateNoHumansPause). Not saved:
 	// every client works it out again from the slots.

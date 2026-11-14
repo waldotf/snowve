@@ -115,6 +115,7 @@ CvGame::CvGame() :
 	, m_iTurnResetOption(-1)
 	, m_iTurnResetLastTurnOption(-1)
 	, m_iDealsEndAfterTurnOption(-1)
+	, m_iTradeRoutesEndAfterTurnOption(-1)
 	, m_iDealsTurnDone(-1)
 	, m_bNoHumansPause(false)
 	, m_sentAutoMoves(false)
@@ -1238,6 +1239,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
 	m_iDealsEndAfterTurnOption = -1;
+	m_iTradeRoutesEndAfterTurnOption = -1;
 	m_iDealsTurnDone = -1;
 	m_bNoHumansPause = false;
 
@@ -7880,6 +7882,20 @@ bool CvGame::IsDealsEndAfterTurnOption() const
 }
 
 //	--------------------------------------------------------------------------------
+/// Snowve: GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN (advanced lobby option, off by default). On: a trade route whose
+/// turn has come ends in updateMoves after every player's turn processing, so both ends' cities get its yields that
+/// turn, rather than at the start of the origin player's processing (CvPlayerTrade::MoveUnits).
+bool CvGame::IsTradeRoutesEndAfterTurnOption() const
+{
+	if(m_iTradeRoutesEndAfterTurnOption < 0)
+	{
+		m_iTradeRoutesEndAfterTurnOption = isOption("GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN") ? 1 : 0;
+	}
+
+	return m_iTradeRoutesEndAfterTurnOption == 1;
+}
+
+//	--------------------------------------------------------------------------------
 /// Ends deal items whose last turn is this one (CvGameDeals::DoTurn), at most once per game turn: called from
 /// doTurn every turn (the base game's timing, and a fallback with the option on), from updateMoves with the option
 /// on, and updateMoves' activation step runs again after a load.
@@ -7935,6 +7951,7 @@ void CvGame::setOption(GameOptionTypes eIndex, bool bEnabled)
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
 	m_iDealsEndAfterTurnOption = -1;
+	m_iTradeRoutesEndAfterTurnOption = -1;
 }
 
 //	--------------------------------------------------------------------------------
@@ -7947,6 +7964,7 @@ void CvGame::setOption(const char* pszOption, bool bEnabled)
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
 	m_iDealsEndAfterTurnOption = -1;
+	m_iTradeRoutesEndAfterTurnOption = -1;
 }
 
 
@@ -9202,6 +9220,21 @@ void CvGame::updateMoves()
 		if(IsDealsEndAfterTurnOption())
 		{
 			DoDealsTurn();
+		}
+
+		// Snowve: GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN, likewise: routes whose turn has come end now, after both
+		// ends' cities processed with them, instead of at the start of the origin player's processing
+		// (CvPlayerTrade::MoveUnits). Ending is idempotent, so running again after a load is harmless.
+		if(IsTradeRoutesEndAfterTurnOption())
+		{
+			for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
+			{
+				CvPlayer& kTradePlayer = GET_PLAYER((PlayerTypes)iPlayer);
+				if(kTradePlayer.isAlive() && kTradePlayer.GetTrade() != NULL)
+				{
+					kTradePlayer.GetTrade()->ExpireRoutes();
+				}
+			}
 		}
 	}
 }

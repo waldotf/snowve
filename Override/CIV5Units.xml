@@ -154231,6 +154231,18 @@ Fruitstrike
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<!-- Read by CvGame::IsTradeRoutesEndAfterTurnOption: trade routes end after the turn processing of their last
+		     turn (CvGame::updateMoves -> CvPlayerTrade::ExpireRoutes) instead of at the start of it. Off by default. -->
+		<Row>
+			<ID>58</ID>
+			<Type>GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN</Type>
+			<Description>TXT_KEY_GAME_OPTION_TRADE_ROUTES_END_AFTER_TURN</Description>
+			<Help>TXT_KEY_GAME_OPTION_TRADE_ROUTES_END_AFTER_TURN_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">

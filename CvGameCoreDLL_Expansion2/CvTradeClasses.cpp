@@ -1816,8 +1816,29 @@ void CvPlayerTrade::MoveUnits (void)
 		if (pTradeConnection->m_eOriginOwner == m_pPlayer->GetID())
 		{
 			pTrade->MoveUnit(ui);
+		}
+	}
 
-			// Snowve: the route ends on its turn (GetTradeRouteDurationTurns), not after a number of round trips
+	// Snowve: with GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN, CvGame::updateMoves ends them instead, once every
+	// player's turn processing for this turn has run
+	if (!GC.getGame().IsTradeRoutesEndAfterTurnOption())
+	{
+		ExpireRoutes();
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Snowve: ends this player's routes whose turn has come (GetTradeRouteDurationTurns), bringing the unit back home.
+/// From MoveUnits (at the start of the player's turn processing), or with GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN
+/// from CvGame::updateMoves after every player's processing.
+void CvPlayerTrade::ExpireRoutes (void)
+{
+	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
+	for (uint ui = 0; ui < pTrade->m_aTradeConnections.size(); ui++)
+	{
+		TradeConnection* pTradeConnection = &(pTrade->m_aTradeConnections[ui]);
+		if (pTradeConnection->m_eOriginOwner == m_pPlayer->GetID())
+		{
 			if (!pTrade->IsTradeRouteIndexEmpty(ui) && GC.getGame().getGameTurn() >= pTradeConnection->m_iTurnRouteComplete)
 			{
 				m_aRecentlyExpiredConnections.push_back(*pTradeConnection);
