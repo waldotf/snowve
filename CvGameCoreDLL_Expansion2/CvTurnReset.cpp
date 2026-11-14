@@ -18,6 +18,8 @@
 	  gold cost -> RecordTurnResetGoldSpent
 	- CvPlayer::initUnit while founding -> RecordTurnResetUnitCreated (free units: Honor's Great General)
 	- CvCity::Purchase / BuyPlot -> RecordTurnResetCityPurchase (a city with purchases can't be undone)
+	- CvUnit::kill -> RecordTurnResetUnitKilled: a Great Person used up during the turn (planted, bulbed, trade
+	  mission, golden age, ...) blocks the reset for the rest of the turn, since its effect can't be undone
 	For humans, queued multi-turn orders (ongoing builds, long moves) only run once the turn is ended, when the
 	reset is no longer available, so everything recorded while the turn is active came from this turn's orders.
 
@@ -63,6 +65,7 @@ bool CvPlayer::PrepareTurnReset()
 		m_aiTurnResetCreatedUnits.clear();
 		m_iTurnResetGold = 0;
 		m_iTurnResetImprovementsBuilt = 0;
+		m_bTurnResetGreatPersonUsed = false;
 	}
 	return true;
 }
@@ -130,6 +133,20 @@ void CvPlayer::RecordUnitConsumed(const CvUnit& kUnit)
 			return;
 		}
 	}
+}
+
+//	--------------------------------------------------------------------------------
+/// From CvUnit::kill. A Great Person going away during this player's turn was used up (planted, bulbed, trade
+/// mission, golden age, gifted, disbanded): what it did can't be undone, so the reset is off until next turn.
+/// DoTurnReset itself removes Honor's free Great General; that sets the flag too, but the reset then starts the
+/// turn's record over, which clears it.
+void CvPlayer::RecordTurnResetUnitKilled(const CvUnit& kUnit)
+{
+	if(!kUnit.IsGreatPerson() || !isTurnActive() || !PrepareTurnReset())
+	{
+		return;
+	}
+	m_bTurnResetGreatPersonUsed = true;
 }
 
 //	--------------------------------------------------------------------------------
@@ -458,6 +475,10 @@ int CvPlayer::GetTurnResetBlocker() const
 	if(!isTurnActive())
 	{
 		return TURN_RESET_TURN_OVER;
+	}
+	if(m_iTurnResetTurn == kGame.getGameTurn() && m_bTurnResetGreatPersonUsed)
+	{
+		return TURN_RESET_GREAT_PERSON;
 	}
 
 	CvGameDeals* pDeals = kGame.GetGameDeals();
@@ -830,6 +851,7 @@ void CvPlayer::ReadTurnReset(FDataStream& kStream)
 	kStream >> m_iTurnResetGold;
 	kStream >> m_iTurnResetImprovementsBuilt;
 	kStream >> m_iActionResetCount;
+	kStream >> m_bTurnResetGreatPersonUsed;
 }
 
 //	--------------------------------------------------------------------------------
@@ -918,6 +940,7 @@ void CvPlayer::WriteTurnReset(FDataStream& kStream) const
 	kStream << m_iTurnResetGold;
 	kStream << m_iTurnResetImprovementsBuilt;
 	kStream << m_iActionResetCount;
+	kStream << m_bTurnResetGreatPersonUsed;
 }
 
 //	--------------------------------------------------------------------------------

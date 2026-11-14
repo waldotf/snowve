@@ -428,9 +428,12 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   Lasting items end as on cancellation; lump-sum gold, the deal's gold costs, embassies and friendship are
   handed back. A deal with a city, peace, third-party war/peace or votes blocks the reset (`TURN_RESET_DEAL_LOCKED`).
 - **Refused** when a tile a unit started on now holds another team's unit or city (`TURN_RESET_TILE_TAKEN`).
+- **Refused** for the rest of the turn once a Great Person is used up (planted, bulbed, trade mission, golden age,
+  religion, gifted or deleted): `CvUnit::kill` -> `RecordTurnResetUnitKilled` sets `m_bTurnResetGreatPersonUsed`
+  (`TURN_RESET_GREAT_PERSON`, saved with the player). A Prophet spreading with charges left isn't used up.
 - Network: `Network.SendGiftUnit( -1, -10 )`; `ResponseGiftUnit` runs `DoTurnReset` on every client, which checks
   `GetTurnResetBlocker` again (`Player:GetTurnResetBlocker()` in Lua for the tooltip) and posts
-  `TXT_KEY_SNOWVE_TURN_RESET_DONE` ("<Player> reset their actions for the turn.") to everyone, like a timer reset.
+  `TXT_KEY_SNOWVE_TURN_RESET_DONE` ("<Player> reset their actions for the turn (resets this game: N).") to everyone, like a timer reset.
 - Replay graph "Actions Reset" (`REPLAYDATASET_ACTIONRESETS`, ID 111, ungrouped like the timer's "Turn Resets"):
   `m_iActionResetCount`, counted in `DoTurnReset` on every client and saved with the turn reset state.
 - Icon `UI/Art/DC45_SnowveTurnReset.dds` (undo arrow, DC45 layout as below). Its disc was rebuilt from the three

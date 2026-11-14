@@ -1330,6 +1330,9 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 		}
 	}
 
+	// Snowve: a Great Person used up this turn blocks Reset Turn (CvTurnReset.cpp)
+	GET_PLAYER(getOwner()).RecordTurnResetUnitKilled(*this);
+
 	if (getUnitCombatType() != NO_UNITCOMBAT && ePlayer != NO_PLAYER && ePlayer != BARBARIAN_PLAYER)
 	{
 		GET_PLAYER(ePlayer).ChangeNumKilledUnits(1);

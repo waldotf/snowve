@@ -679,7 +679,7 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 	if (iUnitID == -10) {
 		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 		if (kPlayer.DoTurnReset()) {
-			DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SNOWVE_TURN_RESET_DONE", kPlayer.getName()).GetCString());
+			DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SNOWVE_TURN_RESET_DONE", kPlayer.getName(), kPlayer.GetActionResetCount()).GetCString());
 			DLLUI->setDirty(GameData_DIRTY_BIT, true);
 		}
 	}

@@ -203,6 +203,7 @@ CvPlayer::CvPlayer() :
 	, m_iTurnResetTurn(-1)
 	, m_iTurnResetGold(0)
 	, m_iTurnResetImprovementsBuilt(0)
+	, m_bTurnResetGreatPersonUsed(false)
 	, m_iActionResetCount(0)
 	, m_iTurnResetFoundDepth(0)
 	, m_iTurnResetFoundFirstPlot(0)
@@ -909,6 +910,7 @@ void CvPlayer::uninit()
 	m_aiTurnResetCreatedUnits.clear();
 	m_iTurnResetGold = 0;
 	m_iTurnResetImprovementsBuilt = 0;
+	m_bTurnResetGreatPersonUsed = false;
 	m_iActionResetCount = 0;
 	m_iTurnResetFoundDepth = 0;
 	m_iTurnResetFoundFirstPlot = 0;

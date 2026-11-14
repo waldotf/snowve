@@ -32,10 +32,10 @@
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_DONE">
-		<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] reset their actions for the turn.</Text>
+		<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] reset their actions for the turn (resets this game: {2_Num}).</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TT">
-		<Text>[COLOR_YELLOW]Reset Turn[ENDCOLOR][NEWLINE]Undo this turn: your units go back to where they started it with their movement restored, cities you founded become settlers again, tile work and chops are taken back, and deals you made this turn are broken for both sides. Gold spent elsewhere, production and research stay as they are. Work by Great People and Archaeologists can't be undone. Available until turn {1_Turn}, never while you are at war.</Text>
+		<Text>[COLOR_YELLOW]Reset Turn[ENDCOLOR][NEWLINE]Undo this turn: your units go back to where they started it with their movement restored, cities you founded become settlers again, tile work and chops are taken back, and deals you made this turn are broken for both sides. Gold spent elsewhere, production and research stay as they are. Work by Archaeologists can't be undone, and once a Great Person is used up (planted, bulbed, ...) the turn can't be reset. Available until turn {1_Turn}, never while you are at war.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_AT_WAR">
 		<Text>[COLOR_NEGATIVE_TEXT]Not available while you are at war.[ENDCOLOR]</Text>
@@ -51,6 +51,9 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_CITY_PURCHASE">
 		<Text>[COLOR_NEGATIVE_TEXT]You bought something in a city you founded this turn.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_GREAT_PERSON">
+		<Text>[COLOR_NEGATIVE_TEXT]You used up a Great Person this turn, which can't be undone.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_DEAL_LOCKED">
 		<Text>[COLOR_NEGATIVE_TEXT]A deal you made this turn traded a city, made peace or war, or promised votes, which can't be undone.[ENDCOLOR]</Text>

@@ -337,9 +337,11 @@ public:
 		TURN_RESET_CITY_PURCHASE = 6,	// gold or faith was spent in a city founded this turn
 		TURN_RESET_DEAL_LOCKED = 7,		// a deal made this turn has a city, peace, war or a vote in it
 		TURN_RESET_DISABLED = 8,		// the lobby turned the Reset Turn option off
+		TURN_RESET_GREAT_PERSON = 9,	// a Great Person was used up this turn (planted, bulbed, ...)
 	};
 	void RecordUnitTurnStart(const CvUnit& kUnit);
 	void RecordUnitConsumed(const CvUnit& kUnit);
+	void RecordTurnResetUnitKilled(const CvUnit& kUnit);
 	void DropUnitFromTurnReset(int iUnitID);
 	bool IsTurnResetBuild(const CvUnit& kUnit, BuildTypes eBuild) const;
 	void BeginTurnResetBuild(const CvUnit& kUnit);
@@ -1972,6 +1974,7 @@ protected:
 	int m_iTurnResetGold;							// gold paid for tile work
 	int m_iTurnResetImprovementsBuilt;				// changeTotalImprovementsBuilt calls from tile work
 	int m_iActionResetCount;						// Reset Turn uses this game, kept across turns
+	bool m_bTurnResetGreatPersonUsed;				// a Great Person was used up this turn: no reset
 	// while founding a city / doing undoable tile work (not saved: they only span one call)
 	int m_iTurnResetFoundDepth;
 	int m_iTurnResetFoundFirstPlot;
