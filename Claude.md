@@ -55,6 +55,12 @@ with the same Snowve edit and returns before the EUI code.
 - Test a UI change once with EUI removed from `Assets/DLC` (the loading screen and the in-game HUD at least), and
   check `Lua.log` (`Documents/My Games/Sid Meier's Civilization 5/Logs`) for `Runtime Error` lines from `Assets\DLC\snowve`.
 
+## Ignore AI behaviour
+
+How AI players behave doesn't matter for snowve. When changing a rule, don't spend effort on AI timing, AI
+evaluation or AI edge cases, and don't list AI side effects as caveats. Game state still has to stay in sync on
+every client, whoever owns it.
+
 ## Player docs: keep docs/Civilizations.md, docs/Policies.md and docs/Religion.md in sync
 
 These three files tell players what is in the game: each civilization's leader, unique ability, units, buildings and improvements; each policy and tenet with its requirements and effect; each belief with its effect. They were audited on 2026-10-26 against the game's compiled database. When a change adds, removes, renames or rebalances a civilization, a policy or a belief, update its entry in the same commit:
@@ -472,7 +478,7 @@ that turn's city processing (and the destination's, if it runs later) is without
 the units, and `CvGame::updateMoves`' once-per-turn `activatePlayers` step (next to the deals option) calls
 `ExpireRoutes` for every major civ after all players' processing: one more turn of route yields than off (25
 processings for a 25-turn route instead of 24). `ExpireRoutes` only ends routes still there, so a rerun after a
-load is harmless. The returned unit appears during the turn; an AI has already moved for that turn.
+load is harmless.
 
 ## No humans left: turns held (CvGame::UpdateNoHumansPause)
 
