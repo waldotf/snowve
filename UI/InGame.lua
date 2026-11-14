@@ -1269,7 +1269,6 @@ for addin in Modding.GetActivatedModEntryPoints("InGameUIAddin") do
 end
 ContextPtr:LoadNewContext("snowveutilities")
 ContextPtr:LoadNewContext("SnowveHotkeys")
-ContextPtr:LoadNewContext("SnowveSettlerConfirm")
 ContextPtr:LoadNewContext("SnowveUnitListKey")
 ContextPtr:LoadNewContext("SnowveDismissAll")
 ContextPtr:LoadNewContext("SnowveActionHotKeys")

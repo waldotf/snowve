@@ -2782,38 +2782,10 @@ void CvGame::selectionListMove(CvPlot* pPlot, bool bShift)
 
 
 //	--------------------------------------------------------------------------------
-void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, int iData4, int iFlags, bool bAlt, bool bShift, bool bSettlerMoveConfirmed)
+void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, int iData4, int iFlags, bool bAlt, bool bShift)
 {
 	auto_ptr<ICvUnit1> pSelectedUnit(GC.GetEngineUserInterface()->GetHeadSelectedUnit());
 	CvUnit* pkSelectedUnit = GC.UnwrapUnitPointer(pSelectedUnit.get());
-
-	// Snowve: on turn 0, before the first city, moving a settler asks first (UI/SnowveSettlerConfirm.lua).
-	// The SettlerMoveNeedsConfirm listener opens a popup on this client only and returns true; its Yes resends
-	// the same message with bSettlerMoveConfirmed. Nothing is sent before then, so it cannot desync.
-	// With no listener (or one returning false), the move goes through as before.
-	if(pkSelectedUnit != NULL && !bSettlerMoveConfirmed && pkSelectedUnit->isFound() && getElapsedGameTurns() == 0
-		&& pkSelectedUnit->getOwner() == getActivePlayer() && !GET_PLAYER(pkSelectedUnit->getOwner()).isFoundedFirstCity()
-		&& ((eMessage == GAMEMESSAGE_PUSH_MISSION && iData2 == CvTypes::getMISSION_MOVE_TO()) || eMessage == GAMEMESSAGE_SWAP_UNITS))
-	{
-		ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
-		if(pkScriptSystem)
-		{
-			CvLuaArgsHandle args;
-			args->Push(eMessage);
-			args->Push(iData2);
-			args->Push(iData3);
-			args->Push(iData4);
-			args->Push(iFlags);
-			args->Push(bAlt);
-			args->Push(bShift);
-
-			bool bResult = false;
-			if(LuaSupport::CallTestAny(pkScriptSystem, "SettlerMoveNeedsConfirm", args.get(), bResult) && bResult)
-			{
-				return;
-			}
-		}
-	}
 
 	if(pkSelectedUnit != NULL)
 	{

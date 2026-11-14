@@ -449,7 +449,7 @@ int CvLuaGame::lSelectionListMove(lua_State* L)
 	return 0;
 }
 //------------------------------------------------------------------------------
-// void selectionListGameNetMessage(int eMessage, int iData2 = -1, int iData3 = -1, int iData4 = -1, int iFlags = 0, bool bAlt = false, bool bShift = false, bool bSettlerMoveConfirmed = false);
+// void selectionListGameNetMessage(int eMessage, int iData2 = -1, int iData3 = -1, int iData4 = -1, int iFlags = 0, bool bAlt = false, bool bShift = false);
 int CvLuaGame::lSelectionListGameNetMessage(lua_State* L)
 {
 	const int eMessage	= lua_tointeger(L, 1);
@@ -459,9 +459,8 @@ int CvLuaGame::lSelectionListGameNetMessage(lua_State* L)
 	const int iFlags	= luaL_optint(L, 5, 0);
 	const bool bAlt		= luaL_optbool(L, 6, 0);
 	const bool bShift	= luaL_optbool(L, 7, 0);
-	const bool bSettlerMoveConfirmed = luaL_optbool(L, 8, 0);	// Snowve: Yes on the turn-0 settler popup
 
-	GetInstance()->selectionListGameNetMessage(eMessage, iData2, iData3, iData4, iFlags, bAlt, bShift, bSettlerMoveConfirmed);
+	GetInstance()->selectionListGameNetMessage(eMessage, iData2, iData3, iData4, iFlags, bAlt, bShift);
 	return 0;
 }
 //------------------------------------------------------------------------------
