@@ -21,7 +21,10 @@ variables:
 build-dll:
   stage: build
   tags: [saas-windows-medium-amd64]
-  interruptible: true
+  # Not interruptible: a push now runs only the checks job, and with the project's "auto-cancel redundant
+  # pipelines" that newer pipeline cancelled a manual build in its 5th minute (pipeline 3067826247). A started
+  # job that isn't interruptible keeps GitLab from cancelling the pipeline around it.
+  interruptible: false
   timeout: 2h
   # Keeps the 785 MB ISO between runs so archive.org is only hit when the cache is cold.
   cache:
