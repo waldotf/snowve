@@ -406,7 +406,7 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 /// 30-turn target scaled), rounded.
 int CvGameTrade::GetTradeRouteDurationTurns()
 {
-	int iQuickTurns = GC.getDefineINT("TRADE_ROUTE_DURATION_QUICK", false);
+	int iQuickTurns = GC.getTRADE_ROUTE_DURATION_QUICK();
 	if (iQuickTurns <= 0)
 	{
 		iQuickTurns = 25;

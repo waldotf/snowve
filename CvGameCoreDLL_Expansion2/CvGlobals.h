@@ -6369,6 +6369,11 @@ public:
 	{
 		return m_iSCIENCE_PENALTY_PER_EXTRA_CITY;
 	}
+	// Trade route length in turns on Quick speed (snowve; CvGameTrade::GetTradeRouteDurationTurns scales it)
+	inline int getTRADE_ROUTE_DURATION_QUICK()
+	{
+		return m_iTRADE_ROUTE_DURATION_QUICK;
+	}
 	// City science cost: default for the lobby's free cities, when a game never set them (snowve)
 	inline int getSCIENCE_PENALTY_FREE_CITIES()
 	{
@@ -9089,6 +9094,7 @@ protected:
 	int m_iGREAT_GENERALS_THRESHOLD_INCREASE;
 	int m_iSCIENCE_PENALTY_PER_EXTRA_CITY;
 	int m_iSCIENCE_PENALTY_FREE_CITIES;
+	int m_iTRADE_ROUTE_DURATION_QUICK;
 	int m_iUNIVERSITY_SCIENCE_PENALTY_PER_CITY;
 	int m_iUNIVERSITY_SCIENCE_MODIFIER_BASE;
 	int m_iUNIVERSITY_COST_SCIENCE_MODIFIER;
