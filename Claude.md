@@ -50,6 +50,10 @@ with the same Snowve edit and returns before the EUI code.
 - Prefer copying the base game's file (BNW's if it has one, `Assets/DLC/Expansion2/UI/...`) over EUI's.
 - If a file must be EUI's, guard it the same way: `if not EUI then` base-game code, otherwise EUI's. Never index
   `EUI` or call EUI-only helpers unguarded at the top level.
+- EUI is modular: players delete its folders (No Quitters' EUI 1.28g setup deletes `UnitFlagManager`), so EUI can be
+  loaded while the base game's `.xml` is paired with your file. Pick the copy by a top-level control only EUI's `.xml`
+  has (`if not EUI or not Controls.AirbaseFlags then`), not by `EUI` alone. 9.2.0 went by `EUI` alone in
+  `UnitFlagManager.lua`, and those players got no unit flags.
 - A `.lua` without its own `.xml` uses whichever `.xml` is loaded: EUI's with EUI, the base game's without. Check that
   every `Controls.X` it touches exists in both, or keep the Lua to the base game's controls.
 - Test a UI change once with EUI removed from `Assets/DLC` (the loading screen and the in-game HUD at least), and
