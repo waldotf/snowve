@@ -55,6 +55,18 @@ with the same Snowve edit and returns before the EUI code.
 - Test a UI change once with EUI removed from `Assets/DLC` (the loading screen and the in-game HUD at least), and
   check `Lua.log` (`Documents/My Games/Sid Meier's Civilization 5/Logs`) for `Runtime Error` lines from `Assets\DLC\snowve`.
 
+## How snowve games are set up
+
+Rules can assume the lobby setup snowve is played with. Don't spend effort on, or list as caveats, effects of things
+that never appear:
+
+- **No city-states** on the map: no first-contact gifts, quests, influence, or city-state wars.
+- **No ancient ruins** (goody huts).
+- **The map is revealed from the start**: exploring reveals nothing new (tiles, natural wonders, other civs).
+- **Barbarians only through Han**: the Border Tribe improvement turns into a barbarian camp
+  (`IsBecomesBarbarianCamp`), so barbarian units and camps exist only in games with Han. Handle them when a rule
+  touches combat or camps (Reset Turn blocks after a barbarian kill or camp clear).
+
 ## Ignore AI behaviour
 
 How AI players behave doesn't matter for snowve. When changing a rule, don't spend effort on AI timing, AI
