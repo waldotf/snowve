@@ -49,7 +49,7 @@
 		<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] reset their actions for the turn (resets this game: {2_Num}).</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TT">
-		<Text>[COLOR_YELLOW]Reset Turn[ENDCOLOR][NEWLINE]Undo this turn: your units go back to where they started it with their movement restored, cities you founded become settlers again, trade routes you sent are cancelled with the caravan or cargo ship back, tile work and chops are taken back, tiles you bought are given back with the gold refunded, and deals you made this turn are broken for both sides. Other gold spent, production and research stay as they are. Work by Archaeologists can't be undone, and once a Great Person is used up (planted, bulbed, ...) or a religion is spread, or a barbarian is killed or a camp cleared, or your team gains a technology during the turn, the turn can't be reset. Available until turn {1_Turn}, never while you are at war.</Text>
+		<Text>[COLOR_YELLOW]Reset Turn[ENDCOLOR][NEWLINE]Puts your units back where they started the turn and undoes most of its actions: founded cities, tile work, tile purchases, trade routes and deals. Not after using a Great Person, spreading a religion or gaining a technology. Until turn {1_Turn}, not while at war.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_AT_WAR">
 		<Text>[COLOR_NEGATIVE_TEXT]Not available while you are at war.[ENDCOLOR]</Text>
