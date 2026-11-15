@@ -4969,7 +4969,7 @@
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN_HELP">
-			<Text>With this option enabled, pantheons and other religious beliefs can be taken by multiple players if selected on the same turn.</Text>
+			<Text>With this option enabled, pantheons and other religious beliefs can be taken by multiple players if selected on the same turn. Teammates can never share a belief: once one picks it, it is gone for the rest of their team.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_WONDERS">
 			<Text>Reveal Wonders</Text>

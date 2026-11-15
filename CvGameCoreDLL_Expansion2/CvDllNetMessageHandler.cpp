@@ -301,7 +301,7 @@ void CvDllNetMessageHandler::ResponseFoundPantheon(PlayerTypes ePlayer, BeliefTy
 			CvGameReligions::FOUNDING_RESULT eResult = pkGameReligions->CanCreatePantheon(ePlayer, true);
 			if(eResult == CvGameReligions::FOUNDING_OK)
 			{
-				if(pkGameReligions->IsPantheonBeliefAvailable(eBelief))
+				if(pkGameReligions->IsPantheonBeliefAvailable(eBelief, ePlayer))
 				{
 					pkGameReligions->FoundPantheon(ePlayer, eBelief);
 				}
@@ -321,7 +321,16 @@ void CvDllNetMessageHandler::ResponseFoundPantheon(PlayerTypes ePlayer, BeliefTy
 			if (!pkGameReligions->HasAddedReformationBelief(ePlayer) && kPlayer.GetReligions()->HasCreatedReligion())
 			{
 				ReligionTypes eReligion = kPlayer.GetReligions()->GetReligionCreatedByPlayer();
-				pkGameReligions->AddReformationBelief(ePlayer, eReligion, eBelief);
+				// Taken meanwhile (a teammate the same turn, or anyone on an earlier one): the notification stays up
+				// until a belief is added, so the player just picks again
+				if(pkGameReligions->IsBeliefAvailableTo(eBelief, ePlayer))
+				{
+					pkGameReligions->AddReformationBelief(ePlayer, eReligion, eBelief);
+				}
+				else
+				{
+					CvGameReligions::NotifyPlayer(ePlayer, CvGameReligions::FOUNDING_BELIEF_IN_USE);
+				}
 			}
 		}
 	}
