@@ -340,6 +340,7 @@ public:
 		TURN_RESET_GREAT_PERSON = 9,	// a Great Person was used up this turn (planted, bulbed, ...)
 		TURN_RESET_RELIGION = 10,		// a unit spread a religion or removed heresy this turn
 		TURN_RESET_BARBARIANS = 11,		// a barbarian unit was killed or a barbarian camp cleared this turn
+		TURN_RESET_TECH = 12,			// the team gained a technology during the turn (not from turn-start research)
 	};
 	// The Reset Turn request is the gift-unit message with unit ID TURN_RESET_MESSAGE_BASE - fingerprint
 	// (CvDllNetMessageHandler::ResponseGiftUnit, UI/MiniMapPanel.lua): codes from -1000 down, clear of -1 to -11.
@@ -353,6 +354,11 @@ public:
 	void RecordTurnResetUnitKilled(const CvUnit& kUnit);
 	void RecordTurnResetReligiousAction();
 	void RecordTurnResetBarbarians();
+	void RecordTurnResetTech();
+	// Around a player's turn-start processing (setTurnActive -> doTurn, doTurnUnits): research finishing there is
+	// the normal turn roll, not something done during a turn, so RecordTurnResetTech ignores it
+	static void BeginTurnResetTurnProcessing();
+	static void EndTurnResetTurnProcessing();
 	void RecordTurnResetTradeRoute(int iRouteID, const CvUnit& kUnit);
 	void DropUnitFromTurnReset(int iUnitID);
 	bool IsTurnResetBuild(const CvUnit& kUnit, BuildTypes eBuild) const;
@@ -1993,6 +1999,7 @@ protected:
 	bool m_bTurnResetGreatPersonUsed;				// a Great Person was used up this turn: no reset
 	bool m_bTurnResetReligionUsed;					// a unit spread a religion or removed heresy this turn: no reset
 	bool m_bTurnResetBarbarians;					// a barbarian killed or a camp cleared this turn: no reset
+	bool m_bTurnResetTech;							// the team gained a technology during this turn: no reset
 	// while founding a city / doing undoable tile work (not saved: they only span one call)
 	int m_iTurnResetFoundDepth;
 	int m_iTurnResetFoundFirstPlot;

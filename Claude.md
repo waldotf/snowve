@@ -475,6 +475,12 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   `m_bTurnResetBarbarians` (`TURN_RESET_BARBARIANS`, saved with the player; humans only). Kill rewards and camp gold
   stay, and the unit getting its tile and moves back could collect more. Barbarians only come from Han (see "How
   snowve games are set up"); ruins, city-state contact and exploration need no block for the same reason.
+- **Refused** for the rest of the turn once the team gains a technology during it (a policy's free tech, a teammate's
+  action): `CvTeam::setHasTech` -> `RecordTurnResetTech` for each human on the team sets `m_bTurnResetTech`
+  (`TURN_RESET_TECH`, saved). Research finishing in turn-start processing doesn't count: `CvPlayer::setTurnActive`
+  wraps `doTurn`/`doTurnUnits` in `Begin/EndTurnResetTurnProcessing` (a static depth, not saved), since there the
+  turn is already active with the new turn number, and players are activated one by one (a teammate's research
+  would otherwise block a player already active).
 - **Refused** for the rest of the turn once a Great Person is used up (planted, bulbed, trade mission, golden age,
   religion, gifted or deleted): `CvUnit::kill` -> `RecordTurnResetUnitKilled` sets `m_bTurnResetGreatPersonUsed`
   (`TURN_RESET_GREAT_PERSON`, saved with the player). A Prophet spreading with charges left isn't used up.

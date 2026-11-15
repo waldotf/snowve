@@ -5101,6 +5101,19 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 
 	if(GetTeamTechs()->HasTech(eIndex) != bNewValue)
 	{
+		// Reset Turn: a technology gained during a turn can't be undone (CvTurnReset.cpp), for anyone on the team
+		if(bNewValue)
+		{
+			for(int iTeamPlayer = 0; iTeamPlayer < MAX_MAJOR_CIVS; iTeamPlayer++)
+			{
+				CvPlayerAI& kTeamPlayer = GET_PLAYER((PlayerTypes)iTeamPlayer);
+				if(kTeamPlayer.isAlive() && kTeamPlayer.getTeam() == GetID())
+				{
+					kTeamPlayer.RecordTurnResetTech();
+				}
+			}
+		}
+
 		CvPlayerAI& kResearchingPlayer = GET_PLAYER(ePlayer);
 
 		if(	GC.getGame().getActivePlayer() == ePlayer &&

@@ -35,6 +35,10 @@
 	  RecordTurnResetBarbarians: blocks the reset for the rest of the turn. The kill's XP and rewards and the camp's
 	  gold stay, and the unit getting its tile and moves back could collect more. Barbarians only exist in snowve
 	  games through Han's Border Tribe camps.
+	- CvTeam::setHasTech -> RecordTurnResetTech for each human on the team: a technology gained during the turn
+	  (a policy's free tech, a teammate's action, ...) blocks the reset for the rest of the turn, since its effects
+	  (TeamSetHasTech Lua, revealed resources, unlocks) can't be undone. Research finishing in a player's turn-start
+	  processing (CvPlayer::setTurnActive -> doTurn) doesn't count: Begin/EndTurnResetTurnProcessing wrap it.
 	- CvUnit::kill -> RecordTurnResetUnitKilled: a Great Person used up during the turn (planted, bulbed, trade
 	  mission, golden age, ...) blocks the reset for the rest of the turn, since its effect can't be undone
 	For humans, queued multi-turn orders (ongoing builds, long moves) only run once the turn is ended, when the
@@ -56,6 +60,10 @@
 #include "CvDealClasses.h"
 #include "CvImprovementClasses.h"
 #include "CvTreasury.h"
+
+// Depth of players' turn-start processing in progress (CvPlayer::setTurnActive -> doTurn, doTurnUnits). Not saved:
+// it only spans that call.
+static int s_iTurnResetTurnProcessingDepth = 0;
 
 // How far from a new city its founding can claim tiles: the first ring, more from Colonialism and civ traits, and
 // New Zealand's Lua claims resources within 2. Only tiles the founding actually changed are kept.
@@ -87,6 +95,7 @@ bool CvPlayer::PrepareTurnReset()
 		m_bTurnResetGreatPersonUsed = false;
 		m_bTurnResetReligionUsed = false;
 		m_bTurnResetBarbarians = false;
+		m_bTurnResetTech = false;
 	}
 	return true;
 }
@@ -205,6 +214,33 @@ void CvPlayer::RecordTurnResetBarbarians()
 		return;
 	}
 	m_bTurnResetBarbarians = true;
+}
+
+//	--------------------------------------------------------------------------------
+/// Our team gained a technology during our turn: the reset is off until next turn (see the top of this file)
+void CvPlayer::RecordTurnResetTech()
+{
+	if(s_iTurnResetTurnProcessingDepth > 0 || !GC.getGame().isFinalInitialized() || !isHuman() || !isTurnActive() ||
+	        !PrepareTurnReset())
+	{
+		return;
+	}
+	m_bTurnResetTech = true;
+}
+
+//	--------------------------------------------------------------------------------
+void CvPlayer::BeginTurnResetTurnProcessing()
+{
+	s_iTurnResetTurnProcessingDepth++;
+}
+
+//	--------------------------------------------------------------------------------
+void CvPlayer::EndTurnResetTurnProcessing()
+{
+	if(s_iTurnResetTurnProcessingDepth > 0)
+	{
+		s_iTurnResetTurnProcessingDepth--;
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -562,6 +598,10 @@ int CvPlayer::GetTurnResetBlocker() const
 	if(m_iTurnResetTurn == kGame.getGameTurn() && m_bTurnResetBarbarians)
 	{
 		return TURN_RESET_BARBARIANS;
+	}
+	if(m_iTurnResetTurn == kGame.getGameTurn() && m_bTurnResetTech)
+	{
+		return TURN_RESET_TECH;
 	}
 
 	CvGameDeals* pDeals = kGame.GetGameDeals();
@@ -1082,6 +1122,7 @@ void CvPlayer::ReadTurnReset(FDataStream& kStream)
 
 	kStream >> m_bTurnResetReligionUsed;
 	kStream >> m_bTurnResetBarbarians;
+	kStream >> m_bTurnResetTech;
 }
 
 //	--------------------------------------------------------------------------------
@@ -1186,6 +1227,7 @@ void CvPlayer::WriteTurnReset(FDataStream& kStream) const
 
 	kStream << m_bTurnResetReligionUsed;
 	kStream << m_bTurnResetBarbarians;
+	kStream << m_bTurnResetTech;
 }
 
 //	--------------------------------------------------------------------------------
