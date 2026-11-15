@@ -448,7 +448,7 @@ Expending a Great Artist or unique Bolivian Great Musician improves the yield of
 Weaker against armored units than the Anti-Tank Rifle it replaces, but has significantly higher base combat strength. +2 Combat Strength for every 5 excess Happiness in the empire.
 
 #### Comparsa Folklórica (Replaces: Great Musician)
-Unique unit for Bolivia. This unit may be used to Either start a Golden age, to generate culture in addition to the usual abilities of the Great Musician that it replaces.
+Unique unit for Bolivia. This unit may be used to Either start a Golden age, to generate culture in addition to the usual abilities of the Great Musician that it replaces. It can't be gifted to another player.
 
 ---
 

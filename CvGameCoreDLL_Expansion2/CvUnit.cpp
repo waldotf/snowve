@@ -3562,6 +3562,14 @@ bool CvUnit::canGift(bool bTestVisible, bool bTestTransport) const
 			return false;
 	}
 
+	// Snowve: nor Great Scientists, nor Bolivia's Comparsa Folklorica (its Great Musician)
+	const UnitClassTypes eScientistClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_SCIENTIST", true);
+	const UnitTypes eComparsa = (UnitTypes)GC.getInfoTypeForString("UNIT_LEU_COMPARSA_FOLKLORICA", true);
+	if((eScientistClass != NO_UNITCLASS && getUnitClassType() == eScientistClass) || (eComparsa != NO_UNIT && getUnitType() == eComparsa))
+	{
+		return false;
+	}
+
 	// GJS TODO: prevent gifting of Great People
 
 	if(bTestTransport)
