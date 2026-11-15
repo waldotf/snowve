@@ -186,6 +186,7 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 	Method(SetPausePlayer);
 	Method(IsPaused);
 	Method(IsTurnTimerPaused);
+	Method(GetTurnTimerSecondsLeft);
 	Method(GetTurnTimerSpeedPercent);
 	Method(GetBestLandUnit);
 	Method(GetBestLandUnitCombat);
@@ -1203,6 +1204,25 @@ int CvLuaGame::lIsPaused(lua_State* L)
 int CvLuaGame::lIsTurnTimerPaused(lua_State* L)
 {
 	lua_pushboolean(L, GC.getGame().m_bIsPaused);
+	return 1;
+}
+//------------------------------------------------------------------------------
+//float GetTurnTimerSecondsLeft(); seconds until the turn timer ends the turn, as this machine counts them (the
+//same reading as hasTurnTimerExpired, host speed-up included); -1 when no timer runs: the option is off, the game
+//or the timer is paused, or it is the first turn. Display only: each machine's clock differs.
+int CvLuaGame::lGetTurnTimerSecondsLeft(lua_State* L)
+{
+	CvGame& kGame = GC.getGame();
+	float fLeft = -1.0f;
+	if(kGame.isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && !kGame.isPaused() && !kGame.m_bIsPaused && kGame.getElapsedGameTurns() > 0)
+	{
+		fLeft = kGame.getPreviousTurnLen() - kGame.getTimeElapsed();
+		if(fLeft < 0.0f)
+		{
+			fLeft = 0.0f;
+		}
+	}
+	lua_pushnumber(L, fLeft);
 	return 1;
 }
 //------------------------------------------------------------------------------

@@ -460,6 +460,10 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   `CityBoughtPlot` again for each city that bought: Finland's allied-neighbour bonus recounts from the city's tiles,
   and its `PlayerDoTurn` recount only comes after cities are processed. So **`CityBoughtPlot` listeners must
   recount, not grant something per purchase.** Unit and building purchases are not undone.
+- **Button off with less than 20 s on the turn timer** (`UI/MiniMapPanel.lua`, `IsTurnResetTimeLow`, reason
+  `TXT_KEY_SNOWVE_TURN_RESET_TIME_LOW`, rechecked twice a second): the confirmation needs up to 15 s. Lua only, via
+  `Game.GetTurnTimerSecondsLeft()` (-1 when no timer runs: option off, paused, first turn), never a DLL blocker: each
+  machine's clock differs, so a time rule in `DoTurnReset` would apply on some clients and not others.
 - **Refused** when a tile a unit started on now holds another player's unit or city, teammates included
   (`TURN_RESET_TILE_TAKEN`): one unit per tile counts every other civ's unit, so a teammate who moved onto the tile
   (for one, with a unit we gifted them) would otherwise end up stacked with ours.

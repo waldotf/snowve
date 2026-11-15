@@ -75,6 +75,9 @@
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_BARBARIANS">
 		<Text>[COLOR_NEGATIVE_TEXT]You killed a barbarian or cleared a barbarian camp this turn, which can't be undone.[ENDCOLOR]</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TIME_LOW">
+		<Text>[COLOR_NEGATIVE_TEXT]Less than 20 seconds are left in the turn.[ENDCOLOR]</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_PENDING">
 		<Text>{1_PlayerName} is resetting their turn...</Text>
 	</Row>
