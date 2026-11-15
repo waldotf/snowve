@@ -179,7 +179,9 @@ this repo is edited from environments that cannot run the game or a C++ compiler
   keyword stream against a real block stack.
 - **lint_cpp.py** -- static checks for the DLL: undeclared identifiers, Read/Write
   serialization symmetry, bracket balance vs HEAD, line endings, and `CvX::Name(...)` calls
-  to a private member from another class (C2248, the CvBarbarians::DoCampBuiltByPlayer build failure). Preprocessor-aware:
+  to a private member from another class (C2248, the CvBarbarians::DoCampBuiltByPlayer build failure), and a Lua binding
+  that reads an optional argument (`luaL_opt*`) after pushing its result (9.2.0's `Game.GetAvailable*Beliefs()`: with no
+  argument, index 1 was the pushed table, so the pantheon popup errored). Preprocessor-aware:
   an undeclared identifier in live code is FAIL, the same inside a disabled `#ifdef` is WARN.
   It reads `_Defines.h` the way the compiler does (a `#define` inside
   `/* */` is off), evaluates `#if defined(A) || defined(B)`, and only counts declarations
