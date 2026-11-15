@@ -1086,8 +1086,10 @@ Controls.ResetTurnEdit:RegisterCallback( OnResetTurnEditBoxChange )
 -- GAMEOPTION_SCORE_REVEAL_TURN above.
 -------------------------------------------------
 local DEFAULT_SCIENCE_COST_CITIES = 7;
--- AI Settings: collapsed until its header is clicked (not remembered: each screen opens it collapsed).
+-- AI Settings and DLC Allowed: collapsed until their header is clicked (not remembered: each screen opens
+-- them collapsed).
 local g_bSnowveAIExpanded = false;
+local g_bSnowveDLCExpanded = false;
 
 function GetScienceCostCitiesOption()
 	local iCities = PreGame.GetGameOption("GAMEOPTION_SCIENCE_COST_CITIES");
@@ -1107,6 +1109,9 @@ function RefreshSnowveOptionSections()
 
 	local sign = g_bSnowveAIExpanded and "- " or "+ ";
 	Controls.SnowveAIOptionsButton:SetText( sign .. Locale.ConvertTextKey("TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS") );
+	local dlcSign = g_bSnowveDLCExpanded and "- " or "+ ";
+	Controls.SnowveDLCButton:SetText( dlcSign .. Locale.ConvertTextKey("TXT_KEY_DLC_ALLOWED") );
+	Controls.DLCAllowedStack:SetHide( not g_bSnowveDLCExpanded );
 
 	Controls.CityScienceCostCheck:SetCheck( not bUniversity );
 	Controls.CityScienceCostCheck:SetDisabled( not bCanEdit );
@@ -1136,6 +1141,17 @@ function OnSnowveAIOptionsButton()
 	Controls.OptionsScrollPanel:CalculateInternalSize();
 end
 Controls.SnowveAIOptionsButton:RegisterCallback( Mouse.eLClick, OnSnowveAIOptionsButton );
+
+function OnSnowveDLCButton()
+	g_bSnowveDLCExpanded = not g_bSnowveDLCExpanded;
+	RefreshSnowveOptionSections();
+	Controls.DLCAllowedStack:CalculateSize();
+	Controls.DLCAllowedStack:ReprocessAnchoring();
+	Controls.GameOptionsFullStack:CalculateSize();
+	Controls.GameOptionsFullStack:ReprocessAnchoring();
+	Controls.OptionsScrollPanel:CalculateInternalSize();
+end
+Controls.SnowveDLCButton:RegisterCallback( Mouse.eLClick, OnSnowveDLCButton );
 
 -- Clicking the checked box keeps it checked: the refresh puts the check back.
 function OnScienceCostChecked( bUniversity )

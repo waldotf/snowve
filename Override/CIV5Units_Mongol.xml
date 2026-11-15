@@ -116809,6 +116809,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS_HELP">
 			<Text>Click to show or hide the options that only matter with AI players.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_DLC_ALLOWED_HELP">
+			<Text>Click to show or hide the DLC allowed in this game.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_SNOWVE_MAP_SETTINGS">
 			<Text>Map Settings</Text>
 		</Row>
