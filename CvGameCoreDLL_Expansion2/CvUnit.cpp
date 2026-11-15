@@ -7561,6 +7561,7 @@ bool CvUnit::DoSpreadReligion()
 				pCity->GetCityReligions()->AddReligiousPressure(FOLLOWER_CHANGE_MISSIONARY, eReligion, iConversionStrength, getOwner());
 			}
 			GetReligionData()->SetSpreadsLeft(GetReligionData()->GetSpreadsLeft() - 1);
+			GET_PLAYER(getOwner()).RecordTurnResetReligiousAction();	// Reset Turn can't undo a spread
 
 			if (pCity->plot() && pCity->plot()->GetActiveFogOfWarMode() == FOGOFWARMODE_OFF)
 			{
@@ -7693,6 +7694,7 @@ bool CvUnit::DoRemoveHeresy()
 			}
 
 			pCity->GetCityReligions()->RemoveOtherReligions(GetReligionData()->GetReligion(), getOwner());
+			GET_PLAYER(getOwner()).RecordTurnResetReligiousAction();	// nor removing heresy
 			//Achievements
 			if(getOwner() == GC.getGame().getActivePlayer())
 			{

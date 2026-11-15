@@ -453,6 +453,11 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   `TURN_RESET_TURN_OVER`; cancelling End Turn allows it again). Otherwise a reset sent then could reach some clients
   before the turn rolls and others after, and be applied on only some. `UI/MiniMapPanel.lua` refreshes the button on
   `Events.RemotePlayerTurnEnd`, which fires for any player's End Turn, ours included.
+- **Refused** for the rest of the turn once a unit spreads a religion (Missionary, Great Prophet) or removes heresy
+  (Inquisitor): `CvUnit::DoSpreadReligion` / `DoRemoveHeresy` -> `RecordTurnResetReligiousAction` sets
+  `m_bTurnResetReligionUsed` (`TURN_RESET_RELIGION`, saved with the player). Undoing a spread would need the city's
+  religion state put back, which also erases another player's spread there this turn, plus the conversion's
+  payouts (adoption gold, Croatia's Cathedral, science per other-religion follower); deliberately not done.
 - **Refused** for the rest of the turn once a Great Person is used up (planted, bulbed, trade mission, golden age,
   religion, gifted or deleted): `CvUnit::kill` -> `RecordTurnResetUnitKilled` sets `m_bTurnResetGreatPersonUsed`
   (`TURN_RESET_GREAT_PERSON`, saved with the player). A Prophet spreading with charges left isn't used up.

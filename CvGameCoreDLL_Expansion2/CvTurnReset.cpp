@@ -27,6 +27,10 @@
 	- CvCity::BuyPlot -> RecordTurnResetPlotBuy, before the tile changes hands
 	- CvUnit::makeTradeRoute -> RecordUnitConsumed, the route, RecordTurnResetTradeRoute;
 	  CvUnit::changeTradeUnitHomeCity -> RecordUnitTurnStart (it teleports rather than moves)
+	- CvUnit::DoSpreadReligion / DoRemoveHeresy -> RecordTurnResetReligiousAction: blocks the reset for the rest of
+	  the turn. Undoing a spread would mean putting the city's religion state back, which also erases any other
+	  player's spread into that city this turn, and taking back what a conversion paid out (adoption gold, Croatia's
+	  free Cathedral, science per follower of another religion).
 	- CvUnit::kill -> RecordTurnResetUnitKilled: a Great Person used up during the turn (planted, bulbed, trade
 	  mission, golden age, ...) blocks the reset for the rest of the turn, since its effect can't be undone
 	For humans, queued multi-turn orders (ongoing builds, long moves) only run once the turn is ended, when the
@@ -77,6 +81,7 @@ bool CvPlayer::PrepareTurnReset()
 		m_iTurnResetGold = 0;
 		m_iTurnResetImprovementsBuilt = 0;
 		m_bTurnResetGreatPersonUsed = false;
+		m_bTurnResetReligionUsed = false;
 	}
 	return true;
 }
@@ -171,6 +176,18 @@ void CvPlayer::RecordTurnResetUnitKilled(const CvUnit& kUnit)
 		return;
 	}
 	m_bTurnResetGreatPersonUsed = true;
+}
+
+//	--------------------------------------------------------------------------------
+/// A unit of ours spread a religion (Missionary, Great Prophet) or removed heresy (Inquisitor) during our turn:
+/// city religion changes aren't undone (see the top of this file), so the reset is off until next turn
+void CvPlayer::RecordTurnResetReligiousAction()
+{
+	if(!isTurnActive() || !PrepareTurnReset())
+	{
+		return;
+	}
+	m_bTurnResetReligionUsed = true;
 }
 
 //	--------------------------------------------------------------------------------
@@ -520,6 +537,10 @@ int CvPlayer::GetTurnResetBlocker() const
 	if(m_iTurnResetTurn == kGame.getGameTurn() && m_bTurnResetGreatPersonUsed)
 	{
 		return TURN_RESET_GREAT_PERSON;
+	}
+	if(m_iTurnResetTurn == kGame.getGameTurn() && m_bTurnResetReligionUsed)
+	{
+		return TURN_RESET_RELIGION;
 	}
 
 	CvGameDeals* pDeals = kGame.GetGameDeals();
@@ -1037,6 +1058,8 @@ void CvPlayer::ReadTurnReset(FDataStream& kStream)
 	{
 		kStream >> m_aiTurnResetPlotBuys[iI];
 	}
+
+	kStream >> m_bTurnResetReligionUsed;
 }
 
 //	--------------------------------------------------------------------------------
@@ -1138,6 +1161,8 @@ void CvPlayer::WriteTurnReset(FDataStream& kStream) const
 	{
 		kStream << m_aiTurnResetPlotBuys[ui];
 	}
+
+	kStream << m_bTurnResetReligionUsed;
 }
 
 //	--------------------------------------------------------------------------------
