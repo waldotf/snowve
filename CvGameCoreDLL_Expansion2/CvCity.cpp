@@ -1742,9 +1742,9 @@ void CvCity::doTurn()
 		// Religion yields (see plans/religion-yields.md), measured with the same state that growth and production use
 		int aiReligionYields[NUM_YIELD_TYPES + 1];
 		GetReligionYieldsTimes100(aiReligionYields);
-		for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
+		for(int iYield = 0; iYield <= NUM_YIELD_TYPES; iYield++)
 		{
-			GET_PLAYER(getOwner()).ChangeReligionYieldTimes100(iI, aiReligionYields[iI]);
+			GET_PLAYER(getOwner()).ChangeReligionYieldTimes100(iYield, aiReligionYields[iYield]);
 		}
 
 		doGrowth();

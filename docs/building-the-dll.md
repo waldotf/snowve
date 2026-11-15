@@ -160,6 +160,11 @@ committed with its source (or after it) counts as current.
   `vcbuild /rebuild CvGameCoreDLL_Expansion2.vcproj "Mod|Win32"` with `CL=/MP` (both vCPUs). This
   is Lekmod's GitHub CI (`EnormousApplePie/Lekmod`, `.github/workflows/ci.yaml`) ported to GitLab.
   Keeps `dll-out/` and `BuildLog.htm` as artifacts for 30 days, also on failure.
+  A clean build ends `0 error(s), 0 warning(s)`. The linker runs with `/IGNORE:4099` (the vcproj's
+  `AdditionalOptions`): Firaxis' prebuilt SDK libs (`FireWorksWin32.lib`, `FLuaWin32.lib`,
+  `CvWorldBuilderMapWin32.lib`, `CvGameCoreDLLUtilWin32.lib`) name PDBs that were never shipped,
+  which gave 27 LNK4099 lines per build and hid everything else. Their frames just have no
+  symbols, as before. Any other warning in the log is new and worth fixing.
 - **commit-dll** (hosted Linux, `alpine`). Builds the commit in a scratch index on top of the
   current branch tip (plumbing only: the checkout's line endings are never involved) and pushes
   with `-o ci.skip`. That commit only changes the two root binaries, so it never matches the job
