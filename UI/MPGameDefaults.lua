@@ -16,6 +16,7 @@ local SNOWVE_DEFAULT_MAP_PREFIX = "Weevee Map";
 -- IDs and values are positions in its GetMapScriptInfo().CustomOptions and their
 -- Values lists, counting from 1, as Map.GetCustomOption reads them.
 local SNOWVE_DEFAULT_MAP_OPTIONS = {
+	[4]  = 4,	-- Resources: Legendary Start - Strat Balance
 	[6]  = 7,	-- Frontline Distance: 6 (values start at "0")
 	[7]  = 7,	-- Back Distance: 6 (values start at "0")
 	[9]  = 4,	-- Center Split: Snow
