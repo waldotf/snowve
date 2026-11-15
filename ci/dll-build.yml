@@ -26,6 +26,13 @@ build-dll:
   # job that isn't interruptible keeps GitLab from cancelling the pipeline around it.
   interruptible: false
   timeout: 2h
+  variables:
+    # Git Credential Manager on the hosted Windows image saves the job token in Windows Credential
+    # Manager after every fetch, which a non-interactive runner session cannot open: "fatal: Unable
+    # to persist credentials with the 'wincredman' credential store" while getting the sources and
+    # again at cleanup (job 18048261079). The fetch itself succeeded. DPAPI-encrypted files under
+    # the runner user's profile work without a logon session, and the VM is thrown away afterwards.
+    GCM_CREDENTIAL_STORE: dpapi
   # Keeps the 785 MB ISO between runs so archive.org is only hit when the cache is cold.
   cache:
     key: vs2008-express-sp1-iso
