@@ -1512,6 +1512,9 @@
 		<Column name="IconAtlas" type="text" default="NULL" />
 		<Column name="ShowInPedia" type="boolean" default="1" />
 		<Column name="ShowInTechTree" type="boolean" default="1" />
+		<!-- Snowve (Japan's Kami no te): a dig made with this build becomes a Landmark when done and the unit is used up,
+		     with no choice of Artifact or Writing (CvUnit::build -> CvPlayerCulture::DoArchaeologyLandmark) -->
+		<Column name="ArchaeologyLandmark" type="boolean" default="0" />
 	</Table>
 	<Builds>
 		<Delete />
@@ -3668,6 +3671,41 @@
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
 			<IconIndex>0</IconIndex>
 			<IconAtlas>HAN_BORDER_TRIBE_ACTION_ATLAS</IconAtlas>
+			<ShowInPedia>true</ShowInPedia>
+			<ShowInTechTree>true</ShowInTechTree>
+		</Row>
+		<!-- Japan's Kami no te: the Archaeological Dig from Education (Japan's trait places the sites then), always made into a
+		     Landmark (ArchaeologyLandmark) -->
+		<Row>
+			<ID>76</ID>
+			<Type>BUILD_KAMI_NO_TE_DIG</Type>
+			<Description>TXT_KEY_BUILD_ARCHAEOLOGY_DIG</Description>
+			<Help>TXT_KEY_BUILD_KAMI_NO_TE_DIG_HELP</Help>
+			<Recommendation>TXT_KEY_BUILD_KAMI_NO_TE_DIG_REC</Recommendation>
+			<HotKey>KB_A</HotKey>
+			<HotKeyPriority>0</HotKeyPriority>
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
+			<OrderPriority>96</OrderPriority>
+			<AltDown>false</AltDown>
+			<AltDownAlt>false</AltDownAlt>
+			<ShiftDown>false</ShiftDown>
+			<ShiftDownAlt>false</ShiftDownAlt>
+			<CtrlDown>true</CtrlDown>
+			<CtrlDownAlt>false</CtrlDownAlt>
+			<Time>700</Time>
+			<Cost>0</Cost>
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
+			<Kill>false</Kill>
+			<Repair>false</Repair>
+			<RemoveRoute>false</RemoveRoute>
+			<Water>false</Water>
+			<CanBeEmbarked>false</CanBeEmbarked>
+			<PrereqTech>TECH_EDUCATION</PrereqTech>
+			<ArchaeologyLandmark>true</ArchaeologyLandmark>
+			<ImprovementType>IMPROVEMENT_ARCHAEOLOGICAL_DIG</ImprovementType>
+			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent>
+			<IconIndex>0</IconIndex>
+			<IconAtlas>UNIT_ACTION_ATLAS_ARCHAEOLOGY</IconAtlas>
 			<ShowInPedia>true</ShowInPedia>
 			<ShowInTechTree>true</ShowInTechTree>
 		</Row>

@@ -2086,7 +2086,7 @@ civilizations = {
 	, "Quebec"
 	, "Romania", "Rome", "Russia"
 	, "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland"
-	, "The United Arab Emirates", "Tibet", "Timurids", "Tonga", "Turkey"
+	, "The United Arab Emirates", "Tibet", "Timurids", "Tokugawa Shogunate", "Tonga", "Turkey"
 	, "Ukraine"
 	, "Venice", "Vietnam"
 	, "Wales"

@@ -5602,13 +5602,19 @@ int CvPlayer::countNumBuildings(BuildingTypes eBuilding) const
 }
 
 //	--------------------------------------------------------------------------------
-/// Do we have a building that shows us eResource in our own territory before its tech? (Iran's oil company,
-/// Buildings.ResourceRevealInBorders). Asked when a tile with an unrevealed resource joins our territory.
+/// Do we have a building or trait that shows us eResource in our own territory before its tech or policy? (Iran's oil
+/// company, Buildings.ResourceRevealInBorders; Japan's antiquity sites, Trait_ResourceRevealInBorders). Asked when a
+/// tile with an unrevealed resource joins our territory.
 bool CvPlayer::IsResourceRevealedInBorders(ResourceTypes eResource) const
 {
 	if(eResource == NO_RESOURCE)
 	{
 		return false;
+	}
+
+	if(m_pTraits->IsResourceRevealedInBorders(eResource))
+	{
+		return true;
 	}
 
 	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)

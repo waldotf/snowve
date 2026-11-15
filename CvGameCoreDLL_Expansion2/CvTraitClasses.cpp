@@ -100,6 +100,7 @@ CvTraitEntry::CvTraitEntry() :
 
 	m_eFreeUnitPrereqTech(NO_TECH),
 	m_eCivilianParadropPrereqTech(NO_TECH),
+	m_eArchaeologicalSitesTech(NO_TECH),
 	m_eFreeBuilding(NO_BUILDING),
 
 	m_eFreeCapitalBuilding(NO_BUILDING),
@@ -153,6 +154,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_piStrategicResourceQuantityModifier(NULL),
 	m_piResourceQuantityModifiers(NULL),
 	m_piResourceProductionCostModifiers(NULL),
+	m_pbResourceRevealInBorders(NULL),
 	m_paiYieldChangePerImportedLuxury(NULL),
 	m_paiYieldChangePerExportedLuxury(NULL),
 	m_ppiImprovementYieldChanges(NULL),
@@ -539,6 +541,12 @@ int CvTraitEntry::GetCivilianParadropRange() const
 TechTypes CvTraitEntry::GetCivilianParadropPrereqTech() const
 {
 	return m_eCivilianParadropPrereqTech;
+}
+
+/// Accessor: tech that places the world's antiquity sites when this player's team gets it, NO_TECH if none (Japan)
+TechTypes CvTraitEntry::GetArchaeologicalSitesTech() const
+{
+	return m_eArchaeologicalSitesTech;
 }
 
 /// Accessor: percent Culture the empire gains for a few turns when a Great Writer writes a Political Treatise (Anglican England)
@@ -985,6 +993,14 @@ int CvTraitEntry::GetResourceProductionCostModifier(int i) const
 	return m_piResourceProductionCostModifiers ? m_piResourceProductionCostModifiers[i] : 0;
 }
 
+/// Accessor: does the player see this resource in its own territory before the tech or policy that reveals it? (Japan: antiquity sites)
+bool CvTraitEntry::IsResourceRevealedInBorders(int i) const
+{
+	CvAssertMsg(i < GC.getNumResourceInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_pbResourceRevealInBorders ? m_pbResourceRevealInBorders[i] : false;
+}
+
 /// Accessor:: Yields from imported luxuries
 int CvTraitEntry::GetYieldChangePerImportedLuxury(int i) const
 {
@@ -1241,6 +1257,12 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 		m_eCivilianParadropPrereqTech = (TechTypes)GC.getInfoTypeForString(szTextVal, true);
 	}
 
+	szTextVal = kResults.GetText("ArchaeologicalSitesTech");
+	if(szTextVal)
+	{
+		m_eArchaeologicalSitesTech = (TechTypes)GC.getInfoTypeForString(szTextVal, true);
+	}
+
 	//// CMP DLL THING
 
 	szTextVal = kResults.GetText("FreeBuildingPrereqTech");
@@ -1395,6 +1417,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 
 		kUtility.PopulateArrayByValue(m_piResourceQuantityModifiers, "Resources", "Trait_ResourceQuantityModifiers", "ResourceType", "TraitType", szTraitType, "ResourceQuantityModifier");
 		kUtility.PopulateArrayByValue(m_piResourceProductionCostModifiers, "Resources", "Trait_ResourceProductionCostModifiers", "ResourceType", "TraitType", szTraitType, "Modifier");
+		kUtility.PopulateArrayByExistence(m_pbResourceRevealInBorders, "Resources", "Trait_ResourceRevealInBorders", "ResourceType", "TraitType", szTraitType);
 	}
 
 	//Populate m_MovesChangeUnitCombats
@@ -2482,6 +2505,49 @@ int CvPlayerTraits::GetResourceProductionCostModifier(ResourceTypes eResource) c
 	}
 
 	return iModifier;
+}
+
+/// Does a trait show us eResource in our own territory before the tech or policy that reveals it? (Japan's Bunkazai:
+/// antiquity sites, hidden ones included; Trait_ResourceRevealInBorders, see CvPlot::UpdateResourceRevealInBorders).
+/// Read from the traits each time, not saved.
+bool CvPlayerTraits::IsResourceRevealedInBorders(ResourceTypes eResource) const
+{
+	if(eResource == NO_RESOURCE)
+	{
+		return false;
+	}
+
+	for(size_t iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
+	{
+		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->IsResourceRevealedInBorders(eResource))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/// Does a trait place the world's antiquity sites when our team gets eTech? (Japan's Bunkazai: Education, so its
+/// Archaeologist has sites to dig before anyone has Archaeology; Traits.ArchaeologicalSitesTech). Read from the traits each time.
+bool CvPlayerTraits::IsArchaeologicalSitesTech(TechTypes eTech) const
+{
+	if(eTech == NO_TECH)
+	{
+		return false;
+	}
+
+	for(size_t iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
+	{
+		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->GetArchaeologicalSitesTech() == eTech)
+		{
+			return true;
+		}
+	}
+
+	return false;
 }
 
 /// Should unique luxuries appear beneath this tile?

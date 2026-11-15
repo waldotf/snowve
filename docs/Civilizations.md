@@ -113,14 +113,15 @@ This document provides comprehensive information about the civilizations availab
 102. [The UAE](#the-uae)
 103. [Tibet](#tibet)
 104. [Timurids](#timurids)
-105. [Tonga](#tonga)
-106. [Turkey](#turkey)
-107. [Ukraine](#ukraine)
-108. [Venice](#venice)
-109. [Vietnam](#vietnam)
-110. [Wales](#wales)
-111. [Zimbabwe](#zimbabwe)
-112. [Zulus](#zulus)
+105. [Tokugawa Shogunate](#tokugawa-shogunate)
+106. [Tonga](#tonga)
+107. [Turkey](#turkey)
+108. [Ukraine](#ukraine)
+109. [Venice](#venice)
+110. [Vietnam](#vietnam)
+111. [Wales](#wales)
+112. [Zimbabwe](#zimbabwe)
+113. [Zulus](#zulus)
 
 ---
 
@@ -1207,23 +1208,20 @@ A Great Artist can create a Great Work of Art (generates both Culture and Touris
 ---
 
 ## Japan
-**Leader**: Oda Nobunaga
+**Leader**: Eisaku Satō
 
-### Unique Ability: Bushido
-Units fight as though they were at full strength even when damaged. +1 Culture, +1 Food and +1 Faith from each Fishing Boat, +2 Culture from each Atoll, and +8 Culture from Mt. Fuji.
+### Unique Ability: Bunkazai
++3 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +3 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +3 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed, also on tiles you gain later. Reaching Education places the world's Antiquity Sites if no one has researched Archaeology yet.
 
-### Unique Building
-
-#### Terakoya (Replaces: University)
-Unique University, available only to Japan. Provides 1 Production per each 4 Population in the city. Additionally provides +1 Culture from Luxuries.
+The sites are placed once per game, for everyone: other players still need Archaeology (or the Aesthetics finisher, for hidden sites) to see and dig them.
 
 ### Unique Units
 
+#### Kami no te (Replaces: Archaeologist)
+Unique Archaeologist for Japan. Available at Education instead of Archaeology, and costs half as much. Must be built in a city with a University. Can excavate Antiquity Sites from Education; every dig it finishes becomes a Landmark, never an Artifact or a Writing.
+
 #### Metal Gear (Replaces: Giant Death Robot)
 Unique GDR, available only to Japan.
-
-#### Zero (Replaces: Fighter)
-Air Unit designed to wrest control of the skies and intercept incoming enemy aircraft. Only the Japanese may build it. This Unit has a bonus against other Fighters and does not require Oil.
 
 ---
 
@@ -2227,6 +2225,26 @@ In addition to the regular effects of a Caravansary, provides +1 <img alt="Gold"
 
 #### Timurid Anachronism (Replaces: Anti-Aircraft Gun)
 Unique Anti-Aircraft Gun with 3 Intercept range.
+
+---
+
+---
+
+## Tokugawa Shogunate
+**Leader**: Oda Nobunaga
+
+### Unique Ability: Bushido
+Units fight as though they were at full strength even when damaged. +1 Culture, +1 Food and +1 Faith from each Fishing Boat, +2 Culture from each Atoll, and +8 Culture from Mt. Fuji.
+
+### Unique Building
+
+#### Terakoya (Replaces: University)
+Unique University, available only to the Tokugawa Shogunate. Provides 1 Production per each 4 Population in the city. Additionally provides +1 Culture from Luxuries.
+
+### Unique Unit
+
+#### Zero (Replaces: Fighter)
+Air Unit designed to wrest control of the skies and intercept incoming enemy aircraft. Only the Japanese may build it. This Unit has a bonus against other Fighters and does not require Oil.
 
 ---
 

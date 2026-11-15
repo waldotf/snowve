@@ -102492,145 +102492,146 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_IROQUOIS</CivilizationType>
 			<CityName>TXT_KEY_IROQ_CITY_NAME_HAHTA</CityName>
 		</Row>
+		<!-- Tokugawa Shogunate: castle towns of the Edo period -->
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_KYOTO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_0</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_OSAKA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_1</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_TOKYO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_2</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_SATSUMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_3</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_KAGOSHIMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_4</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_NARA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_5</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_NAGOYA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_6</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_IZUMO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_7</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_NAGASAKI</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_8</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_YOKOHAMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_9</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_SHIMONOSEKI</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_10</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_MATSUYAMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_11</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_SAPPORO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_12</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_HAKODATE</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_13</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_ISE</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_14</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_TOYAMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_15</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_FUKUSHIMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_16</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_SUO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_17</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_BIZEN</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_18</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_ECHIZEN</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_19</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_IZUMI</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_20</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_OMI</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_21</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_ECHIGO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_22</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_KOZUKE</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_23</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_SADO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_24</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_KOBE</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_25</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_NAGANO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_26</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_HIROSHIMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_27</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_TAKAYAMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_28</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_AKITA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_29</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_FUKUOKA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_30</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_AOMORI</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_31</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_KAMAKURO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_32</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_KOCHI</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_33</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_NAHA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_34</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_OTTOMAN</CivilizationType>
@@ -122421,7 +122422,7 @@ Fruitstrike
 			<UnitType>UNIT_JAPANESE_SAMURAI</UnitType>
 		</Row> -->
 		<Row>
-			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
 			<UnitClassType>UNITCLASS_MECH</UnitClassType>
 			<UnitType>UNIT_METAL_GEAR</UnitType>
 		</Row>
@@ -123282,6 +123283,8 @@ Fruitstrike
 			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_IROQUOIS</DawnOfManAudio>
 		</Row>
+		<!-- The Tokugawa Shogunate (Oda Nobunaga). Type CIVILIZATION_JAPAN is kept so its rows, art and lobby slot stay as they
+		     were; the new Japan (Eisaku Sato) is CIVILIZATION_MODERN_JAPAN. Icons in UI/Civilizations/Tokugawa. -->
 		<Row>
 			<ID>11</ID>
 			<Type>CIVILIZATION_JAPAN</Type>
@@ -123291,14 +123294,14 @@ Fruitstrike
 			<AIPlayable>true</AIPlayable>
 			<ShortDescription>TXT_KEY_CIV_JAPAN_SHORT_DESC</ShortDescription>
 			<Adjective>TXT_KEY_CIV_JAPAN_ADJECTIVE</Adjective>
-			<DefaultPlayerColor>PLAYERCOLOR_JAPAN</DefaultPlayerColor>
+			<DefaultPlayerColor>PLAYERCOLOR_TOKUGAWA</DefaultPlayerColor>
 			<ArtDefineTag>ART_DEF_CIVILIZATION_JAPAN</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
 			<ArtStyleSuffix>_ASIA</ArtStyleSuffix>
 			<ArtStylePrefix>ASIAN</ArtStylePrefix>
-			<PortraitIndex>13</PortraitIndex>
-			<IconAtlas>CIV_COLOR_ATLAS</IconAtlas>
-			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>TOKUGAWA_ICON_ATLAS</IconAtlas>
+			<AlphaIconAtlas>TOKUGAWA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>Snowve_DoM.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_JAPAN_TEXT</DawnOfManQuote>
 			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
@@ -262568,6 +262571,9 @@ Fruitstrike
 		<!-- Tonga: civilian units can be dropped this many tiles onto coastal land, once CivilianParadropPrereqTech is in -->
 		<Column name="CivilianParadropRange" type="integer" default="0"/>
 		<Column name="CivilianParadropPrereqTech" type="text" default="NULL"/>
+		<!-- Japan: the world's antiquity sites are placed when this player's team gets this tech, as they are with the first
+		     Archaeology (CvTeam::processTech, CvGame::CheckGenerateArchaeology) -->
+		<Column name="ArchaeologicalSitesTech" type="text" default="NULL"/>
 		<!-- Anglican England: each Political Treatise gives the empire this much extra Culture for GreatWriterCultureBoostTurns turns (counted at Quick speed), and the boosts stack -->
 		<Column name="GreatWriterCultureBoost" type="integer" default="0"/>
 		<Column name="GreatWriterCultureBoostTurns" type="integer" default="0"/>
@@ -272910,6 +272916,16 @@ Fruitstrike
 			<Type>TRAIT_IRAN_MAALIM</Type>
 			<Description>TXT_KEY_TRAIT_IRAN_MAALIM_DESC</Description>
 			<ShortDescription>TXT_KEY_TRAIT_IRAN_MAALIM_SHORT_DESC</ShortDescription>
+		</Row>
+		<!-- Japan (Eisaku Sato). Bunkazai: +3 Food, Production and Gold on Landmarks (Trait_ImprovementYieldChanges); antiquity
+		     sites, hidden ones included, shown in Japan's territory (Trait_ResourceRevealInBorders); the sites are placed
+		     when Japan reaches Education (ArchaeologicalSitesTech), so its Kami no te has something to dig. -->
+		<Row>
+			<ID>119</ID>
+			<Type>TRAIT_JAPAN_BUNKAZAI</Type>
+			<Description>TXT_KEY_TRAIT_JAPAN_BUNKAZAI_DESC</Description>
+			<ShortDescription>TXT_KEY_TRAIT_JAPAN_BUNKAZAI_SHORT_DESC</ShortDescription>
+			<ArchaeologicalSitesTech>TECH_EDUCATION</ArchaeologicalSitesTech>
 		</Row>
 	</Traits>
 
@@ -324517,6 +324533,989 @@ Fruitstrike
 			<Atlas>KHOMEINI_LEADER_ATLAS</Atlas>
 			<IconSize>24</IconSize>
 			<Filename>KhomeiniLeader24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
+
+	<!-- Japan (Eisaku Sato). Unique ability Bunkazai: +3 Food, Production and Gold on Landmarks; antiquity sites, hidden ones
+	     included, revealed in Japan's territory and as it grows (Trait_ResourceRevealInBorders, CvPlot::UpdateResourceRevealInBorders);
+	     the world's sites are placed when Japan reaches Education (Traits.ArchaeologicalSitesTech) if no one has Archaeology yet.
+	     Kami no te replaces the Archaeologist: Education, half the cost, digs with BUILD_KAMI_NO_TE_DIG, which always makes a
+	     Landmark (Builds.ArchaeologyLandmark). Metal Gear (from the old Japan, now the Tokugawa Shogunate) replaces the Giant
+	     Death Robot (Civilization_UnitClassOverrides, main block). Base game Japan icon and colors; the Tokugawa Shogunate has
+	     new ones. Sato portrait in UI/Civilizations/Japan. -->
+
+	<Table name="Trait_ResourceRevealInBorders">
+		<Column name="TraitType" type="text" reference="Traits(Type)"/>
+		<Column name="ResourceType" type="text" reference="Resources(Type)"/>
+	</Table>
+	<Trait_ResourceRevealInBorders>
+		<Row>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+			<ResourceType>RESOURCE_ARTIFACTS</ResourceType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+			<ResourceType>RESOURCE_HIDDEN_ARTIFACTS</ResourceType>
+		</Row>
+	</Trait_ResourceRevealInBorders>
+
+	<Trait_ImprovementYieldChanges>
+		<Row>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>3</Yield>
+		</Row>
+	</Trait_ImprovementYieldChanges>
+
+	<!-- Tokugawa Shogunate: gold on the purple of its medallion, lifted from the art's near-black purple so its borders are
+	     not taken for Russia's black -->
+	<Colors>
+		<Row>
+			<ID>381</ID>
+			<Type>COLOR_PLAYER_TOKUGAWA_ICON</Type>
+			<Red>0.925</Red>
+			<Green>0.733</Green>
+			<Blue>0.318</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<ID>382</ID>
+			<Type>COLOR_PLAYER_TOKUGAWA_BACKGROUND</Type>
+			<Red>0.220</Red>
+			<Green>0.078</Green>
+			<Blue>0.376</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+	</Colors>
+
+	<PlayerColors>
+		<Row>
+			<ID>181</ID>
+			<Type>PLAYERCOLOR_TOKUGAWA</Type>
+			<PrimaryColor>COLOR_PLAYER_TOKUGAWA_BACKGROUND</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_TOKUGAWA_ICON</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+	</PlayerColors>
+
+	<!-- Eisaku Sato: Oda Nobunaga's personality, flavors and approach biases -->
+	<Leaders>
+		<Row>
+			<ID>114</ID>
+			<Type>LEADER_EISAKU_SATO</Type>
+			<Description>TXT_KEY_LEADER_EISAKU_SATO</Description>
+			<Civilopedia>TXT_KEY_LEADER_EISAKU_SATO_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADER_EISAKU_SATO</CivilopediaTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>7</VictoryCompetitiveness>
+			<WonderCompetitiveness>5</WonderCompetitiveness>
+			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
+			<Boldness>8</Boldness>
+			<DiploBalance>7</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<WorkAgainstWillingness>0</WorkAgainstWillingness>
+			<WorkWithWillingness>0</WorkWithWillingness>
+			<DenounceWillingness>7</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>3</Loyalty>
+			<Neediness>6</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>3</Chattiness>
+			<Meanness>4</Meanness>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>SATO_LEADER_ATLAS</IconAtlas>
+		</Row>
+	</Leaders>
+
+	<Leader_Flavors>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_RECON</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_RANGED</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_NAVAL</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_RECON</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_AIR</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_WATER_CONNECTION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_NUKE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_USE_NUKE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_ANTIAIR</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_AIR_CARRIER</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_TOURISM</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+	</Leader_Flavors>
+
+	<Leader_MajorCivApproachBiases>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_WAR</MajorCivApproachType>
+			<Bias>7</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_HOSTILE</MajorCivApproachType>
+			<Bias>5</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_DECEPTIVE</MajorCivApproachType>
+			<Bias>6</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_GUARDED</MajorCivApproachType>
+			<Bias>7</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_AFRAID</MajorCivApproachType>
+			<Bias>2</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_FRIENDLY</MajorCivApproachType>
+			<Bias>4</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_NEUTRAL</MajorCivApproachType>
+			<Bias>5</Bias>
+		</Row>
+	</Leader_MajorCivApproachBiases>
+
+	<Leader_MinorCivApproachBiases>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_IGNORE</MinorCivApproachType>
+			<Bias>5</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_FRIENDLY</MinorCivApproachType>
+			<Bias>4</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_PROTECTIVE</MinorCivApproachType>
+			<Bias>7</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_CONQUEST</MinorCivApproachType>
+			<Bias>7</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_BULLY</MinorCivApproachType>
+			<Bias>4</Bias>
+		</Row>
+	</Leader_MinorCivApproachBiases>
+
+	<Leader_Traits>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+		</Row>
+	</Leader_Traits>
+
+	<!-- Kami no te: the Archaeologist's row at Education and half its Cost (100) -->
+	<Units>
+		<Row>
+			<ID>311</ID>
+			<Type>UNIT_KAMI_NO_TE</Type>
+			<Description>TXT_KEY_UNIT_KAMI_NO_TE</Description>
+			<Civilopedia>TXT_KEY_UNIT_KAMI_NO_TE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_KAMI_NO_TE_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_KAMI_NO_TE_HELP</Help>
+			<Combat>0</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>100</Cost>
+			<FaithCost>0</FaithCost>
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>4</Moves>
+			<Immobile>false</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_ARCHAEOLOGIST</Class>
+			<Capture>UNITCLASS_ARCHAEOLOGIST</Capture>
+			<CombatClass>UNITCOMBAT_ARCHAEOLOGIST</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority>
+			<DefaultUnitAI>UNITAI_ARCHAEOLOGIST</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>false</MilitarySupport>
+			<MilitaryProduction>false</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>false</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<PrereqTech>TECH_EDUCATION</PrereqTech>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<AdvancedStartCost>20</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>100</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>0</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>0</XPValueAttack>
+			<XPValueDefense>0</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_ARCHAEOLOGIST</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>BIPED</MoveRate>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>EXPANSION2_UNIT_ATLAS</IconAtlas>
+			<UnitFlagAtlas>EXPANSION2_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+	</Units>
+
+	<UnitGameplay2DScripts>
+		<Row>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+			<SelectionSound>AS2D_SELECT_SETTLER</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_SETTLER</FirstSelectionSound>
+		</Row>
+	</UnitGameplay2DScripts>
+
+	<Unit_AITypes>
+		<Row>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+			<UnitAIType>UNITAI_ARCHAEOLOGIST</UnitAIType>
+		</Row>
+	</Unit_AITypes>
+
+	<Unit_BuildingClassRequireds>
+		<Row>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
+		</Row>
+	</Unit_BuildingClassRequireds>
+
+	<Unit_Builds>
+		<Row>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+			<BuildType>BUILD_KAMI_NO_TE_DIG</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+			<BuildType>BUILD_LANDMARK</BuildType>
+		</Row>
+	</Unit_Builds>
+
+	<Unit_Flavors>
+		<Row>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+			<FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+	</Unit_Flavors>
+
+	<BuildFeatures>
+		<Row>
+			<BuildType>BUILD_KAMI_NO_TE_DIG</BuildType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+			<Time>550</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_KAMI_NO_TE_DIG</BuildType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<PrereqTech>TECH_MINING</PrereqTech>
+			<Time>400</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_KAMI_NO_TE_DIG</BuildType>
+			<FeatureType>FEATURE_MARSH</FeatureType>
+			<PrereqTech>TECH_MASONRY</PrereqTech>
+			<Time>550</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+	</BuildFeatures>
+
+	<Civilizations>
+		<Row>
+			<ID>115</ID>
+			<Type>CIVILIZATION_MODERN_JAPAN</Type>
+			<Description>TXT_KEY_CIV_MODERN_JAPAN_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV_MODERN_JAPAN_PEDIA</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_MODERN_JAPAN_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_MODERN_JAPAN_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_JAPAN</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_JAPAN</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
+			<ArtStyleSuffix>_ASIA</ArtStyleSuffix>
+			<ArtStylePrefix>ASIAN</ArtStylePrefix>
+			<PortraitIndex>13</PortraitIndex>
+			<IconAtlas>CIV_COLOR_ATLAS</IconAtlas>
+			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>Snowve_DoM.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV_MODERN_JAPAN_DAWN_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
+			<DawnOfManAudio></DawnOfManAudio>
+		</Row>
+	</Civilizations>
+
+	<Civilization_Leaders>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<LeaderheadType>LEADER_EISAKU_SATO</LeaderheadType>
+		</Row>
+	</Civilization_Leaders>
+
+	<Civilization_FreeBuildingClasses>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
+	</Civilization_FreeBuildingClasses>
+
+	<Civilization_FreeTechs>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+	</Civilization_FreeTechs>
+
+	<Civilization_FreeUnits>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
+	</Civilization_FreeUnits>
+
+	<Civilization_Religions>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<ReligionType>RELIGION_SHINTO</ReligionType>
+		</Row>
+	</Civilization_Religions>
+
+	<Civilization_Start_Along_Ocean>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<StartAlongOcean>true</StartAlongOcean>
+		</Row>
+	</Civilization_Start_Along_Ocean>
+
+	<Civilization_UnitClassOverrides>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<UnitClassType>UNITCLASS_ARCHAEOLOGIST</UnitClassType>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+		</Row>
+	</Civilization_UnitClassOverrides>
+
+	<Civilization_CityNames>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_0</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_1</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_2</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_3</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_4</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_6</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_7</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_8</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_9</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_10</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_12</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_17</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_18</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_19</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_20</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_21</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_22</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_23</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_24</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_25</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_26</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_27</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_28</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_29</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_30</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_31</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_32</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_33</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_34</CityName>
+		</Row>
+	</Civilization_CityNames>
+
+	<Civilization_SpyNames>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_9</SpyName>
+		</Row>
+	</Civilization_SpyNames>
+
+	<!-- Tokugawa Shogunate civ icon: the three-leaf hollyhock of the Tokugawa in gold on purple inside a gold ring; the alpha atlas
+	     is the three leaves alone in white. Eisaku Sato portrait in a gold medallion. -->
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>TokugawaAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>TokugawaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>TokugawaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>TokugawaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>TokugawaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>TokugawaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TokugawaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>TokugawaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>TokugawaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>TokugawaAlpha256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>TokugawaAlpha128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>TokugawaAlpha80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>TokugawaAlpha64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>TokugawaAlpha48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>TokugawaAlpha45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TokugawaAlpha32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>TokugawaAlpha24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>TokugawaAlpha16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>SatoLeader256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>SatoLeader128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>SatoLeader80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>SatoLeader64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>SatoLeader45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>SatoLeader32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>SatoLeader24.dds</Filename>
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>

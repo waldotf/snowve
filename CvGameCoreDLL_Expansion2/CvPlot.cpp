@@ -5834,6 +5834,12 @@ ResourceTypes CvPlot::getResourceType(TeamTypes eTeam) const
 	{
 		if(m_eResourceType != NO_RESOURCE)
 		{
+			// Shown on this tile alone (Iran's oil company, Japan's antiquity sites): before the tech and the policy that reveal it
+			if(IsResourceForceReveal(eTeam))
+			{
+				return (ResourceTypes)m_eResourceType;
+			}
+
 			CvGame& Game = GC.getGame();
 			bool bDebug = Game.isDebugMode();
 
@@ -5847,8 +5853,7 @@ ResourceTypes CvPlot::getResourceType(TeamTypes eTeam) const
 			}
 
 			if(!bDebug && !GET_TEAM(eTeam).GetTeamTechs()->HasTech((TechTypes)(GC.getResourceInfo((ResourceTypes)m_eResourceType)->getTechReveal())) &&
-			        !GET_TEAM(eTeam).isForceRevealedResource((ResourceTypes)m_eResourceType) &&
-			        !IsResourceForceReveal(eTeam))
+			        !GET_TEAM(eTeam).isForceRevealedResource((ResourceTypes)m_eResourceType))
 			{
 				return NO_RESOURCE;
 			}
@@ -8413,10 +8418,11 @@ void CvPlot::SetResourceForceReveal(TeamTypes eTeam, bool bValue)
 }
 
 //	--------------------------------------------------------------------------------
-/// Iran's oil company (Buildings.ResourceRevealInBorders): the owner's team sees this tile's resource before
-/// the tech that reveals it, while the owner has a building that reveals that resource in its borders. Only
-/// what is shown changes: the resource is counted and linked to a city once the tech comes, as for anyone.
-/// Once seen it stays seen, like a resource shown by a ruin, even if the tile later changes hands.
+/// Iran's oil company (Buildings.ResourceRevealInBorders) and Japan's Bunkazai (Trait_ResourceRevealInBorders,
+/// antiquity sites): the owner's team sees this tile's resource before the tech or policy that reveals it, while
+/// the owner has a building or trait that reveals that resource in its borders. Only what is shown changes: the
+/// resource is counted and linked to a city once the tech comes, as for anyone. A hidden antiquity site shown this
+/// way can be dug. Once seen it stays seen, like a resource shown by a ruin, even if the tile later changes hands.
 void CvPlot::UpdateResourceRevealInBorders()
 {
 	if(m_eResourceType == NO_RESOURCE || getOwner() == NO_PLAYER)
@@ -8432,7 +8438,18 @@ void CvPlot::UpdateResourceRevealInBorders()
 
 	const ResourceTypes eResource = (ResourceTypes)m_eResourceType;
 	CvResourceInfo* pkResourceInfo = GC.getResourceInfo(eResource);
-	if(pkResourceInfo == NULL || GET_TEAM(eTeam).GetTeamTechs()->HasTech((TechTypes)pkResourceInfo->getTechReveal()))
+	if(pkResourceInfo == NULL)
+	{
+		return;
+	}
+
+	// Already shown by the team's techs and policies (as in getResourceType; a hidden antiquity site has no tech, only
+	// the Aesthetics finisher)
+	CvTeam& kTeam = GET_TEAM(eTeam);
+	const bool bTechShows = kTeam.GetTeamTechs()->HasTech((TechTypes)pkResourceInfo->getTechReveal()) || kTeam.isForceRevealedResource(eResource);
+	const int iPolicyReveal = pkResourceInfo->getPolicyReveal();
+	const bool bPolicyShows = iPolicyReveal == NO_POLICY || kTeam.HavePolicyInTeam((PolicyTypes)iPolicyReveal);
+	if(bTechShows && bPolicyShows)
 	{
 		return;
 	}
@@ -9169,8 +9186,9 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 					}
 				}
 
-				// If we want to prompt the user about archaeology, let's record that
-				if (newImprovementEntry.IsPromptWhenComplete())
+				// If we want to prompt the user about archaeology, let's record that. A Builds.ArchaeologyLandmark dig (Japan's
+				// Kami no te) asks nothing: CvUnit::build makes it a Landmark.
+				if (newImprovementEntry.IsPromptWhenComplete() && !pkBuildInfo->IsArchaeologyLandmark())
 				{
 					CvAssertMsg (GetArchaeologicalRecord().m_eArtifactType != NO_GREAT_WORK_ARTIFACT_CLASS, "Archaeological dig complete but no archeology data found!");
 

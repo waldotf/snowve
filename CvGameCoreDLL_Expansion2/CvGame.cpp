@@ -866,7 +866,7 @@ void CvGame::CheckGenerateArchaeology()
 				{
 					if (kTeam1.GetTeamTechs()->HasTech((TechTypes)pkTech->GetID()))
 					{
-						if (pkTech->IsTriggersArchaeologicalSites())
+						if (pkTech->IsTriggersArchaeologicalSites() || kTeam1.IsTraitArchaeologicalSitesTech((TechTypes)pkTech->GetID()))
 						{
 							GC.getGame().TriggerArchaeologySiteCreation(false /*bCheckInitialized*/);
 							bTriggered = true;
@@ -12481,6 +12481,18 @@ void CvGame::SpawnArchaeologySitesHistorically()
 					digSiteWeights[iIndex] = CalculateDigSiteWeight(iIndex, historicalDigSites, scratchDigSites);				
 				}
 			}
+		}
+	}
+
+	// Japan's Bunkazai (Trait_ResourceRevealInBorders): sites in the territory of a player who sees them in its borders are
+	// shown to that player's team now; tiles gained later are handled in CvPlot::setOwner
+	for (int iPlotLoop = 0; iPlotLoop < iGridSize; iPlotLoop++)
+	{
+		CvPlot* pPlot = theMap.plotByIndexUnchecked(iPlotLoop);
+		const ResourceTypes ePlotResource = pPlot->getResourceType();
+		if (ePlotResource == eArtifactResourceType || ePlotResource == eHiddenArtifactResourceType)
+		{
+			pPlot->UpdateResourceRevealInBorders();
 		}
 	}
 }

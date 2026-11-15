@@ -9487,6 +9487,13 @@ bool CvUnit::build(BuildTypes eBuild)
 				}
 			}
 
+			// Japan's Kami no te (Builds.ArchaeologyLandmark): the dig becomes a Landmark at once and the unit is used up,
+			// with no choice of Artifact or Writing (CvPlot::changeBuildProgress records no choice for it)
+			if(pkBuildInfo->IsArchaeologyLandmark() && eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement)->IsPromptWhenComplete())
+			{
+				kPlayer.GetCulture()->DoArchaeologyLandmark(pPlot, this);
+			}
+
 			if(pkBuildInfo->isKill())
 			{
 				// Turn reset: a Work Boat used up by its build is rebuilt if the work is undone

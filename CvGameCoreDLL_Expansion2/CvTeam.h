@@ -379,6 +379,7 @@ public:
 
 	void setForceRevealedResource(ResourceTypes eResource, bool bRevealed);
 	bool isForceRevealedResource(ResourceTypes eResource) const;
+	bool IsTraitArchaeologicalSitesTech(TechTypes eTech) const;
 
 	bool IsResourceObsolete(ResourceTypes eResource);
 

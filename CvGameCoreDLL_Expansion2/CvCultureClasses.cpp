@@ -1965,32 +1965,7 @@ void CvPlayerCulture::DoArchaeologyChoice (ArchaeologyChoiceType eChoice)
 		case ARCHAEOLOGY_DO_NOTHING:
 			break;
 		case ARCHAEOLOGY_LANDMARK:
-			{
-				ImprovementTypes eLandmarkImprovement = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_LANDMARK");
-				if (eLandmarkImprovement != NO_IMPROVEMENT)
-				{
-					pPlot->setImprovementType(eLandmarkImprovement, m_pPlayer->GetID());
-					pUnit->kill(true);
-
-					if (pPlot->getOwner() != NO_PLAYER)
-					{
-						CvPlayer &kOwner = GET_PLAYER(pPlot->getOwner());
-
-						// City-state owned territory?
-						if (kOwner.isMinorCiv())
-						{
-							int iFriendship = GC.getLANDMARK_MINOR_FRIENDSHIP_CHANGE();
-							kOwner.GetMinorCivAI()->ChangeFriendshipWithMajor(m_pPlayer->GetID(), iFriendship);
-						}
-
-						// AI major civ owned territory?
-						else if (!kOwner.isHuman())
-						{
-							kOwner.GetDiplomacyAI()->ChangeNumLandmarksBuiltForMe(m_pPlayer->GetID(), 1);
-						}
-					}
-				}
-			}
+			DoArchaeologyLandmark(pPlot, pUnit);
 			break;
 		case ARCHAEOLOGY_ARTIFACT_PLAYER1:
 			{
@@ -2057,6 +2032,36 @@ void CvPlayerCulture::DoArchaeologyChoice (ArchaeologyChoiceType eChoice)
 
 		m_pPlayer->SetNumArchaeologyChoices(m_pPlayer->GetNumArchaeologyChoices() - 1);
 		m_pPlayer->GetCulture()->RemoveDigCompletePlot(pPlot);
+	}
+}
+
+/// Turn a finished dig into a Landmark and use up the archaeologist: the Landmark choice above, and every dig made with a
+/// Builds.ArchaeologyLandmark build (Japan's Kami no te), which skips the choice
+void CvPlayerCulture::DoArchaeologyLandmark(CvPlot *pPlot, CvUnit *pUnit)
+{
+	ImprovementTypes eLandmarkImprovement = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_LANDMARK");
+	if (eLandmarkImprovement != NO_IMPROVEMENT && pPlot != NULL && pUnit != NULL)
+	{
+		pPlot->setImprovementType(eLandmarkImprovement, m_pPlayer->GetID());
+		pUnit->kill(true);
+
+		if (pPlot->getOwner() != NO_PLAYER)
+		{
+			CvPlayer &kOwner = GET_PLAYER(pPlot->getOwner());
+
+			// City-state owned territory?
+			if (kOwner.isMinorCiv())
+			{
+				int iFriendship = GC.getLANDMARK_MINOR_FRIENDSHIP_CHANGE();
+				kOwner.GetMinorCivAI()->ChangeFriendshipWithMajor(m_pPlayer->GetID(), iFriendship);
+			}
+
+			// AI major civ owned territory?
+			else if (!kOwner.isHuman())
+			{
+				kOwner.GetDiplomacyAI()->ChangeNumLandmarksBuiltForMe(m_pPlayer->GetID(), 1);
+			}
+		}
 	}
 }
 

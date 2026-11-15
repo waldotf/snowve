@@ -16196,12 +16196,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_HELP"> 
 			<Text>
-				Unique University, available only to Japan. Provides 1 [ICON_PRODUCTION] Production per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.
+				Unique University, available only to the Tokugawa Shogunate. Provides 1 [ICON_PRODUCTION] Production per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_STRATEGY"> 
 			<Text>
-				The Terakoya is the unique building available to Japan. It provides additional culture on luxuries and additional science from population, but modifies science less than a normal University.
+				The Terakoya is the unique building available to the Tokugawa Shogunate. It provides additional culture on luxuries and additional science from population, but modifies science less than a normal University.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DREAMTIME"> 
@@ -39898,7 +39898,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_DAWN_JAPAN_TITLE"> 
 			<Text>
-				Japan
+				Tokugawa Shogunate
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_DAWN_KOREA_TEXT"> 
@@ -55535,17 +55535,17 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_JAPAN_ADJECTIVE"> 
 			<Text>
-				Japanese
+				Tokugawa
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_JAPAN_DESC"> 
 			<Text>
-				Japanese Empire
+				Tokugawa Shogunate
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_JAPAN_SHORT_DESC"> 
 			<Text>
-				Japan
+				Tokugawa Shogunate
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_JER_ADJECTIVE"> 
@@ -145769,6 +145769,309 @@ The ship has weather'd every rack; the prize we sought is won."
 	</Row>
 	<Row Tag="TXT_KEY_SPY_NAME_IRAN_9">
 		<Text>Morteza</Text>
+	</Row>
+
+	<!-- Japan (Eisaku Satō), and the Tokugawa Shogunate's Edo-period city names -->
+
+	<Row Tag="TXT_KEY_CIV_MODERN_JAPAN_DESC">
+		<Text>Japan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_MODERN_JAPAN_SHORT_DESC">
+		<Text>Japan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_MODERN_JAPAN_ADJECTIVE">
+		<Text>Japanese</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_MODERN_JAPAN_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_MODERN_JAPAN_PEDIA_TEXT_1">
+		<Text>Defeat in 1945 left Japan's cities in ruins and the country under Allied occupation. The constitution of 1947 kept the Emperor as a symbol of the state, gave power to an elected Diet and, in its ninth article, renounced war. The Treaty of San Francisco ended the occupation in 1952, and from the mid-1950s the economy grew at around ten per cent a year: shipyards, steel mills, carmakers and electronics firms carried Japan to the second-largest economy in the world by 1968. The Shinkansen and the Tokyo Olympics of 1964 showed the new Japan to the world, and Okinawa, held by the United States since the war, returned in 1972. The same years brought a new care for the country's past: the Law for the Protection of Cultural Properties of 1950 made the state the guardian of its bunkazai, from temples and castles to excavated earthenware, and archaeology became a national passion.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_MODERN_JAPAN_DAWN_TEXT">
+		<Text>Prime Minister Satō, the war is over and the land of the rising sun is rising again. Bullet trains now race past the rice fields, factories turn out ships and cars for the whole world, and beneath the new cities lie the shell mounds and burial hills of the ancestors, waiting to be found. Will you guide Japan to peace and prosperity, and keep its treasures for the ages?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_EISAKU_SATO">
+		<Text>Eisaku Satō</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_EISAKU_SATO_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_EISAKU_SATO_PEDIA_TEXT_1">
+		<Text>Eisaku Satō was born in 1901 in Tabuse, in Yamaguchi Prefecture; his elder brother Nobusuke Kishi, adopted into another family, would also become Prime Minister. After law school at Tokyo Imperial University he spent twenty-five years in the Ministry of Railways, then entered the Diet in 1949 as a protege of Shigeru Yoshida. He became Prime Minister in November 1964 and held the office for seven years and eight months, the longest unbroken term of the century. His government normalised relations with South Korea in 1965 and presided over the boom that made Japan the second-largest economy in the world. In 1967 he set out the Three Non-Nuclear Principles: Japan would not possess, make or allow nuclear weapons on its soil. He secured the return of the Ogasawara Islands in 1968 and of Okinawa in 1972, the year he stepped down. In 1974 he shared the Nobel Peace Prize. He died in Tokyo in June 1975.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_EISAKU_SATO_NAME">
+		<Text>Eisaku Satō</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_EISAKU_SATO_SUBTITLE">
+		<Text>Prime Minister of Japan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_EISAKU_SATO_LIVED">
+		<Text>1901 - 1975 AD</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_DESC">
+		<Text>+3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed, also on tiles you gain later. Reaching Education places the world's Antiquity Sites if no one has researched Archaeology yet.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_SHORT_DESC">
+		<Text>Bunkazai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_KAMI_NO_TE">
+		<Text>Kami no te</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_KAMI_NO_TE_HELP">
+		<Text>Unique Archaeologist for Japan. Available at Education instead of Archaeology, and costs half as much. Must be built in a city with a University. Can excavate Antiquity Sites from Education; every dig it finishes becomes a Landmark, never an Artifact or a Writing.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_KAMI_NO_TE_STRATEGY">
+		<Text>The Kami no te can dig as soon as Japan has Education, long before anyone else's Archaeologists. Every dig ends in a Landmark, and with Bunkazai a Landmark in Japan's territory yields +3 [ICON_FOOD] Food, [ICON_PRODUCTION] Production and [ICON_GOLD] Gold, so send them to the Antiquity Sites in your own borders first, hidden ones included.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_KAMI_NO_TE_PEDIA">
+		<Text>Kami no te, the Hands of God, was the nickname Japanese newspapers gave Shinichi Fujimura, an amateur archaeologist whose finds from the 1970s on seemed to push the human settlement of Japan back hundreds of thousands of years. Wherever he dug, stone tools appeared, and his discoveries entered school textbooks. In November 2000 the Mainichi Shimbun published photographs of him burying the artifacts he would later unearth at the Kamitakamori site. He confessed, and investigations found that nearly all of his finds had been planted.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILD_KAMI_NO_TE_DIG_HELP">
+		<Text>Converts the Antiquity Site into an Archaeological Dig, which becomes a Landmark improvement when the dig is done.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILD_KAMI_NO_TE_DIG_REC">
+		<Text>It will become a Landmark improvement.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_0">
+		<Text>Edo</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_1">
+		<Text>Kyoto</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_2">
+		<Text>Osaka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_3">
+		<Text>Sunpu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_4">
+		<Text>Nagoya</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_5">
+		<Text>Kanazawa</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_6">
+		<Text>Sendai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_7">
+		<Text>Kagoshima</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_8">
+		<Text>Hagi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_9">
+		<Text>Hiroshima</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_10">
+		<Text>Fukuoka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_11">
+		<Text>Kumamoto</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_12">
+		<Text>Nagasaki</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_13">
+		<Text>Wakayama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_14">
+		<Text>Mito</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_15">
+		<Text>Okayama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_16">
+		<Text>Himeji</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_17">
+		<Text>Hikone</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_18">
+		<Text>Fukui</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_19">
+		<Text>Matsue</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_20">
+		<Text>Tottori</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_21">
+		<Text>Kochi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_22">
+		<Text>Tokushima</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_23">
+		<Text>Matsuyama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_24">
+		<Text>Kubota</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_25">
+		<Text>Morioka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_26">
+		<Text>Yonezawa</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_27">
+		<Text>Wakamatsu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_28">
+		<Text>Hirosaki</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_29">
+		<Text>Matsumae</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_30">
+		<Text>Sakai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_31">
+		<Text>Nara</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_32">
+		<Text>Nikko</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_33">
+		<Text>Kofu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_34">
+		<Text>Odawara</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_0">
+		<Text>Tokyo</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_1">
+		<Text>Osaka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_2">
+		<Text>Yokohama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_3">
+		<Text>Nagoya</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_4">
+		<Text>Sapporo</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_5">
+		<Text>Kobe</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_6">
+		<Text>Kyoto</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_7">
+		<Text>Fukuoka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_8">
+		<Text>Kawasaki</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_9">
+		<Text>Saitama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_10">
+		<Text>Hiroshima</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_11">
+		<Text>Sendai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_12">
+		<Text>Chiba</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_13">
+		<Text>Kitakyushu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_14">
+		<Text>Sakai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_15">
+		<Text>Niigata</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_16">
+		<Text>Hamamatsu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_17">
+		<Text>Kumamoto</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_18">
+		<Text>Sagamihara</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_19">
+		<Text>Shizuoka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_20">
+		<Text>Okayama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_21">
+		<Text>Kagoshima</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_22">
+		<Text>Hachioji</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_23">
+		<Text>Utsunomiya</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_24">
+		<Text>Matsuyama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_25">
+		<Text>Himeji</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_26">
+		<Text>Kanazawa</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_27">
+		<Text>Nagasaki</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_28">
+		<Text>Naha</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_29">
+		<Text>Toyama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_30">
+		<Text>Nagano</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_31">
+		<Text>Gifu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_32">
+		<Text>Aomori</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_33">
+		<Text>Hakodate</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_34">
+		<Text>Kochi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_0">
+		<Text>Hiroshi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_1">
+		<Text>Kenji</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_2">
+		<Text>Takeshi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_3">
+		<Text>Yuki</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_4">
+		<Text>Akira</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_5">
+		<Text>Naoko</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_6">
+		<Text>Haruki</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_7">
+		<Text>Sachiko</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_8">
+		<Text>Daisuke</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_9">
+		<Text>Emi</Text>
 	</Row>
 	</Language_en_US>
 </GameData>

@@ -114,6 +114,7 @@ public:
 	int GetGreatWriterCultureModifier() const;
 	int GetCivilianParadropRange() const;
 	TechTypes GetCivilianParadropPrereqTech() const;
+	TechTypes GetArchaeologicalSitesTech() const;
 	int GetGreatWriterCultureBoost() const;
 	int GetGreatWriterCultureBoostTurns() const;
 	int GetStartingDefenseUnitChange() const;
@@ -205,6 +206,7 @@ public:
 	int GetPrereqTech() const;
 	int GetResourceQuantityModifier(int i) const;
 	int GetResourceProductionCostModifier(int i) const;
+	bool IsResourceRevealedInBorders(int i) const;
 	int GetMovesChangeUnitCombat(const int unitCombatID) const;
 	int GetMaintenanceModifierUnitCombat(const int unitCombatID) const;
 	int GetImprovementYieldChanges(ImprovementTypes eIndex1, YieldTypes eIndex2) const;
@@ -308,6 +310,7 @@ protected:
 
 	TechTypes m_eFreeUnitPrereqTech;
 	TechTypes m_eCivilianParadropPrereqTech;
+	TechTypes m_eArchaeologicalSitesTech;
 	ImprovementTypes m_eCombatBonusImprovement;
 	BuildingTypes m_eFreeBuilding;
 	BuildingTypes m_eFreeCapitalBuilding;
@@ -366,6 +369,7 @@ protected:
 	int* m_piStrategicResourceQuantityModifier;
 	int* m_piResourceQuantityModifiers;
 	int* m_piResourceProductionCostModifiers;
+	bool* m_pbResourceRevealInBorders;
 	int* m_piMovesChangeUnitCombats;
 	int* m_piMaintenanceModifierUnitCombats;
 	int* m_paiYieldChangePerImportedLuxury;
@@ -1009,6 +1013,8 @@ public:
 	BuildingTypes GetFreeCapitalBuilding() const;
 	BuildingTypes GetFreeCapitalBuildingOnReligion() const;
 	int GetResourceProductionCostModifier(ResourceTypes eResource) const;
+	bool IsResourceRevealedInBorders(ResourceTypes eResource) const;
+	bool IsArchaeologicalSitesTech(TechTypes eTech) const;
 	BuildingTypes GetFreeBuildingOnConquest() const;
 	void SetDefeatedBarbarianCampGuardType(UnitTypes eType)
 	{
