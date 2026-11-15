@@ -8,10 +8,17 @@
 -- and every city is recounted at the start of each turn and when the whole map's fog changes.
 -- EUI draws aircraft differently and its copy is unchanged.
 --
+-- Snowve: attacked units get their own flag shade, both copies. A flag of the active team's units is drawn at full
+-- strength while the unit is ready, dimmed when it is out of moves (base 0.45, EUI 0.5, as before), and in between
+-- (0.75, SNOWVE_ATTACKED_ALPHA) when it attacked this turn and can still move (Blitz, moves after attack, ranged
+-- units). Needs Unit:GetNumAttacksMadeThisTurn from the DLL; without it the flags shade as before. The shade is
+-- worked out again on every dim event (the DLL sends one whenever a unit's moves change, so after each attack),
+-- at turn start and on SerialEventUnitInfoDirty. It replaces the crossed swords of the old SnowveAttackedFlags.
+--
 -- This file holds two copies, because Snowve's package beats EUI's and this file replaces EUI's UnitFlagManager.lua:
 --   1. without EUI: the base game's (BNW) Assets/DLC/Expansion2/UI/InGame/UnitFlagManager.lua, then return;
---   2. with EUI: EUI's UnitFlagManager/UnitFlagManager.lua (UI_bc1_xits), unchanged.
--- The base copy is unchanged except for the lines marked "Snowve" (and it sits inside "if not EUI then").
+--   2. with EUI: EUI's UnitFlagManager/UnitFlagManager.lua (UI_bc1_xits).
+-- Both copies are unchanged except for the lines marked "Snowve" (and the base one sits inside "if not EUI then").
 -- The .xml is not overridden, so each copy is paired with its own UnitFlagManager.xml.
 -- If EUI or the base game change their UnitFlagManager.lua, re-copy it here and redo the marked lines.
 -------------------------------------------------
@@ -38,6 +45,24 @@ local GreyFog  = 1; -- once seen
 local WhiteFog = 2; -- eyes on
 local g_DimAlpha = 0.45;
 local g_DimAirAlpha = 0.6;
+local SNOWVE_ATTACKED_ALPHA = 0.75; -- Snowve: attacked this turn, can still move (see the file header)
+
+-- Snowve: the flag's alpha: full, attacked (in between) or dimmed (out of moves); a selected flag is never shaded.
+local function SnowveFlagShade( flag )
+    if( flag.m_OverrideDimmedFlag ) then
+        return 1.0;
+    elseif( flag.m_IsDimmed ) then
+        return g_DimAlpha;
+    end
+    local pPlayer = Players[ flag.m_PlayerID ];
+    local pUnit = pPlayer and pPlayer:GetUnitByID( flag.m_UnitID );
+    if( pUnit ~= nil and pUnit.GetNumAttacksMadeThisTurn ~= nil and not pUnit:IsDead()
+        and pPlayer:GetTeam() == Game.GetActiveTeam()
+        and pUnit:GetNumAttacksMadeThisTurn() > 0 and pUnit:MovesLeft() > 0 ) then
+        return SNOWVE_ATTACKED_ALPHA;
+    end
+    return 1.0;
+end
 
 local GarrisonOffset = Vector2( -43, -39 );
 local GarrisonOtherOffset = Vector2( -55, -34 );
@@ -868,14 +893,15 @@ local g_UnitFlagClass =
     -----------------------------------------------------------------
     ------------------------------------------------------------------
     UpdateDimmedState = function( self )
-		if( self.m_IsDimmed and not self.m_OverrideDimmedFlag ) then
-            self.m_Instance.Anchor:SetAlpha( g_DimAlpha );
-            self.m_Instance.HealthBar:SetAlpha( 1.0 / g_DimAlpha ); -- Health bar doesn't get dimmed (Hacky I know)
+		local shadeAlpha = SnowveFlagShade( self ); -- Snowve: was g_DimAlpha when dimmed and not overridden
+		if( shadeAlpha < 1.0 ) then
+            self.m_Instance.Anchor:SetAlpha( shadeAlpha );
+            self.m_Instance.HealthBar:SetAlpha( 1.0 / shadeAlpha ); -- Health bar doesn't get dimmed (Hacky I know)
             
             if( self.m_CargoControls ~= nil ) then
                 if( self.m_CargoIsActive ) then
-                    self.m_CargoControls.PullDown:GetButton():SetAlpha( 1.0 / g_DimAlpha ); -- active cargo doesn't get dimmed (Hacky I know)
-                    self.m_CargoControls.Count:SetAlpha( 1.0 / g_DimAlpha );
+                    self.m_CargoControls.PullDown:GetButton():SetAlpha( 1.0 / shadeAlpha ); -- active cargo doesn't get dimmed (Hacky I know)
+                    self.m_CargoControls.Count:SetAlpha( 1.0 / shadeAlpha );
                 else
                     self.m_CargoControls.PullDown:GetButton():SetAlpha( 1.0 );
                     self.m_CargoControls.Count:SetAlpha( 1.0 );
@@ -1519,6 +1545,23 @@ function OnDimEvent( playerID, unitID, bDim )
 end
 Events.UnitShouldDimFlag.Add( OnDimEvent );
 
+------------------------------------------------------------
+-- Snowve: shade again the flags of the active team's units (attacked or not), see SnowveFlagShade.
+------------------------------------------------------------
+function SnowveRefreshAttackedShade()
+    local activeTeam = Game.GetActiveTeam();
+    for playerID, playerTable in pairs( g_MasterList ) do
+        local pPlayer = Players[ playerID ];
+        if( pPlayer ~= nil and pPlayer:GetTeam() == activeTeam ) then
+            for _, flag in pairs( playerTable ) do
+                flag:UpdateDimmedState();
+            end
+        end
+    end
+end
+Events.ActivePlayerTurnStart.Add( SnowveRefreshAttackedShade );
+Events.SerialEventUnitInfoDirty.Add( SnowveRefreshAttackedShade );
+
 
 
 ------------------------------------------------------------
@@ -1892,6 +1935,20 @@ local g_colorGreen = Color( 0, 1, 0, 1 )
 local g_colorYellow = Color( 1, 1, 0, 1 )
 local g_colorRed = Color( 1, 0, 0, 1 )
 local g_colorWhite = Color( 1, 1, 1, 1 )
+
+-- Snowve: the flag's alpha: full, attacked this turn with moves left (in between) or dimmed (see the file header).
+local SNOWVE_ATTACKED_ALPHA = 0.75
+local function SnowveFlagAlpha( unit, isDimmed )
+	if isDimmed then
+		return 0.5
+	elseif unit and unit.GetNumAttacksMadeThisTurn and not unit:IsDead()
+		and unit:GetTeam() == Game.GetActiveTeam()
+		and unit:GetNumAttacksMadeThisTurn() > 0 and unit:MovesLeft() > 0
+	then
+		return SNOWVE_ATTACKED_ALPHA
+	end
+	return 1
+end
 
 local DebugPrint = print
 
@@ -2395,7 +2452,7 @@ local function CreateNewFlag( playerID, unitID, isSelected, isHiddenByFog, isInv
 		---------------------------------------------------------
 		-- update all other info
 		flag.Anchor:SetHide( isHiddenByFog or isInvisibleToActiveTeam )
-		flag.FlagShadow:SetAlpha( unit:CanMove() and 1 or 0.5 )
+		flag.FlagShadow:SetAlpha( SnowveFlagAlpha( unit, not unit:CanMove() ) ) -- Snowve: was unit:CanMove() and 1 or 0.5
 		flag.Button:SetDisabled( g_activeTeamID ~= teamID )
 		flag.Button:SetConsumeMouseOver( g_activeTeamID == teamID )
 		UpdateFlagType( flag )
@@ -2630,11 +2687,29 @@ function( playerID, unitID, isDimmed )
 	local active_team = Game.GetActiveTeam();
 	local team = Players[playerID]:GetTeam();
 	local isActiveTeam = (active_team == team);
-		flag.FlagShadow:SetAlpha( (isDimmed and isActiveTeam) and 0.5 or 1.0 )
+		flag.FlagShadow:SetAlpha( SnowveFlagAlpha( Players[playerID]:GetUnitByID( unitID ), isDimmed and isActiveTeam ) ) -- Snowve: was (isDimmed and isActiveTeam) and 0.5 or 1.0
 	else
 		-- DebugUnit( playerID, unitID, "flag not found for UnitShouldDimFlag" ) end
 	end
 end)
+
+-- Snowve: shade again the flags of the active team's units (attacked or not), see SnowveFlagAlpha.
+local function SnowveRefreshAttackedShade()
+	local activeTeam = Game.GetActiveTeam()
+	for playerID, flags in pairs( g_UnitFlags ) do
+		local player = Players[ playerID ]
+		if player and player:GetTeam() == activeTeam then
+			for unitID, flag in pairs( flags ) do
+				local unit = player:GetUnitByID( unitID )
+				if unit and not unit:IsDead() then
+					flag.FlagShadow:SetAlpha( SnowveFlagAlpha( unit, unit:MovesLeft() <= 0 ) )
+				end
+			end
+		end
+	end
+end
+Events.ActivePlayerTurnStart.Add( SnowveRefreshAttackedShade )
+Events.SerialEventUnitInfoDirty.Add( SnowveRefreshAttackedShade )
 
 --==========================================================
 -- On Unit Garrison

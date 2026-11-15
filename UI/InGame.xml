@@ -20,9 +20,6 @@
 			<LuaContext FileName="Assets/UI/InGame/UnitFlagManager" ID="UnitFlagManager" />
 			<LuaContext FileName="Assets/UI/InGame/CityBannerManager" ID="CityBannerManager"/>
 			<Container ID="SelectedUnitContainer" />
-			<!-- Snowve: attacked markers at the unit flags; after SelectedUnitContainer, where UnitFlagManager moves the
-			     selected unit's flag, so they draw on top of every flag -->
-			<LuaContext FileName="SnowveAttackedFlags" ID="SnowveAttackedFlags" />
 		</Container>
 		<Container ID="PopupTextContainer"/>
 		<LuaContext FileName="Assets/UI/InGame/WorldView/WorldView" ID="WorldView"/>
