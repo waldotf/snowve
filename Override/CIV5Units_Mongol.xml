@@ -75,6 +75,15 @@
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_BARBARIANS">
 		<Text>[COLOR_NEGATIVE_TEXT]You killed a barbarian or cleared a barbarian camp this turn, which can't be undone.[ENDCOLOR]</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_PENDING">
+		<Text>{1_PlayerName} is resetting their turn...</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_CANCELLED_MISMATCH">
+		<Text>{1_PlayerName}'s turn reset was cancelled: the turn looked different on another player's machine. Try again; if it keeps happening, reload the game.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_CANCELLED_TIMEOUT">
+		<Text>{1_PlayerName}'s turn reset was cancelled: not every player answered in time. Try again.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TECH">
 		<Text>[COLOR_NEGATIVE_TEXT]Your team gained a technology this turn, which can't be undone.[ENDCOLOR]</Text>
 	</Row>

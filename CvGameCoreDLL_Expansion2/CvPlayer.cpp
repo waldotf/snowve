@@ -919,6 +919,7 @@ void CvPlayer::uninit()
 	m_bTurnResetReligionUsed = false;
 	m_bTurnResetBarbarians = false;
 	m_bTurnResetTech = false;
+	ClearTurnResetPending();	// a reset waiting to be confirmed doesn't outlive a reload
 	m_iActionResetCount = 0;
 	m_iTurnResetFoundDepth = 0;
 	m_iTurnResetFoundFirstPlot = 0;

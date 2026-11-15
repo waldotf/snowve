@@ -342,12 +342,18 @@ public:
 		TURN_RESET_BARBARIANS = 11,		// a barbarian unit was killed or a barbarian camp cleared this turn
 		TURN_RESET_TECH = 12,			// the team gained a technology during the turn (not from turn-start research)
 	};
-	// The Reset Turn request is the gift-unit message with unit ID TURN_RESET_MESSAGE_BASE - fingerprint
-	// (CvDllNetMessageHandler::ResponseGiftUnit, UI/MiniMapPanel.lua): codes from -1000 down, clear of -1 to -11.
+	// Reset Turn travels as gift-unit messages (CvDllNetMessageHandler::ResponseGiftUnit), clear of -1 to -11.
+	// The request (UI/MiniMapPanel.lua) is TURN_RESET_MESSAGE_BASE - fingerprint, codes from -1000 down. Every other
+	// human player's client answers TURN_RESET_REPLY_MESSAGE_BASE - (requester * 2 + 1 if its fingerprint differs),
+	// and the requester's client then sends COMMIT, or CANCEL when one differed or not everyone answered in time.
 	enum
 	{
 		TURN_RESET_MESSAGE_BASE = -1000,
-		TURN_RESET_FINGERPRINT_MAX = 0x3FFFFFFF
+		TURN_RESET_FINGERPRINT_MAX = 0x3FFFFFFF,
+		TURN_RESET_COMMIT_MESSAGE = -20,
+		TURN_RESET_CANCEL_MISMATCH_MESSAGE = -21,
+		TURN_RESET_CANCEL_TIMEOUT_MESSAGE = -22,	// sent by UI/SnowveTurnResetLock.lua on the requester's client
+		TURN_RESET_REPLY_MESSAGE_BASE = -100		// down to -100 - (2 * MAX_MAJOR_CIVS - 1)
 	};
 	void RecordUnitTurnStart(const CvUnit& kUnit);
 	void RecordUnitConsumed(const CvUnit& kUnit);
@@ -373,6 +379,13 @@ public:
 	void RecordTurnResetPlotBuy(const CvCity& kCity, const CvPlot& kPlot, int iGold);
 	int GetTurnResetBlocker() const;
 	int GetTurnResetFingerprint() const;
+	// The confirmed reset (CvTurnReset.cpp), run on every client from ResponseGiftUnit
+	void OnTurnResetRequest(int iFingerprint);
+	void OnTurnResetReply(PlayerTypes eReplier, bool bMismatch);
+	void OnTurnResetCommit();
+	void OnTurnResetCancel(bool bTimeout);
+	bool IsTurnResetPending() const;
+	void ClearTurnResetPending();
 	bool DoTurnReset();
 	int GetActionResetCount() const;	// Reset Turn uses this game (REPLAYDATASET_ACTIONRESETS)
 	int GetUnitsDamageHealed() const;

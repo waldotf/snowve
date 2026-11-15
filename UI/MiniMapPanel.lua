@@ -690,8 +690,9 @@ Controls.RightCurtainBlock:SetHide( not IsNotificationClickGuardEnabled() );
 
 ----------------------------------------------------------------
 -- Reset Turn (top of the button column): sends Network.SendGiftUnit( -1, -1000 - fingerprint )
--- (Player:GetTurnResetFingerprint()), which CvDllNetMessageHandler::ResponseGiftUnit turns into CvPlayer::DoTurnReset
--- (CvTurnReset.cpp) on every client: units back where they started the turn,
+-- (Player:GetTurnResetFingerprint()), a request every other player's client confirms before the requester's client
+-- sends the go-ahead (CvTurnReset.cpp; UI/SnowveTurnResetLock.lua locks every screen meanwhile). Then
+-- CvPlayer::DoTurnReset on every client: units back where they started the turn,
 -- cities founded this turn back to settlers, tile work and chops undone, deals
 -- made this turn broken. Player:GetTurnResetBlocker() says why it can't be used
 -- now; the DLL checks it again when the message arrives. Hidden for observers,
@@ -723,6 +724,9 @@ local function UpdateTurnResetButton()
 	end
 	Controls.TurnResetButton:SetHide( false );
 	local iBlocker = pPlayer:GetTurnResetBlocker();
+	if pPlayer.IsTurnResetPending ~= nil and pPlayer:IsTurnResetPending() then
+		iBlocker = -1;	-- our reset is waiting to be confirmed
+	end
 	if iBlocker == g_iTurnResetBlocker then
 		return;
 	end
@@ -737,9 +741,9 @@ end
 
 Controls.TurnResetButton:RegisterCallback( Mouse.eLClick, function()
 	local pPlayer = Players[Game.GetActivePlayer()];
-	if pPlayer ~= nil and pPlayer:GetTurnResetBlocker() == 0 then
+	if pPlayer ~= nil and pPlayer:GetTurnResetBlocker() == 0 and not (pPlayer.IsTurnResetPending ~= nil and pPlayer:IsTurnResetPending()) then
 		-- CvPlayer::TURN_RESET_MESSAGE_BASE (-1000) minus a checksum of what the reset will undo, as this machine
-		-- sees it: a client that sees something else warns in chat that the game may have desynced
+		-- sees it: every other player's client checks it against its own before the reset goes ahead
 		Network.SendGiftUnit( -1, -1000 - pPlayer:GetTurnResetFingerprint() );
 	end
 end );

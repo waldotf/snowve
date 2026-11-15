@@ -708,21 +708,22 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		DLLUI->setDirty(GameData_DIRTY_BIT, true);
 	}
 	else
-	// -1000 and below -- the player reset their turn (the Reset Turn button, UI/MiniMapPanel.lua; CvTurnReset.cpp):
-	// unit ID CvPlayer::TURN_RESET_MESSAGE_BASE - the sender's GetTurnResetFingerprint. CvPlayer::DoTurnReset checks
-	// again here whether it is allowed. A client whose own fingerprint differs saw this turn differently from the
-	// sender (another player's message reached it in another order): it still goes ahead, but says so in chat, from
-	// that client, so everyone knows the game may have desynced and can reload. Snowve's players decide for themselves.
+	// Reset Turn, confirmed before it is applied (the Reset Turn button, UI/MiniMapPanel.lua; CvTurnReset.cpp):
+	// -1000 and below: ePlayer asks to reset, unit ID CvPlayer::TURN_RESET_MESSAGE_BASE - its GetTurnResetFingerprint.
+	// -100 to -100 - (2 * MAX_MAJOR_CIVS - 1): ePlayer answers the request of player (code / 2), mismatch if odd.
+	// -20: ePlayer's reset is confirmed, apply it. -21 / -22: ePlayer's reset is called off (mismatch / no answer).
 	if (iUnitID <= CvPlayer::TURN_RESET_MESSAGE_BASE) {
-		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
-		const int iSentFingerprint = CvPlayer::TURN_RESET_MESSAGE_BASE - iUnitID;
-		if (kPlayer.GetTurnResetFingerprint() != iSentFingerprint) {
-			gDLL->sendChat(GetLocalizedText("TXT_KEY_SNOWVE_TURN_RESET_MISMATCH", kPlayer.getName()), CHATTARGET_ALL, NO_PLAYER);
-		}
-		if (kPlayer.DoTurnReset()) {
-			DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SNOWVE_TURN_RESET_DONE", kPlayer.getName(), kPlayer.GetActionResetCount()).GetCString());
-			DLLUI->setDirty(GameData_DIRTY_BIT, true);
-		}
+		GET_PLAYER(ePlayer).OnTurnResetRequest(CvPlayer::TURN_RESET_MESSAGE_BASE - iUnitID);
+	}
+	else if (iUnitID <= CvPlayer::TURN_RESET_REPLY_MESSAGE_BASE && iUnitID > CvPlayer::TURN_RESET_REPLY_MESSAGE_BASE - 2 * MAX_MAJOR_CIVS) {
+		const int iReply = CvPlayer::TURN_RESET_REPLY_MESSAGE_BASE - iUnitID;
+		GET_PLAYER((PlayerTypes)(iReply / 2)).OnTurnResetReply(ePlayer, (iReply % 2) != 0);
+	}
+	else if (iUnitID == CvPlayer::TURN_RESET_COMMIT_MESSAGE) {
+		GET_PLAYER(ePlayer).OnTurnResetCommit();
+	}
+	else if (iUnitID == CvPlayer::TURN_RESET_CANCEL_MISMATCH_MESSAGE || iUnitID == CvPlayer::TURN_RESET_CANCEL_TIMEOUT_MESSAGE) {
+		GET_PLAYER(ePlayer).OnTurnResetCancel(iUnitID == CvPlayer::TURN_RESET_CANCEL_TIMEOUT_MESSAGE);
 	}
 	else
 	{

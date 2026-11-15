@@ -11,9 +11,16 @@
 	- tile work: progress taken off, finished improvements, roads and chopped features put back, chop
 	  production and food taken back from the city, build gold refunded, a Work Boat used up rebuilt
 	- deals made this turn: broken on both sides (CvGameDeals::DoCancelTurnResetDeals)
-	The button sends GetTurnResetFingerprint with the request; a client that works out a different one (its view of
-	the turn differs from the sender's: a message from another player reached it in another order) still applies the
-	reset but warns in chat that the game may have desynced.
+	The reset is confirmed before it is applied (OnTurnResetRequest and on, below). The button sends a request with
+	GetTurnResetFingerprint. Every client marks the reset pending, and UI/SnowveTurnResetLock.lua locks the screen
+	("<Player> is resetting their turn") so nobody moves while it settles. Every other connected human player's
+	client answers whether its own fingerprint matches; the requester's client waits for them all and sends one
+	COMMIT, or CANCEL when one differed (the views of the turn differ: another player's message reached a client in
+	another order) or not everyone answered within 15 seconds. COMMIT and CANCEL are the same message on every
+	client, so every client applies the reset, or none does. The lock is screen-only on purpose: refusing moves in
+	the DLL would itself desync, since a move can reach one client inside the window and another outside it. A move
+	sent just before the lock can still land on either side of COMMIT on different clients, so each client checks
+	its fingerprint again at COMMIT and warns in chat if it changed.
 	Everything else (gold spent elsewhere, production, research, promotions) stays.
 
 	Recording happens as the turn goes:
@@ -64,6 +71,17 @@
 // Depth of players' turn-start processing in progress (CvPlayer::setTurnActive -> doTurn, doTurnUnits). Not saved:
 // it only spans that call.
 static int s_iTurnResetTurnProcessingDepth = 0;
+
+// A requested reset waiting to be confirmed, per requesting player. Each client's own view, not saved and not
+// part of the game state: it only drives the replies, the lock screen and the requester's decision.
+struct TurnResetPending
+{
+	bool bPending;
+	int iFingerprint;					// the requester's, from the request
+	bool bDecided;						// the requester's client: COMMIT or CANCEL sent
+	bool abAwaiting[MAX_MAJOR_CIVS];	// the requester's client: players whose answer hasn't come
+};
+static TurnResetPending s_aTurnResetPending[MAX_MAJOR_CIVS];
 
 // How far from a new city its founding can claim tiles: the first ring, more from Colonialism and civ traits, and
 // New Zealand's Lua claims resources within 2. Only tiles the founding actually changed are kept.
@@ -226,6 +244,141 @@ void CvPlayer::RecordTurnResetTech()
 		return;
 	}
 	m_bTurnResetTech = true;
+}
+
+//	--------------------------------------------------------------------------------
+/// The request, on every client (this is the requester). The requester's client works out who must answer;
+/// every other human player's client answers whether its fingerprint for us matches the one sent.
+void CvPlayer::OnTurnResetRequest(int iFingerprint)
+{
+	if(GetID() < 0 || GetID() >= MAX_MAJOR_CIVS)
+	{
+		return;
+	}
+	CvGame& kGame = GC.getGame();
+	TurnResetPending& kPending = s_aTurnResetPending[GetID()];
+	kPending.bPending = true;
+	kPending.iFingerprint = iFingerprint;
+	kPending.bDecided = false;
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		kPending.abAwaiting[iI] = false;
+	}
+	DLLUI->setDirty(GameData_DIRTY_BIT, true);
+
+	const PlayerTypes eActive = kGame.getActivePlayer();
+	if(eActive == GetID())
+	{
+		// Everyone else who plays a civ and is connected must answer. Not a network game: nobody to ask.
+		bool bAwaiting = false;
+		if(kGame.isNetworkMultiPlayer())
+		{
+			for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+			{
+				const CvPlayer& kOther = GET_PLAYER((PlayerTypes)iI);
+				if(iI != GetID() && kOther.isAlive() && kOther.isHuman() && kOther.isConnected())
+				{
+					kPending.abAwaiting[iI] = true;
+					bAwaiting = true;
+				}
+			}
+		}
+		if(!bAwaiting)
+		{
+			kPending.bDecided = true;
+			gDLL->sendGiftUnit(NO_PLAYER, TURN_RESET_COMMIT_MESSAGE);
+		}
+	}
+	else if(eActive >= 0 && eActive < MAX_MAJOR_CIVS && GET_PLAYER(eActive).isAlive() && GET_PLAYER(eActive).isHuman())
+	{
+		const bool bMismatch = (GetTurnResetFingerprint() != iFingerprint);
+		gDLL->sendGiftUnit(NO_PLAYER, TURN_RESET_REPLY_MESSAGE_BASE - (GetID() * 2 + (bMismatch ? 1 : 0)));
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// eReplier's answer to our request, on every client; only the requester's client acts on it
+void CvPlayer::OnTurnResetReply(PlayerTypes eReplier, bool bMismatch)
+{
+	if(GetID() < 0 || GetID() >= MAX_MAJOR_CIVS || eReplier < 0 || eReplier >= MAX_MAJOR_CIVS)
+	{
+		return;
+	}
+	TurnResetPending& kPending = s_aTurnResetPending[GetID()];
+	if(!kPending.bPending || kPending.bDecided || GC.getGame().getActivePlayer() != GetID())
+	{
+		return;
+	}
+	if(bMismatch)
+	{
+		kPending.bDecided = true;
+		gDLL->sendGiftUnit(NO_PLAYER, TURN_RESET_CANCEL_MISMATCH_MESSAGE);
+		return;
+	}
+	kPending.abAwaiting[eReplier] = false;
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		if(kPending.abAwaiting[iI])
+		{
+			return;
+		}
+	}
+	kPending.bDecided = true;
+	gDLL->sendGiftUnit(NO_PLAYER, TURN_RESET_COMMIT_MESSAGE);
+}
+
+//	--------------------------------------------------------------------------------
+/// Everyone agreed: apply the reset, on every client. DoTurnReset checks again whether it is allowed. A client
+/// whose fingerprint changed since the request (a move sent just before the lock landed in between here) still
+/// applies it but says so in chat, so the players know to reload.
+void CvPlayer::OnTurnResetCommit()
+{
+	if(GetID() < 0 || GetID() >= MAX_MAJOR_CIVS || !s_aTurnResetPending[GetID()].bPending)
+	{
+		return;
+	}
+	TurnResetPending& kPending = s_aTurnResetPending[GetID()];
+	kPending.bPending = false;
+	if(GetTurnResetFingerprint() != kPending.iFingerprint)
+	{
+		gDLL->sendChat(GetLocalizedText("TXT_KEY_SNOWVE_TURN_RESET_MISMATCH", getName()), CHATTARGET_ALL, NO_PLAYER);
+	}
+	if(DoTurnReset())
+	{
+		DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SNOWVE_TURN_RESET_DONE", getName(), GetActionResetCount()).GetCString());
+	}
+	DLLUI->setDirty(GameData_DIRTY_BIT, true);
+}
+
+//	--------------------------------------------------------------------------------
+/// The request was called off, on every client: nothing changes, and the requester can try again
+void CvPlayer::OnTurnResetCancel(bool bTimeout)
+{
+	if(GetID() < 0 || GetID() >= MAX_MAJOR_CIVS || !s_aTurnResetPending[GetID()].bPending)
+	{
+		return;
+	}
+	s_aTurnResetPending[GetID()].bPending = false;
+	const char* szKey = bTimeout ? "TXT_KEY_SNOWVE_TURN_RESET_CANCELLED_TIMEOUT" : "TXT_KEY_SNOWVE_TURN_RESET_CANCELLED_MISMATCH";
+	DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText(szKey, getName()).GetCString());
+	DLLUI->setDirty(GameData_DIRTY_BIT, true);
+}
+
+//	--------------------------------------------------------------------------------
+/// Is a reset we requested waiting to be confirmed (as this client sees it)? UI/SnowveTurnResetLock.lua
+bool CvPlayer::IsTurnResetPending() const
+{
+	return GetID() >= 0 && GetID() < MAX_MAJOR_CIVS && s_aTurnResetPending[GetID()].bPending;
+}
+
+//	--------------------------------------------------------------------------------
+/// From uninit: forget a reset waiting to be confirmed, quietly
+void CvPlayer::ClearTurnResetPending()
+{
+	if(GetID() >= 0 && GetID() < MAX_MAJOR_CIVS)
+	{
+		s_aTurnResetPending[GetID()].bPending = false;
+	}
 }
 
 //	--------------------------------------------------------------------------------

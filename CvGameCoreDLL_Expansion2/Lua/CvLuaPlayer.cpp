@@ -1012,6 +1012,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(AddReplayOpenedDemographics);
 	Method(GetTurnResetBlocker);
 	Method(GetTurnResetFingerprint);
+	Method(IsTurnResetPending);
 
 
 }
@@ -11125,5 +11126,13 @@ int CvLuaPlayer::lGetTurnResetFingerprint(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	lua_pushinteger(L, pkPlayer->GetTurnResetFingerprint());
+	return 1;
+}
+//------------------------------------------------------------------------------
+//bool IsTurnResetPending(); a reset this player asked for is waiting to be confirmed (UI/SnowveTurnResetLock.lua)
+int CvLuaPlayer::lIsTurnResetPending(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	lua_pushboolean(L, pkPlayer->IsTurnResetPending());
 	return 1;
 }
