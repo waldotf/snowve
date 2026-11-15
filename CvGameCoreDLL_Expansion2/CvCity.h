@@ -389,6 +389,7 @@ public:
 	int GetEmpireSizeYieldPenalty(YieldTypes eIndex) const;
 	int GetUniversityScienceCostModifier(YieldTypes eIndex) const;
 	void DoGoldSpentTraitYields(int iGoldSpent);
+	void UndoGoldSpentTraitYields(int iGoldRefunded);
 	bool IsTouchingForeignBorder() const;
 	bool IsTouchingOwnCityBorder() const;
 	void UpdateBorderFlags();

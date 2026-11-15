@@ -9123,6 +9123,52 @@ void CvCity::DoGoldSpentTraitYields(int iGoldSpent)
 }
 
 //	--------------------------------------------------------------------------------
+/// Takes back iGoldRefunded of what DoGoldSpentTraitYields counted (Reset Turn refunding a purchase). The city's
+/// state is just its total invested, payouts * 100 + what's left on the counter, so take the refund off that total
+/// and split it again: exact whatever else was spent here before or since, and payouts it bought are taken back.
+void CvCity::UndoGoldSpentTraitYields(int iGoldRefunded)
+{
+	VALIDATE_OBJECT
+	CvPlayerTraits* pTraits = GET_PLAYER(getOwner()).GetPlayerTraits();
+	if(iGoldRefunded <= 0 || !pTraits->IsAnyGoldSpentYieldChange())
+	{
+		return;
+	}
+	const int iGoldPerPayout = 100;	// as in DoGoldSpentTraitYields
+
+	// Payouts so far, read back from any yield the trait raises
+	int iPayouts = 0;
+	for(int iYieldLoop = 0; iYieldLoop < NUM_YIELD_TYPES; iYieldLoop++)
+	{
+		const int iChange = pTraits->GetGoldSpentYieldChange((YieldTypes)iYieldLoop);
+		if(iChange != 0)
+		{
+			iPayouts = m_aiGoldSpentTraitYield[iYieldLoop] / iChange;
+			break;
+		}
+	}
+
+	int iTotal = iPayouts * iGoldPerPayout + m_iGoldSpentTowardsTraitYields - iGoldRefunded;
+	if(iTotal < 0)
+	{
+		iTotal = 0;
+	}
+	const int iNewPayouts = iTotal / iGoldPerPayout;
+	m_iGoldSpentTowardsTraitYields = iTotal - iNewPayouts * iGoldPerPayout;
+	if(iNewPayouts != iPayouts)
+	{
+		for(int iYieldLoop = 0; iYieldLoop < NUM_YIELD_TYPES; iYieldLoop++)
+		{
+			m_aiGoldSpentTraitYield[iYieldLoop] += pTraits->GetGoldSpentYieldChange((YieldTypes)iYieldLoop) * (iNewPayouts - iPayouts);
+		}
+		if(getOwner() == GC.getGame().getActivePlayer())
+		{
+			GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
 /// Whose territory do this city's own borders run up against? (Quebec)
 void CvCity::UpdateBorderFlags()
 {
@@ -12997,7 +13043,7 @@ void CvCity::BuyPlot(int iPlotX, int iPlotY)
 	thisPlayer.GetTreasury()->ChangeGold(-iCost);
 	thisPlayer.ChangeGoldSpentBuys(iCost);
 	thisPlayer.ChangeNumPlotsBought(1);
-	thisPlayer.RecordTurnResetCityPurchase(*this);	// a city founded this turn can no longer be undone
+	thisPlayer.RecordTurnResetPlotBuy(*this, *pPlot, iCost);	// before DoAcquirePlot: Reset Turn gives the tile back and refunds it
 
 	// See if there's anyone else nearby that could get upset by this action
 	CvCity* pNearbyCity;

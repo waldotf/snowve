@@ -423,7 +423,8 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   cities founded, first city, the "free X in your first N cities" counts, Great General/Admiral totals. Units
   created during the founding are removed on reset: Honor's opener gives each city founded by turn 80 a building
   with a free Great General (`Exploration1_Colonialism.lua`), which would otherwise repeat on every re-found.
-  Buying anything in the new city (gold, faith, tiles) blocks the reset (`TURN_RESET_CITY_PURCHASE`).
+  Buying a unit or building in the new city (gold or faith) blocks the reset (`TURN_RESET_CITY_PURCHASE`); a tile
+  bought there is undone like any other (below).
 - **Tile work** (`CvUnit::build`): progress goes on the tile when the order is given, so the tile (improvement,
   pillage state, road, feature, resource, all build progress) is recorded first; chop production/food
   (`CvPlot::changeBuildProgress`), build gold (`CvUnitMission`) and the improvements-built count are taken back.
@@ -438,6 +439,15 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
 - **Deals** (`CvGameDeals::DoCancelTurnResetDeals`): every deal the player made this game turn, either side.
   Lasting items end as on cancellation; lump-sum gold, the deal's gold costs, embassies and friendship are
   handed back. A deal with a city, peace, third-party war/peace or votes blocks the reset (`TURN_RESET_DEAL_LOCKED`).
+- **Tiles bought with gold** (`CvCity::BuyPlot` -> `RecordTurnResetPlotBuy`, before `DoAcquirePlot`): the tile is
+  recorded with `bRestoreOwner` so it goes back to its old owner, and `m_aiTurnResetPlotBuys` keeps (city ID, gold)
+  pairs (saved with the player). The reset refunds the gold and takes back `NumPlotsBought` (it raises the price of
+  every later tile), `GoldSpentBuys` (replay graph) and the city's Quebec gold-invested count
+  (`CvCity::UndoGoldSpentTraitYields`, the exact inverse of `DoGoldSpentTraitYields`: total = payouts * 100 + counter),
+  updates each city's cheapest next tile, and fires
+  `CityBoughtPlot` again for each city that bought: Finland's allied-neighbour bonus recounts from the city's tiles,
+  and its `PlayerDoTurn` recount only comes after cities are processed. So **`CityBoughtPlot` listeners must
+  recount, not grant something per purchase.** Unit and building purchases are not undone.
 - **Refused** when a tile a unit started on now holds another team's unit or city (`TURN_RESET_TILE_TAKEN`).
 - **Refused** once the player has pressed End Turn in a network game (`gDLL->HasReceivedTurnComplete`,
   `TURN_RESET_TURN_OVER`; cancelling End Turn allows it again). Otherwise a reset sent then could reach some clients

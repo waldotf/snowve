@@ -7,6 +7,7 @@
 	- cities founded: destroyed, and the settler (or whatever founded it) rebuilt on its start tile
 	- trade routes sent: cancelled, and the caravan or cargo ship rebuilt unsent on its start tile; one moved to a
 	  new home city goes back to where it started the turn
+	- tiles bought with gold: back to their old owner, the gold refunded and the next tile's price back down
 	- tile work: progress taken off, finished improvements, roads and chopped features put back, chop
 	  production and food taken back from the city, build gold refunded, a Work Boat used up rebuilt
 	- deals made this turn: broken on both sides (CvGameDeals::DoCancelTurnResetDeals)
@@ -22,7 +23,8 @@
 	  uses up, EndTurnResetBuild; CvPlot::changeBuildProgress -> RecordTurnResetChop; the build mission's
 	  gold cost -> RecordTurnResetGoldSpent
 	- CvPlayer::initUnit while founding -> RecordTurnResetUnitCreated (free units: Honor's Great General)
-	- CvCity::Purchase / BuyPlot -> RecordTurnResetCityPurchase (a city with purchases can't be undone)
+	- CvCity::Purchase -> RecordTurnResetCityPurchase (a city with unit or building purchases can't be undone)
+	- CvCity::BuyPlot -> RecordTurnResetPlotBuy, before the tile changes hands
 	- CvUnit::makeTradeRoute -> RecordUnitConsumed, the route, RecordTurnResetTradeRoute;
 	  CvUnit::changeTradeUnitHomeCity -> RecordUnitTurnStart (it teleports rather than moves)
 	- CvUnit::kill -> RecordTurnResetUnitKilled: a Great Person used up during the turn (planted, bulbed, trade
@@ -71,6 +73,7 @@ bool CvPlayer::PrepareTurnReset()
 		m_aTurnResetChops.clear();
 		m_aiTurnResetCreatedUnits.clear();
 		m_aiTurnResetTradeRoutes.clear();
+		m_aiTurnResetPlotBuys.clear();
 		m_iTurnResetGold = 0;
 		m_iTurnResetImprovementsBuilt = 0;
 		m_bTurnResetGreatPersonUsed = false;
@@ -474,6 +477,19 @@ void CvPlayer::RecordTurnResetCityPurchase(const CvCity& kCity)
 }
 
 //	--------------------------------------------------------------------------------
+/// kCity is about to buy kPlot for iGold: the tile as it is now (its owner is put back) and what was paid
+void CvPlayer::RecordTurnResetPlotBuy(const CvCity& kCity, const CvPlot& kPlot, int iGold)
+{
+	if(kCity.getOwner() != GetID() || !PrepareTurnReset())
+	{
+		return;
+	}
+	RecordPlotTurnStart(kPlot, /*bRestoreOwner*/ true);
+	m_aiTurnResetPlotBuys.push_back(kCity.GetID());
+	m_aiTurnResetPlotBuys.push_back(iGold);
+}
+
+//	--------------------------------------------------------------------------------
 /// Why this player can't reset their turn now (TURN_RESET_OK if they can). The UI greys the button out with the
 /// matching tooltip; DoTurnReset checks again on every client when the message arrives.
 int CvPlayer::GetTurnResetBlocker() const
@@ -510,7 +526,7 @@ int CvPlayer::GetTurnResetBlocker() const
 	const bool bDeals = (pDeals != NULL && pDeals->HasTurnResetDeal(GetID()));
 	const bool bRecorded = (m_iTurnResetTurn == kGame.getGameTurn()) &&
 	                       (!m_aTurnResetUnits.empty() || !m_aTurnResetPlots.empty() || !m_aTurnResetCities.empty() ||
-	                        !m_aTurnResetChops.empty() || m_iTurnResetGold > 0);
+	                        !m_aTurnResetChops.empty() || !m_aiTurnResetPlotBuys.empty() || m_iTurnResetGold > 0);
 	if(!bDeals && !bRecorded)
 	{
 		return TURN_RESET_NOTHING_TO_RESET;
@@ -618,6 +634,10 @@ int CvPlayer::GetTurnResetFingerprint() const
 		for(unsigned int ui = 0; ui < m_aiTurnResetTradeRoutes.size(); ui++)
 		{
 			uiHash = TurnResetHash(uiHash, m_aiTurnResetTradeRoutes[ui]);
+		}
+		for(unsigned int ui = 0; ui < m_aiTurnResetPlotBuys.size(); ui++)
+		{
+			uiHash = TurnResetHash(uiHash, m_aiTurnResetPlotBuys[ui]);
 		}
 		uiHash = TurnResetHash(uiHash, m_iTurnResetGold);
 	}
@@ -777,6 +797,53 @@ bool CvPlayer::DoTurnReset()
 
 		GetTreasury()->ChangeGold(m_iTurnResetGold);
 		changeTotalImprovementsBuilt(-m_iTurnResetImprovementsBuilt);
+
+		// Tiles bought with gold went back to their old owner with the other tiles above (bRestoreOwner). Now the gold
+		// and the buy counters: NumPlotsBought raises the price of every later tile, GoldSpentBuys is a replay graph, and
+		// the city's gold-invested count for Quebec's trait (each 100 spent there is +1 Culture/Gold for good).
+		std::vector<int> aiBuyCities;
+		for(unsigned int ui = 0; ui + 1 < m_aiTurnResetPlotBuys.size(); ui += 2)
+		{
+			const int iGold = m_aiTurnResetPlotBuys[ui + 1];
+			GetTreasury()->ChangeGold(iGold);
+			ChangeGoldSpentBuys(-iGold);
+			ChangeNumPlotsBought(-1);
+			CvCity* pBuyCity = getCity(m_aiTurnResetPlotBuys[ui]);
+			if(pBuyCity != NULL)
+			{
+				pBuyCity->UndoGoldSpentTraitYields(iGold);
+			}
+			if(std::find(aiBuyCities.begin(), aiBuyCities.end(), m_aiTurnResetPlotBuys[ui]) == aiBuyCities.end())
+			{
+				aiBuyCities.push_back(m_aiTurnResetPlotBuys[ui]);
+			}
+		}
+		// Each city that bought (a city founded this turn is gone already): its cheapest next tile, and CityBoughtPlot
+		// again so Lua that works out a bonus from the city's tiles (Finland's allied neighbours) counts them as they
+		// are now. Its PlayerDoTurn recount only comes after the cities are processed at the end of the turn.
+		// Listeners must recount rather than grant something per purchase.
+		ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+		for(unsigned int ui = 0; ui < aiBuyCities.size(); ui++)
+		{
+			CvCity* pCity = getCity(aiBuyCities[ui]);
+			if(pCity == NULL)
+			{
+				continue;
+			}
+			pCity->DoUpdateCheapestPlotInfluence();
+			if(pkScriptSystem)
+			{
+				CvLuaArgsHandle args;
+				args->Push(GetID());
+				args->Push(pCity->GetID());
+				args->Push(pCity->getX());
+				args->Push(pCity->getY());
+				args->Push(true);	// bGold
+				args->Push(false);	// bFaith/bCulture
+				bool bResult;
+				LuaSupport::CallHook(pkScriptSystem, "CityBoughtPlot", args.get(), bResult);
+			}
+		}
 
 		// Units: back to where they started; units used up are rebuilt there
 		for(unsigned int ui = 0; ui < m_aTurnResetUnits.size(); ui++)
@@ -963,6 +1030,13 @@ void CvPlayer::ReadTurnReset(FDataStream& kStream)
 	{
 		kStream >> m_aiTurnResetTradeRoutes[iI];
 	}
+
+	kStream >> iCount;
+	m_aiTurnResetPlotBuys.resize(iCount);
+	for(int iI = 0; iI < iCount; iI++)
+	{
+		kStream >> m_aiTurnResetPlotBuys[iI];
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -1057,6 +1131,12 @@ void CvPlayer::WriteTurnReset(FDataStream& kStream) const
 	for(unsigned int ui = 0; ui < m_aiTurnResetTradeRoutes.size(); ui++)
 	{
 		kStream << m_aiTurnResetTradeRoutes[ui];
+	}
+
+	kStream << (int)m_aiTurnResetPlotBuys.size();
+	for(unsigned int ui = 0; ui < m_aiTurnResetPlotBuys.size(); ui++)
+	{
+		kStream << m_aiTurnResetPlotBuys[ui];
 	}
 }
 

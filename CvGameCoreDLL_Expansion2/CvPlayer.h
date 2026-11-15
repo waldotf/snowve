@@ -334,7 +334,7 @@ public:
 		TURN_RESET_TURN_OVER = 3,		// turn not active, or End Turn pressed (network games)
 		TURN_RESET_NOTHING_TO_RESET = 4,
 		TURN_RESET_TILE_TAKEN = 5,		// another team's unit or city is on a tile one of our units started on
-		TURN_RESET_CITY_PURCHASE = 6,	// gold or faith was spent in a city founded this turn
+		TURN_RESET_CITY_PURCHASE = 6,	// a unit or building was bought (gold or faith) in a city founded this turn
 		TURN_RESET_DEAL_LOCKED = 7,		// a deal made this turn has a city, peace, war or a vote in it
 		TURN_RESET_DISABLED = 8,		// the lobby turned the Reset Turn option off
 		TURN_RESET_GREAT_PERSON = 9,	// a Great Person was used up this turn (planted, bulbed, ...)
@@ -360,6 +360,7 @@ public:
 	void EndTurnResetFound(const CvUnit& kUnit);
 	void RecordTurnResetUnitCreated(const CvUnit& kUnit);
 	void RecordTurnResetCityPurchase(const CvCity& kCity);
+	void RecordTurnResetPlotBuy(const CvCity& kCity, const CvPlot& kPlot, int iGold);
 	int GetTurnResetBlocker() const;
 	int GetTurnResetFingerprint() const;
 	bool DoTurnReset();
@@ -1936,8 +1937,8 @@ protected:
 		CvString strName;
 		std::vector<int> aiPromotions;
 	};
-	// A tile as it was before tile work or a founding changed it. The owner is only put back for tiles a founding
-	// claimed (bRestoreOwner): tile work never changes owners, and a tile bought later this turn should stay bought.
+	// A tile as it was before tile work, a founding or a gold purchase changed it. The owner is only put back for
+	// tiles a founding claimed or that were bought (bRestoreOwner): tile work never changes owners.
 	struct TurnResetPlot
 	{
 		int iPlotIndex;
@@ -1981,6 +1982,7 @@ protected:
 	std::vector<TurnResetChop> m_aTurnResetChops;
 	std::vector<int> m_aiTurnResetCreatedUnits;		// units that appeared while a city was being founded
 	std::vector<int> m_aiTurnResetTradeRoutes;		// trade routes sent this turn: (route ID, caravan's unit ID) pairs
+	std::vector<int> m_aiTurnResetPlotBuys;			// tiles bought with gold this turn: (city ID, gold paid) pairs
 	int m_iTurnResetGold;							// gold paid for tile work
 	int m_iTurnResetImprovementsBuilt;				// changeTotalImprovementsBuilt calls from tile work
 	int m_iActionResetCount;						// Reset Turn uses this game, kept across turns
