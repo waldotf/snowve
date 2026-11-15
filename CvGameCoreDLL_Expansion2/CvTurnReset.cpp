@@ -783,7 +783,9 @@ int CvPlayer::GetTurnResetBlocker() const
 		}
 	}
 
-	// a tile a unit started on may hold another team's unit or city now
+	// a tile a unit started on may hold another player's unit or city now. Any other player, teammates too: one unit
+	// per tile counts every other civ's unit (CvPlot::getNumFriendlyUnitsOfType), so putting ours back would stack
+	// two civs' units (a teammate moved onto the tile, or onto it with a unit we gifted them).
 	CvMap& kMap = GC.getMap();
 	for(unsigned int ui = 0; ui < m_aTurnResetUnits.size(); ui++)
 	{
@@ -801,14 +803,14 @@ int CvPlayer::GetTurnResetBlocker() const
 				continue;
 			}
 		}
-		if(pPlot->isCity() && pPlot->getPlotCity()->getTeam() != getTeam())
+		if(pPlot->isCity() && pPlot->getPlotCity()->getOwner() != GetID())
 		{
 			return TURN_RESET_TILE_TAKEN;
 		}
 		for(int iI = 0; iI < pPlot->getNumUnits(); iI++)
 		{
 			const CvUnit* pLoopUnit = pPlot->getUnitByIndex(iI);
-			if(pLoopUnit != NULL && pLoopUnit->getTeam() != getTeam())
+			if(pLoopUnit != NULL && pLoopUnit->getOwner() != GetID())
 			{
 				return TURN_RESET_TILE_TAKEN;
 			}

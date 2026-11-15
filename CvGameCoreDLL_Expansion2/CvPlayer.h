@@ -333,7 +333,7 @@ public:
 		TURN_RESET_AT_WAR = 2,			// at war with a civ or city-state (barbarians don't count)
 		TURN_RESET_TURN_OVER = 3,		// turn not active, or End Turn pressed (network games)
 		TURN_RESET_NOTHING_TO_RESET = 4,
-		TURN_RESET_TILE_TAKEN = 5,		// another team's unit or city is on a tile one of our units started on
+		TURN_RESET_TILE_TAKEN = 5,		// another player's (teammates too) unit or city is on a tile one of our units started on
 		TURN_RESET_CITY_PURCHASE = 6,	// a unit or building was bought (gold or faith) in a city founded this turn
 		TURN_RESET_DEAL_LOCKED = 7,		// a deal made this turn has a city, peace, war or a vote in it
 		TURN_RESET_DISABLED = 8,		// the lobby turned the Reset Turn option off

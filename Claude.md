@@ -460,7 +460,9 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   `CityBoughtPlot` again for each city that bought: Finland's allied-neighbour bonus recounts from the city's tiles,
   and its `PlayerDoTurn` recount only comes after cities are processed. So **`CityBoughtPlot` listeners must
   recount, not grant something per purchase.** Unit and building purchases are not undone.
-- **Refused** when a tile a unit started on now holds another team's unit or city (`TURN_RESET_TILE_TAKEN`).
+- **Refused** when a tile a unit started on now holds another player's unit or city, teammates included
+  (`TURN_RESET_TILE_TAKEN`): one unit per tile counts every other civ's unit, so a teammate who moved onto the tile
+  (for one, with a unit we gifted them) would otherwise end up stacked with ours.
 - **Refused** once the player has pressed End Turn in a network game (`gDLL->HasReceivedTurnComplete`,
   `TURN_RESET_TURN_OVER`; cancelling End Turn allows it again). Otherwise a reset sent then could reach some clients
   before the turn rolls and others after, and be applied on only some. `UI/MiniMapPanel.lua` refreshes the button on
