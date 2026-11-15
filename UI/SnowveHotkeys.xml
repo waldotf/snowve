@@ -54,6 +54,29 @@
 		</Grid>
 	</Box>
 
+	<!-- Clash warning: the key is already used by other actions (text set from Lua). Taller than the reset popup,
+	     which has only about 50px for its text: this one lists up to 6 action names. -->
+	<Box ID="ClashPopup" Color="Black.128" Size="Full.Full" Hidden="1" ConsumeMouseOver="1" >
+		<Grid Size="460,420" Anchor="C,C" Padding="0,20" Style="Grid9DetailFive140" Hidden="0" >
+
+			<!-- Side treatments -->
+			<Box Style="PopupLeftSideTreatment"/>
+			<Box Style="PopupRightSideTreatment"/>
+			<Box Style="PopupNotificationTopTreatment"/>
+
+			<Label ID="ClashText" Anchor="C,T" Offset="0,74" WrapWidth="380" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+
+			<Stack Anchor="C,B" Offset="0,80" Padding="24" StackGrowth="Bottom" >
+				<GridButton ID="ClashYes" Style="SmallButton" Size="250,36" Anchor="C,T" Hidden="0">
+					<Label Anchor="C,C" Offset="0,0" String="TXT_KEY_SNOWVE_HOTKEYS_CLASH_YES" ColorSet="Beige_Black" Font="TwCenMT22" FontStyle="Shadow" />
+				</GridButton>
+				<GridButton ID="ClashNo" Style="SmallButton" Size="250,36" Anchor="C,T" Hidden="0">
+					<Label Anchor="C,C" Offset="0,0" String="TXT_KEY_SNOWVE_HOTKEYS_NO" ColorSet="Beige_Black" Font="TwCenMT22" FontStyle="Shadow" />
+				</GridButton>
+			</Stack>
+		</Grid>
+	</Box>
+
 	<!-- One action: key box, edit buttons, icon and name -->
 	<Instance Name="KeyEntry" >
 		<Container ID="Root" Anchor="L,T" Size="200,34" Offset="-30,0" ConsumeMouse="1" Hidden="0">

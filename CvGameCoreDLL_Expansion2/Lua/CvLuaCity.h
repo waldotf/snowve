@@ -325,6 +325,9 @@ protected:
 	static int lSetOccupied(lua_State* L);
 
 	static int lIsPuppet(lua_State* L);
+	static int lIsSkirmAutoTrainPromotionAllowed(lua_State* L);
+	static int lIsSkirmAutoTrainPromotionAllowedForUnitCombat(lua_State* L);
+	static int lGetSkirmAutoPromotionWishlists(lua_State* L);
 	static int lSetPuppet(lua_State* L);
 
 	static int lGetHappinessFromBuildings(lua_State* L);
@@ -379,6 +382,7 @@ protected:
 	static int lGetGoldSpentTraitYield(lua_State* L);
 	static int lGetRoadConnectionTraitYield(lua_State* L);
 	static int lGetReligionTraitYield(lua_State* L);
+	static int lGetCapitalBuildingTraitModifier(lua_State* L);
 	static int lChangeBaseYieldRateFromReligion(lua_State* L);
 
 	static int lGetYieldPerPopTimes100(lua_State* L);

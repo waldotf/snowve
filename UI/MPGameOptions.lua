@@ -7,6 +7,41 @@ g_GameOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot
 g_DropDownOptionsManager = InstanceManager:new("DropDownOptionInstance", "DropDownOptionRoot", Controls.DropDownOptionsStack);
 g_VictoryCondtionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.VictoryConditionsStack);
 g_DLCAllowedManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.DLCAllowedStack);
+-- Map Settings section: the map script's checkbox options (its dropdowns go in DropDownOptionsStack, which
+-- now holds only map settings; game speed, era, turn mode and beliefs are in GameSettingsStack)
+g_MapCheckOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.MapCheckOptionsStack);
+-- Game options by category, each under its own heading: Turns (TurnOptionsStack), Rules
+-- (GameOptionsStack), Visibility (VisibilityOptionsStack) and AI Settings
+-- (SnowveAIOptionsStack, collapsed until its heading is clicked). The rows with a number
+-- box (max turns, turn timer, Reset Turn, science cost, hidden scores) sit above their
+-- category's checkboxes in the XML. An option g_SnowveOptionCategories doesn't list goes
+-- under Rules. Where an option is shown is all this changes; its value, default and
+-- summary line are the same.
+g_TurnOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.TurnOptionsStack);
+g_VisibilityOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.VisibilityOptionsStack);
+g_SnowveAIOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.SnowveAIOptionsStack);
+
+local g_SnowveOptionCategories = {
+	GAMEOPTION_PITBOSS = "Turns",
+	GAMEOPTION_RELATIVE_TURN_TIMER = "Turns",
+	GAMEOPTION_SIMULTANEOUS_PLAYER_TURN_ACTIVATION_ORDER_RANDOMIZED = "Turns",
+	GAMEOPTION_DEALS_END_AFTER_TURN = "Turns",
+	GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN = "Turns",
+
+	GAMEOPTION_REVEAL_SIDES = "Visibility",
+	GAMEOPTION_STRAT_REVEAL = "Visibility",
+	GAMEOPTION_TWEAKED_SCORING = "Visibility",
+	GAMEOPTION_HIGH_CONTRAST_CIV_COLORS = "Visibility",
+
+	GAMEOPTION_AI_GIMP_NO_RELIGION_SPREAD = "AI",
+	GAMEOPTION_AI_GIMP_NO_MINOR_RELIGION_SPREAD = "AI",
+	GAMEOPTION_AI_GIMP_NO_WORLD_WONDER = "AI",
+	GAMEOPTION_AI_GIMP_ALWAYS_WHITE_PEACE = "AI",
+	GAMEOPTION_AI_GIMP_NO_BUILDING_SETTLERS = "AI",
+	GAMEOPTION_AI_NO_VOTE = "AI",
+	GAMEOPTION_AI_HANDICAP_START = "AI",
+};
+local g_iSnowveAIOptionCount = 0;	-- shown under AI Settings by the last RefreshGameOptions
 
 
 -- Global Variables
@@ -217,9 +252,10 @@ function RefreshMapTypeDisplay()
 					foundMapEntry = g_MapEntries[1];
 				end
 				
-				-- See if the continents is available though, that one is a better default
+				-- Snowve: prefer the default map (Weevee, then Continents; MPGameDefaults.lua)
+				local defaultFileName = GetSnowveDefaultMapScript();
 				for i, mapEntry in ipairs(g_MapEntries) do
-					if(string.find(Locale.ToLower(mapEntry.FileName), "continents") ~= nil) then
+					if(mapEntry.FileName == defaultFileName) then
 						foundMapEntry = mapEntry;
 						break;
 					end
@@ -980,6 +1016,167 @@ function OnHideScoresChecked()
 end
 Controls.HideScoresCheck:RegisterCallback( Mouse.eLClick, OnHideScoresChecked );
 
+-------------------------------------------------
+-- Reset Turn: checkbox + the last turn the button works on (CvTurnReset.cpp).
+-- The checkbox is GAMEOPTION_RESET_TURN_BUTTON, on by default (its GameOptions
+-- row, which PreGame.GetGameOption falls back to while it is unset). The turn
+-- is the integer option GAMEOPTION_RESET_TURN_LIMIT, which has no row: until it
+-- is set it reads nil here and 50 in the DLL (CvGame::GetTurnResetLastTurnOption).
+-- 0 means turn 0 only. Same prefix caveat as GAMEOPTION_SCORE_REVEAL_TURN above.
+-- At war the button never works, whatever is set here.
+-------------------------------------------------
+local DEFAULT_RESET_TURN_LIMIT = 50;
+
+function GetResetTurnLimitOption()
+	local iTurn = PreGame.GetGameOption("GAMEOPTION_RESET_TURN_LIMIT");
+	if(iTurn == nil or iTurn < 0) then
+		iTurn = DEFAULT_RESET_TURN_LIMIT;
+	end
+	return iTurn;
+end
+
+function IsResetTurnOption()
+	local iValue = PreGame.GetGameOption("GAMEOPTION_RESET_TURN_BUTTON");
+	return iValue == nil or iValue == 1;
+end
+
+function RefreshResetTurnOption()
+	local bOn = IsResetTurnOption();
+	Controls.ResetTurnCheck:SetCheck( bOn );
+	Controls.ResetTurnCheck:SetDisabled( not CanEditGameOptions() );
+	Controls.ResetTurnEditbox:SetHide( not bOn );
+	Controls.ResetTurnEdit:SetText( GetResetTurnLimitOption() );
+	Controls.ResetTurnStack:CalculateSize();
+	Controls.ResetTurnStack:ReprocessAnchoring();
+end
+
+function OnResetTurnChecked()
+	if(CanEditGameOptions()) then
+		PreGame.SetGameOption("GAMEOPTION_RESET_TURN_BUTTON", Controls.ResetTurnCheck:IsChecked());
+		SendGameOptionChanged();
+	end
+	RefreshResetTurnOption();
+end
+Controls.ResetTurnCheck:RegisterCallback( Mouse.eLClick, OnResetTurnChecked );
+
+-- An empty box changes nothing.
+function OnResetTurnEditBoxChange()
+	if(not CanEditGameOptions()) then
+		return;
+	end
+	local iTurn = tonumber( Controls.ResetTurnEdit:GetText() );
+	if(iTurn ~= nil and iTurn >= 0) then
+		PreGame.SetGameOption("GAMEOPTION_RESET_TURN_LIMIT", iTurn);
+		SendGameOptionChanged();
+	end
+end
+Controls.ResetTurnEdit:RegisterCallback( OnResetTurnEditBoxChange )
+
+-------------------------------------------------
+-- Science cost (Rules section), exactly one of the two checkboxes, read by the DLL in
+-- CvGame::IsUniversityScienceCostOption and GetScienceCostFreeCitiesOption:
+-- - City Science Cost (GAMEOPTION_UNIVERSITY_SCIENCE_COST off, the default): every
+--   city loses 1% Science for each city beyond the number in the box,
+--   GAMEOPTION_SCIENCE_COST_CITIES (default 7); Universities give +(35 - it)%.
+-- - University Science Cost (GAMEOPTION_UNIVERSITY_SCIENCE_COST on): Universities
+--   give +33% Science, less 1% for each city.
+-- GAMEOPTION_SCIENCE_COST_CITIES is an integer with no GameOptions row (that
+-- table's Default is a boolean), so until it is set it reads nil here and
+-- SCIENCE_PENALTY_FREE_CITIES in the DLL. Same prefix caveat as
+-- GAMEOPTION_SCORE_REVEAL_TURN above.
+-------------------------------------------------
+local DEFAULT_SCIENCE_COST_CITIES = 7;
+-- AI Settings and DLC Allowed: collapsed until their header is clicked (not remembered: each screen opens
+-- them collapsed).
+local g_bSnowveAIExpanded = false;
+local g_bSnowveDLCExpanded = false;
+
+function GetScienceCostCitiesOption()
+	local iCities = PreGame.GetGameOption("GAMEOPTION_SCIENCE_COST_CITIES");
+	if(iCities == nil or iCities < 0) then
+		iCities = DEFAULT_SCIENCE_COST_CITIES;
+	end
+	return iCities;
+end
+
+function IsUniversityScienceCostOption()
+	return PreGame.GetGameOption("GAMEOPTION_UNIVERSITY_SCIENCE_COST") == 1;
+end
+
+function RefreshSnowveOptionSections()
+	local bCanEdit = CanEditGameOptions();
+	local bUniversity = IsUniversityScienceCostOption();
+
+	local sign = g_bSnowveAIExpanded and "- " or "+ ";
+	Controls.SnowveAIOptionsButton:SetText( sign .. Locale.ConvertTextKey("TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS") );
+	local dlcSign = g_bSnowveDLCExpanded and "- " or "+ ";
+	Controls.SnowveDLCButton:SetText( dlcSign .. Locale.ConvertTextKey("TXT_KEY_DLC_ALLOWED") );
+	Controls.DLCAllowedStack:SetHide( not g_bSnowveDLCExpanded );
+
+	Controls.CityScienceCostCheck:SetCheck( not bUniversity );
+	Controls.CityScienceCostCheck:SetDisabled( not bCanEdit );
+	Controls.UniversityScienceCostCheck:SetCheck( bUniversity );
+	Controls.UniversityScienceCostCheck:SetDisabled( not bCanEdit );
+	Controls.ScienceCostCitiesEditbox:SetHide( bUniversity );
+	Controls.ScienceCostCitiesEdit:SetText( GetScienceCostCitiesOption() );
+
+	Controls.CityScienceCostStack:CalculateSize();
+	Controls.CityScienceCostStack:ReprocessAnchoring();
+	Controls.TurnOptionsStack:CalculateSize();
+	Controls.TurnOptionsStack:ReprocessAnchoring();
+	Controls.VisibilityOptionsStack:CalculateSize();
+	Controls.VisibilityOptionsStack:ReprocessAnchoring();
+	-- No heading over an empty list (a hot seat game shows only single player options).
+	Controls.SnowveAIOptionsHeader:SetHide( g_iSnowveAIOptionCount == 0 );
+	Controls.SnowveAIOptionsStack:SetHide( g_iSnowveAIOptionCount == 0 or not g_bSnowveAIExpanded );
+	Controls.SnowveAIOptionsStack:CalculateSize();
+	Controls.SnowveAIOptionsStack:ReprocessAnchoring();
+end
+
+function OnSnowveAIOptionsButton()
+	g_bSnowveAIExpanded = not g_bSnowveAIExpanded;
+	RefreshSnowveOptionSections();
+	Controls.GameOptionsFullStack:CalculateSize();
+	Controls.GameOptionsFullStack:ReprocessAnchoring();
+	Controls.OptionsScrollPanel:CalculateInternalSize();
+end
+Controls.SnowveAIOptionsButton:RegisterCallback( Mouse.eLClick, OnSnowveAIOptionsButton );
+
+function OnSnowveDLCButton()
+	g_bSnowveDLCExpanded = not g_bSnowveDLCExpanded;
+	RefreshSnowveOptionSections();
+	Controls.DLCAllowedStack:CalculateSize();
+	Controls.DLCAllowedStack:ReprocessAnchoring();
+	Controls.GameOptionsFullStack:CalculateSize();
+	Controls.GameOptionsFullStack:ReprocessAnchoring();
+	Controls.OptionsScrollPanel:CalculateInternalSize();
+end
+Controls.SnowveDLCButton:RegisterCallback( Mouse.eLClick, OnSnowveDLCButton );
+
+-- Clicking the checked box keeps it checked: the refresh puts the check back.
+function OnScienceCostChecked( bUniversity )
+	if(CanEditGameOptions()) then
+		PreGame.SetGameOption("GAMEOPTION_UNIVERSITY_SCIENCE_COST", bUniversity);
+		SendGameOptionChanged();
+	end
+	RefreshSnowveOptionSections();
+end
+Controls.CityScienceCostCheck:RegisterCallback( Mouse.eLClick, function() OnScienceCostChecked(false); end );
+Controls.UniversityScienceCostCheck:RegisterCallback( Mouse.eLClick, function() OnScienceCostChecked(true); end );
+
+-- An empty box changes nothing; 0 is allowed (every city beyond the first costs Science).
+function OnScienceCostCitiesEditBoxChange()
+	if(not CanEditGameOptions()) then
+		return;
+	end
+	local iCities = tonumber( Controls.ScienceCostCitiesEdit:GetText() );
+	if(iCities ~= nil and iCities >= 0) then
+		PreGame.SetGameOption("GAMEOPTION_SCIENCE_COST_CITIES", iCities);
+		SendGameOptionChanged();
+	end
+end
+Controls.ScienceCostCitiesEdit:RegisterCallback( OnScienceCostCitiesEditBoxChange )
+
 ----------------------------------------------------------------
 ----------------------------------------------------------------
 function RefreshDropDownOptions()
@@ -1094,6 +1291,11 @@ end
 function RefreshGameOptions()
 
 	g_GameOptionsManager:ResetInstances();
+	g_MapCheckOptionsManager:ResetInstances();
+	g_TurnOptionsManager:ResetInstances();
+	g_VisibilityOptionsManager:ResetInstances();
+	g_SnowveAIOptionsManager:ResetInstances();
+	g_iSnowveAIOptionCount = 0;
 	g_VictoryCondtionsManager:ResetInstances();
 	g_DLCAllowedManager:ResetInstances();
 
@@ -1137,7 +1339,8 @@ function RefreshGameOptions()
 		if( option.Type ~= "GAMEOPTION_END_TURN_TIMER_ENABLED" 
 				and option.Type ~= "GAMEOPTION_SIMULTANEOUS_TURNS"
 				and option.Type ~= "GAMEOPTION_DYNAMIC_TURNS"
-				and option.Type ~= "GAMEOPTION_HIDE_ENEMY_SCORES") then 
+				and option.Type ~= "GAMEOPTION_HIDE_ENEMY_SCORES"
+				and option.Type ~= "GAMEOPTION_RESET_TURN_BUTTON") then 
 			local savedValue = PreGame.GetGameOption(option.Type);
 			if(savedValue ~= nil) then
 				option.Checked = savedValue == 1;
@@ -1184,7 +1387,19 @@ function RefreshGameOptions()
 	-- Add Options to UI.
 	local sizeY = 0;
 	for _, option in ipairs(options) do
-		local gameOption = g_GameOptionsManager:GetInstance();
+		local manager = g_GameOptionsManager;	-- Rules
+		local category = option.GameOption == true and g_SnowveOptionCategories[option.Type] or nil;
+		if(option.GameOption ~= true) then
+			manager = g_MapCheckOptionsManager;
+		elseif(category == "Turns") then
+			manager = g_TurnOptionsManager;
+		elseif(category == "Visibility") then
+			manager = g_VisibilityOptionsManager;
+		elseif(category == "AI") then
+			manager = g_SnowveAIOptionsManager;
+			g_iSnowveAIOptionCount = g_iSnowveAIOptionCount + 1;
+		end
+		local gameOption = manager:GetInstance();
 		
 		local gameOptionTextButton = gameOption.GameOptionRoot:GetTextButton();
 		gameOptionTextButton:SetText(option.Name);
@@ -1239,6 +1454,11 @@ function RefreshGameOptions()
 	SetHideScoresOption();
 	Controls.HideScoresCheck:SetDisabled( not bCanEdit );
 
+	-- Configure the Reset Turn checkbox and its last turn.
+	RefreshResetTurnOption();
+
+	RefreshSnowveOptionSections();
+
 	local bCanEditDLC = CanEditDLCGameOptions();
 	---------------------------------
 	-- DLC Allowed
@@ -1267,6 +1487,12 @@ function RefreshGameOptions()
 
 	Controls.DropDownOptionsStack:CalculateSize();
 	Controls.DropDownOptionsStack:ReprocessAnchoring();
+
+	Controls.MapCheckOptionsStack:CalculateSize();
+	Controls.MapCheckOptionsStack:ReprocessAnchoring();
+
+	Controls.GameSettingsStack:CalculateSize();
+	Controls.GameSettingsStack:ReprocessAnchoring();
 
 	Controls.VictoryConditionsStack:CalculateSize();
 	Controls.VictoryConditionsStack:ReprocessAnchoring();

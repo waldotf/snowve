@@ -1121,6 +1121,7 @@ public:
 	bool IsRemoveRoute() const;
 	bool IsWater() const;
 	bool IsCanBeEmbarked() const;
+	bool IsArchaeologyLandmark() const;
 
 	// Arrays
 	int getFeatureTech(int i) const;
@@ -1149,6 +1150,7 @@ protected:
 	bool m_bRemoveRoute;
 	bool m_bWater;
 	bool m_bCanBeEmbarked;
+	bool m_bArchaeologyLandmark;
 
 	// Arrays
 	int* m_paiFeatureTech;

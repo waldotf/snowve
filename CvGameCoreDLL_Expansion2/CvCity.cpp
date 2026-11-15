@@ -586,6 +586,17 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 		}
 	}
 
+	// Iran's oil company: a city founded or taken after it was built gets its resource too
+	for(iI = 0; iI < iNumBuildingInfos; iI++)
+	{
+		CvBuildingEntry* pkSpawnBuildingInfo = GC.getBuildingInfo((BuildingTypes)iI);
+		if(pkSpawnBuildingInfo != NULL && pkSpawnBuildingInfo->GetResourceSpawnAllCities() != NO_RESOURCE &&
+		   owningPlayer.countNumBuildings((BuildingTypes)iI) > 0)
+		{
+			SpawnResource(pkSpawnBuildingInfo->GetResourceSpawnAllCities());
+		}
+	}
+
 	GC.getMap().getArea(pPlot->getArea())->changeCitiesPerPlayer(getOwner(), 1);
 
 	GET_TEAM(getTeam()).changeNumCities(1);
@@ -951,6 +962,8 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		m_aiYieldPerGrowth[iYield] = 0;
 		m_aiYieldFromGrowth[iYield] = 0;
 	}
+	m_iNumCapitalTraitBuildings = -1;
+	m_aiAutoPromotions.clear();
 	m_bEverCapital = false;
 	m_bIndustrialRouteToCapital = false;
 	m_bFeatureSurrounded = false;
@@ -2135,6 +2148,22 @@ CityTaskResult CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOpt
 
 	case TASK_ANNEX_PUPPET:
 		DoAnnex();
+		break;
+
+	case TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT:
+		ClearAutoPromotions(AUTO_PROMOTION_FOR_UNIT, iData1);
+		break;
+
+	case TASK_SKIRM_APPEND_AUTO_PROMOTION:
+		AppendAutoPromotion(AUTO_PROMOTION_FOR_UNIT, iData1, iData2);
+		break;
+
+	case TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_UNIT_COMBAT:
+		ClearAutoPromotions(AUTO_PROMOTION_FOR_UNIT_COMBAT, iData1);
+		break;
+
+	case TASK_SKIRM_APPEND_AUTO_PROMOTION_FOR_UNIT_COMBAT:
+		AppendAutoPromotion(AUTO_PROMOTION_FOR_UNIT_COMBAT, iData1, iData2);
 		break;
 
 	default:
@@ -4987,7 +5016,23 @@ int CvCity::GetPurchaseCost(UnitTypes eUnit)
 		return -1;
 	}
 
-	int iCost = GetPurchaseCostFromProduction(getProductionNeeded(eUnit));
+	int iCost = 0;
+	if(pkUnitInfo->GetGoldPurchaseCost() > 0)
+	{
+		// A set price (Iran's Shahed Drone): the gold-purchase modifiers (Hurry, below the unit's own and the
+		// player's unit purchase modifier) still apply, but not the price curve from Production or game speed
+		iCost = pkUnitInfo->GetGoldPurchaseCost();
+		HurryTypes eHurry = (HurryTypes) GC.getInfoTypeForString("HURRY_GOLD");
+		if(eHurry != NO_HURRY)
+		{
+			iCost *= (100 + GET_PLAYER(getOwner()).getHurryModifier(eHurry));
+			iCost /= 100;
+		}
+	}
+	else
+	{
+		iCost = GetPurchaseCostFromProduction(getProductionNeeded(eUnit));
+	}
 	iCost *= (100 + iModifier);
 	iCost /= 100;
 
@@ -6252,9 +6297,70 @@ void CvCity::processResource(ResourceTypes eResource, int iChange)
 
 
 //	--------------------------------------------------------------------------------
+/// Place eResource (quantity 1) on the first tile of this city, in ring order, that its owner owns and that is
+/// land, not mountain or snow, has no resource, and has no feature other than forest or jungle; then notify the
+/// owner. Nothing happens if no tile qualifies. Used by Buildings.ResourceSpawn (Mongolia's Horses, India's
+/// Cattle, Nubia's Iron) and Buildings.ResourceSpawnAllCities (Iran's Oil).
+void CvCity::SpawnResource(ResourceTypes eResource)
+{
+	VALIDATE_OBJECT
+	if(eResource == NO_RESOURCE)
+	{
+		return;
+	}
+
+	bool bPlotFound = false;
+	CvPlot* pLoopPlot;
+	// didn't actually need both of these variables, bad Ashwin
+	int iValidPlot = 0;
+	int iCityPlotLoop = 0;
+	while (bPlotFound == false && iCityPlotLoop < NUM_CITY_PLOTS-1)
+	{
+		iCityPlotLoop++;
+		pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
+
+		if(pLoopPlot != NULL &&
+			// check the tile has the same owner as the city, that the tile is not water, mountain, or resource tile
+			pLoopPlot->getOwner() == getOwner() && !pLoopPlot->isWater() && !pLoopPlot->isMountain() && (pLoopPlot->getResourceType() == NO_RESOURCE) &&
+			// check the tile is not a snow tile
+			pLoopPlot->getTerrainType() != TERRAIN_SNOW &&
+			// chek the feature type is either no feature, forest, or jungle
+			(pLoopPlot->getFeatureType() == NO_FEATURE || pLoopPlot->getFeatureType() == FEATURE_FOREST || pLoopPlot->getFeatureType() == FEATURE_JUNGLE))
+		{
+			bPlotFound = true;
+			iValidPlot = iCityPlotLoop;
+		}
+	}
+
+	if(bPlotFound)
+	{
+		CvPlot* pPlot = GetCityCitizens()->GetCityPlotFromIndex(iValidPlot);
+
+		pPlot->setResourceType(eResource, 1);
+		// Iran's oil company: shown to the owner at once if it reveals this resource in its borders
+		pPlot->UpdateResourceRevealInBorders();
+		const char* resourceName = "";
+		int resourceID;
+		resourceName = GC.getResourceInfo(eResource)->GetTextKey();
+		resourceID = eResource;
+		// --- notification ---
+		Localization::String localizedText;
+		CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
+		if(pNotifications)
+		{
+			localizedText = Localization::Lookup("TXT_KEY_RESOURCE_FOUND");
+			localizedText << resourceName << getNameKey();
+			pNotifications->Add(NOTIFICATION_DISCOVERED_BONUS_RESOURCE, localizedText.toUTF8(), localizedText.toUTF8(), pPlot->getX(), pPlot->getY(), resourceID);
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
 void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, bool bObsolete, bool /*bApplyingAllCitiesBonus*/)
 {
 	VALIDATE_OBJECT
+
+	m_iNumCapitalTraitBuildings = -1;	// the building count has already changed: count again on next use
 
 	CvBuildingEntry* pBuildingInfo = GC.getBuildingInfo(eBuilding);
 
@@ -6285,50 +6391,23 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 
 			if (pBuildingInfo->IsResourceSpawn())
 			{
-				bool bPlotFound = false;
-				CvPlot* pLoopPlot;
-				// didn't actually need both of these variables, bad Ashwin
-				int iValidPlot = 0;
-				int iCityPlotLoop = 0;
-				while (bPlotFound == false && iCityPlotLoop < NUM_CITY_PLOTS-1)
+				SpawnResource(pBuildingInfo->GetResourceToSpawn());
+			}
+
+			// Iran's oil company: a resource in each of the owner's cities (later ones get it in init), then the
+			// owner sees that resource in its own territory before the tech that reveals it
+			const ResourceTypes eSpawnAllCities = pBuildingInfo->GetResourceSpawnAllCities();
+			if (eSpawnAllCities != NO_RESOURCE)
+			{
+				int iSpawnLoop;
+				for(CvCity* pSpawnCity = owningPlayer.firstCity(&iSpawnLoop); pSpawnCity != NULL; pSpawnCity = owningPlayer.nextCity(&iSpawnLoop))
 				{
-					iCityPlotLoop++;
-					pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
-
-					if(pLoopPlot != NULL &&
-						// check the tile has the same owner as the city, that the tile is not water, mountain, or resource tile
-						pLoopPlot->getOwner() == getOwner() && !pLoopPlot->isWater() && !pLoopPlot->isMountain() && (pLoopPlot->getResourceType() == NO_RESOURCE) &&
-						// check the tile is not a snow tile
-						pLoopPlot->getTerrainType() != TERRAIN_SNOW &&
-						// chek the feature type is either no feature, forest, or jungle
-						(pLoopPlot->getFeatureType() == NO_FEATURE || pLoopPlot->getFeatureType() == FEATURE_FOREST || pLoopPlot->getFeatureType() == FEATURE_JUNGLE))
-					{
-						bPlotFound = true;
-						iValidPlot = iCityPlotLoop;
-					}
+					pSpawnCity->SpawnResource(eSpawnAllCities);
 				}
-
-				if(bPlotFound)
-				{
-					CvPlot* pPlot = GetCityCitizens()->GetCityPlotFromIndex(iValidPlot);
-
-
-					ResourceTypes eResource = pBuildingInfo->GetResourceToSpawn();
-					pPlot->setResourceType(eResource, 1);
-					const char* resourceName = "";
-					int resourceID;
-					resourceName = GC.getResourceInfo(eResource)->GetTextKey();
-					resourceID = eResource;
-					// --- notification ---
-					Localization::String localizedText;
-					CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
-					if(pNotifications)
-					{
-						localizedText = Localization::Lookup("TXT_KEY_RESOURCE_FOUND");
-						localizedText << resourceName << getNameKey();
-						pNotifications->Add(NOTIFICATION_DISCOVERED_BONUS_RESOURCE, localizedText.toUTF8(), localizedText.toUTF8(), pPlot->getX(), pPlot->getY(), resourceID);
-					}
-				}
+			}
+			if (pBuildingInfo->GetResourceRevealInBorders() != NO_RESOURCE)
+			{
+				owningPlayer.DoRevealResourceInBorders(pBuildingInfo->GetResourceRevealInBorders());
 			}
 
 			// Free Units
@@ -8690,6 +8769,8 @@ int CvCity::getJONSCultureModifier() const
 	iModifier += getCultureRateModifier();
 	// Player modifier
 	iModifier += GET_PLAYER(getOwner()).GetJONSCultureCityModifier();
+	// Iran: a percent per building and National Wonder in the capital
+	iModifier += GetCapitalBuildingTraitModifier(YIELD_CULTURE);
 
 	// Wonder here?
 	if(getNumWorldWonders() > 0)
@@ -8814,15 +8895,17 @@ int CvCity::GetBorderTraitYield(YieldTypes eIndex) const
 }
 
 //	--------------------------------------------------------------------------------
-/// A wider empire runs its science thinner: every city loses this percent of its yield for each city we hold beyond
-/// the first SCIENCE_PENALTY_FREE_CITIES (getNumCities, so puppets and conquered cities count).
+/// The city science cost, one of the two Science cost settings in the lobby's Advanced Options (the default): a
+/// wider empire runs its science thinner, and every city loses this percent of its yield for each city we hold
+/// beyond the first CvGame::GetScienceCostFreeCitiesOption (the lobby's number, SCIENCE_PENALTY_FREE_CITIES by
+/// default; getNumCities, so puppets and conquered cities count).
 /// This used to be BUILDING_CITY_SCIENCE_PENALTY, stamped into each city on founding by Lua, which
 /// meant conquering, razing or losing a city left the count wrong until the next city was founded.
-/// Off unless the CITY_COUNT_SCIENCE_PENALTY define is non-zero.
+/// Off when the game uses the University science cost instead.
 int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
-	if(eIndex != YIELD_SCIENCE || !GC.getCITY_COUNT_SCIENCE_PENALTY())
+	if(eIndex != YIELD_SCIENCE || GC.getGame().IsUniversityScienceCostOption())
 	{
 		return 0;
 	}
@@ -8833,7 +8916,7 @@ int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
 		return 0;
 	}
 
-	const int iExtraCities = GET_PLAYER(getOwner()).getNumCities() - GC.getSCIENCE_PENALTY_FREE_CITIES();
+	const int iExtraCities = GET_PLAYER(getOwner()).getNumCities() - GC.getGame().GetScienceCostFreeCitiesOption();
 	if(iExtraCities <= 0)
 	{
 		return 0;
@@ -8843,23 +8926,20 @@ int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
 }
 
 //	--------------------------------------------------------------------------------
-/// The University's Science bonus shrinks as the empire grows: a city with a University-class building (University,
-/// Wat, Terakoya, Babylon's University, Madrasah) loses UNIVERSITY_SCIENCE_PENALTY_PER_CITY percent of Science
-/// modifier (a percent, added to the +33% from Building_YieldModifiers, not flat Science) for each city we hold.
-/// Cities are counted as for Policy costs (CvPlayer::GetMaxEffectiveCities): no puppets, no cities being razed or
-/// awaiting the annex/raze decision, and it is the most we have ever held, so losing a city does not lower it.
-/// Never more than the building's own Science modifier, so a University can never cost Science. Cities without one
-/// are not affected. Off unless the UNIVERSITY_CITY_COUNT_SCIENCE_PENALTY define is non-zero.
-int CvCity::GetUniversityEmpireSizeYieldPenalty(YieldTypes eIndex) const
+/// A University-class building's (University, Wat, Terakoya, Babylon's University, Madrasah) Science modifier
+/// depends on the lobby's Science cost setting. This is what to add to the building's own Building_YieldModifiers
+/// percent (a percent, not flat Science) to get there; 0 in a city without one, and 0 in a default game, whose
+/// value the XML holds:
+/// - City science cost (the default): UNIVERSITY_SCIENCE_MODIFIER_BASE minus the cities that cost nothing
+///   (CvGame::GetScienceCostFreeCitiesOption), never below 0%. 35 - 7 = +28%.
+/// - University science cost: UNIVERSITY_COST_SCIENCE_MODIFIER (+33%) minus UNIVERSITY_SCIENCE_PENALTY_PER_CITY
+///   percent for each city we hold, counted as for Policy costs (CvPlayer::GetMaxEffectiveCities): no puppets, no
+///   cities being razed or awaiting the annex/raze decision, and it is the most we have ever held, so losing a
+///   city does not lower it. Never below 0%, so a University can never cost Science.
+int CvCity::GetUniversityScienceCostModifier(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
-	if(eIndex != YIELD_SCIENCE || !GC.getUNIVERSITY_CITY_COUNT_SCIENCE_PENALTY())
-	{
-		return 0;
-	}
-
-	const int iPenaltyPerCity = GC.getUNIVERSITY_SCIENCE_PENALTY_PER_CITY();
-	if(iPenaltyPerCity <= 0)
+	if(eIndex != YIELD_SCIENCE)
 	{
 		return 0;
 	}
@@ -8876,8 +8956,167 @@ int CvCity::GetUniversityEmpireSizeYieldPenalty(YieldTypes eIndex) const
 		return 0;
 	}
 
-	const int iPenalty = GET_PLAYER(getOwner()).GetMaxEffectiveCities() * iPenaltyPerCity;
-	return -std::min(iPenalty, iUniversityModifier);
+	int iTarget = 0;
+	if(GC.getGame().IsUniversityScienceCostOption())
+	{
+		const int iBase = std::max(0, GC.getUNIVERSITY_COST_SCIENCE_MODIFIER());
+		const int iPenalty = GET_PLAYER(getOwner()).GetMaxEffectiveCities() * std::max(0, GC.getUNIVERSITY_SCIENCE_PENALTY_PER_CITY());
+		iTarget = iBase - std::min(iPenalty, iBase);
+	}
+	else
+	{
+		iTarget = std::max(0, GC.getUNIVERSITY_SCIENCE_MODIFIER_BASE() - GC.getGame().GetScienceCostFreeCitiesOption());
+	}
+
+	return iTarget - iUniversityModifier;
+}
+
+//	--------------------------------------------------------------------------------
+// A promotion can go on a unit combat class's wishlist if units of that class can ever pick it. Whether a given unit
+// can take it (prerequisites, experience) is only known when it is trained, and CvUnit::canPromote checks that then.
+static bool IsAutoPromotionChoosable(int iUnitCombat, int iPromotion)
+{
+	if(iUnitCombat < 0 || iUnitCombat >= GC.getNumUnitCombatClassInfos() || iPromotion < 0 || iPromotion >= GC.getNumPromotionInfos())
+	{
+		return false;
+	}
+	CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo((PromotionTypes)iPromotion);
+	return pkPromotionInfo != NULL && !pkPromotionInfo->IsCannotBeChosen() && pkPromotionInfo->GetUnitCombatClass(iUnitCombat);
+}
+
+//	--------------------------------------------------------------------------------
+/// Can iPromotion go on this city's wishlist for iUnitType? (Lua: City:IsSkirmAutoTrainPromotionAllowed)
+bool CvCity::IsAutoTrainPromotionAllowed(int iUnitType, int iPromotion) const
+{
+	VALIDATE_OBJECT
+	if(iUnitType < 0 || iUnitType >= GC.getNumUnitInfos())
+	{
+		return false;
+	}
+	CvUnitEntry* pkUnitInfo = GC.getUnitInfo((UnitTypes)iUnitType);
+	return pkUnitInfo != NULL && IsAutoPromotionChoosable(pkUnitInfo->GetUnitCombatType(), iPromotion);
+}
+
+//	--------------------------------------------------------------------------------
+/// Can iPromotion go on this city's wishlist for iUnitCombat? (Lua: City:IsSkirmAutoTrainPromotionAllowedForUnitCombat)
+bool CvCity::IsAutoTrainPromotionAllowedForUnitCombat(int iUnitCombat, int iPromotion) const
+{
+	VALIDATE_OBJECT
+	return IsAutoPromotionChoosable(iUnitCombat, iPromotion);
+}
+
+//	--------------------------------------------------------------------------------
+/// Empties the wishlist of one unit type or combat class (TASK_SKIRM_CLEAR_AUTO_PROMOTIONS_FOR_*)
+void CvCity::ClearAutoPromotions(int iKind, int iTarget)
+{
+	VALIDATE_OBJECT
+	std::vector<int> aiKept;
+	for(uint ui = 0; ui + 2 < m_aiAutoPromotions.size(); ui += 3)
+	{
+		if(m_aiAutoPromotions[ui] != iKind || m_aiAutoPromotions[ui + 1] != iTarget)
+		{
+			aiKept.push_back(m_aiAutoPromotions[ui]);
+			aiKept.push_back(m_aiAutoPromotions[ui + 1]);
+			aiKept.push_back(m_aiAutoPromotions[ui + 2]);
+		}
+	}
+	m_aiAutoPromotions.swap(aiKept);
+}
+
+//	--------------------------------------------------------------------------------
+/// Adds a promotion to the end of a wishlist (TASK_SKIRM_APPEND_AUTO_PROMOTION*). Ignored if it can't go on that list,
+/// is on it already, or the list is full.
+void CvCity::AppendAutoPromotion(int iKind, int iTarget, int iPromotion)
+{
+	VALIDATE_OBJECT
+	if(iKind == AUTO_PROMOTION_FOR_UNIT ? !IsAutoTrainPromotionAllowed(iTarget, iPromotion) : (iKind != AUTO_PROMOTION_FOR_UNIT_COMBAT || !IsAutoTrainPromotionAllowedForUnitCombat(iTarget, iPromotion)))
+	{
+		return;
+	}
+	int iOnList = 0;
+	for(uint ui = 0; ui + 2 < m_aiAutoPromotions.size(); ui += 3)
+	{
+		if(m_aiAutoPromotions[ui] == iKind && m_aiAutoPromotions[ui + 1] == iTarget)
+		{
+			if(m_aiAutoPromotions[ui + 2] == iPromotion)
+			{
+				return;
+			}
+			iOnList++;
+		}
+	}
+	if(iOnList >= MAX_AUTO_PROMOTIONS_PER_LIST)
+	{
+		return;
+	}
+	m_aiAutoPromotions.push_back(iKind);
+	m_aiAutoPromotions.push_back(iTarget);
+	m_aiAutoPromotions.push_back(iPromotion);
+}
+
+//	--------------------------------------------------------------------------------
+const std::vector<int>& CvCity::GetAutoPromotionEntries() const
+{
+	VALIDATE_OBJECT
+	return m_aiAutoPromotions;
+}
+
+//	--------------------------------------------------------------------------------
+/// Is there a wishlist for this unit's type or combat class?
+bool CvCity::HasAutoPromotionsFor(const CvUnit* pUnit) const
+{
+	VALIDATE_OBJECT
+	if(pUnit == NULL)
+	{
+		return false;
+	}
+	const int iUnitType = pUnit->getUnitType();
+	const int iUnitCombat = pUnit->getUnitCombatType();
+	for(uint ui = 0; ui + 2 < m_aiAutoPromotions.size(); ui += 3)
+	{
+		if((m_aiAutoPromotions[ui] == AUTO_PROMOTION_FOR_UNIT && m_aiAutoPromotions[ui + 1] == iUnitType)
+		        || (m_aiAutoPromotions[ui] == AUTO_PROMOTION_FOR_UNIT_COMBAT && m_aiAutoPromotions[ui + 1] == iUnitCombat))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+//	--------------------------------------------------------------------------------
+/// A unit was trained or bought here: give it its unit type's wishlist, then its combat class's, in order, while it can
+/// pick a promotion. Promotions it has (a free one, or on both lists) or can't take yet (prerequisites) are skipped.
+void CvCity::ApplyAutoPromotions(CvUnit* pUnit)
+{
+	VALIDATE_OBJECT
+	if(pUnit == NULL)
+	{
+		return;
+	}
+	for(int iKind = AUTO_PROMOTION_FOR_UNIT; iKind <= AUTO_PROMOTION_FOR_UNIT_COMBAT; iKind++)
+	{
+		const int iTarget = (iKind == AUTO_PROMOTION_FOR_UNIT) ? (int)pUnit->getUnitType() : (int)pUnit->getUnitCombatType();
+		if(iTarget < 0)
+		{
+			continue;
+		}
+		for(uint ui = 0; ui + 2 < m_aiAutoPromotions.size(); ui += 3)
+		{
+			if(m_aiAutoPromotions[ui] != iKind || m_aiAutoPromotions[ui + 1] != iTarget)
+			{
+				continue;
+			}
+			if(!pUnit->isPromotionReady())
+			{
+				return;
+			}
+			const PromotionTypes ePromotion = (PromotionTypes)m_aiAutoPromotions[ui + 2];
+			if(!pUnit->isHasPromotion(ePromotion) && pUnit->canPromote(ePromotion, -1))
+			{
+				pUnit->promote(ePromotion, -1);
+			}
+		}
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -8944,6 +9183,52 @@ void CvCity::DoGoldSpentTraitYields(int iGoldSpent)
 	if(getOwner() == GC.getGame().getActivePlayer())
 	{
 		GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Takes back iGoldRefunded of what DoGoldSpentTraitYields counted (Reset Turn refunding a purchase). The city's
+/// state is just its total invested, payouts * 100 + what's left on the counter, so take the refund off that total
+/// and split it again: exact whatever else was spent here before or since, and payouts it bought are taken back.
+void CvCity::UndoGoldSpentTraitYields(int iGoldRefunded)
+{
+	VALIDATE_OBJECT
+	CvPlayerTraits* pTraits = GET_PLAYER(getOwner()).GetPlayerTraits();
+	if(iGoldRefunded <= 0 || !pTraits->IsAnyGoldSpentYieldChange())
+	{
+		return;
+	}
+	const int iGoldPerPayout = 100;	// as in DoGoldSpentTraitYields
+
+	// Payouts so far, read back from any yield the trait raises
+	int iPayouts = 0;
+	for(int iYieldLoop = 0; iYieldLoop < NUM_YIELD_TYPES; iYieldLoop++)
+	{
+		const int iChange = pTraits->GetGoldSpentYieldChange((YieldTypes)iYieldLoop);
+		if(iChange != 0)
+		{
+			iPayouts = m_aiGoldSpentTraitYield[iYieldLoop] / iChange;
+			break;
+		}
+	}
+
+	int iTotal = iPayouts * iGoldPerPayout + m_iGoldSpentTowardsTraitYields - iGoldRefunded;
+	if(iTotal < 0)
+	{
+		iTotal = 0;
+	}
+	const int iNewPayouts = iTotal / iGoldPerPayout;
+	m_iGoldSpentTowardsTraitYields = iTotal - iNewPayouts * iGoldPerPayout;
+	if(iNewPayouts != iPayouts)
+	{
+		for(int iYieldLoop = 0; iYieldLoop < NUM_YIELD_TYPES; iYieldLoop++)
+		{
+			m_aiGoldSpentTraitYield[iYieldLoop] += pTraits->GetGoldSpentYieldChange((YieldTypes)iYieldLoop) * (iNewPayouts - iPayouts);
+		}
+		if(getOwner() == GC.getGame().getActivePlayer())
+		{
+			GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
+		}
 	}
 }
 
@@ -9034,6 +9319,77 @@ int CvCity::GetReligionTraitYield(YieldTypes eIndex) const
 	}
 
 	return iYield;
+}
+
+//	--------------------------------------------------------------------------------
+/// Percent the owner's trait adds to this city's yield for each building and National Wonder in it, while
+/// it is the capital (Iran). Production goes through getBaseYieldRateModifier, Culture through
+/// getJONSCultureModifier.
+int CvCity::GetCapitalBuildingTraitModifier(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	if(!isCapital())
+	{
+		return 0;
+	}
+
+	const int iPerBuilding = GET_PLAYER(getOwner()).GetPlayerTraits()->GetCapitalBuildingYieldModifier(eIndex);
+	if(iPerBuilding == 0)
+	{
+		return 0;
+	}
+
+	return iPerBuilding * GetNumCapitalTraitBuildings();
+}
+
+//	--------------------------------------------------------------------------------
+/// How many buildings count for Iran's trait: ordinary buildings that are built with Production or bought
+/// with Faith (Cost or FaithCost above 0), plus National Wonders (classes marked CountsAsNationalWonder,
+/// as for the Happiness-per-National-Wonder policies). World Wonders, the Palace, the guilds and the hidden
+/// trait/policy helper buildings (Cost -1, left out of the Civilopedia for the same reason) don't count.
+/// Free buildings count like built ones. Cached until the next processBuilding.
+int CvCity::GetNumCapitalTraitBuildings() const
+{
+	VALIDATE_OBJECT
+	if(m_iNumCapitalTraitBuildings >= 0)
+	{
+		return m_iNumCapitalTraitBuildings;
+	}
+
+	int iCount = 0;
+	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
+		if(m_pCityBuildings->GetNumBuilding(eBuilding) <= 0)
+		{
+			continue;
+		}
+
+		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+		if(pkBuildingInfo == NULL)
+		{
+			continue;
+		}
+
+		CvBuildingClassInfo* pkClassInfo = GC.getBuildingClassInfo((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType());
+		if(pkClassInfo == NULL)
+		{
+			continue;
+		}
+
+		if(pkClassInfo->isCountsAsNationalWonder())
+		{
+			iCount++;
+		}
+		else if(!isWorldWonderClass(*pkClassInfo) && !isNationalWonderClass(*pkClassInfo) &&
+		        (pkBuildingInfo->GetProductionCost() > 0 || pkBuildingInfo->GetFaithCost() > 0))
+		{
+			iCount++;
+		}
+	}
+
+	m_iNumCapitalTraitBuildings = iCount;
+	return iCount;
 }
 
 int CvCity::GetNumRoadConnectedCities() const
@@ -10913,6 +11269,12 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_YIELD_CAPITAL", iTempMod);
 	}
 
+	// Iran: a percent per building and National Wonder in the capital (Culture is in getJONSCultureModifier)
+	iTempMod = (eIndex == YIELD_CULTURE) ? 0 : GetCapitalBuildingTraitModifier(eIndex);
+	iModifier += iTempMod;
+	if(toolTipSink)
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_CAPITAL_BUILDINGS_TRAIT", iTempMod);
+
 	// Golden Age Yield Modifier
 	if(GET_PLAYER(getOwner()).isGoldenAge())
 	{
@@ -10982,18 +11344,17 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 		}
 	}
 
-	// Empire size: -1% per city we hold beyond SCIENCE_PENALTY_FREE_CITIES (Science only, and only with CITY_COUNT_SCIENCE_PENALTY on)
+	// Empire size: -1% per city we hold beyond the lobby's free cities (Science only, and only with the city science cost)
 	iTempMod = GetEmpireSizeYieldPenalty(eIndex);
 	iModifier += iTempMod;
 	if(toolTipSink)
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_EMPIRE_SIZE", iTempMod);
 
-	// University: -1% of its Science modifier per city we hold, as counted for Policy costs (Science only, and only
-	// with UNIVERSITY_CITY_COUNT_SCIENCE_PENALTY on)
-	iTempMod = GetUniversityEmpireSizeYieldPenalty(eIndex);
+	// University: its Science modifier as the lobby's Science cost setting has it, less the XML's (Science only)
+	iTempMod = GetUniversityScienceCostModifier(eIndex);
 	iModifier += iTempMod;
 	if(toolTipSink)
-		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_UNIVERSITY_EMPIRE_SIZE", iTempMod);
+		GC.getGame().BuildProdModHelpText(toolTipSink, GC.getGame().IsUniversityScienceCostOption() ? "TXT_KEY_PRODMOD_UNIVERSITY_EMPIRE_SIZE" : "TXT_KEY_PRODMOD_UNIVERSITY_SCIENCE_COST", iTempMod);
 
 	iModifier += iExtra;
 
@@ -12823,6 +13184,7 @@ void CvCity::BuyPlot(int iPlotX, int iPlotY)
 	thisPlayer.GetTreasury()->ChangeGold(-iCost);
 	thisPlayer.ChangeGoldSpentBuys(iCost);
 	thisPlayer.ChangeNumPlotsBought(1);
+	thisPlayer.RecordTurnResetPlotBuy(*this, *pPlot, iCost);	// before DoAcquirePlot: Reset Turn gives the tile back and refunds it
 
 	// See if there's anyone else nearby that could get upset by this action
 	CvCity* pNearbyCity;
@@ -13866,7 +14228,20 @@ int CvCity::CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType, bool bUseToSati
 		return FFreeList::INVALID_INDEX;
 	}
 
+	// Auto-promotion wishlist: the experience first, then the list. The "promotion available" notification waits until
+	// both are done, else it stays on screen after the list has used the promotions up.
+	const bool bAutoPromotions = HasAutoPromotionsFor(pUnit);
+	if(bAutoPromotions)
+	{
+		CvUnit::SetHoldPromotionNotification(true);
+	}
 	addProductionExperience(pUnit);
+	if(bAutoPromotions)
+	{
+		ApplyAutoPromotions(pUnit);
+		CvUnit::SetHoldPromotionNotification(false);
+		pUnit->RefreshPromotionNotification();
+	}
 
 	CvPlot* pRallyPlot = getRallyPlot();
 	if(pRallyPlot != NULL)
@@ -14434,6 +14809,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 
 		GET_PLAYER(getOwner()).GetTreasury()->ChangeGold(-iGoldCost);
 		GET_PLAYER(getOwner()).ChangeGoldSpentBuys(iGoldCost);
+		GET_PLAYER(getOwner()).RecordTurnResetCityPurchase(*this);	// a city founded this turn can no longer be undone
 
 		bool bResult = false;
 		if(eUnitType >= 0)
@@ -14591,6 +14967,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			}
 
 			kPlayer.ChangeFaith(-iFaithCost);
+			kPlayer.RecordTurnResetCityPurchase(*this);	// a city founded this turn can no longer be undone
 
 			// Gold gained (Mausoleum of Halicarnassus) - faith-bought great people count as spawned too
 			if (pUnit->IsGreatPerson())
@@ -14705,6 +15082,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 			}
 
 			kPlayer.ChangeFaith(-iFaithCost);
+			kPlayer.RecordTurnResetCityPurchase(*this);	// a city founded this turn can no longer be undone
 
 			if(GC.getLogging())
 			{
@@ -15742,6 +16120,17 @@ void CvCity::read(FDataStream& kStream)
 		}
 	}
 
+	if(uiVersion >= 11)
+	{
+		int iNumEntries = 0;
+		kStream >> iNumEntries;
+		m_aiAutoPromotions.resize(iNumEntries > 0 ? iNumEntries : 0);
+		for(int iI = 0; iI < iNumEntries; iI++)
+		{
+			kStream >> m_aiAutoPromotions[iI];
+		}
+	}
+
 	CvCityManager::OnCityCreated(this);
 }
 
@@ -15750,8 +16139,8 @@ void CvCity::write(FDataStream& kStream) const
 {
 	VALIDATE_OBJECT
 
-	// Current version number
-	uint uiVersion = 10;
+	// Current version number (11: auto-promotion wishlists)
+	uint uiVersion = 11;
 	kStream << uiVersion;
 
 	kStream << m_iID;
@@ -15980,6 +16369,11 @@ void CvCity::write(FDataStream& kStream) const
 		kStream << m_aiNearbyHillPlotYield[iYield];
 		kStream << m_aiYieldPerGrowth[iYield];
 		kStream << m_aiYieldFromGrowth[iYield];
+	}
+	kStream << (int)m_aiAutoPromotions.size();
+	for(uint ui = 0; ui < m_aiAutoPromotions.size(); ui++)
+	{
+		kStream << m_aiAutoPromotions[ui];
 	}
 }
 

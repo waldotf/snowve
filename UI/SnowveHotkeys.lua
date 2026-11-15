@@ -16,6 +16,18 @@
 --
 -- Loaded from InGame.lua. Saved bindings are applied when the context loads;
 -- the screen is opened by LuaEvents.SnowveHotkeysOpen (minimap panel button).
+--
+-- Snowve actions (CUSTOM_CAT, listed first as "Snowve"): keys that another Snowve context reads itself, which the
+-- DLL knows nothing about. Saved in the same store (hk_Snowve_<Type>); applying one sends
+-- LuaEvents.SnowveCustomHotkeyChanged( Type, virtual key code (nil when unbound), ctrl, alt, shift, display text )
+-- instead of calling the DLL. All of them are sent when this context loads and again on
+-- LuaEvents.SnowveHotkeysRequestCustom, which a listener calls when it loads, so load order does not matter.
+--   SNOWVE_PLAYER_INDICATOR   city spot marks and arrows (UI/SnowveSettlePlans.lua), G by default
+--   SNOWVE_DISMISS_ALL        dismiss all notifications (UI/SnowveDismissAll.lua), Shift+D by default
+--   SNOWVE_UNIT_LIST          open or close the unit list (UI/SnowveUnitListKey.lua), Shift+F3 by default
+--
+-- Clash warning: confirming a key, or resetting an action to its default, when another action already has that key
+-- (with the same modifiers) opens ClashPopup, which names the others and asks before binding (FindClashes).
 -------------------------------------------------
 include( "IconSupport" );
 
@@ -35,7 +47,76 @@ local CategoryText = {
 	UnitPromotions = "TXT_KEY_SNOWVE_HOTKEYS_CAT_UNITPROMOTIONS",
 	Controls = "TXT_KEY_SNOWVE_HOTKEYS_CAT_CONTROLS",
 	Missions = "TXT_KEY_SNOWVE_HOTKEYS_CAT_MISSIONS",
+	Snowve = "TXT_KEY_SNOWVE_HOTKEYS_CAT_SNOWVE",
 };
+
+-- Snowve actions (see the header). 8 is past the DLL's ActionSubTypes; ApplyHotkey never sends this category there.
+-- Rows look like database rows (ID, Type, Description, Help, HotKey, CtrlDown, AltDown, ShiftDown), keyed by ID.
+local CUSTOM_CAT = 8;
+local CUSTOM_CATEGORY = "Snowve";
+local g_CustomActions = {
+	[0] = { ID = 0, Type = "SNOWVE_PLAYER_INDICATOR", Description = "TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR", Help = "TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_HELP",
+		HotKey = "KB_G", CtrlDown = false, AltDown = false, ShiftDown = false, IconTexture = "SnowvePanelIcons.dds" },
+	[1] = { ID = 1, Type = "SNOWVE_DISMISS_ALL", Description = "TXT_KEY_SNOWVE_HOTKEYS_DISMISS_ALL", Help = "TXT_KEY_SNOWVE_HOTKEYS_DISMISS_ALL_HELP",
+		HotKey = "KB_D", CtrlDown = false, AltDown = false, ShiftDown = true },
+	[2] = { ID = 2, Type = "SNOWVE_UNIT_LIST", Description = "TXT_KEY_SNOWVE_HOTKEYS_UNIT_LIST", Help = "TXT_KEY_SNOWVE_HOTKEYS_UNIT_LIST_HELP",
+		HotKey = "KB_F3", CtrlDown = false, AltDown = false, ShiftDown = true },
+};
+
+local function CategoryName( cat )
+	if cat == CUSTOM_CAT then
+		return CUSTOM_CATEGORY;
+	end
+	return Categories[cat];
+end
+
+-- The action's row (a GameInfo row, or one of g_CustomActions) by ID or by Type
+local function GetActionRow( cat, id )
+	if cat == CUSTOM_CAT then
+		if type( id ) == "string" then
+			for _, row in pairs( g_CustomActions ) do
+				if row.Type == id then
+					return row;
+				end
+			end
+			return nil;
+		end
+		return g_CustomActions[id];
+	end
+	local category = Categories[cat];
+	return category and GameInfo[category][id];
+end
+
+-- Every category, Snowve actions first
+local function GetCategoryList()
+	local cats = { CUSTOM_CAT };
+	for cat = 0, #Categories do
+		table.insert( cats, cat );
+	end
+	return cats;
+end
+
+local function GetActionRows( cat )
+	local rows = {};
+	if cat == CUSTOM_CAT then
+		for _, row in pairs( g_CustomActions ) do
+			table.insert( rows, row );
+		end
+	else
+		for row in GameInfo[Categories[cat]]() do
+			table.insert( rows, row );
+		end
+	end
+	return rows;
+end
+
+-- Plain text: some descriptions carry their own color (e.g. unique improvements) for other screens
+local function ActionName( row )
+	local name = Locale.ConvertTextKey( row.Description or row.Type or "??" );
+	return ( string.gsub( string.gsub( name, "%[COLOR_[%w_]+%]", "" ), "%[ENDCOLOR%]", "" ) );
+end
+
+local IsHiddenAction;	-- defined with the list below; FindClashes needs it first
 
 local g_StackChildren = {};		-- [cat][id] = KeyEntry instance
 local g_CategoryStacks = {};	-- [cat] = CategoryStackInstance
@@ -276,7 +357,7 @@ end
 -------------------------------------------------
 -- The game database is never changed, so GameInfo always has the default
 local function GetDefaultHotkey( cat, id )
-	local row = GameInfo[Categories[cat]][id];
+	local row = GetActionRow( cat, id );
 	if row == nil then
 		return {};
 	end
@@ -284,7 +365,7 @@ local function GetDefaultHotkey( cat, id )
 end
 
 local function StoreName( cat, actionType )
-	return STORE_PREFIX .. Categories[cat] .. "_" .. actionType;
+	return STORE_PREFIX .. CategoryName( cat ) .. "_" .. actionType;
 end
 
 -- Value format: KEY|ctrl|alt|shift, e.g. "KB_F|1|0|0"
@@ -305,6 +386,10 @@ end
 
 -- returns cat, actionType for a store name, or nil
 local function ParseStoreName( name )
+	local customPrefix = STORE_PREFIX .. CUSTOM_CATEGORY .. "_";
+	if string.sub( name, 1, #customPrefix ) == customPrefix then
+		return CUSTOM_CAT, string.sub( name, #customPrefix + 1 );
+	end
 	for cat, category in pairs( Categories ) do
 		local prefix = STORE_PREFIX .. category .. "_";
 		if string.sub( name, 1, #prefix ) == prefix then
@@ -315,7 +400,7 @@ local function ParseStoreName( name )
 end
 
 local function GetSavedHotkey( cat, id )
-	local row = GameInfo[Categories[cat]][id];
+	local row = GetActionRow( cat, id );
 	if row == nil then
 		return nil;
 	end
@@ -327,7 +412,7 @@ local function GetHotkey( cat, id )
 end
 
 local function SaveHotkey( cat, id, HK )
-	local row = GameInfo[Categories[cat]][id];
+	local row = GetActionRow( cat, id );
 	if row ~= nil then
 		g_HotkeyData.SetValue( StoreName( cat, row.Type ), EncodeHotkey( HK.HotKey, HK.CtrlDown, HK.AltDown, HK.ShiftDown ) );
 	end
@@ -341,6 +426,14 @@ end
 -- Pack the arguments into one integer and send them to the DLL through PreGame.SetLeaderKey:
 -- bits 28-31 = 0001 (hotkey channel), 24-27 = category, 8-23 = action ID, 6 = Ctrl, 5 = Alt, 4 = Shift
 local function ApplyHotkey( cat, id, HK )
+	if cat == CUSTOM_CAT then
+		local row = g_CustomActions[id];
+		if row ~= nil then
+			local keyInfo = HK.HotKey and g_KeyMap[HK.HotKey];
+			LuaEvents.SnowveCustomHotkeyChanged( row.Type, keyInfo and keyInfo[1], HK.CtrlDown == true, HK.AltDown == true, HK.ShiftDown == true, HotkeyToString( HK ) );
+		end
+		return;
+	end
 	if cat < 0 or cat > 15 or id < 0 or id > 65535 then
 		print( "SnowveHotkeys: action out of range", cat, id );
 		return;
@@ -355,7 +448,7 @@ local function ApplySavedHotkeys()
 	for row in g_HotkeyData.Query( "SELECT Name, Value FROM SimpleValues WHERE Name LIKE '" .. STORE_PREFIX .. "%'" ) do
 		local cat, actionType = ParseStoreName( row.Name );
 		local HK = DecodeHotkey( row.Value );
-		local info = cat and GameInfo[Categories[cat]][actionType];
+		local info = cat and GetActionRow( cat, actionType );
 		if info ~= nil and HK ~= nil then
 			ApplyHotkey( cat, info.ID, HK );
 			applied = applied + 1;
@@ -363,6 +456,14 @@ local function ApplySavedHotkeys()
 	end
 	print( string.format( "SnowveHotkeys: applied %d saved binding(s)", applied ) );
 end
+
+-- Send every Snowve action's binding, saved or default, to the contexts that read it
+local function SendCustomHotkeys()
+	for id in pairs( g_CustomActions ) do
+		ApplyHotkey( CUSTOM_CAT, id, GetHotkey( CUSTOM_CAT, id ) );
+	end
+end
+LuaEvents.SnowveHotkeysRequestCustom.Add( SendCustomHotkeys );
 
 -------------------------------------------------
 -- Linked actions
@@ -419,6 +520,87 @@ local function ShowEntryHotkey( cat, id, HK )
 end
 
 -------------------------------------------------
+-- Clash warning
+-------------------------------------------------
+local function SameHotkey( a, b )
+	return a.HotKey == b.HotKey and ( a.CtrlDown == true ) == ( b.CtrlDown == true ) and ( a.AltDown == true ) == ( b.AltDown == true )
+		and ( a.ShiftDown == true ) == ( b.ShiftDown == true );
+end
+
+-- Names of the other actions that already have HK, the key cat/id is about to get. Left out: no clash when cat/id
+-- already has HK, or HK is no key; its linked actions (they move with it); actions hidden from the list (internal ones,
+-- promotions no unit can choose); and an action whose default is HK when HK is cat/id's default too, since the game
+-- ships those on one key on purpose (never available together, e.g. a Worker's build and a warship's mission).
+local MAX_CLASH_NAMES = 6;
+local function FindClashes( cat, id, HK )
+	local names = {};
+	if HK.HotKey == nil or HK.HotKey == "" or SameHotkey( GetHotkey( cat, id ), HK ) then
+		return names;
+	end
+	local skip = {};
+	for _, member in ipairs( GetLinkedActions( cat, id ) ) do
+		skip[member[1] .. ":" .. member[2]] = true;
+	end
+	local bToDefault = SameHotkey( GetDefaultHotkey( cat, id ), HK );
+	-- One query instead of one per action
+	local saved = {};
+	for row in g_HotkeyData.Query( "SELECT Name, Value FROM SimpleValues WHERE Name LIKE '" .. STORE_PREFIX .. "%'" ) do
+		saved[row.Name] = DecodeHotkey( row.Value );
+	end
+	local seen = {};
+	for _, c in ipairs( GetCategoryList() ) do
+		local category = CategoryName( c );
+		for _, row in ipairs( GetActionRows( c ) ) do
+			if not skip[c .. ":" .. row.ID] and not IsHiddenAction( category, row ) then
+				local default = GetDefaultHotkey( c, row.ID );
+				local current = saved[StoreName( c, row.Type )] or default;
+				if SameHotkey( current, HK ) and not ( bToDefault and SameHotkey( default, HK ) ) then
+					local name = ActionName( row );
+					if not seen[name] then
+						seen[name] = true;
+						table.insert( names, name );
+					end
+				end
+			end
+		end
+	end
+	return names;
+end
+
+local g_ClashYes, g_ClashNo = nil, nil;	-- what Yes and No do
+
+local function ShowClashWarning( cat, id, HK, clashes, fnYes, fnNo )
+	local shown = {};
+	for i = 1, math.min( #clashes, MAX_CLASH_NAMES ) do
+		shown[i] = clashes[i];
+	end
+	local list = table.concat( shown, ", " );
+	if #clashes > MAX_CLASH_NAMES then
+		list = list .. " " .. Locale.ConvertTextKey( "TXT_KEY_SNOWVE_HOTKEYS_CLASH_MORE", #clashes - MAX_CLASH_NAMES );
+	end
+	Controls.ClashText:SetText( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_HOTKEYS_CLASH", HotkeyToString( HK ), list, ActionName( GetActionRow( cat, id ) ) ) );
+	g_ClashYes, g_ClashNo = fnYes, fnNo;
+	Controls.ClashPopup:SetHide( false );
+end
+
+local function CloseClashWarning( bYes )
+	local fn = bYes and g_ClashYes or g_ClashNo;
+	g_ClashYes, g_ClashNo = nil, nil;
+	Controls.ClashPopup:SetHide( true );
+	if fn ~= nil then
+		fn();
+	end
+end
+Controls.ClashYes:RegisterCallback( Mouse.eLClick, function() CloseClashWarning( true ); end );
+Controls.ClashNo:RegisterCallback( Mouse.eLClick, function() CloseClashWarning( false ); end );
+
+-- Closing the screen drops the question: nothing is bound
+local function DropClashWarning()
+	g_ClashYes, g_ClashNo = nil, nil;
+	Controls.ClashPopup:SetHide( true );
+end
+
+-------------------------------------------------
 -- Editing
 -------------------------------------------------
 local function ShowEntryIdle( entry, HK )
@@ -448,17 +630,29 @@ function OnHotkeyEditMode( cat, id )
 	g_ListenInput = true;
 end
 
+local function ApplyEdit( cat, id, HK )
+	for _, member in ipairs( GetLinkedActions( cat, id ) ) do
+		ApplyHotkey( member[1], member[2], HK );
+		SaveHotkey( member[1], member[2], HK );
+		ShowEntryHotkey( member[1], member[2], HK );
+	end
+	if g_CurrentEditable ~= nil then
+		ShowEntryIdle( g_CurrentEditable, HK );
+		g_CurrentEditable = nil;
+	end
+end
+
 function OnConfirmEditClick( cat, id )
 	g_ListenInput = false;
 	if g_CurrentEditable ~= nil then
 		local HK = { HotKey = g_InputSeq[4], CtrlDown = g_InputSeq[1], AltDown = g_InputSeq[2], ShiftDown = g_InputSeq[3] };
-		for _, member in ipairs( GetLinkedActions( cat, id ) ) do
-			ApplyHotkey( member[1], member[2], HK );
-			SaveHotkey( member[1], member[2], HK );
-			ShowEntryHotkey( member[1], member[2], HK );
+		local clashes = FindClashes( cat, id, HK );
+		if #clashes == 0 then
+			ApplyEdit( cat, id, HK );
+		else
+			-- No: back to waiting for a key
+			ShowClashWarning( cat, id, HK, clashes, function() ApplyEdit( cat, id, HK ); end, function() OnHotkeyEditMode( cat, id ); end );
 		end
-		ShowEntryIdle( g_CurrentEditable, HK );
-		g_CurrentEditable = nil;
 	end
 end
 
@@ -466,10 +660,9 @@ function OnCancelEditClick( cat, id )
 	StopEditing();
 end
 
-function OnResetHotkeyClick( cat, id )
-	g_ListenInput = false;
+local function ApplyReset( cat, id )
 	for _, member in ipairs( GetLinkedActions( cat, id ) ) do
-		local row = GameInfo[Categories[member[1]]][member[2]];
+		local row = GetActionRow( member[1], member[2] );
 		if row ~= nil then
 			DeleteSavedHotkey( StoreName( member[1], row.Type ) );
 		end
@@ -484,6 +677,17 @@ function OnResetHotkeyClick( cat, id )
 	end
 end
 
+function OnResetHotkeyClick( cat, id )
+	g_ListenInput = false;
+	local HK = GetDefaultHotkey( cat, id );
+	local clashes = FindClashes( cat, id, HK );
+	if #clashes == 0 then
+		ApplyReset( cat, id );
+	else
+		ShowClashWarning( cat, id, HK, clashes, function() ApplyReset( cat, id ); end, StopEditing );
+	end
+end
+
 function OnResetAllHotkeysClick()
 	StopEditing();
 	local names = {};
@@ -493,7 +697,7 @@ function OnResetAllHotkeysClick()
 	for _, name in ipairs( names ) do
 		DeleteSavedHotkey( name );
 		local cat, actionType = ParseStoreName( name );
-		local info = cat and GameInfo[Categories[cat]][actionType];
+		local info = cat and GetActionRow( cat, actionType );
 		if info ~= nil then
 			local HK = GetDefaultHotkey( cat, info.ID );
 			ApplyHotkey( cat, info.ID, HK );
@@ -537,7 +741,7 @@ local g_UnlistedActions = {
 };
 
 -- Internal actions, promotions that can't be chosen and abilities are hidden unless "Show Hidden Actions" is on
-local function IsHiddenAction( category, row )
+function IsHiddenAction( category, row )
 	if g_UnlistedActions[row.Type] then
 		return true;
 	elseif category == "UnitPromotions" then
@@ -563,9 +767,9 @@ function OnShowHiddenCheckbox( bIsChecked )
 	g_bShowHidden = bIsChecked;
 	g_HotkeyData.SetValue( SHOW_HIDDEN_KEY, bIsChecked and 1 or 0 );
 	for cat, entries in pairs( g_StackChildren ) do
-		local category = Categories[cat];
+		local category = CategoryName( cat );
 		for id, entry in pairs( entries ) do
-			if IsHiddenAction( category, GameInfo[category][id] ) then
+			if IsHiddenAction( category, GetActionRow( cat, id ) ) then
 				entry.Root:SetHide( not bIsChecked );
 			end
 		end
@@ -580,7 +784,12 @@ function OnCategoryButtonClick( cat )
 end
 
 local function SetActionIcon( instance, category, row )
-	if category == "Controls" then
+	if row.IconTexture ~= nil then	-- Snowve actions: the 32px icon at the top left of the texture
+		instance.HotkeyDescriptionIcon32:SetTexture( row.IconTexture );
+		instance.HotkeyDescriptionIcon32:SetTextureOffsetVal( 0, 0 );
+		instance.HotkeyDescriptionIcon:SetHide( true );
+		instance.HotkeyDescriptionIcon32:SetHide( false );
+	elseif category == "Controls" then
 		instance.HotkeyDescriptionIcon:SetHide( true );
 	elseif category == "UnitPromotions" then
 		if row.PortraitIndex ~= -1 then
@@ -605,8 +814,8 @@ local function SetActionIcon( instance, category, row )
 end
 
 local function BuildHotkeyList()
-	for cat = 0, #Categories do
-		local category = Categories[cat];
+	for _, cat in ipairs( GetCategoryList() ) do
+		local category = CategoryName( cat );
 		if not HiddenCategories[category] then
 			local separator = {};
 			ContextPtr:BuildInstanceForControl( "CategorySeparator", separator, Controls.HotkeysStack );
@@ -619,10 +828,7 @@ local function BuildHotkeyList()
 			g_CategoryStacks[cat] = stackInstance;
 			g_StackChildren[cat] = {};
 
-			local rows = {};
-			for row in GameInfo[category]() do
-				table.insert( rows, row );
-			end
+			local rows = GetActionRows( cat );
 			table.sort( rows, function( a, b ) return a.ID < b.ID; end );
 
 			for _, row in ipairs( rows ) do
@@ -631,10 +837,7 @@ local function BuildHotkeyList()
 				ContextPtr:BuildInstanceForControl( "KeyEntry", instance, stackInstance.CategoryStack2 );
 
 				local tooltip = row.Help or ( category == "Builds" and row.Recommendation ) or "";
-				-- Plain text: some descriptions carry their own color (e.g. unique improvements) for other screens
-				local name = Locale.ConvertTextKey( row.Description or row.Type or "??" );
-				name = string.gsub( string.gsub( name, "%[COLOR_[%w_]+%]", "" ), "%[ENDCOLOR%]", "" );
-				instance.HotkeyDescriptionLabel:SetText( name );
+				instance.HotkeyDescriptionLabel:SetText( ActionName( row ) );
 				instance.HotkeyDescriptionLabel:LocalizeAndSetToolTip( tooltip );
 				instance.HotkeyDescriptionIcon:LocalizeAndSetToolTip( tooltip );
 				instance.HotkeyDescriptionIcon32:LocalizeAndSetToolTip( tooltip );
@@ -668,6 +871,7 @@ end
 -------------------------------------------------
 local function OnClose()
 	StopEditing();
+	DropClashWarning();
 	Controls.ConfirmResetAllHotkeysPopup:SetHide( true );
 	UIManager:DequeuePopup( ContextPtr );
 end
@@ -680,6 +884,7 @@ end );
 ContextPtr:SetShowHideHandler( function( bIsHide, bIsInit )
 	if bIsHide then
 		StopEditing();
+		DropClashWarning();
 	end
 end );
 
@@ -704,8 +909,12 @@ ContextPtr:SetInputHandler( function( uiMsg, wParam, lParam )
 			local text = KeySequenceToString( g_InputSeq[4] ~= "" and g_InputSeq[4] or nil, g_InputSeq[1], g_InputSeq[2], g_InputSeq[3] );
 			g_CurrentEditable.HotkeyEditFrontLabel:SetText( text );
 		end
+	elseif uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_RETURN and not Controls.ClashPopup:IsHidden() then
+		CloseClashWarning( true );
 	elseif uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_ESCAPE then
-		if not Controls.ConfirmResetAllHotkeysPopup:IsHidden() then
+		if not Controls.ClashPopup:IsHidden() then
+			CloseClashWarning( false );
+		elseif not Controls.ConfirmResetAllHotkeysPopup:IsHidden() then
 			Controls.ConfirmResetAllHotkeysPopup:SetHide( true );
 		else
 			OnClose();
@@ -719,5 +928,6 @@ end );
 -- Init
 -------------------------------------------------
 ApplySavedHotkeys();
+SendCustomHotkeys();
 BuildHotkeyList();
 ContextPtr:SetHide( true );

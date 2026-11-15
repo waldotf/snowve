@@ -325,6 +325,9 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(SetOccupied);
 
 	Method(IsPuppet);
+	Method(IsSkirmAutoTrainPromotionAllowed);
+	Method(IsSkirmAutoTrainPromotionAllowedForUnitCombat);
+	Method(GetSkirmAutoPromotionWishlists);
 	Method(SetPuppet);
 
 	Method(GetHappinessFromBuildings);
@@ -377,6 +380,7 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetGoldSpentTraitYield);
 	Method(GetRoadConnectionTraitYield);
 	Method(GetReligionTraitYield);
+	Method(GetCapitalBuildingTraitModifier);
 	Method(ChangeBaseYieldRateFromReligion);
 
 	Method(GetYieldPerPopTimes100);
@@ -2716,6 +2720,54 @@ int CvLuaCity::lIsPuppet(lua_State* L)
 	return BasicLuaMethod(L, &CvCity::IsPuppet);
 }
 //------------------------------------------------------------------------------
+//bool IsSkirmAutoTrainPromotionAllowed(int iUnitType, int iPromotion);
+int CvLuaCity::lIsSkirmAutoTrainPromotionAllowed(lua_State* L)
+{
+	CvCity* pkCity = GetInstance(L);
+	lua_pushboolean(L, pkCity->IsAutoTrainPromotionAllowed(lua_tointeger(L, 2), lua_tointeger(L, 3)));
+	return 1;
+}
+//------------------------------------------------------------------------------
+//bool IsSkirmAutoTrainPromotionAllowedForUnitCombat(int iUnitCombat, int iPromotion);
+int CvLuaCity::lIsSkirmAutoTrainPromotionAllowedForUnitCombat(lua_State* L)
+{
+	CvCity* pkCity = GetInstance(L);
+	lua_pushboolean(L, pkCity->IsAutoTrainPromotionAllowedForUnitCombat(lua_tointeger(L, 2), lua_tointeger(L, 3)));
+	return 1;
+}
+//------------------------------------------------------------------------------
+//table, table GetSkirmAutoPromotionWishlists(): the city's wishlists, { [unit type] = { promotion, ... } } and
+//{ [unit combat class] = { promotion, ... } }, each list in its order
+int CvLuaCity::lGetSkirmAutoPromotionWishlists(lua_State* L)
+{
+	CvCity* pkCity = GetInstance(L);
+	const std::vector<int>& aiEntries = pkCity->GetAutoPromotionEntries();
+	for(int iKind = CvCity::AUTO_PROMOTION_FOR_UNIT; iKind <= CvCity::AUTO_PROMOTION_FOR_UNIT_COMBAT; iKind++)
+	{
+		lua_createtable(L, 0, 0);
+		const int iTable = lua_gettop(L);
+		for(uint ui = 0; ui + 2 < aiEntries.size(); ui += 3)
+		{
+			if(aiEntries[ui] != iKind)
+			{
+				continue;
+			}
+			lua_rawgeti(L, iTable, aiEntries[ui + 1]);
+			if(lua_isnil(L, -1))
+			{
+				lua_pop(L, 1);
+				lua_createtable(L, 0, 0);
+				lua_pushvalue(L, -1);
+				lua_rawseti(L, iTable, aiEntries[ui + 1]);
+			}
+			lua_pushinteger(L, aiEntries[ui + 2]);
+			lua_rawseti(L, -2, (int)lua_objlen(L, -2) + 1);
+			lua_pop(L, 1);
+		}
+	}
+	return 2;
+}
+//------------------------------------------------------------------------------
 //void SetPuppet(bool bValue);
 int CvLuaCity::lSetPuppet(lua_State* L)
 {
@@ -2986,6 +3038,13 @@ int CvLuaCity::lGetRoadConnectionTraitYield(lua_State* L)
 int CvLuaCity::lGetReligionTraitYield(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetReligionTraitYield);
+}
+
+//------------------------------------------------------------------------------
+//int GetCapitalBuildingTraitModifier(YieldTypes eYield); percent from the owner's trait for each building in the capital (Iran)
+int CvLuaCity::lGetCapitalBuildingTraitModifier(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetCapitalBuildingTraitModifier);
 }
 
 //------------------------------------------------------------------------------

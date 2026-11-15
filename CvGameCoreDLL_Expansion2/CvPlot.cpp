@@ -2406,6 +2406,16 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 					}
 				}
 			}
+
+			// Own Land Restriction - never on a tile another player owns, a teammate's included (civ-unique improvements).
+			// Unowned tiles are left to the rules above. Checked even with IgnoreOwnership; gifts to minors (!bTestPlotOwner) skip it.
+			if(bTestPlotOwner && GC.getImprovementInfo(eImprovement)->IsOwnLandRestriction())
+			{
+				if(isOwned() && getOwner() != ePlayer)
+				{
+					return false;
+				}
+			}
 		}
 
 		bValid = true;
@@ -2423,6 +2433,12 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 				return false;
 			}
 
+			// A pillaged Route has to be repaired before any Route (Road or Railroad) is built here
+			if(IsRoutePillaged())
+			{
+				return false;
+			}
+
 			CvRouteInfo* pkPlotRoute = GC.getRouteInfo(getRouteType());
 			CvRouteInfo* pkBuildRoute = GC.getRouteInfo(eRoute);
 			if(pkPlotRoute && pkBuildRoute)
@@ -2430,10 +2446,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 				// Can't build an older, less useful Route over the top of an existing one
 				if(pkPlotRoute->getValue() >= pkBuildRoute->getValue())
 				{
-					if(!IsRoutePillaged())
-					{
-						return false;
-					}
+					return false;
 				}
 			}
 		}
@@ -2489,32 +2502,15 @@ int CvPlot::getBuildTime(BuildTypes eBuild, PlayerTypes ePlayer) const
 		}
 	}
 
-	// Repair is either 3 turns or the original build time, whichever is shorter
+	// Repair takes BUILD_REPAIR's Time as it stands, on every tile, game speed and start era: no
+	// feature, terrain, speed or era scaling, and no shortcut to a cheaper route's build time
+	// (that made repairs on a Railroad 1 turn on Quick). Time 250 is 2 turns for a Worker with
+	// no speed bonus (100 on the turn it is ordered, then 100 at the start of each turn: done at
+	// the start of the second) and 1 turn with any bonus, the smallest being +25% (125 + 125).
 	if(GC.getBuildInfo(eBuild)->isRepair())
 	{
-		RouteTypes eRoute = getRouteType();
-
-		if(eRoute != NO_ROUTE)
-		{
-			for(int iBuildLoop = 0; iBuildLoop < GC.getNumBuildInfos(); iBuildLoop++)
-			{
-				CvBuildInfo* pkBuildInfo = GC.getBuildInfo((BuildTypes) iBuildLoop);
-				if(!pkBuildInfo)
-				{
-					continue;
-				}
-
-				if(pkBuildInfo->getRoute() == eRoute)
-				{
-					if(pkBuildInfo->getTime() < iTime)
-					{
-						iTime = pkBuildInfo->getTime();
-					}
-				}
-			}
-		}
+		return iTime;
 	}
-	// End Repair time mod
 
 	if(getFeatureType() != NO_FEATURE)
 	{
@@ -5256,6 +5252,9 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 					{
 						DoFindCityToLinkResourceTo();
 					}
+
+					// Iran's oil company: the new owner may see this resource before its tech reveals it
+					UpdateResourceRevealInBorders();
 				}
 
 				// update the high water mark for player (if human)
@@ -5835,6 +5834,12 @@ ResourceTypes CvPlot::getResourceType(TeamTypes eTeam) const
 	{
 		if(m_eResourceType != NO_RESOURCE)
 		{
+			// Shown on this tile alone (Iran's oil company, Japan's antiquity sites): before the tech and the policy that reveal it
+			if(IsResourceForceReveal(eTeam))
+			{
+				return (ResourceTypes)m_eResourceType;
+			}
+
 			CvGame& Game = GC.getGame();
 			bool bDebug = Game.isDebugMode();
 
@@ -5848,8 +5853,7 @@ ResourceTypes CvPlot::getResourceType(TeamTypes eTeam) const
 			}
 
 			if(!bDebug && !GET_TEAM(eTeam).GetTeamTechs()->HasTech((TechTypes)(GC.getResourceInfo((ResourceTypes)m_eResourceType)->getTechReveal())) &&
-			        !GET_TEAM(eTeam).isForceRevealedResource((ResourceTypes)m_eResourceType) &&
-			        !IsResourceForceReveal(eTeam))
+			        !GET_TEAM(eTeam).isForceRevealedResource((ResourceTypes)m_eResourceType))
 			{
 				return NO_RESOURCE;
 			}
@@ -8414,6 +8418,56 @@ void CvPlot::SetResourceForceReveal(TeamTypes eTeam, bool bValue)
 }
 
 //	--------------------------------------------------------------------------------
+/// Iran's oil company (Buildings.ResourceRevealInBorders) and Japan's Bunkazai (Trait_ResourceRevealInBorders,
+/// antiquity sites): the owner's team sees this tile's resource before the tech or policy that reveals it, while
+/// the owner has a building or trait that reveals that resource in its borders. Only what is shown changes: the
+/// resource is counted and linked to a city once the tech comes, as for anyone. A hidden antiquity site shown this
+/// way can be dug. Once seen it stays seen, like a resource shown by a ruin, even if the tile later changes hands.
+void CvPlot::UpdateResourceRevealInBorders()
+{
+	if(m_eResourceType == NO_RESOURCE || getOwner() == NO_PLAYER)
+	{
+		return;
+	}
+
+	const TeamTypes eTeam = getTeam();
+	if(eTeam == NO_TEAM || IsResourceForceReveal(eTeam))
+	{
+		return;
+	}
+
+	const ResourceTypes eResource = (ResourceTypes)m_eResourceType;
+	CvResourceInfo* pkResourceInfo = GC.getResourceInfo(eResource);
+	if(pkResourceInfo == NULL)
+	{
+		return;
+	}
+
+	// Already shown by the team's techs and policies (as in getResourceType; a hidden antiquity site has no tech, only
+	// the Aesthetics finisher)
+	CvTeam& kTeam = GET_TEAM(eTeam);
+	const bool bTechShows = kTeam.GetTeamTechs()->HasTech((TechTypes)pkResourceInfo->getTechReveal()) || kTeam.isForceRevealedResource(eResource);
+	const int iPolicyReveal = pkResourceInfo->getPolicyReveal();
+	const bool bPolicyShows = iPolicyReveal == NO_POLICY || kTeam.HavePolicyInTeam((PolicyTypes)iPolicyReveal);
+	if(bTechShows && bPolicyShows)
+	{
+		return;
+	}
+
+	if(!GET_PLAYER(getOwner()).IsResourceRevealedInBorders(eResource))
+	{
+		return;
+	}
+
+	SetResourceForceReveal(eTeam, true);
+	updateYield();
+	if(eTeam == GC.getGame().getActiveTeam())
+	{
+		setLayoutDirty(true);
+	}
+}
+
+//	--------------------------------------------------------------------------------
 bool CvPlot::IsNoSettling(PlayerTypes eMajor) const
 {
 	CvAssertMsg(eMajor >= 0, "eMajor is expected to be non-negative (invalid Index)");
@@ -8974,6 +9028,52 @@ bool CvPlot::setRevealedRouteType(TeamTypes eTeam, RouteTypes eNewValue)
 }
 
 //	--------------------------------------------------------------------------------
+// Turn reset: every build with progress on this tile, as pairs (build, progress), and the improvement it was for
+void CvPlot::GetBuildProgressForTurnReset(int& iImprovementUnderConstruction, std::vector<int>& aiBuildProgress) const
+{
+	iImprovementUnderConstruction = m_eImprovementTypeUnderConstruction;
+	aiBuildProgress.clear();
+	if(NULL != m_paiBuildProgress)
+	{
+		for(int iI = 0; iI < GC.getNumBuildInfos(); iI++)
+		{
+			if(m_paiBuildProgress[iI] != 0)
+			{
+				aiBuildProgress.push_back(iI);
+				aiBuildProgress.push_back(m_paiBuildProgress[iI]);
+			}
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+// Turn reset: puts back what GetBuildProgressForTurnReset read; every other build goes back to no progress
+void CvPlot::SetBuildProgressForTurnReset(int iImprovementUnderConstruction, const std::vector<int>& aiBuildProgress)
+{
+	m_eImprovementTypeUnderConstruction = (char)iImprovementUnderConstruction;
+	if(NULL == m_paiBuildProgress)
+	{
+		if(aiBuildProgress.empty())
+		{
+			return;
+		}
+		m_paiBuildProgress = FNEW(short[GC.getNumBuildInfos()], c_eCiv5GameplayDLL, 0);
+	}
+	for(int iI = 0; iI < GC.getNumBuildInfos(); iI++)
+	{
+		m_paiBuildProgress[iI] = 0;
+	}
+	for(unsigned int ui = 0; ui + 1 < aiBuildProgress.size(); ui += 2)
+	{
+		const int iBuild = aiBuildProgress[ui];
+		if(iBuild >= 0 && iBuild < GC.getNumBuildInfos())
+		{
+			m_paiBuildProgress[iBuild] = (short)aiBuildProgress[ui + 1];
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
 void CvPlot::SilentlyResetAllBuildProgress()
 {
 	if(NULL != m_paiBuildProgress)  // if it doesn't exist no point in clearing it out
@@ -9086,8 +9186,9 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 					}
 				}
 
-				// If we want to prompt the user about archaeology, let's record that
-				if (newImprovementEntry.IsPromptWhenComplete())
+				// If we want to prompt the user about archaeology, let's record that. A Builds.ArchaeologyLandmark dig (Japan's
+				// Kami no te) asks nothing: CvUnit::build makes it a Landmark.
+				if (newImprovementEntry.IsPromptWhenComplete() && !pkBuildInfo->IsArchaeologyLandmark())
 				{
 					CvAssertMsg (GetArchaeologicalRecord().m_eArtifactType != NO_GREAT_WORK_ARTIFACT_CLASS, "Archaeological dig complete but no archeology data found!");
 
@@ -9184,6 +9285,7 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 					{
 						GET_PLAYER(pCity->getOwner()).ChangeNumChops(iProduction);
 						pCity->changeFeatureProduction(iProduction);
+						kPlayer.RecordTurnResetChop(*pCity, iProduction, 0);
 						if(pCity->getOwner() == GC.getGame().getActivePlayer())
 						{
 							strBuffer = GetLocalizedText("TXT_KEY_MISC_CLEARING_FEATURE_RESOURCE", GC.getFeatureInfo(getFeatureType())->GetTextKey(), iProduction, pCity->getNameKey());
@@ -9194,6 +9296,7 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 					if (iFood > 0)
 					{
 						pCity->changeFood(iFood);
+						kPlayer.RecordTurnResetChop(*pCity, 0, iFood);
 						if(pCity->getOwner() == GC.getGame().getActivePlayer())
 						{
 							strBuffer = GetLocalizedText("TXT_KEY_MISC_CLEARING_FEATURE_FOOD", GC.getFeatureInfo(getFeatureType())->GetTextKey(), iFood, pCity->getNameKey());

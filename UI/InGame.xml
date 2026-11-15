@@ -5,7 +5,8 @@
      so the marks draw just above the map: over yield and resource icons, under unit flags, city banners, every
      panel, the chat and all popups. Loaded from InGame.lua with LoadNewContext it was the last child of InGame
      and drew over everything. And the SnowvePanels container right after WorldView, which SnowveSettlePlans
-     moves its Player Indicators panel into so that panel draws over WorldView's panels and under the popups. -->
+     moves its Player Indicators panel into so that panel draws over WorldView's panels and under the popups.
+     Also SnowveTurnResetLock after BulkUI: the Reset Turn lock screen, over everything while a reset is confirmed. -->
 <Context Name="InGame">
 	<LuaContext FileName="Assets/UI/Civilopedia/CivilopediaScreen" ID="CivilopediaScreen" Hidden="True"/>
 	<Container Size="F,F" ID="BulkUI">
@@ -96,6 +97,8 @@
 		</Container>
 		<LuaContext FileName="Assets/UI/FrontEnd/ExitConfirm" Hidden="1"/>
 	</Container>
+	<!-- Snowve: "<Player> is resetting their turn", over every panel while a Reset Turn is confirmed -->
+	<LuaContext FileName="SnowveTurnResetLock" ID="SnowveTurnResetLock" Hidden="1"/>
 	<LuaContext FileName="Assets/UI/InGame/DebugMenu" ID="DebugMenu" Hidden="True"/>
 	<LuaContext FileName="Assets/UI/InGame/NetworkDebug" ID="NetworkDebug" Hidden="1"/>
 	<Label ID="FPSText" String="FPS" Anchor="C,B" Offset="0,60" Hidden="True"/>

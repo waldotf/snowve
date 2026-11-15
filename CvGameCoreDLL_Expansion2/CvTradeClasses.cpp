@@ -344,24 +344,12 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 	m_aTradeConnections[iNewTradeRouteIndex].m_iTradeUnitLocationIndex = 0;
 	m_aTradeConnections[iNewTradeRouteIndex].m_bTradeUnitMovingForward = true;
 
-	int iRouteSpeed = GET_PLAYER(pOriginCity->getOwner()).GetTrade()->GetTradeRouteSpeed(eDomain);
-	int iTurnsPerCircuit = 1;
-	if (iRouteSpeed != 0)
-	{
-		iTurnsPerCircuit = ((m_aTradeConnections[iNewTradeRouteIndex].m_aPlotList.size() - 1) * 2) / iRouteSpeed;
-	}
-	
-	int iTargetTurns = 30; // how many turns do we want the cycle to consume
-	iTargetTurns = iTargetTurns * GC.getGame().getGameSpeedInfo().getCulturePercent() / 100;
-	int iCircuitsToComplete = 1; // how many circuits do we want this trade route to run to reach the target turns
-	if (iTurnsPerCircuit != 0)
-	{
-		iCircuitsToComplete = max(iTargetTurns / iTurnsPerCircuit, 2);
-	}
-
+	// Snowve: every route lasts the same number of turns whatever its length (GetTradeRouteDurationTurns). The
+	// base game ran a whole number of round trips instead (at least 2), so routes lasted anywhere from about half
+	// to double the target. The unit keeps going back and forth until the turn comes (MoveUnits ends it then).
 	m_aTradeConnections[iNewTradeRouteIndex].m_iCircuitsCompleted = 0;
-	m_aTradeConnections[iNewTradeRouteIndex].m_iCircuitsToComplete = iCircuitsToComplete;
-	m_aTradeConnections[iNewTradeRouteIndex].m_iTurnRouteComplete = (iTurnsPerCircuit * iCircuitsToComplete) + GC.getGame().getGameTurn();
+	m_aTradeConnections[iNewTradeRouteIndex].m_iCircuitsToComplete = INT_MAX;	// never stops on round trips
+	m_aTradeConnections[iNewTradeRouteIndex].m_iTurnRouteComplete = GetTradeRouteDurationTurns() + GC.getGame().getGameTurn();
 
 	GET_PLAYER(eOriginPlayer).GetTrade()->UpdateTradeConnectionValues();
 	if (eDestPlayer != eOriginPlayer)
@@ -410,6 +398,30 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 	
 
 	return true;
+}
+
+//	--------------------------------------------------------------------------------
+/// Snowve: how many turns a new trade route lasts. TRADE_ROUTE_DURATION_QUICK (Override/CIV5Units.xml Defines) is
+/// the length on Quick speed; other speeds scale it by their CulturePercent against Quick's (as the base game's
+/// 30-turn target scaled), rounded.
+int CvGameTrade::GetTradeRouteDurationTurns()
+{
+	int iQuickTurns = GC.getTRADE_ROUTE_DURATION_QUICK();
+	if (iQuickTurns <= 0)
+	{
+		iQuickTurns = 25;
+	}
+
+	int iQuickPercent = 67;
+	const GameSpeedTypes eQuick = (GameSpeedTypes)GC.getInfoTypeForString("GAMESPEED_QUICK", true);
+	CvGameSpeedInfo* pkQuick = (eQuick != NO_GAMESPEED) ? GC.getGameSpeedInfo(eQuick) : NULL;
+	if (pkQuick != NULL && pkQuick->getCulturePercent() > 0)
+	{
+		iQuickPercent = pkQuick->getCulturePercent();
+	}
+
+	const int iTurns = (iQuickTurns * GC.getGame().getGameSpeedInfo().getCulturePercent() + iQuickPercent / 2) / iQuickPercent;
+	return max(iTurns, 1);
 }
 
 //	--------------------------------------------------------------------------------
@@ -1804,9 +1816,30 @@ void CvPlayerTrade::MoveUnits (void)
 		if (pTradeConnection->m_eOriginOwner == m_pPlayer->GetID())
 		{
 			pTrade->MoveUnit(ui);
+		}
+	}
 
-			// check to see if the trade route is still active but the circuit is completed
-			if (!pTrade->IsTradeRouteIndexEmpty(ui) && pTradeConnection->m_iCircuitsCompleted >= pTradeConnection->m_iCircuitsToComplete)
+	// Snowve: with GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN, CvGame::updateMoves ends them instead, once every
+	// player's turn processing for this turn has run
+	if (!GC.getGame().IsTradeRoutesEndAfterTurnOption())
+	{
+		ExpireRoutes();
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Snowve: ends this player's routes whose turn has come (GetTradeRouteDurationTurns), bringing the unit back home.
+/// From MoveUnits (at the start of the player's turn processing), or with GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN
+/// from CvGame::updateMoves after every player's processing.
+void CvPlayerTrade::ExpireRoutes (void)
+{
+	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
+	for (uint ui = 0; ui < pTrade->m_aTradeConnections.size(); ui++)
+	{
+		TradeConnection* pTradeConnection = &(pTrade->m_aTradeConnections[ui]);
+		if (pTradeConnection->m_eOriginOwner == m_pPlayer->GetID())
+		{
+			if (!pTrade->IsTradeRouteIndexEmpty(ui) && GC.getGame().getGameTurn() >= pTradeConnection->m_iTurnRouteComplete)
 			{
 				m_aRecentlyExpiredConnections.push_back(*pTradeConnection);
 

@@ -64,8 +64,19 @@
 //	 * CvPlayer save version reset for expansion pack 2.
 // Version 19
 //	 * Fighting Ability counters (m_iFightingKillValue ... m_iFightingHealed), appended at the end.
+// Version 20
+//	 * Nuke replay graph counters (m_iNukeDamageDealt, m_iNukeUnitsKilled), appended at the end.
+// Version 21
+//	 * Turn reset state (CvPlayer::WriteTurnReset in CvTurnReset.cpp), appended at the end.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 19;
+const int g_CurrentCvPlayerVersion = 21;
+
+
+// Fighting Ability: what a city conquest counts as a kill for the conqueror and a loss for the old owner, in units
+// (CvPlayer::GetFightingUnitValue); see RecordFightingCityCapture
+static const int FIGHTING_CITY_CAPTURE_UNITS = 8;				// taking someone else's city
+static const int FIGHTING_CITY_RECAPTURE_UNITS = 1;				// taking back a city your team founded
+static const int FIGHTING_SPOILS_UNITS_PER_1000_SCIENCE = 3;	// plus this per 1000 Science of a tech taken by Spoils of War
 
 //Simply empty check utility.
 bool isEmpty(const char* szString)
@@ -187,6 +198,19 @@ CvPlayer::CvPlayer() :
 	, m_iFightingDamageDealt(0)
 	, m_iFightingDamageTaken(0)
 	, m_iFightingHealed(0)
+	, m_iNukeDamageDealt(0)
+	, m_iNukeUnitsKilled(0)
+	, m_iTurnResetTurn(-1)
+	, m_iTurnResetGold(0)
+	, m_iTurnResetImprovementsBuilt(0)
+	, m_bTurnResetGreatPersonUsed(false)
+	, m_bTurnResetReligionUsed(false)
+	, m_bTurnResetBarbarians(false)
+	, m_bTurnResetTech(false)
+	, m_iActionResetCount(0)
+	, m_iTurnResetFoundDepth(0)
+	, m_iTurnResetFoundFirstPlot(0)
+	, m_bTurnResetBuildActive(false)
 	, m_iTurnsStagnated(0)
 	, m_iGoldSpentBuys(0)
 	, m_iGoldSpentUpgrades(0)
@@ -879,6 +903,28 @@ void CvPlayer::uninit()
 	m_iFightingDamageDealt = 0;
 	m_iFightingDamageTaken = 0;
 	m_iFightingHealed = 0;
+	m_iNukeDamageDealt = 0;
+	m_iNukeUnitsKilled = 0;
+	m_iTurnResetTurn = -1;
+	m_aTurnResetUnits.clear();
+	m_aTurnResetPlots.clear();
+	m_aTurnResetCities.clear();
+	m_aTurnResetChops.clear();
+	m_aiTurnResetCreatedUnits.clear();
+	m_aiTurnResetTradeRoutes.clear();
+	m_aiTurnResetPlotBuys.clear();
+	m_iTurnResetGold = 0;
+	m_iTurnResetImprovementsBuilt = 0;
+	m_bTurnResetGreatPersonUsed = false;
+	m_bTurnResetReligionUsed = false;
+	m_bTurnResetBarbarians = false;
+	m_bTurnResetTech = false;
+	ClearTurnResetPending();	// a reset waiting to be confirmed doesn't outlive a reload
+	m_iActionResetCount = 0;
+	m_iTurnResetFoundDepth = 0;
+	m_iTurnResetFoundFirstPlot = 0;
+	m_aiTurnResetFoundCounters.clear();
+	m_bTurnResetBuildActive = false;
 	m_iTurnsStagnated = 0;
 	m_iGoldSpentBuys = 0;
 	m_iGoldSpentUpgrades = 0;
@@ -1889,6 +1935,10 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 			pNotifications->Add(NOTIFICATION_CITY_LOST, locString.toUTF8(), locSummary.toUTF8(), pOldCity->getX(), pOldCity->getY(), -1);
 		}
 
+		// Fighting Ability: 8 units for a capture, 1 for taking back a city your team founded
+		const bool bFightingRecapture = (GET_PLAYER(pOldCity->getOriginalOwner()).getTeam() == getTeam());
+		RecordFightingCityCapture(pOldCity, 1000 * (bFightingRecapture ? FIGHTING_CITY_RECAPTURE_UNITS : FIGHTING_CITY_CAPTURE_UNITS));
+
 		if(!isBarbarian() && !pOldCity->isBarbarian())
 		{
 			int iDefaultCityValue = /*150*/ GC.getWAR_DAMAGE_LEVEL_CITY_WEIGHT();
@@ -2030,7 +2080,12 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 		}
 		if (!bTeamHasCaptured && !GET_PLAYER(pOldCity->getOriginalOwner()).isMinorCiv())
 		{
-			DoTechFromCityConquer(pOldCity);
+			const TechTypes eSpoilsTech = DoTechFromCityConquer(pOldCity);
+			if (eSpoilsTech != NO_TECH)
+			{
+				// Fighting Ability: 3 units more per 1000 Science the tech would have cost this team
+				RecordFightingCityCapture(pOldCity, FIGHTING_SPOILS_UNITS_PER_1000_SCIENCE * GET_TEAM(getTeam()).GetTeamTechs()->GetResearchCost(eSpoilsTech));
+			}
 		}
 	//}
 		if (GetPlayerTraits()->IsTechFromCityConquer())
@@ -3472,6 +3527,12 @@ CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI,
 	{
 		pUnit->init(pUnit->GetID(), eUnit, ((eUnitAI == NO_UNITAI) ? ((UnitAITypes)(pkUnitDef->GetDefaultUnitAIType())) : eUnitAI), GetID(), iX, iY, eFacingDirection, bNoMove, bSetupGraphical, iMapLayer, iNumGoodyHutsPopped);
 
+		// Turn reset: a unit that appears while a city is being founded (a free unit) goes away if the founding is undone
+		if(m_iTurnResetFoundDepth > 0)
+		{
+			RecordTurnResetUnitCreated(*pUnit);
+		}
+
 		// slewis - added for the tutorial
 		if(pUnit->getUnitInfo().GetWorkRate() > 0 && pUnit->getUnitInfo().GetDomainType() == DOMAIN_LAND)
 		{
@@ -3509,6 +3570,12 @@ CvUnit* CvPlayer::initUnitWithNameOffset(UnitTypes eUnit, int nameOffset, int iX
 	if(NULL != pUnit)
 	{
 		pUnit->initWithNameOffset(pUnit->GetID(), eUnit, nameOffset, ((eUnitAI == NO_UNITAI) ? ((UnitAITypes)(pkUnitDef->GetDefaultUnitAIType())) : eUnitAI), GetID(), iX, iY, eFacingDirection, bNoMove, bSetupGraphical, iMapLayer, iNumGoodyHutsPopped);
+
+		// Turn reset: a unit that appears while a city is being founded (a free unit) goes away if the founding is undone
+		if(m_iTurnResetFoundDepth > 0)
+		{
+			RecordTurnResetUnitCreated(*pUnit);
+		}
 
 		// slewis - added for the tutorial
 		if(pUnit->getUnitInfo().GetWorkRate() > 0 && pUnit->getUnitInfo().GetDomainType() == DOMAIN_LAND)
@@ -5532,6 +5599,50 @@ int CvPlayer::countNumBuildings(BuildingTypes eBuilding) const
 	}
 
 	return iCount;
+}
+
+//	--------------------------------------------------------------------------------
+/// Do we have a building or trait that shows us eResource in our own territory before its tech or policy? (Iran's oil
+/// company, Buildings.ResourceRevealInBorders; Japan's antiquity sites, Trait_ResourceRevealInBorders). Asked when a
+/// tile with an unrevealed resource joins our territory.
+bool CvPlayer::IsResourceRevealedInBorders(ResourceTypes eResource) const
+{
+	if(eResource == NO_RESOURCE)
+	{
+		return false;
+	}
+
+	if(m_pTraits->IsResourceRevealedInBorders(eResource))
+	{
+		return true;
+	}
+
+	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
+		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+		if(pkBuildingInfo != NULL && pkBuildingInfo->GetResourceRevealInBorders() == eResource && countNumBuildings(eBuilding) > 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+//	--------------------------------------------------------------------------------
+/// Show eResource on every tile we own (Iran's oil company, when it is built); see CvPlot::UpdateResourceRevealInBorders
+void CvPlayer::DoRevealResourceInBorders(ResourceTypes eResource)
+{
+	const int iNumPlots = GC.getMap().numPlots();
+	for(int iPlotLoop = 0; iPlotLoop < iNumPlots; iPlotLoop++)
+	{
+		CvPlot* pLoopPlot = GC.getMap().plotByIndexUnchecked(iPlotLoop);
+		if(pLoopPlot->getOwner() == GetID() && pLoopPlot->getResourceType() == eResource)
+		{
+			pLoopPlot->UpdateResourceRevealInBorders();
+		}
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -8200,6 +8311,21 @@ int CvPlayer::getProductionNeeded(UnitTypes eUnit) const
 	iProductionNeeded *= (100 + pkUnitEntry->GetFinalProductionCostModifier());
 	iProductionNeeded /= 100;
 
+	// Iran: units that need a resource the trait names cost more (Uranium: +100%, twice as long to build)
+	int iResourceCostModifier = 0;
+	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
+	{
+		if(pkUnitEntry->GetResourceQuantityRequirement(iResourceLoop) > 0)
+		{
+			iResourceCostModifier += GetPlayerTraits()->GetResourceProductionCostModifier((ResourceTypes)iResourceLoop);
+		}
+	}
+	if(iResourceCostModifier != 0)
+	{
+		iProductionNeeded *= (100 + iResourceCostModifier);
+		iProductionNeeded /= 100;
+	}
+
 	return std::max(1, iProductionNeeded);
 }
 
@@ -8298,6 +8424,21 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 		}
 
 		iProductionNeeded *= std::max(0, ((GC.getGame().getHandicapInfo().getAIPerEraModifier() * GetCurrentEra()) + 100));
+		iProductionNeeded /= 100;
+	}
+
+	// Iran: buildings that need a resource the trait names cost more (Uranium: +100%, twice as long to build)
+	int iResourceCostModifier = 0;
+	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
+	{
+		if(pkBuildingInfo->GetResourceQuantityRequirement(iResourceLoop) > 0)
+		{
+			iResourceCostModifier += GetPlayerTraits()->GetResourceProductionCostModifier((ResourceTypes)iResourceLoop);
+		}
+	}
+	if(iResourceCostModifier != 0)
+	{
+		iProductionNeeded *= (100 + iResourceCostModifier);
 		iProductionNeeded /= 100;
 	}
 
@@ -9467,7 +9608,8 @@ void CvPlayer::ChangeUnitsDamageHealed(int iChange)
 // Fighting Ability (replay graph, ported from skirm 8.4.3, whose DLL source is not in this repo; the formula was
 // read from its compiled DLL). Every amount is weighted by the unit involved (CvUnit::GetFightingValue): a kill or
 // loss adds the unit's value, damage dealt/taken and healing add 10000 * HP / value. Damage to a city adds
-// 10000 * HP / (50 * its strength value). Barbarians count on neither side.
+// 10000 * HP / (50 * its strength value); conquering one adds a number of units to kills/losses (snowve's
+// addition, RecordFightingCityCapture). Barbarians count on neither side.
 void CvPlayer::ChangeFightingKillValue(int iChange)
 {
 	m_iFightingKillValue += iChange;
@@ -9506,14 +9648,96 @@ void CvPlayer::RecordFightingCityDamage(const CvCity* pCity, int iDamage, Player
 	ChangeFightingDamageTaken(iWeighted);
 }
 
+/// Fighting Ability: what one unit is worth when a city changes hands, the average GetFightingValue of the combat
+/// units this player and eOther own right now (both armies; promotions and the half value at sea included). In
+/// acquireCity the conqueror always has at least the unit that took the city, so the average is never empty.
+int CvPlayer::GetFightingUnitValue(PlayerTypes eOther) const
+{
+	long long iTotal = 0;
+	int iCount = 0;
+	for(int iSide = 0; iSide < 2; iSide++)
+	{
+		const PlayerTypes ePlayer = (iSide == 0) ? GetID() : eOther;
+		if(ePlayer == NO_PLAYER || (iSide == 1 && ePlayer == GetID()))
+		{
+			continue;
+		}
+		const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		int iLoop;
+		for(const CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+		{
+			const int iValue = pLoopUnit->IsCombatUnit() ? pLoopUnit->GetFightingValue() : 0;
+			if(iValue > 0)
+			{
+				iTotal += iValue;
+				iCount++;
+			}
+		}
+	}
+	return (iCount > 0) ? (int)(iTotal / iCount) : 0;
+}
+
+/// This player conquered pCity (called from acquireCity before the city changes hands). Counts iUnitsTimes1000 / 1000
+/// units (GetFightingUnitValue) as a kill for this player and a loss for its old owner. acquireCity passes 8 units
+/// for a capture, 1 for taking back a city your team founded, and on a Spoils of War tech another 3 per 1000 Science
+/// the tech would have cost (the FIGHTING_* constants at the top of this file). Not in skirm. Only conquest; gifts,
+/// trades, annexing and revolts do not count, and barbarians count on neither side.
+void CvPlayer::RecordFightingCityCapture(const CvCity* pCity, int iUnitsTimes1000)
+{
+	if(pCity == NULL || iUnitsTimes1000 <= 0 || isBarbarian() || pCity->isBarbarian() || pCity->getOwner() == GetID())
+	{
+		return;
+	}
+
+	const long long iValue = (long long)GetFightingUnitValue(pCity->getOwner()) * iUnitsTimes1000 / 1000;
+	if(iValue <= 0)
+	{
+		return;
+	}
+	const int iClamped = (int)std::min(iValue, (long long)100000000);	// a sanity cap; real values are under 1M
+	ChangeFightingKillValue(iClamped);
+	GET_PLAYER(pCity->getOwner()).ChangeFightingLossValue(iClamped);
+}
+
 /// -100 to 100: 50% kills vs losses, 30% damage dealt vs taken, 20% healing vs damage taken, each as
-/// 100 * (a - b) / (a + b) (0 while a + b is 0). Integer math rounding toward zero, as skirm's.
+/// 100 * (a - b) / (a + b) (0 while a + b is 0). Integer math rounding toward zero, as skirm's, but in 64 bits:
+/// 100 * a overflows an int past ~21M, which kill values can reach in a long war now that cities count.
+static int FightingRatio(int iA, int iB)
+{
+	const long long iSum = (long long)iA + iB;
+	return (iSum > 0) ? (int)(100 * ((long long)iA - iB) / iSum) : 0;
+}
+
 int CvPlayer::GetFightingAbility() const
 {
-	const int iKills = (m_iFightingKillValue + m_iFightingLossValue > 0) ? 100 * (m_iFightingKillValue - m_iFightingLossValue) / (m_iFightingKillValue + m_iFightingLossValue) : 0;
-	const int iDamage = (m_iFightingDamageDealt + m_iFightingDamageTaken > 0) ? 100 * (m_iFightingDamageDealt - m_iFightingDamageTaken) / (m_iFightingDamageDealt + m_iFightingDamageTaken) : 0;
-	const int iHealing = (m_iFightingHealed + m_iFightingDamageTaken > 0) ? 100 * (m_iFightingHealed - m_iFightingDamageTaken) / (m_iFightingHealed + m_iFightingDamageTaken) : 0;
+	const int iKills = FightingRatio(m_iFightingKillValue, m_iFightingLossValue);
+	const int iDamage = FightingRatio(m_iFightingDamageDealt, m_iFightingDamageTaken);
+	const int iHealing = FightingRatio(m_iFightingHealed, m_iFightingDamageTaken);
 	return (50 * iKills + 30 * iDamage + 20 * iHealing) / 100;
+}
+
+//	--------------------------------------------------------------------------------
+// Nuke replay graphs, counted in CvUnitCombat::ApplyNuclearExplosionDamage. Damage is HP off units and cities of
+// any other player (all a city has left if the blast destroys it); kills are units with a CombatClass, like
+// REPLAYDATASET_NUMKILLEDUNITS, including those wiped out with a destroyed city. Not population.
+int CvPlayer::GetNukeDamageDealt() const
+{
+	return m_iNukeDamageDealt;
+}
+
+void CvPlayer::ChangeNukeDamageDealt(int iChange)
+{
+	m_iNukeDamageDealt += iChange;
+}
+
+int CvPlayer::GetNukeUnitsKilled() const
+{
+	return m_iNukeUnitsKilled;
+}
+
+void CvPlayer::ChangeNukeUnitsKilled(int iChange)
+{
+	m_iNukeUnitsKilled += iChange;
 }
 
 int CvPlayer::GetTurnsStagnated() const
@@ -11395,7 +11619,8 @@ void CvPlayer::DoGreatWorkFromCityConquer(CvCity* pConqueredCity)
 
 //	--------------------------------------------------------------------------------
 /// Each a technology from conquering a city
-void CvPlayer::DoTechFromCityConquer(CvCity* pConqueredCity)
+/// Returns the tech taken, NO_TECH if none
+TechTypes CvPlayer::DoTechFromCityConquer(CvCity* pConqueredCity)
 {
 	PlayerTypes eOpponent = pConqueredCity->getOwner();
 	FStaticVector<TechTypes, 128, true, c_eCiv5GameplayDLL> vePossibleTechs;
@@ -11440,8 +11665,10 @@ void CvPlayer::DoTechFromCityConquer(CvCity* pConqueredCity)
 		{
 			GET_TEAM(getTeam()).setHasTech(eFreeTech, true, GetID(), true, true);
 			GET_TEAM(getTeam()).GetTeamTechs()->SetNoTradeTech(eFreeTech, true);
+			return eFreeTech;
 		}
 	}
+	return NO_TECH;
 }
 
 //	--------------------------------------------------------------------------------
@@ -12385,6 +12612,7 @@ void CvPlayer::DoGreatGeneralFreeUnits()
 
 //	--------------------------------------------------------------------------------
 /// Does a policy branch we have unlocked let our Workers ignore terrain movement costs? (Autocracy)
+/// Only while the "Autocracy Worker Terrain Bonus" game option is on (it is by default).
 bool CvPlayer::IsWorkerIgnoreTerrainCost() const
 {
 	for(int iI = 0; iI < GC.getNumPolicyBranchInfos(); iI++)
@@ -12393,7 +12621,7 @@ bool CvPlayer::IsWorkerIgnoreTerrainCost() const
 		CvPolicyBranchEntry* pkBranchInfo = GC.getPolicyBranchInfo(eBranch);
 		if(pkBranchInfo != NULL && pkBranchInfo->IsWorkerIgnoreTerrainCost() && m_pPlayerPolicies->IsPolicyBranchUnlocked(eBranch))
 		{
-			return true;
+			return GC.getGame().IsAutocracyWorkerTerrainOption();
 		}
 	}
 
@@ -17835,9 +18063,11 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 							GetDiplomacyRequests()->BeginTurn();
 						}
 
+						BeginTurnResetTurnProcessing();	// research finishing here doesn't block Reset Turn
 						doTurn();
 
 						doTurnUnits();
+						EndTurnResetTurnProcessing();
 					}
 				}
 
@@ -24806,6 +25036,17 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iFightingDamageTaken;
 		kStream >> m_iFightingHealed;
 	}
+
+	if(uiVersion >= 20)
+	{
+		kStream >> m_iNukeDamageDealt;
+		kStream >> m_iNukeUnitsKilled;
+	}
+
+	if(uiVersion >= 21)
+	{
+		ReadTurnReset(kStream);
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -25301,6 +25542,10 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iFightingDamageDealt;
 	kStream << m_iFightingDamageTaken;
 	kStream << m_iFightingHealed;
+	kStream << m_iNukeDamageDealt;
+	kStream << m_iNukeUnitsKilled;
+
+	WriteTurnReset(kStream);
 }
 
 //	--------------------------------------------------------------------------------
@@ -27413,6 +27658,15 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_IMPROVEDTILES"), iGameTurn, iImprovedTiles);
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_WORKEDTILES"), iGameTurn, iWorkedTiles);
+
+		// unemployed citizens: default specialists in all cities, puppets included, as they stand when the turn is recorded
+		int iUnemployedCitizens = 0;
+		int iUnemployedCityLoop;
+		for(CvCity* pUnemployedCity = firstCity(&iUnemployedCityLoop); pUnemployedCity != NULL; pUnemployedCity = nextCity(&iUnemployedCityLoop))
+		{
+			iUnemployedCitizens += pUnemployedCity->GetCityCitizens()->GetNumDefaultSpecialists();
+		}
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_UNEMPLOYEDCITIZENS"), iGameTurn, iUnemployedCitizens);
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMBEROFWORKERS"), iGameTurn, iWorkerCount);
 
 
@@ -27543,6 +27797,9 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FIGHTINGABILITY"), iGameTurn, GetFightingAbility());
 
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUKEDAMAGEDEALT"), iGameTurn, GetNukeDamageDealt());
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUKEUNITSKILLED"), iGameTurn, GetNukeUnitsKilled());
+
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNSSTAGNATED"), iGameTurn, GetTurnsStagnated());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDSPENTBUYS"), iGameTurn, GetGoldSpentBuys());
@@ -27564,6 +27821,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNPAUSES"), iGameTurn, GetTurnPauseCount());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNRESETS"), iGameTurn, GetTurnResetCount());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_ACTIONRESETS"), iGameTurn, GetActionResetCount());
 
 	}
 }

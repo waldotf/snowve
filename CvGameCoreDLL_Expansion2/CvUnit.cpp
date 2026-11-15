@@ -1330,6 +1330,14 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 		}
 	}
 
+	// Snowve: a Great Person used up this turn blocks Reset Turn (CvTurnReset.cpp)
+	GET_PLAYER(getOwner()).RecordTurnResetUnitKilled(*this);
+	// ...and so does killing a barbarian, for the player who killed it (lethal damage passes the killer as ePlayer)
+	if(isBarbarian() && ePlayer != NO_PLAYER && ePlayer != BARBARIAN_PLAYER)
+	{
+		GET_PLAYER(ePlayer).RecordTurnResetBarbarians();
+	}
+
 	if (getUnitCombatType() != NO_UNITCOMBAT && ePlayer != NO_PLAYER && ePlayer != BARBARIAN_PLAYER)
 	{
 		GET_PLAYER(ePlayer).ChangeNumKilledUnits(1);
@@ -3061,6 +3069,8 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 	CvPlot* pOldPlot = plot();
 	CvAssertMsg(pOldPlot, "pOldPlot needs to have a value");
 
+	// Turn reset: remember where this unit started the turn, before moves are spent or it (dis)embarks
+	GET_PLAYER(getOwner()).RecordUnitTurnStart(*this);
 
 	bool bShouldDeductCost = true;
 	int iMoveCost = targetPlot.movementCost(this, plot(), getMoves());
@@ -3550,6 +3560,14 @@ bool CvUnit::canGift(bool bTestVisible, bool bTestTransport) const
 	if (getUnitInfo().IsSpreadReligion() || getUnitInfo().IsRemoveHeresy())
 	{
 			return false;
+	}
+
+	// Snowve: nor Great Scientists, nor Bolivia's Comparsa Folklorica (its Great Musician)
+	const UnitClassTypes eScientistClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_SCIENTIST", true);
+	const UnitTypes eComparsa = (UnitTypes)GC.getInfoTypeForString("UNIT_LEU_COMPARSA_FOLKLORICA", true);
+	if((eScientistClass != NO_UNITCLASS && getUnitClassType() == eScientistClass) || (eComparsa != NO_UNIT && getUnitType() == eComparsa))
+	{
+		return false;
 	}
 
 	// GJS TODO: prevent gifting of Great People
@@ -5980,6 +5998,10 @@ bool CvUnit::makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType)
 		return false;
 	}
 
+	// Snowve: Reset Turn cancels the route and rebuilds this unit (CvTurnReset.cpp)
+	CvPlayer& kOwner = GET_PLAYER(getOwner());
+	kOwner.RecordUnitConsumed(*this);
+
 	kill(true);
 
 	CvCity* pFromCity = NULL;
@@ -5996,7 +6018,15 @@ bool CvUnit::makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType)
 		pToCity = pToPlot->getPlotCity();
 	}
 
-	bool bResult = GET_PLAYER(getOwner()).GetTrade()->CreateTradeRoute(pFromCity, pToCity, getDomainType(), eConnectionType);
+	bool bResult = kOwner.GetTrade()->CreateTradeRoute(pFromCity, pToCity, getDomainType(), eConnectionType);
+	if(bResult)
+	{
+		kOwner.RecordTurnResetTradeRoute(GC.getGame().GetGameTrade()->m_iNextID - 1, *this);
+	}
+	else
+	{
+		kOwner.DropUnitFromTurnReset(GetID());
+	}
 	return bResult;
 }
 
@@ -6097,6 +6127,8 @@ bool CvUnit::changeTradeUnitHomeCity(int iX, int iY)
 		return false;
 	}
 
+	// Snowve: setXY doesn't go through move(), so record the start of turn here for Reset Turn
+	GET_PLAYER(getOwner()).RecordUnitTurnStart(*this);
 	setXY(iX, iY);
 	setMoves(0);
 	return true;
@@ -7079,7 +7111,11 @@ bool CvUnit::found()
 	CvPlayerAI& kPlayer = GET_PLAYER(getOwner());
 	CvPlayerAI& kActivePlayer = GET_PLAYER(eActivePlayer);
 
+	// Turn reset: the settler (or whatever founded) can be rebuilt and the city undone
+	kPlayer.RecordUnitConsumed(*this);
+	kPlayer.BeginTurnResetFound(getX(), getY());
 	kPlayer.found(getX(), getY());
+	kPlayer.EndTurnResetFound(*this);
 
 	if(pPlot->isActiveVisible(false))
 	{
@@ -7256,7 +7292,7 @@ bool CvUnit::CanFoundReligion(const CvPlot* pPlot) const
 		}
 	}
 
-	if (pReligions->GetAvailableFounderBeliefs().size() < 1 || pReligions->GetAvailableFollowerBeliefs().size() < 1)
+	if (pReligions->GetAvailableFounderBeliefs(getOwner()).size() < 1 || pReligions->GetAvailableFollowerBeliefs(getOwner()).size() < 1)
 	{
 		return false;
 	}
@@ -7393,7 +7429,7 @@ bool CvUnit::CanEnhanceReligion(const CvPlot* pPlot) const
 		return false;
 	}
 
-	if (pReligions->GetAvailableEnhancerBeliefs().size() < 1 || pReligions->GetAvailableFollowerBeliefs().size() < 1)
+	if (pReligions->GetAvailableEnhancerBeliefs(getOwner()).size() < 1 || pReligions->GetAvailableFollowerBeliefs(getOwner()).size() < 1)
 	{
 		return false;
 	}
@@ -7538,6 +7574,7 @@ bool CvUnit::DoSpreadReligion()
 				pCity->GetCityReligions()->AddReligiousPressure(FOLLOWER_CHANGE_MISSIONARY, eReligion, iConversionStrength, getOwner());
 			}
 			GetReligionData()->SetSpreadsLeft(GetReligionData()->GetSpreadsLeft() - 1);
+			GET_PLAYER(getOwner()).RecordTurnResetReligiousAction();	// Reset Turn can't undo a spread
 
 			if (pCity->plot() && pCity->plot()->GetActiveFogOfWarMode() == FOGOFWARMODE_OFF)
 			{
@@ -7670,6 +7707,7 @@ bool CvUnit::DoRemoveHeresy()
 			}
 
 			pCity->GetCityReligions()->RemoveOtherReligions(GetReligionData()->GetReligion(), getOwner());
+			GET_PLAYER(getOwner()).RecordTurnResetReligiousAction();	// nor removing heresy
 			//Achievements
 			if(getOwner() == GC.getGame().getActivePlayer())
 			{
@@ -9342,6 +9380,13 @@ bool CvUnit::build(BuildTypes eBuild)
 		}
 	}
 
+	// Turn reset: remember the tile and the unit before the work, if this work can be undone
+	const bool bTurnResetBuild = kPlayer.IsTurnResetBuild(*this, eBuild);
+	if(bTurnResetBuild)
+	{
+		kPlayer.BeginTurnResetBuild(*this);
+	}
+
 	int iStartedYet = pPlot->getBuildProgress(eBuild);
 
 	// if we are starting something new wipe out the old thing immediately
@@ -9375,6 +9420,13 @@ bool CvUnit::build(BuildTypes eBuild)
 	bFinished = pPlot->changeBuildProgress(eBuild, workRate(false), getOwner());
 
 	finishMoves(); // needs to be at bottom because movesLeft() can affect workRate()...
+
+	// Turn reset: work that can't be undone stays on the tile, so this unit stays where it worked with its moves
+	// spent (giving them back would let it work twice)
+	if(!bTurnResetBuild)
+	{
+		kPlayer.DropUnitFromTurnReset(GetID());
+	}
 
 	if(bFinished)
 	{
@@ -9435,8 +9487,21 @@ bool CvUnit::build(BuildTypes eBuild)
 				}
 			}
 
+			// Japan's Kami no te (Builds.ArchaeologyLandmark): the dig becomes a Landmark at once and the unit is used up,
+			// with no choice of Artifact or Writing (CvPlot::changeBuildProgress records no choice for it)
+			if(pkBuildInfo->IsArchaeologyLandmark() && eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement)->IsPromptWhenComplete())
+			{
+				kPlayer.GetCulture()->DoArchaeologyLandmark(pPlot, this);
+			}
+
 			if(pkBuildInfo->isKill())
 			{
+				// Turn reset: a Work Boat used up by its build is rebuilt if the work is undone
+				if(bTurnResetBuild)
+				{
+					kPlayer.RecordUnitConsumed(*this);
+				}
+
 				if (pPlot->isActiveVisible(false))
 				{
 				}
@@ -9493,6 +9558,11 @@ bool CvUnit::build(BuildTypes eBuild)
 				}
 			}
 		}
+	}
+
+	if(bTurnResetBuild)
+	{
+		kPlayer.EndTurnResetBuild(bFinished && pkBuildInfo != NULL && (pkBuildInfo->getImprovement() != NO_IMPROVEMENT || pkBuildInfo->getRoute() != NO_ROUTE));
 	}
 
 	return bFinished;
@@ -11581,6 +11651,20 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 		return 0;
 	}
 
+	// Shahed Drone: base strength lost with the distance from where it is to the target it strikes
+	// (Units.RangedCombatLossPerStep per Units.RangedCombatLossStepTiles tiles, rounded down: 70 -> 65 at 2 or 3
+	// tiles, 55 at 6). Only for its own strike; interception works out the attacker's strength without a target.
+	if(bAttacking && bForRangedAttack && m_pUnitInfo->GetRangedCombatLossStepTiles() > 0)
+	{
+		const CvPlot* pTargetPlot = (pOtherUnit != NULL) ? pOtherUnit->plot() : ((pCity != NULL) ? pCity->plot() : NULL);
+		if(pTargetPlot != NULL)
+		{
+			const int iDistance = plotDistance(getX(), getY(), pTargetPlot->getX(), pTargetPlot->getY());
+			iStr -= (iDistance / m_pUnitInfo->GetRangedCombatLossStepTiles()) * m_pUnitInfo->GetRangedCombatLossPerStep();
+			iStr = std::max(1, iStr);
+		}
+	}
+
 	// Extra combat percent
 	iModifier = getExtraCombatPercent();
 
@@ -13660,7 +13744,24 @@ int CvUnit::domainModifier(DomainTypes eDomain) const
 SpecialUnitTypes CvUnit::specialCargo() const
 {
 	VALIDATE_OBJECT
-	return ((SpecialUnitTypes)(m_pUnitInfo->GetSpecialCargo()));
+	const SpecialUnitTypes eCargo = (SpecialUnitTypes)(m_pUnitInfo->GetSpecialCargo());
+
+	// A promotion can name the cargo of a unit whose own row names none (UnitPromotions.SpecialCargo: Iran's
+	// gunpowder units carry Shahed Drones). Only units with cargo space look, so most units never loop.
+	if(eCargo == NO_SPECIALUNIT && cargoSpace() > 0)
+	{
+		for(int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+		{
+			const PromotionTypes ePromotion = static_cast<PromotionTypes>(iI);
+			CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo(ePromotion);
+			if(pkPromotionInfo != NULL && pkPromotionInfo->GetSpecialCargo() != NO_SPECIALUNIT && isHasPromotion(ePromotion))
+			{
+				return pkPromotionInfo->GetSpecialCargo();
+			}
+		}
+	}
+
+	return eCargo;
 }
 
 
@@ -14459,6 +14560,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 			{
 				if(pNewPlot->getImprovementType() == GC.getBARBARIAN_CAMP_IMPROVEMENT())
 				{
+					kPlayer.RecordTurnResetBarbarians();	// camp gold and the camp itself stay: no Reset Turn
 					// See if we need to remove a temporary dominance zone
 					kPlayer.GetTacticalAI()->DeleteTemporaryZone(pNewPlot);
 
@@ -17424,6 +17526,25 @@ bool CvUnit::isPromotionReady() const
 
 
 //	--------------------------------------------------------------------------------
+static bool s_bHoldPromotionNotification = false;
+
+void CvUnit::SetHoldPromotionNotification(bool bHold)
+{
+	s_bHoldPromotionNotification = bHold;
+}
+
+//	--------------------------------------------------------------------------------
+void CvUnit::RefreshPromotionNotification()
+{
+	VALIDATE_OBJECT
+	if(isPromotionReady())
+	{
+		m_bPromotionReady = false;
+		setPromotionReady(true);
+	}
+}
+
+//	--------------------------------------------------------------------------------
 void CvUnit::setPromotionReady(bool bNewValue)
 {
 	VALIDATE_OBJECT
@@ -17438,7 +17559,7 @@ void CvUnit::setPromotionReady(bool bNewValue)
 			SetActivityType(ACTIVITY_AWAKE);
 		}
 
-		if(bNewValue)
+		if(bNewValue && !s_bHoldPromotionNotification)
 		{
 			CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
 			if(pNotifications)

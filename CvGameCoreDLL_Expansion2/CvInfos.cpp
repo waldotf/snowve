@@ -3723,6 +3723,7 @@ CvBuildInfo::CvBuildInfo() :
 	m_bRemoveRoute(false),
 	m_bWater(false),
 	m_bCanBeEmbarked(false),
+	m_bArchaeologyLandmark(false),
 	m_paiFeatureTech(NULL),
 	m_paiFeatureTime(NULL),
 	m_paiFeatureProduction(NULL),
@@ -3813,6 +3814,13 @@ bool CvBuildInfo::IsCanBeEmbarked() const
 {
 	return m_bCanBeEmbarked;
 }
+//------------------------------------------------------------------------------
+/// Snowve (Japan's Kami no te): a dig made with this build becomes a Landmark when it is done, with no choice of
+/// Artifact or Writing (CvUnit::build -> CvPlayerCulture::DoArchaeologyLandmark)
+bool CvBuildInfo::IsArchaeologyLandmark() const
+{
+	return m_bArchaeologyLandmark;
+}
 
 //------------------------------------------------------------------------------
 int CvBuildInfo::getFeatureTech(int i) const
@@ -3877,6 +3885,7 @@ bool CvBuildInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	m_bRemoveRoute = kResults.GetBool("RemoveRoute");
 	m_bWater = kResults.GetBool("Water");
 	m_bCanBeEmbarked = kResults.GetBool("CanBeEmbarked");
+	m_bArchaeologyLandmark = kResults.GetBool("ArchaeologyLandmark");
 
 	const char* szPrereqTech = kResults.GetText("PrereqTech");
 	m_iTechPrereq = GC.getInfoTypeForString(szPrereqTech, true);

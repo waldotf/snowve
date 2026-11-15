@@ -114,6 +114,7 @@ public:
 	int GetGreatWriterCultureModifier() const;
 	int GetCivilianParadropRange() const;
 	TechTypes GetCivilianParadropPrereqTech() const;
+	TechTypes GetArchaeologicalSitesTech() const;
 	int GetGreatWriterCultureBoost() const;
 	int GetGreatWriterCultureBoostTurns() const;
 	int GetStartingDefenseUnitChange() const;
@@ -192,6 +193,7 @@ public:
 	int GetRoadConnectedCityYieldChange(int i) const;
 	int GetYieldFromKillsNearBorders(int i) const;
 	int GetYieldChangeInCitiesWithReligion(int i) const;
+	int GetCapitalBuildingYieldModifier(int i) const;
 	int GetYieldChangeLuxuryResources(int i) const; // NQMP GJS - New Netherlands UA
 	int GetYieldChangeNaturalWonder(int i) const;
 	int GetYieldChangePerTradePartner(int i) const;
@@ -203,6 +205,8 @@ public:
 	int GetObsoleteTech() const;
 	int GetPrereqTech() const;
 	int GetResourceQuantityModifier(int i) const;
+	int GetResourceProductionCostModifier(int i) const;
+	bool IsResourceRevealedInBorders(int i) const;
 	int GetMovesChangeUnitCombat(const int unitCombatID) const;
 	int GetMaintenanceModifierUnitCombat(const int unitCombatID) const;
 	int GetImprovementYieldChanges(ImprovementTypes eIndex1, YieldTypes eIndex2) const;
@@ -306,6 +310,7 @@ protected:
 
 	TechTypes m_eFreeUnitPrereqTech;
 	TechTypes m_eCivilianParadropPrereqTech;
+	TechTypes m_eArchaeologicalSitesTech;
 	ImprovementTypes m_eCombatBonusImprovement;
 	BuildingTypes m_eFreeBuilding;
 	BuildingTypes m_eFreeCapitalBuilding;
@@ -355,6 +360,7 @@ protected:
 	int* m_paiRoadConnectedCityYieldChange;
 	int* m_paiYieldFromKillsNearBorders;
 	int* m_paiYieldChangeInCitiesWithReligion;
+	int* m_paiCapitalBuildingYieldModifier;
 	int* m_paiYieldChangeLuxuryResources; // NQMP GJS - New Netherlands UA
 	int* m_paiYieldChangeNaturalWonder;
 	int* m_paiYieldChangePerTradePartner;
@@ -362,6 +368,8 @@ protected:
 	int* m_paiYieldModifier;
 	int* m_piStrategicResourceQuantityModifier;
 	int* m_piResourceQuantityModifiers;
+	int* m_piResourceProductionCostModifiers;
+	bool* m_pbResourceRevealInBorders;
 	int* m_piMovesChangeUnitCombats;
 	int* m_piMaintenanceModifierUnitCombats;
 	int* m_paiYieldChangePerImportedLuxury;
@@ -931,6 +939,11 @@ public:
 	{
 		return m_iYieldChangeInCitiesWithReligion[(int)eYield];
 	};
+	// Percent added to the capital's yield per building or National Wonder in it (Iran; CvCity::GetCapitalBuildingTraitModifier)
+	int GetCapitalBuildingYieldModifier(YieldTypes eYield) const
+	{
+		return m_iCapitalBuildingYieldModifier[(int)eYield];
+	};
 	// NQMP GJS - New Netherlands UA BEGIN
 	int GetYieldChangeLuxuryResources(YieldTypes eYield) const
 	{
@@ -999,6 +1012,9 @@ public:
 	BuildingTypes GetFreeBuilding() const;
 	BuildingTypes GetFreeCapitalBuilding() const;
 	BuildingTypes GetFreeCapitalBuildingOnReligion() const;
+	int GetResourceProductionCostModifier(ResourceTypes eResource) const;
+	bool IsResourceRevealedInBorders(ResourceTypes eResource) const;
+	bool IsArchaeologicalSitesTech(TechTypes eTech) const;
 	BuildingTypes GetFreeBuildingOnConquest() const;
 	void SetDefeatedBarbarianCampGuardType(UnitTypes eType)
 	{
@@ -1179,6 +1195,7 @@ private:
 	int m_iRoadConnectedCityYieldChange[NUM_YIELD_TYPES];
 	int m_iYieldFromKillsNearBorders[NUM_YIELD_TYPES];
 	int m_iYieldChangeInCitiesWithReligion[NUM_YIELD_TYPES];
+	int m_iCapitalBuildingYieldModifier[NUM_YIELD_TYPES];
 	int m_iYieldChangeLuxuryResources[NUM_YIELD_TYPES]; // NQMP GJS - New Netherlands UA
 	int m_iYieldChangeNaturalWonder[NUM_YIELD_TYPES];
 	int m_iYieldChangePerTradePartner[NUM_YIELD_TYPES];

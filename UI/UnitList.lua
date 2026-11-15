@@ -6,6 +6,7 @@
 -------------------------------------------------
 include( "InstanceManager" );
 include( "SupportFunctions" );
+include( "SnowveUnitPromotions" ); -- Snowve: promotions column
 local m_MilitaryIM = InstanceManager:new( "UnitInstance", "Root", Controls.MilitaryStack );
 local m_CivilianIM = InstanceManager:new( "UnitInstance", "Root", Controls.CivilianStack );
 
@@ -234,16 +235,18 @@ function UpdateDisplay()
 		    instance.Status:SetText( "" );
 	    end
 	    
-	    local statusY = instance.Status:GetSizeY();
-	    statusY = statusY + 10;
-	    --print(statusY);
-	    if(statusY > 24)then
-		   instance.StatusBox:SetSizeY(statusY); 
-		   instance.SelectionFrame:SetSizeY(statusY);
-		   instance.Root:SetSizeY(statusY);
-		   instance.SelectHL:SetSizeY(statusY);
-		   instance.SelectAnim:SetSizeY(statusY);
-        end
+	    -- Snowve: the Status column shows the chosen promotions instead (the status still breaks ties when sorting by
+	    -- name); the row grows for the icons (instances are reused, so always set the size)
+	    instance.Status:SetHide( true );
+	    sortEntry.promoCount = SnowveShowPromotions( instance, unit );
+	    local rowY = 24;
+	    if sortEntry.promoCount > 0 then rowY = 32; end
+	    instance.StatusBox:SetSizeY(rowY);
+	    instance.SelectionFrame:SetSizeY(rowY);
+	    instance.Root:SetSizeY(rowY);
+	    instance.Button:SetSizeY(rowY);
+	    instance.SelectHL:SetSizeY(rowY);
+	    instance.SelectAnim:SetSizeY(rowY);
 
         local iHealth = 100 - unit:GetDamage()
         if iHealth == 100 then
@@ -321,9 +324,9 @@ function SortFunction( a, b )
             valueD = entryB.status;
             healthA = entryA.unit:GetDamage();
             healthB = entryB.unit:GetDamage();
-		elseif( m_SortMode == eStatus ) then
-			valueA = entryA.status;
-			valueB = entryB.status;
+		elseif( m_SortMode == eStatus ) then -- Snowve: the promotions column, by number of chosen promotions
+			valueA = entryA.promoCount;
+			valueB = entryB.promoCount;
 		else -- health
 			valueA = entryA.unit:GetDamage();
 			valueB = entryB.unit:GetDamage();

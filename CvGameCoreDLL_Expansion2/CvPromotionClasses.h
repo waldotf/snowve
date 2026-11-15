@@ -65,6 +65,7 @@ public:
 	int  GetNumInterceptionChange() const;
 	int  GetEvasionChange() const;
 	int  GetCargoChange() const;
+	SpecialUnitTypes GetSpecialCargo() const;
 	int  GetEnemyHealChange() const;
 	int  GetNeutralHealChange() const;
 	int  GetFriendlyHealChange() const;
@@ -241,6 +242,7 @@ protected:
 	int m_iNumInterceptionChange;
 	int m_iEvasionChange;
 	int m_iCargoChange;
+	SpecialUnitTypes m_eSpecialCargo;
 	int m_iEnemyHealChange;
 	int m_iNeutralHealChange;
 	int m_iFriendlyHealChange;

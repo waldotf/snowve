@@ -285,17 +285,13 @@
 
       <Stack ID="GameOptionsFullStack" Anchor="L,T" Offset="0,0" Padding="0" StackGrowth="Bottom" >
 
-        <!-- City State Options -->
-        <Box Anchor="L,T" Size="480,36" Offset="0,0" Color="255.255.255.0" >
-          <Stack ID="CityStateStack" Anchor="L,T" Size="463,32" StackGrowth="Right">
-            <Box Anchor="L,C" Size="160,32" Offset="10,5" Color="255.255.255.0" >
-              <Label Anchor="L,T" Offset="10,0" Font="TwCenMT20" String="" ID="MinorCivsLabel" />
-            </Box>
-            <Slider Anchor="L,C" Offset="0,0" Length="300" Style="Slider" ID="MinorCivsSlider" WheelSteps="10" />
-          </Stack>
+        <!-- Map Settings: map type and size, then every option the map script adds (dropdowns in
+             DropDownOptionsStack, checkboxes in MapCheckOptionsStack; MPGameOptions.lua) -->
+        <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" >
+          <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+          <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_SNOWVE_MAP_SETTINGS" Font="TwCenMT20" />
+          <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
         </Box>
-
-        <!-- List of Combo Box Options -->
         <Stack Anchor="L,T" Offset="0,3" Padding="0" StackGrowth="Bottom" ID="DropDownOptionsStack" >
 
           <Container Anchor="L,T" Size="450,32" Offset="20,0">
@@ -307,6 +303,26 @@
             <Label Anchor="L,C" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" String="TXT_KEY_AD_SETUP_MAP_SIZE" />
             <PullDown Style="GenericPullDown" ScrollThreshold="400" Offset="150,0" Size="300,27" SpaceForScroll="0" ID="MapSizePullDown"/>
           </Container>
+        </Stack>
+        <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="MapCheckOptionsStack" />
+
+        <!-- Game Settings: everything that is not the map -->
+        <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" >
+          <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+          <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_SNOWVE_GAME_SETTINGS" Font="TwCenMT20" />
+          <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+        </Box>
+        <!-- City State Options -->
+        <Box Anchor="L,T" Size="480,36" Offset="0,0" Color="255.255.255.0" >
+          <Stack ID="CityStateStack" Anchor="L,T" Size="463,32" StackGrowth="Right">
+            <Box Anchor="L,C" Size="160,32" Offset="10,5" Color="255.255.255.0" >
+              <Label Anchor="L,T" Offset="10,0" Font="TwCenMT20" String="" ID="MinorCivsLabel" />
+            </Box>
+            <Slider Anchor="L,C" Offset="0,0" Length="300" Style="Slider" ID="MinorCivsSlider" WheelSteps="10" />
+          </Stack>
+        </Box>
+
+        <Stack Anchor="L,T" Offset="0,3" Padding="0" StackGrowth="Bottom" ID="GameSettingsStack" >
 
           <Container Anchor="L,T" Size="450,32" Offset="20,0">
             <Label Anchor="L,C" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" String="TXT_KEY_AD_SETUP_GAME_SPEED" />
@@ -338,12 +354,14 @@
         </Box>
         <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="VictoryConditionsStack" />
 
+        <!-- Game options by category (MPGameOptions.lua, g_SnowveOptionCategories): each category's rows with
+             a number box first, then its plain checkboxes alphabetically. -->
+        <!-- Turns -->
         <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" >
           <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
-          <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_ADVANCED_OPTIONS" Font="TwCenMT20" />
+          <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_SNOWVE_OPTIONS_TURNS" Font="TwCenMT20" />
           <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
         </Box>
-
 
         <!-- Max Turn Check & Edit Box -->
         <Box Anchor="L,T" Size="480,24" Offset="20,0" Color="255,255,255,0" >
@@ -375,6 +393,61 @@
           </Stack>
         </Box>
 
+        <!-- Reset Turn Check & Edit Box (last turn it works on): GAMEOPTION_RESET_TURN_BUTTON, GAMEOPTION_RESET_TURN_LIMIT -->
+        <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" >
+
+          <Stack ID="ResetTurnStack" Anchor="L,T" Size="463,32" Offset="0,0" StackGrowth="Right">
+            <Box Anchor="L,C"  Size="220,32" Color="255,255,200,0" >
+              <CheckBox ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" Font="TwCenMT20" Anchor="L,C" TextAnchorSide="Right" TextOffset="40,0" String="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON" ToolTip="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_HELP" IsChecked="1" ID="ResetTurnCheck" ConsumeMouse="1" />
+            </Box>
+            <Box Anchor="L,C"  Size="34,24" Color="255,255,200,255" ID="ResetTurnEditbox">
+              <Box Anchor="C,C"  Offset="0,0" Size="32,22" Color="0,0,0,255" >
+                <EditBox Size="30,18" Anchor="L,C" ID="ResetTurnEdit" Font="TwCenMT14" NumberInput="1" MaxLength="3" CallOnChar="1" />
+              </Box>
+            </Box>
+          </Stack>
+        </Box>
+
+        <!-- Turns checkboxes -->
+        <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="TurnOptionsStack" />
+
+        <!-- Rules -->
+        <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" >
+          <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+          <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_SNOWVE_OPTIONS_RULES" Font="TwCenMT20" />
+          <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+        </Box>
+
+        <!-- Science cost: City and University are mutually exclusive, one is always checked (GAMEOPTION_UNIVERSITY_SCIENCE_COST) -->
+        <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" >
+          <Stack ID="CityScienceCostStack" Anchor="L,T" Size="463,32" Offset="0,0" StackGrowth="Right">
+            <Box Anchor="L,C"  Size="220,32" Color="255,255,200,0" >
+              <CheckBox ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" Font="TwCenMT20" Anchor="L,C" TextAnchorSide="Right" TextOffset="40,0" String="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST" ToolTip="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_HELP" IsChecked="1" ID="CityScienceCostCheck" ConsumeMouse="1" />
+            </Box>
+            <!-- Cities that cost nothing (GAMEOPTION_SCIENCE_COST_CITIES) -->
+            <Box Anchor="L,C"  Size="34,24" Color="255,255,200,255" ID="ScienceCostCitiesEditbox">
+              <Box Anchor="C,C"  Offset="0,0" Size="32,22" Color="0,0,0,255" >
+                <EditBox Size="30,18" Anchor="L,C" ID="ScienceCostCitiesEdit" Font="TwCenMT14" NumberInput="1" MaxLength="2" CallOnChar="1" />
+              </Box>
+              <Label  Anchor="R,C"  AnchorSide="O,I" Offset="5,0" String="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_UNITS" Font="TwCenMT20" />
+            </Box>
+          </Stack>
+        </Box>
+
+        <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" >
+          <CheckBox ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" Font="TwCenMT20" Anchor="L,C" TextAnchorSide="Right" TextOffset="40,0" String="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST" ToolTip="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_HELP" IsChecked="0" ID="UniversityScienceCostCheck" ConsumeMouse="1" />
+        </Box>
+
+        <!-- Rules checkboxes, and any option no category lists -->
+        <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="GameOptionsStack" />
+
+        <!-- Visibility -->
+        <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" >
+          <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+          <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_SNOWVE_OPTIONS_VISIBILITY" Font="TwCenMT20" />
+          <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+        </Box>
+
         <!-- Hide Enemy Scores Check & Edit Box (number of turns) -->
         <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" >
 
@@ -391,17 +464,25 @@
           </Stack>
         </Box>
 
-        <!-- List of Check Boxes -->
-        <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="GameOptionsStack" />
+        <!-- Visibility checkboxes -->
+        <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="VisibilityOptionsStack" />
 
-        <!-- DLC -->
+        <!-- AI Settings: collapsed until the header is clicked (MPGameOptions.lua, RefreshSnowveOptionSections) -->
+        <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" ID="SnowveAIOptionsHeader" >
+          <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+          <TextButton Anchor="C,B" Offset="0,5" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" MouseOverStyle="SoftShadow" String="TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS" ToolTip="TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS_HELP" ConsumeMouse="1" ID="SnowveAIOptionsButton" />
+          <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+        </Box>
+        <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="SnowveAIOptionsStack" Hidden="1" />
+
+        <!-- DLC: collapsed until the header is clicked (MPGameOptions.lua, RefreshSnowveOptionSections) -->
         <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" >
           <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
-          <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_DLC_ALLOWED" Font="TwCenMT20" />
+          <TextButton Anchor="C,B" Offset="0,5" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" MouseOverStyle="SoftShadow" String="TXT_KEY_DLC_ALLOWED" ToolTip="TXT_KEY_SNOWVE_DLC_ALLOWED_HELP" ConsumeMouse="1" ID="SnowveDLCButton" />
           <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
         </Box>
 
-        <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="DLCAllowedStack" />
+        <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="DLCAllowedStack" Hidden="1" />
 
         <!-- Mods -->
         <Stack Anchor="L,T" Offset="0,12"   Size="128,128" StackGrowth="Bottom" Padding="3" Hidden="1">

@@ -81,7 +81,7 @@ public:
 	bool cyclePlotUnits(CvPlot* pPlot, bool bForward = true, bool bAuto = false, int iCount = -1);
 
 	void selectionListMove(CvPlot* pPlot, bool bShift);
-	void selectionListGameNetMessage(int eMessage, int iData2 = -1, int iData3 = -1, int iData4 = -1, int iFlags = 0, bool bAlt = false, bool bShift = false, bool bSettlerMoveConfirmed = false);
+	void selectionListGameNetMessage(int eMessage, int iData2 = -1, int iData3 = -1, int iData4 = -1, int iFlags = 0, bool bAlt = false, bool bShift = false);
 	void selectedCitiesGameNetMessage(int eMessage, int iData2 = -1, int iData3 = -1, int iData4 = -1, bool bOption = false, bool bAlt = false, bool bShift = false, bool bCtrl = false);
 	void cityPushOrder(CvCity* pCity, OrderTypes eOrder, int iData, bool bAlt = false, bool bShift = false, bool bCtrl = false);
 	void CityPurchase(CvCity* pCity, UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectTypes eProjectType, YieldTypes ePurchaseYield);
@@ -385,6 +385,16 @@ public:
 	bool isOption(const char* pszOption) const;
 	void setOption(GameOptionTypes eIndex, bool bEnabled);
 	void setOption(const char* pszOption, bool bEnabled);
+	bool IsAutocracyWorkerTerrainOption() const;
+	bool IsUniversityScienceCostOption() const;
+	int GetScienceCostFreeCitiesOption() const;
+	// Reset Turn button (CvTurnReset.cpp): on in this game, and the last elapsed turn it works on
+	bool IsTurnResetOption() const;
+	bool IsDealsEndAfterTurnOption() const;
+	bool IsTradeRoutesEndAfterTurnOption() const;
+	void DoDealsTurn();
+	int GetTurnResetLastTurnOption() const;
+	bool UpdateNoHumansPause();
 
 	bool isMPOption(MultiplayerOptionTypes eIndex) const;
 	void setMPOption(MultiplayerOptionTypes eIndex, bool bEnabled);
@@ -591,6 +601,23 @@ public:
 	float	m_fLastTurnTimerReading;
 	int		m_iTurnTimerSpeedIndex;
 	bool m_bIsPaused;
+	// GAMEOPTION_AUTOCRACY_WORKER_TERRAIN, read on first use: -1 not read yet, else 0/1. The
+	// option is read in the movement cost path, and an option the lobby never set is looked
+	// up in SQL. Not saved; reset() and setOption clear it.
+	mutable int m_iAutocracyWorkerTerrainOption;
+	// GAMEOPTION_UNIVERSITY_SCIENCE_COST (-1 not read yet, else 0/1) and GAMEOPTION_SCIENCE_COST_CITIES (-1 not
+	// read yet, else the city count), read on first use like the one above: both are asked for in every city's
+	// Science modifier. Not saved; reset() and setOption clear them.
+	mutable int m_iUniversityScienceCostOption;
+	mutable int m_iScienceCostFreeCitiesOption;
+	mutable int m_iTurnResetOption;
+	mutable int m_iTurnResetLastTurnOption;
+	mutable int m_iDealsEndAfterTurnOption;	// GAMEOPTION_DEALS_END_AFTER_TURN: -1 not read yet, else 0/1
+	mutable int m_iTradeRoutesEndAfterTurnOption;	// GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN, the same way
+	int m_iDealsTurnDone;					// last game turn DoDealsTurn ran for (saved)
+	// Snowve: no human players are left in a network game, so turns are held (UpdateNoHumansPause). Not saved:
+	// every client works it out again from the slots.
+	bool m_bNoHumansPause;
 
 	bool AnyoneHasBuildingClass(BuildingClassTypes iBuildingClassType) const;
 

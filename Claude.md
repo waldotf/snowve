@@ -55,6 +55,24 @@ with the same Snowve edit and returns before the EUI code.
 - Test a UI change once with EUI removed from `Assets/DLC` (the loading screen and the in-game HUD at least), and
   check `Lua.log` (`Documents/My Games/Sid Meier's Civilization 5/Logs`) for `Runtime Error` lines from `Assets\DLC\snowve`.
 
+## How snowve games are set up
+
+Rules can assume the lobby setup snowve is played with. Don't spend effort on, or list as caveats, effects of things
+that never appear:
+
+- **No city-states** on the map: no first-contact gifts, quests, influence, or city-state wars.
+- **No ancient ruins** (goody huts).
+- **The map is revealed from the start**: exploring reveals nothing new (tiles, natural wonders, other civs).
+- **Barbarians only through Han**: the Border Tribe improvement turns into a barbarian camp
+  (`IsBecomesBarbarianCamp`), so barbarian units and camps exist only in games with Han. Handle them when a rule
+  touches combat or camps (Reset Turn blocks after a barbarian kill or camp clear).
+
+## Ignore AI behaviour
+
+How AI players behave doesn't matter for snowve. When changing a rule, don't spend effort on AI timing, AI
+evaluation or AI edge cases, and don't list AI side effects as caveats. Game state still has to stay in sync on
+every client, whoever owns it.
+
 ## Player docs: keep docs/Civilizations.md, docs/Policies.md and docs/Religion.md in sync
 
 These three files tell players what is in the game: each civilization's leader, unique ability, units, buildings and improvements; each policy and tenet with its requirements and effect; each belief with its effect. They were audited on 2026-10-26 against the game's compiled database. When a change adds, removes, renames or rebalances a civilization, a policy or a belief, update its entry in the same commit:
@@ -229,12 +247,12 @@ against the old building's before calling the port done.
 
 ## DLL builds in CI (.gitlab-ci.yml)
 
-When a push to `snowve-dev` finds that a commit changed `CvGameCoreDLL_Expansion2/` since the DLL was last
-rebuilt (`scripts/dll-stale.sh`; run it locally to ask the same: exit 0 stale, 1 up to date), GitLab CI
+When the pipeline is run by hand on `snowve-dev` (Build > Pipelines > Run pipeline, or `glab ci run -b snowve-dev`; a push runs only the `checks` job)
+and finds that a commit changed `CvGameCoreDLL_Expansion2/` since the DLL was last rebuilt (`scripts/dll-stale.sh`; run it locally to ask the same: exit 0 stale, 1 up to date), GitLab CI
 builds the DLL (`ci/dll-build.yml`, a child pipeline) on GitLab's hosted Windows runners (VC++ 2008 Express SP1 installed from the Internet Archive each run, then `vcbuild` on
 the `.vcproj`, as Lekmod's CI does). The pipeline commits the new `CvGameCore_Expansion2.dll`/`.pdb` back
 to `snowve-dev` as `recompile dll` and uploads the PDB to Sentry. So a DLL source change needs no
-hand-built DLL in the same commit; pull before committing on top of it. The six SDK dependency folders
+hand-built DLL in the same commit; run the pipeline, then pull before committing on top of it. The six SDK dependency folders
 are committed in `CvGameCoreDLL_Expansion2/` (from Lekmod). Details: `docs/building-the-dll.md`, "CI pipeline".
 
 ## Committing
@@ -368,10 +386,16 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   color and the color/alpha passed to `SerialEventHexHighlight` is ignored (alpha 0.10 from Lua on an opaque
   white style gave solid white tiles; the stock black `SampleFilledHex` darkened them). EUI passes `nil`
   for its fills for the same reason. Never use the `""` style: InGame.lua/WorldView.lua clear it.
-- Key: plain G (skirm uses Ctrl+K). Every other letter already has a default action, and no action uses G
+- Key: plain G by default (skirm uses Ctrl+K). Every other letter already has a default action, and no action uses G
   with any modifier (`Override/CIV5Controls.xml`). G used to toggle the hex grid (hard-coded in `UI/InGame.lua`);
-  that is now Ctrl+G. G is hard-wired, not a Snowve hotkey-screen action, so a player who rebinds an action
-  to plain G loses it to this context.
+  that is now Ctrl+G. Players can rebind it as "Player Indicator" in the hotkey manager: `UI/SnowveHotkeys.lua` has a
+  Lua-only "Snowve" category (`CUSTOM_CAT`, `g_CustomActions`) that the DLL never sees. Its bindings are saved like the
+  others (`hk_Snowve_<Type>`) and sent as `LuaEvents.SnowveCustomHotkeyChanged( Type, VK code or nil, ctrl, alt,
+  shift, display text )` on load, on rebind, and on `LuaEvents.SnowveHotkeysRequestCustom`, which this context sends
+  when it loads (either context can load first). Only that key with exactly its modifiers counts; bound to a key a
+  game action also uses, this context still gets it first (the hotkey manager warns before binding a key another
+  action has: `FindClashes`, `ClashPopup`). The texts that name the key take it as a parameter
+  (`{1_Key}`/`{2_Key}`). Another Lua-read key goes in `g_CustomActions` the same way.
 - Text keys `TXT_KEY_SNOWVE_SETTLE_PLAN_*` in `Override/CIV5Units_Mongol.xml`.
 - Layer: loaded from `UI/InGame.xml` (copy of the BNW file; EUI ships none) inside `WorldViewControls`, right
   after `ResourceIconManager`, so marks draw over yield/resource icons and under unit flags, city banners,
@@ -382,21 +406,162 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   WorldView: over the HUD panels, under popups and the top bar. The container is declared after this context,
   so the lookup runs on first use (RefreshPanel, SequenceGameInitComplete), not while the file loads.
 
-## Turn-0 settler move confirmation (UI/SnowveSettlerConfirm.lua + .xml, CvGame.cpp)
+## Reset Turn button (CvTurnReset.cpp, UI/MiniMapPanel.lua)
 
-"Lobotomite insurance": on turn 0 (`getElapsedGameTurns() == 0`), while the owner has not founded a city,
-moving a settler (any `isFound()` unit) opens a Yes/Cancel popup instead of moving. Yes (or Enter) sends the same
-move; Cancel (or Esc) drops it. From turn 1, or once a city exists, nothing changes.
+The top button of the minimap column undoes the player's turn: units back where they started it (tile, moves,
+embarked state, orders cleared), cities founded this turn destroyed and their settler rebuilt, tile work and chops
+taken back, deals made this turn broken on both sides. Never while at war with a civ or city-state (barbarians
+don't count), whatever the lobby set; otherwise as often as the player likes, up to a turn the host picks.
 
-- The check is in `CvGame::selectionListGameNetMessage`, the local function every UI move goes through (right-click,
-  Move mode, swaps) before `gDLL->sendPushMission`. For `PUSH_MISSION` + `MISSION_MOVE_TO` or `SWAP_UNITS` it calls
-  `GameEvents.SettlerMoveNeedsConfirm( eMessage, iData2, iData3, iData4, iFlags, bAlt, bShift )` (CallTestAny) and
-  returns without sending if a listener returns true. With no listener, the move goes through as before.
-- **Don't override `WorldView.lua` for this** (Ashwin, 2026-10-26): players may run their own version of it.
-- The popup context (loaded from `UI/InGame.lua`) returns true, and on Yes calls
-  `Game.SelectionListGameNetMessage( ..., bShift, true )`; the 8th argument `bSettlerMoveConfirmed` skips the check.
-  Nothing goes to the network before Yes, so it cannot desync in multiplayer. Needs a DLL rebuild.
-- Text keys `TXT_KEY_SNOWVE_SETTLER_MOVE_*` in `Override/CIV5Units_Mongol.xml`.
+- **Lobby option:** "Reset Turn until turn [50]", a checkbox with a number box beside Hide Enemy Scores, built the
+  same way (`MPGameOptions.lua`, `RefreshResetTurnOption`). The checkbox is `GAMEOPTION_RESET_TURN_BUTTON`
+  (GameOptions row ID 56, Default on, kept out of the generic checkbox list); the number is the integer option
+  `GAMEOPTION_RESET_TURN_LIMIT` (no row; elapsed turns, 0 = the first turn only). The DLL reads them through
+  `CvGame::IsTurnResetOption` / `GetTurnResetLastTurnOption` (cached, 50 if unset); Lua through
+  `Game.GetTurnResetLastTurn()` (-1 when off). The button is hidden when off or past the turn (blockers 8 and 1).
+  The lobby summary and the in-game options list show "Reset Turn: until turn N". Gold spent elsewhere, production, research and promotions stay. The file header of
+`CvTurnReset.cpp` lists every recording hook; the state is per game turn and saved with the player (version 21).
+
+- **Why "everything while the turn is active" is safe to undo:** for humans, queued multi-turn orders (ongoing
+  builds, long moves) only run in `CvGame::updateMoves` once the player has ended the turn, when the reset is no
+  longer available. So all tile work recorded while the turn is active came from this turn's orders.
+- **Moves:** `CvUnit::move` records each unit before its first step (before moves are spent or it (dis)embarks).
+  Swaps and automated moves go through `move()`; units the game moves itself through `setXY` are not recorded.
+- **Founding** (`CvUnit::found`): the founding unit's type, unit AI, XP, level, damage, name and promotions are
+  saved so it can be rebuilt; this covers every unique settler, the Conquistador (`FoundAbroad`) and the Dalai
+  Lama, since the DLL has no per-unit founding code. Tiles within 5 are recorded before and only those the
+  founding changed are kept (its own claims, Colonialism/trait claims, New Zealand's Lua claims, Nubia's iron on
+  the capital tile, the city tile's feature/improvement/dig site). Player counters it moves are kept as deltas:
+  cities founded, first city, the "free X in your first N cities" counts, Great General/Admiral totals. Units
+  created during the founding are removed on reset: Honor's opener gives each city founded by turn 80 a building
+  with a free Great General (`Exploration1_Colonialism.lua`), which would otherwise repeat on every re-found.
+  The city is taken off the map with `RemoveTurnResetCityVisuals` before `CvCity::kill`: kill() alone removes it
+  from the game but never tells the engine, so screens kept drawing its model and banner (`CvPlayer::disband` sends
+  the same `GameplayCityDestroyed`).
+  Buying a unit or building in the new city (gold or faith) blocks the reset (`TURN_RESET_CITY_PURCHASE`); a tile
+  bought there is undone like any other (below).
+- **Tile work** (`CvUnit::build`): progress goes on the tile when the order is given, so the tile (improvement,
+  pillage state, road, feature, resource, all build progress) is recorded first; chop production/food
+  (`CvPlot::changeBuildProgress`), build gold (`CvUnitMission`) and the improvements-built count are taken back.
+  A Work Boat used up by its build is rebuilt. Not undoable, so the unit just stays put with its moves spent:
+  Great People, Archaeologists, and improvements that prompt for archaeology, become a barbarian camp (Han Border
+  Tribe) or culture-bomb. Akkad's Great General points from `BuildFinished` are not taken back.
+- **Trade routes** (`CvUnit::makeTradeRoute`): the caravan/cargo ship is recorded as used up and the route's ID
+  (`CvGameTrade::m_iNextID - 1`) kept in `m_aiTurnResetTradeRoutes` (saved with the player). The reset runs
+  `CvGameTrade::EmptyTradeRoute` first (a route can start in a city founded this turn) and rebuilds the unit unsent.
+  Route yields and city-state route quests only happen in turn processing, so nothing else needs undoing. Moving a
+  trade unit to a new home city (`changeTradeUnitHomeCity`, a `setXY` teleport) records its start of turn too.
+- **Deals** (`CvGameDeals::DoCancelTurnResetDeals`): every deal the player made this game turn, either side.
+  Lasting items end as on cancellation; lump-sum gold, the deal's gold costs, embassies and friendship are
+  handed back. A deal with a city, peace, third-party war/peace or votes blocks the reset (`TURN_RESET_DEAL_LOCKED`).
+- **Tiles bought with gold** (`CvCity::BuyPlot` -> `RecordTurnResetPlotBuy`, before `DoAcquirePlot`): the tile is
+  recorded with `bRestoreOwner` so it goes back to its old owner, and `m_aiTurnResetPlotBuys` keeps (city ID, gold)
+  pairs (saved with the player). The reset refunds the gold and takes back `NumPlotsBought` (it raises the price of
+  every later tile), `GoldSpentBuys` (replay graph) and the city's Quebec gold-invested count
+  (`CvCity::UndoGoldSpentTraitYields`, the exact inverse of `DoGoldSpentTraitYields`: total = payouts * 100 + counter),
+  updates each city's cheapest next tile, and fires
+  `CityBoughtPlot` again for each city that bought: Finland's allied-neighbour bonus recounts from the city's tiles,
+  and its `PlayerDoTurn` recount only comes after cities are processed. So **`CityBoughtPlot` listeners must
+  recount, not grant something per purchase.** Unit and building purchases are not undone.
+- **Button off with less than 20 s on the turn timer** (`UI/MiniMapPanel.lua`, `IsTurnResetTimeLow`, reason
+  `TXT_KEY_SNOWVE_TURN_RESET_TIME_LOW`, rechecked twice a second): the confirmation needs up to 15 s. Lua only, via
+  `Game.GetTurnTimerSecondsLeft()` (-1 when no timer runs: option off, paused, first turn), never a DLL blocker: each
+  machine's clock differs, so a time rule in `DoTurnReset` would apply on some clients and not others.
+- **Refused** when a tile a unit started on now holds another player's unit or city, teammates included
+  (`TURN_RESET_TILE_TAKEN`): one unit per tile counts every other civ's unit, so a teammate who moved onto the tile
+  (for one, with a unit we gifted them) would otherwise end up stacked with ours.
+- **Refused** once the player has pressed End Turn in a network game (`gDLL->HasReceivedTurnComplete`,
+  `TURN_RESET_TURN_OVER`; cancelling End Turn allows it again). Otherwise a reset sent then could reach some clients
+  before the turn rolls and others after, and be applied on only some. `UI/MiniMapPanel.lua` refreshes the button on
+  `Events.RemotePlayerTurnEnd`, which fires for any player's End Turn, ours included.
+- **Refused** for the rest of the turn once a unit spreads a religion (Missionary, Great Prophet) or removes heresy
+  (Inquisitor): `CvUnit::DoSpreadReligion` / `DoRemoveHeresy` -> `RecordTurnResetReligiousAction` sets
+  `m_bTurnResetReligionUsed` (`TURN_RESET_RELIGION`, saved with the player). Undoing a spread would need the city's
+  religion state put back, which also erases another player's spread there this turn, plus the conversion's
+  payouts (adoption gold, Croatia's Cathedral, science per other-religion follower); deliberately not done.
+- **Refused** for the rest of the turn after killing a barbarian unit (`CvUnit::kill` with a non-barbarian killer;
+  lethal damage passes the killer) or clearing a barbarian camp (`CvUnit::setXY`): `RecordTurnResetBarbarians` sets
+  `m_bTurnResetBarbarians` (`TURN_RESET_BARBARIANS`, saved with the player; humans only). Kill rewards and camp gold
+  stay, and the unit getting its tile and moves back could collect more. Barbarians only come from Han (see "How
+  snowve games are set up"); ruins, city-state contact and exploration need no block for the same reason.
+- **Refused** for the rest of the turn once the team gains a technology during it (a policy's free tech, a teammate's
+  action): `CvTeam::setHasTech` -> `RecordTurnResetTech` for each human on the team sets `m_bTurnResetTech`
+  (`TURN_RESET_TECH`, saved). Research finishing in turn-start processing doesn't count: `CvPlayer::setTurnActive`
+  wraps `doTurn`/`doTurnUnits` in `Begin/EndTurnResetTurnProcessing` (a static depth, not saved), since there the
+  turn is already active with the new turn number, and players are activated one by one (a teammate's research
+  would otherwise block a player already active).
+- **Refused** for the rest of the turn once a Great Person is used up (planted, bulbed, trade mission, golden age,
+  religion, gifted or deleted): `CvUnit::kill` -> `RecordTurnResetUnitKilled` sets `m_bTurnResetGreatPersonUsed`
+  (`TURN_RESET_GREAT_PERSON`, saved with the player). A Prophet spreading with charges left isn't used up.
+- Network, confirmed before applying: `Network.SendGiftUnit( -1, -1000 - Player:GetTurnResetFingerprint() )` (codes
+  from `CvPlayer::TURN_RESET_MESSAGE_BASE` down) is only a request. The fingerprint hashes whether the reset is
+  allowed, the turn's whole record (units, tiles, cities, chops, created units, trade routes, gold) and the deals it
+  would cancel. `OnTurnResetRequest` runs on every client: it marks the reset pending (per-client static state, not
+  saved), the requester's client notes every other alive, human, connected major civ, and each of those clients
+  answers `TURN_RESET_REPLY_MESSAGE_BASE` (-100) `- (requester * 2 + mismatch)`. The requester's client sends
+  `TURN_RESET_COMMIT_MESSAGE` (-20) once all matched, `TURN_RESET_CANCEL_MISMATCH_MESSAGE` (-21) at the first
+  mismatch, and its `UI/SnowveTurnResetLock.lua` sends `TURN_RESET_CANCEL_TIMEOUT_MESSAGE` (-22) after 15 s without
+  every answer. Only that one client decides, so every client applies the reset or none does. Not a network game, or
+  nobody to ask: COMMIT at once. Meanwhile every client shows "<Player> is resetting their turn" and takes all input
+  (`UIManager:PushModal`, let go after 30 s whatever happens); screen only, since refusing moves in the DLL would
+  desync (a move can reach one client inside the window, another outside). At COMMIT each client checks its
+  fingerprint again (a move sent just before the lock can land in between) and sends
+  `TXT_KEY_SNOWVE_TURN_RESET_MISMATCH` to chat if it changed, but still applies. Cancels post
+  `TXT_KEY_SNOWVE_TURN_RESET_CANCELLED_MISMATCH` / `_TIMEOUT`. `OnTurnResetCommit` runs `DoTurnReset`, which checks
+  `GetTurnResetBlocker` again (`Player:GetTurnResetBlocker()` in Lua for the tooltip) and posts
+  `TXT_KEY_SNOWVE_TURN_RESET_DONE` ("<Player> reset their actions for the turn (resets this game: N).") to everyone, like a timer reset.
+- Replay graph "Actions Reset" (`REPLAYDATASET_ACTIONRESETS`, ID 111, ungrouped like the timer's "Turn Resets"):
+  `m_iActionResetCount`, counted in `DoTurnReset` on every client and saved with the turn reset state.
+- Icon `UI/Art/DC45_SnowveTurnReset.dds` (undo arrow, DC45 layout as below). Its disc was rebuilt from the three
+  other Snowve DC45 icons: pixels where they agree are kept, pixels where they disagree (glyphs) are filled in
+  from their neighbours. A plain per-pixel median left bits of the other glyphs, which overlap in the middle.
+
+## Trade route length (CvGameTrade::GetTradeRouteDurationTurns, CvTradeClasses.cpp)
+
+Every trade route lasts the same number of turns whatever its length: the `TRADE_ROUTE_DURATION_QUICK` define
+(`Override/CIV5Units.xml`, 25) on Quick, other speeds scaled by CulturePercent against Quick's. New routes get
+`m_iCircuitsToComplete = INT_MAX` and `CvPlayerTrade::MoveUnits` ends every route once the game turn reaches
+`m_iTurnRouteComplete` (which the UI's turns-left also reads); the unit loops until then. The base game ran a whole
+number of round trips (at least 2), so routes lasted 13 to 59 turns on Quick.
+
+## Deals End After Turn Processing (GAMEOPTION_DEALS_END_AFTER_TURN, CvGame::DoDealsTurn)
+
+Advanced lobby checkbox, off by default (`GameOptions` ID 57; the generic checkbox list shows it). Off: deals end in
+`CvGame::doTurn` at the end of their last turn, before the next turn's `CvPlayer::doTurn` (city food/production), so
+that processing already lacks the luxuries. On: `CvGame::updateMoves` ends them in its once-per-turn
+`activatePlayers` step, after every AI's and simultaneous human's `doTurn` for the deal's last turn: cities still
+process with the deal, and the player sees it gone during that turn with time to replace it. Same number of turn
+processings either way. `DoDealsTurn` runs `CvGameDeals::DoTurn` at most once per game turn (`m_iDealsTurnDone`,
+saved), and `doTurn` always calls it too as a fallback. Sequential-turn players who haven't started yet are
+processed after, as without the option.
+
+## Trade Routes End After Turn Processing (GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN)
+
+Advanced lobby checkbox, off by default (`GameOptions` ID 58). Off: `CvPlayerTrade::MoveUnits`, early in the origin
+player's `CvPlayer::doTurn`, ends routes whose `m_iTurnRouteComplete` has come (`CvPlayerTrade::ExpireRoutes`), so
+that turn's city processing (and the destination's, if it runs later) is without them. On: `MoveUnits` only moves
+the units, and `CvGame::updateMoves`' once-per-turn `activatePlayers` step (next to the deals option) calls
+`ExpireRoutes` for every major civ after all players' processing: one more turn of route yields than off (25
+processings for a 25-turn route instead of 24). `ExpireRoutes` only ends routes still there, so a rerun after a
+load is harmless.
+
+## Turn timer paused when a network game is loaded from a save (gift unit -11)
+
+The host's `UI/MiniMapPanel.lua`, once on `Events.LoadScreenClose`, sends `Network.SendGiftUnit( -1, -11 )` when the
+game is a network one loaded from a save (`UI:IsLoadedGame()`) with the turn timer on and not already paused.
+`CvDllNetMessageHandler::ResponseGiftUnit` pauses the timer on every client like -7 does, but counts toward nobody's
+Turn Pauses graph, and posts `TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD`. The usual pause button unpauses. Main use:
+reloading a game to look at the graphs without the clock running out; also after a crash. Only the host sends it,
+so every client pauses at the same point in the message stream, and a player rejoining later sends nothing.
+
+## No humans left: turns held (CvGame::UpdateNoHumansPause)
+
+In a network game, once no alive civ is played by a human (everyone left, so `CvPlayer::disconnected` handed their
+civs to the AI, and only observers remain), `CvGame::update` stops calling `doTurn`: the next turn never starts,
+so there are no AI turns and no new autosaves overwriting the real saves after a game is over. It goes on by itself
+once a human takes a civ back. Not saved; every client works it out from the slots. Messages
+`TXT_KEY_SNOWVE_NO_HUMANS_PAUSE` / `_RESUME` (`Override/CIV5Units_Mongol.xml`). Pitboss keeps disconnected civs
+human, so it is unaffected; AI autoplay and autorun skip the check.
 
 ## Lobby patch check (UI/SnowvePatchCheck.lua, CvDllDatabaseUtility.cpp)
 
@@ -412,21 +577,23 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
 
 - The front end has no `Game`, so the Lua reads the defines with `DB.Query`. Without them (a DLL older than the check)
   stamps fall back to comparing `SNOWVE_VERSION`.
-- Stamps travel as lobby chat, `{SNV=version|fingerprint|files|parts}` and `{SNV?}` (ask everyone to announce);
-  `OnChat` in `UI/StagingRoom.lua` drops any line containing `{SNV`. No game state, nothing to desync.
-- Host: a player on another patch is named in chat for everyone; one who has not answered in 15 s (older Snowve,
-  other mod) likewise. A joiner's UI is frozen while it activates the DLC; one frozen longer than 15 s is removed
-  too (kept short on request; it was 45 s). 4 s after the chat line
-  (1 s for no answer) the host sends `{SNV!<playerID>|m}` (`|n` for no answer), and kicks 2 s after that if they
-  are still there. The ready countdown and `LaunchGame` wait for `SnowvePatch_IsLobbyVerified()`.
-- Client: checks only the host. Another patch, or the host's `{SNV!}` naming it -> "Version mismatch with host"
-  popup (both stamps, the folders that differ) and it leaves by itself, so it never sees the engine's "You were
-  kicked"; `OnAbandoned` skips its popup when `SnowvePatch_LeftForPatch()`. No answer from the host is only a
-  chat note. Clients on a patch older than the check still get "You were kicked".
-- Only for a new game's lobby: off in hot seat, for a loaded save (`PreGame.GetLoadFileName()` set, also checked
-  every update in case the host picks a save from the lobby) and once `PreGame.GameStarted()` (hot joins, the in-game
-  server screen). A joiner may not know the lobby is for a save, so the skipping host sends `{SNV-}` on entering, on
-  every connect and to every `{SNV?}`; a client that gets it from the host stops checking too.
+- Everything is in chat: nobody is kicked and the launch is never held up (chosen over kicking, which removed
+  players on the right patch who were still loading the mod).
+- Stamps travel as lobby chat, `{SNV=version|fingerprint|files|parts}` and `{SNV?}` ("send me yours"), only between
+  the host and each player; `OnChat` in `UI/StagingRoom.lua` drops any line containing `{SNV`. No game state, nothing
+  to desync.
+- A player sends both when its lobby opens, which is when it has fully connected and loaded the mod; the host answers.
+  The host also sends both when it sees a player connect and every 5 s until that player's stamp arrives, for 30 s.
+- Same patch: the host and that player each get a local note, "Patch check verified <fingerprint> for <player>".
+  Another patch: the host tells the whole lobby, with both stamps and the folders that differ.
+- No stamp from a connected player after 30 s: the host alone gets a warning that the check completes once they have
+  loaded, and to have them verify their install if "Patch check verified" never shows. A stamp arriving later still
+  completes the check. A patch older than the check, or another mod, never answers, so that warning is all you get.
+- No stamp from the host 15 s after the player's lobby opened: the player alone gets a warning that the host may be
+  on another patch, one older than the check (the host answers at once when it runs the check).
+- In every network lobby, a new game's or a loaded save's (reloading after someone updated is the likeliest
+  mismatch); off in hot seat and once `PreGame.GameStarted()` (hot joins, the in-game server screen). Warn only:
+  snowve's players are experienced and decide for themselves whether to go ahead.
 - `StagingRoom.lua`'s `OnUpdate` now runs whenever the screen is shown (`SetUpdate` in ShowHideHandler, not in
   `StartCountdown`), and the countdown part returns early when `g_fCountdownTimer == -1`.
 - Texts `TXT_KEY_SNOWVE_PATCH_*` in `Override/CIV5Units_Mongol.xml`.

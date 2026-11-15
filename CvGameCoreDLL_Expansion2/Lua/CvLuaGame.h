@@ -178,6 +178,7 @@ protected:
 	static int lSetPausePlayer(lua_State* L);
 	static int lIsPaused(lua_State* L);
 	static int lIsTurnTimerPaused(lua_State* L);
+	static int lGetTurnTimerSecondsLeft(lua_State* L);
 	static int lGetTurnTimerSpeedPercent(lua_State* L);
 	static int lGetBestLandUnit(lua_State* L);
 	static int lGetBestLandUnitCombat(lua_State* L);
@@ -298,6 +299,8 @@ protected:
 
 	//! Gets a custom game option of specified name.
 	static int lGetCustomOption(lua_State* L);
+	// Reset Turn: the last elapsed turn it works on (the lobby's number, 50 unless set), or -1 if it is off
+	static int lGetTurnResetLastTurn(lua_State* L);
 
 	static int lGetNumCitiesPolicyCostMod(lua_State* L);
 	static int lGetNumCitiesTechCostMod(lua_State* L);

@@ -263,12 +263,6 @@ end
 -------------------------------------------------
 function LaunchGame()
 
-	-- Snowve: not before every player is on the host's patch (UI/SnowvePatchCheck.lua).
-	if( not SnowvePatch_IsLobbyVerified() ) then
-		AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_LAUNCH_WAIT" ) );
-		return;
-	end
-
 	if (PreGame.IsHotSeatGame()) then
 		-- In case they changed the DLC.  This won't do anything if it is already setup properly.
 		local prevCursor = UIManager:SetUICursor( 1 );
@@ -1150,7 +1144,7 @@ function CheckGameAutoStart()
 	local maxPlayers = GetMaxPlayersForCurrentMap();
 	local bPlayerCountValid = (totalPlayers <= maxPlayers);
 		
-	if(m_bLaunchReady and m_bTeamsValid and bPlayerCountValid and not PreGame.GameStarted() and Network.IsEveryoneConnected() and SnowvePatch_IsLobbyVerified()) then
+	if(m_bLaunchReady and m_bTeamsValid and bPlayerCountValid and not PreGame.GameStarted() and Network.IsEveryoneConnected()) then
 		-- Everyone has readied up and we can start.
 		if(PreGame.IsHotSeatGame()) then
 			-- Hotseat skips the countdown.
@@ -1564,11 +1558,23 @@ function UpdateOptions()
 					controlTable.Text:LocalizeAndSetText(option.Description);
 					if(option.Type == "GAMEOPTION_HIDE_ENEMY_SCORES") then
 						controlTable.Text:LocalizeAndSetText("TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_SUMMARY", GetScoreRevealTurnOption());
+					elseif(option.Type == "GAMEOPTION_RESET_TURN_BUTTON") then
+						controlTable.Text:LocalizeAndSetText("TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_SUMMARY", GetResetTurnLimitOption());
 					end
 					count = count + 1;
 				end
 			end
 		end
+
+		-- Snowve: the science cost (Rules section) is always listed (MPGameOptions.lua)
+		local controlTable = g_AdvancedOptionIM:GetInstance();
+		g_AdvancedOptionsList[count] = controlTable;
+		if(IsUniversityScienceCostOption()) then
+			controlTable.Text:LocalizeAndSetText("TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_SUMMARY");
+		else
+			controlTable.Text:LocalizeAndSetText("TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_SUMMARY", GetScienceCostCitiesOption());
+		end
+		count = count + 1;
 		
 		-- Update scrollable panel
 		Controls.AdvancedOptions:CalculateSize();
@@ -1853,7 +1859,7 @@ function OnChat( fromPlayer, toPlayer, text, eTargetType )
 end
 Events.GameMessageChat.Add( OnChat );
 
--- Snowve: a chat panel line sent by no one (patch check notes).
+-- Snowve: a chat panel line sent by no one (the patch check's notes).
 function AddChatNote( text )
 	AddChatLine( text );
 end
@@ -2027,9 +2033,6 @@ Events.SystemUpdateUI.Add( OnUpdateUI );
 
 -------------------------------------------------
 function OnAbandoned(eReason)
-	if( eReason == NetKicked.BY_HOST and SnowvePatch_LeftForPatch() ) then
-		return;	-- Snowve: already left with "Version mismatch with host" (UI/SnowvePatchCheck.lua)
-	end
 	if( UI.GetCurrentGameState() == GameStateTypes.CIV5_GS_MAIN_MENU ) then
 		-- Still in the front end
 		if (eReason == NetKicked.BY_HOST) then
@@ -2072,7 +2075,7 @@ civilizations = {
 	, "Finland", "France", "Franks"
 	, "Gauls", "Germany", "Golden Horde", "Greece"
 	, "Han", "Hittites", "Hungary", "Huns"
-	, "Inca", "India", "Indonesia", "Ireland", "Iroquois", "Israel", "Italy"
+	, "Inca", "India", "Indonesia", "Iran", "Ireland", "Iroquois", "Israel", "Italy"
 	, "Japan", "Jerusalem"
 	, "Khmer", "Kilwa", "Kongo", "Korea"
 	, "Lithuania"
@@ -2083,7 +2086,7 @@ civilizations = {
 	, "Quebec"
 	, "Romania", "Rome", "Russia"
 	, "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland"
-	, "The United Arab Emirates", "Tibet", "Timurids", "Tonga", "Turkey"
+	, "The United Arab Emirates", "Tibet", "Timurids", "Tokugawa Shogunate", "Tonga", "Turkey"
 	, "Ukraine"
 	, "Venice", "Vietnam"
 	, "Wales"

@@ -51673,6 +51673,12 @@ Fruitstrike
 		<Column name="FreeFlatFaith" type="INTEGER" default="0" />
 		<Column name="LocalPopulationChange" type="INTEGER" default="0" />
 		<Column name="ResourceSpawn" type="text" default="NO_RESOURCE" />
+		<!-- Snowve (Iran's oil company): the resource ResourceSpawn places, placed once in each of the owner's cities, those
+		     founded or taken later included (CvCity::SpawnResource) -->
+		<Column name="ResourceSpawnAllCities" type="text" default="NO_RESOURCE" />
+		<!-- Snowve (Iran's oil company): the owner sees this resource in its own territory before the tech that reveals it
+		     (CvPlot::UpdateResourceRevealInBorders) -->
+		<Column name="ResourceRevealInBorders" type="text" default="NO_RESOURCE" />
 		<Column name="FaithBuilding" type="boolean" default="false" />
 	</Table>
 	<Buildings>
@@ -98330,7 +98336,7 @@ Fruitstrike
 			<DiplomaticVoting>false</DiplomaticVoting>
 			<AffectSpiesNow>false</AffectSpiesNow>
 			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>120</Cost>
+			<Cost>150</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>false</UnlockedByBelief>
@@ -98572,6 +98578,148 @@ Fruitstrike
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
 			<LocalPopulationChange>-1</LocalPopulationChange>
+		</Row>
+		<!-- Iran's Sherkat-e Melli-ye Naft-e: the East India Company row (Cost 125 + 30 per city) plus a free Oil Refinery in
+		     every city (FreeBuilding is empire-wide, later cities included), an Oil resource of 1 in each city
+		     (ResourceSpawnAllCities) and Oil shown in Iran's territory before Biology (ResourceRevealInBorders). -->
+		<Row>
+			<ID>438</ID>
+			<Type>BUILDING_SHERKAT_NAFT</Type>
+			<Description>TXT_KEY_BUILDING_SHERKAT_NAFT</Description>
+			<Civilopedia>TXT_KEY_BUILDING_SHERKAT_NAFT_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_SHERKAT_NAFT_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SHERKAT_NAFT_HELP</Help>
+			<GoldMaintenance>0</GoldMaintenance>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<TeamShare>false</TeamShare>
+			<Water>false</Water>
+			<River>false</River>
+			<FreshWater>false</FreshWater>
+			<Mountain>false</Mountain>
+			<NearbyMountainRequired>false</NearbyMountainRequired>
+			<Hill>false</Hill>
+			<Flat>false</Flat>
+			<FoundsReligion>false</FoundsReligion>
+			<IsReligious>false</IsReligious>
+			<BorderObstacle>false</BorderObstacle>
+			<PlayerBorderObstacle>false</PlayerBorderObstacle>
+			<Capital>false</Capital>
+			<GoldenAge>false</GoldenAge>
+			<MapCentering>false</MapCentering>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<AllowsWaterRoutes>false</AllowsWaterRoutes>
+			<ExtraLuxuries>false</ExtraLuxuries>
+			<DiplomaticVoting>false</DiplomaticVoting>
+			<AffectSpiesNow>false</AffectSpiesNow>
+			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
+			<Cost>125</Cost>
+			<FaithCost>0</FaithCost>
+			<LeagueCost>0</LeagueCost>
+			<UnlockedByBelief>false</UnlockedByBelief>
+			<UnlockedByLeague>false</UnlockedByLeague>
+			<HolyCity>false</HolyCity>
+			<NumCityCostMod>30</NumCityCostMod>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>0</ConquestProb>
+			<CitiesPrereq>0</CitiesPrereq>
+			<LevelPrereq>0</LevelPrereq>
+			<CultureRateModifier>0</CultureRateModifier>
+			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
+			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
+			<GreatPersonExpendGold>0</GreatPersonExpendGold>
+			<GoldenAgeModifier>0</GoldenAgeModifier>
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
+			<Experience>0</Experience>
+			<GlobalExperience>0</GlobalExperience>
+			<FoodKept>0</FoodKept>
+			<Airlift>false</Airlift>
+			<AirModifier>0</AirModifier>
+			<NukeModifier>0</NukeModifier>
+			<NukeExplosionRand>0</NukeExplosionRand>
+			<HealRateChange>0</HealRateChange>
+			<Happiness>0</Happiness>
+			<UnmoddedHappiness>0</UnmoddedHappiness>
+			<UnhappinessModifier>0</UnhappinessModifier>
+			<HappinessPerCity>0</HappinessPerCity>
+			<HappinessPerXPolicies>0</HappinessPerXPolicies>
+			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
+			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
+			<WorkerSpeedModifier>0</WorkerSpeedModifier>
+			<MilitaryProductionModifier>0</MilitaryProductionModifier>
+			<SpaceProductionModifier>0</SpaceProductionModifier>
+			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
+			<BuildingProductionModifier>0</BuildingProductionModifier>
+			<WonderProductionModifier>0</WonderProductionModifier>
+			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
+			<CapturePlunderModifier>0</CapturePlunderModifier>
+			<PolicyCostModifier>0</PolicyCostModifier>
+			<PlotCultureCostModifier>0</PlotCultureCostModifier>
+			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
+			<PlotBuyCostModifier>0</PlotBuyCostModifier>
+			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier>
+			<GlobalPopulationChange>0</GlobalPopulationChange>
+			<TechShare>0</TechShare>
+			<FreeTechs>0</FreeTechs>
+			<FreePolicies>0</FreePolicies>
+			<FreeGreatPeople>0</FreeGreatPeople>
+			<MedianTechPercentChange>0</MedianTechPercentChange>
+			<Gold>0</Gold>
+			<AllowsRangeStrike>false</AllowsRangeStrike>
+			<Espionage>false</Espionage>
+			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
+			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
+			<Defense>0</Defense>
+			<ExtraCityHitPoints>0</ExtraCityHitPoints>
+			<GlobalDefenseMod>0</GlobalDefenseMod>
+			<MinorFriendshipChange>0</MinorFriendshipChange>
+			<VictoryPoints>0</VictoryPoints>
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
+			<ReligiousPressureModifier>0</ReligiousPressureModifier>
+			<EspionageModifier>0</EspionageModifier>
+			<GlobalEspionageModifier>0</GlobalEspionageModifier>
+			<ExtraSpies>0</ExtraSpies>
+			<SpyRankChange>0</SpyRankChange>
+			<InstantSpyRankChange>0</InstantSpyRankChange>
+			<TradeRouteRecipientBonus>4</TradeRouteRecipientBonus>
+			<TradeRouteTargetBonus>2</TradeRouteTargetBonus>
+			<NumTradeRouteBonus>1</NumTradeRouteBonus>
+			<LandmarksTourismPercent>0</LandmarksTourismPercent>
+			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
+			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
+			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
+			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
+			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
+			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
+			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
+			<BuildingClass>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClass>
+			<ArtDefineTag>ART_DEF_BUILDING_NATIONAL_TREASURY</ArtDefineTag>
+			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<PrereqTech>TECH_GUILDS</PrereqTech>
+			<SpecialistCount>0</SpecialistCount>
+			<GreatWorkCount>0</GreatWorkCount>
+			<SpecialistExtraCulture>0</SpecialistExtraCulture>
+			<GreatPeopleRateChange>0</GreatPeopleRateChange>
+			<ExtraLeagueVotes>0</ExtraLeagueVotes>
+			<CityWall>false</CityWall>
+			<DisplayPosition>0</DisplayPosition>
+			<PortraitIndex>0</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>SHERKAT_NAFT_ATLAS</IconAtlas>
+			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
+			<ArtInfoEraVariation>false</ArtInfoEraVariation>
+			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
+			<MountainScienceYield>0</MountainScienceYield>
+			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
+			<FreeFlatFaith>0</FreeFlatFaith>
+			<FreeBuilding>BUILDINGCLASS_REFINERY</FreeBuilding>
+			<ResourceSpawnAllCities>RESOURCE_OIL</ResourceSpawnAllCities>
+			<ResourceRevealInBorders>RESOURCE_OIL</ResourceRevealInBorders>
 		</Row>
 	</Buildings>
 
@@ -102344,145 +102492,146 @@ Fruitstrike
 			<CivilizationType>CIVILIZATION_IROQUOIS</CivilizationType>
 			<CityName>TXT_KEY_IROQ_CITY_NAME_HAHTA</CityName>
 		</Row>
+		<!-- Tokugawa Shogunate: castle towns of the Edo period -->
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_KYOTO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_0</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_OSAKA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_1</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_TOKYO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_2</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_SATSUMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_3</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_KAGOSHIMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_4</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_NARA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_5</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_NAGOYA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_6</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_IZUMO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_7</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_NAGASAKI</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_8</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_YOKOHAMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_9</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_SHIMONOSEKI</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_10</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_MATSUYAMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_11</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_SAPPORO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_12</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_HAKODATE</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_13</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_ISE</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_14</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_TOYAMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_15</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_FUKUSHIMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_16</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_SUO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_17</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_BIZEN</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_18</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_ECHIZEN</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_19</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_IZUMI</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_20</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_OMI</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_21</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_ECHIGO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_22</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_KOZUKE</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_23</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_SADO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_24</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_KOBE</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_25</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_NAGANO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_26</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_HIROSHIMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_27</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_TAKAYAMA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_28</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_AKITA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_29</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_FUKUOKA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_30</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_AOMORI</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_31</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_KAMAKURO</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_32</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_KOCHI</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_33</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
-			<CityName>TXT_KEY_CITY_NAME_NAHA</CityName>
+			<CityName>TXT_KEY_CITY_NAME_TOKUGAWA_34</CityName>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_OTTOMAN</CivilizationType>
@@ -122273,7 +122422,7 @@ Fruitstrike
 			<UnitType>UNIT_JAPANESE_SAMURAI</UnitType>
 		</Row> -->
 		<Row>
-			<CivilizationType>CIVILIZATION_JAPAN</CivilizationType>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
 			<UnitClassType>UNITCLASS_MECH</UnitClassType>
 			<UnitType>UNIT_METAL_GEAR</UnitType>
 		</Row>
@@ -123134,6 +123283,8 @@ Fruitstrike
 			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<DawnOfManAudio>AS2D_DOM_SPEECH_IROQUOIS</DawnOfManAudio>
 		</Row>
+		<!-- The Tokugawa Shogunate (Oda Nobunaga). Type CIVILIZATION_JAPAN is kept so its rows, art and lobby slot stay as they
+		     were; the new Japan (Eisaku Sato) is CIVILIZATION_MODERN_JAPAN. Icons in UI/Civilizations/Tokugawa. -->
 		<Row>
 			<ID>11</ID>
 			<Type>CIVILIZATION_JAPAN</Type>
@@ -123143,14 +123294,14 @@ Fruitstrike
 			<AIPlayable>true</AIPlayable>
 			<ShortDescription>TXT_KEY_CIV_JAPAN_SHORT_DESC</ShortDescription>
 			<Adjective>TXT_KEY_CIV_JAPAN_ADJECTIVE</Adjective>
-			<DefaultPlayerColor>PLAYERCOLOR_JAPAN</DefaultPlayerColor>
+			<DefaultPlayerColor>PLAYERCOLOR_TOKUGAWA</DefaultPlayerColor>
 			<ArtDefineTag>ART_DEF_CIVILIZATION_JAPAN</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
 			<ArtStyleSuffix>_ASIA</ArtStyleSuffix>
 			<ArtStylePrefix>ASIAN</ArtStylePrefix>
-			<PortraitIndex>13</PortraitIndex>
-			<IconAtlas>CIV_COLOR_ATLAS</IconAtlas>
-			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>TOKUGAWA_ICON_ATLAS</IconAtlas>
+			<AlphaIconAtlas>TOKUGAWA_ALPHA_ATLAS</AlphaIconAtlas>
 			<MapImage>Snowve_DoM.dds</MapImage>
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_JAPAN_TEXT</DawnOfManQuote>
 			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
@@ -139217,6 +139368,12 @@ Fruitstrike
 			<Value>9.1.0</Value>
 		</Row>
 
+		<!-- Snowve: every trade route lasts this many turns on Quick speed, whatever its length (other speeds scale
+		     it by CulturePercent; CvGameTrade::GetTradeRouteDurationTurns). Needs no DLL rebuild to change. -->
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK</Name>
+			<Value>25</Value>
+		</Row>
 		<Row>
 			<Name>CAN_WORK_WATER_FROM_GAME_START</Name>
 			<Value>1</Value>
@@ -140654,35 +140811,39 @@ Fruitstrike
 			<Name>COMBAT_EXPERIENCE_IN_BORDERS_PERCENT</Name>
 			<Value>100</Value>
 		</Row>
-		<!-- Empire-size penalty: percent of its Science every city loses for each city in the empire beyond the
-		     first SCIENCE_PENALTY_FREE_CITIES (getNumCities, puppets and conquered cities included). Only applied
-		     while CITY_COUNT_SCIENCE_PENALTY is on. -->
+		<!-- Science cost: the lobby's Rules section picks one of two (GAMEOPTION_UNIVERSITY_SCIENCE_COST, off by
+		     default). The City Science Cost (the default) uses the first three defines, the University Science Cost
+		     the last two. -->
+		<!-- City Science Cost: percent of its Science every city loses for each city in the empire beyond the free
+		     cities (getNumCities, puppets and conquered cities included). -->
 		<Row>
 			<Name>SCIENCE_PENALTY_PER_EXTRA_CITY</Name>
 			<Value>1</Value>
 		</Row>
-		<!-- Cities the empire can hold before the penalty above starts: 7 means the 8th city costs 1% in every city. -->
+		<!-- City Science Cost: free cities when the lobby never set GAMEOPTION_SCIENCE_COST_CITIES (the number box
+		     next to the option, which also defaults to 7): 7 means the 8th city costs 1% in every city. -->
 		<Row>
 			<Name>SCIENCE_PENALTY_FREE_CITIES</Name>
 			<Value>7</Value>
 		</Row>
-		<!-- Feature flag (0 = off, 1 = on): the per-city Science penalty above. On. -->
+		<!-- City Science Cost: a University-class building gives this percent of Science minus the free cities,
+		     never below 0%: 35 - 7 = +28%, the value in Building_YieldModifiers (the DLL adds the difference for
+		     any other number of free cities). -->
 		<Row>
-			<Name>CITY_COUNT_SCIENCE_PENALTY</Name>
-			<Value>1</Value>
+			<Name>UNIVERSITY_SCIENCE_MODIFIER_BASE</Name>
+			<Value>35</Value>
 		</Row>
-		<!-- Percent of Science modifier a University-class building (Building_YieldModifiers) loses for
-		     each city in the empire, counted as for Policy costs (CvPlayer::GetMaxEffectiveCities: no puppets, no
-		     cities being razed, the most ever held). Stops at 0%: a University never costs Science. Cities without
-		     one are not affected. Only applied while UNIVERSITY_CITY_COUNT_SCIENCE_PENALTY is on. -->
+		<!-- University Science Cost: a University-class building gives this percent of Science, -->
+		<Row>
+			<Name>UNIVERSITY_COST_SCIENCE_MODIFIER</Name>
+			<Value>33</Value>
+		</Row>
+		<!-- less this percent for each city in the empire, counted as for Policy costs
+		     (CvPlayer::GetMaxEffectiveCities: no puppets, no cities being razed, the most ever held). Stops at 0%: a
+		     University never costs Science. Cities without one are not affected. -->
 		<Row>
 			<Name>UNIVERSITY_SCIENCE_PENALTY_PER_CITY</Name>
 			<Value>1</Value>
-		</Row>
-		<!-- Feature flag (0 = off, 1 = on): the University penalty above. Off. -->
-		<Row>
-			<Name>UNIVERSITY_CITY_COUNT_SCIENCE_PENALTY</Name>
-			<Value>0</Value>
 		</Row>
 		<Row>
 			<Name>GREAT_GENERALS_THRESHOLD_INCREASE</Name>
@@ -154156,6 +154317,81 @@ Fruitstrike
 			<Default>false</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<!-- Read by CvGame::IsAutocracyWorkerTerrainOption (PolicyBranchTypes.WorkerIgnoreTerrainCost).
+		     On by default: a save from before this option has no value and reads this Default. -->
+		<Row>
+			<ID>53</ID>
+			<Type>GAMEOPTION_AUTOCRACY_WORKER_TERRAIN</Type>
+			<Description>TXT_KEY_GAME_OPTION_AUTOCRACY_WORKER_TERRAIN</Description>
+			<Help>TXT_KEY_GAME_OPTION_AUTOCRACY_WORKER_TERRAIN_HELP</Help>
+			<Default>true</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<!-- Read by CvGame::IsUniversityScienceCostOption. Not in the checkbox list (Visible false): the lobby's
+		     Rules section shows it as two mutually exclusive checkboxes, City Science Cost (off, the
+		     default) and University Science Cost (on). Its number box, GAMEOPTION_SCIENCE_COST_CITIES, is an
+		     integer and has no row here. -->
+		<Row>
+			<ID>54</ID>
+			<Type>GAMEOPTION_UNIVERSITY_SCIENCE_COST</Type>
+			<Description>TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST</Description>
+			<Help>TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_HELP</Help>
+			<Default>false</Default>
+			<Visible>false</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<!-- Read by CvGame::InitPlayers (MR !41). -->
+		<Row>
+			<ID>55</ID>
+			<Type>GAMEOPTION_HIGH_CONTRAST_CIV_COLORS</Type>
+			<Description>TXT_KEY_GAME_OPTION_HIGH_CONTRAST_CIV_COLORS</Description>
+			<Help>TXT_KEY_GAME_OPTION_HIGH_CONTRAST_CIV_COLORS_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<!-- Read by CvGame::IsTurnResetOption (the Reset Turn button, CvTurnReset.cpp). On by default. Shown as a checkbox
+		     with a number box in the lobby (MPGameOptions.lua), not in the checkbox list. The box is the last turn the
+		     button works on, GAMEOPTION_RESET_TURN_LIMIT: an integer with no row here (CvGame::GetTurnResetLastTurnOption
+		     falls back to 50). Neither name may be a prefix of another option's: CvPreGame matches names with strncmp. -->
+		<Row>
+			<ID>56</ID>
+			<Type>GAMEOPTION_RESET_TURN_BUTTON</Type>
+			<Description>TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON</Description>
+			<Help>TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_HELP</Help>
+			<Default>true</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<!-- Read by CvGame::IsDealsEndAfterTurnOption: deals end after the turn processing of their last turn (in
+		     CvGame::updateMoves) instead of before it. Off by default. Not a prefix of another option's name. -->
+		<Row>
+			<ID>57</ID>
+			<Type>GAMEOPTION_DEALS_END_AFTER_TURN</Type>
+			<Description>TXT_KEY_GAME_OPTION_DEALS_END_AFTER_TURN</Description>
+			<Help>TXT_KEY_GAME_OPTION_DEALS_END_AFTER_TURN_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<!-- Read by CvGame::IsTradeRoutesEndAfterTurnOption: trade routes end after the turn processing of their last
+		     turn (CvGame::updateMoves -> CvPlayerTrade::ExpireRoutes) instead of at the start of it. Off by default. -->
+		<Row>
+			<ID>58</ID>
+			<Type>GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN</Type>
+			<Description>TXT_KEY_GAME_OPTION_TRADE_ROUTES_END_AFTER_TURN</Description>
+			<Help>TXT_KEY_GAME_OPTION_TRADE_ROUTES_END_AFTER_TURN_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 	</GameOptions>
@@ -177289,6 +177525,9 @@ Fruitstrike
 		     BecomesBarbarianCamp = a real barbarian camp replaces it when finished (CvBarbarians::DoCampBuiltByPlayer). Han Border Tribe. -->
 		<Column name="JustOutsideBorders" type="boolean" default="false" />
 		<Column name="BecomesBarbarianCamp" type="boolean" default="false" />
+		<!-- Snowve: OwnLandRestriction = can't be built on a tile another player owns, a teammate's included (CvPlot::canBuild).
+		     Set on every civ-unique (SpecificCivRequired) improvement; false for general ones, which teammates may build in each other's land. -->
+		<Column name="OwnLandRestriction" type="boolean" default="false" />
 	</Table>
 	<Improvements>
 		<Delete />
@@ -178383,6 +178622,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_TERRACE_FARM</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_INCA</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>true</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178439,6 +178679,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MOAI_STATUES</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>true</RiverSideMakesValid>
@@ -178549,6 +178790,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_POLDER</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_NETHERLANDS</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178659,6 +178901,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_BRAZILWOOD_CAMP</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_BRAZIL</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178715,6 +178958,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_KASBAH</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_MOROCCO</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178771,6 +179015,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_CHATEAU</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_FRANCE</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178827,6 +179072,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MOTTE_BAILEY</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_NORM</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178883,6 +179129,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_TIPIS</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_SIOUX</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178939,6 +179186,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MONOLITH_EURO</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_LITHUANIA</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -178995,6 +179243,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_CL_KAMPUNG</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_BRUNE</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179050,6 +179299,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_BARBARIAN_CAMP</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_GOTH</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179105,6 +179355,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_ARCHAEOLOGICAL_DIG</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_TIBET</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>true</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179272,6 +179523,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_US_WALES</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>true</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179328,6 +179580,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_POLDER</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_NETHERLANDS</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179384,6 +179637,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MONOLITHIC_CHURCH</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_AKSUM</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179548,6 +179802,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MC_MAORI_PA</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_MC_MAORI</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>true</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179772,6 +180027,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_TERRACE_FARM</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_LEKBOERS</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -179828,6 +180084,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FEITORIA</ArtDefineTag> 
 			<SpecificCivRequired>true</SpecificCivRequired> 
 			<CivilizationType>CIVILIZATION_PORTUGAL</CivilizationType> 
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid> 
 			<FreshWaterMakesValid>false</FreshWaterMakesValid> 
 			<RiverSideMakesValid>true</RiverSideMakesValid> 
@@ -179886,6 +180143,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_CL_KAMPUNG</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_BRUNE</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
 			<RiverSideMakesValid>false</RiverSideMakesValid>
@@ -248765,6 +249023,12 @@ Fruitstrike
 			<Type>REPLAYDATASET_TURNRESETS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_TURNRESETS</Description>
 		</Row>
+		<!-- Reset Turn button uses (CvPlayer::GetActionResetCount, CvTurnReset.cpp); TURNRESETS above is the turn timer's -->
+		<Row>
+			<ID>111</ID>
+			<Type>REPLAYDATASET_ACTIONRESETS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_ACTIONRESETS</Description>
+		</Row>
 		<Row>
 			<Type>REPLAYDATASET_HAPPINESSFROMLUXURIES</Type>
 			<Description>TXT_KEY_REPLAY_DATA_HAPPINESSFROMLUXURIES</Description>
@@ -248794,7 +249058,7 @@ Fruitstrike
 			<Type>REPLAYDATASET_HAPPINESSGROUP</Type>
 			<Description>TXT_KEY_REPLAY_DATA_HAPPINESSGROUP</Description>
 		</Row>
-		<!-- Combat graph: the Replay Viewer picks damage, healing, kills, losses or Fighting Ability in a second pulldown -->
+		<!-- Combat graph: the Replay Viewer picks damage, healing, kills, losses, nukes or Fighting Ability in a second pulldown -->
 		<Row>
 			<ID>103</ID>
 			<Type>REPLAYDATASET_COMBATGROUP</Type>
@@ -248820,6 +249084,23 @@ Fruitstrike
 			<ID>107</ID>
 			<Type>REPLAYDATASET_FIGHTINGABILITY</Type>
 			<Description>TXT_KEY_REPLAY_DATA_FIGHTINGABILITY</Description>
+		</Row>
+		<!-- Nukes, shown in the Combat graph; see CvPlayer::GetNukeDamageDealt / GetNukeUnitsKilled -->
+		<Row>
+			<ID>108</ID>
+			<Type>REPLAYDATASET_NUKEDAMAGEDEALT</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUKEDAMAGEDEALT</Description>
+		</Row>
+		<Row>
+			<ID>109</ID>
+			<Type>REPLAYDATASET_NUKEUNITSKILLED</Type>
+			<Description>TXT_KEY_REPLAY_DATA_NUKEUNITSKILLED</Description>
+		</Row>
+		<!-- Unemployed citizens (default specialists) in all cities on the turn -->
+		<Row>
+			<ID>110</ID>
+			<Type>REPLAYDATASET_UNEMPLOYEDCITIZENS</Type>
+			<Description>TXT_KEY_REPLAY_DATA_UNEMPLOYEDCITIZENS</Description>
 		</Row>
 	</ReplayDataSets>
 
@@ -253595,6 +253876,15 @@ Fruitstrike
 			<ID>3</ID>
 			<Type>SPECIALUNIT_STEALTH</Type>
 			<Description>TXT_KEY_SPECIALUNIT_FIGHTER</Description>
+			<Valid>true</Valid>
+			<CityLoad>true</CityLoad>
+		</Row>
+		<!-- Iran's Shahed Drone: its own kind, so it is based only in cities and on gunpowder units with
+		     PROMOTION_SHAHED_LAUNCHER, not on carriers, submarines or the missile-carrying land units -->
+		<Row>
+			<ID>4</ID>
+			<Type>SPECIALUNIT_SHAHED</Type>
+			<Description>TXT_KEY_SPECIALUNIT_SHAHED</Description>
 			<Valid>true</Valid>
 			<CityLoad>true</CityLoad>
 		</Row>
@@ -262281,6 +262571,9 @@ Fruitstrike
 		<!-- Tonga: civilian units can be dropped this many tiles onto coastal land, once CivilianParadropPrereqTech is in -->
 		<Column name="CivilianParadropRange" type="integer" default="0"/>
 		<Column name="CivilianParadropPrereqTech" type="text" default="NULL"/>
+		<!-- Japan: the world's antiquity sites are placed when this player's team gets this tech, as they are with the first
+		     Archaeology (CvTeam::processTech, CvGame::CheckGenerateArchaeology) -->
+		<Column name="ArchaeologicalSitesTech" type="text" default="NULL"/>
 		<!-- Anglican England: each Political Treatise gives the empire this much extra Culture for GreatWriterCultureBoostTurns turns (counted at Quick speed), and the boosts stack -->
 		<Column name="GreatWriterCultureBoost" type="integer" default="0"/>
 		<Column name="GreatWriterCultureBoostTurns" type="integer" default="0"/>
@@ -272614,6 +272907,25 @@ Fruitstrike
 			<Description>TXT_KEY_TRAIT_CROATIA_CATHOLIC_FOLLOWERS_DESC</Description>
 			<ShortDescription>TXT_KEY_TRAIT_CROATIA_CATHOLIC_FOLLOWERS_SHORT_DESC</ShortDescription>
 			<FreeCapitalBuildingOnReligion>BUILDING_CATHEDRAL</FreeCapitalBuildingOnReligion>
+		</Row>
+		<!-- Iran (Ruhollah Khomeini). Trait_CapitalBuildingYieldModifiers: +1% Production and Culture in the capital per building
+		     and National Wonder in it (CvCity::GetCapitalBuildingTraitModifier); Trait_FreePromotionUnitCombats lets every
+		     gunpowder unit carry a Shahed Drone. -->
+		<Row>
+			<ID>118</ID>
+			<Type>TRAIT_IRAN_MAALIM</Type>
+			<Description>TXT_KEY_TRAIT_IRAN_MAALIM_DESC</Description>
+			<ShortDescription>TXT_KEY_TRAIT_IRAN_MAALIM_SHORT_DESC</ShortDescription>
+		</Row>
+		<!-- Japan (Eisaku Sato). Bunkazai: +3 Food, Production and Gold on Landmarks (Trait_ImprovementYieldChanges); antiquity
+		     sites, hidden ones included, shown in Japan's territory (Trait_ResourceRevealInBorders); the sites are placed
+		     when Japan reaches Education (ArchaeologicalSitesTech), so its Kami no te has something to dig. -->
+		<Row>
+			<ID>119</ID>
+			<Type>TRAIT_JAPAN_BUNKAZAI</Type>
+			<Description>TXT_KEY_TRAIT_JAPAN_BUNKAZAI_DESC</Description>
+			<ShortDescription>TXT_KEY_TRAIT_JAPAN_BUNKAZAI_SHORT_DESC</ShortDescription>
+			<ArchaeologicalSitesTech>TECH_EDUCATION</ArchaeologicalSitesTech>
 		</Row>
 	</Traits>
 
@@ -290050,6 +290362,13 @@ Fruitstrike
 		<Column name="PortraitIndex" type="integer" default="-1" />
 		<Column name="IconAtlas" type="text" default="NULL" />
 		<Column name="UnitFlagAtlas" type="text" default="UNIT_FLAG_ATLAS" />
+		<!-- Snowve (Shahed Drone): Gold price before purchase modifiers, in place of the one worked out from Cost; 0 = from
+		     Cost (CvCity::GetPurchaseCost) -->
+		<Column name="GoldPurchaseCost" type="integer" default="0" />
+		<!-- Snowve (Shahed Drone): base Ranged Strength lost per RangedCombatLossStepTiles tiles between the unit and the
+		     target it strikes, rounded down; 0 tiles = none (CvUnit::GetMaxRangedCombatStrength) -->
+		<Column name="RangedCombatLossPerStep" type="integer" default="0" />
+		<Column name="RangedCombatLossStepTiles" type="integer" default="0" />
 	</Table>
 	<Units>
 		<Delete />
@@ -311171,7 +311490,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_HEAVY_ARTILLERY_STRATEGY</Strategy>
 			<Help>TXT_KEY_HEAVY_ARTILLERY_HELP</Help>
 			<Combat>30</Combat>
-			<RangedCombat>40</RangedCombat>
+			<RangedCombat>42</RangedCombat>
 			<Cost>500</Cost>
 			<FaithCost>900</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
@@ -321745,6 +322064,7 @@ Fruitstrike
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_BARBARIAN_CAMP</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_HAN</CivilizationType>
+			<OwnLandRestriction>true</OwnLandRestriction>
 			<JustOutsideBorders>true</JustOutsideBorders>
 			<BecomesBarbarianCamp>true</BecomesBarbarianCamp>
 			<BuildableOnResources>true</BuildableOnResources>
@@ -322263,7 +322583,7 @@ Fruitstrike
 	<!-- Croatia (Josip Jelačić). Unique ability Catholic Followers: Trait_YieldChangesInCitiesWithReligion pays a
 	     city while its religious majority is a founded religion, anyone's (CvCity::GetReligionTraitYield), and
 	     Traits.FreeCapitalBuildingOnReligion gives the capital a free Cathedral when it goes from no religion to one
-	     (CvCityReligions::CityConvertsReligion). Utvrda: the Castle row at Cost 120 (80 on Quick, the Castle 160), at Civil Service, plus
+	     (CvCityReligions::CityConvertsReligion). Utvrda: the Castle row at Cost 150 (100 on Quick, the Castle 160), at Civil Service, plus
 	     Building_NearbyHillYieldChanges (worked Hills on or next to the city), Building_RiverCityYieldChanges (city on
 	     a river) and Building_CoastalCityYieldChanges (coastal city, the Harbor rule).
 	     Tvornica: the Factory row with LocalPopulationChange -1, FoodKept 10 and Building_YieldChangesPerGrowth
@@ -322674,10 +322994,6 @@ Fruitstrike
 	</Building_YieldChangesPerGrowth>
 
 	<Building_ClassesNeededInCity>
-		<Row>
-			<BuildingType>BUILDING_UTVRDA</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
-		</Row>
 		<Row>
 			<BuildingType>BUILDING_TVORNICA</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
@@ -323178,6 +323494,2064 @@ Fruitstrike
 			<Atlas>JELACIC_LEADER_ATLAS</Atlas>
 			<IconSize>24</IconSize>
 			<Filename>JelacicLeader24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
+
+	<!-- Iran (Ruhollah Khomeini). Unique ability Ma'alim fi at-Tariq: Trait_CapitalBuildingYieldModifiers adds +1% Production
+	     and +1% Culture in the capital per building and National Wonder in it (CvCity::GetCapitalBuildingTraitModifier: Cost
+	     or FaithCost above 0, or CountsAsNationalWonder; world wonders and hidden helper buildings don't count), and
+	     Trait_ResourceProductionCostModifiers doubles the Production cost of anything that needs Uranium.
+	     Sherkat-e Melli-ye Naft-e replaces the East India Company (row in the main Buildings block): a free Oil Refinery in
+	     every city, a 1-Oil resource in each city (Buildings.ResourceSpawnAllCities), Oil revealed in Iran's territory
+	     before Biology (Buildings.ResourceRevealInBorders). Shahed Drone replaces the Guided Missile, whose class is
+	     restored here with an unbuildable Guided Missile as its default: purchase only, 600 Gold before discounts
+	     (Units.GoldPurchaseCost), 70 Ranged Strength less 5 per 2 tiles to the target (Units.RangedCombatLossPerStep /
+	     RangedCombatLossStepTiles), based in cities or on gunpowder units (SPECIALUNIT_SHAHED, PROMOTION_SHAHED_LAUNCHER).
+	     Icons in UI/Civilizations/Iran. -->
+
+	<Table name="Trait_CapitalBuildingYieldModifiers">
+		<Column name="TraitType" type="text" reference="Traits(Type)"/>
+		<Column name="YieldType" type="text" reference="Yields(Type)"/>
+		<Column name="Yield" type="integer"/>
+	</Table>
+	<Trait_CapitalBuildingYieldModifiers>
+		<Row>
+			<TraitType>TRAIT_IRAN_MAALIM</TraitType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_IRAN_MAALIM</TraitType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Trait_CapitalBuildingYieldModifiers>
+
+	<!-- Percent added to the Production cost of units and buildings that need the resource (CvPlayer::getProductionNeeded,
+	     after every other cost modifier): Uranium +100%, so nukes, the Nuclear Plant and the Mech take twice as long -->
+	<Table name="Trait_ResourceProductionCostModifiers">
+		<Column name="TraitType" type="text" reference="Traits(Type)"/>
+		<Column name="ResourceType" type="text" reference="Resources(Type)"/>
+		<Column name="Modifier" type="integer"/>
+	</Table>
+	<Trait_ResourceProductionCostModifiers>
+		<Row>
+			<TraitType>TRAIT_IRAN_MAALIM</TraitType>
+			<ResourceType>RESOURCE_URANIUM</ResourceType>
+			<Modifier>100</Modifier>
+		</Row>
+	</Trait_ResourceProductionCostModifiers>
+
+	<Trait_FreePromotionUnitCombats>
+		<Row>
+			<TraitType>TRAIT_IRAN_MAALIM</TraitType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+			<PromotionType>PROMOTION_SHAHED_LAUNCHER</PromotionType>
+		</Row>
+	</Trait_FreePromotionUnitCombats>
+
+	<Colors>
+		<Row>
+			<ID>379</ID>
+			<Type>COLOR_PLAYER_IRAN_ICON</Type>
+			<Red>0.929</Red>
+			<Green>0.204</Green>
+			<Blue>0.161</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<ID>380</ID>
+			<Type>COLOR_PLAYER_IRAN_BACKGROUND</Type>
+			<Red>0.051</Red>
+			<Green>0.380</Green>
+			<Blue>0.169</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+	</Colors>
+
+	<PlayerColors>
+		<Row>
+			<ID>180</ID>
+			<Type>PLAYERCOLOR_IRAN</Type>
+			<PrimaryColor>COLOR_PLAYER_IRAN_BACKGROUND</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_IRAN_ICON</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+	</PlayerColors>
+
+	<Leaders>
+		<Row>
+			<ID>113</ID>
+			<Type>LEADER_KHOMEINI</Type>
+			<Description>TXT_KEY_LEADER_KHOMEINI</Description>
+			<Civilopedia>TXT_KEY_LEADER_KHOMEINI_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADER_KHOMEINI</CivilopediaTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>7</VictoryCompetitiveness>
+			<WonderCompetitiveness>4</WonderCompetitiveness>
+			<MinorCivCompetitiveness>4</MinorCivCompetitiveness>
+			<Boldness>3</Boldness>
+			<DiploBalance>5</DiploBalance>
+			<WarmongerHate>5</WarmongerHate>
+			<WorkAgainstWillingness>0</WorkAgainstWillingness>
+			<WorkWithWillingness>0</WorkWithWillingness>
+			<DenounceWillingness>4</DenounceWillingness>
+			<DoFWillingness>4</DoFWillingness>
+			<Loyalty>7</Loyalty>
+			<Neediness>6</Neediness>
+			<Forgiveness>3</Forgiveness>
+			<Chattiness>4</Chattiness>
+			<Meanness>4</Meanness>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>KHOMEINI_LEADER_ATLAS</IconAtlas>
+		</Row>
+	</Leaders>
+
+	<Leader_Flavors>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_RECON</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_RANGED</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_NAVAL</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_RECON</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_AIR</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_WATER_CONNECTION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_NUKE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_USE_NUKE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_ANTIAIR</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_AIR_CARRIER</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<FlavorType>FLAVOR_TOURISM</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+	</Leader_Flavors>
+
+	<Leader_MajorCivApproachBiases>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_WAR</MajorCivApproachType>
+			<Bias>4</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_HOSTILE</MajorCivApproachType>
+			<Bias>3</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_DECEPTIVE</MajorCivApproachType>
+			<Bias>5</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_GUARDED</MajorCivApproachType>
+			<Bias>6</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_AFRAID</MajorCivApproachType>
+			<Bias>6</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_FRIENDLY</MajorCivApproachType>
+			<Bias>7</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_NEUTRAL</MajorCivApproachType>
+			<Bias>5</Bias>
+		</Row>
+	</Leader_MajorCivApproachBiases>
+
+	<Leader_MinorCivApproachBiases>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_IGNORE</MinorCivApproachType>
+			<Bias>5</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_FRIENDLY</MinorCivApproachType>
+			<Bias>5</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_PROTECTIVE</MinorCivApproachType>
+			<Bias>4</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_CONQUEST</MinorCivApproachType>
+			<Bias>5</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_BULLY</MinorCivApproachType>
+			<Bias>7</Bias>
+		</Row>
+	</Leader_MinorCivApproachBiases>
+
+	<Leader_Traits>
+		<Row>
+			<LeaderType>LEADER_KHOMEINI</LeaderType>
+			<TraitType>TRAIT_IRAN_MAALIM</TraitType>
+		</Row>
+	</Leader_Traits>
+
+	<Building_ClassesNeededInCity>
+		<Row>
+			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+		</Row>
+	</Building_ClassesNeededInCity>
+
+	<Building_PrereqBuildingClasses>
+		<Row>
+			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<NumBuildingNeeded>-1</NumBuildingNeeded>
+		</Row>
+	</Building_PrereqBuildingClasses>
+
+	<Building_Flavors>
+		<Row>
+			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>25</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
+			<FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType>
+			<Flavor>25</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
+			<FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType>
+			<Flavor>25</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>25</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>25</Flavor>
+		</Row>
+	</Building_Flavors>
+
+	<Building_YieldChanges>
+		<Row>
+			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>4</Yield>
+		</Row>
+	</Building_YieldChanges>
+
+	<Building_YieldModifiers>
+		<Row>
+			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>10</Yield>
+		</Row>
+	</Building_YieldModifiers>
+
+	<!-- The Guided Missile class, restored only so the Shahed Drone can replace it. Its default unit below has Cost -1,
+	     HurryCostModifier -1 and no tech, so no civ can build or buy it, and it is hidden from the Civilopedia. -->
+	<UnitClasses>
+		<Row>
+			<ID>125</ID>
+			<Type>UNITCLASS_GUIDED_MISSILE</Type>
+			<Description>TXT_KEY_UNIT_GUIDED_MISSILE</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<InstanceCostModifier>0</InstanceCostModifier>
+			<DefaultUnit>UNIT_GUIDED_MISSILE</DefaultUnit>
+		</Row>
+	</UnitClasses>
+
+	<Units>
+		<Row>
+			<ID>309</ID>
+			<Type>UNIT_GUIDED_MISSILE</Type>
+			<Description>TXT_KEY_UNIT_GUIDED_MISSILE</Description>
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MODERN_GUIDEDMISSLE_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_GUIDED_MISSILE_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_GUIDED_MISSILE</Help>
+			<RangedCombat>60</RangedCombat>
+			<Cost>-1</Cost>
+			<FaithCost>0</FaithCost>
+			<PurchaseOnly>true</PurchaseOnly>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<Range>8</Range>
+			<Special>SPECIALUNIT_MISSILE</Special>
+			<ShowInPedia>false</ShowInPedia>
+			<Combat>0</Combat>
+			<Moves>2</Moves>
+			<Immobile>true</Immobile>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_GUIDED_MISSILE</Class>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_MISSILE_AIR</DefaultUnitAI>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
+			<Mechanized>true</Mechanized>
+			<Suicide>true</Suicide>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirUnitCap>1</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<RangedCombatLimit>100</RangedCombatLimit>
+			<XPValueDefense>2</XPValueDefense>
+			<NoMaintenance>true</NoMaintenance>
+			<UnitArtInfo>ART_DEF_UNIT_GUIDED_MISSILE</UnitArtInfo>
+			<MoveRate>AIR_REBASE</MoveRate>
+			<UnitFlagIconOffset>77</UnitFlagIconOffset>
+			<PortraitIndex>30</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
+			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<Row>
+			<ID>310</ID>
+			<Type>UNIT_SHAHED_DRONE</Type>
+			<Description>TXT_KEY_UNIT_SHAHED_DRONE</Description>
+			<Civilopedia>TXT_KEY_UNIT_SHAHED_DRONE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_SHAHED_DRONE_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_SHAHED_DRONE_HELP</Help>
+			<RangedCombat>70</RangedCombat>
+			<Cost>200</Cost>
+			<FaithCost>0</FaithCost>
+			<PurchaseOnly>true</PurchaseOnly>
+			<GoldPurchaseCost>600</GoldPurchaseCost>
+			<HurryCostModifier>0</HurryCostModifier>
+			<Range>6</Range>
+			<Special>SPECIALUNIT_SHAHED</Special>
+			<PrereqTech>TECH_COMBINED_ARMS</PrereqTech>
+			<AdvancedStartCost>40</AdvancedStartCost>
+			<RangedCombatLossPerStep>5</RangedCombatLossPerStep>
+			<RangedCombatLossStepTiles>2</RangedCombatLossStepTiles>
+			<Combat>0</Combat>
+			<Moves>2</Moves>
+			<Immobile>true</Immobile>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_GUIDED_MISSILE</Class>
+			<Domain>DOMAIN_AIR</Domain>
+			<DefaultUnitAI>UNITAI_MISSILE_AIR</DefaultUnitAI>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
+			<Mechanized>true</Mechanized>
+			<Suicide>true</Suicide>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirUnitCap>1</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<RangedCombatLimit>100</RangedCombatLimit>
+			<XPValueDefense>2</XPValueDefense>
+			<NoMaintenance>true</NoMaintenance>
+			<UnitArtInfo>ART_DEF_UNIT_GUIDED_MISSILE</UnitArtInfo>
+			<MoveRate>AIR_REBASE</MoveRate>
+			<UnitFlagIconOffset>77</UnitFlagIconOffset>
+			<PortraitIndex>30</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
+			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+	</Units>
+
+	<Unit_FreePromotions>
+		<Row>
+			<UnitType>UNIT_SHAHED_DRONE</UnitType>
+			<PromotionType>PROMOTION_SHAHED_DRONE</PromotionType>
+		</Row>
+	</Unit_FreePromotions>
+
+	<UnitPromotions_UnitCombatMods>
+		<Row>
+			<PromotionType>PROMOTION_SHAHED_DRONE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+			<Modifier>50</Modifier>
+		</Row>
+	</UnitPromotions_UnitCombatMods>
+
+	<Unit_AITypes>
+		<Row>
+			<UnitType>UNIT_SHAHED_DRONE</UnitType>
+			<UnitAIType>UNITAI_MISSILE_AIR</UnitAIType>
+		</Row>
+	</Unit_AITypes>
+
+	<Unit_Flavors>
+		<Row>
+			<UnitType>UNIT_SHAHED_DRONE</UnitType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>15</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_SHAHED_DRONE</UnitType>
+			<FlavorType>FLAVOR_NAVAL</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_SHAHED_DRONE</UnitType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>2</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_SHAHED_DRONE</UnitType>
+			<FlavorType>FLAVOR_AIR</FlavorType>
+			<Flavor>2</Flavor>
+		</Row>
+	</Unit_Flavors>
+
+	<UnitGameplay2DScripts>
+		<Row>
+			<UnitType>UNIT_SHAHED_DRONE</UnitType>
+			<SelectionSound>AS2D_SELECT_GUIDED_MISSILE</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_GUIDED_MISSILE</FirstSelectionSound>
+		</Row>
+	</UnitGameplay2DScripts>
+
+	<Civilizations>
+		<Row>
+			<ID>114</ID>
+			<Type>CIVILIZATION_IRAN</Type>
+			<Description>TXT_KEY_CIV_IRAN_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV_IRAN_PEDIA</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_IRAN_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_IRAN_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_IRAN</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_PERSIA</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_MIDDLE_EAST</ArtStyleType>
+			<ArtStyleSuffix>_AFRI</ArtStyleSuffix>
+			<ArtStylePrefix>AFRICAN</ArtStylePrefix>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>IRAN_ICON_ATLAS</IconAtlas>
+			<AlphaIconAtlas>IRAN_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>Snowve_DoM.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV_IRAN_DAWN_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
+			<DawnOfManAudio></DawnOfManAudio>
+		</Row>
+	</Civilizations>
+
+	<Civilization_Leaders>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<LeaderheadType>LEADER_KHOMEINI</LeaderheadType>
+		</Row>
+	</Civilization_Leaders>
+
+	<Civilization_FreeBuildingClasses>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
+	</Civilization_FreeBuildingClasses>
+
+	<Civilization_FreeTechs>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+	</Civilization_FreeTechs>
+
+	<Civilization_FreeUnits>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
+	</Civilization_FreeUnits>
+
+	<Civilization_Religions>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<ReligionType>RELIGION_ISLAM</ReligionType>
+		</Row>
+	</Civilization_Religions>
+
+	<Civilization_BuildingClassOverrides>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
+		</Row>
+	</Civilization_BuildingClassOverrides>
+
+	<Civilization_UnitClassOverrides>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<UnitClassType>UNITCLASS_GUIDED_MISSILE</UnitClassType>
+			<UnitType>UNIT_SHAHED_DRONE</UnitType>
+		</Row>
+	</Civilization_UnitClassOverrides>
+
+	<Civilization_CityNames>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_0</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_1</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_2</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_3</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_4</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_6</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_7</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_8</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_9</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_10</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_12</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_17</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_18</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_19</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_20</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_21</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_22</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_23</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_24</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_25</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_26</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_27</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_28</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_29</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_30</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_31</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_32</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_33</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_IRAN_34</CityName>
+		</Row>
+	</Civilization_CityNames>
+
+	<Civilization_SpyNames>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_IRAN_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_IRAN_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_IRAN_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_IRAN_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_IRAN_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_IRAN_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_IRAN_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_IRAN_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_IRAN_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_IRAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_IRAN_9</SpyName>
+		</Row>
+	</Civilization_SpyNames>
+
+	<!-- Iran civ icon: the emblem of the Islamic Republic in red on cream inside a green and gold ring; the alpha atlas is the
+	     emblem alone in white. Khomeini portrait in a gold medallion. -->
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>IRAN_ICON_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>IranAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ICON_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>IranAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ICON_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>IranAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ICON_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>IranAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ICON_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>IranAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ICON_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>IranAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ICON_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>IranAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ICON_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>IranAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ICON_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>IranAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ALPHA_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>IranAlpha256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>IranAlpha128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>IranAlpha80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>IranAlpha64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>IranAlpha48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>IranAlpha45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>IranAlpha32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>IranAlpha24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>IRAN_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>IranAlpha16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>KHOMEINI_LEADER_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>KhomeiniLeader256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>KHOMEINI_LEADER_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>KhomeiniLeader128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>KHOMEINI_LEADER_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>KhomeiniLeader80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>KHOMEINI_LEADER_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>KhomeiniLeader64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>KHOMEINI_LEADER_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>KhomeiniLeader45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>KHOMEINI_LEADER_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>KhomeiniLeader32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>KHOMEINI_LEADER_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>KhomeiniLeader24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<!-- Sherkat-e Melli-ye Naft-e: gold oil derrick medallion, wonder-icon format (full mip chain, header as nan_madol_iconNN.dds) -->
+		<Row>
+			<Atlas>SHERKAT_NAFT_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>SherkatNaft256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SHERKAT_NAFT_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>SherkatNaft128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SHERKAT_NAFT_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>SherkatNaft80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SHERKAT_NAFT_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>SherkatNaft64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SHERKAT_NAFT_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>SherkatNaft45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
+
+	<!-- Japan (Eisaku Sato). Unique ability Bunkazai: +3 Food, Production and Gold on Landmarks; antiquity sites, hidden ones
+	     included, revealed in Japan's territory and as it grows (Trait_ResourceRevealInBorders, CvPlot::UpdateResourceRevealInBorders);
+	     the world's sites are placed when Japan reaches Education (Traits.ArchaeologicalSitesTech) if no one has Archaeology yet.
+	     Kami no te replaces the Archaeologist: Education, half the cost, digs with BUILD_KAMI_NO_TE_DIG, which always makes a
+	     Landmark (Builds.ArchaeologyLandmark). Metal Gear (from the old Japan, now the Tokugawa Shogunate) replaces the Giant
+	     Death Robot (Civilization_UnitClassOverrides, main block). Base game Japan icon and colors; the Tokugawa Shogunate has
+	     new ones. Sato portrait in UI/Civilizations/Japan. -->
+
+	<Table name="Trait_ResourceRevealInBorders">
+		<Column name="TraitType" type="text" reference="Traits(Type)"/>
+		<Column name="ResourceType" type="text" reference="Resources(Type)"/>
+	</Table>
+	<Trait_ResourceRevealInBorders>
+		<Row>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+			<ResourceType>RESOURCE_ARTIFACTS</ResourceType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+			<ResourceType>RESOURCE_HIDDEN_ARTIFACTS</ResourceType>
+		</Row>
+	</Trait_ResourceRevealInBorders>
+
+	<Trait_ImprovementYieldChanges>
+		<Row>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>3</Yield>
+		</Row>
+	</Trait_ImprovementYieldChanges>
+
+	<!-- Tokugawa Shogunate: gold on the purple of its medallion, lifted from the art's near-black purple so its borders are
+	     not taken for Russia's black -->
+	<Colors>
+		<Row>
+			<ID>381</ID>
+			<Type>COLOR_PLAYER_TOKUGAWA_ICON</Type>
+			<Red>0.925</Red>
+			<Green>0.733</Green>
+			<Blue>0.318</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<ID>382</ID>
+			<Type>COLOR_PLAYER_TOKUGAWA_BACKGROUND</Type>
+			<Red>0.220</Red>
+			<Green>0.078</Green>
+			<Blue>0.376</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+	</Colors>
+
+	<PlayerColors>
+		<Row>
+			<ID>181</ID>
+			<Type>PLAYERCOLOR_TOKUGAWA</Type>
+			<PrimaryColor>COLOR_PLAYER_TOKUGAWA_BACKGROUND</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_TOKUGAWA_ICON</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+	</PlayerColors>
+
+	<!-- Eisaku Sato: Oda Nobunaga's personality, flavors and approach biases -->
+	<Leaders>
+		<Row>
+			<ID>114</ID>
+			<Type>LEADER_EISAKU_SATO</Type>
+			<Description>TXT_KEY_LEADER_EISAKU_SATO</Description>
+			<Civilopedia>TXT_KEY_LEADER_EISAKU_SATO_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADER_EISAKU_SATO</CivilopediaTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>7</VictoryCompetitiveness>
+			<WonderCompetitiveness>5</WonderCompetitiveness>
+			<MinorCivCompetitiveness>6</MinorCivCompetitiveness>
+			<Boldness>8</Boldness>
+			<DiploBalance>7</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<WorkAgainstWillingness>0</WorkAgainstWillingness>
+			<WorkWithWillingness>0</WorkWithWillingness>
+			<DenounceWillingness>7</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>3</Loyalty>
+			<Neediness>6</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>3</Chattiness>
+			<Meanness>4</Meanness>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>SATO_LEADER_ATLAS</IconAtlas>
+		</Row>
+	</Leaders>
+
+	<Leader_Flavors>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_RECON</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_RANGED</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_NAVAL</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_RECON</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_AIR</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_WATER_CONNECTION</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_NUKE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_USE_NUKE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_ANTIAIR</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_AIR_CARRIER</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<FlavorType>FLAVOR_TOURISM</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+	</Leader_Flavors>
+
+	<Leader_MajorCivApproachBiases>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_WAR</MajorCivApproachType>
+			<Bias>7</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_HOSTILE</MajorCivApproachType>
+			<Bias>5</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_DECEPTIVE</MajorCivApproachType>
+			<Bias>6</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_GUARDED</MajorCivApproachType>
+			<Bias>7</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_AFRAID</MajorCivApproachType>
+			<Bias>2</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_FRIENDLY</MajorCivApproachType>
+			<Bias>4</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_NEUTRAL</MajorCivApproachType>
+			<Bias>5</Bias>
+		</Row>
+	</Leader_MajorCivApproachBiases>
+
+	<Leader_MinorCivApproachBiases>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_IGNORE</MinorCivApproachType>
+			<Bias>5</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_FRIENDLY</MinorCivApproachType>
+			<Bias>4</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_PROTECTIVE</MinorCivApproachType>
+			<Bias>7</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_CONQUEST</MinorCivApproachType>
+			<Bias>7</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_BULLY</MinorCivApproachType>
+			<Bias>4</Bias>
+		</Row>
+	</Leader_MinorCivApproachBiases>
+
+	<Leader_Traits>
+		<Row>
+			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+		</Row>
+	</Leader_Traits>
+
+	<!-- Kami no te: the Archaeologist's row at Education and half its Cost (100) -->
+	<Units>
+		<Row>
+			<ID>311</ID>
+			<Type>UNIT_KAMI_NO_TE</Type>
+			<Description>TXT_KEY_UNIT_KAMI_NO_TE</Description>
+			<Civilopedia>TXT_KEY_UNIT_KAMI_NO_TE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_KAMI_NO_TE_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_KAMI_NO_TE_HELP</Help>
+			<Combat>0</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>100</Cost>
+			<FaithCost>0</FaithCost>
+			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>4</Moves>
+			<Immobile>false</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_ARCHAEOLOGIST</Class>
+			<Capture>UNITCLASS_ARCHAEOLOGIST</Capture>
+			<CombatClass>UNITCOMBAT_ARCHAEOLOGIST</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_LOW</CivilianAttackPriority>
+			<DefaultUnitAI>UNITAI_ARCHAEOLOGIST</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>false</MilitarySupport>
+			<MilitaryProduction>false</MilitaryProduction>
+			<Pillage>false</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>false</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>false</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<PrereqTech>TECH_EDUCATION</PrereqTech>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<AdvancedStartCost>20</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>100</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>0</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>0</XPValueAttack>
+			<XPValueDefense>0</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_ARCHAEOLOGIST</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>BIPED</MoveRate>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>EXPANSION2_UNIT_ATLAS</IconAtlas>
+			<UnitFlagAtlas>EXPANSION2_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+	</Units>
+
+	<UnitGameplay2DScripts>
+		<Row>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+			<SelectionSound>AS2D_SELECT_SETTLER</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_SETTLER</FirstSelectionSound>
+		</Row>
+	</UnitGameplay2DScripts>
+
+	<Unit_AITypes>
+		<Row>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+			<UnitAIType>UNITAI_ARCHAEOLOGIST</UnitAIType>
+		</Row>
+	</Unit_AITypes>
+
+	<Unit_BuildingClassRequireds>
+		<Row>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
+		</Row>
+	</Unit_BuildingClassRequireds>
+
+	<Unit_Builds>
+		<Row>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+			<BuildType>BUILD_KAMI_NO_TE_DIG</BuildType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+			<BuildType>BUILD_LANDMARK</BuildType>
+		</Row>
+	</Unit_Builds>
+
+	<Unit_Flavors>
+		<Row>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+			<FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+	</Unit_Flavors>
+
+	<BuildFeatures>
+		<Row>
+			<BuildType>BUILD_KAMI_NO_TE_DIG</BuildType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+			<Time>550</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_KAMI_NO_TE_DIG</BuildType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<PrereqTech>TECH_MINING</PrereqTech>
+			<Time>400</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_KAMI_NO_TE_DIG</BuildType>
+			<FeatureType>FEATURE_MARSH</FeatureType>
+			<PrereqTech>TECH_MASONRY</PrereqTech>
+			<Time>550</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+	</BuildFeatures>
+
+	<Civilizations>
+		<Row>
+			<ID>115</ID>
+			<Type>CIVILIZATION_MODERN_JAPAN</Type>
+			<Description>TXT_KEY_CIV_MODERN_JAPAN_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV_MODERN_JAPAN_PEDIA</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_MODERN_JAPAN_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_MODERN_JAPAN_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_JAPAN</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_JAPAN</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
+			<ArtStyleSuffix>_ASIA</ArtStyleSuffix>
+			<ArtStylePrefix>ASIAN</ArtStylePrefix>
+			<PortraitIndex>13</PortraitIndex>
+			<IconAtlas>CIV_COLOR_ATLAS</IconAtlas>
+			<AlphaIconAtlas>CIV_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>Snowve_DoM.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV_MODERN_JAPAN_DAWN_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
+			<DawnOfManAudio></DawnOfManAudio>
+		</Row>
+	</Civilizations>
+
+	<Civilization_Leaders>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<LeaderheadType>LEADER_EISAKU_SATO</LeaderheadType>
+		</Row>
+	</Civilization_Leaders>
+
+	<Civilization_FreeBuildingClasses>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
+	</Civilization_FreeBuildingClasses>
+
+	<Civilization_FreeTechs>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+	</Civilization_FreeTechs>
+
+	<Civilization_FreeUnits>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
+	</Civilization_FreeUnits>
+
+	<Civilization_Religions>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<ReligionType>RELIGION_SHINTO</ReligionType>
+		</Row>
+	</Civilization_Religions>
+
+	<Civilization_Start_Along_Ocean>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<StartAlongOcean>true</StartAlongOcean>
+		</Row>
+	</Civilization_Start_Along_Ocean>
+
+	<Civilization_UnitClassOverrides>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<UnitClassType>UNITCLASS_ARCHAEOLOGIST</UnitClassType>
+			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+		</Row>
+	</Civilization_UnitClassOverrides>
+
+	<Civilization_CityNames>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_0</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_1</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_2</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_3</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_4</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_6</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_7</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_8</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_9</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_10</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_12</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_17</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_18</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_19</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_20</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_21</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_22</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_23</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_24</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_25</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_26</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_27</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_28</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_29</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_30</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_31</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_32</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_33</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_MODERN_JAPAN_34</CityName>
+		</Row>
+	</Civilization_CityNames>
+
+	<Civilization_SpyNames>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_MODERN_JAPAN_9</SpyName>
+		</Row>
+	</Civilization_SpyNames>
+
+	<!-- Tokugawa Shogunate civ icon: the three-leaf hollyhock of the Tokugawa in gold on purple inside a gold ring; the alpha atlas
+	     is the three leaves alone in white. Eisaku Sato portrait in a gold medallion. -->
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>TokugawaAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>TokugawaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>TokugawaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>TokugawaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>TokugawaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>TokugawaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TokugawaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>TokugawaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ICON_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>TokugawaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>TokugawaAlpha256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>TokugawaAlpha128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>TokugawaAlpha80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>TokugawaAlpha64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>TokugawaAlpha48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>TokugawaAlpha45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>TokugawaAlpha32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>TokugawaAlpha24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>TokugawaAlpha16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>SatoLeader256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>SatoLeader128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>SatoLeader80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>SatoLeader64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>SatoLeader45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>SatoLeader32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SATO_LEADER_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>SatoLeader24.dds</Filename>
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>

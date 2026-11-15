@@ -996,6 +996,11 @@ public:
 	void changeDropRange(int iChange);
 
 	bool isOutOfAttacks() const;
+	// Attacks made this turn (Lua: unit flags mark units that attacked and can still move)
+	int GetNumAttacksMadeThisTurn() const
+	{
+		return m_iAttacksMade;
+	}
 	void setMadeAttack(bool bNewValue);
 
 	int GetNumInterceptions() const;
@@ -1011,6 +1016,10 @@ public:
 	bool isPromotionReady() const;
 	void setPromotionReady(bool bNewValue);
 	void testPromotionReady();
+	// Auto-promotion wishlists (CvCity::CreateUnit): no "promotion available" notification while the wishlist is applied;
+	// RefreshPromotionNotification then adds it if the unit still has a promotion to pick.
+	static void SetHoldPromotionNotification(bool bHold);
+	void RefreshPromotionNotification();
 
 	bool isDelayedDeath() const;
 	bool isDelayedDeathExported() const;

@@ -106,6 +106,10 @@
 	<!-- Opens the map info window (UI/SnowveMapInfo) -->
 	<Button ConsumeMouseOver="1" Anchor="R,B" Offset="346,136" Size="45.45" Texture="DC45_SnowveMapInfo.dds" ID="MapInfoButton" ToolTip="TXT_KEY_SNOWVE_MAPINFO_OPEN_TT" />
 
+	<!-- Reset Turn: puts the player's units back where they started the turn (CvPlayer::DoTurnReset). Top of the column;
+	     MiniMapPanel.lua greys it out with the reason in the tooltip, and hides it after turn 80. -->
+	<Button ConsumeMouseOver="1" Anchor="R,B" Offset="346,181" Size="45.45" Texture="DC45_SnowveTurnReset.dds" ID="TurnResetButton" />
+
 	<!-- Once the game is over and the end game screen is closed, reopens it (UI/EndGameMenu). Sits right of the
 	     Streamer Panel (UI/MPTurnPanel, 540 wide, centered at the bottom of the screen), where the turn timer speed
 	     button used to be: left edge 270 + 8px gap past the center, vertically centered on the panel's 78px height. -->

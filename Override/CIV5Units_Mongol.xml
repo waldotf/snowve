@@ -31,6 +31,68 @@
 			The Turn Timer speed has been set to [COLOR_POSITIVE_TEXT]{2_Speed}[ENDCOLOR] by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
 		</Text>
 	</Row>
+	<!-- CvGame::UpdateNoHumansPause: every human left a network game, so the next turn is held -->
+	<Row Tag="TXT_KEY_SNOWVE_NO_HUMANS_PAUSE">
+		<Text>No human players are left in the game: the next turn won't start (no AI turns, no new autosaves) until one comes back.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_NO_HUMANS_RESUME">
+		<Text>A human player is back in the game: turns go on.</Text>
+	</Row>
+	<!-- CvDllNetMessageHandler::ResponseGiftUnit -11: the host loaded the game from a save (UI/MiniMapPanel.lua) -->
+	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD">
+		<Text>The Turn Timer is paused: this game was loaded from a save. Press the pause button to start it.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_MISMATCH">
+		<Text>Reset Turn check: {1_PlyrName}'s reset looked different on this machine than on theirs, so the game may have desynced. Consider reloading.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_DONE">
+		<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] reset their actions for the turn (resets this game: {2_Num}).</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TT">
+		<Text>[COLOR_YELLOW]Reset Turn[ENDCOLOR][NEWLINE]Puts your units back where they started the turn and undoes most of its actions: founded cities, tile work, tile purchases, trade routes and deals. Not after using a Great Person, spreading a religion or gaining a technology. Until turn {1_Turn}, not while at war.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_AT_WAR">
+		<Text>[COLOR_NEGATIVE_TEXT]Not available while you are at war.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TURN_OVER">
+		<Text>[COLOR_NEGATIVE_TEXT]Your turn is over, or you have pressed End Turn (cancel it to reset).[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_NOTHING_TO_RESET">
+		<Text>[COLOR_NEGATIVE_TEXT]Nothing to undo yet this turn.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TILE_TAKEN">
+		<Text>[COLOR_NEGATIVE_TEXT]Another player's unit or city is now on a tile one of your units started on.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_CITY_PURCHASE">
+		<Text>[COLOR_NEGATIVE_TEXT]You bought a unit or building in a city you founded this turn.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_GREAT_PERSON">
+		<Text>[COLOR_NEGATIVE_TEXT]You used up a Great Person this turn, which can't be undone.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_RELIGION">
+		<Text>[COLOR_NEGATIVE_TEXT]You spread a religion or removed heresy this turn, which can't be undone.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_BARBARIANS">
+		<Text>[COLOR_NEGATIVE_TEXT]You killed a barbarian or cleared a barbarian camp this turn, which can't be undone.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TIME_LOW">
+		<Text>[COLOR_NEGATIVE_TEXT]Less than 20 seconds are left in the turn.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_PENDING">
+		<Text>{1_PlayerName} is resetting their turn...</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_CANCELLED_MISMATCH">
+		<Text>{1_PlayerName}'s turn reset was cancelled: the turn looked different on another player's machine. Try again; if it keeps happening, reload the game.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_CANCELLED_TIMEOUT">
+		<Text>{1_PlayerName}'s turn reset was cancelled: not every player answered in time. Try again.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TECH">
+		<Text>[COLOR_NEGATIVE_TEXT]Your team gained a technology this turn, which can't be undone.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_DEAL_LOCKED">
+		<Text>[COLOR_NEGATIVE_TEXT]A deal you made this turn traded a city, made peace or war, or promised votes, which can't be undone.[ENDCOLOR]</Text>
+	</Row>
 	<Row Tag="TXT_KEY_TURN_TIMER_SPEED_HOST_TT"> 
 		<Text>
 			[COLOR_YELLOW]Turn Timer Speed: {1_Speed}[ENDCOLOR][NEWLINE]Click to make the turn timer run faster (1x, 1.5x, 2x, 4x, 8x, 16x, then back to 1x), so a long timer does not leave everyone waiting on one player. Every turn starts at 1x.
@@ -241,6 +303,93 @@
 			Unit Missions
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CLASH">
+		<Text>
+			[COLOR_YIELD_GOLD]{1_Key}[ENDCOLOR] is already used by: {2_Actions}.[NEWLINE][NEWLINE]Bind {3_Action} to it anyway? Where both can be used at the same moment, only one of them will work.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CLASH_MORE">
+		<Text>
+			and {1_Num} more
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CLASH_YES">
+		<Text>
+			Bind anyway
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CAT_SNOWVE">
+		<Text>
+			Snowve
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR">
+		<Text>
+			Player Indicator
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_HELP">
+		<Text>
+			Press on a tile to mark a city spot for your team (press again to pick a teammate or clear it). Hold, drag to another tile and release to draw an arrow.
+		</Text>
+	</Row>
+	<!-- Auto-promotion wishlists (UI/SkirmAutoPromoCore.lua, texts from the skirm branch) -->
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TITLE">
+		<Text>Auto-promotions</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT">
+		<Text>Choose a unit type this city can train.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT_COMBAT">
+		<Text>Choose a unit combat class this city can train.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TAB_UNITS">
+		<Text>Unit Types</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TAB_COMBAT">
+		<Text>Combat Classes</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COMBAT_PREFIX">
+		<Text>[Combat]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVED_EMPTY">
+		<Text>Empty</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVED_HEADER">
+		<Text>Saved Wishlists</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_CLEAR">
+		<Text>Clear Wishlist</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVE">
+		<Text>Save Wishlist</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COPY_ALL">
+		<Text>Copy to all Cities</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COPY_ALL_TT">
+		<Text>Give every city you own (puppets excepted) this wishlist.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_DISMISS_ALL">
+		<Text>
+			Dismiss All Notifications
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_DISMISS_ALL_HELP">
+		<Text>
+			Dismiss every notification except the research and production prompts, like the "Dismiss all" button above the notifications.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_UNIT_LIST">
+		<Text>
+			Unit List
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_UNIT_LIST_HELP">
+		<Text>
+			Open the unit list, or close it when it is open.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_DIPLOMACY"> 
 		<Text>
 			Diplomacy Overview
@@ -306,60 +455,34 @@
 			Rebase
 		</Text>
 	</Row>
-	<!-- Lobotomite insurance (UI/SnowveSettlerConfirm.lua + CvGame::selectionListGameNetMessage): on turn 0, before your
-	     first city, moving a settler asks first. Local UI only; nothing is sent until Yes. -->
-	<Row Tag="TXT_KEY_SNOWVE_SETTLER_MOVE_CONFIRM">
-		<Text>
-			Move your settler instead of founding a city? It is still turn 0.
-		</Text>
-	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_SETTLER_MOVE_YES">
-		<Text>
-			Move it
-		</Text>
-	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_SETTLER_MOVE_NO">
-		<Text>
-			Cancel
-		</Text>
-	</Row>
 	<!-- Lobby patch check (UI/SnowvePatchCheck.lua, included by UI/StagingRoom.lua): the DLL hashes the mod's
-	     .xml/.lua/.sql/.dll files into the SNOWVE_PATCH_* defines; every player sends that stamp as hidden lobby chat.
-	     The host removes a player on another patch, or one who does not answer in 15 seconds, and the launch waits until
-	     every player is verified; a client on another patch than the host gets a popup saying what differs and leaves. -->
+	     .xml/.lua/.sql/.dll files into the SNOWVE_PATCH_* defines; the host and each player exchange them as hidden
+	     lobby chat once the player has loaded into the lobby. Same patch: both get a "verified" note. Another patch:
+	     the host tells the whole lobby. No answer after 30 seconds: the host gets a warning; no answer from the host
+	     after 15 seconds: the player gets one. Nobody is kicked. -->
 	<Row Tag="TXT_KEY_SNOWVE_PATCH_LOCAL">
 		<Text>
 			[COLOR_POSITIVE_TEXT]Patch check:[ENDCOLOR] you are on {1_Stamp}.
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_PATCH_KICK_MISMATCH">
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_VERIFIED">
 		<Text>
-			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] {1_Name} is on {2_Theirs}, the host on {3_Host} (different: {4_Parts}). {1_Name} is removed from the lobby: update Snowve to the host's patch, restart Civilization V and join again.
+			[COLOR_POSITIVE_TEXT]Patch check verified {1_Checksum} for {2_Name}[ENDCOLOR]
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_PATCH_KICK_NO_REPLY">
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_MISMATCH">
 		<Text>
-			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] {1_Name} did not answer within {2_Num} seconds, so they are on a Snowve older than the patch check, or not on Snowve. {1_Name} is removed from the lobby: the host is on {3_Host}.
+			[COLOR_NEGATIVE_TEXT]Patch check: {1_Name} is on a different Snowve patch from the host[ENDCOLOR] ({2_Theirs}, host {3_Host}; different: {4_Parts}). The game will desync: {1_Name} should update Snowve to the host's patch, restart Civilization V and rejoin.
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_PATCH_HOST_NO_REPLY">
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_SLOW">
 		<Text>
-			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] the host did not answer within {1_Num} seconds. They may be on a Snowve older than the patch check; if your patches differ, the game will desync.
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] {1_Name} has not finished the patch check after {2_Num} seconds. It completes once they have fully loaded into the lobby. If you do not see "Patch check verified" for {1_Name}, ask them to verify their Snowve install.
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_PATCH_LAUNCH_WAIT">
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_HOST_NO_ANSWER">
 		<Text>
-			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] waiting until every player is confirmed on the host's Snowve patch.
-		</Text>
-	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_PATCH_MISMATCH_POPUP">
-		<Text>
-			Version mismatch with host[NEWLINE][NEWLINE]You are on a different Snowve patch from the host, and the game would desync.[NEWLINE][NEWLINE]You: {1_Yours}[NEWLINE]Host: {2_Host}[NEWLINE]Different: {3_Parts}[NEWLINE][NEWLINE]Update Snowve to the host's patch (or the host to yours), restart Civilization V and join again.
-		</Text>
-	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_PATCH_NO_REPLY_POPUP">
-		<Text>
-			Version mismatch with host[NEWLINE][NEWLINE]Your game did not answer the host's Snowve patch check in time, so the host removed you from the lobby. If you are on the same patch as the host, join again.
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] the host has not answered the patch check after {1_Num} seconds. The host may be on a different Snowve patch, one older than the patch check: compare versions with them before starting, or the game may desync.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_PATCH_DIFF_UNKNOWN">
@@ -385,17 +508,17 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_NEXT"> 
 		<Text>
-			Press G on this tile to clear the mark. Within {1_Num} seconds of your last press on it, G picks the next teammate instead.
+			Press {2_Key} on this tile to clear the mark. Within {1_Num} seconds of your last press on it, {2_Key} picks the next teammate instead.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_CLEAR"> 
 		<Text>
-			Press G on this tile to clear the mark.
+			Press {1_Key} on this tile to clear the mark.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_LIMIT"> 
 		<Text>
-			You already have {1_Num} city spot marks. Clear one (press G on it) to set a new one.
+			You already have {1_Num} city spot marks. Clear one (press {2_Key} on it) to set a new one.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ADD"> 
@@ -440,7 +563,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_ARROW_LIMIT"> 
 		<Text>
-			You already have {1_Num} arrows. Clear one (press G on its start or end tile) to draw a new one.
+			You already have {1_Num} arrows. Clear one (press {2_Key} on its start or end tile) to draw a new one.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_ARROW_TOO_LONG"> 
@@ -455,12 +578,12 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SPOTS_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press G on a tile to mark it as a planned city spot.
+			[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press {1_Key} on a tile to mark it as a planned city spot.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_ARROWS_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Arrows[ENDCOLOR][NEWLINE]Hold G on a tile, drag to another and release to draw an arrow.
+			[COLOR_POSITIVE_TEXT]Arrows[ENDCOLOR][NEWLINE]Hold {1_Key} on a tile, drag to another and release to draw an arrow.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR_TT"> 
@@ -485,7 +608,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press G on a tile to mark a city spot, or hold G and drag to draw an arrow.
+			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press the Player Indicator key (G unless changed in the hotkey manager) on a tile to mark a city spot, or hold it and drag to draw an arrow.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
@@ -4867,7 +4990,7 @@
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN_HELP">
-			<Text>With this option enabled, pantheons and other religious beliefs can be taken by multiple players if selected on the same turn.</Text>
+			<Text>With this option enabled, pantheons and other religious beliefs can be taken by multiple players if selected on the same turn. Teammates can never share a belief: once one picks it, it is gone for the rest of their team.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_WONDERS">
 			<Text>Reveal Wonders</Text>
@@ -4916,13 +5039,34 @@
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_HELP">
-			<Text>With this option enabled, the score and demographics of players on other teams are hidden for the number of turns set in the box next to this option (30 by default), and become visible on that turn. You can always see the score and demographics of your own team. With this option disabled, nothing is hidden.</Text>
+			<Text>With this option enabled, the score and demographics of players on other teams are hidden for the number of turns set in the box next to this option (10 by default), and become visible on that turn. You can always see the score and demographics of your own team. With this option disabled, nothing is hidden.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_UNITS">
 			<Text>turns</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_SUMMARY">
 			<Text>Hide Enemy Scores: {1_Num} turns</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON">
+			<Text>Reset Turn until turn</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_HELP">
+			<Text>Players get a Reset Turn button beside the minimap that undoes their turn: units go back to where they started it, cities founded become settlers again, tile work is taken back and deals made that turn are broken. It works up to the turn in the box (0 = the first turn only) and never while the player is at war.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_SUMMARY">
+			<Text>Reset Turn: until turn {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_DEALS_END_AFTER_TURN">
+			<Text>Deals End After Turn Processing</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_TRADE_ROUTES_END_AFTER_TURN">
+			<Text>Trade Routes End After Turn Processing</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_TRADE_ROUTES_END_AFTER_TURN_HELP">
+			<Text>A trade route's last turn ends after every city's food and production for that turn are processed, rather than before. Both ends still get the route's yields that turn, and the caravan or cargo ship is back home during your turn, ready to send again before the next turn processing.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_DEALS_END_AFTER_TURN_HELP">
+			<Text>A deal's last turn ends after every city's food and production for that turn are processed, rather than before. Cities still grow and build with the traded luxuries on that turn, and you see the deal gone at the start of your turn, with the whole turn to replace it before the next turn processing.</Text>
 		</Row>
 	<!-- --> 
 
@@ -16052,12 +16196,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_HELP"> 
 			<Text>
-				Unique University, available only to Japan. Provides 1 [ICON_PRODUCTION] Production per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.
+				Unique University, available only to the Tokugawa Shogunate. Provides 1 [ICON_PRODUCTION] Production per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_STRATEGY"> 
 			<Text>
-				The Terakoya is the unique building available to Japan. It provides additional culture on luxuries and additional science from population, but modifies science less than a normal University.
+				The Terakoya is the unique building available to the Tokugawa Shogunate. It provides additional culture on luxuries and additional science from population, but modifies science less than a normal University.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DREAMTIME"> 
@@ -39754,7 +39898,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_DAWN_JAPAN_TITLE"> 
 			<Text>
-				Japan
+				Tokugawa Shogunate
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_DAWN_KOREA_TEXT"> 
@@ -55391,17 +55535,17 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_JAPAN_ADJECTIVE"> 
 			<Text>
-				Japanese
+				Tokugawa
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_JAPAN_DESC"> 
 			<Text>
-				Japanese Empire
+				Tokugawa Shogunate
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_JAPAN_SHORT_DESC"> 
 			<Text>
-				Japan
+				Tokugawa Shogunate
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_JER_ADJECTIVE"> 
@@ -112756,7 +112900,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AUTOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Autocracy[ENDCOLOR] is for militaristic civilizations, dreaming of world conquest.[NEWLINE][NEWLINE]Adopting Autocracy reduces Unit [ICON_GOLD] Gold Maintenance costs by 33%, allowing an empire to field a larger military. Receive 10 [ICON_CULTURE] Culture as plunder for each point of [ICON_CULTURE] Culture produced in the captured city.[NEWLINE][NEWLINE]Adopting all Policies in the Autocracy tree Workers ignore terrain movement costs. will grant a 25% attack bonus to all Military Units for 50 turns.[NEWLINE][NEWLINE]May purchase Great Generals and Great Admirals with [ICON_PEACE] Faith.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]This branch cannot be active at the same time as Freedom or Order.[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Autocracy[ENDCOLOR] is for militaristic civilizations, dreaming of world conquest.[NEWLINE][NEWLINE]Adopting Autocracy reduces Unit [ICON_GOLD] Gold Maintenance costs by 33%, allowing an empire to field a larger military. Receive 10 [ICON_CULTURE] Culture as plunder for each point of [ICON_CULTURE] Culture produced in the captured city. Workers ignore terrain movement costs (game option, on by default).[NEWLINE][NEWLINE]Adopting all Policies in the Autocracy tree will grant a 25% attack bonus to all Military Units for 50 turns.[NEWLINE][NEWLINE]May purchase Great Generals and Great Admirals with [ICON_PEACE] Faith.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]This branch cannot be active at the same time as Freedom or Order.[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_BLOCKED"> 
@@ -116645,11 +116789,85 @@ The ship has weather'd every rack; the prize we sought is won."
 				[NEWLINE][ICON_BULLET]University Modifier for Empire Size: {1_Num}%
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_PRODMOD_UNIVERSITY_SCIENCE_COST">
+			<Text>
+				[NEWLINE][ICON_BULLET]University Modifier for Free Cities: {1_Num}%
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_OPTIONS_TURNS">
+			<Text>Turns</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_OPTIONS_RULES">
+			<Text>Rules</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_OPTIONS_VISIBILITY">
+			<Text>Visibility</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS">
+			<Text>AI Settings</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS_HELP">
+			<Text>Click to show or hide the options that only matter with AI players.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_DLC_ALLOWED_HELP">
+			<Text>Click to show or hide the DLC allowed in this game.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_MAP_SETTINGS">
+			<Text>Map Settings</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_GAME_SETTINGS">
+			<Text>Game Settings</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST">
+			<Text>City Science Cost</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_HELP">
+			<Text>Every city loses 1% [ICON_RESEARCH] Science for each city in your empire beyond the number in the box (7 by default; puppets and conquered cities count). Universities give +(35 minus that number)% [ICON_RESEARCH] Science: +28% with 7. Cannot be combined with University Science Cost.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_UNITS">
+			<Text>free cities</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_SUMMARY">
+			<Text>City Science Cost: {1_Num} free cities</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST">
+			<Text>University Science Cost</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_HELP">
+			<Text>Universities give +33% [ICON_RESEARCH] Science, reduced by 1% for each city in your empire, counted as for Policy costs (puppets and cities being razed do not count). Cities without a University lose nothing. Cannot be combined with City Science Cost.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_SUMMARY">
+			<Text>University Science Cost</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_SNOWVE_DISMISS_ALL">
+			<Text>Dismiss all</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_DISMISS_ALL_TT">
+			<Text>Dismiss all notifications except the research and production prompts ({1_Key}).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_UNIT_LIST_PROMOTIONS">
+			<Text>Promotions</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_MO_SORT_PROMOTIONS">
+			<Text>Sort by number of chosen promotions</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_HIGH_CONTRAST_CIV_COLORS">
+			<Text>Civ Colors: High Contrast</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_HIGH_CONTRAST_CIV_COLORS_HELP">
+			<Text>The players get six high-contrast color schemes (those of England, Russia, Greece, Jerusalem, Arabia and Babylon) in random order, instead of their civilization's own colors.[NEWLINE]With more than six players, the others keep their own colors.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY">
 			<Text>Snow Penalty</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP">
 			<Text>Units on Snow take 80 damage at the start of their turn, until their team discovers Biology. This can kill an already damaged unit.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AUTOCRACY_WORKER_TERRAIN">
+			<Text>Autocracy Worker Terrain Bonus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GAME_OPTION_AUTOCRACY_WORKER_TERRAIN_HELP">
+			<Text>Adopting Autocracy makes your Workers ignore terrain movement costs. Uncheck to turn that bonus off for this game; the rest of Autocracy is unchanged.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_BOER_WORKER">
 			<Text>Trekboer</Text>
@@ -117916,7 +118134,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_COVER_1_HELP"> 
 			<Text>
-				+33% [COLOR_POSITIVE_TEXT]Defense[ENDCOLOR] against all [COLOR_POSITIVE_TEXT]Ranged Attacks[ENDCOLOR].
+				+25% [COLOR_POSITIVE_TEXT]Defense[ENDCOLOR] against all [COLOR_POSITIVE_TEXT]Ranged Attacks[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_COVER_2"> 
@@ -117926,7 +118144,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_COVER_2_HELP"> 
 			<Text>
-				+33% [COLOR_POSITIVE_TEXT]Defense[ENDCOLOR] against all [COLOR_POSITIVE_TEXT]Ranged Attacks[ENDCOLOR].
+				+25% [COLOR_POSITIVE_TEXT]Defense[ENDCOLOR] against all [COLOR_POSITIVE_TEXT]Ranged Attacks[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_DEFBONUS"> 
@@ -120211,7 +120429,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPAIR_IMPROVEMENT_HELP"> 
 			<Text>
-				If a Tile Improvement has been pillaged, a Worker may repair it.
+				If a Tile Improvement or Route has been pillaged, a Worker may repair it. A repair takes 2 turns on any tile (fewer with Worker speed bonuses) and fixes the Improvement first, then the Route. No Road or Railroad can be built on a tile whose Route is pillaged until it is repaired.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPAIR_IMPROVEMENT_REC"> 
@@ -120599,6 +120817,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Turn Resets
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_ACTIONRESETS">
+			<Text>
+				Actions Reset
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_HAPPINESSFROMLUXURIES">
 			<Text>
 				Happiness [ICON_HAPPINESS_1] from Luxuries
@@ -120647,6 +120870,21 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_FIGHTINGABILITY">
 			<Text>
 				Fighting Ability
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUKEDAMAGEDEALT">
+			<Text>
+				Damage Done with Nukes
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_NUKEUNITSKILLED">
+			<Text>
+				Units Killed with Nukes
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_UNEMPLOYEDCITIZENS">
+			<Text>
+				Unemployed Citizens
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GREATPEOPLEGROUP">
@@ -145152,10 +145390,10 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Utvrda</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_UTVRDA_HELP">
-		<Text>Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 [ICON_PRODUCTION] Production on Hills tiles on or next to the city, +2 [ICON_FOOD] Food if the city is next to a river, and +4 [ICON_GOLD] Gold if the city is on the coast.[NEWLINE][NEWLINE]City must have Walls.</Text>
+		<Text>Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 [ICON_PRODUCTION] Production on Hills tiles on or next to the city, +2 [ICON_FOOD] Food if the city is next to a river, and +4 [ICON_GOLD] Gold if the city is on the coast. Unlike the Castle, it does not need Walls.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_UTVRDA_STRATEGY">
-		<Text>Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 [ICON_PRODUCTION] Production on Hills tiles on or next to the city, +2 [ICON_FOOD] Food if the city is next to a river, and +4 [ICON_GOLD] Gold if the city is on the coast.[NEWLINE][NEWLINE]City must have Walls.</Text>
+		<Text>Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 [ICON_PRODUCTION] Production on Hills tiles on or next to the city, +2 [ICON_FOOD] Food if the city is next to a river, and +4 [ICON_GOLD] Gold if the city is on the coast. Unlike the Castle, it does not need Walls.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_UTVRDA_PEDIA">
 		<Text>An utvrda is a fortress. For more than two hundred years Croatia was a frontier between the Habsburg lands and the Ottoman Empire, and its people built and rebuilt strongholds on hilltops and headlands: Klis above Split, held against the Ottomans until 1537; Nehaj, raised above Senj in 1558 by the Uskoks who raided the Adriatic from it; and Karlovac, a six-pointed star fortress laid out in 1579 between two rivers as the seat of the Military Frontier. Garrisons of hussars and border infantry rode out from these walls to meet raiders before they reached the villages behind them.</Text>
@@ -145306,6 +145544,534 @@ The ship has weather'd every rack; the prize we sought is won."
 	</Row>
 	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_9">
 		<Text>Ante</Text>
+	</Row>
+
+	<!-- Iran (Ruhollah Khomeini) -->
+
+	<Row Tag="TXT_KEY_CIV_IRAN_DESC">
+		<Text>Islamic Republic of Iran</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_IRAN_SHORT_DESC">
+		<Text>Iran</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_IRAN_ADJECTIVE">
+		<Text>Iranian</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_IRAN_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_IRAN_PEDIA_TEXT_1">
+		<Text>Iran, long known abroad as Persia, has been home to some of the oldest states in the world, from Elam and the Medes to the Achaemenid Empire of Cyrus the Great, which in the sixth century BC ruled from the Indus to the Aegean. After the Parthians and the Sasanians, the Arab conquest of the seventh century brought Islam, and under the Safavids, from 1501, Twelver Shia Islam became the faith of the state, as it remains today. Oil was struck at Masjed Soleyman in 1908, and for over forty years the Anglo-Persian (later Anglo-Iranian) Oil Company held the concession. In 1951 the Majlis, led by Prime Minister Mohammad Mosaddegh, nationalised the industry under the new National Iranian Oil Company, Sherkat-e Melli-ye Naft-e Iran. Mosaddegh was overthrown in a coup backed by Britain and the United States in 1953, and Mohammad Reza Shah ruled with growing power until the revolution of 1978-79 ended the monarchy and made Iran an Islamic Republic under Ayatollah Ruhollah Khomeini. Iraq invaded in 1980, beginning a war that lasted eight years.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_IRAN_DAWN_TEXT">
+		<Text>Ayatollah Khomeini, for twenty-five centuries kings have ruled Iran, from Cyrus the Great to the Shahs of the Pahlavi line. Now the throne stands empty: the Shah has fled, and millions fill the streets of Tehran to welcome you home after fifteen years of exile. The oil beneath the land, the cities of the high plateau and the faith of the people await your guidance. Will you build a republic that can weather the storms ahead?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_KHOMEINI">
+		<Text>Ruhollah Mostafavi Khomeini</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_KHOMEINI_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_KHOMEINI_PEDIA_TEXT_1">
+		<Text>Ruhollah Mostafavi Musavi Khomeini was born in 1902 in the town of Khomeyn, in central Iran, into a family of Shia clerics. He studied in Arak and then in Qom, where he taught law, ethics and philosophy and by the early 1960s was recognised as a marja, one of the senior authorities of Shia jurisprudence. In 1963 he preached against Mohammad Reza Shah's White Revolution and his government; his arrest set off riots, and in 1964 he was exiled, first to Turkey and then to the shrine city of Najaf in Iraq. There he lectured on velayat-e faqih, the guardianship of the jurist: the idea that an Islamic state should be overseen by a senior cleric. Expelled from Iraq in 1978, he moved to Neauphle-le-Chateau near Paris, from where his recorded sermons reached the protests spreading across Iran. The Shah left the country in January 1979, and on 1 February Khomeini returned to Tehran to crowds of millions. After a referendum Iran became an Islamic Republic, and its new constitution made him Supreme Leader. His decade in power saw the seizure of the United States embassy in 1979, the eight-year war with Iraq that followed Saddam Hussein's invasion in 1980, and the suppression of the revolution's rivals at home. He died in Tehran in June 1989.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_KHOMEINI_NAME">
+		<Text>Ruhollah Khomeini</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_KHOMEINI_SUBTITLE">
+		<Text>Supreme Leader of Iran</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_KHOMEINI_LIVED">
+		<Text>1902 - 1989 AD</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_IRAN_MAALIM_DESC">
+		<Text>+1% [ICON_PRODUCTION] Production and +1% [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital for each building and National Wonder in it. Units and buildings that require [ICON_RES_URANIUM] Uranium (nuclear weapons, the Nuclear Plant, the Giant Death Robot) take twice as long to build.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_IRAN_MAALIM_SHORT_DESC">
+		<Text>Maālim fī at-Tarīq</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PRODMOD_CAPITAL_BUILDINGS_TRAIT">
+		<Text>[NEWLINE][ICON_BULLET]Buildings in the [ICON_CAPITAL] Capital (Trait): {1_Num}%</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CULTURE_CAPITAL_BUILDINGS_TRAIT">
+		<Text>+{1_Num}% [ICON_CULTURE] from Buildings in the Capital</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SHERKAT_NAFT">
+		<Text>Sherkat-e Melli-ye Naft-e</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SHERKAT_NAFT_HELP">
+		<Text>[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Unique East India Company for Iran. Must have built a Market in all Cities. The cost goes up the more cities there are in the empire. In addition to the effects of the East India Company: provides a free Oil Refinery in every city, and places an [ICON_RES_OIL] Oil resource (1 Oil) on a tile with no resource in each city, those founded or captured later included. [ICON_RES_OIL] Oil in your territory is revealed before Biology.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SHERKAT_NAFT_STRATEGY">
+		<Text>Iran's national oil company turns every city into an oil town. Build it once all your cities have a Market: each city gets a free Oil Refinery and its own Oil tile, so you have Oil for ships, tanks and aircraft long before your rivals, and the Refinery's [ICON_PRODUCTION] Production and [ICON_GOLD] Gold once Biology is in. The cost rises with each city you found, so build it early.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SHERKAT_NAFT_PEDIA">
+		<Text>The National Iranian Oil Company, Sherkat-e Melli-ye Naft-e Iran, was founded in 1951 when the Majlis, led by Prime Minister Mohammad Mosaddegh, nationalised the oil industry that the Anglo-Iranian Oil Company had run under a British concession since the first strike at Masjed Soleyman in 1908. The crisis that followed ended with the coup of 1953 and a consortium of foreign companies operating the fields on the company's behalf, but after the revolution of 1979 it took over the whole industry. It has remained one of the largest oil companies in the world and the source of most of the Iranian state's income.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_SHAHED_DRONE">
+		<Text>Shahed Drone</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_SHAHED_DRONE_HELP">
+		<Text>Unique Guided Missile for Iran. Can only be purchased, for 600 [ICON_GOLD] Gold. Single use, with a range of 6; can be stationed in cities or carried by gunpowder units (one per unit). 70 [ICON_RANGE_STRENGTH] Ranged Strength, reduced by 5 for every 2 tiles to its target. Can be intercepted, but takes 75% less damage from interception. +100% against cities and +50% against gunpowder units. Cannot gain promotions.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_SHAHED_DRONE_STRATEGY">
+		<Text>The Shahed Drone is a cheap, single-use strike that cannot be built, only bought. Keep a few in your cities or riding with your infantry, which can carry one each, and send them at enemy cities and gunpowder units close by: every 2 tiles of distance costs it 5 strength, so it hits hardest at short range. Enemy interceptors can still shoot it down, but do far less damage to it than to other aircraft.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_SHAHED_DRONE_PEDIA">
+		<Text>The Shahed family of drones was developed in Iran by the HESA aircraft company in the 2010s. The Shahed 136, the best known, is a small delta-winged loitering munition with a piston engine and a warhead in its nose, launched from a rack on a truck in salvos and flying a pre-set course to its target, where it dives in and explodes. Cheap to build and hard to stop in numbers, drones of this kind became one of the defining weapons of the wars of the 2020s.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_SHAHED_LAUNCHER">
+		<Text>Drone Launcher</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_SHAHED_LAUNCHER_HELP">
+		<Text>Can carry 1 Shahed Drone.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_SHAHED_DRONE">
+		<Text>Shahed</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_SHAHED_DRONE_HELP">
+		<Text>Takes 75% less damage from interception. +100% [ICON_RANGE_STRENGTH] Ranged Strength against cities and +50% against gunpowder units. Loses 5 [ICON_RANGE_STRENGTH] Ranged Strength for every 2 tiles to its target.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPECIALUNIT_SHAHED">
+		<Text>Drone</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_0">
+		<Text>Tehran</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_1">
+		<Text>Qom</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_2">
+		<Text>Mashhad</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_3">
+		<Text>Isfahan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_4">
+		<Text>Tabriz</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_5">
+		<Text>Shiraz</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_6">
+		<Text>Ahvaz</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_7">
+		<Text>Kermanshah</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_8">
+		<Text>Karaj</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_9">
+		<Text>Rasht</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_10">
+		<Text>Kerman</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_11">
+		<Text>Hamadan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_12">
+		<Text>Yazd</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_13">
+		<Text>Ardabil</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_14">
+		<Text>Bandar Abbas</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_15">
+		<Text>Arak</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_16">
+		<Text>Urmia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_17">
+		<Text>Zanjan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_18">
+		<Text>Sanandaj</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_19">
+		<Text>Qazvin</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_20">
+		<Text>Khorramabad</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_21">
+		<Text>Gorgan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_22">
+		<Text>Sari</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_23">
+		<Text>Bushehr</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_24">
+		<Text>Birjand</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_25">
+		<Text>Zahedan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_26">
+		<Text>Abadan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_27">
+		<Text>Dezful</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_28">
+		<Text>Kashan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_29">
+		<Text>Bojnurd</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_30">
+		<Text>Semnan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_31">
+		<Text>Ilam</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_32">
+		<Text>Yasuj</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_33">
+		<Text>Shahrekord</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_34">
+		<Text>Khomeyn</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_0">
+		<Text>Ali</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_1">
+		<Text>Hossein</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_2">
+		<Text>Reza</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_3">
+		<Text>Mehdi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_4">
+		<Text>Mohsen</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_5">
+		<Text>Zahra</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_6">
+		<Text>Fatemeh</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_7">
+		<Text>Maryam</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_8">
+		<Text>Hassan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_9">
+		<Text>Morteza</Text>
+	</Row>
+
+	<!-- Japan (Eisaku Satō), and the Tokugawa Shogunate's Edo-period city names -->
+
+	<Row Tag="TXT_KEY_CIV_MODERN_JAPAN_DESC">
+		<Text>Japan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_MODERN_JAPAN_SHORT_DESC">
+		<Text>Japan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_MODERN_JAPAN_ADJECTIVE">
+		<Text>Japanese</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_MODERN_JAPAN_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_MODERN_JAPAN_PEDIA_TEXT_1">
+		<Text>Defeat in 1945 left Japan's cities in ruins and the country under Allied occupation. The constitution of 1947 kept the Emperor as a symbol of the state, gave power to an elected Diet and, in its ninth article, renounced war. The Treaty of San Francisco ended the occupation in 1952, and from the mid-1950s the economy grew at around ten per cent a year: shipyards, steel mills, carmakers and electronics firms carried Japan to the second-largest economy in the world by 1968. The Shinkansen and the Tokyo Olympics of 1964 showed the new Japan to the world, and Okinawa, held by the United States since the war, returned in 1972. The same years brought a new care for the country's past: the Law for the Protection of Cultural Properties of 1950 made the state the guardian of its bunkazai, from temples and castles to excavated earthenware, and archaeology became a national passion.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_MODERN_JAPAN_DAWN_TEXT">
+		<Text>Prime Minister Satō, the war is over and the land of the rising sun is rising again. Bullet trains now race past the rice fields, factories turn out ships and cars for the whole world, and beneath the new cities lie the shell mounds and burial hills of the ancestors, waiting to be found. Will you guide Japan to peace and prosperity, and keep its treasures for the ages?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_EISAKU_SATO">
+		<Text>Eisaku Satō</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_EISAKU_SATO_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_EISAKU_SATO_PEDIA_TEXT_1">
+		<Text>Eisaku Satō was born in 1901 in Tabuse, in Yamaguchi Prefecture; his elder brother Nobusuke Kishi, adopted into another family, would also become Prime Minister. After law school at Tokyo Imperial University he spent twenty-five years in the Ministry of Railways, then entered the Diet in 1949 as a protege of Shigeru Yoshida. He became Prime Minister in November 1964 and held the office for seven years and eight months, the longest unbroken term of the century. His government normalised relations with South Korea in 1965 and presided over the boom that made Japan the second-largest economy in the world. In 1967 he set out the Three Non-Nuclear Principles: Japan would not possess, make or allow nuclear weapons on its soil. He secured the return of the Ogasawara Islands in 1968 and of Okinawa in 1972, the year he stepped down. In 1974 he shared the Nobel Peace Prize. He died in Tokyo in June 1975.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_EISAKU_SATO_NAME">
+		<Text>Eisaku Satō</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_EISAKU_SATO_SUBTITLE">
+		<Text>Prime Minister of Japan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_EISAKU_SATO_LIVED">
+		<Text>1901 - 1975 AD</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_DESC">
+		<Text>+3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed, also on tiles you gain later. Reaching Education places the world's Antiquity Sites if no one has researched Archaeology yet.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_SHORT_DESC">
+		<Text>Bunkazai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_KAMI_NO_TE">
+		<Text>Kami no te</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_KAMI_NO_TE_HELP">
+		<Text>Unique Archaeologist for Japan. Available at Education instead of Archaeology, and costs half as much. Must be built in a city with a University. Can excavate Antiquity Sites from Education; every dig it finishes becomes a Landmark, never an Artifact or a Writing.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_KAMI_NO_TE_STRATEGY">
+		<Text>The Kami no te can dig as soon as Japan has Education, long before anyone else's Archaeologists. Every dig ends in a Landmark, and with Bunkazai a Landmark in Japan's territory yields +3 [ICON_FOOD] Food, [ICON_PRODUCTION] Production and [ICON_GOLD] Gold, so send them to the Antiquity Sites in your own borders first, hidden ones included.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_KAMI_NO_TE_PEDIA">
+		<Text>Kami no te, the Hands of God, was the nickname Japanese newspapers gave Shinichi Fujimura, an amateur archaeologist whose finds from the 1970s on seemed to push the human settlement of Japan back hundreds of thousands of years. Wherever he dug, stone tools appeared, and his discoveries entered school textbooks. In November 2000 the Mainichi Shimbun published photographs of him burying the artifacts he would later unearth at the Kamitakamori site. He confessed, and investigations found that nearly all of his finds had been planted.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILD_KAMI_NO_TE_DIG_HELP">
+		<Text>Converts the Antiquity Site into an Archaeological Dig, which becomes a Landmark improvement when the dig is done.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILD_KAMI_NO_TE_DIG_REC">
+		<Text>It will become a Landmark improvement.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_0">
+		<Text>Edo</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_1">
+		<Text>Kyoto</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_2">
+		<Text>Osaka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_3">
+		<Text>Sunpu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_4">
+		<Text>Nagoya</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_5">
+		<Text>Kanazawa</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_6">
+		<Text>Sendai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_7">
+		<Text>Kagoshima</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_8">
+		<Text>Hagi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_9">
+		<Text>Hiroshima</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_10">
+		<Text>Fukuoka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_11">
+		<Text>Kumamoto</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_12">
+		<Text>Nagasaki</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_13">
+		<Text>Wakayama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_14">
+		<Text>Mito</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_15">
+		<Text>Okayama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_16">
+		<Text>Himeji</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_17">
+		<Text>Hikone</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_18">
+		<Text>Fukui</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_19">
+		<Text>Matsue</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_20">
+		<Text>Tottori</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_21">
+		<Text>Kochi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_22">
+		<Text>Tokushima</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_23">
+		<Text>Matsuyama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_24">
+		<Text>Kubota</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_25">
+		<Text>Morioka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_26">
+		<Text>Yonezawa</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_27">
+		<Text>Wakamatsu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_28">
+		<Text>Hirosaki</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_29">
+		<Text>Matsumae</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_30">
+		<Text>Sakai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_31">
+		<Text>Nara</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_32">
+		<Text>Nikko</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_33">
+		<Text>Kofu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_TOKUGAWA_34">
+		<Text>Odawara</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_0">
+		<Text>Tokyo</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_1">
+		<Text>Osaka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_2">
+		<Text>Yokohama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_3">
+		<Text>Nagoya</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_4">
+		<Text>Sapporo</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_5">
+		<Text>Kobe</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_6">
+		<Text>Kyoto</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_7">
+		<Text>Fukuoka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_8">
+		<Text>Kawasaki</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_9">
+		<Text>Saitama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_10">
+		<Text>Hiroshima</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_11">
+		<Text>Sendai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_12">
+		<Text>Chiba</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_13">
+		<Text>Kitakyushu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_14">
+		<Text>Sakai</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_15">
+		<Text>Niigata</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_16">
+		<Text>Hamamatsu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_17">
+		<Text>Kumamoto</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_18">
+		<Text>Sagamihara</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_19">
+		<Text>Shizuoka</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_20">
+		<Text>Okayama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_21">
+		<Text>Kagoshima</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_22">
+		<Text>Hachioji</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_23">
+		<Text>Utsunomiya</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_24">
+		<Text>Matsuyama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_25">
+		<Text>Himeji</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_26">
+		<Text>Kanazawa</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_27">
+		<Text>Nagasaki</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_28">
+		<Text>Naha</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_29">
+		<Text>Toyama</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_30">
+		<Text>Nagano</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_31">
+		<Text>Gifu</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_32">
+		<Text>Aomori</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_33">
+		<Text>Hakodate</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_MODERN_JAPAN_34">
+		<Text>Kochi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_0">
+		<Text>Hiroshi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_1">
+		<Text>Kenji</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_2">
+		<Text>Takeshi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_3">
+		<Text>Yuki</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_4">
+		<Text>Akira</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_5">
+		<Text>Naoko</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_6">
+		<Text>Haruki</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_7">
+		<Text>Sachiko</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_8">
+		<Text>Daisuke</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_9">
+		<Text>Emi</Text>
 	</Row>
 	</Language_en_US>
 </GameData>

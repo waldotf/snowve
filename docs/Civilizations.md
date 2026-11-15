@@ -4,6 +4,8 @@ This document provides comprehensive information about the civilizations availab
 
 **Note**: Leaders, unique abilities and the unique buildings, units and improvements (with what they replace) match what the game loads. Effects are described as the game describes them, with a note where the behaviour is easy to misread.
 
+**Unique improvements** can only be built in your own territory (or on unowned tiles, where the improvement allows it), never in a teammate's.
+
 ## Table of Contents (Alphabetically Sorted)
 
 ### Civilizations
@@ -55,69 +57,71 @@ This document provides comprehensive information about the civilizations availab
 46. [Inca](#inca)
 47. [India](#india)
 48. [Indonesia](#indonesia)
-49. [Ireland](#ireland)
-50. [Iroquois](#iroquois)
-51. [Israel](#israel)
-52. [Italy](#italy)
-53. [Japan](#japan)
-54. [Jerusalem](#jerusalem)
-55. [Khmer](#khmer)
-56. [Kilwa](#kilwa)
-57. [Kongo](#kongo)
-58. [Korea](#korea)
-59. [Lithuania](#lithuania)
-60. [Macedonia](#macedonia)
-61. [Madagascar](#madagascar)
-62. [Manchuria](#manchuria)
-63. [Maori](#maori)
-64. [Maurya](#maurya)
-65. [Maya](#maya)
-66. [Mexico](#mexico)
-67. [Mongolia](#mongolia)
-68. [Moors](#moors)
-69. [Morocco](#morocco)
-70. [Mysore](#mysore)
-71. [Nabataea](#nabataea)
-72. [Netherlands](#netherlands)
-73. [New Zealand](#new-zealand)
-74. [Normandy](#normandy)
-75. [Norway](#norway)
-76. [Nubia](#nubia)
-77. [Oman](#oman)
-78. [Ottomans](#ottomans)
-79. [Papal States](#papal-states)
-80. [People's Republic of China](#peoples-republic-of-china)
-81. [Persia](#persia)
-82. [Philippines](#philippines)
-83. [Phoenicia](#phoenicia)
-84. [Poland](#poland)
-85. [Polynesia](#polynesia)
-86. [Portugal](#portugal)
-87. [Prussia](#prussia)
-88. [Quebec](#quebec)
-89. [Romania](#romania)
-90. [Rome](#rome)
-91. [Russia](#russia)
-92. [Scotland](#scotland)
-93. [Shoshone](#shoshone)
-94. [Siam](#siam)
-95. [Sioux](#sioux)
-96. [Songhai](#songhai)
-97. [Spain](#spain)
-98. [Sumeria](#sumeria)
-99. [Sweden](#sweden)
-100. [Switzerland](#switzerland)
-101. [The UAE](#the-uae)
-102. [Tibet](#tibet)
-103. [Timurids](#timurids)
-104. [Tonga](#tonga)
-105. [Turkey](#turkey)
-106. [Ukraine](#ukraine)
-107. [Venice](#venice)
-108. [Vietnam](#vietnam)
-109. [Wales](#wales)
-110. [Zimbabwe](#zimbabwe)
-111. [Zulus](#zulus)
+49. [Iran](#iran)
+50. [Ireland](#ireland)
+51. [Iroquois](#iroquois)
+52. [Israel](#israel)
+53. [Italy](#italy)
+54. [Japan](#japan)
+55. [Jerusalem](#jerusalem)
+56. [Khmer](#khmer)
+57. [Kilwa](#kilwa)
+58. [Kongo](#kongo)
+59. [Korea](#korea)
+60. [Lithuania](#lithuania)
+61. [Macedonia](#macedonia)
+62. [Madagascar](#madagascar)
+63. [Manchuria](#manchuria)
+64. [Maori](#maori)
+65. [Maurya](#maurya)
+66. [Maya](#maya)
+67. [Mexico](#mexico)
+68. [Mongolia](#mongolia)
+69. [Moors](#moors)
+70. [Morocco](#morocco)
+71. [Mysore](#mysore)
+72. [Nabataea](#nabataea)
+73. [Netherlands](#netherlands)
+74. [New Zealand](#new-zealand)
+75. [Normandy](#normandy)
+76. [Norway](#norway)
+77. [Nubia](#nubia)
+78. [Oman](#oman)
+79. [Ottomans](#ottomans)
+80. [Papal States](#papal-states)
+81. [People's Republic of China](#peoples-republic-of-china)
+82. [Persia](#persia)
+83. [Philippines](#philippines)
+84. [Phoenicia](#phoenicia)
+85. [Poland](#poland)
+86. [Polynesia](#polynesia)
+87. [Portugal](#portugal)
+88. [Prussia](#prussia)
+89. [Quebec](#quebec)
+90. [Romania](#romania)
+91. [Rome](#rome)
+92. [Russia](#russia)
+93. [Scotland](#scotland)
+94. [Shoshone](#shoshone)
+95. [Siam](#siam)
+96. [Sioux](#sioux)
+97. [Songhai](#songhai)
+98. [Spain](#spain)
+99. [Sumeria](#sumeria)
+100. [Sweden](#sweden)
+101. [Switzerland](#switzerland)
+102. [The UAE](#the-uae)
+103. [Tibet](#tibet)
+104. [Timurids](#timurids)
+105. [Tokugawa Shogunate](#tokugawa-shogunate)
+106. [Tonga](#tonga)
+107. [Turkey](#turkey)
+108. [Ukraine](#ukraine)
+109. [Venice](#venice)
+110. [Vietnam](#vietnam)
+111. [Wales](#wales)
+112. [Zimbabwe](#zimbabwe)
+113. [Zulus](#zulus)
 
 ---
 
@@ -446,7 +450,7 @@ Expending a Great Artist or unique Bolivian Great Musician improves the yield of
 Weaker against armored units than the Anti-Tank Rifle it replaces, but has significantly higher base combat strength. +2 Combat Strength for every 5 excess Happiness in the empire.
 
 #### Comparsa Folklórica (Replaces: Great Musician)
-Unique unit for Bolivia. This unit may be used to Either start a Golden age, to generate culture in addition to the usual abilities of the Great Musician that it replaces.
+Unique unit for Bolivia. This unit may be used to Either start a Golden age, to generate culture in addition to the usual abilities of the Great Musician that it replaces. It can't be gifted to another player.
 
 ---
 
@@ -680,9 +684,7 @@ Medieval ranged infantry Unit. Only the Chinese may build it. Slightly more expe
 ### Unique Buildings
 
 #### Utvrda (Replaces: Castle)
-Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production on Hills tiles on or next to the city, +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food if the city is next to a river, and +4 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold if the city is on the coast.
-
-City must have Walls.
+Unique Castle for Croatia. Cheaper than a Castle and available earlier, at Civil Service. In addition to the usual effects of a Castle: +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production on Hills tiles on or next to the city, +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food if the city is next to a river, and +4 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold if the city is on the coast. Unlike the Castle, it does not need Walls.
 
 #### Tvornica (Replaces: Factory)
 Unique Factory for Croatia. In addition to the usual effects of a Factory: when completed the city loses 1 <img alt="Citizen" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Population.png" width="16" height="16" /> Citizen, 10% of the <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food is carried over after a new Citizen is born, and each time the city grows it gains +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, which it keeps for as long as it has the Tvornica.
@@ -1101,6 +1103,30 @@ Classical Era Melee unit that has a mystical weapon whose abilities will be disc
 
 ---
 
+## Iran
+**Leader**: Ruhollah Mostafavi Khomeini
+
+### Unique Ability: Maālim fī at-Tarīq
++1% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +1% <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture in the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital for each building and National Wonder in it. Units and buildings that require Uranium (nuclear weapons, the Nuclear Plant, the Giant Death Robot) take twice as long to build.
+
+Counted: buildings built with Production or bought with Faith, and National Wonders. World Wonders don't count. Twice as long means twice the <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production cost, so a Nuclear Plant also costs more Gold to buy.
+
+### Unique Building
+
+#### Sherkat-e Melli-ye Naft-e (Replaces: East India Company)
+National Wonder (each player may build one). Unique East India Company for Iran. Must have built a Market in all Cities. The cost goes up the more cities there are in the empire. In addition to the effects of the East India Company: provides a free Oil Refinery in every city, and places an Oil resource (1 Oil) on a tile with no resource in each city, those founded or captured later included. Oil in your territory is revealed before Biology.
+
+### Unique Unit
+
+#### Shahed Drone (Replaces: Guided Missile)
+Unique Guided Missile for Iran, available at Combined Arms. Can only be purchased, for 600 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Single use, with a range of 6; can be stationed in cities or carried by gunpowder units (one per unit). 70 <img alt="Ranged Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/RangedStrength.png" width="16" height="16" /> Ranged Strength, reduced by 5 for every 2 tiles to its target. Can be intercepted, but takes 75% less damage from interception. +100% against cities and +50% against gunpowder units. Cannot gain promotions.
+
+The Guided Missile itself is not in Snowve; Iran is the only civ with a unit of this class.
+
+---
+
+---
+
 ## Ireland
 **Leader**: Michael Collins
 
@@ -1182,23 +1208,20 @@ A Great Artist can create a Great Work of Art (generates both Culture and Touris
 ---
 
 ## Japan
-**Leader**: Oda Nobunaga
+**Leader**: Eisaku Satō
 
-### Unique Ability: Bushido
-Units fight as though they were at full strength even when damaged. +1 Culture, +1 Food and +1 Faith from each Fishing Boat, +2 Culture from each Atoll, and +8 Culture from Mt. Fuji.
+### Unique Ability: Bunkazai
++3 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +3 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +3 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed, also on tiles you gain later. Reaching Education places the world's Antiquity Sites if no one has researched Archaeology yet.
 
-### Unique Building
-
-#### Terakoya (Replaces: University)
-Unique University, available only to Japan. Provides 1 Production per each 4 Population in the city. Additionally provides +1 Culture from Luxuries.
+The sites are placed once per game, for everyone: other players still need Archaeology (or the Aesthetics finisher, for hidden sites) to see and dig them.
 
 ### Unique Units
 
+#### Kami no te (Replaces: Archaeologist)
+Unique Archaeologist for Japan. Available at Education instead of Archaeology, and costs half as much. Must be built in a city with a University. Can excavate Antiquity Sites from Education; every dig it finishes becomes a Landmark, never an Artifact or a Writing.
+
 #### Metal Gear (Replaces: Giant Death Robot)
 Unique GDR, available only to Japan.
-
-#### Zero (Replaces: Fighter)
-Air Unit designed to wrest control of the skies and intercept incoming enemy aircraft. Only the Japanese may build it. This Unit has a bonus against other Fighters and does not require Oil.
 
 ---
 
@@ -2202,6 +2225,26 @@ In addition to the regular effects of a Caravansary, provides +1 <img alt="Gold"
 
 #### Timurid Anachronism (Replaces: Anti-Aircraft Gun)
 Unique Anti-Aircraft Gun with 3 Intercept range.
+
+---
+
+---
+
+## Tokugawa Shogunate
+**Leader**: Oda Nobunaga
+
+### Unique Ability: Bushido
+Units fight as though they were at full strength even when damaged. +1 Culture, +1 Food and +1 Faith from each Fishing Boat, +2 Culture from each Atoll, and +8 Culture from Mt. Fuji.
+
+### Unique Building
+
+#### Terakoya (Replaces: University)
+Unique University, available only to the Tokugawa Shogunate. Provides 1 Production per each 4 Population in the city. Additionally provides +1 Culture from Luxuries.
+
+### Unique Unit
+
+#### Zero (Replaces: Fighter)
+Air Unit designed to wrest control of the skies and intercept incoming enemy aircraft. Only the Japanese may build it. This Unit has a bonus against other Fighters and does not require Oil.
 
 ---
 

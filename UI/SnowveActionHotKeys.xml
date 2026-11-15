@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Snowve: hotkey labels next to the promotion and worker build buttons (base game UI); SnowveActionHotKeys.lua
+     moves one instance onto each button. Big and small UI have their own font sizes. -->
+<Context>
+	<Instance Name="HotKeyLabels">
+		<Box ID="Root" Anchor="L,T" Offset="0,0" Size="50,50" Color="255.255.255.0">
+			<Label Anchor="R,B" AnchorSide="O.I" Offset="2,2" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="Key" String="" />
+			<Label Anchor="R,T" AnchorSide="O.I" Offset="2,2" Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="Mods" String="" />
+		</Box>
+	</Instance>
+	<Instance Name="HotKeyLabelsSmall">
+		<Box ID="Root" Anchor="L,T" Offset="0,0" Size="36,36" Color="255.255.255.0">
+			<Label Anchor="R,B" AnchorSide="O.I" Offset="2,2" Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="Key" String="" />
+			<Label Anchor="R,T" AnchorSide="O.I" Offset="2,1" Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="Mods" String="" />
+		</Box>
+	</Instance>
+	<Box ID="Holder" Size="1,1" Color="255.255.255.0" Hidden="1" />
+</Context>

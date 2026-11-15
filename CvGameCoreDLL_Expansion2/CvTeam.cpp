@@ -5101,6 +5101,19 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 
 	if(GetTeamTechs()->HasTech(eIndex) != bNewValue)
 	{
+		// Reset Turn: a technology gained during a turn can't be undone (CvTurnReset.cpp), for anyone on the team
+		if(bNewValue)
+		{
+			for(int iTeamPlayer = 0; iTeamPlayer < MAX_MAJOR_CIVS; iTeamPlayer++)
+			{
+				CvPlayerAI& kTeamPlayer = GET_PLAYER((PlayerTypes)iTeamPlayer);
+				if(kTeamPlayer.isAlive() && kTeamPlayer.getTeam() == GetID())
+				{
+					kTeamPlayer.RecordTurnResetTech();
+				}
+			}
+		}
+
 		CvPlayerAI& kResearchingPlayer = GET_PLAYER(ePlayer);
 
 		if(	GC.getGame().getActivePlayer() == ePlayer &&
@@ -6051,6 +6064,11 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 	{
 		GC.getGame().TriggerArchaeologySiteCreation(true /*bCheckInitialized*/);
 	}
+	// Japan's Bunkazai: its Archaeologist comes at Education, so the sites come when Japan gets it
+	else if(iChange > 0 && IsTraitArchaeologicalSitesTech(eTech))
+	{
+		GC.getGame().TriggerArchaeologySiteCreation(true /*bCheckInitialized*/);
+	}
 
 	if(pTech->IsExtraWaterSeeFrom())
 	{
@@ -6545,6 +6563,23 @@ bool CvTeam::isForceRevealedResource(ResourceTypes eResource) const
 	for(it = m_aeRevealedResources.begin(); it != m_aeRevealedResources.end(); ++it)
 	{
 		if(*it == eResource)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+//	--------------------------------------------------------------------------------
+/// Does a member's trait place the world's antiquity sites when the team has eTech? (Japan's Bunkazai: Education,
+/// Traits.ArchaeologicalSitesTech; the sites otherwise come with the first Archaeology)
+bool CvTeam::IsTraitArchaeologicalSitesTech(TechTypes eTech) const
+{
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if(kPlayer.getTeam() == GetID() && kPlayer.isAlive() && kPlayer.GetPlayerTraits()->IsArchaeologicalSitesTech(eTech))
 		{
 			return true;
 		}

@@ -73,6 +73,22 @@ function OnResetTurnTimer()
 end
 Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eRClick, OnResetTurnTimer );
 
+-- A network game loaded from a save starts with the turn timer paused (Network.SendGiftUnit( -1, -11 ),
+-- CvDllNetMessageHandler::ResponseGiftUnit), so reloading a game to look at the graphs, or after a crash,
+-- doesn't run the clock out. Only the host sends it, once, when the load screen closes; a player rejoining
+-- later sends nothing. Anyone unpauses with the button above.
+local g_bLoadPauseSent = false;
+Events.LoadScreenClose.Add( function()
+	if g_bLoadPauseSent then
+		return;
+	end
+	g_bLoadPauseSent = true;
+	if PreGame.IsMultiplayerGame() and not PreGame.IsHotSeatGame() and Matchmaking.IsHost() and UI:IsLoadedGame()
+		and Game.IsOption( GameOptionTypes.GAMEOPTION_END_TURN_TIMER_ENABLED ) and not Game.IsTurnTimerPaused() then
+		Network.SendGiftUnit( -1, -11 );
+	end
+end );
+
 if(not Game.IsOption("GAMEOPTION_END_TURN_TIMER_ENABLED")) then
 	Controls.ResetTurnTimerButton:SetHide(true);
 end
@@ -642,12 +658,13 @@ end );
 ----------------------------------------------------------------
 -- Button column beside the minimap, bottom to top: strategic view and map
 -- options (both in the XML stack), then turn timer (only when the turn timer is
--- on), map info. Every slot above the stack is placed here from
+-- on), map info, reset turn. Every slot above the stack is placed here from
 -- one running offset so a new button can't land on top of another one. The
 -- hotkey manager button and the Player Indicators and Streamer Panel checkboxes
 -- live in the map options panel. With the turn timer shown the column reaches
 -- 181, under the top of the minimap frame (237: its 276 height less the 39 it
--- hangs below the screen), which leaves room for one more button.
+-- hangs below the screen), which left room for one more button: reset turn,
+-- which ends at 226. The column is full now.
 ----------------------------------------------------------------
 local BUTTON_COLUMN_X = 346;
 local BUTTON_COLUMN_FIRST_Y = 91;	-- directly above the map options button
@@ -660,6 +677,8 @@ function LayoutButtonColumn()
 		y = y + BUTTON_SLOT_HEIGHT;
 	end
 	Controls.MapInfoButton:SetOffsetVal( BUTTON_COLUMN_X, y );
+	y = y + BUTTON_SLOT_HEIGHT;
+	Controls.TurnResetButton:SetOffsetVal( BUTTON_COLUMN_X, y );
 end
 LayoutButtonColumn();
 
@@ -668,3 +687,100 @@ Controls.ShowTimerSpeedButton:SetCheck( IsTimerSpeedButtonEnabled() );
 Controls.ShowSettlePlanPanel:SetCheck( IsSettlePlanPanelEnabled() );
 Controls.NotificationClickGuard:SetCheck( IsNotificationClickGuardEnabled() );
 Controls.RightCurtainBlock:SetHide( not IsNotificationClickGuardEnabled() );
+
+----------------------------------------------------------------
+-- Reset Turn (top of the button column): sends Network.SendGiftUnit( -1, -1000 - fingerprint )
+-- (Player:GetTurnResetFingerprint()), a request every other player's client confirms before the requester's client
+-- sends the go-ahead (CvTurnReset.cpp; UI/SnowveTurnResetLock.lua locks every screen meanwhile). Then
+-- CvPlayer::DoTurnReset on every client: units back where they started the turn,
+-- cities founded this turn back to settlers, tile work and chops undone, deals
+-- made this turn broken. Player:GetTurnResetBlocker() says why it can't be used
+-- now; the DLL checks it again when the message arrives. Hidden for observers,
+-- in games where the lobby turned the Reset Turn option off, and for good once
+-- the game is past the option's last turn (Game.GetTurnResetLastTurn, -1 = off).
+----------------------------------------------------------------
+local TURN_RESET_REASONS = {	-- CvPlayer::TurnResetBlocker
+	[2] = "TXT_KEY_SNOWVE_TURN_RESET_AT_WAR",
+	[3] = "TXT_KEY_SNOWVE_TURN_RESET_TURN_OVER",
+	[4] = "TXT_KEY_SNOWVE_TURN_RESET_NOTHING_TO_RESET",
+	[5] = "TXT_KEY_SNOWVE_TURN_RESET_TILE_TAKEN",
+	[6] = "TXT_KEY_SNOWVE_TURN_RESET_CITY_PURCHASE",
+	[7] = "TXT_KEY_SNOWVE_TURN_RESET_DEAL_LOCKED",
+	[9] = "TXT_KEY_SNOWVE_TURN_RESET_GREAT_PERSON",
+	[10] = "TXT_KEY_SNOWVE_TURN_RESET_RELIGION",
+	[11] = "TXT_KEY_SNOWVE_TURN_RESET_BARBARIANS",
+	[12] = "TXT_KEY_SNOWVE_TURN_RESET_TECH",
+	[-2] = "TXT_KEY_SNOWVE_TURN_RESET_TIME_LOW",	-- not a DLL blocker: IsTurnResetTimeLow below
+};
+local g_iTurnResetBlocker = nil;
+
+-- Not with less than this many seconds left on the turn timer: the confirmation (UI/SnowveTurnResetLock.lua, up to
+-- 15 s) has to finish before the turn ends. Only the button checks it, never the DLL: each machine's clock differs,
+-- so a time rule there would apply the reset on some clients and not others. The first turn has no timer
+-- (Game.GetTurnTimerSecondsLeft gives -1 then, and whenever no timer runs).
+local TURN_RESET_MIN_SECONDS = 20;
+local function IsTurnResetTimeLow()
+	if Game.GetTurnTimerSecondsLeft == nil then
+		return false;
+	end
+	local fLeft = Game.GetTurnTimerSecondsLeft();
+	return fLeft >= 0 and fLeft < TURN_RESET_MIN_SECONDS;
+end
+
+local function UpdateTurnResetButton()
+	local iPlayer = Game.GetActivePlayer();
+	local pPlayer = Players[iPlayer];
+	local bIsObserver = PreGame.GetSlotStatus( iPlayer ) == SlotStatus.SS_OBSERVER;
+	local iLastTurn = Game.GetTurnResetLastTurn();
+	if bIsObserver or pPlayer == nil or not pPlayer:IsAlive() or iLastTurn < 0 or Game.GetElapsedGameTurns() > iLastTurn then
+		Controls.TurnResetButton:SetHide( true );
+		return;
+	end
+	Controls.TurnResetButton:SetHide( false );
+	local iBlocker = pPlayer:GetTurnResetBlocker();
+	if pPlayer.IsTurnResetPending ~= nil and pPlayer:IsTurnResetPending() then
+		iBlocker = -1;	-- our reset is waiting to be confirmed
+	elseif iBlocker == 0 and IsTurnResetTimeLow() then
+		iBlocker = -2;
+	end
+	if iBlocker == g_iTurnResetBlocker then
+		return;
+	end
+	g_iTurnResetBlocker = iBlocker;
+	Controls.TurnResetButton:SetDisabled( iBlocker ~= 0 );
+	local sTip = Locale.ConvertTextKey( "TXT_KEY_SNOWVE_TURN_RESET_TT", iLastTurn );
+	if TURN_RESET_REASONS[iBlocker] then
+		sTip = sTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( TURN_RESET_REASONS[iBlocker] );
+	end
+	Controls.TurnResetButton:SetToolTipString( sTip );
+end
+
+Controls.TurnResetButton:RegisterCallback( Mouse.eLClick, function()
+	local pPlayer = Players[Game.GetActivePlayer()];
+	if pPlayer ~= nil and pPlayer:GetTurnResetBlocker() == 0 and not (pPlayer.IsTurnResetPending ~= nil and pPlayer:IsTurnResetPending())
+		and not IsTurnResetTimeLow() then
+		-- CvPlayer::TURN_RESET_MESSAGE_BASE (-1000) minus a checksum of what the reset will undo, as this machine
+		-- sees it: every other player's client checks it against its own before the reset goes ahead
+		Network.SendGiftUnit( -1, -1000 - pPlayer:GetTurnResetFingerprint() );
+	end
+end );
+
+-- SerialEventGameDataDirty fires constantly; UpdateTurnResetButton only touches the controls on a change.
+Events.SerialEventGameDataDirty.Add( UpdateTurnResetButton );
+Events.SerialEventUnitInfoDirty.Add( UpdateTurnResetButton );
+Events.ActivePlayerTurnStart.Add( UpdateTurnResetButton );
+Events.ActivePlayerTurnEnd.Add( UpdateTurnResetButton );
+Events.RemotePlayerTurnEnd.Add( UpdateTurnResetButton );	-- any player's End Turn pressed or cancelled, ours too
+Events.WarStateChanged.Add( UpdateTurnResetButton );
+Events.GameplaySetActivePlayer.Add( function() g_iTurnResetBlocker = nil; UpdateTurnResetButton(); end );
+UpdateTurnResetButton();
+
+-- The turn timer runs down without any game event, so look at the time left twice a second
+local g_fTurnResetPoll = 0;
+ContextPtr:SetUpdate( function( fDTime )
+	g_fTurnResetPoll = g_fTurnResetPoll + (fDTime or 0);
+	if g_fTurnResetPoll >= 0.5 then
+		g_fTurnResetPoll = 0;
+		UpdateTurnResetButton();
+	end
+end );

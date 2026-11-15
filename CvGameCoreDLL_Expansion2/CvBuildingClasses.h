@@ -88,6 +88,8 @@ public:
 	const CvBuildingClassInfo& GetBuildingClassInfo() const;
 
 	ResourceTypes GetResourceToSpawn() const;
+	ResourceTypes GetResourceSpawnAllCities() const;
+	ResourceTypes GetResourceRevealInBorders() const;
 	int GetNearbyTerrainRequired() const;
 	int GetRequiredImprovementInCity() const;
 	int GetProhibitedCityTerrain() const;
@@ -449,6 +451,8 @@ private:
 	int m_iPortraitIndex;
 
 	ResourceTypes m_eResourceToSpawn;
+	ResourceTypes m_eResourceSpawnAllCities;
+	ResourceTypes m_eResourceRevealInBorders;
 
 	bool m_bTeamShare;
 	bool m_bWater;

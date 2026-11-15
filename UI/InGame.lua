@@ -1269,7 +1269,10 @@ for addin in Modding.GetActivatedModEntryPoints("InGameUIAddin") do
 end
 ContextPtr:LoadNewContext("snowveutilities")
 ContextPtr:LoadNewContext("SnowveHotkeys")
-ContextPtr:LoadNewContext("SnowveSettlerConfirm")
+ContextPtr:LoadNewContext("SnowveUnitListKey")
+ContextPtr:LoadNewContext("SnowveDismissAll")
+ContextPtr:LoadNewContext("SnowveActionHotKeys")
+ContextPtr:LoadNewContext("SkirmAutoPromoPopup")
 ContextPtr:LoadNewContext("Aesthetics0_OpenerAndFinisher")
 ContextPtr:LoadNewContext("Commerce4_Entrepreneurship")
 ContextPtr:LoadNewContext("Exploration1_Colonialism")

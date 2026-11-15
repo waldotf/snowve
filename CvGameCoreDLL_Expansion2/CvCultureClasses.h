@@ -206,6 +206,7 @@ public:
 	int GetWrittenArtifactCulture() const;
 
 	void DoArchaeologyChoice (ArchaeologyChoiceType eChoice);
+	void DoArchaeologyLandmark(CvPlot *pPlot, CvUnit *pUnit);
 	//    AI support routine - move elsewhere later?
 	ArchaeologyChoiceType GetArchaeologyChoice(CvPlot *pPlot);
  

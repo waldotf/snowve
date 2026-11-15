@@ -1512,6 +1512,9 @@
 		<Column name="IconAtlas" type="text" default="NULL" />
 		<Column name="ShowInPedia" type="boolean" default="1" />
 		<Column name="ShowInTechTree" type="boolean" default="1" />
+		<!-- Snowve (Japan's Kami no te): a dig made with this build becomes a Landmark when done and the unit is used up,
+		     with no choice of Artifact or Writing (CvUnit::build -> CvPlayerCulture::DoArchaeologyLandmark) -->
+		<Column name="ArchaeologyLandmark" type="boolean" default="0" />
 	</Table>
 	<Builds>
 		<Delete />
@@ -2078,7 +2081,7 @@
 			<ShiftDownAlt>false</ShiftDownAlt>
 			<CtrlDown>true</CtrlDown>
 			<CtrlDownAlt>false</CtrlDownAlt>
-			<Time>350</Time>
+			<Time>250</Time>
 			<Cost>0</Cost>
 			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
 			<Kill>false</Kill>
@@ -3671,6 +3674,41 @@
 			<ShowInPedia>true</ShowInPedia>
 			<ShowInTechTree>true</ShowInTechTree>
 		</Row>
+		<!-- Japan's Kami no te: the Archaeological Dig from Education (Japan's trait places the sites then), always made into a
+		     Landmark (ArchaeologyLandmark) -->
+		<Row>
+			<ID>76</ID>
+			<Type>BUILD_KAMI_NO_TE_DIG</Type>
+			<Description>TXT_KEY_BUILD_ARCHAEOLOGY_DIG</Description>
+			<Help>TXT_KEY_BUILD_KAMI_NO_TE_DIG_HELP</Help>
+			<Recommendation>TXT_KEY_BUILD_KAMI_NO_TE_DIG_REC</Recommendation>
+			<HotKey>KB_A</HotKey>
+			<HotKeyPriority>0</HotKeyPriority>
+			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
+			<OrderPriority>96</OrderPriority>
+			<AltDown>false</AltDown>
+			<AltDownAlt>false</AltDownAlt>
+			<ShiftDown>false</ShiftDown>
+			<ShiftDownAlt>false</ShiftDownAlt>
+			<CtrlDown>true</CtrlDown>
+			<CtrlDownAlt>false</CtrlDownAlt>
+			<Time>700</Time>
+			<Cost>0</Cost>
+			<CostIncreasePerImprovement>0</CostIncreasePerImprovement>
+			<Kill>false</Kill>
+			<Repair>false</Repair>
+			<RemoveRoute>false</RemoveRoute>
+			<Water>false</Water>
+			<CanBeEmbarked>false</CanBeEmbarked>
+			<PrereqTech>TECH_EDUCATION</PrereqTech>
+			<ArchaeologyLandmark>true</ArchaeologyLandmark>
+			<ImprovementType>IMPROVEMENT_ARCHAEOLOGICAL_DIG</ImprovementType>
+			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent>
+			<IconIndex>0</IconIndex>
+			<IconAtlas>UNIT_ACTION_ATLAS_ARCHAEOLOGY</IconAtlas>
+			<ShowInPedia>true</ShowInPedia>
+			<ShowInTechTree>true</ShowInTechTree>
+		</Row>
 	</Builds>
 	<Table name="Commands">
 		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
@@ -5220,6 +5258,9 @@
 		<Column name="NumInterceptionChange" type="integer" default="0" />
 		<Column name="EvasionChange" type="integer" default="0" />
 		<Column name="CargoChange" type="integer" default="0" />
+		<!-- Snowve: the only SpecialUnits type a unit with this promotion carries, for a unit whose own row names no
+		     SpecialCargo (Iran's gunpowder units carry Shahed Drones; CvUnit::specialCargo) -->
+		<Column name="SpecialCargo" type="text" default="NULL" />
 		<Column name="EnemyHealChange" type="integer" default="0" />
 		<Column name="NeutralHealChange" type="integer" default="0" />
 		<Column name="FriendlyHealChange" type="integer" default="0" />
@@ -8361,7 +8402,7 @@
 			<CombatPercent>0</CombatPercent>
 			<CityAttack>0</CityAttack>
 			<CityDefense>0</CityDefense>
-			<RangedDefenseMod>33</RangedDefenseMod>
+			<RangedDefenseMod>25</RangedDefenseMod>
 			<HillsAttack>0</HillsAttack>
 			<HillsDefense>0</HillsDefense>
 			<OpenAttack>0</OpenAttack>
@@ -8499,7 +8540,7 @@
 			<CombatPercent>0</CombatPercent>
 			<CityAttack>0</CityAttack>
 			<CityDefense>0</CityDefense>
-			<RangedDefenseMod>33</RangedDefenseMod>
+			<RangedDefenseMod>25</RangedDefenseMod>
 			<HillsAttack>0</HillsAttack>
 			<HillsDefense>0</HillsDefense>
 			<OpenAttack>0</OpenAttack>
@@ -44727,6 +44768,36 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_CHAMPLAIN</PediaEntry>
 			<StandingPlotBuyCostDiscount>50</StandingPlotBuyCostDiscount>
+			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
+		<!-- Iran's gunpowder units (Trait_FreePromotionUnitCombats): each can carry one Shahed Drone, and nothing else.
+		     Needs SpecialCargo in the DLL (CvUnit::specialCargo). -->
+		<Row>
+			<ID>324</ID>
+			<Type>PROMOTION_SHAHED_LAUNCHER</Type>
+			<Description>TXT_KEY_PROMOTION_SHAHED_LAUNCHER</Description>
+			<Help>TXT_KEY_PROMOTION_SHAHED_LAUNCHER_HELP</Help>
+			<PortraitIndex>58</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_SHAHED_LAUNCHER</PediaEntry>
+			<CargoChange>1</CargoChange>
+			<SpecialCargo>SPECIALUNIT_SHAHED</SpecialCargo>
+			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
+		<!-- Shahed Drone (Unit_FreePromotions): 75% less damage from interception, +100% against cities, and +50% against
+		     gunpowder units (UnitPromotions_UnitCombatMods). Its strength loss with distance is a Units column. -->
+		<Row>
+			<ID>325</ID>
+			<Type>PROMOTION_SHAHED_DRONE</Type>
+			<Description>TXT_KEY_PROMOTION_SHAHED_DRONE</Description>
+			<Help>TXT_KEY_PROMOTION_SHAHED_DRONE_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_SHAHED_DRONE</PediaEntry>
+			<InterceptionDefenseDamageModifier>-75</InterceptionDefenseDamageModifier>
+			<CityAttack>100</CityAttack>
 			<CannotBeChosen>true</CannotBeChosen>
 		</Row>
 	</UnitPromotions>

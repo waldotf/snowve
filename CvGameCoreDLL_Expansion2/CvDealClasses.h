@@ -273,6 +273,12 @@ public:
 	void DoCancelAllProposedDealsWithPlayer(PlayerTypes eCancelPlayer);
 	void DoEndTradedItem(CvTradedItem* pItem, PlayerTypes eToPlayer, bool bCancelled);
 
+	// Turn reset (CvPlayer::DoTurnReset): the deals ePlayer made this game turn
+	bool HasTurnResetDeal(PlayerTypes ePlayer);
+	unsigned int GetTurnResetDealFingerprint(PlayerTypes ePlayer, unsigned int uiHash);
+	bool HasTurnResetLockedDeal(PlayerTypes ePlayer);
+	void DoCancelTurnResetDeals(PlayerTypes ePlayer);
+
 	int GetTradeItemGoldCost(TradeableItems eItem, PlayerTypes ePlayer1, PlayerTypes ePlayer2) const;
 
 	static void PrepareRenewDeal(CvDeal* pOldDeal, const CvDeal* pNewDeal);

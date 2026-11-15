@@ -133,6 +133,8 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_iPreferredDisplayPosition(0),
 	m_iPortraitIndex(-1),
 	m_eResourceToSpawn(NO_RESOURCE),
+	m_eResourceSpawnAllCities(NO_RESOURCE),
+	m_eResourceRevealInBorders(NO_RESOURCE),
 	m_bTeamShare(false),
 	m_bWater(false),
 	m_bRiver(false),
@@ -492,6 +494,12 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	szTextVal = kResults.GetText("ResourceSpawn");
 	m_eResourceToSpawn = (ResourceTypes)GC.getInfoTypeForString(szTextVal, true);
 
+	szTextVal = kResults.GetText("ResourceSpawnAllCities");
+	m_eResourceSpawnAllCities = (ResourceTypes)GC.getInfoTypeForString(szTextVal, true);
+
+	szTextVal = kResults.GetText("ResourceRevealInBorders");
+	m_eResourceRevealInBorders = (ResourceTypes)GC.getInfoTypeForString(szTextVal, true);
+
 	//Arrays
 	const char* szBuildingType = GetType();
 
@@ -828,6 +836,18 @@ const CvBuildingClassInfo& CvBuildingEntry::GetBuildingClassInfo() const
 ResourceTypes CvBuildingEntry::GetResourceToSpawn() const
 {
 	return m_eResourceToSpawn;
+}
+
+/// Resource this building spawns once in each of the owner's cities, those founded or taken later included (Iran)
+ResourceTypes CvBuildingEntry::GetResourceSpawnAllCities() const
+{
+	return m_eResourceSpawnAllCities;
+}
+
+/// Resource the owner sees in its own territory before the tech that reveals it (Iran)
+ResourceTypes CvBuildingEntry::GetResourceRevealInBorders() const
+{
+	return m_eResourceRevealInBorders;
 }
 
 

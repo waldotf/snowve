@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Snowve: "Dismiss all" notifications button; SnowveDismissAll.lua moves it into the notification panel's BigStack. -->
+<Context>
+	<GridButton Anchor="R,C" Style="SmallButton" Size="90,26" Offset="0,0" StateOffsetIncrement="0,0" ID="DismissAll" Hidden="1">
+		<Label Anchor="C,C" Offset="0,0" String="TXT_KEY_SNOWVE_DISMISS_ALL" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+	</GridButton>
+</Context>

@@ -945,14 +945,25 @@ def _private_static_members(ctx):
     return out
 
 
+# Calls through the global accessors, whose class is known: `GC.getDefineINT(...)` is a CvGlobals call
+# (CvTradeClasses.cpp did that, and getDefineINT is protected: C2248 in CI). Longest receiver first.
+ACCESSOR_CALL_RES = [
+    (re.compile(r"\bGC\s*\.\s*getGame\s*\(\s*\)\s*\.\s*(\w+)\s*\("), "CvGame"),
+    (re.compile(r"\bGC\s*\.\s*getMap\s*\(\s*\)\s*\.\s*(\w+)\s*\("), "CvMap"),
+    (re.compile(r"\b(?:GC|gGlobals)\s*\.\s*(\w+)\s*\("), "CvGlobals"),
+]
+
+
 def check_private_member_calls(files, ctx):
     """`CvX::Name(...)` called from outside class CvX when Name is private or protected.
 
     This is the CvBarbarians::DoCampBuiltByPlayer bug: the declaration went in
     next to a private helper, CvPlot.cpp called it, and the DLL failed to
-    compile in CI with C2248. Only explicitly qualified calls are checked,
-    since `p->Name()` says nothing about p's class. A call inside a member
-    function of the same class (or of a friend) is fine.
+    compile in CI with C2248. Checked: explicitly qualified calls, and calls
+    through the global accessors whose class is known (ACCESSOR_CALL_RES:
+    `GC.`, `GC.getGame().`, `GC.getMap().`), since `p->Name()` says nothing
+    about p's class. A call inside a member function of the same class (or of
+    a friend) is fine.
     """
     hidden = _private_static_members(ctx)
     if not hidden:
@@ -965,11 +976,17 @@ def check_private_member_calls(files, ctx):
         if text is None or not path.endswith((".cpp", ".inl")):
             continue
         defs = [(m.start(), m.group(1)) for m in def_re.finditer(text) if _opens_a_body(text, m.end() - 1)]
-        for m in call_re.finditer(text):
-            cls, name = m.group(1), m.group(2)
+        calls = [(m, m.group(1), m.group(2), True) for m in call_re.finditer(text)]
+        for accessor_re, accessor_cls in ACCESSOR_CALL_RES:
+            calls += [(m, accessor_cls, m.group(1), False) for m in accessor_re.finditer(text)]
+        seen = set()
+        for m, cls, name, qualified in sorted(calls, key=lambda c: c[0].start()):
             if cls not in hidden or name not in hidden[cls][0] or name == cls:
                 continue
-            if _opens_a_body(text, m.end() - 1):
+            if (m.end(), name) in seen:
+                continue  # one report per call, should two patterns ever match the same one
+            seen.add((m.end(), name))
+            if qualified and _opens_a_body(text, m.end() - 1):
                 continue  # its own definition
             owner = None
             for pos, c in defs:
@@ -981,8 +998,9 @@ def check_private_member_calls(files, ctx):
                 continue
             issues.append(Issue("FAIL", path, line_of(text, m.start()),
                 "`%s::%s` is private or protected in %s, so this call from %s fails to compile "
-                "(C2248) -- declare it under public: if other classes need it"
-                % (cls, name, cls, owner or "outside any member function")))
+                "(C2248) -- declare it under public: if other classes need it%s"
+                % (cls, name, cls, owner or "outside any member function",
+                   "" if qualified else " (or add a public getter, as CvGlobals does for defines)")))
     return issues
 
 
@@ -1214,6 +1232,19 @@ def self_test():
         got = "ok" if n == expect else "MISFIRE"
         if got == "MISFIRE": ok = False
         print("   private_member_calls/%-5s found=%d  %s" % (label, n, got))
+
+    # 16. a call to a protected CvGlobals member through GC (C2248 in CvTradeClasses.cpp)
+    hdr = ("class CvGlobals\n{\npublic:\n\tinline int getTRADE_ROUTE_DURATION_QUICK()\n\t{\n\t\treturn 25;\n\t}\n"
+           "protected:\n\tint getDefineINT(const char* szName, bool bReportErrors = true);\n};\n")
+    own = "void CvGlobals::cacheGlobals()\n{\n\tint i = GC.getDefineINT(\"X\");\n}\n"
+    for label, call, expect in (
+            ("good", "\tint i = GC.getTRADE_ROUTE_DURATION_QUICK();\n", 0),
+            ("bad", "\tint i = GC.getDefineINT(\"TRADE_ROUTE_DURATION_QUICK\", false);\n", 1)):
+        ctx = Context({"g.h": hdr, "g.cpp": own, "t.cpp": "int CvGameTrade::GetTradeRouteDurationTurns()\n{\n" + call + "\treturn i;\n}\n"})
+        n = len(check_private_member_calls(["g.cpp", "t.cpp"], ctx))
+        got = "ok" if n == expect else "MISFIRE"
+        if got == "MISFIRE": ok = False
+        print("   private_member_calls/GC-%-5s found=%d  %s" % (label, n, got))
 
     print("self-test:", "PASSED" if ok else "FAILED")
     return 0 if ok else 1

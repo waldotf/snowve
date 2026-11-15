@@ -186,6 +186,7 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 	Method(SetPausePlayer);
 	Method(IsPaused);
 	Method(IsTurnTimerPaused);
+	Method(GetTurnTimerSecondsLeft);
 	Method(GetTurnTimerSpeedPercent);
 	Method(GetBestLandUnit);
 	Method(GetBestLandUnitCombat);
@@ -303,6 +304,7 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 	Method(GetResearchAgreementCost);
 
 	Method(GetCustomOption);
+	Method(GetTurnResetLastTurn);
 
 	Method(GetNumCitiesPolicyCostMod);
 	Method(GetNumCitiesTechCostMod);
@@ -448,7 +450,7 @@ int CvLuaGame::lSelectionListMove(lua_State* L)
 	return 0;
 }
 //------------------------------------------------------------------------------
-// void selectionListGameNetMessage(int eMessage, int iData2 = -1, int iData3 = -1, int iData4 = -1, int iFlags = 0, bool bAlt = false, bool bShift = false, bool bSettlerMoveConfirmed = false);
+// void selectionListGameNetMessage(int eMessage, int iData2 = -1, int iData3 = -1, int iData4 = -1, int iFlags = 0, bool bAlt = false, bool bShift = false);
 int CvLuaGame::lSelectionListGameNetMessage(lua_State* L)
 {
 	const int eMessage	= lua_tointeger(L, 1);
@@ -458,9 +460,8 @@ int CvLuaGame::lSelectionListGameNetMessage(lua_State* L)
 	const int iFlags	= luaL_optint(L, 5, 0);
 	const bool bAlt		= luaL_optbool(L, 6, 0);
 	const bool bShift	= luaL_optbool(L, 7, 0);
-	const bool bSettlerMoveConfirmed = luaL_optbool(L, 8, 0);	// Snowve: Yes on the turn-0 settler popup
 
-	GetInstance()->selectionListGameNetMessage(eMessage, iData2, iData3, iData4, iFlags, bAlt, bShift, bSettlerMoveConfirmed);
+	GetInstance()->selectionListGameNetMessage(eMessage, iData2, iData3, iData4, iFlags, bAlt, bShift);
 	return 0;
 }
 //------------------------------------------------------------------------------
@@ -1203,6 +1204,25 @@ int CvLuaGame::lIsPaused(lua_State* L)
 int CvLuaGame::lIsTurnTimerPaused(lua_State* L)
 {
 	lua_pushboolean(L, GC.getGame().m_bIsPaused);
+	return 1;
+}
+//------------------------------------------------------------------------------
+//float GetTurnTimerSecondsLeft(); seconds until the turn timer ends the turn, as this machine counts them (the
+//same reading as hasTurnTimerExpired, host speed-up included); -1 when no timer runs: the option is off, the game
+//or the timer is paused, or it is the first turn. Display only: each machine's clock differs.
+int CvLuaGame::lGetTurnTimerSecondsLeft(lua_State* L)
+{
+	CvGame& kGame = GC.getGame();
+	float fLeft = -1.0f;
+	if(kGame.isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && !kGame.isPaused() && !kGame.m_bIsPaused && kGame.getElapsedGameTurns() > 0)
+	{
+		fLeft = kGame.getPreviousTurnLen() - kGame.getTimeElapsed();
+		if(fLeft < 0.0f)
+		{
+			fLeft = 0.0f;
+		}
+	}
+	lua_pushnumber(L, fLeft);
 	return 1;
 }
 //------------------------------------------------------------------------------
@@ -2029,6 +2049,14 @@ int CvLuaGame::lGetCustomOption(lua_State* L)
 	return 0;
 }
 //------------------------------------------------------------------------------
+//int GetTurnResetLastTurn();
+int CvLuaGame::lGetTurnResetLastTurn(lua_State* L)
+{
+	const CvGame& kGame = GC.getGame();
+	lua_pushinteger(L, kGame.IsTurnResetOption() ? kGame.GetTurnResetLastTurnOption() : -1);
+	return 1;
+}
+//------------------------------------------------------------------------------
 int CvLuaGame::lGetNumCitiesPolicyCostMod(lua_State* L)
 {
 	lua_pushinteger(L, GC.getMap().getWorldInfo().GetNumCitiesPolicyCostMod());
@@ -2157,13 +2185,16 @@ int CvLuaGame::lSetMinimumFaithNextPantheon(lua_State* L)
 	return 1;
 }
 //------------------------------------------------------------------------------
+// table GetAvailable*Beliefs([PlayerTypes ePlayer = the active player]): beliefs ePlayer can still take, which leaves out
+// those a teammate has (CvGameReligions::IsBeliefAvailableTo), so the choice popups grey them out.
 int CvLuaGame::lGetAvailablePantheonBeliefs(lua_State* L)
 {
 	lua_createtable(L, 0, 0);
 	const int t = lua_gettop(L);
 	int idx = 1;
 
-	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailablePantheonBeliefs();
+	const PlayerTypes ePlayer = (PlayerTypes)luaL_optint(L, 1, GC.getGame().getActivePlayer());
+	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailablePantheonBeliefs(ePlayer);
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
 	{
@@ -2181,7 +2212,8 @@ int CvLuaGame::lGetAvailableFounderBeliefs(lua_State* L)
 	const int t = lua_gettop(L);
 	int idx = 1;
 
-	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableFounderBeliefs();
+	const PlayerTypes ePlayer = (PlayerTypes)luaL_optint(L, 1, GC.getGame().getActivePlayer());
+	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableFounderBeliefs(ePlayer);
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
 	{
@@ -2199,7 +2231,8 @@ int CvLuaGame::lGetAvailableFollowerBeliefs(lua_State* L)
 	const int t = lua_gettop(L);
 	int idx = 1;
 
-	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableFollowerBeliefs();
+	const PlayerTypes ePlayer = (PlayerTypes)luaL_optint(L, 1, GC.getGame().getActivePlayer());
+	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableFollowerBeliefs(ePlayer);
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
 	{
@@ -2217,7 +2250,8 @@ int CvLuaGame::lGetAvailableEnhancerBeliefs(lua_State* L)
 	const int t = lua_gettop(L);
 	int idx = 1;
 
-	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableEnhancerBeliefs();
+	const PlayerTypes ePlayer = (PlayerTypes)luaL_optint(L, 1, GC.getGame().getActivePlayer());
+	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableEnhancerBeliefs(ePlayer);
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
 	{
@@ -2235,7 +2269,8 @@ int CvLuaGame::lGetAvailableBonusBeliefs(lua_State* L)
 	const int t = lua_gettop(L);
 	int idx = 1;
 
-	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableBonusBeliefs();
+	const PlayerTypes ePlayer = (PlayerTypes)luaL_optint(L, 1, GC.getGame().getActivePlayer());
+	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableBonusBeliefs(ePlayer);
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
 	{
@@ -2253,7 +2288,8 @@ int CvLuaGame::lGetAvailableReformationBeliefs(lua_State* L)
 	const int t = lua_gettop(L);
 	int idx = 1;
 
-	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableReformationBeliefs();
+	const PlayerTypes ePlayer = (PlayerTypes)luaL_optint(L, 1, GC.getGame().getActivePlayer());
+	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableReformationBeliefs(ePlayer);
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
 	{

@@ -301,7 +301,7 @@ void CvDllNetMessageHandler::ResponseFoundPantheon(PlayerTypes ePlayer, BeliefTy
 			CvGameReligions::FOUNDING_RESULT eResult = pkGameReligions->CanCreatePantheon(ePlayer, true);
 			if(eResult == CvGameReligions::FOUNDING_OK)
 			{
-				if(pkGameReligions->IsPantheonBeliefAvailable(eBelief))
+				if(pkGameReligions->IsPantheonBeliefAvailable(eBelief, ePlayer))
 				{
 					pkGameReligions->FoundPantheon(ePlayer, eBelief);
 				}
@@ -321,7 +321,16 @@ void CvDllNetMessageHandler::ResponseFoundPantheon(PlayerTypes ePlayer, BeliefTy
 			if (!pkGameReligions->HasAddedReformationBelief(ePlayer) && kPlayer.GetReligions()->HasCreatedReligion())
 			{
 				ReligionTypes eReligion = kPlayer.GetReligions()->GetReligionCreatedByPlayer();
-				pkGameReligions->AddReformationBelief(ePlayer, eReligion, eBelief);
+				// Taken meanwhile (a teammate the same turn, or anyone on an earlier one): the notification stays up
+				// until a belief is added, so the player just picks again
+				if(pkGameReligions->IsBeliefAvailableTo(eBelief, ePlayer))
+				{
+					pkGameReligions->AddReformationBelief(ePlayer, eReligion, eBelief);
+				}
+				else
+				{
+					CvGameReligions::NotifyPlayer(ePlayer, CvGameReligions::FOUNDING_BELIEF_IN_USE);
+				}
 			}
 		}
 	}
@@ -337,6 +346,7 @@ void CvDllNetMessageHandler::ResponseFoundReligion(PlayerTypes ePlayer, Religion
 	{
 		CvGameReligions::FOUNDING_RESULT eResult = pkGameReligions->CanFoundReligion(ePlayer, eReligion, szCustomName, eBelief1, eBelief2, eBelief3, eBelief4, pkCity);
 		if(eResult == CvGameReligions::FOUNDING_OK)
+		{
 			pkGameReligions->FoundReligion(ePlayer, eReligion, szCustomName, eBelief1, eBelief2, eBelief3, eBelief4, pkCity);
 			// Pick a Reformation belief?
 			ReligionTypes eReligionCreated = pkGameReligions->GetReligionCreatedByPlayer(ePlayer);
@@ -360,6 +370,7 @@ void CvDllNetMessageHandler::ResponseFoundReligion(PlayerTypes ePlayer, Religion
 					}
 				}
 			}
+		}
 		else
 		{
 			CvGameReligions::NotifyPlayer(ePlayer, eResult);
@@ -652,6 +663,29 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		}
 	}
 	else
+	// -11 -- the host loaded this game from a save (UI/MiniMapPanel.lua, once on LoadScreenClose): pause the turn
+	// timer like -7, so a game reloaded to look at graphs, or after a crash, doesn't run the clock out. Only pauses,
+	// counts toward nobody's Turn Pauses, and anyone unpauses it with the usual button. Sent by the host alone, so
+	// every client pauses at the same point; a player rejoining later sends nothing.
+	if (iUnitID == -11) {
+		CvGame& kGame = GC.getGame();
+		if(kGame.isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && !kGame.m_bIsPaused)
+		{
+			kGame.m_fCurrentTurnTimerPauseDelta += kGame.m_curTurnTimer.Stop();
+			kGame.m_timeSinceGameTurnStart.Stop();
+			kGame.m_bIsPaused = true;
+			DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD").GetCString());
+			ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+			if (pkScriptSystem)
+			{
+				CvLuaArgsHandle args;
+				bool bResult;
+				args->Push(kGame.m_bIsPaused);
+				LuaSupport::CallHook(pkScriptSystem, "EndTurnTimerPause", args.get(), bResult);
+			}
+		}
+	}
+	else
 	// -8 -- increment num times opened demographics
 	if (iUnitID == -8) {
 		GET_PLAYER(ePlayer).ChangeNumTimesOpenedDemographics(1);
@@ -672,6 +706,24 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		}
 		DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_MISC_TURN_TIMER_SPEED", GET_PLAYER(ePlayer).getName(), strSpeed.c_str()).GetCString());
 		DLLUI->setDirty(GameData_DIRTY_BIT, true);
+	}
+	else
+	// Reset Turn, confirmed before it is applied (the Reset Turn button, UI/MiniMapPanel.lua; CvTurnReset.cpp):
+	// -1000 and below: ePlayer asks to reset, unit ID CvPlayer::TURN_RESET_MESSAGE_BASE - its GetTurnResetFingerprint.
+	// -100 to -100 - (2 * MAX_MAJOR_CIVS - 1): ePlayer answers the request of player (code / 2), mismatch if odd.
+	// -20: ePlayer's reset is confirmed, apply it. -21 / -22: ePlayer's reset is called off (mismatch / no answer).
+	if (iUnitID <= CvPlayer::TURN_RESET_MESSAGE_BASE) {
+		GET_PLAYER(ePlayer).OnTurnResetRequest(CvPlayer::TURN_RESET_MESSAGE_BASE - iUnitID);
+	}
+	else if (iUnitID <= CvPlayer::TURN_RESET_REPLY_MESSAGE_BASE && iUnitID > CvPlayer::TURN_RESET_REPLY_MESSAGE_BASE - 2 * MAX_MAJOR_CIVS) {
+		const int iReply = CvPlayer::TURN_RESET_REPLY_MESSAGE_BASE - iUnitID;
+		GET_PLAYER((PlayerTypes)(iReply / 2)).OnTurnResetReply(ePlayer, (iReply % 2) != 0);
+	}
+	else if (iUnitID == CvPlayer::TURN_RESET_COMMIT_MESSAGE) {
+		GET_PLAYER(ePlayer).OnTurnResetCommit();
+	}
+	else if (iUnitID == CvPlayer::TURN_RESET_CANCEL_MISMATCH_MESSAGE || iUnitID == CvPlayer::TURN_RESET_CANCEL_TIMEOUT_MESSAGE) {
+		GET_PLAYER(ePlayer).OnTurnResetCancel(iUnitID == CvPlayer::TURN_RESET_CANCEL_TIMEOUT_MESSAGE);
 	}
 	else
 	{

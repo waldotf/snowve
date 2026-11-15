@@ -41,6 +41,7 @@ CvPromotionEntry::CvPromotionEntry():
 	m_iNumInterceptionChange(0),
 	m_iEvasionChange(0),
 	m_iCargoChange(0),
+	m_eSpecialCargo(NO_SPECIALUNIT),
 	m_iEnemyHealChange(0),
 	m_iNeutralHealChange(0),
 	m_iFriendlyHealChange(0),
@@ -279,6 +280,8 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 	m_iNumInterceptionChange = kResults.GetInt("NumInterceptionChange");
 	m_iEvasionChange = kResults.GetInt("EvasionChange");
 	m_iCargoChange = kResults.GetInt("CargoChange");
+	const char* szSpecialCargo = kResults.GetText("SpecialCargo");
+	m_eSpecialCargo = (SpecialUnitTypes)GC.getInfoTypeForString(szSpecialCargo, true);
 	m_iEnemyHealChange = kResults.GetInt("EnemyHealChange");
 	m_iNeutralHealChange = kResults.GetInt("NeutralHealChange");
 	m_iFriendlyHealChange = kResults.GetInt("FriendlyHealChange");
@@ -855,6 +858,13 @@ int CvPromotionEntry::GetEvasionChange() const
 int CvPromotionEntry::GetCargoChange() const
 {
 	return m_iCargoChange;
+}
+
+/// Accessor: the only kind of special unit (SpecialUnits) a unit with this promotion carries, for a unit
+/// whose own row sets no SpecialCargo (Iran's gunpowder units carry Shahed Drones; CvUnit::specialCargo)
+SpecialUnitTypes CvPromotionEntry::GetSpecialCargo() const
+{
+	return m_eSpecialCargo;
 }
 
 /// Accessor: Damage/health bonus per turn in enemy lands

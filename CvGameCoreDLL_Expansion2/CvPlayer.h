@@ -217,6 +217,8 @@ public:
 
 	int countCityFeatures(FeatureTypes eFeature) const;
 	int countNumBuildings(BuildingTypes eBuilding) const;
+	bool IsResourceRevealedInBorders(ResourceTypes eResource) const;
+	void DoRevealResourceInBorders(ResourceTypes eResource);
 	//int countNumCitiesConnectedToCapital() const;
 
 	int countCitiesFeatureSurrounded() const;
@@ -323,6 +325,71 @@ public:
 	void ChangeNumChops(int iChange);
 	int GetNumTimesOpenedDemographics() const;
 	void ChangeNumTimesOpenedDemographics(int Change);
+	// Turn reset (CvTurnReset.cpp; the button is in UI/MiniMapPanel.lua): undoes what this player did this turn --
+	// unit moves, cities founded, tile work and deals -- while at peace, if the lobby turned it on, up to its turn.
+	// GetTurnResetBlocker returns one of these; UI/MiniMapPanel.lua has the same numbers.
+	enum TurnResetBlocker
+	{
+		TURN_RESET_OK = 0,
+		TURN_RESET_TOO_LATE = 1,		// past CvGame::GetTurnResetLastTurnOption
+		TURN_RESET_AT_WAR = 2,			// at war with a civ or city-state (barbarians don't count)
+		TURN_RESET_TURN_OVER = 3,		// turn not active, or End Turn pressed (network games)
+		TURN_RESET_NOTHING_TO_RESET = 4,
+		TURN_RESET_TILE_TAKEN = 5,		// another player's (teammates too) unit or city is on a tile one of our units started on
+		TURN_RESET_CITY_PURCHASE = 6,	// a unit or building was bought (gold or faith) in a city founded this turn
+		TURN_RESET_DEAL_LOCKED = 7,		// a deal made this turn has a city, peace, war or a vote in it
+		TURN_RESET_DISABLED = 8,		// the lobby turned the Reset Turn option off
+		TURN_RESET_GREAT_PERSON = 9,	// a Great Person was used up this turn (planted, bulbed, ...)
+		TURN_RESET_RELIGION = 10,		// a unit spread a religion or removed heresy this turn
+		TURN_RESET_BARBARIANS = 11,		// a barbarian unit was killed or a barbarian camp cleared this turn
+		TURN_RESET_TECH = 12,			// the team gained a technology during the turn (not from turn-start research)
+	};
+	// Reset Turn travels as gift-unit messages (CvDllNetMessageHandler::ResponseGiftUnit), clear of -1 to -11.
+	// The request (UI/MiniMapPanel.lua) is TURN_RESET_MESSAGE_BASE - fingerprint, codes from -1000 down. Every other
+	// human player's client answers TURN_RESET_REPLY_MESSAGE_BASE - (requester * 2 + 1 if its fingerprint differs),
+	// and the requester's client then sends COMMIT, or CANCEL when one differed or not everyone answered in time.
+	enum
+	{
+		TURN_RESET_MESSAGE_BASE = -1000,
+		TURN_RESET_FINGERPRINT_MAX = 0x3FFFFFFF,
+		TURN_RESET_COMMIT_MESSAGE = -20,
+		TURN_RESET_CANCEL_MISMATCH_MESSAGE = -21,
+		TURN_RESET_CANCEL_TIMEOUT_MESSAGE = -22,	// sent by UI/SnowveTurnResetLock.lua on the requester's client
+		TURN_RESET_REPLY_MESSAGE_BASE = -100		// down to -100 - (2 * MAX_MAJOR_CIVS - 1)
+	};
+	void RecordUnitTurnStart(const CvUnit& kUnit);
+	void RecordUnitConsumed(const CvUnit& kUnit);
+	void RecordTurnResetUnitKilled(const CvUnit& kUnit);
+	void RecordTurnResetReligiousAction();
+	void RecordTurnResetBarbarians();
+	void RecordTurnResetTech();
+	// Around a player's turn-start processing (setTurnActive -> doTurn, doTurnUnits): research finishing there is
+	// the normal turn roll, not something done during a turn, so RecordTurnResetTech ignores it
+	static void BeginTurnResetTurnProcessing();
+	static void EndTurnResetTurnProcessing();
+	void RecordTurnResetTradeRoute(int iRouteID, const CvUnit& kUnit);
+	void DropUnitFromTurnReset(int iUnitID);
+	bool IsTurnResetBuild(const CvUnit& kUnit, BuildTypes eBuild) const;
+	void BeginTurnResetBuild(const CvUnit& kUnit);
+	void EndTurnResetBuild(bool bImprovementOrRouteBuilt);
+	void RecordTurnResetGoldSpent(int iGold);
+	void RecordTurnResetChop(const CvCity& kCity, int iProduction, int iFood);
+	void BeginTurnResetFound(int iX, int iY);
+	void EndTurnResetFound(const CvUnit& kUnit);
+	void RecordTurnResetUnitCreated(const CvUnit& kUnit);
+	void RecordTurnResetCityPurchase(const CvCity& kCity);
+	void RecordTurnResetPlotBuy(const CvCity& kCity, const CvPlot& kPlot, int iGold);
+	int GetTurnResetBlocker() const;
+	int GetTurnResetFingerprint() const;
+	// The confirmed reset (CvTurnReset.cpp), run on every client from ResponseGiftUnit
+	void OnTurnResetRequest(int iFingerprint);
+	void OnTurnResetReply(PlayerTypes eReplier, bool bMismatch);
+	void OnTurnResetCommit();
+	void OnTurnResetCancel(bool bTimeout);
+	bool IsTurnResetPending() const;
+	void ClearTurnResetPending();
+	bool DoTurnReset();
+	int GetActionResetCount() const;	// Reset Turn uses this game (REPLAYDATASET_ACTIONRESETS)
 	int GetUnitsDamageHealed() const;
 	void ChangeUnitsDamageHealed(int iChange);
 	// Fighting Ability replay graph (ported from skirm): kills, damage and healing weighted by CvUnit::GetFightingValue
@@ -332,7 +399,14 @@ public:
 	void ChangeFightingDamageTaken(int iChange);
 	void ChangeFightingHealed(int iChange);
 	void RecordFightingCityDamage(const CvCity* pCity, int iDamage, PlayerTypes eAttacker);
+	int GetFightingUnitValue(PlayerTypes eOther) const;
+	void RecordFightingCityCapture(const CvCity* pCity, int iUnitsTimes1000);
 	int GetFightingAbility() const;
+	// Nuke replay graphs: HP this player's nukes took off other players' units and cities, and the military units they killed
+	int GetNukeDamageDealt() const;
+	void ChangeNukeDamageDealt(int iChange);
+	int GetNukeUnitsKilled() const;
+	void ChangeNukeUnitsKilled(int iChange);
 	int GetTurnsStagnated() const;
 	void ChangeTurnsStagnated(int iChange);
 	int GetGoldSpentBuys() const;
@@ -520,7 +594,7 @@ public:
 	bool CanFaithGiftMinors();
 	void DoReligionOneShots(ReligionTypes eReligion);
 	void DoGreatWorkFromCityConquer(CvCity* pConqueredCity);
-	void DoTechFromCityConquer(CvCity* pConqueredCity);
+	TechTypes DoTechFromCityConquer(CvCity* pConqueredCity);
 
 	// Faith
 	int GetTotalFaithPerTurn() const;
@@ -1864,6 +1938,90 @@ protected:
 	int m_iFightingDamageDealt;
 	int m_iFightingDamageTaken;
 	int m_iFightingHealed;
+	int m_iNukeDamageDealt;
+	int m_iNukeUnitsKilled;
+	// Turn reset (CvTurnReset.cpp). Everything below describes game turn m_iTurnResetTurn; it is cleared when the
+	// turn changes (PrepareTurnReset) and after a reset. All of it is saved with the player.
+	bool PrepareTurnReset();
+	void RecordPlotTurnStart(const CvPlot& kPlot, bool bRestoreOwner);
+	// A unit as it was before its first move this turn. bConsumed: it was used up since (founded a city, or a
+	// build that uses the unit up), and the rest of the fields rebuild it.
+	struct TurnResetUnit
+	{
+		int iUnitID;
+		int iX;
+		int iY;
+		int iMoves;
+		bool bEmbarked;
+		bool bConsumed;
+		int iUnitType;
+		int iUnitAI;
+		int iExperience;
+		int iLevel;
+		int iDamage;
+		CvString strName;
+		std::vector<int> aiPromotions;
+	};
+	// A tile as it was before tile work, a founding or a gold purchase changed it. The owner is only put back for
+	// tiles a founding claimed or that were bought (bRestoreOwner): tile work never changes owners.
+	struct TurnResetPlot
+	{
+		int iPlotIndex;
+		bool bRestoreOwner;
+		int iOwner;
+		int iCityPurchaseID;
+		int iFeature;
+		int iFeatureVariety;
+		int iResource;
+		int iResourceNum;
+		int iImprovement;
+		bool bImprovementPillaged;
+		int iImprovementResponsible;
+		int iRoute;
+		bool bRoutePillaged;
+		int iRouteResponsible;
+		int iImprovementUnderConstruction;
+		std::vector<int> aiBuildProgress;	// pairs: build, progress (only builds with progress)
+	};
+	// A city founded this turn, and how founding it changed the player's counters (after - before)
+	struct TurnResetCity
+	{
+		int iCityID;
+		bool bPurchased;
+		std::vector<int> aiCounterDeltas;	// see GetTurnResetCounters
+	};
+	// Production and food a chop gave a city
+	struct TurnResetChop
+	{
+		int iCityOwner;
+		int iCityID;
+		int iProduction;
+		int iFood;
+	};
+	void GetTurnResetCounters(std::vector<int>& aiCounters) const;
+	void ApplyTurnResetCounterDeltas(const std::vector<int>& aiDeltas, int iSign);
+	int m_iTurnResetTurn;
+	std::vector<TurnResetUnit> m_aTurnResetUnits;
+	std::vector<TurnResetPlot> m_aTurnResetPlots;
+	std::vector<TurnResetCity> m_aTurnResetCities;
+	std::vector<TurnResetChop> m_aTurnResetChops;
+	std::vector<int> m_aiTurnResetCreatedUnits;		// units that appeared while a city was being founded
+	std::vector<int> m_aiTurnResetTradeRoutes;		// trade routes sent this turn: (route ID, caravan's unit ID) pairs
+	std::vector<int> m_aiTurnResetPlotBuys;			// tiles bought with gold this turn: (city ID, gold paid) pairs
+	int m_iTurnResetGold;							// gold paid for tile work
+	int m_iTurnResetImprovementsBuilt;				// changeTotalImprovementsBuilt calls from tile work
+	int m_iActionResetCount;						// Reset Turn uses this game, kept across turns
+	bool m_bTurnResetGreatPersonUsed;				// a Great Person was used up this turn: no reset
+	bool m_bTurnResetReligionUsed;					// a unit spread a religion or removed heresy this turn: no reset
+	bool m_bTurnResetBarbarians;					// a barbarian killed or a camp cleared this turn: no reset
+	bool m_bTurnResetTech;							// the team gained a technology during this turn: no reset
+	// while founding a city / doing undoable tile work (not saved: they only span one call)
+	int m_iTurnResetFoundDepth;
+	int m_iTurnResetFoundFirstPlot;
+	std::vector<int> m_aiTurnResetFoundCounters;
+	bool m_bTurnResetBuildActive;
+	void ReadTurnReset(FDataStream& kStream);
+	void WriteTurnReset(FDataStream& kStream) const;
 	int m_iTurnsStagnated;
 	int m_iGoldSpentBuys;
 	int m_iGoldSpentUpgrades;

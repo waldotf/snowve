@@ -109,6 +109,15 @@ CvGame::CvGame() :
 	, m_fLastTurnTimerReading(-1.f)
 	, m_iTurnTimerSpeedIndex(0)
 	, m_bIsPaused(false)
+	, m_iAutocracyWorkerTerrainOption(-1)
+	, m_iUniversityScienceCostOption(-1)
+	, m_iScienceCostFreeCitiesOption(-1)
+	, m_iTurnResetOption(-1)
+	, m_iTurnResetLastTurnOption(-1)
+	, m_iDealsEndAfterTurnOption(-1)
+	, m_iTradeRoutesEndAfterTurnOption(-1)
+	, m_iDealsTurnDone(-1)
+	, m_bNoHumansPause(false)
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
 	, m_pDiploResponseQuery(NULL)
@@ -595,6 +604,43 @@ void CvGame::InitPlayers()
 		}
 	}
 
+	// Game option "Civ Colors: High Contrast": the players get six high-contrast color
+	// schemes in random order. Deterministic shuffle from the shared sync seed, so every client assigns the same colors.
+	if(isOption("GAMEOPTION_HIGH_CONTRAST_CIV_COLORS"))
+	{
+		const char* aszPalette[] = { "PLAYERCOLOR_ENGLAND", "PLAYERCOLOR_RUSSIA", "PLAYERCOLOR_GREECE", "PLAYERCOLOR_JER", "PLAYERCOLOR_ARABIA", "PLAYERCOLOR_BABYLON" };
+		const int iPaletteSize = sizeof(aszPalette) / sizeof(aszPalette[0]);
+		int aiPalette[6];
+		int iNumColors = 0;
+		for(int iC = 0; iC < iPaletteSize; iC++)
+		{
+			const int iColor = GC.getInfoTypeForString(aszPalette[iC], true);
+			if(iColor != -1)
+				aiPalette[iNumColors++] = iColor;
+		}
+
+		unsigned int uiSeed = CvPreGame::syncRandomSeed() * 2654435761u + 97u;
+		for(int iC = iNumColors - 1; iC > 0; iC--)
+		{
+			uiSeed = uiSeed * 1103515245u + 12345u;
+			const int iSwap = (int)((uiSeed >> 8) % (unsigned int)(iC + 1));
+			const int iTemp = aiPalette[iC];
+			aiPalette[iC] = aiPalette[iSwap];
+			aiPalette[iSwap] = iTemp;
+		}
+
+		int iNextColor = 0;
+		for(iI = 0; iI < MAX_MAJOR_CIVS && iNextColor < iNumColors; iI++)
+		{
+			const SlotStatus eStatus = CvPreGame::slotStatus((PlayerTypes)iI);
+			if(eStatus == SS_TAKEN || eStatus == SS_COMPUTER)
+			{
+				aePlayerColors[iI] = (PlayerColorTypes)aiPalette[iNextColor++];
+			}
+		}
+		// More than six players: the others keep their own colors (duplicates are resolved below)
+	}
+
 	CivilizationTypes eBarbCiv = (CivilizationTypes)GC.getBARBARIAN_CIVILIZATION();
 	CivilizationTypes eMinorCiv = (CivilizationTypes)GC.getMINOR_CIVILIZATION();
 
@@ -820,7 +866,7 @@ void CvGame::CheckGenerateArchaeology()
 				{
 					if (kTeam1.GetTeamTechs()->HasTech((TechTypes)pkTech->GetID()))
 					{
-						if (pkTech->IsTriggersArchaeologicalSites())
+						if (pkTech->IsTriggersArchaeologicalSites() || kTeam1.IsTraitArchaeologicalSitesTech((TechTypes)pkTech->GetID()))
 						{
 							GC.getGame().TriggerArchaeologySiteCreation(false /*bCheckInitialized*/);
 							bTriggered = true;
@@ -1187,6 +1233,15 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_fTurnTimerSpeedAcceleration = 0.f;
 	m_fLastTurnTimerReading = -1.f;
 	m_iTurnTimerSpeedIndex = 0;
+	m_iAutocracyWorkerTerrainOption = -1;
+	m_iUniversityScienceCostOption = -1;
+	m_iScienceCostFreeCitiesOption = -1;
+	m_iTurnResetOption = -1;
+	m_iTurnResetLastTurnOption = -1;
+	m_iDealsEndAfterTurnOption = -1;
+	m_iTradeRoutesEndAfterTurnOption = -1;
+	m_iDealsTurnDone = -1;
+	m_bNoHumansPause = false;
 
 	CvString strUTF8DatabasePath = gDLL->GetCacheFolderPath();
 	strUTF8DatabasePath += "Civ5SavedGameDatabase.db";
@@ -1615,7 +1670,9 @@ void CvGame::update()
 			}
 
 			// If there are no active players, move on to the AI
-			if(getNumGameTurnActive() == 0)
+			// Snowve: unless every human has left a network game (UpdateNoHumansPause): the turn is held so the
+			// AIs don't keep playing and autosaving over the real saves.
+			if(getNumGameTurnActive() == 0 && !UpdateNoHumansPause())
 			{
 				if(gDLL->CanAdvanceTurn())
 					doTurn();
@@ -2735,38 +2792,10 @@ void CvGame::selectionListMove(CvPlot* pPlot, bool bShift)
 
 
 //	--------------------------------------------------------------------------------
-void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, int iData4, int iFlags, bool bAlt, bool bShift, bool bSettlerMoveConfirmed)
+void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, int iData4, int iFlags, bool bAlt, bool bShift)
 {
 	auto_ptr<ICvUnit1> pSelectedUnit(GC.GetEngineUserInterface()->GetHeadSelectedUnit());
 	CvUnit* pkSelectedUnit = GC.UnwrapUnitPointer(pSelectedUnit.get());
-
-	// Snowve: on turn 0, before the first city, moving a settler asks first (UI/SnowveSettlerConfirm.lua).
-	// The SettlerMoveNeedsConfirm listener opens a popup on this client only and returns true; its Yes resends
-	// the same message with bSettlerMoveConfirmed. Nothing is sent before then, so it cannot desync.
-	// With no listener (or one returning false), the move goes through as before.
-	if(pkSelectedUnit != NULL && !bSettlerMoveConfirmed && pkSelectedUnit->isFound() && getElapsedGameTurns() == 0
-		&& pkSelectedUnit->getOwner() == getActivePlayer() && !GET_PLAYER(pkSelectedUnit->getOwner()).isFoundedFirstCity()
-		&& ((eMessage == GAMEMESSAGE_PUSH_MISSION && iData2 == CvTypes::getMISSION_MOVE_TO()) || eMessage == GAMEMESSAGE_SWAP_UNITS))
-	{
-		ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
-		if(pkScriptSystem)
-		{
-			CvLuaArgsHandle args;
-			args->Push(eMessage);
-			args->Push(iData2);
-			args->Push(iData3);
-			args->Push(iData4);
-			args->Push(iFlags);
-			args->Push(bAlt);
-			args->Push(bShift);
-
-			bool bResult = false;
-			if(LuaSupport::CallTestAny(pkScriptSystem, "SettlerMoveNeedsConfirm", args.get(), bResult) && bResult)
-			{
-				return;
-			}
-		}
-	}
 
 	if(pkSelectedUnit != NULL)
 	{
@@ -7760,15 +7789,182 @@ bool CvGame::isOption(const char* pszOption) const
 }
 
 //	--------------------------------------------------------------------------------
+/// Do Autocracy's Workers ignore terrain movement costs in this game? Lobby option, on by
+/// default; a save from before the option has no value and gets the default (on).
+bool CvGame::IsAutocracyWorkerTerrainOption() const
+{
+	if(m_iAutocracyWorkerTerrainOption < 0)
+	{
+		m_iAutocracyWorkerTerrainOption = isOption("GAMEOPTION_AUTOCRACY_WORKER_TERRAIN") ? 1 : 0;
+	}
+
+	return m_iAutocracyWorkerTerrainOption == 1;
+}
+
+//	--------------------------------------------------------------------------------
+/// Does this game use the University science cost (a University-class building's Science modifier shrinks with
+/// each city held) instead of the city science cost (every city loses Science for each city held beyond
+/// GetScienceCostFreeCitiesOption)? Lobby option under Advanced Options, off by default, so a save from before
+/// the option has no value, gets the default and keeps the city science cost.
+bool CvGame::IsUniversityScienceCostOption() const
+{
+	if(m_iUniversityScienceCostOption < 0)
+	{
+		m_iUniversityScienceCostOption = isOption("GAMEOPTION_UNIVERSITY_SCIENCE_COST") ? 1 : 0;
+	}
+
+	return m_iUniversityScienceCostOption == 1;
+}
+
+//	--------------------------------------------------------------------------------
+/// Cities an empire can hold before the city science cost starts: the number box next to that option in the
+/// lobby. An integer option with no GameOptions row (that table's Default column is a boolean), so a game that
+/// never set it, a save from before the option among them, gets SCIENCE_PENALTY_FREE_CITIES.
+int CvGame::GetScienceCostFreeCitiesOption() const
+{
+	if(m_iScienceCostFreeCitiesOption < 0)
+	{
+		int iValue = -1;
+		if(!CvPreGame::GetGameOption("GAMEOPTION_SCIENCE_COST_CITIES", iValue) || iValue < 0)
+		{
+			iValue = std::max(0, GC.getSCIENCE_PENALTY_FREE_CITIES());
+		}
+		m_iScienceCostFreeCitiesOption = iValue;
+	}
+
+	return m_iScienceCostFreeCitiesOption;
+}
+
+//	--------------------------------------------------------------------------------
+/// Is the Reset Turn button on in this game? Lobby checkbox, on by default (its GameOptions row), so a save from
+/// before the option reads the default.
+bool CvGame::IsTurnResetOption() const
+{
+	if(m_iTurnResetOption < 0)
+	{
+		m_iTurnResetOption = isOption("GAMEOPTION_RESET_TURN_BUTTON") ? 1 : 0;
+	}
+
+	return m_iTurnResetOption == 1;
+}
+
+//	--------------------------------------------------------------------------------
+/// The last elapsed turn (0 = the first) the Reset Turn button works on: the number box next to its checkbox in
+/// the lobby. An integer option with no GameOptions row, so a game that never set it gets 50.
+int CvGame::GetTurnResetLastTurnOption() const
+{
+	if(m_iTurnResetLastTurnOption < 0)
+	{
+		int iValue = -1;
+		if(!CvPreGame::GetGameOption("GAMEOPTION_RESET_TURN_LIMIT", iValue) || iValue < 0)
+		{
+			iValue = 50;
+		}
+		m_iTurnResetLastTurnOption = iValue;
+	}
+
+	return m_iTurnResetLastTurnOption;
+}
+
+//	--------------------------------------------------------------------------------
+/// Snowve: GAMEOPTION_DEALS_END_AFTER_TURN (advanced lobby option, off by default). On: a deal's last turn ends
+/// after the players' turn processing for that turn (food, production, growth with the deal still in place), in
+/// updateMoves, so its loss shows during the player's turn, when they can still act on it, rather than at the
+/// turn processing before it. Deals last the same number of turn processings either way.
+bool CvGame::IsDealsEndAfterTurnOption() const
+{
+	if(m_iDealsEndAfterTurnOption < 0)
+	{
+		m_iDealsEndAfterTurnOption = isOption("GAMEOPTION_DEALS_END_AFTER_TURN") ? 1 : 0;
+	}
+
+	return m_iDealsEndAfterTurnOption == 1;
+}
+
+//	--------------------------------------------------------------------------------
+/// Snowve: GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN (advanced lobby option, off by default). On: a trade route whose
+/// turn has come ends in updateMoves after every player's turn processing, so both ends' cities get its yields that
+/// turn, rather than at the start of the origin player's processing (CvPlayerTrade::MoveUnits).
+bool CvGame::IsTradeRoutesEndAfterTurnOption() const
+{
+	if(m_iTradeRoutesEndAfterTurnOption < 0)
+	{
+		m_iTradeRoutesEndAfterTurnOption = isOption("GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN") ? 1 : 0;
+	}
+
+	return m_iTradeRoutesEndAfterTurnOption == 1;
+}
+
+//	--------------------------------------------------------------------------------
+/// Ends deal items whose last turn is this one (CvGameDeals::DoTurn), at most once per game turn: called from
+/// doTurn every turn (the base game's timing, and a fallback with the option on), from updateMoves with the option
+/// on, and updateMoves' activation step runs again after a load.
+void CvGame::DoDealsTurn()
+{
+	const int iTurn = getGameTurn();
+	if(m_iDealsTurnDone == iTurn)
+	{
+		return;
+	}
+	m_iDealsTurnDone = iTurn;
+	m_kGameDeals.DoTurn();
+}
+
+//	--------------------------------------------------------------------------------
+/// Snowve: true while no human player is left in a network game (all left, so their civs went to the AI, and
+/// only observers remain). The next turn then never starts: no AI turns, no new autosaves over the real saves
+/// after the game is over. Starts again by itself once a human takes a civ back. Slots change the same way on
+/// every client, so they all hold the turn together. Posts a message when it starts and stops holding.
+bool CvGame::UpdateNoHumansPause()
+{
+	bool bNoHumans = false;
+	if(isNetworkMultiPlayer() && getAIAutoPlay() == 0 && !gDLL->GetAutorun())
+	{
+		bNoHumans = true;
+		for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+		{
+			const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+			if(kPlayer.isAlive() && kPlayer.isHuman() && !kPlayer.isObserver())
+			{
+				bNoHumans = false;
+				break;
+			}
+		}
+	}
+
+	if(bNoHumans != m_bNoHumansPause)
+	{
+		m_bNoHumansPause = bNoHumans;
+		DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(),
+		                  GetLocalizedText(bNoHumans ? "TXT_KEY_SNOWVE_NO_HUMANS_PAUSE" : "TXT_KEY_SNOWVE_NO_HUMANS_RESUME").GetCString());
+	}
+	return bNoHumans;
+}
+
+//	--------------------------------------------------------------------------------
 void CvGame::setOption(GameOptionTypes eIndex, bool bEnabled)
 {
 	CvPreGame::SetGameOption(eIndex, (int)bEnabled);
+	m_iAutocracyWorkerTerrainOption = -1;
+	m_iUniversityScienceCostOption = -1;
+	m_iScienceCostFreeCitiesOption = -1;
+	m_iTurnResetOption = -1;
+	m_iTurnResetLastTurnOption = -1;
+	m_iDealsEndAfterTurnOption = -1;
+	m_iTradeRoutesEndAfterTurnOption = -1;
 }
 
 //	--------------------------------------------------------------------------------
 void CvGame::setOption(const char* pszOption, bool bEnabled)
 {
 	CvPreGame::SetGameOption(pszOption, (int)bEnabled);
+	m_iAutocracyWorkerTerrainOption = -1;
+	m_iUniversityScienceCostOption = -1;
+	m_iScienceCostFreeCitiesOption = -1;
+	m_iTurnResetOption = -1;
+	m_iTurnResetLastTurnOption = -1;
+	m_iDealsEndAfterTurnOption = -1;
+	m_iTradeRoutesEndAfterTurnOption = -1;
 }
 
 
@@ -8137,7 +8333,9 @@ void CvGame::doTurn()
 
 	updateScore();
 
-	m_kGameDeals.DoTurn();
+	// Snowve: with GAMEOPTION_DEALS_END_AFTER_TURN, deals ending this turn already ended in updateMoves, after the
+	// turn processing at its start, and DoDealsTurn skips; this call is then only a fallback in case that didn't run
+	DoDealsTurn();
 
 	for(iI = 0; iI < MAX_TEAMS; iI++)
 	{
@@ -9012,6 +9210,29 @@ void CvGame::updateMoves()
 				if(!player.isTurnActive() && player.isHuman() && player.isAlive() && player.isSimultaneousTurns())
 				{
 					player.setTurnActive(true);
+				}
+			}
+		}
+
+		// Snowve: GAMEOPTION_DEALS_END_AFTER_TURN. Every AI's and every simultaneous human's CvPlayer::doTurn has now
+		// run for this turn (cities grew and built with the deal's luxuries), so end the deals whose last turn this
+		// is. Players on sequential turns who haven't started yet get theirs after, as without the option.
+		if(IsDealsEndAfterTurnOption())
+		{
+			DoDealsTurn();
+		}
+
+		// Snowve: GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN, likewise: routes whose turn has come end now, after both
+		// ends' cities processed with them, instead of at the start of the origin player's processing
+		// (CvPlayerTrade::MoveUnits). Ending is idempotent, so running again after a load is harmless.
+		if(IsTradeRoutesEndAfterTurnOption())
+		{
+			for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
+			{
+				CvPlayer& kTradePlayer = GET_PLAYER((PlayerTypes)iPlayer);
+				if(kTradePlayer.isAlive() && kTradePlayer.GetTrade() != NULL)
+				{
+					kTradePlayer.GetTrade()->ExpireRoutes();
 				}
 			}
 		}
@@ -10084,6 +10305,7 @@ void CvGame::Read(FDataStream& kStream)
 	kStream >> *m_pGameCulture;
 	kStream >> *m_pGameLeagues;
 	kStream >> *m_pGameTrade;
+	kStream >> m_iDealsTurnDone;
 
 	unsigned int lSize = 0;
 	kStream >> lSize;
@@ -10265,6 +10487,7 @@ void CvGame::Write(FDataStream& kStream) const
 	kStream << *m_pGameCulture;
 	kStream << *m_pGameLeagues;
 	kStream << *m_pGameTrade;
+	kStream << m_iDealsTurnDone;
 
 	//In Version 8, Serialize Saved Game database
 	CvString strPath = gDLL->GetCacheFolderPath();
@@ -12258,6 +12481,18 @@ void CvGame::SpawnArchaeologySitesHistorically()
 					digSiteWeights[iIndex] = CalculateDigSiteWeight(iIndex, historicalDigSites, scratchDigSites);				
 				}
 			}
+		}
+	}
+
+	// Japan's Bunkazai (Trait_ResourceRevealInBorders): sites in the territory of a player who sees them in its borders are
+	// shown to that player's team now; tiles gained later are handled in CvPlot::setOwner
+	for (int iPlotLoop = 0; iPlotLoop < iGridSize; iPlotLoop++)
+	{
+		CvPlot* pPlot = theMap.plotByIndexUnchecked(iPlotLoop);
+		const ResourceTypes ePlotResource = pPlot->getResourceType();
+		if (ePlotResource == eArtifactResourceType || ePlotResource == eHiddenArtifactResourceType)
+		{
+			pPlot->UpdateResourceRevealInBorders();
 		}
 	}
 }

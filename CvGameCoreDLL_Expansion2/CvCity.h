@@ -387,13 +387,17 @@ public:
 	int GetBorderTraitYield(YieldTypes eIndex) const;
 	int GetGoldSpentTraitYield(YieldTypes eIndex) const;
 	int GetEmpireSizeYieldPenalty(YieldTypes eIndex) const;
-	int GetUniversityEmpireSizeYieldPenalty(YieldTypes eIndex) const;
+	int GetUniversityScienceCostModifier(YieldTypes eIndex) const;
 	void DoGoldSpentTraitYields(int iGoldSpent);
+	void UndoGoldSpentTraitYields(int iGoldRefunded);
 	bool IsTouchingForeignBorder() const;
 	bool IsTouchingOwnCityBorder() const;
 	void UpdateBorderFlags();
 	int GetRoadConnectionTraitYield(YieldTypes eIndex) const;
 	int GetReligionTraitYield(YieldTypes eIndex) const;
+	int GetCapitalBuildingTraitModifier(YieldTypes eIndex) const;
+	void SpawnResource(ResourceTypes eResource);
+	int GetNumCapitalTraitBuildings() const;
 	int GetNumRoadConnectedCities() const;
 	void UpdateRoadConnectedCities();
 
@@ -802,6 +806,17 @@ public:
 	bool CleanUpQueue(void);  // remove items in the queue that are no longer valid
 
 	int CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType = NO_UNITAI, bool bUseToSatisfyOperation=true);
+
+	// Auto-promotion wishlists (UI/SkirmAutoPromoCore.lua): ordered promotions a unit trained or bought here gets
+	// right away, as far as its experience allows; the unit type's list first, then its combat class's.
+	enum { AUTO_PROMOTION_FOR_UNIT = 0, AUTO_PROMOTION_FOR_UNIT_COMBAT = 1, MAX_AUTO_PROMOTIONS_PER_LIST = 16 };
+	bool IsAutoTrainPromotionAllowed(int iUnitType, int iPromotion) const;
+	bool IsAutoTrainPromotionAllowedForUnitCombat(int iUnitCombat, int iPromotion) const;
+	void ClearAutoPromotions(int iKind, int iTarget);
+	void AppendAutoPromotion(int iKind, int iTarget, int iPromotion);
+	const std::vector<int>& GetAutoPromotionEntries() const;
+	bool HasAutoPromotionsFor(const CvUnit* pUnit) const;
+	void ApplyAutoPromotions(CvUnit* pUnit);
 	bool CreateBuilding(BuildingTypes eBuildType);
 	bool CreateProject(ProjectTypes eProjectType);
 
@@ -969,11 +984,17 @@ protected:
 	// Yield on each Hills tile this city works that is the city tile or next to it, from buildings
 	// (Building_NearbyHillYieldChanges, Croatia's Utvrda).
 	int m_aiNearbyHillPlotYield[NUM_YIELD_TYPES];
+	// Auto-promotion wishlists, flat: (kind AUTO_PROMOTION_FOR_*, unit type or combat class, promotion) per entry, each
+	// list in its order. Set by the owner through doTask, so every client has the same; saved (city version 11).
+	std::vector<int> m_aiAutoPromotions;
 	// Yield the city gains for good each time it grows, from buildings (Building_YieldChangesPerGrowth,
 	// Croatia's Tvornica), and what it has gained so far. The gains are already in
 	// m_aiBaseYieldRateFromBuildings; they are taken out again when the last such building goes.
 	int m_aiYieldPerGrowth[NUM_YIELD_TYPES];
 	int m_aiYieldFromGrowth[NUM_YIELD_TYPES];
+	// Buildings that count for Iran's trait (GetNumCapitalTraitBuildings); -1 = not counted yet. Not saved:
+	// worked out again from the buildings on first use, and reset by processBuilding whenever one changes.
+	mutable int m_iNumCapitalTraitBuildings;
 	FAutoVariable<bool, CvCity> m_bEverCapital;
 	FAutoVariable<bool, CvCity> m_bIndustrialRouteToCapital;
 	FAutoVariable<bool, CvCity> m_bFeatureSurrounded;

@@ -720,7 +720,7 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanCreatePantheon(PlayerTypes 
 		}
 	}
 
-	if (GetAvailablePantheonBeliefs().size() == 0)
+	if (GetAvailablePantheonBeliefs(ePlayer).size() == 0)
 		return FOUNDING_NO_BELIEFS_AVAILABLE;
 
 	return FOUNDING_OK;
@@ -1120,6 +1120,12 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanFoundReligion(PlayerTypes e
 		}
 	}
 
+	// A belief a teammate already has (IsBeliefTakenByTeammate): two teammates picking the same one on the same turn
+	// both see it as available, and the second to arrive is turned down here and gets the Found Religion prompt back.
+	if(IsBeliefTakenByTeammate(eBelief1, ePlayer) || IsBeliefTakenByTeammate(eBelief2, ePlayer) ||
+	        IsBeliefTakenByTeammate(eBelief3, ePlayer) || IsBeliefTakenByTeammate(eBelief4, ePlayer))
+		return FOUNDING_BELIEF_IN_USE;
+
 	// No belief twice, and no two beliefs from the same MutuallyExclusiveGroup, in one religion (the pantheon belief counts).
 	// The duplicate check matters with GAMEOPTION_ALLOW_SAMETURN_BELIEFS, where IsInSomeReligion ignores beliefs adopted this turn.
 	const BeliefTypes aeBeliefs[5] = { GetBeliefInPantheon(ePlayer), eBelief1, eBelief2, eBelief3, eBelief4 };
@@ -1250,6 +1256,9 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanEnhanceReligion(PlayerTypes
 		if(eBelief1 != NO_BELIEF && IsInSomeReligion(eBelief1))
 			return FOUNDING_BELIEF_IN_USE;
 		if(eBelief2 != NO_BELIEF && IsInSomeReligion(eBelief2))
+			return FOUNDING_BELIEF_IN_USE;
+		// Nor one a teammate already has (IsBeliefTakenByTeammate)
+		if(IsBeliefTakenByTeammate(eBelief1, ePlayer) || IsBeliefTakenByTeammate(eBelief2, ePlayer))
 			return FOUNDING_BELIEF_IN_USE;
 
 		// No belief twice in one religion (IsInSomeReligion ignores beliefs adopted this turn with GAMEOPTION_ALLOW_SAMETURN_BELIEFS)
@@ -1501,6 +1510,31 @@ bool CvGameReligions::IsInSomeReligion(BeliefTypes eBelief) const
 	return false;
 }
 
+/// Has a teammate of ePlayer (another player on the same team) got this belief in their pantheon or religion?
+/// Snowve: teammates never share a belief. GAMEOPTION_ALLOW_SAMETURN_BELIEFS lets players take a belief someone
+/// else took this same turn; this keeps that to players on different teams. Any turn counts, but beliefs from
+/// earlier turns are already taken for everyone (IsInSomeReligion), so in practice only same-turn picks change.
+bool CvGameReligions::IsBeliefTakenByTeammate(BeliefTypes eBelief, PlayerTypes ePlayer) const
+{
+	if(eBelief == NO_BELIEF || ePlayer < 0 || ePlayer >= MAX_PLAYERS)
+		return false;
+	const TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
+	for(ReligionList::const_iterator it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
+	{
+		const PlayerTypes eFounder = it->m_eFounder;
+		if(eFounder != ePlayer && eFounder >= 0 && eFounder < MAX_PLAYERS && GET_PLAYER(eFounder).getTeam() == eTeam &&
+		        it->m_Beliefs.HasBelief(eBelief))
+			return true;
+	}
+	return false;
+}
+
+/// Can ePlayer take this belief: no religion has claimed it, and no teammate has it? (NO_PLAYER: only the first.)
+bool CvGameReligions::IsBeliefAvailableTo(BeliefTypes eBelief, PlayerTypes ePlayer) const
+{
+	return !IsInSomeReligion(eBelief) && !IsBeliefTakenByTeammate(eBelief, ePlayer);
+}
+
 /// Get the belief in this player's pantheon
 BeliefTypes CvGameReligions::GetBeliefInPantheon(PlayerTypes ePlayer) const
 {
@@ -1553,7 +1587,7 @@ int CvGameReligions::GetNumPantheonsCreated() const
 }
 
 /// List of beliefs that can be adopted by pantheons
-std::vector<BeliefTypes> CvGameReligions::GetAvailablePantheonBeliefs()
+std::vector<BeliefTypes> CvGameReligions::GetAvailablePantheonBeliefs(PlayerTypes ePlayer)
 {
 	std::vector<BeliefTypes> availableBeliefs;
 
@@ -1564,7 +1598,7 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailablePantheonBeliefs()
 	for(int iI = 0; iI < iNumBeleifs; iI++)
 	{
 		const BeliefTypes eBelief(static_cast<BeliefTypes>(iI));
-		if(!IsInSomeReligion(eBelief))
+		if(IsBeliefAvailableTo(eBelief, ePlayer))
 		{
 			CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 			if(pEntry && pEntry->IsPantheonBelief())
@@ -1578,10 +1612,10 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailablePantheonBeliefs()
 }
 
 // Is the supplied belief available to a pantheon?
-bool CvGameReligions::IsPantheonBeliefAvailable(BeliefTypes eBelief)
+bool CvGameReligions::IsPantheonBeliefAvailable(BeliefTypes eBelief, PlayerTypes ePlayer)
 {
 	CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
-	if(!IsInSomeReligion(eBelief))
+	if(IsBeliefAvailableTo(eBelief, ePlayer))
 	{
 		CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 		if(pEntry && pEntry->IsPantheonBelief())
@@ -1810,7 +1844,7 @@ int CvGameReligions::GetNumReligionsStillToFound() const
 }
 
 /// List of beliefs that can be adopted by religion founders
-std::vector<BeliefTypes> CvGameReligions::GetAvailableFounderBeliefs()
+std::vector<BeliefTypes> CvGameReligions::GetAvailableFounderBeliefs(PlayerTypes ePlayer)
 {
 	std::vector<BeliefTypes> availableBeliefs;
 
@@ -1821,7 +1855,7 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableFounderBeliefs()
 	for(int iI = 0; iI < iNumBeleifs; iI++)
 	{
 		const BeliefTypes eBelief(static_cast<BeliefTypes>(iI));
-		if(!IsInSomeReligion(eBelief))
+		if(IsBeliefAvailableTo(eBelief, ePlayer))
 		{
 			CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 			if(pEntry && pEntry->IsFounderBelief())
@@ -1835,7 +1869,7 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableFounderBeliefs()
 }
 
 /// List of beliefs that can be adopted by religion followers
-std::vector<BeliefTypes> CvGameReligions::GetAvailableFollowerBeliefs()
+std::vector<BeliefTypes> CvGameReligions::GetAvailableFollowerBeliefs(PlayerTypes ePlayer)
 {
 	std::vector<BeliefTypes> availableBeliefs;
 
@@ -1846,7 +1880,7 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableFollowerBeliefs()
 	for(int iI = 0; iI < iNumBeleifs; iI++)
 	{
 		const BeliefTypes eBelief(static_cast<BeliefTypes>(iI));
-		if(!IsInSomeReligion(eBelief))
+		if(IsBeliefAvailableTo(eBelief, ePlayer))
 		{
 			CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 			if(pEntry && pEntry->IsFollowerBelief())
@@ -1860,7 +1894,7 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableFollowerBeliefs()
 }
 
 /// List of beliefs that enhance religions
-std::vector<BeliefTypes> CvGameReligions::GetAvailableEnhancerBeliefs()
+std::vector<BeliefTypes> CvGameReligions::GetAvailableEnhancerBeliefs(PlayerTypes ePlayer)
 {
 	std::vector<BeliefTypes> availableBeliefs;
 
@@ -1871,7 +1905,7 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableEnhancerBeliefs()
 	for(int iI = 0; iI < iNumBeleifs; iI++)
 	{
 		const BeliefTypes eBelief(static_cast<BeliefTypes>(iI));
-		if(!IsInSomeReligion(eBelief))
+		if(IsBeliefAvailableTo(eBelief, ePlayer))
 		{
 			CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 			if(pEntry && pEntry->IsEnhancerBelief())
@@ -1885,7 +1919,7 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableEnhancerBeliefs()
 }
 
 /// List of all beliefs still available
-std::vector<BeliefTypes> CvGameReligions::GetAvailableBonusBeliefs()
+std::vector<BeliefTypes> CvGameReligions::GetAvailableBonusBeliefs(PlayerTypes ePlayer)
 {
 	std::vector<BeliefTypes> availableBeliefs;
 
@@ -1896,7 +1930,7 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableBonusBeliefs()
 	for(int iI = 0; iI < iNumBeleifs; iI++)
 	{
 		const BeliefTypes eBelief(static_cast<BeliefTypes>(iI));
-		if(!IsInSomeReligion(eBelief))
+		if(IsBeliefAvailableTo(eBelief, ePlayer))
 		{
 			CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 			if(pEntry && (pEntry->IsEnhancerBelief() || pEntry->IsFollowerBelief() || pEntry->IsFounderBelief() || pEntry->IsPantheonBelief()))
@@ -1910,7 +1944,7 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableBonusBeliefs()
 }
 
 /// List of beliefs that are added with Reformation social policy
-std::vector<BeliefTypes> CvGameReligions::GetAvailableReformationBeliefs()
+std::vector<BeliefTypes> CvGameReligions::GetAvailableReformationBeliefs(PlayerTypes ePlayer)
 {
 	std::vector<BeliefTypes> availableBeliefs;
 
@@ -1921,7 +1955,7 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableReformationBeliefs()
 	for(int iI = 0; iI < iNumBeleifs; iI++)
 	{
 		const BeliefTypes eBelief(static_cast<BeliefTypes>(iI));
-		if(!IsInSomeReligion(eBelief))
+		if(IsBeliefAvailableTo(eBelief, ePlayer))
 		{
 			CvBeliefEntry* pEntry = pkBeliefs->GetEntry(eBelief);
 			if(pEntry && pEntry->IsReformationBelief())
@@ -4463,7 +4497,7 @@ BeliefTypes CvReligionAI::ChoosePantheonBelief()
 	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
 	CvWeightedVector<BeliefTypes, SAFE_ESTIMATE_NUM_BELIEFS, true> beliefChoices;
 
-	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailablePantheonBeliefs();
+	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailablePantheonBeliefs(m_pPlayer->GetID());
 
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
@@ -4496,7 +4530,7 @@ BeliefTypes CvReligionAI::ChooseFounderBelief()
 	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
 	CvWeightedVector<BeliefTypes, SAFE_ESTIMATE_NUM_BELIEFS, true> beliefChoices;
 
-	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableFounderBeliefs();
+	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableFounderBeliefs(m_pPlayer->GetID());
 
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
@@ -4529,7 +4563,7 @@ BeliefTypes CvReligionAI::ChooseFollowerBelief()
 	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
 	CvWeightedVector<BeliefTypes, SAFE_ESTIMATE_NUM_BELIEFS, true> beliefChoices;
 
-	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableFollowerBeliefs();
+	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableFollowerBeliefs(m_pPlayer->GetID());
 
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
@@ -4562,7 +4596,7 @@ BeliefTypes CvReligionAI::ChooseEnhancerBelief()
 	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
 	CvWeightedVector<BeliefTypes, SAFE_ESTIMATE_NUM_BELIEFS, true> beliefChoices;
 
-	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableEnhancerBeliefs();
+	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableEnhancerBeliefs(m_pPlayer->GetID());
 
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
@@ -4595,7 +4629,7 @@ BeliefTypes CvReligionAI::ChooseBonusBelief(int iExcludeBelief1, int iExcludeBel
 	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
 	CvWeightedVector<BeliefTypes, SAFE_ESTIMATE_NUM_BELIEFS, true> beliefChoices;
 
-	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableBonusBeliefs();
+	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableBonusBeliefs(m_pPlayer->GetID());
 
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)
@@ -4635,7 +4669,7 @@ BeliefTypes CvReligionAI::ChooseReformationBelief()
 	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
 	CvWeightedVector<BeliefTypes, SAFE_ESTIMATE_NUM_BELIEFS, true> beliefChoices;
 
-	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableReformationBeliefs();
+	std::vector<BeliefTypes> availableBeliefs = pGameReligions->GetAvailableReformationBeliefs(m_pPlayer->GetID());
 
 	for(std::vector<BeliefTypes>::iterator it = availableBeliefs.begin();
 	        it!= availableBeliefs.end(); ++it)

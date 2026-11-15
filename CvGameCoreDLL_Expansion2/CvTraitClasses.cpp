@@ -100,6 +100,7 @@ CvTraitEntry::CvTraitEntry() :
 
 	m_eFreeUnitPrereqTech(NO_TECH),
 	m_eCivilianParadropPrereqTech(NO_TECH),
+	m_eArchaeologicalSitesTech(NO_TECH),
 	m_eFreeBuilding(NO_BUILDING),
 
 	m_eFreeCapitalBuilding(NO_BUILDING),
@@ -144,6 +145,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_paiRoadConnectedCityYieldChange(NULL),
 	m_paiYieldFromKillsNearBorders(NULL),
 	m_paiYieldChangeInCitiesWithReligion(NULL),
+	m_paiCapitalBuildingYieldModifier(NULL),
 	m_paiYieldChangeLuxuryResources(NULL), // NQMP GJS - New Netherlands UA
 	m_paiYieldChangeNaturalWonder(NULL),
 	m_paiYieldChangePerTradePartner(NULL),
@@ -151,6 +153,8 @@ CvTraitEntry::CvTraitEntry() :
 	m_paiYieldModifier(NULL),
 	m_piStrategicResourceQuantityModifier(NULL),
 	m_piResourceQuantityModifiers(NULL),
+	m_piResourceProductionCostModifiers(NULL),
+	m_pbResourceRevealInBorders(NULL),
 	m_paiYieldChangePerImportedLuxury(NULL),
 	m_paiYieldChangePerExportedLuxury(NULL),
 	m_ppiImprovementYieldChanges(NULL),
@@ -539,6 +543,12 @@ TechTypes CvTraitEntry::GetCivilianParadropPrereqTech() const
 	return m_eCivilianParadropPrereqTech;
 }
 
+/// Accessor: tech that places the world's antiquity sites when this player's team gets it, NO_TECH if none (Japan)
+TechTypes CvTraitEntry::GetArchaeologicalSitesTech() const
+{
+	return m_eArchaeologicalSitesTech;
+}
+
 /// Accessor: percent Culture the empire gains for a few turns when a Great Writer writes a Political Treatise (Anglican England)
 int CvTraitEntry::GetGreatWriterCultureBoost() const
 {
@@ -918,6 +928,12 @@ int CvTraitEntry::GetYieldChangeInCitiesWithReligion(int i) const
 	return m_paiYieldChangeInCitiesWithReligion ? m_paiYieldChangeInCitiesWithReligion[i] : 0;
 }
 
+/// Accessor: percent added to the capital's yield for each building in it (Iran)
+int CvTraitEntry::GetCapitalBuildingYieldModifier(int i) const
+{
+	return m_paiCapitalBuildingYieldModifier ? m_paiCapitalBuildingYieldModifier[i] : 0;
+}
+
 int CvTraitEntry::GetYieldChangeStrategicResources(int i) const
 {
 	return m_paiYieldChangeStrategicResources ? m_paiYieldChangeStrategicResources[i] : -1;
@@ -967,6 +983,22 @@ int CvTraitEntry::GetResourceQuantityModifier(int i) const
 	CvAssertMsg(i < GC.getNumResourceInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_piResourceQuantityModifiers ? m_piResourceQuantityModifiers[i] : -1;
+}
+
+/// Accessor: percent added to the Production cost of units and buildings that need this resource (Iran: Uranium)
+int CvTraitEntry::GetResourceProductionCostModifier(int i) const
+{
+	CvAssertMsg(i < GC.getNumResourceInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piResourceProductionCostModifiers ? m_piResourceProductionCostModifiers[i] : 0;
+}
+
+/// Accessor: does the player see this resource in its own territory before the tech or policy that reveals it? (Japan: antiquity sites)
+bool CvTraitEntry::IsResourceRevealedInBorders(int i) const
+{
+	CvAssertMsg(i < GC.getNumResourceInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_pbResourceRevealInBorders ? m_pbResourceRevealInBorders[i] : false;
 }
 
 /// Accessor:: Yields from imported luxuries
@@ -1225,6 +1257,12 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 		m_eCivilianParadropPrereqTech = (TechTypes)GC.getInfoTypeForString(szTextVal, true);
 	}
 
+	szTextVal = kResults.GetText("ArchaeologicalSitesTech");
+	if(szTextVal)
+	{
+		m_eArchaeologicalSitesTech = (TechTypes)GC.getInfoTypeForString(szTextVal, true);
+	}
+
 	//// CMP DLL THING
 
 	szTextVal = kResults.GetText("FreeBuildingPrereqTech");
@@ -1317,6 +1355,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	kUtility.SetYields(m_paiRoadConnectedCityYieldChange, "Trait_RoadConnectedCityYieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldFromKillsNearBorders, "Trait_YieldFromKillsNearBorders", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeInCitiesWithReligion, "Trait_YieldChangesInCitiesWithReligion", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiCapitalBuildingYieldModifier, "Trait_CapitalBuildingYieldModifiers", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeLuxuryResources, "Trait_YieldChangesLuxuryResources", "TraitType", szTraitType); // NQMP GJS - New Netherlands UA
 	kUtility.SetYields(m_paiYieldChangeNaturalWonder, "Trait_YieldChangesNaturalWonder", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangePerTradePartner, "Trait_YieldChangesPerTradePartner", "TraitType", szTraitType);
@@ -1377,6 +1416,8 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 		std::multimap<int,int>(m_FreePromotionUnitCombats).swap(m_FreePromotionUnitCombats);
 
 		kUtility.PopulateArrayByValue(m_piResourceQuantityModifiers, "Resources", "Trait_ResourceQuantityModifiers", "ResourceType", "TraitType", szTraitType, "ResourceQuantityModifier");
+		kUtility.PopulateArrayByValue(m_piResourceProductionCostModifiers, "Resources", "Trait_ResourceProductionCostModifiers", "ResourceType", "TraitType", szTraitType, "Modifier");
+		kUtility.PopulateArrayByExistence(m_pbResourceRevealInBorders, "Resources", "Trait_ResourceRevealInBorders", "ResourceType", "TraitType", szTraitType);
 	}
 
 	//Populate m_MovesChangeUnitCombats
@@ -1856,6 +1897,7 @@ void CvPlayerTraits::InitPlayerTraits()
 				m_iRoadConnectedCityYieldChange[iYield] = trait->GetRoadConnectedCityYieldChange(iYield);
 				m_iYieldFromKillsNearBorders[iYield] = trait->GetYieldFromKillsNearBorders(iYield);
 				m_iYieldChangeInCitiesWithReligion[iYield] = trait->GetYieldChangeInCitiesWithReligion(iYield);
+				m_iCapitalBuildingYieldModifier[iYield] = trait->GetCapitalBuildingYieldModifier(iYield);
 				m_iYieldChangeLuxuryResources[iYield] = trait->GetYieldChangeLuxuryResources(iYield); // NQMP GJS - New Netherlands UA
 				m_iYieldChangeNaturalWonder[iYield] = trait->GetYieldChangeNaturalWonder(iYield);
 				m_iYieldChangePerTradePartner[iYield] = trait->GetYieldChangePerTradePartner(iYield);
@@ -2145,6 +2187,7 @@ void CvPlayerTraits::Reset()
 		m_iRoadConnectedCityYieldChange[iYield] = 0;
 		m_iYieldFromKillsNearBorders[iYield] = 0;
 		m_iYieldChangeInCitiesWithReligion[iYield] = 0;
+		m_iCapitalBuildingYieldModifier[iYield] = 0;
 		m_iYieldChangeLuxuryResources[iYield] = 0; // NQMP GJS - New Netherlands UA
 		m_iYieldChangeNaturalWonder[iYield] = 0;
 		m_iYieldChangePerTradePartner[iYield] = 0;
@@ -2445,6 +2488,66 @@ BuildingTypes CvPlayerTraits::GetFreeCapitalBuildingOnReligion() const
 	}
 
 	return NO_BUILDING;
+}
+
+/// Percent added to the Production cost of a unit or building that needs eResource (Iran: Uranium, +100%,
+/// so nukes, the Nuclear Plant and the Mech take twice as long). Read from the traits each time, not saved.
+int CvPlayerTraits::GetResourceProductionCostModifier(ResourceTypes eResource) const
+{
+	int iModifier = 0;
+	for(size_t iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
+	{
+		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
+		{
+			iModifier += pkTraitInfo->GetResourceProductionCostModifier(eResource);
+		}
+	}
+
+	return iModifier;
+}
+
+/// Does a trait show us eResource in our own territory before the tech or policy that reveals it? (Japan's Bunkazai:
+/// antiquity sites, hidden ones included; Trait_ResourceRevealInBorders, see CvPlot::UpdateResourceRevealInBorders).
+/// Read from the traits each time, not saved.
+bool CvPlayerTraits::IsResourceRevealedInBorders(ResourceTypes eResource) const
+{
+	if(eResource == NO_RESOURCE)
+	{
+		return false;
+	}
+
+	for(size_t iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
+	{
+		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->IsResourceRevealedInBorders(eResource))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/// Does a trait place the world's antiquity sites when our team gets eTech? (Japan's Bunkazai: Education, so its
+/// Archaeologist has sites to dig before anyone has Archaeology; Traits.ArchaeologicalSitesTech). Read from the traits each time.
+bool CvPlayerTraits::IsArchaeologicalSitesTech(TechTypes eTech) const
+{
+	if(eTech == NO_TECH)
+	{
+		return false;
+	}
+
+	for(size_t iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
+	{
+		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->GetArchaeologicalSitesTech() == eTech)
+		{
+			return true;
+		}
+	}
+
+	return false;
 }
 
 /// Should unique luxuries appear beneath this tile?
@@ -3481,13 +3584,19 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 		ArrayWrapper<int> kYieldChangeInCitiesWithReligionWrapper(NUM_YIELD_TYPES, m_iYieldChangeInCitiesWithReligion);
 		kStream >> kYieldChangeInCitiesWithReligionWrapper;
 	}
+
+	if (uiVersion >= 27)
+	{
+		ArrayWrapper<int> kCapitalBuildingYieldModifierWrapper(NUM_YIELD_TYPES, m_iCapitalBuildingYieldModifier);
+		kStream >> kCapitalBuildingYieldModifierWrapper;
+	}
 }
 
 /// Serialization write
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-	uint uiVersion = 26;
+	uint uiVersion = 27;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -3674,6 +3783,7 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iRoadConnectedCityYieldChange);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldFromKillsNearBorders);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldChangeInCitiesWithReligion);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iCapitalBuildingYieldModifier);
 }
 
 // PRIVATE METHODS

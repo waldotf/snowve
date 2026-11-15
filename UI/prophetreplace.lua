@@ -478,4 +478,5 @@ GameEvents.SetPopulation.Add(GrantFertilityRitesGrowthFaith)
 
 -- Autocracy Workers ignoring terrain is now PolicyBranchTypes.WorkerIgnoreTerrainCost, read live
 -- in CvUnit::ignoreTerrainCost. No dummy policy, no per-turn unit sweep, and a Worker given
--- away loses it because the check follows the current owner.
+-- away loses it because the check follows the current owner. Off when the lobby unchecks
+-- GAMEOPTION_AUTOCRACY_WORKER_TERRAIN (CvGame::IsAutocracyWorkerTerrainOption).
