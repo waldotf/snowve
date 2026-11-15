@@ -139365,7 +139365,7 @@ Fruitstrike
 		<!-- Mod version, reported to Sentry as the release. Bump it with each release; no DLL rebuild needed. -->
 		<Row>
 			<Name>SNOWVE_VERSION</Name>
-			<Value>9.1.0</Value>
+			<Value>9.2.0</Value>
 		</Row>
 
 		<!-- Snowve: every trade route lasts this many turns on Quick speed, whatever its length (other speeds scale
