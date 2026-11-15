@@ -1566,7 +1566,7 @@ function UpdateOptions()
 			end
 		end
 
-		-- Snowve Advanced Options: the science cost is always listed (MPGameOptions.lua)
+		-- Snowve: the science cost (Rules section) is always listed (MPGameOptions.lua)
 		local controlTable = g_AdvancedOptionIM:GetInstance();
 		g_AdvancedOptionsList[count] = controlTable;
 		if(IsUniversityScienceCostOption()) then

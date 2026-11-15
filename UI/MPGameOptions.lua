@@ -10,29 +10,36 @@ g_DLCAllowedManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot"
 -- Map Settings section: the map script's checkbox options (its dropdowns go in DropDownOptionsStack, which
 -- now holds only map settings; game speed, era, turn mode and beliefs are in GameSettingsStack)
 g_MapCheckOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.MapCheckOptionsStack);
--- Snowve Advanced Options section: checkbox options listed there instead of in GameOptionsStack
-g_SnowveAdvancedOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.SnowveAdvancedOptionsStack);
+-- Game options by category, each under its own heading: Turns (TurnOptionsStack), Rules
+-- (GameOptionsStack), Visibility (VisibilityOptionsStack) and AI Settings
+-- (SnowveAIOptionsStack, collapsed until its heading is clicked). The rows with a number
+-- box (max turns, turn timer, Reset Turn, science cost, hidden scores) sit above their
+-- category's checkboxes in the XML. An option g_SnowveOptionCategories doesn't list goes
+-- under Rules. Where an option is shown is all this changes; its value, default and
+-- summary line are the same.
+g_TurnOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.TurnOptionsStack);
+g_VisibilityOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.VisibilityOptionsStack);
 g_SnowveAIOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.SnowveAIOptionsStack);
 
--- Game options shown in the Advanced Options section rather than the main checkbox
--- list: rarely changed balance switches and turn mechanics, and, under its "AI
--- Settings" heading, the options that only matter with AI players. Where an option
--- is shown is all this changes; its value, default and summary line are the same.
-local g_SnowveAdvancedOptionTypes = {
-	GAMEOPTION_TWEAKED_SCORING = true,
-	GAMEOPTION_NO_TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER = true,
-	GAMEOPTION_AUTOCRACY_WORKER_TERRAIN = true,
-	GAMEOPTION_SIMULTANEOUS_PLAYER_TURN_ACTIVATION_ORDER_RANDOMIZED = true,
-	GAMEOPTION_RELATIVE_TURN_TIMER = true,
-};
-local g_SnowveAIOptionTypes = {
-	GAMEOPTION_AI_GIMP_NO_RELIGION_SPREAD = true,
-	GAMEOPTION_AI_GIMP_NO_MINOR_RELIGION_SPREAD = true,
-	GAMEOPTION_AI_GIMP_NO_WORLD_WONDER = true,
-	GAMEOPTION_AI_GIMP_ALWAYS_WHITE_PEACE = true,
-	GAMEOPTION_AI_GIMP_NO_BUILDING_SETTLERS = true,
-	GAMEOPTION_AI_NO_VOTE = true,
-	GAMEOPTION_AI_HANDICAP_START = true,
+local g_SnowveOptionCategories = {
+	GAMEOPTION_PITBOSS = "Turns",
+	GAMEOPTION_RELATIVE_TURN_TIMER = "Turns",
+	GAMEOPTION_SIMULTANEOUS_PLAYER_TURN_ACTIVATION_ORDER_RANDOMIZED = "Turns",
+	GAMEOPTION_DEALS_END_AFTER_TURN = "Turns",
+	GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN = "Turns",
+
+	GAMEOPTION_REVEAL_SIDES = "Visibility",
+	GAMEOPTION_STRAT_REVEAL = "Visibility",
+	GAMEOPTION_TWEAKED_SCORING = "Visibility",
+	GAMEOPTION_HIGH_CONTRAST_CIV_COLORS = "Visibility",
+
+	GAMEOPTION_AI_GIMP_NO_RELIGION_SPREAD = "AI",
+	GAMEOPTION_AI_GIMP_NO_MINOR_RELIGION_SPREAD = "AI",
+	GAMEOPTION_AI_GIMP_NO_WORLD_WONDER = "AI",
+	GAMEOPTION_AI_GIMP_ALWAYS_WHITE_PEACE = "AI",
+	GAMEOPTION_AI_GIMP_NO_BUILDING_SETTLERS = "AI",
+	GAMEOPTION_AI_NO_VOTE = "AI",
+	GAMEOPTION_AI_HANDICAP_START = "AI",
 };
 local g_iSnowveAIOptionCount = 0;	-- shown under AI Settings by the last RefreshGameOptions
 
@@ -1066,9 +1073,7 @@ end
 Controls.ResetTurnEdit:RegisterCallback( OnResetTurnEditBoxChange )
 
 -------------------------------------------------
--- Snowve Advanced Options: a section below the game options, collapsed until its
--- header is clicked (not remembered: each screen opens it collapsed).
--- Science cost, exactly one of the two checkboxes, read by the DLL in
+-- Science cost (Rules section), exactly one of the two checkboxes, read by the DLL in
 -- CvGame::IsUniversityScienceCostOption and GetScienceCostFreeCitiesOption:
 -- - City Science Cost (GAMEOPTION_UNIVERSITY_SCIENCE_COST off, the default): every
 --   city loses 1% Science for each city beyond the number in the box,
@@ -1081,7 +1086,8 @@ Controls.ResetTurnEdit:RegisterCallback( OnResetTurnEditBoxChange )
 -- GAMEOPTION_SCORE_REVEAL_TURN above.
 -------------------------------------------------
 local DEFAULT_SCIENCE_COST_CITIES = 7;
-local g_bSnowveAdvancedExpanded = false;
+-- AI Settings: collapsed until its header is clicked (not remembered: each screen opens it collapsed).
+local g_bSnowveAIExpanded = false;
 
 function GetScienceCostCitiesOption()
 	local iCities = PreGame.GetGameOption("GAMEOPTION_SCIENCE_COST_CITIES");
@@ -1095,13 +1101,12 @@ function IsUniversityScienceCostOption()
 	return PreGame.GetGameOption("GAMEOPTION_UNIVERSITY_SCIENCE_COST") == 1;
 end
 
-function RefreshSnowveAdvancedOptions()
+function RefreshSnowveOptionSections()
 	local bCanEdit = CanEditGameOptions();
 	local bUniversity = IsUniversityScienceCostOption();
 
-	local sign = g_bSnowveAdvancedExpanded and "- " or "+ ";
-	Controls.SnowveAdvancedButton:SetText( sign .. Locale.ConvertTextKey("TXT_KEY_GAME_OPTION_SNOWVE_ADVANCED") );
-	Controls.SnowveAdvancedStack:SetHide( not g_bSnowveAdvancedExpanded );
+	local sign = g_bSnowveAIExpanded and "- " or "+ ";
+	Controls.SnowveAIOptionsButton:SetText( sign .. Locale.ConvertTextKey("TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS") );
 
 	Controls.CityScienceCostCheck:SetCheck( not bUniversity );
 	Controls.CityScienceCostCheck:SetDisabled( not bCanEdit );
@@ -1112,24 +1117,25 @@ function RefreshSnowveAdvancedOptions()
 
 	Controls.CityScienceCostStack:CalculateSize();
 	Controls.CityScienceCostStack:ReprocessAnchoring();
-	Controls.SnowveAdvancedOptionsStack:CalculateSize();
-	Controls.SnowveAdvancedOptionsStack:ReprocessAnchoring();
+	Controls.TurnOptionsStack:CalculateSize();
+	Controls.TurnOptionsStack:ReprocessAnchoring();
+	Controls.VisibilityOptionsStack:CalculateSize();
+	Controls.VisibilityOptionsStack:ReprocessAnchoring();
 	-- No heading over an empty list (a hot seat game shows only single player options).
 	Controls.SnowveAIOptionsHeader:SetHide( g_iSnowveAIOptionCount == 0 );
+	Controls.SnowveAIOptionsStack:SetHide( g_iSnowveAIOptionCount == 0 or not g_bSnowveAIExpanded );
 	Controls.SnowveAIOptionsStack:CalculateSize();
 	Controls.SnowveAIOptionsStack:ReprocessAnchoring();
-	Controls.SnowveAdvancedStack:CalculateSize();
-	Controls.SnowveAdvancedStack:ReprocessAnchoring();
 end
 
-function OnSnowveAdvancedButton()
-	g_bSnowveAdvancedExpanded = not g_bSnowveAdvancedExpanded;
-	RefreshSnowveAdvancedOptions();
+function OnSnowveAIOptionsButton()
+	g_bSnowveAIExpanded = not g_bSnowveAIExpanded;
+	RefreshSnowveOptionSections();
 	Controls.GameOptionsFullStack:CalculateSize();
 	Controls.GameOptionsFullStack:ReprocessAnchoring();
 	Controls.OptionsScrollPanel:CalculateInternalSize();
 end
-Controls.SnowveAdvancedButton:RegisterCallback( Mouse.eLClick, OnSnowveAdvancedButton );
+Controls.SnowveAIOptionsButton:RegisterCallback( Mouse.eLClick, OnSnowveAIOptionsButton );
 
 -- Clicking the checked box keeps it checked: the refresh puts the check back.
 function OnScienceCostChecked( bUniversity )
@@ -1137,7 +1143,7 @@ function OnScienceCostChecked( bUniversity )
 		PreGame.SetGameOption("GAMEOPTION_UNIVERSITY_SCIENCE_COST", bUniversity);
 		SendGameOptionChanged();
 	end
-	RefreshSnowveAdvancedOptions();
+	RefreshSnowveOptionSections();
 end
 Controls.CityScienceCostCheck:RegisterCallback( Mouse.eLClick, function() OnScienceCostChecked(false); end );
 Controls.UniversityScienceCostCheck:RegisterCallback( Mouse.eLClick, function() OnScienceCostChecked(true); end );
@@ -1270,7 +1276,8 @@ function RefreshGameOptions()
 
 	g_GameOptionsManager:ResetInstances();
 	g_MapCheckOptionsManager:ResetInstances();
-	g_SnowveAdvancedOptionsManager:ResetInstances();
+	g_TurnOptionsManager:ResetInstances();
+	g_VisibilityOptionsManager:ResetInstances();
 	g_SnowveAIOptionsManager:ResetInstances();
 	g_iSnowveAIOptionCount = 0;
 	g_VictoryCondtionsManager:ResetInstances();
@@ -1364,14 +1371,17 @@ function RefreshGameOptions()
 	-- Add Options to UI.
 	local sizeY = 0;
 	for _, option in ipairs(options) do
-		local manager = g_GameOptionsManager;
+		local manager = g_GameOptionsManager;	-- Rules
+		local category = option.GameOption == true and g_SnowveOptionCategories[option.Type] or nil;
 		if(option.GameOption ~= true) then
 			manager = g_MapCheckOptionsManager;
-		elseif(g_SnowveAIOptionTypes[option.Type]) then
+		elseif(category == "Turns") then
+			manager = g_TurnOptionsManager;
+		elseif(category == "Visibility") then
+			manager = g_VisibilityOptionsManager;
+		elseif(category == "AI") then
 			manager = g_SnowveAIOptionsManager;
 			g_iSnowveAIOptionCount = g_iSnowveAIOptionCount + 1;
-		elseif(g_SnowveAdvancedOptionTypes[option.Type]) then
-			manager = g_SnowveAdvancedOptionsManager;
 		end
 		local gameOption = manager:GetInstance();
 		
@@ -1431,7 +1441,7 @@ function RefreshGameOptions()
 	-- Configure the Reset Turn checkbox and its last turn.
 	RefreshResetTurnOption();
 
-	RefreshSnowveAdvancedOptions();
+	RefreshSnowveOptionSections();
 
 	local bCanEditDLC = CanEditDLCGameOptions();
 	---------------------------------

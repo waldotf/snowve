@@ -116794,14 +116794,20 @@ The ship has weather'd every rack; the prize we sought is won."
 				[NEWLINE][ICON_BULLET]University Modifier for Free Cities: {1_Num}%
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_ADVANCED">
-			<Text>Advanced Options</Text>
+		<Row Tag="TXT_KEY_SNOWVE_OPTIONS_TURNS">
+			<Text>Turns</Text>
 		</Row>
-		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_ADVANCED_HELP">
-			<Text>Click to show or hide balance settings that most games leave at their defaults.</Text>
+		<Row Tag="TXT_KEY_SNOWVE_OPTIONS_RULES">
+			<Text>Rules</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_OPTIONS_VISIBILITY">
+			<Text>Visibility</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS">
 			<Text>AI Settings</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS_HELP">
+			<Text>Click to show or hide the options that only matter with AI players.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SNOWVE_MAP_SETTINGS">
 			<Text>Map Settings</Text>

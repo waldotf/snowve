@@ -140660,7 +140660,7 @@ Fruitstrike
 			<Name>COMBAT_EXPERIENCE_IN_BORDERS_PERCENT</Name>
 			<Value>100</Value>
 		</Row>
-		<!-- Science cost: the lobby's Advanced Options pick one of two (GAMEOPTION_UNIVERSITY_SCIENCE_COST, off by
+		<!-- Science cost: the lobby's Rules section picks one of two (GAMEOPTION_UNIVERSITY_SCIENCE_COST, off by
 		     default). The City Science Cost (the default) uses the first three defines, the University Science Cost
 		     the last two. -->
 		<!-- City Science Cost: percent of its Science every city loses for each city in the empire beyond the free
@@ -154181,7 +154181,7 @@ Fruitstrike
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<!-- Read by CvGame::IsUniversityScienceCostOption. Not in the checkbox list (Visible false): the lobby's
-		     Advanced Options section shows it as two mutually exclusive checkboxes, City Science Cost (off, the
+		     Rules section shows it as two mutually exclusive checkboxes, City Science Cost (off, the
 		     default) and University Science Cost (on). Its number box, GAMEOPTION_SCIENCE_COST_CITIES, is an
 		     integer and has no row here. -->
 		<Row>
