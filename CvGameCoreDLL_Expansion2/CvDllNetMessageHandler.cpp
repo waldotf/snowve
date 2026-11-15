@@ -346,6 +346,7 @@ void CvDllNetMessageHandler::ResponseFoundReligion(PlayerTypes ePlayer, Religion
 	{
 		CvGameReligions::FOUNDING_RESULT eResult = pkGameReligions->CanFoundReligion(ePlayer, eReligion, szCustomName, eBelief1, eBelief2, eBelief3, eBelief4, pkCity);
 		if(eResult == CvGameReligions::FOUNDING_OK)
+		{
 			pkGameReligions->FoundReligion(ePlayer, eReligion, szCustomName, eBelief1, eBelief2, eBelief3, eBelief4, pkCity);
 			// Pick a Reformation belief?
 			ReligionTypes eReligionCreated = pkGameReligions->GetReligionCreatedByPlayer(ePlayer);
@@ -369,6 +370,7 @@ void CvDllNetMessageHandler::ResponseFoundReligion(PlayerTypes ePlayer, Religion
 					}
 				}
 			}
+		}
 		else
 		{
 			CvGameReligions::NotifyPlayer(ePlayer, eResult);
