@@ -67,6 +67,9 @@
 #include "CvDealClasses.h"
 #include "CvImprovementClasses.h"
 #include "CvTreasury.h"
+#include "CvInternalGameCoreUtils.h"
+#include "ICvDLLUserInterface.h"
+#include "CvDllCity.h"
 
 // Depth of players' turn-start processing in progress (CvPlayer::setTurnActive -> doTurn, doTurnUnits). Not saved:
 // it only spans that call.
@@ -886,6 +889,30 @@ int CvPlayer::GetTurnResetFingerprint() const
 }
 
 //	--------------------------------------------------------------------------------
+/// Take a city founded this turn off the map on this machine's screen, as CvPlayer::disband does before its kill():
+/// CvCity::kill removes the city from the game but never tells the engine, so its model, banner and any wonder being
+/// built there stayed drawn (the city gone from the player's city list, still shown on the map).
+static void RemoveTurnResetCityVisuals(CvCity* pCity)
+{
+	auto_ptr<ICvCity1> pkDllCity(new CvDllCity(pCity));
+	for(int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
+	{
+		CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
+		if(pkBuilding == NULL || pkBuilding->GetPreferredDisplayPosition() <= 0)
+		{
+			continue;
+		}
+		if(pCity->GetCityBuildings()->GetNumRealBuilding((BuildingTypes)iBuilding) > 0
+			|| (pCity->getProductionBuilding() == iBuilding && isWorldWonderClass(pkBuilding->GetBuildingClassInfo())))
+		{
+			GC.GetEngineUserInterface()->AddDeferredWonderCommand(WONDER_REMOVED, pkDllCity.get(), (BuildingTypes)iBuilding, 0);
+		}
+	}
+	gDLL->GameplayCitySetDamage(pkDllCity.get(), 0, pCity->getDamage());
+	gDLL->GameplayCityDestroyed(pkDllCity.get(), NO_PLAYER);
+}
+
+//	--------------------------------------------------------------------------------
 /// Undoes this turn (see the top of this file). Runs on every client from ResponseGiftUnit.
 bool CvPlayer::DoTurnReset()
 {
@@ -927,6 +954,7 @@ bool CvPlayer::DoTurnReset()
 			CvCity* pCity = getCity(m_aTurnResetCities[iI].iCityID);
 			if(pCity != NULL)
 			{
+				RemoveTurnResetCityVisuals(pCity);
 				pCity->kill();
 			}
 			ApplyTurnResetCounterDeltas(m_aTurnResetCities[iI].aiCounterDeltas, -1);

@@ -435,6 +435,9 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   cities founded, first city, the "free X in your first N cities" counts, Great General/Admiral totals. Units
   created during the founding are removed on reset: Honor's opener gives each city founded by turn 80 a building
   with a free Great General (`Exploration1_Colonialism.lua`), which would otherwise repeat on every re-found.
+  The city is taken off the map with `RemoveTurnResetCityVisuals` before `CvCity::kill`: kill() alone removes it
+  from the game but never tells the engine, so screens kept drawing its model and banner (`CvPlayer::disband` sends
+  the same `GameplayCityDestroyed`).
   Buying a unit or building in the new city (gold or faith) blocks the reset (`TURN_RESET_CITY_PURCHASE`); a tile
   bought there is undone like any other (below).
 - **Tile work** (`CvUnit::build`): progress goes on the tile when the order is given, so the tile (improvement,
