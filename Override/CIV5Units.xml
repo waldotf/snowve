@@ -98710,7 +98710,7 @@ Fruitstrike
 			<DisplayPosition>0</DisplayPosition>
 			<PortraitIndex>0</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>EXPANSION2_WONDER_ATLAS</IconAtlas>
+			<IconAtlas>SHERKAT_NAFT_ATLAS</IconAtlas>
 			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
 			<ArtInfoEraVariation>false</ArtInfoEraVariation>
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
@@ -324533,6 +324533,42 @@ Fruitstrike
 			<Atlas>KHOMEINI_LEADER_ATLAS</Atlas>
 			<IconSize>24</IconSize>
 			<Filename>KhomeiniLeader24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<!-- Sherkat-e Melli-ye Naft-e: gold oil derrick medallion, wonder-icon format (full mip chain, header as nan_madol_iconNN.dds) -->
+		<Row>
+			<Atlas>SHERKAT_NAFT_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>SherkatNaft256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SHERKAT_NAFT_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>SherkatNaft128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SHERKAT_NAFT_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>SherkatNaft80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SHERKAT_NAFT_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>SherkatNaft64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SHERKAT_NAFT_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>SherkatNaft45.dds</Filename>
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
