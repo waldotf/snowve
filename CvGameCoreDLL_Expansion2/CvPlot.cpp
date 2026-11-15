@@ -5252,6 +5252,9 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 					{
 						DoFindCityToLinkResourceTo();
 					}
+
+					// Iran's oil company: the new owner may see this resource before its tech reveals it
+					UpdateResourceRevealInBorders();
 				}
 
 				// update the high water mark for player (if human)
@@ -8407,6 +8410,44 @@ void CvPlot::SetResourceForceReveal(TeamTypes eTeam, bool bValue)
 	CvAssertMsg(eTeam >= 0, "eTeam is expected to be non-negative (invalid Index)");
 	CvAssertMsg(eTeam < MAX_TEAMS, "eTeam is expected to be within maximum bounds (invalid Index)");
 	m_abResourceForceReveal[eTeam] = bValue;
+}
+
+//	--------------------------------------------------------------------------------
+/// Iran's oil company (Buildings.ResourceRevealInBorders): the owner's team sees this tile's resource before
+/// the tech that reveals it, while the owner has a building that reveals that resource in its borders. Only
+/// what is shown changes: the resource is counted and linked to a city once the tech comes, as for anyone.
+/// Once seen it stays seen, like a resource shown by a ruin, even if the tile later changes hands.
+void CvPlot::UpdateResourceRevealInBorders()
+{
+	if(m_eResourceType == NO_RESOURCE || getOwner() == NO_PLAYER)
+	{
+		return;
+	}
+
+	const TeamTypes eTeam = getTeam();
+	if(eTeam == NO_TEAM || IsResourceForceReveal(eTeam))
+	{
+		return;
+	}
+
+	const ResourceTypes eResource = (ResourceTypes)m_eResourceType;
+	CvResourceInfo* pkResourceInfo = GC.getResourceInfo(eResource);
+	if(pkResourceInfo == NULL || GET_TEAM(eTeam).GetTeamTechs()->HasTech((TechTypes)pkResourceInfo->getTechReveal()))
+	{
+		return;
+	}
+
+	if(!GET_PLAYER(getOwner()).IsResourceRevealedInBorders(eResource))
+	{
+		return;
+	}
+
+	SetResourceForceReveal(eTeam, true);
+	updateYield();
+	if(eTeam == GC.getGame().getActiveTeam())
+	{
+		setLayoutDirty(true);
+	}
 }
 
 //	--------------------------------------------------------------------------------

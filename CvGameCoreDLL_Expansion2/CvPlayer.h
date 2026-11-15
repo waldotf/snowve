@@ -217,6 +217,8 @@ public:
 
 	int countCityFeatures(FeatureTypes eFeature) const;
 	int countNumBuildings(BuildingTypes eBuilding) const;
+	bool IsResourceRevealedInBorders(ResourceTypes eResource) const;
+	void DoRevealResourceInBorders(ResourceTypes eResource);
 	//int countNumCitiesConnectedToCapital() const;
 
 	int countCitiesFeatureSurrounded() const;

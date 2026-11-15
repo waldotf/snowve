@@ -380,6 +380,7 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetGoldSpentTraitYield);
 	Method(GetRoadConnectionTraitYield);
 	Method(GetReligionTraitYield);
+	Method(GetCapitalBuildingTraitModifier);
 	Method(ChangeBaseYieldRateFromReligion);
 
 	Method(GetYieldPerPopTimes100);
@@ -3037,6 +3038,13 @@ int CvLuaCity::lGetRoadConnectionTraitYield(lua_State* L)
 int CvLuaCity::lGetReligionTraitYield(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetReligionTraitYield);
+}
+
+//------------------------------------------------------------------------------
+//int GetCapitalBuildingTraitModifier(YieldTypes eYield); percent from the owner's trait for each building in the capital (Iran)
+int CvLuaCity::lGetCapitalBuildingTraitModifier(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetCapitalBuildingTraitModifier);
 }
 
 //------------------------------------------------------------------------------

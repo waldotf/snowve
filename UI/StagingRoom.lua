@@ -2075,7 +2075,7 @@ civilizations = {
 	, "Finland", "France", "Franks"
 	, "Gauls", "Germany", "Golden Horde", "Greece"
 	, "Han", "Hittites", "Hungary", "Huns"
-	, "Inca", "India", "Indonesia", "Ireland", "Iroquois", "Israel", "Italy"
+	, "Inca", "India", "Indonesia", "Iran", "Ireland", "Iroquois", "Israel", "Italy"
 	, "Japan", "Jerusalem"
 	, "Khmer", "Kilwa", "Kongo", "Korea"
 	, "Lithuania"

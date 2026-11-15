@@ -145542,5 +145542,230 @@ The ship has weather'd every rack; the prize we sought is won."
 	<Row Tag="TXT_KEY_SPY_NAME_CROATIA_9">
 		<Text>Ante</Text>
 	</Row>
+
+	<!-- Iran (Ruhollah Khomeini) -->
+
+	<Row Tag="TXT_KEY_CIV_IRAN_DESC">
+		<Text>Islamic Republic of Iran</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_IRAN_SHORT_DESC">
+		<Text>Iran</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_IRAN_ADJECTIVE">
+		<Text>Iranian</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_IRAN_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_IRAN_PEDIA_TEXT_1">
+		<Text>Iran, long known abroad as Persia, has been home to some of the oldest states in the world, from Elam and the Medes to the Achaemenid Empire of Cyrus the Great, which in the sixth century BC ruled from the Indus to the Aegean. After the Parthians and the Sasanians, the Arab conquest of the seventh century brought Islam, and under the Safavids, from 1501, Twelver Shia Islam became the faith of the state, as it remains today. Oil was struck at Masjed Soleyman in 1908, and for over forty years the Anglo-Persian (later Anglo-Iranian) Oil Company held the concession. In 1951 the Majlis, led by Prime Minister Mohammad Mosaddegh, nationalised the industry under the new National Iranian Oil Company, Sherkat-e Melli-ye Naft-e Iran. Mosaddegh was overthrown in a coup backed by Britain and the United States in 1953, and Mohammad Reza Shah ruled with growing power until the revolution of 1978-79 ended the monarchy and made Iran an Islamic Republic under Ayatollah Ruhollah Khomeini. Iraq invaded in 1980, beginning a war that lasted eight years.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_IRAN_DAWN_TEXT">
+		<Text>Ayatollah Khomeini, for twenty-five centuries kings have ruled Iran, from Cyrus the Great to the Shahs of the Pahlavi line. Now the throne stands empty: the Shah has fled, and millions fill the streets of Tehran to welcome you home after fifteen years of exile. The oil beneath the land, the cities of the high plateau and the faith of the people await your guidance. Will you build a republic that can weather the storms ahead?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_KHOMEINI">
+		<Text>Ruhollah Mostafavi Khomeini</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_KHOMEINI_PEDIA_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_KHOMEINI_PEDIA_TEXT_1">
+		<Text>Ruhollah Mostafavi Musavi Khomeini was born in 1902 in the town of Khomeyn, in central Iran, into a family of Shia clerics. He studied in Arak and then in Qom, where he taught law, ethics and philosophy and by the early 1960s was recognised as a marja, one of the senior authorities of Shia jurisprudence. In 1963 he preached against Mohammad Reza Shah's White Revolution and his government; his arrest set off riots, and in 1964 he was exiled, first to Turkey and then to the shrine city of Najaf in Iraq. There he lectured on velayat-e faqih, the guardianship of the jurist: the idea that an Islamic state should be overseen by a senior cleric. Expelled from Iraq in 1978, he moved to Neauphle-le-Chateau near Paris, from where his recorded sermons reached the protests spreading across Iran. The Shah left the country in January 1979, and on 1 February Khomeini returned to Tehran to crowds of millions. After a referendum Iran became an Islamic Republic, and its new constitution made him Supreme Leader. His decade in power saw the seizure of the United States embassy in 1979, the eight-year war with Iraq that followed Saddam Hussein's invasion in 1980, and the suppression of the revolution's rivals at home. He died in Tehran in June 1989.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_KHOMEINI_NAME">
+		<Text>Ruhollah Khomeini</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_KHOMEINI_SUBTITLE">
+		<Text>Supreme Leader of Iran</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADER_KHOMEINI_LIVED">
+		<Text>1902 - 1989 AD</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_IRAN_MAALIM_DESC">
+		<Text>+1% [ICON_PRODUCTION] Production and +1% [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital for each building and National Wonder in it. Units and buildings that require [ICON_RES_URANIUM] Uranium (nuclear weapons, the Nuclear Plant, the Giant Death Robot) take twice as long to build.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_IRAN_MAALIM_SHORT_DESC">
+		<Text>Maālim fī at-Tarīq</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PRODMOD_CAPITAL_BUILDINGS_TRAIT">
+		<Text>[NEWLINE][ICON_BULLET]Buildings in the [ICON_CAPITAL] Capital (Trait): {1_Num}%</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CULTURE_CAPITAL_BUILDINGS_TRAIT">
+		<Text>+{1_Num}% [ICON_CULTURE] from Buildings in the Capital</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SHERKAT_NAFT">
+		<Text>Sherkat-e Melli-ye Naft-e</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SHERKAT_NAFT_HELP">
+		<Text>[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Unique East India Company for Iran. Must have built a Market in all Cities. The cost goes up the more cities there are in the empire. In addition to the effects of the East India Company: provides a free Oil Refinery in every city, and places an [ICON_RES_OIL] Oil resource (1 Oil) on a tile with no resource in each city, those founded or captured later included. [ICON_RES_OIL] Oil in your territory is revealed before Biology.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SHERKAT_NAFT_STRATEGY">
+		<Text>Iran's national oil company turns every city into an oil town. Build it once all your cities have a Market: each city gets a free Oil Refinery and its own Oil tile, so you have Oil for ships, tanks and aircraft long before your rivals, and the Refinery's [ICON_PRODUCTION] Production and [ICON_GOLD] Gold once Biology is in. The cost rises with each city you found, so build it early.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_SHERKAT_NAFT_PEDIA">
+		<Text>The National Iranian Oil Company, Sherkat-e Melli-ye Naft-e Iran, was founded in 1951 when the Majlis, led by Prime Minister Mohammad Mosaddegh, nationalised the oil industry that the Anglo-Iranian Oil Company had run under a British concession since the first strike at Masjed Soleyman in 1908. The crisis that followed ended with the coup of 1953 and a consortium of foreign companies operating the fields on the company's behalf, but after the revolution of 1979 it took over the whole industry. It has remained one of the largest oil companies in the world and the source of most of the Iranian state's income.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_SHAHED_DRONE">
+		<Text>Shahed Drone</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_SHAHED_DRONE_HELP">
+		<Text>Unique Guided Missile for Iran. Can only be purchased, for 600 [ICON_GOLD] Gold. Single use, with a range of 6; can be stationed in cities or carried by gunpowder units (one per unit). 70 [ICON_RANGE_STRENGTH] Ranged Strength, reduced by 5 for every 2 tiles to its target. Can be intercepted, but takes 75% less damage from interception. +100% against cities and +50% against gunpowder units. Cannot gain promotions.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_SHAHED_DRONE_STRATEGY">
+		<Text>The Shahed Drone is a cheap, single-use strike that cannot be built, only bought. Keep a few in your cities or riding with your infantry, which can carry one each, and send them at enemy cities and gunpowder units close by: every 2 tiles of distance costs it 5 strength, so it hits hardest at short range. Enemy interceptors can still shoot it down, but do far less damage to it than to other aircraft.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_SHAHED_DRONE_PEDIA">
+		<Text>The Shahed family of drones was developed in Iran by the HESA aircraft company in the 2010s. The Shahed 136, the best known, is a small delta-winged loitering munition with a piston engine and a warhead in its nose, launched from a rack on a truck in salvos and flying a pre-set course to its target, where it dives in and explodes. Cheap to build and hard to stop in numbers, drones of this kind became one of the defining weapons of the wars of the 2020s.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_SHAHED_LAUNCHER">
+		<Text>Drone Launcher</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_SHAHED_LAUNCHER_HELP">
+		<Text>Can carry 1 Shahed Drone.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_SHAHED_DRONE">
+		<Text>Shahed</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_SHAHED_DRONE_HELP">
+		<Text>Takes 75% less damage from interception. +100% [ICON_RANGE_STRENGTH] Ranged Strength against cities and +50% against gunpowder units. Loses 5 [ICON_RANGE_STRENGTH] Ranged Strength for every 2 tiles to its target.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPECIALUNIT_SHAHED">
+		<Text>Drone</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_0">
+		<Text>Tehran</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_1">
+		<Text>Qom</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_2">
+		<Text>Mashhad</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_3">
+		<Text>Isfahan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_4">
+		<Text>Tabriz</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_5">
+		<Text>Shiraz</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_6">
+		<Text>Ahvaz</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_7">
+		<Text>Kermanshah</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_8">
+		<Text>Karaj</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_9">
+		<Text>Rasht</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_10">
+		<Text>Kerman</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_11">
+		<Text>Hamadan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_12">
+		<Text>Yazd</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_13">
+		<Text>Ardabil</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_14">
+		<Text>Bandar Abbas</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_15">
+		<Text>Arak</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_16">
+		<Text>Urmia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_17">
+		<Text>Zanjan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_18">
+		<Text>Sanandaj</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_19">
+		<Text>Qazvin</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_20">
+		<Text>Khorramabad</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_21">
+		<Text>Gorgan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_22">
+		<Text>Sari</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_23">
+		<Text>Bushehr</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_24">
+		<Text>Birjand</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_25">
+		<Text>Zahedan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_26">
+		<Text>Abadan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_27">
+		<Text>Dezful</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_28">
+		<Text>Kashan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_29">
+		<Text>Bojnurd</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_30">
+		<Text>Semnan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_31">
+		<Text>Ilam</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_32">
+		<Text>Yasuj</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_33">
+		<Text>Shahrekord</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_IRAN_34">
+		<Text>Khomeyn</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_0">
+		<Text>Ali</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_1">
+		<Text>Hossein</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_2">
+		<Text>Reza</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_3">
+		<Text>Mehdi</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_4">
+		<Text>Mohsen</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_5">
+		<Text>Zahra</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_6">
+		<Text>Fatemeh</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_7">
+		<Text>Maryam</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_8">
+		<Text>Hassan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_IRAN_9">
+		<Text>Morteza</Text>
+	</Row>
 	</Language_en_US>
 </GameData>

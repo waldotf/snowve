@@ -651,6 +651,15 @@ function GetCultureTooltip(pCity)
 			strCultureToolTip = strCultureToolTip .. "[ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_CULTURE_CITY_MOD", iAmount);
 		end
 		
+		-- Snowve: Iran's percent per building and National Wonder in the capital
+		if (pCity.GetCapitalBuildingTraitModifier) then
+			iAmount = pCity:GetCapitalBuildingTraitModifier(YieldTypes.YIELD_CULTURE);
+			if (iAmount ~= 0) then
+				strCultureToolTip = strCultureToolTip .. "[NEWLINE][NEWLINE]";
+				strCultureToolTip = strCultureToolTip .. "[ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_CULTURE_CAPITAL_BUILDINGS_TRAIT", iAmount);
+			end
+		end
+		
 		-- Culture Wonders modifier
 		if (pCity:GetNumWorldWonders() > 0) then
 			iAmount = Players[pCity:GetOwner()]:GetCultureWonderMultiplier();

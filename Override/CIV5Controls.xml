@@ -5220,6 +5220,9 @@
 		<Column name="NumInterceptionChange" type="integer" default="0" />
 		<Column name="EvasionChange" type="integer" default="0" />
 		<Column name="CargoChange" type="integer" default="0" />
+		<!-- Snowve: the only SpecialUnits type a unit with this promotion carries, for a unit whose own row names no
+		     SpecialCargo (Iran's gunpowder units carry Shahed Drones; CvUnit::specialCargo) -->
+		<Column name="SpecialCargo" type="text" default="NULL" />
 		<Column name="EnemyHealChange" type="integer" default="0" />
 		<Column name="NeutralHealChange" type="integer" default="0" />
 		<Column name="FriendlyHealChange" type="integer" default="0" />
@@ -44727,6 +44730,36 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_CHAMPLAIN</PediaEntry>
 			<StandingPlotBuyCostDiscount>50</StandingPlotBuyCostDiscount>
+			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
+		<!-- Iran's gunpowder units (Trait_FreePromotionUnitCombats): each can carry one Shahed Drone, and nothing else.
+		     Needs SpecialCargo in the DLL (CvUnit::specialCargo). -->
+		<Row>
+			<ID>324</ID>
+			<Type>PROMOTION_SHAHED_LAUNCHER</Type>
+			<Description>TXT_KEY_PROMOTION_SHAHED_LAUNCHER</Description>
+			<Help>TXT_KEY_PROMOTION_SHAHED_LAUNCHER_HELP</Help>
+			<PortraitIndex>58</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_SHAHED_LAUNCHER</PediaEntry>
+			<CargoChange>1</CargoChange>
+			<SpecialCargo>SPECIALUNIT_SHAHED</SpecialCargo>
+			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
+		<!-- Shahed Drone (Unit_FreePromotions): 75% less damage from interception, +100% against cities, and +50% against
+		     gunpowder units (UnitPromotions_UnitCombatMods). Its strength loss with distance is a Units column. -->
+		<Row>
+			<ID>325</ID>
+			<Type>PROMOTION_SHAHED_DRONE</Type>
+			<Description>TXT_KEY_PROMOTION_SHAHED_DRONE</Description>
+			<Help>TXT_KEY_PROMOTION_SHAHED_DRONE_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_SHAHED_DRONE</PediaEntry>
+			<InterceptionDefenseDamageModifier>-75</InterceptionDefenseDamageModifier>
+			<CityAttack>100</CityAttack>
 			<CannotBeChosen>true</CannotBeChosen>
 		</Row>
 	</UnitPromotions>

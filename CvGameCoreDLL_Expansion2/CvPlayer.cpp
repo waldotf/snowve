@@ -5602,6 +5602,44 @@ int CvPlayer::countNumBuildings(BuildingTypes eBuilding) const
 }
 
 //	--------------------------------------------------------------------------------
+/// Do we have a building that shows us eResource in our own territory before its tech? (Iran's oil company,
+/// Buildings.ResourceRevealInBorders). Asked when a tile with an unrevealed resource joins our territory.
+bool CvPlayer::IsResourceRevealedInBorders(ResourceTypes eResource) const
+{
+	if(eResource == NO_RESOURCE)
+	{
+		return false;
+	}
+
+	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
+		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+		if(pkBuildingInfo != NULL && pkBuildingInfo->GetResourceRevealInBorders() == eResource && countNumBuildings(eBuilding) > 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+//	--------------------------------------------------------------------------------
+/// Show eResource on every tile we own (Iran's oil company, when it is built); see CvPlot::UpdateResourceRevealInBorders
+void CvPlayer::DoRevealResourceInBorders(ResourceTypes eResource)
+{
+	const int iNumPlots = GC.getMap().numPlots();
+	for(int iPlotLoop = 0; iPlotLoop < iNumPlots; iPlotLoop++)
+	{
+		CvPlot* pLoopPlot = GC.getMap().plotByIndexUnchecked(iPlotLoop);
+		if(pLoopPlot->getOwner() == GetID() && pLoopPlot->getResourceType() == eResource)
+		{
+			pLoopPlot->UpdateResourceRevealInBorders();
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
 /// How many cities in the empire surrounded by features?
 int CvPlayer::countCitiesFeatureSurrounded() const
 {
@@ -8267,6 +8305,21 @@ int CvPlayer::getProductionNeeded(UnitTypes eUnit) const
 	iProductionNeeded *= (100 + pkUnitEntry->GetFinalProductionCostModifier());
 	iProductionNeeded /= 100;
 
+	// Iran: units that need a resource the trait names cost more (Uranium: +100%, twice as long to build)
+	int iResourceCostModifier = 0;
+	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
+	{
+		if(pkUnitEntry->GetResourceQuantityRequirement(iResourceLoop) > 0)
+		{
+			iResourceCostModifier += GetPlayerTraits()->GetResourceProductionCostModifier((ResourceTypes)iResourceLoop);
+		}
+	}
+	if(iResourceCostModifier != 0)
+	{
+		iProductionNeeded *= (100 + iResourceCostModifier);
+		iProductionNeeded /= 100;
+	}
+
 	return std::max(1, iProductionNeeded);
 }
 
@@ -8365,6 +8418,21 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 		}
 
 		iProductionNeeded *= std::max(0, ((GC.getGame().getHandicapInfo().getAIPerEraModifier() * GetCurrentEra()) + 100));
+		iProductionNeeded /= 100;
+	}
+
+	// Iran: buildings that need a resource the trait names cost more (Uranium: +100%, twice as long to build)
+	int iResourceCostModifier = 0;
+	for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
+	{
+		if(pkBuildingInfo->GetResourceQuantityRequirement(iResourceLoop) > 0)
+		{
+			iResourceCostModifier += GetPlayerTraits()->GetResourceProductionCostModifier((ResourceTypes)iResourceLoop);
+		}
+	}
+	if(iResourceCostModifier != 0)
+	{
+		iProductionNeeded *= (100 + iResourceCostModifier);
 		iProductionNeeded /= 100;
 	}
 

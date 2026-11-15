@@ -18,6 +18,9 @@ CvUnitEntry::CvUnitEntry(void) :
 	m_iFaithCost(0),
 	m_bRequiresFaithPurchaseEnabled(false),
 	m_bPurchaseOnly(false),
+	m_iGoldPurchaseCost(0),
+	m_iRangedCombatLossPerStep(0),
+	m_iRangedCombatLossStepTiles(0),
 	m_bMoveAfterPurchase(false),
 	m_iHurryCostModifier(0),
 	m_iAdvancedStartCost(0),
@@ -163,6 +166,9 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	m_iFaithCost = kResults.GetInt("FaithCost");
 	m_bRequiresFaithPurchaseEnabled = kResults.GetBool("RequiresFaithPurchaseEnabled");
 	m_bPurchaseOnly = kResults.GetBool("PurchaseOnly");
+	m_iGoldPurchaseCost = kResults.GetInt("GoldPurchaseCost");
+	m_iRangedCombatLossPerStep = kResults.GetInt("RangedCombatLossPerStep");
+	m_iRangedCombatLossStepTiles = kResults.GetInt("RangedCombatLossStepTiles");
 	m_bMoveAfterPurchase = kResults.GetBool("MoveAfterPurchase");
 	m_iHurryCostModifier = kResults.GetInt("HurryCostModifier");
 	m_iAdvancedStartCost = kResults.GetInt("AdvancedStartCost");
@@ -486,6 +492,24 @@ bool CvUnitEntry::IsRequiresFaithPurchaseEnabled() const
 bool CvUnitEntry::IsPurchaseOnly() const
 {
 	return m_bPurchaseOnly;
+}
+
+/// Gold price before purchase modifiers, in place of the one worked out from Cost (0 = from Cost; Iran's Shahed Drone)
+int CvUnitEntry::GetGoldPurchaseCost() const
+{
+	return m_iGoldPurchaseCost;
+}
+
+/// Ranged Combat Strength lost per RangedCombatLossStepTiles tiles between the unit and its target (Shahed Drone)
+int CvUnitEntry::GetRangedCombatLossPerStep() const
+{
+	return m_iRangedCombatLossPerStep;
+}
+
+/// Tiles of distance per step of RangedCombatLossPerStep (0 = no loss)
+int CvUnitEntry::GetRangedCombatLossStepTiles() const
+{
+	return m_iRangedCombatLossStepTiles;
 }
 
 /// Do we need to purchase this unit (i.e. can't be built)?

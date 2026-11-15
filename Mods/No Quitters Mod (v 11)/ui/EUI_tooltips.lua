@@ -2214,6 +2214,8 @@ local function getCultureTooltip( city )
 
 	-- Empire Culture modifier
 	tips:insertLocalizedBulletIfNonZero( "TXT_KEY_CULTURE_PLAYER_MOD", cityOwner and cityOwner:GetCultureCityModifier() or 0 )
+	-- Snowve: Iran's percent per building and National Wonder in the capital
+	tips:insertLocalizedBulletIfNonZero( "TXT_KEY_CULTURE_CAPITAL_BUILDINGS_TRAIT", city.GetCapitalBuildingTraitModifier and city:GetCapitalBuildingTraitModifier( YieldTypes.YIELD_CULTURE ) or 0 )
 
 	if civ5_mode then
 		-- City Culture modifier

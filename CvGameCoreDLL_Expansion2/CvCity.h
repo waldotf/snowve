@@ -395,6 +395,9 @@ public:
 	void UpdateBorderFlags();
 	int GetRoadConnectionTraitYield(YieldTypes eIndex) const;
 	int GetReligionTraitYield(YieldTypes eIndex) const;
+	int GetCapitalBuildingTraitModifier(YieldTypes eIndex) const;
+	void SpawnResource(ResourceTypes eResource);
+	int GetNumCapitalTraitBuildings() const;
 	int GetNumRoadConnectedCities() const;
 	void UpdateRoadConnectedCities();
 
@@ -989,6 +992,9 @@ protected:
 	// m_aiBaseYieldRateFromBuildings; they are taken out again when the last such building goes.
 	int m_aiYieldPerGrowth[NUM_YIELD_TYPES];
 	int m_aiYieldFromGrowth[NUM_YIELD_TYPES];
+	// Buildings that count for Iran's trait (GetNumCapitalTraitBuildings); -1 = not counted yet. Not saved:
+	// worked out again from the buildings on first use, and reset by processBuilding whenever one changes.
+	mutable int m_iNumCapitalTraitBuildings;
 	FAutoVariable<bool, CvCity> m_bEverCapital;
 	FAutoVariable<bool, CvCity> m_bIndustrialRouteToCapital;
 	FAutoVariable<bool, CvCity> m_bFeatureSurrounded;

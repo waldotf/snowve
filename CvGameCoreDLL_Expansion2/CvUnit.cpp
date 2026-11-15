@@ -11644,6 +11644,20 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 		return 0;
 	}
 
+	// Shahed Drone: base strength lost with the distance from where it is to the target it strikes
+	// (Units.RangedCombatLossPerStep per Units.RangedCombatLossStepTiles tiles, rounded down: 70 -> 65 at 2 or 3
+	// tiles, 55 at 6). Only for its own strike; interception works out the attacker's strength without a target.
+	if(bAttacking && bForRangedAttack && m_pUnitInfo->GetRangedCombatLossStepTiles() > 0)
+	{
+		const CvPlot* pTargetPlot = (pOtherUnit != NULL) ? pOtherUnit->plot() : ((pCity != NULL) ? pCity->plot() : NULL);
+		if(pTargetPlot != NULL)
+		{
+			const int iDistance = plotDistance(getX(), getY(), pTargetPlot->getX(), pTargetPlot->getY());
+			iStr -= (iDistance / m_pUnitInfo->GetRangedCombatLossStepTiles()) * m_pUnitInfo->GetRangedCombatLossPerStep();
+			iStr = std::max(1, iStr);
+		}
+	}
+
 	// Extra combat percent
 	iModifier = getExtraCombatPercent();
 
@@ -13723,7 +13737,24 @@ int CvUnit::domainModifier(DomainTypes eDomain) const
 SpecialUnitTypes CvUnit::specialCargo() const
 {
 	VALIDATE_OBJECT
-	return ((SpecialUnitTypes)(m_pUnitInfo->GetSpecialCargo()));
+	const SpecialUnitTypes eCargo = (SpecialUnitTypes)(m_pUnitInfo->GetSpecialCargo());
+
+	// A promotion can name the cargo of a unit whose own row names none (UnitPromotions.SpecialCargo: Iran's
+	// gunpowder units carry Shahed Drones). Only units with cargo space look, so most units never loop.
+	if(eCargo == NO_SPECIALUNIT && cargoSpace() > 0)
+	{
+		for(int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+		{
+			const PromotionTypes ePromotion = static_cast<PromotionTypes>(iI);
+			CvPromotionEntry* pkPromotionInfo = GC.getPromotionInfo(ePromotion);
+			if(pkPromotionInfo != NULL && pkPromotionInfo->GetSpecialCargo() != NO_SPECIALUNIT && isHasPromotion(ePromotion))
+			{
+				return pkPromotionInfo->GetSpecialCargo();
+			}
+		}
+	}
+
+	return eCargo;
 }
 
 

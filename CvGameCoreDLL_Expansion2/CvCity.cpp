@@ -586,6 +586,17 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 		}
 	}
 
+	// Iran's oil company: a city founded or taken after it was built gets its resource too
+	for(iI = 0; iI < iNumBuildingInfos; iI++)
+	{
+		CvBuildingEntry* pkSpawnBuildingInfo = GC.getBuildingInfo((BuildingTypes)iI);
+		if(pkSpawnBuildingInfo != NULL && pkSpawnBuildingInfo->GetResourceSpawnAllCities() != NO_RESOURCE &&
+		   owningPlayer.countNumBuildings((BuildingTypes)iI) > 0)
+		{
+			SpawnResource(pkSpawnBuildingInfo->GetResourceSpawnAllCities());
+		}
+	}
+
 	GC.getMap().getArea(pPlot->getArea())->changeCitiesPerPlayer(getOwner(), 1);
 
 	GET_TEAM(getTeam()).changeNumCities(1);
@@ -951,6 +962,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		m_aiYieldPerGrowth[iYield] = 0;
 		m_aiYieldFromGrowth[iYield] = 0;
 	}
+	m_iNumCapitalTraitBuildings = -1;
 	m_aiAutoPromotions.clear();
 	m_bEverCapital = false;
 	m_bIndustrialRouteToCapital = false;
@@ -5004,7 +5016,23 @@ int CvCity::GetPurchaseCost(UnitTypes eUnit)
 		return -1;
 	}
 
-	int iCost = GetPurchaseCostFromProduction(getProductionNeeded(eUnit));
+	int iCost = 0;
+	if(pkUnitInfo->GetGoldPurchaseCost() > 0)
+	{
+		// A set price (Iran's Shahed Drone): the gold-purchase modifiers (Hurry, below the unit's own and the
+		// player's unit purchase modifier) still apply, but not the price curve from Production or game speed
+		iCost = pkUnitInfo->GetGoldPurchaseCost();
+		HurryTypes eHurry = (HurryTypes) GC.getInfoTypeForString("HURRY_GOLD");
+		if(eHurry != NO_HURRY)
+		{
+			iCost *= (100 + GET_PLAYER(getOwner()).getHurryModifier(eHurry));
+			iCost /= 100;
+		}
+	}
+	else
+	{
+		iCost = GetPurchaseCostFromProduction(getProductionNeeded(eUnit));
+	}
 	iCost *= (100 + iModifier);
 	iCost /= 100;
 
@@ -6269,9 +6297,70 @@ void CvCity::processResource(ResourceTypes eResource, int iChange)
 
 
 //	--------------------------------------------------------------------------------
+/// Place eResource (quantity 1) on the first tile of this city, in ring order, that its owner owns and that is
+/// land, not mountain or snow, has no resource, and has no feature other than forest or jungle; then notify the
+/// owner. Nothing happens if no tile qualifies. Used by Buildings.ResourceSpawn (Mongolia's Horses, India's
+/// Cattle, Nubia's Iron) and Buildings.ResourceSpawnAllCities (Iran's Oil).
+void CvCity::SpawnResource(ResourceTypes eResource)
+{
+	VALIDATE_OBJECT
+	if(eResource == NO_RESOURCE)
+	{
+		return;
+	}
+
+	bool bPlotFound = false;
+	CvPlot* pLoopPlot;
+	// didn't actually need both of these variables, bad Ashwin
+	int iValidPlot = 0;
+	int iCityPlotLoop = 0;
+	while (bPlotFound == false && iCityPlotLoop < NUM_CITY_PLOTS-1)
+	{
+		iCityPlotLoop++;
+		pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
+
+		if(pLoopPlot != NULL &&
+			// check the tile has the same owner as the city, that the tile is not water, mountain, or resource tile
+			pLoopPlot->getOwner() == getOwner() && !pLoopPlot->isWater() && !pLoopPlot->isMountain() && (pLoopPlot->getResourceType() == NO_RESOURCE) &&
+			// check the tile is not a snow tile
+			pLoopPlot->getTerrainType() != TERRAIN_SNOW &&
+			// chek the feature type is either no feature, forest, or jungle
+			(pLoopPlot->getFeatureType() == NO_FEATURE || pLoopPlot->getFeatureType() == FEATURE_FOREST || pLoopPlot->getFeatureType() == FEATURE_JUNGLE))
+		{
+			bPlotFound = true;
+			iValidPlot = iCityPlotLoop;
+		}
+	}
+
+	if(bPlotFound)
+	{
+		CvPlot* pPlot = GetCityCitizens()->GetCityPlotFromIndex(iValidPlot);
+
+		pPlot->setResourceType(eResource, 1);
+		// Iran's oil company: shown to the owner at once if it reveals this resource in its borders
+		pPlot->UpdateResourceRevealInBorders();
+		const char* resourceName = "";
+		int resourceID;
+		resourceName = GC.getResourceInfo(eResource)->GetTextKey();
+		resourceID = eResource;
+		// --- notification ---
+		Localization::String localizedText;
+		CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
+		if(pNotifications)
+		{
+			localizedText = Localization::Lookup("TXT_KEY_RESOURCE_FOUND");
+			localizedText << resourceName << getNameKey();
+			pNotifications->Add(NOTIFICATION_DISCOVERED_BONUS_RESOURCE, localizedText.toUTF8(), localizedText.toUTF8(), pPlot->getX(), pPlot->getY(), resourceID);
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
 void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, bool bObsolete, bool /*bApplyingAllCitiesBonus*/)
 {
 	VALIDATE_OBJECT
+
+	m_iNumCapitalTraitBuildings = -1;	// the building count has already changed: count again on next use
 
 	CvBuildingEntry* pBuildingInfo = GC.getBuildingInfo(eBuilding);
 
@@ -6302,50 +6391,23 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 
 			if (pBuildingInfo->IsResourceSpawn())
 			{
-				bool bPlotFound = false;
-				CvPlot* pLoopPlot;
-				// didn't actually need both of these variables, bad Ashwin
-				int iValidPlot = 0;
-				int iCityPlotLoop = 0;
-				while (bPlotFound == false && iCityPlotLoop < NUM_CITY_PLOTS-1)
+				SpawnResource(pBuildingInfo->GetResourceToSpawn());
+			}
+
+			// Iran's oil company: a resource in each of the owner's cities (later ones get it in init), then the
+			// owner sees that resource in its own territory before the tech that reveals it
+			const ResourceTypes eSpawnAllCities = pBuildingInfo->GetResourceSpawnAllCities();
+			if (eSpawnAllCities != NO_RESOURCE)
+			{
+				int iSpawnLoop;
+				for(CvCity* pSpawnCity = owningPlayer.firstCity(&iSpawnLoop); pSpawnCity != NULL; pSpawnCity = owningPlayer.nextCity(&iSpawnLoop))
 				{
-					iCityPlotLoop++;
-					pLoopPlot = plotCity(getX(), getY(), iCityPlotLoop);
-
-					if(pLoopPlot != NULL &&
-						// check the tile has the same owner as the city, that the tile is not water, mountain, or resource tile
-						pLoopPlot->getOwner() == getOwner() && !pLoopPlot->isWater() && !pLoopPlot->isMountain() && (pLoopPlot->getResourceType() == NO_RESOURCE) &&
-						// check the tile is not a snow tile
-						pLoopPlot->getTerrainType() != TERRAIN_SNOW &&
-						// chek the feature type is either no feature, forest, or jungle
-						(pLoopPlot->getFeatureType() == NO_FEATURE || pLoopPlot->getFeatureType() == FEATURE_FOREST || pLoopPlot->getFeatureType() == FEATURE_JUNGLE))
-					{
-						bPlotFound = true;
-						iValidPlot = iCityPlotLoop;
-					}
+					pSpawnCity->SpawnResource(eSpawnAllCities);
 				}
-
-				if(bPlotFound)
-				{
-					CvPlot* pPlot = GetCityCitizens()->GetCityPlotFromIndex(iValidPlot);
-
-
-					ResourceTypes eResource = pBuildingInfo->GetResourceToSpawn();
-					pPlot->setResourceType(eResource, 1);
-					const char* resourceName = "";
-					int resourceID;
-					resourceName = GC.getResourceInfo(eResource)->GetTextKey();
-					resourceID = eResource;
-					// --- notification ---
-					Localization::String localizedText;
-					CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
-					if(pNotifications)
-					{
-						localizedText = Localization::Lookup("TXT_KEY_RESOURCE_FOUND");
-						localizedText << resourceName << getNameKey();
-						pNotifications->Add(NOTIFICATION_DISCOVERED_BONUS_RESOURCE, localizedText.toUTF8(), localizedText.toUTF8(), pPlot->getX(), pPlot->getY(), resourceID);
-					}
-				}
+			}
+			if (pBuildingInfo->GetResourceRevealInBorders() != NO_RESOURCE)
+			{
+				owningPlayer.DoRevealResourceInBorders(pBuildingInfo->GetResourceRevealInBorders());
 			}
 
 			// Free Units
@@ -8707,6 +8769,8 @@ int CvCity::getJONSCultureModifier() const
 	iModifier += getCultureRateModifier();
 	// Player modifier
 	iModifier += GET_PLAYER(getOwner()).GetJONSCultureCityModifier();
+	// Iran: a percent per building and National Wonder in the capital
+	iModifier += GetCapitalBuildingTraitModifier(YIELD_CULTURE);
 
 	// Wonder here?
 	if(getNumWorldWonders() > 0)
@@ -9255,6 +9319,77 @@ int CvCity::GetReligionTraitYield(YieldTypes eIndex) const
 	}
 
 	return iYield;
+}
+
+//	--------------------------------------------------------------------------------
+/// Percent the owner's trait adds to this city's yield for each building and National Wonder in it, while
+/// it is the capital (Iran). Production goes through getBaseYieldRateModifier, Culture through
+/// getJONSCultureModifier.
+int CvCity::GetCapitalBuildingTraitModifier(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	if(!isCapital())
+	{
+		return 0;
+	}
+
+	const int iPerBuilding = GET_PLAYER(getOwner()).GetPlayerTraits()->GetCapitalBuildingYieldModifier(eIndex);
+	if(iPerBuilding == 0)
+	{
+		return 0;
+	}
+
+	return iPerBuilding * GetNumCapitalTraitBuildings();
+}
+
+//	--------------------------------------------------------------------------------
+/// How many buildings count for Iran's trait: ordinary buildings that are built with Production or bought
+/// with Faith (Cost or FaithCost above 0), plus National Wonders (classes marked CountsAsNationalWonder,
+/// as for the Happiness-per-National-Wonder policies). World Wonders, the Palace, the guilds and the hidden
+/// trait/policy helper buildings (Cost -1, left out of the Civilopedia for the same reason) don't count.
+/// Free buildings count like built ones. Cached until the next processBuilding.
+int CvCity::GetNumCapitalTraitBuildings() const
+{
+	VALIDATE_OBJECT
+	if(m_iNumCapitalTraitBuildings >= 0)
+	{
+		return m_iNumCapitalTraitBuildings;
+	}
+
+	int iCount = 0;
+	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
+		if(m_pCityBuildings->GetNumBuilding(eBuilding) <= 0)
+		{
+			continue;
+		}
+
+		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+		if(pkBuildingInfo == NULL)
+		{
+			continue;
+		}
+
+		CvBuildingClassInfo* pkClassInfo = GC.getBuildingClassInfo((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType());
+		if(pkClassInfo == NULL)
+		{
+			continue;
+		}
+
+		if(pkClassInfo->isCountsAsNationalWonder())
+		{
+			iCount++;
+		}
+		else if(!isWorldWonderClass(*pkClassInfo) && !isNationalWonderClass(*pkClassInfo) &&
+		        (pkBuildingInfo->GetProductionCost() > 0 || pkBuildingInfo->GetFaithCost() > 0))
+		{
+			iCount++;
+		}
+	}
+
+	m_iNumCapitalTraitBuildings = iCount;
+	return iCount;
 }
 
 int CvCity::GetNumRoadConnectedCities() const
@@ -11133,6 +11268,12 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 		if(toolTipSink)
 			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_YIELD_CAPITAL", iTempMod);
 	}
+
+	// Iran: a percent per building and National Wonder in the capital (Culture is in getJONSCultureModifier)
+	iTempMod = (eIndex == YIELD_CULTURE) ? 0 : GetCapitalBuildingTraitModifier(eIndex);
+	iModifier += iTempMod;
+	if(toolTipSink)
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_CAPITAL_BUILDINGS_TRAIT", iTempMod);
 
 	// Golden Age Yield Modifier
 	if(GET_PLAYER(getOwner()).isGoldenAge())

@@ -144,6 +144,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_paiRoadConnectedCityYieldChange(NULL),
 	m_paiYieldFromKillsNearBorders(NULL),
 	m_paiYieldChangeInCitiesWithReligion(NULL),
+	m_paiCapitalBuildingYieldModifier(NULL),
 	m_paiYieldChangeLuxuryResources(NULL), // NQMP GJS - New Netherlands UA
 	m_paiYieldChangeNaturalWonder(NULL),
 	m_paiYieldChangePerTradePartner(NULL),
@@ -151,6 +152,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_paiYieldModifier(NULL),
 	m_piStrategicResourceQuantityModifier(NULL),
 	m_piResourceQuantityModifiers(NULL),
+	m_piResourceProductionCostModifiers(NULL),
 	m_paiYieldChangePerImportedLuxury(NULL),
 	m_paiYieldChangePerExportedLuxury(NULL),
 	m_ppiImprovementYieldChanges(NULL),
@@ -918,6 +920,12 @@ int CvTraitEntry::GetYieldChangeInCitiesWithReligion(int i) const
 	return m_paiYieldChangeInCitiesWithReligion ? m_paiYieldChangeInCitiesWithReligion[i] : 0;
 }
 
+/// Accessor: percent added to the capital's yield for each building in it (Iran)
+int CvTraitEntry::GetCapitalBuildingYieldModifier(int i) const
+{
+	return m_paiCapitalBuildingYieldModifier ? m_paiCapitalBuildingYieldModifier[i] : 0;
+}
+
 int CvTraitEntry::GetYieldChangeStrategicResources(int i) const
 {
 	return m_paiYieldChangeStrategicResources ? m_paiYieldChangeStrategicResources[i] : -1;
@@ -967,6 +975,14 @@ int CvTraitEntry::GetResourceQuantityModifier(int i) const
 	CvAssertMsg(i < GC.getNumResourceInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_piResourceQuantityModifiers ? m_piResourceQuantityModifiers[i] : -1;
+}
+
+/// Accessor: percent added to the Production cost of units and buildings that need this resource (Iran: Uranium)
+int CvTraitEntry::GetResourceProductionCostModifier(int i) const
+{
+	CvAssertMsg(i < GC.getNumResourceInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piResourceProductionCostModifiers ? m_piResourceProductionCostModifiers[i] : 0;
 }
 
 /// Accessor:: Yields from imported luxuries
@@ -1317,6 +1333,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	kUtility.SetYields(m_paiRoadConnectedCityYieldChange, "Trait_RoadConnectedCityYieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldFromKillsNearBorders, "Trait_YieldFromKillsNearBorders", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeInCitiesWithReligion, "Trait_YieldChangesInCitiesWithReligion", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiCapitalBuildingYieldModifier, "Trait_CapitalBuildingYieldModifiers", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeLuxuryResources, "Trait_YieldChangesLuxuryResources", "TraitType", szTraitType); // NQMP GJS - New Netherlands UA
 	kUtility.SetYields(m_paiYieldChangeNaturalWonder, "Trait_YieldChangesNaturalWonder", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangePerTradePartner, "Trait_YieldChangesPerTradePartner", "TraitType", szTraitType);
@@ -1377,6 +1394,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 		std::multimap<int,int>(m_FreePromotionUnitCombats).swap(m_FreePromotionUnitCombats);
 
 		kUtility.PopulateArrayByValue(m_piResourceQuantityModifiers, "Resources", "Trait_ResourceQuantityModifiers", "ResourceType", "TraitType", szTraitType, "ResourceQuantityModifier");
+		kUtility.PopulateArrayByValue(m_piResourceProductionCostModifiers, "Resources", "Trait_ResourceProductionCostModifiers", "ResourceType", "TraitType", szTraitType, "Modifier");
 	}
 
 	//Populate m_MovesChangeUnitCombats
@@ -1856,6 +1874,7 @@ void CvPlayerTraits::InitPlayerTraits()
 				m_iRoadConnectedCityYieldChange[iYield] = trait->GetRoadConnectedCityYieldChange(iYield);
 				m_iYieldFromKillsNearBorders[iYield] = trait->GetYieldFromKillsNearBorders(iYield);
 				m_iYieldChangeInCitiesWithReligion[iYield] = trait->GetYieldChangeInCitiesWithReligion(iYield);
+				m_iCapitalBuildingYieldModifier[iYield] = trait->GetCapitalBuildingYieldModifier(iYield);
 				m_iYieldChangeLuxuryResources[iYield] = trait->GetYieldChangeLuxuryResources(iYield); // NQMP GJS - New Netherlands UA
 				m_iYieldChangeNaturalWonder[iYield] = trait->GetYieldChangeNaturalWonder(iYield);
 				m_iYieldChangePerTradePartner[iYield] = trait->GetYieldChangePerTradePartner(iYield);
@@ -2145,6 +2164,7 @@ void CvPlayerTraits::Reset()
 		m_iRoadConnectedCityYieldChange[iYield] = 0;
 		m_iYieldFromKillsNearBorders[iYield] = 0;
 		m_iYieldChangeInCitiesWithReligion[iYield] = 0;
+		m_iCapitalBuildingYieldModifier[iYield] = 0;
 		m_iYieldChangeLuxuryResources[iYield] = 0; // NQMP GJS - New Netherlands UA
 		m_iYieldChangeNaturalWonder[iYield] = 0;
 		m_iYieldChangePerTradePartner[iYield] = 0;
@@ -2445,6 +2465,23 @@ BuildingTypes CvPlayerTraits::GetFreeCapitalBuildingOnReligion() const
 	}
 
 	return NO_BUILDING;
+}
+
+/// Percent added to the Production cost of a unit or building that needs eResource (Iran: Uranium, +100%,
+/// so nukes, the Nuclear Plant and the Mech take twice as long). Read from the traits each time, not saved.
+int CvPlayerTraits::GetResourceProductionCostModifier(ResourceTypes eResource) const
+{
+	int iModifier = 0;
+	for(size_t iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
+	{
+		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
+		{
+			iModifier += pkTraitInfo->GetResourceProductionCostModifier(eResource);
+		}
+	}
+
+	return iModifier;
 }
 
 /// Should unique luxuries appear beneath this tile?
@@ -3481,13 +3518,19 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 		ArrayWrapper<int> kYieldChangeInCitiesWithReligionWrapper(NUM_YIELD_TYPES, m_iYieldChangeInCitiesWithReligion);
 		kStream >> kYieldChangeInCitiesWithReligionWrapper;
 	}
+
+	if (uiVersion >= 27)
+	{
+		ArrayWrapper<int> kCapitalBuildingYieldModifierWrapper(NUM_YIELD_TYPES, m_iCapitalBuildingYieldModifier);
+		kStream >> kCapitalBuildingYieldModifierWrapper;
+	}
 }
 
 /// Serialization write
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-	uint uiVersion = 26;
+	uint uiVersion = 27;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -3674,6 +3717,7 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iRoadConnectedCityYieldChange);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldFromKillsNearBorders);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldChangeInCitiesWithReligion);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iCapitalBuildingYieldModifier);
 }
 
 // PRIVATE METHODS
