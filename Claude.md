@@ -470,6 +470,11 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   `m_bTurnResetReligionUsed` (`TURN_RESET_RELIGION`, saved with the player). Undoing a spread would need the city's
   religion state put back, which also erases another player's spread there this turn, plus the conversion's
   payouts (adoption gold, Croatia's Cathedral, science per other-religion follower); deliberately not done.
+- **Refused** for the rest of the turn after killing a barbarian unit (`CvUnit::kill` with a non-barbarian killer;
+  lethal damage passes the killer) or clearing a barbarian camp (`CvUnit::setXY`): `RecordTurnResetBarbarians` sets
+  `m_bTurnResetBarbarians` (`TURN_RESET_BARBARIANS`, saved with the player; humans only). Kill rewards and camp gold
+  stay, and the unit getting its tile and moves back could collect more. Barbarians only come from Han (see "How
+  snowve games are set up"); ruins, city-state contact and exploration need no block for the same reason.
 - **Refused** for the rest of the turn once a Great Person is used up (planted, bulbed, trade mission, golden age,
   religion, gifted or deleted): `CvUnit::kill` -> `RecordTurnResetUnitKilled` sets `m_bTurnResetGreatPersonUsed`
   (`TURN_RESET_GREAT_PERSON`, saved with the player). A Prophet spreading with charges left isn't used up.

@@ -1332,6 +1332,11 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 
 	// Snowve: a Great Person used up this turn blocks Reset Turn (CvTurnReset.cpp)
 	GET_PLAYER(getOwner()).RecordTurnResetUnitKilled(*this);
+	// ...and so does killing a barbarian, for the player who killed it (lethal damage passes the killer as ePlayer)
+	if(isBarbarian() && ePlayer != NO_PLAYER && ePlayer != BARBARIAN_PLAYER)
+	{
+		GET_PLAYER(ePlayer).RecordTurnResetBarbarians();
+	}
 
 	if (getUnitCombatType() != NO_UNITCOMBAT && ePlayer != NO_PLAYER && ePlayer != BARBARIAN_PLAYER)
 	{
@@ -14509,6 +14514,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 			{
 				if(pNewPlot->getImprovementType() == GC.getBARBARIAN_CAMP_IMPROVEMENT())
 				{
+					kPlayer.RecordTurnResetBarbarians();	// camp gold and the camp itself stay: no Reset Turn
 					// See if we need to remove a temporary dominance zone
 					kPlayer.GetTacticalAI()->DeleteTemporaryZone(pNewPlot);
 

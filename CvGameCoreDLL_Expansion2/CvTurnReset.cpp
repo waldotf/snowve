@@ -31,6 +31,10 @@
 	  the turn. Undoing a spread would mean putting the city's religion state back, which also erases any other
 	  player's spread into that city this turn, and taking back what a conversion paid out (adoption gold, Croatia's
 	  free Cathedral, science per follower of another religion).
+	- CvUnit::kill of a barbarian unit (the killer) and the barbarian camp in CvUnit::setXY ->
+	  RecordTurnResetBarbarians: blocks the reset for the rest of the turn. The kill's XP and rewards and the camp's
+	  gold stay, and the unit getting its tile and moves back could collect more. Barbarians only exist in snowve
+	  games through Han's Border Tribe camps.
 	- CvUnit::kill -> RecordTurnResetUnitKilled: a Great Person used up during the turn (planted, bulbed, trade
 	  mission, golden age, ...) blocks the reset for the rest of the turn, since its effect can't be undone
 	For humans, queued multi-turn orders (ongoing builds, long moves) only run once the turn is ended, when the
@@ -82,6 +86,7 @@ bool CvPlayer::PrepareTurnReset()
 		m_iTurnResetImprovementsBuilt = 0;
 		m_bTurnResetGreatPersonUsed = false;
 		m_bTurnResetReligionUsed = false;
+		m_bTurnResetBarbarians = false;
 	}
 	return true;
 }
@@ -188,6 +193,18 @@ void CvPlayer::RecordTurnResetReligiousAction()
 		return;
 	}
 	m_bTurnResetReligionUsed = true;
+}
+
+//	--------------------------------------------------------------------------------
+/// During our turn we killed a barbarian unit or cleared a barbarian camp: the rewards stay, so the reset is off
+/// until next turn (see the top of this file)
+void CvPlayer::RecordTurnResetBarbarians()
+{
+	if(!isHuman() || !isTurnActive() || !PrepareTurnReset())
+	{
+		return;
+	}
+	m_bTurnResetBarbarians = true;
 }
 
 //	--------------------------------------------------------------------------------
@@ -541,6 +558,10 @@ int CvPlayer::GetTurnResetBlocker() const
 	if(m_iTurnResetTurn == kGame.getGameTurn() && m_bTurnResetReligionUsed)
 	{
 		return TURN_RESET_RELIGION;
+	}
+	if(m_iTurnResetTurn == kGame.getGameTurn() && m_bTurnResetBarbarians)
+	{
+		return TURN_RESET_BARBARIANS;
 	}
 
 	CvGameDeals* pDeals = kGame.GetGameDeals();
@@ -1060,6 +1081,7 @@ void CvPlayer::ReadTurnReset(FDataStream& kStream)
 	}
 
 	kStream >> m_bTurnResetReligionUsed;
+	kStream >> m_bTurnResetBarbarians;
 }
 
 //	--------------------------------------------------------------------------------
@@ -1163,6 +1185,7 @@ void CvPlayer::WriteTurnReset(FDataStream& kStream) const
 	}
 
 	kStream << m_bTurnResetReligionUsed;
+	kStream << m_bTurnResetBarbarians;
 }
 
 //	--------------------------------------------------------------------------------
