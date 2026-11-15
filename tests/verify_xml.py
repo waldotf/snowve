@@ -193,7 +193,7 @@ def row_identity(elem):
 # Schema extraction: <Table name="X"><Column .../></Table> followed by <X>...
 # ---------------------------------------------------------------------------
 
-ColumnInfo = namedtuple("ColumnInfo", ["name", "type", "notnull", "unique", "primarykey", "autoincrement", "ref_table", "ref_column"])
+ColumnInfo = namedtuple("ColumnInfo", ["name", "type", "notnull", "unique", "primarykey", "autoincrement", "ref_table", "ref_column", "default"])
 
 
 def parse_reference(ref):
@@ -233,6 +233,7 @@ def extract_table_schemas(root):
                     autoincrement=(col.get("autoincrement") == "true"),
                     ref_table=ref_table,
                     ref_column=ref_column,
+                    default=col.get("default"),
                 ))
             if name:
                 schemas.setdefault(name, {"columns": columns, "data_elem": None})
@@ -664,6 +665,50 @@ def check_line_endings(files, ctx):
     return issues
 
 
+def check_omitted_true_booleans(files, ctx):
+    """A <Row> in Override/ that leaves out a boolean column declared with a true default
+    (default="1" or "true") gets false in the game's database, whatever the declaration
+    says. Incident: UNIT_SHAHED_DRONE and UNIT_CHAMPLAIN left out ShowInPedia (declared
+    default="1" in CIV5Controls.xml and CIV5Units.xml) and came out ShowInPedia 0 in
+    Civ5DebugDatabase.db, so Iran's and Quebec's unique units were missing from the
+    loading screen (PopulateUniques skips ShowInPedia 0) and the Civilopedia. Every boolean
+    column with a "1" default compiled to a 0 default there; rows under Mods/ that leave out
+    a true-default column did get 1. So write the value out in Override/ rows."""
+    issues = []
+    loaded = [p for p in ctx.roots if os.sep + "Override" + os.sep in os.path.abspath(p)]
+    true_cols = defaultdict(set)   # table -> boolean columns declared with a true default
+    for path in loaded:
+        for table_name, info in (ctx.schemas.get(path) or {}).items():
+            for col in info["columns"]:
+                if col.type == "boolean" and (col.default or "").strip().lower() in ("1", "true"):
+                    true_cols[table_name].add(col.name)
+    if not true_cols:
+        return issues
+    for path in files:
+        if os.sep + "Override" + os.sep not in os.path.abspath(path):
+            continue
+        root = ctx.roots.get(path)
+        if root is None:
+            continue
+        for block in root:
+            cols = true_cols.get(local_tag(block))
+            if not cols:
+                continue
+            for row in block:
+                if local_tag(row) != "Row":
+                    continue
+                given = set(row.attrib) | set(local_tag(f) for f in row if isinstance(f.tag, str))
+                for name in sorted(cols - given):
+                    issues.append(Issue(
+                        "FAIL", path, line_of(row),
+                        "<%s> row (%s) leaves out %s, declared with a true default: in Override/ the game "
+                        "stores false for it (UNIT_SHAHED_DRONE fell off the loading screen and Civilopedia "
+                        "that way) -- write <%s>true</%s> (or false) in the row"
+                        % (local_tag(block), row_identity(row), name, name, name),
+                    ))
+    return issues
+
+
 CHECKS = [
     check_well_formed,
     check_row_nesting,
@@ -674,6 +719,7 @@ CHECKS = [
     check_unknown_columns,
     check_line_endings,
     check_duplicate_ids,
+    check_omitted_true_booleans,
 ]
 
 
@@ -695,6 +741,13 @@ def self_test():
         ("check_duplicate_ids", check_duplicate_ids, False,
          head + '<Units>\r\n<Row><ID>2</ID><Type>UNIT_A</Type></Row>\r\n<Row><Type>UNIT_B</Type></Row>\r\n'
                 '<Row><ID>4</ID><Type>UNIT_C</Type></Row>\r\n</Units>\r\n</GameData>\r\n'),
+        # a boolean declared default="1" left out of a row (UNIT_SHAHED_DRONE's ShowInPedia)
+        ("check_omitted_true_booleans", check_omitted_true_booleans, True,
+         head.replace('</Table>', '<Column name="ShowInPedia" type="boolean" default="1" />\r\n</Table>')
+         + '<Units>\r\n<Row><ID>1</ID><Type>UNIT_A</Type></Row>\r\n</Units>\r\n</GameData>\r\n'),
+        ("check_omitted_true_booleans", check_omitted_true_booleans, False,
+         head.replace('</Table>', '<Column name="ShowInPedia" type="boolean" default="1" />\r\n</Table>')
+         + '<Units>\r\n<Row><ID>1</ID><Type>UNIT_A</Type><ShowInPedia>true</ShowInPedia></Row>\r\n</Units>\r\n</GameData>\r\n'),
     ]
     ok = True
     for name, check, should_fire, text in cases:

@@ -321033,6 +321033,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_SCOUT_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_SCOUT_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_CHAMPLAIN</Help>
+			<ShowInPedia>true</ShowInPedia>
 			<Combat>5</Combat>
 			<Cost>26</Cost>
 			<FaithCost>80</FaithCost>
@@ -324010,6 +324011,7 @@ Fruitstrike
 			<HurryCostModifier>0</HurryCostModifier>
 			<Range>6</Range>
 			<Special>SPECIALUNIT_SHAHED</Special>
+			<ShowInPedia>true</ShowInPedia>
 			<PrereqTech>TECH_COMBINED_ARMS</PrereqTech>
 			<AdvancedStartCost>40</AdvancedStartCost>
 			<RangedCombatLossPerStep>5</RangedCombatLossPerStep>

@@ -139,9 +139,15 @@ How to check for this after any Row-insertion edit: parse the file and track a r
 Safer anchor choice: prefer anchoring on the TABLE's own closing tag (e.g. `</Buildings>`) when appending near the end of a table - this is unambiguous and can never land inside another row. If inserting a new row immediately after a SPECIFIC existing row (not just at the end of the table), anchor on that row's full closing `</Row>` tag plus enough of what follows it to stay unique, never on field values that appear before the close.
 
 
-## New rows: always set an explicit ID; omitting default-matching fields is fine
+## New rows: always set an explicit ID; omit only fields whose default is false, 0 or NULL
 
 A `UNIT_BOROBUDUR_MISSIONARY` / `UNITCLASS_BOROBUDUR_MISSIONARY` row that left `<ID>` out of the `<Row>` entirely (relying on the `primarykey autoincrement="true"` schema declaration) broke the mod. The fix was restoring an explicit `<ID>` - that alone, confirmed in-game, is what mattered: a same-shape row that keeps its explicit `<ID>` but omits fields whose value already matches the table schema's declared `default="..."` for that column has also been confirmed working. So: always give a new row its own explicit `<ID>` (never omit it, even though the column is autoincrement) - pick one higher than every row the table will hold, counting rows that have no `<ID>`: SQLite auto-numbers those at load (highest ID so far + 1, files in name order, CIV5Controls.xml before CIV5Units.xml), so the max of the explicit IDs is not enough. The Han civ took Units 271, Builds 69 and Improvements 49 that way, all already given to ID-less rows (UNIT_CHAMPLAIN, BUILD_AKKAD_CITADEL, IMPROVEMENT_FARMERS_MARKET); the duplicate key made the game load no tables at all (blank Civilopedia, "PRIMARY KEY must be unique" in Database.log). `tests/verify_xml.py` replays the numbering and fails on a collision (`check_duplicate_ids`). Once the `<ID>` is set, it's fine to leave out any field whose desired value equals that column's schema default; only include fields that need to differ from default (plus `Type` and anything else with no usable default).
+
+**Except booleans that default to true.** In `Override/`, a row that leaves out a boolean column declared `default="1"` or
+`"true"` gets **false** in the game's database. `UNIT_SHAHED_DRONE` and `UNIT_CHAMPLAIN` left out `ShowInPedia`
+(declared `default="1"`), came out 0 in `Civ5DebugDatabase.db`, and Iran's and Quebec's unique units were missing from
+the loading screen and the Civilopedia. Write such columns out (`<ShowInPedia>true</ShowInPedia>`).
+`tests/verify_xml.py` fails on it (`check_omitted_true_booleans`). Rows under `Mods/` did get the true default.
 
 
 ## Triggering an effect on a specific action (belief pick, policy pick, etc) without a DLL change
@@ -172,7 +178,8 @@ this repo is edited from environments that cannot run the game or a C++ compiler
   `<Row>` nested inside another `<Row>` (legal XML, broken Civilopedia), a row whose Type
   prefix does not match its table's convention, missing notnull fields, and localization
   rows with no Tag or Text, and two rows of a table landing on the same `ID` once ID-less
-  rows are auto-numbered (the game then loads nothing). `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
+  rows are auto-numbered (the game then loads nothing), and an `Override/` row leaving out a
+  boolean that defaults to true (stored as false). `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
   `sh tests/install-hooks.sh` after a fresh checkout or after editing the hook scripts.
   Note the hook parses all 900+ XML files, so a commit touching no XML is faster with
   `--no-verify`.
