@@ -34,6 +34,12 @@ It grew out of real incidents in this repo:
      upstream merge. The call compiled and failed at link, which is the one
      class of error that gets past both a reading of the header and every
      check above.
+  6. Game.GetAvailablePantheonBeliefs() (and the other five
+     GetAvailable*Beliefs bindings) in 9.2.0 pushed its result table, then
+     read an optional player with luaL_optint(L, 1, ...). Called with no
+     argument, as every caller does, index 1 was that table: "bad argument #1
+     (number expected, got table)", so the pantheon and religion popups could
+     not list beliefs and EUI's plot tooltips raised the error every frame.
 
 Usage:
     python3 tests/lint_cpp.py                  # whole DLL
@@ -1004,12 +1010,51 @@ def check_private_member_calls(files, ctx):
     return issues
 
 
+def check_lua_optional_arg_after_push(files, ctx):
+    """A Lua binding that reads an optional argument after pushing onto the stack.
+
+    `luaL_opt*(L, N, default)` reads argument N or the default when the caller
+    passed fewer than N. Once the binding has pushed something (its result
+    table, a value), an absent argument's slot holds that pushed value, so the
+    read sees it instead of "none": luaL_optint raises "bad argument #N (number
+    expected, got table)" and the binding fails whenever it is called without
+    the argument. This was Game.GetAvailablePantheonBeliefs() in 9.2.0. Read
+    the arguments first, then push.
+    """
+    issues = []
+    fn_re = re.compile(r"^\s*int\s+(CvLua\w+)::(l\w+)\s*\(\s*lua_State\s*\*\s*L\s*\)", re.M)
+    push_re = re.compile(r"\b(lua_createtable|lua_newtable|lua_push\w+)\s*\(\s*L\b")
+    opt_re = re.compile(r"\b(luaL_opt\w+)\s*\(\s*L\s*,\s*(\d+)")
+    for path in files:
+        text = ctx.stripped.get(path)
+        if text is None or not path.endswith(".cpp"):
+            continue
+        for m in fn_re.finditer(text):
+            body = _function_body(text, m.end())
+            if body is None:
+                continue
+            o = text.find("{", m.end())
+            push = push_re.search(body)
+            if push is None:
+                continue
+            for opt in opt_re.finditer(body, push.end()):
+                if int(opt.group(2)) <= 0:
+                    continue
+                issues.append(Issue("FAIL", path, line_of(text, o + opt.start()),
+                    "%s::%s reads optional argument %s with %s after %s pushed onto the stack: "
+                    "called without it, that index holds the pushed value and the call raises "
+                    "\"bad argument\" -- read the arguments before the first push"
+                    % (m.group(1), m.group(2), opt.group(2), opt.group(1), push.group(1))))
+    return issues
+
+
 CHECKS = [
     check_undeclared_identifiers,
     check_unknown_feature_flags,
     check_serialization_symmetry,
     check_undefined_member_calls,
     check_private_member_calls,
+    check_lua_optional_arg_after_push,
     check_variant_master_toggle,
     check_variant_options_registered,
     check_bracket_balance,
@@ -1245,6 +1290,18 @@ def self_test():
         got = "ok" if n == expect else "MISFIRE"
         if got == "MISFIRE": ok = False
         print("   private_member_calls/GC-%-5s found=%d  %s" % (label, n, got))
+
+    # 17. a Lua binding reading an optional argument after pushing its result table
+    head = "int CvLuaGame::lGetAvailablePantheonBeliefs(lua_State* L)\n{\n"
+    read = "\tconst PlayerTypes ePlayer = (PlayerTypes)luaL_optint(L, 1, GC.getGame().getActivePlayer());\n"
+    push = "\tlua_createtable(L, 0, 0);\n\tconst int t = lua_gettop(L);\n"
+    tail = "\tlua_pushinteger(L, ePlayer);\n\treturn 1;\n}\n"
+    for label, body, expect in (("good", read + push, 0), ("bad", push + read, 1)):
+        ctx = Context({"l.cpp": head + body + tail})
+        n = len(check_lua_optional_arg_after_push(["l.cpp"], ctx))
+        got = "ok" if n == expect else "MISFIRE"
+        if got == "MISFIRE": ok = False
+        print("   lua_optional_arg_after_push/%-4s found=%d  %s" % (label, n, got))
 
     print("self-test:", "PASSED" if ok else "FAILED")
     return 0 if ok else 1

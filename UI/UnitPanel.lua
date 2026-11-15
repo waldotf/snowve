@@ -9,15 +9,18 @@
 -- only: the buttons sit in wider columns, and UI/SnowveActionHotKeys.lua draws the labels on them.
 --
 -- This file holds two copies, because Snowve's package beats EUI's and this file replaces EUI's UnitPanel.lua too:
---   1. without EUI: the base game's (BNW) Assets/DLC/Expansion2/UI/InGame/WorldView/UnitPanel.lua, then return;
---   2. with EUI: EUI's UnitPanel/UnitPanel.lua (UI_bc1_xits), unchanged.
--- The base copy is unchanged except for the lines marked "Snowve" (and it sits inside "if not EUI then").
+--   1. without EUI, or EUI without its UnitPanel folder: the base game's (BNW)
+--      Assets/DLC/Expansion2/UI/InGame/WorldView/UnitPanel.lua, then return;
+--   2. with EUI's UnitPanel folder: EUI's UnitPanel/UnitPanel.lua (UI_bc1_xits), unchanged.
+-- The base copy is unchanged except for the lines marked "Snowve" (and it sits inside the "if not EUI or ..." block).
 -- The .xml files are not overridden, so each copy is paired with its own UnitPanel.xml / UnitPanel_small.xml.
+-- EUI is modular and players remove folders from it. Then EUI is loaded but this file is paired with the
+-- base game's .xml, so the copy is picked by a control only EUI's .xml has (Controls.CityPanel), not by EUI alone.
 -- If EUI or the base game change their UnitPanel.lua, re-copy it here and redo the marked lines.
 -------------------------------------------------
 include( "EUI_utilities" )
 
-if not EUI then
+if not EUI or not Controls.CityPanel then
 -- ======== 1. base game (BNW) InGame/WorldView/UnitPanel.lua ========
 ------------------------------------------------
 -- Unit Panel Screen 

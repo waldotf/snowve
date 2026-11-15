@@ -16,15 +16,19 @@
 -- at turn start and on SerialEventUnitInfoDirty. It replaces the crossed swords of the old SnowveAttackedFlags.
 --
 -- This file holds two copies, because Snowve's package beats EUI's and this file replaces EUI's UnitFlagManager.lua:
---   1. without EUI: the base game's (BNW) Assets/DLC/Expansion2/UI/InGame/UnitFlagManager.lua, then return;
---   2. with EUI: EUI's UnitFlagManager/UnitFlagManager.lua (UI_bc1_xits).
--- Both copies are unchanged except for the lines marked "Snowve" (and the base one sits inside "if not EUI then").
+--   1. without EUI, or EUI without its UnitFlagManager folder: the base game's (BNW)
+--      Assets/DLC/Expansion2/UI/InGame/UnitFlagManager.lua, then return;
+--   2. with EUI's UnitFlagManager folder: EUI's UnitFlagManager/UnitFlagManager.lua (UI_bc1_xits).
+-- Both copies are unchanged except for the lines marked "Snowve" (and the base one sits inside the "if not EUI or ..." block).
 -- The .xml is not overridden, so each copy is paired with its own UnitFlagManager.xml.
+-- EUI is modular and players remove folders from it (No Quitters' EUI 1.28g setup deletes UnitFlagManager).
+-- Then EUI is loaded but this file is paired with the base game's .xml, so the copy is picked by a control only EUI's .xml has (Controls.AirbaseFlags), not by EUI alone.
+-- 9.2.0 went by EUI alone, and EUI's copy on the base .xml drew no unit flags at all.
 -- If EUI or the base game change their UnitFlagManager.lua, re-copy it here and redo the marked lines.
 -------------------------------------------------
 include( "EUI_utilities" )
 
-if not EUI then
+if not EUI or not Controls.AirbaseFlags then
 -- ======== 1. base game (BNW) InGame/UnitFlagManager.lua ========
 -- UnitFlagManager
 -------------------------------------------------

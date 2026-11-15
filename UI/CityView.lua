@@ -6,10 +6,13 @@
 -- decimals, trailing zeros dropped (12.5 / 100, +3.33). Only the tooltips and labels change.
 --
 -- This file holds two copies, because Snowve's package beats EUI's and this file replaces EUI's CityView.lua too:
---   1. without EUI: the base game's (BNW) Assets/DLC/Expansion2/UI/InGame/CityView/CityView.lua, then return;
---   2. with EUI: EUI's CityView/CityView.lua (UI_bc1_xits).
--- Each copy is unchanged except for the lines marked "Snowve" (and the base copy sits inside "if not EUI then").
+--   1. without EUI, or EUI without its CityView folder: the base game's (BNW)
+--      Assets/DLC/Expansion2/UI/InGame/CityView/CityView.lua, then return;
+--   2. with EUI's CityView folder: EUI's CityView/CityView.lua (UI_bc1_xits).
+-- Each copy is unchanged except for the lines marked "Snowve" (and the base copy sits inside the "if not EUI or ..." block).
 -- The .xml is not overridden, so each copy is paired with its own CityView.xml / CityView_small.xml.
+-- EUI is modular and players remove folders from it. Then EUI is loaded but this file is paired with the
+-- base game's .xml, so the copy is picked by a control only EUI's .xml has (Controls.BuildingsStack), not by EUI alone.
 -- If EUI or the base game change their CityView.lua, re-copy it here and redo the marked lines.
 -------------------------------------------------
 include( "EUI_utilities" )
@@ -22,7 +25,7 @@ function SnowveFormatGPPoints( fValue )
 	return s;
 end
 
-if not EUI then
+if not EUI or not Controls.BuildingsStack then
 -- ======== 1. base game (BNW) CityView.lua ========
 -------------------------------------------------
 -- Game View 

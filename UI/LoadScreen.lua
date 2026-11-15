@@ -13,6 +13,8 @@
 -- loaded it runs a copy of the base game's Assets/UI/FrontEnd/LoadScreen.lua instead
 -- (same splash edit) and returns before the EUI code. Without this the file died on
 -- 'EUI' being nil, LoadScreenClose never fired and the game sat on the load screen.
+-- The same goes for EUI without its GameSetup folder (EUI is modular): the base game's .xml is
+-- loaded, so the EUI code runs only when its LoadScreen.xml is (Controls.Details).
 -------------------------------------------------
 include( "EUI_utilities" )
 local BLANK_DAWN_OF_MAN_IMAGE = "Snowve_DoM.dds";
@@ -37,7 +39,7 @@ local function GetDawnOfManImage( civ )
 	return image;
 end
 
-if not EUI then
+if not EUI or not Controls.Details then
 	-- Vanilla UI: the base game's LoadScreen.lua, splash edit only.
 	include( "IconSupport" );
 	include( "UniqueBonuses" );
