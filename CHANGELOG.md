@@ -4,6 +4,13 @@
 
 Not yet tested in a live game.
 
+### Lobby and Civilopedia
+
+- The Ratings panel is removed from the lobby, with its Suggest teams button. `UpdateRatings.cmd` and `UpdateRatings.ps1` are no longer part of the build.
+- New Civilopedia page **Civilization Tiers** (Civilizations, below the category's home page; also found by the search): the civs of each drafter tier (S, A, B, C, D, F), then the civs the drafter never offers.
+- Installer 1.3: no longer has the option to download the lobby ratings.
+- Code: the drafter's tier lists and the name-to-civilization table moved from `StagingRoom.lua` and `SkirmDraftPicks.lua` into the new `UI/StagingRoom/SkirmCivTiers.lua`, which the lobby and `CivilopediaScreen.lua` include. Lists and order are unchanged, so a seed gives the same drafts. Removed: `SkirmEloLobby.lua`, `SkirmEloRatings.lua`, the Ratings panel in `StagingRoom.xml` and the `MALROS_ELO_*` game options it set.
+
 ### Leader art
 
 - Atlantis, Olmec, Oregon, Tikal and Triumvirate: new painted leader icons (lobby, diplomacy, Civilopedia) instead of photos of statues and artefacts, and their own leader screens instead of the borrowed ones of Alexander, Montezuma, Washington, Pacal and Augustus.

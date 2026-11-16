@@ -2,12 +2,12 @@
 # Lists the releases of the GitLab project (publish.py creates one for every build; its zip and info.json are in the
 # package registry), downloads the chosen build, moves older copies of the package out of Assets\DLC, installs the new
 # folder, copies the Defiance Map Pack from its Maps folder to Assets\Maps unless the same maps are there already (older
-# copies of the map scripts go to a backup), clears the game cache and downloads the lobby ratings (UpdateRatings.ps1).
+# copies of the map scripts go to a backup) and clears the game cache.
 # Windows PowerShell 5.1 (Windows 10 and 11) with Windows Forms. Keep this file ASCII: PowerShell 5.1 reads scripts
 # without a byte order mark as ANSI.
 $ErrorActionPreference = 'Stop'
 
-$InstallerVersion = '1.2'
+$InstallerVersion = '1.3'
 $ProjectApi = 'https://gitlab.com/api/v4/projects/87808505'
 $ModPackage = 'malros-mod'
 # The GUID in MPModsPack.Civ5Pkg. Every Malros build has it, so two of them in Assets\DLC would clash.
@@ -322,10 +322,10 @@ function Set-Status([string]$Text, $Color = $null) {
 function Set-Details([bool]$Show) {
     $LogBox.Visible = $Show
     if ($Show) {
-        $Form.ClientSize = New-Object System.Drawing.Size(640, 766)
+        $Form.ClientSize = New-Object System.Drawing.Size(640, 742)
         $DetailsLink.Text = 'Hide details'
     } else {
-        $Form.ClientSize = New-Object System.Drawing.Size(640, 608)
+        $Form.ClientSize = New-Object System.Drawing.Size(640, 584)
         $DetailsLink.Text = 'Show details'
     }
 }
@@ -338,7 +338,7 @@ function Get-SelectedBuild {
 
 function Set-Busy([bool]$Busy) {
     $script:Busy = $Busy
-    foreach ($c in @($PathBox, $BrowseButton, $VersionCombo, $RefreshButton, $CacheCheck, $RatingsCheck, $InstallButton, $PlayButton)) {
+    foreach ($c in @($PathBox, $BrowseButton, $VersionCombo, $RefreshButton, $CacheCheck, $InstallButton, $PlayButton)) {
         $c.Enabled = -not $Busy
     }
     $CancelButton.Visible = $Busy
@@ -715,18 +715,6 @@ function Complete-Install {
             }
         }
 
-        $Progress.Value = 97
-        if ($RatingsCheck.Checked) {
-            $ratings = Join-Path $installed 'UpdateRatings.ps1'
-            if (Test-Path -LiteralPath $ratings) {
-                Set-Status 'Downloading the lobby ratings...'
-                Pump
-                $powershell = Join-Path $PSHOME 'powershell.exe'
-                $output = & $powershell -NoProfile -ExecutionPolicy Bypass -File $ratings 2>&1
-                foreach ($line in $output) { if ([string]$line) { Write-Log ([string]$line) } }
-            }
-        }
-
         $Progress.Value = 100
         Write-Log ("Malros Mod {0} is installed." -f $v.version)
         Set-Busy $false
@@ -794,28 +782,26 @@ $NotesBox.ReadOnly = $true
 $NotesBox.ScrollBars = 'Vertical'
 $NotesBox.BackColor = [System.Drawing.SystemColors]::Window
 
-$OptionsGroup = New-Control 'GroupBox' $Form 12 406 616 74 '3. Options'
+$OptionsGroup = New-Control 'GroupBox' $Form 12 406 616 50 '3. Options'
 $CacheCheck = New-Control 'CheckBox' $OptionsGroup 12 22 592 22 'Clear the game cache (recommended after every update)'
 $CacheCheck.Checked = $true
-$RatingsCheck = New-Control 'CheckBox' $OptionsGroup 12 46 592 22 'Download the lobby ratings (only the host needs them)'
-$RatingsCheck.Checked = $true
 
-$InstallButton = New-Control 'Button' $Form 12 490 236 40 'Install'
+$InstallButton = New-Control 'Button' $Form 12 466 236 40 'Install'
 $InstallButton.Font = New-Object System.Drawing.Font('Segoe UI', 10, [System.Drawing.FontStyle]::Bold)
-$CancelButton = New-Control 'Button' $Form 256 490 100 40 'Cancel'
+$CancelButton = New-Control 'Button' $Form 256 466 100 40 'Cancel'
 $CancelButton.Visible = $false
-$PlayButton = New-Control 'Button' $Form 460 490 168 40 'Start Civilization V'
+$PlayButton = New-Control 'Button' $Form 460 466 168 40 'Start Civilization V'
 
-$StatusLabel = New-Control 'Label' $Form 12 538 616 20
-$Progress = New-Control 'ProgressBar' $Form 12 560 616 16
+$StatusLabel = New-Control 'Label' $Form 12 514 616 20
+$Progress = New-Control 'ProgressBar' $Form 12 536 616 16
 $Progress.Maximum = 100
 
-$UpdateLink = New-Control 'LinkLabel' $Form 12 584 500 20
+$UpdateLink = New-Control 'LinkLabel' $Form 12 560 500 20
 $UpdateLink.Visible = $false
-$DetailsLink = New-Control 'LinkLabel' $Form 528 584 100 20 'Show details'
+$DetailsLink = New-Control 'LinkLabel' $Form 528 560 100 20 'Show details'
 $DetailsLink.TextAlign = 'TopRight'
 
-$LogBox = New-Control 'TextBox' $Form 12 610 616 146
+$LogBox = New-Control 'TextBox' $Form 12 586 616 146
 $LogBox.Multiline = $true
 $LogBox.ReadOnly = $true
 $LogBox.ScrollBars = 'Vertical'

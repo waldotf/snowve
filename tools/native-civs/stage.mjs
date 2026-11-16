@@ -19,7 +19,7 @@ export async function stage(modRoot, sourceRoot, repoRoot, options = {}) {
   await fs.mkdir(destination,{recursive:true});
   for (const dir of ['Mods','Override','UI','Maps'])
     await fs.cp(path.join(modRoot,dir),path.join(destination,dir),{recursive:true});
-  for (const file of ['MPModsPack.Civ5Pkg','zlib1.dll','UpdateRatings.cmd','UpdateRatings.ps1'])
+  for (const file of ['MPModsPack.Civ5Pkg','zlib1.dll'])
     await fs.copyFile(path.join(modRoot,file),path.join(destination,file));
   const dll = await fs.readFile(path.join(sourceRoot,'BuildOutput/VS2008_ModWin32/CvGameCore_Expansion2.dll'));
   if (!dll.includes(Buffer.from('GetNativeCivRulesVersion')) || !dll.includes(Buffer.from('GetNativeMinecraftState')) || !dll.includes(Buffer.from('GetNativeCreativeNotificationType')))
