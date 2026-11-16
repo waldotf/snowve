@@ -280690,7 +280690,7 @@
 		</Row>
 		<Row>
 			<UnitType>UNIT_TIKAL_AJAW</UnitType>
-			<PromotionType>PROMOTION_LOGISTICS</PromotionType>
+			<PromotionType>PROMOTION_RANGE</PromotionType>
 		</Row>
 		<!-- Paraguay -->
 		<Row>
