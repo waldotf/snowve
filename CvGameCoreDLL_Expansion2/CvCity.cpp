@@ -188,6 +188,7 @@ void SyncCities()
 // clears ALL deltas for ALL units
 void ClearCityDeltas()
 {
+	EnterCriticalSection(&g_CitySyncLock);
 	std::set<CvCity*>::iterator i;
 	for(i = citiesToCheck.begin(); i != citiesToCheck.end(); ++i)
 	{
@@ -199,6 +200,7 @@ void ClearCityDeltas()
 			archive.clearDelta();
 		}
 	}
+	LeaveCriticalSection(&g_CitySyncLock);
 }
 }
 
@@ -415,7 +417,9 @@ CvCity::~CvCity()
 {
 	++g_uiSnowveDeleteEpoch;
 	CvCityManager::OnCityDestroyed(this);
+	EnterCriticalSection(&FSerialization::g_CitySyncLock);	// the constructor's insert and SyncCities take it too
 	FSerialization::citiesToCheck.erase(this);
+	LeaveCriticalSection(&FSerialization::g_CitySyncLock);
 
 	uninit();
 

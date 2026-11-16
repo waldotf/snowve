@@ -11,4 +11,3 @@ function OttoCityBuiltBuilding(playerID, cityID)
 end
 
 GameEvents.CityConstructed.Add(OttoCityBuiltBuilding)
-GameEvents.UnitPromoted.Add(OttoPromotion)
