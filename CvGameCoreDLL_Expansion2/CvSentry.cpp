@@ -435,8 +435,15 @@ std::string CountersJson()
 static std::string g_sessionId;
 static std::string g_gameId;
 
+// Start of the last CvGame::update, for the stall timing below. Declared here so SetGameId can clear it.
+static LONGLONG g_llLastUpdateBegin = 0;
+
 void SetGameId(unsigned int uiSeed)
 {
+	// A game is starting (CvGame::DoGameStarted): the time spent in menus or setting up since the last
+	// update of a previous game in this process is not a stall.
+	g_llLastUpdateBegin = 0;
+
 	std::ostringstream oss;
 	oss << std::hex << uiSeed;
 	strncpy_s(g_szGameIdFixed, sizeof(g_szGameIdFixed), oss.str().c_str(), _TRUNCATE);
@@ -480,7 +487,6 @@ static volatile LONG g_iPeakUsedMB = 0;
 // ---------------------------------------------------------------------------------------------------
 static const LONG kStallMs = 1000;
 static LARGE_INTEGER g_liQpcFrequency;
-static LONGLONG g_llLastUpdateBegin = 0;
 static LONGLONG g_llUpdateBegin = 0;
 static volatile LONG g_iTurnMaxGapMs = 0;
 static volatile LONG g_iTurnMaxUpdateMs = 0;
