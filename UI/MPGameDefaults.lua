@@ -3,15 +3,16 @@
 -- (included by MPGameOptions.lua and the multiplayer menus), changed to default
 -- the map to Weevee instead of Continents.
 --
--- Weevee is not shipped with the mod: players unzip "Weevee v10.5 Map" into the
--- game's Assets/Maps. It is found by its map script Name rather than its
--- FileName, so a different folder name still works; another Weevee version is
--- used if v10.5 is missing, then Continents, then the first multiplayer map.
+-- Weevee ships with the mod (Maps/). The default is "Weevee Map (Standard)",
+-- Weevee v10.5 under the mod's name for it, found by its map script Name. If it
+-- isn't loaded, any other "Weevee Map..." script is used (Weevee Map (Hoi), or a
+-- version unzipped into Assets/Maps), then Continents, then the first
+-- multiplayer map.
 -------------------------------------------------
-local SNOWVE_DEFAULT_MAP_NAME = "Weevee Map - v10.5";
+local SNOWVE_DEFAULT_MAP_NAME = "Weevee Map (Standard)";
 local SNOWVE_DEFAULT_MAP_PREFIX = "Weevee Map";
 
--- Lobby defaults for Weevee v10.5's own options, set only when that exact script
+-- Lobby defaults for Weevee Map (Standard)'s own options, set only when that exact script
 -- is the default (another version may number its options differently). Option
 -- IDs and values are positions in its GetMapScriptInfo().CustomOptions and their
 -- Values lists, counting from 1, as Map.GetCustomOption reads them.
@@ -105,7 +106,7 @@ function ResetMultiplayerOptions()
 	PreGame.ResetGameOptions();
 	PreGame.ResetMapOptions();
 
-	-- Snowve: Weevee v10.5's options (after ResetMapOptions, which clears them)
+	-- Snowve: Weevee Map (Standard)'s options (after ResetMapOptions, which clears them)
 	local defaultMap = GameInfo.MapScripts{Name = SNOWVE_DEFAULT_MAP_NAME, SupportsMultiplayer = 1}();
 	if(defaultMap ~= nil and defaultMap.FileName == mapScriptFileName) then
 		for optionID, value in pairs(SNOWVE_DEFAULT_MAP_OPTIONS) do

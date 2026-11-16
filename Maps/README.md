@@ -1,0 +1,62 @@
+Maps
+====
+
+Map scripts that ship with Snowve. The game reads them from the mod folder, so
+nothing has to be copied into `Assets/Maps`.
+
+| Map                     | Made from                                                              |
+|-------------------------|------------------------------------------------------------------------|
+| `Weevee Map (Standard)` | Weevee v10.5 by Meota                                                  |
+| `Weevee Map (Hoi)`      | Weevee 11.1.0, <https://github.com/brunotho/Weevee-v11.1.0-Map>        |
+| `Ocean WvE`             | Ocean WvE v2.0, from the same 11.1.0 repo                              |
+
+The names carry no version: the maps change with the mod, and the lobby's patch
+check (it hashes every `.lua` in the mod folder, `Maps/` included) already makes
+sure every player has the same files. Standard is the lobby's default map, with
+its options set by position in `UI/MPGameDefaults.lua`.
+
+Shared helpers
+--------------
+
+Both maps include the same helpers, which are Weevee v10.5's:
+`SnowveMapGeneratorW`, `SnowveAssignStartingPlotsW`, `SnowveFeatureGeneratorW`,
+`SnowveMapmakerUtilitiesW`, `SnowveMultilayeredFractalW`, `SnowveTerrainGeneratorW`.
+
+11.1.0's copies of these files differed from v10.5's in 14 functions and two
+fields of `AssignStartingPlots.Create`. `SnowveWeeveeHoiW.lua` holds 11.1.0's
+version of each. Weevee Map (Hoi) and Ocean WvE, which used 11.1.0's helpers,
+include it after the shared helpers and before their own code (Hoi keeps some
+of these functions as `...Vanilla` locals).
+
+Each map makes the same maps as the version it was made from. That was checked
+by loading both include chains in Lua 5.1 and comparing the source of every
+function the map ends up with, including the `...Vanilla` locals. The only
+differences: the map names, Hoi's "script loaded" log lines, the `__CustomInit`
+hook that sets 11.1.0's two `Create` fields (Hoi and Ocean WvE), and a nil check 11.1.0 added to
+`GetShuffledCopyOfTable` (v10.5 raised an error there instead).
+
+Not carried over: v10.5's and 11.1.0's non-W8 `AssignStartingPlotsW` and
+`MapGeneratorW` (no map included them).
+
+File names
+----------
+
+`include()` finds files by bare name anywhere under `Assets`, so a helper named
+like another map's (Weevee's `DEF*` and `WV11*`, Defiance's `SKI*`, Lekmap's
+`HB*`) would replace it. Hence the `Snowve` prefix; the `W` suffix keeps every
+name from ending in a base game file name such as `MapGenerator.lua`. Players
+can keep standalone Weevee installs in `Assets/Maps` next to these.
+
+Updating Hoi from upstream
+--------------------------
+
+1. Compare the new upstream helpers with 11.1.0's, function by function.
+2. Put every function that now differs from the shared helpers into
+   `SnowveWeeveeHoiW.lua`. Change a shared helper only if Standard should
+   change too.
+3. Replace `Weevee Map (Hoi).lua` with the new map script and redo its edits:
+   the `include` lines (`Snowve*W` names, `SnowveWeeveeHoiW` last), `Name` in
+   `GetMapScriptInfo`, the two "script loaded" lines, and the header note.
+4. Update the version in the table above and in the script's header note.
+5. If the repo's `oceanwve` script changed, redo Ocean WvE the same way (its
+   `include` lines, `Name` and header note).

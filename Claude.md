@@ -268,6 +268,15 @@ to `snowve-dev` as `recompile dll` and uploads the PDB to Sentry. So a DLL sourc
 hand-built DLL in the same commit; run the pipeline, then pull before committing on top of it. The six SDK dependency folders
 are committed in `CvGameCoreDLL_Expansion2/` (from Lekmod). Details: `docs/building-the-dll.md`, "CI pipeline".
 
+## Maps: Weevee ships with the mod
+
+`Maps/` holds Weevee Map (Standard) (Weevee v10.5), Weevee Map (Hoi) (Weevee 11.1.0) and Ocean WvE (v2.0, from
+the 11.1.0 repo). All use the
+shared `Snowve*W.lua` helpers (v10.5's); `SnowveWeeveeHoiW.lua` swaps in the functions 11.1.0 changed for Hoi and
+Ocean WvE. Each
+makes exactly the maps of the version it came from: when updating one, keep the others' behaviour unchanged.
+Layout, naming rules and the upstream update steps: `Maps/README.md`.
+
 ## Committing
 
 - **Confirm the branch before you start.** `snowve-dev` unless the user has said otherwise
