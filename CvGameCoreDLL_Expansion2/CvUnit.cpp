@@ -17530,6 +17530,12 @@ void CvUnit::setInfoBarDirty(bool bNewValue)
 {
 	VALIDATE_OBJECT
 
+	// The unit panel only shows the local player's selection. Without this check every step,
+	// heal or damage of any player's unit rebuilt the panel on every PC, which in MP means
+	// once per frame for as long as anyone else is moving units. UI only, nothing synced.
+	if(bNewValue && getOwner() != GC.getGame().getActivePlayer() && !IsSelected())
+		return;
+
 	DLLUI->setDirty(UnitInfo_DIRTY_BIT, bNewValue);
 }
 
