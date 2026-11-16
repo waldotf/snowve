@@ -150,9 +150,10 @@ CvUnit* SnowveUnitAt(const CvPlot* pPlot, int iIndex)
 }
 
 // Akkad and Turkey: while a Great General is within 2 tiles, combat units get the civ's General promotion.
-// bAkkad: Akkad skips sea units. Turkey only counts units with PROMOTION_FREE_UPGRADE_TURKISH; when the
-// General itself moves, turkey.lua tested that promotion on the General rather than the nearby unit, so
-// a moving General never grants it there (the per-turn reset in turkey.lua still does).
+// bAkkad: Akkad skips sea units. Turkey's applies only to units with PROMOTION_FREE_UPGRADE_TURKISH (the
+// Turkish unique unit and its upgrades). turkey.lua tested that promotion on the General instead of the
+// nearby unit when the General moved, and its per-turn reset gave the aura to every combat unit, which
+// then never lost it on moving away; both now check the unit that gets the aura.
 void SnowveGeneralAuraOnMove(CvUnit& kUnit, PromotionTypes eAura, bool bAkkad)
 {
 	static const PromotionTypes eGreatGeneral = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_GREAT_GENERAL", true);
@@ -192,7 +193,7 @@ void SnowveGeneralAuraOnMove(CvUnit& kUnit, PromotionTypes eAura, bool bAkkad)
 				if(bIsGeneral)
 				{
 					const bool bOtherQualifies = bAkkad ? (pOther->IsCombatUnit() && pOther->getDomainType() != DOMAIN_SEA)
-					                                    : (pOther->IsCombatUnit() && bTurkishUpgrade);
+					                                    : (pOther->IsCombatUnit() && eTurkishUpgrade != NO_PROMOTION && pOther->isHasPromotion(eTurkishUpgrade));
 					if(bOtherQualifies)
 						pOther->setHasPromotion(eAura, true);
 				}
