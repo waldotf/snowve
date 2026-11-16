@@ -194397,7 +194397,7 @@
 			<GreatWriterRateModifier>0</GreatWriterRateModifier> 
 			<GreatArtistRateModifier>0</GreatArtistRateModifier> 
 			<GreatMusicianRateModifier>0</GreatMusicianRateModifier> 
-			<GreatMerchantRateModifier>50</GreatMerchantRateModifier> 
+			<GreatMerchantRateModifier>0</GreatMerchantRateModifier> 
 			<GreatScientistRateModifier>0</GreatScientistRateModifier> 
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier> 
 			<ExtraHappiness>0</ExtraHappiness> 
@@ -208057,7 +208057,7 @@
 			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType>
@@ -208087,7 +208087,7 @@
 			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<YieldChange>1</YieldChange>  
+			<YieldChange>2</YieldChange>  
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType> 
@@ -208121,21 +208121,9 @@
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<YieldChange>4</YieldChange> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<YieldChange>4</YieldChange> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
-			<YieldType>YIELD_GOLD</YieldType> 
-			<YieldChange>4</YieldChange> 
+			<YieldChange>1</YieldChange> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
@@ -208461,6 +208449,11 @@
 		<Row> 
 			<PolicyType>POLICY_REPUBLIC</PolicyType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_REPUBLIC</PolicyType> 
+			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
@@ -209430,16 +209423,6 @@
 		<Row> 
 			<PolicyType>POLICY_ROUND_TABLE</PolicyType> 
 			<UnitClassType>UNITCLASS_ARTHUR</UnitClassType> 
-			<Count>1</Count> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ROUND_TABLE</PolicyType> 
-			<UnitClassType>UNITCLASS_GAWAIN</UnitClassType> 
-			<Count>1</Count> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ROUND_TABLE</PolicyType> 
-			<UnitClassType>UNITCLASS_GERAINT</UnitClassType> 
 			<Count>1</Count> 
 		</Row>
 		<Row> 
