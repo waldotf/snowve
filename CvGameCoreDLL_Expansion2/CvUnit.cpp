@@ -137,6 +137,125 @@ bool s_dispatchingNetMessage = false;
 OBJECT_VALIDATE_DEFINITION(CvUnit)
 
 //	--------------------------------------------------------------------------------
+// Civ effects that used to be GameEvents.UnitSetXY listeners in UI/Civilizations (Swiss, Akkad, Turkey,
+// Bolivia). UnitSetXY fires on every tile step of every unit, and every listened hook drops the game
+// core lock, so with any of these civs in the game every step anywhere let the UI thread run in the
+// middle of setXY. Ported as written, including what each Lua listener checked; UnitSetXY is now in the
+// unlistened-hook table (CvLuaSupport.cpp).
+namespace
+{
+CvUnit* SnowveUnitAt(const CvPlot* pPlot, int iIndex)
+{
+	return pPlot ? pPlot->getUnitByIndex(iIndex) : NULL;
+}
+
+// Akkad and Turkey: while a Great General is within 2 tiles, combat units get the civ's General promotion.
+// bAkkad: Akkad skips sea units. Turkey only counts units with PROMOTION_FREE_UPGRADE_TURKISH; when the
+// General itself moves, turkey.lua tested that promotion on the General rather than the nearby unit, so
+// a moving General never grants it there (the per-turn reset in turkey.lua still does).
+void SnowveGeneralAuraOnMove(CvUnit& kUnit, PromotionTypes eAura, bool bAkkad)
+{
+	static const PromotionTypes eGreatGeneral = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_GREAT_GENERAL", true);
+	static const PromotionTypes eTurkishUpgrade = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_FREE_UPGRADE_TURKISH", true);
+	static const UnitClassTypes eGeneralClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL", true);
+	if(eAura == NO_PROMOTION || eGreatGeneral == NO_PROMOTION || eGeneralClass == NO_UNITCLASS)
+		return;
+
+	const PlayerTypes eOwner = kUnit.getOwner();
+	if(GET_PLAYER(eOwner).getUnitClassCount(eGeneralClass) <= 0)
+		return;
+	CvPlot* pCenter = kUnit.plot();
+	if(pCenter == NULL)
+		return;
+
+	const bool bTurkishUpgrade = (!bAkkad && eTurkishUpgrade != NO_PROMOTION && kUnit.isHasPromotion(eTurkishUpgrade));
+	const bool bIsGeneral = kUnit.isHasPromotion(eGreatGeneral);
+	const bool bUnitQualifies = bAkkad ? (kUnit.IsCombatUnit() && kUnit.getDomainType() != DOMAIN_SEA)
+	                                   : (kUnit.IsCombatUnit() && bTurkishUpgrade);
+	if(!bIsGeneral && !bUnitQualifies)
+		return;
+	if(!bIsGeneral)
+		kUnit.setHasPromotion(eAura, false);
+
+	for(int iDX = -2; iDX <= 2; iDX++)
+	{
+		for(int iDY = -2; iDY <= 2; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXYWithRangeCheck(pCenter->getX(), pCenter->getY(), iDX, iDY, 2);
+			if(pLoopPlot == NULL)
+				continue;
+			for(int iI = 0; iI < pLoopPlot->getNumUnits(); iI++)
+			{
+				CvUnit* pOther = SnowveUnitAt(pLoopPlot, iI);
+				if(pOther == NULL || pOther->getOwner() != eOwner)
+					continue;
+				if(bIsGeneral)
+				{
+					const bool bOtherQualifies = bAkkad ? (pOther->IsCombatUnit() && pOther->getDomainType() != DOMAIN_SEA)
+					                                    : (pOther->IsCombatUnit() && bTurkishUpgrade);
+					if(bOtherQualifies)
+						pOther->setHasPromotion(eAura, true);
+				}
+				else if(pOther->isHasPromotion(eGreatGeneral))
+				{
+					kUnit.setHasPromotion(eAura, true);
+				}
+			}
+		}
+	}
+}
+
+void DoSnowveCivUnitMoveEffects(CvUnit& kUnit)
+{
+	// Swiss Mountaineer: active next to a Mountain. swiss.lua checked every unit with the promotion.
+	static const PromotionTypes eMountaineer = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_SWISS_MOUNTAINEER", true);
+	static const PromotionTypes eMountaineerActive = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_SWISS_MOUNTAINEER_ACTIVE", true);
+	if(eMountaineer != NO_PROMOTION && eMountaineerActive != NO_PROMOTION && kUnit.isHasPromotion(eMountaineer) && kUnit.plot() != NULL)
+	{
+		bool bNearMountain = false;
+		for(int iDir = 0; iDir < NUM_DIRECTION_TYPES && !bNearMountain; iDir++)
+		{
+			CvPlot* pAdjacent = plotDirection(kUnit.getX(), kUnit.getY(), (DirectionTypes)iDir);
+			if(pAdjacent != NULL && pAdjacent->isMountain())
+				bNearMountain = true;
+		}
+		kUnit.setHasPromotion(eMountaineerActive, bNearMountain);
+	}
+
+	// Akkad and Turkey Great General auras (akkad.lua, turkey.lua).
+	const char* szCivKey = GET_PLAYER(kUnit.getOwner()).getCivilizationTypeKey();
+	if(szCivKey != NULL && strcmp(szCivKey, "CIVILIZATION_LITE_AKKAD") == 0)
+	{
+		static const PromotionTypes eAkkadAura = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_LITE_AKKAD_CITY_BONUS", true);
+		SnowveGeneralAuraOnMove(kUnit, eAkkadAura, true);
+	}
+	else if(szCivKey != NULL && strcmp(szCivKey, "CIVILIZATION_UC_TURKEY") == 0)
+	{
+		static const PromotionTypes eTurkishAura = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_UNIT_TURKISH_GWI", true);
+		SnowveGeneralAuraOnMove(kUnit, eTurkishAura, false);
+	}
+
+	// Bolivia: when a Colorado moves, refresh its owner's Colorados' strength from excess Happiness
+	// (bolivia.lua JFD_BoliviaBelzu_PlayerDoTurn, which still runs each turn): base + 2 per 5 excess
+	// Happiness, rounded half up, or 40 when that bonus is 0 or less.
+	static const UnitTypes eColorado = (UnitTypes)GC.getInfoTypeForString("UNIT_COLORADO", true);
+	if(eColorado != NO_UNIT && kUnit.getUnitType() == eColorado)
+	{
+		CvUnitEntry* pkColoradoInfo = GC.getUnitInfo(eColorado);
+		CvPlayer& kOwner = GET_PLAYER(kUnit.getOwner());
+		const int iBonus = (int)floor(kOwner.GetExcessHappiness() / 5.0 + 0.5);
+		const int iStrength = (iBonus > 0 && pkColoradoInfo != NULL) ? pkColoradoInfo->GetCombat() + iBonus * 2 : 40;
+		int iLoop = 0;
+		for(CvUnit* pLoopUnit = kOwner.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kOwner.nextUnit(&iLoop))
+		{
+			if(pLoopUnit->getUnitType() == eColorado)
+				pLoopUnit->SetBaseCombatStrength(iStrength);
+		}
+	}
+}
+}
+
+//	--------------------------------------------------------------------------------
 // Public Functions...
 CvUnit::CvUnit() :
 	m_syncArchive(*this)
@@ -14667,6 +14786,8 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 	{
 		GET_PLAYER(getOwner()).DoUpdateHappiness();
 	}
+
+	DoSnowveCivUnitMoveEffects(*this);
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if(pkScriptSystem)

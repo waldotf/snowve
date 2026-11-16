@@ -63,5 +63,5 @@ end
 if bIsActive then
     GiveDummyPolicy(iCiv, iPol)
     GameEvents.PlayerDoTurn.Add(TurksGeneralreset)
-    GameEvents.UnitSetXY.Add(TurksGeneralbonus)
+    -- Moved into the DLL (CvUnit.cpp DoSnowveCivUnitMoveEffects): UnitSetXY fired on every step of every unit.
 end

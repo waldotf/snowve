@@ -64,6 +64,6 @@ function SkiResortMountainCheck(playerID, cityID, buildingID)
 end
 
 if swissIsActive then
-GameEvents.UnitSetXY.Add(Mountaineer);
+-- Moved into the DLL (CvUnit.cpp DoSnowveCivUnitMoveEffects): UnitSetXY fired on every step of every unit.
 GameEvents.CityConstructed.Add(SkiResortMountainCheck)
 end

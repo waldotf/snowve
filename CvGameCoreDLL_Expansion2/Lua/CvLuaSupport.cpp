@@ -145,6 +145,8 @@ static const char* const s_aszUnlistenedLuaHooks[] =
 	"UnitGetSpecialExploreTarget",
 	"UnitKilledInCombat",
 	"UnitPrekill",
+	"UnitPromoted",
+	"UnitSetXY",
 	// SKIPPED_LUA_HOOKS_END
 };
 
