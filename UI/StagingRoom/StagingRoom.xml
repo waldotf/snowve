@@ -19,13 +19,6 @@
 
 <!-- CURSOREND -->
 
-<!-- ELO panel line (SkirmEloLobby.lua) -->
-<Instance Name="EloLine">
-  <Container Size="268,22" ID="Root">
-    <Label ID="NameLabel" Anchor="L,C" Offset="6,0" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" />
-    <Label ID="EloLabel" Anchor="R,C" Offset="6,0" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" />
-  </Container>
-</Instance>
 
 
 
@@ -341,21 +334,6 @@
       </Grid>
     </Box>
     <!-- CURSOREND -->
-
-    <!-- ELO panel (SkirmEloLobby.lua); mirrors the tier panels on the right, position set in ApplyTierDraftPanelLayout -->
-    <Box ID="EloPanel" Anchor="L,T" Size="300,360" Offset="994,55" Color="255.0.0.0" ConsumeMouse="0">
-      <Grid ID="EloGrid" Style="Grid9DetailFive140" Size="300,360" Anchor="C,C" ConsumeMouse="0">
-        <Label ID="EloTitle" Anchor="C,T" Offset="0,16" String="Ratings" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-        <PullDown ID="EloModePulldown" Anchor="C,T" Offset="0,42" Font="TwCenMT18" FontStyle="Shadow" Style="GenericPullDown" ScrollThreshold="220" Size="200,27" AutoSizePopUp="1" SpaceForScroll="0" />
-        <ScrollPanel ID="EloScroll" Anchor="C,T" Offset="0,76" Size="284,164" Vertical="1" AutoScrollBar="1">
-          <Stack ID="EloStack" Anchor="L,T" StackGrowth="Bottom" Padding="2" />
-          <ScrollBar Style="VertSlider" Anchor="R,C" Length="160" ID="EloScrollBar" />
-        </ScrollPanel>
-        <Label ID="EloSummaryLabel" Anchor="C,B" Offset="0,90" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" />
-        <GridButton ID="EloBalanceButton" Anchor="C,B" Offset="0,50" Size="200,32" Style="SmallButton" String="Suggest teams" />
-        <Label ID="EloSourceLabel" Anchor="C,B" Offset="0,12" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" WrapWidth="276" />
-      </Grid>
-    </Box>
 
     <!-- Player Listing Background -->
     <ScrollPanel Anchor="L,T" ID="ListingScrollPanel" Vertical="1" Offset="18,185" Size="588,360" AutoScrollBar="1" >

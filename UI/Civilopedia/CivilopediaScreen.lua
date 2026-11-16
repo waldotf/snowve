@@ -3,6 +3,7 @@
 -------------------------------------------------
 include( "InstanceManager" );
 include( "IconSupport" );
+include( "SkirmCivTiers" ); -- tier lists of the lobby drafter
 
 -- table.sort method for sorting alphabetically.
 function Alphabetically(a, b)
@@ -64,6 +65,8 @@ local searchableList = {};
 local categorizedList = {};
 local absurdlyLargeNumTopicsInCategory = 10000;
 local homePageOfCategoryID = 9999;
+local civTierPageID = 2000; -- Civilization Tiers page in the Civilizations category (civs < 1000, leaders 1000 + civ)
+local civTierPageName = "Civilization Tiers";
 
 -- These projects were more of an implementation detail and not explicit projects
 -- that the user can build.  So to avoid confusion, we shall ignore them from the pedia.
@@ -1071,7 +1074,14 @@ CivilopediaCategory[CategoryCivilizations].PopulateList = function()
 	
 	-- sort this list alphabetically by localized name
 	table.sort(sortedList[CategoryCivilizations][2], Alphabetically);
-					
+
+	-- Civilization Tiers page
+	local article = {};
+	article.entryName = civTierPageName;
+	article.entryID = civTierPageID;
+	article.entryCategory = CategoryCivilizations;
+	searchableList[Locale.ToLower(civTierPageName)] = article;
+	categorizedList[(CategoryCivilizations * absurdlyLargeNumTopicsInCategory) + civTierPageID] = article;
 end
 
 CivilopediaCategory[CategoryCityStates].PopulateList = function()
@@ -3797,6 +3807,52 @@ CivilopediaCategory[CategoryPeople].SelectArticle =  function( rawPeopleID, shou
 end
 
 
+-- Civilization Tiers page: the civs of each tier of the lobby drafter (SkirmCivTiers.lua), then the civs
+-- the drafter never offers.
+function DisplayCivTierPage()
+	Controls.ArticleID:SetText( civTierPageName );
+	g_BBTextManager:ResetInstances();
+
+	local tierCivs = {};
+	local function AddSection( header, names )
+		table.sort( names, function( a, b ) return Locale.Compare( a, b ) == -1; end );
+		local thisBBTextInstance = g_BBTextManager:GetInstance();
+		if thisBBTextInstance then
+			thisBBTextInstance.BBTextHeader:SetText( header .. " (" .. #names .. ")" );
+			UpdateSuperWideTextBlock( table.concat( names, ", " ), thisBBTextInstance.BBTextLabel, thisBBTextInstance.BBTextInnerFrame, thisBBTextInstance.BBTextFrame );
+		end
+	end
+
+	for _, tier in ipairs( SkirmCivTiers.Order ) do
+		local names = {};
+		for _, drafterName in ipairs( SkirmCivTiers[ tier ] or {} ) do
+			local civType = SkirmCivTiers.CivTypes[ drafterName ];
+			local civ = civType and GameInfo.Civilizations[ civType ];
+			if civ then
+				tierCivs[ civ.Type ] = true;
+				table.insert( names, Locale.ConvertTextKey( civ.ShortDescription ) );
+			else
+				table.insert( names, drafterName );
+			end
+		end
+		if #names > 0 then
+			AddSection( tier .. " Tier", names );
+		end
+	end
+
+	local others = {};
+	for civ in GameInfo.Civilizations() do
+		if civ.Type ~= "CIVILIZATION_MINOR" and civ.Type ~= "CIVILIZATION_BARBARIAN" and not tierCivs[ civ.Type ] then
+			table.insert( others, Locale.ConvertTextKey( civ.ShortDescription ) );
+		end
+	end
+	if #others > 0 then
+		AddSection( "Not in the Drafter", others );
+	end
+
+	Controls.BBTextStack:SetHide( false );
+end
+
 CivilopediaCategory[CategoryCivilizations].SelectArticle = function( rawCivID, shouldAddToList )
 	print("CivilopediaCategory[CategoryCivilizations].SelectArticle");
 	if selectedCategory ~= CategoryCivilizations then
@@ -3814,7 +3870,9 @@ CivilopediaCategory[CategoryCivilizations].SelectArticle = function( rawCivID, s
 		endTopic = currentTopic;
 	end
 
-	if rawCivID < 1000 then
+	if rawCivID == civTierPageID then
+		DisplayCivTierPage();
+	elseif rawCivID < 1000 then
 		if rawCivID ~= -1 then
 		
 			local thisCiv = GameInfo.Civilizations[rawCivID];
@@ -5702,6 +5760,17 @@ CivilopediaCategory[CategoryCivilizations].SelectHeading = function( selectedSec
 		otherSortedList[tostring( thisListInstance.ListItemButton )] = sortOrder;
 	end
 
+	-- then the Civilization Tiers page
+	local thisListInstance = g_ListItemManager:GetInstance();
+	if thisListInstance then
+		sortOrder = sortOrder + 1;
+		thisListInstance.ListItemLabel:SetText( civTierPageName );
+		thisListInstance.ListItemButton:SetVoids( civTierPageID, addToList );
+		thisListInstance.ListItemButton:RegisterCallback( Mouse.eLClick, CivilopediaCategory[CategoryCivilizations].SelectArticle );
+		thisListInstance.ListItemButton:SetToolTipCallback( TipHandler );
+		otherSortedList[tostring( thisListInstance.ListItemButton )] = sortOrder;
+	end
+
 	for section = 1, 2, 1 do	
 		-- add a section header
 		local thisHeaderInstance = g_ListHeadingManager:GetInstance();
@@ -6589,6 +6658,17 @@ CivilopediaCategory[CategoryCivilizations].DisplayList = function()
 		thisListInstance.ListItemLabel:SetText( Locale.ConvertTextKey( "TXT_KEY_PEDIA_CIVILIZATIONS_PAGE_LABEL" ));
 		thisListInstance.ListItemButton:SetVoids( homePageOfCategoryID, addToList );
 		thisListInstance.ListItemButton:RegisterCallback( Mouse.eLClick, CivilopediaCategory[CategoryCivilizations].buttonClicked );
+		thisListInstance.ListItemButton:SetToolTipCallback( TipHandler );
+		otherSortedList[tostring( thisListInstance.ListItemButton )] = sortOrder;
+	end
+
+	-- then the Civilization Tiers page
+	local thisListInstance = g_ListItemManager:GetInstance();
+	if thisListInstance then
+		sortOrder = sortOrder + 1;
+		thisListInstance.ListItemLabel:SetText( civTierPageName );
+		thisListInstance.ListItemButton:SetVoids( civTierPageID, addToList );
+		thisListInstance.ListItemButton:RegisterCallback( Mouse.eLClick, CivilopediaCategory[CategoryCivilizations].SelectArticle );
 		thisListInstance.ListItemButton:SetToolTipCallback( TipHandler );
 		otherSortedList[tostring( thisListInstance.ListItemButton )] = sortOrder;
 	end

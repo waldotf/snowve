@@ -18,8 +18,7 @@ current maps are there already, it leaves them as they are. Other copies of the
 map pack (in Assets\Maps or in Documents\My Games\Sid Meier's Civilization 5\Maps)
 go to MalrosMapsBackup next to the Documents Maps folder, so the game cannot
 use their scripts.
-Then it clears the game cache and downloads the lobby ratings; both can be
-switched off under Options.
+Then it clears the game cache; this can be switched off under Options.
 
 Other mod packs such as LEKMOD stay where they are; the installer only lists
 them, because the game would load them together with this mod.

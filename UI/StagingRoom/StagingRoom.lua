@@ -7,7 +7,7 @@ include( "InstanceManager" );
 include( "UniqueBonuses" );
 include( "MPGameOptions" );
 include( "TurnStatusBehavior" ); -- for turn status button behavior
-include( "SkirmEloLobby" ); -- ELO panel and team balancing
+include( "SkirmCivTiers" ); -- tier lists of the drafter
 include( "SkirmDraftPicks" ); -- civ choice limited to the drafted civs
 
 -------------------------------------------------
@@ -855,7 +855,6 @@ function RefreshPlayerList()
 	Controls.SlotStack:ReprocessAnchoring();
 	ApplyStagingRoomListLayout();
 	ApplyTierDraftPanelLayout();
-	SkirmElo.Refresh();
 end
 
 
@@ -1737,7 +1736,6 @@ function ShowHideHandler( bIsHide, bIsInit )
 			g_iLocalDefaultTeamSlot = nil; -- new lobby: take the default team of the slot again
 			-- No new draft here: the screen can also show again within the same lobby. Leaving the
 			-- lobby (HandleExitRequest) and the reload of the front end after a game reset the draft.
-			SkirmElo.NewLobby(); -- new lobby: the host shares all its ratings again
 		end
 
 		if( not bBackFromPedia and
@@ -2568,155 +2566,14 @@ Controls.CivilopediaButton:RegisterCallback( Mouse.eLClick, function()
 end);
 
 -- ====== Tier lists ======
+-- The lists are in SkirmCivTiers.lua (shared with the Civilopedia).
 
-local scivs = {
-    "Argentina", 
-	"Burma", "Byzantium", 
-	"Commonwealth", "China", 
-	"England",
-	"Gauls", "Goths",
-	"Huns",
-	"Macedonia", "Maurya", 
-	"Nubia", 
-	"Rome", 
-	"Nigeria", 
-	"Sparta",
-	"Livonian Order",
-	"Teutonic Order",
-	"Russia",
-	"Uruguay",
-	"Hawaii",
-	"Wales",
-	"Atlantis",
-	"Minecraft",
-	"Bingus Empire"
-}
-
-local acivs = {
-    "America", "Ayyubids", "Aztecs", 
-    "Cuba",
-	"Nebraska",
-	"Afghanistan",
-    "Maori", "Madagascar", 
-	"Georgia",
-	"Missouri", 
-	"Los Angeles", 
-	"Denmark",
-	"Latvia",
-	"State of Israel",
-	"Canada 2",
-	"Sioux",
-	"Korea",
-	"Rashidun",
-	"Portugal",
-	"Greece",
-	"Bengal",
-	"Philippines", 
-	"Soviet Union",
-	"Polynesia",
-    "Zulu",
-	"Brunei",
-	"Tikal",
-	"Pokemon",
-	"Call of Duty",
-	"Sim City"
-}
-
-local bcivs = {
-    "Celts",
-	"Arabia", 
-	--"Feline Empire",
-	"Timurids",
-	"Carthage", "California",
-	"France",
-	"Quebec",
-	"Siam",
-	"Ottomans",
-	"Bolivia",
-	"Kongo",
-    "Norway",
-	"Persia", 
-    "Hungary",
-	"Qin",
-	"Netherlands",
-	"Texas",
-	"Songhai",
-	"Colombia",
-	"Triumvirate",
-	"Paraguay",
-	"Olmec",
-	"Oregon",
-	"R'lyeh",
-	"Wallachia",
-	"Assassin's Creed",
-    "Iroquois",
-    "Normandy",
-    "Zimbabwe"
-}
-
-local ccivs = {
-    "Babylon", "Belgium", "Bohemia", "Brazil", "Bulgaria",
-    "Franks",
-	"Mexico", "Moors",
-	"Germany", 
-	"Akkad",
-	"Umayyads",
-	"Moldova",
-	"Prussia",
-	"Jerusalem",
-	"Khmer", 
-	"Maya",
-	"Las Vegas",
-	"Poland", 
-    "Ireland",
-    "Mongolia", "Manchuria", 
-    "Romania",
-    "Spain", "Switzerland",
-    "Venice",
-	"Morocco",
-	"Skyrim"
-}
-
-local dcivs = {
-    "Australia",
-    "Greenland",
-	"Armenia",
-	"Hormuz",
-	"Bavaria",
-	"Aksum", 
-	"Sumeria",
-	"Vandals",
-	"Shoshone",
-	"Italy",
-	"Golden Horde",
-    "Hittites",
-    "Inca",
-    "Japan",  
-	"Palmyra",
-	"Ethiopia",
-	"Tibet", 
-	"Ukraine",
-	"Washington",
-	"United Kingdom",
-	"North Korea"
-}
-
-local fcivs = {
-    "Assyria", "Austria",
-    "Blackfoot", "Boers",
-    "Canada",
-    "Egypt",
-	"Indonesia",
-    "Finland",
-    "Iceland", "India", "Israel",
-    "Lithuania",
-    "Scotland",
-    "Mysore",
-    "Papal States",
-    "Sweden",
-	--"Vietnam", "Barbarians", 
-    "Turkey"
-}
+local scivs = SkirmCivTiers.S;
+local acivs = SkirmCivTiers.A;
+local bcivs = SkirmCivTiers.B;
+local ccivs = SkirmCivTiers.C;
+local dcivs = SkirmCivTiers.D;
+local fcivs = SkirmCivTiers.F;
 
 -- Tier pool map used by tiered drafter button callback.
 local g_TierPools = {
@@ -3527,10 +3384,6 @@ function ApplyTierDraftPanelLayout()
 		Controls.TierDraftScroll:SetSizeY( panelHeight - 62 );
 		Controls.TierDraftScroll:CalculateInternalSize();
 	end
-
-	-- ELO panel: mirror of the tier panels on the right, from the lobby tier top to the drafter bottom.
-	local eloTop = math.max( listTop - LOBBY_TIER_PANEL_HEIGHT - LOBBY_TIER_PANEL_GAP, 0 );
-	SkirmElo.ApplyLayout( mainGridWidth - tierDraftX - TIER_DRAFT_PANEL_WIDTH, eloTop, listTop + panelHeight - eloTop, listBottom - eloTop );
 end
 
 function RenderTierDraftPanel( draftResults, gameRankKey )
