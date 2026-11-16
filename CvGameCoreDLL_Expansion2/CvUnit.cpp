@@ -60,6 +60,7 @@
 #endif
 
 #include "CvSentry.h"	// outside the !FINAL_RELEASE block above: the Mod build defines FINAL_RELEASE
+extern volatile unsigned int g_uiSnowveDeleteEpoch;	// CvLuaSupport.cpp
 
 // Come back to this
 #include "LintFree.h"
@@ -349,6 +350,7 @@ bool CvUnit::IsLiveInstance(const CvUnit* pUnit)
 //	--------------------------------------------------------------------------------
 CvUnit::~CvUnit()
 {
+	++g_uiSnowveDeleteEpoch;
 	m_thisHandle.ignoreDestruction(true);
 	FSerialization::unitsToCheck.erase(this);
 	if(!gDLL->GetDone() && GC.IsGraphicsInitialized())  // don't need to remove entity when the app is shutting down, or crash can occur
