@@ -286244,6 +286244,10 @@ Fruitstrike
 			<UnitType>UNIT_FINNISH_FOREST_PATROL</UnitType>
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType>
 		</Row>
+		<Row>
+			<UnitType>UNIT_FINNISH_FOREST_PATROL</UnitType>
+			<PromotionType>PROMOTION_SHOOTS_GUNPOWDER</PromotionType>
+		</Row>
 		<!-- Akkad units -->
 		<Row>
 			<UnitType>UNIT_LITE_AKKAD_LAPUTTU</UnitType>
