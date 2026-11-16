@@ -41382,11 +41382,6 @@ Fruitstrike
 			<Experience>15</Experience>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_ARSENAL_DEMOCRACY</BuildingType>
-			<DomainType>DOMAIN_AIR</DomainType>
-			<Experience>15</Experience>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_SPARTA</BuildingType>
 			<DomainType>DOMAIN_LAND</DomainType>
 			<Experience>30</Experience>
@@ -48935,11 +48930,6 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_ZAVOD</BuildingType>
 			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-			<Experience>15</Experience>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ARSENAL_DEMOCRACY</BuildingType>
-			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
 			<Experience>15</Experience>
 		</Row>
 	</Building_UnitCombatFreeExperiences>
@@ -247467,6 +247457,24 @@ Fruitstrike
 	</Table>
 	<Policy_UnitCombatFreeExperiences>
 		<Delete />
+		<!-- Arsenal of Democracy: +15 XP for air units and Helicopters trained in any city. This was
+		     BUILDING_ARSENAL_DEMOCRACY in every city, kept there by Lua on CityCaptureComplete and friends;
+		     every air combat class is listed (Nukes can't be promoted). -->
+		<Row>
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
+			<FreeExperience>15</FreeExperience>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
+			<FreeExperience>15</FreeExperience>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+			<FreeExperience>15</FreeExperience>
+		</Row>
 
 	</Policy_UnitCombatFreeExperiences>
 
