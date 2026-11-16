@@ -1315,6 +1315,29 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 	CvPlot* pPlot;
 	CvString strBuffer;
 
+	// UAE (Al Qasimi): an enemy combat unit on the tile where a UAE Cargo Ship dies plunders 200 Gold.
+	// This was uae.lua's DetectPlunder on the CanSaveUnit hook. CallTestAll drops the game core lock, so
+	// that listener opened a window for the UI thread at the start of every unit death in the game.
+	// CanSaveUnit now has no listeners and is in the unlistened-hook table.
+	{
+		static const UnitClassTypes eCargoShipClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_CARGO_SHIP", true);
+		CvPlot* pkKillPlot = plot();
+		if(eCargoShipClass != NO_UNITCLASS && getUnitClassType() == eCargoShipClass && pkKillPlot != NULL &&
+		   strcmp(GET_PLAYER(getOwner()).getCivilizationTypeKey(), "CIVILIZATION_UAE") == 0)
+		{
+			const CvTeam& kUAETeam = GET_TEAM(getTeam());
+			for(int iI = 0; iI < pkKillPlot->getNumUnits(); iI++)
+			{
+				CvUnit* pkPlunderer = pkKillPlot->getUnitByIndex(iI);
+				if(pkPlunderer != NULL && pkPlunderer->GetCombatLimit() > 0 && kUAETeam.isAtWar(pkPlunderer->getTeam()))
+				{
+					GET_PLAYER(pkPlunderer->getOwner()).GetTreasury()->ChangeGold(200);
+					break;
+				}
+			}
+		}
+	}
+
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if(pkScriptSystem)
 	{

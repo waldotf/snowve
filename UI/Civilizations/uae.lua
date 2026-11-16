@@ -31,35 +31,7 @@ function ZabonahRouteGold(iPlayer)
 	end
 end
 
-local tClasses = {}
-tClasses[GameInfoTypes.UNITCLASS_CARGO_SHIP] = GameInfoTypes.UNITCLASS_CARGO_SHIP
-
-function DetectPlunder(iPlayer, iUnit)
-    local pPlayer = Players[iPlayer]
-    local pUnit = pPlayer:GetUnitByID(iUnit)
-    local iUnitClass = pUnit:GetUnitClassType()
-    
-	if pPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UAE"] then
-		if tClasses[iUnitClass] ~= nil then
-			local pTeam = Teams[pPlayer:GetTeam()]
-			local pPlot = pUnit:GetPlot()
-			local iNumUnits = pPlot:GetNumUnits()
-			for iVal = 0,(iNumUnits - 1) do
-				local pLUnit = pPlot:GetUnit(iVal)
-				if pLUnit:GetCombatLimit() > 0 and pTeam:IsAtWar(pLUnit:GetTeam()) then
-					QasimiPillageGold(Players[pLUnit:GetOwner()])
-					break
-				end
-			end
-		end
-	end
-function QasimiPillageGold(player)
-	local goldPillaged = 200
-	player:ChangeGold(goldPillaged)
-end
-    
-    return false
-end
+-- Cargo Ship plunder gold (was DetectPlunder on GameEvents.CanSaveUnit) is in the DLL: CvUnit::kill.
 
 function UAEWonderBuilt(playerID, cityID, buildingID)
 	local player = Players[playerID]
@@ -78,5 +50,4 @@ if bIsActive then
 Events.UnitSelectionChanged.Add(ZabonahRouteHighlight)
 GameEvents.PlayerDoTurn.Add(ZabonahRouteGold)
 GameEvents.CityConstructed.Add(UAEWonderBuilt)
-GameEvents.CanSaveUnit.Add(DetectPlunder)
 end

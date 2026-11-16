@@ -87,6 +87,7 @@ static const char* const s_aszUnlistenedLuaHooks[] =
 	"CanRazeOverride",
 	"CanRebaseInCity",
 	"CanRebaseTo",
+	"CanSaveUnit",
 	"CanStartMission",
 	"CircumnavigatedGlobe",
 	"CityBuildingsIsBuildingSellable",
