@@ -60,7 +60,7 @@ bool SkipUIThreadQuery()
 {
 	static int s_iGuard = -1;	// read once; a racing first read just reads the define twice
 	if(s_iGuard < 0)
-		s_iGuard = GC.getDefineINT("SNOWVE_UI_HOOK_GUARD", false);
+		s_iGuard = GC.getSNOWVE_UI_HOOK_GUARD();
 	if(s_iGuard <= 0 || gDLL->IsGameCoreThread() || !gDLL->IsGameCoreExecuting())
 		return false;
 	CvSentry::IncrementCounter("lua.ui_hook_skipped");
