@@ -8,12 +8,18 @@
 -- and every city is recounted at the start of each turn and when the whole map's fog changes.
 -- EUI draws aircraft differently and its copy is unchanged.
 --
--- Snowve: attacked units get their own flag shade, both copies. A flag of the active team's units is drawn at full
--- strength while the unit is ready, dimmed when it is out of moves (base 0.45, EUI 0.5, as before), and in between
--- (0.75, SNOWVE_ATTACKED_ALPHA) when it attacked this turn and can still move (Blitz, moves after attack, ranged
--- units). Needs Unit:GetNumAttacksMadeThisTurn from the DLL; without it the flags shade as before. The shade is
--- worked out again on every dim event (the DLL sends one whenever a unit's moves change, so after each attack),
--- at turn start and on SerialEventUnitInfoDirty. It replaces the crossed swords of the old SnowveAttackedFlags.
+-- Snowve: the flag rim of the active team's units shows what the unit can still do this turn, both copies. The rim
+-- (FlagBaseOutline) is normally the civ's icon color; for the active team it is (SnowveRimColor):
+--   pale green  full movement: has not moved or attacked this turn (a unit healing in place shows this too)
+--   pale red    moved, has moves left (and its attack, if it can attack)
+--   pale purple attacked this turn, has moves left (Blitz, moves after attack, ranged units)
+--   grey        no moves left; the flag is also dimmed (base 0.45, EUI 0.5), as before
+-- Pale on purpose, so the rim reads as a state and not as another civ's color. Other teams' flags keep the civ
+-- color. Worked out again on every dim event (the DLL sends one whenever a unit's moves change,
+-- CvUnit::setMoves), at turn start and on SerialEventUnitInfoDirty. "Attacked" needs
+-- Unit:GetNumAttacksMadeThisTurn from the DLL; without it those units show pale red. Replaces the in-between
+-- alpha (0.75) attacked units had, too close to the others to read, and before it the crossed swords of the old
+-- SnowveAttackedFlags. Colors are the SNOWVE_RIM_* constants in each copy.
 --
 -- This file holds two copies, because Snowve's package beats EUI's and this file replaces EUI's UnitFlagManager.lua:
 --   1. without EUI, or EUI without its UnitFlagManager folder: the base game's (BNW)
@@ -49,23 +55,33 @@ local GreyFog  = 1; -- once seen
 local WhiteFog = 2; -- eyes on
 local g_DimAlpha = 0.45;
 local g_DimAirAlpha = 0.6;
-local SNOWVE_ATTACKED_ALPHA = 0.75; -- Snowve: attacked this turn, can still move (see the file header)
 
--- Snowve: the flag's alpha: full, attacked (in between) or dimmed (out of moves); a selected flag is never shaded.
+-- Snowve: the flag's alpha: dimmed when out of moves, except a selected flag (the base game's rule).
 local function SnowveFlagShade( flag )
-    if( flag.m_OverrideDimmedFlag ) then
-        return 1.0;
-    elseif( flag.m_IsDimmed ) then
+    if( flag.m_IsDimmed and not flag.m_OverrideDimmedFlag ) then
         return g_DimAlpha;
     end
-    local pPlayer = Players[ flag.m_PlayerID ];
-    local pUnit = pPlayer and pPlayer:GetUnitByID( flag.m_UnitID );
-    if( pUnit ~= nil and pUnit.GetNumAttacksMadeThisTurn ~= nil and not pUnit:IsDead()
-        and pPlayer:GetTeam() == Game.GetActiveTeam()
-        and pUnit:GetNumAttacksMadeThisTurn() > 0 and pUnit:MovesLeft() > 0 ) then
-        return SNOWVE_ATTACKED_ALPHA;
-    end
     return 1.0;
+end
+
+-- Snowve: rim colors for the active team's units by what they can still do this turn (see the file header).
+local SNOWVE_RIM_FULL     = Vector4( 0.70, 1.00, 0.70, 1 ); -- full movement: pale green
+local SNOWVE_RIM_MOVED    = Vector4( 1.00, 0.65, 0.65, 1 ); -- moved, has moves left: pale red
+local SNOWVE_RIM_ATTACKED = Vector4( 0.82, 0.68, 1.00, 1 ); -- attacked, has moves left: pale purple
+local SNOWVE_RIM_SPENT    = Vector4( 0.55, 0.55, 0.55, 1 ); -- no moves left
+
+-- Snowve: the rim color and a key for it, or nil for another team's unit (its rim keeps the civ color).
+local function SnowveRimColor( pUnit )
+    if( pUnit == nil or pUnit:IsDead() or pUnit:GetTeam() ~= Game.GetActiveTeam() ) then
+        return nil;
+    elseif( pUnit:MovesLeft() <= 0 ) then
+        return SNOWVE_RIM_SPENT, "spent";
+    elseif( pUnit.GetNumAttacksMadeThisTurn ~= nil and pUnit:GetNumAttacksMadeThisTurn() > 0 ) then
+        return SNOWVE_RIM_ATTACKED, "attacked";
+    elseif( pUnit:MovesLeft() >= pUnit:MaxMoves() ) then
+        return SNOWVE_RIM_FULL, "full";
+    end
+    return SNOWVE_RIM_MOVED, "moved";
 end
 
 local GarrisonOffset = Vector2( -43, -39 );
@@ -351,7 +367,31 @@ local g_UnitFlagClass =
         self.m_Instance.FlagBase:SetColor( flagColor );
         self.m_Instance.UnitIcon:SetColor( iconColor );
         self.m_Instance.FlagBaseOutline:SetColor( iconColor );
+        self.m_SnowveRimKey = "civ"; -- Snowve
+        self:SnowveUpdateRim(); -- Snowve
 
+    end,
+
+    ------------------------------------------------------------------
+    -- Snowve: the rim shows the unit's state for the active team (SnowveRimColor), the civ color otherwise.
+    ------------------------------------------------------------------
+    SnowveUpdateRim = function( self )
+        local rim, key = SnowveRimColor( self.m_Player:GetUnitByID( self.m_UnitID ) );
+        if( rim == nil ) then
+            key = "civ";
+        end
+        if( key == self.m_SnowveRimKey ) then
+            return;
+        end
+        self.m_SnowveRimKey = key;
+        if( rim == nil ) then
+            local iconColor, flagColor = self.m_Player:GetPlayerColors();
+            if( self.m_Player:IsMinorCiv() ) then
+                iconColor = flagColor;
+            end
+            rim = iconColor;
+        end
+        self.m_Instance.FlagBaseOutline:SetColor( rim );
     end,
 
 
@@ -897,6 +937,7 @@ local g_UnitFlagClass =
     -----------------------------------------------------------------
     ------------------------------------------------------------------
     UpdateDimmedState = function( self )
+		self:SnowveUpdateRim(); -- Snowve
 		local shadeAlpha = SnowveFlagShade( self ); -- Snowve: was g_DimAlpha when dimmed and not overridden
 		if( shadeAlpha < 1.0 ) then
             self.m_Instance.Anchor:SetAlpha( shadeAlpha );
@@ -1550,16 +1591,13 @@ end
 Events.UnitShouldDimFlag.Add( OnDimEvent );
 
 ------------------------------------------------------------
--- Snowve: shade again the flags of the active team's units (attacked or not), see SnowveFlagShade.
+-- Snowve: rims and shade again for every flag: the active team's show their state, a team that stopped being the
+-- active one (hot seat) gets its civ color back. SnowveUpdateRim only touches a rim whose state changed.
 ------------------------------------------------------------
 function SnowveRefreshAttackedShade()
-    local activeTeam = Game.GetActiveTeam();
     for playerID, playerTable in pairs( g_MasterList ) do
-        local pPlayer = Players[ playerID ];
-        if( pPlayer ~= nil and pPlayer:GetTeam() == activeTeam ) then
-            for _, flag in pairs( playerTable ) do
-                flag:UpdateDimmedState();
-            end
+        for _, flag in pairs( playerTable ) do
+            flag:UpdateDimmedState();
         end
     end
 end
@@ -1940,18 +1978,33 @@ local g_colorYellow = Color( 1, 1, 0, 1 )
 local g_colorRed = Color( 1, 0, 0, 1 )
 local g_colorWhite = Color( 1, 1, 1, 1 )
 
--- Snowve: the flag's alpha: full, attacked this turn with moves left (in between) or dimmed (see the file header).
-local SNOWVE_ATTACKED_ALPHA = 0.75
-local function SnowveFlagAlpha( unit, isDimmed )
-	if isDimmed then
-		return 0.5
-	elseif unit and unit.GetNumAttacksMadeThisTurn and not unit:IsDead()
-		and unit:GetTeam() == Game.GetActiveTeam()
-		and unit:GetNumAttacksMadeThisTurn() > 0 and unit:MovesLeft() > 0
-	then
-		return SNOWVE_ATTACKED_ALPHA
+-- Snowve: rim colors for the active team's units by what they can still do this turn (see the file header).
+local SNOWVE_RIM_FULL     = Color( 0.70, 1.00, 0.70, 1 ) -- full movement: pale green
+local SNOWVE_RIM_MOVED    = Color( 1.00, 0.65, 0.65, 1 ) -- moved, has moves left: pale red
+local SNOWVE_RIM_ATTACKED = Color( 0.82, 0.68, 1.00, 1 ) -- attacked, has moves left: pale purple
+local SNOWVE_RIM_SPENT    = Color( 0.55, 0.55, 0.55, 1 ) -- no moves left
+
+-- Snowve: the rim color, or nil for another team's unit (its rim keeps the civ color).
+local function SnowveRimColor( unit )
+	if not unit or unit:IsDead() or unit:GetTeam() ~= Game.GetActiveTeam() then
+		return nil
+	elseif unit:MovesLeft() <= 0 then
+		return SNOWVE_RIM_SPENT
+	elseif unit.GetNumAttacksMadeThisTurn and unit:GetNumAttacksMadeThisTurn() > 0 then
+		return SNOWVE_RIM_ATTACKED
+	elseif unit:MovesLeft() >= unit:MaxMoves() then
+		return SNOWVE_RIM_FULL
 	end
-	return 1
+	return SNOWVE_RIM_MOVED
+end
+
+-- Snowve: set the flag's rim; only touches it when the color changed (PrimaryColors entries are cached tables).
+local function SnowveUpdateRim( flag, unit )
+	local rim = SnowveRimColor( unit ) or PrimaryColors[ flag.m_PlayerID ]
+	if rim and rim ~= flag.m_SnowveRim then
+		flag.m_SnowveRim = rim
+		flag.FlagBaseOutline:SetColor( rim )
+	end
 end
 
 local DebugPrint = print
@@ -2437,6 +2490,8 @@ local function CreateNewFlag( playerID, unitID, isSelected, isHiddenByFog, isInv
 		local color = PrimaryColors[  playerID ]
 		flag.UnitIcon:SetColor( color )
 		flag.FlagBaseOutline:SetColor( color )
+		flag.m_SnowveRim = color -- Snowve
+		SnowveUpdateRim( flag, unit ) -- Snowve
 
 		---------------------------------------------------------
 		-- Set Textures
@@ -2456,7 +2511,7 @@ local function CreateNewFlag( playerID, unitID, isSelected, isHiddenByFog, isInv
 		---------------------------------------------------------
 		-- update all other info
 		flag.Anchor:SetHide( isHiddenByFog or isInvisibleToActiveTeam )
-		flag.FlagShadow:SetAlpha( SnowveFlagAlpha( unit, not unit:CanMove() ) ) -- Snowve: was unit:CanMove() and 1 or 0.5
+		flag.FlagShadow:SetAlpha( unit:CanMove() and 1 or 0.5 )
 		flag.Button:SetDisabled( g_activeTeamID ~= teamID )
 		flag.Button:SetConsumeMouseOver( g_activeTeamID == teamID )
 		UpdateFlagType( flag )
@@ -2691,22 +2746,27 @@ function( playerID, unitID, isDimmed )
 	local active_team = Game.GetActiveTeam();
 	local team = Players[playerID]:GetTeam();
 	local isActiveTeam = (active_team == team);
-		flag.FlagShadow:SetAlpha( SnowveFlagAlpha( Players[playerID]:GetUnitByID( unitID ), isDimmed and isActiveTeam ) ) -- Snowve: was (isDimmed and isActiveTeam) and 0.5 or 1.0
+		flag.FlagShadow:SetAlpha( (isDimmed and isActiveTeam) and 0.5 or 1.0 )
+		SnowveUpdateRim( flag, Players[playerID]:GetUnitByID( unitID ) ) -- Snowve
 	else
 		-- DebugUnit( playerID, unitID, "flag not found for UnitShouldDimFlag" ) end
 	end
 end)
 
--- Snowve: shade again the flags of the active team's units (attacked or not), see SnowveFlagAlpha.
+-- Snowve: rims and shade again for every flag: the active team's show their state, a team that stopped being the
+-- active one (hot seat) gets its civ color back. SnowveUpdateRim only touches a rim whose color changed.
 local function SnowveRefreshAttackedShade()
 	local activeTeam = Game.GetActiveTeam()
 	for playerID, flags in pairs( g_UnitFlags ) do
 		local player = Players[ playerID ]
-		if player and player:GetTeam() == activeTeam then
+		if player then
 			for unitID, flag in pairs( flags ) do
 				local unit = player:GetUnitByID( unitID )
 				if unit and not unit:IsDead() then
-					flag.FlagShadow:SetAlpha( SnowveFlagAlpha( unit, unit:MovesLeft() <= 0 ) )
+					SnowveUpdateRim( flag, unit )
+					if player:GetTeam() == activeTeam then
+						flag.FlagShadow:SetAlpha( unit:MovesLeft() <= 0 and 0.5 or 1 )
+					end
 				end
 			end
 		end
