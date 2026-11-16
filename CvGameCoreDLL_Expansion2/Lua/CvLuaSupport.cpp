@@ -50,6 +50,109 @@ struct UIHookWindow
 	}
 };
 }
+#if defined(SNOWVE_SKIP_UNLISTENED_LUA_HOOKS)
+// GameEvents nothing in this mod listens to (no GameEvents.<Name> in any .lua in the repo, EUI or IGE).
+// Every GameEvent call releases the game core lock, listeners or not, so each of these let the other
+// thread run in the middle of the DLL function that fired it -- the UI thread inside game logic, or the
+// game core inside a DLL function the UI called (CanStartMission per mission action in
+// Game.CanHandleAction, CityCanTrain per item in a production list, ...). With no listeners the call
+// does nothing else, so returning "no listeners" up front changes no behaviour.
+// Kept in strcmp order for the binary search. tests/check_skipped_hooks.py reads the names between the
+// BEGIN/END markers and fails if a script starts listening to one; remove it here before adding one.
+static const char* const s_aszUnlistenedLuaHooks[] =
+{
+	// SKIPPED_LUA_HOOKS_BEGIN
+	"CanDeclareWar",
+	"CanDisplaceCivilian",
+	"CanLoadAt",
+	"CanParadropFrom",
+	"CanRaze",
+	"CanRazeOverride",
+	"CanRebaseInCity",
+	"CanRebaseTo",
+	"CanStartMission",
+	"CircumnavigatedGlobe",
+	"CityBuildingsIsBuildingSellable",
+	"CityCanAcquirePlot",
+	"CityCanBuyAnyPlot",
+	"CityCanBuyPlot",
+	"CityCanConstruct",
+	"CityCanCreate",
+	"CityCanMaintain",
+	"CityCanPrepare",
+	"CityCanTrain",
+	"CityConvertsReligion",
+	"CityCreated",
+	"CityStrategyCanActivate",
+	"DeclareWar",
+	"EconomicStrategyCanActivate",
+	"EndTurnTimerPause",
+	"EndTurnTimerReset",
+	"GameCoreTestVictory",
+	"GatherPerTurnReplayStats",
+	"GetFounderBenefitsReligion",
+	"GetReligionToFound",
+	"GetReligionToSpread",
+	"GetScenarioDiploModifier1",
+	"GetScenarioDiploModifier2",
+	"GetScenarioDiploModifier3",
+	"GoodyHutCanResearch",
+	"GoodyHutTechResearched",
+	"IsAbleToMakePeace",
+	"MakePeace",
+	"MilitaryStrategyCanActivate",
+	"MinorAlliesChanged",
+	"MinorFriendsChanged",
+	"NaturalWonderDiscovered",
+	"NuclearDetonation",
+	"PantheonFounded",
+	"ParadropAt",
+	"PlayerAdoptPolicyBranch",
+	"PlayerCanAdoptPolicy",
+	"PlayerCanAdoptPolicyBranch",
+	"PlayerCanConstruct",
+	"PlayerCanCreate",
+	"PlayerCanEverResearch",
+	"PlayerCanFoundPantheon",
+	"PlayerCanFoundReligion",
+	"PlayerCanMaintain",
+	"PlayerCanPrepare",
+	"PlayerCanResearch",
+	"PlayerCanTrain",
+	"PlayerPreAIUnitUpdate",
+	"SetAlly",
+	"TeamMeet",
+	"TeamSetEra",
+	"UiDiploEvent",
+	"UnitGetSpecialExploreTarget",
+	"UnitKilledInCombat",
+	"UnitPrekill",
+	// SKIPPED_LUA_HOOKS_END
+};
+
+static bool IsUnlistenedLuaHook(const char* szName)
+{
+	if(szName == NULL)
+		return false;
+	int iLow = 0;
+	int iHigh = (int)(sizeof(s_aszUnlistenedLuaHooks) / sizeof(s_aszUnlistenedLuaHooks[0])) - 1;
+	while(iLow <= iHigh)
+	{
+		const int iMid = (iLow + iHigh) / 2;
+		const int iCmp = strcmp(szName, s_aszUnlistenedLuaHooks[iMid]);
+		if(iCmp == 0)
+			return true;
+		if(iCmp < 0)
+			iHigh = iMid - 1;
+		else
+			iLow = iMid + 1;
+	}
+	return false;
+}
+#else
+static bool IsUnlistenedLuaHook(const char*) { return false; }
+#endif
+
 #include "CvLuaEnums.h"
 #include "CvLuaFractal.h"
 #include "CvLuaGameInfo.h"
@@ -107,6 +210,8 @@ void LuaSupport::DumpCallStack(lua_State* L)
 //------------------------------------------------------------------------------
 bool LuaSupport::CallHook(ICvEngineScriptSystem1* pkScriptSystem, const char* szName, ICvEngineScriptSystemArgs1* args, bool& value)
 {
+	if(IsUnlistenedLuaHook(szName))
+		return false;	// nothing listens; see s_aszUnlistenedLuaHooks
 	// Must release our lock so that if the main thread has the Lua lock and is waiting for the Game Core lock, we don't freeze
 	bool bHadLock = gDLL->HasGameCoreLock();
 	UIHookWindow kWindow(szName, bHadLock);
@@ -122,6 +227,8 @@ bool LuaSupport::CallHook(ICvEngineScriptSystem1* pkScriptSystem, const char* sz
 //------------------------------------------------------------------------------
 bool LuaSupport::CallTestAll(ICvEngineScriptSystem1* pkScriptSystem, const char* szName, ICvEngineScriptSystemArgs1* args, bool& value)
 {
+	if(IsUnlistenedLuaHook(szName))
+		return false;	// nothing listens; see s_aszUnlistenedLuaHooks
 	// Must release our lock so that if the main thread has the Lua lock and is waiting for the Game Core lock, we don't freeze
 	bool bHadLock = gDLL->HasGameCoreLock();
 	UIHookWindow kWindow(szName, bHadLock);
@@ -137,6 +244,8 @@ bool LuaSupport::CallTestAll(ICvEngineScriptSystem1* pkScriptSystem, const char*
 //------------------------------------------------------------------------------
 bool LuaSupport::CallTestAny(ICvEngineScriptSystem1* pkScriptSystem, const char* szName, ICvEngineScriptSystemArgs1* args, bool& value)
 {
+	if(IsUnlistenedLuaHook(szName))
+		return false;	// nothing listens; see s_aszUnlistenedLuaHooks
 	// Must release our lock so that if the main thread has the Lua lock and is waiting for the Game Core lock, we don't freeze
 	bool bHadLock = gDLL->HasGameCoreLock();
 	UIHookWindow kWindow(szName, bHadLock);
@@ -152,6 +261,8 @@ bool LuaSupport::CallTestAny(ICvEngineScriptSystem1* pkScriptSystem, const char*
 //------------------------------------------------------------------------------
 bool LuaSupport::CallAccumulator(_In_ ICvEngineScriptSystem1* pkScriptSystem, _In_z_ const char* szName, _In_opt_ ICvEngineScriptSystemArgs1* args, int& value)
 {
+	if(IsUnlistenedLuaHook(szName))
+		return false;	// nothing listens; see s_aszUnlistenedLuaHooks
 	// Must release our lock so that if the main thread has the Lua lock and is waiting for the Game Core lock, we don't freeze
 	bool bHadLock = gDLL->HasGameCoreLock();
 	UIHookWindow kWindow(szName, bHadLock);
@@ -167,6 +278,8 @@ bool LuaSupport::CallAccumulator(_In_ ICvEngineScriptSystem1* pkScriptSystem, _I
 //------------------------------------------------------------------------------
 bool LuaSupport::CallAccumulator(_In_ ICvEngineScriptSystem1* pkScriptSystem, _In_z_ const char* szName, _In_opt_ ICvEngineScriptSystemArgs1* args, float& value)
 {
+	if(IsUnlistenedLuaHook(szName))
+		return false;	// nothing listens; see s_aszUnlistenedLuaHooks
 	// Must release our lock so that if the main thread has the Lua lock and is waiting for the Game Core lock, we don't freeze
 	bool bHadLock = gDLL->HasGameCoreLock();
 	UIHookWindow kWindow(szName, bHadLock);
