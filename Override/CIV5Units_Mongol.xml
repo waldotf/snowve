@@ -101313,7 +101313,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Fortified Cities[ENDCOLOR][NEWLINE][ICON_MINUS]+1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production in all cities.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from defensive buildings.
+				[COLOR_POSITIVE_TEXT]Fortified Cities[ENDCOLOR][NEWLINE][ICON_MINUS]+1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in all cities.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from defensive buildings.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_TEXT"> 

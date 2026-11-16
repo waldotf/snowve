@@ -34,6 +34,8 @@ Not yet tested in a live game.
 - Commerce – Mercantilism: no longer speeds up Great Merchants by 50%. The tooltip never named this bonus; Entrepreneurship keeps its +50%.
 - Feudalism and Art of War: the first line of the tree description now fits the tree (it still described Rationalism's Science and Aesthetics' Culture).
 - Expansion: three policies are renamed to fit their effects, which do not change. Luxury Manufactory is now Fertile Rivers (+1 Food from river tiles), Military Schools is now Craft Guilds (Happiness and Culture from Workshops, Windmills and Factories), Grand Canals is now Skilled Labor (Production and Gold from Specialists).
+- Expansion: the tree opens in the Classical Era (was Medieval). Its opener makes Conquistadors and the Embassy available from then on; neither needs a technology.
+- Expansion – Fortified Cities: +1 Production in all cities (was +2), because the tree opens earlier. The +1 Food and the +1 Production from defensive buildings stay.
 
 ### Defiance maps and Installer 1.2
 
