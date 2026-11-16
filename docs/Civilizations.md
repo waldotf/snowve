@@ -1106,7 +1106,7 @@ Classical Era Melee unit that has a mystical weapon whose abilities will be disc
 ## Iran
 **Leader**: Ruhollah Mostafavi Khomeini
 
-### Unique Ability: Maālim fī at-Tarīq
+### Unique Ability: Ma'alim fi at-Tariq
 +1% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +1% <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture in the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital for each building and National Wonder in it. Units and buildings that require Uranium (nuclear weapons, the Nuclear Plant, the Giant Death Robot) take twice as long to build.
 
 Counted: buildings built with Production or bought with Faith, and National Wonders. World Wonders don't count. Twice as long means twice the <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production cost, so a Nuclear Plant also costs more Gold to buy.
