@@ -236,11 +236,14 @@ void DoSnowveCivUnitMoveEffects(CvUnit& kUnit)
 		SnowveGeneralAuraOnMove(kUnit, eTurkishAura, false);
 	}
 
-	// Bolivia: when a Colorado moves, refresh its owner's Colorados' strength from excess Happiness
-	// (bolivia.lua JFD_BoliviaBelzu_PlayerDoTurn, which still runs each turn): base + 2 per 5 excess
-	// Happiness, rounded half up, or 40 when that bonus is 0 or less.
+	// Bolivia: when any unit of Bolivia moves (or a Colorado, whoever owns it), refresh the owner's
+	// Colorados' strength from excess Happiness. bolivia.lua ran JFD_BoliviaBelzu_PlayerDoTurn (which still
+	// runs each turn) on UnitSetXY for every unit, so a capture or other move that changed Happiness
+	// updated the Colorados before they fought. Base + 2 per 5 excess Happiness, rounded half up, or 40
+	// when that bonus is 0 or less.
 	static const UnitTypes eColorado = (UnitTypes)GC.getInfoTypeForString("UNIT_COLORADO", true);
-	if(eColorado != NO_UNIT && kUnit.getUnitType() == eColorado)
+	if(eColorado != NO_UNIT && (kUnit.getUnitType() == eColorado ||
+	   (szCivKey != NULL && strcmp(szCivKey, "CIVILIZATION_LEU_BOLIVIA_BELZU") == 0)))
 	{
 		CvUnitEntry* pkColoradoInfo = GC.getUnitInfo(eColorado);
 		CvPlayer& kOwner = GET_PLAYER(kUnit.getOwner());
