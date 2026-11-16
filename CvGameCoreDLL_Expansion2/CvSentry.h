@@ -79,6 +79,16 @@ namespace CvSentry
 	                                   const char* pszExtraJson, const char* pszAttachmentFilename,
 	                                   const char* pszAttachmentContentType, const std::string& attachmentBody);
 
+	// Sends a Sentry Logs entry (a `log` envelope item) instead of an error event: for telemetry, which
+	// must not use up the error quota that crash reports need. Logs have their own quota; they show
+	// under Explore > Logs, not Issues. Fire and forget, like CaptureMessage. pszLevel takes the same
+	// names as CaptureMessage ("warning" is sent as Logs' "warn"). pAttributes is NULL or a
+	// NULL-terminated key, value array like CaptureMessage's tags; session, game_id, release and the
+	// other identity fields are added. pszExtraJson, if given, goes in as the string attribute "extra".
+	// Also leaves a breadcrumb, so the next crash report shows it.
+	void CaptureLog(const char* pszLevel, const char* pszBody, const char* const* pAttributes = NULL,
+	                const char* pszExtraJson = NULL);
+
 }	// namespace CvSentry
 
 #else	// !SNOWVE_SENTRY_MONITORING
@@ -91,6 +101,7 @@ namespace CvSentry
 	inline void CaptureMessage(const char*, const char*, const char* const* = NULL, const char* = NULL) {}
 	inline void CaptureMessageWithAttachment(const char*, const char*, const char* const*, const char*,
 	                                          const char*, const char*, const std::string&) {}
+	inline void CaptureLog(const char*, const char*, const char* const* = NULL, const char* = NULL) {}
 	inline std::string JsonEscape(const std::string& s) { return s; }
 	inline void IncrementCounter(const char*) {}
 	inline std::string CountersJson() { return "{}"; }

@@ -106,7 +106,9 @@ debug ID.
   should raise an event.
 - **Game start** -- `CvGame::DoGameStarted()` (a real EXE->DLL callback, fires once, no guessing).
   Reports map script (`CvPreGame::mapScriptName()`) and, per major player, Steam name + civ + human/AI.
-  City states are skipped (`!isMinorCiv()`) -- they turned a 3v3 into ~40 tag rows.
+  City states are skipped (`!isMinorCiv()`) -- they turned a 3v3 into ~40 tag rows. Sent to **Sentry
+  Logs** (`CvSentry::CaptureLog`; Explore > Logs, body "Game started", roster in the `extra`
+  attribute), not as an issue. See "Error quota" below.
 - **Religion** -- `CvGameReligions::FoundReligion` / `EnhanceReligion` / `AddReformationBelief`, each
   reporting the religion's *complete* belief list (`BELIEF_*` type strings, not display names), the
   founder (Steam name + civ) and the turn. Deliberately a full snapshot rather than a diff, so an
@@ -114,8 +116,9 @@ debug ID.
   `religion_event` (founded/enhanced/reformation), `religion`, `turn`, `team`. Multiplayer only. Note the
   reformation hook sits *outside* the `NQ_ADD_REFORMATION_LUA_HOOK` block so it doesn't inherit that
   flag's gating. Pantheons are NOT reported -- `PantheonFounded` has a hook in the same file if wanted.
-- **Wonders** -- `CvCity::popOrder`'s `ORDER_CONSTRUCT` / `bFinish` branch, right after the
-  `CityConstructed` hook. Reports the wonder (`BUILDING_*` type), builder (Steam name + civ), city and
+- **Wonders** -- **off for now**: the `SentryReportWonderBuilt` call in `CvCity::popOrder` is
+  commented out; uncommented, it goes to Sentry Logs like game start. `CvCity::popOrder`'s
+  `ORDER_CONSTRUCT` / `bFinish` branch, right after the `CityConstructed` hook. Reports the wonder (`BUILDING_*` type), builder (Steam name + civ), city and
   turn; tagged `wonder`, `turn` and `team`. Builder's client only. The message is just the wonder type
   so Sentry groups one issue per wonder -- with player/city/turn in it, every single build became its
   own issue. **World** wonders only -- national wonders
@@ -123,6 +126,11 @@ debug ID.
   nobody balances against (swap `isWorldWonderClass` for `isNationalWonderClass` to change that).
   Hooked at production completion rather than `CreateBuilding`, which also fires for free grants
   (`FreeBuildingThisCity` and friends) that were never actually built.
+- **Error quota.** Sentry's monthly error quota covers every event in Issues, crashes included. In
+  November 2026 "Game started" (about 1,700 since Oct 21) and "Wonder built" (about 1,500) used it up
+  by Nov 9, and Sentry then dropped everything (`error_usage_exceeded`), crash reports included. Send
+  telemetry -- anything that isn't a crash or a real error -- with `CvSentry::CaptureLog`, which goes
+  to Logs and their own quota. Check for drops under Stats (or `find_dropped_events` in the Sentry MCP).
 - **Graphs** -- `CvGame::setGameState()`'s `GAMESTATE_OVER` branch builds a `CvReplayInfo` (same struct
   `UI/ReplayViewer.lua` reads) and sends the whole thing as a Sentry envelope **attachment**
   (`game-graphs.json`), with only a small curated summary inline in `extra` (final Gold / Military

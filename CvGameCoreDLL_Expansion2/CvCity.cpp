@@ -51,7 +51,9 @@
 OBJECT_VALIDATE_DEFINITION(CvCity)
 
 #ifdef SNOWVE_SENTRY_MONITORING
-/// Reports a completed WORLD wonder: which wonder, who built it, where, what turn. Builder's client
+/// Reports a completed WORLD wonder to Sentry Logs: which wonder, who built it, where, what turn.
+/// Switched off for now: its call in popOrder is commented out. As error events, wonders were most of
+/// the monthly error quota, which from Nov 9 2026 left no room for crash reports. Builder's client
 /// only -- popOrder runs on every machine. World wonders only; national ones would triple volume (swap
 /// isWorldWonderClass for isNationalWonderClass to include them). Hooked here rather than
 /// CreateBuilding, which also fires for free grants that were never built.
@@ -119,7 +121,7 @@ static void SentryReportWonderBuilt(CvCity& kCity, CvBuildingEntry* pkBuildingIn
 		"turn", strTurn.c_str(),
 		"team", strTeam.c_str(),
 		NULL };
-	CvSentry::CaptureMessage("info", ossMessage.str().c_str(), pTags, ossExtra.str().c_str());
+	CvSentry::CaptureLog("info", ossMessage.str().c_str(), pTags, ossExtra.str().c_str());
 }
 #endif	// SNOWVE_SENTRY_MONITORING
 
@@ -13827,7 +13829,8 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				}
 
 #ifdef SNOWVE_SENTRY_MONITORING
-				SentryReportWonderBuilt(*this, pkBuildingInfo);
+				// Wonder reports are off for now (see SentryReportWonderBuilt); uncomment to send them to Sentry Logs.
+				// SentryReportWonderBuilt(*this, pkBuildingInfo);
 #endif
 
 				int iLostProduction = std::max(0, iOverflow - iMaxOverflow);

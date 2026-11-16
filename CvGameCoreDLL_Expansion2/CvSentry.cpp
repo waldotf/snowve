@@ -692,6 +692,94 @@ void CaptureMessageWithAttachment(const char* pszLevel, const char* pszMessage, 
 }
 
 // ---------------------------------------------------------------------------------------------------
+// CaptureLog -- Sentry Logs, for telemetry that must not use the error quota
+// ---------------------------------------------------------------------------------------------------
+
+// Seconds since the Unix epoch, with milliseconds: the timestamp a log entry takes.
+static std::string UnixTimestampNow()
+{
+	FILETIME ft;
+	GetSystemTimeAsFileTime(&ft);
+	ULARGE_INTEGER uli;
+	uli.LowPart = ft.dwLowDateTime;
+	uli.HighPart = ft.dwHighDateTime;
+	const unsigned __int64 ui100ns = uli.QuadPart - 116444736000000000ui64;	// FILETIME counts from 1601
+	std::ostringstream oss;
+	oss << (ui100ns / 10000000) << "." << std::setfill('0') << std::setw(3)
+	    << (unsigned int)((ui100ns / 10000) % 1000);
+	return oss.str();
+}
+
+// One string attribute, `"key":{"value":"...","type":"string"}`, comma-separated from the ones before.
+static void AppendLogAttribute(std::ostringstream& oss, bool& bFirst, const char* pszKey, const std::string& value)
+{
+	if(!bFirst)
+		oss << ",";
+	bFirst = false;
+	oss << "\"" << JsonEscape(pszKey) << "\":{\"value\":\"" << JsonEscape(value) << "\",\"type\":\"string\"}";
+}
+
+void CaptureLog(const char* pszLevel, const char* pszBody, const char* const* pAttributes, const char* pszExtraJson)
+{
+	std::string level = pszLevel ? pszLevel : "info";
+	if(level == "warning")
+		level = "warn";	// Logs' name for it
+	AddBreadcrumb("log", pszBody ? pszBody : "");
+
+	// The same identity CaptureMessage puts in tags. trace_id is the session id (32 hex characters, one
+	// per DLL load), so one session's entries share a trace.
+	std::ostringstream entry;
+	entry << "{\"timestamp\":" << UnixTimestampNow()
+	      << ",\"trace_id\":\"" << JsonEscape(g_sessionId.empty() ? GenerateEventId() : g_sessionId) << "\""
+	      << ",\"level\":\"" << JsonEscape(level) << "\""
+	      << ",\"body\":\"" << JsonEscape(pszBody ? pszBody : "") << "\""
+	      << ",\"attributes\":{";
+	bool bFirst = true;
+	AppendLogAttribute(entry, bFirst, "sentry.release", ReleaseString());
+	AppendLogAttribute(entry, bFirst, "session", g_sessionId);
+	AppendLogAttribute(entry, bFirst, "version_source", VersionSource());
+	if(g_szDllBuild[0] != '\0')
+		AppendLogAttribute(entry, bFirst, "dll_build", g_szDllBuild);
+	if(g_szExeName[0] != '\0')
+		AppendLogAttribute(entry, bFirst, "exe", g_szExeName);
+	if(g_szInstallId[0] != '\0')
+		AppendLogAttribute(entry, bFirst, "user.id", g_szInstallId);
+	if(g_bBreadcrumbsCsReady)
+	{
+		EnterCriticalSection(&g_csBreadcrumbs);
+		const std::string gameId = g_gameId;
+		LeaveCriticalSection(&g_csBreadcrumbs);
+		if(!gameId.empty())
+			AppendLogAttribute(entry, bFirst, "game_id", gameId);
+	}
+	if(pAttributes != NULL)
+	{
+		for(const char* const* p = pAttributes; p[0] != NULL && p[1] != NULL; p += 2)
+			AppendLogAttribute(entry, bFirst, p[0], p[1]);
+	}
+	if(pszExtraJson != NULL)
+		AppendLogAttribute(entry, bFirst, "extra", pszExtraJson);
+	entry << "}}";
+
+	// One `log` item holding one entry. ingest_settings has Sentry fill in the sender's location, as
+	// ip_address {{auto}} does for events.
+	std::ostringstream payload;
+	payload << "{\"version\":2,\"ingest_settings\":{\"infer_ip\":\"auto\",\"infer_user_agent\":\"auto\"},"
+	        << "\"items\":[" << entry.str() << "]}";
+	const std::string strPayload = payload.str();
+
+	std::ostringstream envelope;
+	envelope << "{}\n";
+	envelope << "{\"type\":\"log\",\"item_count\":1,\"content_type\":\"application/vnd.sentry.items.log+json\","
+	         << "\"length\":" << (unsigned int)strPayload.size() << "}\n";
+	envelope << strPayload << "\n";
+
+	std::string body = envelope.str();
+	PostInBackground("/api/" + std::string(kSentryProjectId) + "/envelope/",
+	                 "application/x-sentry-envelope", body, "log");
+}
+
+// ---------------------------------------------------------------------------------------------------
 // crash capture: exception filter writes to disk only, never touches the network.
 // ---------------------------------------------------------------------------------------------------
 

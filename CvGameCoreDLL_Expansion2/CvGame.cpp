@@ -987,8 +987,9 @@ void CvGame::DoGameStarted()
 		// Per-game totals, not per-process: see CvSentry::IncrementCounter.
 		CvSentry::ResetCounters();
 
-		// Message is deliberately CONSTANT: Sentry fingerprints on it, and putting the roster here made
-		// every lineup its own issue. The roster lives in extra instead.
+		// Sent to Sentry Logs (CaptureLog), not as an error event: one per game used up most of the
+		// monthly error quota, and from Nov 9 2026 Sentry dropped every crash report. The body stays
+		// constant so the entries can be searched for as one; the roster goes in the "extra" attribute.
 		std::ostringstream ossMessage;
 		ossMessage << "Game started";
 
@@ -1047,7 +1048,7 @@ void CvGame::DoGameStarted()
 		vecTagStorage.push_back("player_count");
 		vecTagStorage.push_back(ossCount.str());
 
-		// Low-cardinality tags only, so they stay useful as Sentry facets.
+		// Low-cardinality attributes only, so they stay useful as filters.
 		std::ostringstream ossHumans;
 		ossHumans << iHumanCount;
 		vecTagStorage.push_back("human_count");
@@ -1059,7 +1060,7 @@ void CvGame::DoGameStarted()
 			vecTags.push_back(vecTagStorage[uiTag].c_str());
 		vecTags.push_back(NULL);
 
-		CvSentry::CaptureMessage("info", ossMessage.str().c_str(), &vecTags[0], ossExtra.str().c_str());
+		CvSentry::CaptureLog("info", ossMessage.str().c_str(), &vecTags[0], ossExtra.str().c_str());
 	}
 #endif
 }
