@@ -1618,8 +1618,20 @@ void CvGame::assignStartingPlots()
 }
 
 //	---------------------------------------------------------------------------
+namespace
+{
+// Times CvGame::update for Sentry on every path out of it, including the early return below.
+struct SentryUpdateTimer
+{
+	SentryUpdateTimer() { CvSentry::NoteCoreUpdateBegin(); }
+	~SentryUpdateTimer() { CvSentry::NoteCoreUpdateEnd(); }
+};
+}
+
 void CvGame::update()
 {
+	SentryUpdateTimer kSentryUpdateTimer;
+
 	if(IsWaitingForBlockingInput())
 	{
 		if(!GC.GetEngineUserInterface()->isDiploActive())
@@ -10343,6 +10355,8 @@ void CvGame::Read(FDataStream& kStream)
 	//when loading from file, we need to reset m_lastTurnAICivsProcessed 
 	//so that updateMoves() can turn active players after loading an autosave in simultaneous turns multiplayer.
 	m_lastTurnAICivsProcessed = -1;
+
+	CvSentry::NoteGameLoaded();
 }
 
 //	---------------------------------------------------------------------------

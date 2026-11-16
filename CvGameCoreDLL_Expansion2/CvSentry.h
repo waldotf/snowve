@@ -68,6 +68,18 @@ namespace CvSentry
 	// their own turn tag). Call when the turn changes and when a game starts or loads.
 	void SetGameContext(int iTurn, int iLocalPlayer);
 
+	// Call at the end of CvGame::Read. Counts games loaded in this process (an MP resync is a full
+	// reload) and records a memory sample with a breadcrumb. Turn changes record one too, via
+	// SetGameContext; crash reports and events carry the current figures as vm_* tags and crash reports
+	// the recent samples as extra.memory_history.
+	void NoteGameLoaded();
+
+	// Call at the start and end of CvGame::update (game core thread). Times the gap between updates and
+	// each update's length: per-turn maxima go into the memory history, a gap or update of 1 s or more
+	// leaves a "timing" breadcrumb, and events carry ms_since_core_update.
+	void NoteCoreUpdateBegin();
+	void NoteCoreUpdateEnd();
+
 	// Sets the Sentry release from the SNOWVE_VERSION XML define. Until this is called, or if the
 	// value is empty, events fall back to CIV5_XP2_DLL_VERSION; the version_source tag says which.
 	void SetModVersion(const char* pszVersion);
@@ -108,6 +120,9 @@ namespace CvSentry
 	inline void ResetCounters() {}
 	inline void SetGameId(unsigned int) {}
 	inline void SetGameContext(int, int) {}
+	inline void NoteGameLoaded() {}
+	inline void NoteCoreUpdateBegin() {}
+	inline void NoteCoreUpdateEnd() {}
 	inline void SetModVersion(const char*) {}
 }
 
