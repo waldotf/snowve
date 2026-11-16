@@ -461,6 +461,9 @@ struct MemorySample
 	LONG iLargestFreeMB;	// largest free block of address space
 	LONG iPrivateMB;		// committed private memory: heaps, the DLL's and the driver's allocations
 	LONG iLoads;			// games loaded so far in this process (first load + every resync/reload)
+	LONG iMaxGapMs;			// over the turn that just ended: longest time between two CvGame::update starts
+	LONG iMaxUpdateMs;		// over the turn that just ended: longest single CvGame::update
+	LONG iStalls;			// over the turn that just ended: gaps or updates of kStallMs or more
 };
 static const LONG kMemorySamples = 32;
 static MemorySample g_aMemorySamples[kMemorySamples];
@@ -468,11 +471,81 @@ static volatile LONG g_iMemorySampleCount = 0;
 static volatile LONG g_iGameLoads = 0;
 static volatile LONG g_iPeakUsedMB = 0;
 
+// ---------------------------------------------------------------------------------------------------
+// game core update timing -- the FireTuner probe (docs/probes/update-timing.lua) built in, since the
+// tuner can't attach to MP games. CvGame::update runs on the game core thread. The gap between two
+// starts grows when the core is held up, e.g. waiting for the game core lock while the UI holds it; a
+// long update is the core holding it. Per-turn maxima go into the memory history, and every stall
+// leaves a breadcrumb, so a crash report shows what the last seconds looked like.
+// ---------------------------------------------------------------------------------------------------
+static const LONG kStallMs = 1000;
+static LARGE_INTEGER g_liQpcFrequency;
+static LONGLONG g_llLastUpdateBegin = 0;
+static LONGLONG g_llUpdateBegin = 0;
+static volatile LONG g_iTurnMaxGapMs = 0;
+static volatile LONG g_iTurnMaxUpdateMs = 0;
+static volatile LONG g_iTurnStalls = 0;
+static volatile LONG g_iLastUpdateTick = 0;	// GetTickCount() at the last update start, read by the crash filter
+
+static LONG QpcDeltaMs(LONGLONG llFrom, LONGLONG llTo)
+{
+	if(g_liQpcFrequency.QuadPart == 0)
+		return 0;
+	return (LONG)((llTo - llFrom) * 1000 / g_liQpcFrequency.QuadPart);
+}
+
+void NoteCoreUpdateBegin()
+{
+	LARGE_INTEGER liNow;
+	if(g_liQpcFrequency.QuadPart == 0)
+		QueryPerformanceFrequency(&g_liQpcFrequency);
+	QueryPerformanceCounter(&liNow);
+	InterlockedExchange(&g_iLastUpdateTick, (LONG)GetTickCount());
+	if(g_llLastUpdateBegin != 0)
+	{
+		const LONG iGapMs = QpcDeltaMs(g_llLastUpdateBegin, liNow.QuadPart);
+		if(iGapMs > g_iTurnMaxGapMs)
+			g_iTurnMaxGapMs = iGapMs;
+		if(iGapMs >= kStallMs)
+		{
+			++g_iTurnStalls;
+			IncrementCounter("core.update_gap_stall");
+			std::ostringstream oss;
+			oss << "no game core update for " << iGapMs << " ms";
+			AddBreadcrumb("timing", oss.str().c_str());
+		}
+	}
+	g_llLastUpdateBegin = liNow.QuadPart;
+	g_llUpdateBegin = liNow.QuadPart;
+}
+
+void NoteCoreUpdateEnd()
+{
+	if(g_llUpdateBegin == 0)
+		return;
+	LARGE_INTEGER liNow;
+	QueryPerformanceCounter(&liNow);
+	const LONG iUpdateMs = QpcDeltaMs(g_llUpdateBegin, liNow.QuadPart);
+	if(iUpdateMs > g_iTurnMaxUpdateMs)
+		g_iTurnMaxUpdateMs = iUpdateMs;
+	if(iUpdateMs >= kStallMs)
+	{
+		++g_iTurnStalls;
+		IncrementCounter("core.update_long");
+		std::ostringstream oss;
+		oss << "game core update took " << iUpdateMs << " ms";
+		AddBreadcrumb("timing", oss.str().c_str());
+	}
+}
+
 // VirtualQuery walk plus GlobalMemoryStatusEx: no allocation, so it is safe from the exception filter.
 static void SampleMemory(MemorySample& kOut)
 {
 	kOut.iTurn = g_iTurn;
 	kOut.iLoads = g_iGameLoads;
+	kOut.iMaxGapMs = g_iTurnMaxGapMs;
+	kOut.iMaxUpdateMs = g_iTurnMaxUpdateMs;
+	kOut.iStalls = g_iTurnStalls;
 
 	MEMORYSTATUSEX kStatus;
 	kStatus.dwLength = sizeof(kStatus);
@@ -513,6 +586,9 @@ static void RecordMemorySample(const char* pszWhy)
 	g_aMemorySamples[iIndex % kMemorySamples] = kSample;
 	if(kSample.iUsedMB > g_iPeakUsedMB)
 		InterlockedExchange(&g_iPeakUsedMB, kSample.iUsedMB);
+	g_iTurnMaxGapMs = 0;
+	g_iTurnMaxUpdateMs = 0;
+	g_iTurnStalls = 0;
 
 	if(pszWhy != NULL)
 	{
@@ -536,7 +612,9 @@ static std::string MemoryHistoryJson()
 		if(i != iFirst)
 			oss << ",";
 		oss << "{\"turn\":" << k.iTurn << ",\"used_mb\":" << k.iUsedMB << ",\"largest_free_mb\":" << k.iLargestFreeMB
-		    << ",\"private_mb\":" << k.iPrivateMB << ",\"loads\":" << k.iLoads << "}";
+		    << ",\"private_mb\":" << k.iPrivateMB << ",\"loads\":" << k.iLoads
+		    << ",\"max_update_gap_ms\":" << k.iMaxGapMs << ",\"max_update_ms\":" << k.iMaxUpdateMs
+		    << ",\"stalls\":" << k.iStalls << "}";
 	}
 	oss << "]";
 	return oss.str();
@@ -553,6 +631,9 @@ static std::string MemoryTagsJson()
 	    << ",\"vm_private_mb\":\"" << kNow.iPrivateMB << "\""
 	    << ",\"vm_peak_used_mb\":\"" << (kNow.iUsedMB > g_iPeakUsedMB ? kNow.iUsedMB : g_iPeakUsedMB) << "\""
 	    << ",\"game_loads\":\"" << kNow.iLoads << "\"";
+	const LONG iLastTick = g_iLastUpdateTick;
+	if(iLastTick != 0)
+		oss << ",\"ms_since_core_update\":\"" << (unsigned long)(GetTickCount() - (DWORD)iLastTick) << "\"";
 	return oss.str();
 }
 
@@ -568,6 +649,7 @@ void NoteGameLoaded()
 {
 	InterlockedIncrement(&g_iGameLoads);
 	IncrementCounter("game.loads");
+	g_llLastUpdateBegin = 0;	// the load itself is not a stall
 	RecordMemorySample("game loaded");
 }
 
