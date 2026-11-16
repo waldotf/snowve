@@ -1372,7 +1372,14 @@ int CvLuaPlayer::lIsCapitalConnectedToCity(lua_State* L)
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	CvCity* pkCity = CvLuaCity::GetInstance(L, 2);
 
-	const bool bResult = pkPlayer->IsCapitalConnectedToCity(pkCity);
+	// UI callers (city banners on every refresh) used to run the shared route finder here.
+	// For the player's own non-capital cities, return the connection the game core already
+	// keeps up to date (CvCityConnections), which is also what pays the trade route gold.
+	bool bResult;
+	if(pkCity && pkCity->getOwner() == pkPlayer->GetID() && !pkCity->isCapital())
+		bResult = pkCity->IsRouteToCapitalConnected();
+	else
+		bResult = pkPlayer->IsCapitalConnectedToCity(pkCity);
 	lua_pushboolean(L, bResult);
 	return 1;
 }

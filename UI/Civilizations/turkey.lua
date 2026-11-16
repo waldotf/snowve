@@ -23,7 +23,9 @@ function TurksGeneralreset(playerID)
             for loopPlot in PlotAreaSweepIterator(plot, 2, SECTOR_NORTH, DIRECTION_CLOCKWISE, DIRECTION_OUTWARDS, CENTRE_INCLUDE) do
                 for i = 0, loopPlot:GetNumUnits() - 1, 1 do
                     local otherUnit = loopPlot:GetUnit(i)
-                    if otherUnit and otherUnit:GetOwner() == playerID and otherUnit:IsCombatUnit() then
+                    -- Only the unique unit and its upgrades: giving it to every combat unit left it on units
+                    -- that then moved away, since the move update only clears it from these.
+                    if otherUnit and otherUnit:GetOwner() == playerID and otherUnit:IsCombatUnit() and otherUnit:IsHasPromotion(GameInfoTypes.PROMOTION_FREE_UPGRADE_TURKISH) then
                         otherUnit:SetHasPromotion(promoID, true)
                     end
                 end
@@ -63,5 +65,5 @@ end
 if bIsActive then
     GiveDummyPolicy(iCiv, iPol)
     GameEvents.PlayerDoTurn.Add(TurksGeneralreset)
-    GameEvents.UnitSetXY.Add(TurksGeneralbonus)
+    -- Moved into the DLL (CvUnit.cpp DoSnowveCivUnitMoveEffects): UnitSetXY fired on every step of every unit.
 end

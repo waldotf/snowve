@@ -5641,6 +5641,11 @@ int CvGlobals::getDefineINT(const char* szName, bool bReportErrors)
 	return iReturn;
 }
 
+int CvGlobals::getSNOWVE_UI_HOOK_GUARD()
+{
+	return getDefineINT("SNOWVE_UI_HOOK_GUARD", false);
+}
+
 float CvGlobals::getDefineFLOAT(const char* szName, bool bReportErrors)
 {
 	float fReturn = 0.0f;

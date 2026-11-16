@@ -737,6 +737,7 @@ public:
 	void changeSpecialistFreeExperience(int iChange);
 
 	void updateStrengthValue();
+	void SetCityInfoDirtyForActiveTeam();
 	int getStrengthValue(bool bForRangeStrike = false) const;
 	int GetPower() const;
 

@@ -7470,6 +7470,9 @@ public:
 	bool getOutOfSyncDebuggingEnabled() const;
 	void setOutOfSyncDebuggingEnabled(bool isEnabled);
 
+	// Snowve: the SNOWVE_UI_HOOK_GUARD define, 0 when missing (CvLuaSupport.cpp). getDefineINT is protected.
+	int getSNOWVE_UI_HOOK_GUARD();
+
 	void deleteInfoArrays();
 
 protected:
