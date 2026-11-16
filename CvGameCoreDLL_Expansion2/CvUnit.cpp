@@ -68,8 +68,21 @@ extern volatile unsigned int g_uiSnowveDeleteEpoch;	// CvLuaSupport.cpp
 namespace FSerialization
 {
 std::set<CvUnit*> unitsToCheck;
+
+// unitsToCheck is changed on the game core thread (unit constructor and destructor) and read from the
+// UI thread on every Lua unit call (CvUnit::IsLiveInstance via CvLuaUnit::GetInstance) and by the
+// EXE's sync checks. A std::set read while another thread inserts or erases can follow a freed node.
+// Same pattern as g_CitySyncLock in CvCity.cpp: initialised at static-init time, never deleted.
+CRITICAL_SECTION g_UnitSyncLock;
+struct UnitSyncLockInit
+{
+	UnitSyncLockInit() { InitializeCriticalSection(&g_UnitSyncLock); }
+};
+static UnitSyncLockInit s_kUnitSyncLockInit;
+
 void SyncUnits()
 {
+	EnterCriticalSection(&g_UnitSyncLock);
 	if(GC.getGame().isNetworkMultiPlayer())
 	{
 		PlayerTypes authoritativePlayer = GC.getGame().getActivePlayer();
@@ -96,12 +109,14 @@ void SyncUnits()
 			}
 		}
 	}
+	LeaveCriticalSection(&g_UnitSyncLock);
 }
 
 //	--------------------------------------------------------------------------------
 // clears ALL deltas for ALL units
 void ClearUnitDeltas()
 {
+	EnterCriticalSection(&g_UnitSyncLock);
 	std::set<CvUnit*>::iterator i;
 	for(i = unitsToCheck.begin(); i != unitsToCheck.end(); ++i)
 	{
@@ -113,6 +128,7 @@ void ClearUnitDeltas()
 			archive.clearDelta();
 		}
 	}
+	LeaveCriticalSection(&g_UnitSyncLock);
 }
 }
 
@@ -334,7 +350,9 @@ CvUnit::CvUnit() :
 {
 	initPromotions();
 	OBJECT_ALLOCATED
+	EnterCriticalSection(&FSerialization::g_UnitSyncLock);
 	FSerialization::unitsToCheck.insert(this);
+	LeaveCriticalSection(&FSerialization::g_UnitSyncLock);
 	reset(0, NO_UNIT, NO_PLAYER, true);
 }
 
@@ -344,7 +362,10 @@ bool CvUnit::IsLiveInstance(const CvUnit* pUnit)
 {
 	// unitsToCheck is filled by the constructor and emptied by the destructor, so it is exactly the set
 	// of live units.
-	return FSerialization::unitsToCheck.count(const_cast<CvUnit*>(pUnit)) != 0;
+	EnterCriticalSection(&FSerialization::g_UnitSyncLock);
+	const bool bLive = FSerialization::unitsToCheck.count(const_cast<CvUnit*>(pUnit)) != 0;
+	LeaveCriticalSection(&FSerialization::g_UnitSyncLock);
+	return bLive;
 }
 
 //	--------------------------------------------------------------------------------
@@ -352,7 +373,9 @@ CvUnit::~CvUnit()
 {
 	++g_uiSnowveDeleteEpoch;
 	m_thisHandle.ignoreDestruction(true);
+	EnterCriticalSection(&FSerialization::g_UnitSyncLock);
 	FSerialization::unitsToCheck.erase(this);
+	LeaveCriticalSection(&FSerialization::g_UnitSyncLock);
 	if(!gDLL->GetDone() && GC.IsGraphicsInitialized())  // don't need to remove entity when the app is shutting down, or crash can occur
 	{
 		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
