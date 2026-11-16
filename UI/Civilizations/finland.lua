@@ -98,11 +98,9 @@ local function OnFinlandCityBoughtPlot(playerId, cityId)
   UpdateFinlandCityBonus(playerId, cityId)
 end
 
-local function OnGameInitUpdateFinlandBonuses()
-  for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
-    CheckAllFinlandCities(playerID)
-  end
-end
+-- No recount on SequenceGameInitComplete: it runs only on the machine that loads (a rejoin or
+-- resync), so it changed the building count there alone. The count is saved with the city and
+-- PlayerDoTurn keeps it current.
 
 local bIsActive = JFD_IsCivilisationActive(FINLAND_CIV)
 if bIsActive then
@@ -111,5 +109,4 @@ if bIsActive then
   GameEvents.PlayerDoTurn.Add(CheckAllFinlandCities)
   GameEvents.PlayerCityFounded.Add(OnFinlandCityFounded)
   GameEvents.CityBoughtPlot.Add(OnFinlandCityBoughtPlot)
-  Events.SequenceGameInitComplete.Add(OnGameInitUpdateFinlandBonuses)
 end
