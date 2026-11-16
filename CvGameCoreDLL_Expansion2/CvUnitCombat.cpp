@@ -97,6 +97,20 @@ static CvCombatMemberEntry* AddCombatMember(CvCombatMemberEntry* pkArray, int* p
 	return NULL;
 }
 
+// Combat used to set UnitInfo_DIRTY_BIT on every PC for every combat in the game, so each one rebuilt
+// the unit panel (Game.CanHandleAction for every action) on every PC. The panel only shows the local
+// player's selection, so only combats the active player takes part in need it. UI only, nothing synced.
+static void SetUnitInfoDirtyForActivePlayer(PlayerTypes eAttacker, const CvUnit* pkDefender, const CvPlot& plot)
+{
+	const PlayerTypes eActive = GC.getGame().getActivePlayer();
+	if(eAttacker == eActive || (pkDefender != NULL && pkDefender->getOwner() == eActive) || plot.getOwner() == eActive ||
+	   (plot.isCity() && plot.getPlotCity() != NULL && plot.getPlotCity()->getOwner() == eActive))
+	{
+		GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	}
+}
+
+//	---------------------------------------------------------------------------
 //	---------------------------------------------------------------------------
 void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender, CvPlot& plot, CvCombatInfo* pkCombatInfo)
 {
@@ -279,7 +293,7 @@ void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender
 		pkCombatInfo->setDefenderRetaliates(true);
 	}
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActivePlayer(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	---------------------------------------------------------------------------
@@ -664,7 +678,7 @@ void CvUnitCombat::GenerateRangedCombatInfo(CvUnit& kAttacker, CvUnit* pkDefende
 	// some units to retaliate on a ranged attack (Archer vs. Archers maybe?)
 	pkCombatInfo->setDefenderRetaliates(false);
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActivePlayer(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	---------------------------------------------------------------------------
@@ -744,7 +758,7 @@ void CvUnitCombat::GenerateRangedCombatInfo(CvCity& kAttacker, CvUnit* pkDefende
 	// some units to retaliate on a ranged attack (Archer vs. Archers maybe?)
 	pkCombatInfo->setDefenderRetaliates(false);
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActivePlayer(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	---------------------------------------------------------------------------
@@ -1371,7 +1385,7 @@ void CvUnitCombat::GenerateAirCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender, 
 	pkCombatInfo->setAttackIsBombingMission(true);
 	pkCombatInfo->setDefenderRetaliates(true);
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActivePlayer(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	ResolveAirUnitVsCombat
@@ -1755,7 +1769,7 @@ void CvUnitCombat::GenerateAirSweepCombatInfo(CvUnit& kAttacker, CvUnit* pkDefen
 	pkCombatInfo->setAttackerAdvances(false);
 	pkCombatInfo->setDefenderRetaliates(true);
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActivePlayer(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	---------------------------------------------------------------------------
