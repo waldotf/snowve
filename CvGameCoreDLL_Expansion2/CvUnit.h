@@ -1190,6 +1190,9 @@ public:
 	void IncrementFirstTimeSelected();
 
 	void SetPosition(CvPlot* pkPlot);
+	// Snowve: with Quick Movement, send one teleport per move instead of one per tile
+	void FlushQuickMoveTeleport();
+	bool IsQuickMoveTeleportDeferrable();
 
 	const FAutoArchive& getSyncArchive() const;
 	FAutoArchive& getSyncArchive();
@@ -1535,6 +1538,7 @@ protected:
 	UnitHandle  m_thisHandle;
 
 	UnitMovementQueue m_unitMoveLocs;
+	bool m_bQuickMoveTeleportPending; // Snowve: visual only, never read by game logic, not saved
 
 	bool m_bIgnoreDangerWakeup; // slewis - make this an autovariable when saved games are broken
 	int m_iEmbarkedAllWaterCount;

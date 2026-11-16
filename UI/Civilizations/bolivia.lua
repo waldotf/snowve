@@ -49,5 +49,14 @@ end
 if bIsActive then
     GameEvents.GreatPersonExpended.Add(IsPersonExpended)
     GameEvents.PlayerDoTurn.Add(JFD_BoliviaBelzu_PlayerDoTurn)
-    GameEvents.UnitSetXY.Add(JFD_BoliviaBelzu_PlayerDoTurn)
+    -- Snowve: UnitSetXY fires on every tile step of every unit in the game, so only
+    -- rescan a player's units when the unit that stepped is a Colorado.
+    local unitColoradoID = GameInfoTypes["UNIT_COLORADO"]
+    GameEvents.UnitSetXY.Add(function(playerID, unitID)
+        local player = Players[playerID]
+        local unit = player and player:GetUnitByID(unitID)
+        if unit and unit:GetUnitType() == unitColoradoID then
+            JFD_BoliviaBelzu_PlayerDoTurn(playerID)
+        end
+    end)
 end

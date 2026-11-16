@@ -1037,6 +1037,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iScenarioData = 0;
 
 	m_unitMoveLocs.clear();
+	m_bQuickMoveTeleportPending = false;
 
 	uninitInfos();
 
@@ -3077,6 +3078,7 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 			{
 				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the disembark is done at the proper location visually
 					PublishQueuedVisualizationMoves();
+				FlushQuickMoveTeleport();
 
 				disembark(pOldPlot);
 			}
@@ -3087,6 +3089,7 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 			{
 				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the embark is done at the proper location visually
 					PublishQueuedVisualizationMoves();
+				FlushQuickMoveTeleport();
 
 				embark(pOldPlot);
 				finishMoves();
@@ -14419,6 +14422,12 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 			{
 				QueueMoveForVisualization(pNewPlot);
 			}
+			else if(CvPreGame::quickMovement() && IsQuickMoveTeleportDeferrable())
+			{
+				// Snowve: during a mission, defer the teleport. CvUnitMission::ContinueMission flushes it
+				// once the unit stops, so the engine and the Lua UI get one teleport per move, not one per tile.
+				m_bQuickMoveTeleportPending = true;
+			}
 			else
 			{
 				SetPosition(pNewPlot);
@@ -19703,6 +19712,41 @@ void CvUnit::SetPosition(CvPlot* pkPlot)
 	gDLL->GameplayUnitTeleported(pDllUnit.get(), pDllPlot.get());
 
 	m_unitMoveLocs.clear();
+	m_bQuickMoveTeleportPending = false;
+}
+
+//	--------------------------------------------------------------------------------
+/// Snowve: true while CvUnitMission::ContinueMission is walking this unit along a move path
+bool CvUnit::IsQuickMoveTeleportDeferrable()
+{
+	if((m_iFlags & UNITFLAG_EVALUATING_MISSION) == 0)
+		return false;
+
+	const MissionData* pkMissionData = GetHeadMissionData();
+	if(pkMissionData == NULL)
+		return false;
+
+	const MissionTypes eMission = pkMissionData->eMissionType;
+	return eMission == CvTypes::getMISSION_MOVE_TO() ||
+	       eMission == CvTypes::getMISSION_ROUTE_TO() ||
+	       eMission == CvTypes::getMISSION_MOVE_TO_UNIT() ||
+	       eMission == CvTypes::getMISSION_EMBARK() ||
+	       eMission == CvTypes::getMISSION_DISEMBARK();
+}
+
+//	--------------------------------------------------------------------------------
+void CvUnit::FlushQuickMoveTeleport()
+{
+	VALIDATE_OBJECT
+	if(m_bQuickMoveTeleportPending)
+	{
+		m_bQuickMoveTeleportPending = false;
+		CvPlot* pkPlot = plot();
+		if(pkPlot && GC.IsGraphicsInitialized())
+		{
+			SetPosition(pkPlot);
+		}
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -20184,6 +20228,7 @@ bool CvUnit::UpdatePathCache(CvPlot* pDestPlot, int iFlags)
 bool CvUnit::UnitAttack(int iX, int iY, int iFlags, int iSteps)
 {
 	VALIDATE_OBJECT
+	FlushQuickMoveTeleport();
 	CvMap& kMap = GC.getMap();
 	CvPlot* pDestPlot = kMap.plot(iX, iY);
 
