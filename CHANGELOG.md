@@ -1,5 +1,108 @@
 # Changelog
 
+## 8.5.3-B3.9
+
+Not yet tested in a live game. Everyone must reinstall this build and start a new game.
+
+### AI options
+
+- These game options now work; before, the DLL ignored them: AI Cannot Build Settlers, AI Cannot Build World Wonders, AI Cannot Spread Religion to Humans, AI Always Accepts White Peace.
+- New game options: AI Cannot Vote In Congress, and No AI Start Advantage (AI players start without extra Units and Technologies; later start eras still give everyone their extra starting Units).
+- In network multiplayer, AI Workers again react to immediate threats when they start a build. Before, this check was skipped for every player; it now stays skipped for human players only.
+- Barbarians and City-States are unchanged: they stay inactive in network multiplayer, and the option AI Cannot Spread Religion to City-States was not added.
+
+### Social policies
+
+- Art of War – Epic Training: Newly trained units get +8 XP for every Great Work in their city (was +7).
+- Art of War finisher: the free Military Academy goes to your first 3 cities only (was all cities). Works like Tradition's free Aqueducts: the first 3 cities in your city list when you finish the tree, and if you have fewer, your next founded cities (not conquered ones) until there are 3. A Military Academy already built in one of those cities is sold for the usual sell refund. DLL: new `Policies` column `FreeBuildingNumCities` limits `FreeBuildingAllCities` to that many cities.
+- Commerce: Workers bought with Gold get a 70% discount (was 60%). They cost 50 Gold on Quick, 40 with Silk Road.
+- Tradition – Aristocracy: +25% Production towards World Wonders as well (National Wonders stay at +25%). Added as a production modifier per wonder class for all 52 World Wonders. A World Wonder added later needs its own row.
+
+### Wonders
+
+- Forbidden Palace: costs 400 Production (was 600). +1 Production from every Workshop, Windmill and Factory in all cities (was +50% Production towards building them). Unique replacements of these buildings count too. The old bonus came at Chemistry, when most Workshops and Windmills were already built, and did nothing once the Factories stood.
+- Terracotta Army: only land units trained in its city are duplicated. Units bought there with Gold or Faith no longer get a copy. The copy of a bought unit could move and attack on the turn it was bought, Faith purchases skipped the +80% cost, and Gold purchases came out about 22% cheaper per unit. DLL: the duplicate code is gone from the Gold and Faith purchase paths in `CvCity::Purchase`; trained units are unchanged.
+
+### North Korea
+
+- Moves from A tier to D tier in the lobby's tier list.
+
+### Installer 1.2
+
+- A copy of the Defiance Map Pack with the same map scripts as the build (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps, under any folder name, such as Defiance Map Pack v2.0.2-test) is left as it is, and the pack is not copied again. Only other copies, which are older versions, go to MalrosMapsBackup. Before, every copy went there, and a copy under another folder name was replaced by Defiance Map Pack v2.0.2. The installer keeps the version number 1.2; download it again.
+
+## 8.5.3-B3.8
+
+Not yet tested in a live game. Everyone must reinstall this build and start a new game.
+
+### North Korea (new civilization)
+
+- Leader Kim Il-sung, with a custom civ emblem, diplomacy screen, Dawn of Man illustration and portraits for the leader, Education Center and Tokwon. Tokwon uses Tibet's improvement model on the map.
+- Kim Dynasty: +1 Food and +1 Production from Monuments, Amphitheaters, Opera Houses, Museums and Broadcast Towers. Every 20 turns the Supreme Leader dies and the empire mourns for 2 turns: no Production and no Culture (counted like the Anarchy after an ideology switch; a notification announces it).
+- Education Center replaces the University: half the cost (95 Production, 145 Faith). Each Scientist working in it uses 2 citizens but counts as one specialist. Captured cities get a normal University.
+- Tokwon (Chivalry): can only be built next to a Natural Wonder, not on resources. Yields the same as the adjacent Natural Wonder (the one with the highest total yield if there are several); nothing while pillaged.
+- New DLL: `Traits.MourningInterval/MourningTurns`, `Buildings.SpecialistPopCost`, `Improvements.RequiresAdjacentNaturalWonder/AdjacentNaturalWonderYields`, Lua `Player:GetMourningTurns()`. Saves from older DLLs load with no mourning running.
+
+### Assassin's Creed
+
+- Shorter Behind Enemy Lines description. The ability is unchanged.
+
+### Bingus Empire
+
+- Moves from B tier to S tier in the lobby's tier list.
+
+### Call of Duty
+
+- 360 No-scoper no longer starts with Indirect Fire. It keeps +10% Combat Strength against Archer, Mounted Ranged and Siege units.
+- The Call of Duty icons are smaller and now match the size of the other civilizations' icons.
+
+### Defiance maps
+
+- The Defiance Map Pack v2.0.2 (the maps fixed in 8.5.3-B3.7.2: no Citrus and no forest on desert) now comes with the mod, in Maps\Defiance Map Pack v2.0.2, so everyone with the same build has the same maps. It is installed like a downloaded map pack: the folder goes to Sid Meier's Civilization V\Assets\Maps, where the game lists the maps; the installer does this. Remove older copies of the map pack: they use the same file names, so the game could load the old scripts. The map names are unchanged.
+- The first upload of this build declared the Maps folder in MPModsPack.Civ5Pkg instead, and the first Installer 1.2 moved the old map pack away: the Defiance maps were then missing from the list. Download the installer again (still 1.2) and install this build again, or copy Maps\Defiance Map Pack v2.0.2 to Assets\Maps.
+
+### Installer 1.2
+
+- Copies the Defiance Map Pack from the build to Assets\Maps. Older copies of the map pack (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps) go to MalrosMapsBackup next to the Documents Maps folder first; a pack folder left with only its readme goes there too. The final message says where the maps are and where the old files went.
+- Clearer window in three steps. The main button says Install, Update to or Reinstall, depending on the installed build, and a line below it says what will happen.
+- A download can be cancelled. If Civilization V is still running, the installer asks to close it and retry instead of stopping.
+- After installing, it offers to start Civilization V. The log is hidden behind "Show details" and opens by itself on an error.
+- Opening "Install Malros Mod.cmd" straight from the zip now explains that the zip has to be unpacked first.
+
+### Olmec
+
+- Triceratops Pikeman no longer starts with Cover I.
+- Rex Rider no longer has Terror (-10% Combat Strength for adjacent enemy units).
+
+### Pokemon
+
+- New artwork in a Pokemon anime look: Poke Ball civilization icon and emblem, Ash leader icon, Pikachu icon and map flag, Pokemon Gym icon and a Dawn of Man with Pikachu, Bulbasaur, Charmander, Squirtle and Pidgey. Replaces the dark fantasy artwork.
+
+### Quebec
+
+- The leader is René Lévesque, also in the Civilopedia and the Dawn of Man text.
+- The unique ability is now called Maîtres chez nous.
+- A city gets +1 Culture and +1 Gold for every 100 Gold spent in it (was +1 Production and +1 Culture in all cities for every 100 Gold spent anywhere). Gold spent in a city is what you pay to buy units, buildings and projects there and tiles for it. Each city keeps its own count; a captured city starts at 0.
+- New: +1 Food in cities whose borders touch the borders of another Quebec city.
+- Cities whose borders touch another player's lose 1 Food, once, also next to city-states (was -1 Production, -1 Culture and +25 Science for each bordering civilization, city-states not counted).
+- Cabane à Sucre: needs a Lumbermill on one of the city's tiles instead of Wine, Salt, Coffee or Tea nearby. Lumbermills give +1 Food and +1 Gold (no longer +1 Culture). Sugar also gives +2 Gold. Its description now also lists the +2 Gold and the +2 Gold from Wine, Coffee, Tea and Salt, which it already gave.
+- Champlain: unchanged, its description now mentions that it ignores terrain costs.
+
+### Skyrim
+
+- Sovngarde: units trained in its city now actually get the Sovngarde promotion, so they give Faith when killed. Before, the promotion was never granted because no unit types were allowed to receive it.
+- Dovahkiin: the combat preview no longer lists the enemy's Hills, Mountain or feature defense as a Terrain modifier. The combat itself already ignored it.
+
+### Social policies
+
+- Art of War – Epic Training: Newly trained units get +7 XP for every Great Work in their city (was +5).
+- Feudalism – Landed Knights: +15% Production when building Mounted and Armored units.
+- Commerce: Workers bought with Gold get a 60% discount (was 80%). They cost 70 Gold on Quick, 50 with Mercantilism.
+
+### Workers
+
+- Repairing a pillaged road or improvement takes the normal time again (was 1 turn).
+
 ## 8.5.3-B3.7.2
 
 Not yet tested in a live game. Everyone must reinstall this build and start a new game.

@@ -154,12 +154,6 @@
 		<YieldType>YIELD_GOLD</YieldType>
 		<Yield>1</Yield>
 	</Row>
-	<Row>
-		<BuildingType>BUILDING_CABANE</BuildingType>
-		<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType>
-		<YieldType>YIELD_CULTURE</YieldType>
-		<Yield>1</Yield>
-	</Row>
 	
 	
 		<!-- R'lyeh -->
@@ -32715,6 +32709,33 @@
 	  <Row><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType><FeatureType>FEATURE_JUNGLE</FeatureType><PrereqTech>TECH_BRONZE_WORKING</PrereqTech><Time>550</Time><Production>20</Production><Cost>0</Cost><Remove>true</Remove></Row>
   <Row><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType><FeatureType>FEATURE_FOREST</FeatureType><PrereqTech>TECH_MINING</PrereqTech><Time>400</Time><Production>0</Production><Cost>0</Cost><Remove>true</Remove></Row>
   <Row><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType><FeatureType>FEATURE_MARSH</FeatureType><PrereqTech>TECH_MASONRY</PrereqTech><Time>600</Time><Production>20</Production><Cost>0</Cost><Remove>true</Remove></Row>
+		<Row>
+			<BuildType>BUILD_DPRK_TOKWON</BuildType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+			<Time>550</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_DPRK_TOKWON</BuildType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<PrereqTech>TECH_MINING</PrereqTech>
+			<Time>400</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_DPRK_TOKWON</BuildType>
+			<FeatureType>FEATURE_MARSH</FeatureType>
+			<PrereqTech>TECH_MASONRY</PrereqTech>
+			<Time>600</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
 </BuildFeatures>
 
 	<Table name="Build_TechTimeChanges">
@@ -35146,8 +35167,26 @@
 	<Building_BuildingClassYieldChanges>
 		<Delete />
 
-		<Row> 
-			<BuildingType>BUILDING_NEUSCHWANSTEIN</BuildingType> 
+		<Row>
+			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_NEUSCHWANSTEIN</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<YieldChange>3</YieldChange> 
@@ -35554,6 +35593,10 @@
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 		</Row>
   <Row><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType><BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType></Row>
+		<Row>
+			<BuildingType>BUILDING_DPRK_EDUCATION_CENTER</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+		</Row>
 	</Building_ClassesNeededInCity> 
 
 	<Table name="Building_DomainFreeExperiencePerGreatWork">
@@ -36153,6 +36196,12 @@
 			<FeatureType>FEATURE_JUNGLE</FeatureType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_DPRK_EDUCATION_CENTER</BuildingType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>2</Yield>
 		</Row>
 	</Building_FeatureYieldChanges> 
 
@@ -38247,6 +38296,21 @@
 		</Row>
   <Row><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>40</Flavor></Row>
   <Row><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>10</Flavor></Row>
+		<Row>
+			<BuildingType>BUILDING_DPRK_EDUCATION_CENTER</BuildingType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>50</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_DPRK_EDUCATION_CENTER</BuildingType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_DPRK_EDUCATION_CENTER</BuildingType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
 </Building_Flavors>
 
 	<Table name="Building_FreeSpecialistCounts">
@@ -38674,23 +38738,7 @@
 			<BuildingType>BUILDING_BREWERY</BuildingType> 
 			<ResourceType>RESOURCE_TEA</ResourceType> 
 		</Row>
-
-		<Row> 
-			<BuildingType>BUILDING_CABANE</BuildingType> 
-			<ResourceType>RESOURCE_WINE</ResourceType> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_CABANE</BuildingType> 
-			<ResourceType>RESOURCE_SALT</ResourceType> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_CABANE</BuildingType> 
-			<ResourceType>RESOURCE_COFFEE</ResourceType> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_CABANE</BuildingType> 
-			<ResourceType>RESOURCE_TEA</ResourceType> 
-		</Row>
+		<!-- Cabane a Sucre needs a Lumbermill instead (UI/InGame/SkirmQuebec.lua). -->
 		<Row> 
 			<BuildingType>BUILDING_GROCER</BuildingType> 
 			<ResourceType>RESOURCE_COCOA</ResourceType> 
@@ -40301,6 +40349,12 @@
 		<Row> 
 			<BuildingType>BUILDING_CABANE</BuildingType> 
 			<ResourceType>RESOURCE_TEA</ResourceType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<Yield>2</Yield> 
+		</Row>
+		<Row> 
+			<BuildingType>BUILDING_CABANE</BuildingType> 
+			<ResourceType>RESOURCE_SUGAR</ResourceType> 
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
@@ -42677,22 +42731,6 @@
 	<Building_BuildingClassProductionModifiers>
 	    <Delete />
 
-		<Row> 
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType> 
-			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
-			<ProductionModifier>50</ProductionModifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType> 
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
-			<ProductionModifier>50</ProductionModifier> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType> 
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
-			<ProductionModifier>50</ProductionModifier> 
-		</Row>
-		
 	</Building_BuildingClassProductionModifiers>
 
 
@@ -44632,6 +44670,11 @@
 			<Yield>10</Yield>
 		</Row>
 	  <Row><BuildingType>BUILDING_MINECRAFT_CRAFTING_TABLE</BuildingType><YieldType>YIELD_PRODUCTION</YieldType><Yield>10</Yield></Row>
+		<Row>
+			<BuildingType>BUILDING_DPRK_EDUCATION_CENTER</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>33</Yield>
+		</Row>
 </Building_YieldModifiers>
 
 <Table name="Building_LocalSpecialistExtraYield">
@@ -44781,6 +44824,7 @@
 		<Column name="PolicyType" type="text"  default="NULL"/> <!--This building may be constructed, even without the prerequisite tech, in the capital only-->
 		<Column name="SpecialistType" type="text"  default="NULL"/>
 		<Column name="SpecialistCount" type="integer"  default="0"/>
+		<Column name="SpecialistPopCost" type="integer" default="1"/> <!-- Kim Dynasty Education Center: population one specialist here occupies -->
 		<Column name="GreatWorkSlotType" type="text"  default="NULL"/>
 		<Column name="FreeGreatWork" type="text"  default="NULL"/>
 		<Column name="GreatWorkCount" type="integer"  default="0"/>
@@ -46562,9 +46606,9 @@
 			<Description>TXT_KEY_BUILDING_FORBIDDEN_PALACE</Description> 
 			<Civilopedia>TXT_KEY_WONDER_FORBIDDENPALACE_DESC</Civilopedia> 
 			<Help>TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP</Help> 
-			<Quote>TXT_KEY_WONDER_FORBIDDENPALACE_QUOTE</Quote> 
-			<NukeImmune>true</NukeImmune> 
-			<Cost>600</Cost> 
+			<Quote>TXT_KEY_WONDER_FORBIDDENPALACE_QUOTE</Quote>
+			<NukeImmune>true</NukeImmune>
+			<Cost>400</Cost>
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
@@ -51228,6 +51272,28 @@
   <Row><Type>BUILDING_ASSASSIN_STONEMASON</Type><Description>TXT_KEY_BUILDING_ASSASSIN_STONEMASON</Description><Civilopedia>TXT_KEY_BUILDING_ASSASSIN_STONEMASON_TEXT</Civilopedia><Strategy>TXT_KEY_BUILDING_ASSASSIN_STONEMASON_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_ASSASSIN_STONEMASON_HELP</Help><GoldMaintenance>2</GoldMaintenance><Cost>100</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass><ArtDefineTag>TEMPLE</ArtDefineTag><MaxStartEra>ERA_RENAISSANCE</MaxStartEra><PrereqTech>TECH_PHILOSOPHY</PrereqTech><TrainedFreePromotion>PROMOTION_ASSASSIN_STONEMASON</TrainedFreePromotion><PortraitIndex>3</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas></Row>
   <Row><Type>BUILDING_ASSASSIN_TARGET_X</Type><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><Civilopedia>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Strategy><Help>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_ASSASSIN_TARGET_X</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>21</PortraitIndex><IconAtlas>BW_ATLAS_1</IconAtlas></Row>
   <Row><Type>BUILDING_ASSASSIN_TARGET_Y</Type><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><Civilopedia>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Strategy><Help>TXT_KEY_BUILDING_ASSASSIN_TARGET_HELP</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_ASSASSIN_TARGET_Y</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>21</PortraitIndex><IconAtlas>BW_ATLAS_1</IconAtlas></Row>
+		<Row>
+			<Type>BUILDING_DPRK_EDUCATION_CENTER</Type>
+			<Description>TXT_KEY_BUILDING_DPRK_EDUCATION_CENTER</Description>
+			<Civilopedia>TXT_KEY_BUILDING_DPRK_EDUCATION_CENTER_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_DPRK_EDUCATION_CENTER_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_DPRK_EDUCATION_CENTER_HELP</Help>
+			<GoldMaintenance>3</GoldMaintenance>
+			<Cost>95</Cost>
+			<FaithCost>145</FaithCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<HurryCostModifier>15</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>66</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_UNIVERSITY</BuildingClass>
+			<ArtDefineTag>ART_DEF_BUILDING_UNIVERSITY</ArtDefineTag>
+			<PrereqTech>TECH_EDUCATION</PrereqTech>
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+			<SpecialistCount>2</SpecialistCount>
+			<SpecialistPopCost>2</SpecialistPopCost>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>DPRK_ATLAS</IconAtlas>
+		</Row>
 </Buildings>
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -51830,7 +51896,7 @@
 			<ShiftDownAlt>false</ShiftDownAlt> 
 			<CtrlDown>true</CtrlDown> 
 			<CtrlDownAlt>false</CtrlDownAlt> 
-			<Time>1</Time> 
+			<Time>350</Time> 
 			<Cost>0</Cost> 
 			<CostIncreasePerImprovement>0</CostIncreasePerImprovement> 
 			<Kill>false</Kill> 
@@ -53017,6 +53083,22 @@
 		</Row>
 	  <Row><Type>BUILD_MINECRAFT_INSTANT</Type><Description>TXT_KEY_BUILD_MINECRAFT_INSTANT</Description><Help>TXT_KEY_BUILD_MINECRAFT_INSTANT_HELP</Help><OrderPriority>99</OrderPriority><Time>1</Time><ImprovementType>IMPROVEMENT_MINECRAFT_INSTANT</ImprovementType><EntityEvent>ENTITY_EVENT_BUILD</EntityEvent><IconIndex>5</IconIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas><ShowInPedia>false</ShowInPedia><ShowInTechTree>false</ShowInTechTree></Row>
   <Row><Type>BUILD_WALLACHIA_IMPALED_FOREST</Type><PrereqTech>TECH_CONSTRUCTION</PrereqTech><Time>800</Time><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><Description>TXT_KEY_BUILD_WALLACHIA_IMPALED_FOREST</Description><Help>TXT_KEY_BUILD_WALLACHIA_IMPALED_FOREST_HELP</Help><EntityEvent>ENTITY_EVENT_BUILD</EntityEvent><OrderPriority>1</OrderPriority><IconIndex>3</IconIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas><ShowInPedia>true</ShowInPedia></Row>
+		<Row>
+			<Type>BUILD_DPRK_TOKWON</Type>
+			<Description>TXT_KEY_BUILD_DPRK_TOKWON</Description>
+			<Help>TXT_KEY_BUILD_DPRK_TOKWON_HELP</Help>
+			<Recommendation>TXT_KEY_BUILD_DPRK_TOKWON_REC</Recommendation>
+			<HotKey>KB_Z</HotKey>
+			<OrderPriority>96</OrderPriority>
+			<Time>700</Time>
+			<PrereqTech>TECH_CHIVALRY</PrereqTech>
+			<ImprovementType>IMPROVEMENT_DPRK_TOKWON</ImprovementType>
+			<EntityEvent>ENTITY_EVENT_MINE</EntityEvent>
+			<IconIndex>3</IconIndex>
+			<IconAtlas>DPRK_ATLAS</IconAtlas>
+			<ShowInPedia>true</ShowInPedia>
+			<ShowInTechTree>true</ShowInTechTree>
+		</Row>
 </Builds>
 
 	<Table name="Calendars">
@@ -54536,6 +54618,7 @@
 			<BuildingType>BUILDING_COD_LOBBY</BuildingType>
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType><BuildingType>BUILDING_ASSASSIN_STONEMASON</BuildingType></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType><BuildingType>BUILDING_DPRK_EDUCATION_CENTER</BuildingType></Row>
 </Civilization_BuildingClassOverrides>
 
 	<Table name="Civilization_CityNames">
@@ -72785,6 +72868,26 @@
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_18</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_19</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><CityName>TXT_KEY_CITY_NAME_ASSASSIN_20</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_1</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_2</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_3</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_4</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_5</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_6</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_7</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_8</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_9</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_10</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_11</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_12</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_13</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_14</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_15</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_16</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_17</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_18</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_19</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_20</CityName></Row>
 </Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -73425,6 +73528,7 @@
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
 </Civilization_FreeBuildingClasses>
 
 	<Table name="Civilization_FreeTechs">
@@ -74030,6 +74134,7 @@
 			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
 </Civilization_FreeTechs>
 
 	<Table name="Civilization_FreeUnits">
@@ -74937,6 +75042,7 @@
 			<Count>1</Count>
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
 </Civilization_FreeUnits>
 
 	<Table name="Civilization_Leaders">
@@ -75546,6 +75652,7 @@
 			<LeaderheadType>LEADER_COD_PRICE</LeaderheadType>
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><LeaderheadType>LEADER_ASSASSIN_EZIO</LeaderheadType></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><LeaderheadType>LEADER_DPRK_KIM_IL_SUNG</LeaderheadType></Row>
 </Civilization_Leaders>
 
 	<Table name="Civilization_Religions">
@@ -76131,6 +76238,7 @@
 			<ReligionType>RELIGION_PROTESTANTISM</ReligionType>
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><ReligionType>RELIGION_CHRISTIANITY</ReligionType></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><ReligionType>RELIGION_CONFUCIANISM</ReligionType></Row>
 </Civilization_Religions>
 
 	<Table name="Civilization_SpyNames">
@@ -81992,6 +82100,16 @@
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_8</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_9</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ASSASSIN_10</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_1</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_2</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_3</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_4</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_5</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_6</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_7</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_8</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_9</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_10</SpyName></Row>
 </Civilization_SpyNames>
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -86338,6 +86456,7 @@
 			<SoundtrackTag>America</SoundtrackTag>
 		</Row>
   <Row><Type>CIVILIZATION_ASSASSIN</Type><Description>TXT_KEY_CIV_ASSASSIN_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_ASSASSIN</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_ASSASSIN_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_ASSASSIN_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_ASSASSIN</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_VENICE</ArtDefineTag><ArtStyleType>ARTSTYLE_GRECO_ROMAN</ArtStyleType><ArtStyleSuffix>_MED</ArtStyleSuffix><ArtStylePrefix>MEDITERRANEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas><AlphaIconAtlas>ASSASSIN_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_ASSASSIN_TEXT</DawnOfManQuote><DawnOfManImage>Assassin_DoM.dds</DawnOfManImage><SoundtrackTag>Venice</SoundtrackTag></Row>
+  <Row><Type>CIVILIZATION_DPRK</Type><Description>TXT_KEY_CIV_DPRK_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_DPRK</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_DPRK_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_DPRK_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_DPRK</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_KOREA</ArtDefineTag><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>DPRK_ATLAS</IconAtlas><AlphaIconAtlas>DPRK_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_DPRK_TEXT</DawnOfManQuote><DawnOfManImage>NorthKorea_DoM.dds</DawnOfManImage></Row>
 </Civilizations>
 
 	<Table name="Climates">
@@ -89896,6 +90015,8 @@
 		</Row>
   <Row><Type>COLOR_PLAYER_ASSASSIN_ICON</Type><Red>0.92</Red><Green>0.92</Green><Blue>0.92</Blue><Alpha>1</Alpha></Row>
   <Row><Type>COLOR_PLAYER_ASSASSIN_BACKGROUND</Type><Red>0.55</Red><Green>0.06</Green><Blue>0.08</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_DPRK_ICON</Type><Red>0.96</Red><Green>0.96</Green><Blue>0.96</Blue><Alpha>1</Alpha></Row>
+  <Row><Type>COLOR_PLAYER_DPRK_BACKGROUND</Type><Red>0.74</Red><Green>0.09</Green><Blue>0.13</Blue><Alpha>1</Alpha></Row>
 </Colors>
 
 	<Table name="Commands">
@@ -116021,6 +116142,26 @@
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<Row>
+			<ID>38</ID>
+			<Type>GAMEOPTION_AI_NO_VOTE</Type>
+			<Description>TXT_KEY_GAME_OPTION_AI_NO_VOTE</Description>
+			<Help>TXT_KEY_GAME_OPTION_AI_NO_VOTE_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
+		<Row>
+			<ID>40</ID>
+			<Type>GAMEOPTION_AI_HANDICAP_START</Type>
+			<Description>TXT_KEY_GAME_OPTION_AI_HANDICAP_START</Description>
+			<Help>TXT_KEY_GAME_OPTION_AI_HANDICAP_START_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 
 
 	</GameOptions> 
@@ -137499,6 +137640,20 @@
   <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>AssassinAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
   <Row><Atlas>ASSASSIN_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>AssassinAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
   <Row><Atlas>ASSASSIN_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>AssassinFlag_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ATLAS</Atlas><IconSize>256</IconSize><Filename>NorthKoreaAtlas_256.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ATLAS</Atlas><IconSize>128</IconSize><Filename>NorthKoreaAtlas_128.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ATLAS</Atlas><IconSize>80</IconSize><Filename>NorthKoreaAtlas_80.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ATLAS</Atlas><IconSize>64</IconSize><Filename>NorthKoreaAtlas_64.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ATLAS</Atlas><IconSize>45</IconSize><Filename>NorthKoreaAtlas_45.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ATLAS</Atlas><IconSize>32</IconSize><Filename>NorthKoreaAtlas_32.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>NorthKoreaAlpha_128.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>NorthKoreaAlpha_80.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>NorthKoreaAlpha_64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>NorthKoreaAlpha_48.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ALPHA_ATLAS</Atlas><IconSize>45</IconSize><Filename>NorthKoreaAlpha_45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>NorthKoreaAlpha_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>NorthKoreaAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>DPRK_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>NorthKoreaAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
 </IconTextureAtlases>
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -141347,6 +141502,26 @@
   <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><TerrainType>TERRAIN_DESERT</TerrainType></Row>
   <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><TerrainType>TERRAIN_TUNDRA</TerrainType></Row>
   <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><TerrainType>TERRAIN_SNOW</TerrainType></Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_DPRK_TOKWON</ImprovementType>
+			<TerrainType>TERRAIN_GRASS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_DPRK_TOKWON</ImprovementType>
+			<TerrainType>TERRAIN_PLAINS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_DPRK_TOKWON</ImprovementType>
+			<TerrainType>TERRAIN_DESERT</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_DPRK_TOKWON</ImprovementType>
+			<TerrainType>TERRAIN_TUNDRA</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_DPRK_TOKWON</ImprovementType>
+			<TerrainType>TERRAIN_SNOW</TerrainType>
+		</Row>
 </Improvement_ValidTerrains>
 
 	<Table name="Improvement_YieldPerEra">
@@ -141701,6 +141876,8 @@
 		<Column name="CreatedByGreatPerson" type="boolean" default="0" />
 		<Column name="NoTwoAdjacent" type="boolean" default="0" />
 		<Column name="AdjacentLuxury" type="boolean" default="0" />
+		<Column name="RequiresAdjacentNaturalWonder" type="boolean" default="0" /> <!-- Kim Dynasty Tokwon -->
+		<Column name="AdjacentNaturalWonderYields" type="boolean" default="0" /> <!-- Kim Dynasty Tokwon -->
 		<Column name="AllowsWalkWater" type="boolean" default="0" />
 		<Column name="AllowsSailLand" type="boolean" default="0" />
 		<Column name="TilesPerGoody" type="integer" default="0" />
@@ -144069,6 +144246,21 @@
 		</Row>
 	  <Row><Type>IMPROVEMENT_MINECRAFT_INSTANT</Type><Description>TXT_KEY_BUILD_MINECRAFT_INSTANT</Description><Civilopedia>TXT_KEY_BUILD_MINECRAFT_INSTANT_HELP</Civilopedia><Help>TXT_KEY_BUILD_MINECRAFT_INSTANT_HELP</Help><ArtDefineTag>ART_DEF_IMPROVEMENT_FARM</ArtDefineTag><PortraitIndex>5</PortraitIndex><IconAtlas>MINECRAFT_ATLAS</IconAtlas></Row>
   <Row><Type>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</Type><Description>TXT_KEY_IMPROVEMENT_WALLACHIA_IMPALED_FOREST</Description><Civilopedia>TXT_KEY_CIV5_IMPROVEMENT_WALLACHIA_IMPALED_FOREST_TEXT</Civilopedia><Help>TXT_KEY_CIV5_IMPROVEMENT_WALLACHIA_IMPALED_FOREST_HELP</Help><ArtDefineTag>ART_DEF_IMPROVEMENT_SKIRM_WALLACHIA_CHURCH</ArtDefineTag><SpecificCivRequired>true</SpecificCivRequired><CivilizationType>CIVILIZATION_WALLACHIA</CivilizationType><HillsMakesValid>true</HillsMakesValid><BuildableOnResources>true</BuildableOnResources><NoTwoAdjacent>true</NoTwoAdjacent><DefenseModifier>0</DefenseModifier><NearbyEnemyDamage>0</NearbyEnemyDamage><PillageGold>15</PillageGold><RequiresXAdjacentLand>-1</RequiresXAdjacentLand><PortraitIndex>3</PortraitIndex><IconAtlas>WALLACHIA_ATLAS</IconAtlas></Row>
+		<Row>
+			<Type>IMPROVEMENT_DPRK_TOKWON</Type>
+			<Description>TXT_KEY_IMPROVEMENT_DPRK_TOKWON</Description>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_DPRK_TOKWON_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_DPRK_TOKWON_HELP</Help>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_ARCHAEOLOGICAL_DIG</ArtDefineTag>
+			<SpecificCivRequired>true</SpecificCivRequired>
+			<CivilizationType>CIVILIZATION_DPRK</CivilizationType>
+			<HillsMakesValid>true</HillsMakesValid>
+			<RequiresAdjacentNaturalWonder>true</RequiresAdjacentNaturalWonder>
+			<AdjacentNaturalWonderYields>true</AdjacentNaturalWonderYields>
+			<PillageGold>20</PillageGold>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>DPRK_ATLAS</IconAtlas>
+		</Row>
 </Improvements>
 
 	<Table name="InterfaceModes">
@@ -169355,6 +169547,44 @@
   <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>5</Flavor></Row>
   <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>5</Flavor></Row>
   <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_NAVAL</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_NAVAL_RECON</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_AIR</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>7</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_CULTURE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_WONDER</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>2</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_DIPLOMACY</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_SPACESHIP</FlavorType><Flavor>5</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_WATER_CONNECTION</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_NUKE</FlavorType><Flavor>9</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_USE_NUKE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_ESPIONAGE</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_ANTIAIR</FlavorType><Flavor>6</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_AIR_CARRIER</FlavorType><Flavor>2</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType><Flavor>3</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>4</Flavor></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>3</Flavor></Row>
 </Leader_Flavors>
 
 	<Table name="Leader_MajorCivApproachBiases">
@@ -172695,6 +172925,7 @@
 			<TraitType>TRAIT_COD</TraitType>
 		</Row>
   <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><TraitType>TRAIT_ASSASSIN</TraitType></Row>
+  <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType></Row>
 </Leader_Traits>
 
 	<Table name="Leaders">
@@ -176250,6 +176481,7 @@
 			<IconAtlas>COD_COLOR_ATLAS</IconAtlas>
 		</Row>
   <Row><Type>LEADER_ASSASSIN_EZIO</Type><Description>TXT_KEY_LEADER_ASSASSIN_EZIO</Description><Civilopedia>TXT_KEY_LEADER_ASSASSIN_EZIO_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ASSASSIN_EZIO</CivilopediaTag><ArtDefineTag>AssassinEzio_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>7</Boldness><DiploBalance>5</DiploBalance><WarmongerHate>5</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>5</Neediness><Forgiveness>4</Forgiveness><Chattiness>4</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas></Row>
+  <Row><Type>LEADER_DPRK_KIM_IL_SUNG</Type><Description>TXT_KEY_LEADER_DPRK_KIM_IL_SUNG</Description><Civilopedia>TXT_KEY_LEADER_DPRK_KIM_IL_SUNG_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_DPRK_KIM_IL_SUNG</CivilopediaTag><ArtDefineTag>NorthKorea_KimIlSung_Scene.xml</ArtDefineTag><VictoryCompetitiveness>8</VictoryCompetitiveness><WonderCompetitiveness>5</WonderCompetitiveness><MinorCivCompetitiveness>4</MinorCivCompetitiveness><Boldness>8</Boldness><DiploBalance>3</DiploBalance><WarmongerHate>3</WarmongerHate><DenounceWillingness>8</DenounceWillingness><DoFWillingness>3</DoFWillingness><Loyalty>4</Loyalty><Neediness>7</Neediness><Forgiveness>2</Forgiveness><Chattiness>3</Chattiness><Meanness>8</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>DPRK_ATLAS</IconAtlas></Row>
 </Leaders>
 
 	<Table name="LeagueNames">
@@ -188478,6 +188710,7 @@
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
   <Row><Type>PLAYERCOLOR_ASSASSIN</Type><PrimaryColor>COLOR_PLAYER_ASSASSIN_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_ASSASSIN_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+  <Row><Type>PLAYERCOLOR_DPRK</Type><PrimaryColor>COLOR_PLAYER_DPRK_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_DPRK_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
 </PlayerColors>
 
 	<Table name="PlayerOptions">
@@ -188770,6 +189003,7 @@
 		<Column name="InternationalTradeRoutesChange" type="INTEGER" default="0" />
 		<Column name="TrainedUnitPromotionType" type="text"  default="NULL"/>
 		<Column name="FreeBuildingAllCities" type="text"  default="NULL"/>
+		<Column name="FreeBuildingNumCities" type="INTEGER" default="0" />
 		<Column name="FreeBuildingCapital" type="text"  default="NULL"/>
 		<Column name="HappinessPerGreatWork" type="INTEGER" default="0" />
 		<Column name="NumFreeMountedUnits" type="INTEGER" default="0" />
@@ -193639,7 +193873,7 @@
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<CulturePerCity>0</CulturePerCity> 
 			<TradingPostBuildSpeedModifier>25</TradingPostBuildSpeedModifier>
-			<WorkerUnitClassGoldPurchaseCostModifier>80</WorkerUnitClassGoldPurchaseCostModifier>
+			<WorkerUnitClassGoldPurchaseCostModifier>70</WorkerUnitClassGoldPurchaseCostModifier>
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
 			<CulturePerTechResearched>0</CulturePerTechResearched> 
@@ -197155,7 +197389,7 @@
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<FreeBuildingAllCities>BUILDING_SCRIPTORIUM</FreeBuildingAllCities>
-			<GreatWorkBuildingTrainedUnitXP>5</GreatWorkBuildingTrainedUnitXP>
+			<GreatWorkBuildingTrainedUnitXP>8</GreatWorkBuildingTrainedUnitXP>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
@@ -197633,6 +197867,7 @@
 			<Type>POLICY_AESTHETICS_FINISHER</Type> 
 			<Description>TXT_KEY_POLICY_BRANCH_AESTHETICS</Description> 
 			<FreeBuildingAllCities>BUILDING_MILITARY_ACADEMY</FreeBuildingAllCities>
+			<FreeBuildingNumCities>3</FreeBuildingNumCities>
 			<NumExtraBranches>0</NumExtraBranches> 
 			<CultureCost>0</CultureCost> 
 			<GridX>0</GridX> 
@@ -207497,6 +207732,266 @@
 			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PYRAMID</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GREAT_LIBRARY</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_STONEHENGE</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HANGING_GARDEN</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COLOSSUS</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GREAT_LIGHTHOUSE</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ORACLE</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GREAT_WALL</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HAGIA_SOPHIA</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ANGKOR_WAT</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_NOTRE_DAME</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MACHU_PICHU</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CHICHEN_ITZA</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_KREMLIN</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_FORBIDDEN_PALACE</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_SISTINE_CHAPEL</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HIMEJI_CASTLE</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PORCELAIN_TOWER</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TAJ_MAHAL</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BIG_BEN</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BRANDENBURG_GATE</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LOUVRE</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_EIFFEL_TOWER</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_STATUE_OF_LIBERTY</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CRISTO_REDENTOR</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PENTAGON</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_SYDNEY_OPERA_HOUSE</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_STATUE_ZEUS</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE_ARTEMIS</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MAUSOLEUM_HALICARNASSUS</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ALHAMBRA</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_CN_TOWER</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_HUBBLE</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LEANING_TOWER</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_MOSQUE_OF_DJENNE</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_NEUSCHWANSTEIN</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PETRA</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TERRACOTTA_ARMY</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GREAT_FIREWALL</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_UFFIZI</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_GLOBE_THEATER</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BROADWAY</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_RED_FORT</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PRORA_RESORT</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_BOROBUDUR</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_PARTHENON</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_INTERNATIONAL_SPACE_STATION</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_ALTHING</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_LAKE_WONDER</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TINTAGEL</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_NINE_GARRISONS</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_APPIAN</BuildingClassType> 
+			<ProductionModifier>25</ProductionModifier> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_HONOR</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
 			<ProductionModifier>100</ProductionModifier> 
@@ -209487,7 +209982,21 @@
 	</Table> 
 	<Policy_UnitCombatProductionModifiers>
 		<Delete />
-
+		<Row>
+			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+			<ProductionModifier>15</ProductionModifier>
+		</Row>
 	</Policy_UnitCombatProductionModifiers> 
 
 	<Table name="Policy_ValidSpecialists">
@@ -223199,6 +223708,16 @@
 <Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType><YieldType>YIELD_CULTURE</YieldType><YieldChange>1</YieldChange></Row>
 <Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType><YieldType>YIELD_GOLD</YieldType><YieldChange>1</YieldChange></Row>
 <Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType><YieldType>YIELD_CULTURE</YieldType><YieldChange>1</YieldChange></Row>
+  <Row><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType><BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType><YieldType>YIELD_FOOD</YieldType><YieldChange>1</YieldChange></Row>
+  <Row><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType><BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType><YieldType>YIELD_PRODUCTION</YieldType><YieldChange>1</YieldChange></Row>
+  <Row><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType><BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType><YieldType>YIELD_FOOD</YieldType><YieldChange>1</YieldChange></Row>
+  <Row><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType><BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType><YieldType>YIELD_PRODUCTION</YieldType><YieldChange>1</YieldChange></Row>
+  <Row><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType><BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType><YieldType>YIELD_FOOD</YieldType><YieldChange>1</YieldChange></Row>
+  <Row><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType><BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType><YieldType>YIELD_PRODUCTION</YieldType><YieldChange>1</YieldChange></Row>
+  <Row><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType><BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType><YieldType>YIELD_FOOD</YieldType><YieldChange>1</YieldChange></Row>
+  <Row><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType><BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType><YieldType>YIELD_PRODUCTION</YieldType><YieldChange>1</YieldChange></Row>
+  <Row><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType><BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType><YieldType>YIELD_FOOD</YieldType><YieldChange>1</YieldChange></Row>
+  <Row><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType><BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType><YieldType>YIELD_PRODUCTION</YieldType><YieldChange>1</YieldChange></Row>
 </Trait_BuildingClassYieldChanges>
 
 	<!--8.3.1 End New-->
@@ -224862,13 +225381,13 @@
 <Trait_GoldSpentYieldChanges>
     <Row>
         <TraitType>TRAIT_NEW_FRANCE</TraitType>
-        <YieldType>YIELD_PRODUCTION</YieldType>
-        <Yield>1</Yield>  <!-- +1 science per 100 gold spent -->
+        <YieldType>YIELD_CULTURE</YieldType>
+        <Yield>1</Yield>  <!-- per 100 gold spent -->
     </Row>
 	<Row>
         <TraitType>TRAIT_NEW_FRANCE</TraitType>
-        <YieldType>YIELD_CULTURE</YieldType>
-        <Yield>1</Yield>  <!-- +1 science per 100 gold spent -->
+        <YieldType>YIELD_GOLD</YieldType>
+        <Yield>1</Yield>  <!-- per 100 gold spent -->
     </Row>
 </Trait_GoldSpentYieldChanges>
 
@@ -224879,23 +225398,27 @@
 </Table>
 <Trait_BorderCivCityYieldChanges>
     <Delete />
-    <!-- Example: +2 culture per bordering civ -->
+    <!-- once in a city whose tiles touch tiles of another player (major civ or city-state) -->
     <Row>
         <TraitType>TRAIT_NEW_FRANCE</TraitType>
-        <YieldType>YIELD_PRODUCTION</YieldType>
+        <YieldType>YIELD_FOOD</YieldType>
         <Yield>-1</Yield>
-    </Row>
-	<Row>
-        <TraitType>TRAIT_NEW_FRANCE</TraitType>
-        <YieldType>YIELD_CULTURE</YieldType>
-        <Yield>-1</Yield>
-    </Row>
-	<Row>
-        <TraitType>TRAIT_NEW_FRANCE</TraitType>
-        <YieldType>YIELD_SCIENCE</YieldType>
-        <Yield>25</Yield>
     </Row>
 </Trait_BorderCivCityYieldChanges>
+
+<Table name="Trait_OwnBorderCityYieldChanges">
+    <Column name="TraitType" type="text" reference="Traits(Type)"/>
+    <Column name="YieldType" type="text" reference="Yields(Type)"/>
+    <Column name="Yield" type="integer"/>
+</Table>
+<Trait_OwnBorderCityYieldChanges>
+    <!-- once in a city whose tiles touch tiles of another city of the same player -->
+    <Row>
+        <TraitType>TRAIT_NEW_FRANCE</TraitType>
+        <YieldType>YIELD_FOOD</YieldType>
+        <Yield>1</Yield>
+    </Row>
+</Trait_OwnBorderCityYieldChanges>
 
 <Table name="Trait_YieldChangesPerImportedLuxury">
   <Column name="TraitType" type="text" />
@@ -225054,6 +225577,8 @@
 		<Column name="LuxuryPlotProductionPopulation" type="integer" default="0"/>
 		<Column name="RevealNonTeamTrebuchets" type="boolean" default="false"/>
 		<Column name="CityFoundBuildingProductionBurst" type="int" default="0"/>
+		<Column name="MourningInterval" type="int" default="0"/> <!-- Kim Dynasty: mourning every N elapsed turns -->
+		<Column name="MourningTurns" type="int" default="0"/> <!-- Kim Dynasty: mourning length (no Production, no Culture) -->
 		<Column name="ForeignConversionHolyCityPopulation" type="INTEGER" default="0"/>
 		<Column name="FirstCaptureGoldenAge" type="boolean" default="false"/>
 		<Column name="FriendlyForestDoubleMove" type="boolean" default="false"/>
@@ -233127,6 +233652,7 @@
 			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
   <Row><Type>TRAIT_ASSASSIN</Type><Description>TXT_KEY_TRAIT_ASSASSIN</Description><ShortDescription>TXT_KEY_TRAIT_ASSASSIN_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
+  <Row><Type>TRAIT_DPRK_KIM_DYNASTY</Type><Description>TXT_KEY_TRAIT_DPRK_KIM_DYNASTY</Description><ShortDescription>TXT_KEY_TRAIT_DPRK_KIM_DYNASTY_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA><MourningInterval>20</MourningInterval><MourningTurns>2</MourningTurns></Row>
 </Traits>
 
 	<Table name="TurnTimers">
@@ -272417,6 +272943,70 @@
 			<PromotionType>PROMOTION_OLMEC_APEX_PREDATOR</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
 		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_FIGHTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
+			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
+		</Row>
 	</UnitPromotions_UnitCombats> 
 
 	<Table name="Unit_AITypes">
@@ -275039,6 +275629,14 @@
   <Row><UnitType>UNIT_FAST_WORKER</UnitType><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType></Row>
   <Row><UnitType>UNIT_CALI_WORKER</UnitType><BuildType>BUILD_WALLACHIA_IMPALED_FOREST</BuildType></Row>
   <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_MINECRAFT_INSTANT</BuildType></Row>
+  <Row><UnitType>UNIT_WORKER</UnitType><BuildType>BUILD_DPRK_TOKWON</BuildType></Row>
+  <Row><UnitType>UNIT_FAST_WORKER</UnitType><BuildType>BUILD_DPRK_TOKWON</BuildType></Row>
+  <Row><UnitType>UNIT_CALI_WORKER</UnitType><BuildType>BUILD_DPRK_TOKWON</BuildType></Row>
+  <Row><UnitType>UNIT_BINGUS_WORKER</UnitType><BuildType>BUILD_DPRK_TOKWON</BuildType></Row>
+  <Row><UnitType>UNIT_NGANGKARI</UnitType><BuildType>BUILD_DPRK_TOKWON</BuildType></Row>
+  <Row><UnitType>UNIT_TREE_HUGGER</UnitType><BuildType>BUILD_DPRK_TOKWON</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_DPRK_TOKWON</BuildType></Row>
+  <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_DPRK_TOKWON</BuildType></Row>
 </Unit_Builds>
 
 	<Table name="Unit_ClassUpgrades">
@@ -280133,10 +280731,6 @@
 			<PromotionType>PROMOTION_OLMEC_DINOSAUR</PromotionType>
 		</Row>
 		<Row>
-			<UnitType>UNIT_OLMEC_TRICERATOPS_PIKEMAN</UnitType>
-			<PromotionType>PROMOTION_COVER_1</PromotionType>
-		</Row>
-		<Row>
 			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
 			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType>
 		</Row>
@@ -280151,10 +280745,6 @@
 		<Row>
 			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
 			<PromotionType>PROMOTION_OLMEC_DINOSAUR</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_OLMEC_REX_RIDER</UnitType>
-			<PromotionType>PROMOTION_OLMEC_TERROR</PromotionType>
 		</Row>
 		<!-- Oregon -->
 		<Row>
@@ -280199,10 +280789,6 @@
 		<Row>
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
-			<PromotionType>PROMOTION_INDIRECT_FIRE</PromotionType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>

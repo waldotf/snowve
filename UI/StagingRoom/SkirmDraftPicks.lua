@@ -106,6 +106,7 @@ local CIV_TYPES = {
 	["Netherlands"] = "CIVILIZATION_NETHERLANDS",
 	["Nigeria"] = "CIVILIZATION_NIGERIA",
 	["Normandy"] = "CIVILIZATION_NORM",
+	["North Korea"] = "CIVILIZATION_DPRK",
 	["Norway"] = "CIVILIZATION_NORSK",
 	["Nubia"] = "CIVILIZATION_NUBIA",
 	["Olmec"] = "CIVILIZATION_OLMEC",
@@ -181,32 +182,35 @@ end
 
 -- Drafter pairs: the n-th player of the first team against the n-th player of the second team, in slot
 -- order, so every pair has one player per team, also after teams picked by hand.
--- Open slots count in their default team, after the players, so the drafter can show them and the
--- players' pairs do not depend on who still joins. Returns the two lists of player IDs, or nil when
--- the slots are not in exactly two teams (free for all): then the pairs are the slots 1 & 2, 3 & 4...
+-- Every slot of the map counts, in slot order, so with the default teams the pairs are always the slots
+-- 1 & 2, 3 & 4... as the player list shows them, and a player's pair does not change when someone
+-- joins, leaves or closes a slot. Open slots count in their default team. Closed and observer slots
+-- only fill their default team's place: they decide no teams, so they turn no lobby into a free for
+-- all. Returns the two lists of player IDs, or nil when the slots are not in exactly two teams (free
+-- for all): then the pairs are the slots 1 & 2, 3 & 4 too.
 -- A player who just took a slot is still in the slot's own team (Team 5 for slot 5) until their team
 -- update arrives; they count in their default team, so they do not turn the lobby into a free for all
 -- for a moment and take the other players' picks (and ready checks) away.
 local function GetPairing()
-	local teams, teamIDs = {}, {};
+	local slots, teams, teamIDs = {}, {}, {};
 	for playerID = 0, GetMaxPlayersForCurrentMap() - 1 do
 		local status = PreGame.GetSlotStatus( playerID );
-		local teamID, bOpen = nil, false;
+		local teamID = GetDefaultSkirmishTeam( playerID );
+		local bPlaceholder = true;
 		if status == SlotStatus.SS_TAKEN or status == SlotStatus.SS_COMPUTER then
-			teamID = PreGame.GetTeam( playerID );
-			if teamID == playerID then
-				teamID = GetDefaultSkirmishTeam( playerID );
+			local playerTeamID = PreGame.GetTeam( playerID );
+			if playerTeamID ~= playerID then
+				teamID = playerTeamID;
 			end
+			bPlaceholder = false;
 		elseif status == SlotStatus.SS_OPEN then
-			teamID, bOpen = GetDefaultSkirmishTeam( playerID ), true;
+			bPlaceholder = false;
 		end
 
-		if teamID ~= nil then
-			if teams[ teamID ] == nil then
-				teams[ teamID ] = { Players = {}, Open = {} };
-				table.insert( teamIDs, teamID );
-			end
-			table.insert( bOpen and teams[ teamID ].Open or teams[ teamID ].Players, playerID );
+		table.insert( slots, { PlayerID = playerID, TeamID = teamID } );
+		if not bPlaceholder and teams[ teamID ] == nil then
+			teams[ teamID ] = {};
+			table.insert( teamIDs, teamID );
 		end
 	end
 
@@ -214,18 +218,17 @@ local function GetPairing()
 		return nil;
 	end
 
-	table.sort( teamIDs );
-	local sides = {};
-	for side, teamID in ipairs( teamIDs ) do
-		sides[ side ] = teams[ teamID ].Players;
-		for _, playerID in ipairs( teams[ teamID ].Open ) do
-			table.insert( sides[ side ], playerID );
+	for _, slot in ipairs( slots ) do
+		if teams[ slot.TeamID ] ~= nil then
+			table.insert( teams[ slot.TeamID ], slot.PlayerID );
 		end
 	end
-	return sides;
+
+	table.sort( teamIDs );
+	return { teams[ teamIDs[1] ], teams[ teamIDs[2] ] };
 end
 
--- Player IDs of a drafter pair; nil for a side without a player or open slot.
+-- Player IDs of a drafter pair; nil for the side of the smaller team when the teams differ in size.
 function M.GetPairPlayers( pairIndex )
 	local sides = GetPairing();
 	if sides == nil then
@@ -291,6 +294,14 @@ function M.GetPicks( playerID )
 	end
 	if draft == nil then
 		return nil;
+	end
+
+	-- A closed or observer slot in the pair is no opponent to mirror.
+	if opponentID ~= nil then
+		local opponentStatus = PreGame.GetSlotStatus( opponentID );
+		if opponentStatus ~= SlotStatus.SS_TAKEN and opponentStatus ~= SlotStatus.SS_COMPUTER and opponentStatus ~= SlotStatus.SS_OPEN then
+			opponentID = nil;
+		end
 	end
 
 	local picks = { Own = {}, OpponentID = opponentID };
