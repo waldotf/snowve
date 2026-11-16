@@ -139217,6 +139217,12 @@ Fruitstrike
 			<Value>8.4.0</Value>
 		</Row>
 
+		<!-- 1 = UI-thread GameEvent queries are skipped while the game core runs (CvLuaSupport.cpp). Off by default; see docs/mp-ui-thread-race.md. -->
+		<Row>
+			<Name>SNOWVE_UI_HOOK_GUARD</Name>
+			<Value>0</Value>
+		</Row>
+
 		<Row>
 			<Name>CAN_WORK_WATER_FROM_GAME_START</Name>
 			<Value>1</Value>
