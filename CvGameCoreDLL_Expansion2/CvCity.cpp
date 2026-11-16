@@ -8335,7 +8335,7 @@ void CvCity::setPopulation(int iNewValue, bool bReassignPop /* = true */)
 		//updateGenericBuildings();
 		updateStrengthValue();
 
-		DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
+		SetCityInfoDirtyForActiveTeam();
 	}
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
@@ -12166,7 +12166,25 @@ void CvCity::updateStrengthValue()
 		m_iStrengthValue += /*3*/ GC.getCITY_STRENGTH_HILL_CHANGE();
 	}
 
-	DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
+	SetCityInfoDirtyForActiveTeam();
+}
+
+//	--------------------------------------------------------------------------------
+// CityInfo_DIRTY_BIT makes every PC redraw every city banner, the top panel and the civ list.
+// Only the active team's cities need that. Any other city only needs its own banner redrawn,
+// and only if the active team can see it. UI only, nothing synced.
+void CvCity::SetCityInfoDirtyForActiveTeam()
+{
+	const TeamTypes eActiveTeam = GC.getGame().getActiveTeam();
+	if(getTeam() == eActiveTeam || eActiveTeam == NO_TEAM)
+	{
+		DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
+	}
+	else if(plot()->isRevealed(eActiveTeam))
+	{
+		auto_ptr<ICvCity1> pCity = GC.WrapCityPointer(this);
+		DLLUI->SetSpecificCityInfoDirty(pCity.get(), CITY_UPDATE_TYPE_BANNER);
+	}
 }
 
 //	--------------------------------------------------------------------------------

@@ -19698,7 +19698,10 @@ void CvPlayer::changeNumResourceUsed(ResourceTypes eIndex, int iChange)
 	if(iChange > 0)
 		DoTestOverResourceNotification(eIndex);
 
-	GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
+	// Only the active team's resources are shown; another player's units and improvements
+	// shouldn't redraw the top panel, civ list and MP list on every PC. UI only.
+	if(getTeam() == GC.getGame().getActiveTeam())
+		GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
 
 	CvAssert(m_paiNumResourceUsed[eIndex] >= 0);
 }
@@ -19817,7 +19820,10 @@ void CvPlayer::changeNumResourceTotal(ResourceTypes eIndex, int iChange, bool bI
 	if(iChange < 0 && !bIgnoreResourceWarning)
 		DoTestOverResourceNotification(eIndex);
 
-	GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
+	// Only the active team's resources are shown; another player's units and improvements
+	// shouldn't redraw the top panel, civ list and MP list on every PC. UI only.
+	if(getTeam() == GC.getGame().getActiveTeam())
+		GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
 
 	CvAssert(m_paiNumResourceTotal[eIndex] >= 0);
 }
