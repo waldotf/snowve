@@ -100305,7 +100305,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] improves the civilization's ability to generate [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards and +2 [ICON_FOOD] Food from Guilds and the National Epic.[NEWLINE][ICON_MINUS]Unlocks building [COLOR_POSITIVE_TEXT]The Nine Garrisons[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Military Academy[ENDCOLOR] in your first 3 cities, which grants +15 XP to newly trained units.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_WRITER] [COLOR_POSITIVE_TEXT]Great Writers, [ICON_GREAT_ARTIST] Artists, and [ICON_GREAT_MUSICIAN] Musicians[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
+				[COLOR_POSITIVE_TEXT]Art of War[ENDCOLOR] strengthens newly trained units through Great Works.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards and +2 [ICON_FOOD] Food from Guilds and the National Epic.[NEWLINE][ICON_MINUS]Unlocks building [COLOR_POSITIVE_TEXT]The Nine Garrisons[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Military Academy[ENDCOLOR] in your first 3 cities, which grants +15 XP to newly trained units.[NEWLINE][ICON_MINUS] Allows the purchase of [ICON_GREAT_WRITER] [COLOR_POSITIVE_TEXT]Great Writers, [ICON_GREAT_ARTIST] Artists, and [ICON_GREAT_MUSICIAN] Musicians[ENDCOLOR] with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] starting in the Renaissance Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_AMERICAN"> 
@@ -100490,7 +100490,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Feudalism[ENDCOLOR] improves the ability to use and generate [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR].[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_RES_HORSE] Horse quantity.[NEWLINE][ICON_MINUS] A Mounted unit spawns near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Tintagel Castle.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] A [ICON_GREAT_GENERAL] Great General appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] May purchase land units with [ICON_PEACE] Faith.
+				[COLOR_POSITIVE_TEXT]Feudalism[ENDCOLOR] strengthens Mounted and Armored units.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +100% [ICON_RES_HORSE] Horse quantity.[NEWLINE][ICON_MINUS] A Mounted unit spawns near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Tintagel Castle.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] A [ICON_GREAT_GENERAL] Great General appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] May purchase land units with [ICON_PEACE] Faith.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_TRADITION"> 
@@ -100826,7 +100826,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE][ICON_MINUS] Trained units gain +10% [ICON_STRENGTH] Combat Strength.[NEWLINE][ICON_MINUS] All military units gain 50% more Experience from combat.[NEWLINE][ICON_MINUS] +4 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], and +100% [ICON_PRODUCTION] Production towards Courthouses.
+				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE][ICON_MINUS] Trained units gain +10% [ICON_STRENGTH] Combat Strength.[NEWLINE][ICON_MINUS] All military units gain 50% more Experience from combat.[NEWLINE][ICON_MINUS] +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Barracks.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Courthouses.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_TEXT"> 
@@ -101303,7 +101303,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from Shrines and +2 [ICON_FOOD] Food from Temples.[NEWLINE][ICON_MINUS] Constructing a Shrine provides extra [ICON_PRODUCTION] Production towards a [ICON_WORKER] Worker.
+				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from Shrines and Temples.[NEWLINE][ICON_MINUS] Constructing a Shrine provides extra [ICON_PRODUCTION] Production towards a [ICON_WORKER] Worker.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE"> 
@@ -101489,22 +101489,22 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION"> 
 			<Text>
-				Luxury Manufactory
+				Fertile Rivers
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Luxury Manufactory[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from river tiles
+				[COLOR_POSITIVE_TEXT]Fertile Rivers[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from river tiles
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL"> 
 			<Text>
-				Military Schools
+				Craft Guilds
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Schools[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness and +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Workshops, Windmills, and Factories.
+				[COLOR_POSITIVE_TEXT]Craft Guilds[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness and +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Workshops, Windmills, and Factories.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_TEXT"> 
@@ -101870,7 +101870,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REPUBLIC_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Republic[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in every City.[NEWLINE][ICON_MINUS] +5% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in cities when constructing Buildings.
+				[COLOR_POSITIVE_TEXT]Republic[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in every City.[NEWLINE][ICON_MINUS] +5% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in cities when constructing Buildings.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESETTLEMENT"> 
@@ -102145,12 +102145,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREASURE_FLEETS"> 
 			<Text>
-				Grand Canals
+				Skilled Labor
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREASURE_FLEETS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Grand Canals[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from [ICON_CITIZEN] Specialists.
+				[COLOR_POSITIVE_TEXT]Skilled Labor[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from [ICON_CITIZEN] Specialists.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TREASURE_FLEETS_TEXT"> 
