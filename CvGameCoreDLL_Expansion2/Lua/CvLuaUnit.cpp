@@ -1770,13 +1770,15 @@ int CvLuaUnit::lGetBuildType(lua_State* L)
 	return 1;
 }
 //------------------------------------------------------------------------------
-//int workRate(bool bMax);
+//int workRate(bool bMax, BuildTypes eBuild = NO_BUILD);
 int CvLuaUnit::lWorkRate(lua_State* L)
 {
 	CvUnit* pkUnit = GetInstance(L);
 	const bool bMax = lua_toboolean(L, 2);
+	// Snowve: the build matters for repairs (CvUnit::workRate); the base UI already passed it
+	const BuildTypes eBuild = (BuildTypes)luaL_optint(L, 3, NO_BUILD);
 
-	const int iResult = pkUnit->workRate(bMax);
+	const int iResult = pkUnit->workRate(bMax, eBuild);
 	lua_pushinteger(L, iResult);
 	return 1;
 }

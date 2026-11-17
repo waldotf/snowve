@@ -120409,7 +120409,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPAIR_IMPROVEMENT_HELP"> 
 			<Text>
-				If a Tile Improvement or Route has been pillaged, a Worker may repair it. A repair takes 2 turns on any tile (fewer with Worker speed bonuses) and fixes the Improvement first, then the Route. No Road or Railroad can be built on a tile whose Route is pillaged until it is repaired.
+				If a Tile Improvement or Route has been pillaged, a Worker may repair it. A repair takes 2 turns on any tile, whatever the Worker's speed bonuses, and fixes the Improvement first, then the Route. A pillaged Road or Railroad can also be built over instead of repaired.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPAIR_IMPROVEMENT_REC"> 

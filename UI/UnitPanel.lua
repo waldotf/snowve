@@ -2207,15 +2207,15 @@ end
 
 local function getUnitBuildProgressData( plot, buildID, unit )
 	local buildProgress = plot:GetBuildProgress( buildID )
-	local nominalWorkRate = unit:WorkRate( true )
+	local nominalWorkRate = unit:WorkRate( true, buildID )
 	-- take into account unit.cpp "wipe out all build progress also" game bug
 	local buildTime = plot:GetBuildTime( buildID, g_activePlayerID ) - nominalWorkRate
 	local buildTurnsLeft
 	if buildProgress == 0 then
-		buildTurnsLeft = plot:GetBuildTurnsLeft( buildID, g_activePlayerID, nominalWorkRate - unit:WorkRate() )
+		buildTurnsLeft = plot:GetBuildTurnsLeft( buildID, g_activePlayerID, nominalWorkRate - unit:WorkRate( false, buildID ) )
 	else
 		buildProgress = buildProgress - nominalWorkRate
-		buildTurnsLeft = plot:GetBuildTurnsLeft( buildID, g_activePlayerID, -unit:WorkRate() )
+		buildTurnsLeft = plot:GetBuildTurnsLeft( buildID, g_activePlayerID, -unit:WorkRate( false, buildID ) )
 	end
 	if buildTurnsLeft > 99999 then
 		return math_ceil( ( buildTime - buildProgress ) / nominalWorkRate ), buildProgress, buildTime

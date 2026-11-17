@@ -9587,11 +9587,11 @@ bool CvUnit::build(BuildTypes eBuild)
 
 		// wipe out all build progress also
 
-		bFinished = pPlot->changeBuildProgress(eBuild, workRate(false), getOwner());
+		bFinished = pPlot->changeBuildProgress(eBuild, workRate(false, eBuild), getOwner());
 
 	}
 
-	bFinished = pPlot->changeBuildProgress(eBuild, workRate(false), getOwner());
+	bFinished = pPlot->changeBuildProgress(eBuild, workRate(false, eBuild), getOwner());
 
 	finishMoves(); // needs to be at bottom because movesLeft() can affect workRate()...
 
@@ -10725,7 +10725,7 @@ BuildTypes CvUnit::getBuildType() const
 
 
 //	--------------------------------------------------------------------------------
-int CvUnit::workRate(bool bMax, BuildTypes /*eBuild*/) const
+int CvUnit::workRate(bool bMax, BuildTypes eBuild) const
 {
 	VALIDATE_OBJECT
 	int iRate;
@@ -10739,6 +10739,18 @@ int CvUnit::workRate(bool bMax, BuildTypes /*eBuild*/) const
 	}
 
 	iRate = m_pUnitInfo->GetWorkRate();
+
+	// Snowve: a repair takes the same time for every builder: no Worker speed bonus (policies, wonders, traits)
+	// and no faster unique Worker (Voortrekker, Gaucho, ...), so BUILD_REPAIR's Time 250 is always 2 turns.
+	// Several units working the tile together still add up.
+	if(eBuild != NO_BUILD)
+	{
+		CvBuildInfo* pkBuildInfo = GC.getBuildInfo(eBuild);
+		if(pkBuildInfo && pkBuildInfo->isRepair())
+		{
+			return std::min(iRate, 100);
+		}
+	}
 
 	CvPlayerAI& kPlayer = GET_PLAYER(getOwner());
 
