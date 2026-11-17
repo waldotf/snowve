@@ -1,3 +1,6 @@
 # Preserve original hashed Oppidum asset wrappers.
 "Mods/Skirmish Mod/Civilization Art/Wallachia/Oppidum/*.fxsxml" -text
 tools/native-civs/assets/wallachia-oppidum/*.fxsxml -text
+
+# Shell scripts keep LF: core.autocrlf=true would check them out as CRLF, and bash fails on the CR.
+*.sh text eol=lf
