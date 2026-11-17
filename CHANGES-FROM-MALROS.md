@@ -1,0 +1,83 @@
+# Changes from the original Malros Mod
+
+Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B3.9 plus the unreleased changes in `CHANGELOG.md`, which has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
+
+## New civilizations
+
+- **Atlantis** (Amphitrite, S): internal trade routes +3 Food and +1 Culture, River tiles +1 Gold from Civil Service. River Guardian (Spearman), Atlantean Cargo Ship (Caravan).
+- **Bingus Empire** (Bingus, S): +1 Happiness from cities on rivers. Bingus Worker (cheaper, no maintenance), Bingus Colosseum (+2 Production, +1 Food while the city has no Granary).
+- **Minecraft** (Steve, S): Creative Mode, choose a bonus for the Capital every turn. Steve (Worker), Creeper (Catapult), Crafting Table (Workshop).
+- **Call of Duty** (Captain Price, A): gunpowder units +50% Combat Strength, removed after 10 turns. 25 kills in a row give a Nuclear Missile. COD Lobby (Monument), 360 No-scoper (Crossbowman).
+- **North Korea** (Kim Il-sung, D): +1 Food and +1 Production from culture buildings, 2 turns without Production and Culture every 20 turns. Education Center (University), Tokwon (improvement next to Natural Wonders).
+- **Pokemon** (Ash Ketchum, A): upgrades cost 33% less. Pikachu (Crossbowman), Pokemon Gym (Colosseum, one free unit per city).
+- **Sim City** (Cirria, A): +100% Food and Production while at peace, +1 Science per building. City Founder (Settler), Rocket Scientists (Apollo Program, half cost).
+- **Tikal** (Chak Tok Ich'aak I, A): Jungle tiles +2 Production. K'uh Nah (Shrine), Ajaw (ranged Great General, Range 3).
+- **Assassin's Creed** (Ezio Auditore, B): every 5 turns, vision on a random enemy city while at war. Assassin (Scout), Stonemason's Temple (Temple).
+- **Olmec** (Lo-Pok, B): Dinosaur units with their own promotions. Raptor Scout, Triceratops Pikeman, Rex Rider, Obsidian Altar (Shrine).
+- **Oregon** (John McLoughlin, B): Settlers +1 Movement, roads cost half maintenance. Wagon Train (Caravan), Frontier Post (improvement).
+- **Paraguay** (Francisco Solano López, B): enemy land units spend 1 extra Movement per tile in your territory. Mbareté (Lancer), Red de Estancias (Stable).
+- **Qin** (Qin Shi Huang, B): Culture when your units are killed. Cast Iron Forge (Forge), Nu Bing (Composite Bowman).
+- **R'lyeh** (Cthulhu, B): Holy Sites +1 Food and +1 Production. Shoggoth (Longswordsman), Blood Shrine (Shrine), Temple of the Nameless City (Temple).
+- **Triumvirate** (Crassus, B): units bought with Gold cost 20% less, military ones start with 15 XP. +2 Gold in garrisoned cities. Legio Mercenaria (Swordsman, Gold only), Cohors Vigilum (Workshop).
+- **Wallachia** (Vlad III, B): Markets, Workshops and Universities +1 Culture, +1 Gold and less Unhappiness. Viteaz (Knight), Fortified Church (improvement, -10% Combat Strength for adjacent enemies).
+- **Skyrim** (Dragonborn, C): +1 Faith in cities training a unit, melee units move after attacking. Dovahkiin (Spearman, pushes back the enemies it attacks), Sovngarde (Shrine).
+
+## Civilizations
+
+- **Quebec** (René Lévesque): a city gets +1 Culture and +1 Gold for every 100 Gold spent in it. +1 Food in cities bordering another Quebec city, -1 Food in cities bordering another player. Cabane à Sucre needs a Lumbermill in the city.
+- **Prussia**: Zielstrebigkeit cannot be combined with Logistics or Blitz. Fleiss: +25% Combat Strength for all units, ranged included.
+- **Tibet**: +5 Faith on Mountain tiles in every city.
+- **Iceland**: a free Skald at Guilds.
+- **Greenland**: land units +5% Combat Strength in Tundra.
+- **Zimbabwe**: +25% Production towards buildings and military units in the Capital.
+- **Georgia**: builds only the religious buildings of its city's religion.
+- **Units**: Jaeger +20% Combat Strength when defending. Swiss Guard starts with Medic I and II. Percival has Medic I to III. Reisläufer earns Gold equal to twice the Combat Strength of defeated enemies. Pracinha +20% Combat Strength outside friendly territory. Mehal Sefari +30% Combat Strength near the Capital. Sissi pillages without spending Movement.
+
+## Social policies
+
+- **Tradition**: finisher +25% Growth in every city. Aristocracy +25% Production towards World Wonders as well. Legalism +1 Population in your 2nd and 3rd city.
+- **Liberty**: Republic +1 Food and +1 Production in every city. Finisher +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.
+- **Honor**: Discipline +1 Production from Barracks, Courthouses built twice as fast. Finisher +50% Production towards Armories.
+- **Piety**: Mandate of Heaven +1 Food from Shrines and Temples.
+- **Commerce**: finisher +2 Gold and +2 Science from Markets, +5 Gold and +5 Science from Banks and Stock Exchanges, no Gold-to-Science conversion. Workers bought with Gold cost 70% less. Mercantilism does not speed up Great Merchants.
+- **Art of War**: Epic Training +8 XP per Great Work in the city. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military Production in its city.
+- **Feudalism**: Landed Knights +15% Production towards Mounted and Armored units. Affinity: Mounted and Armored units earn 50% more XP.
+- **Expansion**: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects).
+- **Autocracy**: Lightning Warfare gives Armored units +15% Combat Strength when attacking.
+
+## Religion
+
+- **Apostolic Palace**: +5 Food, +5 Gold, +5 Culture. **Holy See** (separate belief): +5 Production, +5 Science.
+- No Walayah.
+- **Faith costs** (Quick): Mosque, Gurdwara, Cathedral, Art/Music/Drama House 80, Shinsen 50, Yeshiva 200.
+- **Monasteries**: +2 Gold, +1 Gold per Luxury resource the city works.
+- **Stupas**: +2 Food, +2 Happiness.
+- **Feed the World**: Temples +3 Food.
+- **Zakat**: +12 Gold from the Palace.
+- **Zodiac**: Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills +1 Faith, +1 Production, +1 Culture, +1 Food.
+- **World Church**: +1 Culture and +1 Gold per 3 followers in foreign cities.
+- **Kotel**: +6 Happiness.
+- **Hawk's Spirit**: Aqueducts +3 Gold, +3 Food.
+
+## Units, buildings and wonders
+
+- Archers cannot take Targeting. Siege units cannot take Range or Logistics.
+- Repairing a pillaged road or improvement takes several turns.
+- **Forbidden Palace**: 400 Production. +50% Production towards Workshops, Windmills and Factories, and +1 Production from each of them.
+- **Terracotta Army** (Metal Casting, 315 Production): a free Armory in its city and a Terracotta Warrior (20 Combat Strength, March), +1 Great Engineer point. Duplicates no units.
+- **Red Fort**: defensive buildings in all cities of its team are 25% more effective.
+- **Serai**: +1 air unit slot, Airlift to cities with a Serai or Airport.
+- **Field Hospital**: units trained in the city get Medic I.
+- **Chateau**: must be built next to a Luxury resource.
+- **Blast Furnace**: +1 Production from Coal and Aluminum.
+- **Scriptorium, Gallery, Conservatory**: +1 Culture, +1 Happiness, +1 Tourism.
+
+## Lobby and interface
+
+- Lobby: default teams 1 and 2. The Civilopedia lists the civs of each drafter tier (Civilization Tiers).
+- Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Each player picks one of their civs or mirrors their opponent's. Host option Free Civ Pick.
+- In game: G marks a tile for your team or passes it to a teammate. Hold G and drag to draw an arrow.
+- Hotkeys: every action can be given another key (Hotkey Manager button in the map options), saved on your computer.
+- Works with EUI. Special characters such as in Jönköping display correctly.
+- Main menu: patch notes, own backgrounds and music, own version name.
+- Installer: `Malros-Mod-Installer.zip`. The Defiance Map Pack comes with the mod, without Citrus and forests on desert.
