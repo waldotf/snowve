@@ -278,7 +278,10 @@ Ocean WvE. Each
 makes exactly the maps of the version it came from: when updating one, keep the others' behaviour unchanged.
 The game doesn't list map scripts from our DLC folder (a `<MapDirectory>` in `MPModsPack.Civ5Pkg` and `MapScripts` rows in
 Override XML were both tried and ignored), so the DLL copies `Maps\*.lua` into `Assets\Maps\Snowve\` from `DllMain`
-(`SnowveSyncMapScripts`, `CvDllDatabaseUtility.cpp`); `Database.log` says what it did.
+(`SnowveSyncMapScripts`, `CvDllDatabaseUtility.cpp`); `xml.log` says what it did. That runs after each DLC activation's map scan, so
+when it copied or deleted a file (`SNOWVE_MAP_FILES_CHANGED` in Defines) the main menu reloads the DLC once to scan again, by
+turning one optional DLC off and on (a reload only runs when the active DLC changes)
+(`SnowveRescanMapsIfStale`, `UI/MPGameDefaults.lua`).
 Layout, naming rules and the upstream update steps: `Maps/README.md`.
 
 ## Committing

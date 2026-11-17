@@ -6,13 +6,26 @@ Map scripts that ship with Snowve. The game lists map scripts only from
 DLL copies every `.lua` here into `Assets/Maps/Snowve/` when it loads
 (`SnowveSyncMapScripts` in `CvDllDatabaseUtility.cpp`, called from `DllMain`). It
 copies a file that is missing there or differs, deletes a `.lua` there that this
-folder no longer has, and touches nothing else. `Database.log` gets a line like
+folder no longer has, and touches nothing else. `xml.log` gets a line like
 `Snowve maps: ...\Assets\Maps\Snowve\: 3 copied, 7 unchanged, 0 removed`, and a
 failed copy is also sent to Sentry. Edit the maps here, never in
 `Assets/Maps/Snowve/`: the next launch overwrites that folder.
 
-If the game parses map scripts before it first loads the DLL, a new or changed
-map shows from the second launch after an update. Not yet seen in the game.
+Each DLC activation parses map scripts before it loads the DLL (seen in
+`stopwatch.log`: "Discover and Parse Base Game Map Scripts", then "Reload GameCore
+DLL"), so when the copy changed anything (a fresh install, or an update that
+changed, added or removed a map) the map list is out of date. The DLL puts the
+number of files it copied or deleted in the `SNOWVE_MAP_FILES_CHANGED` define, and
+the main menu then reloads the DLC once, which parses map scripts again
+(`SnowveRescanMapsIfStale` in `UI/MPGameDefaults.lua`; `Lua.log` says when it
+does). It also rescans if Weevee Map (Standard) isn't listed. At most once per
+patch. A reload only happens when the set of active DLC changes, so it turns one
+optional DLC the player has off and on again (never Gods and Kings or Brave New
+World): two reloads, about 5 seconds each whichever DLC it is. A player with no
+other DLC sees the maps from the next launch.
+
+The map scan also runs the helpers on their own; `SnowveWeeveeHoiW.lua` returns
+early then, since there is nothing to replace.
 
 | Map                     | Made from                                                              |
 |-------------------------|------------------------------------------------------------------------|

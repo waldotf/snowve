@@ -46,6 +46,97 @@ local SNOWVE_MP_GAME_OPTIONS = {
 -- (CvGame::getMaxTurnLen), so 100 is the standard relative timer.
 local SNOWVE_MP_TURN_TIME = 100;
 
+-------------------------------------------------
+-- Snowve: the DLL copies the mod's Maps\*.lua into Assets\Maps\Snowve when it
+-- loads (SnowveSyncMapScripts, CvDllDatabaseUtility.cpp), copying only files that
+-- are missing or whose bytes differ. Every DLC activation parses map scripts
+-- before it loads the DLL, so when that copy changed anything (a fresh install,
+-- or an update that changed, added or removed a map) the map list is out of date:
+-- the DLL says so in the SNOWVE_MAP_FILES_CHANGED define. MainMenu.lua calls this
+-- right after Modding.ActivateDLC(): if files changed, or the default map isn't
+-- listed, it reloads the DLC (SnowveReloadDLC), which parses map scripts again;
+-- the DLL stays loaded through those reloads, so the define keeps its count
+-- afterwards. At most once per patch fingerprint (MapRescanFingerprint in the
+-- SnowveData user data): that is what stops a second reload, and a copy that
+-- keeps failing from reloading the DLC on every main menu visit. Returns true if
+-- it reloaded.
+-------------------------------------------------
+local function ReadSnowveDefine(name)
+	local value = nil;
+	for row in DB.Query("SELECT Value FROM Defines WHERE Name = '" .. name .. "'") do
+		value = row.Value;
+	end
+	return value;
+end
+
+-- A DLC activation only runs when the set of active DLC changes:
+-- Modding.DeactivateMods() then Modding.ActivateDLC() at the main menu did
+-- nothing (no SetActiveDLCandMods in stopwatch.log, both calls in the same
+-- millisecond). So this disallows one optional DLC the player has
+-- (PreGame.SetDLCAllowed, what the lobby's DLC checkboxes do), activates the
+-- allowed DLC as the staging room does, then allows it again and activates all
+-- DLC as the main menu does: two full reloads, each parsing map scripts, about
+-- 5 s each whichever DLC it is (database rollback, localization, map parse,
+-- cache). Never an expansion: Gods and Kings and Brave New World also have
+-- IsBaseContentUpgrade 0, and the mod needs both. Returns false if there is no
+-- other DLC to toggle.
+local SNOWVE_RELOAD_NEVER_TOGGLE = {
+	["0E3751A1F8404E1B9706519BF484E59D"] = true,	-- Expansion: Gods and Kings
+	["6DA0763641234018B6436575B4EC336B"] = true,	-- Expansion: Brave New World
+};
+local function SnowveReloadDLC()
+	local probe = nil;
+	for row in GameInfo.DownloadableContent() do
+		local id = string.upper((string.gsub(tostring(row.PackageID), "[^%w]", "")));
+		if(probe == nil and row.IsBaseContentUpgrade == 0 and not SNOWVE_RELOAD_NEVER_TOGGLE[id]
+			and PreGame.IsDLCAllowed(row.PackageID)) then
+			probe = row.PackageID;
+		end
+	end
+	if(probe == nil) then
+		return false;
+	end
+	print("Snowve: reloading the DLC with " .. tostring(probe) .. " off, then all DLC");
+	PreGame.SetDLCAllowed(probe, false);
+	Modding.ActivateAllowedDLC();
+	PreGame.SetDLCAllowed(probe, true);
+	Modding.ActivateDLC();
+	return true;
+end
+
+function SnowveRescanMapsIfStale()
+	local changed = tonumber(ReadSnowveDefine("SNOWVE_MAP_FILES_CHANGED")) or 0;
+	local listed = GameInfo.MapScripts{Name = SNOWVE_DEFAULT_MAP_NAME}() ~= nil;
+	if(changed == 0 and listed) then
+		return false;
+	end
+	local reason = (changed > 0) and (changed .. " map file(s) changed after the map scan") or (SNOWVE_DEFAULT_MAP_NAME .. " is not in the map list");
+	local fingerprint = ReadSnowveDefine("SNOWVE_PATCH_FINGERPRINT");
+	if(fingerprint ~= nil) then
+		fingerprint = tostring(fingerprint);
+	end
+	-- the last 7 hex digits, so it fits a Lua number exactly
+	local key = (fingerprint ~= nil) and tonumber(string.sub(fingerprint, -7), 16) or nil;
+	if(key == nil) then
+		return false;	-- a DLL older than the map copy and the patch check
+	end
+	local userData = Modding.OpenUserData("SnowveData", 1);
+	if(userData.GetValue("MapRescanFingerprint") == key) then
+		print("Snowve: " .. reason .. ", already rescanned for this patch");
+		return false;
+	end
+	userData.SetValue("MapRescanFingerprint", key);
+	print("Snowve: " .. reason .. "; reloading the DLC to parse map scripts again");
+	if(not SnowveReloadDLC()) then
+		print("Snowve: no optional DLC to toggle, so no reload; the maps show from the next launch");
+		return false;
+	end
+	print("Snowve: after the rescan " .. SNOWVE_DEFAULT_MAP_NAME .. " is " .. ((GameInfo.MapScripts{Name = SNOWVE_DEFAULT_MAP_NAME}() ~= nil) and "listed" or "still not listed"));
+	return true;
+end
+
+-------------------------------------------------
+-------------------------------------------------
 -- FileName of the default map script, or nil if no multiplayer map script is loaded.
 function GetSnowveDefaultMapScript()
 	local mapScript = GameInfo.MapScripts{Name = SNOWVE_DEFAULT_MAP_NAME, SupportsMultiplayer = 1}();

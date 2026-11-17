@@ -2,8 +2,9 @@
 -- Main Menu
 --
 -- Snowve: a copy of the base game's Assets/UI/FrontEnd/MainMenu.lua (EUI ships
--- none) with one addition at the end: Left/Right arrow keys step the front end
--- background (FrontEnd.lua) back/forward. Re-copy it if the base file changes.
+-- none) with two additions: Left/Right arrow keys step the front end background
+-- (FrontEnd.lua) back/forward (at the end), and SnowveRescanMapsIfStale after
+-- Modding.ActivateDLC (MPGameDefaults.lua). Re-copy it if the base file changes.
 -------------------------------------------------
 include( "MPGameDefaults" );
 
@@ -32,6 +33,7 @@ function ShowHideHandler( bIsHide, bIsInit )
         if (not ContextPtr:IsHotLoad()) then
 			UIManager:SetUICursor( 1 );
 			Modding.ActivateDLC();
+			SnowveRescanMapsIfStale();	-- Snowve: rescans when the DLL's map copy changed files
 			PreGame.LoadPreGameSettings();
 			UIManager:SetUICursor( 0 );
 			

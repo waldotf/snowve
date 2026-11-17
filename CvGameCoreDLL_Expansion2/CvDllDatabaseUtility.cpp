@@ -248,15 +248,20 @@ const SnowvePatchFingerprint& GetSnowvePatchFingerprint()
 // missing there or differs, and deletes a .lua there that Maps\ no longer has. Nothing else under
 // Assets\Maps is touched, and nothing at all if the DLL isn't in an Assets\DLC\<folder>.
 //
-// Called from DllMain, the earliest point the DLL runs: the game parses map scripts during startup
-// ("Discover and Parse Base Game Map Scripts" in stopwatch.log, before "Reload GameCore DLL"), so a
-// copy made later in that run only shows on the next launch. What it did is logged to Database.log
-// by PerformDatabasePostProcessing, and a failure is sent to Sentry once per run.
+// Called from DllMain, the earliest point the DLL runs. That is still after the map scan of the same
+// DLC activation ("Discover and Parse Base Game Map Scripts" in stopwatch.log comes before the DLL is
+// loaded in "Reload GameCore DLL"), so whenever this load copied or deleted a file, the map list the
+// game just built is out of date. PerformDatabasePostProcessing writes that count into Defines as
+// SNOWVE_MAP_FILES_CHANGED, and the main menu then reloads the DLC once to scan again
+// (SnowveRescanMapsIfStale, UI/MPGameDefaults.lua). The DLL stays loaded through those reloads, so
+// this does not run again and the count stays; the main menu reloads at most once per patch. The
+// result is also logged to xml.log, and a failure is sent to Sentry once per run.
 //------------------------------------------------------------------------------
 namespace
 {
-std::string s_strSnowveMapSync;			// what SnowveSyncMapScripts did, for Database.log
+std::string s_strSnowveMapSync;			// what SnowveSyncMapScripts did, for xml.log
 bool s_bSnowveMapSyncFailed = false;
+int s_iSnowveMapFilesChanged = 0;		// files copied or deleted by this load's SnowveSyncMapScripts
 bool s_bSnowveMapSyncReported = false;
 
 std::wstring SnowveLower(const std::wstring& sz)
@@ -341,6 +346,7 @@ void SnowveSyncMapScripts()
 {
 	s_strSnowveMapSync.clear();
 	s_bSnowveMapSyncFailed = false;
+	s_iSnowveMapFilesChanged = 0;
 
 	wchar_t szModule[MAX_PATH * 4];
 	const DWORD uiLen = GetModuleFileNameW((HMODULE)&__ImageBase, szModule, sizeof(szModule) / sizeof(szModule[0]));
@@ -411,6 +417,7 @@ void SnowveSyncMapScripts()
 	}
 
 	char szSummary[256];
+	s_iSnowveMapFilesChanged = iCopied + iRemoved;
 	sprintf_s(szSummary, "%d copied, %d unchanged, %d removed", iCopied, iSame, iRemoved);
 	s_strSnowveMapSync = SnowveToUtf8(szTarget) + ": " + szSummary;
 	if(!strFirstError.empty())
@@ -670,6 +677,11 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 	}
 
 	// Snowve maps: what SnowveSyncMapScripts (run from DllMain) did with Maps\ this run.
+	{
+		Database::Results kInsertMaps;
+		if(db->Execute(kInsertMaps, "INSERT OR REPLACE INTO Defines(Name, Value) VALUES(?, ?);"))
+			InsertGameDefine(kInsertMaps, "SNOWVE_MAP_FILES_CHANGED", s_iSnowveMapFilesChanged);
+	}
 	if(!s_strSnowveMapSync.empty())
 	{
 		LogMsg("Snowve maps: %s", s_strSnowveMapSync.c_str());

@@ -13,6 +13,13 @@
 --	of these functions as "...Vanilla" locals to wrap them.
 ------------------------------------------------------------------------------
 
+-- The game's map scan runs every .lua in a Maps folder on its own, to look for
+-- GetMapScriptInfo. Without the shared helpers there is nothing to replace, and
+-- going on would error ("attempt to index global 'AssignStartingPlots'").
+if AssignStartingPlots == nil or FeatureGenerator == nil then
+	return;
+end
+
 -- AssignStartingPlots.Create: 11.1.0 starts searching for a start closer to
 -- the region's edge (centerBias 46, v10.5 34) and has one extra method.
 -- Create calls this last, and nothing before it reads either field.
