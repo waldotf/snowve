@@ -102308,6 +102308,31 @@
 			<Name>NUKE_CITY_HIT_POINT_DAMAGE</Name> 
 			<Value>50</Value> 
 		</Row>
+		<!-- Read by the DLL per NukeDamageLevel; the Nuclear Missile is level 2. Missing defines count as 0. -->
+		<Row>
+			<Name>NUKE_LEVEL2_RADIUS</Name>
+			<Value>2</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL2_DAMAGE</Name>
+			<Value>70</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL2_CITY_DAMAGE_REDUCTION</Name>
+			<Value>0</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL2_POPULATION_DEATH</Name>
+			<Value>70</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_LEVEL2_FALLOUT_TURNS</Name>
+			<Value>0</Value>
+		</Row>
+		<Row>
+			<Name>NUKE_ELIM_POPULATION_THRESHOLD</Name>
+			<Value>5</Value>
+		</Row>
 		<Row> 
 			<Name>NUKE_BLAST_RADIUS</Name> 
 			<Value>2</Value> 

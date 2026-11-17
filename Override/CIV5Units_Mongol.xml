@@ -124843,7 +124843,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_NUCLEAR_MISSILE"> 
 			<Text>
-				Unleash nuclear destruction upon your foes. Does great damage to Cities and damages any Unit caught in the blast radius.[NEWLINE][NEWLINE]Requires Manhattan Project and two Uranium resources.
+				Unleash nuclear destruction upon your foes. Units within 2 tiles take 70 damage, also inside Cities. Cities lose 70% of their [ICON_CITIZEN] Population and half of their remaining HP; Cities with fewer than 5 [ICON_CITIZEN] Citizens are destroyed, except original Capitals.[NEWLINE][NEWLINE]Requires Manhattan Project and two Uranium resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_NUCLEAR_SUBMARINE"> 
@@ -125641,7 +125641,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_NUCLEAR_MISSILE_STRATEGY"> 
 			<Text>
-				The Nuclear Missile is an upgraded, more powerful Atomic Bomb. The Nuclear Missile can be based in any city you own or aboard a Nuclear Submarine or Missile Cruiser. It can move from base to base or attack a target within its range of "12." When it detonates, a Nuclear Missile will damage (and possibly destroy) cities and destroy all units within its blast radius of 2 tiles. It is automatically destroyed when it attacks. See the rules on Nuclear Weapons for more details.
+				The Nuclear Missile is an upgraded, more powerful Atomic Bomb. The Nuclear Missile can be based in any city you own or aboard a Nuclear Submarine or Missile Cruiser. It can move from base to base or attack a target within its range of "12." When it detonates, a Nuclear Missile will damage (and possibly destroy) cities and deal 70 damage to all units within its blast radius of 2 tiles. It is automatically destroyed when it attacks. See the rules on Nuclear Weapons for more details.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_NUCLEAR_SUBMARINE"> 
