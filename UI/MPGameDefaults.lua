@@ -140,7 +140,13 @@ function SnowveRescanMapsIfStale()
 	end
 	userData.SetValue("MapRescanLaunch", launch or 0);
 	print("Snowve: " .. reason .. "; reloading the DLC to parse map scripts again");
-	LuaEvents.SnowveContentSwitchMessage("TXT_KEY_SNOWVE_UPDATING_MAPS");	-- ContentSwitch.lua's popup text
+	-- ContentSwitch.lua's popup text, looked up now: during the reload the text
+	-- database is rebuilt, and a key set then showed raw.
+	local message = Locale.ConvertTextKey("TXT_KEY_SNOWVE_UPDATING_MAPS");
+	if(message == nil or message == "" or message == "TXT_KEY_SNOWVE_UPDATING_MAPS") then
+		message = "Updating Snowve's maps... Please Wait.";
+	end
+	LuaEvents.SnowveContentSwitchMessage(message);
 	local bReloaded = SnowveReloadDLC();
 	LuaEvents.SnowveContentSwitchMessage(nil);
 	-- Without a reload (no DLC to toggle) the list is still up to date from the next
