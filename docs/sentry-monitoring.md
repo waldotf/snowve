@@ -19,9 +19,9 @@
 
 1. **DSN** -- hardcoded as 3 constants at the top of `CvSentry.cpp` (host/project id/key). Safe to
    embed (same as a browser JS SDK). Rotate via Sentry -> Project Settings -> Client Keys -> regenerate.
-2. **Upload the PDB after every build.** `CvSentry.cpp` ships raw minidumps and relies on Sentry to
+2. **Upload the PDB of every DLL that ships.** CI does it on pushes to `snowve` (upload-pdb). `CvSentry.cpp` ships raw minidumps and relies on Sentry to
    symbolicate them, so it needs the matching PDB -- without it the crashed thread does not even walk.
-   Command and gotchas live with the build instructions: see **After every build: upload the PDB to
+   Command and gotchas live with the build instructions: see **Released DLLs: upload the PDB to
    Sentry** in `docs/building-the-dll.md`.
 3. Resync/checksum/graphs events are multiplayer-only (`isGameMultiPlayer()`); crash reporting is not.
 4. **These events carry Steam persona names**, so game start/over reports identify real people rather
