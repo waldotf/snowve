@@ -206,6 +206,11 @@ inline void CombatDeaths(const CvUnit* attacker, const CvUnit* defender)
     ArrowToTheKnee(defender, attacker);
     ArrowToTheKnee(attacker, defender);
 }
+// Fus Ro Dah: the enemy is pushed back whenever it survives, not only when the attacker did more damage.
+inline bool AlwaysPushBack(const CvUnit* attacker)
+{
+    return Promo(attacker, "PROMOTION_SKYRIM_FUS_RO_DAH");
+}
 inline void FellBack(const CvUnit* attacker)
 {
     if (Promo(attacker, "PROMOTION_SKYRIM_FUS_RO_DAH"))
