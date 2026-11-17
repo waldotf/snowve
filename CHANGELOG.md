@@ -30,8 +30,7 @@ Not yet tested in a live game.
 - New unit Terracotta Warrior: only from the Terracotta Army, cannot be built or bought, own unit class (every civilization gets the same unit). 20 Combat Strength, 2 Moves, melee, needs no Iron. Starts with March (heals every turn, even after moving or attacking). Upgrades to Musketman and keeps March. 3D model "Longswordsman China v2" from danrell's Civ5 Ancient Unit Pack 07: China (CivFanatics), with its own icon. Unit flag and strategic-view symbol are still the Longswordsman's.
 - Wonders that borrow another wonder's 3D model now have their own quote and Civilopedia text. Before, Althing showed Petra's quote and Civilopedia text. Tintagel Castle, Nine Garrisons and Via Appia showed the Porcelain Tower's quote and had no Civilopedia text. Huey Teocalli's quote and Civilopedia text were just its name.
 - Althing, Tintagel Castle, Nine Garrisons and Via Appia no longer play the narration of Petra or the Porcelain Tower when completed. They now play no narration, like Huey Teocalli.
-- Althing, Tintagel Castle, Nine Garrisons, Via Appia and Huey Teocalli have their own 3D models in the city instead of the models of Petra, the Porcelain Tower and the Hanging Gardens, each with its own half-built state. The models are original low-poly models made for this mod.
-- Unchanged: these wonders still show the completion image of Petra, the Porcelain Tower and the Hanging Gardens, and the Great Firewall still uses the Terracotta Army's model.
+- Unchanged: these wonders still use the 3D model and completion image of Petra, Porcelain Tower and Hanging Gardens, and the Great Firewall still uses the Terracotta Army's model.
 
 ### Social policies
 
