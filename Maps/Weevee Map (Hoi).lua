@@ -246,15 +246,15 @@ function GetMapScriptInfo()
 			},
 			-- Snowve: OPT_LUX_MIN_UNIQUE and OPT_LUX_MIN_TRIP (ApplyLuxMinimumOptions)
 			{
-				Name = "Min Unique Luxuries",
+				Name = "Min Unique Luxes",	-- short enough for the lobby's label column
 				Description = "The fewest luxury types each side has at least one of. Default rolls 15-24 per game (8-11 with one player per side). A number fixes it: the map adds luxuries up to it and removes extra ones back down toward it. A map that can't reach it is generated again, and kept after 8 tries.",
 				Values = LuxMinimumOptionValues(LUX_MIN_UNIQUE_FIRST, LUX_MIN_UNIQUE_LAST),
 				DefaultValue = 1,
 				SortPriority = -98,
 			},
 			{
-				Name = "Min Triplicate Luxuries",
-				Description = "The fewest luxury types each side has 3 or more of. Default is 3 (1 with one player per side; 7-13 with four, where it is a middle tier). A number fixes it, the same way as Min Unique Luxuries; the unique and duplicate counts are raised to at least it.",
+				Name = "Min Triple Luxes",
+				Description = "The fewest luxury types each side has 3 or more of. Default is 3 (1 with one player per side; 7-13 with four, where it is a middle tier). A number fixes it, the same way as Min Unique Luxes; the unique and duplicate counts are raised to at least it.",
 				Values = LuxMinimumOptionValues(LUX_MIN_TRIP_FIRST, LUX_MIN_TRIP_LAST),
 				DefaultValue = 1,
 				SortPriority = -97,
