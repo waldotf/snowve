@@ -573,9 +573,10 @@ void CvUnitCombat::ResolveMeleeCombat(const CvCombatInfo& kCombatInfo, uint uiPa
 						(pkAttacker->plot()->isHills() && pkDefender->plot()->isFlatlands());
 				}
 				if ((pkAttacker->IsCanHeavyCharge() || (pkAttacker->GetHeavyChargeDownhill() > 0 && isAttackingFromHigherElevation))
-					&& !pkDefender->isDelayedDeath() && bAttackerDidMoreDamage)
+					&& !pkDefender->isDelayedDeath() && (bAttackerDidMoreDamage || NativeCivs::AlwaysPushBack(pkAttacker)))
 #else
-				if (pkAttacker->IsCanHeavyCharge() && !pkDefender->isDelayedDeath() && bAttackerDidMoreDamage)
+				if (pkAttacker->IsCanHeavyCharge() && !pkDefender->isDelayedDeath() &&
+					(bAttackerDidMoreDamage || NativeCivs::AlwaysPushBack(pkAttacker)))
 #endif
 				{
 					if (pkDefender->DoFallBackFromMelee(*pkAttacker)) NativeCivs::FellBack(pkAttacker);

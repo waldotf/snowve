@@ -134,6 +134,7 @@ Not yet tested in a live game. Everyone must reinstall this build and start a ne
 ### Skyrim
 
 - Sovngarde: units trained in its city now actually get the Sovngarde promotion, so they give Faith when killed. Before, the promotion was never granted because no unit types were allowed to receive it.
+- Dovahkiin – Fus Ro Dah: an enemy that survives the attack is always pushed back. Before, this happened only if the Dovahkiin dealt more damage than it took, which against Swordsmen almost never happened. If the enemy cannot retreat, the Dovahkiin still gets +50% Strength. Upgraded units keep Fus Ro Dah, now also stated in its description.
 - Dovahkiin: the combat preview no longer lists the enemy's Hills, Mountain or feature defense as a Terrain modifier. The combat itself already ignored it.
 
 ### Social policies
