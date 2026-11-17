@@ -10,15 +10,14 @@ Not yet tested in a live game.
 - Before a key that another action already has is bound, the screen names those actions and asks. Actions that share a key on purpose (Sleep, Fortify and Wake on F; the variants of one build) move together.
 - The Player Indicator key (city spot marks and arrows, G by default) is in the list too, under Malros. Its texts (mark tooltips, the panel's column icons, the limit messages) name the key that is set.
 - Bindings are saved on this computer and apply in every game. They change only your own keys, nothing in the game rules, so players with different bindings can play together.
-- Ported from Snowve (megawac1/snowve `snowve`: ashwintrisal's hotkey manager from Lekmod, the clash warning and the Player Indicator key by megawac). Not ported: Snowve's Dismiss All and Unit List keys (Malros has neither), and the unit panel's key labels.
-- DLL: `INGAME_HOTKEY_MANAGER` from Snowve. `PreGame.SetLeaderKey` with the top 4 bits of the player index set to 0001 rebinds one action in memory (nothing is written to the game database); new `Game.UpdateActions()` rebuilds the calling Lua state's `GameInfoActions`. Files: `UI/InGame/SkirmHotkeys.lua/.xml`, loaded from `InGame.lua`; key handling in `SkirmSettlePlans.lua`.
+- Ported from Snowve: ashwintrisal's hotkey manager from Lekmod, the clash warning and the Player Indicator key by megawac. Not ported: Snowve's Dismiss All and Unit List keys (Malros has neither), and the unit panel's key labels.
 
 ### Lobby and Civilopedia
 
-- The Ratings panel is removed from the lobby, with its Suggest teams button. `UpdateRatings.cmd` and `UpdateRatings.ps1` are no longer part of the build.
+- The Ratings panel is removed from the lobby, with its Suggest teams button. UpdateRatings.cmd and UpdateRatings.ps1 are no longer in the mod folder.
 - New Civilopedia page **Civilization Tiers** (Civilizations, below the category's home page; also found by the search): the civs of each drafter tier (S, A, B, C, D, F), then the civs the drafter never offers.
 - Installer 1.3: no longer has the option to download the lobby ratings.
-- Code: the drafter's tier lists and the name-to-civilization table moved from `StagingRoom.lua` and `SkirmDraftPicks.lua` into the new `UI/StagingRoom/SkirmCivTiers.lua`, which the lobby and `CivilopediaScreen.lua` include. Lists and order are unchanged, so a seed gives the same drafts. Removed: `SkirmEloLobby.lua`, `SkirmEloRatings.lua`, the Ratings panel in `StagingRoom.xml` and the `MALROS_ELO_*` game options it set.
+- The drafter's tiers and their order are unchanged, so a seed gives the same drafts as before.
 
 ### Leader art
 
@@ -28,8 +27,7 @@ Not yet tested in a live game.
 
 - Forbidden Palace: +50% Production towards Workshops, Windmills and Factories in all cities again, on top of the +1 Production from each of them (B3.9 had replaced the +50% with the +1). Cost stays at 400.
 - Terracotta Army: reworked. Now needs Metal Casting (was Construction) and costs 315 Production (was 260). Gives a free Armory in its city (no maintenance, no Barracks needed) and 1 Terracotta Warrior. It no longer duplicates trained land units, no longer adds +80% to their cost, no longer gives them -50% XP, and no longer yields +1 Culture. It keeps +1 Great Engineer point. Construction now has no World Wonder.
-- New unit Terracotta Warrior: only from the Terracotta Army, cannot be built or bought, own unit class (every civilization gets the same unit). 20 Combat Strength, 2 Moves, melee, needs no Iron. Starts with March (heals every turn, even after moving or attacking). Upgrades to Musketman and keeps March. 3D model "Longswordsman China v2" from danrell's Civ5 Ancient Unit Pack 07: China (CivFanatics), in `Mods/Skirmish Mod/Unit Art/Terracotta Warrior/`, with its own art define `ART_DEF_UNIT_TERRACOTTA_WARRIOR` (values of the Longswordsman). Own icon (`TERRACOTTA_WARRIOR_ATLAS`), built from the pack's preview render with `tools/civart/terracotta/civart.json`. Unit flag and strategic-view symbol are still the Longswordsman's. Credits in `NATIVE-CIVS-ART-CREDITS.md` and `tools/civart/terracotta/SOURCES.md`.
-- `PROMOTION_NO_EXPERIENCE` ("Terracotta Unit") is no longer given by anything; its row stays so the promotion IDs after it do not shift. The DLL tables `Building_UnitCombatProductionCostModifiers` and `Building_UnitCombatExtraProduction` stay but are empty.
+- New unit Terracotta Warrior: only from the Terracotta Army, cannot be built or bought, own unit class (every civilization gets the same unit). 20 Combat Strength, 2 Moves, melee, needs no Iron. Starts with March (heals every turn, even after moving or attacking). Upgrades to Musketman and keeps March. 3D model "Longswordsman China v2" from danrell's Civ5 Ancient Unit Pack 07: China (CivFanatics), with its own icon. Unit flag and strategic-view symbol are still the Longswordsman's.
 
 ### Social policies
 
@@ -42,10 +40,10 @@ Not yet tested in a live game.
 - Feudalism and Art of War: the first line of the tree description now fits the tree (it still described Rationalism's Science and Aesthetics' Culture).
 - Expansion: three policies are renamed to fit their effects, which do not change. Luxury Manufactory is now Fertile Rivers (+1 Food from river tiles), Military Schools is now Craft Guilds (Happiness and Culture from Workshops, Windmills and Factories), Grand Canals is now Skilled Labor (Production and Gold from Specialists).
 
-### Defiance maps and Installer 1.2
+### Defiance maps and Installer 1.3
 
 - The Defiance maps belong in Sid Meier's Civilization V\Assets\Maps\Defiance Map Pack v2.0.2-test, the folder of the test pack most players have. In multiplayer the game finds a map by its folder: a player with the same maps in another folder (such as Defiance Map Pack v2.0.2 from the 8.5.3-B3.8 installer) sees the map in red in the lobby. The build has the pack in Maps\Defiance Map Pack v2.0.2-test now; the map scripts are unchanged.
-- The installer leaves Defiance Map Pack v2.0.2-test as it is if it has the same map scripts as the build, and installs it otherwise. Every other copy of the map pack (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps) goes to MalrosMapsBackup, whatever its version. Before, every copy went there, and the pack was installed as Defiance Map Pack v2.0.2. The installer keeps the version number 1.2; download it again.
+- The installer leaves Defiance Map Pack v2.0.2-test as it is if it has the same map scripts as the build, and installs it otherwise. Every other copy of the map pack (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps) goes to MalrosMapsBackup, whatever its version. Before, every copy went there, and the pack was installed as Defiance Map Pack v2.0.2. Download Installer 1.3.
 
 ### Civilizations
 
@@ -55,7 +53,7 @@ Not yet tested in a live game.
 
 ### Nuclear Missile
 
-- The Nuclear Missile now does damage. Before, it did almost nothing: the game core reads its blast radius, damage and fallout from values the database did not contain, so they all counted as 0.
+- The Nuclear Missile now does damage. Before, it did almost nothing: no damage to units, no Population loss, fallout only on the target tile.
 - Units within 2 tiles take 70 damage, also inside Cities. Cities lose 70% of their Population and half of their remaining HP. Cities with fewer than 5 Citizens are destroyed, except original Capitals. Fallout appears on about half of the tiles and stays until a Worker removes it.
 
 ### Main menu
