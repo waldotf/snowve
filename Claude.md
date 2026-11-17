@@ -34,6 +34,15 @@ The main XML files to use as a reference for the current implementations are `Ov
 
 If a change is made, please update the documentation of the feature in the CIV5Units_Mongol.
 
+## Only Override/ is game data; Mods/ is art
+
+The game builds its database from `Override/` alone. `UI/`, `Mods/` and `CultureOverview/` are the GameplaySkin
+directories of `MPModsPack.Civ5Pkg`: the game finds files there by name (textures, models, leader scenes, UI Lua and
+XML), but never loads a `<GameData>` XML or a `.sql` from them. The third-party mods under `Mods/` (Lekmod, No
+Quitters, the civ packs) came with their own gameplay XML, SQL and `.modinfo`. Their content had long been merged into
+Override/ (and often changed there since), so those copies were deleted (`git log -- Mods`): none of the keys that
+existed only in Mods/ was in `Civ5DebugDatabase.db`. A gameplay change goes in Override/; `Mods/` holds art only.
+
 ## Don't rely on EUI
 
 Players run the mod both with EUI (`UI_bc1`) and with the plain base game UI, so everything has to work without EUI.
@@ -149,7 +158,7 @@ A `UNIT_BOROBUDUR_MISSIONARY` / `UNITCLASS_BOROBUDUR_MISSIONARY` row that left `
 `"true"` gets **false** in the game's database. `UNIT_SHAHED_DRONE` and `UNIT_CHAMPLAIN` left out `ShowInPedia`
 (declared `default="1"`), came out 0 in `Civ5DebugDatabase.db`, and Iran's and Quebec's unique units were missing from
 the loading screen and the Civilopedia. Write such columns out (`<ShowInPedia>true</ShowInPedia>`).
-`tests/verify_xml.py` fails on it (`check_omitted_true_booleans`). Rows under `Mods/` did get the true default.
+`tests/verify_xml.py` fails on it (`check_omitted_true_booleans`).
 
 
 ## Triggering an effect on a specific action (belief pick, policy pick, etc) without a DLL change

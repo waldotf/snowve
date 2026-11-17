@@ -65,9 +65,9 @@ TYPE_LIKE_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+$")
 # for translators to fill in later. Excluded by exact relative path rather
 # than a "template" name heuristic, since a real gameplay file could
 # legitimately have "template" in its name.
-EXCLUDED_RELATIVE_PATHS = {
-    os.path.normpath("Mods/No Quitters Mod (v 11)/xml_localization_template.xml"),
-}
+# (The one such file, No Quitters' xml_localization_template.xml, was deleted with the rest
+# of Mods/' unloaded gameplay data; the set is kept for the next one.)
+EXCLUDED_RELATIVE_PATHS = set()
 
 
 # ---------------------------------------------------------------------------
@@ -672,8 +672,8 @@ def check_omitted_true_booleans(files, ctx):
     default="1" in CIV5Controls.xml and CIV5Units.xml) and came out ShowInPedia 0 in
     Civ5DebugDatabase.db, so Iran's and Quebec's unique units were missing from the
     loading screen (PopulateUniques skips ShowInPedia 0) and the Civilopedia. Every boolean
-    column with a "1" default compiled to a 0 default there; rows under Mods/ that leave out
-    a true-default column did get 1. So write the value out in Override/ rows."""
+    column with a "1" default compiled to a 0 default there. So write the value out in
+    Override/ rows."""
     issues = []
     loaded = [p for p in ctx.roots if os.sep + "Override" + os.sep in os.path.abspath(p)]
     true_cols = defaultdict(set)   # table -> boolean columns declared with a true default
