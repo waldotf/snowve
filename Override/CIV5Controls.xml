@@ -2771,6 +2771,7 @@
 			<ID>41</ID>
 			<Type>BUILD_TIBET</Type>
 			<Description>TXT_KEY_BUILD_MONASTERY</Description>
+			<Help>TXT_KEY_IMPROVEMENT_TIBET_BUILD_HELP</Help>
 			<HotKey>KB_Z</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
