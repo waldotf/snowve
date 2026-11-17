@@ -32,7 +32,8 @@ Not yet tested in a live game.
 - `PROMOTION_NO_EXPERIENCE` ("Terracotta Unit") is no longer given by anything; its row stays so the promotion IDs after it do not shift. The DLL tables `Building_UnitCombatProductionCostModifiers` and `Building_UnitCombatExtraProduction` stay but are empty.
 - Wonders that borrow another wonder's 3D model now have their own quote and Civilopedia text. Before, Althing showed Petra's quote and Civilopedia text. Tintagel Castle, Nine Garrisons and Via Appia showed the Porcelain Tower's quote and had no Civilopedia text. Huey Teocalli's quote and Civilopedia text were just its name.
 - Althing, Tintagel Castle, Nine Garrisons and Via Appia no longer play the narration of Petra or the Porcelain Tower when completed. They now play no narration, like Huey Teocalli.
-- Unchanged: these wonders still use the 3D model and completion image of Petra, Porcelain Tower and Hanging Gardens, and the Great Firewall still uses the Terracotta Army's model.
+- Althing, Tintagel Castle, Nine Garrisons, Via Appia and Huey Teocalli have their own 3D models in the city instead of the models of Petra, the Porcelain Tower and the Hanging Gardens, each with its own half-built state. The models are original low-poly models made for this mod (sources and build scripts in `tools/wonder-models/`), converted to Civ V's format with Nexus Buddy 2 using the Hagia Sophia model as the template. The files are in `Mods/Skirmish Mod/Building Art/Wonders/`; `MPModsPack.Civ5Pkg` registers their art defines (`WonderDefines`), like Firaxis' own DLCs do.
+- Unchanged: these wonders still show the completion image of Petra, the Porcelain Tower and the Hanging Gardens, and the Great Firewall still uses the Terracotta Army's model.
 
 ### Social policies
 
