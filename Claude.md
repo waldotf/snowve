@@ -637,6 +637,11 @@ civs. Panel left of the lobby (`SnowveDraftPanel` in
   `tests/verify_xml.py` (`check_draft_civs`) fails while a playable civ has no line, or a line names no playable civ.
 - **Adding or editing a civ: ask the author for its drafter tier and rating** (or whether they should change)
   before committing, and change its line in `UI/SnowveDraftCivs.lua` in the same commit.
+- **Keep the tiers balanced.** When changing or adding a ranking, shuffle civs between neighbouring tiers so every
+  tier keeps about the same number of civs (22 or 23 each with 113 civs, as of the Japan move). By Tier draws all of
+  a lobby's picks from one tier, so a thin tier runs out first ("Tier X has only N civs"). Move the civs closest to
+  the border by rating (the lowest of a tier that grew, or the highest of the one below). Propose the whole set of
+  moves to the author (civ, old and new tier and rating, resulting tier sizes) and wait for their OK before editing.
 
 ## Lobby patch check (UI/SnowvePatchCheck.lua, CvDllDatabaseUtility.cpp)
 

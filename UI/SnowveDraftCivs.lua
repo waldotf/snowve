@@ -2,7 +2,8 @@
 -- Civs of the lobby drafter (UI/SnowveDrafter.lua): every playable civ's tier (S best to D) and power
 -- rating (about 1 to 5; drafting By Rating draws the civs closest to a target rating). Maintained here.
 -- When a civ is added or rebalanced, ask the mod's author for its tier and rating before changing its line;
--- tests/verify_xml.py fails while a playable civ has no line (check_draft_civs).
+-- tests/verify_xml.py fails while a playable civ has no line (check_draft_civs). Keep the tiers about the
+-- same size: propose moves between neighbouring tiers to the author too (Claude.md, "Civ drafter").
 -- Sorted by tier, then rating. Order matters only within this patch: the lobby stores drafted civs as
 -- positions in this list, so every player needs the same list (the patch check warns otherwise). Between
 -- equal ratings, the civ listed first is drawn first.
