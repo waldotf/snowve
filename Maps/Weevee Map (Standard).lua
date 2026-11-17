@@ -22,7 +22,7 @@ function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	return {
 		Name = "Weevee Map (Standard)",
-		Description = "HellBlazers Teamer Map combined with Skirmish. Uses Leszek Deska's mirroring algorithm. Frankensteined together by Meota.",
+		Description = "Two teams, west against east, on a mirrored map: both sides get the same land and resources. Snowve's usual map, with the lobby's Snowve presets: a snow barrier in the middle, Legendary Start, capitals at least 6 tiles from the front and the back.[NEWLINE][NEWLINE]Weevee v10.5 by Meota: HellBlazers' Teamer Map combined with Skirmish, mirrored with Leszek Deska's algorithm.",
 		SupportsMultiplayer = true,
 		IconIndex = 18,
 		CustomOptions = {world_age, temperature, rainfall,

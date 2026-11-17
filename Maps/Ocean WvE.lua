@@ -25,7 +25,7 @@ function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	return {
 		Name = "Ocean WvE",
-		Description = "HellBlazers Teamer Map combined with Skirmish. Uses Leszek Deska's mirroring algorithm. Frankensteined together by Meota.",
+		Description = "Weevee's mirrored two-team map, west against east, on a narrower map with an inland sea in each half and no ocean along the map edges.[NEWLINE][NEWLINE]Ocean WvE v2.0, from the Weevee 11.1.0 repository (github.com/brunotho/Weevee-v11.1.0-Map), based on Meota's Weevee.",
 		SupportsMultiplayer = true,
 		IconIndex = 18,
 		CustomOptions = {world_age, temperature, rainfall,

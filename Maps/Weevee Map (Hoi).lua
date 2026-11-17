@@ -202,7 +202,7 @@ end
 function GetMapScriptInfo()
 	return {
 		Name = "Weevee Map (Hoi)",
-		Description = "",
+		Description = "Weevee rebuilt: two teams, west against east, on a mirrored map with a snow barrier in the middle. Pick a climate: Standard, Standard - Diagonal (the front runs diagonally), Murky, Oasis or Peaky. Capitals usually get 4 luxuries close to the city, and on Diagonal each side has at least two ways in through the snow. Made for 3v3 on Small.[NEWLINE][NEWLINE]Weevee 11.1.0 (github.com/brunotho/Weevee-v11.1.0-Map), based on Meota's Weevee v10.5.",
 		IsAdvancedMap = false,
 		SupportsMultiplayer = true,
 		IconIndex = 18,
