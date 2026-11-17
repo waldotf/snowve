@@ -20,11 +20,10 @@ This is our own code. The LEKMOD installer (`EnormousApplePie/Lekmod`, folder `L
 
 ## Publishing a build
 
-A tag publishes a build. Bump the version (it is in `MPModsPack.Civ5Pkg`, `Override/CIV5Units_Mongol.xml`, `UI/InGame/InGame.lua`, `UI/Main Menu/SkirmPatchNotes.lua` and `CHANGELOG.md`), commit, then tag that commit on `skirm` with an annotated tag whose message lists what is new:
+A tag publishes a build. `tools/set-version.sh` sets the version everywhere it is shown (`MPModsPack.Civ5Pkg`, `Override/CIV5Units_Mongol.xml`, `UI/InGame/InGame.lua`, `UI/Main Menu/SkirmPatchNotes.lua`), turns `## Unreleased` in `CHANGELOG.md` into the version and commits. Then tag that commit on `skirm` with an annotated tag whose message lists what is new:
 
 ```sh
-perl -pi -e 's/8\.5\.3-B3\.3\b/8.5.3-B3.4/g' MPModsPack.Civ5Pkg Override/CIV5Units_Mongol.xml UI/InGame/InGame.lua "UI/Main Menu/SkirmPatchNotes.lua" CHANGELOG.md
-git commit -am "Version 8.5.3-B3.4"
+tools/set-version.sh 8.5.3-B3.4
 git tag -a 8.5.3-B3.4 -m "New since 8.5.3-B3.3
 - ..."
 git push fevzi skirm 8.5.3-B3.4
