@@ -7,8 +7,9 @@
 --	Copyright (c) 2010 Firaxis Games, Inc. All rights reserved.
 ------------------------------------------------------------------------------
 
---	Snowve: Weevee v10.5 by Meota, bundled with the mod. It makes the same maps
---	as v10.5; only its name and its helpers' file names changed. The helpers
+--	Snowve: Weevee v10.5 by Meota, bundled with the mod. Its name, description
+--	and helpers' file names changed, and Snowve added rubber and coconut to the
+--	luxuries it places (below); otherwise it makes the same maps as v10.5. The helpers
 --	(Snowve*W.lua) are shared with Weevee Map (Hoi): see README.md here.
 ------------------------------------------------------------------------------
 
@@ -16,6 +17,25 @@ include("SnowveMapGeneratorW");
 include("SnowveMultilayeredFractalW");
 include("SnowveFeatureGeneratorW");
 include("SnowveTerrainGeneratorW");
+include("SnowveExtraLuxuriesW");
+
+------------------------------------------------------------------------------
+-- Snowve: rubber and coconut, Lekmod luxuries the v10.5 helpers don't list, so
+-- that this map places them (SnowveExtraLuxuriesW.lua: weights and plot lists).
+-- Added here rather than in the shared helpers, so that each map picks its own.
+-- AssignStartingPlots.Create calls __CustomInit last; the helpers' is empty.
+function AssignStartingPlots:__CustomInit()
+	SnowveAddExtraLuxuries(self, {"RESOURCE_RUBBER", "RESOURCE_COCONUT"});
+end
+local GetIndicesForLuxuryTypeV105 = AssignStartingPlots.GetIndicesForLuxuryType;
+function AssignStartingPlots:GetIndicesForLuxuryType(resource_ID)
+	local p, s, t, q = SnowveExtraLuxuryLists(self, resource_ID);
+	if p ~= nil then
+		return p, s, t, q;
+	end
+	return GetIndicesForLuxuryTypeV105(self, resource_ID);
+end
+------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------------
 function GetMapScriptInfo()

@@ -9,9 +9,10 @@
 
 --	Snowve: Weevee 11.1.0 (https://github.com/brunotho/Weevee-v11.1.0-Map),
 --	bundled with the mod. With its options on their defaults it makes the same
---	maps as 11.1.0; its name, "script loaded" log lines, description and
---	helpers' file names changed, and Snowve added the Min Unique Luxuries and
---	Min Triplicate Luxuries options (ApplyLuxMinimumOptions). It uses the shared
+--	maps as 11.1.0 apart from coconut; its name, "script loaded" log lines,
+--	description and helpers' file names changed, and Snowve added coconut to
+--	the luxuries it places and the Min Unique Luxuries and Min Triplicate
+--	Luxuries options (ApplyLuxMinimumOptions). It uses the shared
 --	Snowve*W.lua helpers plus SnowveWeeveeHoiW.lua: see README.md here.
 ------------------------------------------------------------------------------
 
@@ -19,6 +20,7 @@ include("SnowveMapGeneratorW");
 include("SnowveMultilayeredFractalW");
 include("SnowveFeatureGeneratorW");
 include("SnowveTerrainGeneratorW");
+include("SnowveExtraLuxuriesW");
 include("SnowveWeeveeHoiW"); -- last: replaces the shared helpers' functions that 11.1.0 changed
 
 print("Weevee Map (Hoi) script loaded");
@@ -1486,6 +1488,10 @@ function AssignStartingPlots:__InitLuxuryWeights()
 	ApplyWastelandLuxuryWeights(self);
 	ApplyTongueLuxuryWeights(self);
 	ApplyLiberalCoastalLuxuryWeights(self);
+	-- Snowve: coconut, a Lekmod luxury 11.1.0 never placed (SnowveExtraLuxuriesW.lua).
+	-- Last, so it is in the jungle list Tongue builds too. The Sun God cap
+	-- (GetSungodLuxuryIDs) already counted it.
+	SnowveAddExtraLuxuries(self, {"RESOURCE_COCONUT"});
 end
 ------------------------------------------------------------------------------
 local AssignLuxuryToRegionVanilla = AssignStartingPlots.AssignLuxuryToRegion;
@@ -1554,6 +1560,10 @@ local GetIndicesForLuxuryTypeVanilla = AssignStartingPlots.GetIndicesForLuxuryTy
 function AssignStartingPlots:GetIndicesForLuxuryType(resource_ID)
 	if resource_ID == nil then
 		return 4, 10, 5, 11;
+	end
+	local ep, es, et, eq = SnowveExtraLuxuryLists(self, resource_ID);	-- Snowve: coconut
+	if ep ~= nil then
+		return ep, es, et, eq;
 	end
 	local p, s, t, q = GetIndicesForLuxuryTypeVanilla(self, resource_ID);
 	local cfg = GetBarrierConfig();

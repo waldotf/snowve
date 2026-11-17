@@ -62,7 +62,10 @@ differences: the map names, Hoi's "script loaded" log lines, the `__CustomInit`
 hook that sets 11.1.0's two `Create` fields (Hoi and Ocean WvE), and a nil check 11.1.0 added to
 `GetShuffledCopyOfTable` (v10.5 raised an error there instead).
 
-Since then the map descriptions were rewritten, and Weevee Map (Hoi) got two
+Since then the map descriptions were rewritten; the maps place Lekmod luxuries
+the Weevee luxury code doesn't list (`SnowveExtraLuxuriesW.lua` holds their
+weights and plot lists, each map picks its own): rubber and coconut on Standard,
+coconut on Hoi and Ocean WvE; and Weevee Map (Hoi) got two
 Snowve options, Min Unique Luxuries and Min Triplicate Luxuries
 (`ApplyLuxMinimumOptions`): each replaces that luxury tier's target (the number
 of luxury types each side has at least 1, or at least 3, copies of) with the
