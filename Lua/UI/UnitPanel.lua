@@ -413,15 +413,16 @@ end
 
 local function getUnitBuildProgressData( plot, buildID, unit )
 	local buildProgress = plot:GetBuildProgress( buildID )
-	local nominalWorkRate = unit:WorkRate( true )
+	-- Snowve (as in UI_bc1_xits 2.5): pass the build, as the base game UI does; a DLL that reads it (Snowve's) uses it for repairs
+	local nominalWorkRate = unit:WorkRate( true, buildID ) -- Snowve: buildID
 	-- take into account unit.cpp "wipe out all build progress also" game bug
 	local buildTime = plot:GetBuildTime( buildID, g_activePlayerID ) - nominalWorkRate
 	local buildTurnsLeft
 	if buildProgress == 0 then
-		buildTurnsLeft = plot:GetBuildTurnsLeft( buildID, g_activePlayerID, nominalWorkRate - unit:WorkRate() )
+		buildTurnsLeft = plot:GetBuildTurnsLeft( buildID, g_activePlayerID, nominalWorkRate - unit:WorkRate( false, buildID ) ) -- Snowve: buildID
 	else
 		buildProgress = buildProgress - nominalWorkRate
-		buildTurnsLeft = plot:GetBuildTurnsLeft( buildID, g_activePlayerID, -unit:WorkRate() )
+		buildTurnsLeft = plot:GetBuildTurnsLeft( buildID, g_activePlayerID, -unit:WorkRate( false, buildID ) ) -- Snowve: buildID
 	end
 	if buildTurnsLeft > 99999 then
 		return math_ceil( ( buildTime - buildProgress ) / nominalWorkRate ), buildProgress, buildTime
