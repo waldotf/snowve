@@ -153,6 +153,8 @@
 				<CheckBox ID="CivRibbonCheckbox" Anchor="R,C" String="TXT_KEY_ADVISOR_SCREEN_DIPLOMACY_LIST_DISPLAY" LeadingOffset="-10" WrapWidth="450" ToolTip="TXT_KEY_ADVISOR_SCREEN_DIPLOMACY_OVERVIEW_BODY"/>
 				<CheckBox ID="CityRibbonCheckbox" Anchor="R,C" String="TXT_KEY_ADVISOR_SCREEN_CITY_LIST_DISPLAY" LeadingOffset="-10" WrapWidth="450" ToolTip="TXT_KEY_ADVISOR_SCREEN_CITY_LIST_BODY"/>
 				<CheckBox ID="UnitRibbonCheckbox" Anchor="R,C" String="TXT_KEY_ADVISOR_SCREEN_UNIT_LIST_DISPLAY" LeadingOffset="-10" WrapWidth="450" ToolTip="TXT_KEY_ADVISOR_SCREEN_UNIT_LIST_BODY"/>
+				<!-- Snowve: Movement Outlines (UnitFlagManager) -->
+				<CheckBox ID="UnitFlagRimsCheckbox" Anchor="R,C" String="Movement Outlines" LeadingOffset="-10" WrapWidth="450" ToolTip="Color unit flag outlines by what the unit can still do this turn: green unmoved, red moved, purple attacked, grey out of moves."/>
 				<CheckBox ID="NoCitizenWarningCheckbox" Anchor="R,C" String="TXT_KEY_CITYVIEW_CITIZEN_ALLOCATION" LeadingOffset="-10" WrapWidth="450" ToolTip="TXT_KEY_OPSCREEN_NO_CITIZEN_WARNING" />
 				<CheckBox ID="CityAdvisorCheckbox" Anchor="R,C" >
 					<Stack Offset="30.0" Anchor="R,C" StackGrowth="L" >

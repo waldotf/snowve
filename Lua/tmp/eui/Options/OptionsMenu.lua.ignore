@@ -2,6 +2,7 @@
 -- Options Menu
 -- modified by bc1 from Civ V 1.0.3.276 code
 -- add new options for EUI
+-- Snowve Movement Outlines checkbox (UnitFlagRims, read by UnitFlagManager), as in UI_bc1_xits 2.5's OptionsMenu.lua
 -------------------------------------------------
 -- edit: Diplomacy stack left/right switch option for EUI
 -------------------------------------------------
@@ -113,6 +114,8 @@ function OnOK()
     EUI_options.SetValue( "CityRibbon", Controls.CityRibbonCheckbox:IsChecked() )
     EUI_options.SetValue( "UnitRibbon", Controls.UnitRibbonCheckbox:IsChecked() )
     EUI_options.SetValue( "CivRibbon", Controls.CivRibbonCheckbox:IsChecked() )
+	EUI_options.SetValue( "UnitFlagRims", Controls.UnitFlagRimsCheckbox:IsChecked() ) -- Snowve: Movement Outlines
+	LuaEvents.EUI_MovementOutlinesChanged( Controls.UnitFlagRimsCheckbox:IsChecked() ) -- Snowve
     EUI_options.SetValue( "DB_bAnchorLeft", Controls.LRAnchorToggleCheckbox:IsChecked() )
     EUI_options.SetValue( "DB_bDisplayAllGreatPeople", Controls.DisplayAllGreatPeople:IsChecked() )
     EUI_options.SetValue( "DB_bRightButtonRebase", Controls.RightButtonRebaseCheckbox:IsChecked() )
@@ -661,6 +664,7 @@ function UpdateGameOptionsDisplay()
     Controls.CityRibbonCheckbox:SetCheck( EUI_options.GetValue( "CityRibbon" ) ~= 0 )
     Controls.UnitRibbonCheckbox:SetCheck( EUI_options.GetValue( "UnitRibbon" ) ~= 0 )
     Controls.CivRibbonCheckbox:SetCheck( EUI_options.GetValue( "CivRibbon" ) ~= 0 )
+	Controls.UnitFlagRimsCheckbox:SetCheck( EUI_options.GetValue( "UnitFlagRims" ) ~= 0 ) -- Snowve: Movement Outlines (UnitFlagManager saves its default)
     Controls.LRAnchorToggleCheckbox:SetCheck( EUI_options.GetValue( "DB_bAnchorLeft" ) ~= 0 )
     Controls.DisplayAllGreatPeople:SetCheck( EUI_options.GetValue( "DB_bDisplayAllGreatPeople" ) ~= 0 )
     Controls.RightButtonRebaseCheckbox:SetCheck( EUI_options.GetValue( "DB_bRightButtonRebase" ) ~= 0 )
