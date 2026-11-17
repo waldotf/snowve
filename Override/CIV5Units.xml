@@ -27037,10 +27037,10 @@ Fruitstrike
 			<BeliefType>BELIEF_VIHARAS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_VIHARA</BuildingClassType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<BeliefType>BELIEF_MANDIRS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_MANDIR</BuildingClassType>
-		</Row>
+		</Row> -->
 		<!-- piety changes -->
 		<Row>
 			<BeliefType>BELIEF_HOUSES_OF_WORSHIP</BeliefType>
@@ -34918,7 +34918,7 @@ Fruitstrike
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>97</ID>
 			<Type>BELIEF_MANDIRS</Type>
 			<Description>TXT_KEY_BELIEF_MANDIRS</Description>
@@ -34974,7 +34974,7 @@ Fruitstrike
 			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>98</ID>
 			<Type>BELIEF_ZACRED_SITES</Type>
