@@ -86,6 +86,10 @@ with the same Snowve edit and returns before the EUI code.
   every `Controls.X` it touches exists in both, or keep the Lua to the base game's controls.
 - Test a UI change once with EUI removed from `Assets/DLC` (the loading screen and the in-game HUD at least), and
   check `Lua.log` (`Documents/My Games/Sid Meier's Civilization 5/Logs`) for `Runtime Error` lines from `Assets\DLC\snowve`.
+- `UI/CityView.lua`, `UI/UnitPanel.lua` and `UI/UnitFlagManager.lua` replace `UI_bc1_xits`'s files of the same name
+  (Snowve's priority 300 beats EUI's), so xits's own copies only run without Snowve (ffa, skirm). A fix to one of
+  them goes into both: xits's file and the EUI half here. The UnitPanel EUI half is xits's file verbatim; the CityView
+  one also carries lines from another EUI build (its header lists them).
 
 ## How snowve games are set up
 
