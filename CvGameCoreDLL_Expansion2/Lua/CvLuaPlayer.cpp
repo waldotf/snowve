@@ -10705,6 +10705,30 @@ int CvLuaPlayer::lGetNumUnassignedSpies(lua_State* L)
 }
 
 //------------------------------------------------------------------------------
+// Snowve: spies can't steal technologies (CvPlayerEspionage::ProcessSpy never starts gathering intel). A spy with
+// surveillance established in a city whose owner's team knows a technology that eViewerTeam doesn't reports it through
+// its State: TXT_KEY_SNOWVE_SPY_TECHS_AHEAD ("Has techs you don't") instead of TXT_KEY_SPY_STATE_SURVEILLANCE, which the
+// espionage screen shows as "Monitoring Activity" / "No techs to steal". Only the espionage screen reads State.
+static bool SnowveSpyCityOwnerHasTechsAhead(const CvEspionageSpy* pSpy, TeamTypes eViewerTeam)
+{
+	const CvPlot* pPlot = GC.getMap().plot(pSpy->m_iCityX, pSpy->m_iCityY);
+	const CvCity* pCity = pPlot ? pPlot->getPlotCity() : NULL;
+	if(pCity == NULL)
+	{
+		return false;
+	}
+	const TeamTypes eOwnerTeam = pCity->getTeam();
+	for(int iTech = 0; iTech < GC.getNumTechInfos(); iTech++)
+	{
+		const TechTypes eTech = (TechTypes)iTech;
+		if(GET_TEAM(eOwnerTeam).GetTeamTechs()->HasTech(eTech) && !GET_TEAM(eViewerTeam).GetTeamTechs()->HasTech(eTech))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 int CvLuaPlayer::lGetEspionageSpies(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
@@ -10759,7 +10783,14 @@ int CvLuaPlayer::lGetEspionageSpies(lua_State* L)
 			lua_pushstring(L, "TXT_KEY_SPY_STATE_TRAVELLING");
 			break;
 		case SPY_STATE_SURVEILLANCE:
-			lua_pushstring(L, "TXT_KEY_SPY_STATE_SURVEILLANCE");
+			if(pkPlayerEspionage->HasEstablishedSurveillance(uiSpy) && SnowveSpyCityOwnerHasTechsAhead(pSpy, pkThisPlayer->getTeam()))
+			{
+				lua_pushstring(L, "TXT_KEY_SNOWVE_SPY_TECHS_AHEAD");
+			}
+			else
+			{
+				lua_pushstring(L, "TXT_KEY_SPY_STATE_SURVEILLANCE");
+			}
 			break;
 		case SPY_STATE_GATHERING_INTEL:
 			lua_pushstring(L, "TXT_KEY_SPY_STATE_GATHERING_INTEL");

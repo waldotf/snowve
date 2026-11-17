@@ -128641,6 +128641,13 @@ The ship has weather'd every rack; the prize we sought is won."
 				No techs to steal
 			</Text>
 		</Replace>
+		<!-- Snowve: spies can't steal technologies (CvPlayerEspionage::ProcessSpy). A spy with surveillance established
+		     reports this as its State (Player:GetEspionageSpies) when the city's owner knows a technology that the viewer's
+		     team doesn't; the espionage screen then shows it as the spy's activity. Otherwise the activity is "Monitoring
+		     Activity" with the line above under it. -->
+		<Row Tag="TXT_KEY_SNOWVE_SPY_TECHS_AHEAD">
+			<Text>Has techs you don't</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_SPY_STATE_GATHERING_INTEL"> 
 			<Text>
 				Gathering Intelligence
