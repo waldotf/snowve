@@ -14925,7 +14925,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPRING"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from Deer and Bison, and +1 [ICON_PRODUCTION] Production from them once the tile has any improvement (Great Person improvements included)
+				+1 [ICON_CULTURE] Culture from Deer and Bison, and +1 [ICON_PRODUCTION] Production from Camps
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SPRING_SHORT"> 
