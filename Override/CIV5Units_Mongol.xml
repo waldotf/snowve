@@ -143133,7 +143133,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +15% [ICON_PRODUCTION] Production when constructing Buildings)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +10% [ICON_PRODUCTION] Production when constructing Buildings)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT">

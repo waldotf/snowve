@@ -73998,7 +73998,7 @@ Fruitstrike
 			<MilitaryProductionModifier>0</MilitaryProductionModifier>
 			<SpaceProductionModifier>0</SpaceProductionModifier>
 			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
-			<BuildingProductionModifier>15</BuildingProductionModifier>
+			<BuildingProductionModifier>10</BuildingProductionModifier>
 			<WonderProductionModifier>0</WonderProductionModifier>
 			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
 			<CapturePlunderModifier>0</CapturePlunderModifier>
