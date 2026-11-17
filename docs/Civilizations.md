@@ -1211,7 +1211,7 @@ A Great Artist can create a Great Work of Art (generates both Culture and Touris
 **Leader**: Eisaku Satō
 
 ### Unique Ability: Bunkazai
-+3 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +3 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +3 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed, also on tiles you gain later. Reaching Education places the world's Antiquity Sites if no one has researched Archaeology yet.
++3 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +3 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +3 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed. Reaching Education places the world's Antiquity Sites.
 
 The sites are placed once per game, for everyone: other players still need Archaeology (or the Aesthetics finisher, for hidden sites) to see and dig them.
 
