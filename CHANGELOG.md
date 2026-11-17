@@ -4,6 +4,15 @@
 
 Not yet tested in a live game.
 
+### Hotkey manager (from Snowve)
+
+- New screen **Hotkeys**, opened with the Hotkey Manager button at the top of the map options panel (next to the minimap). Every unit action, build, promotion, interface mode and game control can be given another key, with Ctrl, Alt and Shift. Per action: Reset to the default; Reset All Hotkeys resets everything. Promotions no unit can choose, internal and unused actions are hidden unless Show Hidden Actions is ticked.
+- Before a key that another action already has is bound, the screen names those actions and asks. Actions that share a key on purpose (Sleep, Fortify and Wake on F; the variants of one build) move together.
+- The Player Indicator key (city spot marks and arrows, G by default) is in the list too, under Malros. Its texts (mark tooltips, the panel's column icons, the limit messages) name the key that is set.
+- Bindings are saved on this computer and apply in every game. They change only your own keys, nothing in the game rules, so players with different bindings can play together.
+- Ported from Snowve (megawac1/snowve `snowve`: ashwintrisal's hotkey manager from Lekmod, the clash warning and the Player Indicator key by megawac). Not ported: Snowve's Dismiss All and Unit List keys (Malros has neither), and the unit panel's key labels.
+- DLL: `INGAME_HOTKEY_MANAGER` from Snowve. `PreGame.SetLeaderKey` with the top 4 bits of the player index set to 0001 rebinds one action in memory (nothing is written to the game database); new `Game.UpdateActions()` rebuilds the calling Lua state's `GameInfoActions`. Files: `UI/InGame/SkirmHotkeys.lua/.xml`, loaded from `InGame.lua`; key handling in `SkirmSettlePlans.lua`.
+
 ### Lobby and Civilopedia
 
 - The Ratings panel is removed from the lobby, with its Suggest teams button. `UpdateRatings.cmd` and `UpdateRatings.ps1` are no longer part of the build.

@@ -396,6 +396,9 @@ protected:
 
 	static int lGetNumArchaeologySites(lua_State *L);
 	static int lGetNumHiddenArchaeologySites(lua_State *L);
+#ifdef INGAME_HOTKEY_MANAGER
+	static int lUpdateActions(lua_State* L);
+#endif
 };
 
 #endif //CVLUAGAME_H
