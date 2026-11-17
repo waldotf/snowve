@@ -12,7 +12,9 @@
 -- LuaEvents.SnowveFrontEndBackgroundStep.
 local BACKGROUNDS = {
 	"ww1_tank.dds",
+	"Snowve_Lobby_Artillery.dds",
 	"Snowve_Lobby_Astronomy.dds",
+	"Snowve_Lobby_Biplane.dds",
 	"Snowve_Lobby_Castle.dds",
 	"Snowve_Lobby_Dawn.dds",
 	"Snowve_Lobby_Landships.dds",
