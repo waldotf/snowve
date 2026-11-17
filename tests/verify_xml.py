@@ -787,6 +787,62 @@ def check_draft_civs(files, ctx, lua_path=None):
     return issues
 
 
+def skin_directories(root=None):
+    """The GameplaySkin <Directory> entries of MPModsPack.Civ5Pkg, as absolute paths."""
+    root = root or REPO_ROOT
+    try:
+        with open(os.path.join(root, "MPModsPack.Civ5Pkg"), "rb") as f:
+            text = f.read().decode("utf-8", "replace")
+    except OSError:
+        return []
+    return [os.path.join(root, d.strip().replace("\\", os.sep))
+            for d in re.findall(r"<Directory>([^<]+)</Directory>", text)]
+
+
+def check_skin_files(files, ctx, root=None):
+    """UI/, Mods/ and CultureOverview/ (the GameplaySkin directories of MPModsPack.Civ5Pkg) are
+    searched by file name, so two files with one name (case ignored) anywhere in them leave it to
+    chance which one the game loads. Incidents: No Quitters' CultureOverview.lua indexed controls
+    CultureOverview/CultureOverview.xml does not have; Maurya's 512px Fast_Worker_256.dds beside the
+    256px one the atlas row asks for. Different files with one name are a FAIL, byte-identical copies
+    a WARN. The game also never loads gameplay data from these folders (only Override/), so a
+    <GameData> XML or a .sql there is a FAIL: ~350 such files under Mods/ were edited to no effect
+    for years. Runs on every invocation, whatever files were named."""
+    import hashlib
+    issues = []
+    by_name = defaultdict(list)
+    for d in skin_directories(root):
+        for dirpath, dirnames, filenames in os.walk(d):
+            dirnames[:] = [x for x in dirnames if not x.startswith(".")]
+            for fn in filenames:
+                full = os.path.join(dirpath, fn)
+                low = fn.lower()
+                by_name[low].append(full)
+                if low.endswith(".sql"):
+                    issues.append(Issue("FAIL", full, None, "SQL in a GameplaySkin folder is never run; "
+                                        "gameplay data goes in Override/"))
+                elif low.endswith(".xml"):
+                    with open(full, "rb") as f:
+                        head = f.read(4096)
+                    if re.search(rb"<GameData[\s>]", head):
+                        issues.append(Issue("FAIL", full, None, "<GameData> in a GameplaySkin folder is never "
+                                            "loaded; gameplay data goes in Override/"))
+    for name, paths in sorted(by_name.items()):
+        if len(paths) < 2:
+            continue
+        digests = set()
+        for p in paths:
+            with open(p, "rb") as f:
+                digests.add(hashlib.sha1(f.read()).hexdigest())
+        others = ", ".join(os.path.relpath(p, root or REPO_ROOT) for p in paths[1:])
+        if len(digests) > 1:
+            issues.append(Issue("FAIL", paths[0], None, "file name also used by %s, with different contents: "
+                                "which one the game loads is undefined; keep one" % others))
+        else:
+            issues.append(Issue("WARN", paths[0], None, "identical copy at %s; one is enough" % others))
+    return issues
+
+
 CHECKS = [
     check_well_formed,
     check_row_nesting,
@@ -799,6 +855,7 @@ CHECKS = [
     check_duplicate_ids,
     check_omitted_true_booleans,
     check_draft_civs,
+    check_skin_files,
 ]
 
 
@@ -861,6 +918,30 @@ def self_test():
         good = fired == should_fire
         ok = ok and good
         print("%-4s %s on %s fixture" % ("ok" if good else "FAIL", "check_draft_civs", "bad" if should_fire else "good"))
+    # check_skin_files: two different files with one name in the skin folders, GameData XML and SQL
+    # there; and the good case (unique names, art and UI only)
+    pkg = b'<Civ5Package><UISkin><GameplaySkin><Directory>UI</Directory><Directory>Mods</Directory>' \
+          b'</GameplaySkin></UISkin></Civ5Package>'
+    skin_cases = (
+        (True, {"UI/a.lua": b"x = 1", "Mods/m/A.lua": b"x = 2"}),
+        (True, {"Mods/m/data.xml": b'<?xml version="1.0"?>\r\n<GameData><Units /></GameData>'}),
+        (True, {"Mods/m/data.sql": b"UPDATE Units SET Cost = 1;"}),
+        (False, {"UI/a.lua": b"x = 1", "Mods/m/b.dds": b"DDS ", "Mods/m/c_scene.xml": b"<LeaderScene />",
+                 "Override/data.xml": b"<GameData />"}),
+    )
+    for should_fire, tree in skin_cases:
+        tmp = tempfile.mkdtemp()
+        with open(os.path.join(tmp, "MPModsPack.Civ5Pkg"), "wb") as f:
+            f.write(pkg)
+        for rel, data in tree.items():
+            full = os.path.join(tmp, *rel.split("/"))
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            with open(full, "wb") as f:
+                f.write(data)
+        fired = any(i.level == "FAIL" for i in check_skin_files([], None, tmp))
+        good = fired == should_fire
+        ok = ok and good
+        print("%-4s %s on %s fixture" % ("ok" if good else "FAIL", "check_skin_files", "bad" if should_fire else "good"))
     print("self-test passed" if ok else "self-test FAILED")
     return 0 if ok else 1
 

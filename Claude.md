@@ -50,7 +50,17 @@ and the gameplay scripts `UI/InGame.lua` loads by name (`Aesthetics0_OpenerAndFi
 `Exploration1_Colonialism`, `Patronage5_Consulates`, `GreatWallChanges`). Files in these folders are found by name
 anywhere in the package, so **a file name must be unique across `UI/`, `Mods/` and `CultureOverview/`**: with two, which
 one loads is undefined. NQ also had a `CultureOverview.lua` that expected controls `CultureOverview/CultureOverview.xml`
-does not have; it was deleted.
+does not have; it was deleted. `tests/verify_xml.py` fails on a name used twice with different contents, or on
+game data in these folders (`check_skin_files`).
+
+Art in `Mods/` that nothing references was pruned (about 650 MB): every leader scene, diplomacy painting, Dawn of
+Man and map image (all civs use `UI/Art/Snowve_Scene.xml` and `Snowve_DoM.dds` since fd563336), leader music no
+`Audio_Sounds` row names, icon-atlas sizes and unit flags no `IconTextureAtlases` row lists, strategic-view icons no
+`ArtDefine_StrategicView` row uses, and model sources (`.blend`, `.fbx`). About 100 MB of unreferenced models, textures
+and animations was kept: a file there may replace a base-game asset of the same name (Snowve's priority 300 wins), or
+be named only inside a binary `.dge` animation graph, and neither can be checked from this repo. Reachability is
+computed from Override/, UI/ and CultureOverview/ through `.fxsxml` (`file=`), `.fsmxml` (`asset=`), `.ggxml` (`src=`)
+and LeaderScene XML; sounds and font icons are named without extension.
 
 ## Don't rely on EUI
 
@@ -200,7 +210,9 @@ this repo is edited from environments that cannot run the game or a C++ compiler
   rows with no Tag or Text, and two rows of a table landing on the same `ID` once ID-less
   rows are auto-numbered (the game then loads nothing), and an `Override/` row leaving out a
   boolean that defaults to true (stored as false), and a playable civ with no tier and rating in
-  `UI/SnowveDraftCivs.lua` (the lobby drafter's list) or a line there for no playable civ. `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
+  `UI/SnowveDraftCivs.lua` (the lobby drafter's list) or a line there for no playable civ, and two different
+  files with one name in the skin folders or game data (`<GameData>` XML, `.sql`) placed there
+  (`check_skin_files`). `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
   `sh tests/install-hooks.sh` after a fresh checkout or after editing the hook scripts.
   Note the hook parses all 900+ XML files, so a commit touching no XML is faster with
   `--no-verify`.
