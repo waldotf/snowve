@@ -52,12 +52,13 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_MC_MAORI", Tier = "A", Rating = 3.63 },	-- Maori
 	{ Type = "CIVILIZATION_MC_NEW_ZEALAND", Tier = "A", Rating = 3.63 },	-- New Zealand
 	{ Type = "CIVILIZATION_GREECE", Tier = "A", Rating = 3.61 },	-- Greece
+	{ Type = "CIVILIZATION_TIBET", Tier = "A", Rating = 3.55 },	-- Tibet
 	{ Type = "CIVILIZATION_CHILE", Tier = "A", Rating = 3.53 },	-- Chile
 	{ Type = "CIVILIZATION_ISRAEL", Tier = "A", Rating = 3.50 },	-- Israel
 	{ Type = "CIVILIZATION_AUSTRALIA", Tier = "A", Rating = 3.50 },	-- Australia
 	{ Type = "CIVILIZATION_MC_TONGA", Tier = "A", Rating = 3.50 },	-- Tonga
-	{ Type = "CIVILIZATION_FRANKS", Tier = "A", Rating = 3.50 },	-- Franks
 	-- Tier B
+	{ Type = "CIVILIZATION_FRANKS", Tier = "B", Rating = 3.50 },	-- Franks
 	{ Type = "CIVILIZATION_MC_ZIMBABWE", Tier = "B", Rating = 3.50 },	-- Zimbabwe
 	{ Type = "CIVILIZATION_KHMER", Tier = "B", Rating = 3.50 },	-- Khmer
 	{ Type = "CIVILIZATION_ANGLICAN", Tier = "B", Rating = 3.46 },	-- Anglican England
@@ -114,7 +115,6 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_LEKBOERS", Tier = "D", Rating = 2.06 },	-- Boers
 	{ Type = "CIVILIZATION_MC_SCOTLAND", Tier = "D", Rating = 2.06 },	-- Scotland
 	{ Type = "CIVILIZATION_SWEDEN", Tier = "D", Rating = 2.06 },	-- Sweden
-	{ Type = "CIVILIZATION_TIBET", Tier = "D", Rating = 2.00 },	-- Tibet
 	{ Type = "CIVILIZATION_BRUNE", Tier = "D", Rating = 1.97 },	-- Brunei
 	{ Type = "CIVILIZATION_SWISS", Tier = "D", Rating = 1.94 },	-- Switzerland
 	{ Type = "CIVILIZATION_ARABIA", Tier = "D", Rating = 1.89 },	-- Arabia
