@@ -657,6 +657,10 @@ civs. Panel left of the lobby (`SnowveDraftPanel` in
 `UI/StagingRoom.xml`, placed by `SnowveDraft_Layout`, flush with the screen edge when there is no room). Lobby option
 "Civ Drafter" (`GAMEOPTION_SNOWVE_DRAFTER`, GameOptions ID 58, on by default, multiplayer only).
 
+- **Default teams** (`GetDefaultLobbyTeam` in `UI/StagingRoom.lua`, on with or without the drafter): slots 1, 3, 5...
+  start in Team 1, slots 2, 4, 6... in Team 2, so the pairs are slots 1 & 2, 3 & 4... A player sets their own team
+  when they take a slot (`ApplyLocalDefaultTeam`, once per slot until they leave the lobby, so a team picked by
+  hand stays); the host sets an AI's when it fills a slot. Not in loaded games.
 - **Pairs:** with the players in exactly two teams, the n-th player of each team (slot order); otherwise slots
   1 & 2, 3 & 4... of the seats (taken, AI, open). Count = half the seats rounded up (at least the bigger team, at most
   11), so joining players don't change it.

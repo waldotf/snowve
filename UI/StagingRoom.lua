@@ -86,6 +86,44 @@ end
 
 
 -------------------------------------------------
+-- Snowve: default teams. Slots 1, 3, 5... start in Team 1, slots 2, 4, 6... in Team 2, so the civ
+-- drafter's pairs (slots 1 & 2, 3 & 4...; UI/SnowveDrafter.lua) play against each other. A player or AI
+-- gets the slot's team when they take the slot; a team picked by hand afterwards stays. Not in loaded
+-- games or once the game has started.
+-------------------------------------------------
+function GetDefaultLobbyTeam( playerID )
+	return playerID % 2;
+end
+
+-- True when the team changed; the caller broadcasts it.
+function SetDefaultLobbyTeam( playerID )
+	if( PreGame.GameStarted() or PreGame.GetLoadFileName() ~= "" ) then
+		return false;
+	end
+	if( PreGame.GetTeam( playerID ) == GetDefaultLobbyTeam( playerID ) ) then
+		return false;
+	end
+	PreGame.SetTeam( playerID, GetDefaultLobbyTeam( playerID ) );
+	return true;
+end
+
+-- Each player sets their own team once per slot they take (joining, swapping), so no host update can
+-- overwrite it. Forgotten when the lobby is left (HandleExitRequest), not when the screen hides: the
+-- Civilopedia hides it too, and coming back must not undo a team picked by hand.
+local g_iLocalDefaultTeamSlot = nil;
+
+function ApplyLocalDefaultTeam()
+	local playerID = Matchmaking.GetLocalID();
+	if( playerID == g_iLocalDefaultTeamSlot or PreGame.GetSlotStatus( playerID ) ~= SlotStatus.SS_TAKEN ) then
+		return;
+	end
+	g_iLocalDefaultTeamSlot = playerID;
+	if( SetDefaultLobbyTeam( playerID ) ) then
+		Network.BroadcastPlayerInfo();
+	end
+end
+
+-------------------------------------------------
 -------------------------------------------------
 function OnEditHost()
     UIManager:PushModal( Controls.SetCivNames );
@@ -547,6 +585,12 @@ function OnSlotType( playerID, id )
 		PreGame.SetReady(playerID, false);
 	end	
 
+	-- Snowve: a player or AI who takes the slot starts in its default team.
+	local newSlotStatus = PreGame.GetSlotStatus( playerID );
+	if( resetReadyStatus and ( newSlotStatus == SlotStatus.SS_TAKEN or newSlotStatus == SlotStatus.SS_COMPUTER ) ) then
+		SetDefaultLobbyTeam( playerID );
+	end
+
 	UpdateDisplay();
 	Network.BroadcastPlayerInfo();
 end
@@ -560,6 +604,8 @@ function RefreshPlayerList()
     m_bIsHost = Matchmaking.IsHost();
 	m_bLaunchReady = true;
 	
+	ApplyLocalDefaultTeam();	-- Snowve: the local player's new slot gives them its team
+
 	-- Get the Current Player List
 	local playerTable = Matchmaking.GetPlayerList();
 	
@@ -1021,6 +1067,7 @@ function HandleExitRequest()
 	
 	StopCountdown(); -- Make sure there is no countdown going.
 	SnowveDraft_OnExit(); -- Snowve: the next lobby this player hosts gets a new draft
+	g_iLocalDefaultTeamSlot = nil; -- Snowve: the next lobby gives this player their slot's team again
 	
 	local isHost = Matchmaking.IsHost();
 	Matchmaking.LeaveMultiplayerGame();
@@ -1928,6 +1975,9 @@ function OnEnable( bIsCheck, slotNumber )
 		else
     		PreGame.SetSlotStatus( playerID, SlotStatus.SS_CLOSED );
 		end
+	end
+	if( bCanEnableAISlots and bIsCheck ) then
+		SetDefaultLobbyTeam( playerID );	-- Snowve: an AI starts in the slot's default team
 	end
     UpdateDisplay();
     Network.BroadcastPlayerInfo();
