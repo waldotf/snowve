@@ -9,7 +9,23 @@
 ------------------------------------------------------
 include( "EUI_tooltips" )
 
+-- Snowve guard (as in UI_bc1_xits 2.5): run this screen's setup at most once per context, so a second
+-- SequenceGameInitComplete (e.g. after a multiplayer resync) does not build it all again, and keep an error in it
+-- inside this listener, logged with a traceback.
+local SnowveDeferredInit
+local bSnowveInitDone = false
 Events.SequenceGameInitComplete.Add(function()
+	if bSnowveInitDone then
+		print( "Snowve guard: SequenceGameInitComplete again, setup skipped", ContextPtr )
+		return
+	end
+	bSnowveInitDone = true
+	local bOK, sErr = xpcall( SnowveDeferredInit, debug and debug.traceback or tostring )
+	if not bOK then
+		print( "Snowve guard: setup failed", ContextPtr, sErr )
+	end
+end)
+SnowveDeferredInit = function()
 print("Loading EUI city view",ContextPtr,os.clock(),[[ 
   ____ _ _       __     ___
  / ___(_) |_ _   \ \   / (_) _____      __
@@ -2424,7 +2440,7 @@ function( notificationID, notificationType, toolTip, strSummary, data1, data2, p
 	end
 end)
 print("Finished loading EUI city view",os.clock())
-end)
+end
 
 ---------------------------------
 -- Support for Modded Add-in UI's

@@ -7,7 +7,23 @@
 -- code is common except for vanila gk_mode needs to be set false
 -- decreased code size by over 1/3 and still do more :lol:
 -------------------------------------------------
+-- Snowve guard (as in UI_bc1_xits 2.5): run this screen's setup at most once per context, so a second
+-- SequenceGameInitComplete (e.g. after a multiplayer resync) does not build it all again, and keep an error in it
+-- inside this listener, logged with a traceback.
+local SnowveDeferredInit
+local bSnowveInitDone = false
 Events.SequenceGameInitComplete.Add(function()
+	if bSnowveInitDone then
+		print( "Snowve guard: SequenceGameInitComplete again, setup skipped", ContextPtr )
+		return
+	end
+	bSnowveInitDone = true
+	local bOK, sErr = xpcall( SnowveDeferredInit, debug and debug.traceback or tostring )
+	if not bOK then
+		print( "Snowve guard: setup failed", ContextPtr, sErr )
+	end
+end)
+SnowveDeferredInit = function()
 print("Loading EUI tech tree",ContextPtr,os.clock(),[[ 
  _____         _   _____              
 |_   _|__  ___| |_|_   _| __ ___  ___ 
@@ -702,4 +718,4 @@ Events.GameplaySetActivePlayer.Add( function()
 end)
 
 print("Finished loading EUI tech tree",os.clock())
-end)
+end
