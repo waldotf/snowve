@@ -112825,7 +112825,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters, and Nuclear Missile units. Air and Helicopter Units recieve +15 Experience.
+				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Nuclear Missile units. Air and Helicopter Units receive +15 Experience.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT"> 
