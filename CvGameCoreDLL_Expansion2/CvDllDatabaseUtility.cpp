@@ -254,7 +254,8 @@ const SnowvePatchFingerprint& GetSnowvePatchFingerprint()
 // game just built is out of date. PerformDatabasePostProcessing writes that count into Defines as
 // SNOWVE_MAP_FILES_CHANGED, and the main menu then reloads the DLC once to scan again
 // (SnowveRescanMapsIfStale, UI/MPGameDefaults.lua). The DLL stays loaded through those reloads, so
-// this does not run again and the count stays; the main menu reloads at most once per patch. The
+// this does not run again and the count stays; SNOWVE_DLL_LOAD_ID (GetTickCount here) lets the front
+// end reload at most once per DLL load, i.e. once per game launch. The
 // result is also logged to xml.log, and a failure is sent to Sentry once per run.
 //------------------------------------------------------------------------------
 namespace
@@ -262,6 +263,7 @@ namespace
 std::string s_strSnowveMapSync;			// what SnowveSyncMapScripts did, for xml.log
 bool s_bSnowveMapSyncFailed = false;
 int s_iSnowveMapFilesChanged = 0;		// files copied or deleted by this load's SnowveSyncMapScripts
+int s_iSnowveDllLoadId = 0;				// GetTickCount at this load: tells one game launch from the next
 bool s_bSnowveMapSyncReported = false;
 
 std::wstring SnowveLower(const std::wstring& sz)
@@ -347,6 +349,7 @@ void SnowveSyncMapScripts()
 	s_strSnowveMapSync.clear();
 	s_bSnowveMapSyncFailed = false;
 	s_iSnowveMapFilesChanged = 0;
+	s_iSnowveDllLoadId = (int)(GetTickCount() & 0x7FFFFFFF);
 
 	wchar_t szModule[MAX_PATH * 4];
 	const DWORD uiLen = GetModuleFileNameW((HMODULE)&__ImageBase, szModule, sizeof(szModule) / sizeof(szModule[0]));
@@ -680,7 +683,10 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 	{
 		Database::Results kInsertMaps;
 		if(db->Execute(kInsertMaps, "INSERT OR REPLACE INTO Defines(Name, Value) VALUES(?, ?);"))
+		{
 			InsertGameDefine(kInsertMaps, "SNOWVE_MAP_FILES_CHANGED", s_iSnowveMapFilesChanged);
+			InsertGameDefine(kInsertMaps, "SNOWVE_DLL_LOAD_ID", s_iSnowveDllLoadId);
+		}
 	}
 	if(!s_strSnowveMapSync.empty())
 	{

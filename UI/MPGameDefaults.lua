@@ -58,10 +58,11 @@ local SNOWVE_MP_TURN_TIME = 100;
 -- if files changed, or the default map isn't
 -- listed, it reloads the DLC (SnowveReloadDLC), which parses map scripts again;
 -- the DLL stays loaded through those reloads, so the define keeps its count
--- afterwards. At most once per patch fingerprint (MapRescanFingerprint in the
--- SnowveData user data): that is what stops a second reload, and a copy that
--- keeps failing from reloading the DLC on every main menu visit. Returns true if
--- it reloaded.
+-- afterwards. At most once per DLL load, i.e. per game launch (SNOWVE_DLL_LOAD_ID,
+-- saved as MapRescanKey in the SnowveData user data): that is what stops a second
+-- reload on every return to the main menu. It is not once per patch, which made
+-- a deleted Assets\Maps\Snowve unrecoverable until the next patch. A DLL without
+-- the load ID falls back to the patch fingerprint. Returns true if it reloaded.
 -------------------------------------------------
 local function ReadSnowveDefine(name)
 	local value = nil;
@@ -113,21 +114,23 @@ function SnowveRescanMapsIfStale()
 		return false;
 	end
 	local reason = (changed > 0) and (changed .. " map file(s) changed after the map scan") or (SNOWVE_DEFAULT_MAP_NAME .. " is not in the map list");
-	local fingerprint = ReadSnowveDefine("SNOWVE_PATCH_FINGERPRINT");
-	if(fingerprint ~= nil) then
-		fingerprint = tostring(fingerprint);
-	end
-	-- the last 7 hex digits, so it fits a Lua number exactly
-	local key = (fingerprint ~= nil) and tonumber(string.sub(fingerprint, -7), 16) or nil;
+	local key = tonumber(ReadSnowveDefine("SNOWVE_DLL_LOAD_ID"));
 	if(key == nil) then
-		return false;	-- a DLL older than the map copy and the patch check
+		-- a DLL without the load ID: once per patch, the last 7 hex digits of the
+		-- fingerprint (so it fits a Lua number exactly), negated so it can't equal a load ID
+		local fingerprint = ReadSnowveDefine("SNOWVE_PATCH_FINGERPRINT");
+		key = (fingerprint ~= nil) and tonumber(string.sub(tostring(fingerprint), -7), 16) or nil;
+		if(key == nil) then
+			return false;	-- a DLL older than the map copy and the patch check
+		end
+		key = -1 - key;
 	end
 	local userData = Modding.OpenUserData("SnowveData", 1);
-	if(userData.GetValue("MapRescanFingerprint") == key) then
-		print("Snowve: " .. reason .. ", already rescanned for this patch");
+	if(userData.GetValue("MapRescanKey") == key) then
+		print("Snowve: " .. reason .. ", already reloaded the DLC for it this launch");
 		return false;
 	end
-	userData.SetValue("MapRescanFingerprint", key);
+	userData.SetValue("MapRescanKey", key);
 	print("Snowve: " .. reason .. "; reloading the DLC to parse map scripts again");
 	LuaEvents.SnowveContentSwitchMessage("TXT_KEY_SNOWVE_UPDATING_MAPS");	-- ContentSwitch.lua's popup text
 	local bReloaded = SnowveReloadDLC();

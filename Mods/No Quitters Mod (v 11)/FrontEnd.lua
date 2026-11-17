@@ -88,11 +88,11 @@ include( "MPGameDefaults" );	-- Snowve: SnowveRescanMapsIfStale
 
 function ShowHideHandler( bIsHide, bIsInit )
 
-		-- Snowve: activate the DLC here, before the license screen, rather than when the main
-		-- menu opens after it: the wait ("Configuring Game Data", and the reload that lists
-		-- the mod's maps when they changed, SnowveRescanMapsIfStale in UI/MPGameDefaults.lua)
-		-- then comes before the player clicks through. MainMenu.lua's own ActivateDLC finds
-		-- the DLC active and does nothing.
+		-- Snowve: the reload that lists the mod's maps when they changed
+		-- (SnowveRescanMapsIfStale, UI/MPGameDefaults.lua) runs here, before the license
+		-- screen, rather than when the main menu opens after it. The game's own startup
+		-- activation already ran before the front end showed, so ActivateDLC normally has
+		-- nothing to do; it is there in case it hasn't. MainMenu.lua's runs again later.
 		if( not bIsHide and not ContextPtr:IsHotLoad() ) then
 			UIManager:SetUICursor( 1 );
 			Modding.ActivateDLC();
