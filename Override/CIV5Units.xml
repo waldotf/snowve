@@ -306549,7 +306549,7 @@ Fruitstrike
 			<Range>0</Range>
 			<BaseSightRange>5</BaseSightRange>
 			<Class>UNITCLASS_AIRSHIP</Class>
-			<CombatClass>UNITCOMBAT_HELICOPTER</CombatClass>
+			<CombatClass>UNITCOMBAT_RECON</CombatClass>
 			<Domain>DOMAIN_HOVER</Domain>
 			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI>
 			<Food>false</Food>
@@ -306570,7 +306570,7 @@ Fruitstrike
 			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_STEAM_POWER</PrereqTech>
+			<PrereqTech>TECH_CHEMISTRY</PrereqTech>
 			<ObsoleteTech>TECH_COMPUTERS</ObsoleteTech>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>60</AdvancedStartCost>
