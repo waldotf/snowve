@@ -207055,7 +207055,7 @@
 			<Description>TXT_KEY_POLICY_BRANCH_EXPLORATION</Description> 
 			<Help>TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP</Help> 
 			<Title>TXT_KEY_EXPLORATION_TITLE</Title> 
-			<EraPrereq>ERA_CLASSICAL</EraPrereq> 
+			<EraPrereq>ERA_MEDIEVAL</EraPrereq> 
 			<FreePolicy>POLICY_EXPLORATION</FreePolicy> 
 			<FreeFinishingPolicy>POLICY_EXPLORATION_FINISHER</FreeFinishingPolicy> 
 			<FirstAdopterFreePolicies>0</FirstAdopterFreePolicies> 
@@ -208464,7 +208464,7 @@
 		<Row> 
 			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_FIVE_YEAR_PLAN</PolicyType> 
