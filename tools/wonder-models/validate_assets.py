@@ -9,9 +9,10 @@ from materials import KEYS
 ROOT=Path(__file__).resolve().parent
 
 
-def validate(folder):
+def validate(folder,stem=None):
+    stem=folder.name if stem is None else stem
     vertices=[]; uvs=[]; triangles=[]; material=None
-    for line in (folder/(folder.name+'.obj')).read_text().splitlines():
+    for line in (folder/(stem+'.obj')).read_text().splitlines():
         fields=line.split()
         if not fields:
             continue
@@ -44,7 +45,7 @@ def validate(folder):
             with Image.open(folder/(name+'.'+ext)) as im:
                 assert im.size==(1024,512)
                 im.load()
-    raw=(folder/(folder.name+'.glb')).read_bytes()
+    raw=(folder/(stem+'.glb')).read_bytes()
     magic,version,size=struct.unpack_from('<III',raw)
     assert magic==0x46546c67 and version==2 and size==len(raw)
     js_size,js_type=struct.unpack_from('<II',raw,12)
@@ -62,10 +63,27 @@ def validate(folder):
     view=doc['bufferViews'][doc['accessors'][1]['bufferView']]
     normals=struct.unpack_from('<'+'f'*(view['byteLength']//4),binary,view['byteOffset'])
     assert all(abs(sum(c*c for c in normals[i:i+3])-1)<1e-5 for i in range(0,len(normals),3))
-    print(f'{folder.name}: {len(triangles):,} triangles; OBJ, UV bounds, four map pairs and GLB valid')
+    print(f'{stem}: {len(triangles):,} triangles; OBJ, UV bounds, four map pairs and GLB valid')
 
 
 if __name__=='__main__':
     for folder in sorted((ROOT/'assets').iterdir()):
         if folder.is_dir():
             validate(folder)
+            if (folder/(folder.name+'_hb.obj')).exists():
+                validate(folder,folder.name+'_hb')
+    manifest=ROOT/'construction-manifest.json'
+    if manifest.exists():
+        entries=json.loads(manifest.read_text())
+        expected={'nine_garrisons','althing','huey_teocalli','tintagel_castle','via_appia'}
+        assert {e['completed_model'] for e in entries}==expected and len(entries)==5
+        for entry in entries:
+            name=entry['completed_model']; folder=ROOT/'assets'/name
+            assert entry['name']==name+'_hb' and entry['state']=='UnderConstruction'
+            assert (folder/'construction-preview.png').exists()
+            def terrain_vertices(stem):
+                vs=[line for line in (folder/(stem+'.obj')).read_text().splitlines() if line.startswith('v ')]
+                # Initial primitive is the common terrain: a box for Huey, rock elsewhere.
+                return vs[:8 if name=='huey_teocalli' else 40]
+            assert terrain_vertices(name)==terrain_vertices(name+'_hb'),name+' terrain origin mismatch'
+        print('All five construction states present; terrain vertices match completed sources')

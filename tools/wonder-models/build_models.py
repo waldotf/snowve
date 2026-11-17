@@ -122,8 +122,8 @@ class Model:
             self.vertices[i]=((a[0]+b[0])/2+x*math.cos(angle)-y*math.sin(angle),
                               (a[1]+b[1])/2+x*math.sin(angle)+y*math.cos(angle),vz)
 
-    def export(self):
-        folder=OUT/self.name
+    def export(self, folder=None):
+        folder=OUT/self.name if folder is None else folder
         folder.mkdir(parents=True,exist_ok=True)
         lines=['# Original procedural wonder source. Z up.','mtllib materials.mtl']
         lines += ['v %.6f %.6f %.6f'%v for v in self.vertices]

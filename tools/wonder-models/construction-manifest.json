@@ -1,0 +1,112 @@
+[
+  {
+    "name": "nine_garrisons_hb",
+    "vertices": 992,
+    "triangles": 1568,
+    "status": "source_only_gr2_conversion_pending",
+    "up_axis": "Z",
+    "material_revision": 3,
+    "texture_size": [
+      1024,
+      512
+    ],
+    "maps": [
+      "diffuse",
+      "normal",
+      "height",
+      "specular"
+    ],
+    "state": "UnderConstruction",
+    "completed_model": "nine_garrisons",
+    "origin_matches_completed": true,
+    "stage_type": "static_half_built"
+  },
+  {
+    "name": "althing_hb",
+    "vertices": 1152,
+    "triangles": 2100,
+    "status": "source_only_gr2_conversion_pending",
+    "up_axis": "Z",
+    "material_revision": 3,
+    "texture_size": [
+      1024,
+      512
+    ],
+    "maps": [
+      "diffuse",
+      "normal",
+      "height",
+      "specular"
+    ],
+    "state": "UnderConstruction",
+    "completed_model": "althing",
+    "origin_matches_completed": true,
+    "stage_type": "static_half_built"
+  },
+  {
+    "name": "huey_teocalli_hb",
+    "vertices": 676,
+    "triangles": 1072,
+    "status": "source_only_gr2_conversion_pending",
+    "up_axis": "Z",
+    "material_revision": 3,
+    "texture_size": [
+      1024,
+      512
+    ],
+    "maps": [
+      "diffuse",
+      "normal",
+      "height",
+      "specular"
+    ],
+    "state": "UnderConstruction",
+    "completed_model": "huey_teocalli",
+    "origin_matches_completed": true,
+    "stage_type": "static_half_built"
+  },
+  {
+    "name": "tintagel_castle_hb",
+    "vertices": 720,
+    "triangles": 1276,
+    "status": "source_only_gr2_conversion_pending",
+    "up_axis": "Z",
+    "material_revision": 3,
+    "texture_size": [
+      1024,
+      512
+    ],
+    "maps": [
+      "diffuse",
+      "normal",
+      "height",
+      "specular"
+    ],
+    "state": "UnderConstruction",
+    "completed_model": "tintagel_castle",
+    "origin_matches_completed": true,
+    "stage_type": "static_half_built"
+  },
+  {
+    "name": "via_appia_hb",
+    "vertices": 1668,
+    "triangles": 2944,
+    "status": "source_only_gr2_conversion_pending",
+    "up_axis": "Z",
+    "material_revision": 3,
+    "texture_size": [
+      1024,
+      512
+    ],
+    "maps": [
+      "diffuse",
+      "normal",
+      "height",
+      "specular"
+    ],
+    "state": "UnderConstruction",
+    "completed_model": "via_appia",
+    "origin_matches_completed": true,
+    "stage_type": "static_half_built"
+  }
+]
