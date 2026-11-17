@@ -154304,7 +154304,8 @@ Fruitstrike
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>false</SupportsMultiplayer>
 		</Row>
-		<!-- Read by Terrains.TurnDamageGameOption (TERRAIN_SNOW). Network multiplayer only. -->
+		<!-- Read by Terrains.TurnDamageGameOption (TERRAIN_SNOW). Off by default; the multiplayer lobby's and the single
+		     player setup's Reset turn it on (SNOWVE_MP_GAME_OPTIONS, UI/MPGameDefaults.lua). -->
 		<Row>
 			<ID>52</ID>
 			<Type>GAMEOPTION_SNOW_PENALTY</Type>
@@ -154312,7 +154313,7 @@ Fruitstrike
 			<Help>TXT_KEY_GAME_OPTION_SNOW_PENALTY_HELP</Help>
 			<Default>false</Default>
 			<Visible>true</Visible>
-			<SupportsSinglePlayer>false</SupportsSinglePlayer>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<!-- Read by CvGame::IsAutocracyWorkerTerrainOption (PolicyBranchTypes.WorkerIgnoreTerrainCost).

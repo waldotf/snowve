@@ -755,6 +755,7 @@ function RefreshMapScripts()
 		end
 		
 		if (CanEditGameOptions()) then
+			local previousMapScript = PreGame.GetMapScript();	-- Snowve
 			PreGame.SetLoadWBScenario(false);
 			
 			local mapScriptFileName = mapScript.FileName;
@@ -792,6 +793,11 @@ function RefreshMapScripts()
 			
 			PreGame.SetRandomMapScript(false);
 			PreGame.SetMapScript(mapScriptFileName);
+			
+			-- Snowve: Weevee Map (Standard)'s presets when it is picked from another map
+			if(ApplySnowveMapPresetsOnPick(previousMapScript)) then
+				SendGameOptionChanged();
+			end
 						
 			-- If it's a WB Map, we have more to do.
 			if(mapScriptWBMapData ~= nil) then

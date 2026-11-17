@@ -24,9 +24,10 @@ local SNOWVE_DEFAULT_MAP_OPTIONS = {
 	[11] = 2,	-- Front Mountain %: 25%
 };
 
--- Snowve's multiplayer values for game options whose GameOptions Default differs.
--- Set here rather than in the table so single player keeps the table's defaults
--- (the AI options especially). gameoptions.md lists every lobby default.
+-- Snowve's lobby values for game options whose GameOptions Default differs, set by
+-- Reset in the multiplayer lobby and in the single player setup
+-- (ApplySnowveLobbyDefaults; single player skips the options it doesn't offer).
+-- A setup that is never reset keeps the table's defaults.
 local SNOWVE_MP_GAME_OPTIONS = {
 	GAMEOPTION_END_TURN_TIMER_ENABLED = true,
 	GAMEOPTION_STRAT_REVEAL = true,
@@ -160,15 +161,38 @@ end
 
 -------------------------------------------------
 -------------------------------------------------
-function ResetMultiplayerOptions()
+-- Snowve: true if fileName is the default map (Weevee Map (Standard)).
+function IsSnowveDefaultMapScript(fileName)
+	if(fileName == nil) then
+		return false;
+	end
+	local row = GameInfo.MapScripts{FileName = fileName}();
+	return row ~= nil and row.Name == SNOWVE_DEFAULT_MAP_NAME;
+end
 
-	-- Default custom civ names
-	PreGame.SetLeaderName( 0, "");
-	PreGame.SetCivilizationDescription( 0, "");
-	PreGame.SetCivilizationShortDescription( 0, "");
-	PreGame.SetCivilizationAdjective( 0, "");
-	
-		-- Default Map Size
+-- Snowve: called by the Map Type pulldowns (MPGameOptions.lua, the single player
+-- AdvancedSetup.lua) after they set the map script. Picking Weevee Map (Standard)
+-- from another map resets the map options and applies its presets, as Reset does;
+-- picking it again, or any other map, changes nothing. Returns true if it applied
+-- them (the lobby then broadcasts the settings).
+function ApplySnowveMapPresetsOnPick(previousFileName)
+	local fileName = PreGame.GetMapScript();
+	if(PreGame.IsRandomMapScript() or fileName == previousFileName or not IsSnowveDefaultMapScript(fileName)) then
+		return false;
+	end
+	PreGame.ResetMapOptions();
+	for optionID, value in pairs(SNOWVE_DEFAULT_MAP_OPTIONS) do
+		PreGame.SetMapOption(optionID, value);
+	end
+	return true;
+end
+
+-- Snowve: the lobby's defaults, shared by the multiplayer Reset
+-- (ResetMultiplayerOptions) and the single player setup's Reset (AdvancedSetup.lua).
+-- With bSinglePlayer it leaves out what single player doesn't offer: game options it
+-- hides (SupportsSinglePlayer false, such as the turn timer) and the turn timer length.
+function ApplySnowveLobbyDefaults(bSinglePlayer)
+	-- Default Map Size
 	local worldSize = GameInfo.Worlds["WORLDSIZE_SMALL"];
 	if(worldSize == nil) then
 		worldSize = GameInfo.Worlds()(); -- Get first world size found.
@@ -198,8 +222,7 @@ function ResetMultiplayerOptions()
 	PreGame.ResetMapOptions();
 
 	-- Snowve: Weevee Map (Standard)'s options (after ResetMapOptions, which clears them)
-	local defaultMap = GameInfo.MapScripts{Name = SNOWVE_DEFAULT_MAP_NAME, SupportsMultiplayer = 1}();
-	if(defaultMap ~= nil and defaultMap.FileName == mapScriptFileName) then
+	if(IsSnowveDefaultMapScript(mapScriptFileName)) then
 		for optionID, value in pairs(SNOWVE_DEFAULT_MAP_OPTIONS) do
 			PreGame.SetMapOption(optionID, value);
 		end
@@ -207,13 +230,29 @@ function ResetMultiplayerOptions()
 	
 	-- Snowve: game options and victories that differ from the table's defaults
 	for optionType, bValue in pairs(SNOWVE_MP_GAME_OPTIONS) do
-		PreGame.SetGameOption(optionType, bValue);
+		local option = GameInfo.GameOptions[optionType];
+		if(not bSinglePlayer or (option ~= nil and option.SupportsSinglePlayer)) then
+			PreGame.SetGameOption(optionType, bValue);
+		end
 	end
-	PreGame.SetPitbossTurnTime(SNOWVE_MP_TURN_TIME);
+	if(not bSinglePlayer) then
+		PreGame.SetPitbossTurnTime(SNOWVE_MP_TURN_TIME);
+	end
 	local diplomaticVictory = GameInfo.Victories["VICTORY_DIPLOMATIC"];
 	if(diplomaticVictory ~= nil) then
 		PreGame.SetVictory(diplomaticVictory.ID, false);
 	end
+end
+
+function ResetMultiplayerOptions()
+
+	-- Default custom civ names
+	PreGame.SetLeaderName( 0, "");
+	PreGame.SetCivilizationDescription( 0, "");
+	PreGame.SetCivilizationShortDescription( 0, "");
+	PreGame.SetCivilizationAdjective( 0, "");
+
+	ApplySnowveLobbyDefaults(false);
 
 	-- Default Game Options
 	if (PreGame.IsHotSeatGame()) then
