@@ -311473,7 +311473,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_HEAVY_ARTILLERY_STRATEGY</Strategy>
 			<Help>TXT_KEY_HEAVY_ARTILLERY_HELP</Help>
 			<Combat>30</Combat>
-			<RangedCombat>42</RangedCombat>
+			<RangedCombat>40</RangedCombat>
 			<Cost>500</Cost>
 			<FaithCost>900</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
@@ -312443,7 +312443,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_RECON_CORPS</Help>
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>400</Cost>
+			<Cost>300</Cost>
 			<PrereqTech>TECH_ARCHAEOLOGY</PrereqTech>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
