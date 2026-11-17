@@ -12,6 +12,11 @@ Changes
 - Deer, Fur, Citrus, Dye, Truffles and Cocoa no longer get a forest on desert
   tiles. A typo had disabled that check.
 
+New map
+- Defiance Lanes v0.1 (in the skirm folder): every player shares a lane with
+  one opponent. Mountain walls separate the lanes and are open only at the
+  back edges of the map. Each lane is mirrored. The other maps are unchanged.
+
 Install by hand
 - Remove other copies of the map pack (such as "Defiance Map Pack v2.0.1") from
   ...\Sid Meier's Civilization V\Assets\Maps and from

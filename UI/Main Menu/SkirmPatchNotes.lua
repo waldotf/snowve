@@ -77,7 +77,8 @@ g_MalrosChanges = {
    "Hotkeys: every action can be given another key (Hotkey Manager button in the map options), saved on your computer.",
    "Works with EUI. Special characters such as in J\195\182nk\195\182ping display correctly.",
    "Main menu: patch notes, own backgrounds and music, own version name.",
-   "Installer: Malros-Mod-Installer.zip. The Defiance Map Pack comes with the mod, without Citrus and forests on desert."
+   "Installer: Malros-Mod-Installer.zip. The Defiance Map Pack comes with the mod, without Citrus and forests on desert.",
+   "Map Defiance Lanes: every player shares a lane with one opponent. Mountain walls separate the lanes and are open only at the back edges of the map."
   } }
  }
 };
