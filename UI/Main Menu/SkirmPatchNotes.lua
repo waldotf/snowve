@@ -18,7 +18,7 @@ g_PatchNotes = {
   { Header = "Wonders", Entries = {
    "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: +50% [ICON_PRODUCTION] Production towards Workshops, Windmills and Factories again, on top of their +1 [ICON_PRODUCTION] Production.",
    "[COLOR_YELLOW]Terracotta Army[ENDCOLOR]: needs Metal Casting, 315 [ICON_PRODUCTION] Production. A free Armory and a Terracotta Warrior (20 [ICON_STRENGTH], March) instead of duplicating units.",
-   "Althing, Tintagel Castle, Nine Garrisons, Via Appia and Huey Teocalli have their own 3D models, quotes and Civilopedia texts."
+   "Althing, Tintagel Castle, Nine Garrisons, Via Appia and Huey Teocalli have their own quotes and Civilopedia texts."
   } },
   { Header = "Social policies", Entries = {
    "Republic: +1 [ICON_FOOD] Food in every city as well. Discipline: +1 [ICON_PRODUCTION] Production from Barracks; Courthouses no longer give +4 yields.",
