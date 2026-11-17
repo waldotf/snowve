@@ -17771,7 +17771,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OBSERVATORY_HELP"> 
 			<Text>
-				The Observatory produces +1 [ICON_RESEARCH] Science on Tundra tiles and +5 [ICON_RESEARCH] Science on Mountain tiles. It also provides +5 base [ICON_RESEARCH] Science.
+				The Observatory produces +1 [ICON_RESEARCH] Science on Tundra tiles and +6 [ICON_RESEARCH] Science on Mountain tiles. It also provides +2 base [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OBSERVATORY_STRATEGY"> 
