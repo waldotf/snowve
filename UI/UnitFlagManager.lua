@@ -59,8 +59,12 @@ local function SnowveFlagShade( flag )
     return 1.0;
 end
 
--- Snowve: Movement Outlines (see the file header).
-local g_SnowveRimsEnabled = Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "UnitFlagRims" ) ~= 0;
+-- Snowve: Movement Outlines setting. Unset: on with an EUI that has the option (EUI.MovementOutlines), off otherwise.
+local function SnowveRimsSetting()
+    local v = Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "UnitFlagRims" );
+    return v == 1 or ( v == nil and EUI ~= nil and EUI.MovementOutlines == true );
+end
+local g_SnowveRimsEnabled = SnowveRimsSetting();
 
 -- Snowve: rim colors for the active team's units by what they can still do this turn (see the file header).
 local SNOWVE_RIM_FULL     = Vector4( 0.70, 1.00, 0.70, 1 ); -- full movement: pale green
@@ -1993,8 +1997,12 @@ local g_colorYellow = Color( 1, 1, 0, 1 )
 local g_colorRed = Color( 1, 0, 0, 1 )
 local g_colorWhite = Color( 1, 1, 1, 1 )
 
--- Snowve: Movement Outlines, on unless switched off in EUI's Options screen (Interface).
-local g_SnowveRimsEnabled = Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "UnitFlagRims" ) ~= 0
+-- Snowve: Movement Outlines setting. Unset: on with an EUI that has the option (EUI.MovementOutlines), off otherwise.
+local function SnowveRimsSetting()
+	local v = Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "UnitFlagRims" )
+	return v == 1 or ( v == nil and EUI ~= nil and EUI.MovementOutlines == true )
+end
+local g_SnowveRimsEnabled = SnowveRimsSetting()
 
 -- Snowve: rim colors for the active team's units by what they can still do this turn (see the file header).
 local SNOWVE_RIM_FULL     = Color( 0.70, 1.00, 0.70, 1 ) -- full movement: pale green

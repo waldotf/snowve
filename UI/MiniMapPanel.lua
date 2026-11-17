@@ -254,7 +254,7 @@ function UpdateOptionsPanel()
 	Controls.IconDropDown:GetButton():SetText( Locale.ConvertTextKey( g_IconModes[mapOptions.SVIconMode] ));
 	
 	-- Snowve: Movement Outlines (see its checkbox below)
-	Controls.ShowUnitFlagRims:SetCheck( Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "UnitFlagRims" ) ~= 0 );
+	Controls.ShowUnitFlagRims:SetCheck( Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "UnitFlagRims" ) == 1 );
 	local eui = MapModData and MapModData.UI_bc1;
 	Controls.ShowUnitFlagRims:SetHide( eui ~= nil and eui.MovementOutlines == true );
 

@@ -34,6 +34,34 @@ The main XML files to use as a reference for the current implementations are `Ov
 
 If a change is made, please update the documentation of the feature in the CIV5Units_Mongol.
 
+## Only Override/ is game data; Mods/ is art
+
+The game builds its database from `Override/` alone. `UI/`, `Mods/` and `CultureOverview/` are the GameplaySkin
+directories of `MPModsPack.Civ5Pkg`: the game finds files there by name (textures, models, leader scenes, UI Lua and
+XML), but never loads a `<GameData>` XML or a `.sql` from them. The third-party mods under `Mods/` (Lekmod, No
+Quitters, the civ packs) came with their own gameplay XML, SQL and `.modinfo`. Their content had long been merged into
+Override/ (and often changed there since), so those copies were deleted (`git log -- Mods`): none of the keys that
+existed only in Mods/ was in `Civ5DebugDatabase.db`. A gameplay change goes in Override/; `Mods/` holds art only.
+
+The No Quitters Lua and UI that used to sit in `Mods/No Quitters Mod (v 11)/` is in `UI/` with the rest: the
+front end (`FrontEnd.*`, `MainMenu`, `Lobby`, `ContentSwitch`, `AdvancedSetup`), copied screens and includes
+(`DiscussionDialog`, `EnemyUnitPanel`, `EUI_tooltips`, `InfoTooltipInclude`, `EconomicGeneralInfo`, `VictoryProgress`),
+and the gameplay scripts `UI/InGame.lua` loads by name (`Aesthetics0_OpenerAndFinisher`, `Commerce4_Entrepreneurship`,
+`Exploration1_Colonialism`, `Patronage5_Consulates`, `GreatWallChanges`). Files in these folders are found by name
+anywhere in the package, so **a file name must be unique across `UI/`, `Mods/` and `CultureOverview/`**: with two, which
+one loads is undefined. NQ also had a `CultureOverview.lua` that expected controls `CultureOverview/CultureOverview.xml`
+does not have; it was deleted. `tests/verify_xml.py` fails on a name used twice with different contents, or on
+game data in these folders (`check_skin_files`).
+
+Art in `Mods/` that nothing references was pruned (about 650 MB): every leader scene, diplomacy painting, Dawn of
+Man and map image (all civs use `UI/Art/Snowve_Scene.xml` and `Snowve_DoM.dds` since fd563336), leader music no
+`Audio_Sounds` row names, icon-atlas sizes and unit flags no `IconTextureAtlases` row lists, strategic-view icons no
+`ArtDefine_StrategicView` row uses, and model sources (`.blend`, `.fbx`). About 100 MB of unreferenced models, textures
+and animations was kept: a file there may replace a base-game asset of the same name (Snowve's priority 300 wins), or
+be named only inside a binary `.dge` animation graph, and neither can be checked from this repo. Reachability is
+computed from Override/, UI/ and CultureOverview/ through `.fxsxml` (`file=`), `.fsmxml` (`asset=`), `.ggxml` (`src=`)
+and LeaderScene XML; sounds and font icons are named without extension.
+
 ## Don't rely on EUI
 
 Players run the mod both with EUI (`UI_bc1`) and with the plain base game UI, so everything has to work without EUI.
@@ -149,7 +177,7 @@ A `UNIT_BOROBUDUR_MISSIONARY` / `UNITCLASS_BOROBUDUR_MISSIONARY` row that left `
 `"true"` gets **false** in the game's database. `UNIT_SHAHED_DRONE` and `UNIT_CHAMPLAIN` left out `ShowInPedia`
 (declared `default="1"`), came out 0 in `Civ5DebugDatabase.db`, and Iran's and Quebec's unique units were missing from
 the loading screen and the Civilopedia. Write such columns out (`<ShowInPedia>true</ShowInPedia>`).
-`tests/verify_xml.py` fails on it (`check_omitted_true_booleans`). Rows under `Mods/` did get the true default.
+`tests/verify_xml.py` fails on it (`check_omitted_true_booleans`).
 
 
 ## Triggering an effect on a specific action (belief pick, policy pick, etc) without a DLL change
@@ -182,7 +210,9 @@ this repo is edited from environments that cannot run the game or a C++ compiler
   rows with no Tag or Text, and two rows of a table landing on the same `ID` once ID-less
   rows are auto-numbered (the game then loads nothing), and an `Override/` row leaving out a
   boolean that defaults to true (stored as false), and a playable civ with no tier and rating in
-  `UI/SnowveDraftCivs.lua` (the lobby drafter's list) or a line there for no playable civ. `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
+  `UI/SnowveDraftCivs.lua` (the lobby drafter's list) or a line there for no playable civ, and two different
+  files with one name in the skin folders or game data (`<GameData>` XML, `.sql`) placed there
+  (`check_skin_files`). `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
   `sh tests/install-hooks.sh` after a fresh checkout or after editing the hook scripts.
   Note the hook parses all 900+ XML files, so a commit touching no XML is faster with
   `--no-verify`.
@@ -284,11 +314,11 @@ Override XML were both tried and ignored), so the DLL copies `Maps\*.lua` into `
 (`SnowveSyncMapScripts`, `CvDllDatabaseUtility.cpp`); `xml.log` says what it did. That runs after each DLC activation's map scan, so
 when the maps changed (the `maps=` part of `SNOWVE_PATCH_PARTS` differs from the saved `MapListHash`) or Weevee Map (Standard)
 isn't listed, the front end reloads the DLC once to scan again, by turning one optional DLC off and on (a reload only runs when
-the active DLC changes) (`SnowveRescanMapsIfStale`, `UI/MPGameDefaults.lua`). `FrontEnd.lua` (No Quitters folder) runs that
+the active DLC changes) (`SnowveRescanMapsIfStale`, `UI/MPGameDefaults.lua`). `UI/FrontEnd.lua` runs that
 check before it queues the license screen (the game's own startup activation is earlier still), at most once per game launch
 (`os.time() - os.clock()`, the game's start time, saved as `MapRescanLaunch`); during the reload the game's "Configuring Game Data" popup
-says "Updating Snowve's maps" (`ContentSwitch.lua` beside it, `LuaEvents.SnowveContentSwitchMessage`).
-Reset in the multiplayer lobby and in the single player setup (`AdvancedSetup.lua`) apply the same defaults
+says "Updating Snowve's maps" (`UI/ContentSwitch.lua`, `LuaEvents.SnowveContentSwitchMessage`).
+Reset in the multiplayer lobby and in the single player setup (`UI/AdvancedSetup.lua`) apply the same defaults
 (`ApplySnowveLobbyDefaults`, single player skips the game options it hides, such as the turn timer), and picking Weevee Map
 (Standard) from another map applies its presets (`ApplySnowveMapPresetsOnPick`). Each map's hover text is the `Description`
 in its `GetMapScriptInfo`.
@@ -483,7 +513,7 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   the capital tile, the city tile's feature/improvement/dig site). Player counters it moves are kept as deltas:
   cities founded, first city, the "free X in your first N cities" counts, Great General/Admiral totals. Units
   created during the founding are removed on reset: Honor's opener gives each city founded by turn 80 a building
-  with a free Great General (`Exploration1_Colonialism.lua`), which would otherwise repeat on every re-found.
+  with a free Great General (`UI/Exploration1_Colonialism.lua`), which would otherwise repeat on every re-found.
   The city is taken off the map with `RemoveTurnResetCityVisuals` before `CvCity::kill`: kill() alone removes it
   from the game but never tells the engine, so screens kept drawing its model and banner (`CvPlayer::disband` sends
   the same `GameplayCityDestroyed`).
@@ -727,22 +757,21 @@ keeps its slot beside the minimap and the column stays under the top of the mini
 
 ## Splash paintings: loading screen and main menu background (UI/Backgrounds/)
 
-Eight painted splash screens (seven in use: Nuked is left out of both lists on request, its files kept), each in two sizes, all DXT1 with no mipmaps and a header copied byte-for-byte from
+Ten painted splash screens (nine in use: Nuked is left out of both lists on request, its files kept), each in two sizes, all DXT1 with no mipmaps and a header copied byte-for-byte from
 `UI/Art/Snowve_DoM.dds` (only width, height and linear size differ):
 - `Snowve_Load_*.dds`, 1440x1080: the loading screen's 4:3 image area. `UI/LoadScreen.lua` is a copy of EUI's
   `GameSetup/LoadScreen.lua` whose only change is `GetDawnOfManImage`: a civ whose `DawnOfManImage` is the blank
   `Snowve_DoM.dds` (every civ since 1de001b4) or missing gets a random one. A civ given real Dawn of Man art keeps it.
   Re-copy the file if EUI changes its LoadScreen.lua and redo that edit. Without EUI it runs a copy of the base game's
   LoadScreen.lua instead (see "Don't rely on EUI").
-- `Snowve_Lobby_*.dds`, 1920x1200: the front end's `AtlasLogo` (main menu and lobbies). `Mods/No Quitters Mod (v 11)/FrontEnd.lua`
+- `Snowve_Lobby_*.dds`, 1920x1200: the front end's `AtlasLogo` (main menu and lobbies). `UI/FrontEnd.lua`
   cycles them with `ww1_tank.dds`, starting on a random one and moving on every 30 seconds (`BACKGROUND_SECONDS`),
   with a 1.4 second crossfade (`FADE_SECONDS`): the next one fades in on `AtlasLogoNext` over `AtlasLogo`, then AtlasLogo
-  takes its texture. `AtlasLogoNext` is the one addition in `Mods/No Quitters Mod (v 11)/FrontEnd.xml`, a copy of the base
+  takes its texture. `AtlasLogoNext` is the one addition in `UI/FrontEnd.xml`, a copy of the base
   game's `Assets/UI/FrontEnd/FrontEnd.xml` (EUI ships none); re-copy it if the base file ever changes.
-  Left/Right arrows on the main menu step back/forward (finishing any fade in progress): `MainMenu.lua` in the same
-  folder is a copy of the base game's with an input handler appended that sends `LuaEvents.SnowveFrontEndBackgroundStep`.
+  Left/Right arrows on the main menu step back/forward (finishing any fade in progress): `UI/MainMenu.lua` is a copy of the base game's with an input handler appended that sends `LuaEvents.SnowveFrontEndBackgroundStep`.
   Each front end screen is a popup that takes its own keys, so a screen only steps the background if its own
-  InputHandler sends that event: the main menu, the server browser (`Lobby.lua` beside it, a copy of the base game's)
+  InputHandler sends that event: the main menu, the server browser (`UI/Lobby.lua`, a copy of the base game's)
   and the staging room (`UI/StagingRoom.lua`). The staging room only does it while `ChatEntry` (which keeps focus) is
   empty, and the browser while `ConnectIPEdit` is, so the arrows still move the cursor in typed text.
 To add one, crop the source to each aspect, encode DXT1 and copy the header from an existing file, then add its name
