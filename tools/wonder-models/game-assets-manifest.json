@@ -1,0 +1,72 @@
+[
+  {
+    "building": "BUILDING_NINE_GARRISONS",
+    "art_define": "SKIRM_WONDER_NINE_GARRISONS",
+    "file": "Skirm_nine_garrisons.gr2",
+    "sha256": "21cd1a906de360fc059c2dd40c3018f3ebebe74ed786e6c1e84b309f82b5d4a5",
+    "states": {
+      "UnderConstruction": "HBHagia_Sophia",
+      "Constructed": "Hagia_Sophia",
+      "TreeCut": "TreeCut"
+    },
+    "source_to_gr2_scale": 24,
+    "art_scale": 0.05,
+    "in_game_visual_test": "pending"
+  },
+  {
+    "building": "BUILDING_ALTHING",
+    "art_define": "SKIRM_WONDER_ALTHING",
+    "file": "Skirm_althing.gr2",
+    "sha256": "26ca2d7a4fd83fa7720d736585c5ede4521b665e6e0c824a24d530d33e4862d9",
+    "states": {
+      "UnderConstruction": "HBHagia_Sophia",
+      "Constructed": "Hagia_Sophia",
+      "TreeCut": "TreeCut"
+    },
+    "source_to_gr2_scale": 24,
+    "art_scale": 0.05,
+    "in_game_visual_test": "pending"
+  },
+  {
+    "building": "BUILDING_LAKE_WONDER",
+    "art_define": "SKIRM_WONDER_HUEY_TEOCALLI",
+    "file": "Skirm_huey_teocalli.gr2",
+    "sha256": "f4f927836b142f4a8b8413fd18401657b9d6507b4df3bc30338a88516ed6e11f",
+    "states": {
+      "UnderConstruction": "HBHagia_Sophia",
+      "Constructed": "Hagia_Sophia",
+      "TreeCut": "TreeCut"
+    },
+    "source_to_gr2_scale": 24,
+    "art_scale": 0.05,
+    "in_game_visual_test": "pending"
+  },
+  {
+    "building": "BUILDING_TINTAGEL",
+    "art_define": "SKIRM_WONDER_TINTAGEL_CASTLE",
+    "file": "Skirm_tintagel_castle.gr2",
+    "sha256": "0e9082ada491fefbd400de8786d1a6768300b4e4d2f4cebebe1c6f174d414169",
+    "states": {
+      "UnderConstruction": "HBHagia_Sophia",
+      "Constructed": "Hagia_Sophia",
+      "TreeCut": "TreeCut"
+    },
+    "source_to_gr2_scale": 24,
+    "art_scale": 0.05,
+    "in_game_visual_test": "pending"
+  },
+  {
+    "building": "BUILDING_APPIAN",
+    "art_define": "SKIRM_WONDER_VIA_APPIA",
+    "file": "Skirm_via_appia.gr2",
+    "sha256": "53b3a47df883894539703e20ced2a965b6801cbabcdd3bbba000ac713f5c1357",
+    "states": {
+      "UnderConstruction": "HBHagia_Sophia",
+      "Constructed": "Hagia_Sophia",
+      "TreeCut": "TreeCut"
+    },
+    "source_to_gr2_scale": 24,
+    "art_scale": 0.05,
+    "in_game_visual_test": "pending"
+  }
+]
