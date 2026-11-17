@@ -68,7 +68,6 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_SUMER", Tier = "B", Rating = 3.38 },	-- Sumeria
 	{ Type = "CIVILIZATION_AYYUBID", Tier = "B", Rating = 3.35 },	-- Ayyubids
 	{ Type = "CIVILIZATION_IROQUOIS", Tier = "B", Rating = 3.33 },	-- Iroquois
-	{ Type = "CIVILIZATION_MODERN_JAPAN", Tier = "B", Rating = 3.30 },	-- Japan
 	{ Type = "CIVILIZATION_MC_OMAN", Tier = "B", Rating = 3.29 },	-- Oman
 	{ Type = "CIVILIZATION_AKSUM", Tier = "B", Rating = 3.28 },	-- Aksum
 	{ Type = "CIVILIZATION_POLAND", Tier = "B", Rating = 3.25 },	-- Poland
@@ -125,5 +124,6 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_MC_KILWA", Tier = "D", Rating = 1.67 },	-- Kilwa
 	{ Type = "CIVILIZATION_BRAZIL", Tier = "D", Rating = 1.47 },	-- Brazil
 	{ Type = "CIVILIZATION_UAE", Tier = "D", Rating = 1.14 },	-- The UAE
+	{ Type = "CIVILIZATION_MODERN_JAPAN", Tier = "D", Rating = 1.13 },	-- Japan
 	{ Type = "CIVILIZATION_POLYNESIA", Tier = "D", Rating = 1.13 },	-- Polynesia
 };
