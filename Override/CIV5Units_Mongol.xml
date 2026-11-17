@@ -135,7 +135,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION_TT">
 		<Text>
-			[COLOR_POSITIVE_TEXT]Movement Outlines[ENDCOLOR][NEWLINE]Color the outline of your military units' flags by what they can still do this turn: green with full movement, red after moving, purple after attacking, grey with no moves left. Civilian units keep your civilization's color. The setting is saved on this computer.
+			[COLOR_POSITIVE_TEXT]Movement Outlines[ENDCOLOR][NEWLINE]Color your units' flag outlines by what they can still do this turn: green full movement, red moved, purple attacked, grey no moves left.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION"> 

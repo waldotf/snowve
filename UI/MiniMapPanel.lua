@@ -576,9 +576,7 @@ Controls.ShowTimerSpeedButton:RegisterCheckHandler( function( bIsChecked )
 	LuaEvents.TimerSpeedButtonToggled( bIsChecked );
 end );
 
--- Movement Outlines checkbox: the flag rims are drawn by UnitFlagManager, which hears
--- about it through LuaEvents.SnowveUnitFlagRimsToggled. Same per-machine user data;
--- on unless it was switched off.
+-- Movement Outlines checkbox: unit flag rims, drawn by UnitFlagManager.
 local function IsUnitFlagRimsEnabled()
 	return g_StreamerUserData.GetValue( "bEnabledUnitFlagRims" ) ~= 0;
 end

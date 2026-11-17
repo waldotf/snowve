@@ -8,23 +8,9 @@
 -- and every city is recounted at the start of each turn and when the whole map's fog changes.
 -- EUI draws aircraft differently and its copy is unchanged.
 --
--- Snowve: the flag rim of the active team's units shows what the unit can still do this turn, both copies. The rim
--- (FlagBaseOutline) is normally the civ's icon color; for the active team it is (SnowveRimColor):
---   pale green  full movement: has not moved or attacked this turn (a unit healing in place shows this too)
---   pale red    moved, has moves left (and its attack, if it can attack)
---   pale purple attacked this turn, has moves left (Blitz, moves after attack, ranged units)
---   grey        no moves left; the flag is also dimmed (base 0.45, EUI 0.5), as before
--- Civilians (no melee or ranged strength, not air: Settlers, Workers, Great People, religious and trade units) keep
--- the civ color rim; they still dim when out of moves.
--- The "Movement Outlines" checkbox in the map options panel (UI/MiniMapPanel) turns the rims off: every rim keeps the
--- civ color. Saved as bEnabledUnitFlagRims in the SnowveData user data (on unless switched off), read once here and
--- then followed through LuaEvents.SnowveUnitFlagRimsToggled (g_SnowveRimsEnabled, shared by both copies).
--- Pale on purpose, so the rim reads as a state and not as another civ's color. Other teams' flags keep the civ
--- color. Worked out again on every dim event (the DLL sends one whenever a unit's moves change,
--- CvUnit::setMoves), at turn start and on SerialEventUnitInfoDirty. "Attacked" needs
--- Unit:GetNumAttacksMadeThisTurn from the DLL; without it those units show pale red. Replaces the in-between
--- alpha (0.75) attacked units had, too close to the others to read, and before it the crossed swords of the old
--- SnowveAttackedFlags. Colors are the SNOWVE_RIM_* constants in each copy.
+-- Snowve: the flag rim (FlagBaseOutline) of the active team's military units shows what they can still do this turn:
+-- pale green full movement, pale red moved, pale purple attacked, grey no moves left (the flag also dims). Civilians
+-- and other teams keep the civ color. Off with the Movement Outlines map option. Colors: SNOWVE_RIM_* in each copy.
 --
 -- This file holds two copies, because Snowve's package beats EUI's and this file replaces EUI's UnitFlagManager.lua:
 --   1. without EUI, or EUI without its UnitFlagManager folder: the base game's (BNW)
@@ -39,7 +25,7 @@
 -------------------------------------------------
 include( "EUI_utilities" )
 
--- Snowve: the Movement Outlines option (see the file header).
+-- Snowve: Movement Outlines map option.
 local g_SnowveRimsEnabled = Modding.OpenUserData( "SnowveData", 1 ).GetValue( "bEnabledUnitFlagRims" ) ~= 0;
 
 if not EUI or not Controls.AirbaseFlags then
@@ -78,13 +64,12 @@ local SNOWVE_RIM_MOVED    = Vector4( 1.00, 0.65, 0.65, 1 ); -- moved, has moves 
 local SNOWVE_RIM_ATTACKED = Vector4( 0.82, 0.68, 1.00, 1 ); -- attacked, has moves left: pale purple
 local SNOWVE_RIM_SPENT    = Vector4( 0.55, 0.55, 0.55, 1 ); -- no moves left
 
--- Snowve: civilians keep the civ color rim (see the file header). Air units without melee strength (missiles) count
--- as military.
+-- Snowve: missiles (air, no melee strength) are not civilians.
 local function SnowveIsCivilian( pUnit )
     return not pUnit:IsCombatUnit() and not pUnit:IsRanged() and pUnit:GetDomainType() ~= DomainTypes.DOMAIN_AIR;
 end
 
--- Snowve: the rim color and a key for it, or nil for another team's unit or a civilian (its rim keeps the civ color).
+-- Snowve: the rim color and a key for it, or nil to keep the civ color.
 local function SnowveRimColor( pUnit )
     if( not g_SnowveRimsEnabled or pUnit == nil or pUnit:IsDead() or pUnit:GetTeam() ~= Game.GetActiveTeam()
         or SnowveIsCivilian( pUnit ) ) then
@@ -2003,13 +1988,12 @@ local SNOWVE_RIM_MOVED    = Color( 1.00, 0.65, 0.65, 1 ) -- moved, has moves lef
 local SNOWVE_RIM_ATTACKED = Color( 0.82, 0.68, 1.00, 1 ) -- attacked, has moves left: pale purple
 local SNOWVE_RIM_SPENT    = Color( 0.55, 0.55, 0.55, 1 ) -- no moves left
 
--- Snowve: civilians keep the civ color rim (see the file header). Air units without melee strength (missiles) count
--- as military.
+-- Snowve: missiles (air, no melee strength) are not civilians.
 local function SnowveIsCivilian( unit )
 	return not unit:IsCombatUnit() and not unit:IsRanged() and unit:GetDomainType() ~= DomainTypes.DOMAIN_AIR
 end
 
--- Snowve: the rim color, or nil for another team's unit or a civilian (its rim keeps the civ color).
+-- Snowve: the rim color, or nil to keep the civ color.
 local function SnowveRimColor( unit )
 	if not g_SnowveRimsEnabled or not unit or unit:IsDead() or unit:GetTeam() ~= Game.GetActiveTeam()
 		or SnowveIsCivilian( unit )
