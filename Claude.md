@@ -319,9 +319,10 @@ Layout, naming rules and the upstream update steps: `Maps/README.md`.
   been granted for the folder. Clear them after committing, or the next git command -- yours
   or the user's -- fails with `File exists`.
 - The Linux mount has no git identity, so `commit-tree` fails with "Author identity unknown".
-  Commit as the repo owner by exporting `GIT_AUTHOR_NAME`/`GIT_COMMITTER_NAME="Graeme Yeates"`
-  and `GIT_AUTHOR_EMAIL`/`GIT_COMMITTER_EMAIL="megawac@gmail.com"` for that command, as the
-  existing history does; the `Co-Authored-By` trailer marks Claude's part.
+  Commit as the repo owner by exporting `GIT_AUTHOR_NAME`/`GIT_COMMITTER_NAME` and
+  `GIT_AUTHOR_EMAIL`/`GIT_COMMITTER_EMAIL` for that command; the owner's name and email are a
+  local preference in `CLAUDE.local.md` (not committed), else ask. The `Co-Authored-By` trailer
+  marks Claude's part.
 
 ## Don't panic at `git diff` through the Cowork Linux mount
 
