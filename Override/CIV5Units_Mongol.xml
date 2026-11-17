@@ -16326,7 +16326,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_HELP"> 
 			<Text>
-				Unique University, available only to the Tokugawa Shogunate. Provides 1 [ICON_PRODUCTION] Production per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.
+				Unique University, available only to the Tokugawa Shogunate. Provides 1 [ICON_PRODUCTION] Production per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.[NEWLINE][NEWLINE]-1% [ICON_RESEARCH] Science in this City for each City in your empire (puppets and cities being razed do not count).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_STRATEGY"> 
@@ -17359,7 +17359,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MADRASAH_HELP"> 
 			<Text>
-				Replaces the University. Provides +3 [ICON_PEACE] Faith in addition to normal yields. +1 [ICON_RESEARCH] Science from Flood Plain tiles and +2 [ICON_RESEARCH] Science from Oases worked by this City.[NEWLINE][NEWLINE]City must have a Library.
+				Replaces the University. Provides +3 [ICON_PEACE] Faith in addition to normal yields. +1 [ICON_RESEARCH] Science from Flood Plain tiles and +2 [ICON_RESEARCH] Science from Oases worked by this City.[NEWLINE][NEWLINE]City must have a Library.[NEWLINE][NEWLINE]-1% [ICON_RESEARCH] Science in this City for each City in your empire (puppets and cities being razed do not count).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MADRASAH_STRATEGY"> 
@@ -18932,7 +18932,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_UNIVERSITY_HELP"> 
 			<Text>
-				+2 [ICON_RESEARCH] Science from Jungle tiles worked by this City. Allows Archaeologists to be built in this city.[NEWLINE][NEWLINE]City must have a Library.
+				+2 [ICON_RESEARCH] Science from Jungle tiles worked by this City. Allows Archaeologists to be built in this city.[NEWLINE][NEWLINE]City must have a Library.[NEWLINE][NEWLINE]-1% [ICON_RESEARCH] Science in this City for each City in your empire (puppets and cities being razed do not count).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_UNIVERSITY_STRATEGY"> 
@@ -19044,7 +19044,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WAT_HELP"> 
 			<Text>
-				+2 [ICON_RESEARCH] Science from Jungle tiles worked by this City.[NEWLINE][NEWLINE]City must have a Library.
+				+2 [ICON_RESEARCH] Science from Jungle tiles worked by this City.[NEWLINE][NEWLINE]City must have a Library.[NEWLINE][NEWLINE]-1% [ICON_RESEARCH] Science in this City for each City in your empire (puppets and cities being razed do not count).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WAT_PEDIA"> 
@@ -112955,7 +112955,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters, and Nuclear Missile units. Air and Helicopter Units recieve +15 Experience.
+				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters, and Nuclear Missile units. Air and Helicopter Units receive +15 Experience.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT"> 
@@ -114906,7 +114906,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WORKERS_FACULTIES_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Workers' Faculties[ENDCOLOR][NEWLINE]Factories increase a City's [ICON_RESEARCH] Science output by 20%.
+				[COLOR_POSITIVE_TEXT]Workers' Faculties[ENDCOLOR][NEWLINE]Factories increase a City's [ICON_RESEARCH] Science output by 25%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WORKERS_FACULTIES_TEXT"> 
@@ -116919,11 +116919,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				[NEWLINE][ICON_BULLET]University Modifier for Empire Size: {1_Num}%
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_PRODMOD_UNIVERSITY_SCIENCE_COST">
-			<Text>
-				[NEWLINE][ICON_BULLET]University Modifier for Free Cities: {1_Num}%
-			</Text>
-		</Row>
 		<Row Tag="TXT_KEY_SNOWVE_OPTIONS_TURNS">
 			<Text>Turns</Text>
 		</Row>
@@ -116948,26 +116943,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_SNOWVE_GAME_SETTINGS">
 			<Text>Game Settings</Text>
 		</Row>
-		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST">
-			<Text>City Science Cost</Text>
-		</Row>
-		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_HELP">
-			<Text>Each city loses 1% [ICON_RESEARCH] Science per city in your empire beyond the number in the box (7 by default; puppets and conquered cities count). Universities give +(35 minus that number)% [ICON_RESEARCH] Science: +28% at 7. Not compatible with University Science Cost.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_UNITS">
-			<Text>free cities</Text>
-		</Row>
-		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_SUMMARY">
-			<Text>City Science Cost: {1_Num} free cities</Text>
-		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST">
 			<Text>University Science Cost</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_HELP">
-			<Text>Universities give +33% [ICON_RESEARCH] Science, minus 1% per city in your empire, counted as for policy costs (puppets and cities being razed don't count). Not compatible with City Science Cost.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_SUMMARY">
-			<Text>University Science Cost</Text>
+			<Text>Retired.</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_SNOWVE_DISMISS_ALL">
 			<Text>Dismiss all</Text>
@@ -120553,7 +120533,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPAIR_IMPROVEMENT_HELP"> 
 			<Text>
-				If a Tile Improvement or Route has been pillaged, a Worker may repair it. A repair takes 2 turns on any tile (fewer with Worker speed bonuses) and fixes the Improvement first, then the Route. No Road or Railroad can be built on a tile whose Route is pillaged until it is repaired.
+				If a Tile Improvement or Route has been pillaged, a Worker may repair it. A repair takes 2 turns on any tile, whatever the Worker's speed bonuses, and fixes the Improvement first, then the Route. A pillaged Road or Railroad can also be built over instead of repaired.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPAIR_IMPROVEMENT_REC"> 
@@ -143297,7 +143277,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +15% [ICON_PRODUCTION] Production when constructing Buildings)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +10% [ICON_PRODUCTION] Production when constructing Buildings)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT">
@@ -143450,7 +143430,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food, +3 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith in cities with two or more faith purchased buildings.</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food, and +3 [ICON_CULTURE] Culture in cities with two or more faith purchased buildings.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
@@ -143490,7 +143470,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<!-- Followers -->
 		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM">
-			<Text>Barracks provide +4 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, and +1 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>Barracks provide +3 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, and +1 [ICON_HAPPINESS_1] Happiness.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM_SHORT">
 			<Text>Blessed Armaments</Text>
@@ -145729,7 +145709,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1902 - 1989 AD</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_IRAN_MAALIM_DESC">
-		<Text>+1% [ICON_PRODUCTION] Production and +1% [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital for each building and National Wonder in it. Units and buildings that require [ICON_RES_URANIUM] Uranium (nuclear weapons, the Nuclear Plant, the Giant Death Robot) take twice as long to build.</Text>
+		<Text>+1% [ICON_PRODUCTION] Production and +1% [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital for each building and National Wonder in it.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_IRAN_MAALIM_SHORT_DESC">
 		<Text>Ma'alim fi at-Tariq</Text>

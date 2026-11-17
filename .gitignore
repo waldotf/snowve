@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+CvGameCoreDLL_Expansion2/BuildTemp/
+CvGameCoreDLL_Expansion2/BuildOutput/

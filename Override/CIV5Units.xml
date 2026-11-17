@@ -26972,10 +26972,10 @@ Fruitstrike
 			<BeliefType>BELIEF_VIHARAS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_VIHARA</BuildingClassType>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<BeliefType>BELIEF_MANDIRS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_MANDIR</BuildingClassType>
-		</Row>
+		</Row> -->
 		<!-- piety changes -->
 		<Row>
 			<BeliefType>BELIEF_HOUSES_OF_WORSHIP</BeliefType>
@@ -28582,7 +28582,7 @@ Fruitstrike
 			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_BLESSED_ARM</BeliefType>
@@ -29013,36 +29013,6 @@ Fruitstrike
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>6</NumBuildings>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>2</NumBuildings>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>3</NumBuildings>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>4</NumBuildings>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>5</NumBuildings>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<NumBuildings>6</NumBuildings>
-			<YieldType>YIELD_FAITH</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<!-- prayer sites yields -->
@@ -34496,7 +34466,7 @@ Fruitstrike
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row>
-		<Row>
+		<!-- <Row>
 			<ID>97</ID>
 			<Type>BELIEF_MANDIRS</Type>
 			<Description>TXT_KEY_BELIEF_MANDIRS</Description>
@@ -34552,7 +34522,7 @@ Fruitstrike
 			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row>
+		</Row> -->
 		<Row>
 			<ID>99</ID>
 			<Type>BELIEF_TEARS_OF_NOOBS</Type>
@@ -50557,27 +50527,27 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_UNIVERSITY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>28</Yield>
+			<Yield>33</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_WAT</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>28</Yield>
+			<Yield>33</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TERAKOYA</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>28</Yield>
+			<Yield>33</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_BABYLON_UNIVERSITY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>28</Yield>
+			<Yield>33</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MADRASA</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>28</Yield>
+			<Yield>33</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_OBSERVATORY</BuildingType>
@@ -93190,7 +93160,7 @@ Fruitstrike
 			<Cost>-1</Cost>
 			<FaithCost>195</FaithCost>
 			<Happiness>1</Happiness>
-			<BuildingProductionModifier>15</BuildingProductionModifier>
+			<BuildingProductionModifier>10</BuildingProductionModifier>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Description>TXT_KEY_BUILDING_SYNAGOGUE</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_SYNAGOGUE_TEXT</Civilopedia>
@@ -138034,11 +138004,45 @@ Fruitstrike
 			<Value>8.4.0</Value>
 		</Row>
 
-		<!-- Snowve: every trade route lasts this many turns on Quick speed, whatever its length (other speeds scale
-		     it by CulturePercent; CvGameTrade::GetTradeRouteDurationTurns). Needs no DLL rebuild to change. -->
+		<!-- Snowve: how many turns a trade route lasts on Quick speed, whatever its length, by the sender's era when
+		     the route is sent (TRADE_ROUTE_DURATION_QUICK_<era Type>); an era without a row uses
+		     TRADE_ROUTE_DURATION_QUICK. Other speeds scale it by CulturePercent (CvGameTrade::GetTradeRouteDurationTurns).
+		     Needs no DLL rebuild to change. -->
 		<Row>
 			<Name>TRADE_ROUTE_DURATION_QUICK</Name>
 			<Value>25</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_ANCIENT</Name>
+			<Value>25</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_CLASSICAL</Name>
+			<Value>21</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_MEDIEVAL</Name>
+			<Value>17</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_RENAISSANCE</Name>
+			<Value>13</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_INDUSTRIAL</Name>
+			<Value>10</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_MODERN</Name>
+			<Value>8</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_POSTMODERN</Name>
+			<Value>8</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_FUTURE</Name>
+			<Value>8</Value>
 		</Row>
 		<Row>
 			<Name>CAN_WORK_WATER_FROM_GAME_START</Name>
@@ -139477,36 +139481,11 @@ Fruitstrike
 			<Name>COMBAT_EXPERIENCE_IN_BORDERS_PERCENT</Name>
 			<Value>100</Value>
 		</Row>
-		<!-- Science cost: the lobby's Rules section picks one of two (GAMEOPTION_UNIVERSITY_SCIENCE_COST, off by
-		     default). The City Science Cost (the default) uses the first three defines, the University Science Cost
-		     the last two. -->
-		<!-- City Science Cost: percent of its Science every city loses for each city in the empire beyond the free
-		     cities (getNumCities, puppets and conquered cities included). -->
-		<Row>
-			<Name>SCIENCE_PENALTY_PER_EXTRA_CITY</Name>
-			<Value>1</Value>
-		</Row>
-		<!-- City Science Cost: free cities when the lobby never set GAMEOPTION_SCIENCE_COST_CITIES (the number box
-		     next to the option, which also defaults to 7): 7 means the 8th city costs 1% in every city. -->
-		<Row>
-			<Name>SCIENCE_PENALTY_FREE_CITIES</Name>
-			<Value>7</Value>
-		</Row>
-		<!-- City Science Cost: a University-class building gives this percent of Science minus the free cities,
-		     never below 0%: 35 - 7 = +28%, the value in Building_YieldModifiers (the DLL adds the difference for
-		     any other number of free cities). -->
-		<Row>
-			<Name>UNIVERSITY_SCIENCE_MODIFIER_BASE</Name>
-			<Value>35</Value>
-		</Row>
-		<!-- University Science Cost: a University-class building gives this percent of Science, -->
-		<Row>
-			<Name>UNIVERSITY_COST_SCIENCE_MODIFIER</Name>
-			<Value>33</Value>
-		</Row>
-		<!-- less this percent for each city in the empire, counted as for Policy costs
-		     (CvPlayer::GetMaxEffectiveCities: no puppets, no cities being razed, the most ever held). Stops at 0%: a
-		     University never costs Science. Cities without one are not affected. -->
+		<!-- Science cost of a wide empire: a city with a University-class building (University or a unique
+		     University) loses this percent of its Science for each city in the empire, from the first, counted as for
+		     Policy costs (CvPlayer::GetMaxEffectiveCities: no puppets, no cities being razed, the most ever held). It
+		     adds to the other modifiers (the University's own +33%, Order, ...). Cities without a University are not
+		     affected. CvCity::GetEmpireSizeYieldPenalty. -->
 		<Row>
 			<Name>UNIVERSITY_SCIENCE_PENALTY_PER_CITY</Name>
 			<Value>1</Value>
@@ -152999,15 +152978,13 @@ Fruitstrike
 			<Type>GAMEOPTION_AUTOCRACY_WORKER_TERRAIN</Type>
 			<Description>TXT_KEY_GAME_OPTION_AUTOCRACY_WORKER_TERRAIN</Description>
 			<Help>TXT_KEY_GAME_OPTION_AUTOCRACY_WORKER_TERRAIN_HELP</Help>
-			<Default>true</Default>
-			<Visible>true</Visible>
+			<Default>false</Default>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
-		<!-- Read by CvGame::IsUniversityScienceCostOption. Not in the checkbox list (Visible false): the lobby's
-		     Rules section shows it as two mutually exclusive checkboxes, City Science Cost (off, the
-		     default) and University Science Cost (on). Its number box, GAMEOPTION_SCIENCE_COST_CITIES, is an
-		     integer and has no row here. -->
+		<!-- Retired: the Science cost lobby option is gone (Universities carry the per-city cost). Nothing reads this
+		     row; it stays, hidden, so the IDs after it do not shift. -->
 		<Row>
 			<ID>54</ID>
 			<Type>GAMEOPTION_UNIVERSITY_SCIENCE_COST</Type>
@@ -153052,7 +153029,7 @@ Fruitstrike
 			<Description>TXT_KEY_GAME_OPTION_TRADE_ROUTES_END_AFTER_TURN</Description>
 			<Help>TXT_KEY_GAME_OPTION_TRADE_ROUTES_END_AFTER_TURN_HELP</Help>
 			<Default>false</Default>
-			<Visible>true</Visible>
+			<Visible>false</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
@@ -243959,7 +243936,7 @@ Fruitstrike
 			<PolicyType>POLICY_WORKERS_FACULTIES</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>20</YieldMod>
+			<YieldMod>25</YieldMod>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType>
@@ -305268,7 +305245,7 @@ Fruitstrike
 			<Range>0</Range>
 			<BaseSightRange>5</BaseSightRange>
 			<Class>UNITCLASS_AIRSHIP</Class>
-			<CombatClass>UNITCOMBAT_HELICOPTER</CombatClass>
+			<CombatClass>UNITCOMBAT_RECON</CombatClass>
 			<Domain>DOMAIN_HOVER</Domain>
 			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI>
 			<Food>false</Food>
@@ -305289,7 +305266,7 @@ Fruitstrike
 			<Mechanized>false</Mechanized>
 			<Suicide>false</Suicide>
 			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
-			<PrereqTech>TECH_STEAM_POWER</PrereqTech>
+			<PrereqTech>TECH_CHEMISTRY</PrereqTech>
 			<ObsoleteTech>TECH_COMPUTERS</ObsoleteTech>
 			<HurryCostModifier>0</HurryCostModifier>
 			<AdvancedStartCost>60</AdvancedStartCost>
@@ -306061,7 +306038,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_CIV5_INDUSTRIAL_ANTITANKGUN_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_AT_GUN_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_ANTI_TANK_RIFLE</Help>
-			<Combat>33</Combat>
+			<Combat>30</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>400</Cost>
 			<FaithCost>600</FaithCost>
@@ -310192,7 +310169,7 @@ Fruitstrike
 			<Strategy>TXT_KEY_HEAVY_ARTILLERY_STRATEGY</Strategy>
 			<Help>TXT_KEY_HEAVY_ARTILLERY_HELP</Help>
 			<Combat>30</Combat>
-			<RangedCombat>42</RangedCombat>
+			<RangedCombat>40</RangedCombat>
 			<Cost>500</Cost>
 			<FaithCost>900</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
@@ -311162,7 +311139,7 @@ Fruitstrike
 			<Help>TXT_KEY_UNIT_HELP_RECON_CORPS</Help>
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
-			<Cost>400</Cost>
+			<Cost>300</Cost>
 			<PrereqTech>TECH_ARCHAEOLOGY</PrereqTech>
 			<FaithCost>0</FaithCost>
 			<RequiresFaithPurchaseEnabled>false</RequiresFaithPurchaseEnabled>
@@ -322198,8 +322175,7 @@ Fruitstrike
 
 	<!-- Iran (Ruhollah Khomeini). Unique ability Ma'alim fi at-Tariq: Trait_CapitalBuildingYieldModifiers adds +1% Production
 	     and +1% Culture in the capital per building and National Wonder in it (CvCity::GetCapitalBuildingTraitModifier: Cost
-	     or FaithCost above 0, or CountsAsNationalWonder; world wonders and hidden helper buildings don't count), and
-	     Trait_ResourceProductionCostModifiers doubles the Production cost of anything that needs Uranium.
+	     or FaithCost above 0, or CountsAsNationalWonder; world wonders and hidden helper buildings don't count).
 	     Sherkat-e Melli-ye Naft-e replaces the East India Company (row in the main Buildings block): a free Oil Refinery in
 	     every city, a 1-Oil resource in each city (Buildings.ResourceSpawnAllCities), Oil revealed in Iran's territory
 	     before Biology (Buildings.ResourceRevealInBorders). Shahed Drone replaces the Guided Missile, whose class is
@@ -322234,11 +322210,6 @@ Fruitstrike
 		<Column name="Modifier" type="integer"/>
 	</Table>
 	<Trait_ResourceProductionCostModifiers>
-		<Row>
-			<TraitType>TRAIT_IRAN_MAALIM</TraitType>
-			<ResourceType>RESOURCE_URANIUM</ResourceType>
-			<Modifier>100</Modifier>
-		</Row>
 	</Trait_ResourceProductionCostModifiers>
 
 	<Trait_FreePromotionUnitCombats>

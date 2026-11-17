@@ -263,7 +263,7 @@ Notes:
   - Effect: Alternative Energy Build Hydro/Solar/Nuclear Plants at twice the rate. The latter two no longer have a technology requirement; the latter two also each provide an additional +10% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production. Provides a free Uranium Enrichment Plant in the Capital.
 - **(Tier 2) Arsenal of Democracy**
   - Requirements: none
-  - Effect: Arsenal of Democracy +25% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards Air Units, Helicopters; +50% toward Nukes. Air and Helicopter Units recieve +15 Experience.
+  - Effect: Arsenal of Democracy +25% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards Air Units, Helicopters, and Nuclear Missile units. Air and Helicopter Units receive +15 Experience.
 - **(Tier 2) Civil Society**
   - Requirements: none
   - Effect: Civil Society Each specialist yields +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and half <img alt="Unhappiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Malcontent.png" width="16" height="16" /> Unhappiness.

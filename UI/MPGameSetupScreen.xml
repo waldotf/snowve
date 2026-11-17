@@ -164,26 +164,6 @@
                 <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
             </Box>
 
-            <!-- Science cost: City and University are mutually exclusive, one is always checked (GAMEOPTION_UNIVERSITY_SCIENCE_COST) -->
-            <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" >
-              <Stack ID="CityScienceCostStack" Anchor="L,T" Size="463,32" Offset="0,0" StackGrowth="Right">
-                <Box Anchor="L,C"  Size="220,32" Color="255,255,200,0" >
-                  <CheckBox ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" Font="TwCenMT20" Anchor="L,C" TextAnchorSide="Right" TextOffset="40,0" String="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST" ToolTip="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_HELP" IsChecked="1" ID="CityScienceCostCheck" ConsumeMouse="1" />
-                </Box>
-                <!-- Cities that cost nothing (GAMEOPTION_SCIENCE_COST_CITIES) -->
-                <Box Anchor="L,C"  Size="34,24" Color="255,255,200,255" ID="ScienceCostCitiesEditbox">
-                  <Box Anchor="C,C"  Offset="0,0" Size="32,22" Color="0,0,0,255" >
-                    <EditBox Size="30,18" Anchor="L,C" ID="ScienceCostCitiesEdit" Font="TwCenMT14" NumberInput="1" MaxLength="2" CallOnChar="1" />
-                  </Box>
-                  <Label  Anchor="R,C"  AnchorSide="O,I" Offset="5,0" String="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_UNITS" Font="TwCenMT20" />
-                </Box>
-              </Stack>
-            </Box>
-
-            <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" >
-              <CheckBox ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" Font="TwCenMT20" Anchor="L,C" TextAnchorSide="Right" TextOffset="40,0" String="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST" ToolTip="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_HELP" IsChecked="0" ID="UniversityScienceCostCheck" ConsumeMouse="1" />
-            </Box>
-
             <!-- Rules checkboxes, and any option no category lists -->
             <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="GameOptionsStack" />
 

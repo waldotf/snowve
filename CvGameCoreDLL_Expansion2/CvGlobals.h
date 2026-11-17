@@ -6364,35 +6364,18 @@ public:
 	{
 		return m_iGREAT_GENERALS_THRESHOLD_INCREASE;
 	}
-	// City science cost: Science every city loses for each city in the empire beyond the free cities (snowve)
-	inline int getSCIENCE_PENALTY_PER_EXTRA_CITY()
-	{
-		return m_iSCIENCE_PENALTY_PER_EXTRA_CITY;
-	}
 	// Trade route length in turns on Quick speed (snowve; CvGameTrade::GetTradeRouteDurationTurns scales it)
 	inline int getTRADE_ROUTE_DURATION_QUICK()
 	{
 		return m_iTRADE_ROUTE_DURATION_QUICK;
 	}
-	// City science cost: default for the lobby's free cities, when a game never set them (snowve)
-	inline int getSCIENCE_PENALTY_FREE_CITIES()
-	{
-		return m_iSCIENCE_PENALTY_FREE_CITIES;
-	}
-	// University science cost: percent of its Science modifier a University-class building loses per city (snowve)
+	// Trade route length on Quick for a route sent in eEra: TRADE_ROUTE_DURATION_QUICK_<era Type>, else the above (snowve)
+	int getTradeRouteDurationQuickForEra(EraTypes eEra);
+	// Percent of its Science a city with a University-class building loses per city in the empire (snowve,
+	// CvCity::GetEmpireSizeYieldPenalty)
 	inline int getUNIVERSITY_SCIENCE_PENALTY_PER_CITY()
 	{
 		return m_iUNIVERSITY_SCIENCE_PENALTY_PER_CITY;
-	}
-	// City science cost: a University-class building gives this percent Science minus the free cities (snowve)
-	inline int getUNIVERSITY_SCIENCE_MODIFIER_BASE()
-	{
-		return m_iUNIVERSITY_SCIENCE_MODIFIER_BASE;
-	}
-	// University science cost: a University-class building's percent Science before its per-city loss (snowve)
-	inline int getUNIVERSITY_COST_SCIENCE_MODIFIER()
-	{
-		return m_iUNIVERSITY_COST_SCIENCE_MODIFIER;
 	}
 	inline int getGREAT_GENERALS_THRESHOLD_INCREASE_TEAM()
 	{
@@ -9095,12 +9078,8 @@ protected:
 	int m_iBARBARIAN_MAX_XP_VALUE;
 	int m_iCOMBAT_EXPERIENCE_IN_BORDERS_PERCENT;
 	int m_iGREAT_GENERALS_THRESHOLD_INCREASE;
-	int m_iSCIENCE_PENALTY_PER_EXTRA_CITY;
-	int m_iSCIENCE_PENALTY_FREE_CITIES;
 	int m_iTRADE_ROUTE_DURATION_QUICK;
 	int m_iUNIVERSITY_SCIENCE_PENALTY_PER_CITY;
-	int m_iUNIVERSITY_SCIENCE_MODIFIER_BASE;
-	int m_iUNIVERSITY_COST_SCIENCE_MODIFIER;
 	int m_iGREAT_GENERALS_THRESHOLD_INCREASE_TEAM;
 	int m_iGREAT_GENERALS_THRESHOLD;
 	int m_iUNIT_DEATH_XP_GREAT_GENERAL_LOSS;
