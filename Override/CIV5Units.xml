@@ -48932,7 +48932,7 @@
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_ALTHING</BuildingClass> 
-			<ArtDefineTag>PETRA</ArtDefineTag> 
+			<ArtDefineTag>SKIRM_WONDER_ALTHING</ArtDefineTag>
 			<NearbyTerrainRequired>TERRAIN_TUNDRA</NearbyTerrainRequired> 
 			<MaxStartEra>ERA_MEDIEVAL</MaxStartEra> 
 			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
@@ -50660,7 +50660,7 @@
 			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech> 
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<GreatPeopleRateChange>1</GreatPeopleRateChange> 
-			<ArtDefineTag>THE HANGING GARDENS</ArtDefineTag>
+			<ArtDefineTag>SKIRM_WONDER_HUEY_TEOCALLI</ArtDefineTag>
 			<DisplayPosition>2</DisplayPosition> 
 			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashImage>WonderConceptHangingGardens.dds</WonderSplashImage> 
@@ -50732,7 +50732,7 @@
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_TINTAGEL</BuildingClass> 
-			<ArtDefineTag>PORCELAIN TOWER</ArtDefineTag> 
+			<ArtDefineTag>SKIRM_WONDER_TINTAGEL_CASTLE</ArtDefineTag>
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra> 
 			<PrereqTech>TECH_METALLURGY</PrereqTech> 
 			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType> 
@@ -50755,7 +50755,7 @@
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_NINE_GARRISONS</BuildingClass> 
-			<ArtDefineTag>PORCELAIN TOWER</ArtDefineTag> 
+			<ArtDefineTag>SKIRM_WONDER_NINE_GARRISONS</ArtDefineTag>
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra> 
 			<PrereqTech>TECH_GUNPOWDER</PrereqTech> 
 			<PolicyBranchType>POLICY_BRANCH_AESTHETICS</PolicyBranchType> 
@@ -50780,7 +50780,7 @@
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_APPIAN</BuildingClass> 
-			<ArtDefineTag>PORCELAIN TOWER</ArtDefineTag> 
+			<ArtDefineTag>SKIRM_WONDER_VIA_APPIA</ArtDefineTag>
 			<NumTradeRouteBonus>1</NumTradeRouteBonus>
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra> 
 			<PrereqTech>TECH_MATHEMATICS</PrereqTech> 
