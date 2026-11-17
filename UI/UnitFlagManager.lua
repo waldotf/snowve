@@ -14,6 +14,8 @@
 --   pale red    moved, has moves left (and its attack, if it can attack)
 --   pale purple attacked this turn, has moves left (Blitz, moves after attack, ranged units)
 --   grey        no moves left; the flag is also dimmed (base 0.45, EUI 0.5), as before
+-- Civilians (no melee or ranged strength, not air: Settlers, Workers, Great People, religious and trade units) keep
+-- the civ color rim; they still dim when out of moves.
 -- Pale on purpose, so the rim reads as a state and not as another civ's color. Other teams' flags keep the civ
 -- color. Worked out again on every dim event (the DLL sends one whenever a unit's moves change,
 -- CvUnit::setMoves), at turn start and on SerialEventUnitInfoDirty. "Attacked" needs
@@ -70,9 +72,15 @@ local SNOWVE_RIM_MOVED    = Vector4( 1.00, 0.65, 0.65, 1 ); -- moved, has moves 
 local SNOWVE_RIM_ATTACKED = Vector4( 0.82, 0.68, 1.00, 1 ); -- attacked, has moves left: pale purple
 local SNOWVE_RIM_SPENT    = Vector4( 0.55, 0.55, 0.55, 1 ); -- no moves left
 
--- Snowve: the rim color and a key for it, or nil for another team's unit (its rim keeps the civ color).
+-- Snowve: civilians keep the civ color rim (see the file header). Air units without melee strength (missiles) count
+-- as military.
+local function SnowveIsCivilian( pUnit )
+    return not pUnit:IsCombatUnit() and not pUnit:IsRanged() and pUnit:GetDomainType() ~= DomainTypes.DOMAIN_AIR;
+end
+
+-- Snowve: the rim color and a key for it, or nil for another team's unit or a civilian (its rim keeps the civ color).
 local function SnowveRimColor( pUnit )
-    if( pUnit == nil or pUnit:IsDead() or pUnit:GetTeam() ~= Game.GetActiveTeam() ) then
+    if( pUnit == nil or pUnit:IsDead() or pUnit:GetTeam() ~= Game.GetActiveTeam() or SnowveIsCivilian( pUnit ) ) then
         return nil;
     elseif( pUnit:MovesLeft() <= 0 ) then
         return SNOWVE_RIM_SPENT, "spent";
@@ -1984,9 +1992,15 @@ local SNOWVE_RIM_MOVED    = Color( 1.00, 0.65, 0.65, 1 ) -- moved, has moves lef
 local SNOWVE_RIM_ATTACKED = Color( 0.82, 0.68, 1.00, 1 ) -- attacked, has moves left: pale purple
 local SNOWVE_RIM_SPENT    = Color( 0.55, 0.55, 0.55, 1 ) -- no moves left
 
--- Snowve: the rim color, or nil for another team's unit (its rim keeps the civ color).
+-- Snowve: civilians keep the civ color rim (see the file header). Air units without melee strength (missiles) count
+-- as military.
+local function SnowveIsCivilian( unit )
+	return not unit:IsCombatUnit() and not unit:IsRanged() and unit:GetDomainType() ~= DomainTypes.DOMAIN_AIR
+end
+
+-- Snowve: the rim color, or nil for another team's unit or a civilian (its rim keeps the civ color).
 local function SnowveRimColor( unit )
-	if not unit or unit:IsDead() or unit:GetTeam() ~= Game.GetActiveTeam() then
+	if not unit or unit:IsDead() or unit:GetTeam() ~= Game.GetActiveTeam() or SnowveIsCivilian( unit ) then
 		return nil
 	elseif unit:MovesLeft() <= 0 then
 		return SNOWVE_RIM_SPENT
