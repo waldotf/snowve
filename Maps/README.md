@@ -62,6 +62,13 @@ differences: the map names, Hoi's "script loaded" log lines, the `__CustomInit`
 hook that sets 11.1.0's two `Create` fields (Hoi and Ocean WvE), and a nil check 11.1.0 added to
 `GetShuffledCopyOfTable` (v10.5 raised an error there instead).
 
+Since then the map descriptions were rewritten, and Weevee Map (Hoi) got two
+Snowve options, Min Unique Luxuries and Min Triplicate Luxuries
+(`ApplyLuxMinimumOptions`): each replaces that luxury tier's target (the number
+of luxury types each side has at least 1, or at least 3, copies of) with the
+chosen number. On Default they change nothing, and the target rolls always run,
+so the map's other random choices don't depend on them.
+
 Not carried over: v10.5's and 11.1.0's non-W8 `AssignStartingPlotsW` and
 `MapGeneratorW` (no map included them).
 
@@ -85,7 +92,10 @@ Updating Hoi from upstream
    change too.
 3. Replace `Weevee Map (Hoi).lua` with the new map script and redo its edits:
    the `include` lines (`Snowve*W` names, `SnowveWeeveeHoiW` last), `Name` in
-   `GetMapScriptInfo`, the two "script loaded" lines, and the header note.
+   `GetMapScriptInfo`, the `Description`, the two "script loaded" lines, the
+   header note, and the two luxury options (`OPT_LUX_MIN_*`, their entries in
+   `CustomOptions`, `ApplyLuxMinimumOptions` and its call in
+   `ResolveLuxTargets`).
 4. Update the version in the table above and in the script's header note.
 5. If the repo's `oceanwve` script changed, redo Ocean WvE the same way (its
    `include` lines, `Name` and header note).
