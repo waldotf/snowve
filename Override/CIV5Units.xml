@@ -154380,6 +154380,19 @@ Fruitstrike
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<!-- Lobby only, read by UI/SnowveDrafter.lua: the civ drafter panel beside the staging room's player list, and each
+		     player's draft picks first in their civ pulldown. On by default. Multiplayer only (the drafter is off in hot
+		     seat). Not a prefix of another option's name, and no SNOWVEDRAFT_* name (the draft) starts with it. -->
+		<Row>
+			<ID>58</ID>
+			<Type>GAMEOPTION_SNOWVE_DRAFTER</Type>
+			<Description>TXT_KEY_GAME_OPTION_SNOWVE_DRAFTER</Description>
+			<Help>TXT_KEY_GAME_OPTION_SNOWVE_DRAFTER_HELP</Help>
+			<Default>true</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>false</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">

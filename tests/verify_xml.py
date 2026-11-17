@@ -709,6 +709,84 @@ def check_omitted_true_booleans(files, ctx):
     return issues
 
 
+DRAFT_CIVS_LUA = os.path.join(REPO_ROOT, "UI", "SnowveDraftCivs.lua")
+DRAFT_TIERS = ("S", "A", "B", "C", "D")
+DRAFT_LINE_RE = re.compile(r'Type\s*=\s*"(\w+)"\s*,\s*Tier\s*=\s*"(\w*)"\s*,\s*Rating\s*=\s*([0-9.]+)')
+
+
+def playable_civs(ctx):
+    """{civilization type: (path, row element)} of the playable civs the parsed XML leaves, applying
+    Civilizations <Row>s, <Update>s of Playable and <Delete>s in file order. A row without Playable
+    counts as playable."""
+    civs = {}
+    for path in sorted(ctx.roots):
+        root = ctx.roots.get(path)
+        if root is None:
+            continue
+        for block in root:
+            if local_tag(block) != "Civilizations":
+                continue
+            for item in block:
+                tag = local_tag(item)
+                if tag == "Row":
+                    civ_type = child_text(item, "Type")
+                    if civ_type:
+                        playable = (child_text(item, "Playable") or "true").strip().lower() not in ("false", "0")
+                        civs[civ_type] = (path, item, playable)
+                elif tag in ("Update", "Delete"):
+                    where = item.find("Where") if tag == "Update" else item
+                    civ_type = where.get("Type") if where is not None else None
+                    if civ_type is None or civ_type not in civs:
+                        continue
+                    if tag == "Delete":
+                        del civs[civ_type]
+                        continue
+                    values = item.find("Set")
+                    if values is not None and values.get("Playable") is not None:
+                        p, row, _ = civs[civ_type]
+                        civs[civ_type] = (p, row, values.get("Playable").strip().lower() not in ("false", "0"))
+    return {t: (p, row) for t, (p, row, playable) in civs.items() if playable}
+
+
+def check_draft_civs(files, ctx, lua_path=None):
+    """The lobby's civ drafter (UI/SnowveDrafter.lua) draws from UI/SnowveDraftCivs.lua, a hand-kept
+    tier (S-D) and rating for every playable civ. A civ missing from it is never drafted, so a new civ
+    must get a line (ask the author for its tier and rating); a line for a civ that is gone or not
+    playable, a repeated civ, or a tier or rating out of range is a FAIL too. Runs on every invocation,
+    whatever files were named: the list and the civs live in different files."""
+    lua_path = lua_path or DRAFT_CIVS_LUA
+    issues = []
+    try:
+        with open(lua_path, encoding="utf-8") as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return [Issue("FAIL", lua_path, None, "drafter civ list missing")]
+    playable = playable_civs(ctx)
+    listed = {}
+    for number, line in enumerate(lines, 1):
+        match = DRAFT_LINE_RE.search(line.split("--", 1)[0])
+        if not match:
+            continue
+        civ_type, tier, rating = match.group(1), match.group(2), float(match.group(3))
+        if civ_type in listed:
+            issues.append(Issue("FAIL", lua_path, number, "%s is listed twice (also line %d)" % (civ_type, listed[civ_type])))
+        listed[civ_type] = number
+        if civ_type not in playable:
+            issues.append(Issue("FAIL", lua_path, number, "%s is not a playable civilization in the XML" % civ_type))
+        if tier not in DRAFT_TIERS:
+            issues.append(Issue("FAIL", lua_path, number, "%s has tier %r, not one of %s" % (civ_type, tier, "/".join(DRAFT_TIERS))))
+        if not 0 < rating <= 10:
+            issues.append(Issue("FAIL", lua_path, number, "%s has rating %s" % (civ_type, match.group(3))))
+    for civ_type, (path, row) in sorted(playable.items()):
+        if civ_type not in listed:
+            issues.append(Issue(
+                "FAIL", path, line_of(row),
+                "playable %s has no line in UI/SnowveDraftCivs.lua, so the lobby drafter never offers it -- "
+                "ask the author for its tier and rating and add it" % civ_type,
+            ))
+    return issues
+
+
 CHECKS = [
     check_well_formed,
     check_row_nesting,
@@ -720,6 +798,7 @@ CHECKS = [
     check_line_endings,
     check_duplicate_ids,
     check_omitted_true_booleans,
+    check_draft_civs,
 ]
 
 
@@ -761,6 +840,27 @@ def self_test():
         good = fired == should_fire
         ok = ok and good
         print("%-4s %s on %s fixture" % ("ok" if good else "FAIL", name, "bad" if should_fire else "good"))
+    # check_draft_civs: a playable civ with no line in the drafter list, and one with its line
+    civ_xml = ('<?xml version="1.0" encoding="utf-8"?>\r\n<GameData>\r\n<Civilizations>\r\n'
+               '<Row><Type>CIVILIZATION_A</Type><Playable>true</Playable></Row>\r\n'
+               '<Row><Type>CIVILIZATION_HIDDEN</Type><Playable>false</Playable></Row>\r\n'
+               '</Civilizations>\r\n</GameData>\r\n')
+    for should_fire, lua in ((True, 'SnowveDraftCivs = {\r\n};\r\n'),
+                             (True, 'SnowveDraftCivs = {\r\n\t{ Type = "CIVILIZATION_A", Tier = "S", Rating = 4.00 },\r\n'
+                                    '\t{ Type = "CIVILIZATION_HIDDEN", Tier = "D", Rating = 1.00 },\r\n};\r\n'),
+                             (False, 'SnowveDraftCivs = {\r\n\t{ Type = "CIVILIZATION_A", Tier = "S", Rating = 4.00 },\t-- A\r\n};\r\n')):
+        tmp = tempfile.mkdtemp()
+        os.mkdir(os.path.join(tmp, "Override"))
+        path = os.path.join(tmp, "Override", "fixture.xml")
+        lua_path = os.path.join(tmp, "SnowveDraftCivs.lua")
+        with open(path, "wb") as f:
+            f.write(civ_xml.encode("utf-8"))
+        with open(lua_path, "wb") as f:
+            f.write(lua.encode("utf-8"))
+        fired = any(i.level == "FAIL" for i in check_draft_civs([path], build_context([path]), lua_path))
+        good = fired == should_fire
+        ok = ok and good
+        print("%-4s %s on %s fixture" % ("ok" if good else "FAIL", "check_draft_civs", "bad" if should_fire else "good"))
     print("self-test passed" if ok else "self-test FAILED")
     return 0 if ok else 1
 

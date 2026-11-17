@@ -8,6 +8,7 @@ include( "UniqueBonuses" );
 include( "MPGameOptions" );
 include( "TurnStatusBehavior" ); -- for turn status button behavior
 include( "SnowvePatchCheck" ); -- Snowve: lobby patch check, see the file header
+include( "SnowveDrafter" ); -- Snowve: civ drafter panel, see the file header
 
 -------------------------------------------------
 -- Globals
@@ -319,6 +320,9 @@ end
 -------------------------------------------------
 -------------------------------------------------
 function CivSelected( selectionIndex, civID )
+	if( civID == CIV_PULLDOWN_HEADING ) then
+		return;	-- Snowve: a section heading of the civ pulldown (PopulateCivPulldown)
+	end
 	local playerID = GetPlayerIDBySelectionIndex(selectionIndex);
 	if( playerID >= 0 ) then
 		PreGame.SetCivilization( playerID, civID );
@@ -991,7 +995,8 @@ function UpdateLocalPlayer( playerInfo )
 	Controls.HandicapPulldown:SetHide( bCantChangeCiv );
   Controls.HostIcon:SetHide( Matchmaking.GetLocalID() ~= m_HostID );
 	---------------------------------------------------------
-	
+
+	SnowveDraft_UpdateLocalPlayer();	-- Snowve: draft picks first in the civ pulldown
 end
 
 
@@ -1015,6 +1020,7 @@ Controls.HotJoinCancelButton:RegisterCallback( Mouse.eLClick, BackButtonClick );
 function HandleExitRequest()
 	
 	StopCountdown(); -- Make sure there is no countdown going.
+	SnowveDraft_OnExit(); -- Snowve: the next lobby this player hosts gets a new draft
 	
 	local isHost = Matchmaking.IsHost();
 	Matchmaking.LeaveMultiplayerGame();
@@ -1102,6 +1108,7 @@ Events.MultiplayerGameHostMigration.Add( OnHostMigration );
 ----------------------------------------------------------------
 function UpdateDisplay()
 	if( ContextPtr:IsHidden() == false ) then
+		SnowveDraft_Refresh();	-- Snowve: the host drafts first, so the civ pulldowns below see the draft
 		UpdateOptions();
 		RefreshPlayerList();
 		DoCheckTeams();
@@ -1390,6 +1397,7 @@ function ShowHideHandler( bIsHide, bIsInit )
 		StopCountdown(); -- Make sure the countdown is stopped if we're toggling the hide status of the screen.
 			
 		AdjustScreenSize();
+		SnowveDraft_OnShow();
 	
 		ValidateCivSelections();
    		BuildSlots();		-- Populate the civs for the slots.  This can change so it must be done every time.
@@ -1583,22 +1591,25 @@ end
 
 
 -------------------------------------------------
+-- Snowve: with draft picks (SnowveDrafter.lua, civilization IDs), they come first, in green under a
+-- green "Your Draft Picks", and every other civ under "Other Civilizations" (not green), as the Map
+-- Type list (AddSnowveMapHeading). A heading is a disabled entry with civ ID CIV_PULLDOWN_HEADING.
 -------------------------------------------------
-function PopulateCivPulldown( pullDown, playerID )
+CIV_PULLDOWN_HEADING = -100;
 
-    local controlTable = {};
+local function AddCivPulldownHeading( pullDown, textKey, bGreen )
+	local controlTable = {};
+	pullDown:BuildEntry( "InstanceOne", controlTable );
+	controlTable.Button:SetVoids( -1, CIV_PULLDOWN_HEADING );
+	local text = Locale.ConvertTextKey( textKey );
+	controlTable.Button:SetText( bGreen and ( "[COLOR_POSITIVE_TEXT]" .. text .. "[ENDCOLOR]" ) or text );
+	controlTable.Button:SetToolTipString( "" );
+	controlTable.Button:SetDisabled( true );
+end
+
+function PopulateCivPulldown( pullDown, playerID, picks )
 
 	pullDown:ClearEntries();
-
-    ------------------------------------------------------------------------------------------------
-    -- set up the random slot
-    ------------------------------------------------------------------------------------------------
-    pullDown:BuildEntry( "InstanceOne", controlTable );
-    controlTable.Button:SetVoids( playerID, -1 );
-
-    controlTable.Button:SetText( Locale.Lookup( "TXT_KEY_RANDOM_LEADER" ) );
-    controlTable.Button:SetToolTipString( Locale.Lookup( "TXT_KEY_RANDOM_LEADER_HELP" ) );
-
 
 	local civEntries = {};
 	for row in DB.Query([[SELECT 
@@ -1620,13 +1631,12 @@ function PopulateCivPulldown( pullDown, playerID )
 	
 	table.sort(civEntries, function(a,b) return Locale.Compare(a.Title, b.Title) == -1; end);
 
-	for i,v in ipairs(civEntries) do
-		
+	local function AddCivEntry( v, bPick )
 		local controlTable = {};
         pullDown:BuildEntry( "InstanceOne", controlTable );
         
         controlTable.Button:SetVoids( playerID, v.ID );
-        controlTable.Button:SetText(v.Title);
+        controlTable.Button:SetText( bPick and ( "[COLOR_POSITIVE_TEXT]" .. v.Title .. "[ENDCOLOR]" ) or v.Title );
         
         local bw,bh = (controlTable.Button:GetSizeVal() - 20);
         
@@ -1634,6 +1644,36 @@ function PopulateCivPulldown( pullDown, playerID )
         textControl:SetTruncateWidth(bw);
         
         controlTable.Button:SetToolTipString(v.Description);
+	end
+
+	local isPick = {};
+	if( picks ~= nil and #picks > 0 ) then
+		for _, civID in ipairs( picks ) do
+			isPick[ civID ] = true;
+		end
+		AddCivPulldownHeading( pullDown, "TXT_KEY_SNOWVE_DRAFT_PICKS_HEADING", true );
+		for i,v in ipairs(civEntries) do
+			if( isPick[ v.ID ] ) then
+				AddCivEntry( v, true );
+			end
+		end
+		AddCivPulldownHeading( pullDown, "TXT_KEY_SNOWVE_DRAFT_OTHER_CIVS_HEADING", false );
+	end
+
+    ------------------------------------------------------------------------------------------------
+    -- set up the random slot
+    ------------------------------------------------------------------------------------------------
+    local controlTable = {};
+    pullDown:BuildEntry( "InstanceOne", controlTable );
+    controlTable.Button:SetVoids( playerID, -1 );
+
+    controlTable.Button:SetText( Locale.Lookup( "TXT_KEY_RANDOM_LEADER" ) );
+    controlTable.Button:SetToolTipString( Locale.Lookup( "TXT_KEY_RANDOM_LEADER_HELP" ) );
+
+	for i,v in ipairs(civEntries) do
+		if( not isPick[ v.ID ] ) then
+			AddCivEntry( v, false );
+		end
 	end
 
     pullDown:CalculateInternals();
@@ -1966,6 +2006,7 @@ function BuildSlots()
 
 	-- Setup Local Slot
 	PopulateCivPulldown( Controls.CivPulldown, 0 );
+	SnowveDraft_LocalCivPulldownBuilt();
 	PopulateTeamPulldown( Controls.TeamPulldown, 0 );
 	PopulateHandicapPulldown( Controls.HandicapPulldown, 0 );
 end
@@ -2019,6 +2060,8 @@ function AdjustScreenSize()
     Controls.GameOptionsSummary:CalculateInternalSize();
     
     Controls.VerticalTrim:SetSizeY( screenY - TOP_COMPENSATION - BOTTOM_COMPENSATION - TOP_FRAME );
+
+    SnowveDraft_Layout();
 end
 
 

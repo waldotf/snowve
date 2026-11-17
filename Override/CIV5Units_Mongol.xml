@@ -529,6 +529,91 @@
 			not reported (older DLL)
 		</Text>
 	</Row>
+	<!-- Civ drafter (UI/SnowveDrafter.lua, included by UI/StagingRoom.lua; game option GAMEOPTION_SNOWVE_DRAFTER, on by
+	     default), always mirrored. The seats are paired (the n-th player of each team,
+	     or slots 1 &amp; 2, 3 &amp; 4... without two teams) and each pair gets the same civs, drawn by the host by rating
+	     (the default: the civs closest to a target rating, 4 more than needed, shuffled) or by tier, 1 to 10 per pair.
+	     A new lobby starts by rating with a random rating and tier and 3 picks; any change, Random or Reroll drafts
+	     every pair again, for everyone. Each player's picks lead their civ pulldown in green; any civ can still be
+	     picked. Tiers and ratings: UI/SnowveDraftCivs.lua, maintained by hand. -->
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_TITLE">
+		<Text>Civ Drafter</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_METHOD">
+		<Text>Method</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_BY_RATING">
+		<Text>By Rating</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_BY_RATING_TT">
+		<Text>Every pair draws civs clustered around a target power rating.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_BY_TIER">
+		<Text>By Tier</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_BY_TIER_TT">
+		<Text>Every pair draws civs from a single tier.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_RATING">
+		<Text>Rating</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_RATING_TT">
+		<Text>Picks are drawn from the {1_Num} civs closest to this rating.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_TIER">
+		<Text>Tier</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_TIER_ENTRY">
+		<Text>Tier {1_Tier} ({2_Num} civs)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_PICKS">
+		<Text>Picks</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_PICKS_ENTRY">
+		<Text>{1_Num} per player</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_RANDOM">
+		<Text>Random</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_RANDOM_RATING_TT">
+		<Text>Another rating at random, and a new draft.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_RANDOM_TIER_TT">
+		<Text>Another tier at random, and a new draft.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_REROLL">
+		<Text>Reroll</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_REROLL_TT">
+		<Text>Draft every pair again with these settings.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_PAIR">
+		<Text>Pair {1_Num}: {2_Player} &amp; {3_Player}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_NOBODY">
+		<Text>nobody</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_CIV_TT">
+		<Text>{1_Civ}: tier {2_Tier}, rating {3_Rating}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_RESULTS">
+		<Text>Draft Results</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_WAITING">
+		<Text>Waiting for the host's draft...</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_TIER_TOO_SMALL">
+		<Text>Tier {1_Tier} has only {2_Num} civs, and this draft needs {3_Num}. Lower the picks or draft by rating.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_YOUR_PICKS">
+		<Text>Your draft picks: {1_Civs}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_PICKS_HEADING">
+		<Text>Your Draft Picks</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_OTHER_CIVS_HEADING">
+		<Text>Other Civilizations</Text>
+	</Row>
 	<!-- City spot marks (UI/SnowveSettlePlans.lua): G on the tile under the mouse cycles its mark: a city spot for you,
 	     then for each teammate, then none; G on a mark a teammate set clears it. Teammates see a gold outline and the target's civ symbol, with the setter's
 	     symbol small in the corner when someone else set it. Holding G and dragging draws an arrow in the player's color;
@@ -5106,6 +5191,12 @@
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_DEALS_END_AFTER_TURN_HELP">
 			<Text>Deals end after turn processing instead of before: cities keep the traded luxuries through the last turn, and you have the whole turn to replace the deal.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_DRAFTER">
+			<Text>Civ Drafter</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_DRAFTER_HELP">
+			<Text>Shows the Civ Drafter beside the player list: players are paired up (the first player of each team, then the second...), and both players of a pair get the same civs, listed first in their civ choice. The host draws the civs by rating or by tier and sets how many each pair gets. Players can still pick any civ.</Text>
 		</Row>
 	<!-- --> 
 

@@ -83,6 +83,8 @@ These three files tell players what is in the game: each civilization's leader, 
 
 - Word the effect like the in-game text (the help text in `Override/CIV5Units_Mongol.xml`), converted to the file's style: `[ICON_*]` tags become the `<img alt="...">` tags the file already uses, other markup (`[COLOR_*]`, `[NEWLINE]`) is removed.
 - Keep each file's layout. Civilizations: alphabetical, each with a Table of Contents link (GitHub anchor), and `(Replaces: X)` on unique units, buildings and improvements. Policies: under the branch, with the `(POLICY_X)` type and, for tenets, `(Tier N)` from `Level`. Religion: under its kind (Pantheon, Follower, Founder, Enhancer, Reformation), heading `#### **Name** (BELIEF_X)`; follower buildings list the Faith cost on Quick speed as the game shows it (`FaithCost` * 67 / 100, rounded down to a multiple of 10).
+- A civilization added or rebalanced also needs its drafter tier and rating: ask the author, and update its line in
+  `UI/SnowveDraftCivs.lua` (see "Civ drafter" below).
 - Don't put build notes ("needs the DLL rebuilt", "CI builds it") in these files: they are easy to forget and go stale. That belongs in the commit message.
 - To re-audit: after the game has loaded the mod once, the cache folder (`Documents/My Games/Sid Meier's Civilization 5/cache`) holds `Civ5DebugDatabase.db` (all tables as the game sees them) and `Localization-Merged.db` (texts, table `LocalizedText`). Compare the docs against those, and against the repo for anything changed since the last game start.
 
@@ -179,7 +181,8 @@ this repo is edited from environments that cannot run the game or a C++ compiler
   prefix does not match its table's convention, missing notnull fields, and localization
   rows with no Tag or Text, and two rows of a table landing on the same `ID` once ID-less
   rows are auto-numbered (the game then loads nothing), and an `Override/` row leaving out a
-  boolean that defaults to true (stored as false). `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
+  boolean that defaults to true (stored as false), and a playable civ with no tier and rating in
+  `UI/SnowveDraftCivs.lua` (the lobby drafter's list) or a line there for no playable civ. `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
   `sh tests/install-hooks.sh` after a fresh checkout or after editing the hook scripts.
   Note the hook parses all 900+ XML files, so a commit touching no XML is faster with
   `--no-verify`.
@@ -599,6 +602,41 @@ so there are no AI turns and no new autosaves overwriting the real saves after a
 once a human takes a civ back. Not saved; every client works it out from the slots. Messages
 `TXT_KEY_SNOWVE_NO_HUMANS_PAUSE` / `_RESUME` (`Override/CIV5Units_Mongol.xml`). Pitboss keeps disconnected civs
 human, so it is unaffected; AI autoplay and autorun skip the check.
+
+## Civ drafter (UI/SnowveDrafter.lua, UI/SnowveDraftCivs.lua)
+
+A civ drafter in the staging room, always mirrored: the seats are paired and both players of a pair get the same
+civs. Panel left of the lobby (`SnowveDraftPanel` in
+`UI/StagingRoom.xml`, placed by `SnowveDraft_Layout`, flush with the screen edge when there is no room). Lobby option
+"Civ Drafter" (`GAMEOPTION_SNOWVE_DRAFTER`, GameOptions ID 58, on by default, multiplayer only).
+
+- **Pairs:** with the players in exactly two teams, the n-th player of each team (slot order); otherwise slots
+  1 & 2, 3 & 4... of the seats (taken, AI, open). Count = half the seats rounded up (at least the bigger team, at most
+  11), so joining players don't change it.
+- **Settings (host):** By Rating (default) or By Tier; rating slider (applied on release) or tier pulldown, each with
+  a Random button (another value, never the same); picks 1-10 (default 3); Reroll. A new lobby gets a random rating (a
+  civ's) and tier. Any change drafts every pair again; opening slots drafts only the new pairs.
+  By rating: the pairs * picks + 4 civs closest to the target, shuffled (ties: the civ listed first). By tier with too few
+  civs in the tier: no draft, the panel says why.
+- **Sync:** only the host draws. Settings and draft are PreGame game options without rows (`SNOWVEDRAFT_MODE`,
+  `_RATING`, `_TIER`, `_PICKS`, and `SNOWVEDRAFT_PppCcc` = position in `SnowveDraftCivs`), sent with
+  `SendGameOptionChanged`; everyone redraws from them in `UpdateDisplay`. A player who becomes host keeps the draft;
+  `HandleExitRequest` makes the next hosted lobby a new one. Names fixed-width: CvPreGame matches option names with
+  strncmp, so none may be a prefix of another.
+- **Pair list:** under a "Draft Results" heading (a warning above it only when the tier is too small or the host's
+  draft hasn't arrived), a header per pair (its two players, the local player's in green), then one row per civ: its icon
+  (`IconHookup`, 32px; every civ atlas has that size) and name, with tier and rating on hover. Labels report a few
+  pixels less than they draw, so the rows have a fixed height and the stacks padding.
+- **Civ pulldown:** the local player's picks first, green, under a green "Your Draft Picks", then a plain "Other
+  Civilizations" with
+  Random and the rest (`PopulateCivPulldown`; headings are disabled entries with civ ID `CIV_PULLDOWN_HEADING`, which
+  `CivSelected` ignores). Advisory: any civ can still be picked and readied with. AIs and observers get no picks.
+- Off in hot seat, loaded games and hot joins.
+- **Tiers and ratings:** `UI/SnowveDraftCivs.lua`, maintained by hand in this repo (no outside tier list is
+  followed): one line per playable civ, `Tier` S to D and `Rating` about 1 to 5, sorted by tier then rating.
+  `tests/verify_xml.py` (`check_draft_civs`) fails while a playable civ has no line, or a line names no playable civ.
+- **Adding or editing a civ: ask the author for its drafter tier and rating** (or whether they should change)
+  before committing, and change its line in `UI/SnowveDraftCivs.lua` in the same commit.
 
 ## Lobby patch check (UI/SnowvePatchCheck.lua, CvDllDatabaseUtility.cpp)
 
