@@ -48923,9 +48923,9 @@
 		<Row> 
 			<Type>BUILDING_ALTHING</Type> 
 			<Description>TXT_KEY_BUILDING_ALTHING</Description> 
-			<Civilopedia>TXT_KEY_WONDER_PETRA_DESC</Civilopedia> 
+			<Civilopedia>TXT_KEY_WONDER_ALTHING_TEXT</Civilopedia> 
 			<Help>TXT_KEY_WONDER_ALTHING_HELP</Help> 
-			<Quote>TXT_KEY_WONDER_PETRA_QUOTE</Quote> 
+			<Quote>TXT_KEY_WONDER_ALTHING_QUOTE</Quote> 
 			<NukeImmune>true</NukeImmune> 
 			<Cost>275</Cost> 
 			<HurryCostModifier>-1</HurryCostModifier> 
@@ -48941,7 +48941,6 @@
 			<DisplayPosition>2</DisplayPosition> 
 			<PortraitIndex>3</PortraitIndex> 
 			<WonderSplashImage>WonderConceptPetra.dds</WonderSplashImage> 
-			<WonderSplashAudio>AS2D_WONDER_SPEECH_PETRA</WonderSplashAudio> 
 			<IconAtlas>LEKMOD_NONCIV_ATLAS</IconAtlas> 
 		</Row>
 		<Row> 
@@ -50647,7 +50646,7 @@
 			<Type>BUILDING_LAKE_WONDER</Type> 
 			<BuildingClass>BUILDINGCLASS_LAKE_WONDER</BuildingClass> 
 			<Description>TXT_KEY_BUILDING_LAKE_WONDER</Description>
-			<Civilopedia>TXT_KEY_BUILDING_LAKE_WONDER</Civilopedia> 
+			<Civilopedia>TXT_KEY_WONDER_LAKE_TEXT</Civilopedia> 
 			<Help>TXT_KEY_WONDER_LAKE_HELP</Help>
 			<Quote>TXT_KEY_WONDER_LAKE_QUOTE</Quote> 
 			<FreshWater>true</FreshWater> 
@@ -50724,8 +50723,9 @@
 		<Row> 
 			<Type>BUILDING_TINTAGEL</Type> 
 			<Description>TXT_KEY_BUILDING_TINTAGEL</Description> 
+			<Civilopedia>TXT_KEY_WONDER_TINTAGEL_TEXT</Civilopedia> 
 			<Help>TXT_KEY_WONDER_TINTAGEL_HELP</Help> 
-			<Quote>TXT_KEY_WONDER_PORCELAINTOWER_QUOTE</Quote> 
+			<Quote>TXT_KEY_WONDER_TINTAGEL_QUOTE</Quote> 
 			<NukeImmune>true</NukeImmune> 
 			<Cost>600</Cost> 
 			<HurryCostModifier>-1</HurryCostModifier> 
@@ -50739,15 +50739,15 @@
 			<DisplayPosition>2</DisplayPosition> 
 			<PortraitIndex>1</PortraitIndex> 
 			<WonderSplashImage>WonderConceptPorcelainTower.dds</WonderSplashImage> 
-			<WonderSplashAudio>AS2D_WONDER_SPEECH_THE_PORCELAIN_TOWER</WonderSplashAudio> 
 			<IconAtlas>SKIRM_BUILDING_ATLAS</IconAtlas> 
 			<ProvidesExcalibur>true</ProvidesExcalibur>
 		</Row>
 		<Row> 
 			<Type>BUILDING_NINE_GARRISONS</Type> 
 			<Description>TXT_KEY_BUILDING_NINE_GARRISONS</Description> 
+			<Civilopedia>TXT_KEY_WONDER_NINE_GARRISONS_TEXT</Civilopedia> 
 			<Help>TXT_KEY_WONDER_NINE_GARRISONS_HELP</Help> 
-			<Quote>TXT_KEY_WONDER_PORCELAINTOWER_QUOTE</Quote> 
+			<Quote>TXT_KEY_WONDER_NINE_GARRISONS_QUOTE</Quote> 
 			<NukeImmune>true</NukeImmune> 
 			<Cost>500</Cost> 
 			<MilitaryProductionModifier>15</MilitaryProductionModifier>
@@ -50766,14 +50766,14 @@
 			<DisplayPosition>2</DisplayPosition> 
 			<PortraitIndex>2</PortraitIndex> 
 			<WonderSplashImage>WonderConceptPorcelainTower.dds</WonderSplashImage> 
-			<WonderSplashAudio>AS2D_WONDER_SPEECH_THE_PORCELAIN_TOWER</WonderSplashAudio> 
 			<IconAtlas>SKIRM_BUILDING_ATLAS</IconAtlas> 
 		</Row>
 		<Row> 
 			<Type>BUILDING_APPIAN</Type> 
 			<Description>TXT_KEY_BUILDING_APPIAN</Description> 
+			<Civilopedia>TXT_KEY_WONDER_APPIAN_TEXT</Civilopedia> 
 			<Help>TXT_KEY_WONDER_APPIAN_HELP</Help> 
-			<Quote>TXT_KEY_WONDER_PORCELAINTOWER_QUOTE</Quote> 
+			<Quote>TXT_KEY_WONDER_APPIAN_QUOTE</Quote> 
 			<NukeImmune>true</NukeImmune> 
 			<Cost>195</Cost> 
 			<HurryCostModifier>-1</HurryCostModifier> 
@@ -50788,7 +50788,6 @@
 			<DisplayPosition>2</DisplayPosition> 
 			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashImage>WonderConceptPorcelainTower.dds</WonderSplashImage> 
-			<WonderSplashAudio>AS2D_WONDER_SPEECH_THE_PORCELAIN_TOWER</WonderSplashAudio> 
 			<IconAtlas>SKIRM_BUILDING_ATLAS</IconAtlas> 
 		</Row>
 		<Row> 
