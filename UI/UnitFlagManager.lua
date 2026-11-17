@@ -16,6 +16,9 @@
 --   grey        no moves left; the flag is also dimmed (base 0.45, EUI 0.5), as before
 -- Civilians (no melee or ranged strength, not air: Settlers, Workers, Great People, religious and trade units) keep
 -- the civ color rim; they still dim when out of moves.
+-- The "Movement Outlines" checkbox in the map options panel (UI/MiniMapPanel) turns the rims off: every rim keeps the
+-- civ color. Saved as bEnabledUnitFlagRims in the SnowveData user data (on unless switched off), read once here and
+-- then followed through LuaEvents.SnowveUnitFlagRimsToggled (g_SnowveRimsEnabled, shared by both copies).
 -- Pale on purpose, so the rim reads as a state and not as another civ's color. Other teams' flags keep the civ
 -- color. Worked out again on every dim event (the DLL sends one whenever a unit's moves change,
 -- CvUnit::setMoves), at turn start and on SerialEventUnitInfoDirty. "Attacked" needs
@@ -35,6 +38,9 @@
 -- If EUI or the base game change their UnitFlagManager.lua, re-copy it here and redo the marked lines.
 -------------------------------------------------
 include( "EUI_utilities" )
+
+-- Snowve: the Movement Outlines option (see the file header).
+local g_SnowveRimsEnabled = Modding.OpenUserData( "SnowveData", 1 ).GetValue( "bEnabledUnitFlagRims" ) ~= 0;
 
 if not EUI or not Controls.AirbaseFlags then
 -- ======== 1. base game (BNW) InGame/UnitFlagManager.lua ========
@@ -80,7 +86,8 @@ end
 
 -- Snowve: the rim color and a key for it, or nil for another team's unit or a civilian (its rim keeps the civ color).
 local function SnowveRimColor( pUnit )
-    if( pUnit == nil or pUnit:IsDead() or pUnit:GetTeam() ~= Game.GetActiveTeam() or SnowveIsCivilian( pUnit ) ) then
+    if( not g_SnowveRimsEnabled or pUnit == nil or pUnit:IsDead() or pUnit:GetTeam() ~= Game.GetActiveTeam()
+        or SnowveIsCivilian( pUnit ) ) then
         return nil;
     elseif( pUnit:MovesLeft() <= 0 ) then
         return SNOWVE_RIM_SPENT, "spent";
@@ -1611,6 +1618,10 @@ function SnowveRefreshAttackedShade()
 end
 Events.ActivePlayerTurnStart.Add( SnowveRefreshAttackedShade );
 Events.SerialEventUnitInfoDirty.Add( SnowveRefreshAttackedShade );
+LuaEvents.SnowveUnitFlagRimsToggled.Add( function( bEnabled ) -- Snowve: Movement Outlines option
+    g_SnowveRimsEnabled = bEnabled;
+    SnowveRefreshAttackedShade();
+end );
 
 
 
@@ -2000,7 +2011,9 @@ end
 
 -- Snowve: the rim color, or nil for another team's unit or a civilian (its rim keeps the civ color).
 local function SnowveRimColor( unit )
-	if not unit or unit:IsDead() or unit:GetTeam() ~= Game.GetActiveTeam() or SnowveIsCivilian( unit ) then
+	if not g_SnowveRimsEnabled or not unit or unit:IsDead() or unit:GetTeam() ~= Game.GetActiveTeam()
+		or SnowveIsCivilian( unit )
+	then
 		return nil
 	elseif unit:MovesLeft() <= 0 then
 		return SNOWVE_RIM_SPENT
@@ -2788,6 +2801,10 @@ local function SnowveRefreshAttackedShade()
 end
 Events.ActivePlayerTurnStart.Add( SnowveRefreshAttackedShade )
 Events.SerialEventUnitInfoDirty.Add( SnowveRefreshAttackedShade )
+LuaEvents.SnowveUnitFlagRimsToggled.Add( function( bEnabled ) -- Snowve: Movement Outlines option
+	g_SnowveRimsEnabled = bEnabled
+	SnowveRefreshAttackedShade()
+end )
 
 --==========================================================
 -- On Unit Garrison

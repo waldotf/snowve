@@ -576,6 +576,18 @@ Controls.ShowTimerSpeedButton:RegisterCheckHandler( function( bIsChecked )
 	LuaEvents.TimerSpeedButtonToggled( bIsChecked );
 end );
 
+-- Movement Outlines checkbox: the flag rims are drawn by UnitFlagManager, which hears
+-- about it through LuaEvents.SnowveUnitFlagRimsToggled. Same per-machine user data;
+-- on unless it was switched off.
+local function IsUnitFlagRimsEnabled()
+	return g_StreamerUserData.GetValue( "bEnabledUnitFlagRims" ) ~= 0;
+end
+
+Controls.ShowUnitFlagRims:RegisterCheckHandler( function( bIsChecked )
+	g_StreamerUserData.SetValue( "bEnabledUnitFlagRims", bIsChecked and 1 or 0 );
+	LuaEvents.SnowveUnitFlagRimsToggled( bIsChecked );
+end );
+
 -- Notification Click Guard checkbox: shows RightCurtainBlock, an invisible 100px
 -- strip down the right edge of the screen that consumes clicks, so a click that
 -- misses a notification icon does not land on the map. Same per-machine user
@@ -684,6 +696,7 @@ LayoutButtonColumn();
 
 Controls.ShowStreamerPanel:SetCheck( IsStreamerPanelEnabled() );
 Controls.ShowTimerSpeedButton:SetCheck( IsTimerSpeedButtonEnabled() );
+Controls.ShowUnitFlagRims:SetCheck( IsUnitFlagRimsEnabled() );
 Controls.ShowSettlePlanPanel:SetCheck( IsSettlePlanPanelEnabled() );
 Controls.NotificationClickGuard:SetCheck( IsNotificationClickGuardEnabled() );
 Controls.RightCurtainBlock:SetHide( not IsNotificationClickGuardEnabled() );
