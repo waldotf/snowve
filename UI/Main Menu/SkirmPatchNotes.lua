@@ -1,5 +1,5 @@
 g_PatchNotes = {
- ID = "8.5.3-B3.9", ModVersion = "Malros Mod 8.5.3-B3.9",
+ ID = "8.5.3-B4.0", ModVersion = "Malros Mod 8.5.3-B4.0",
  Subtitle = "Hotkey manager, Defiance Lanes map, Civilization Tiers page, Terracotta Army rework, policy balance, working nukes",
  Sections = {
   { Header = "Maps", Entries = {
