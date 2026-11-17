@@ -123,14 +123,14 @@
        padding and the fixed-height civ rows. -->
   <Instance Name="SnowveDraftPair" >
     <Stack ID="Root" Anchor="L,T" StackGrowth="Bottom" Padding="4" >
-      <Label ID="Header" Anchor="L,T" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" WrapWidth="270" />
+      <Label ID="Header" Anchor="L,T" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" WrapWidth="260" />
       <Stack ID="CivStack" Anchor="L,T" Offset="6,0" StackGrowth="Bottom" Padding="2" />
     </Stack>
   </Instance>
   <Instance Name="SnowveDraftCiv" >
-    <Container ID="Root" Anchor="L,T" Size="264,32" >
+    <Container ID="Root" Anchor="L,T" Size="254,32" >
       <Image ID="Icon" Anchor="L,C" Size="32,32" />
-      <Label ID="Name" Anchor="L,C" Offset="38,0" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" TruncateWidth="224" />
+      <Label ID="Name" Anchor="L,C" Offset="38,0" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" TruncateWidth="212" />
     </Container>
   </Instance>
 
@@ -657,40 +657,40 @@
 
     <!-- Snowve: civ drafter (UI/SnowveDrafter.lua), left of the lobby; position and height set in SnowveDraft_Layout.
          The host's settings, then the pairs. Hidden while the drafter is off. -->
-    <Box ID="SnowveDraftPanel" Anchor="L,T" Size="320,470" Offset="-350,44" Color="0,0,0,0" Hidden="1" >
-      <Grid ID="SnowveDraftGrid" Anchor="L,T" Size="320,470" Style="Grid9DetailFive140" >
-        <Label Anchor="C,T" Offset="0,18" String="TXT_KEY_SNOWVE_DRAFT_TITLE" Font="TwCenMT22" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-        <Container Anchor="L,T" Offset="16,52" Size="288,27" >
+    <Box ID="SnowveDraftPanel" Anchor="L,T" Size="340,470" Offset="-370,44" Color="0,0,0,0" Hidden="1" >
+      <Grid ID="SnowveDraftGrid" Anchor="L,T" Size="340,470" Style="Grid9DetailFive140" >
+        <Label Anchor="C,T" Offset="0,20" String="TXT_KEY_SNOWVE_DRAFT_TITLE" Font="TwCenMT22" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+        <Container Anchor="L,T" Offset="28,58" Size="284,27" >
           <Label Anchor="L,C" String="TXT_KEY_SNOWVE_DRAFT_METHOD" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-          <PullDown ID="SnowveDraftModePull" Anchor="L,C" Offset="84,0" Size="204,27" Style="GenericPullDown" ScrollThreshold="400" SpaceForScroll="0" />
+          <PullDown ID="SnowveDraftModePull" Anchor="L,C" Offset="80,0" Size="204,27" Style="GenericPullDown" ScrollThreshold="400" SpaceForScroll="0" />
         </Container>
-        <Container ID="SnowveDraftTierRow" Anchor="L,T" Offset="16,86" Size="288,27" >
+        <Container ID="SnowveDraftTierRow" Anchor="L,T" Offset="28,94" Size="284,27" >
           <Label Anchor="L,C" String="TXT_KEY_SNOWVE_DRAFT_TIER" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-          <PullDown ID="SnowveDraftTierPull" Anchor="L,C" Offset="84,0" Size="136,27" Style="GenericPullDown" ScrollThreshold="400" SpaceForScroll="0" />
+          <PullDown ID="SnowveDraftTierPull" Anchor="L,C" Offset="80,0" Size="134,27" Style="GenericPullDown" ScrollThreshold="400" SpaceForScroll="0" />
           <GridButton ID="SnowveDraftTierRandom" Anchor="R,C" Size="64,27" Style="SmallButton" ToolTip="TXT_KEY_SNOWVE_DRAFT_RANDOM_TIER_TT" >
             <Label Anchor="C,C" String="TXT_KEY_SNOWVE_DRAFT_RANDOM" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
           </GridButton>
         </Container>
-        <Container ID="SnowveDraftRatingRow" Anchor="L,T" Offset="16,86" Size="288,27" >
+        <Container ID="SnowveDraftRatingRow" Anchor="L,T" Offset="28,94" Size="284,27" >
           <Label Anchor="L,C" String="TXT_KEY_SNOWVE_DRAFT_RATING" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-          <Label ID="SnowveDraftRatingValue" Anchor="L,C" Offset="84,0" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-          <Slider ID="SnowveDraftRatingSlider" Anchor="L,C" Offset="126,0" Length="88" Style="Slider" WheelSteps="40" />
+          <Label ID="SnowveDraftRatingValue" Anchor="L,C" Offset="80,0" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+          <Slider ID="SnowveDraftRatingSlider" Anchor="L,C" Offset="122,0" Length="90" Style="Slider" WheelSteps="40" />
           <GridButton ID="SnowveDraftRatingRandom" Anchor="R,C" Size="64,27" Style="SmallButton" ToolTip="TXT_KEY_SNOWVE_DRAFT_RANDOM_RATING_TT" >
             <Label Anchor="C,C" String="TXT_KEY_SNOWVE_DRAFT_RANDOM" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
           </GridButton>
         </Container>
-        <Container Anchor="L,T" Offset="16,120" Size="288,27" >
+        <Container Anchor="L,T" Offset="28,130" Size="284,27" >
           <Label Anchor="L,C" String="TXT_KEY_SNOWVE_DRAFT_PICKS" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-          <PullDown ID="SnowveDraftPicksPull" Anchor="L,C" Offset="84,0" Size="204,27" Style="GenericPullDown" ScrollThreshold="400" SpaceForScroll="0" />
+          <PullDown ID="SnowveDraftPicksPull" Anchor="L,C" Offset="80,0" Size="204,27" Style="GenericPullDown" ScrollThreshold="400" SpaceForScroll="0" />
         </Container>
-        <GridButton ID="SnowveDraftReroll" Anchor="C,T" Offset="0,156" Size="140,30" Style="SmallButton" ToolTip="TXT_KEY_SNOWVE_DRAFT_REROLL_TT" >
+        <GridButton ID="SnowveDraftReroll" Anchor="C,T" Offset="0,168" Size="140,30" Style="SmallButton" ToolTip="TXT_KEY_SNOWVE_DRAFT_REROLL_TT" >
           <Label Anchor="C,C" String="TXT_KEY_SNOWVE_DRAFT_REROLL" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
         </GridButton>
-        <Image Anchor="C,T" Offset="0,196" Texture="bar300x2.dds" Size="288.1" />
-        <Label Anchor="C,T" Offset="0,204" String="TXT_KEY_SNOWVE_DRAFT_RESULTS" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-        <ScrollPanel ID="SnowveDraftScroll" Anchor="L,T" Offset="16,236" Size="276,260" Vertical="1" AutoScrollBar="1" >
+        <Image Anchor="C,T" Offset="0,212" Texture="bar300x2.dds" Size="284.1" />
+        <Label Anchor="C,T" Offset="0,222" String="TXT_KEY_SNOWVE_DRAFT_RESULTS" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+        <ScrollPanel ID="SnowveDraftScroll" Anchor="L,T" Offset="28,256" Size="264,260" Vertical="1" AutoScrollBar="1" >
           <Stack ID="SnowveDraftStack" Anchor="L,T" StackGrowth="Bottom" Padding="12" >
-            <Label ID="SnowveDraftStatus" Anchor="L,T" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" WrapWidth="270" LeadingOffset="2" />
+            <Label ID="SnowveDraftStatus" Anchor="L,T" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" WrapWidth="260" LeadingOffset="2" />
           </Stack>
           <ScrollBar ID="SnowveDraftScrollBar" Style="VertSlider" Anchor="R,T" AnchorSide="O,I" Offset="0,18" Length="224" />
           <UpButton   Style="ScrollBarUp"   Anchor="R,T" AnchorSide="O,I" />

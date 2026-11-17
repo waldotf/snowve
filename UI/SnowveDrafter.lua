@@ -48,11 +48,11 @@ local MAX_PICKS = 10;
 local MAX_PAIRS = 11;			-- half of GameDefines.MAX_MAJOR_CIVS
 local RATING_MARGIN = 4;		-- the rating pool has this many civs more than it needs
 
-local PANEL_WIDTH = 320;
+local PANEL_WIDTH = 340;
 local PANEL_GAP = 30;			-- between the panel and the lobby
 local PANEL_TOP = 44;
 local PANEL_BOTTOM = 96;		-- the lobby's grid runs on below the screen
-local SCROLL_TOP = 236;
+local SCROLL_TOP = 256;
 
 local g_Civs = nil;				-- [position in SnowveDraftCivs] = { Index, ID, Tier, Rating (* 100), Name, PortraitIndex, IconAtlas }
 local g_RatingMin, g_RatingMax = 0, 0;
@@ -737,7 +737,7 @@ function SnowveDraft_Layout()
 	Controls.SnowveDraftPanel:SetOffsetVal( offsetX, PANEL_TOP );
 	Controls.SnowveDraftPanel:SetSizeVal( PANEL_WIDTH, height );
 	Controls.SnowveDraftGrid:SetSizeVal( PANEL_WIDTH, height );
-	local scrollHeight = height - SCROLL_TOP - 20;
+	local scrollHeight = height - SCROLL_TOP - 32;	-- clear of the frame's bottom edge
 	Controls.SnowveDraftScroll:SetSizeY( scrollHeight );
 	Controls.SnowveDraftScrollBar:SetSizeY( scrollHeight - 36 );
 	Controls.SnowveDraftScroll:CalculateInternalSize();
