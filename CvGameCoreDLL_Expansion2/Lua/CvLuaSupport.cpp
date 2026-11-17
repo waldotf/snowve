@@ -14,7 +14,7 @@
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 #include <CvGameCoreDLLPCH.h>
 #include "CvLuaSupport.h"
-#include "CvSentry.h"
+#include "../CvSentry.h"
 
 // Bumped by ~CvUnit and ~CvCity. Lets the hook wrappers below tell whether the game core deleted
 // anything while they had dropped the game core lock.
