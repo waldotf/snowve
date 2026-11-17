@@ -67,7 +67,8 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]Terracotta Army[ENDCOLOR] (Metal Casting): a free Armory in its city and a Terracotta Warrior (20 [ICON_STRENGTH], March), +1 Great Engineer point. Duplicates no units.",
    "[COLOR_YELLOW]Red Fort[ENDCOLOR]: defensive buildings in all cities of its team are 25% more effective. [COLOR_YELLOW]Serai[ENDCOLOR]: +1 air unit slot, Airlift to cities with a Serai or Airport.",
    "[COLOR_YELLOW]Field Hospital[ENDCOLOR]: units trained in the city get Medic I. [COLOR_YELLOW]Chateau[ENDCOLOR]: next to a Luxury resource only. [COLOR_YELLOW]Blast Furnace[ENDCOLOR]: +1 [ICON_PRODUCTION] Production from Coal and Aluminum.",
-   "[COLOR_YELLOW]Scriptorium, Gallery, Conservatory[ENDCOLOR]: +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_TOURISM] Tourism."
+   "[COLOR_YELLOW]Scriptorium, Gallery, Conservatory[ENDCOLOR]: +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_TOURISM] Tourism.",
+   "[COLOR_YELLOW]Nuclear Missile[ENDCOLOR]: units within 2 tiles take 70 damage, Cities lose 70% [ICON_CITIZEN] Population and half their HP, Cities under 5 [ICON_CITIZEN] Population are destroyed (not original Capitals)."
   } },
   { Header = "Lobby and interface", Entries = {
    "Lobby: default teams 1 and 2. The Civilopedia lists the civs of each drafter tier (Civilization Tiers).",

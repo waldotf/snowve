@@ -51,6 +51,12 @@ Not yet tested in a live game.
 
 - Tikal – Ajaw: Range 3 (has the Range promotion instead of Logistics). It no longer attacks twice per turn or moves after attacking.
 - Call of Duty – Tactical Insertion: a killstreak of 25 now gives a Nuclear Missile in the Capital. Before, it gave nothing: the Atomic Bomb it was meant to give does not exist in this mod.
+- Skyrim – Dovahkiin, Fus Ro Dah: an enemy that survives the attack is always pushed back. Before, this happened only if the Dovahkiin dealt more damage than it took, which against Swordsmen almost never happened. If the enemy cannot retreat, the Dovahkiin still gets +50% Strength. Upgraded units keep Fus Ro Dah, now also stated in its description.
+
+### Nuclear Missile
+
+- The Nuclear Missile now does damage. Before, it did almost nothing: the game core reads its blast radius, damage and fallout from values the database did not contain, so they all counted as 0.
+- Units within 2 tiles take 70 damage, also inside Cities. Cities lose 70% of their Population and half of their remaining HP. Cities with fewer than 5 Citizens are destroyed, except original Capitals. Fallout appears on about half of the tiles and stays until a Worker removes it.
 
 ### Main menu
 
@@ -147,7 +153,6 @@ Not yet tested in a live game. Everyone must reinstall this build and start a ne
 ### Skyrim
 
 - Sovngarde: units trained in its city now actually get the Sovngarde promotion, so they give Faith when killed. Before, the promotion was never granted because no unit types were allowed to receive it.
-- Dovahkiin – Fus Ro Dah: an enemy that survives the attack is always pushed back. Before, this happened only if the Dovahkiin dealt more damage than it took, which against Swordsmen almost never happened. If the enemy cannot retreat, the Dovahkiin still gets +50% Strength. Upgraded units keep Fus Ro Dah, now also stated in its description.
 - Dovahkiin: the combat preview no longer lists the enemy's Hills, Mountain or feature defense as a Terrain modifier. The combat itself already ignored it.
 
 ### Social policies
