@@ -1,7 +1,11 @@
 g_PatchNotes = {
  ID = "8.5.3-B3.9", ModVersion = "Malros Mod 8.5.3-B3.9",
- Subtitle = "Hotkey manager, Civilization Tiers page, Terracotta Army rework, policy balance, working nukes",
+ Subtitle = "Hotkey manager, Defiance Lanes map, Civilization Tiers page, Terracotta Army rework, policy balance, working nukes",
  Sections = {
+  { Header = "Maps", Entries = {
+   "New map [COLOR_YELLOW]Defiance Lanes[ENDCOLOR]: every player shares a lane with one opponent. Mountain walls separate the lanes and are open only at the back edges of the map.",
+   "The map pack is now Defiance Map Pack v2.0.3. Every player needs it: install this build with Installer 1.3, which also puts the maps into the right folder."
+  } },
   { Header = "Hotkeys", Entries = {
    "New [COLOR_YELLOW]Hotkey Manager[ENDCOLOR] button at the top of the map options panel: give every unit action, build, promotion and game control another key, with Ctrl, Alt and Shift. The Player Indicator key (G) is in the list too.",
    "A key that another action already has is only bound after you confirm. Bindings are saved on your computer and only change your own keys."
@@ -9,12 +13,12 @@ g_PatchNotes = {
   { Header = "Lobby and Civilopedia", Entries = {
    "The Ratings panel is removed from the lobby.",
    "New Civilopedia page [COLOR_YELLOW]Civilization Tiers[ENDCOLOR]: the civs of each drafter tier.",
-   "Atlantis, Olmec, Oregon, Tikal and Triumvirate have new leader icons and their own leader screens.",
-   "Installer 1.3: puts the Defiance maps into Defiance Map Pack v2.0.2-test, so all players have them in the same folder."
+   "Atlantis, Olmec, Oregon, Tikal and Triumvirate have new leader icons and their own leader screens."
   } },
   { Header = "Wonders", Entries = {
    "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: +50% [ICON_PRODUCTION] Production towards Workshops, Windmills and Factories again, on top of their +1 [ICON_PRODUCTION] Production.",
-   "[COLOR_YELLOW]Terracotta Army[ENDCOLOR]: needs Metal Casting, 315 [ICON_PRODUCTION] Production. A free Armory and a Terracotta Warrior (20 [ICON_STRENGTH], March) instead of duplicating units."
+   "[COLOR_YELLOW]Terracotta Army[ENDCOLOR]: needs Metal Casting, 315 [ICON_PRODUCTION] Production. A free Armory and a Terracotta Warrior (20 [ICON_STRENGTH], March) instead of duplicating units.",
+   "Althing, Tintagel Castle, Nine Garrisons, Via Appia and Huey Teocalli have their own 3D models, quotes and Civilopedia texts."
   } },
   { Header = "Social policies", Entries = {
    "Republic: +1 [ICON_FOOD] Food in every city as well. Discipline: +1 [ICON_PRODUCTION] Production from Barracks; Courthouses no longer give +4 yields.",
