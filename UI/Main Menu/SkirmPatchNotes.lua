@@ -1,23 +1,32 @@
 g_PatchNotes = {
  ID = "8.5.3-B3.9", ModVersion = "Malros Mod 8.5.3-B3.9",
- Subtitle = "AI game options, policy and wonder balance, North Korea in D tier",
+ Subtitle = "Hotkey manager, Civilization Tiers page, Terracotta Army rework, policy balance, working nukes",
  Sections = {
-  { Header = "AI options", Entries = {
-   "These game options now work: AI Cannot Build Settlers, AI Cannot Build World Wonders, AI Cannot Spread Religion to Humans, AI Always Accepts White Peace.",
-   "New game options: AI Cannot Vote In Congress, No AI Start Advantage (AI players start without extra Units and Technologies)."
+  { Header = "Hotkeys", Entries = {
+   "New [COLOR_YELLOW]Hotkey Manager[ENDCOLOR] button at the top of the map options panel: give every unit action, build, promotion and game control another key, with Ctrl, Alt and Shift. The Player Indicator key (G) is in the list too.",
+   "A key that another action already has is only bound after you confirm. Bindings are saved on your computer and only change your own keys."
   } },
-  { Header = "Social policies", Entries = {
-   "Epic Training: +8 XP per Great Work in the city (was +7).",
-   "Art of War finisher: free Military Academy in your first 3 cities only (was all cities).",
-   "Commerce: Workers bought with [ICON_GOLD] Gold get a 70% discount (was 60%).",
-   "Aristocracy: +25% [ICON_PRODUCTION] Production towards World Wonders as well."
+  { Header = "Lobby and Civilopedia", Entries = {
+   "The Ratings panel is removed from the lobby.",
+   "New Civilopedia page [COLOR_YELLOW]Civilization Tiers[ENDCOLOR]: the civs of each drafter tier.",
+   "Atlantis, Olmec, Oregon, Tikal and Triumvirate have new leader icons and their own leader screens.",
+   "Installer 1.3: puts the Defiance maps into Defiance Map Pack v2.0.2-test, so all players have them in the same folder."
   } },
   { Header = "Wonders", Entries = {
-   "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: costs 400 [ICON_PRODUCTION] Production (was 600). +1 [ICON_PRODUCTION] Production from every Workshop, Windmill and Factory.",
-   "[COLOR_YELLOW]Terracotta Army[ENDCOLOR]: only duplicates land units trained in its city, no longer bought ones."
+   "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: +50% [ICON_PRODUCTION] Production towards Workshops, Windmills and Factories again, on top of their +1 [ICON_PRODUCTION] Production.",
+   "[COLOR_YELLOW]Terracotta Army[ENDCOLOR]: needs Metal Casting, 315 [ICON_PRODUCTION] Production. A free Armory and a Terracotta Warrior (20 [ICON_STRENGTH], March) instead of duplicating units."
   } },
-  { Header = "Civilizations", Entries = {
-   "[COLOR_YELLOW]North Korea[ENDCOLOR] moves from A tier to D tier."
+  { Header = "Social policies", Entries = {
+   "Republic: +1 [ICON_FOOD] Food in every city as well. Discipline: +1 [ICON_PRODUCTION] Production from Barracks; Courthouses no longer give +4 yields.",
+   "Mandate of Heaven: +1 [ICON_FOOD] Food from Temples (was +2). Mercantilism: no longer speeds up Great Merchants.",
+   "Commerce finisher: Markets +2 [ICON_GOLD] Gold and +2 [ICON_RESEARCH] Science (was +5 each).",
+   "Expansion: Fertile Rivers, Craft Guilds and Skilled Labor are new names for three policies; their effects stay."
+  } },
+  { Header = "Civilizations and units", Entries = {
+   "[COLOR_YELLOW]Tikal[ENDCOLOR]: the Ajaw has Range 3 instead of Logistics.",
+   "[COLOR_YELLOW]Skyrim[ENDCOLOR]: Fus Ro Dah always pushes back an enemy that survives the attack.",
+   "[COLOR_YELLOW]Call of Duty[ENDCOLOR]: a killstreak of 25 gives a Nuclear Missile.",
+   "[COLOR_YELLOW]Nuclear Missile[ENDCOLOR]: now does damage. Units within 2 tiles take 70 damage, Cities lose 70% [ICON_CITIZEN] Population and half their HP."
   } }
  }
 };
