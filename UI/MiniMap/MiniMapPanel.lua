@@ -319,6 +319,14 @@ function OnMapOptions()
 end
 Controls.MapOptionsButton:RegisterCallback( Mouse.eLClick, OnMapOptions );
 
+-- The hotkey manager button (UI/InGame/SkirmHotkeys) sits in the map options panel; close the panel when it opens the screen.
+Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function()
+	if not Controls.OptionsPanel:IsHidden() then
+		OnMapOptions();
+	end
+	LuaEvents.SkirmHotkeysOpen();
+end );
+
 
 ----------------------------------------------------------------        
 ----------------------------------------------------------------        

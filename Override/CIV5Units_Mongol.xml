@@ -145040,13 +145040,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>City spot for {1_Target}, planned by {2_Setter}.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_HINT_NEXT">
-			<Text>Press G on this tile to clear the mark. Within {1_Num} seconds of your last press on it, G picks the next teammate instead.</Text>
+			<Text>Press {2_Key} on this tile to clear the mark. Within {1_Num} seconds of your last press on it, {2_Key} picks the next teammate instead.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_HINT_CLEAR">
-			<Text>Press G on this tile to clear the mark.</Text>
+			<Text>Press {1_Key} on this tile to clear the mark.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_LIMIT">
-			<Text>You already have {1_Num} city spot marks. Clear one (press G on it) to set a new one.</Text>
+			<Text>You already have {1_Num} city spot marks. Clear one (press {2_Key} on it) to set a new one.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_CLEAR">
 			<Text>cleared city spots</Text>
@@ -145061,7 +145061,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>arrows</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_ARROW_LIMIT">
-			<Text>You already have {1_Num} arrows. Clear one (press G on its start or end tile) to draw a new one.</Text>
+			<Text>You already have {1_Num} arrows. Clear one (press {2_Key} on its start or end tile) to draw a new one.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_ARROW_TOO_LONG">
 			<Text>An arrow can be at most {1_Num} tiles long.</Text>
@@ -145070,10 +145070,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Indicators</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_SPOTS_TT">
-			<Text>[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press G on a tile to mark it as a planned city spot.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press {1_Key} on a tile to mark it as a planned city spot.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_ARROWS_TT">
-			<Text>[COLOR_POSITIVE_TEXT]Arrows[ENDCOLOR][NEWLINE]Hold G on a tile, drag to another and release to draw an arrow.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Arrows[ENDCOLOR][NEWLINE]Hold {1_Key} on a tile, drag to another and release to draw an arrow.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_CLEAR_TT">
 			<Text>Clear every city spot and arrow {1_Name} placed, for the whole team.</Text>
@@ -145088,7 +145088,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Player Indicators panel</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_OPTION_TT">
-			<Text>[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press G on a tile to mark a city spot, or hold G and drag to draw an arrow.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press the Player Indicator key (G unless changed in the hotkey manager) on a tile to mark a city spot, or hold it and drag to draw an arrow.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_ADD">
 			<Text>marked a city spot</Text>
@@ -145101,6 +145101,124 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_SYNC">
 			<Text>city spots</Text>
+		</Replace>
+
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_OPEN">
+			<Text>Hotkey Manager</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_OPEN_TT">
+			<Text>[COLOR_POSITIVE_TEXT]Hotkeys[ENDCOLOR][NEWLINE]Change the keyboard shortcuts for unit actions, builds and screens.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_TITLE">
+			<Text>HOTKEYS</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_EDIT_MODE">
+			<Text>[COLOR_YIELD_GOLD]Press any key...</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CONFIRM">
+			<Text>Confirm</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CANCEL">
+			<Text>Cancel</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_RESET">
+			<Text>Reset</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_RESET_ALL">
+			<Text>Reset All Hotkeys</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_RESET_ALL_CONFIRM">
+			<Text>Reset every hotkey to its default?</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_YES">
+			<Text>Yes</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_NO">
+			<Text>No</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CLOSE">
+			<Text>Close</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_SHOW_HIDDEN">
+			<Text>Show Hidden Actions</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_SHOW_HIDDEN_TT">
+			<Text>Also show debug, invisible or inaccessible actions and embedded promotions.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CAT_INTERFACEMODES">
+			<Text>Interface Modes</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CAT_COMMANDS">
+			<Text>Unit Commands</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CAT_BUILDS">
+			<Text>Build Actions</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CAT_UNITPROMOTIONS">
+			<Text>Unit Promotions</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CAT_CONTROLS">
+			<Text>Game Controls</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CAT_MISSIONS">
+			<Text>Unit Missions</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CAT_SKIRM">
+			<Text>Malros</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CLASH">
+			<Text>[COLOR_YIELD_GOLD]{1_Key}[ENDCOLOR] is already used by: {2_Actions}.[NEWLINE][NEWLINE]Bind {3_Action} to it anyway? Where both can be used at the same moment, only one of them will work.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CLASH_MORE">
+			<Text>and {1_Num} more</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CLASH_YES">
+			<Text>Bind anyway</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_PLAYER_INDICATOR">
+			<Text>Player Indicator</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_PLAYER_INDICATOR_HELP">
+			<Text>Press on a tile to mark a city spot for your team (press again to pick a teammate or clear it). Hold, drag to another tile and release to draw an arrow.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CONTROL_DIPLOMACY">
+			<Text>Diplomacy Overview</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CONTROL_MILITARY">
+			<Text>Military Overview</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CONTROL_TECH_TREE">
+			<Text>Tech Tree</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CONTROL_NOTIFICATION_LOG">
+			<Text>Notification Log</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CONTROL_ECONOMIC">
+			<Text>Economic Overview</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CONTROL_VICTORY">
+			<Text>Victory Progress</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_CONTROL_CIVILOPEDIA">
+			<Text>Civilopedia</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_MISSION_RANGE_ATTACK">
+			<Text>Ranged Attack</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_MISSION_LEAD">
+			<Text>Lead</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_MISSION_DIE_ANIMATION">
+			<Text>Play Death Animation</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_MISSION_SWAP_UNITS">
+			<Text>Swap Units</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_MISSION_AIR_SWEEP">
+			<Text>Air Sweep</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_MISSION_REBASE">
+			<Text>Rebase</Text>
 		</Replace>
 
 	  <Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"><Text>

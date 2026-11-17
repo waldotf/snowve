@@ -76,8 +76,8 @@
 	<Grid ID="SpotPanel" Anchor="L,T" Offset="8,110" Size="248,64" Padding="0,0" Style="GridBlack8" ConsumeMouse="1" Hidden="1" >
 		<Container Anchor="L,T" Offset="8,4" Size="232,24" >
 			<Label Anchor="L,C" Offset="2,0" String="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_TITLE" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-			<Image Anchor="R,C" Offset="82,0" Size="24,24" Texture="SkirmPanelIcons.dds" TextureOffset="0,0" ToolTip="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_SPOTS_TT" />
-			<Image Anchor="R,C" Offset="56,0" Size="24,24" Texture="SkirmPanelIcons.dds" TextureOffset="32,0" ToolTip="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_ARROWS_TT" />
+			<Image ID="SpotsHeaderIcon" Anchor="R,C" Offset="82,0" Size="24,24" Texture="SkirmPanelIcons.dds" TextureOffset="0,0" />
+			<Image ID="ArrowsHeaderIcon" Anchor="R,C" Offset="56,0" Size="24,24" Texture="SkirmPanelIcons.dds" TextureOffset="32,0" />
 		</Container>
 		<Stack ID="SpotPanelStack" Anchor="L,T" Offset="8,28" StackGrowth="Bottom" Padding="0" />
 	</Grid>

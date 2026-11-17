@@ -27,6 +27,11 @@
 
 		<Grid ID="OptionsPanel" Anchor="R,B" Size="300,300" Color="White.256" Style="Grid9DetailSix140" Padding="30,46" Hidden="true" ConsumeMouse="1" >
 			<Stack Anchor="C,C" Padding="0" Offset="0,5" StackGrowth="Bottom" ID="MainStack" >
+				<!-- Opens the hotkey manager (UI/InGame/SkirmHotkeys), as in Snowve -->
+				<GridButton Anchor="C,T" Offset="0,0" Size="210,32" Style="SmallButton" ID="HotkeysButton" ToolTip="TXT_KEY_SKIRM_HOTKEYS_OPEN_TT" >
+					<Label Anchor="C,C" Offset="0,0" String="TXT_KEY_SKIRM_HOTKEYS_OPEN" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+				</GridButton>
+				<Box Anchor="C,T" Offset="0,5" Size="175,1" Color="Beige,120" />
 				<Stack Anchor="C,T" Offset="0,0" Padding="0" StackGrowth="Bottom" ID="StrategicStack" >
 					<Label Anchor="L,T" ColorSet="Beige_Black" Font="TwCenMT18" Offset="0,5" FontStyle="Shadow" ID="OverlayName" String="TXT_KEY_STRAT_OVERLAY"/>
 					<PullDown Style="GenericPullDown" ScrollThreshold="256" Offset="0,5" Size="210,27" SpaceForScroll="0" ID="OverlayDropDown"/>

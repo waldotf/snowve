@@ -870,5 +870,8 @@
 #define SKIRM_PROMO_DOUBLE_PILLAGE_HEAL
 /// Promotion bool PillageCulture: on enemy-tile improvement pillage, gain culture equal to gold plundered; undef SKIRM_PROMO_PILLAGE_CULTURE to compile out.
 #define SKIRM_PROMO_PILLAGE_CULTURE
+/// In-game hotkey manager (ported from Lekmod via snowve). Lua rebinds actions in memory through a bit-packed PreGame.SetLeaderKey call
+/// and refreshes its GameInfoActions copy with Game.UpdateActions(). Nothing is written to the game database
+#define INGAME_HOTKEY_MANAGER
 #endif
 #endif
