@@ -11,7 +11,7 @@ Malros Mod Installer
 The installer downloads the build, moves older Malros Mod builds out of
 Assets\DLC into the folder MalrosBackup next to Assets (only the latest backup
 is kept) and installs the new one. The Defiance maps come with the build; the
-installer copies the folder "Defiance Map Pack v2.0.2-test" to Assets\Maps,
+installer copies the folder "Defiance Map Pack v2.0.3" to Assets\Maps,
 where the game lists them. In multiplayer everyone needs the maps in this
 folder; with another folder name the map shows in red in the lobby. If the
 current maps are there already, it leaves them as they are. Other copies of the
