@@ -6374,6 +6374,8 @@ public:
 	{
 		return m_iTRADE_ROUTE_DURATION_QUICK;
 	}
+	// Trade route length on Quick for a route sent in eEra: TRADE_ROUTE_DURATION_QUICK_<era Type>, else the above (snowve)
+	int getTradeRouteDurationQuickForEra(EraTypes eEra);
 	// City science cost: default for the lobby's free cities, when a game never set them (snowve)
 	inline int getSCIENCE_PENALTY_FREE_CITIES()
 	{

@@ -5683,6 +5683,32 @@ bool CvGlobals::getDefineValue(const char* szName, int& iValue, bool bReportErro
 	return bSuccess;
 }
 
+//	--------------------------------------------------------------------------------
+/// Snowve: how many turns a trade route sent in eEra lasts on Quick speed. Reads the define
+/// TRADE_ROUTE_DURATION_QUICK_<era Type> (e.g. TRADE_ROUTE_DURATION_QUICK_ERA_INDUSTRIAL, Override/CIV5Units.xml);
+/// an era without a row (or NO_ERA) falls back to TRADE_ROUTE_DURATION_QUICK. Read only when a route is created, so
+/// it is not cached.
+int CvGlobals::getTradeRouteDurationQuickForEra(EraTypes eEra)
+{
+	if(eEra >= 0 && eEra < getNumEraInfos())
+	{
+		CvEraInfo* pkEraInfo = getEraInfo(eEra);
+		if(pkEraInfo != NULL)
+		{
+			CvString strDefine = "TRADE_ROUTE_DURATION_QUICK_";
+			strDefine += pkEraInfo->GetType();
+
+			int iTurns = 0;
+			if(getDefineValue(strDefine.c_str(), iTurns, false) && iTurns > 0)
+			{
+				return iTurns;
+			}
+		}
+	}
+
+	return getTRADE_ROUTE_DURATION_QUICK();
+}
+
 bool CvGlobals::getDefineValue(const char* szName, float& fValue, bool bReportErrors)
 {
 	bool bSuccess = false;

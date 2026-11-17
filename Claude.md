@@ -544,8 +544,12 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
 
 ## Trade route length (CvGameTrade::GetTradeRouteDurationTurns, CvTradeClasses.cpp)
 
-Every trade route lasts the same number of turns whatever its length: the `TRADE_ROUTE_DURATION_QUICK` define
-(`Override/CIV5Units.xml`, 25) on Quick, other speeds scaled by CulturePercent against Quick's. New routes get
+Every trade route lasts a set number of turns whatever its length, by the sender's era when it is sent
+(`GetCurrentEra`, read once, so the route keeps it after an era change): the `TRADE_ROUTE_DURATION_QUICK_<era Type>`
+define (`Override/CIV5Units.xml`; 25/21/17/13/10/8/8/8 from Ancient to Future), falling back to
+`TRADE_ROUTE_DURATION_QUICK` (25), on Quick; other speeds scaled by CulturePercent against Quick's
+(`CvGlobals::getTradeRouteDurationQuickForEra`). `GetTradeRoutesToYou`'s TurnsLeft had the stock sign bug (negative,
+so the screen left it blank); it now matches `GetTradeRoutes`. New routes get
 `m_iCircuitsToComplete = INT_MAX` and `CvPlayerTrade::MoveUnits` ends every route once the game turn reaches
 `m_iTurnRouteComplete` (which the UI's turns-left also reads); the unit loops until then. The base game ran a whole
 number of round trips (at least 2), so routes lasted 13 to 59 turns on Quick.

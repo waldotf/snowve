@@ -139358,11 +139358,45 @@ Fruitstrike
 			<Value>8.4.0</Value>
 		</Row>
 
-		<!-- Snowve: every trade route lasts this many turns on Quick speed, whatever its length (other speeds scale
-		     it by CulturePercent; CvGameTrade::GetTradeRouteDurationTurns). Needs no DLL rebuild to change. -->
+		<!-- Snowve: how many turns a trade route lasts on Quick speed, whatever its length, by the sender's era when
+		     the route is sent (TRADE_ROUTE_DURATION_QUICK_<era Type>); an era without a row uses
+		     TRADE_ROUTE_DURATION_QUICK. Other speeds scale it by CulturePercent (CvGameTrade::GetTradeRouteDurationTurns).
+		     Needs no DLL rebuild to change. -->
 		<Row>
 			<Name>TRADE_ROUTE_DURATION_QUICK</Name>
 			<Value>25</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_ANCIENT</Name>
+			<Value>25</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_CLASSICAL</Name>
+			<Value>21</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_MEDIEVAL</Name>
+			<Value>17</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_RENAISSANCE</Name>
+			<Value>13</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_INDUSTRIAL</Name>
+			<Value>10</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_MODERN</Name>
+			<Value>8</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_POSTMODERN</Name>
+			<Value>8</Value>
+		</Row>
+		<Row>
+			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_FUTURE</Name>
+			<Value>8</Value>
 		</Row>
 		<Row>
 			<Name>CAN_WORK_WATER_FROM_GAME_START</Name>

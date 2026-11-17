@@ -344,12 +344,13 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 	m_aTradeConnections[iNewTradeRouteIndex].m_iTradeUnitLocationIndex = 0;
 	m_aTradeConnections[iNewTradeRouteIndex].m_bTradeUnitMovingForward = true;
 
-	// Snowve: every route lasts the same number of turns whatever its length (GetTradeRouteDurationTurns). The
-	// base game ran a whole number of round trips instead (at least 2), so routes lasted anywhere from about half
-	// to double the target. The unit keeps going back and forth until the turn comes (MoveUnits ends it then).
+	// Snowve: a route lasts a set number of turns whatever its length, chosen by the sender's era now
+	// (GetTradeRouteDurationTurns) and fixed for the route's life. The base game ran a whole number of round trips
+	// instead (at least 2), so routes lasted anywhere from about half to double the target. The unit keeps going
+	// back and forth until the turn comes (ExpireRoutes ends it then).
 	m_aTradeConnections[iNewTradeRouteIndex].m_iCircuitsCompleted = 0;
 	m_aTradeConnections[iNewTradeRouteIndex].m_iCircuitsToComplete = INT_MAX;	// never stops on round trips
-	m_aTradeConnections[iNewTradeRouteIndex].m_iTurnRouteComplete = GetTradeRouteDurationTurns() + GC.getGame().getGameTurn();
+	m_aTradeConnections[iNewTradeRouteIndex].m_iTurnRouteComplete = GetTradeRouteDurationTurns(eOriginPlayer) + GC.getGame().getGameTurn();
 
 	GET_PLAYER(eOriginPlayer).GetTrade()->UpdateTradeConnectionValues();
 	if (eDestPlayer != eOriginPlayer)
@@ -401,12 +402,19 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 }
 
 //	--------------------------------------------------------------------------------
-/// Snowve: how many turns a new trade route lasts. TRADE_ROUTE_DURATION_QUICK (Override/CIV5Units.xml Defines) is
-/// the length on Quick speed; other speeds scale it by their CulturePercent against Quick's (as the base game's
-/// 30-turn target scaled), rounded.
-int CvGameTrade::GetTradeRouteDurationTurns()
+/// Snowve: how many turns a trade route eOriginPlayer sends now lasts. The length on Quick speed depends on the
+/// sender's current era (CvGlobals::getTradeRouteDurationQuickForEra: TRADE_ROUTE_DURATION_QUICK_<era> in
+/// Override/CIV5Units.xml Defines, else TRADE_ROUTE_DURATION_QUICK); other speeds scale it by their CulturePercent
+/// against Quick's (as the base game's 30-turn target scaled), rounded.
+int CvGameTrade::GetTradeRouteDurationTurns(PlayerTypes eOriginPlayer)
 {
-	int iQuickTurns = GC.getTRADE_ROUTE_DURATION_QUICK();
+	EraTypes eEra = NO_ERA;
+	if (eOriginPlayer >= 0 && eOriginPlayer < MAX_PLAYERS)
+	{
+		eEra = GET_PLAYER(eOriginPlayer).GetCurrentEra();
+	}
+
+	int iQuickTurns = GC.getTradeRouteDurationQuickForEra(eEra);
 	if (iQuickTurns <= 0)
 	{
 		iQuickTurns = 25;
