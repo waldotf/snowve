@@ -35,6 +35,7 @@ Not yet tested in a live game.
 ### Civilizations
 
 - Tikal – Ajaw: Range 3 (has the Range promotion instead of Logistics). It no longer attacks twice per turn or moves after attacking.
+- Call of Duty – Tactical Insertion: a killstreak of 25 now gives a Nuclear Missile in the Capital. Before, it gave nothing: the Atomic Bomb it was meant to give does not exist in this mod.
 
 ## 8.5.3-B3.9
 

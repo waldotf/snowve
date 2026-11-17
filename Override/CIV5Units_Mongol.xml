@@ -144859,7 +144859,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Tactical Insertion</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_COD">
-			<Text>Gunpowder units have +50% [ICON_STRENGTH] Combat Strength, but are removed 10 turns after they were created; upgrading does not restart the count. After 25 enemy units killed in combat in a row without losing a unit in combat, an Atomic Bomb appears in the [ICON_CAPITAL] Capital.</Text>
+			<Text>Gunpowder units have +50% [ICON_STRENGTH] Combat Strength, but are removed 10 turns after they were created; upgrading does not restart the count. After 25 enemy units killed in combat in a row without losing a unit in combat, a Nuclear Missile appears in the [ICON_CAPITAL] Capital.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_COD_TACTICAL_INSERTION">
 			<Text>Tactical Insertion</Text>
@@ -144871,10 +144871,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Killstreak</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_COD_KILLSTREAK_HELP">
-			<Text>Each copy is one enemy unit killed in combat in a row. At 25, an Atomic Bomb appears in the [ICON_CAPITAL] Capital.</Text>
+			<Text>Each copy is one enemy unit killed in combat in a row. At 25, a Nuclear Missile appears in the [ICON_CAPITAL] Capital.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_COD_KILLSTREAK_NUKE">
-			<Text>Killstreak of 25: an Atomic Bomb is ready in your [ICON_CAPITAL] Capital.</Text>
+			<Text>Killstreak of 25: a Nuclear Missile is ready in your [ICON_CAPITAL] Capital.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_COD_KILLSTREAK_NUKE_SHORT">
 			<Text>Tactical Nuke incoming</Text>
