@@ -323491,8 +323491,7 @@ Fruitstrike
 
 	<!-- Iran (Ruhollah Khomeini). Unique ability Ma'alim fi at-Tariq: Trait_CapitalBuildingYieldModifiers adds +1% Production
 	     and +1% Culture in the capital per building and National Wonder in it (CvCity::GetCapitalBuildingTraitModifier: Cost
-	     or FaithCost above 0, or CountsAsNationalWonder; world wonders and hidden helper buildings don't count), and
-	     Trait_ResourceProductionCostModifiers doubles the Production cost of anything that needs Uranium.
+	     or FaithCost above 0, or CountsAsNationalWonder; world wonders and hidden helper buildings don't count).
 	     Sherkat-e Melli-ye Naft-e replaces the East India Company (row in the main Buildings block): a free Oil Refinery in
 	     every city, a 1-Oil resource in each city (Buildings.ResourceSpawnAllCities), Oil revealed in Iran's territory
 	     before Biology (Buildings.ResourceRevealInBorders). Shahed Drone replaces the Guided Missile, whose class is
@@ -323527,11 +323526,6 @@ Fruitstrike
 		<Column name="Modifier" type="integer"/>
 	</Table>
 	<Trait_ResourceProductionCostModifiers>
-		<Row>
-			<TraitType>TRAIT_IRAN_MAALIM</TraitType>
-			<ResourceType>RESOURCE_URANIUM</ResourceType>
-			<Modifier>100</Modifier>
-		</Row>
 	</Trait_ResourceProductionCostModifiers>
 
 	<Trait_FreePromotionUnitCombats>

@@ -145565,7 +145565,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1902 - 1989 AD</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_IRAN_MAALIM_DESC">
-		<Text>+1% [ICON_PRODUCTION] Production and +1% [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital for each building and National Wonder in it. Units and buildings that require [ICON_RES_URANIUM] Uranium (nuclear weapons, the Nuclear Plant, the Giant Death Robot) take twice as long to build.</Text>
+		<Text>+1% [ICON_PRODUCTION] Production and +1% [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital for each building and National Wonder in it.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_IRAN_MAALIM_SHORT_DESC">
 		<Text>Ma'alim fi at-Tariq</Text>
