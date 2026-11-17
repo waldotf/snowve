@@ -245239,7 +245239,7 @@ Fruitstrike
 			<PolicyType>POLICY_WORKERS_FACULTIES</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>20</YieldMod>
+			<YieldMod>25</YieldMod>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType>
