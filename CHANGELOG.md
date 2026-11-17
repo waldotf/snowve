@@ -52,6 +52,10 @@ Not yet tested in a live game.
 - Tikal – Ajaw: Range 3 (has the Range promotion instead of Logistics). It no longer attacks twice per turn or moves after attacking.
 - Call of Duty – Tactical Insertion: a killstreak of 25 now gives a Nuclear Missile in the Capital. Before, it gave nothing: the Atomic Bomb it was meant to give does not exist in this mod.
 
+### Main menu
+
+- The patch notes panel has a "Changes from Malros Mod" button. It lists where this mod differs from the original Malros Mod 8.5.3: new and changed civilizations, policies, religion, units, buildings, lobby and interface. The same list is in CHANGES-FROM-MALROS.md in the mod folder.
+
 ## 8.5.3-B3.9
 
 Not yet tested in a live game. Everyone must reinstall this build and start a new game.

@@ -70,25 +70,44 @@ end)
 -------------------------------------------------
 -- Patch Notes
 -------------------------------------------------
-local g_PatchNotesHeaderIM = InstanceManager:new( "PatchNotesHeader", "Root", Controls.PatchNotesStack );
-local g_PatchNotesEntryIM = InstanceManager:new( "PatchNotesEntry", "Text", Controls.PatchNotesStack );
+-- Two lists in the same panel: this version's patch notes and the changes from the
+-- original Malros Mod. Each has its own stack, so both are built once.
+function BuildNotesList( tNotes, stack, scroll )
+	local headerIM = InstanceManager:new( "PatchNotesHeader", "Root", stack );
+	local entryIM = InstanceManager:new( "PatchNotesEntry", "Text", stack );
 
-function BuildPatchNotes()
-	Controls.PatchNotesTitle:SetText( g_PatchNotes.ModVersion );
-	Controls.PatchNotesSubtitle:SetText( g_PatchNotes.Subtitle );
-
-	for _, tSection in ipairs( g_PatchNotes.Sections ) do
-		g_PatchNotesHeaderIM:GetInstance().Text:SetText( tSection.Header );
+	for _, tSection in ipairs( tNotes.Sections ) do
+		headerIM:GetInstance().Text:SetText( tSection.Header );
 		for _, sEntry in ipairs( tSection.Entries ) do
-			g_PatchNotesEntryIM:GetInstance().Text:SetText( "[ICON_BULLET]" .. sEntry );
+			entryIM:GetInstance().Text:SetText( "[ICON_BULLET]" .. sEntry );
 		end
 	end
 
-	Controls.PatchNotesStack:CalculateSize();
-	Controls.PatchNotesStack:ReprocessAnchoring();
-	Controls.PatchNotesScroll:CalculateInternalSize();
+	stack:CalculateSize();
+	stack:ReprocessAnchoring();
+	scroll:CalculateInternalSize();
 end
-BuildPatchNotes();
+BuildNotesList( g_PatchNotes, Controls.PatchNotesStack, Controls.PatchNotesScroll );
+BuildNotesList( g_MalrosChanges, Controls.MalrosChangesStack, Controls.MalrosChangesScroll );
+
+function ShowMalrosChanges( bShow )
+	Controls.PatchNotesScroll:SetHide( bShow );
+	Controls.MalrosChangesScroll:SetHide( not bShow );
+	if bShow then
+		Controls.PatchNotesTitle:SetText( g_MalrosChanges.Title );
+		Controls.PatchNotesSubtitle:SetText( g_MalrosChanges.Subtitle );
+		Controls.PatchNotesModeLabel:SetText( "Latest patch notes" );
+	else
+		Controls.PatchNotesTitle:SetText( g_PatchNotes.ModVersion );
+		Controls.PatchNotesSubtitle:SetText( g_PatchNotes.Subtitle );
+		Controls.PatchNotesModeLabel:SetText( "Changes from Malros Mod" );
+	end
+end
+ShowMalrosChanges( false );
+
+Controls.PatchNotesMode:RegisterCallback( Mouse.eLClick, function()
+	ShowMalrosChanges( Controls.MalrosChangesScroll:IsHidden() );
+end)
 
 -- Hiding stores the notes' ID, so the panel stays hidden until the notes change.
 function ShowPatchNotes( bShow )
