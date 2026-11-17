@@ -248,14 +248,16 @@ const SnowvePatchFingerprint& GetSnowvePatchFingerprint()
 // missing there or differs, and deletes a .lua there that Maps\ no longer has. Nothing else under
 // Assets\Maps is touched, and nothing at all if the DLL isn't in an Assets\DLC\<folder>.
 //
-// Called from DllMain, the earliest point the DLL runs: the game parses map scripts during startup
-// ("Discover and Parse Base Game Map Scripts" in stopwatch.log, before "Reload GameCore DLL"), so a
-// copy made later in that run only shows on the next launch. What it did is logged to Database.log
-// by PerformDatabasePostProcessing, and a failure is sent to Sentry once per run.
+// Called from DllMain, the earliest point the DLL runs. That is still after the map scan of the same
+// DLC activation ("Discover and Parse Base Game Map Scripts" in stopwatch.log comes before the DLL is
+// loaded in "Reload GameCore DLL"), so whenever this load copied or deleted a file, the map list the
+// game just built is out of date. The front end then reloads the DLC once to scan again
+// (SnowveRescanMapsIfStale, UI/MPGameDefaults.lua), seeing the change in the maps= part of
+// SNOWVE_PATCH_PARTS. What this did is logged to xml.log, and a failure is sent to Sentry once per run.
 //------------------------------------------------------------------------------
 namespace
 {
-std::string s_strSnowveMapSync;			// what SnowveSyncMapScripts did, for Database.log
+std::string s_strSnowveMapSync;			// what SnowveSyncMapScripts did, for xml.log
 bool s_bSnowveMapSyncFailed = false;
 bool s_bSnowveMapSyncReported = false;
 

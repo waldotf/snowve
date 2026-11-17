@@ -8,9 +8,10 @@
 ------------------------------------------------------------------------------
 
 --	Snowve: Ocean WvE v2.0, from the Weevee 11.1.0 repo
---	(https://github.com/brunotho/Weevee-v11.1.0-Map), bundled with the mod. It
---	makes the same maps as v2.0 there; only its name and its helpers' file names
---	changed. Like Weevee Map (Hoi), it uses the shared Snowve*W.lua helpers plus
+--	(https://github.com/brunotho/Weevee-v11.1.0-Map), bundled with the mod. Its
+--	name, description and helpers' file names changed, and Snowve added coconut
+--	to the luxuries it places (below); otherwise it makes the same maps as v2.0
+--	there. Like Weevee Map (Hoi), it uses the shared Snowve*W.lua helpers plus
 --	SnowveWeeveeHoiW.lua, which together are 11.1.0's: see README.md here.
 ------------------------------------------------------------------------------
 
@@ -18,14 +19,34 @@ include("SnowveMapGeneratorW");
 include("SnowveMultilayeredFractalW");
 include("SnowveFeatureGeneratorW");
 include("SnowveTerrainGeneratorW");
+include("SnowveExtraLuxuriesW");
 include("SnowveWeeveeHoiW"); -- last: replaces the shared helpers' functions that 11.1.0 changed
+
+------------------------------------------------------------------------------
+-- Snowve: coconut, a Lekmod luxury v2.0 never placed (SnowveExtraLuxuriesW.lua:
+-- weights and plot lists). Wraps SnowveWeeveeHoiW.lua's __CustomInit, which
+-- AssignStartingPlots.Create calls last.
+local CustomInitHoi = AssignStartingPlots.__CustomInit;
+function AssignStartingPlots:__CustomInit()
+	CustomInitHoi(self);
+	SnowveAddExtraLuxuries(self, {"RESOURCE_COCONUT"});
+end
+local GetIndicesForLuxuryTypeHoi = AssignStartingPlots.GetIndicesForLuxuryType;
+function AssignStartingPlots:GetIndicesForLuxuryType(resource_ID)
+	local p, s, t, q = SnowveExtraLuxuryLists(self, resource_ID);
+	if p ~= nil then
+		return p, s, t, q;
+	end
+	return GetIndicesForLuxuryTypeHoi(self, resource_ID);
+end
+------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------------
 function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	return {
 		Name = "Ocean WvE",
-		Description = "HellBlazers Teamer Map combined with Skirmish. Uses Leszek Deska's mirroring algorithm. Frankensteined together by Meota.",
+		Description = "Weevee's mirrored two-team map, west against east, on a narrower map with an inland sea in each half and no ocean along the map edges.[NEWLINE][NEWLINE]Ocean WvE v2.0, from the Weevee 11.1.0 repository (github.com/brunotho/Weevee-v11.1.0-Map), based on Meota's Weevee.",
 		SupportsMultiplayer = true,
 		IconIndex = 18,
 		CustomOptions = {world_age, temperature, rainfall,

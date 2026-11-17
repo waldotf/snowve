@@ -7,8 +7,9 @@
 --	Copyright (c) 2010 Firaxis Games, Inc. All rights reserved.
 ------------------------------------------------------------------------------
 
---	Snowve: Weevee v10.5 by Meota, bundled with the mod. It makes the same maps
---	as v10.5; only its name and its helpers' file names changed. The helpers
+--	Snowve: Weevee v10.5 by Meota, bundled with the mod. Its name, description
+--	and helpers' file names changed, and Snowve added rubber and coconut to the
+--	luxuries it places (below); otherwise it makes the same maps as v10.5. The helpers
 --	(Snowve*W.lua) are shared with Weevee Map (Hoi): see README.md here.
 ------------------------------------------------------------------------------
 
@@ -16,13 +17,32 @@ include("SnowveMapGeneratorW");
 include("SnowveMultilayeredFractalW");
 include("SnowveFeatureGeneratorW");
 include("SnowveTerrainGeneratorW");
+include("SnowveExtraLuxuriesW");
+
+------------------------------------------------------------------------------
+-- Snowve: rubber and coconut, Lekmod luxuries the v10.5 helpers don't list, so
+-- that this map places them (SnowveExtraLuxuriesW.lua: weights and plot lists).
+-- Added here rather than in the shared helpers, so that each map picks its own.
+-- AssignStartingPlots.Create calls __CustomInit last; the helpers' is empty.
+function AssignStartingPlots:__CustomInit()
+	SnowveAddExtraLuxuries(self, {"RESOURCE_RUBBER", "RESOURCE_COCONUT"});
+end
+local GetIndicesForLuxuryTypeV105 = AssignStartingPlots.GetIndicesForLuxuryType;
+function AssignStartingPlots:GetIndicesForLuxuryType(resource_ID)
+	local p, s, t, q = SnowveExtraLuxuryLists(self, resource_ID);
+	if p ~= nil then
+		return p, s, t, q;
+	end
+	return GetIndicesForLuxuryTypeV105(self, resource_ID);
+end
+------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------------
 function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	return {
 		Name = "Weevee Map (Standard)",
-		Description = "HellBlazers Teamer Map combined with Skirmish. Uses Leszek Deska's mirroring algorithm. Frankensteined together by Meota.",
+		Description = "Two teams, west against east, on a mirrored map: both sides get the same land and resources. Snowve's usual map, with the lobby's Snowve presets: a snow barrier in the middle, Legendary Start, capitals at least 6 tiles from the front and the back.[NEWLINE][NEWLINE]Weevee v10.5 by Meota: HellBlazers' Teamer Map combined with Skirmish, mirrored with Leszek Deska's algorithm.",
 		SupportsMultiplayer = true,
 		IconIndex = 18,
 		CustomOptions = {world_age, temperature, rainfall,

@@ -8,15 +8,19 @@
 ------------------------------------------------------------------------------
 
 --	Snowve: Weevee 11.1.0 (https://github.com/brunotho/Weevee-v11.1.0-Map),
---	bundled with the mod. It makes the same maps as 11.1.0; only its name, its
---	"script loaded" log lines and its helpers' file names changed. It uses the
---	shared Snowve*W.lua helpers plus SnowveWeeveeHoiW.lua: see README.md here.
+--	bundled with the mod. With its options on their defaults it makes the same
+--	maps as 11.1.0 apart from coconut; its name, "script loaded" log lines,
+--	description and helpers' file names changed, and Snowve added coconut to
+--	the luxuries it places and the Min Unique Luxuries and Min Triplicate
+--	Luxuries options (ApplyLuxMinimumOptions). It uses the shared
+--	Snowve*W.lua helpers plus SnowveWeeveeHoiW.lua: see README.md here.
 ------------------------------------------------------------------------------
 
 include("SnowveMapGeneratorW");
 include("SnowveMultilayeredFractalW");
 include("SnowveFeatureGeneratorW");
 include("SnowveTerrainGeneratorW");
+include("SnowveExtraLuxuriesW");
 include("SnowveWeeveeHoiW"); -- last: replaces the shared helpers' functions that 11.1.0 changed
 
 print("Weevee Map (Hoi) script loaded");
@@ -98,6 +102,23 @@ end
 WeeveeDbg("script loaded (Hoi)");
 
 local OPT_CENTER_SPLIT = 1;
+-- Snowve: lobby options for the luxury tier targets (ResolveLuxTargets,
+-- ApplyLuxMinimumOptions). Position 1 is Default; position v is FIRST + v - 2.
+local OPT_LUX_MIN_UNIQUE = 2;
+local OPT_LUX_MIN_TRIP = 3;
+local LUX_MIN_UNIQUE_FIRST = 10;
+local LUX_MIN_UNIQUE_LAST = 30;
+local LUX_MIN_TRIP_FIRST = 1;
+local LUX_MIN_TRIP_LAST = 10;
+function LuxMinimumOptionValues(first, last)
+	local values = {"Default"};
+	local n = first;
+	while n <= last do
+		table.insert(values, tostring(n));
+		n = n + 1;
+	end
+	return values;
+end
 -- Frozen value of the former "Barrier Width" custom option (was the
 -- default, index 3 = width 4) now that the option itself has been removed.
 local BARRIER_WIDTH_FROZEN_OPS = 3;
@@ -202,7 +223,7 @@ end
 function GetMapScriptInfo()
 	return {
 		Name = "Weevee Map (Hoi)",
-		Description = "",
+		Description = "Weevee rebuilt: two teams, west against east, on a mirrored map with a snow barrier in the middle. Pick a climate: Standard, Standard - Diagonal (the front runs diagonally), Murky, Oasis or Peaky. Capitals usually get 4 luxuries close to the city, and on Diagonal each side has at least two ways in through the snow. Made for 3v3 on Small.[NEWLINE][NEWLINE]Weevee 11.1.0 (github.com/brunotho/Weevee-v11.1.0-Map), based on Meota's Weevee v10.5.",
 		IsAdvancedMap = false,
 		SupportsMultiplayer = true,
 		IconIndex = 18,
@@ -222,6 +243,21 @@ function GetMapScriptInfo()
 				},
 				DefaultValue = 1,
 				SortPriority = -99,
+			},
+			-- Snowve: OPT_LUX_MIN_UNIQUE and OPT_LUX_MIN_TRIP (ApplyLuxMinimumOptions)
+			{
+				Name = "Min Unique Luxes",	-- short enough for the lobby's label column
+				Description = "The fewest luxury types each side has at least one of. Default rolls 15-24 per game (8-11 with one player per side). A number fixes it: the map adds luxuries up to it and removes extra ones back down toward it. A map that can't reach it is generated again, and kept after 8 tries.",
+				Values = LuxMinimumOptionValues(LUX_MIN_UNIQUE_FIRST, LUX_MIN_UNIQUE_LAST),
+				DefaultValue = 1,
+				SortPriority = -98,
+			},
+			{
+				Name = "Min Triple Luxes",
+				Description = "The fewest luxury types each side has 3 or more of. Default is 3 (1 with one player per side; 7-13 with four, where it is a middle tier). A number fixes it, the same way as Min Unique Luxes; the unique and duplicate counts are raised to at least it.",
+				Values = LuxMinimumOptionValues(LUX_MIN_TRIP_FIRST, LUX_MIN_TRIP_LAST),
+				DefaultValue = 1,
+				SortPriority = -97,
 			},
 		},
 	}
@@ -1452,6 +1488,10 @@ function AssignStartingPlots:__InitLuxuryWeights()
 	ApplyWastelandLuxuryWeights(self);
 	ApplyTongueLuxuryWeights(self);
 	ApplyLiberalCoastalLuxuryWeights(self);
+	-- Snowve: coconut, a Lekmod luxury 11.1.0 never placed (SnowveExtraLuxuriesW.lua).
+	-- Last, so it is in the jungle list Tongue builds too. The Sun God cap
+	-- (GetSungodLuxuryIDs) already counted it.
+	SnowveAddExtraLuxuries(self, {"RESOURCE_COCONUT"});
 end
 ------------------------------------------------------------------------------
 local AssignLuxuryToRegionVanilla = AssignStartingPlots.AssignLuxuryToRegion;
@@ -1520,6 +1560,10 @@ local GetIndicesForLuxuryTypeVanilla = AssignStartingPlots.GetIndicesForLuxuryTy
 function AssignStartingPlots:GetIndicesForLuxuryType(resource_ID)
 	if resource_ID == nil then
 		return 4, 10, 5, 11;
+	end
+	local ep, es, et, eq = SnowveExtraLuxuryLists(self, resource_ID);	-- Snowve: coconut
+	if ep ~= nil then
+		return ep, es, et, eq;
 	end
 	local p, s, t, q = GetIndicesForLuxuryTypeVanilla(self, resource_ID);
 	local cfg = GetBarrierConfig();
@@ -9399,8 +9443,64 @@ function ResolveLuxTargets()
 		end
 		luxWant[nSide] = LUX_TOP_TIER;
 	end
+	ApplyLuxMinimumOptions(luxWant);
 	print("Lux targets " .. LuxTierText(nil, luxWant));
 	return luxWant;
+end
+------------------------------------------------------------------------------
+-- Snowve: the lobby's Min Unique Luxuries and Min Triplicate Luxuries replace
+-- the unique tier (want[1]) and the triplicate tier (want[3]) with the chosen
+-- number. The target is already a minimum: EnsureLuxuryQuota pads up to it,
+-- TrimLuxuryQuotaExcess trims extra toward it, and GenerateMap retries a map
+-- short of it (keeping the 8th try). The tiers stay in order, since a type with
+-- k+1 copies also has k: middle tiers are capped at the unique number, the
+-- tiers below triplicate raised to at least it (which can raise the unique
+-- number past its option), and the tiers above capped at it. With both on
+-- Default this changes nothing; the roll above always runs, so the map's other
+-- random choices are the same whatever is picked.
+function LuxMinimumOption(opt, first, last)
+	local v = Map.GetCustomOption(opt);
+	if v == nil or v <= 1 then
+		return nil;
+	end
+	return math.min(first + v - 2, last);
+end
+function ApplyLuxMinimumOptions(want)
+	local minUnique = LuxMinimumOption(OPT_LUX_MIN_UNIQUE, LUX_MIN_UNIQUE_FIRST, LUX_MIN_UNIQUE_LAST);
+	local minTrip = LuxMinimumOption(OPT_LUX_MIN_TRIP, LUX_MIN_TRIP_FIRST, LUX_MIN_TRIP_LAST);
+	if minUnique == nil and minTrip == nil then
+		return;
+	end
+	local n = #want;
+	local k;
+	if minUnique ~= nil then
+		want[1] = minUnique;
+		k = 2;
+		while k <= n do
+			if want[k] > want[1] then
+				want[k] = want[1];
+			end
+			k = k + 1;
+		end
+	end
+	if minTrip ~= nil and n >= 3 then
+		want[3] = minTrip;
+		k = 2;
+		while k >= 1 do
+			if want[k] < want[k + 1] then
+				want[k] = want[k + 1];
+			end
+			k = k - 1;
+		end
+		k = 4;
+		while k <= n do
+			if want[k] > want[k - 1] then
+				want[k] = want[k - 1];
+			end
+			k = k + 1;
+		end
+	end
+	print("Lux minimum options: unique " .. tostring(minUnique) .. ", triplicate " .. tostring(minTrip));
 end
 function IsWeeveeLuxuryID(res)
 	if res == nil or res == -1 then

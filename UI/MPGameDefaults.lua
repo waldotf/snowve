@@ -24,9 +24,10 @@ local SNOWVE_DEFAULT_MAP_OPTIONS = {
 	[11] = 2,	-- Front Mountain %: 25%
 };
 
--- Snowve's multiplayer values for game options whose GameOptions Default differs.
--- Set here rather than in the table so single player keeps the table's defaults
--- (the AI options especially). gameoptions.md lists every lobby default.
+-- Snowve's lobby values for game options whose GameOptions Default differs, set by
+-- Reset in the multiplayer lobby and in the single player setup
+-- (ApplySnowveLobbyDefaults; single player skips the options it doesn't offer).
+-- A setup that is never reset keeps the table's defaults.
 local SNOWVE_MP_GAME_OPTIONS = {
 	GAMEOPTION_END_TURN_TIMER_ENABLED = true,
 	GAMEOPTION_STRAT_REVEAL = true,
@@ -46,6 +47,171 @@ local SNOWVE_MP_GAME_OPTIONS = {
 -- (CvGame::getMaxTurnLen), so 100 is the standard relative timer.
 local SNOWVE_MP_TURN_TIME = 100;
 
+-------------------------------------------------
+-- Snowve: the DLL copies the mod's Maps\*.lua into Assets\Maps\Snowve when it
+-- loads (SnowveSyncMapScripts, CvDllDatabaseUtility.cpp), copying only files that
+-- are missing or whose bytes differ. Every DLC activation parses map scripts
+-- before it loads the DLL, so on the launch where that copy changes anything (a
+-- fresh install, an update that changed, added or removed a map, or a deleted
+-- Assets\Maps\Snowve) the map list is out of date. FrontEnd.lua (before the
+-- license screen) and MainMenu.lua call this right after Modding.ActivateDLC().
+-- It reloads the DLC (SnowveReloadDLC), which parses map scripts again, when
+-- - the maps= part of SNOWVE_PATCH_PARTS (the DLL's hash of the mod's Maps
+--   folder) differs from MapListHash, the hash the list was last updated for
+--   (SnowveData user data), or
+-- - the default map isn't listed (the copies were deleted, or a copy failed).
+-- At most once per game launch (MapRescanLaunch): the DLL stays loaded through
+-- the reloads, so nothing else would stop a reload on every return to the main
+-- menu. A launch is told apart by when the game started, os.time() - os.clock()
+-- (os.clock counts from the game's start). Without os, a missing map only gets a
+-- reload when the maps also changed. Returns true if it reloaded.
+-------------------------------------------------
+local function ReadSnowveDefine(name)
+	local value = nil;
+	for row in DB.Query("SELECT Value FROM Defines WHERE Name = '" .. name .. "'") do
+		value = row.Value;
+	end
+	return value;
+end
+
+-- A DLC activation only runs when the set of active DLC changes:
+-- Modding.DeactivateMods() then Modding.ActivateDLC() at the main menu did
+-- nothing (no SetActiveDLCandMods in stopwatch.log, both calls in the same
+-- millisecond). So this disallows one optional DLC the player has
+-- (PreGame.SetDLCAllowed, what the lobby's DLC checkboxes do), activates the
+-- allowed DLC as the staging room does, then allows it again and activates all
+-- DLC as the main menu does: two full reloads, each parsing map scripts, about
+-- 5 s each whichever DLC it is (database rollback, localization, map parse,
+-- cache). Never an expansion: Gods and Kings and Brave New World also have
+-- IsBaseContentUpgrade 0, and the mod needs both. Returns false if there is no
+-- other DLC to toggle.
+local SNOWVE_RELOAD_NEVER_TOGGLE = {
+	["0E3751A1F8404E1B9706519BF484E59D"] = true,	-- Expansion: Gods and Kings
+	["6DA0763641234018B6436575B4EC336B"] = true,	-- Expansion: Brave New World
+};
+local function SnowveReloadDLC()
+	local probe = nil;
+	for row in GameInfo.DownloadableContent() do
+		local id = string.upper((string.gsub(tostring(row.PackageID), "[^%w]", "")));
+		if(probe == nil and row.IsBaseContentUpgrade == 0 and not SNOWVE_RELOAD_NEVER_TOGGLE[id]
+			and PreGame.IsDLCAllowed(row.PackageID)) then
+			probe = row.PackageID;
+		end
+	end
+	if(probe == nil) then
+		return false;
+	end
+	print("Snowve: reloading the DLC with " .. tostring(probe) .. " off, then all DLC");
+	PreGame.SetDLCAllowed(probe, false);
+	Modding.ActivateAllowedDLC();
+	PreGame.SetDLCAllowed(probe, true);
+	Modding.ActivateDLC();
+	return true;
+end
+
+-- When the game was started, in seconds since 1970: the same throughout one launch,
+-- within a second either way. nil without os.
+local function SnowveLaunchTime()
+	if(os == nil or os.time == nil or os.clock == nil) then
+		return nil;
+	end
+	return math.floor(os.time() - os.clock());
+end
+
+function SnowveRescanMapsIfStale()
+	local userData = Modding.OpenUserData("SnowveData", 1);
+	local parts = ReadSnowveDefine("SNOWVE_PATCH_PARTS");
+	local mapsHash = (parts ~= nil) and tonumber(string.match(tostring(parts), "maps=(%x+)") or "", 16) or nil;
+	local changed = (mapsHash ~= nil) and (userData.GetValue("MapListHash") ~= mapsHash);
+	local listed = GameInfo.MapScripts{Name = SNOWVE_DEFAULT_MAP_NAME}() ~= nil;
+	if(not changed and listed) then
+		return false;
+	end
+	local reason = changed and "the mod's maps changed since the map list was last updated" or (SNOWVE_DEFAULT_MAP_NAME .. " is not in the map list");
+	local launch = SnowveLaunchTime();
+	local lastLaunch = userData.GetValue("MapRescanLaunch");
+	if(launch ~= nil and lastLaunch ~= nil and math.abs(launch - lastLaunch) <= 2) then
+		print("Snowve: " .. reason .. ", already reloaded the DLC this launch");
+		return false;
+	end
+	if(launch == nil and not changed) then
+		print("Snowve: " .. reason .. ", but without os.time this launch can't be told from the last; no reload");
+		return false;
+	end
+	userData.SetValue("MapRescanLaunch", launch or 0);
+	print("Snowve: " .. reason .. "; reloading the DLC to parse map scripts again");
+	-- ContentSwitch.lua's popup text, looked up now: during the reload the text
+	-- database is rebuilt, and a key set then showed raw.
+	local message = Locale.ConvertTextKey("TXT_KEY_SNOWVE_UPDATING_MAPS");
+	if(message == nil or message == "" or message == "TXT_KEY_SNOWVE_UPDATING_MAPS") then
+		message = "Updating Snowve's maps... Please Wait.";
+	end
+	LuaEvents.SnowveContentSwitchMessage(message);
+	local bReloaded = SnowveReloadDLC();
+	LuaEvents.SnowveContentSwitchMessage(nil);
+	-- Without a reload (no DLC to toggle) the list is still up to date from the next
+	-- launch on, since the copies are there now, so this is recorded either way.
+	if(mapsHash ~= nil) then
+		userData.SetValue("MapListHash", mapsHash);
+	end
+	if(not bReloaded) then
+		print("Snowve: no optional DLC to toggle, so no reload; the maps show from the next launch");
+		return false;
+	end
+	print("Snowve: after the rescan " .. SNOWVE_DEFAULT_MAP_NAME .. " is " .. ((GameInfo.MapScripts{Name = SNOWVE_DEFAULT_MAP_NAME}() ~= nil) and "listed" or "still not listed"));
+	return true;
+end
+
+-------------------------------------------------
+-------------------------------------------------
+-- Snowve: the Map Type lists (MPGameOptions.lua, the single player
+-- AdvancedSetup.lua) put the mod's own maps first, under a "Snowve Maps"
+-- heading, and the rest under "Other Maps". The mod's maps are the ones the DLL
+-- copies into Assets\Maps\Snowve (SnowveSyncMapScripts). A heading is a
+-- disabled entry whose Void1 is -1, which the selection callbacks ignore.
+function IsSnowveMapScript(fileName)
+	return fileName ~= nil and string.find(string.lower(fileName), "\\maps\\snowve\\", 1, true) ~= nil;
+end
+
+-- Sorts a Map Type list: the mod's maps first, then the rest, each in the
+-- screen's own order (less).
+function SnowveSortMapEntries(entries, less)
+	table.sort(entries, function(a, b)
+		local snowveA = IsSnowveMapScript(a.FileName);
+		local snowveB = IsSnowveMapScript(b.FileName);
+		if(snowveA ~= snowveB) then
+			return snowveA;
+		end
+		return less(a, b);
+	end);
+end
+
+-- Adds the heading that belongs before sorted entry i, if any: "Snowve Maps"
+-- before the first of the mod's maps, "Other Maps" before the first map after
+-- them. No headings when the list has none of the mod's maps.
+function AddSnowveMapHeading(pullDown, entries, i)
+	if(entries[1] == nil or not IsSnowveMapScript(entries[1].FileName)) then
+		return;
+	end
+	local textKey = nil;
+	if(i == 1) then
+		textKey = "TXT_KEY_SNOWVE_MAPS_HEADING";
+	elseif(not IsSnowveMapScript(entries[i].FileName) and IsSnowveMapScript(entries[i - 1].FileName)) then
+		textKey = "TXT_KEY_SNOWVE_OTHER_MAPS_HEADING";
+	end
+	if(textKey == nil) then
+		return;
+	end
+	local controlTable = {};
+	pullDown:BuildEntry( "InstanceOne", controlTable );
+	controlTable.Button:SetText( "[COLOR_POSITIVE_TEXT]" .. Locale.ConvertTextKey(textKey) .. "[ENDCOLOR]" );
+	controlTable.Button:SetToolTipString( "" );
+	controlTable.Button:SetVoid1( -1 );
+	controlTable.Button:SetDisabled( true );
+end
+
+-------------------------------------------------
+-------------------------------------------------
 -- FileName of the default map script, or nil if no multiplayer map script is loaded.
 function GetSnowveDefaultMapScript()
 	local mapScript = GameInfo.MapScripts{Name = SNOWVE_DEFAULT_MAP_NAME, SupportsMultiplayer = 1}();
@@ -69,15 +235,38 @@ end
 
 -------------------------------------------------
 -------------------------------------------------
-function ResetMultiplayerOptions()
+-- Snowve: true if fileName is the default map (Weevee Map (Standard)).
+function IsSnowveDefaultMapScript(fileName)
+	if(fileName == nil) then
+		return false;
+	end
+	local row = GameInfo.MapScripts{FileName = fileName}();
+	return row ~= nil and row.Name == SNOWVE_DEFAULT_MAP_NAME;
+end
 
-	-- Default custom civ names
-	PreGame.SetLeaderName( 0, "");
-	PreGame.SetCivilizationDescription( 0, "");
-	PreGame.SetCivilizationShortDescription( 0, "");
-	PreGame.SetCivilizationAdjective( 0, "");
-	
-		-- Default Map Size
+-- Snowve: called by the Map Type pulldowns (MPGameOptions.lua, the single player
+-- AdvancedSetup.lua) after they set the map script. Picking Weevee Map (Standard)
+-- from another map resets the map options and applies its presets, as Reset does;
+-- picking it again, or any other map, changes nothing. Returns true if it applied
+-- them (the lobby then broadcasts the settings).
+function ApplySnowveMapPresetsOnPick(previousFileName)
+	local fileName = PreGame.GetMapScript();
+	if(PreGame.IsRandomMapScript() or fileName == previousFileName or not IsSnowveDefaultMapScript(fileName)) then
+		return false;
+	end
+	PreGame.ResetMapOptions();
+	for optionID, value in pairs(SNOWVE_DEFAULT_MAP_OPTIONS) do
+		PreGame.SetMapOption(optionID, value);
+	end
+	return true;
+end
+
+-- Snowve: the lobby's defaults, shared by the multiplayer Reset
+-- (ResetMultiplayerOptions) and the single player setup's Reset (AdvancedSetup.lua).
+-- With bSinglePlayer it leaves out what single player doesn't offer: game options it
+-- hides (SupportsSinglePlayer false, such as the turn timer) and the turn timer length.
+function ApplySnowveLobbyDefaults(bSinglePlayer)
+	-- Default Map Size
 	local worldSize = GameInfo.Worlds["WORLDSIZE_SMALL"];
 	if(worldSize == nil) then
 		worldSize = GameInfo.Worlds()(); -- Get first world size found.
@@ -107,8 +296,7 @@ function ResetMultiplayerOptions()
 	PreGame.ResetMapOptions();
 
 	-- Snowve: Weevee Map (Standard)'s options (after ResetMapOptions, which clears them)
-	local defaultMap = GameInfo.MapScripts{Name = SNOWVE_DEFAULT_MAP_NAME, SupportsMultiplayer = 1}();
-	if(defaultMap ~= nil and defaultMap.FileName == mapScriptFileName) then
+	if(IsSnowveDefaultMapScript(mapScriptFileName)) then
 		for optionID, value in pairs(SNOWVE_DEFAULT_MAP_OPTIONS) do
 			PreGame.SetMapOption(optionID, value);
 		end
@@ -116,13 +304,29 @@ function ResetMultiplayerOptions()
 	
 	-- Snowve: game options and victories that differ from the table's defaults
 	for optionType, bValue in pairs(SNOWVE_MP_GAME_OPTIONS) do
-		PreGame.SetGameOption(optionType, bValue);
+		local option = GameInfo.GameOptions[optionType];
+		if(not bSinglePlayer or (option ~= nil and option.SupportsSinglePlayer)) then
+			PreGame.SetGameOption(optionType, bValue);
+		end
 	end
-	PreGame.SetPitbossTurnTime(SNOWVE_MP_TURN_TIME);
+	if(not bSinglePlayer) then
+		PreGame.SetPitbossTurnTime(SNOWVE_MP_TURN_TIME);
+	end
 	local diplomaticVictory = GameInfo.Victories["VICTORY_DIPLOMATIC"];
 	if(diplomaticVictory ~= nil) then
 		PreGame.SetVictory(diplomaticVictory.ID, false);
 	end
+end
+
+function ResetMultiplayerOptions()
+
+	-- Default custom civ names
+	PreGame.SetLeaderName( 0, "");
+	PreGame.SetCivilizationDescription( 0, "");
+	PreGame.SetCivilizationShortDescription( 0, "");
+	PreGame.SetCivilizationAdjective( 0, "");
+
+	ApplySnowveLobbyDefaults(false);
 
 	-- Default Game Options
 	if (PreGame.IsHotSeatGame()) then

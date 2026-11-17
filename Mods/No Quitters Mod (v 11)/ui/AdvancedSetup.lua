@@ -24,6 +24,7 @@
 include( "IconSupport" );
 include( "UniqueBonuses" );
 include( "InstanceManager" );
+include( "MPGameDefaults" );	-- Snowve: the lobby defaults, used by Reset and the Map Type pulldown
 
 -------------------------------------------------
 -- Globals
@@ -865,10 +866,12 @@ ScreenOptions = {
 			end
 		end
 		
-		table.sort(mapScripts, function(a, b) return Locale.Compare(a.Name, b.Name) == -1; end);
+		-- Snowve: the mod's maps first, under their own heading (MPGameDefaults.lua)
+		SnowveSortMapEntries(mapScripts, function(a, b) return Locale.Compare(a.Name, b.Name) == -1; end);
 		
 		for i, script in ipairs(mapScripts) do
 		
+			AddSnowveMapHeading(pullDown, mapScripts, i);
 			controlTable = {};
 			pullDown:BuildEntry( "InstanceOne", controlTable );
 		    
@@ -881,11 +884,16 @@ ScreenOptions = {
 		pullDown:RegisterSelectionCallback( function(id)
 			local mapScript = mapScripts[id];
 			
+			-- Snowve: a heading (Void1 -1, AddSnowveMapHeading) is not a map.
+			if(mapScript == nil and id ~= 0) then
+				return;
+			end
 			-- If this is an "error" entry (invalid WB file for example), do nothing.
 			if(mapScript.Error) then
 				return;
 			end
 			
+			local previousMapScript = PreGame.GetMapScript();	-- Snowve
 			PreGame.SetLoadWBScenario(false);
 			
 			if( id == 0 or mapScript == nil) then
@@ -978,6 +986,7 @@ ScreenOptions = {
 				end				
 			end
 			
+			ApplySnowveMapPresetsOnPick(previousMapScript);	-- Snowve: Weevee Map (Standard)'s presets
 			PerformPartialSync();
 		end);	
 	end,
@@ -1362,39 +1371,8 @@ function OnDefaultsClicked()
 		PreGame.SetTeam(i, i);
 	end
 	
-	-- Default Map Size
-	local worldSize = GameInfo.Worlds["WORLDSIZE_SMALL"];
-	if(worldSize == nil) then
-		worldSize = GameInfo.Worlds()(); -- Get first world size found.
-	end
-	PreGame.SetRandomWorldSize( false );
-	PreGame.SetWorldSize( worldSize.ID );
-	PreGame.SetNumMinorCivs( worldSize.DefaultMinorCivs );
-	
-	-- Default Map Type
-	PreGame.SetLoadWBScenario(false);
-	
-	local mapScript = GameInfo.MapScripts{FileName = "Assets\\Maps\\Continents.lua"}();
-	if(mapScript ~= nil) then
-		PreGame.SetRandomMapScript(false);
-		PreGame.SetMapScript(mapScript.FileName);
-	else
-		PreGame.SetRandomMapScript(true);
-	end
-	
-	-- Default Game Pace
-	local gameSpeed = GameInfo.GameSpeeds["GAMESPEED_STANDARD"];
-	if(gameSpeed == nil) then
-		gameSpeed = GameInfo.GameSpeeds()();
-	end
-	PreGame.SetGameSpeed(gameSpeed.ID);
-	
-	-- Default Start Era
-	local era = GameInfo.Eras["ERA_ANCIENT"];
-	if(era == nil) then
-		era = GameInfo.Eras()();
-	end
-	PreGame.SetEra(era.ID);
+	-- Snowve: map size, map and its presets, pace, era, max turns and game options are
+	-- the multiplayer lobby's (ApplySnowveLobbyDefaults in UI/MPGameDefaults.lua, below)
 	
 	--Default Difficulty to Chieftain
 	local handicap = GameInfo.HandicapInfos["HANDICAP_PRINCE"];
@@ -1407,12 +1385,8 @@ function OnDefaultsClicked()
 	for row in GameInfo.Victories() do
 		PreGame.SetVictory(row.ID, true);
 	end
-		
-	-- Reset Max Turns
-	PreGame.SetMaxTurns(0);
 	
-	PreGame.ResetGameOptions();
-	PreGame.ResetMapOptions();
+	ApplySnowveLobbyDefaults(true);	-- Snowve: after the victories, which it changes too
 	
 	-- Update elements
 	PerformPartialSync();

@@ -393,6 +393,9 @@ public:
 	void DoDealsTurn();
 	int GetTurnResetLastTurnOption() const;
 	bool UpdateNoHumansPause();
+	// High-contrast civ colors: a display setting each player turns on for themselves (map options panel); local only
+	static void SetHighContrastCivColors(bool bOn, bool bRefresh);
+	static bool IsHighContrastCivColors();
 
 	bool isMPOption(MultiplayerOptionTypes eIndex) const;
 	void setMPOption(MultiplayerOptionTypes eIndex, bool bEnabled);

@@ -83,6 +83,8 @@ These three files tell players what is in the game: each civilization's leader, 
 
 - Word the effect like the in-game text (the help text in `Override/CIV5Units_Mongol.xml`), converted to the file's style: `[ICON_*]` tags become the `<img alt="...">` tags the file already uses, other markup (`[COLOR_*]`, `[NEWLINE]`) is removed.
 - Keep each file's layout. Civilizations: alphabetical, each with a Table of Contents link (GitHub anchor), and `(Replaces: X)` on unique units, buildings and improvements. Policies: under the branch, with the `(POLICY_X)` type and, for tenets, `(Tier N)` from `Level`. Religion: under its kind (Pantheon, Follower, Founder, Enhancer, Reformation), heading `#### **Name** (BELIEF_X)`; follower buildings list the Faith cost on Quick speed as the game shows it (`FaithCost` * 67 / 100, rounded down to a multiple of 10).
+- A civilization added or rebalanced also needs its drafter tier and rating: ask the author, and update its line in
+  `UI/SnowveDraftCivs.lua` (see "Civ drafter" below).
 - Don't put build notes ("needs the DLL rebuilt", "CI builds it") in these files: they are easy to forget and go stale. That belongs in the commit message.
 - To re-audit: after the game has loaded the mod once, the cache folder (`Documents/My Games/Sid Meier's Civilization 5/cache`) holds `Civ5DebugDatabase.db` (all tables as the game sees them) and `Localization-Merged.db` (texts, table `LocalizedText`). Compare the docs against those, and against the repo for anything changed since the last game start.
 
@@ -179,7 +181,8 @@ this repo is edited from environments that cannot run the game or a C++ compiler
   prefix does not match its table's convention, missing notnull fields, and localization
   rows with no Tag or Text, and two rows of a table landing on the same `ID` once ID-less
   rows are auto-numbered (the game then loads nothing), and an `Override/` row leaving out a
-  boolean that defaults to true (stored as false). `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
+  boolean that defaults to true (stored as false), and a playable civ with no tier and rating in
+  `UI/SnowveDraftCivs.lua` (the lobby drafter's list) or a line there for no playable civ. `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
   `sh tests/install-hooks.sh` after a fresh checkout or after editing the hook scripts.
   Note the hook parses all 900+ XML files, so a commit touching no XML is faster with
   `--no-verify`.
@@ -278,7 +281,17 @@ Ocean WvE. Each
 makes exactly the maps of the version it came from: when updating one, keep the others' behaviour unchanged.
 The game doesn't list map scripts from our DLC folder (a `<MapDirectory>` in `MPModsPack.Civ5Pkg` and `MapScripts` rows in
 Override XML were both tried and ignored), so the DLL copies `Maps\*.lua` into `Assets\Maps\Snowve\` from `DllMain`
-(`SnowveSyncMapScripts`, `CvDllDatabaseUtility.cpp`); `Database.log` says what it did.
+(`SnowveSyncMapScripts`, `CvDllDatabaseUtility.cpp`); `xml.log` says what it did. That runs after each DLC activation's map scan, so
+when the maps changed (the `maps=` part of `SNOWVE_PATCH_PARTS` differs from the saved `MapListHash`) or Weevee Map (Standard)
+isn't listed, the front end reloads the DLC once to scan again, by turning one optional DLC off and on (a reload only runs when
+the active DLC changes) (`SnowveRescanMapsIfStale`, `UI/MPGameDefaults.lua`). `FrontEnd.lua` (No Quitters folder) runs that
+check before it queues the license screen (the game's own startup activation is earlier still), at most once per game launch
+(`os.time() - os.clock()`, the game's start time, saved as `MapRescanLaunch`); during the reload the game's "Configuring Game Data" popup
+says "Updating Snowve's maps" (`ContentSwitch.lua` beside it, `LuaEvents.SnowveContentSwitchMessage`).
+Reset in the multiplayer lobby and in the single player setup (`AdvancedSetup.lua`) apply the same defaults
+(`ApplySnowveLobbyDefaults`, single player skips the game options it hides, such as the turn timer), and picking Weevee Map
+(Standard) from another map applies its presets (`ApplySnowveMapPresetsOnPick`). Each map's hover text is the `Description`
+in its `GetMapScriptInfo`.
 Layout, naming rules and the upstream update steps: `Maps/README.md`.
 
 ## Committing
@@ -309,9 +322,10 @@ Layout, naming rules and the upstream update steps: `Maps/README.md`.
   been granted for the folder. Clear them after committing, or the next git command -- yours
   or the user's -- fails with `File exists`.
 - The Linux mount has no git identity, so `commit-tree` fails with "Author identity unknown".
-  Commit as the repo owner by exporting `GIT_AUTHOR_NAME`/`GIT_COMMITTER_NAME="Graeme Yeates"`
-  and `GIT_AUTHOR_EMAIL`/`GIT_COMMITTER_EMAIL="megawac@gmail.com"` for that command, as the
-  existing history does; the `Co-Authored-By` trailer marks Claude's part.
+  Commit as the repo owner by exporting `GIT_AUTHOR_NAME`/`GIT_COMMITTER_NAME` and
+  `GIT_AUTHOR_EMAIL`/`GIT_COMMITTER_EMAIL` for that command; the owner's name and email are a
+  local preference in `CLAUDE.local.md` (not committed), else ask. The `Co-Authored-By` trailer
+  marks Claude's part.
 
 ## Don't panic at `git diff` through the Cowork Linux mount
 
@@ -338,6 +352,15 @@ The Game Variants feature (lobby dropdown, enabled-variants panel, and all
 the revert commit on this branch removes the code but the history is intact, so
 `git log` still shows the original commits. See `docs/variants.md` on `wve-variants`
 for the spec and `Claude.md` there for the implementation notes.
+
+## Movement Outlines (unit flag rims)
+
+The colored flag rim of your military units (pale green full movement, red moved, purple attacked, grey spent) is in
+both copies of `UI/UnitFlagManager.lua`, and in `UI_bc1_xits`'s own `UnitFlagManager.lua` (Snowve's EUI copy shadows
+it; keep the two in step). One setting, `UnitFlagRims` in "Enhanced User Interface Options",
+`LuaEvents.EUI_MovementOutlinesChanged`: the edited `UI_bc1_xits` has a checkbox in Options > Interface and sets
+`EUI.MovementOutlines` (`Core/EUI_utilities.lua`); otherwise (stock EUI or none) the map options checkbox
+(`ShowUnitFlagRims`) is shown instead. Originals of the edited EUI files: `UI_bc1_xits/_snowve_backup`.
 
 ## Streamer panel (UI/MPTurnPanel.lua + .xml)
 
@@ -441,7 +464,7 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
 
 - **Lobby option:** "Reset Turn until turn [50]", a checkbox with a number box beside Hide Enemy Scores, built the
   same way (`MPGameOptions.lua`, `RefreshResetTurnOption`). The checkbox is `GAMEOPTION_RESET_TURN_BUTTON`
-  (GameOptions row ID 56, Default on, kept out of the generic checkbox list); the number is the integer option
+  (GameOptions row ID 55, Default on, kept out of the generic checkbox list); the number is the integer option
   `GAMEOPTION_RESET_TURN_LIMIT` (no row; elapsed turns, 0 = the first turn only). The DLL reads them through
   `CvGame::IsTurnResetOption` / `GetTurnResetLastTurnOption` (cached, 50 if unset); Lua through
   `Game.GetTurnResetLastTurn()` (-1 when off). The button is hidden when off or past the turn (blockers 8 and 1).
@@ -535,7 +558,7 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   `TXT_KEY_SNOWVE_TURN_RESET_MISMATCH` to chat if it changed, but still applies. Cancels post
   `TXT_KEY_SNOWVE_TURN_RESET_CANCELLED_MISMATCH` / `_TIMEOUT`. `OnTurnResetCommit` runs `DoTurnReset`, which checks
   `GetTurnResetBlocker` again (`Player:GetTurnResetBlocker()` in Lua for the tooltip) and posts
-  `TXT_KEY_SNOWVE_TURN_RESET_DONE` ("<Player> reset their actions for the turn (resets this game: N).") to everyone, like a timer reset.
+  `TXT_KEY_SNOWVE_TURN_RESET_DONE` ("<Player> reset their turn (N this game).") to everyone, like a timer reset.
 - Replay graph "Actions Reset" (`REPLAYDATASET_ACTIONRESETS`, ID 111, ungrouped like the timer's "Turn Resets"):
   `m_iActionResetCount`, counted in `DoTurnReset` on every client and saved with the turn reset state.
 - Icon `UI/Art/DC45_SnowveTurnReset.dds` (undo arrow, DC45 layout as below). Its disc was rebuilt from the three
@@ -556,7 +579,7 @@ number of round trips (at least 2), so routes lasted 13 to 59 turns on Quick.
 
 ## Deals End After Turn Processing (GAMEOPTION_DEALS_END_AFTER_TURN, CvGame::DoDealsTurn)
 
-Advanced lobby checkbox, off by default (`GameOptions` ID 57; the generic checkbox list shows it). Off: deals end in
+Advanced lobby checkbox, off by default (`GameOptions` ID 56; the generic checkbox list shows it). Off: deals end in
 `CvGame::doTurn` at the end of their last turn, before the next turn's `CvPlayer::doTurn` (city food/production), so
 that processing already lacks the luxuries. On: `CvGame::updateMoves` ends them in its once-per-turn
 `activatePlayers` step, after every AI's and simultaneous human's `doTurn` for the deal's last turn: cities still
@@ -567,7 +590,7 @@ processed after, as without the option.
 
 ## Trade Routes End After Turn Processing (GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN)
 
-Advanced lobby checkbox, off by default (`GameOptions` ID 58). Off: `CvPlayerTrade::MoveUnits`, early in the origin
+Advanced lobby checkbox, off by default (`GameOptions` ID 57). Off: `CvPlayerTrade::MoveUnits`, early in the origin
 player's `CvPlayer::doTurn`, ends routes whose `m_iTurnRouteComplete` has come (`CvPlayerTrade::ExpireRoutes`), so
 that turn's city processing (and the destination's, if it runs later) is without them. On: `MoveUnits` only moves
 the units, and `CvGame::updateMoves`' once-per-turn `activatePlayers` step (next to the deals option) calls
@@ -592,6 +615,46 @@ so there are no AI turns and no new autosaves overwriting the real saves after a
 once a human takes a civ back. Not saved; every client works it out from the slots. Messages
 `TXT_KEY_SNOWVE_NO_HUMANS_PAUSE` / `_RESUME` (`Override/CIV5Units_Mongol.xml`). Pitboss keeps disconnected civs
 human, so it is unaffected; AI autoplay and autorun skip the check.
+
+## Civ drafter (UI/SnowveDrafter.lua, UI/SnowveDraftCivs.lua)
+
+A civ drafter in the staging room, always mirrored: the seats are paired and both players of a pair get the same
+civs. Panel left of the lobby (`SnowveDraftPanel` in
+`UI/StagingRoom.xml`, placed by `SnowveDraft_Layout`, flush with the screen edge when there is no room). Lobby option
+"Civ Drafter" (`GAMEOPTION_SNOWVE_DRAFTER`, GameOptions ID 58, on by default, multiplayer only).
+
+- **Pairs:** with the players in exactly two teams, the n-th player of each team (slot order); otherwise slots
+  1 & 2, 3 & 4... of the seats (taken, AI, open). Count = half the seats rounded up (at least the bigger team, at most
+  11), so joining players don't change it.
+- **Settings (host):** By Rating (default) or By Tier; rating slider (applied on release) or tier pulldown, each with
+  a Random button (another value, never the same); picks 1-10 (default 3); Reroll. A new lobby gets a random rating (a
+  civ's) and tier. Any change drafts every pair again; opening slots drafts only the new pairs.
+  By rating: the pairs * picks + 4 civs closest to the target, shuffled (ties: the civ listed first). By tier with too few
+  civs in the tier: no draft, the panel says why.
+- **Sync:** only the host draws. Settings and draft are PreGame game options without rows (`SNOWVEDRAFT_MODE`,
+  `_RATING`, `_TIER`, `_PICKS`, and `SNOWVEDRAFT_PppCcc` = position in `SnowveDraftCivs`), sent with
+  `SendGameOptionChanged`; everyone redraws from them in `UpdateDisplay`. A player who becomes host keeps the draft;
+  `HandleExitRequest` makes the next hosted lobby a new one. Names fixed-width: CvPreGame matches option names with
+  strncmp, so none may be a prefix of another.
+- **Pair list:** under a "Draft Results" heading (a warning above it only when the tier is too small or the host's
+  draft hasn't arrived), a header per pair (its two players, the local player's in green), then one row per civ: its icon
+  (`IconHookup`, 32px; every civ atlas has that size) and name, with tier and rating on hover. Labels report a few
+  pixels less than they draw, so the rows have a fixed height and the stacks padding.
+- **Civ pulldown:** the local player's picks first, green, under a green "Your Draft Picks", then a plain "Other
+  Civilizations" with
+  Random and the rest (`PopulateCivPulldown`; headings are disabled entries with civ ID `CIV_PULLDOWN_HEADING`, which
+  `CivSelected` ignores). Advisory: any civ can still be picked and readied with. AIs and observers get no picks.
+- Off in hot seat, loaded games and hot joins.
+- **Tiers and ratings:** `UI/SnowveDraftCivs.lua`, maintained by hand in this repo (no outside tier list is
+  followed): one line per playable civ, `Tier` S to D and `Rating` about 1 to 5, sorted by tier then rating.
+  `tests/verify_xml.py` (`check_draft_civs`) fails while a playable civ has no line, or a line names no playable civ.
+- **Adding or editing a civ: ask the author for its drafter tier and rating** (or whether they should change)
+  before committing, and change its line in `UI/SnowveDraftCivs.lua` in the same commit.
+- **Keep the tiers balanced.** When changing or adding a ranking, shuffle civs between neighbouring tiers so every
+  tier keeps about the same number of civs (22 or 23 each with 113 civs, as of the Japan move). By Tier draws all of
+  a lobby's picks from one tier, so a thin tier runs out first ("Tier X has only N civs"). Move the civs closest to
+  the border by rating (the lowest of a tier that grew, or the highest of the one below). Propose the whole set of
+  moves to the author (civ, old and new tier and rating, resulting tier sizes) and wait for their OK before editing.
 
 ## Lobby patch check (UI/SnowvePatchCheck.lua, CvDllDatabaseUtility.cpp)
 
@@ -627,6 +690,26 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
 - `StagingRoom.lua`'s `OnUpdate` now runs whenever the screen is shown (`SetUpdate` in ShowHideHandler, not in
   `StartCountdown`), and the countdown part returns early when `g_fCountdownTimer == -1`.
 - Texts `TXT_KEY_SNOWVE_PATCH_*` in `Override/CIV5Units_Mongol.xml`.
+
+## High Contrast Civ Colors: a per-player display setting (UI/SnowveCivColors.lua, CvGame::SetHighContrastCivColors)
+
+A checkbox in the map options panel (`UI/MiniMapPanel.*`, saved as `bEnabledHighContrastCivColors` in `SnowveData`,
+off unless switched on) shows the first six civs in England's, Russia's, Greece's, Jerusalem's, Arabia's and Babylon's
+colors on this player's screen only. It used to be the lobby option `GAMEOPTION_HIGH_CONTRAST_CIV_COLORS`, which
+`CvGame::InitPlayers` applied for everyone; its row is gone (the options after it moved down one ID: game options are
+saved by name, and the DLL fills an ID gap with a NULL info).
+
+- **`CvPreGame::playerColor` is what this machine shows, not game state.** It returns a local display color
+  (`setDisplayPlayerColor`, plain statics: never saved, never sent) when one is set, else the saved color. The engine,
+  Lua's `GetPlayerColor(s)` and `PreGame.GetCivilizationColor` all read it. Rules must use
+  `CvPreGame::savedPlayerColor` (`addPlayer` and `InitPlayers` do), or clients that differ would decide differently.
+- Who gets which color is shuffled from `CvPreGame::syncRandomSeed()` (the old option's shuffle), so everyone with it on
+  sees the same colors. Civs past the sixth keep theirs unless one of the six now shows it.
+- `UI/SnowveCivColors` is the first context in `UI/InGame.xml`: EUI's contexts read every civ's colors once when they load
+  (`EUI.ResetCache`), so the colors must be set before them. On a change it fires `Events.AfterModsActivate` (makes
+  every EUI context rebuild its cache; nothing else listens to it in game), `SerialEventCityInfoDirty` (banners) and
+  `LuaEvents.SnowveCivColorsChanged` (unit flags), and the DLL calls `UpdateAllCountryBorders`. Cleared in
+  `CvGame::uninit` and `CvPreGame::resetGame`, so the front end shows saved colors.
 
 ## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
 

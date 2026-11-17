@@ -54,6 +54,10 @@
                 <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="1" ID="ShowStreamerPanel" String="TXT_KEY_SNOWVE_STREAMER_PANEL_OPTION" ToolTip="TXT_KEY_SNOWVE_STREAMER_PANEL_OPTION_TT" />
                 <!-- Shows/hides the turn timer speed text in the middle of the turn timer circle (drawn by UI/MPTurnPanel). -->
                 <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="1" ID="ShowTimerSpeedButton" String="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION" ToolTip="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION_TT" />
+                <!-- High Contrast Civ Colors: this player's view only (UI/SnowveCivColors, CvGame::SetHighContrastCivColors). Off unless ticked. It used to be a lobby game option for everyone. -->
+                <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="HighContrastCivColors" String="TXT_KEY_SNOWVE_HIGH_CONTRAST_OPTION" ToolTip="TXT_KEY_SNOWVE_HIGH_CONTRAST_OPTION_TT" />
+                <!-- Movement Outlines: unit flag rims (UI/UnitFlagManager); hidden when EUI has its own option. -->
+                <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="1" ID="ShowUnitFlagRims" String="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION" ToolTip="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION_TT" />
                 <!-- Shows/hides RightCurtainBlock, the invisible strip down the right edge that eats clicks missing a notification. Off unless ticked. -->
                 <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="NotificationClickGuard" String="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION" ToolTip="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION_TT" />
                 <Box Anchor="C,T" Size="210,1" Color="0,0,0,0" />

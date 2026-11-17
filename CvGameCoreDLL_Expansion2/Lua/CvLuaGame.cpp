@@ -305,6 +305,8 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 
 	Method(GetCustomOption);
 	Method(GetTurnResetLastTurn);
+	Method(SetHighContrastCivColors);
+	Method(IsHighContrastCivColors);
 
 	Method(GetNumCitiesPolicyCostMod);
 	Method(GetNumCitiesTechCostMod);
@@ -2054,6 +2056,22 @@ int CvLuaGame::lGetTurnResetLastTurn(lua_State* L)
 {
 	const CvGame& kGame = GC.getGame();
 	lua_pushinteger(L, kGame.IsTurnResetOption() ? kGame.GetTurnResetLastTurnOption() : -1);
+	return 1;
+}
+//------------------------------------------------------------------------------
+//void SetHighContrastCivColors(bool bOn, bool bRefresh); this machine only: nothing is sent (CvGame::SetHighContrastCivColors)
+int CvLuaGame::lSetHighContrastCivColors(lua_State* L)
+{
+	const bool bOn = lua_toboolean(L, 1) != 0;
+	const bool bRefresh = lua_toboolean(L, 2) != 0;
+	CvGame::SetHighContrastCivColors(bOn, bRefresh);
+	return 0;
+}
+//------------------------------------------------------------------------------
+//bool IsHighContrastCivColors();
+int CvLuaGame::lIsHighContrastCivColors(lua_State* L)
+{
+	lua_pushboolean(L, CvGame::IsHighContrastCivColors());
 	return 1;
 }
 //------------------------------------------------------------------------------

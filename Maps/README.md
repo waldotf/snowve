@@ -6,13 +6,30 @@ Map scripts that ship with Snowve. The game lists map scripts only from
 DLL copies every `.lua` here into `Assets/Maps/Snowve/` when it loads
 (`SnowveSyncMapScripts` in `CvDllDatabaseUtility.cpp`, called from `DllMain`). It
 copies a file that is missing there or differs, deletes a `.lua` there that this
-folder no longer has, and touches nothing else. `Database.log` gets a line like
+folder no longer has, and touches nothing else. `xml.log` gets a line like
 `Snowve maps: ...\Assets\Maps\Snowve\: 3 copied, 7 unchanged, 0 removed`, and a
 failed copy is also sent to Sentry. Edit the maps here, never in
 `Assets/Maps/Snowve/`: the next launch overwrites that folder.
 
-If the game parses map scripts before it first loads the DLL, a new or changed
-map shows from the second launch after an update. Not yet seen in the game.
+Each DLC activation parses map scripts before it loads the DLL (seen in
+`stopwatch.log`: "Discover and Parse Base Game Map Scripts", then "Reload GameCore
+DLL"), so when the copy changed anything (a fresh install, an update that
+changed, added or removed a map, or a deleted `Assets/Maps/Snowve/`) the map list
+is out of date. The front end then reloads the DLC once, which parses map scripts
+again (`SnowveRescanMapsIfStale` in `UI/MPGameDefaults.lua`; `Lua.log` says when
+it does): when the `maps=` part of `SNOWVE_PATCH_PARTS` (the DLL's hash of this
+folder) differs from the one the list was last updated for, or when Weevee Map
+(Standard) isn't listed. At most once per game launch, told apart by
+`os.time() - os.clock()` (when the game started). It runs before the license screen, and the
+game's "Configuring Game Data" popup says "Updating Snowve's maps" meanwhile.
+(The game's own startup activation comes earlier still, before the front end.)
+A reload only happens when the set of active DLC changes, so it turns one
+optional DLC the player has off and on again (never Gods and Kings or Brave New
+World): two reloads, about 5 seconds each whichever DLC it is. A player with no
+other DLC sees the maps from the next launch.
+
+The map scan also runs the helpers on their own; `SnowveWeeveeHoiW.lua` returns
+early then, since there is nothing to replace.
 
 | Map                     | Made from                                                              |
 |-------------------------|------------------------------------------------------------------------|
@@ -45,6 +62,16 @@ differences: the map names, Hoi's "script loaded" log lines, the `__CustomInit`
 hook that sets 11.1.0's two `Create` fields (Hoi and Ocean WvE), and a nil check 11.1.0 added to
 `GetShuffledCopyOfTable` (v10.5 raised an error there instead).
 
+Since then the map descriptions were rewritten; the maps place Lekmod luxuries
+the Weevee luxury code doesn't list (`SnowveExtraLuxuriesW.lua` holds their
+weights and plot lists, each map picks its own): rubber and coconut on Standard,
+coconut on Hoi and Ocean WvE; and Weevee Map (Hoi) got two
+Snowve options, Min Unique Luxuries and Min Triplicate Luxuries
+(`ApplyLuxMinimumOptions`): each replaces that luxury tier's target (the number
+of luxury types each side has at least 1, or at least 3, copies of) with the
+chosen number. On Default they change nothing, and the target rolls always run,
+so the map's other random choices don't depend on them.
+
 Not carried over: v10.5's and 11.1.0's non-W8 `AssignStartingPlotsW` and
 `MapGeneratorW` (no map included them).
 
@@ -68,7 +95,10 @@ Updating Hoi from upstream
    change too.
 3. Replace `Weevee Map (Hoi).lua` with the new map script and redo its edits:
    the `include` lines (`Snowve*W` names, `SnowveWeeveeHoiW` last), `Name` in
-   `GetMapScriptInfo`, the two "script loaded" lines, and the header note.
+   `GetMapScriptInfo`, the `Description`, the two "script loaded" lines, the
+   header note, and the two luxury options (`OPT_LUX_MIN_*`, their entries in
+   `CustomOptions`, `ApplyLuxMinimumOptions` and its call in
+   `ResolveLuxTargets`).
 4. Update the version in the table above and in the script's header note.
 5. If the repo's `oceanwve` script changed, redo Ocean WvE the same way (its
    `include` lines, `Name` and header note).
