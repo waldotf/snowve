@@ -84,7 +84,21 @@ local function StepBackground( iStep )
 end
 LuaEvents.SnowveFrontEndBackgroundStep.Add( StepBackground );
 
+include( "MPGameDefaults" );	-- Snowve: SnowveRescanMapsIfStale
+
 function ShowHideHandler( bIsHide, bIsInit )
+
+		-- Snowve: activate the DLC here, before the license screen, rather than when the main
+		-- menu opens after it: the wait ("Configuring Game Data", and the reload that lists
+		-- the mod's maps when they changed, SnowveRescanMapsIfStale in UI/MPGameDefaults.lua)
+		-- then comes before the player clicks through. MainMenu.lua's own ActivateDLC finds
+		-- the DLC active and does nothing.
+		if( not bIsHide and not ContextPtr:IsHotLoad() ) then
+			UIManager:SetUICursor( 1 );
+			Modding.ActivateDLC();
+			SnowveRescanMapsIfStale();
+			UIManager:SetUICursor( 0 );
+		end
 
 		-- Check for game invites first.  If we have a game invite, we will have flipped 
 		-- the Civ5App::eHasShownLegal and not show the legal/touch screens.

@@ -281,7 +281,9 @@ Override XML were both tried and ignored), so the DLL copies `Maps\*.lua` into `
 (`SnowveSyncMapScripts`, `CvDllDatabaseUtility.cpp`); `xml.log` says what it did. That runs after each DLC activation's map scan, so
 when it copied or deleted a file (`SNOWVE_MAP_FILES_CHANGED` in Defines) the main menu reloads the DLC once to scan again, by
 turning one optional DLC off and on (a reload only runs when the active DLC changes)
-(`SnowveRescanMapsIfStale`, `UI/MPGameDefaults.lua`).
+(`SnowveRescanMapsIfStale`, `UI/MPGameDefaults.lua`). `FrontEnd.lua` (No Quitters folder) activates the DLC and runs that check
+before it queues the license screen, so the wait comes first; during the reload the game's "Configuring Game Data" popup
+says "Updating Snowve's maps" (`ContentSwitch.lua` beside it, `LuaEvents.SnowveContentSwitchMessage`).
 Reset in the multiplayer lobby and in the single player setup (`AdvancedSetup.lua`) apply the same defaults
 (`ApplySnowveLobbyDefaults`, single player skips the game options it hides, such as the turn timer), and picking Weevee Map
 (Standard) from another map applies its presets (`ApplySnowveMapPresetsOnPick`). Each map's hover text is the `Description`

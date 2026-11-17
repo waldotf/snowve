@@ -18,7 +18,8 @@ changed, added or removed a map) the map list is out of date. The DLL puts the
 number of files it copied or deleted in the `SNOWVE_MAP_FILES_CHANGED` define, and
 the main menu then reloads the DLC once, which parses map scripts again
 (`SnowveRescanMapsIfStale` in `UI/MPGameDefaults.lua`; `Lua.log` says when it
-does). It also rescans if Weevee Map (Standard) isn't listed. At most once per
+does). The front end does this before the license screen, and the game's
+"Configuring Game Data" popup says "Updating Snowve's maps" meanwhile. It also rescans if Weevee Map (Standard) isn't listed. At most once per
 patch. A reload only happens when the set of active DLC changes, so it turns one
 optional DLC the player has off and on again (never Gods and Kings or Brave New
 World): two reloads, about 5 seconds each whichever DLC it is. A player with no

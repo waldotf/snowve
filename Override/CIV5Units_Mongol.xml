@@ -455,6 +455,13 @@
 			Rebase
 		</Text>
 	</Row>
+	<!-- Shown on the game's "Configuring Game Data" popup (Mods/No Quitters Mod (v 11)/ContentSwitch.lua) while the
+	     DLC is reloaded to list the mod's maps (SnowveRescanMapsIfStale, UI/MPGameDefaults.lua). -->
+	<Row Tag="TXT_KEY_SNOWVE_UPDATING_MAPS">
+		<Text>
+			Updating Snowve's maps... Please Wait.
+		</Text>
+	</Row>
 	<!-- Lobby patch check (UI/SnowvePatchCheck.lua, included by UI/StagingRoom.lua): the DLL hashes the mod's
 	     .xml/.lua/.sql/.dll files into the SNOWVE_PATCH_* defines; the host and each player exchange them as hidden
 	     lobby chat once the player has loaded into the lobby. Same patch: both get a "verified" note. Another patch:

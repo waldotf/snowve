@@ -54,7 +54,8 @@ local SNOWVE_MP_TURN_TIME = 100;
 -- before it loads the DLL, so when that copy changed anything (a fresh install,
 -- or an update that changed, added or removed a map) the map list is out of date:
 -- the DLL says so in the SNOWVE_MAP_FILES_CHANGED define. MainMenu.lua calls this
--- right after Modding.ActivateDLC(): if files changed, or the default map isn't
+-- (and FrontEnd.lua, before the license screen) right after Modding.ActivateDLC():
+-- if files changed, or the default map isn't
 -- listed, it reloads the DLC (SnowveReloadDLC), which parses map scripts again;
 -- the DLL stays loaded through those reloads, so the define keeps its count
 -- afterwards. At most once per patch fingerprint (MapRescanFingerprint in the
@@ -128,7 +129,10 @@ function SnowveRescanMapsIfStale()
 	end
 	userData.SetValue("MapRescanFingerprint", key);
 	print("Snowve: " .. reason .. "; reloading the DLC to parse map scripts again");
-	if(not SnowveReloadDLC()) then
+	LuaEvents.SnowveContentSwitchMessage("TXT_KEY_SNOWVE_UPDATING_MAPS");	-- ContentSwitch.lua's popup text
+	local bReloaded = SnowveReloadDLC();
+	LuaEvents.SnowveContentSwitchMessage(nil);
+	if(not bReloaded) then
 		print("Snowve: no optional DLC to toggle, so no reload; the maps show from the next launch");
 		return false;
 	end
