@@ -732,10 +732,12 @@ function RefreshMapScripts()
 	-- All the world builder scripts
 	GetWorldBuilderMaps(g_MapEntries);
 						
-	table.sort(g_MapEntries, function(a, b) return a.Name < b.Name end);
+	-- Snowve: the mod's maps first, under their own heading (MPGameDefaults.lua)
+	SnowveSortMapEntries(g_MapEntries, function(a, b) return a.Name < b.Name end);
 	
 	for i, script in ipairs(g_MapEntries) do
 	
+		AddSnowveMapHeading(pullDown, g_MapEntries, i);
 		controlTable = {};
 	    pullDown:BuildEntry( "InstanceOne", controlTable );
 	    
@@ -748,6 +750,10 @@ function RefreshMapScripts()
 	function TypeSelected( id )
 		local mapScript = g_MapEntries[id];
 	
+		-- Snowve: a heading (Void1 -1, AddSnowveMapHeading) is not a map.
+		if(mapScript == nil) then
+			return;
+		end
 		-- If this is an "error" entry (invalid WB file for example), do nothing.
 		if(mapScript.Error) then
 			return;

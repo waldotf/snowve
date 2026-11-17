@@ -164,6 +164,54 @@ end
 
 -------------------------------------------------
 -------------------------------------------------
+-- Snowve: the Map Type lists (MPGameOptions.lua, the single player
+-- AdvancedSetup.lua) put the mod's own maps first, under a "Snowve Maps"
+-- heading, and the rest under "Other Maps". The mod's maps are the ones the DLL
+-- copies into Assets\Maps\Snowve (SnowveSyncMapScripts). A heading is a
+-- disabled entry whose Void1 is -1, which the selection callbacks ignore.
+function IsSnowveMapScript(fileName)
+	return fileName ~= nil and string.find(string.lower(fileName), "\\maps\\snowve\\", 1, true) ~= nil;
+end
+
+-- Sorts a Map Type list: the mod's maps first, then the rest, each in the
+-- screen's own order (less).
+function SnowveSortMapEntries(entries, less)
+	table.sort(entries, function(a, b)
+		local snowveA = IsSnowveMapScript(a.FileName);
+		local snowveB = IsSnowveMapScript(b.FileName);
+		if(snowveA ~= snowveB) then
+			return snowveA;
+		end
+		return less(a, b);
+	end);
+end
+
+-- Adds the heading that belongs before sorted entry i, if any: "Snowve Maps"
+-- before the first of the mod's maps, "Other Maps" before the first map after
+-- them. No headings when the list has none of the mod's maps.
+function AddSnowveMapHeading(pullDown, entries, i)
+	if(entries[1] == nil or not IsSnowveMapScript(entries[1].FileName)) then
+		return;
+	end
+	local textKey = nil;
+	if(i == 1) then
+		textKey = "TXT_KEY_SNOWVE_MAPS_HEADING";
+	elseif(not IsSnowveMapScript(entries[i].FileName) and IsSnowveMapScript(entries[i - 1].FileName)) then
+		textKey = "TXT_KEY_SNOWVE_OTHER_MAPS_HEADING";
+	end
+	if(textKey == nil) then
+		return;
+	end
+	local controlTable = {};
+	pullDown:BuildEntry( "InstanceOne", controlTable );
+	controlTable.Button:SetText( "[COLOR_POSITIVE_TEXT]" .. Locale.ConvertTextKey(textKey) .. "[ENDCOLOR]" );
+	controlTable.Button:SetToolTipString( "" );
+	controlTable.Button:SetVoid1( -1 );
+	controlTable.Button:SetDisabled( true );
+end
+
+-------------------------------------------------
+-------------------------------------------------
 -- FileName of the default map script, or nil if no multiplayer map script is loaded.
 function GetSnowveDefaultMapScript()
 	local mapScript = GameInfo.MapScripts{Name = SNOWVE_DEFAULT_MAP_NAME, SupportsMultiplayer = 1}();

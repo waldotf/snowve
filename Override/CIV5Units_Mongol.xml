@@ -478,6 +478,17 @@
 	</Row>
 	<!-- Shown on the game's "Configuring Game Data" popup (Mods/No Quitters Mod (v 11)/ContentSwitch.lua) while the
 	     DLC is reloaded to list the mod's maps (SnowveRescanMapsIfStale, UI/MPGameDefaults.lua). -->
+	<!-- Headings in the Map Type lists (AddSnowveMapHeading, UI/MPGameDefaults.lua): the mod's maps, then the rest. -->
+	<Row Tag="TXT_KEY_SNOWVE_MAPS_HEADING">
+		<Text>
+			Snowve Maps
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_OTHER_MAPS_HEADING">
+		<Text>
+			Other Maps
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_UPDATING_MAPS">
 		<Text>
 			Updating Snowve's maps...

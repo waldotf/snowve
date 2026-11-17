@@ -866,10 +866,12 @@ ScreenOptions = {
 			end
 		end
 		
-		table.sort(mapScripts, function(a, b) return Locale.Compare(a.Name, b.Name) == -1; end);
+		-- Snowve: the mod's maps first, under their own heading (MPGameDefaults.lua)
+		SnowveSortMapEntries(mapScripts, function(a, b) return Locale.Compare(a.Name, b.Name) == -1; end);
 		
 		for i, script in ipairs(mapScripts) do
 		
+			AddSnowveMapHeading(pullDown, mapScripts, i);
 			controlTable = {};
 			pullDown:BuildEntry( "InstanceOne", controlTable );
 		    
@@ -882,6 +884,10 @@ ScreenOptions = {
 		pullDown:RegisterSelectionCallback( function(id)
 			local mapScript = mapScripts[id];
 			
+			-- Snowve: a heading (Void1 -1, AddSnowveMapHeading) is not a map.
+			if(mapScript == nil and id ~= 0) then
+				return;
+			end
 			-- If this is an "error" entry (invalid WB file for example), do nothing.
 			if(mapScript.Error) then
 				return;
