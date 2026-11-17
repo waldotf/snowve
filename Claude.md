@@ -43,6 +43,15 @@ Quitters, the civ packs) came with their own gameplay XML, SQL and `.modinfo`. T
 Override/ (and often changed there since), so those copies were deleted (`git log -- Mods`): none of the keys that
 existed only in Mods/ was in `Civ5DebugDatabase.db`. A gameplay change goes in Override/; `Mods/` holds art only.
 
+The No Quitters Lua and UI that used to sit in `Mods/No Quitters Mod (v 11)/` is in `UI/` with the rest: the
+front end (`FrontEnd.*`, `MainMenu`, `Lobby`, `ContentSwitch`, `AdvancedSetup`), copied screens and includes
+(`DiscussionDialog`, `EnemyUnitPanel`, `EUI_tooltips`, `InfoTooltipInclude`, `EconomicGeneralInfo`, `VictoryProgress`),
+and the gameplay scripts `UI/InGame.lua` loads by name (`Aesthetics0_OpenerAndFinisher`, `Commerce4_Entrepreneurship`,
+`Exploration1_Colonialism`, `Patronage5_Consulates`, `GreatWallChanges`). Files in these folders are found by name
+anywhere in the package, so **a file name must be unique across `UI/`, `Mods/` and `CultureOverview/`**: with two, which
+one loads is undefined. NQ also had a `CultureOverview.lua` that expected controls `CultureOverview/CultureOverview.xml`
+does not have; it was deleted.
+
 ## Don't rely on EUI
 
 Players run the mod both with EUI (`UI_bc1`) and with the plain base game UI, so everything has to work without EUI.
@@ -293,11 +302,11 @@ Override XML were both tried and ignored), so the DLL copies `Maps\*.lua` into `
 (`SnowveSyncMapScripts`, `CvDllDatabaseUtility.cpp`); `xml.log` says what it did. That runs after each DLC activation's map scan, so
 when the maps changed (the `maps=` part of `SNOWVE_PATCH_PARTS` differs from the saved `MapListHash`) or Weevee Map (Standard)
 isn't listed, the front end reloads the DLC once to scan again, by turning one optional DLC off and on (a reload only runs when
-the active DLC changes) (`SnowveRescanMapsIfStale`, `UI/MPGameDefaults.lua`). `FrontEnd.lua` (No Quitters folder) runs that
+the active DLC changes) (`SnowveRescanMapsIfStale`, `UI/MPGameDefaults.lua`). `UI/FrontEnd.lua` runs that
 check before it queues the license screen (the game's own startup activation is earlier still), at most once per game launch
 (`os.time() - os.clock()`, the game's start time, saved as `MapRescanLaunch`); during the reload the game's "Configuring Game Data" popup
-says "Updating Snowve's maps" (`ContentSwitch.lua` beside it, `LuaEvents.SnowveContentSwitchMessage`).
-Reset in the multiplayer lobby and in the single player setup (`AdvancedSetup.lua`) apply the same defaults
+says "Updating Snowve's maps" (`UI/ContentSwitch.lua`, `LuaEvents.SnowveContentSwitchMessage`).
+Reset in the multiplayer lobby and in the single player setup (`UI/AdvancedSetup.lua`) apply the same defaults
 (`ApplySnowveLobbyDefaults`, single player skips the game options it hides, such as the turn timer), and picking Weevee Map
 (Standard) from another map applies its presets (`ApplySnowveMapPresetsOnPick`). Each map's hover text is the `Description`
 in its `GetMapScriptInfo`.
@@ -492,7 +501,7 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   the capital tile, the city tile's feature/improvement/dig site). Player counters it moves are kept as deltas:
   cities founded, first city, the "free X in your first N cities" counts, Great General/Admiral totals. Units
   created during the founding are removed on reset: Honor's opener gives each city founded by turn 80 a building
-  with a free Great General (`Exploration1_Colonialism.lua`), which would otherwise repeat on every re-found.
+  with a free Great General (`UI/Exploration1_Colonialism.lua`), which would otherwise repeat on every re-found.
   The city is taken off the map with `RemoveTurnResetCityVisuals` before `CvCity::kill`: kill() alone removes it
   from the game but never tells the engine, so screens kept drawing its model and banner (`CvPlayer::disband` sends
   the same `GameplayCityDestroyed`).
@@ -739,15 +748,14 @@ Ten painted splash screens (nine in use: Nuked is left out of both lists on requ
   `Snowve_DoM.dds` (every civ since 1de001b4) or missing gets a random one. A civ given real Dawn of Man art keeps it.
   Re-copy the file if EUI changes its LoadScreen.lua and redo that edit. Without EUI it runs a copy of the base game's
   LoadScreen.lua instead (see "Don't rely on EUI").
-- `Snowve_Lobby_*.dds`, 1920x1200: the front end's `AtlasLogo` (main menu and lobbies). `Mods/No Quitters Mod (v 11)/FrontEnd.lua`
+- `Snowve_Lobby_*.dds`, 1920x1200: the front end's `AtlasLogo` (main menu and lobbies). `UI/FrontEnd.lua`
   cycles them with `ww1_tank.dds`, starting on a random one and moving on every 30 seconds (`BACKGROUND_SECONDS`),
   with a 1.4 second crossfade (`FADE_SECONDS`): the next one fades in on `AtlasLogoNext` over `AtlasLogo`, then AtlasLogo
-  takes its texture. `AtlasLogoNext` is the one addition in `Mods/No Quitters Mod (v 11)/FrontEnd.xml`, a copy of the base
+  takes its texture. `AtlasLogoNext` is the one addition in `UI/FrontEnd.xml`, a copy of the base
   game's `Assets/UI/FrontEnd/FrontEnd.xml` (EUI ships none); re-copy it if the base file ever changes.
-  Left/Right arrows on the main menu step back/forward (finishing any fade in progress): `MainMenu.lua` in the same
-  folder is a copy of the base game's with an input handler appended that sends `LuaEvents.SnowveFrontEndBackgroundStep`.
+  Left/Right arrows on the main menu step back/forward (finishing any fade in progress): `UI/MainMenu.lua` is a copy of the base game's with an input handler appended that sends `LuaEvents.SnowveFrontEndBackgroundStep`.
   Each front end screen is a popup that takes its own keys, so a screen only steps the background if its own
-  InputHandler sends that event: the main menu, the server browser (`Lobby.lua` beside it, a copy of the base game's)
+  InputHandler sends that event: the main menu, the server browser (`UI/Lobby.lua`, a copy of the base game's)
   and the staging room (`UI/StagingRoom.lua`). The staging room only does it while `ChatEntry` (which keeps focus) is
   empty, and the browser while `ConnectIPEdit` is, so the arrows still move the cursor in typed text.
 To add one, crop the source to each aspect, encode DXT1 and copy the header from an existing file, then add its name
