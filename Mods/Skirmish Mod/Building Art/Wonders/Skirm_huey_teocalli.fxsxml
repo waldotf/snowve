@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Asset>
+  <Mesh file="Skirm_huey_teocalli.gr2" source="Max" />
+  <Texture file="SkirmWonder_Diffuse.dds" source="Max" />
+  <Texture file="SkirmWonder_SREF.dds" source="Max" />
+  <Texture file="Unit_Irradiance.dds" source="Max" />
+  <Texture file="Generic_Grey_8.dds" source="Max" />
+  <DecisionTree file="Wonder_DecisionTree.ddtxml" source="Tool" />
+</Asset>

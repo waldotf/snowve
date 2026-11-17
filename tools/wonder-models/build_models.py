@@ -141,7 +141,7 @@ class Model:
             texture.convert('RGB').save(folder/(name+'.dds'))
         export_glb(self,folder/(self.name+'.glb'),TEXTURES['diffuse'])
         return {'name':self.name,'vertices':len(self.vertices),'triangles':len(self.faces),
-                'status':'source_only_gr2_conversion_pending','up_axis':'Z',
+                'status':'authoring_source','up_axis':'Z',
                 'material_revision':3,'texture_size':[1024,512],
                 'maps':list(TEXTURES)}
 
