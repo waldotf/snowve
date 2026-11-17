@@ -7364,8 +7364,11 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 
 //	--------------------------------------------------------------------------------
 /// Religion's share of this city's yields this turn, times 100 (see plans/religion-yields.md).
-/// Counts belief yields on worked tiles and in the city, buildings unlocked by beliefs (FaithBuilding),
-/// and belief % modifiers. aiYields needs NUM_YIELD_TYPES + 1 entries; the last one is Happiness.
+/// Counts belief yields on worked tiles and in the city and buildings unlocked by beliefs (FaithBuilding),
+/// unmodified: policy, building and other city % modifiers are left out, so the graph doesn't follow what the
+/// city is building. Religion's own % modifiers (Synagogue, Religious Community, Mithraea, Vihara, Monument to
+/// the Gods, belief growth modifiers) count as their percent of the city's raw base yield. Pagoda food kept is
+/// added when the city grows (doGrowth). aiYields needs NUM_YIELD_TYPES + 1 entries; the last one is Happiness.
 void CvCity::GetReligionYieldsTimes100(int* aiYields)
 {
 	VALIDATE_OBJECT
@@ -7495,20 +7498,22 @@ void CvCity::GetReligionYieldsTimes100(int* aiYields)
 
 	const bool bNoYields = IsResistance() || IsRazing();
 
-	// Food, Production, Gold, Science: religion's base gets every modifier; the rest of the base gets religion's modifiers
+	// Food, Production, Gold, Science: religion's base yield, plus religion's own % modifiers on the city's raw base
+	int iRawFoodTimes100 = 0;
 	for(int iYield = 0; iYield <= YIELD_SCIENCE; iYield++)
 	{
 		const YieldTypes eYield = (YieldTypes)iYield;
 		int iBaseTimes100 = getBaseYieldRate(eYield) * 100;
 		iBaseTimes100 += GetYieldPerPopTimes100(eYield) * getPopulation();
 		iBaseTimes100 += GetYieldPerReligionTimes100(eYield) * iNumReligions;
+		if(eYield == YIELD_FOOD)
+		{
+			iRawFoodTimes100 = iBaseTimes100;
+		}
 
 		int iReligionMod = aiMod[iYield];
-		int iExtraMod = 0;
 		if(eYield == YIELD_PRODUCTION)
 		{
-			iExtraMod = getProductionModifier();
-
 			const OrderData* pOrderNode = headOrderQueueNode();
 			if(pOrderNode != NULL && pOrderNode->eOrderType == ORDER_CONSTRUCT)
 			{
@@ -7529,8 +7534,7 @@ void CvCity::GetReligionYieldsTimes100(int* aiYields)
 			}
 		}
 
-		aiYields[iYield] = aiBase[iYield] * getBaseYieldRateModifier(eYield, iExtraMod);
-		aiYields[iYield] += (iBaseTimes100 - aiBase[iYield] * 100) * iReligionMod / 100;
+		aiYields[iYield] = aiBase[iYield] * 100 + iBaseTimes100 * iReligionMod / 100;
 
 		if(bNoYields && eYield != YIELD_FOOD)
 		{
@@ -7542,24 +7546,21 @@ void CvCity::GetReligionYieldsTimes100(int* aiYields)
 		}
 	}
 
-	// Food: growth modifiers only apply to the surplus
+	// Food: religion's growth modifier on the raw surplus (growth modifiers only apply to the surplus)
 	if(!isFoodProduction())
 	{
-		const int iSurplusTimes100 = getYieldRateTimes100(YIELD_FOOD, false) - foodConsumption() * 100;
+		const int iSurplusTimes100 = iRawFoodTimes100 - foodConsumption() * 100;
 		if(iSurplusTimes100 > 0)
 		{
 			int iReligionGrowthMod = 0;
-			const int iGrowthMod = getGrowthModifier(NULL, &iReligionGrowthMod);
-			const int iReligionFood = aiYields[YIELD_FOOD];
-			const int iReligionSurplus = std::max(0, std::min(iReligionFood, iSurplusTimes100));
-			aiYields[YIELD_FOOD] += iReligionSurplus * (iGrowthMod - 100) / 100;
-			aiYields[YIELD_FOOD] += (iSurplusTimes100 - iReligionSurplus) * iReligionGrowthMod / 100;
+			getGrowthModifier(NULL, &iReligionGrowthMod);
+			aiYields[YIELD_FOOD] += iSurplusTimes100 * iReligionGrowthMod / 100;
 		}
 	}
 
-	// Culture and Faith use their own modifiers
-	aiYields[YIELD_CULTURE] = bNoYields ? 0 : aiBase[YIELD_CULTURE] * getJONSCultureModifier();
-	aiYields[YIELD_FAITH] = bNoYields ? 0 : aiBase[YIELD_FAITH] * (IsPuppet() ? 100 + GC.getPUPPET_FAITH_MODIFIER() : 100);
+	// Culture and Faith: unmodified (no culture modifiers, no puppet faith penalty)
+	aiYields[YIELD_CULTURE] = bNoYields ? 0 : aiBase[YIELD_CULTURE] * 100;
+	aiYields[YIELD_FAITH] = bNoYields ? 0 : aiBase[YIELD_FAITH] * 100;
 
 	// Happiness: local happiness with religion minus without it, both under the local cap
 	const int iReligionHappiness = GetLocalHappinessFromReligion() + iHappinessFromFaithBuildings;
