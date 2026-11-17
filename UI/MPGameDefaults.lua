@@ -51,18 +51,20 @@ local SNOWVE_MP_TURN_TIME = 100;
 -- Snowve: the DLL copies the mod's Maps\*.lua into Assets\Maps\Snowve when it
 -- loads (SnowveSyncMapScripts, CvDllDatabaseUtility.cpp), copying only files that
 -- are missing or whose bytes differ. Every DLC activation parses map scripts
--- before it loads the DLL, so when that copy changed anything (a fresh install,
--- or an update that changed, added or removed a map) the map list is out of date:
--- the DLL says so in the SNOWVE_MAP_FILES_CHANGED define. MainMenu.lua calls this
--- (and FrontEnd.lua, before the license screen) right after Modding.ActivateDLC():
--- if files changed, or the default map isn't
--- listed, it reloads the DLC (SnowveReloadDLC), which parses map scripts again;
--- the DLL stays loaded through those reloads, so the define keeps its count
--- afterwards. At most once per DLL load, i.e. per game launch (SNOWVE_DLL_LOAD_ID,
--- saved as MapRescanKey in the SnowveData user data): that is what stops a second
--- reload on every return to the main menu. It is not once per patch, which made
--- a deleted Assets\Maps\Snowve unrecoverable until the next patch. A DLL without
--- the load ID falls back to the patch fingerprint. Returns true if it reloaded.
+-- before it loads the DLL, so on the launch where that copy changes anything (a
+-- fresh install, an update that changed, added or removed a map, or a deleted
+-- Assets\Maps\Snowve) the map list is out of date. FrontEnd.lua (before the
+-- license screen) and MainMenu.lua call this right after Modding.ActivateDLC().
+-- It reloads the DLC (SnowveReloadDLC), which parses map scripts again, when
+-- - the maps= part of SNOWVE_PATCH_PARTS (the DLL's hash of the mod's Maps
+--   folder) differs from MapListHash, the hash the list was last updated for
+--   (SnowveData user data), or
+-- - the default map isn't listed (the copies were deleted, or a copy failed).
+-- At most once per game launch (MapRescanLaunch): the DLL stays loaded through
+-- the reloads, so nothing else would stop a reload on every return to the main
+-- menu. A launch is told apart by when the game started, os.time() - os.clock()
+-- (os.clock counts from the game's start). Without os, a missing map only gets a
+-- reload when the maps also changed. Returns true if it reloaded.
 -------------------------------------------------
 local function ReadSnowveDefine(name)
 	local value = nil;
@@ -107,34 +109,45 @@ local function SnowveReloadDLC()
 	return true;
 end
 
+-- When the game was started, in seconds since 1970: the same throughout one launch,
+-- within a second either way. nil without os.
+local function SnowveLaunchTime()
+	if(os == nil or os.time == nil or os.clock == nil) then
+		return nil;
+	end
+	return math.floor(os.time() - os.clock());
+end
+
 function SnowveRescanMapsIfStale()
-	local changed = tonumber(ReadSnowveDefine("SNOWVE_MAP_FILES_CHANGED")) or 0;
-	local listed = GameInfo.MapScripts{Name = SNOWVE_DEFAULT_MAP_NAME}() ~= nil;
-	if(changed == 0 and listed) then
-		return false;
-	end
-	local reason = (changed > 0) and (changed .. " map file(s) changed after the map scan") or (SNOWVE_DEFAULT_MAP_NAME .. " is not in the map list");
-	local key = tonumber(ReadSnowveDefine("SNOWVE_DLL_LOAD_ID"));
-	if(key == nil) then
-		-- a DLL without the load ID: once per patch, the last 7 hex digits of the
-		-- fingerprint (so it fits a Lua number exactly), negated so it can't equal a load ID
-		local fingerprint = ReadSnowveDefine("SNOWVE_PATCH_FINGERPRINT");
-		key = (fingerprint ~= nil) and tonumber(string.sub(tostring(fingerprint), -7), 16) or nil;
-		if(key == nil) then
-			return false;	-- a DLL older than the map copy and the patch check
-		end
-		key = -1 - key;
-	end
 	local userData = Modding.OpenUserData("SnowveData", 1);
-	if(userData.GetValue("MapRescanKey") == key) then
-		print("Snowve: " .. reason .. ", already reloaded the DLC for it this launch");
+	local parts = ReadSnowveDefine("SNOWVE_PATCH_PARTS");
+	local mapsHash = (parts ~= nil) and tonumber(string.match(tostring(parts), "maps=(%x+)") or "", 16) or nil;
+	local changed = (mapsHash ~= nil) and (userData.GetValue("MapListHash") ~= mapsHash);
+	local listed = GameInfo.MapScripts{Name = SNOWVE_DEFAULT_MAP_NAME}() ~= nil;
+	if(not changed and listed) then
 		return false;
 	end
-	userData.SetValue("MapRescanKey", key);
+	local reason = changed and "the mod's maps changed since the map list was last updated" or (SNOWVE_DEFAULT_MAP_NAME .. " is not in the map list");
+	local launch = SnowveLaunchTime();
+	local lastLaunch = userData.GetValue("MapRescanLaunch");
+	if(launch ~= nil and lastLaunch ~= nil and math.abs(launch - lastLaunch) <= 2) then
+		print("Snowve: " .. reason .. ", already reloaded the DLC this launch");
+		return false;
+	end
+	if(launch == nil and not changed) then
+		print("Snowve: " .. reason .. ", but without os.time this launch can't be told from the last; no reload");
+		return false;
+	end
+	userData.SetValue("MapRescanLaunch", launch or 0);
 	print("Snowve: " .. reason .. "; reloading the DLC to parse map scripts again");
 	LuaEvents.SnowveContentSwitchMessage("TXT_KEY_SNOWVE_UPDATING_MAPS");	-- ContentSwitch.lua's popup text
 	local bReloaded = SnowveReloadDLC();
 	LuaEvents.SnowveContentSwitchMessage(nil);
+	-- Without a reload (no DLC to toggle) the list is still up to date from the next
+	-- launch on, since the copies are there now, so this is recorded either way.
+	if(mapsHash ~= nil) then
+		userData.SetValue("MapListHash", mapsHash);
+	end
 	if(not bReloaded) then
 		print("Snowve: no optional DLC to toggle, so no reload; the maps show from the next launch");
 		return false;

@@ -13,13 +13,14 @@ failed copy is also sent to Sentry. Edit the maps here, never in
 
 Each DLC activation parses map scripts before it loads the DLL (seen in
 `stopwatch.log`: "Discover and Parse Base Game Map Scripts", then "Reload GameCore
-DLL"), so when the copy changed anything (a fresh install, or an update that
-changed, added or removed a map) the map list is out of date. The DLL puts the
-number of files it copied or deleted in the `SNOWVE_MAP_FILES_CHANGED` define, and
-the front end then reloads the DLC once, which parses map scripts again
-(`SnowveRescanMapsIfStale` in `UI/MPGameDefaults.lua`; `Lua.log` says when it
-does). It also does that if Weevee Map (Standard) isn't listed, at most once per
-game launch (`SNOWVE_DLL_LOAD_ID`). It runs before the license screen, and the
+DLL"), so when the copy changed anything (a fresh install, an update that
+changed, added or removed a map, or a deleted `Assets/Maps/Snowve/`) the map list
+is out of date. The front end then reloads the DLC once, which parses map scripts
+again (`SnowveRescanMapsIfStale` in `UI/MPGameDefaults.lua`; `Lua.log` says when
+it does): when the `maps=` part of `SNOWVE_PATCH_PARTS` (the DLL's hash of this
+folder) differs from the one the list was last updated for, or when Weevee Map
+(Standard) isn't listed. At most once per game launch, told apart by
+`os.time() - os.clock()` (when the game started). It runs before the license screen, and the
 game's "Configuring Game Data" popup says "Updating Snowve's maps" meanwhile.
 (The game's own startup activation comes earlier still, before the front end.)
 A reload only happens when the set of active DLC changes, so it turns one

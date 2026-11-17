@@ -279,10 +279,11 @@ makes exactly the maps of the version it came from: when updating one, keep the 
 The game doesn't list map scripts from our DLC folder (a `<MapDirectory>` in `MPModsPack.Civ5Pkg` and `MapScripts` rows in
 Override XML were both tried and ignored), so the DLL copies `Maps\*.lua` into `Assets\Maps\Snowve\` from `DllMain`
 (`SnowveSyncMapScripts`, `CvDllDatabaseUtility.cpp`); `xml.log` says what it did. That runs after each DLC activation's map scan, so
-when it copied or deleted a file (`SNOWVE_MAP_FILES_CHANGED` in Defines) the main menu reloads the DLC once to scan again, by
-turning one optional DLC off and on (a reload only runs when the active DLC changes)
-(`SnowveRescanMapsIfStale`, `UI/MPGameDefaults.lua`). `FrontEnd.lua` (No Quitters folder) runs that check before it queues the
-license screen (the game's own startup activation is earlier still), at most once per game launch (`SNOWVE_DLL_LOAD_ID`); during the reload the game's "Configuring Game Data" popup
+when the maps changed (the `maps=` part of `SNOWVE_PATCH_PARTS` differs from the saved `MapListHash`) or Weevee Map (Standard)
+isn't listed, the front end reloads the DLC once to scan again, by turning one optional DLC off and on (a reload only runs when
+the active DLC changes) (`SnowveRescanMapsIfStale`, `UI/MPGameDefaults.lua`). `FrontEnd.lua` (No Quitters folder) runs that
+check before it queues the license screen (the game's own startup activation is earlier still), at most once per game launch
+(`os.time() - os.clock()`, the game's start time, saved as `MapRescanLaunch`); during the reload the game's "Configuring Game Data" popup
 says "Updating Snowve's maps" (`ContentSwitch.lua` beside it, `LuaEvents.SnowveContentSwitchMessage`).
 Reset in the multiplayer lobby and in the single player setup (`AdvancedSetup.lua`) apply the same defaults
 (`ApplySnowveLobbyDefaults`, single player skips the game options it hides, such as the turn timer), and picking Weevee Map
