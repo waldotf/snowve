@@ -419,6 +419,8 @@ public:
 	void ChangeUnitHammersSpent(int iChange);
 	int GetKingsdayCount() const;
 	void ChangeKingsdayCount(int iChange);
+	int GetFoodKeptThisTurn() const;	// food kept by this turn's growths (REPLAYDATASET_FOODKEPT)
+	void ChangeFoodKeptThisTurn(int iChange);
 	int GetTotalKingsdays() const;
 	void ChangeTotalKingsdays(int iChange);
 	int GetTotalScience() const;
@@ -2028,6 +2030,7 @@ protected:
 	int m_iBuildingHammersSpent;
 	int m_iUnitHammersSpent;
 	int m_iKingsdayCount;
+	int m_iFoodKeptThisTurn;	// not saved: reset before the cities' turns and recorded after them, in doTurn
 	int m_iTotalKingsdays;
 	int m_iTotalScience;
 	int m_bMayaBoostScientist;

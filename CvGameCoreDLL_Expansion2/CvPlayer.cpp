@@ -217,6 +217,7 @@ CvPlayer::CvPlayer() :
 	, m_iBuildingHammersSpent(0)
 	, m_iUnitHammersSpent(0)
 	, m_iKingsdayCount(0)
+	, m_iFoodKeptThisTurn(0)
 	, m_iTotalKingsdays(0)
 	, m_iTotalScience(0)
 	, m_bMayaBoostScientist(false)
@@ -931,6 +932,7 @@ void CvPlayer::uninit()
 	m_iBuildingHammersSpent = 0;
 	m_iUnitHammersSpent = 0;
 	m_iKingsdayCount = 0;
+	m_iFoodKeptThisTurn = 0;
 	m_iTotalKingsdays = 0;
 	m_iTotalScience = 0;
 	m_bMayaBoostScientist = 0;
@@ -4574,6 +4576,7 @@ void CvPlayer::doTurnPostDiplomacy()
 				}
 			}
 			ChangeKingsdayCount(-GetKingsdayCount());
+			m_iFoodKeptThisTurn = 0;
 			int iLoop = 0;
 			for(CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 			{
@@ -9798,6 +9801,17 @@ int CvPlayer::GetKingsdayCount() const
 void CvPlayer::ChangeKingsdayCount(int iChange)
 {
 	m_iKingsdayCount += iChange;
+}
+
+/// Food our cities kept when they grew this turn (Aqueduct, Pagoda, ...: CvCity::getFoodKept), not the overflow
+int CvPlayer::GetFoodKeptThisTurn() const
+{
+	return m_iFoodKeptThisTurn;
+}
+
+void CvPlayer::ChangeFoodKeptThisTurn(int iChange)
+{
+	m_iFoodKeptThisTurn += iChange;
 }
 
 /// Number of times one of our cities has started We Love the King Day, over the whole game
@@ -27817,6 +27831,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_UNITHAMMERSSPENT"), iGameTurn, GetUnitHammersSpent());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_KINGSDAYCOUNT"), iGameTurn, GetKingsdayCount());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FOODKEPT"), iGameTurn, GetFoodKeptThisTurn());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TOTALKINGSDAYS"), iGameTurn, GetTotalKingsdays());
 
