@@ -8,9 +8,10 @@
 -- and every city is recounted at the start of each turn and when the whole map's fog changes.
 -- EUI draws aircraft differently and its copy is unchanged.
 --
--- Snowve: the flag rim (FlagBaseOutline) of the active team's military units shows what they can still do this turn:
--- pale green full movement, pale red moved, pale purple attacked, grey no moves left (the flag also dims). Civilians
--- and other teams keep the civ color. Off with the Movement Outlines map option. Colors: SNOWVE_RIM_* in each copy.
+-- Snowve: Movement Outlines, both copies (EUI's is also in UI_bc1_xits): the flag rim of the active team's military
+-- units shows what they can still do this turn: pale green full movement, pale red moved, pale purple attacked, grey no
+-- moves left. One setting, UnitFlagRims in "Enhanced User Interface Options": EUI's Options > Interface where that EUI
+-- has it (EUI.MovementOutlines), the map options checkbox otherwise. LuaEvents.EUI_MovementOutlinesChanged.
 --
 -- Snowve: LuaEvents.SnowveCivColorsChanged (High Contrast Civ Colors map option, UI/SnowveCivColors.lua) recolors
 -- every flag at once in both copies; new flags read the new colors anyway.
@@ -27,9 +28,6 @@
 -- If EUI or the base game change their UnitFlagManager.lua, re-copy it here and redo the marked lines.
 -------------------------------------------------
 include( "EUI_utilities" )
-
--- Snowve: Movement Outlines map option.
-local g_SnowveRimsEnabled = Modding.OpenUserData( "SnowveData", 1 ).GetValue( "bEnabledUnitFlagRims" ) ~= 0;
 
 if not EUI or not Controls.AirbaseFlags then
 -- ======== 1. base game (BNW) InGame/UnitFlagManager.lua ========
@@ -60,6 +58,9 @@ local function SnowveFlagShade( flag )
     end
     return 1.0;
 end
+
+-- Snowve: Movement Outlines (see the file header).
+local g_SnowveRimsEnabled = Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "UnitFlagRims" ) ~= 0;
 
 -- Snowve: rim colors for the active team's units by what they can still do this turn (see the file header).
 local SNOWVE_RIM_FULL     = Vector4( 0.70, 1.00, 0.70, 1 ); -- full movement: pale green
@@ -1606,7 +1607,7 @@ function SnowveRefreshAttackedShade()
 end
 Events.ActivePlayerTurnStart.Add( SnowveRefreshAttackedShade );
 Events.SerialEventUnitInfoDirty.Add( SnowveRefreshAttackedShade );
-LuaEvents.SnowveUnitFlagRimsToggled.Add( function( bEnabled ) -- Snowve: Movement Outlines option
+LuaEvents.EUI_MovementOutlinesChanged.Add( function( bEnabled ) -- Snowve: Movement Outlines option
     g_SnowveRimsEnabled = bEnabled;
     SnowveRefreshAttackedShade();
 end );
@@ -1991,6 +1992,9 @@ local g_colorGreen = Color( 0, 1, 0, 1 )
 local g_colorYellow = Color( 1, 1, 0, 1 )
 local g_colorRed = Color( 1, 0, 0, 1 )
 local g_colorWhite = Color( 1, 1, 1, 1 )
+
+-- Snowve: Movement Outlines, on unless switched off in EUI's Options screen (Interface).
+local g_SnowveRimsEnabled = Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "UnitFlagRims" ) ~= 0
 
 -- Snowve: rim colors for the active team's units by what they can still do this turn (see the file header).
 local SNOWVE_RIM_FULL     = Color( 0.70, 1.00, 0.70, 1 ) -- full movement: pale green
@@ -2795,7 +2799,7 @@ local function SnowveRefreshAttackedShade()
 end
 Events.ActivePlayerTurnStart.Add( SnowveRefreshAttackedShade )
 Events.SerialEventUnitInfoDirty.Add( SnowveRefreshAttackedShade )
-LuaEvents.SnowveUnitFlagRimsToggled.Add( function( bEnabled ) -- Snowve: Movement Outlines option
+LuaEvents.EUI_MovementOutlinesChanged.Add( function( bEnabled ) -- Snowve: Movement Outlines option
 	g_SnowveRimsEnabled = bEnabled
 	SnowveRefreshAttackedShade()
 end )

@@ -128,16 +128,6 @@
 			[COLOR_POSITIVE_TEXT]Timer Speed Button[ENDCOLOR][NEWLINE]Show the turn timer speed (1x, 1.5x, 2x...) in the middle of the turn timer circle. The host clicks it to speed the timer up. The setting is saved on this computer.
 		</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION">
-		<Text>
-			Movement Outlines
-		</Text>
-	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION_TT">
-		<Text>
-			[COLOR_POSITIVE_TEXT]Movement Outlines[ENDCOLOR][NEWLINE]Color unit flag outlines by what the unit can still do this turn: green unmoved, red moved, purple attacked, grey out of moves.
-		</Text>
-	</Row>
 	<!-- High Contrast Civ Colors (UI/SnowveCivColors.lua, CvGame::SetHighContrastCivColors): this player's screen only. -->
 	<Row Tag="TXT_KEY_SNOWVE_HIGH_CONTRAST_OPTION">
 		<Text>
@@ -147,6 +137,16 @@
 	<Row Tag="TXT_KEY_SNOWVE_HIGH_CONTRAST_OPTION_TT">
 		<Text>
 			[COLOR_POSITIVE_TEXT]High Contrast Civ Colors[ENDCOLOR][NEWLINE]Show the first six civs in six high-contrast colors (England's, Russia's, Greece's, Jerusalem's, Arabia's and Babylon's) instead of their own. Everyone who turns it on sees the same colors; other players' screens don't change. The setting is saved on this computer.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION">
+		<Text>
+			Movement Outlines
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Movement Outlines[ENDCOLOR][NEWLINE]Color unit flag outlines by what the unit can still do this turn: green unmoved, red moved, purple attacked, grey out of moves.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION"> 

@@ -253,6 +253,11 @@ function UpdateOptionsPanel()
 	
 	Controls.IconDropDown:GetButton():SetText( Locale.ConvertTextKey( g_IconModes[mapOptions.SVIconMode] ));
 	
+	-- Snowve: Movement Outlines (see its checkbox below)
+	Controls.ShowUnitFlagRims:SetCheck( Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "UnitFlagRims" ) ~= 0 );
+	local eui = MapModData and MapModData.UI_bc1;
+	Controls.ShowUnitFlagRims:SetHide( eui ~= nil and eui.MovementOutlines == true );
+
 	Controls.StrategicStack:CalculateSize();
 	Controls.MainStack:CalculateSize();
 	Controls.OptionsPanel:DoAutoSize();
@@ -576,14 +581,13 @@ Controls.ShowTimerSpeedButton:RegisterCheckHandler( function( bIsChecked )
 	LuaEvents.TimerSpeedButtonToggled( bIsChecked );
 end );
 
--- Movement Outlines checkbox: unit flag rims, drawn by UnitFlagManager.
-local function IsUnitFlagRimsEnabled()
-	return g_StreamerUserData.GetValue( "bEnabledUnitFlagRims" ) ~= 0;
-end
+-- Movement Outlines checkbox: unit flag rims, drawn by UnitFlagManager. The setting is EUI's UnitFlagRims, shared
+-- with EUI's Options > Interface; hidden when that EUI has the option (EUI.MovementOutlines).
+local g_EUIOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
 
 Controls.ShowUnitFlagRims:RegisterCheckHandler( function( bIsChecked )
-	g_StreamerUserData.SetValue( "bEnabledUnitFlagRims", bIsChecked and 1 or 0 );
-	LuaEvents.SnowveUnitFlagRimsToggled( bIsChecked );
+	g_EUIOptions.SetValue( "UnitFlagRims", bIsChecked and 1 or 0 );
+	LuaEvents.EUI_MovementOutlinesChanged( bIsChecked );
 end );
 
 -- High Contrast Civ Colors checkbox: applied by UI/SnowveCivColors.lua, which also reads the setting when the
@@ -705,7 +709,6 @@ LayoutButtonColumn();
 
 Controls.ShowStreamerPanel:SetCheck( IsStreamerPanelEnabled() );
 Controls.ShowTimerSpeedButton:SetCheck( IsTimerSpeedButtonEnabled() );
-Controls.ShowUnitFlagRims:SetCheck( IsUnitFlagRimsEnabled() );
 Controls.HighContrastCivColors:SetCheck( IsHighContrastCivColorsEnabled() );
 Controls.ShowSettlePlanPanel:SetCheck( IsSettlePlanPanelEnabled() );
 Controls.NotificationClickGuard:SetCheck( IsNotificationClickGuardEnabled() );

@@ -353,6 +353,15 @@ the revert commit on this branch removes the code but the history is intact, so
 `git log` still shows the original commits. See `docs/variants.md` on `wve-variants`
 for the spec and `Claude.md` there for the implementation notes.
 
+## Movement Outlines (unit flag rims)
+
+The colored flag rim of your military units (pale green full movement, red moved, purple attacked, grey spent) is in
+both copies of `UI/UnitFlagManager.lua`, and in `UI_bc1_xits`'s own `UnitFlagManager.lua` (Snowve's EUI copy shadows
+it; keep the two in step). One setting, `UnitFlagRims` in "Enhanced User Interface Options",
+`LuaEvents.EUI_MovementOutlinesChanged`: the edited `UI_bc1_xits` has a checkbox in Options > Interface and sets
+`EUI.MovementOutlines` (`Core/EUI_utilities.lua`); otherwise (stock EUI or none) the map options checkbox
+(`ShowUnitFlagRims`) is shown instead. Originals of the edited EUI files: `UI_bc1_xits/_snowve_backup`.
+
 ## Streamer panel (UI/MPTurnPanel.lua + .xml)
 
 `UI/MPTurnPanel.*` overrides the base game's `Assets/UI/InGame/WorldView/MPTurnPanel`. The
