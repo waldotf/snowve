@@ -1073,55 +1073,18 @@ end
 Controls.ResetTurnEdit:RegisterCallback( OnResetTurnEditBoxChange )
 
 -------------------------------------------------
--- Science cost (Rules section), exactly one of the two checkboxes, read by the DLL in
--- CvGame::IsUniversityScienceCostOption and GetScienceCostFreeCitiesOption:
--- - City Science Cost (GAMEOPTION_UNIVERSITY_SCIENCE_COST off, the default): every
---   city loses 1% Science for each city beyond the number in the box,
---   GAMEOPTION_SCIENCE_COST_CITIES (default 7); Universities give +(35 - it)%.
--- - University Science Cost (GAMEOPTION_UNIVERSITY_SCIENCE_COST on): Universities
---   give +33% Science, less 1% for each city.
--- GAMEOPTION_SCIENCE_COST_CITIES is an integer with no GameOptions row (that
--- table's Default is a boolean), so until it is set it reads nil here and
--- SCIENCE_PENALTY_FREE_CITIES in the DLL. Same prefix caveat as
--- GAMEOPTION_SCORE_REVEAL_TURN above.
--------------------------------------------------
-local DEFAULT_SCIENCE_COST_CITIES = 7;
 -- AI Settings and DLC Allowed: collapsed until their header is clicked (not remembered: each screen opens
 -- them collapsed).
 local g_bSnowveAIExpanded = false;
 local g_bSnowveDLCExpanded = false;
 
-function GetScienceCostCitiesOption()
-	local iCities = PreGame.GetGameOption("GAMEOPTION_SCIENCE_COST_CITIES");
-	if(iCities == nil or iCities < 0) then
-		iCities = DEFAULT_SCIENCE_COST_CITIES;
-	end
-	return iCities;
-end
-
-function IsUniversityScienceCostOption()
-	return PreGame.GetGameOption("GAMEOPTION_UNIVERSITY_SCIENCE_COST") == 1;
-end
-
 function RefreshSnowveOptionSections()
-	local bCanEdit = CanEditGameOptions();
-	local bUniversity = IsUniversityScienceCostOption();
-
 	local sign = g_bSnowveAIExpanded and "- " or "+ ";
 	Controls.SnowveAIOptionsButton:SetText( sign .. Locale.ConvertTextKey("TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS") );
 	local dlcSign = g_bSnowveDLCExpanded and "- " or "+ ";
 	Controls.SnowveDLCButton:SetText( dlcSign .. Locale.ConvertTextKey("TXT_KEY_DLC_ALLOWED") );
 	Controls.DLCAllowedStack:SetHide( not g_bSnowveDLCExpanded );
 
-	Controls.CityScienceCostCheck:SetCheck( not bUniversity );
-	Controls.CityScienceCostCheck:SetDisabled( not bCanEdit );
-	Controls.UniversityScienceCostCheck:SetCheck( bUniversity );
-	Controls.UniversityScienceCostCheck:SetDisabled( not bCanEdit );
-	Controls.ScienceCostCitiesEditbox:SetHide( bUniversity );
-	Controls.ScienceCostCitiesEdit:SetText( GetScienceCostCitiesOption() );
-
-	Controls.CityScienceCostStack:CalculateSize();
-	Controls.CityScienceCostStack:ReprocessAnchoring();
 	Controls.TurnOptionsStack:CalculateSize();
 	Controls.TurnOptionsStack:ReprocessAnchoring();
 	Controls.VisibilityOptionsStack:CalculateSize();
@@ -1152,30 +1115,6 @@ function OnSnowveDLCButton()
 	Controls.OptionsScrollPanel:CalculateInternalSize();
 end
 Controls.SnowveDLCButton:RegisterCallback( Mouse.eLClick, OnSnowveDLCButton );
-
--- Clicking the checked box keeps it checked: the refresh puts the check back.
-function OnScienceCostChecked( bUniversity )
-	if(CanEditGameOptions()) then
-		PreGame.SetGameOption("GAMEOPTION_UNIVERSITY_SCIENCE_COST", bUniversity);
-		SendGameOptionChanged();
-	end
-	RefreshSnowveOptionSections();
-end
-Controls.CityScienceCostCheck:RegisterCallback( Mouse.eLClick, function() OnScienceCostChecked(false); end );
-Controls.UniversityScienceCostCheck:RegisterCallback( Mouse.eLClick, function() OnScienceCostChecked(true); end );
-
--- An empty box changes nothing; 0 is allowed (every city beyond the first costs Science).
-function OnScienceCostCitiesEditBoxChange()
-	if(not CanEditGameOptions()) then
-		return;
-	end
-	local iCities = tonumber( Controls.ScienceCostCitiesEdit:GetText() );
-	if(iCities ~= nil and iCities >= 0) then
-		PreGame.SetGameOption("GAMEOPTION_SCIENCE_COST_CITIES", iCities);
-		SendGameOptionChanged();
-	end
-end
-Controls.ScienceCostCitiesEdit:RegisterCallback( OnScienceCostCitiesEditBoxChange )
 
 ----------------------------------------------------------------
 ----------------------------------------------------------------

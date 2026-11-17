@@ -8903,51 +8903,21 @@ int CvCity::GetBorderTraitYield(YieldTypes eIndex) const
 }
 
 //	--------------------------------------------------------------------------------
-/// The city science cost, one of the two Science cost settings in the lobby's Advanced Options (the default): a
-/// wider empire runs its science thinner, and every city loses this percent of its yield for each city we hold
-/// beyond the first CvGame::GetScienceCostFreeCitiesOption (the lobby's number, SCIENCE_PENALTY_FREE_CITIES by
-/// default; getNumCities, so puppets and conquered cities count).
-/// This used to be BUILDING_CITY_SCIENCE_PENALTY, stamped into each city on founding by Lua, which
-/// meant conquering, razing or losing a city left the count wrong until the next city was founded.
-/// Off when the game uses the University science cost instead.
+/// Snowve: a city with a University-class building (the University and every unique University) loses
+/// UNIVERSITY_SCIENCE_PENALTY_PER_CITY percent of its Science for each city in the empire, counted as for Policy costs
+/// (CvPlayer::GetMaxEffectiveCities: no puppets, no cities being razed or awaiting the annex/raze decision, and it is
+/// the most we have ever held, so losing a city does not lower it). It is one more percent modifier, added to the
+/// others (the University's own +33%, Order, ...), from the first city. Cities without a University lose nothing.
 int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
-	if(eIndex != YIELD_SCIENCE || GC.getGame().IsUniversityScienceCostOption())
-	{
-		return 0;
-	}
-
-	const int iPenaltyPerExtraCity = GC.getSCIENCE_PENALTY_PER_EXTRA_CITY();
-	if(iPenaltyPerExtraCity <= 0)
-	{
-		return 0;
-	}
-
-	const int iExtraCities = GET_PLAYER(getOwner()).getNumCities() - GC.getGame().GetScienceCostFreeCitiesOption();
-	if(iExtraCities <= 0)
-	{
-		return 0;
-	}
-
-	return -(iExtraCities * iPenaltyPerExtraCity);
-}
-
-//	--------------------------------------------------------------------------------
-/// A University-class building's (University, Wat, Terakoya, Babylon's University, Madrasah) Science modifier
-/// depends on the lobby's Science cost setting. This is what to add to the building's own Building_YieldModifiers
-/// percent (a percent, not flat Science) to get there; 0 in a city without one, and 0 in a default game, whose
-/// value the XML holds:
-/// - City science cost (the default): UNIVERSITY_SCIENCE_MODIFIER_BASE minus the cities that cost nothing
-///   (CvGame::GetScienceCostFreeCitiesOption), never below 0%. 35 - 7 = +28%.
-/// - University science cost: UNIVERSITY_COST_SCIENCE_MODIFIER (+33%) minus UNIVERSITY_SCIENCE_PENALTY_PER_CITY
-///   percent for each city we hold, counted as for Policy costs (CvPlayer::GetMaxEffectiveCities): no puppets, no
-///   cities being razed or awaiting the annex/raze decision, and it is the most we have ever held, so losing a
-///   city does not lower it. Never below 0%, so a University can never cost Science.
-int CvCity::GetUniversityScienceCostModifier(YieldTypes eIndex) const
-{
-	VALIDATE_OBJECT
 	if(eIndex != YIELD_SCIENCE)
+	{
+		return 0;
+	}
+
+	const int iPenaltyPerCity = GC.getUNIVERSITY_SCIENCE_PENALTY_PER_CITY();
+	if(iPenaltyPerCity <= 0)
 	{
 		return 0;
 	}
@@ -8958,25 +8928,23 @@ int CvCity::GetUniversityScienceCostModifier(YieldTypes eIndex) const
 		return 0;
 	}
 
-	const int iUniversityModifier = m_pCityBuildings->GetYieldModifierFromBuildingClass(eUniversityClass, eIndex);
-	if(iUniversityModifier <= 0)
+	bool bHasUniversity = false;
+	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		const BuildingTypes eBuilding = (BuildingTypes)iI;
+		CvBuildingEntry* pkInfo = GC.getBuildingInfo(eBuilding);
+		if(pkInfo && pkInfo->GetBuildingClassType() == eUniversityClass && m_pCityBuildings->GetNumBuilding(eBuilding) > 0)
+		{
+			bHasUniversity = true;
+			break;
+		}
+	}
+	if(!bHasUniversity)
 	{
 		return 0;
 	}
 
-	int iTarget = 0;
-	if(GC.getGame().IsUniversityScienceCostOption())
-	{
-		const int iBase = std::max(0, GC.getUNIVERSITY_COST_SCIENCE_MODIFIER());
-		const int iPenalty = GET_PLAYER(getOwner()).GetMaxEffectiveCities() * std::max(0, GC.getUNIVERSITY_SCIENCE_PENALTY_PER_CITY());
-		iTarget = iBase - std::min(iPenalty, iBase);
-	}
-	else
-	{
-		iTarget = std::max(0, GC.getUNIVERSITY_SCIENCE_MODIFIER_BASE() - GC.getGame().GetScienceCostFreeCitiesOption());
-	}
-
-	return iTarget - iUniversityModifier;
+	return -(GET_PLAYER(getOwner()).GetMaxEffectiveCities() * iPenaltyPerCity);
 }
 
 //	--------------------------------------------------------------------------------
@@ -11352,17 +11320,11 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 		}
 	}
 
-	// Empire size: -1% per city we hold beyond the lobby's free cities (Science only, and only with the city science cost)
+	// Empire size: a city with a University loses 1% Science per city we hold (Science only)
 	iTempMod = GetEmpireSizeYieldPenalty(eIndex);
 	iModifier += iTempMod;
 	if(toolTipSink)
-		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_EMPIRE_SIZE", iTempMod);
-
-	// University: its Science modifier as the lobby's Science cost setting has it, less the XML's (Science only)
-	iTempMod = GetUniversityScienceCostModifier(eIndex);
-	iModifier += iTempMod;
-	if(toolTipSink)
-		GC.getGame().BuildProdModHelpText(toolTipSink, GC.getGame().IsUniversityScienceCostOption() ? "TXT_KEY_PRODMOD_UNIVERSITY_EMPIRE_SIZE" : "TXT_KEY_PRODMOD_UNIVERSITY_SCIENCE_COST", iTempMod);
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_UNIVERSITY_EMPIRE_SIZE", iTempMod);
 
 	iModifier += iExtra;
 
