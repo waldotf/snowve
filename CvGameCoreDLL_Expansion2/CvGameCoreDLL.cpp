@@ -15,6 +15,8 @@
 // must be included after all other headers
 #include "LintFree.h"
 
+void SnowveSyncMapScripts();	// CvDllDatabaseUtility.cpp: copies Maps\*.lua into Assets\Maps\Snowve
+
 //------------------------------------------------------------------------------
 extern "C" ICvGameContext1* DllGetGameContext()
 {
@@ -33,6 +35,7 @@ BOOL APIENTRY DllMain(HANDLE hModule,
 		OutputDebugString("DLL_PROCESS_ATTACH\n");
 		FDebugHelper::GetInstance().LoadSymbols((HMODULE)hModule);
 		CvSentry::Init();	// install the crash handler and flush any crash report left by a previous run
+		SnowveSyncMapScripts();	// before the game parses map scripts; see CvDllDatabaseUtility.cpp
 		// set timer precision
 #ifdef CVASSERT_ENABLE
 		MMRESULT iTimeSet = timeBeginPeriod(1);		// set timeGetTime and sleep resolution to 1 ms, otherwise it's 10-16ms

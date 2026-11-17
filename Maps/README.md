@@ -1,8 +1,18 @@
 Maps
 ====
 
-Map scripts that ship with Snowve. The game reads them from the mod folder, so
-nothing has to be copied into `Assets/Maps`.
+Map scripts that ship with Snowve. The game lists map scripts only from
+`Assets/Maps` (and Documents' `Maps`) and from Firaxis' own DLC packages, so the
+DLL copies every `.lua` here into `Assets/Maps/Snowve/` when it loads
+(`SnowveSyncMapScripts` in `CvDllDatabaseUtility.cpp`, called from `DllMain`). It
+copies a file that is missing there or differs, deletes a `.lua` there that this
+folder no longer has, and touches nothing else. `Database.log` gets a line like
+`Snowve maps: ...\Assets\Maps\Snowve\: 3 copied, 7 unchanged, 0 removed`, and a
+failed copy is also sent to Sentry. Edit the maps here, never in
+`Assets/Maps/Snowve/`: the next launch overwrites that folder.
+
+If the game parses map scripts before it first loads the DLL, a new or changed
+map shows from the second launch after an update. Not yet seen in the game.
 
 | Map                     | Made from                                                              |
 |-------------------------|------------------------------------------------------------------------|
@@ -45,7 +55,9 @@ File names
 like another map's (Weevee's `DEF*` and `WV11*`, Defiance's `SKI*`, Lekmap's
 `HB*`) would replace it. Hence the `Snowve` prefix; the `W` suffix keeps every
 name from ending in a base game file name such as `MapGenerator.lua`. Players
-can keep standalone Weevee installs in `Assets/Maps` next to these.
+can keep standalone Weevee installs in `Assets/Maps` next to these. The copies
+in `Assets/Maps/Snowve/` are byte for byte the files here, so it doesn't matter
+which of the two `include()` finds.
 
 Updating Hoi from upstream
 --------------------------

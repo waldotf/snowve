@@ -276,6 +276,9 @@ the 11.1.0 repo). All use the
 shared `Snowve*W.lua` helpers (v10.5's); `SnowveWeeveeHoiW.lua` swaps in the functions 11.1.0 changed for Hoi and
 Ocean WvE. Each
 makes exactly the maps of the version it came from: when updating one, keep the others' behaviour unchanged.
+The game doesn't list map scripts from our DLC folder (a `<MapDirectory>` in `MPModsPack.Civ5Pkg` and `MapScripts` rows in
+Override XML were both tried and ignored), so the DLL copies `Maps\*.lua` into `Assets\Maps\Snowve\` from `DllMain`
+(`SnowveSyncMapScripts`, `CvDllDatabaseUtility.cpp`); `Database.log` says what it did.
 Layout, naming rules and the upstream update steps: `Maps/README.md`.
 
 ## Committing
