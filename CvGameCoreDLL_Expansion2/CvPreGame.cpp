@@ -1648,11 +1648,43 @@ int pitBossTurnTime()
 	return s_pitBossTurnTime;
 }
 
+// Snowve: colors this machine shows instead of the saved ones (CvGame::SetHighContrastCivColors, a per-player
+// display setting in the map options panel). Plain statics, not PREGAMEVARs: never saved and never sent, so each
+// client can show its own. Nothing in the game rules may depend on them: rules read savedPlayerColor().
+static PlayerColorTypes s_aeDisplayPlayerColors[MAX_PLAYERS];
+static bool s_bDisplayPlayerColorsInit = false;
+
 PlayerColorTypes playerColor(PlayerTypes p)
+{
+	if(p >= 0 && p < MAX_PLAYERS)
+	{
+		if(s_bDisplayPlayerColorsInit && s_aeDisplayPlayerColors[p] != NO_PLAYERCOLOR)
+			return s_aeDisplayPlayerColors[p];
+		return s_playerColors[p];
+	}
+	return NO_PLAYERCOLOR;
+}
+
+PlayerColorTypes savedPlayerColor(PlayerTypes p)
 {
 	if(p >= 0 && p < MAX_PLAYERS)
 		return s_playerColors[p];
 	return NO_PLAYERCOLOR;
+}
+
+void clearDisplayPlayerColors()
+{
+	for(int i = 0; i < MAX_PLAYERS; i++)
+		s_aeDisplayPlayerColors[i] = NO_PLAYERCOLOR;
+	s_bDisplayPlayerColorsInit = true;
+}
+
+void setDisplayPlayerColor(PlayerTypes p, PlayerColorTypes c)
+{
+	if(!s_bDisplayPlayerColorsInit)
+		clearDisplayPlayerColors();
+	if(p >= 0 && p < MAX_PLAYERS)
+		s_aeDisplayPlayerColors[p] = c;
 }
 
 bool privateGame()
@@ -1904,6 +1936,8 @@ void read(FDataStream& loadFrom, bool bReadVersion)
 
 void resetGame()
 {
+	clearDisplayPlayerColors(); // Snowve: back to the saved colors outside a game
+
 	// Descriptive strings about game and map
 	s_gameStartType = GAME_NEW;
 	s_gameMapType = GAME_USER_PARAMETERS;

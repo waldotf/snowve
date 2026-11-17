@@ -12,6 +12,9 @@
 -- pale green full movement, pale red moved, pale purple attacked, grey no moves left (the flag also dims). Civilians
 -- and other teams keep the civ color. Off with the Movement Outlines map option. Colors: SNOWVE_RIM_* in each copy.
 --
+-- Snowve: LuaEvents.SnowveCivColorsChanged (High Contrast Civ Colors map option, UI/SnowveCivColors.lua) recolors
+-- every flag at once in both copies; new flags read the new colors anyway.
+--
 -- This file holds two copies, because Snowve's package beats EUI's and this file replaces EUI's UnitFlagManager.lua:
 --   1. without EUI, or EUI without its UnitFlagManager folder: the base game's (BNW)
 --      Assets/DLC/Expansion2/UI/InGame/UnitFlagManager.lua, then return;
@@ -1607,6 +1610,13 @@ LuaEvents.SnowveUnitFlagRimsToggled.Add( function( bEnabled ) -- Snowve: Movemen
     g_SnowveRimsEnabled = bEnabled;
     SnowveRefreshAttackedShade();
 end );
+LuaEvents.SnowveCivColorsChanged.Add( function() -- Snowve: High Contrast Civ Colors option
+    for playerID, playerTable in pairs( g_MasterList ) do
+        for _, flag in pairs( playerTable ) do
+            flag:SetUnitColor();
+        end
+    end
+end );
 
 
 
@@ -2788,6 +2798,29 @@ Events.SerialEventUnitInfoDirty.Add( SnowveRefreshAttackedShade )
 LuaEvents.SnowveUnitFlagRimsToggled.Add( function( bEnabled ) -- Snowve: Movement Outlines option
 	g_SnowveRimsEnabled = bEnabled
 	SnowveRefreshAttackedShade()
+end )
+-- Snowve: High Contrast Civ Colors option. EUI.ResetCache refills PrimaryColors/BackgroundColors in place from the
+-- new colors (UI/SnowveCivColors.lua also fires AfterModsActivate, which does it in every EUI context).
+LuaEvents.SnowveCivColorsChanged.Add( function()
+	if EUI.ResetCache then
+		EUI.ResetCache()
+	end
+	for playerID, flags in pairs( g_UnitFlags ) do
+		local player = Players[ playerID ]
+		if player then
+			for unitID, flag in pairs( flags ) do
+				local color = PrimaryColors[ playerID ]
+				flag.FlagBase:SetColor( BackgroundColors[ playerID ] )
+				flag.UnitIcon:SetColor( color )
+				flag.FlagBaseOutline:SetColor( color )
+				flag.m_SnowveRim = color
+				local unit = player:GetUnitByID( unitID )
+				if unit and not unit:IsDead() then
+					SnowveUpdateRim( flag, unit )
+				end
+			end
+		end
+	end
 end )
 
 --==========================================================

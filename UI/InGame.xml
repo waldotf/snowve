@@ -6,8 +6,11 @@
      panel, the chat and all popups. Loaded from InGame.lua with LoadNewContext it was the last child of InGame
      and drew over everything. And the SnowvePanels container right after WorldView, which SnowveSettlePlans
      moves its Player Indicators panel into so that panel draws over WorldView's panels and under the popups.
-     Also SnowveTurnResetLock after BulkUI: the Reset Turn lock screen, over everything while a reset is confirmed. -->
+     Also SnowveTurnResetLock after BulkUI: the Reset Turn lock screen, over everything while a reset is confirmed.
+     And SnowveCivColors first of all: it sets this player's High Contrast Civ Colors before any other context loads,
+     because EUI's contexts read the civ colors once when they load. -->
 <Context Name="InGame">
+	<LuaContext FileName="SnowveCivColors" ID="SnowveCivColors" Hidden="1"/>
 	<LuaContext FileName="Assets/UI/Civilopedia/CivilopediaScreen" ID="CivilopediaScreen" Hidden="True"/>
 	<Container Size="F,F" ID="BulkUI">
 		<Container ID="WorldViewControls">

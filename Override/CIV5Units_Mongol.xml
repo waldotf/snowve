@@ -138,6 +138,17 @@
 			[COLOR_POSITIVE_TEXT]Movement Outlines[ENDCOLOR][NEWLINE]Color unit flag outlines by what the unit can still do this turn: green unmoved, red moved, purple attacked, grey out of moves.
 		</Text>
 	</Row>
+	<!-- High Contrast Civ Colors (UI/SnowveCivColors.lua, CvGame::SetHighContrastCivColors): this player's screen only. -->
+	<Row Tag="TXT_KEY_SNOWVE_HIGH_CONTRAST_OPTION">
+		<Text>
+			High Contrast Civ Colors
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HIGH_CONTRAST_OPTION_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]High Contrast Civ Colors[ENDCOLOR][NEWLINE]Show the first six civs in six high-contrast colors (England's, Russia's, Greece's, Jerusalem's, Arabia's and Babylon's) instead of their own. Everyone who turns it on sees the same colors; other players' screens don't change. The setting is saved on this computer.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION"> 
 		<Text>
 			Notification Click Guard
@@ -116867,12 +116878,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_SNOWVE_MO_SORT_PROMOTIONS">
 			<Text>Sort by number of chosen promotions</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_GAME_OPTION_HIGH_CONTRAST_CIV_COLORS">
-			<Text>Civ Colors: High Contrast</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_GAME_OPTION_HIGH_CONTRAST_CIV_COLORS_HELP">
-			<Text>The players get six high-contrast color schemes (those of England, Russia, Greece, Jerusalem, Arabia and Babylon) in random order, instead of their civilization's own colors.[NEWLINE]With more than six players, the others keep their own colors.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY">
 			<Text>Snow Penalty</Text>

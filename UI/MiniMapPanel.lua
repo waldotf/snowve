@@ -586,6 +586,17 @@ Controls.ShowUnitFlagRims:RegisterCheckHandler( function( bIsChecked )
 	LuaEvents.SnowveUnitFlagRimsToggled( bIsChecked );
 end );
 
+-- High Contrast Civ Colors checkbox: applied by UI/SnowveCivColors.lua, which also reads the setting when the
+-- game's UI loads. Only this player's screen changes. Same per-machine user data; off unless it was switched on.
+local function IsHighContrastCivColorsEnabled()
+	return g_StreamerUserData.GetValue( "bEnabledHighContrastCivColors" ) == 1;
+end
+
+Controls.HighContrastCivColors:RegisterCheckHandler( function( bIsChecked )
+	g_StreamerUserData.SetValue( "bEnabledHighContrastCivColors", bIsChecked and 1 or 0 );
+	LuaEvents.SnowveHighContrastCivColorsToggled( bIsChecked );
+end );
+
 -- Notification Click Guard checkbox: shows RightCurtainBlock, an invisible 100px
 -- strip down the right edge of the screen that consumes clicks, so a click that
 -- misses a notification icon does not land on the map. Same per-machine user
@@ -695,6 +706,7 @@ LayoutButtonColumn();
 Controls.ShowStreamerPanel:SetCheck( IsStreamerPanelEnabled() );
 Controls.ShowTimerSpeedButton:SetCheck( IsTimerSpeedButtonEnabled() );
 Controls.ShowUnitFlagRims:SetCheck( IsUnitFlagRimsEnabled() );
+Controls.HighContrastCivColors:SetCheck( IsHighContrastCivColorsEnabled() );
 Controls.ShowSettlePlanPanel:SetCheck( IsSettlePlanPanelEnabled() );
 Controls.NotificationClickGuard:SetCheck( IsNotificationClickGuardEnabled() );
 Controls.RightCurtainBlock:SetHide( not IsNotificationClickGuardEnabled() );

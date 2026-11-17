@@ -451,7 +451,7 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
 
 - **Lobby option:** "Reset Turn until turn [50]", a checkbox with a number box beside Hide Enemy Scores, built the
   same way (`MPGameOptions.lua`, `RefreshResetTurnOption`). The checkbox is `GAMEOPTION_RESET_TURN_BUTTON`
-  (GameOptions row ID 56, Default on, kept out of the generic checkbox list); the number is the integer option
+  (GameOptions row ID 55, Default on, kept out of the generic checkbox list); the number is the integer option
   `GAMEOPTION_RESET_TURN_LIMIT` (no row; elapsed turns, 0 = the first turn only). The DLL reads them through
   `CvGame::IsTurnResetOption` / `GetTurnResetLastTurnOption` (cached, 50 if unset); Lua through
   `Game.GetTurnResetLastTurn()` (-1 when off). The button is hidden when off or past the turn (blockers 8 and 1).
@@ -562,7 +562,7 @@ number of round trips (at least 2), so routes lasted 13 to 59 turns on Quick.
 
 ## Deals End After Turn Processing (GAMEOPTION_DEALS_END_AFTER_TURN, CvGame::DoDealsTurn)
 
-Advanced lobby checkbox, off by default (`GameOptions` ID 57; the generic checkbox list shows it). Off: deals end in
+Advanced lobby checkbox, off by default (`GameOptions` ID 56; the generic checkbox list shows it). Off: deals end in
 `CvGame::doTurn` at the end of their last turn, before the next turn's `CvPlayer::doTurn` (city food/production), so
 that processing already lacks the luxuries. On: `CvGame::updateMoves` ends them in its once-per-turn
 `activatePlayers` step, after every AI's and simultaneous human's `doTurn` for the deal's last turn: cities still
@@ -573,7 +573,7 @@ processed after, as without the option.
 
 ## Trade Routes End After Turn Processing (GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN)
 
-Advanced lobby checkbox, off by default (`GameOptions` ID 58). Off: `CvPlayerTrade::MoveUnits`, early in the origin
+Advanced lobby checkbox, off by default (`GameOptions` ID 57). Off: `CvPlayerTrade::MoveUnits`, early in the origin
 player's `CvPlayer::doTurn`, ends routes whose `m_iTurnRouteComplete` has come (`CvPlayerTrade::ExpireRoutes`), so
 that turn's city processing (and the destination's, if it runs later) is without them. On: `MoveUnits` only moves
 the units, and `CvGame::updateMoves`' once-per-turn `activatePlayers` step (next to the deals option) calls
@@ -633,6 +633,26 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
 - `StagingRoom.lua`'s `OnUpdate` now runs whenever the screen is shown (`SetUpdate` in ShowHideHandler, not in
   `StartCountdown`), and the countdown part returns early when `g_fCountdownTimer == -1`.
 - Texts `TXT_KEY_SNOWVE_PATCH_*` in `Override/CIV5Units_Mongol.xml`.
+
+## High Contrast Civ Colors: a per-player display setting (UI/SnowveCivColors.lua, CvGame::SetHighContrastCivColors)
+
+A checkbox in the map options panel (`UI/MiniMapPanel.*`, saved as `bEnabledHighContrastCivColors` in `SnowveData`,
+off unless switched on) shows the first six civs in England's, Russia's, Greece's, Jerusalem's, Arabia's and Babylon's
+colors on this player's screen only. It used to be the lobby option `GAMEOPTION_HIGH_CONTRAST_CIV_COLORS`, which
+`CvGame::InitPlayers` applied for everyone; its row is gone (the options after it moved down one ID: game options are
+saved by name, and the DLL fills an ID gap with a NULL info).
+
+- **`CvPreGame::playerColor` is what this machine shows, not game state.** It returns a local display color
+  (`setDisplayPlayerColor`, plain statics: never saved, never sent) when one is set, else the saved color. The engine,
+  Lua's `GetPlayerColor(s)` and `PreGame.GetCivilizationColor` all read it. Rules must use
+  `CvPreGame::savedPlayerColor` (`addPlayer` and `InitPlayers` do), or clients that differ would decide differently.
+- Who gets which color is shuffled from `CvPreGame::syncRandomSeed()` (the old option's shuffle), so everyone with it on
+  sees the same colors. Civs past the sixth keep theirs unless one of the six now shows it.
+- `UI/SnowveCivColors` is the first context in `UI/InGame.xml`: EUI's contexts read every civ's colors once when they load
+  (`EUI.ResetCache`), so the colors must be set before them. On a change it fires `Events.AfterModsActivate` (makes
+  every EUI context rebuild its cache; nothing else listens to it in game), `SerialEventCityInfoDirty` (banners) and
+  `LuaEvents.SnowveCivColorsChanged` (unit flags), and the DLL calls `UpdateAllCountryBorders`. Cleared in
+  `CvGame::uninit` and `CvPreGame::resetGame`, so the front end shows saved colors.
 
 ## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
 
