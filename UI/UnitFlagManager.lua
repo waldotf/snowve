@@ -13,6 +13,10 @@
 -- moves left. One setting, UnitFlagRims in "Enhanced User Interface Options": EUI's Options > Interface where that EUI
 -- has it (EUI.MovementOutlines), the map options checkbox otherwise. LuaEvents.EUI_MovementOutlinesChanged.
 --
+-- Snowve: EUI copy only (also in UI_bc1_xits): FinishMove and UpdateFlagType look the unit up again by ID
+-- (SnowveLiveUnit) and skip one that is already gone. The engine can send a unit's embark, garrison or move event
+-- after deleting it, and the unit saved in the flag then errored on its first call (Sentry SNOWVE-GR).
+--
 -- Snowve: LuaEvents.SnowveCivColorsChanged (High Contrast Civ Colors map option, UI/SnowveCivColors.lua) recolors
 -- every flag at once in both copies; new flags read the new colors anyway.
 --
@@ -2339,10 +2343,24 @@ local function SetFlagSelected( flag, isSelected )
 end--SetFlagSelected
 
 --==========================================================
+-- Snowve: the flag's unit looked up again by its ID, or nil once it is gone or dead. The engine can send a unit's
+-- embark, garrison or move event after the unit was deleted (its SerialEventUnitDestroyed comes later), and a method
+-- call on the unit saved in flag.m_Unit is then a Lua error (Sentry SNOWVE-GR: IsEmbarked in UpdateFlagType,
+-- GetTransportUnit in FinishMove).
+local function SnowveLiveUnit( flag )
+	local unit = flag.m_Player and flag.m_Player:GetUnitByID( flag.m_UnitID )
+	if unit and not unit:IsDead() then
+		flag.m_Unit = unit
+		return unit
+	end
+end
+
+--==========================================================
 local function FinishMove( flag )
 	-- DebugFlag( flag, "FinishMove" ) end
 	-- Have we changed carrier ?
-	local unit = flag.m_Unit
+	local unit = SnowveLiveUnit( flag ) -- Snowve: was flag.m_Unit
+	if not unit then return end -- Snowve
 	local transportUnit = unit:GetTransportUnit()
 	if flag.m_TransportUnit ~= transportUnit then
 		if flag.m_TransportUnit then
@@ -2383,7 +2401,8 @@ end
 local function UpdateFlagType( flag )
 	-- DebugFlag( flag, "UpdateFlagType" ) end
 
-	local unit = flag.m_Unit
+	local unit = SnowveLiveUnit( flag ) -- Snowve: was flag.m_Unit
+	if not unit then return end -- Snowve
 	local textureName, maskName
 
 	if unit:IsEmbarked() then
