@@ -29,8 +29,6 @@ Not yet tested in a live game.
 - Liberty – Republic: +1 Food in every city, in addition to the +1 Production. In the archived matches Liberty won clearly less often than the players' ratings predicted.
 - Honor – Discipline: +1 Production from Barracks (including unique replacements). Courthouses no longer give +4 Food, +4 Production and +4 Gold; they are still built twice as fast.
 - Piety – Mandate of Heaven: +1 Food from Temples (was +2). Shrines keep +1 Food.
-- Feudalism – Knights of the Round Table: 4 knights appear instead of 6: Arthur, Lancelot, Percival and Bors. Gawain (bonus against cities) and Geraint (heals on kills) no longer appear.
-- Feudalism – Landed Knights: +2 Production from Stables (was +1), to make up for the two knights.
 - Commerce – Mercantilism: no longer speeds up Great Merchants by 50%. The tooltip never named this bonus; Entrepreneurship keeps its +50%.
 - Feudalism and Art of War: the first line of the tree description now fits the tree (it still described Rationalism's Science and Aesthetics' Culture).
 - Expansion: three policies are renamed to fit their effects, which do not change. Luxury Manufactory is now Fertile Rivers (+1 Food from river tiles), Military Schools is now Craft Guilds (Happiness and Culture from Workshops, Windmills and Factories), Grand Canals is now Skilled Labor (Production and Gold from Specialists).

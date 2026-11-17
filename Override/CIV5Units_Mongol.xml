@@ -141063,7 +141063,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 
 		<Row Tag="TXT_KEY_POLICY_ROUND_TABLE_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR][NEWLINE][ICON_MINUS] All Mounted and Armored units gain +1 [ICON_MOVES] Movement.[NEWLINE][ICON_MINUS] 4 Knights of the Round Table appear in the [ICON_CAPITAL] Capital.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Knights of the Round Table[ENDCOLOR][NEWLINE][ICON_MINUS] All Mounted and Armored units gain +1 [ICON_MOVES] Movement.[NEWLINE][ICON_MINUS] 6 Knights of the Round Table appear in the [ICON_CAPITAL] Capital.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_ROUND_TABLE">
 			<Text>Knights of the Round Table</Text>
@@ -141091,7 +141091,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_LANDED_KNIGHTS_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Landed Knights[ENDCOLOR][NEWLINE][ICON_MINUS]Mounted and Armored units gain +10hp when healing.[NEWLINE][ICON_MINUS] +15% [ICON_PRODUCTION] Production when building Mounted and Armored units.[NEWLINE][ICON_MINUS] +2 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food from Stables.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Landed Knights[ENDCOLOR][NEWLINE][ICON_MINUS]Mounted and Armored units gain +10hp when healing.[NEWLINE][ICON_MINUS] +15% [ICON_PRODUCTION] Production when building Mounted and Armored units.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production and +1 [ICON_FOOD] Food from Stables.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LANDED_KNIGHTS">
 			<Text>Landed Knights</Text>

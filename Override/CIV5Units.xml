@@ -208087,7 +208087,7 @@
 			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<YieldChange>2</YieldChange>  
+			<YieldChange>1</YieldChange>  
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType> 
@@ -209423,6 +209423,16 @@
 		<Row> 
 			<PolicyType>POLICY_ROUND_TABLE</PolicyType> 
 			<UnitClassType>UNITCLASS_ARTHUR</UnitClassType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ROUND_TABLE</PolicyType> 
+			<UnitClassType>UNITCLASS_GAWAIN</UnitClassType> 
+			<Count>1</Count> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_ROUND_TABLE</PolicyType> 
+			<UnitClassType>UNITCLASS_GERAINT</UnitClassType> 
 			<Count>1</Count> 
 		</Row>
 		<Row> 
