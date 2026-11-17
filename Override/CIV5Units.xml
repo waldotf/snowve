@@ -5343,11 +5343,6 @@ Fruitstrike
 			<LandmarkType>LayoutHandler</LandmarkType>
 			<FriendlyName>Random</FriendlyName>
 		</Row>
-		<Row>
-			<Type>ART_DEF_IMPROVEMENT_TERRACE_FARM</Type>
-			<LandmarkType>Improvement</LandmarkType>
-			<FriendlyName>Terrace Farm</FriendlyName>
-		</Row>
 
 		<Row>
 			<Type>ART_DEF_IMPROVEMENT_MOAI_STATUES</Type>
@@ -5388,66 +5383,6 @@ Fruitstrike
 			<Type>ART_DEF_IMPROVEMENT_POLDER</Type>
 			<LandmarkType>Improvement</LandmarkType>
 			<FriendlyName>Polder</FriendlyName>
-		</Row>
-		<Row>
-			<Type>ART_DEF_IMPROVEMENT_TERRACE_FARM</Type>
-			<LandmarkType>Improvement</LandmarkType>
-			<FriendlyName>Terrace Farm</FriendlyName>
-		</Row>
-		<Row>
-			<Type>ART_DEF_IMPROVEMENT_POLDER</Type>
-			<LandmarkType>Improvement</LandmarkType>
-			<FriendlyName>Polder</FriendlyName>
-		</Row>
-		<Row>
-			<Type>ART_DEF_IMPROVEMENT_HOLY_SITE</Type>
-			<LandmarkType>Improvement</LandmarkType>
-			<FriendlyName>Polder</FriendlyName>
-		</Row>
-		<Row>
-			<Type>ART_DEF_RESOURCE_SALT</Type>
-			<LandmarkType>Resource</LandmarkType>
-			<FriendlyName>Salt</FriendlyName>
-		</Row>
-		<Row>
-			<Type>ART_DEF_RESOURCE_CRAB</Type>
-			<LandmarkType>Resource</LandmarkType>
-			<FriendlyName>Crab</FriendlyName>
-		</Row>
-		<Row>
-			<Type>ART_DEF_RESOURCE_COPPER</Type>
-			<LandmarkType>Resource</LandmarkType>
-			<FriendlyName>Copper</FriendlyName>
-		</Row>
-		<Row>
-			<Type>ART_DEF_RESOURCE_TRUFFLES</Type>
-			<LandmarkType>Resource</LandmarkType>
-			<FriendlyName>Truffles</FriendlyName>
-		</Row>
-		<Row>
-			<Type>ART_DEF_RESOURCE_CITRUS</Type>
-			<LandmarkType>Resource</LandmarkType>
-			<FriendlyName>Citrus</FriendlyName>
-		</Row>
-		<Row>
-			<Type>ART_DEF_FEATURE_ULURU</Type>
-			<LandmarkType>Resource</LandmarkType>
-			<FriendlyName>Oasis</FriendlyName>
-		</Row>
-		<Row>
-			<Type>ART_DEF_FEATURE_MT_KAILASH</Type>
-			<LandmarkType>Resource</LandmarkType>
-			<FriendlyName>Reef</FriendlyName>
-		</Row>
-		<Row>
-			<Type>ART_DEF_FEATURE_MT_SINAI</Type>
-			<LandmarkType>Resource</LandmarkType>
-			<FriendlyName>Titicaca</FriendlyName>
-		</Row>
-		<Row>
-			<Type>ART_DEF_FEATURE_SRI_PADA</Type>
-			<LandmarkType>Resource</LandmarkType>
-			<FriendlyName>Volcano</FriendlyName>
 		</Row>
 		<Row>
 			<Type>ART_DEF_IMPROVEMENT_HOLY_SITE</Type>
@@ -33422,63 +33357,6 @@ Fruitstrike
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row>
 		<Row>
-			<ID>70</ID>
-			<Type>BELIEF_SYNAGOGUES</Type>
-			<Description>TXT_KEY_BELIEF_SYNAGOGUES</Description>
-			<ShortDescription>TXT_KEY_BELIEF_SYNAGOGUES_SHORT</ShortDescription>
-			<Pantheon>false</Pantheon>
-			<Founder>false</Founder>
-			<Follower>true</Follower>
-			<Enhancer>false</Enhancer>
-			<Reformation>false</Reformation>
-			<RequiresPeace>false</RequiresPeace>
-			<ConvertsBarbarians>false</ConvertsBarbarians>
-			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>0</MinPopulation>
-			<MinFollowers>0</MinFollowers>
-			<MaxDistance>0</MaxDistance>
-			<CityGrowthModifier>0</CityGrowthModifier>
-			<FaithFromKills>0</FaithFromKills>
-			<FaithFromDyingUnits>0</FaithFromDyingUnits>
-			<RiverHappiness>0</RiverHappiness>
-			<HappinessPerCity>0</HappinessPerCity>
-			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
-			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
-			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
-			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
-			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
-			<FriendlyHealChange>0</FriendlyHealChange>
-			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
-			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
-			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>0</PlayerHappiness>
-			<PlayerCultureModifier>0</PlayerCultureModifier>
-			<GoldPerFollowingCity>0</GoldPerFollowingCity>
-			<GoldPerXFollowers>0</GoldPerXFollowers>
-			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
-			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
-			<SpreadDistanceModifier>0</SpreadDistanceModifier>
-			<SpreadStrengthModifier>0</SpreadStrengthModifier>
-			<ProphetStrengthModifier>0</ProphetStrengthModifier>
-			<ProphetCostModifier>0</ProphetCostModifier>
-			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
-			<MissionaryCostModifier>0</MissionaryCostModifier>
-			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
-			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
-			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
-			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
-			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
-			<SpyPressure>0</SpyPressure>
-			<InquisitorPressureRetention>0</InquisitorPressureRetention>
-			<FaithBuildingTourism>0</FaithBuildingTourism>
-			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
-			<ExtraTradeRoutes>0</ExtraTradeRoutes>
-			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
-			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
-			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row>
-		<Row>
 			<ID>71</ID>
 			<Type>BELIEF_PROMISED_LAND</Type>
 			<Description>TXT_KEY_BELIEF_PROMISED_LAND</Description>
@@ -33821,63 +33699,6 @@ Fruitstrike
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row>
 		<Row>
-			<ID>77</ID>
-			<Type>BELIEF_APOSTOLIC_PALACE</Type>
-			<Description>TXT_KEY_BELIEF_APOSTOLIC_PALACE</Description>
-			<ShortDescription>TXT_KEY_BELIEF_APOSTOLIC_PALACE_SHORT</ShortDescription>
-			<Pantheon>false</Pantheon>
-			<Founder>false</Founder>
-			<Follower>false</Follower>
-			<Enhancer>false</Enhancer>
-			<Reformation>true</Reformation>
-			<RequiresPeace>false</RequiresPeace>
-			<ConvertsBarbarians>false</ConvertsBarbarians>
-			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>0</MinPopulation>
-			<MinFollowers>0</MinFollowers>
-			<MaxDistance>0</MaxDistance>
-			<CityGrowthModifier>0</CityGrowthModifier>
-			<FaithFromKills>0</FaithFromKills>
-			<FaithFromDyingUnits>0</FaithFromDyingUnits>
-			<RiverHappiness>0</RiverHappiness>
-			<HappinessPerCity>0</HappinessPerCity>
-			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
-			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
-			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
-			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
-			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
-			<FriendlyHealChange>0</FriendlyHealChange>
-			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
-			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
-			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>0</PlayerHappiness>
-			<PlayerCultureModifier>0</PlayerCultureModifier>
-			<GoldPerFollowingCity>0</GoldPerFollowingCity>
-			<GoldPerXFollowers>0</GoldPerXFollowers>
-			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
-			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
-			<SpreadDistanceModifier>0</SpreadDistanceModifier>
-			<SpreadStrengthModifier>0</SpreadStrengthModifier>
-			<ProphetStrengthModifier>0</ProphetStrengthModifier>
-			<ProphetCostModifier>0</ProphetCostModifier>
-			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
-			<MissionaryCostModifier>0</MissionaryCostModifier>
-			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
-			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
-			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
-			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
-			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
-			<SpyPressure>0</SpyPressure>
-			<InquisitorPressureRetention>0</InquisitorPressureRetention>
-			<FaithBuildingTourism>0</FaithBuildingTourism>
-			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
-			<ExtraTradeRoutes>0</ExtraTradeRoutes>
-			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
-			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
-			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row>
-		<Row>
 			<ID>78</ID>
 			<Type>BELIEF_WALLS</Type>
 			<Description>TXT_KEY_BELIEF_WALLS</Description>
@@ -34106,63 +33927,6 @@ Fruitstrike
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row>
 		<Row>
-			<ID>82</ID>
-			<Type>BELIEF_KARMA</Type>
-			<Description>TXT_KEY_BELIEF_KARMA</Description>
-			<ShortDescription>TXT_KEY_BELIEF_KARMA_SHORT</ShortDescription>
-			<Pantheon>false</Pantheon>
-			<Founder>false</Founder>
-			<Follower>false</Follower>
-			<Enhancer>true</Enhancer>
-			<Reformation>false</Reformation>
-			<RequiresPeace>false</RequiresPeace>
-			<ConvertsBarbarians>false</ConvertsBarbarians>
-			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>0</MinPopulation>
-			<MinFollowers>0</MinFollowers>
-			<MaxDistance>0</MaxDistance>
-			<CityGrowthModifier>0</CityGrowthModifier>
-			<FaithFromKills>0</FaithFromKills>
-			<FaithFromDyingUnits>0</FaithFromDyingUnits>
-			<RiverHappiness>0</RiverHappiness>
-			<HappinessPerCity>0</HappinessPerCity>
-			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
-			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
-			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
-			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
-			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
-			<FriendlyHealChange>0</FriendlyHealChange>
-			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
-			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
-			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>0</PlayerHappiness>
-			<PlayerCultureModifier>0</PlayerCultureModifier>
-			<GoldPerFollowingCity>0</GoldPerFollowingCity>
-			<GoldPerXFollowers>0</GoldPerXFollowers>
-			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
-			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
-			<SpreadDistanceModifier>0</SpreadDistanceModifier>
-			<SpreadStrengthModifier>0</SpreadStrengthModifier>
-			<ProphetStrengthModifier>0</ProphetStrengthModifier>
-			<ProphetCostModifier>0</ProphetCostModifier>
-			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
-			<MissionaryCostModifier>0</MissionaryCostModifier>
-			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
-			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
-			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
-			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
-			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
-			<SpyPressure>0</SpyPressure>
-			<InquisitorPressureRetention>0</InquisitorPressureRetention>
-			<FaithBuildingTourism>0</FaithBuildingTourism>
-			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
-			<ExtraTradeRoutes>0</ExtraTradeRoutes>
-			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
-			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
-			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row>
-		<Row>
 			<ID>83</ID>
 			<Type>BELIEF_DARMA</Type>
 			<Description>TXT_KEY_BELIEF_DARMA</Description>
@@ -34224,63 +33988,6 @@ Fruitstrike
 			<Type>BELIEF_DISCIPLEZ</Type>
 			<Description>TXT_KEY_BELIEF_DISCIPLEZ</Description>
 			<ShortDescription>TXT_KEY_BELIEF_DISCIPLEZ_SHORT</ShortDescription>
-			<Pantheon>false</Pantheon>
-			<Founder>false</Founder>
-			<Follower>false</Follower>
-			<Enhancer>true</Enhancer>
-			<Reformation>false</Reformation>
-			<RequiresPeace>false</RequiresPeace>
-			<ConvertsBarbarians>false</ConvertsBarbarians>
-			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>0</MinPopulation>
-			<MinFollowers>0</MinFollowers>
-			<MaxDistance>0</MaxDistance>
-			<CityGrowthModifier>0</CityGrowthModifier>
-			<FaithFromKills>0</FaithFromKills>
-			<FaithFromDyingUnits>0</FaithFromDyingUnits>
-			<RiverHappiness>0</RiverHappiness>
-			<HappinessPerCity>0</HappinessPerCity>
-			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
-			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
-			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
-			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
-			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
-			<FriendlyHealChange>0</FriendlyHealChange>
-			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
-			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
-			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>0</PlayerHappiness>
-			<PlayerCultureModifier>0</PlayerCultureModifier>
-			<GoldPerFollowingCity>0</GoldPerFollowingCity>
-			<GoldPerXFollowers>0</GoldPerXFollowers>
-			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
-			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
-			<SpreadDistanceModifier>0</SpreadDistanceModifier>
-			<SpreadStrengthModifier>0</SpreadStrengthModifier>
-			<ProphetStrengthModifier>0</ProphetStrengthModifier>
-			<ProphetCostModifier>0</ProphetCostModifier>
-			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
-			<MissionaryCostModifier>0</MissionaryCostModifier>
-			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
-			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
-			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
-			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
-			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
-			<SpyPressure>0</SpyPressure>
-			<InquisitorPressureRetention>0</InquisitorPressureRetention>
-			<FaithBuildingTourism>0</FaithBuildingTourism>
-			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
-			<ExtraTradeRoutes>0</ExtraTradeRoutes>
-			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
-			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
-			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row>
-		<Row>
-			<ID>85</ID>
-			<Type>BELIEF_KOTEL</Type>
-			<Description>TXT_KEY_BELIEF_KOTEL</Description>
-			<ShortDescription>TXT_KEY_BELIEF_KOTEL_SHORT</ShortDescription>
 			<Pantheon>false</Pantheon>
 			<Founder>false</Founder>
 			<Follower>false</Follower>
@@ -34452,63 +34159,6 @@ Fruitstrike
 			<Type>BELIEF_PEACE_GARDENZ</Type>
 			<Description>TXT_KEY_BELIEF_PEACE_GARDENZ</Description>
 			<ShortDescription>TXT_KEY_BELIEF_PEACE_GARDENZ_SHORT</ShortDescription>
-			<Pantheon>false</Pantheon>
-			<Founder>false</Founder>
-			<Follower>true</Follower>
-			<Enhancer>false</Enhancer>
-			<Reformation>false</Reformation>
-			<RequiresPeace>false</RequiresPeace>
-			<ConvertsBarbarians>false</ConvertsBarbarians>
-			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>0</MinPopulation>
-			<MinFollowers>0</MinFollowers>
-			<MaxDistance>0</MaxDistance>
-			<CityGrowthModifier>0</CityGrowthModifier>
-			<FaithFromKills>0</FaithFromKills>
-			<FaithFromDyingUnits>0</FaithFromDyingUnits>
-			<RiverHappiness>0</RiverHappiness>
-			<HappinessPerCity>0</HappinessPerCity>
-			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
-			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
-			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
-			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
-			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
-			<FriendlyHealChange>0</FriendlyHealChange>
-			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
-			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
-			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>0</PlayerHappiness>
-			<PlayerCultureModifier>0</PlayerCultureModifier>
-			<GoldPerFollowingCity>0</GoldPerFollowingCity>
-			<GoldPerXFollowers>0</GoldPerXFollowers>
-			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
-			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
-			<SpreadDistanceModifier>0</SpreadDistanceModifier>
-			<SpreadStrengthModifier>0</SpreadStrengthModifier>
-			<ProphetStrengthModifier>0</ProphetStrengthModifier>
-			<ProphetCostModifier>0</ProphetCostModifier>
-			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
-			<MissionaryCostModifier>0</MissionaryCostModifier>
-			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
-			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
-			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
-			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
-			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
-			<SpyPressure>0</SpyPressure>
-			<InquisitorPressureRetention>0</InquisitorPressureRetention>
-			<FaithBuildingTourism>0</FaithBuildingTourism>
-			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
-			<ExtraTradeRoutes>0</ExtraTradeRoutes>
-			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
-			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
-			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row>
-		<Row>
-			<ID>89</ID>
-			<Type>BELIEF_SERVANTS</Type>
-			<Description>TXT_KEY_BELIEF_SERVANTS</Description>
-			<ShortDescription>TXT_KEY_BELIEF_SERVANTS_SHORT</ShortDescription>
 			<Pantheon>false</Pantheon>
 			<Founder>false</Founder>
 			<Follower>true</Follower>
@@ -34790,120 +34440,6 @@ Fruitstrike
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row> -->
 		<Row>
-			<ID>94</ID>
-			<Type>BELIEF_CITY_OF_GOD</Type>
-			<Description>TXT_KEY_BELIEF_CITY_OF_GOD</Description>
-			<ShortDescription>TXT_KEY_BELIEF_CITY_OF_GOD_SHORT</ShortDescription>
-			<Pantheon>false</Pantheon>
-			<Founder>false</Founder>
-			<Follower>false</Follower>
-			<Enhancer>false</Enhancer>
-			<Reformation>true</Reformation>
-			<RequiresPeace>false</RequiresPeace>
-			<ConvertsBarbarians>false</ConvertsBarbarians>
-			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>0</MinPopulation>
-			<MinFollowers>0</MinFollowers>
-			<MaxDistance>0</MaxDistance>
-			<CityGrowthModifier>0</CityGrowthModifier>
-			<FaithFromKills>0</FaithFromKills>
-			<FaithFromDyingUnits>0</FaithFromDyingUnits>
-			<RiverHappiness>0</RiverHappiness>
-			<HappinessPerCity>0</HappinessPerCity>
-			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
-			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
-			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
-			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
-			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
-			<FriendlyHealChange>0</FriendlyHealChange>
-			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
-			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
-			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>0</PlayerHappiness>
-			<PlayerCultureModifier>0</PlayerCultureModifier>
-			<GoldPerFollowingCity>0</GoldPerFollowingCity>
-			<GoldPerXFollowers>0</GoldPerXFollowers>
-			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
-			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
-			<SpreadDistanceModifier>0</SpreadDistanceModifier>
-			<SpreadStrengthModifier>0</SpreadStrengthModifier>
-			<ProphetStrengthModifier>0</ProphetStrengthModifier>
-			<ProphetCostModifier>0</ProphetCostModifier>
-			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
-			<MissionaryCostModifier>0</MissionaryCostModifier>
-			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
-			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
-			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
-			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
-			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
-			<SpyPressure>0</SpyPressure>
-			<InquisitorPressureRetention>0</InquisitorPressureRetention>
-			<FaithBuildingTourism>0</FaithBuildingTourism>
-			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
-			<ExtraTradeRoutes>0</ExtraTradeRoutes>
-			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
-			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
-			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row>
-		<Row>
-			<ID>95</ID>
-			<Type>BELIEF_VIHARAS</Type>
-			<Description>TXT_KEY_BELIEF_VIHARAS</Description>
-			<ShortDescription>TXT_KEY_BELIEF_VIHARAS_SHORT</ShortDescription>
-			<Pantheon>false</Pantheon>
-			<Founder>false</Founder>
-			<Follower>true</Follower>
-			<Enhancer>false</Enhancer>
-			<Reformation>false</Reformation>
-			<RequiresPeace>false</RequiresPeace>
-			<ConvertsBarbarians>false</ConvertsBarbarians>
-			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>0</MinPopulation>
-			<MinFollowers>0</MinFollowers>
-			<MaxDistance>0</MaxDistance>
-			<CityGrowthModifier>0</CityGrowthModifier>
-			<FaithFromKills>0</FaithFromKills>
-			<FaithFromDyingUnits>0</FaithFromDyingUnits>
-			<RiverHappiness>0</RiverHappiness>
-			<HappinessPerCity>0</HappinessPerCity>
-			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
-			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
-			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
-			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
-			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
-			<FriendlyHealChange>0</FriendlyHealChange>
-			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
-			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
-			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>0</PlayerHappiness>
-			<PlayerCultureModifier>0</PlayerCultureModifier>
-			<GoldPerFollowingCity>0</GoldPerFollowingCity>
-			<GoldPerXFollowers>0</GoldPerXFollowers>
-			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
-			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
-			<SpreadDistanceModifier>0</SpreadDistanceModifier>
-			<SpreadStrengthModifier>0</SpreadStrengthModifier>
-			<ProphetStrengthModifier>0</ProphetStrengthModifier>
-			<ProphetCostModifier>0</ProphetCostModifier>
-			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
-			<MissionaryCostModifier>0</MissionaryCostModifier>
-			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
-			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
-			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
-			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
-			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
-			<SpyPressure>0</SpyPressure>
-			<InquisitorPressureRetention>0</InquisitorPressureRetention>
-			<FaithBuildingTourism>0</FaithBuildingTourism>
-			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
-			<ExtraTradeRoutes>0</ExtraTradeRoutes>
-			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
-			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
-			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row>
-		<Row>
 			<ID>96</ID>
 			<Type>BELIEF_MITHRAEA</Type>
 			<Description>TXT_KEY_BELIEF_MITHRAEA</Description>
@@ -34970,63 +34506,6 @@ Fruitstrike
 			<Follower>true</Follower>
 			<Enhancer>false</Enhancer>
 			<Reformation>false</Reformation>
-			<RequiresPeace>false</RequiresPeace>
-			<ConvertsBarbarians>false</ConvertsBarbarians>
-			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>0</MinPopulation>
-			<MinFollowers>0</MinFollowers>
-			<MaxDistance>0</MaxDistance>
-			<CityGrowthModifier>0</CityGrowthModifier>
-			<FaithFromKills>0</FaithFromKills>
-			<FaithFromDyingUnits>0</FaithFromDyingUnits>
-			<RiverHappiness>0</RiverHappiness>
-			<HappinessPerCity>0</HappinessPerCity>
-			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
-			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
-			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
-			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
-			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
-			<FriendlyHealChange>0</FriendlyHealChange>
-			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
-			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
-			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>0</PlayerHappiness>
-			<PlayerCultureModifier>0</PlayerCultureModifier>
-			<GoldPerFollowingCity>0</GoldPerFollowingCity>
-			<GoldPerXFollowers>0</GoldPerXFollowers>
-			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
-			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
-			<SpreadDistanceModifier>0</SpreadDistanceModifier>
-			<SpreadStrengthModifier>0</SpreadStrengthModifier>
-			<ProphetStrengthModifier>0</ProphetStrengthModifier>
-			<ProphetCostModifier>0</ProphetCostModifier>
-			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
-			<MissionaryCostModifier>0</MissionaryCostModifier>
-			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
-			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
-			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
-			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
-			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
-			<SpyPressure>0</SpyPressure>
-			<InquisitorPressureRetention>0</InquisitorPressureRetention>
-			<FaithBuildingTourism>0</FaithBuildingTourism>
-			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
-			<ExtraTradeRoutes>0</ExtraTradeRoutes>
-			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
-			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
-			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row>
-		<Row>
-			<ID>98</ID>
-			<Type>BELIEF_ZACRED_SITES</Type>
-			<Description>TXT_KEY_BELIEF_ZACRED_SITES</Description>
-			<ShortDescription>TXT_KEY_BELIEF_ZACRED_SITES_SHORT</ShortDescription>
-			<Pantheon>false</Pantheon>
-			<Founder>false</Founder>
-			<Follower>false</Follower>
-			<Enhancer>false</Enhancer>
-			<Reformation>true</Reformation>
 			<RequiresPeace>false</RequiresPeace>
 			<ConvertsBarbarians>false</ConvertsBarbarians>
 			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
@@ -36325,8 +35804,6 @@ Fruitstrike
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row> -->
-		<Delete Type="BELIEF_SYNAGOGUES" />
-		<Delete Type="BELIEF_VIHARAS" />
 		<Delete Type="BELIEF_PAGODAS" />
 		<Delete Type="BELIEF_MONASTERIES" />
 		<Delete Type="BELIEF_MANDIRS" />
@@ -36469,8 +35946,6 @@ Fruitstrike
 		<Delete Type="BELIEF_RELIGIOUS_TEXTS" />
 		<Delete Type="BELIEF_RELIGIOUS_UNITY" />
 		<Delete Type="BELIEF_JUST_WAR" />
-		<Delete Type="BELIEF_KARMA" />
-		<Delete Type="BELIEF_KOTEL" />
 		<Delete Type="BELIEF_HAJJJJ" />
 		<Delete Type="BELIEF_DARMA" />
 		<Delete Type="BELIEF_DISCIPLEZ" />
@@ -36532,7 +36007,6 @@ Fruitstrike
 		<Delete Type="BELIEF_PEACE_GARDENS" />
 		<Delete Type="BELIEF_RELIGIOUS_FART" />
 		<Delete Type="BELIEF_GURUSHIP" />
-		<Delete Type="BELIEF_SERVANTS" />
 		<Delete Type="BELIEF_FAITH_HEALERS" />
 		<Delete Type="BELIEF_HOLY_WARRIORS" />
 		<Delete Type="BELIEF_RELIGIOUS_FERVOR" />
@@ -36669,11 +36143,8 @@ Fruitstrike
 			<MinPopulation>6</MinPopulation>
 		</Row>
 		<Delete Type="BELIEF_EVANGELISM" />
-		<Delete Type="BELIEF_APOSTOLIC_PALACE" />
-		<Delete Type="BELIEF_CITY_OF_GOD" />
 		<Delete Type="BELIEF_JESUIT_EDUCATION" />
 		<Delete Type="BELIEF_TO_GLORY_OF_GOD" />
-		<Delete Type="BELIEF_ZACRED_SITES" />
 		<Delete Type="BELIEF_WORK_ETHIQ" />
 		<Row>
 			<Type>BELIEF_COVENANT</Type>
@@ -38668,18 +38139,6 @@ Fruitstrike
 			<Monument>false</Monument>
 		</Row>
 		<Row>
-			<ID>108</ID>
-			<Type>BUILDINGCLASS_PAGODA</Type>
-			<Description>TXT_KEY_BUILDING_PAGODA</Description>
-			<DefaultBuilding>BUILDING_PAGODA</DefaultBuilding>
-			<MaxGlobalInstances>-1</MaxGlobalInstances>
-			<MaxTeamInstances>-1</MaxTeamInstances>
-			<MaxPlayerInstances>-1</MaxPlayerInstances>
-			<ExtraPlayerInstances>0</ExtraPlayerInstances>
-			<NoLimit>false</NoLimit>
-			<Monument>false</Monument>
-		</Row>
-		<Row>
 			<ID>109</ID>
 			<Type>BUILDINGCLASS_RECYCLING_CENTER</Type>
 			<Description>TXT_KEY_BUILDING_RECYCLING_CENTER</Description>
@@ -39163,18 +38622,6 @@ Fruitstrike
 			<Monument>false</Monument>
 		</Row>
 		<Row>
-			<ID>149</ID>
-			<Type>BUILDINGCLASS_SYNAGOGUE</Type>
-			<Description>TXT_KEY_BUILDING_SYNAGOGUE</Description>
-			<DefaultBuilding>BUILDING_SYNAGOGUE</DefaultBuilding>
-			<MaxGlobalInstances>-1</MaxGlobalInstances>
-			<MaxTeamInstances>-1</MaxTeamInstances>
-			<MaxPlayerInstances>-1</MaxPlayerInstances>
-			<ExtraPlayerInstances>0</ExtraPlayerInstances>
-			<NoLimit>false</NoLimit>
-			<Monument>false</Monument>
-		</Row>
-		<Row>
 			<ID>150</ID>
 			<Type>BUILDINGCLASS_WATCH_TOWER</Type>
 			<Description>TXT_KEY_BUILDING_WATCH_TOWER_DESC</Description>
@@ -39359,18 +38806,6 @@ Fruitstrike
 			<Type>BUILDINGCLASS_VERSZ</Type>
 			<Description>TXT_KEY_TRAIT_VERSZ</Description>
 			<DefaultBuilding>BUILDING_VERSZ</DefaultBuilding>
-			<MaxGlobalInstances>-1</MaxGlobalInstances>
-			<MaxTeamInstances>-1</MaxTeamInstances>
-			<MaxPlayerInstances>-1</MaxPlayerInstances>
-			<ExtraPlayerInstances>0</ExtraPlayerInstances>
-			<NoLimit>false</NoLimit>
-			<Monument>false</Monument>
-		</Row>
-		<Row>
-			<ID>166</ID>
-			<Type>BUILDINGCLASS_VIHARA</Type>
-			<Description>TXT_KEY_BUILDING_VIHARA</Description>
-			<DefaultBuilding>BUILDING_VIHARA</DefaultBuilding>
 			<MaxGlobalInstances>-1</MaxGlobalInstances>
 			<MaxTeamInstances>-1</MaxTeamInstances>
 			<MaxPlayerInstances>-1</MaxPlayerInstances>
@@ -40275,9 +39710,6 @@ Fruitstrike
 			<Monument>false</Monument> 
 		</Row>
 		
-		<Delete Type="BUILDINGCLASS_SYNAGOGUE" />
-		<Delete Type="BUILDINGCLASS_VIHARA" />
-		<Delete Type="BUILDINGCLASS_PAGODA" />
 		<Delete Type="BUILDINGCLASS_MANDIR" />
 		<Delete Type="BUILDINGCLASS_GURDWARA" />
 		<Row>
@@ -67461,142 +66893,6 @@ Fruitstrike
 			<FaithBuilding>true</FaithBuilding>
 		</Row>
 		<Row>
-			<ID>139</ID>
-			<Type>BUILDING_PAGODA</Type>
-			<Description>TXT_KEY_BUILDING_PAGODA</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_PAGODA_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_PAGODA_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_PAGODA_HELP</Help>
-			<GoldMaintenance>0</GoldMaintenance>
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
-			<TeamShare>false</TeamShare>
-			<Water>false</Water>
-			<River>false</River>
-			<FreshWater>false</FreshWater>
-			<Mountain>false</Mountain>
-			<NearbyMountainRequired>false</NearbyMountainRequired>
-			<Hill>false</Hill>
-			<Flat>false</Flat>
-			<FoundsReligion>false</FoundsReligion>
-			<IsReligious>false</IsReligious>
-			<BorderObstacle>false</BorderObstacle>
-			<PlayerBorderObstacle>false</PlayerBorderObstacle>
-			<Capital>false</Capital>
-			<GoldenAge>false</GoldenAge>
-			<MapCentering>false</MapCentering>
-			<NeverCapture>false</NeverCapture>
-			<NukeImmune>false</NukeImmune>
-			<AllowsWaterRoutes>false</AllowsWaterRoutes>
-			<ExtraLuxuries>false</ExtraLuxuries>
-			<DiplomaticVoting>false</DiplomaticVoting>
-			<AffectSpiesNow>false</AffectSpiesNow>
-			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>-1</Cost>
-			<FaithCost>200</FaithCost>
-			<LeagueCost>0</LeagueCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<UnlockedByLeague>false</UnlockedByLeague>
-			<HolyCity>false</HolyCity>
-			<NumCityCostMod>0</NumCityCostMod>
-			<HurryCostModifier>0</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>100</ConquestProb>
-			<CitiesPrereq>0</CitiesPrereq>
-			<LevelPrereq>0</LevelPrereq>
-			<CultureRateModifier>0</CultureRateModifier>
-			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
-			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
-			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
-			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
-			<GreatPersonExpendGold>0</GreatPersonExpendGold>
-			<GoldenAgeModifier>0</GoldenAgeModifier>
-			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
-			<Experience>0</Experience>
-			<GlobalExperience>0</GlobalExperience>
-			<FoodKept>10</FoodKept>
-			<Airlift>false</Airlift>
-			<AirModifier>0</AirModifier>
-			<NukeModifier>0</NukeModifier>
-			<NukeExplosionRand>0</NukeExplosionRand>
-			<HealRateChange>0</HealRateChange>
-			<Happiness>1</Happiness>
-			<UnmoddedHappiness>0</UnmoddedHappiness>
-			<UnhappinessModifier>0</UnhappinessModifier>
-			<HappinessPerCity>0</HappinessPerCity>
-			<HappinessPerXPolicies>0</HappinessPerXPolicies>
-			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
-			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
-			<WorkerSpeedModifier>0</WorkerSpeedModifier>
-			<MilitaryProductionModifier>0</MilitaryProductionModifier>
-			<SpaceProductionModifier>0</SpaceProductionModifier>
-			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
-			<BuildingProductionModifier>0</BuildingProductionModifier>
-			<WonderProductionModifier>0</WonderProductionModifier>
-			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
-			<CapturePlunderModifier>0</CapturePlunderModifier>
-			<PolicyCostModifier>0</PolicyCostModifier>
-			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
-			<PlotBuyCostModifier>0</PlotBuyCostModifier>
-			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier>
-			<GlobalPopulationChange>0</GlobalPopulationChange>
-			<TechShare>0</TechShare>
-			<FreeTechs>0</FreeTechs>
-			<FreePolicies>0</FreePolicies>
-			<FreeGreatPeople>0</FreeGreatPeople>
-			<MedianTechPercentChange>0</MedianTechPercentChange>
-			<Gold>0</Gold>
-			<AllowsRangeStrike>false</AllowsRangeStrike>
-			<Espionage>false</Espionage>
-			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
-			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
-			<Defense>0</Defense>
-			<ExtraCityHitPoints>0</ExtraCityHitPoints>
-			<GlobalDefenseMod>0</GlobalDefenseMod>
-			<MinorFriendshipChange>0</MinorFriendshipChange>
-			<VictoryPoints>0</VictoryPoints>
-			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
-			<ReligiousPressureModifier>0</ReligiousPressureModifier>
-			<EspionageModifier>0</EspionageModifier>
-			<GlobalEspionageModifier>0</GlobalEspionageModifier>
-			<ExtraSpies>0</ExtraSpies>
-			<SpyRankChange>0</SpyRankChange>
-			<InstantSpyRankChange>0</InstantSpyRankChange>
-			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
-			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
-			<NumTradeRouteBonus>0</NumTradeRouteBonus>
-			<LandmarksTourismPercent>0</LandmarksTourismPercent>
-			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
-			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
-			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
-			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
-			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
-			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
-			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
-			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
-			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_PAGODA</BuildingClass>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
-			<SpecialistExtraCulture>0</SpecialistExtraCulture>
-			<GreatPeopleRateChange>0</GreatPeopleRateChange>
-			<ExtraLeagueVotes>0</ExtraLeagueVotes>
-			<CityWall>false</CityWall>
-			<DisplayPosition>0</DisplayPosition>
-			<PortraitIndex>6</PortraitIndex>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
-			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
-			<ArtInfoEraVariation>false</ArtInfoEraVariation>
-			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
-			<MountainScienceYield>0</MountainScienceYield>
-			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
-			<FreeFlatFaith>0</FreeFlatFaith>
-			<FaithBuilding>true</FaithBuilding>
-		</Row>
-		<Row>
 			<ID>140</ID>
 			<Type>BUILDING_STELE</Type>
 			<Description>TXT_KEY_BUILDING_STELE</Description>
@@ -73741,141 +73037,6 @@ Fruitstrike
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
 			<BuildingClass>BUILDINGCLASS_GURDWARA</BuildingClass>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<SpecialistCount>0</SpecialistCount>
-			<GreatWorkCount>0</GreatWorkCount>
-			<SpecialistExtraCulture>0</SpecialistExtraCulture>
-			<GreatPeopleRateChange>0</GreatPeopleRateChange>
-			<ExtraLeagueVotes>0</ExtraLeagueVotes>
-			<CityWall>false</CityWall>
-			<DisplayPosition>0</DisplayPosition>
-			<PortraitIndex>61</PortraitIndex>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
-			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
-			<ArtInfoEraVariation>false</ArtInfoEraVariation>
-			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
-			<MountainScienceYield>0</MountainScienceYield>
-			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
-			<FreeFlatFaith>0</FreeFlatFaith>
-		</Row>
-		<Row>
-			<ID>185</ID>
-			<Type>BUILDING_SYNAGOGUE</Type>
-			<Description>TXT_KEY_BUILDING_SYNAGOGUE</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_SYNAGOGUE_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_SYNAGOGUE_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_SYNAGOGUE_HELP</Help>
-			<GoldMaintenance>0</GoldMaintenance>
-			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
-			<TeamShare>false</TeamShare>
-			<Water>false</Water>
-			<River>false</River>
-			<FreshWater>false</FreshWater>
-			<Mountain>false</Mountain>
-			<NearbyMountainRequired>false</NearbyMountainRequired>
-			<Hill>false</Hill>
-			<Flat>false</Flat>
-			<FoundsReligion>false</FoundsReligion>
-			<IsReligious>false</IsReligious>
-			<BorderObstacle>false</BorderObstacle>
-			<PlayerBorderObstacle>false</PlayerBorderObstacle>
-			<Capital>false</Capital>
-			<GoldenAge>false</GoldenAge>
-			<MapCentering>false</MapCentering>
-			<NeverCapture>true</NeverCapture>
-			<NukeImmune>false</NukeImmune>
-			<AllowsWaterRoutes>false</AllowsWaterRoutes>
-			<ExtraLuxuries>false</ExtraLuxuries>
-			<DiplomaticVoting>false</DiplomaticVoting>
-			<AffectSpiesNow>false</AffectSpiesNow>
-			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
-			<Cost>-1</Cost>
-			<FaithCost>200</FaithCost>
-			<LeagueCost>0</LeagueCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<UnlockedByLeague>false</UnlockedByLeague>
-			<HolyCity>false</HolyCity>
-			<NumCityCostMod>0</NumCityCostMod>
-			<HurryCostModifier>0</HurryCostModifier>
-			<MinAreaSize>-1</MinAreaSize>
-			<ConquestProb>0</ConquestProb>
-			<CitiesPrereq>0</CitiesPrereq>
-			<LevelPrereq>0</LevelPrereq>
-			<CultureRateModifier>0</CultureRateModifier>
-			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
-			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
-			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
-			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
-			<GreatPersonExpendGold>0</GreatPersonExpendGold>
-			<GoldenAgeModifier>0</GoldenAgeModifier>
-			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
-			<Experience>0</Experience>
-			<GlobalExperience>0</GlobalExperience>
-			<FoodKept>0</FoodKept>
-			<Airlift>false</Airlift>
-			<AirModifier>0</AirModifier>
-			<NukeModifier>0</NukeModifier>
-			<NukeExplosionRand>0</NukeExplosionRand>
-			<HealRateChange>0</HealRateChange>
-			<Happiness>0</Happiness>
-			<UnmoddedHappiness>0</UnmoddedHappiness>
-			<UnhappinessModifier>0</UnhappinessModifier>
-			<HappinessPerCity>0</HappinessPerCity>
-			<HappinessPerXPolicies>0</HappinessPerXPolicies>
-			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
-			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
-			<WorkerSpeedModifier>0</WorkerSpeedModifier>
-			<MilitaryProductionModifier>0</MilitaryProductionModifier>
-			<SpaceProductionModifier>0</SpaceProductionModifier>
-			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
-			<BuildingProductionModifier>15</BuildingProductionModifier>
-			<WonderProductionModifier>0</WonderProductionModifier>
-			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
-			<CapturePlunderModifier>0</CapturePlunderModifier>
-			<PolicyCostModifier>0</PolicyCostModifier>
-			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
-			<PlotBuyCostModifier>0</PlotBuyCostModifier>
-			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier>
-			<GlobalPopulationChange>0</GlobalPopulationChange>
-			<TechShare>0</TechShare>
-			<FreeTechs>0</FreeTechs>
-			<FreePolicies>0</FreePolicies>
-			<FreeGreatPeople>0</FreeGreatPeople>
-			<MedianTechPercentChange>0</MedianTechPercentChange>
-			<Gold>0</Gold>
-			<AllowsRangeStrike>false</AllowsRangeStrike>
-			<Espionage>false</Espionage>
-			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
-			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
-			<Defense>0</Defense>
-			<ExtraCityHitPoints>0</ExtraCityHitPoints>
-			<GlobalDefenseMod>0</GlobalDefenseMod>
-			<MinorFriendshipChange>0</MinorFriendshipChange>
-			<VictoryPoints>0</VictoryPoints>
-			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
-			<ReligiousPressureModifier>0</ReligiousPressureModifier>
-			<EspionageModifier>0</EspionageModifier>
-			<GlobalEspionageModifier>0</GlobalEspionageModifier>
-			<ExtraSpies>0</ExtraSpies>
-			<SpyRankChange>0</SpyRankChange>
-			<InstantSpyRankChange>0</InstantSpyRankChange>
-			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
-			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
-			<NumTradeRouteBonus>0</NumTradeRouteBonus>
-			<LandmarksTourismPercent>0</LandmarksTourismPercent>
-			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
-			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
-			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
-			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
-			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
-			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
-			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
-			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
-			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
-			<BuildingClass>BUILDINGCLASS_SYNAGOGUE</BuildingClass>
 			<ArtDefineTag>TEMPLE</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>
@@ -94021,8 +93182,6 @@ Fruitstrike
 			<IconAtlas>EXPANSION_BW_ATLAS_3</IconAtlas> 
 		</Row>
 
-		<Delete Type="BUILDING_SYNAGOGUE" />
-		<Delete Type="BUILDING_PAGODA" />
 		<Delete Type="BUILDING_MANDIR" />
 		<Delete Type="BUILDING_GURDWARA" />
 		<Row>
