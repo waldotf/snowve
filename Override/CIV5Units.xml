@@ -138184,10 +138184,13 @@
   <Row><Atlas>WHEMPIRE_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>WHEmpire_EmpireAlphaAtlas32.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>4</IconsPerColumn></Row>
   <Row><Atlas>WHEMPIRE_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>WHEmpire_EmpireAlphaAtlas24.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>4</IconsPerColumn></Row>
   <Row><Atlas>WHEMPIRE_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>WHEmpire_EmpireAlphaAtlas16.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>4</IconsPerColumn></Row>
+  <Row><Atlas>WHEMPIRE_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>WHEmpire_EmpireAlphaAtlas80.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHEMPIRE_LEADER_ATLAS</Atlas><IconSize>256</IconSize><Filename>WHEmpire_KarlFranzAtlas256.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHEMPIRE_LEADER_ATLAS</Atlas><IconSize>128</IconSize><Filename>WHEmpire_KarlFranzAtlas128.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHEMPIRE_LEADER_ATLAS</Atlas><IconSize>64</IconSize><Filename>WHEmpire_KarlFranzAtlas64.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHEMPIRE_LEADER_ATLAS</Atlas><IconSize>45</IconSize><Filename>WHEmpire_KarlFranzAtlas45.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+  <Row><Atlas>WHEMPIRE_LEADER_ATLAS</Atlas><IconSize>80</IconSize><Filename>WHEmpire_KarlFranzAtlas80.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+  <Row><Atlas>WHEMPIRE_LEADER_ATLAS</Atlas><IconSize>32</IconSize><Filename>WHEmpire_KarlFranzAtlas32.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHEMPIRE_GREATSWORD_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>WHEmpire_GreatswordAlphaAtlas32.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>4</IconsPerColumn></Row>
   <Row><Atlas>WHEMPIRE_GREATSWORD_ATLAS</Atlas><IconSize>45</IconSize><Filename>WHEmpire_GreatswordAtlas45.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHEMPIRE_GREATSWORD_ATLAS</Atlas><IconSize>256</IconSize><Filename>WHEmpire_GreatswordAtlas256.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
@@ -138208,10 +138211,13 @@
   <Row><Atlas>WHOGRE_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>WHOgre_OgreAlphaAtlas32.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>4</IconsPerColumn></Row>
   <Row><Atlas>WHOGRE_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>WHOgre_OgreAlphaAtlas24.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>4</IconsPerColumn></Row>
   <Row><Atlas>WHOGRE_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>WHOgre_OgreAlphaAtlas16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>WHOGRE_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>WHOgre_OgreAlphaAtlas80.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHOGRE_LEADER_ATLAS</Atlas><IconSize>256</IconSize><Filename>WHOgre_GreasusAtlas256.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHOGRE_LEADER_ATLAS</Atlas><IconSize>128</IconSize><Filename>WHOgre_GreasusAtlas128.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHOGRE_LEADER_ATLAS</Atlas><IconSize>64</IconSize><Filename>WHOgre_GreasusAtlas64.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHOGRE_LEADER_ATLAS</Atlas><IconSize>45</IconSize><Filename>WHOgre_GreasusAtlas45.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+  <Row><Atlas>WHOGRE_LEADER_ATLAS</Atlas><IconSize>80</IconSize><Filename>WHOgre_GreasusAtlas80.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+  <Row><Atlas>WHOGRE_LEADER_ATLAS</Atlas><IconSize>32</IconSize><Filename>WHOgre_GreasusAtlas32.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHOGRE_IRONGUT_ATLAS</Atlas><IconSize>256</IconSize><Filename>WHOgre_IrongutAtlas256.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHOGRE_IRONGUT_ATLAS</Atlas><IconSize>45</IconSize><Filename>WHOgre_IrongutAtlas45.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHOGRE_IRONGUT_ATLAS</Atlas><IconSize>128</IconSize><Filename>WHOgre_IrongutAtlas128.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
@@ -138222,12 +138228,14 @@
   <Row><Atlas>WHOGRE_MAW_PIT_ATLAS</Atlas><IconSize>128</IconSize><Filename>WHOgre_MawPitAtlas128.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHOGRE_MAW_PIT_ATLAS</Atlas><IconSize>64</IconSize><Filename>WHOgre_MawPitAtlas64.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
   <Row><Atlas>WHOGRE_MAW_PIT_ATLAS</Atlas><IconSize>45</IconSize><Filename>WHOgre_MawPitAtlas45.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+  <Row><Atlas>WHOGRE_MAW_PIT_ATLAS</Atlas><IconSize>80</IconSize><Filename>WHOgre_MawPitAtlas80.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
 	<Row><Atlas>LOTR_MEC_ATLAS</Atlas><IconSize>32</IconSize><Filename>LotRMECIconAtlas32.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
 	<Row><Atlas>LOTR_MEC_ATLAS</Atlas><IconSize>45</IconSize><Filename>LotRMECIconAtlas45.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
 	<Row><Atlas>LOTR_MEC_ATLAS</Atlas><IconSize>64</IconSize><Filename>LotRMECIconAtlas64.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
 	<Row><Atlas>LOTR_MEC_ATLAS</Atlas><IconSize>80</IconSize><Filename>LotRMECIconAtlas80.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
 	<Row><Atlas>LOTR_MEC_ATLAS</Atlas><IconSize>128</IconSize><Filename>LotRMECIconAtlas128.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
 	<Row><Atlas>LOTR_MEC_ATLAS</Atlas><IconSize>256</IconSize><Filename>LotRMECIconAtlas256.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ATLAS</Atlas><IconSize>214</IconSize><Filename>LotRMECIconAtlas214.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
 	<Row><Atlas>LOTR_MEC_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>LotRMECIconAtlasAlpha16.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
 	<Row><Atlas>LOTR_MEC_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>LotRMECIconAtlasAlpha24.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
 	<Row><Atlas>LOTR_MEC_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>LotRMECIconAtlasAlpha32.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
