@@ -147480,7 +147480,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_LEADER_MEC_SARUMAN_DEFEATED_1"><Text>I have failed!</Text></Replace>
   <Replace Tag="TXT_KEY_LEADER_MEC_SARUMAN_FIRSTGREETING_1"><Text>You would be wise to join me. No one can resist the Voice of Saruman.</Text></Replace>
   <Replace Tag="TXT_KEY_TRAIT_ISENGARD_INDUSTRY_SHORT"><Text>Industry of Isengard</Text></Replace>
-  <Replace Tag="TXT_KEY_TRAIT_ISENGARD_INDUSTRY"><Text>+1 [ICON_PRODUCTION] Production from Lumber Mills. 1 extra Spy. Spies start as Agents (Rank 2).</Text></Replace>
+  <Replace Tag="TXT_KEY_TRAIT_ISENGARD_INDUSTRY"><Text>+10 [ICON_PRODUCTION] Production from removing Forests, Jungles and Marshes. +1 [ICON_PRODUCTION] Production from Lumber Mills.</Text></Replace>
   <Replace Tag="TXT_KEY_CIV5_DAWN_ISENGARD_TEXT"><Text>Saruman the White was the first of the five Wizards to arrive in Middle-earth. He led the Istari and the White Council against Sauron. From Orthanc he studied the arts of the enemy and came to desire the One Ring for himself. He allied Isengard with Mordor while seeking to supplant Sauron. His power was broken at the Hornburg and at Isengard.[NEWLINE][NEWLINE]Saruman, the time has come to rebuild the armies of Isengard. Can you build a civilization that will stand the test of time?</Text></Replace>
 </Language_en_US>
 </GameData>

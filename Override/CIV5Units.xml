@@ -35171,7 +35171,6 @@
 		</Row>
   <Row><Type>BUILDINGCLASS_ASSASSIN_TARGET_X</Type><DefaultBuilding>BUILDING_ASSASSIN_TARGET_X</DefaultBuilding><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
   <Row><Type>BUILDINGCLASS_ASSASSIN_TARGET_Y</Type><DefaultBuilding>BUILDING_ASSASSIN_TARGET_Y</DefaultBuilding><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
-		<Row><ID>606</ID><Type>BUILDINGCLASS_ISENGARD_SPY_RANK</Type><DefaultBuilding>BUILDING_ISENGARD_SPY_RANK</DefaultBuilding><Description>TXT_KEY_TRAIT_ISENGARD_INDUSTRY_SHORT</Description></Row>
 </BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -51382,18 +51381,6 @@
 		</Row>
   <Row><ID>690</ID><Type>BUILDING_MAWPIT</Type><Description>TXT_KEY_BUILDING_MAWPIT_DESC</Description><Civilopedia>TXT_KEY_BUILDING_MAWPIT_PEDIA</Civilopedia><Strategy>TXT_KEY_BUILDING_MAWPIT_STRATEGY</Strategy><GoldMaintenance>2</GoldMaintenance><Cost>100</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass><ArtDefineTag>TEMPLE</ArtDefineTag><MaxStartEra>ERA_RENAISSANCE</MaxStartEra><PrereqTech>TECH_PHILOSOPHY</PrereqTech><PortraitIndex>0</PortraitIndex><IconAtlas>WHOGRE_MAW_PIT_ATLAS</IconAtlas><Help>TXT_KEY_BUILDING_MAWPIT_HELP</Help></Row>
   <Row><ID>691</ID><Type>BUILDING_MEC_MEARAS_STABLE</Type><Description>TXT_KEY_BUILDING_MEC_MEARAS_STABLE</Description><Civilopedia>TXT_KEY_CIV_BUILDINGS_MEC_MEARAS_STABLE</Civilopedia><Strategy>TXT_KEY_BUILDING_MEC_MEARAS_STABLE_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_MEC_MEARAS_STABLE_HELP</Help><GoldMaintenance>1</GoldMaintenance><Cost>100</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_STABLE</BuildingClass><ArtDefineTag>ART_DEF_BUILDING_STABLE</ArtDefineTag><PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech><PortraitIndex>3</PortraitIndex><IconAtlas>LOTR_MEC_ATLAS</IconAtlas></Row>
-		<Row>
-			<ID>692</ID>
-			<Type>BUILDING_ISENGARD_SPY_RANK</Type>
-			<BuildingClass>BUILDINGCLASS_ISENGARD_SPY_RANK</BuildingClass>
-			<Description>TXT_KEY_TRAIT_ISENGARD_INDUSTRY_SHORT</Description>
-			<Cost>-1</Cost>
-			<FaithCost>-1</FaithCost>
-			<GreatWorkCount>-1</GreatWorkCount>
-			<NeverCapture>true</NeverCapture>
-			<NukeImmune>true</NukeImmune>
-			<SpyRankChange>1</SpyRankChange>
-		</Row>
 </Buildings>
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -234282,8 +234269,7 @@
 			<Type>TRAIT_ISENGARD_INDUSTRY</Type>
 			<Description>TXT_KEY_TRAIT_ISENGARD_INDUSTRY</Description>
 			<ShortDescription>TXT_KEY_TRAIT_ISENGARD_INDUSTRY_SHORT</ShortDescription>
-			<ExtraSpies>1</ExtraSpies>
-			<FreeCapitalBuilding>BUILDING_ISENGARD_SPY_RANK</FreeCapitalBuilding>
+			<ProdFromChops>10</ProdFromChops>
 		</Row>
 </Traits>
 

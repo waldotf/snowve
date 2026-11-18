@@ -35,7 +35,7 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]Rohan[ENDCOLOR]: mounted melee units gain +10% [ICON_STRENGTH] Combat Strength in open terrain. Rohirrim (Knight, 5 [ICON_MOVES] Movement), Mearas Stables (Stable, +1 [ICON_CULTURE] Culture from worked Horses).",
    "[COLOR_YELLOW]Gondor[ENDCOLOR] gets +50% [ICON_PRODUCTION] Production towards Walls and Castles. Workers build improvements 25% faster. Citadel Guard (Pikeman, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).",
    "[COLOR_YELLOW]Mordor[ENDCOLOR] pays 25% less [ICON_GOLD] Gold maintenance for land combat units. Morannon Orc (Swordsman, 13 [ICON_STRENGTH] Combat Strength, 70 [ICON_PRODUCTION] Production, heals 25 HP after destroying an enemy unit), Nazg\195\187l (fighting Great General, 14 [ICON_STRENGTH] Combat Strength before the Medieval Era, increasing in later eras). Can cross Mountains and coast without embarking. Takes 25 HP damage if it ends a turn on a Mountain. Adjacent enemy land units suffer -10% [ICON_STRENGTH] Combat Strength.",
-   "[COLOR_YELLOW]Isengard[ENDCOLOR]: +1 [ICON_PRODUCTION] Production from Lumber Mills. 1 extra Spy. Spies start as Agents (Rank 2). Uruk-hai (Longswordsman, 145 [ICON_PRODUCTION] Production, no Iron), Warg Rider (Horseman, 95 [ICON_PRODUCTION] Production, no Horses).",
+   "[COLOR_YELLOW]Isengard[ENDCOLOR]: +10 [ICON_PRODUCTION] Production from removing Forests, Jungles and Marshes. +1 [ICON_PRODUCTION] Production from Lumber Mills. Uruk-hai (Longswordsman, 145 [ICON_PRODUCTION] Production, no Iron), Warg Rider (Horseman, 95 [ICON_PRODUCTION] Production, no Horses).",
    "Abilities and uniques: see the Civilopedia."
   } },
   { Header = "Civilizations", Entries = {

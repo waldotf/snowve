@@ -26,7 +26,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **The Empire** (Karl Franz, D) gives all units +10% Combat Strength during Golden Ages. Greatsword (Longswordsman), Steam Tank (Cavalry, Armored, requires Iron).
 - **The Ogre Kingdoms** (Greasus, F) gains +1 Food in a city for each of its trade routes to another civilization and doubles Gold from capturing cities and clearing Barbarian encampments. Irongut (Knight, no Horses, heals 25 HP on kills), Maw Pit (Temple, +1 Food from worked Cattle and Sheep).
 - **Rohan** (Théoden, D): mounted melee units gain +10% Combat Strength in open terrain. Rohirrim (Knight, 5 Movement), Mearas Stables (Stable, +1 Culture from worked Horses).
-- **Isengard** (Saruman, F): +1 Production from Lumber Mills. 1 extra Spy. Spies start as Agents (Rank 2). Uruk-hai (Longswordsman, 145 Production, no Iron), Warg Rider (Horseman, 95 Production, no Horses).
+- **Isengard** (Saruman, F): +10 Production from removing Forests, Jungles and Marshes. +1 Production from Lumber Mills. Uruk-hai (Longswordsman, 145 Production, no Iron), Warg Rider (Horseman, 95 Production, no Horses).
 
 ## Civilizations
 
