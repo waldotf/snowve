@@ -8,7 +8,6 @@ local M = SkirmCivTiers;
 M.Order = { "S", "A", "B", "C", "D", "F" };
 
 M.S = {
-    "Argentina",
 	"Burma", "Byzantium",
 	"Commonwealth", "China",
 	"England",
@@ -27,7 +26,8 @@ M.S = {
 	"Wales",
 	"Atlantis",
 	"Minecraft",
-	"Bingus Empire"
+	"Bingus Empire",
+	"Soviet Union"
 }
 
 M.A = {
@@ -50,14 +50,14 @@ M.A = {
 	"Greece",
 	"Bengal",
 	"Philippines",
-	"Soviet Union",
 	"Polynesia",
     "Zulu",
 	"Brunei",
 	"Tikal",
 	"Pokemon",
 	"Call of Duty",
-	"Sim City"
+	"Sim City",
+	"Argentina"
 }
 
 M.B = {
