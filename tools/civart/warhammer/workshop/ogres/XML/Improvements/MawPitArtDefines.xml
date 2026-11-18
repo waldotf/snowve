@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 10/13/2014 4:22:52 PM -->
+<LandMarkArtInfos>
+	-<LandmarkArtInfo>
+		<Era>Any</Era>
+		<State>Constructed</State>
+		<fScale>1.0</fScale>
+		<ImprovementType>ART_DEF_IMPROVEMENT_MAWPIT</ImprovementType>
+		<LayoutHandler>SNAPSHOT</LayoutHandler>
+		<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+		<FXSXML>Norman_Fort.fxsxml</FXSXML>
+		<bTerrainContour>True</bTerrainContour>
+	</LandmarkArtInfo>
+	-<LandmarkArtInfo>
+		<Era>Any</Era>
+		<State>UnderConstruction</State>
+		<fScale>1.0</fScale>
+		<ImprovementType>ART_DEF_IMPROVEMENT_MAWPIT</ImprovementType>
+		<LayoutHandler>SNAPSHOT</LayoutHandler>
+		<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+		<FXSXML>HB_Norman_Fort.fxsxml</FXSXML>
+		<bTerrainContour>True</bTerrainContour>
+	</LandmarkArtInfo>
+	-<LandmarkArtInfo>
+		<Era>Any</Era>
+		<State>Pillaged</State>
+		<fScale>1.0</fScale>
+		<ImprovementType>ART_DEF_IMPROVEMENT_MAWPIT</ImprovementType>
+		<LayoutHandler>SNAPSHOT</LayoutHandler>
+		<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+		<FXSXML>PL_Norman_Fort.fxsxml</FXSXML>
+		<bTerrainContour>True</bTerrainContour>
+	</LandmarkArtInfo>
+</LandMarkArtInfos>

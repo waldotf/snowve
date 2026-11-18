@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 8/5/2014 4:08:01 PM -->
+
+<GameData>
+	-<Unit_UniqueNames>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_MAGNUS</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_VALTEN</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_MORGAN</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_MARIUS</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_LUDWIG</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_KURT</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_MARKUS</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_LUTHOR</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_VOLKMAR</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_SIGMAR</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_VALMIR</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_ALDEBRAND</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_BORIS</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_GAUSSER</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_WOLFRAM</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_HEDRICH</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_SIGISMUND</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_MANDRED</UniqueName>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GENERAL</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_WILHELM</UniqueName>
+		</Row>
+
+		<!-- 
+		
+		-<Row>
+			<UnitType>UNIT_SCIENTIST</UnitType>
+			<UniqueName>TXT_KEY_EMPIRE_GREAT_PERSON_GUILLAUME</UniqueName>
+		</Row>
+		
+		-->
+
+	</Unit_UniqueNames>
+</GameData>

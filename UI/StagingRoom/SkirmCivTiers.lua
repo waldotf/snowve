@@ -136,7 +136,8 @@ M.D = {
 	"Ukraine",
 	"Washington",
 	"United Kingdom",
-	"North Korea"
+	"North Korea",
+	"The Empire"
 }
 
 M.F = {
@@ -153,7 +154,8 @@ M.F = {
     "Papal States",
     "Sweden",
 	--"Vietnam", "Barbarians",
-    "Turkey"
+    "Turkey",
+    "Ogre Kingdoms"
 }
 
 -- Civilization of each name in the tier lists. The names there are only
@@ -255,6 +257,7 @@ M.CivTypes = {
 	["North Korea"] = "CIVILIZATION_DPRK",
 	["Norway"] = "CIVILIZATION_NORSK",
 	["Nubia"] = "CIVILIZATION_NUBIA",
+	["Ogre Kingdoms"] = "CIVILIZATION_OGRES",
 	["Olmec"] = "CIVILIZATION_OLMEC",
 	["Oregon"] = "CIVILIZATION_OREGON",
 	["Ottomans"] = "CIVILIZATION_OTTOMAN",
@@ -292,6 +295,7 @@ M.CivTypes = {
 	["Switzerland"] = "CIVILIZATION_SWISS",
 	["Teutonic Order"] = "CIVILIZATION_TEUTONIC",
 	["Texas"] = "CIVILIZATION_JWW_TEXAS",
+	["The Empire"] = "CIVILIZATION_EMPIRE",
 	["Tibet"] = "CIVILIZATION_TIBET",
 	["Tikal"] = "CIVILIZATION_TIKAL",
 	["Timurids"] = "CIVILIZATION_TIMUR",

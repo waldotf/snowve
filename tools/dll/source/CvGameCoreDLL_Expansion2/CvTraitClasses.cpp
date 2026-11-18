@@ -414,6 +414,9 @@ CvTraitEntry::CvTraitEntry() :
 #ifdef SKIRM_TRAIT_INTERNAL_TRADE_ROUTE_YIELD_CHANGES
 	m_paiInternalTradeRouteYieldChange(NULL),
 #endif
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	m_paiCityYieldChangePerForeignTradeRoute(NULL),
+#endif
 #ifdef SKIRM_TRAIT_RIVER_CITY_YIELD_CHANGES
 	m_paiRiverCityYieldChange(NULL),
 #endif
@@ -574,6 +577,9 @@ CvTraitEntry::~CvTraitEntry()
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiFeatureYieldChanges);
 #endif
 	SAFE_DELETE_ARRAY(m_paiRouteMovementChange); // Skirm TraitRoad
+#endif
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	SAFE_DELETE_ARRAY(m_paiCityYieldChangePerForeignTradeRoute);
 #endif
 #if defined(LEKMOD_CITY_YIELDS_TRAITS)
 	SAFE_DELETE_ARRAY(m_piCapitalYieldChange);
@@ -1588,6 +1594,13 @@ int CvTraitEntry::GetInternalTradeRouteYieldChange(int i) const
 }
 #endif
 
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+int CvTraitEntry::GetCityYieldChangePerForeignTradeRoute(int i) const
+{
+	return m_paiCityYieldChangePerForeignTradeRoute ? m_paiCityYieldChangePerForeignTradeRoute[i] : 0;
+}
+#endif
+
 #ifdef SKIRM_TRAIT_RIVER_CITY_YIELD_CHANGES
 int CvTraitEntry::GetRiverCityYieldChange(int i) const
 {
@@ -2349,6 +2362,9 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	kUtility.SetYields(m_paiYieldChangeIncomingTradeRoute, "Trait_YieldChangesIncomingTradeRoute", "TraitType", szTraitType);
 #ifdef SKIRM_TRAIT_INTERNAL_TRADE_ROUTE_YIELD_CHANGES
 	kUtility.SetYields(m_paiInternalTradeRouteYieldChange, "Trait_InternalTradeRouteYieldChanges", "TraitType", szTraitType);
+#endif
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	kUtility.SetYields(m_paiCityYieldChangePerForeignTradeRoute, "Trait_CityYieldChangesPerForeignTradeRoute", "TraitType", szTraitType);
 #endif
 #ifdef SKIRM_TRAIT_RIVER_CITY_YIELD_CHANGES
 	kUtility.SetYields(m_paiRiverCityYieldChange, "Trait_RiverCityYieldChanges", "TraitType", szTraitType);
@@ -3933,6 +3949,9 @@ void CvPlayerTraits::InitPlayerTraits()
 #if defined(SKIRM_TRAIT_BUILDING_CLASS_HAPPINESS) || defined(SKIRM_TRAIT_BUILDING_CLASS_PRODUCTION_MODIFIERS) || defined(SKIRM_TRAIT_BUILDING_CLASS_FAITH_PURCHASE) || defined(SKIRM_GERMANY) || defined(SKIRM_TRAIT_BUILDING_CONSTRUCTION_ALLOWED)
 	RefreshDerivedBuildingClassTraitData();
 #endif
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	RefreshCityYieldChangesPerForeignTradeRoute();
+#endif
 
 #ifdef SKIRM_TRAIT_LOWEST_TEAM_MILITARY_PROMOTION
 	UpdateLowestTeamMilitaryPromotion();
@@ -4334,6 +4353,9 @@ void CvPlayerTraits::Reset()
 		m_iYieldChangeIncomingTradeRoute[iYield] = 0;
 #ifdef SKIRM_TRAIT_INTERNAL_TRADE_ROUTE_YIELD_CHANGES
 		m_iInternalTradeRouteYieldChange[iYield] = 0;
+#endif
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+		m_aiCityYieldChangePerForeignTradeRoute[iYield] = 0;
 #endif
 #ifdef SKIRM_TRAIT_RIVER_CITY_YIELD_CHANGES
 		m_iRiverCityYieldChange[iYield] = 0;
@@ -6577,6 +6599,31 @@ bool CvPlayerTraits::IsFreeMayaGreatPersonChoice() const
 	return ((int)m_aMayaBonusChoices.size() >= iNumGreatPeopleTypes);
 }
 
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+// Rebuild this XML-derived array on initialization and after loading the player's traits.
+void CvPlayerTraits::RefreshCityYieldChangesPerForeignTradeRoute()
+{
+	for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+	{
+		m_aiCityYieldChangePerForeignTradeRoute[iYield] = 0;
+	}
+
+	for (std::vector<TraitTypes>::const_iterator it = m_vPotentiallyActiveLeaderTraits.begin(); it != m_vPotentiallyActiveLeaderTraits.end(); ++it)
+	{
+		const CvTraitEntry* pTrait = GC.getTraitInfo(*it);
+		if (pTrait == NULL || !HasTrait(*it))
+		{
+			continue;
+		}
+
+		for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+		{
+			m_aiCityYieldChangePerForeignTradeRoute[iYield] += pTrait->GetCityYieldChangePerForeignTradeRoute(iYield);
+		}
+	}
+}
+#endif
+
 #if defined(SKIRM_TRAIT_BUILDING_CLASS_HAPPINESS) || defined(SKIRM_TRAIT_BUILDING_CLASS_PRODUCTION_MODIFIERS) || defined(SKIRM_TRAIT_BUILDING_CLASS_FAITH_PURCHASE) || defined(SKIRM_GERMANY) || defined(SKIRM_TRAIT_BUILDING_CONSTRUCTION_ALLOWED)
 void CvPlayerTraits::RefreshDerivedBuildingClassTraitData()
 {
@@ -7485,6 +7532,9 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 
 #if defined(SKIRM_TRAIT_BUILDING_CLASS_HAPPINESS) || defined(SKIRM_TRAIT_BUILDING_CLASS_PRODUCTION_MODIFIERS) || defined(SKIRM_TRAIT_BUILDING_CLASS_FAITH_PURCHASE) || defined(SKIRM_GERMANY) || defined(SKIRM_TRAIT_BUILDING_CONSTRUCTION_ALLOWED)
 	RefreshDerivedBuildingClassTraitData();
+#endif
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	RefreshCityYieldChangesPerForeignTradeRoute();
 #endif
 }
 

@@ -349,6 +349,9 @@ public:
 #ifdef SKIRM_TRAIT_INTERNAL_TRADE_ROUTE_YIELD_CHANGES
 	int GetInternalTradeRouteYieldChange(int i) const;
 #endif
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	int GetCityYieldChangePerForeignTradeRoute(int i) const;
+#endif
 #ifdef SKIRM_TRAIT_RIVER_CITY_YIELD_CHANGES
 	int GetRiverCityYieldChange(int i) const;
 #endif
@@ -692,6 +695,9 @@ protected:
 	int* m_paiYieldChangeIncomingTradeRoute;
 #ifdef SKIRM_TRAIT_INTERNAL_TRADE_ROUTE_YIELD_CHANGES
 	int* m_paiInternalTradeRouteYieldChange;
+#endif
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	int* m_paiCityYieldChangePerForeignTradeRoute;
 #endif
 #ifdef SKIRM_TRAIT_RIVER_CITY_YIELD_CHANGES
 	int* m_paiRiverCityYieldChange;
@@ -1548,6 +1554,12 @@ public:
 		return m_iInternalTradeRouteYieldChange[(int)eYield];
 	};
 #endif
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	int GetCityYieldChangePerForeignTradeRoute(YieldTypes eYield) const
+	{
+		return m_aiCityYieldChangePerForeignTradeRoute[eYield];
+	}
+#endif
 #ifdef SKIRM_TRAIT_RIVER_CITY_YIELD_CHANGES
 	int GetRiverCityYieldChange(YieldTypes eYield) const
 	{
@@ -1761,6 +1773,9 @@ private:
 #endif
 #if defined(SKIRM_TRAIT_BUILDING_CLASS_HAPPINESS) || defined(SKIRM_TRAIT_BUILDING_CLASS_PRODUCTION_MODIFIERS) || defined(SKIRM_TRAIT_BUILDING_CLASS_FAITH_PURCHASE) || defined(SKIRM_GERMANY) || defined(SKIRM_TRAIT_BUILDING_CONSTRUCTION_ALLOWED)
 	void RefreshDerivedBuildingClassTraitData();
+#endif
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	void RefreshCityYieldChangesPerForeignTradeRoute();
 #endif
 #ifdef SKIRM_RANDOM_UA
 	void ApplyRandomUATrait();
@@ -2022,6 +2037,9 @@ private:
 	int m_iYieldChangeIncomingTradeRoute[NUM_YIELD_TYPES];
 #ifdef SKIRM_TRAIT_INTERNAL_TRADE_ROUTE_YIELD_CHANGES
 	int m_iInternalTradeRouteYieldChange[NUM_YIELD_TYPES];
+#endif
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	int m_aiCityYieldChangePerForeignTradeRoute[NUM_YIELD_TYPES];
 #endif
 #ifdef SKIRM_TRAIT_RIVER_CITY_YIELD_CHANGES
 	int m_iRiverCityYieldChange[NUM_YIELD_TYPES];

@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 7/8/2014 2:39:47 AM -->
+<GameData>
+
+	-<Leaders>
+		-<Row>
+			<Type>LEADER_KARLFRANZ</Type>
+			<Description>TXT_KEY_LEADER_KARLFRANZ</Description>
+			<Civilopedia>TXT_KEY_LEADER_KARLFRANZ_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ</CivilopediaTag>
+			<ArtDefineTag>KarlFranz_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>6</WonderCompetitiveness>
+			<MinorCivCompetitiveness>7</MinorCivCompetitiveness>
+			<Boldness>5</Boldness>
+			<DiploBalance>7</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<WorkAgainstWillingness>4</WorkAgainstWillingness>
+			<WorkWithWillingness>6</WorkWithWillingness>
+			<DenounceWillingness>4</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>7</Forgiveness>
+			<Chattiness>7</Chattiness>
+			<Meanness>5</Meanness>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>LEADER_KARLFRANZ_ATLAS</IconAtlas>
+		</Row>
+	</Leaders>
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>LEADER_KARLFRANZ_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ART/KarlFranzAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LEADER_KARLFRANZ_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>ART/KarlFranzAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LEADER_KARLFRANZ_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ART/KarlFranzAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>LEADER_KARLFRANZ_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ART/KarlFranzAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
+	-<Leader_MajorCivApproachBiases>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_WAR</MajorCivApproachType>
+			<Bias>5</Bias>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_HOSTILE</MajorCivApproachType>
+			<Bias>4</Bias>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_DECEPTIVE</MajorCivApproachType>
+			<Bias>5</Bias>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_GUARDED</MajorCivApproachType>
+			<Bias>6</Bias>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_AFRAID</MajorCivApproachType>
+			<Bias>3</Bias>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_FRIENDLY</MajorCivApproachType>
+			<Bias>6</Bias>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<MajorCivApproachType>MAJOR_CIV_APPROACH_NEUTRAL</MajorCivApproachType>
+			<Bias>4</Bias>
+		</Row>
+	</Leader_MajorCivApproachBiases>
+	-<Leader_MinorCivApproachBiases>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_IGNORE</MinorCivApproachType>
+			<Bias>4</Bias>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_FRIENDLY</MinorCivApproachType>
+			<Bias>7</Bias>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_PROTECTIVE</MinorCivApproachType>
+			<Bias>7</Bias>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_CONQUEST</MinorCivApproachType>
+			<Bias>3</Bias>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<MinorCivApproachType>MINOR_CIV_APPROACH_BULLY</MinorCivApproachType>
+			<Bias>4</Bias>
+		</Row>
+	</Leader_MinorCivApproachBiases>
+	-<Leader_Flavors>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_RECON</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_RANGED</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_NAVAL</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_RECON</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_AIR</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_WONDER</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_WATER_CONNECTION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_NUKE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_USE_NUKE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_ANTIAIR</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_AIR_CARRIER</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType>
+			<Flavor>4</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<FlavorType>FLAVOR_AIRLIFT</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+	</Leader_Flavors>
+	-<Leader_Traits>
+		-<Row>
+			<LeaderType>LEADER_KARLFRANZ</LeaderType>
+			<TraitType>TRAIT_SIGMARSHEIRS</TraitType>
+		</Row>
+	</Leader_Traits>
+	-<Language_en_US>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ">
+			<Text>Karl Franz</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_PEDIA">
+			-<Text>
+				<!-- Add Civilopedia text here -->
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_FACT_1">
+			<Text>Karl Franz is married with two children: his elder son Luitpold (named for Karl Franz's father), and a younger daughter.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_HEADING_2">
+			<Text>Emperor Luitpold</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_HEADING_3">
+			<Text>Election</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_HEADING_4">
+			<Text>Patron of Innovation</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_HEADING_5">
+			<Text>In Warfare</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_HEADING_6">
+			<Text>The Storm of Chaos, and the Empire Today</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_LIVED">
+			<Text>Ruled 2502 - present</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_NAME">
+			<Text>Karl-Franz I von Holswig-Schliestein</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_SUBTITLE">
+			<Text>The Emperor</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_TEXT_1">
+			-<Text>
+				Karl Franz was elected and crowned in 2502 when still a young man, and has now been on the Imperial throne for more than twenty years.  He is a lifelong, accomplished warrior, often leading his armies from the front, astride his Griffon Deathclaw and wielding the ancient dwarf-forged hammer of Sigmar himself, Ghal Maraz.  He is a skilled diplomat, who has taken care to honour old alliances and forge new ones, for he understands that the Empire is stronger when it is united, and when it can count on strong friends.  Like the recent line of Reikland Emperors of which he is the latest, he has sought to modernise the Empire by sponsoring innovation in the hard sciences, strengthening its infrastructure and its societal institutions, and updating its political practices.  These reforms were tested to their limits in the recent Storm of Chaos - a massive Chaos invasion on a scale unseen since the time of Magnus the Pious.  Thanks in large part to Karl Franz's construction of a powerful militaristic state, and his own personal leadership, the Empire survived.  Beaten but unbowed, the Empire remains an enduring force for good in the world, and Karl Franz an internationally respected statesman, soldier and leader.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_TEXT_2">
+			-<Text>
+				Emperor Luitpold was Prince of Altdorf, Elector Count of the Reikland, and Karl Franz's father and predecessor as Emperor.  As a ruler he was unimaginative and strict, but just, and largely followed in the pattern set by his own predecessors of sponsoring the sciences and encouraging modernisation across the Empire: his father, Emperor Mattheus II, had tried to establish a national constitution for the Empire, and had succeeded in introducing a parliament to the Reikland province.  He was prone to seeing spirits, and always concerned about the safety of his son and daughter.  Karl Franz fondly remembers his father as a domestic tyrant who struggled to separate his governance of the Empire and that of his family.  Perhaps the most memorable incident of his reign occurred in 2480, when Luitpold refused to support the adventurer Oswald von Konigswald's plan to infiltrate the castle of the "Great Enchanter" Constant Drachenfels, a lich and necromancer of extreme age and power and a serious, periodic threat to the Empire.  Oswald went ahead anyway and, incredibly, succeeded in killing Drachenfels, causing a magical backlash which killed or revealed many of the agents Drachenfels had hidden across the Empire.  Luitpold then led an army to the castle and massacred the garrison, and the threat of Drachenfels was ended for good under his reign.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_TEXT_3">
+			-<Text>
+				Karl Franz, as the son of Emperor Luitpold and inheritor of his titles as Elector Count of the Reikland, was a legitimate candidate to take the Imperial throne after his father's death.  However, he was still young and inexperienced when his father passed in 2502, and thus was not favoured to win the election; indeed he himself did not believe he would win.  After the first round of voting the other candidate, Boris Todbringer, the Count of Middenland, had 8 votes and Karl Franz only 4, with the remaining 3 Electors abstaining.  It was only through the intervention of Maximillian von Konigswald, an old friend and Count of Ostland, that Karl Franz won.  Maximillian persuaded all but one of the other Electors to change their votes, and the Cult of Sigmar also supported Karl Franz's candidacy with three votes of their own.  
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_TEXT_4">
+			-<Text>
+				In civil affairs Karl Franz has recognised the importance of the Empire's founding values of unity through strength, and the value of the modernising policies pursued by his ancestors and predecessors, the Reikland Emperors, who have ruled for nearly a century.  Karl Franz has taken care to maintain and strengthen trade relations with ancient allies such as the halflings and Dwarfs, and has overseen the growth of valuable institutions such as the Imperial Engineers' School and the Colleges of Magic.  The contribution of such institutions to the Empire's military strength is an example of how all affairs of state in the Empire are undertaken, ultimately, with a view to its defence.  Unlike certain past Emperors, who dream of transforming the Empire into a more cultured society or, worse, of constructing a lifestyle of decadence for themselves, Karl Franz recognises such a militaristic approach to policy is an absolute necessity, given the dire threats to his realm.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_TEXT_5">
+			-<Text>
+				Karl Franz's support of his allies, of innovation, and his understanding of military realities is evident in his civil policy but directly realised in his military record.  Unlike Bretonnia, the Empire under Karl Franz looks for opportunities to assist its allies almost actively, with the Emperor himself taking to the field more often than is necessary.  Karl Franz personally led his elite Reiksguard knights through the dark tunnels of the Underway beneath the Dwarf Empire, so as to relieve the garrison of Zhufbar from a vicious Skaven siege.  Flying his Griffon, Deathclaw, he personally rescued Tsarina Katarin, the Ice Queen of Kislev, from a host of Chaos-worshipping Marauders that had ambushed her royal carriage, before returning to lead an army in sweeping the Marauders from Kislev's lands.  He succeeded in brokering an alliance with the notoriously fickle Wood Elves of Athel Loren, even daring to trespass in the forest uninvited, when both his realm and theirs were threatened by a horde of Minotaurs.  So moved were the Elves by his speeches that Orion, the King in the Wood himself, fought alongside Karl Franz against the Beastmen.  Thanks to his aggressive and often personal pursuit of the Empire's enemies - irrespective of whether they are directly threatening his realm on each particular occasion - the Empire's allies have seldom been more grateful for her strength.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_TEXT_6">
+			-<Text>
+				Presently, the Empire is reeling from the effects of the Storm of Chaos - a massive invasion of united Chaos forces led by Archaon, the Everchosen and Lord of the End Times, that occurred in 2523.  Karl Franz was instrumental in halting the Storm at the cataclysmic Battle of Middenheim; he led Imperial reinforcements alongside a champion named Valten, believed by many to be the prophesied second coming of Sigmar.  Together with Bretonnian, Kislevite and Dwarven armies they relieved the besieged defenders, but the battle was only truly settled when Greenskin forces led by Grimgor Ironhide turned on the Chaos army, so Grimgor could challenge Archaon to single combat.  Weakened by a duel with Valten and caught out by Grimgor's surprise betrayal, Archaon was defeated.  The orc bellowed "Grimgor iz da best!" and, having proven himself, led his army from the field.  Archaon, humiliated but still alive, led the remains of his own army in a retreat back to the north.  Days later, as Karl Franz contemplated the scale of the task in rebuilding the massive damage to the north of the Empire, Luthor Huss - self-proclaimed prophet of Sigmar, renegade Warrior Priest and the man who had proclaimed Valten's divinity - brought tragic news: while recovering from his wounds, Valten had been murdered in his sleep, supposedly by a Skaven assassin.
+				[NEWLINE][NEWLINE]Today, Emperor Karl Franz continues the arduous work of rebuilding the northern Empire and repelling fresh attacks by Greenskins and Skaven seeking to capitalise on its current weakness.  Though the work is hard and long, Karl Franz remains every inch the brilliant leader he always has been, and his people have faith.  Indeed, the faith and courage of his people, inspired by heroes such as Valten and himself, is an ever-present quality, and perhaps the key to the Empire's continuing survival.  No other nation has been tested as has the Empire, and no other nation has gone through such depths of suffering and horror only to find the strength to match such trials, to find a hidden light to equal and overpower the dark.  Who knows if or when the Empire will finally fall, but under Karl Franz and at least for now, the Empire endures.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_TITLES_1">
+			<Text>His most Imperial Highness</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_TITLES_2">
+			<Text>Grand Prince of Altdorf</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_TITLES_3">
+			<Text>Count of the Reikland</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_TITLES_4">
+			<Text>Protector of the Empire</Text>
+		</Row>
+	</Language_en_US>
+</GameData>

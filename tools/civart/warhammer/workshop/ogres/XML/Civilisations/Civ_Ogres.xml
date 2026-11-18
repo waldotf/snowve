@@ -1,0 +1,559 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 9/10/2014 4:12:37 PM -->
+<GameData>
+	-<Civilizations>
+		-<Row>
+			<Type>CIVILIZATION_OGRES</Type>
+			<Description>TXT_KEY_CIV_OGRES_DESC</Description>
+			<Civilopedia/>
+			<CivilopediaTag>TXT_KEY_CIV5_OGRES</CivilopediaTag>
+			<Strategy/>
+			<Playable>1</Playable>
+			<AIPlayable>1</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_OGRES_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_OGRES_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_OGRES</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_OGRES</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
+			<ArtStyleSuffix>_MED</ArtStyleSuffix>
+			<ArtStylePrefix>ASIAN</ArtStylePrefix>
+			<DerivativeCiv/>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>CIV_OGRES_ATLAS</IconAtlas>
+			<AlphaIconAtlas>CIV_OGRES_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>Ogre_Map.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_OGRES_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Greasus_DOM.dds</DawnOfManImage>
+			<DawnOfManAudio></DawnOfManAudio>
+			<SoundtrackTag>Mongolia</SoundtrackTag>
+		</Row>
+	</Civilizations>
+
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>CIV_OGRES_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ART/OgreAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_OGRES_ATLAS</Atlas>
+			<IconSize>214</IconSize>
+			<Filename>ART/OgreAtlas214.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_OGRES_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>ART/OgreAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_OGRES_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>ART/OgreAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_OGRES_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ART/OgreAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_OGRES_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ART/OgreAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_OGRES_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ART/OgreAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_OGRES_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>ART/OgreAlphaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_OGRES_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ART/OgreAlphaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_OGRES_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>ART/OgreAlphaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_OGRES_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ART/OgreAlphaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_OGRES_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ART/OgreAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_OGRES_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>ART/OgreAlphaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_OGRES_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>ART/OgreAlphaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
+
+	<Civilization_BuildingClassOverrides>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
+			<BuildingType>BUILDING_MAWPIT</BuildingType>
+		</Row>
+	</Civilization_BuildingClassOverrides>
+
+	-<Civilization_CityNames>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_0</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_1</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_2</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_3</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_4</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_5</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_6</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_7</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_8</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_9</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_10</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_11</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_12</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_13</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_14</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_15</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_16</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_17</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_18</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_19</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_20</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_21</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_22</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OGRES_23</CityName>
+		</Row>
+	</Civilization_CityNames>
+	<!-- Civilization_DisableTechs -->
+	-<Civilization_FreeBuildingClasses>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
+	</Civilization_FreeBuildingClasses>
+	-<Civilization_FreeTechs>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+	</Civilization_FreeTechs>
+	-<Civilization_FreeUnits>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
+	</Civilization_FreeUnits>
+	-<Civilization_Leaders>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<LeaderheadType>LEADER_GREASUS</LeaderheadType>
+		</Row>
+	</Civilization_Leaders>
+	-<Civilization_Religions>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<ReligionType>RELIGION_TENGRIISM</ReligionType>
+		</Row>
+	</Civilization_Religions>
+	-<Civilization_SpyNames>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OGRES_0</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OGRES_1</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OGRES_2</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OGRES_3</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OGRES_4</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OGRES_5</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OGRES_6</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OGRES_7</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OGRES_8</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OGRES_9</SpyName>
+		</Row>
+	</Civilization_SpyNames>
+	<Civilization_UnitClassOverrides>
+		-<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<UnitClassType>UNITCLASS_KNIGHT</UnitClassType>
+			<UnitType>UNIT_IRONGUT</UnitType>
+		</Row>
+	</Civilization_UnitClassOverrides>
+	<!-- Civilization_Start_Along_Ocean -->
+	<!-- Civilization_Start_Along_River -->
+	<Civilization_Start_Region_Priority>
+		<Row>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<RegionType>REGION_TUNDRA</RegionType>
+		</Row>
+	</Civilization_Start_Region_Priority> -->
+	<!-- Civilization_Start_Region_Avoid -->
+	<!-- Civilization_Start_Place_First_Along_Ocean -->
+	-<PlayerColors>
+		-<Row>
+			<Type>PLAYERCOLOR_OGRES</Type>
+			<PrimaryColor>COLOR_PLAYER_OGRES_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_OGRES_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+	</PlayerColors>
+	-<Colors>
+		-<Row>
+			<Type>COLOR_PLAYER_OGRES_BACKGROUND</Type>
+			<Red>0.667</Red>
+			<Green>0.667</Green>
+			<Blue>0.667</Blue>
+			<Alpha>1.0</Alpha>
+		</Row>
+	</Colors>
+	-<Colors>
+		-<Row>
+			<Type>COLOR_PLAYER_OGRES_ICON</Type>
+			<Red>0.318</Red>
+			<Green>0.0</Green>
+			<Blue>0.035</Blue>
+			<Alpha>1.0</Alpha>
+		</Row>
+	</Colors>
+	-<Language_en_US>
+		-<Row Tag="TXT_KEY_CIV_OGRES_DESC">
+			<Text>Ogre Kingdoms</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_FACTOID_HEADING">
+			<Text>Ogre Factoid</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_FACTOID_TEXT">
+			-<Text>
+				Ogres are dim-witted creatures obsessed with two things: eating and fighting, and the latter normally only because there is a good meal at the end of it.  Twice the height of a man and many times more dangerous, Ogres are covered in thick rolls of blubber that act both as insulation and a crude form of natural armour.  His armpits run with vile-smelling sweat, his facial hair is matted with gobbets of old food, and his pallid chest and arms are perpetually covered in sticky grease.  Ogres are eternally, insatiably hungry, and will consume anything they can shovel into their mouths.  Their enormous guts are, over time, capable of digesting anything from plate-clad warriors to the bristle-haired mammoths that roam their homelands.  Though famously slow on the uptake, Ogres have a talent in matters of war, for they are born into conflict and fight for dominance every day of their lives.  
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_HEADING_2">
+			<Text>Climate and Terrain</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_HEADING_3">
+			<Text>Before the Hunger</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_HEADING_4">
+			<Text>The Coming of the Great Maw</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_HEADING_5">
+			<Text>Groth One-Eye</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_HEADING_6">
+			<Text>War with the Sky Titans</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_HEADING_7">
+			<Text>The Ogre Kingdoms Today</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_TEXT_1">
+			-<Text>
+				The Ogre Kingdoms are a number of tribal dictatorships, each ruled by a Tyrant, that inhabit the cold and desolate Mountains of Mourn, far to the east of the Old World.
+				[NEWLINE][NEWLINE]The Ogres are a numerous race of gluttonous, violent creatures, originally native to the verdant steppes to the west of the great Cathayan Empire.  Here they were content to eat and fight and occasionally serve as mercenaries to the Cathayans until a massive warpstone comet smashed into the heart of the steppes.  Their homeland was devastated, not only by the initial impact but by the Chaos-tinged winds that poured forth from the crater for months afterward.  This catastrophe inspired the Ogres' Great Migration westward to their present home in the Mountains of Mourn, and left a massive crater that was first scouted by the legendary Ogre Prophet Graff One-Eye.  This crater is said to be lined with rows of craggy teeth and pulsing throatal muscle, and came to be worshipped as the Ogres' god, the Great Maw.
+				[NEWLINE][NEWLINE]Since the Coming of the Great Maw, the Ogres' already voracious appetites have become entirely insatiable.  Like their god, they exist to feed.  An Ogre is nearly twice as tall as a man and several times as wide, a massive figure of muscle and stinking, sweaty fat which fills its days with violence and eating in the extreme.  Not coincidentally, fighting and eating are the two activities the Ogres believe will satiate the Great Maw.
+				[NEWLINE][NEWLINE]In their understanding of currency and their ability to acquire it, the Ogres - particularly their cannier Tyrants - exhibit a form of low cunning that should greatly concern the other races of the world.  Many Ogre tribes are far wealthier than a casual observer of their violent culture might think, and under the increasingly firm and directed leadership of a new generation of Tyrants - exemplified by the spectacularly wealthy and obese Greasus Goldtooth - the Ogre Kingdoms are more prosperous and numerous today than ever before.  Their appetite for violence and food is as insatiable as ever, unfortunately, and the Mountains of Mourn may soon be picked clean.  There are whispers of a new Great Migration - though invasion might be a better term - into the fat and wealthy Old World.  If this should happen, it would represent a tremendous threat to the world's civilised peoples.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_TEXT_2">
+			-<Text>
+				To the east of the Worlds Edge Mountains - the limits of the Old World - lies the wasteland known as the Dark Lands.  Further east even than this, the Ogre Kingdoms can be found.  Most of the Kingdoms occupy the craggy valleys within the cold and desolate Mountains of Mourn, where hordes of brutish Ogres clash for supremacy and - more importantly - food.
+				[NEWLINE][NEWLINE]The mountainous Ogre Kingdoms are home to a large number of exotic and fearsome creatures, such as Sabretusks, Mammoths, Yhetees, Rhinoxes, Gnoblars and of course, the Ogres themselves.  In the harsh environment of the Mountains of Mourn, food and other resources are scarce, and only the strongest and most savage creatures can thrive.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_TEXT_3">
+			-<Text>
+				The Ogres' early history turns entirely around the coming of the Great Maw.  Thanks to Cathayan historians, a reasonable amount is known of the Ogres' history before this pivotal event, because in these ancient times the Ogres lived far to the east of their present home in the Mountains of Mourn, in the great sweeping steppes on the borders of Cathay.  Their homeland was fertile and rolling grasslands spread from horizon to horizon, with grazing gnubeasts and yak providing an ever-replenishing source of meat.
+				[NEWLINE][NEWLINE]With no natural barriers to divide their kingdoms, the Ogres lived as nomads, trading almost as often as fighting.  The great secret of fire was given to them by their Cathayan neighbours, who in return would recruit the strongest and most intelligent of the Ogres into their grand imperial army.  Tribe upon tribe prowled upon the steppes as their numbers grew, but the barbarian Ogre civilisation prospered to such an extent that Ogre raids started to spill into Cathay itself, praying on simple peasant children as they worked on the rice paddies.  Before long, many Ogres had acquired a taste for Cathayan - human - flesh.  The Celestial Dragon Emperor of Great Cathay, his most excellent Majesty Xen Houng, took a very dim view of this indeed.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_TEXT_4">
+			-<Text>
+				Whether Xen Houng's famed coven of astromancers had anything to do with the catastrophe that befell the Ogres remains speculation.  But not long after the children of the land began to go missing and blooded bones littered the paddy fields, a great burning light appeared in the sky.  It grew in brightness and size until it eclipsed even Morrslieb and Mannslieb, the twin moons of the world.  A corona of green light came into focus as it grew closer, crackling and spitting above the steppes, and fanciful observers even claimed that this celestial object had a face or - perhaps - a mouth.
+				[NEWLINE][NEWLINE]One dark night, this comet slammed into the Ogre lands with such force that it was felt on the other side of the world.  All nearby life was boiled away in an instant, two thirds of the Ogre population was annihilated, and the steppes were liquified under the hammer-blow that was the Coming of the Great Maw.  The raging firestorms that followed the comet's impact incinerated everything for miles around, and the Ogres' verdant homeland became a nightmarescape, a searing desert of howling sandstorms and baleful energy that ripped the flesh from their bones and seemed to eat everything it touched.  
+				[NEWLINE][NEWLINE]The Ogres had always been gluttonous creatures, and with local wildlife devastated, starvation quickly set in among their surviving population.  They degenerated into cannibalism, falling upon one another in fear and hunger as the lack of food gnawed away at their once-full bellies.  To the Ogres it seemed that a vengeful god had fallen upon them, consuming all before it, a great and terrible maw that exists only to consume.  Thus, the Great Maw, the insatiable god of the Ogres, was born.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_TEXT_5">
+			-<Text>
+				The strongest of the Ogres found that even after having eaten their weaker brethren, the gnawing hunger that had struck with the Coming of the Great Maw would not leave them.  No longer able to enter Cathay due to the poisonous desolation left by the comet, and fearful of the Maw itself, the majority of the survivors migrated to the mountains in the west in search of a new homeland where, they hoped, they might at last sate the Great Hunger with which seemingly the entirety of their race had been stricken.
+				[NEWLINE][NEWLINE]There was an exception: the oldest legends tell of an Ogre named Groth Onefinger, who rather than join the westward migration, went further into the eastern desert, intent on offering sacrifices to the new god.  What he found has since been depicted on a thousand banners and gut-plates (a circular plate covering an Ogre's belly, and a traditional piece of armour in their culture), and is forever etched into the history and culture of the Ogres.  Before Groth stretched a gigantic, gaping crater, the size of an inland sea, filled with ridge upon ridge of jagged teeth and rippling, convulsing muscles that reached down and down into nothingness; a gullet so huge it could swallow the entire race of Ogres and still hunger for more.  It exists there even now: a vile, pulsing god, eating its way into the core of the world, insatiable and unaware of such things as mercy, restraint, morality, empathy.
+				[NEWLINE][NEWLINE]To this day many Ogres follow in the footsteps of Groth - who has become known as the first prophet of the Maw - in a pilgrimage to their deity from which few ever return, for the Great Maw still hungers.  Its presence writhes like a malevolent worm in the minds of the Ogres, beckoning them forward one by one until they stand by its side, and its pull is too strong to resist.  Perhaps this is why so many Ogres travel the world, set forever adrift by their gluttonous god at the time of its birth.  Those that have crossed the ocean claim that there is another maw on the other side of the world; a vast, fanged whirlpool that devours any ships that stray close to it.
+				[NEWLINE][NEWLINE]The Great Maw has become the basis for Ogre culture, religion, and even magic.  Such is their reverence to the Maw that the Ogres dig stake pits where they travel, throwing in blood trunks of meat as offerings to their god before each feast.  They regularly fight to the death in these stinking meat-filled Maw Pits, hoping that the blood spilled in their cannibal rites will appease the Great Maw.  But the Maw can never truly be sated, and while it hungers - as it will eternally - its barbarous sons will feed and feed and feed until they consume the world.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_TEXT_6">
+			-<Text>
+				Excepting those few who followed Groth One-Eye, the Ogre race gradually abandoned the devastated steppes for the Mountains of Mourn.  This exodus is now known as the Great Migration.
+				[NEWLINE][NEWLINE]Settling first in the valleys, the Ogres then climbed the mountains of their new homeland, and upon their snowy peaks they met the race of Sky-Titans.  These noble beasts were almost twice as tall as giants, but much more civilised, having built splendid fortresses of astonishing scale amidst the peaks of the Mountains of Mourn, high above the world.  They would have been fearsome opponents but for their refusal to ally with one another: simply by superior numbers, the Ogres overwhelmed one isolated Sky-Titan fortress after another until the entire race was exterminated.
+				[NEWLINE][NEWLINE]As the Ogres adapted to the numbing cold and snowy, rocky terrain of the mountains, they stamped out the last of the Sky-Titans and spread all over the mountains.  Some tribes occupied the Titans' fortresses, others continued to move west and settled the foothills - territory that was almost fertile.  The Ogres learned to make the best of their new environment, herding and domesticating local fauna such as the massive Rhinoxen for sustenance.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_TEXT_7">
+			-<Text>
+				Today, the Ogre Kingdoms are a numerous collection of tribal dictatorships that claim most of the territory in and around the Mountains of Mourn.  The insatiable Great Hunger that has ravaged their race persists alongside their natural brutishness, but certain tribes are more sophisticated than a casual observer of their race might suspect.  Notably, many Ogres have sufficient low cunning to appreciate the value of money as a medium of exchange: acquiring money enables the acquisition of higher goods, such as food.  It is for this reason that many Ogres, both on the tribal and individual level, offer mercenary services.  For example, the Eyebiter tribe have been contracted to the Empire to ensure safe passage for their trading caravans for many years, while the famous Ogre mercenary, Golgfag, finances a life of adventure and wanderlust by hiring out his fearsome martial skills to the highest bidder, exemplifying the lifestyle desired by so many of his peers.  In many ways, the Ogre Kingdoms are as gluttonous for gold as for food.
+				[NEWLINE][NEWLINE]On that note, any discussion of the Ogre race would be incomplete without mentioning Greasus Goldtooth, one of the wealthiest creatures alive in the world today, and the self-proclaimed Overtyrant of all the Ogre Kingdoms.  Greasus is, by most measures, the most powerful Ogre Tyrant ever: he has managed to subjugate the neighbouring tribes under his control, forcing their Tyrants to pay him tithes.  It is for this reason, rather than any more formal or wide-ranging settlement, that he claims the title of Overtyrant.  He is a prime example of an Ogre's instinctive cunning: understanding that trade means income, he has made it illegal to assault caravans, and his tribe has grown wealthy thanks to the unrestricted trade throughout his domain.  His troops enjoy their share of the riches, which guarantees their loyalty, as well as the best equipment of any Ogre tribe.
+				[NEWLINE][NEWLINE]Overall, the Ogre Kingdoms today are more prosperous than at any time since the Coming of the Great Maw.  Greasus's firm leadership was a major factor in bringing the necessary stability for this prosperity.  This is good news for the Ogres, but much less so for the rest of the world, for the Ogres have never been so numerous since the days when they spilled over into ancient Cathay.  As then, so today: the eyes of the Ogres are turning westward, to the Old World, and the fat and ripe civilisations that inhabit it.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_OGRES_TITLE">
+			<Text>The Ogre Kingdoms</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV_OGRES_SHORT_DESC">
+			<Text>The Ogre Kingdoms</Text>
+			<Plurality>2</Plurality>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV_OGRES_ADJECTIVE">
+			<Text>Ogre</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_DAWN_OGRES_TEXT">
+			<Text>
+				We fear thee and the Great Maw, Greasus Goldtooth, Overtyrant of the Ogre Kingdoms!  You were one of many whelps sired by the infamous Golf, Tyrant of the Vale of Titans, and like your brothers, grew up to be strong and fat.  Unlike them, however, you killed and ate your own father.  After assuming Tyranthood of the tribe, you pounded all your neighbours into submission, claiming lordship over every nearby kingdom and crowning yourself the first-ever Overtyrant.  You are the closest the Ogre race has had to an overall leader in their entire history.
+				[NEWLINE][NEWLINE]Tradelord Greasus, you have brought great wealth and stability to your people, recognising the value of currency in acquiring higher goods - such as food - and hoarding it in stupendous quantities, both through aggressive and harshly protected trade, and through good old-fashioned plunder.  You and your tribe are among the wealthiest entities in the world.  You are so rich and powerful that you barely need to kill anything to assert your authority any more, and under your leadership, the Ogre Kingdoms have grown strong, numerous, and rich.
+				[NEWLINE][NEWLINE]Greasus the Shockingly Obese, the time to strike is now.  The Mountains of Mourn are picked clean and yet your people are ever hungry; they clamour in numbers unknown since before the Great Maw, eager to plunder newer, wealthier lands.  Will you lead your people into the west, to ravage and feast upon the fat lands of the Old World?  Will you see to it that no civilisation stands the test of the Ogres?
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_0">
+			<Text>Goldtooth Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_1">
+			<Text>Vale of Titans</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_2">
+			<Text>Lazarghs Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_3">
+			<Text>Eyebiters Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_4">
+			<Text>Thunderguts Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_5">
+			<Text>Crossed Clubs Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_6">
+			<Text>Sons of the Mountain</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_7">
+			<Text>Feastmasters Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_8">
+			<Text>Rock Skulls Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_9">
+			<Text>Blood Guzzlers Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_10">
+			<Text>Bloodmaw Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_11">
+			<Text>Mountaineaters Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_12">
+			<Text>Mount Thug</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_13">
+			<Text>Fire Mouth</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_14">
+			<Text>Golgfag's Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_15">
+			<Text>Shrewd Fulg's Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_16">
+			<Text>Slavelords Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_17">
+			<Text>Spawnchompers Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_18">
+			<Text>The Fallen City</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_19">
+			<Text>Flayed Rock</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_20">
+			<Text>Badmouths Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_21">
+			<Text>Rockgrinders Tribe</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_22">
+			<Text>Skabrand</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_OGRES_23">
+			<Text>Lake of Eyes</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_OGRES_0">
+			<Text>Golgfag Maneater</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_OGRES_1">
+			<Text>Skaff</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_OGRES_2">
+			<Text>Urblad Rotgut</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_OGRES_3">
+			<Text>Skrag the Slaughterer</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_OGRES_4">
+			<Text>Bragg the Gutsman</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_OGRES_5">
+			<Text>Hrothyogg</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_OGRES_6">
+			<Text>Gorfang</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_OGRES_7">
+			<Text>Jhared the Red</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_OGRES_8">
+			<Text>Braugh Slavelord</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_OGRES_9">
+			<Text>Groth Onefinger</Text>
+		</Row>
+	</Language_en_US>
+</GameData>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 9/16/2014 2:46:51 PM -->
+<GameData>
+	-<Improvements>
+		-<Row>
+			<Type>IMPROVEMENT_MAWPIT</Type>
+			<Description>TXT_KEY_IMPROVEMENT_MAWPIT</Description>
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_MAWPIT_TEXT</Civilopedia>
+			<Help>TXT_KEY_CIV5_IMPROVEMENTS_MAWPIT_HELP</Help>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_MAWPIT</ArtDefineTag>
+			<WorldSoundscapeAudioScript/>
+			<ImprovementPillage/>
+			<ImprovementUpgrade/>
+			<SpecificCivRequired>1</SpecificCivRequired>
+			<CivilizationType>CIVILIZATION_OGRES</CivilizationType>
+			<HillsMakesValid>0</HillsMakesValid>
+			<FreshWaterMakesValid>0</FreshWaterMakesValid>
+			<RiverSideMakesValid>0</RiverSideMakesValid>
+			<NoFreshWater>0</NoFreshWater>
+			<RequiresFlatlands>1</RequiresFlatlands>
+			<RequiresFlatlandsOrFreshWater>0</RequiresFlatlandsOrFreshWater>
+			<RequiresFeature>0</RequiresFeature>
+			<RequiresImprovement>0</RequiresImprovement>
+			<RemovesResource>0</RemovesResource>
+			<PromptWhenComplete>0</PromptWhenComplete>
+			<Coastal>0</Coastal>
+			<Water>0</Water>
+			<DestroyedWhenPillaged>0</DestroyedWhenPillaged>
+			<DisplacePillager>0</DisplacePillager>
+			<BuildableOnResources>0</BuildableOnResources>
+			<BarbarianCamp>0</BarbarianCamp>
+			<Goody>0</Goody>
+			<Permanent>0</Permanent>
+			<OutsideBorders>0</OutsideBorders>
+			<InAdjacentFriendly>0</InAdjacentFriendly>
+			<IgnoreOwnership>0</IgnoreOwnership>
+			<OnlyCityStateTerritory>0</OnlyCityStateTerritory>
+			<GraphicalOnly>0</GraphicalOnly>
+			<CreatedByGreatPerson>0</CreatedByGreatPerson>
+			<NoTwoAdjacent>1</NoTwoAdjacent>
+			<AdjacentLuxury>0</AdjacentLuxury>
+			<AllowsWalkWater>0</AllowsWalkWater>
+			<CultureAdjacentSameType>0</CultureAdjacentSameType>
+			<TilesPerGoody>0</TilesPerGoody>
+			<GoodyRange>0</GoodyRange>
+			<FeatureGrowth>0</FeatureGrowth>
+			<UpgradeTime>0</UpgradeTime>
+			<RiverSideUpgradeMod>0</RiverSideUpgradeMod>
+			<CoastalLandUpgradeMod>0</CoastalLandUpgradeMod>
+			<HillsUpgradeMod>0</HillsUpgradeMod>
+			<FreshWaterUpgradeMod>0</FreshWaterUpgradeMod>
+			<DefenseModifier>0</DefenseModifier>
+			<NearbyEnemyDamage>0</NearbyEnemyDamage>
+			<PillageGold>10</PillageGold>
+			<ResourceExtractionMod>0</ResourceExtractionMod>
+			<LuxuryCopiesSiphonedFromMinor>0</LuxuryCopiesSiphonedFromMinor>
+			<GoldMaintenance>0</GoldMaintenance>
+			<CultureBombRadius>0</CultureBombRadius>
+			<RequiresXAdjacentLand>-1</RequiresXAdjacentLand>						
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>TERRAIN_IMPROVEMENT_ICON_ATLAS_EXP2</IconAtlas>
+		</Row>
+	</Improvements>
+	<Improvement_Flavors>
+			-<Row>
+				<ImprovementType>IMPROVEMENT_MAWPIT</ImprovementType>
+				<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+				<Flavor>40</Flavor>
+			</Row>
+			-<Row>
+				<ImprovementType>IMPROVEMENT_MAWPIT</ImprovementType>
+				<FlavorType>FLAVOR_GROWTH</FlavorType>
+				<Flavor>1</Flavor>
+			</Row>
+			-<Row>
+				<ImprovementType>IMPROVEMENT_MAWPIT</ImprovementType>
+				<FlavorType>FLAVOR_RELIGION</FlavorType>
+				<Flavor>1</Flavor>
+			</Row>
+	</Improvement_Flavors>
+	-<Improvement_Yields>
+		-<Row>
+			<ImprovementType>IMPROVEMENT_MAWPIT</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		-<Row>
+			<ImprovementType>IMPROVEMENT_MAWPIT</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Improvement_Yields>
+
+	<!-- Improvement_YieldPerEra -->
+	<!-- Improvement_AdjacentCityYields -->
+	<!-- Improvement_CoastalLandYields -->
+	<!-- Improvement_FreshWaterYields -->
+	<!-- Improvement_HillsYields -->
+	<!-- Improvement_AdjacentMountainYieldChanges -->
+	<!-- Improvement_PrereqNatureYields -->
+	<!-- Improvement_RiverSideYields -->
+	
+	-<Improvement_ValidTerrains>
+		-<Row>
+			<ImprovementType>IMPROVEMENT_MAWPIT</ImprovementType>
+			<TerrainType>TERRAIN_GRASS</TerrainType>
+		</Row>
+		-<Row>
+			<ImprovementType>IMPROVEMENT_MAWPIT</ImprovementType>
+			<TerrainType>TERRAIN_PLAINS</TerrainType>
+		</Row>
+		-<Row>
+			<ImprovementType>IMPROVEMENT_MAWPIT</ImprovementType>
+			<TerrainType>TERRAIN_TUNDRA</TerrainType>
+		</Row>
+		-<Row>
+			<ImprovementType>IMPROVEMENT_MAWPIT</ImprovementType>
+			<TerrainType>TERRAIN_SNOW</TerrainType>
+		</Row>
+	</Improvement_ValidTerrains>
+
+	<!-- Improvement_ValidFeatures -->
+	<!-- Improvement_ValidImprovements -->
+	<!-- Improvement_ResourceTypes -->
+	<!-- Improvement_ResourceType_Yields -->
+	<!-- Improvement_RouteYieldChanges -->
+	
+	<Improvement_TechYieldChanges>
+		<Row>
+			<ImprovementType>IMPROVEMENT_MAWPIT</ImprovementType>
+			<TechType>TECH_FERTILIZER</TechType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Improvement_TechYieldChanges> -->
+	
+	<!-- Improvement_TechNoFreshWaterYieldChanges -->
+	<!-- Improvement_TechFreshWaterYieldChanges -->
+
+	-<Builds>
+		-<Row>
+			<Type>BUILD_MAWPIT</Type>
+			<PrereqTech>TECH_MINING</PrereqTech>
+			<Time>600</Time>
+			<ImprovementType>IMPROVEMENT_MAWPIT</ImprovementType>
+			<Description>TXT_KEY_BUILD_MAWPIT</Description>
+			<Help>TXT_KEY_BUILD_MAWPIT_HELP</Help>
+			<Recommendation>TXT_KEY_BUILD_MAWPIT_REC</Recommendation>
+			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
+			<OrderPriority>1</OrderPriority>
+			<CtrlDown>1</CtrlDown>
+			<IconIndex>1</IconIndex>
+			<IconAtlas>TERRAIN_IMPROVEMENT_ICON_ATLAS_EXP2</IconAtlas>
+		</Row>
+	</Builds>
+	-<Unit_Builds>
+		-<Row>
+			<UnitType>UNIT_WORKER</UnitType>
+			<BuildType>BUILD_MAWPIT</BuildType>
+		</Row>
+	</Unit_Builds>
+	-<Language_en_US>
+		-<Row Tag="TXT_KEY_IMPROVEMENT_MAWPIT">
+			<Text>Maw Pit</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_IMPROVEMENTS_MAWPIT_TEXT">
+			-<Text>
+				Maw Pits are the centre of an Ogre tribe's culture and religion.  They are simple stake-lined holes dug into the ground, intended to represent the Great Maw, the Ogres' eternally hungry god.  Before a feast or a battle, choice cuts of bloody red meat are tossed into the Maw Pit as an offering to the Great Maw.  Various disputes are also settled by violent duels between accuser and accused, which take place in the Pit.  Traditionally, the victor eats an ear or a couple of fingers from the loser, unless the dispute is extreme: duels to settle leadership of the tribe, for instance, typically end with the winner devouring the loser entirely.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_IMPROVEMENTS_MAWPIT_HELP">
+			<Text>A Maw Pit cannot be built on Desert or Hills, and cannot be adjacent to another Maw Pit.  Provides +2 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith, and an additional +1 [ICON_FOOD] when Fertilizer is discovered.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_BUILD_MAWPIT">
+			<Text>Construct a Maw Pit</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_BUILD_MAWPIT_HELP">
+			<Text>Generates [ICON_FOOD] Food and [ICON_PEACE] Faith.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_BUILD_MAWPIT_REC">
+			<Text>Generates [ICON_FOOD] Food and [ICON_PEACE] Faith.</Text>
+		</Row>
+	</Language_en_US>
+</GameData>

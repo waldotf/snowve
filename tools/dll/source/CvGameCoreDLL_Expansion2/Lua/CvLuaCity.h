@@ -410,6 +410,9 @@ protected:
 	static int lGetTraitYieldChangeFromNonCapitalPassingTradeRoutes(lua_State* L);
 #endif
 
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	static int lGetTraitYieldChangeFromForeignTradeRoutes(lua_State* L);
+#endif
 	static int lGetBaseYieldRateFromReligion(lua_State* L);
 	static int lChangeBaseYieldRateFromReligion(lua_State* L);
 

@@ -1,0 +1,691 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 7/8/2014 2:39:11 AM -->
+<GameData>
+	-<Civilizations>
+		-<Row>
+			<Type>CIVILIZATION_EMPIRE</Type>
+			<Description>TXT_KEY_CIV_EMPIRE_DESC</Description>
+			<Civilopedia/>
+			<CivilopediaTag>TXT_KEY_CIV5_EMPIRE</CivilopediaTag>
+			<Strategy/>
+			<Playable>1</Playable>
+			<AIPlayable>1</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_EMPIRE_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_EMPIRE_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_EMPIRE</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_EMPIRE</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix>
+			<DerivativeCiv/>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>CIV_EMPIRE_ATLAS</IconAtlas>
+			<AlphaIconAtlas>CIV_EMPIRE_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>Empire_Map.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_EMPIRE_TEXT</DawnOfManQuote>
+			<DawnOfManImage>KarlFranz_DOM.dds</DawnOfManImage>
+			<DawnOfManAudio></DawnOfManAudio>
+			<SoundtrackTag>Germany</SoundtrackTag>
+		</Row>
+	</Civilizations>
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>CIV_EMPIRE_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ART/EmpireAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_EMPIRE_ATLAS</Atlas>
+			<IconSize>214</IconSize>
+			<Filename>ART/EmpireAtlas214.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_EMPIRE_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>ART/EmpireAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_EMPIRE_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>ART/EmpireAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_EMPIRE_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ART/EmpireAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_EMPIRE_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ART/EmpireAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_EMPIRE_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ART/EmpireAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_EMPIRE_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>ART/EmpireAlphaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_EMPIRE_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ART/EmpireAlphaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_EMPIRE_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>ART/EmpireAlpha48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_EMPIRE_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ART/EmpireAlphaAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_EMPIRE_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ART/EmpireAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_EMPIRE_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>ART/EmpireAlphaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>CIV_EMPIRE_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>ART/EmpireAlphaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
+		
+	<!--Civilization_BuildingClassOverrides-->
+	-<Civilization_CityNames>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_0</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_1</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_2</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_3</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_4</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_5</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_6</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_7</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_8</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_9</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_10</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_11</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_12</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_13</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_14</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_15</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_16</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_17</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_18</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_19</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_20</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_21</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_22</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_23</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_24</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_25</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_26</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_27</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_28</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_29</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_30</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_31</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_32</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_33</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_34</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_35</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_36</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_37</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_38</CityName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_EMPIRE_39</CityName>
+		</Row>
+	</Civilization_CityNames>
+	<!-- Civilization_DisableTechs -->
+	-<Civilization_FreeBuildingClasses>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
+	</Civilization_FreeBuildingClasses>
+	-<Civilization_FreeTechs>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+	</Civilization_FreeTechs>
+	-<Civilization_FreeUnits>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
+	</Civilization_FreeUnits>
+	-<Civilization_Leaders>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<LeaderheadType>LEADER_KARLFRANZ</LeaderheadType>
+		</Row>
+	</Civilization_Leaders>
+	-<Civilization_Religions>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<ReligionType>RELIGION_PROTESTANTISM</ReligionType>
+		</Row>
+	</Civilization_Religions>
+	-<Civilization_SpyNames>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_EMPIRE_0</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_EMPIRE_1</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_EMPIRE_2</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_EMPIRE_3</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_EMPIRE_4</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_EMPIRE_5</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_EMPIRE_6</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_EMPIRE_7</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_EMPIRE_8</SpyName>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_EMPIRE_9</SpyName>
+		</Row>
+	</Civilization_SpyNames>
+	-<Civilization_UnitClassOverrides>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType>
+			<UnitType>UNIT_STEAMTANK</UnitType>
+		</Row>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType>
+			<UnitType>UNIT_WARRIORPRIEST</UnitType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType>
+			<UnitType>UNIT_GREATSWORD</UnitType>
+		</Row>
+	</Civilization_UnitClassOverrides>
+	<!-- Civilization_Start_Along_Ocean -->
+	<!-- Civilization_Start_Along_River -->
+	-<Civilization_Start_Region_Priority>
+		-<Row>
+			<CivilizationType>CIVILIZATION_EMPIRE</CivilizationType>
+			<RegionType>REGION_FOREST</RegionType>
+		</Row>
+	</Civilization_Start_Region_Priority>
+	<!-- Civilization_Start_Region_Avoid -->
+	<!-- Civilization_Start_Place_First_Along_Ocean -->
+	-<PlayerColors>
+		-<Row>
+			<Type>PLAYERCOLOR_EMPIRE</Type>
+			<PrimaryColor>COLOR_PLAYER_EMPIRE_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_EMPIRE_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+	</PlayerColors>
+	-<Colors>
+		-<Row>
+			<Type>COLOR_PLAYER_EMPIRE_ICON</Type>
+			<Red>1.0</Red>
+			<Green>1.0</Green>
+			<Blue>1.0</Blue>
+			<Alpha>1.0</Alpha>
+		</Row>
+	</Colors>
+	-<Colors>
+		-<Row>
+			<Type>COLOR_PLAYER_EMPIRE_BACKGROUND</Type>
+			<Red>0.427</Red>
+			<Green>0.008</Green>
+			<Blue>0.0</Blue>
+			<Alpha>1.0</Alpha>
+		</Row>
+	</Colors>
+	-<Language_en_US>
+		-<Row Tag="TXT_KEY_CIV_EMPIRE_DESC">
+			<Text>The Empire</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_FACTOID_HEADING">
+			<Text>Empire Factoid</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_FACTOID_TEXT">
+			-<Text>
+				Emperor Karl Franz occasionally rides to battle atop his Griffon, Deathclaw, which was taken from its nest in the Worlds Edge Mountains as a chick.  Deathclaw was raised by the Emperor himself, and resides at the Imperial Zoo in Altdorf.  Griffons are wild and dangerous creatures that have only ever been tamed when captured young.  Given how highly prized they are as mounts, such expeditions are not uncommon, but few are as successful.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_HEADING_1">
+			<Text>History</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_HEADING_2">
+			<Text>Climate and Terrain</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_HEADING_3">
+			<Text>The Time of Woes and Greenskins</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_HEADING_4">
+			<Text>The Age of Sigmar</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_HEADING_5">
+			<Text>The Black Plague</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_HEADING_6">
+			<Text>A Most Uncivil War</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_HEADING_7">
+			<Text>Chaos and Magic</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_HEADING_8">
+			<Text>The Secession of Marienburg</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_HEADING_9">
+			<Text>The Empire Endures</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_TEXT_1">
+			-<Text>
+				The Empire is the greatest nation of humanity in the world by most measures, being larger, richer and more populous than its southern neighbour, Bretonnia.  To contrast the evolution of the two countries is fascinating: where Bretonnia, influenced by a desire to gain the blessing of the capricious goddess who apparently protects it, developed a demanding code of chivalry that focuses on protecting the weak and revelling in the abilities of the strong to do so, the Empire has repeatedly been forced by circumstances to build relationships with anyone who would listen and to then empower and strengthen their new allies.  Whether they be the Dwarfs, the Elves, the Halflings or indeed the weakest of their own number, strength through unity and plurality, and an openness to new ideas, is the Empire's creed.
+				[NEWLINE][NEWLINE]Not every Emperor has appreciated the importance of this creed nor its role in the Empire's success, but the recent line of Reikland Emperors have done so - especially Karl Franz, the incumbent - and in any case the Empire's forward steps have outpaced its occasional backwards ones overall.  So these philosophies have today forged an open, dynamic, entrepreneurial society in which many citizens are capable of discovering and practising their talents, particularly if they can be turned to military or security purposes.  In such cases, the state has established several institutions to develop its people's gifts, including the Colleges of Magic, the Sigmarite Cult of Warrior Priests, the Witch Hunters, the Imperial School of Engineers at Altdorf, the Gunnery School at Nuln, the Knightly Orders and a highly professional, organised army.   Such an efficient military infrastructure is years ahead of Bretonnia's rigid feudal system and is regarded as rather impressive even by the Elder Races.
+				[NEWLINE][NEWLINE]The Empire is also fundamentally more outward-looking than Bretonnia, which is a compact nation blessed by fertile land and the protection of their Lady of the Lake, which does not extend beyond the territory which she considers sacred for apparently arbitrary, inscrutable purposes.  Though a Bretonnian King will occasionally send his country's famous knights to help his nominal allies defeat an external threat that might one day grow to harm his lands, Bretonnia has always been defensively-minded.  The Empire, not culturally, religiously or militarily obligated to the whims of a goddess and founded on the basis of a foreign alliance, has always looked beyond its borders to seek friends and identify enemies.  It is a mercantile and diplomatic success, enjoying firm friendships and the rewards of trade, which its leaders generally regard as intrinsically valuable rather than merely materially necessary.
+				[NEWLINE][NEWLINE]It is for all these reasons and more that the Empire justifiably claims to be the greatest human nation, and the single brightest hope for lasting peace, in a world ravaged by unending war.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_TEXT_2">
+			-<Text>
+				The Empire is bordered on the east by the Worlds Edge Mountains, on the west by the Great Ocean, to the north by the snowy realm of Kislev, to the south by the Grey Mountains that form the border with Bretonnia and the Black Mountains beyond which lie the Border Princes.  Apart from the Middle Mountains, it is a fairly flat country, dominated by deep, dark forests strewn with spiderwebs and teeming with unseen life.  Its heartlands are infested with all kinds of evils that lurk in these untamed places, from the savage Beastmen to marauding Greenskins.  These forests are punctuated by the spires of wizard's towers and the ruins of once-elegant Elven fortresses destroyed during that race's cataclysmic war with the Dwarfs.
+				[NEWLINE][NEWLINE]The southern and western lands of the Empire are safer and more civilised, with numerous fortified cities built along the magnificent River Reik.  The Reikland is the beating heart of the Empire, and houses its current capital city: Altdorf.  To the southeast, grass gives way to increasingly barren plains, and then to briar-choked, choppy foothills that rise into the Worlds Edge Mountains.  These lands are far more dangerous, hosting as they do many Greenskin tribes and including the accursed land of Sylvania, home of the dreaded Vampire Counts, two of whom have very nearly conquered the Empire.  Toughened fighters from these wild places form the backbone of many Imperial armies.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_TEXT_3">
+			-<Text>
+				The story of the Empire begins at the start of the era known to the Dwarfs as the Time of Woes.  Dimly recalled by human historians today, the long-lived Dwarf race knows this time only too well; most of the many, many grudges recorded in blood by the unforgiving Dwarfs date from this time, and the vulnerabilities it created in the once-impregnable Dwarven Empire, which its enemies were only too keen to exploit.
+				[NEWLINE][NEWLINE]Volcanic eruptions and earthquakes on an unprecedented scale rent the Worlds Edge Mountains where the Dwarfs had most of their fortresses.  Many such holds were destroyed entirely while others were irreparably weakened.  The Greenskins, comprising the Orcs and Goblins - two fundamentally, irredeemably bellicose races, and old enemies of men and Dwarfs both - took immediate advantage of the Dwarfs' weakness, and flooded into the Old World from the desolate eastern steppes.  They overran the shattered Dwarven holds and fell upon the fertile lands beyond with deadly fervour, and the races of Dwarfs and men found common cause.  Each saw something in the other: the humans envied Dwarven weapons and wisdom, while the Dwarfs recognised a vitality and ambition in the hearts of men.  Though there are hints of scorn in the Dwarven accounts of the time, describing men as fierce barbarians clad in furs and simple armour, vying with Greenskins, Beastmen and indeed one another for control of the valleys, there is also a recognition of potential.
+				[NEWLINE][NEWLINE]The greatest of these primordial humans was Sigmar, first son of the Unberogen tribe, whose birth was supposedly heralded by an omen: a blazing twin-tailed comet, bright in the night sky.  Any who looked upon him, say the Dwarven histories, could see that Sigmar was marked for greatness, though none suspected that he would transcend mortality entirely.  It was Sigmar who led the Unberogens in their rescue of the High King of the Dwarfs himself, Kurgan Ironbeard, from Orc capture.  This event cemented forever the alliance between humans and Dwarfs, and in his gratitude Kurgan Ironbeard presented Sigmar with a great treasure: a runic warhammer named Ghal Maraz, or "Skull-Splitter" in human tongue.
+				[NEWLINE][NEWLINE]The bond between the two races only strengthened over the coming years, and the humans greatly benefitted from Dwarven knowledge of warfare, metallurgy and smithing.  The humans were greatly strengthened, and their contribution to the struggle against the Greenskins grew in value to the Dwarfs.  Upon the death of his father, Sigmar became chief of the Unberogen, and such was his vision and charisma that he succeeded in uniting the twelve greater tribes of men.  Together they drove the Greenskins from their lands, and Sigmar earned the epithet "Heldenhammer", which means "Hammer of the Goblins".  So the seeds of the Empire were sown.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_TEXT_4">
+			-<Text>
+				Some years later, the Dwarf holds were assailed by a vast Greenskin horde, ten times bigger than any that had come before.  But this horde could only cross the Black Mountains at Black Fire Pass, a narrow channel in which they could not bring their numbers fully to bear.  Here it was that Sigmar, responding to the call of his friend Kurgan Ironbeard, joined his strength to that of the Dwarfs.  The battle lasted for days as wave upon wave of Greenskins broke upon human and Dwarven shield walls.  The alliance was on the edge of breaking when, instead, the Greenskins blinked first, and fell back in disarray.  Bloodied but unbowed, Sigmar led a last charge through the routing horde, slaughtering Greenskins left and right.  The day had been won, and Dwarf and human lands were secured for a substantial time.
+				[NEWLINE][NEWLINE]In the wake of battle, Sigmar and Kurgan swore an oath of eternal fealty that has been honoured to this day.  Sigmar was exalted as the first Emperor of Man and gifted a magnificent crown by High King Kurgan himself, whilst the Dwarven Master Runesmith Alaric the Mad began the long process of crafting the twelve Runefangs - splendid Dwarven swords to be bestowed upon the twelve tribal chieftains of the newly-forged Empire as badges of office.  The Imperial Calendar began at Sigmar's coronation, marking the first day of the Empire as it is known today.
+				[NEWLINE][NEWLINE]Dwarven historians here turned to the rebuilding of their own realm, so records of the rest of Sigmar's reign are scant.  All that is known is that he one day abdicated the throne and journeyed eastward.  Some theorise that, just ruler though he was, his warrior's heart tired of the trivial affairs of peacetime, and that he went east to seek new battles, perhaps alongside his old friend Kurgan Ironbeard, perhaps rooting out the lingering Orc warlords of Kurgan's mountain realm.  If Sigmar ever reached his destination or slaked his thirst for battle, human history has no record of it.  He passed into legend and became a figure of worship for his people.  Temples and shrines were built to his memory, and the Cult of Sigmar grew to venerate him as the Empire's founder.  Within a generation he was openly worshipped as a god, and his faith became the most powerful in the land.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_TEXT_5">
+			-<Text>
+				It became the custom for new Emperors to be chosen by the Elector Counts of the Empire's twelve provinces, from among their own number.  Over the years, the Empire has weathered a dizzying number of disasters and threats.  Some Emperors have helped and others hindered its prospects in these trying times, but still the Empire endures.  One notable such test was the disastrous pandemic of the Black Plague, which struck in 1111.
+				[NEWLINE][NEWLINE]Emperor Boris Goldgather is remembered as perhaps the most-despised ruler in Imperial history, due his severely weakening the Empire so he and the Imperial court could live in debauched luxury.  His punitive taxes bled the land white and he neglected its armies, leaving his realm in no state to weather the Plague when it hit.  This horrific disease had been concocted by the Skaven - a race of vile ratmen - to spread like wildfire upon the winds.  By the time it had run its course, fully three quarters of the Empire's population lay dead, including Boris Goldgather himself.
+				[NEWLINE][NEWLINE]The Skaven then fell upon the Empire, razing and enslaving those who remained in its leaderless settlements.  It was the Elector Count and future Emperor Mandred of Middenheim who raised a tattered but determined army, and began to drive the Skaven back.  The ratmen might still have prevailed were they not caught between Mandred's army and a vast horde of undead, resurrected from the plentiful plague victims by the Necromancer Vanhal.  The Skaven suffered great losses and fled back to their warrens, whilst the Empire, united under Mandred Skavenslayer, set about the task of repopulation and rebuilding.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_TEXT_6">
+			-<Text>
+				Emperor Mandred I was killed in the year 1152 by a Skaven Assassin, in reprisal for his earlier victories.  The Elector Counts could not agree on a worthy successor, leading to the turbulent Time of Three Emperors.  Even the clergy collapsed into internecine fighting: at the Battle of Ravening Beach, eight hundred Sigmarite Warrior Priests descended upon the sea-priests of the Grand Temple of Manann - one of the Old Gods worshipped in Sigmar's own time.  The resulting battle saw the sands stained red with blood as warhammer clashed against trident.  The final straw came when the hair-lipped infant Magritta of Marienburg was elected Empress, and the Cult of Sigmar refused to attend her coronation.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_TEXT_7">
+			-<Text>
+				Despite the horrors of Skaven diseases and Greenskin bloodlust, one enemy is feared and loathed above all others in the Empire: Chaos, the raw essence of magic, and the Daemons which personify its aspects, and the corrupted mortal warriors who serve them and it.  The Dwarfs remember their first encounters with Chaos, while the Elves know how it came to exist in the world.  Humanity knows only that it is strongest in the far north, where tribes of barbarous humans known as the Norse live in its thrall, and where its armies gather and grow, eyeing the southern lands with a constant thirst to destroy.
+				[NEWLINE][NEWLINE]Only one of the many conflicts to befall the Empire is known as the Great War: a war that threatened to end the civilised world; a war against Chaos.  This war centred around a vast incursion in which the warlord Asavar Kul led a titanic host of Chaos Warriors, Daemons, monsters and Beastmen into the realms of man.  In the winter of 2302, Kul's host fought its way to Kislev, the Empire's northern neighbour and protectorate, and attacked the ice-clad city of Praag.  Though Praag was famously heavily fortified, Kul's army was too great; his warriors overwhelmed and sacked it, while his sorcerors unleashed gales of magic so strong that its terrified citizens were fused with the walls of the houses in which they cowered.  Soon Praag resembled something from a feverish nightmare; it has been a city of the damned ever since.
+				[NEWLINE][NEWLINE]Moving south, Kul's horde sacked more fortresses and Dwarf holds before laying siege to the capital city of Kislev itself.  The siege was long and violent, and took an horrendous toll on the city's defenders, but it bought the Empire enough time to muster its armies and retaliate.  A grand alliance of Dwarfs, Elves and Men, united by the legendary hero Magnus the Pious of Nuln, eventually halted and repelled the Chaos incursion after a series of spectacular battles across Kislev.  Magnus was crowned the new Emperor, restarting the succession, and implored the Elven Archmage Teclis to teach the Empire's scholars how to control the Winds of Magic, so humanity might be better-equipped to resist the forces of Chaos.  
+				[NEWLINE][NEWLINE]In agreeing, Teclis showed wisdom that was typical for an Elf, for they are long-lived, and respect for the younger races that was atypical, for they are also haughty and capricious.  Under Teclis's direction the Empire founded the Colleges of Magic, and thereafter has maintained a number of Battle Wizards that have taken their place alongside the Warrior Priests and Knightly Orders as the foremost defenders of Sigmar's realm.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_TEXT_8">
+			-<Text>
+				In 2429, the incompetent Emperor Dieter IV was deposed following the scandal of the secession of Marienburg.  Marienburg was a prosperous and strategically important city-port, a major centre of trade for the western Empire and home berth of its western fleet.  The prospect of not having to share its prosperity with the Empire bred dreams of independence among its noblemen, and they made the avaricious Dieter an offer which, to great outcry, he accepted.  The amount of gold was stupendous, but the whole Empire was outraged that Dieter had permitted the secession of any part of the Empire - which had been founded on the principle of strength through unity - let alone such an important part.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_TEXT_9">
+			-<Text>
+				The incumbent Emperor is Karl-Franz von Holswig-Schliestein, Price of Altdorf and Count of Reikland, the current capital state of the Empire.  He is the latest in a line of forward-thinking Reikland Emperors, who have capitalised on a rare period of prosperity and stability to strengthen and modernise many aspects of the Empire, especially its armies.  Karl Franz has continued these policies perhaps more keenly than any of his immediate predecessors, and proved himself an extremely capable general, warrior and statesman.  All Elector Counts are expected to command their armies personally, and so are trained in warfare from an early age.  They take the Imperial throne in addition to these responsibilites, and so if an Emperor is ever found wanting in or absent from a battle of sufficient magnitude to warrant his involvement, the fault is in his character, not his preparation.
+				[NEWLINE][NEWLINE]Karl Franz is not such a man.  When the threat is great enough, he is unafraid to fight the enemy personally: he wields either his Runefang or Sigmar's ancient hammer, Ghal Maraz itself, and rides to battle astride his fearsome Griffon, Deathclaw.  He has rescued the Ice Queen of Kislev, Tsarina Katarin, from Norscan raiders, and broken the siege of Castle Vorghaus, during which he and his bodyguard of Demigryph knights personally slaughtered many dozens of goblins.  When faced by a horde of Minotaurs that threatened both the Wissenland and the sylvan realm of Athel Loren, he succeeded in doing what few leaders in the world have ever even dared to attempt, and entered the sacred forest of Athel Loren to broker an alliance with the notoriously capricious Wood Elves.  Astonishingly, such was his skill in speaking and diplomacy that Orion himself, the King of the Wood Elves, agreed to fight at Karl Franz's side.
+				[NEWLINE][NEWLINE]Whether benefitting from his sponsorship of engineering and the sciences, his modernising policies, his diplomatic skills, or his leadership and skill at arms on the battlefield, Emperor Karl Franz has made a substantial contribution to the Empire's strength as a nation.  Under his rule, the Empire has become a well-coordinated and disciplined engine of war.  In his heart, Karl Franz knows it can be no other way, for the enemies of civilisation are without number.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_EMPIRE_TITLE">
+			<Text>The Empire</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV_EMPIRE_SHORT_DESC">
+			<Text>The Empire</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV_EMPIRE_ADJECTIVE">
+			<Text>Imperial</Text>
+			<Gender>neuter:an</Gender>
+		</Row>
+		-<Row Tag="TXT_KEY_CIV5_DAWN_EMPIRE_TEXT">
+			<Text>
+				May glory go with Sigmar and with you, Emperor Karl Franz!  You lead the greatest human nation in the Old World, a realm so vast that it is known simply as the Empire.  Thanks in large part to the forward-thinking governance of yourself and your predecessors, the Reikland Emperors, the Empire today is a dynamic, prosperous and plural society in which many citizens can flourish, regardless of race or creed.  You have opened your arms to many, including the halflings and the Dwarfs with whom your people continue to enjoy a close alliance, forged in the battles that birthed the Empire.  This attitude is in stark contrast to that of your neighbour and rival, Bretonnia; an elitist, feudal society based on the purity of its aristocracy.  Your philosophy has served your people well - though the Bretonnians would claim to be more refined, the Empire is wealthier and more technologically advanced.
+				[NEWLINE][NEWLINE]You yourself have earned a reputation as a soldier, statesman and leader without peer.  Whether steering your nation to prosperity or smiting its enemies with Ghal Maraz, the legendary Dwarf-forged hammer wielded by Sigmar himself, you are acknowledged as a model ruler, respected and loved by your citizens and feared by your enemies.
+				[NEWLINE][NEWLINE]Glorious Emperor, your people look to you still for guidance.  Together you have prevailed against seemingly impossible odds, and under your leadership your people have found such deep reserves of strength in their darkest hours that they must seem fathomless.  But the enemies of the Empire may also be without limit, Emperor Karl Franz; can you lead your nation to a final, lasting peace?  Can you build a civilisation to stand the test of time?
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_0">
+			<Text>Altdorf</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_1">
+			<Text>Nuln</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_2">
+			<Text>Middenheim</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_3">
+			<Text>Talabheim</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_4">
+			<Text>Averheim</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_5">
+			<Text>Wolfenburg</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_6">
+			<Text>Salzenmund</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_7">
+			<Text>Carroburg</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_8">
+			<Text>Wissenburg</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_9">
+			<Text>The Moot</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_10">
+			<Text>Hergig</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_11">
+			<Text>Hochsleburg</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_12">
+			<Text>Bechafen</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_13">
+			<Text>Wurtbad</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_14">
+			<Text>Helmgart</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_15">
+			<Text>Ubersreik</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_16">
+			<Text>Bogenhafen</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_17">
+			<Text>Ferlengen</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_18">
+			<Text>Bohsenfels</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_19">
+			<Text>Rindelwood</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_20">
+			<Text>Taalwood</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_21">
+			<Text>Suderheim</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_22">
+			<Text>Grimmenhagen</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_23">
+			<Text>Unterbaum</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_24">
+			<Text>Riverhome</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_25">
+			<Text>Kreugerhaus</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_26">
+			<Text>Montpellier</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_27">
+			<Text>Wuppertal</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_28">
+			<Text>Freiburg</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_29">
+			<Text>Hagen</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_30">
+			<Text>Erfurt</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_31">
+			<Text>Kassel</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_32">
+			<Text>Oberhausen</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_33">
+			<Text>Hamm</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_34">
+			<Text>Saarbrucken</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_35">
+			<Text>Krefeld</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_36">
+			<Text>Potsdam</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_37">
+			<Text>Solingen</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_38">
+			<Text>Osnabruck</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CITY_NAME_EMPIRE_39">
+			<Text>Ludwigshafen</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_EMPIRE_0">
+			<Text>Wolfgart Krieger</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_EMPIRE_1">
+			<Text>Johann Helstrum</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_EMPIRE_2">
+			<Text>Felix Jaeger</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_EMPIRE_3">
+			<Text>Elspeth Drake</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_EMPIRE_4">
+			<Text>Hoschenfels</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_EMPIRE_5">
+			<Text>Balthasar Gelt</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_EMPIRE_6">
+			<Text>Richt Karver</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_EMPIRE_7">
+			<Text>Magnus Gault</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_EMPIRE_8">
+			<Text>Matthias</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_SPY_NAME_EMPIRE_9">
+			<Text>Johann Van Hal</Text>
+		</Row>
+	</Language_en_US>
+</GameData>
