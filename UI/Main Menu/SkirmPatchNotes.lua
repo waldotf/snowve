@@ -1,5 +1,5 @@
 g_PatchNotes = {
- ID = "8.5.3-B4.0", ModVersion = "Malros Mod 8.5.3-B4.0",
+ ID = "8.5.3-B4.1", ModVersion = "Malros Mod 8.5.3-B4.1",
  Subtitle = "Maps set up by the mod itself, Piety and Honor tuning, Rowboat leads Sim City",
  Sections = {
   { Header = "Maps", Entries = {
