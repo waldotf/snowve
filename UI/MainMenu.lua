@@ -3,10 +3,12 @@
 --
 -- Snowve: a copy of the base game's Assets/UI/FrontEnd/MainMenu.lua (EUI ships
 -- none) with two additions: Left/Right arrow keys step the front end background
--- (FrontEnd.lua) back/forward (at the end), and SnowveRescanMapsIfStale after
--- Modding.ActivateDLC (MPGameDefaults.lua). Re-copy it if the base file changes.
+-- (FrontEnd.lua) back/forward (at the end), SnowveRescanMapsIfStale after
+-- Modding.ActivateDLC (MPGameDefaults.lua), and Reload from Autosave carrying on
+-- in OnSystemUpdateUI (SnowveReload_Continue). Re-copy it if the base file changes.
 -------------------------------------------------
 include( "MPGameDefaults" );
+include( "SnowveReloadUtils" );
 
 -------------------------------------------------
 -- Script Body
@@ -262,11 +264,71 @@ end
 Controls.ExpansionRulesSwitch:RegisterCallback(Mouse.eLClick, OnExpansionRulesSwitch);
 
 -------------------------------------------------------------------------------
+-- Snowve: Reload from Autosave (UI/SnowveReloadUtils.lua, UI/SnowveReload.lua). Back at the main menu after the
+-- host's Reload, this machine carries on: the host hosts a lobby named after the token with its newest AutoSave_Post_
+-- save (LoadMenu.lua's multiplayer path), which brings up the staging room; everyone else gets the server browser,
+-- where UI/Lobby.lua finds that lobby and joins it. Does nothing unless a reload is pending on this machine.
+-------------------------------------------------------------------------------
+local function SnowveReload_Continue()
+	local tPending = SnowveReload_GetPending();
+	if tPending == nil then
+		return;
+	end
+	UI.SetMultiplayerLobbyMode( tPending.Internet and MultiplayerLobbyMode.LOBBYMODE_STANDARD_INTERNET or MultiplayerLobbyMode.LOBBYMODE_STANDARD_LAN );
+	PreGame.SetGameType( GameTypes.GAME_NETWORK_MULTIPLAYER );
+	if PreGame.SetInternetGame ~= nil then
+		PreGame.SetInternetGame( tPending.Internet );
+	end
+
+	if tPending.Role == SNOWVE_RELOAD_ROLE_HOST then
+		SnowveReload_ClearPending();
+		local sFile = SnowveReload_FindPostAutosave();
+		local tHeader = sFile ~= nil and PreGame.GetFileHeader( sFile ) or nil;
+		if tHeader == nil then
+			Events.FrontEndPopup.CallImmediate( "TXT_KEY_SNOWVE_RELOAD_NO_SAVE" );
+			return;
+		end
+		if tPending.Internet then
+			Matchmaking.InitInternetLobby();
+		else
+			Matchmaking.InitLanLobby();
+		end
+		PreGame.SetLoadFileName( sFile );
+		PreGame.SetWorldSize( GameInfo.Worlds[ tHeader.WorldSize ].ID );
+		local sName = SnowveReload_LobbyName( tPending.Token );
+		local iSlots = PreGame.ReadActiveSlotCountFromSaveGame();
+		if tPending.Internet then
+			Matchmaking.HostInternetGame( sName, iSlots );
+		else
+			Matchmaking.HostLANGame( sName, iSlots );
+		end
+	else
+		-- The pending reload stays: the server browser (Lobby.lua) reads it, joins, then clears it
+		local pLobby = ContextPtr:LookUpControl( "MultiplayerSelectScreen/LobbyScreen" );
+		if pLobby ~= nil then
+			if pLobby:IsHidden() then
+				UIManager:QueuePopup( pLobby, PopupPriority.LobbyScreen );
+			end
+		else
+			UIManager:QueuePopup( Controls.MultiplayerSelectScreen, PopupPriority.MultiplayerSelectScreen );
+		end
+	end
+end
+
+-------------------------------------------------------------------------------
 function OnSystemUpdateUI( type, tag  )
     if( type == SystemUpdateUIType.RestoreUI) then
 		if (tag == "MainMenu") then
 			-- Look for any cached invite
 			UI:CheckForCommandLineInvitation();    		
+
+			-- Snowve: carry on with a Reload from Autosave; an error here must not stop the main menu
+			local bOk, sError = pcall( SnowveReload_Continue );
+			if not bOk then
+				print( "Snowve reload: " .. tostring( sError ) );
+				SnowveReload_ClearPending();
+				Events.FrontEndPopup.CallImmediate( "TXT_KEY_SNOWVE_RELOAD_FAILED" );
+			end
 			
 			if (Network.IsDedicatedServer()) then
 					ResetMultiplayerOptions(); 

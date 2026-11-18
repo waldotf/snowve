@@ -2,9 +2,9 @@
 -- Diplomacy and Advisors Buttons that float out in the screen
 --
 -- Snowve: copy of the BNW file (Assets/DLC/Expansion2/UI/InGame/WorldView/DiploCorner.lua),
--- also used by EUI, which ships only its own DiploCorner.xml. The one change: city spot mark
--- lines (a "{SKP" code, see UI/SnowveSettlePlans.lua) are not shown and do not ding, so
--- placing, removing or syncing a mark leaves no trace in the chat panel.
+-- also used by EUI, which ships only its own DiploCorner.xml. The one change: lines carrying a
+-- Snowve code are not shown and do not ding: "{SKP" (city spot marks before they became game
+-- state, UI/SnowveSettlePlans.lua) and "{SNR" (the host's Reload from Autosave, UI/SnowveReload.lua).
 -------------------------------------------------
 include( "IconSupport" );
 include( "SupportFunctions"  );
@@ -138,8 +138,8 @@ Controls.ChatToggle:RegisterCallback( Mouse.eLClick, OnChatToggle );
 local bFlipper = false;
 function OnChat( fromPlayer, toPlayer, text, eTargetType )
 
-	-- Snowve: city spot marks (UI/SnowveSettlePlans.lua) travel as chat; keep them out of the chat panel
-	if text ~= nil and string.find( text, "{SKP", 1, true ) ~= nil then
+	-- Snowve: codes that travel as chat; keep them out of the chat panel
+	if text ~= nil and ( string.find( text, "{SKP", 1, true ) ~= nil or string.find( text, "{SNR", 1, true ) ~= nil ) then
 		return;
 	end
 

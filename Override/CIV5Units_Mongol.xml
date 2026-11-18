@@ -169,6 +169,61 @@
 			[COLOR_POSITIVE_TEXT]Hotkeys[ENDCOLOR][NEWLINE]Change the keyboard shortcuts for unit actions, builds and screens.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_BUTTON">
+		<Text>
+			Reload from Autosave
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_BUTTON_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Reload from Autosave[ENDCOLOR][NEWLINE]Takes everyone back to the lobby and reloads the game from your newest AutoSave_Post_ save, as a manual reload would. Host only; asks to confirm first.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_TITLE">
+		<Text>
+			Reload from Autosave
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_CONFIRM">
+		<Text>
+			Reload the game from the autosave of turn {1_Turn} ({2_File})?[NEWLINE][NEWLINE]Everyone returns to the main menu. Your game then hosts a lobby with this save, and the other players' games join it. Ready up and launch from the staging room as after a manual reload.[NEWLINE][NEWLINE]Everything played since that save is lost.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_YES">
+		<Text>
+			Reload
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_NO">
+		<Text>
+			Cancel
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_NO_SAVE">
+		<Text>
+			No AutoSave_Post_ save was found among the multiplayer autosaves, so the game can't be reloaded from one.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING_HOST">
+		<Text>
+			Reloading: waiting for the other players to leave...
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING">
+		<Text>
+			{1_Host} is reloading the game from an autosave. Returning to the main menu...
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_NOT_FOUND">
+		<Text>
+			The host's reload lobby didn't show up in the server list. Look for &quot;Snowve reload&quot; in the list and join it.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_FAILED">
+		<Text>
+			The reload couldn't carry on by itself. Host the autosave from Multiplayer > Host Game > Load Game, or join the host's lobby from the server list.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_MAPINFO_OPEN_TT"> 
 		<Text>
 			[COLOR_POSITIVE_TEXT]Map Info[ENDCOLOR][NEWLINE]Strategic resources, luxuries, ideologies and pantheons on this map.
