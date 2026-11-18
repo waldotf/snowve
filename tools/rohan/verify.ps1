@@ -136,8 +136,15 @@ Assert-Fields (Get-Row 'Leader_Traits' "LeaderType='$leader'") @{ TraitType = $t
 Assert-Fields (Get-Row 'Civilization_FreeTechs' "CivilizationType='$civ'") @{ TechType = 'TECH_AGRICULTURE' }
 Assert-Fields $rohan @{ SoundtrackTag = 'ENGLAND'; DefaultPlayerColor = $playerColor }
 
+# Rohan's own art is in Mods/Rohan; the MEC atlases and map are shared with Gondor, Mordor and Isengard in Mods/LotR.
+function Resolve-RohanFile([string]$Name) {
+    foreach ($folder in @('Mods/Rohan', 'Mods/LotR')) {
+        if ($Name -and (Test-Path -LiteralPath "$folder/$Name" -PathType Leaf)) { return "$PWD/$folder/$Name" }
+    }
+    return $null
+}
 function Assert-RohanFile([string]$Name) {
-    Assert-That ($Name -and (Test-Path -LiteralPath "Mods/Rohan/$Name" -PathType Leaf)) "Missing Rohan asset $Name"
+    Assert-That ($null -ne (Resolve-RohanFile $Name)) "Missing Rohan asset $Name"
 }
 
 Assert-RohanFile $rohan.MapImage
@@ -165,15 +172,15 @@ foreach ($texture in $fxs.Asset.Texture) {
 Assert-That (@($fxs.Asset.Texture | Where-Object { $_.file -like 'Rohirrim_*.dds' }).Count -eq 2) 'Missing Rohirrim model textures'
 
 $atlasSizes = @{
-    ROHAN_MEC_ATLAS = @(32, 45, 64, 80, 128, 256)
-    ROHAN_MEC_ALPHA = @(16, 24, 32, 45, 48, 64, 80, 128, 214, 256)
-    ROHAN_MEC_FLAG_ATLAS = @(32)
+    LOTR_MEC_ATLAS = @(32, 45, 64, 80, 128, 256)
+    LOTR_MEC_ALPHA_ATLAS = @(16, 24, 32, 45, 48, 64, 80, 128, 214, 256)
+    LOTR_MEC_UNIT_FLAG_ATLAS = @(32)
 }
 foreach ($atlas in $atlasSizes.Keys) {
     foreach ($size in $atlasSizes[$atlas]) {
         $entry = Get-Row 'IconTextureAtlases' "Atlas='$atlas' and IconSize='$size'"
         Assert-RohanFile $entry.Filename
-        $dds = [IO.File]::ReadAllBytes("$PWD/Mods/Rohan/$($entry.Filename)")
+        $dds = [IO.File]::ReadAllBytes((Resolve-RohanFile $entry.Filename))
         Assert-That ($dds.Length -ge 128 -and [Text.Encoding]::ASCII.GetString($dds, 0, 4) -ceq 'DDS ') "Invalid DDS header for $($entry.Filename)"
         $width = [BitConverter]::ToUInt32($dds, 16)
         $height = [BitConverter]::ToUInt32($dds, 12)
@@ -181,10 +188,10 @@ foreach ($atlas in $atlasSizes.Keys) {
     }
 }
 foreach ($row in @($rohan, $theoden, $rohirrim, $stable, $riders)) {
-    Assert-Fields $row @{ IconAtlas = 'ROHAN_MEC_ATLAS' }
+    Assert-Fields $row @{ IconAtlas = 'LOTR_MEC_ATLAS' }
 }
-Assert-Fields $rohan @{ AlphaIconAtlas = 'ROHAN_MEC_ALPHA' }
-Assert-Fields $rohirrim @{ UnitFlagAtlas = 'ROHAN_MEC_FLAG_ATLAS' }
+Assert-Fields $rohan @{ AlphaIconAtlas = 'LOTR_MEC_ALPHA_ATLAS' }
+Assert-Fields $rohirrim @{ UnitFlagAtlas = 'LOTR_MEC_UNIT_FLAG_ATLAS' }
 
 $tiers = [IO.File]::ReadAllText("$PWD/UI/StagingRoom/SkirmCivTiers.lua")
 $memberships = @([regex]::Matches($tiers, '(?ms)^M\.([SABCDF])\s*=\s*\{([^}]+)\}') |

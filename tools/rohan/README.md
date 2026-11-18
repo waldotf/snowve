@@ -28,8 +28,9 @@ The setup screens and Civilopedia discover the uniques through the unit and
 building class overrides. The existing DLL implements the gameplay effects.
 
 The Rohan art in `Mods/Rohan` comes from Middle Earth Civilizations by Yenyang
-and contributors. The 16-pixel alpha atlas is downsampled from the 32-pixel
-atlas, and the strategic-view texture uses the Rohirrim unit flag. The model
+and contributors; the MEC atlases and map are the shared copies in `Mods/LotR`.
+The 16-pixel alpha atlas (`LotRMECIconAtlasAlpha16.dds`) is downsampled from
+the 32-pixel atlas, and the strategic-view texture uses the Rohirrim unit flag. The model
 from Chuggi's Rohan Units uses the base-game Knight animations, effects and
 shared lighting textures. Mearas Stables use the base game's Stable art define,
 and Rohan uses England's soundtrack with a green and gold player palette.

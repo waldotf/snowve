@@ -1,8 +1,9 @@
 # Lord of the Rings civs: art sources
 
 Source art is archived for Gondor, Rohan, Mordor, Isengard and Easterlings.
-Gondor and Mordor load the shared MEC art from `Mods/LotR/`; Rohan and
-Isengard load their imports from `Mods/Rohan/` and `Mods/Isengard/`.
+All four integrated civs (Gondor, Mordor, Rohan, Isengard) use the shared MEC
+atlases and map in `Mods/LotR/`; their own scenes, Dawn of Man images and
+models are in `Mods/LotR/`, `Mods/Rohan/` and `Mods/Isengard/`.
 
 ## Source
 
@@ -52,7 +53,8 @@ Gondor uses the England soundtrack and Mordor uses Mongolia's.
 The shared files are byte-for-byte copies. Each registered atlas has eight
 columns and eight rows. Cells are zero-based in row-major order. The source
 `MECIconAtlasAlpha16.dds` measures 156 × 156 pixels and has no usable
-16-pixel grid, so the game uses the other alpha sizes.
+16-pixel grid. `LotRMECIconAtlasAlpha16.dds` (128 × 128, uncompressed) is the
+full sheet downsampled for 16-pixel cells, made for the Rohan integration.
 
 | Civilization | Civ portrait and alpha | Leader portrait | Unique portraits | Unit flags |
 | --- | ---: | --- | --- | --- |
@@ -62,9 +64,9 @@ columns and eight rows. Cells are zero-based in row-major order. The source
 | Easterlings | 44 | Khamûl 45 | Halberd 46, Wainrider 47 | Halberd 46, Wainrider 47 |
 | Gondor | 48 | Aragorn 49 | Citadel Guard 50, Ithilien Ranger 51 | Citadel Guard 49, Ithilien Ranger 48 |
 
-When the Rohan integration moves to the shared art, its portrait, alpha and
-flag cells stay the same. Its references can point to these three atlas
-names and `LotRMECMapMiddleEarth.dds`.
+Rohan and Isengard reference these three atlases and `LotRMECMapMiddleEarth.dds`
+directly; their earlier per-civ copies were removed when the branches were
+merged.
 
 ## Civilization and unit files in `Mods/LotR/`
 
@@ -130,8 +132,10 @@ MEC v9 by Yenyang, with Orc models credited to Nomad or What and film stills
 to New Line Cinema. See the [pack's art credits](../../../NATIVE-CIVS-ART-CREDITS.md#isengard)
 and [MEC Special Thanks](mec/MEC%20Special%20Thanks.pdf) for the full contributor list.
 
-The game-facing files below are in `Mods/Isengard/`. The original files are
-archived under `mec/`.
+The game-facing files below are in `Mods/Isengard/`, except the atlases and
+map, which now come from `Mods/LotR/` (the `Isengard_` copies listed here were
+removed when the branches were merged). The original files are archived
+under `mec/`.
 
 | MEC source | Game-facing basename |
 | --- | --- |
