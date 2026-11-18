@@ -20,10 +20,6 @@
 - Argentina moves from S tier to A tier in the lobby's tier list.
 - Soviet Union moves from A tier to S tier in the lobby's tier list.
 
-### Sim City
-
-- Rowboat replaces Cirria as leader, with a blue rowing icon and matching diplomacy screen. The Rocket Scientists icon shows Rowboat in the space helmet too.
-
 ### Unit art
 
 - Terracotta Warrior: new unit icon (a photo of a real terracotta warrior instead of a render of the 3D model) and its own unit flag (a warrior with a halberd) instead of the Longswordsman's.

@@ -1,6 +1,6 @@
 g_PatchNotes = {
  ID = "8.5.3-B4.1", ModVersion = "Malros Mod 8.5.3-B4.1",
- Subtitle = "Maps set up by the mod itself, Piety and Honor tuning, Rowboat leads Sim City",
+ Subtitle = "Maps set up by the mod itself, Piety and Honor tuning, lobby tier changes",
  Sections = {
   { Header = "Maps", Entries = {
    "The mod now copies the Defiance maps into the game's map folder itself when the game starts, so they are listed even when the build was unpacked by hand. If it had to copy them, the main menu reloads once (\"Configuring Game Data\", a few seconds)."
@@ -13,7 +13,6 @@ g_PatchNotes = {
    "Republic, Discipline and Mandate of Heaven are back to their 8.5.3-B3.9 values: Republic +1 [ICON_PRODUCTION] Production in every city, Discipline +4 [ICON_FOOD] Food, [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from Courthouses, Mandate of Heaven +2 [ICON_FOOD] Food from Temples."
   } },
   { Header = "Civilizations and units", Entries = {
-   "[COLOR_YELLOW]Sim City[ENDCOLOR] is now led by Rowboat, with a new leader icon and leader screen.",
    "Lobby tiers: Argentina moves to A tier, Soviet Union to S tier.",
    "[COLOR_YELLOW]Terracotta Warrior[ENDCOLOR]: new unit icon and its own unit flag."
   } }
