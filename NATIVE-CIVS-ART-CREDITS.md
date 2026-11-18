@@ -23,3 +23,8 @@ Rohirrim model and textures from [Rohan Units](https://forums.civfanatics.com/re
 # Gondor and Mordor
 
 Civilization, leader and unit icons, leader fallback images, Dawn of Man images, Middle-earth map and the Gondor Spearman, Gondor Archer, Orc Swordsman and Nazgul models from [Middle Earth Civilizations](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang and contributors (see `MEC Special Thanks.pdf`). [Source notes](tools/civart/lotr/SOURCES.md)
+# Isengard
+
+Civilization art, models and English flavor text from [Middle Earth Civilizations v9](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang. MEC credits Nomad or What for the Orc models and New Line Cinema for imagery from the films. See the [MEC Special Thanks PDF](tools/civart/lotr/mec/MEC%20Special%20Thanks.pdf) and the [Isengard source and asset notes](tools/civart/lotr/SOURCES.md#isengard).
+
+MEC's acknowledgments also name J. R. R. Tolkien, seZereth, S3rgeous, Civitar, Deliverator, danrell, Zwei833, the Lord of the Rings Wiki and Wikipedia contributors, David Day, EA Games, Karen Wynn Fonstad, ndrfn0, vadoalmax, PeaCross and Last Sword. The PDF lists the FFH II, Warhammer and Dragonia II mods and Atlantica Online as sources for Nomad or What's art.
