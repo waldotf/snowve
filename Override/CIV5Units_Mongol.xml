@@ -121863,7 +121863,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_DIPLOMACY_GREAT_PEOPLE"> 
 			<Text>
-				+25% [ICON_GREAT_PEOPLE] Great Person points in all Cities. May build Swedish Arms in a City to spawn a Carolean once per city at Chivalry.
+				+25% [ICON_GREAT_PEOPLE] Great Person points in all Cities. May build Swedish Arms in a City to spawn 2 Caroleans once per city at Chivalry.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_DIPLOMACY_GREAT_PEOPLE_SHORT"> 

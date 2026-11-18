@@ -38337,7 +38337,7 @@
 		<Row> 
 			<BuildingType>BUILDING_LION</BuildingType> 
 			<UnitType>UNIT_MUSKETMAN</UnitType> 
-			<NumUnits>1</NumUnits> 
+			<NumUnits>2</NumUnits> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_HAGIA_SOPHIA</BuildingType> 
@@ -49448,7 +49448,7 @@
 			<TraitType>TRAIT_DIPLOMACY_GREAT_PEOPLE</TraitType>
 			<NeverCapture>true</NeverCapture> 
 			<NukeImmune>true</NukeImmune> 
-			<Cost>165</Cost> 
+			<Cost>248</Cost> 
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<BuildingClass>BUILDINGCLASS_LION</BuildingClass> 

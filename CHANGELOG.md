@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Civilizations
+
+- Sweden – Swedish Arms gives 2 Caroleans (was 1, as its tooltip already said) and costs 248 Production (was 165).
+
 ## 8.5.3-B4.1
 
 ### Maps
