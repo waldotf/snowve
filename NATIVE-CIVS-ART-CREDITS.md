@@ -20,3 +20,6 @@ Civilization, leader and unique-item art adapted from RSJ-87's [Empire Civilisat
 Civilization, leader, unit and building icons, leader fallback image, Dawn of Man image and Middle-earth map from [Middle Earth Civilizations](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang and contributors. The Rohirrim strategic-view symbol is taken from its unit flag. [Source notes](tools/civart/lotr/SOURCES.md)
 
 Rohirrim model and textures from [Rohan Units](https://forums.civfanatics.com/resources/rohan-units.22124/) by Chuggi, converted from Civilization IV and rigged to the Civilization V Knight skeleton. [Conversion notes](tools/civart/lotr/rohirrim/README.md)
+# Gondor and Mordor
+
+Civilization, leader and unit icons, leader fallback images, Dawn of Man images, Middle-earth map and the Gondor Spearman, Gondor Archer, Orc Swordsman and Nazgul models from [Middle Earth Civilizations](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang and contributors (see `MEC Special Thanks.pdf`). [Source notes](tools/civart/lotr/SOURCES.md)

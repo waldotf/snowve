@@ -138,7 +138,8 @@ M.D = {
 	"United Kingdom",
 	"North Korea",
 	"The Empire",
-	"Rohan"
+	"Rohan",
+	"Gondor", "Mordor"
 }
 
 M.F = {
@@ -211,6 +212,7 @@ M.CivTypes = {
 	["Georgia"] = "CIVILIZATION_GEORGIA",
 	["Germany"] = "CIVILIZATION_GERMANY",
 	["Golden Horde"] = "CIVILIZATION_HORDE",
+	["Gondor"] = "CIVILIZATION_MEC_GONDOR",
 	["Goths"] = "CIVILIZATION_GOTH",
 	["Greece"] = "CIVILIZATION_GREECE",
 	["Greenland"] = "CIVILIZATION_SENSHI_GREENLAND",
@@ -248,6 +250,7 @@ M.CivTypes = {
 	["Missouri"] = "CIVILIZATION_SOMISSOURI",
 	["Moldova"] = "CIVILIZATION_MOLDOVA",
 	["Mongolia"] = "CIVILIZATION_MONGOL",
+	["Mordor"] = "CIVILIZATION_MEC_MORDOR",
 	["Moors"] = "CIVILIZATION_MOORS",
 	["Morocco"] = "CIVILIZATION_MOROCCO",
 	["Mysore"] = "CIVILIZATION_MYSORE",

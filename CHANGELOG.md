@@ -20,6 +20,13 @@
 - Greasus leads the Ogre Kingdoms. The Great Hunger gives +1 Food in a city for each of its trade routes to another civilization and doubles Gold from capturing cities and clearing Barbarian encampments.
 - Irongut replaces the Knight and has 22 Strength, 3 Moves and a cost of 165 Production. It needs no Horses and heals 25 HP when it destroys an enemy unit.
 - Maw Pit replaces the Temple and provides +1 Food from worked Cattle and Sheep.
+### Gondor (new civilization)
+
+- Aragorn, tier D. Workers build improvements 25% faster. +50% Production towards Walls and Castles. Citadel Guard (Pikeman, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).
+
+### Mordor (new civilization)
+
+- Sauron, tier D. Land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 13 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras). Can cross Mountains and coast without embarking. Takes 25 HP damage if it ends a turn on a Mountain. Adjacent enemy land units suffer -10% Combat Strength.
 
 ## 8.5.3-B4.1
 
