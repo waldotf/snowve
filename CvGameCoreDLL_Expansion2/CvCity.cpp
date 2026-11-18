@@ -814,6 +814,8 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 		chooseProduction();
 	}
 
+	// Snowve: the team's city spot marks around a new city are done with (UI/SnowveSettlePlans.lua)
+	GC.getGame().ClearSettlePlanMarksNear(getTeam(), getX(), getY());
 }
 
 //	--------------------------------------------------------------------------------

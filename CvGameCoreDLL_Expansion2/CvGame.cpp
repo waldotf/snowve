@@ -70,8 +70,25 @@
 // CvGame Version History
 // Version 1 
 //	 * CvGame save version reset for expansion pack 2.
+// Version 2
+//	 * Snowve city spot marks and arrows (m_aSettlePlanMarks, m_aSettlePlanArrows) after m_iDealsTurnDone.
 //------------------------------------------------------------------------------
-const int g_CurrentCvGameVersion = 1;
+const int g_CurrentCvGameVersion = 2;
+
+// Snowve city spot marks and arrows (UI/SnowveSettlePlans.lua; CvGame::DoSettlePlanMessage). Sent as
+// Network.SendGiftUnit(-1, code), code = payload * SETTLE_PLAN_OPS + op, always >= 0; a plot is its index (y * width + x).
+static const int SETTLE_PLAN_OPS = 8;
+static const int SETTLE_PLAN_OP_SET = 0;			// payload = plot + target * SETTLE_PLAN_PLOT_SPAN
+static const int SETTLE_PLAN_OP_REMOVE = 1;			// payload = plot
+static const int SETTLE_PLAN_OP_CLEAR = 2;			// payload = player: every mark and arrow they set
+static const int SETTLE_PLAN_OP_ARROW_ADD = 3;		// payload = from + to * SETTLE_PLAN_PLOT_SPAN
+static const int SETTLE_PLAN_OP_ARROW_REMOVE = 4;	// payload = from + to * SETTLE_PLAN_PLOT_SPAN
+static const int SETTLE_PLAN_PLOT_SPAN = 16384;		// plots per map at most (a Huge map has 128 * 80 = 10240)
+// The same limits as SnowveSettlePlans.lua's MAX_OWN_MARKS, MAX_OWN_ARROWS, MAX_ARROW_TILES and CITY_CLEAR_DISTANCE
+static const int SETTLE_PLAN_MAX_MARKS = 40;
+static const int SETTLE_PLAN_MAX_ARROWS = 4;
+static const int SETTLE_PLAN_MAX_ARROW_TILES = 6;
+static const int SETTLE_PLAN_CITY_CLEAR_DISTANCE = 2;
 
 #ifdef SNOWVE_SENTRY_MONITORING
 /// True only on the client that should send a WHOLE-GAME report (game start, game over). The DLL runs
@@ -115,6 +132,7 @@ CvGame::CvGame() :
 	, m_iDealsEndAfterTurnOption(-1)
 	, m_iTradeRoutesEndAfterTurnOption(-1)
 	, m_iDealsTurnDone(-1)
+	, m_iSettlePlanVersion(0)
 	, m_bNoHumansPause(false)
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
@@ -1206,6 +1224,13 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iDealsEndAfterTurnOption = -1;
 	m_iTradeRoutesEndAfterTurnOption = -1;
 	m_iDealsTurnDone = -1;
+	m_aSettlePlanMarks.clear();
+	m_aSettlePlanArrows.clear();
+	m_iSettlePlanVersion = 0;
+	for(int iSettlePlanPlayer = 0; iSettlePlanPlayer < MAX_MAJOR_CIVS; iSettlePlanPlayer++)
+	{
+		m_aiSettlePlanMessages[iSettlePlanPlayer] = 0;
+	}
 	m_bNoHumansPause = false;
 
 	CvString strUTF8DatabasePath = gDLL->GetCacheFolderPath();
@@ -10351,6 +10376,36 @@ void CvGame::Read(FDataStream& kStream)
 	kStream >> *m_pGameTrade;
 	kStream >> m_iDealsTurnDone;
 
+	if(uiVersion >= 2)
+	{
+		int iNumMarks = 0;
+		kStream >> iNumMarks;
+		for(int iMark = 0; iMark < iNumMarks; iMark++)
+		{
+			SettlePlanMark kMark;
+			int iSetter = 0;
+			int iTarget = 0;
+			kStream >> kMark.iPlot;
+			kStream >> iSetter;
+			kStream >> iTarget;
+			kMark.eSetter = (PlayerTypes)iSetter;
+			kMark.eTarget = (PlayerTypes)iTarget;
+			m_aSettlePlanMarks.push_back(kMark);
+		}
+		int iNumArrows = 0;
+		kStream >> iNumArrows;
+		for(int iArrow = 0; iArrow < iNumArrows; iArrow++)
+		{
+			SettlePlanArrow kArrow;
+			int iSetter = 0;
+			kStream >> kArrow.iFrom;
+			kStream >> kArrow.iTo;
+			kStream >> iSetter;
+			kArrow.eSetter = (PlayerTypes)iSetter;
+			m_aSettlePlanArrows.push_back(kArrow);
+		}
+	}
+
 	unsigned int lSize = 0;
 	kStream >> lSize;
 	if(lSize > 0)
@@ -10534,6 +10589,24 @@ void CvGame::Write(FDataStream& kStream) const
 	kStream << *m_pGameLeagues;
 	kStream << *m_pGameTrade;
 	kStream << m_iDealsTurnDone;
+
+	// Version 2: Snowve city spot marks and arrows
+	kStream << (int)m_aSettlePlanMarks.size();
+	for(size_t iMark = 0; iMark < m_aSettlePlanMarks.size(); iMark++)
+	{
+		const SettlePlanMark& kMark = m_aSettlePlanMarks[iMark];
+		kStream << kMark.iPlot;
+		kStream << (int)kMark.eSetter;
+		kStream << (int)kMark.eTarget;
+	}
+	kStream << (int)m_aSettlePlanArrows.size();
+	for(size_t iArrow = 0; iArrow < m_aSettlePlanArrows.size(); iArrow++)
+	{
+		const SettlePlanArrow& kArrow = m_aSettlePlanArrows[iArrow];
+		kStream << kArrow.iFrom;
+		kStream << kArrow.iTo;
+		kStream << (int)kArrow.eSetter;
+	}
 
 	//In Version 8, Serialize Saved Game database
 	CvString strPath = gDLL->GetCacheFolderPath();
@@ -11985,6 +12058,219 @@ void CvGame::TriggerArchaeologySiteCreation(bool bCheckInitialized)
 	}
 }
 
+
+//	--------------------------------------------------------------------------------
+/// A change to the city spot marks or arrows from ePlayer (UI/SnowveSettlePlans.lua), applied on every client in the
+/// order the messages arrive, so every client keeps the same marks for every team and saves them with the game. Each
+/// client's UI shows only its own team's (Game.GetSettlePlanMarks / GetSettlePlanArrows). A mark or arrow belongs to
+/// its setter's team; a team has at most one mark per tile and one arrow per pair of tiles. Changes that break the
+/// limits (or name a player of another team) are dropped, but still counted for GetSettlePlanMessagesFrom.
+void CvGame::DoSettlePlanMessage(PlayerTypes ePlayer, int iCode)
+{
+	if(ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS || iCode < 0)
+	{
+		return;
+	}
+	m_aiSettlePlanMessages[ePlayer]++;
+	m_iSettlePlanVersion++;
+	DLLUI->setDirty(GameData_DIRTY_BIT, true);
+
+	const TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
+	const int iOp = iCode % SETTLE_PLAN_OPS;
+	const int iPayload = iCode / SETTLE_PLAN_OPS;
+	const int iPlot = iPayload % SETTLE_PLAN_PLOT_SPAN;
+	const int iSecond = iPayload / SETTLE_PLAN_PLOT_SPAN;	// the target, or the arrow's end
+	CvMap& kMap = GC.getMap();
+	const int iNumPlots = kMap.numPlots();
+	if(iNumPlots > SETTLE_PLAN_PLOT_SPAN)
+	{
+		return;	// plot indices don't fit the code; the Lua sends nothing on such a map
+	}
+
+	if(iOp == SETTLE_PLAN_OP_SET)
+	{
+		const PlayerTypes eTarget = (PlayerTypes)iSecond;
+		if(iPlot >= iNumPlots || eTarget >= MAX_MAJOR_CIVS || GET_PLAYER(eTarget).getTeam() != eTeam)
+		{
+			return;
+		}
+		int iOwnMarks = 0;
+		for(size_t i = 0; i < m_aSettlePlanMarks.size(); i++)
+		{
+			SettlePlanMark& kMark = m_aSettlePlanMarks[i];
+			if(kMark.iPlot == iPlot && GET_PLAYER(kMark.eSetter).getTeam() == eTeam)
+			{
+				// the team's mark on this tile becomes ePlayer's
+				kMark.eSetter = ePlayer;
+				kMark.eTarget = eTarget;
+				return;
+			}
+			if(kMark.eSetter == ePlayer)
+			{
+				iOwnMarks++;
+			}
+		}
+		if(iOwnMarks < SETTLE_PLAN_MAX_MARKS)
+		{
+			SettlePlanMark kMark;
+			kMark.iPlot = iPlot;
+			kMark.eSetter = ePlayer;
+			kMark.eTarget = eTarget;
+			m_aSettlePlanMarks.push_back(kMark);
+		}
+	}
+	else if(iOp == SETTLE_PLAN_OP_REMOVE)
+	{
+		for(size_t i = 0; i < m_aSettlePlanMarks.size(); )
+		{
+			if(m_aSettlePlanMarks[i].iPlot == iPlot && GET_PLAYER(m_aSettlePlanMarks[i].eSetter).getTeam() == eTeam)
+			{
+				m_aSettlePlanMarks.erase(m_aSettlePlanMarks.begin() + i);
+			}
+			else
+			{
+				i++;
+			}
+		}
+	}
+	else if(iOp == SETTLE_PLAN_OP_CLEAR)
+	{
+		const PlayerTypes eCleared = (PlayerTypes)iPayload;
+		if(eCleared >= MAX_MAJOR_CIVS || GET_PLAYER(eCleared).getTeam() != eTeam)
+		{
+			return;
+		}
+		for(size_t i = 0; i < m_aSettlePlanMarks.size(); )
+		{
+			if(m_aSettlePlanMarks[i].eSetter == eCleared)
+			{
+				m_aSettlePlanMarks.erase(m_aSettlePlanMarks.begin() + i);
+			}
+			else
+			{
+				i++;
+			}
+		}
+		for(size_t i = 0; i < m_aSettlePlanArrows.size(); )
+		{
+			if(m_aSettlePlanArrows[i].eSetter == eCleared)
+			{
+				m_aSettlePlanArrows.erase(m_aSettlePlanArrows.begin() + i);
+			}
+			else
+			{
+				i++;
+			}
+		}
+	}
+	else if(iOp == SETTLE_PLAN_OP_ARROW_ADD)
+	{
+		const int iTo = iSecond;
+		if(iPlot >= iNumPlots || iTo >= iNumPlots || iPlot == iTo)
+		{
+			return;
+		}
+		CvPlot* pFrom = kMap.plotByIndexUnchecked(iPlot);
+		CvPlot* pTo = kMap.plotByIndexUnchecked(iTo);
+		if(plotDistance(pFrom->getX(), pFrom->getY(), pTo->getX(), pTo->getY()) > SETTLE_PLAN_MAX_ARROW_TILES)
+		{
+			return;
+		}
+		int iOwnArrows = 0;
+		for(size_t i = 0; i < m_aSettlePlanArrows.size(); i++)
+		{
+			const SettlePlanArrow& kArrow = m_aSettlePlanArrows[i];
+			if(kArrow.iFrom == iPlot && kArrow.iTo == iTo && GET_PLAYER(kArrow.eSetter).getTeam() == eTeam)
+			{
+				return;	// the team has this arrow already
+			}
+			if(kArrow.eSetter == ePlayer)
+			{
+				iOwnArrows++;
+			}
+		}
+		if(iOwnArrows < SETTLE_PLAN_MAX_ARROWS)
+		{
+			SettlePlanArrow kArrow;
+			kArrow.iFrom = iPlot;
+			kArrow.iTo = iTo;
+			kArrow.eSetter = ePlayer;
+			m_aSettlePlanArrows.push_back(kArrow);
+		}
+	}
+	else if(iOp == SETTLE_PLAN_OP_ARROW_REMOVE)
+	{
+		const int iTo = iSecond;
+		for(size_t i = 0; i < m_aSettlePlanArrows.size(); )
+		{
+			const SettlePlanArrow& kArrow = m_aSettlePlanArrows[i];
+			if(kArrow.iFrom == iPlot && kArrow.iTo == iTo && GET_PLAYER(kArrow.eSetter).getTeam() == eTeam)
+			{
+				m_aSettlePlanArrows.erase(m_aSettlePlanArrows.begin() + i);
+			}
+			else
+			{
+				i++;
+			}
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// A city of eTeam's was founded or taken on iX, iY (CvCity::init): the team's marks within
+/// SETTLE_PLAN_CITY_CLEAR_DISTANCE are done with. On every client, like the city.
+void CvGame::ClearSettlePlanMarksNear(TeamTypes eTeam, int iX, int iY)
+{
+	CvMap& kMap = GC.getMap();
+	bool bChanged = false;
+	for(size_t i = 0; i < m_aSettlePlanMarks.size(); )
+	{
+		const SettlePlanMark& kMark = m_aSettlePlanMarks[i];
+		CvPlot* pPlot = kMap.plotByIndex(kMark.iPlot);
+		if(pPlot != NULL && GET_PLAYER(kMark.eSetter).getTeam() == eTeam &&
+			plotDistance(iX, iY, pPlot->getX(), pPlot->getY()) <= SETTLE_PLAN_CITY_CLEAR_DISTANCE)
+		{
+			m_aSettlePlanMarks.erase(m_aSettlePlanMarks.begin() + i);
+			bChanged = true;
+		}
+		else
+		{
+			i++;
+		}
+	}
+	if(bChanged)
+	{
+		m_iSettlePlanVersion++;
+		DLLUI->setDirty(GameData_DIRTY_BIT, true);
+	}
+}
+
+//	--------------------------------------------------------------------------------
+const std::vector<CvGame::SettlePlanMark>& CvGame::GetSettlePlanMarks() const
+{
+	return m_aSettlePlanMarks;
+}
+
+//	--------------------------------------------------------------------------------
+const std::vector<CvGame::SettlePlanArrow>& CvGame::GetSettlePlanArrows() const
+{
+	return m_aSettlePlanArrows;
+}
+
+//	--------------------------------------------------------------------------------
+/// Bumped on every change to the marks or arrows; not saved (0 after a load)
+int CvGame::GetSettlePlanVersion() const
+{
+	return m_iSettlePlanVersion;
+}
+
+//	--------------------------------------------------------------------------------
+/// How many of ePlayer's mark messages this client has applied since the game was loaded: the sender's UI waits
+/// for its own to come back before redrawing from the game's marks, so a quick run of presses doesn't flicker
+int CvGame::GetSettlePlanMessagesFrom(PlayerTypes ePlayer) const
+{
+	return (ePlayer >= 0 && ePlayer < MAX_MAJOR_CIVS) ? m_aiSettlePlanMessages[ePlayer] : 0;
+}
 
 //	--------------------------------------------------------------------------------
 int CalculateDigSiteWeight(int iIndex, FFastVector<CvArchaeologyData, true, c_eCiv5GameplayDLL, 0>& inputData, FFastVector<CvArchaeologyData, true, c_eCiv5GameplayDLL, 0>& chosenDigSites)
