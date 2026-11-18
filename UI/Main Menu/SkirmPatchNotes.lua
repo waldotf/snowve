@@ -56,10 +56,10 @@ g_MalrosChanges = {
    "Jaeger +20% [ICON_STRENGTH] Combat Strength when defending. Swiss Guard starts with Medic I and II. Percival has Medic I to III. Reisl\195\164ufer earns [ICON_GOLD] Gold equal to twice the strength of defeated enemies. Pracinha +20% outside friendly territory. Mehal Sefari +30% near the [ICON_CAPITAL] Capital. Sissi pillages without spending Movement."
   } },
   { Header = "Social policies", Entries = {
-   "[COLOR_YELLOW]Tradition[ENDCOLOR]: finisher +25% Growth in every city. Aristocracy +25% [ICON_PRODUCTION] Production towards World Wonders as well. Legalism +1 [ICON_CITIZEN] Population in your 2nd and 3rd city.",
-   "[COLOR_YELLOW]Liberty[ENDCOLOR]: Republic +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production in every city. Finisher +15% [ICON_PRODUCTION] Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.",
-   "[COLOR_YELLOW]Honor[ENDCOLOR]: Discipline +1 [ICON_PRODUCTION] Production from Barracks, Courthouses built twice as fast. Finisher +50% [ICON_PRODUCTION] Production towards Armories.",
-   "[COLOR_YELLOW]Piety[ENDCOLOR]: Mandate of Heaven +1 [ICON_FOOD] Food from Shrines and Temples.",
+   "[COLOR_YELLOW]Tradition[ENDCOLOR]: finisher +25% Growth in every city. Legalism +1 [ICON_CITIZEN] Population in your 2nd and 3rd city.",
+   "[COLOR_YELLOW]Liberty[ENDCOLOR]: finisher +15% [ICON_PRODUCTION] Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.",
+   "[COLOR_YELLOW]Honor[ENDCOLOR]: Professional Army: newly trained and purchased land units earn 50% more Great General points from combat. Finisher +50% [ICON_PRODUCTION] Production towards Armories.",
+   "[COLOR_YELLOW]Piety[ENDCOLOR]: opener +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital, no [ICON_PRODUCTION] Production. Mandate of Heaven +1 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food from Temples. Reformation +1 of all yields from the Grand Temple.",
    "[COLOR_YELLOW]Commerce[ENDCOLOR]: finisher +2 [ICON_GOLD] Gold and +2 [ICON_RESEARCH] Science from Markets, +5 each from Banks and Stock Exchanges, no Gold-to-Science conversion. Workers bought with [ICON_GOLD] Gold cost 70% less. Mercantilism does not speed up Great Merchants.",
    "[COLOR_YELLOW]Art of War[ENDCOLOR]: Epic Training +8 XP per Great Work in the city. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military [ICON_PRODUCTION] Production in its city.",
    "[COLOR_YELLOW]Feudalism[ENDCOLOR]: Landed Knights +15% [ICON_PRODUCTION] Production towards Mounted and Armored units. Affinity: Mounted and Armored units earn 50% more XP.",
@@ -71,7 +71,7 @@ g_MalrosChanges = {
    "[ICON_PEACE] Faith costs (Quick): Mosque, Gurdwara, Cathedral, Art/Music/Drama House 80, Shinsen 50, Yeshiva 200.",
    "Monasteries +2 [ICON_GOLD] Gold, +1 [ICON_GOLD] Gold per Luxury the city works. Stupas +2 [ICON_FOOD] Food, +2 [ICON_HAPPINESS_1] Happiness. Feed the World: Temples +3 [ICON_FOOD] Food. Zakat: +12 [ICON_GOLD] Gold from the Palace.",
    "Zodiac: Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills +1 [ICON_PEACE] Faith, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food.",
-   "World Church: +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold per 3 followers in foreign cities. Kotel: +6 [ICON_HAPPINESS_1] Happiness. Hawk's Spirit: Aqueducts +3 [ICON_GOLD] Gold, +3 [ICON_FOOD] Food."
+   "World Church: +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold per 3 followers in foreign cities. Kotel: +6 [ICON_HAPPINESS_1] Happiness. Hawk's Spirit: Aqueducts +3 [ICON_GOLD] Gold, +3 [ICON_FOOD] Food. Divine Inspiration: +2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders."
   } },
   { Header = "Units, buildings and wonders", Entries = {
    "Archers cannot take Targeting. Siege units cannot take Range or Logistics.",

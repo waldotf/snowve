@@ -35,10 +35,10 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 
 ## Social policies
 
-- **Tradition**: finisher +25% Growth in every city. Aristocracy +25% Production towards World Wonders as well. Legalism +1 Population in your 2nd and 3rd city.
-- **Liberty**: Republic +1 Food and +1 Production in every city. Finisher +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.
-- **Honor**: Discipline +1 Production from Barracks, Courthouses built twice as fast. Finisher +50% Production towards Armories.
-- **Piety**: Mandate of Heaven +1 Food from Shrines and Temples.
+- **Tradition**: finisher +25% Growth in every city. Legalism +1 Population in your 2nd and 3rd city.
+- **Liberty**: finisher +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.
+- **Honor**: Professional Army: newly trained and purchased land units earn 50% more Great General points from combat. Finisher +50% Production towards Armories.
+- **Piety**: opener +1 Culture and +1 Faith in the Capital, no Production. Mandate of Heaven +1 Food from Shrines, +2 Food from Temples. Reformation +1 of all yields from the Grand Temple.
 - **Commerce**: finisher +2 Gold and +2 Science from Markets, +5 Gold and +5 Science from Banks and Stock Exchanges, no Gold-to-Science conversion. Workers bought with Gold cost 70% less. Mercantilism does not speed up Great Merchants.
 - **Art of War**: Epic Training +8 XP per Great Work in the city. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military Production in its city.
 - **Feudalism**: Landed Knights +15% Production towards Mounted and Armored units. Affinity: Mounted and Armored units earn 50% more XP.
@@ -58,6 +58,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **World Church**: +1 Culture and +1 Gold per 3 followers in foreign cities.
 - **Kotel**: +6 Happiness.
 - **Hawk's Spirit**: Aqueducts +3 Gold, +3 Food.
+- **Divine Inspiration**: +2 Faith and +1 Culture from National and World Wonders.
 
 ## Units, buildings and wonders
 
