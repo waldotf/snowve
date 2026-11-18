@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mod id="7ef92a6b-b489-4f47-b8c5-8e3386809442" version="2">
+  <Properties>
+    <Name>Empire Civilisation</Name>
+    <Stability>Beta</Stability>
+    <Teaser>Adds the Empire, led by Emperor Karl Franz, as a playable civilisation.</Teaser>
+    <Description>Adds the Empire, led by Emperor Karl Franz, as a playable civilisation.
+
+
+// SUMMARY
+
+UA: Sigmar's Heirs: units get 33% more combat strength in Golden Ages (to reflect the Empire's ability to find deep reserves of resilience in times of dire need, e.g. apocalypses) and a free Great General after discovering Iron Working (to represent the coming of Sigmar). 
+
+UU: Warrior Priest: Warrior Priests are now a Swordsman replacement who generate Faith from kills and can spread religion, but only once and very weakly, and doing so removes them from play.  This prevents Empire spamming WPs to dominate a religious war.
+
+UU: Steam Tank: replaces Cavalry, requires Coal.  Steam Tanks are armour, not mounted, units and are stronger but much more expensive than Cavalry.  Might draw your resources away from Factory-building, so you have a choice to make in the early Industrial Era.
+
+UU: Greatsword: slightly stronger and more expensive than Longswordsmen.
+
+
+// DISCUSSION
+
+The Empire's ability to build a strong religion enables many strategies, but for the military-minded, many cool synergies can be found with their UA.  Rushing to Chichen Itza and/or storing Great Artists can make you very dangerous, both in driving toward a Domination victory or fighting defensive wars as you turtle toward any other victory type.  With easy happiness and military boosts available from ideologies, it takes little imagination to see that Empire are a strong late-game Domination civ, but depending on how you configure your religion, you can shoot for most victory types.  This, I think, reflects the versatility of the Empire in the original tabletop game.
+
+The Empire is the largest human realm in the Old World, and Games Workshop's poster-boy for the "good" armies in Warhammer.  They're mercantile, pluralistic and outward-looking, and high achievers in magic, engineering and the hard sciences.
+
+As an AI, Karl Franz is a bro.  He’s among the friendliest of the Warhammer civs I've made (though everything's relative; he’s certainly no Gandhi), the fairest in trade, and quite loyal.  His biases are all reasonably balanced though, so he’s not above a backstab if he senses weakness.  He likes to befriend and protect city states and will try to run the World Congress – a fair representation of Karl Franz’s diplomatic skills and status as de facto leader of the free world.  He’s almost as expansionist as Archaon, and so tends to covet your land.
+
+He’ll build gold and trade lots, in keeping with the Empire's entrepreneurial spirit, and will go for a diplomatic victory first and science victory second (though his science infrastructure is usually worse than his economic infrastructure).  He likes religion, but not quite as much as Louen, and will rarely contest you in cultural warfare. He should be easy to befriend as long as you’re not a vulnerable target in the way of his growth or a rival for his city states.
+
+
+// ACKNOWLEDGEMENTS AND DISCLAIMER
+
+Special thanks to zwei833 for his excellent Landsknecht/Doppelsoldner model, which makes so good a Greatsword that I had to add a third unit.
+
+Art work sources include various free wallpaper sites and Games Workshop artists Karl Kopinski, Daarken and Adrian Smith; The written content within this mod is a paraphrase of, or extrapolated from, the background writing to the Empire army of Games Workshop's Warhammer Fantasy universe, as found in the associated rulebooks.  
+
+All external art assets have been edited, and no profit is being sought for this mod, whether through donations or otherwise.  This mod is based upon the universe of the Warhammer Fantasy Battles tabletop wargame, wholly owned by Games Workshop.  Warhammer and all related names are tm and (c) Games Workshop.
+
+//
+
+I can only do so much playtesting, so feel free to share your experiences for future tweaks and updates.  Hope you enjoy it!</Description>
+    <Authors>Richard "RSJ" Scott-Jones</Authors>
+    <SpecialThanks>Games Workshop, zwei833</SpecialThanks>
+    <HideSetupGame>0</HideSetupGame>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <MinCompatibleSaveVersion>0</MinCompatibleSaveVersion>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>1</SupportsMultiplayer>
+    <SupportsHotSeat>1</SupportsHotSeat>
+    <SupportsMac>1</SupportsMac>
+    <ReloadAudioSystem>1</ReloadAudioSystem>
+    <ReloadLandmarkSystem>0</ReloadLandmarkSystem>
+    <ReloadStrategicViewSystem>1</ReloadStrategicViewSystem>
+    <ReloadUnitSystem>1</ReloadUnitSystem>
+  </Properties>
+  <Dependencies>
+    <Dlc id="0E3751A1-F840-4e1b-9706-519BF484E59D" minversion="0" maxversion="999" />
+  </Dependencies>
+  <References />
+  <Blocks />
+  <Files>
+    <File md5="A7464720F7E0855661C00003EFE14A10" import="1">Art/BearWarrior.dds</File>
+    <File md5="45AD8F6A07A69A193BCC95A5C2393BD2" import="1">Art/BearWarrior.fbx</File>
+    <File md5="6275A9E4EEDB18C17252A507FC5602E1" import="1">Art/BearWarrior.fxsxml</File>
+    <File md5="0A78B94DD5B0A1FACA0B916FAB0BA70D" import="1">Art/BearWarrior.gr2</File>
+    <File md5="51B68770A80E2C3CAA2E51D684B61858" import="1">Art/BearWarrior_sref.dds</File>
+    <File md5="F7F6A7C7832E8130B2311A6DC641251C" import="1">Art/DBaro2nClay_gloss.dds</File>
+    <File md5="9A5E69D7340765F000790541CC6755AD" import="1">Art/DBaronClay.dds</File>
+    <File md5="98A2A197CAA34CB3CE1DF7828773CE1F" import="1">Art/DBaronClay_2.dds</File>
+    <File md5="3968FCCC56CD25DDDF439A02CD22E7BA" import="1">Art/dopp_a.fxsxml</File>
+    <File md5="0FA11A8C3578CC56B0332F96FB1533E5" import="1">Art/dopp_a.gr2</File>
+    <File md5="DCFC4E0E078AC21B62D76A75353E139C" import="1">Art/dopp_b.fxsxml</File>
+    <File md5="F2B945203EC6C485339E934C15662A37" import="1">Art/dopp_b.gr2</File>
+    <File md5="795EA89ED11C270DC95A78A63D2A78BA" import="1">Art/EmpireAlpha48.dds</File>
+    <File md5="8E0F31DB44CC0579115A8B3ACBB2F56D" import="1">Art/EmpireAlphaAtlas128.dds</File>
+    <File md5="A713577B813039A228BF3E0337ED1B83" import="1">Art/EmpireAlphaAtlas16.dds</File>
+    <File md5="4B43D70342F0993C0F4F6DE310AF8A4B" import="1">Art/EmpireAlphaAtlas24.dds</File>
+    <File md5="7663CFDAC06AE11F2289F7F286169F40" import="1">Art/EmpireAlphaAtlas32.dds</File>
+    <File md5="EF244244154374A37276A8C70B045606" import="1">Art/EmpireAlphaAtlas45.dds</File>
+    <File md5="DE17BAF48A0C50A2BE9789E6E50BD9FA" import="1">Art/EmpireAlphaAtlas64.dds</File>
+    <File md5="3CB45FF58A5743F288C177158E08550A" import="1">Art/EmpireAtlas128.dds</File>
+    <File md5="C4EC538DA52B4D33D426E483D94A3AE5" import="1">Art/EmpireAtlas214.dds</File>
+    <File md5="EB700908AE04ADAF40CC69DBDD4CCCFA" import="1">Art/EmpireAtlas256.dds</File>
+    <File md5="AB93F3052F6A29F90F08F79387E5EFDB" import="1">Art/EmpireAtlas32.dds</File>
+    <File md5="A7848793A3A2460144504F582450E9B7" import="1">Art/EmpireAtlas45.dds</File>
+    <File md5="3772235B555BE35DF1A5A93DDFBA4F56" import="1">Art/EmpireAtlas64.dds</File>
+    <File md5="3D4103141A342800F9827D36C978D269" import="1">Art/EmpireAtlas80.dds</File>
+    <File md5="E52E6D32615BE17E7EFDFD14700369F6" import="1">Art/Empire_Map.dds</File>
+    <File md5="67C7BD09913747D32FC9DC945EAA5000" import="1">Art/GreatswordAlphaAtlas32.dds</File>
+    <File md5="2834C7821C8C1692471D16F28D8D63CD" import="1">Art/GreatswordAtlas128.dds</File>
+    <File md5="AAFA94FB25CB7DFA045D1592892633C2" import="1">Art/GreatswordAtlas256.dds</File>
+    <File md5="82CBB6FAFEB7090BA9CF47852CD36482" import="1">Art/GreatswordAtlas45.dds</File>
+    <File md5="08B574DE407C5C182DCF8540C1A9D42A" import="1">Art/GreatswordAtlas64.dds</File>
+    <File md5="A397AA593A0F9BB2A311AA00C5F89716" import="1">Art/GreatswordAtlas80.dds</File>
+    <File md5="5C775F5BB06D98F046930ECE982C2E56" import="1">Art/KarlFranzAtlas128.dds</File>
+    <File md5="EBC808F88BFFB359714D9A13444EAD7B" import="1">Art/KarlFranzAtlas256.dds</File>
+    <File md5="879468AB035C87DD6DDCB381E4CA8E18" import="1">Art/KarlFranzAtlas45.dds</File>
+    <File md5="8D414A4FF52BA738F3569F93DB95D661" import="1">Art/KarlFranzAtlas64.dds</File>
+    <File md5="8B68341E7DCF8E46FC9EF497CD62670E" import="1">Art/KarlFranz_DOM.dds</File>
+    <File md5="6DBE1278C51AB5FEA4CCF196DCF84EB4" import="1">Art/KarlFranz_Scene.dds</File>
+    <File md5="21CBF802F43E49F472A711EC243D0DE6" import="1">Art/l-b5.blend</File>
+    <File md5="91613FA458A4331FF29AA414E65F4AF7" import="1">Art/l6.blend</File>
+    <File md5="7E757C5335C8A3FBF442B564101B6062" import="1">Art/u_german_landsknecht_a_diff.dds</File>
+    <File md5="1DC029A536B20446BC3CDB287B49D729" import="1">Art/u_german_landsknecht_a_sref.dds</File>
+    <File md5="7F8CBB3781E050BD44F9978ED58810C6" import="1">Art/u_german_landsknecht_b_diff.dds</File>
+    <File md5="2E66FAF173410C9A619E9084ED98A226" import="1">Art/u_german_landsknecht_b_sref.dds</File>
+    <File md5="E83A93E01D63D7C1E5406630B758B22E" import="1">Art/WarriorPriestAlphaAtlas32.dds</File>
+    <File md5="F346857DD9BF26C2A5C7EFCD50B0C5E9" import="1">Art/WarriorPriestAtlas128.dds</File>
+    <File md5="E851BBC63F5023924A97EBDC9E5F3E95" import="1">Art/WarriorPriestAtlas256.dds</File>
+    <File md5="28B69BC945B4E62433961AB5C9631ADF" import="1">Art/WarriorPriestAtlas45.dds</File>
+    <File md5="D2C76854E870F7E62FCA7BD8C8006145" import="1">Art/WarriorPriestAtlas64.dds</File>
+    <File md5="00401C4C131E6B9C02A3EBD3CF66AE6E" import="1">Art/WarriorPriestAtlas80.dds</File>
+    <File md5="9D00643989EF468C38810B6020B5F436" import="1">XML/Civilisations/Civ_Empire.xml</File>
+    <File md5="F2A0DE4669B050C1EB3B8835361343D7" import="1">XML/Civilisations/Trait.xml</File>
+    <File md5="A5F840DC4AA6B748C319956632A7EE5E" import="1">XML/Leaders/Civ5Leader_KarlFranz.xml</File>
+    <File md5="A2BA07D1ABD529B16DD750A198FB865D" import="1">XML/Leaders/KarlFranz_Diplomacy.xml</File>
+    <File md5="CABAC43FDF6CA7DCBCDC2B8D5F60AF49" import="1">XML/Leaders/KarlFranz_Scene.xml</File>
+    <File md5="59DC4B82BCE59070989630F8C43BD50D" import="1">XML/Units/Civ5Units.xml</File>
+    <File md5="465C4DC6178E89B4FDBB30879C520067" import="0">XML/Units/EmpirePeople.xml</File>
+    <File md5="939A3CBE353AF34B1F22AA3EEC1174FC" import="0">XML/Units/EmpirePeopleText.xml</File>
+    <File md5="2FEB105D2273A995183CC88498A1FF96" import="1">XML/Units/GreatswordArtDefines.xml</File>
+    <File md5="199B061F937F8D4C8D3EB032ED6229D7" import="1">XML/Units/WarriorPriestArtDefines.xml</File>
+  </Files>
+  <Actions>
+    <OnModActivated>
+      <UpdateDatabase>XML/Civilisations/Civ_Empire.xml</UpdateDatabase>
+      <UpdateDatabase>XML/Civilisations/Trait.xml</UpdateDatabase>
+      <UpdateDatabase>XML/Leaders/Civ5Leader_KarlFranz.xml</UpdateDatabase>
+      <UpdateDatabase>XML/Leaders/KarlFranz_Diplomacy.xml</UpdateDatabase>
+      <UpdateDatabase>XML/Units/Civ5Units.xml</UpdateDatabase>
+      <UpdateDatabase>XML/Units/GreatswordArtDefines.xml</UpdateDatabase>
+      <UpdateDatabase>XML/Units/WarriorPriestArtDefines.xml</UpdateDatabase>
+    </OnModActivated>
+  </Actions>
+</Mod>

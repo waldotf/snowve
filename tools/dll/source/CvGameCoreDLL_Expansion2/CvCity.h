@@ -759,6 +759,9 @@ public:
 	int GetTraitYieldChangeFromNonCapitalPassingTradeRoutes(YieldTypes eIndex) const;
 #endif
 
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	int GetTraitYieldChangeFromForeignTradeRoutes(YieldTypes eIndex) const;
+#endif
 	int GetBaseYieldRateFromReligion(YieldTypes eIndex) const;
 	void ChangeBaseYieldRateFromReligion(YieldTypes eIndex, int iChange);
 

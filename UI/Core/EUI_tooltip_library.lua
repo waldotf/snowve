@@ -1628,6 +1628,9 @@ local function GetYieldTooltip( city, yieldID, baseYield, totalYield, yieldIconS
 		traitYield = traitYield + city:GetTraitYieldChangeFromNonCapitalPassingTradeRoutes( yieldID )
 	end
 	tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_TRAITS", traitYield, yieldIconString )
+	if city.GetTraitYieldChangeFromForeignTradeRoutes then
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_FOREIGN_TRADE_ROUTES_TRAIT", city:GetTraitYieldChangeFromForeignTradeRoutes( yieldID ), yieldIconString )
+	end
 
 	if civBE_mode then
 		-- Yield from Production Processes
@@ -1943,6 +1946,9 @@ local function GetCultureTooltip( city )
 
 	-- Culture from Traits
 	tips:insertLocalizedBulletIfNonZero( "TXT_KEY_CULTURE_FROM_TRAITS", cultureFromTraits )
+	if city.GetTraitYieldChangeFromForeignTradeRoutes then
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_FOREIGN_TRADE_ROUTES_TRAIT", city:GetTraitYieldChangeFromForeignTradeRoutes( YieldTypes.YIELD_CULTURE ), "[ICON_CULTURE]" )
+	end
 	-- Base Total
 	if baseCulturePerTurn ~= culturePerTurn then
 		tips:insert( "----------------" )
@@ -2066,6 +2072,9 @@ local function GetFaithTooltip( city )
 
 		-- Faith from Traits
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_FAITH_FROM_TRAITS", city:GetFaithPerTurnFromTraits() )
+		if city.GetTraitYieldChangeFromForeignTradeRoutes then
+			tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_FOREIGN_TRADE_ROUTES_TRAIT", city:GetTraitYieldChangeFromForeignTradeRoutes( YieldTypes.YIELD_FAITH ), "[ICON_PEACE]" )
+		end
 
 		-- Faith from Terrain
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_FAITH_FROM_TERRAIN", city:GetBaseYieldRateFromTerrain( YieldTypes.YIELD_FAITH ) )

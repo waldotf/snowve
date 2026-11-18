@@ -211,6 +211,10 @@ public:
 	bool IsUnitIDUsed (int iUnitID);
 #endif
 
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	int GetNumOutgoingForeignTradeRoutesFromCity(const CvCity& kCity) const;
+#endif
+
 	static CvCity* GetOriginCity(const TradeConnection& kTradeConnection);
 	static CvCity* GetDestCity(const TradeConnection& kTradeConnection);
 

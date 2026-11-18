@@ -10623,6 +10623,9 @@ int CvCity::GetBaseJONSCulturePerTurn() const
 	iCulturePerTurn += GetBaseYieldRateFromTerrain(YIELD_CULTURE);
 	iCulturePerTurn += GetJONSCulturePerTurnFromTraits();
 	iCulturePerTurn += GetJONSCulturePerTurnFromReligion();
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	iCulturePerTurn += GetTraitYieldChangeFromForeignTradeRoutes(YIELD_CULTURE);
+#endif
 	iCulturePerTurn += GetJONSCulturePerTurnFromLeagues();
 #if defined(SKIRM_MOROCCO) || defined(SKIRM_CULTURE_INTERNAL_TRADE_ROUTE)
 	iCulturePerTurn += GET_PLAYER(m_eOwner).GetTrade()->GetTradeValuesAtCityTimes100(this, YIELD_CULTURE) / 100;
@@ -10782,6 +10785,9 @@ int CvCity::GetFaithPerTurn() const
 	iFaith += GetBaseYieldRateFromTerrain(YIELD_FAITH);
 	iFaith += GetFaithPerTurnFromPolicies();
 	iFaith += GetFaithPerTurnFromTraits();
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	iFaith += GetTraitYieldChangeFromForeignTradeRoutes(YIELD_FAITH);
+#endif
 	iFaith += GetFaithPerTurnFromReligion();
 #ifdef SKIRM_BELIEF_FAITH_PER_INCOMING_TRADE_ROUTE
 	iFaith += GET_PLAYER(m_eOwner).GetTrade()->GetTradeValuesAtCityTimes100(this, YIELD_FAITH) / 100;
@@ -13552,6 +13558,29 @@ int CvCity::getYieldRateTimes100(YieldTypes eIndex, bool bIgnoreTrade) const
 }
 
 
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+//	--------------------------------------------------------------------------------
+int CvCity::GetTraitYieldChangeFromForeignTradeRoutes(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	const PlayerTypes eOwner = getOwner();
+	if (eOwner < 0 || eOwner >= MAX_PLAYERS || eIndex < 0 || eIndex >= NUM_YIELD_TYPES)
+	{
+		return 0;
+	}
+
+	const CvPlayerTraits* pTraits = GET_PLAYER(eOwner).GetPlayerTraits();
+	const int iYieldPerRoute = pTraits ? pTraits->GetCityYieldChangePerForeignTradeRoute(eIndex) : 0;
+	if (iYieldPerRoute == 0)
+	{
+		return 0;
+	}
+
+	const CvGameTrade* pTrade = GC.getGame().GetGameTrade();
+	return pTrade ? iYieldPerRoute * pTrade->GetNumOutgoingForeignTradeRoutesFromCity(*this) : 0;
+}
+#endif
+
 //	--------------------------------------------------------------------------------
 int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 {
@@ -13568,6 +13597,9 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 	iValue += GetBaseYieldRateFromTraits(eIndex);
 #endif
 	iValue += GetBaseYieldRateFromReligion(eIndex);
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	iValue += GetTraitYieldChangeFromForeignTradeRoutes(eIndex);
+#endif
 	iValue += GetBaseYieldRateFromGreatWorks(eIndex); // NQMP GJS - Artistic Genius fix to add science to Great Works
 #ifdef SKIRM_TRADITION
 	iValue += GetBaseYieldRateFromPolicies(eIndex);

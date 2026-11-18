@@ -69,7 +69,13 @@ TYPE_LIKE_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+$")
 # legitimately have "template" in its name.
 # (The one such file, No Quitters' xml_localization_template.xml, was deleted with the rest
 # of Mods/' unloaded gameplay data; the set is kept for the next one.)
-EXCLUDED_RELATIVE_PATHS = set()
+# Workshop source files use their own mod schemas. They are retained for
+# provenance, outside the installed pack. The imported rows in Override/ are
+# still checked against the pack schema.
+EXCLUDED_RELATIVE_PATHS = {
+    os.path.normpath("tools/civart/warhammer/workshop/ogres/XML/Buildings/Civ5Buildings.xml"),
+    os.path.normpath("tools/civart/warhammer/workshop/ogres/XML/Improvements/Civ5Improvements.xml"),
+}
 
 
 # ---------------------------------------------------------------------------
@@ -533,7 +539,7 @@ def check_misplaced_rows(files, ctx):
                 ))
     return issues
 
-
+
 
 def check_duplicate_ids(files, ctx):
     """Two rows of a table ending up with the same ID make SQLite refuse the
@@ -858,7 +864,7 @@ def main(argv):
         if missing:
             print("error: file(s) not found: %s" % ", ".join(missing), file=sys.stderr)
             return 2
-        target_files = explicit
+        target_files = [p for p in explicit if not is_excluded(p)]
     elif target_files is None:
         target_files = find_all_xml_files()
 

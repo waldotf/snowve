@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 9/10/2014 4:13:10 PM -->
+<GameData>
+	<Diplomacy_Responses>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_FIRST_GREETING</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_FIRSTGREETING_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_GREETING</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_GREETING_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_DEFEATED</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_DEFEATED_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_GREETING_POLITE_HELLO</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_GREETING_POLITE_HELLO_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_GREETING_NEUTRAL_HELLO</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_GREETING_NEUTRAL_HELLO_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_GREETING_HOSTILE_HELLO</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_GREETING_HOSTILE_HELLO_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_LETSHEARIT</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_LETSHEARIT_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_HOSTILE_AGGRESSIVE_MILITARY_WARNING</ResponseType>
+			<Response>TXT_KEY_GREASUS_HOSTILE_AGGRESSIVE_MILITARY_WARNING_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_EXPANSION_SERIOUS_WARNING</ResponseType>
+			<Response>TXT_KEY_GREASUS_EXPANSION_SERIOUS_WARNING_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_REQUEST</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_RESPONSE_REQUEST_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_LUXURY_TRADE</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_LUXURY_TRADE_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_OPEN_BORDERS_EXCHANGE</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_OPEN_BORDERS_EXCHANGE_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_AGREE_SHORT</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_AGREE_SHORT_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_ATTACKED</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_ATTACKED_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_DECLAREWAR</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_DECLAREWAR_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_DEMANDTRIBUTE_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_DEMANDTRIBUTE_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_DEMANDTRIBUTE_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_DEMANDTRIBUTE_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_DEMANDTRIBUTE_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_DEMANDTRIBUTE_NEUTRAL_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_DISAGREE_SHORT</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_DISAGREE_SHORT_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_GOODBYE</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_GOODBYE_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_LOSEWAR</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_LOSEWAR_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_WINWAR</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_WINWAR_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRIBUTE_YES_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRIBUTE_YES_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRIBUTE_YES_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRIBUTE_YES_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRIBUTE_YES_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRIBUTE_YES_NEUTRAL_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRIBUTE_NO_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRIBUTE_NO_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRIBUTE_NO_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRIBUTE_NO_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRIBUTE_NO_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRIBUTE_NO_NEUTRAL_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRADEREQUEST_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRADEREQUEST_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRADEREQUEST_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRADEREQUEST_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRADEREQUEST_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRADEREQUEST_NEUTRAL_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRADE_YES_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRADE_YES_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRADE_YES_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRADE_YES_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRADE_YES_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRADE_YES_NEUTRAL_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRADE_NO_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRADE_NO_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRADE_NO_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRADE_NO_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRADE_NO_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRADE_NO_NEUTRAL_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRADE_NEEDMORE_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRADE_NEEDMORE_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRADE_NEEDMORE_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRADE_NEEDMORE_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_GREASUS">
+			<ResponseType>RESPONSE_TRADE_NEEDMORE_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_GREASUS_TRADE_NEEDMORE_NEUTRAL_%</Response>
+		</Row>
+	</Diplomacy_Responses>
+
+	-<Language_en_US>
+
+		<!--
+		
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_AGREE_SHORT_1">
+			<Text>Very well.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_AGREE_SHORT_2">
+			<Text>That is acceptable.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_AGREE_SHORT_3">
+			<Text>Certainly.</Text>
+		</Row>
+		
+		-->
+		
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_ATTACKED_1">
+			<Text>Very well, but you must promise not to wriggle too much.  It gives me indigestion.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_ATTACKED_2">
+			<Text>You... would fight me?  Bwaahahaha!  I shall feast on your bones!  Let us begin!</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_ATTACKED_3">
+			<Text>Yes!  Splendid!  And please, bring as many fat men and fat horses as you can.  Mmm... *drools*</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DECLAREWAR_1">
+			<Text>We must feed, and you and your people shall make a fine meal.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DECLAREWAR_2">
+			<Text>Hungry... hungry!  Hungry!!  HUNGRY!!!</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DECLAREWAR_3">
+			<Text>The Great Maw hungers, as do I, as do my people.  You are fat, and will make a fine meal.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DEFEATED_1">
+			<Text>Your hunger was greater than even mine.  I am astonished.  A true servant of the Maw, you are.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DEFEATED_2">
+			<Text>No, this cannot be!  Though I am gone, still the Maw shall feast upon your soul!</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DEFEATED_3">
+			<Text>At last, my hunger is ended.  I wonder... could it have ended any other way?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DEMANDTRIBUTE_ANGRY_1">
+			<Text>Give me what I want, or we will kill, maim and devour you, and all your people.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DEMANDTRIBUTE_HAPPY_1">
+			<Text>Honoured friend and partner in trade, will you not give of your wealth to a needful comrade?  I'm hungry.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DEMANDTRIBUTE_NEUTRAL_1">
+			<Text>Give me this now and I'll eat someone else first.</Text>
+		</Row>
+		
+		<!--
+		
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DISAGREE_SHORT_1">
+			<Text>I must refuse.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DISAGREE_SHORT_2">
+			<Text>Non.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DISAGREE_SHORT_3">
+			<Text>Certainly not.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DISAGREE_SHORT_4">
+			<Text>We decline.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DISAGREE_SHORT_5">
+			<Text>Of course not.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DISAGREE_SHORT_6">
+			<Text>That's unacceptable.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DISAGREE_SHORT_7">
+			<Text>You cannot be serious!</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_DISAGREE_SHORT_8">
+			<Text>Excusez-moi?!</Text>
+		</Row>
+		
+		-->
+
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_FIRSTGREETING_1">
+			<Text>Greasus, ruler of the Ogre Kingdoms, asks that you not be jealous of his tremendous wealth.  Shall we make a trade?  All your cities for this pile of gold, perhaps?  Look; you could swim in it.  Wouldn't you like that?  Swim in a big pile of gold, hm?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_FIRSTGREETING_2">
+			<Text>You have come to the lands of the Ogre Kingdoms.  I am their ruler, Overtyrant Greasus Goldtooth.  Do you have any food?  Perhaps I could eat your horse?  Refuse me, and I'll eat YOU instead.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_FIRSTGREETING_3">
+			<Text>Aahhh... welcome.  Welcome to the Ogre Kingdoms.  I am Overtyrant Greasus Goldtooth, and I have an awful lot of money.  You may have some, if... if you dance for me.  Dance.  Now.</Text>
+		</Row>
+
+		<!--
+		
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_GOODBYE_1">
+			<Text>Farewell.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_GOODBYE_2">
+			<Text>Begone.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_GOODBYE_3">
+			<Text>That will be all.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_GOODBYE_4">
+			<Text>You may leave now.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_GREETING_1">
+			<Text>Welcome.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_GREETING_2">
+			<Text>Hail.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_GREETING_3">
+			<Text>Greetings.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_GREETING_4">
+			<Text>What do you want?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_GREETING_5">
+			<Text>Yes?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_GREETING_6">
+			<Text>What is it?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_LETSHEARIT_1">
+			<Text>En hiver.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_LETSHEARIT_2">
+			<Text>Allons-y.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_LETSHEARIT_3">
+			<Text>Proceed.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_LETSHEARIT_4">
+			<Text>I'm listening.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_LETSHEARIT_5">
+			<Text>Oui?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_LETSHEARIT_6">
+			<Text>You were saying?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_LETSHEARIT_7">
+			<Text>Quoi encore?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_LETSHEARIT_8">
+			<Text>Go on.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_LOSEWAR_1">
+			<Text>I congratulate you on your temporary victory.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_LOSEWAR_2">
+			<Text>Defeat... I am unacquainted with it.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_QUOTE_1">
+			<Text>Is it not worthy of tears that, when the number of worlds is infinite, we have not yet become lords of a single one?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_QUOTE_2">
+			<Text>Heaven cannot brook two suns, nor Earth two masters.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_NEEDMORE_ANGRY_1">
+			<Text>Do you take me for a simpleton?  This offer is derisory!</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_NEEDMORE_ANGRY_2">
+			<Text>That's not good enough.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_NEEDMORE_ANGRY_3">
+			<Text>You must do better than that.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_NEEDMORE_HAPPY_1">
+			<Text>Aha - my friend, perhaps you are inexperienced in diplomacy.  Please, improve your offer, and try again.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_NEEDMORE_HAPPY_2">
+			<Text>Is that the best you can do?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_NEEDMORE_HAPPY_3">
+			<Text>Merci, but we require a little more from your side of the bargain.  S'il vous plait, try again.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_NEEDMORE_NEUTRAL_1">
+			<Text>Your offer is almost, but not quite, an insult.  Improve it or withdraw it.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_NEEDMORE_NEUTRAL_2">
+			<Text>We require a little more from your side.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_NEEDMORE_NEUTRAL_3">
+			<Text>That's not quite good enough.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_NEEDMORE_NEUTRAL_4">
+			<Text>I cannot accept a partial offer.  We require further small concessions.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_NO_ANGRY_1">
+			<Text>Your offer is an insult, and none insult me with impunity.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_NO_HAPPY_1">
+			<Text>Merci, mais non.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_NO_NEUTRAL_1">
+			<Text>Not interested.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_YES_ANGRY_1">
+			<Text>D'accord.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_YES_HAPPY_1">
+			<Text>Excellent. It is agreed.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADE_YES_NEUTRAL_1">
+			<Text>Very well.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADEREQUEST_ANGRY_1">
+			<Text>Here is my offer. Decline it at your peril.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADEREQUEST_HAPPY_1">
+			<Text>My friend, does this seem reasonable to you?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRADEREQUEST_NEUTRAL_1">
+			<Text>I propose the following trade, to serve our mutual benefits.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRIBUTE_NO_ANGRY_1">
+			<Text>How DARE you?!  I vow, I will seek satisfaction for this insult.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRIBUTE_NO_HAPPY_1">
+			<Text>Despite my great love for you, I must decline.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRIBUTE_NO_NEUTRAL_1">
+			<Text>Hah!  S'il vous plait, come back to reality!</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRIBUTE_YES_ANGRY_1">
+			<Text>Fortunately for you, my acquiescence is, presently, expedient. But some day you will pay for this.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRIBUTE_YES_HAPPY_1">
+			<Text>I am prepared to share Bretonnia's wealth with friends.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_TRIBUTE_YES_NEUTRAL_1">
+			<Text>Very well. Enjoy it while you may.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_WARBLUFF_1">
+			<Text>No problem. We shall come and take it when we're ready.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_WARBLUFF_2">
+			<Text>How disappointing.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_WARBLUFF_3">
+			<Text>How very disappointing.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_WARBLUFF_4">
+			<Text>Indeed? I admire your foolish bravery.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_WARBLUFF_5">
+			<Text>How foolish of you.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_WARBLUFF_6">
+			<Text>Fool! You will regret this; by the Lady, I vow it!</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_WINWAR_1">
+			<Text>Once again I claim victory in the name of the Lady!  I trust that you have learned your lesson.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_GREASUS_WINWAR_2">
+			<Text>You fought well - for a barbarian.  I salute you, but the day is mine; do not cross me again.</Text>
+		</Row>
+		
+		-->
+		
+		<Row Tag="TXT_KEY_GREASUS_HOSTILE_AGGRESSIVE_MILITARY_WARNING_1">
+			<Text>You have men at my borders... men I can eat.  Let's fight!!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GREASUS_EXPANSION_SERIOUS_WARNING_1">
+			<Text>By our laws, I own all land that I can see.  I can now see you.  On my land.  Settle further, and expect to be eaten.</Text>
+		</Row>
+	</Language_en_US>
+</GameData>

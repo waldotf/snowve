@@ -1,0 +1,164 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mod id="1e229b11-5316-4718-98a8-ba0c590553a5" version="2">
+  <Properties>
+    <Name>Ogre Kingdoms Civilisation</Name>
+    <Stability>Beta</Stability>
+    <Teaser>Adds the Ogre Kingdoms, led by Overtyrant Greasus Goldtooth, as a playable civilisation.</Teaser>
+    <Description>Adds the Ogre Kingdoms, led by Overtyrant Greasus Goldtooth, as a playable civilisation.
+
+
+// REQUIREMENTS
+
+Requires Gods and Kings.
+
+
+// SUMMARY
+
+UA: The Great Hunger: Trade Routes provide +3 Gold and +1 Food.  Triple plunder from Cities and Barbarian camps.
+
+UU: Irongut: replaces Knight.  Slower, but stronger, and heals slightly with every kill.
+
+UB: Maw Pit: replaces Temple.  +1 Food, +5% Food, +1 Faith.  +1 Food from Sheep and Cattle.  Costs no maintenance.
+
+
+// DISCUSSION
+
+The Ogres are all about food and gold.  The Maw Pit gives a tremendous boost to Food, especially if you have many animal resources nearby, and saves on gold, but will hamper your ability to generate Faith.  If you can manage happiness, you should be able to grow tall, strong cities, and direct their energies to whatever victory condition you please.
+
+Greasus Goldtooth is known for his understanding of the importance of trade, and so the Ogre UA reflects this; you should pursue trade routes aggressively and produce lots of units in the early game to raid Barbarian Camps for your bonus plunder.  Transitioning from there to an attack on a neighbour is trivial, so a Domination victory is a clear possibility, but lots of gold and powerful cities can be turned to any victory condition you wish.
+
+A good way to launch your push for Domination is to store up happiness before the Medieval era, when you spam Ironguts and launch your attack, aiming to cripple a couple of neighbours or rivals: compared to the Knight it replaces, the Irongut's extra strength, ability to heal after each attack and the fact that it neither costs Horses nor suffers the drawbacks of mounted troops make it a really dangerous unit.
+
+As an AI, Greasus is a sneak and a bully.  He loves to expand, grow and hoard gold, and can actually be quite cooperative: he's easily bribed into attacking others, quite fair in trade and reasonably easy to befriend.  However, he has low loyalty and is quick to declare war if you give him an excuse.  He loves to bully City-States.
+
+
+// ACKNOWLEDGEMENTS AND DISCLAIMER 
+
+Special thanks to: 
+- SeZereth and Deliverator for the Stoneskin Ogre unit model.
+
+Art work sources include various free wallpaper sites and Games Workshop artists Paul Dainton, Daarken and Adrian Smith. The written content within this mod is a paraphrase of, or extrapolated from, the background writing to the Ogre Kingdoms army of Games Workshop's Warhammer Fantasy universe, as found in the associated rulebooks. 
+
+All external art assets have been edited, and no profit is being sought for this mod, whether through donations or otherwise. This mod is based upon the universe of the Warhammer Fantasy Battles tabletop wargame, wholly owned by Games Workshop. Warhammer and all related names are tm and (c) Games Workshop. 
+
+
+// 
+
+I can only do so much playtesting, so feel free to share your experiences for future tweaks and updates. Hope you enjoy it!</Description>
+    <Authors>Richard "RSJ" Scott-Jones</Authors>
+    <SpecialThanks>Games Workshop, seZereth, Deliverator</SpecialThanks>
+    <HideSetupGame>0</HideSetupGame>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <MinCompatibleSaveVersion>0</MinCompatibleSaveVersion>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>1</SupportsMultiplayer>
+    <SupportsHotSeat>1</SupportsHotSeat>
+    <SupportsMac>1</SupportsMac>
+    <ReloadAudioSystem>0</ReloadAudioSystem>
+    <ReloadLandmarkSystem>0</ReloadLandmarkSystem>
+    <ReloadStrategicViewSystem>0</ReloadStrategicViewSystem>
+    <ReloadUnitSystem>0</ReloadUnitSystem>
+  </Properties>
+  <Dependencies>
+    <Dlc id="0E3751A1-F840-4e1b-9706-519BF484E59D" minversion="0" maxversion="999" />
+  </Dependencies>
+  <References />
+  <Blocks />
+  <Files>
+    <File md5="9A0F0B4D893F04F860B16B24B564B744" import="1">Art/black_4x4.dds</File>
+    <File md5="D63FD32F8A61E757CD6481D5AECDAA71" import="1">Art/GreasusAtlas128.dds</File>
+    <File md5="E0103095B237C3AB3101272948BD05E2" import="1">Art/GreasusAtlas256.dds</File>
+    <File md5="6D3086CED64D5180A35FF4E3D1DC6975" import="1">Art/GreasusAtlas45.dds</File>
+    <File md5="DB6F50A67D90E3786257C671B0D814A7" import="1">Art/GreasusAtlas64.dds</File>
+    <File md5="66EEA3020DF4C299ECD0B8962C392C55" import="1">Art/Greasus_DOM.dds</File>
+    <File md5="476B7F782382A347DB58D2F37EC43E6B" import="1">Art/Greasus_Scene.dds</File>
+    <File md5="10140805064F98A1C8E25C942A086A53" import="1">Art/IrongutAtlas128.dds</File>
+    <File md5="24787DA56EC89EF928E2C8A1E89D5634" import="1">Art/IrongutAtlas256.dds</File>
+    <File md5="75F680B3F4D4F0CB80D145364B451B26" import="1">Art/IrongutAtlas45.dds</File>
+    <File md5="26E5DBE155C56054BD76F0A2F44A9560" import="1">Art/IrongutAtlas64.dds</File>
+    <File md5="4F24FA9A44280AE8C54E8AA2002980B0" import="1">Art/IrongutAtlas80.dds</File>
+    <File md5="DE0F14B2C4189EDD7A3B6B1C6BE81B6D" import="1">Art/IrongutFlagAtlas32.dds</File>
+    <File md5="AE4CFBA4F2B0D1DEE56056054C395223" import="1">Art/MawPitAtlas128.dds</File>
+    <File md5="9EED2C0BC3BF7C662589048E3B619747" import="1">Art/MawPitAtlas256.dds</File>
+    <File md5="78E3B6C9A022F703B2347EF7A7795378" import="1">Art/MawPitAtlas45.dds</File>
+    <File md5="2A217DDAF72EE47B1D0C34B025DD942E" import="1">Art/MawPitAtlas64.dds</File>
+    <File md5="F4C3D1F2C2D41A33FE2C5F31AFACB030" import="1">Art/OgreAlphaAtlas128.dds</File>
+    <File md5="C7E86CC7304BD39AFBAD6711C0D1496C" import="1">Art/OgreAlphaAtlas16.dds</File>
+    <File md5="AE2F6DA94CBE7E9B997C599E65DAC018" import="1">Art/OgreAlphaAtlas24.dds</File>
+    <File md5="615E63BA0AF46627315214B672449DC4" import="1">Art/OgreAlphaAtlas32.dds</File>
+    <File md5="8DAE1E38267903777DB6C2D7BA5DF45B" import="1">Art/OgreAlphaAtlas45.dds</File>
+    <File md5="FC954C5B46024D030610F3BEB535AC51" import="1">Art/OgreAlphaAtlas48.dds</File>
+    <File md5="1A06443DDC6C1C7D1258CF251918F28C" import="1">Art/OgreAlphaAtlas64.dds</File>
+    <File md5="D5EAD92E40022EA8ECDA4B1224EAB469" import="1">Art/OgreAtlas128.dds</File>
+    <File md5="7A316AAE499B11017AD0AD0DB80ACC83" import="1">Art/OgreAtlas214.dds</File>
+    <File md5="1EC0C1A0C258722081462B5CC1536615" import="1">Art/OgreAtlas256.dds</File>
+    <File md5="C2628DD88D25B57D0A4C4DEEFEA5FDFB" import="1">Art/OgreAtlas32.dds</File>
+    <File md5="A545888E7ADF34008221D29F069BB8A1" import="1">Art/OgreAtlas45.dds</File>
+    <File md5="8ADFCA2E499133D1B363C0E322CE8509" import="1">Art/OgreAtlas64.dds</File>
+    <File md5="C47D14D24484E50B0039265A66F3551A" import="1">Art/OgreAtlas80.dds</File>
+    <File md5="8F33A33DD2DBAEBB0D5BFB988D9E340F" import="1">Art/Ogre_Map.dds</File>
+    <File md5="51398B6C4C925405E2BD406F451A89C1" import="1">Art/ogre_panzerung.dds</File>
+    <File md5="C54A9DD8DFA4DCC32B8007C9CD0ABEA0" import="1">Art/stoneskinogre.dds</File>
+    <File md5="52F2ADDF1B1FE1D8E990D48971B8D4A3" import="1">Art/stoneskin_ogre_short.fxsxml</File>
+    <File md5="25F5C813A544862AEE1039F1CBEEF126" import="1">Art/stoneskin_ogre_short.gr2</File>
+    <File md5="AAE54270883AD456AE90C6E6A70DA07B" import="1">Art/stoneskin_ogre_tall.fxsxml</File>
+    <File md5="D40F68BBA6F65C9603846F058878ED59" import="1">Art/stoneskin_ogre_tall.gr2</File>
+    <File md5="A093FF6DC888F4E30315A9E20F1AC39F" import="1">Art/u_polynesian_maori_warrior_attacka.gr2</File>
+    <File md5="E32F74100787899EDF99762A43CE73CC" import="1">Art/u_polynesian_maori_warrior_attackb.gr2</File>
+    <File md5="C24FC229639E0201354767F82D295DCA" import="1">Art/u_polynesian_maori_warrior_attack_city.gr2</File>
+    <File md5="E27C9B0E95FB826619CB8AC30A22EFD4" import="1">Art/u_polynesian_maori_warrior_bombard_defense.gr2</File>
+    <File md5="058EFF9143A825D83CEA6BEEDF96E198" import="1">Art/u_polynesian_maori_warrior_bombard_defense_idle.gr2</File>
+    <File md5="4405B22C0EEDC2DBEADCF9B6B850EB8E" import="1">Art/u_polynesian_maori_warrior_bombard_defense_idle_trans_idlea.gr2</File>
+    <File md5="6880F33C5BF4C1675E9E082225F0E2AD" import="1">Art/u_polynesian_maori_warrior_charge_attack.gr2</File>
+    <File md5="05C5D9AA71AA1BDC9921DBD833DA003D" import="1">Art/u_polynesian_maori_warrior_charge_run.gr2</File>
+    <File md5="13062ED04841BBA51A7629C808D60CED" import="1">Art/u_polynesian_maori_warrior_charge_start_run.gr2</File>
+    <File md5="DF7FD839709A6BA0EEB03901E8F100FD" import="1">Art/u_polynesian_maori_warrior_combat_ready.gr2</File>
+    <File md5="9A0BB79B379AF913F96D0BCBD3373B39" import="1">Art/u_polynesian_maori_warrior_combat_ready_idle.gr2</File>
+    <File md5="31BFF6A496FC588156BEB76FE3FF8C06" import="1">Art/u_polynesian_maori_warrior_combat_ready_idle_trans_idlea.gr2</File>
+    <File md5="BC961C5927033E8287195DF0AEAF1A42" import="1">Art/u_polynesian_maori_warrior_deatha.gr2</File>
+    <File md5="E9555871B95AE28F13369D2EB8A3F389" import="1">Art/u_polynesian_maori_warrior_deatha_idle.gr2</File>
+    <File md5="57E97CCF16F1B77B55997F7CB80B392A" import="1">Art/u_polynesian_maori_warrior_deathb.gr2</File>
+    <File md5="2FD6B6DCABF8316EDB9DA606426C5369" import="1">Art/u_polynesian_maori_warrior_deathb_idle.gr2</File>
+    <File md5="820008B5C587D0698D65D1D8DFFB880E" import="1">Art/u_polynesian_maori_warrior_fidgeta.gr2</File>
+    <File md5="916984339A7850A15E42CBF77FDF621E" import="1">Art/u_polynesian_maori_warrior_fidgetb.gr2</File>
+    <File md5="FA8D569DC31B3FC78DC0A021A69F56E5" import="1">Art/u_polynesian_maori_warrior_fortify.gr2</File>
+    <File md5="37702D05987035B51294F8CB04C0A396" import="1">Art/u_polynesian_maori_warrior_fortify_idle.gr2</File>
+    <File md5="F9522B7F9F2332EAF55511BD81679D36" import="1">Art/u_polynesian_maori_warrior_fortify_idle_fidget.gr2</File>
+    <File md5="E76AA953FFB7A4E4027AA97FAE7DFD90" import="1">Art/u_polynesian_maori_warrior_fortify_idle_trans_combat_ready_idle.gr2</File>
+    <File md5="FB12A097FE744D78F73F8E3FC1BFA81C" import="1">Art/u_polynesian_maori_warrior_fortify_idle_trans_idlea.gr2</File>
+    <File md5="B0B5CE47FFB42B597DA5370EFEB6BEDE" import="1">Art/u_polynesian_maori_warrior_idlea.gr2</File>
+    <File md5="A401A9BC987CB2AB3D31542F89AE183A" import="1">Art/u_polynesian_maori_warrior_idlea_trans_idleb.gr2</File>
+    <File md5="3AE13B5940EC9E82C33F108C65C4D512" import="1">Art/u_polynesian_maori_warrior_idleb.gr2</File>
+    <File md5="5CE2ADA0478FE3A5BABB6FDF9DA70385" import="1">Art/u_polynesian_maori_warrior_idleb_trans_idlea.gr2</File>
+    <File md5="BC5027F07051A457D6D26E2A1ADD0D9D" import="1">Art/u_polynesian_maori_warrior_run.gr2</File>
+    <File md5="F44E8F6E26B1E24C90772280C643D46D" import="1">Art/u_polynesian_maori_warrior_shuffle.gr2</File>
+    <File md5="AE8F69A66A7FDEF6C7DE314155C29CC6" import="1">Art/u_polynesian_maori_warrior_start_run.gr2</File>
+    <File md5="BFC32031BB1408C8664157A7B089AD3E" import="1">Art/u_polynesian_maori_warrior_stop_run.gr2</File>
+    <File md5="88409EC78F5CFA5DEEDFAA903AC15DF8" import="1">Art/u_polynesian_maori_warrior_stop_run_idleb.gr2</File>
+    <File md5="A8644921A7FE7AF5403756D983E1A0D1" import="1">Art/u_polynesian_maori_warrior_victory.gr2</File>
+    <File md5="DA103E9C60D2F59CD946B0B8FA93C62B" import="0">XML/Buildings/Civ5Buildings.xml</File>
+    <File md5="0D59DE058662F8E20B9D5CA5976588A0" import="0">XML/Civilisations/Civ_Ogres.xml</File>
+    <File md5="B99CFCAB5B942A3A20FEE76B54EB921E" import="0">XML/Civilisations/Trait.xml</File>
+    <File md5="8A688F55F8E5359992DC46A772823842" import="0">XML/Improvements/Civ5Improvements.xml</File>
+    <File md5="3B9C9A91D8FD4128A4AD713D856AFA12" import="0">XML/Improvements/MawPitArtDefines.xml</File>
+    <File md5="279BE4F3B5194C45E4092E5ACAF91BBF" import="1">XML/Leaders/Civ5Leader_Greasus.xml</File>
+    <File md5="A69E22A5C5922449344E7236ECF8CB5C" import="0">XML/Leaders/Greasus_Diplomacy.xml</File>
+    <File md5="ED2C135A7B70FDA4A8C58930499773C5" import="1">XML/Leaders/Greasus_Scene.xml</File>
+    <File md5="AFC42FD3574141F23AC90D471B9353F5" import="0">XML/Units/Civ5UnitPromotions.xml</File>
+    <File md5="AA4E77FBE1C8333D861946EDB0BB51B0" import="0">XML/Units/Civ5Units.xml</File>
+    <File md5="44895F484EC2CAD38C1D5243600CBC6A" import="0">XML/Units/IrongutArtDefines.xml</File>
+    <File md5="38DC877175D8B88FF980A138A4290D95" import="0">XML/Units/OgreGenerals.xml</File>
+  </Files>
+  <Actions>
+    <OnModActivated>
+      <UpdateDatabase>XML/Civilisations/Civ_Ogres.xml</UpdateDatabase>
+      <UpdateDatabase>XML/Civilisations/Trait.xml</UpdateDatabase>
+      <UpdateDatabase>XML/Leaders/Civ5Leader_Greasus.xml</UpdateDatabase>
+      <UpdateDatabase>XML/Leaders/Greasus_Diplomacy.xml</UpdateDatabase>
+      <UpdateDatabase>XML/Units/Civ5UnitPromotions.xml</UpdateDatabase>
+      <UpdateDatabase>XML/Units/Civ5Units.xml</UpdateDatabase>
+      <UpdateDatabase>XML/Units/IrongutArtDefines.xml</UpdateDatabase>
+      <UpdateDatabase>XML/Buildings/Civ5Buildings.xml</UpdateDatabase>
+    </OnModActivated>
+  </Actions>
+</Mod>

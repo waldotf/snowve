@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 7/4/2014 4:29:31 PM -->
+<GameData>
+	<Diplomacy_Responses>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_FIRST_GREETING</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_FIRSTGREETING_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_GREETING</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_GREETING_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_DEFEATED</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_DEFEATED_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_GREETING_POLITE_HELLO</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_GREETING_POLITE_HELLO_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_GREETING_NEUTRAL_HELLO</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_GREETING_NEUTRAL_HELLO_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_GREETING_HOSTILE_HELLO</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_GREETING_HOSTILE_HELLO_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_LETSHEARIT</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_LETSHEARIT_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_HOSTILE_AGGRESSIVE_MILITARY_WARNING</ResponseType>
+			<Response>TXT_KEY_KARLFRANZ_HOSTILE_AGGRESSIVE_MILITARY_WARNING_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_EXPANSION_SERIOUS_WARNING</ResponseType>
+			<Response>TXT_KEY_KARLFRANZ_EXPANSION_SERIOUS_WARNING_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_REQUEST</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_RESPONSE_REQUEST_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_LUXURY_TRADE</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_LUXURY_TRADE_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_OPEN_BORDERS_EXCHANGE</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_OPEN_BORDERS_EXCHANGE_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_AGREE_SHORT</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_AGREE_SHORT_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_ATTACKED</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_ATTACKED_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_DECLAREWAR</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_DECLAREWAR_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_DEMANDTRIBUTE_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_DEMANDTRIBUTE_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_DEMANDTRIBUTE_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_DEMANDTRIBUTE_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_DEMANDTRIBUTE_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_DEMANDTRIBUTE_NEUTRAL_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_DISAGREE_SHORT</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_DISAGREE_SHORT_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_GOODBYE</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_GOODBYE_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_LOSEWAR</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_LOSEWAR_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_WINWAR</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_WINWAR_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRIBUTE_YES_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRIBUTE_YES_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRIBUTE_YES_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRIBUTE_YES_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRIBUTE_YES_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRIBUTE_YES_NEUTRAL_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRIBUTE_NO_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRIBUTE_NO_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRIBUTE_NO_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRIBUTE_NO_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRIBUTE_NO_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRIBUTE_NO_NEUTRAL_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRADEREQUEST_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRADEREQUEST_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRADEREQUEST_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRADEREQUEST_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRADEREQUEST_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRADEREQUEST_NEUTRAL_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRADE_YES_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRADE_YES_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRADE_YES_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRADE_YES_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRADE_YES_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRADE_YES_NEUTRAL_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRADE_NO_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRADE_NO_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRADE_NO_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRADE_NO_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRADE_NO_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRADE_NO_NEUTRAL_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRADE_NEEDMORE_ANGRY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRADE_NEEDMORE_ANGRY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRADE_NEEDMORE_HAPPY</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRADE_NEEDMORE_HAPPY_%</Response>
+		</Row>
+		<Row LeaderType="LEADER_KARLFRANZ">
+			<ResponseType>RESPONSE_TRADE_NEEDMORE_NEUTRAL</ResponseType>
+			<Response>TXT_KEY_LEADER_KARLFRANZ_TRADE_NEEDMORE_NEUTRAL_%</Response>
+		</Row>
+	</Diplomacy_Responses>
+
+	-<Language_en_US>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_AGREE_SHORT_1">
+			<Text>Very well.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_AGREE_SHORT_2">
+			<Text>Fine.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_AGREE_SHORT_3">
+			<Text>Certainly.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_AGREE_SHORT_4">
+			<Text>We have an accord.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_AGREE_SHORT_5">
+			<Text>Suits me.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_AGREE_SHORT_6">
+			<Text>Ja.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_AGREE_SHORT_7">
+			<Text>Excellent.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_ATTACKED_1">
+			<Text>Very well.  You, there!  Saddle Deathclaw!  Our enemies wish to die!</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_ATTACKED_2">
+			<Text>The Empire has endured for over two and a half millennia.  You think you can defeat us?  Come!</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_ATTACKED_3">
+			<Text>Hah!  I command the greatest nation of Man in all the world!  I shall destroy you!</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_ATTACKED_4">
+			<Text>This will end badly for you, I hope you realise.  Ah well.  I never decline an opportunity to educate others in the might of the Empire.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DECLAREWAR_1">
+			<Text>You are an enemy to the civilised peoples of this world.  In the name of Sigmar, you must be destroyed.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DECLAREWAR_2">
+			<Text>For the world to resist evil, the Empire must be strong.  You have shown yourself to be an obstruction to our strength.  I shall make your death quick and painless.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DECLAREWAR_3">
+			<Text>Your offences against Sigmar's people can no longer be tolerated.  By my right as Emperor, your lands are forfeit.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DEFEATED_1">
+			<Text>Alas... the Empire has fallen, and you have doomed us all.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DEFEATED_2">
+			<Text>Victory is yours.  Treat my people well and do not fall to evil, lest you doom the world as you have the Empire.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DEFEATED_3">
+			<Text>By Sigmar... what have you done?  With the Empire defeated, the world shall surely fall to darkness.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DEFEATED_4">
+			<Text>What manner of evil are you, to overcome the Heirs of Sigmar?  I beg you, kill me now; whatever terrible world you will create, I want no part of it.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DEMANDTRIBUTE_ANGRY">
+			<Text>I'm not impressed with you right now.  Give us the following and my opinion might improve.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DEMANDTRIBUTE_HAPPY">
+			<Text>My friend, the Empire has need of aid.  Your generosity will be returned!</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DEMANDTRIBUTE_NEUTRAL">
+			<Text>The Empire requests the following.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DISAGREE_SHORT_1">
+			<Text>I must refuse.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DISAGREE_SHORT_2">
+			<Text>Nein.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DISAGREE_SHORT_3">
+			<Text>Pfft.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DISAGREE_SHORT_4">
+			<Text>...</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DISAGREE_SHORT_5">
+			<Text>I decline.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DISAGREE_SHORT_6">
+			<Text>You're joking, right?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DISAGREE_SHORT_7">
+			<Text>No.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_DISAGREE_SHORT_8">
+			<Text>Entschuldigung?!</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_FIRSTGREETING_1">
+			<Text>See this decapitated head?  That's what I do to my enemies.  I'm Karl Franz, ruler of the Empire.  Trust me, you want to be my friend.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_FIRSTGREETING_2">
+			<Text>Hail, traveller!  You have the fortune to be in the lands of Sigmar's Empire, and I that of being its ruler, Karl Franz.  We are good friends and deadly enemies - just ask this orc.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_FIRSTGREETING_3">
+			<Text>Sigmar's blessing upon thee.  I am Emperor Karl Franz, ruler of the Empire and protector of mankind.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_GOODBYE_1">
+			<Text>Farewell.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_GOODBYE_2">
+			<Text>Auf wiedersehen.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_GOODBYE_3">
+			<Text>Goodbye then.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_GOODBYE_4">
+			<Text>Safe travels.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_GOODBYE_5">
+			<Text>Until next time.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_GREETING_1">
+			<Text>Welcome.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_GREETING_2">
+			<Text>Hail.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_GREETING_3">
+			<Text>Greetings.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_GREETING_4">
+			<Text>Yes?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_GREETING_5">
+			<Text>Ja?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_GREETING_6">
+			<Text>Salutations.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_LETSHEARIT_1">
+			<Text>Go on.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_LETSHEARIT_2">
+			<Text>I'm listening.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_LETSHEARIT_3">
+			<Text>Proceed.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_LETSHEARIT_4">
+			<Text>Let's hear it.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_LETSHEARIT_5">
+			<Text>Yes?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_LETSHEARIT_6">
+			<Text>You were saying?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_LETSHEARIT_7">
+			<Text>What else?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_LETSHEARIT_8">
+			<Text>Go on.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_LOSEWAR_1">
+			<Text>I appear to have suffered a setback.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_LOSEWAR_2">
+			<Text>You've fought well; my congratulations.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_QUOTE_1">
+			<Text></Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_QUOTE_2">
+			<Text></Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_NEEDMORE_ANGRY_1">
+			<Text>You call this a trade?  This is an insult!</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_NEEDMORE_ANGRY_2">
+			<Text>By Sigmar, no!  If this is a joke, it's a bad one.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_NEEDMORE_ANGRY_3">
+			<Text>Absolutely not.  What do you take me for?</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_NEEDMORE_HAPPY_1">
+			<Text>As a friend of the Empire I offer you my counsel: don't repeat such offers to me or to others.  They're like to invite ill will.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_NEEDMORE_HAPPY_2">
+			<Text>Pardon, but I cannot accept until you offer more.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_NEEDMORE_HAPPY_3">
+			<Text>Danke, but your proposal requires more from your side to be fair.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_NEEDMORE_NEUTRAL_1">
+			<Text>No.  Improve your offer.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_NEEDMORE_NEUTRAL_2">
+			<Text>We require a little more from your side.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_NEEDMORE_NEUTRAL_3">
+			<Text>Not good enough, I'm afraid.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_NEEDMORE_NEUTRAL_4">
+			<Text>Your offer is partial in your favour.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_NO_ANGRY">
+			<Text>We have no interest in trade with the likes of you and even if we had this offer is pathetic.  Get out of my sight.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_NO_HAPPY">
+			<Text>Thank you, but no.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_NO_NEUTRAL">
+			<Text>We have no interest in this proposal.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_YES_ANGRY">
+			<Text>Fine.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_YES_HAPPY">
+			<Text>Splendid!  A pleasure doing business with you.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADE_YES_NEUTRAL">
+			<Text>We are agreed; very good.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADEREQUEST_ANGRY">
+			<Text>I hope for your sake that you are wise enough to see the mutual advantage in this proposal.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADEREQUEST_HAPPY">
+			<Text>My friend, I have an opportunity for you!  No, no need to thank me.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRADEREQUEST_NEUTRAL">
+			<Text>I invite you to consider the following trade.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRIBUTE_NO_ANGRY">
+			<Text>No, and don't you DARE make demands of the Empire again.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRIBUTE_NO_HAPPY">
+			<Text>I respectfully decline.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRIBUTE_NO_NEUTRAL">
+			<Text>Certainly not.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRIBUTE_YES_ANGRY">
+			<Text>Fine.  </Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRIBUTE_YES_HAPPY">
+			<Text>The Empire is wealthy, and it is important that all the forces of order are strong.  You may share in our fortune.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_TRIBUTE_YES_NEUTRAL">
+			<Text>Very well.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_WARBLUFF_1">
+			<Text>Ah, so your courage fails you.  That was predictable.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_WARBLUFF_2">
+			<Text>Coward.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_WARBLUFF_3">
+			<Text>How very disappointing.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_WINWAR_1">
+			<Text>Victory is mine!  If it helps, know that your former property is strengthening the Empire, the greatest bastion against the forces of evil in all the world.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_LEADER_KARLFRANZ_WINWAR_2">
+			<Text>You fought well but the day is mine.  I trust you have learned your lesson.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_KARLFRANZ_HOSTILE_AGGRESSIVE_MILITARY_WARNING_1">
+			<Text>I see you're raising an army; don't pretend otherwise.  Do you have the stomach to use it?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEADER_KARLFRANZ_EXPANSION_SERIOUS_WARNING_1">
+			<Text>Those lands belong to the Empire.  I demand that you cease your settlement of them - my people require room to grow and flourish.</Text>
+		</Row>
+	</Language_en_US>
+</GameData>

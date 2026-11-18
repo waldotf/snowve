@@ -6,6 +6,18 @@
 
 - Sweden – Swedish Arms gives 2 Caroleans (was 1, as its tooltip already said) and costs 248 Production (was 165).
 
+### The Empire (D tier)
+
+- Karl Franz leads The Empire. Sigmar's Heirs gives all units +10% Combat Strength during Golden Ages.
+- Greatsword replaces the Longswordsman. It has 22 Strength and costs 145 Production.
+- Steam Tank replaces Cavalry and has 36 Strength, 3 Moves and a cost of 300 Production. It is Armored and requires 1 Iron.
+
+### The Ogre Kingdoms (F tier)
+
+- Greasus leads the Ogre Kingdoms. The Great Hunger gives +1 Food in a city for each of its trade routes to another civilization and doubles Gold from capturing cities and clearing Barbarian encampments.
+- Irongut replaces the Knight and has 22 Strength, 3 Moves and a cost of 165 Production. It needs no Horses and heals 25 HP when it destroys an enemy unit.
+- Maw Pit replaces the Temple and provides +1 Food from worked Cattle and Sheep.
+
 ## 8.5.3-B4.1
 
 ### Maps
