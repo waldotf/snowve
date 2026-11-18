@@ -88,6 +88,7 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_SIOUX", Tier = "C", Rating = 2.93 },	-- Sioux
 	{ Type = "CIVILIZATION_IRELAND", Tier = "C", Rating = 2.89 },	-- Ireland
 	{ Type = "CIVILIZATION_HITTITE", Tier = "C", Rating = 2.78 },	-- Hittites
+	{ Type = "CIVILIZATION_MODERN_JAPAN", Tier = "C", Rating = 2.70 },	-- Japan
 	{ Type = "CIVILIZATION_PERSIA", Tier = "C", Rating = 2.69 },	-- Persia
 	{ Type = "CIVILIZATION_CALI", Tier = "C", Rating = 2.68 },	-- California
 	{ Type = "CIVILIZATION_JAPAN", Tier = "C", Rating = 2.67 },	-- Tokugawa Shogunate
@@ -103,8 +104,8 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_BABYLON", Tier = "C", Rating = 2.33 },	-- Babylon
 	{ Type = "CIVILIZATION_ARMENIA", Tier = "C", Rating = 2.33 },	-- Armenia
 	{ Type = "CIVILIZATION_CANADA", Tier = "C", Rating = 2.33 },	-- Canada
-	{ Type = "CIVILIZATION_NORM", Tier = "C", Rating = 2.31 },	-- Normandy
 	-- Tier D
+	{ Type = "CIVILIZATION_NORM", Tier = "D", Rating = 2.31 },	-- Normandy
 	{ Type = "CIVILIZATION_AUSTRIA", Tier = "D", Rating = 2.28 },	-- Austria
 	{ Type = "CIVILIZATION_KONGO", Tier = "D", Rating = 2.19 },	-- Kongo
 	{ Type = "CIVILIZATION_PHOENICIAN", Tier = "D", Rating = 2.13 },	-- Phoenicia
@@ -125,6 +126,5 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_MC_KILWA", Tier = "D", Rating = 1.67 },	-- Kilwa
 	{ Type = "CIVILIZATION_BRAZIL", Tier = "D", Rating = 1.47 },	-- Brazil
 	{ Type = "CIVILIZATION_UAE", Tier = "D", Rating = 1.14 },	-- The UAE
-	{ Type = "CIVILIZATION_MODERN_JAPAN", Tier = "D", Rating = 1.13 },	-- Japan
 	{ Type = "CIVILIZATION_POLYNESIA", Tier = "D", Rating = 1.13 },	-- Polynesia
 };
