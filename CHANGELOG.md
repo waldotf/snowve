@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Civilizations
+
+- Sweden – Swedish Arms costs half as much: 83 Production (was 165).
+
 ## 8.5.3-B4.1
 
 ### Maps
