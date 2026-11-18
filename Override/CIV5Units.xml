@@ -13146,6 +13146,8 @@
 			<TileType>Unit</TileType> 
 			<Asset>SV_Longswordsman.dds</Asset> 
 		</Row>
+		<Row><StrategicViewType>ART_DEF_UNIT_ISENGARD_URUK_HAI</StrategicViewType><TileType>Unit</TileType><Asset>SV_Longswordsman.dds</Asset></Row>
+		<Row><StrategicViewType>ART_DEF_UNIT_ISENGARD_WARG_RIDER</StrategicViewType><TileType>Unit</TileType><Asset>SV_Horseman.dds</Asset></Row>
 </ArtDefine_StrategicView>
 
 	<ArtDefine_UnitInfoMemberInfos>
@@ -14876,6 +14878,8 @@
 			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_TERRACOTTA_WARRIOR</UnitMemberInfoType> 
 			<NumMembers>6</NumMembers> 
 		</Row>
+		<Row><UnitInfoType>ART_DEF_UNIT_ISENGARD_URUK_HAI</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_ISENGARD_URUK_HAI</UnitMemberInfoType><NumMembers>12</NumMembers></Row>
+		<Row><UnitInfoType>ART_DEF_UNIT_ISENGARD_WARG_RIDER</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_ISENGARD_WARG_RIDER</UnitMemberInfoType><NumMembers>5</NumMembers></Row>
 </ArtDefine_UnitInfoMemberInfos>
 
 	<ArtDefine_UnitInfos>
@@ -16066,6 +16070,8 @@
 			<DamageStates>1</DamageStates> 
 			<Formation>DefaultMelee</Formation> 
 		</Row>
+		<Row><Type>ART_DEF_UNIT_ISENGARD_URUK_HAI</Type><DamageStates>1</DamageStates><Formation>DefaultMelee</Formation></Row>
+		<Row><Type>ART_DEF_UNIT_ISENGARD_WARG_RIDER</Type><DamageStates>1</DamageStates><Formation>DefaultCavalry</Formation></Row>
 </ArtDefine_UnitInfos>
 
 	<ArtDefine_UnitMemberCombatWeapons>
@@ -18989,6 +18995,10 @@
 			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag> 
 			<MissTargetSlopRadius>10</MissTargetSlopRadius> 
 		</Row>
+		<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_ISENGARD_URUK_HAI</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>METAL</WeaponTypeTag><WeaponTypeSoundOverrideTag>SWORD</WeaponTypeSoundOverrideTag></Row>
+		<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_ISENGARD_URUK_HAI</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10.0</VisKillStrengthMin><VisKillStrengthMax>20.0</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag><MissTargetSlopRadius>10.0</MissTargetSlopRadius></Row>
+		<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_ISENGARD_WARG_RIDER</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>METAL</WeaponTypeTag><WeaponTypeSoundOverrideTag>SWORD</WeaponTypeSoundOverrideTag></Row>
+		<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_ISENGARD_WARG_RIDER</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10.0</VisKillStrengthMin><VisKillStrengthMax>20.0</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag><MissTargetSlopRadius>10.0</MissTargetSlopRadius></Row>
 </ArtDefine_UnitMemberCombatWeapons>
 
 	<ArtDefine_UnitMemberCombats>
@@ -21822,6 +21832,30 @@
 			<TargetHeight>8</TargetHeight> 
 			<HasRefaceAfterCombat>1</HasRefaceAfterCombat> 
 		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_ISENGARD_URUK_HAI</UnitMemberType>
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions>
+			<ShortMoveRadius>12.0</ShortMoveRadius>
+			<ShortMoveRate>0.349999994039536</ShortMoveRate>
+			<TargetHeight>8.0</TargetHeight>
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
+		</Row>
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_ISENGARD_WARG_RIDER</UnitMemberType>
+			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions>
+			<ShortMoveRadius>24.0</ShortMoveRadius>
+			<ShortMoveRate>0.349999994039536</ShortMoveRate>
+			<TurnRateMin>0.5</TurnRateMin>
+			<TurnRateMax>0.75</TurnRateMax>
+			<TurnFacingRateMin>15.0</TurnFacingRateMin>
+			<TurnFacingRateMax>20.0</TurnFacingRateMax>
+			<TargetHeight>12.0</TargetHeight>
+			<HasStationaryMelee>1</HasStationaryMelee>
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
+			<ReformBeforeCombat>2</ReformBeforeCombat>
+			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions>
+			<RushAttackFormation>DefaultCavalry</RushAttackFormation>
+		</Row>
 </ArtDefine_UnitMemberCombats>
 
 	<ArtDefine_UnitMemberInfos>
@@ -24161,6 +24195,8 @@
 			<MaterialTypeTag>ARMOR</MaterialTypeTag> 
 			<MaterialTypeSoundOverrideTag>ARMOR</MaterialTypeSoundOverrideTag> 
 		</Row>
+		<Row><Type>ART_DEF_UNIT_MEMBER_ISENGARD_URUK_HAI</Type><Scale>0.15</Scale><Model>Isengard_Orc_Champion.fxsxml</Model><MaterialTypeTag>ARMOR</MaterialTypeTag><MaterialTypeSoundOverrideTag>ARMOR</MaterialTypeSoundOverrideTag></Row>
+		<Row><Type>ART_DEF_UNIT_MEMBER_ISENGARD_WARG_RIDER</Type><Scale>0.14</Scale><Model>Isengard_Orc_WargRider.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
 </ArtDefine_UnitMemberInfos>
 
 	<Table name="ArtStyleTypes">
@@ -35076,6 +35112,7 @@
 		</Row>
   <Row><Type>BUILDINGCLASS_ASSASSIN_TARGET_X</Type><DefaultBuilding>BUILDING_ASSASSIN_TARGET_X</DefaultBuilding><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
   <Row><Type>BUILDINGCLASS_ASSASSIN_TARGET_Y</Type><DefaultBuilding>BUILDING_ASSASSIN_TARGET_Y</DefaultBuilding><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+		<Row><ID>666</ID><Type>BUILDINGCLASS_ISENGARD_SPY_RANK</Type><DefaultBuilding>BUILDING_ISENGARD_SPY_RANK</DefaultBuilding><Description>TXT_KEY_TRAIT_ISENGARD_INDUSTRY_SHORT</Description></Row>
 </BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -51264,6 +51301,18 @@
 			<SpecialistPopCost>2</SpecialistPopCost>
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>DPRK_ATLAS</IconAtlas>
+		</Row>
+		<Row>
+			<ID>750</ID>
+			<Type>BUILDING_ISENGARD_SPY_RANK</Type>
+			<BuildingClass>BUILDINGCLASS_ISENGARD_SPY_RANK</BuildingClass>
+			<Description>TXT_KEY_TRAIT_ISENGARD_INDUSTRY_SHORT</Description>
+			<Cost>-1</Cost>
+			<FaithCost>-1</FaithCost>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<SpyRankChange>1</SpyRankChange>
 		</Row>
 </Buildings>
 	<Table name="Builds">
@@ -72859,6 +72908,29 @@
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_18</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_19</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_20</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_ISENGARD</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_ORTHANC</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_FANGORN</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_ANGRENOST</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_NAN_CURUNIR</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_METHEDRAS</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_AGLAROND</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_FORDS_OF_ISEN</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_ANGREN_RIVER</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_WIZARDS_VALE</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_DOL_BARAN</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_GWATHLO</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_ADORN</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_WELLINGHALL</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_DERNDINGLE</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_DUNBOG</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_STARKMOOR</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_GALTREV</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_PREN_GWYDH</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_BONEVALES</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_TAL_METHEDRAS</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_TRUM_DRENG</CityName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><CityName>TXT_KEY_CITY_NAME_ISENGARD_DRUWAITH_IAUR</CityName></Row>
 </Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -73500,6 +73572,7 @@
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
 </Civilization_FreeBuildingClasses>
 
 	<Table name="Civilization_FreeTechs">
@@ -74106,6 +74179,7 @@
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
 </Civilization_FreeTechs>
 
 	<Table name="Civilization_FreeUnits">
@@ -75014,6 +75088,7 @@
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><Count>1</Count><UnitAIType>UNITAI_SETTLE</UnitAIType></Row>
 </Civilization_FreeUnits>
 
 	<Table name="Civilization_Leaders">
@@ -75624,6 +75699,7 @@
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><LeaderheadType>LEADER_ASSASSIN_EZIO</LeaderheadType></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><LeaderheadType>LEADER_DPRK_KIM_IL_SUNG</LeaderheadType></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><LeaderheadType>LEADER_MEC_SARUMAN</LeaderheadType></Row>
 </Civilization_Leaders>
 
 	<Table name="Civilization_Religions">
@@ -82081,6 +82157,16 @@
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_8</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_9</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_10</SpyName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ISENGARD_WORMTONGUE</SpyName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ISENGARD_LURTZ</SpyName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ISENGARD_SHARKU</SpyName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ISENGARD_UGLUK</SpyName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ISENGARD_VRASKI</SpyName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ISENGARD_MAUHUR</SpyName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ISENGARD_SHAGRAT</SpyName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ISENGARD_LUGDUSH</SpyName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ISENGARD_LOTHO</SpyName></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ISENGARD_THRYDAN</SpyName></Row>
 </Civilization_SpyNames>
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -83136,6 +83222,8 @@
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><UnitClassType>UNITCLASS_SCOUT</UnitClassType><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType><UnitType>UNIT_MEC_URUK_HAI</UnitType></Row>
+		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><UnitClassType>UNITCLASS_HORSEMAN</UnitClassType><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType></Row>
 </Civilization_UnitClassOverrides>
 
 	<Table name="Civilizations">
@@ -86428,6 +86516,29 @@
 		</Row>
   <Row><Type>CIVILIZATION_ASSASSIN</Type><Description>TXT_KEY_CIV_ASSASSIN_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_ASSASSIN</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_ASSASSIN_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_ASSASSIN_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_ASSASSIN</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_VENICE</ArtDefineTag><ArtStyleType>ARTSTYLE_GRECO_ROMAN</ArtStyleType><ArtStyleSuffix>_MED</ArtStyleSuffix><ArtStylePrefix>MEDITERRANEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas><AlphaIconAtlas>ASSASSIN_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_ASSASSIN_TEXT</DawnOfManQuote><DawnOfManImage>Assassin_DoM.dds</DawnOfManImage><SoundtrackTag>Venice</SoundtrackTag></Row>
   <Row><Type>CIVILIZATION_DPRK</Type><Description>TXT_KEY_CIV_DPRK_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_DPRK</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_DPRK_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_DPRK_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_DPRK</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_KOREA</ArtDefineTag><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>DPRK_ATLAS</IconAtlas><AlphaIconAtlas>DPRK_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_DPRK_TEXT</DawnOfManQuote><DawnOfManImage>NorthKorea_DoM.dds</DawnOfManImage></Row>
+		<Row>
+			<ID>216</ID>
+			<Type>CIVILIZATION_MEC_ISENGARD</Type>
+			<Description>TXT_KEY_CIV_MEC_ISENGARD_DESC</Description>
+			<ShortDescription>TXT_KEY_CIV_MEC_ISENGARD_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_MEC_ISENGARD_ADJECTIVE</Adjective>
+			<Civilopedia>TXT_KEY_CIV_MEC_ISENGARD_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIV_MEC_ISENGARD</CivilopediaTag>
+			<DefaultPlayerColor>PLAYERCOLOR_MEC_ISENGARD</DefaultPlayerColor>
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix>
+			<PortraitIndex>8</PortraitIndex>
+			<IconAtlas>ISENGARD_MEC_ICON_ATLAS</IconAtlas>
+			<AlphaIconAtlas>ISENGARD_MEC_ICON_ATLAS_ALPHA</AlphaIconAtlas>
+			<MapImage>Isengard_MAP_Middle_Earth.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ISENGARD_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Isengard_DOM_Isengard.dds</DawnOfManImage>
+			<SoundtrackTag>Denmark</SoundtrackTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_DENMARK</ArtDefineTag>
+		</Row>
 </Civilizations>
 
 	<Table name="Climates">
@@ -89988,6 +90099,8 @@
   <Row><Type>COLOR_PLAYER_ASSASSIN_BACKGROUND</Type><Red>0.55</Red><Green>0.06</Green><Blue>0.08</Blue><Alpha>1</Alpha></Row>
   <Row><Type>COLOR_PLAYER_DPRK_ICON</Type><Red>0.96</Red><Green>0.96</Green><Blue>0.96</Blue><Alpha>1</Alpha></Row>
   <Row><Type>COLOR_PLAYER_DPRK_BACKGROUND</Type><Red>0.74</Red><Green>0.09</Green><Blue>0.13</Blue><Alpha>1</Alpha></Row>
+		<Row><ID>710</ID><Type>COLOR_PLAYER_MEC_ISENGARD_ICON</Type><Red>0.8</Red><Green>0.8</Green><Blue>0.8</Blue><Alpha>1</Alpha></Row>
+		<Row><ID>711</ID><Type>COLOR_PLAYER_MEC_ISENGARD_BACKGROUND</Type><Red>0.6</Red><Green>0.6</Green><Blue>0.6</Blue><Alpha>1</Alpha></Row>
 </Colors>
 
 	<Table name="Commands">
@@ -112511,6 +112624,8 @@
 			<Response>TXT_KEY_GENERIC_HUMAN_SUPPORTED_OUR_HOSTING%</Response> 
 			<Bias>1</Bias> 
 		</Row>
+		<Row><LeaderType>LEADER_MEC_SARUMAN</LeaderType><ResponseType>RESPONSE_FIRST_GREETING</ResponseType><Response>TXT_KEY_LEADER_MEC_SARUMAN_FIRSTGREETING_%</Response><Bias>1</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_SARUMAN</LeaderType><ResponseType>RESPONSE_DEFEATED</ResponseType><Response>TXT_KEY_LEADER_MEC_SARUMAN_DEFEATED_%</Response><Bias>1</Bias></Row>
 	</Diplomacy_Responses> 
 
 	<Table name="Domains">
@@ -137699,6 +137814,23 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS</Atlas><IconSize>32</IconSize><Filename>Isengard_MECIconAtlas32.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS</Atlas><IconSize>45</IconSize><Filename>Isengard_MECIconAtlas45.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS</Atlas><IconSize>64</IconSize><Filename>Isengard_MECIconAtlas64.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS</Atlas><IconSize>80</IconSize><Filename>Isengard_MECIconAtlas80.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS</Atlas><IconSize>128</IconSize><Filename>Isengard_MECIconAtlas128.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS</Atlas><IconSize>256</IconSize><Filename>Isengard_MECIconAtlas256.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS_ALPHA</Atlas><IconSize>16</IconSize><Filename>Isengard_MECIconAtlasAlpha16.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS_ALPHA</Atlas><IconSize>24</IconSize><Filename>Isengard_MECIconAtlasAlpha24.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS_ALPHA</Atlas><IconSize>32</IconSize><Filename>Isengard_MECIconAtlasAlpha32.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS_ALPHA</Atlas><IconSize>45</IconSize><Filename>Isengard_MECIconAtlasAlpha45.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS_ALPHA</Atlas><IconSize>48</IconSize><Filename>Isengard_MECIconAtlasAlpha48.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS_ALPHA</Atlas><IconSize>64</IconSize><Filename>Isengard_MECIconAtlasAlpha64.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS_ALPHA</Atlas><IconSize>80</IconSize><Filename>Isengard_MECIconAtlasAlpha80.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS_ALPHA</Atlas><IconSize>128</IconSize><Filename>Isengard_MECIconAtlasAlpha128.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS_ALPHA</Atlas><IconSize>214</IconSize><Filename>Isengard_MECIconAtlasAlpha214.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_ICON_ATLAS_ALPHA</Atlas><IconSize>256</IconSize><Filename>Isengard_MECIconAtlasAlpha256.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+		<Row><Atlas>ISENGARD_MEC_UNIT_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>Isengard_MECUnitFlagAtlas32.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
 </IconTextureAtlases>
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -172971,6 +173103,7 @@
 		</Row>
   <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><TraitType>TRAIT_ASSASSIN</TraitType></Row>
   <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType></Row>
+		<Row><LeaderType>LEADER_MEC_SARUMAN</LeaderType><TraitType>TRAIT_ISENGARD_INDUSTRY</TraitType></Row>
 </Leader_Traits>
 
 	<Table name="Leaders">
@@ -176527,6 +176660,29 @@
 		</Row>
   <Row><Type>LEADER_ASSASSIN_EZIO</Type><Description>TXT_KEY_LEADER_ASSASSIN_EZIO</Description><Civilopedia>TXT_KEY_LEADER_ASSASSIN_EZIO_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ASSASSIN_EZIO</CivilopediaTag><ArtDefineTag>AssassinEzio_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>7</Boldness><DiploBalance>5</DiploBalance><WarmongerHate>5</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>5</Neediness><Forgiveness>4</Forgiveness><Chattiness>4</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas></Row>
   <Row><Type>LEADER_DPRK_KIM_IL_SUNG</Type><Description>TXT_KEY_LEADER_DPRK_KIM_IL_SUNG</Description><Civilopedia>TXT_KEY_LEADER_DPRK_KIM_IL_SUNG_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_DPRK_KIM_IL_SUNG</CivilopediaTag><ArtDefineTag>NorthKorea_KimIlSung_Scene.xml</ArtDefineTag><VictoryCompetitiveness>8</VictoryCompetitiveness><WonderCompetitiveness>5</WonderCompetitiveness><MinorCivCompetitiveness>4</MinorCivCompetitiveness><Boldness>8</Boldness><DiploBalance>3</DiploBalance><WarmongerHate>3</WarmongerHate><DenounceWillingness>8</DenounceWillingness><DoFWillingness>3</DoFWillingness><Loyalty>4</Loyalty><Neediness>7</Neediness><Forgiveness>2</Forgiveness><Chattiness>3</Chattiness><Meanness>8</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>DPRK_ATLAS</IconAtlas></Row>
+		<Row>
+			<ID>215</ID>
+			<Type>LEADER_MEC_SARUMAN</Type>
+			<Description>TXT_KEY_LEADER_MEC_SARUMAN</Description>
+			<Civilopedia>TXT_KEY_LEADER_MEC_SARUMAN_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_MEC_SARUMAN</CivilopediaTag>
+			<ArtDefineTag>Isengard_Saruman_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>7</VictoryCompetitiveness>
+			<WonderCompetitiveness>6</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>7</Boldness>
+			<DiploBalance>3</DiploBalance>
+			<WarmongerHate>2</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>5</DoFWillingness>
+			<Loyalty>4</Loyalty>
+			<Neediness>4</Neediness>
+			<Forgiveness>4</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>9</PortraitIndex>
+			<IconAtlas>ISENGARD_MEC_ICON_ATLAS</IconAtlas>
+		</Row>
 </Leaders>
 
 	<Table name="LeagueNames">
@@ -188756,6 +188912,7 @@
 		</Row>
   <Row><Type>PLAYERCOLOR_ASSASSIN</Type><PrimaryColor>COLOR_PLAYER_ASSASSIN_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_ASSASSIN_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
   <Row><Type>PLAYERCOLOR_DPRK</Type><PrimaryColor>COLOR_PLAYER_DPRK_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_DPRK_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+		<Row><ID>278</ID><Type>PLAYERCOLOR_MEC_ISENGARD</Type><PrimaryColor>COLOR_PLAYER_MEC_ISENGARD_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_MEC_ISENGARD_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
 </PlayerColors>
 
 	<Table name="PlayerOptions">
@@ -224240,6 +224397,7 @@
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
+		<Row><TraitType>TRAIT_ISENGARD_INDUSTRY</TraitType><ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType><YieldType>YIELD_PRODUCTION</YieldType><Yield>1</Yield></Row>
 	</Trait_ImprovementYieldChanges> 
 	
 	<Table name="Trait_ResourceYieldChanges">
@@ -233434,6 +233592,14 @@
 		</Row>
   <Row><Type>TRAIT_ASSASSIN</Type><Description>TXT_KEY_TRAIT_ASSASSIN</Description><ShortDescription>TXT_KEY_TRAIT_ASSASSIN_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
   <Row><Type>TRAIT_DPRK_KIM_DYNASTY</Type><Description>TXT_KEY_TRAIT_DPRK_KIM_DYNASTY</Description><ShortDescription>TXT_KEY_TRAIT_DPRK_KIM_DYNASTY_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA><MourningInterval>20</MourningInterval><MourningTurns>2</MourningTurns></Row>
+		<Row>
+			<ID>226</ID>
+			<Type>TRAIT_ISENGARD_INDUSTRY</Type>
+			<Description>TXT_KEY_TRAIT_ISENGARD_INDUSTRY</Description>
+			<ShortDescription>TXT_KEY_TRAIT_ISENGARD_INDUSTRY_SHORT</ShortDescription>
+			<ExtraSpies>1</ExtraSpies>
+			<FreeCapitalBuilding>BUILDING_ISENGARD_SPY_RANK</FreeCapitalBuilding>
+		</Row>
 </Traits>
 
 	<Table name="TurnTimers">
@@ -235550,6 +235716,8 @@
 			<FirstSelectionSound>AS2D_BIRTH_CROSSBOWMAN</FirstSelectionSound>
 		</Row>
   <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><SelectionSound>AS2D_SELECT_SCOUT</SelectionSound><FirstSelectionSound>AS2D_BIRTH_SCOUT</FirstSelectionSound></Row>
+		<Row><UnitType>UNIT_MEC_URUK_HAI</UnitType><SelectionSound>AS2D_SELECT_LONGSWORDSMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_LONGSWORDSMAN</FirstSelectionSound></Row>
+		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><SelectionSound>AS2D_SELECT_HORSEMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_HORSEMAN</FirstSelectionSound></Row>
 </UnitGameplay2DScripts>
 
 	<Table name="UnitPromotions">
@@ -274286,6 +274454,10 @@
 			<UnitAIType>UNITAI_RANGED</UnitAIType>
 		</Row>
   <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><UnitAIType>UNITAI_EXPLORE</UnitAIType></Row>
+		<Row><UnitType>UNIT_MEC_URUK_HAI</UnitType><UnitAIType>UNITAI_ATTACK</UnitAIType></Row>
+		<Row><UnitType>UNIT_MEC_URUK_HAI</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
+		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
+		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><UnitAIType>UNITAI_FAST_ATTACK</UnitAIType></Row>
 </Unit_AITypes>
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -276258,6 +276430,8 @@
 			<UnitClassType>UNITCLASS_GATLINGGUN</UnitClassType>
 		</Row>
   <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><UnitClassType>UNITCLASS_AIRSHIP</UnitClassType></Row>
+		<Row><UnitType>UNIT_MEC_URUK_HAI</UnitType><UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType></Row>
+		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><UnitClassType>UNITCLASS_KNIGHT</UnitClassType></Row>
 </Unit_ClassUpgrades>
 
 	<Table name="Unit_Flavors">
@@ -278272,6 +278446,11 @@
 			<Flavor>8</Flavor>
 		</Row>
   <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>7</Flavor></Row>
+		<Row><UnitType>UNIT_MEC_URUK_HAI</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>9</Flavor></Row>
+		<Row><UnitType>UNIT_MEC_URUK_HAI</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>7</Flavor></Row>
+		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>6</Flavor></Row>
+		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>2</Flavor></Row>
+		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>4</Flavor></Row>
 </Unit_Flavors>
 
 	<Table name="Unit_FreePromotions">
@@ -280654,6 +280833,9 @@
 			<PromotionType>PROMOTION_COD_NO_SCOPE</PromotionType>
 		</Row>
   <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType></Row>
+		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType></Row>
+		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType></Row>
+		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><PromotionType>PROMOTION_CITY_PENALTY</PromotionType></Row>
 </Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">
@@ -291983,6 +292165,70 @@
 			<IconAtlas>TERRACOTTA_WARRIOR_ATLAS</IconAtlas>
 			<UnitFlagAtlas>TERRACOTTA_WARRIOR_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
+		<Row>
+			<Type>UNIT_MEC_URUK_HAI</Type>
+			<Description>TXT_KEY_UNIT_MEC_URUK_HAI</Description>
+			<Civilopedia>TXT_KEY_UNIT_MEC_URUK_HAI_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_MEC_URUK_HAI_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_MEC_URUK_HAI_HELP</Help>
+			<Combat>21</Combat>
+			<Cost>145</Cost>
+			<FaithCost>363</FaithCost>
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
+			<Moves>2</Moves>
+			<Class>UNITCLASS_LONGSWORDSMAN</Class>
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<PrereqTech>TECH_STEEL</PrereqTech>
+			<ObsoleteTech>TECH_GUNPOWDER</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_MUSKETMAN</GoodyHutUpgradeUnitClass>
+			<AdvancedStartCost>25</AdvancedStartCost>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<Conscription>3</Conscription>
+			<UnitArtInfo>ART_DEF_UNIT_ISENGARD_URUK_HAI</UnitArtInfo>
+			<UnitFlagIconOffset>8</UnitFlagIconOffset>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>ISENGARD_MEC_ICON_ATLAS</IconAtlas>
+			<ID>392</ID>
+			<UnitFlagAtlas>ISENGARD_MEC_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<Row>
+			<Type>UNIT_ISENGARD_WARG_RIDER</Type>
+			<Description>TXT_KEY_UNIT_ISENGARD_WARG_RIDER</Description>
+			<Civilopedia>TXT_KEY_UNIT_ISENGARD_WARG_RIDER_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_ISENGARD_WARG_RIDER_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_ISENGARD_WARG_RIDER_HELP</Help>
+			<Combat>12</Combat>
+			<Cost>95</Cost>
+			<FaithCost>225</FaithCost>
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
+			<Moves>4</Moves>
+			<Class>UNITCLASS_HORSEMAN</Class>
+			<CombatClass>UNITCOMBAT_MOUNTED</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
+			<ObsoleteTech>TECH_CHIVALRY</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_KNIGHT</GoodyHutUpgradeUnitClass>
+			<HurryCostModifier>20</HurryCostModifier>
+			<AdvancedStartCost>20</AdvancedStartCost>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<UnitArtInfo>ART_DEF_UNIT_ISENGARD_WARG_RIDER</UnitArtInfo>
+			<MoveRate>QUADRUPED</MoveRate>
+			<UnitFlagIconOffset>17</UnitFlagIconOffset>
+			<PortraitIndex>17</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+			<ID>393</ID>
+		</Row>
 </Units>
 
 	<Table name="Victories">
@@ -292574,4 +292820,66 @@
 		<Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType><Modifier>-10</Modifier></Row>
 		<Row><TraitType>TRAIT_WALLACHIA</TraitType><BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType><Modifier>-10</Modifier></Row>
 	</Trait_BuildingClassLocalUnhappinessModifiers>
+	<Language_en_US>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_ISENGARD"><Text>Isengard</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_ORTHANC"><Text>Orthanc</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_FANGORN"><Text>Fangorn</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_ANGRENOST"><Text>Angrenost</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_NAN_CURUNIR"><Text>Nan Curunír</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_METHEDRAS"><Text>Methedras</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_AGLAROND"><Text>Aglarond</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_FORDS_OF_ISEN"><Text>Fords of Isen</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_ANGREN_RIVER"><Text>Angren River</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_WIZARDS_VALE"><Text>Wizard's Vale</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_DOL_BARAN"><Text>Dol Baran</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_GWATHLO"><Text>Gwathló</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_ADORN"><Text>Adorn</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_WELLINGHALL"><Text>Wellinghall</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_DERNDINGLE"><Text>Derndingle</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_DUNBOG"><Text>Dunbog</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_STARKMOOR"><Text>Starkmoor</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_GALTREV"><Text>Galtrev</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_PREN_GWYDH"><Text>Pren Gwydh</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_BONEVALES"><Text>Bonevales</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_TAL_METHEDRAS"><Text>Tal Methedras</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_TRUM_DRENG"><Text>Trum Dreng</Text></Row>
+  <Row Tag="TXT_KEY_CITY_NAME_ISENGARD_DRUWAITH_IAUR"><Text>Drúwaith Iaur</Text></Row>
+  <Row Tag="TXT_KEY_SPY_NAME_ISENGARD_WORMTONGUE"><Text>Wormtongue</Text></Row>
+  <Row Tag="TXT_KEY_SPY_NAME_ISENGARD_LURTZ"><Text>Lurtz</Text></Row>
+  <Row Tag="TXT_KEY_SPY_NAME_ISENGARD_SHARKU"><Text>Sharku</Text></Row>
+  <Row Tag="TXT_KEY_SPY_NAME_ISENGARD_UGLUK"><Text>Uglúk</Text></Row>
+  <Row Tag="TXT_KEY_SPY_NAME_ISENGARD_VRASKI"><Text>Vraski</Text></Row>
+  <Row Tag="TXT_KEY_SPY_NAME_ISENGARD_MAUHUR"><Text>Mauhúr</Text></Row>
+  <Row Tag="TXT_KEY_SPY_NAME_ISENGARD_SHAGRAT"><Text>Shagrat</Text></Row>
+  <Row Tag="TXT_KEY_SPY_NAME_ISENGARD_LUGDUSH"><Text>Lugdush</Text></Row>
+  <Row Tag="TXT_KEY_SPY_NAME_ISENGARD_LOTHO"><Text>Lotho</Text></Row>
+  <Row Tag="TXT_KEY_SPY_NAME_ISENGARD_THRYDAN"><Text>Thrydan</Text></Row>
+  <Row Tag="TXT_KEY_UNIT_MEC_URUK_HAI"><Text>Uruk-hai</Text></Row>
+  <Row Tag="TXT_KEY_UNIT_MEC_URUK_HAI_STRATEGY"><Text>Replaces the Longswordsman. Requires no Iron.</Text></Row>
+  <Row Tag="TXT_KEY_UNIT_MEC_URUK_HAI_HELP"><Text>Replaces the Longswordsman. Requires no Iron.</Text></Row>
+  <Row Tag="TXT_KEY_UNIT_MEC_URUK_HAI_PEDIA"><Text>Saruman fielded Uruk-hai in the War of the Ring. They bore swords, spears and bows of yew, and marched under the White Hand of Isengard.</Text></Row>
+  <Row Tag="TXT_KEY_UNIT_ISENGARD_WARG_RIDER"><Text>Warg Rider</Text></Row>
+  <Row Tag="TXT_KEY_UNIT_ISENGARD_WARG_RIDER_STRATEGY"><Text>Replaces the Horseman. Requires no Horses.</Text></Row>
+  <Row Tag="TXT_KEY_UNIT_ISENGARD_WARG_RIDER_HELP"><Text>Replaces the Horseman. Requires no Horses.</Text></Row>
+  <Row Tag="TXT_KEY_UNIT_ISENGARD_WARG_RIDER_PEDIA"><Text>Orcs rode Wargs, great wolves of Middle-earth, into battle. Saruman sent Warg riders to attack the people of Rohan as they fled to Helm’s Deep.</Text></Row>
+  <Row Tag="TXT_KEY_CIV_MEC_ISENGARD_DESC"><Text>Isengard</Text></Row>
+  <Row Tag="TXT_KEY_CIV_MEC_ISENGARD_SHORT_DESC"><Text>Isengard</Text></Row>
+  <Row Tag="TXT_KEY_CIV_MEC_ISENGARD_ADJECTIVE"><Text>Isengard</Text></Row>
+  <Row Tag="TXT_KEY_CIV_MEC_ISENGARD_TEXT_1"><Text>The Númenóreans in exile built Isengard in the Second Age around the tower of Orthanc, in Nan Curunír at the southern end of the Misty Mountains. From the northwestern corner of Gondor, Isengard guarded the Fords of Isen. Together with Helm's Deep to the south, it protected the Gap of Rohan. The Ring of Isengard enclosed a broad plain, with Orthanc at its center and a single gate to the south. The river Isen rose at Methedras and flowed into Isengard through a portcullis in the northeastern wall.</Text></Row>
+  <Row Tag="TXT_KEY_CIV_MEC_ISENGARD_PEDIA"><Text>The Númenóreans in exile built Isengard in the Second Age around the tower of Orthanc, in Nan Curunír at the southern end of the Misty Mountains. From the northwestern corner of Gondor, Isengard guarded the Fords of Isen. Together with Helm's Deep to the south, it protected the Gap of Rohan. The Ring of Isengard enclosed a broad plain, with Orthanc at its center and a single gate to the south. The river Isen rose at Methedras and flowed into Isengard through a portcullis in the northeastern wall.</Text></Row>
+  <Row Tag="TXT_KEY_CIV_MEC_ISENGARD_HEADING_1"><Text>History</Text></Row>
+  <Row Tag="TXT_KEY_LEADER_MEC_SARUMAN"><Text>Saruman</Text></Row>
+  <Row Tag="TXT_KEY_LEADER_MEC_SARUMAN_PEDIA"><Text>Saruman the White was the first of the five Wizards to arrive in Middle-earth. He led the Istari and the White Council against Sauron. From Orthanc he studied the arts of the enemy and came to desire the One Ring for himself. He allied Isengard with Mordor while seeking to supplant Sauron. His power was broken at the Hornburg and at Isengard.</Text></Row>
+  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_MEC_SARUMAN_NAME"><Text>Saruman</Text></Row>
+  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_MEC_SARUMAN_SUBTITLE"><Text>The White</Text></Row>
+  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_MEC_SARUMAN_LIVED"><Text>Died in Third Age 3019</Text></Row>
+  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_MEC_SARUMAN_TITLES_1"><Text>Head of the White Council</Text></Row>
+  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_MEC_SARUMAN_HEADING_1"><Text>History</Text></Row>
+  <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_MEC_SARUMAN_TEXT_1"><Text>Saruman the White was the first of the five Wizards to arrive in Middle-earth. He led the Istari and the White Council against Sauron. From Orthanc he studied the arts of the enemy and came to desire the One Ring for himself. He allied Isengard with Mordor while seeking to supplant Sauron. His power was broken at the Hornburg and at Isengard.</Text></Row>
+  <Row Tag="TXT_KEY_LEADER_MEC_SARUMAN_DEFEATED_1"><Text>I have failed!</Text></Row>
+  <Row Tag="TXT_KEY_LEADER_MEC_SARUMAN_FIRSTGREETING_1"><Text>You would be wise to join me. No one can resist the Voice of Saruman.</Text></Row>
+  <Row Tag="TXT_KEY_TRAIT_ISENGARD_INDUSTRY_SHORT"><Text>Industry of Isengard</Text></Row>
+  <Row Tag="TXT_KEY_TRAIT_ISENGARD_INDUSTRY"><Text>+1 [ICON_PRODUCTION] Production from Lumber Mills. 1 extra Spy. Spies start as Agents (Rank 2).</Text></Row>
+  <Row Tag="TXT_KEY_CIV5_DAWN_ISENGARD_TEXT"><Text>Saruman the White was the first of the five Wizards to arrive in Middle-earth. He led the Istari and the White Council against Sauron. From Orthanc he studied the arts of the enemy and came to desire the One Ring for himself. He allied Isengard with Mordor while seeking to supplant Sauron. His power was broken at the Hornburg and at Isengard.[NEWLINE][NEWLINE]Saruman, the time has come to rebuild the armies of Isengard. Can you build a civilization that will stand the test of time?</Text></Row>
+	</Language_en_US>
 </GameData> 

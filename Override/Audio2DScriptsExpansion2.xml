@@ -19,5 +19,21 @@
 			<iMinVolume>80</iMinVolume>
 			<iMaxVolume>80</iMaxVolume>
 		</Script2DSound>
+		<Script2DSound>
+			<ScriptID>AS2D_LEADER_MUSIC_MEC_SARUMAN_PEACE</ScriptID>
+			<SoundID>SND_LEADER_MUSIC_BLUETOOTH_PEACE</SoundID>
+			<SoundType>GAME_MUSIC</SoundType>
+			<iMinVolume>55</iMinVolume>
+			<iMaxVolume>55</iMaxVolume>
+			<bIsMusic>1</bIsMusic>
+		</Script2DSound>
+		<Script2DSound>
+			<ScriptID>AS2D_LEADER_MUSIC_MEC_SARUMAN_WAR</ScriptID>
+			<SoundID>SND_LEADER_MUSIC_BLUETOOTH_WAR</SoundID>
+			<SoundType>GAME_MUSIC</SoundType>
+			<iMinVolume>55</iMinVolume>
+			<iMaxVolume>55</iMaxVolume>
+			<bIsMusic>1</bIsMusic>
+		</Script2DSound>
 	</Script2DSounds>
 </Script2DFile>

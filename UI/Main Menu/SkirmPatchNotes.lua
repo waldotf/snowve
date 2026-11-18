@@ -30,6 +30,7 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]A tier:[ENDCOLOR] Call of Duty, Pokemon, Sim City, Tikal.",
    "[COLOR_YELLOW]B tier:[ENDCOLOR] Assassin's Creed, Olmec, Oregon, Paraguay, Qin, R'lyeh, Triumvirate, Wallachia.",
    "[COLOR_YELLOW]C tier:[ENDCOLOR] Skyrim. [COLOR_YELLOW]D tier:[ENDCOLOR] North Korea.",
+   "[COLOR_YELLOW]F tier:[ENDCOLOR] Isengard (Saruman). +1 [ICON_PRODUCTION] Production from Lumber Mills. 1 extra Spy. Spies start as Agents (Rank 2). Uruk-hai (Longswordsman, 145 [ICON_PRODUCTION] Production, no Iron), Warg Rider (Horseman, 95 [ICON_PRODUCTION] Production, no Horses).",
    "Abilities and uniques: see the Civilopedia."
   } },
   { Header = "Civilizations", Entries = {

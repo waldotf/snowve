@@ -153,7 +153,8 @@ M.F = {
     "Papal States",
     "Sweden",
 	--"Vietnam", "Barbarians",
-    "Turkey"
+    "Turkey",
+    "Isengard"
 }
 
 -- Civilization of each name in the tier lists. The names there are only
@@ -222,6 +223,7 @@ M.CivTypes = {
 	["Indonesia"] = "CIVILIZATION_INDONESIA",
 	["Ireland"] = "CIVILIZATION_IRELAND",
 	["Iroquois"] = "CIVILIZATION_IROQUOIS",
+	["Isengard"] = "CIVILIZATION_MEC_ISENGARD",
 	["Israel"] = "CIVILIZATION_ISRAEL",
 	["Italy"] = "CIVILIZATION_ITALY",
 	["Japan"] = "CIVILIZATION_JAPAN",

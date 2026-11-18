@@ -6,6 +6,13 @@
 
 - Sweden – Swedish Arms gives 2 Caroleans (was 1, as its tooltip already said) and costs 248 Production (was 165).
 
+### New civilization — Isengard (F tier)
+
+- Saruman leads Isengard. Industry of Isengard gives +1 Production from Lumber Mills and 1 extra Spy. Spies start as Agents (Rank 2).
+- Uruk-hai replaces the Longswordsman. It costs 145 Production (was 135) and requires no Iron.
+- Warg Rider replaces the Horseman. It costs 95 Production (was 85) and requires no Horses.
+- Art from Yenyang's Middle Earth Civilizations. See [art credits](NATIVE-CIVS-ART-CREDITS.md#isengard).
+
 ## 8.5.3-B4.1
 
 ### Maps
