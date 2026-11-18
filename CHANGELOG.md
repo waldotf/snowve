@@ -26,7 +26,7 @@
 
 ### Mordor (new civilization)
 
-- Sauron, tier D. Land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 13 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras). Can cross Mountains and coast without embarking. Takes 25 HP damage if it ends a turn on a Mountain. Adjacent enemy land units suffer -10% Combat Strength.
+- Sauron, tier D. Land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 13 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras; adjacent enemy land units suffer -10% Combat Strength).
 ### New civilization — Isengard (F tier)
 
 - Saruman leads Isengard. Industry of Isengard gives +10 Production from removing Forests, Jungles and Marshes and +1 Production from Lumber Mills.

@@ -281605,7 +281605,6 @@
 	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_GREAT_GENERAL</PromotionType></Row>
 	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType></Row>
 	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_CITY_PENALTY</PromotionType></Row>
-	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_HOVERING_UNIT</PromotionType></Row>
 	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_MEC_AURA_OF_TERROR</PromotionType></Row>
 		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType></Row>
 		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType></Row>

@@ -5,7 +5,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 ## New civilizations
 
 - **Gondor** (Aragorn, D). Workers build improvements 25% faster. +50% Production towards Walls and Castles. Citadel Guard (Pikeman, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).
-- **Mordor** (Sauron, D). Land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 13 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras). Can cross Mountains and coast without embarking. Takes 25 HP damage if it ends a turn on a Mountain. Adjacent enemy land units suffer -10% Combat Strength.
+- **Mordor** (Sauron, D). Land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 13 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras; adjacent enemy land units suffer -10% Combat Strength).
 - **Atlantis** (Amphitrite, S): internal trade routes +3 Food and +1 Culture, River tiles +1 Gold from Civil Service. River Guardian (Spearman), Atlantean Cargo Ship (Caravan).
 - **Bingus Empire** (Bingus, S): +1 Happiness from cities on rivers. Bingus Worker (cheaper, no maintenance), Bingus Colosseum (+2 Production, +1 Food while the city has no Granary).
 - **Minecraft** (Steve, S): Creative Mode, choose a bonus for the Capital every turn. Steve (Worker), Creeper (Catapult), Crafting Table (Workshop).
