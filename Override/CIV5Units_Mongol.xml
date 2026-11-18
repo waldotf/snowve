@@ -224,6 +224,31 @@
 			The reload couldn't carry on by itself. Host the autosave from Multiplayer > Host Game > Load Game, or join the host's lobby from the server list.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_BLOCKED">
+		<Text>
+			[COLOR_WARNING_TEXT]Not ready yet:[ENDCOLOR] {1_List}. Ready works once every slot has a player who is connected and has a ping.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_EMPTY_SLOT">
+		<Text>
+			slot {1_Num} is empty
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_NOT_CONNECTED">
+		<Text>
+			{1_Name} isn't connected
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_NO_PING">
+		<Text>
+			no ping to {1_Name} yet
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_UNREADIED">
+		<Text>
+			[COLOR_WARNING_TEXT]A player disconnected, so you are no longer ready.[ENDCOLOR] Ready up again once everyone is connected.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_MAPINFO_OPEN_TT"> 
 		<Text>
 			[COLOR_POSITIVE_TEXT]Map Info[ENDCOLOR][NEWLINE]Strategic resources, luxuries, ideologies and pantheons on this map.
