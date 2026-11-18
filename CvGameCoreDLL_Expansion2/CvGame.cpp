@@ -12896,10 +12896,10 @@ void CvGame::PopulateDigSite(CvPlot& kPlot, EraTypes eEra, GreatWorkArtifactClas
 }
 
 //	--------------------------------------------------------------------------------
-/// An antiquity site placed after the world's sites (Japan's bonus sites, CvCity::SpawnResource, when someone already
-/// had Archaeology before Japan reached Education): an artifact rolled as SpawnArchaeologySitesHistorically rolls a
-/// made-up one, from an era before the highest any civ has reached. Before the world's sites are placed nothing is
-/// needed here: SpawnArchaeologySitesHistorically fills every site already on the map.
+/// An antiquity site placed after the world's sites (Japan's bonus site from a city's first University,
+/// CvCity::SpawnResource; Japan's Education has usually placed the world's sites by then): an artifact rolled as
+/// SpawnArchaeologySitesHistorically rolls a made-up one, from an era before the highest any civ has reached. Before
+/// the world's sites are placed nothing is needed here: SpawnArchaeologySitesHistorically fills every site on the map.
 void CvGame::PopulateLateDigSite(CvPlot& kPlot)
 {
 	if (kPlot.GetArchaeologicalRecord().m_eArtifactType != NO_GREAT_WORK_ARTIFACT_CLASS)
@@ -13147,8 +13147,8 @@ void CvGame::SpawnArchaeologySitesHistorically()
 				}
 
 				// Snowve: not counted toward the world's sites. The only sites on the map before now are Japan's bonus
-				// ones (one per city at Education, CvCity::SpawnResource), which are extra; counted, they would take
-				// that many from everyone else, Japan's Education usually coming first.
+				// ones (a city's first University, CvCity::SpawnResource), which are extra; counted, they would take
+				// that many from everyone else.
 			}
 
 			historicalDigSites[i] = pPlot->GetArchaeologicalRecord();

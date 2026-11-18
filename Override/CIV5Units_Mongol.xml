@@ -146032,7 +146032,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1901 - 1975 AD</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_DESC">
-		<Text>+3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed. Reaching Education places the world's Antiquity Sites and a bonus Antiquity Site in each of your cities.</Text>
+		<Text>+3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed. Reaching Education places the world's Antiquity Sites. The first time a city completes a University, an Antiquity Site appears near it.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_SHORT_DESC">
 		<Text>Bunkazai</Text>
