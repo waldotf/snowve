@@ -193,10 +193,16 @@ function AddSnowveMapHeading(pullDown, entries, i)
 	if(entries[1] == nil or not IsSnowveMapScript(entries[1].FileName)) then
 		return;
 	end
+	-- Civ's ipairs starts at 0 when a table has [0]: the single player list keeps its Random entry there. No heading for it.
+	if(i < 1) then
+		return;
+	end
+	local entry = entries[i];
+	local previous = entries[i - 1];
 	local textKey = nil;
 	if(i == 1) then
 		textKey = "TXT_KEY_SNOWVE_MAPS_HEADING";
-	elseif(not IsSnowveMapScript(entries[i].FileName) and IsSnowveMapScript(entries[i - 1].FileName)) then
+	elseif(not IsSnowveMapScript(entry.FileName) and IsSnowveMapScript(previous.FileName)) then
 		textKey = "TXT_KEY_SNOWVE_OTHER_MAPS_HEADING";
 	end
 	if(textKey == nil) then

@@ -2849,7 +2849,8 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 		}
 
 		// Is this City being Occupied?
-		if(pNewCity->getOriginalOwner() != GetID())
+		// Middle City-States option: a middle city-state is never occupied and has no resistance (capturing it is free)
+		if(pNewCity->getOriginalOwner() != GetID() && !pNewCity->IsMiddleCityState())
 		{
 			pNewCity->SetOccupied(true);
 
@@ -3474,6 +3475,12 @@ bool CvPlayer::CanLiberatePlayer(PlayerTypes ePlayer)
 //	--------------------------------------------------------------------------------
 bool CvPlayer::CanLiberatePlayerCity(PlayerTypes ePlayer)
 {
+	// Middle City-States option: a middle city-state is never liberated (with the option on, every city-state is one)
+	if(GC.getGame().IsMiddleCityStatesOption() && GET_PLAYER(ePlayer).isMinorCiv())
+	{
+		return false;
+	}
+
 	if (!GET_PLAYER(ePlayer).isAlive())
 	{
 		return CanLiberatePlayer(ePlayer);
@@ -5814,6 +5821,12 @@ bool CvPlayer::canRaze(CvCity* pCity, bool bIgnoreCapitals) const
 		return false;
 	}
 
+	// Middle City-States option: a middle city-state can never be razed
+	if(pCity->IsMiddleCityState())
+	{
+		return false;
+	}
+
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if(pkScriptSystem)
 	{
@@ -7876,14 +7889,14 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 							return false;
 
 						// If we have less than 5 to go, list what cities need them
-						int iNonPuppetCities = getNumCities() - GetNumPuppetCities();
+						int iNonPuppetCities = getNumCities() - GetNumPuppetCities() - GetNumMiddleCityStates(false);
 						if(iNumNeeded == iNonPuppetCities && iNumNeeded - iNumHave < 5)
 						{
 							(*toolTipSink) += "[NEWLINE]";
 
 							for(pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 							{
-								if(pLoopCity && !pLoopCity->IsPuppet() && pLoopCity->GetCityBuildings()->GetNumBuilding(ePrereqBuilding) == 0)
+								if(pLoopCity && !pLoopCity->IsPuppet() && !pLoopCity->IsMiddleCityState() && pLoopCity->GetCityBuildings()->GetNumBuilding(ePrereqBuilding) == 0)
 								{
 									(*toolTipSink) += pLoopCity->getName();
 									(*toolTipSink) += " ";
@@ -8352,9 +8365,11 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 
 	iProductionNeeded = pkBuildingInfo->GetProductionCost();
 
-	if(pkBuildingInfo->GetNumCityCostMod() > 0 && getNumCities() > 0)
+	// Middle City-States option: middle city-states don't raise the cost
+	const int iNumCostCities = getNumCities() - GetNumMiddleCityStates(true);
+	if(pkBuildingInfo->GetNumCityCostMod() > 0 && iNumCostCities > 0)
 	{
-		iProductionNeeded += (pkBuildingInfo->GetNumCityCostMod() * getNumCities());
+		iProductionNeeded += (pkBuildingInfo->GetNumCityCostMod() * iNumCostCities);
 	}
 
 	// Extra cost per finished building of a class (Canterbury Cathedral: +30 per Temple)
@@ -8741,7 +8756,8 @@ int CvPlayer::getBuildingClassPrereqBuilding(BuildingTypes eBuilding, BuildingCl
 		const CvCity* pLoopCity = NULL;
 		for(pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 		{
-			if(pLoopCity && !pLoopCity->IsPuppet())
+			// Middle City-States option: a middle city-state never needs the building
+			if(pLoopCity && !pLoopCity->IsPuppet() && !pLoopCity->IsMiddleCityState())
 			{
 				iNonPuppetCities++;
 			}
@@ -13110,6 +13126,12 @@ int CvPlayer::GetUnhappiness(CvCity* pAssumeCityAnnexed, CvCity* pAssumeCityPupp
 /// Used for providing info to the player
 int CvPlayer::GetUnhappinessFromCityForUI(CvCity* pCity) const
 {
+	// Middle City-States option: a middle city-state causes no unhappiness
+	if(pCity != NULL && pCity->IsMiddleCityState())
+	{
+		return 0;
+	}
+
 	int iNumCitiesUnhappinessTimes100 = 0;
 	int iPopulationUnhappinessTimes100 = 0;
 
@@ -13198,6 +13220,12 @@ int CvPlayer::GetUnhappinessFromCityCount(CvCity* pAssumeCityAnnexed, CvCity* pA
 	int iLoop;
 	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
+		// Middle City-States option: a middle city-state causes no unhappiness
+		if(pLoopCity->IsMiddleCityState())
+		{
+			continue;
+		}
+
 		bCityValid = false;
 
 		// Assume city is puppeted, and counts
@@ -13248,6 +13276,12 @@ int CvPlayer::GetUnhappinessFromCapturedCityCount(CvCity* pAssumeCityAnnexed, Cv
 	int iLoop;
 	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
+		// Middle City-States option: a middle city-state causes no unhappiness
+		if(pLoopCity->IsMiddleCityState())
+		{
+			continue;
+		}
+
 		bCityValid = false;
 
 		// Assume city is puppeted, and does NOT count
@@ -13303,6 +13337,12 @@ int CvPlayer::GetUnhappinessFromCityPopulation(CvCity* pAssumeCityAnnexed, CvCit
 	int iLoop;
 	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
+		// Middle City-States option: a middle city-state causes no unhappiness
+		if(pLoopCity->IsMiddleCityState())
+		{
+			continue;
+		}
+
 		bCityValid = false;
 
 		// Assume pLoopCity is Annexed, and does NOT count
@@ -13372,6 +13412,12 @@ int CvPlayer::GetUnhappinessFromPuppetCityPopulation() const
 	int iLoop = 0;
 	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
+		// Middle City-States option: a middle city-state causes no unhappiness
+		if(pLoopCity->IsMiddleCityState())
+		{
+			continue;
+		}
+
 		bool bCityValid = false;
 
 		if(pLoopCity->IsPuppet())
@@ -13432,6 +13478,12 @@ int CvPlayer::GetUnhappinessFromCitySpecialists(CvCity* pAssumeCityAnnexed, CvCi
 	int iLoop;
 	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
+		// Middle City-States option: a middle city-state causes no unhappiness
+		if(pLoopCity->IsMiddleCityState())
+		{
+			continue;
+		}
+
 		bCityValid = false;
 
 		// Assume pLoopCity is Annexed, and does NOT count
@@ -13504,6 +13556,12 @@ int CvPlayer::GetUnhappinessFromOccupiedCities(CvCity* pAssumeCityAnnexed, CvCit
 	int iLoop;
 	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
+		// Middle City-States option: a middle city-state causes no unhappiness
+		if(pLoopCity->IsMiddleCityState())
+		{
+			continue;
+		}
+
 		bCityValid = false;
 
 		// Assume pLoopCity is Annexed, and counts
@@ -14343,7 +14401,8 @@ int CvPlayer::GetGoldenAgeProgressThreshold() const
 	iThreshold += GetNumGoldenAges() * /*500*/ GC.getGOLDEN_AGE_EACH_GA_ADDITIONAL_HAPPINESS();
 
 	// Increase cost based on the # of cities in the empire
-	int iCostExtra = int(iThreshold * (getNumCities() - 1) * /*0.02*/ GC.getGOLDEN_AGE_THRESHOLD_CITY_MULTIPLIER());
+	// Middle City-States option: middle city-states don't count
+	int iCostExtra = int(iThreshold * std::max(0, getNumCities() - GetNumMiddleCityStates(true) - 1) * /*0.02*/ GC.getGOLDEN_AGE_THRESHOLD_CITY_MULTIPLIER());
 	iThreshold += iCostExtra;
 
 	if(GetGoldenAgeMeterMod() != 0)
@@ -26454,6 +26513,7 @@ int CvPlayer::GetMaxEffectiveCities(bool bIncludePuppets)
 
 	// Don't count cities where the player hasn't decided yet what to do with them or ones that are currently being razed
 	int iNumLimboCities = 0;
+	int iNumMiddlePuppets = 0;
 	const CvCity* pLoopCity;
 	int iLoop;
 	for(pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
@@ -26462,8 +26522,17 @@ int CvPlayer::GetMaxEffectiveCities(bool bIncludePuppets)
 		{
 			iNumLimboCities++;
 		}
+		// Middle City-States option: a middle city-state adds nothing to policy, tech or University costs
+		else if(pLoopCity->IsMiddleCityState())
+		{
+			if(pLoopCity->IsPuppet())
+				iNumMiddlePuppets++;
+			else
+				iNumLimboCities++;
+		}
 	}
 	iNumCities -= iNumLimboCities;
+	iNumPuppetCities -= iNumMiddlePuppets;
 
 	if(iNumCities == 0)	// If we don't pretend the player has at least one city it screws up the math
 		iNumCities = 1;
@@ -26477,6 +26546,27 @@ int CvPlayer::GetMaxEffectiveCities(bool bIncludePuppets)
 	}
 
 	return m_iMaxEffectiveCities;
+}
+//	--------------------------------------------------------------------------------
+/// Middle City-States option: how many middle city-states does this player own? They add nothing to per-city costs.
+int CvPlayer::GetNumMiddleCityStates(bool bIncludePuppets) const
+{
+	if(!GC.getGame().IsMiddleCityStatesOption())
+	{
+		return 0;
+	}
+
+	int iNum = 0;
+	int iLoop;
+	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		if(pLoopCity->IsMiddleCityState() && (bIncludePuppets || !pLoopCity->IsPuppet()))
+		{
+			iNum++;
+		}
+	}
+
+	return iNum;
 }
 //	--------------------------------------------------------------------------------
 /// How many Natural Wonders has this player found in its area?

@@ -2101,6 +2101,14 @@ void CvMinorCivAI::DoChangeAliveStatus(bool bAlive)
 /// First contact
 void CvMinorCivAI::DoFirstContactWithMajor(TeamTypes eTeam, bool bSuppressMessages)
 {
+	// Middle City-States option: a city-state goes to war with every major it meets, for good. No gifts, no quests.
+	if(GC.getGame().IsMiddleCityStatesOption())
+	{
+		SetPermanentWar(eTeam, true);
+		GET_TEAM(GetPlayer()->getTeam()).declareWar(eTeam);
+		return;
+	}
+
 	// Set intrusion flag (used for unit movement)
 	for(int iPlayerLoop = 0; iPlayerLoop < MAX_MAJOR_CIVS; iPlayerLoop++)
 	{
@@ -2436,6 +2444,9 @@ void CvMinorCivAI::DoRemoveStartingResources(CvPlot* pCityPlot)
 {
 	CvAssertMsg(pCityPlot != NULL, "City's plot should not be NULL. Please send Anton your save file and version.");
 	if (pCityPlot == NULL) return;
+
+	// Middle City-States option: the city's luxury stays for whoever captures it
+	if (GC.getGame().IsMiddleCityStatesOption()) return;
 
 	MinorCivTraitTypes eTrait = GetTrait();
 
@@ -8309,6 +8320,10 @@ bool CvMinorCivAI::CanMajorBullyGold(PlayerTypes ePlayer, int iSpecifiedBullyMet
 	if(!GetPlayer()->isAlive())
 		return false;
 
+	// Middle City-States option: a middle city-state can't be made to pay tribute
+	if(GC.getGame().IsMiddleCityStatesOption())
+		return false;
+
 	return (iSpecifiedBullyMetric >= 0);
 }
 
@@ -8358,6 +8373,10 @@ bool CvMinorCivAI::CanMajorBullyUnit(PlayerTypes ePlayer, int iSpecifiedBullyMet
 
 	// Can't bully us if we're dead!
 	if(!GetPlayer()->isAlive())
+		return false;
+
+	// Middle City-States option: a middle city-state can't be made to pay tribute
+	if(GC.getGame().IsMiddleCityStatesOption())
 		return false;
 
 	return (iSpecifiedBullyMetric >= 0);
@@ -9467,7 +9486,7 @@ void CvMinorCivAI::SetPermanentWar(TeamTypes eTeam, bool bValue)
 	CvAssertMsg(eTeam < MAX_TEAMS, "eTeam is expected to be within maximum bounds (invalid Index)");
 	if(eTeam < 0 || eTeam >= MAX_TEAMS) return;
 
-	if(ENABLE_PERMANENT_WAR)
+	if(ENABLE_PERMANENT_WAR || GC.getGame().IsMiddleCityStatesOption())
 		m_abPermanentWar[eTeam] = bValue;
 }
 

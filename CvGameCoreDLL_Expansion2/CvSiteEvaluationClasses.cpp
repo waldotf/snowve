@@ -167,6 +167,13 @@ bool CvCitySiteEvaluator::CanFound(CvPlot* pPlot, const CvPlayer* pPlayer, bool 
 				{
 					if(pLoopPlot->isCity())
 					{
+						// Middle City-States option: a neutral middle city-state doesn't keep players from settling near it
+						const CvCity* pLoopCity = pLoopPlot->getPlotCity();
+						if(pLoopCity != NULL && pLoopCity->IsNeutralMiddleCityState())
+						{
+							continue;
+						}
+
 						if(pLoopPlot->getLandmass() == pPlot->getLandmass())
 						{
 							return false;

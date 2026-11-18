@@ -153046,6 +153046,18 @@ Fruitstrike
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<!-- Read by CvGame::IsMiddleCityStatesOption: the lobby's city-states are founded in mirrored pairs on the map's
+		     midline (CvGame::DoPlaceMiddleCityStates) as neutral, idle cities to fight over. Off by default. -->
+		<Row>
+			<ID>59</ID>
+			<Type>GAMEOPTION_SNOWVE_MIDDLE_CS</Type>
+			<Description>TXT_KEY_GAME_OPTION_SNOWVE_MIDDLE_CS</Description>
+			<Help>TXT_KEY_GAME_OPTION_SNOWVE_MIDDLE_CS_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>true</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">

@@ -1790,13 +1790,14 @@ void CvCity::doTurn()
 		DoTestResourceDemanded();
 
 		// Culture accumulation
-		if (getJONSCulturePerTurnTimes100() > 0)
+		// Middle City-States option: a neutral middle city-state's borders never grow
+		if (getJONSCulturePerTurnTimes100() > 0 && !IsNeutralMiddleCityState())
 		{
 			ChangeJONSCultureStoredTimes100(getJONSCulturePerTurnTimes100());
 		}
 
 		// Enough Culture to acquire a new Plot?
-		if (GetJONSCultureStoredTimes100() >= GetJONSCultureThreshold() * 100)
+		if (GetJONSCultureStoredTimes100() >= GetJONSCultureThreshold() * 100 && !IsNeutralMiddleCityState())
 		{
 			DoJONSCultureLevelIncrease();
 		}
@@ -2619,6 +2620,12 @@ bool CvCity::isBuildingsMaxed() const
 bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool bIgnoreCost, bool bWillPurchase, CvString* toolTipSink) const
 {
 	VALIDATE_OBJECT
+
+	// Middle City-States option: a neutral middle city-state builds nothing
+	if(IsNeutralMiddleCityState())
+	{
+		return false;
+	}
 	if(eUnit == NO_UNIT)
 	{
 		return false;
@@ -2755,6 +2762,12 @@ bool CvCity::canTrain(UnitCombatTypes eUnitCombat) const
 bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVisible, bool bIgnoreCost, CvString* toolTipSink) const
 {
 	VALIDATE_OBJECT
+
+	// Middle City-States option: a neutral middle city-state builds nothing
+	if(IsNeutralMiddleCityState())
+	{
+		return false;
+	}
 	BuildingTypes ePrereqBuilding;
 	int iI;
 
@@ -2948,6 +2961,12 @@ bool CvCity::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisible)
 {
 	VALIDATE_OBJECT
 
+	// Middle City-States option: a neutral middle city-state builds nothing
+	if(IsNeutralMiddleCityState())
+	{
+		return false;
+	}
+
 	if(!(GET_PLAYER(getOwner()).canCreate(eProject, bContinue, bTestVisible)))
 	{
 		return false;
@@ -3016,6 +3035,12 @@ bool CvCity::canPrepare(SpecialistTypes eSpecialist, bool bContinue) const
 bool CvCity::canMaintain(ProcessTypes eProcess, bool bContinue) const
 {
 	VALIDATE_OBJECT
+
+	// Middle City-States option: a neutral middle city-state builds nothing
+	if(IsNeutralMiddleCityState())
+	{
+		return false;
+	}
 
 	if(!(GET_PLAYER(getOwner()).canMaintain(eProcess, bContinue)))
 	{
@@ -7699,6 +7724,24 @@ bool CvCity::isCapital() const
 {
 	VALIDATE_OBJECT
 	return (GET_PLAYER(getOwner()).getCapitalCity() == this);
+}
+
+//	--------------------------------------------------------------------------------
+/// Middle City-States option: was this city founded by a city-state (a middle city-state)? Stays true after any number
+/// of captures: it still can't be razed or destroyed by nukes, and its owner pays nothing for it (CvPlayer costs).
+bool CvCity::IsMiddleCityState() const
+{
+	VALIDATE_OBJECT
+	return GC.getGame().IsMiddleCityStatesOption() && getOriginalOwner() != NO_PLAYER && GET_PLAYER(getOriginalOwner()).isMinorCiv();
+}
+
+//	--------------------------------------------------------------------------------
+/// Middle City-States option: is this a middle city-state still owned by its city-state? While neutral it doesn't
+/// grow, build, fire or expand its borders, and doesn't keep players from settling near it.
+bool CvCity::IsNeutralMiddleCityState() const
+{
+	VALIDATE_OBJECT
+	return GC.getGame().IsMiddleCityStatesOption() && GET_PLAYER(getOwner()).isMinorCiv();
 }
 
 //	--------------------------------------------------------------------------------
@@ -15137,6 +15180,12 @@ void CvCity::doGrowth()
 		return;
 	}
 
+	// Middle City-States option: a neutral middle city-state stays at its starting population
+	if(IsNeutralMiddleCityState())
+	{
+		return;
+	}
+
 	int iDiff = foodDifferenceTimes100();
 
 	if(iDiff < 0)
@@ -16619,6 +16668,10 @@ bool CvCity::canRangeStrike() const
 
 	// Can't shoot when in resistance
 	if(IsResistance() || IsRazing())
+		return false;
+
+	// Middle City-States option: a neutral middle city-state never fires
+	if(IsNeutralMiddleCityState())
 		return false;
 
 	// Can't shoot if we have no HP left (shouldn't really ever happen)

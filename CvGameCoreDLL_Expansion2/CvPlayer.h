@@ -1621,6 +1621,7 @@ public:
 
 	int GetNumPuppetCities() const;
 	int GetMaxEffectiveCities(bool bIncludePuppets = false);
+	int GetNumMiddleCityStates(bool bIncludePuppets) const;
 
 	int GetNumNaturalWondersDiscoveredInArea() const;
 	void SetNumNaturalWondersDiscoveredInArea(int iValue);

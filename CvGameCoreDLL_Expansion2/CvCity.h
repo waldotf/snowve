@@ -266,6 +266,8 @@ public:
 
 	bool isCapital() const;
 	bool IsOriginalCapital() const;
+	bool IsMiddleCityState() const;
+	bool IsNeutralMiddleCityState() const;
 	bool IsOriginalMajorCapital() const; // is the original capital of a major civ
 	bool IsEverCapital() const;
 	void SetEverCapital(bool bValue);

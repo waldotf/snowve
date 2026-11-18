@@ -106,6 +106,12 @@ void CvDllNetMessageHandler::ResponseChangeWar(PlayerTypes ePlayer, TeamTypes eR
 	}
 	else
 	{
+		// Middle City-States option: no peace with a city-state (they are all middle city-states)
+		if(GC.getGame().IsMiddleCityStatesOption() && GET_TEAM(eRivalTeam).isMinorCiv())
+		{
+			return;
+		}
+
 		kTeam.makePeace(eRivalTeam);
 	}
 }

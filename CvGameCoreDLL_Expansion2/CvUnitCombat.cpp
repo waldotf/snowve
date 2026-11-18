@@ -2208,7 +2208,7 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 					GET_PLAYER(eAttackerOwner).ChangeNukeDamageDealt(std::max(0, std::min(kEntry.GetFinalDamage(), pkCity->GetMaxHitPoints()) - pkCity->getDamage()));
 				}
 
-				if(kEntry.GetFinalDamage() >= pkCity->GetMaxHitPoints() && !pkCity->IsOriginalCapital())
+				if(kEntry.GetFinalDamage() >= pkCity->GetMaxHitPoints() && !pkCity->IsOriginalCapital() && !pkCity->IsMiddleCityState()) // never a middle city-state
 				{
 					auto_ptr<ICvCity1> pkDllCity(new CvDllCity(pkCity));
 					gDLL->GameplayCitySetDamage(pkDllCity.get(), 0, pkCity->getDamage()); // to stop the fires
@@ -2369,7 +2369,7 @@ void CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDam
 					bool bKillCity = false;
 
 					// Is the city wiped out? - no capitals!
-					if(!pLoopCity->IsOriginalCapital())
+					if(!pLoopCity->IsOriginalCapital() && !pLoopCity->IsMiddleCityState()) // never a middle city-state
 					{
 						if(iDamageLevel > 1)
 						{

@@ -110,6 +110,7 @@ CvGame::CvGame() :
 	, m_iTurnTimerSpeedIndex(0)
 	, m_bIsPaused(false)
 	, m_iAutocracyWorkerTerrainOption(-1)
+	, m_iMiddleCityStatesOption(-1)
 	, m_iTurnResetOption(-1)
 	, m_iTurnResetLastTurnOption(-1)
 	, m_iDealsEndAfterTurnOption(-1)
@@ -739,6 +740,9 @@ void CvGame::setInitialItems(CvGameInitialItemsOverrides& kInitialItemOverrides)
 		}
 	}
 
+	// Middle City-States option: city-states found their cities before anyone gets units
+	DoPlaceMiddleCityStates();
+
 	initFreeUnits(kInitialItemOverrides);
 
 	m_iEarliestBarbarianReleaseTurn = getHandicapInfo().getEarliestBarbarianReleaseTurn() + GC.getGame().getJonRandNum(GC.getAI_TACTICAL_BARBARIAN_RELEASE_VARIATION(), "Barbarian Release Turn") + 1;
@@ -1201,6 +1205,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_fLastTurnTimerReading = -1.f;
 	m_iTurnTimerSpeedIndex = 0;
 	m_iAutocracyWorkerTerrainOption = -1;
+	m_iMiddleCityStatesOption = -1;
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
 	m_iDealsEndAfterTurnOption = -1;
@@ -7779,6 +7784,307 @@ bool CvGame::IsAutocracyWorkerTerrainOption() const
 }
 
 //	--------------------------------------------------------------------------------
+/// Middle City-States lobby option. Read once and cached; not saved, so a loaded game reads it again.
+bool CvGame::IsMiddleCityStatesOption() const
+{
+	if(m_iMiddleCityStatesOption < 0)
+	{
+		m_iMiddleCityStatesOption = isOption("GAMEOPTION_SNOWVE_MIDDLE_CS") ? 1 : 0;
+	}
+
+	return m_iMiddleCityStatesOption == 1;
+}
+
+namespace
+{
+// Mountains within 2 tiles: a middle city-state leans to the side of the midline with fewer of them
+int MiddleCityStateMountainsNear(const CvPlot* pPlot)
+{
+	int iCount = 0;
+	for(int iDX = -2; iDX <= 2; iDX++)
+	{
+		for(int iDY = -2; iDY <= 2; iDY++)
+		{
+			const CvPlot* pLoopPlot = plotXYWithRangeCheck(pPlot->getX(), pPlot->getY(), iDX, iDY, 2);
+			if(pLoopPlot != NULL && pLoopPlot->isMountain())
+			{
+				iCount++;
+			}
+		}
+	}
+
+	return iCount;
+}
+
+// Can a middle city-state be founded on pPlot? Land, not a mountain or natural wonder, at least 3 tiles from the
+// sites already taken, at least 5 from every major's start, and on the same landmass as a start of every team.
+bool MiddleCityStateIsValidSite(const CvPlot* pPlot, const std::vector<CvPlot*>& vpTaken)
+{
+	if(pPlot == NULL || pPlot->isWater() || pPlot->isMountain() || pPlot->isImpassable() || pPlot->isCity() || pPlot->isOwned())
+	{
+		return false;
+	}
+
+	const FeatureTypes eFeature = pPlot->getFeatureType();
+	if(eFeature != NO_FEATURE && GC.getFeatureInfo(eFeature)->IsNaturalWonder())
+	{
+		return false;
+	}
+
+	for(size_t i = 0; i < vpTaken.size(); i++)
+	{
+		if(plotDistance(pPlot->getX(), pPlot->getY(), vpTaken[i]->getX(), vpTaken[i]->getY()) < 3)
+		{
+			return false;
+		}
+	}
+
+	bool abTeamInGame[MAX_CIV_TEAMS] = {};
+	bool abTeamReaches[MAX_CIV_TEAMS] = {};
+	for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes) iPlayer);
+		const CvPlot* pStart = kPlayer.getStartingPlot();
+		if(!kPlayer.isAlive() || pStart == NULL || kPlayer.getTeam() == NO_TEAM)
+		{
+			continue;
+		}
+
+		if(plotDistance(pPlot->getX(), pPlot->getY(), pStart->getX(), pStart->getY()) < 5)
+		{
+			return false;
+		}
+
+		abTeamInGame[kPlayer.getTeam()] = true;
+		if(pStart->getLandmass() == pPlot->getLandmass())
+		{
+			abTeamReaches[kPlayer.getTeam()] = true;
+		}
+	}
+
+	for(int iTeam = 0; iTeam < MAX_CIV_TEAMS; iTeam++)
+	{
+		if(abTeamInGame[iTeam] && !abTeamReaches[iTeam])
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+}
+
+//	--------------------------------------------------------------------------------
+/// Middle City-States option: found every city-state's city on the map's midline at game start, in pairs mirrored
+/// the way the map is (rotation by pi), so each pair is exactly fair. The bundled maps discard all city-states, so
+/// this is the only city they get. Runs inside game init on every machine, with the same map and no random numbers.
+/// All or nothing: if the map isn't mirrored, its middle is mostly water (Ocean Strip, Landbridges), or a pair has
+/// no site, no city-state gets a city, and city-states with no city and no units die on the first turn.
+void CvGame::DoPlaceMiddleCityStates()
+{
+	if(!IsMiddleCityStatesOption())
+	{
+		return;
+	}
+
+	std::vector<PlayerTypes> veMinors;
+	for(int iPlayer = MAX_MAJOR_CIVS; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		const PlayerTypes eMinor = (PlayerTypes) iPlayer;
+		if(GET_PLAYER(eMinor).isAlive() && GET_PLAYER(eMinor).isMinorCiv() && GET_PLAYER(eMinor).getNumCities() == 0)
+		{
+			veMinors.push_back(eMinor);
+		}
+	}
+
+	// One pair per player on the biggest team (3 pairs for 3v3, 4 for 4v4). City-states beyond that, or an odd one
+	// out, get no city and die on the first turn, so the lobby's City-States count only has to be big enough.
+	int aiTeamMajors[MAX_CIV_TEAMS] = {};
+	int iPlayersPerTeam = 0;
+	for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes) iPlayer);
+		if(kPlayer.isAlive() && kPlayer.getTeam() != NO_TEAM)
+		{
+			iPlayersPerTeam = std::max(iPlayersPerTeam, ++aiTeamMajors[kPlayer.getTeam()]);
+		}
+	}
+
+	const int iNumPairs = std::min((int) veMinors.size() / 2, iPlayersPerTeam);
+	if(iNumPairs == 0)
+	{
+		return;
+	}
+
+	CvMap& kMap = GC.getMap();
+	const int iW = kMap.getGridWidth();
+	const int iH = kMap.getGridHeight();
+	const char* szRefusal = NULL;
+
+	// The rotation (x, y) -> (W-1-x, H-1-y) is exact on the hex grid only with an even height
+	if(iH % 2 != 0 || iW < 4)
+	{
+		szRefusal = "the map's height is odd";
+	}
+
+	for(int iI = 0; szRefusal == NULL && iI < kMap.numPlots(); iI++)
+	{
+		const CvPlot* pPlot = kMap.plotByIndexUnchecked(iI);
+		const CvPlot* pMirror = kMap.plot(iW - 1 - pPlot->getX(), iH - 1 - pPlot->getY());
+		if(pMirror == NULL || pMirror->getPlotType() != pPlot->getPlotType() || pMirror->getTerrainType() != pPlot->getTerrainType())
+		{
+			szRefusal = "the map isn't mirrored";
+		}
+	}
+
+	// The two columns either side of the midline. Each must be land on at least half the rows: this refuses the
+	// Ocean Strip and Landbridges middles (the bridges are only 9 rows of land, and a city-state would block one).
+	const int iWestX = iW / 2 - 1;
+	const int iEastX = iW / 2;
+	if(szRefusal == NULL)
+	{
+		int iLandRows = 0;
+		for(int iY = 0; iY < iH; iY++)
+		{
+			if(!kMap.plot(iWestX, iY)->isWater() && !kMap.plot(iEastX, iY)->isWater())
+			{
+				iLandRows++;
+			}
+		}
+
+		if(iLandRows * 2 < iH)
+		{
+			szRefusal = "the middle of the map is mostly water";
+		}
+	}
+
+	// Pair i's south-half city-state targets row i * (H-1) / (2 * pairs - 1): pair 0 is on the bottom edge and its
+	// partner on the top edge, and all the city-states are spread evenly up the midline. A city-state leans to the
+	// midline column with fewer mountains within 2 tiles (pairs alternate on a tie); its partner, rotated by pi, leans
+	// the mirrored way onto the same ground, so neither team or side is favoured. If neither column works on the
+	// target row, rows further away in the same half are tried: +1, -1, +2, -2 and so on.
+	std::vector<CvPlot*> vpSites; // pair 0's south site, its partner, pair 1's south site, ...
+	const int iSpan = 2 * iNumPairs - 1;
+	for(int iPair = 0; szRefusal == NULL && iPair < iNumPairs; iPair++)
+	{
+		const int iTargetY = (2 * iPair * (iH - 1) + iSpan) / (2 * iSpan);
+		CvPlot* pSite = NULL;
+		CvPlot* pMirrorSite = NULL;
+		for(int iStep = 0; pSite == NULL && iStep <= iH; iStep++)
+		{
+			const int iY = iTargetY + ((iStep % 2 == 1) ? (iStep + 1) / 2 : -(iStep / 2));
+			if(iY < 0 || iY >= iH / 2)
+			{
+				continue;
+			}
+
+			CvPlot* pWest = kMap.plot(iWestX, iY);
+			CvPlot* pEast = kMap.plot(iEastX, iY);
+			const int iWestMountains = MiddleCityStateMountainsNear(pWest);
+			const int iEastMountains = MiddleCityStateMountainsNear(pEast);
+			const bool bWestFirst = (iWestMountains != iEastMountains) ? (iWestMountains < iEastMountains) : (iPair % 2 == 0);
+			CvPlot* apCandidates[2] = { bWestFirst ? pWest : pEast, bWestFirst ? pEast : pWest };
+
+			for(int iTry = 0; pSite == NULL && iTry < 2; iTry++)
+			{
+				CvPlot* pCandidate = apCandidates[iTry];
+				CvPlot* pMirror = kMap.plot(iW - 1 - pCandidate->getX(), iH - 1 - pCandidate->getY());
+				if(!MiddleCityStateIsValidSite(pCandidate, vpSites))
+				{
+					continue;
+				}
+
+				vpSites.push_back(pCandidate);
+				const bool bMirrorValid = MiddleCityStateIsValidSite(pMirror, vpSites);
+				vpSites.pop_back();
+				if(bMirrorValid)
+				{
+					pSite = pCandidate;
+					pMirrorSite = pMirror;
+				}
+			}
+		}
+
+		if(pSite == NULL)
+		{
+			szRefusal = "a pair of city-states has no site on the midline";
+		}
+		else
+		{
+			vpSites.push_back(pSite);
+			vpSites.push_back(pMirrorSite);
+		}
+	}
+
+	FILogFile* pLog = LOGFILEMGR.GetLog("MiddleCityStates.log", FILogFile::kDontTimeStamp);
+	if(szRefusal != NULL)
+	{
+		if(pLog)
+		{
+			CvString strMsg;
+			strMsg.Format("No middle city-states: %s. City-states without a city die on the first turn.", szRefusal);
+			pLog->Msg(strMsg);
+		}
+		return;
+	}
+
+	// Only the city-state luxuries: the city tile always provides them (no TechCityTrade), and We Love the King Day
+	// never asks for them. Both city-states of a pair get the same one.
+	std::vector<ResourceTypes> veLuxuries;
+	for(int iResource = 0; iResource < GC.getNumResourceInfos(); iResource++)
+	{
+		CvResourceInfo* pkResource = GC.getResourceInfo((ResourceTypes) iResource);
+		if(pkResource && pkResource->isOnlyMinorCivs())
+		{
+			veLuxuries.push_back((ResourceTypes) iResource);
+		}
+	}
+
+	for(int iSite = 0; iSite < (int) vpSites.size(); iSite++)
+	{
+		CvPlot* pPlot = vpSites[iSite];
+		CvPlayerAI& kMinor = GET_PLAYER(veMinors[iSite]);
+
+		// Clear the city tile (the ring is left as the map made it) and put the pair's luxury there
+		pPlot->setImprovementType(NO_IMPROVEMENT);
+		pPlot->setFeatureType(NO_FEATURE);
+		pPlot->setResourceType(NO_RESOURCE, 0, true);
+		if(!veLuxuries.empty())
+		{
+			pPlot->setResourceType(veLuxuries[(iSite / 2) % (int) veLuxuries.size()], 1, true);
+		}
+
+		kMinor.setStartingPlot(pPlot);
+		CvCity* pCity = kMinor.initCity(pPlot->getX(), pPlot->getY(), true, true);
+		if(pCity == NULL)
+		{
+			continue;
+		}
+
+		// The free buildings of a city-state's first city: its Palace, which also makes it an original capital
+		CvCivilizationInfo& kCiv = kMinor.getCivilizationInfo();
+		for(int iClass = 0; iClass < GC.getNumBuildingClassInfos(); iClass++)
+		{
+			if(kCiv.isCivilizationFreeBuildingClass(iClass))
+			{
+				const BuildingTypes eBuilding = (BuildingTypes) kCiv.getCivilizationBuildings(iClass);
+				if(eBuilding != NO_BUILDING)
+				{
+					pCity->GetCityBuildings()->SetNumRealBuilding(eBuilding, 1);
+				}
+			}
+		}
+
+		if(pLog)
+		{
+			CvString strMsg;
+			strMsg.Format("Middle city-state %s founded at %d, %d", kMinor.getCivilizationShortDescription(), pPlot->getX(), pPlot->getY());
+			pLog->Msg(strMsg);
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
 /// Is the Reset Turn button on in this game? Lobby checkbox, on by default (its GameOptions row), so a save from
 /// before the option reads the default.
 bool CvGame::IsTurnResetOption() const
@@ -7994,6 +8300,7 @@ void CvGame::setOption(GameOptionTypes eIndex, bool bEnabled)
 {
 	CvPreGame::SetGameOption(eIndex, (int)bEnabled);
 	m_iAutocracyWorkerTerrainOption = -1;
+	m_iMiddleCityStatesOption = -1;
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
 	m_iDealsEndAfterTurnOption = -1;
@@ -8005,6 +8312,7 @@ void CvGame::setOption(const char* pszOption, bool bEnabled)
 {
 	CvPreGame::SetGameOption(pszOption, (int)bEnabled);
 	m_iAutocracyWorkerTerrainOption = -1;
+	m_iMiddleCityStatesOption = -1;
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
 	m_iDealsEndAfterTurnOption = -1;

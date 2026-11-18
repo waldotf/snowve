@@ -386,6 +386,8 @@ public:
 	void setOption(GameOptionTypes eIndex, bool bEnabled);
 	void setOption(const char* pszOption, bool bEnabled);
 	bool IsAutocracyWorkerTerrainOption() const;
+	bool IsMiddleCityStatesOption() const;
+	void DoPlaceMiddleCityStates();
 	// Reset Turn button (CvTurnReset.cpp): on in this game, and the last elapsed turn it works on
 	bool IsTurnResetOption() const;
 	bool IsDealsEndAfterTurnOption() const;
@@ -606,6 +608,7 @@ public:
 	// option is read in the movement cost path, and an option the lobby never set is looked
 	// up in SQL. Not saved; reset() and setOption clear it.
 	mutable int m_iAutocracyWorkerTerrainOption;
+	mutable int m_iMiddleCityStatesOption;
 	mutable int m_iTurnResetOption;
 	mutable int m_iTurnResetLastTurnOption;
 	mutable int m_iDealsEndAfterTurnOption;	// GAMEOPTION_DEALS_END_AFTER_TURN: -1 not read yet, else 0/1
