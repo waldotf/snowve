@@ -229,12 +229,25 @@ void MalrosSyncMapScripts(HMODULE hModule)
 		return;
 	}
 	// ...\Assets\DLC\<package>\CvGameCore_Expansion2.dll
+	// The mod folder can also sit deeper (Assets\DLC\<zip name>\<mod>\, as a zip unpacked into its own
+	// folder): the game finds the .Civ5Pkg in subfolders too. So look up to 4 levels for Assets\DLC.
 	std::wstring szPackage, szDlc, szAssets, szAbove;
 	MalrosSplitLast(std::wstring(szModule, uiLen), szPackage);
-	MalrosSplitLast(szPackage, szDlc);
-	const std::wstring szDlcName = MalrosSplitLast(szDlc, szAssets);
-	const std::wstring szAssetsName = MalrosSplitLast(szAssets, szAbove);
-	if(szDlcName != L"dlc" || szAssetsName != L"assets")
+	bool bFound = false;
+	std::wstring szUp = szPackage;
+	for(int iLevel = 0; iLevel < 4 && !bFound && !szUp.empty(); ++iLevel)
+	{
+		std::wstring szParent;
+		MalrosSplitLast(szUp, szParent);
+		szDlc = szParent;
+		if(szDlc.empty())
+			break;
+		const std::wstring szDlcName = MalrosSplitLast(szDlc, szAssets);
+		const std::wstring szAssetsName = MalrosSplitLast(szAssets, szAbove);
+		bFound = (szDlcName == L"dlc" && szAssetsName == L"assets");
+		szUp = szParent;
+	}
+	if(!bFound)
 	{
 		s_strMalrosMapSync = "skipped: the DLL is not in an Assets\\DLC folder";
 		return;
