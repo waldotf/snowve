@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 8.5.3-B4.1
 
 ### Maps
 
@@ -19,10 +19,6 @@
 
 - Argentina moves from S tier to A tier in the lobby's tier list.
 - Soviet Union moves from A tier to S tier in the lobby's tier list.
-
-### Sim City
-
-- Rowboat replaces Cirria as leader, with a blue rowing icon and matching diplomacy screen. The Rocket Scientists icon shows Rowboat in the space helmet too.
 
 ### Unit art
 
