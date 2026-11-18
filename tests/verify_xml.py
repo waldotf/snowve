@@ -681,6 +681,9 @@ def skin_directories(root=None):
             for d in re.findall(r"<Directory>([^<]+)</Directory>", text)]
 
 
+TEXT_EXTENSIONS = (".lua", ".xml", ".sql", ".txt", ".ini", ".fxsxml", ".ggxml", ".fsmxml")
+
+
 def check_skin_files(files, ctx, root=None):
     """UI/, Mods/ and CultureOverview/ (the GameplaySkin directories of MPModsPack.Civ5Pkg) are
     searched by file name, so two files with one name (case ignored) anywhere in them leave it to
@@ -712,10 +715,18 @@ def check_skin_files(files, ctx, root=None):
     for name, paths in sorted(by_name.items()):
         if len(paths) < 2:
             continue
+        # Same order on every system (os.walk order differs between Windows and Linux CI), so the
+        # file reported first, and KNOWN_ISSUES, stay the same.
+        paths = sorted(paths, key=lambda p: os.path.relpath(p, root or REPO_ROOT).replace(os.sep, "/").lower())
         digests = set()
         for p in paths:
             with open(p, "rb") as f:
-                digests.add(hashlib.sha1(f.read()).hexdigest())
+                data = f.read()
+            # Text files may be stored with LF in git and CRLF in a Windows checkout; the game
+            # reads both the same, so CR does not make two copies different.
+            if os.path.splitext(p)[1].lower() in TEXT_EXTENSIONS:
+                data = data.replace(bytes([13]), b"")  # CR
+            digests.add(hashlib.sha1(data).hexdigest())
         others = ", ".join(os.path.relpath(p, root or REPO_ROOT) for p in paths[1:])
         if len(digests) > 1:
             issues.append(Issue("FAIL", paths[0], None, "file name also used by %s, with different contents: "
@@ -748,7 +759,11 @@ def downgrade_known(issues):
     out = []
     for issue in issues:
         rel = os.path.relpath(issue.file, REPO_ROOT).replace(os.sep, "/")
-        if issue.level == "FAIL" and any(rel == f and part in issue.message for f, part in KNOWN_ISSUES):
+        message = issue.message.replace("\\", "/")
+        # A file name used twice is reported on one of the copies and names the others in the
+        # message, so an entry matches either.
+        if issue.level == "FAIL" and any((rel == f or f in message) and part in issue.message
+                                         for f, part in KNOWN_ISSUES):
             issue = issue._replace(level="WARN", message="(known, see KNOWN_ISSUES) " + issue.message)
         out.append(issue)
     return out
