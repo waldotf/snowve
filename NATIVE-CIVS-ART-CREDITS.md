@@ -23,6 +23,8 @@ Rohirrim model and textures from [Rohan Units](https://forums.civfanatics.com/re
 # Gondor and Mordor
 
 Civilization, leader and unit icons, leader fallback images, Dawn of Man images, Middle-earth map and the Gondor Spearman, Gondor Archer, Orc Swordsman and Nazgul models from [Middle Earth Civilizations](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang and contributors (see `MEC Special Thanks.pdf`). [Source notes](tools/civart/lotr/SOURCES.md)
+The Fell Beast uses the Wildlife Park 2 dragon ported by Deliverator. The black mesh and skin are from Winter is Coming to Civ Deluxe, and the original melee and hurt clips are from xalauch's [GFC] Dark Elves. [Source notes](tools/civart/lotr/fellbeast/README.md)
+
 # Isengard
 
 Civilization art, models and English flavor text from [Middle Earth Civilizations v9](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang. MEC credits Nomad or What for the Orc models and New Line Cinema for imagery from the films. See the [MEC Special Thanks PDF](tools/civart/lotr/mec/MEC%20Special%20Thanks.pdf) and the [Isengard source and asset notes](tools/civart/lotr/SOURCES.md#isengard).
