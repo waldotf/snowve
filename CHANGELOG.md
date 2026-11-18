@@ -15,6 +15,11 @@
 - Divine Inspiration (founder belief): +2 Faith and +1 Culture from National and World Wonders (was +3 Faith).
 - Liberty – Republic, Honor – Discipline and Piety – Mandate of Heaven are back to their 8.5.3-B3.9 values: Republic gives +1 Production in every city (no Food), Discipline gives +4 Food, +4 Production and +4 Gold from Courthouses (no Production from Barracks), Mandate of Heaven gives +2 Food from Temples.
 
+### Civilizations
+
+- Argentina moves from S tier to A tier in the lobby's tier list.
+- Soviet Union moves from A tier to S tier in the lobby's tier list.
+
 ### Sim City
 
 - Rowboat replaces Cirria as leader, with a blue rowing icon and matching diplomacy screen. The Rocket Scientists icon shows Rowboat in the space helmet too.
