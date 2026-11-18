@@ -34,7 +34,7 @@ INFO_FILE = 'info.json'
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 # Left out of the build zips, like in the test builds made by hand.
-EXCLUDED = ['tools', '.gitignore', '.gitlab-ci.yml']
+EXCLUDED = ['tools', 'tests', '.gitignore', '.gitlab-ci.yml']
 INSTALLER_FILES = ['Install Malros Mod.cmd', 'MalrosInstaller.ps1', 'README.txt']
 INSTALLER_FOLDER = 'Malros Mod Installer'
 

@@ -63,3 +63,12 @@ Between releases the version labels show the last release. That is expected; onl
 - While iterating on a commit that is not pushed yet, amend it instead of stacking "fix the fix" commits.
   Anything already pushed gets a new commit.
 - Check the line endings after editing Override XML or Lua: they are CRLF, and Git Bash `sed`/`awk` write LF.
+
+## Checks
+
+`tests/` holds checkers taken from megawac1/snowve: `verify_xml.py` (well-formed XML, rows in the wrong table or
+nested in another row, unknown columns, duplicate IDs, broken references, CRLF, file names used twice in `UI/` and
+`Mods/`) and `luacheck_blocks.py` (Lua `function`/`if`/`for` ... `end` pairing). Run `python tests/verify_xml.py`
+before committing XML. `sh tests/install-hooks.sh` installs a pre-commit hook that runs both on the staged files;
+GitLab CI runs them over the whole tree on pushes to the fork. Findings the repo already had are listed in
+`KNOWN_ISSUES` in `verify_xml.py` and only warn; when you fix one, remove its entry.
