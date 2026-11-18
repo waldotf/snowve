@@ -136899,7 +136899,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AIRSHIP_HELP"> 
 			<Text>
-				First airship unit, able to move over land and sea.  Powerful against land targets, but vulnerable to Flyers.
+				First airship unit, able to move over land and sea.  May cross the center split without restriction, and takes no damage from the Snow Penalty.  Powerful against land targets, but vulnerable to Flyers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AIRSHIP_STRATEGY"> 

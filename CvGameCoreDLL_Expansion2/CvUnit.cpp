@@ -5847,6 +5847,13 @@ void CvUnit::DoTerrainTurnDamage()
 		return;
 	}
 
+	// Units that fly over the tile take none: DOMAIN_HOVER in their Units row (Airship, helicopters).
+	// The unit info's domain, since getDomainType() turns a hovering unit into land or sea by the tile.
+	if(getUnitInfo().GetDomainType() == DOMAIN_HOVER)
+	{
+		return;
+	}
+
 	const TerrainTypes eTerrain = pPlot->getTerrainType();
 	if(eTerrain == NO_TERRAIN)
 	{
