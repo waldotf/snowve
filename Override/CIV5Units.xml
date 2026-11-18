@@ -13146,6 +13146,10 @@
 			<TileType>Unit</TileType> 
 			<Asset>SV_Longswordsman.dds</Asset> 
 		</Row>
+	<Row><StrategicViewType>ART_DEF_UNIT_MEC_CITADEL_GUARD</StrategicViewType><TileType>Unit</TileType><Asset>SV_Spearman.dds</Asset></Row>
+	<Row><StrategicViewType>ART_DEF_UNIT_MEC_ITHILIEN_RANGER</StrategicViewType><TileType>Unit</TileType><Asset>SV_Longbowman.dds</Asset></Row>
+	<Row><StrategicViewType>ART_DEF_UNIT_MEC_MORANNON_ORC</StrategicViewType><TileType>Unit</TileType><Asset>SV_Pictish.dds</Asset></Row>
+	<Row><StrategicViewType>ART_DEF_UNIT_MEC_NAZGUL</StrategicViewType><TileType>Unit</TileType><Asset>SV_GreatGeneral.dds</Asset></Row>
 </ArtDefine_StrategicView>
 
 	<ArtDefine_UnitInfoMemberInfos>
@@ -14876,6 +14880,10 @@
 			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_TERRACOTTA_WARRIOR</UnitMemberInfoType> 
 			<NumMembers>6</NumMembers> 
 		</Row>
+	<Row><UnitInfoType>ART_DEF_UNIT_MEC_CITADEL_GUARD</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_MEC_CITADEL_GUARD</UnitMemberInfoType><NumMembers>12</NumMembers></Row>
+	<Row><UnitInfoType>ART_DEF_UNIT_MEC_ITHILIEN_RANGER</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_MEC_ITHILIEN_RANGER</UnitMemberInfoType><NumMembers>12</NumMembers></Row>
+	<Row><UnitInfoType>ART_DEF_UNIT_MEC_MORANNON_ORC</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_MEC_MORANNON_ORC</UnitMemberInfoType><NumMembers>12</NumMembers></Row>
+	<Row><UnitInfoType>ART_DEF_UNIT_MEC_NAZGUL</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_MEC_NAZGUL</UnitMemberInfoType><NumMembers>1</NumMembers></Row>
 </ArtDefine_UnitInfoMemberInfos>
 
 	<ArtDefine_UnitInfos>
@@ -16066,6 +16074,10 @@
 			<DamageStates>1</DamageStates> 
 			<Formation>DefaultMelee</Formation> 
 		</Row>
+	<Row><Type>ART_DEF_UNIT_MEC_CITADEL_GUARD</Type><DamageStates>1</DamageStates><Formation>Phalanx</Formation></Row>
+	<Row><Type>ART_DEF_UNIT_MEC_ITHILIEN_RANGER</Type><DamageStates>1</DamageStates><Formation>Archer</Formation></Row>
+	<Row><Type>ART_DEF_UNIT_MEC_MORANNON_ORC</Type><DamageStates>1</DamageStates><Formation>DefaultMelee</Formation></Row>
+	<Row><Type>ART_DEF_UNIT_MEC_NAZGUL</Type><DamageStates>1</DamageStates><Formation>DefaultCavalry</Formation></Row>
 </ArtDefine_UnitInfos>
 
 	<ArtDefine_UnitMemberCombatWeapons>
@@ -18989,6 +19001,14 @@
 			<WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag> 
 			<MissTargetSlopRadius>10</MissTargetSlopRadius> 
 		</Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_MEC_CITADEL_GUARD</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>METAL</WeaponTypeTag><WeaponTypeSoundOverrideTag>SPEAR</WeaponTypeSoundOverrideTag></Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_MEC_CITADEL_GUARD</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10.0</VisKillStrengthMin><VisKillStrengthMax>20.0</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag><MissTargetSlopRadius>10.0</MissTargetSlopRadius></Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_MEC_ITHILIEN_RANGER</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>ARROW</WeaponTypeTag><WeaponTypeSoundOverrideTag>ARROW</WeaponTypeSoundOverrideTag><MissTargetSlopRadius>10.0</MissTargetSlopRadius></Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_MEC_ITHILIEN_RANGER</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10.0</VisKillStrengthMin><VisKillStrengthMax>20.0</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag><MissTargetSlopRadius>10.0</MissTargetSlopRadius></Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_MEC_MORANNON_ORC</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>METAL</WeaponTypeTag><WeaponTypeSoundOverrideTag>SWORD</WeaponTypeSoundOverrideTag></Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_MEC_MORANNON_ORC</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10.0</VisKillStrengthMin><VisKillStrengthMax>20.0</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag><MissTargetSlopRadius>10.0</MissTargetSlopRadius></Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_MEC_NAZGUL</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>METAL</WeaponTypeTag><WeaponTypeSoundOverrideTag>SWORD</WeaponTypeSoundOverrideTag></Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_MEC_NAZGUL</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10</VisKillStrengthMin><VisKillStrengthMax>20</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag></Row>
 </ArtDefine_UnitMemberCombatWeapons>
 
 	<ArtDefine_UnitMemberCombats>
@@ -21822,6 +21842,10 @@
 			<TargetHeight>8</TargetHeight> 
 			<HasRefaceAfterCombat>1</HasRefaceAfterCombat> 
 		</Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_MEC_CITADEL_GUARD</UnitMemberType><EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions><ShortMoveRadius>12.0</ShortMoveRadius><ShortMoveRate>0.349999994039536</ShortMoveRate><TargetHeight>8.0</TargetHeight><HasRefaceAfterCombat>1</HasRefaceAfterCombat><ReformBeforeCombat>1</ReformBeforeCombat></Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_MEC_ITHILIEN_RANGER</UnitMemberType><EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions><ShortMoveRadius>12.0</ShortMoveRadius><ShortMoveRate>0.349999994039536</ShortMoveRate><TargetHeight>8.0</TargetHeight><HasRefaceAfterCombat>1</HasRefaceAfterCombat></Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_MEC_MORANNON_ORC</UnitMemberType><EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions><ShortMoveRadius>12.0</ShortMoveRadius><ShortMoveRate>0.349999994039536</ShortMoveRate><TargetHeight>8.0</TargetHeight><HasRefaceAfterCombat>1</HasRefaceAfterCombat></Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_MEC_NAZGUL</UnitMemberType><EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk</EnableActions><ShortMoveRadius>24</ShortMoveRadius><ShortMoveRate>0.34999999403954</ShortMoveRate><TurnRateMin>0.5</TurnRateMin><TurnRateMax>0.75</TurnRateMax><TurnFacingRateMin>15</TurnFacingRateMin><TurnFacingRateMax>20</TurnFacingRateMax><TargetHeight>12</TargetHeight><HasStationaryMelee>1</HasStationaryMelee><HasRefaceAfterCombat>1</HasRefaceAfterCombat><ReformBeforeCombat>2</ReformBeforeCombat><OnlyTurnInMovementActions>1</OnlyTurnInMovementActions><RushAttackFormation>DefaultCavalry</RushAttackFormation></Row>
 </ArtDefine_UnitMemberCombats>
 
 	<ArtDefine_UnitMemberInfos>
@@ -24161,6 +24185,10 @@
 			<MaterialTypeTag>ARMOR</MaterialTypeTag> 
 			<MaterialTypeSoundOverrideTag>ARMOR</MaterialTypeSoundOverrideTag> 
 		</Row>
+	<Row><Type>ART_DEF_UNIT_MEMBER_MEC_CITADEL_GUARD</Type><Scale>0.140000000596046</Scale><Model>LotRMECCitadelGuard.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
+	<Row><Type>ART_DEF_UNIT_MEMBER_MEC_ITHILIEN_RANGER</Type><Scale>0.14</Scale><Model>LotRMECIthilienRanger.fxsxml</Model><MaterialTypeTag>ARMOR</MaterialTypeTag><MaterialTypeSoundOverrideTag>ARMOR</MaterialTypeSoundOverrideTag></Row>
+	<Row><Type>ART_DEF_UNIT_MEMBER_MEC_MORANNON_ORC</Type><Scale>0.15</Scale><Model>LotRMECMorannonOrc.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
+	<Row><Type>ART_DEF_UNIT_MEMBER_MEC_NAZGUL</Type><Scale>0.119999997317791</Scale><Model>LotRMECNazgul.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
 </ArtDefine_UnitMemberInfos>
 
 	<Table name="ArtStyleTypes">
@@ -72859,6 +72887,76 @@
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_18</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_19</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><CityName>TXT_KEY_CITY_NAME_DPRK_20</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_MINAS_TIRITH</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_ITHILEAN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_OSGILIATH</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_LEBENNIN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_BELFALAS</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_DOL_AMROTH</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_LAMEDON</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_VALE_OF_ERECH</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_ANFALAS</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_ANDRAST</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_SOUTH_ITHILIEN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_MINAS_ANOR</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_MINAS_ITHIL</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_PELARGIR</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_CAIR_ANDROS</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_CALEMBEL</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_ETHRING</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_HENNETH_ANNUN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_LINHIR</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_TARNOST</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_TOLFALAS</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_EDHELLOND</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_AMON_HEN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_AMON_LHAW</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_TOL_BRANDIR</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_MORTHOND</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_BLACKROOT</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_LEFNUI</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_PINNATH_GELIN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_DOR_EN_ERNIL</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_SERNI</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_ERUI</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_POROS</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_EMYN_ARNEN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_NARDOL</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_EILENACH</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_AMON_DIN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_RINGLO</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_CALENHIR</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_GILRAIN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_ETHER_ANDUIN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_BARAD_DUR</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_MOUNT_DOOM</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_GORGOROTH</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_MINAS_MORGUL</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_UDUN_VALE</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_NURN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_ORODRUIN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_DAGORLAD</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_DURTHANG</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_CIRITH_UNGOL</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_CIRITH_GORGOR</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_ERED_LITHUI</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_EPHEL_DUATH</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_MORANNON</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_SEA_OF_NURNEN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_CARACH_ANGREN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_NARGROTH</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_MITHRAM_SPUR</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_SEREGOST</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_MORGAI</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_LITHLAD</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_NINDALF</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_CARCHOST</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_NARCHOST</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_SLAG_HILLS</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_MORGULDUIN</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_SAMMATH_NAUR</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_NOMAN_LANDS</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><CityName>TXT_KEY_CITY_NAME_MEC_WETWANG</CityName></Row>
 </Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -73500,6 +73598,8 @@
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
 </Civilization_FreeBuildingClasses>
 
 	<Table name="Civilization_FreeTechs">
@@ -74106,6 +74206,8 @@
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
 </Civilization_FreeTechs>
 
 	<Table name="Civilization_FreeUnits">
@@ -75014,6 +75116,8 @@
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><Count>1</Count><UnitAIType>UNITAI_SETTLE</UnitAIType></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><Count>1</Count><UnitAIType>UNITAI_SETTLE</UnitAIType></Row>
 </Civilization_FreeUnits>
 
 	<Table name="Civilization_Leaders">
@@ -75624,6 +75728,8 @@
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><LeaderheadType>LEADER_ASSASSIN_EZIO</LeaderheadType></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><LeaderheadType>LEADER_DPRK_KIM_IL_SUNG</LeaderheadType></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><LeaderheadType>LEADER_MEC_ARAGORN</LeaderheadType></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><LeaderheadType>LEADER_MEC_SAURON</LeaderheadType></Row>
 </Civilization_Leaders>
 
 	<Table name="Civilization_Religions">
@@ -76210,6 +76316,8 @@
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><ReligionType>RELIGION_CHRISTIANITY</ReligionType></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><ReligionType>RELIGION_CONFUCIANISM</ReligionType></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><ReligionType>RELIGION_TENGRIISM</ReligionType></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><ReligionType>RELIGION_ZOROASTRIANISM</ReligionType></Row>
 </Civilization_Religions>
 
 	<Table name="Civilization_SpyNames">
@@ -82081,6 +82189,27 @@
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_8</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_9</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_DPRK</CivilizationType><SpyName>TXT_KEY_SPY_NAME_DPRK_10</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_BOROMIR</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_FARAMIR</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_DENETHOR</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_ARATHORN</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_ISILDUR</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_ANARION</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_TURIN</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_GALDOR</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_BEREN</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_TUOR</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_BERUTHIEL</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_THE_MOUTH_OF_SAURON</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_GOTHMOG</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_GORBAG</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_SHAGRAT</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_MUZGASH</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_RADBUG</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_ORCOBAL</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_OTHROD</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_GOLFIMGUL</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><SpyName>TXT_KEY_SPY_MEC_GORGOL</SpyName></Row>
 </Civilization_SpyNames>
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -83136,6 +83265,10 @@
 			<UnitType>UNIT_COD_NO_SCOPER</UnitType>
 		</Row>
   <Row><CivilizationType>CIVILIZATION_ASSASSIN</CivilizationType><UnitClassType>UNITCLASS_SCOUT</UnitClassType><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><UnitClassType>UNITCLASS_PIKEMAN</UnitClassType><UnitType>UNIT_MEC_CITADEL_GUARD</UnitType></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><UnitClassType>UNITCLASS_COMPOSITE_BOWMAN</UnitClassType><UnitType>UNIT_MEC_ITHILIEN_RANGER</UnitType></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType><UnitType>UNIT_MEC_MORANNON_ORC</UnitType></Row>
+	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType><UnitType>UNIT_MEC_NAZGUL</UnitType></Row>
 </Civilization_UnitClassOverrides>
 
 	<Table name="Civilizations">
@@ -86428,6 +86561,8 @@
 		</Row>
   <Row><Type>CIVILIZATION_ASSASSIN</Type><Description>TXT_KEY_CIV_ASSASSIN_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_ASSASSIN</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_ASSASSIN_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_ASSASSIN_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_ASSASSIN</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_VENICE</ArtDefineTag><ArtStyleType>ARTSTYLE_GRECO_ROMAN</ArtStyleType><ArtStyleSuffix>_MED</ArtStyleSuffix><ArtStylePrefix>MEDITERRANEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas><AlphaIconAtlas>ASSASSIN_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_ASSASSIN_TEXT</DawnOfManQuote><DawnOfManImage>Assassin_DoM.dds</DawnOfManImage><SoundtrackTag>Venice</SoundtrackTag></Row>
   <Row><Type>CIVILIZATION_DPRK</Type><Description>TXT_KEY_CIV_DPRK_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_DPRK</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_DPRK_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_DPRK_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_DPRK</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_KOREA</ArtDefineTag><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>DPRK_ATLAS</IconAtlas><AlphaIconAtlas>DPRK_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_DPRK_TEXT</DawnOfManQuote><DawnOfManImage>NorthKorea_DoM.dds</DawnOfManImage></Row>
+	<Row><ID>196</ID><Type>CIVILIZATION_MEC_GONDOR</Type><Description>TXT_KEY_CIV_MEC_GONDOR_DESC</Description><ShortDescription>TXT_KEY_CIV_MEC_GONDOR_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_MEC_GONDOR_ADJECTIVE</Adjective><Civilopedia>TXT_KEY_CIV_MEC_GONDOR_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIV5_MEC_GONDOR</CivilopediaTag><DefaultPlayerColor>PLAYERCOLOR_MEC_GONDOR</DefaultPlayerColor><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>48</PortraitIndex><IconAtlas>LOTR_MEC_ATLAS</IconAtlas><AlphaIconAtlas>LOTR_MEC_ALPHA_ATLAS</AlphaIconAtlas><MapImage>LotRMECMapMiddleEarth.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_MEC_GONDOR_DAWN</DawnOfManQuote><DawnOfManImage>LotRMECGondorDOM.dds</DawnOfManImage><SoundtrackTag>England</SoundtrackTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ArtDefineTag>ART_DEF_CIVILIZATION_DENMARK</ArtDefineTag></Row>
+	<Row><ID>197</ID><Type>CIVILIZATION_MEC_MORDOR</Type><Description>TXT_KEY_CIV_MEC_MORDOR_DESC</Description><ShortDescription>TXT_KEY_CIV_MEC_MORDOR_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_MEC_MORDOR_ADJECTIVE</Adjective><Civilopedia>TXT_KEY_CIV_MEC_MORDOR_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIV5_MEC_MORDOR</CivilopediaTag><DefaultPlayerColor>PLAYERCOLOR_MEC_MORDOR</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_MED</ArtStyleSuffix><ArtStylePrefix>ASIAN</ArtStylePrefix><PortraitIndex>24</PortraitIndex><IconAtlas>LOTR_MEC_ATLAS</IconAtlas><AlphaIconAtlas>LOTR_MEC_ALPHA_ATLAS</AlphaIconAtlas><MapImage>LotRMECMapMiddleEarth.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_MEC_MORDOR_DAWN</DawnOfManQuote><DawnOfManImage>LotRMECMordorDOM.dds</DawnOfManImage><SoundtrackTag>Mongolia</SoundtrackTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ArtDefineTag>ART_DEF_CIVILIZATION_MONGOL</ArtDefineTag></Row>
 </Civilizations>
 
 	<Table name="Climates">
@@ -89988,6 +90123,10 @@
   <Row><Type>COLOR_PLAYER_ASSASSIN_BACKGROUND</Type><Red>0.55</Red><Green>0.06</Green><Blue>0.08</Blue><Alpha>1</Alpha></Row>
   <Row><Type>COLOR_PLAYER_DPRK_ICON</Type><Red>0.96</Red><Green>0.96</Green><Blue>0.96</Blue><Alpha>1</Alpha></Row>
   <Row><Type>COLOR_PLAYER_DPRK_BACKGROUND</Type><Red>0.74</Red><Green>0.09</Green><Blue>0.13</Blue><Alpha>1</Alpha></Row>
+	<Row><ID>690</ID><Type>COLOR_PLAYER_MEC_GONDOR_ICON</Type><Red>0.6</Red><Green>0.6</Green><Blue>0.6</Blue><Alpha>1</Alpha></Row>
+	<Row><ID>691</ID><Type>COLOR_PLAYER_MEC_GONDOR_BACKGROUND</Type><Red>0</Red><Green>0</Green><Blue>0.60</Blue><Alpha>1</Alpha></Row>
+	<Row><ID>692</ID><Type>COLOR_PLAYER_MEC_MORDOR_ICON</Type><Red>1</Red><Green>0.27</Green><Blue>0</Blue><Alpha>1</Alpha></Row>
+	<Row><ID>693</ID><Type>COLOR_PLAYER_MEC_MORDOR_BACKGROUND</Type><Red>.1</Red><Green>.1</Green><Blue>.1</Blue><Alpha>1</Alpha></Row>
 </Colors>
 
 	<Table name="Commands">
@@ -137699,6 +137838,22 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+	<Row><Atlas>LOTR_MEC_ATLAS</Atlas><IconSize>32</IconSize><Filename>LotRMECIconAtlas32.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ATLAS</Atlas><IconSize>45</IconSize><Filename>LotRMECIconAtlas45.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ATLAS</Atlas><IconSize>64</IconSize><Filename>LotRMECIconAtlas64.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ATLAS</Atlas><IconSize>80</IconSize><Filename>LotRMECIconAtlas80.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ATLAS</Atlas><IconSize>128</IconSize><Filename>LotRMECIconAtlas128.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ATLAS</Atlas><IconSize>256</IconSize><Filename>LotRMECIconAtlas256.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>LotRMECIconAtlasAlpha24.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>LotRMECIconAtlasAlpha32.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ALPHA_ATLAS</Atlas><IconSize>45</IconSize><Filename>LotRMECIconAtlasAlpha45.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>LotRMECIconAtlasAlpha48.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>LotRMECIconAtlasAlpha64.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>LotRMECIconAtlasAlpha80.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>LotRMECIconAtlasAlpha128.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ALPHA_ATLAS</Atlas><IconSize>214</IconSize><Filename>LotRMECIconAtlasAlpha214.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_ALPHA_ATLAS</Atlas><IconSize>256</IconSize><Filename>LotRMECIconAtlasAlpha256.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>LOTR_MEC_UNIT_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>LotRMECUnitFlagAtlas32.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
 </IconTextureAtlases>
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -169630,6 +169785,78 @@
   <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>4</Flavor></Row>
   <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>4</Flavor></Row>
   <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>3</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>10</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>10</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>7</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_NAVAL</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_NAVAL_RECON</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_AIR</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>7</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>8</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_CULTURE</FlavorType><Flavor>7</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>7</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>7</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_WONDER</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_DIPLOMACY</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_SPACESHIP</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_WATER_CONNECTION</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_NUKE</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_USE_NUKE</FlavorType><Flavor>2</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_ESPIONAGE</FlavorType><Flavor>3</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>8</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>8</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>4</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_NAVAL</FlavorType><Flavor>3</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_NAVAL_RECON</FlavorType><Flavor>3</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType><Flavor>3</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType><Flavor>3</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_AIR</FlavorType><Flavor>7</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>7</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>7</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>4</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_CULTURE</FlavorType><Flavor>4</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>8</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_WONDER</FlavorType><Flavor>3</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_DIPLOMACY</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_SPACESHIP</FlavorType><Flavor>4</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_WATER_CONNECTION</FlavorType><Flavor>3</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_NUKE</FlavorType><Flavor>8</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_USE_NUKE</FlavorType><Flavor>8</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_ESPIONAGE</FlavorType><Flavor>7</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType><Flavor>4</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>5</Flavor></Row>
 </Leader_Flavors>
 
 	<Table name="Leader_MajorCivApproachBiases">
@@ -172356,6 +172583,20 @@
 			<Bias>8</Bias>
 		</Row>
 
+		<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_WAR</MajorCivApproachType><Bias>5</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_HOSTILE</MajorCivApproachType><Bias>3</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_DECEPTIVE</MajorCivApproachType><Bias>3</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_GUARDED</MajorCivApproachType><Bias>7</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_AFRAID</MajorCivApproachType><Bias>4</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_FRIENDLY</MajorCivApproachType><Bias>6</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_NEUTRAL</MajorCivApproachType><Bias>5</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_WAR</MajorCivApproachType><Bias>9</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_HOSTILE</MajorCivApproachType><Bias>6</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_DECEPTIVE</MajorCivApproachType><Bias>8</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_GUARDED</MajorCivApproachType><Bias>6</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_AFRAID</MajorCivApproachType><Bias>1</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_FRIENDLY</MajorCivApproachType><Bias>4</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><MajorCivApproachType>MAJOR_CIV_APPROACH_NEUTRAL</MajorCivApproachType><Bias>3</Bias></Row>
 	</Leader_MajorCivApproachBiases> 
 
 	<Table name="Leader_MinorCivApproachBiases">
@@ -172367,6 +172608,14 @@
 		<Delete />
 
 	
+		<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><MinorCivApproachType>MINOR_CIV_APPROACH_IGNORE</MinorCivApproachType><Bias>5</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><MinorCivApproachType>MINOR_CIV_APPROACH_FRIENDLY</MinorCivApproachType><Bias>8</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><MinorCivApproachType>MINOR_CIV_APPROACH_PROTECTIVE</MinorCivApproachType><Bias>8</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><MinorCivApproachType>MINOR_CIV_APPROACH_CONQUEST</MinorCivApproachType><Bias>2</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><MinorCivApproachType>MINOR_CIV_APPROACH_IGNORE</MinorCivApproachType><Bias>4</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><MinorCivApproachType>MINOR_CIV_APPROACH_FRIENDLY</MinorCivApproachType><Bias>6</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><MinorCivApproachType>MINOR_CIV_APPROACH_PROTECTIVE</MinorCivApproachType><Bias>6</Bias></Row>
+		<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><MinorCivApproachType>MINOR_CIV_APPROACH_CONQUEST</MinorCivApproachType><Bias>5</Bias></Row>
 	</Leader_MinorCivApproachBiases> 
 
 	<Table name="Leader_Traits">
@@ -172971,6 +173220,8 @@
 		</Row>
   <Row><LeaderType>LEADER_ASSASSIN_EZIO</LeaderType><TraitType>TRAIT_ASSASSIN</TraitType></Row>
   <Row><LeaderType>LEADER_DPRK_KIM_IL_SUNG</LeaderType><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType></Row>
+	<Row><LeaderType>LEADER_MEC_ARAGORN</LeaderType><TraitType>TRAIT_MEC_NUMENOREAN_BUILDERS</TraitType></Row>
+	<Row><LeaderType>LEADER_MEC_SAURON</LeaderType><TraitType>TRAIT_MEC_GATHER_ALL_EVIL</TraitType></Row>
 </Leader_Traits>
 
 	<Table name="Leaders">
@@ -176527,6 +176778,8 @@
 		</Row>
   <Row><Type>LEADER_ASSASSIN_EZIO</Type><Description>TXT_KEY_LEADER_ASSASSIN_EZIO</Description><Civilopedia>TXT_KEY_LEADER_ASSASSIN_EZIO_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ASSASSIN_EZIO</CivilopediaTag><ArtDefineTag>AssassinEzio_Scene.xml</ArtDefineTag><VictoryCompetitiveness>6</VictoryCompetitiveness><WonderCompetitiveness>4</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>7</Boldness><DiploBalance>5</DiploBalance><WarmongerHate>5</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>6</Loyalty><Neediness>5</Neediness><Forgiveness>4</Forgiveness><Chattiness>4</Chattiness><Meanness>6</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>ASSASSIN_ATLAS</IconAtlas></Row>
   <Row><Type>LEADER_DPRK_KIM_IL_SUNG</Type><Description>TXT_KEY_LEADER_DPRK_KIM_IL_SUNG</Description><Civilopedia>TXT_KEY_LEADER_DPRK_KIM_IL_SUNG_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_DPRK_KIM_IL_SUNG</CivilopediaTag><ArtDefineTag>NorthKorea_KimIlSung_Scene.xml</ArtDefineTag><VictoryCompetitiveness>8</VictoryCompetitiveness><WonderCompetitiveness>5</WonderCompetitiveness><MinorCivCompetitiveness>4</MinorCivCompetitiveness><Boldness>8</Boldness><DiploBalance>3</DiploBalance><WarmongerHate>3</WarmongerHate><DenounceWillingness>8</DenounceWillingness><DoFWillingness>3</DoFWillingness><Loyalty>4</Loyalty><Neediness>7</Neediness><Forgiveness>2</Forgiveness><Chattiness>3</Chattiness><Meanness>8</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>DPRK_ATLAS</IconAtlas></Row>
+	<Row><ID>195</ID><Type>LEADER_MEC_ARAGORN</Type><Description>TXT_KEY_LEADER_MEC_ARAGORN</Description><Civilopedia>TXT_KEY_LEADER_MEC_ARAGORN_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_MEC_ARAGORN</CivilopediaTag><ArtDefineTag>LotRMECAragornScene.xml</ArtDefineTag><VictoryCompetitiveness>7</VictoryCompetitiveness><WonderCompetitiveness>5</WonderCompetitiveness><MinorCivCompetitiveness>6</MinorCivCompetitiveness><Boldness>6</Boldness><DiploBalance>8</DiploBalance><WarmongerHate>8</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>6</DoFWillingness><Loyalty>8</Loyalty><Neediness>4</Neediness><Forgiveness>6</Forgiveness><Chattiness>5</Chattiness><Meanness>3</Meanness><PortraitIndex>49</PortraitIndex><IconAtlas>LOTR_MEC_ATLAS</IconAtlas></Row>
+	<Row><ID>196</ID><Type>LEADER_MEC_SAURON</Type><Description>TXT_KEY_LEADER_MEC_SAURON</Description><Civilopedia>TXT_KEY_LEADER_MEC_SAURON_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_MEC_SAURON</CivilopediaTag><ArtDefineTag>LotRMECSauronScene.xml</ArtDefineTag><VictoryCompetitiveness>8</VictoryCompetitiveness><WonderCompetitiveness>3</WonderCompetitiveness><MinorCivCompetitiveness>6</MinorCivCompetitiveness><Boldness>8</Boldness><DiploBalance>5</DiploBalance><WarmongerHate>3</WarmongerHate><DenounceWillingness>5</DenounceWillingness><DoFWillingness>5</DoFWillingness><Loyalty>3</Loyalty><Neediness>3</Neediness><Forgiveness>5</Forgiveness><Chattiness>5</Chattiness><Meanness>8</Meanness><PortraitIndex>25</PortraitIndex><IconAtlas>LOTR_MEC_ATLAS</IconAtlas></Row>
 </Leaders>
 
 	<Table name="LeagueNames">
@@ -188756,6 +189009,8 @@
 		</Row>
   <Row><Type>PLAYERCOLOR_ASSASSIN</Type><PrimaryColor>COLOR_PLAYER_ASSASSIN_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_ASSASSIN_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
   <Row><Type>PLAYERCOLOR_DPRK</Type><PrimaryColor>COLOR_PLAYER_DPRK_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_DPRK_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+	<Row><ID>258</ID><Type>PLAYERCOLOR_MEC_GONDOR</Type><PrimaryColor>COLOR_PLAYER_MEC_GONDOR_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_MEC_GONDOR_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+	<Row><ID>259</ID><Type>PLAYERCOLOR_MEC_MORDOR</Type><PrimaryColor>COLOR_PLAYER_MEC_MORDOR_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_MEC_MORDOR_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
 </PlayerColors>
 
 	<Table name="PlayerOptions">
@@ -223211,6 +223466,8 @@
 			<ProductionModifier>15</ProductionModifier>
 		</Row>
 		
+		<Row><TraitType>TRAIT_MEC_NUMENOREAN_BUILDERS</TraitType><BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType><ProductionModifier>50</ProductionModifier></Row>
+		<Row><TraitType>TRAIT_MEC_NUMENOREAN_BUILDERS</TraitType><BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType><ProductionModifier>50</ProductionModifier></Row>
 	</Trait_BuildingClassProductionModifiers> 
 
 	<Table name="Trait_BuildingClassHappiness">
@@ -233434,6 +233691,8 @@
 		</Row>
   <Row><Type>TRAIT_ASSASSIN</Type><Description>TXT_KEY_TRAIT_ASSASSIN</Description><ShortDescription>TXT_KEY_TRAIT_ASSASSIN_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
   <Row><Type>TRAIT_DPRK_KIM_DYNASTY</Type><Description>TXT_KEY_TRAIT_DPRK_KIM_DYNASTY</Description><ShortDescription>TXT_KEY_TRAIT_DPRK_KIM_DYNASTY_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA><MourningInterval>20</MourningInterval><MourningTurns>2</MourningTurns></Row>
+	<Row><ID>206</ID><Type>TRAIT_MEC_NUMENOREAN_BUILDERS</Type><Description>TXT_KEY_TRAIT_MEC_NUMENOREAN_BUILDERS</Description><ShortDescription>TXT_KEY_TRAIT_MEC_NUMENOREAN_BUILDERS_SHORT</ShortDescription><WorkerSpeedModifier>25</WorkerSpeedModifier></Row>
+	<Row><ID>207</ID><Type>TRAIT_MEC_GATHER_ALL_EVIL</Type><Description>TXT_KEY_TRAIT_MEC_GATHER_ALL_EVIL</Description><ShortDescription>TXT_KEY_TRAIT_MEC_GATHER_ALL_EVIL_SHORT</ShortDescription><LandUnitMaintenanceModifier>-25</LandUnitMaintenanceModifier></Row>
 </Traits>
 
 	<Table name="TurnTimers">
@@ -235550,6 +235809,10 @@
 			<FirstSelectionSound>AS2D_BIRTH_CROSSBOWMAN</FirstSelectionSound>
 		</Row>
   <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><SelectionSound>AS2D_SELECT_SCOUT</SelectionSound><FirstSelectionSound>AS2D_BIRTH_SCOUT</FirstSelectionSound></Row>
+	<Row><UnitType>UNIT_MEC_CITADEL_GUARD</UnitType><SelectionSound>AS2D_SELECT_PIKEMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_PIKEMAN</FirstSelectionSound></Row>
+	<Row><UnitType>UNIT_MEC_ITHILIEN_RANGER</UnitType><SelectionSound>AS2D_SELECT_ARCHER</SelectionSound><FirstSelectionSound>AS2D_BIRTH_ARCHER</FirstSelectionSound></Row>
+	<Row><UnitType>UNIT_MEC_MORANNON_ORC</UnitType><SelectionSound>AS2D_SELECT_SWORDSMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_SWORDSMAN</FirstSelectionSound></Row>
+	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><SelectionSound>AS2D_BUILD_UNIT</SelectionSound><FirstSelectionSound>AS2D_BUILD_UNIT</FirstSelectionSound></Row>
 </UnitGameplay2DScripts>
 
 	<Table name="UnitPromotions">
@@ -269698,6 +269961,7 @@
 			<PediaEntry>TXT_KEY_PROMOTION_HONOR_GREAT_GENERALS</PediaEntry>
 			<GreatGeneralModifier>50</GreatGeneralModifier>
 		</Row>
+	<Row><ID>421</ID><Type>PROMOTION_MEC_AURA_OF_TERROR</Type><Description>TXT_KEY_PROMOTION_MEC_AURA_OF_TERROR</Description><Help>TXT_KEY_PROMOTION_MEC_AURA_OF_TERROR_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><NearbyEnemyCombatMod>-10</NearbyEnemyCombatMod><NearbyEnemyCombatRange>1</NearbyEnemyCombatRange><GiveDomain>DOMAIN_LAND</GiveDomain><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_MEC_AURA_OF_TERROR</PediaEntry></Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -274286,6 +274550,14 @@
 			<UnitAIType>UNITAI_RANGED</UnitAIType>
 		</Row>
   <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><UnitAIType>UNITAI_EXPLORE</UnitAIType></Row>
+	<Row><UnitType>UNIT_MEC_CITADEL_GUARD</UnitType><UnitAIType>UNITAI_ATTACK</UnitAIType></Row>
+	<Row><UnitType>UNIT_MEC_CITADEL_GUARD</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
+	<Row><UnitType>UNIT_MEC_CITADEL_GUARD</UnitType><UnitAIType>UNITAI_COUNTER</UnitAIType></Row>
+	<Row><UnitType>UNIT_MEC_CITADEL_GUARD</UnitType><UnitAIType>UNITAI_EXPLORE</UnitAIType></Row>
+	<Row><UnitType>UNIT_MEC_ITHILIEN_RANGER</UnitType><UnitAIType>UNITAI_RANGED</UnitAIType></Row>
+	<Row><UnitType>UNIT_MEC_MORANNON_ORC</UnitType><UnitAIType>UNITAI_ATTACK</UnitAIType></Row>
+	<Row><UnitType>UNIT_MEC_MORANNON_ORC</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
+	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><UnitAIType>UNITAI_GENERAL</UnitAIType></Row>
 </Unit_AITypes>
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -275488,6 +275760,7 @@
   <Row><UnitType>UNIT_TREE_HUGGER</UnitType><BuildType>BUILD_DPRK_TOKWON</BuildType></Row>
   <Row><UnitType>UNIT_MINECRAFT_STEVE</UnitType><BuildType>BUILD_DPRK_TOKWON</BuildType></Row>
   <Row><UnitType>UNIT_MINECRAFT_STEVE_USED</UnitType><BuildType>BUILD_DPRK_TOKWON</BuildType></Row>
+	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><BuildType>BUILD_CITADEL</BuildType></Row>
 </Unit_Builds>
 
 	<Table name="Unit_ClassUpgrades">
@@ -276258,6 +276531,9 @@
 			<UnitClassType>UNITCLASS_GATLINGGUN</UnitClassType>
 		</Row>
   <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><UnitClassType>UNITCLASS_AIRSHIP</UnitClassType></Row>
+	<Row><UnitType>UNIT_MEC_CITADEL_GUARD</UnitType><UnitClassType>UNITCLASS_LANCER</UnitClassType></Row>
+	<Row><UnitType>UNIT_MEC_ITHILIEN_RANGER</UnitType><UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType></Row>
+	<Row><UnitType>UNIT_MEC_MORANNON_ORC</UnitType><UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType></Row>
 </Unit_ClassUpgrades>
 
 	<Table name="Unit_Flavors">
@@ -278272,6 +278548,15 @@
 			<Flavor>8</Flavor>
 		</Row>
   <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>7</Flavor></Row>
+	<Row><UnitType>UNIT_MEC_CITADEL_GUARD</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>4</Flavor></Row>
+	<Row><UnitType>UNIT_MEC_CITADEL_GUARD</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>6</Flavor></Row>
+	<Row><UnitType>UNIT_MEC_ITHILIEN_RANGER</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>3</Flavor></Row>
+	<Row><UnitType>UNIT_MEC_ITHILIEN_RANGER</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>3</Flavor></Row>
+	<Row><UnitType>UNIT_MEC_ITHILIEN_RANGER</UnitType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>6</Flavor></Row>
+	<Row><UnitType>UNIT_MEC_MORANNON_ORC</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>6</Flavor></Row>
+	<Row><UnitType>UNIT_MEC_MORANNON_ORC</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>6</Flavor></Row>
+	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>1</Flavor></Row>
+	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>1</Flavor></Row>
 </Unit_Flavors>
 
 	<Table name="Unit_FreePromotions">
@@ -280654,6 +280939,17 @@
 			<PromotionType>PROMOTION_COD_NO_SCOPE</PromotionType>
 		</Row>
   <Row><UnitType>UNIT_ASSASSIN_ASSASSIN</UnitType><PromotionType>PROMOTION_IGNORE_TERRAIN_COST</PromotionType></Row>
+	<Row><UnitType>UNIT_MEC_CITADEL_GUARD</UnitType><PromotionType>PROMOTION_ANTI_MOUNTED_I</PromotionType></Row>
+	<Row><UnitType>UNIT_MEC_CITADEL_GUARD</UnitType><PromotionType>PROMOTION_CAPITAL_GUARDIAN</PromotionType></Row>
+	<Row><UnitType>UNIT_MEC_ITHILIEN_RANGER</UnitType><PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType></Row>
+	<Row><UnitType>UNIT_MEC_ITHILIEN_RANGER</UnitType><PromotionType>PROMOTION_SCOUTING_1</PromotionType></Row>
+	<Row><UnitType>UNIT_MEC_ITHILIEN_RANGER</UnitType><PromotionType>PROMOTION_WOODSMAN</PromotionType></Row>
+	<Row><UnitType>UNIT_MEC_MORANNON_ORC</UnitType><PromotionType>PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY</PromotionType></Row>
+	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_GREAT_GENERAL</PromotionType></Row>
+	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType></Row>
+	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_CITY_PENALTY</PromotionType></Row>
+	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_HOVERING_UNIT</PromotionType></Row>
+	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_MEC_AURA_OF_TERROR</PromotionType></Row>
 </Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">
@@ -281126,6 +281422,7 @@
 			<Cost>1</Cost>
 		</Row>
 	  <Row><UnitType>UNIT_WALLACHIA_VITEAZ</UnitType><ResourceType>RESOURCE_HORSE</ResourceType><Cost>1</Cost></Row>
+	<Row><UnitType>UNIT_MEC_MORANNON_ORC</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row>
 </Unit_ResourceQuantityRequirements>
 
 	<Table name="Unit_TechTypes">
@@ -283860,6 +284157,15 @@
 			<UnitType>UNIT_TIKAL_AJAW</UnitType>
 			<UniqueName>TXT_KEY_GREAT_PERSON_TIKAL_AJAW_12</UniqueName>
 		</Row>
+		<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><UniqueName>TXT_KEY_MEC_NAZGUL_THE_WITCH_KING</UniqueName></Row>
+		<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><UniqueName>TXT_KEY_MEC_NAZGUL_KHAMUL</UniqueName></Row>
+		<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><UniqueName>TXT_KEY_MEC_NAZGUL_THE_DARK_MARSHAL</UniqueName></Row>
+		<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><UniqueName>TXT_KEY_MEC_NAZGUL_THE_BETRAYER</UniqueName></Row>
+		<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><UniqueName>TXT_KEY_MEC_NAZGUL_THE_SHADOW_LORD</UniqueName></Row>
+		<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><UniqueName>TXT_KEY_MEC_NAZGUL_THE_UNDYING</UniqueName></Row>
+		<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><UniqueName>TXT_KEY_MEC_NAZGUL_THE_DWIMMERLAIK</UniqueName></Row>
+		<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><UniqueName>TXT_KEY_MEC_NAZGUL_THE_TAINTED</UniqueName></Row>
+		<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><UniqueName>TXT_KEY_MEC_NAZGUL_THE_KNIGHT_OF_UMBAR</UniqueName></Row>
 	</Unit_UniqueNames> 
 
 	<Table name="Unit_YieldFromKills">
@@ -291983,6 +292289,10 @@
 			<IconAtlas>TERRACOTTA_WARRIOR_ATLAS</IconAtlas>
 			<UnitFlagAtlas>TERRACOTTA_WARRIOR_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
+	<Row><ID>372</ID><Type>UNIT_MEC_CITADEL_GUARD</Type><Description>TXT_KEY_UNIT_MEC_CITADEL_GUARD</Description><Civilopedia>TXT_KEY_UNIT_MEC_CITADEL_GUARD_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_MEC_CITADEL_GUARD_STRATEGY</Strategy><Help>TXT_KEY_UNIT_MEC_CITADEL_GUARD_HELP</Help><Combat>16</Combat><Cost>110</Cost><FaithCost>275</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_PIKEMAN</Class><CombatClass>UNITCOMBAT_MELEE</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_CIVIL_SERVICE</PrereqTech><ObsoleteTech>TECH_METALLURGY</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_LANCER</GoodyHutUpgradeUnitClass><AdvancedStartCost>20</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><Conscription>3</Conscription><UnitArtInfo>ART_DEF_UNIT_MEC_CITADEL_GUARD</UnitArtInfo><UnitFlagIconOffset>49</UnitFlagIconOffset><PortraitIndex>50</PortraitIndex><IconAtlas>LOTR_MEC_ATLAS</IconAtlas><UnitFlagAtlas>LOTR_MEC_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
+	<Row><ID>373</ID><Type>UNIT_MEC_ITHILIEN_RANGER</Type><Description>TXT_KEY_UNIT_MEC_ITHILIEN_RANGER</Description><Civilopedia>TXT_KEY_UNIT_MEC_ITHILIEN_RANGER_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_MEC_ITHILIEN_RANGER_STRATEGY</Strategy><Help>TXT_KEY_UNIT_MEC_ITHILIEN_RANGER_HELP</Help><Combat>7</Combat><RangedCombat>11</RangedCombat><Cost>80</Cost><FaithCost>225</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Range>2</Range><Class>UNITCLASS_COMPOSITE_BOWMAN</Class><CombatClass>UNITCOMBAT_ARCHER</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_RANGED</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_CONSTRUCTION</PrereqTech><ObsoleteTech>TECH_MACHINERY</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_CROSSBOWMAN</GoodyHutUpgradeUnitClass><AdvancedStartCost>20</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_MEC_ITHILIEN_RANGER</UnitArtInfo><UnitFlagIconOffset>48</UnitFlagIconOffset><PortraitIndex>51</PortraitIndex><IconAtlas>LOTR_MEC_ATLAS</IconAtlas><UnitFlagAtlas>LOTR_MEC_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
+	<Row><ID>374</ID><Type>UNIT_MEC_MORANNON_ORC</Type><Description>TXT_KEY_UNIT_MEC_MORANNON_ORC</Description><Civilopedia>TXT_KEY_UNIT_MEC_MORANNON_ORC_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_MEC_MORANNON_ORC_STRATEGY</Strategy><Help>TXT_KEY_UNIT_MEC_MORANNON_ORC_HELP</Help><Combat>13</Combat><Cost>70</Cost><FaithCost>213</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_SWORDSMAN</Class><CombatClass>UNITCOMBAT_MELEE</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_IRON_WORKING</PrereqTech><ObsoleteTech>TECH_STEEL</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_LONGSWORDSMAN</GoodyHutUpgradeUnitClass><HurryCostModifier>20</HurryCostModifier><AdvancedStartCost>20</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><Conscription>1</Conscription><UnitArtInfo>ART_DEF_UNIT_MEC_MORANNON_ORC</UnitArtInfo><MoveRate>HEAVY_BIPED</MoveRate><UnitFlagIconOffset>24</UnitFlagIconOffset><PortraitIndex>26</PortraitIndex><IconAtlas>LOTR_MEC_ATLAS</IconAtlas><UnitFlagAtlas>LOTR_MEC_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
+	<Row><ID>375</ID><Type>UNIT_MEC_NAZGUL</Type><Description>TXT_KEY_UNIT_MEC_NAZGUL</Description><Civilopedia>TXT_KEY_UNIT_MEC_NAZGUL_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_MEC_NAZGUL_STRATEGY</Strategy><Combat>14</Combat><CombatMedieval>22</CombatMedieval><CombatRenaissance>28</CombatRenaissance><CombatIndustrial>37</CombatIndustrial><CombatModern>65</CombatModern><Cost>-1</Cost><Moves>4</Moves><Class>UNITCLASS_GREAT_GENERAL</Class><Special>SPECIALUNIT_PEOPLE</Special><CombatClass>UNITCOMBAT_MOUNTED</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><AdvancedStartCost>-1</AdvancedStartCost><WorkRate>1</WorkRate><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_MEC_NAZGUL</UnitArtInfo><MoveRate>QUADRUPED</MoveRate><PortraitIndex>27</PortraitIndex><IconAtlas>LOTR_MEC_ATLAS</IconAtlas><DontShowYields>true</DontShowYields><UnitFlagIconOffset>90</UnitFlagIconOffset><Help>TXT_KEY_UNIT_MEC_NAZGUL_HELP</Help></Row>
 </Units>
 
 	<Table name="Victories">

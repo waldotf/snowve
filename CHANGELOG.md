@@ -6,6 +6,14 @@
 
 - Sweden – Swedish Arms gives 2 Caroleans (was 1, as its tooltip already said) and costs 248 Production (was 165).
 
+### Gondor (new civilization)
+
+- Aragorn, tier D. Workers build improvements 25% faster. +50% Production towards Walls and Castles. Citadel Guard (Pikeman, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).
+
+### Mordor (new civilization)
+
+- Sauron, tier D. Land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 13 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras). Can cross Mountains and coast without embarking. Takes 25 HP damage if it ends a turn on a Mountain. Adjacent enemy land units suffer -10% Combat Strength.
+
 ## 8.5.3-B4.1
 
 ### Maps
