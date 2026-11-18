@@ -10,7 +10,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Call of Duty** (Captain Price, A): gunpowder units +50% Combat Strength, removed after 10 turns. 25 kills in a row give a Nuclear Missile. COD Lobby (Monument), 360 No-scoper (Crossbowman).
 - **North Korea** (Kim Il-sung, D): +1 Food and +1 Production from culture buildings, 2 turns without Production and Culture every 20 turns. Education Center (University), Tokwon (improvement next to Natural Wonders).
 - **Pokemon** (Ash Ketchum, A): upgrades cost 33% less. Pikachu (Crossbowman), Pokemon Gym (Colosseum, one free unit per city).
-- **Sim City** (Cirria, A): +100% Food and Production while at peace, +1 Science per building. City Founder (Settler), Rocket Scientists (Apollo Program, half cost).
+- **Sim City** (Rowboat, A): +100% Food and Production while at peace, +1 Science per building. City Founder (Settler), Rocket Scientists (Apollo Program, half cost).
 - **Tikal** (Chak Tok Ich'aak I, A): Jungle tiles +2 Production. K'uh Nah (Shrine), Ajaw (ranged Great General, Range 3).
 - **Assassin's Creed** (Ezio Auditore, B): every 5 turns, vision on a random enemy city while at war. Assassin (Scout), Stonemason's Temple (Temple).
 - **Olmec** (Lo-Pok, B): Dinosaur units with their own promotions. Raptor Scout, Triceratops Pikeman, Rex Rider, Obsidian Altar (Shrine).
