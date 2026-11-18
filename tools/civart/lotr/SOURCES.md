@@ -1,13 +1,14 @@
 # Lord of the Rings civs: art sources
 
 Planned civs: Gondor, Rohan, Mordor, Isengard, Easterlings. Traits, units and
-buildings are not decided yet; nothing here is loaded by the game.
+buildings for four civs are not decided yet. The Rohan test integration copies selected
+assets into Mods/Rohan; see ../../rohan/README.md.
 
 ## Source
 
 `mec/` is an unchanged copy of the parts of the Steam Workshop mod
 [Middle Earth Civilizations](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191)
-(v9) by Yenyang that these five civs need, downloaded on 2026-11-02 with
+(v9) by Yenyang and contributors that these five civs need, downloaded on 2026-11-02 with
 `steamcmd +workshop_download_item 8930 257882191`:
 
 - `Gondor/`, `Rohan/`, `Mordor/`, `Isengard/`, `Easterlings/`: Dawn of Man

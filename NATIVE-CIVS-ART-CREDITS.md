@@ -11,3 +11,9 @@ Display name and existing church portrait: [JFD’s Wallachia](https://steamcomm
 # Terracotta Warrior (Terracotta Army unit)
 
 3D model and textures: "Longswordsman China v2" from danrell's [Civ5 Ancient Unit Pack 07: China](https://forums.civfanatics.com/resources/civ5-ancient-unit-pack-07-china.19554/) on CivFanatics. danrell notes that some units of the pack come from Bakuel's Civ4 units. Files copied unchanged (`.fxsxml`, `.gr2`, `.dds`, `_gloss.dds`); it uses the base game's Roman Legion animations. The unit icon is cropped from the pack's preview render of the same model. No license is stated there; CivFanatics content is shared for use by the community with credit.
+
+# Rohan
+
+Civilization, leader, unit and building icons, leader fallback image, Dawn of Man image and Middle-earth map from [Middle Earth Civilizations](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang and contributors. The Rohirrim strategic-view symbol is taken from its unit flag. [Source notes](tools/civart/lotr/SOURCES.md)
+
+Rohirrim model and textures from [Rohan Units](https://forums.civfanatics.com/resources/rohan-units.22124/) by Chuggi, converted from Civilization IV and rigged to the Civilization V Knight skeleton. [Conversion notes](tools/civart/lotr/rohirrim/README.md)

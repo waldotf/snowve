@@ -21,6 +21,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Triumvirate** (Crassus, B): units bought with Gold cost 20% less, military ones start with 15 XP. +2 Gold in garrisoned cities. Legio Mercenaria (Swordsman, Gold only), Cohors Vigilum (Workshop).
 - **Wallachia** (Vlad III, B): Markets, Workshops and Universities +1 Culture, +1 Gold and less Unhappiness. Viteaz (Knight), Fortified Church (improvement, -10% Combat Strength for adjacent enemies).
 - **Skyrim** (Dragonborn, C): +1 Faith in cities training a unit, melee units move after attacking. Dovahkiin (Spearman, pushes back the enemies it attacks), Sovngarde (Shrine).
+- **Rohan** (Théoden, D): mounted melee units gain +10% Combat Strength in open terrain. Rohirrim (Knight, 5 Movement), Mearas Stables (Stable, +1 Culture from worked Horses).
 
 ## Civilizations
 

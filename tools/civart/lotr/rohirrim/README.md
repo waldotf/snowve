@@ -3,7 +3,8 @@
 Civ5 unit model for a Rohan cavalry unit, converted from a Civ4 model onto the
 skeleton of the base game Knight. **Not tested in the game yet**: the model,
 textures and weights are only checked with static renders and a GR2 export
-round trip. Nothing here is wired into `Mods/` or a unit definition.
+round trip. The Rohan test branch copies these assets into `Mods/Rohan` and registers
+the Rohirrim unit; see `../../../rohan/README.md`. Live testing remains pending.
 
 ![preview](preview.png)
 

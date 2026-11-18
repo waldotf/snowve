@@ -4,6 +4,9 @@
 
 ### Civilizations
 
+- Rohan (Théoden, D tier) joins the lobby. Riders of the Riddermark gives mounted melee units +10% Combat Strength in open terrain.
+- Rohan – Rohirrim replace Knights and have 5 Movement.
+- Rohan – Mearas Stables replace Stables and give +1 Culture from worked Horses.
 - Sweden – Swedish Arms gives 2 Caroleans (was 1, as its tooltip already said) and costs 248 Production (was 165).
 
 ## 8.5.3-B4.1

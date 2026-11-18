@@ -136,7 +136,8 @@ M.D = {
 	"Ukraine",
 	"Washington",
 	"United Kingdom",
-	"North Korea"
+	"North Korea",
+	"Rohan"
 }
 
 M.F = {
@@ -270,6 +271,7 @@ M.CivTypes = {
 	["Prussia"] = "CIVILIZATION_PRUSSIA",
 	["Qin"] = "CIVILIZATION_QIN",
 	["Quebec"] = "CIVILIZATION_ROC_QUEBEC",
+	["Rohan"] = "CIVILIZATION_MEC_ROHAN",
 	["R'lyeh"] = "CIVILIZATION_RLYEH",
 	["Rashidun"] = "CIVILIZATION_RASHIDUN",
 	["Romania"] = "CIVILIZATION_ROMANIA",

@@ -29,7 +29,8 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]S tier:[ENDCOLOR] Atlantis, Bingus Empire, Minecraft.",
    "[COLOR_YELLOW]A tier:[ENDCOLOR] Call of Duty, Pokemon, Sim City, Tikal.",
    "[COLOR_YELLOW]B tier:[ENDCOLOR] Assassin's Creed, Olmec, Oregon, Paraguay, Qin, R'lyeh, Triumvirate, Wallachia.",
-   "[COLOR_YELLOW]C tier:[ENDCOLOR] Skyrim. [COLOR_YELLOW]D tier:[ENDCOLOR] North Korea.",
+   "[COLOR_YELLOW]C tier:[ENDCOLOR] Skyrim. [COLOR_YELLOW]D tier:[ENDCOLOR] North Korea, Rohan.",
+   "[COLOR_YELLOW]Rohan[ENDCOLOR]: mounted melee units gain +10% [ICON_STRENGTH] Combat Strength in open terrain. Rohirrim (Knight, 5 [ICON_MOVES] Movement), Mearas Stables (Stable, +1 [ICON_CULTURE] Culture from worked Horses).",
    "Abilities and uniques: see the Civilopedia."
   } },
   { Header = "Civilizations", Entries = {
