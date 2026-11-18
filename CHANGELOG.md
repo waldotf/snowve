@@ -8,11 +8,12 @@
 
 ### Social policies and beliefs
 
+- Honor – Professional Army: newly trained and purchased land units get the Professional Army promotion (+50% Great General points from combat). It adds to Great Generals I on units that already have it.
 - Piety opener: +1 Culture and +1 Faith in the Capital; the +1 Production is gone.
-- Piety  Reformation: +1 of all yields from the Grand Temple (was +2).
-- Tradition  Aristocracy: +25% Production towards National Wonders only; the +25% towards World Wonders is gone.
+- Piety – Reformation: +1 of all yields from the Grand Temple (was +2).
+- Tradition – Aristocracy: +25% Production towards National Wonders only; the +25% towards World Wonders is gone.
 - Divine Inspiration (founder belief): +2 Faith and +1 Culture from National and World Wonders (was +3 Faith).
-- Liberty  Republic, Honor  Discipline and Piety  Mandate of Heaven are back to their 8.5.3-B3.9 values: Republic gives +1 Production in every city (no Food), Discipline gives +4 Food, +4 Production and +4 Gold from Courthouses (no Production from Barracks), Mandate of Heaven gives +2 Food from Temples.
+- Liberty – Republic, Honor – Discipline and Piety – Mandate of Heaven are back to their 8.5.3-B3.9 values: Republic gives +1 Production in every city (no Food), Discipline gives +4 Food, +4 Production and +4 Gold from Courthouses (no Production from Barracks), Mandate of Heaven gives +2 Food from Temples.
 
 ## 8.5.3-B4.0
 

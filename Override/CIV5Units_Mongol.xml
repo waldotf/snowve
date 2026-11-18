@@ -101760,7 +101760,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROFESSIONAL_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE][ICON_MINUS]+15% [ICON_FOOD] Growth, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production in cities which are producing a Military Unit.
+				[COLOR_POSITIVE_TEXT]Professional Army[ENDCOLOR][NEWLINE][ICON_MINUS]+15% [ICON_FOOD] Growth, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production in cities which are producing a Military Unit.[NEWLINE][ICON_MINUS] Newly trained and purchased land units earn 50% more Great General points from combat.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM"> 
@@ -146908,5 +146908,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_SPY_NAME_DPRK_8"><Text>Ryu Gyong</Text></Replace>
   <Replace Tag="TXT_KEY_SPY_NAME_DPRK_9"><Text>Hong Il-chon</Text></Replace>
   <Replace Tag="TXT_KEY_SPY_NAME_DPRK_10"><Text>Yun Chol-ho</Text></Replace>
+  <Row Tag="TXT_KEY_PROMOTION_HONOR_GREAT_GENERALS"><Text>Professional Army</Text></Row>
+  <Row Tag="TXT_KEY_PROMOTION_HONOR_GREAT_GENERALS_HELP"><Text>+50% Great General points from combat.</Text></Row>
 </Language_en_US>
 </GameData>

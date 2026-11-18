@@ -191811,6 +191811,7 @@
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<MilitaryProductionCityGrowthMod>15</MilitaryProductionCityGrowthMod>
+			<TrainedUnitPromotionType>PROMOTION_HONOR_GREAT_GENERALS</TrainedUnitPromotionType>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
@@ -269677,6 +269678,19 @@
 		</Row>
   <Row><Type>PROMOTION_ASSASSIN_STONEMASON</Type><Description>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON</Description><Help>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON</PediaEntry></Row>
   <Row><Type>PROMOTION_ASSASSIN_STONEMASON_ACTIVE</Type><Description>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON_ACTIVE</Description><Help>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON_ACTIVE_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><CombatPercent>5</CombatPercent><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ASSASSIN_STONEMASON_ACTIVE</PediaEntry></Row>
+		<!-- Honor: Professional Army -->
+		<Row>
+			<Type>PROMOTION_HONOR_GREAT_GENERALS</Type>
+			<Description>TXT_KEY_PROMOTION_HONOR_GREAT_GENERALS</Description>
+			<Help>TXT_KEY_PROMOTION_HONOR_GREAT_GENERALS_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_HONOR_GREAT_GENERALS</PediaEntry>
+			<GreatGeneralModifier>50</GreatGeneralModifier>
+		</Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -272788,6 +272802,46 @@
 		<Row>
 			<PromotionType>PROMOTION_SKYRIM_SOVNGARDE</PromotionType>
 			<UnitCombatType>UNITCOMBAT_BOMBER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HONOR_GREAT_GENERALS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HONOR_GREAT_GENERALS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HONOR_GREAT_GENERALS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HONOR_GREAT_GENERALS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HONOR_GREAT_GENERALS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HONOR_GREAT_GENERALS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HONOR_GREAT_GENERALS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HONOR_GREAT_GENERALS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HONOR_GREAT_GENERALS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_HONOR_GREAT_GENERALS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 		</Row>
 	</UnitPromotions_UnitCombats> 
 
