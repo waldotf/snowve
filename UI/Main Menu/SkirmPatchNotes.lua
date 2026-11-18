@@ -1,36 +1,21 @@
 g_PatchNotes = {
  ID = "8.5.3-B4.0", ModVersion = "Malros Mod 8.5.3-B4.0",
- Subtitle = "Hotkey manager, Defiance Lanes map, Civilization Tiers page, Terracotta Army rework, policy balance, working nukes",
+ Subtitle = "Maps set up by the mod itself, Piety and Honor tuning, Rowboat leads Sim City",
  Sections = {
   { Header = "Maps", Entries = {
-   "New map [COLOR_YELLOW]Defiance Lanes[ENDCOLOR]: every player shares a lane with one opponent. Mountain walls separate the lanes and are open only at the back edges of the map.",
-   "The map pack is now Defiance Map Pack v2.0.3. Every player needs it: install this build with Installer 1.3, which also puts the maps into the right folder."
+   "The mod now copies the Defiance maps into the game's map folder itself when the game starts, so they are listed even when the build was unpacked by hand. If it had to copy them, the main menu reloads once (\"Configuring Game Data\", a few seconds)."
   } },
-  { Header = "Hotkeys", Entries = {
-   "New [COLOR_YELLOW]Hotkey Manager[ENDCOLOR] button at the top of the map options panel: give every unit action, build, promotion and game control another key, with Ctrl, Alt and Shift. The Player Indicator key (G) is in the list too.",
-   "A key that another action already has is only bound after you confirm. Bindings are saved on your computer and only change your own keys."
-  } },
-  { Header = "Lobby and Civilopedia", Entries = {
-   "The Ratings panel is removed from the lobby.",
-   "New Civilopedia page [COLOR_YELLOW]Civilization Tiers[ENDCOLOR]: the civs of each drafter tier.",
-   "Atlantis, Olmec, Oregon, Tikal and Triumvirate have new leader icons and their own leader screens."
-  } },
-  { Header = "Wonders", Entries = {
-   "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: +50% [ICON_PRODUCTION] Production towards Workshops, Windmills and Factories again, on top of their +1 [ICON_PRODUCTION] Production.",
-   "[COLOR_YELLOW]Terracotta Army[ENDCOLOR]: needs Metal Casting, 315 [ICON_PRODUCTION] Production. A free Armory and a Terracotta Warrior (20 [ICON_STRENGTH], March) instead of duplicating units.",
-   "Althing, Tintagel Castle, Nine Garrisons, Via Appia and Huey Teocalli have their own quotes and Civilopedia texts."
-  } },
-  { Header = "Social policies", Entries = {
-   "Republic: +1 [ICON_FOOD] Food in every city as well. Discipline: +1 [ICON_PRODUCTION] Production from Barracks; Courthouses no longer give +4 yields.",
-   "Mandate of Heaven: +1 [ICON_FOOD] Food from Temples (was +2). Mercantilism: no longer speeds up Great Merchants.",
-   "Commerce finisher: Markets +2 [ICON_GOLD] Gold and +2 [ICON_RESEARCH] Science (was +5 each).",
-   "Expansion: Fertile Rivers, Craft Guilds and Skilled Labor are new names for three policies; their effects stay."
+  { Header = "Social policies and beliefs", Entries = {
+   "[COLOR_YELLOW]Professional Army[ENDCOLOR]: newly trained and purchased land units earn 50% more Great General points from combat.",
+   "[COLOR_YELLOW]Piety[ENDCOLOR] opener: +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital, no longer +1 [ICON_PRODUCTION] Production. Reformation: +1 of all yields from the Grand Temple (was +2).",
+   "[COLOR_YELLOW]Aristocracy[ENDCOLOR]: +25% [ICON_PRODUCTION] Production towards National Wonders only, no longer towards World Wonders.",
+   "[COLOR_YELLOW]Divine Inspiration[ENDCOLOR]: +2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders (was +3 [ICON_PEACE] Faith).",
+   "Republic, Discipline and Mandate of Heaven are back to their 8.5.3-B3.9 values: Republic +1 [ICON_PRODUCTION] Production in every city, Discipline +4 [ICON_FOOD] Food, [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from Courthouses, Mandate of Heaven +2 [ICON_FOOD] Food from Temples."
   } },
   { Header = "Civilizations and units", Entries = {
-   "[COLOR_YELLOW]Tikal[ENDCOLOR]: the Ajaw has Range 3 instead of Logistics.",
-   "[COLOR_YELLOW]Skyrim[ENDCOLOR]: Fus Ro Dah always pushes back an enemy that survives the attack.",
-   "[COLOR_YELLOW]Call of Duty[ENDCOLOR]: a killstreak of 25 gives a Nuclear Missile.",
-   "[COLOR_YELLOW]Nuclear Missile[ENDCOLOR]: now does damage. Units within 2 tiles take 70 damage, Cities lose 70% [ICON_CITIZEN] Population and half their HP."
+   "[COLOR_YELLOW]Sim City[ENDCOLOR] is now led by Rowboat, with a new leader icon and leader screen.",
+   "Lobby tiers: Argentina moves to A tier, Soviet Union to S tier.",
+   "[COLOR_YELLOW]Terracotta Warrior[ENDCOLOR]: new unit icon and its own unit flag."
   } }
  }
 };
