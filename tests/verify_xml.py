@@ -440,6 +440,35 @@ def check_language_rows(files, ctx):
     return issues
 
 
+def check_language_tables_in_gameplay_files(files, ctx):
+    """A file that fills gameplay tables must not also fill Language_* tables.
+    The game loads such a file into the gameplay database, where the
+    Language_* tables do not exist ("no such table: Language_en_US"), and
+    refuses the whole file -- for Override/CIV5Units.xml that leaves an empty
+    database and the game crashes when a game is set up. Texts go into the
+    localization files (Override/CIV5Units_Mongol.xml). Only Override/ is
+    checked: mods loaded through a .modinfo (e.g. the Workshop sources under
+    tools/) may mix both."""
+    issues = []
+    for path in files:
+        rel = os.path.normpath(os.path.relpath(path, REPO_ROOT))
+        if not rel.startswith("Override" + os.sep):
+            continue
+        root = ctx.roots.get(path)
+        if root is None or local_tag(root) != "GameData":
+            continue
+        tables = [local_tag(child) for child in root if isinstance(child.tag, str)]
+        language = sorted(set(t for t in tables if t.startswith("Language_")))
+        gameplay = sorted(set(t for t in tables if not t.startswith("Language_") and t != "Table"))
+        if language and gameplay:
+            issues.append(Issue(
+                "FAIL", path, None,
+                "fills %s and gameplay tables (%s, ...) in one file: the game refuses the whole file; "
+                "move the texts to a localization file" % (", ".join(language), gameplay[0]),
+            ))
+    return issues
+
+
 def check_references_exist(files, ctx):
     """Columns declared reference="Table(Col)" should point at a value that
     exists SOMEWHERE in the repo's own registry for that table, OR be a
@@ -780,6 +809,7 @@ CHECKS = [
     check_row_nesting,
     check_required_fields,
     check_language_rows,
+    check_language_tables_in_gameplay_files,
     check_misplaced_rows,
     check_references_exist,
     check_unknown_columns,
