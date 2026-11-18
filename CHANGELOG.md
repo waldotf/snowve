@@ -15,6 +15,10 @@
 - Divine Inspiration (founder belief): +2 Faith and +1 Culture from National and World Wonders (was +3 Faith).
 - Liberty – Republic, Honor – Discipline and Piety – Mandate of Heaven are back to their 8.5.3-B3.9 values: Republic gives +1 Production in every city (no Food), Discipline gives +4 Food, +4 Production and +4 Gold from Courthouses (no Production from Barracks), Mandate of Heaven gives +2 Food from Temples.
 
+### Unit art
+
+- Terracotta Warrior: new unit icon (a photo of a real terracotta warrior instead of a render of the 3D model) and its own unit flag (a warrior with a halberd) instead of the Longswordsman's.
+
 ## 8.5.3-B4.0
 
 Not yet tested in a live game.

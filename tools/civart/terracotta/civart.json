@@ -8,5 +8,11 @@
 		"cells": [
 			{ "index": 0, "portrait": "src/terracotta_warrior.png" }
 		]
+	},
+	"alpha": {
+		"file": "TerracottaWarriorFlag_{size}.dds",
+		"source": "src/flag.png",
+		"sizes": [32],
+		"fill": 0.82
 	}
 }
