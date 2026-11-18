@@ -1,0 +1,25 @@
+{
+	"out_dir": "Mods/LotR",
+	"colors": {
+		"icon": [0.8, 0.8, 0.8],
+		"background": [0.6, 0.6, 0.6]
+	},
+	"atlas": {
+		"file": "LotRExtraAtlas_{size}.dds",
+		"columns": 1,
+		"rows": 1,
+		"sizes": [256, 128, 80, 64, 45, 32],
+		"cells": [
+			{ "index": 0, "portrait": "src/warg_rider.png" }
+		]
+	},
+	"flags": {
+		"file": "LotRExtraFlags_32.dds",
+		"columns": 2,
+		"rows": 1,
+		"cells": [
+			{ "index": 0, "shape": "symbol", "symbol": "src/warg_rider_symbol.png" },
+			{ "index": 1, "shape": "symbol", "symbol": "src/nazgul_symbol.png" }
+		]
+	}
+}
