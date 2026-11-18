@@ -430,29 +430,39 @@ removes it in one press, so clearing no longer means cycling through the team. T
 deadline (`ActiveUntil`), not sent, so marks from before a reload are stale. A press on a mark a teammate set clears
 it; the next press starts your own cycle, so you are always the setter of a mark you cycle. The tooltip hint (`HINT_NEXT` / `HINT_CLEAR`) is
 picked per viewer. The big civ symbol is the target; the setter's is drawn small (32px) in the bottom left
-corner when it differs. The limit counts marks you set. Chat codes carry setter and target: `{SKP+x,y,t}`,
-sync entries `x,y,s,t` (old `{SKP+x,y}` / `x,y,s` still read as the setter's own).
-Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header lists the chat codes.
+corner when it differs. The limit counts marks you set.
+Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header lists the message codes.
 
-- No game state: marks travel as team chat (`Network.SendChat( text, team, -1 )`) ending in a `{SKP...}`
-  code and are read from `Events.GameMessageChat`, so they cannot desync and other teams never see them.
-  The chat panel hides these lines (no text, no ding): `UI/DiploCorner.lua` is a copy of the BNW file
-  (EUI ships only `DiploCorner.xml` and uses the BNW Lua) whose `OnChat` returns early for lines
-  containing `{SKP`. If EUI or BNW ever change `DiploCorner.lua`, re-copy it and redo that one edit.
-- Limit: 40 marks per player (`MAX_OWN_MARKS`), checked only by the player who sets a mark.
+- Game state, saved with the game (CvGame save version 2): every change is `Network.SendGiftUnit( -1, code )`
+  with `code = payload * 8 + op` >= 0 (set, remove, clear a player's, arrow add, arrow remove; a plot as its
+  index), which `CvDllNetMessageHandler::ResponseGiftUnit` hands to `CvGame::DoSettlePlanMessage` on every
+  client. Every client keeps every team's marks, so the host's save (what a multiplayer reload loads) has them
+  all; Lua only gets its own team's (`Game.GetSettlePlanMarks` / `GetSettlePlanArrows`). Your own presses show at
+  once; `SyncFromGame` redraws from the game when `Game.GetSettlePlanVersion` changes, but only once
+  `Game.GetSettlePlanMessagesFrom(you)` has caught up with what this machine sent, so quick presses don't
+  flicker. A team's marks within 2 tiles of a city it founds or takes go (`ClearSettlePlanMarksNear`, from
+  `CvCity::init`); a Reset Turn that unfounds the city doesn't bring them back. The DLL takes a positive unit ID
+  with no minor civ as a mark message: a real gift always names a minor civ, and the old DLL would have read
+  player -1, so the Lua sends nothing without `Game.GetSettlePlanVersion`.
+- Up to 9.2.x marks were team chat lines ending in a `{SKP...}` code and were lost on reload. The chat panel
+  still hides such lines: `UI/DiploCorner.lua` is a copy of the BNW file (EUI ships only `DiploCorner.xml` and
+  uses the BNW Lua) whose `OnChat` returns early for lines containing `{SKP`. If EUI or BNW ever change
+  `DiploCorner.lua`, re-copy it and redo that one edit.
+- Limits: 40 marks and 4 arrows per player, arrows at most 6 tiles, checked by the UI before sending and again by
+  the DLL (`SETTLE_PLAN_MAX_*` in `CvGame.cpp`, kept equal to the Lua's).
 - Arrows: hold G, drag, release on another tile. Built from dots in world space (`GetArrowDots`): a shaft every
   1/5 hex (`ARROW_DOTS_PER_HEX`) and a triangle head filled with denser dots, so the head lines up with the shaft under the tilted
   camera (a rotated head texture would not: the UI cannot rotate images and the screen angle is not the world
   angle). Each dot is a dark disc (`ArrowShadowStore`) under a player-colored one (`ArrowFillStore`), both
   inside `MarkStore` so they hide with it and draw under the mark icons. Texture `UI/Art/SnowveArrowDot.dds`
   (64x32, DC45-style header). About 35 dots (70 anchors) for a 4-hex arrow, pooled and reused; 4 arrows per
-  player, at most 6 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; longer ones from chat are ignored). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
-  elsewhere it steps the mark cycle. Codes `{SKP>...}`, `{SKP<...}`, sync `{SKP#...}`; `{SKP*p}` clears both.
+  player, at most 6 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; the DLL drops longer ones). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
+  elsewhere it steps the mark cycle.
 - Player Indicators panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), a header row (title, then
   column icons from `UI/Art/SnowvePanelIcons.dds`, 128x32: city spot at 0,0, arrow at 32,0, eye at 64,0, X at 96,0) and one
   row per player of the team (you first, then living teammates, then anyone else who still has marks or arrows)
   with a city spot count, an arrow count, an X button that clears all of
-  that player's marks for the team (`{SKP*p}`), and an eye that hides that player's marks and arrows on your own
+  that player's marks for the team (op 2), and an eye that hides that player's marks and arrows on your own
   screen only (`tHiddenSetters`; nothing sent, not saved). The eye and X are drawn white with a dark outline and
   tinted from Lua with `SetColor`: eye white shown, grey hidden; X grey (and disabled) with nothing to clear. G treats a hidden mark or arrow end as an empty tile. Rows are built once per player and only hidden, never
   destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Player
@@ -593,6 +603,12 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   `TXT_KEY_SNOWVE_TURN_RESET_CANCELLED_MISMATCH` / `_TIMEOUT`. `OnTurnResetCommit` runs `DoTurnReset`, which checks
   `GetTurnResetBlocker` again (`Player:GetTurnResetBlocker()` in Lua for the tooltip) and posts
   `TXT_KEY_SNOWVE_TURN_RESET_DONE` ("<Player> reset their turn (N this game).") to everyone, like a timer reset.
+- **One request at a time.** Clicks made before the first request comes back used to queue up in the network
+  stream, each starting the replies over; players reported it crashing the game. The button now stays off from
+  the click until the request has been seen pending and settled, or 10 s pass without it arriving
+  (`g_bTurnResetSent` in `UI/MiniMapPanel.lua`). `OnTurnResetRequest` drops, on every client alike, a request that
+  arrives while that player's is pending, and one repeating the fingerprint of the reset just applied that game
+  turn (sent before it, delivered after).
 - Replay graph "Actions Reset" (`REPLAYDATASET_ACTIONRESETS`, ID 111, ungrouped like the timer's "Turn Resets"):
   `m_iActionResetCount`, counted in `DoTurnReset` on every client and saved with the turn reset state.
 - Icon `UI/Art/DC45_SnowveTurnReset.dds` (undo arrow, DC45 layout as below). Its disc was rebuilt from the three
@@ -640,6 +656,31 @@ game is a network one loaded from a save (`UI:IsLoadedGame()`) with the turn tim
 Turn Pauses graph, and posts `TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD`. The usual pause button unpauses. Main use:
 reloading a game to look at the graphs without the clock running out; also after a crash. Only the host sends it,
 so every client pauses at the same point in the message stream, and a player rejoining later sends nothing.
+
+## Reload from Autosave (UI/SnowveReload.*, UI/SnowveReloadUtils.lua)
+
+The host's "Reload from Autosave" (a text button in the map options panel, network games only, not hot seat or
+Pitboss) does a manual reload for everyone: back to the main menu, the host hosts its newest `AutoSave_Post_`
+multiplayer autosave, everyone joins, staging room. For undoing what Reset Turn can't (a policy, a city that starved
+in turn processing). Loading a save in place isn't possible: only the EXE loads, and in multiplayer only on a launch
+from the staging room. No DLL code.
+
+- In game (`UI/SnowveReload.lua`, loaded from `UI/InGame.xml` after SnowveTurnResetLock): a confirmation names the
+  save and its turn (`PreGame.GetFileHeader`). On Reload the host sends `{SNR=<token>}` as chat to everyone
+  (`UI/DiploCorner.lua` hides `{SNR` lines), and leaves once nobody else is connected or after 8 s: leaving last
+  keeps the engine from migrating the host. A client that gets the line from `Matchmaking.GetHostID()` (a player ID
+  in game, as `UI/UI/MPList.lua` uses it) leaves at once. Both leave with `Events.ExitToMainMenu()`.
+- Carried to the front end in this machine's `SnowveData` user data, numbers only (`SnowveReload_SetPending`): role,
+  token, time, internet or LAN. It expires after 300 s and is cleared once acted on, so the front end does nothing
+  unless a reload is under way.
+- Front end: `UI/MainMenu.lua`'s `RestoreUI "MainMenu"` (after `Modding.ActivateDLC`) runs `SnowveReload_Continue` in
+  a `pcall`. The host re-finds the newest `AutoSave_Post_` and hosts it as `LoadMenu.lua` does (`SetLoadFileName`,
+  `SetWorldSize`, `HostInternetGame`/`HostLANGame` with `ReadActiveSlotCountFromSaveGame()`), lobby name
+  `Snowve reload <token>`; the engine then opens the staging room. Everyone else gets the server browser
+  (`MultiplayerSelectScreen/LobbyScreen`), where `UI/Lobby.lua` refreshes every 5 s for up to 120 s and joins the
+  lobby with that name (`SnowveReload_TryJoin`). Back leaves the search. On any failure a popup says to finish by hand.
+- The newest save is picked by file time (`UI.GetSavedGameModificationTimeRaw`, as the Load Game screen sorts).
+- Untested in game when written; `docs/probes/reload-flow.lua` runs the same steps by hand from FireTuner.
 
 ## No humans left: turns held (CvGame::UpdateNoHumansPause)
 
@@ -748,6 +789,15 @@ saved by name, and the DLL fills an ID gap with a NULL info).
   every EUI context rebuild its cache; nothing else listens to it in game), `SerialEventCityInfoDirty` (banners) and
   `LuaEvents.SnowveCivColorsChanged` (unit flags), and the DLL calls `UpdateAllCountryBorders`. Cleared in
   `CvGame::uninit` and `CvPreGame::resetGame`, so the front end shows saved colors.
+
+## Staging room Ready guard (UI/SnowveReadyGuard.lua)
+
+Ready only goes on when every other row of the staging room's player list (`Matchmaking.GetPlayerList()`) is filled
+and reachable: no open slot (a loaded game's reserved slot included), every human slot and every occupied observer
+slot connected and not hot joining, and a ping to each (`Network.GetPingTime` >= 0; the ping column is blank until
+there is one). Otherwise the click is undone (`OnReadyCheck`) and a local chat note lists what is missing
+(`TXT_KEY_SNOWVE_READY_*`). When anyone disconnects (`OnDisconnect`), a ready player is set back to not ready. Off in
+hot seat, on a dedicated server and once `PreGame.GameStarted()` (hot joins). UI only; each player's own Ready.
 
 ## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
 

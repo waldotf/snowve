@@ -169,6 +169,86 @@
 			[COLOR_POSITIVE_TEXT]Hotkeys[ENDCOLOR][NEWLINE]Change the keyboard shortcuts for unit actions, builds and screens.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_BUTTON">
+		<Text>
+			Reload from Autosave
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_BUTTON_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Reload from Autosave[ENDCOLOR][NEWLINE]Takes everyone back to the lobby and reloads the game from your newest AutoSave_Post_ save, as a manual reload would. Host only; asks to confirm first.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_TITLE">
+		<Text>
+			Reload from Autosave
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_CONFIRM">
+		<Text>
+			Reload the game from the autosave of turn {1_Turn} ({2_File})?[NEWLINE][NEWLINE]Everyone returns to the main menu. Your game then hosts a lobby with this save, and the other players' games join it. Ready up and launch from the staging room as after a manual reload.[NEWLINE][NEWLINE]Everything played since that save is lost.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_YES">
+		<Text>
+			Reload
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_NO">
+		<Text>
+			Cancel
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_NO_SAVE">
+		<Text>
+			No AutoSave_Post_ save was found among the multiplayer autosaves, so the game can't be reloaded from one.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING_HOST">
+		<Text>
+			Reloading: waiting for the other players to leave...
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING">
+		<Text>
+			{1_Host} is reloading the game from an autosave. Returning to the main menu...
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_NOT_FOUND">
+		<Text>
+			The host's reload lobby didn't show up in the server list. Look for &quot;Snowve reload&quot; in the list and join it.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_FAILED">
+		<Text>
+			The reload couldn't carry on by itself. Host the autosave from Multiplayer > Host Game > Load Game, or join the host's lobby from the server list.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_BLOCKED">
+		<Text>
+			[COLOR_WARNING_TEXT]Not ready yet:[ENDCOLOR] {1_List}. Ready works once every slot has a player who is connected and has a ping.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_EMPTY_SLOT">
+		<Text>
+			slot {1_Num} is empty
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_NOT_CONNECTED">
+		<Text>
+			{1_Name} isn't connected
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_NO_PING">
+		<Text>
+			no ping to {1_Name} yet
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_UNREADIED">
+		<Text>
+			[COLOR_WARNING_TEXT]A player disconnected, so you are no longer ready.[ENDCOLOR] Ready up again once everyone is connected.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_MAPINFO_OPEN_TT"> 
 		<Text>
 			[COLOR_POSITIVE_TEXT]Map Info[ENDCOLOR][NEWLINE]Strategic resources, luxuries, ideologies and pantheons on this map.
@@ -58886,7 +58966,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_CULTURE_ARCH_HEADING2_BODY"> 
 			<Text>
-				Once you've researched Archaeology, there will be a new resource that appears on the map called "Antiquity Sites". These are locations that note real events from earlier in your game, like battles that took place on a particular hex, or perhaps a Barbarian camp. To take advantage of these sites, you will need to construct an "Archaeologist" that can extract an Artifact from the site, or build a Landmark.
+				Once you've researched Archaeology, there will be a new resource that appears on the map called "Antiquity Sites". These are locations that note real events from earlier in your game, like battles that took place on a particular hex, or perhaps a Barbarian camp. To take advantage of these sites, you will need to construct an "Archaeologist" that can extract an Artifact from the site, or build a Landmark.[NEWLINE][NEWLINE]On Snowve's mirrored maps, the sites are mirrored too: each one has a twin on the mirror tile in the other half, with the same era, the same type of Artifact and the same Hidden roll.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CULTURE_ARCH_HEADING2_TITLE"> 
@@ -145952,7 +146032,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1901 - 1975 AD</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_DESC">
-		<Text>+3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed. Reaching Education places the world's Antiquity Sites.</Text>
+		<Text>+3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed. Reaching Education places the world's Antiquity Sites and a bonus Antiquity Site in each of your cities.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_SHORT_DESC">
 		<Text>Bunkazai</Text>

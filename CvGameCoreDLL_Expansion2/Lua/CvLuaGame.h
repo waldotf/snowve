@@ -301,6 +301,11 @@ protected:
 	static int lGetCustomOption(lua_State* L);
 	// Reset Turn: the last elapsed turn it works on (the lobby's number, 50 unless set), or -1 if it is off
 	static int lGetTurnResetLastTurn(lua_State* L);
+	// Snowve city spot marks and arrows of the active team, and when they changed (CvGame::DoSettlePlanMessage)
+	static int lGetSettlePlanMarks(lua_State* L);
+	static int lGetSettlePlanArrows(lua_State* L);
+	static int lGetSettlePlanVersion(lua_State* L);
+	static int lGetSettlePlanMessagesFrom(lua_State* L);
 	// High-contrast civ colors, a per-player display setting (CvGame::SetHighContrastCivColors); local only
 	static int lSetHighContrastCivColors(lua_State* L);
 	static int lIsHighContrastCivColors(lua_State* L);

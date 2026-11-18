@@ -588,6 +588,28 @@ public:
 
 	void TriggerArchaeologySiteCreation(bool bCheckInitialized);
 	bool IsArchaeologyTriggered() const;
+	void PopulateLateDigSite(CvPlot& kPlot);
+
+	// Snowve city spot marks and arrows (UI/SnowveSettlePlans.lua): every team's, saved with the game. Changed only by
+	// DoSettlePlanMessage (Network.SendGiftUnit(-1, code)) and ClearSettlePlanMarksNear (a city founded).
+	struct SettlePlanMark
+	{
+		int iPlot;
+		PlayerTypes eSetter;	// whose mark it is; the team is the setter's
+		PlayerTypes eTarget;	// the teammate it is meant for
+	};
+	struct SettlePlanArrow
+	{
+		int iFrom;
+		int iTo;
+		PlayerTypes eSetter;
+	};
+	void DoSettlePlanMessage(PlayerTypes ePlayer, int iCode);
+	void ClearSettlePlanMarksNear(TeamTypes eTeam, int iX, int iY);
+	const std::vector<SettlePlanMark>& GetSettlePlanMarks() const;
+	const std::vector<SettlePlanArrow>& GetSettlePlanArrows() const;
+	int GetSettlePlanVersion() const;
+	int GetSettlePlanMessagesFrom(PlayerTypes ePlayer) const;
 	int GetNumArchaeologySites() const;
 	int GetNumHiddenArchaeologySites() const;
 	void RevealCapitals();
@@ -614,6 +636,12 @@ public:
 	mutable int m_iDealsEndAfterTurnOption;	// GAMEOPTION_DEALS_END_AFTER_TURN: -1 not read yet, else 0/1
 	mutable int m_iTradeRoutesEndAfterTurnOption;	// GAMEOPTION_TRADE_ROUTES_END_AFTER_TURN, the same way
 	int m_iDealsTurnDone;					// last game turn DoDealsTurn ran for (saved)
+	// Snowve city spot marks and arrows (saved, version 2). The version (bumped on every change) and the count of
+	// messages applied per player are not saved: they only tell this client's UI when to redraw.
+	std::vector<SettlePlanMark> m_aSettlePlanMarks;
+	std::vector<SettlePlanArrow> m_aSettlePlanArrows;
+	int m_iSettlePlanVersion;
+	int m_aiSettlePlanMessages[MAX_MAJOR_CIVS];
 	// Snowve: no human players are left in a network game, so turns are held (UpdateNoHumansPause). Not saved:
 	// every client works it out again from the slots.
 	bool m_bNoHumansPause;
@@ -822,7 +850,7 @@ protected:
 
 	void CheckPlayerTurnDeactivate();
 
-	void PopulateDigSite(CvPlot& kPlot, EraTypes eEra, GreatWorkArtifactClass eArtifact);
+	void PopulateDigSite(CvPlot& kPlot, EraTypes eEra, GreatWorkArtifactClass eArtifact, bool bLate = false);
 	void SpawnArchaeologySitesHistorically();
 
 

@@ -75,6 +75,18 @@ so the map's other random choices don't depend on them.
 Not carried over: v10.5's and 11.1.0's non-W8 `AssignStartingPlotsW` and
 `MapGeneratorW` (no map included them).
 
+Antiquity sites
+---------------
+
+The game places antiquity sites when the first player researches Archaeology, long
+after the map script has run, so the DLL mirrors them itself
+(`SpawnArchaeologySitesHistorically` in `CvGame.cpp`). It treats a map as mirrored
+when its script is in `Assets\Maps\Snowve\` and its "Mirrored Map" option, if it
+has one, is Yes (Weevee Map (Hoi) has none and always mirrors). The option is found
+by name, not position. Each site then gets a twin on the mirror tile, the same
+180-degree turn as `getMirroredPlot`: (x, y) and (width-1-x, height-1-y). A new map
+here must mirror the same way, or name its option "Mirrored Map".
+
 File names
 ----------
 

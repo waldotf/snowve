@@ -9,6 +9,7 @@ include( "MPGameOptions" );
 include( "TurnStatusBehavior" ); -- for turn status button behavior
 include( "SnowvePatchCheck" ); -- Snowve: lobby patch check, see the file header
 include( "SnowveDrafter" ); -- Snowve: civ drafter panel, see the file header
+include( "SnowveReadyGuard" ); -- Snowve: Ready only with every slot filled, connected and pinged, see the file header
 
 -------------------------------------------------
 -- Globals
@@ -421,6 +422,11 @@ end
 -------------------------------------------------
 -------------------------------------------------
 function OnReadyCheck( bChecked )
+	-- Snowve: Ready stays off until every slot is filled, connected and pinged (SnowveReadyGuard.lua)
+	if( bChecked and not SnowveReady_CanReady() ) then
+		Controls.LocalReadyCheck:SetCheck( false );
+		return;
+	end
 	PreGame.SetReady( Matchmaking.GetLocalID(), bChecked );
 	Network.BroadcastPlayerInfo();
 	UpdateDisplay();
@@ -1136,6 +1142,7 @@ function OnDisconnect( playerID )
     		OnChat( playerID, -1, Locale.ConvertTextKey( "TXT_KEY_DISCONNECTED" ) );
 			end
     	ShowHideInviteButton();
+		SnowveReady_OnDisconnect( playerID );	-- Snowve: not ready until everyone is back (SnowveReadyGuard.lua)
 	end
 end
 Events.MultiplayerGamePlayerDisconnected.Add( OnDisconnect );

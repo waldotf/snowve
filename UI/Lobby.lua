@@ -5,10 +5,14 @@
 -- (EUI ships none) with one addition in InputHandler: Left/Right arrow keys
 -- step the front end background (FrontEnd.lua), as on the main menu. The
 -- handler returns true for every key, so they never reach anything below it.
+-- Also Reload from Autosave (SnowveReload_*, below): while a reload is pending on
+-- this machine, the browser looks for the host's "Snowve reload <token>" lobby,
+-- refreshing every few seconds, and joins it.
 -- Re-copy it if the base file changes.
 -------------------------------------------------
 include( "SupportFunctions" );
 include( "InstanceManager" );
+include( "SnowveReloadUtils" );
 
 
 -------------------------------------------------
@@ -299,6 +303,7 @@ function OnGameListUpdated(eAction, idLobby, eLobbyType, eSearchType)
 		if (serverTable ~= nil) then 
 			AddServer( serverTable[1] );
 			bUpdate = true;
+			SnowveReload_TryJoin( serverTable[1] );
 		end
 	else
 		if (eAction == GAMELISTUPDATE_REMOVE) then
@@ -530,6 +535,9 @@ function UpdateGameList()
 		for i,v in ipairs( serverTable ) do
 			AddServer( v );
 		end
+		for i,v in ipairs( serverTable ) do
+			SnowveReload_TryJoin( v );
+		end
 	end
 	
 	SortAndDisplayListings();
@@ -598,12 +606,61 @@ end
 
 -------------------------------------------------
 -------------------------------------------------
+-- Snowve: Reload from Autosave. g_iSnowveReloadToken is set while this browser is looking for the host's lobby.
+local SNOWVE_RELOAD_REFRESH_SECONDS = 5;
+local SNOWVE_RELOAD_SEARCH_SECONDS = 120;
+g_iSnowveReloadToken = nil;
+local g_fSnowveReloadSince = 0;
+local g_fSnowveReloadNextRefresh = 0;
+
+function SnowveReload_TryJoin( serverEntry )
+	if g_iSnowveReloadToken == nil or serverEntry == nil or serverEntry.serverID == nil then
+		return;
+	end
+	if serverEntry.serverName == SnowveReload_LobbyName( g_iSnowveReloadToken ) then
+		g_iSnowveReloadToken = nil;
+		SnowveReload_ClearPending();
+		ServerListingButtonClick( serverEntry.serverID );
+	end
+end
+
+local function SnowveReload_StartSearch()
+	local tPending = SnowveReload_GetPending();
+	if tPending ~= nil and tPending.Role == SNOWVE_RELOAD_ROLE_JOIN and tPending.Token ~= nil then
+		g_iSnowveReloadToken = tPending.Token;
+		g_fSnowveReloadSince = os.clock();
+		g_fSnowveReloadNextRefresh = os.clock() + SNOWVE_RELOAD_REFRESH_SECONDS;	-- ShowHideHandler starts one now
+	end
+end
+
+ContextPtr:SetUpdate( function()
+	if g_iSnowveReloadToken == nil then
+		return;
+	end
+	local fNow = os.clock();
+	if fNow - g_fSnowveReloadSince > SNOWVE_RELOAD_SEARCH_SECONDS then
+		g_iSnowveReloadToken = nil;
+		SnowveReload_ClearPending();
+		Events.FrontEndPopup.CallImmediate( "TXT_KEY_SNOWVE_RELOAD_NOT_FOUND" );
+		return;
+	end
+	if fNow >= g_fSnowveReloadNextRefresh and not Matchmaking.IsRefreshingGameList() then
+		g_fSnowveReloadNextRefresh = fNow + SNOWVE_RELOAD_REFRESH_SECONDS;
+		RefreshGameList();
+	end
+end );
+
 function ShowHideHandler( bIsHide, bIsInit )
 
 	
 	if bIsHide then
 		if (not bIsInit) then
 			UIManager:SetUICursor( 0 ); -- Normal
+		end
+		-- Snowve: leaving the browser (Back, or joining a lobby) ends a reload search
+		if g_iSnowveReloadToken ~= nil then
+			g_iSnowveReloadToken = nil;
+			SnowveReload_ClearPending();
 		end
 		
 		g_InstanceManager:ResetInstances();
@@ -631,6 +688,7 @@ function ShowHideHandler( bIsHide, bIsInit )
 		Controls.ListTypeLabel:SetHide( true );
 		-- PopulateListTypePulldown(); 
 
+		pcall( SnowveReload_StartSearch );	-- Snowve: before the refresh, so its results are checked
 		RefreshButtonClick(); -- update refresh button and start a game list refresh.
 		
 		local bIsModding = (ContextPtr:LookUpControl(".."):GetID() == "ModMultiplayerSelectScreen");
