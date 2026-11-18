@@ -17,7 +17,7 @@
 
 ### Sim City
 
-- Rowboat replaces Cirria as leader, with a blue rowing icon and matching diplomacy screen.
+- Rowboat replaces Cirria as leader, with a blue rowing icon and matching diplomacy screen. The Rocket Scientists icon shows Rowboat in the space helmet too.
 
 ### Unit art
 
