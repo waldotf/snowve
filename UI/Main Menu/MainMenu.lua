@@ -4,6 +4,7 @@
 include( "MPGameDefaults" );
 include( "InstanceManager" );
 include( "SkirmPatchNotes" );
+include( "SkirmMapSync" );
 
 -------------------------------------------------
 -- Script Body
@@ -31,6 +32,8 @@ function ShowHideHandler( bIsHide, bIsInit )
         if (not ContextPtr:IsHotLoad()) then
 			UIManager:SetUICursor( 1 );
 			Modding.ActivateDLC();
+			-- Malros: reload once if the DLL's copy of the mod's maps changed files (SkirmMapSync.lua)
+			MalrosRescanMapsIfStale();
 			PreGame.LoadPreGameSettings();
 			UIManager:SetUICursor( 0 );
 			

@@ -15,6 +15,7 @@
 //
 #include "CvGameCoreDLLPCH.h"
 #include <algorithm>
+#include <cwctype>
 #include "CvDLLDatabaseUtility.h"
 #include "CvDllContext.h"
 #include "CvGlobals.h"
@@ -36,6 +37,240 @@
 #include "LintFree.h"
 
 #define GAMEPLAYXML_PATH "Gameplay\\XML\\"
+
+
+//------------------------------------------------------------------------------
+// Malros maps: copy this DLC folder's Maps\<pack>\ folders into Assets\Maps\<pack>\.
+//
+// The game lists map scripts only from Assets\Maps (and Documents' Maps) and from the MapDirectory
+// of Firaxis' own DLC packages; <MapDirectory>Maps</MapDirectory> in MPModsPack.Civ5Pkg was tried in
+// 8.5.3-B3.8 and ignored. So the DLL mirrors each folder in the mod's Maps\ (e.g. "Defiance Map
+// Pack v2.0.3", with its skirm subfolder) into Assets\Maps\ under the same name, two folders up from
+// its own (Assets\DLC\<mod>): it copies every file that is missing there or whose bytes differ, and
+// deletes a .lua there that the mod's folder no longer has. The folder name is the same as the
+// installer's copy, since in multiplayer the game finds a map script by its path. Nothing else under
+// Assets\Maps is touched, and nothing at all if the DLL isn't in an Assets\DLC\<folder>.
+//
+// Called from DllMain, the earliest point the DLL runs. That is still after the map scan of the same
+// DLC activation (the game parses map scripts before it loads the DLL), so whenever this copied or
+// deleted a file the map list is out of date. PerformDatabasePostProcessing writes the count into
+// Defines as MALROS_MAP_FILES_CHANGED, with MALROS_DLL_LOAD_ID (GetTickCount here, one value per game
+// launch: the DLL stays loaded through DLC reloads) and MALROS_MAP_PACKS (the folder names). The main
+// menu then reloads the DLC once to scan again (MalrosRescanMapsIfStale, UI/MPGameDefaults.lua).
+// Same approach as Snowve's SnowveSyncMapScripts (megawac1/snowve, snowve-dev).
+//------------------------------------------------------------------------------
+namespace
+{
+std::string s_strMalrosMapSync;			// what MalrosSyncMapScripts did, for xml.log
+std::string s_strMalrosMapPacks;		// ";"-separated names of the folders copied
+int s_iMalrosMapFilesChanged = 0;		// files copied or deleted by this load
+int s_iMalrosDllLoadId = 0;				// GetTickCount at this load: tells one game launch from the next
+
+std::wstring MalrosLower(const std::wstring& sz)
+{
+	std::wstring szOut(sz);
+	for(size_t i = 0; i < szOut.size(); ++i)
+		szOut[i] = (wchar_t)towlower(szOut[i]);
+	return szOut;
+}
+
+std::string MalrosToUtf8(const std::wstring& sz)
+{
+	if(sz.empty())
+		return std::string();
+	const int iLen = WideCharToMultiByte(CP_UTF8, 0, sz.c_str(), (int)sz.size(), NULL, 0, NULL, NULL);
+	if(iLen <= 0)
+		return std::string();
+	std::string szOut(iLen, '\0');
+	WideCharToMultiByte(CP_UTF8, 0, sz.c_str(), (int)sz.size(), &szOut[0], iLen, NULL, NULL);
+	return szOut;
+}
+
+// Last path component of szPath (no trailing separator), lowercased; szParent gets the rest.
+std::wstring MalrosSplitLast(const std::wstring& szPath, std::wstring& szParent)
+{
+	const size_t iSep = szPath.find_last_of(L"\\/");
+	if(iSep == std::wstring::npos)
+	{
+		szParent.clear();
+		return MalrosLower(szPath);
+	}
+	szParent = szPath.substr(0, iSep);
+	return MalrosLower(szPath.substr(iSep + 1));
+}
+
+bool MalrosIsLuaName(const std::wstring& szName)
+{
+	return szName.size() >= 4 && MalrosLower(szName.substr(szName.size() - 4)) == L".lua";
+}
+
+// Files (bFolders false) or subfolders (bFolders true) directly in szDir, which ends in a separator.
+void MalrosListEntries(const std::wstring& szDir, bool bFolders, std::vector<std::wstring>& aNames)
+{
+	WIN32_FIND_DATAW kFind;
+	HANDLE hFind = FindFirstFileW((szDir + L"*").c_str(), &kFind);
+	if(hFind == INVALID_HANDLE_VALUE)
+		return;
+	do
+	{
+		const std::wstring szName(kFind.cFileName);
+		if(szName == L"." || szName == L"..")
+			continue;
+		if(((kFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0) == bFolders)
+			aNames.push_back(szName);
+	}
+	while(FindNextFileW(hFind, &kFind));
+	FindClose(hFind);
+}
+
+bool MalrosReadFile(const std::wstring& szPath, std::vector<unsigned char>& aBytes)
+{
+	aBytes.clear();
+	HANDLE hFile = CreateFileW(szPath.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+	                           NULL, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, NULL);
+	if(hFile == INVALID_HANDLE_VALUE)
+		return false;
+	std::vector<unsigned char> aBuffer(1 << 16);
+	DWORD uiRead = 0;
+	bool bOk = true;
+	for(;;)
+	{
+		if(!ReadFile(hFile, &aBuffer[0], (DWORD)aBuffer.size(), &uiRead, NULL))
+		{
+			bOk = false;
+			break;
+		}
+		if(uiRead == 0)
+			break;
+		aBytes.insert(aBytes.end(), aBuffer.begin(), aBuffer.begin() + uiRead);
+	}
+	CloseHandle(hFile);
+	return bOk;
+}
+
+struct MalrosMapSyncCount
+{
+	int iCopied, iSame, iRemoved;
+	std::string strFirstError;
+	MalrosMapSyncCount() : iCopied(0), iSame(0), iRemoved(0) {}
+
+	void Error(const char* szWhat, const std::wstring& szPath)
+	{
+		if(!strFirstError.empty())
+			return;
+		char szCode[32];
+		sprintf_s(szCode, " (error %lu)", GetLastError());
+		strFirstError = std::string(szWhat) + " " + MalrosToUtf8(szPath) + szCode;
+	}
+};
+
+// Mirrors szSource into szTarget (both end in a separator), subfolders included.
+void MalrosMirrorFolder(const std::wstring& szSource, const std::wstring& szTarget, MalrosMapSyncCount& kCount)
+{
+	if(!CreateDirectoryW(szTarget.c_str(), NULL) && GetLastError() != ERROR_ALREADY_EXISTS)
+	{
+		kCount.Error("creating", szTarget);
+		return;
+	}
+
+	std::vector<std::wstring> aFiles, aFilesLower;
+	MalrosListEntries(szSource, false, aFiles);
+	std::vector<unsigned char> aFrom, aTo;
+	for(size_t i = 0; i < aFiles.size(); ++i)
+	{
+		aFilesLower.push_back(MalrosLower(aFiles[i]));
+		const std::wstring szFrom = szSource + aFiles[i];
+		const std::wstring szTo = szTarget + aFiles[i];
+		if(MalrosReadFile(szFrom, aFrom) && MalrosReadFile(szTo, aTo) && aFrom == aTo)
+		{
+			++kCount.iSame;
+			continue;
+		}
+		if(CopyFileW(szFrom.c_str(), szTo.c_str(), FALSE))
+			++kCount.iCopied;
+		else
+			kCount.Error("copying", szTo);
+	}
+
+	// A map script the mod no longer has would still be listed (and could be loaded through an include).
+	std::vector<std::wstring> aOld;
+	MalrosListEntries(szTarget, false, aOld);
+	for(size_t i = 0; i < aOld.size(); ++i)
+	{
+		if(!MalrosIsLuaName(aOld[i]))
+			continue;
+		if(std::find(aFilesLower.begin(), aFilesLower.end(), MalrosLower(aOld[i])) != aFilesLower.end())
+			continue;
+		if(DeleteFileW((szTarget + aOld[i]).c_str()))
+			++kCount.iRemoved;
+		else
+			kCount.Error("deleting", szTarget + aOld[i]);
+	}
+
+	std::vector<std::wstring> aFolders;
+	MalrosListEntries(szSource, true, aFolders);
+	for(size_t i = 0; i < aFolders.size(); ++i)
+		MalrosMirrorFolder(szSource + aFolders[i] + L"\\", szTarget + aFolders[i] + L"\\", kCount);
+}
+}
+
+void MalrosSyncMapScripts(HMODULE hModule)
+{
+	s_strMalrosMapSync.clear();
+	s_strMalrosMapPacks.clear();
+	s_iMalrosMapFilesChanged = 0;
+	s_iMalrosDllLoadId = (int)(GetTickCount() & 0x7FFFFFFF);
+
+	wchar_t szModule[MAX_PATH * 4];
+	const DWORD uiLen = GetModuleFileNameW(hModule, szModule, sizeof(szModule) / sizeof(szModule[0]));
+	if(uiLen == 0 || uiLen >= sizeof(szModule) / sizeof(szModule[0]))
+	{
+		s_strMalrosMapSync = "skipped: the DLL's own path is unavailable";
+		return;
+	}
+	// ...\Assets\DLC\<package>\CvGameCore_Expansion2.dll
+	std::wstring szPackage, szDlc, szAssets, szAbove;
+	MalrosSplitLast(std::wstring(szModule, uiLen), szPackage);
+	MalrosSplitLast(szPackage, szDlc);
+	const std::wstring szDlcName = MalrosSplitLast(szDlc, szAssets);
+	const std::wstring szAssetsName = MalrosSplitLast(szAssets, szAbove);
+	if(szDlcName != L"dlc" || szAssetsName != L"assets")
+	{
+		s_strMalrosMapSync = "skipped: the DLL is not in an Assets\\DLC folder";
+		return;
+	}
+
+	const std::wstring szSource = szPackage + L"\\Maps\\";
+	const std::wstring szTarget = szAssets + L"\\Maps\\";
+	std::vector<std::wstring> aPacks;
+	MalrosListEntries(szSource, true, aPacks);
+	if(aPacks.empty())
+	{
+		s_strMalrosMapSync = "skipped: no folders in the mod's Maps folder";
+		return;
+	}
+
+	MalrosMapSyncCount kCount;
+	if(!CreateDirectoryW(szTarget.c_str(), NULL) && GetLastError() != ERROR_ALREADY_EXISTS)
+		kCount.Error("creating", szTarget);
+	else
+	{
+		for(size_t i = 0; i < aPacks.size(); ++i)
+		{
+			MalrosMirrorFolder(szSource + aPacks[i] + L"\\", szTarget + aPacks[i] + L"\\", kCount);
+			if(!s_strMalrosMapPacks.empty())
+				s_strMalrosMapPacks += ";";
+			s_strMalrosMapPacks += MalrosToUtf8(aPacks[i]);
+		}
+	}
+
+	s_iMalrosMapFilesChanged = kCount.iCopied + kCount.iRemoved;
+	char szSummary[256];
+	sprintf_s(szSummary, ": %d copied, %d unchanged, %d removed", kCount.iCopied, kCount.iSame, kCount.iRemoved);
+	s_strMalrosMapSync = MalrosToUtf8(szTarget) + s_strMalrosMapPacks + szSummary;
+	if(!kCount.strFirstError.empty())
+		s_strMalrosMapSync += "; FAILED " + kCount.strFirstError;
+}
 
 
 //Just a quick utility function to save from writing lots of verbose code.
@@ -263,6 +498,22 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 		InsertGameDefine(kInsertDefine, "CITY_HOME_PLOT", CITY_HOME_PLOT);
 		InsertGameDefine(kInsertDefine, "CITY_PLOTS_RADIUS", CITY_PLOTS_RADIUS);
 		InsertGameDefine(kInsertDefine, "CITY_PLOTS_DIAMETER", CITY_PLOTS_DIAMETER);
+	}
+
+	// Malros maps: what MalrosSyncMapScripts (run from DllMain) did with Maps\ this load.
+	{
+		Database::Results kInsertMaps;
+		if(db->Execute(kInsertMaps, "INSERT OR REPLACE INTO Defines(Name, Value) VALUES(?, ?);"))
+		{
+			InsertGameDefine(kInsertMaps, "MALROS_MAP_FILES_CHANGED", s_iMalrosMapFilesChanged);
+			InsertGameDefine(kInsertMaps, "MALROS_DLL_LOAD_ID", s_iMalrosDllLoadId);
+			kInsertMaps.Bind(1, "MALROS_MAP_PACKS");
+			kInsertMaps.Bind(2, s_strMalrosMapPacks.c_str());
+			kInsertMaps.Execute();
+			kInsertMaps.Reset();
+		}
+		if(!s_strMalrosMapSync.empty())
+			LogMsg("Malros maps: %s", s_strMalrosMapSync.c_str());
 	}
 
 	db->EndTransaction();

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Maps
+
+- The DLL copies the mod's map folder (`Maps\Defiance Map Pack v2.0.3`) into `Assets\Maps` when the game starts, so the Defiance maps show without the installer's map step (after unpacking the zip by hand, or when the copy in `Assets\Maps` was deleted or is out of date). On a launch where it had to copy something, the main menu reloads the game data once ("Configuring Game Data", a few seconds) so the maps are listed right away. Same approach as Snowve's. Not yet tested in the game.
+
 ### Social policies and beliefs
 
 - Piety opener: +1 Culture and +1 Faith in the Capital; the +1 Production is gone.
