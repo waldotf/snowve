@@ -31,7 +31,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Greenland**: land units +5% Combat Strength in Tundra.
 - **Zimbabwe**: +25% Production towards buildings and military units in the Capital.
 - **Georgia**: builds only the religious buildings of its city's religion.
-- **Sweden**: Swedish Arms costs 83 Production.
+- **Sweden**: Swedish Arms gives 2 Caroleans and costs 248 Production.
 - **Units**: Jaeger +20% Combat Strength when defending. Swiss Guard starts with Medic I and II. Percival has Medic I to III. Reisläufer earns Gold equal to twice the Combat Strength of defeated enemies. Pracinha +20% Combat Strength outside friendly territory. Mehal Sefari +30% Combat Strength near the Capital. Sissi pillages without spending Movement.
 
 ## Social policies
