@@ -1749,11 +1749,13 @@ void CvCity::doTurn()
 
 		// Religion yields (see plans/religion-yields.md), measured with the same state that growth and production use
 		int aiReligionYields[NUM_YIELD_TYPES + 1];
-		GetReligionYieldsTimes100(aiReligionYields);
+		int iReligionProductionModifiedTimes100 = 0;
+		GetReligionYieldsTimes100(aiReligionYields, &iReligionProductionModifiedTimes100);
 		for(int iYield = 0; iYield <= NUM_YIELD_TYPES; iYield++)
 		{
 			GET_PLAYER(getOwner()).ChangeReligionYieldTimes100(iYield, aiReligionYields[iYield]);
 		}
+		GET_PLAYER(getOwner()).ChangeReligionProductionModifiedTimes100(iReligionProductionModifiedTimes100);
 
 		doGrowth();
 
@@ -7369,10 +7371,17 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 /// city is building. Religion's own % modifiers (Synagogue, Religious Community, Mithraea, Vihara, Monument to
 /// the Gods, belief growth modifiers) count as their percent of the city's raw base yield. Pagoda food kept is
 /// added when the city grows (doGrowth). aiYields needs NUM_YIELD_TYPES + 1 entries; the last one is Happiness.
-void CvCity::GetReligionYieldsTimes100(int* aiYields)
+/// piModifiedProductionTimes100, if given, gets religion's Production measured with every modifier instead: religion's
+/// base gets all of the city's modifiers on what it is building (policies, buildings, ...), the rest of the base gets
+/// religion's own modifiers (REPLAYDATASET_RELIGION_PRODUCTION_MODIFIED, the graph's measure before it went unmodified).
+void CvCity::GetReligionYieldsTimes100(int* aiYields, int* piModifiedProductionTimes100)
 {
 	VALIDATE_OBJECT
 	CvPlayer& kPlayer = GET_PLAYER(getOwner());
+	if(piModifiedProductionTimes100 != NULL)
+	{
+		*piModifiedProductionTimes100 = 0;
+	}
 
 	int aiBase[NUM_YIELD_TYPES];	// religion's yields before modifiers
 	int aiMod[NUM_YIELD_TYPES];		// religion's own % modifiers
@@ -7535,6 +7544,12 @@ void CvCity::GetReligionYieldsTimes100(int* aiYields)
 		}
 
 		aiYields[iYield] = aiBase[iYield] * 100 + iBaseTimes100 * iReligionMod / 100;
+
+		if(eYield == YIELD_PRODUCTION && piModifiedProductionTimes100 != NULL && !bNoYields && !kPlayer.IsAnarchy())
+		{
+			*piModifiedProductionTimes100 = aiBase[iYield] * getBaseYieldRateModifier(eYield, getProductionModifier());
+			*piModifiedProductionTimes100 += (iBaseTimes100 - aiBase[iYield] * 100) * iReligionMod / 100;
+		}
 
 		if(bNoYields && eYield != YIELD_FOOD)
 		{

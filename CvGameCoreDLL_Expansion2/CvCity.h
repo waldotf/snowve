@@ -243,7 +243,7 @@ public:
 	void processSpecialist(SpecialistTypes eSpecialist, int iChange);
 
 	void UpdateReligion(ReligionTypes eNewMajority);
-	void GetReligionYieldsTimes100(int* aiYields);
+	void GetReligionYieldsTimes100(int* aiYields, int* piModifiedProductionTimes100 = NULL);
 	int GetReligionFoodKeptPercent() const;
 
 	int GetCultureFromSpecialist(SpecialistTypes eSpecialist) const;

@@ -68,8 +68,10 @@
 //	 * Nuke replay graph counters (m_iNukeDamageDealt, m_iNukeUnitsKilled), appended at the end.
 // Version 21
 //	 * Turn reset state (CvPlayer::WriteTurnReset in CvTurnReset.cpp), appended at the end.
+// Version 22
+//	 * Religion Production with every modifier (m_iReligionProductionModified*), appended at the end.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 21;
+const int g_CurrentCvPlayerVersion = 22;
 
 
 // Fighting Ability: what a city conquest counts as a kill for the conqueror and a loss for the old owner, in units
@@ -1143,6 +1145,9 @@ void CvPlayer::uninit()
 		m_aiReligionYieldTotalTimes100[iI] = 0;
 		m_aiReligionYieldDiscountedTimes100[iI] = 0;
 	}
+	m_iReligionProductionModifiedPendingTimes100 = 0;
+	m_iReligionProductionModifiedLastTurnTimes100 = 0;
+	m_iReligionProductionModifiedDiscountedTimes100 = 0;
 	m_iNumFreeGreatPeople = 0;
 	m_iNumMayaBoosts = 0;
 	m_iNumFaithGreatPeople = 0;
@@ -12882,6 +12887,22 @@ int CvPlayer::GetReligionYieldTimes100(int iIndex, ReligionYieldKind eKind) cons
 }
 
 //	--------------------------------------------------------------------------------
+/// Add to this turn's religion Production measured with every modifier (times 100)
+void CvPlayer::ChangeReligionProductionModifiedTimes100(int iChange)
+{
+	m_iReligionProductionModifiedPendingTimes100 += iChange;
+}
+
+//	--------------------------------------------------------------------------------
+/// One step of the discounted religion yield sum (see DoReligionYieldsTurn)
+static int DiscountReligionYieldTimes100(int iDiscounted, int iThisTurn)
+{
+	long long lDiscounted = (long long)iDiscounted * 965936;
+	lDiscounted = (lDiscounted >= 0 ? lDiscounted + 500000 : lDiscounted - 500000) / 1000000;
+	return (int)lDiscounted + iThisTurn;
+}
+
+//	--------------------------------------------------------------------------------
 /// Add founder-belief yields paid to the player, then close this turn's religion yields
 void CvPlayer::DoReligionYieldsTurn()
 {
@@ -12896,15 +12917,15 @@ void CvPlayer::DoReligionYieldsTurn()
 	for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
 	{
 		const int iThisTurn = m_aiReligionYieldPendingTimes100[iI];
-
-		long long lDiscounted = (long long)m_aiReligionYieldDiscountedTimes100[iI] * 965936;
-		lDiscounted = (lDiscounted >= 0 ? lDiscounted + 500000 : lDiscounted - 500000) / 1000000;
-		m_aiReligionYieldDiscountedTimes100[iI] = (int)lDiscounted + iThisTurn;
-
+		m_aiReligionYieldDiscountedTimes100[iI] = DiscountReligionYieldTimes100(m_aiReligionYieldDiscountedTimes100[iI], iThisTurn);
 		m_aiReligionYieldTotalTimes100[iI] += iThisTurn;
 		m_aiReligionYieldLastTurnTimes100[iI] = iThisTurn;
 		m_aiReligionYieldPendingTimes100[iI] = 0;
 	}
+
+	m_iReligionProductionModifiedDiscountedTimes100 = DiscountReligionYieldTimes100(m_iReligionProductionModifiedDiscountedTimes100, m_iReligionProductionModifiedPendingTimes100);
+	m_iReligionProductionModifiedLastTurnTimes100 = m_iReligionProductionModifiedPendingTimes100;
+	m_iReligionProductionModifiedPendingTimes100 = 0;
 }
 
 //	--------------------------------------------------------------------------------
@@ -25067,6 +25088,19 @@ void CvPlayer::Read(FDataStream& kStream)
 	{
 		ReadTurnReset(kStream);
 	}
+
+	if(uiVersion >= 22)
+	{
+		kStream >> m_iReligionProductionModifiedPendingTimes100;
+		kStream >> m_iReligionProductionModifiedLastTurnTimes100;
+		kStream >> m_iReligionProductionModifiedDiscountedTimes100;
+	}
+	else
+	{
+		m_iReligionProductionModifiedPendingTimes100 = 0;
+		m_iReligionProductionModifiedLastTurnTimes100 = 0;
+		m_iReligionProductionModifiedDiscountedTimes100 = 0;
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -25566,6 +25600,10 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iNukeUnitsKilled;
 
 	WriteTurnReset(kStream);
+
+	kStream << m_iReligionProductionModifiedPendingTimes100;
+	kStream << m_iReligionProductionModifiedLastTurnTimes100;
+	kStream << m_iReligionProductionModifiedDiscountedTimes100;
 }
 
 //	--------------------------------------------------------------------------------
@@ -27714,6 +27752,9 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 			setReplayDataValue(getReplayDataSetIndex(strTurnDataSet.c_str()), iGameTurn, m_aiReligionYieldLastTurnTimes100[iI]);
 		}
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_RELIGION_TEAM"), iGameTurn, getTeam());
+		// Religion Production with every modifier, offered as a single yield only (not in the Dissimilarity vector)
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_RELIGION_PRODUCTION_MODIFIED"), iGameTurn, m_iReligionProductionModifiedDiscountedTimes100);
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_RELIGION_PRODUCTION_MODIFIED_TURN"), iGameTurn, m_iReligionProductionModifiedLastTurnTimes100);
 
 		ReligionTypes eReligion = GetReligions()->GetReligionCreatedByPlayer();
 		const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eReligion, GetID());

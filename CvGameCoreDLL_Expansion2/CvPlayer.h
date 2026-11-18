@@ -660,6 +660,7 @@ public:
 	void ChangeReligionYieldTimes100(int iIndex, int iChange);
 	int GetReligionYieldTimes100(int iIndex, ReligionYieldKind eKind) const;
 	void DoReligionYieldsTurn();
+	void ChangeReligionProductionModifiedTimes100(int iChange);	// see CvCity::GetReligionYieldsTimes100
 	int GetHappinessFromNaturalWonders() const;
 
 	int GetExtraHappinessPerLuxury() const;
@@ -2234,6 +2235,9 @@ protected:
 	int m_aiReligionYieldLastTurnTimes100[NUM_YIELD_TYPES + 1];
 	int m_aiReligionYieldTotalTimes100[NUM_YIELD_TYPES + 1];
 	int m_aiReligionYieldDiscountedTimes100[NUM_YIELD_TYPES + 1];	// sum of y_t * 2^((t-T)/20) up to turn T
+	int m_iReligionProductionModifiedPendingTimes100;		// religion Production with every modifier, as above (version 22)
+	int m_iReligionProductionModifiedLastTurnTimes100;
+	int m_iReligionProductionModifiedDiscountedTimes100;
     int m_iMaxEffectiveCities;
 
 	int m_iLastSliceMoved;
