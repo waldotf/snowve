@@ -12293,6 +12293,94 @@ void CvGame::PopulateDigSite(CvPlot& kPlot, EraTypes eEra, GreatWorkArtifactClas
 	kPlot.AddArchaeologicalRecord(digSite.m_eArtifactType, digSite.m_eEra, digSite.m_ePlayer1, digSite.m_ePlayer2);
 }
 //	--------------------------------------------------------------------------------
+// Snowve: the bundled maps (Maps\, copied to Assets\Maps\Snowve\) mirror one half onto the other by a
+// 180-degree turn, (x, y) <-> (width-1-x, height-1-y): getMirroredPlot in each map script. Weevee Map (Hoi)
+// always does; Weevee Map (Standard) and Ocean WvE do unless their "Mirrored Map" option is No. Looked up by
+// the option's name, not its position, and read from the pregame settings, which are saved with the game.
+static bool IsSnowveMirroredMap()
+{
+	std::string strScript = CvPreGame::mapScriptName().c_str();
+	for (size_t i = 0; i < strScript.size(); i++)
+	{
+		if (strScript[i] == '/')
+			strScript[i] = '\\';
+		else if (strScript[i] >= 'A' && strScript[i] <= 'Z')
+			strScript[i] = static_cast<char>(strScript[i] - 'A' + 'a');
+	}
+	if (strScript.find("maps\\snowve\\") == std::string::npos)
+	{
+		return false;
+	}
+
+	Database::Connection* db = GC.GetGameDatabase();
+	if (db != NULL)
+	{
+		Database::Results kQuery;
+		if (db->Execute(kQuery, "SELECT OptionID FROM MapScriptOptions WHERE FileName = ? AND Name = 'Mirrored Map' LIMIT 1"))
+		{
+			kQuery.Bind(1, CvPreGame::mapScriptName().c_str());
+			if (kQuery.Step())
+			{
+				char szOptionID[16];
+				sprintf_s(szOptionID, "%d", kQuery.GetInt(0));
+				int iValue = 1;
+				if (CvPreGame::GetMapOption(szOptionID, iValue))
+				{
+					return iValue == 1; // Values: 1 = Yes, 2 = No
+				}
+			}
+		}
+	}
+	return true; // no such option (Weevee Map (Hoi)): always mirrored
+}
+
+//	--------------------------------------------------------------------------------
+// Plot index of the mirror tile of plot index iIndex under the bundled maps' 180-degree turn
+static int GetMirroredPlotIndex(int iIndex)
+{
+	const CvMap& theMap = GC.getMap();
+	const int iW = theMap.getGridWidth();
+	const int iH = theMap.getGridHeight();
+	const int iX = iIndex % iW;
+	const int iY = iIndex / iW;
+	return (iH - 1 - iY) * iW + (iW - 1 - iX);
+}
+
+//	--------------------------------------------------------------------------------
+// Weight of putting a dig site on both iIndex and its mirror tile iTwin: the sum of the two, or 0 if either
+// tile can't take one (water, resource, a Great Person improvement, already a site), so a pair is all or nothing
+static int GetMirroredDigSitePairWeight(int iIndex, int iTwin, FFastVector<int, true, c_eCiv5GameplayDLL, 0>& currentWeights)
+{
+	if (iTwin == iIndex)
+	{
+		return currentWeights[iIndex];
+	}
+	if (currentWeights[iIndex] <= 0 || currentWeights[iTwin] <= 0)
+	{
+		return 0;
+	}
+	return currentWeights[iIndex] + currentWeights[iTwin];
+}
+
+//	--------------------------------------------------------------------------------
+// Turn a hidden dig site into a writing: one of the remaining archaeology-only Great Works, taken out of the list
+static void GiveDigSiteWriting(CvPlot& kPlot, vector<GreatWorkType>& aWorksWriting)
+{
+	// First change the type
+	kPlot.SetArtifactType(CvTypes::getARTIFACT_WRITING());
+
+	// Then get a writing and set it
+	int iIndex = GC.getGame().getJonRandNum(aWorksWriting.size(), "");
+	GreatWorkType eWrittenGreatWork = aWorksWriting[iIndex];
+	kPlot.SetArtifactGreatWork((GreatWorkType)eWrittenGreatWork);
+
+	// Erase that writing from future consideration
+	vector<GreatWorkType>::iterator it;
+	it = std::find (aWorksWriting.begin(), aWorksWriting.end(), eWrittenGreatWork);
+	aWorksWriting.erase(it);
+}
+
+//	--------------------------------------------------------------------------------
 void CvGame::SpawnArchaeologySitesHistorically()
 {
 	CvMap& theMap = GC.getMap();
@@ -12442,25 +12530,58 @@ void CvGame::SpawnArchaeologySitesHistorically()
 	int iNumDesiredWritingSites = iApproxNumHiddenSites * GC.getPERCENT_HIDDEN_SITES_WRITING() / 100;
 	int iNumWritingSites = min((int)aWorksWriting.size(), iNumDesiredWritingSites);
 
+	// Snowve: on a mirrored bundled map, every site gets a twin on the mirror tile with the same era, artifact type
+	// and hidden roll, so both halves have the same sites (see IsSnowveMirroredMap)
+	const bool bMirror = IsSnowveMirroredMap();
+	int iTargetNumDigSites = iIdealNumDigSites;
+	if (bMirror)
+	{
+		// whole pairs: round the count up and the writings down to even numbers
+		iTargetNumDigSites += iTargetNumDigSites % 2;
+		iNumWritingSites -= iNumWritingSites % 2;
+	}
+
 	// while we are not in the proper range of number of dig sites
-	while (iHowManyChosenDigSites < iIdealNumDigSites)
+	while (iHowManyChosenDigSites < iTargetNumDigSites)
 	{
 		// populate a weight vector
 		aDigSiteWeights.clear();
 		for (int i = 0; i < iGridSize; i++)
 		{
-			if (digSiteWeights[i] > 0)
+			if (bMirror)
+			{
+				// each pair once, under its lower plot index
+				const int iTwin = GetMirroredPlotIndex(i);
+				if (iTwin >= i)
+				{
+					const int iPairWeight = GetMirroredDigSitePairWeight(i, iTwin, digSiteWeights);
+					if (iPairWeight > 0)
+					{
+						aDigSiteWeights.push_back(i, iPairWeight);
+					}
+				}
+			}
+			else if (digSiteWeights[i] > 0)
 			{
 				aDigSiteWeights.push_back(i, digSiteWeights[i]);
 			}
 		}
 
+		// nowhere left to put one
+		if (aDigSiteWeights.size() == 0)
+		{
+			break;
+		}
+
 		// sort the weight vector
 		aDigSiteWeights.SortItems();
 
-		// add the best dig site
+		// add the best dig site (and its twin)
 		int iBestSite = aDigSiteWeights.GetElement(0);
+		const int iTwinSite = bMirror ? GetMirroredPlotIndex(iBestSite) : iBestSite;
+		const bool bPair = (iTwinSite != iBestSite);
 		CvPlot* pPlot = theMap.plotByIndexUnchecked(iBestSite);
+		CvPlot* pTwinPlot = theMap.plotByIndexUnchecked(iTwinSite);
 
 		// Hidden site?
 		bool bHiddenSite = GC.getGame().getJonRandNum(100, "Hidden antiquity site roll") < GC.getPERCENT_SITES_HIDDEN();
@@ -12473,58 +12594,83 @@ void CvGame::SpawnArchaeologySitesHistorically()
 			pPlot->setResourceType(eArtifactResourceType, 1);
 		}
 
-		// if this is not a historical dig site
-		if (scratchDigSites[iBestSite].m_eArtifactType == NO_GREAT_WORK_ARTIFACT_CLASS)
+		if (!bPair)
 		{
-			// fake the historical data
-			// pick an era before this one			
+			// if this is not a historical dig site
+			if (scratchDigSites[iBestSite].m_eArtifactType == NO_GREAT_WORK_ARTIFACT_CLASS)
+			{
+				// fake the historical data
+				// pick an era before this one			
+				EraTypes eEra = static_cast<EraTypes>(eEraWeights.ChooseByWeight(&fcn, "Choosing an era by weight"));
+				eEra = eEra > static_cast<EraTypes>(0) ? eEra : static_cast<EraTypes>(0);
+
+				// pick a type of artifact
+				GreatWorkArtifactClass eArtifact;
+				eArtifact = aRandomArtifacts[getJonRandNum(aRandomArtifactsCount, "Artifact type for non-historical dig site")];
+
+				PopulateDigSite(*pPlot, eEra, eArtifact);
+			}
+
+			// If this is a hidden slot getting a writing, override a few things
+			if (bHiddenSite && iNumWritingSites > 0)
+			{
+				GiveDigSiteWriting(*pPlot, aWorksWriting);
+
+				// One less writing to give out
+				iNumWritingSites--;
+			}
+
+			scratchDigSites[iBestSite] = pPlot->GetArchaeologicalRecord();
+
+			iHowManyChosenDigSites++;
+		}
+		else
+		{
+			pTwinPlot->setResourceType(bHiddenSite ? eHiddenArtifactResourceType : eArtifactResourceType, 1);
+
+			// One rolled era and artifact type for both. A tile's own history (a battle, a razed city, a camp) is ignored:
+			// mirrored games have next to none before Archaeology, and keeping it would put a different site on each
+			// side. Each tile still gets civs from its own surroundings, as any made-up site does.
 			EraTypes eEra = static_cast<EraTypes>(eEraWeights.ChooseByWeight(&fcn, "Choosing an era by weight"));
 			eEra = eEra > static_cast<EraTypes>(0) ? eEra : static_cast<EraTypes>(0);
+			GreatWorkArtifactClass eArtifact = aRandomArtifacts[getJonRandNum(aRandomArtifactsCount, "Artifact type for non-historical dig site")];
 
-			// pick a type of artifact
-			GreatWorkArtifactClass eArtifact;
-			eArtifact = aRandomArtifacts[getJonRandNum(aRandomArtifactsCount, "Artifact type for non-historical dig site")];
-
+			pPlot->ClearArchaeologicalRecord();
 			PopulateDigSite(*pPlot, eEra, eArtifact);
-		}
+			pTwinPlot->ClearArchaeologicalRecord();
+			PopulateDigSite(*pTwinPlot, eEra, eArtifact);
 
-		// If this is a hidden slot getting a writing, override a few things
-		if (bHiddenSite && iNumWritingSites > 0)
-		{
-			// First change the type
-			pPlot->SetArtifactType(CvTypes::getARTIFACT_WRITING());
-
-			// Then get a writing and set it
-			int iIndex = getJonRandNum(aWorksWriting.size(), "");
-			GreatWorkType eWrittenGreatWork = aWorksWriting[iIndex];
-			pPlot->SetArtifactGreatWork((GreatWorkType)eWrittenGreatWork);
-
-			// Erase that writing from future consideration
-			vector<GreatWorkType>::const_iterator it;
-			it = std::find (aWorksWriting.begin(), aWorksWriting.end(), eWrittenGreatWork);
-			aWorksWriting.erase(it);
-
-			// One less writing to give out
-			iNumWritingSites--;
-		}
-
-		scratchDigSites[iBestSite] = pPlot->GetArchaeologicalRecord();
-
-		iHowManyChosenDigSites++;
-
-		// recalculate weights near the chosen dig site (the rest of the world should still be fine)
-		const int iRange = 3;
-		int iPlotX = iBestSite % iGridWidth;
-		int iPlotY = iBestSite / iGridWidth;
-		for (int iDX = -iRange; iDX <= iRange; iDX++)
-		{
-			for (int iDY = -iRange; iDY <= iRange; iDY++)
+			// Writings in pairs too (two different works, each exists once)
+			if (bHiddenSite && iNumWritingSites >= 2 && aWorksWriting.size() >= 2)
 			{
-				CvPlot* pLoopPlot = plotXYWithRangeCheck(iPlotX, iPlotY, iDX, iDY, iRange);
-				if (pLoopPlot)
+				GiveDigSiteWriting(*pPlot, aWorksWriting);
+				GiveDigSiteWriting(*pTwinPlot, aWorksWriting);
+				iNumWritingSites -= 2;
+			}
+
+			scratchDigSites[iBestSite] = pPlot->GetArchaeologicalRecord();
+			scratchDigSites[iTwinSite] = pTwinPlot->GetArchaeologicalRecord();
+
+			iHowManyChosenDigSites += 2;
+		}
+
+		// recalculate weights near the chosen dig site(s) (the rest of the world should still be fine)
+		const int iRange = 3;
+		const int aiPlaced[2] = { iBestSite, iTwinSite };
+		for (int iPlaced = 0; iPlaced < (bPair ? 2 : 1); iPlaced++)
+		{
+			int iPlotX = aiPlaced[iPlaced] % iGridWidth;
+			int iPlotY = aiPlaced[iPlaced] / iGridWidth;
+			for (int iDX = -iRange; iDX <= iRange; iDX++)
+			{
+				for (int iDY = -iRange; iDY <= iRange; iDY++)
 				{
-					int iIndex = pLoopPlot->GetPlotIndex();
-					digSiteWeights[iIndex] = CalculateDigSiteWeight(iIndex, historicalDigSites, scratchDigSites);				
+					CvPlot* pLoopPlot = plotXYWithRangeCheck(iPlotX, iPlotY, iDX, iDY, iRange);
+					if (pLoopPlot)
+					{
+						int iIndex = pLoopPlot->GetPlotIndex();
+						digSiteWeights[iIndex] = CalculateDigSiteWeight(iIndex, historicalDigSites, scratchDigSites);				
+					}
 				}
 			}
 		}

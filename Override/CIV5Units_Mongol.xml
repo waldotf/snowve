@@ -58886,7 +58886,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_CULTURE_ARCH_HEADING2_BODY"> 
 			<Text>
-				Once you've researched Archaeology, there will be a new resource that appears on the map called "Antiquity Sites". These are locations that note real events from earlier in your game, like battles that took place on a particular hex, or perhaps a Barbarian camp. To take advantage of these sites, you will need to construct an "Archaeologist" that can extract an Artifact from the site, or build a Landmark.
+				Once you've researched Archaeology, there will be a new resource that appears on the map called "Antiquity Sites". These are locations that note real events from earlier in your game, like battles that took place on a particular hex, or perhaps a Barbarian camp. To take advantage of these sites, you will need to construct an "Archaeologist" that can extract an Artifact from the site, or build a Landmark.[NEWLINE][NEWLINE]On Snowve's mirrored maps, the sites are mirrored too: each one has a twin on the mirror tile in the other half, with the same era, the same type of Artifact and the same Hidden roll.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CULTURE_ARCH_HEADING2_TITLE"> 
