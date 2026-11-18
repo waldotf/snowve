@@ -176,7 +176,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_BUTTON_TT">
 		<Text>
-			[COLOR_POSITIVE_TEXT]Reload from Autosave[ENDCOLOR][NEWLINE]Takes everyone back to the lobby and reloads the game from your newest AutoSave_Post_ save, as a manual reload would. Host only; asks to confirm first.
+			[COLOR_POSITIVE_TEXT]Reload from Autosave[ENDCOLOR][NEWLINE]Takes everyone back to the lobby and reloads the game from your newest AutoSave_Post_ save, as a manual reload would. Host only.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_TITLE">
