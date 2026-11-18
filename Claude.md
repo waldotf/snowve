@@ -593,6 +593,12 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   `TXT_KEY_SNOWVE_TURN_RESET_CANCELLED_MISMATCH` / `_TIMEOUT`. `OnTurnResetCommit` runs `DoTurnReset`, which checks
   `GetTurnResetBlocker` again (`Player:GetTurnResetBlocker()` in Lua for the tooltip) and posts
   `TXT_KEY_SNOWVE_TURN_RESET_DONE` ("<Player> reset their turn (N this game).") to everyone, like a timer reset.
+- **One request at a time.** Clicks made before the first request comes back used to queue up in the network
+  stream, each starting the replies over; players reported it crashing the game. The button now stays off from
+  the click until the request has been seen pending and settled, or 10 s pass without it arriving
+  (`g_bTurnResetSent` in `UI/MiniMapPanel.lua`). `OnTurnResetRequest` drops, on every client alike, a request that
+  arrives while that player's is pending, and one repeating the fingerprint of the reset just applied that game
+  turn (sent before it, delivered after).
 - Replay graph "Actions Reset" (`REPLAYDATASET_ACTIONRESETS`, ID 111, ungrouped like the timer's "Turn Resets"):
   `m_iActionResetCount`, counted in `DoTurnReset` on every client and saved with the turn reset state.
 - Icon `UI/Art/DC45_SnowveTurnReset.dds` (undo arrow, DC45 layout as below). Its disc was rebuilt from the three

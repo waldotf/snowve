@@ -740,6 +740,15 @@ local TURN_RESET_REASONS = {	-- CvPlayer::TurnResetBlocker
 };
 local g_iTurnResetBlocker = nil;
 
+-- One request at a time: after a click the button stays off until our request has come back and is pending, then
+-- settled (applied or called off), so further clicks don't queue up more requests in the network stream. If it
+-- isn't seen pending within TURN_RESET_ECHO_SECONDS (it was dropped, or settled between two looks), the button
+-- comes back. The DLL also drops a request that arrives while one is pending (CvPlayer::OnTurnResetRequest).
+local TURN_RESET_ECHO_SECONDS = 10;
+local g_bTurnResetSent = false;		-- clicked, and the request hasn't settled yet
+local g_bTurnResetSeenPending = false;
+local g_fTurnResetSentAge = 0;
+
 -- Not with less than this many seconds left on the turn timer: the confirmation (UI/SnowveTurnResetLock.lua, up to
 -- 15 s) has to finish before the turn ends. Only the button checks it, never the DLL: each machine's clock differs,
 -- so a time rule there would apply the reset on some clients and not others. The first turn has no timer
@@ -764,8 +773,16 @@ local function UpdateTurnResetButton()
 	end
 	Controls.TurnResetButton:SetHide( false );
 	local iBlocker = pPlayer:GetTurnResetBlocker();
-	if pPlayer.IsTurnResetPending ~= nil and pPlayer:IsTurnResetPending() then
-		iBlocker = -1;	-- our reset is waiting to be confirmed
+	local bPending = pPlayer.IsTurnResetPending ~= nil and pPlayer:IsTurnResetPending();
+	if g_bTurnResetSent then
+		if bPending then
+			g_bTurnResetSeenPending = true;
+		elseif g_bTurnResetSeenPending or g_fTurnResetSentAge >= TURN_RESET_ECHO_SECONDS then
+			g_bTurnResetSent = false;
+		end
+	end
+	if bPending or g_bTurnResetSent then
+		iBlocker = -1;	-- our reset is on its way or waiting to be confirmed
 	elseif iBlocker == 0 and IsTurnResetTimeLow() then
 		iBlocker = -2;
 	end
@@ -783,11 +800,15 @@ end
 
 Controls.TurnResetButton:RegisterCallback( Mouse.eLClick, function()
 	local pPlayer = Players[Game.GetActivePlayer()];
-	if pPlayer ~= nil and pPlayer:GetTurnResetBlocker() == 0 and not (pPlayer.IsTurnResetPending ~= nil and pPlayer:IsTurnResetPending())
-		and not IsTurnResetTimeLow() then
+	if pPlayer ~= nil and not g_bTurnResetSent and pPlayer:GetTurnResetBlocker() == 0
+		and not (pPlayer.IsTurnResetPending ~= nil and pPlayer:IsTurnResetPending()) and not IsTurnResetTimeLow() then
+		g_bTurnResetSent = true;
+		g_bTurnResetSeenPending = false;
+		g_fTurnResetSentAge = 0;
 		-- CvPlayer::TURN_RESET_MESSAGE_BASE (-1000) minus a checksum of what the reset will undo, as this machine
 		-- sees it: every other player's client checks it against its own before the reset goes ahead
 		Network.SendGiftUnit( -1, -1000 - pPlayer:GetTurnResetFingerprint() );
+		UpdateTurnResetButton();	-- off at once, not at the next refresh
 	end
 end );
 
@@ -798,13 +819,16 @@ Events.ActivePlayerTurnStart.Add( UpdateTurnResetButton );
 Events.ActivePlayerTurnEnd.Add( UpdateTurnResetButton );
 Events.RemotePlayerTurnEnd.Add( UpdateTurnResetButton );	-- any player's End Turn pressed or cancelled, ours too
 Events.WarStateChanged.Add( UpdateTurnResetButton );
-Events.GameplaySetActivePlayer.Add( function() g_iTurnResetBlocker = nil; UpdateTurnResetButton(); end );
+Events.GameplaySetActivePlayer.Add( function() g_iTurnResetBlocker = nil; g_bTurnResetSent = false; UpdateTurnResetButton(); end );
 UpdateTurnResetButton();
 
 -- The turn timer runs down without any game event, so look at the time left twice a second
 local g_fTurnResetPoll = 0;
 ContextPtr:SetUpdate( function( fDTime )
 	g_fTurnResetPoll = g_fTurnResetPoll + (fDTime or 0);
+	if g_bTurnResetSent then
+		g_fTurnResetSentAge = g_fTurnResetSentAge + (fDTime or 0);
+	end
 	if g_fTurnResetPoll >= 0.5 then
 		g_fTurnResetPoll = 0;
 		UpdateTurnResetButton();
