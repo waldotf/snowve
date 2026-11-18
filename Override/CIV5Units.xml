@@ -24972,61 +24972,61 @@
 			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_CARAVANSARY</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
@@ -27450,7 +27450,7 @@
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DIVINE_INSPIRATION</BeliefType>
@@ -207245,7 +207245,7 @@
 		<Row> 
 			<PolicyType>POLICY_REFORMATION</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType> 
-			<CultureChange>2</CultureChange> 
+			<CultureChange>1</CultureChange> 
 		</Row>
 	</Policy_BuildingClassCultureChanges> 
 
@@ -207770,266 +207770,6 @@
 			<ProductionModifier>25</ProductionModifier> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_PYRAMID</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_GREAT_LIBRARY</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_STONEHENGE</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_HANGING_GARDEN</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_COLOSSUS</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_GREAT_LIGHTHOUSE</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_ORACLE</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_GREAT_WALL</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_HAGIA_SOPHIA</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_ANGKOR_WAT</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_NOTRE_DAME</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_MACHU_PICHU</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_CHICHEN_ITZA</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_KREMLIN</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_FORBIDDEN_PALACE</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_SISTINE_CHAPEL</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_HIMEJI_CASTLE</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_PORCELAIN_TOWER</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_TAJ_MAHAL</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_BIG_BEN</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_BRANDENBURG_GATE</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_LOUVRE</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_EIFFEL_TOWER</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_STATUE_OF_LIBERTY</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_CRISTO_REDENTOR</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_PENTAGON</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_SYDNEY_OPERA_HOUSE</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_STATUE_ZEUS</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_TEMPLE_ARTEMIS</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_MAUSOLEUM_HALICARNASSUS</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_ALHAMBRA</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_CN_TOWER</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_HUBBLE</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_LEANING_TOWER</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_MOSQUE_OF_DJENNE</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_NEUSCHWANSTEIN</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_PETRA</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_TERRACOTTA_ARMY</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_GREAT_FIREWALL</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_UFFIZI</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_GLOBE_THEATER</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_BROADWAY</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_RED_FORT</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_PRORA_RESORT</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_BOROBUDUR</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_PARTHENON</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_INTERNATIONAL_SPACE_STATION</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_ALTHING</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_LAKE_WONDER</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_TINTAGEL</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_NINE_GARRISONS</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_ARISTOCRACY</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_APPIAN</BuildingClassType> 
-			<ProductionModifier>25</ProductionModifier> 
-		</Row>
-		<Row> 
 			<PolicyType>POLICY_HONOR</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
 			<ProductionModifier>100</ProductionModifier> 
@@ -208081,7 +207821,7 @@
 			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType>
@@ -208145,9 +207885,21 @@
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType> 
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
+			<YieldType>YIELD_FOOD</YieldType> 
+			<YieldChange>4</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<YieldChange>1</YieldChange> 
+			<YieldChange>4</YieldChange> 
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_DISCIPLINE</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType> 
+			<YieldType>YIELD_GOLD</YieldType> 
+			<YieldChange>4</YieldChange> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_MILITARY_TRADITION</PolicyType> 
@@ -208268,37 +208020,37 @@
 			<PolicyType>POLICY_REFORMATION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_REFORMATION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_REFORMATION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_REFORMATION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_REFORMATION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_REFORMATION</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_TOURISM</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		
 		<Row>
@@ -208405,11 +208157,6 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_PIETY</PolicyType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
 			<PolicyType>POLICY_LANDED_ELITE</PolicyType> 
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>3</Yield> 
@@ -208473,11 +208220,6 @@
 		<Row> 
 			<PolicyType>POLICY_REPUBLIC</PolicyType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_REPUBLIC</PolicyType> 
-			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 

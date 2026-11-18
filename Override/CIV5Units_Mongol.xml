@@ -100220,7 +100220,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +25% [ICON_RESEARCH] Science in the city which completes your Next National Wonder.[NEWLINE][ICON_MINUS] +25% [ICON_PRODUCTION] Production towards Wonders and National Wonders.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production in your first 3 cities for each owned National Wonder.
+				[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE][ICON_MINUS] +25% [ICON_RESEARCH] Science in the city which completes your Next National Wonder.[NEWLINE][ICON_MINUS] +25% [ICON_PRODUCTION] Production towards National Wonders.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production in your first 3 cities for each owned National Wonder.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_NWS_HELP"> 
@@ -100475,7 +100475,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] of empires.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [ICON_PRODUCTION] Production, and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Shrines and Temples.[NEWLINE][ICON_MINUS] Unlocks building the Great Mosque of Djenne.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] A free [ICON_PROPHET] [COLOR_POSITIVE_TEXT]Great Prophet[ENDCOLOR] appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Receive a free Garden in all cities.[NEWLINE][ICON_MINUS] Holy Sites provide +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +3 [ICON_GOLD] Gold.
+				[COLOR_POSITIVE_TEXT]Piety[ENDCOLOR] increases the [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] of empires.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Shrines and Temples.[NEWLINE][ICON_MINUS] Unlocks building the Great Mosque of Djenne.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] A free [ICON_PROPHET] [COLOR_POSITIVE_TEXT]Great Prophet[ENDCOLOR] appears near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Receive a free Garden in all cities.[NEWLINE][ICON_MINUS] Holy Sites provide +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +3 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_RATIONALISM"> 
@@ -100826,7 +100826,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE][ICON_MINUS] Trained units gain +10% [ICON_STRENGTH] Combat Strength.[NEWLINE][ICON_MINUS] All military units gain 50% more Experience from combat.[NEWLINE][ICON_MINUS] +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Barracks.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards Courthouses.
+				[COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR][NEWLINE][ICON_MINUS] Trained units gain +10% [ICON_STRENGTH] Combat Strength.[NEWLINE][ICON_MINUS] All military units gain 50% more Experience from combat.[NEWLINE][ICON_MINUS] +4 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], and +100% [ICON_PRODUCTION] Production towards Courthouses.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DISCIPLINE_TEXT"> 
@@ -101303,7 +101303,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from Shrines and Temples.[NEWLINE][ICON_MINUS] Constructing a Shrine provides extra [ICON_PRODUCTION] Production towards a [ICON_WORKER] Worker.
+				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from Shrines and +2 [ICON_FOOD] Food from Temples.[NEWLINE][ICON_MINUS] Constructing a Shrine provides extra [ICON_PRODUCTION] Production towards a [ICON_WORKER] Worker.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE"> 
@@ -101845,7 +101845,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE][ICON_MINUS] If you founded a religion, gain a bonus Reformation belief.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards as well as +2 of all yields from the Grand Temple.
+				[COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE][ICON_MINUS] If you founded a religion, gain a bonus Reformation belief.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards as well as +1 of all yields from the Grand Temple.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REFORMATION_TEXT"> 
@@ -101870,7 +101870,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_REPUBLIC_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Republic[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in every City.[NEWLINE][ICON_MINUS] +5% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in cities when constructing Buildings.
+				[COLOR_POSITIVE_TEXT]Republic[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in every City.[NEWLINE][ICON_MINUS] +5% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in cities when constructing Buildings.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_RESETTLEMENT"> 
@@ -129878,7 +129878,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION">
 			<Text>
-				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from National and World Wonders
+				+2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from National and World Wonders
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_DIVINE_INSPIRATION_SHORT">
