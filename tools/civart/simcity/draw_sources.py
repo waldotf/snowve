@@ -1,4 +1,4 @@
-"""Draws the Sim City art sources (src/*.png, src/scene.jpg): simple shapes, plus the leader art from src/cirria.png.
+"""Draws the Sim City art sources (src/*.png, src/scene.jpg): simple shapes, plus the leader art from src/rowboat.png.
 
 Run from the repository root: python tools/civart/simcity/draw_sources.py
 """
@@ -63,14 +63,24 @@ def blueprint(size, grid=64):
 	return img, d
 
 
-def cirria_head():
-	# The cat from src/cirria.png, cut out along the outline of the head and ears.
-	cat = Image.open(OUT / "cirria.png").convert("RGBA")
-	outline = [(172, 150), (205, 122), (250, 145), (305, 195), (400, 190), (475, 190), (560, 125), (625, 95), (650, 120), (625, 195), (590, 270), (600, 400), (585, 500), (540, 570), (470, 620), (380, 625), (290, 590), (215, 520), (165, 430), (150, 340), (175, 280)]
-	mask = Image.new("L", cat.size, 0)
-	ImageDraw.Draw(mask).polygon(outline, fill=255)
-	cat.putalpha(mask.filter(ImageFilter.GaussianBlur(5)))
-	return cat
+def rowboat_figure():
+	# The white rowing pictogram from src/rowboat.png on transparency: the near-white, unsaturated
+	# pixels (the nebula behind it is blue or cyan), cropped to the figure.
+	art = Image.open(OUT / "rowboat.png").convert("RGB")
+	px = art.load()
+	mask = Image.new("L", art.size, 0)
+	mp = mask.load()
+	for y in range(art.height):
+		for x in range(art.width):
+			r, g, b = px[x, y]
+			if min(r, g, b) > 200 and max(r, g, b) - min(r, g, b) < 40:
+				mp[x, y] = 255
+	# Opening drops the bright stars of the nebula (a few pixels); the figure's strokes are wider.
+	mask = mask.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(7))
+	mask = mask.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(1.5))
+	fig = Image.new("RGBA", art.size, WHITE + (0,))
+	fig.putalpha(mask)
+	return fig.crop(mask.point(lambda v: 255 if v > 40 else 0).getbbox())
 
 
 def rowboat_portrait():
@@ -106,12 +116,15 @@ def founder():
 
 
 def rocket_scientists():
-	# Cirria in a space helmet on the launch blueprint, the rocket rising behind.
+	# Rowboat in a space helmet on the launch blueprint, the rocket rising behind.
 	img, d = blueprint(S)
 	rocket(d, 790, 40, 560, (240, 240, 245, 255), (210, 50, 50, 255), BLUE + (255,))
 	d.polygon([(745, 610), (835, 610), (790, 780)], fill=YELLOW + (255,))
-	head = cirria_head().crop((130, 80, 670, 640)).resize((610, 633), Image.LANCZOS)
-	img.alpha_composite(head, (120, 300))
+	fig = rowboat_figure()
+	scale = 560 / fig.width
+	fig = fig.resize((560, round(fig.height * scale)), Image.LANCZOS)
+	# Centred in the helmet glass (ellipse 65..790 x 225..985).
+	img.alpha_composite(fig, ((65 + 790 - fig.width) // 2, (225 + 985 - fig.height) // 2 + 20))
 	glass = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 	g = ImageDraw.Draw(glass)
 	g.ellipse([65, 225, 790, 985], fill=(190, 225, 255, 38), outline=WHITE + (255,), width=24)
