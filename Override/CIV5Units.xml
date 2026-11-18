@@ -289357,8 +289357,8 @@
 			<Help>TXT_KEY_UNIT_US_LONGBOWMAN_HELP</Help>
 			<Combat>13</Combat> 
 			<RangedCombat>17</RangedCombat> 
-			<Cost>155</Cost> 
-			<FaithCost>413</FaithCost> 
+			<Cost>135</Cost> 
+			<FaithCost>363</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<Moves>2</Moves> 
 			<Range>2</Range> 
@@ -291072,8 +291072,8 @@
 			<Help>TXT_KEY_UNIT_HELP_BIG_ELEPHANT_XBOW</Help> 
 			<Combat>13</Combat> 
 			<RangedCombat>18</RangedCombat> 
-			<Cost>220</Cost> 
-			<FaithCost>550</FaithCost> 
+			<Cost>150</Cost> 
+			<FaithCost>400</FaithCost> 
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled> 
 			<Moves>2</Moves> 
 			<Range>2</Range> 

@@ -23,7 +23,6 @@ M.S = {
 	"Russia",
 	"Uruguay",
 	"Hawaii",
-	"Wales",
 	"Atlantis",
 	"Minecraft",
 	"Bingus Empire",
@@ -57,7 +56,8 @@ M.A = {
 	"Pokemon",
 	"Call of Duty",
 	"Sim City",
-	"Argentina"
+	"Argentina",
+	"Wales"
 }
 
 M.B = {

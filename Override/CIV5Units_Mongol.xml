@@ -131764,7 +131764,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Though the Longbow is famous throughout the British Isles, many believe that the Welsh bowmen truly perfected or even invented the art. Records of Longbow use appear very early in Welsh history and proved a considerable obstacle to English attempts to subdue the small nation. Several invasions were stymied by Welsh longbowmen or Saethwyr (Marksmen specialised in taking out individual targets with incredible accuracy) in defensive positions. The hilly, wooded Welsh terrain proved a considerable boon to the marksmen who knew the lands well - as noted in the multiple crushing defeats of English hosts during Welsh rebellions such as Glyndwrs. Eventually, after the Welsh were conquered, the Welsh longbowman became a staple in English armies - multiple Welsh regiments were present at Agincourt and other notable English battles, and served across the kingdom from Scotland to Spain.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN_HELP">
-			<Text>The Saethwyr replaces the Crossbowmen. It comes with the Indirect Fire promotion at the cost of 1 ranged combat strength and costing 15% more [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] to produce.</Text>
+			<Text>The Saethwyr replaces the Crossbowmen. It comes with the Indirect Fire promotion at the cost of 1 ranged combat strength.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_US_LONGBOWMAN_STRATEGY">
 			<Text>The Saethwyr is the Welsh unique unit, replacing the Crossbowman. It is very flexible as it effectively ignores enemy terrain.</Text>
