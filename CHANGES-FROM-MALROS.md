@@ -23,6 +23,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Skyrim** (Dragonborn, C): +1 Faith in cities training a unit, melee units move after attacking. Dovahkiin (Spearman, pushes back the enemies it attacks), Sovngarde (Shrine).
 - **The Empire** (Karl Franz, D) gives all units +10% Combat Strength during Golden Ages. Greatsword (Longswordsman), Steam Tank (Cavalry, Armored, requires Iron).
 - **The Ogre Kingdoms** (Greasus, F) gains +1 Food in a city for each of its trade routes to another civilization and doubles Gold from capturing cities and clearing Barbarian encampments. Irongut (Knight, no Horses, heals 25 HP on kills), Maw Pit (Temple, +1 Food from worked Cattle and Sheep).
+- **Rohan** (Théoden, D): mounted melee units gain +10% Combat Strength in open terrain. Rohirrim (Knight, 5 Movement), Mearas Stables (Stable, +1 Culture from worked Horses).
 
 ## Civilizations
 

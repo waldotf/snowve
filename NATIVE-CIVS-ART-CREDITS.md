@@ -15,3 +15,8 @@ Display name and existing church portrait: [JFD’s Wallachia](https://steamcomm
 # Warhammer Fantasy civilizations
 
 Civilization, leader and unique-item art adapted from RSJ-87's [Empire Civilisation (v 2)](https://steamcommunity.com/sharedfiles/filedetails/?id=297194143) and [Ogre Kingdoms Civilisation (v 2)](https://steamcommunity.com/sharedfiles/filedetails/?id=327842708). The [Workshop source and asset inventory](tools/civart/warhammer/SOURCES.md) records the files used.
+# Rohan
+
+Civilization, leader, unit and building icons, leader fallback image, Dawn of Man image and Middle-earth map from [Middle Earth Civilizations](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang and contributors. The Rohirrim strategic-view symbol is taken from its unit flag. [Source notes](tools/civart/lotr/SOURCES.md)
+
+Rohirrim model and textures from [Rohan Units](https://forums.civfanatics.com/resources/rohan-units.22124/) by Chuggi, converted from Civilization IV and rigged to the Civilization V Knight skeleton. [Conversion notes](tools/civart/lotr/rohirrim/README.md)

@@ -29,9 +29,10 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]S tier:[ENDCOLOR] Atlantis, Bingus Empire, Minecraft.",
    "[COLOR_YELLOW]A tier:[ENDCOLOR] Call of Duty, Pokemon, Sim City, Tikal.",
    "[COLOR_YELLOW]B tier:[ENDCOLOR] Assassin's Creed, Olmec, Oregon, Paraguay, Qin, R'lyeh, Triumvirate, Wallachia.",
-   "[COLOR_YELLOW]C tier:[ENDCOLOR] Skyrim. [COLOR_YELLOW]D tier:[ENDCOLOR] North Korea, The Empire. [COLOR_YELLOW]F tier:[ENDCOLOR] Ogre Kingdoms.",
+   "[COLOR_YELLOW]C tier:[ENDCOLOR] Skyrim. [COLOR_YELLOW]D tier:[ENDCOLOR] North Korea, The Empire, Rohan. [COLOR_YELLOW]F tier:[ENDCOLOR] Ogre Kingdoms.",
    "[COLOR_YELLOW]The Empire[ENDCOLOR] gives all units +10% [ICON_STRENGTH] Combat Strength during Golden Ages. Greatsword (Longswordsman), Steam Tank (Cavalry, Armored, requires Iron).",
    "[COLOR_YELLOW]The Ogre Kingdoms[ENDCOLOR] gains +1 [ICON_FOOD] Food in a city for each of its trade routes to another civilization and doubles [ICON_GOLD] Gold from capturing cities and clearing Barbarian encampments. Irongut (Knight, no Horses, heals 25 HP on kills), Maw Pit (Temple, +1 [ICON_FOOD] Food from worked Cattle and Sheep).",
+   "[COLOR_YELLOW]Rohan[ENDCOLOR]: mounted melee units gain +10% [ICON_STRENGTH] Combat Strength in open terrain. Rohirrim (Knight, 5 [ICON_MOVES] Movement), Mearas Stables (Stable, +1 [ICON_CULTURE] Culture from worked Horses).",
    "Abilities and uniques: see the Civilopedia."
   } },
   { Header = "Civilizations", Entries = {
