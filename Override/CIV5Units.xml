@@ -24252,7 +24252,7 @@
 	<Row><Type>ART_DEF_UNIT_MEMBER_MEC_CITADEL_GUARD</Type><Scale>0.140000000596046</Scale><Model>LotRMECCitadelGuard.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
 	<Row><Type>ART_DEF_UNIT_MEMBER_MEC_ITHILIEN_RANGER</Type><Scale>0.14</Scale><Model>LotRMECIthilienRanger.fxsxml</Model><MaterialTypeTag>ARMOR</MaterialTypeTag><MaterialTypeSoundOverrideTag>ARMOR</MaterialTypeSoundOverrideTag></Row>
 	<Row><Type>ART_DEF_UNIT_MEMBER_MEC_MORANNON_ORC</Type><Scale>0.15</Scale><Model>LotRMECMorannonOrc.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
-	<Row><Type>ART_DEF_UNIT_MEMBER_MEC_NAZGUL</Type><Scale>0.10</Scale><Model>LotRFellBeast.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
+	<Row><Type>ART_DEF_UNIT_MEMBER_MEC_NAZGUL</Type><Scale>0.30</Scale><Model>LotRFellBeast.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
 		<Row><Type>ART_DEF_UNIT_MEMBER_ISENGARD_URUK_HAI</Type><Scale>0.15</Scale><Model>Isengard_Orc_Champion.fxsxml</Model><MaterialTypeTag>ARMOR</MaterialTypeTag><MaterialTypeSoundOverrideTag>ARMOR</MaterialTypeSoundOverrideTag></Row>
 		<Row><Type>ART_DEF_UNIT_MEMBER_ISENGARD_WARG_RIDER</Type><Scale>0.14</Scale><Model>Isengard_Orc_WargRider.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
 </ArtDefine_UnitMemberInfos>
