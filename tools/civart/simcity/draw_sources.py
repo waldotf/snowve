@@ -73,32 +73,16 @@ def cirria_head():
 	return cat
 
 
-def cirria_portrait():
-	# Leader icon: the face fills the round icon.
-	Image.open(OUT / "cirria.png").convert("RGB").crop((76, 25, 716, 665)).save(OUT / "leader.png")
+def rowboat_portrait():
+	Image.open(OUT / "rowboat.png").convert("RGB").save(OUT / "leader.png")
 
 
-def cirria_diplo():
-	# Leader screen: the photo in the middle on its own wall (the cat-free top strip), sides fading to dark.
-	cat = Image.open(OUT / "cirria.png").convert("RGB")
-	wall = cat.crop((0, 0, 716, 90)).resize((1600, 900), Image.BICUBIC).filter(ImageFilter.GaussianBlur(40))
-	size = round(cat.width * 900 / cat.height)
-	photo = cat.resize((size, 900), Image.LANCZOS)
-	feather = Image.new("L", (size, 900), 255)
-	d = ImageDraw.Draw(feather)
-	for i in range(120):
-		d.line([(i, 0), (i, 900)], fill=i * 255 // 120)
-		d.line([(size - 1 - i, 0), (size - 1 - i, 900)], fill=i * 255 // 120)
-	left = (1600 - size) // 2
-	wall.paste(photo, (left, 0), feather)
-	shade = Image.new("L", (1600, 900), 0)
-	d = ImageDraw.Draw(shade)
-	for x in range(left + 140):
-		alpha = 235 * (left + 140 - x) // (left + 140)
-		d.line([(x, 0), (x, 900)], fill=alpha)
-		d.line([(1599 - x, 0), (1599 - x, 900)], fill=alpha)
-	wall.paste((8, 8, 12), (0, 0), shade)
-	wall.save(OUT / "diplo.png")
+def rowboat_diplo():
+	art = Image.open(OUT / "rowboat.png").convert("RGB")
+	art.thumbnail((900, 900), Image.LANCZOS)
+	canvas = Image.new("RGB", (1600, 900), (0, 0, 8))
+	canvas.paste(art, ((1600 - art.width) // 2, (900 - art.height) // 2))
+	canvas.save(OUT / "diplo.png")
 
 
 def founder():
@@ -166,8 +150,8 @@ def scene():
 if __name__ == "__main__":
 	OUT.mkdir(exist_ok=True)
 	emblem()
-	cirria_portrait()
-	cirria_diplo()
+	rowboat_portrait()
+	rowboat_diplo()
 	founder()
 	rocket_scientists()
 	scene()
