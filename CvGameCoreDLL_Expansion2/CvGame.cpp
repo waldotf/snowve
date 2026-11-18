@@ -12238,7 +12238,7 @@ PlayerTypes GetRandomPlayer()
 }
 
 
-void CvGame::PopulateDigSite(CvPlot& kPlot, EraTypes eEra, GreatWorkArtifactClass eArtifact)
+void CvGame::PopulateDigSite(CvPlot& kPlot, EraTypes eEra, GreatWorkArtifactClass eArtifact, bool bLate)
 {
 	CvMap& theMap = GC.getMap();
 	CvArchaeologyData digSite;
@@ -12290,7 +12290,68 @@ void CvGame::PopulateDigSite(CvPlot& kPlot, EraTypes eEra, GreatWorkArtifactClas
 		digSite.m_ePlayer2 = ePlayer2;
 	}
 
-	kPlot.AddArchaeologicalRecord(digSite.m_eArtifactType, digSite.m_eEra, digSite.m_ePlayer1, digSite.m_ePlayer2);
+	if (bLate)
+	{
+		// the world's sites are placed: AddArchaeologicalRecord would do nothing now
+		kPlot.SetArchaeologicalRecord(digSite.m_eArtifactType, digSite.m_eEra, digSite.m_ePlayer1, digSite.m_ePlayer2);
+	}
+	else
+	{
+		kPlot.AddArchaeologicalRecord(digSite.m_eArtifactType, digSite.m_eEra, digSite.m_ePlayer1, digSite.m_ePlayer2);
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// An antiquity site placed after the world's sites (Japan's bonus sites, CvCity::SpawnResource, when someone already
+/// had Archaeology before Japan reached Education): an artifact rolled as SpawnArchaeologySitesHistorically rolls a
+/// made-up one, from an era before the highest any civ has reached. Before the world's sites are placed nothing is
+/// needed here: SpawnArchaeologySitesHistorically fills every site already on the map.
+void CvGame::PopulateLateDigSite(CvPlot& kPlot)
+{
+	if (kPlot.GetArchaeologicalRecord().m_eArtifactType != NO_GREAT_WORK_ARTIFACT_CLASS)
+	{
+		return;
+	}
+
+	// same choices as SpawnArchaeologySitesHistorically's aRandomArtifacts
+	const size_t aRandomArtifactsCount = 7;
+	GreatWorkArtifactClass aRandomArtifacts[aRandomArtifactsCount] = { 
+		CvTypes::getARTIFACT_ANCIENT_RUIN(), 
+		CvTypes::getARTIFACT_ANCIENT_RUIN(), 
+		CvTypes::getARTIFACT_RAZED_CITY(), 
+		CvTypes::getARTIFACT_BARBARIAN_CAMP(), 
+		CvTypes::getARTIFACT_BARBARIAN_CAMP(), 
+		CvTypes::getARTIFACT_BATTLE_MELEE(), 
+		CvTypes::getARTIFACT_BATTLE_RANGED() 
+	};
+
+	EraTypes eHighestEra = NO_ERA;
+	for (int iPlayerLoop = 0; iPlayerLoop < MAX_MAJOR_CIVS; iPlayerLoop++)
+	{
+		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayerLoop);
+		if (kLoopPlayer.isEverAlive() && kLoopPlayer.GetCurrentEra() > eHighestEra)
+		{
+			eHighestEra = kLoopPlayer.GetCurrentEra();
+		}
+	}
+
+	EraTypes eEra = static_cast<EraTypes>(0);
+	if (eHighestEra > static_cast<EraTypes>(0))
+	{
+		CvWeightedVector<int, 64, true> eEraWeights;
+		eEraWeights.clear();
+		for (int i = 0; i < static_cast<int>(eHighestEra); i++)
+		{
+			eEraWeights.push_back(i, static_cast<int>(eHighestEra) - i);
+		}
+		RandomNumberDelegate fcn;
+		fcn = MakeDelegate(this, &CvGame::getJonRandNum);
+		eEra = static_cast<EraTypes>(eEraWeights.ChooseByWeight(&fcn, "Choosing an era by weight"));
+		eEra = eEra > static_cast<EraTypes>(0) ? eEra : static_cast<EraTypes>(0);
+	}
+
+	GreatWorkArtifactClass eArtifact = aRandomArtifacts[getJonRandNum(aRandomArtifactsCount, "Artifact type for non-historical dig site")];
+	PopulateDigSite(kPlot, eEra, eArtifact, true /*bLate*/);
 }
 //	--------------------------------------------------------------------------------
 // Snowve: the bundled maps (Maps\, copied to Assets\Maps\Snowve\) mirror one half onto the other by a
@@ -12491,7 +12552,9 @@ void CvGame::SpawnArchaeologySitesHistorically()
 					scratchDigSites[i] = pPlot->GetArchaeologicalRecord();
 				}
 
-				iHowManyChosenDigSites++;
+				// Snowve: not counted toward the world's sites. The only sites on the map before now are Japan's bonus
+				// ones (one per city at Education, CvCity::SpawnResource), which are extra; counted, they would take
+				// that many from everyone else, Japan's Education usually coming first.
 			}
 
 			historicalDigSites[i] = pPlot->GetArchaeologicalRecord();

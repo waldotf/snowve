@@ -586,6 +586,7 @@ public:
 
 	void TriggerArchaeologySiteCreation(bool bCheckInitialized);
 	bool IsArchaeologyTriggered() const;
+	void PopulateLateDigSite(CvPlot& kPlot);
 	int GetNumArchaeologySites() const;
 	int GetNumHiddenArchaeologySites() const;
 	void RevealCapitals();
@@ -819,7 +820,7 @@ protected:
 
 	void CheckPlayerTurnDeactivate();
 
-	void PopulateDigSite(CvPlot& kPlot, EraTypes eEra, GreatWorkArtifactClass eArtifact);
+	void PopulateDigSite(CvPlot& kPlot, EraTypes eEra, GreatWorkArtifactClass eArtifact, bool bLate = false);
 	void SpawnArchaeologySitesHistorically();
 
 

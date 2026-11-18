@@ -11075,6 +11075,17 @@ void CvPlot::AddArchaeologicalRecord(GreatWorkArtifactClass eType, EraTypes eEra
 }
 
 //	---------------------------------------------------------------------------
+/// Set the record whatever it held and whether or not the world's sites are placed: AddArchaeologicalRecord keeps the
+/// more significant record and does nothing once they are. For sites made after that (CvGame::PopulateLateDigSite).
+void CvPlot::SetArchaeologicalRecord(GreatWorkArtifactClass eType, EraTypes eEra, PlayerTypes ePlayer1, PlayerTypes ePlayer2)
+{
+	m_kArchaeologyData.m_eArtifactType = eType;
+	m_kArchaeologyData.m_eEra = eEra;
+	m_kArchaeologyData.m_ePlayer1 = ePlayer1;
+	m_kArchaeologyData.m_ePlayer2 = ePlayer2;
+}
+
+//	---------------------------------------------------------------------------
 void CvPlot::ClearArchaeologicalRecord()
 {
 	m_kArchaeologyData.m_eArtifactType = NO_GREAT_WORK_ARTIFACT_CLASS;

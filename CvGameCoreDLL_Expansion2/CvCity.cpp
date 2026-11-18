@@ -6310,7 +6310,8 @@ void CvCity::processResource(ResourceTypes eResource, int iChange)
 /// Place eResource (quantity 1) on the first tile of this city, in ring order, that its owner owns and that is
 /// land, not mountain or snow, has no resource, and has no feature other than forest or jungle; then notify the
 /// owner. Nothing happens if no tile qualifies. Used by Buildings.ResourceSpawn (Mongolia's Horses, India's
-/// Cattle, Nubia's Iron) and Buildings.ResourceSpawnAllCities (Iran's Oil).
+/// Cattle, Nubia's Iron, Japan's antiquity sites) and Buildings.ResourceSpawnAllCities (Iran's Oil). An antiquity
+/// site also skips other cities and Great Person improvements, and gets its artifact (CvGame::PopulateLateDigSite).
 void CvCity::SpawnResource(ResourceTypes eResource)
 {
 	VALIDATE_OBJECT
@@ -6318,6 +6319,8 @@ void CvCity::SpawnResource(ResourceTypes eResource)
 	{
 		return;
 	}
+
+	const bool bArtifact = (eResource == static_cast<ResourceTypes>(GC.getARTIFACT_RESOURCE()) || eResource == static_cast<ResourceTypes>(GC.getHIDDEN_ARTIFACT_RESOURCE()));
 
 	bool bPlotFound = false;
 	CvPlot* pLoopPlot;
@@ -6335,7 +6338,9 @@ void CvCity::SpawnResource(ResourceTypes eResource)
 			// check the tile is not a snow tile
 			pLoopPlot->getTerrainType() != TERRAIN_SNOW &&
 			// chek the feature type is either no feature, forest, or jungle
-			(pLoopPlot->getFeatureType() == NO_FEATURE || pLoopPlot->getFeatureType() == FEATURE_FOREST || pLoopPlot->getFeatureType() == FEATURE_JUNGLE))
+			(pLoopPlot->getFeatureType() == NO_FEATURE || pLoopPlot->getFeatureType() == FEATURE_FOREST || pLoopPlot->getFeatureType() == FEATURE_JUNGLE) &&
+			// an antiquity site (Japan's bonus sites) can't go where a dig couldn't: another city, a Great Person improvement
+			(!bArtifact || (!pLoopPlot->isCity() && (pLoopPlot->getImprovementType() == NO_IMPROVEMENT || !GC.getImprovementInfo(pLoopPlot->getImprovementType())->IsCreatedByGreatPerson()))))
 		{
 			bPlotFound = true;
 			iValidPlot = iCityPlotLoop;
@@ -6347,6 +6352,12 @@ void CvCity::SpawnResource(ResourceTypes eResource)
 		CvPlot* pPlot = GetCityCitizens()->GetCityPlotFromIndex(iValidPlot);
 
 		pPlot->setResourceType(eResource, 1);
+		// Japan's bonus antiquity sites: once the world's sites are placed, the site gets its artifact here; before,
+		// SpawnArchaeologySitesHistorically fills it with the others
+		if (bArtifact && GC.getGame().IsArchaeologyTriggered())
+		{
+			GC.getGame().PopulateLateDigSite(*pPlot);
+		}
 		// Iran's oil company: shown to the owner at once if it reveals this resource in its borders
 		pPlot->UpdateResourceRevealInBorders();
 		const char* resourceName = "";
