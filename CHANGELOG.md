@@ -5,6 +5,9 @@
 ### Civilizations
 
 - Sweden – Swedish Arms gives 2 Caroleans (was 1, as its tooltip already said) and costs 248 Production (was 165).
+- Bengal – Big Elephant Xbow (Crossbowman replacement) costs 150 Production (was 220).
+- Wales – Saethwyr costs 135 Production, the same as the Crossbowman (was 155).
+- Wales moves from S tier to A tier in the lobby's tier list.
 
 ## 8.5.3-B4.1
 
