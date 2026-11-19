@@ -128,6 +128,8 @@ CvGame::CvGame() :
 	, m_bIsPaused(false)
 	, m_iAutocracyWorkerTerrainOption(-1)
 	, m_iMiddleCityStatesOption(-1)
+	, m_iUniversityScienceCostOption(-1)
+	, m_iScienceCostFreeCitiesOption(-1)
 	, m_iTurnResetOption(-1)
 	, m_iTurnResetLastTurnOption(-1)
 	, m_iDealsEndAfterTurnOption(-1)
@@ -1225,6 +1227,8 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iTurnTimerSpeedIndex = 0;
 	m_iAutocracyWorkerTerrainOption = -1;
 	m_iMiddleCityStatesOption = -1;
+	m_iUniversityScienceCostOption = -1;
+	m_iScienceCostFreeCitiesOption = -1;
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
 	m_iDealsEndAfterTurnOption = -1;
@@ -8142,6 +8146,40 @@ void CvGame::DoPlaceMiddleCityStates()
 }
 
 //	--------------------------------------------------------------------------------
+/// Does this game use the University science cost (a University-class building's Science modifier shrinks with
+/// each city held) instead of the city science cost (every city loses Science for each city held beyond
+/// GetScienceCostFreeCitiesOption)? Lobby option under Advanced Options, off by default, so a save from before
+/// the option has no value, gets the default and keeps the city science cost.
+bool CvGame::IsUniversityScienceCostOption() const
+{
+	if(m_iUniversityScienceCostOption < 0)
+	{
+		m_iUniversityScienceCostOption = isOption("GAMEOPTION_UNIVERSITY_SCIENCE_COST") ? 1 : 0;
+	}
+
+	return m_iUniversityScienceCostOption == 1;
+}
+
+//	--------------------------------------------------------------------------------
+/// Cities an empire can hold before the city science cost starts: the number box next to that option in the
+/// lobby. An integer option with no GameOptions row (that table's Default column is a boolean), so a game that
+/// never set it, a save from before the option among them, gets SCIENCE_PENALTY_FREE_CITIES.
+int CvGame::GetScienceCostFreeCitiesOption() const
+{
+	if(m_iScienceCostFreeCitiesOption < 0)
+	{
+		int iValue = -1;
+		if(!CvPreGame::GetGameOption("GAMEOPTION_SCIENCE_COST_CITIES", iValue) || iValue < 0)
+		{
+			iValue = std::max(0, GC.getSCIENCE_PENALTY_FREE_CITIES());
+		}
+		m_iScienceCostFreeCitiesOption = iValue;
+	}
+
+	return m_iScienceCostFreeCitiesOption;
+}
+
+//	--------------------------------------------------------------------------------
 /// Is the Reset Turn button on in this game? Lobby checkbox, on by default (its GameOptions row), so a save from
 /// before the option reads the default.
 bool CvGame::IsTurnResetOption() const
@@ -8358,6 +8396,8 @@ void CvGame::setOption(GameOptionTypes eIndex, bool bEnabled)
 	CvPreGame::SetGameOption(eIndex, (int)bEnabled);
 	m_iAutocracyWorkerTerrainOption = -1;
 	m_iMiddleCityStatesOption = -1;
+	m_iUniversityScienceCostOption = -1;
+	m_iScienceCostFreeCitiesOption = -1;
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
 	m_iDealsEndAfterTurnOption = -1;
@@ -8370,6 +8410,8 @@ void CvGame::setOption(const char* pszOption, bool bEnabled)
 	CvPreGame::SetGameOption(pszOption, (int)bEnabled);
 	m_iAutocracyWorkerTerrainOption = -1;
 	m_iMiddleCityStatesOption = -1;
+	m_iUniversityScienceCostOption = -1;
+	m_iScienceCostFreeCitiesOption = -1;
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
 	m_iDealsEndAfterTurnOption = -1;

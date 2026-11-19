@@ -50483,27 +50483,27 @@ Fruitstrike
 		<Row>
 			<BuildingType>BUILDING_UNIVERSITY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
+			<Yield>28</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_WAT</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
+			<Yield>28</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_TERAKOYA</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
+			<Yield>28</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_BABYLON_UNIVERSITY</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
+			<Yield>28</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_MADRASA</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>33</Yield>
+			<Yield>28</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_OBSERVATORY</BuildingType>
@@ -139437,11 +139437,36 @@ Fruitstrike
 			<Name>COMBAT_EXPERIENCE_IN_BORDERS_PERCENT</Name>
 			<Value>100</Value>
 		</Row>
-		<!-- Science cost of a wide empire: a city with a University-class building (University or a unique
-		     University) loses this percent of its Science for each city in the empire, from the first, counted as for
-		     Policy costs (CvPlayer::GetMaxEffectiveCities: no puppets, no cities being razed, the most ever held). It
-		     adds to the other modifiers (the University's own +33%, Order, ...). Cities without a University are not
-		     affected. CvCity::GetEmpireSizeYieldPenalty. -->
+		<!-- Science cost: the lobby's Rules section picks one of two (GAMEOPTION_UNIVERSITY_SCIENCE_COST, off by
+		     default). The City Science Cost (the default) uses the first three defines, the University Science Cost
+		     the last two. -->
+		<!-- City Science Cost: percent of its Science every city loses for each city in the empire beyond the free
+		     cities (getNumCities, puppets and conquered cities included). -->
+		<Row>
+			<Name>SCIENCE_PENALTY_PER_EXTRA_CITY</Name>
+			<Value>1</Value>
+		</Row>
+		<!-- City Science Cost: free cities when the lobby never set GAMEOPTION_SCIENCE_COST_CITIES (the number box
+		     next to the option, which also defaults to 7): 7 means the 8th city costs 1% in every city. -->
+		<Row>
+			<Name>SCIENCE_PENALTY_FREE_CITIES</Name>
+			<Value>7</Value>
+		</Row>
+		<!-- City Science Cost: a University-class building gives this percent of Science minus the free cities,
+		     never below 0%: 35 - 7 = +28%, the value in Building_YieldModifiers (the DLL adds the difference for
+		     any other number of free cities). -->
+		<Row>
+			<Name>UNIVERSITY_SCIENCE_MODIFIER_BASE</Name>
+			<Value>35</Value>
+		</Row>
+		<!-- University Science Cost: a University-class building gives this percent of Science, -->
+		<Row>
+			<Name>UNIVERSITY_COST_SCIENCE_MODIFIER</Name>
+			<Value>33</Value>
+		</Row>
+		<!-- less this percent for each city in the empire, counted as for Policy costs
+		     (CvPlayer::GetMaxEffectiveCities: no puppets, no cities being razed, the most ever held). No floor: past 33
+		     cities a University costs Science. Cities without one are not affected. -->
 		<Row>
 			<Name>UNIVERSITY_SCIENCE_PENALTY_PER_CITY</Name>
 			<Value>1</Value>
@@ -152939,8 +152964,10 @@ Fruitstrike
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
-		<!-- Retired: the Science cost lobby option is gone (Universities carry the per-city cost). Nothing reads this
-		     row; it stays, hidden, so the IDs after it do not shift. -->
+		<!-- Read by CvGame::IsUniversityScienceCostOption. Not in the checkbox list (Visible false): the lobby's
+		     Rules section shows it as two mutually exclusive checkboxes, City Science Cost (off, the
+		     default) and University Science Cost (on). Its number box, GAMEOPTION_SCIENCE_COST_CITIES, is an
+		     integer and has no row here. -->
 		<Row>
 			<ID>54</ID>
 			<Type>GAMEOPTION_UNIVERSITY_SCIENCE_COST</Type>
