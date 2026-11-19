@@ -16,6 +16,10 @@
 - Lobby tier list: Papal States F → S, Texas B → A, Aztecs A → B, R'lyeh B → C, Ukraine and Golden Horde D → C, Skyrim C → D, Hormuz D → F.
 - Normandy – the Pedite's tooltip and Civilopedia text describe the Pedite (Shock I, Foraging, 100% faster experience, builds the Motte and Bailey) instead of the Roman Legion.
 
+### Wonders
+
+- Hanging Gardens: +8 Food (was +6).
+
 ## 8.5.3-B4.1
 
 ### Maps
