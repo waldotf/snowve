@@ -1057,6 +1057,7 @@ void CvGame::DoGameStarted()
 void CvGame::uninit()
 {
 	SetHighContrastCivColors(false, false); // Snowve: the next game starts with its saved colors until its UI sets them
+	SetChumpCheck(false); // Snowve: set again by the next game's UI (UI/SnowveChumpCheck.lua)
 
 	CvGoodyHuts::Uninit();
 	CvBarbarians::Uninit();
@@ -3260,6 +3261,24 @@ bool CvGame::canHandleAction(int iAction, CvPlot* pPlot, bool bTestVisible)
 }
 
 //	--------------------------------------------------------------------------------
+/// Snowve: Chump Check, a setting each player turns on for themselves (map options panel, UI/SnowveChumpCheck.lua calls
+/// this when the game's UI loads and when the checkbox changes). While on, handleAction holds a found-city order whose
+/// tile has none of the team's city spot marks and calls GameEvents.SnowveChumpCheck(iAction, iX, iY); that context
+/// asks the player and, on Yes, turns this off for one Game.HandleAction(iAction). handleAction only runs for the local
+/// player's own clicks and keys before anything is sent, so nothing here is game state and it can differ by client.
+static bool s_bChumpCheck = false;
+
+void CvGame::SetChumpCheck(bool bOn)
+{
+	s_bChumpCheck = bOn;
+}
+
+bool CvGame::IsChumpCheck()
+{
+	return s_bChumpCheck;
+}
+
+//	--------------------------------------------------------------------------------
 //	Handle an action initiated by the local human player
 void CvGame::handleAction(int iAction)
 {
@@ -3350,7 +3369,20 @@ void CvGame::handleAction(int iAction)
 				{
 					CvUnit* pkHeadSelectedUnit = GC.UnwrapUnitPointer(pHeadSelectedUnit.get());
 					CvPlot* pPlot = pkHeadSelectedUnit->plot();
-					if(pPlot != NULL)
+					ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+					if(pPlot != NULL && s_bChumpCheck && pkScriptSystem != NULL && !IsSettlePlanMarkAt(getActiveTeam(), pPlot->GetPlotIndex()))
+					{
+						// Snowve: Chump Check (see SetChumpCheck). The popup re-sends the action on Yes, which then
+						// gets the antiquity site question below if it applies.
+						CvLuaArgsHandle args;
+						args->Push(iAction);
+						args->Push(pPlot->getX());
+						args->Push(pPlot->getY());
+						bool bResult = false;
+						LuaSupport::CallHook(pkScriptSystem, "SnowveChumpCheck", args.get(), bResult);
+						bSkipMissionAdd = true;
+					}
+					else if(pPlot != NULL)
 					{
 						ResourceTypes eArtifactResourceType = static_cast<ResourceTypes>(GC.getARTIFACT_RESOURCE());
 						ResourceTypes eHiddenArtifactResourceType = static_cast<ResourceTypes>(GC.getARTIFACT_RESOURCE());
@@ -12560,6 +12592,21 @@ const std::vector<CvGame::SettlePlanMark>& CvGame::GetSettlePlanMarks() const
 }
 
 //	--------------------------------------------------------------------------------
+/// Whether eTeam has a city spot mark on iPlot (any setter of the team, any target)
+bool CvGame::IsSettlePlanMarkAt(TeamTypes eTeam, int iPlot) const
+{
+	for(size_t i = 0; i < m_aSettlePlanMarks.size(); i++)
+	{
+		const SettlePlanMark& kMark = m_aSettlePlanMarks[i];
+		if(kMark.iPlot == iPlot && kMark.eSetter >= 0 && kMark.eSetter < MAX_PLAYERS && GET_PLAYER(kMark.eSetter).getTeam() == eTeam)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+//	--------------------------------------------------------------------------------
 const std::vector<CvGame::SettlePlanArrow>& CvGame::GetSettlePlanArrows() const
 {
 	return m_aSettlePlanArrows;
@@ -12896,10 +12943,10 @@ void CvGame::PopulateDigSite(CvPlot& kPlot, EraTypes eEra, GreatWorkArtifactClas
 }
 
 //	--------------------------------------------------------------------------------
-/// An antiquity site placed after the world's sites (Japan's bonus sites, CvCity::SpawnResource, when someone already
-/// had Archaeology before Japan reached Education): an artifact rolled as SpawnArchaeologySitesHistorically rolls a
-/// made-up one, from an era before the highest any civ has reached. Before the world's sites are placed nothing is
-/// needed here: SpawnArchaeologySitesHistorically fills every site already on the map.
+/// An antiquity site placed after the world's sites (Japan's bonus site from a city's first University,
+/// CvCity::SpawnResource; Japan's Education has usually placed the world's sites by then): an artifact rolled as
+/// SpawnArchaeologySitesHistorically rolls a made-up one, from an era before the highest any civ has reached. Before
+/// the world's sites are placed nothing is needed here: SpawnArchaeologySitesHistorically fills every site on the map.
 void CvGame::PopulateLateDigSite(CvPlot& kPlot)
 {
 	if (kPlot.GetArchaeologicalRecord().m_eArtifactType != NO_GREAT_WORK_ARTIFACT_CLASS)
@@ -13147,8 +13194,8 @@ void CvGame::SpawnArchaeologySitesHistorically()
 				}
 
 				// Snowve: not counted toward the world's sites. The only sites on the map before now are Japan's bonus
-				// ones (one per city at Education, CvCity::SpawnResource), which are extra; counted, they would take
-				// that many from everyone else, Japan's Education usually coming first.
+				// ones (a city's first University, CvCity::SpawnResource), which are extra; counted, they would take
+				// that many from everyone else.
 			}
 
 			historicalDigSites[i] = pPlot->GetArchaeologicalRecord();

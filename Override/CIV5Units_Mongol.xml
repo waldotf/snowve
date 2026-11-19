@@ -115,7 +115,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_STREAMER_PANEL_OPTION_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Streamer Panel[ENDCOLOR][NEWLINE]Show the panel at the bottom of the screen with your policy branches and pick counts and your religion's beliefs. The setting is saved on this computer.
+			[COLOR_POSITIVE_TEXT]Streamer Panel[ENDCOLOR][NEWLINE]Show your policy branches, pick counts and beliefs at the bottom of the screen.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION"> 
@@ -125,7 +125,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Timer Speed Button[ENDCOLOR][NEWLINE]Show the turn timer speed (1x, 1.5x, 2x...) in the middle of the turn timer circle. The host clicks it to speed the timer up. The setting is saved on this computer.
+			[COLOR_POSITIVE_TEXT]Timer Speed Button[ENDCOLOR][NEWLINE]Show the turn timer speed (1x, 1.5x, 2x...) in the timer circle. The host clicks it to speed the timer up.
 		</Text>
 	</Row>
 	<!-- High Contrast Civ Colors (UI/SnowveCivColors.lua, CvGame::SetHighContrastCivColors): this player's screen only. -->
@@ -136,7 +136,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HIGH_CONTRAST_OPTION_TT">
 		<Text>
-			[COLOR_POSITIVE_TEXT]High Contrast Civ Colors[ENDCOLOR][NEWLINE]Show the first six civs in six high-contrast colors (England's, Russia's, Greece's, Jerusalem's, Arabia's and Babylon's) instead of their own. Everyone who turns it on sees the same colors; other players' screens don't change. The setting is saved on this computer.
+			[COLOR_POSITIVE_TEXT]High Contrast Civ Colors[ENDCOLOR][NEWLINE]Show the first six civs in England's, Russia's, Greece's, Jerusalem's, Arabia's and Babylon's colors. Everyone who turns it on sees the same colors.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION">
@@ -156,7 +156,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Notification Click Guard[ENDCOLOR][NEWLINE]Block clicks on the map along the right edge of the screen, where the notifications are, so a click that misses a notification does not move or order a unit. The setting is saved on this computer.
+			[COLOR_POSITIVE_TEXT]Notification Click Guard[ENDCOLOR][NEWLINE]Block map clicks along the right edge of the screen, so a click that misses a notification doesn't order a unit.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_TITLE"> 
@@ -176,7 +176,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_BUTTON_TT">
 		<Text>
-			[COLOR_POSITIVE_TEXT]Reload from Autosave[ENDCOLOR][NEWLINE]Takes everyone back to the lobby and reloads the game from your newest AutoSave_Post_ save, as a manual reload would. Host only; asks to confirm first.
+			[COLOR_POSITIVE_TEXT]Reload from Autosave[ENDCOLOR][NEWLINE]Take everyone back to the lobby and reload your newest AutoSave_Post_ save.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_TITLE">
@@ -782,7 +782,12 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SPOTS_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press {1_Key} on a tile to mark a city spot.
+			[COLOR_POSITIVE_TEXT]City spots set[ENDCOLOR][NEWLINE]City spots this player marked. Press {1_Key} on a tile to mark a city spot.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_FOR_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]City spots for this player[ENDCOLOR][NEWLINE]City spots marked for this player, whoever set them. Press {1_Key} again on a city spot within 5 seconds to mark it for the next teammate.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_ARROWS_TT"> 
@@ -810,9 +815,44 @@
 			Player Indicators panel
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_OPTION"> 
+		<Text>
+			Chump Check
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_OPTION_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]Chump Check[ENDCOLOR][NEWLINE]Ask before founding a city on a tile with no city spot marked.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_TITLE"> 
+		<Text>
+			Chump Check
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_TEXT"> 
+		<Text>
+			No city spot is marked on this tile. Found a city here anyway?
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_NEAREST"> 
+		<Text>
+			The nearest city spot is {1_Num} {1_Num: plural 1?tile; other?tiles;} away.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_YES"> 
+		<Text>
+			Found City
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_NO"> 
+		<Text>
+			Cancel
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the top-left panel with each teammate's city spots and arrows. Press the Player Indicator key (G by default) on a tile to mark a city spot, or hold and drag to draw an arrow.
+			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show each teammate's city spots and arrows. Press the Player Indicator key (G by default) on a tile to mark a city spot, or hold and drag to draw an arrow.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
@@ -146032,7 +146072,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1901 - 1975 AD</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_DESC">
-		<Text>+3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed. Reaching Education places the world's Antiquity Sites and a bonus Antiquity Site in each of your cities.</Text>
+		<Text>+3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed. Reaching Education places the world's Antiquity Sites. The first time a city completes a University, an Antiquity Site appears near it.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_SHORT_DESC">
 		<Text>Bunkazai</Text>

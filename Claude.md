@@ -99,6 +99,9 @@ that never appear:
 - **No city-states** on the map: no first-contact gifts, quests, influence, or city-state wars.
 - **No ancient ruins** (goody huts).
 - **The map is revealed from the start**: exploring reveals nothing new (tiles, natural wonders, other civs).
+  `UI/RevealOptions.lua` does it on `SequenceGameInitComplete` with `Plot:SetRevealed`, which only queues each
+  plot's fog redraw; Lua that reveals plots must end with `Map.UpdateDeferredFog()`, or the tiles stay black until
+  a unit is selected (`CvGame::selectUnit` is the only other flush at game start).
 - **Barbarians only through Han**: the Border Tribe improvement turns into a barbarian camp
   (`IsBecomesBarbarianCamp`), so barbarian units and camps exist only in games with Han. Handle them when a rule
   touches combat or camps (Reset Turn blocks after a barbarian kill or camp clear).
@@ -459,9 +462,12 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   player, at most 6 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; the DLL drops longer ones). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
   elsewhere it steps the mark cycle.
 - Player Indicators panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), a header row (title, then
-  column icons from `UI/Art/SnowvePanelIcons.dds`, 128x32: city spot at 0,0, arrow at 32,0, eye at 64,0, X at 96,0) and one
-  row per player of the team (you first, then living teammates, then anyone else who still has marks or arrows)
-  with a city spot count, an arrow count, an X button that clears all of
+  column icons from `UI/Art/SnowvePanelIcons.dds`, 256x32: city spot at 0,0, arrow at 32,0, eye at 64,0, X at 96,0,
+  city spot for a player (the hex with a person) at 128,0) and one
+  row per player of the team (you first, then living teammates, then anyone else who still has marks or arrows,
+  or marks targeting them)
+  with a count of city spots they set, a count of city spots marked for them (the mark's target, whoever set it,
+  `CountMarksFor`), an arrow count, an X button that clears all of
   that player's marks for the team (op 2), and an eye that hides that player's marks and arrows on your own
   screen only (`tHiddenSetters`; nothing sent, not saved). The eye and X are drawn white with a dark outline and
   tinted from Lua with `SetColor`: eye white shown, grey hidden; X grey (and disabled) with nothing to clear. G treats a hidden mark or arrow end as an empty tile. Rows are built once per player and only hidden, never
@@ -498,6 +504,25 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   `ChangeParent`s `SpotPanel` into the `SnowvePanels` container that `UI/InGame.xml` declares right after
   WorldView: over the HUD panels, under popups and the top bar. The container is declared after this context,
   so the lookup runs on first use (RefreshPanel, SequenceGameInitComplete), not while the file loads.
+
+## Chump Check (UI/SnowveChumpCheck.*, CvGame::handleAction)
+
+A per-player checkbox in the map options panel (`UI/MiniMapPanel.*`, saved as `bEnabledChumpCheck` in `SnowveData`,
+off unless ticked): asks before founding a city on a tile with none of the team's city spot marks (any setter, any
+target; marks hidden with the Player Indicators eye count too). The question says how far the nearest mark is.
+
+- **Caught in the DLL, not the UI**, so B, a rebound key and the button of either unit panel all go through it:
+  `CvGame::handleAction`'s `MISSION_FOUND` branch (where the base game already asks before founding on an antiquity
+  site) holds the order while `s_bChumpCheck` is on and `IsSettlePlanMarkAt(getActiveTeam(), plot)` is false, and
+  calls `GameEvents.SnowveChumpCheck( iAction, iX, iY )` (`LuaSupport::CallHook`). handleAction runs only for this
+  player's own input, before anything is sent, so the flag is a plain static (`CvGame::SetChumpCheck`, Lua
+  `Game.SetChumpCheck`; cleared in `uninit`), never saved or sent, and can differ between clients.
+- `UI/SnowveChumpCheck` (loaded from `UI/InGame.xml` after SnowveReload) sets the flag on load and on
+  `LuaEvents.SnowveChumpCheckToggled`, and shows the modal question. Yes (or Enter) turns the flag off for one
+  `Game.HandleAction( iAction )`, so the order goes through unchecked and then gets the antiquity site question if it
+  applies; No, Esc or `ActivePlayerTurnEnd` drops it.
+- Texts `TXT_KEY_SNOWVE_CHUMP_CHECK_*` in `Override/CIV5Units_Mongol.xml`. Needs a DLL rebuild; with an older DLL
+  (no `Game.SetChumpCheck`) the checkbox does nothing.
 
 ## Reset Turn button (CvTurnReset.cpp, UI/MiniMapPanel.lua)
 

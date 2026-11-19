@@ -6,6 +6,7 @@ include("snowveutilities.lua")
 
 local bRevealSides = Game.IsOption("GAMEOPTION_REVEAL_SIDES")
 resCount = {}
+featCount = {}	-- tiles of each feature with no resource (forests a Lumbermill can go on), for UI/SnowveMapInfo.lua
 
 function MapReveals()
 	iMaxX = Map.GetWidth()
@@ -23,10 +24,18 @@ function MapReveals()
 					if ( pPlot:GetTerrainType() ~= TerrainTypes.TERRAIN_SNOW and resourceID ~= -1 ) then
 						resCount[resourceID] = ( resCount[resourceID] or 0 ) + 1
 					end
+					local featureID = pPlot:GetFeatureType()
+					if ( pPlot:GetTerrainType() ~= TerrainTypes.TERRAIN_SNOW and resourceID == -1 and featureID ~= -1 ) then
+						featCount[featureID] = ( featCount[featureID] or 0 ) + 1
+					end
 				end
 			end
 		end
 	end
+	-- SetRevealed only queues each plot's fog redraw (CvPlot::updateFog(true) -> CvMap::m_vDeferredFogPlots), and
+	-- nothing flushes that queue until a unit is selected (CvGame::selectUnit). Without this, whatever the game had
+	-- not drawn yet stayed black (resource icons over unlit hexes) until the player clicked a unit. Drawing only.
+	Map.UpdateDeferredFog()
 end
 
 -- SequenceGameInitComplete fires on every load, and on a rejoin or resync only the machine that
@@ -63,6 +72,12 @@ function OnRevealCountsRequest(info)
 	for resourceID, count in pairs(resCount) do
 		if count >=2 then
 			info.resources[resourceID] = math.floor(count / 2)
+		end
+	end
+	info.features = {}
+	for featureID, count in pairs(featCount) do
+		if count >=2 then
+			info.features[featureID] = math.floor(count / 2)
 		end
 	end
 end

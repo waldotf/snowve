@@ -323328,9 +323328,9 @@ Fruitstrike
 		</Row>
 	</Trait_ImprovementYieldChanges>
 
-	<!-- Japan: a bonus antiquity site in each city on reaching Education (UI/Civilizations/modern_japan.lua gives this
-	     building to every city then, as india.lua and mongolia.lua do at Chivalry; ResourceSpawn places the site,
-	     CvCity::SpawnResource). Not counted toward the world's sites (CvGame::SpawnArchaeologySitesHistorically). -->
+	<!-- Japan: a bonus antiquity site the first time a city completes a University (UI/Civilizations/modern_japan.lua
+	     gives this building to the city on CityConstructed; ResourceSpawn places the site, CvCity::SpawnResource, and
+	     CvGame::PopulateLateDigSite fills it once the world's sites are placed). Not counted toward the world's sites. -->
 	<BuildingClasses>
 		<Row>
 			<ID>297</ID>

@@ -64,8 +64,10 @@ function SnowveReload_GetPending()
 	return { Role = iRole, Token = g_SnowveReloadData.GetValue( "ReloadToken" ), Internet = g_SnowveReloadData.GetValue( "ReloadInternet" ) == 1 };
 end
 
--- In game: may the active player reload? The host of a network game (not hot seat, not a dedicated server)
+-- In game: may the active player reload? The host of a network game (not hot seat, not a dedicated server, which is
+-- what Pitboss runs on). Not Game.IsOption( "GAMEOPTION_PITBOSS" ): a lobby that never set it reads the GameOptions
+-- default, which is true in Snowve's database, so that was true in every game and hid the button.
 function SnowveReload_IsAvailable()
 	return Game ~= nil and Game.IsNetworkMultiPlayer() and not PreGame.IsHotSeatGame() and Matchmaking.IsHost()
-		and not Network.IsDedicatedServer() and not Game.IsOption( "GAMEOPTION_PITBOSS" );
+		and not Network.IsDedicatedServer();
 end
