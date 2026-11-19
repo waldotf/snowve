@@ -13,7 +13,7 @@
 - Wales – Saethwyr costs 135 Production, the same as the Crossbowman (was 155).
 - Wales moves from S tier to A tier in the lobby's tier list.
 - Call of Duty – the 360 No-scoper has its own unit flag on the map (a crossbow inside a circular arrow) instead of the Crossbowman's.
-- Lobby tier list: Papal States F → S, Texas B → A, Aztecs A → B, R'lyeh B → C, Ukraine and Golden Horde D → C, Skyrim C → D, Hormuz D → F.
+- Lobby tier list: Papal States F → S, Texas B → A, Aztecs A → B, R'lyeh B → C, Ukraine and Golden Horde D → C, Skyrim C → D, Hormuz D → F, Lithuania F → A.
 - Normandy – the Pedite's tooltip and Civilopedia text describe the Pedite (Shock I, Foraging, 100% faster experience, builds the Motte and Bailey) instead of the Roman Legion.
 - Unique Warriors (Jaguar, Maori Warrior, Nelayan, Shona) become obsolete with Steel (was Metal Casting).
 - R'lyeh – the Shoggoth no longer becomes obsolete (was with Gunpowder).
