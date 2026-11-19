@@ -288326,8 +288326,8 @@
 			<Type>UNIT_PEDITE</Type> 
 			<Description>TXT_KEY_UNIT_PEDITE</Description> 
 			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_LEGION_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_UNIT_ROMAN_LEGION_STRATEGY</Strategy> 
-			<Help>TXT_KEY_UNIT_HELP_ROMAN_LEGION</Help> 
+			<Strategy>TXT_KEY_UNIT_PEDITE_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_HELP_PEDITE</Help> 
 			<Combat>14</Combat> 
 			<Cost>80</Cost> 
 			<FaithCost>213</FaithCost> 

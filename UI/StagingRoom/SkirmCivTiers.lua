@@ -26,11 +26,12 @@ M.S = {
 	"Atlantis",
 	"Minecraft",
 	"Bingus Empire",
-	"Soviet Union"
+	"Soviet Union",
+	"Papal States"
 }
 
 M.A = {
-    "America", "Ayyubids", "Aztecs",
+    "America", "Ayyubids",
     "Cuba",
 	"Nebraska",
 	"Afghanistan",
@@ -57,7 +58,8 @@ M.A = {
 	"Call of Duty",
 	"Sim City",
 	"Argentina",
-	"Wales"
+	"Wales",
+	"Texas"
 }
 
 M.B = {
@@ -77,19 +79,18 @@ M.B = {
     "Hungary",
 	"Qin",
 	"Netherlands",
-	"Texas",
 	"Songhai",
 	"Colombia",
 	"Triumvirate",
 	"Paraguay",
 	"Olmec",
 	"Oregon",
-	"R'lyeh",
 	"Wallachia",
 	"Assassin's Creed",
     "Iroquois",
     "Normandy",
-    "Zimbabwe"
+    "Zimbabwe",
+	"Aztecs"
 }
 
 M.C = {
@@ -112,31 +113,31 @@ M.C = {
     "Spain", "Switzerland",
     "Venice",
 	"Morocco",
-	"Skyrim"
+	"R'lyeh",
+	"Ukraine",
+	"Golden Horde"
 }
 
 M.D = {
     "Australia",
     "Greenland",
 	"Armenia",
-	"Hormuz",
 	"Bavaria",
 	"Aksum",
 	"Sumeria",
 	"Vandals",
 	"Shoshone",
 	"Italy",
-	"Golden Horde",
     "Hittites",
     "Inca",
     "Japan",
 	"Palmyra",
 	"Ethiopia",
 	"Tibet",
-	"Ukraine",
 	"Washington",
 	"United Kingdom",
-	"North Korea"
+	"North Korea",
+	"Skyrim"
 }
 
 M.F = {
@@ -150,10 +151,10 @@ M.F = {
     "Lithuania",
     "Scotland",
     "Mysore",
-    "Papal States",
     "Sweden",
 	--"Vietnam", "Barbarians",
-    "Turkey"
+    "Turkey",
+	"Hormuz"
 }
 
 -- Civilization of each name in the tier lists. The names there are only
