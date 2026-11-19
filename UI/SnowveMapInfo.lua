@@ -14,6 +14,21 @@ local function isLuxury(resourceID)
 end
 
 local pantheonRes = {}
+-- Features a pantheon's improvement can go on without a resource (Improvement_ValidFeatures): Spirit Trees' Lumbermills
+-- on every forest, not only Hardwood. Their tiles with no resource count too (UI/RevealOptions.lua's info.features).
+local pantheonFeat = {}
+
+for belief in GameInfo.Beliefs("Pantheon = 1") do
+	local beliefFeatures = {}
+	for row in GameInfo.Belief_ImprovementYieldChanges{ BeliefType = belief.Type } do
+		for vf in GameInfo.Improvement_ValidFeatures{ ImprovementType = row.ImprovementType } do
+			beliefFeatures[GameInfo.Features[vf.FeatureType].ID] = true
+		end
+	end
+	if (next(beliefFeatures)) then
+		pantheonFeat[belief.Type] = beliefFeatures
+	end
+end
 
 for belief in GameInfo.Beliefs("Pantheon = 1") do
 	local beliefResources = {}
@@ -196,6 +211,9 @@ local function GetPantheonLines(counts)
 				topID, topCount = resourceID, count
 			end
 		end
+		for featureID in pairs(pantheonFeat[belief.Type] or {}) do
+			total = total + ((counts.features or {})[featureID] or 0)
+		end
 		if total > 0 then
 			local name = Locale.ConvertTextKey(belief.ShortDescription)
 			table.insert(entries, { name = name, total = total, topID = topID })
@@ -207,7 +225,7 @@ local function GetPantheonLines(counts)
 
 	local lines = {}
 	for _, entry in ipairs(entries) do
-		local icon = GameInfo.Resources[entry.topID].IconString .. " "
+		local icon = entry.topID ~= nil and (GameInfo.Resources[entry.topID].IconString .. " ") or ""
 		table.insert(lines, { icon .. entry.name, tostring(entry.total) })
 	end
 	return lines
