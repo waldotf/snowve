@@ -30,7 +30,23 @@ branches mid-session before, so re-check after anything that could have moved it
 
 The implementation of features can be split between the XML, lua, and C++. In general, when a feature can be implemented in XML, prefer this approach.
 
-The main XML files to use as a reference for the current implementations are `Override\CIV5Units.xml` and `Override\CIV5Units_Mongol.xml`. The last definition in these files are the final override and what will actually take effect.
+Game data is in `Override\`, and each table lives in exactly one file there (split out of one big `CIV5Units.xml` on 2026-11-19; the names are base-game file names the game already loads, so never invent new ones):
+
+- `CIV5Buildings.xml`: Buildings, Building_*, BuildingClasses
+- `CIV5Units.xml`: Units, Unit_*, UnitClasses, UnitPromotions_*, MovementRates, MultiUnitFormations, and every small table not listed below (GameOptions, Handicaps, GameSpeeds, Specialists, Projects, ...)
+- `CIV5Civilizations.xml`: Civilizations, Civilization_*, MinorCivilizations
+- `CIV5Traits.xml`: Traits, Trait_*
+- `CIV5LeaderTables.xml`: Leaders, Leader_*, Diplomacy_*
+- `CIV5Policies.xml`: Policies, Policy_*, PolicyBranchTypes
+- `CIV5Beliefs.xml`: Beliefs, Belief_*, Religions
+- `CIV5Technologies.xml`: Technologies, Technology_*, Eras
+- `CIV5Improvements.xml`: Improvements, Build_*/BuildFeatures, Routes, Features, Terrains, Resources and their child tables
+- `GlobalDefines.xml`: Defines, PostDefines, AI strategy tables
+- `CIV5ArtStyleTypes.xml`: ArtDefine_*, IconTextureAtlases, IconFont*, Audio_*, Colors, PlayerColors, animation tables
+- `CIV5Concepts.xml`: Civilopedia concepts
+- `CIV5Units_Mongol.xml`: text; `CIV5Controls.xml`: UnitPromotions and the Builds/Missions/Commands/Controls tables
+
+Each file carries the `<Table>` definitions of its own tables. Add rows to the file that already holds the table, never a second file: the order of rows across files decides auto-numbered IDs and which definition wins (`tests/verify_xml.py` warns on a table written from two files). The last definition of a row is the one that takes effect.
 
 If a change is made, please update the documentation of the feature in the CIV5Units_Mongol.
 
@@ -191,7 +207,7 @@ the loading screen and the Civilopedia. Write such columns out (`<ShowInPedia>tr
 
 Before assuming a one-off triggered effect (grant a free unit, change a building count, etc, tied to a specific belief/policy/event) needs a C++ change, check UI/prophetreplace.lua first. The DLL already fires a good number of Lua hooks via LuaSupport::CallHook (search CvReligionClasses.cpp, CvPlayer.cpp etc for CallHook calls to see what is available - ReligionFounded, PantheonFounded, ReligionEnhanced, ReformationAdded, PlayerAdoptPolicy, CityConstructed, and more), and this mod already has a live, loaded Lua file (UI/prophetreplace.lua) full of GameEvents.<HookName>.Add(function) listeners implementing exactly this kind of thing (e.g. Piety_AddHolyCityFoodOnFound listens to GameEvents.ReligionFounded). Adding a new function + GameEvents.<HookName>.Add(...) call to this file requires no DLL rebuild and takes effect immediately.
 
-Useful proven patterns already in this file: GameInfoTypes["SOME_TYPE"] resolves any Type string (BUILDING_/POLICY_/BELIEF_/UNIT_/etc, from any DB table) to its integer ID. player:InitUnit(unitTypeID, x, y) spawns a free unit. Never call InitUnit (or change units at all) from an `Events.*` UI event such as SerialEventUnitCreated: those run on each client's UI thread and desync multiplayer. To give a civ its own version of a unit however it is created, add a row to Civilization_UnitTypeSwaps (Override/CIV5Units.xml, read by CvPlayer::GetSwappedUnitType in the DLL). player:Cities() iterates a player's cities; city:IsHolyCityAnyReligion() finds the Holy City. Game.GetHolyCityForReligion(eReligion, ePlayer) is also exposed from CvLuaGame.cpp as an alternative way to get the Holy City directly.
+Useful proven patterns already in this file: GameInfoTypes["SOME_TYPE"] resolves any Type string (BUILDING_/POLICY_/BELIEF_/UNIT_/etc, from any DB table) to its integer ID. player:InitUnit(unitTypeID, x, y) spawns a free unit. Never call InitUnit (or change units at all) from an `Events.*` UI event such as SerialEventUnitCreated: those run on each client's UI thread and desync multiplayer. To give a civ its own version of a unit however it is created, add a row to Civilization_UnitTypeSwaps (Override/CIV5Civilizations.xml, read by CvPlayer::GetSwappedUnitType in the DLL). player:Cities() iterates a player's cities; city:IsHolyCityAnyReligion() finds the Holy City. Game.GetHolyCityForReligion(eReligion, ePlayer) is also exposed from CvLuaGame.cpp as an alternative way to get the Holy City directly.
 
 This file uses CRLF line endings like the XML files - edit it the same byte-exact, CRLF-preserving way (see the XML editing note above), and there is no local Lua interpreter in the cloud sandbox to syntax-check with (apt/pip installs for a lua5.1 interpreter are blocked by the sandbox's egress allowlist) - verify new code by closely mirroring an existing, already-working function's structure/style rather than by execution, and do a manual balanced block-keyword check (function/if/for/while/do vs end counts, paren/bracket counts) before considering it done.
 
@@ -366,8 +382,8 @@ Layout, naming rules and the upstream update steps: `Maps/README.md`.
 
 ## Don't panic at `git diff` through the Cowork Linux mount
 
-`git diff` from the Linux mount reports whole-file rewrites (e.g. `Override/CIV5Units.xml`
-showing ~316k insertions and ~316k deletions for a 50-line change). This is NOT corruption.
+`git diff` from the Linux mount reports whole-file rewrites (e.g. `Override/CIV5Buildings.xml`
+showing ~64k insertions and ~64k deletions for a 50-line change). This is NOT corruption.
 The working tree was checked out by Windows git with `core.autocrlf=true`, so the files on
 disk are CRLF while the committed blobs are LF; the Linux-side git has `core.autocrlf` unset
 and sees every line as changed.
@@ -644,7 +660,7 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
 
 Every trade route lasts a set number of turns whatever its length, by the sender's era when it is sent
 (`GetCurrentEra`, read once, so the route keeps it after an era change): the `TRADE_ROUTE_DURATION_QUICK_<era Type>`
-define (`Override/CIV5Units.xml`; 25/21/17/13/10/8/8/8 from Ancient to Future), falling back to
+define (`Override/GlobalDefines.xml`; 25/21/17/13/10/8/8/8 from Ancient to Future), falling back to
 `TRADE_ROUTE_DURATION_QUICK` (25), on Quick; other speeds scaled by CulturePercent against Quick's
 (`CvGlobals::getTradeRouteDurationQuickForEra`). `GetTradeRoutesToYou`'s TurnsLeft had the stock sign bug (negative,
 so the screen left it blank); it now matches `GetTradeRoutes`. New routes get

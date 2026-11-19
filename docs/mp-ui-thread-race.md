@@ -70,7 +70,7 @@ This is the one I'd test first: one late-game teamer on this build. Late teamers
 
 ### A. Skip UI-thread hook queries while the core runs (commit 3, off by default)
 
-GlobalDefines `SNOWVE_UI_HOOK_GUARD` (Override/CIV5Units.xml), default `0`. When it is `1` and the UI thread makes a TestAll/TestAny/Accumulator call while the game core is executing, the Lua listeners are skipped. The call returns "no listeners", so the caller keeps its default answer. Plain `CallHook` events are unchanged.
+GlobalDefines `SNOWVE_UI_HOOK_GUARD` (Override/GlobalDefines.xml), default `0`. When it is `1` and the UI thread makes a TestAll/TestAny/Accumulator call while the game core is executing, the Lua listeners are skipped. The call returns "no listeners", so the caller keeps its default answer. Plain `CallHook` events are unchanged.
 
 - It can't deadlock, because nothing new waits on anything.
 - Downside: a UI screen can briefly show an option a listener would hide, for example a unit in the production list or a mission button. Real orders are checked again on the game core thread, so nothing desyncs, but a click may do nothing.

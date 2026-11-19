@@ -81,7 +81,7 @@ sometimes another slot's.
 ## Which version and which build
 
 The release is `snowve@<SNOWVE_VERSION>`, read from the `SNOWVE_VERSION` define in
-`Override/CIV5Units.xml` when the game database loads (`CvDllDatabaseUtility::LoadGlobalDefines`), so a
+`Override/GlobalDefines.xml` when the game database loads (`CvDllDatabaseUtility::LoadGlobalDefines`), so a
 version bump is an XML edit. Anything sent before that -- a crash on the main menu or loading screen --
 falls back to `CIV5_XP2_DLL_VERSION`, and the `version_source` tag (`xml` / `dll`) says which. Releases
 used to be named `snowve-dll@<CIV5_XP2_DLL_VERSION>`; older events stay under that name.

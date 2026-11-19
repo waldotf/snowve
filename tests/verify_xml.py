@@ -843,6 +843,41 @@ def check_skin_files(files, ctx, root=None):
     return issues
 
 
+def check_table_in_one_file(files, ctx):
+    """Each table's rows live in exactly one Override/ file (CIV5Units.xml was split that way
+    on 2026-11-19). Rows for one table in two files depend on the order the game reads the
+    files for their auto-numbered IDs and for which definition wins, so add rows to the file
+    that already holds the table. Empty blocks are ignored."""
+    issues = []
+    loaded = sorted(p for p in ctx.roots if os.sep + "Override" + os.sep in os.path.abspath(p))
+    owners = defaultdict(list)   # table -> [(path, block)]
+    for path in loaded:
+        root = ctx.roots.get(path)
+        if root is None or local_tag(root) != "GameData":
+            continue
+        for block in root:
+            if not isinstance(block.tag, str) or local_tag(block) == "Table":
+                continue
+            if any(isinstance(c.tag, str) for c in block):
+                owners[local_tag(block)].append((path, block))
+    target = set(os.path.abspath(f) for f in files)
+    for table_name, blocks in owners.items():
+        paths = []
+        for path, _ in blocks:
+            if path not in paths:
+                paths.append(path)
+        if len(paths) < 2:
+            continue
+        for path, block in blocks:
+            if os.path.abspath(path) in target:
+                others = ", ".join(os.path.relpath(p, REPO_ROOT) for p in paths if p != path)
+                issues.append(Issue(
+                    "WARN", path, line_of(block),
+                    "<%s> rows are also in %s -- keep each table in one Override/ file"
+                    % (table_name, others)))
+    return issues
+
+
 CHECKS = [
     check_well_formed,
     check_row_nesting,
@@ -853,6 +888,7 @@ CHECKS = [
     check_unknown_columns,
     check_line_endings,
     check_duplicate_ids,
+    check_table_in_one_file,
     check_omitted_true_booleans,
     check_draft_civs,
     check_skin_files,

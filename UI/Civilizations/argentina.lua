@@ -1,1 +1,1 @@
--- Argentina's Worker swap is the Civilization_UnitTypeSwaps table (Override/CIV5Units.xml), done in the DLL.
+-- Argentina's Worker swap is the Civilization_UnitTypeSwaps table (Override/CIV5Civilizations.xml), done in the DLL.

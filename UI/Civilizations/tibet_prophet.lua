@@ -15,7 +15,7 @@ include("snowveutilities.lua")
 -- BUILDING_TIBET_DALAI_LAMA_CITY (no effect) as the mark. Both buildings are NeverCapture, so a city
 -- taken and retaken loses the mark (Lekmod keeps it; not worth the bookkeeping).
 --
--- The Dalai Lama replacing the Great Prophet is the Civilization_UnitTypeSwaps table (Override/CIV5Units.xml), done in the DLL.
+-- The Dalai Lama replacing the Great Prophet is the Civilization_UnitTypeSwaps table (Override/CIV5Civilizations.xml), done in the DLL.
 local iCiv = GameInfoTypes["CIVILIZATION_TIBET"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 

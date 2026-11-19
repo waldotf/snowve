@@ -1,5 +1,5 @@
 -- Free Mind (Freedom tier 1), 2026-11 rework.
--- The policy tables give the Science, Gold, Production, Faith and Happiness parts (CIV5Units.xml).
+-- The policy tables give the Science, Gold, Production, Faith and Happiness parts (CIV5Policies.xml).
 -- They can't give Culture % or unit XP from a building, so this file keeps hidden dummy buildings in step:
 --   +10% Culture in the National Epic city and in the Hermitage city
 --   +15 XP for units trained in the Heroic Epic city

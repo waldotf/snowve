@@ -307,7 +307,7 @@ GameEvents.PlayerDoTurn.Add(HooverHammerSwitch)
 function FourYearPlanBuildingConstructed(playerId, cityId)
 	local player = Players[playerId]
 	local fourYearPlanID = GameInfoTypes["POLICY_FOUR_YEAR_PLAN"]
-	-- the policy row is commented out in CIV5Units.xml, so the ID can be nil
+	-- the policy row is commented out in CIV5Policies.xml, so the ID can be nil
 	if fourYearPlanID and player:HasPolicy(fourYearPlanID) then
 		local city = player:GetCityByID(cityId)
 		local numBuildings = city:GetNumBuilding(GameInfoTypes["BUILDING_FOUR_YEAR_PLAN_GOLD"])

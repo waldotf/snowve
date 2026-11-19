@@ -404,7 +404,7 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 //	--------------------------------------------------------------------------------
 /// Snowve: how many turns a trade route eOriginPlayer sends now lasts. The length on Quick speed depends on the
 /// sender's current era (CvGlobals::getTradeRouteDurationQuickForEra: TRADE_ROUTE_DURATION_QUICK_<era> in
-/// Override/CIV5Units.xml Defines, else TRADE_ROUTE_DURATION_QUICK); other speeds scale it by their CulturePercent
+/// Override/GlobalDefines.xml Defines, else TRADE_ROUTE_DURATION_QUICK); other speeds scale it by their CulturePercent
 /// against Quick's (as the base game's 30-turn target scaled), rounded.
 int CvGameTrade::GetTradeRouteDurationTurns(PlayerTypes eOriginPlayer)
 {
