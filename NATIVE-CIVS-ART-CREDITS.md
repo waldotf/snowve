@@ -22,7 +22,7 @@ Civilization, unit and building icons and the Middle-earth map from [Middle Eart
 Rohirrim model and textures from [Rohan Units](https://forums.civfanatics.com/resources/rohan-units.22124/) by Chuggi, converted from Civilization IV and rigged to the Civilization V Knight skeleton. [Conversion notes](tools/civart/lotr/rohirrim/README.md)
 # Gondor and Mordor
 
-Civilization and Ithilien Ranger icons, the Middle-earth map and the Gondor Spearman, Gondor Archer, Orc Swordsman and Nazgul models from [Middle Earth Civilizations](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang and contributors (see `MEC Special Thanks.pdf`). [Source notes](tools/civart/lotr/SOURCES.md)
+Civilization icons, the Middle-earth map and the Gondor Spearman, Gondor Archer, Orc Swordsman and Nazgul models from [Middle Earth Civilizations](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang and contributors (see `MEC Special Thanks.pdf`). [Source notes](tools/civart/lotr/SOURCES.md)
 # Isengard
 
 Civilization art, models and English flavor text from [Middle Earth Civilizations v9](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang. MEC credits Nomad or What for the Orc models and New Line Cinema for imagery from the films. See the [MEC Special Thanks PDF](tools/civart/lotr/mec/MEC%20Special%20Thanks.pdf) and the [Isengard source and asset notes](tools/civart/lotr/SOURCES.md#isengard).
@@ -31,4 +31,4 @@ MEC's acknowledgments also name J. R. R. Tolkien, seZereth, S3rgeous, Civitar, D
 
 # LotR civs: painted art
 
-Leader screens, Dawn of Man images and leader icons of Rohan, Gondor, Mordor and Isengard, and the Citadel Guard, Morannon Orc, Nazgûl and Uruk-hai icons, generated with Codex image generation for this mod (2026-11-19) in place of the Middle Earth Civilizations film stills. [Source notes](tools/civart/lotr/custom/SOURCES.md)
+Leader screens, Dawn of Man images and leader icons of Rohan, Gondor, Mordor and Isengard, and the Citadel Guard, Ithilien Ranger, Morannon Orc, Nazgûl and Uruk-hai icons, generated with Codex image generation for this mod (2026-11-19) in place of the Middle Earth Civilizations film stills. [Source notes](tools/civart/lotr/custom/SOURCES.md)

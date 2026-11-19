@@ -45,7 +45,7 @@ Gondor uses the England soundtrack and Mordor uses Mongolia's.
 
 **Update:** the 8x8 MEC icon and alpha sheets are no longer shipped. `tools/civart/slim_fantasy_art.py`
 repacks the cells the mod uses into `LOTR_ICON_ATLAS` (`LotRIconAtlas_*.dds`, 4x2: 0 Rohan, 1 Gondor,
-2 Mordor, 3 Isengard emblem, 4 Rohirrim, 5 Mearas Stables, 6 Ithilien Ranger) and `LOTR_ALPHA_ATLAS`
+2 Mordor, 3 Isengard emblem, 4 Rohirrim, 5 Mearas Stables) and `LOTR_ALPHA_ATLAS`
 (`LotRAlphaAtlas_*.dds`, 2x2, the four emblems). Leader icons and the other unit icons are painted
 (`LOTR_ART_ATLAS`, see `custom/SOURCES.md`). The table below records the original MEC cells.
 

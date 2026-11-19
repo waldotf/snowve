@@ -5,7 +5,7 @@ Usage (from the repo root, Pillow needed):  python3 tools/civart/slim_fantasy_ar
 1. LotR: the Middle Earth Civilizations icon and alpha sheets are 8x8 grids for all MEC civs, of which
    the mod uses eight cells. They are repacked from the MEC originals in tools/civart/lotr/mec/Art into
    LOTR_ICON_ATLAS (4x2: 0 Rohan, 1 Gondor, 2 Mordor, 3 Isengard emblems, 4 Rohirrim, 5 Mearas
-   Stables, 6 Ithilien Ranger) and LOTR_ALPHA_ATLAS (2x2: the four emblems in the same order), written to
+   Stables; cells 6-7 empty) and LOTR_ALPHA_ATLAS (2x2: the four emblems in the same order), written to
    Mods/LotR as uncompressed BGRA like build_civ_art.py.
 2. Warhammer: the Workshop atlases are 8x8 (or 4x4) grids of which only cell 0 is used. Every
    WHEMPIRE_*/WHOGRE_* atlas file is cut down to that one cell (in place).
@@ -26,7 +26,7 @@ REPO = Path(__file__).resolve().parents[2]
 MEC = REPO / "tools/civart/lotr/mec/Art"
 LOTR = REPO / "Mods/LotR"
 
-ICON_CELLS = [0, 48, 24, 8, 2, 3, 51]   # MEC cell of each new cell index
+ICON_CELLS = [0, 48, 24, 8, 2, 3]   # MEC cell of each new cell index
 ALPHA_CELLS = [0, 48, 24, 8]
 ICON_SIZES = [256, 214, 128, 80, 64, 45, 32]
 ALPHA_SIZES = [256, 214, 128, 80, 64, 48, 45, 32, 24, 16]
@@ -70,6 +70,8 @@ def warhammer():
 def compress():
 	targets = list(LOTR.glob("LotR*_DoM.dds")) + list((REPO / "Mods/Lek Mod/Civilization Art").glob("LotR*/LotR*_Diplo.dds"))
 	for path in targets:
+		if path.read_bytes()[84:88] == b"DXT1":
+			continue  # already compressed; re-encoding would only lose quality
 		image = Image.open(path).convert("RGB")
 		image.save(path, pixel_format="DXT1")
 		print(path, "DXT1")
