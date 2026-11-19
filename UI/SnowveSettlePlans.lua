@@ -214,6 +214,17 @@ local function CountMarks( iPlayer )
 	return iCount;
 end
 
+-- City spots marked for iPlayer (the mark's target, the big civ symbol), whoever set them
+local function CountMarksFor( iPlayer )
+	local iCount = 0;
+	for _, tMark in pairs( tMarks ) do
+		if tMark.Target == iPlayer then
+			iCount = iCount + 1;
+		end
+	end
+	return iCount;
+end
+
 -- Puts a mark on the map or takes it off (the panel's eye); the mark itself is kept either way.
 local function SetMarkVisible( tMark, bVisible )
 	if tMark.Visible == bVisible then
@@ -520,8 +531,8 @@ local function MovePanelUp()
 	end
 end
 
--- You, then the living teammates (the G cycle order), then anyone else who still has marks or arrows, e.g. a teammate
--- who died.
+-- You, then the living teammates (the G cycle order), then anyone else who still has marks or arrows, or city spots
+-- marked for them, e.g. a teammate who died.
 local function GetPanelPlayers()
 	local tPlayers = GetCycleOrder();
 	local tListed = {};
@@ -531,9 +542,11 @@ local function GetPanelPlayers()
 	local tOthers = {};
 	for _, tList in ipairs( { tMarks, tArrows } ) do
 		for _, tItem in pairs( tList ) do
-			if not tListed[ tItem.Setter ] then
-				tListed[ tItem.Setter ] = true;
-				table.insert( tOthers, tItem.Setter );
+			for _, iPlayer in ipairs( { tItem.Setter, tItem.Target } ) do
+				if not tListed[ iPlayer ] then
+					tListed[ iPlayer ] = true;
+					table.insert( tOthers, iPlayer );
+				end
 			end
 		end
 	end
@@ -580,6 +593,7 @@ RefreshPanel = function()
 			tRow.Name:SetText( sName );
 		end
 		tRow.SpotCount:SetText( tostring( iSpots ) );
+		tRow.ForCount:SetText( tostring( CountMarksFor( iPlayer ) ) );
 		tRow.ArrowCount:SetText( tostring( iArrows ) );
 		tRow.ClearButton:SetDisabled( iSpots + iArrows == 0 );
 		tRow.ClearX:SetColor( iSpots + iArrows == 0 and EYE_HIDDEN_COLOR or EYE_SHOWN_COLOR );
@@ -785,6 +799,7 @@ ContextPtr:SetInputHandler( InputHandler );
 -- Texts that name the Player Indicator key: the panel's column icons and every mark's tooltip
 local function RefreshKeyTexts()
 	Controls.SpotsHeaderIcon:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SPOTS_TT", sMarkKeyText ) );
+	Controls.ForHeaderIcon:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_FOR_TT", sMarkKeyText ) );
 	Controls.ArrowsHeaderIcon:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_ARROWS_TT", sMarkKeyText ) );
 	for _, tMark in pairs( tMarks ) do
 		ShowMark( tMark.X, tMark.Y, tMark.Setter, tMark.Target );

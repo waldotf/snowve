@@ -459,9 +459,12 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   player, at most 6 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; the DLL drops longer ones). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
   elsewhere it steps the mark cycle.
 - Player Indicators panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), a header row (title, then
-  column icons from `UI/Art/SnowvePanelIcons.dds`, 128x32: city spot at 0,0, arrow at 32,0, eye at 64,0, X at 96,0) and one
-  row per player of the team (you first, then living teammates, then anyone else who still has marks or arrows)
-  with a city spot count, an arrow count, an X button that clears all of
+  column icons from `UI/Art/SnowvePanelIcons.dds`, 256x32: city spot at 0,0, arrow at 32,0, eye at 64,0, X at 96,0,
+  city spot for a player (the hex with a person) at 128,0) and one
+  row per player of the team (you first, then living teammates, then anyone else who still has marks or arrows,
+  or marks targeting them)
+  with a count of city spots they set, a count of city spots marked for them (the mark's target, whoever set it,
+  `CountMarksFor`), an arrow count, an X button that clears all of
   that player's marks for the team (op 2), and an eye that hides that player's marks and arrows on your own
   screen only (`tHiddenSetters`; nothing sent, not saved). The eye and X are drawn white with a dark outline and
   tinted from Lua with `SetColor`: eye white shown, grey hidden; X grey (and disabled) with nothing to clear. G treats a hidden mark or arrow end as an empty tile. Rows are built once per player and only hidden, never

@@ -782,7 +782,12 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SPOTS_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press {1_Key} on a tile to mark a city spot.
+			[COLOR_POSITIVE_TEXT]City spots set[ENDCOLOR][NEWLINE]City spots this player marked. Press {1_Key} on a tile to mark a city spot.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_FOR_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]City spots for this player[ENDCOLOR][NEWLINE]City spots marked for this player, whoever set them. Press {1_Key} again on a city spot within 5 seconds to mark it for the next teammate.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_ARROWS_TT"> 
