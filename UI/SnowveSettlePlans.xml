@@ -48,7 +48,9 @@
 	     Icons: UI/Art/SnowvePanelIcons.dds (256x32), city spot at 0,0, arrow at 32,0, eye at 64,0, X at 96,0 and
 	     city spot marked for a player (the city spot hex with a person) at 128,0, 24x24 each; the eye and X are drawn white with a dark outline so Lua can tint them (eye white: shown, grey: hidden;
 	     X white: something to clear, grey: nothing to clear). SpotPanel is moved at run
-	     time into InGame.xml's SnowvePanels container (MovePanelUp), so it draws over WorldView's panels. -->
+	     time into InGame.xml's SnowvePanels container (MovePanelUp), so it draws over WorldView's panels.
+	     Color="White,200": the background lets the map through a little, like the base game's tooltip grids; Color
+	     tints only the grid's own texture, so the text and icons stay opaque. -->
 	<Instance Name="SpotRowInstance" >
 		<Container ID="Row" Size="258,30" >
 			<Image ID="CivIconBG" Anchor="L,C" Size="32,32" Texture="CivIconBGSizes.dds" >
@@ -78,7 +80,7 @@
 		</Container>
 	</Instance>
 
-	<Grid ID="SpotPanel" Anchor="L,T" Offset="8,110" Size="274,64" Padding="0,0" Style="GridBlack8" ConsumeMouse="1" Hidden="1" >
+	<Grid ID="SpotPanel" Anchor="L,T" Offset="8,110" Size="274,64" Padding="0,0" Style="GridBlack8" Color="White,200" ConsumeMouse="1" Hidden="1" >
 		<Container Anchor="L,T" Offset="8,4" Size="258,24" >
 			<Label Anchor="L,C" Offset="2,0" String="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_TITLE" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
 			<Image ID="SpotsHeaderIcon" Anchor="R,C" Offset="108,0" Size="24,24" Texture="SnowvePanelIcons.dds" TextureOffset="0,0" />
