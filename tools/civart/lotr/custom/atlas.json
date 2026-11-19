@@ -1,0 +1,63 @@
+{
+	"out_dir": "Mods/LotR",
+	"colors": {
+		"icon": [
+			0.8,
+			0.8,
+			0.8
+		],
+		"background": [
+			0.3,
+			0.3,
+			0.3
+		]
+	},
+	"atlas": {
+		"file": "LotRArtAtlas_{size}.dds",
+		"columns": 4,
+		"rows": 2,
+		"sizes": [
+			256,
+			214,
+			128,
+			80,
+			64,
+			45,
+			32
+		],
+		"cells": [
+			{
+				"index": 0,
+				"portrait": "src/rohan_portrait.png"
+			},
+			{
+				"index": 1,
+				"portrait": "src/gondor_portrait.png"
+			},
+			{
+				"index": 2,
+				"portrait": "src/mordor_portrait.png"
+			},
+			{
+				"index": 3,
+				"portrait": "src/isengard_portrait.png"
+			},
+			{
+				"index": 4,
+				"portrait": "src/gondor_citadel_guard.png"
+			},
+			{
+				"index": 5,
+				"portrait": "src/mordor_orc.png"
+			},
+			{
+				"index": 6,
+				"portrait": "src/mordor_nazgul.png"
+			},
+			{
+				"index": 7,
+				"portrait": "src/isengard_uruk.png"
+			}
+		]
+	}
+}

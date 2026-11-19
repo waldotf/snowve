@@ -1,0 +1,16 @@
+{
+	"out_dir": "Mods/LotR",
+	"dawn": {
+		"file": "LotRGondor_DoM.dds",
+		"source": "src/gondor_dawn.png",
+		"width": 1024,
+		"height": 768
+	},
+	"diplo": {
+		"out_dir": "Mods/Lek Mod/Civilization Art/LotRGondor",
+		"file": "LotRGondor_Aragorn_Diplo.dds",
+		"source": "src/gondor_leader.png",
+		"width": 1600,
+		"height": 900
+	}
+}

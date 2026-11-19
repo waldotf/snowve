@@ -138,7 +138,7 @@ Assert-Fields $rohan @{ SoundtrackTag = 'ENGLAND'; DefaultPlayerColor = $playerC
 
 # Rohan's own art is in Mods/Rohan; the MEC atlases and map are shared with Gondor, Mordor and Isengard in Mods/LotR.
 function Resolve-RohanFile([string]$Name) {
-    foreach ($folder in @('Mods/Rohan', 'Mods/LotR')) {
+    foreach ($folder in @('Mods/Rohan', 'Mods/LotR', 'Mods/Lek Mod/Civilization Art/LotRRohan')) {
         if ($Name -and (Test-Path -LiteralPath "$folder/$Name" -PathType Leaf)) { return "$PWD/$folder/$Name" }
     }
     return $null
@@ -150,7 +150,7 @@ function Assert-RohanFile([string]$Name) {
 Assert-RohanFile $rohan.MapImage
 Assert-RohanFile $rohan.DawnOfManImage
 Assert-RohanFile $theoden.ArtDefineTag
-[xml]$scene = [IO.File]::ReadAllText("$PWD/Mods/Rohan/$($theoden.ArtDefineTag)")
+[xml]$scene = [IO.File]::ReadAllText((Resolve-RohanFile $theoden.ArtDefineTag))
 Assert-RohanFile $scene.LeaderScene.FallbackImage
 
 $artInfo = Get-Row 'ArtDefine_UnitInfos' "Type='$art'"
@@ -187,9 +187,11 @@ foreach ($atlas in $atlasSizes.Keys) {
         Assert-That ($width -eq $size * [int]$entry.IconsPerRow -and $height -eq $size * [int]$entry.IconsPerColumn) "Atlas grid does not match $($entry.Filename)"
     }
 }
-foreach ($row in @($rohan, $theoden, $rohirrim, $stable, $riders)) {
+foreach ($row in @($rohan, $rohirrim, $stable, $riders)) {
     Assert-Fields $row @{ IconAtlas = 'LOTR_MEC_ATLAS' }
 }
+# Théoden's portrait is the painted one in the shared LotR art atlas (cell 0).
+Assert-Fields $theoden @{ IconAtlas = 'LOTR_ART_ATLAS'; PortraitIndex = '0' }
 Assert-Fields $rohan @{ AlphaIconAtlas = 'LOTR_MEC_ALPHA_ATLAS' }
 Assert-Fields $rohirrim @{ UnitFlagAtlas = 'LOTR_MEC_UNIT_FLAG_ATLAS' }
 

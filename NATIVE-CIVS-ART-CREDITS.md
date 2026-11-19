@@ -17,14 +17,18 @@ Display name and existing church portrait: [JFD’s Wallachia](https://steamcomm
 Civilization, leader and unique-item art adapted from RSJ-87's [Empire Civilisation (v 2)](https://steamcommunity.com/sharedfiles/filedetails/?id=297194143) and [Ogre Kingdoms Civilisation (v 2)](https://steamcommunity.com/sharedfiles/filedetails/?id=327842708). The [Workshop source and asset inventory](tools/civart/warhammer/SOURCES.md) records the files used.
 # Rohan
 
-Civilization, leader, unit and building icons, leader fallback image, Dawn of Man image and Middle-earth map from [Middle Earth Civilizations](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang and contributors. The Rohirrim strategic-view symbol is taken from its unit flag. [Source notes](tools/civart/lotr/SOURCES.md)
+Civilization, unit and building icons and the Middle-earth map from [Middle Earth Civilizations](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang and contributors. The Rohirrim strategic-view symbol is taken from its unit flag. [Source notes](tools/civart/lotr/SOURCES.md)
 
 Rohirrim model and textures from [Rohan Units](https://forums.civfanatics.com/resources/rohan-units.22124/) by Chuggi, converted from Civilization IV and rigged to the Civilization V Knight skeleton. [Conversion notes](tools/civart/lotr/rohirrim/README.md)
 # Gondor and Mordor
 
-Civilization, leader and unit icons, leader fallback images, Dawn of Man images, Middle-earth map and the Gondor Spearman, Gondor Archer, Orc Swordsman and Nazgul models from [Middle Earth Civilizations](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang and contributors (see `MEC Special Thanks.pdf`). [Source notes](tools/civart/lotr/SOURCES.md)
+Civilization and Ithilien Ranger icons, the Middle-earth map and the Gondor Spearman, Gondor Archer, Orc Swordsman and Nazgul models from [Middle Earth Civilizations](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang and contributors (see `MEC Special Thanks.pdf`). [Source notes](tools/civart/lotr/SOURCES.md)
 # Isengard
 
 Civilization art, models and English flavor text from [Middle Earth Civilizations v9](https://steamcommunity.com/sharedfiles/filedetails/?id=257882191) by Yenyang. MEC credits Nomad or What for the Orc models and New Line Cinema for imagery from the films. See the [MEC Special Thanks PDF](tools/civart/lotr/mec/MEC%20Special%20Thanks.pdf) and the [Isengard source and asset notes](tools/civart/lotr/SOURCES.md#isengard).
 
 MEC's acknowledgments also name J. R. R. Tolkien, seZereth, S3rgeous, Civitar, Deliverator, danrell, Zwei833, the Lord of the Rings Wiki and Wikipedia contributors, David Day, EA Games, Karen Wynn Fonstad, ndrfn0, vadoalmax, PeaCross and Last Sword. The PDF lists the FFH II, Warhammer and Dragonia II mods and Atlantica Online as sources for Nomad or What's art.
+
+# LotR civs: painted art
+
+Leader screens, Dawn of Man images and leader icons of Rohan, Gondor, Mordor and Isengard, and the Citadel Guard, Morannon Orc, Nazgûl and Uruk-hai icons, generated with Codex image generation for this mod (2026-11-19) in place of the Middle Earth Civilizations film stills. [Source notes](tools/civart/lotr/custom/SOURCES.md)
