@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Civilizations
+
+- **The Empire** – Steam Tank has 40 Combat Strength (was 36). Adjacent enemy land units suffer -10% Combat Strength.
+- **The Empire** – Warrior Priest is a third unique unit. It replaces the Swordsman and starts with Medic.
+- **The Ogre Kingdoms** – Irongut: 23 Combat Strength (was 22), 150 Production (was 165), requires 1 Horse. Costs 240 Faith on Quick (was 260).
+- **Isengard** – Uruk-hai costs 135 Production (was 145), has 3 Movement (was 2), and requires 1 Iron.
+- **Isengard** – Warg Rider costs 85 Production (was 95). Pillaging costs no Movement and heals 40 HP instead of 20 outside friendly territory.
+- **Mordor** – Morannon Orc has 14 Combat Strength (was 13).
+- **Mordor** – Nazgûl: March (heals every turn, even after moving or attacking).
+- **Gondor** – Citadel Guard costs 100 Production (was 110) and 160 Faith on Quick (was 180).
+- **Rohan** – Riders of the Riddermark gives mounted melee units +15% Combat Strength in open terrain (was +10%).
+
 ## 8.5.3-B4.2
 
 ### Maps

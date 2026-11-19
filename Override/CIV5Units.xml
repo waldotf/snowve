@@ -13155,6 +13155,7 @@
 	<Row><StrategicViewType>ART_DEF_UNIT_MEC_NAZGUL</StrategicViewType><TileType>Unit</TileType><Asset>SV_GreatGeneral.dds</Asset></Row>
 		<Row><StrategicViewType>ART_DEF_UNIT_ISENGARD_URUK_HAI</StrategicViewType><TileType>Unit</TileType><Asset>SV_Longswordsman.dds</Asset></Row>
 		<Row><StrategicViewType>ART_DEF_UNIT_ISENGARD_WARG_RIDER</StrategicViewType><TileType>Unit</TileType><Asset>SV_Horseman.dds</Asset></Row>
+	<Row><StrategicViewType>ART_DEF_UNIT_WHEMPIRE_WARRIOR_PRIEST</StrategicViewType><TileType>Unit</TileType><Asset>SV_Swordsman.dds</Asset></Row>
 </ArtDefine_StrategicView>
 
 	<ArtDefine_UnitInfoMemberInfos>
@@ -14896,6 +14897,10 @@
 	<Row><UnitInfoType>ART_DEF_UNIT_MEC_NAZGUL</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_MEC_NAZGUL</UnitMemberInfoType><NumMembers>1</NumMembers></Row>
 		<Row><UnitInfoType>ART_DEF_UNIT_ISENGARD_URUK_HAI</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_ISENGARD_URUK_HAI</UnitMemberInfoType><NumMembers>12</NumMembers></Row>
 		<Row><UnitInfoType>ART_DEF_UNIT_ISENGARD_WARG_RIDER</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_ISENGARD_WARG_RIDER</UnitMemberInfoType><NumMembers>5</NumMembers></Row>
+	<Row><UnitInfoType>ART_DEF_UNIT_WHEMPIRE_WARRIOR_PRIEST</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_WHEMPIRE_WARRIOR_PRIEST</UnitMemberInfoType><NumMembers>3</NumMembers></Row>
+	<Row><UnitInfoType>ART_DEF_UNIT_WHEMPIRE_WARRIOR_PRIEST</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_SWORDSMAN</UnitMemberInfoType><NumMembers>3</NumMembers></Row>
+	<Row><UnitInfoType>ART_DEF_UNIT_WHEMPIRE_WARRIOR_PRIEST</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_SWORDSMAN_V2</UnitMemberInfoType><NumMembers>3</NumMembers></Row>
+	<Row><UnitInfoType>ART_DEF_UNIT_WHEMPIRE_WARRIOR_PRIEST</UnitInfoType><UnitMemberInfoType>ART_DEF_UNIT_MEMBER_SWORDSMAN_V3</UnitMemberInfoType><NumMembers>3</NumMembers></Row>
 </ArtDefine_UnitInfoMemberInfos>
 
 	<ArtDefine_UnitInfos>
@@ -16095,6 +16100,7 @@
 	<Row><Type>ART_DEF_UNIT_MEC_NAZGUL</Type><DamageStates>1</DamageStates><Formation>DefaultCavalry</Formation></Row>
 		<Row><Type>ART_DEF_UNIT_ISENGARD_URUK_HAI</Type><DamageStates>1</DamageStates><Formation>DefaultMelee</Formation></Row>
 		<Row><Type>ART_DEF_UNIT_ISENGARD_WARG_RIDER</Type><DamageStates>1</DamageStates><Formation>DefaultCavalry</Formation></Row>
+	<Row><Type>ART_DEF_UNIT_WHEMPIRE_WARRIOR_PRIEST</Type><DamageStates>1</DamageStates><Formation>Warrior</Formation></Row>
 </ArtDefine_UnitInfos>
 
 	<ArtDefine_UnitMemberCombatWeapons>
@@ -19040,6 +19046,8 @@
 		<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_ISENGARD_URUK_HAI</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10.0</VisKillStrengthMin><VisKillStrengthMax>20.0</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag><MissTargetSlopRadius>10.0</MissTargetSlopRadius></Row>
 		<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_ISENGARD_WARG_RIDER</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>METAL</WeaponTypeTag><WeaponTypeSoundOverrideTag>SWORD</WeaponTypeSoundOverrideTag></Row>
 		<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_ISENGARD_WARG_RIDER</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10.0</VisKillStrengthMin><VisKillStrengthMax>20.0</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag><MissTargetSlopRadius>10.0</MissTargetSlopRadius></Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_WHEMPIRE_WARRIOR_PRIEST</UnitMemberType><Index>0</Index><SubIndex>0</SubIndex><WeaponTypeTag>BLUNT</WeaponTypeTag><WeaponTypeSoundOverrideTag>BLUNT</WeaponTypeSoundOverrideTag></Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_WHEMPIRE_WARRIOR_PRIEST</UnitMemberType><Index>1</Index><SubIndex>0</SubIndex><VisKillStrengthMin>10.0</VisKillStrengthMin><VisKillStrengthMax>20.0</VisKillStrengthMax><WeaponTypeTag>FLAMING_ARROW</WeaponTypeTag><MissTargetSlopRadius>10.0</MissTargetSlopRadius></Row>
 </ArtDefine_UnitMemberCombatWeapons>
 
 	<ArtDefine_UnitMemberCombats>
@@ -21906,6 +21914,7 @@
 			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions>
 			<RushAttackFormation>DefaultCavalry</RushAttackFormation>
 		</Row>
+	<Row><UnitMemberType>ART_DEF_UNIT_MEMBER_WHEMPIRE_WARRIOR_PRIEST</UnitMemberType><EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady Walk AttackCharge</EnableActions><ShortMoveRadius>12.0</ShortMoveRadius><ShortMoveRate>0.349999994039536</ShortMoveRate><TargetHeight>8.0</TargetHeight><HasRefaceAfterCombat>1</HasRefaceAfterCombat></Row>
 </ArtDefine_UnitMemberCombats>
 
 	<ArtDefine_UnitMemberInfos>
@@ -24256,6 +24265,7 @@
 	<Row><Type>ART_DEF_UNIT_MEMBER_MEC_NAZGUL</Type><Scale>0.119999997317791</Scale><Model>LotRMECNazgul.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
 		<Row><Type>ART_DEF_UNIT_MEMBER_ISENGARD_URUK_HAI</Type><Scale>0.15</Scale><Model>Isengard_Orc_Champion.fxsxml</Model><MaterialTypeTag>ARMOR</MaterialTypeTag><MaterialTypeSoundOverrideTag>ARMOR</MaterialTypeSoundOverrideTag></Row>
 		<Row><Type>ART_DEF_UNIT_MEMBER_ISENGARD_WARG_RIDER</Type><Scale>0.14</Scale><Model>Isengard_Orc_WargRider.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
+	<Row><Type>ART_DEF_UNIT_MEMBER_WHEMPIRE_WARRIOR_PRIEST</Type><Scale>0.140000000596046</Scale><Model>WHEmpire_BearWarrior.fxsxml</Model><MaterialTypeTag>CLOTH</MaterialTypeTag><MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag></Row>
 </ArtDefine_UnitMemberInfos>
 
 	<Table name="ArtStyleTypes">
@@ -83540,6 +83550,7 @@
 	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType><UnitType>UNIT_MEC_NAZGUL</UnitType></Row>
 		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType><UnitType>UNIT_MEC_URUK_HAI</UnitType></Row>
 		<Row><CivilizationType>CIVILIZATION_MEC_ISENGARD</CivilizationType><UnitClassType>UNITCLASS_HORSEMAN</UnitClassType><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType></Row>
+	<Row><CivilizationType>CIVILIZATION_EMPIRE</CivilizationType><UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType><UnitType>UNIT_WH_WARRIOR_PRIEST</UnitType></Row>
 </Civilization_UnitClassOverrides>
 
 	<Table name="Civilizations">
@@ -138268,6 +138279,12 @@
 	<Row><Atlas>LOTR_EXTRA_ATLAS</Atlas><IconSize>32</IconSize><Filename>LotRExtraAtlas_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
 	<Row><Atlas>LOTR_EXTRA_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>LotRExtraFlags_32.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
 	<Row><Atlas>LOTR_MEC_UNIT_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>LotRMECUnitFlagAtlas32.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>8</IconsPerColumn></Row>
+	<Row><Atlas>WHEMPIRE_WARRIOR_PRIEST_ATLAS</Atlas><IconSize>256</IconSize><Filename>WHEmpire_WarriorPriestAtlas256.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+	<Row><Atlas>WHEMPIRE_WARRIOR_PRIEST_ATLAS</Atlas><IconSize>128</IconSize><Filename>WHEmpire_WarriorPriestAtlas128.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+	<Row><Atlas>WHEMPIRE_WARRIOR_PRIEST_ATLAS</Atlas><IconSize>80</IconSize><Filename>WHEmpire_WarriorPriestAtlas80.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+	<Row><Atlas>WHEMPIRE_WARRIOR_PRIEST_ATLAS</Atlas><IconSize>64</IconSize><Filename>WHEmpire_WarriorPriestAtlas64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+	<Row><Atlas>WHEMPIRE_WARRIOR_PRIEST_ATLAS</Atlas><IconSize>45</IconSize><Filename>WHEmpire_WarriorPriestAtlas45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+	<Row><Atlas>WHEMPIRE_WARRIOR_PRIEST_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>WHEmpire_WarriorPriestAlphaAtlas32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
 </IconTextureAtlases>
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -236439,6 +236456,7 @@
 	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><SelectionSound>AS2D_BUILD_UNIT</SelectionSound><FirstSelectionSound>AS2D_BUILD_UNIT</FirstSelectionSound></Row>
 		<Row><UnitType>UNIT_MEC_URUK_HAI</UnitType><SelectionSound>AS2D_SELECT_LONGSWORDSMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_LONGSWORDSMAN</FirstSelectionSound></Row>
 		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><SelectionSound>AS2D_SELECT_HORSEMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_HORSEMAN</FirstSelectionSound></Row>
+	<Row><UnitType>UNIT_WH_WARRIOR_PRIEST</UnitType><SelectionSound>AS2D_SELECT_SWORDSMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_SWORDSMAN</FirstSelectionSound></Row>
 </UnitGameplay2DScripts>
 
 	<Table name="UnitPromotions">
@@ -270587,8 +270605,10 @@
 			<PediaEntry>TXT_KEY_PROMOTION_HONOR_GREAT_GENERALS</PediaEntry>
 			<GreatGeneralModifier>50</GreatGeneralModifier>
 		</Row>
-  <Row><ID>381</ID><Type>PROMOTION_ROHAN_OPEN_TERRAIN</Type><Description>TXT_KEY_PROMOTION_ROHAN_OPEN_TERRAIN</Description><Help>TXT_KEY_PROMOTION_ROHAN_OPEN_TERRAIN_HELP</Help><Sound>AS2D_IF_LEVELUP</Sound><OpenAttack>10</OpenAttack><OpenDefense>10</OpenDefense><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>false</LostWithUpgrade><PortraitIndex>0</PortraitIndex><IconAtlas>LOTR_ICON_ATLAS</IconAtlas><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ROHAN_OPEN_TERRAIN</PediaEntry></Row>
+  <Row><ID>381</ID><Type>PROMOTION_ROHAN_OPEN_TERRAIN</Type><Description>TXT_KEY_PROMOTION_ROHAN_OPEN_TERRAIN</Description><Help>TXT_KEY_PROMOTION_ROHAN_OPEN_TERRAIN_HELP</Help><Sound>AS2D_IF_LEVELUP</Sound><OpenAttack>15</OpenAttack><OpenDefense>15</OpenDefense><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>false</LostWithUpgrade><PortraitIndex>0</PortraitIndex><IconAtlas>LOTR_ICON_ATLAS</IconAtlas><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ROHAN_OPEN_TERRAIN</PediaEntry></Row>
 	<Row><ID>382</ID><Type>PROMOTION_MEC_AURA_OF_TERROR</Type><Description>TXT_KEY_PROMOTION_MEC_AURA_OF_TERROR</Description><Help>TXT_KEY_PROMOTION_MEC_AURA_OF_TERROR_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><NearbyEnemyCombatMod>-10</NearbyEnemyCombatMod><NearbyEnemyCombatRange>1</NearbyEnemyCombatRange><GiveDomain>DOMAIN_LAND</GiveDomain><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_MEC_AURA_OF_TERROR</PediaEntry></Row>
+	<Row><ID>383</ID><Type>PROMOTION_WH_STEAM_TANK_TERROR</Type><Description>TXT_KEY_PROMOTION_WH_STEAM_TANK_TERROR</Description><Help>TXT_KEY_PROMOTION_WH_STEAM_TANK_TERROR_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><NearbyEnemyCombatMod>-10</NearbyEnemyCombatMod><NearbyEnemyCombatRange>1</NearbyEnemyCombatRange><GiveDomain>DOMAIN_LAND</GiveDomain><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_WH_STEAM_TANK_TERROR</PediaEntry></Row>
+	<Row><ID>384</ID><Type>PROMOTION_ISENGARD_RAIDERS</Type><Description>TXT_KEY_PROMOTION_ISENGARD_RAIDERS</Description><Help>TXT_KEY_PROMOTION_ISENGARD_RAIDERS_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><FreePillageMoves>true</FreePillageMoves><DoublePillageHeal>true</DoublePillageHeal><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ISENGARD_RAIDERS</PediaEntry></Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -275197,6 +275217,8 @@
 		<Row><UnitType>UNIT_MEC_URUK_HAI</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
 		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
 		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><UnitAIType>UNITAI_FAST_ATTACK</UnitAIType></Row>
+	<Row><UnitType>UNIT_WH_WARRIOR_PRIEST</UnitType><UnitAIType>UNITAI_ATTACK</UnitAIType></Row>
+	<Row><UnitType>UNIT_WH_WARRIOR_PRIEST</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
 </Unit_AITypes>
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -277179,6 +277201,7 @@
 	<Row><UnitType>UNIT_MEC_MORANNON_ORC</UnitType><UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType></Row>
 		<Row><UnitType>UNIT_MEC_URUK_HAI</UnitType><UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType></Row>
 		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><UnitClassType>UNITCLASS_KNIGHT</UnitClassType></Row>
+	<Row><UnitType>UNIT_WH_WARRIOR_PRIEST</UnitType><UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType></Row>
 </Unit_ClassUpgrades>
 
 	<Table name="Unit_Flavors">
@@ -279218,6 +279241,8 @@
 		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>6</Flavor></Row>
 		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>2</Flavor></Row>
 		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>4</Flavor></Row>
+	<Row><UnitType>UNIT_WH_WARRIOR_PRIEST</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>6</Flavor></Row>
+	<Row><UnitType>UNIT_WH_WARRIOR_PRIEST</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>6</Flavor></Row>
 </Unit_Flavors>
 
 	<Table name="Unit_FreePromotions">
@@ -281620,9 +281645,13 @@
 	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType></Row>
 	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_CITY_PENALTY</PromotionType></Row>
 	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_MEC_AURA_OF_TERROR</PromotionType></Row>
+	<Row><UnitType>UNIT_MEC_NAZGUL</UnitType><PromotionType>PROMOTION_MARCH</PromotionType></Row>
 		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType></Row>
 		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType></Row>
 		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><PromotionType>PROMOTION_CITY_PENALTY</PromotionType></Row>
+	<Row><UnitType>UNIT_STEAMTANK</UnitType><PromotionType>PROMOTION_WH_STEAM_TANK_TERROR</PromotionType></Row>
+	<Row><UnitType>UNIT_WH_WARRIOR_PRIEST</UnitType><PromotionType>PROMOTION_MEDIC</PromotionType></Row>
+	<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><PromotionType>PROMOTION_ISENGARD_RAIDERS</PromotionType></Row>
 </Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">
@@ -282099,6 +282128,9 @@
   <Row><UnitType>UNIT_GREATSWORD</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row>
   <Row><UnitType>UNIT_MEC_ROHIRRIM</UnitType><ResourceType>RESOURCE_HORSE</ResourceType><Cost>1</Cost></Row>
 	<Row><UnitType>UNIT_MEC_MORANNON_ORC</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row>
+	<Row><UnitType>UNIT_WH_WARRIOR_PRIEST</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row>
+	<Row><UnitType>UNIT_IRONGUT</UnitType><ResourceType>RESOURCE_HORSE</ResourceType><Cost>1</Cost></Row>
+	<Row><UnitType>UNIT_MEC_URUK_HAI</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row>
 </Unit_ResourceQuantityRequirements>
 
 	<Table name="Unit_TechTypes">
@@ -292965,13 +292997,13 @@
 			<IconAtlas>TERRACOTTA_WARRIOR_ATLAS</IconAtlas>
 			<UnitFlagAtlas>TERRACOTTA_WARRIOR_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
-  <Row><ID>332</ID><Type>UNIT_STEAMTANK</Type><Description>TXT_KEY_UNIT_STEAMTANK</Description><Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_STEAMTANK_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_STEAMTANK_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_STEAMTANK</Help><Combat>36</Combat><Cost>300</Cost><FaithCost>738</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>3</Moves><Class>UNITCLASS_CAVALRY</Class><CombatClass>UNITCOMBAT_ARMOR</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><IgnoreBuildingDefense>true</IgnoreBuildingDefense><PrereqTech>TECH_MILITARY_SCIENCE</PrereqTech><ObsoleteTech>TECH_COMBUSTION</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_WWI_TANK</GoodyHutUpgradeUnitClass><AdvancedStartCost>30</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_SMOKEY_LANDSHIP_LEVEL_3</UnitArtInfo><MoveRate>WHEELED</MoveRate><UnitFlagIconOffset>5</UnitFlagIconOffset><PortraitIndex>5</PortraitIndex><IconAtlas>EXPANSION_SCEN_UNIT_ATLAS</IconAtlas><UnitFlagAtlas>EXPANSION_SCEN_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
+  <Row><ID>332</ID><Type>UNIT_STEAMTANK</Type><Description>TXT_KEY_UNIT_STEAMTANK</Description><Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_STEAMTANK_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_STEAMTANK_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_STEAMTANK</Help><Combat>40</Combat><Cost>300</Cost><FaithCost>738</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>3</Moves><Class>UNITCLASS_CAVALRY</Class><CombatClass>UNITCOMBAT_ARMOR</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><IgnoreBuildingDefense>true</IgnoreBuildingDefense><PrereqTech>TECH_MILITARY_SCIENCE</PrereqTech><ObsoleteTech>TECH_COMBUSTION</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_WWI_TANK</GoodyHutUpgradeUnitClass><AdvancedStartCost>30</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_SMOKEY_LANDSHIP_LEVEL_3</UnitArtInfo><MoveRate>WHEELED</MoveRate><UnitFlagIconOffset>5</UnitFlagIconOffset><PortraitIndex>5</PortraitIndex><IconAtlas>EXPANSION_SCEN_UNIT_ATLAS</IconAtlas><UnitFlagAtlas>EXPANSION_SCEN_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
   <Row><ID>333</ID><Type>UNIT_GREATSWORD</Type><Description>TXT_KEY_UNIT_GREATSWORD</Description><Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_GREATSWORD_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_GREATSWORD_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_GREATSWORD</Help><Combat>22</Combat><Cost>145</Cost><FaithCost>388</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_LONGSWORDSMAN</Class><CombatClass>UNITCOMBAT_MELEE</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_STEEL</PrereqTech><ObsoleteTech>TECH_GUNPOWDER</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_MUSKETMAN</GoodyHutUpgradeUnitClass><AdvancedStartCost>25</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><Conscription>3</Conscription><UnitArtInfo>ART_DEF_UNIT_WHEMPIRE_GREATSWORD</UnitArtInfo><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>0</PortraitIndex><IconAtlas>WHEMPIRE_GREATSWORD_ATLAS</IconAtlas><MoveRate>BIPED</MoveRate><UnitFlagAtlas>WHEMPIRE_GREATSWORD_FLAG_ATLAS</UnitFlagAtlas></Row>
-  <Row><ID>334</ID><Type>UNIT_IRONGUT</Type><Description>TXT_KEY_UNIT_IRONGUT</Description><Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_IRONGUT_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_IRONGUT_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_IRONGUT</Help><Combat>22</Combat><Cost>165</Cost><FaithCost>401</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>3</Moves><Class>UNITCLASS_KNIGHT</Class><CombatClass>UNITCOMBAT_MOUNTED</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_CHIVALRY</PrereqTech><ObsoleteTech>TECH_MILITARY_SCIENCE</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_CAVALRY</GoodyHutUpgradeUnitClass><AdvancedStartCost>25</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_WHOGRE_IRONGUT</UnitArtInfo><MoveRate>HEAVY_BIPED</MoveRate><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>0</PortraitIndex><IconAtlas>WHOGRE_IRONGUT_ATLAS</IconAtlas><UnitFlagAtlas>WHOGRE_IRONGUT_FLAG_ATLAS</UnitFlagAtlas></Row>
+  <Row><ID>334</ID><Type>UNIT_IRONGUT</Type><Description>TXT_KEY_UNIT_IRONGUT</Description><Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_IRONGUT_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_IRONGUT_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_IRONGUT</Help><Combat>23</Combat><Cost>150</Cost><FaithCost>363</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>3</Moves><Class>UNITCLASS_KNIGHT</Class><CombatClass>UNITCOMBAT_MOUNTED</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_CHIVALRY</PrereqTech><ObsoleteTech>TECH_MILITARY_SCIENCE</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_CAVALRY</GoodyHutUpgradeUnitClass><AdvancedStartCost>25</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_WHOGRE_IRONGUT</UnitArtInfo><MoveRate>HEAVY_BIPED</MoveRate><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>0</PortraitIndex><IconAtlas>WHOGRE_IRONGUT_ATLAS</IconAtlas><UnitFlagAtlas>WHOGRE_IRONGUT_FLAG_ATLAS</UnitFlagAtlas></Row>
   <Row><ID>335</ID><Type>UNIT_MEC_ROHIRRIM</Type><Description>TXT_KEY_UNIT_MEC_ROHIRRIM</Description><Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_MEDIEVAL_MEC_ROHIRRIM</Civilopedia><Strategy>TXT_KEY_UNIT_MEC_ROHIRRIM_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_MEC_ROHIRRIM</Help><Combat>20</Combat><Cost>150</Cost><FaithCost>363</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>5</Moves><Class>UNITCLASS_KNIGHT</Class><CombatClass>UNITCOMBAT_MOUNTED</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_CHIVALRY</PrereqTech><ObsoleteTech>TECH_MILITARY_SCIENCE</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_CAVALRY</GoodyHutUpgradeUnitClass><AdvancedStartCost>25</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_ROHAN_ROHIRRIM</UnitArtInfo><MoveRate>QUADRUPED</MoveRate><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>4</PortraitIndex><IconAtlas>LOTR_ICON_ATLAS</IconAtlas><UnitFlagAtlas>LOTR_MEC_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
-	<Row><ID>336</ID><Type>UNIT_MEC_CITADEL_GUARD</Type><Description>TXT_KEY_UNIT_MEC_CITADEL_GUARD</Description><Civilopedia>TXT_KEY_UNIT_MEC_CITADEL_GUARD_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_MEC_CITADEL_GUARD_STRATEGY</Strategy><Help>TXT_KEY_UNIT_MEC_CITADEL_GUARD_HELP</Help><Combat>16</Combat><Cost>110</Cost><FaithCost>275</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_PIKEMAN</Class><CombatClass>UNITCOMBAT_MELEE</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_CIVIL_SERVICE</PrereqTech><ObsoleteTech>TECH_METALLURGY</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_LANCER</GoodyHutUpgradeUnitClass><AdvancedStartCost>20</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><Conscription>3</Conscription><UnitArtInfo>ART_DEF_UNIT_MEC_CITADEL_GUARD</UnitArtInfo><UnitFlagIconOffset>49</UnitFlagIconOffset><PortraitIndex>4</PortraitIndex><IconAtlas>LOTR_ART_ATLAS</IconAtlas><UnitFlagAtlas>LOTR_MEC_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
+	<Row><ID>336</ID><Type>UNIT_MEC_CITADEL_GUARD</Type><Description>TXT_KEY_UNIT_MEC_CITADEL_GUARD</Description><Civilopedia>TXT_KEY_UNIT_MEC_CITADEL_GUARD_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_MEC_CITADEL_GUARD_STRATEGY</Strategy><Help>TXT_KEY_UNIT_MEC_CITADEL_GUARD_HELP</Help><Combat>16</Combat><Cost>100</Cost><FaithCost>250</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_PIKEMAN</Class><CombatClass>UNITCOMBAT_MELEE</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_CIVIL_SERVICE</PrereqTech><ObsoleteTech>TECH_METALLURGY</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_LANCER</GoodyHutUpgradeUnitClass><AdvancedStartCost>20</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><Conscription>3</Conscription><UnitArtInfo>ART_DEF_UNIT_MEC_CITADEL_GUARD</UnitArtInfo><UnitFlagIconOffset>49</UnitFlagIconOffset><PortraitIndex>4</PortraitIndex><IconAtlas>LOTR_ART_ATLAS</IconAtlas><UnitFlagAtlas>LOTR_MEC_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
 	<Row><ID>337</ID><Type>UNIT_MEC_ITHILIEN_RANGER</Type><Description>TXT_KEY_UNIT_MEC_ITHILIEN_RANGER</Description><Civilopedia>TXT_KEY_UNIT_MEC_ITHILIEN_RANGER_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_MEC_ITHILIEN_RANGER_STRATEGY</Strategy><Help>TXT_KEY_UNIT_MEC_ITHILIEN_RANGER_HELP</Help><Combat>7</Combat><RangedCombat>11</RangedCombat><Cost>80</Cost><FaithCost>225</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Range>2</Range><Class>UNITCLASS_COMPOSITE_BOWMAN</Class><CombatClass>UNITCOMBAT_ARCHER</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_RANGED</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_CONSTRUCTION</PrereqTech><ObsoleteTech>TECH_MACHINERY</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_CROSSBOWMAN</GoodyHutUpgradeUnitClass><AdvancedStartCost>20</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_MEC_ITHILIEN_RANGER</UnitArtInfo><UnitFlagIconOffset>48</UnitFlagIconOffset><PortraitIndex>8</PortraitIndex><IconAtlas>LOTR_ART_ATLAS</IconAtlas><UnitFlagAtlas>LOTR_MEC_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
-	<Row><ID>338</ID><Type>UNIT_MEC_MORANNON_ORC</Type><Description>TXT_KEY_UNIT_MEC_MORANNON_ORC</Description><Civilopedia>TXT_KEY_UNIT_MEC_MORANNON_ORC_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_MEC_MORANNON_ORC_STRATEGY</Strategy><Help>TXT_KEY_UNIT_MEC_MORANNON_ORC_HELP</Help><Combat>13</Combat><Cost>70</Cost><FaithCost>213</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_SWORDSMAN</Class><CombatClass>UNITCOMBAT_MELEE</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_IRON_WORKING</PrereqTech><ObsoleteTech>TECH_STEEL</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_LONGSWORDSMAN</GoodyHutUpgradeUnitClass><HurryCostModifier>20</HurryCostModifier><AdvancedStartCost>20</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><Conscription>1</Conscription><UnitArtInfo>ART_DEF_UNIT_MEC_MORANNON_ORC</UnitArtInfo><MoveRate>HEAVY_BIPED</MoveRate><UnitFlagIconOffset>24</UnitFlagIconOffset><PortraitIndex>5</PortraitIndex><IconAtlas>LOTR_ART_ATLAS</IconAtlas><UnitFlagAtlas>LOTR_MEC_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
+	<Row><ID>338</ID><Type>UNIT_MEC_MORANNON_ORC</Type><Description>TXT_KEY_UNIT_MEC_MORANNON_ORC</Description><Civilopedia>TXT_KEY_UNIT_MEC_MORANNON_ORC_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_MEC_MORANNON_ORC_STRATEGY</Strategy><Help>TXT_KEY_UNIT_MEC_MORANNON_ORC_HELP</Help><Combat>14</Combat><Cost>70</Cost><FaithCost>213</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_SWORDSMAN</Class><CombatClass>UNITCOMBAT_MELEE</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_IRON_WORKING</PrereqTech><ObsoleteTech>TECH_STEEL</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_LONGSWORDSMAN</GoodyHutUpgradeUnitClass><HurryCostModifier>20</HurryCostModifier><AdvancedStartCost>20</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><Conscription>1</Conscription><UnitArtInfo>ART_DEF_UNIT_MEC_MORANNON_ORC</UnitArtInfo><MoveRate>HEAVY_BIPED</MoveRate><UnitFlagIconOffset>24</UnitFlagIconOffset><PortraitIndex>5</PortraitIndex><IconAtlas>LOTR_ART_ATLAS</IconAtlas><UnitFlagAtlas>LOTR_MEC_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
 	<Row><ID>339</ID><Type>UNIT_MEC_NAZGUL</Type><Description>TXT_KEY_UNIT_MEC_NAZGUL</Description><Civilopedia>TXT_KEY_UNIT_MEC_NAZGUL_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_MEC_NAZGUL_STRATEGY</Strategy><Combat>14</Combat><CombatMedieval>22</CombatMedieval><CombatRenaissance>28</CombatRenaissance><CombatIndustrial>37</CombatIndustrial><CombatModern>65</CombatModern><Cost>-1</Cost><Moves>4</Moves><Class>UNITCLASS_GREAT_GENERAL</Class><Special>SPECIALUNIT_PEOPLE</Special><CombatClass>UNITCOMBAT_MOUNTED</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><AdvancedStartCost>-1</AdvancedStartCost><WorkRate>1</WorkRate><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_MEC_NAZGUL</UnitArtInfo><MoveRate>QUADRUPED</MoveRate><PortraitIndex>6</PortraitIndex><IconAtlas>LOTR_ART_ATLAS</IconAtlas><DontShowYields>true</DontShowYields><UnitFlagIconOffset>1</UnitFlagIconOffset><UnitFlagAtlas>LOTR_EXTRA_FLAG_ATLAS</UnitFlagAtlas><Help>TXT_KEY_UNIT_MEC_NAZGUL_HELP</Help></Row>
 		<Row>
 			<Type>UNIT_MEC_URUK_HAI</Type>
@@ -292980,10 +293012,10 @@
 			<Strategy>TXT_KEY_UNIT_MEC_URUK_HAI_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_MEC_URUK_HAI_HELP</Help>
 			<Combat>21</Combat>
-			<Cost>145</Cost>
+			<Cost>135</Cost>
 			<FaithCost>363</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
-			<Moves>2</Moves>
+			<Moves>3</Moves>
 			<Class>UNITCLASS_LONGSWORDSMAN</Class>
 			<CombatClass>UNITCOMBAT_MELEE</CombatClass>
 			<Domain>DOMAIN_LAND</Domain>
@@ -293012,7 +293044,7 @@
 			<Strategy>TXT_KEY_UNIT_ISENGARD_WARG_RIDER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_ISENGARD_WARG_RIDER_HELP</Help>
 			<Combat>12</Combat>
-			<Cost>95</Cost>
+			<Cost>85</Cost>
 			<FaithCost>225</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
 			<Moves>4</Moves>
@@ -293037,6 +293069,40 @@
 			<PortraitIndex>0</PortraitIndex>
 			<IconAtlas>LOTR_EXTRA_ATLAS</IconAtlas>
 			<ID>341</ID>
+		</Row>
+		<Row>
+			<ID>342</ID>
+			<Type>UNIT_WH_WARRIOR_PRIEST</Type>
+			<Description>TXT_KEY_UNIT_WH_WARRIOR_PRIEST</Description>
+			<Civilopedia>TXT_KEY_UNIT_WH_WARRIOR_PRIEST_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_WH_WARRIOR_PRIEST_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_WH_WARRIOR_PRIEST_HELP</Help>
+			<Combat>14</Combat>
+			<Cost>80</Cost>
+			<FaithCost>213</FaithCost>
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
+			<Moves>2</Moves>
+			<Class>UNITCLASS_SWORDSMAN</Class>
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<PrereqTech>TECH_IRON_WORKING</PrereqTech>
+			<ObsoleteTech>TECH_STEEL</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_LONGSWORDSMAN</GoodyHutUpgradeUnitClass>
+			<HurryCostModifier>20</HurryCostModifier>
+			<AdvancedStartCost>20</AdvancedStartCost>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<Conscription>1</Conscription>
+			<UnitArtInfo>ART_DEF_UNIT_WHEMPIRE_WARRIOR_PRIEST</UnitArtInfo>
+			<MoveRate>HEAVY_BIPED</MoveRate>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>WHEMPIRE_WARRIOR_PRIEST_ATLAS</IconAtlas>
+			<UnitFlagAtlas>WHEMPIRE_WARRIOR_PRIEST_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 </Units>
 

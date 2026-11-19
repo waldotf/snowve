@@ -62,6 +62,25 @@ Game directory `Mods/Skirmish Mod/Civilization Art/Warhammer Empire/`.
 | `u_german_landsknecht_b_diff.dds` | `WHEmpire_Lands_B_DIFF.dds` |
 | `u_german_landsknecht_b_sref.dds` | `WHEmpire_Lands_B_SREF.dds` |
 | `XML/Leaders/KarlFranz_Scene.xml` | `WHEmpire_KarlFranz_Scene.xml` |
+| `BearWarrior.dds` | `WHEmpire_BearWarrior.dds` |
+| `BearWarrior.fxsxml` | `WHEmpire_BearWarrior.fxsxml` |
+| `BearWarrior.gr2` | `WHEmpire_BearWarrior.gr2` |
+| `BearWarrior_sref.dds` | `WHEmpire_BearWarrior_sref.dds` |
+| `WarriorPriestAlphaAtlas32.dds` | `WHEmpire_WarriorPriestAlphaAtlas32.dds` |
+| `WarriorPriestAtlas45.dds` | `WHEmpire_WarriorPriestAtlas45.dds` |
+| `WarriorPriestAtlas64.dds` | `WHEmpire_WarriorPriestAtlas64.dds` |
+| `WarriorPriestAtlas80.dds` | `WHEmpire_WarriorPriestAtlas80.dds` |
+| `WarriorPriestAtlas128.dds` | `WHEmpire_WarriorPriestAtlas128.dds` |
+| `WarriorPriestAtlas256.dds` | `WHEmpire_WarriorPriestAtlas256.dds` |
+
+The Warrior Priest uses RSJ-87's Bear Warrior and three stock Swordsman
+variants. The Workshop assets can be rebuilt with
+`python -B tools/civart/warhammer/import_warrior_priest.py --granny-tools <scripts-dir> --decoder <decode.exe>`
+from the repository root with Pillow installed. The Granny reader (`gr2.py`)
+and Oodle1 decoder build instructions are in
+`tools/civart/lotr/fellbeast/` at commit `f2d33065`. The importer keeps the
+mesh's existing material binding, writes the prefixed texture names to the
+GR2 shader and fxsxml, and takes cell 0 from each Workshop icon sheet.
 
 ## Warhammer Ogre Kingdoms
 
