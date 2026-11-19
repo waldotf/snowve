@@ -310165,8 +310165,8 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_HEAVY_ARTILLERY_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_HEAVY_ARTILLERY_STRATEGY</Strategy>
 			<Help>TXT_KEY_HEAVY_ARTILLERY_HELP</Help>
-			<Combat>30</Combat>
-			<RangedCombat>40</RangedCombat>
+			<Combat>33</Combat>
+			<RangedCombat>44</RangedCombat>
 			<Cost>500</Cost>
 			<FaithCost>900</FaithCost>
 			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
