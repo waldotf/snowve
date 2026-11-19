@@ -32,6 +32,10 @@ function MapReveals()
 			end
 		end
 	end
+	-- SetRevealed only queues each plot's fog redraw (CvPlot::updateFog(true) -> CvMap::m_vDeferredFogPlots), and
+	-- nothing flushes that queue until a unit is selected (CvGame::selectUnit). Without this, whatever the game had
+	-- not drawn yet stayed black (resource icons over unlit hexes) until the player clicked a unit. Drawing only.
+	Map.UpdateDeferredFog()
 end
 
 -- SequenceGameInitComplete fires on every load, and on a rejoin or resync only the machine that

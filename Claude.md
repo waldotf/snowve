@@ -99,6 +99,9 @@ that never appear:
 - **No city-states** on the map: no first-contact gifts, quests, influence, or city-state wars.
 - **No ancient ruins** (goody huts).
 - **The map is revealed from the start**: exploring reveals nothing new (tiles, natural wonders, other civs).
+  `UI/RevealOptions.lua` does it on `SequenceGameInitComplete` with `Plot:SetRevealed`, which only queues each
+  plot's fog redraw; Lua that reveals plots must end with `Map.UpdateDeferredFog()`, or the tiles stay black until
+  a unit is selected (`CvGame::selectUnit` is the only other flush at game start).
 - **Barbarians only through Han**: the Border Tribe improvement turns into a barbarian camp
   (`IsBecomesBarbarianCamp`), so barbarian units and camps exist only in games with Han. Handle them when a rule
   touches combat or camps (Reset Turn blocks after a barbarian kill or camp clear).
