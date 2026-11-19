@@ -896,7 +896,7 @@
 			<Text>Devoted Elite</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE">
-			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +2 [ICON_PEACE] Faith, and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture and 1 [ICON_HAPPINESS_4] Unhappiness in Cities with at least 6 [ICON_CITIZEN] Population</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS_SHORT">
@@ -904,7 +904,7 @@
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS">
-			<Text>+2 [ICON_PRODUCTION] Production from Circuses, +2 [ICON_FOOD] Food from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. </Text>
+			<Text>+2 [ICON_PRODUCTION] Production from Circuses, +2 [ICON_FOOD] Food from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. The Circus Maximus receives all of these yields.</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_PROMOTION_ATTACK_MOD">
@@ -14166,26 +14166,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_BELIEF_CHARITABLE_MISSIONS_SHORT"> 
 			<Text>
 				Charitable Missions
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIC"> 
-			<Text>
-				Shrines provide +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith. Temples provide +1 [ICON_HAPPINESS_1] Happiness, +3 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIC_SHORT"> 
-			<Text>
-				Choral Music
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ"> 
-			<Text>
-				Shrines provide +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith. Temples provide +1 [ICON_HAPPINESS_1] Happiness, +3 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT"> 
-			<Text>
-				Choral Music
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
@@ -114786,7 +114766,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] +1 [ICON_HAPPINESS_1] Happiness from Monuments, Amphitheaters, Opera Houses.
+				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] +10% [ICON_RESEARCH] Science in the National College and Oxford University cities. +10% [ICON_CULTURE] Culture in the National Epic and Hermitage cities. +10% [ICON_GOLD] Gold in the East India Company city. +10% [ICON_PRODUCTION] Production in the Ironworks city. +10 [ICON_PEACE] Faith from the Grand Temple. +4 [ICON_HAPPINESS_1] Happiness from the Circus Maximus. Units trained in the Heroic Epic city get +15 XP.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_TEXT"> 
@@ -143534,7 +143514,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hajj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS">
-			<Text>+2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS_SHORT">
 			<Text>Christmas</Text>
@@ -143651,12 +143631,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				+2 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +4 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
 			</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
-		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
-			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from shrines; +3 [ICON_CULTURE] Culture +3 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
+		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIC" />
+		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIC">
+			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from shrines; +3 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT" />
-		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
+		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIC_SHORT" />
+		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIC_SHORT">
 			<Text>Choral Music</Text>
 		</Row>
 		<!-- Pantheons -->
