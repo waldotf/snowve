@@ -815,6 +815,16 @@
 			Player Indicators panel
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_MAIN_MENU_PROJECT"> 
+		<Text>
+			Snowve on GitLab
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_MAIN_MENU_CHANGELOG"> 
+		<Text>
+			Changelog
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_OPTION"> 
 		<Text>
 			Chump Check
@@ -145874,7 +145884,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Shahed Drone</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_SHAHED_DRONE_HELP">
-		<Text>Unique Guided Missile for Iran. Can only be purchased, for 600 [ICON_GOLD] Gold. Single use, with a range of 6; can be stationed in cities or carried by gunpowder units (one per unit). 70 [ICON_RANGE_STRENGTH] Ranged Strength, reduced by 5 for every 2 tiles to its target. Can be intercepted, but takes 75% less damage from interception. +100% against cities and +50% against gunpowder units. Cannot gain promotions.</Text>
+		<Text>Unique Guided Missile for Iran. Can only be purchased, for 600 [ICON_GOLD] Gold. Single use, with a range of 6; can be stationed in cities or carried by gunpowder units (one per unit). 80 [ICON_RANGE_STRENGTH] Ranged Strength, reduced by 5 for every 2 tiles to its target. Can be intercepted, but takes 75% less damage from interception. +100% against cities and +50% against gunpowder units. Cannot gain promotions.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_SHAHED_DRONE_STRATEGY">
 		<Text>The Shahed Drone is a cheap, single-use strike that cannot be built, only bought. Keep a few in your cities or riding with your infantry, which can carry one each, and send them at enemy cities and gunpowder units close by: every 2 tiles of distance costs it 5 strength, so it hits hardest at short range. Enemy interceptors can still shoot it down, but do far less damage to it than to other aircraft.</Text>

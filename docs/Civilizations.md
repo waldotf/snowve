@@ -1119,7 +1119,7 @@ National Wonder (each player may build one). Unique East India Company for Iran.
 ### Unique Unit
 
 #### Shahed Drone (Replaces: Guided Missile)
-Unique Guided Missile for Iran, available at Combined Arms. Can only be purchased, for 600 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Single use, with a range of 6; can be stationed in cities or carried by gunpowder units (one per unit). 70 <img alt="Ranged Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/RangedStrength.png" width="16" height="16" /> Ranged Strength, reduced by 5 for every 2 tiles to its target. Can be intercepted, but takes 75% less damage from interception. +100% against cities and +50% against gunpowder units. Cannot gain promotions.
+Unique Guided Missile for Iran, available at Combined Arms. Can only be purchased, for 600 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Single use, with a range of 6; can be stationed in cities or carried by gunpowder units (one per unit). 80 <img alt="Ranged Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/RangedStrength.png" width="16" height="16" /> Ranged Strength, reduced by 5 for every 2 tiles to its target. Can be intercepted, but takes 75% less damage from interception. +100% against cities and +50% against gunpowder units. Cannot gain promotions.
 
 The Guided Missile itself is not in Snowve; Iran is the only civ with a unit of this class.
 

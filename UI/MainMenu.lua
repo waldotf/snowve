@@ -2,7 +2,9 @@
 -- Main Menu
 --
 -- Snowve: a copy of the base game's Assets/UI/FrontEnd/MainMenu.lua (EUI ships
--- none) with two additions: Left/Right arrow keys step the front end background
+-- none) with these additions: LuaEvents.SnowveMainMenuShown from ShowHideHandler
+-- (FrontEnd.lua shows the GitLab links only with the main menu),
+-- Left/Right arrow keys step the front end background
 -- (FrontEnd.lua) back/forward (at the end), SnowveRescanMapsIfStale after
 -- Modding.ActivateDLC (MPGameDefaults.lua), and Reload from Autosave carrying on
 -- in OnSystemUpdateUI (SnowveReload_Continue). Re-copy it if the base file changes.
@@ -24,6 +26,7 @@ Controls.VersionNumber:SetText(versionNumber);
 
 
 function ShowHideHandler( bIsHide, bIsInit )
+    LuaEvents.SnowveMainMenuShown( not bIsHide );	-- Snowve: the GitLab links in FrontEnd.xml
     if( not bIsHide ) then
         Controls.Civ5Logo:SetTexture( "CivilzationV_Logo.dds" );
         

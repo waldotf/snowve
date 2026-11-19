@@ -322694,7 +322694,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_UNIT_SHAHED_DRONE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_SHAHED_DRONE_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_SHAHED_DRONE_HELP</Help>
-			<RangedCombat>70</RangedCombat>
+			<RangedCombat>80</RangedCombat>
 			<Cost>200</Cost>
 			<FaithCost>0</FaithCost>
 			<PurchaseOnly>true</PurchaseOnly>
