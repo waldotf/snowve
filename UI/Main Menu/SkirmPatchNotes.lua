@@ -1,20 +1,27 @@
 g_PatchNotes = {
  ID = "8.5.3-B4.1", ModVersion = "Malros Mod 8.5.3-B4.1",
- Subtitle = "Maps set up by the mod itself, Piety and Honor tuning, lobby tier changes",
+ Subtitle = "Six fantasy civilizations, cheaper Bengal and Wales crossbows, lobby tier changes",
  Sections = {
-  { Header = "Maps", Entries = {
-   "The mod now copies the Defiance maps into the game's map folder itself when the game starts, so they are listed even when the build was unpacked by hand. If it had to copy them, the main menu reloads once (\"Configuring Game Data\", a few seconds)."
-  } },
-  { Header = "Social policies and beliefs", Entries = {
-   "[COLOR_YELLOW]Professional Army[ENDCOLOR]: newly trained and purchased land units earn 50% more Great General points from combat.",
-   "[COLOR_YELLOW]Piety[ENDCOLOR] opener: +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital, no longer +1 [ICON_PRODUCTION] Production. Reformation: +1 of all yields from the Grand Temple (was +2).",
-   "[COLOR_YELLOW]Aristocracy[ENDCOLOR]: +25% [ICON_PRODUCTION] Production towards National Wonders only, no longer towards World Wonders.",
-   "[COLOR_YELLOW]Divine Inspiration[ENDCOLOR]: +2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders (was +3 [ICON_PEACE] Faith).",
-   "Republic, Discipline and Mandate of Heaven are back to their 8.5.3-B3.9 values: Republic +1 [ICON_PRODUCTION] Production in every city, Discipline +4 [ICON_FOOD] Food, [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from Courthouses, Mandate of Heaven +2 [ICON_FOOD] Food from Temples."
+  { Header = "New civilizations", Entries = {
+   "[COLOR_YELLOW]The Empire[ENDCOLOR] (Karl Franz, D tier): all units +10% [ICON_STRENGTH] Combat Strength during Golden Ages. Greatsword (Longswordsman), Steam Tank (Cavalry, Armored).",
+   "[COLOR_YELLOW]Ogre Kingdoms[ENDCOLOR] (Greasus, F tier): +1 [ICON_FOOD] Food in a city for each of its trade routes to another civilization, double [ICON_GOLD] Gold from capturing cities and Barbarian encampments. Irongut (Knight), Maw Pit (Temple).",
+   "[COLOR_YELLOW]Rohan[ENDCOLOR] (Th\195\169oden, D tier): mounted melee units +10% [ICON_STRENGTH] Combat Strength in open terrain. Rohirrim (Knight, 5 [ICON_MOVES] Movement), Mearas Stables (Stable).",
+   "[COLOR_YELLOW]Gondor[ENDCOLOR] (Aragorn, D tier): Workers build improvements 25% faster, +50% [ICON_PRODUCTION] Production towards Walls and Castles. Citadel Guard (Pikeman), Ithilien Ranger (Composite Bowman).",
+   "[COLOR_YELLOW]Mordor[ENDCOLOR] (Sauron, D tier): land combat units cost 25% less [ICON_GOLD] Gold maintenance. Morannon Orc (Swordsman), Nazg\195\187l (fighting Great General).",
+   "[COLOR_YELLOW]Isengard[ENDCOLOR] (Saruman, F tier): +10 [ICON_PRODUCTION] Production from removing Forests, Jungles and Marshes, +1 [ICON_PRODUCTION] Production from Lumber Mills. Uruk-hai (Longswordsman), Warg Rider (Horseman)."
   } },
   { Header = "Civilizations and units", Entries = {
-   "Lobby tiers: Argentina moves to A tier, Soviet Union to S tier.",
-   "[COLOR_YELLOW]Terracotta Warrior[ENDCOLOR]: new unit icon and its own unit flag."
+   "[COLOR_YELLOW]Bengal[ENDCOLOR]: Big Elephant Xbow costs 150 [ICON_PRODUCTION] Production (was 220). [COLOR_YELLOW]Wales[ENDCOLOR]: Saethwyr costs 135 [ICON_PRODUCTION] Production (was 155).",
+   "[COLOR_YELLOW]Sweden[ENDCOLOR]: Swedish Arms gives 2 Caroleans and costs 248 [ICON_PRODUCTION] Production (was 165).",
+   "Unique Warriors (Jaguar, Maori Warrior, Nelayan, Shona) become obsolete with Steel. [COLOR_YELLOW]R'lyeh[ENDCOLOR]: the Shoggoth never becomes obsolete.",
+   "[COLOR_YELLOW]Call of Duty[ENDCOLOR]: the 360 No-scoper has its own unit flag. [COLOR_YELLOW]Normandy[ENDCOLOR]: the Pedite's tooltip describes the Pedite.",
+   "Lobby tiers: Papal States to S; Lithuania, Texas and Wales to A; Aztecs to B; R'lyeh, Ukraine and Golden Horde to C; Skyrim to D; Hormuz to F."
+  } },
+  { Header = "Wonders", Entries = {
+   "[COLOR_YELLOW]Hanging Gardens[ENDCOLOR]: +8 [ICON_FOOD] Food (was +6)."
+  } },
+  { Header = "Maps", Entries = {
+   "Defiance maps: start positions are rated by the candidate tile itself (Hills and rivers on it count)."
   } }
  }
 };
@@ -28,13 +35,13 @@ g_MalrosChanges = {
   { Header = "New civilizations", Entries = {
    "[COLOR_YELLOW]S tier:[ENDCOLOR] Atlantis, Bingus Empire, Minecraft.",
    "[COLOR_YELLOW]A tier:[ENDCOLOR] Call of Duty, Pokemon, Sim City, Tikal.",
-   "[COLOR_YELLOW]B tier:[ENDCOLOR] Assassin's Creed, Olmec, Oregon, Paraguay, Qin, R'lyeh, Triumvirate, Wallachia.",
-   "[COLOR_YELLOW]C tier:[ENDCOLOR] Skyrim. [COLOR_YELLOW]D tier:[ENDCOLOR] Gondor, Mordor, North Korea, Rohan, The Empire. [COLOR_YELLOW]F tier:[ENDCOLOR] Isengard, Ogre Kingdoms.",
-   "[COLOR_YELLOW]The Empire[ENDCOLOR] gives all units +10% [ICON_STRENGTH] Combat Strength during Golden Ages. Greatsword (Longswordsman), Steam Tank (Cavalry, Armored, requires Iron).",
-   "[COLOR_YELLOW]The Ogre Kingdoms[ENDCOLOR] gains +1 [ICON_FOOD] Food in a city for each of its trade routes to another civilization and doubles [ICON_GOLD] Gold from capturing cities and clearing Barbarian encampments. Irongut (Knight, no Horses, heals 25 HP on kills), Maw Pit (Temple, +1 [ICON_FOOD] Food from worked Cattle and Sheep).",
+   "[COLOR_YELLOW]B tier:[ENDCOLOR] Assassin's Creed, Olmec, Oregon, Paraguay, Qin, Triumvirate, Wallachia.",
+   "[COLOR_YELLOW]C tier:[ENDCOLOR] R'lyeh. [COLOR_YELLOW]D tier:[ENDCOLOR] Gondor, Mordor, North Korea, Rohan, Skyrim, The Empire. [COLOR_YELLOW]F tier:[ENDCOLOR] Isengard, Ogre Kingdoms.",
+   "[COLOR_YELLOW]The Empire[ENDCOLOR]: all units get +10% [ICON_STRENGTH] Combat Strength during Golden Ages. Greatsword (Longswordsman), Steam Tank (Cavalry, Armored, requires Iron).",
+   "[COLOR_YELLOW]The Ogre Kingdoms[ENDCOLOR]: +1 [ICON_FOOD] Food in a city for each of its trade routes to another civilization, double [ICON_GOLD] Gold from capturing cities and clearing Barbarian encampments. Irongut (Knight, no Horses, heals 25 HP on kills), Maw Pit (Temple, +1 [ICON_FOOD] Food from worked Cattle and Sheep).",
    "[COLOR_YELLOW]Rohan[ENDCOLOR]: mounted melee units gain +10% [ICON_STRENGTH] Combat Strength in open terrain. Rohirrim (Knight, 5 [ICON_MOVES] Movement), Mearas Stables (Stable, +1 [ICON_CULTURE] Culture from worked Horses).",
-   "[COLOR_YELLOW]Gondor[ENDCOLOR] gets +50% [ICON_PRODUCTION] Production towards Walls and Castles. Workers build improvements 25% faster. Citadel Guard (Pikeman, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).",
-   "[COLOR_YELLOW]Mordor[ENDCOLOR] pays 25% less [ICON_GOLD] Gold maintenance for land combat units. Morannon Orc (Swordsman, 13 [ICON_STRENGTH] Combat Strength, 70 [ICON_PRODUCTION] Production, heals 25 HP after destroying an enemy unit), Nazg\195\187l (fighting Great General, 14 [ICON_STRENGTH] Combat Strength before the Medieval Era, increasing in later eras; adjacent enemy land units suffer -10% [ICON_STRENGTH] Combat Strength).",
+   "[COLOR_YELLOW]Gondor[ENDCOLOR]: +50% [ICON_PRODUCTION] Production towards Walls and Castles. Workers build improvements 25% faster. Citadel Guard (Pikeman, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).",
+   "[COLOR_YELLOW]Mordor[ENDCOLOR]: land combat units cost 25% less [ICON_GOLD] Gold maintenance. Morannon Orc (Swordsman, 13 [ICON_STRENGTH] Combat Strength, 70 [ICON_PRODUCTION] Production, heals 25 HP after destroying an enemy unit), Nazg\195\187l (fighting Great General, 14 [ICON_STRENGTH] Combat Strength before the Medieval Era, increasing in later eras; adjacent enemy land units suffer -10% [ICON_STRENGTH] Combat Strength).",
    "[COLOR_YELLOW]Isengard[ENDCOLOR]: +10 [ICON_PRODUCTION] Production from removing Forests, Jungles and Marshes. +1 [ICON_PRODUCTION] Production from Lumber Mills. Uruk-hai (Longswordsman, 145 [ICON_PRODUCTION] Production, no Iron), Warg Rider (Horseman, 95 [ICON_PRODUCTION] Production, no Horses).",
    "Abilities and uniques: see the Civilopedia."
   } },
@@ -43,6 +50,7 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]Prussia[ENDCOLOR]: Zielstrebigkeit cannot be combined with Logistics or Blitz. Fleiss: +25% [ICON_STRENGTH] Combat Strength for all units, ranged included.",
    "[COLOR_YELLOW]Tibet[ENDCOLOR]: +5 [ICON_PEACE] Faith on Mountain tiles in every city. [COLOR_YELLOW]Iceland[ENDCOLOR]: a free Skald at Guilds. [COLOR_YELLOW]Greenland[ENDCOLOR]: land units +5% [ICON_STRENGTH] Combat Strength in Tundra.",
    "[COLOR_YELLOW]Zimbabwe[ENDCOLOR]: +25% [ICON_PRODUCTION] Production towards buildings and military units in the [ICON_CAPITAL] Capital. [COLOR_YELLOW]Georgia[ENDCOLOR]: builds only the religious buildings of its city's religion. [COLOR_YELLOW]Sweden[ENDCOLOR]: Swedish Arms gives 2 Caroleans and costs 248 [ICON_PRODUCTION] Production.",
+   "[COLOR_YELLOW]Bengal[ENDCOLOR]: Big Elephant Xbow costs 150 [ICON_PRODUCTION] Production. [COLOR_YELLOW]Wales[ENDCOLOR]: Saethwyr costs 135 [ICON_PRODUCTION] Production. Unique Warriors (Jaguar, Maori Warrior, Nelayan, Shona) become obsolete with Steel. Shoggoth never becomes obsolete.",
    "Jaeger +20% [ICON_STRENGTH] Combat Strength when defending. Swiss Guard starts with Medic I and II. Percival has Medic I to III. Reisl\195\164ufer earns [ICON_GOLD] Gold equal to twice the strength of defeated enemies. Pracinha +20% outside friendly territory. Mehal Sefari +30% near the [ICON_CAPITAL] Capital. Sissi pillages without spending Movement."
   } },
   { Header = "Social policies", Entries = {
@@ -66,6 +74,7 @@ g_MalrosChanges = {
   { Header = "Units, buildings and wonders", Entries = {
    "Archers cannot take Targeting. Siege units cannot take Range or Logistics.",
    "Repairing a pillaged road or improvement takes several turns.",
+   "[COLOR_YELLOW]Hanging Gardens[ENDCOLOR]: +8 [ICON_FOOD] Food.",
    "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: 400 [ICON_PRODUCTION] Production. +50% [ICON_PRODUCTION] Production towards Workshops, Windmills and Factories, and +1 [ICON_PRODUCTION] Production from each of them.",
    "[COLOR_YELLOW]Terracotta Army[ENDCOLOR] (Metal Casting): a free Armory in its city and a Terracotta Warrior (20 [ICON_STRENGTH], March), +1 Great Engineer point. Duplicates no units.",
    "[COLOR_YELLOW]Red Fort[ENDCOLOR]: defensive buildings in all cities of its team are 25% more effective. [COLOR_YELLOW]Serai[ENDCOLOR]: +1 air unit slot, Airlift to cities with a Serai or Airport.",
