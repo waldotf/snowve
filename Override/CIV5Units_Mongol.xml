@@ -125689,6 +125689,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				Pedite
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_HELP_PEDITE">
+			<Text>Front-line land Unit of the Classical Era. Only Normandy may build it. Unlike the Swordsman it replaces, it starts with Shock I and Foraging, earns experience 100% faster and can build the Motte and Bailey.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_PEDITE_STRATEGY">
+			<Text>The Pedite is the Norman unique unit, replacing the Swordsman. It has the same [ICON_STRENGTH] Combat Strength, but starts with Shock I and Foraging and earns experience 100% faster. It can build the Motte and Bailey, which gives +100% [ICON_STRENGTH] Defensive Strength to the Unit on its tile.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_PERSIAN_IMMORTAL"> 
 			<Text>
 				Immortal
