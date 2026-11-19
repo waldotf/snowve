@@ -286451,7 +286451,7 @@
 			<MilitarySupport>true</MilitarySupport> 
 			<MilitaryProduction>true</MilitaryProduction> 
 			<Pillage>true</Pillage> 
-			<ObsoleteTech>TECH_METAL_CASTING</ObsoleteTech> 
+			<ObsoleteTech>TECH_STEEL</ObsoleteTech> 
 			<GoodyHutUpgradeUnitClass>UNITCLASS_SWORDSMAN</GoodyHutUpgradeUnitClass> 
 			<AdvancedStartCost>10</AdvancedStartCost> 
 			<XPValueAttack>3</XPValueAttack> 
@@ -286768,7 +286768,7 @@
 			<MilitarySupport>true</MilitarySupport> 
 			<MilitaryProduction>true</MilitaryProduction> 
 			<Pillage>true</Pillage> 
-			<ObsoleteTech>TECH_METAL_CASTING</ObsoleteTech> 
+			<ObsoleteTech>TECH_STEEL</ObsoleteTech> 
 			<GoodyHutUpgradeUnitClass>UNITCLASS_SWORDSMAN</GoodyHutUpgradeUnitClass> 
 			<AdvancedStartCost>10</AdvancedStartCost> 
 			<XPValueAttack>3</XPValueAttack> 
@@ -288596,7 +288596,7 @@
 			<MilitarySupport>true</MilitarySupport> 
 			<MilitaryProduction>true</MilitaryProduction> 
 			<Pillage>true</Pillage> 
-			<ObsoleteTech>TECH_METAL_CASTING</ObsoleteTech> 
+			<ObsoleteTech>TECH_STEEL</ObsoleteTech> 
 			<GoodyHutUpgradeUnitClass>UNITCLASS_SWORDSMAN</GoodyHutUpgradeUnitClass> 
 			<AdvancedStartCost>10</AdvancedStartCost> 
 			<WorkRate>100</WorkRate> 
@@ -289950,7 +289950,7 @@
 			<MilitarySupport>true</MilitarySupport> 
 			<MilitaryProduction>true</MilitaryProduction> 
 			<Pillage>true</Pillage> 
-			<ObsoleteTech>TECH_METAL_CASTING</ObsoleteTech> 
+			<ObsoleteTech>TECH_STEEL</ObsoleteTech> 
 			<GoodyHutUpgradeUnitClass>UNITCLASS_SPEARMAN</GoodyHutUpgradeUnitClass> 
 			<AdvancedStartCost>10</AdvancedStartCost> 
 			<WorkRate>100</WorkRate> 
@@ -291898,7 +291898,6 @@
 			<MilitaryProduction>true</MilitaryProduction>
 			<Pillage>true</Pillage>
 			<PrereqTech>TECH_STEEL</PrereqTech>
-			<ObsoleteTech>TECH_GUNPOWDER</ObsoleteTech>
 			<GoodyHutUpgradeUnitClass>UNITCLASS_MUSKETMAN</GoodyHutUpgradeUnitClass>
 			<AdvancedStartCost>25</AdvancedStartCost>
 			<XPValueAttack>3</XPValueAttack>
