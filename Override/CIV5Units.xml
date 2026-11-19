@@ -27546,7 +27546,7 @@ Fruitstrike
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
+			<BeliefType>BELIEF_CHORAL_MUSIC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
@@ -28723,25 +28723,25 @@ Fruitstrike
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
+			<BeliefType>BELIEF_CHORAL_MUSIC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
+			<BeliefType>BELIEF_CHORAL_MUSIC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
+			<BeliefType>BELIEF_CHORAL_MUSIC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
+			<BeliefType>BELIEF_CHORAL_MUSIC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<YieldChange>3</YieldChange>
@@ -34194,63 +34194,6 @@ Fruitstrike
 			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
 			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
 		</Row>
-<!---		<Row>
-			<ID>90</ID>
-			<Type>BELIEF_CHORAL_MUSIQ</Type>
-			<Description>TXT_KEY_BELIEF_CHORAL_MUSIQ</Description>
-			<ShortDescription>TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT</ShortDescription>
-			<Pantheon>false</Pantheon>
-			<Founder>false</Founder>
-			<Follower>true</Follower>
-			<Enhancer>false</Enhancer>
-			<Reformation>false</Reformation>
-			<RequiresPeace>false</RequiresPeace>
-			<ConvertsBarbarians>false</ConvertsBarbarians>
-			<FaithPurchaseAllGreatPeople>false</FaithPurchaseAllGreatPeople>
-			<MinPopulation>0</MinPopulation>
-			<MinFollowers>0</MinFollowers>
-			<MaxDistance>0</MaxDistance>
-			<CityGrowthModifier>0</CityGrowthModifier>
-			<FaithFromKills>0</FaithFromKills>
-			<FaithFromDyingUnits>0</FaithFromDyingUnits>
-			<RiverHappiness>0</RiverHappiness>
-			<HappinessPerCity>0</HappinessPerCity>
-			<HappinessPerFollowingCity>0</HappinessPerFollowingCity>
-			<HappinessPerXPeacefulForeignFollowers>0</HappinessPerXPeacefulForeignFollowers>
-			<PlotCultureCostModifier>0</PlotCultureCostModifier>
-			<CityRangeStrikeModifier>0</CityRangeStrikeModifier>
-			<CombatModifierEnemyCities>0</CombatModifierEnemyCities>
-			<CombatModifierFriendlyCities>0</CombatModifierFriendlyCities>
-			<FriendlyHealChange>0</FriendlyHealChange>
-			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
-			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
-			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>0</PlayerHappiness>
-			<PlayerCultureModifier>0</PlayerCultureModifier>
-			<GoldPerFollowingCity>0</GoldPerFollowingCity>
-			<GoldPerXFollowers>0</GoldPerXFollowers>
-			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
-			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
-			<SpreadDistanceModifier>0</SpreadDistanceModifier>
-			<SpreadStrengthModifier>0</SpreadStrengthModifier>
-			<ProphetStrengthModifier>0</ProphetStrengthModifier>
-			<ProphetCostModifier>0</ProphetCostModifier>
-			<MissionaryStrengthModifier>0</MissionaryStrengthModifier>
-			<MissionaryCostModifier>0</MissionaryCostModifier>
-			<FriendlyCityStateSpreadModifier>0</FriendlyCityStateSpreadModifier>
-			<GreatPersonExpendedFaith>0</GreatPersonExpendedFaith>
-			<CityStateMinimumInfluence>0</CityStateMinimumInfluence>
-			<CityStateInfluenceModifier>0</CityStateInfluenceModifier>
-			<OtherReligionPressureErosion>0</OtherReligionPressureErosion>
-			<SpyPressure>0</SpyPressure>
-			<InquisitorPressureRetention>0</InquisitorPressureRetention>
-			<FaithBuildingTourism>0</FaithBuildingTourism>
-			<MissionaryExtraSpreads>0</MissionaryExtraSpreads>
-			<ExtraTradeRoutes>0</ExtraTradeRoutes>
-			<FaithPerForeignTradeRoute>0</FaithPerForeignTradeRoute>
-			<SpreadModifierOwnedCities>0</SpreadModifierOwnedCities>
-			<SpreadModifierUnownedCities>0</SpreadModifierUnownedCities>
-		</Row> -->
 		<Row>
 			<ID>91</ID>
 			<Type>BELIEF_RELIGIOUS_FART</Type>
@@ -36033,9 +35976,9 @@ Fruitstrike
 			<Follower>true</Follower>
 		</Row>
 		<Row>
-			<Type>BELIEF_CHORAL_MUSIQ</Type>
-			<Description>TXT_KEY_BELIEF_CHORAL_MUSIQ</Description>
-			<ShortDescription>TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT</ShortDescription>
+			<Type>BELIEF_CHORAL_MUSIC</Type>
+			<Description>TXT_KEY_BELIEF_CHORAL_MUSIC</Description>
+			<ShortDescription>TXT_KEY_BELIEF_CHORAL_MUSIC_SHORT</ShortDescription>
 			<Follower>true</Follower>
 			<MutuallyExclusiveGroup>0</MutuallyExclusiveGroup>
 		</Row>
