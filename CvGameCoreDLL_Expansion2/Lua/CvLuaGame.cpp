@@ -311,6 +311,7 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 	Method(GetSettlePlanMessagesFrom);
 	Method(SetHighContrastCivColors);
 	Method(IsHighContrastCivColors);
+	Method(SetChumpCheck);
 
 	Method(GetNumCitiesPolicyCostMod);
 	Method(GetNumCitiesTechCostMod);
@@ -2156,6 +2157,13 @@ int CvLuaGame::lIsHighContrastCivColors(lua_State* L)
 {
 	lua_pushboolean(L, CvGame::IsHighContrastCivColors());
 	return 1;
+}
+//------------------------------------------------------------------------------
+//void SetChumpCheck(bool bOn); this machine only: nothing is sent (CvGame::SetChumpCheck)
+int CvLuaGame::lSetChumpCheck(lua_State* L)
+{
+	CvGame::SetChumpCheck(lua_toboolean(L, 1) != 0);
+	return 0;
 }
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetNumCitiesPolicyCostMod(lua_State* L)

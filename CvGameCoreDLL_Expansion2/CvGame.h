@@ -398,6 +398,9 @@ public:
 	// High-contrast civ colors: a display setting each player turns on for themselves (map options panel); local only
 	static void SetHighContrastCivColors(bool bOn, bool bRefresh);
 	static bool IsHighContrastCivColors();
+	// Chump Check: ask before founding a city off the team's city spot marks (map options panel); local only
+	static void SetChumpCheck(bool bOn);
+	static bool IsChumpCheck();
 
 	bool isMPOption(MultiplayerOptionTypes eIndex) const;
 	void setMPOption(MultiplayerOptionTypes eIndex, bool bEnabled);
@@ -607,6 +610,7 @@ public:
 	void DoSettlePlanMessage(PlayerTypes ePlayer, int iCode);
 	void ClearSettlePlanMarksNear(TeamTypes eTeam, int iX, int iY);
 	const std::vector<SettlePlanMark>& GetSettlePlanMarks() const;
+	bool IsSettlePlanMarkAt(TeamTypes eTeam, int iPlot) const;
 	const std::vector<SettlePlanArrow>& GetSettlePlanArrows() const;
 	int GetSettlePlanVersion() const;
 	int GetSettlePlanMessagesFrom(PlayerTypes ePlayer) const;

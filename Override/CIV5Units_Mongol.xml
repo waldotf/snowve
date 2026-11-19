@@ -815,6 +815,41 @@
 			Player Indicators panel
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_OPTION"> 
+		<Text>
+			Chump Check
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_OPTION_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]Chump Check[ENDCOLOR][NEWLINE]Ask before founding a city on a tile with none of your team's city spots marked. Your screen only.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_TITLE"> 
+		<Text>
+			Chump Check
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_TEXT"> 
+		<Text>
+			No city spot is marked on this tile. Found a city here anyway?
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_NEAREST"> 
+		<Text>
+			The nearest city spot is {1_Num} {1_Num: plural 1?tile; other?tiles;} away.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_YES"> 
+		<Text>
+			Found City
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_NO"> 
+		<Text>
+			Cancel
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION_TT"> 
 		<Text>
 			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the top-left panel with each teammate's city spots and arrows. Press the Player Indicator key (G by default) on a tile to mark a city spot, or hold and drag to draw an arrow.

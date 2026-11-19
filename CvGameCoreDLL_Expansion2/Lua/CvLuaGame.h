@@ -309,6 +309,7 @@ protected:
 	// High-contrast civ colors, a per-player display setting (CvGame::SetHighContrastCivColors); local only
 	static int lSetHighContrastCivColors(lua_State* L);
 	static int lIsHighContrastCivColors(lua_State* L);
+	static int lSetChumpCheck(lua_State* L);
 
 	static int lGetNumCitiesPolicyCostMod(lua_State* L);
 	static int lGetNumCitiesTechCostMod(lua_State* L);

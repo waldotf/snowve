@@ -691,6 +691,17 @@ Controls.ShowSettlePlanPanel:RegisterCheckHandler( function( bIsChecked )
 	LuaEvents.SnowveSettlePlanPanelToggled( bIsChecked );
 end );
 
+-- Chump Check checkbox: UI/SnowveChumpCheck asks before founding a city on a tile with none of the team's city spot
+-- marks. Same per-machine user data; off unless ticked.
+local function IsChumpCheckEnabled()
+	return g_StreamerUserData.GetValue( "bEnabledChumpCheck" ) == 1;
+end
+
+Controls.ChumpCheck:RegisterCheckHandler( function( bIsChecked )
+	g_StreamerUserData.SetValue( "bEnabledChumpCheck", bIsChecked and 1 or 0 );
+	LuaEvents.SnowveChumpCheckToggled( bIsChecked );
+end );
+
 ----------------------------------------------------------------
 -- Button column beside the minimap, bottom to top: strategic view and map
 -- options (both in the XML stack), then turn timer (only when the turn timer is
@@ -722,6 +733,7 @@ Controls.ShowStreamerPanel:SetCheck( IsStreamerPanelEnabled() );
 Controls.ShowTimerSpeedButton:SetCheck( IsTimerSpeedButtonEnabled() );
 Controls.HighContrastCivColors:SetCheck( IsHighContrastCivColorsEnabled() );
 Controls.ShowSettlePlanPanel:SetCheck( IsSettlePlanPanelEnabled() );
+Controls.ChumpCheck:SetCheck( IsChumpCheckEnabled() );
 Controls.NotificationClickGuard:SetCheck( IsNotificationClickGuardEnabled() );
 Controls.RightCurtainBlock:SetHide( not IsNotificationClickGuardEnabled() );
 
