@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Maps
+
+- Defiance maps: when picking start positions, the map now rates the candidate tile itself (Hills and rivers on it count). Before, every candidate was rated with the same tile in the map corner.
+
 ### Civilizations
 
 - Sweden – Swedish Arms gives 2 Caroleans (was 1, as its tooltip already said) and costs 248 Production (was 165).
