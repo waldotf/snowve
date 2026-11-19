@@ -43324,7 +43324,7 @@
 		<Row> 
 			<BuildingType>BUILDING_HANGING_GARDEN</BuildingType> 
 			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>6</Yield> 
+			<Yield>8</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MUGHAL_FORT</BuildingType> 

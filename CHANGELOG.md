@@ -14,6 +14,10 @@
 - Wales moves from S tier to A tier in the lobby's tier list.
 - Call of Duty – the 360 No-scoper has its own unit flag on the map (a crossbow inside a circular arrow) instead of the Crossbowman's.
 
+### Wonders
+
+- Hanging Gardens: +8 Food (was +6).
+
 ## 8.5.3-B4.1
 
 ### Maps
