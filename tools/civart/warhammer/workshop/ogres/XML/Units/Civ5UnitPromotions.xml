@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 9/18/2014 4:04:49 PM -->
+<GameData>
+	<UnitPromotions>
+		-<Row>
+			<Type>PROMOTION_FEEDING</Type>
+			<Description>TXT_KEY_PROMOTION_FEEDING</Description>
+			<Help>TXT_KEY_PROMOTION_FEEDING_HELP</Help>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<HPHealedIfDestroyEnemy>25</HPHealedIfDestroyEnemy>
+			<HealIfDestroyExcludesBarbarians>false</HealIfDestroyExcludesBarbarians>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_FEEDING</PediaEntry>
+			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
+	</UnitPromotions>
+	-<Language_en_US>
+		-<Row Tag="TXT_KEY_PROMOTION_FEEDING">
+			<Text>Feeding</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_PROMOTION_FEEDING_HELP">
+			-<Text>
+				Partially heals with every kill.
+			</Text>
+		</Row>
+	</Language_en_US>
+</GameData>

@@ -22,6 +22,48 @@
 
 #include "LintFree.h"
 
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+namespace
+{
+	bool IsForeignMajorTradeRoute(PlayerTypes eOriginPlayer, PlayerTypes eDestPlayer)
+	{
+		if (eDestPlayer == eOriginPlayer || eDestPlayer < 0 || eDestPlayer >= MAX_PLAYERS)
+		{
+			return false;
+		}
+
+		const CvPlayer& kDestPlayer = GET_PLAYER(eDestPlayer);
+		return !kDestPlayer.isMinorCiv() && !kDestPlayer.isBarbarian();
+	}
+
+	void RefreshForeignTradeRouteCityYields(const CvCity* pOriginCity, PlayerTypes eOriginPlayer)
+	{
+		if (pOriginCity == NULL || pOriginCity->getOwner() != eOriginPlayer || eOriginPlayer < 0 || eOriginPlayer >= MAX_PLAYERS)
+		{
+			return;
+		}
+
+		const CvPlayerTraits* pTraits = GET_PLAYER(eOriginPlayer).GetPlayerTraits();
+		if (pTraits == NULL)
+		{
+			return;
+		}
+
+		for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+		{
+			if (pTraits->GetCityYieldChangePerForeignTradeRoute((YieldTypes)iYield) != 0)
+			{
+				// The city reads the route list directly. Refresh the UI's displayed yields.
+				DLLUI->setDirty(CityScreen_DIRTY_BIT, true);
+				DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
+				DLLUI->setDirty(GameData_DIRTY_BIT, true);
+				return;
+			}
+		}
+	}
+}
+#endif
+
 //=====================================
 // CvGameTrade
 //=====================================
@@ -445,6 +487,13 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 
 	pOriginCity->GetCityReligions()->UpdateNumTradeRouteConnections(pDestCity);
 	pDestCity->GetCityReligions()->UpdateNumTradeRouteConnections(pOriginCity);
+
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	if (IsForeignMajorTradeRoute(eOriginPlayer, eDestPlayer))
+	{
+		RefreshForeignTradeRouteCityYields(pOriginCity, eOriginPlayer);
+	}
+#endif
 
 	CreateVis(iNewTradeRouteIndex);
 	MoveUnit(iNewTradeRouteIndex);
@@ -1073,6 +1122,11 @@ bool CvGameTrade::EmptyTradeRoute(int iIndex)
 	PlayerTypes eOriginPlayer = kTradeConnection.m_eOriginOwner;
 	PlayerTypes eDestPlayer = kTradeConnection.m_eDestOwner;
 
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	const CvPlot* pOriginPlot = IsForeignMajorTradeRoute(eOriginPlayer, eDestPlayer)
+		? GC.getMap().plot(kTradeConnection.m_iOriginX, kTradeConnection.m_iOriginY) : NULL;
+#endif
+
 	// Remove any visualization
 	if (kTradeConnection.m_unitID != -1)
 	{
@@ -1112,6 +1166,13 @@ bool CvGameTrade::EmptyTradeRoute(int iIndex)
 
 	GET_PLAYER(eOriginPlayer).GetTrade()->UpdateTradeConnectionValues();
 	GET_PLAYER(eDestPlayer).GetTrade()->UpdateTradeConnectionValues();
+
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	if (pOriginPlot != NULL)
+	{
+		RefreshForeignTradeRouteCityYields(pOriginPlot->getPlotCity(), eOriginPlayer);
+	}
+#endif
 
 	gDLL->TradeVisuals_DestroyRoute(iIndex, eOriginPlayer);
 	return true;
@@ -1984,6 +2045,36 @@ bool CvGameTrade::IsUnitIDUsed (int iUnitID)
 
 	return false;
 }
+
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+//	--------------------------------------------------------------------------------
+int CvGameTrade::GetNumOutgoingForeignTradeRoutesFromCity(const CvCity& kCity) const
+{
+	int iCount = 0;
+	const PlayerTypes eOwner = kCity.getOwner();
+	const int iCityX = kCity.getX();
+	const int iCityY = kCity.getY();
+
+	for (uint ui = 0; ui < m_aTradeConnections.size(); ++ui)
+	{
+		const TradeConnection& kConnection = m_aTradeConnections[ui];
+		if (kConnection.m_iID < 0 || kConnection.m_eOriginOwner != eOwner
+			|| kConnection.m_iOriginX != iCityX || kConnection.m_iOriginY != iCityY
+			|| !IsForeignMajorTradeRoute(eOwner, kConnection.m_eDestOwner))
+		{
+			continue;
+		}
+
+		const CvPlot* pDestPlot = GC.getMap().plot(kConnection.m_iDestX, kConnection.m_iDestY);
+		const CvCity* pDestCity = pDestPlot ? pDestPlot->getPlotCity() : NULL;
+		if (pDestCity != NULL && pDestCity->getOwner() == kConnection.m_eDestOwner)
+		{
+			++iCount;
+		}
+	}
+	return iCount;
+}
+#endif
 
 //	--------------------------------------------------------------------------------
 CvCity* CvGameTrade::GetOriginCity(const TradeConnection& kTradeConnection)

@@ -407,6 +407,9 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetTraitYieldChangeFromNonCapitalPassingTradeRoutes);
 #endif
 
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+	Method(GetTraitYieldChangeFromForeignTradeRoutes);
+#endif
 	Method(GetBaseYieldRateFromReligion);
 	Method(ChangeBaseYieldRateFromReligion);
 
@@ -3188,6 +3191,13 @@ int CvLuaCity::lGetTraitYieldChangeFromCapitalPassingTradeRoutes(lua_State* L)
 int CvLuaCity::lGetTraitYieldChangeFromNonCapitalPassingTradeRoutes(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetTraitYieldChangeFromNonCapitalPassingTradeRoutes);
+}
+#endif
+
+#ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
+int CvLuaCity::lGetTraitYieldChangeFromForeignTradeRoutes(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetTraitYieldChangeFromForeignTradeRoutes);
 }
 #endif
 //------------------------------------------------------------------------------

@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 10/13/2014 7:09:39 PM -->
+<GameData>
+	-<Buildings>
+		-<Row>
+			<Type>BUILDING_MAWPIT</Type>
+			<Description>TXT_KEY_BUILDING_MAWPIT_DESC</Description>
+			<Civilopedia>TXT_KEY_BUILDING_MAWPIT_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_MAWPIT_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_MAWPIT_HELP</Help>
+			<ThemingBonusHelp/>
+			<Quote/>
+			<GoldMaintenance>0</GoldMaintenance>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<TeamShare>0</TeamShare>
+			<Water>0</Water>
+			<River>0</River>
+			<FreshWater>0</FreshWater>
+			<Mountain>0</Mountain>
+			<NearbyMountainRequired>0</NearbyMountainRequired>
+			<Hill>0</Hill>
+			<Flat>0</Flat>
+			<FoundsReligion>0</FoundsReligion>
+			<IsReligious>0</IsReligious>
+			<BorderObstacle>0</BorderObstacle>
+			<PlayerBorderObstacle>0</PlayerBorderObstacle>
+			<Capital>0</Capital>
+			<GoldenAge>0</GoldenAge>
+			<MapCentering>0</MapCentering>
+			<NeverCapture>0</NeverCapture>
+			<NukeImmune>0</NukeImmune>
+			<AllowsWaterRoutes>0</AllowsWaterRoutes>
+			<ExtraLuxuries>0</ExtraLuxuries>
+			<DiplomaticVoting>0</DiplomaticVoting>
+			<AffectSpiesNow>0</AffectSpiesNow>
+			<NullifyInfluenceModifier>0</NullifyInfluenceModifier>
+			<Cost>175</Cost>
+			<FaithCost>0</FaithCost>
+			<LeagueCost>0</LeagueCost>
+			<UnlockedByBelief>0</UnlockedByBelief>
+			<UnlockedByLeague>0</UnlockedByLeague>
+			<HolyCity>0</HolyCity>
+			<NumCityCostMod>0</NumCityCostMod>
+			<HurryCostModifier>25</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>66</ConquestProb>
+			<CitiesPrereq>0</CitiesPrereq>
+			<LevelPrereq>0</LevelPrereq>
+			<CultureRateModifier>0</CultureRateModifier>
+			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
+			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
+			<GreatPersonExpendGold>0</GreatPersonExpendGold>
+			<GoldenAgeModifier>0</GoldenAgeModifier>
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
+			<Experience>0</Experience>
+			<GlobalExperience>0</GlobalExperience>
+			<FoodKept>0</FoodKept>
+			<Airlift>0</Airlift>
+			<AirModifier>0</AirModifier>
+			<NukeModifier>0</NukeModifier>
+			<NukeExplosionRand>0</NukeExplosionRand>
+			<HealRateChange>0</HealRateChange>
+			<Happiness>0</Happiness>
+			<UnmoddedHappiness>0</UnmoddedHappiness>
+			<UnhappinessModifier>0</UnhappinessModifier>
+			<HappinessPerCity>0</HappinessPerCity>
+			<HappinessPerXPolicies>0</HappinessPerXPolicies>
+			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
+			<NoOccupiedUnhappiness>0</NoOccupiedUnhappiness>
+			<WorkerSpeedModifier>0</WorkerSpeedModifier>
+			<MilitaryProductionModifier>0</MilitaryProductionModifier>
+			<SpaceProductionModifier>0</SpaceProductionModifier>
+			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
+			<BuildingProductionModifier>0</BuildingProductionModifier>
+			<WonderProductionModifier>0</WonderProductionModifier>
+			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
+			<CapturePlunderModifier>0</CapturePlunderModifier>
+			<PolicyCostModifier>0</PolicyCostModifier>
+			<PlotCultureCostModifier>0</PlotCultureCostModifier>
+			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
+			<PlotBuyCostModifier>0</PlotBuyCostModifier>
+			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier>
+			<GlobalPopulationChange>0</GlobalPopulationChange>
+			<TechShare>0</TechShare>
+			<FreeTechs>0</FreeTechs>
+			<FreePolicies>0</FreePolicies>
+			<FreeGreatPeople>0</FreeGreatPeople>
+			<MedianTechPercentChange>0</MedianTechPercentChange>
+			<Gold>0</Gold>
+			<AllowsRangeStrike>0</AllowsRangeStrike>
+			<Espionage>0</Espionage>
+			<AllowsFoodTradeRoutes>0</AllowsFoodTradeRoutes>
+			<AllowsProductionTradeRoutes>0</AllowsProductionTradeRoutes>
+			<Defense>0</Defense>
+			<ExtraCityHitPoints>0</ExtraCityHitPoints>
+			<GlobalDefenseMod>0</GlobalDefenseMod>
+			<MinorFriendshipChange>0</MinorFriendshipChange>
+			<VictoryPoints>0</VictoryPoints>
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
+			<ReligiousPressureModifier>0</ReligiousPressureModifier>
+			<EspionageModifier>0</EspionageModifier>
+			<GlobalEspionageModifier>0</GlobalEspionageModifier>
+			<ExtraSpies>0</ExtraSpies>
+			<SpyRankChange>0</SpyRankChange>
+			<InstantSpyRankChange>0</InstantSpyRankChange>
+			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
+			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
+			<NumTradeRouteBonus>0</NumTradeRouteBonus>
+			<LandmarksTourismPercent>0</LandmarksTourismPercent>
+			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
+			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
+			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
+			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
+			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
+			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
+			<BuildingClass>BUILDINGCLASS_TEMPLE</BuildingClass>
+			<ArtDefineTag/>
+			<NearbyTerrainRequired/>
+			<ProhibitedCityTerrain/>
+			<VictoryPrereq/>
+			<FreeStartEra/>
+			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
+			<ObsoleteTech/>
+			<EnhancedYieldTech/>
+			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<FreeBuilding/>
+			<FreeBuildingThisCity/>
+			<FreePromotion/>
+			<TrainedFreePromotion/>
+			<FreePromotionRemoved/>
+			<ReplacementBuildingClass/>
+			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
+			<PolicyBranchType/>
+			<SpecialistType/>
+			<SpecialistCount>0</SpecialistCount>
+			<GreatWorkSlotType/>
+			<FreeGreatWork/>
+			<GreatWorkCount>0</GreatWorkCount>
+			<SpecialistExtraCulture>0</SpecialistExtraCulture>
+			<GreatPeopleRateChange>0</GreatPeopleRateChange>
+			<ExtraLeagueVotes>0</ExtraLeagueVotes>
+			<CityWall>0</CityWall>
+			<DisplayPosition>0</DisplayPosition>
+			<PortraitIndex>0</PortraitIndex>
+			<WonderSplashImage/>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<WonderSplashAudio/>
+			<IconAtlas>BUILDING_MAWPIT_ATLAS</IconAtlas>
+			<ArtInfoCulturalVariation>0</ArtInfoCulturalVariation>
+			<ArtInfoEraVariation>0</ArtInfoEraVariation>
+			<ArtInfoRandomVariation>0</ArtInfoRandomVariation>
+		</Row>
+	</Buildings>
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>BUILDING_MAWPIT_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ART/MawPitAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>BUILDING_MAWPIT_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>ART/MawPitAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>BUILDING_MAWPIT_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ART/MawPitAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>BUILDING_MAWPIT_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ART/MawPitAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
+
+	<!-- Building_AreaYieldModifiers -->
+	<!-- Building_BuildingClassHappiness -->
+	<!-- Building_BuildingClassYieldChanges -->
+
+	-<Building_ClassesNeededInCity>
+		-<Row>
+			<BuildingType>BUILDING_MAWPIT</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
+		</Row>
+	</Building_ClassesNeededInCity>
+
+	<!-- Building_FreeUnits -->
+	<!-- Building_DomainFreeExperiences -->
+	<!-- Building_DomainFreeExperiencePerGreatWork -->
+	<!-- Building_DomainProductionModifiers -->
+	<!-- Building_FreeSpecialistCounts -->
+
+	-<Building_Flavors>
+
+		-<Row>
+			<BuildingType>BUILDING_MAWPIT</BuildingType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		-<Row>
+			<BuildingType>BUILDING_MAWPIT</BuildingType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		-<Row>
+			<BuildingType>BUILDING_MAWPIT</BuildingType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		-<Row>
+			<BuildingType>BUILDING_MAWPIT</BuildingType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+	</Building_Flavors>
+
+	<!-- Building_GlobalYieldModifiers -->
+	<!-- Building_HurryModifiers -->
+	<!-- Building_LocalResourceAnds -->
+	<!-- Building_LocalResourceOrs -->
+	<!-- Building_LockedBuildingClasses -->
+	<!-- Building_PrereqBuildingClasses -->
+	<!-- Building_ResourceQuantity -->
+	<!-- Building_ResourceQuantityRequirements -->
+	<!-- Building_ResourceYieldModifiers -->
+	<!-- Building_ResourceCultureChanges -->
+	<!-- Building_ResourceFaithChanges -->
+	<!-- Building_RiverPlotYieldChanges -->
+	<!-- Building_SeaPlotYieldChanges -->
+	<!-- Building_LakePlotYieldChanges -->
+	<!-- Building_SeaResourceYieldChanges -->
+
+
+	<Building_ResourceYieldChanges>
+		-<Row>
+			<BuildingType>BUILDING_MAWPIT</BuildingType>
+			<ResourceType>RESOURCE_COW</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		-<Row>
+			<BuildingType>BUILDING_MAWPIT</BuildingType>
+			<ResourceType>RESOURCE_SHEEP</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Building_ResourceYieldChanges>
+
+
+	<!-- Building_FeatureYieldChanges -->
+	<!-- Building_TerrainYieldChanges -->
+	<!-- Building_SpecialistYieldChanges -->
+	<!-- Building_UnitCombatFreeExperiences -->
+	<!-- Building_UnitCombatProductionModifiers -->
+	<!-- Building_TechAndPrereqs -->
+
+	-<Building_YieldChanges>
+		<Row>
+			<BuildingType>BUILDING_MAWPIT</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MAWPIT</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Building_YieldChanges>
+
+	<!-- Building_YieldChangesPerPop -->
+	<!-- Building_YieldChangesPerReligion -->
+	<!-- Building_TechEnhancedYieldChanges -->
+
+	-<Building_YieldModifiers>
+		-<Row>
+			<BuildingType>BUILDING_MAWPIT</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>5</Yield>
+		</Row>
+	</Building_YieldModifiers>
+
+	<!-- Building_ThemingBonuses -->
+
+	-<Language_en_US>
+		-<Row Tag="TXT_KEY_BUILDING_MAWPIT_DESC">
+			<Text>Maw Pit</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_BUILDING_MAWPIT_PEDIA">
+			-<Text>
+				Maw Pits are the centre of an Ogre tribe's culture and religion.  They are simple stake-lined holes dug into the ground, intended to represent the Great Maw, the Ogres' eternally hungry god.  Before a feast or a battle, choice cuts of bloody red meat are tossed into the Maw Pit as an offering to the Great Maw.  Various disputes are also settled by violent duels between accuser and accused, which take place in the Pit.  Traditionally, the victor eats an ear or a couple of fingers from the loser, unless the dispute is extreme: duels to settle leadership of the tribe, for instance, typically end with the winner devouring the loser entirely.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_BUILDING_MAWPIT_STRATEGY">
+			<Text>
+				The Maw Pit is the centre of a tribe's religious and martial rituals.  A Classical-era building replacing the Temple, it provides a boost to your city's [ICON_FOOD] Food and [ICON_PEACE] Faith, helping it to grow.  If your city is working [ICON_RES_COW] Cattle or [ICON_RES_SHEEP] Sheep resources, they will yield an additional +1 [ICON_FOOD] Food.  The Maw Pit requires a Shrine.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_BUILDING_MAWPIT_HELP">
+			<Text>+1 [ICON_FOOD] Food, +5% [ICON_FOOD] Food and +1 [ICON_PEACE] Faith.  All Cattle and Sheep resources worked by this city produce an additional +1 [ICON_FOOD].  The Maw Pit is unique to the Ogre Kingdoms and requires a Shrine, like the Temple it replaces.  Unlike the Temple, a Maw Pit costs no maintenance, but produces less Faith.</Text>
+		</Row>
+	</Language_en_US>
+</GameData>

@@ -597,6 +597,8 @@
 #define SKIRM_MOROCCO
 /// Trait_InternalTradeRouteYieldChanges (TraitType, YieldType, Yield): flat yield on internal food/production trade routes.
 #define SKIRM_TRAIT_INTERNAL_TRADE_ROUTE_YIELD_CHANGES
+/// Trait_CityYieldChangesPerForeignTradeRoute (TraitType, YieldType, Yield): flat yield in the city sending each route to another major civ.
+#define SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
 /// Trait_RiverCityYieldChanges (TraitType, YieldType, Yield): flat yield in cities founded on a river plot.
 #define SKIRM_TRAIT_RIVER_CITY_YIELD_CHANGES
 /// Building_TradeRouteYieldChanges (BuildingType, YieldType, Yield): flat yield added to trade routes sent to a city with this building (benefits the route origin player).

@@ -4,6 +4,8 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 
 ## New civilizations
 
+- **Gondor** (Aragorn, D). Workers build improvements 25% faster. +50% Production towards Walls and Castles. Citadel Guard (Pikeman, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).
+- **Mordor** (Sauron, D). Land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 13 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras; adjacent enemy land units suffer -10% Combat Strength).
 - **Atlantis** (Amphitrite, S): internal trade routes +3 Food and +1 Culture, River tiles +1 Gold from Civil Service. River Guardian (Spearman), Atlantean Cargo Ship (Caravan).
 - **Bingus Empire** (Bingus, S): +1 Happiness from cities on rivers. Bingus Worker (cheaper, no maintenance), Bingus Colosseum (+2 Production, +1 Food while the city has no Granary).
 - **Minecraft** (Steve, S): Creative Mode, choose a bonus for the Capital every turn. Steve (Worker), Creeper (Catapult), Crafting Table (Workshop).
@@ -21,6 +23,10 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Triumvirate** (Crassus, B): units bought with Gold cost 20% less, military ones start with 15 XP. +2 Gold in garrisoned cities. Legio Mercenaria (Swordsman, Gold only), Cohors Vigilum (Workshop).
 - **Wallachia** (Vlad III, B): Markets, Workshops and Universities +1 Culture, +1 Gold and less Unhappiness. Viteaz (Knight), Fortified Church (improvement, -10% Combat Strength for adjacent enemies).
 - **Skyrim** (Dragonborn, C): +1 Faith in cities training a unit, melee units move after attacking. Dovahkiin (Spearman, pushes back the enemies it attacks), Sovngarde (Shrine).
+- **The Empire** (Karl Franz, D) gives all units +10% Combat Strength during Golden Ages. Greatsword (Longswordsman), Steam Tank (Cavalry, Armored, requires Iron).
+- **The Ogre Kingdoms** (Greasus, F) gains +1 Food in a city for each of its trade routes to another civilization and doubles Gold from capturing cities and clearing Barbarian encampments. Irongut (Knight, no Horses, heals 25 HP on kills), Maw Pit (Temple, +1 Food from worked Cattle and Sheep).
+- **Rohan** (Théoden, D): mounted melee units gain +10% Combat Strength in open terrain. Rohirrim (Knight, 5 Movement), Mearas Stables (Stable, +1 Culture from worked Horses).
+- **Isengard** (Saruman, F): +10 Production from removing Forests, Jungles and Marshes. +1 Production from Lumber Mills. Uruk-hai (Longswordsman, 145 Production, no Iron), Warg Rider (Horseman, 95 Production, no Horses).
 
 ## Civilizations
 

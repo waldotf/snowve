@@ -1,0 +1,706 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 7/8/2014 2:40:12 AM -->
+<GameData>
+	-<Units>
+		-<Row>
+			<Type>UNIT_STEAMTANK</Type>
+			<Description>TXT_KEY_UNIT_STEAMTANK</Description>
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_STEAMTANK_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_STEAMTANK_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_STEAMTANK</Help>
+			<Requirements/>
+			<Combat>40</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>275</Cost>
+			<FaithCost>550</FaithCost>
+			<RequiresFaithPurchaseEnabled>1</RequiresFaithPurchaseEnabled>
+			<Moves>4</Moves>
+			<Immobile>0</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_CAVALRY</Class>
+			<Special/>
+			<Capture/>
+			<CombatClass>UNITCOMBAT_ARMOR</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority/>
+			<DefaultUnitAI>UNITAI_DEFENSE</DefaultUnitAI>
+			<Food>0</Food>
+			<NoBadGoodies>0</NoBadGoodies>
+			<RivalTerritory>0</RivalTerritory>
+			<MilitarySupport>1</MilitarySupport>
+			<MilitaryProduction>1</MilitaryProduction>
+			<Pillage>1</Pillage>
+			<PillagePrereqTech/>
+			<Found>0</Found>
+			<FoundAbroad>0</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>1</IgnoreBuildingDefense>
+			<PrereqResources>0</PrereqResources>
+			<Mechanized>1</Mechanized>
+			<Suicide>0</Suicide>
+			<CaptureWhileEmbarked>0</CaptureWhileEmbarked>
+			<PrereqTech>TECH_MILITARY_SCIENCE</PrereqTech>
+			<ObsoleteTech>TECH_COMBUSTION</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_WWI_TANK</GoodyHutUpgradeUnitClass>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>30</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>0</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>0</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>0</SpreadReligion>
+			<RemoveHeresy>0</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>0</FoundReligion>
+			<RequiresEnhancedReligion>0</RequiresEnhancedReligion>
+			<ProhibitsSpread>0</ProhibitsSpread>
+			<CanBuyCityState>0</CanBuyCityState>
+			<CombatLimit>100</CombatLimit>
+			<RangeAttackOnlyInDomain>0</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>0</RangeAttackIgnoreLOS>
+			<Trade>0</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<SpecialCargo/>
+			<DomainCargo/>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>0</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_SMOKEY_LANDSHIP_LEVEL_3</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>0</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>0</UnitArtInfoEraVariation>
+			<ProjectPrereq/>
+			<SpaceshipProject/>
+			<LeaderPromotion/>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>0</DontShowYields>
+			<ShowInPedia>1</ShowInPedia>
+			<MoveRate>WHEELED</MoveRate>
+			<PortraitIndex>5</PortraitIndex>
+			<IconAtlas>EXPANSION_SCEN_UNIT_ATLAS</IconAtlas>
+			<UnitFlagAtlas>EXPANSION_SCEN_UNIT_FLAG_ATLAS</UnitFlagAtlas>
+			<UnitFlagIconOffset>5</UnitFlagIconOffset>
+		</Row>
+	</Units>
+	
+	<!--
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>UNIT_STEAMTANK_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ART/SteamTankFlagAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_STEAMTANK_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ART/SteamTankAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_STEAMTANK_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>ART/SteamTankAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_STEAMTANK_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>ART/SteamTankAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_STEAMTANK_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ART/SteamTankAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_STEAMTANK_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ART/SteamTankAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
+	-->
+	
+	-<Unit_AITypes>
+		-<Row>
+			<UnitType>UNIT_STEAMTANK</UnitType>
+			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_STEAMTANK</UnitType>
+			<UnitAIType>UNITAI_FAST_ATTACK</UnitAIType>
+		</Row>
+	</Unit_AITypes>
+	<!-- Unit_Buildings -->
+	<!-- Unit_BuildingClassRequireds -->
+	<!-- Unit_ProductionModifierBuildings -->
+	<!-- Unit_Builds -->
+	-<Unit_ClassUpgrades>
+		-<Row>
+			<UnitType>UNIT_STEAMTANK</UnitType>
+			<UnitClassType>UNITCLASS_WWI_TANK</UnitClassType>
+		</Row>
+	</Unit_ClassUpgrades>
+	-<Unit_FreePromotions>
+		-<Row>
+			<UnitType>UNIT_STEAMTANK</UnitType>
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_STEAMTANK</UnitType>
+			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType>
+		</Row>
+	</Unit_FreePromotions>
+	-<Unit_Flavors>
+		<Row>
+			<UnitType>UNIT_STEAMTANK</UnitType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>12</Flavor>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_STEAMTANK</UnitType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_STEAMTANK</UnitType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>8</Flavor>
+		</Row>
+	</Unit_Flavors>
+	<!-- Unit_GreatPersons -->
+	-<Unit_ResourceQuantityRequirements>
+		-<Row>
+			<UnitType>UNIT_STEAMTANK</UnitType>
+			<ResourceType>RESOURCE_COAL</ResourceType>
+			<Cost>1</Cost>
+		</Row>
+	</Unit_ResourceQuantityRequirements>
+	<!-- Unit_UniqueNames -->
+	<!-- Unit_YieldFromKills -->
+	<!-- Unit_NotAITypes -->
+	<!-- Unit_ProductionTraits -->
+	<!-- Unit_TechTypes -->
+	<!-- UnitPromotions_CivilianUnitType -->
+	-<UnitGameplay2DScripts>
+		-<Row>
+			<UnitType>UNIT_STEAMTANK</UnitType>
+			<SelectionSound>AS2D_SELECT_TANK</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_TANK</FirstSelectionSound>
+		</Row>
+	</UnitGameplay2DScripts>
+	-<Language_en_US>
+		-<Row Tag="TXT_KEY_UNIT_STEAMTANK">
+			<Text>Steam Tank</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_UNITS_STEAMTANK_TEXT">
+			-<Text>
+				The Steam Tank was designed by Leonardo of Miragliano, the famed Tilean inventor.  Only twelve Steam Tanks were ever built, all of them based on his designs, which were lost after his death.  Though each tank was an undeniable work of art and genius, they were still temperamental, running on a cunningly miniaturised coal-powered boiler than channelled steam through pipes and pistons at very high pressures.  Such a mechanism was obviously unstable and a couple of tanks were destroyed in accidental explosions during testing or battle.  Hence, on the very rare occasion where a surviving Steam Tank goes to war today, it is operated by a Senior Engineer, who manages the boiler pressure with expert care and great delicacy.
+				[NEWLINE][NEWLINE]The most common configuration of the Steam Tank was armed with a small steam-powered cannon in its hull, and a steam-thrower gun in its turret, which was able to unleash a gush of searing-hot steam at any enemies in close range.  Though some open-topped variants existed, this most common configuration was fully enclosed in thick steel armour, offering excellent protection for the crew inside.  Even today
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_UNIT_STEAMTANK_STRATEGY">
+			<Text>The Steam Tank, a marvel of engineering, is an Empire unique unit, replacing Cavalry.  The Steam Tank has significantly higher [ICON_STRENGTH] Combat Strength than the Cavalry and suffers none of its weaknesses against pikemen or when attacking cities.  It is vulnerable to anti-armour weapons, but is available much earlier than most such countermeasures.  As a tank, it is obviously unable to take cover and so, like Cavalry, it benefits from no defensive terrain bonuses.  Due to the fiendish difficulties of their construction, Steam Tanks are rare and expensive, and they will vie with important buildings such as Factories for your early [ICON_COAL] Coal supplies.  Produced early and in good numbers, however, and they will confer a significant military edge for a considerable time.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_UNIT_HELP_STEAMTANK">
+			<Text>Early tank, unique to the Empire.  Very powerful for its time, but expensive, and requires [ICON_RES_COAL] Coal.</Text>
+		</Row>
+	</Language_en_US>
+
+		-<Units>
+			-<Row>
+				<Type>UNIT_WARRIORPRIEST</Type>
+				<Description>TXT_KEY_UNIT_WARRIORPRIEST</Description>
+				<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_WARRIORPRIEST_TEXT</Civilopedia>
+				<Strategy>TXT_KEY_UNIT_WARRIORPRIEST_STRATEGY</Strategy>
+				<Help>TXT_KEY_UNIT_HELP_WARRIORPRIEST</Help>
+				<Requirements/>
+				<Combat>14</Combat>
+				<RangedCombat>0</RangedCombat>
+				<Cost>75</Cost>
+				<FaithCost>150</FaithCost>
+				<RequiresFaithPurchaseEnabled>1</RequiresFaithPurchaseEnabled>
+				<PurchaseOnly>0</PurchaseOnly>
+				<MoveAfterPurchase>0</MoveAfterPurchase>
+				<Moves>2</Moves>
+				<Immobile>0</Immobile>
+				<Range>0</Range>
+				<BaseSightRange>2</BaseSightRange>
+				<Class>UNITCLASS_SWORDSMAN</Class>
+				<Special/>
+				<Capture/>
+				<CombatClass>UNITCOMBAT_MELEE</CombatClass>
+				<Domain>DOMAIN_LAND</Domain>
+				<CivilianAttackPriority/>
+				<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+				<Food>0</Food>
+				<NoBadGoodies>0</NoBadGoodies>
+				<RivalTerritory>0</RivalTerritory>
+				<MilitarySupport>1</MilitarySupport>
+				<MilitaryProduction>1</MilitaryProduction>
+				<Pillage>1</Pillage>
+				<PillagePrereqTech/>
+				<Found>0</Found>
+				<FoundAbroad>0</FoundAbroad>
+				<CultureBombRadius>0</CultureBombRadius>
+				<GoldenAgeTurns>0</GoldenAgeTurns>
+				<FreePolicies>0</FreePolicies>
+				<OneShotTourism>0</OneShotTourism>
+				<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+				<IgnoreBuildingDefense>0</IgnoreBuildingDefense>
+				<PrereqResources>0</PrereqResources>
+				<Mechanized>0</Mechanized>
+				<Suicide>0</Suicide>
+				<CaptureWhileEmbarked>0</CaptureWhileEmbarked>
+				<PrereqTech>TECH_IRON_WORKING</PrereqTech>
+				<ObsoleteTech>TECH_STEEL</ObsoleteTech>
+				<GoodyHutUpgradeUnitClass>UNITCLASS_LONGSWORDSMAN</GoodyHutUpgradeUnitClass>
+				<HurryCostModifier>20</HurryCostModifier>
+				<AdvancedStartCost>20</AdvancedStartCost>
+				<MinAreaSize>-1</MinAreaSize>
+				<AirInterceptRange>0</AirInterceptRange>
+				<AirUnitCap>0</AirUnitCap>
+				<NukeDamageLevel>-1</NukeDamageLevel>
+				<WorkRate>0</WorkRate>
+				<NumFreeTechs>0</NumFreeTechs>
+				<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+				<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+				<RushBuilding>0</RushBuilding>
+				<BaseHurry>0</BaseHurry>
+				<HurryMultiplier>0</HurryMultiplier>
+				<BaseGold>0</BaseGold>
+				<NumGoldPerEra>0</NumGoldPerEra>
+				<SpreadReligion>1</SpreadReligion>
+				<RemoveHeresy>0</RemoveHeresy>
+				<ReligionSpreads>1</ReligionSpreads>
+				<ReligiousStrength>250</ReligiousStrength>
+				<FoundReligion>0</FoundReligion>
+				<RequiresEnhancedReligion>0</RequiresEnhancedReligion>
+				<ProhibitsSpread>0</ProhibitsSpread>
+				<CanBuyCityState>0</CanBuyCityState>
+				<CombatLimit>100</CombatLimit>
+				<RangeAttackOnlyInDomain>0</RangeAttackOnlyInDomain>
+				<RangeAttackIgnoreLOS>0</RangeAttackIgnoreLOS>
+				<Trade>0</Trade>
+				<NumExoticGoods>0</NumExoticGoods>
+				<PolicyType/>
+				<RangedCombatLimit>0</RangedCombatLimit>
+				<XPValueAttack>3</XPValueAttack>
+				<XPValueDefense>3</XPValueDefense>
+				<SpecialCargo/>
+				<DomainCargo/>
+				<Conscription>1</Conscription>
+				<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+				<NoMaintenance>0</NoMaintenance>
+				<Unhappiness>0</Unhappiness>
+				<UnitArtInfo>ART_DEF_UNIT_WARRIORPRIEST</UnitArtInfo>
+				<UnitArtInfoCulturalVariation>0</UnitArtInfoCulturalVariation>
+				<UnitArtInfoEraVariation>0</UnitArtInfoEraVariation>
+				<ProjectPrereq/>
+				<SpaceshipProject/>
+				<LeaderPromotion/>
+				<LeaderExperience>0</LeaderExperience>
+				<DontShowYields>0</DontShowYields>
+				<ShowInPedia>1</ShowInPedia>
+				<MoveRate>HEAVY_BIPED</MoveRate>
+				<UnitFlagIconOffset>0</UnitFlagIconOffset>
+				<PortraitIndex>0</PortraitIndex>
+				<IconAtlas>UNIT_WARRIORPRIEST_ATLAS</IconAtlas>
+				<UnitFlagAtlas>UNIT_WARRIORPRIEST_FLAG_ATLAS</UnitFlagAtlas>
+			</Row>
+		</Units>
+		<IconTextureAtlases>
+			<Row>
+				<Atlas>UNIT_WARRIORPRIEST_FLAG_ATLAS</Atlas>
+				<IconSize>32</IconSize>
+				<Filename>ART/WarriorPriestAlphaAtlas32.dds</Filename>
+				<IconsPerRow>1</IconsPerRow>
+				<IconsPerColumn>1</IconsPerColumn>
+			</Row>
+			<Row>
+				<Atlas>UNIT_WARRIORPRIEST_ATLAS</Atlas>
+				<IconSize>45</IconSize>
+				<Filename>ART/WarriorPriestAtlas45.dds</Filename>
+				<IconsPerRow>1</IconsPerRow>
+				<IconsPerColumn>1</IconsPerColumn>
+			</Row>
+			<Row>
+				<Atlas>UNIT_WARRIORPRIEST_ATLAS</Atlas>
+				<IconSize>256</IconSize>
+				<Filename>ART/WarriorPriestAtlas256.dds</Filename>
+				<IconsPerRow>1</IconsPerRow>
+				<IconsPerColumn>1</IconsPerColumn>
+			</Row>
+			<Row>
+				<Atlas>UNIT_WARRIORPRIEST_ATLAS</Atlas>
+				<IconSize>128</IconSize>
+				<Filename>ART/WarriorPriestAtlas128.dds</Filename>
+				<IconsPerRow>1</IconsPerRow>
+				<IconsPerColumn>1</IconsPerColumn>
+			</Row>
+			<Row>
+				<Atlas>UNIT_WARRIORPRIEST_ATLAS</Atlas>
+				<IconSize>80</IconSize>
+				<Filename>ART/WarriorPriestAtlas80.dds</Filename>
+				<IconsPerRow>1</IconsPerRow>
+				<IconsPerColumn>1</IconsPerColumn>
+			</Row>
+			<Row>
+				<Atlas>UNIT_WARRIORPRIEST_ATLAS</Atlas>
+				<IconSize>64</IconSize>
+				<Filename>ART/WarriorPriestAtlas64.dds</Filename>
+				<IconsPerRow>1</IconsPerRow>
+				<IconsPerColumn>1</IconsPerColumn>
+			</Row>
+		</IconTextureAtlases>
+		-<Unit_AITypes>
+			-<Row>
+				<UnitType>UNIT_WARRIORPRIEST</UnitType>
+				<UnitAIType>UNITAI_ATTACK</UnitAIType>
+			</Row>
+			-<Row>
+				<UnitType>UNIT_WARRIORPRIEST</UnitType>
+				<UnitAIType>UNITAI_DEFENSE</UnitAIType>
+			</Row>
+		</Unit_AITypes>
+
+		<!-- Unit_Buildings -->
+		<!-- Unit_BuildingClassRequireds -->
+		<!-- Unit_ProductionModifierBuildings -->
+		<!-- Unit_Builds -->
+	
+		-<Unit_ClassUpgrades>
+			-<Row>
+				<UnitType>UNIT_WARRIORPRIEST</UnitType>
+				<UnitClassType>UNITCLASS_LONGSWORDSMAN</UnitClassType>
+			</Row>
+		</Unit_ClassUpgrades>
+
+	<!-- Unit_FreePromotions -->
+	
+		-<Unit_Flavors>
+			-<Row>
+				<UnitType>UNIT_WARRIORPRIEST</UnitType>
+				<FlavorType>FLAVOR_OFFENSE</FlavorType>
+				<Flavor>6</Flavor>
+			</Row>
+			-<Row>
+				<UnitType>UNIT_WARRIORPRIEST</UnitType>
+				<FlavorType>FLAVOR_DEFENSE</FlavorType>
+				<Flavor>6</Flavor>
+			</Row>
+		</Unit_Flavors>
+
+		<!-- Unit_GreatPersons -->
+
+		-<Unit_ResourceQuantityRequirements>
+			-<Row>
+				<UnitType>UNIT_WARRIORPRIEST</UnitType>
+				<ResourceType>RESOURCE_IRON</ResourceType>
+				<Cost>1</Cost>
+			</Row>
+		</Unit_ResourceQuantityRequirements>
+
+		<!-- Unit_UniqueNames -->
+	
+	<Unit_YieldFromKills>
+		-<Row>
+			<UnitType>UNIT_WARRIORPRIEST</UnitType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>50</Yield>
+		</Row>
+	</Unit_YieldFromKills> -->
+	
+		<!-- Unit_NotAITypes -->
+		<!-- Unit_ProductionTraits -->
+		<!-- Unit_TechTypes -->
+		<!-- UnitPromotions_CivilianUnitType -->
+
+		-<UnitGameplay2DScripts>
+			-<Row>
+				<UnitType>UNIT_WARRIORPRIEST</UnitType>
+				<SelectionSound>AS2D_SELECT_WARRIOR</SelectionSound>
+				<FirstSelectionSound>AS2D_BIRTH_WARRIOR</FirstSelectionSound>
+			</Row>
+		</UnitGameplay2DScripts>
+	
+		-<Language_en_US>
+			-<Row Tag="TXT_KEY_UNIT_WARRIORPRIEST">
+				<Text>Warrior Priest</Text>
+			</Row>
+			-<Row Tag="TXT_KEY_CIVILOPEDIA_UNITS_WARRIORPRIEST_TEXT">
+				-<Text>
+					Sigmar, the divine founder of the Empire, is a warrior god, and his clergy are Warrior Priests.  They are the footsoldiers of the Cult of Sigmar, servants of the Lectors and, ultimately, the Grand Theogonist himself.  Their missions are many and varied, and can include accompanying Imperial armies to preach and inspire the troops; to assist Witch Hunters in rooting out heresy among the people of the Empire; or to represent Sigmar in foreign lands, where corrupting forces might take root and grow to threaten the Empire.  They are hardy warriors, toughened by their duties and fuelled by their zealous faith.  They do not go abroad meekly, and their fervour is not easily eroded.
+					[NEWLINE][NEWLINE]Every city, town and village of the Empire has its shrines to Sigmar, and thus a Warrior Priest is always ready at hand to inspire the people, whatever trials may come.  They, and the faith they represent, are integral to Imperial society and its remarkable spiritual fortitude, but they are accomplished warriors also, and contribute just as much to the Empire's military strength as to its spiritual cohesion.
+				</Text>
+			</Row>
+			-<Row Tag="TXT_KEY_UNIT_WARRIORPRIEST_STRATEGY">
+				<Text>
+					Warrior Priests are fanatical defenders of Sigmar's faith, expunging heresy at home and spreading the word abroad.  They generate [ICON_PEACE] Faith from kills and may be used to spread religion, but are far weaker than Missionaries when they do so.  Go to war with them in your front lines to give your Faith income a big boost.
+				</Text>
+			</Row>
+			-<Row Tag="TXT_KEY_UNIT_HELP_WARRIORPRIEST">
+				<Text>
+					Swordsman replacement, unique to the Empire.  Generates [ICON_PEACE] Faith from kills and is capable of spreading religion, but is far weaker than a Missionary in doing so.
+				</Text>
+			</Row>
+		</Language_en_US>
+
+	-<Units>
+		-<Row>
+			<Type>UNIT_GREATSWORD</Type>
+			<Description>TXT_KEY_UNIT_GREATSWORD</Description>
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_GREATSWORD_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_GREATSWORD_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_GREATSWORD</Help>
+			<Requirements/>
+			<Combat>23</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>140</Cost>
+			<FaithCost>280</FaithCost>
+			<RequiresFaithPurchaseEnabled>1</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>0</PurchaseOnly>
+			<MoveAfterPurchase>0</MoveAfterPurchase>
+			<Moves>2</Moves>
+			<Immobile>0</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_LONGSWORDSMAN</Class>
+			<Special/>
+			<Capture/>
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority/>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<Food>0</Food>
+			<NoBadGoodies>0</NoBadGoodies>
+			<RivalTerritory>0</RivalTerritory>
+			<MilitarySupport>1</MilitarySupport>
+			<MilitaryProduction>1</MilitaryProduction>
+			<Pillage>1</Pillage>
+			<PillagePrereqTech/>
+			<Found>0</Found>
+			<FoundAbroad>0</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>0</IgnoreBuildingDefense>
+			<PrereqResources>0</PrereqResources>
+			<Mechanized>0</Mechanized>
+			<Suicide>0</Suicide>
+			<CaptureWhileEmbarked>0</CaptureWhileEmbarked>
+			<PrereqTech>TECH_STEEL</PrereqTech>
+			<ObsoleteTech>TECH_GUNPOWDER</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_MUSKETMAN</GoodyHutUpgradeUnitClass>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>25</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>0</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>0</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>0</SpreadReligion>
+			<RemoveHeresy>0</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>0</FoundReligion>
+			<RequiresEnhancedReligion>0</RequiresEnhancedReligion>
+			<ProhibitsSpread>0</ProhibitsSpread>
+			<CanBuyCityState>0</CanBuyCityState>
+			<CombatLimit>100</CombatLimit>
+			<RangeAttackOnlyInDomain>0</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>0</RangeAttackIgnoreLOS>
+			<Trade>0</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<PolicyType/>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<SpecialCargo/>
+			<DomainCargo/>
+			<Conscription>3</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>0</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_GREATSWORD</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>0</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>0</UnitArtInfoEraVariation>
+			<ProjectPrereq/>
+			<SpaceshipProject/>
+			<LeaderPromotion/>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>0</DontShowYields>
+			<ShowInPedia>1</ShowInPedia>
+			<MoveRate>BIPED</MoveRate>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>UNIT_GREATSWORD_ATLAS</IconAtlas>
+			<UnitFlagAtlas>UNIT_GREATSWORD_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+	</Units>
+	
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>UNIT_GREATSWORD_FLAG_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ART/GreatswordAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_GREATSWORD_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ART/GreatswordAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_GREATSWORD_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ART/GreatswordAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_GREATSWORD_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>ART/GreatswordAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_GREATSWORD_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>ART/GreatswordAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_GREATSWORD_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ART/GreatswordAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
+	
+	-<Unit_AITypes>
+		-<Row>
+			<UnitType>UNIT_GREATSWORD</UnitType>
+			<UnitAIType>UNITAI_ATTACK</UnitAIType>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GREATSWORD</UnitType>
+			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
+		</Row>
+	</Unit_AITypes>
+
+	<!-- Unit_Buildings -->
+	<!-- Unit_BuildingClassRequireds -->
+	<!-- Unit_ProductionModifierBuildings -->
+	<!-- Unit_Builds -->
+
+	-<Unit_ClassUpgrades>
+		-<Row>
+			<UnitType>UNIT_GREATSWORD</UnitType>
+			<UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType>
+		</Row>
+	</Unit_ClassUpgrades>
+
+	<!-- Unit_FreePromotions -->
+
+	-<Unit_Flavors>
+		-<Row>
+			<UnitType>UNIT_GREATSWORD</UnitType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_GREATSWORD</UnitType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>7</Flavor>
+		</Row>
+	</Unit_Flavors>
+	
+
+	<!-- Unit_GreatPersons -->
+
+	-<Unit_ResourceQuantityRequirements>
+		-<Row>
+			<UnitType>UNIT_GREATSWORD</UnitType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<Cost>1</Cost>
+		</Row>
+	</Unit_ResourceQuantityRequirements>
+	
+	<!-- Unit_UniqueNames -->
+	<!-- Unit_YieldFromKills -->
+	<!-- Unit_NotAITypes -->
+	<!-- Unit_ProductionTraits -->
+	<!-- Unit_TechTypes -->
+	<!-- UnitPromotions_CivilianUnitType -->
+	
+	-<UnitGameplay2DScripts>
+		-<Row>
+			<UnitType>UNIT_GREATSWORD</UnitType>
+			<SelectionSound>AS2D_SELECT_LONGSWORDSMAN</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_LONGSWORDSMAN</FirstSelectionSound>
+		</Row>
+	</UnitGameplay2DScripts>
+	
+	-<Language_en_US>
+		-<Row Tag="TXT_KEY_UNIT_GREATSWORD">
+			<Text>Greatsword</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_UNITS_GREATSWORD_TEXT">
+			-<Text>
+				Members of the Greatswords are hand-picked by the Elector Counts from among the champions of their troops.  As the elite of a Count's fighting men, theirs are the most important duties: they form the garrison of a Count's castle and his personal bodyguard on the battlefield.  They also receive the best equipment: deadly two-handed swords and superb suits of Dwarf-forged plate armour.  
+				[NEWLINE][NEWLINE]Greatswords swear never to give ground to the enemies of the Empire and to protect their Count at the cost of their lives.  The history of the Empire is rich with episodes in which these brave soldiers were cut down to a man in a last stand around their Count, even after all the rest of the army had been destroyed.  Such devotion is well rewarded, as verterans of this elite corps are sometimes knighted; a great honour, especially considering membership of the Greatswords is according to merit, and thus technically open to even a humble lowborn.  This is in stark contrast to the rigidly-controlled knightly orders of Bretonnia.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_UNIT_GREATSWORD_STRATEGY">
+			<Text>The Greatswords are the Empire's elite heavy infantry.  They are stronger but more expensive than the Longswordsmen they replace.  Use Greatswords and Catapults to attack enemy cities.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_UNIT_HELP_GREATSWORD">
+			<Text>Elite medieval heavy infantry, unique to the Empire.</Text>
+		</Row>
+	</Language_en_US>
+	
+</GameData>

@@ -138,7 +138,10 @@ M.D = {
 	"Washington",
 	"United Kingdom",
 	"North Korea",
-	"Skyrim"
+	"Skyrim",
+	"The Empire",
+	"Rohan",
+	"Gondor", "Mordor"
 }
 
 M.F = {
@@ -154,7 +157,9 @@ M.F = {
     "Sweden",
 	--"Vietnam", "Barbarians",
     "Turkey",
-	"Hormuz"
+	"Hormuz",
+    "Ogre Kingdoms",
+    "Isengard"
 }
 
 -- Civilization of each name in the tier lists. The names there are only
@@ -209,6 +214,7 @@ M.CivTypes = {
 	["Georgia"] = "CIVILIZATION_GEORGIA",
 	["Germany"] = "CIVILIZATION_GERMANY",
 	["Golden Horde"] = "CIVILIZATION_HORDE",
+	["Gondor"] = "CIVILIZATION_MEC_GONDOR",
 	["Goths"] = "CIVILIZATION_GOTH",
 	["Greece"] = "CIVILIZATION_GREECE",
 	["Greenland"] = "CIVILIZATION_SENSHI_GREENLAND",
@@ -223,6 +229,7 @@ M.CivTypes = {
 	["Indonesia"] = "CIVILIZATION_INDONESIA",
 	["Ireland"] = "CIVILIZATION_IRELAND",
 	["Iroquois"] = "CIVILIZATION_IROQUOIS",
+	["Isengard"] = "CIVILIZATION_MEC_ISENGARD",
 	["Israel"] = "CIVILIZATION_ISRAEL",
 	["Italy"] = "CIVILIZATION_ITALY",
 	["Japan"] = "CIVILIZATION_JAPAN",
@@ -246,6 +253,7 @@ M.CivTypes = {
 	["Missouri"] = "CIVILIZATION_SOMISSOURI",
 	["Moldova"] = "CIVILIZATION_MOLDOVA",
 	["Mongolia"] = "CIVILIZATION_MONGOL",
+	["Mordor"] = "CIVILIZATION_MEC_MORDOR",
 	["Moors"] = "CIVILIZATION_MOORS",
 	["Morocco"] = "CIVILIZATION_MOROCCO",
 	["Mysore"] = "CIVILIZATION_MYSORE",
@@ -256,6 +264,7 @@ M.CivTypes = {
 	["North Korea"] = "CIVILIZATION_DPRK",
 	["Norway"] = "CIVILIZATION_NORSK",
 	["Nubia"] = "CIVILIZATION_NUBIA",
+	["Ogre Kingdoms"] = "CIVILIZATION_OGRES",
 	["Olmec"] = "CIVILIZATION_OLMEC",
 	["Oregon"] = "CIVILIZATION_OREGON",
 	["Ottomans"] = "CIVILIZATION_OTTOMAN",
@@ -271,6 +280,7 @@ M.CivTypes = {
 	["Prussia"] = "CIVILIZATION_PRUSSIA",
 	["Qin"] = "CIVILIZATION_QIN",
 	["Quebec"] = "CIVILIZATION_ROC_QUEBEC",
+	["Rohan"] = "CIVILIZATION_MEC_ROHAN",
 	["R'lyeh"] = "CIVILIZATION_RLYEH",
 	["Rashidun"] = "CIVILIZATION_RASHIDUN",
 	["Romania"] = "CIVILIZATION_ROMANIA",
@@ -293,6 +303,7 @@ M.CivTypes = {
 	["Switzerland"] = "CIVILIZATION_SWISS",
 	["Teutonic Order"] = "CIVILIZATION_TEUTONIC",
 	["Texas"] = "CIVILIZATION_JWW_TEXAS",
+	["The Empire"] = "CIVILIZATION_EMPIRE",
 	["Tibet"] = "CIVILIZATION_TIBET",
 	["Tikal"] = "CIVILIZATION_TIKAL",
 	["Timurids"] = "CIVILIZATION_TIMUR",

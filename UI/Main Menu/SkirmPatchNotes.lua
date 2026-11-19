@@ -29,7 +29,13 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]S tier:[ENDCOLOR] Atlantis, Bingus Empire, Minecraft.",
    "[COLOR_YELLOW]A tier:[ENDCOLOR] Call of Duty, Pokemon, Sim City, Tikal.",
    "[COLOR_YELLOW]B tier:[ENDCOLOR] Assassin's Creed, Olmec, Oregon, Paraguay, Qin, R'lyeh, Triumvirate, Wallachia.",
-   "[COLOR_YELLOW]C tier:[ENDCOLOR] Skyrim. [COLOR_YELLOW]D tier:[ENDCOLOR] North Korea.",
+   "[COLOR_YELLOW]C tier:[ENDCOLOR] Skyrim. [COLOR_YELLOW]D tier:[ENDCOLOR] Gondor, Mordor, North Korea, Rohan, The Empire. [COLOR_YELLOW]F tier:[ENDCOLOR] Isengard, Ogre Kingdoms.",
+   "[COLOR_YELLOW]The Empire[ENDCOLOR] gives all units +10% [ICON_STRENGTH] Combat Strength during Golden Ages. Greatsword (Longswordsman), Steam Tank (Cavalry, Armored, requires Iron).",
+   "[COLOR_YELLOW]The Ogre Kingdoms[ENDCOLOR] gains +1 [ICON_FOOD] Food in a city for each of its trade routes to another civilization and doubles [ICON_GOLD] Gold from capturing cities and clearing Barbarian encampments. Irongut (Knight, no Horses, heals 25 HP on kills), Maw Pit (Temple, +1 [ICON_FOOD] Food from worked Cattle and Sheep).",
+   "[COLOR_YELLOW]Rohan[ENDCOLOR]: mounted melee units gain +10% [ICON_STRENGTH] Combat Strength in open terrain. Rohirrim (Knight, 5 [ICON_MOVES] Movement), Mearas Stables (Stable, +1 [ICON_CULTURE] Culture from worked Horses).",
+   "[COLOR_YELLOW]Gondor[ENDCOLOR] gets +50% [ICON_PRODUCTION] Production towards Walls and Castles. Workers build improvements 25% faster. Citadel Guard (Pikeman, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).",
+   "[COLOR_YELLOW]Mordor[ENDCOLOR] pays 25% less [ICON_GOLD] Gold maintenance for land combat units. Morannon Orc (Swordsman, 13 [ICON_STRENGTH] Combat Strength, 70 [ICON_PRODUCTION] Production, heals 25 HP after destroying an enemy unit), Nazg\195\187l (fighting Great General, 14 [ICON_STRENGTH] Combat Strength before the Medieval Era, increasing in later eras; adjacent enemy land units suffer -10% [ICON_STRENGTH] Combat Strength).",
+   "[COLOR_YELLOW]Isengard[ENDCOLOR]: +10 [ICON_PRODUCTION] Production from removing Forests, Jungles and Marshes. +1 [ICON_PRODUCTION] Production from Lumber Mills. Uruk-hai (Longswordsman, 145 [ICON_PRODUCTION] Production, no Iron), Warg Rider (Horseman, 95 [ICON_PRODUCTION] Production, no Horses).",
    "Abilities and uniques: see the Civilopedia."
   } },
   { Header = "Civilizations", Entries = {

@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 9/10/2014 4:13:31 PM -->
+<GameData>
+	-<Units>
+		-<Row>
+			<Type>UNIT_IRONGUT</Type>
+			<Description>TXT_KEY_UNIT_IRONGUT</Description>
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_IRONGUT_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_IRONGUT_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_IRONGUT</Help>
+			<Requirements/>
+			<Combat>22</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>120</Cost>
+			<FaithCost>240</FaithCost>
+			<RequiresFaithPurchaseEnabled>1</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>0</PurchaseOnly>
+			<MoveAfterPurchase>0</MoveAfterPurchase>
+			<Moves>3</Moves>
+			<Immobile>0</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_KNIGHT</Class>
+			<Special/>
+			<Capture/>
+			<CombatClass>UNITCOMBAT_MELEE</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority/>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<Food>0</Food>
+			<NoBadGoodies>0</NoBadGoodies>
+			<RivalTerritory>0</RivalTerritory>
+			<MilitarySupport>1</MilitarySupport>
+			<MilitaryProduction>1</MilitaryProduction>
+			<Pillage>1</Pillage>
+			<PillagePrereqTech/>
+			<Found>0</Found>
+			<FoundAbroad>0</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>0</IgnoreBuildingDefense>
+			<PrereqResources>0</PrereqResources>
+			<Mechanized>0</Mechanized>
+			<Suicide>0</Suicide>
+			<CaptureWhileEmbarked>0</CaptureWhileEmbarked>
+			<PrereqTech>TECH_CHIVALRY</PrereqTech>
+			<ObsoleteTech>TECH_MILITARY_SCIENCE</ObsoleteTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_CAVALRY</GoodyHutUpgradeUnitClass>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>25</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>0</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>0</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>0</SpreadReligion>
+			<RemoveHeresy>0</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>0</FoundReligion>
+			<RequiresEnhancedReligion>0</RequiresEnhancedReligion>
+			<ProhibitsSpread>0</ProhibitsSpread>
+			<CanBuyCityState>0</CanBuyCityState>
+			<CombatLimit>100</CombatLimit>
+			<RangeAttackOnlyInDomain>0</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>0</RangeAttackIgnoreLOS>
+			<Trade>0</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<SpecialCargo/>
+			<DomainCargo/>
+			<Conscription>3</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>0</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_IRONGUT</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>0</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>0</UnitArtInfoEraVariation>
+			<ProjectPrereq/>
+			<SpaceshipProject/>
+			<LeaderPromotion/>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>0</DontShowYields>
+			<ShowInPedia>1</ShowInPedia>
+			<MoveRate>HEAVY_BIPED</MoveRate>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>UNIT_IRONGUT_ATLAS</IconAtlas>
+			<UnitFlagAtlas>UNIT_IRONGUT_FLAG_ATLAS</UnitFlagAtlas>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+		</Row>
+	</Units>
+	-<IconTextureAtlases>
+		<Row>
+			<Atlas>UNIT_IRONGUT_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>ART/IrongutAtlas256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_IRONGUT_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>ART/IrongutAtlas45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_IRONGUT_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>ART/IrongutAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_IRONGUT_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>ART/IrongutAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_IRONGUT_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>ART/IrongutAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>UNIT_IRONGUT_FLAG_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>ART/IrongutFlagAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
+	-<Unit_AITypes>
+		-<Row>
+			<UnitType>UNIT_IRONGUT</UnitType>
+			<UnitAIType>UNITAI_ATTACK</UnitAIType>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_IRONGUT</UnitType>
+			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_IRONGUT</UnitType>
+			<UnitAIType>UNITAI_FAST_ATTACK</UnitAIType>
+		</Row>
+	</Unit_AITypes>
+
+	<!-- Unit_Buildings -->
+	<!-- Unit_BuildingClassRequireds -->
+	<!-- Unit_ProductionModifierBuildings -->
+	<!-- Unit_Builds -->
+
+	-<Unit_ClassUpgrades>
+		-<Row>
+			<UnitType>UNIT_IRONGUT</UnitType>
+			<UnitClassType>UNITCLASS_CAVALRY</UnitClassType>
+		</Row>
+	</Unit_ClassUpgrades>
+	-<Unit_FreePromotions>
+		-<Row>
+			<UnitType>UNIT_IRONGUT</UnitType>
+			<PromotionType>PROMOTION_FEEDING</PromotionType>
+		</Row>
+	</Unit_FreePromotions>
+	-<Unit_Flavors>
+		-<Row>
+			<UnitType>UNIT_IRONGUT</UnitType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>9</Flavor>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_IRONGUT</UnitType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>6</Flavor>
+		</Row>
+		-<Row>
+			<UnitType>UNIT_IRONGUT</UnitType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>3</Flavor>
+		</Row>
+	</Unit_Flavors>
+
+	<!-- Unit_GreatPersons -->
+	<!-- Unit_ResourceQuantityRequirements -->
+	<!-- Unit_UniqueNames -->
+	<!-- Unit_YieldFromKills -->
+	<!-- Unit_NotAITypes -->
+	<!-- Unit_ProductionTraits -->
+	<!-- Unit_TechTypes -->
+	<!-- UnitPromotions_CivilianUnitType -->
+
+	-<UnitGameplay2DScripts>
+		-<Row>
+			<UnitType>UNIT_IRONGUT</UnitType>
+			<SelectionSound>AS2D_SELECT_SPEARMAN</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_SPEARMAN</FirstSelectionSound>
+		</Row>
+	</UnitGameplay2DScripts>
+	-<Language_en_US>
+		-<Row Tag="TXT_KEY_UNIT_IRONGUT">
+			<Text>Irongut</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_CIVILOPEDIA_UNITS_IRONGUT_TEXT">
+			-<Text>
+				Ironguts receive preferment in Ogre tribes due to some relationship - familial, perhaps, or forged in battle - with the ruling Tyrant.  They are richer and more favoured than common Ogre Bulls, and are given the pick of the spoils, so will march to battle with the best equipment.  This, in turn, has a positive effect on their survivability, and so they tend to be the more experienced warriors in an Ogre tribe.
+				[NEWLINE][NEWLINE]Consequently, Ironguts can be thought of as the "elite" of an Ogre army, as far as such terminology applies in the savage Ogre Kingdoms.  The blessing of their god, the Great Maw, combines with the extraordinary metabolism of the Ogre race to enable partial healing when they feast upon the remains of slain enemies.  They are ferociously strong and tough, and represent a deadly threat to any opponent.
+			</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_UNIT_IRONGUT_STRATEGY">
+			<Text>Ironguts are the toughest and best-equipped monstrous infantry in an Ogre army.  Though slower than the Knights they replace, they are stronger, and suffer none of the disadvantages that cavalry do.  They heal partially with every kill.</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_UNIT_HELP_IRONGUT">
+			<Text>Ironguts are slower than the Knights they replace, but faster than other infantry and do not require Horses.  Unique to the Ogres, they are hugely strong and tough, and heal partially with every kill.</Text>
+		</Row>
+	</Language_en_US>
+</GameData>

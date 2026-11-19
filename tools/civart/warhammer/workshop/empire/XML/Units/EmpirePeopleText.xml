@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 8/5/2014 4:09:06 PM -->
+
+<GameData>
+	-<Language_en_US>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_MAGNUS">
+			<Text>Magnus the Pious</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_VALTEN">
+			<Text>Valten</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_MORGAN">
+			<Text>Morgan Bernhardt</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_MARIUS">
+			<Text>Marius Leitdorf</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_LUDWIG">
+			<Text>Ludwig Schwarzhelm</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_KURT">
+			<Text>Kurt Helborg</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_MARKUS">
+			<Text>Markus Wulfhart</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_LUTHOR">
+			<Text>Luthor Huss</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_VOLKMAR">
+			<Text>Volkmar the Grim</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_SIGMAR">
+			<Text>Sigmar Heldenhammer</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_VALMIR">
+			<Text>Valmir von Raukov</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_ALDEBRAND">
+			<Text>Aldebrand Ludenhof</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_BORIS">
+			<Text>Boris Todbringer</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_GAUSSER">
+			<Text>Theodoric Gausser</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_WOLFRAM">
+			<Text>Wolfram Hertwig</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_HEDRICH">
+			<Text>Hedrich</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_SIGISMUND">
+			<Text>Sigismund II</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_MANDRED">
+			<Text>Mandred Ratslayer</Text>
+		</Row>
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_WILHELM">
+			<Text>Wilhelm III</Text>
+		</Row>
+
+		<!-- 
+
+		-<Row Tag="TXT_KEY_EMPIRE_GREAT_PERSON_GUILLAUME">
+			<Text>Guillaume</Text>
+		</Row>
+		
+		-->
+
+	</Language_en_US>
+</GameData>
