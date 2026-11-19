@@ -1,11 +1,9 @@
 # Changes from the original Malros Mod
 
-Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B3.9 plus the unreleased changes in `CHANGELOG.md`, which has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
+Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.2 plus the unreleased changes in `CHANGELOG.md`, which has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
 
 ## New civilizations
 
-- **Gondor** (Aragorn, D). Workers build improvements 25% faster. +50% Production towards Walls and Castles. Citadel Guard (Pikeman, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).
-- **Mordor** (Sauron, D). Land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 13 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras; adjacent enemy land units suffer -10% Combat Strength).
 - **Atlantis** (Amphitrite, S): internal trade routes +3 Food and +1 Culture, River tiles +1 Gold from Civil Service. River Guardian (Spearman), Atlantean Cargo Ship (Caravan).
 - **Bingus Empire** (Bingus, S): +1 Happiness from cities on rivers. Bingus Worker (cheaper, no maintenance), Bingus Colosseum (+2 Production, +1 Food while the city has no Granary).
 - **Minecraft** (Steve, S): Creative Mode, choose a bonus for the Capital every turn. Steve (Worker), Creeper (Catapult), Crafting Table (Workshop).
@@ -19,13 +17,15 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Oregon** (John McLoughlin, B): Settlers +1 Movement, roads cost half maintenance. Wagon Train (Caravan), Frontier Post (improvement).
 - **Paraguay** (Francisco Solano López, B): enemy land units spend 1 extra Movement per tile in your territory. Mbareté (Lancer), Red de Estancias (Stable).
 - **Qin** (Qin Shi Huang, B): Culture when your units are killed. Cast Iron Forge (Forge), Nu Bing (Composite Bowman).
-- **R'lyeh** (Cthulhu, B): Holy Sites +1 Food and +1 Production. Shoggoth (Longswordsman), Blood Shrine (Shrine), Temple of the Nameless City (Temple).
+- **R'lyeh** (Cthulhu, C): Holy Sites +1 Food and +1 Production. Shoggoth (Longswordsman, never obsolete), Blood Shrine (Shrine), Temple of the Nameless City (Temple).
 - **Triumvirate** (Crassus, B): units bought with Gold cost 20% less, military ones start with 15 XP. +2 Gold in garrisoned cities. Legio Mercenaria (Swordsman, Gold only), Cohors Vigilum (Workshop).
 - **Wallachia** (Vlad III, B): Markets, Workshops and Universities +1 Culture, +1 Gold and less Unhappiness. Viteaz (Knight), Fortified Church (improvement, -10% Combat Strength for adjacent enemies).
-- **Skyrim** (Dragonborn, C): +1 Faith in cities training a unit, melee units move after attacking. Dovahkiin (Spearman, pushes back the enemies it attacks), Sovngarde (Shrine).
-- **The Empire** (Karl Franz, D) gives all units +10% Combat Strength during Golden Ages. Greatsword (Longswordsman), Steam Tank (Cavalry, Armored, requires Iron).
-- **The Ogre Kingdoms** (Greasus, F) gains +1 Food in a city for each of its trade routes to another civilization and doubles Gold from capturing cities and clearing Barbarian encampments. Irongut (Knight, no Horses, heals 25 HP on kills), Maw Pit (Temple, +1 Food from worked Cattle and Sheep).
+- **Skyrim** (Dragonborn, D): +1 Faith in cities training a unit, melee units move after attacking. Dovahkiin (Spearman, pushes back the enemies it attacks), Sovngarde (Shrine).
+- **The Empire** (Karl Franz, D): all units get +10% Combat Strength during Golden Ages. Greatsword (Longswordsman), Steam Tank (Cavalry, Armored, requires Iron).
+- **The Ogre Kingdoms** (Greasus, F): +1 Food in a city for each of its trade routes to another civilization, double Gold from capturing cities and clearing Barbarian encampments. Irongut (Knight, no Horses, heals 25 HP on kills), Maw Pit (Temple, +1 Food from worked Cattle and Sheep).
 - **Rohan** (Théoden, D): mounted melee units gain +10% Combat Strength in open terrain. Rohirrim (Knight, 5 Movement), Mearas Stables (Stable, +1 Culture from worked Horses).
+- **Gondor** (Aragorn, D): workers build improvements 25% faster. +50% Production towards Walls and Castles. Citadel Guard (Pikeman, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).
+- **Mordor** (Sauron, D): land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 13 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras; adjacent enemy land units suffer -10% Combat Strength).
 - **Isengard** (Saruman, F): +10 Production from removing Forests, Jungles and Marshes. +1 Production from Lumber Mills. Uruk-hai (Longswordsman, 145 Production, no Iron), Warg Rider (Horseman, 95 Production, no Horses).
 
 ## Civilizations
@@ -38,6 +38,9 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Zimbabwe**: +25% Production towards buildings and military units in the Capital.
 - **Georgia**: builds only the religious buildings of its city's religion.
 - **Sweden**: Swedish Arms gives 2 Caroleans and costs 248 Production.
+- **Bengal**: Big Elephant Xbow (Crossbowman) costs 150 Production.
+- **Wales**: Saethwyr (Crossbowman) costs 135 Production.
+- **Unique Warriors** (Jaguar, Maori Warrior, Nelayan, Shona) become obsolete with Steel.
 - **Units**: Jaeger +20% Combat Strength when defending. Swiss Guard starts with Medic I and II. Percival has Medic I to III. Reisläufer earns Gold equal to twice the Combat Strength of defeated enemies. Pracinha +20% Combat Strength outside friendly territory. Mehal Sefari +30% Combat Strength near the Capital. Sissi pillages without spending Movement.
 
 ## Social policies
@@ -71,6 +74,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 
 - Archers cannot take Targeting. Siege units cannot take Range or Logistics.
 - Repairing a pillaged road or improvement takes several turns.
+- **Hanging Gardens**: +8 Food.
 - **Forbidden Palace**: 400 Production. +50% Production towards Workshops, Windmills and Factories, and +1 Production from each of them.
 - **Terracotta Army** (Metal Casting, 315 Production): a free Armory in its city and a Terracotta Warrior (20 Combat Strength, March), +1 Great Engineer point. Duplicates no units.
 - **Red Fort**: defensive buildings in all cities of its team are 25% more effective.

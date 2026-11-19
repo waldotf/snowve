@@ -6,49 +6,30 @@
 
 - Defiance maps: when picking start positions, the map now rates the candidate tile itself (Hills and rivers on it count). Before, every candidate was rated with the same tile in the map corner.
 
+### New civilizations
+
+- **The Empire** (Karl Franz, D tier): Sigmar's Heirs gives all units +10% Combat Strength during Golden Ages. Greatsword replaces the Longswordsman (22 Combat Strength, 145 Production). Steam Tank replaces Cavalry (36 Combat Strength, 3 Moves, 300 Production, Armored, requires 1 Iron).
+- **The Ogre Kingdoms** (Greasus, F tier): The Great Hunger gives +1 Food in a city for each of its trade routes to another civilization and doubles Gold from capturing cities and clearing Barbarian encampments. Irongut replaces the Knight (22 Combat Strength, 3 Moves, 165 Production, needs no Horses, heals 25 HP when it destroys an enemy unit). Maw Pit replaces the Temple and gives +1 Food from worked Cattle and Sheep.
+- **Rohan** (Théoden, D tier): Riders of the Riddermark gives mounted melee units +10% Combat Strength in open terrain. Rohirrim replace Knights and have 5 Movement. Mearas Stables replace Stables and give +1 Culture from worked Horses.
+- **Gondor** (Aragorn, D tier): Workers build improvements 25% faster. +50% Production towards Walls and Castles. Citadel Guard (Pikeman, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).
+- **Mordor** (Sauron, D tier): land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 13 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras; adjacent enemy land units suffer -10% Combat Strength).
+- **Isengard** (Saruman, F tier): Industry of Isengard gives +10 Production from removing Forests, Jungles and Marshes and +1 Production from Lumber Mills. Uruk-hai replaces the Longswordsman (145 Production, requires no Iron). Warg Rider replaces the Horseman (95 Production, requires no Horses).
+- Art: The Empire and the Ogre Kingdoms from RSJ-87's Workshop civilizations; Rohan, Gondor, Mordor and Isengard unit models and icons from Yenyang's Middle Earth Civilizations, with painted leader screens and leader icons made for this mod. See the [art credits](NATIVE-CIVS-ART-CREDITS.md).
+
 ### Civilizations
 
-- Rohan (Théoden, D tier) joins the lobby. Riders of the Riddermark gives mounted melee units +10% Combat Strength in open terrain.
-- Rohan – Rohirrim replace Knights and have 5 Movement.
-- Rohan – Mearas Stables replace Stables and give +1 Culture from worked Horses.
 - Sweden – Swedish Arms gives 2 Caroleans (was 1, as its tooltip already said) and costs 248 Production (was 165).
 - Bengal – Big Elephant Xbow (Crossbowman replacement) costs 150 Production (was 220).
 - Wales – Saethwyr costs 135 Production, the same as the Crossbowman (was 155).
-- Wales moves from S tier to A tier in the lobby's tier list.
-- Call of Duty – the 360 No-scoper has its own unit flag on the map (a crossbow inside a circular arrow) instead of the Crossbowman's.
-- Lobby tier list: Papal States F → S, Texas B → A, Aztecs A → B, R'lyeh B → C, Ukraine and Golden Horde D → C, Skyrim C → D, Hormuz D → F, Lithuania F → A.
-- Normandy – the Pedite's tooltip and Civilopedia text describe the Pedite (Shock I, Foraging, 100% faster experience, builds the Motte and Bailey) instead of the Roman Legion.
 - Unique Warriors (Jaguar, Maori Warrior, Nelayan, Shona) become obsolete with Steel (was Metal Casting).
 - R'lyeh – the Shoggoth no longer becomes obsolete (was with Gunpowder).
+- Normandy – the Pedite's tooltip and Civilopedia text describe the Pedite (Shock I, Foraging, 100% faster experience, builds the Motte and Bailey) instead of the Roman Legion.
+- Call of Duty – the 360 No-scoper has its own unit flag on the map (a crossbow inside a circular arrow) instead of the Crossbowman's.
+- Lobby tier list: Papal States F → S, Lithuania F → A, Texas B → A, Wales S → A, Aztecs A → B, R'lyeh B → C, Ukraine and Golden Horde D → C, Skyrim C → D, Hormuz D → F.
 
 ### Wonders
 
 - Hanging Gardens: +8 Food (was +6).
-
-### The Empire (D tier)
-
-- Karl Franz leads The Empire. Sigmar's Heirs gives all units +10% Combat Strength during Golden Ages.
-- Greatsword replaces the Longswordsman. It has 22 Strength and costs 145 Production.
-- Steam Tank replaces Cavalry and has 36 Strength, 3 Moves and a cost of 300 Production. It is Armored and requires 1 Iron.
-
-### The Ogre Kingdoms (F tier)
-
-- Greasus leads the Ogre Kingdoms. The Great Hunger gives +1 Food in a city for each of its trade routes to another civilization and doubles Gold from capturing cities and clearing Barbarian encampments.
-- Irongut replaces the Knight and has 22 Strength, 3 Moves and a cost of 165 Production. It needs no Horses and heals 25 HP when it destroys an enemy unit.
-- Maw Pit replaces the Temple and provides +1 Food from worked Cattle and Sheep.
-### Gondor (new civilization)
-
-- Aragorn, tier D. Workers build improvements 25% faster. +50% Production towards Walls and Castles. Citadel Guard (Pikeman, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).
-
-### Mordor (new civilization)
-
-- Sauron, tier D. Land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 13 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras; adjacent enemy land units suffer -10% Combat Strength).
-### New civilization — Isengard (F tier)
-
-- Saruman leads Isengard. Industry of Isengard gives +10 Production from removing Forests, Jungles and Marshes and +1 Production from Lumber Mills.
-- Uruk-hai replaces the Longswordsman. It costs 145 Production (was 135) and requires no Iron.
-- Warg Rider replaces the Horseman. It costs 95 Production (was 85) and requires no Horses.
-- Art from Yenyang's Middle Earth Civilizations. See [art credits](NATIVE-CIVS-ART-CREDITS.md#isengard).
 
 ## 8.5.3-B4.1
 
