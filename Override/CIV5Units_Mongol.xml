@@ -894,7 +894,7 @@
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS">
-			<Text>+2 [ICON_PRODUCTION] Production from Circuses, +2 [ICON_FOOD] Food from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. </Text>
+			<Text>+2 [ICON_PRODUCTION] Production from Circuses, +2 [ICON_FOOD] Food from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. The Circus Maximus receives all of these yields.</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_PROMOTION_ATTACK_MOD">
