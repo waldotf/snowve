@@ -172,8 +172,8 @@ foreach ($texture in $fxs.Asset.Texture) {
 Assert-That (@($fxs.Asset.Texture | Where-Object { $_.file -like 'Rohirrim_*.dds' }).Count -eq 2) 'Missing Rohirrim model textures'
 
 $atlasSizes = @{
-    LOTR_MEC_ATLAS = @(32, 45, 64, 80, 128, 256)
-    LOTR_MEC_ALPHA_ATLAS = @(16, 24, 32, 45, 48, 64, 80, 128, 214, 256)
+    LOTR_ICON_ATLAS = @(32, 45, 64, 80, 128, 214, 256)
+    LOTR_ALPHA_ATLAS = @(16, 24, 32, 45, 48, 64, 80, 128, 214, 256)
     LOTR_MEC_UNIT_FLAG_ATLAS = @(32)
 }
 foreach ($atlas in $atlasSizes.Keys) {
@@ -188,11 +188,11 @@ foreach ($atlas in $atlasSizes.Keys) {
     }
 }
 foreach ($row in @($rohan, $rohirrim, $stable, $riders)) {
-    Assert-Fields $row @{ IconAtlas = 'LOTR_MEC_ATLAS' }
+    Assert-Fields $row @{ IconAtlas = 'LOTR_ICON_ATLAS' }
 }
 # Théoden's portrait is the painted one in the shared LotR art atlas (cell 0).
 Assert-Fields $theoden @{ IconAtlas = 'LOTR_ART_ATLAS'; PortraitIndex = '0' }
-Assert-Fields $rohan @{ AlphaIconAtlas = 'LOTR_MEC_ALPHA_ATLAS' }
+Assert-Fields $rohan @{ AlphaIconAtlas = 'LOTR_ALPHA_ATLAS'; PortraitIndex = '0' }
 Assert-Fields $rohirrim @{ UnitFlagAtlas = 'LOTR_MEC_UNIT_FLAG_ATLAS' }
 
 $tiers = [IO.File]::ReadAllText("$PWD/UI/StagingRoom/SkirmCivTiers.lua")
