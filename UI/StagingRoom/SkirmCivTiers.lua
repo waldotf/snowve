@@ -59,7 +59,8 @@ M.A = {
 	"Sim City",
 	"Argentina",
 	"Wales",
-	"Texas"
+	"Texas",
+	"Lithuania"
 }
 
 M.B = {
@@ -148,7 +149,6 @@ M.F = {
 	"Indonesia",
     "Finland",
     "Iceland", "India", "Israel",
-    "Lithuania",
     "Scotland",
     "Mysore",
     "Sweden",
