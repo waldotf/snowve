@@ -1,0 +1,9 @@
+{
+	"out_dir": "Mods/Lek Mod/Civilization Art/CallOfDuty",
+	"alpha": {
+		"file": "CodNoScoperFlag_{size}.dds",
+		"source": "source/flag.png",
+		"sizes": [32],
+		"fill": 0.82
+	}
+}

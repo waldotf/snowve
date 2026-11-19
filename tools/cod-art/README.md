@@ -45,6 +45,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/cod-art/apply.ps1
 ```
 The source PNGs are retained so rebuilding needs no network or generation call.
 
+The 360 No-scoper's unit flag (`CodNoScoperFlag_32.dds`, atlas
+`COD_NO_SCOPER_FLAG_ATLAS`) is a white crossbow inside a circular arrow, drawn
+by `source/flag.py` (no image generation). Rebuild it with:
+
+```
+cd tools/cod-art && python3 source/flag.py && cd ../..
+python3 tools/civart/build_civ_art.py tools/cod-art/flag.json
+```
+
 ## Generation prompts
 
 Icons (built-in Imagegen):

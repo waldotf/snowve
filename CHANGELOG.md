@@ -12,6 +12,7 @@
 - Bengal – Big Elephant Xbow (Crossbowman replacement) costs 150 Production (was 220).
 - Wales – Saethwyr costs 135 Production, the same as the Crossbowman (was 155).
 - Wales moves from S tier to A tier in the lobby's tier list.
+- Call of Duty – the 360 No-scoper has its own unit flag on the map (a crossbow inside a circular arrow) instead of the Crossbowman's.
 
 ## 8.5.3-B4.1
 
