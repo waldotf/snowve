@@ -143623,7 +143623,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIC" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIC">
-			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from shrines; +3 [ICON_CULTURE] Culture +3 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
+			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from shrines; +3 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIC_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIC_SHORT">
