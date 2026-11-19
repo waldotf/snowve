@@ -1,5 +1,5 @@
 g_PatchNotes = {
- ID = "8.5.3-B4.1", ModVersion = "Malros Mod 8.5.3-B4.1",
+ ID = "8.5.3-B4.2", ModVersion = "Malros Mod 8.5.3-B4.2",
  Subtitle = "Six fantasy civilizations, cheaper Bengal and Wales crossbows, lobby tier changes",
  Sections = {
   { Header = "New civilizations", Entries = {
