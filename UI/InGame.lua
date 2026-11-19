@@ -1273,3 +1273,4 @@ ContextPtr:LoadNewContext("SnowveMapInfo")
 
 ContextPtr:LoadNewContext("civilizations")
 ContextPtr:LoadNewContext("nukes")
+ContextPtr:LoadNewContext("FreeMind")

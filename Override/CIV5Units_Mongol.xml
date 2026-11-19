@@ -114736,7 +114736,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] +1 [ICON_HAPPINESS_1] Happiness from Monuments, Amphitheaters, Opera Houses.
+				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] +10% [ICON_RESEARCH] Science in the National College and Oxford University cities. +10% [ICON_CULTURE] Culture in the National Epic and Hermitage cities. +10% [ICON_GOLD] Gold in the East India Company city. +10% [ICON_PRODUCTION] Production in the Ironworks city. +10 [ICON_PEACE] Faith from the Grand Temple. +4 [ICON_HAPPINESS_1] Happiness from the Circus Maximus. Units trained in the Heroic Epic city get +15 XP.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_TEXT"> 
