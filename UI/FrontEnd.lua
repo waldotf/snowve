@@ -86,6 +86,28 @@ local function StepBackground( iStep )
 end
 LuaEvents.SnowveFrontEndBackgroundStep.Add( StepBackground );
 
+-- Snowve: GitLab project and releases (changelog) links above the main menu's version number (SnowveLinks,
+-- FrontEnd.xml), shown while the main menu is (LuaEvents.SnowveMainMenuShown from MainMenu.lua). They open in the
+-- Steam overlay browser, as the base game's DLC promo buttons do; with the overlay off nothing opens, so the
+-- tooltip is the URL.
+local SNOWVE_PROJECT_URL = "https://gitlab.com/megawac1/snowve";
+local SNOWVE_LINKS = {
+	{ Control = Controls.SnowveProjectLink, URL = SNOWVE_PROJECT_URL },
+	{ Control = Controls.SnowveChangelogLink, URL = SNOWVE_PROJECT_URL .. "/-/releases" },
+};
+for _, tLink in ipairs( SNOWVE_LINKS ) do
+	local sURL = tLink.URL;
+	tLink.Control:SetToolTipString( sURL );
+	tLink.Control:RegisterCallback( Mouse.eLClick, function()
+		Steam.ActivateGameOverlayToWebPage( sURL );
+	end );
+end
+Controls.SnowveLinks:CalculateSize();
+Controls.SnowveLinks:ReprocessAnchoring();
+LuaEvents.SnowveMainMenuShown.Add( function( bShown )
+	Controls.SnowveLinks:SetHide( not bShown );
+end );
+
 include( "MPGameDefaults" );	-- Snowve: SnowveRescanMapsIfStale
 
 function ShowHideHandler( bIsHide, bIsInit )

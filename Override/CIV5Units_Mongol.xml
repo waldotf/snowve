@@ -815,6 +815,16 @@
 			Player Indicators panel
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_MAIN_MENU_PROJECT"> 
+		<Text>
+			Snowve on GitLab
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_MAIN_MENU_CHANGELOG"> 
+		<Text>
+			Changelog
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_OPTION"> 
 		<Text>
 			Chump Check
