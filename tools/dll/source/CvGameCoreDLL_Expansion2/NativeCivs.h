@@ -186,9 +186,13 @@ inline void Converted(CvUnit* unit)
 }
 inline void Trained(const CvCity* city, CvUnit* unit)
 {
+    if (!Promo(unit, "PROMOTION_OLMEC_DINOSAUR") || !Building(city, "BUILDING_OLMEC_OBSIDIAN_ALTAR")) return;
     const int promotion = Id("PROMOTION_OLMEC_PACK_HUNTER");
-    if (promotion >= 0 && Promo(unit, "PROMOTION_OLMEC_DINOSAUR") && Building(city, "BUILDING_OLMEC_OBSIDIAN_ALTAR"))
+    if (promotion >= 0)
         unit->setHasPromotion((PromotionTypes)promotion, true);
+    const int blessing = Id("PROMOTION_OLMEC_ALTAR_BLESSING");
+    if (blessing >= 0)
+        unit->setHasPromotion((PromotionTypes)blessing, true);
 }
 inline int AjawRanged(const CvUnit* unit, int fallback)
 {
