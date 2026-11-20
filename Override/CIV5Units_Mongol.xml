@@ -143457,7 +143457,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>City of Riches</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_ATLANTIS">
-			<Text>Internal [ICON_INTERNATIONAL_TRADE] Trade Routes provide +3 [ICON_FOOD] Food to their destination city and +1 [ICON_CULTURE] Culture. River tiles provide +1 [ICON_GOLD] Gold after researching Civil Service.</Text>
+			<Text>Internal [ICON_INTERNATIONAL_TRADE] Trade Routes provide +1 [ICON_CULTURE] Culture. River tiles provide +1 [ICON_GOLD] Gold after researching Civil Service.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN">
 			<Text>River Guardian</Text>
@@ -143475,10 +143475,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Atlantean Cargo Ship</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ATLANTIS_CARGO_SHIP">
-			<Text>Establishes land-based Trade Routes. Only Atlantis may build it. Replaces the Caravan.</Text>
+			<Text>Internal land [ICON_FOOD] Food and [ICON_PRODUCTION] Production routes yield as much as a Cargo Ship's.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP_STRATEGY">
-			<Text>The Atlantean Cargo Ship is the Atlantean unique unit, replacing the Caravan. It works like the Caravan.</Text>
+			<Text>Internal land [ICON_FOOD] Food and [ICON_PRODUCTION] Production routes yield as much as a Cargo Ship's.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_CARGO_SHIP_TEXT">
 			<Text>Atlantean merchants did not stop at the shore. Their ships were hauled along rivers and over the land on rollers, so the same hulls that crossed the shallow sea also reached the inland cities.</Text>
@@ -144537,7 +144537,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Wagon Train</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_OREGON_WAGON_TRAIN">
-			<Text>Establishes land-based Trade Routes. Only Oregon may build it. Oregon receives +25% [ICON_PRODUCTION] Production towards this Unit, unlike the Caravan, which it replaces.</Text>
+			<Text>Internal land [ICON_FOOD] Food and [ICON_PRODUCTION] Production routes give +2 [ICON_FOOD] Food to cities with 5 or fewer Population. +25% [ICON_PRODUCTION] Production towards the Wagon Train.</Text>
 		</Replace>
 
 		<Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_TEXT">
@@ -146400,7 +146400,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_CITY_NAME_OLMEC_13"><Text>Teopantecuanitlán</Text></Replace>
   <Replace Tag="TXT_KEY_CITY_NAME_OLMEC_14"><Text>Estero Rabón</Text></Replace>
   <Replace Tag="TXT_KEY_SPY_NAME_OLMEC_2"><Text>El Señor de las Limas</Text></Replace>
-  <Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_STRATEGY"><Text>The Wagon Train is the Oregonian unique unit, replacing the Caravan. It costs 80 [ICON_PRODUCTION] Production like the Caravan, and Oregon receives +25% [ICON_PRODUCTION] Production towards it. Otherwise it works like the Caravan. When its Trade Route ends, it returns as a Wagon Train.</Text></Replace>
+  <Replace Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_STRATEGY"><Text>Internal land [ICON_FOOD] Food and [ICON_PRODUCTION] Production routes give +2 [ICON_FOOD] Food to cities with 5 or fewer Population. +25% [ICON_PRODUCTION] Production towards the Wagon Train.</Text></Replace>
   <Replace Tag="TXT_KEY_LEADER_JOHN_MCLOUGHLIN_PEDIA"><Text>John McLoughlin was born in 1784 at Rivière-du-Loup in Quebec. He trained as a physician and joined the North West Company as a doctor and fur trader, and after its merger with the Hudson's Bay Company in 1821 he was sent to the Columbia District. In 1825 he founded Fort Vancouver, which he ran for more than twenty years as the centre of the fur trade in the Pacific Northwest, with farms, mills and a shipyard. Against the interests of his company he helped the American emigrants who arrived exhausted from the Oregon Trail with food, seed and credit. He left the company in 1846, settled at Oregon City and became an American citizen. He died there in 1857. In 1957 the Oregon Legislative Assembly named him the Father of Oregon.</Text></Replace>
   <Replace Tag="TXT_KEY_CITY_NAME_RLYEH_17"><Text>Celephaïs</Text></Replace>
   <Replace Tag="TXT_KEY_CIV_BINGUS_DESC"><Text>Bingus Empire</Text></Replace>

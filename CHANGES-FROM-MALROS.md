@@ -4,7 +4,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 
 ## New civilizations
 
-- **Atlantis** (Amphitrite, S): internal trade routes +3 Food and +1 Culture, River tiles +1 Gold from Civil Service. River Guardian (Spearman), Atlantean Cargo Ship (Caravan).
+- **Atlantis** (Amphitrite, S): internal trade routes +1 Culture, River tiles +1 Gold from Civil Service. River Guardian (Spearman). The Atlantean Cargo Ship (Caravan) gives internal land Food and Production routes the same yields as a Cargo Ship.
 - **Bingus Empire** (Bingus, S): +1 Happiness from cities on rivers. Bingus Worker (cheaper, no maintenance), Bingus Colosseum (+2 Production, +1 Food while the city has no Granary).
 - **Minecraft** (Steve, S): Creative Mode, choose a bonus for the Capital every turn. Steve (Worker), Creeper (Catapult), Crafting Table (Workshop).
 - **Call of Duty** (Captain Price, A): gunpowder units +50% Combat Strength, removed after 10 turns. 25 kills in a row give a Nuclear Missile. COD Lobby (Monument), 360 No-scoper (Crossbowman).
@@ -14,7 +14,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Tikal** (Chak Tok Ich'aak I, A): Jungle tiles +2 Production. K'uh Nah (Shrine), Ajaw (ranged Great General, Range 3).
 - **Assassin's Creed** (Ezio Auditore, B): every 5 turns, vision on a random enemy city while at war. Assassin (Scout), Stonemason's Temple (Temple).
 - **Olmec** (Lo-Pok, B): Dinosaur units with their own promotions. Raptor Scout, Triceratops Pikeman, Rex Rider, Obsidian Altar (Shrine).
-- **Oregon** (John McLoughlin, B): Settlers +1 Movement, roads cost half maintenance. Wagon Train (Caravan), Frontier Post (improvement).
+- **Oregon** (John McLoughlin, B): Settlers +1 Movement, roads cost half maintenance. The Wagon Train (Caravan) gives +2 Food on internal land Food and Production routes to cities with 5 or fewer Population. +25% Production towards the Wagon Train. Frontier Post (improvement).
 - **Paraguay** (Francisco Solano López, B): enemy land units spend 1 extra Movement per tile in your territory. Mbareté (Lancer), Red de Estancias (Stable).
 - **Qin** (Qin Shi Huang, B): Culture when your units are killed. Cast Iron Forge (Forge), Nu Bing (Composite Bowman).
 - **R'lyeh** (Cthulhu, C): Holy Sites +1 Food and +1 Production. Shoggoth (Longswordsman, never obsolete), Blood Shrine (Shrine), Temple of the Nameless City (Temple).

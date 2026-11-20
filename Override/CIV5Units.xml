@@ -225642,11 +225642,6 @@
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
-			<TraitType>TRAIT_ATLANTIS</TraitType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>3</Yield>
-		</Row>
 	</Trait_InternalTradeRouteYieldChanges>
 	<!--End New Tables-->
 
