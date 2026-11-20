@@ -144221,6 +144221,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BUILDING_HUACA">
 			<Text>Huaca</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BELIEF_SHINSEN">
+			<Text>Use 120 [ICON_PEACE] Faith to purchase Shinsen (+2 [ICON_PEACE] Faith, +2 [ICON_CULTURE] Culture; +1 [ICON_CITIZEN] Population and +1 [ICON_HAPPINESS_1] Happiness in the City when purchased)</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SHINSEN_SHORT">
 			<Text>Shinsen</Text>
 		</Row>

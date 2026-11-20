@@ -8924,7 +8924,7 @@
 		</Row>
 		<Row>
 			<Type>BELIEF_SHINSEN</Type>
-			<Description>TXT_KEY_BUILDING_SHINSEN_HELP</Description>
+			<Description>TXT_KEY_BELIEF_SHINSEN</Description>
 			<ShortDescription>TXT_KEY_BELIEF_SHINSEN_SHORT</ShortDescription>
 			<Follower>true</Follower>
 		</Row>
