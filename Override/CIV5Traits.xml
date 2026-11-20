@@ -11652,7 +11652,7 @@
 			<Description>TXT_KEY_TRAIT_IRAN_MAALIM_DESC</Description>
 			<ShortDescription>TXT_KEY_TRAIT_IRAN_MAALIM_SHORT_DESC</ShortDescription>
 		</Row>
-		<!-- Japan (Eisaku Sato). Bunkazai: +3 Food, Production and Gold on Landmarks (Trait_ImprovementYieldChanges); antiquity
+		<!-- Japan (Eisaku Sato). Bunkazai: +2 Food, Production and Gold on Landmarks (Trait_ImprovementYieldChanges); antiquity
 		     sites, hidden ones included, shown in Japan's territory (Trait_ResourceRevealInBorders); the sites are placed
 		     when Japan reaches Education (ArchaeologicalSitesTech), so its Kami no te has something to dig. -->
 		<Row>
@@ -12285,7 +12285,7 @@
 		</Row>
 	</Trait_FreePromotionUnitCombats>
 
-	<!-- Japan (Eisaku Sato). Unique ability Bunkazai: +3 Food, Production and Gold on Landmarks; antiquity sites, hidden ones
+	<!-- Japan (Eisaku Sato). Unique ability Bunkazai: +2 Food, Production and Gold on Landmarks; antiquity sites, hidden ones
 	     included, revealed in Japan's territory and as it grows (Trait_ResourceRevealInBorders, CvPlot::UpdateResourceRevealInBorders);
 	     the world's sites are placed when Japan reaches Education (Traits.ArchaeologicalSitesTech) if no one has Archaeology yet.
 	     Kami no te replaces the Archaeologist: Education, half the cost, digs with BUILD_KAMI_NO_TE_DIG, which always makes a
@@ -12313,19 +12313,19 @@
 			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
 			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
 			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
 			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
 		</Row>
 	</Trait_ImprovementYieldChanges>
 </GameData>
