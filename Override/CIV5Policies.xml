@@ -12537,7 +12537,8 @@
 			<Description>TXT_KEY_POLICY_NATION_WEALTH</Description>
 			<Civilopedia>TXT_KEY_POLICY_NATION_WEALTH_TEXT</Civilopedia>
 			<Help>TXT_KEY_POLICY_NATION_WEALTH_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<!-- Hidden for now: no PolicyBranchType, so it is not listed and cannot be adopted (CvPlayerPolicies::CanAdoptPolicy).
+			     To bring it back as a Freedom Tier 1 tenet, restore <PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>. -->
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
