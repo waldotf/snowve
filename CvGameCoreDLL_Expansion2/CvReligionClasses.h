@@ -82,6 +82,9 @@ public:
 	// Public data
 	ReligionTypes m_eReligion;
 	PlayerTypes m_eFounder;
+	// snowve: who founded it, kept when the founder abolishes ownership (m_eFounder is then NO_PLAYER). Counts the
+	// religion toward that player's team (GetNumReligionsFoundedByTeam) and its Reformation toward that player.
+	PlayerTypes m_eOriginalFounder;
 	int m_iHolyCityX;
 	int m_iHolyCityY;
 	int m_iTurnFounded;
@@ -208,7 +211,15 @@ public:
 	ReligionTypes GetFounderBenefitsReligion(PlayerTypes ePlayer) const;
 	int GetNumReligionsFounded() const;
 	int GetNumReligionsEnhanced() const;
-	int GetNumReligionsStillToFound() const;
+	// snowve: religions are limited per team (GetMaxReligionsForTeam); ePlayer's team, or all teams with NO_PLAYER
+	int GetNumReligionsStillToFound(PlayerTypes ePlayer) const;
+	int GetMaxReligionsForTeam(TeamTypes eTeam) const;
+	int GetNumReligionsFoundedByTeam(TeamTypes eTeam) const;
+	PlayerTypes GetOriginalFounder(ReligionTypes eReligion) const;
+	// snowve: Abolish Ownership (the Religion Overview; net message -12, CvDllNetMessageHandler::ResponseGiftUnit)
+	bool CanAbolishReligion(PlayerTypes ePlayer) const;
+	void DoAbolishReligion(PlayerTypes ePlayer);
+	bool HasAbolishedReligion(PlayerTypes ePlayer) const;
 	std::vector<BeliefTypes> GetAvailableFounderBeliefs(PlayerTypes ePlayer = NO_PLAYER);
 	std::vector<BeliefTypes> GetAvailableFollowerBeliefs(PlayerTypes ePlayer = NO_PLAYER);
 	std::vector<BeliefTypes> GetAvailableEnhancerBeliefs(PlayerTypes ePlayer = NO_PLAYER);
@@ -385,6 +396,7 @@ public:
 	void AddHolyCityPressure();
 	void AddSpyPressure(ReligionTypes eReligion, int iBasePressure);
 	void AdoptReligionFully(ReligionTypes eReligion);
+	void AdoptPantheonFully();
 	void RemoveFormerPantheon();
 	void RemoveOtherReligions(ReligionTypes eReligion, PlayerTypes eResponsiblePlayer);
 	void IncrementNumTradeRouteConnections(ReligionTypes eReligion, int iNum);

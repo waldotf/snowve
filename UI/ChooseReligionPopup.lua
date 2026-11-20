@@ -518,6 +518,19 @@ function RefreshReligions()
 		end
 	end
 	
+	-- Snowve: a religion whose founder abolished ownership is still taken (CvGameReligions::CanFoundReligion)
+	for row in GameInfo.Religions("Type <> 'RELIGION_PANTHEON'") do
+		local iOriginalFounder = Game.GetReligionOriginalFounder(row.ID);
+		if (iOriginalFounder >= 0 and takenReligions[row.ID] == nil) then
+			local pFounder = Players[iOriginalFounder];
+			if (pActiveTeam:IsHasMet(pFounder:GetTeam())) then
+				takenReligions[row.ID] = pFounder:GetName();
+			else
+				takenReligions[row.ID] = Locale.ConvertTextKey("TXT_KEY_CHOOSE_RELIGION_UNMET_PLAYER");
+			end
+		end
+	end
+
 	local numReligionButtons = 0;
 	
 	local religions = {};

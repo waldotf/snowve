@@ -344,6 +344,8 @@ protected:
 	static int lGetBeliefsInReligion(lua_State* L);
 	static int lGetNumReligionsFounded(lua_State* L);
 	static int lGetNumReligionsStillToFound(lua_State* L);
+	static int lGetReligionOriginalFounder(lua_State* L);
+	static int lCanAbolishReligion(lua_State* L);
 	static int lGetHolyCityForReligion(lua_State* L);
 	static int lGetReligionName(lua_State* L);
 	static int lGetFounderBenefitsReligion(lua_State* L);

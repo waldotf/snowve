@@ -345,6 +345,8 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 
 	Method(GetBeliefsInReligion);
 	Method(GetNumReligionsStillToFound);
+	Method(GetReligionOriginalFounder);
+	Method(CanAbolishReligion);
 	Method(GetNumReligionsFounded);
 	Method(GetHolyCityForReligion);
 	Method(GetReligionName);
@@ -2452,11 +2454,30 @@ int CvLuaGame::lGetBeliefsInReligion(lua_State* L)
 	return 1;
 }
 //------------------------------------------------------------------------------
+//int GetNumReligionsStillToFound([PlayerTypes ePlayer]); snowve: for ePlayer's team (religions are limited per team),
+//the active player's if left out (the base game's screens call it with no argument)
 int CvLuaGame::lGetNumReligionsStillToFound(lua_State* L)
 {
-	int iRtnValue;
-	iRtnValue = GC.getGame().GetGameReligions()->GetNumReligionsStillToFound();
+	const PlayerTypes ePlayer = static_cast<PlayerTypes>(luaL_optint(L, 1, GC.getGame().getActivePlayer()));
+	const int iRtnValue = GC.getGame().GetGameReligions()->GetNumReligionsStillToFound(ePlayer);
 	lua_pushinteger(L, iRtnValue);
+	return 1;
+}
+//------------------------------------------------------------------------------
+//PlayerTypes GetReligionOriginalFounder(ReligionTypes eReligion); snowve: who founded it, -1 if not founded.
+//With Game.GetFounder(eReligion, -1) == -1 the founder has abolished ownership.
+int CvLuaGame::lGetReligionOriginalFounder(lua_State* L)
+{
+	const ReligionTypes eReligion = static_cast<ReligionTypes>(luaL_checkint(L, 1));
+	lua_pushinteger(L, (int)GC.getGame().GetGameReligions()->GetOriginalFounder(eReligion));
+	return 1;
+}
+//------------------------------------------------------------------------------
+//bool CanAbolishReligion(PlayerTypes ePlayer); snowve: Abolish Ownership on the Religion Overview
+int CvLuaGame::lCanAbolishReligion(lua_State* L)
+{
+	const PlayerTypes ePlayer = static_cast<PlayerTypes>(luaL_checkint(L, 1));
+	lua_pushboolean(L, GC.getGame().GetGameReligions()->CanAbolishReligion(ePlayer));
 	return 1;
 }
 //------------------------------------------------------------------------------
@@ -2579,7 +2600,8 @@ int CvLuaGame::lGetFounder(lua_State* L)
 
 	const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eReligion, ePlayer);
 
-	lua_pushinteger(L, (int)pReligion->m_eFounder);
+	// snowve: -1 for a religion that isn't founded (was a crash) or whose founder abolished ownership
+	lua_pushinteger(L, pReligion ? (int)pReligion->m_eFounder : (int)NO_PLAYER);
 	return 1;
 }
 //------------------------------------------------------------------------------

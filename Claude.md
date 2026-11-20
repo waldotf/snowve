@@ -811,6 +811,30 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
   `StartCountdown`), and the countdown part returns early when `g_fCountdownTimer == -1`.
 - Texts `TXT_KEY_SNOWVE_PATCH_*` in `Override/CIV5Units_Mongol.xml`.
 
+## Religion limits and Abolish Ownership (CvReligionClasses.cpp, UI/ReligionOverview.lua)
+
+- **Per-team limit** (`CvGameReligions::GetNumReligionsStillToFound(ePlayer)`, every caller passes the player):
+  `GetMaxReligionsForTeam` = major civs ever alive on the team with `GAMEOPTION_ALLOW_EXTRA_RELIGIONS`, half that
+  rounded up without; `GetNumReligionsFoundedByTeam` counts religions by `CvReligion::m_eOriginalFounder`, so an
+  abolished one still counts for its founder's team. The map size's `MaxActiveReligions` no longer limits founding
+  (only an AI percentage reads it). Lua `Game.GetNumReligionsStillToFound([iPlayer])` defaults to the active player:
+  the base game's TopPanel and Religion Overview call it with no argument; game-state Lua must pass a player.
+- **Pantheons**: `CanCreatePantheon` no longer refuses once a religion is enhanced.
+- **Abolish Ownership**: the Religion Overview's button (a copy of BNW's screen; EUI ships none) sends
+  `Network.SendGiftUnit( -1, -12 )`; `CvGameReligions::DoAbolishReligion` runs on every client. It sets the
+  religion's `m_eFounder` to `NO_PLAYER` (`m_eOriginalFounder` keeps the founder; `CvReligion` save version 5) and
+  erases the player's pantheon record. Founder-only effects stop by themselves (they go through
+  `GetFounderBenefitsReligion` / founder checks); the places that did `GET_PLAYER(m_eFounder)` unguarded are guarded
+  (conversion payouts, spread doubling tech, city-state friendship, Lua `Game.GetFounder`, which returns -1).
+  **Code that reads a religion's founder must handle `NO_PLAYER`.** World Religions and Beliefs list abolished
+  religions from `Game.GetReligionOriginalFounder`. Reset Turn is blocked for the rest of the turn.
+- The player's next pantheon (`FoundPantheon` with `HasAbolishedReligion`) runs `CvCityReligions::AdoptPantheonFully`
+  in each of its cities: the pantheon gets the whole population at 1000 pressure per citizen, like
+  `AdoptReligionFully`, other religions are cleared, and `m_bFoundedHere` records stay at zero so Holy Cities stay
+  Holy Cities. Spread works as usual afterwards (a Holy City adds about 50 pressure a turn, so mostly Missionaries
+  and Prophets turn the cities back).
+- `HasAddedReformationBelief` looks at every religion the player originally founded: one Reformation per player.
+
 ## High Contrast Civ Colors: a per-player display setting (UI/SnowveCivColors.lua, CvGame::SetHighContrastCivColors)
 
 A checkbox in the map options panel (`UI/MiniMapPanel.*`, saved as `bEnabledHighContrastCivColors` in `SnowveData`,

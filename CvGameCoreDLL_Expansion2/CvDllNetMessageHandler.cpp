@@ -714,6 +714,11 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		DLLUI->setDirty(GameData_DIRTY_BIT, true);
 	}
 	else
+	// -12 -- ePlayer abolishes ownership of its religion (Religion Overview, UI/ReligionOverview.lua), on every client
+	if (iUnitID == -12) {
+		GC.getGame().GetGameReligions()->DoAbolishReligion(ePlayer);
+	}
+	else
 	// Reset Turn, confirmed before it is applied (the Reset Turn button, UI/MiniMapPanel.lua; CvTurnReset.cpp):
 	// -1000 and below: ePlayer asks to reset, unit ID CvPlayer::TURN_RESET_MESSAGE_BASE - its GetTurnResetFingerprint.
 	// -100 to -100 - (2 * MAX_MAJOR_CIVS - 1): ePlayer answers the request of player (code / 2), mismatch if odd.

@@ -2869,7 +2869,7 @@ void CvPlayerTraits::ChooseMayaBoost()
 		// Don't have a religion and they can still be founded?
 		else
 		{
-			if(pReligions->GetNumReligionsStillToFound() > 0)
+			if(pReligions->GetNumReligionsStillToFound(m_pPlayer->GetID()) > 0)
 			{
 				eDesiredGreatPerson = ePossibleGreatPerson;
 			}

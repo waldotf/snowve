@@ -42,6 +42,31 @@
 	<Row Tag="TXT_KEY_SNOWVE_MERCHANT_RESULT_TEAMMATE">
 		<Text>You have gained {1_Num} [ICON_GOLD] Gold from the Trade Mission!</Text>
 	</Row>
+	<!-- Abolish Ownership (UI/ReligionOverview.lua, CvGameReligions::DoAbolishReligion) -->
+	<Row Tag="TXT_KEY_SNOWVE_RELIGION_ABOLISHED">
+		<Text>{1_CivName} {1: plural 1?has; 2?have;} abolished ownership of {@2_ReligionName}. It keeps spreading, with no founder.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_ABOLISH_RELIGION">
+		<Text>Abolish Ownership</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_ABOLISH_RELIGION_HELP">
+		<Text>Give up your religion. It keeps spreading with its follower beliefs, but you lose its founder beliefs. You can then pick a pantheon again, which takes over all your cities, and found another religion if your team has any left.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_ABOLISH_RELIGION_TITLE">
+		<Text>Abolish Ownership</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_ABOLISH_RELIGION_CONFIRM">
+		<Text>Abolish ownership of {@1_ReligionName}?[NEWLINE][NEWLINE]You lose its founder beliefs and your pantheon. {@1_ReligionName} keeps spreading with its follower beliefs, and keeps your Reformation belief; you can never add another.[NEWLINE][NEWLINE]You can pick a new pantheon, which becomes the religion of all your cities at once. A new religion counts against your team's limit, and this one still does. This can't be undone, and Reset Turn is off for the rest of the turn.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_ABOLISH_RELIGION_YES">
+		<Text>Abolish</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_ABOLISH_RELIGION_NO">
+		<Text>Cancel</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RO_NO_FOUNDER">
+		<Text>No founder</Text>
+	</Row>
 	<!-- CvDllNetMessageHandler::ResponseGiftUnit -11: the host loaded the game from a save (UI/MiniMapPanel.lua) -->
 	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD">
 		<Text>Turn timer paused after loading a save. Press pause to resume it.</Text>
@@ -134667,7 +134692,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TP_FAITH_RELIGIONS_LEFT"> 
 			<Text>
-				Religions that still can be founded: {1_Num}
+				Religions your team can still found: {1_Num}
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TP_GOLDEN_AGE_ADDITION"> 

@@ -7444,7 +7444,7 @@ bool CvUnit::CanFoundReligion(const CvPlot* pPlot) const
 		return false;
 	}
 
-	if(pReligions->GetNumReligionsStillToFound() <= 0)
+	if(pReligions->GetNumReligionsStillToFound(getOwner()) <= 0)
 	{
 		return false;
 	}

@@ -1697,7 +1697,7 @@ bool CvNotifications::IsNotificationExpired(int iIndex)
 	{
 		CvGame& kGame(GC.getGame());
 		CvGameReligions* pkReligions(kGame.GetGameReligions());
-		if (pkReligions->GetNumReligionsStillToFound() <= 0)
+		if (pkReligions->GetNumReligionsStillToFound(m_ePlayer) <= 0)
 			return true;	// None left, dismiss the notification
 
 		return pkReligions->HasCreatedReligion(m_ePlayer);
