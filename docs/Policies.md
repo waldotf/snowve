@@ -255,6 +255,9 @@ Notes:
 - **(Tier 1) Avant Garde**
   - Requirements: none
   - Effect: Avant Garde The rate at which <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great People are born is increased by 20%.
+- **(Tier 1) Wealth of Nations**
+  - Requirements: none
+  - Effect: Wealth of Nations Great Merchants can conduct Trade Missions in a teammate's territory. +5 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Customs Houses. Provides a free Great Merchant.
 - **(Tier 2) Alternative Energy**
   - Requirements: none
   - Effect: Alternative Energy Build Hydro/Solar/Nuclear Plants at twice the rate. The latter two no longer have a technology requirement; the latter two also each provide an additional +10% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production. Provides a free Uranium Enrichment Plant in the Capital.
@@ -270,9 +273,6 @@ Notes:
 - **(Tier 2) Urbanization**
   - Requirements: none
   - Effect: Urbanization +2 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science and +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from Workshops and Factories. +3 of each from Windmills.
-- **(Tier 3) Wealth of Nations**
-  - Requirements: none
-  - Effect: Wealth of Nations +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Trading Posts, Chateaus, Entrepots, Kasbahs, Caers, Brazilwood Camps, and Mottes, +5 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Customs Houses. Provides a free Great Merchant.
 - **(Tier 3) Operation Paperclip**
   - Requirements: none
   - Effect: Operation Paperclip Provides a free Great Merchant and Great Scientist.

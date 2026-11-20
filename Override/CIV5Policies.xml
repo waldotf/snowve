@@ -176,6 +176,8 @@
 		<Column name="HappinessPerNationalWonder" type="INTEGER" default="0" />
 		<!-- Fascism: percent Production towards units in a city for each National Wonder in that city -->
 		<Column name="NationalWonderUnitProductionModifier" type="INTEGER" default="0" />
+		<!-- Wealth of Nations: Great Merchants can do Trade Missions in a teammate's territory (CvUnit::canTrade); any value above 0 -->
+		<Column name="TeammateTradeMissions" type="INTEGER" default="0" />
 		<!-- Fascist Art: unit class granted in the capital whenever a Great General is born -->
 		<Column name="GreatGeneralFreeUnitClass" type="text" default="NULL" />
 	</Table>
@@ -12540,7 +12542,7 @@
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>3</Level>
+			<Level>1</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -12676,6 +12678,7 @@
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<OneShot>false</OneShot>
 			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<TeammateTradeMissions>1</TeammateTradeMissions>
 			<PortraitIndex>25</PortraitIndex>
 			<IconAtlas>POLICY_ATLAS</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
@@ -25339,51 +25342,9 @@
 		</Row>
 		<Row>
 			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>5</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_KASBAH</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FIVE_YEAR_PLAN</PolicyType>

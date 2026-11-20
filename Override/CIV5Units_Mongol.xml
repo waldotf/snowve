@@ -38,6 +38,10 @@
 	<Row Tag="TXT_KEY_SNOWVE_NO_HUMANS_RESUME">
 		<Text>A human player rejoined: turns resume.</Text>
 	</Row>
+	<!-- CvUnit::trade: a Trade Mission in a teammate's territory (Wealth of Nations), which gives no Influence -->
+	<Row Tag="TXT_KEY_SNOWVE_MERCHANT_RESULT_TEAMMATE">
+		<Text>You have gained {1_Num} [ICON_GOLD] Gold from the Trade Mission!</Text>
+	</Row>
 	<!-- CvDllNetMessageHandler::ResponseGiftUnit -11: the host loaded the game from a save (UI/MiniMapPanel.lua) -->
 	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD">
 		<Text>Turn timer paused after loading a save. Press pause to resume it.</Text>
@@ -114731,7 +114735,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATION_WEALTH_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Wealth of Nations[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold from Trading Posts, Chateaus, Entrepots, Kasbahs, Caers, Brazilwood Camps, and Mottes, +5 [ICON_GOLD] Gold from Customs Houses. Provides a free Great Merchant.
+				[COLOR_POSITIVE_TEXT]Wealth of Nations[ENDCOLOR][NEWLINE]Great Merchants can conduct Trade Missions in a teammate's territory. +5 [ICON_GOLD] Gold from Customs Houses. Provides a free Great Merchant.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATION_WEALTH_TEXT"> 
