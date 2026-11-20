@@ -116,7 +116,8 @@ M.C = {
 	"Morocco",
 	"R'lyeh",
 	"Ukraine",
-	"Golden Horde"
+	"Golden Horde",
+	"Mali"
 }
 
 M.D = {
@@ -141,7 +142,8 @@ M.D = {
 	"Skyrim",
 	"The Empire",
 	"Rohan",
-	"Gondor", "Mordor"
+	"Gondor", "Mordor",
+	"Mughals", "Buganda"
 }
 
 M.F = {
@@ -190,6 +192,7 @@ M.CivTypes = {
 	["Bolivia"] = "CIVILIZATION_BOLIVIA",
 	["Brazil"] = "CIVILIZATION_BRAZIL",
 	["Brunei"] = "CIVILIZATION_BRUNE",
+	["Buganda"] = "CIVILIZATION_BUGANDA",
 	["Bulgaria"] = "CIVILIZATION_BULGARIA",
 	["Burma"] = "CIVILIZATION_BURMA",
 	["Byzantium"] = "CIVILIZATION_BYZANTIUM",
@@ -244,6 +247,7 @@ M.CivTypes = {
 	["Los Angeles"] = "CIVILIZATION_LOSANGELES",
 	["Macedonia"] = "CIVILIZATION_MACEDON",
 	["Madagascar"] = "CIVILIZATION_MALAGASY",
+	["Mali"] = "CIVILIZATION_MALI",
 	["Manchuria"] = "CIVILIZATION_JURCHEN",
 	["Maori"] = "CIVILIZATION_MAORI",
 	["Maurya"] = "CIVILIZATION_MAURYA",
@@ -256,6 +260,7 @@ M.CivTypes = {
 	["Mordor"] = "CIVILIZATION_MEC_MORDOR",
 	["Moors"] = "CIVILIZATION_MOORS",
 	["Morocco"] = "CIVILIZATION_MOROCCO",
+	["Mughals"] = "CIVILIZATION_MUGHALS",
 	["Mysore"] = "CIVILIZATION_MYSORE",
 	["Nebraska"] = "CIVILIZATION_S_NEBRASKA",
 	["Netherlands"] = "CIVILIZATION_NETHERLANDS",

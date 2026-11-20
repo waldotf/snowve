@@ -4,6 +4,9 @@
 
 ### Civilizations
 
+- **Mughals** (Akbar, D) – Cities with a majority religion gain +5% Science, +10% Culture and +10% Gold. Zafarbaksh replaces the Cannon. Mansabdari Estate replaces the Caravansary.
+- **Mali** (Mansa Musa, C) – The Palace provides +3 Gold and +2 local Happiness. Skirmisher replaces the Composite Bowman. Grand Treasury of Mali replaces the Bank.
+- **Buganda** (Kabaka Muteesa I, D) – Embarked units gain +1 Movement. Abambowa replaces the Musketman. Workers can build Kabaka's Lake from Civil Service.
 - **The Empire** – Steam Tank has 40 Combat Strength (was 36). Adjacent enemy land units suffer -10% Combat Strength.
 - **The Empire** – Sigmar's Heirs gives +1 Faith from Shrines (was +10% Combat Strength during Golden Ages).
 - **The Empire** – Warrior Priest is a third unique unit. It replaces the Swordsman, can only be bought with Faith, needs no Iron and starts with Medic.

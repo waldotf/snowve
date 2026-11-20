@@ -1,0 +1,35 @@
+{
+  "out_dir": "Mods/Lek Mod/Civilization Art/Mali",
+  "dawn": {
+    "file": "Mali_DoM.dds",
+    "source": "src/dawn.png",
+    "width": 1024,
+    "height": 768
+  },
+  "diplo": {
+    "out_dir": "Mods/Lek Mod/Civilization Art/Mali",
+    "file": "Mali_Diplo.dds",
+    "source": "src/scene.png",
+    "width": 1600,
+    "height": 900
+  },
+  "atlas": {
+    "file": "Mali_Leader_{size}.dds",
+    "columns": 1,
+    "rows": 1,
+    "sizes": [
+      256,
+      128,
+      80,
+      64,
+      45,
+      32
+    ],
+    "cells": [
+      {
+        "index": 0,
+        "portrait": "src/portrait.png"
+      }
+    ]
+  }
+}

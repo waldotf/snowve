@@ -1,0 +1,16 @@
+{
+  "out_dir": "Mods/Lek Mod/Civilization Art/Mughals",
+  "dawn": {
+    "file": "Mughals_DoM.dds",
+    "source": "src/dawn.png",
+    "width": 1024,
+    "height": 768
+  },
+  "diplo": {
+    "out_dir": "Mods/Lek Mod/Civilization Art/Mughals",
+    "file": "Mughals_Diplo.dds",
+    "source": "src/scene.png",
+    "width": 1600,
+    "height": 900
+  }
+}

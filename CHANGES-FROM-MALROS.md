@@ -6,8 +6,11 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 
 - **Atlantis** (Amphitrite, S): internal trade routes +3 Food and +1 Culture, River tiles +1 Gold from Civil Service. River Guardian (Spearman), Atlantean Cargo Ship (Caravan).
 - **Bingus Empire** (Bingus, S): +1 Happiness from cities on rivers. Bingus Worker (cheaper, no maintenance), Bingus Colosseum (+2 Production, +1 Food while the city has no Granary).
+- **Buganda** (Kabaka Muteesa I, D): embarked units gain +1 Movement. Abambowa (Musketman, Amphibious, +100% embarked defense, heals up to 40 HP when pillaging improvements outside friendly team territory), Kabaka's Lake (Civil Service, +2 Food and +1 Gold on flat land by the coast, a river or fresh water).
+- **Mali** (Mansa Musa, C): the Palace provides +3 Gold and +2 local Happiness. Skirmisher (Composite Bowman, 8 Combat Strength, can move after attacking), Grand Treasury of Mali (Bank, 180 Production, +2 Faith, units bought here with Gold gain +10 XP).
 - **Minecraft** (Steve, S): Creative Mode, choose a bonus for the Capital every turn. Steve (Worker), Creeper (Catapult), Crafting Table (Workshop).
 - **Call of Duty** (Captain Price, A): gunpowder units +50% Combat Strength, removed after 10 turns. 25 kills in a row give a Nuclear Missile. COD Lobby (Monument), 360 No-scoper (Crossbowman).
+- **Mughals** (Akbar, D): cities with a majority religion gain +5% Science, +10% Culture and +10% Gold. Zafarbaksh (Cannon, 16 Combat Strength, 3 Movement), Mansabdari Estate (Caravansary, Currency, +1 Culture).
 - **North Korea** (Kim Il-sung, D): +1 Food and +1 Production from culture buildings, 2 turns without Production and Culture every 20 turns. Education Center (University), Tokwon (improvement next to Natural Wonders).
 - **Pokemon** (Ash Ketchum, A): upgrades cost 33% less. Pikachu (Crossbowman), Pokemon Gym (Colosseum, one free unit per city).
 - **Sim City** (Rowboat, A): +100% Food and Production while at peace, +1 Science per building. City Founder (Settler), Rocket Scientists (Apollo Program, half cost).
