@@ -18,6 +18,9 @@
 - **Mordor** – Nazgûl: March (heals every turn, even after moving or attacking).
 - **Gondor** – Citadel Guard costs 100 Production (was 110) and 160 Faith on Quick (was 180).
 - **Rohan** – Riders of the Riddermark gives mounted melee units +15% Combat Strength in open terrain (was +10%).
+- **Atlantis** – Atlantean Cargo Ship internal Food routes start at 7 Food (was 6.5). Production routes start at 6 Production (was 3 Production and 3 Food).
+- **Atlantis** – City of Riches gives +1 Culture on internal routes and +1 Gold on River tiles from Civil Service. Internal routes lose the trait's +3 Food.
+- **Oregon** – Wagon Train internal routes to cities with 5 or fewer Population give +2 Food. Food routes start at 5.5 Food (was 3.5). Production routes start at 3 Production and 2 Food (was 3 Production).
 
 ## 8.5.3-B4.2
 

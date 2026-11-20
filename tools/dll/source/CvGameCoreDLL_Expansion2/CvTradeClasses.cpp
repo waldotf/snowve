@@ -3700,7 +3700,7 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTrad
 					iValue /= 100;
 
 					int iModifier = 100;
-					int iDomainModifier = GetTradeConnectionDomainValueModifierTimes100(kTradeConnection, eYield);
+					int iDomainModifier = pTrade->GetDomainModifierTimes100(NativeCivs::InternalTradeYieldDomain(kTradeConnection));
 #ifdef AUI_TRADE_FIX_CONNECTION_VALUE_MULTIPLICATIVE_STACKING_DOMAIN_MODIFIERS
 					iValue *= iDomainModifier + 100;
 					iValue /= 100;
@@ -3741,7 +3741,7 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTrad
 					iValue += GC.getEraInfo(GET_PLAYER(kTradeConnection.m_eDestOwner).GetCurrentEra())->getTradeRouteProductionBonusTimes100();
 
 					int iModifier = 100;
-					int iDomainModifier = GetTradeConnectionDomainValueModifierTimes100(kTradeConnection, eYield);
+					int iDomainModifier = pTrade->GetDomainModifierTimes100(NativeCivs::InternalTradeYieldDomain(kTradeConnection));
 #ifdef AUI_TRADE_FIX_CONNECTION_VALUE_MULTIPLICATIVE_STACKING_DOMAIN_MODIFIERS
 					iValue *= iDomainModifier + 100;
 					iValue /= 100;
@@ -3805,6 +3805,8 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTrad
 				break;
 #endif
 			}
+
+			iValue += NativeCivs::InternalTradeFoodBonusTimes100(kTradeConnection, eYield);
 
 #ifdef SKIRM_TRAIT_INTERNAL_TRADE_ROUTE_YIELD_CHANGES
 			{

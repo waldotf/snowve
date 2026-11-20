@@ -8,6 +8,7 @@
 #include "CvBuildingClasses.h"
 #include "CvPlot.h"
 #include "CvTeam.h"
+#include "CvTradeClasses.h"
 #include "CvTechClasses.h"
 #include "CvGameCoreUtils.h"
 #include "CvNotifications.h"
@@ -79,6 +80,25 @@ inline int RiverGold(const CvCity* city, YieldTypes yield)
     const int tech = Id("TECH_CIVIL_SERVICE");
     return yield == YIELD_GOLD && tech >= 0 && Trait(city->getOwner(), "TRAIT_ATLANTIS") &&
         GET_TEAM(city->getTeam()).GetTeamTechs()->HasTech((TechTypes)tech) ? 1 : 0;
+}
+inline bool IsInternalLandGoodsRoute(const TradeConnection& route)
+{
+    return route.m_eDomain == DOMAIN_LAND &&
+        (route.m_eConnectionType == TRADE_CONNECTION_FOOD ||
+         route.m_eConnectionType == TRADE_CONNECTION_PRODUCTION);
+}
+inline DomainTypes InternalTradeYieldDomain(const TradeConnection& route)
+{
+    return IsInternalLandGoodsRoute(route) && Civ(route.m_eOriginOwner, "CIVILIZATION_ATLANTIS") ?
+        DOMAIN_SEA : route.m_eDomain;
+}
+inline int InternalTradeFoodBonusTimes100(const TradeConnection& route, YieldTypes yield)
+{
+    if (yield != YIELD_FOOD || !IsInternalLandGoodsRoute(route) ||
+        !Civ(route.m_eOriginOwner, "CIVILIZATION_OREGON")) return 0;
+
+    const CvCity* destination = CvGameTrade::GetDestCity(route);
+    return destination && destination->getPopulation() <= 5 ? 200 : 0;
 }
 inline int LandMoves(const CvUnit* unit)
 {
