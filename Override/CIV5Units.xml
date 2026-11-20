@@ -270985,6 +270985,7 @@
 	<Row><ID>385</ID><Type>PROMOTION_WH_GREATSWORD_FORMATION</Type><Description>TXT_KEY_PROMOTION_WH_GREATSWORD_FORMATION</Description><Help>TXT_KEY_PROMOTION_WH_GREATSWORD_FORMATION_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><AdjacentMod>10</AdjacentMod><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_WH_GREATSWORD_FORMATION</PediaEntry></Row>
 	<Row><ID>386</ID><Type>PROMOTION_MALI_SKIRMISHER_TACTICS</Type><Description>TXT_KEY_PROMOTION_MALI_SKIRMISHER_TACTICS</Description><Help>TXT_KEY_PROMOTION_MALI_SKIRMISHER_TACTICS_HELP</Help><PortraitIndex>5</PortraitIndex><IconAtlas>PROMOTION_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_MALI_SKIRMISHER_TACTICS</PediaEntry><CanMoveAfterAttacking>true</CanMoveAfterAttacking></Row>
 	<Row><ID>387</ID><Type>PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</Type><Description>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</Description><Help>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</PediaEntry><DoublePillageHeal>true</DoublePillageHeal></Row>
+	<Row><ID>388</ID><Type>PROMOTION_WH_HERALD_OF_SIGMAR</Type><Description>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR</Description><Help>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><GoldenAgeValueFromKills>100</GoldenAgeValueFromKills><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR</PediaEntry></Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -282045,7 +282046,7 @@
 		<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><PromotionType>PROMOTION_CITY_PENALTY</PromotionType></Row>
 	<Row><UnitType>UNIT_STEAMTANK</UnitType><PromotionType>PROMOTION_WH_STEAM_TANK_TERROR</PromotionType></Row>
 	<Row><UnitType>UNIT_GREATSWORD</UnitType><PromotionType>PROMOTION_WH_GREATSWORD_FORMATION</PromotionType></Row>
-	<Row><UnitType>UNIT_WH_WARRIOR_PRIEST</UnitType><PromotionType>PROMOTION_MEDIC</PromotionType></Row>
+	<Row><UnitType>UNIT_WH_WARRIOR_PRIEST</UnitType><PromotionType>PROMOTION_WH_HERALD_OF_SIGMAR</PromotionType></Row>
 	<Row><UnitType>UNIT_ISENGARD_WARG_RIDER</UnitType><PromotionType>PROMOTION_ISENGARD_RAIDERS</PromotionType></Row>
 	<Row><UnitType>UNIT_MUGHALS_CANNON</UnitType><PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType></Row>
 	<Row><UnitType>UNIT_MUGHALS_CANNON</UnitType><PromotionType>PROMOTION_CITY_SIEGE</PromotionType></Row>

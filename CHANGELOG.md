@@ -9,7 +9,7 @@
 - **Buganda** (Kabaka Muteesa I, D) – Embarked units gain +1 Movement. Abambowa replaces the Musketman. Workers can build Kabaka's Lake from Civil Service.
 - **The Empire** – Steam Tank has 40 Combat Strength (was 36). Adjacent enemy land units suffer -10% Combat Strength.
 - **The Empire** – Sigmar's Heirs gives +1 Faith per building during Golden Ages (was +10% Combat Strength during Golden Ages).
-- **The Empire** – Warrior Priest is a third unique unit. It replaces the Swordsman, can only be bought with Faith, needs no Iron and starts with Medic.
+- **The Empire** – Warrior Priest is a third unique unit. It replaces the Swordsman, can only be bought with Faith, needs no Iron, and killing an enemy unit gives Golden Age points equal to its Combat Strength.
 - **The Empire** – Greatsword costs 135 Production (was 145) and gets +10% Combat Strength when adjacent to a friendly military unit.
 - **Atlantis** – Crossing a river does not end the River Guardian's movement.
 - **The Ogre Kingdoms** – Irongut: 23 Combat Strength (was 22), 150 Production (was 165), requires 1 Horse. Costs 240 Faith on Quick (was 260).
