@@ -736,7 +736,10 @@ human, so it is unaffected; AI autoplay and autorun skip the check.
 
 A civ drafter in the staging room, always mirrored: the seats are paired and both players of a pair get the same
 civs. Panel left of the lobby (`SnowveDraftPanel` in
-`UI/StagingRoom.xml`, placed by `SnowveDraft_Layout`, flush with the screen edge when there is no room). Lobby option
+`UI/StagingRoom.xml`, placed by `SnowveDraft_Layout`). It fits beside the 960px lobby on any screen 1280px wide and up:
+below 1780px the lobby (`MainGrid`) moves right to make room, and below 1330px the gap and the panel narrow (contents in
+the centered, fixed-width `SnowveDraftBody`); only 1024 and 1152 still overlap. The lobby is re-centered while the panel
+is hidden. Lobby option
 "Civ Drafter" (`GAMEOPTION_SNOWVE_DRAFTER`, GameOptions ID 58, on by default, multiplayer only).
 
 - **Default teams** (`GetDefaultLobbyTeam` in `UI/StagingRoom.lua`, on with or without the drafter): slots 1, 3, 5...

@@ -50,6 +50,9 @@ local RATING_MARGIN = 4;		-- the rating pool has this many civs more than it nee
 
 local PANEL_WIDTH = 340;
 local PANEL_GAP = 30;			-- between the panel and the lobby
+local PANEL_MIN_WIDTH = 314;	-- SnowveDraftBody (284) and a 15px frame each side
+local PANEL_MIN_GAP = 6;		-- clear of the lobby's side treatment
+local PANEL_MARGIN = 40;		-- left of the panel, when the screen has room
 local PANEL_TOP = 44;
 local PANEL_BOTTOM = 96;		-- the lobby's grid runs on below the screen
 local SCROLL_TOP = 256;
@@ -696,7 +699,10 @@ end
 -- the local civ pulldown follows (SnowveDraft_UpdateLocalPlayer, from RefreshPlayerList).
 function SnowveDraft_Refresh()
 	if( not SnowveDraft_IsActive() ) then
-		Controls.SnowveDraftPanel:SetHide( true );
+		if( not Controls.SnowveDraftPanel:IsHidden() ) then
+			Controls.SnowveDraftPanel:SetHide( true );
+			SnowveDraft_Layout();	-- the lobby back in the middle
+		end
 		g_DisplayKey = nil;
 		return;
 	end
@@ -717,26 +723,46 @@ function SnowveDraft_Refresh()
 		g_bHostLobbySetUp = true;
 	end
 
-	Controls.SnowveDraftPanel:SetHide( false );
+	if( Controls.SnowveDraftPanel:IsHidden() ) then
+		Controls.SnowveDraftPanel:SetHide( false );
+		SnowveDraft_Layout();	-- moves the lobby over if the screen needs it
+	end
 	local settings = ReadSettings();
 	RenderSettings( settings );
 	RenderPairs( settings );
 end
 
--- Left of the lobby, as tall as it; flush with the screen's edge when the screen is too narrow for it.
+-- Left of the lobby, as tall as it, sized for any screen 1280px wide and up. The lobby (MainGrid, 960 wide) stays in
+-- the middle while that leaves PANEL_MARGIN left of the panel (1780px wide and up). On a narrower screen the lobby
+-- moves right just enough to keep that margin, but never past centering the panel and lobby together (which takes
+-- over below 1410px); under 1330px the gap and then the panel's width shrink until both fill the screen at 1280
+-- (1280x720, 1280x800, 1280x1024).
+-- Narrower than that (1024, 1152) the panel can't fit beside a 960px lobby: the lobby goes flush right and the panel,
+-- at its narrowest, flush left over the lobby's left edge. While the panel is hidden the lobby is centered as the base
+-- game has it.
 function SnowveDraft_Layout()
 	local screenX = UIManager:GetScreenSizeVal();
 	local mainWidth, mainHeight = Controls.MainGrid:GetSizeVal();
-	local leftSpace = math.max( ( screenX - mainWidth ) / 2, 0 );
-	local offsetX = -( PANEL_WIDTH + PANEL_GAP );
-	if( leftSpace < PANEL_WIDTH + PANEL_GAP ) then
-		offsetX = -leftSpace;
-	end
-	local height = math.max( mainHeight - PANEL_TOP - PANEL_BOTTOM, SCROLL_TOP + 120 );
+	local space = math.max( screenX - mainWidth, 0 );	-- beside the lobby, both sides together
 
-	Controls.SnowveDraftPanel:SetOffsetVal( offsetX, PANEL_TOP );
-	Controls.SnowveDraftPanel:SetSizeVal( PANEL_WIDTH, height );
-	Controls.SnowveDraftGrid:SetSizeVal( PANEL_WIDTH, height );
+	local width = math.max( math.min( PANEL_WIDTH, space - PANEL_MIN_GAP ), PANEL_MIN_WIDTH );
+	local gap = math.min( PANEL_GAP, space - width );	-- negative: the panel overlaps the lobby
+	local mainShift = 0;	-- MainGrid is anchored C: positive moves it right
+	if( not Controls.SnowveDraftPanel:IsHidden() ) then
+		-- Just enough to keep PANEL_MARGIN left of the panel, but no further than centering the two together.
+		local centeredMargin = math.max( ( space - width - gap ) / 2, 0 );
+		local toCenter = centeredMargin + width + gap - space / 2;
+		local toMargin = PANEL_MARGIN + width + gap - space / 2;
+		mainShift = math.floor( math.max( math.min( toCenter, toMargin ), 0 ) );
+	end
+	Controls.MainGrid:SetOffsetX( mainShift );
+
+	local height = math.max( mainHeight - PANEL_TOP - PANEL_BOTTOM, SCROLL_TOP + 120 );
+	Controls.SnowveDraftPanel:SetOffsetVal( -( width + gap ), PANEL_TOP );
+	Controls.SnowveDraftPanel:SetSizeVal( width, height );
+	Controls.SnowveDraftGrid:SetSizeVal( width, height );
+	Controls.SnowveDraftBody:SetSizeY( height );
+	Controls.SnowveDraftGrid:ReprocessAnchoring();
 	local scrollHeight = height - SCROLL_TOP - 32;	-- clear of the frame's bottom edge
 	Controls.SnowveDraftScroll:SetSizeY( scrollHeight );
 	Controls.SnowveDraftScrollBar:SetSizeY( scrollHeight - 36 );
