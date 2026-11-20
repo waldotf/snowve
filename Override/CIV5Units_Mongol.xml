@@ -143475,19 +143475,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BUILDING_CHURCH">
 			<Text>Church</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_MAN" />
-		<Row Tag="TXT_KEY_BELIEF_MAN">
-			<Text>Use 250 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION], [ICON_GOLD], [ICON_FOOD], and +1 of each of those yields from each Luxury Resource)</Text>
-		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_MAN_SHORT" />
-		<Row Tag="TXT_KEY_BELIEF_MAN_SHORT">
-			<Text>Mandirs</Text>
-		</Row>
 
-		<Delete Tag="TXT_KEY_BUILDING_MAN" />
-		<Row Tag="TXT_KEY_BUILDING_MAN">
-			<Text>Mandir</Text>
-		</Row>
 		<Row Tag="TXT_KEY_BELIEF_MONA">
 			<Text>Use 50 [ICON_PEACE] Faith to purchase Monasteries (+1 [ICON_CULTURE] Culture and [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture and [ICON_PEACE] Faith from each Luxury Resource)</Text>
 		</Row>

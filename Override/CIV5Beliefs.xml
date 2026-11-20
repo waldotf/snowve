@@ -8935,12 +8935,6 @@
 			<Follower>true</Follower>
 		</Row>
 		<Row>
-			<Type>BELIEF_MAN</Type>
-			<Description>TXT_KEY_BELIEF_MAN</Description>
-			<ShortDescription>TXT_KEY_BELIEF_MAN_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
 			<Type>BELIEF_STUPA</Type>
 			<Description>TXT_KEY_BELIEF_STUPA</Description>
 			<ShortDescription>TXT_KEY_BELIEF_STUPA_SHORT</ShortDescription>
@@ -9432,10 +9426,6 @@
 		<Row>
 			<BeliefType>BELIEF_HUACA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_HUACA</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_MAN</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_MAN</BuildingClassType>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_STUPA</BeliefType>
