@@ -161,6 +161,7 @@ public:
 	int GetHappiness() const;
 	int GetUnmoddedHappiness() const;
 	int GetUnhappinessModifier() const;
+	int GetLocalHappinessModifier() const;
 	int GetHappinessPerCity() const;
 	int GetHappinessPerXPolicies() const;
 	int GetCityCountUnhappinessMod() const;
@@ -402,6 +403,7 @@ private:
 	int m_iHappiness;
 	int m_iUnmoddedHappiness;
 	int m_iUnhappinessModifier;
+	int m_iLocalHappinessModifier;
 	int m_iHappinessPerCity;
 	int m_iHappinessPerXPolicies;
 	int m_iCityCountUnhappinessMod;

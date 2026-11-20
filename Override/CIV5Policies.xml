@@ -11574,7 +11574,7 @@
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>1</Level>
+			<Level>3</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -22068,12 +22068,6 @@
 			<BuildingClassType>BUILDINGCLASS_SEAPORT</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
-		<!-- Free Mind (2026-11): +4 Happiness from the Circus Maximus, replacing +1 from Monuments, Amphitheaters and Opera Houses -->
-		<Row>
-			<PolicyType>POLICY_FREE_MIND</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
-			<Happiness>4</Happiness>
-		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
@@ -23859,7 +23853,7 @@
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>10</YieldChange>
+			<YieldChange>25</YieldChange>
 		</Row>
 	</Policy_BuildingClassYieldChanges>
 
@@ -23890,30 +23884,30 @@
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldMod>25</YieldMod>
 		</Row>
-		<!-- Free Mind (2026-11): +10% yields in national wonder cities. Culture % (National Epic, Hermitage) and Heroic Epic XP are dummy buildings set by UI/FreeMind.lua -->
+		<!-- Free Mind (2026-11, Tier 3): +25% yields in national wonder cities. Culture % (National Epic, Hermitage), Heroic Epic XP and Circus Maximus local Happiness % are dummy buildings set by UI/FreeMind.lua -->
 		<Row>
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>25</YieldMod>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>25</YieldMod>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>25</YieldMod>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>25</YieldMod>
 		</Row>
 	</Policy_BuildingClassYieldModifiers>
 

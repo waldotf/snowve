@@ -531,6 +531,7 @@ public:
 	int GetLocalHappiness() const;
 	int GetUncappedLocalHappiness() const;
 	int GetLocalHappinessCap() const;
+	int GetLocalHappinessModifier() const;
 	int GetLocalHappinessFromReligion() const;
 	int GetNumNationalWonders() const;
 	int GetHappinessFromBuildings() const;

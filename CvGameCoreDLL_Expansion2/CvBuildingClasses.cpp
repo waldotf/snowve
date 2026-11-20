@@ -85,6 +85,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_iHappiness(0),
 	m_iUnmoddedHappiness(0),
 	m_iUnhappinessModifier(0),
+	m_iLocalHappinessModifier(0),
 	m_iHappinessPerCity(0),
 	m_iHappinessPerXPolicies(0),
 	m_iCityCountUnhappinessMod(0),
@@ -341,6 +342,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	m_iHappiness = kResults.GetInt("Happiness");
 	m_iUnmoddedHappiness = kResults.GetInt("UnmoddedHappiness");
 	m_iUnhappinessModifier = kResults.GetInt("UnhappinessModifier");
+	m_iLocalHappinessModifier = kResults.GetInt("LocalHappinessModifier");
 	m_iHappinessPerCity = kResults.GetInt("HappinessPerCity");
 	m_iHappinessPerXPolicies = kResults.GetInt("HappinessPerXPolicies");
 	m_iCityCountUnhappinessMod = kResults.GetInt("CityCountUnhappinessMod");
@@ -1282,6 +1284,13 @@ int CvBuildingEntry::GetUnmoddedHappiness() const
 int CvBuildingEntry::GetUnhappinessModifier() const
 {
 	return m_iUnhappinessModifier;
+}
+
+/// snowve: percent more local Happiness in the city with this building, applied after the population cap
+/// (CvCity::GetLocalHappiness). Free Mind's Circus Maximus dummy uses it.
+int CvBuildingEntry::GetLocalHappinessModifier() const
+{
+	return m_iLocalHappinessModifier;
 }
 
 /// HappinessPerCity provided by this building

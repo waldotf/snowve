@@ -10509,7 +10509,37 @@ void CvCity::DoAnnex()
 //	--------------------------------------------------------------------------------
 int CvCity::GetLocalHappiness() const
 {
-	return std::min(GetLocalHappinessCap(), GetUncappedLocalHappiness());
+	int iLocalHappiness = std::min(GetLocalHappinessCap(), GetUncappedLocalHappiness());
+
+	// snowve: percent more from buildings (Buildings.LocalHappinessModifier), applied after the cap, so it can go
+	// past the city's population. Rounded down.
+	const int iModifier = GetLocalHappinessModifier();
+	if(iModifier != 0 && iLocalHappiness > 0)
+	{
+		iLocalHappiness = iLocalHappiness * (100 + iModifier) / 100;
+	}
+
+	return iLocalHappiness;
+}
+
+//	--------------------------------------------------------------------------------
+/// snowve: total percent more local Happiness from this city's buildings (Buildings.LocalHappinessModifier)
+int CvCity::GetLocalHappinessModifier() const
+{
+	int iModifier = 0;
+	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
+		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+		if(pkBuildingInfo == NULL || pkBuildingInfo->GetLocalHappinessModifier() == 0)
+		{
+			continue;
+		}
+
+		iModifier += pkBuildingInfo->GetLocalHappinessModifier() * GetCityBuildings()->GetNumBuilding(eBuilding);
+	}
+
+	return iModifier;
 }
 
 //	--------------------------------------------------------------------------------

@@ -114766,7 +114766,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] +10% [ICON_RESEARCH] Science in the National College and Oxford University cities. +10% [ICON_CULTURE] Culture in the National Epic and Hermitage cities. +10% [ICON_GOLD] Gold in the East India Company city. +10% [ICON_PRODUCTION] Production in the Ironworks city. +10 [ICON_PEACE] Faith from the Grand Temple. +4 [ICON_HAPPINESS_1] Happiness from the Circus Maximus. Units trained in the Heroic Epic city get +15 XP.
+				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] +25% [ICON_RESEARCH] Science in the National College and Oxford University cities. +25% [ICON_CULTURE] Culture in the National Epic and Hermitage cities. +25% [ICON_GOLD] Gold in the East India Company city. +25% [ICON_PRODUCTION] Production in the Ironworks city. +25 [ICON_PEACE] Faith from the Grand Temple. +25% local [ICON_HAPPINESS_1] Happiness in the Circus Maximus city. Units trained in the Heroic Epic city get +30 XP.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_TEXT"> 
@@ -137035,7 +137035,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AIRSHIP_HELP"> 
 			<Text>
-				First airship unit, able to move over land and sea.  May cross the center split without restriction, and takes no damage from the Snow Penalty.  Powerful against land targets, but vulnerable to Flyers.
+				First airship unit, able to move over land and sea.  May cross the center split without restriction, and takes no damage from the Snow Penalty.  Cannot pillage.  Powerful against land targets, but vulnerable to Flyers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AIRSHIP_STRATEGY"> 

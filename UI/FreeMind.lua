@@ -1,8 +1,9 @@
--- Free Mind (Freedom tier 1), 2026-11 rework.
--- The policy tables give the Science, Gold, Production, Faith and Happiness parts (CIV5Policies.xml).
--- They can't give Culture % or unit XP from a building, so this file keeps hidden dummy buildings in step:
---   +10% Culture in the National Epic city and in the Hermitage city
---   +15 XP for units trained in the Heroic Epic city
+-- Free Mind (Freedom tier 3), 2026-11 rework.
+-- The policy tables give the Science, Gold, Production and Faith parts (CIV5Policies.xml).
+-- They can't give Culture %, unit XP or local Happiness % from a building, so this file keeps hidden dummy buildings in step:
+--   +25% Culture in the National Epic city and in the Hermitage city
+--   +30 XP for units trained in the Heroic Epic city
+--   +25% local Happiness in the Circus Maximus city (Buildings.LocalHappinessModifier)
 -- Only GameEvents are used, so every PC runs the same changes in the same order (MP safe).
 
 local iFreeMind = GameInfoTypes["POLICY_FREE_MIND"]
@@ -11,6 +12,7 @@ local tFreeMindDummies = {
 	{ sClass = "BUILDINGCLASS_NATIONAL_EPIC", sDummy = "BUILDING_FREE_MIND_NATIONAL_EPIC" },
 	{ sClass = "BUILDINGCLASS_HERMITAGE",     sDummy = "BUILDING_FREE_MIND_HERMITAGE" },
 	{ sClass = "BUILDINGCLASS_HEROIC_EPIC",   sDummy = "BUILDING_FREE_MIND_HEROIC_EPIC" },
+	{ sClass = "BUILDINGCLASS_CIRCUS_MAXIMUS", sDummy = "BUILDING_FREE_MIND_CIRCUS_MAXIMUS" },
 }
 
 -- Every building of the wonder's class counts, in case a civ ever gets a unique version.
