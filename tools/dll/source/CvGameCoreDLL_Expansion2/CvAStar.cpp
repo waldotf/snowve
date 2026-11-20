@@ -22,6 +22,7 @@
 #include "CvDllInterfaces.h"
 #include "cvStopWatch.h"
 #include "CvUnitMovement.h"
+#include "NativeCivs.h"
 
 #define PATH_MOVEMENT_WEIGHT									(1000)
 #ifdef AUI_ASTAR_AVOID_RIVER_CROSSING_WHEN_ATTACKING
@@ -1687,7 +1688,8 @@ int PathCost(CvAStarNode* parent, CvAStarNode* node, int data, const void* point
 							if(!(pUnit->isRiverCrossingNoPenalty()))
 							{
 								iCost += (PATH_RIVER_WEIGHT * -(GC.getRIVER_ATTACK_MODIFIER()));
-								iCost += (PATH_MOVEMENT_WEIGHT * iMovesLeft);
+								if (!NativeCivs::RiverGuardianKeepsMovement(pUnit))
+									iCost += (PATH_MOVEMENT_WEIGHT * iMovesLeft);
 							}
 						}
 #endif
@@ -2784,7 +2786,8 @@ int IgnoreUnitsCost(CvAStarNode* parent, CvAStarNode* node, int data, const void
 							if(pFromPlot->isRiverCrossing(directionXY(pFromPlot, pToPlot)))
 							{
 								iCost += (PATH_RIVER_WEIGHT * -(GC.getRIVER_ATTACK_MODIFIER()));
-								iCost += (PATH_MOVEMENT_WEIGHT * iMovesLeft);
+								if (!NativeCivs::RiverGuardianKeepsMovement(pUnit))
+									iCost += (PATH_MOVEMENT_WEIGHT * iMovesLeft);
 							}
 						}
 #endif

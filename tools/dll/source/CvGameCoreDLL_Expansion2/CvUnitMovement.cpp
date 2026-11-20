@@ -5,6 +5,7 @@
 #include "CvGlobals.h"
 #include "CvUnitMovement.h"
 #include "CvGameCoreUtils.h"
+#include "NativeCivs.h"
 // Included in CvUnitMovement.cpp after the original includes.
 // Preparation prototype: no new serialized fields, and no Lua fallback gate yet.
 namespace
@@ -52,7 +53,8 @@ void CvUnitMovement::GetCostsForMove(const CvUnit* pUnit, const CvPlot* pFromPlo
 	TeamTypes eUnitTeam = pUnit->getTeam();
 	CvTeam& kUnitTeam = GET_TEAM(eUnitTeam);
 	int iMoveDenominator = GC.getMOVE_DENOMINATOR();
-	bool bRiverCrossing = pFromPlot->isRiverCrossing(directionXY(pFromPlot, pToPlot));
+	bool bRiverCrossing = pFromPlot->isRiverCrossing(directionXY(pFromPlot, pToPlot)) &&
+		!NativeCivs::RiverGuardianKeepsMovement(pUnit);
 	FeatureTypes eFeature = pToPlot->getFeatureType();
 	CvFeatureInfo* pFeatureInfo = (eFeature > NO_FEATURE) ? GC.getFeatureInfo(eFeature) : 0;
 	TerrainTypes eTerrain = pToPlot->getTerrainType();

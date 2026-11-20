@@ -224739,12 +224739,6 @@
   <Row><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType><BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType><YieldType>YIELD_PRODUCTION</YieldType><YieldChange>1</YieldChange></Row>
   <Row><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType><BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType><YieldType>YIELD_FOOD</YieldType><YieldChange>1</YieldChange></Row>
   <Row><TraitType>TRAIT_DPRK_KIM_DYNASTY</TraitType><BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType><YieldType>YIELD_PRODUCTION</YieldType><YieldChange>1</YieldChange></Row>
-		<Row>
-			<TraitType>TRAIT_SIGMARSHEIRS</TraitType>
-			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
 	<Row><TraitType>TRAIT_MALI</TraitType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType><YieldType>YIELD_GOLD</YieldType><YieldChange>3</YieldChange></Row>
 </Trait_BuildingClassYieldChanges>
 

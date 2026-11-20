@@ -46,6 +46,10 @@ inline int ChurchCombatPenalty(const CvUnit* unit)
     }
     return 0;
 }
+inline bool RiverGuardianKeepsMovement(const CvUnit* unit)
+{
+    return Promo(unit, "PROMOTION_ATLANTIS_RIVER_GUARDIAN");
+}
 inline bool Building(const CvCity* city, const char* name)
 {
     const int id = Id(name);
@@ -63,9 +67,27 @@ inline bool BuildingClass(const CvCity* city, const char* name)
     }
     return false;
 }
+inline int SigmarBuildingFaith(const CvCity* city)
+{
+    const PlayerTypes owner = city->getOwner();
+    if (!Trait(owner, "TRAIT_SIGMARSHEIRS") || !GET_PLAYER(owner).isGoldenAge()) return 0;
+
+    const CvCityBuildings* buildings = city->GetCityBuildings();
+    int faith = 0;
+    for (int i = 0; i < GC.getNumBuildingInfos(); ++i)
+    {
+        const BuildingTypes building = (BuildingTypes)i;
+        const CvBuildingEntry* info = GC.getBuildingInfo(building);
+        if (info && info->GetProductionCost() > 0)
+            faith += buildings->GetNumRealBuilding(building);
+    }
+    return faith;
+}
 inline int CityYield(const CvCity* city, YieldTypes yield)
 {
     int bonus = 0;
+    if (yield == YIELD_FAITH)
+        bonus += SigmarBuildingFaith(city);
     if ((yield == YIELD_FOOD || yield == YIELD_PRODUCTION) &&
         Building(city, "BUILDING_BINGUS_COLOSSEUM") && !BuildingClass(city, "BUILDINGCLASS_GRANARY"))
         bonus += yield == YIELD_FOOD ? 1 : 2;

@@ -10816,11 +10816,11 @@ int CvCity::GetFaithPerTurnFromBuildings() const
 	// Skirm Garrison
 		if (GetGarrisonedUnit())
 		{
-			return m_iFaithPerTurnFromBuildings + GetGarrisonYieldBonus(YIELD_FAITH);
+			return m_iFaithPerTurnFromBuildings + GetGarrisonYieldBonus(YIELD_FAITH) + NativeCivs::CityYield(this, YIELD_FAITH);
 		}
 		else
 		{
-			return m_iFaithPerTurnFromBuildings;
+			return m_iFaithPerTurnFromBuildings + NativeCivs::CityYield(this, YIELD_FAITH);
 		}
 }
 

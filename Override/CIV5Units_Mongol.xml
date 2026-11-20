@@ -143463,10 +143463,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>River Guardian</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_ATLANTIS_RIVER_GUARDIAN">
-			<Text>Ancient Era Unit which specializes in defeating Mounted Units. Only Atlantis may build it. This Unit moves faster, moves at double speed through Marsh, fights better on River tiles and has no penalty when attacking across a river or from the sea, unlike the Spearman which it replaces.</Text>
+			<Text>Ancient Era Unit which specializes in defeating Mounted Units. Only Atlantis may build it. This Unit moves faster, moves at double speed through Marsh, fights better on River tiles and has no penalty when attacking across a river or from the sea, unlike the Spearman which it replaces. Crossing a river does not end its movement.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN_STRATEGY">
-			<Text>The River Guardian is the Atlantean unique unit, replacing the Spearman. It has +1 [ICON_MOVES] Movement, moves at double speed through Marsh and receives +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. It has no penalty when attacking across a river or from the sea. Like the Spearman, it is strong against mounted Units. It keeps these abilities when upgraded.</Text>
+			<Text>The River Guardian is the Atlantean unique unit, replacing the Spearman. It has +1 [ICON_MOVES] Movement, moves at double speed through Marsh and receives +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. It has no penalty when attacking across a river or from the sea. Crossing a river does not end its movement. Like the Spearman, it is strong against mounted Units. It keeps these abilities when upgraded.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_ATLANTIS_RIVER_GUARDIAN_TEXT">
 			<Text>The river valleys of Atlantis carried its grain and its trade. The River Guardians patrolled the banks and fords, wading through marsh and flood plain where heavier troops could not follow.</Text>
@@ -143487,7 +143487,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>River Guardian</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVER_GUARDIAN_HELP">
-			<Text>+1 [ICON_MOVES] Movement. Double movement in Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. No penalty when attacking across a river or from the sea.</Text>
+			<Text>+1 [ICON_MOVES] Movement. Double movement in Marsh. +20% [ICON_STRENGTH] Combat Strength when fighting on a River tile. No penalty when attacking across a river or from the sea. Crossing a river does not end its movement.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ATLANTIS_RIVERBANK">
 			<Text>Riverbank</Text>
@@ -147016,7 +147016,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_TITLES_2"><Text>Grand Prince of Altdorf</Text></Replace>
   <Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_TITLES_3"><Text>Count of the Reikland</Text></Replace>
   <Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_KARLFRANZ_TITLES_4"><Text>Protector of the Empire</Text></Replace>
-  <Replace Tag="TXT_KEY_TRAIT_SIGMARSHEIRS"><Text>+1 [ICON_PEACE] Faith from Shrines.</Text></Replace>
+  <Replace Tag="TXT_KEY_TRAIT_SIGMARSHEIRS"><Text>During a [ICON_GOLDEN_AGE] Golden Age, every building gives +1 [ICON_PEACE] Faith.</Text></Replace>
   <Replace Tag="TXT_KEY_TRAIT_SIGMARSHEIRS_SHORT"><Text>Sigmar's Heirs</Text></Replace>
   <Replace Tag="TXT_KEY_LEADER_KARLFRANZ_AGREE_SHORT_1"><Text>Very well.</Text></Replace>
   <Replace Tag="TXT_KEY_LEADER_KARLFRANZ_AGREE_SHORT_2"><Text>Fine.</Text></Replace>
