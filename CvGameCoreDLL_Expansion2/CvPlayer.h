@@ -419,6 +419,8 @@ public:
 	void ChangeUnitHammersSpent(int iChange);
 	int GetKingsdayCount() const;
 	void ChangeKingsdayCount(int iChange);
+	int GetFoodKeptThisTurn() const;	// food kept by this turn's growths (REPLAYDATASET_FOODKEPT)
+	void ChangeFoodKeptThisTurn(int iChange);
 	int GetTotalKingsdays() const;
 	void ChangeTotalKingsdays(int iChange);
 	int GetTotalScience() const;
@@ -658,6 +660,7 @@ public:
 	void ChangeReligionYieldTimes100(int iIndex, int iChange);
 	int GetReligionYieldTimes100(int iIndex, ReligionYieldKind eKind) const;
 	void DoReligionYieldsTurn();
+	void ChangeReligionProductionModifiedTimes100(int iChange);	// see CvCity::GetReligionYieldsTimes100
 	int GetHappinessFromNaturalWonders() const;
 
 	int GetExtraHappinessPerLuxury() const;
@@ -1618,6 +1621,7 @@ public:
 
 	int GetNumPuppetCities() const;
 	int GetMaxEffectiveCities(bool bIncludePuppets = false);
+	int GetNumMiddleCityStates(bool bIncludePuppets) const;
 
 	int GetNumNaturalWondersDiscoveredInArea() const;
 	void SetNumNaturalWondersDiscoveredInArea(int iValue);
@@ -2028,6 +2032,7 @@ protected:
 	int m_iBuildingHammersSpent;
 	int m_iUnitHammersSpent;
 	int m_iKingsdayCount;
+	int m_iFoodKeptThisTurn;	// not saved: reset before the cities' turns and recorded after them, in doTurn
 	int m_iTotalKingsdays;
 	int m_iTotalScience;
 	int m_bMayaBoostScientist;
@@ -2231,6 +2236,9 @@ protected:
 	int m_aiReligionYieldLastTurnTimes100[NUM_YIELD_TYPES + 1];
 	int m_aiReligionYieldTotalTimes100[NUM_YIELD_TYPES + 1];
 	int m_aiReligionYieldDiscountedTimes100[NUM_YIELD_TYPES + 1];	// sum of y_t * 2^((t-T)/20) up to turn T
+	int m_iReligionProductionModifiedPendingTimes100;		// religion Production with every modifier, as above (version 22)
+	int m_iReligionProductionModifiedLastTurnTimes100;
+	int m_iReligionProductionModifiedDiscountedTimes100;
     int m_iMaxEffectiveCities;
 
 	int m_iLastSliceMoved;

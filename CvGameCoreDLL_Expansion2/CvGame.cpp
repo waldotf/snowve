@@ -70,8 +70,25 @@
 // CvGame Version History
 // Version 1 
 //	 * CvGame save version reset for expansion pack 2.
+// Version 2
+//	 * Snowve city spot marks and arrows (m_aSettlePlanMarks, m_aSettlePlanArrows) after m_iDealsTurnDone.
 //------------------------------------------------------------------------------
-const int g_CurrentCvGameVersion = 1;
+const int g_CurrentCvGameVersion = 2;
+
+// Snowve city spot marks and arrows (UI/SnowveSettlePlans.lua; CvGame::DoSettlePlanMessage). Sent as
+// Network.SendGiftUnit(-1, code), code = payload * SETTLE_PLAN_OPS + op, always >= 0; a plot is its index (y * width + x).
+static const int SETTLE_PLAN_OPS = 8;
+static const int SETTLE_PLAN_OP_SET = 0;			// payload = plot + target * SETTLE_PLAN_PLOT_SPAN
+static const int SETTLE_PLAN_OP_REMOVE = 1;			// payload = plot
+static const int SETTLE_PLAN_OP_CLEAR = 2;			// payload = player: every mark and arrow they set
+static const int SETTLE_PLAN_OP_ARROW_ADD = 3;		// payload = from + to * SETTLE_PLAN_PLOT_SPAN
+static const int SETTLE_PLAN_OP_ARROW_REMOVE = 4;	// payload = from + to * SETTLE_PLAN_PLOT_SPAN
+static const int SETTLE_PLAN_PLOT_SPAN = 16384;		// plots per map at most (a Huge map has 128 * 80 = 10240)
+// The same limits as SnowveSettlePlans.lua's MAX_OWN_MARKS, MAX_OWN_ARROWS, MAX_ARROW_TILES and CITY_CLEAR_DISTANCE
+static const int SETTLE_PLAN_MAX_MARKS = 40;
+static const int SETTLE_PLAN_MAX_ARROWS = 4;
+static const int SETTLE_PLAN_MAX_ARROW_TILES = 6;
+static const int SETTLE_PLAN_CITY_CLEAR_DISTANCE = 2;
 
 #ifdef SNOWVE_SENTRY_MONITORING
 /// True only on the client that should send a WHOLE-GAME report (game start, game over). The DLL runs
@@ -110,6 +127,7 @@ CvGame::CvGame() :
 	, m_iTurnTimerSpeedIndex(0)
 	, m_bIsPaused(false)
 	, m_iAutocracyWorkerTerrainOption(-1)
+	, m_iMiddleCityStatesOption(-1)
 	, m_iUniversityScienceCostOption(-1)
 	, m_iScienceCostFreeCitiesOption(-1)
 	, m_iTurnResetOption(-1)
@@ -117,6 +135,7 @@ CvGame::CvGame() :
 	, m_iDealsEndAfterTurnOption(-1)
 	, m_iTradeRoutesEndAfterTurnOption(-1)
 	, m_iDealsTurnDone(-1)
+	, m_iSettlePlanVersion(0)
 	, m_bNoHumansPause(false)
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
@@ -591,7 +610,7 @@ void CvGame::InitPlayers()
 	for(iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 	{
 		const PlayerTypes eLoopPlayer(static_cast<PlayerTypes>(iI));
-		aePlayerColors[iI] = CvPreGame::playerColor(eLoopPlayer);
+		aePlayerColors[iI] = CvPreGame::savedPlayerColor(eLoopPlayer);
 
 		if(aePlayerColors[iI] == NO_PLAYERCOLOR)
 		{
@@ -604,42 +623,8 @@ void CvGame::InitPlayers()
 		}
 	}
 
-	// Game option "Civ Colors: High Contrast": the players get six high-contrast color
-	// schemes in random order. Deterministic shuffle from the shared sync seed, so every client assigns the same colors.
-	if(isOption("GAMEOPTION_HIGH_CONTRAST_CIV_COLORS"))
-	{
-		const char* aszPalette[] = { "PLAYERCOLOR_ENGLAND", "PLAYERCOLOR_RUSSIA", "PLAYERCOLOR_GREECE", "PLAYERCOLOR_JER", "PLAYERCOLOR_ARABIA", "PLAYERCOLOR_BABYLON" };
-		const int iPaletteSize = sizeof(aszPalette) / sizeof(aszPalette[0]);
-		int aiPalette[6];
-		int iNumColors = 0;
-		for(int iC = 0; iC < iPaletteSize; iC++)
-		{
-			const int iColor = GC.getInfoTypeForString(aszPalette[iC], true);
-			if(iColor != -1)
-				aiPalette[iNumColors++] = iColor;
-		}
-
-		unsigned int uiSeed = CvPreGame::syncRandomSeed() * 2654435761u + 97u;
-		for(int iC = iNumColors - 1; iC > 0; iC--)
-		{
-			uiSeed = uiSeed * 1103515245u + 12345u;
-			const int iSwap = (int)((uiSeed >> 8) % (unsigned int)(iC + 1));
-			const int iTemp = aiPalette[iC];
-			aiPalette[iC] = aiPalette[iSwap];
-			aiPalette[iSwap] = iTemp;
-		}
-
-		int iNextColor = 0;
-		for(iI = 0; iI < MAX_MAJOR_CIVS && iNextColor < iNumColors; iI++)
-		{
-			const SlotStatus eStatus = CvPreGame::slotStatus((PlayerTypes)iI);
-			if(eStatus == SS_TAKEN || eStatus == SS_COMPUTER)
-			{
-				aePlayerColors[iI] = (PlayerColorTypes)aiPalette[iNextColor++];
-			}
-		}
-		// More than six players: the others keep their own colors (duplicates are resolved below)
-	}
+	// High-contrast colors are no longer assigned here: they are a per-player display setting now
+	// (CvGame::SetHighContrastCivColors). Saves from games that had the old lobby option keep the colors it gave.
 
 	CivilizationTypes eBarbCiv = (CivilizationTypes)GC.getBARBARIAN_CIVILIZATION();
 	CivilizationTypes eMinorCiv = (CivilizationTypes)GC.getMINOR_CIVILIZATION();
@@ -774,6 +759,9 @@ void CvGame::setInitialItems(CvGameInitialItemsOverrides& kInitialItemOverrides)
 			kPlayer.GetFlavorManager()->AdjustWeightsForMap();
 		}
 	}
+
+	// Middle City-States option: city-states found their cities before anyone gets units
+	DoPlaceMiddleCityStates();
 
 	initFreeUnits(kInitialItemOverrides);
 
@@ -987,8 +975,9 @@ void CvGame::DoGameStarted()
 		// Per-game totals, not per-process: see CvSentry::IncrementCounter.
 		CvSentry::ResetCounters();
 
-		// Message is deliberately CONSTANT: Sentry fingerprints on it, and putting the roster here made
-		// every lineup its own issue. The roster lives in extra instead.
+		// Sent to Sentry Logs (CaptureLog), not as an error event: one per game used up most of the
+		// monthly error quota, and from Nov 9 2026 Sentry dropped every crash report. The body stays
+		// constant so the entries can be searched for as one; the roster goes in the "extra" attribute.
 		std::ostringstream ossMessage;
 		ossMessage << "Game started";
 
@@ -1047,7 +1036,7 @@ void CvGame::DoGameStarted()
 		vecTagStorage.push_back("player_count");
 		vecTagStorage.push_back(ossCount.str());
 
-		// Low-cardinality tags only, so they stay useful as Sentry facets.
+		// Low-cardinality attributes only, so they stay useful as filters.
 		std::ostringstream ossHumans;
 		ossHumans << iHumanCount;
 		vecTagStorage.push_back("human_count");
@@ -1059,7 +1048,7 @@ void CvGame::DoGameStarted()
 			vecTags.push_back(vecTagStorage[uiTag].c_str());
 		vecTags.push_back(NULL);
 
-		CvSentry::CaptureMessage("info", ossMessage.str().c_str(), &vecTags[0], ossExtra.str().c_str());
+		CvSentry::CaptureLog("info", ossMessage.str().c_str(), &vecTags[0], ossExtra.str().c_str());
 	}
 #endif
 }
@@ -1069,6 +1058,9 @@ void CvGame::DoGameStarted()
 //	--------------------------------------------------------------------------------
 void CvGame::uninit()
 {
+	SetHighContrastCivColors(false, false); // Snowve: the next game starts with its saved colors until its UI sets them
+	SetChumpCheck(false); // Snowve: set again by the next game's UI (UI/SnowveChumpCheck.lua)
+
 	CvGoodyHuts::Uninit();
 	CvBarbarians::Uninit();
 
@@ -1234,6 +1226,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_fLastTurnTimerReading = -1.f;
 	m_iTurnTimerSpeedIndex = 0;
 	m_iAutocracyWorkerTerrainOption = -1;
+	m_iMiddleCityStatesOption = -1;
 	m_iUniversityScienceCostOption = -1;
 	m_iScienceCostFreeCitiesOption = -1;
 	m_iTurnResetOption = -1;
@@ -1241,6 +1234,13 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iDealsEndAfterTurnOption = -1;
 	m_iTradeRoutesEndAfterTurnOption = -1;
 	m_iDealsTurnDone = -1;
+	m_aSettlePlanMarks.clear();
+	m_aSettlePlanArrows.clear();
+	m_iSettlePlanVersion = 0;
+	for(int iSettlePlanPlayer = 0; iSettlePlanPlayer < MAX_MAJOR_CIVS; iSettlePlanPlayer++)
+	{
+		m_aiSettlePlanMessages[iSettlePlanPlayer] = 0;
+	}
 	m_bNoHumansPause = false;
 
 	CvString strUTF8DatabasePath = gDLL->GetCacheFolderPath();
@@ -1617,8 +1617,20 @@ void CvGame::assignStartingPlots()
 }
 
 //	---------------------------------------------------------------------------
+namespace
+{
+// Times CvGame::update for Sentry on every path out of it, including the early return below.
+struct SentryUpdateTimer
+{
+	SentryUpdateTimer() { CvSentry::NoteCoreUpdateBegin(); }
+	~SentryUpdateTimer() { CvSentry::NoteCoreUpdateEnd(); }
+};
+}
+
 void CvGame::update()
 {
+	SentryUpdateTimer kSentryUpdateTimer;
+
 	if(IsWaitingForBlockingInput())
 	{
 		if(!GC.GetEngineUserInterface()->isDiploActive())
@@ -3253,6 +3265,24 @@ bool CvGame::canHandleAction(int iAction, CvPlot* pPlot, bool bTestVisible)
 }
 
 //	--------------------------------------------------------------------------------
+/// Snowve: Chump Check, a setting each player turns on for themselves (map options panel, UI/SnowveChumpCheck.lua calls
+/// this when the game's UI loads and when the checkbox changes). While on, handleAction holds a found-city order whose
+/// tile has none of the team's city spot marks and calls GameEvents.SnowveChumpCheck(iAction, iX, iY); that context
+/// asks the player and, on Yes, turns this off for one Game.HandleAction(iAction). handleAction only runs for the local
+/// player's own clicks and keys before anything is sent, so nothing here is game state and it can differ by client.
+static bool s_bChumpCheck = false;
+
+void CvGame::SetChumpCheck(bool bOn)
+{
+	s_bChumpCheck = bOn;
+}
+
+bool CvGame::IsChumpCheck()
+{
+	return s_bChumpCheck;
+}
+
+//	--------------------------------------------------------------------------------
 //	Handle an action initiated by the local human player
 void CvGame::handleAction(int iAction)
 {
@@ -3343,7 +3373,20 @@ void CvGame::handleAction(int iAction)
 				{
 					CvUnit* pkHeadSelectedUnit = GC.UnwrapUnitPointer(pHeadSelectedUnit.get());
 					CvPlot* pPlot = pkHeadSelectedUnit->plot();
-					if(pPlot != NULL)
+					ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+					if(pPlot != NULL && s_bChumpCheck && pkScriptSystem != NULL && !IsSettlePlanMarkAt(getActiveTeam(), pPlot->GetPlotIndex()))
+					{
+						// Snowve: Chump Check (see SetChumpCheck). The popup re-sends the action on Yes, which then
+						// gets the antiquity site question below if it applies.
+						CvLuaArgsHandle args;
+						args->Push(iAction);
+						args->Push(pPlot->getX());
+						args->Push(pPlot->getY());
+						bool bResult = false;
+						LuaSupport::CallHook(pkScriptSystem, "SnowveChumpCheck", args.get(), bResult);
+						bSkipMissionAdd = true;
+					}
+					else if(pPlot != NULL)
 					{
 						ResourceTypes eArtifactResourceType = static_cast<ResourceTypes>(GC.getARTIFACT_RESOURCE());
 						ResourceTypes eHiddenArtifactResourceType = static_cast<ResourceTypes>(GC.getARTIFACT_RESOURCE());
@@ -7802,6 +7845,307 @@ bool CvGame::IsAutocracyWorkerTerrainOption() const
 }
 
 //	--------------------------------------------------------------------------------
+/// Middle City-States lobby option. Read once and cached; not saved, so a loaded game reads it again.
+bool CvGame::IsMiddleCityStatesOption() const
+{
+	if(m_iMiddleCityStatesOption < 0)
+	{
+		m_iMiddleCityStatesOption = isOption("GAMEOPTION_SNOWVE_MIDDLE_CS") ? 1 : 0;
+	}
+
+	return m_iMiddleCityStatesOption == 1;
+}
+
+namespace
+{
+// Mountains within 2 tiles: a middle city-state leans to the side of the midline with fewer of them
+int MiddleCityStateMountainsNear(const CvPlot* pPlot)
+{
+	int iCount = 0;
+	for(int iDX = -2; iDX <= 2; iDX++)
+	{
+		for(int iDY = -2; iDY <= 2; iDY++)
+		{
+			const CvPlot* pLoopPlot = plotXYWithRangeCheck(pPlot->getX(), pPlot->getY(), iDX, iDY, 2);
+			if(pLoopPlot != NULL && pLoopPlot->isMountain())
+			{
+				iCount++;
+			}
+		}
+	}
+
+	return iCount;
+}
+
+// Can a middle city-state be founded on pPlot? Land, not a mountain or natural wonder, at least 3 tiles from the
+// sites already taken, at least 5 from every major's start, and on the same landmass as a start of every team.
+bool MiddleCityStateIsValidSite(const CvPlot* pPlot, const std::vector<CvPlot*>& vpTaken)
+{
+	if(pPlot == NULL || pPlot->isWater() || pPlot->isMountain() || pPlot->isImpassable() || pPlot->isCity() || pPlot->isOwned())
+	{
+		return false;
+	}
+
+	const FeatureTypes eFeature = pPlot->getFeatureType();
+	if(eFeature != NO_FEATURE && GC.getFeatureInfo(eFeature)->IsNaturalWonder())
+	{
+		return false;
+	}
+
+	for(size_t i = 0; i < vpTaken.size(); i++)
+	{
+		if(plotDistance(pPlot->getX(), pPlot->getY(), vpTaken[i]->getX(), vpTaken[i]->getY()) < 3)
+		{
+			return false;
+		}
+	}
+
+	bool abTeamInGame[MAX_CIV_TEAMS] = {};
+	bool abTeamReaches[MAX_CIV_TEAMS] = {};
+	for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes) iPlayer);
+		const CvPlot* pStart = kPlayer.getStartingPlot();
+		if(!kPlayer.isAlive() || pStart == NULL || kPlayer.getTeam() == NO_TEAM)
+		{
+			continue;
+		}
+
+		if(plotDistance(pPlot->getX(), pPlot->getY(), pStart->getX(), pStart->getY()) < 5)
+		{
+			return false;
+		}
+
+		abTeamInGame[kPlayer.getTeam()] = true;
+		if(pStart->getLandmass() == pPlot->getLandmass())
+		{
+			abTeamReaches[kPlayer.getTeam()] = true;
+		}
+	}
+
+	for(int iTeam = 0; iTeam < MAX_CIV_TEAMS; iTeam++)
+	{
+		if(abTeamInGame[iTeam] && !abTeamReaches[iTeam])
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+}
+
+//	--------------------------------------------------------------------------------
+/// Middle City-States option: found every city-state's city on the map's midline at game start, in pairs mirrored
+/// the way the map is (rotation by pi), so each pair is exactly fair. The bundled maps discard all city-states, so
+/// this is the only city they get. Runs inside game init on every machine, with the same map and no random numbers.
+/// All or nothing: if the map isn't mirrored, its middle is mostly water (Ocean Strip, Landbridges), or a pair has
+/// no site, no city-state gets a city, and city-states with no city and no units die on the first turn.
+void CvGame::DoPlaceMiddleCityStates()
+{
+	if(!IsMiddleCityStatesOption())
+	{
+		return;
+	}
+
+	std::vector<PlayerTypes> veMinors;
+	for(int iPlayer = MAX_MAJOR_CIVS; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		const PlayerTypes eMinor = (PlayerTypes) iPlayer;
+		if(GET_PLAYER(eMinor).isAlive() && GET_PLAYER(eMinor).isMinorCiv() && GET_PLAYER(eMinor).getNumCities() == 0)
+		{
+			veMinors.push_back(eMinor);
+		}
+	}
+
+	// One pair per player on the biggest team (3 pairs for 3v3, 4 for 4v4). City-states beyond that, or an odd one
+	// out, get no city and die on the first turn, so the lobby's City-States count only has to be big enough.
+	int aiTeamMajors[MAX_CIV_TEAMS] = {};
+	int iPlayersPerTeam = 0;
+	for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes) iPlayer);
+		if(kPlayer.isAlive() && kPlayer.getTeam() != NO_TEAM)
+		{
+			iPlayersPerTeam = std::max(iPlayersPerTeam, ++aiTeamMajors[kPlayer.getTeam()]);
+		}
+	}
+
+	const int iNumPairs = std::min((int) veMinors.size() / 2, iPlayersPerTeam);
+	if(iNumPairs == 0)
+	{
+		return;
+	}
+
+	CvMap& kMap = GC.getMap();
+	const int iW = kMap.getGridWidth();
+	const int iH = kMap.getGridHeight();
+	const char* szRefusal = NULL;
+
+	// The rotation (x, y) -> (W-1-x, H-1-y) is exact on the hex grid only with an even height
+	if(iH % 2 != 0 || iW < 4)
+	{
+		szRefusal = "the map's height is odd";
+	}
+
+	for(int iI = 0; szRefusal == NULL && iI < kMap.numPlots(); iI++)
+	{
+		const CvPlot* pPlot = kMap.plotByIndexUnchecked(iI);
+		const CvPlot* pMirror = kMap.plot(iW - 1 - pPlot->getX(), iH - 1 - pPlot->getY());
+		if(pMirror == NULL || pMirror->getPlotType() != pPlot->getPlotType() || pMirror->getTerrainType() != pPlot->getTerrainType())
+		{
+			szRefusal = "the map isn't mirrored";
+		}
+	}
+
+	// The two columns either side of the midline. Each must be land on at least half the rows: this refuses the
+	// Ocean Strip and Landbridges middles (the bridges are only 9 rows of land, and a city-state would block one).
+	const int iWestX = iW / 2 - 1;
+	const int iEastX = iW / 2;
+	if(szRefusal == NULL)
+	{
+		int iLandRows = 0;
+		for(int iY = 0; iY < iH; iY++)
+		{
+			if(!kMap.plot(iWestX, iY)->isWater() && !kMap.plot(iEastX, iY)->isWater())
+			{
+				iLandRows++;
+			}
+		}
+
+		if(iLandRows * 2 < iH)
+		{
+			szRefusal = "the middle of the map is mostly water";
+		}
+	}
+
+	// Pair i's south-half city-state targets row i * (H-1) / (2 * pairs - 1): pair 0 is on the bottom edge and its
+	// partner on the top edge, and all the city-states are spread evenly up the midline. A city-state leans to the
+	// midline column with fewer mountains within 2 tiles (pairs alternate on a tie); its partner, rotated by pi, leans
+	// the mirrored way onto the same ground, so neither team or side is favoured. If neither column works on the
+	// target row, rows further away in the same half are tried: +1, -1, +2, -2 and so on.
+	std::vector<CvPlot*> vpSites; // pair 0's south site, its partner, pair 1's south site, ...
+	const int iSpan = 2 * iNumPairs - 1;
+	for(int iPair = 0; szRefusal == NULL && iPair < iNumPairs; iPair++)
+	{
+		const int iTargetY = (2 * iPair * (iH - 1) + iSpan) / (2 * iSpan);
+		CvPlot* pSite = NULL;
+		CvPlot* pMirrorSite = NULL;
+		for(int iStep = 0; pSite == NULL && iStep <= iH; iStep++)
+		{
+			const int iY = iTargetY + ((iStep % 2 == 1) ? (iStep + 1) / 2 : -(iStep / 2));
+			if(iY < 0 || iY >= iH / 2)
+			{
+				continue;
+			}
+
+			CvPlot* pWest = kMap.plot(iWestX, iY);
+			CvPlot* pEast = kMap.plot(iEastX, iY);
+			const int iWestMountains = MiddleCityStateMountainsNear(pWest);
+			const int iEastMountains = MiddleCityStateMountainsNear(pEast);
+			const bool bWestFirst = (iWestMountains != iEastMountains) ? (iWestMountains < iEastMountains) : (iPair % 2 == 0);
+			CvPlot* apCandidates[2] = { bWestFirst ? pWest : pEast, bWestFirst ? pEast : pWest };
+
+			for(int iTry = 0; pSite == NULL && iTry < 2; iTry++)
+			{
+				CvPlot* pCandidate = apCandidates[iTry];
+				CvPlot* pMirror = kMap.plot(iW - 1 - pCandidate->getX(), iH - 1 - pCandidate->getY());
+				if(!MiddleCityStateIsValidSite(pCandidate, vpSites))
+				{
+					continue;
+				}
+
+				vpSites.push_back(pCandidate);
+				const bool bMirrorValid = MiddleCityStateIsValidSite(pMirror, vpSites);
+				vpSites.pop_back();
+				if(bMirrorValid)
+				{
+					pSite = pCandidate;
+					pMirrorSite = pMirror;
+				}
+			}
+		}
+
+		if(pSite == NULL)
+		{
+			szRefusal = "a pair of city-states has no site on the midline";
+		}
+		else
+		{
+			vpSites.push_back(pSite);
+			vpSites.push_back(pMirrorSite);
+		}
+	}
+
+	FILogFile* pLog = LOGFILEMGR.GetLog("MiddleCityStates.log", FILogFile::kDontTimeStamp);
+	if(szRefusal != NULL)
+	{
+		if(pLog)
+		{
+			CvString strMsg;
+			strMsg.Format("No middle city-states: %s. City-states without a city die on the first turn.", szRefusal);
+			pLog->Msg(strMsg);
+		}
+		return;
+	}
+
+	// Only the city-state luxuries: the city tile always provides them (no TechCityTrade), and We Love the King Day
+	// never asks for them. Both city-states of a pair get the same one.
+	std::vector<ResourceTypes> veLuxuries;
+	for(int iResource = 0; iResource < GC.getNumResourceInfos(); iResource++)
+	{
+		CvResourceInfo* pkResource = GC.getResourceInfo((ResourceTypes) iResource);
+		if(pkResource && pkResource->isOnlyMinorCivs())
+		{
+			veLuxuries.push_back((ResourceTypes) iResource);
+		}
+	}
+
+	for(int iSite = 0; iSite < (int) vpSites.size(); iSite++)
+	{
+		CvPlot* pPlot = vpSites[iSite];
+		CvPlayerAI& kMinor = GET_PLAYER(veMinors[iSite]);
+
+		// Clear the city tile (the ring is left as the map made it) and put the pair's luxury there
+		pPlot->setImprovementType(NO_IMPROVEMENT);
+		pPlot->setFeatureType(NO_FEATURE);
+		pPlot->setResourceType(NO_RESOURCE, 0, true);
+		if(!veLuxuries.empty())
+		{
+			pPlot->setResourceType(veLuxuries[(iSite / 2) % (int) veLuxuries.size()], 1, true);
+		}
+
+		kMinor.setStartingPlot(pPlot);
+		CvCity* pCity = kMinor.initCity(pPlot->getX(), pPlot->getY(), true, true);
+		if(pCity == NULL)
+		{
+			continue;
+		}
+
+		// The free buildings of a city-state's first city: its Palace, which also makes it an original capital
+		CvCivilizationInfo& kCiv = kMinor.getCivilizationInfo();
+		for(int iClass = 0; iClass < GC.getNumBuildingClassInfos(); iClass++)
+		{
+			if(kCiv.isCivilizationFreeBuildingClass(iClass))
+			{
+				const BuildingTypes eBuilding = (BuildingTypes) kCiv.getCivilizationBuildings(iClass);
+				if(eBuilding != NO_BUILDING)
+				{
+					pCity->GetCityBuildings()->SetNumRealBuilding(eBuilding, 1);
+				}
+			}
+		}
+
+		if(pLog)
+		{
+			CvString strMsg;
+			strMsg.Format("Middle city-state %s founded at %d, %d", kMinor.getCivilizationShortDescription(), pPlot->getX(), pPlot->getY());
+			pLog->Msg(strMsg);
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
 /// Does this game use the University science cost (a University-class building's Science modifier shrinks with
 /// each city held) instead of the city science cost (every city loses Science for each city held beyond
 /// GetScienceCostFreeCitiesOption)? Lobby option under Advanced Options, off by default, so a save from before
@@ -7846,6 +8190,111 @@ bool CvGame::IsTurnResetOption() const
 	}
 
 	return m_iTurnResetOption == 1;
+}
+
+//	--------------------------------------------------------------------------------
+/// Snowve: high-contrast civ colors, a display setting each player turns on for themselves (map options panel;
+/// UI/SnowveCivColors.lua calls this when the game's UI loads and when the checkbox changes). The first six major
+/// civs by player ID (slot taken or AI; observers don't count) are shown in England's, Russia's, Greece's,
+/// Jerusalem's, Arabia's and Babylon's colors, in an order shuffled from the game's sync seed, so everyone who turns
+/// it on sees the same civ in the same color. Further civs keep their own colors, unless one of the six now shows it:
+/// then they get one no civ shows. Only CvPreGame's display colors change (CvPreGame::playerColor, which the engine,
+/// Lua's GetPlayerColor(s) and PreGame.GetCivilizationColor read): nothing is saved or sent, so this can differ
+/// between clients, and nothing in the rules may read playerColor (CvPreGame::savedPlayerColor is the game's own).
+/// It used to be the lobby option GAMEOPTION_HIGH_CONTRAST_CIV_COLORS, applied in InitPlayers for everyone.
+/// bRefresh redraws the borders and the minimap; the UI recolors flags and banners itself.
+static bool s_bHighContrastCivColors = false;
+
+static bool IsPlayerColorShownByOther(PlayerColorTypes eColor, PlayerTypes eExcept)
+{
+	for(int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		const PlayerTypes eLoopPlayer = (PlayerTypes)iI;
+		const SlotStatus eStatus = CvPreGame::slotStatus(eLoopPlayer);
+		if(eLoopPlayer != eExcept && (eStatus == SS_TAKEN || eStatus == SS_COMPUTER) && CvPreGame::playerColor(eLoopPlayer) == eColor)
+			return true;
+	}
+	return false;
+}
+
+void CvGame::SetHighContrastCivColors(bool bOn, bool bRefresh)
+{
+	CvPreGame::clearDisplayPlayerColors();
+	s_bHighContrastCivColors = bOn;
+
+	if(bOn)
+	{
+		const char* aszPalette[] = { "PLAYERCOLOR_ENGLAND", "PLAYERCOLOR_RUSSIA", "PLAYERCOLOR_GREECE", "PLAYERCOLOR_JER", "PLAYERCOLOR_ARABIA", "PLAYERCOLOR_BABYLON" };
+		const int iPaletteSize = sizeof(aszPalette) / sizeof(aszPalette[0]);
+		int aiPalette[6];
+		int iNumColors = 0;
+		for(int iC = 0; iC < iPaletteSize; iC++)
+		{
+			const int iColor = GC.getInfoTypeForString(aszPalette[iC], true);
+			if(iColor != -1)
+				aiPalette[iNumColors++] = iColor;
+		}
+
+		// Same shuffle as the old lobby option, so a game shows the colors that option would have given it
+		unsigned int uiSeed = CvPreGame::syncRandomSeed() * 2654435761u + 97u;
+		for(int iC = iNumColors - 1; iC > 0; iC--)
+		{
+			uiSeed = uiSeed * 1103515245u + 12345u;
+			const int iSwap = (int)((uiSeed >> 8) % (unsigned int)(iC + 1));
+			const int iTemp = aiPalette[iC];
+			aiPalette[iC] = aiPalette[iSwap];
+			aiPalette[iSwap] = iTemp;
+		}
+
+		int iNextColor = 0;
+		int iFirstOther = MAX_MAJOR_CIVS;
+		for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+		{
+			const SlotStatus eStatus = CvPreGame::slotStatus((PlayerTypes)iI);
+			if(eStatus == SS_TAKEN || eStatus == SS_COMPUTER)
+			{
+				if(iNextColor == iNumColors)
+				{
+					iFirstOther = iI;
+					break;
+				}
+				CvPreGame::setDisplayPlayerColor((PlayerTypes)iI, (PlayerColorTypes)aiPalette[iNextColor++]);
+			}
+		}
+
+		// More than six civs: one whose own color went to one of the six gets the first color nobody shows
+		const int iNumPlayerColors = GC.GetNumPlayerColorInfos();
+		for(int iI = iFirstOther; iI < MAX_MAJOR_CIVS; iI++)
+		{
+			const PlayerTypes eLoopPlayer = (PlayerTypes)iI;
+			const SlotStatus eStatus = CvPreGame::slotStatus(eLoopPlayer);
+			if((eStatus != SS_TAKEN && eStatus != SS_COMPUTER) || !IsPlayerColorShownByOther(CvPreGame::playerColor(eLoopPlayer), eLoopPlayer))
+				continue;
+
+			for(int iK = 0; iK < iNumPlayerColors; iK++)
+			{
+				const PlayerColorTypes eColor = (PlayerColorTypes)iK;
+				if(GC.GetPlayerColorInfo(eColor) != NULL && !IsPlayerColorShownByOther(eColor, eLoopPlayer))
+				{
+					CvPreGame::setDisplayPlayerColor(eLoopPlayer, eColor);
+					break;
+				}
+			}
+		}
+	}
+
+	if(bRefresh && DLLUI != NULL)
+	{
+		DLLUI->UpdateAllCountryBorders();
+		DLLUI->setDirty(NationalBorders_DIRTY_BIT, true);
+		DLLUI->setDirty(MinimapSection_DIRTY_BIT, true);
+		DLLUI->setDirty(GameData_DIRTY_BIT, true);
+	}
+}
+
+bool CvGame::IsHighContrastCivColors()
+{
+	return s_bHighContrastCivColors;
 }
 
 //	--------------------------------------------------------------------------------
@@ -7946,6 +8395,7 @@ void CvGame::setOption(GameOptionTypes eIndex, bool bEnabled)
 {
 	CvPreGame::SetGameOption(eIndex, (int)bEnabled);
 	m_iAutocracyWorkerTerrainOption = -1;
+	m_iMiddleCityStatesOption = -1;
 	m_iUniversityScienceCostOption = -1;
 	m_iScienceCostFreeCitiesOption = -1;
 	m_iTurnResetOption = -1;
@@ -7959,6 +8409,7 @@ void CvGame::setOption(const char* pszOption, bool bEnabled)
 {
 	CvPreGame::SetGameOption(pszOption, (int)bEnabled);
 	m_iAutocracyWorkerTerrainOption = -1;
+	m_iMiddleCityStatesOption = -1;
 	m_iUniversityScienceCostOption = -1;
 	m_iScienceCostFreeCitiesOption = -1;
 	m_iTurnResetOption = -1;
@@ -10307,6 +10758,36 @@ void CvGame::Read(FDataStream& kStream)
 	kStream >> *m_pGameTrade;
 	kStream >> m_iDealsTurnDone;
 
+	if(uiVersion >= 2)
+	{
+		int iNumMarks = 0;
+		kStream >> iNumMarks;
+		for(int iMark = 0; iMark < iNumMarks; iMark++)
+		{
+			SettlePlanMark kMark;
+			int iSetter = 0;
+			int iTarget = 0;
+			kStream >> kMark.iPlot;
+			kStream >> iSetter;
+			kStream >> iTarget;
+			kMark.eSetter = (PlayerTypes)iSetter;
+			kMark.eTarget = (PlayerTypes)iTarget;
+			m_aSettlePlanMarks.push_back(kMark);
+		}
+		int iNumArrows = 0;
+		kStream >> iNumArrows;
+		for(int iArrow = 0; iArrow < iNumArrows; iArrow++)
+		{
+			SettlePlanArrow kArrow;
+			int iSetter = 0;
+			kStream >> kArrow.iFrom;
+			kStream >> kArrow.iTo;
+			kStream >> iSetter;
+			kArrow.eSetter = (PlayerTypes)iSetter;
+			m_aSettlePlanArrows.push_back(kArrow);
+		}
+	}
+
 	unsigned int lSize = 0;
 	kStream >> lSize;
 	if(lSize > 0)
@@ -10342,6 +10823,8 @@ void CvGame::Read(FDataStream& kStream)
 	//when loading from file, we need to reset m_lastTurnAICivsProcessed 
 	//so that updateMoves() can turn active players after loading an autosave in simultaneous turns multiplayer.
 	m_lastTurnAICivsProcessed = -1;
+
+	CvSentry::NoteGameLoaded();
 }
 
 //	---------------------------------------------------------------------------
@@ -10489,6 +10972,24 @@ void CvGame::Write(FDataStream& kStream) const
 	kStream << *m_pGameTrade;
 	kStream << m_iDealsTurnDone;
 
+	// Version 2: Snowve city spot marks and arrows
+	kStream << (int)m_aSettlePlanMarks.size();
+	for(size_t iMark = 0; iMark < m_aSettlePlanMarks.size(); iMark++)
+	{
+		const SettlePlanMark& kMark = m_aSettlePlanMarks[iMark];
+		kStream << kMark.iPlot;
+		kStream << (int)kMark.eSetter;
+		kStream << (int)kMark.eTarget;
+	}
+	kStream << (int)m_aSettlePlanArrows.size();
+	for(size_t iArrow = 0; iArrow < m_aSettlePlanArrows.size(); iArrow++)
+	{
+		const SettlePlanArrow& kArrow = m_aSettlePlanArrows[iArrow];
+		kStream << kArrow.iFrom;
+		kStream << kArrow.iTo;
+		kStream << (int)kArrow.eSetter;
+	}
+
 	//In Version 8, Serialize Saved Game database
 	CvString strPath = gDLL->GetCacheFolderPath();
 	strPath += "Civ5SavedGameDatabase.db";
@@ -10600,7 +11101,7 @@ void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, Civiliza
 
 	for(int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 	{
-		if(eColor == NO_PLAYERCOLOR || GET_PLAYER((PlayerTypes)iI).getPlayerColor() == eColor)
+		if(eColor == NO_PLAYERCOLOR || CvPreGame::savedPlayerColor((PlayerTypes)iI) == eColor)
 		{
 			for(int iK = 0; iK < GC.GetNumPlayerColorInfos(); iK++)
 			{
@@ -10614,7 +11115,7 @@ void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, Civiliza
 
 						for(int iL = 0; iL < MAX_CIV_PLAYERS; iL++)
 						{
-							if(GET_PLAYER((PlayerTypes)iL).getPlayerColor() == ePlayerColor)
+							if(CvPreGame::savedPlayerColor((PlayerTypes)iL) == ePlayerColor)
 							{
 								bValid = false;
 								break;
@@ -11941,6 +12442,234 @@ void CvGame::TriggerArchaeologySiteCreation(bool bCheckInitialized)
 
 
 //	--------------------------------------------------------------------------------
+/// A change to the city spot marks or arrows from ePlayer (UI/SnowveSettlePlans.lua), applied on every client in the
+/// order the messages arrive, so every client keeps the same marks for every team and saves them with the game. Each
+/// client's UI shows only its own team's (Game.GetSettlePlanMarks / GetSettlePlanArrows). A mark or arrow belongs to
+/// its setter's team; a team has at most one mark per tile and one arrow per pair of tiles. Changes that break the
+/// limits (or name a player of another team) are dropped, but still counted for GetSettlePlanMessagesFrom.
+void CvGame::DoSettlePlanMessage(PlayerTypes ePlayer, int iCode)
+{
+	if(ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS || iCode < 0)
+	{
+		return;
+	}
+	m_aiSettlePlanMessages[ePlayer]++;
+	m_iSettlePlanVersion++;
+	DLLUI->setDirty(GameData_DIRTY_BIT, true);
+
+	const TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
+	const int iOp = iCode % SETTLE_PLAN_OPS;
+	const int iPayload = iCode / SETTLE_PLAN_OPS;
+	const int iPlot = iPayload % SETTLE_PLAN_PLOT_SPAN;
+	const int iSecond = iPayload / SETTLE_PLAN_PLOT_SPAN;	// the target, or the arrow's end
+	CvMap& kMap = GC.getMap();
+	const int iNumPlots = kMap.numPlots();
+	if(iNumPlots > SETTLE_PLAN_PLOT_SPAN)
+	{
+		return;	// plot indices don't fit the code; the Lua sends nothing on such a map
+	}
+
+	if(iOp == SETTLE_PLAN_OP_SET)
+	{
+		const PlayerTypes eTarget = (PlayerTypes)iSecond;
+		if(iPlot >= iNumPlots || eTarget >= MAX_MAJOR_CIVS || GET_PLAYER(eTarget).getTeam() != eTeam)
+		{
+			return;
+		}
+		int iOwnMarks = 0;
+		for(size_t i = 0; i < m_aSettlePlanMarks.size(); i++)
+		{
+			SettlePlanMark& kMark = m_aSettlePlanMarks[i];
+			if(kMark.iPlot == iPlot && GET_PLAYER(kMark.eSetter).getTeam() == eTeam)
+			{
+				// the team's mark on this tile becomes ePlayer's
+				kMark.eSetter = ePlayer;
+				kMark.eTarget = eTarget;
+				return;
+			}
+			if(kMark.eSetter == ePlayer)
+			{
+				iOwnMarks++;
+			}
+		}
+		if(iOwnMarks < SETTLE_PLAN_MAX_MARKS)
+		{
+			SettlePlanMark kMark;
+			kMark.iPlot = iPlot;
+			kMark.eSetter = ePlayer;
+			kMark.eTarget = eTarget;
+			m_aSettlePlanMarks.push_back(kMark);
+		}
+	}
+	else if(iOp == SETTLE_PLAN_OP_REMOVE)
+	{
+		for(size_t i = 0; i < m_aSettlePlanMarks.size(); )
+		{
+			if(m_aSettlePlanMarks[i].iPlot == iPlot && GET_PLAYER(m_aSettlePlanMarks[i].eSetter).getTeam() == eTeam)
+			{
+				m_aSettlePlanMarks.erase(m_aSettlePlanMarks.begin() + i);
+			}
+			else
+			{
+				i++;
+			}
+		}
+	}
+	else if(iOp == SETTLE_PLAN_OP_CLEAR)
+	{
+		const PlayerTypes eCleared = (PlayerTypes)iPayload;
+		if(eCleared >= MAX_MAJOR_CIVS || GET_PLAYER(eCleared).getTeam() != eTeam)
+		{
+			return;
+		}
+		for(size_t i = 0; i < m_aSettlePlanMarks.size(); )
+		{
+			if(m_aSettlePlanMarks[i].eSetter == eCleared)
+			{
+				m_aSettlePlanMarks.erase(m_aSettlePlanMarks.begin() + i);
+			}
+			else
+			{
+				i++;
+			}
+		}
+		for(size_t i = 0; i < m_aSettlePlanArrows.size(); )
+		{
+			if(m_aSettlePlanArrows[i].eSetter == eCleared)
+			{
+				m_aSettlePlanArrows.erase(m_aSettlePlanArrows.begin() + i);
+			}
+			else
+			{
+				i++;
+			}
+		}
+	}
+	else if(iOp == SETTLE_PLAN_OP_ARROW_ADD)
+	{
+		const int iTo = iSecond;
+		if(iPlot >= iNumPlots || iTo >= iNumPlots || iPlot == iTo)
+		{
+			return;
+		}
+		CvPlot* pFrom = kMap.plotByIndexUnchecked(iPlot);
+		CvPlot* pTo = kMap.plotByIndexUnchecked(iTo);
+		if(plotDistance(pFrom->getX(), pFrom->getY(), pTo->getX(), pTo->getY()) > SETTLE_PLAN_MAX_ARROW_TILES)
+		{
+			return;
+		}
+		int iOwnArrows = 0;
+		for(size_t i = 0; i < m_aSettlePlanArrows.size(); i++)
+		{
+			const SettlePlanArrow& kArrow = m_aSettlePlanArrows[i];
+			if(kArrow.iFrom == iPlot && kArrow.iTo == iTo && GET_PLAYER(kArrow.eSetter).getTeam() == eTeam)
+			{
+				return;	// the team has this arrow already
+			}
+			if(kArrow.eSetter == ePlayer)
+			{
+				iOwnArrows++;
+			}
+		}
+		if(iOwnArrows < SETTLE_PLAN_MAX_ARROWS)
+		{
+			SettlePlanArrow kArrow;
+			kArrow.iFrom = iPlot;
+			kArrow.iTo = iTo;
+			kArrow.eSetter = ePlayer;
+			m_aSettlePlanArrows.push_back(kArrow);
+		}
+	}
+	else if(iOp == SETTLE_PLAN_OP_ARROW_REMOVE)
+	{
+		const int iTo = iSecond;
+		for(size_t i = 0; i < m_aSettlePlanArrows.size(); )
+		{
+			const SettlePlanArrow& kArrow = m_aSettlePlanArrows[i];
+			if(kArrow.iFrom == iPlot && kArrow.iTo == iTo && GET_PLAYER(kArrow.eSetter).getTeam() == eTeam)
+			{
+				m_aSettlePlanArrows.erase(m_aSettlePlanArrows.begin() + i);
+			}
+			else
+			{
+				i++;
+			}
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// A city of eTeam's was founded or taken on iX, iY (CvCity::init): the team's marks within
+/// SETTLE_PLAN_CITY_CLEAR_DISTANCE are done with. On every client, like the city.
+void CvGame::ClearSettlePlanMarksNear(TeamTypes eTeam, int iX, int iY)
+{
+	CvMap& kMap = GC.getMap();
+	bool bChanged = false;
+	for(size_t i = 0; i < m_aSettlePlanMarks.size(); )
+	{
+		const SettlePlanMark& kMark = m_aSettlePlanMarks[i];
+		CvPlot* pPlot = kMap.plotByIndex(kMark.iPlot);
+		if(pPlot != NULL && GET_PLAYER(kMark.eSetter).getTeam() == eTeam &&
+			plotDistance(iX, iY, pPlot->getX(), pPlot->getY()) <= SETTLE_PLAN_CITY_CLEAR_DISTANCE)
+		{
+			m_aSettlePlanMarks.erase(m_aSettlePlanMarks.begin() + i);
+			bChanged = true;
+		}
+		else
+		{
+			i++;
+		}
+	}
+	if(bChanged)
+	{
+		m_iSettlePlanVersion++;
+		DLLUI->setDirty(GameData_DIRTY_BIT, true);
+	}
+}
+
+//	--------------------------------------------------------------------------------
+const std::vector<CvGame::SettlePlanMark>& CvGame::GetSettlePlanMarks() const
+{
+	return m_aSettlePlanMarks;
+}
+
+//	--------------------------------------------------------------------------------
+/// Whether eTeam has a city spot mark on iPlot (any setter of the team, any target)
+bool CvGame::IsSettlePlanMarkAt(TeamTypes eTeam, int iPlot) const
+{
+	for(size_t i = 0; i < m_aSettlePlanMarks.size(); i++)
+	{
+		const SettlePlanMark& kMark = m_aSettlePlanMarks[i];
+		if(kMark.iPlot == iPlot && kMark.eSetter >= 0 && kMark.eSetter < MAX_PLAYERS && GET_PLAYER(kMark.eSetter).getTeam() == eTeam)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+//	--------------------------------------------------------------------------------
+const std::vector<CvGame::SettlePlanArrow>& CvGame::GetSettlePlanArrows() const
+{
+	return m_aSettlePlanArrows;
+}
+
+//	--------------------------------------------------------------------------------
+/// Bumped on every change to the marks or arrows; not saved (0 after a load)
+int CvGame::GetSettlePlanVersion() const
+{
+	return m_iSettlePlanVersion;
+}
+
+//	--------------------------------------------------------------------------------
+/// How many of ePlayer's mark messages this client has applied since the game was loaded: the sender's UI waits
+/// for its own to come back before redrawing from the game's marks, so a quick run of presses doesn't flicker
+int CvGame::GetSettlePlanMessagesFrom(PlayerTypes ePlayer) const
+{
+	return (ePlayer >= 0 && ePlayer < MAX_MAJOR_CIVS) ? m_aiSettlePlanMessages[ePlayer] : 0;
+}
+
+//	--------------------------------------------------------------------------------
 int CalculateDigSiteWeight(int iIndex, FFastVector<CvArchaeologyData, true, c_eCiv5GameplayDLL, 0>& inputData, FFastVector<CvArchaeologyData, true, c_eCiv5GameplayDLL, 0>& chosenDigSites)
 {
 	CvMap& theMap = GC.getMap();
@@ -12192,7 +12921,7 @@ PlayerTypes GetRandomPlayer()
 }
 
 
-void CvGame::PopulateDigSite(CvPlot& kPlot, EraTypes eEra, GreatWorkArtifactClass eArtifact)
+void CvGame::PopulateDigSite(CvPlot& kPlot, EraTypes eEra, GreatWorkArtifactClass eArtifact, bool bLate)
 {
 	CvMap& theMap = GC.getMap();
 	CvArchaeologyData digSite;
@@ -12244,8 +12973,157 @@ void CvGame::PopulateDigSite(CvPlot& kPlot, EraTypes eEra, GreatWorkArtifactClas
 		digSite.m_ePlayer2 = ePlayer2;
 	}
 
-	kPlot.AddArchaeologicalRecord(digSite.m_eArtifactType, digSite.m_eEra, digSite.m_ePlayer1, digSite.m_ePlayer2);
+	if (bLate)
+	{
+		// the world's sites are placed: AddArchaeologicalRecord would do nothing now
+		kPlot.SetArchaeologicalRecord(digSite.m_eArtifactType, digSite.m_eEra, digSite.m_ePlayer1, digSite.m_ePlayer2);
+	}
+	else
+	{
+		kPlot.AddArchaeologicalRecord(digSite.m_eArtifactType, digSite.m_eEra, digSite.m_ePlayer1, digSite.m_ePlayer2);
+	}
 }
+
+//	--------------------------------------------------------------------------------
+/// An antiquity site placed after the world's sites (Japan's bonus site from a city's first University,
+/// CvCity::SpawnResource; Japan's Education has usually placed the world's sites by then): an artifact rolled as
+/// SpawnArchaeologySitesHistorically rolls a made-up one, from an era before the highest any civ has reached. Before
+/// the world's sites are placed nothing is needed here: SpawnArchaeologySitesHistorically fills every site on the map.
+void CvGame::PopulateLateDigSite(CvPlot& kPlot)
+{
+	if (kPlot.GetArchaeologicalRecord().m_eArtifactType != NO_GREAT_WORK_ARTIFACT_CLASS)
+	{
+		return;
+	}
+
+	// same choices as SpawnArchaeologySitesHistorically's aRandomArtifacts
+	const size_t aRandomArtifactsCount = 7;
+	GreatWorkArtifactClass aRandomArtifacts[aRandomArtifactsCount] = { 
+		CvTypes::getARTIFACT_ANCIENT_RUIN(), 
+		CvTypes::getARTIFACT_ANCIENT_RUIN(), 
+		CvTypes::getARTIFACT_RAZED_CITY(), 
+		CvTypes::getARTIFACT_BARBARIAN_CAMP(), 
+		CvTypes::getARTIFACT_BARBARIAN_CAMP(), 
+		CvTypes::getARTIFACT_BATTLE_MELEE(), 
+		CvTypes::getARTIFACT_BATTLE_RANGED() 
+	};
+
+	EraTypes eHighestEra = NO_ERA;
+	for (int iPlayerLoop = 0; iPlayerLoop < MAX_MAJOR_CIVS; iPlayerLoop++)
+	{
+		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayerLoop);
+		if (kLoopPlayer.isEverAlive() && kLoopPlayer.GetCurrentEra() > eHighestEra)
+		{
+			eHighestEra = kLoopPlayer.GetCurrentEra();
+		}
+	}
+
+	EraTypes eEra = static_cast<EraTypes>(0);
+	if (eHighestEra > static_cast<EraTypes>(0))
+	{
+		CvWeightedVector<int, 64, true> eEraWeights;
+		eEraWeights.clear();
+		for (int i = 0; i < static_cast<int>(eHighestEra); i++)
+		{
+			eEraWeights.push_back(i, static_cast<int>(eHighestEra) - i);
+		}
+		RandomNumberDelegate fcn;
+		fcn = MakeDelegate(this, &CvGame::getJonRandNum);
+		eEra = static_cast<EraTypes>(eEraWeights.ChooseByWeight(&fcn, "Choosing an era by weight"));
+		eEra = eEra > static_cast<EraTypes>(0) ? eEra : static_cast<EraTypes>(0);
+	}
+
+	GreatWorkArtifactClass eArtifact = aRandomArtifacts[getJonRandNum(aRandomArtifactsCount, "Artifact type for non-historical dig site")];
+	PopulateDigSite(kPlot, eEra, eArtifact, true /*bLate*/);
+}
+//	--------------------------------------------------------------------------------
+// Snowve: the bundled maps (Maps\, copied to Assets\Maps\Snowve\) mirror one half onto the other by a
+// 180-degree turn, (x, y) <-> (width-1-x, height-1-y): getMirroredPlot in each map script. Weevee Map (Hoi)
+// always does; Weevee Map (Standard) and Ocean WvE do unless their "Mirrored Map" option is No. Looked up by
+// the option's name, not its position, and read from the pregame settings, which are saved with the game.
+static bool IsSnowveMirroredMap()
+{
+	std::string strScript = CvPreGame::mapScriptName().c_str();
+	for (size_t i = 0; i < strScript.size(); i++)
+	{
+		if (strScript[i] == '/')
+			strScript[i] = '\\';
+		else if (strScript[i] >= 'A' && strScript[i] <= 'Z')
+			strScript[i] = static_cast<char>(strScript[i] - 'A' + 'a');
+	}
+	if (strScript.find("maps\\snowve\\") == std::string::npos)
+	{
+		return false;
+	}
+
+	Database::Connection* db = GC.GetGameDatabase();
+	if (db != NULL)
+	{
+		Database::Results kQuery;
+		if (db->Execute(kQuery, "SELECT OptionID FROM MapScriptOptions WHERE FileName = ? AND Name = 'Mirrored Map' LIMIT 1"))
+		{
+			kQuery.Bind(1, CvPreGame::mapScriptName().c_str());
+			if (kQuery.Step())
+			{
+				char szOptionID[16];
+				sprintf_s(szOptionID, "%d", kQuery.GetInt(0));
+				int iValue = 1;
+				if (CvPreGame::GetMapOption(szOptionID, iValue))
+				{
+					return iValue == 1; // Values: 1 = Yes, 2 = No
+				}
+			}
+		}
+	}
+	return true; // no such option (Weevee Map (Hoi)): always mirrored
+}
+
+//	--------------------------------------------------------------------------------
+// Plot index of the mirror tile of plot index iIndex under the bundled maps' 180-degree turn
+static int GetMirroredPlotIndex(int iIndex)
+{
+	const CvMap& theMap = GC.getMap();
+	const int iW = theMap.getGridWidth();
+	const int iH = theMap.getGridHeight();
+	const int iX = iIndex % iW;
+	const int iY = iIndex / iW;
+	return (iH - 1 - iY) * iW + (iW - 1 - iX);
+}
+
+//	--------------------------------------------------------------------------------
+// Weight of putting a dig site on both iIndex and its mirror tile iTwin: the sum of the two, or 0 if either
+// tile can't take one (water, resource, a Great Person improvement, already a site), so a pair is all or nothing
+static int GetMirroredDigSitePairWeight(int iIndex, int iTwin, FFastVector<int, true, c_eCiv5GameplayDLL, 0>& currentWeights)
+{
+	if (iTwin == iIndex)
+	{
+		return currentWeights[iIndex];
+	}
+	if (currentWeights[iIndex] <= 0 || currentWeights[iTwin] <= 0)
+	{
+		return 0;
+	}
+	return currentWeights[iIndex] + currentWeights[iTwin];
+}
+
+//	--------------------------------------------------------------------------------
+// Turn a hidden dig site into a writing: one of the remaining archaeology-only Great Works, taken out of the list
+static void GiveDigSiteWriting(CvPlot& kPlot, vector<GreatWorkType>& aWorksWriting)
+{
+	// First change the type
+	kPlot.SetArtifactType(CvTypes::getARTIFACT_WRITING());
+
+	// Then get a writing and set it
+	int iIndex = GC.getGame().getJonRandNum(aWorksWriting.size(), "");
+	GreatWorkType eWrittenGreatWork = aWorksWriting[iIndex];
+	kPlot.SetArtifactGreatWork((GreatWorkType)eWrittenGreatWork);
+
+	// Erase that writing from future consideration
+	vector<GreatWorkType>::iterator it;
+	it = std::find (aWorksWriting.begin(), aWorksWriting.end(), eWrittenGreatWork);
+	aWorksWriting.erase(it);
+}
+
 //	--------------------------------------------------------------------------------
 void CvGame::SpawnArchaeologySitesHistorically()
 {
@@ -12357,7 +13235,9 @@ void CvGame::SpawnArchaeologySitesHistorically()
 					scratchDigSites[i] = pPlot->GetArchaeologicalRecord();
 				}
 
-				iHowManyChosenDigSites++;
+				// Snowve: not counted toward the world's sites. The only sites on the map before now are Japan's bonus
+				// ones (a city's first University, CvCity::SpawnResource), which are extra; counted, they would take
+				// that many from everyone else.
 			}
 
 			historicalDigSites[i] = pPlot->GetArchaeologicalRecord();
@@ -12396,25 +13276,58 @@ void CvGame::SpawnArchaeologySitesHistorically()
 	int iNumDesiredWritingSites = iApproxNumHiddenSites * GC.getPERCENT_HIDDEN_SITES_WRITING() / 100;
 	int iNumWritingSites = min((int)aWorksWriting.size(), iNumDesiredWritingSites);
 
+	// Snowve: on a mirrored bundled map, every site gets a twin on the mirror tile with the same era, artifact type
+	// and hidden roll, so both halves have the same sites (see IsSnowveMirroredMap)
+	const bool bMirror = IsSnowveMirroredMap();
+	int iTargetNumDigSites = iIdealNumDigSites;
+	if (bMirror)
+	{
+		// whole pairs: round the count up and the writings down to even numbers
+		iTargetNumDigSites += iTargetNumDigSites % 2;
+		iNumWritingSites -= iNumWritingSites % 2;
+	}
+
 	// while we are not in the proper range of number of dig sites
-	while (iHowManyChosenDigSites < iIdealNumDigSites)
+	while (iHowManyChosenDigSites < iTargetNumDigSites)
 	{
 		// populate a weight vector
 		aDigSiteWeights.clear();
 		for (int i = 0; i < iGridSize; i++)
 		{
-			if (digSiteWeights[i] > 0)
+			if (bMirror)
+			{
+				// each pair once, under its lower plot index
+				const int iTwin = GetMirroredPlotIndex(i);
+				if (iTwin >= i)
+				{
+					const int iPairWeight = GetMirroredDigSitePairWeight(i, iTwin, digSiteWeights);
+					if (iPairWeight > 0)
+					{
+						aDigSiteWeights.push_back(i, iPairWeight);
+					}
+				}
+			}
+			else if (digSiteWeights[i] > 0)
 			{
 				aDigSiteWeights.push_back(i, digSiteWeights[i]);
 			}
 		}
 
+		// nowhere left to put one
+		if (aDigSiteWeights.size() == 0)
+		{
+			break;
+		}
+
 		// sort the weight vector
 		aDigSiteWeights.SortItems();
 
-		// add the best dig site
+		// add the best dig site (and its twin)
 		int iBestSite = aDigSiteWeights.GetElement(0);
+		const int iTwinSite = bMirror ? GetMirroredPlotIndex(iBestSite) : iBestSite;
+		const bool bPair = (iTwinSite != iBestSite);
 		CvPlot* pPlot = theMap.plotByIndexUnchecked(iBestSite);
+		CvPlot* pTwinPlot = theMap.plotByIndexUnchecked(iTwinSite);
 
 		// Hidden site?
 		bool bHiddenSite = GC.getGame().getJonRandNum(100, "Hidden antiquity site roll") < GC.getPERCENT_SITES_HIDDEN();
@@ -12427,58 +13340,83 @@ void CvGame::SpawnArchaeologySitesHistorically()
 			pPlot->setResourceType(eArtifactResourceType, 1);
 		}
 
-		// if this is not a historical dig site
-		if (scratchDigSites[iBestSite].m_eArtifactType == NO_GREAT_WORK_ARTIFACT_CLASS)
+		if (!bPair)
 		{
-			// fake the historical data
-			// pick an era before this one			
+			// if this is not a historical dig site
+			if (scratchDigSites[iBestSite].m_eArtifactType == NO_GREAT_WORK_ARTIFACT_CLASS)
+			{
+				// fake the historical data
+				// pick an era before this one			
+				EraTypes eEra = static_cast<EraTypes>(eEraWeights.ChooseByWeight(&fcn, "Choosing an era by weight"));
+				eEra = eEra > static_cast<EraTypes>(0) ? eEra : static_cast<EraTypes>(0);
+
+				// pick a type of artifact
+				GreatWorkArtifactClass eArtifact;
+				eArtifact = aRandomArtifacts[getJonRandNum(aRandomArtifactsCount, "Artifact type for non-historical dig site")];
+
+				PopulateDigSite(*pPlot, eEra, eArtifact);
+			}
+
+			// If this is a hidden slot getting a writing, override a few things
+			if (bHiddenSite && iNumWritingSites > 0)
+			{
+				GiveDigSiteWriting(*pPlot, aWorksWriting);
+
+				// One less writing to give out
+				iNumWritingSites--;
+			}
+
+			scratchDigSites[iBestSite] = pPlot->GetArchaeologicalRecord();
+
+			iHowManyChosenDigSites++;
+		}
+		else
+		{
+			pTwinPlot->setResourceType(bHiddenSite ? eHiddenArtifactResourceType : eArtifactResourceType, 1);
+
+			// One rolled era and artifact type for both. A tile's own history (a battle, a razed city, a camp) is ignored:
+			// mirrored games have next to none before Archaeology, and keeping it would put a different site on each
+			// side. Each tile still gets civs from its own surroundings, as any made-up site does.
 			EraTypes eEra = static_cast<EraTypes>(eEraWeights.ChooseByWeight(&fcn, "Choosing an era by weight"));
 			eEra = eEra > static_cast<EraTypes>(0) ? eEra : static_cast<EraTypes>(0);
+			GreatWorkArtifactClass eArtifact = aRandomArtifacts[getJonRandNum(aRandomArtifactsCount, "Artifact type for non-historical dig site")];
 
-			// pick a type of artifact
-			GreatWorkArtifactClass eArtifact;
-			eArtifact = aRandomArtifacts[getJonRandNum(aRandomArtifactsCount, "Artifact type for non-historical dig site")];
-
+			pPlot->ClearArchaeologicalRecord();
 			PopulateDigSite(*pPlot, eEra, eArtifact);
-		}
+			pTwinPlot->ClearArchaeologicalRecord();
+			PopulateDigSite(*pTwinPlot, eEra, eArtifact);
 
-		// If this is a hidden slot getting a writing, override a few things
-		if (bHiddenSite && iNumWritingSites > 0)
-		{
-			// First change the type
-			pPlot->SetArtifactType(CvTypes::getARTIFACT_WRITING());
-
-			// Then get a writing and set it
-			int iIndex = getJonRandNum(aWorksWriting.size(), "");
-			GreatWorkType eWrittenGreatWork = aWorksWriting[iIndex];
-			pPlot->SetArtifactGreatWork((GreatWorkType)eWrittenGreatWork);
-
-			// Erase that writing from future consideration
-			vector<GreatWorkType>::const_iterator it;
-			it = std::find (aWorksWriting.begin(), aWorksWriting.end(), eWrittenGreatWork);
-			aWorksWriting.erase(it);
-
-			// One less writing to give out
-			iNumWritingSites--;
-		}
-
-		scratchDigSites[iBestSite] = pPlot->GetArchaeologicalRecord();
-
-		iHowManyChosenDigSites++;
-
-		// recalculate weights near the chosen dig site (the rest of the world should still be fine)
-		const int iRange = 3;
-		int iPlotX = iBestSite % iGridWidth;
-		int iPlotY = iBestSite / iGridWidth;
-		for (int iDX = -iRange; iDX <= iRange; iDX++)
-		{
-			for (int iDY = -iRange; iDY <= iRange; iDY++)
+			// Writings in pairs too (two different works, each exists once)
+			if (bHiddenSite && iNumWritingSites >= 2 && aWorksWriting.size() >= 2)
 			{
-				CvPlot* pLoopPlot = plotXYWithRangeCheck(iPlotX, iPlotY, iDX, iDY, iRange);
-				if (pLoopPlot)
+				GiveDigSiteWriting(*pPlot, aWorksWriting);
+				GiveDigSiteWriting(*pTwinPlot, aWorksWriting);
+				iNumWritingSites -= 2;
+			}
+
+			scratchDigSites[iBestSite] = pPlot->GetArchaeologicalRecord();
+			scratchDigSites[iTwinSite] = pTwinPlot->GetArchaeologicalRecord();
+
+			iHowManyChosenDigSites += 2;
+		}
+
+		// recalculate weights near the chosen dig site(s) (the rest of the world should still be fine)
+		const int iRange = 3;
+		const int aiPlaced[2] = { iBestSite, iTwinSite };
+		for (int iPlaced = 0; iPlaced < (bPair ? 2 : 1); iPlaced++)
+		{
+			int iPlotX = aiPlaced[iPlaced] % iGridWidth;
+			int iPlotY = aiPlaced[iPlaced] / iGridWidth;
+			for (int iDX = -iRange; iDX <= iRange; iDX++)
+			{
+				for (int iDY = -iRange; iDY <= iRange; iDY++)
 				{
-					int iIndex = pLoopPlot->GetPlotIndex();
-					digSiteWeights[iIndex] = CalculateDigSiteWeight(iIndex, historicalDigSites, scratchDigSites);				
+					CvPlot* pLoopPlot = plotXYWithRangeCheck(iPlotX, iPlotY, iDX, iDY, iRange);
+					if (pLoopPlot)
+					{
+						int iIndex = pLoopPlot->GetPlotIndex();
+						digSiteWeights[iIndex] = CalculateDigSiteWeight(iIndex, historicalDigSites, scratchDigSites);				
+					}
 				}
 			}
 		}

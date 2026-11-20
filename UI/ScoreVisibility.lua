@@ -6,7 +6,7 @@
 -- (the number box next to the checkbox, default 10). Your own team (you and
 -- your teammates) is always visible. With the checkbox off nothing is hidden.
 -- Used by UI/UI/MPList.lua (scoreboard), UI/Demographics.lua and the Score Details
--- screen of Victory Progress (Mods/No Quitters Mod (v 11)/ui/CultureT100_Compatibility/VictoryProgress.lua).
+-- screen of Victory Progress (UI/VictoryProgress.lua).
 -------------------------------------------------
 local DEFAULT_SCORE_REVEAL_TURN = 10;
 

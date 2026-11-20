@@ -243,7 +243,7 @@ public:
 	void processSpecialist(SpecialistTypes eSpecialist, int iChange);
 
 	void UpdateReligion(ReligionTypes eNewMajority);
-	void GetReligionYieldsTimes100(int* aiYields);
+	void GetReligionYieldsTimes100(int* aiYields, int* piModifiedProductionTimes100 = NULL);
 	int GetReligionFoodKeptPercent() const;
 
 	int GetCultureFromSpecialist(SpecialistTypes eSpecialist) const;
@@ -266,6 +266,8 @@ public:
 
 	bool isCapital() const;
 	bool IsOriginalCapital() const;
+	bool IsMiddleCityState() const;
+	bool IsNeutralMiddleCityState() const;
 	bool IsOriginalMajorCapital() const; // is the original capital of a major civ
 	bool IsEverCapital() const;
 	void SetEverCapital(bool bValue);
@@ -529,6 +531,7 @@ public:
 	int GetLocalHappiness() const;
 	int GetUncappedLocalHappiness() const;
 	int GetLocalHappinessCap() const;
+	int GetLocalHappinessModifier() const;
 	int GetLocalHappinessFromReligion() const;
 	int GetNumNationalWonders() const;
 	int GetHappinessFromBuildings() const;
@@ -737,6 +740,7 @@ public:
 	void changeSpecialistFreeExperience(int iChange);
 
 	void updateStrengthValue();
+	void SetCityInfoDirtyForActiveTeam();
 	int getStrengthValue(bool bForRangeStrike = false) const;
 	int GetPower() const;
 

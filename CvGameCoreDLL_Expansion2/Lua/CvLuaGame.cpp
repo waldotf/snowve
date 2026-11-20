@@ -305,6 +305,13 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 
 	Method(GetCustomOption);
 	Method(GetTurnResetLastTurn);
+	Method(GetSettlePlanMarks);
+	Method(GetSettlePlanArrows);
+	Method(GetSettlePlanVersion);
+	Method(GetSettlePlanMessagesFrom);
+	Method(SetHighContrastCivColors);
+	Method(IsHighContrastCivColors);
+	Method(SetChumpCheck);
 
 	Method(GetNumCitiesPolicyCostMod);
 	Method(GetNumCitiesTechCostMod);
@@ -2055,6 +2062,108 @@ int CvLuaGame::lGetTurnResetLastTurn(lua_State* L)
 	const CvGame& kGame = GC.getGame();
 	lua_pushinteger(L, kGame.IsTurnResetOption() ? kGame.GetTurnResetLastTurnOption() : -1);
 	return 1;
+}
+//------------------------------------------------------------------------------
+//table GetSettlePlanMarks(); the active team's city spot marks: { { X, Y, Setter, Target }, ... }. Other teams'
+//marks are in the game too (every client keeps them, to save them) but never handed to Lua.
+int CvLuaGame::lGetSettlePlanMarks(lua_State* L)
+{
+	CvGame& kGame = GC.getGame();
+	const TeamTypes eTeam = kGame.getActiveTeam();
+	const std::vector<CvGame::SettlePlanMark>& aMarks = kGame.GetSettlePlanMarks();
+	lua_createtable(L, 0, 0);
+	int iIndex = 1;
+	for(size_t i = 0; i < aMarks.size(); i++)
+	{
+		const CvGame::SettlePlanMark& kMark = aMarks[i];
+		CvPlot* pPlot = GC.getMap().plotByIndex(kMark.iPlot);
+		if(pPlot == NULL || GET_PLAYER(kMark.eSetter).getTeam() != eTeam)
+		{
+			continue;
+		}
+		lua_createtable(L, 0, 4);
+		lua_pushinteger(L, pPlot->getX());
+		lua_setfield(L, -2, "X");
+		lua_pushinteger(L, pPlot->getY());
+		lua_setfield(L, -2, "Y");
+		lua_pushinteger(L, kMark.eSetter);
+		lua_setfield(L, -2, "Setter");
+		lua_pushinteger(L, kMark.eTarget);
+		lua_setfield(L, -2, "Target");
+		lua_rawseti(L, -2, iIndex++);
+	}
+	return 1;
+}
+//------------------------------------------------------------------------------
+//table GetSettlePlanArrows(); the active team's arrows: { { X1, Y1, X2, Y2, Setter }, ... }
+int CvLuaGame::lGetSettlePlanArrows(lua_State* L)
+{
+	CvGame& kGame = GC.getGame();
+	const TeamTypes eTeam = kGame.getActiveTeam();
+	const std::vector<CvGame::SettlePlanArrow>& aArrows = kGame.GetSettlePlanArrows();
+	lua_createtable(L, 0, 0);
+	int iIndex = 1;
+	for(size_t i = 0; i < aArrows.size(); i++)
+	{
+		const CvGame::SettlePlanArrow& kArrow = aArrows[i];
+		CvPlot* pFrom = GC.getMap().plotByIndex(kArrow.iFrom);
+		CvPlot* pTo = GC.getMap().plotByIndex(kArrow.iTo);
+		if(pFrom == NULL || pTo == NULL || GET_PLAYER(kArrow.eSetter).getTeam() != eTeam)
+		{
+			continue;
+		}
+		lua_createtable(L, 0, 5);
+		lua_pushinteger(L, pFrom->getX());
+		lua_setfield(L, -2, "X1");
+		lua_pushinteger(L, pFrom->getY());
+		lua_setfield(L, -2, "Y1");
+		lua_pushinteger(L, pTo->getX());
+		lua_setfield(L, -2, "X2");
+		lua_pushinteger(L, pTo->getY());
+		lua_setfield(L, -2, "Y2");
+		lua_pushinteger(L, kArrow.eSetter);
+		lua_setfield(L, -2, "Setter");
+		lua_rawseti(L, -2, iIndex++);
+	}
+	return 1;
+}
+//------------------------------------------------------------------------------
+//int GetSettlePlanVersion(); changes whenever any team's marks or arrows change; 0 after a load
+int CvLuaGame::lGetSettlePlanVersion(lua_State* L)
+{
+	lua_pushinteger(L, GC.getGame().GetSettlePlanVersion());
+	return 1;
+}
+//------------------------------------------------------------------------------
+//int GetSettlePlanMessagesFrom(int iPlayer); how many of iPlayer's mark messages this client has applied
+int CvLuaGame::lGetSettlePlanMessagesFrom(lua_State* L)
+{
+	const int iPlayer = luaL_checkint(L, 1);
+	lua_pushinteger(L, GC.getGame().GetSettlePlanMessagesFrom((PlayerTypes)iPlayer));
+	return 1;
+}
+//------------------------------------------------------------------------------
+//void SetHighContrastCivColors(bool bOn, bool bRefresh); this machine only: nothing is sent (CvGame::SetHighContrastCivColors)
+int CvLuaGame::lSetHighContrastCivColors(lua_State* L)
+{
+	const bool bOn = lua_toboolean(L, 1) != 0;
+	const bool bRefresh = lua_toboolean(L, 2) != 0;
+	CvGame::SetHighContrastCivColors(bOn, bRefresh);
+	return 0;
+}
+//------------------------------------------------------------------------------
+//bool IsHighContrastCivColors();
+int CvLuaGame::lIsHighContrastCivColors(lua_State* L)
+{
+	lua_pushboolean(L, CvGame::IsHighContrastCivColors());
+	return 1;
+}
+//------------------------------------------------------------------------------
+//void SetChumpCheck(bool bOn); this machine only: nothing is sent (CvGame::SetChumpCheck)
+int CvLuaGame::lSetChumpCheck(lua_State* L)
+{
+	CvGame::SetChumpCheck(lua_toboolean(L, 1) != 0);
+	return 0;
 }
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetNumCitiesPolicyCostMod(lua_State* L)

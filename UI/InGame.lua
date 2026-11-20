@@ -949,22 +949,10 @@ function OnUpdateSelection( isSelected )
 		end
 	end
 		
-	if (UI.CanSelectionListFound() and player:GetNumCities() > 0) then
-		if(g_ShowWorkerRecommendation) then
-			aFounderSuggestHighlightPlots = player:GetRecommendedFoundCityPlots();
-			--print("Founder check");
-			--print("aFounderSuggestHighlightPlots " .. tostring(aFounderSuggestHighlightPlots));
-		
-			-- Player can disable tile recommendations
-			if (not OptionsManager.IsNoTileRecommendations()) then
-				for i, v in ipairs(aFounderSuggestHighlightPlots) do
-					--print("founder highlight x: " .. v:GetX() .. " y: " .. v:GetY());
-					local hexID = ToHexFromGrid( Vector2( v:GetX(), v:GetY() ) );
-					Events.GenericWorldAnchor( GenericWorldAnchorTypes.WORLD_ANCHOR_SETTLER, true, v:GetX(), v:GetY(), -1 );
-				end
-			end
-		end
-	end
+	-- Snowve: no recommended city sites for a selected Settler. The base game asked the AI for them here
+	-- (player:GetRecommendedFoundCityPlots) and drew its settler icon on each; players place their own
+	-- city spots (SnowveSettlePlans.lua). aFounderSuggestHighlightPlots stays nil, so the code that hides
+	-- and re-shows the old markers around the city screen does nothing.
 end
 ----------------------------------------------------------------        
 ----------------------------------------------------------------        
@@ -1276,7 +1264,6 @@ ContextPtr:LoadNewContext("SkirmAutoPromoPopup")
 ContextPtr:LoadNewContext("Aesthetics0_OpenerAndFinisher")
 ContextPtr:LoadNewContext("Commerce4_Entrepreneurship")
 ContextPtr:LoadNewContext("Exploration1_Colonialism")
-ContextPtr:LoadNewContext("Exploration5_TreasureFleets")
 ContextPtr:LoadNewContext("GreatWallChanges")
 ContextPtr:LoadNewContext("Patronage5_Consulates")
 ContextPtr:LoadNewContext("prophetreplace")
@@ -1286,3 +1273,4 @@ ContextPtr:LoadNewContext("SnowveMapInfo")
 
 ContextPtr:LoadNewContext("civilizations")
 ContextPtr:LoadNewContext("nukes")
+ContextPtr:LoadNewContext("FreeMind")

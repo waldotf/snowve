@@ -19,9 +19,9 @@
 
 1. **DSN** -- hardcoded as 3 constants at the top of `CvSentry.cpp` (host/project id/key). Safe to
    embed (same as a browser JS SDK). Rotate via Sentry -> Project Settings -> Client Keys -> regenerate.
-2. **Upload the PDB after every build.** `CvSentry.cpp` ships raw minidumps and relies on Sentry to
+2. **Upload the PDB of every DLL that ships.** CI does it on pushes to `snowve` (upload-pdb). `CvSentry.cpp` ships raw minidumps and relies on Sentry to
    symbolicate them, so it needs the matching PDB -- without it the crashed thread does not even walk.
-   Command and gotchas live with the build instructions: see **After every build: upload the PDB to
+   Command and gotchas live with the build instructions: see **Released DLLs: upload the PDB to
    Sentry** in `docs/building-the-dll.md`.
 3. Resync/checksum/graphs events are multiplayer-only (`isGameMultiPlayer()`); crash reporting is not.
 4. **These events carry Steam persona names**, so game start/over reports identify real people rather
@@ -81,7 +81,7 @@ sometimes another slot's.
 ## Which version and which build
 
 The release is `snowve@<SNOWVE_VERSION>`, read from the `SNOWVE_VERSION` define in
-`Override/CIV5Units.xml` when the game database loads (`CvDllDatabaseUtility::LoadGlobalDefines`), so a
+`Override/GlobalDefines.xml` when the game database loads (`CvDllDatabaseUtility::LoadGlobalDefines`), so a
 version bump is an XML edit. Anything sent before that -- a crash on the main menu or loading screen --
 falls back to `CIV5_XP2_DLL_VERSION`, and the `version_source` tag (`xml` / `dll`) says which. Releases
 used to be named `snowve-dll@<CIV5_XP2_DLL_VERSION>`; older events stay under that name.
@@ -106,7 +106,9 @@ debug ID.
   should raise an event.
 - **Game start** -- `CvGame::DoGameStarted()` (a real EXE->DLL callback, fires once, no guessing).
   Reports map script (`CvPreGame::mapScriptName()`) and, per major player, Steam name + civ + human/AI.
-  City states are skipped (`!isMinorCiv()`) -- they turned a 3v3 into ~40 tag rows.
+  City states are skipped (`!isMinorCiv()`) -- they turned a 3v3 into ~40 tag rows. Sent to **Sentry
+  Logs** (`CvSentry::CaptureLog`; Explore > Logs, body "Game started", roster in the `extra`
+  attribute), not as an issue. See "Error quota" below.
 - **Religion** -- `CvGameReligions::FoundReligion` / `EnhanceReligion` / `AddReformationBelief`, each
   reporting the religion's *complete* belief list (`BELIEF_*` type strings, not display names), the
   founder (Steam name + civ) and the turn. Deliberately a full snapshot rather than a diff, so an
@@ -114,8 +116,9 @@ debug ID.
   `religion_event` (founded/enhanced/reformation), `religion`, `turn`, `team`. Multiplayer only. Note the
   reformation hook sits *outside* the `NQ_ADD_REFORMATION_LUA_HOOK` block so it doesn't inherit that
   flag's gating. Pantheons are NOT reported -- `PantheonFounded` has a hook in the same file if wanted.
-- **Wonders** -- `CvCity::popOrder`'s `ORDER_CONSTRUCT` / `bFinish` branch, right after the
-  `CityConstructed` hook. Reports the wonder (`BUILDING_*` type), builder (Steam name + civ), city and
+- **Wonders** -- **off for now**: the `SentryReportWonderBuilt` call in `CvCity::popOrder` is
+  commented out; uncommented, it goes to Sentry Logs like game start. `CvCity::popOrder`'s
+  `ORDER_CONSTRUCT` / `bFinish` branch, right after the `CityConstructed` hook. Reports the wonder (`BUILDING_*` type), builder (Steam name + civ), city and
   turn; tagged `wonder`, `turn` and `team`. Builder's client only. The message is just the wonder type
   so Sentry groups one issue per wonder -- with player/city/turn in it, every single build became its
   own issue. **World** wonders only -- national wonders
@@ -123,6 +126,11 @@ debug ID.
   nobody balances against (swap `isWorldWonderClass` for `isNationalWonderClass` to change that).
   Hooked at production completion rather than `CreateBuilding`, which also fires for free grants
   (`FreeBuildingThisCity` and friends) that were never actually built.
+- **Error quota.** Sentry's monthly error quota covers every event in Issues, crashes included. In
+  November 2026 "Game started" (about 1,700 since Oct 21) and "Wonder built" (about 1,500) used it up
+  by Nov 9, and Sentry then dropped everything (`error_usage_exceeded`), crash reports included. Send
+  telemetry -- anything that isn't a crash or a real error -- with `CvSentry::CaptureLog`, which goes
+  to Logs and their own quota. Check for drops under Stats (or `find_dropped_events` in the Sentry MCP).
 - **Graphs** -- `CvGame::setGameState()`'s `GAMESTATE_OVER` branch builds a `CvReplayInfo` (same struct
   `UI/ReplayViewer.lua` reads) and sends the whole thing as a Sentry envelope **attachment**
   (`game-graphs.json`), with only a small curated summary inline in `extra` (final Gold / Military
@@ -178,6 +186,27 @@ debug ID.
   and, for a bad one, what the link holds (`null`, `player_N`, `other`, `unreadable`, `no_object`), so
   several fields bad at once reads as a block overwrite. One event per newly bad field per player per
   DLL load. Per-client, so no host gating.
+- **Memory** -- Civ V is a 32-bit process, so it has at most 4 GB of address space however much RAM the
+  PC has, and the graphics driver's in-process memory counts against the same 4 GB. Every event and
+  crash report carries the current figures as tags: `vm_used_mb` (address space in use),
+  `vm_largest_free_mb` (largest free block; a big allocation fails when this is small, even with more
+  free in total), `vm_private_mb` (committed private memory: heaps, the DLL, the driver), `vm_peak_used_mb`
+  and `game_loads`. Crash reports also carry `extra.memory_history`, the last 32 samples, one per turn
+  change and one per game load. `game_loads` counts `CvGame::Read` calls in this process, so in an MP game
+  everything past 1 is a resync or reload, and a `memory` breadcrumb marks each one. Filter crashes on
+  `vm_largest_free_mb` to see whether they are out-of-memory, and read the history for when memory
+  jumped: turn by turn (growth with game size or a leak) or at loads (each resync leaving memory behind).
+  The sample is a `VirtualQuery` walk plus `GlobalMemoryStatusEx`, about a millisecond, and allocates
+  nothing, so the exception filter can take one.
+- **Game core timing** -- the FireTuner timing probe built into the DLL, because the tuner can't attach
+  to MP games. `CvGame::update` (game core thread) times the gap between two update starts and the length
+  of each update. A gap grows when the core is held up, for example waiting for the game core lock while
+  the UI thread has it; a long update is the core holding it. Each turn's longest gap, longest update and
+  number of stalls (either one at 1 s or more) go into `extra.memory_history` as `max_update_gap_ms`,
+  `max_update_ms` and `stalls`. Every stall leaves a `timing` breadcrumb and bumps
+  `core.update_gap_stall` or `core.update_long`, and every event carries `ms_since_core_update`. A crash
+  report that ends in a run of stalls, or with a large `ms_since_core_update`, crashed during a hang.
+  The load itself is not counted as a stall; the turn roll usually is (~3 s late game).
 - **Upgrades** -- every upgrade leaves a `unit.upgrade` breadcrumb (`OLD -> NEW`) and bumps a counter, so
   a crash or report after a mass-upgrade turn shows the burst.
 

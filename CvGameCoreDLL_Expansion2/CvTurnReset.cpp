@@ -83,6 +83,9 @@ struct TurnResetPending
 	int iFingerprint;					// the requester's, from the request
 	bool bDecided;						// the requester's client: COMMIT or CANCEL sent
 	bool abAwaiting[MAX_MAJOR_CIVS];	// the requester's client: players whose answer hasn't come
+	bool bCommitted;					// a reset of this player's was applied, in game turn iCommittedTurn,
+	int iCommittedTurn;					// from a request with fingerprint iCommittedFingerprint
+	int iCommittedFingerprint;
 };
 static TurnResetPending s_aTurnResetPending[MAX_MAJOR_CIVS];
 
@@ -260,6 +263,18 @@ void CvPlayer::OnTurnResetRequest(int iFingerprint)
 	}
 	CvGame& kGame = GC.getGame();
 	TurnResetPending& kPending = s_aTurnResetPending[GetID()];
+	// One request at a time. Clicks sent before the first request came back queue up in the network stream; each
+	// would start the replies over and could commit twice. Every client gets the messages in the same order and
+	// sets and clears bPending on the same ones, so every client drops the same requests. Also dropped: one that
+	// repeats the reset just applied this turn (sent before it was applied, delivered after).
+	if(kPending.bPending)
+	{
+		return;
+	}
+	if(kPending.bCommitted && kPending.iCommittedTurn == kGame.getGameTurn() && kPending.iCommittedFingerprint == iFingerprint)
+	{
+		return;
+	}
 	kPending.bPending = true;
 	kPending.iFingerprint = iFingerprint;
 	kPending.bDecided = false;
@@ -342,6 +357,9 @@ void CvPlayer::OnTurnResetCommit()
 	}
 	TurnResetPending& kPending = s_aTurnResetPending[GetID()];
 	kPending.bPending = false;
+	kPending.bCommitted = true;
+	kPending.iCommittedTurn = GC.getGame().getGameTurn();
+	kPending.iCommittedFingerprint = kPending.iFingerprint;
 	if(GetTurnResetFingerprint() != kPending.iFingerprint)
 	{
 		gDLL->sendChat(GetLocalizedText("TXT_KEY_SNOWVE_TURN_RESET_MISMATCH", getName()), CHATTARGET_ALL, NO_PLAYER);
@@ -381,6 +399,7 @@ void CvPlayer::ClearTurnResetPending()
 	if(GetID() >= 0 && GetID() < MAX_MAJOR_CIVS)
 	{
 		s_aTurnResetPending[GetID()].bPending = false;
+		s_aTurnResetPending[GetID()].bCommitted = false;
 	}
 }
 

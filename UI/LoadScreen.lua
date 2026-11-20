@@ -19,7 +19,9 @@
 include( "EUI_utilities" )
 local BLANK_DAWN_OF_MAN_IMAGE = "Snowve_DoM.dds";
 local LOAD_SPLASHES = {
+	"Snowve_Load_Artillery.dds",
 	"Snowve_Load_Astronomy.dds",
+	"Snowve_Load_Biplane.dds",
 	"Snowve_Load_Castle.dds",
 	"Snowve_Load_Dawn.dds",
 	"Snowve_Load_Landships.dds",

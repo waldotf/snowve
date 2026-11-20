@@ -97,6 +97,20 @@ static CvCombatMemberEntry* AddCombatMember(CvCombatMemberEntry* pkArray, int* p
 	return NULL;
 }
 
+// Combat used to set UnitInfo_DIRTY_BIT on every PC for every combat in the game, so each one rebuilt
+// the unit panel (Game.CanHandleAction for every action) on every PC. The panel only shows the local
+// player's selection, so only combats the active player takes part in need it. UI only, nothing synced.
+static void SetUnitInfoDirtyForActivePlayer(PlayerTypes eAttacker, const CvUnit* pkDefender, const CvPlot& plot)
+{
+	const PlayerTypes eActive = GC.getGame().getActivePlayer();
+	if(eAttacker == eActive || (pkDefender != NULL && pkDefender->getOwner() == eActive) || plot.getOwner() == eActive ||
+	   (plot.isCity() && plot.getPlotCity() != NULL && plot.getPlotCity()->getOwner() == eActive))
+	{
+		GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	}
+}
+
+//	---------------------------------------------------------------------------
 //	---------------------------------------------------------------------------
 void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender, CvPlot& plot, CvCombatInfo* pkCombatInfo)
 {
@@ -219,7 +233,7 @@ void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender
 		pkCombatInfo->setDamageInflicted(BATTLE_UNIT_DEFENDER, iDefenderDamageInflicted);
 
 		// Fear Damage
-		pkCombatInfo->setFearDamageInflicted(BATTLE_UNIT_ATTACKER, kAttacker.getCombatDamage(iAttackerStrength, iDefenderStrength, kAttacker.getDamage(), true, false, true));
+		pkCombatInfo->setFearDamageInflicted(BATTLE_UNIT_ATTACKER, kAttacker.getCombatDamage(iAttackerStrength, iDefenderStrength, kAttacker.getDamage(), /*bIncludeRand*/ false, false, true));
 		//	pkCombatInfo->setFearDamageInflicted( BATTLE_UNIT_DEFENDER, getCombatDamage(iDefenderStrength, iAttackerStrength, pDefender->getDamage(), true, false, true) );
 
 		int iAttackerEffectiveStrength = iAttackerStrength * (iMaxHP - range(kAttacker.getDamage(), 0, iMaxHP-1)) / iMaxHP;
@@ -279,7 +293,7 @@ void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender
 		pkCombatInfo->setDefenderRetaliates(true);
 	}
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActivePlayer(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	---------------------------------------------------------------------------
@@ -664,7 +678,7 @@ void CvUnitCombat::GenerateRangedCombatInfo(CvUnit& kAttacker, CvUnit* pkDefende
 	// some units to retaliate on a ranged attack (Archer vs. Archers maybe?)
 	pkCombatInfo->setDefenderRetaliates(false);
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActivePlayer(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	---------------------------------------------------------------------------
@@ -701,7 +715,7 @@ void CvUnitCombat::GenerateRangedCombatInfo(CvCity& kAttacker, CvUnit* pkDefende
 
 		//CvAssert(pkDefender->IsCanDefend());
 
-		iDamage = kAttacker.rangeCombatDamage(pkDefender);
+		iDamage = kAttacker.rangeCombatDamage(pkDefender, /*pCity*/ NULL, /*bIncludeRand*/ false);
 
 		if(iDamage + pkDefender->getDamage() > GC.getMAX_HIT_POINTS())
 		{
@@ -744,7 +758,7 @@ void CvUnitCombat::GenerateRangedCombatInfo(CvCity& kAttacker, CvUnit* pkDefende
 	// some units to retaliate on a ranged attack (Archer vs. Archers maybe?)
 	pkCombatInfo->setDefenderRetaliates(false);
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActivePlayer(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	---------------------------------------------------------------------------
@@ -1233,7 +1247,7 @@ void CvUnitCombat::GenerateAirCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender, 
 			// Is the interception successful?
 			if(GC.getGame().getJonRandNum(100, "Intercept Rand (Air)") < pInterceptor->currInterceptionProbability())
 			{
-				iInterceptionDamage = pInterceptor->GetInterceptionDamage(&kAttacker);
+				iInterceptionDamage = pInterceptor->GetInterceptionDamage(&kAttacker, /*bIncludeRand*/ false);
 			}
 		}
 		pkCombatInfo->setDamageInflicted(BATTLE_UNIT_INTERCEPTOR, iInterceptionDamage);		// Damage inflicted this round
@@ -1277,7 +1291,7 @@ void CvUnitCombat::GenerateAirCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender, 
 		iAttackerTotalDamageInflicted = std::max(pkDefender->getDamage(), pkDefender->getDamage() + iAttackerDamageInflicted);
 
 		// Calculate defense damage
-		iDefenderDamageInflicted = pkDefender->GetAirStrikeDefenseDamage(&kAttacker);
+		iDefenderDamageInflicted = pkDefender->GetAirStrikeDefenseDamage(&kAttacker, /*bIncludeRand*/ false);
 
 		if(iDefenderDamageInflicted + kAttacker.getDamage() > GC.getMAX_HIT_POINTS())
 		{
@@ -1315,7 +1329,7 @@ void CvUnitCombat::GenerateAirCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender, 
 		iAttackerTotalDamageInflicted = std::max(pCity->getDamage(), pCity->getDamage() + iAttackerDamageInflicted);
 
 		// Calculate defense damage
-		iDefenderDamageInflicted = pCity->GetAirStrikeDefenseDamage(&kAttacker);
+		iDefenderDamageInflicted = pCity->GetAirStrikeDefenseDamage(&kAttacker, /*bIncludeRand*/ false);
 
 		if(iDefenderDamageInflicted + kAttacker.getDamage() > pCity->GetMaxHitPoints())
 		{
@@ -1371,7 +1385,7 @@ void CvUnitCombat::GenerateAirCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender, 
 	pkCombatInfo->setAttackIsBombingMission(true);
 	pkCombatInfo->setDefenderRetaliates(true);
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActivePlayer(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	ResolveAirUnitVsCombat
@@ -1678,7 +1692,7 @@ void CvUnitCombat::GenerateAirSweepCombatInfo(CvUnit& kAttacker, CvUnit* pkDefen
 	// Ground AA interceptor
 	if(pkDefender->getDomainType() != DOMAIN_AIR)
 	{
-		int iInterceptionDamage = pkDefender->GetInterceptionDamage(&kAttacker);
+		int iInterceptionDamage = pkDefender->GetInterceptionDamage(&kAttacker, /*bIncludeRand*/ false);
 
 		// Reduce damage for performing a sweep
 		iInterceptionDamage *= /*75*/ GC.getAIR_SWEEP_INTERCEPTION_DAMAGE_MOD();
@@ -1755,7 +1769,7 @@ void CvUnitCombat::GenerateAirSweepCombatInfo(CvUnit& kAttacker, CvUnit* pkDefen
 	pkCombatInfo->setAttackerAdvances(false);
 	pkCombatInfo->setDefenderRetaliates(true);
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActivePlayer(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	---------------------------------------------------------------------------
@@ -2194,7 +2208,7 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 					GET_PLAYER(eAttackerOwner).ChangeNukeDamageDealt(std::max(0, std::min(kEntry.GetFinalDamage(), pkCity->GetMaxHitPoints()) - pkCity->getDamage()));
 				}
 
-				if(kEntry.GetFinalDamage() >= pkCity->GetMaxHitPoints() && !pkCity->IsOriginalCapital())
+				if(kEntry.GetFinalDamage() >= pkCity->GetMaxHitPoints() && !pkCity->IsOriginalCapital() && !pkCity->IsMiddleCityState()) // never a middle city-state
 				{
 					auto_ptr<ICvCity1> pkDllCity(new CvDllCity(pkCity));
 					gDLL->GameplayCitySetDamage(pkDllCity.get(), 0, pkCity->getDamage()); // to stop the fires
@@ -2355,7 +2369,7 @@ void CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDam
 					bool bKillCity = false;
 
 					// Is the city wiped out? - no capitals!
-					if(!pLoopCity->IsOriginalCapital())
+					if(!pLoopCity->IsOriginalCapital() && !pLoopCity->IsMiddleCityState()) // never a middle city-state
 					{
 						if(iDamageLevel > 1)
 						{

@@ -21,6 +21,9 @@ import tempfile
 
 FLAG = "SNOWVE_SKIP_UNLISTENED_LUA_HOOKS"
 DLL_DIR = "CvGameCoreDLL_Expansion2"
+TABLE_BEGIN = "SKIPPED_LUA_HOOKS_BEGIN"
+TABLE_END = "SKIPPED_LUA_HOOKS_END"
+TABLE_RE = re.compile(r'\s*"(\w+)",')
 CALL_RE = re.compile(r'LuaSupport::Call(?:Hook|TestAll|TestAny)\s*\(\s*\w+\s*,\s*"(\w+)"')
 
 
@@ -51,6 +54,23 @@ def skipped_events(root):
                         depth -= 1
                     else:
                         for m in CALL_RE.finditer(line):
+                            names.setdefault(m.group(1), "%s:%d" % (os.path.relpath(path, root), lineno))
+    # Plus the name table LuaSupport checks at run time (CvLuaSupport.cpp), between these markers.
+    for dirpath, _, files in os.walk(os.path.join(root, DLL_DIR)):
+        for fn in sorted(files):
+            if not fn.endswith((".cpp", ".h")):
+                continue
+            path = os.path.join(dirpath, fn)
+            inside = False
+            with open(path, encoding="utf-8", errors="replace") as f:
+                for lineno, line in enumerate(f, 1):
+                    if TABLE_BEGIN in line:
+                        inside = True
+                    elif TABLE_END in line:
+                        inside = False
+                    elif inside:
+                        m = TABLE_RE.match(line)
+                        if m:
                             names.setdefault(m.group(1), "%s:%d" % (os.path.relpath(path, root), lineno))
     return names
 
@@ -90,7 +110,8 @@ def check(root, out=sys.stdout):
     for path, lineno, name in problems:
         out.write("FAIL %s:%d: listens to GameEvents.%s, which the DLL never raises while %s is defined "
                   "(skipped at %s)\n" % (path, lineno, name, FLAG, names[name]))
-    out.write("Remove that event's #ifndef %s guard in the DLL before adding the listener.\n" % FLAG)
+    out.write("Remove that event's #ifndef %s guard (or its s_aszUnlistenedLuaHooks entry in CvLuaSupport.cpp) "
+              "in the DLL before adding the listener.\n" % FLAG)
     return 1
 
 
@@ -113,15 +134,19 @@ def self_test():
               '#endif\n'
               'LuaSupport::CallHook(pkScriptSystem, "NotSkipped", args.get(), b);\n' % FLAG)
         assert sorted(skipped_events(tmp)) == ["AlsoSkipped", "Skipped"], skipped_events(tmp)
+        write(DLL_DIR + "/B.cpp",
+              'static const char* const t[] = {\n\t// %s\n\t"Tabled",\n\t// %s\n};\n'
+              '"NotTabled",\n' % (TABLE_BEGIN, TABLE_END))
+        assert sorted(skipped_events(tmp)) == ["AlsoSkipped", "Skipped", "Tabled"], skipped_events(tmp)
 
         write("ok.lua", "GameEvents.NotSkipped.Add(f)\n-- GameEvents.Skipped.Add(f)\n"
                         "GameEvents.SkippedToo.Add(f)\n")
         assert listeners(tmp, skipped_events(tmp)) == [], "false positive"
         assert check(tmp, open(os.devnull, "w")) == 0
 
-        write("bad.lua", 'GameEvents.Skipped.Add(f)\nGameEvents["AlsoSkipped"].Add(f)\n')
+        write("bad.lua", 'GameEvents.Skipped.Add(f)\nGameEvents["AlsoSkipped"].Add(f)\nGameEvents.Tabled.Add(f)\n')
         got = [(p, n) for p, _, n in listeners(tmp, skipped_events(tmp))]
-        assert got == [("bad.lua", "Skipped"), ("bad.lua", "AlsoSkipped")], got
+        assert got == [("bad.lua", "Skipped"), ("bad.lua", "AlsoSkipped"), ("bad.lua", "Tabled")], got
         assert check(tmp, open(os.devnull, "w")) == 1
 
         write(DLL_DIR + "/_Defines.h", "//#define %s\n" % FLAG)

@@ -68,6 +68,18 @@ namespace CvSentry
 	// their own turn tag). Call when the turn changes and when a game starts or loads.
 	void SetGameContext(int iTurn, int iLocalPlayer);
 
+	// Call at the end of CvGame::Read. Counts games loaded in this process (an MP resync is a full
+	// reload) and records a memory sample with a breadcrumb. Turn changes record one too, via
+	// SetGameContext; crash reports and events carry the current figures as vm_* tags and crash reports
+	// the recent samples as extra.memory_history.
+	void NoteGameLoaded();
+
+	// Call at the start and end of CvGame::update (game core thread). Times the gap between updates and
+	// each update's length: per-turn maxima go into the memory history, a gap or update of 1 s or more
+	// leaves a "timing" breadcrumb, and events carry ms_since_core_update.
+	void NoteCoreUpdateBegin();
+	void NoteCoreUpdateEnd();
+
 	// Sets the Sentry release from the SNOWVE_VERSION XML define. Until this is called, or if the
 	// value is empty, events fall back to CIV5_XP2_DLL_VERSION; the version_source tag says which.
 	void SetModVersion(const char* pszVersion);
@@ -78,6 +90,16 @@ namespace CvSentry
 	void CaptureMessageWithAttachment(const char* pszLevel, const char* pszMessage, const char* const* pTags,
 	                                   const char* pszExtraJson, const char* pszAttachmentFilename,
 	                                   const char* pszAttachmentContentType, const std::string& attachmentBody);
+
+	// Sends a Sentry Logs entry (a `log` envelope item) instead of an error event: for telemetry, which
+	// must not use up the error quota that crash reports need. Logs have their own quota; they show
+	// under Explore > Logs, not Issues. Fire and forget, like CaptureMessage. pszLevel takes the same
+	// names as CaptureMessage ("warning" is sent as Logs' "warn"). pAttributes is NULL or a
+	// NULL-terminated key, value array like CaptureMessage's tags; session, game_id, release and the
+	// other identity fields are added. pszExtraJson, if given, goes in as the string attribute "extra".
+	// Also leaves a breadcrumb, so the next crash report shows it.
+	void CaptureLog(const char* pszLevel, const char* pszBody, const char* const* pAttributes = NULL,
+	                const char* pszExtraJson = NULL);
 
 }	// namespace CvSentry
 
@@ -91,12 +113,16 @@ namespace CvSentry
 	inline void CaptureMessage(const char*, const char*, const char* const* = NULL, const char* = NULL) {}
 	inline void CaptureMessageWithAttachment(const char*, const char*, const char* const*, const char*,
 	                                          const char*, const char*, const std::string&) {}
+	inline void CaptureLog(const char*, const char*, const char* const* = NULL, const char* = NULL) {}
 	inline std::string JsonEscape(const std::string& s) { return s; }
 	inline void IncrementCounter(const char*) {}
 	inline std::string CountersJson() { return "{}"; }
 	inline void ResetCounters() {}
 	inline void SetGameId(unsigned int) {}
 	inline void SetGameContext(int, int) {}
+	inline void NoteGameLoaded() {}
+	inline void NoteCoreUpdateBegin() {}
+	inline void NoteCoreUpdateEnd() {}
 	inline void SetModVersion(const char*) {}
 }
 

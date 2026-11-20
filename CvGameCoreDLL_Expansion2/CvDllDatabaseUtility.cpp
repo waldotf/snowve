@@ -237,6 +237,189 @@ const SnowvePatchFingerprint& GetSnowvePatchFingerprint()
 }
 
 
+//------------------------------------------------------------------------------
+// Snowve maps: copy this DLC folder's Maps\*.lua into Assets\Maps\Snowve\.
+//
+// The game lists map scripts only from Assets\Maps (and Documents' Maps) and from the MapDirectory of
+// Firaxis' own DLC packages (G&K's Assets\DLC\Expansion\Maps). Two ways of listing them from this
+// folder were tried and ignored by the game: <Gameplay><MapDirectory>Maps</MapDirectory> in
+// MPModsPack.Civ5Pkg, and MapScripts rows in an Override XML. So the DLL mirrors Maps\*.lua into
+// Assets\Maps\Snowve\, two folders up from its own (Assets\DLC\snowve): it copies a file that is
+// missing there or differs, and deletes a .lua there that Maps\ no longer has. Nothing else under
+// Assets\Maps is touched, and nothing at all if the DLL isn't in an Assets\DLC\<folder>.
+//
+// Called from DllMain, the earliest point the DLL runs. That is still after the map scan of the same
+// DLC activation ("Discover and Parse Base Game Map Scripts" in stopwatch.log comes before the DLL is
+// loaded in "Reload GameCore DLL"), so whenever this load copied or deleted a file, the map list the
+// game just built is out of date. The front end then reloads the DLC once to scan again
+// (SnowveRescanMapsIfStale, UI/MPGameDefaults.lua), seeing the change in the maps= part of
+// SNOWVE_PATCH_PARTS. What this did is logged to xml.log, and a failure is sent to Sentry once per run.
+//------------------------------------------------------------------------------
+namespace
+{
+std::string s_strSnowveMapSync;			// what SnowveSyncMapScripts did, for xml.log
+bool s_bSnowveMapSyncFailed = false;
+bool s_bSnowveMapSyncReported = false;
+
+std::wstring SnowveLower(const std::wstring& sz)
+{
+	std::wstring szOut(sz);
+	for(size_t i = 0; i < szOut.size(); ++i)
+		szOut[i] = (wchar_t)towlower(szOut[i]);
+	return szOut;
+}
+
+// Last path component of szPath (no trailing separator), lowercased; szParent gets the rest.
+std::wstring SnowveSplitLast(const std::wstring& szPath, std::wstring& szParent)
+{
+	const size_t iSep = szPath.find_last_of(L"\\/");
+	if(iSep == std::wstring::npos)
+	{
+		szParent.clear();
+		return SnowveLower(szPath);
+	}
+	szParent = szPath.substr(0, iSep);
+	return SnowveLower(szPath.substr(iSep + 1));
+}
+
+// Names of the .lua files directly in szDir (which ends in a separator).
+void SnowveListLuaFiles(const std::wstring& szDir, std::vector<std::wstring>& aNames)
+{
+	WIN32_FIND_DATAW kFind;
+	HANDLE hFind = FindFirstFileW((szDir + L"*.lua").c_str(), &kFind);
+	if(hFind == INVALID_HANDLE_VALUE)
+		return;
+	do
+	{
+		if(kFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+			continue;
+		const std::wstring szName(kFind.cFileName);
+		// "*.lua" also matches longer extensions through 8.3 short names (".luac")
+		if(szName.size() < 4 || SnowveLower(szName.substr(szName.size() - 4)) != L".lua")
+			continue;
+		aNames.push_back(szName);
+	}
+	while(FindNextFileW(hFind, &kFind));
+	FindClose(hFind);
+}
+
+bool SnowveReadFile(const std::wstring& szPath, std::vector<unsigned char>& aBytes)
+{
+	aBytes.clear();
+	HANDLE hFile = CreateFileW(szPath.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+	                           NULL, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, NULL);
+	if(hFile == INVALID_HANDLE_VALUE)
+		return false;
+	std::vector<unsigned char> aBuffer(1 << 16);
+	DWORD uiRead = 0;
+	bool bOk = true;
+	for(;;)
+	{
+		if(!ReadFile(hFile, &aBuffer[0], (DWORD)aBuffer.size(), &uiRead, NULL))
+		{
+			bOk = false;
+			break;
+		}
+		if(uiRead == 0)
+			break;
+		aBytes.insert(aBytes.end(), aBuffer.begin(), aBuffer.begin() + uiRead);
+	}
+	CloseHandle(hFile);
+	return bOk;
+}
+
+void SnowveNoteMapSyncError(std::string& strFirstError, const char* szWhat, const std::wstring& szName)
+{
+	s_bSnowveMapSyncFailed = true;
+	if(!strFirstError.empty())
+		return;
+	char szCode[32];
+	sprintf_s(szCode, " (error %lu)", GetLastError());
+	strFirstError = std::string(szWhat) + " " + SnowveToUtf8(szName) + szCode;
+}
+}
+
+void SnowveSyncMapScripts()
+{
+	s_strSnowveMapSync.clear();
+	s_bSnowveMapSyncFailed = false;
+
+	wchar_t szModule[MAX_PATH * 4];
+	const DWORD uiLen = GetModuleFileNameW((HMODULE)&__ImageBase, szModule, sizeof(szModule) / sizeof(szModule[0]));
+	if(uiLen == 0 || uiLen >= sizeof(szModule) / sizeof(szModule[0]))
+	{
+		s_strSnowveMapSync = "skipped: the DLL's own path is unavailable";
+		return;
+	}
+	// ...\Assets\DLC\<package>\CvGameCore_Expansion2.dll
+	std::wstring szPackage, szDlc, szAssets, szAbove;
+	SnowveSplitLast(std::wstring(szModule, uiLen), szPackage);
+	SnowveSplitLast(szPackage, szDlc);
+	const std::wstring szDlcName = SnowveSplitLast(szDlc, szAssets);
+	const std::wstring szAssetsName = SnowveSplitLast(szAssets, szAbove);
+	if(szDlcName != L"dlc" || szAssetsName != L"assets")
+	{
+		s_strSnowveMapSync = "skipped: the DLL is not in an Assets\\DLC folder";
+		return;
+	}
+
+	const std::wstring szSource = szPackage + L"\\Maps\\";
+	const std::wstring szTarget = szAssets + L"\\Maps\\Snowve\\";
+	std::vector<std::wstring> aSource;
+	SnowveListLuaFiles(szSource, aSource);
+	if(aSource.empty())
+	{
+		s_strSnowveMapSync = "skipped: no map scripts in the mod's Maps folder";
+		return;
+	}
+
+	int iCopied = 0, iSame = 0, iRemoved = 0;
+	std::string strFirstError;
+	if(!CreateDirectoryW(szTarget.c_str(), NULL) && GetLastError() != ERROR_ALREADY_EXISTS)
+	{
+		SnowveNoteMapSyncError(strFirstError, "creating", szTarget);
+	}
+	else
+	{
+		std::vector<std::wstring> aSourceLower;
+		std::vector<unsigned char> aFrom, aTo;
+		for(size_t i = 0; i < aSource.size(); ++i)
+		{
+			aSourceLower.push_back(SnowveLower(aSource[i]));
+			const std::wstring szFrom = szSource + aSource[i];
+			const std::wstring szTo = szTarget + aSource[i];
+			if(SnowveReadFile(szFrom, aFrom) && SnowveReadFile(szTo, aTo) && aFrom == aTo)
+			{
+				++iSame;
+				continue;
+			}
+			if(CopyFileW(szFrom.c_str(), szTo.c_str(), FALSE))
+				++iCopied;
+			else
+				SnowveNoteMapSyncError(strFirstError, "copying", aSource[i]);
+		}
+
+		std::vector<std::wstring> aTarget;
+		SnowveListLuaFiles(szTarget, aTarget);
+		for(size_t i = 0; i < aTarget.size(); ++i)
+		{
+			if(std::find(aSourceLower.begin(), aSourceLower.end(), SnowveLower(aTarget[i])) != aSourceLower.end())
+				continue;
+			if(DeleteFileW((szTarget + aTarget[i]).c_str()))
+				++iRemoved;
+			else
+				SnowveNoteMapSyncError(strFirstError, "deleting", aTarget[i]);
+		}
+	}
+
+	char szSummary[256];
+	sprintf_s(szSummary, "%d copied, %d unchanged, %d removed", iCopied, iSame, iRemoved);
+	s_strSnowveMapSync = SnowveToUtf8(szTarget) + ": " + szSummary;
+	if(!strFirstError.empty())
+		s_strSnowveMapSync += "; FAILED " + strFirstError;
+}
+
+
 //Just a quick utility function to save from writing lots of verbose code.
 void InsertGameDefine(Database::Results& kInsertDefine, const char* szValue, int iValue)
 {
@@ -485,6 +668,18 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 		else
 		{
 			LogMsg("Snowve patch fingerprint unavailable: the lobby patch check falls back to SNOWVE_VERSION");
+		}
+	}
+
+	// Snowve maps: what SnowveSyncMapScripts (run from DllMain) did with Maps\ this run.
+	if(!s_strSnowveMapSync.empty())
+	{
+		LogMsg("Snowve maps: %s", s_strSnowveMapSync.c_str());
+		if(s_bSnowveMapSyncFailed && !s_bSnowveMapSyncReported)
+		{
+			s_bSnowveMapSyncReported = true;
+			const std::string strMessage = "Snowve maps could not be copied to Assets\\Maps\\Snowve: " + s_strSnowveMapSync;
+			CvSentry::CaptureMessage("warning", strMessage.c_str());
 		}
 	}
 

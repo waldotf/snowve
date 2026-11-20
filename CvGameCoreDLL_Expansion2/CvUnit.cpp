@@ -60,6 +60,7 @@
 #endif
 
 #include "CvSentry.h"	// outside the !FINAL_RELEASE block above: the Mod build defines FINAL_RELEASE
+extern volatile unsigned int g_uiSnowveDeleteEpoch;	// CvLuaSupport.cpp
 
 // Come back to this
 #include "LintFree.h"
@@ -67,8 +68,21 @@
 namespace FSerialization
 {
 std::set<CvUnit*> unitsToCheck;
+
+// unitsToCheck is changed on the game core thread (unit constructor and destructor) and read from the
+// UI thread on every Lua unit call (CvUnit::IsLiveInstance via CvLuaUnit::GetInstance) and by the
+// EXE's sync checks. A std::set read while another thread inserts or erases can follow a freed node.
+// Same pattern as g_CitySyncLock in CvCity.cpp: initialised at static-init time, never deleted.
+CRITICAL_SECTION g_UnitSyncLock;
+struct UnitSyncLockInit
+{
+	UnitSyncLockInit() { InitializeCriticalSection(&g_UnitSyncLock); }
+};
+static UnitSyncLockInit s_kUnitSyncLockInit;
+
 void SyncUnits()
 {
+	EnterCriticalSection(&g_UnitSyncLock);
 	if(GC.getGame().isNetworkMultiPlayer())
 	{
 		PlayerTypes authoritativePlayer = GC.getGame().getActivePlayer();
@@ -95,12 +109,14 @@ void SyncUnits()
 			}
 		}
 	}
+	LeaveCriticalSection(&g_UnitSyncLock);
 }
 
 //	--------------------------------------------------------------------------------
 // clears ALL deltas for ALL units
 void ClearUnitDeltas()
 {
+	EnterCriticalSection(&g_UnitSyncLock);
 	std::set<CvUnit*>::iterator i;
 	for(i = unitsToCheck.begin(); i != unitsToCheck.end(); ++i)
 	{
@@ -112,12 +128,136 @@ void ClearUnitDeltas()
 			archive.clearDelta();
 		}
 	}
+	LeaveCriticalSection(&g_UnitSyncLock);
 }
 }
 
 bool s_dispatchingNetMessage = false;
 
 OBJECT_VALIDATE_DEFINITION(CvUnit)
+
+//	--------------------------------------------------------------------------------
+// Civ effects that used to be GameEvents.UnitSetXY listeners in UI/Civilizations (Swiss, Akkad, Turkey,
+// Bolivia). UnitSetXY fires on every tile step of every unit, and every listened hook drops the game
+// core lock, so with any of these civs in the game every step anywhere let the UI thread run in the
+// middle of setXY. Ported as written, including what each Lua listener checked; UnitSetXY is now in the
+// unlistened-hook table (CvLuaSupport.cpp).
+namespace
+{
+CvUnit* SnowveUnitAt(const CvPlot* pPlot, int iIndex)
+{
+	return pPlot ? pPlot->getUnitByIndex(iIndex) : NULL;
+}
+
+// Akkad and Turkey: while a Great General is within 2 tiles, combat units get the civ's General promotion.
+// bAkkad: Akkad skips sea units. Turkey's applies only to units with PROMOTION_FREE_UPGRADE_TURKISH (the
+// Turkish unique unit and its upgrades). turkey.lua tested that promotion on the General instead of the
+// nearby unit when the General moved, and its per-turn reset gave the aura to every combat unit, which
+// then never lost it on moving away; both now check the unit that gets the aura.
+void SnowveGeneralAuraOnMove(CvUnit& kUnit, PromotionTypes eAura, bool bAkkad)
+{
+	static const PromotionTypes eGreatGeneral = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_GREAT_GENERAL", true);
+	static const PromotionTypes eTurkishUpgrade = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_FREE_UPGRADE_TURKISH", true);
+	static const UnitClassTypes eGeneralClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL", true);
+	if(eAura == NO_PROMOTION || eGreatGeneral == NO_PROMOTION || eGeneralClass == NO_UNITCLASS)
+		return;
+
+	const PlayerTypes eOwner = kUnit.getOwner();
+	if(GET_PLAYER(eOwner).getUnitClassCount(eGeneralClass) <= 0)
+		return;
+	CvPlot* pCenter = kUnit.plot();
+	if(pCenter == NULL)
+		return;
+
+	const bool bTurkishUpgrade = (!bAkkad && eTurkishUpgrade != NO_PROMOTION && kUnit.isHasPromotion(eTurkishUpgrade));
+	const bool bIsGeneral = kUnit.isHasPromotion(eGreatGeneral);
+	const bool bUnitQualifies = bAkkad ? (kUnit.IsCombatUnit() && kUnit.getDomainType() != DOMAIN_SEA)
+	                                   : (kUnit.IsCombatUnit() && bTurkishUpgrade);
+	if(!bIsGeneral && !bUnitQualifies)
+		return;
+	if(!bIsGeneral)
+		kUnit.setHasPromotion(eAura, false);
+
+	for(int iDX = -2; iDX <= 2; iDX++)
+	{
+		for(int iDY = -2; iDY <= 2; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXYWithRangeCheck(pCenter->getX(), pCenter->getY(), iDX, iDY, 2);
+			if(pLoopPlot == NULL)
+				continue;
+			for(int iI = 0; iI < pLoopPlot->getNumUnits(); iI++)
+			{
+				CvUnit* pOther = SnowveUnitAt(pLoopPlot, iI);
+				if(pOther == NULL || pOther->getOwner() != eOwner)
+					continue;
+				if(bIsGeneral)
+				{
+					const bool bOtherQualifies = bAkkad ? (pOther->IsCombatUnit() && pOther->getDomainType() != DOMAIN_SEA)
+					                                    : (pOther->IsCombatUnit() && eTurkishUpgrade != NO_PROMOTION && pOther->isHasPromotion(eTurkishUpgrade));
+					if(bOtherQualifies)
+						pOther->setHasPromotion(eAura, true);
+				}
+				else if(pOther->isHasPromotion(eGreatGeneral))
+				{
+					kUnit.setHasPromotion(eAura, true);
+				}
+			}
+		}
+	}
+}
+
+void DoSnowveCivUnitMoveEffects(CvUnit& kUnit)
+{
+	// Swiss Mountaineer: active next to a Mountain. swiss.lua checked every unit with the promotion.
+	static const PromotionTypes eMountaineer = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_SWISS_MOUNTAINEER", true);
+	static const PromotionTypes eMountaineerActive = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_SWISS_MOUNTAINEER_ACTIVE", true);
+	if(eMountaineer != NO_PROMOTION && eMountaineerActive != NO_PROMOTION && kUnit.isHasPromotion(eMountaineer) && kUnit.plot() != NULL)
+	{
+		bool bNearMountain = false;
+		for(int iDir = 0; iDir < NUM_DIRECTION_TYPES && !bNearMountain; iDir++)
+		{
+			CvPlot* pAdjacent = plotDirection(kUnit.getX(), kUnit.getY(), (DirectionTypes)iDir);
+			if(pAdjacent != NULL && pAdjacent->isMountain())
+				bNearMountain = true;
+		}
+		kUnit.setHasPromotion(eMountaineerActive, bNearMountain);
+	}
+
+	// Akkad and Turkey Great General auras (akkad.lua, turkey.lua).
+	const char* szCivKey = GET_PLAYER(kUnit.getOwner()).getCivilizationTypeKey();
+	if(szCivKey != NULL && strcmp(szCivKey, "CIVILIZATION_LITE_AKKAD") == 0)
+	{
+		static const PromotionTypes eAkkadAura = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_LITE_AKKAD_CITY_BONUS", true);
+		SnowveGeneralAuraOnMove(kUnit, eAkkadAura, true);
+	}
+	else if(szCivKey != NULL && strcmp(szCivKey, "CIVILIZATION_UC_TURKEY") == 0)
+	{
+		static const PromotionTypes eTurkishAura = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_UNIT_TURKISH_GWI", true);
+		SnowveGeneralAuraOnMove(kUnit, eTurkishAura, false);
+	}
+
+	// Bolivia: when any unit of Bolivia moves (or a Colorado, whoever owns it), refresh the owner's
+	// Colorados' strength from excess Happiness. bolivia.lua ran JFD_BoliviaBelzu_PlayerDoTurn (which still
+	// runs each turn) on UnitSetXY for every unit, so a capture or other move that changed Happiness
+	// updated the Colorados before they fought. Base + 2 per 5 excess Happiness, rounded half up, or 40
+	// when that bonus is 0 or less.
+	static const UnitTypes eColorado = (UnitTypes)GC.getInfoTypeForString("UNIT_COLORADO", true);
+	if(eColorado != NO_UNIT && (kUnit.getUnitType() == eColorado ||
+	   (szCivKey != NULL && strcmp(szCivKey, "CIVILIZATION_LEU_BOLIVIA_BELZU") == 0)))
+	{
+		CvUnitEntry* pkColoradoInfo = GC.getUnitInfo(eColorado);
+		CvPlayer& kOwner = GET_PLAYER(kUnit.getOwner());
+		const int iBonus = (int)floor(kOwner.GetExcessHappiness() / 5.0 + 0.5);
+		const int iStrength = (iBonus > 0 && pkColoradoInfo != NULL) ? pkColoradoInfo->GetCombat() + iBonus * 2 : 40;
+		int iLoop = 0;
+		for(CvUnit* pLoopUnit = kOwner.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kOwner.nextUnit(&iLoop))
+		{
+			if(pLoopUnit->getUnitType() == eColorado)
+				pLoopUnit->SetBaseCombatStrength(iStrength);
+		}
+	}
+}
+}
 
 //	--------------------------------------------------------------------------------
 // Public Functions...
@@ -333,7 +473,9 @@ CvUnit::CvUnit() :
 {
 	initPromotions();
 	OBJECT_ALLOCATED
+	EnterCriticalSection(&FSerialization::g_UnitSyncLock);
 	FSerialization::unitsToCheck.insert(this);
+	LeaveCriticalSection(&FSerialization::g_UnitSyncLock);
 	reset(0, NO_UNIT, NO_PLAYER, true);
 }
 
@@ -343,14 +485,20 @@ bool CvUnit::IsLiveInstance(const CvUnit* pUnit)
 {
 	// unitsToCheck is filled by the constructor and emptied by the destructor, so it is exactly the set
 	// of live units.
-	return FSerialization::unitsToCheck.count(const_cast<CvUnit*>(pUnit)) != 0;
+	EnterCriticalSection(&FSerialization::g_UnitSyncLock);
+	const bool bLive = FSerialization::unitsToCheck.count(const_cast<CvUnit*>(pUnit)) != 0;
+	LeaveCriticalSection(&FSerialization::g_UnitSyncLock);
+	return bLive;
 }
 
 //	--------------------------------------------------------------------------------
 CvUnit::~CvUnit()
 {
+	++g_uiSnowveDeleteEpoch;
 	m_thisHandle.ignoreDestruction(true);
+	EnterCriticalSection(&FSerialization::g_UnitSyncLock);
 	FSerialization::unitsToCheck.erase(this);
+	LeaveCriticalSection(&FSerialization::g_UnitSyncLock);
 	if(!gDLL->GetDone() && GC.IsGraphicsInitialized())  // don't need to remove entity when the app is shutting down, or crash can occur
 	{
 		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(this));
@@ -1035,6 +1183,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iScenarioData = 0;
 
 	m_unitMoveLocs.clear();
+	m_bQuickMoveTeleportPending = false;
 
 	uninitInfos();
 
@@ -1311,6 +1460,29 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 	CvUnit* pLoopUnit;
 	CvPlot* pPlot;
 	CvString strBuffer;
+
+	// UAE (Al Qasimi): an enemy combat unit on the tile where a UAE Cargo Ship dies plunders 200 Gold.
+	// This was uae.lua's DetectPlunder on the CanSaveUnit hook. CallTestAll drops the game core lock, so
+	// that listener opened a window for the UI thread at the start of every unit death in the game.
+	// CanSaveUnit now has no listeners and is in the unlistened-hook table.
+	{
+		static const UnitClassTypes eCargoShipClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_CARGO_SHIP", true);
+		CvPlot* pkKillPlot = plot();
+		if(eCargoShipClass != NO_UNITCLASS && getUnitClassType() == eCargoShipClass && pkKillPlot != NULL &&
+		   strcmp(GET_PLAYER(getOwner()).getCivilizationTypeKey(), "CIVILIZATION_UAE") == 0)
+		{
+			const CvTeam& kUAETeam = GET_TEAM(getTeam());
+			for(int iI = 0; iI < pkKillPlot->getNumUnits(); iI++)
+			{
+				CvUnit* pkPlunderer = pkKillPlot->getUnitByIndex(iI);
+				if(pkPlunderer != NULL && pkPlunderer->GetCombatLimit() > 0 && kUAETeam.isAtWar(pkPlunderer->getTeam()))
+				{
+					GET_PLAYER(pkPlunderer->getOwner()).GetTreasury()->ChangeGold(200);
+					break;
+				}
+			}
+		}
+	}
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if(pkScriptSystem)
@@ -3085,6 +3257,7 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 			{
 				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the disembark is done at the proper location visually
 					PublishQueuedVisualizationMoves();
+				FlushQuickMoveTeleport();
 
 				disembark(pOldPlot);
 			}
@@ -3095,6 +3268,7 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 			{
 				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the embark is done at the proper location visually
 					PublishQueuedVisualizationMoves();
+				FlushQuickMoveTeleport();
 
 				embark(pOldPlot);
 				finishMoves();
@@ -5673,6 +5847,13 @@ void CvUnit::DoTerrainTurnDamage()
 		return;
 	}
 
+	// Units that fly over the tile take none: DOMAIN_HOVER in their Units row (Airship, helicopters).
+	// The unit info's domain, since getDomainType() turns a hovering unit into land or sea by the tile.
+	if(getUnitInfo().GetDomainType() == DOMAIN_HOVER)
+	{
+		return;
+	}
+
 	const TerrainTypes eTerrain = pPlot->getTerrainType();
 	if(eTerrain == NO_TERRAIN)
 	{
@@ -8193,8 +8374,8 @@ int CvUnit::getTradeInfluence(const CvPlot* pPlot) const
 	if (pPlot && canTrade(pPlot))
 	{
 		PlayerTypes eMinor = pPlot->getOwner();
-		CvAssertMsg(eMinor != NO_PLAYER, "Performing a trade mission and not in city state territory. This is bad. Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-		if (eMinor != NO_PLAYER)
+		// snowve: a mission in a teammate's land (Wealth of Nations) gives no Influence
+		if (eMinor != NO_PLAYER && GET_PLAYER(eMinor).isMinorCiv())
 		{
 			iInf = /*30*/ GC.getMINOR_FRIENDSHIP_FROM_TRADE_MISSION();
 			int iInfTimes100 = iInf * (100 + GetTradeMissionInfluenceModifier() + GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_TRADE_MISSION_INFLUENCE_MODIFIER));
@@ -8225,9 +8406,15 @@ bool CvUnit::canTrade(const CvPlot* pPlot, bool bTestVisible) const
 		if(pPlot->getOwner() == NO_PLAYER)
 			return false;
 
-		// Owned by a non-minor civ
+		// Owned by a non-minor civ: only a teammate's land, with a policy that allows it (snowve: Wealth of Nations)
 		if(!GET_PLAYER(pPlot->getOwner()).isMinorCiv())
-			return false;
+		{
+			if(pPlot->getOwner() == getOwner() || pPlot->getTeam() != getTeam())
+				return false;
+
+			if(GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_TEAMMATE_TRADE_MISSIONS) <= 0)
+				return false;
+		}
 
 		if(GET_TEAM(pPlot->getTeam()).isAtWar(getTeam()))
 		{
@@ -8255,12 +8442,24 @@ bool CvUnit::trade()
 	// Improve relations with the Minor
 	PlayerTypes eMinor = pPlot->getOwner();
 	CvAssertMsg(eMinor != NO_PLAYER, "Performing a trade mission and not in city state territory. This is bad. Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
+	// snowve: or a teammate's land (Wealth of Nations), which has no Influence to change
+	const bool bMinor = GET_PLAYER(eMinor).isMinorCiv();
 	int iFriendship = getTradeInfluence(pPlot);
-	GET_PLAYER(eMinor).GetMinorCivAI()->ChangeFriendshipWithMajor(getOwner(), iFriendship);
+	if(bMinor)
+	{
+		GET_PLAYER(eMinor).GetMinorCivAI()->ChangeFriendshipWithMajor(getOwner(), iFriendship);
+	}
 
 	if(getOwner() == GC.getGame().getActivePlayer())
 	{
-		DLLUI->AddUnitMessage(0, GetIDInfo(), getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_MERCHANT_RESULT", iTradeGold, iFriendship));
+		if(bMinor)
+		{
+			DLLUI->AddUnitMessage(0, GetIDInfo(), getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_MERCHANT_RESULT", iTradeGold, iFriendship));
+		}
+		else
+		{
+			DLLUI->AddUnitMessage(0, GetIDInfo(), getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SNOWVE_MERCHANT_RESULT_TEAMMATE", iTradeGold));
+		}
 	}
 
 	if(pPlot->isActiveVisible(false))
@@ -9413,11 +9612,11 @@ bool CvUnit::build(BuildTypes eBuild)
 
 		// wipe out all build progress also
 
-		bFinished = pPlot->changeBuildProgress(eBuild, workRate(false), getOwner());
+		bFinished = pPlot->changeBuildProgress(eBuild, workRate(false, eBuild), getOwner());
 
 	}
 
-	bFinished = pPlot->changeBuildProgress(eBuild, workRate(false), getOwner());
+	bFinished = pPlot->changeBuildProgress(eBuild, workRate(false, eBuild), getOwner());
 
 	finishMoves(); // needs to be at bottom because movesLeft() can affect workRate()...
 
@@ -10551,7 +10750,7 @@ BuildTypes CvUnit::getBuildType() const
 
 
 //	--------------------------------------------------------------------------------
-int CvUnit::workRate(bool bMax, BuildTypes /*eBuild*/) const
+int CvUnit::workRate(bool bMax, BuildTypes eBuild) const
 {
 	VALIDATE_OBJECT
 	int iRate;
@@ -10565,6 +10764,18 @@ int CvUnit::workRate(bool bMax, BuildTypes /*eBuild*/) const
 	}
 
 	iRate = m_pUnitInfo->GetWorkRate();
+
+	// Snowve: a repair takes the same time for every builder: no Worker speed bonus (policies, wonders, traits)
+	// and no faster unique Worker (Voortrekker, Gaucho, ...), so BUILD_REPAIR's Time 250 is always 2 turns.
+	// Several units working the tile together still add up.
+	if(eBuild != NO_BUILD)
+	{
+		CvBuildInfo* pkBuildInfo = GC.getBuildInfo(eBuild);
+		if(pkBuildInfo && pkBuildInfo->isRepair())
+		{
+			return std::min(iRate, 100);
+		}
+	}
 
 	CvPlayerAI& kPlayer = GET_PLAYER(getOwner());
 
@@ -14518,6 +14729,12 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 			{
 				QueueMoveForVisualization(pNewPlot);
 			}
+			else if(CvPreGame::quickMovement() && IsQuickMoveTeleportDeferrable())
+			{
+				// Snowve: during a mission, defer the teleport. CvUnitMission::ContinueMission flushes it
+				// once the unit stops, so the engine and the Lua UI get one teleport per move, not one per tile.
+				m_bQuickMoveTeleportPending = true;
+			}
 			else
 			{
 				SetPosition(pNewPlot);
@@ -14712,6 +14929,8 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 	{
 		GET_PLAYER(getOwner()).DoUpdateHappiness();
 	}
+
+	DoSnowveCivUnitMoveEffects(*this);
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if(pkScriptSystem)
@@ -17649,6 +17868,12 @@ void CvUnit::setInfoBarDirty(bool bNewValue)
 {
 	VALIDATE_OBJECT
 
+	// The unit panel only shows the local player's selection. Without this check every step,
+	// heal or damage of any player's unit rebuilt the panel on every PC, which in MP means
+	// once per frame for as long as anyone else is moving units. UI only, nothing synced.
+	if(bNewValue && getOwner() != GC.getGame().getActivePlayer() && !IsSelected())
+		return;
+
 	DLLUI->setDirty(UnitInfo_DIRTY_BIT, bNewValue);
 }
 
@@ -19816,6 +20041,41 @@ void CvUnit::SetPosition(CvPlot* pkPlot)
 	gDLL->GameplayUnitTeleported(pDllUnit.get(), pDllPlot.get());
 
 	m_unitMoveLocs.clear();
+	m_bQuickMoveTeleportPending = false;
+}
+
+//	--------------------------------------------------------------------------------
+/// Snowve: true while CvUnitMission::ContinueMission is walking this unit along a move path
+bool CvUnit::IsQuickMoveTeleportDeferrable()
+{
+	if((m_iFlags & UNITFLAG_EVALUATING_MISSION) == 0)
+		return false;
+
+	const MissionData* pkMissionData = GetHeadMissionData();
+	if(pkMissionData == NULL)
+		return false;
+
+	const MissionTypes eMission = pkMissionData->eMissionType;
+	return eMission == CvTypes::getMISSION_MOVE_TO() ||
+	       eMission == CvTypes::getMISSION_ROUTE_TO() ||
+	       eMission == CvTypes::getMISSION_MOVE_TO_UNIT() ||
+	       eMission == CvTypes::getMISSION_EMBARK() ||
+	       eMission == CvTypes::getMISSION_DISEMBARK();
+}
+
+//	--------------------------------------------------------------------------------
+void CvUnit::FlushQuickMoveTeleport()
+{
+	VALIDATE_OBJECT
+	if(m_bQuickMoveTeleportPending)
+	{
+		m_bQuickMoveTeleportPending = false;
+		CvPlot* pkPlot = plot();
+		if(pkPlot && GC.IsGraphicsInitialized())
+		{
+			SetPosition(pkPlot);
+		}
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -20297,6 +20557,7 @@ bool CvUnit::UpdatePathCache(CvPlot* pDestPlot, int iFlags)
 bool CvUnit::UnitAttack(int iX, int iY, int iFlags, int iSteps)
 {
 	VALIDATE_OBJECT
+	FlushQuickMoveTeleport();
 	CvMap& kMap = GC.getMap();
 	CvPlot* pDestPlot = kMap.plot(iX, iY);
 

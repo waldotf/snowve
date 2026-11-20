@@ -23,21 +23,22 @@
 -- whatever the camera tilt. The dots keep their screen size (Scaling="False"), so zoomed far in the line can show
 -- small gaps. Texture: UI/Art/SnowveArrowDot.dds (white disc at 0,0 for the colored dot, dark disc at 32,0).
 --
--- The marks are no game state: they travel as team chat lines that end in a {SKP...} code, which every client of the
--- team reads here. So they cannot cause a desync, and players of other teams never receive them. Codes:
---   {SKP+x,y,t}                  the sender set the mark on x,y to target player t ({SKP+x,y}: t = the sender)
---   {SKP-x,y}                    the sender removed the mark on x,y
---   {SKP?}                       the sender (re)joined a running game and asks for the marks
---   {SKP=x,y,s,t;x,y,s,t;...}    answer to {SKP?}: the marks the sender knows, s = setter, t = target
---                                (an entry x,y,s means t = s)
---   {SKP*p}                      the sender cleared every mark and arrow that player p set (the panel's Clear button)
---   {SKP>x1,y1,x2,y2}            the sender drew an arrow from x1,y1 to x2,y2
---   {SKP<x1,y1,x2,y2}            the sender removed the arrow from x1,y1 to x2,y2
---   {SKP#x1,y1,x2,y2,s;...}      answer to {SKP?} for arrows, s = the player who drew it
--- The chat panel does not show these lines and does not ding for them: UI/DiploCorner.lua (a copy of the BNW
--- file) skips any line with a {SKP code. A mark goes away by itself when a player of the
--- team founds a city within 2 tiles of it. Marks are not saved: after loading a game they are gone, and a player who
--- rejoins gets them back from the teammates.
+-- The marks and arrows are game state, saved with the game: every change goes out as Network.SendGiftUnit( -1, code )
+-- (SendChange) and CvGame::DoSettlePlanMessage applies it on every client, in the same order, so every client keeps every
+-- team's marks and the host's save has them all. Lua only gets its own team's (Game.GetSettlePlanMarks and
+-- GetSettlePlanArrows), so other teams never see them. code = payload * 8 + op, a plot as its index (y * width + x):
+--   0 set the mark on plot to target t          payload = plot + t * 16384
+--   1 remove the mark on plot                   payload = plot
+--   2 clear every mark and arrow player p set   payload = p (the panel's Clear button)
+--   3 draw an arrow from plot a to plot b       payload = a + b * 16384
+--   4 remove the arrow from a to b              payload = a + b * 16384
+-- The DLL enforces the same limits (40 marks, 4 arrows, 6 tiles) and that targets are teammates. Your own presses
+-- show at once; the screen is then redrawn from the game whenever its marks change (SyncFromGame, on
+-- SerialEventGameDataDirty with Game.GetSettlePlanVersion), but only once every change this machine sent has come back
+-- (Game.GetSettlePlanMessagesFrom), so a quick run of presses doesn't flicker. A team's marks within 2 tiles of a city
+-- it founds or takes go away (CvGame::ClearSettlePlanMarksNear, from CvCity::init). A player who rejoins gets them
+-- with the game. Up to 9.2.x they were team chat lines ending in a {SKP...} code and were lost on reload;
+-- UI/DiploCorner.lua still hides any chat line with {SKP in it.
 --
 -- Player Indicators panel (top left of the screen): a header row with an icon over each count column, then one row per
 -- player of the team with their civ symbol, name, the number of city spot marks and of arrows they set, a Clear
@@ -73,9 +74,6 @@
 -------------------------------------------------
 include( "IconSupport" );
 
-local CODE_PATTERN = "{SKP([%+%-%?=%*<>#])([%d,;]*)}";
-local MAX_CODE_LENGTH = 200;
-local CITY_CLEAR_DISTANCE = 2;
 
 -- The Player Indicator key (see the header); iMarkKey = nil when the player left it unbound
 local iMarkKey = Keys.G;
@@ -157,10 +155,27 @@ local function GetNextTarget( tMark )
 	return nil;
 end
 
-local function SendCode( sTextKey, sCode )
-	if Game.IsNetworkMultiPlayer() and Teams[ Game.GetActiveTeam() ]:GetNumMembers() > 1 then
-		Network.SendChat( Locale.ConvertTextKey( sTextKey ) .. " " .. sCode, Game.GetActiveTeam(), -1 );
+-- Changes go to the game (see the top of the file); kept in step with CvGame.cpp's SETTLE_PLAN_* values. A DLL from
+-- before this has no Game.GetSettlePlanVersion and would take the message for a real unit gift, so nothing is sent then.
+local OP_SET, OP_REMOVE, OP_CLEAR, OP_ARROW_ADD, OP_ARROW_REMOVE = 0, 1, 2, 3, 4;
+local PLOT_SPAN = 16384;
+local SYNC_WAIT_SECONDS = 5;	-- redraw anyway if our own changes haven't all come back by then
+local iSentCount = 0;		-- changes this machine sent for the active player since it loaded
+local fLastSent = 0;		-- os.clock() of the last one
+
+local function PlotIndex( iX, iY )
+	local iWidth = Map.GetGridSize();
+	return iY * iWidth + iX;
+end
+
+local function SendChange( iOp, iPayload )
+	-- A plot index has to fit in PLOT_SPAN (a Huge map has 10240 plots); on a bigger map marks stay on this screen
+	if Game.GetSettlePlanVersion == nil or Map.GetNumPlots() > PLOT_SPAN then
+		return;
 	end
+	Network.SendGiftUnit( -1, iPayload * 8 + iOp );
+	iSentCount = iSentCount + 1;
+	fLastSent = os.clock();
 end
 
 local function HighlightMark( tMark, bOn )
@@ -193,6 +208,17 @@ local function CountMarks( iPlayer )
 	local iCount = 0;
 	for _, tMark in pairs( tMarks ) do
 		if tMark.Setter == iPlayer then
+			iCount = iCount + 1;
+		end
+	end
+	return iCount;
+end
+
+-- City spots marked for iPlayer (the mark's target, the big civ symbol), whoever set them
+local function CountMarksFor( iPlayer )
+	local iCount = 0;
+	for _, tMark in pairs( tMarks ) do
+		if tMark.Target == iPlayer then
 			iCount = iCount + 1;
 		end
 	end
@@ -450,7 +476,7 @@ local function ClearIndicatorsOf( iSetter, bSend )
 	ClearMarksOf( iSetter );
 	ClearArrowsOf( iSetter );
 	if bSend then
-		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_CLEAR", "{SKP*" .. iSetter .. "}" );
+		SendChange( OP_CLEAR, iSetter );
 	end
 end
 
@@ -505,8 +531,8 @@ local function MovePanelUp()
 	end
 end
 
--- You, then the living teammates (the G cycle order), then anyone else who still has marks or arrows, e.g. a teammate
--- who died.
+-- You, then the living teammates (the G cycle order), then anyone else who still has marks or arrows, or city spots
+-- marked for them, e.g. a teammate who died.
 local function GetPanelPlayers()
 	local tPlayers = GetCycleOrder();
 	local tListed = {};
@@ -516,9 +542,11 @@ local function GetPanelPlayers()
 	local tOthers = {};
 	for _, tList in ipairs( { tMarks, tArrows } ) do
 		for _, tItem in pairs( tList ) do
-			if not tListed[ tItem.Setter ] then
-				tListed[ tItem.Setter ] = true;
-				table.insert( tOthers, tItem.Setter );
+			for _, iPlayer in ipairs( { tItem.Setter, tItem.Target } ) do
+				if not tListed[ iPlayer ] then
+					tListed[ iPlayer ] = true;
+					table.insert( tOthers, iPlayer );
+				end
 			end
 		end
 	end
@@ -565,6 +593,7 @@ RefreshPanel = function()
 			tRow.Name:SetText( sName );
 		end
 		tRow.SpotCount:SetText( tostring( iSpots ) );
+		tRow.ForCount:SetText( tostring( CountMarksFor( iPlayer ) ) );
 		tRow.ArrowCount:SetText( tostring( iArrows ) );
 		tRow.ClearButton:SetDisabled( iSpots + iArrows == 0 );
 		tRow.ClearX:SetColor( iSpots + iArrows == 0 and EYE_HIDDEN_COLOR or EYE_SHOWN_COLOR );
@@ -602,14 +631,14 @@ local function CycleMark( pPlot )
 	end
 	if iNextTarget == nil then
 		HideMark( iX, iY );
-		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_REMOVE", "{SKP-" .. sKey .. "}" );
+		SendChange( OP_REMOVE, PlotIndex( iX, iY ) );
 	elseif tMark == nil and CountMarks( iActive ) >= MAX_OWN_MARKS then
 		-- This press would add a mark to the ones you set
 		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_LIMIT", MAX_OWN_MARKS, sMarkKeyText ) );
 	else
 		ShowMark( iX, iY, iActive, iNextTarget );
 		tMarks[ sKey ].ActiveUntil = os.clock() + ACTIVE_SECONDS;
-		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ADD", "{SKP+" .. sKey .. "," .. iNextTarget .. "}" );
+		SendChange( OP_SET, PlotIndex( iX, iY ) + iNextTarget * PLOT_SPAN );
 	end
 end
 
@@ -622,13 +651,14 @@ local function TapTile( pPlot )
 		return;
 	end
 	for _, sKey in ipairs( tKeys ) do
+		local tArrow = tArrows[ sKey ];
+		SendChange( OP_ARROW_REMOVE, PlotIndex( tArrow.X1, tArrow.Y1 ) + PlotIndex( tArrow.X2, tArrow.Y2 ) * PLOT_SPAN );
 		HideArrow( sKey );
-		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_REMOVE", "{SKP<" .. sKey .. "}" );
 	end
 	local sKey = GetKey( iX, iY );
 	if tMarks[ sKey ] ~= nil then
 		HideMark( iX, iY );
-		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_REMOVE", "{SKP-" .. sKey .. "}" );
+		SendChange( OP_REMOVE, PlotIndex( iX, iY ) );
 	end
 end
 
@@ -647,126 +677,81 @@ local function DrawArrow( pStart, pEnd )
 		return;
 	end
 	ShowArrow( iX1, iY1, iX2, iY2, iActive );
-	SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_ADD", "{SKP>" .. sKey .. "}" );
+	SendChange( OP_ARROW_ADD, PlotIndex( iX1, iY1 ) + PlotIndex( iX2, iY2 ) * PLOT_SPAN );
 end
 
--- Answer to {SKP?}, split into several lines if there are many marks.
-local function SendAllMarks()
-	local sData = "";
-	for _, tMark in pairs( tMarks ) do
-		local sEntry = tMark.X .. "," .. tMark.Y .. "," .. tMark.Setter .. "," .. tMark.Target;
-		if sData ~= "" and #sData + #sEntry + 7 > MAX_CODE_LENGTH then
-			SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_SYNC", "{SKP=" .. sData .. "}" );
-			sData = "";
+-- Redraw from the game's marks and arrows (see the top of the file). Marks keep their entries (and ActiveUntil) when
+-- only their setter or target changes.
+local iSeenVersion = -1;
+local function SyncFromGame()
+	if Game.GetSettlePlanVersion == nil then
+		return;
+	end
+	local iVersion = Game.GetSettlePlanVersion();
+	if iVersion == iSeenVersion then
+		return;
+	end
+	local iApplied = Game.GetSettlePlanMessagesFrom( Game.GetActivePlayer() );
+	if iApplied < iSentCount then
+		if os.clock() - fLastSent < SYNC_WAIT_SECONDS then
+			return;
 		end
-		if sData == "" then
-			sData = sEntry;
-		else
-			sData = sData .. ";" .. sEntry;
+		iSentCount = iApplied;
+	end
+	iSeenVersion = iVersion;
+
+	local tWantedMarks = {};
+	for _, tEntry in ipairs( Game.GetSettlePlanMarks() ) do
+		tWantedMarks[ GetKey( tEntry.X, tEntry.Y ) ] = tEntry;
+	end
+	local tGoneMarks = {};
+	for sKey, tMark in pairs( tMarks ) do
+		if tWantedMarks[ sKey ] == nil then
+			table.insert( tGoneMarks, tMark );
 		end
 	end
-	if sData ~= "" then
-		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_SYNC", "{SKP=" .. sData .. "}" );
+	for _, tMark in ipairs( tGoneMarks ) do
+		HideMark( tMark.X, tMark.Y );
 	end
-	sData = "";
+	for sKey, tEntry in pairs( tWantedMarks ) do
+		local tMark = tMarks[ sKey ];
+		if tMark == nil or tMark.Setter ~= tEntry.Setter or tMark.Target ~= tEntry.Target then
+			ShowMark( tEntry.X, tEntry.Y, tEntry.Setter, tEntry.Target );
+		end
+	end
+
+	local tWantedArrows = {};
+	for _, tEntry in ipairs( Game.GetSettlePlanArrows() ) do
+		tWantedArrows[ GetArrowKey( tEntry.X1, tEntry.Y1, tEntry.X2, tEntry.Y2 ) ] = tEntry;
+	end
+	local tGoneArrows = {};
 	for sKey, tArrow in pairs( tArrows ) do
-		local sEntry = sKey .. "," .. tArrow.Setter;
-		if sData ~= "" and #sData + #sEntry + 7 > MAX_CODE_LENGTH then
-			SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_SYNC", "{SKP#" .. sData .. "}" );
-			sData = "";
-		end
-		if sData == "" then
-			sData = sEntry;
-		else
-			sData = sData .. ";" .. sEntry;
+		local tEntry = tWantedArrows[ sKey ];
+		if tEntry == nil or tEntry.Setter ~= tArrow.Setter then
+			table.insert( tGoneArrows, sKey );
 		end
 	end
-	if sData ~= "" then
-		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ARROW_SYNC", "{SKP#" .. sData .. "}" );
+	for _, sKey in ipairs( tGoneArrows ) do
+		HideArrow( sKey );
+	end
+	for _, tEntry in pairs( tWantedArrows ) do
+		ShowArrow( tEntry.X1, tEntry.Y1, tEntry.X2, tEntry.Y2, tEntry.Setter );
 	end
 end
+-- The DLL marks game data dirty on every change; SerialEventGameDataDirty fires often, and SyncFromGame returns at once
+-- when nothing changed.
+Events.SerialEventGameDataDirty.Add( SyncFromGame );
 
-local function OnChat( iFromPlayer, iToPlayer, sText, eTargetType )
-	-- The sender already changed its own marks; skip its echo.
-	if iFromPlayer == Game.GetActivePlayer() or not IsTeammate( iFromPlayer ) or sText == nil then
-		return;
-	end
-	local sType, sData = string.match( sText, CODE_PATTERN );
-	if sType == "+" then
-		local sX, sY, sTarget = string.match( sData, "^(%d+),(%d+),?(%d*)$" );
-		local iX, iY, iTarget = tonumber( sX ), tonumber( sY ), tonumber( sTarget ) or iFromPlayer;
-		if iX ~= nil and Map.GetPlot( iX, iY ) ~= nil and IsTeammate( iTarget ) then
-			ShowMark( iX, iY, iFromPlayer, iTarget );
-		end
-	elseif sType == "-" then
-		local sX, sY = string.match( sData, "^(%d+),(%d+)$" );
-		local iX, iY = tonumber( sX ), tonumber( sY );
-		if iX ~= nil and Map.GetPlot( iX, iY ) ~= nil then
-			HideMark( iX, iY );
-		end
-	elseif sType == "?" then
-		SendAllMarks();
-	elseif sType == "=" then
-		for sEntry in string.gmatch( sData, "[^;]+" ) do
-			local sX, sY, sSetter, sTarget = string.match( sEntry, "^(%d+),(%d+),(%d+),?(%d*)$" );
-			local iX, iY, iSetter = tonumber( sX ), tonumber( sY ), tonumber( sSetter );
-			local iTarget = tonumber( sTarget ) or iSetter;
-			if iX ~= nil and Map.GetPlot( iX, iY ) ~= nil and IsTeammate( iSetter ) and IsTeammate( iTarget )
-					and tMarks[ GetKey( iX, iY ) ] == nil then
-				ShowMark( iX, iY, iSetter, iTarget );
-			end
-		end
-	elseif sType == "*" then
-		local iSetter = tonumber( string.match( sData, "^(%d+)$" ) );
-		if iSetter ~= nil then
-			ClearIndicatorsOf( iSetter, false );
-		end
-	elseif sType == ">" or sType == "<" then
-		local sX1, sY1, sX2, sY2 = string.match( sData, "^(%d+),(%d+),(%d+),(%d+)$" );
-		local iX1, iY1, iX2, iY2 = tonumber( sX1 ), tonumber( sY1 ), tonumber( sX2 ), tonumber( sY2 );
-		if iX1 ~= nil and Map.GetPlot( iX1, iY1 ) ~= nil and Map.GetPlot( iX2, iY2 ) ~= nil then
-			if sType == ">" then
-				ShowArrow( iX1, iY1, iX2, iY2, iFromPlayer );
-			else
-				HideArrow( GetArrowKey( iX1, iY1, iX2, iY2 ) );
-			end
-		end
-	elseif sType == "#" then
-		for sEntry in string.gmatch( sData, "[^;]+" ) do
-			local sX1, sY1, sX2, sY2, sSetter = string.match( sEntry, "^(%d+),(%d+),(%d+),(%d+),(%d+)$" );
-			local iX1, iY1, iX2, iY2 = tonumber( sX1 ), tonumber( sY1 ), tonumber( sX2 ), tonumber( sY2 );
-			local iSetter = tonumber( sSetter );
-			if iX1 ~= nil and Map.GetPlot( iX1, iY1 ) ~= nil and Map.GetPlot( iX2, iY2 ) ~= nil and IsTeammate( iSetter ) then
-				ShowArrow( iX1, iY1, iX2, iY2, iSetter );
-			end
-		end
-	end
-end
-Events.GameMessageChat.Add( OnChat );
+-- Hot seat: another player's turn, maybe of another team
+Events.GameplaySetActivePlayer.Add( function()
+	iSentCount = Game.GetSettlePlanMessagesFrom ~= nil and Game.GetSettlePlanMessagesFrom( Game.GetActivePlayer() ) or 0;
+	iSeenVersion = -1;
+	SyncFromGame();
+end );
 
-local function OnCityCreated( vHexPos, iPlayer, iCityID )
-	if not IsTeammate( iPlayer ) then
-		return;
-	end
-	local pCity = Players[ iPlayer ]:GetCityByID( iCityID );
-	if pCity == nil then
-		return;
-	end
-	local iCityX, iCityY = pCity:GetX(), pCity:GetY();
-	for _, tMark in pairs( tMarks ) do
-		if Map.PlotDistance( iCityX, iCityY, tMark.X, tMark.Y ) <= CITY_CLEAR_DISTANCE then
-			HideMark( tMark.X, tMark.Y );
-		end
-	end
-end
-Events.SerialEventCityCreated.Add( OnCityCreated );
-
--- A player who rejoins (or loads a running game) asks the teammates for their marks.
 local function OnGameInitComplete()
 	MovePanelUp();
-	if Game.GetElapsedGameTurns() > 0 then
-		SendCode( "TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_REQUEST", "{SKP?}" );
-	end
+	SyncFromGame();
 end
 Events.SequenceGameInitComplete.Add( OnGameInitComplete );
 
@@ -814,6 +799,7 @@ ContextPtr:SetInputHandler( InputHandler );
 -- Texts that name the Player Indicator key: the panel's column icons and every mark's tooltip
 local function RefreshKeyTexts()
 	Controls.SpotsHeaderIcon:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SPOTS_TT", sMarkKeyText ) );
+	Controls.ForHeaderIcon:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_FOR_TT", sMarkKeyText ) );
 	Controls.ArrowsHeaderIcon:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_ARROWS_TT", sMarkKeyText ) );
 	for _, tMark in pairs( tMarks ) do
 		ShowMark( tMark.X, tMark.Y, tMark.Setter, tMark.Target );
@@ -864,4 +850,5 @@ ContextPtr:SetUpdate( function()
 end );
 RefreshPanel();
 RefreshKeyTexts();
+SyncFromGame();
 LuaEvents.SnowveHotkeysRequestCustom();

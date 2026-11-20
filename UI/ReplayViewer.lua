@@ -1304,7 +1304,9 @@ local RELIGION_COMPARE_SHOW_COSINE = false;
 local g_ReligionYields = {
 	{ DataSet = "REPLAYDATASET_RELIGION_HAPPINESS",  Name = "Happiness [ICON_HAPPINESS_1]",  Rate = 2 },
 	{ DataSet = "REPLAYDATASET_RELIGION_FOOD",       Name = "Food [ICON_FOOD]",       Rate = 1 },
-	{ DataSet = "REPLAYDATASET_RELIGION_PRODUCTION", Name = "Production [ICON_PRODUCTION]", Rate = 1 },
+	{ DataSet = "REPLAYDATASET_RELIGION_PRODUCTION", Name = "Production [ICON_PRODUCTION] (Unmodified)", Rate = 1,
+	  -- Also offered with every modifier (policies, buildings, what the city is building), as a single yield only
+	  Modified = { DataSet = "REPLAYDATASET_RELIGION_PRODUCTION_MODIFIED", Name = "Production [ICON_PRODUCTION] (Modified)" } },
 	{ DataSet = "REPLAYDATASET_RELIGION_CULTURE",    Name = "Culture [ICON_CULTURE]",    Rate = 1/2 },
 	{ DataSet = "REPLAYDATASET_RELIGION_GOLD",       Name = "Gold [ICON_GOLD]",       Rate = 1/3 },
 	{ DataSet = "REPLAYDATASET_RELIGION_FAITH",      Name = "Faith [ICON_PEACE]",      Rate = 1/4 },
@@ -1318,6 +1320,10 @@ local g_ReligionYieldChoices = {
 };
 for i, yield in ipairs(g_ReligionYields) do
 	table.insert(g_ReligionYieldChoices, { Name = yield.Name, Single = i });
+	if(yield.Modified ~= nil) then
+		-- DataSet: read that dataset directly instead of the yield vector
+		table.insert(g_ReligionYieldChoices, { Name = yield.Modified.Name, Single = i, DataSet = yield.Modified.DataSet });
+	end
 end
 
 local g_ReligionYieldChoice = 1;
@@ -1489,6 +1495,19 @@ local function ComputeReligionComparison()
 		return sum;
 	end
 
+	-- Sum of one dataset over the members (divided by 100), or nil if none has data
+	local function LineDataSetValue(members, turn, dataSet)
+		local sum = nil;
+		for _, i in ipairs(members) do
+			local scores = playerInfos[i].Scores[turn];
+			local x = scores and scores[dataSet .. RELIGION_COMPARE_DATASETS[g_ReligionCompareDataSet]];
+			if(x ~= nil) then
+				sum = (sum or 0) + x / 100;
+			end
+		end
+		return sum;
+	end
+
 	if(refMembers ~= nil) then
 		-- Team vs Team, set above
 	elseif(ref ~= nil and ref.Team ~= nil) then
@@ -1500,7 +1519,12 @@ local function ComputeReligionComparison()
 	for _, line in ipairs(lines) do
 		local isReference = (ref ~= nil) and ((ref.Team ~= nil and line.Team == ref.Team) or (ref.Player ~= nil and line.Owner == ref.Player));
 		for turn, turnScores in pairs(playerInfos[line.Owner].Scores) do
-			local v = LineVector(line.Members, turn);
+			local v = nil;
+			if(choice.DataSet ~= nil) then
+				turnScores[RELIGION_COMPARE_SCORE] = LineDataSetValue(line.Members, turn, choice.DataSet);
+			else
+				v = LineVector(line.Members, turn);
+			end
 			if(v ~= nil) then
 				if(choice.Single ~= nil) then
 					turnScores[RELIGION_COMPARE_SCORE] = v[choice.Single] / g_ReligionYields[choice.Single].Rate;

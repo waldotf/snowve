@@ -3,7 +3,7 @@
 #
 # Bumps every release version string, commits the bump as "<version>" and creates the
 # "<version>" tag (the same convention as the existing 8.0.0 / 8.1.0 releases):
-#   - Override/CIV5Units.xml:        the SNOWVE_VERSION define (reported to Sentry)
+#   - Override/GlobalDefines.xml:    the SNOWVE_VERSION define (reported to Sentry)
 #   - Override/CIV5Units_Mongol.xml: every "[COLOR_POSITIVE_TEXT]Snowve X.Y.Z[ENDCOLOR]" label
 # Only these two files are committed; anything else in the working tree is left alone.
 # Nothing is pushed - the push command is printed at the end.
@@ -20,7 +20,7 @@ cd "$(git rev-parse --show-toplevel)"
 # Linux checkout/mount of the same tree (see CLAUDE.md).
 GIT=(git -c core.autocrlf=true)
 
-UNITS=Override/CIV5Units.xml
+UNITS=Override/GlobalDefines.xml   # the Defines table
 MONGOL=Override/CIV5Units_Mongol.xml
 for f in "$UNITS" "$MONGOL"; do [ -f "$f" ] || die "$f not found"; done
 

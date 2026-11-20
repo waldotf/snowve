@@ -6,8 +6,13 @@
      panel, the chat and all popups. Loaded from InGame.lua with LoadNewContext it was the last child of InGame
      and drew over everything. And the SnowvePanels container right after WorldView, which SnowveSettlePlans
      moves its Player Indicators panel into so that panel draws over WorldView's panels and under the popups.
-     Also SnowveTurnResetLock after BulkUI: the Reset Turn lock screen, over everything while a reset is confirmed. -->
+     Also SnowveTurnResetLock after BulkUI: the Reset Turn lock screen, over everything while a reset is confirmed,
+     and SnowveReload after it: the host's Reload from Autosave confirmation and everyone's leaving screen,
+     and SnowveChumpCheck after that: the question before founding a city off your team's city spot marks.
+     And SnowveCivColors first of all: it sets this player's High Contrast Civ Colors before any other context loads,
+     because EUI's contexts read the civ colors once when they load. -->
 <Context Name="InGame">
+	<LuaContext FileName="SnowveCivColors" ID="SnowveCivColors" Hidden="1"/>
 	<LuaContext FileName="Assets/UI/Civilopedia/CivilopediaScreen" ID="CivilopediaScreen" Hidden="True"/>
 	<Container Size="F,F" ID="BulkUI">
 		<Container ID="WorldViewControls">
@@ -99,6 +104,10 @@
 	</Container>
 	<!-- Snowve: "<Player> is resetting their turn", over every panel while a Reset Turn is confirmed -->
 	<LuaContext FileName="SnowveTurnResetLock" ID="SnowveTurnResetLock" Hidden="1"/>
+	<!-- Snowve: Reload from Autosave (the host's button in the map options panel), over every panel -->
+	<LuaContext FileName="SnowveReload" ID="SnowveReload" Hidden="1"/>
+	<!-- Snowve: Chump Check, asks before founding a city off your team's city spot marks (map options panel) -->
+	<LuaContext FileName="SnowveChumpCheck" ID="SnowveChumpCheck" Hidden="1"/>
 	<LuaContext FileName="Assets/UI/InGame/DebugMenu" ID="DebugMenu" Hidden="True"/>
 	<LuaContext FileName="Assets/UI/InGame/NetworkDebug" ID="NetworkDebug" Hidden="1"/>
 	<Label ID="FPSText" String="FPS" Anchor="C,B" Offset="0,60" Hidden="True"/>

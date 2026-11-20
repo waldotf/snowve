@@ -1,0 +1,116 @@
+Maps
+====
+
+Map scripts that ship with Snowve. The game lists map scripts only from
+`Assets/Maps` (and Documents' `Maps`) and from Firaxis' own DLC packages, so the
+DLL copies every `.lua` here into `Assets/Maps/Snowve/` when it loads
+(`SnowveSyncMapScripts` in `CvDllDatabaseUtility.cpp`, called from `DllMain`). It
+copies a file that is missing there or differs, deletes a `.lua` there that this
+folder no longer has, and touches nothing else. `xml.log` gets a line like
+`Snowve maps: ...\Assets\Maps\Snowve\: 3 copied, 7 unchanged, 0 removed`, and a
+failed copy is also sent to Sentry. Edit the maps here, never in
+`Assets/Maps/Snowve/`: the next launch overwrites that folder.
+
+Each DLC activation parses map scripts before it loads the DLL (seen in
+`stopwatch.log`: "Discover and Parse Base Game Map Scripts", then "Reload GameCore
+DLL"), so when the copy changed anything (a fresh install, an update that
+changed, added or removed a map, or a deleted `Assets/Maps/Snowve/`) the map list
+is out of date. The front end then reloads the DLC once, which parses map scripts
+again (`SnowveRescanMapsIfStale` in `UI/MPGameDefaults.lua`; `Lua.log` says when
+it does): when the `maps=` part of `SNOWVE_PATCH_PARTS` (the DLL's hash of this
+folder) differs from the one the list was last updated for, or when Weevee Map
+(Standard) isn't listed. At most once per game launch, told apart by
+`os.time() - os.clock()` (when the game started). It runs before the license screen, and the
+game's "Configuring Game Data" popup says "Updating Snowve's maps" meanwhile.
+(The game's own startup activation comes earlier still, before the front end.)
+A reload only happens when the set of active DLC changes, so it turns one
+optional DLC the player has off and on again (never Gods and Kings or Brave New
+World): two reloads, about 5 seconds each whichever DLC it is. A player with no
+other DLC sees the maps from the next launch.
+
+The map scan also runs the helpers on their own; `SnowveWeeveeHoiW.lua` returns
+early then, since there is nothing to replace.
+
+| Map                     | Made from                                                              |
+|-------------------------|------------------------------------------------------------------------|
+| `Weevee Map (Standard)` | Weevee v10.5 by Meota                                                  |
+| `Weevee Map (Hoi)`      | Weevee 11.1.0, <https://github.com/brunotho/Weevee-v11.1.0-Map>        |
+| `Ocean WvE`             | Ocean WvE v2.0, from the same 11.1.0 repo                              |
+
+The names carry no version: the maps change with the mod, and the lobby's patch
+check (it hashes every `.lua` in the mod folder, `Maps/` included) already makes
+sure every player has the same files. Standard is the lobby's default map, with
+its options set by position in `UI/MPGameDefaults.lua`.
+
+Shared helpers
+--------------
+
+Both maps include the same helpers, which are Weevee v10.5's:
+`SnowveMapGeneratorW`, `SnowveAssignStartingPlotsW`, `SnowveFeatureGeneratorW`,
+`SnowveMapmakerUtilitiesW`, `SnowveMultilayeredFractalW`, `SnowveTerrainGeneratorW`.
+
+11.1.0's copies of these files differed from v10.5's in 14 functions and two
+fields of `AssignStartingPlots.Create`. `SnowveWeeveeHoiW.lua` holds 11.1.0's
+version of each. Weevee Map (Hoi) and Ocean WvE, which used 11.1.0's helpers,
+include it after the shared helpers and before their own code (Hoi keeps some
+of these functions as `...Vanilla` locals).
+
+Each map makes the same maps as the version it was made from. That was checked
+by loading both include chains in Lua 5.1 and comparing the source of every
+function the map ends up with, including the `...Vanilla` locals. The only
+differences: the map names, Hoi's "script loaded" log lines, the `__CustomInit`
+hook that sets 11.1.0's two `Create` fields (Hoi and Ocean WvE), and a nil check 11.1.0 added to
+`GetShuffledCopyOfTable` (v10.5 raised an error there instead).
+
+Since then the map descriptions were rewritten; the maps place Lekmod luxuries
+the Weevee luxury code doesn't list (`SnowveExtraLuxuriesW.lua` holds their
+weights and plot lists, each map picks its own): rubber and coconut on Standard,
+coconut on Hoi and Ocean WvE; and Weevee Map (Hoi) got two
+Snowve options, Min Unique Luxuries and Min Triplicate Luxuries
+(`ApplyLuxMinimumOptions`): each replaces that luxury tier's target (the number
+of luxury types each side has at least 1, or at least 3, copies of) with the
+chosen number. On Default they change nothing, and the target rolls always run,
+so the map's other random choices don't depend on them.
+
+Not carried over: v10.5's and 11.1.0's non-W8 `AssignStartingPlotsW` and
+`MapGeneratorW` (no map included them).
+
+Antiquity sites
+---------------
+
+The game places antiquity sites when the first player researches Archaeology, long
+after the map script has run, so the DLL mirrors them itself
+(`SpawnArchaeologySitesHistorically` in `CvGame.cpp`). It treats a map as mirrored
+when its script is in `Assets\Maps\Snowve\` and its "Mirrored Map" option, if it
+has one, is Yes (Weevee Map (Hoi) has none and always mirrors). The option is found
+by name, not position. Each site then gets a twin on the mirror tile, the same
+180-degree turn as `getMirroredPlot`: (x, y) and (width-1-x, height-1-y). A new map
+here must mirror the same way, or name its option "Mirrored Map".
+
+File names
+----------
+
+`include()` finds files by bare name anywhere under `Assets`, so a helper named
+like another map's (Weevee's `DEF*` and `WV11*`, Defiance's `SKI*`, Lekmap's
+`HB*`) would replace it. Hence the `Snowve` prefix; the `W` suffix keeps every
+name from ending in a base game file name such as `MapGenerator.lua`. Players
+can keep standalone Weevee installs in `Assets/Maps` next to these. The copies
+in `Assets/Maps/Snowve/` are byte for byte the files here, so it doesn't matter
+which of the two `include()` finds.
+
+Updating Hoi from upstream
+--------------------------
+
+1. Compare the new upstream helpers with 11.1.0's, function by function.
+2. Put every function that now differs from the shared helpers into
+   `SnowveWeeveeHoiW.lua`. Change a shared helper only if Standard should
+   change too.
+3. Replace `Weevee Map (Hoi).lua` with the new map script and redo its edits:
+   the `include` lines (`Snowve*W` names, `SnowveWeeveeHoiW` last), `Name` in
+   `GetMapScriptInfo`, the `Description`, the two "script loaded" lines, the
+   header note, and the two luxury options (`OPT_LUX_MIN_*`, their entries in
+   `CustomOptions`, `ApplyLuxMinimumOptions` and its call in
+   `ResolveLuxTargets`).
+4. Update the version in the table above and in the script's header note.
+5. If the repo's `oceanwve` script changed, redo Ocean WvE the same way (its
+   `include` lines, `Name` and header note).

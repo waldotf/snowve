@@ -440,10 +440,12 @@ def build_context(paths_for_xml=True):
                     pass
     xml_opts = set()
     if paths_for_xml:
-        xml_path = os.path.join(REPO_ROOT, "Override", "CIV5Units.xml")
-        if os.path.exists(xml_path):
-            data = open(xml_path, "rb").read().decode("utf-8", errors="replace")
-            xml_opts = set(re.findall(r"GAMEOPTION_VARIANT_[A-Z0-9_]+", data))
+        override_dir = os.path.join(REPO_ROOT, "Override")
+        for name in sorted(os.listdir(override_dir)) if os.path.isdir(override_dir) else []:
+            if not name.lower().endswith(".xml"):
+                continue
+            data = open(os.path.join(override_dir, name), "rb").read().decode("utf-8", errors="replace")
+            xml_opts |= set(re.findall(r"GAMEOPTION_VARIANT_[A-Z0-9_]+", data))
     live, known = read_defines(REPO_ROOT)
     return Context(sources, xml_opts, live, known)
 
@@ -631,7 +633,7 @@ def check_variant_options_registered(files, ctx):
             if opt not in ctx.xml_variant_options:
                 issues.append(Issue("FAIL", p, line_of(t, m.start()),
                     "`%s` is referenced in C++ but has no row in "
-                    "Override/CIV5Units.xml GameOptions -- it can never be "
+                    "Override/ GameOptions -- it can never be "
                     "enabled" % opt))
     return issues
 

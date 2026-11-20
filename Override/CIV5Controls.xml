@@ -2771,6 +2771,7 @@
 			<ID>41</ID>
 			<Type>BUILD_TIBET</Type>
 			<Description>TXT_KEY_BUILD_MONASTERY</Description>
+			<Help>TXT_KEY_IMPROVEMENT_TIBET_BUILD_HELP</Help>
 			<HotKey>KB_Z</HotKey>
 			<HotKeyPriority>0</HotKeyPriority>
 			<HotKeyPriorityAlt>0</HotKeyPriorityAlt>
@@ -3369,8 +3370,8 @@
 			<PrereqTech>TECH_AGRICULTURE</PrereqTech>
 			<ImprovementType>IMPROVEMENT_BOER_FARM</ImprovementType>
 			<EntityEvent>ENTITY_EVENT_IRRIGATE</EntityEvent>
-			<IconIndex>0</IconIndex>
-			<IconAtlas>UNIT_ACTION_DLC02_ATLAS</IconAtlas>
+			<IconIndex>21</IconIndex>
+			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas>
 			<ShowInPedia>true</ShowInPedia>
 			<ShowInTechTree>true</ShowInTechTree>
 		</Row>

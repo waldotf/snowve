@@ -1,6 +1,7 @@
 ----------------------------------------------------------------        
 ----------------------------------------------------------------        
 include( "InstanceManager" );
+include( "SnowveReloadUtils" );	-- SnowveReload_IsAvailable, for the Reload from Autosave button
 
 local g_LegendIM = InstanceManager:new( "LegendKey", "Item", Controls.LegendStack );
 local g_Overlays = GetStrategicViewOverlays();
@@ -253,6 +254,14 @@ function UpdateOptionsPanel()
 	
 	Controls.IconDropDown:GetButton():SetText( Locale.ConvertTextKey( g_IconModes[mapOptions.SVIconMode] ));
 	
+	-- Snowve: Movement Outlines (see its checkbox below)
+	Controls.ShowUnitFlagRims:SetCheck( Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "UnitFlagRims" ) == 1 );
+	local eui = MapModData and MapModData.UI_bc1;
+	Controls.ShowUnitFlagRims:SetHide( eui ~= nil and eui.MovementOutlines == true );
+
+	-- Snowve: Reload from Autosave, for the host of a network game (checked each time: the host can change)
+	Controls.ReloadButton:SetHide( SnowveReload_IsAvailable == nil or not SnowveReload_IsAvailable() );
+
 	Controls.StrategicStack:CalculateSize();
 	Controls.MainStack:CalculateSize();
 	Controls.OptionsPanel:DoAutoSize();
@@ -576,6 +585,26 @@ Controls.ShowTimerSpeedButton:RegisterCheckHandler( function( bIsChecked )
 	LuaEvents.TimerSpeedButtonToggled( bIsChecked );
 end );
 
+-- Movement Outlines checkbox: unit flag rims, drawn by UnitFlagManager. The setting is EUI's UnitFlagRims, shared
+-- with EUI's Options > Interface; hidden when that EUI has the option (EUI.MovementOutlines).
+local g_EUIOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+
+Controls.ShowUnitFlagRims:RegisterCheckHandler( function( bIsChecked )
+	g_EUIOptions.SetValue( "UnitFlagRims", bIsChecked and 1 or 0 );
+	LuaEvents.EUI_MovementOutlinesChanged( bIsChecked );
+end );
+
+-- High Contrast Civ Colors checkbox: applied by UI/SnowveCivColors.lua, which also reads the setting when the
+-- game's UI loads. Only this player's screen changes. Same per-machine user data; off unless it was switched on.
+local function IsHighContrastCivColorsEnabled()
+	return g_StreamerUserData.GetValue( "bEnabledHighContrastCivColors" ) == 1;
+end
+
+Controls.HighContrastCivColors:RegisterCheckHandler( function( bIsChecked )
+	g_StreamerUserData.SetValue( "bEnabledHighContrastCivColors", bIsChecked and 1 or 0 );
+	LuaEvents.SnowveHighContrastCivColorsToggled( bIsChecked );
+end );
+
 -- Notification Click Guard checkbox: shows RightCurtainBlock, an invisible 100px
 -- strip down the right edge of the screen that consumes clicks, so a click that
 -- misses a notification icon does not land on the map. Same per-machine user
@@ -597,6 +626,13 @@ Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function()
 	LuaEvents.SnowveHotkeysOpen();
 end );
 Controls.MapInfoButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.SnowveMapInfoOpen(); end );
+-- Reload from Autosave (host only): UI/SnowveReload.lua asks to confirm. Close the panel first, as for the hotkeys.
+Controls.ReloadButton:RegisterCallback( Mouse.eLClick, function()
+	if not Controls.OptionsPanel:IsHidden() then
+		OnMapOptions();
+	end
+	LuaEvents.SnowveReloadOpen();
+end );
 
 -- View Game Summary (right of the Streamer Panel): opens UI/EndGameMenu. Shown while that screen is closed, once
 -- it has been closed with its Close Menu button (the game is over) or once the
@@ -655,6 +691,17 @@ Controls.ShowSettlePlanPanel:RegisterCheckHandler( function( bIsChecked )
 	LuaEvents.SnowveSettlePlanPanelToggled( bIsChecked );
 end );
 
+-- Chump Check checkbox: UI/SnowveChumpCheck asks before founding a city on a tile with none of the team's city spot
+-- marks. Same per-machine user data; off unless ticked.
+local function IsChumpCheckEnabled()
+	return g_StreamerUserData.GetValue( "bEnabledChumpCheck" ) == 1;
+end
+
+Controls.ChumpCheck:RegisterCheckHandler( function( bIsChecked )
+	g_StreamerUserData.SetValue( "bEnabledChumpCheck", bIsChecked and 1 or 0 );
+	LuaEvents.SnowveChumpCheckToggled( bIsChecked );
+end );
+
 ----------------------------------------------------------------
 -- Button column beside the minimap, bottom to top: strategic view and map
 -- options (both in the XML stack), then turn timer (only when the turn timer is
@@ -684,7 +731,9 @@ LayoutButtonColumn();
 
 Controls.ShowStreamerPanel:SetCheck( IsStreamerPanelEnabled() );
 Controls.ShowTimerSpeedButton:SetCheck( IsTimerSpeedButtonEnabled() );
+Controls.HighContrastCivColors:SetCheck( IsHighContrastCivColorsEnabled() );
 Controls.ShowSettlePlanPanel:SetCheck( IsSettlePlanPanelEnabled() );
+Controls.ChumpCheck:SetCheck( IsChumpCheckEnabled() );
 Controls.NotificationClickGuard:SetCheck( IsNotificationClickGuardEnabled() );
 Controls.RightCurtainBlock:SetHide( not IsNotificationClickGuardEnabled() );
 
@@ -714,6 +763,15 @@ local TURN_RESET_REASONS = {	-- CvPlayer::TurnResetBlocker
 };
 local g_iTurnResetBlocker = nil;
 
+-- One request at a time: after a click the button stays off until our request has come back and is pending, then
+-- settled (applied or called off), so further clicks don't queue up more requests in the network stream. If it
+-- isn't seen pending within TURN_RESET_ECHO_SECONDS (it was dropped, or settled between two looks), the button
+-- comes back. The DLL also drops a request that arrives while one is pending (CvPlayer::OnTurnResetRequest).
+local TURN_RESET_ECHO_SECONDS = 10;
+local g_bTurnResetSent = false;		-- clicked, and the request hasn't settled yet
+local g_bTurnResetSeenPending = false;
+local g_fTurnResetSentAge = 0;
+
 -- Not with less than this many seconds left on the turn timer: the confirmation (UI/SnowveTurnResetLock.lua, up to
 -- 15 s) has to finish before the turn ends. Only the button checks it, never the DLL: each machine's clock differs,
 -- so a time rule there would apply the reset on some clients and not others. The first turn has no timer
@@ -738,8 +796,16 @@ local function UpdateTurnResetButton()
 	end
 	Controls.TurnResetButton:SetHide( false );
 	local iBlocker = pPlayer:GetTurnResetBlocker();
-	if pPlayer.IsTurnResetPending ~= nil and pPlayer:IsTurnResetPending() then
-		iBlocker = -1;	-- our reset is waiting to be confirmed
+	local bPending = pPlayer.IsTurnResetPending ~= nil and pPlayer:IsTurnResetPending();
+	if g_bTurnResetSent then
+		if bPending then
+			g_bTurnResetSeenPending = true;
+		elseif g_bTurnResetSeenPending or g_fTurnResetSentAge >= TURN_RESET_ECHO_SECONDS then
+			g_bTurnResetSent = false;
+		end
+	end
+	if bPending or g_bTurnResetSent then
+		iBlocker = -1;	-- our reset is on its way or waiting to be confirmed
 	elseif iBlocker == 0 and IsTurnResetTimeLow() then
 		iBlocker = -2;
 	end
@@ -757,11 +823,15 @@ end
 
 Controls.TurnResetButton:RegisterCallback( Mouse.eLClick, function()
 	local pPlayer = Players[Game.GetActivePlayer()];
-	if pPlayer ~= nil and pPlayer:GetTurnResetBlocker() == 0 and not (pPlayer.IsTurnResetPending ~= nil and pPlayer:IsTurnResetPending())
-		and not IsTurnResetTimeLow() then
+	if pPlayer ~= nil and not g_bTurnResetSent and pPlayer:GetTurnResetBlocker() == 0
+		and not (pPlayer.IsTurnResetPending ~= nil and pPlayer:IsTurnResetPending()) and not IsTurnResetTimeLow() then
+		g_bTurnResetSent = true;
+		g_bTurnResetSeenPending = false;
+		g_fTurnResetSentAge = 0;
 		-- CvPlayer::TURN_RESET_MESSAGE_BASE (-1000) minus a checksum of what the reset will undo, as this machine
 		-- sees it: every other player's client checks it against its own before the reset goes ahead
 		Network.SendGiftUnit( -1, -1000 - pPlayer:GetTurnResetFingerprint() );
+		UpdateTurnResetButton();	-- off at once, not at the next refresh
 	end
 end );
 
@@ -772,13 +842,16 @@ Events.ActivePlayerTurnStart.Add( UpdateTurnResetButton );
 Events.ActivePlayerTurnEnd.Add( UpdateTurnResetButton );
 Events.RemotePlayerTurnEnd.Add( UpdateTurnResetButton );	-- any player's End Turn pressed or cancelled, ours too
 Events.WarStateChanged.Add( UpdateTurnResetButton );
-Events.GameplaySetActivePlayer.Add( function() g_iTurnResetBlocker = nil; UpdateTurnResetButton(); end );
+Events.GameplaySetActivePlayer.Add( function() g_iTurnResetBlocker = nil; g_bTurnResetSent = false; UpdateTurnResetButton(); end );
 UpdateTurnResetButton();
 
 -- The turn timer runs down without any game event, so look at the time left twice a second
 local g_fTurnResetPoll = 0;
 ContextPtr:SetUpdate( function( fDTime )
 	g_fTurnResetPoll = g_fTurnResetPoll + (fDTime or 0);
+	if g_bTurnResetSent then
+		g_fTurnResetSentAge = g_fTurnResetSentAge + (fDTime or 0);
+	end
 	if g_fTurnResetPoll >= 0.5 then
 		g_fTurnResetPoll = 0;
 		UpdateTurnResetButton();

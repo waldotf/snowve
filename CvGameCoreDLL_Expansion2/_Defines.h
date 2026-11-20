@@ -20,6 +20,8 @@
 /// runs the promotion check per promotion, per unit, on every unit list refresh. With no listeners the
 /// call does nothing else, so skipping it changes no behaviour. tests/check_skipped_hooks.py fails if a
 /// script starts listening to one of these; drop that hook's guard before adding the listener.
+/// Also gates the run-time table of unlistened GameEvents in Lua/CvLuaSupport.cpp (s_aszUnlistenedLuaHooks),
+/// which LuaSupport::Call* answer with "no listeners" without releasing the lock.
 #define SNOWVE_SKIP_UNLISTENED_LUA_HOOKS
 
 // GlobalDefines (GD) wrappers

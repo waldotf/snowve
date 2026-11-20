@@ -11,7 +11,9 @@
 -- This file holds two copies, because Snowve's package beats EUI's and this file replaces EUI's UnitPanel.lua too:
 --   1. without EUI, or EUI without its UnitPanel folder: the base game's (BNW)
 --      Assets/DLC/Expansion2/UI/InGame/WorldView/UnitPanel.lua, then return;
---   2. with EUI's UnitPanel folder: EUI's UnitPanel/UnitPanel.lua (UI_bc1_xits), unchanged.
+--   2. with EUI's UnitPanel folder: EUI's UnitPanel/UnitPanel.lua (UI_bc1_xits 2.5), unchanged. That file has its own
+--      "Snowve" lines: the setup runs once per context (a second SequenceGameInitComplete after a resync is skipped),
+--      and the build is passed to WorkRate. Re-copy the whole file when UI_bc1_xits changes it.
 -- The base copy is unchanged except for the lines marked "Snowve" (and it sits inside the "if not EUI or ..." block).
 -- The .xml files are not overridden, so each copy is paired with its own UnitPanel.xml / UnitPanel_small.xml.
 -- EUI is modular and players remove folders from it. Then EUI is loaded but this file is paired with the
@@ -1819,7 +1821,23 @@ end
 ------------------------------------------------------
 
 include( "EUI_tooltips" )
+-- Snowve guard (2026-11-01, originals in _snowve_backup): run this screen's setup at most once per
+-- context, so a second SequenceGameInitComplete (e.g. after a multiplayer resync) does not build it all
+-- again, and keep an error in it inside this listener, logged with a traceback.
+local SnowveDeferredInit
+local bSnowveInitDone = false
 Events.SequenceGameInitComplete.Add(function()
+	if bSnowveInitDone then
+		print( "Snowve guard: SequenceGameInitComplete again, setup skipped", ContextPtr )
+		return
+	end
+	bSnowveInitDone = true
+	local bOK, sErr = xpcall( SnowveDeferredInit, debug and debug.traceback or tostring )
+	if not bOK then
+		print( "Snowve guard: setup failed", ContextPtr, sErr )
+	end
+end)
+SnowveDeferredInit = function()
 print("Loading EUI unit panel",ContextPtr,os.clock(),[[ 
  _   _       _ _   ____                  _ 
 | | | |_ __ (_) |_|  _ \ __ _ _ __   ___| |
@@ -2207,15 +2225,16 @@ end
 
 local function getUnitBuildProgressData( plot, buildID, unit )
 	local buildProgress = plot:GetBuildProgress( buildID )
-	local nominalWorkRate = unit:WorkRate( true )
+	-- Snowve (2026-11-17, original in _snowve_backup): pass the build, so repairs use their own work rate, as the base game UI does
+	local nominalWorkRate = unit:WorkRate( true, buildID ) -- Snowve: buildID
 	-- take into account unit.cpp "wipe out all build progress also" game bug
 	local buildTime = plot:GetBuildTime( buildID, g_activePlayerID ) - nominalWorkRate
 	local buildTurnsLeft
 	if buildProgress == 0 then
-		buildTurnsLeft = plot:GetBuildTurnsLeft( buildID, g_activePlayerID, nominalWorkRate - unit:WorkRate() )
+		buildTurnsLeft = plot:GetBuildTurnsLeft( buildID, g_activePlayerID, nominalWorkRate - unit:WorkRate( false, buildID ) ) -- Snowve: buildID
 	else
 		buildProgress = buildProgress - nominalWorkRate
-		buildTurnsLeft = plot:GetBuildTurnsLeft( buildID, g_activePlayerID, -unit:WorkRate() )
+		buildTurnsLeft = plot:GetBuildTurnsLeft( buildID, g_activePlayerID, -unit:WorkRate( false, buildID ) ) -- Snowve: buildID
 	end
 	if buildTurnsLeft > 99999 then
 		return math_ceil( ( buildTime - buildProgress ) / nominalWorkRate ), buildProgress, buildTime
@@ -4140,4 +4159,4 @@ ContextPtr:SetShowHideHandler(
 ContextPtr:SetHide( false )
 
 print("Finished loading EUI unit panel",os.clock())
-end)
+end

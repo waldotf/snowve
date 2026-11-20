@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context ColorSet="Beige_Black_Alpha" Font="TwCenMT22" FontStyle="Shadow" Name="FrontEnd" >
+
+    <!-- Snowve: a copy of the base game's Assets/UI/FrontEnd/FrontEnd.xml (EUI ships none) with two additions.
+         AtlasLogoNext: FrontEnd.lua fades the next background in on it over AtlasLogo, then moves it to AtlasLogo.
+         SnowveLinks: the GitLab project and changelog links above the main menu's version number, shown only while
+         the main menu is (LuaEvents.SnowveMainMenuShown from MainMenu.lua). They are here, under the MainMenu
+         context, because the main menu's own XML can't be overridden: the game loads it once before the expansions
+         are on, so a copy of G&K's MainMenu.xml failed on its Grid9Detail162 style and lost the menu's background,
+         and every front end screen is drawn over this point, as over the version number. -->
+
+    <Box Anchor="C,C" Size="Full,Full" Color="0,0,0,255" />
+    <Image Anchor="C,C" Offset="0,0"  Size="1920,1200" ID="AtlasLogo" />
+    <Image Anchor="C,C" Offset="0,0"  Size="1920,1200" ID="AtlasLogoNext" Hidden="1" />
+    <Stack Anchor="C,B" Offset="0,34" StackGrowth="Right" Padding="40" ID="SnowveLinks" Hidden="1" >
+        <TextButton Anchor="L,C" String="TXT_KEY_SNOWVE_MAIN_MENU_PROJECT" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" MouseOverStyle="SoftShadow" ID="SnowveProjectLink" />
+        <TextButton Anchor="L,C" String="TXT_KEY_SNOWVE_MAIN_MENU_CHANGELOG" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" MouseOverStyle="SoftShadow" ID="SnowveChangelogLink" />
+    </Stack>
+
+
+    <!-- Child Screens -->
+    <LuaContext FileName="Assets/UI/FrontEnd/LegalScreen" ID="LegalScreen" Hidden="1" />
+    <LuaContext FileName="Assets/UI/FrontEnd/MainMenu" ID="MainMenu" Hidden="1" />
+
+    <LuaContext FileName="Assets/UI/FrontEnd/FrontEndPopup" Hidden="1" />
+    <LuaContext FileName="Assets/UI/FrontEnd/ExitConfirm" Hidden="1" />
+		<LuaContext FileName="Assets/UI/FrontEnd/ContentSwitch" ID="ContentSwitch" Hidden="1" />
+</Context>

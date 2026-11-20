@@ -49,5 +49,5 @@ end
 if bIsActive then
     GameEvents.GreatPersonExpended.Add(IsPersonExpended)
     GameEvents.PlayerDoTurn.Add(JFD_BoliviaBelzu_PlayerDoTurn)
-    GameEvents.UnitSetXY.Add(JFD_BoliviaBelzu_PlayerDoTurn)
+    -- Moved into the DLL (CvUnit.cpp DoSnowveCivUnitMoveEffects): UnitSetXY fired on every step of every unit.
 end

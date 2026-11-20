@@ -3,7 +3,7 @@
 # scripts/dll-stale.sh, which compares CvGameCoreDLL_Expansion2/ at the last commit that changed
 # the DLL with the branch tip. If they differ (or FORCE_DLL_BUILD is set), dll-build starts
 # ci/dll-build.yml as a child pipeline: build on Windows, commit the result back to snowve-dev as
-# "recompile dll", upload its symbols to Sentry. Deciding by that, not by what one push touched,
+# "recompile dll". Deciding by that, not by what one push touched,
 # means one run picks up every DLL change pushed since the last build, and a DLL hand-built and
 # committed with its source counts as current.
 #
@@ -14,10 +14,13 @@
 # and builds the native .vcproj with vcbuild. The six Civ V SDK dependency folders live in
 # CvGameCoreDLL_Expansion2/ (copied from Lekmod), which is where $(SolutionDir) points.
 # Details: docs/building-the-dll.md, "CI pipeline".
+#
+# The PDB goes to Sentry only for DLLs that ship: upload-pdb runs on pushes to snowve (a release).
 
 stages:
   - test
   - build
+  - publish
 
 # Shown in the Run pipeline form. Any non-empty value rebuilds even when the DLL is current.
 variables:
@@ -135,3 +138,28 @@ checks:
       printf '%s' "$summary"
       if [ "$status" -eq 0 ]; then echo "PASS: all checks passed"; else echo "FAIL: see the checker output above"; fi
       exit "$status"
+
+# Sentry matches crash dumps to symbols by debug ID, so the PDB of every DLL that ships has to be
+# uploaded or each DLL frame comes back <unknown>. Only released DLLs need it, and those reach
+# players from snowve: a release merges snowve-dev into snowve and tags it (scripts/create-release.sh).
+# So this runs on pushes to snowve (and on a pipeline run by hand there, to redo a failed upload) and
+# uploads the DLL and PDB committed at the repo root; Sentry pairs them by code ID. DLLs that CI
+# builds on snowve-dev are not uploaded. Sentry skips files it already has, so a push that did not
+# change the DLL costs only the clone. Only exists when SENTRY_AUTH_TOKEN is set; if that variable
+# is Protected, snowve has to be a protected branch. allow_failure: a failed upload shows as a
+# warning. --wait reports server-side processing errors instead of returning once the bytes are sent.
+upload-pdb:
+  stage: publish
+  image:
+    name: getsentry/sentry-cli
+    entrypoint: [""]
+  needs: []
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE =~ /^(push|web|api)$/ && $CI_COMMIT_BRANCH == "snowve" && $SENTRY_AUTH_TOKEN
+  variables:
+    GIT_DEPTH: "1"
+    SENTRY_ORG: snowve
+    SENTRY_PROJECT: snowve
+  script:
+    - sentry-cli debug-files upload --wait CvGameCore_Expansion2.dll CvGameCore_Expansion2.pdb

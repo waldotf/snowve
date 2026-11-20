@@ -108,6 +108,6 @@ if bIsActive then
     GiveDummyPolicy(iCiv, iPol)
     GameEvents.PlayerDoTurn.Add(AkkadOverseer)
     GameEvents.PlayerDoTurn.Add(liteGreatGeneralBonusReset)
-    GameEvents.UnitSetXY.Add(liteGreatGeneralBonusAgainstCities)
+    -- Moved into the DLL (CvUnit.cpp DoSnowveCivUnitMoveEffects): UnitSetXY fired on every step of every unit.
     GameEvents.BuildFinished.Add(liteGreatGeneralPointsfromImproving)
 end

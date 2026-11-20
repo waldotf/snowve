@@ -68,8 +68,10 @@
 //	 * Nuke replay graph counters (m_iNukeDamageDealt, m_iNukeUnitsKilled), appended at the end.
 // Version 21
 //	 * Turn reset state (CvPlayer::WriteTurnReset in CvTurnReset.cpp), appended at the end.
+// Version 22
+//	 * Religion Production with every modifier (m_iReligionProductionModified*), appended at the end.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 21;
+const int g_CurrentCvPlayerVersion = 22;
 
 
 // Fighting Ability: what a city conquest counts as a kill for the conqueror and a loss for the old owner, in units
@@ -217,6 +219,7 @@ CvPlayer::CvPlayer() :
 	, m_iBuildingHammersSpent(0)
 	, m_iUnitHammersSpent(0)
 	, m_iKingsdayCount(0)
+	, m_iFoodKeptThisTurn(0)
 	, m_iTotalKingsdays(0)
 	, m_iTotalScience(0)
 	, m_bMayaBoostScientist(false)
@@ -931,6 +934,7 @@ void CvPlayer::uninit()
 	m_iBuildingHammersSpent = 0;
 	m_iUnitHammersSpent = 0;
 	m_iKingsdayCount = 0;
+	m_iFoodKeptThisTurn = 0;
 	m_iTotalKingsdays = 0;
 	m_iTotalScience = 0;
 	m_bMayaBoostScientist = 0;
@@ -1141,6 +1145,9 @@ void CvPlayer::uninit()
 		m_aiReligionYieldTotalTimes100[iI] = 0;
 		m_aiReligionYieldDiscountedTimes100[iI] = 0;
 	}
+	m_iReligionProductionModifiedPendingTimes100 = 0;
+	m_iReligionProductionModifiedLastTurnTimes100 = 0;
+	m_iReligionProductionModifiedDiscountedTimes100 = 0;
 	m_iNumFreeGreatPeople = 0;
 	m_iNumMayaBoosts = 0;
 	m_iNumFaithGreatPeople = 0;
@@ -2842,7 +2849,8 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 		}
 
 		// Is this City being Occupied?
-		if(pNewCity->getOriginalOwner() != GetID())
+		// Middle City-States option: a middle city-state is never occupied and has no resistance (capturing it is free)
+		if(pNewCity->getOriginalOwner() != GetID() && !pNewCity->IsMiddleCityState())
 		{
 			pNewCity->SetOccupied(true);
 
@@ -3467,6 +3475,12 @@ bool CvPlayer::CanLiberatePlayer(PlayerTypes ePlayer)
 //	--------------------------------------------------------------------------------
 bool CvPlayer::CanLiberatePlayerCity(PlayerTypes ePlayer)
 {
+	// Middle City-States option: a middle city-state is never liberated (with the option on, every city-state is one)
+	if(GC.getGame().IsMiddleCityStatesOption() && GET_PLAYER(ePlayer).isMinorCiv())
+	{
+		return false;
+	}
+
 	if (!GET_PLAYER(ePlayer).isAlive())
 	{
 		return CanLiberatePlayer(ePlayer);
@@ -4574,6 +4588,7 @@ void CvPlayer::doTurnPostDiplomacy()
 				}
 			}
 			ChangeKingsdayCount(-GetKingsdayCount());
+			m_iFoodKeptThisTurn = 0;
 			int iLoop = 0;
 			for(CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 			{
@@ -5802,6 +5817,12 @@ bool CvPlayer::canRaze(CvCity* pCity, bool bIgnoreCapitals) const
 
 	// Can't raze a city that originally belonged to us
 	if(pCity->getOriginalOwner() == GetID())
+	{
+		return false;
+	}
+
+	// Middle City-States option: a middle city-state can never be razed
+	if(pCity->IsMiddleCityState())
 	{
 		return false;
 	}
@@ -7868,14 +7889,14 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 							return false;
 
 						// If we have less than 5 to go, list what cities need them
-						int iNonPuppetCities = getNumCities() - GetNumPuppetCities();
+						int iNonPuppetCities = getNumCities() - GetNumPuppetCities() - GetNumMiddleCityStates(false);
 						if(iNumNeeded == iNonPuppetCities && iNumNeeded - iNumHave < 5)
 						{
 							(*toolTipSink) += "[NEWLINE]";
 
 							for(pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 							{
-								if(pLoopCity && !pLoopCity->IsPuppet() && pLoopCity->GetCityBuildings()->GetNumBuilding(ePrereqBuilding) == 0)
+								if(pLoopCity && !pLoopCity->IsPuppet() && !pLoopCity->IsMiddleCityState() && pLoopCity->GetCityBuildings()->GetNumBuilding(ePrereqBuilding) == 0)
 								{
 									(*toolTipSink) += pLoopCity->getName();
 									(*toolTipSink) += " ";
@@ -8344,9 +8365,11 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 
 	iProductionNeeded = pkBuildingInfo->GetProductionCost();
 
-	if(pkBuildingInfo->GetNumCityCostMod() > 0 && getNumCities() > 0)
+	// Middle City-States option: middle city-states don't raise the cost
+	const int iNumCostCities = getNumCities() - GetNumMiddleCityStates(true);
+	if(pkBuildingInfo->GetNumCityCostMod() > 0 && iNumCostCities > 0)
 	{
-		iProductionNeeded += (pkBuildingInfo->GetNumCityCostMod() * getNumCities());
+		iProductionNeeded += (pkBuildingInfo->GetNumCityCostMod() * iNumCostCities);
 	}
 
 	// Extra cost per finished building of a class (Canterbury Cathedral: +30 per Temple)
@@ -8733,7 +8756,8 @@ int CvPlayer::getBuildingClassPrereqBuilding(BuildingTypes eBuilding, BuildingCl
 		const CvCity* pLoopCity = NULL;
 		for(pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 		{
-			if(pLoopCity && !pLoopCity->IsPuppet())
+			// Middle City-States option: a middle city-state never needs the building
+			if(pLoopCity && !pLoopCity->IsPuppet() && !pLoopCity->IsMiddleCityState())
 			{
 				iNonPuppetCities++;
 			}
@@ -9798,6 +9822,17 @@ int CvPlayer::GetKingsdayCount() const
 void CvPlayer::ChangeKingsdayCount(int iChange)
 {
 	m_iKingsdayCount += iChange;
+}
+
+/// Food our cities kept when they grew this turn (Aqueduct, Pagoda, ...: CvCity::getFoodKept), not the overflow
+int CvPlayer::GetFoodKeptThisTurn() const
+{
+	return m_iFoodKeptThisTurn;
+}
+
+void CvPlayer::ChangeFoodKeptThisTurn(int iChange)
+{
+	m_iFoodKeptThisTurn += iChange;
 }
 
 /// Number of times one of our cities has started We Love the King Day, over the whole game
@@ -12868,6 +12903,22 @@ int CvPlayer::GetReligionYieldTimes100(int iIndex, ReligionYieldKind eKind) cons
 }
 
 //	--------------------------------------------------------------------------------
+/// Add to this turn's religion Production measured with every modifier (times 100)
+void CvPlayer::ChangeReligionProductionModifiedTimes100(int iChange)
+{
+	m_iReligionProductionModifiedPendingTimes100 += iChange;
+}
+
+//	--------------------------------------------------------------------------------
+/// One step of the discounted religion yield sum (see DoReligionYieldsTurn)
+static int DiscountReligionYieldTimes100(int iDiscounted, int iThisTurn)
+{
+	long long lDiscounted = (long long)iDiscounted * 965936;
+	lDiscounted = (lDiscounted >= 0 ? lDiscounted + 500000 : lDiscounted - 500000) / 1000000;
+	return (int)lDiscounted + iThisTurn;
+}
+
+//	--------------------------------------------------------------------------------
 /// Add founder-belief yields paid to the player, then close this turn's religion yields
 void CvPlayer::DoReligionYieldsTurn()
 {
@@ -12882,15 +12933,15 @@ void CvPlayer::DoReligionYieldsTurn()
 	for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
 	{
 		const int iThisTurn = m_aiReligionYieldPendingTimes100[iI];
-
-		long long lDiscounted = (long long)m_aiReligionYieldDiscountedTimes100[iI] * 965936;
-		lDiscounted = (lDiscounted >= 0 ? lDiscounted + 500000 : lDiscounted - 500000) / 1000000;
-		m_aiReligionYieldDiscountedTimes100[iI] = (int)lDiscounted + iThisTurn;
-
+		m_aiReligionYieldDiscountedTimes100[iI] = DiscountReligionYieldTimes100(m_aiReligionYieldDiscountedTimes100[iI], iThisTurn);
 		m_aiReligionYieldTotalTimes100[iI] += iThisTurn;
 		m_aiReligionYieldLastTurnTimes100[iI] = iThisTurn;
 		m_aiReligionYieldPendingTimes100[iI] = 0;
 	}
+
+	m_iReligionProductionModifiedDiscountedTimes100 = DiscountReligionYieldTimes100(m_iReligionProductionModifiedDiscountedTimes100, m_iReligionProductionModifiedPendingTimes100);
+	m_iReligionProductionModifiedLastTurnTimes100 = m_iReligionProductionModifiedPendingTimes100;
+	m_iReligionProductionModifiedPendingTimes100 = 0;
 }
 
 //	--------------------------------------------------------------------------------
@@ -13075,6 +13126,12 @@ int CvPlayer::GetUnhappiness(CvCity* pAssumeCityAnnexed, CvCity* pAssumeCityPupp
 /// Used for providing info to the player
 int CvPlayer::GetUnhappinessFromCityForUI(CvCity* pCity) const
 {
+	// Middle City-States option: a middle city-state causes no unhappiness
+	if(pCity != NULL && pCity->IsMiddleCityState())
+	{
+		return 0;
+	}
+
 	int iNumCitiesUnhappinessTimes100 = 0;
 	int iPopulationUnhappinessTimes100 = 0;
 
@@ -13163,6 +13220,12 @@ int CvPlayer::GetUnhappinessFromCityCount(CvCity* pAssumeCityAnnexed, CvCity* pA
 	int iLoop;
 	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
+		// Middle City-States option: a middle city-state causes no unhappiness
+		if(pLoopCity->IsMiddleCityState())
+		{
+			continue;
+		}
+
 		bCityValid = false;
 
 		// Assume city is puppeted, and counts
@@ -13213,6 +13276,12 @@ int CvPlayer::GetUnhappinessFromCapturedCityCount(CvCity* pAssumeCityAnnexed, Cv
 	int iLoop;
 	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
+		// Middle City-States option: a middle city-state causes no unhappiness
+		if(pLoopCity->IsMiddleCityState())
+		{
+			continue;
+		}
+
 		bCityValid = false;
 
 		// Assume city is puppeted, and does NOT count
@@ -13268,6 +13337,12 @@ int CvPlayer::GetUnhappinessFromCityPopulation(CvCity* pAssumeCityAnnexed, CvCit
 	int iLoop;
 	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
+		// Middle City-States option: a middle city-state causes no unhappiness
+		if(pLoopCity->IsMiddleCityState())
+		{
+			continue;
+		}
+
 		bCityValid = false;
 
 		// Assume pLoopCity is Annexed, and does NOT count
@@ -13337,6 +13412,12 @@ int CvPlayer::GetUnhappinessFromPuppetCityPopulation() const
 	int iLoop = 0;
 	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
+		// Middle City-States option: a middle city-state causes no unhappiness
+		if(pLoopCity->IsMiddleCityState())
+		{
+			continue;
+		}
+
 		bool bCityValid = false;
 
 		if(pLoopCity->IsPuppet())
@@ -13397,6 +13478,12 @@ int CvPlayer::GetUnhappinessFromCitySpecialists(CvCity* pAssumeCityAnnexed, CvCi
 	int iLoop;
 	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
+		// Middle City-States option: a middle city-state causes no unhappiness
+		if(pLoopCity->IsMiddleCityState())
+		{
+			continue;
+		}
+
 		bCityValid = false;
 
 		// Assume pLoopCity is Annexed, and does NOT count
@@ -13469,6 +13556,12 @@ int CvPlayer::GetUnhappinessFromOccupiedCities(CvCity* pAssumeCityAnnexed, CvCit
 	int iLoop;
 	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 	{
+		// Middle City-States option: a middle city-state causes no unhappiness
+		if(pLoopCity->IsMiddleCityState())
+		{
+			continue;
+		}
+
 		bCityValid = false;
 
 		// Assume pLoopCity is Annexed, and counts
@@ -14308,7 +14401,8 @@ int CvPlayer::GetGoldenAgeProgressThreshold() const
 	iThreshold += GetNumGoldenAges() * /*500*/ GC.getGOLDEN_AGE_EACH_GA_ADDITIONAL_HAPPINESS();
 
 	// Increase cost based on the # of cities in the empire
-	int iCostExtra = int(iThreshold * (getNumCities() - 1) * /*0.02*/ GC.getGOLDEN_AGE_THRESHOLD_CITY_MULTIPLIER());
+	// Middle City-States option: middle city-states don't count
+	int iCostExtra = int(iThreshold * std::max(0, getNumCities() - GetNumMiddleCityStates(true) - 1) * /*0.02*/ GC.getGOLDEN_AGE_THRESHOLD_CITY_MULTIPLIER());
 	iThreshold += iCostExtra;
 
 	if(GetGoldenAgeMeterMod() != 0)
@@ -19928,7 +20022,10 @@ void CvPlayer::changeNumResourceUsed(ResourceTypes eIndex, int iChange)
 	if(iChange > 0)
 		DoTestOverResourceNotification(eIndex);
 
-	GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
+	// Only the active team's resources are shown; another player's units and improvements
+	// shouldn't redraw the top panel, civ list and MP list on every PC. UI only.
+	if(getTeam() == GC.getGame().getActiveTeam())
+		GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
 
 	CvAssert(m_paiNumResourceUsed[eIndex] >= 0);
 }
@@ -20047,7 +20144,10 @@ void CvPlayer::changeNumResourceTotal(ResourceTypes eIndex, int iChange, bool bI
 	if(iChange < 0 && !bIgnoreResourceWarning)
 		DoTestOverResourceNotification(eIndex);
 
-	GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
+	// Only the active team's resources are shown; another player's units and improvements
+	// shouldn't redraw the top panel, civ list and MP list on every PC. UI only.
+	if(getTeam() == GC.getGame().getActiveTeam())
+		GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
 
 	CvAssert(m_paiNumResourceTotal[eIndex] >= 0);
 }
@@ -25047,6 +25147,19 @@ void CvPlayer::Read(FDataStream& kStream)
 	{
 		ReadTurnReset(kStream);
 	}
+
+	if(uiVersion >= 22)
+	{
+		kStream >> m_iReligionProductionModifiedPendingTimes100;
+		kStream >> m_iReligionProductionModifiedLastTurnTimes100;
+		kStream >> m_iReligionProductionModifiedDiscountedTimes100;
+	}
+	else
+	{
+		m_iReligionProductionModifiedPendingTimes100 = 0;
+		m_iReligionProductionModifiedLastTurnTimes100 = 0;
+		m_iReligionProductionModifiedDiscountedTimes100 = 0;
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -25546,6 +25659,10 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iNukeUnitsKilled;
 
 	WriteTurnReset(kStream);
+
+	kStream << m_iReligionProductionModifiedPendingTimes100;
+	kStream << m_iReligionProductionModifiedLastTurnTimes100;
+	kStream << m_iReligionProductionModifiedDiscountedTimes100;
 }
 
 //	--------------------------------------------------------------------------------
@@ -26396,6 +26513,7 @@ int CvPlayer::GetMaxEffectiveCities(bool bIncludePuppets)
 
 	// Don't count cities where the player hasn't decided yet what to do with them or ones that are currently being razed
 	int iNumLimboCities = 0;
+	int iNumMiddlePuppets = 0;
 	const CvCity* pLoopCity;
 	int iLoop;
 	for(pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
@@ -26404,8 +26522,17 @@ int CvPlayer::GetMaxEffectiveCities(bool bIncludePuppets)
 		{
 			iNumLimboCities++;
 		}
+		// Middle City-States option: a middle city-state adds nothing to policy, tech or University costs
+		else if(pLoopCity->IsMiddleCityState())
+		{
+			if(pLoopCity->IsPuppet())
+				iNumMiddlePuppets++;
+			else
+				iNumLimboCities++;
+		}
 	}
 	iNumCities -= iNumLimboCities;
+	iNumPuppetCities -= iNumMiddlePuppets;
 
 	if(iNumCities == 0)	// If we don't pretend the player has at least one city it screws up the math
 		iNumCities = 1;
@@ -26419,6 +26546,27 @@ int CvPlayer::GetMaxEffectiveCities(bool bIncludePuppets)
 	}
 
 	return m_iMaxEffectiveCities;
+}
+//	--------------------------------------------------------------------------------
+/// Middle City-States option: how many middle city-states does this player own? They add nothing to per-city costs.
+int CvPlayer::GetNumMiddleCityStates(bool bIncludePuppets) const
+{
+	if(!GC.getGame().IsMiddleCityStatesOption())
+	{
+		return 0;
+	}
+
+	int iNum = 0;
+	int iLoop;
+	for(const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		if(pLoopCity->IsMiddleCityState() && (bIncludePuppets || !pLoopCity->IsPuppet()))
+		{
+			iNum++;
+		}
+	}
+
+	return iNum;
 }
 //	--------------------------------------------------------------------------------
 /// How many Natural Wonders has this player found in its area?
@@ -27694,6 +27842,9 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 			setReplayDataValue(getReplayDataSetIndex(strTurnDataSet.c_str()), iGameTurn, m_aiReligionYieldLastTurnTimes100[iI]);
 		}
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_RELIGION_TEAM"), iGameTurn, getTeam());
+		// Religion Production with every modifier, offered as a single yield only (not in the Dissimilarity vector)
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_RELIGION_PRODUCTION_MODIFIED"), iGameTurn, m_iReligionProductionModifiedDiscountedTimes100);
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_RELIGION_PRODUCTION_MODIFIED_TURN"), iGameTurn, m_iReligionProductionModifiedLastTurnTimes100);
 
 		ReligionTypes eReligion = GetReligions()->GetReligionCreatedByPlayer();
 		const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eReligion, GetID());
@@ -27811,6 +27962,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_UNITHAMMERSSPENT"), iGameTurn, GetUnitHammersSpent());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_KINGSDAYCOUNT"), iGameTurn, GetKingsdayCount());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FOODKEPT"), iGameTurn, GetFoodKeptThisTurn());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TOTALKINGSDAYS"), iGameTurn, GetTotalKingsdays());
 

@@ -26,34 +26,9 @@ include("snowveutilities.lua")
 
 
 
--- Arsenal of Democracy Updates
--- Author: Glossen
---DateCreated: 3/19/2023 11:38:ish PM
---------------------------------------------------------------
-local iArsenalDemocracyPolicy = GameInfoTypes["POLICY_ARSENAL_DEMOCRACY"]
-local iArsenalDemocracyBuilding = GameInfoTypes["BUILDING_ARSENAL_DEMOCRACY"]
-
--- Every city, not just the ones standing when the policy was adopted: a city founded or
--- captured later went without the building until the player adopted something else.
-function Arsenal_Democracy_Sync(playerID)
-	local player = Players[playerID]
-	if player == nil or not player:IsAlive() or not player:HasPolicy(iArsenalDemocracyPolicy) then
-		return
-	end
-
-	for pCity in player:Cities() do
-		if pCity:GetNumBuilding(iArsenalDemocracyBuilding) < 1 then
-			pCity:SetNumRealBuilding(iArsenalDemocracyBuilding, 1)
-		end
-	end
-end
-
-GameEvents.PlayerAdoptPolicy.Add(Arsenal_Democracy_Sync);
-GameEvents.PlayerCityFounded.Add(Arsenal_Democracy_Sync);
-function Arsenal_Democracy_OnCityCaptured(oldOwnerID, bCapital, iX, iY, newOwnerID)
-	Arsenal_Democracy_Sync(newOwnerID)
-end
-GameEvents.CityCaptureComplete.Add(Arsenal_Democracy_OnCityCaptured);
+-- Arsenal of Democracy's +15 XP for air units and Helicopters is Policy_UnitCombatFreeExperiences now. It was a
+-- dummy building kept in every city from PlayerAdoptPolicy, PlayerCityFounded and CityCaptureComplete; the
+-- CityCaptureComplete listener released the game core lock on every city capture in every game.
 
 -- Alternative Energy Uranium spawn
 -- Author: Ashwin 
@@ -332,7 +307,7 @@ GameEvents.PlayerDoTurn.Add(HooverHammerSwitch)
 function FourYearPlanBuildingConstructed(playerId, cityId)
 	local player = Players[playerId]
 	local fourYearPlanID = GameInfoTypes["POLICY_FOUR_YEAR_PLAN"]
-	-- the policy row is commented out in CIV5Units.xml, so the ID can be nil
+	-- the policy row is commented out in CIV5Policies.xml, so the ID can be nil
 	if fourYearPlanID and player:HasPolicy(fourYearPlanID) then
 		local city = player:GetCityByID(cityId)
 		local numBuildings = city:GetNumBuilding(GameInfoTypes["BUILDING_FOUR_YEAR_PLAN_GOLD"])

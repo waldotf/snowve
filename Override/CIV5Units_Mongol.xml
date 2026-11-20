@@ -33,65 +33,69 @@
 	</Row>
 	<!-- CvGame::UpdateNoHumansPause: every human left a network game, so the next turn is held -->
 	<Row Tag="TXT_KEY_SNOWVE_NO_HUMANS_PAUSE">
-		<Text>No human players are left in the game: the next turn won't start (no AI turns, no new autosaves) until one comes back.</Text>
+		<Text>No human players left: turns are held until one rejoins.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_NO_HUMANS_RESUME">
-		<Text>A human player is back in the game: turns go on.</Text>
+		<Text>A human player rejoined: turns resume.</Text>
+	</Row>
+	<!-- CvUnit::trade: a Trade Mission in a teammate's territory (Wealth of Nations), which gives no Influence -->
+	<Row Tag="TXT_KEY_SNOWVE_MERCHANT_RESULT_TEAMMATE">
+		<Text>You have gained {1_Num} [ICON_GOLD] Gold from the Trade Mission!</Text>
 	</Row>
 	<!-- CvDllNetMessageHandler::ResponseGiftUnit -11: the host loaded the game from a save (UI/MiniMapPanel.lua) -->
 	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD">
-		<Text>The Turn Timer is paused: this game was loaded from a save. Press the pause button to start it.</Text>
+		<Text>Turn timer paused after loading a save. Press pause to resume it.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_MISMATCH">
-		<Text>Reset Turn check: {1_PlyrName}'s reset looked different on this machine than on theirs, so the game may have desynced. Consider reloading.</Text>
+		<Text>{1_PlyrName}'s turn reset differed on this machine; the game may have desynced. Consider reloading.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_DONE">
-		<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] reset their actions for the turn (resets this game: {2_Num}).</Text>
+		<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] reset their turn ({2_Num} this game).</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TT">
-		<Text>[COLOR_YELLOW]Reset Turn[ENDCOLOR][NEWLINE]Puts your units back where they started the turn and undoes most of its actions: founded cities, tile work, tile purchases, trade routes and deals. Not after using a Great Person, spreading a religion or gaining a technology. Until turn {1_Turn}, not while at war.</Text>
+		<Text>[COLOR_YELLOW]Reset Turn[ENDCOLOR][NEWLINE]Undo this turn: units return to their starting tiles, and founded cities, tile work, tile purchases, trade routes and deals are undone. Unavailable after using a Great Person, spreading a religion or gaining a technology, while at war, and after turn {1_Turn}.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_AT_WAR">
-		<Text>[COLOR_NEGATIVE_TEXT]Not available while you are at war.[ENDCOLOR]</Text>
+		<Text>[COLOR_NEGATIVE_TEXT]Not available while at war.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TURN_OVER">
-		<Text>[COLOR_NEGATIVE_TEXT]Your turn is over, or you have pressed End Turn (cancel it to reset).[ENDCOLOR]</Text>
+		<Text>[COLOR_NEGATIVE_TEXT]Your turn is over or End Turn was pressed (cancel it to reset).[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_NOTHING_TO_RESET">
-		<Text>[COLOR_NEGATIVE_TEXT]Nothing to undo yet this turn.[ENDCOLOR]</Text>
+		<Text>[COLOR_NEGATIVE_TEXT]Nothing to undo yet.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TILE_TAKEN">
-		<Text>[COLOR_NEGATIVE_TEXT]Another player's unit or city is now on a tile one of your units started on.[ENDCOLOR]</Text>
+		<Text>[COLOR_NEGATIVE_TEXT]Another player now occupies a tile one of your units started on.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_CITY_PURCHASE">
-		<Text>[COLOR_NEGATIVE_TEXT]You bought a unit or building in a city you founded this turn.[ENDCOLOR]</Text>
+		<Text>[COLOR_NEGATIVE_TEXT]You bought something in a city founded this turn.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_GREAT_PERSON">
-		<Text>[COLOR_NEGATIVE_TEXT]You used up a Great Person this turn, which can't be undone.[ENDCOLOR]</Text>
+		<Text>[COLOR_NEGATIVE_TEXT]You used a Great Person this turn.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_RELIGION">
-		<Text>[COLOR_NEGATIVE_TEXT]You spread a religion or removed heresy this turn, which can't be undone.[ENDCOLOR]</Text>
+		<Text>[COLOR_NEGATIVE_TEXT]You spread a religion or removed heresy this turn.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_BARBARIANS">
-		<Text>[COLOR_NEGATIVE_TEXT]You killed a barbarian or cleared a barbarian camp this turn, which can't be undone.[ENDCOLOR]</Text>
+		<Text>[COLOR_NEGATIVE_TEXT]You killed a barbarian or cleared a camp this turn.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TIME_LOW">
-		<Text>[COLOR_NEGATIVE_TEXT]Less than 20 seconds are left in the turn.[ENDCOLOR]</Text>
+		<Text>[COLOR_NEGATIVE_TEXT]Less than 20 seconds left in the turn.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_PENDING">
 		<Text>{1_PlayerName} is resetting their turn...</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_CANCELLED_MISMATCH">
-		<Text>{1_PlayerName}'s turn reset was cancelled: the turn looked different on another player's machine. Try again; if it keeps happening, reload the game.</Text>
+		<Text>{1_PlayerName}'s turn reset was cancelled: another player's game differed. Try again, and reload if it keeps happening.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_CANCELLED_TIMEOUT">
 		<Text>{1_PlayerName}'s turn reset was cancelled: not every player answered in time. Try again.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TECH">
-		<Text>[COLOR_NEGATIVE_TEXT]Your team gained a technology this turn, which can't be undone.[ENDCOLOR]</Text>
+		<Text>[COLOR_NEGATIVE_TEXT]Your team gained a technology this turn.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_DEAL_LOCKED">
-		<Text>[COLOR_NEGATIVE_TEXT]A deal you made this turn traded a city, made peace or war, or promised votes, which can't be undone.[ENDCOLOR]</Text>
+		<Text>[COLOR_NEGATIVE_TEXT]A deal this turn traded a city, made peace or war, or included votes.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TURN_TIMER_SPEED_HOST_TT"> 
 		<Text>
@@ -115,7 +119,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_STREAMER_PANEL_OPTION_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Streamer Panel[ENDCOLOR][NEWLINE]Show the panel at the bottom of the screen with your policy branches and pick counts and your religion's beliefs. The setting is saved on this computer.
+			[COLOR_POSITIVE_TEXT]Streamer Panel[ENDCOLOR][NEWLINE]Show your policy branches, pick counts and beliefs at the bottom of the screen.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION"> 
@@ -125,7 +129,28 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Timer Speed Button[ENDCOLOR][NEWLINE]Show the turn timer speed (1x, 1.5x, 2x...) in the middle of the turn timer circle. The host clicks it to speed the timer up. The setting is saved on this computer.
+			[COLOR_POSITIVE_TEXT]Timer Speed Button[ENDCOLOR][NEWLINE]Show the turn timer speed (1x, 1.5x, 2x...) in the timer circle. The host clicks it to speed the timer up.
+		</Text>
+	</Row>
+	<!-- High Contrast Civ Colors (UI/SnowveCivColors.lua, CvGame::SetHighContrastCivColors): this player's screen only. -->
+	<Row Tag="TXT_KEY_SNOWVE_HIGH_CONTRAST_OPTION">
+		<Text>
+			High Contrast Civ Colors
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HIGH_CONTRAST_OPTION_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]High Contrast Civ Colors[ENDCOLOR][NEWLINE]Show the first six civs in England's, Russia's, Greece's, Jerusalem's, Arabia's and Babylon's colors. Everyone who turns it on sees the same colors.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION">
+		<Text>
+			Movement Outlines
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Movement Outlines[ENDCOLOR][NEWLINE]Color unit flag outlines by what the unit can still do this turn: green unmoved, red moved, purple attacked, grey out of moves.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION"> 
@@ -135,7 +160,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_NOTIFICATION_GUARD_OPTION_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Notification Click Guard[ENDCOLOR][NEWLINE]Block clicks on the map along the right edge of the screen, where the notifications are, so a click that misses a notification does not move or order a unit. The setting is saved on this computer.
+			[COLOR_POSITIVE_TEXT]Notification Click Guard[ENDCOLOR][NEWLINE]Block map clicks along the right edge of the screen, so a click that misses a notification doesn't order a unit.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_TITLE"> 
@@ -146,6 +171,86 @@
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_OPEN_TT"> 
 		<Text>
 			[COLOR_POSITIVE_TEXT]Hotkeys[ENDCOLOR][NEWLINE]Change the keyboard shortcuts for unit actions, builds and screens.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_BUTTON">
+		<Text>
+			Reload from Autosave
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_BUTTON_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Reload from Autosave[ENDCOLOR][NEWLINE]Take everyone back to the lobby and reload your newest AutoSave_Post_ save.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_TITLE">
+		<Text>
+			Reload from Autosave
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_CONFIRM">
+		<Text>
+			Reload the game from the autosave of turn {1_Turn} ({2_File})?[NEWLINE][NEWLINE]Everyone returns to the main menu. Your game then hosts a lobby with this save, and the other players' games join it. Ready up and launch from the staging room as after a manual reload.[NEWLINE][NEWLINE]Everything played since that save is lost.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_YES">
+		<Text>
+			Reload
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_NO">
+		<Text>
+			Cancel
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_NO_SAVE">
+		<Text>
+			No AutoSave_Post_ save was found among the multiplayer autosaves, so the game can't be reloaded from one.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING_HOST">
+		<Text>
+			Reloading: waiting for the other players to leave...
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING">
+		<Text>
+			{1_Host} is reloading the game from an autosave. Returning to the main menu...
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_NOT_FOUND">
+		<Text>
+			The host's reload lobby didn't show up in the server list. Look for &quot;Snowve reload&quot; in the list and join it.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_FAILED">
+		<Text>
+			The reload couldn't carry on by itself. Host the autosave from Multiplayer > Host Game > Load Game, or join the host's lobby from the server list.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_BLOCKED">
+		<Text>
+			[COLOR_WARNING_TEXT]Not ready yet:[ENDCOLOR] {1_List}. Ready works once every slot has a player who is connected and has a ping.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_EMPTY_SLOT">
+		<Text>
+			slot {1_Num} is empty
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_NOT_CONNECTED">
+		<Text>
+			{1_Name} isn't connected
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_NO_PING">
+		<Text>
+			no ping to {1_Name} yet
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_UNREADIED">
+		<Text>
+			[COLOR_WARNING_TEXT]A player disconnected, so you are no longer ready.[ENDCOLOR] Ready up again once everyone is connected.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_MAPINFO_OPEN_TT"> 
@@ -205,7 +310,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_GREAT_ENGINEER_PATRO_STRATEGY">
 		<Text>
-			The Patronage Great Engineer, from Scholasticism and Consulates, can only build a Manufactory. Unlike a true Great Engineer it cannot hurry production.
+			From Scholasticism and Consulates. Can only build a Manufactory; cannot hurry production.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_GREAT_PROPHET_COG">
@@ -215,7 +320,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_GREAT_PROPHET_COG_STRATEGY">
 		<Text>
-			The free Great Prophet from City of God can spread your religion or build a Holy Site. Unlike a true Great Prophet it cannot found or enhance a religion.
+			From City of God. Can spread your religion or build a Holy Site; cannot found or enhance a religion.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_EDIT_MODE"> 
@@ -305,7 +410,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CLASH">
 		<Text>
-			[COLOR_YIELD_GOLD]{1_Key}[ENDCOLOR] is already used by: {2_Actions}.[NEWLINE][NEWLINE]Bind {3_Action} to it anyway? Where both can be used at the same moment, only one of them will work.
+			[COLOR_YIELD_GOLD]{1_Key}[ENDCOLOR] is already bound to: {2_Actions}.[NEWLINE][NEWLINE]Bind {3_Action} anyway? When both apply, only one works.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CLASH_MORE">
@@ -330,7 +435,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_HELP">
 		<Text>
-			Press on a tile to mark a city spot for your team (press again to pick a teammate or clear it). Hold, drag to another tile and release to draw an arrow.
+			Press on a tile to mark a city spot for your team; press again to pick a teammate or clear it. Hold and drag to draw an arrow.
 		</Text>
 	</Row>
 	<!-- Auto-promotion wishlists (UI/SkirmAutoPromoCore.lua, texts from the skirm branch) -->
@@ -368,7 +473,7 @@
 		<Text>Copy to all Cities</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COPY_ALL_TT">
-		<Text>Give every city you own (puppets excepted) this wishlist.</Text>
+		<Text>Apply this wishlist to every city except puppets.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_DISMISS_ALL">
 		<Text>
@@ -377,7 +482,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_DISMISS_ALL_HELP">
 		<Text>
-			Dismiss every notification except the research and production prompts, like the "Dismiss all" button above the notifications.
+			Dismiss all notifications except research and production prompts.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_UNIT_LIST">
@@ -387,7 +492,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_UNIT_LIST_HELP">
 		<Text>
-			Open the unit list, or close it when it is open.
+			Open or close the unit list.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_DIPLOMACY"> 
@@ -455,6 +560,24 @@
 			Rebase
 		</Text>
 	</Row>
+	<!-- Shown on the game's "Configuring Game Data" popup (Mods/No Quitters Mod (v 11)/ContentSwitch.lua) while the
+	     DLC is reloaded to list the mod's maps (SnowveRescanMapsIfStale, UI/MPGameDefaults.lua). -->
+	<!-- Headings in the Map Type lists (AddSnowveMapHeading, UI/MPGameDefaults.lua): the mod's maps, then the rest. -->
+	<Row Tag="TXT_KEY_SNOWVE_MAPS_HEADING">
+		<Text>
+			Snowve Maps
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_OTHER_MAPS_HEADING">
+		<Text>
+			Other Maps
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_UPDATING_MAPS">
+		<Text>
+			Updating Snowve's maps...
+		</Text>
+	</Row>
 	<!-- Lobby patch check (UI/SnowvePatchCheck.lua, included by UI/StagingRoom.lua): the DLL hashes the mod's
 	     .xml/.lua/.sql/.dll files into the SNOWVE_PATCH_* defines; the host and each player exchange them as hidden
 	     lobby chat once the player has loaded into the lobby. Same patch: both get a "verified" note. Another patch:
@@ -472,23 +595,108 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_PATCH_MISMATCH">
 		<Text>
-			[COLOR_NEGATIVE_TEXT]Patch check: {1_Name} is on a different Snowve patch from the host[ENDCOLOR] ({2_Theirs}, host {3_Host}; different: {4_Parts}). The game will desync: {1_Name} should update Snowve to the host's patch, restart Civilization V and rejoin.
+			[COLOR_NEGATIVE_TEXT]Patch check: {1_Name} is on a different Snowve patch than the host[ENDCOLOR] ({2_Theirs}, host {3_Host}; differs in: {4_Parts}). The game will desync: {1_Name} should update to the host's patch, restart Civilization V and rejoin.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_PATCH_SLOW">
 		<Text>
-			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] {1_Name} has not finished the patch check after {2_Num} seconds. It completes once they have fully loaded into the lobby. If you do not see "Patch check verified" for {1_Name}, ask them to verify their Snowve install.
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] no answer from {1_Name} after {2_Num} seconds. It completes once they finish loading into the lobby. If "Patch check verified" never shows for {1_Name}, have them verify their Snowve install.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_PATCH_HOST_NO_ANSWER">
 		<Text>
-			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] the host has not answered the patch check after {1_Num} seconds. The host may be on a different Snowve patch, one older than the patch check: compare versions with them before starting, or the game may desync.
+			[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] no answer from the host after {1_Num} seconds. The host may be on an older Snowve patch: compare versions before starting, or the game may desync.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_PATCH_DIFF_UNKNOWN">
 		<Text>
-			not reported (a DLL older than the patch check)
+			not reported (older DLL)
 		</Text>
+	</Row>
+	<!-- Civ drafter (UI/SnowveDrafter.lua, included by UI/StagingRoom.lua; game option GAMEOPTION_SNOWVE_DRAFTER, on by
+	     default), always mirrored. The seats are paired (the n-th player of each team,
+	     or slots 1 &amp; 2, 3 &amp; 4... without two teams) and each pair gets the same civs, drawn by the host by rating
+	     (the default: the civs closest to a target rating, 4 more than needed, shuffled) or by tier, 1 to 10 per pair.
+	     A new lobby starts by rating with a random rating and tier and 3 picks; any change, Random or Reroll drafts
+	     every pair again, for everyone. Each player's picks lead their civ pulldown in green; any civ can still be
+	     picked. Tiers and ratings: UI/SnowveDraftCivs.lua, maintained by hand. -->
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_TITLE">
+		<Text>Civ Drafter</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_METHOD">
+		<Text>Method</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_BY_RATING">
+		<Text>By Rating</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_BY_RATING_TT">
+		<Text>Every pair draws civs clustered around a target power rating.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_BY_TIER">
+		<Text>By Tier</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_BY_TIER_TT">
+		<Text>Every pair draws civs from a single tier.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_RATING">
+		<Text>Rating</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_RATING_TT">
+		<Text>Picks are drawn from the {1_Num} civs closest to this rating.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_TIER">
+		<Text>Tier</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_TIER_ENTRY">
+		<Text>Tier {1_Tier} ({2_Num} civs)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_PICKS">
+		<Text>Picks</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_PICKS_ENTRY">
+		<Text>{1_Num} per player</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_RANDOM">
+		<Text>Random</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_RANDOM_RATING_TT">
+		<Text>Another rating at random, and a new draft.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_RANDOM_TIER_TT">
+		<Text>Another tier at random, and a new draft.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_REROLL">
+		<Text>Reroll</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_REROLL_TT">
+		<Text>Draft every pair again with these settings.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_PAIR">
+		<Text>Pair {1_Num}: {2_Player} &amp; {3_Player}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_NOBODY">
+		<Text>nobody</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_CIV_TT">
+		<Text>{1_Civ}: tier {2_Tier}, rating {3_Rating}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_RESULTS">
+		<Text>Draft Results</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_WAITING">
+		<Text>Waiting for the host's draft...</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_TIER_TOO_SMALL">
+		<Text>Tier {1_Tier} has only {2_Num} civs, and this draft needs {3_Num}. Lower the picks or draft by rating.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_YOUR_PICKS">
+		<Text>Your draft picks: {1_Civs}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_PICKS_HEADING">
+		<Text>Your Draft Picks</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_DRAFT_OTHER_CIVS_HEADING">
+		<Text>Other Civilizations</Text>
 	</Row>
 	<!-- City spot marks (UI/SnowveSettlePlans.lua): G on the tile under the mouse cycles its mark: a city spot for you,
 	     then for each teammate, then none; G on a mark a teammate set clears it. Teammates see a gold outline and the target's civ symbol, with the setter's
@@ -508,17 +716,17 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_NEXT"> 
 		<Text>
-			Press {2_Key} on this tile to clear the mark. Within {1_Num} seconds of your last press on it, {2_Key} picks the next teammate instead.
+			Press {2_Key} to clear this mark. Within {1_Num} seconds of your last press, {2_Key} picks the next teammate instead.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_HINT_CLEAR"> 
 		<Text>
-			Press {1_Key} on this tile to clear the mark.
+			Press {1_Key} to clear this mark.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_LIMIT"> 
 		<Text>
-			You already have {1_Num} city spot marks. Clear one (press {2_Key} on it) to set a new one.
+			You already have {1_Num} city spot marks. Clear one ({2_Key} on it) to set another.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_CHAT_ADD"> 
@@ -563,7 +771,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_ARROW_LIMIT"> 
 		<Text>
-			You already have {1_Num} arrows. Clear one (press {2_Key} on its start or end tile) to draw a new one.
+			You already have {1_Num} arrows. Clear one ({2_Key} on either end) to draw another.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_ARROW_TOO_LONG"> 
@@ -578,12 +786,17 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SPOTS_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]City spots[ENDCOLOR][NEWLINE]Press {1_Key} on a tile to mark it as a planned city spot.
+			[COLOR_POSITIVE_TEXT]City spots set[ENDCOLOR][NEWLINE]City spots this player marked. Press {1_Key} on a tile to mark a city spot.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_FOR_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]City spots for this player[ENDCOLOR][NEWLINE]City spots marked for this player, whoever set them. Press {1_Key} again on a city spot within 5 seconds to mark it for the next teammate.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_ARROWS_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Arrows[ENDCOLOR][NEWLINE]Hold {1_Key} on a tile, drag to another and release to draw an arrow.
+			[COLOR_POSITIVE_TEXT]Arrows[ENDCOLOR][NEWLINE]Hold {1_Key} on a tile and drag to another to draw an arrow.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_CLEAR_TT"> 
@@ -593,12 +806,12 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_HIDE_TT"> 
 		<Text>
-			Hide the city spots and arrows {1_Name} placed. Only on your screen: the team still sees them.
+			Hide {1_Name}'s city spots and arrows on your screen only.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_SHOW_TT"> 
 		<Text>
-			Show the city spots and arrows {1_Name} placed again.
+			Show {1_Name}'s city spots and arrows.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION"> 
@@ -606,9 +819,54 @@
 			Player Indicators panel
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_MAIN_MENU_PROJECT"> 
+		<Text>
+			Snowve on GitLab
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_MAIN_MENU_CHANGELOG"> 
+		<Text>
+			Changelog
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_OPTION"> 
+		<Text>
+			Chump Check
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_OPTION_TT"> 
+		<Text>
+			[COLOR_POSITIVE_TEXT]Chump Check[ENDCOLOR][NEWLINE]Ask before founding a city on a tile with no city spot marked.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_TITLE"> 
+		<Text>
+			Chump Check
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_TEXT"> 
+		<Text>
+			No city spot is marked on this tile. Found a city here anyway?
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_NEAREST"> 
+		<Text>
+			The nearest city spot is {1_Num} {1_Num: plural 1?tile; other?tiles;} away.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_YES"> 
+		<Text>
+			Found City
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_NO"> 
+		<Text>
+			Cancel
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_SETTLE_PLAN_PANEL_OPTION_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press the Player Indicator key (G unless changed in the hotkey manager) on a tile to mark a city spot, or hold it and drag to draw an arrow.
+			[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show each teammate's city spots and arrows. Press the Player Indicator key (G by default) on a tile to mark a city spot, or hold and drag to draw an arrow.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CONTROL_RESET_TURN_TIMER"> 
@@ -650,7 +908,7 @@
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOUT_PERFORMERS">
-			<Text>+2 [ICON_PRODUCTION] Production from Circuses, +2 [ICON_FOOD] Food from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. </Text>
+			<Text>+2 [ICON_PRODUCTION] Production from Circuses, +2 [ICON_FOOD] Food from Colosseums and +2 [ICON_CULTURE] Culture from the Zoos. The Circus Maximus receives all of these yields.</Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_PROMOTION_ATTACK_MOD">
@@ -4990,7 +5248,7 @@
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_SAME_TURN_HELP">
-			<Text>With this option enabled, pantheons and other religious beliefs can be taken by multiple players if selected on the same turn. Teammates can never share a belief: once one picks it, it is gone for the rest of their team.</Text>
+			<Text>Players who pick the same pantheon or belief on the same turn all get it. Teammates never share a belief.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_WONDERS">
 			<Text>Reveal Wonders</Text>
@@ -5039,7 +5297,7 @@
 		</Row>
 		
 		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_HELP">
-			<Text>With this option enabled, the score and demographics of players on other teams are hidden for the number of turns set in the box next to this option (10 by default), and become visible on that turn. You can always see the score and demographics of your own team. With this option disabled, nothing is hidden.</Text>
+			<Text>Hide other teams' scores and demographics until the turn in the box (10 by default). Your own team's are always visible.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_HIDE_ENEMY_SCORES_UNITS">
 			<Text>turns</Text>
@@ -5051,7 +5309,7 @@
 			<Text>Reset Turn until turn</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_HELP">
-			<Text>Players get a Reset Turn button beside the minimap that undoes their turn: units go back to where they started it, cities founded become settlers again, tile work is taken back and deals made that turn are broken. It works up to the turn in the box (0 = the first turn only) and never while the player is at war.</Text>
+			<Text>Adds a Reset Turn button beside the minimap that undoes the player's turn: units return to their starting tiles, founded cities become settlers again, tile work is undone and that turn's deals are broken. Available until the turn in the box (0 = first turn only), never while at war.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_SUMMARY">
 			<Text>Reset Turn: until turn {1_Num}</Text>
@@ -5063,10 +5321,16 @@
 			<Text>Trade Routes End After Turn Processing</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TRADE_ROUTES_END_AFTER_TURN_HELP">
-			<Text>A trade route's last turn ends after every city's food and production for that turn are processed, rather than before. Both ends still get the route's yields that turn, and the caravan or cargo ship is back home during your turn, ready to send again before the next turn processing.</Text>
+			<Text>Trade routes end after turn processing instead of before: both cities get the route's yields on its last turn, and the trade unit is home in time to send again before the next turn processing.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_DEALS_END_AFTER_TURN_HELP">
-			<Text>A deal's last turn ends after every city's food and production for that turn are processed, rather than before. Cities still grow and build with the traded luxuries on that turn, and you see the deal gone at the start of your turn, with the whole turn to replace it before the next turn processing.</Text>
+			<Text>Deals end after turn processing instead of before: cities keep the traded luxuries through the last turn, and you have the whole turn to replace the deal.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_DRAFTER">
+			<Text>Civ Drafter</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_DRAFTER_HELP">
+			<Text>Shows the Civ Drafter beside the player list: players are paired up (the first player of each team, then the second...), and both players of a pair get the same civs, listed first in their civ choice. The host draws the civs by rating or by tier and sets how many each pair gets. Players can still pick any civ.</Text>
 		</Row>
 	<!-- --> 
 
@@ -13908,26 +14172,6 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 				Charitable Missions
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIC"> 
-			<Text>
-				Shrines provide +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith. Temples provide +1 [ICON_HAPPINESS_1] Happiness, +3 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIC_SHORT"> 
-			<Text>
-				Choral Music
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ"> 
-			<Text>
-				Shrines provide +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith. Temples provide +1 [ICON_HAPPINESS_1] Happiness, +3 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT"> 
-			<Text>
-				Choral Music
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY"> 
 			<Text>
 				+1 [ICON_GOLD] Gold from each city following this religion. +6 [ICON_CULTURE] Culture from the Palace. 
@@ -16196,7 +16440,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_HELP"> 
 			<Text>
-				Unique University, available only to the Tokugawa Shogunate. Provides 1 [ICON_PRODUCTION] Production per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.
+				Unique University, available only to the Tokugawa Shogunate. Provides 1 [ICON_PRODUCTION] Production per each 4 Population in the city. Additionally provides +1 [ICON_CULTURE] Culture from Luxuries.[NEWLINE][NEWLINE]University Science Cost game option: -1% [ICON_RESEARCH] Science in this City for each City in your empire (puppets and cities being razed do not count).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_TERAKOYA_STRATEGY"> 
@@ -17229,7 +17473,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MADRASAH_HELP"> 
 			<Text>
-				Replaces the University. Provides +3 [ICON_PEACE] Faith in addition to normal yields. +1 [ICON_RESEARCH] Science from Flood Plain tiles and +2 [ICON_RESEARCH] Science from Oases worked by this City.[NEWLINE][NEWLINE]City must have a Library.
+				Replaces the University. Provides +3 [ICON_PEACE] Faith in addition to normal yields. +1 [ICON_RESEARCH] Science from Flood Plain tiles and +2 [ICON_RESEARCH] Science from Oases worked by this City.[NEWLINE][NEWLINE]City must have a Library.[NEWLINE][NEWLINE]University Science Cost game option: -1% [ICON_RESEARCH] Science in this City for each City in your empire (puppets and cities being razed do not count).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MADRASAH_STRATEGY"> 
@@ -17641,7 +17885,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OBSERVATORY_HELP"> 
 			<Text>
-				The Observatory produces +1 [ICON_RESEARCH] Science on Tundra tiles and +5 [ICON_RESEARCH] Science on Mountain tiles. It also provides +5 base [ICON_RESEARCH] Science.
+				The Observatory produces +1 [ICON_RESEARCH] Science on Tundra tiles and +6 [ICON_RESEARCH] Science on Mountain tiles. It also provides +2 base [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OBSERVATORY_STRATEGY"> 
@@ -18802,7 +19046,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_UNIVERSITY_HELP"> 
 			<Text>
-				+2 [ICON_RESEARCH] Science from Jungle tiles worked by this City. Allows Archaeologists to be built in this city.[NEWLINE][NEWLINE]City must have a Library.
+				+2 [ICON_RESEARCH] Science from Jungle tiles worked by this City. Allows Archaeologists to be built in this city.[NEWLINE][NEWLINE]City must have a Library.[NEWLINE][NEWLINE]University Science Cost game option: -1% [ICON_RESEARCH] Science in this City for each City in your empire (puppets and cities being razed do not count).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_UNIVERSITY_STRATEGY"> 
@@ -18914,7 +19158,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WAT_HELP"> 
 			<Text>
-				+2 [ICON_RESEARCH] Science from Jungle tiles worked by this City.[NEWLINE][NEWLINE]City must have a Library.
+				+2 [ICON_RESEARCH] Science from Jungle tiles worked by this City.[NEWLINE][NEWLINE]City must have a Library.[NEWLINE][NEWLINE]University Science Cost game option: -1% [ICON_RESEARCH] Science in this City for each City in your empire (puppets and cities being razed do not count).
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WAT_PEDIA"> 
@@ -58756,7 +59000,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_CULTURE_ARCH_HEADING2_BODY"> 
 			<Text>
-				Once you've researched Archaeology, there will be a new resource that appears on the map called "Antiquity Sites". These are locations that note real events from earlier in your game, like battles that took place on a particular hex, or perhaps a Barbarian camp. To take advantage of these sites, you will need to construct an "Archaeologist" that can extract an Artifact from the site, or build a Landmark.
+				Once you've researched Archaeology, there will be a new resource that appears on the map called "Antiquity Sites". These are locations that note real events from earlier in your game, like battles that took place on a particular hex, or perhaps a Barbarian camp. To take advantage of these sites, you will need to construct an "Archaeologist" that can extract an Artifact from the site, or build a Landmark.[NEWLINE][NEWLINE]On Snowve's mirrored maps, the sites are mirrored too: each one has a twin on the mirror tile in the other half, with the same era, the same type of Artifact and the same Hidden roll.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CULTURE_ARCH_HEADING2_TITLE"> 
@@ -112825,7 +113069,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters, and Nuclear Missile units. Air and Helicopter Units recieve +15 Experience.
+				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+25% [ICON_PRODUCTION] Production towards Air Units, Helicopters, and Nuclear Missile units. Air and Helicopter Units receive +15 Experience.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT"> 
@@ -114491,7 +114735,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATION_WEALTH_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Wealth of Nations[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold from Trading Posts, Chateaus, Entrepots, Kasbahs, Caers, Brazilwood Camps, and Mottes, +5 [ICON_GOLD] Gold from Customs Houses. Provides a free Great Merchant.
+				[COLOR_POSITIVE_TEXT]Wealth of Nations[ENDCOLOR][NEWLINE]Great Merchants can conduct Trade Missions in a teammate's territory. +5 [ICON_GOLD] Gold from Customs Houses. Provides a free Great Merchant.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATION_WEALTH_TEXT"> 
@@ -114526,7 +114770,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] +1 [ICON_HAPPINESS_1] Happiness from Monuments, Amphitheaters, Opera Houses.
+				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] +25% [ICON_RESEARCH] Science in the National College and Oxford University cities. +25% [ICON_CULTURE] Culture in the National Epic and Hermitage cities. +25% [ICON_GOLD] Gold in the East India Company city. +25% [ICON_PRODUCTION] Production in the Ironworks city. +25 [ICON_PEACE] Faith from the Grand Temple. +25% local [ICON_HAPPINESS_1] Happiness in the Circus Maximus city. Units trained in the Heroic Epic city get +30 XP.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_TEXT"> 
@@ -114776,7 +115020,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WORKERS_FACULTIES_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Workers' Faculties[ENDCOLOR][NEWLINE]Factories increase a City's [ICON_RESEARCH] Science output by 20%.
+				[COLOR_POSITIVE_TEXT]Workers' Faculties[ENDCOLOR][NEWLINE]Factories increase a City's [ICON_RESEARCH] Science output by 25%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_WORKERS_FACULTIES_TEXT"> 
@@ -116807,10 +117051,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>AI Settings</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_AI_SETTINGS_HELP">
-			<Text>Click to show or hide the options that only matter with AI players.</Text>
+			<Text>Show or hide the options that only affect AI players.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SNOWVE_DLC_ALLOWED_HELP">
-			<Text>Click to show or hide the DLC allowed in this game.</Text>
+			<Text>Show or hide the DLC allowed in this game.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_VICTORY_TYPES_HELP">
+			<Text>Show or hide the victory types allowed in this game.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SNOWVE_MAP_SETTINGS">
 			<Text>Map Settings</Text>
@@ -116851,12 +117098,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SNOWVE_MO_SORT_PROMOTIONS">
 			<Text>Sort by number of chosen promotions</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_GAME_OPTION_HIGH_CONTRAST_CIV_COLORS">
-			<Text>Civ Colors: High Contrast</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_GAME_OPTION_HIGH_CONTRAST_CIV_COLORS_HELP">
-			<Text>The players get six high-contrast color schemes (those of England, Russia, Greece, Jerusalem, Arabia and Babylon) in random order, instead of their civilization's own colors.[NEWLINE]With more than six players, the others keep their own colors.</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY">
 			<Text>Snow Penalty</Text>
 		</Replace>
@@ -116869,6 +117110,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_GAME_OPTION_AUTOCRACY_WORKER_TERRAIN_HELP">
 			<Text>Adopting Autocracy makes your Workers ignore terrain movement costs. Uncheck to turn that bonus off for this game; the rest of Autocracy is unchanged.</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_MIDDLE_CS">
+			<Text>Middle City-States</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_MIDDLE_CS_HELP">
+			<Text>The game's city-states start on the middle of the map, in mirrored pairs: one pair on the top and bottom edges, the rest spread evenly between them. There is one pair per player on a team; set City-States to at least twice the players per team, and extra city-states are removed. Each has one city-state luxury on its city tile, never grows, builds, fires or expands its borders, and is at war with everyone it meets. Capturing one is free: no resistance, and it adds nothing to policy, tech or building costs or to Unhappiness. It can't be razed, liberated or destroyed by nukes. Players can settle next to a neutral one. Needs a mirrored map with a land middle.</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_UNIT_BOER_WORKER">
 			<Text>Trekboer</Text>
 		</Replace>
@@ -120429,7 +120676,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPAIR_IMPROVEMENT_HELP"> 
 			<Text>
-				If a Tile Improvement or Route has been pillaged, a Worker may repair it. A repair takes 2 turns on any tile (fewer with Worker speed bonuses) and fixes the Improvement first, then the Route. No Road or Railroad can be built on a tile whose Route is pillaged until it is repaired.
+				If a Tile Improvement or Route has been pillaged, a Worker may repair it. A repair takes 2 turns on any tile, whatever the Worker's speed bonuses, and fixes the Improvement first, then the Route. A pillaged Road or Railroad can also be built over instead of repaired.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPAIR_IMPROVEMENT_REC"> 
@@ -120885,6 +121132,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNEMPLOYEDCITIZENS">
 			<Text>
 				Unemployed Citizens
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_FOODKEPT">
+			<Text>
+				Food [ICON_FOOD] Carried Over on Growth
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GREATPEOPLEGROUP">
@@ -128537,6 +128789,13 @@ The ship has weather'd every rack; the prize we sought is won."
 				No techs to steal
 			</Text>
 		</Replace>
+		<!-- Snowve: spies can't steal technologies (CvPlayerEspionage::ProcessSpy). A spy with surveillance established
+		     reports this as its State (Player:GetEspionageSpies) when the city's owner knows a technology that the viewer's
+		     team doesn't; the espionage screen then shows it as the spy's activity. Otherwise the activity is "Monitoring
+		     Activity" with the line above under it. -->
+		<Row Tag="TXT_KEY_SNOWVE_SPY_TECHS_AHEAD">
+			<Text>Has techs you don't</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_SPY_STATE_GATHERING_INTEL"> 
 			<Text>
 				Gathering Intelligence
@@ -135654,12 +135913,32 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POTALA"> 
 			<Text>
-				Upon the Discovery of Drama and Poetry, receive a free stupa in the [ICON_CAPITAL] Capital that provides[NEWLINE]+2 [ICON_CULTURE] Culture, [ICON_RESEARCH] Science, [ICON_PRODUCTION] Production, [ICON_FOOD] Food, [ICON_GOLD] Gold and [ICON_PEACE] Faith.[NEWLINE]Receive +1 of those yields at Education, Acoustics, Industrialization, Radio, Radar and Globalization
+				The [ICON_CAPITAL] Capital and the first City founded by a [COLOR_POSITIVE_TEXT]Dalai Lama[ENDCOLOR] receive +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, +2 [ICON_RESEARCH] Science, +2 [ICON_CULTURE] Culture and +2 [ICON_PEACE] Faith upon the discovery of [COLOR_CYAN]Drama and Poetry[ENDCOLOR]. Receive +1 of those yields for every Era you advance to after the Classical Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_POTALA_SHORT"> 
 			<Text>
 				Eightfold Path to Nirvana
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TIBET_HELP">
+			<Text>
+				Eightfold Path to Nirvana. Each copy provides +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_GOLD] Gold, [ICON_RESEARCH] Science, [ICON_CULTURE] Culture and [ICON_PEACE] Faith. After [COLOR_CYAN]Drama and Poetry[ENDCOLOR], the [ICON_CAPITAL] Capital and the first City founded by a Dalai Lama have 2 copies in the Classical Era and 1 more for every later Era.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TIBET_DALAI_LAMA_CITY_DESC">
+			<Text>
+				Founded by the Dalai Lama
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_TIBET_DALAI_LAMA_CITY_HELP">
+			<Text>
+				Marks a City founded by a Dalai Lama. The first such City receives the same yields as the [ICON_CAPITAL] Capital from Eightfold Path to Nirvana.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_IMPROVEMENT_TIBET_BUILD_HELP">
+			<Text>
+				+1 [ICON_CULTURE] Culture for each adjacent Mountain. Preserves Forest and Jungle. +1 [ICON_PEACE] Faith at [COLOR_CYAN]Theology[ENDCOLOR], +1 [ICON_CULTURE] Culture at [COLOR_CYAN]Acoustics[ENDCOLOR], +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold at [COLOR_CYAN]Flight[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_PRAIRIE"> 
@@ -136763,7 +137042,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AIRSHIP_HELP"> 
 			<Text>
-				First airship unit, able to move over land and sea.  Powerful against land targets, but vulnerable to Flyers.
+				First airship unit, able to move over land and sea.  May cross the center split without restriction, and takes no damage from the Snow Penalty.  Cannot pillage.  Powerful against land targets, but vulnerable to Flyers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AIRSHIP_STRATEGY"> 
@@ -137270,7 +137549,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		
 		<Replace Tag="TXT_KEY_UNIT_DALAILAMA_HELP"> 
 			<Text>
-				The Dalai Lama is the Tibetan replacement for the Settler. It has 1 religion spread and 1 extra sight.
+				The Dalai Lama is the Tibetan replacement for the [ICON_PROPHET] Great Prophet. Besides what a Great Prophet can do, it can found a City or start a 6-turn [ICON_GOLDEN_AGE] Golden Age (consuming the unit). It has no Sight penalty and can spread [ICON_RELIGION] Religion 1 more time.[NEWLINE][NEWLINE]The first City founded by a Dalai Lama receives the same yields as the [ICON_CAPITAL] Capital from Eightfold Path to Nirvana.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_DALAI_LAMA"> 
@@ -143153,7 +143432,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES">
-			<Text>Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +15% [ICON_PRODUCTION] Production when constructing Buildings)</Text>
+			<Text>Use 130 [ICON_PEACE] Faith to purchase Synagogues (+2 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_PRODUCTION] Production, +1 [ICON_HAPPINESS_1] Happiness, +10% [ICON_PRODUCTION] Production when constructing Buildings)</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_SYNAGOGUES_SHORT">
@@ -143199,19 +143478,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BUILDING_CHURCH">
 			<Text>Church</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_MAN" />
-		<Row Tag="TXT_KEY_BELIEF_MAN">
-			<Text>Use 250 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION], [ICON_GOLD], [ICON_FOOD], and +1 of each of those yields from each Luxury Resource)</Text>
-		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_MAN_SHORT" />
-		<Row Tag="TXT_KEY_BELIEF_MAN_SHORT">
-			<Text>Mandirs</Text>
-		</Row>
 
-		<Delete Tag="TXT_KEY_BUILDING_MAN" />
-		<Row Tag="TXT_KEY_BUILDING_MAN">
-			<Text>Mandir</Text>
-		</Row>
 		<Row Tag="TXT_KEY_BELIEF_MONA">
 			<Text>Use 50 [ICON_PEACE] Faith to purchase Monasteries (+1 [ICON_CULTURE] Culture and [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture and [ICON_PEACE] Faith from each Luxury Resource)</Text>
 		</Row>
@@ -143262,7 +143529,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hajj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS">
-			<Text>+2 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS_SHORT">
 			<Text>Christmas</Text>
@@ -143306,7 +143573,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food, +3 [ICON_CULTURE] Culture, and +3 [ICON_PEACE] Faith in cities with two or more faith purchased buildings.</Text>
+			<Text>+3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food, and +3 [ICON_CULTURE] Culture in cities with two or more faith purchased buildings.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT" />
 		<Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
@@ -143346,7 +143613,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<!-- Followers -->
 		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM">
-			<Text>Barracks provide +4 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, and +1 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>Barracks provide +3 [ICON_PEACE] Faith, +1 [ICON_GOLD] Gold, +1 [ICON_FOOD] Food, and +1 [ICON_HAPPINESS_1] Happiness.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_BLESSED_ARM_SHORT">
 			<Text>Blessed Armaments</Text>
@@ -143379,12 +143646,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				+2 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food and +4 [ICON_PEACE] Faith from Temples. [COLOR_RED] Cannot be picked with Choral Music or Religious Center [ENDCOLOR] 
 			</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ" />
-		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
-			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from shrines; +3 [ICON_CULTURE] Culture +3 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
+		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIC" />
+		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIC">
+			<Text>+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from shrines; +3 [ICON_CULTURE] Culture +2 [ICON_PEACE] Faith, and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED] Cannot be picked with Feed the World or Religious Center [ENDCOLOR] </Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT" />
-		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
+		<Delete Tag="TXT_KEY_BELIEF_CHORAL_MUSIC_SHORT" />
+		<Row Tag="TXT_KEY_BELIEF_CHORAL_MUSIC_SHORT">
 			<Text>Choral Music</Text>
 		</Row>
 		<!-- Pantheons -->
@@ -143954,6 +144221,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BUILDING_HUACA">
 			<Text>Huaca</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BELIEF_SHINSEN">
+			<Text>Use 120 [ICON_PEACE] Faith to purchase Shinsen (+2 [ICON_PEACE] Faith, +2 [ICON_CULTURE] Culture; +1 [ICON_CITIZEN] Population and +1 [ICON_HAPPINESS_1] Happiness in the City when purchased)</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SHINSEN_SHORT">
 			<Text>Shinsen</Text>
 		</Row>
@@ -144384,7 +144654,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>In a city with a Township and Village Enterprise, +2 [ICON_PRODUCTION] Production for each building which is enabled by luxuries or is a Lighthouse.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_NO_ACTION_ERA_TECH_COUNT_MAX">
-		<Text>[NEWLINE]Only {1_Num} allowed by the technologies you know. Discover more to build more.</Text>
+		<Text>[NEWLINE]Your technologies allow only {1_Num}. Research more to build more.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_TYPE_59">
 		<Text>Type 59</Text>
@@ -145189,7 +145459,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>c. 256 - 195 BC</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_HAN_SILK_ROAD_DESC">
-		<Text>+1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold for every land connection to another city (including other players' cities).[NEWLINE]+10 [ICON_CULTURE] Culture, +10 [ICON_GOLD] Gold and +10 [ICON_PEACE] Faith for each enemy unit killed in or next to Han territory.</Text>
+		<Text>+1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold for every land connection to another city (including other players' cities). A city doesn't count if a shortest road to it passes through or next to another city.[NEWLINE]+10 [ICON_CULTURE] Culture, +10 [ICON_GOLD] Gold and +10 [ICON_PEACE] Faith for each enemy unit killed in or next to Han territory.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_HAN_SILK_ROAD_SHORT_DESC">
 		<Text>Silk Road</Text>
@@ -145585,10 +145855,10 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1902 - 1989 AD</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_IRAN_MAALIM_DESC">
-		<Text>+1% [ICON_PRODUCTION] Production and +1% [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital for each building and National Wonder in it. Units and buildings that require [ICON_RES_URANIUM] Uranium (nuclear weapons, the Nuclear Plant, the Giant Death Robot) take twice as long to build.</Text>
+		<Text>+1% [ICON_PRODUCTION] Production and +1% [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital for each building and National Wonder in it.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_IRAN_MAALIM_SHORT_DESC">
-		<Text>Maālim fī at-Tarīq</Text>
+		<Text>Ma'alim fi at-Tariq</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PRODMOD_CAPITAL_BUILDINGS_TRAIT">
 		<Text>[NEWLINE][ICON_BULLET]Buildings in the [ICON_CAPITAL] Capital (Trait): {1_Num}%</Text>
@@ -145612,7 +145882,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Shahed Drone</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_SHAHED_DRONE_HELP">
-		<Text>Unique Guided Missile for Iran. Can only be purchased, for 600 [ICON_GOLD] Gold. Single use, with a range of 6; can be stationed in cities or carried by gunpowder units (one per unit). 70 [ICON_RANGE_STRENGTH] Ranged Strength, reduced by 5 for every 2 tiles to its target. Can be intercepted, but takes 75% less damage from interception. +100% against cities and +50% against gunpowder units. Cannot gain promotions.</Text>
+		<Text>Unique Guided Missile for Iran. Can only be purchased, for 600 [ICON_GOLD] Gold. Single use, with a range of 6; can be stationed in cities or carried by gunpowder units (one per unit). 80 [ICON_RANGE_STRENGTH] Ranged Strength, reduced by 5 for every 2 tiles to its target. Can be intercepted, but takes 75% less damage from interception. +100% against cities and +50% against gunpowder units. Cannot gain promotions.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_SHAHED_DRONE_STRATEGY">
 		<Text>The Shahed Drone is a cheap, single-use strike that cannot be built, only bought. Keep a few in your cities or riding with your infantry, which can carry one each, and send them at enemy cities and gunpowder units close by: every 2 tiles of distance costs it 5 strength, so it hits hardest at short range. Enemy interceptors can still shoot it down, but do far less damage to it than to other aircraft.</Text>
@@ -145810,7 +146080,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1901 - 1975 AD</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_DESC">
-		<Text>+3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed, also on tiles you gain later. Reaching Education places the world's Antiquity Sites if no one has researched Archaeology yet.</Text>
+		<Text>+3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed. Reaching Education places the world's Antiquity Sites. The first time a city completes a University, an Antiquity Site appears near it.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_SHORT_DESC">
 		<Text>Bunkazai</Text>

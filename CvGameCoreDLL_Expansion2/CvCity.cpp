@@ -42,6 +42,7 @@
 #include "cvStopWatch.h"
 #include "CvCityManager.h"
 #include "CvSentry.h"
+extern volatile unsigned int g_uiSnowveDeleteEpoch;	// CvLuaSupport.cpp
 
 #include <sstream>
 
@@ -51,7 +52,9 @@
 OBJECT_VALIDATE_DEFINITION(CvCity)
 
 #ifdef SNOWVE_SENTRY_MONITORING
-/// Reports a completed WORLD wonder: which wonder, who built it, where, what turn. Builder's client
+/// Reports a completed WORLD wonder to Sentry Logs: which wonder, who built it, where, what turn.
+/// Switched off for now: its call in popOrder is commented out. As error events, wonders were most of
+/// the monthly error quota, which from Nov 9 2026 left no room for crash reports. Builder's client
 /// only -- popOrder runs on every machine. World wonders only; national ones would triple volume (swap
 /// isWorldWonderClass for isNationalWonderClass to include them). Hooked here rather than
 /// CreateBuilding, which also fires for free grants that were never built.
@@ -119,7 +122,7 @@ static void SentryReportWonderBuilt(CvCity& kCity, CvBuildingEntry* pkBuildingIn
 		"turn", strTurn.c_str(),
 		"team", strTeam.c_str(),
 		NULL };
-	CvSentry::CaptureMessage("info", ossMessage.str().c_str(), pTags, ossExtra.str().c_str());
+	CvSentry::CaptureLog("info", ossMessage.str().c_str(), pTags, ossExtra.str().c_str());
 }
 #endif	// SNOWVE_SENTRY_MONITORING
 
@@ -187,6 +190,7 @@ void SyncCities()
 // clears ALL deltas for ALL units
 void ClearCityDeltas()
 {
+	EnterCriticalSection(&g_CitySyncLock);
 	std::set<CvCity*>::iterator i;
 	for(i = citiesToCheck.begin(); i != citiesToCheck.end(); ++i)
 	{
@@ -198,6 +202,7 @@ void ClearCityDeltas()
 			archive.clearDelta();
 		}
 	}
+	LeaveCriticalSection(&g_CitySyncLock);
 }
 }
 
@@ -412,8 +417,11 @@ CvCity::CvCity() :
 //	--------------------------------------------------------------------------------
 CvCity::~CvCity()
 {
+	++g_uiSnowveDeleteEpoch;
 	CvCityManager::OnCityDestroyed(this);
+	EnterCriticalSection(&FSerialization::g_CitySyncLock);	// the constructor's insert and SyncCities take it too
 	FSerialization::citiesToCheck.erase(this);
+	LeaveCriticalSection(&FSerialization::g_CitySyncLock);
 
 	uninit();
 
@@ -806,6 +814,8 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 		chooseProduction();
 	}
 
+	// Snowve: the team's city spot marks around a new city are done with (UI/SnowveSettlePlans.lua)
+	GC.getGame().ClearSettlePlanMarksNear(getTeam(), getX(), getY());
 }
 
 //	--------------------------------------------------------------------------------
@@ -1741,11 +1751,13 @@ void CvCity::doTurn()
 
 		// Religion yields (see plans/religion-yields.md), measured with the same state that growth and production use
 		int aiReligionYields[NUM_YIELD_TYPES + 1];
-		GetReligionYieldsTimes100(aiReligionYields);
-		for(int iI = 0; iI <= NUM_YIELD_TYPES; iI++)
+		int iReligionProductionModifiedTimes100 = 0;
+		GetReligionYieldsTimes100(aiReligionYields, &iReligionProductionModifiedTimes100);
+		for(int iYield = 0; iYield <= NUM_YIELD_TYPES; iYield++)
 		{
-			GET_PLAYER(getOwner()).ChangeReligionYieldTimes100(iI, aiReligionYields[iI]);
+			GET_PLAYER(getOwner()).ChangeReligionYieldTimes100(iYield, aiReligionYields[iYield]);
 		}
+		GET_PLAYER(getOwner()).ChangeReligionProductionModifiedTimes100(iReligionProductionModifiedTimes100);
 
 		doGrowth();
 
@@ -1780,13 +1792,14 @@ void CvCity::doTurn()
 		DoTestResourceDemanded();
 
 		// Culture accumulation
-		if (getJONSCulturePerTurnTimes100() > 0)
+		// Middle City-States option: a neutral middle city-state's borders never grow
+		if (getJONSCulturePerTurnTimes100() > 0 && !IsNeutralMiddleCityState())
 		{
 			ChangeJONSCultureStoredTimes100(getJONSCulturePerTurnTimes100());
 		}
 
 		// Enough Culture to acquire a new Plot?
-		if (GetJONSCultureStoredTimes100() >= GetJONSCultureThreshold() * 100)
+		if (GetJONSCultureStoredTimes100() >= GetJONSCultureThreshold() * 100 && !IsNeutralMiddleCityState())
 		{
 			DoJONSCultureLevelIncrease();
 		}
@@ -2609,6 +2622,12 @@ bool CvCity::isBuildingsMaxed() const
 bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool bIgnoreCost, bool bWillPurchase, CvString* toolTipSink) const
 {
 	VALIDATE_OBJECT
+
+	// Middle City-States option: a neutral middle city-state builds nothing
+	if(IsNeutralMiddleCityState())
+	{
+		return false;
+	}
 	if(eUnit == NO_UNIT)
 	{
 		return false;
@@ -2745,6 +2764,12 @@ bool CvCity::canTrain(UnitCombatTypes eUnitCombat) const
 bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVisible, bool bIgnoreCost, CvString* toolTipSink) const
 {
 	VALIDATE_OBJECT
+
+	// Middle City-States option: a neutral middle city-state builds nothing
+	if(IsNeutralMiddleCityState())
+	{
+		return false;
+	}
 	BuildingTypes ePrereqBuilding;
 	int iI;
 
@@ -2938,6 +2963,12 @@ bool CvCity::canCreate(ProjectTypes eProject, bool bContinue, bool bTestVisible)
 {
 	VALIDATE_OBJECT
 
+	// Middle City-States option: a neutral middle city-state builds nothing
+	if(IsNeutralMiddleCityState())
+	{
+		return false;
+	}
+
 	if(!(GET_PLAYER(getOwner()).canCreate(eProject, bContinue, bTestVisible)))
 	{
 		return false;
@@ -3006,6 +3037,12 @@ bool CvCity::canPrepare(SpecialistTypes eSpecialist, bool bContinue) const
 bool CvCity::canMaintain(ProcessTypes eProcess, bool bContinue) const
 {
 	VALIDATE_OBJECT
+
+	// Middle City-States option: a neutral middle city-state builds nothing
+	if(IsNeutralMiddleCityState())
+	{
+		return false;
+	}
 
 	if(!(GET_PLAYER(getOwner()).canMaintain(eProcess, bContinue)))
 	{
@@ -6300,7 +6337,8 @@ void CvCity::processResource(ResourceTypes eResource, int iChange)
 /// Place eResource (quantity 1) on the first tile of this city, in ring order, that its owner owns and that is
 /// land, not mountain or snow, has no resource, and has no feature other than forest or jungle; then notify the
 /// owner. Nothing happens if no tile qualifies. Used by Buildings.ResourceSpawn (Mongolia's Horses, India's
-/// Cattle, Nubia's Iron) and Buildings.ResourceSpawnAllCities (Iran's Oil).
+/// Cattle, Nubia's Iron, Japan's antiquity sites) and Buildings.ResourceSpawnAllCities (Iran's Oil). An antiquity
+/// site also skips other cities and Great Person improvements, and gets its artifact (CvGame::PopulateLateDigSite).
 void CvCity::SpawnResource(ResourceTypes eResource)
 {
 	VALIDATE_OBJECT
@@ -6308,6 +6346,8 @@ void CvCity::SpawnResource(ResourceTypes eResource)
 	{
 		return;
 	}
+
+	const bool bArtifact = (eResource == static_cast<ResourceTypes>(GC.getARTIFACT_RESOURCE()) || eResource == static_cast<ResourceTypes>(GC.getHIDDEN_ARTIFACT_RESOURCE()));
 
 	bool bPlotFound = false;
 	CvPlot* pLoopPlot;
@@ -6325,7 +6365,9 @@ void CvCity::SpawnResource(ResourceTypes eResource)
 			// check the tile is not a snow tile
 			pLoopPlot->getTerrainType() != TERRAIN_SNOW &&
 			// chek the feature type is either no feature, forest, or jungle
-			(pLoopPlot->getFeatureType() == NO_FEATURE || pLoopPlot->getFeatureType() == FEATURE_FOREST || pLoopPlot->getFeatureType() == FEATURE_JUNGLE))
+			(pLoopPlot->getFeatureType() == NO_FEATURE || pLoopPlot->getFeatureType() == FEATURE_FOREST || pLoopPlot->getFeatureType() == FEATURE_JUNGLE) &&
+			// an antiquity site (Japan's bonus sites) can't go where a dig couldn't: another city, a Great Person improvement
+			(!bArtifact || (!pLoopPlot->isCity() && (pLoopPlot->getImprovementType() == NO_IMPROVEMENT || !GC.getImprovementInfo(pLoopPlot->getImprovementType())->IsCreatedByGreatPerson()))))
 		{
 			bPlotFound = true;
 			iValidPlot = iCityPlotLoop;
@@ -6337,6 +6379,12 @@ void CvCity::SpawnResource(ResourceTypes eResource)
 		CvPlot* pPlot = GetCityCitizens()->GetCityPlotFromIndex(iValidPlot);
 
 		pPlot->setResourceType(eResource, 1);
+		// Japan's bonus antiquity sites: once the world's sites are placed, the site gets its artifact here; before,
+		// SpawnArchaeologySitesHistorically fills it with the others
+		if (bArtifact && GC.getGame().IsArchaeologyTriggered())
+		{
+			GC.getGame().PopulateLateDigSite(*pPlot);
+		}
 		// Iran's oil company: shown to the owner at once if it reveals this resource in its borders
 		pPlot->UpdateResourceRevealInBorders();
 		const char* resourceName = "";
@@ -7356,12 +7404,22 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 
 //	--------------------------------------------------------------------------------
 /// Religion's share of this city's yields this turn, times 100 (see plans/religion-yields.md).
-/// Counts belief yields on worked tiles and in the city, buildings unlocked by beliefs (FaithBuilding),
-/// and belief % modifiers. aiYields needs NUM_YIELD_TYPES + 1 entries; the last one is Happiness.
-void CvCity::GetReligionYieldsTimes100(int* aiYields)
+/// Counts belief yields on worked tiles and in the city and buildings unlocked by beliefs (FaithBuilding),
+/// unmodified: policy, building and other city % modifiers are left out, so the graph doesn't follow what the
+/// city is building. Religion's own % modifiers (Synagogue, Religious Community, Mithraea, Vihara, Monument to
+/// the Gods, belief growth modifiers) count as their percent of the city's raw base yield. Pagoda food kept is
+/// added when the city grows (doGrowth). aiYields needs NUM_YIELD_TYPES + 1 entries; the last one is Happiness.
+/// piModifiedProductionTimes100, if given, gets religion's Production measured with every modifier instead: religion's
+/// base gets all of the city's modifiers on what it is building (policies, buildings, ...), the rest of the base gets
+/// religion's own modifiers (REPLAYDATASET_RELIGION_PRODUCTION_MODIFIED, the graph's measure before it went unmodified).
+void CvCity::GetReligionYieldsTimes100(int* aiYields, int* piModifiedProductionTimes100)
 {
 	VALIDATE_OBJECT
 	CvPlayer& kPlayer = GET_PLAYER(getOwner());
+	if(piModifiedProductionTimes100 != NULL)
+	{
+		*piModifiedProductionTimes100 = 0;
+	}
 
 	int aiBase[NUM_YIELD_TYPES];	// religion's yields before modifiers
 	int aiMod[NUM_YIELD_TYPES];		// religion's own % modifiers
@@ -7487,20 +7545,22 @@ void CvCity::GetReligionYieldsTimes100(int* aiYields)
 
 	const bool bNoYields = IsResistance() || IsRazing();
 
-	// Food, Production, Gold, Science: religion's base gets every modifier; the rest of the base gets religion's modifiers
+	// Food, Production, Gold, Science: religion's base yield, plus religion's own % modifiers on the city's raw base
+	int iRawFoodTimes100 = 0;
 	for(int iYield = 0; iYield <= YIELD_SCIENCE; iYield++)
 	{
 		const YieldTypes eYield = (YieldTypes)iYield;
 		int iBaseTimes100 = getBaseYieldRate(eYield) * 100;
 		iBaseTimes100 += GetYieldPerPopTimes100(eYield) * getPopulation();
 		iBaseTimes100 += GetYieldPerReligionTimes100(eYield) * iNumReligions;
+		if(eYield == YIELD_FOOD)
+		{
+			iRawFoodTimes100 = iBaseTimes100;
+		}
 
 		int iReligionMod = aiMod[iYield];
-		int iExtraMod = 0;
 		if(eYield == YIELD_PRODUCTION)
 		{
-			iExtraMod = getProductionModifier();
-
 			const OrderData* pOrderNode = headOrderQueueNode();
 			if(pOrderNode != NULL && pOrderNode->eOrderType == ORDER_CONSTRUCT)
 			{
@@ -7521,8 +7581,13 @@ void CvCity::GetReligionYieldsTimes100(int* aiYields)
 			}
 		}
 
-		aiYields[iYield] = aiBase[iYield] * getBaseYieldRateModifier(eYield, iExtraMod);
-		aiYields[iYield] += (iBaseTimes100 - aiBase[iYield] * 100) * iReligionMod / 100;
+		aiYields[iYield] = aiBase[iYield] * 100 + iBaseTimes100 * iReligionMod / 100;
+
+		if(eYield == YIELD_PRODUCTION && piModifiedProductionTimes100 != NULL && !bNoYields && !kPlayer.IsAnarchy())
+		{
+			*piModifiedProductionTimes100 = aiBase[iYield] * getBaseYieldRateModifier(eYield, getProductionModifier());
+			*piModifiedProductionTimes100 += (iBaseTimes100 - aiBase[iYield] * 100) * iReligionMod / 100;
+		}
 
 		if(bNoYields && eYield != YIELD_FOOD)
 		{
@@ -7534,24 +7599,21 @@ void CvCity::GetReligionYieldsTimes100(int* aiYields)
 		}
 	}
 
-	// Food: growth modifiers only apply to the surplus
+	// Food: religion's growth modifier on the raw surplus (growth modifiers only apply to the surplus)
 	if(!isFoodProduction())
 	{
-		const int iSurplusTimes100 = getYieldRateTimes100(YIELD_FOOD, false) - foodConsumption() * 100;
+		const int iSurplusTimes100 = iRawFoodTimes100 - foodConsumption() * 100;
 		if(iSurplusTimes100 > 0)
 		{
 			int iReligionGrowthMod = 0;
-			const int iGrowthMod = getGrowthModifier(NULL, &iReligionGrowthMod);
-			const int iReligionFood = aiYields[YIELD_FOOD];
-			const int iReligionSurplus = std::max(0, std::min(iReligionFood, iSurplusTimes100));
-			aiYields[YIELD_FOOD] += iReligionSurplus * (iGrowthMod - 100) / 100;
-			aiYields[YIELD_FOOD] += (iSurplusTimes100 - iReligionSurplus) * iReligionGrowthMod / 100;
+			getGrowthModifier(NULL, &iReligionGrowthMod);
+			aiYields[YIELD_FOOD] += iSurplusTimes100 * iReligionGrowthMod / 100;
 		}
 	}
 
-	// Culture and Faith use their own modifiers
-	aiYields[YIELD_CULTURE] = bNoYields ? 0 : aiBase[YIELD_CULTURE] * getJONSCultureModifier();
-	aiYields[YIELD_FAITH] = bNoYields ? 0 : aiBase[YIELD_FAITH] * (IsPuppet() ? 100 + GC.getPUPPET_FAITH_MODIFIER() : 100);
+	// Culture and Faith: unmodified (no culture modifiers, no puppet faith penalty)
+	aiYields[YIELD_CULTURE] = bNoYields ? 0 : aiBase[YIELD_CULTURE] * 100;
+	aiYields[YIELD_FAITH] = bNoYields ? 0 : aiBase[YIELD_FAITH] * 100;
 
 	// Happiness: local happiness with religion minus without it, both under the local cap
 	const int iReligionHappiness = GetLocalHappinessFromReligion() + iHappinessFromFaithBuildings;
@@ -7675,6 +7737,24 @@ bool CvCity::isCapital() const
 {
 	VALIDATE_OBJECT
 	return (GET_PLAYER(getOwner()).getCapitalCity() == this);
+}
+
+//	--------------------------------------------------------------------------------
+/// Middle City-States option: was this city founded by a city-state (a middle city-state)? Stays true after any number
+/// of captures: it still can't be razed or destroyed by nukes, and its owner pays nothing for it (CvPlayer costs).
+bool CvCity::IsMiddleCityState() const
+{
+	VALIDATE_OBJECT
+	return GC.getGame().IsMiddleCityStatesOption() && getOriginalOwner() != NO_PLAYER && GET_PLAYER(getOriginalOwner()).isMinorCiv();
+}
+
+//	--------------------------------------------------------------------------------
+/// Middle City-States option: is this a middle city-state still owned by its city-state? While neutral it doesn't
+/// grow, build, fire or expand its borders, and doesn't keep players from settling near it.
+bool CvCity::IsNeutralMiddleCityState() const
+{
+	VALIDATE_OBJECT
+	return GC.getGame().IsMiddleCityStatesOption() && GET_PLAYER(getOwner()).isMinorCiv();
 }
 
 //	--------------------------------------------------------------------------------
@@ -8412,7 +8492,7 @@ void CvCity::setPopulation(int iNewValue, bool bReassignPop /* = true */)
 		//updateGenericBuildings();
 		updateStrengthValue();
 
-		DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
+		SetCityInfoDirtyForActiveTeam();
 	}
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
@@ -8935,7 +9015,7 @@ int CvCity::GetEmpireSizeYieldPenalty(YieldTypes eIndex) const
 /// - University science cost: UNIVERSITY_COST_SCIENCE_MODIFIER (+33%) minus UNIVERSITY_SCIENCE_PENALTY_PER_CITY
 ///   percent for each city we hold, counted as for Policy costs (CvPlayer::GetMaxEffectiveCities): no puppets, no
 ///   cities being razed or awaiting the annex/raze decision, and it is the most we have ever held, so losing a
-///   city does not lower it. Never below 0%, so a University can never cost Science.
+///   city does not lower it. No floor: past 33 cities a University costs Science.
 int CvCity::GetUniversityScienceCostModifier(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
@@ -8961,7 +9041,7 @@ int CvCity::GetUniversityScienceCostModifier(YieldTypes eIndex) const
 	{
 		const int iBase = std::max(0, GC.getUNIVERSITY_COST_SCIENCE_MODIFIER());
 		const int iPenalty = GET_PLAYER(getOwner()).GetMaxEffectiveCities() * std::max(0, GC.getUNIVERSITY_SCIENCE_PENALTY_PER_CITY());
-		iTarget = iBase - std::min(iPenalty, iBase);
+		iTarget = iBase - iPenalty;
 	}
 	else
 	{
@@ -9400,13 +9480,13 @@ int CvCity::GetNumRoadConnectedCities() const
 
 //	--------------------------------------------------------------------------------
 /// How many other cities, anyone's, does a road or railroad link this city to directly? (Han)
-/// Depth-first over unpillaged route tiles from this city's tile. Each other city reached counts once,
-/// and the walk stops there rather than passing through it, so in a chain a - b - c, a counts b but
-/// not c, unless a separate road reaches c without passing through b. A road tile next to another city
-/// counts as reaching that city and stops the walk too: on a hex map the tiles around a city all touch
-/// their neighbours, so two roads that arrive at Pei from neighbouring sides touch each other just
-/// outside it, and without this Chang'an and Pengcheng would each count the other through that corner
-/// instead of meeting only through Pei. Only land routes count, so harbors and water connections do not.
+/// The road network is every unpillaged land route tile plus every city tile. A breadth-first search from this
+/// city gives the road distance (in tiles) to everything on it, passing through other cities too. Another city
+/// counts only if no shortest road to it touches a third city: no tile on any shortest path (ties included) is a
+/// third city or lies next to one. So in a chain a - b - c, a counts b but not c, and a longer road around b
+/// doesn't make c count either. On a hex map the tiles around a city all touch their neighbours, which is why
+/// passing next to a city counts as going through it: two roads arriving at Pei from neighbouring sides meet
+/// just outside it. Only land routes count, so harbors and water connections do not.
 void CvCity::UpdateRoadConnectedCities()
 {
 	VALIDATE_OBJECT
@@ -9416,18 +9496,20 @@ void CvCity::UpdateRoadConnectedCities()
 	if(GET_PLAYER(getOwner()).GetPlayerTraits()->IsAnyRoadConnectedCityYieldChange())
 	{
 		CvMap& kMap = GC.getMap();
-		std::vector<bool> abVisited(kMap.numPlots(), false);
-		std::vector<bool> abCityCounted(kMap.numPlots(), false);
-		std::vector<int> aiStack;
-
+		const int iNumPlots = kMap.numPlots();
 		const int iStartIndex = plot()->GetPlotIndex();
-		abVisited[iStartIndex] = true;
-		aiStack.push_back(iStartIndex);
 
-		while(!aiStack.empty())
+		// Road distance from this city to every tile of the network it reaches
+		std::vector<int> aiDistance(iNumPlots, -1);
+		std::vector<int> aiQueue;
+		std::vector<int> aiCitiesReached;
+		aiDistance[iStartIndex] = 0;
+		aiQueue.push_back(iStartIndex);
+
+		for(size_t uHead = 0; uHead < aiQueue.size(); uHead++)
 		{
-			const CvPlot* pPlot = kMap.plotByIndexUnchecked(aiStack.back());
-			aiStack.pop_back();
+			const int iIndex = aiQueue[uHead];
+			const CvPlot* pPlot = kMap.plotByIndexUnchecked(iIndex);
 
 			for(int iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; iDirectionLoop++)
 			{
@@ -9437,56 +9519,102 @@ void CvCity::UpdateRoadConnectedCities()
 					continue;
 				}
 
-				const int iIndex = pAdjacentPlot->GetPlotIndex();
-				if(abVisited[iIndex])
+				const int iAdjacentIndex = pAdjacentPlot->GetPlotIndex();
+				if(aiDistance[iAdjacentIndex] >= 0)
 				{
 					continue;
 				}
-				abVisited[iIndex] = true;
 
-				if(pAdjacentPlot->isCity())
+				const bool bCity = pAdjacentPlot->isCity();
+				if(!bCity && (pAdjacentPlot->getRouteType() == NO_ROUTE || pAdjacentPlot->IsRoutePillaged()))
 				{
-					if(!abCityCounted[iIndex])
+					continue;
+				}
+
+				aiDistance[iAdjacentIndex] = aiDistance[iIndex] + 1;
+				aiQueue.push_back(iAdjacentIndex);
+				if(bCity)
+				{
+					aiCitiesReached.push_back(iAdjacentIndex);
+				}
+			}
+		}
+
+		// For each city reached, walk back over every tile that lies on some shortest path to it (a neighbour one
+		// step closer to this city) and look for a third city on or next to those tiles
+		std::vector<int> aiSeenFor(iNumPlots, -1);
+		std::vector<int> aiStack;
+		for(size_t uCity = 0; uCity < aiCitiesReached.size(); uCity++)
+		{
+			const int iTargetIndex = aiCitiesReached[uCity];
+			bool bTouchesOtherCity = false;
+
+			aiStack.clear();
+			aiStack.push_back(iTargetIndex);
+			aiSeenFor[iTargetIndex] = iTargetIndex;
+
+			while(!aiStack.empty() && !bTouchesOtherCity)
+			{
+				const int iIndex = aiStack.back();
+				aiStack.pop_back();
+				const CvPlot* pPlot = kMap.plotByIndexUnchecked(iIndex);
+
+				if(iIndex != iTargetIndex)
+				{
+					if(pPlot->isCity())
 					{
-						abCityCounted[iIndex] = true;
-						iNumConnected++;
+						bTouchesOtherCity = true;
+						break;
 					}
+
+					for(int iRingLoop = 0; iRingLoop < NUM_DIRECTION_TYPES; iRingLoop++)
+					{
+						const CvPlot* pRingPlot = plotDirection(pPlot->getX(), pPlot->getY(), (DirectionTypes)iRingLoop);
+						if(pRingPlot == NULL || !pRingPlot->isCity())
+						{
+							continue;
+						}
+
+						const int iCityIndex = pRingPlot->GetPlotIndex();
+						if(iCityIndex != iStartIndex && iCityIndex != iTargetIndex)
+						{
+							bTouchesOtherCity = true;
+							break;
+						}
+					}
+					if(bTouchesOtherCity)
+					{
+						break;
+					}
+				}
+
+				const int iPreviousDistance = aiDistance[iIndex] - 1;
+				if(iPreviousDistance <= 0)
+				{
+					// Next step back is this city itself
 					continue;
 				}
 
-				if(pAdjacentPlot->getRouteType() == NO_ROUTE || pAdjacentPlot->IsRoutePillaged())
+				for(int iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; iDirectionLoop++)
 				{
-					continue;
-				}
-
-				// A road tile next to another city belongs to that city: count it and go no further this way
-				bool bNextToOtherCity = false;
-				for(int iRingLoop = 0; iRingLoop < NUM_DIRECTION_TYPES; iRingLoop++)
-				{
-					const CvPlot* pRingPlot = plotDirection(pAdjacentPlot->getX(), pAdjacentPlot->getY(), (DirectionTypes)iRingLoop);
-					if(pRingPlot == NULL || !pRingPlot->isCity())
+					const CvPlot* pAdjacentPlot = plotDirection(pPlot->getX(), pPlot->getY(), (DirectionTypes)iDirectionLoop);
+					if(pAdjacentPlot == NULL)
 					{
 						continue;
 					}
 
-					const int iCityIndex = pRingPlot->GetPlotIndex();
-					if(iCityIndex == iStartIndex)
+					const int iAdjacentIndex = pAdjacentPlot->GetPlotIndex();
+					if(aiDistance[iAdjacentIndex] == iPreviousDistance && aiSeenFor[iAdjacentIndex] != iTargetIndex)
 					{
-						continue;
-					}
-
-					bNextToOtherCity = true;
-					if(!abCityCounted[iCityIndex])
-					{
-						abCityCounted[iCityIndex] = true;
-						iNumConnected++;
+						aiSeenFor[iAdjacentIndex] = iTargetIndex;
+						aiStack.push_back(iAdjacentIndex);
 					}
 				}
+			}
 
-				if(!bNextToOtherCity)
-				{
-					aiStack.push_back(iIndex);
-				}
+			if(!bTouchesOtherCity)
+			{
+				iNumConnected++;
 			}
 		}
 	}
@@ -10429,7 +10557,37 @@ void CvCity::DoAnnex()
 //	--------------------------------------------------------------------------------
 int CvCity::GetLocalHappiness() const
 {
-	return std::min(GetLocalHappinessCap(), GetUncappedLocalHappiness());
+	int iLocalHappiness = std::min(GetLocalHappinessCap(), GetUncappedLocalHappiness());
+
+	// snowve: percent more from buildings (Buildings.LocalHappinessModifier), applied after the cap, so it can go
+	// past the city's population. Rounded down.
+	const int iModifier = GetLocalHappinessModifier();
+	if(iModifier != 0 && iLocalHappiness > 0)
+	{
+		iLocalHappiness = iLocalHappiness * (100 + iModifier) / 100;
+	}
+
+	return iLocalHappiness;
+}
+
+//	--------------------------------------------------------------------------------
+/// snowve: total percent more local Happiness from this city's buildings (Buildings.LocalHappinessModifier)
+int CvCity::GetLocalHappinessModifier() const
+{
+	int iModifier = 0;
+	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
+		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+		if(pkBuildingInfo == NULL || pkBuildingInfo->GetLocalHappinessModifier() == 0)
+		{
+			continue;
+		}
+
+		iModifier += pkBuildingInfo->GetLocalHappinessModifier() * GetCityBuildings()->GetNumBuilding(eBuilding);
+	}
+
+	return iModifier;
 }
 
 //	--------------------------------------------------------------------------------
@@ -12525,7 +12683,25 @@ void CvCity::updateStrengthValue()
 		m_iStrengthValue += /*3*/ GC.getCITY_STRENGTH_HILL_CHANGE();
 	}
 
-	DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
+	SetCityInfoDirtyForActiveTeam();
+}
+
+//	--------------------------------------------------------------------------------
+// CityInfo_DIRTY_BIT makes every PC redraw every city banner, the top panel and the civ list.
+// Only the active team's cities need that. Any other city only needs its own banner redrawn,
+// and only if the active team can see it. UI only, nothing synced.
+void CvCity::SetCityInfoDirtyForActiveTeam()
+{
+	const TeamTypes eActiveTeam = GC.getGame().getActiveTeam();
+	if(getTeam() == eActiveTeam || eActiveTeam == NO_TEAM)
+	{
+		DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
+	}
+	else if(plot()->isRevealed(eActiveTeam))
+	{
+		auto_ptr<ICvCity1> pCity = GC.WrapCityPointer(this);
+		DLLUI->SetSpecificCityInfoDirty(pCity.get(), CITY_UPDATE_TYPE_BANNER);
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -13827,7 +14003,8 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				}
 
 #ifdef SNOWVE_SENTRY_MONITORING
-				SentryReportWonderBuilt(*this, pkBuildingInfo);
+				// Wonder reports are off for now (see SentryReportWonderBuilt); uncomment to send them to Sentry Logs.
+				// SentryReportWonderBuilt(*this, pkBuildingInfo);
 #endif
 
 				int iLostProduction = std::max(0, iOverflow - iMaxOverflow);
@@ -15132,6 +15309,12 @@ void CvCity::doGrowth()
 		return;
 	}
 
+	// Middle City-States option: a neutral middle city-state stays at its starting population
+	if(IsNeutralMiddleCityState())
+	{
+		return;
+	}
+
 	int iDiff = foodDifferenceTimes100();
 
 	if(iDiff < 0)
@@ -15195,6 +15378,7 @@ void CvCity::doGrowth()
 				}
 			}
 
+			GET_PLAYER(getOwner()).ChangeFoodKeptThisTurn(getFoodKept());
 			changeFood(-(std::max(0, (growthThreshold() - getFoodKept()))));
 			changePopulation(1);
 
@@ -16613,6 +16797,10 @@ bool CvCity::canRangeStrike() const
 
 	// Can't shoot when in resistance
 	if(IsResistance() || IsRazing())
+		return false;
+
+	// Middle City-States option: a neutral middle city-state never fires
+	if(IsNeutralMiddleCityState())
 		return false;
 
 	// Can't shoot if we have no HP left (shouldn't really ever happen)

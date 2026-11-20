@@ -31,7 +31,6 @@ local g_SnowveOptionCategories = {
 	GAMEOPTION_REVEAL_SIDES = "Visibility",
 	GAMEOPTION_STRAT_REVEAL = "Visibility",
 	GAMEOPTION_TWEAKED_SCORING = "Visibility",
-	GAMEOPTION_HIGH_CONTRAST_CIV_COLORS = "Visibility",
 
 	GAMEOPTION_AI_GIMP_NO_RELIGION_SPREAD = "AI",
 	GAMEOPTION_AI_GIMP_NO_MINOR_RELIGION_SPREAD = "AI",
@@ -733,10 +732,12 @@ function RefreshMapScripts()
 	-- All the world builder scripts
 	GetWorldBuilderMaps(g_MapEntries);
 						
-	table.sort(g_MapEntries, function(a, b) return a.Name < b.Name end);
+	-- Snowve: the mod's maps first, under their own heading (MPGameDefaults.lua)
+	SnowveSortMapEntries(g_MapEntries, function(a, b) return a.Name < b.Name end);
 	
 	for i, script in ipairs(g_MapEntries) do
 	
+		AddSnowveMapHeading(pullDown, g_MapEntries, i);
 		controlTable = {};
 	    pullDown:BuildEntry( "InstanceOne", controlTable );
 	    
@@ -749,12 +750,17 @@ function RefreshMapScripts()
 	function TypeSelected( id )
 		local mapScript = g_MapEntries[id];
 	
+		-- Snowve: a heading (Void1 -1, AddSnowveMapHeading) is not a map.
+		if(mapScript == nil) then
+			return;
+		end
 		-- If this is an "error" entry (invalid WB file for example), do nothing.
 		if(mapScript.Error) then
 			return;
 		end
 		
 		if (CanEditGameOptions()) then
+			local previousMapScript = PreGame.GetMapScript();	-- Snowve
 			PreGame.SetLoadWBScenario(false);
 			
 			local mapScriptFileName = mapScript.FileName;
@@ -792,6 +798,11 @@ function RefreshMapScripts()
 			
 			PreGame.SetRandomMapScript(false);
 			PreGame.SetMapScript(mapScriptFileName);
+			
+			-- Snowve: Weevee Map (Standard)'s presets when it is picked from another map
+			if(ApplySnowveMapPresetsOnPick(previousMapScript)) then
+				SendGameOptionChanged();
+			end
 						
 			-- If it's a WB Map, we have more to do.
 			if(mapScriptWBMapData ~= nil) then
@@ -1086,10 +1097,11 @@ Controls.ResetTurnEdit:RegisterCallback( OnResetTurnEditBoxChange )
 -- GAMEOPTION_SCORE_REVEAL_TURN above.
 -------------------------------------------------
 local DEFAULT_SCIENCE_COST_CITIES = 7;
--- AI Settings and DLC Allowed: collapsed until their header is clicked (not remembered: each screen opens
--- them collapsed).
+-- AI Settings, DLC Allowed and Victory Types: collapsed until their header is clicked (not remembered: each
+-- screen opens them collapsed).
 local g_bSnowveAIExpanded = false;
 local g_bSnowveDLCExpanded = false;
+local g_bSnowveVictoryExpanded = false;
 
 function GetScienceCostCitiesOption()
 	local iCities = PreGame.GetGameOption("GAMEOPTION_SCIENCE_COST_CITIES");
@@ -1112,6 +1124,9 @@ function RefreshSnowveOptionSections()
 	local dlcSign = g_bSnowveDLCExpanded and "- " or "+ ";
 	Controls.SnowveDLCButton:SetText( dlcSign .. Locale.ConvertTextKey("TXT_KEY_DLC_ALLOWED") );
 	Controls.DLCAllowedStack:SetHide( not g_bSnowveDLCExpanded );
+	local victorySign = g_bSnowveVictoryExpanded and "- " or "+ ";
+	Controls.SnowveVictoryButton:SetText( victorySign .. Locale.ConvertTextKey("TXT_KEY_VICTORYS_FORMAT") );
+	Controls.VictoryConditionsStack:SetHide( not g_bSnowveVictoryExpanded );
 
 	Controls.CityScienceCostCheck:SetCheck( not bUniversity );
 	Controls.CityScienceCostCheck:SetDisabled( not bCanEdit );
@@ -1152,6 +1167,17 @@ function OnSnowveDLCButton()
 	Controls.OptionsScrollPanel:CalculateInternalSize();
 end
 Controls.SnowveDLCButton:RegisterCallback( Mouse.eLClick, OnSnowveDLCButton );
+
+function OnSnowveVictoryButton()
+	g_bSnowveVictoryExpanded = not g_bSnowveVictoryExpanded;
+	RefreshSnowveOptionSections();
+	Controls.VictoryConditionsStack:CalculateSize();
+	Controls.VictoryConditionsStack:ReprocessAnchoring();
+	Controls.GameOptionsFullStack:CalculateSize();
+	Controls.GameOptionsFullStack:ReprocessAnchoring();
+	Controls.OptionsScrollPanel:CalculateInternalSize();
+end
+Controls.SnowveVictoryButton:RegisterCallback( Mouse.eLClick, OnSnowveVictoryButton );
 
 -- Clicking the checked box keeps it checked: the refresh puts the check back.
 function OnScienceCostChecked( bUniversity )

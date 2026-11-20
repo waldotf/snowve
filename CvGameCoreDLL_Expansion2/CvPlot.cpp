@@ -2433,20 +2433,18 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 				return false;
 			}
 
-			// A pillaged Route has to be repaired before any Route (Road or Railroad) is built here
-			if(IsRoutePillaged())
-			{
-				return false;
-			}
-
 			CvRouteInfo* pkPlotRoute = GC.getRouteInfo(getRouteType());
 			CvRouteInfo* pkBuildRoute = GC.getRouteInfo(eRoute);
 			if(pkPlotRoute && pkBuildRoute)
 			{
-				// Can't build an older, less useful Route over the top of an existing one
+				// Can't build an older, less useful Route over the top of an existing one, unless it is pillaged
+				// (a pillaged Road or Railroad can be built over instead of repaired)
 				if(pkPlotRoute->getValue() >= pkBuildRoute->getValue())
 				{
-					return false;
+					if(!IsRoutePillaged())
+					{
+						return false;
+					}
 				}
 			}
 		}
@@ -2562,9 +2560,9 @@ int CvPlot::getBuildTurnsLeft(BuildTypes eBuild, PlayerTypes ePlayer, int iNowEx
 		{
 			if(pLoopUnit->canMove())
 			{
-				iNowBuildRate += pLoopUnit->workRate(false);
+				iNowBuildRate += pLoopUnit->workRate(false, eBuild);
 			}
-			iThenBuildRate += pLoopUnit->workRate(true);
+			iThenBuildRate += pLoopUnit->workRate(true, eBuild);
 		}
 	}
 
@@ -2614,9 +2612,9 @@ int CvPlot::getBuildTurnsTotal(BuildTypes eBuild, PlayerTypes ePlayer) const
 		{
 			if(pLoopUnit->canMove())
 			{
-				iNowBuildRate += pLoopUnit->workRate(false);
+				iNowBuildRate += pLoopUnit->workRate(false, eBuild);
 			}
-			iThenBuildRate += pLoopUnit->workRate(true);
+			iThenBuildRate += pLoopUnit->workRate(true, eBuild);
 		}
 	}
 
@@ -11074,6 +11072,17 @@ void CvPlot::AddArchaeologicalRecord(GreatWorkArtifactClass eType, EraTypes eEra
 			m_kArchaeologyData.m_eEra = eEra;
 		}
 	}
+}
+
+//	---------------------------------------------------------------------------
+/// Set the record whatever it held and whether or not the world's sites are placed: AddArchaeologicalRecord keeps the
+/// more significant record and does nothing once they are. For sites made after that (CvGame::PopulateLateDigSite).
+void CvPlot::SetArchaeologicalRecord(GreatWorkArtifactClass eType, EraTypes eEra, PlayerTypes ePlayer1, PlayerTypes ePlayer2)
+{
+	m_kArchaeologyData.m_eArtifactType = eType;
+	m_kArchaeologyData.m_eEra = eEra;
+	m_kArchaeologyData.m_ePlayer1 = ePlayer1;
+	m_kArchaeologyData.m_ePlayer2 = ePlayer2;
 }
 
 //	---------------------------------------------------------------------------

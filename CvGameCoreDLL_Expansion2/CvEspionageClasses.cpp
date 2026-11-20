@@ -311,51 +311,25 @@ void CvPlayerEspionage::ProcessSpy(uint uiSpyIndex)
 			}
 			else
 			{
-				BuildStealableTechList(eCityOwner);
+				// Snowve: spies never steal technology. With surveillance established the spy keeps monitoring the city
+				// (intrigue, seeing into the city screen) and never enters SPY_STATE_GATHERING_INTEL, so
+				// m_aiNumTechsToStealList stays 0 and the tech tree never offers a tech to steal. No notification either:
+				// the espionage screen shows "Has techs you don't" or "No techs to steal" (CvLuaPlayer::lGetEspionageSpies).
+				BuildStealableTechList(eCityOwner); // still feeds m_aiMaxTechCost, which the city potential below reads
 				// moved rate out here to set the potential
 				int iBasePotentialRate = CalcPerTurn(SPY_STATE_GATHERING_INTEL, pCity, -1);
 				pCityEspionage->SetLastBasePotential(ePlayer, iBasePotentialRate);
 
-				if(m_aaPlayerStealableTechList[eCityOwner].size() > 0)
+				int iRate = CalcPerTurn(SPY_STATE_SURVEILLANCE, pCity, uiSpyIndex);
+				pCityEspionage->SetLastProgress(ePlayer, iRate);
+				pCityEspionage->SetLastPotential(ePlayer, -1);
+				pSpy->m_bEvaluateReassignment = true; // flag to re-evaluate because we can't steal
+				if(GC.getLogging())
 				{
-					// TODO: need to proclaim surveillance somehow
-					pSpy->m_eSpyState = SPY_STATE_GATHERING_INTEL;
-					pCityEspionage->ResetProgress(ePlayer);
-					int iPotentialRate = CalcPerTurn(SPY_STATE_GATHERING_INTEL, pCity, uiSpyIndex);
-					int iGoal = CalcRequired(SPY_STATE_GATHERING_INTEL, pCity, uiSpyIndex);
-					pCityEspionage->SetActivity(ePlayer, 0, iPotentialRate, iGoal);
-					pCityEspionage->SetLastProgress(ePlayer, iPotentialRate);
-					pCityEspionage->SetLastPotential(ePlayer, iPotentialRate);
-				}
-				else
-				{
-					// if this is the first time they crossed the threshold
-					if(!bLastQualified)
-					{
-						CvNotifications* pNotifications = m_pPlayer->GetNotifications();
-						if(pNotifications)
-						{
-							Localization::String strSummary = Localization::Lookup("TXT_KEY_NOTIFICATION_SPY_CANT_STEAL_TECH_S");
-							strSummary << GET_PLAYER(eCityOwner).getCivilizationInfo().getShortDescriptionKey();
-							Localization::String strNotification = Localization::Lookup("TXT_KEY_NOTIFICATION_SPY_CANT_STEAL_TECH");
-							strNotification << GetSpyRankName(pSpy->m_eRank);;
-							strNotification << m_pPlayer->getCivilizationInfo().getSpyNames(pSpy->m_iName);
-							strNotification << GET_PLAYER(eCityOwner).getCivilizationInfo().getShortDescriptionKey();
-							pNotifications->Add(NOTIFICATION_SPY_CANT_STEAL_TECH, strNotification.toUTF8(), strSummary.toUTF8(), -1, -1, -1);
-						}
-					}
-					int iRate = CalcPerTurn(SPY_STATE_SURVEILLANCE, pCity, uiSpyIndex);
-					pCityEspionage->SetLastProgress(ePlayer, iRate);
-					pCityEspionage->SetLastPotential(ePlayer, -1); // set the last potential back to zero so that 
-					pSpy->m_bEvaluateReassignment = true; // flag to re-evaluate because we can't steal
-					if(GC.getLogging())
-					{
-						CvString strMsg;
-						strMsg.Format("Re-eval: can't steal research, %d,", uiSpyIndex);
-						strMsg += GetLocalizedText(m_pPlayer->getCivilizationInfo().getSpyNames(pSpy->m_iName));
-						LogEspionageMsg(strMsg);
-					}
-
+					CvString strMsg;
+					strMsg.Format("Re-eval: can't steal research, %d,", uiSpyIndex);
+					strMsg += GetLocalizedText(m_pPlayer->getCivilizationInfo().getSpyNames(pSpy->m_iName));
+					LogEspionageMsg(strMsg);
 				}
 				UncoverIntrigue(uiSpyIndex);
 			}

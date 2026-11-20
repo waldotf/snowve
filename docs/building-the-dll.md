@@ -89,7 +89,7 @@ Usually unnecessary now: the CI pipeline below builds and commits the DLL. By ha
    proves nothing here -- use e.g. Expansionism, whose Settler/Worker costs are
    easy to eyeball).
 
-## After every build: upload the PDB to Sentry
+## Released DLLs: upload the PDB to Sentry
 
 Skip this and native crashes are unreadable. Verified on the first three real crashes: Microsoft's
 symbol server resolved the system frames (`CD3DHal::SetViewportI`, `BaseThreadInitThunk`) while every
@@ -99,6 +99,10 @@ after whatever thread it could walk, not the actual fault.
 
     sentry-cli debug-files upload --org snowve --project snowve CvGameCore_Expansion2.pdb
 
+- CI does this for every release: the `upload-pdb` job runs on pushes to `snowve` and uploads the
+  DLL and PDB committed there (see "CI pipeline"). DLLs built on `snowve-dev` are not uploaded, so a
+  crash from a dev build comes back `<unknown>` unless you upload that build's PDB by hand.
+
 - `sentry-cli` is a single binary from its GitHub releases -- no build step. It needs an auth token
   (`sentry-cli login`, or `SENTRY_AUTH_TOKEN`); that token is a *write* credential, unlike the DSN in
   `CvSentry.cpp`, so keep it out of the repo.
@@ -106,7 +110,7 @@ after whatever thread it could walk, not the actual fault.
   build silently fails to match and you get `<unknown>` again with no error to explain it.
 - The repo-root `CvGameCore_Expansion2.pdb` is the one that pairs with the shipped
   `CvGameCore_Expansion2.dll`; keep them replaced together (step 5 above).
-- The Sentry release is `SNOWVE_VERSION` in `Override/CIV5Units.xml`: bump it per release, no rebuild
+- The Sentry release is `SNOWVE_VERSION` in `Override/GlobalDefines.xml`: bump it per release, no rebuild
   needed. Rebuilds are told apart with no manual step by the `dll_build` tag (the DLL's link time).
   `CIV5_XP2_DLL_VERSION` is only the fallback for events sent before the database loads.
 - You cannot symbolicate `CivilizationV.exe` frames: those are Firaxis's and no PDB exists. Expect the
@@ -121,8 +125,8 @@ config). Build > Pipelines > Run pipeline on `snowve-dev`
 in the GitLab UI checks whether any commit has changed `CvGameCoreDLL_Expansion2/` since the DLL
 was last rebuilt, and if so rebuilds the DLL and PDB on GitLab's hosted runners. If they differ
 from the ones on the branch, it commits both back to `snowve-dev` as `recompile dll`, authored as
-whoever ran the pipeline, with the pipeline and source commit in the body. Then it uploads the
-symbols to Sentry. Set `FORCE_DLL_BUILD` to `1` in the Run pipeline form to rebuild even when the
+whoever ran the pipeline, with the pipeline and source commit in the body. Its symbols go to
+Sentry only once it ships, from a push to `snowve` (upload-pdb below). Set `FORCE_DLL_BUILD` to `1` in the Run pipeline form to rebuild even when the
 DLL is current. There is no runner to host.
 
 It can also be started through the API, e.g. `glab ci run -b snowve-dev` (add
@@ -142,8 +146,8 @@ committed with its source (or after it) counts as current.
   `--filter=blob:none` (commits and trees, about 1 MB). Run the script locally to ask the same
   question: `sh scripts/dll-stale.sh` (exit 0 stale, 1 up to date).
 - **dll-build** (trigger job). Starts that child pipeline once checks passes, and takes its
-  result (`strategy: depend`), so a failed Windows build turns the pipeline red. The three jobs
-  below make up the child pipeline (`ci/dll-build.yml`).
+  result (`strategy: depend`), so a failed Windows build turns the pipeline red. build-dll and
+  commit-dll below make up the child pipeline (`ci/dll-build.yml`).
 
 - **checks** (hosted Linux, `python:3.12-slim`, about a minute). Runs the repo's checkers over the
   whole tree: `lint_cpp.py` and its self-test, `check_skipped_hooks.py` and its self-test,
@@ -160,6 +164,11 @@ committed with its source (or after it) counts as current.
   `vcbuild /rebuild CvGameCoreDLL_Expansion2.vcproj "Mod|Win32"` with `CL=/MP` (both vCPUs). This
   is Lekmod's GitHub CI (`EnormousApplePie/Lekmod`, `.github/workflows/ci.yaml`) ported to GitLab.
   Keeps `dll-out/` and `BuildLog.htm` as artifacts for 30 days, also on failure.
+  A clean build ends `0 error(s), 0 warning(s)`. The linker runs with `/IGNORE:4099` (the vcproj's
+  `AdditionalOptions`): Firaxis' prebuilt SDK libs (`FireWorksWin32.lib`, `FLuaWin32.lib`,
+  `CvWorldBuilderMapWin32.lib`, `CvGameCoreDLLUtilWin32.lib`) name PDBs that were never shipped,
+  which gave 27 LNK4099 lines per build and hid everything else. Their frames just have no
+  symbols, as before. Any other warning in the log is new and worth fixing.
 - **commit-dll** (hosted Linux, `alpine`). Builds the commit in a scratch index on top of the
   current branch tip (plumbing only: the checkout's line endings are never involved) and pushes
   with `-o ci.skip`. That commit only changes the two root binaries, so it never matches the job
@@ -167,11 +176,14 @@ committed with its source (or after it) counts as current.
   nothing: the newer push has its own pipeline. Rejected pushes retry 3 times on the new tip; a
   `resource_group` keeps two pipelines from committing at once. Tested against a scratch repo
   (new build, identical build, superseded build, branch moved before push).
-- **upload-pdb** (hosted Linux, `getsentry/sentry-cli`). `sentry-cli debug-files upload --wait
-  dll-out` (PDB and DLL; see "After every build" above). Only exists when `SENTRY_AUTH_TOKEN` is
-  set, and is `allow_failure`, so a failed upload marks the pipeline "passed with warnings"
-  without undoing the commit. To redo one by hand, download `dll-out/` from that pipeline's
-  build-dll job and run the same command.
+- **upload-pdb** (hosted Linux, `getsentry/sentry-cli`; in `.gitlab-ci.yml`, not the child
+  pipeline). Runs only on `snowve`: on every push there (a release: `snowve-dev` merged in and
+  tagged) and on a pipeline run by hand there. `sentry-cli debug-files upload --wait` on the
+  repo-root `CvGameCore_Expansion2.dll` and `.pdb` (see "Released DLLs" above); Sentry skips
+  files it already has, so a release that did not change the DLL uploads nothing new. Only exists
+  when `SENTRY_AUTH_TOKEN` is set, and is `allow_failure`, so a failed upload marks the pipeline
+  "passed with warnings". To redo one, run the pipeline on `snowve` by hand. DLLs built on
+  `snowve-dev` are not uploaded: only shipped ones need symbols.
 - The linker stamps a timestamp into every build, so a rebuild always differs and always
   commits. Pull before committing a hand-built DLL, or better, stop committing them by hand on
   `snowve-dev`: two DLL commits from different builds conflict on the binaries.
@@ -189,17 +201,18 @@ occasionally down for maintenance.
 1. Push `snowve-dev` (with `.gitlab-ci.yml`) to GitLab. Hosted runners are on by default
    (Settings > CI/CD > Runners > "Instance runners"); GitLab may ask you to verify your account
    before a Free namespace can use them.
-2. Settings > CI/CD > Variables. Mark the tokens Masked; tick Protected only if `snowve-dev` is a
-   protected branch, since protected variables are not passed to jobs on unprotected branches
-   (commit-dll then fails, and upload-pdb vanishes).
+2. Settings > CI/CD > Variables. Mark the tokens Masked; tick Protected only if the branch that uses
+   the token is protected (`snowve-dev` for `DLL_PUSH_TOKEN`, `snowve` for `SENTRY_AUTH_TOKEN`),
+   since protected variables are not passed to jobs on unprotected branches (commit-dll then
+   fails, or upload-pdb vanishes).
    - `DLL_PUSH_TOKEN`: Settings > Access tokens > Add new token, scope `write_repository`, a role
      that may push to `snowve-dev` (Settings > Repository > Protected branches). The job token
      cannot push. Note its expiry date: commit-dll fails with a 403 once it lapses.
    - `SENTRY_AUTH_TOKEN`: an organization token from
      https://snowve.sentry.io/settings/auth-tokens/ (org `snowve`, project `snowve`).
 3. Build > Pipelines > Run pipeline, branch `snowve-dev`. Expect build-dll, then commit-dll
-   printing `Pushed <sha> to snowve-dev.`, then upload-pdb. Pull, and check Sentry > Settings >
-   Projects > snowve > Debug Files lists the new PDB.
+   printing `Pushed <sha> to snowve-dev.`, then pull. After the next push to `snowve`, check that
+   upload-pdb ran and that Sentry > Settings > Projects > snowve > Debug Files lists the PDB.
 
 When it fails:
 - build-dll "ISO size/SHA-1 do not match": archive.org served something else (an error page,

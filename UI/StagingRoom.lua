@@ -8,6 +8,8 @@ include( "UniqueBonuses" );
 include( "MPGameOptions" );
 include( "TurnStatusBehavior" ); -- for turn status button behavior
 include( "SnowvePatchCheck" ); -- Snowve: lobby patch check, see the file header
+include( "SnowveDrafter" ); -- Snowve: civ drafter panel, see the file header
+include( "SnowveReadyGuard" ); -- Snowve: Ready only with every slot filled, connected and pinged, see the file header
 
 -------------------------------------------------
 -- Globals
@@ -83,6 +85,44 @@ function BuildPlayerNames()
     end
 end
 
+
+-------------------------------------------------
+-- Snowve: default teams. Slots 1, 3, 5... start in Team 1, slots 2, 4, 6... in Team 2, so the civ
+-- drafter's pairs (slots 1 & 2, 3 & 4...; UI/SnowveDrafter.lua) play against each other. A player or AI
+-- gets the slot's team when they take the slot; a team picked by hand afterwards stays. Not in loaded
+-- games or once the game has started.
+-------------------------------------------------
+function GetDefaultLobbyTeam( playerID )
+	return playerID % 2;
+end
+
+-- True when the team changed; the caller broadcasts it.
+function SetDefaultLobbyTeam( playerID )
+	if( PreGame.GameStarted() or PreGame.GetLoadFileName() ~= "" ) then
+		return false;
+	end
+	if( PreGame.GetTeam( playerID ) == GetDefaultLobbyTeam( playerID ) ) then
+		return false;
+	end
+	PreGame.SetTeam( playerID, GetDefaultLobbyTeam( playerID ) );
+	return true;
+end
+
+-- Each player sets their own team once per slot they take (joining, swapping), so no host update can
+-- overwrite it. Forgotten when the lobby is left (HandleExitRequest), not when the screen hides: the
+-- Civilopedia hides it too, and coming back must not undo a team picked by hand.
+local g_iLocalDefaultTeamSlot = nil;
+
+function ApplyLocalDefaultTeam()
+	local playerID = Matchmaking.GetLocalID();
+	if( playerID == g_iLocalDefaultTeamSlot or PreGame.GetSlotStatus( playerID ) ~= SlotStatus.SS_TAKEN ) then
+		return;
+	end
+	g_iLocalDefaultTeamSlot = playerID;
+	if( SetDefaultLobbyTeam( playerID ) ) then
+		Network.BroadcastPlayerInfo();
+	end
+end
 
 -------------------------------------------------
 -------------------------------------------------
@@ -319,6 +359,9 @@ end
 -------------------------------------------------
 -------------------------------------------------
 function CivSelected( selectionIndex, civID )
+	if( civID == CIV_PULLDOWN_HEADING ) then
+		return;	-- Snowve: a section heading of the civ pulldown (PopulateCivPulldown)
+	end
 	local playerID = GetPlayerIDBySelectionIndex(selectionIndex);
 	if( playerID >= 0 ) then
 		PreGame.SetCivilization( playerID, civID );
@@ -379,6 +422,11 @@ end
 -------------------------------------------------
 -------------------------------------------------
 function OnReadyCheck( bChecked )
+	-- Snowve: Ready stays off until every slot is filled, connected and pinged (SnowveReadyGuard.lua)
+	if( bChecked and not SnowveReady_CanReady() ) then
+		Controls.LocalReadyCheck:SetCheck( false );
+		return;
+	end
 	PreGame.SetReady( Matchmaking.GetLocalID(), bChecked );
 	Network.BroadcastPlayerInfo();
 	UpdateDisplay();
@@ -543,6 +591,12 @@ function OnSlotType( playerID, id )
 		PreGame.SetReady(playerID, false);
 	end	
 
+	-- Snowve: a player or AI who takes the slot starts in its default team.
+	local newSlotStatus = PreGame.GetSlotStatus( playerID );
+	if( resetReadyStatus and ( newSlotStatus == SlotStatus.SS_TAKEN or newSlotStatus == SlotStatus.SS_COMPUTER ) ) then
+		SetDefaultLobbyTeam( playerID );
+	end
+
 	UpdateDisplay();
 	Network.BroadcastPlayerInfo();
 end
@@ -556,6 +610,8 @@ function RefreshPlayerList()
     m_bIsHost = Matchmaking.IsHost();
 	m_bLaunchReady = true;
 	
+	ApplyLocalDefaultTeam();	-- Snowve: the local player's new slot gives them its team
+
 	-- Get the Current Player List
 	local playerTable = Matchmaking.GetPlayerList();
 	
@@ -991,7 +1047,8 @@ function UpdateLocalPlayer( playerInfo )
 	Controls.HandicapPulldown:SetHide( bCantChangeCiv );
   Controls.HostIcon:SetHide( Matchmaking.GetLocalID() ~= m_HostID );
 	---------------------------------------------------------
-	
+
+	SnowveDraft_UpdateLocalPlayer();	-- Snowve: draft picks first in the civ pulldown
 end
 
 
@@ -1015,6 +1072,8 @@ Controls.HotJoinCancelButton:RegisterCallback( Mouse.eLClick, BackButtonClick );
 function HandleExitRequest()
 	
 	StopCountdown(); -- Make sure there is no countdown going.
+	SnowveDraft_OnExit(); -- Snowve: the next lobby this player hosts gets a new draft
+	g_iLocalDefaultTeamSlot = nil; -- Snowve: the next lobby gives this player their slot's team again
 	
 	local isHost = Matchmaking.IsHost();
 	Matchmaking.LeaveMultiplayerGame();
@@ -1083,6 +1142,7 @@ function OnDisconnect( playerID )
     		OnChat( playerID, -1, Locale.ConvertTextKey( "TXT_KEY_DISCONNECTED" ) );
 			end
     	ShowHideInviteButton();
+		SnowveReady_OnDisconnect( playerID );	-- Snowve: not ready until everyone is back (SnowveReadyGuard.lua)
 	end
 end
 Events.MultiplayerGamePlayerDisconnected.Add( OnDisconnect );
@@ -1102,6 +1162,7 @@ Events.MultiplayerGameHostMigration.Add( OnHostMigration );
 ----------------------------------------------------------------
 function UpdateDisplay()
 	if( ContextPtr:IsHidden() == false ) then
+		SnowveDraft_Refresh();	-- Snowve: the host drafts first, so the civ pulldowns below see the draft
 		UpdateOptions();
 		RefreshPlayerList();
 		DoCheckTeams();
@@ -1390,6 +1451,7 @@ function ShowHideHandler( bIsHide, bIsInit )
 		StopCountdown(); -- Make sure the countdown is stopped if we're toggling the hide status of the screen.
 			
 		AdjustScreenSize();
+		SnowveDraft_OnShow();
 	
 		ValidateCivSelections();
    		BuildSlots();		-- Populate the civs for the slots.  This can change so it must be done every time.
@@ -1583,22 +1645,25 @@ end
 
 
 -------------------------------------------------
+-- Snowve: with draft picks (SnowveDrafter.lua, civilization IDs), they come first, in green under a
+-- green "Your Draft Picks", and every other civ under "Other Civilizations" (not green), as the Map
+-- Type list (AddSnowveMapHeading). A heading is a disabled entry with civ ID CIV_PULLDOWN_HEADING.
 -------------------------------------------------
-function PopulateCivPulldown( pullDown, playerID )
+CIV_PULLDOWN_HEADING = -100;
 
-    local controlTable = {};
+local function AddCivPulldownHeading( pullDown, textKey, bGreen )
+	local controlTable = {};
+	pullDown:BuildEntry( "InstanceOne", controlTable );
+	controlTable.Button:SetVoids( -1, CIV_PULLDOWN_HEADING );
+	local text = Locale.ConvertTextKey( textKey );
+	controlTable.Button:SetText( bGreen and ( "[COLOR_POSITIVE_TEXT]" .. text .. "[ENDCOLOR]" ) or text );
+	controlTable.Button:SetToolTipString( "" );
+	controlTable.Button:SetDisabled( true );
+end
+
+function PopulateCivPulldown( pullDown, playerID, picks )
 
 	pullDown:ClearEntries();
-
-    ------------------------------------------------------------------------------------------------
-    -- set up the random slot
-    ------------------------------------------------------------------------------------------------
-    pullDown:BuildEntry( "InstanceOne", controlTable );
-    controlTable.Button:SetVoids( playerID, -1 );
-
-    controlTable.Button:SetText( Locale.Lookup( "TXT_KEY_RANDOM_LEADER" ) );
-    controlTable.Button:SetToolTipString( Locale.Lookup( "TXT_KEY_RANDOM_LEADER_HELP" ) );
-
 
 	local civEntries = {};
 	for row in DB.Query([[SELECT 
@@ -1620,13 +1685,12 @@ function PopulateCivPulldown( pullDown, playerID )
 	
 	table.sort(civEntries, function(a,b) return Locale.Compare(a.Title, b.Title) == -1; end);
 
-	for i,v in ipairs(civEntries) do
-		
+	local function AddCivEntry( v, bPick )
 		local controlTable = {};
         pullDown:BuildEntry( "InstanceOne", controlTable );
         
         controlTable.Button:SetVoids( playerID, v.ID );
-        controlTable.Button:SetText(v.Title);
+        controlTable.Button:SetText( bPick and ( "[COLOR_POSITIVE_TEXT]" .. v.Title .. "[ENDCOLOR]" ) or v.Title );
         
         local bw,bh = (controlTable.Button:GetSizeVal() - 20);
         
@@ -1634,6 +1698,36 @@ function PopulateCivPulldown( pullDown, playerID )
         textControl:SetTruncateWidth(bw);
         
         controlTable.Button:SetToolTipString(v.Description);
+	end
+
+	local isPick = {};
+	if( picks ~= nil and #picks > 0 ) then
+		for _, civID in ipairs( picks ) do
+			isPick[ civID ] = true;
+		end
+		AddCivPulldownHeading( pullDown, "TXT_KEY_SNOWVE_DRAFT_PICKS_HEADING", true );
+		for i,v in ipairs(civEntries) do
+			if( isPick[ v.ID ] ) then
+				AddCivEntry( v, true );
+			end
+		end
+		AddCivPulldownHeading( pullDown, "TXT_KEY_SNOWVE_DRAFT_OTHER_CIVS_HEADING", false );
+	end
+
+    ------------------------------------------------------------------------------------------------
+    -- set up the random slot
+    ------------------------------------------------------------------------------------------------
+    local controlTable = {};
+    pullDown:BuildEntry( "InstanceOne", controlTable );
+    controlTable.Button:SetVoids( playerID, -1 );
+
+    controlTable.Button:SetText( Locale.Lookup( "TXT_KEY_RANDOM_LEADER" ) );
+    controlTable.Button:SetToolTipString( Locale.Lookup( "TXT_KEY_RANDOM_LEADER_HELP" ) );
+
+	for i,v in ipairs(civEntries) do
+		if( not isPick[ v.ID ] ) then
+			AddCivEntry( v, false );
+		end
 	end
 
     pullDown:CalculateInternals();
@@ -1899,6 +1993,9 @@ function OnEnable( bIsCheck, slotNumber )
     		PreGame.SetSlotStatus( playerID, SlotStatus.SS_CLOSED );
 		end
 	end
+	if( bCanEnableAISlots and bIsCheck ) then
+		SetDefaultLobbyTeam( playerID );	-- Snowve: an AI starts in the slot's default team
+	end
     UpdateDisplay();
     Network.BroadcastPlayerInfo();
 end
@@ -1966,6 +2063,7 @@ function BuildSlots()
 
 	-- Setup Local Slot
 	PopulateCivPulldown( Controls.CivPulldown, 0 );
+	SnowveDraft_LocalCivPulldownBuilt();
 	PopulateTeamPulldown( Controls.TeamPulldown, 0 );
 	PopulateHandicapPulldown( Controls.HandicapPulldown, 0 );
 end
@@ -2019,6 +2117,8 @@ function AdjustScreenSize()
     Controls.GameOptionsSummary:CalculateInternalSize();
     
     Controls.VerticalTrim:SetSizeY( screenY - TOP_COMPENSATION - BOTTOM_COMPENSATION - TOP_FRAME );
+
+    SnowveDraft_Layout();
 end
 
 
@@ -2051,77 +2151,6 @@ Events.MultiplayerGameAbandoned.Add( OnAbandoned );
 Controls.CivilopediaButton:RegisterCallback( Mouse.eLClick, function()
 	UIManager:QueuePopup(Controls.Civilopedia, PopupPriority.HallOfFame);
 end);
-
--------------------------------------------------
--- Define a table with all available civilizations
--- shouldn't have hardcoded this but firetuner doesn't work in mp and I don't want to debug without it
-local civilizations = {}
-
---[[
-for row in GameInfo.Civilzations do
-	if row.Playable then
-		civilizations[row.ID] = row.Description
-	end
-end --]]
-
--- this doesn't work for multiple reasons, first is that this loop is broken, second is that it references text keys instead of the result of the text keys, third is that some civs which are not selectable for mp still show up
-
-civilizations = {
-	"Akkad", "Aksum", "America", "Anglican England", "Arabia", "Argentina", "Armenia", "Assyria", "Australia", "Austria", "Ayyubids", "Aztecs"
-	, "Babylon", "Belgium", "Boers", "Bolivia", "Brazil", "Brunei", "Bulgaria", "Burma", "Byzantium"
-	, "California", "Canada", "Carthage", "Celts", "Chile", "China", "Croatia", "Cuba"
-	, "Denmark"
-	, "Egypt", "England", "Ethiopia"
-	, "Finland", "France", "Franks"
-	, "Gauls", "Germany", "Golden Horde", "Greece"
-	, "Han", "Hittites", "Hungary", "Huns"
-	, "Inca", "India", "Indonesia", "Iran", "Ireland", "Iroquois", "Israel", "Italy"
-	, "Japan", "Jerusalem"
-	, "Khmer", "Kilwa", "Kongo", "Korea"
-	, "Lithuania"
-	, "Macedonia", "Madagascar", "Manchuria", "Maori", "Maurya", "Maya", "Mexico", "Mongolia", "Moors", "Morocco", "Mysore"
-	, "Nabataea", "Netherlands", "New Zealand", "Normandy", "Norway", "Nubia"
-	, "Oman", "Ottomans"
-	, "Papal States", "People's Republic of China", "Persia", "Philippines", "Poland", "Phoenicia", "Polynesia", "Portugal", "Prussia"
-	, "Quebec"
-	, "Romania", "Rome", "Russia"
-	, "Scotland", "Shoshone", "Siam", "Sioux", "Songhai", "Spain", "Sumeria", "Sweden", "Switzerland"
-	, "The United Arab Emirates", "Tibet", "Timurids", "Tokugawa Shogunate", "Tonga", "Turkey"
-	, "Ukraine"
-	, "Venice", "Vietnam"
-	, "Wales"
-	, "Zimbabwe", "Zulus"
-}
-
-
-function GetRandomCivilizations()
-    local chosenCivs = {}
-    local civPool = { unpack(civilizations) }  
-
-    for i = 1, 1 do
-        local randomIndex = math.random(#civPool)
-        table.insert(chosenCivs, civPool[randomIndex])
-        table.remove(civPool, randomIndex)  -- Remove selected civilization to avoid duplicates
-    end
-
-    return table.concat(chosenCivs, ", ")
-end
-
-
-function OutputRandomCivsToChat()
-    local randomCivs = GetRandomCivilizations()
-    local message = "Random Civilization: " .. randomCivs
-	OnChat(Matchmaking.GetLocalID(), -1, message)
-end
-
-
-function InitializeRandomizerButton()
-    local randomizerButton = Controls.kRandomizerButton
-    randomizerButton:RegisterCallback(Mouse.eLClick, OutputRandomCivsToChat)
-    randomizerButton:SetHide(false)
-end
-
-InitializeRandomizerButton()
 
 -------------------------------------------------
 AdjustScreenSize();

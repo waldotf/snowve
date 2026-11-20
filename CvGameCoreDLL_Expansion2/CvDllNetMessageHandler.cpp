@@ -106,6 +106,12 @@ void CvDllNetMessageHandler::ResponseChangeWar(PlayerTypes ePlayer, TeamTypes eR
 	}
 	else
 	{
+		// Middle City-States option: no peace with a city-state (they are all middle city-states)
+		if(GC.getGame().IsMiddleCityStatesOption() && GET_TEAM(eRivalTeam).isMinorCiv())
+		{
+			return;
+		}
+
 		kTeam.makePeace(eRivalTeam);
 	}
 }
@@ -724,6 +730,11 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 	}
 	else if (iUnitID == CvPlayer::TURN_RESET_CANCEL_MISMATCH_MESSAGE || iUnitID == CvPlayer::TURN_RESET_CANCEL_TIMEOUT_MESSAGE) {
 		GET_PLAYER(ePlayer).OnTurnResetCancel(iUnitID == CvPlayer::TURN_RESET_CANCEL_TIMEOUT_MESSAGE);
+	}
+	// 0 and above with no minor civ: a change to ePlayer's team's city spot marks or arrows
+	// (UI/SnowveSettlePlans.lua; CvGame::DoSettlePlanMessage decodes it). A real gift always names a minor civ.
+	else if (eMinor == NO_PLAYER && iUnitID >= 0) {
+		GC.getGame().DoSettlePlanMessage(ePlayer, iUnitID);
 	}
 	else
 	{

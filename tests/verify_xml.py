@@ -65,9 +65,9 @@ TYPE_LIKE_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+$")
 # for translators to fill in later. Excluded by exact relative path rather
 # than a "template" name heuristic, since a real gameplay file could
 # legitimately have "template" in its name.
-EXCLUDED_RELATIVE_PATHS = {
-    os.path.normpath("Mods/No Quitters Mod (v 11)/xml_localization_template.xml"),
-}
+# (The one such file, No Quitters' xml_localization_template.xml, was deleted with the rest
+# of Mods/' unloaded gameplay data; the set is kept for the next one.)
+EXCLUDED_RELATIVE_PATHS = set()
 
 
 # ---------------------------------------------------------------------------
@@ -193,7 +193,7 @@ def row_identity(elem):
 # Schema extraction: <Table name="X"><Column .../></Table> followed by <X>...
 # ---------------------------------------------------------------------------
 
-ColumnInfo = namedtuple("ColumnInfo", ["name", "type", "notnull", "unique", "primarykey", "autoincrement", "ref_table", "ref_column"])
+ColumnInfo = namedtuple("ColumnInfo", ["name", "type", "notnull", "unique", "primarykey", "autoincrement", "ref_table", "ref_column", "default"])
 
 
 def parse_reference(ref):
@@ -233,6 +233,7 @@ def extract_table_schemas(root):
                     autoincrement=(col.get("autoincrement") == "true"),
                     ref_table=ref_table,
                     ref_column=ref_column,
+                    default=col.get("default"),
                 ))
             if name:
                 schemas.setdefault(name, {"columns": columns, "data_elem": None})
@@ -664,6 +665,219 @@ def check_line_endings(files, ctx):
     return issues
 
 
+def check_omitted_true_booleans(files, ctx):
+    """A <Row> in Override/ that leaves out a boolean column declared with a true default
+    (default="1" or "true") gets false in the game's database, whatever the declaration
+    says. Incident: UNIT_SHAHED_DRONE and UNIT_CHAMPLAIN left out ShowInPedia (declared
+    default="1" in CIV5Controls.xml and CIV5Units.xml) and came out ShowInPedia 0 in
+    Civ5DebugDatabase.db, so Iran's and Quebec's unique units were missing from the
+    loading screen (PopulateUniques skips ShowInPedia 0) and the Civilopedia. Every boolean
+    column with a "1" default compiled to a 0 default there. So write the value out in
+    Override/ rows."""
+    issues = []
+    loaded = [p for p in ctx.roots if os.sep + "Override" + os.sep in os.path.abspath(p)]
+    true_cols = defaultdict(set)   # table -> boolean columns declared with a true default
+    for path in loaded:
+        for table_name, info in (ctx.schemas.get(path) or {}).items():
+            for col in info["columns"]:
+                if col.type == "boolean" and (col.default or "").strip().lower() in ("1", "true"):
+                    true_cols[table_name].add(col.name)
+    if not true_cols:
+        return issues
+    for path in files:
+        if os.sep + "Override" + os.sep not in os.path.abspath(path):
+            continue
+        root = ctx.roots.get(path)
+        if root is None:
+            continue
+        for block in root:
+            cols = true_cols.get(local_tag(block))
+            if not cols:
+                continue
+            for row in block:
+                if local_tag(row) != "Row":
+                    continue
+                given = set(row.attrib) | set(local_tag(f) for f in row if isinstance(f.tag, str))
+                for name in sorted(cols - given):
+                    issues.append(Issue(
+                        "FAIL", path, line_of(row),
+                        "<%s> row (%s) leaves out %s, declared with a true default: in Override/ the game "
+                        "stores false for it (UNIT_SHAHED_DRONE fell off the loading screen and Civilopedia "
+                        "that way) -- write <%s>true</%s> (or false) in the row"
+                        % (local_tag(block), row_identity(row), name, name, name),
+                    ))
+    return issues
+
+
+DRAFT_CIVS_LUA = os.path.join(REPO_ROOT, "UI", "SnowveDraftCivs.lua")
+DRAFT_TIERS = ("S", "A", "B", "C", "D")
+DRAFT_LINE_RE = re.compile(r'Type\s*=\s*"(\w+)"\s*,\s*Tier\s*=\s*"(\w*)"\s*,\s*Rating\s*=\s*([0-9.]+)')
+
+
+def playable_civs(ctx):
+    """{civilization type: (path, row element)} of the playable civs the parsed XML leaves, applying
+    Civilizations <Row>s, <Update>s of Playable and <Delete>s in file order. A row without Playable
+    counts as playable."""
+    civs = {}
+    for path in sorted(ctx.roots):
+        root = ctx.roots.get(path)
+        if root is None:
+            continue
+        for block in root:
+            if local_tag(block) != "Civilizations":
+                continue
+            for item in block:
+                tag = local_tag(item)
+                if tag == "Row":
+                    civ_type = child_text(item, "Type")
+                    if civ_type:
+                        playable = (child_text(item, "Playable") or "true").strip().lower() not in ("false", "0")
+                        civs[civ_type] = (path, item, playable)
+                elif tag in ("Update", "Delete"):
+                    where = item.find("Where") if tag == "Update" else item
+                    civ_type = where.get("Type") if where is not None else None
+                    if civ_type is None or civ_type not in civs:
+                        continue
+                    if tag == "Delete":
+                        del civs[civ_type]
+                        continue
+                    values = item.find("Set")
+                    if values is not None and values.get("Playable") is not None:
+                        p, row, _ = civs[civ_type]
+                        civs[civ_type] = (p, row, values.get("Playable").strip().lower() not in ("false", "0"))
+    return {t: (p, row) for t, (p, row, playable) in civs.items() if playable}
+
+
+def check_draft_civs(files, ctx, lua_path=None):
+    """The lobby's civ drafter (UI/SnowveDrafter.lua) draws from UI/SnowveDraftCivs.lua, a hand-kept
+    tier (S-D) and rating for every playable civ. A civ missing from it is never drafted, so a new civ
+    must get a line (ask the author for its tier and rating); a line for a civ that is gone or not
+    playable, a repeated civ, or a tier or rating out of range is a FAIL too. Runs on every invocation,
+    whatever files were named: the list and the civs live in different files."""
+    lua_path = lua_path or DRAFT_CIVS_LUA
+    issues = []
+    try:
+        with open(lua_path, encoding="utf-8") as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return [Issue("FAIL", lua_path, None, "drafter civ list missing")]
+    playable = playable_civs(ctx)
+    listed = {}
+    for number, line in enumerate(lines, 1):
+        match = DRAFT_LINE_RE.search(line.split("--", 1)[0])
+        if not match:
+            continue
+        civ_type, tier, rating = match.group(1), match.group(2), float(match.group(3))
+        if civ_type in listed:
+            issues.append(Issue("FAIL", lua_path, number, "%s is listed twice (also line %d)" % (civ_type, listed[civ_type])))
+        listed[civ_type] = number
+        if civ_type not in playable:
+            issues.append(Issue("FAIL", lua_path, number, "%s is not a playable civilization in the XML" % civ_type))
+        if tier not in DRAFT_TIERS:
+            issues.append(Issue("FAIL", lua_path, number, "%s has tier %r, not one of %s" % (civ_type, tier, "/".join(DRAFT_TIERS))))
+        if not 0 < rating <= 10:
+            issues.append(Issue("FAIL", lua_path, number, "%s has rating %s" % (civ_type, match.group(3))))
+    for civ_type, (path, row) in sorted(playable.items()):
+        if civ_type not in listed:
+            issues.append(Issue(
+                "FAIL", path, line_of(row),
+                "playable %s has no line in UI/SnowveDraftCivs.lua, so the lobby drafter never offers it -- "
+                "ask the author for its tier and rating and add it" % civ_type,
+            ))
+    return issues
+
+
+def skin_directories(root=None):
+    """The GameplaySkin <Directory> entries of MPModsPack.Civ5Pkg, as absolute paths."""
+    root = root or REPO_ROOT
+    try:
+        with open(os.path.join(root, "MPModsPack.Civ5Pkg"), "rb") as f:
+            text = f.read().decode("utf-8", "replace")
+    except OSError:
+        return []
+    return [os.path.join(root, d.strip().replace("\\", os.sep))
+            for d in re.findall(r"<Directory>([^<]+)</Directory>", text)]
+
+
+def check_skin_files(files, ctx, root=None):
+    """UI/, Mods/ and CultureOverview/ (the GameplaySkin directories of MPModsPack.Civ5Pkg) are
+    searched by file name, so two files with one name (case ignored) anywhere in them leave it to
+    chance which one the game loads. Incidents: No Quitters' CultureOverview.lua indexed controls
+    CultureOverview/CultureOverview.xml does not have; Maurya's 512px Fast_Worker_256.dds beside the
+    256px one the atlas row asks for. Different files with one name are a FAIL, byte-identical copies
+    a WARN. The game also never loads gameplay data from these folders (only Override/), so a
+    <GameData> XML or a .sql there is a FAIL: ~350 such files under Mods/ were edited to no effect
+    for years. Runs on every invocation, whatever files were named."""
+    import hashlib
+    issues = []
+    by_name = defaultdict(list)
+    for d in skin_directories(root):
+        for dirpath, dirnames, filenames in os.walk(d):
+            dirnames[:] = [x for x in dirnames if not x.startswith(".")]
+            for fn in filenames:
+                full = os.path.join(dirpath, fn)
+                low = fn.lower()
+                by_name[low].append(full)
+                if low.endswith(".sql"):
+                    issues.append(Issue("FAIL", full, None, "SQL in a GameplaySkin folder is never run; "
+                                        "gameplay data goes in Override/"))
+                elif low.endswith(".xml"):
+                    with open(full, "rb") as f:
+                        head = f.read(4096)
+                    if re.search(rb"<GameData[\s>]", head):
+                        issues.append(Issue("FAIL", full, None, "<GameData> in a GameplaySkin folder is never "
+                                            "loaded; gameplay data goes in Override/"))
+    for name, paths in sorted(by_name.items()):
+        if len(paths) < 2:
+            continue
+        digests = set()
+        for p in paths:
+            with open(p, "rb") as f:
+                digests.add(hashlib.sha1(f.read()).hexdigest())
+        others = ", ".join(os.path.relpath(p, root or REPO_ROOT) for p in paths[1:])
+        if len(digests) > 1:
+            issues.append(Issue("FAIL", paths[0], None, "file name also used by %s, with different contents: "
+                                "which one the game loads is undefined; keep one" % others))
+        else:
+            issues.append(Issue("WARN", paths[0], None, "identical copy at %s; one is enough" % others))
+    return issues
+
+
+def check_table_in_one_file(files, ctx):
+    """Each table's rows live in exactly one Override/ file (CIV5Units.xml was split that way
+    on 2026-11-19). Rows for one table in two files depend on the order the game reads the
+    files for their auto-numbered IDs and for which definition wins, so add rows to the file
+    that already holds the table. Empty blocks are ignored."""
+    issues = []
+    loaded = sorted(p for p in ctx.roots if os.sep + "Override" + os.sep in os.path.abspath(p))
+    owners = defaultdict(list)   # table -> [(path, block)]
+    for path in loaded:
+        root = ctx.roots.get(path)
+        if root is None or local_tag(root) != "GameData":
+            continue
+        for block in root:
+            if not isinstance(block.tag, str) or local_tag(block) == "Table":
+                continue
+            if any(isinstance(c.tag, str) for c in block):
+                owners[local_tag(block)].append((path, block))
+    target = set(os.path.abspath(f) for f in files)
+    for table_name, blocks in owners.items():
+        paths = []
+        for path, _ in blocks:
+            if path not in paths:
+                paths.append(path)
+        if len(paths) < 2:
+            continue
+        for path, block in blocks:
+            if os.path.abspath(path) in target:
+                others = ", ".join(os.path.relpath(p, REPO_ROOT) for p in paths if p != path)
+                issues.append(Issue(
+                    "WARN", path, line_of(block),
+                    "<%s> rows are also in %s -- keep each table in one Override/ file"
+                    % (table_name, others)))
+    return issues
+
+
 CHECKS = [
     check_well_formed,
     check_row_nesting,
@@ -674,6 +888,10 @@ CHECKS = [
     check_unknown_columns,
     check_line_endings,
     check_duplicate_ids,
+    check_table_in_one_file,
+    check_omitted_true_booleans,
+    check_draft_civs,
+    check_skin_files,
 ]
 
 
@@ -695,6 +913,13 @@ def self_test():
         ("check_duplicate_ids", check_duplicate_ids, False,
          head + '<Units>\r\n<Row><ID>2</ID><Type>UNIT_A</Type></Row>\r\n<Row><Type>UNIT_B</Type></Row>\r\n'
                 '<Row><ID>4</ID><Type>UNIT_C</Type></Row>\r\n</Units>\r\n</GameData>\r\n'),
+        # a boolean declared default="1" left out of a row (UNIT_SHAHED_DRONE's ShowInPedia)
+        ("check_omitted_true_booleans", check_omitted_true_booleans, True,
+         head.replace('</Table>', '<Column name="ShowInPedia" type="boolean" default="1" />\r\n</Table>')
+         + '<Units>\r\n<Row><ID>1</ID><Type>UNIT_A</Type></Row>\r\n</Units>\r\n</GameData>\r\n'),
+        ("check_omitted_true_booleans", check_omitted_true_booleans, False,
+         head.replace('</Table>', '<Column name="ShowInPedia" type="boolean" default="1" />\r\n</Table>')
+         + '<Units>\r\n<Row><ID>1</ID><Type>UNIT_A</Type><ShowInPedia>true</ShowInPedia></Row>\r\n</Units>\r\n</GameData>\r\n'),
     ]
     ok = True
     for name, check, should_fire, text in cases:
@@ -708,6 +933,51 @@ def self_test():
         good = fired == should_fire
         ok = ok and good
         print("%-4s %s on %s fixture" % ("ok" if good else "FAIL", name, "bad" if should_fire else "good"))
+    # check_draft_civs: a playable civ with no line in the drafter list, and one with its line
+    civ_xml = ('<?xml version="1.0" encoding="utf-8"?>\r\n<GameData>\r\n<Civilizations>\r\n'
+               '<Row><Type>CIVILIZATION_A</Type><Playable>true</Playable></Row>\r\n'
+               '<Row><Type>CIVILIZATION_HIDDEN</Type><Playable>false</Playable></Row>\r\n'
+               '</Civilizations>\r\n</GameData>\r\n')
+    for should_fire, lua in ((True, 'SnowveDraftCivs = {\r\n};\r\n'),
+                             (True, 'SnowveDraftCivs = {\r\n\t{ Type = "CIVILIZATION_A", Tier = "S", Rating = 4.00 },\r\n'
+                                    '\t{ Type = "CIVILIZATION_HIDDEN", Tier = "D", Rating = 1.00 },\r\n};\r\n'),
+                             (False, 'SnowveDraftCivs = {\r\n\t{ Type = "CIVILIZATION_A", Tier = "S", Rating = 4.00 },\t-- A\r\n};\r\n')):
+        tmp = tempfile.mkdtemp()
+        os.mkdir(os.path.join(tmp, "Override"))
+        path = os.path.join(tmp, "Override", "fixture.xml")
+        lua_path = os.path.join(tmp, "SnowveDraftCivs.lua")
+        with open(path, "wb") as f:
+            f.write(civ_xml.encode("utf-8"))
+        with open(lua_path, "wb") as f:
+            f.write(lua.encode("utf-8"))
+        fired = any(i.level == "FAIL" for i in check_draft_civs([path], build_context([path]), lua_path))
+        good = fired == should_fire
+        ok = ok and good
+        print("%-4s %s on %s fixture" % ("ok" if good else "FAIL", "check_draft_civs", "bad" if should_fire else "good"))
+    # check_skin_files: two different files with one name in the skin folders, GameData XML and SQL
+    # there; and the good case (unique names, art and UI only)
+    pkg = b'<Civ5Package><UISkin><GameplaySkin><Directory>UI</Directory><Directory>Mods</Directory>' \
+          b'</GameplaySkin></UISkin></Civ5Package>'
+    skin_cases = (
+        (True, {"UI/a.lua": b"x = 1", "Mods/m/A.lua": b"x = 2"}),
+        (True, {"Mods/m/data.xml": b'<?xml version="1.0"?>\r\n<GameData><Units /></GameData>'}),
+        (True, {"Mods/m/data.sql": b"UPDATE Units SET Cost = 1;"}),
+        (False, {"UI/a.lua": b"x = 1", "Mods/m/b.dds": b"DDS ", "Mods/m/c_scene.xml": b"<LeaderScene />",
+                 "Override/data.xml": b"<GameData />"}),
+    )
+    for should_fire, tree in skin_cases:
+        tmp = tempfile.mkdtemp()
+        with open(os.path.join(tmp, "MPModsPack.Civ5Pkg"), "wb") as f:
+            f.write(pkg)
+        for rel, data in tree.items():
+            full = os.path.join(tmp, *rel.split("/"))
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            with open(full, "wb") as f:
+                f.write(data)
+        fired = any(i.level == "FAIL" for i in check_skin_files([], None, tmp))
+        good = fired == should_fire
+        ok = ok and good
+        print("%-4s %s on %s fixture" % ("ok" if good else "FAIL", "check_skin_files", "bad" if should_fire else "good"))
     print("self-test passed" if ok else "self-test FAILED")
     return 0 if ok else 1
 

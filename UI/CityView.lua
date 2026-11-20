@@ -10,6 +10,11 @@
 --      Assets/DLC/Expansion2/UI/InGame/CityView/CityView.lua, then return;
 --   2. with EUI's CityView folder: EUI's CityView/CityView.lua (UI_bc1_xits).
 -- Each copy is unchanged except for the lines marked "Snowve" (and the base copy sits inside the "if not EUI or ..." block).
+-- Snowve: the EUI copy's setup runs once per context ("Snowve guard", as in UI_bc1_xits 2.5's own CityView.lua): a
+-- second SequenceGameInitComplete, e.g. after a multiplayer resync, is skipped.
+-- The EUI copy also holds lines that UI_bc1_xits's CityView.lua does not have (marked "weve" or unmarked, from
+-- another EUI build): the locked-tile fix in the tile click handler and the production focus set on each city the
+-- local player founds or captures (OnCityFounded / OnCityCapture).
 -- The .xml is not overridden, so each copy is paired with its own CityView.xml / CityView_small.xml.
 -- EUI is modular and players remove folders from it. Then EUI is loaded but this file is paired with the
 -- base game's .xml, so the copy is picked by a control only EUI's .xml has (Controls.BuildingsStack), not by EUI alone.
@@ -2777,7 +2782,23 @@ end
 ------------------------------------------------------
 include( "EUI_tooltips" )
 
+-- Snowve guard (as in UI_bc1_xits 2.5): run this screen's setup at most once per context, so a second
+-- SequenceGameInitComplete (e.g. after a multiplayer resync) does not build it all again, and keep an error in it
+-- inside this listener, logged with a traceback.
+local SnowveDeferredInit
+local bSnowveInitDone = false
 Events.SequenceGameInitComplete.Add(function()
+	if bSnowveInitDone then
+		print( "Snowve guard: SequenceGameInitComplete again, setup skipped", ContextPtr )
+		return
+	end
+	bSnowveInitDone = true
+	local bOK, sErr = xpcall( SnowveDeferredInit, debug and debug.traceback or tostring )
+	if not bOK then
+		print( "Snowve guard: setup failed", ContextPtr, sErr )
+	end
+end)
+SnowveDeferredInit = function()
 print("Loading EUI city view",ContextPtr,os.clock(),[[ 
   ____ _ _       __     ___
  / ___(_) |_ _   \ \   / (_) _____      __
@@ -5212,7 +5233,7 @@ function( notificationID, notificationType, toolTip, strSummary, data1, data2, p
 	end
 end)
 print("Finished loading EUI city view",os.clock())
-end)
+end -- Snowve guard: was end)
 
 ---------------------------------
 -- Support for Modded Add-in UI's

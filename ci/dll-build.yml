@@ -1,10 +1,10 @@
 # Child pipeline: build CvGameCore_Expansion2.dll / .pdb on Windows, commit them back to
-# snowve-dev as "recompile dll", upload the symbols to Sentry. Started by the dll-build job in
+# snowve-dev as "recompile dll". The PDB is not uploaded to Sentry here: only released DLLs need
+# their symbols there, so upload-pdb in .gitlab-ci.yml does it on pushes to snowve. Started by the dll-build job in
 # .gitlab-ci.yml only when scripts/dll-stale.sh finds that a commit changed the DLL source
 # since the DLL was last rebuilt (or when FORCE_DLL_BUILD is set), so the
 # jobs here have no rules of their own. It runs on the parent's commit: $CI_COMMIT_SHA,
-# $GITLAB_USER_* and the project's CI/CD variables (DLL_PUSH_TOKEN, SENTRY_AUTH_TOKEN) are the
-# parent's. Details: docs/building-the-dll.md, "CI pipeline".
+# $GITLAB_USER_* and the project's CI/CD variables (DLL_PUSH_TOKEN) are the parent's. Details: docs/building-the-dll.md, "CI pipeline".
 
 stages:
   - build
@@ -26,6 +26,13 @@ build-dll:
   # job that isn't interruptible keeps GitLab from cancelling the pipeline around it.
   interruptible: false
   timeout: 2h
+  variables:
+    # Git Credential Manager on the hosted Windows image saves the job token in Windows Credential
+    # Manager after every fetch, which a non-interactive runner session cannot open: "fatal: Unable
+    # to persist credentials with the 'wincredman' credential store" while getting the sources and
+    # again at cleanup (job 18048261079). The fetch itself succeeded. DPAPI-encrypted files under
+    # the runner user's profile work without a logon session, and the VM is thrown away afterwards.
+    GCM_CREDENTIAL_STORE: dpapi
   # Keeps the 785 MB ISO between runs so archive.org is only hit when the cache is cold.
   cache:
     key: vs2008-express-sp1-iso
@@ -205,26 +212,3 @@ commit-dll:
         echo "Push rejected (branch moved?); retrying on the new tip."
         sleep 5
       done
-
-# Sentry matches crash dumps to symbols by debug ID, so the PDB of every DLL that ships has
-# to be uploaded or each DLL frame comes back <unknown>. Its own job, so a failed upload
-# shows as a warning on the pipeline instead of hiding in a green job's log. Only exists
-# when SENTRY_AUTH_TOKEN is set. Runs whether or not commit-dll pushed: uploading the
-# symbols of a build that was not committed is harmless, and Sentry skips files it has.
-upload-pdb:
-  stage: publish
-  image:
-    name: getsentry/sentry-cli
-    entrypoint: [""]
-  needs: [build-dll, commit-dll]
-  allow_failure: true
-  rules:
-    - if: $SENTRY_AUTH_TOKEN
-  variables:
-    GIT_STRATEGY: none
-    SENTRY_ORG: snowve
-    SENTRY_PROJECT: snowve
-  script:
-    # The DLL goes up too: Sentry pairs it with the PDB by code ID. --wait reports
-    # server-side processing errors instead of returning as soon as the bytes are sent.
-    - sentry-cli debug-files upload --wait dll-out
