@@ -1097,10 +1097,11 @@ Controls.ResetTurnEdit:RegisterCallback( OnResetTurnEditBoxChange )
 -- GAMEOPTION_SCORE_REVEAL_TURN above.
 -------------------------------------------------
 local DEFAULT_SCIENCE_COST_CITIES = 7;
--- AI Settings and DLC Allowed: collapsed until their header is clicked (not remembered: each screen opens
--- them collapsed).
+-- AI Settings, DLC Allowed and Victory Types: collapsed until their header is clicked (not remembered: each
+-- screen opens them collapsed).
 local g_bSnowveAIExpanded = false;
 local g_bSnowveDLCExpanded = false;
+local g_bSnowveVictoryExpanded = false;
 
 function GetScienceCostCitiesOption()
 	local iCities = PreGame.GetGameOption("GAMEOPTION_SCIENCE_COST_CITIES");
@@ -1123,6 +1124,9 @@ function RefreshSnowveOptionSections()
 	local dlcSign = g_bSnowveDLCExpanded and "- " or "+ ";
 	Controls.SnowveDLCButton:SetText( dlcSign .. Locale.ConvertTextKey("TXT_KEY_DLC_ALLOWED") );
 	Controls.DLCAllowedStack:SetHide( not g_bSnowveDLCExpanded );
+	local victorySign = g_bSnowveVictoryExpanded and "- " or "+ ";
+	Controls.SnowveVictoryButton:SetText( victorySign .. Locale.ConvertTextKey("TXT_KEY_VICTORYS_FORMAT") );
+	Controls.VictoryConditionsStack:SetHide( not g_bSnowveVictoryExpanded );
 
 	Controls.CityScienceCostCheck:SetCheck( not bUniversity );
 	Controls.CityScienceCostCheck:SetDisabled( not bCanEdit );
@@ -1163,6 +1167,17 @@ function OnSnowveDLCButton()
 	Controls.OptionsScrollPanel:CalculateInternalSize();
 end
 Controls.SnowveDLCButton:RegisterCallback( Mouse.eLClick, OnSnowveDLCButton );
+
+function OnSnowveVictoryButton()
+	g_bSnowveVictoryExpanded = not g_bSnowveVictoryExpanded;
+	RefreshSnowveOptionSections();
+	Controls.VictoryConditionsStack:CalculateSize();
+	Controls.VictoryConditionsStack:ReprocessAnchoring();
+	Controls.GameOptionsFullStack:CalculateSize();
+	Controls.GameOptionsFullStack:ReprocessAnchoring();
+	Controls.OptionsScrollPanel:CalculateInternalSize();
+end
+Controls.SnowveVictoryButton:RegisterCallback( Mouse.eLClick, OnSnowveVictoryButton );
 
 -- Clicking the checked box keeps it checked: the refresh puts the check back.
 function OnScienceCostChecked( bUniversity )

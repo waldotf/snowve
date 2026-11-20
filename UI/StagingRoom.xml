@@ -356,14 +356,6 @@
           </Container>
         </Stack>
 
-        <!-- Victory Conditions -->
-        <!-- Victory Conditions -->
-        <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" >
-          <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
-          <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_VICTORYS_FORMAT" Font="TwCenMT20" />
-          <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
-        </Box>
-        <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="VictoryConditionsStack" />
 
         <!-- Game options by category (MPGameOptions.lua, g_SnowveOptionCategories): each category's rows with
              a number box first, then its plain checkboxes alphabetically. -->
@@ -494,6 +486,14 @@
         </Box>
 
         <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="DLCAllowedStack" Hidden="1" />
+
+        <!-- Victory Types: collapsed until the header is clicked, last in the list (MPGameOptions.lua, RefreshSnowveOptionSections) -->
+        <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" >
+          <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+          <TextButton Anchor="C,B" Offset="0,5" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" MouseOverStyle="SoftShadow" String="TXT_KEY_VICTORYS_FORMAT" ToolTip="TXT_KEY_SNOWVE_VICTORY_TYPES_HELP" ConsumeMouse="1" ID="SnowveVictoryButton" />
+          <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+        </Box>
+        <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="VictoryConditionsStack" Hidden="1" />
 
         <!-- Mods -->
         <Stack Anchor="L,T" Offset="0,12"   Size="128,128" StackGrowth="Bottom" Padding="3" Hidden="1">

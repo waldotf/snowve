@@ -117056,6 +117056,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_SNOWVE_DLC_ALLOWED_HELP">
 			<Text>Show or hide the DLC allowed in this game.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_VICTORY_TYPES_HELP">
+			<Text>Show or hide the victory types allowed in this game.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_SNOWVE_MAP_SETTINGS">
 			<Text>Map Settings</Text>
 		</Row>
