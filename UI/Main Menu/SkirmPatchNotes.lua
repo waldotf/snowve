@@ -73,7 +73,7 @@ g_MalrosChanges = {
   { Header = "Units, buildings and wonders", Entries = {
    "Archers cannot take Targeting. Siege units cannot take Range or Logistics.",
    "Repairing a pillaged road or improvement takes several turns.",
-   "[COLOR_YELLOW]Hanging Gardens[ENDCOLOR]: +8 [ICON_FOOD] Food.",
+   "[COLOR_YELLOW]Hanging Gardens[ENDCOLOR]: 225 [ICON_PRODUCTION] Production. +8 [ICON_FOOD] Food.",
    "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: 400 [ICON_PRODUCTION] Production. +50% [ICON_PRODUCTION] Production towards Workshops, Windmills and Factories, and +1 [ICON_PRODUCTION] Production from each of them.",
    "[COLOR_YELLOW]Terracotta Army[ENDCOLOR] (Metal Casting): a free Armory in its city and a Terracotta Warrior (20 [ICON_STRENGTH], March), +1 Great Engineer point. Duplicates no units.",
    "[COLOR_YELLOW]Red Fort[ENDCOLOR]: defensive buildings in all cities of its team are 25% more effective. [COLOR_YELLOW]Serai[ENDCOLOR]: +1 air unit slot, Airlift to cities with a Serai or Airport.",
