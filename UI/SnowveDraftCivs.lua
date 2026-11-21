@@ -14,7 +14,6 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_ZULU", Tier = "S", Rating = 5.00 },	-- Zulus
 	{ Type = "CIVILIZATION_CB_AGUINALDOPH", Tier = "S", Rating = 4.94 },	-- Philippines
 	{ Type = "CIVILIZATION_INCA", Tier = "S", Rating = 4.89 },	-- Inca
-	{ Type = "CIVILIZATION_HAN", Tier = "S", Rating = 4.85 },	-- Han
 	{ Type = "CIVILIZATION_ROME", Tier = "S", Rating = 4.81 },	-- Rome
 	{ Type = "CIVILIZATION_US_WALES", Tier = "S", Rating = 4.81 },	-- Wales
 	{ Type = "CIVILIZATION_SIAM", Tier = "S", Rating = 4.67 },	-- Siam
@@ -34,6 +33,7 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_GERMANY", Tier = "S", Rating = 3.97 },	-- Germany
 	{ Type = "CIVILIZATION_ROC_QUEBEC", Tier = "S", Rating = 3.96 },	-- Quebec
 	-- Tier A
+	{ Type = "CIVILIZATION_HAN", Tier = "A", Rating = 4.00 },	-- Han
 	{ Type = "CIVILIZATION_MAYA", Tier = "A", Rating = 3.95 },	-- Maya
 	{ Type = "CIVILIZATION_BELGIUM", Tier = "A", Rating = 3.94 },	-- Belgium
 	{ Type = "CIVILIZATION_ETHIOPIA", Tier = "A", Rating = 3.94 },	-- Ethiopia
@@ -56,8 +56,9 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_CHILE", Tier = "A", Rating = 3.53 },	-- Chile
 	{ Type = "CIVILIZATION_ISRAEL", Tier = "A", Rating = 3.50 },	-- Israel
 	{ Type = "CIVILIZATION_AUSTRALIA", Tier = "A", Rating = 3.50 },	-- Australia
-	{ Type = "CIVILIZATION_MC_TONGA", Tier = "A", Rating = 3.50 },	-- Tonga
 	-- Tier B
+	{ Type = "CIVILIZATION_PRC", Tier = "B", Rating = 3.50 },	-- PRC
+	{ Type = "CIVILIZATION_MC_TONGA", Tier = "B", Rating = 3.50 },	-- Tonga
 	{ Type = "CIVILIZATION_FRANKS", Tier = "B", Rating = 3.50 },	-- Franks
 	{ Type = "CIVILIZATION_MC_ZIMBABWE", Tier = "B", Rating = 3.50 },	-- Zimbabwe
 	{ Type = "CIVILIZATION_KHMER", Tier = "B", Rating = 3.50 },	-- Khmer
@@ -79,9 +80,8 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_AZTEC", Tier = "B", Rating = 3.17 },	-- Aztecs
 	{ Type = "CIVILIZATION_EGYPT", Tier = "B", Rating = 3.17 },	-- Egypt
 	{ Type = "CIVILIZATION_NUBIA", Tier = "B", Rating = 3.13 },	-- Nubia
-	{ Type = "CIVILIZATION_UKRAINE", Tier = "B", Rating = 3.13 },	-- Ukraine
-	{ Type = "CIVILIZATION_PRC", Tier = "B", Rating = 3.08 },	-- PRC
 	-- Tier C
+	{ Type = "CIVILIZATION_UKRAINE", Tier = "C", Rating = 3.13 },	-- Ukraine
 	{ Type = "CIVILIZATION_ITALY", Tier = "C", Rating = 3.06 },	-- Italy
 	{ Type = "CIVILIZATION_MC_ROMANIA", Tier = "C", Rating = 2.94 },	-- Romania
 	{ Type = "CIVILIZATION_SONGHAI", Tier = "C", Rating = 2.94 },	-- Songhai

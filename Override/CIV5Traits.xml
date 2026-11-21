@@ -12181,11 +12181,6 @@
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
-			<TraitType>TRAIT_HAN_SILK_ROAD</TraitType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
 	</Trait_RoadConnectedCityYieldChanges>
 
 	<Table name="Trait_YieldFromKillsNearBorders">
