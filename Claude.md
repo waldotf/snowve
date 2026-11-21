@@ -761,7 +761,9 @@ civs. Panel left of the lobby (`SnowveDraftPanel` in
   (`IconHookup`, 32px; every civ atlas has that size) and name, with tier and rating on hover. A click opens the civ
   in the lobby's Civilopedia (`OpenCivilopedia` in `UI/StagingRoom.lua`: the Civilopedia is `DeferLoad`, so it is
   shown once before `Events.SearchForPediaEntry` has a listener; the search key is the civ's `ShortDescription`, which
-  is how the pedia indexes civs). Labels report a few
+  is how the pedia indexes civs). The Civilopedia hides the staging room; coming back skips the DLC activation and
+  the slot pulldown rebuild (`g_bHiddenForCivilopedia`), and the civ pulldowns share one cached civ list
+  (`g_CivPulldownEntries`, cleared when the DLC may have changed). Labels report a few
   pixels less than they draw, so the rows have a fixed height and the stacks padding.
 - **Civ pulldown:** the local player's picks first, green, under a green "Your Draft Picks", then a plain "Other
   Civilizations" with
