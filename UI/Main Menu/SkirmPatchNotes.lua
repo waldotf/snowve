@@ -1,5 +1,5 @@
 g_PatchNotes = {
- ID = "8.5.3-B4.2", ModVersion = "Malros Mod 8.5.3-B4.2",
+ ID = "8.5.3-B4.2.1", ModVersion = "Malros Mod 8.5.3-B4.2.1",
  Subtitle = "Mughals, Mali and Buganda, buffs for the fantasy civilizations, Atlantis, Oregon and Olmec reworks",
  Sections = {
   { Header = "New civilizations", Entries = {
