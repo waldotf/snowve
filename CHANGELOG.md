@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Lobby
+
+- Drafter: when one team gets a civ with a very strong unique unit in an era (such as the Janissaries) and the other team has nothing strong in that era, the drafter usually gives the other team a civ of the same tier that is strong in that era. The civs of a pair are also split between the two players so that both teams' strong eras match as well as possible. Every civ still comes up about as often as before.
+
 ## 8.5.3-B4.2.1
 
 ### New civilizations

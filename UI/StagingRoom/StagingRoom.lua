@@ -9,6 +9,7 @@ include( "MPGameOptions" );
 include( "TurnStatusBehavior" ); -- for turn status button behavior
 include( "SkirmCivTiers" ); -- tier lists of the drafter
 include( "SkirmDraftPicks" ); -- civ choice limited to the drafted civs
+include( "SkirmCivSpikes" ); -- era spikes the drafter balances between the teams
 
 -------------------------------------------------
 -- Globals
@@ -3196,10 +3197,151 @@ local function MarkDraftCivs( draft, civs )
 	end
 end
 
+-- ====== Era spikes (SkirmCivSpikes.lua) ======
+-- The drafter evens out the era spikes of the two teams without drafting a spike civ less often:
+-- it splits each pair's civs between the two players so that the spikes fit best, and when one team
+-- still has a spike of 3 in a window and the other team at most 1, it gives the other team, with
+-- ERA_ANSWER_CHANCE, a civ of the same tier with a spike of 2 or more in that window in place of one of
+-- its civs. Spikes count per player: the highest spike among the civs they may pick. The first player
+-- of every pair is in the first team (GetPairOf in SkirmDraftPicks.lua).
+local ERA_SPIKE_WEIGHTS = { K = 1, M = 1, R = 1, I = 0.5 }; -- fewer games reach the Cavalry window
+local ERA_SPIKE_SUM_WEIGHT = 0.25; -- the teams' sums of spikes count less than their highest spikes
+local ERA_ANSWER_CHANCE = 75; -- percent; an unanswered spike only gets rarer
+
+local function MaxEraSpike( civs, window )
+	local best = 0;
+	for _, civ in ipairs( civs ) do
+		best = math.max( best, SkirmCivSpikes.Get( civ, window ) );
+	end
+	return best;
+end
+
+-- Highest spike and sum of the players' spikes of each team in a window.
+local function GetTeamEraSpikes( drafts, window )
+	local max1, max2, sum1, sum2 = 0, 0, 0, 0;
+	for _, draft in pairs( drafts ) do
+		local spike1, spike2 = MaxEraSpike( draft.player1Civs, window ), MaxEraSpike( draft.player2Civs, window );
+		max1, max2 = math.max( max1, spike1 ), math.max( max2, spike2 );
+		sum1, sum2 = sum1 + spike1, sum2 + spike2;
+	end
+	return max1, max2, sum1, sum2;
+end
+
+local function GetEraSpikePenalty( drafts )
+	local penalty = 0;
+	for _, window in ipairs( SkirmCivSpikes.Windows ) do
+		local max1, max2, sum1, sum2 = GetTeamEraSpikes( drafts, window );
+		penalty = penalty + ERA_SPIKE_WEIGHTS[ window ] * ( ( max1 - max2 ) ^ 2 + ERA_SPIKE_SUM_WEIGHT * ( sum1 - sum2 ) ^ 2 );
+	end
+	return penalty;
+end
+
+-- Calls fn( player1Civs, player2Civs ) for every split of civs into two groups of civsPerPlayer.
+local function ForEachPairSplit( civs, civsPerPlayer, fn )
+	local function Extend( nextIndex, group )
+		if( #group == civsPerPlayer ) then
+			local inGroup, rest = {}, {};
+			for _, civ in ipairs( group ) do
+				inGroup[ civ ] = true;
+			end
+			for _, civ in ipairs( civs ) do
+				if( not inGroup[ civ ] ) then
+					table.insert( rest, civ );
+				end
+			end
+			fn( group, rest );
+			fn( rest, group );
+			return;
+		end
+
+		for index = nextIndex, #civs do
+			local nextGroup = { unpack( group ) };
+			table.insert( nextGroup, civs[ index ] );
+			Extend( index + 1, nextGroup );
+		end
+	end
+
+	Extend( 2, { civs[1] } ); -- the first civ in the first group; fn sees each split both ways round
+end
+
+-- Host: fills draft.player1Civs and draft.player2Civs from civs with the split that evens out the era
+-- spikes best together with otherDrafts; a random one of the best splits.
+local function SplitPairByEraSpikes( draft, civs, civsPerPlayer, otherDrafts )
+	local drafts = {};
+	for _, other in ipairs( otherDrafts ) do
+		table.insert( drafts, other );
+	end
+	local candidate = { player1Civs = {}, player2Civs = {} };
+	table.insert( drafts, candidate );
+
+	local bestPenalty, bestSplits = nil, {};
+	ForEachPairSplit( civs, civsPerPlayer, function( player1Civs, player2Civs )
+		candidate.player1Civs, candidate.player2Civs = player1Civs, player2Civs;
+		local penalty = GetEraSpikePenalty( drafts );
+		if( bestPenalty == nil or penalty < bestPenalty - 0.001 ) then
+			bestPenalty, bestSplits = penalty, {};
+		end
+		if( penalty < bestPenalty + 0.001 ) then
+			table.insert( bestSplits, { player1Civs, player2Civs } );
+		end
+	end );
+
+	local split = bestSplits[ DraftRand() % #bestSplits + 1 ];
+	draft.player1Civs, draft.player2Civs = split[1], split[2];
+end
+
+-- Host: gives a team an answer to an unanswered spike (see above), only in the pairs of changeablePairs
+-- (pairIndex -> true), which must have a draft in drafts (pairIndex -> draft). Changes those drafts and
+-- marks the new civs in usedCivs.
+local function AddEraSpikeAnswers( drafts, changeablePairs, usedCivs )
+	for _, window in ipairs( SkirmCivSpikes.Windows ) do
+		local max1, max2 = GetTeamEraSpikes( drafts, window );
+		local answeringPlayer = nil;
+		if( max1 == 3 and max2 <= 1 ) then
+			answeringPlayer = "player2Civs";
+		elseif( max2 == 3 and max1 <= 1 ) then
+			answeringPlayer = "player1Civs";
+		end
+
+		if( answeringPlayer ~= nil and DraftRand() % 100 < ERA_ANSWER_CHANCE ) then
+			local options = {};
+			for pairIndex = 0, DRAFT_MAX_PAIRS - 1 do
+				local draft = drafts[ pairIndex ];
+				if( changeablePairs[ pairIndex ] and draft ~= nil and g_TierPools[ draft.tierKey ] ~= nil ) then
+					for _, civ in ipairs( FilterUsedCivs( g_TierPools[ draft.tierKey ], usedCivs ) ) do
+						if( SkirmCivSpikes.Get( civ, window ) >= 2 ) then
+							table.insert( options, { Draft = draft, Civ = civ } );
+						end
+					end
+				end
+			end
+
+			if( #options > 0 ) then
+				local option = options[ DraftRand() % #options + 1 ];
+				local civs = option.Draft[ answeringPlayer ];
+				-- In place of the civ with the fewest spikes.
+				local replaceIndex, fewest = 1, nil;
+				for index, civ in ipairs( civs ) do
+					local total = 0;
+					for _, otherWindow in ipairs( SkirmCivSpikes.Windows ) do
+						total = total + SkirmCivSpikes.Get( civ, otherWindow );
+					end
+					if( fewest == nil or total < fewest ) then
+						replaceIndex, fewest = index, total;
+					end
+				end
+				civs[ replaceIndex ] = option.Civ;
+				usedCivs[ option.Civ ] = true;
+			end
+		end
+	end
+end
+
 -- Host: a new draft for a pair, civsPerPlayer civs for each player and none of usedCivs. Only tiers the
 -- lobby rank allows with enough unused civs, weighted by those civs, so all civs come from the tier the
 -- drafter names. bAllowMixed: when no tier has enough civs left, any allowed civs, shown as mixed.
-local function GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, bAllowMixed )
+-- otherDrafts: the drafts of the other pairs, for the split of the civs between the players.
+local function GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, bAllowMixed, otherDrafts )
 	if( gameRankKey == nil ) then
 		return nil;
 	end
@@ -3224,11 +3366,20 @@ local function GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, use
 		return nil;
 	end
 
-	local draft = { pairIndex = pairIndex, tierKey = tierKey, player1Civs = {}, player2Civs = {} };
-	for index, civ in ipairs( civs ) do
-		table.insert( ( index <= civsPerPlayer ) and draft.player1Civs or draft.player2Civs, civ );
-	end
+	local draft = { pairIndex = pairIndex, tierKey = tierKey };
+	SplitPairByEraSpikes( draft, civs, civsPerPlayer, otherDrafts or {} );
 	return draft;
+end
+
+-- Drafts of the pairs in drafts (pairIndex -> draft), as a list in pair order.
+local function ListDrafts( drafts )
+	local list = {};
+	for pairIndex = 0, DRAFT_MAX_PAIRS - 1 do
+		if( drafts[ pairIndex ] ~= nil ) then
+			table.insert( list, drafts[ pairIndex ] );
+		end
+	end
+	return list;
 end
 
 local function GetSyncedTierDraftSeed()
@@ -3257,14 +3408,24 @@ local function EnsureHostDraft( gameRankKey )
 		end
 	end
 
-	local bChanged = false;
+	-- New drafts only for the pairs without one; era spike answers only change those.
+	local newPairs = {};
 	for pairIndex = 0, pairCount - 1 do
 		if( drafts[ pairIndex ] == nil ) then
-			local draft = GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, true );
+			newPairs[ pairIndex ] = true;
+			local draft = GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, true, ListDrafts( drafts ) );
 			if( draft ~= nil ) then
+				drafts[ pairIndex ] = draft;
 				MarkDraftCivs( draft, usedCivs );
 			end
-			bChanged = WriteStoredDraft( pairIndex, draft, civsPerPlayer ) or bChanged;
+		end
+	end
+	AddEraSpikeAnswers( drafts, newPairs, usedCivs );
+
+	local bChanged = false;
+	for pairIndex = 0, pairCount - 1 do
+		if( newPairs[ pairIndex ] ) then
+			bChanged = WriteStoredDraft( pairIndex, drafts[ pairIndex ], civsPerPlayer ) or bChanged;
 		end
 	end
 
@@ -3275,22 +3436,33 @@ end
 -- enough civs, without its own. The other pairs keep theirs.
 local function RerollHostDraftPair( pairIndex, gameRankKey )
 	local civsPerPlayer = GetDraftCivsPerPlayer();
-	local otherCivs, usedCivs = {}, {};
+	local drafts, otherCivs, usedCivs = {}, {}, {};
 	for otherIndex = 0, GetMalrosTierDraftPairCount() - 1 do
 		local draft = ReadStoredDraft( otherIndex, civsPerPlayer );
 		if( draft ~= nil ) then
 			MarkDraftCivs( draft, usedCivs );
 			if( otherIndex ~= pairIndex ) then
+				drafts[ otherIndex ] = draft;
 				MarkDraftCivs( draft, otherCivs );
 			end
 		end
 	end
 
-	local draft = GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, false )
-		or GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, otherCivs, true );
-	if( draft == nil ) then
-		return false;
+	local otherDrafts = ListDrafts( drafts );
+	local draft = GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, false, otherDrafts );
+	if( draft ~= nil ) then
+		MarkDraftCivs( draft, usedCivs );
+	else
+		draft = GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, otherCivs, true, otherDrafts );
+		if( draft == nil ) then
+			return false;
+		end
+		MarkDraftCivs( draft, usedCivs );
 	end
+
+	-- Era spike answers change only the new draft; the other pairs keep theirs.
+	drafts[ pairIndex ] = draft;
+	AddEraSpikeAnswers( drafts, { [ pairIndex ] = true }, usedCivs );
 
 	return WriteStoredDraft( pairIndex, draft, civsPerPlayer );
 end
