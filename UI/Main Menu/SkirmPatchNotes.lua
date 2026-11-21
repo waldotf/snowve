@@ -1,27 +1,23 @@
 g_PatchNotes = {
  ID = "8.5.3-B4.2", ModVersion = "Malros Mod 8.5.3-B4.2",
- Subtitle = "Six fantasy civilizations, cheaper Bengal and Wales crossbows, lobby tier changes",
+ Subtitle = "Mughals, Mali and Buganda, buffs for the fantasy civilizations, Atlantis, Oregon and Olmec reworks",
  Sections = {
   { Header = "New civilizations", Entries = {
-   "[COLOR_YELLOW]The Empire[ENDCOLOR] (Karl Franz, D tier): all units +10% [ICON_STRENGTH] Combat Strength during Golden Ages. Greatsword (Longswordsman), Steam Tank (Cavalry, Armored).",
-   "[COLOR_YELLOW]Ogre Kingdoms[ENDCOLOR] (Greasus, F tier): +1 [ICON_FOOD] Food in a city for each of its trade routes to another civilization, double [ICON_GOLD] Gold from capturing cities and Barbarian encampments. Irongut (Knight), Maw Pit (Temple).",
-   "[COLOR_YELLOW]Rohan[ENDCOLOR] (Th\195\169oden, D tier): mounted melee units +10% [ICON_STRENGTH] Combat Strength in open terrain. Rohirrim (Knight, 5 [ICON_MOVES] Movement), Mearas Stables (Stable).",
-   "[COLOR_YELLOW]Gondor[ENDCOLOR] (Aragorn, D tier): Workers build improvements 25% faster, +50% [ICON_PRODUCTION] Production towards Walls and Castles. Citadel Guard (Pikeman), Ithilien Ranger (Composite Bowman).",
-   "[COLOR_YELLOW]Mordor[ENDCOLOR] (Sauron, D tier): land combat units cost 25% less [ICON_GOLD] Gold maintenance. Morannon Orc (Swordsman), Nazg\195\187l (fighting Great General).",
-   "[COLOR_YELLOW]Isengard[ENDCOLOR] (Saruman, F tier): +10 [ICON_PRODUCTION] Production from removing Forests, Jungles and Marshes, +1 [ICON_PRODUCTION] Production from Lumber Mills. Uruk-hai (Longswordsman), Warg Rider (Horseman)."
+   "[COLOR_YELLOW]Mughals[ENDCOLOR] (Akbar, D tier): cities with a majority religion +5% [ICON_RESEARCH] Science, +10% [ICON_CULTURE] Culture and +10% [ICON_GOLD] Gold. Zafarbaksh (Cannon, 3 [ICON_MOVES] Movement), Mansabdari Estate (Caravansary).",
+   "[COLOR_YELLOW]Mali[ENDCOLOR] (Mansa Musa, C tier): the Palace gives +3 [ICON_GOLD] Gold and +2 [ICON_HAPPINESS_1] Happiness. Skirmisher (Composite Bowman, can move after attacking), Grand Treasury (Bank).",
+   "[COLOR_YELLOW]Buganda[ENDCOLOR] (Kabaka Muteesa I, D tier): embarked units +1 [ICON_MOVES] Movement. Abambowa (Musketman, Amphibious), Kabaka's Lake (Worker improvement, +2 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold)."
   } },
-  { Header = "Civilizations and units", Entries = {
-   "[COLOR_YELLOW]Bengal[ENDCOLOR]: Big Elephant Xbow costs 150 [ICON_PRODUCTION] Production (was 220). [COLOR_YELLOW]Wales[ENDCOLOR]: Saethwyr costs 135 [ICON_PRODUCTION] Production (was 155).",
-   "[COLOR_YELLOW]Sweden[ENDCOLOR]: Swedish Arms gives 2 Caroleans and costs 248 [ICON_PRODUCTION] Production (was 165).",
-   "Unique Warriors (Jaguar, Maori Warrior, Nelayan, Shona) become obsolete with Steel. [COLOR_YELLOW]R'lyeh[ENDCOLOR]: the Shoggoth never becomes obsolete.",
-   "[COLOR_YELLOW]Call of Duty[ENDCOLOR]: the 360 No-scoper has its own unit flag. [COLOR_YELLOW]Normandy[ENDCOLOR]: the Pedite's tooltip describes the Pedite.",
-   "Lobby tiers: Papal States to S; Lithuania, Texas and Wales to A; Aztecs to B; R'lyeh, Ukraine and Golden Horde to C; Skyrim to D; Hormuz to F."
+  { Header = "Fantasy civilizations", Entries = {
+   "[COLOR_YELLOW]The Empire[ENDCOLOR]: during a [ICON_GOLDEN_AGE] Golden Age every building gives +1 [ICON_PEACE] Faith (was +10% [ICON_STRENGTH] Combat Strength). New Warrior Priest (Swordsman, bought with [ICON_PEACE] Faith only, kills give [ICON_GOLDEN_AGE] Golden Age points). Greatsword 135 [ICON_PRODUCTION] Production (was 145), +10% next to a friendly unit. Steam Tank 40 [ICON_STRENGTH] Combat Strength (was 36), -10% for adjacent enemies.",
+   "[COLOR_YELLOW]Ogre Kingdoms[ENDCOLOR]: Irongut 23 [ICON_STRENGTH] Combat Strength (was 22), 150 [ICON_PRODUCTION] Production (was 165), needs 1 Horse.",
+   "[COLOR_YELLOW]Rohan[ENDCOLOR]: +15% in open terrain (was +10%). [COLOR_YELLOW]Gondor[ENDCOLOR]: Citadel Guard 100 [ICON_PRODUCTION] Production (was 110).",
+   "[COLOR_YELLOW]Mordor[ENDCOLOR]: Morannon Orc 14 [ICON_STRENGTH] Combat Strength (was 13). The Nazg9587l heals every turn (March).",
+   "[COLOR_YELLOW]Isengard[ENDCOLOR]: Uruk-hai 135 [ICON_PRODUCTION] Production (was 145), 3 [ICON_MOVES] Movement, needs 1 Iron. Warg Rider 85 [ICON_PRODUCTION] Production (was 95), pillages without spending Movement and heals 40 HP outside friendly territory."
   } },
-  { Header = "Wonders", Entries = {
-   "[COLOR_YELLOW]Hanging Gardens[ENDCOLOR]: +8 [ICON_FOOD] Food (was +6)."
-  } },
-  { Header = "Maps", Entries = {
-   "Defiance maps: start positions are rated by the candidate tile itself (Hills and rivers on it count)."
+  { Header = "Civilizations", Entries = {
+   "[COLOR_YELLOW]Atlantis[ENDCOLOR]: internal land routes of the Atlantean Cargo Ship yield like a Cargo Ship's (7 [ICON_FOOD] Food or 6 [ICON_PRODUCTION] Production at the start); the trait's +3 [ICON_FOOD] Food on every internal route is gone. Crossing a river does not end the River Guardian's movement.",
+   "[COLOR_YELLOW]Oregon[ENDCOLOR]: Wagon Train internal routes give +2 [ICON_FOOD] Food to cities with 5 or fewer Population.",
+   "[COLOR_YELLOW]Olmec[ENDCOLOR]: Triceratops Pikeman 110 [ICON_PRODUCTION] Production (was 120). Dinosaur units from a city with an Obsidian Altar need 25% less experience for promotions."
   } }
  }
 };

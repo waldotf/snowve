@@ -2,23 +2,26 @@
 
 ## Unreleased
 
-### Civilizations
+### New civilizations
 
 - **Mughals** (Akbar, D) – Cities with a majority religion gain +5% Science, +10% Culture and +10% Gold. Zafarbaksh replaces the Cannon. Mansabdari Estate replaces the Caravansary.
 - **Mali** (Mansa Musa, C) – The Palace provides +3 Gold and +2 local Happiness. Skirmisher replaces the Composite Bowman. Grand Treasury of Mali replaces the Bank.
 - **Buganda** (Kabaka Muteesa I, D) – Embarked units gain +1 Movement. Abambowa replaces the Musketman. Workers can build Kabaka's Lake from Civil Service.
+
+### Civilizations
+
 - **The Empire** – Steam Tank has 40 Combat Strength (was 36). Adjacent enemy land units suffer -10% Combat Strength.
 - **The Empire** – Sigmar's Heirs gives +1 Faith per building during Golden Ages (was +10% Combat Strength during Golden Ages).
 - **The Empire** – Warrior Priest is a third unique unit. It replaces the Swordsman, can only be bought with Faith, needs no Iron, and killing an enemy unit gives Golden Age points equal to its Combat Strength.
 - **The Empire** – Greatsword costs 135 Production (was 145) and gets +10% Combat Strength when adjacent to a friendly military unit.
-- **Atlantis** – Crossing a river does not end the River Guardian's movement.
 - **The Ogre Kingdoms** – Irongut: 23 Combat Strength (was 22), 150 Production (was 165), requires 1 Horse. Costs 240 Faith on Quick (was 260).
-- **Isengard** – Uruk-hai costs 135 Production (was 145), has 3 Movement (was 2), and requires 1 Iron.
-- **Isengard** – Warg Rider costs 85 Production (was 95). Pillaging costs no Movement and heals 40 HP instead of 20 outside friendly territory.
+- **Rohan** – Riders of the Riddermark gives mounted melee units +15% Combat Strength in open terrain (was +10%).
+- **Gondor** – Citadel Guard costs 100 Production (was 110) and 160 Faith on Quick (was 180).
 - **Mordor** – Morannon Orc has 14 Combat Strength (was 13).
 - **Mordor** – Nazgûl: March (heals every turn, even after moving or attacking).
-- **Gondor** – Citadel Guard costs 100 Production (was 110) and 160 Faith on Quick (was 180).
-- **Rohan** – Riders of the Riddermark gives mounted melee units +15% Combat Strength in open terrain (was +10%).
+- **Isengard** – Uruk-hai costs 135 Production (was 145), has 3 Movement (was 2), and requires 1 Iron.
+- **Isengard** – Warg Rider costs 85 Production (was 95). Pillaging costs no Movement and heals 40 HP instead of 20 outside friendly territory.
+- **Atlantis** – Crossing a river does not end the River Guardian's movement.
 - **Atlantis** – Atlantean Cargo Ship internal Food routes start at 7 Food (was 6.5). Production routes start at 6 Production (was 3 Production and 3 Food).
 - **Atlantis** – City of Riches gives +1 Culture on internal routes and +1 Gold on River tiles from Civil Service. Internal routes lose the trait's +3 Food.
 - **Olmec** – Triceratops Pikeman costs 110 Production (was 120). Dinosaur units from a city with an Obsidian Altar need 25% less experience for promotions.
