@@ -6837,6 +6837,21 @@ void CvTeam::SetCurrentEra(EraTypes eNewValue)
 
 		m_eCurrentEra = eNewValue;
 
+		// Snowve: improvement yields can depend on the owner's era (Trait_ImprovementYieldChangesPerEra, Japan's
+		// Landmarks; Improvement_YieldPerEra, the Landmark's Culture), and plot yields are cached, so recount
+		// this team's improved plots.
+		if(GC.getGame().isFinalInitialized())
+		{
+			for(iI = 0; iI < GC.getMap().numPlots(); iI++)
+			{
+				pLoopPlot = GC.getMap().plotByIndexUnchecked(iI);
+				if(pLoopPlot->getTeam() == GetID() && pLoopPlot->getImprovementType() != NO_IMPROVEMENT)
+				{
+					pLoopPlot->updateYield();
+				}
+			}
+		}
+
 		if(GC.getGame().getActiveTeam() != NO_TEAM)
 		{
 			for(iI = 0; iI < GC.getMap().numPlots(); iI++)
