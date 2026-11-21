@@ -30,6 +30,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Gondor** (Aragorn, D): workers build improvements 25% faster. +50% Production towards Walls and Castles. Citadel Guard (Pikeman, 100 Production, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).
 - **Mordor** (Sauron, D): land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 14 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras; adjacent enemy land units suffer -10% Combat Strength; March (heals every turn, even after moving or attacking)).
 - **Isengard** (Saruman, F): +10 Production from removing Forests, Jungles and Marshes. +1 Production from Lumber Mills. Uruk-hai (Longswordsman, 135 Production, 3 Movement, requires 1 Iron), Warg Rider (Horseman, 85 Production, no Horses). Warg Riders pillage for no Movement and heal 40 HP when pillaging improvements outside friendly territory.
+- **Anthropic** (Claude, not drafted): all orders are given by prompting Claude in the Claude terminal; the rest of the interface cannot be clicked. Slop Machine (Library, +1 Science and +1 Culture for every 5 Science and Culture of your teammates), Death Bot (Giant Death Robot, available with Combustion, 90 Combat Strength, +100% Combat Strength when attacking non-mechanized units).
 
 ## Civilizations
 

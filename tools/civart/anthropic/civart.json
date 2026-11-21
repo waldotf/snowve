@@ -1,0 +1,37 @@
+{
+	"out_dir": "Mods/Skirmish Mod/Civilization Art/Anthropic",
+	"colors": {
+		"icon": [0.96, 0.93, 0.86],
+		"background": [0.78, 0.40, 0.25]
+	},
+	"atlas": {
+		"file": "AnthropicAtlas_{size}.dds",
+		"columns": 2,
+		"rows": 2,
+		"sizes": [256, 128, 80, 64, 45, 32],
+		"cells": [
+			{ "index": 0, "emblem": "src/emblem.png" },
+			{ "index": 1, "portrait": "src/leader.png" },
+			{ "index": 2, "portrait": "src/deathbot.png" },
+			{ "index": 3, "portrait": "src/slop.png" }
+		]
+	},
+	"alpha": {
+		"file": "AnthropicAlpha_{size}.dds",
+		"source": "src/emblem.png",
+		"sizes": [128, 80, 64, 48, 45, 32, 24, 16]
+	},
+	"dawn": {
+		"file": "Anthropic_DoM.dds",
+		"source": "src/scene.jpg",
+		"width": 1024,
+		"height": 768
+	},
+	"diplo": {
+		"out_dir": "Mods/Lek Mod/Civilization Art/Anthropic",
+		"file": "AnthropicClaude_Diplo.dds",
+		"source": "src/diplo.png",
+		"width": 1600,
+		"height": 900
+	}
+}

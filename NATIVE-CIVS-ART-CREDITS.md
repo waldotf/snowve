@@ -32,3 +32,7 @@ MEC's acknowledgments also name J. R. R. Tolkien, seZereth, S3rgeous, Civitar, D
 # LotR civs: painted art
 
 Leader screens, Dawn of Man images and leader icons of Rohan, Gondor, Mordor and Isengard, and the Citadel Guard, Ithilien Ranger, Morannon Orc, Nazgûl and Uruk-hai icons, generated with Codex image generation for this mod (2026-11-19) in place of the Middle Earth Civilizations film stills. [Source notes](tools/civart/lotr/custom/SOURCES.md)
+
+# Anthropic
+
+Leader portrait, leader screen, Dawn of Man image and the Death Bot and Slop Machine icons generated with Codex image generation for this mod (2026-11-21); prompt in tools/civart/anthropic. The ">_" emblem is drawn by tools/civart/anthropic/draw_emblem.py. The Death Bot uses the Giant Death Robot model and the Slop Machine the Library art of the base game.

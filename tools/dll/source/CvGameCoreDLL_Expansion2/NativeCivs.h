@@ -135,6 +135,30 @@ inline int RiverCombat(const CvUnit* unit, const CvPlot* plot)
 {
     return plot && plot->isRiver() && Promo(unit, "PROMOTION_ATLANTIS_RIVER_GUARDIAN") ? 20 : 0;
 }
+// Anthropic: the Death Bot attacks units without the Mechanized flag at +100%.
+inline int DeathBotAttack(const CvUnit* unit, const CvUnit* defender)
+{
+    return defender && !defender->getUnitInfo().IsMechUnit() && Promo(unit, "PROMOTION_ANTHROPIC_DEATH_BOT") ? 100 : 0;
+}
+// Anthropic: while the player owns a Slop Machine, +1 Science / Culture per 5 of the teammates' own.
+// The guard keeps an Anthropic teammate's Slop out of the sum (and stops the recursion).
+inline bool& SlopGuard() { static bool guard = false; return guard; }
+inline int SlopTimes100(const CvPlayer& player, YieldTypes yield)
+{
+    if (SlopGuard() || !Civ(player.GetID(), "CIVILIZATION_ANTHROPIC")) return 0;
+    const int building = Id("BUILDING_ANTHROPIC_SLOP_MACHINE");
+    if (building < 0 || player.countNumBuildings((BuildingTypes)building) <= 0) return 0;
+    SlopGuard() = true;
+    int total = 0;
+    for (int i = 0; i < MAX_MAJOR_CIVS; ++i)
+    {
+        const CvPlayer& other = GET_PLAYER((PlayerTypes)i);
+        if (i == player.GetID() || !other.isAlive() || other.getTeam() != player.getTeam()) continue;
+        total += yield == YIELD_SCIENCE ? other.GetScienceTimes100() : other.GetTotalJONSCulturePerTurnTimes100();
+    }
+    SlopGuard() = false;
+    return total / 500 * 100;
+}
 inline int PackAttack(const CvUnit* unit, const CvPlot* from)
 {
     if (!from || !Promo(unit, "PROMOTION_OLMEC_PACK_HUNTER")) return 0;

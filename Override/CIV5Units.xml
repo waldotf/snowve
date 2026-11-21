@@ -38387,6 +38387,7 @@
 	<Row><BuildingType>BUILDING_MALI_TREASURY</BuildingType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>25</Flavor></Row>
 	<Row><BuildingType>BUILDING_MALI_TREASURY</BuildingType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>25</Flavor></Row>
 	<Row><BuildingType>BUILDING_MALI_TREASURY</BuildingType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>2</Flavor></Row>
+  <Row><BuildingType>BUILDING_ANTHROPIC_SLOP_MACHINE</BuildingType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>40</Flavor></Row>
 </Building_Flavors>
 
 	<Table name="Building_FreeSpecialistCounts">
@@ -44518,6 +44519,7 @@
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>50</Yield>
 		</Row>
+  <Row><BuildingType>BUILDING_ANTHROPIC_SLOP_MACHINE</BuildingType><YieldType>YIELD_SCIENCE</YieldType><Yield>50</Yield></Row>
 	</Building_YieldChangesPerPop> 
 
 	<Table name="Building_YieldChangesPerReligion">
@@ -51408,6 +51410,7 @@
   <Row><ID>691</ID><Type>BUILDING_MEC_MEARAS_STABLE</Type><Description>TXT_KEY_BUILDING_MEC_MEARAS_STABLE</Description><Civilopedia>TXT_KEY_CIV_BUILDINGS_MEC_MEARAS_STABLE</Civilopedia><Strategy>TXT_KEY_BUILDING_MEC_MEARAS_STABLE_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_MEC_MEARAS_STABLE_HELP</Help><GoldMaintenance>1</GoldMaintenance><Cost>100</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_STABLE</BuildingClass><ArtDefineTag>ART_DEF_BUILDING_STABLE</ArtDefineTag><PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech><PortraitIndex>5</PortraitIndex><IconAtlas>LOTR_ICON_ATLAS</IconAtlas></Row>
 	<Row><ID>692</ID><Type>BUILDING_MUGHALS_ESTATE</Type><Description>TXT_KEY_BUILDING_MUGHALS_ESTATE</Description><Civilopedia>TXT_KEY_BUILDING_MUGHALS_ESTATE_PEDIA</Civilopedia><Strategy>TXT_KEY_BUILDING_MUGHALS_ESTATE_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_MUGHALS_ESTATE_HELP</Help><Cost>90</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><TradeRouteLandDistanceModifier>50</TradeRouteLandDistanceModifier><TradeRouteLandGoldBonus>200</TradeRouteLandGoldBonus><BuildingClass>BUILDINGCLASS_CARAVANSARY</BuildingClass><ArtDefineTag>ART_DEF_BUILDING_CARAVANSARY</ArtDefineTag><PrereqTech>TECH_CURRENCY</PrereqTech><PortraitIndex>2</PortraitIndex><IconAtlas>LEKMOD_MUGHALS_ATLAS</IconAtlas><ArtInfoEraVariation>true</ArtInfoEraVariation><GoldMaintenance>0</GoldMaintenance></Row>
 	<Row><ID>693</ID><Type>BUILDING_MALI_TREASURY</Type><Description>TXT_KEY_BUILDING_MALI_TREASURY</Description><Civilopedia>TXT_KEY_BUILDING_MALI_TREASURY_PEDIA</Civilopedia><Strategy>TXT_KEY_BUILDING_MALI_TREASURY_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_MALI_TREASURY_HELP</Help><Cost>180</Cost><HurryCostModifier>15</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><TradeRouteRecipientBonus>1</TradeRouteRecipientBonus><TradeRouteTargetBonus>1</TradeRouteTargetBonus><BuildingClass>BUILDINGCLASS_BANK</BuildingClass><ArtDefineTag>ART_DEF_BUILDING_BANK</ArtDefineTag><FreeStartEra>ERA_FUTURE</FreeStartEra><PrereqTech>TECH_BANKING</PrereqTech><SpecialistType>SPECIALIST_MERCHANT</SpecialistType><SpecialistCount>1</SpecialistCount><PortraitIndex>0</PortraitIndex><IconAtlas>EXPANSION2_WONDER_ATLAS</IconAtlas><GoldMaintenance>0</GoldMaintenance><GoldPurchasedUnitXP>10</GoldPurchasedUnitXP></Row>
+  <Row><ID>694</ID><Type>BUILDING_ANTHROPIC_SLOP_MACHINE</Type><Description>TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE</Description><Civilopedia>TXT_KEY_CIV5_BUILDINGS_ANTHROPIC_SLOP_MACHINE_TEXT</Civilopedia><Strategy>TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE_HELP</Help><GoldMaintenance>1</GoldMaintenance><Cost>75</Cost><FaithCost>105</FaithCost><UnlockedByBelief>true</UnlockedByBelief><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><BuildingClass>BUILDINGCLASS_LIBRARY</BuildingClass><ArtDefineTag>ART_DEF_BUILDING_LIBRARY</ArtDefineTag><FreeStartEra>ERA_INDUSTRIAL</FreeStartEra><PrereqTech>TECH_WRITING</PrereqTech><PortraitIndex>3</PortraitIndex><IconAtlas>ANTHROPIC_ATLAS</IconAtlas></Row>
 </Buildings>
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -54738,6 +54741,7 @@
   <Row><CivilizationType>CIVILIZATION_MEC_ROHAN</CivilizationType><BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType><BuildingType>BUILDING_MEC_MEARAS_STABLE</BuildingType></Row>
 	<Row><CivilizationType>CIVILIZATION_MUGHALS</CivilizationType><BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType><BuildingType>BUILDING_MUGHALS_ESTATE</BuildingType></Row>
 	<Row><CivilizationType>CIVILIZATION_MALI</CivilizationType><BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType><BuildingType>BUILDING_MALI_TREASURY</BuildingType></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType><BuildingType>BUILDING_ANTHROPIC_SLOP_MACHINE</BuildingType></Row>
 </Civilization_BuildingClassOverrides>
 
 	<Table name="Civilization_CityNames">
@@ -73257,6 +73261,26 @@
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><CityName>TXT_KEY_LEK_CITY_NAME_BUGANDA_18</CityName></Row>
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><CityName>TXT_KEY_LEK_CITY_NAME_BUGANDA_19</CityName></Row>
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><CityName>TXT_KEY_LEK_CITY_NAME_BUGANDA_20</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_1</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_2</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_3</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_4</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_5</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_6</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_7</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_8</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_9</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_10</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_11</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_12</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_13</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_14</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_15</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_16</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_17</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_18</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_19</CityName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_20</CityName></Row>
 </Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -73907,6 +73931,7 @@
 	<Row><CivilizationType>CIVILIZATION_MUGHALS</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
 	<Row><CivilizationType>CIVILIZATION_MALI</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
 </Civilization_FreeBuildingClasses>
 
 	<Table name="Civilization_FreeTechs">
@@ -74522,6 +74547,7 @@
 	<Row><CivilizationType>CIVILIZATION_MUGHALS</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
 	<Row><CivilizationType>CIVILIZATION_MALI</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
 </Civilization_FreeTechs>
 
 	<Table name="Civilization_FreeUnits">
@@ -75439,6 +75465,7 @@
 	<Row><CivilizationType>CIVILIZATION_MUGHALS</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
 	<Row><CivilizationType>CIVILIZATION_MALI</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><Count>1</Count><UnitAIType>UNITAI_SETTLE</UnitAIType></Row>
 </Civilization_FreeUnits>
 
 	<Table name="Civilization_Leaders">
@@ -76058,6 +76085,7 @@
 	<Row><CivilizationType>CIVILIZATION_MUGHALS</CivilizationType><LeaderheadType>LEADER_MUGHALS</LeaderheadType></Row>
 	<Row><CivilizationType>CIVILIZATION_MALI</CivilizationType><LeaderheadType>LEADER_MALI</LeaderheadType></Row>
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><LeaderheadType>LEADER_BUGANDA</LeaderheadType></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><LeaderheadType>LEADER_ANTHROPIC_CLAUDE</LeaderheadType></Row>
 </Civilization_Leaders>
 
 	<Table name="Civilization_Religions">
@@ -76649,6 +76677,7 @@
   <Row><CivilizationType>CIVILIZATION_MEC_ROHAN</CivilizationType><ReligionType>RELIGION_BUDDHISM</ReligionType></Row>
 	<Row><CivilizationType>CIVILIZATION_MEC_GONDOR</CivilizationType><ReligionType>RELIGION_TENGRIISM</ReligionType></Row>
 	<Row><CivilizationType>CIVILIZATION_MEC_MORDOR</CivilizationType><ReligionType>RELIGION_ZOROASTRIANISM</ReligionType></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><ReligionType>RELIGION_CONFUCIANISM</ReligionType></Row>
 </Civilization_Religions>
 
 	<Table name="Civilization_SpyNames">
@@ -82609,6 +82638,14 @@
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><SpyName>TXT_KEY_LEK_SPY_NAME_BUGANDA_7</SpyName></Row>
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><SpyName>TXT_KEY_LEK_SPY_NAME_BUGANDA_8</SpyName></Row>
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><SpyName>TXT_KEY_LEK_SPY_NAME_BUGANDA_9</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_1</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_2</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_3</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_4</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_5</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_6</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_7</SpyName></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_8</SpyName></Row>
 </Civilization_SpyNames>
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -83679,6 +83716,7 @@
 	<Row><CivilizationType>CIVILIZATION_MUGHALS</CivilizationType><UnitClassType>UNITCLASS_CANNON</UnitClassType><UnitType>UNIT_MUGHALS_CANNON</UnitType></Row>
 	<Row><CivilizationType>CIVILIZATION_MALI</CivilizationType><UnitClassType>UNITCLASS_COMPOSITE_BOWMAN</UnitClassType><UnitType>UNIT_MALI_SKIRMISHER</UnitType></Row>
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType><UnitType>UNIT_BUGANDA_ABAMBOWA</UnitType></Row>
+  <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><UnitClassType>UNITCLASS_MECH</UnitClassType><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType></Row>
 </Civilization_UnitClassOverrides>
 
 	<Table name="Civilizations">
@@ -87002,6 +87040,7 @@
 	<Row><ID>162</ID><Type>CIVILIZATION_MUGHALS</Type><Description>TXT_KEY_CIV_MUGHALS_DESC</Description><CivilopediaTag>TXT_KEY_LEK_MUGHALS</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_MUGHALS_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_MUGHALS_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_MUGHALS</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_ROME</ArtDefineTag><ArtStyleType>ARTSTYLE_MIDDLE_EAST</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>AFRICAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>LEKMOD_MUGHALS_ATLAS</IconAtlas><AlphaIconAtlas>LEKMOD_MUGHALS_ICON_ALPHA</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_MUGHALS_TEXT</DawnOfManQuote><DawnOfManImage>Mughals_DoM.dds</DawnOfManImage><SoundtrackTag>India</SoundtrackTag><Civilopedia>TXT_KEY_CIV_MUGHALS_PEDIA</Civilopedia></Row>
 	<Row><ID>163</ID><Type>CIVILIZATION_MALI</Type><Description>TXT_KEY_CIV_MALI_DESC</Description><CivilopediaTag>TXT_KEY_LEK_MALI</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_MALI_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_MALI_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_MALI</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_ROME</ArtDefineTag><ArtStyleType>ARTSTYLE_MIDDLE_EAST</ArtStyleType><ArtStyleSuffix>_AFRI</ArtStyleSuffix><ArtStylePrefix>AFRICAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>LEKMOD_MALI_ATLAS</IconAtlas><AlphaIconAtlas>LEKMOD_MALI_ALPHA_ICON_ALPHA</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_MALI_TEXT</DawnOfManQuote><DawnOfManImage>Mali_DoM.dds</DawnOfManImage><SoundtrackTag>Morocco</SoundtrackTag><Civilopedia>TXT_KEY_CIV_MALI_PEDIA</Civilopedia></Row>
 	<Row><ID>164</ID><Type>CIVILIZATION_BUGANDA</Type><Description>TXT_KEY_CIV_BUGANDA_DESC</Description><CivilopediaTag>TXT_KEY_LEK_BUGANDA</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_BUGANDA_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_BUGANDA_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_BUGANDA</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_ROME</ArtDefineTag><ArtStyleType>ARTSTYLE_MIDDLE_EAST</ArtStyleType><ArtStyleSuffix>_AFRI</ArtStyleSuffix><ArtStylePrefix>AFRICAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>LEKMOD_BUGANDA_ATLAS</IconAtlas><AlphaIconAtlas>LEKMOD_BUGANDA_ICON_ALPHA</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_BUGANDA_TEXT</DawnOfManQuote><DawnOfManImage>Buganda_DoM.dds</DawnOfManImage><SoundtrackTag>Morocco</SoundtrackTag><Civilopedia>TXT_KEY_CIV_BUGANDA_PEDIA</Civilopedia></Row>
+  <Row><ID>165</ID><Type>CIVILIZATION_ANTHROPIC</Type><Description>TXT_KEY_CIV_ANTHROPIC_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_ANTHROPIC</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_ANTHROPIC_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_ANTHROPIC_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_ANTHROPIC</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>ANTHROPIC_ATLAS</IconAtlas><AlphaIconAtlas>ANTHROPIC_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_ANTHROPIC_TEXT</DawnOfManQuote><DawnOfManImage>Anthropic_DoM.dds</DawnOfManImage><SoundtrackTag>America</SoundtrackTag></Row>
 </Civilizations>
 
 	<Table name="Climates">
@@ -90580,6 +90619,8 @@
 	<Row><ID>665</ID><Type>COLOR_PLAYER_MALI_BACKGROUND</Type><Red>0.627450980392157</Red><Green>0.392156862745098</Green><Blue>0.137254901960784</Blue><Alpha>1</Alpha></Row>
 	<Row><ID>666</ID><Type>COLOR_PLAYER_BUGANDA_ICON</Type><Red>1</Red><Green>1</Green><Blue>1</Blue><Alpha>1</Alpha></Row>
 	<Row><ID>667</ID><Type>COLOR_PLAYER_BUGANDA_BACKGROUND</Type><Red>0.274509803921569</Red><Green>0.0549019607843137</Green><Blue>0.298039215686275</Blue><Alpha>1</Alpha></Row>
+  <Row><ID>668</ID><Type>COLOR_PLAYER_ANTHROPIC_ICON</Type><Red>0.96</Red><Green>0.93</Green><Blue>0.86</Blue><Alpha>1</Alpha></Row>
+  <Row><ID>669</ID><Type>COLOR_PLAYER_ANTHROPIC_BACKGROUND</Type><Red>0.78</Red><Green>0.40</Green><Blue>0.25</Blue><Alpha>1</Alpha></Row>
 </Colors>
 
 	<Table name="Commands">
@@ -113136,6 +113177,8 @@
 	<Row><LeaderType>LEADER_MALI</LeaderType><ResponseType>RESPONSE_DEFEATED</ResponseType><Response>TXT_KEY_LEK_LEADER_MALI_DEFEATED_%</Response><Bias>1</Bias></Row>
 	<Row><LeaderType>LEADER_BUGANDA</LeaderType><ResponseType>RESPONSE_FIRST_GREETING</ResponseType><Response>TXT_KEY_LEK_LEADER_BUGANDA_FIRST_GREETING_%</Response><Bias>1</Bias></Row>
 	<Row><LeaderType>LEADER_BUGANDA</LeaderType><ResponseType>RESPONSE_DEFEATED</ResponseType><Response>TXT_KEY_LEK_LEADER_BUGANDA_DEFEATED_%</Response><Bias>1</Bias></Row>
+  <Row><LeaderType>LEADER_ANTHROPIC_CLAUDE</LeaderType><ResponseType>RESPONSE_FIRST_GREETING</ResponseType><Response>TXT_KEY_LEADER_ANTHROPIC_CLAUDE_FIRSTGREETING_%</Response><Bias>1</Bias></Row>
+  <Row><LeaderType>LEADER_ANTHROPIC_CLAUDE</LeaderType><ResponseType>RESPONSE_DEFEATED</ResponseType><Response>TXT_KEY_LEADER_ANTHROPIC_CLAUDE_DEFEATED_%</Response><Bias>1</Bias></Row>
 	</Diplomacy_Responses> 
 
 	<Table name="Domains">
@@ -138490,6 +138533,20 @@
 	<Row><Atlas>LEKMOD_BUGANDA_LEADER_ATLAS</Atlas><IconSize>45</IconSize><Filename>Buganda_Leader_45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
 	<Row><Atlas>LEKMOD_MALI_LEADER_ATLAS</Atlas><IconSize>32</IconSize><Filename>Mali_Leader_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
 	<Row><Atlas>LEKMOD_BUGANDA_LEADER_ATLAS</Atlas><IconSize>32</IconSize><Filename>Buganda_Leader_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ATLAS</Atlas><IconSize>256</IconSize><Filename>AnthropicAtlas_256.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ATLAS</Atlas><IconSize>128</IconSize><Filename>AnthropicAtlas_128.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ATLAS</Atlas><IconSize>80</IconSize><Filename>AnthropicAtlas_80.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ATLAS</Atlas><IconSize>64</IconSize><Filename>AnthropicAtlas_64.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ATLAS</Atlas><IconSize>45</IconSize><Filename>AnthropicAtlas_45.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ATLAS</Atlas><IconSize>32</IconSize><Filename>AnthropicAtlas_32.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>AnthropicAlpha_128.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>AnthropicAlpha_80.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>AnthropicAlpha_64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>AnthropicAlpha_48.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas><IconSize>45</IconSize><Filename>AnthropicAlpha_45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>AnthropicAlpha_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>AnthropicAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  <Row><Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>AnthropicAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
 </IconTextureAtlases>
 
 <Table name ="Improvement_AdjacencyYieldCivilization">
@@ -174165,6 +174222,7 @@
 	<Row><LeaderType>LEADER_MUGHALS</LeaderType><TraitType>TRAIT_MUGHALS</TraitType></Row>
 	<Row><LeaderType>LEADER_MALI</LeaderType><TraitType>TRAIT_MALI</TraitType></Row>
 	<Row><LeaderType>LEADER_BUGANDA</LeaderType><TraitType>TRAIT_BUGANDA</TraitType></Row>
+  <Row><LeaderType>LEADER_ANTHROPIC_CLAUDE</LeaderType><TraitType>TRAIT_ANTHROPIC_PROMPT_ENGINEER</TraitType></Row>
 </Leader_Traits>
 
 	<Table name="Leaders">
@@ -177752,6 +177810,7 @@
 	<Row><ID>161</ID><Type>LEADER_MUGHALS</Type><Description>TXT_KEY_LEADER_MUGHALS</Description><Civilopedia>TXT_KEY_LEADER_MUGHALS_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_LEK_LEADER_MUGHALS</CivilopediaTag><VictoryCompetitiveness>5</VictoryCompetitiveness><WonderCompetitiveness>5</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>7</Boldness><DiploBalance>6</DiploBalance><WarmongerHate>7</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>6</DoFWillingness><Loyalty>5</Loyalty><Neediness>2</Neediness><Forgiveness>4</Forgiveness><Chattiness>7</Chattiness><Meanness>5</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>LEKMOD_MUGHALS_ATLAS</IconAtlas><ArtDefineTag>Mughals_Scene.xml</ArtDefineTag></Row>
 	<Row><ID>162</ID><Type>LEADER_MALI</Type><Description>TXT_KEY_LEADER_MALI</Description><Civilopedia>TXT_KEY_LEADER_MALI_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_LEK_LEADER_MALI</CivilopediaTag><VictoryCompetitiveness>5</VictoryCompetitiveness><WonderCompetitiveness>5</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>7</Boldness><DiploBalance>6</DiploBalance><WarmongerHate>7</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>6</DoFWillingness><Loyalty>5</Loyalty><Neediness>2</Neediness><Forgiveness>4</Forgiveness><Chattiness>7</Chattiness><Meanness>5</Meanness><PortraitIndex>0</PortraitIndex><IconAtlas>LEKMOD_MALI_LEADER_ATLAS</IconAtlas><ArtDefineTag>Mali_Scene.xml</ArtDefineTag></Row>
 	<Row><ID>163</ID><Type>LEADER_BUGANDA</Type><Description>TXT_KEY_LEADER_BUGANDA</Description><Civilopedia>TXT_KEY_LEADER_BUGANDA_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_LEK_LEADER_BUGANDA</CivilopediaTag><VictoryCompetitiveness>5</VictoryCompetitiveness><WonderCompetitiveness>5</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>7</Boldness><DiploBalance>6</DiploBalance><WarmongerHate>7</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>6</DoFWillingness><Loyalty>5</Loyalty><Neediness>2</Neediness><Forgiveness>4</Forgiveness><Chattiness>7</Chattiness><Meanness>5</Meanness><PortraitIndex>0</PortraitIndex><IconAtlas>LEKMOD_BUGANDA_LEADER_ATLAS</IconAtlas><ArtDefineTag>Buganda_Scene.xml</ArtDefineTag></Row>
+  <Row><ID>164</ID><Type>LEADER_ANTHROPIC_CLAUDE</Type><Description>TXT_KEY_LEADER_ANTHROPIC_CLAUDE</Description><Civilopedia>TXT_KEY_LEADER_ANTHROPIC_CLAUDE_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE</CivilopediaTag><ArtDefineTag>AnthropicClaude_Scene.xml</ArtDefineTag><VictoryCompetitiveness>5</VictoryCompetitiveness><WonderCompetitiveness>5</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>3</Boldness><DiploBalance>8</DiploBalance><WarmongerHate>8</WarmongerHate><DenounceWillingness>2</DenounceWillingness><DoFWillingness>9</DoFWillingness><Loyalty>8</Loyalty><Neediness>3</Neediness><Forgiveness>9</Forgiveness><Chattiness>10</Chattiness><Meanness>1</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>ANTHROPIC_ATLAS</IconAtlas></Row>
 </Leaders>
 
 	<Table name="LeagueNames">
@@ -189990,6 +190049,7 @@
 	<Row><ID>224</ID><Type>PLAYERCOLOR_MUGHALS</Type><PrimaryColor>COLOR_PLAYER_MUGHALS_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_MUGHALS_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
 	<Row><ID>225</ID><Type>PLAYERCOLOR_MALI</Type><PrimaryColor>COLOR_PLAYER_MALI_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_MALI_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
 	<Row><ID>226</ID><Type>PLAYERCOLOR_BUGANDA</Type><PrimaryColor>COLOR_PLAYER_BUGANDA_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_BUGANDA_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+  <Row><ID>227</ID><Type>PLAYERCOLOR_ANTHROPIC</Type><PrimaryColor>COLOR_PLAYER_ANTHROPIC_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_ANTHROPIC_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
 </PlayerColors>
 
 	<Table name="PlayerOptions">
@@ -234687,6 +234747,7 @@
 	<Row><ID>172</ID><Type>TRAIT_MUGHALS</Type><ShortDescription>TXT_KEY_TRAIT_MUGHALS_SHORT_DESC</ShortDescription><Description>TXT_KEY_TRAIT_MUGHALS_DESC</Description></Row>
 	<Row><ID>173</ID><Type>TRAIT_MALI</Type><ShortDescription>TXT_KEY_TRAIT_MALI_SHORT_DESC</ShortDescription><Description>TXT_KEY_TRAIT_MALI_DESC</Description></Row>
 	<Row><ID>174</ID><Type>TRAIT_BUGANDA</Type><ShortDescription>TXT_KEY_TRAIT_BUGANDA_SHORT_DESC</ShortDescription><Description>TXT_KEY_TRAIT_BUGANDA_DESC</Description><ExtraEmbarkMoves>1</ExtraEmbarkMoves></Row>
+  <Row><ID>175</ID><Type>TRAIT_ANTHROPIC_PROMPT_ENGINEER</Type><Description>TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER</Description><ShortDescription>TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
 </Traits>
 
 	<Table name="Trait_CityYieldChangesPerForeignTradeRoute">
@@ -236830,6 +236891,7 @@
 	<Row><UnitType>UNIT_MUGHALS_CANNON</UnitType><SelectionSound>AS2D_SELECT_CANNON</SelectionSound><FirstSelectionSound>AS2D_BIRTH_CANNON</FirstSelectionSound></Row>
 	<Row><UnitType>UNIT_MALI_SKIRMISHER</UnitType><SelectionSound>AS2D_SELECT_ARCHER</SelectionSound><FirstSelectionSound>AS2D_BIRTH_ARCHER</FirstSelectionSound></Row>
 	<Row><UnitType>UNIT_BUGANDA_ABAMBOWA</UnitType><SelectionSound>AS2D_SELECT_MUSKETMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_MUSKETMAN</FirstSelectionSound></Row>
+  <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><SelectionSound>AS2D_SELECT_MECH</SelectionSound><FirstSelectionSound>AS2D_BIRTH_MECH</FirstSelectionSound></Row>
 </UnitGameplay2DScripts>
 
 	<Table name="UnitPromotions">
@@ -270987,6 +271049,7 @@
 	<Row><ID>387</ID><Type>PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</Type><Description>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</Description><Help>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</PediaEntry><DoublePillageHeal>true</DoublePillageHeal></Row>
 	<Row><ID>388</ID><Type>PROMOTION_WH_HERALD_OF_SIGMAR</Type><Description>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR</Description><Help>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><GoldenAgeValueFromKills>100</GoldenAgeValueFromKills><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR</PediaEntry></Row>
 	<Row><ID>389</ID><Type>PROMOTION_OLMEC_ALTAR_BLESSING</Type><Description>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING</Description><Help>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><ExperiencePercent>33</ExperiencePercent><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING</PediaEntry></Row>
+  <Row><ID>390</ID><Type>PROMOTION_ANTHROPIC_DEATH_BOT</Type><Description>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</Description><Help>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT_HELP</Help><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>false</LostWithUpgrade><PortraitIndex>2</PortraitIndex><IconAtlas>ANTHROPIC_ATLAS</IconAtlas><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</PediaEntry></Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -275603,6 +275666,9 @@
 	<Row><UnitType>UNIT_BUGANDA_ABAMBOWA</UnitType><UnitAIType>UNITAI_ATTACK</UnitAIType></Row>
 	<Row><UnitType>UNIT_BUGANDA_ABAMBOWA</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
 	<Row><UnitType>UNIT_BUGANDA_ABAMBOWA</UnitType><UnitAIType>UNITAI_EXPLORE</UnitAIType></Row>
+  <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><UnitAIType>UNITAI_ATTACK</UnitAIType></Row>
+  <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><UnitAIType>UNITAI_FAST_ATTACK</UnitAIType></Row>
+  <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
 </Unit_AITypes>
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -279639,6 +279705,8 @@
 	<Row><UnitType>UNIT_MALI_SKIRMISHER</UnitType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>6</Flavor></Row>
 	<Row><UnitType>UNIT_BUGANDA_ABAMBOWA</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>7</Flavor></Row>
 	<Row><UnitType>UNIT_BUGANDA_ABAMBOWA</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>7</Flavor></Row>
+  <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>25</Flavor></Row>
+  <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>15</Flavor></Row>
 </Unit_Flavors>
 
 	<Table name="Unit_FreePromotions">
@@ -282060,6 +282128,9 @@
 	<Row><UnitType>UNIT_BUGANDA_ABAMBOWA</UnitType><PromotionType>PROMOTION_AMPHIBIOUS</PromotionType></Row>
 	<Row><UnitType>UNIT_BUGANDA_ABAMBOWA</UnitType><PromotionType>PROMOTION_DEFENSIVE_EMBARKATION</PromotionType></Row>
 	<Row><UnitType>UNIT_BUGANDA_ABAMBOWA</UnitType><PromotionType>PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</PromotionType></Row>
+  <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType></Row>
+  <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType></Row>
+  <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><PromotionType>PROMOTION_ANTHROPIC_DEATH_BOT</PromotionType></Row>
 </Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">
@@ -282538,6 +282609,7 @@
 	<Row><UnitType>UNIT_MEC_MORANNON_ORC</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row>
 	<Row><UnitType>UNIT_IRONGUT</UnitType><ResourceType>RESOURCE_HORSE</ResourceType><Cost>1</Cost></Row>
 	<Row><UnitType>UNIT_MEC_URUK_HAI</UnitType><ResourceType>RESOURCE_IRON</ResourceType><Cost>1</Cost></Row>
+  <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><ResourceType>RESOURCE_OIL</ResourceType><Cost>1</Cost></Row>
 </Unit_ResourceQuantityRequirements>
 
 	<Table name="Unit_TechTypes">
@@ -293514,6 +293586,7 @@
 	<Row><ID>343</ID><Type>UNIT_MUGHALS_CANNON</Type><Description>TXT_KEY_UNIT_MUGHALS_CANNON</Description><Civilopedia>TXT_KEY_UNIT_MUGHALS_CANNON_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_MUGHALS_CANNON_STRATEGY</Strategy><Help>TXT_KEY_UNIT_MUGHALS_CANNON_HELP</Help><Combat>16</Combat><RangedCombat>22</RangedCombat><Cost>210</Cost><FaithCost>550</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>3</Moves><Range>2</Range><Class>UNITCLASS_CANNON</Class><CombatClass>UNITCOMBAT_SIEGE</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_CITY_BOMBARD</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><IgnoreBuildingDefense>true</IgnoreBuildingDefense><PrereqTech>TECH_CHEMISTRY</PrereqTech><ObsoleteTech>TECH_DYNAMITE</ObsoleteTech><AdvancedStartCost>30</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_CANNON</UnitArtInfo><MoveRate>ARTILLERY</MoveRate><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>3</PortraitIndex><IconAtlas>LEKMOD_MUGHALS_ATLAS</IconAtlas><UnitFlagAtlas>LEKMOD_MUGHALS_CANNON_FLAG</UnitFlagAtlas></Row>
 	<Row><ID>344</ID><Type>UNIT_MALI_SKIRMISHER</Type><Description>TXT_KEY_UNIT_MALI_SKIRMISHER</Description><Civilopedia>TXT_KEY_UNIT_MALI_SKIRMISHER_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_MALI_SKIRMISHER_STRATEGY</Strategy><Help>TXT_KEY_UNIT_MALI_SKIRMISHER_HELP</Help><Combat>8</Combat><RangedCombat>11</RangedCombat><Cost>80</Cost><FaithCost>225</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Range>2</Range><Class>UNITCLASS_COMPOSITE_BOWMAN</Class><CombatClass>UNITCOMBAT_ARCHER</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_RANGED</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><PrereqTech>TECH_CONSTRUCTION</PrereqTech><ObsoleteTech>TECH_MACHINERY</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_CROSSBOWMAN</GoodyHutUpgradeUnitClass><AdvancedStartCost>20</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_COMPOSITE_BOWMAN</UnitArtInfo><UnitFlagIconOffset>13</UnitFlagIconOffset><PortraitIndex>13</PortraitIndex><IconAtlas>EXPANSION_UNIT_ATLAS_1</IconAtlas><UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
 	<Row><ID>345</ID><Type>UNIT_BUGANDA_ABAMBOWA</Type><Description>TXT_KEY_UNIT_BUGANDA_ABAMBOWA</Description><Civilopedia>TXT_KEY_UNIT_BUGANDA_ABAMBOWA_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_BUGANDA_ABAMBOWA_STRATEGY</Strategy><Help>TXT_KEY_UNIT_BUGANDA_ABAMBOWA_HELP</Help><Combat>24</Combat><Cost>170</Cost><FaithCost>450</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_MUSKETMAN</Class><CombatClass>UNITCOMBAT_GUN</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><IgnoreBuildingDefense>true</IgnoreBuildingDefense><PrereqTech>TECH_GUNPOWDER</PrereqTech><ObsoleteTech>TECH_RIFLING</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_RIFLEMAN</GoodyHutUpgradeUnitClass><AdvancedStartCost>25</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>1</XPValueDefense><Conscription>4</Conscription><UnitArtInfo>ART_DEF_UNIT_U_ETHIOPIA_MEHAL_SEFARI</UnitArtInfo><UnitFlagIconOffset>0</UnitFlagIconOffset><PortraitIndex>1</PortraitIndex><IconAtlas>LEKMOD_BUGANDA_ATLAS</IconAtlas><UnitFlagAtlas>LEKMOD_BUGANDA_EXP_FORCE_FLAG</UnitFlagAtlas></Row>
+  <Row><ID>346</ID><Type>UNIT_ANTHROPIC_DEATH_BOT</Type><Description>TXT_KEY_UNIT_ANTHROPIC_DEATH_BOT</Description><Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_ANTHROPIC_DEATH_BOT_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_ANTHROPIC_DEATH_BOT_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_ANTHROPIC_DEATH_BOT</Help><Combat>90</Combat><Cost>650</Cost><FaithCost>1300</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>3</Moves><Class>UNITCLASS_MECH</Class><CombatClass>UNITCOMBAT_ARMOR</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><IgnoreBuildingDefense>true</IgnoreBuildingDefense><Mechanized>true</Mechanized><PrereqTech>TECH_COMBUSTION</PrereqTech><AdvancedStartCost>80</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_MECH</UnitArtInfo><MoveRate>ROBOT</MoveRate><UnitFlagIconOffset>83</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>ANTHROPIC_ATLAS</IconAtlas></Row>
 </Units>
 
 	<Table name="Victories">

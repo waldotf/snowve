@@ -1,0 +1,29 @@
+# Anthropic (Claude)
+
+Joke civilization whose player gives every order by prompting "Claude" in an in-game terminal.
+
+| Part | Where |
+| --- | --- |
+| Civ, leader, trait, Slop Machine, Death Bot, atlases, colors | `gameplay-rows.xml`, inserted into `Override/CIV5Units.xml` |
+| Texts | `text-rows.xml`, inserted into `Override/CIV5Units_Mongol.xml` |
+| Claude terminal (unique ability) | `UI/InGame/SkirmClaude.lua` / `.xml`, loaded last in `UI/InGame/InGame.lua` |
+| Slop Machine yields, Death Bot attack bonus | DLL: `NativeCivs::SlopTimes100`, `NativeCivs::DeathBotAttack` in `tools/dll/source/.../NativeCivs.h` |
+| Art | `tools/civart/anthropic` (Codex prompt, emblem script, `civart.json` for `tools/civart/build_civ_art.py`) |
+
+`insert_rows.py` skips rows that are already there, so the row files can be re-applied after editing them
+(changed rows must be removed from the target first).
+
+## Testing the terminal outside the game
+
+`test/mock.lua` stands in for the game API with a small map (Rome, Paris, a few units); `test/prompts.lua` sends a
+list of prompts through the terminal and prints Claude's answers and the engine calls they cause. Run it with the
+Lua 5.1 checker from `tools/native-civs/check-lua.cpp` built against the game's `lua51_Win32.dll` (VC++ 2008,
+see `tools/dll/README.md`):
+
+```
+cl /EHsc /I tools\dll\source\ThirdPartyLibs\Lua51\include tools\native-civs\check-lua.cpp tools\dll\source\ThirdPartyLibs\Lua51\lib\lua51_Win32.lib /Fecheck-lua.exe
+check-lua.exe --run tools\anthropic\test\mock.lua UI\InGame\SkirmClaude.lua tools\anthropic\test\prompts.lua
+```
+
+(`lua51_Win32.dll` from the Civ V folder must be next to `check-lua.exe`.) The mock only checks the prompt logic;
+input lock, popups, camera and multiplayer behaviour need the game.
