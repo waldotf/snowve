@@ -54,7 +54,7 @@ local PANEL_TOP = 44;
 local PANEL_BOTTOM = 96;		-- the lobby's grid runs on below the screen
 local SCROLL_TOP = 256;
 
-local g_Civs = nil;				-- [position in SnowveDraftCivs] = { Index, ID, Tier, Rating (* 100), Name, PortraitIndex, IconAtlas }
+local g_Civs = nil;				-- [position in SnowveDraftCivs] = { Index, ID, Tier, Rating (* 100), Name, TextKey, PortraitIndex, IconAtlas }
 local g_RatingMin, g_RatingMax = 0, 0;
 local g_bHostLobbySetUp = false;	-- this lobby's draft is set up (host) or was received (player)
 local g_bSyncing = false;			-- the panel's controls are being set from the options
@@ -115,7 +115,7 @@ local function GetCivs()
 			if( civ ~= nil ) then
 				local rating = math.floor( entry.Rating * 100 + 0.5 );	-- whole numbers: the options store integers
 				g_Civs[ index ] = { Index = index, ID = civ.ID, Tier = entry.Tier, Rating = rating,
-					Name = Locale.ConvertTextKey( civ.ShortDescription ), PortraitIndex = civ.PortraitIndex, IconAtlas = civ.IconAtlas };
+					Name = Locale.ConvertTextKey( civ.ShortDescription ), TextKey = civ.ShortDescription, PortraitIndex = civ.PortraitIndex, IconAtlas = civ.IconAtlas };
 				g_RatingMin = math.min( g_RatingMin or rating, rating );
 				g_RatingMax = math.max( g_RatingMax or rating, rating );
 			else
@@ -640,7 +640,8 @@ local function RenderPairs( settings )
 		end
 		instance.Header:SetText( header );
 
-		-- One line per civ: its icon, then its name; tier and rating on hover. An instance is reused
+		-- One line per civ: its icon, then its name; tier and rating on hover; a click opens the civ in the
+		-- Civilopedia (indexed there by ShortDescription). An instance is reused
 		-- with the civ rows it had, so each keeps its own manager.
 		instance.CivIM = instance.CivIM or InstanceManager:new( "SnowveDraftCiv", "Root", instance.CivStack );
 		instance.CivIM:ResetInstances();
@@ -650,8 +651,9 @@ local function RenderPairs( settings )
 			IconHookup( civ.PortraitIndex, 32, civ.IconAtlas, civRow.Icon );
 			civRow.Name:SetText( civ.Name );
 			local toolTip = Locale.ConvertTextKey( "TXT_KEY_SNOWVE_DRAFT_CIV_TT", civ.Name, civ.Tier, FormatRating( civ.Rating ) );
-			civRow.Name:SetToolTipString( toolTip );
-			civRow.Icon:SetToolTipString( toolTip );
+			civRow.Root:SetToolTipString( toolTip );
+			local textKey = civ.TextKey;
+			civRow.Root:RegisterCallback( Mouse.eLClick, function() OpenCivilopedia( textKey ); end );
 		end
 		if( row.Civs == nil ) then
 			bWaiting = bWaiting or error == nil;

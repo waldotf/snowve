@@ -2148,9 +2148,21 @@ end
 Events.MultiplayerGameAbandoned.Add( OnAbandoned );
 
 -------------------------------------------------
-Controls.CivilopediaButton:RegisterCallback( Mouse.eLClick, function()
-	UIManager:QueuePopup(Controls.Civilopedia, PopupPriority.HallOfFame);
-end);
+-- Snowve: opens the Civilopedia, at the article searchString names (a text key or a name) if given
+-- (the drafter's civs). The Civilopedia loads the first time it is shown (DeferLoad) and only then
+-- listens for SearchForPediaEntry, so it is shown before the search; the search queues it again,
+-- which is harmless (it does the same for its own links).
+local g_bCivilopediaLoaded = false;
+function OpenCivilopedia( searchString )
+	if( searchString == nil or not g_bCivilopediaLoaded ) then
+		UIManager:QueuePopup(Controls.Civilopedia, PopupPriority.HallOfFame);
+		g_bCivilopediaLoaded = true;
+	end
+	if( searchString ~= nil ) then
+		Events.SearchForPediaEntry( searchString );
+	end
+end
+Controls.CivilopediaButton:RegisterCallback( Mouse.eLClick, function() OpenCivilopedia(); end );
 
 -------------------------------------------------
 AdjustScreenSize();

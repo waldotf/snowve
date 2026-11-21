@@ -758,7 +758,10 @@ civs. Panel left of the lobby (`SnowveDraftPanel` in
   strncmp, so none may be a prefix of another.
 - **Pair list:** under a "Draft Results" heading (a warning above it only when the tier is too small or the host's
   draft hasn't arrived), a header per pair (its two players, the local player's in green), then one row per civ: its icon
-  (`IconHookup`, 32px; every civ atlas has that size) and name, with tier and rating on hover. Labels report a few
+  (`IconHookup`, 32px; every civ atlas has that size) and name, with tier and rating on hover. A click opens the civ
+  in the lobby's Civilopedia (`OpenCivilopedia` in `UI/StagingRoom.lua`: the Civilopedia is `DeferLoad`, so it is
+  shown once before `Events.SearchForPediaEntry` has a listener; the search key is the civ's `ShortDescription`, which
+  is how the pedia indexes civs). Labels report a few
   pixels less than they draw, so the rows have a fixed height and the stacks padding.
 - **Civ pulldown:** the local player's picks first, green, under a green "Your Draft Picks", then a plain "Other
   Civilizations" with
