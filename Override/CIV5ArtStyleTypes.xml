@@ -39551,6 +39551,76 @@
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
 		<Row>
+			<Atlas>GOLEM_CHERISH</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>golem_cherish_icon256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>GOLEM_CHERISH</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>golem_cherish_icon128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>GOLEM_CHERISH</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>golem_cherish_icon64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>GOLEM_CHERISH</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>golem_cherish_icon80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>GOLEM_CHERISH</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>golem_cherish_icon45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>GOLEM_SACRIFICE</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>golem_sacrifice_icon256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>GOLEM_SACRIFICE</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>golem_sacrifice_icon128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>GOLEM_SACRIFICE</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>golem_sacrifice_icon64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>GOLEM_SACRIFICE</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>golem_sacrifice_icon80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>GOLEM_SACRIFICE</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>golem_sacrifice_icon45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
 			<Atlas>NAN_MADOL_WONDER</Atlas>
 			<IconSize>256</IconSize>
 			<Filename>nan_madol_icon256.dds</Filename>

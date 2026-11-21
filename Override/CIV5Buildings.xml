@@ -61776,9 +61776,9 @@
 
 			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag>
 			<DisplayPosition>0</DisplayPosition>
-			<PortraitIndex>61</PortraitIndex>
+			<PortraitIndex>0</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<IconAtlas>GOLEM_CHERISH</IconAtlas>
 			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
 			<ArtInfoEraVariation>false</ArtInfoEraVariation>
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
@@ -61798,9 +61798,9 @@
 			<PrereqTech>TECH_INDUSTRIALIZATION</PrereqTech> 
 			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag>
 			<DisplayPosition>0</DisplayPosition>
-			<PortraitIndex>61</PortraitIndex>
+			<PortraitIndex>0</PortraitIndex>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<IconAtlas>BW_ATLAS_1</IconAtlas>
+			<IconAtlas>GOLEM_SACRIFICE</IconAtlas>
 			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
 			<ArtInfoEraVariation>false</ArtInfoEraVariation>
 			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
