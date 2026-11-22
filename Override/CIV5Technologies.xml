@@ -7565,34 +7565,6 @@
 			<TechType>TECH_FUTURE_TECH</TechType>
 			<PrereqTech>TECH_SATELLITES</PrereqTech>
 		</Row>
-	</Technology_PrereqTechs>
-
-	<Table name="Technology_TradeRouteDomainExtraRange">
-		<Column name="TechType" type="text" />
-		<Column name="DomainType" type="text" />
-		<Column name="Range" type="integer" />
-	</Table>
-	<Technology_TradeRouteDomainExtraRange>
-		<Delete />
-
-		<Row>
-			<TechType>TECH_COMPASS</TechType>
-			<DomainType>DOMAIN_SEA</DomainType>
-			<Range>10</Range>
-		</Row>
-		<Row>
-			<TechType>TECH_REFRIGERATION</TechType>
-			<DomainType>DOMAIN_SEA</DomainType>
-			<Range>10</Range>
-		</Row>
-		<Row>
-			<TechType>TECH_COMBUSTION</TechType>
-			<DomainType>DOMAIN_LAND</DomainType>
-			<Range>10</Range>
-		</Row>
-	</Technology_TradeRouteDomainExtraRange>
-
-	<Technology_PrereqTechs>
 		<Row>
 			<TechType>TECH_ACOUSTICS</TechType>
 			<PrereqTech>TECH_COMPASS</PrereqTech>
@@ -7654,7 +7626,29 @@
 		-->
 	</Technology_PrereqTechs>
 
+	<Table name="Technology_TradeRouteDomainExtraRange">
+		<Column name="TechType" type="text" />
+		<Column name="DomainType" type="text" />
+		<Column name="Range" type="integer" />
+	</Table>
 	<Technology_TradeRouteDomainExtraRange>
+		<Delete />
+
+		<Row>
+			<TechType>TECH_COMPASS</TechType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<Range>10</Range>
+		</Row>
+		<Row>
+			<TechType>TECH_REFRIGERATION</TechType>
+			<DomainType>DOMAIN_SEA</DomainType>
+			<Range>10</Range>
+		</Row>
+		<Row>
+			<TechType>TECH_COMBUSTION</TechType>
+			<DomainType>DOMAIN_LAND</DomainType>
+			<Range>10</Range>
+		</Row>
 		<Row>
 			<TechType>TECH_AGRICULTURE</TechType>
 			<DomainType>DOMAIN_SEA</DomainType>
