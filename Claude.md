@@ -761,7 +761,12 @@ is hidden. Lobby option
   strncmp, so none may be a prefix of another.
 - **Pair list:** under a "Draft Results" heading (a warning above it only when the tier is too small or the host's
   draft hasn't arrived), a header per pair (its two players, the local player's in green), then one row per civ: its icon
-  (`IconHookup`, 32px; every civ atlas has that size) and name, with tier and rating on hover. Labels report a few
+  (`IconHookup`, 32px; every civ atlas has that size) and name, with tier and rating on hover. A click opens the civ
+  in the lobby's Civilopedia (`OpenCivilopedia` in `UI/StagingRoom.lua`: the Civilopedia is `DeferLoad`, so it is
+  shown once before `Events.SearchForPediaEntry` has a listener; the search key is the civ's `ShortDescription`, which
+  is how the pedia indexes civs). The Civilopedia hides the staging room; coming back skips the DLC activation and
+  the slot pulldown rebuild (`g_bHiddenForCivilopedia`), and the civ pulldowns share one cached civ list
+  (`g_CivPulldownEntries`, cleared when the DLC may have changed). Labels report a few
   pixels less than they draw, so the rows have a fixed height and the stacks padding.
 - **Civ pulldown:** the local player's picks first, green, under a green "Your Draft Picks", then a plain "Other
   Civilizations" with
@@ -774,7 +779,7 @@ is hidden. Lobby option
 - **Adding or editing a civ: ask the author for its drafter tier and rating** (or whether they should change)
   before committing, and change its line in `UI/SnowveDraftCivs.lua` in the same commit.
 - **Keep the tiers balanced.** When changing or adding a ranking, shuffle civs between neighbouring tiers so every
-  tier keeps about the same number of civs (22 or 23 each with 113 civs, as of the Japan move). By Tier draws all of
+  tier keeps about the same number of civs (22 or 23 each with 113 civs, as of the Han move). By Tier draws all of
   a lobby's picks from one tier, so a thin tier runs out first ("Tier X has only N civs"). Move the civs closest to
   the border by rating (the lowest of a tier that grew, or the highest of the one below). Propose the whole set of
   moves to the author (civ, old and new tier and rating, resulting tier sizes) and wait for their OK before editing.

@@ -253,10 +253,20 @@ end
 Controls.RemoveButton:RegisterCallback( Mouse.eLClick, OnCancel );
 
 
+-- Snowve: the Civilopedia hides the staging room while it is open. Showing the room again normally
+-- reactivates the DLC and rebuilds every slot's pulldowns (23 civ lists of every civ), which made
+-- closing the Civilopedia lag; nothing those depend on changes while it is open, so that return skips
+-- them (ShowHideHandler). OpenCivilopedia sets g_bCivilopediaOpening; a hide while it is set is the
+-- Civilopedia's. OnUpdate clears it a frame later, so if the room stays shown (or hides later, for
+-- another reason) the next show does the full rebuild as before.
+local g_bCivilopediaOpening = false;
+local g_bHiddenForCivilopedia = false;
+
 -------------------------------------------------
 -- Context OnUpdate
 -------------------------------------------------
 function OnUpdate( fDTime )
+	g_bCivilopediaOpening = false; -- Snowve: see above
 	-- Snowve: runs while the screen is shown (set in ShowHideHandler), for the patch check;
 	-- the countdown part only while it is ticking down.
 	SnowvePatch_Update();
@@ -1393,7 +1403,12 @@ function ShowHideHandler( bIsHide, bIsInit )
 
 		--print("ShowHideHandler Hide: " .. tostring(bIsHide) .. " Init: " .. tostring(bIsInit));
     if( bIsHide ) then
-			Controls.ChatStack:DestroyAllChildren();
+			-- Snowve: hidden by the Civilopedia, the chat stays for when it closes.
+			g_bHiddenForCivilopedia = g_bCivilopediaOpening;
+			g_bCivilopediaOpening = false;
+			if( not g_bHiddenForCivilopedia ) then
+				Controls.ChatStack:DestroyAllChildren();
+			end
 			ContextPtr:ClearUpdate();
 			SnowvePatch_OnHide();
     end
@@ -1412,7 +1427,13 @@ function ShowHideHandler( bIsHide, bIsInit )
     end
     
     if( not bIsHide ) then
-		if( Matchmaking.IsHost() and
+		-- Snowve: back from the Civilopedia: no DLC activation, SMTP prompt or full slot rebuild (see
+		-- g_bHiddenForCivilopedia).
+		local bBackFromCivilopedia = g_bHiddenForCivilopedia and not bIsInit;
+		g_bHiddenForCivilopedia = false;
+
+		if( not bBackFromCivilopedia and
+			Matchmaking.IsHost() and
 			not IsInGameScreen() and
 			PreGame.GetGameOption("GAMEOPTION_PITBOSS") == 1 and
 			OptionsManager.GetTurnNotifySmtpHost_Cached() ~= "" and
@@ -1422,10 +1443,11 @@ function ShowHideHandler( bIsHide, bIsInit )
 		end
     
 		-- Activate only the DLC allowed for this MP game.  Mods will also deactivated/activate too.
-		if (not ContextPtr:IsHotLoad()) then
+		if (not ContextPtr:IsHotLoad() and not bBackFromCivilopedia) then
 			local prevCursor = UIManager:SetUICursor( 1 );
 			local bChanged = Modding.ActivateAllowedDLC();		
 			UIManager:SetUICursor( prevCursor );
+			g_CivPulldownEntries = nil; -- Snowve: the active DLC can change the civs
 		
 			-- Send out an event to continue on, as the ActivateDLC may have swapped out the UI	
 			Events.SystemUpdateUI( SystemUpdateUIType.RestoreUI, "StagingRoom" );
@@ -1454,7 +1476,15 @@ function ShowHideHandler( bIsHide, bIsInit )
 		SnowveDraft_OnShow();
 	
 		ValidateCivSelections();
-   		BuildSlots();		-- Populate the civs for the slots.  This can change so it must be done every time.
+		if( bBackFromCivilopedia ) then
+			-- Snowve: only the team pulldowns follow the player count, which can change meanwhile.
+			for i = 1, GameDefines.MAX_MAJOR_CIVS, 1 do
+				PopulateTeamPulldown( m_SlotInstances[i].TeamPulldown, i );
+			end
+			PopulateTeamPulldown( Controls.TeamPulldown, 0 );
+		else
+   			BuildSlots();		-- Populate the civs for the slots.  This can change so it must be done every time.
+		end
         BuildPlayerNames();
 		UpdateDisplay();
 		ShowHideSaveButton();
@@ -1661,10 +1691,14 @@ local function AddCivPulldownHeading( pullDown, textKey, bGreen )
 	controlTable.Button:SetDisabled( true );
 end
 
-function PopulateCivPulldown( pullDown, playerID, picks )
-
-	pullDown:ClearEntries();
-
+-- Snowve: the playable civs as the civ pulldowns list them ({ ID, Title, Description }, sorted by Title),
+-- built once rather than for each of the 24 pulldowns BuildSlots fills. Cleared when the active DLC
+-- or mods may have changed (ShowHideHandler, OnDLCChanged).
+g_CivPulldownEntries = nil;
+local function GetCivPulldownEntries()
+	if( g_CivPulldownEntries ~= nil ) then
+		return g_CivPulldownEntries;
+	end
 	local civEntries = {};
 	for row in DB.Query([[SELECT 
 							Civilizations.ID as CivID, 
@@ -1684,6 +1718,15 @@ function PopulateCivPulldown( pullDown, playerID, picks )
 	end
 	
 	table.sort(civEntries, function(a,b) return Locale.Compare(a.Title, b.Title) == -1; end);
+	g_CivPulldownEntries = civEntries;
+	return civEntries;
+end
+
+function PopulateCivPulldown( pullDown, playerID, picks )
+
+	pullDown:ClearEntries();
+
+	local civEntries = GetCivPulldownEntries();
 
 	local function AddCivEntry( v, bPick )
 		local controlTable = {};
@@ -2071,6 +2114,7 @@ end
 -------------------------------------------------
 -------------------------------------------------
 function OnDLCChanged()
+	g_CivPulldownEntries = nil; -- Snowve: the civs can change
     if( ContextPtr:IsHidden() == false ) then
         ValidateCivSelections();
 	   	BuildSlots();		-- Populate the civs for the slots.  This can change so it must be done every time.
@@ -2148,9 +2192,22 @@ end
 Events.MultiplayerGameAbandoned.Add( OnAbandoned );
 
 -------------------------------------------------
-Controls.CivilopediaButton:RegisterCallback( Mouse.eLClick, function()
-	UIManager:QueuePopup(Controls.Civilopedia, PopupPriority.HallOfFame);
-end);
+-- Snowve: opens the Civilopedia, at the article searchString names (a text key or a name) if given
+-- (the drafter's civs). The Civilopedia loads the first time it is shown (DeferLoad) and only then
+-- listens for SearchForPediaEntry, so it is shown before the search; the search queues it again,
+-- which is harmless (it does the same for its own links).
+local g_bCivilopediaLoaded = false;
+function OpenCivilopedia( searchString )
+	g_bCivilopediaOpening = true; -- the staging room hides now: see g_bHiddenForCivilopedia
+	if( searchString == nil or not g_bCivilopediaLoaded ) then
+		UIManager:QueuePopup(Controls.Civilopedia, PopupPriority.HallOfFame);
+		g_bCivilopediaLoaded = true;
+	end
+	if( searchString ~= nil ) then
+		Events.SearchForPediaEntry( searchString );
+	end
+end
+Controls.CivilopediaButton:RegisterCallback( Mouse.eLClick, function() OpenCivilopedia(); end );
 
 -------------------------------------------------
 AdjustScreenSize();

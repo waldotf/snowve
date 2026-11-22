@@ -5116,6 +5116,10 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 
 				if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_PROPHET", true /*bHideAssert*/)) //here
 				{
+					// Snowve: only this civ's own prophet. The prophet branch sits outside the eThisPlayersUnitType
+					// check below (so no founded religion is needed), which let any civ buy another civ's unique
+					// prophet, such as Tibet's Dalai Lama.
+					if (eThisPlayersUnitType == eUnit)
 					{
 						iCost = kPlayer.GetReligions()->GetCostNextProphet(true /*bIncludeBeliefDiscounts*/, false /*bAdjustForSpeedDifficulty*/);
 					}

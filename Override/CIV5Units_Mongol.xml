@@ -143554,13 +143554,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hajj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS">
-			<Text>+1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_PRODUCTION] Production and +1 [ICON_PEACE] Faith from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS_SHORT">
 			<Text>Christmas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN">
-			<Text>+2 [ICON_FOOD] Food, +2 [ICON_PEACE] Faith, and +1 [ICON_CULTURE] Culture from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, and +1 [ICON_CULTURE] Culture from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN_SHORT">
 			<Text>Ramadan</Text>
@@ -145484,7 +145484,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>c. 256 - 195 BC</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_HAN_SILK_ROAD_DESC">
-		<Text>+1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold for every land connection to another city (including other players' cities). A city doesn't count if a shortest road to it passes through or next to another city.[NEWLINE]+10 [ICON_CULTURE] Culture, +10 [ICON_GOLD] Gold and +10 [ICON_PEACE] Faith for each enemy unit killed in or next to Han territory.</Text>
+		<Text>+1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold for every land connection to another city (including other players' cities). A city doesn't count if a shortest road to it passes through or next to another city.[NEWLINE]+10 [ICON_CULTURE] Culture, +10 [ICON_GOLD] Gold and +10 [ICON_PEACE] Faith for each enemy unit killed in or next to Han territory.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_HAN_SILK_ROAD_SHORT_DESC">
 		<Text>Silk Road</Text>
@@ -146105,7 +146105,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1901 - 1975 AD</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_DESC">
-		<Text>+2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed. Reaching Education places the world's Antiquity Sites. The first time a city completes a University, an Antiquity Site appears near it.</Text>
+		<Text>+1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from Landmarks in your territory, +1 more of each for every era after the Medieval Era. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed. Reaching Education places the world's Antiquity Sites. The first time a city completes a University, an Antiquity Site appears near it.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_SHORT_DESC">
 		<Text>Bunkazai</Text>
@@ -146117,7 +146117,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Unique Archaeologist for Japan. Available at Education instead of Archaeology, and costs half as much. Must be built in a city with a University. Can excavate Antiquity Sites from Education; every dig it finishes becomes a Landmark, never an Artifact or a Writing.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_KAMI_NO_TE_STRATEGY">
-		<Text>The Kami no te can dig as soon as Japan has Education, long before anyone else's Archaeologists. Every dig ends in a Landmark, and with Bunkazai a Landmark in Japan's territory yields +2 [ICON_FOOD] Food, [ICON_PRODUCTION] Production and [ICON_GOLD] Gold, so send them to the Antiquity Sites in your own borders first, hidden ones included.</Text>
+		<Text>The Kami no te can dig as soon as Japan has Education, long before anyone else's Archaeologists. Every dig ends in a Landmark, and with Bunkazai a Landmark in Japan's territory yields +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production and [ICON_GOLD] Gold, +1 more of each for every era after the Medieval Era, so send them to the Antiquity Sites in your own borders first, hidden ones included.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_KAMI_NO_TE_PEDIA">
 		<Text>Kami no te, the Hands of God, was the nickname Japanese newspapers gave Shinichi Fujimura, an amateur archaeologist whose finds from the 1970s on seemed to push the human settlement of Japan back hundreds of thousands of years. Wherever he dug, stone tools appeared, and his discoveries entered school textbooks. In November 2000 the Mainichi Shimbun published photographs of him burying the artifacts he would later unearth at the Kamitakamori site. He confessed, and investigations found that nearly all of his finds had been planted.</Text>

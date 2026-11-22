@@ -1027,6 +1027,12 @@ int CvTraitEntry::GetImprovementYieldChanges(ImprovementTypes eIndex1, YieldType
 	return m_ppiImprovementYieldChanges ? m_ppiImprovementYieldChanges[eIndex1][eIndex2] : 0;
 }
 
+/// Accessor:: Extra yield from an improvement for each era past a given one (Trait_ImprovementYieldChangesPerEra)
+const std::vector<TraitImprovementYieldPerEra>& CvTraitEntry::GetImprovementYieldChangesPerEra() const
+{
+	return m_aImprovementYieldChangesPerEra;
+}
+
 /// Accessor:: Extra yield from an improvement
 int CvTraitEntry::GetSpecialistYieldChanges(SpecialistTypes eIndex1, YieldTypes eIndex2) const
 {
@@ -1495,6 +1501,32 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 
 			m_ppiImprovementYieldChanges[ImprovementID][YieldID] = yield;
 		}
+	}
+
+	// Snowve: ImprovementYieldChangesPerEra (Japan's Bunkazai), read per player in CvPlayerTraits::GetImprovementYieldChange
+	{
+		m_aImprovementYieldChangesPerEra.clear();
+
+		std::string strKey("Trait_ImprovementYieldChangesPerEra");
+		Database::Results* pResults = kUtility.GetResults(strKey);
+		if(pResults == NULL)
+		{
+			pResults = kUtility.PrepareResults(strKey, "select Improvements.ID, Yields.ID, Yield, Eras.ID from Trait_ImprovementYieldChangesPerEra inner join Improvements on Improvements.Type = ImprovementType inner join Yields on Yields.Type = YieldType inner join Eras on Eras.Type = EraType where TraitType = ?");
+		}
+
+		pResults->Bind(1, szTraitType);
+
+		while(pResults->Step())
+		{
+			TraitImprovementYieldPerEra kEntry;
+			kEntry.m_eImprovement = (ImprovementTypes)pResults->GetInt(0);
+			kEntry.m_eYield = (YieldTypes)pResults->GetInt(1);
+			kEntry.m_iYield = pResults->GetInt(2);
+			kEntry.m_eEra = (EraTypes)pResults->GetInt(3);
+			m_aImprovementYieldChangesPerEra.push_back(kEntry);
+		}
+
+		pResults->Reset();
 	}
 
 	//SpecialistYieldChanges
@@ -2363,7 +2395,30 @@ int CvPlayerTraits::GetImprovementYieldChange(ImprovementTypes eImprovement, Yie
 		return 0;
 	}
 
-	return m_ppaaiImprovementYieldChange[(int)eImprovement][(int)eYield];
+	int iYield = m_ppaaiImprovementYieldChange[(int)eImprovement][(int)eYield];
+
+	// Snowve: Trait_ImprovementYieldChangesPerEra, read from the traits each time (nothing saved); the plots are
+	// refreshed when the era changes (CvTeam::SetCurrentEra).
+	const int iEra = (int)m_pPlayer->GetCurrentEra();
+	for(size_t iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
+	{
+		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
+		if(pkTraitInfo == NULL || !HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
+		{
+			continue;
+		}
+		const std::vector<TraitImprovementYieldPerEra>& aPerEra = pkTraitInfo->GetImprovementYieldChangesPerEra();
+		for(size_t iJ = 0; iJ < aPerEra.size(); iJ++)
+		{
+			const TraitImprovementYieldPerEra& kEntry = aPerEra[iJ];
+			if(kEntry.m_eImprovement == eImprovement && kEntry.m_eYield == eYield && iEra > (int)kEntry.m_eEra)
+			{
+				iYield += (iEra - (int)kEntry.m_eEra) * kEntry.m_iYield;
+			}
+		}
+	}
+
+	return iYield;
 }
 
 /// Extra yield from this specialist

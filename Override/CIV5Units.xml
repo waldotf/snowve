@@ -48175,7 +48175,7 @@ Fruitstrike
 			<RivalTerritory>false</RivalTerritory>
 			<MilitarySupport>true</MilitarySupport>
 			<MilitaryProduction>true</MilitaryProduction>
-			<Pillage>true</Pillage>
+			<Pillage>false</Pillage>
 			<Found>false</Found>
 			<FoundAbroad>false</FoundAbroad>
 			<CultureBombRadius>0</CultureBombRadius>
