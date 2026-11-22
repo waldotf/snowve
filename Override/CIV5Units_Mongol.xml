@@ -117141,6 +117141,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_MIDDLE_CS_HELP">
 			<Text>The game's city-states start on the middle of the map, in mirrored pairs: one pair on the top and bottom edges, the rest spread evenly between them. There is one pair per player on a team; set City-States to at least twice the players per team, and extra city-states are removed. Each has one city-state luxury on its city tile, never grows, builds, fires or expands its borders, and is at war with everyone it meets. Capturing one is free: no resistance, and it adds nothing to policy, tech or building costs or to Unhappiness. It can't be razed, liberated or destroyed by nukes. Players can settle next to a neutral one. Needs a mirrored map with a land middle.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_RENOUNCEMENT">
+			<Text>Allow Renouncement</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_RENOUNCEMENT_HELP">
+			<Text>Players can renounce the religion they founded, on the Religion Overview. It keeps spreading with its follower beliefs but has no founder, and the player's next pantheon becomes the religion of all their cities.</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_UNIT_BOER_WORKER">
 			<Text>Trekboer</Text>
 		</Replace>

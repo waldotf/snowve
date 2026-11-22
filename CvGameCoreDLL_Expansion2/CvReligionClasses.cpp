@@ -1927,9 +1927,14 @@ PlayerTypes CvGameReligions::GetOriginalFounder(ReligionTypes eReligion) const
 	return pReligion ? pReligion->m_eOriginalFounder : NO_PLAYER;
 }
 
-/// snowve: Renouncement needs a religion of one's own
+/// snowve: Renouncement needs the lobby option Allow Renouncement and a religion of one's own
 bool CvGameReligions::CanRenounceReligion(PlayerTypes ePlayer) const
 {
+	if(!GC.getGame().isOption("GAMEOPTION_SNOWVE_RENOUNCEMENT"))
+	{
+		return false;
+	}
+
 	if(ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS)
 	{
 		return false;

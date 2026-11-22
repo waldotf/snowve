@@ -828,7 +828,9 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
   (only an AI percentage reads it). Lua `Game.GetNumReligionsStillToFound([iPlayer])` defaults to the active player:
   the base game's TopPanel and Religion Overview call it with no argument; game-state Lua must pass a player.
 - **Pantheons**: `CanCreatePantheon` no longer refuses once a religion is enhanced.
-- **Renouncement**: the Religion Overview's button (a copy of BNW's screen; EUI ships none) sends
+- **Renouncement**: only with the lobby option Allow Renouncement (`GAMEOPTION_SNOWVE_RENOUNCEMENT`, `GameOptions`
+  ID 60, off by default, listed under Rules): `CanRenounceReligion` checks it, so without it the button stays hidden
+  and `DoRenounceReligion` ignores the message. The Religion Overview's button (a copy of BNW's screen; EUI ships none) sends
   `Network.SendGiftUnit( -1, -12 )`; `CvGameReligions::DoRenounceReligion` runs on every client. It sets the
   religion's `m_eFounder` to `NO_PLAYER` (`m_eOriginalFounder` keeps the founder; `CvReligion` save version 5) and
   erases the player's pantheon record. Founder-only effects stop by themselves (they go through
