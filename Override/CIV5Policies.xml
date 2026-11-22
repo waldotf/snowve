@@ -176,6 +176,8 @@
 		<Column name="HappinessPerNationalWonder" type="INTEGER" default="0" />
 		<!-- Fascism: percent Production towards units in a city for each National Wonder in that city -->
 		<Column name="NationalWonderUnitProductionModifier" type="INTEGER" default="0" />
+		<!-- Wealth of Nations: Great Merchants can do Trade Missions in a teammate's territory (CvUnit::canTrade); any value above 0 -->
+		<Column name="TeammateTradeMissions" type="INTEGER" default="0" />
 		<!-- Fascist Art: unit class granted in the capital whenever a Great General is born -->
 		<Column name="GreatGeneralFreeUnitClass" type="text" default="NULL" />
 	</Table>
@@ -11574,7 +11576,7 @@
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>1</Level>
+			<Level>3</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -12535,12 +12537,13 @@
 			<Description>TXT_KEY_POLICY_NATION_WEALTH</Description>
 			<Civilopedia>TXT_KEY_POLICY_NATION_WEALTH_TEXT</Civilopedia>
 			<Help>TXT_KEY_POLICY_NATION_WEALTH_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<!-- Hidden for now: no PolicyBranchType, so it is not listed and cannot be adopted (CvPlayerPolicies::CanAdoptPolicy).
+			     To bring it back as a Freedom Tier 1 tenet, restore <PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>. -->
 			<NumExtraBranches>0</NumExtraBranches>
 			<CultureCost>10</CultureCost>
 			<GridX>0</GridX>
 			<GridY>0</GridY>
-			<Level>3</Level>
+			<Level>1</Level>
 			<PolicyCostModifier>0</PolicyCostModifier>
 			<CulturePerCity>0</CulturePerCity>
 			<CulturePerWonder>0</CulturePerWonder>
@@ -12676,6 +12679,7 @@
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates>
 			<OneShot>false</OneShot>
 			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<TeammateTradeMissions>1</TeammateTradeMissions>
 			<PortraitIndex>25</PortraitIndex>
 			<IconAtlas>POLICY_ATLAS</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
@@ -22068,12 +22072,6 @@
 			<BuildingClassType>BUILDINGCLASS_SEAPORT</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
-		<!-- Free Mind (2026-11): +4 Happiness from the Circus Maximus, replacing +1 from Monuments, Amphitheaters and Opera Houses -->
-		<Row>
-			<PolicyType>POLICY_FREE_MIND</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
-			<Happiness>4</Happiness>
-		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPITALISM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
@@ -23859,7 +23857,7 @@
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>10</YieldChange>
+			<YieldChange>25</YieldChange>
 		</Row>
 	</Policy_BuildingClassYieldChanges>
 
@@ -23890,30 +23888,30 @@
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldMod>25</YieldMod>
 		</Row>
-		<!-- Free Mind (2026-11): +10% yields in national wonder cities. Culture % (National Epic, Hermitage) and Heroic Epic XP are dummy buildings set by UI/FreeMind.lua -->
+		<!-- Free Mind (2026-11, Tier 3): +25% yields in national wonder cities. Culture % (National Epic, Hermitage), Heroic Epic XP and Circus Maximus local Happiness % are dummy buildings set by UI/FreeMind.lua -->
 		<Row>
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>25</YieldMod>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>25</YieldMod>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>25</YieldMod>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FREE_MIND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>25</YieldMod>
 		</Row>
 	</Policy_BuildingClassYieldModifiers>
 
@@ -25345,51 +25343,9 @@
 		</Row>
 		<Row>
 			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>5</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_CHATEAU</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_KASBAH</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_BRAZILWOOD_CAMP</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NATION_WEALTH</PolicyType>
-			<ImprovementType>IMPROVEMENT_MOTTE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_FIVE_YEAR_PLAN</PolicyType>
@@ -25480,12 +25436,6 @@
 		<Row>
 			<PolicyType>POLICY_NEW_DEAL</PolicyType>
 			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NEW_DEAL</PolicyType>
-			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -25512,12 +25462,6 @@
 			<PolicyType>POLICY_NEW_DEAL</PolicyType>
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NEW_DEAL</PolicyType>
-			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -25593,12 +25537,6 @@
 		<Row>
 			<PolicyType>POLICY_NEW_DEAL</PolicyType>
 			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NEW_DEAL</PolicyType>
-			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -25625,12 +25563,6 @@
 			<PolicyType>POLICY_NEW_DEAL</PolicyType>
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NEW_DEAL</PolicyType>
-			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -25667,12 +25599,6 @@
 		<Row>
 			<PolicyType>POLICY_NEW_DEAL</PolicyType>
 			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NEW_DEAL</PolicyType>
-			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -25699,12 +25625,6 @@
 			<PolicyType>POLICY_NEW_DEAL</PolicyType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NEW_DEAL</PolicyType>
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -25889,12 +25809,6 @@
 		<Row>
 			<PolicyType>POLICY_NEW_DEAL</PolicyType>
 			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NEW_DEAL</PolicyType>
-			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -25929,12 +25843,6 @@
 			<Yield>1</Yield>
 		</Row>
 		<!--New Deal: Chile Dry Docks-->
-		<Row>
-			<PolicyType>POLICY_NEW_DEAL</PolicyType>
-			<ImprovementType>IMPROVEMENT_CHILE_DOCK</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
 		<Row>
 			<PolicyType>POLICY_NEW_DEAL</PolicyType>
 			<ImprovementType>IMPROVEMENT_CHILE_DOCK</ImprovementType>

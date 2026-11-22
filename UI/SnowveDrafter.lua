@@ -45,16 +45,22 @@ local MODE_TIER = 2;
 local TIERS = { "S", "A", "B", "C", "D" };
 local DEFAULT_PICKS = 3;
 local MAX_PICKS = 10;
+-- Random civ mirrors, written by the host at launch: SNOWVEMIRROR_Pnn (nn = a player ID) = the ID + 1 of the player whose
+-- civ and leader player nn gets in the game, 0 for none. Not a prefix of another option's name.
+local MIRROR_OPTION_FORMAT = "SNOWVEMIRROR_P%02d";
 local MAX_PAIRS = 11;			-- half of GameDefines.MAX_MAJOR_CIVS
 local RATING_MARGIN = 4;		-- the rating pool has this many civs more than it needs
 
 local PANEL_WIDTH = 340;
 local PANEL_GAP = 30;			-- between the panel and the lobby
+local PANEL_MIN_WIDTH = 314;	-- SnowveDraftBody (284) and a 15px frame each side
+local PANEL_MIN_GAP = 6;		-- clear of the lobby's side treatment
+local PANEL_MARGIN = 40;		-- left of the panel, when the screen has room
 local PANEL_TOP = 44;
 local PANEL_BOTTOM = 96;		-- the lobby's grid runs on below the screen
 local SCROLL_TOP = 256;
 
-local g_Civs = nil;				-- [position in SnowveDraftCivs] = { Index, ID, Tier, Rating (* 100), Name, PortraitIndex, IconAtlas }
+local g_Civs = nil;				-- [position in SnowveDraftCivs] = { Index, ID, Tier, Rating (* 100), Name, TextKey, PortraitIndex, IconAtlas }
 local g_RatingMin, g_RatingMax = 0, 0;
 local g_bHostLobbySetUp = false;	-- this lobby's draft is set up (host) or was received (player)
 local g_bSyncing = false;			-- the panel's controls are being set from the options
@@ -115,7 +121,7 @@ local function GetCivs()
 			if( civ ~= nil ) then
 				local rating = math.floor( entry.Rating * 100 + 0.5 );	-- whole numbers: the options store integers
 				g_Civs[ index ] = { Index = index, ID = civ.ID, Tier = entry.Tier, Rating = rating,
-					Name = Locale.ConvertTextKey( civ.ShortDescription ), PortraitIndex = civ.PortraitIndex, IconAtlas = civ.IconAtlas };
+					Name = Locale.ConvertTextKey( civ.ShortDescription ), TextKey = civ.ShortDescription, PortraitIndex = civ.PortraitIndex, IconAtlas = civ.IconAtlas };
 				g_RatingMin = math.min( g_RatingMin or rating, rating );
 				g_RatingMax = math.max( g_RatingMax or rating, rating );
 			else
@@ -424,6 +430,33 @@ local function HostSet( key, value )
 end
 
 -------------------------------------------------
+-- Random civ mirrors
+-------------------------------------------------
+local function IsRandomCiv( playerID )
+	local status = PreGame.GetSlotStatus( playerID );
+	return ( status == SlotStatus.SS_TAKEN or status == SlotStatus.SS_COMPUTER ) and PreGame.GetCivilization( playerID ) == -1;
+end
+
+-- The host, just before it launches (LaunchGame in UI/StagingRoom.lua): for each pair (GetPairing) whose two players
+-- both left their civ on Random, the second player's SNOWVEMIRROR_Pnn = the first player's ID + 1; 0 for everyone
+-- else. The launch info carries the game options to every client, and CvGame::InitPlayers gives the second player
+-- the civ and leader the game rolled for the first. With or without the drafter; not for loaded games.
+function SnowveDraft_WriteRandomMirrors()
+	if( PreGame.GetLoadFileName() ~= "" or PreGame.GameStarted() ) then
+		return;
+	end
+	local mirrorOf = {};
+	for _, pair in ipairs( GetPairing().Pairs ) do
+		if( pair.First ~= nil and pair.Second ~= nil and IsRandomCiv( pair.First ) and IsRandomCiv( pair.Second ) ) then
+			mirrorOf[ pair.Second ] = pair.First + 1;
+		end
+	end
+	for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		SetOption( string.format( MIRROR_OPTION_FORMAT, playerID ), mirrorOf[ playerID ] or 0 );
+	end
+end
+
+-------------------------------------------------
 -- Picks
 -------------------------------------------------
 -- Civilization IDs the player may pick, or nil when they pick freely.
@@ -640,7 +673,8 @@ local function RenderPairs( settings )
 		end
 		instance.Header:SetText( header );
 
-		-- One line per civ: its icon, then its name; tier and rating on hover. An instance is reused
+		-- One line per civ: its icon, then its name; tier and rating on hover; a click opens the civ in the
+		-- Civilopedia (indexed there by ShortDescription). An instance is reused
 		-- with the civ rows it had, so each keeps its own manager.
 		instance.CivIM = instance.CivIM or InstanceManager:new( "SnowveDraftCiv", "Root", instance.CivStack );
 		instance.CivIM:ResetInstances();
@@ -650,8 +684,9 @@ local function RenderPairs( settings )
 			IconHookup( civ.PortraitIndex, 32, civ.IconAtlas, civRow.Icon );
 			civRow.Name:SetText( civ.Name );
 			local toolTip = Locale.ConvertTextKey( "TXT_KEY_SNOWVE_DRAFT_CIV_TT", civ.Name, civ.Tier, FormatRating( civ.Rating ) );
-			civRow.Name:SetToolTipString( toolTip );
-			civRow.Icon:SetToolTipString( toolTip );
+			civRow.Root:SetToolTipString( toolTip );
+			local textKey = civ.TextKey;
+			civRow.Root:RegisterCallback( Mouse.eLClick, function() OpenCivilopedia( textKey ); end );
 		end
 		if( row.Civs == nil ) then
 			bWaiting = bWaiting or error == nil;
@@ -696,7 +731,10 @@ end
 -- the local civ pulldown follows (SnowveDraft_UpdateLocalPlayer, from RefreshPlayerList).
 function SnowveDraft_Refresh()
 	if( not SnowveDraft_IsActive() ) then
-		Controls.SnowveDraftPanel:SetHide( true );
+		if( not Controls.SnowveDraftPanel:IsHidden() ) then
+			Controls.SnowveDraftPanel:SetHide( true );
+			SnowveDraft_Layout();	-- the lobby back in the middle
+		end
 		g_DisplayKey = nil;
 		return;
 	end
@@ -717,26 +755,46 @@ function SnowveDraft_Refresh()
 		g_bHostLobbySetUp = true;
 	end
 
-	Controls.SnowveDraftPanel:SetHide( false );
+	if( Controls.SnowveDraftPanel:IsHidden() ) then
+		Controls.SnowveDraftPanel:SetHide( false );
+		SnowveDraft_Layout();	-- moves the lobby over if the screen needs it
+	end
 	local settings = ReadSettings();
 	RenderSettings( settings );
 	RenderPairs( settings );
 end
 
--- Left of the lobby, as tall as it; flush with the screen's edge when the screen is too narrow for it.
+-- Left of the lobby, as tall as it, sized for any screen 1280px wide and up. The lobby (MainGrid, 960 wide) stays in
+-- the middle while that leaves PANEL_MARGIN left of the panel (1780px wide and up). On a narrower screen the lobby
+-- moves right just enough to keep that margin, but never past centering the panel and lobby together (which takes
+-- over below 1410px); under 1330px the gap and then the panel's width shrink until both fill the screen at 1280
+-- (1280x720, 1280x800, 1280x1024).
+-- Narrower than that (1024, 1152) the panel can't fit beside a 960px lobby: the lobby goes flush right and the panel,
+-- at its narrowest, flush left over the lobby's left edge. While the panel is hidden the lobby is centered as the base
+-- game has it.
 function SnowveDraft_Layout()
 	local screenX = UIManager:GetScreenSizeVal();
 	local mainWidth, mainHeight = Controls.MainGrid:GetSizeVal();
-	local leftSpace = math.max( ( screenX - mainWidth ) / 2, 0 );
-	local offsetX = -( PANEL_WIDTH + PANEL_GAP );
-	if( leftSpace < PANEL_WIDTH + PANEL_GAP ) then
-		offsetX = -leftSpace;
-	end
-	local height = math.max( mainHeight - PANEL_TOP - PANEL_BOTTOM, SCROLL_TOP + 120 );
+	local space = math.max( screenX - mainWidth, 0 );	-- beside the lobby, both sides together
 
-	Controls.SnowveDraftPanel:SetOffsetVal( offsetX, PANEL_TOP );
-	Controls.SnowveDraftPanel:SetSizeVal( PANEL_WIDTH, height );
-	Controls.SnowveDraftGrid:SetSizeVal( PANEL_WIDTH, height );
+	local width = math.max( math.min( PANEL_WIDTH, space - PANEL_MIN_GAP ), PANEL_MIN_WIDTH );
+	local gap = math.min( PANEL_GAP, space - width );	-- negative: the panel overlaps the lobby
+	local mainShift = 0;	-- MainGrid is anchored C: positive moves it right
+	if( not Controls.SnowveDraftPanel:IsHidden() ) then
+		-- Just enough to keep PANEL_MARGIN left of the panel, but no further than centering the two together.
+		local centeredMargin = math.max( ( space - width - gap ) / 2, 0 );
+		local toCenter = centeredMargin + width + gap - space / 2;
+		local toMargin = PANEL_MARGIN + width + gap - space / 2;
+		mainShift = math.floor( math.max( math.min( toCenter, toMargin ), 0 ) );
+	end
+	Controls.MainGrid:SetOffsetX( mainShift );
+
+	local height = math.max( mainHeight - PANEL_TOP - PANEL_BOTTOM, SCROLL_TOP + 120 );
+	Controls.SnowveDraftPanel:SetOffsetVal( -( width + gap ), PANEL_TOP );
+	Controls.SnowveDraftPanel:SetSizeVal( width, height );
+	Controls.SnowveDraftGrid:SetSizeVal( width, height );
+	Controls.SnowveDraftBody:SetSizeY( height );
+	Controls.SnowveDraftGrid:ReprocessAnchoring();
 	local scrollHeight = height - SCROLL_TOP - 32;	-- clear of the frame's bottom edge
 	Controls.SnowveDraftScroll:SetSizeY( scrollHeight );
 	Controls.SnowveDraftScrollBar:SetSizeY( scrollHeight - 36 );

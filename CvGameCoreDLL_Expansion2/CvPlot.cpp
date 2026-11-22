@@ -7760,9 +7760,12 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay, bool bIgnoreReligio
 		{
 			TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
 			const CvResourceInfo* pkResourceInfo = GC.getResourceInfo(eResource);
-			if(pkResourceInfo != NULL && eTeam != NO_TEAM && GET_TEAM(eTeam).GetTeamTechs()->HasTech((TechTypes) pkResourceInfo->getTechReveal()))
+			// Snowve: a resource its owner sees before the tech or policy (CvPlot::UpdateResourceRevealInBorders: Iran's
+			// oil company, Japan's Bunkazai) gets the building and trait yields too, as its own yields already do
+			const bool bShownInBorders = (eTeam != NO_TEAM && IsResourceForceReveal(eTeam) && GET_PLAYER(ePlayer).IsResourceRevealedInBorders(eResource));
+			if(pkResourceInfo != NULL && eTeam != NO_TEAM && (bShownInBorders || GET_TEAM(eTeam).GetTeamTechs()->HasTech((TechTypes) pkResourceInfo->getTechReveal())))
 			{
-				if (pkResourceInfo->getPolicyReveal() == NO_POLICY || GET_PLAYER(ePlayer).GetPlayerPolicies()->HasPolicy((PolicyTypes)pkResourceInfo->getPolicyReveal()))
+				if (bShownInBorders || pkResourceInfo->getPolicyReveal() == NO_POLICY || GET_PLAYER(ePlayer).GetPlayerPolicies()->HasPolicy((PolicyTypes)pkResourceInfo->getPolicyReveal()))
 				{
 					// Extra yield from resources
 					if(pWorkingCity != NULL)
@@ -8418,8 +8421,9 @@ void CvPlot::SetResourceForceReveal(TeamTypes eTeam, bool bValue)
 //	--------------------------------------------------------------------------------
 /// Iran's oil company (Buildings.ResourceRevealInBorders) and Japan's Bunkazai (Trait_ResourceRevealInBorders,
 /// antiquity sites): the owner's team sees this tile's resource before the tech or policy that reveals it, while
-/// the owner has a building or trait that reveals that resource in its borders. Only what is shown changes: the
-/// resource is counted and linked to a city once the tech comes, as for anyone. A hidden antiquity site shown this
+/// the owner has a building or trait that reveals that resource in its borders. The tile's yields count it (the city's
+/// building yields on it too, see calculateYield), but the resource is counted and linked to a city once the tech
+/// comes, as for anyone. A hidden antiquity site shown this
 /// way can be dug. Once seen it stays seen, like a resource shown by a ruin, even if the tile later changes hands.
 void CvPlot::UpdateResourceRevealInBorders()
 {
@@ -10692,9 +10696,11 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 		if(eResource != NO_RESOURCE)
 		{
 			const CvResourceInfo* pkResourceInfo = GC.getResourceInfo(eResource);
-			if(pkResourceInfo != NULL && eTeam != NO_TEAM && GET_TEAM(eTeam).GetTeamTechs()->HasTech((TechTypes) pkResourceInfo->getTechReveal()))
+			// Snowve: as in calculateYield, a resource shown in its owner's borders before the tech or policy counts
+			const bool bShownInBorders = (eTeam != NO_TEAM && IsResourceForceReveal(eTeam) && GET_PLAYER(ePlayer).IsResourceRevealedInBorders(eResource));
+			if(pkResourceInfo != NULL && eTeam != NO_TEAM && (bShownInBorders || GET_TEAM(eTeam).GetTeamTechs()->HasTech((TechTypes) pkResourceInfo->getTechReveal())))
 			{
-				if (pkResourceInfo->getPolicyReveal() == NO_POLICY || GET_PLAYER(ePlayer).GetPlayerPolicies()->HasPolicy((PolicyTypes)pkResourceInfo->getPolicyReveal()))
+				if (bShownInBorders || pkResourceInfo->getPolicyReveal() == NO_POLICY || GET_PLAYER(ePlayer).GetPlayerPolicies()->HasPolicy((PolicyTypes)pkResourceInfo->getPolicyReveal()))
 				{
 					// Extra yield from resources
 					if(pWorkingCity != NULL)

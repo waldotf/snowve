@@ -5116,6 +5116,10 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 
 				if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_PROPHET", true /*bHideAssert*/)) //here
 				{
+					// Snowve: only this civ's own prophet. The prophet branch sits outside the eThisPlayersUnitType
+					// check below (so no founded religion is needed), which let any civ buy another civ's unique
+					// prophet, such as Tibet's Dalai Lama.
+					if (eThisPlayersUnitType == eUnit)
 					{
 						iCost = kPlayer.GetReligions()->GetCostNextProphet(true /*bIncludeBeliefDiscounts*/, false /*bAdjustForSpeedDifficulty*/);
 					}
@@ -9480,13 +9484,13 @@ int CvCity::GetNumRoadConnectedCities() const
 
 //	--------------------------------------------------------------------------------
 /// How many other cities, anyone's, does a road or railroad link this city to directly? (Han)
-/// Depth-first over unpillaged route tiles from this city's tile. Each other city reached counts once,
-/// and the walk stops there rather than passing through it, so in a chain a - b - c, a counts b but
-/// not c, unless a separate road reaches c without passing through b. A road tile next to another city
-/// counts as reaching that city and stops the walk too: on a hex map the tiles around a city all touch
-/// their neighbours, so two roads that arrive at Pei from neighbouring sides touch each other just
-/// outside it, and without this Chang'an and Pengcheng would each count the other through that corner
-/// instead of meeting only through Pei. Only land routes count, so harbors and water connections do not.
+/// The road network is every unpillaged land route tile plus every city tile. A breadth-first search from this
+/// city gives the road distance (in tiles) to everything on it, passing through other cities too. Another city
+/// counts only if no shortest road to it touches a third city: no tile on any shortest path (ties included) is a
+/// third city or lies next to one. So in a chain a - b - c, a counts b but not c, and a longer road around b
+/// doesn't make c count either. On a hex map the tiles around a city all touch their neighbours, which is why
+/// passing next to a city counts as going through it: two roads arriving at Pei from neighbouring sides meet
+/// just outside it. Only land routes count, so harbors and water connections do not.
 void CvCity::UpdateRoadConnectedCities()
 {
 	VALIDATE_OBJECT
@@ -9496,18 +9500,20 @@ void CvCity::UpdateRoadConnectedCities()
 	if(GET_PLAYER(getOwner()).GetPlayerTraits()->IsAnyRoadConnectedCityYieldChange())
 	{
 		CvMap& kMap = GC.getMap();
-		std::vector<bool> abVisited(kMap.numPlots(), false);
-		std::vector<bool> abCityCounted(kMap.numPlots(), false);
-		std::vector<int> aiStack;
-
+		const int iNumPlots = kMap.numPlots();
 		const int iStartIndex = plot()->GetPlotIndex();
-		abVisited[iStartIndex] = true;
-		aiStack.push_back(iStartIndex);
 
-		while(!aiStack.empty())
+		// Road distance from this city to every tile of the network it reaches
+		std::vector<int> aiDistance(iNumPlots, -1);
+		std::vector<int> aiQueue;
+		std::vector<int> aiCitiesReached;
+		aiDistance[iStartIndex] = 0;
+		aiQueue.push_back(iStartIndex);
+
+		for(size_t uHead = 0; uHead < aiQueue.size(); uHead++)
 		{
-			const CvPlot* pPlot = kMap.plotByIndexUnchecked(aiStack.back());
-			aiStack.pop_back();
+			const int iIndex = aiQueue[uHead];
+			const CvPlot* pPlot = kMap.plotByIndexUnchecked(iIndex);
 
 			for(int iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; iDirectionLoop++)
 			{
@@ -9517,56 +9523,102 @@ void CvCity::UpdateRoadConnectedCities()
 					continue;
 				}
 
-				const int iIndex = pAdjacentPlot->GetPlotIndex();
-				if(abVisited[iIndex])
+				const int iAdjacentIndex = pAdjacentPlot->GetPlotIndex();
+				if(aiDistance[iAdjacentIndex] >= 0)
 				{
 					continue;
 				}
-				abVisited[iIndex] = true;
 
-				if(pAdjacentPlot->isCity())
+				const bool bCity = pAdjacentPlot->isCity();
+				if(!bCity && (pAdjacentPlot->getRouteType() == NO_ROUTE || pAdjacentPlot->IsRoutePillaged()))
 				{
-					if(!abCityCounted[iIndex])
+					continue;
+				}
+
+				aiDistance[iAdjacentIndex] = aiDistance[iIndex] + 1;
+				aiQueue.push_back(iAdjacentIndex);
+				if(bCity)
+				{
+					aiCitiesReached.push_back(iAdjacentIndex);
+				}
+			}
+		}
+
+		// For each city reached, walk back over every tile that lies on some shortest path to it (a neighbour one
+		// step closer to this city) and look for a third city on or next to those tiles
+		std::vector<int> aiSeenFor(iNumPlots, -1);
+		std::vector<int> aiStack;
+		for(size_t uCity = 0; uCity < aiCitiesReached.size(); uCity++)
+		{
+			const int iTargetIndex = aiCitiesReached[uCity];
+			bool bTouchesOtherCity = false;
+
+			aiStack.clear();
+			aiStack.push_back(iTargetIndex);
+			aiSeenFor[iTargetIndex] = iTargetIndex;
+
+			while(!aiStack.empty() && !bTouchesOtherCity)
+			{
+				const int iIndex = aiStack.back();
+				aiStack.pop_back();
+				const CvPlot* pPlot = kMap.plotByIndexUnchecked(iIndex);
+
+				if(iIndex != iTargetIndex)
+				{
+					if(pPlot->isCity())
 					{
-						abCityCounted[iIndex] = true;
-						iNumConnected++;
+						bTouchesOtherCity = true;
+						break;
 					}
+
+					for(int iRingLoop = 0; iRingLoop < NUM_DIRECTION_TYPES; iRingLoop++)
+					{
+						const CvPlot* pRingPlot = plotDirection(pPlot->getX(), pPlot->getY(), (DirectionTypes)iRingLoop);
+						if(pRingPlot == NULL || !pRingPlot->isCity())
+						{
+							continue;
+						}
+
+						const int iCityIndex = pRingPlot->GetPlotIndex();
+						if(iCityIndex != iStartIndex && iCityIndex != iTargetIndex)
+						{
+							bTouchesOtherCity = true;
+							break;
+						}
+					}
+					if(bTouchesOtherCity)
+					{
+						break;
+					}
+				}
+
+				const int iPreviousDistance = aiDistance[iIndex] - 1;
+				if(iPreviousDistance <= 0)
+				{
+					// Next step back is this city itself
 					continue;
 				}
 
-				if(pAdjacentPlot->getRouteType() == NO_ROUTE || pAdjacentPlot->IsRoutePillaged())
+				for(int iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; iDirectionLoop++)
 				{
-					continue;
-				}
-
-				// A road tile next to another city belongs to that city: count it and go no further this way
-				bool bNextToOtherCity = false;
-				for(int iRingLoop = 0; iRingLoop < NUM_DIRECTION_TYPES; iRingLoop++)
-				{
-					const CvPlot* pRingPlot = plotDirection(pAdjacentPlot->getX(), pAdjacentPlot->getY(), (DirectionTypes)iRingLoop);
-					if(pRingPlot == NULL || !pRingPlot->isCity())
+					const CvPlot* pAdjacentPlot = plotDirection(pPlot->getX(), pPlot->getY(), (DirectionTypes)iDirectionLoop);
+					if(pAdjacentPlot == NULL)
 					{
 						continue;
 					}
 
-					const int iCityIndex = pRingPlot->GetPlotIndex();
-					if(iCityIndex == iStartIndex)
+					const int iAdjacentIndex = pAdjacentPlot->GetPlotIndex();
+					if(aiDistance[iAdjacentIndex] == iPreviousDistance && aiSeenFor[iAdjacentIndex] != iTargetIndex)
 					{
-						continue;
-					}
-
-					bNextToOtherCity = true;
-					if(!abCityCounted[iCityIndex])
-					{
-						abCityCounted[iCityIndex] = true;
-						iNumConnected++;
+						aiSeenFor[iAdjacentIndex] = iTargetIndex;
+						aiStack.push_back(iAdjacentIndex);
 					}
 				}
+			}
 
-				if(!bNextToOtherCity)
-				{
-					aiStack.push_back(iIndex);
-				}
+			if(!bTouchesOtherCity)
+			{
+				iNumConnected++;
 			}
 		}
 	}
@@ -10509,7 +10561,37 @@ void CvCity::DoAnnex()
 //	--------------------------------------------------------------------------------
 int CvCity::GetLocalHappiness() const
 {
-	return std::min(GetLocalHappinessCap(), GetUncappedLocalHappiness());
+	int iLocalHappiness = std::min(GetLocalHappinessCap(), GetUncappedLocalHappiness());
+
+	// snowve: percent more from buildings (Buildings.LocalHappinessModifier), applied after the cap, so it can go
+	// past the city's population. Rounded down.
+	const int iModifier = GetLocalHappinessModifier();
+	if(iModifier != 0 && iLocalHappiness > 0)
+	{
+		iLocalHappiness = iLocalHappiness * (100 + iModifier) / 100;
+	}
+
+	return iLocalHappiness;
+}
+
+//	--------------------------------------------------------------------------------
+/// snowve: total percent more local Happiness from this city's buildings (Buildings.LocalHappinessModifier)
+int CvCity::GetLocalHappinessModifier() const
+{
+	int iModifier = 0;
+	for(int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
+		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+		if(pkBuildingInfo == NULL || pkBuildingInfo->GetLocalHappinessModifier() == 0)
+		{
+			continue;
+		}
+
+		iModifier += pkBuildingInfo->GetLocalHappinessModifier() * GetCityBuildings()->GetNumBuilding(eBuilding);
+	}
+
+	return iModifier;
 }
 
 //	--------------------------------------------------------------------------------

@@ -21,6 +21,23 @@ struct FreeResourceXCities
 	int m_iResourceQuantity;
 };
 
+// Snowve: a Trait_ImprovementYieldChangesPerEra row: iYield more of eYield on eImprovement for each era of the
+// player's past eEra (Japan's Bunkazai on Landmarks).
+struct TraitImprovementYieldPerEra
+{
+	TraitImprovementYieldPerEra():
+		m_eImprovement(NO_IMPROVEMENT),
+		m_eYield(NO_YIELD),
+		m_iYield(0),
+		m_eEra(NO_ERA)
+	{};
+
+	ImprovementTypes m_eImprovement;
+	YieldTypes m_eYield;
+	int m_iYield;
+	EraTypes m_eEra;
+};
+
 struct MayaBonusChoice
 {
 	MayaBonusChoice():
@@ -210,6 +227,7 @@ public:
 	int GetMovesChangeUnitCombat(const int unitCombatID) const;
 	int GetMaintenanceModifierUnitCombat(const int unitCombatID) const;
 	int GetImprovementYieldChanges(ImprovementTypes eIndex1, YieldTypes eIndex2) const;
+	const std::vector<TraitImprovementYieldPerEra>& GetImprovementYieldChangesPerEra() const;
 	int GetSpecialistYieldChanges(SpecialistTypes eIndex1, YieldTypes eIndex2) const;
 	int GetUnimprovedFeatureYieldChanges(FeatureTypes eIndex1, YieldTypes eIndex2) const;
 	FreeResourceXCities GetFreeResourceXCities(ResourceTypes eResource) const;
@@ -381,6 +399,7 @@ protected:
 	std::multimap<int, int> m_FreePromotionUnitCombats;
 	std::vector<FreeResourceXCities> m_aFreeResourceXCities;
 	std::vector<bool> m_abNoTrainUnitClass;
+	std::vector<TraitImprovementYieldPerEra> m_aImprovementYieldChangesPerEra;
 
 private:
 	CvTraitEntry(const CvTraitEntry&);

@@ -3177,11 +3177,6 @@
 			<Description>TXT_KEY_BUILDING_HUACA</Description>
 		</Row>
 		<Row>
-			<Type>BUILDINGCLASS_MAN</Type>
-			<DefaultBuilding>BUILDING_MAN</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_MAN</Description>
-		</Row>
-		<Row>
 			<Type>BUILDINGCLASS_STUPA</Type>
 			<DefaultBuilding>BUILDING_STUPA</DefaultBuilding>
 			<Description>TXT_KEY_BUILDING_STUPA</Description>
@@ -13495,21 +13490,6 @@
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_KIVA</BuildingType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>3</Yield>
@@ -14226,6 +14206,8 @@
 		<Column name="Happiness" type="integer" default="0" />
 		<Column name="UnmoddedHappiness" type="integer" default="0" />
 		<Column name="UnhappinessModifier" type="integer" default="0" />
+		<!-- Snowve: % more local Happiness in this city, applied after the population cap (CvCity::GetLocalHappiness) -->
+		<Column name="LocalHappinessModifier" type="integer" default="0" />
 		<Column name="HappinessPerCity" type="integer" default="0" />
 		<Column name="HappinessPerXPolicies" type="integer" default="0" />
 		<Column name="CityCountUnhappinessMod" type="integer" default="0" />
@@ -56697,23 +56679,6 @@
 			<FaithBuilding>true</FaithBuilding>
 		</Row>
 		<Row>
-			<Type>BUILDING_MAN</Type>
-			<BuildingClass>BUILDINGCLASS_MAN</BuildingClass>
-			<Cost>-1</Cost>
-			<FaithCost>375</FaithCost>
-			<UnlockedByBelief>true</UnlockedByBelief>
-			<Description>TXT_KEY_BUILDING_MAN</Description>
-			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
-			<Help>TXT_KEY_BUILDING_MAN_HELP</Help>
-			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy>
-			<ConquestProb>100</ConquestProb>
-			<ArtDefineTag>TEMPLE</ArtDefineTag>
-			<MinAreaSize>-1</MinAreaSize>
-			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
-			<PortraitIndex>6</PortraitIndex>
-			<FaithBuilding>true</FaithBuilding>
-		</Row>
-		<Row>
 			<Type>BUILDING_KIVA</Type>
 			<BuildingClass>BUILDINGCLASS_KIVA</BuildingClass>
 			<Cost>-1</Cost>
@@ -60829,654 +60794,6 @@
 	</Buildings>
 
 	<Building_ResourceYieldChanges>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_GOLD</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_WHALE</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_PEARLS</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SILVER</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_GEMS</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_MARBLE</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_IVORY</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_FUR</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_DYE</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SPICES</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SILK</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SUGAR</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_COTTON</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_WINE</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_INCENSE</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_NUTMEG</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_CLOVES</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_PEPPER</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_COCOA</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_JEWELRY</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_PORCELAIN</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_COPPER</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SALT</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_CRAB</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_TRUFFLES</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_CITRUS</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_JADE</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_LAPIS</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_AMBER</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_COFFEE</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_TEA</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_OLIVE</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_TOBACCO</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_CORAL</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_PERFUME</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_GOLD</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_WHALE</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_PEARLS</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SILVER</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_GEMS</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_MARBLE</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_IVORY</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_FUR</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_DYE</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SPICES</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SILK</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SUGAR</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_COTTON</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_WINE</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_INCENSE</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_NUTMEG</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_CLOVES</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_PEPPER</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_COCOA</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_JEWELRY</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_PORCELAIN</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_COPPER</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SALT</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_CRAB</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_TRUFFLES</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_CITRUS</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_JADE</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_LAPIS</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_AMBER</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_COFFEE</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_TEA</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_OLIVE</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_TOBACCO</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_CORAL</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_PERFUME</ResourceType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_GOLD</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_WHALE</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_PEARLS</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SILVER</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_GEMS</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_MARBLE</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_IVORY</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_FUR</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_DYE</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SPICES</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SILK</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SUGAR</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_COTTON</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_WINE</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_INCENSE</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_NUTMEG</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_CLOVES</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_PEPPER</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_COCOA</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_JEWELRY</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_PORCELAIN</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_COPPER</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_SALT</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_CRAB</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_TRUFFLES</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_CITRUS</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_JADE</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_LAPIS</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_AMBER</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_COFFEE</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_TEA</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_OLIVE</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_TOBACCO</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_CORAL</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MAN</BuildingType>
-			<ResourceType>RESOURCE_PERFUME</ResourceType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
 	</Building_ResourceYieldChanges>
 	<!-- End Religion -->
 
@@ -63586,6 +62903,17 @@
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
+		<Row>
+			<ID>301</ID>
+			<Type>BUILDINGCLASS_FREE_MIND_CIRCUS_MAXIMUS</Type>
+			<DefaultBuilding>BUILDING_FREE_MIND_CIRCUS_MAXIMUS</DefaultBuilding>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
 	</BuildingClasses>
 	<Buildings>
 		<Row>
@@ -63727,7 +63055,7 @@
 		<Row>
 			<ID>441</ID>
 			<Type>BUILDING_FREE_MIND_NATIONAL_EPIC</Type>
-			<Description>Free Mind: +10% Culture (National Epic)</Description>
+			<Description>Free Mind: +25% Culture (National Epic)</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -63767,7 +63095,7 @@
 			<ConquestProb>0</ConquestProb>
 			<CitiesPrereq>0</CitiesPrereq>
 			<LevelPrereq>0</LevelPrereq>
-			<CultureRateModifier>10</CultureRateModifier>
+			<CultureRateModifier>25</CultureRateModifier>
 			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
@@ -63862,7 +63190,7 @@
 		<Row>
 			<ID>442</ID>
 			<Type>BUILDING_FREE_MIND_HERMITAGE</Type>
-			<Description>Free Mind: +10% Culture (Hermitage)</Description>
+			<Description>Free Mind: +25% Culture (Hermitage)</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -63902,7 +63230,7 @@
 			<ConquestProb>0</ConquestProb>
 			<CitiesPrereq>0</CitiesPrereq>
 			<LevelPrereq>0</LevelPrereq>
-			<CultureRateModifier>10</CultureRateModifier>
+			<CultureRateModifier>25</CultureRateModifier>
 			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
 			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
 			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
@@ -63997,7 +63325,7 @@
 		<Row>
 			<ID>443</ID>
 			<Type>BUILDING_FREE_MIND_HEROIC_EPIC</Type>
-			<Description>Free Mind: +15 XP (Heroic Epic)</Description>
+			<Description>Free Mind: +30 XP (Heroic Epic)</Description>
 			<Civilopedia>Trait</Civilopedia>
 			<Strategy>Trait</Strategy>
 			<Help>Trait</Help>
@@ -64045,7 +63373,7 @@
 			<GreatPersonExpendGold>0</GreatPersonExpendGold>
 			<GoldenAgeModifier>0</GoldenAgeModifier>
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
-			<Experience>15</Experience>
+			<Experience>30</Experience>
 			<GlobalExperience>0</GlobalExperience>
 			<FoodKept>0</FoodKept>
 			<Airlift>false</Airlift>
@@ -64110,6 +63438,142 @@
 			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
 			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
 			<BuildingClass>BUILDINGCLASS_FREE_MIND_HEROIC_EPIC</BuildingClass>
+			<ArtDefineTag>MONUMENT</ArtDefineTag>
+			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<SpecialistCount>0</SpecialistCount>
+			<GreatWorkCount>-1</GreatWorkCount>
+			<SpecialistExtraCulture>0</SpecialistExtraCulture>
+			<GreatPeopleRateChange>0</GreatPeopleRateChange>
+			<ExtraLeagueVotes>0</ExtraLeagueVotes>
+			<CityWall>false</CityWall>
+			<DisplayPosition>0</DisplayPosition>
+			<PortraitIndex>2</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>MC_TIBET_ATLAS</IconAtlas>
+			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
+			<ArtInfoEraVariation>false</ArtInfoEraVariation>
+			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
+			<MountainScienceYield>0</MountainScienceYield>
+			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
+			<FreeFlatFaith>0</FreeFlatFaith>
+		</Row>
+		<Row>
+			<ID>444</ID>
+			<Type>BUILDING_FREE_MIND_CIRCUS_MAXIMUS</Type>
+			<Description>Free Mind: +25% local Happiness (Circus Maximus)</Description>
+			<Civilopedia>Trait</Civilopedia>
+			<Strategy>Trait</Strategy>
+			<Help>Trait</Help>
+			<GoldMaintenance>0</GoldMaintenance>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<TeamShare>false</TeamShare>
+			<Water>false</Water>
+			<River>false</River>
+			<FreshWater>false</FreshWater>
+			<Mountain>false</Mountain>
+			<NearbyMountainRequired>false</NearbyMountainRequired>
+			<Hill>false</Hill>
+			<Flat>false</Flat>
+			<FoundsReligion>false</FoundsReligion>
+			<IsReligious>false</IsReligious>
+			<BorderObstacle>false</BorderObstacle>
+			<PlayerBorderObstacle>false</PlayerBorderObstacle>
+			<Capital>false</Capital>
+			<GoldenAge>false</GoldenAge>
+			<MapCentering>false</MapCentering>
+			<NeverCapture>true</NeverCapture>
+			<NukeImmune>true</NukeImmune>
+			<AllowsWaterRoutes>false</AllowsWaterRoutes>
+			<ExtraLuxuries>false</ExtraLuxuries>
+			<DiplomaticVoting>false</DiplomaticVoting>
+			<AffectSpiesNow>false</AffectSpiesNow>
+			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
+			<Cost>-1</Cost>
+			<FaithCost>0</FaithCost>
+			<LeagueCost>0</LeagueCost>
+			<UnlockedByBelief>false</UnlockedByBelief>
+			<UnlockedByLeague>false</UnlockedByLeague>
+			<HolyCity>false</HolyCity>
+			<NumCityCostMod>0</NumCityCostMod>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>0</ConquestProb>
+			<CitiesPrereq>0</CitiesPrereq>
+			<LevelPrereq>0</LevelPrereq>
+			<CultureRateModifier>0</CultureRateModifier>
+			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
+			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
+			<GreatPersonExpendGold>0</GreatPersonExpendGold>
+			<GoldenAgeModifier>0</GoldenAgeModifier>
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
+			<Experience>0</Experience>
+			<GlobalExperience>0</GlobalExperience>
+			<FoodKept>0</FoodKept>
+			<Airlift>false</Airlift>
+			<AirModifier>0</AirModifier>
+			<NukeModifier>0</NukeModifier>
+			<NukeExplosionRand>0</NukeExplosionRand>
+			<HealRateChange>0</HealRateChange>
+			<Happiness>0</Happiness>
+			<UnmoddedHappiness>0</UnmoddedHappiness>
+			<UnhappinessModifier>0</UnhappinessModifier>
+			<LocalHappinessModifier>25</LocalHappinessModifier>
+			<HappinessPerCity>0</HappinessPerCity>
+			<HappinessPerXPolicies>0</HappinessPerXPolicies>
+			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
+			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
+			<WorkerSpeedModifier>0</WorkerSpeedModifier>
+			<MilitaryProductionModifier>0</MilitaryProductionModifier>
+			<SpaceProductionModifier>0</SpaceProductionModifier>
+			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
+			<BuildingProductionModifier>0</BuildingProductionModifier>
+			<WonderProductionModifier>0</WonderProductionModifier>
+			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
+			<CapturePlunderModifier>0</CapturePlunderModifier>
+			<PolicyCostModifier>0</PolicyCostModifier>
+			<PlotCultureCostModifier>0</PlotCultureCostModifier>
+			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
+			<PlotBuyCostModifier>0</PlotBuyCostModifier>
+			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier>
+			<GlobalPopulationChange>0</GlobalPopulationChange>
+			<TechShare>0</TechShare>
+			<FreeTechs>0</FreeTechs>
+			<FreePolicies>0</FreePolicies>
+			<FreeGreatPeople>0</FreeGreatPeople>
+			<MedianTechPercentChange>0</MedianTechPercentChange>
+			<Gold>0</Gold>
+			<AllowsRangeStrike>false</AllowsRangeStrike>
+			<Espionage>false</Espionage>
+			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
+			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
+			<Defense>0</Defense>
+			<ExtraCityHitPoints>0</ExtraCityHitPoints>
+			<GlobalDefenseMod>0</GlobalDefenseMod>
+			<MinorFriendshipChange>0</MinorFriendshipChange>
+			<VictoryPoints>0</VictoryPoints>
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
+			<ReligiousPressureModifier>0</ReligiousPressureModifier>
+			<EspionageModifier>0</EspionageModifier>
+			<GlobalEspionageModifier>0</GlobalEspionageModifier>
+			<ExtraSpies>0</ExtraSpies>
+			<SpyRankChange>0</SpyRankChange>
+			<InstantSpyRankChange>0</InstantSpyRankChange>
+			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
+			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
+			<NumTradeRouteBonus>0</NumTradeRouteBonus>
+			<LandmarksTourismPercent>0</LandmarksTourismPercent>
+			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
+			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
+			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
+			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
+			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
+			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
+			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
+			<BuildingClass>BUILDINGCLASS_FREE_MIND_CIRCUS_MAXIMUS</BuildingClass>
 			<ArtDefineTag>MONUMENT</ArtDefineTag>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<SpecialistCount>0</SpecialistCount>

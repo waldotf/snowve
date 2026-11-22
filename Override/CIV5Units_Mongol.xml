@@ -38,6 +38,35 @@
 	<Row Tag="TXT_KEY_SNOWVE_NO_HUMANS_RESUME">
 		<Text>A human player rejoined: turns resume.</Text>
 	</Row>
+	<!-- CvUnit::trade: a Trade Mission in a teammate's territory (Wealth of Nations), which gives no Influence -->
+	<Row Tag="TXT_KEY_SNOWVE_MERCHANT_RESULT_TEAMMATE">
+		<Text>You have gained {1_Num} [ICON_GOLD] Gold from the Trade Mission!</Text>
+	</Row>
+	<!-- Renouncement (UI/ReligionOverview.lua, CvGameReligions::DoRenounceReligion) -->
+	<Row Tag="TXT_KEY_SNOWVE_RELIGION_RENOUNCED">
+		<Text>{1_CivName} {1: plural 1?has; 2?have;} renounced {@2_ReligionName}. It keeps spreading, with no founder.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION">
+		<Text>Renounce Religion</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_HELP">
+		<Text>Give up your religion. It keeps spreading with its follower beliefs, but you lose its founder beliefs. You can then pick a pantheon again, which takes over all your cities, and found another religion if your team has any left.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_TITLE">
+		<Text>Renouncement</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_CONFIRM">
+		<Text>Renounce {@1_ReligionName}?[NEWLINE][NEWLINE]You lose its founder beliefs and your pantheon. {@1_ReligionName} keeps spreading with its follower beliefs, and keeps your Reformation belief; you can never add another.[NEWLINE][NEWLINE]You can pick a new pantheon, which becomes the religion of all your cities at once. A new religion counts against your team's limit, and this one still does. This can't be undone, and Reset Turn is off for the rest of the turn.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_YES">
+		<Text>Renounce</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_NO">
+		<Text>Cancel</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RO_NO_FOUNDER">
+		<Text>No founder</Text>
+	</Row>
 	<!-- CvDllNetMessageHandler::ResponseGiftUnit -11: the host loaded the game from a save (UI/MiniMapPanel.lua) -->
 	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD">
 		<Text>Turn timer paused after loading a save. Press pause to resume it.</Text>
@@ -114731,7 +114760,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATION_WEALTH_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Wealth of Nations[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold from Trading Posts, Chateaus, Entrepots, Kasbahs, Caers, Brazilwood Camps, and Mottes, +5 [ICON_GOLD] Gold from Customs Houses. Provides a free Great Merchant.
+				[COLOR_POSITIVE_TEXT]Wealth of Nations[ENDCOLOR][NEWLINE]Great Merchants can conduct Trade Missions in a teammate's territory. +5 [ICON_GOLD] Gold from Customs Houses. Provides a free Great Merchant.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NATION_WEALTH_TEXT"> 
@@ -114766,7 +114795,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] +10% [ICON_RESEARCH] Science in the National College and Oxford University cities. +10% [ICON_CULTURE] Culture in the National Epic and Hermitage cities. +10% [ICON_GOLD] Gold in the East India Company city. +10% [ICON_PRODUCTION] Production in the Ironworks city. +10 [ICON_PEACE] Faith from the Grand Temple. +4 [ICON_HAPPINESS_1] Happiness from the Circus Maximus. Units trained in the Heroic Epic city get +15 XP.
+				[COLOR_POSITIVE_TEXT]Free Mind[ENDCOLOR][NEWLINE] +25% [ICON_RESEARCH] Science in the National College and Oxford University cities. +25% [ICON_CULTURE] Culture in the National Epic and Hermitage cities. +25% [ICON_GOLD] Gold in the East India Company city. +25% [ICON_PRODUCTION] Production in the Ironworks city. +25 [ICON_PEACE] Faith from the Grand Temple. +25% local [ICON_HAPPINESS_1] Happiness in the Circus Maximus city. Units trained in the Heroic Epic city get +30 XP.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_MIND_TEXT"> 
@@ -117052,6 +117081,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_SNOWVE_DLC_ALLOWED_HELP">
 			<Text>Show or hide the DLC allowed in this game.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_VICTORY_TYPES_HELP">
+			<Text>Show or hide the victory types allowed in this game.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_SNOWVE_MAP_SETTINGS">
 			<Text>Map Settings</Text>
 		</Row>
@@ -117108,6 +117140,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_MIDDLE_CS_HELP">
 			<Text>The game's city-states start on the middle of the map, in mirrored pairs: one pair on the top and bottom edges, the rest spread evenly between them. There is one pair per player on a team; set City-States to at least twice the players per team, and extra city-states are removed. Each has one city-state luxury on its city tile, never grows, builds, fires or expands its borders, and is at war with everyone it meets. Capturing one is free: no resistance, and it adds nothing to policy, tech or building costs or to Unhappiness. It can't be razed, liberated or destroyed by nukes. Players can settle next to a neutral one. Needs a mirrored map with a land middle.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_RENOUNCEMENT">
+			<Text>Allow Renouncement</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_RENOUNCEMENT_HELP">
+			<Text>Players can renounce the religion they founded, on the Religion Overview. It keeps spreading with its follower beliefs but has no founder, and the player's next pantheon becomes the religion of all their cities.</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_UNIT_BOER_WORKER">
 			<Text>Trekboer</Text>
@@ -134660,7 +134698,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TP_FAITH_RELIGIONS_LEFT"> 
 			<Text>
-				Religions that still can be founded: {1_Num}
+				Religions your team can still found: {1_Num}
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TP_GOLDEN_AGE_ADDITION"> 
@@ -137035,7 +137073,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AIRSHIP_HELP"> 
 			<Text>
-				First airship unit, able to move over land and sea.  May cross the center split without restriction, and takes no damage from the Snow Penalty.  Powerful against land targets, but vulnerable to Flyers.
+				First airship unit, able to move over land and sea.  May cross the center split without restriction, and takes no damage from the Snow Penalty.  Cannot pillage.  Powerful against land targets, but vulnerable to Flyers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AIRSHIP_STRATEGY"> 
@@ -143471,19 +143509,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BUILDING_CHURCH">
 			<Text>Church</Text>
 		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_MAN" />
-		<Row Tag="TXT_KEY_BELIEF_MAN">
-			<Text>Use 250 [ICON_PEACE] Faith to purchase Mandirs (+1 [ICON_PRODUCTION], [ICON_GOLD], [ICON_FOOD], and +1 of each of those yields from each Luxury Resource)</Text>
-		</Row>
-		<Delete Tag="TXT_KEY_BELIEF_MAN_SHORT" />
-		<Row Tag="TXT_KEY_BELIEF_MAN_SHORT">
-			<Text>Mandirs</Text>
-		</Row>
 
-		<Delete Tag="TXT_KEY_BUILDING_MAN" />
-		<Row Tag="TXT_KEY_BUILDING_MAN">
-			<Text>Mandir</Text>
-		</Row>
 		<Row Tag="TXT_KEY_BELIEF_MONA">
 			<Text>Use 50 [ICON_PEACE] Faith to purchase Monasteries (+1 [ICON_CULTURE] Culture and [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture and [ICON_PEACE] Faith from each Luxury Resource)</Text>
 		</Row>
@@ -143534,13 +143560,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hajj</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS">
-			<Text>+1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_PRODUCTION] Production and +1 [ICON_PEACE] Faith from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CHRISTMAS_SHORT">
 			<Text>Christmas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN">
-			<Text>+2 [ICON_FOOD] Food, +2 [ICON_PEACE] Faith, and +1 [ICON_CULTURE] Culture from Great Person tile improvements except Citadels and Farmer's Markets</Text>
+			<Text>+2 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold, and +1 [ICON_CULTURE] Culture from Great Person tile improvements except Citadels and Farmer's Markets</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RAMADAN_SHORT">
 			<Text>Ramadan</Text>
@@ -144225,6 +144251,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HUACA">
 			<Text>Huaca</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_SHINSEN">
+			<Text>Use 120 [ICON_PEACE] Faith to purchase Shinsen (+2 [ICON_PEACE] Faith, +2 [ICON_CULTURE] Culture; +1 [ICON_CITIZEN] Population and +1 [ICON_HAPPINESS_1] Happiness in the City when purchased)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SHINSEN_SHORT">
 			<Text>Shinsen</Text>
@@ -145461,7 +145490,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>c. 256 - 195 BC</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_HAN_SILK_ROAD_DESC">
-		<Text>+1 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold for every land connection to another city (including other players' cities).[NEWLINE]+10 [ICON_CULTURE] Culture, +10 [ICON_GOLD] Gold and +10 [ICON_PEACE] Faith for each enemy unit killed in or next to Han territory.</Text>
+		<Text>+1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold for every land connection to another city (including other players' cities). A city doesn't count if a shortest road to it passes through or next to another city.[NEWLINE]+10 [ICON_CULTURE] Culture, +10 [ICON_GOLD] Gold and +10 [ICON_PEACE] Faith for each enemy unit killed in or next to Han territory.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_HAN_SILK_ROAD_SHORT_DESC">
 		<Text>Silk Road</Text>
@@ -146082,7 +146111,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>1901 - 1975 AD</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_DESC">
-		<Text>+3 [ICON_FOOD] Food, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold from Landmarks in your territory. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed. Reaching Education places the world's Antiquity Sites. The first time a city completes a University, an Antiquity Site appears near it.</Text>
+		<Text>+1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from Landmarks in your territory, +1 more of each for every era after the Medieval Era. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed. Reaching Education places the world's Antiquity Sites. The first time a city completes a University, an Antiquity Site appears near it.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_JAPAN_BUNKAZAI_SHORT_DESC">
 		<Text>Bunkazai</Text>

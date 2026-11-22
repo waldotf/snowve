@@ -589,11 +589,57 @@ bool CvGame::InitMap(CvGameInitialItemsOverrides& kGameInitialItemsOverrides)
 	return true;
 }
 //------------------------------------------------------------------------------
+// Snowve: random civ mirrors. When both players of a lobby pair left their civ on Random, the host stored
+// SNOWVEMIRROR_Pnn = (the pair's first player) + 1 for the second player nn just before launching
+// (SnowveDraft_WriteRandomMirrors in UI/SnowveDrafter.lua); the launch info carries game options to every client.
+// The game has rolled both randoms by now, so the second player takes the first one's civ and leader. Every
+// client does this with the same data, before the colors and players below are set up from the civs.
+static void ApplySnowveRandomCivMirrors()
+{
+	for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
+	{
+		char szOption[32];
+		sprintf_s(szOption, "SNOWVEMIRROR_P%02d", iPlayer);
+		int iValue = 0;
+		if(!CvPreGame::GetGameOption(szOption, iValue) || iValue <= 0 || iValue > MAX_MAJOR_CIVS)
+		{
+			continue;
+		}
+
+		const PlayerTypes eSecond = static_cast<PlayerTypes>(iPlayer);
+		const PlayerTypes eFirst = static_cast<PlayerTypes>(iValue - 1);
+		if(eFirst == eSecond)
+		{
+			continue;
+		}
+
+		const SlotStatus eFirstStatus = CvPreGame::slotStatus(eFirst);
+		const SlotStatus eSecondStatus = CvPreGame::slotStatus(eSecond);
+		if((eFirstStatus != SS_TAKEN && eFirstStatus != SS_COMPUTER) || (eSecondStatus != SS_TAKEN && eSecondStatus != SS_COMPUTER))
+		{
+			continue;
+		}
+
+		const CivilizationTypes eCiv = CvPreGame::civilization(eFirst);
+		const LeaderHeadTypes eLeader = CvPreGame::leaderHead(eFirst);
+		if(eCiv == NO_CIVILIZATION || eLeader == NO_LEADER)
+		{
+			continue;
+		}
+
+		CvPreGame::setCivilization(eSecond, eCiv);
+		CvPreGame::setLeaderHead(eSecond, eLeader);
+	}
+}
+
+//------------------------------------------------------------------------------
 void CvGame::InitPlayers()
 {
 	PlayerColorTypes aePlayerColors[REALLY_MAX_PLAYERS];
 	bool bValid;
 	int iI, iJ, iK, iL;
+
+	ApplySnowveRandomCivMirrors();
 
 	for(iI = 0; iI < MAX_TEAMS; iI++)
 	{

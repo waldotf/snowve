@@ -8924,7 +8924,7 @@
 		</Row>
 		<Row>
 			<Type>BELIEF_SHINSEN</Type>
-			<Description>TXT_KEY_BUILDING_SHINSEN_HELP</Description>
+			<Description>TXT_KEY_BELIEF_SHINSEN</Description>
 			<ShortDescription>TXT_KEY_BELIEF_SHINSEN_SHORT</ShortDescription>
 			<Follower>true</Follower>
 		</Row>
@@ -8932,12 +8932,6 @@
 			<Type>BELIEF_HUACA</Type>
 			<Description>TXT_KEY_BELIEF_HUACA</Description>
 			<ShortDescription>TXT_KEY_BELIEF_HUACA_SHORT</ShortDescription>
-			<Follower>true</Follower>
-		</Row>
-		<Row>
-			<Type>BELIEF_MAN</Type>
-			<Description>TXT_KEY_BELIEF_MAN</Description>
-			<ShortDescription>TXT_KEY_BELIEF_MAN_SHORT</ShortDescription>
 			<Follower>true</Follower>
 		</Row>
 		<Row>
@@ -9434,10 +9428,6 @@
 			<BuildingClassType>BUILDINGCLASS_HUACA</BuildingClassType>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_MAN</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_MAN</BuildingClassType>
-		</Row>
-		<Row>
 			<BeliefType>BELIEF_STUPA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_STUPA</BuildingClassType>
 		</Row>
@@ -9837,71 +9827,35 @@
 		<Row>
 			<BeliefType>BELIEF_RAMADAN</BeliefType>
 			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_RAMADAN</BeliefType>
-			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_RAMADAN</BeliefType>
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_RAMADAN</BeliefType>
-			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_RAMADAN</BeliefType>
-			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_RAMADAN</BeliefType>
-			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
-			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
+			<BeliefType>BELIEF_RAMADAN</BeliefType>
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
+			<BeliefType>BELIEF_RAMADAN</BeliefType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
+			<BeliefType>BELIEF_RAMADAN</BeliefType>
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
+			<BeliefType>BELIEF_RAMADAN</BeliefType>
 			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
+			<BeliefType>BELIEF_RAMADAN</BeliefType>
 			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
@@ -9909,38 +9863,74 @@
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
 			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
+			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
+			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
+			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_CHRISTMAS</BeliefType>
+			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
 		</Row>
 	</Belief_ImprovementYieldChanges>
 

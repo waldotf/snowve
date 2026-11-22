@@ -11652,7 +11652,8 @@
 			<Description>TXT_KEY_TRAIT_IRAN_MAALIM_DESC</Description>
 			<ShortDescription>TXT_KEY_TRAIT_IRAN_MAALIM_SHORT_DESC</ShortDescription>
 		</Row>
-		<!-- Japan (Eisaku Sato). Bunkazai: +3 Food, Production and Gold on Landmarks (Trait_ImprovementYieldChanges); antiquity
+		<!-- Japan (Eisaku Sato). Bunkazai: +1 Food, Production and Gold on Landmarks (Trait_ImprovementYieldChanges), +1 more
+		     of each per era past the Medieval (Trait_ImprovementYieldChangesPerEra); antiquity
 		     sites, hidden ones included, shown in Japan's territory (Trait_ResourceRevealInBorders); the sites are placed
 		     when Japan reaches Education (ArchaeologicalSitesTech), so its Kami no te has something to dig. -->
 		<Row>
@@ -12180,11 +12181,6 @@
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
-			<TraitType>TRAIT_HAN_SILK_ROAD</TraitType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
 	</Trait_RoadConnectedCityYieldChanges>
 
 	<Table name="Trait_YieldFromKillsNearBorders">
@@ -12285,7 +12281,8 @@
 		</Row>
 	</Trait_FreePromotionUnitCombats>
 
-	<!-- Japan (Eisaku Sato). Unique ability Bunkazai: +3 Food, Production and Gold on Landmarks; antiquity sites, hidden ones
+	<!-- Japan (Eisaku Sato). Unique ability Bunkazai: +1 Food, Production and Gold on Landmarks, +1 more of each for every era
+	     of Japan's past the Medieval (2 in the Renaissance ... 6 in the Information Era); antiquity sites, hidden ones
 	     included, revealed in Japan's territory and as it grows (Trait_ResourceRevealInBorders, CvPlot::UpdateResourceRevealInBorders);
 	     the world's sites are placed when Japan reaches Education (Traits.ArchaeologicalSitesTech) if no one has Archaeology yet.
 	     Kami no te replaces the Archaeologist: Education, half the cost, digs with BUILD_KAMI_NO_TE_DIG, which always makes a
@@ -12313,19 +12310,53 @@
 			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
 			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>3</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
 			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>3</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
 			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
+			<Yield>1</Yield>
 		</Row>
 	</Trait_ImprovementYieldChanges>
+
+	<!-- Snowve: Yield more on the improvement for every era of the player's past EraType, on top of
+	     Trait_ImprovementYieldChanges (CvPlayerTraits::GetImprovementYieldChange; the team's improved plots are recounted
+	     when its era changes, CvTeam::SetCurrentEra). -->
+	<Table name="Trait_ImprovementYieldChangesPerEra">
+		<Column name="TraitType" type="text" reference="Traits(Type)"/>
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)"/>
+		<Column name="YieldType" type="text" reference="Yields(Type)"/>
+		<Column name="Yield" type="integer" default="0"/>
+		<Column name="EraType" type="text" reference="Eras(Type)"/>
+	</Table>
+	<Trait_ImprovementYieldChangesPerEra>
+		<Row>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+			<EraType>ERA_MEDIEVAL</EraType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+			<EraType>ERA_MEDIEVAL</EraType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+			<EraType>ERA_MEDIEVAL</EraType>
+		</Row>
+	</Trait_ImprovementYieldChangesPerEra>
 </GameData>

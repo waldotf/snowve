@@ -1200,7 +1200,7 @@ GreatPeopleDirectiveTypes CvPlayerAI::GetDirectiveProphet(CvUnit*)
 	else
 	{
 		// Locked out?
-		if (GC.getGame().GetGameReligions()->GetNumReligionsStillToFound() <= 0)
+		if (GC.getGame().GetGameReligions()->GetNumReligionsStillToFound(GetID()) <= 0)
 		{
 			eDirective = GREAT_PEOPLE_DIRECTIVE_CONSTRUCT_IMPROVEMENT;
 		}

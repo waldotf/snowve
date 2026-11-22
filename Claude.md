@@ -736,7 +736,10 @@ human, so it is unaffected; AI autoplay and autorun skip the check.
 
 A civ drafter in the staging room, always mirrored: the seats are paired and both players of a pair get the same
 civs. Panel left of the lobby (`SnowveDraftPanel` in
-`UI/StagingRoom.xml`, placed by `SnowveDraft_Layout`, flush with the screen edge when there is no room). Lobby option
+`UI/StagingRoom.xml`, placed by `SnowveDraft_Layout`). It fits beside the 960px lobby on any screen 1280px wide and up:
+below 1780px the lobby (`MainGrid`) moves right to make room, and below 1330px the gap and the panel narrow (contents in
+the centered, fixed-width `SnowveDraftBody`); only 1024 and 1152 still overlap. The lobby is re-centered while the panel
+is hidden. Lobby option
 "Civ Drafter" (`GAMEOPTION_SNOWVE_DRAFTER`, GameOptions ID 58, on by default, multiplayer only).
 
 - **Default teams** (`GetDefaultLobbyTeam` in `UI/StagingRoom.lua`, on with or without the drafter): slots 1, 3, 5...
@@ -758,20 +761,32 @@ civs. Panel left of the lobby (`SnowveDraftPanel` in
   strncmp, so none may be a prefix of another.
 - **Pair list:** under a "Draft Results" heading (a warning above it only when the tier is too small or the host's
   draft hasn't arrived), a header per pair (its two players, the local player's in green), then one row per civ: its icon
-  (`IconHookup`, 32px; every civ atlas has that size) and name, with tier and rating on hover. Labels report a few
+  (`IconHookup`, 32px; every civ atlas has that size) and name, with tier and rating on hover. A click opens the civ
+  in the lobby's Civilopedia (`OpenCivilopedia` in `UI/StagingRoom.lua`: the Civilopedia is `DeferLoad`, so it is
+  shown once before `Events.SearchForPediaEntry` has a listener; the search key is the civ's `ShortDescription`, which
+  is how the pedia indexes civs). The Civilopedia hides the staging room; coming back skips the DLC activation and
+  the slot pulldown rebuild (`g_bHiddenForCivilopedia`), and the civ pulldowns share one cached civ list
+  (`g_CivPulldownEntries`, cleared when the DLC may have changed). Labels report a few
   pixels less than they draw, so the rows have a fixed height and the stacks padding.
 - **Civ pulldown:** the local player's picks first, green, under a green "Your Draft Picks", then a plain "Other
   Civilizations" with
   Random and the rest (`PopulateCivPulldown`; headings are disabled entries with civ ID `CIV_PULLDOWN_HEADING`, which
   `CivSelected` ignores). Advisory: any civ can still be picked and readied with. AIs and observers get no picks.
 - Off in hot seat, loaded games and hot joins.
+- **Random mirrors** (with or without the drafter, also in hot seat): when both players of a pair (`GetPairing`)
+  launch with their civ on Random, they play the same civ and leader. The host writes `SNOWVEMIRROR_Pnn` (nn = the
+  second player, value = the first player + 1, else 0) in `LaunchGame` just before `Matchmaking.LaunchMultiplayerGame`
+  (`SnowveDraft_WriteRandomMirrors`); game options travel in the launch info (`CvDllNetInitInfo`), so every client has
+  them. The game rolls each Random itself, before `CvGame::InitPlayers`, whose first step
+  (`ApplySnowveRandomCivMirrors`) gives the second player the first one's civ and leader, before colors and players
+  are set up. New games only (`init2`); loaded games keep their civs.
 - **Tiers and ratings:** `UI/SnowveDraftCivs.lua`, maintained by hand in this repo (no outside tier list is
   followed): one line per playable civ, `Tier` S to D and `Rating` about 1 to 5, sorted by tier then rating.
   `tests/verify_xml.py` (`check_draft_civs`) fails while a playable civ has no line, or a line names no playable civ.
 - **Adding or editing a civ: ask the author for its drafter tier and rating** (or whether they should change)
   before committing, and change its line in `UI/SnowveDraftCivs.lua` in the same commit.
 - **Keep the tiers balanced.** When changing or adding a ranking, shuffle civs between neighbouring tiers so every
-  tier keeps about the same number of civs (22 or 23 each with 113 civs, as of the Japan move). By Tier draws all of
+  tier keeps about the same number of civs (22 or 23 each with 113 civs, as of the Han move). By Tier draws all of
   a lobby's picks from one tier, so a thin tier runs out first ("Tier X has only N civs"). Move the civs closest to
   the border by rating (the lowest of a tier that grew, or the highest of the one below). Propose the whole set of
   moves to the author (civ, old and new tier and rating, resulting tier sizes) and wait for their OK before editing.
@@ -810,6 +825,32 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
 - `StagingRoom.lua`'s `OnUpdate` now runs whenever the screen is shown (`SetUpdate` in ShowHideHandler, not in
   `StartCountdown`), and the countdown part returns early when `g_fCountdownTimer == -1`.
 - Texts `TXT_KEY_SNOWVE_PATCH_*` in `Override/CIV5Units_Mongol.xml`.
+
+## Religion limits and Renouncement (CvReligionClasses.cpp, UI/ReligionOverview.lua)
+
+- **Per-team limit** (`CvGameReligions::GetNumReligionsStillToFound(ePlayer)`, every caller passes the player):
+  `GetMaxReligionsForTeam` = major civs ever alive on the team with `GAMEOPTION_ALLOW_EXTRA_RELIGIONS`, half that
+  rounded up without; `GetNumReligionsFoundedByTeam` counts religions by `CvReligion::m_eOriginalFounder`, so an
+  renounced one still counts for its founder's team. The map size's `MaxActiveReligions` no longer limits founding
+  (only an AI percentage reads it). Lua `Game.GetNumReligionsStillToFound([iPlayer])` defaults to the active player:
+  the base game's TopPanel and Religion Overview call it with no argument; game-state Lua must pass a player.
+- **Pantheons**: `CanCreatePantheon` no longer refuses once a religion is enhanced.
+- **Renouncement**: only with the lobby option Allow Renouncement (`GAMEOPTION_SNOWVE_RENOUNCEMENT`, `GameOptions`
+  ID 60, off by default, listed under Rules): `CanRenounceReligion` checks it, so without it the button stays hidden
+  and `DoRenounceReligion` ignores the message. The Religion Overview's button (a copy of BNW's screen; EUI ships none) sends
+  `Network.SendGiftUnit( -1, -12 )`; `CvGameReligions::DoRenounceReligion` runs on every client. It sets the
+  religion's `m_eFounder` to `NO_PLAYER` (`m_eOriginalFounder` keeps the founder; `CvReligion` save version 5) and
+  erases the player's pantheon record. Founder-only effects stop by themselves (they go through
+  `GetFounderBenefitsReligion` / founder checks); the places that did `GET_PLAYER(m_eFounder)` unguarded are guarded
+  (conversion payouts, spread doubling tech, city-state friendship, Lua `Game.GetFounder`, which returns -1).
+  **Code that reads a religion's founder must handle `NO_PLAYER`.** World Religions and Beliefs list renounced
+  religions from `Game.GetReligionOriginalFounder`. Reset Turn is blocked for the rest of the turn.
+- The player's next pantheon (`FoundPantheon` with `HasRenouncedReligion`) runs `CvCityReligions::AdoptPantheonFully`
+  in each of its cities: the pantheon gets the whole population at 1000 pressure per citizen, like
+  `AdoptReligionFully`, other religions are cleared, and `m_bFoundedHere` records stay at zero so Holy Cities stay
+  Holy Cities. Spread works as usual afterwards (a Holy City adds about 50 pressure a turn, so mostly Missionaries
+  and Prophets turn the cities back).
+- `HasAddedReformationBelief` looks at every religion the player originally founded: one Reformation per player.
 
 ## High Contrast Civ Colors: a per-player display setting (UI/SnowveCivColors.lua, CvGame::SetHighContrastCivColors)
 

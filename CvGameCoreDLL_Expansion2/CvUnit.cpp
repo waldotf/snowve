@@ -7444,7 +7444,7 @@ bool CvUnit::CanFoundReligion(const CvPlot* pPlot) const
 		return false;
 	}
 
-	if(pReligions->GetNumReligionsStillToFound() <= 0)
+	if(pReligions->GetNumReligionsStillToFound(getOwner()) <= 0)
 	{
 		return false;
 	}
@@ -8374,8 +8374,8 @@ int CvUnit::getTradeInfluence(const CvPlot* pPlot) const
 	if (pPlot && canTrade(pPlot))
 	{
 		PlayerTypes eMinor = pPlot->getOwner();
-		CvAssertMsg(eMinor != NO_PLAYER, "Performing a trade mission and not in city state territory. This is bad. Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
-		if (eMinor != NO_PLAYER)
+		// snowve: a mission in a teammate's land (Wealth of Nations) gives no Influence
+		if (eMinor != NO_PLAYER && GET_PLAYER(eMinor).isMinorCiv())
 		{
 			iInf = /*30*/ GC.getMINOR_FRIENDSHIP_FROM_TRADE_MISSION();
 			int iInfTimes100 = iInf * (100 + GetTradeMissionInfluenceModifier() + GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_TRADE_MISSION_INFLUENCE_MODIFIER));
@@ -8406,9 +8406,15 @@ bool CvUnit::canTrade(const CvPlot* pPlot, bool bTestVisible) const
 		if(pPlot->getOwner() == NO_PLAYER)
 			return false;
 
-		// Owned by a non-minor civ
+		// Owned by a non-minor civ: only a teammate's land, with a policy that allows it (snowve: Wealth of Nations)
 		if(!GET_PLAYER(pPlot->getOwner()).isMinorCiv())
-			return false;
+		{
+			if(pPlot->getOwner() == getOwner() || pPlot->getTeam() != getTeam())
+				return false;
+
+			if(GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_TEAMMATE_TRADE_MISSIONS) <= 0)
+				return false;
+		}
 
 		if(GET_TEAM(pPlot->getTeam()).isAtWar(getTeam()))
 		{
@@ -8436,12 +8442,24 @@ bool CvUnit::trade()
 	// Improve relations with the Minor
 	PlayerTypes eMinor = pPlot->getOwner();
 	CvAssertMsg(eMinor != NO_PLAYER, "Performing a trade mission and not in city state territory. This is bad. Please send Jon this with your last 5 autosaves and what changelist # you're playing.");
+	// snowve: or a teammate's land (Wealth of Nations), which has no Influence to change
+	const bool bMinor = GET_PLAYER(eMinor).isMinorCiv();
 	int iFriendship = getTradeInfluence(pPlot);
-	GET_PLAYER(eMinor).GetMinorCivAI()->ChangeFriendshipWithMajor(getOwner(), iFriendship);
+	if(bMinor)
+	{
+		GET_PLAYER(eMinor).GetMinorCivAI()->ChangeFriendshipWithMajor(getOwner(), iFriendship);
+	}
 
 	if(getOwner() == GC.getGame().getActivePlayer())
 	{
-		DLLUI->AddUnitMessage(0, GetIDInfo(), getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_MERCHANT_RESULT", iTradeGold, iFriendship));
+		if(bMinor)
+		{
+			DLLUI->AddUnitMessage(0, GetIDInfo(), getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_MERCHANT_RESULT", iTradeGold, iFriendship));
+		}
+		else
+		{
+			DLLUI->AddUnitMessage(0, GetIDInfo(), getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SNOWVE_MERCHANT_RESULT_TEAMMATE", iTradeGold));
+		}
 	}
 
 	if(pPlot->isActiveVisible(false))

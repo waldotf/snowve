@@ -197,6 +197,7 @@ CvReligionEntry* CvReligionXMLEntries::GetEntry(int index)
 CvReligion::CvReligion()
 	: m_eReligion(NO_RELIGION)
 	, m_eFounder(NO_PLAYER)
+	, m_eOriginalFounder(NO_PLAYER)
 	, m_iHolyCityX(-1)
 	, m_iHolyCityY(-1)
 	, m_iTurnFounded(-1)
@@ -210,6 +211,7 @@ CvReligion::CvReligion()
 CvReligion::CvReligion(ReligionTypes eReligion, PlayerTypes eFounder, CvCity* pHolyCity, bool bPantheon)
 	: m_eReligion(eReligion)
 	, m_eFounder(eFounder)
+	, m_eOriginalFounder(eFounder)
 	, m_bPantheon(bPantheon)
 	, m_bEnhanced(false)
 {
@@ -258,6 +260,16 @@ FDataStream& operator>>(FDataStream& loadFrom, CvReligion& writeTo)
 		loadFrom >> writeTo.m_szCustomName;
 	}
 
+	// snowve: version 5 adds the original founder (Renouncement); before it, nobody had renounced
+	if(uiVersion >= 5)
+	{
+		loadFrom >> writeTo.m_eOriginalFounder;
+	}
+	else
+	{
+		writeTo.m_eOriginalFounder = writeTo.m_eFounder;
+	}
+
 	writeTo.m_Beliefs.Read(loadFrom);
 
 	return loadFrom;
@@ -266,7 +278,7 @@ FDataStream& operator>>(FDataStream& loadFrom, CvReligion& writeTo)
 /// Serialization write
 FDataStream& operator<<(FDataStream& saveTo, const CvReligion& readFrom)
 {
-	uint uiVersion = 4;
+	uint uiVersion = 5;
 	saveTo << uiVersion;
 
 	saveTo << readFrom.m_eReligion;
@@ -277,6 +289,7 @@ FDataStream& operator<<(FDataStream& saveTo, const CvReligion& readFrom)
 	saveTo << readFrom.m_bPantheon;
 	saveTo << readFrom.m_bEnhanced;
 	saveTo << readFrom.m_szCustomName;
+	saveTo << readFrom.m_eOriginalFounder;
 
 	readFrom.m_Beliefs.Write(saveTo);
 
@@ -561,7 +574,7 @@ void CvGameReligions::DoPlayerTurn(CvPlayer& kPlayer)
 	switch (kPlayer.GetFaithPurchaseType())
 	{
 	case FAITH_PURCHASE_SAVE_PROPHET:
-		if (eReligion <= RELIGION_PANTHEON && GetNumReligionsStillToFound() <= 0)
+		if (eReligion <= RELIGION_PANTHEON && GetNumReligionsStillToFound(kPlayer.GetID()) <= 0)
 		{
 			szItemName = GetLocalizedText("TXT_KEY_RO_AUTO_FAITH_PROPHET");
 			bSelectionStillValid = false;
@@ -689,18 +702,8 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanCreatePantheon(PlayerTypes 
 		return FOUNDING_NOT_ENOUGH_FAITH;
 	}
 
-	// Has a religion been enhanced yet (and total number of religions/pantheons is equal to number of religions allowed)?
-	ReligionList::const_iterator it;
-	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
-	{
-		if(it->m_bEnhanced)
-		{
-			if (GetNumPantheonsCreated() >= GC.getMap().getWorldInfo().getMaxActiveReligions())
-			{
-				return FOUNDING_RELIGION_ENHANCED;
-			}
-		}
-	}
+	// snowve: no lockout once a religion is enhanced; a pantheon is always there for the Faith (a player who renounced
+	// its religion picks one again)
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if(pkScriptSystem) 
@@ -847,11 +850,19 @@ void CvGameReligions::FoundPantheon(PlayerTypes ePlayer, BeliefTypes eBelief)
 		LuaSupport::CallHook(pkScriptSystem, "PantheonFounded", args.get(), bResult);
 	}
 
-	// Spread the pantheon into each of their cities
+	// Spread the pantheon into each of their cities. snowve: a player who renounced its religion gets the pantheon as
+	// the only religion of every city it owns, at once (one time: other religions' pressure works again afterwards).
+	const bool bTakeover = HasRenouncedReligion(ePlayer);
 	int iLoop;
 	CvCity* pLoopCity;
 	for(pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 	{
+		if(bTakeover)
+		{
+			pLoopCity->GetCityReligions()->AdoptPantheonFully();
+			continue;
+		}
+
 		// Add enough pressure to make this the likely majority religion
 		pLoopCity->GetCityReligions()->AddReligiousPressure(FOLLOWER_CHANGE_PANTHEON_FOUNDED, newReligion.m_eReligion, GC.getRELIGION_ATHEISM_PRESSURE_PER_POP() * pLoopCity->getPopulation() * 2);
 	}
@@ -1069,7 +1080,7 @@ void CvGameReligions::FoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion
 CvGameReligions::FOUNDING_RESULT CvGameReligions::CanFoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* szCustomName, BeliefTypes eBelief1, BeliefTypes eBelief2, BeliefTypes eBelief3, BeliefTypes eBelief4, CvCity* pkHolyCity)
 {
 	UNREFERENCED_PARAMETER(szCustomName);
-	if(GetNumReligionsStillToFound() <= 0)
+	if(GetNumReligionsStillToFound(ePlayer) <= 0)
 		return FOUNDING_NO_RELIGIONS_AVAILABLE;
 
 	if(ePlayer == NO_PLAYER)
@@ -1692,20 +1703,22 @@ bool CvGameReligions::HasAddedReformationBelief(PlayerTypes ePlayer) const
 {
 	CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
 
-	ReligionTypes eReligion = GetReligionCreatedByPlayer(ePlayer);
-    if (eReligion > RELIGION_PANTHEON)
+	// snowve: any religion ePlayer founded, including one it has since renounced: one Reformation per player
+	ReligionList::const_iterator it;
+	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
 	{
-		const CvReligion* pMyReligion = GetReligion(eReligion, ePlayer);
-		if (pMyReligion)
+		if(it->m_bPantheon || it->m_eOriginalFounder != ePlayer)
 		{
-			for(int iI = 0; iI < pMyReligion->m_Beliefs.GetNumBeliefs(); iI++)
+			continue;
+		}
+
+		for(int iI = 0; iI < it->m_Beliefs.GetNumBeliefs(); iI++)
+		{
+			const BeliefTypes eBelief = it->m_Beliefs.GetBelief(iI);
+			CvBeliefEntry* pEntry = pkBeliefs->GetEntry((int)eBelief);
+			if (pEntry && pEntry->IsReformationBelief())
 			{
-				const BeliefTypes eBelief = pMyReligion->m_Beliefs.GetBelief(iI);
-				CvBeliefEntry* pEntry = pkBeliefs->GetEntry((int)eBelief);
-				if (pEntry && pEntry->IsReformationBelief())
-				{
-					return true;
-				}
+				return true;
 			}
 		}
 	}
@@ -1741,7 +1754,7 @@ bool CvGameReligions::IsEligibleForFounderBenefits(ReligionTypes eReligion, Play
 bool CvGameReligions::IsCityStateFriendOfReligionFounder(ReligionTypes eReligion, PlayerTypes ePlayer)
 {
 	const CvReligion* religion = GetReligion(eReligion, NO_PLAYER);
-	if(religion)
+	if(religion && religion->m_eFounder != NO_PLAYER)	// snowve: a renounced religion has no founder
 	{
 		CvPlayer& kMinor = GET_PLAYER(ePlayer);
 		CvPlayer& kFounder = GET_PLAYER(religion->m_eFounder);
@@ -1838,9 +1851,187 @@ int CvGameReligions::GetNumReligionsEnhanced() const
 }
 
 /// Number of religions that still can be founded on this size map
-int CvGameReligions::GetNumReligionsStillToFound() const
+/// snowve: how many more religions ePlayer's team may found: its limit (GetMaxReligionsForTeam) less the religions its
+/// players founded, renounced ones included. NO_PLAYER: summed over every team. Never below 0.
+int CvGameReligions::GetNumReligionsStillToFound(PlayerTypes ePlayer) const
 {
-	return (GC.getMap().getWorldInfo().getMaxActiveReligions() - GetNumReligionsFounded());
+	if(ePlayer != NO_PLAYER)
+	{
+		if(ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS)
+		{
+			return 0;
+		}
+
+		const TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
+		return std::max(0, GetMaxReligionsForTeam(eTeam) - GetNumReligionsFoundedByTeam(eTeam));
+	}
+
+	int iTotal = 0;
+	for(int iTeam = 0; iTeam < MAX_MAJOR_CIVS; iTeam++)
+	{
+		iTotal += std::max(0, GetMaxReligionsForTeam((TeamTypes)iTeam) - GetNumReligionsFoundedByTeam((TeamTypes)iTeam));
+	}
+
+	return iTotal;
+}
+
+/// snowve: religions a team may found, whoever on it founds them: one per major civ on the team (ever alive) with
+/// All Players Can Found Religions (GAMEOPTION_ALLOW_EXTRA_RELIGIONS), half that, rounded up, without it. This
+/// replaces the map size's MaxActiveReligions.
+int CvGameReligions::GetMaxReligionsForTeam(TeamTypes eTeam) const
+{
+	int iPlayers = 0;
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if(kLoopPlayer.isEverAlive() && kLoopPlayer.getTeam() == eTeam)
+		{
+			iPlayers++;
+		}
+	}
+
+	if(!GC.getGame().isOption("GAMEOPTION_ALLOW_EXTRA_RELIGIONS"))
+	{
+		iPlayers = (iPlayers + 1) / 2;
+	}
+
+	return iPlayers;
+}
+
+/// snowve: religions (not pantheons) founded by players of eTeam, counting renounced ones for whoever founded them
+int CvGameReligions::GetNumReligionsFoundedByTeam(TeamTypes eTeam) const
+{
+	int iCount = 0;
+	ReligionList::const_iterator it;
+	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
+	{
+		const PlayerTypes eFounder = it->m_eOriginalFounder;
+		if(!it->m_bPantheon && eFounder >= 0 && eFounder < MAX_PLAYERS && GET_PLAYER(eFounder).getTeam() == eTeam)
+		{
+			iCount++;
+		}
+	}
+
+	return iCount;
+}
+
+/// snowve: who founded eReligion, even if the founder has since renounced it. NO_PLAYER if it isn't founded.
+PlayerTypes CvGameReligions::GetOriginalFounder(ReligionTypes eReligion) const
+{
+	if(eReligion <= RELIGION_PANTHEON)
+	{
+		return NO_PLAYER;
+	}
+
+	const CvReligion* pReligion = GetReligion(eReligion, NO_PLAYER);
+	return pReligion ? pReligion->m_eOriginalFounder : NO_PLAYER;
+}
+
+/// snowve: Renouncement needs the lobby option Allow Renouncement and a religion of one's own
+bool CvGameReligions::CanRenounceReligion(PlayerTypes ePlayer) const
+{
+	if(!GC.getGame().isOption("GAMEOPTION_SNOWVE_RENOUNCEMENT"))
+	{
+		return false;
+	}
+
+	if(ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS)
+	{
+		return false;
+	}
+
+	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	if(!kPlayer.isAlive() || kPlayer.isMinorCiv() || kPlayer.isBarbarian())
+	{
+		return false;
+	}
+
+	return GetReligionCreatedByPlayer(ePlayer) > RELIGION_PANTHEON;
+}
+
+/// snowve: ePlayer gives up its religion (net message -12, sent from the Religion Overview). The religion keeps
+/// spreading, its Holy City and its follower and enhancer beliefs, but has no founder: nobody gets its founder
+/// beliefs (they go through GetFounderBenefitsReligion) and nobody can enhance it. ePlayer's pantheon record goes
+/// too, so it can pick a pantheon again for the usual Faith (FoundPantheon then takes over its cities), and found
+/// another religion if its team is under its limit, which still counts this one. A Reformation stays on this
+/// religion, and ePlayer can't add another (HasAddedReformationBelief). Prophet costs carry on. Not undoable.
+void CvGameReligions::DoRenounceReligion(PlayerTypes ePlayer)
+{
+	if(!CanRenounceReligion(ePlayer))
+	{
+		return;
+	}
+
+	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	const ReligionTypes eReligion = GetReligionCreatedByPlayer(ePlayer);
+	CvString szReligionName;
+
+	ReligionList::iterator it;
+	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
+	{
+		if(!it->m_bPantheon && it->m_eReligion == eReligion)
+		{
+			szReligionName = it->GetName();
+			it->m_eFounder = NO_PLAYER;
+			break;
+		}
+	}
+
+	// The pantheon's belief has been part of the religion since it was founded, so it stays taken
+	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
+	{
+		if(it->m_bPantheon && it->m_eFounder == ePlayer)
+		{
+			m_CurrentReligions.erase(it);
+			break;
+		}
+	}
+
+	kPlayer.RecordTurnResetReligiousAction();	// Reset Turn can't undo it
+
+	// Yields from beliefs: every city following the religion, and ePlayer's cities following its old pantheon
+	for(int iPlayerLoop = 0; iPlayerLoop < MAX_CIV_PLAYERS; iPlayerLoop++)
+	{
+		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayerLoop);
+		if(!kLoopPlayer.isAlive())
+		{
+			continue;
+		}
+
+		int iLoop;
+		for(CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
+		{
+			const ReligionTypes eMajority = pLoopCity->GetCityReligions()->GetReligiousMajority();
+			if(eMajority == eReligion || (eMajority == RELIGION_PANTHEON && iPlayerLoop == ePlayer))
+			{
+				pLoopCity->UpdateReligion(eMajority);
+			}
+		}
+
+		kLoopPlayer.UpdateReligion();
+	}
+
+	Localization::String strMessage = Localization::Lookup("TXT_KEY_SNOWVE_RELIGION_RENOUNCED");
+	strMessage << kPlayer.getCivilizationShortDescriptionKey() << szReligionName;
+	DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), strMessage.toUTF8());
+
+	DLLUI->setDirty(GameData_DIRTY_BIT, true);
+	DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
+}
+
+/// snowve: has ePlayer renounced a religion it founded? (Its next pantheon then takes over its cities.)
+bool CvGameReligions::HasRenouncedReligion(PlayerTypes ePlayer) const
+{
+	ReligionList::const_iterator it;
+	for(it = m_CurrentReligions.begin(); it != m_CurrentReligions.end(); it++)
+	{
+		if(!it->m_bPantheon && it->m_eOriginalFounder == ePlayer && it->m_eFounder != ePlayer)
+		{
+			return true;
+		}
+	}
+
+	return false;
 }
 
 /// List of beliefs that can be adopted by religion founders
@@ -2048,7 +2239,7 @@ int CvGameReligions::GetAdjacentCityReligiousPressure (ReligionTypes eReligion, 
 		if(iStrengthMod > 0)
 		{
 			TechTypes eDoublingTech = pReligion->m_Beliefs.GetSpreadModifierDoublingTech();
-			if(eDoublingTech != NO_TECH)
+			if(eDoublingTech != NO_TECH && pReligion->m_eFounder != NO_PLAYER)	// snowve: no founder, no doubling
 			{
 				CvPlayer& kPlayer = GET_PLAYER(pReligion->m_eFounder);
 				if(GET_TEAM(kPlayer.getTeam()).GetTeamTechs()->HasTech(eDoublingTech))
@@ -2160,8 +2351,10 @@ int CvGameReligions::GetBeliefYieldForKill(YieldTypes eYield, int iX, int iY, Pl
 			// Find distance to this city
 			int iDistance = plotDistance(iX, iY, pLoopCity->getX(), pLoopCity->getY());
 
-			// Do we have a yield from this?
-			iMultiplier = GetReligion(eReligion, eWinningPlayer)->m_Beliefs.GetFaithFromKills(iDistance);
+			// Do we have a yield from this? snowve: a city can follow its owner's pantheon while the owner has none on
+			// record, between renouncing its religion and picking a pantheon again (DoRenounceReligion)
+			const CvReligion* pCityReligion = GetReligion(eReligion, eWinningPlayer);
+			iMultiplier = pCityReligion ? pCityReligion->m_Beliefs.GetFaithFromKills(iDistance) : 0;
 			if(iMultiplier > 0)
 			{
 				// Just looking for one city providing this
@@ -2258,7 +2451,7 @@ bool CvGameReligions::CheckSpawnGreatProphet(CvPlayer& kPlayer)
 	}
 
 	// If player hasn't founded a religion yet, drop out of this if all religions have been founded
-	else if(GetNumReligionsStillToFound() <= 0)
+	else if(GetNumReligionsStillToFound(kPlayer.GetID()) <= 0)
 	{
 		return false;
 	}
@@ -3693,6 +3886,48 @@ void CvCityReligions::AdoptReligionFully(ReligionTypes eReligion)
 	m_pCity->UpdateReligion(eReligion);
 }
 
+/// snowve: the owner renounced its religion and picked a pantheon again (CvGameReligions::FoundPantheon): the
+/// pantheon becomes the city's only religion, as AdoptReligionFully does. Every other religion's followers and
+/// pressure go. A "founded here" record stays, at nothing, so a Holy City stays one; its pressure works again from
+/// the next spread, like every other religion's.
+void CvCityReligions::AdoptPantheonFully()
+{
+	const ReligionTypes eOldMajority = GetReligiousMajority();
+
+	ReligionInCityList kHolyCityRecords;
+	ReligionInCityList::iterator it;
+	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
+	{
+		if(it->m_bFoundedHere)
+		{
+			kHolyCityRecords.push_back(CvReligionInCity(it->m_eReligion, true, 0, 0));
+		}
+	}
+
+	m_ReligionStatus.clear();
+	for(it = kHolyCityRecords.begin(); it != kHolyCityRecords.end(); ++it)
+	{
+		m_ReligionStatus.push_back(*it);
+	}
+
+	// One atheist and the whole population on the pantheon, as AdoptReligionFully
+	m_ReligionStatus.push_back(CvReligionInCity(NO_RELIGION, false, 1, GC.getRELIGION_ATHEISM_PRESSURE_PER_POP()));
+	const int iPopulation = m_pCity->getPopulation();
+	m_ReligionStatus.push_back(CvReligionInCity(RELIGION_PANTHEON, false, iPopulation, iPopulation * GC.getRELIGION_ATHEISM_PRESSURE_PER_POP()));
+
+	const ReligionTypes eMajority = GetReligiousMajority();
+	if(eMajority != eOldMajority)
+	{
+		CityConvertsReligion(eMajority, eOldMajority, m_pCity->getOwner());
+	}
+	else
+	{
+		m_pCity->UpdateReligion(eMajority);
+	}
+	m_pCity->SetCityInfoDirtyForActiveTeam();
+	LogFollowersChange(FOLLOWER_CHANGE_PANTHEON_FOUNDED);
+}
+
 /// Remove presence of old owner's pantheon (used when a city is conquered)
 void CvCityReligions::RemoveFormerPantheon()
 {
@@ -4015,16 +4250,22 @@ void CvCityReligions::CityConvertsReligion(ReligionTypes eMajority, ReligionType
 	if(eOldMajority > RELIGION_PANTHEON)
 	{
 		const CvReligion* pOldReligion = pReligions->GetReligion(eOldMajority, NO_PLAYER);
-		GET_PLAYER(pOldReligion->m_eFounder).UpdateReligion();
+		if(pOldReligion && pOldReligion->m_eFounder != NO_PLAYER)	// snowve: a renounced religion has no founder
+		{
+			GET_PLAYER(pOldReligion->m_eFounder).UpdateReligion();
+		}
 	}
 
 	if(eMajority > RELIGION_PANTHEON)
 	{
 		const CvReligion* pNewReligion = pReligions->GetReligion(eMajority, NO_PLAYER);
-		GET_PLAYER(pNewReligion->m_eFounder).UpdateReligion();
+		if(pNewReligion && pNewReligion->m_eFounder != NO_PLAYER)	// snowve: a renounced religion has no founder
+		{
+			GET_PLAYER(pNewReligion->m_eFounder).UpdateReligion();
+		}
 
-		// Pay adoption bonuses (if any)
-		if(!m_bHasPaidAdoptionBonus)
+		// Pay adoption bonuses (if any): a founder belief, so none without a founder
+		if(!m_bHasPaidAdoptionBonus && pNewReligion && pNewReligion->m_eFounder != NO_PLAYER)
 		{
 			int iGoldBonus = pNewReligion->m_Beliefs.GetGoldWhenCityAdopts();
 			iGoldBonus *= GC.getGame().getGameSpeedInfo().getTrainPercent();;
@@ -5198,7 +5439,7 @@ void CvReligionAI::DoFaithPurchases()
 	if(pMyReligion == NULL || !pMyReligion->m_bEnhanced)
 	{
 		// Unless all religions gone and we didn't start one
-		if(pMyReligion == NULL && pReligions->GetNumReligionsStillToFound() <= 0)
+		if(pMyReligion == NULL && pReligions->GetNumReligionsStillToFound(m_pPlayer->GetID()) <= 0)
 		{
 			// Fill our cities with any Faith buildings possible
 			if(!BuyAnyAvailableFaithBuilding())

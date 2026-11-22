@@ -8,11 +8,20 @@ Effects are the in-game belief texts; Faith costs are on Quick speed, as the gam
 ---
 
 ## Table of Contents
+- [Religion Rules](#religion-rules)
 - [Pantheon Beliefs](#pantheon-beliefs)
 - [Follower Beliefs](#follower-beliefs)
 - [Founder Beliefs](#founder-beliefs)
 - [Enhancer Beliefs](#enhancer-beliefs)
 - [Reformation Beliefs](#reformation-beliefs)
+
+---
+
+## Religion Rules
+
+- **Religions per team**: a team can found one religion per player on it with All Players Can Found Religions, or half that (rounded up) without it, whoever on the team founds them. Renounced religions still count for the team that founded them. This replaces the map size's limit.
+- **Pantheons**: always available once you have the Faith, even after religions have been enhanced.
+- **Renouncement** (game option Allow Renouncement, off by default; Religion Overview, Your Religion: Renounce Religion): give up the religion you founded. It keeps spreading, its Holy City and its follower and enhancer beliefs, but has no founder: you lose its founder beliefs and nobody can enhance it. You also lose your pantheon, and can pick a new one, which becomes the religion of all your cities at once (other religions spread back as usual afterwards). With another Great Prophet you can found a new religion if your team is under its limit; Great Prophet costs carry on. A Reformation belief stays on the renounced religion, and you can't add another. Can't be undone.
 
 ---
 
@@ -166,10 +175,6 @@ These beliefs allow the construction of special <img alt="Faith" src="https://ra
 #### **Synagogues**
 - **<img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith Cost**: 130
 - **Effects**: +2 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness, +10% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production when constructing Buildings
-
-#### **Mandirs**
-- **<img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith Cost**: 250
-- **Effects**: +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" />, <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" />, <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" />, and +1 of each of those yields from each Luxury Resource
 
 #### **Viharas**
 - **<img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith Cost**: 130
@@ -325,10 +330,10 @@ Enhancer beliefs strengthen your religion's ability to spread and compete with o
 - **Effect**: +10 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +16 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from the Grand Temple
 
 #### **Christmas**
-- **Effect**: +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Great Person tile improvements except Citadels and Farmer's Markets
+- **Effect**: +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from Great Person tile improvements except Citadels and Farmer's Markets
 
 #### **Ramadan**
-- **Effect**: +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +2 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith, and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Great Person tile improvements except Citadels and Farmer's Markets
+- **Effect**: +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Great Person tile improvements except Citadels and Farmer's Markets
 
 #### **Jizya**
 - **Effect**: +4 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> food from Palace, +5 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from the Ironworks, +5 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from the National Epic, +5 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from the National College, +5 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith from the Grand Temple, +5 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from East India Company

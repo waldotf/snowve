@@ -165,6 +165,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iHappinessPerImprovedSeaLuxury(0),
 	m_iHappinessPerNationalWonder(0),
 	m_iNationalWonderUnitProductionModifier(0),
+	m_iTeammateTradeMissions(0),
 	m_eGreatGeneralFreeUnitClass(NO_UNITCLASS),
 
 	m_iProductionFromGarrison(0), // NQMP GJS - Military Caste
@@ -437,6 +438,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iHappinessPerImprovedSeaLuxury = kResults.GetInt("HappinessPerImprovedSeaLuxury");
 	m_iHappinessPerNationalWonder = kResults.GetInt("HappinessPerNationalWonder");
 	m_iNationalWonderUnitProductionModifier = kResults.GetInt("NationalWonderUnitProductionModifier");
+	m_iTeammateTradeMissions = kResults.GetInt("TeammateTradeMissions");
 
 	m_iProductionFromGarrison = kResults.GetInt("ProductionFromGarrison"); // NQMP GJS - Military Caste
 	m_bGoldenAgeCultureBonusDisabled = kResults.GetBool("GoldenAgeCultureBonusDisabled");
@@ -1562,6 +1564,12 @@ int CvPolicyEntry::GetHappinessPerNationalWonder() const
 int CvPolicyEntry::GetNationalWonderUnitProductionModifier() const
 {
 	return m_iNationalWonderUnitProductionModifier;
+}
+
+/// Great Merchants can do Trade Missions in a teammate's territory when above 0 (Wealth of Nations)
+int CvPolicyEntry::GetTeammateTradeMissions() const
+{
+	return m_iTeammateTradeMissions;
 }
 
 /// Unit class handed out free in the capital whenever a Great General is born (Fascist Art)
@@ -2860,6 +2868,9 @@ int CvPlayerPolicies::GetNumericModifier(PolicyModifierType eType)
 				break;
 			case POLICYMOD_NATIONAL_WONDER_UNIT_PRODUCTION_MODIFIER:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetNationalWonderUnitProductionModifier();
+				break;
+			case POLICYMOD_TEAMMATE_TRADE_MISSIONS:
+				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetTeammateTradeMissions();
 				break;
 			// snowve end
 			// NQMP GJS - Military Caste begin
