@@ -10638,5 +10638,29 @@
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_COCONUT</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_COCONUT</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
 	</Belief_ResourceYieldChanges>
 </GameData>
