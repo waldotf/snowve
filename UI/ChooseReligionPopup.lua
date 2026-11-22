@@ -518,7 +518,7 @@ function RefreshReligions()
 		end
 	end
 	
-	-- Snowve: a religion whose founder abolished ownership is still taken (CvGameReligions::CanFoundReligion)
+	-- Snowve: a religion its founder renounced is still taken (CvGameReligions::CanFoundReligion)
 	for row in GameInfo.Religions("Type <> 'RELIGION_PANTHEON'") do
 		local iOriginalFounder = Game.GetReligionOriginalFounder(row.ID);
 		if (iOriginalFounder >= 0 and takenReligions[row.ID] == nil) then

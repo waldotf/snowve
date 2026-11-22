@@ -346,7 +346,7 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 	Method(GetBeliefsInReligion);
 	Method(GetNumReligionsStillToFound);
 	Method(GetReligionOriginalFounder);
-	Method(CanAbolishReligion);
+	Method(CanRenounceReligion);
 	Method(GetNumReligionsFounded);
 	Method(GetHolyCityForReligion);
 	Method(GetReligionName);
@@ -2465,7 +2465,7 @@ int CvLuaGame::lGetNumReligionsStillToFound(lua_State* L)
 }
 //------------------------------------------------------------------------------
 //PlayerTypes GetReligionOriginalFounder(ReligionTypes eReligion); snowve: who founded it, -1 if not founded.
-//With Game.GetFounder(eReligion, -1) == -1 the founder has abolished ownership.
+//With Game.GetFounder(eReligion, -1) == -1 the founder has renounced it.
 int CvLuaGame::lGetReligionOriginalFounder(lua_State* L)
 {
 	const ReligionTypes eReligion = static_cast<ReligionTypes>(luaL_checkint(L, 1));
@@ -2473,11 +2473,11 @@ int CvLuaGame::lGetReligionOriginalFounder(lua_State* L)
 	return 1;
 }
 //------------------------------------------------------------------------------
-//bool CanAbolishReligion(PlayerTypes ePlayer); snowve: Abolish Ownership on the Religion Overview
-int CvLuaGame::lCanAbolishReligion(lua_State* L)
+//bool CanRenounceReligion(PlayerTypes ePlayer); snowve: Renouncement on the Religion Overview
+int CvLuaGame::lCanRenounceReligion(lua_State* L)
 {
 	const PlayerTypes ePlayer = static_cast<PlayerTypes>(luaL_checkint(L, 1));
-	lua_pushboolean(L, GC.getGame().GetGameReligions()->CanAbolishReligion(ePlayer));
+	lua_pushboolean(L, GC.getGame().GetGameReligions()->CanRenounceReligion(ePlayer));
 	return 1;
 }
 //------------------------------------------------------------------------------
@@ -2600,7 +2600,7 @@ int CvLuaGame::lGetFounder(lua_State* L)
 
 	const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eReligion, ePlayer);
 
-	// snowve: -1 for a religion that isn't founded (was a crash) or whose founder abolished ownership
+	// snowve: -1 for a religion that isn't founded (was a crash) or whose founder renounced it
 	lua_pushinteger(L, pReligion ? (int)pReligion->m_eFounder : (int)NO_PLAYER);
 	return 1;
 }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Snowve: a copy of BNW's Assets/DLC/Expansion2/UI/InGame/Popups/ReligionOverview.xml with Abolish Ownership
-     (AbolishReligionButton on Your Religion, the AbolishConfirm popup at the end); see ReligionOverview.lua. -->
+<!-- Snowve: a copy of BNW's Assets/DLC/Expansion2/UI/InGame/Popups/ReligionOverview.xml with Renouncement
+     (RenounceReligionButton on Your Religion, the RenounceConfirm popup at the end); see ReligionOverview.lua. -->
 <Context ColorSet="Beige_Black_Alpha" Font="TwCenMT16" FontStyle="Shadow">
 
   <Instance Name="YourReligiousBeliefInstance">
@@ -203,9 +203,9 @@
               <Label Anchor="L,C" String="TXT_KEY_RO_AUTO_FAITH_PURCHASE" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
               <PullDown Anchor="L,C" Style="GenericPullDown" ScrollThreshold="75" Size="300,27" AutoSizePopUp="1" SpaceForScroll="1" ID="AutomaticPurchasePD" />
             </Stack>
-            <!-- Snowve: Abolish Ownership -->
-            <GridButton Anchor="R,T" Offset="20,0" Size="260,32" Style="SmallButton" ToolTip="TXT_KEY_SNOWVE_ABOLISH_RELIGION_HELP" Hidden="1" ID="AbolishReligionButton">
-              <Label Anchor="C,C" String="TXT_KEY_SNOWVE_ABOLISH_RELIGION" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+            <!-- Snowve: Renouncement -->
+            <GridButton Anchor="R,T" Offset="20,0" Size="260,32" Style="SmallButton" ToolTip="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_HELP" Hidden="1" ID="RenounceReligionButton">
+              <Label Anchor="C,C" String="TXT_KEY_SNOWVE_RENOUNCE_RELIGION" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
             </GridButton>
 
           </Box>
@@ -320,17 +320,17 @@
     </Box>
   </Grid>
 
-  <!-- Snowve: Abolish Ownership confirmation, over the whole screen -->
-  <Box ID="AbolishConfirm" Size="F,F" Color="0,0,0,120" ConsumeMouse="1" Hidden="1">
+  <!-- Snowve: Renouncement confirmation, over the whole screen -->
+  <Box ID="RenounceConfirm" Size="F,F" Color="0,0,0,120" ConsumeMouse="1" Hidden="1">
     <Grid Anchor="C,C" Size="560,300" Style="Grid9DetailSix140" Padding="30,30" ConsumeMouse="1">
-      <Label Anchor="C,T" Offset="0,26" Font="TwCenMT24" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_SNOWVE_ABOLISH_RELIGION_TITLE" />
-      <Label ID="AbolishConfirmText" Anchor="C,T" Offset="0,66" WrapWidth="480" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" />
+      <Label Anchor="C,T" Offset="0,26" Font="TwCenMT24" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_TITLE" />
+      <Label ID="RenounceConfirmText" Anchor="C,T" Offset="0,66" WrapWidth="480" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" />
       <Stack Anchor="C,B" Offset="0,30" StackGrowth="Right" Padding="20">
-        <GridButton ID="AbolishYes" Anchor="C,T" Size="180,32" Style="SmallButton">
-          <Label Anchor="C,C" String="TXT_KEY_SNOWVE_ABOLISH_RELIGION_YES" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+        <GridButton ID="RenounceYes" Anchor="C,T" Size="180,32" Style="SmallButton">
+          <Label Anchor="C,C" String="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_YES" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
         </GridButton>
-        <GridButton ID="AbolishNo" Anchor="C,T" Size="180,32" Style="SmallButton">
-          <Label Anchor="C,C" String="TXT_KEY_SNOWVE_ABOLISH_RELIGION_NO" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+        <GridButton ID="RenounceNo" Anchor="C,T" Size="180,32" Style="SmallButton">
+          <Label Anchor="C,C" String="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_NO" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
         </GridButton>
       </Stack>
     </Grid>

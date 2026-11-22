@@ -42,26 +42,26 @@
 	<Row Tag="TXT_KEY_SNOWVE_MERCHANT_RESULT_TEAMMATE">
 		<Text>You have gained {1_Num} [ICON_GOLD] Gold from the Trade Mission!</Text>
 	</Row>
-	<!-- Abolish Ownership (UI/ReligionOverview.lua, CvGameReligions::DoAbolishReligion) -->
-	<Row Tag="TXT_KEY_SNOWVE_RELIGION_ABOLISHED">
-		<Text>{1_CivName} {1: plural 1?has; 2?have;} abolished ownership of {@2_ReligionName}. It keeps spreading, with no founder.</Text>
+	<!-- Renouncement (UI/ReligionOverview.lua, CvGameReligions::DoRenounceReligion) -->
+	<Row Tag="TXT_KEY_SNOWVE_RELIGION_RENOUNCED">
+		<Text>{1_CivName} {1: plural 1?has; 2?have;} renounced {@2_ReligionName}. It keeps spreading, with no founder.</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_ABOLISH_RELIGION">
-		<Text>Abolish Ownership</Text>
+	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION">
+		<Text>Renounce Religion</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_ABOLISH_RELIGION_HELP">
+	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_HELP">
 		<Text>Give up your religion. It keeps spreading with its follower beliefs, but you lose its founder beliefs. You can then pick a pantheon again, which takes over all your cities, and found another religion if your team has any left.</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_ABOLISH_RELIGION_TITLE">
-		<Text>Abolish Ownership</Text>
+	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_TITLE">
+		<Text>Renouncement</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_ABOLISH_RELIGION_CONFIRM">
-		<Text>Abolish ownership of {@1_ReligionName}?[NEWLINE][NEWLINE]You lose its founder beliefs and your pantheon. {@1_ReligionName} keeps spreading with its follower beliefs, and keeps your Reformation belief; you can never add another.[NEWLINE][NEWLINE]You can pick a new pantheon, which becomes the religion of all your cities at once. A new religion counts against your team's limit, and this one still does. This can't be undone, and Reset Turn is off for the rest of the turn.</Text>
+	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_CONFIRM">
+		<Text>Renounce {@1_ReligionName}?[NEWLINE][NEWLINE]You lose its founder beliefs and your pantheon. {@1_ReligionName} keeps spreading with its follower beliefs, and keeps your Reformation belief; you can never add another.[NEWLINE][NEWLINE]You can pick a new pantheon, which becomes the religion of all your cities at once. A new religion counts against your team's limit, and this one still does. This can't be undone, and Reset Turn is off for the rest of the turn.</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_ABOLISH_RELIGION_YES">
-		<Text>Abolish</Text>
+	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_YES">
+		<Text>Renounce</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SNOWVE_ABOLISH_RELIGION_NO">
+	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_NO">
 		<Text>Cancel</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RO_NO_FOUNDER">

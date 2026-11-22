@@ -2,9 +2,9 @@
 -- Religion Overview Popup
 -------------------------------------------------
 -- Snowve: a copy of BNW's Assets/DLC/Expansion2/UI/InGame/Popups/ReligionOverview.lua (EUI ships none), with:
---   - Abolish Ownership on Your Religion: a confirmation, then Network.SendGiftUnit( -1, -12 ), which runs
---     CvGameReligions::DoAbolishReligion on every client;
---   - religions whose founder abolished ownership listed on World Religions and Beliefs, with no founder.
+--   - Renouncement on Your Religion: a confirmation, then Network.SendGiftUnit( -1, -12 ), which runs
+--     CvGameReligions::DoRenounceReligion on every client;
+--   - religions their founder renounced, listed on World Religions and Beliefs, with no founder.
 -- Lines changed are marked "Snowve". Re-copy the BNW file and redo them if it ever changes.
 include( "IconSupport" );
 include( "InstanceManager" );
@@ -184,9 +184,9 @@ function InputHandler( uiMsg, wParam, lParam )
     ----------------------------------------------------------------        
     if(uiMsg == KeyEvents.KeyDown) then
         if (wParam == Keys.VK_ESCAPE) then
-			-- Snowve: Esc answers No to the Abolish Ownership confirmation first
-			if (not Controls.AbolishConfirm:IsHidden()) then
-				Controls.AbolishConfirm:SetHide(true);
+			-- Snowve: Esc answers No to the Renouncement confirmation first
+			if (not Controls.RenounceConfirm:IsHidden()) then
+				Controls.RenounceConfirm:SetHide(true);
 				return true;
 			end
 			OnClose();
@@ -203,7 +203,7 @@ ContextPtr:SetInputHandler( InputHandler );
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
 function OnClose()
-	Controls.AbolishConfirm:SetHide(true);	-- Snowve
+	Controls.RenounceConfirm:SetHide(true);	-- Snowve
 	UIManager:DequeuePopup(ContextPtr);
 end
 Controls.CloseButton:RegisterCallback(Mouse.eLClick, OnClose);
@@ -437,45 +437,45 @@ function RefreshYourReligion()
 		SetCurrentSelection(v1, v2);
 	end);
 
-	-- Snowve: Abolish Ownership, only with a religion of your own
-	Controls.AbolishReligionButton:SetHide(not Game.CanAbolishReligion(Game.GetActivePlayer()));
+	-- Snowve: Renouncement, only with a religion of your own
+	Controls.RenounceReligionButton:SetHide(not Game.CanRenounceReligion(Game.GetActivePlayer()));
 end
 
 g_Tabs["YourReligion"].RefreshContent = RefreshYourReligion;
 
 -------------------------------------------------------------------------------
--- Snowve: Abolish Ownership. The religion keeps spreading with its follower beliefs but has no founder; you lose
+-- Snowve: Renouncement. The religion keeps spreading with its follower beliefs but has no founder; you lose
 -- its founder beliefs, can pick a pantheon again (it takes over your cities), and can found another religion if
--- your team is still under its religion limit. Applied in CvGameReligions::DoAbolishReligion.
+-- your team is still under its religion limit. Applied in CvGameReligions::DoRenounceReligion.
 -------------------------------------------------------------------------------
-local g_bAbolishSent = false;
+local g_bRenounceSent = false;
 
-function OnAbolishReligionClicked()
+function OnRenounceReligionClicked()
 	local iPlayer = Game.GetActivePlayer();
-	if (not Game.CanAbolishReligion(iPlayer)) then
+	if (not Game.CanRenounceReligion(iPlayer)) then
 		return;
 	end
 	local eReligion = Players[iPlayer]:GetReligionCreatedByPlayer();
-	Controls.AbolishConfirmText:LocalizeAndSetText("TXT_KEY_SNOWVE_ABOLISH_RELIGION_CONFIRM", Game.GetReligionName(eReligion));
-	Controls.AbolishConfirm:SetHide(false);
+	Controls.RenounceConfirmText:LocalizeAndSetText("TXT_KEY_SNOWVE_RENOUNCE_RELIGION_CONFIRM", Game.GetReligionName(eReligion));
+	Controls.RenounceConfirm:SetHide(false);
 end
-Controls.AbolishReligionButton:RegisterCallback(Mouse.eLClick, OnAbolishReligionClicked);
+Controls.RenounceReligionButton:RegisterCallback(Mouse.eLClick, OnRenounceReligionClicked);
 
-Controls.AbolishYes:RegisterCallback(Mouse.eLClick, function()
-	Controls.AbolishConfirm:SetHide(true);
-	if (Game.CanAbolishReligion(Game.GetActivePlayer())) then
-		g_bAbolishSent = true;
+Controls.RenounceYes:RegisterCallback(Mouse.eLClick, function()
+	Controls.RenounceConfirm:SetHide(true);
+	if (Game.CanRenounceReligion(Game.GetActivePlayer())) then
+		g_bRenounceSent = true;
 		Network.SendGiftUnit(-1, -12);
 	end
 end);
-Controls.AbolishNo:RegisterCallback(Mouse.eLClick, function()
-	Controls.AbolishConfirm:SetHide(true);
+Controls.RenounceNo:RegisterCallback(Mouse.eLClick, function()
+	Controls.RenounceConfirm:SetHide(true);
 end);
 
 -- Redraw once the abolition has come back through the network (GameData is dirtied then)
 Events.SerialEventGameDataDirty.Add(function()
-	if (g_bAbolishSent and not Game.CanAbolishReligion(Game.GetActivePlayer())) then
-		g_bAbolishSent = false;
+	if (g_bRenounceSent and not Game.CanRenounceReligion(Game.GetActivePlayer())) then
+		g_bRenounceSent = false;
 		if (not ContextPtr:IsHidden()) then
 			TabSelect(g_CurrentTab);
 		end
@@ -523,7 +523,7 @@ function RefreshWorldReligions()
 		end
 	end
 	
-	-- Snowve: religions whose founder abolished ownership, with no founder
+	-- Snowve: religions their founder renounced, with no founder
 	for row in GameInfo.Religions() do
 		local iOriginalFounder = Game.GetReligionOriginalFounder(row.ID);
 		if (iOriginalFounder >= 0 and Game.GetFounder(row.ID, -1) == -1) then
@@ -633,7 +633,7 @@ function RefreshBeliefs()
 		end
 	end
 	
-	-- Snowve: beliefs of religions whose founder abolished ownership
+	-- Snowve: beliefs of religions their founder renounced
 	for row in GameInfo.Religions() do
 		local iOriginalFounder = Game.GetReligionOriginalFounder(row.ID);
 		if (iOriginalFounder >= 0 and Game.GetFounder(row.ID, -1) == -1) then

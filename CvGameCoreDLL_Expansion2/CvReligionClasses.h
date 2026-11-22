@@ -82,7 +82,7 @@ public:
 	// Public data
 	ReligionTypes m_eReligion;
 	PlayerTypes m_eFounder;
-	// snowve: who founded it, kept when the founder abolishes ownership (m_eFounder is then NO_PLAYER). Counts the
+	// snowve: who founded it, kept when the founder renounces it (m_eFounder is then NO_PLAYER). Counts the
 	// religion toward that player's team (GetNumReligionsFoundedByTeam) and its Reformation toward that player.
 	PlayerTypes m_eOriginalFounder;
 	int m_iHolyCityX;
@@ -216,10 +216,10 @@ public:
 	int GetMaxReligionsForTeam(TeamTypes eTeam) const;
 	int GetNumReligionsFoundedByTeam(TeamTypes eTeam) const;
 	PlayerTypes GetOriginalFounder(ReligionTypes eReligion) const;
-	// snowve: Abolish Ownership (the Religion Overview; net message -12, CvDllNetMessageHandler::ResponseGiftUnit)
-	bool CanAbolishReligion(PlayerTypes ePlayer) const;
-	void DoAbolishReligion(PlayerTypes ePlayer);
-	bool HasAbolishedReligion(PlayerTypes ePlayer) const;
+	// snowve: Renouncement (the Religion Overview; net message -12, CvDllNetMessageHandler::ResponseGiftUnit)
+	bool CanRenounceReligion(PlayerTypes ePlayer) const;
+	void DoRenounceReligion(PlayerTypes ePlayer);
+	bool HasRenouncedReligion(PlayerTypes ePlayer) const;
 	std::vector<BeliefTypes> GetAvailableFounderBeliefs(PlayerTypes ePlayer = NO_PLAYER);
 	std::vector<BeliefTypes> GetAvailableFollowerBeliefs(PlayerTypes ePlayer = NO_PLAYER);
 	std::vector<BeliefTypes> GetAvailableEnhancerBeliefs(PlayerTypes ePlayer = NO_PLAYER);

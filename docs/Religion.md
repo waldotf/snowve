@@ -19,9 +19,9 @@ Effects are the in-game belief texts; Faith costs are on Quick speed, as the gam
 
 ## Religion Rules
 
-- **Religions per team**: a team can found one religion per player on it with All Players Can Found Religions, or half that (rounded up) without it, whoever on the team founds them. Abolished religions still count for the team that founded them. This replaces the map size's limit.
+- **Religions per team**: a team can found one religion per player on it with All Players Can Found Religions, or half that (rounded up) without it, whoever on the team founds them. Renounced religions still count for the team that founded them. This replaces the map size's limit.
 - **Pantheons**: always available once you have the Faith, even after religions have been enhanced.
-- **Abolish Ownership** (Religion Overview, Your Religion): give up the religion you founded. It keeps spreading, its Holy City and its follower and enhancer beliefs, but has no founder: you lose its founder beliefs and nobody can enhance it. You also lose your pantheon, and can pick a new one, which becomes the religion of all your cities at once (other religions spread back as usual afterwards). With another Great Prophet you can found a new religion if your team is under its limit; Great Prophet costs carry on. A Reformation belief stays on the abolished religion, and you can't add another. Can't be undone.
+- **Renouncement** (Religion Overview, Your Religion: Renounce Religion): give up the religion you founded. It keeps spreading, its Holy City and its follower and enhancer beliefs, but has no founder: you lose its founder beliefs and nobody can enhance it. You also lose your pantheon, and can pick a new one, which becomes the religion of all your cities at once (other religions spread back as usual afterwards). With another Great Prophet you can found a new religion if your team is under its limit; Great Prophet costs carry on. A Reformation belief stays on the renounced religion, and you can't add another. Can't be undone.
 
 ---
 
