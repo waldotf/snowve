@@ -209,9 +209,11 @@ def parse_reference(ref):
 def extract_table_schemas(root):
     """Walk the direct children of root in order, matching each <Table
     name="X"> header to the following <X> data sibling. Returns a dict
-    table_name -> {"columns": [ColumnInfo, ...], "data_elem": Element or None}.
+    table_name -> {"columns": [ColumnInfo, ...], "data_elem": list or None}.
     Tables with no matching data sibling in this file (declared but populated
-    elsewhere, or vice versa) are still returned with data_elem=None."""
+    elsewhere, or vice versa) are still returned with data_elem=None.
+    Otherwise data_elem is the list of rows from every data block of that
+    table in the file."""
     schemas = {}
     pending_name = None
     pending_columns = None
@@ -239,8 +241,15 @@ def extract_table_schemas(root):
                 schemas.setdefault(name, {"columns": columns, "data_elem": None})
                 pending_name, pending_columns = name, columns
             continue
-        if pending_name is not None and tag == pending_name:
-            schemas[pending_name]["data_elem"] = child
+        # Every data block of a table declared in this file counts, not just
+        # the one right after its <Table> header: split files repeat a table's
+        # block (e.g. five <Buildings> blocks in CIV5Buildings.xml), and rows in
+        # the later blocks were skipped by every row check. data_elem is the
+        # list of all those blocks' children, in file order.
+        if tag in schemas:
+            if schemas[tag]["data_elem"] is None:
+                schemas[tag]["data_elem"] = []
+            schemas[tag]["data_elem"].extend(list(child))
             pending_name, pending_columns = None, None
     return schemas
 
