@@ -45,6 +45,9 @@ local MODE_TIER = 2;
 local TIERS = { "S", "A", "B", "C", "D" };
 local DEFAULT_PICKS = 3;
 local MAX_PICKS = 10;
+-- Random civ mirrors, written by the host at launch: SNOWVEMIRROR_Pnn (nn = a player ID) = the ID + 1 of the player whose
+-- civ and leader player nn gets in the game, 0 for none. Not a prefix of another option's name.
+local MIRROR_OPTION_FORMAT = "SNOWVEMIRROR_P%02d";
 local MAX_PAIRS = 11;			-- half of GameDefines.MAX_MAJOR_CIVS
 local RATING_MARGIN = 4;		-- the rating pool has this many civs more than it needs
 
@@ -423,6 +426,33 @@ end
 local function HostSet( key, value )
 	if( CanEdit() and SetOption( key, value ) ) then
 		RedraftAndSend();
+	end
+end
+
+-------------------------------------------------
+-- Random civ mirrors
+-------------------------------------------------
+local function IsRandomCiv( playerID )
+	local status = PreGame.GetSlotStatus( playerID );
+	return ( status == SlotStatus.SS_TAKEN or status == SlotStatus.SS_COMPUTER ) and PreGame.GetCivilization( playerID ) == -1;
+end
+
+-- The host, just before it launches (LaunchGame in UI/StagingRoom.lua): for each pair (GetPairing) whose two players
+-- both left their civ on Random, the second player's SNOWVEMIRROR_Pnn = the first player's ID + 1; 0 for everyone
+-- else. The launch info carries the game options to every client, and CvGame::InitPlayers gives the second player
+-- the civ and leader the game rolled for the first. With or without the drafter; not for loaded games.
+function SnowveDraft_WriteRandomMirrors()
+	if( PreGame.GetLoadFileName() ~= "" or PreGame.GameStarted() ) then
+		return;
+	end
+	local mirrorOf = {};
+	for _, pair in ipairs( GetPairing().Pairs ) do
+		if( pair.First ~= nil and pair.Second ~= nil and IsRandomCiv( pair.First ) and IsRandomCiv( pair.Second ) ) then
+			mirrorOf[ pair.Second ] = pair.First + 1;
+		end
+	end
+	for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		SetOption( string.format( MIRROR_OPTION_FORMAT, playerID ), mirrorOf[ playerID ] or 0 );
 	end
 end
 

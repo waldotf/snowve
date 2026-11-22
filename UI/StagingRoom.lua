@@ -319,6 +319,7 @@ function LaunchGame()
 		Modding.ActivateAllowedDLC();
 		UIManager:SetUICursor( prevCursor );
 	end
+	SnowveDraft_WriteRandomMirrors();	-- Snowve: a pair that both chose Random gets one civ (CvGame::InitPlayers)
 	Matchmaking.LaunchMultiplayerGame();
 
 end

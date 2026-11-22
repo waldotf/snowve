@@ -773,6 +773,13 @@ is hidden. Lobby option
   Random and the rest (`PopulateCivPulldown`; headings are disabled entries with civ ID `CIV_PULLDOWN_HEADING`, which
   `CivSelected` ignores). Advisory: any civ can still be picked and readied with. AIs and observers get no picks.
 - Off in hot seat, loaded games and hot joins.
+- **Random mirrors** (with or without the drafter, also in hot seat): when both players of a pair (`GetPairing`)
+  launch with their civ on Random, they play the same civ and leader. The host writes `SNOWVEMIRROR_Pnn` (nn = the
+  second player, value = the first player + 1, else 0) in `LaunchGame` just before `Matchmaking.LaunchMultiplayerGame`
+  (`SnowveDraft_WriteRandomMirrors`); game options travel in the launch info (`CvDllNetInitInfo`), so every client has
+  them. The game rolls each Random itself, before `CvGame::InitPlayers`, whose first step
+  (`ApplySnowveRandomCivMirrors`) gives the second player the first one's civ and leader, before colors and players
+  are set up. New games only (`init2`); loaded games keep their civs.
 - **Tiers and ratings:** `UI/SnowveDraftCivs.lua`, maintained by hand in this repo (no outside tier list is
   followed): one line per playable civ, `Tier` S to D and `Rating` about 1 to 5, sorted by tier then rating.
   `tests/verify_xml.py` (`check_draft_civs`) fails while a playable civ has no line, or a line names no playable civ.
