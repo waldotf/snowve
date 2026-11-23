@@ -915,9 +915,16 @@ Ten painted splash screens (nine in use: Nuked is left out of both lists on requ
   `Steam.ActivateGameOverlayToWebPage`, as the base game's DLC promo buttons do; with the Steam overlay off nothing
   opens, so the tooltip is the URL. Shown only while the main menu is (`LuaEvents.SnowveMainMenuShown`, sent from
   `MainMenu.lua`'s ShowHideHandler); declared before the MainMenu context, so every front end screen draws over them.
-  **Don't ship a `MainMenu.xml`**: the game loads the main menu once before the expansions are on, so a copy of G&K's
-  failed on its `Grid9Detail162` style ("Unidentified style" popup) and the menu lost its background grid. Front end
-  XML copies must use base game styles only.
+  **`UI/MainMenu.xml` may use base game styles only**: the game loads the main menu once before the expansions are on,
+  so a copy of G&K's failed on its `Grid9Detail162` style ("Unidentified style" popup) and the menu lost its
+  background grid. The same holds for every front end XML copy.
+- Main menu layout (`UI/MainMenu.xml`, from the Malros Mod's): the logo at the top, the buttons in one row along the
+  bottom (160x45 `ZoomButton`s with a gold line above each label), and a dark gradient
+  behind them (`SnowveMainMenuDarken` in `UI/FrontEnd.xml`, `UI/Art/SnowveMainMenuDarken.dds`: 32x320 black with the
+  alpha of Malros's `BG_Bottom_Darken.dds`, stretched to 3840 wide; under the GitLab links so it doesn't dim them).
+  Malros's background buttons (the "keep this background" checkbox and the previous/next arrows) were left out on
+  request; the arrow keys step the background. The Malros Mod's own DLC folder ships a `MainMenu.xml` at
+  the same package priority (300), so with both installed which one loads is undefined.
   Each front end screen is a popup that takes its own keys, so a screen only steps the background if its own
   InputHandler sends that event: the main menu, the server browser (`UI/Lobby.lua`, a copy of the base game's)
   and the staging room (`UI/StagingRoom.lua`). The staging room only does it while `ChatEntry` (which keeps focus) is
