@@ -40,8 +40,9 @@ function SnowveChosenPromotions( unit )
 	return list;
 end
 
--- fills instance.PromoBox (Promo1 .. Promo10) and the row tooltip; returns the number of chosen promotions
-function SnowveShowPromotions( instance, unit )
+-- fills instance.PromoBox (Promo1 .. Promo10) and the row tooltip, which starts with sFirstLine if given; returns the
+-- number of chosen promotions
+function SnowveShowPromotions( instance, unit, sFirstLine )
 	local list = SnowveChosenPromotions( unit );
 	local n = math.min( #list, MAX_PROMO_ICONS );
 	local freeX = instance.PromoBox:GetSizeX();
@@ -60,6 +61,9 @@ function SnowveShowPromotions( instance, unit )
 		end
 	end
 	local names = {};
+	if sFirstLine ~= nil and sFirstLine ~= "" then
+		table.insert( names, sFirstLine );
+	end
 	for _, promo in ipairs( list ) do
 		table.insert( names, Locale.ConvertTextKey( promo.Description ) );
 	end

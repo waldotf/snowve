@@ -93,6 +93,55 @@ Events.SerialEventUnitMoveToHexes.Add( OnChangeEvent );
 Events.SerialEventUnitMove.Add( OnChangeEvent );
 Events.SerialEventUnitTeleportedToHex.Add( OnChangeEvent );
 Events.GameplaySetActivePlayer.Add(OnChangeEvent);
+Events.ActivePlayerTurnStart.Add( OnChangeEvent ); -- Snowve: units get their moves back (state column)
+
+-------------------------------------------------
+-- Snowve: state column, between the promotions and HP. A plane on intercept (ACTIVITY_INTERCEPT) shows the
+-- Interception promotion's icon, faded when it won't intercept again this turn: CvUnit::GetBestInterceptor skips a
+-- plane that is out of interceptions or has moved. Any other military unit that hasn't moved this turn
+-- (CvUnit::hasMoved, which spending any moves sets) shows the Medic promotion's icon if it is damaged and not embarked,
+-- since CvPlayer::DoUnitReset heals exactly those, else [ICON_MOVES]. Returns the tooltip line ("" for none) and
+-- whether the row needs to be 32 px for the icon.
+-------------------------------------------------
+local g_InterceptPromotion = GameInfo.UnitPromotions.PROMOTION_INTERCEPTION_I;
+local g_MedicPromotion = GameInfo.UnitPromotions.PROMOTION_MEDIC;
+
+-- shows a promotion's 32 px icon in the state column; false if it has none
+function SnowveShowStateIcon( instance, promo, fAlpha )
+    if promo ~= nil and IconHookup( promo.PortraitIndex, 32, promo.IconAtlas, instance.StateIcon ) then
+        instance.StateIcon:SetAlpha( fAlpha );
+        instance.StateIcon:SetHide( false );
+        return true;
+    end
+    return false;
+end
+
+function SnowveShowUnitState( instance, unit, bMilitary )
+    instance.StateIcon:SetHide( true );
+    instance.FullMovesIcon:SetHide( true );
+    if not bMilitary then
+        return "", false;
+    end
+    if unit:GetDomainType() == DomainTypes.DOMAIN_AIR and unit:GetActivityType() == ActivityTypes.ACTIVITY_INTERCEPT then
+        local bReady = not unit:isOutOfInterceptions() and not unit:HasMoved();
+        local bIcon = SnowveShowStateIcon( instance, g_InterceptPromotion, bReady and 1.0 or 0.35 );
+        if bReady then
+            return Locale.ConvertTextKey( "TXT_KEY_SNOWVE_UNIT_LIST_INTERCEPTING" ), bIcon;
+        end
+        return Locale.ConvertTextKey( "TXT_KEY_SNOWVE_UNIT_LIST_INTERCEPT_SPENT" ), bIcon;
+    end
+    if not unit:HasMoved() then
+        if unit:GetDamage() > 0 and not unit:IsEmbarked() and SnowveShowStateIcon( instance, g_MedicPromotion, 1.0 ) then
+            return Locale.ConvertTextKey( "TXT_KEY_SNOWVE_UNIT_LIST_HEALING" ), true;
+        end
+        instance.FullMovesIcon:SetHide( false );
+        if unit:IsEmbarked() and unit:GetDamage() > 0 then
+            return Locale.ConvertTextKey( "TXT_KEY_SNOWVE_UNIT_LIST_FULL_MOVES_EMBARKED" ), false;
+        end
+        return Locale.ConvertTextKey( "TXT_KEY_SNOWVE_UNIT_LIST_FULL_MOVES" ), false;
+    end
+    return "", false;
+end
 
 -------------------------------------------------
 -------------------------------------------------
@@ -118,8 +167,9 @@ function UpdateDisplay()
     do
         local instance;
         local iUnit = unit:GetID();
+        local bMilitary = unit:IsCombatUnit() or unit:GetDomainType() == DomainTypes.DOMAIN_AIR;
         
-        if( unit:IsCombatUnit() or unit:GetDomainType() == DomainTypes.DOMAIN_AIR ) then
+        if( bMilitary ) then
             instance = m_MilitaryIM:GetInstance();
             bFoundMilitary = true;
         else
@@ -238,10 +288,12 @@ function UpdateDisplay()
 	    -- Snowve: the Status column shows the chosen promotions instead (the status still breaks ties when sorting by
 	    -- name); the row grows for the icons (instances are reused, so always set the size)
 	    instance.Status:SetHide( true );
-	    sortEntry.promoCount = SnowveShowPromotions( instance, unit );
+	    local sState, bTallState = SnowveShowUnitState( instance, unit, bMilitary );
+	    sortEntry.promoCount = SnowveShowPromotions( instance, unit, sState );
 	    local rowY = 24;
-	    if sortEntry.promoCount > 0 then rowY = 32; end
+	    if sortEntry.promoCount > 0 or bTallState then rowY = 32; end
 	    instance.StatusBox:SetSizeY(rowY);
+	    instance.StateBox:SetSizeY(rowY);
 	    instance.SelectionFrame:SetSizeY(rowY);
 	    instance.Root:SetSizeY(rowY);
 	    instance.Button:SetSizeY(rowY);
