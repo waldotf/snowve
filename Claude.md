@@ -902,6 +902,29 @@ graphs sat on near-black. It sets no input handler (its `OnBack`
 deactivates mods); Victory Progress handles Esc. The picked tab and graph are kept between openings
 (`g_EndGameRestore`, dropped when the active player changes). UI only, nothing sent.
 
+## Extra Damage from Promotions graph (REPLAYDATASET_PROMOTIONDAMAGE, CvUnitCombat.cpp)
+
+In the Combat graph group: the HP a player's units took off other units and cities that their promotions account for.
+Recorded when a combat is generated (`RecordPromotionDamage`): the hit's real damage (capped at the HP left) times
+`(with - without) / with`, where both are the same hit worked out without a roll, the second with the dealer's net
+promotion modifier taken off its summed % modifier before the -90 floor (the `iModifierAdjust` argument of
+`GetMaxAttackStrength`, `GetMaxDefenseStrength`, `GetMaxRangedCombatStrength`, `GetRangeCombatDamage`, `GetAirCombatDamage`).
+Covers melee (both sides: the defender's promotions count for the damage it deals back), ranged and air strikes,
+against units and cities. Not interceptions, air sweeps, a target's air-strike defense, city attacks or nukes.
+
+- **Which promotions:** every one the unit has that its unit type's `Unit_FreePromotions` doesn't give it (earned, or
+  from a building, policy, trait or belief); a unit type's own abilities (a Pikeman's bonus against mounted) don't
+  count. Plus Clausewitz's Legacy (`AttackBonusTurns`), a policy but the same kind of flat bonus.
+- **Cancelling:** `CvUnit::GetPromotionAttackMods` / `GetPromotionDefenseMods` / `GetPromotionRangedMods` mirror the three
+  strength functions term by term (**change them together**) and split the promotion part three ways: terrain (open,
+  rough, hills, feature, terrain), against the opponent (unit combat type, class, domain: Ambush Formation), and
+  always (everything else: Elite Forces, Lightning Warfare, Clausewitz, flanking, city attack, ...).
+  `GetNetPromotionCombatModifier` counts a terrain or against-unit bonus only by what it is more than the opponent's
+  of the same kind, so Ambush Formation against Ambush Formation counts for neither; always bonuses always count.
+  Shock against Drill needs no rule: both sides are on the defender's tile, so only one of them applies at all.
+- A unit that upgraded keeps its old type's free promotions unless they are `LostWithUpgrade`; those then count as
+  promotions. The heavy charge (150%) stays on both sides of the comparison.
+
 ## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
 
 The Map button in `UI/MiniMapPanel.xml` is a plain `<Button Size="45.45" Texture=...>` with

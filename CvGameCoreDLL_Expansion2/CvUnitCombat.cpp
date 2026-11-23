@@ -111,6 +111,38 @@ static void SetUnitInfoDirtyForActivePlayer(PlayerTypes eAttacker, const CvUnit*
 }
 
 //	---------------------------------------------------------------------------
+// Promotion Damage graph (REPLAYDATASET_PROMOTIONDAMAGE): credits eDealer with the part of iDamage (the HP the hit
+// takes off) that its unit's promotions account for: iDamage scaled by how much less the same hit does without them,
+// (iDamageWith - iDamageWithout) / iDamageWith. Both are worked out as the combat itself is, without a random roll.
+// Which promotions count, and how the opponent's cancel them: CvUnit::GetPromotionAttackMods and the functions after it.
+// Recorded when the combat is generated; every Attack* resolves the combat it generates.
+static void RecordPromotionDamage(PlayerTypes eDealer, int iDamage, int iDamageWith, int iDamageWithout)
+{
+	if(eDealer == NO_PLAYER || iDamage <= 0 || iDamageWith <= 0 || iDamageWithout >= iDamageWith)
+		return;
+
+	GET_PLAYER(eDealer).ChangePromotionDamageDealt(iDamage * (iDamageWith - iDamageWithout) / iDamageWith);
+}
+
+// The promotion modifiers of a unit hit by a ranged or air attack, from whichever strength CvUnit::GetRangeCombatDamage
+// (bAir false) or GetAirCombatDamage (bAir true) uses for it. Only their terrain and against-unit parts matter: they
+// can cancel the attacker's; the target deals no damage.
+static void GetRangedTargetPromotionMods(CvUnit::PromotionCombatMods& kMods, const CvUnit& kAttacker, const CvUnit& kDefender, bool bAir)
+{
+	kMods = CvUnit::PromotionCombatMods();
+	if(!bAir && (!kDefender.IsCanDefend() || kDefender.isEmbarked()))
+		return;
+
+	// GetAirCombatDamage writes the sea test as !getDomainType() == DOMAIN_SEA, which is the same since DOMAIN_SEA is 0
+	const bool bRangedStrength = (bAir || !kDefender.isRangedSupportFire()) && kDefender.getDomainType() != DOMAIN_SEA &&
+		kDefender.GetMaxRangedCombatStrength(&kAttacker, /*pCity*/ NULL, false, /*bForRangedAttack*/ false) > 0;
+	if(bRangedStrength)
+		kDefender.GetPromotionRangedMods(kMods, &kAttacker, /*pCity*/ NULL, false, /*bForRangedAttack*/ false);
+	else
+		kDefender.GetPromotionDefenseMods(kMods, kDefender.plot(), &kAttacker, /*bFromRangedAttack*/ true);
+}
+
+//	---------------------------------------------------------------------------
 //	---------------------------------------------------------------------------
 void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender, CvPlot& plot, CvCombatInfo* pkCombatInfo)
 {
@@ -141,6 +173,20 @@ void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender
 		{
 			iDefenderDamageInflicted = iMaxHP - kAttacker.getDamage() - 1;
 			iDefenderTotalDamageInflicted = iMaxHP - 1;
+		}
+
+		// Promotion Damage graph: a city has no promotions to cancel the attacker's
+		{
+			CvUnit::PromotionCombatMods kAttackerMods;
+			kAttacker.GetPromotionAttackMods(kAttackerMods, kAttacker.plot(), &plot, NULL);
+			const int iAttackerNet = CvUnit::GetNetPromotionCombatModifier(kAttackerMods, CvUnit::PromotionCombatMods());
+			if(iAttackerNet > 0)
+			{
+				const int iAttackerStrengthWithout = kAttacker.GetMaxAttackStrength(kAttacker.plot(), &plot, NULL, iAttackerNet);
+				RecordPromotionDamage(kAttacker.getOwner(), std::min(iAttackerDamageInflicted, iMaxCityHP - pkCity->getDamage()),
+					kAttacker.getCombatDamage(iAttackerStrength, iDefenderStrength, kAttacker.getDamage(), /*bIncludeRand*/ false, /*bAttackerIsCity*/ false, /*bDefenderIsCity*/ true),
+					kAttacker.getCombatDamage(iAttackerStrengthWithout, iDefenderStrength, kAttacker.getDamage(), /*bIncludeRand*/ false, /*bAttackerIsCity*/ false, /*bDefenderIsCity*/ true));
+			}
 		}
 
 		pkCombatInfo->setFinalDamage(BATTLE_UNIT_ATTACKER, iDefenderTotalDamageInflicted);
@@ -174,8 +220,10 @@ void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender
 		bool isAttackingFromHigherElevation;
 		int iDefenderStrength = pkDefender->GetMaxDefenseStrength(&plot, &kAttacker);
 		int iAttackerStrength = 0;
+		bool bAttackerUsesRanged = false;
 		if(kAttacker.GetMaxRangedCombatStrength(NULL, /*pCity*/ NULL, true, true) > 0 && kAttacker.getDomainType() == DOMAIN_AIR)
 		{
+			bAttackerUsesRanged = true;
 			iAttackerStrength = kAttacker.GetMaxRangedCombatStrength(NULL, /*pCity*/ NULL, true, true);
 			if(pkDefender->getDomainType() != DOMAIN_AIR)
 			{
@@ -191,8 +239,9 @@ void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender
 			(kAttacker.plot()->isMountain() && !pkDefender->plot()->isMountain()) ||
 			(kAttacker.plot()->isHills() && pkDefender->plot()->isFlatlands());
 		
-		if ((kAttacker.IsCanHeavyCharge() || (kAttacker.GetHeavyChargeDownhill() > 0 && isAttackingFromHigherElevation))
-			&& !pkDefender->CanFallBackFromMelee(kAttacker))
+		const bool bHeavyCharge = (kAttacker.IsCanHeavyCharge() || (kAttacker.GetHeavyChargeDownhill() > 0 && isAttackingFromHigherElevation))
+			&& !pkDefender->CanFallBackFromMelee(kAttacker);
+		if (bHeavyCharge)
 		{
 			iAttackerStrength = (iAttackerStrength * 150) / 100;
 		}
@@ -231,6 +280,45 @@ void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender
 		pkCombatInfo->setDamageInflicted(BATTLE_UNIT_ATTACKER, iAttackerDamageInflicted);
 		pkCombatInfo->setFinalDamage(BATTLE_UNIT_DEFENDER, iAttackerTotalDamageInflicted);
 		pkCombatInfo->setDamageInflicted(BATTLE_UNIT_DEFENDER, iDefenderDamageInflicted);
+
+		// Promotion Damage graph: each side's promotions, less what the other side's of the same kind cancel
+		{
+			CvUnit::PromotionCombatMods kAttackerMods;
+			CvUnit::PromotionCombatMods kDefenderMods;
+			if(bAttackerUsesRanged)
+				kAttacker.GetPromotionRangedMods(kAttackerMods, NULL, /*pCity*/ NULL, true, true);
+			else
+				kAttacker.GetPromotionAttackMods(kAttackerMods, kAttacker.plot(), &plot, pkDefender);
+			pkDefender->GetPromotionDefenseMods(kDefenderMods, &plot, &kAttacker, /*bFromRangedAttack*/ false);
+
+			const int iAttackerNet = CvUnit::GetNetPromotionCombatModifier(kAttackerMods, kDefenderMods);
+			if(iAttackerNet > 0)
+			{
+				int iAttackerStrengthWithout = bAttackerUsesRanged ?
+					kAttacker.GetMaxRangedCombatStrength(NULL, /*pCity*/ NULL, true, true, iAttackerNet) :
+					kAttacker.GetMaxAttackStrength(kAttacker.plot(), &plot, pkDefender, iAttackerNet);
+				if(bHeavyCharge)
+				{
+					iAttackerStrengthWithout = (iAttackerStrengthWithout * 150) / 100;
+				}
+				RecordPromotionDamage(kAttacker.getOwner(), std::min(iAttackerDamageInflicted, iMaxHP - pkDefender->getDamage()),
+					kAttacker.getCombatDamage(iAttackerStrength, iDefenderStrength, kAttacker.getDamage(), /*bIncludeRand*/ false, /*bAttackerIsCity*/ false, /*bDefenderIsCity*/ false),
+					kAttacker.getCombatDamage(iAttackerStrengthWithout, iDefenderStrength, kAttacker.getDamage(), /*bIncludeRand*/ false, /*bAttackerIsCity*/ false, /*bDefenderIsCity*/ false));
+			}
+
+			const int iDefenderNet = CvUnit::GetNetPromotionCombatModifier(kDefenderMods, kAttackerMods);
+			if(iDefenderNet > 0)
+			{
+				int iDefenderStrengthWithout = pkDefender->GetMaxDefenseStrength(&plot, &kAttacker, /*bFromRangedAttack*/ false, iDefenderNet);
+				if(bAttackerUsesRanged && pkDefender->getDomainType() != DOMAIN_AIR)
+				{
+					iDefenderStrengthWithout /= 2;
+				}
+				RecordPromotionDamage(pkDefender->getOwner(), std::min(iDefenderDamageInflicted, iMaxHP - kAttacker.getDamage()),
+					pkDefender->getCombatDamage(iDefenderStrength, iAttackerStrength, pkDefender->getDamage(), /*bIncludeRand*/ false, /*bAttackerIsCity*/ false, /*bDefenderIsCity*/ false),
+					pkDefender->getCombatDamage(iDefenderStrengthWithout, iAttackerStrength, pkDefender->getDamage(), /*bIncludeRand*/ false, /*bAttackerIsCity*/ false, /*bDefenderIsCity*/ false));
+			}
+		}
 
 		// Fear Damage
 		pkCombatInfo->setFearDamageInflicted(BATTLE_UNIT_ATTACKER, kAttacker.getCombatDamage(iAttackerStrength, iDefenderStrength, kAttacker.getDamage(), /*bIncludeRand*/ false, false, true));
@@ -593,9 +681,24 @@ void CvUnitCombat::GenerateRangedCombatInfo(CvUnit& kAttacker, CvUnit* pkDefende
 		//CvAssert(pkDefender->IsCanDefend());
 
 		iDamage = kAttacker.GetRangeCombatDamage(pkDefender, /*pCity*/ NULL, /*bIncludeRand*/ false);
+		const int iDamageWithPromotions = iDamage;
 		if(iDamage + pkDefender->getDamage() > GC.getMAX_HIT_POINTS())
 		{
 			iDamage = GC.getMAX_HIT_POINTS() - pkDefender->getDamage();
+		}
+
+		// Promotion Damage graph
+		{
+			CvUnit::PromotionCombatMods kAttackerMods;
+			CvUnit::PromotionCombatMods kDefenderMods;
+			kAttacker.GetPromotionRangedMods(kAttackerMods, pkDefender, /*pCity*/ NULL, true, /*bForRangedAttack*/ true);
+			GetRangedTargetPromotionMods(kDefenderMods, kAttacker, *pkDefender, /*bAir*/ false);
+			const int iAttackerNet = CvUnit::GetNetPromotionCombatModifier(kAttackerMods, kDefenderMods);
+			if(iAttackerNet > 0)
+			{
+				RecordPromotionDamage(kAttacker.getOwner(), iDamage, iDamageWithPromotions,
+					kAttacker.GetRangeCombatDamage(pkDefender, /*pCity*/ NULL, /*bIncludeRand*/ false, /*iAssumeExtraDamage*/ 0, iAttackerNet));
+			}
 		}
 
 		iTotalDamage = std::max(pkDefender->getDamage(), pkDefender->getDamage() + iDamage);
@@ -619,11 +722,24 @@ void CvUnitCombat::GenerateRangedCombatInfo(CvUnit& kAttacker, CvUnit* pkDefende
 		iMaxXP = (GET_PLAYER(pCity->getOwner()).isMinorCiv()) ? 30 : 1000; // NQMP GJS - cap XP from fighting CS to 30
 
 		iDamage = kAttacker.GetRangeCombatDamage(/*pDefender*/ NULL, pCity, /*bIncludeRand*/ false);
+		const int iDamageWithPromotions = iDamage;
 
 		// Cities can't be knocked to less than 1 HP
 		if(iDamage + pCity->getDamage() >= pCity->GetMaxHitPoints())
 		{
 			iDamage = pCity->GetMaxHitPoints() - pCity->getDamage() - 1;
+		}
+
+		// Promotion Damage graph: a city has no promotions to cancel the attacker's
+		{
+			CvUnit::PromotionCombatMods kAttackerMods;
+			kAttacker.GetPromotionRangedMods(kAttackerMods, /*pOtherUnit*/ NULL, pCity, true, /*bForRangedAttack*/ true);
+			const int iAttackerNet = CvUnit::GetNetPromotionCombatModifier(kAttackerMods, CvUnit::PromotionCombatMods());
+			if(iAttackerNet > 0)
+			{
+				RecordPromotionDamage(kAttacker.getOwner(), iDamage, iDamageWithPromotions,
+					kAttacker.GetRangeCombatDamage(/*pDefender*/ NULL, pCity, /*bIncludeRand*/ false, /*iAssumeExtraDamage*/ 0, iAttackerNet));
+			}
 		}
 
 		iTotalDamage = std::max(pCity->getDamage(), pCity->getDamage() + iDamage);
@@ -1282,10 +1398,25 @@ void CvUnitCombat::GenerateAirCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender, 
 
 		// Calculate attacker damage
 		iAttackerDamageInflicted = kAttacker.GetAirCombatDamage(pkDefender, /*pCity*/ NULL, /*bIncludeRand*/ false, iInterceptionDamage);
+		const int iDamageWithPromotions = iAttackerDamageInflicted;
 
 		if(iAttackerDamageInflicted + pkDefender->getDamage() > GC.getMAX_HIT_POINTS())
 		{
 			iAttackerDamageInflicted = GC.getMAX_HIT_POINTS() - pkDefender->getDamage();
+		}
+
+		// Promotion Damage graph (the target's answer, GetAirStrikeDefenseDamage, isn't counted)
+		{
+			CvUnit::PromotionCombatMods kAttackerMods;
+			CvUnit::PromotionCombatMods kDefenderMods;
+			kAttacker.GetPromotionRangedMods(kAttackerMods, pkDefender, /*pCity*/ NULL, true, /*bForRangedAttack*/ true);
+			GetRangedTargetPromotionMods(kDefenderMods, kAttacker, *pkDefender, /*bAir*/ true);
+			const int iAttackerNet = CvUnit::GetNetPromotionCombatModifier(kAttackerMods, kDefenderMods);
+			if(iAttackerNet > 0)
+			{
+				RecordPromotionDamage(kAttacker.getOwner(), iAttackerDamageInflicted, iDamageWithPromotions,
+					kAttacker.GetAirCombatDamage(pkDefender, /*pCity*/ NULL, /*bIncludeRand*/ false, iInterceptionDamage, iAttackerNet));
+			}
 		}
 
 		iAttackerTotalDamageInflicted = std::max(pkDefender->getDamage(), pkDefender->getDamage() + iAttackerDamageInflicted);
@@ -1319,11 +1450,24 @@ void CvUnitCombat::GenerateAirCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender, 
 		iMaxXP = (GET_PLAYER(pCity->getOwner()).isMinorCiv()) ? 30 : 1000; // NQMP GJS - cap XP from fighting CS to 30
 
 		iAttackerDamageInflicted = kAttacker.GetAirCombatDamage(/*pUnit*/ NULL, pCity, /*bIncludeRand*/ false, iInterceptionDamage);
+		const int iDamageWithPromotions = iAttackerDamageInflicted;
 
 		// Cities can't be knocked to less than 1 HP
 		if(iAttackerDamageInflicted + pCity->getDamage() >= pCity->GetMaxHitPoints())
 		{
 			iAttackerDamageInflicted = pCity->GetMaxHitPoints() - pCity->getDamage() - 1;
+		}
+
+		// Promotion Damage graph: a city has no promotions to cancel the attacker's
+		{
+			CvUnit::PromotionCombatMods kAttackerMods;
+			kAttacker.GetPromotionRangedMods(kAttackerMods, /*pOtherUnit*/ NULL, pCity, true, /*bForRangedAttack*/ true);
+			const int iAttackerNet = CvUnit::GetNetPromotionCombatModifier(kAttackerMods, CvUnit::PromotionCombatMods());
+			if(iAttackerNet > 0)
+			{
+				RecordPromotionDamage(kAttacker.getOwner(), iAttackerDamageInflicted, iDamageWithPromotions,
+					kAttacker.GetAirCombatDamage(/*pUnit*/ NULL, pCity, /*bIncludeRand*/ false, iInterceptionDamage, iAttackerNet));
+			}
 		}
 
 		iAttackerTotalDamageInflicted = std::max(pCity->getDamage(), pCity->getDamage() + iAttackerDamageInflicted);

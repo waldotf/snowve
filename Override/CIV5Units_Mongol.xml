@@ -121190,6 +121190,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Units Killed with Nukes
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_PROMOTIONDAMAGE">
+			<Text>
+				Extra Damage from Promotions
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNEMPLOYEDCITIZENS">
 			<Text>
 				Unemployed Citizens

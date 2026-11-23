@@ -407,6 +407,10 @@ public:
 	void ChangeNukeDamageDealt(int iChange);
 	int GetNukeUnitsKilled() const;
 	void ChangeNukeUnitsKilled(int iChange);
+	// Promotion Damage graph: the part of the HP this player's units took off other units and cities that their
+	// promotions account for (CvUnitCombat.cpp, RecordPromotionDamage)
+	int GetPromotionDamageDealt() const;
+	void ChangePromotionDamageDealt(int iChange);
 	int GetTurnsStagnated() const;
 	void ChangeTurnsStagnated(int iChange);
 	int GetGoldSpentBuys() const;
@@ -1944,6 +1948,7 @@ protected:
 	int m_iFightingHealed;
 	int m_iNukeDamageDealt;
 	int m_iNukeUnitsKilled;
+	int m_iPromotionDamageDealt;
 	// Turn reset (CvTurnReset.cpp). Everything below describes game turn m_iTurnResetTurn; it is cleared when the
 	// turn changes (PrepareTurnReset) and after a reset. All of it is saved with the player.
 	bool PrepareTurnReset();

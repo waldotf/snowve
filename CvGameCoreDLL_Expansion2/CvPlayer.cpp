@@ -70,8 +70,10 @@
 //	 * Turn reset state (CvPlayer::WriteTurnReset in CvTurnReset.cpp), appended at the end.
 // Version 22
 //	 * Religion Production with every modifier (m_iReligionProductionModified*), appended at the end.
+// Version 23
+//	 * Promotion Damage graph counter (m_iPromotionDamageDealt), appended at the end.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 22;
+const int g_CurrentCvPlayerVersion = 23;
 
 
 // Fighting Ability: what a city conquest counts as a kill for the conqueror and a loss for the old owner, in units
@@ -202,6 +204,7 @@ CvPlayer::CvPlayer() :
 	, m_iFightingHealed(0)
 	, m_iNukeDamageDealt(0)
 	, m_iNukeUnitsKilled(0)
+	, m_iPromotionDamageDealt(0)
 	, m_iTurnResetTurn(-1)
 	, m_iTurnResetGold(0)
 	, m_iTurnResetImprovementsBuilt(0)
@@ -908,6 +911,7 @@ void CvPlayer::uninit()
 	m_iFightingHealed = 0;
 	m_iNukeDamageDealt = 0;
 	m_iNukeUnitsKilled = 0;
+	m_iPromotionDamageDealt = 0;
 	m_iTurnResetTurn = -1;
 	m_aTurnResetUnits.clear();
 	m_aTurnResetPlots.clear();
@@ -9766,6 +9770,16 @@ void CvPlayer::ChangeNukeDamageDealt(int iChange)
 int CvPlayer::GetNukeUnitsKilled() const
 {
 	return m_iNukeUnitsKilled;
+}
+
+int CvPlayer::GetPromotionDamageDealt() const
+{
+	return m_iPromotionDamageDealt;
+}
+
+void CvPlayer::ChangePromotionDamageDealt(int iChange)
+{
+	m_iPromotionDamageDealt += iChange;
 }
 
 void CvPlayer::ChangeNukeUnitsKilled(int iChange)
@@ -25180,6 +25194,15 @@ void CvPlayer::Read(FDataStream& kStream)
 		m_iReligionProductionModifiedLastTurnTimes100 = 0;
 		m_iReligionProductionModifiedDiscountedTimes100 = 0;
 	}
+
+	if(uiVersion >= 23)
+	{
+		kStream >> m_iPromotionDamageDealt;
+	}
+	else
+	{
+		m_iPromotionDamageDealt = 0;
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -25683,6 +25706,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iReligionProductionModifiedPendingTimes100;
 	kStream << m_iReligionProductionModifiedLastTurnTimes100;
 	kStream << m_iReligionProductionModifiedDiscountedTimes100;
+	kStream << m_iPromotionDamageDealt;
 }
 
 //	--------------------------------------------------------------------------------
@@ -27970,6 +27994,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUKEDAMAGEDEALT"), iGameTurn, GetNukeDamageDealt());
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUKEUNITSKILLED"), iGameTurn, GetNukeUnitsKilled());
+
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_PROMOTIONDAMAGE"), iGameTurn, GetPromotionDamageDealt());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNSSTAGNATED"), iGameTurn, GetTurnsStagnated());
 
