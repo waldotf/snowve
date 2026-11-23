@@ -1797,6 +1797,69 @@ local function ComputeTeamLastPlayerScores(dataSetType)
 	return labels;
 end
 
+-- Snowve: Team Totals checkbox under the legend. When ticked, every graph not already drawn per team shows one line
+-- per team, on its first member: the sum of its members' values each turn (members with no value that turn, such as
+-- a dead player, add nothing). A few graphs combine differently (g_TeamTotalCombine). Kept while the context lives.
+g_bTeamTotals = false;
+local TEAM_TOTAL_SCORE = "TEAMTOTAL_SCORE";	-- computed values are stored in Scores under this key
+local g_TeamTotalCombine = {
+	REPLAYDATASET_FIGHTINGABILITY = "average",	-- a ratio score (CvPlayer::GetFightingAbility), not an amount
+	REPLAYDATASET_NUMREVEALEDTILES = "max",		-- tiles revealed to the team: every member records the same count
+};
+
+-- Fill Scores[turn][TEAM_TOTAL_SCORE] on each team's first member from dataSetType, combined over the members.
+-- Returns the team line labels, or nil without team data (replays recorded before REPLAYDATASET_RELIGION_TEAM).
+local function ComputeTeamTotalScores(dataSetType, combine)
+	local playerInfos = g_ReplayInfo.PlayerInfo;
+	for i, playerInfo in ipairs(playerInfos) do
+		for turn, turnScores in pairs(playerInfo.Scores) do
+			turnScores[TEAM_TOTAL_SCORE] = nil;
+		end
+	end
+
+	local teams, teamIDs = GetReligionTeams();
+	if(#teamIDs == 0) then
+		return nil;
+	end
+	local labels = {};
+	for _, team in ipairs(teamIDs) do
+		local members = teams[team];
+		local first = members[1];
+		labels[first] = GetTeamLabel(team, members);
+		local totals = {};
+		local counts = {};
+		for _, i in ipairs(members) do
+			for turn, turnScores in pairs(playerInfos[i].Scores) do
+				local value = turnScores[dataSetType];
+				if(value ~= nil) then
+					if(totals[turn] == nil) then
+						totals[turn] = value;
+						counts[turn] = 1;
+					else
+						if(combine == "max") then
+							totals[turn] = math.max(totals[turn], value);
+						else
+							totals[turn] = totals[turn] + value;
+						end
+						counts[turn] = counts[turn] + 1;
+					end
+				end
+			end
+		end
+		local firstScores = playerInfos[first].Scores;
+		for turn, total in pairs(totals) do
+			if(combine == "average") then
+				total = math.floor(total / counts[turn] + 0.5);
+			end
+			if(firstScores[turn] == nil) then
+				firstScores[turn] = {};
+			end
+			firstScores[turn][TEAM_TOTAL_SCORE] = total;
+		end
+	end
+	return labels;
+end
+
 -- Name the legend entries after g_GraphLineLabels (team names), hiding members whose team line is drawn elsewhere
 local function ApplyGraphLineLabels()
 	for i, graphLegend in pairs(Panels[2].GraphLegendsByPlayer) do
@@ -1887,9 +1950,27 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	else
 		graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
 	end
+	-- Snowve: Team Totals, for graphs that aren't per team already (the religion comparison is per team in team games)
+	local canTeamTotal = not isReligionCompare and not g_TeamLastPlayerDataSets[ds.Type] and IsTeamGame();
+	Controls.TeamTotalsCheck:SetHide(not canTeamTotal);
+	if(canTeamTotal and g_bTeamTotals) then
+		local scoreType = graphPanel.CurrentGraphDataSetIndex;
+		local labels = ComputeTeamTotalScores(scoreType, g_TeamTotalCombine[scoreType]);
+		if(labels ~= nil) then
+			g_GraphLineLabels = labels;
+			graphPanel.CurrentGraphDataSetIndex = TEAM_TOTAL_SCORE;
+		end
+	end
 	ApplyGraphLineLabels();
 	graphPanel:DrawGraph();
 end
+
+Controls.TeamTotalsCheck:RegisterCheckHandler(function(bCheck)
+	g_bTeamTotals = bCheck;
+	if(g_CurrentGraphDataSetType ~= nil) then
+		SetCurrentGraphDataSet(g_CurrentGraphDataSetType);
+	end
+end);
 
 function Refresh()
 	print("Refreshing Replay Viewer");

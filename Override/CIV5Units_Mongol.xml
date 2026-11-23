@@ -121195,6 +121195,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				Fighting Ability
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_REPLAY_TEAM_TOTALS">
+			<Text>Team Totals</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_REPLAY_TEAM_TOTALS_TT">
+			<Text>One line per team: the sum of its players' values each turn. Fighting Ability is their average, and Revealed Tiles the team's own count.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUKEDAMAGEDEALT">
 			<Text>
 				Damage Done with Nukes
