@@ -6564,6 +6564,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 								if(iExpendGold > 0)
 								{
 									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+									owningPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 								}
 								if (owningPlayer.IsWarHero())
 								{
@@ -6578,6 +6579,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 								if(iExpendGold > 0)
 								{
 									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+									owningPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 								}
 								CvPlot *pSpawnPlot = owningPlayer.GetGreatAdmiralSpawnPlot(pFreeUnit);
 								if (pFreeUnit->plot() != pSpawnPlot)
@@ -6595,6 +6597,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 								if(iExpendGold > 0)
 								{
 									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+									owningPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
@@ -6609,6 +6612,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 								if(iExpendGold > 0)
 								{
 									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+									owningPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
@@ -6623,6 +6627,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 								if(iExpendGold > 0)
 								{
 									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+									owningPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
@@ -6638,6 +6643,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 								if(iExpendGold > 0)
 								{
 									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+									owningPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
@@ -6652,6 +6658,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 								if(iExpendGold > 0)
 								{
 									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+									owningPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
@@ -6666,6 +6673,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 								if(iExpendGold > 0)
 								{
 									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+									owningPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
@@ -6677,6 +6685,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 								if(iExpendGold > 0)
 								{
 									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+									owningPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 								}
 								// Ashwin - make the patron actually count
 								if (!pFreeUnit->jumpToNearestValidPlot())
@@ -6692,6 +6701,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 								if(iExpendGold > 0)
 								{
 									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+									owningPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 								}
 								if (!pFreeUnit->jumpToNearestValidPlot())
 									pFreeUnit->kill(false);	// Could not find a valid spot!
@@ -6704,6 +6714,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 								if(iExpendGold > 0)
 								{
 									owningPlayer.GetTreasury()->ChangeGold(iExpendGold);
+									owningPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 								}
 								// GJS NQMP - Free Great Person is now actually free
 								//owningPlayer.incrementGreatPeopleCreated();
@@ -15157,6 +15168,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 				if (iExpendGold > 0)
 				{
 					kPlayer.GetTreasury()->ChangeGold(iExpendGold);
+					kPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 				}
 			}
 

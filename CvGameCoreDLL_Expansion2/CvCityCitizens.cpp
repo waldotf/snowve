@@ -2523,6 +2523,7 @@ void CvCityCitizens::DoSpawnGreatPerson(UnitTypes eUnit, bool bIncrementCount, b
 	if(iExpendGold > 0)
 	{
 		kPlayer.GetTreasury()->ChangeGold(iExpendGold);
+		kPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 	}
 
 	// Bump up the count

@@ -24045,6 +24045,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										if(iExpendGold > 0)
 										{
 											GetTreasury()->ChangeGold(iExpendGold);
+											GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 										}
 										pNewUnit->jumpToNearestValidPlot();
 										if (IsWarHero())
@@ -24060,6 +24061,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										if(iExpendGold > 0)
 										{
 											GetTreasury()->ChangeGold(iExpendGold);
+											GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 										}
 										CvPlot *pSpawnPlot = GetGreatAdmiralSpawnPlot(pNewUnit);
 										if (pNewUnit->plot() != pSpawnPlot)
@@ -24084,6 +24086,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										if(iExpendGold > 0)
 										{
 											GetTreasury()->ChangeGold(iExpendGold);
+											GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 										}
 									}
 									else if (pNewUnit->getUnitInfo().GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_WRITER"))
@@ -24096,6 +24099,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										if(iExpendGold > 0)
 										{
 											GetTreasury()->ChangeGold(iExpendGold);
+											GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 										}
 
 										if (pNewUnit->getUnitInfo().GetOneShotTourism() > 0)
@@ -24115,6 +24119,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										if(iExpendGold > 0)
 										{
 											GetTreasury()->ChangeGold(iExpendGold);
+											GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 										}
 										pNewUnit->jumpToNearestValidPlot();
 									}							
@@ -24128,6 +24133,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										if(iExpendGold > 0)
 										{
 											GetTreasury()->ChangeGold(iExpendGold);
+											GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 										}
 										pNewUnit->jumpToNearestValidPlot();
 									}
@@ -24144,6 +24150,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										if(iExpendGold > 0)
 										{
 											GetTreasury()->ChangeGold(iExpendGold);
+											GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 										}
 										pNewUnit->jumpToNearestValidPlot();
 									}
@@ -24157,6 +24164,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										if(iExpendGold > 0)
 										{
 											GetTreasury()->ChangeGold(iExpendGold);
+											GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 										}
 										pNewUnit->jumpToNearestValidPlot();
 									}
@@ -24170,6 +24178,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										if(iExpendGold > 0)
 										{
 											GetTreasury()->ChangeGold(iExpendGold);
+											GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 										}
 										pNewUnit->jumpToNearestValidPlot();
 									}
@@ -24183,6 +24192,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										if(iExpendGold > 0)
 										{
 											GetTreasury()->ChangeGold(iExpendGold);
+											GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 										}
 										pNewUnit->jumpToNearestValidPlot();
 									}
@@ -24199,6 +24209,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										if(iExpendGold > 0)
 										{
 											GetTreasury()->ChangeGold(iExpendGold);
+											GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 										}
 										incrementGreatPeopleCreated();
 										pNewUnit->jumpToNearestValidPlot();
