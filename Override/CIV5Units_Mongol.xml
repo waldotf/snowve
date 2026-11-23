@@ -230,7 +230,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_NO_SAVE">
 		<Text>
-			No AutoSave_Post_ save was found among the multiplayer autosaves, so the game can't be reloaded from one.
+			No AutoSave_Post_ save of the previous turn was found among the multiplayer autosaves, so the game can't be reloaded from one.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING_HOST">

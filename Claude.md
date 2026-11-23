@@ -717,10 +717,10 @@ so every client pauses at the same point in the message stream, and a player rej
 ## Reload from Autosave (UI/SnowveReload.*, UI/SnowveReloadUtils.lua)
 
 The host's "Reload from Autosave" (a text button in the map options panel, network games only, not hot seat or
-Pitboss) does a manual reload for everyone: back to the main menu, the host hosts its newest `AutoSave_Post_`
-multiplayer autosave, everyone joins, staging room. For undoing what Reset Turn can't (a policy, a city that starved
-in turn processing). Loading a save in place isn't possible: only the EXE loads, and in multiplayer only on a launch
-from the staging room. No DLL code.
+Pitboss) does a manual reload for everyone: back to the main menu, the host hosts the `AutoSave_Post_` multiplayer
+autosave of the previous turn (`Game.GetGameTurn() - 1`), everyone joins, staging room. For undoing what Reset Turn
+can't (a policy, a city that starved in turn processing). Loading a save in place isn't possible: only the EXE loads,
+and in multiplayer only on a launch from the staging room. No DLL code.
 
 - In game (`UI/SnowveReload.lua`, loaded from `UI/InGame.xml` after SnowveTurnResetLock): a confirmation names the
   save and its turn (`PreGame.GetFileHeader`). On Reload the host sends `{SNR=<token>}` as chat to everyone
@@ -731,12 +731,14 @@ from the staging room. No DLL code.
   token, time, internet or LAN. It expires after 300 s and is cleared once acted on, so the front end does nothing
   unless a reload is under way.
 - Front end: `UI/MainMenu.lua`'s `RestoreUI "MainMenu"` (after `Modding.ActivateDLC`) runs `SnowveReload_Continue` in
-  a `pcall`. The host re-finds the newest `AutoSave_Post_` and hosts it as `LoadMenu.lua` does (`SetLoadFileName`,
-  `SetWorldSize`, `HostInternetGame`/`HostLANGame` with `ReadActiveSlotCountFromSaveGame()`), lobby name
-  `Snowve reload <token>`; the engine then opens the staging room. Everyone else gets the server browser
+  a `pcall`. The host re-finds the `AutoSave_Post_` of the pending turn and hosts it as `LoadMenu.lua` does
+  (`SetLoadFileName`, `SetWorldSize`, `HostInternetGame`/`HostLANGame` with `ReadActiveSlotCountFromSaveGame()`),
+  lobby name `Snowve reload <token>`; the engine then opens the staging room. Everyone else gets the server browser
   (`MultiplayerSelectScreen/LobbyScreen`), where `UI/Lobby.lua` refreshes every 5 s for up to 120 s and joins the
   lobby with that name (`SnowveReload_TryJoin`). Back leaves the search. On any failure a popup says to finish by hand.
-- The newest save is picked by file time (`UI.GetSavedGameModificationTimeRaw`, as the Load Game screen sorts).
+- The save is picked by the turn in its name, not by file time: the autosave folder keeps later turns from earlier
+  sessions. The turn goes to the front end in the pending reload (`ReloadTurn`). Among several of that turn the newest
+  by `UI.GetSavedGameModificationTimeRaw` wins; its halves are signed 32-bit, so a negative low half gets 2^32 added.
 - Untested in game when written; `docs/probes/reload-flow.lua` runs the same steps by hand from FireTuner.
 
 ## No humans left: turns held (CvGame::UpdateNoHumansPause)

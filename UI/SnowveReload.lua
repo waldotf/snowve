@@ -2,7 +2,7 @@
 -- Snowve Reload, in game: the host's confirmation, the message to everyone, and leaving for the main menu
 --
 -- The host clicks "Reload from Autosave" in the map options panel (UI/MiniMapPanel.lua, LuaEvents.SnowveReloadOpen).
--- This screen names the newest AutoSave_Post_ save and its turn and asks to confirm. On Reload the host sends a
+-- This screen names the AutoSave_Post_ save of the previous turn and asks to confirm. On Reload the host sends a
 -- chat line "{SNR=<token>}" to everyone (UI/DiploCorner.lua hides it), sets its pending reload (SnowveReloadUtils.lua)
 -- and waits for every other player to leave, at most EXIT_WAIT_SECONDS, before leaving itself: leaving last keeps
 -- the game from handing the host role to someone else. Every other client that gets the line from the host sets its
@@ -64,7 +64,7 @@ LuaEvents.SnowveReloadOpen.Add( function()
 	if g_bLeaving or not SnowveReload_IsAvailable() then
 		return;
 	end
-	local sFile = SnowveReload_FindPostAutosave();
+	local sFile = SnowveReload_FindPostAutosave( SnowveReload_TargetTurn() );
 	if sFile == nil then
 		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_RELOAD_NO_SAVE" ) );
 		return;
@@ -90,7 +90,7 @@ Controls.Yes:RegisterCallback( Mouse.eLClick, function()
 	end
 	math.randomseed( os.time() );
 	local iToken = math.random( 10000, 99999 );
-	SnowveReload_SetPending( SNOWVE_RELOAD_ROLE_HOST, iToken, PreGame.IsInternetGame() );
+	SnowveReload_SetPending( SNOWVE_RELOAD_ROLE_HOST, iToken, PreGame.IsInternetGame(), SnowveReload_TargetTurn() );
 	g_bLeaving = true;
 	g_bHostLeaving = true;
 	g_fLeaveAt = os.clock() + EXIT_WAIT_SECONDS;
