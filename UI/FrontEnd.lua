@@ -106,6 +106,7 @@ Controls.SnowveLinks:CalculateSize();
 Controls.SnowveLinks:ReprocessAnchoring();
 LuaEvents.SnowveMainMenuShown.Add( function( bShown )
 	Controls.SnowveLinks:SetHide( not bShown );
+	Controls.SnowveMainMenuDarken:SetHide( not bShown );	-- the gradient behind the main menu's buttons
 end );
 
 include( "MPGameDefaults" );	-- Snowve: SnowveRescanMapsIfStale

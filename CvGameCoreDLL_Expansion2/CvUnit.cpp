@@ -11469,7 +11469,7 @@ int CvUnit::GetGenericMaxStrengthModifier(const CvUnit* pOtherUnit, const CvPlot
 
 //	--------------------------------------------------------------------------------
 /// What is the max strength of this Unit when attacking?
-int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot, const CvUnit* pDefender) const
+int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot, const CvUnit* pDefender, int iModifierAdjust) const
 {
 	VALIDATE_OBJECT
 
@@ -11655,6 +11655,8 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 			iModifier += attackWoundedModifier();
 	}
 
+	iModifier -= iModifierAdjust;
+
 	// Unit can't drop below 10% strength
 	if(iModifier < -90)
 		iModifier = -90;
@@ -11667,7 +11669,7 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 
 //	--------------------------------------------------------------------------------
 /// What is the max strength of this Unit when defending?
-int CvUnit::GetMaxDefenseStrength(const CvPlot* pInPlot, const CvUnit* pAttacker, bool bFromRangedAttack) const
+int CvUnit::GetMaxDefenseStrength(const CvPlot* pInPlot, const CvUnit* pAttacker, bool bFromRangedAttack, int iModifierAdjust) const
 {
 	VALIDATE_OBJECT
 
@@ -11771,6 +11773,8 @@ int CvUnit::GetMaxDefenseStrength(const CvPlot* pInPlot, const CvUnit* pAttacker
 		iModifier += iTempModifier;
 	}
 
+	iModifier -= iModifierAdjust;
+
 	// Unit can't drop below 10% strength
 	if(iModifier < -90)
 		iModifier = -90;
@@ -11788,6 +11792,289 @@ int CvUnit::GetMaxDefenseStrength(const CvPlot* pInPlot, const CvUnit* pAttacker
 	}
 
 	return std::max(1, iCombat);
+}
+
+//	--------------------------------------------------------------------------------
+// Promotion Damage graph (REPLAYDATASET_PROMOTIONDAMAGE): the promotions counted are the ones a unit has that its unit
+// type doesn't give it for free (Unit_FreePromotions): those it earned or got from a building, policy, trait or belief.
+// A unit type's own abilities (a Pikeman's bonus against mounted units) aren't promotions to the player.
+static bool IsPromotionCountedForCombatGraph(const CvUnit& kUnit, PromotionTypes ePromotion)
+{
+	return kUnit.isHasPromotion(ePromotion) && !kUnit.getUnitInfo().GetFreePromotions(ePromotion);
+}
+
+// What the promotion part of GetGenericMaxStrengthModifier depends on, worked out once per fight
+struct PromotionGenericContext
+{
+	bool bAdjacentFriend;		// GetAdjacentModifier applies
+	bool bStackedGeneral;		// GetGreatGeneralCombatModifier applies
+	int iFlankBase;				// the flanking bonus GetFlankAttackModifier raises, 0 if none
+	int iLands;					// 0 no battle plot, 1 friendly territory, 2 outside it
+	int iCapitalDistance;		// distance to the capital while capital defense applies, else -1
+	bool bNearFriendlyMinor;
+	const CvUnit* pOther;
+};
+
+static void InitPromotionGenericContext(PromotionGenericContext& kCtx, const CvUnit& kUnit, const CvUnit* pOtherUnit, const CvPlot* pBattlePlot, bool bIgnoreUnitAdjacency, bool bIncludeAdjacentFriend)
+{
+	kCtx.bAdjacentFriend = bIncludeAdjacentFriend && kUnit.GetAdjacentModifier() != 0 && kUnit.IsFriendlyUnitAdjacent(/*bCombatUnit*/ true);
+	kCtx.bStackedGeneral = kUnit.GetGreatGeneralCombatModifier() != 0 && kUnit.IsNearGreatGeneral() && !kUnit.IsIgnoreGreatGeneralBenefit() && kUnit.IsStackedGreatGeneral();
+	kCtx.iFlankBase = 0;
+	kCtx.iLands = 0;
+	kCtx.iCapitalDistance = -1;
+	kCtx.bNearFriendlyMinor = false;
+	kCtx.pOther = pOtherUnit;
+
+	if(pBattlePlot != NULL)
+	{
+		kCtx.iLands = pBattlePlot->IsFriendlyTerritory(kUnit.getOwner()) ? 1 : 2;
+
+		if(kUnit.GetCapitalDefenseModifier() > 0)
+		{
+			CvCity* pCapital = GET_PLAYER(kUnit.getOwner()).getCapitalCity();
+			if(pCapital)
+			{
+				const int iDistanceToCapital = plotDistance(pBattlePlot->getX(), pBattlePlot->getY(), pCapital->getX(), pCapital->getY());
+				if(kUnit.GetCapitalDefenseModifier() + iDistanceToCapital * kUnit.GetCapitalDefenseFalloff() > 0)
+				{
+					kCtx.iCapitalDistance = iDistanceToCapital;
+				}
+			}
+		}
+
+		kCtx.bNearFriendlyMinor = kUnit.getCombatStrengthNearFriendlyMinor() > 0 && kUnit.IsNearFriendlyMinor();
+	}
+
+	if(pOtherUnit != NULL && !bIgnoreUnitAdjacency && kUnit.GetFlankAttackModifier() > 0)
+	{
+		kCtx.iFlankBase = /*15*/ GC.getBONUS_PER_ADJACENT_FRIEND() * pOtherUnit->GetNumEnemyUnitsAdjacent(&kUnit);
+	}
+}
+
+static void AddPromotionGenericMods(CvUnit::PromotionCombatMods& kMods, const CvPromotionEntry& kPromo, const PromotionGenericContext& kCtx)
+{
+	kMods.iAlways += kPromo.GetCombatPercent();
+	if(kCtx.bAdjacentFriend)
+		kMods.iAlways += kPromo.GetAdjacentMod();
+	if(kCtx.bStackedGeneral)
+		kMods.iAlways += kPromo.GetGreatGeneralCombatModifier();
+	if(kCtx.iLands == 1)
+		kMods.iAlways += kPromo.GetFriendlyLandsModifier();
+	else if(kCtx.iLands == 2)
+		kMods.iAlways += kPromo.GetOutsideFriendlyLandsModifier();
+	if(kCtx.iCapitalDistance >= 0)
+		kMods.iAlways += kPromo.GetCapitalDefenseModifier() + kCtx.iCapitalDistance * kPromo.GetCapitalDefenseFalloff();
+	if(kCtx.bNearFriendlyMinor)
+		kMods.iAlways += kPromo.GetCombatStrengthNearFriendlyMinor();
+	if(kCtx.iFlankBase > 0)
+		kMods.iAlways += kCtx.iFlankBase * kPromo.GetFlankAttackModifier() / 100;
+
+	if(kCtx.pOther != NULL)
+	{
+		if(kCtx.pOther->getUnitClassType() != NO_UNITCLASS)
+			kMods.iVsUnit += kPromo.GetUnitClassModifierPercent(kCtx.pOther->getUnitClassType());
+		if(kCtx.pOther->getUnitCombatType() != NO_UNITCOMBAT)
+			kMods.iVsUnit += kPromo.GetUnitCombatModifierPercent(kCtx.pOther->getUnitCombatType());
+		kMods.iVsUnit += kPromo.GetDomainModifierPercent(kCtx.pOther->getDomainType());
+	}
+}
+
+// Open, rough, hills, feature and terrain bonuses on a plot that isn't a city, as GetMaxAttackStrength and GetMaxDefenseStrength
+// add them up
+static int GetPromotionPlotMod(const CvPromotionEntry& kPromo, const CvPlot& kPlot, bool bAttack)
+{
+	int iMod = 0;
+	if(kPlot.isHills())
+		iMod += bAttack ? kPromo.GetHillsAttackPercent() : kPromo.GetHillsDefensePercent();
+	if(kPlot.isOpenGround())
+		iMod += bAttack ? kPromo.GetOpenAttackPercent() : kPromo.GetOpenDefensePercent();
+	if(kPlot.isRoughGround())
+		iMod += bAttack ? kPromo.GetRoughAttackPercent() : kPromo.GetRoughDefensePercent();
+	if(kPlot.getFeatureType() != NO_FEATURE)
+	{
+		iMod += bAttack ? kPromo.GetFeatureAttackPercent(kPlot.getFeatureType()) : kPromo.GetFeatureDefensePercent(kPlot.getFeatureType());
+	}
+	else
+	{
+		iMod += bAttack ? kPromo.GetTerrainAttackPercent(kPlot.getTerrainType()) : kPromo.GetTerrainDefensePercent(kPlot.getTerrainType());
+		if(kPlot.isHills())
+			iMod += bAttack ? kPromo.GetTerrainAttackPercent(TERRAIN_HILL) : kPromo.GetTerrainDefensePercent(TERRAIN_HILL);
+	}
+	return iMod;
+}
+
+//	--------------------------------------------------------------------------------
+/// The promotion part of GetMaxAttackStrength (same arguments), plus Clausewitz's Legacy
+void CvUnit::GetPromotionAttackMods(PromotionCombatMods& kMods, const CvPlot* pFromPlot, const CvPlot* pToPlot, const CvUnit* pDefender) const
+{
+	VALIDATE_OBJECT
+	kMods = PromotionCombatMods();
+
+	const bool bIsEmbarkedAttackingLand = isEmbarked() && (pToPlot && !pToPlot->isWater());
+	if((isEmbarked() && !bIsEmbarkedAttackingLand) || GetBaseCombatStrength(bIsEmbarkedAttackingLand) == 0)
+		return;
+
+	// Clausewitz's Legacy (Policies.AttackBonusTurns) is no promotion, but a flat attack bonus like Lightning Warfare's
+	if(GET_PLAYER(getOwner()).GetAttackBonusTurns() > 0)
+		kMods.iAlways += /*20*/ GC.getPOLICY_ATTACK_BONUS_MOD();
+
+	PromotionGenericContext kCtx;
+	InitPromotionGenericContext(kCtx, *this, pDefender, pToPlot, /*bIgnoreUnitAdjacency*/ false, /*bIncludeAdjacentFriend*/ true);
+
+	bool bHigherElevation = false;
+	if(pFromPlot && pToPlot)
+		bHigherElevation = (pFromPlot->isMountain() && !pToPlot->isMountain()) || (pFromPlot->isHills() && pToPlot->isFlatlands());
+	const bool bForeignGoldenAge = pToPlot && pToPlot->getOwner() != getOwner() && GET_PLAYER(getOwner()).isGoldenAge();
+	const bool bCity = pToPlot && pToPlot->isCity();
+	const bool bFriendlyLands = pToPlot && pToPlot->IsFriendlyTerritory(getOwner());
+	const bool bFortified = pDefender && pDefender->getFortifyTurns() > 0;
+	const bool bWounded = pDefender && pDefender->getDamage() > 0;
+
+	for(int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+	{
+		const PromotionTypes ePromotion = static_cast<PromotionTypes>(iI);
+		CvPromotionEntry* pkPromo = GC.getPromotionInfo(ePromotion);
+		if(pkPromo == NULL || !IsPromotionCountedForCombatGraph(*this, ePromotion))
+			continue;
+
+		AddPromotionGenericMods(kMods, *pkPromo, kCtx);
+		kMods.iAlways += pkPromo->GetAttackMod();
+
+		if(pToPlot != NULL)
+		{
+			if(bHigherElevation)
+				kMods.iAlways += pkPromo->GetHeavyChargeDownhill();
+			if(bForeignGoldenAge)
+				kMods.iAlways += pkPromo->GetGoldenAgeForeignAttackBonus();
+			if(bCity)
+				kMods.iAlways += pkPromo->GetCityAttackPercent();
+			else
+				kMods.iTerrain += GetPromotionPlotMod(*pkPromo, *pToPlot, /*bAttack*/ true);
+			if(bFriendlyLands)
+				kMods.iAlways += pkPromo->GetFriendlyLandsAttackModifier();
+		}
+
+		if(pDefender != NULL)
+		{
+			if(pDefender->getUnitClassType() != NO_UNITCLASS)
+				kMods.iVsUnit += pkPromo->GetUnitClassAttackModifier(pDefender->getUnitClassType());
+			if(bFortified)
+				kMods.iAlways += pkPromo->GetAttackFortifiedMod();
+			if(bWounded)
+				kMods.iAlways += pkPromo->GetAttackWoundedMod();
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// The promotion part of GetMaxDefenseStrength (same arguments)
+void CvUnit::GetPromotionDefenseMods(PromotionCombatMods& kMods, const CvPlot* pInPlot, const CvUnit* pAttacker, bool bFromRangedAttack) const
+{
+	VALIDATE_OBJECT
+	kMods = PromotionCombatMods();
+
+	if(m_bEmbarked || GetBaseCombatStrength() == 0)
+		return;
+
+	PromotionGenericContext kCtx;
+	InitPromotionGenericContext(kCtx, *this, pAttacker, pInPlot, /*bIgnoreUnitAdjacency*/ bFromRangedAttack, /*bIncludeAdjacentFriend*/ true);
+
+	for(int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+	{
+		const PromotionTypes ePromotion = static_cast<PromotionTypes>(iI);
+		CvPromotionEntry* pkPromo = GC.getPromotionInfo(ePromotion);
+		if(pkPromo == NULL || !IsPromotionCountedForCombatGraph(*this, ePromotion))
+			continue;
+
+		AddPromotionGenericMods(kMods, *pkPromo, kCtx);
+		kMods.iAlways += pkPromo->GetDefenseMod();
+		if(bFromRangedAttack)
+			kMods.iAlways += pkPromo->GetRangedDefenseMod();
+
+		if(pInPlot != NULL)
+		{
+			if(pInPlot->isCity())
+				kMods.iAlways += pkPromo->GetCityDefensePercent();
+			kMods.iTerrain += GetPromotionPlotMod(*pkPromo, *pInPlot, /*bAttack*/ false);
+		}
+
+		if(pAttacker != NULL && pAttacker->getUnitClassType() != NO_UNITCLASS)
+			kMods.iVsUnit += pkPromo->GetUnitClassDefenseModifier(pAttacker->getUnitClassType());
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// The promotion part of GetMaxRangedCombatStrength (same arguments)
+void CvUnit::GetPromotionRangedMods(PromotionCombatMods& kMods, const CvUnit* pOtherUnit, const CvCity* pCity, bool bAttacking, bool bForRangedAttack) const
+{
+	VALIDATE_OBJECT
+	kMods = PromotionCombatMods();
+
+	if((isRangedSupportFire() ? GetBaseCombatStrength() / 2 : GetBaseRangedCombatStrength()) == 0)
+		return;
+
+	// GetMaxRangedCombatStrength has the stacked Great General and the bonuses against the other unit, but no battle plot,
+	// flanking or adjacent friend
+	PromotionGenericContext kCtx;
+	InitPromotionGenericContext(kCtx, *this, pOtherUnit, /*pBattlePlot*/ NULL, /*bIgnoreUnitAdjacency*/ true, /*bIncludeAdjacentFriend*/ false);
+
+	const CvPlot* pTargetPlot = (pOtherUnit != NULL && bForRangedAttack) ? pOtherUnit->plot() : NULL;
+	const bool bFriendlyLands = pTargetPlot && pTargetPlot->IsFriendlyTerritory(getOwner());
+	const bool bFortified = pOtherUnit && pOtherUnit->getFortifyTurns() > 0;
+	const bool bWounded = pOtherUnit && pOtherUnit->getDamage() > 0;
+
+	for(int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+	{
+		const PromotionTypes ePromotion = static_cast<PromotionTypes>(iI);
+		CvPromotionEntry* pkPromo = GC.getPromotionInfo(ePromotion);
+		if(pkPromo == NULL || !IsPromotionCountedForCombatGraph(*this, ePromotion))
+			continue;
+
+		AddPromotionGenericMods(kMods, *pkPromo, kCtx);
+
+		if(pOtherUnit != NULL)
+		{
+			if(bFortified)
+				kMods.iAlways += pkPromo->GetAttackFortifiedMod();
+			if(bWounded)
+				kMods.iAlways += pkPromo->GetAttackWoundedMod();
+
+			if(bForRangedAttack)
+			{
+				if(pOtherUnit->getUnitClassType() != NO_UNITCLASS)
+					kMods.iVsUnit += pkPromo->GetUnitClassAttackModifier(pOtherUnit->getUnitClassType());
+				if(pTargetPlot->isOpenGround())
+					kMods.iTerrain += pkPromo->GetOpenRangedAttackMod();
+				if(pTargetPlot->isRoughGround())
+					kMods.iTerrain += pkPromo->GetRoughRangedAttackMod();
+				kMods.iAlways += bFriendlyLands ? pkPromo->GetFriendlyLandsModifier() : pkPromo->GetOutsideFriendlyLandsModifier();
+			}
+			else
+			{
+				kMods.iAlways += pkPromo->GetRangedDefenseMod();
+				if(pOtherUnit->getUnitClassType() != NO_UNITCLASS)
+					kMods.iVsUnit += pkPromo->GetUnitClassDefenseModifier(pOtherUnit->getUnitClassType());
+			}
+		}
+
+		if(pCity != NULL)
+			kMods.iAlways += pkPromo->GetCityAttackPercent();
+		if(bForRangedAttack)
+			kMods.iAlways += pkPromo->GetRangedAttackModifier();
+		kMods.iAlways += bAttacking ? pkPromo->GetAttackMod() : pkPromo->GetDefenseMod();
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// How much of the % modifier kMine the Promotion Damage graph credits to promotions in a fight against kTheirs: every
+/// iAlways bonus; a terrain or against-unit bonus only by what it is more than the opponent's of the same kind (Ambush
+/// Formation against Ambush Formation counts for neither). Penalties stay. Never below 0.
+int CvUnit::GetNetPromotionCombatModifier(const PromotionCombatMods& kMine, const PromotionCombatMods& kTheirs)
+{
+	int iNet = kMine.iAlways;
+	iNet += (kMine.iTerrain > 0) ? std::max(0, kMine.iTerrain - std::max(0, kTheirs.iTerrain)) : kMine.iTerrain;
+	iNet += (kMine.iVsUnit > 0) ? std::max(0, kMine.iVsUnit - std::max(0, kTheirs.iVsUnit)) : kMine.iVsUnit;
+	return std::max(0, iNet);
 }
 
 //	--------------------------------------------------------------------------------
@@ -11842,7 +12129,7 @@ int CvUnit::GetBaseRangedCombatStrength() const
 
 
 //	--------------------------------------------------------------------------------
-int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* pCity, bool bAttacking, bool bForRangedAttack) const
+int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* pCity, bool bAttacking, bool bForRangedAttack, int iModifierAdjust) const
 {
 	VALIDATE_OBJECT
 	int iModifier;
@@ -12111,6 +12398,8 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 		iModifier += getDefenseModifier();
 	}
 
+	iModifier -= iModifierAdjust;
+
 	// Unit can't drop below 10% strength
 	if(iModifier < -90)
 		iModifier = -90;
@@ -12155,11 +12444,11 @@ bool CvUnit::canAirDefend(const CvPlot* pPlot) const
 
 
 //	--------------------------------------------------------------------------------
-int CvUnit::GetAirCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bIncludeRand, int iAssumeExtraDamage) const
+int CvUnit::GetAirCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bIncludeRand, int iAssumeExtraDamage, int iModifierAdjust) const
 {
 	VALIDATE_OBJECT
 
-	int iAttackerStrength = GetMaxRangedCombatStrength(pDefender, pCity, /*bAttacking*/ true, /*bForRangedAttack*/ true);
+	int iAttackerStrength = GetMaxRangedCombatStrength(pDefender, pCity, /*bAttacking*/ true, /*bForRangedAttack*/ true, iModifierAdjust);
 	int iDefenderStrength;
 
 	// Unit is Defender
@@ -12243,11 +12532,11 @@ int CvUnit::GetAirCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bInc
 
 
 //	--------------------------------------------------------------------------------
-int CvUnit::GetRangeCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bIncludeRand, int iAssumeExtraDamage) const
+int CvUnit::GetRangeCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bIncludeRand, int iAssumeExtraDamage, int iModifierAdjust) const
 {
 	VALIDATE_OBJECT
 
-	int iAttackerStrength = GetMaxRangedCombatStrength(pDefender, pCity, true, /*bForRangedAttack*/ true);
+	int iAttackerStrength = GetMaxRangedCombatStrength(pDefender, pCity, true, /*bForRangedAttack*/ true, iModifierAdjust);
 	int iDefenderStrength;
 
 	CvPlayerAI& kPlayer = GET_PLAYER(getOwner());

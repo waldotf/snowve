@@ -77,6 +77,7 @@ public:
 	int CalculateGrossGoldTimes100();
 	int GetLifetimeGrossGold();
 	int GetLifetimeNetGold() const;
+	void ChangeLifetimeNetGold(int iChange);
 	int CalculateBaseNetGold();
 	int CalculateBaseNetGoldTimes100();
 	int CalculateUnitCost(int& iFreeUnits, int& iPaidUnits, int& iBaseUnitCost, int& iExtraCost);

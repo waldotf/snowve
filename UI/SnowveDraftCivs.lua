@@ -30,15 +30,15 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_MACEDON", Tier = "S", Rating = 4.13 },	-- Macedonia
 	{ Type = "CIVILIZATION_NETHERLANDS", Tier = "S", Rating = 4.13 },	-- Netherlands
 	{ Type = "CIVILIZATION_VATICAN", Tier = "S", Rating = 4.07 },	-- Papal States
+	{ Type = "CIVILIZATION_HAN", Tier = "S", Rating = 4.00 },	-- Han
 	{ Type = "CIVILIZATION_GERMANY", Tier = "S", Rating = 3.97 },	-- Germany
-	{ Type = "CIVILIZATION_ROC_QUEBEC", Tier = "S", Rating = 3.96 },	-- Quebec
 	-- Tier A
-	{ Type = "CIVILIZATION_HAN", Tier = "A", Rating = 4.00 },	-- Han
 	{ Type = "CIVILIZATION_MAYA", Tier = "A", Rating = 3.95 },	-- Maya
 	{ Type = "CIVILIZATION_BELGIUM", Tier = "A", Rating = 3.94 },	-- Belgium
 	{ Type = "CIVILIZATION_ETHIOPIA", Tier = "A", Rating = 3.94 },	-- Ethiopia
 	{ Type = "CIVILIZATION_FINNS", Tier = "A", Rating = 3.91 },	-- Finland
 	{ Type = "CIVILIZATION_CROATIA", Tier = "A", Rating = 3.85 },	-- Croatia
+	{ Type = "CIVILIZATION_ROC_QUEBEC", Tier = "A", Rating = 3.85 },	-- Quebec
 	{ Type = "CIVILIZATION_HUNS", Tier = "A", Rating = 3.78 },	-- Huns
 	{ Type = "CIVILIZATION_DENMARK", Tier = "A", Rating = 3.76 },	-- Denmark
 	{ Type = "CIVILIZATION_HORDE", Tier = "A", Rating = 3.75 },	-- Golden Horde

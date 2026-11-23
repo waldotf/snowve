@@ -6246,6 +6246,7 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 				if(iExpendGold > 0)
 				{
 					kPlayer.GetTreasury()->ChangeGold(iExpendGold);
+					kPlayer.GetTreasury()->ChangeLifetimeNetGold(iExpendGold);	// counts toward the Total Gold Generated graph
 				}
 				if (GC.GetGameUnits()->GetEntry(eLoopUnit)->GetUnitClassType() == GC.getInfoTypeForString("UNITCLASS_SCIENTIST"))
 				{

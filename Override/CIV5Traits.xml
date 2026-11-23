@@ -12112,7 +12112,7 @@
 
 	<!-- Quebec (Rene Levesque): ported from the skirm branch. The unique ability is
 	     Trait_GoldSpentYieldChanges: every full 100 Gold invested in one city pays that city
-	     +1 Culture and +1 Gold (CvCity::DoGoldSpentTraitYields).
+	     +1 Culture (CvCity::DoGoldSpentTraitYields). It also paid +1 Gold until that was taken out.
 	     Champlain's tile discount is UnitPromotions.StandingPlotBuyCostDiscount on PROMOTION_CHAMPLAIN
 	     in CIV5Controls.xml, applied by CvCity::GetBuyPlotCost. Skirm's border-city penalty is replaced
 	     by a pair that cancels out: Trait_DomesticBorderCityYieldChanges pays a city whose borders meet
@@ -12144,11 +12144,6 @@
 		<Row>
 			<TraitType>TRAIT_NEW_FRANCE</TraitType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<TraitType>TRAIT_NEW_FRANCE</TraitType>
-			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Trait_GoldSpentYieldChanges>

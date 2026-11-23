@@ -12978,6 +12978,13 @@ Fruitstrike
 			<Type>REPLAYDATASET_FOODKEPT</Type>
 			<Description>TXT_KEY_REPLAY_DATA_FOODKEPT</Description>
 		</Row>
+		<!-- HP taken off other units and cities that the dealer's promotions account for, in the Combat graph; see
+		     RecordPromotionDamage in CvUnitCombat.cpp -->
+		<Row>
+			<ID>116</ID>
+			<Type>REPLAYDATASET_PROMOTIONDAMAGE</Type>
+			<Description>TXT_KEY_REPLAY_DATA_PROMOTIONDAMAGE</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

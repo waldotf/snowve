@@ -255,7 +255,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_READY_BLOCKED">
 		<Text>
-			[COLOR_WARNING_TEXT]Not ready yet:[ENDCOLOR] {1_List}. Ready works once every slot has a player who is connected and has a ping.
+			[COLOR_WARNING_TEXT]Waiting to ready up:[ENDCOLOR] {1_List}. You will be ready as soon as every slot has a player who is connected and has a ping. Click Ready again to cancel.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_READY_EMPTY_SLOT">
@@ -273,9 +273,39 @@
 			no ping to {1_Name} yet
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_AUTO">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Everyone is connected:[ENDCOLOR] you are now ready.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_CANCELLED">
+		<Text>
+			You are no longer waiting to ready up.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_WAITING_TT">
+		<Text>
+			Waiting for every player to connect: you will be ready as soon as they are. Click to cancel.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_READY_UNREADIED">
 		<Text>
-			[COLOR_WARNING_TEXT]A player disconnected, so you are no longer ready.[ENDCOLOR] Ready up again once everyone is connected.
+			[COLOR_WARNING_TEXT]A player disconnected, so you are no longer ready.[ENDCOLOR] You will be ready again once everyone is connected. Click Ready to cancel.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_VP_TAB_VICTORY">
+		<Text>
+			Victory Progress
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_VP_TAB_GRAPHS">
+		<Text>
+			Team Graphs
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_VP_TAB_GRAPHS_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Team Graphs[ENDCOLOR][NEWLINE]The replay graphs of you and your teammates up to this turn. Other teams are not shown.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_MAPINFO_OPEN_TT"> 
@@ -14389,7 +14419,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES"> 
 			<Text>
-				7% faster [ICON_FOOD] Growth Rate. +7 [ICON_PEACE] Faith whenever a city grows.
+				10% faster [ICON_FOOD] Growth Rate. +5 [ICON_PEACE] Faith whenever a city grows.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_FERTILITY_RITES_SHORT"> 
@@ -117123,6 +117153,21 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SNOWVE_MO_SORT_PROMOTIONS">
 			<Text>Sort by number of chosen promotions</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_UNIT_LIST_FULL_MOVES">
+			<Text>[ICON_MOVES] Has not moved this turn.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_UNIT_LIST_HEALING">
+			<Text>Damaged and has not moved this turn: heals at the end of the turn.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_UNIT_LIST_FULL_MOVES_EMBARKED">
+			<Text>[ICON_MOVES] Has not moved this turn (embarked units don't heal).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_UNIT_LIST_INTERCEPTING">
+			<Text>On intercept: will intercept enemy air attacks in range.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_UNIT_LIST_INTERCEPT_SPENT">
+			<Text>On intercept, but has already intercepted this turn: won't intercept again until next turn.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_SNOW_PENALTY">
 			<Text>Snow Penalty</Text>
 		</Replace>
@@ -121150,6 +121195,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				Fighting Ability
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_REPLAY_TEAM_TOTALS">
+			<Text>Team Totals</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SNOWVE_REPLAY_TEAM_TOTALS_TT">
+			<Text>One line per team: the sum of its players' values each turn. Fighting Ability is their average; Techs Known and Revealed Tiles are the team's own count. The religion comparison compares the teams' summed yields.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUKEDAMAGEDEALT">
 			<Text>
 				Damage Done with Nukes
@@ -121158,6 +121209,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUKEUNITSKILLED">
 			<Text>
 				Units Killed with Nukes
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_PROMOTIONDAMAGE">
+			<Text>
+				Extra Damage from Promotions
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNEMPLOYEDCITIZENS">
@@ -144358,7 +144414,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]Patronage[ENDCOLOR][NEWLINE][NEWLINE]Adopting Patronage allows the construction of 2 Supermarkets and 1 Embassay. Unlocks building the Forbidden Palace. 
-				[NEWLINE][NEWLINE]Adopting all policies in the Patronage tree will grant +10% [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_RESEARCH] Science in the [ICON_CAPITAL] Capital and the Embassay and allows purchasing of 1 [ICON_GREAT_PEOPLE] great person of every kind with exception to a scientist in the [ICON_CAPITAL] Capital.
+				[NEWLINE][NEWLINE]Adopting all policies in the Patronage tree will grant +10% [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_RESEARCH] Science in the [ICON_CAPITAL] Capital and the Embassay and allows purchasing of 1 [ICON_GREAT_PEOPLE] great person of every kind except a scientist or a general in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_EMBASSAY">
@@ -145175,7 +145231,7 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Founder of the Parti Québécois</Text>
     </Row>
 	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE">
-      <Text>+1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold per turn in a city for every 100 [ICON_GOLD] Gold spent in a city. Gain +1 [ICON_FOOD] Food in cities that touch borders with an internal city, -1 [ICON_FOOD] Food in cities that touch a foreign border.</Text>
+      <Text>+1 [ICON_CULTURE] Culture per turn in a city for every 100 [ICON_GOLD] Gold spent in a city. Gain +1 [ICON_FOOD] Food in cities that touch borders with an internal city, -1 [ICON_FOOD] Food in cities that touch a foreign border.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_NEW_FRANCE_SHORT">
       <Text>Maîtres chez nous</Text>

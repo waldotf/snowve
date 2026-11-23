@@ -1912,7 +1912,7 @@ Receives a second attack, unlike the Rifleman it replaces.
 **Leader**: René Lévesque
 
 ### Unique Ability: Maîtres chez nous
-+1 Culture and +1 Gold per turn in a city for every 100 Gold spent in a city. Gain +1 Food in cities that touch borders with an internal city; -1 Food in cities that touch a foreign border.
++1 Culture per turn in a city for every 100 Gold spent in a city. Gain +1 Food in cities that touch borders with an internal city; -1 Food in cities that touch a foreign border.
 
 ### Unique Building
 

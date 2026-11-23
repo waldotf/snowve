@@ -877,9 +877,53 @@ saved by name, and the DLL fills an ID gap with a NULL info).
 Ready only goes on when every other row of the staging room's player list (`Matchmaking.GetPlayerList()`) is filled
 and reachable: no open slot (a loaded game's reserved slot included), every human slot and every occupied observer
 slot connected and not hot joining, and a ping to each (`Network.GetPingTime` >= 0; the ping column is blank until
-there is one). Otherwise the click is undone (`OnReadyCheck`) and a local chat note lists what is missing
-(`TXT_KEY_SNOWVE_READY_*`). When anyone disconnects (`OnDisconnect`), a ready player is set back to not ready. Off in
-hot seat, on a dedicated server and once `PreGame.GameStarted()` (hot joins). UI only; each player's own Ready.
+there is one). A click before that is remembered (`g_bReadyWhenConnected`): the box shows a faded check (`SetAlpha`
+0.5, re-applied by `SnowveReady_UpdateCheckbox` after `UpdateDisplay` resets the box), a local chat note lists what
+is missing (`TXT_KEY_SNOWVE_READY_*`), and `SnowveReady_Update` (from `OnUpdate`, twice a second) readies up once
+nothing is; clicking the faded check cancels. When anyone disconnects (`OnDisconnect`), a ready player is set back to
+not ready and waits the same way. The wait is local, never sent, and ends when the staging room closes (not when the
+Civilopedia hides it). Off in hot seat, on a dedicated server and once `PreGame.GameStarted()` (hot joins). UI only;
+each player's own Ready.
+
+## Team Graphs tab in Victory Progress (UI/VictoryProgress.*, UI/ReplayViewer.lua)
+
+Victory Progress has two tabs: Team Graphs (first, and the one it opens on) and Victory Progress. The entry that
+opens the screen (the additional information menu, EUI's trophy button) is named "Team Graphs" in `UI/DiploCorner.lua`;
+EUI picks those buttons' icons by their text, so the entry gives its icon in `art`. `UI/VictoryProgress.xml` is a copy of BNW's (EUI ships
+none) with a tab bar under the title, everything below it 32px lower and the frame 32px taller (`Offset` 0,20 so it
+still fits 768px screens; on Team Graphs `SetTab` makes it 634 high, top kept, so its bottom comes up to the graphs),
+and a `LuaContext` of the replay viewer with ID `TeamGraphs`, declared on the screen after
+the Grid. `UI/ReplayViewer.lua` checks that ID (`g_bIsTeamGraphs`), like it does `EndGameReplay`: built from the current
+game each time it is shown, Graphs panel only (the Messages/Graphs/Map pulldown hidden, messages and plots never
+read), and only players on `Game.GetActiveTeam()` (an observer sees everyone). Its `MainPanel` stays centered on the
+screen with `TEAM_GRAPHS_OFFSET_Y` (-25: 4px under the tabs; keep it in step with `FRAME_HEIGHT_GRAPHS`), and the hover box adds MainPanel's offset. Behind it Victory Progress shows the end
+game screen's background (`VICTORY_TIME`'s `VictoryBackground`) at 1/8 alpha, as EndGameMenu does; without it the
+graphs sat on near-black. It sets no input handler (its `OnBack`
+deactivates mods); Victory Progress handles Esc. The picked tab and graph are kept between openings
+(`g_EndGameRestore`, dropped when the active player changes). UI only, nothing sent.
+
+## Extra Damage from Promotions graph (REPLAYDATASET_PROMOTIONDAMAGE, CvUnitCombat.cpp)
+
+In the Combat graph group: the HP a player's units took off other units and cities that their promotions account for.
+Recorded when a combat is generated (`RecordPromotionDamage`): the hit's real damage (capped at the HP left) times
+`(with - without) / with`, where both are the same hit worked out without a roll, the second with the dealer's net
+promotion modifier taken off its summed % modifier before the -90 floor (the `iModifierAdjust` argument of
+`GetMaxAttackStrength`, `GetMaxDefenseStrength`, `GetMaxRangedCombatStrength`, `GetRangeCombatDamage`, `GetAirCombatDamage`).
+Covers melee (both sides: the defender's promotions count for the damage it deals back), ranged and air strikes,
+against units and cities. Not interceptions, air sweeps, a target's air-strike defense, city attacks or nukes.
+
+- **Which promotions:** every one the unit has that its unit type's `Unit_FreePromotions` doesn't give it (earned, or
+  from a building, policy, trait or belief); a unit type's own abilities (a Pikeman's bonus against mounted) don't
+  count. Plus Clausewitz's Legacy (`AttackBonusTurns`), a policy but the same kind of flat bonus.
+- **Cancelling:** `CvUnit::GetPromotionAttackMods` / `GetPromotionDefenseMods` / `GetPromotionRangedMods` mirror the three
+  strength functions term by term (**change them together**) and split the promotion part three ways: terrain (open,
+  rough, hills, feature, terrain), against the opponent (unit combat type, class, domain: Ambush Formation), and
+  always (everything else: Elite Forces, Lightning Warfare, Clausewitz, flanking, city attack, ...).
+  `GetNetPromotionCombatModifier` counts a terrain or against-unit bonus only by what it is more than the opponent's
+  of the same kind, so Ambush Formation against Ambush Formation counts for neither; always bonuses always count.
+  Shock against Drill needs no rule: both sides are on the defender's tile, so only one of them applies at all.
+- A unit that upgraded keeps its old type's free promotions unless they are `LostWithUpgrade`; those then count as
+  promotions. The heavy charge (150%) stays on both sides of the comparison.
 
 ## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
 
@@ -915,9 +959,16 @@ Ten painted splash screens (nine in use: Nuked is left out of both lists on requ
   `Steam.ActivateGameOverlayToWebPage`, as the base game's DLC promo buttons do; with the Steam overlay off nothing
   opens, so the tooltip is the URL. Shown only while the main menu is (`LuaEvents.SnowveMainMenuShown`, sent from
   `MainMenu.lua`'s ShowHideHandler); declared before the MainMenu context, so every front end screen draws over them.
-  **Don't ship a `MainMenu.xml`**: the game loads the main menu once before the expansions are on, so a copy of G&K's
-  failed on its `Grid9Detail162` style ("Unidentified style" popup) and the menu lost its background grid. Front end
-  XML copies must use base game styles only.
+  **`UI/MainMenu.xml` may use base game styles only**: the game loads the main menu once before the expansions are on,
+  so a copy of G&K's failed on its `Grid9Detail162` style ("Unidentified style" popup) and the menu lost its
+  background grid. The same holds for every front end XML copy.
+- Main menu layout (`UI/MainMenu.xml`, from the Malros Mod's): the logo at the top, the buttons in one row along the
+  bottom (160x45 `ZoomButton`s with a gold line above each label), and a dark gradient
+  behind them (`SnowveMainMenuDarken` in `UI/FrontEnd.xml`, `UI/Art/SnowveMainMenuDarken.dds`: 32x320 black with the
+  alpha of Malros's `BG_Bottom_Darken.dds`, stretched to 3840 wide; under the GitLab links so it doesn't dim them).
+  Malros's background buttons (the "keep this background" checkbox and the previous/next arrows) were left out on
+  request; the arrow keys step the background. The Malros Mod's own DLC folder ships a `MainMenu.xml` at
+  the same package priority (300), so with both installed which one loads is undefined.
   Each front end screen is a popup that takes its own keys, so a screen only steps the background if its own
   InputHandler sends that event: the main menu, the server browser (`UI/Lobby.lua`, a copy of the base game's)
   and the staging room (`UI/StagingRoom.lua`). The staging room only does it while `ChatEntry` (which keeps focus) is

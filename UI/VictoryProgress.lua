@@ -39,21 +39,80 @@ local g_ScoreList = {};
 
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-function OnBack()
+-- Back to the main victory view: the details screens closed, with their Back buttons
+function ShowVictoryDetails()
 	Controls.YourDetails:SetHide(false);
 	Controls.ScoreScreen:SetHide(true);
 	Controls.SpaceRaceScreen:SetHide(true);
 	Controls.DiploScreen:SetHide(true);
-			
+	Controls.BackButton:SetHide(false);
+	Controls.ScoreClose:SetHide(true);
+	Controls.DiploClose:SetHide(true);
+	Controls.SpaceRaceClose:SetHide(true);
 	
 	-- Delete instanced screens
 	DeleteSpaceRaceScreen();
 	DeleteDiploScreen();
 	DeleteScoreScreen();
+end
+
+-- Team Graphs' background: the picture the end game screen shows behind its graphs, at its 1/8 alpha
+function ShowGraphsBackground( bShow )
+	local victory = GameInfo.Victories["VICTORY_TIME"];
+	if( bShow and victory ~= nil and victory.VictoryBackground ~= nil ) then
+		Controls.GraphsBackground:SetTexture( victory.VictoryBackground );
+		Controls.GraphsBackground:SetColor( {x=1, y=1, z=1, w=0.125} );
+		Controls.GraphsBackgroundClip:SetHide(false);
+	else
+		Controls.GraphsBackgroundClip:SetHide(true);
+		Controls.GraphsBackground:UnloadTexture();
+	end
+end
+
+function OnBack()
+	ShowVictoryDetails();
+	Controls.TeamGraphs:SetHide(true);
+	ShowGraphsBackground(false);
 	
 	UIManager:DequeuePopup( ContextPtr );
 end
 Controls.BackButton:RegisterCallback( Mouse.eLClick, OnBack );
+
+----------------------------------------------------------------
+-- Snowve: tabs. Victory Progress, or Team Graphs: the TeamGraphs context (UI/ReplayViewer.lua) with the replay
+-- graphs of the active player's team only, up to this turn; no messages, map or other teams. Opens on Team
+-- Graphs; the tab stays picked when the screen is closed and opened again. Showing the TeamGraphs context reads
+-- the data again.
+----------------------------------------------------------------
+local TAB_VICTORY = 1;
+local TAB_GRAPHS = 2;
+local g_iCurrentTab = TAB_GRAPHS;
+
+-- The frame (VictoryGrid) as in the XML, and its height on Team Graphs: the graphs need less, so the frame keeps
+-- its top (the tabs stay put) and its bottom, with the Back button, comes up to 12px under the graphs. Goes with
+-- TEAM_GRAPHS_OFFSET_Y in UI/ReplayViewer.lua, which puts the graphs 4px under the tabs.
+local FRAME_HEIGHT = 690;
+local FRAME_OFFSET_Y = 20;
+local FRAME_HEIGHT_GRAPHS = 634;
+
+function SetTab( iTab )
+	g_iCurrentTab = iTab;
+	local bGraphs = (iTab == TAB_GRAPHS);
+	Controls.VictorySelectHighlight:SetHide(bGraphs);
+	Controls.GraphsSelectHighlight:SetHide(not bGraphs);
+	
+	ShowVictoryDetails();
+	Controls.VictoryLeftPanel:SetHide(bGraphs);
+	Controls.YourDetails:SetHide(bGraphs);
+	local iHeight = bGraphs and FRAME_HEIGHT_GRAPHS or FRAME_HEIGHT;
+	Controls.VictoryGrid:SetSizeY(iHeight);
+	Controls.VictoryGrid:SetOffsetVal(0, FRAME_OFFSET_Y - (FRAME_HEIGHT - iHeight) / 2);
+	Controls.VictoryGrid:ReprocessAnchoring();
+	ShowGraphsBackground(bGraphs);
+	Controls.TeamGraphs:SetHide(not bGraphs);
+end
+Controls.TabButtonVictory:RegisterCallback( Mouse.eLClick, function() SetTab(TAB_VICTORY); end );
+Controls.TabButtonGraphs:RegisterCallback( Mouse.eLClick, function() SetTab(TAB_GRAPHS); end );
 
 ----------------------------------------------------------------
 ----------------------------------------------------------------
@@ -1334,9 +1393,12 @@ function ShowHideHandler( bIsHide, bIsInit )
     if( not bIsInit ) then
         if( not bIsHide ) then
 			SetupScreen();
+			SetTab(g_iCurrentTab);
             UI.incTurnTimerSemaphore();
             Events.SerialEventGameMessagePopupShown(m_PopupInfo);
         else
+			Controls.TeamGraphs:SetHide(true);
+			ShowGraphsBackground(false);
 			Events.SerialEventGameMessagePopupProcessed.CallImmediate(ButtonPopupTypes.BUTTONPOPUP_VICTORY_INFO, 0);
             UI.decTurnTimerSemaphore();
         end

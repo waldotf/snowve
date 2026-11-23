@@ -47,9 +47,9 @@
                 <Box Anchor="L,C" Color="255.255.255.0" Offset="0,0" Size="150,24">
                 </Box>
 
-                <Box ID="StatusBox" Anchor="L,C"  Color="255.255.255.0" Offset="0,0" Size="160,24">
+                <Box ID="StatusBox" Anchor="L,C"  Color="255.255.255.0" Offset="0,0" Size="128,24">
                     <!-- Snowve: the promotions the player chose (placed by SnowveShowPromotions); the Status label stays hidden -->
-                    <Box ID="PromoBox" Anchor="L,C" Color="255.255.255.0" Offset="4,0" Size="152,32" >
+                    <Box ID="PromoBox" Anchor="L,C" Color="255.255.255.0" Offset="4,0" Size="124,32" >
                     	<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo1" />
                     	<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo2" />
                     	<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo3" />
@@ -61,7 +61,15 @@
                     	<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo9" />
                     	<Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo10" />
                     </Box>
-                    <Label Anchor="C,C"  WrapWidth="160" LeadingOffset="-10" Offset="0,0" ColorSet="Beige_Black_Alpha" Font="TwCenMT18" FontStyle="Shadow" Hidden="1" ID="Status" />
+                    <Label Anchor="C,C"  WrapWidth="128" LeadingOffset="-10" Offset="0,0" ColorSet="Beige_Black_Alpha" Font="TwCenMT18" FontStyle="Shadow" Hidden="1" ID="Status" />
+                </Box>
+
+                <!-- Snowve: a plane on intercept shows the Interception promotion's icon (faded once it can't intercept again
+                     this turn); any other military unit that hasn't moved this turn shows the Medic icon if it is damaged
+                     (it heals), else [ICON_MOVES]. Set by SnowveShowUnitState in UnitList.lua -->
+                <Box ID="StateBox" Anchor="L,C" Color="255.255.255.0" Offset="0,0" Size="32,24">
+                    <Image Anchor="C,C" Size="32,32" Hidden="1" ID="StateIcon" />
+                    <Label Anchor="C,C" Offset="0,0" String="[ICON_MOVES]" ColorSet="Beige_Black_Alpha" Font="TwCenMT18" FontStyle="Shadow" Hidden="1" ID="FullMovesIcon" />
                 </Box>
 
                 <Box Anchor="L,C"  Color="255.255.255.0" Offset="0,0" Size="40,24">

@@ -4207,6 +4207,15 @@ int CvLuaPlayer::lGetTradeRoutesAvailable(lua_State* L)
 
 	//CvGameTrade* pTrade = GC.getGame().GetGameTrade();
 	CvPlayerTrade* pPlayerTrade = pkPlayer->GetTrade();
+
+	// The trade route pathfinders (GC.GetInternationalTradeRoute{Land,Water}Finder) are one instance each, shared
+	// with the game core thread, which pathfinds on them during turn processing (canTrain for Caravans and Cargo
+	// Ships, CvTradeAI, CreateTradeRoute). Called from the UI thread (EUI's mood tooltip, the Trade Route Overview)
+	// while the game core is executing, a pathfind here can interleave with the core's on the same open list and
+	// crash (SNOWVE-J6: CvAStar::AddToOpen with a head but a NULL tail). Then skip the path check: the list can
+	// briefly include a route with no path, and the game core checks the path again when a route is created.
+	const bool bPathCheckSafe = gDLL->IsGameCoreThread() || !gDLL->IsGameCoreExecuting();
+
 	// for each domain type
 	//  for each origin city
 	//    for each destination city
@@ -4251,7 +4260,7 @@ int CvLuaPlayer::lGetTradeRoutesAvailable(lua_State* L)
 						continue;
 					}
 
-					bool bCheckPath = true;
+					bool bCheckPath = bPathCheckSafe;
 					TradeConnectionType eConnection = NUM_TRADE_CONNECTION_TYPES;
 					for (uint uiConnectionTypes = 0; uiConnectionTypes < NUM_TRADE_CONNECTION_TYPES; uiConnectionTypes++)
 					{

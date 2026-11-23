@@ -369,7 +369,7 @@ GameEvents.CityConstructed.Add(GolemSacrificeNotification)
 
 -- Fertility Rites Pantheon City Growth Reward
 local fertilityRitesBeliefID = GameInfoTypes["BELIEF_FERTILITY_RITES"]
-local fertilityRitesFaithReward = 7
+local fertilityRitesFaithReward = 5
 local pantheonReligionID = GameInfoTypes["RELIGION_PANTHEON"]
 local function ReligionHasFertilityRites(religionID)
 	if not religionID or religionID == -1 or religionID == pantheonReligionID then
@@ -428,6 +428,12 @@ local function GrantFertilityRitesGrowthFaith(cityX, cityY, oldPopulation, newPo
 		if ReligionHasFertilityRites(majorityReligion) then
 			hasFertilityRites = true
 		end
+	end
+
+	-- Religious Tolerance (Policy IsSecondReligionPantheon): the pantheon belief of the city's second
+	-- religion counts too, as it does for the growth modifier (CvCity::getGrowthModifier)
+	if not hasFertilityRites and city:GetSecondaryReligionPantheonBelief() == fertilityRitesBeliefID then
+		hasFertilityRites = true
 	end
 
 	if not hasFertilityRites then

@@ -149,6 +149,14 @@ end
 -- Globals
 ----------------------------------------------------------------
 g_bIsEndGame = (ContextPtr:GetID() == "EndGameReplay"); 
+-- Snowve: the Team Graphs tab of Victory Progress (UI/VictoryProgress.xml). Like the end game, built from the
+-- current game when shown, but only the graphs, and only the active player's team (everyone for an observer):
+-- no messages, no map, nothing from other teams.
+g_bIsTeamGraphs = (ContextPtr:GetID() == "TeamGraphs");
+-- MainPanel's offset from the screen center there: its top 4px under the Victory Progress tabs (frame top at
+-- 20 - 690/2 = -325, tab bar bottom at -325 + 76 = -249, MainPanel 440 high). Goes with FRAME_HEIGHT_GRAPHS in
+-- UI/VictoryProgress.lua, which brings the frame's bottom up to the graphs.
+local TEAM_GRAPHS_OFFSET_Y = -25;
 
 g_GraphVerticalMarkers = {
 	Controls.VerticalLabel1,
@@ -358,10 +366,10 @@ Panels = {
 			--Calculate the graph's bounding rect in absolute coords (kinda a hack since this sasumes the con)
 			local screenX, screenY = UIManager:GetScreenSizeVal();
 			
-			local xAbsoluteOffset = (screenX * 0.5) - (Controls.MainPanel:GetSizeX() * 0.5);
+			local xAbsoluteOffset = (screenX * 0.5) - (Controls.MainPanel:GetSizeX() * 0.5) + Controls.MainPanel:GetOffsetX();
 			xAbsoluteOffset = xAbsoluteOffset + Controls.GraphsPanel:GetOffsetX() + Controls.GraphDisplay:GetOffsetX();
 			
-			local yAbsoluteOffset = (screenY * 0.5) - (Controls.MainPanel:GetSizeY() * 0.5);
+			local yAbsoluteOffset = (screenY * 0.5) - (Controls.MainPanel:GetSizeY() * 0.5) + Controls.MainPanel:GetOffsetY();
 			yAbsoluteOffset = yAbsoluteOffset + Controls.GraphsPanel:GetOffsetY() + Controls.GraphDisplay:GetOffsetY();
 
 			local graphsPanel = Controls.GraphsPanel;
@@ -1265,7 +1273,8 @@ function InputHandler(uiMsg, wParam, lParam)
    
 end
 
-if(not g_bIsEndGame) then
+-- Not in Team Graphs either: Victory Progress handles the keys there (OnBack here deactivates mods)
+if(not g_bIsEndGame and not g_bIsTeamGraphs) then
 	ContextPtr:SetInputHandler(InputHandler);
 end
 
@@ -1440,6 +1449,11 @@ local function IsTwoTeamGame()
 	return #teamIDs == 2 and IsTeamGame();
 end
 
+-- True when the graphs draw one line per team: the Team Totals checkbox (g_bTeamTotals) is ticked in a team game
+local function IsTeamTotals()
+	return g_bTeamTotals and IsTeamGame();
+end
+
 -- Fill Scores[turn][RELIGION_COMPARE_SCORE] for the current reference and yield choice
 local function ComputeReligionComparison()
 	local playerInfos = g_ReplayInfo.PlayerInfo;
@@ -1453,18 +1467,19 @@ local function ComputeReligionComparison()
 		end
 	end
 
-	-- The lines being drawn: players, or teams (sum of members) when comparing against a team.
-	-- Single yields hide the reference pulldown and always draw one line per player.
+	-- The lines being drawn: one per team (the sum of its members) with Team Totals, else one per player.
+	-- Single yields hide the reference pulldown and plot each line's own yield.
 	local lines = {};
 	local labels = nil;
 	local refMembers = nil;
-	if(ref ~= nil and ref.TeamVsTeam ~= nil and choice.Single == nil and #teamIDs == 2) then
+	local byTeam = IsTeamTotals();
+	if(byTeam and ref ~= nil and ref.TeamVsTeam ~= nil and choice.Single == nil and #teamIDs == 2) then
 		-- One line, drawn on the second team's first member, comparing the two teams' summed vectors
 		local first, second = teams[teamIDs[1]], teams[teamIDs[2]];
 		table.insert(lines, { Members = second, Owner = second[1] });
 		refMembers = first;
 		labels = { [second[1]] = "Team " .. (teamIDs[1] + 1) .. " vs Team " .. (teamIDs[2] + 1) };
-	elseif(ref ~= nil and ref.Team ~= nil and choice.Single == nil) then
+	elseif(byTeam) then
 		labels = {};
 		for _, team in ipairs(teamIDs) do
 			table.insert(lines, { Team = team, Members = teams[team], Owner = teams[team][1] });
@@ -1568,14 +1583,55 @@ local function SetPulldownButtonText(button, width, text)
 	TruncateString(button:GetTextControl(), width - 40, text);
 end
 
+-- The references the pulldown offers. With Team Totals: one Team vs Team entry in two-team games, else every team.
+-- Without: every major player.
+local function GetReligionCompareRefEntries()
+	local entries = {};
+	if(IsTeamTotals()) then
+		if(IsTwoTeamGame()) then
+			table.insert(entries, { TeamVsTeam = true });
+		else
+			local teams, teamIDs = GetReligionTeams();
+			for _, team in ipairs(teamIDs) do
+				table.insert(entries, { Team = team });
+			end
+		end
+	else
+		for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
+			if(IsMajorPlayerInfo(playerInfo)) then
+				table.insert(entries, { Player = i });
+			end
+		end
+	end
+	return entries;
+end
+
+local function IsSameReligionCompareRef(a, b)
+	return (a.TeamVsTeam ~= nil and b.TeamVsTeam ~= nil) or (a.Team ~= nil and a.Team == b.Team)
+		or (a.Player ~= nil and a.Player == b.Player);
+end
+
 local function RefreshReligionComparePulldowns()
-	-- Default reference: Team vs Team in two-team games; in other team games the active player's team (else the first team).
-	-- Otherwise the active player, else the first major player.
+	-- A reference the pulldown no longer offers (Team Totals was switched) is replaced by the default:
+	-- with Team Totals, Team vs Team in two-team games, else the active player's team (else the first team);
+	-- without, the active player, else the first major player.
+	local entries = GetReligionCompareRefEntries();
+	if(g_ReligionCompareRef ~= nil) then
+		local found = false;
+		for _, ref in ipairs(entries) do
+			if(IsSameReligionCompareRef(ref, g_ReligionCompareRef)) then
+				found = true;
+			end
+		end
+		if(not found) then
+			g_ReligionCompareRef = nil;
+		end
+	end
 	local active = g_ReplayInfo.ActivePlayer;
-	if(g_ReligionCompareRef == nil and IsTwoTeamGame()) then
+	if(g_ReligionCompareRef == nil and IsTeamTotals() and IsTwoTeamGame()) then
 		g_ReligionCompareRef = { TeamVsTeam = true };
 	end
-	if(g_ReligionCompareRef == nil and IsTeamGame()) then
+	if(g_ReligionCompareRef == nil and IsTeamTotals()) then
 		local teams, teamIDs = GetReligionTeams();
 		g_ReligionCompareRef = { Team = teamIDs[1] };
 		for _, team in ipairs(teamIDs) do
@@ -1601,26 +1657,6 @@ local function RefreshReligionComparePulldowns()
 
 	local comparePulldown = Controls.ReligionComparePulldown;
 	comparePulldown:ClearEntries();
-	-- Teams first in team games; two-team games get one Team vs Team entry instead of one per team
-	local entries = {};
-	local teams, teamIDs = GetReligionTeams();
-	if(IsTwoTeamGame()) then
-		table.insert(entries, { TeamVsTeam = true });
-	elseif(IsTeamGame()) then
-		for _, team in ipairs(teamIDs) do
-			table.insert(entries, { Team = team });
-		end
-	end
-	for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
-		if(IsMajorPlayerInfo(playerInfo)) then
-			table.insert(entries, { Player = i });
-		end
-	end
-	if(not IsTeamGame()) then
-		for _, team in ipairs(teamIDs) do
-			table.insert(entries, { Team = team });
-		end
-	end
 	for _, ref in ipairs(entries) do
 		local controlTable = {};
 		comparePulldown:BuildEntry( "InstanceOne", controlTable );
@@ -1681,6 +1717,7 @@ local g_GraphGroups = {
 			{ Type = "REPLAYDATASET_FIGHTINGABILITY" },
 			{ Type = "REPLAYDATASET_NUKEDAMAGEDEALT" },
 			{ Type = "REPLAYDATASET_NUKEUNITSKILLED" },
+			{ Type = "REPLAYDATASET_PROMOTIONDAMAGE" },
 		},
 	},
 	REPLAYDATASET_GOLDGROUP = {
@@ -1755,19 +1792,26 @@ local function GetGraphGroupDataSet(group, choice, kindChoice)
 	return group.Members[choice].Type;
 end
 
--- Team-wide graphs: one line per team, drawn from the team's last player
-local g_TeamLastPlayerDataSets = {
-	REPLAYDATASET_TECHSKNOWN = true,
+-- Snowve: Team Totals checkbox under the legend, shown in team games. When ticked, every graph shows one line per
+-- team, on its first member: the sum of its members' values each turn (members with no value that turn, such as a
+-- dead player, add nothing). A few graphs combine differently (g_TeamTotalCombine). The religion comparison does its
+-- own team sums (ComputeReligionComparison) and offers team references only. Kept while the context lives.
+g_bTeamTotals = false;
+local TEAM_TOTAL_SCORE = "TEAMTOTAL_SCORE";	-- computed values are stored in Scores under this key
+local g_TeamTotalCombine = {
+	REPLAYDATASET_FIGHTINGABILITY = "average",	-- a ratio score (CvPlayer::GetFightingAbility), not an amount
+	REPLAYDATASET_NUMREVEALEDTILES = "max",		-- tiles revealed to the team: every member records the same count
+	-- the team's techs, recorded at each member's turn: the max is the latest (it used to be the last member's line)
+	REPLAYDATASET_TECHSKNOWN = "max",
 };
-local TEAM_LAST_PLAYER_SCORE = "TEAMLASTPLAYER_SCORE";	-- computed values are stored in Scores under this key
 
--- Copy dataSetType into Scores[turn][TEAM_LAST_PLAYER_SCORE] for each team's last player only.
--- Returns the team line labels, or nil when the replay has no team data (recorded before REPLAYDATASET_RELIGION_TEAM existed).
-local function ComputeTeamLastPlayerScores(dataSetType)
+-- Fill Scores[turn][TEAM_TOTAL_SCORE] on each team's first member from dataSetType, combined over the members.
+-- Returns the team line labels, or nil without team data (replays recorded before REPLAYDATASET_RELIGION_TEAM).
+local function ComputeTeamTotalScores(dataSetType, combine)
 	local playerInfos = g_ReplayInfo.PlayerInfo;
 	for i, playerInfo in ipairs(playerInfos) do
 		for turn, turnScores in pairs(playerInfo.Scores) do
-			turnScores[TEAM_LAST_PLAYER_SCORE] = nil;
+			turnScores[TEAM_TOTAL_SCORE] = nil;
 		end
 	end
 
@@ -1778,10 +1822,37 @@ local function ComputeTeamLastPlayerScores(dataSetType)
 	local labels = {};
 	for _, team in ipairs(teamIDs) do
 		local members = teams[team];
-		local last = members[#members];
-		labels[last] = GetTeamLabel(team, members);
-		for turn, turnScores in pairs(playerInfos[last].Scores) do
-			turnScores[TEAM_LAST_PLAYER_SCORE] = turnScores[dataSetType];
+		local first = members[1];
+		labels[first] = GetTeamLabel(team, members);
+		local totals = {};
+		local counts = {};
+		for _, i in ipairs(members) do
+			for turn, turnScores in pairs(playerInfos[i].Scores) do
+				local value = turnScores[dataSetType];
+				if(value ~= nil) then
+					if(totals[turn] == nil) then
+						totals[turn] = value;
+						counts[turn] = 1;
+					else
+						if(combine == "max") then
+							totals[turn] = math.max(totals[turn], value);
+						else
+							totals[turn] = totals[turn] + value;
+						end
+						counts[turn] = counts[turn] + 1;
+					end
+				end
+			end
+		end
+		local firstScores = playerInfos[first].Scores;
+		for turn, total in pairs(totals) do
+			if(combine == "average") then
+				total = math.floor(total / counts[turn] + 0.5);
+			end
+			if(firstScores[turn] == nil) then
+				firstScores[turn] = {};
+			end
+			firstScores[turn][TEAM_TOTAL_SCORE] = total;
 		end
 	end
 	return labels;
@@ -1871,15 +1942,29 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	elseif(group ~= nil) then
 		RefreshGraphGroupPulldowns(ds.Type, group);
 		graphPanel.CurrentGraphDataSetIndex = GetGraphGroupDataSet(group, group.Choice, group.KindChoice);
-	elseif(g_TeamLastPlayerDataSets[ds.Type]) then
-		g_GraphLineLabels = ComputeTeamLastPlayerScores(ds.Type);
-		graphPanel.CurrentGraphDataSetIndex = g_GraphLineLabels and TEAM_LAST_PLAYER_SCORE or dataSetIndex;
 	else
 		graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
+	end
+	-- Snowve: Team Totals (the religion comparison did its own, above)
+	Controls.TeamTotalsCheck:SetHide(not IsTeamGame());
+	if(IsTeamTotals() and not isReligionCompare) then
+		local scoreType = graphPanel.CurrentGraphDataSetIndex;
+		local labels = ComputeTeamTotalScores(scoreType, g_TeamTotalCombine[scoreType]);
+		if(labels ~= nil) then
+			g_GraphLineLabels = labels;
+			graphPanel.CurrentGraphDataSetIndex = TEAM_TOTAL_SCORE;
+		end
 	end
 	ApplyGraphLineLabels();
 	graphPanel:DrawGraph();
 end
+
+Controls.TeamTotalsCheck:RegisterCheckHandler(function(bCheck)
+	g_bTeamTotals = bCheck;
+	if(g_CurrentGraphDataSetType ~= nil) then
+		SetCurrentGraphDataSet(g_CurrentGraphDataSetType);
+	end
+end);
 
 function Refresh()
 	print("Refreshing Replay Viewer");
@@ -1894,7 +1979,10 @@ function Refresh()
 	graphPanel.XRangeMaxTurn = nil;
 	
 	for i,v in ipairs(Panels) do
-		v:Refresh();
+		-- Team Graphs has no messages or map
+		if(not g_bIsTeamGraphs or v.Panel == Controls.GraphsPanel) then
+			v:Refresh();
+		end
 	end
 	
 	local restore = g_EndGameRestore;
@@ -1914,7 +2002,7 @@ function Refresh()
 		return;
 	end
 
-	SetCurrentPanel(1);
+	SetCurrentPanel(g_bIsTeamGraphs and 2 or 1);
 
 	-- Get First Dataset Type
 	local firstDataSet;
@@ -1938,12 +2026,16 @@ ContextPtr:SetUpdate(OnUpdate);
 -------------------------------------------------
 function ShowHideHandler( bIsHide )
 	if(not bIsHide) then
-		if(g_bIsEndGame) then
+		if(g_bIsEndGame or g_bIsTeamGraphs) then
+			-- Team Graphs: what was on screen is only put back for the same player (hot seat changes it)
+			if(g_EndGameRestore ~= nil and g_EndGameRestore.ActivePlayer ~= Game.GetActivePlayer()) then
+				g_EndGameRestore = nil;
+			end
 			GenerateReplayInfoFromCurrentGame();
 			Refresh();
 		end
 	else
-		if(g_bIsEndGame and g_ReplayInfo ~= nil and g_CurrentGraphDataSetType ~= nil) then
+		if((g_bIsEndGame or g_bIsTeamGraphs) and g_ReplayInfo ~= nil and g_CurrentGraphDataSetType ~= nil) then
 			local graphPanel = Panels[2];
 			local legendChecks = {};
 			for i, graphLegend in pairs(graphPanel.GraphLegendsByPlayer) do
@@ -1957,6 +2049,7 @@ function ShowHideHandler( bIsHide )
 				XRangeMaxTurn = (graphPanel.XRangeMaxTurn ~= nil and graphPanel.XRangeMaxTurn == graphPanel.XRangeBoundsMax) and math.huge or graphPanel.XRangeMaxTurn,
 				ReligionCompareRef = g_ReligionCompareRef,
 				LegendChecks = legendChecks,
+				ActivePlayer = Game.GetActivePlayer(),
 			};
 		end
 
@@ -2177,9 +2270,14 @@ function GenerateReplayInfoFromCurrentGame()
 	local playerInfos = {};	
 	local playerMap = { [-1] = -1};
 	local playerInfosIndex = 1;
+	-- Team Graphs: only the active team, unless watching as an observer (on no team of its own)
+	local iOnlyTeam = nil;
+	if(g_bIsTeamGraphs and not Players[Game.GetActivePlayer()]:IsObserver()) then
+		iOnlyTeam = Game.GetActiveTeam();
+	end
 	for player_num = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
 		local player = Players[player_num];
-		if(player and player:IsEverAlive()) then
+		if(player and player:IsEverAlive() and (iOnlyTeam == nil or player:GetTeam() == iOnlyTeam)) then
 		
 			local playerInfo = {
 				Civilization = GameInfo.Civilizations[player:GetCivilizationType()].Type,
@@ -2220,6 +2318,13 @@ function GenerateReplayInfoFromCurrentGame()
 	g_ReplayInfo.PlayerInfo = playerInfos;
 	g_ReplayInfo.ActivePlayer = playerMap[Game.GetActivePlayer()];
 	
+	-- Team Graphs shows neither (messages would name other teams' events)
+	if(g_bIsTeamGraphs) then
+		g_ReplayInfo.Messages = {};
+		g_ReplayInfo.Plots = {};
+		return;
+	end
+	
 	-- Populate Messages	
 	-- Grab messages and sort by their turn.
 	local replayMessages = {};
@@ -2247,7 +2352,11 @@ function GenerateReplayInfoFromCurrentGame()
 	
 end
 
-if(g_bIsEndGame) then
+if(g_bIsEndGame or g_bIsTeamGraphs) then
 	Controls.FrontEndReplayViewer:SetHide(true);
+end
+if(g_bIsTeamGraphs) then
+	Controls.ReplayInfoPulldown:SetHide(true);
+	Controls.MainPanel:SetOffsetVal(0, TEAM_GRAPHS_OFFSET_Y);
 end
 

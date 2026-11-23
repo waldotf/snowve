@@ -507,6 +507,13 @@ int CvTreasury::GetLifetimeNetGold() const
 	return m_iLifetimeNetGoldTimes100 / 100;
 }
 
+/// Gold gained outside the turn's income that the Total Gold Generated graph should still count
+/// (Mausoleum of Halicarnassus gold for each Great Person)
+void CvTreasury::ChangeLifetimeNetGold(int iChange)
+{
+	m_iLifetimeNetGoldTimes100 += iChange * 100;
+}
+
 /// Net income for turn times 100
 int CvTreasury::CalculateBaseNetGold()
 {

@@ -86,14 +86,18 @@
 
 		<Box ID="GraphsPanel" Offset="0,35" Color="0,0,0,0" Size="920,405" Hidden="1" >
 
-			<ScrollPanel Offset="0,0" Anchor="L,T" AutoScrollBar="1" Size="160,380" Vertical="1" ID="GraphLegendScrollPanel" >
+			<!-- Snowve: 30px shorter (was 380) to make room for the Team Totals checkbox under it -->
+			<ScrollPanel Offset="0,0" Anchor="L,T" AutoScrollBar="1" Size="160,350" Vertical="1" ID="GraphLegendScrollPanel" >
 
-				<ScrollBar Style="VertSlider" Length="344" Offset="0,18" Anchor="R,T" AnchorSide="I,I" />
+				<ScrollBar Style="VertSlider" Length="314" Offset="0,18" Anchor="R,T" AnchorSide="I,I" />
 				<UpButton  Offset="0,0"  Style="ScrollBarUp"  Anchor="R,T" AnchorSide="I,I" />
-				<DownButton Offset="0,360" Style="ScrollBarDown"  Anchor="R,T" AnchorSide="I,I" />
+				<DownButton Offset="0,330" Style="ScrollBarDown"  Anchor="R,T" AnchorSide="I,I" />
 
 				<Stack Anchor="L,T" Offset="0,0" StackGrowth="Bottom" Padding="2" ID="GraphLegendStack" />
 			</ScrollPanel>
+
+			<!-- Snowve: one line per team (ComputeTeamTotalScores, and the religion comparison's own); hidden outside team games -->
+			<CheckBox Anchor="L,T" TextAnchorSide="Right" Offset="0,354" TextOffset="40,0" IsChecked="0" Font="TwCenMT16" ID="TeamTotalsCheck" String="TXT_KEY_SNOWVE_REPLAY_TEAM_TOTALS" ToolTip="TXT_KEY_SNOWVE_REPLAY_TEAM_TOTALS_TT" Hidden="1" />
 
 			<Box ID="GraphDisplay" Offset="160,20" Color="0,0,0,0" Size="720,360">
 				<Box ID="GraphCanvas" Anchor="L,T" Offset="0,0" Color="0,0,0,200" Size="720,360" />

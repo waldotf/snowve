@@ -2627,7 +2627,8 @@ function( playerID, unitID, unitPosition )
 			if UnitMoving( playerID, unitID ) then
 				flag.m_Plot = nil
 			end
-			local targetPlot = flag.m_Unit:GetPlot()
+			local unit = SnowveLiveUnit( flag ) -- Snowve: was flag.m_Unit, deleted once the unit was killed or upgraded mid-move
+			local targetPlot = unit and unit:GetPlot()
 			if targetPlot ~= plot then
 				UpdatePlotFlags( plot )
 				-- DebugFlag( flag, "starting to move: setting flag offset to", 0, 0 ) end
@@ -2682,7 +2683,7 @@ function( playerID, unitID, isVisible, checkFlag )--, blendTime )
 		local flag = g_UnitFlags[ playerID ][ unitID ]
 		if flag then
 			flag.m_IsInvisibleToActiveTeam = not isVisible
-			flag.Anchor:SetHide( not isVisible or flag.m_IsInvisibleToActiveTeamm_IsHiddenByFog )
+			flag.Anchor:SetHide( not isVisible or flag.m_IsHiddenByFog ) -- Snowve: was m_IsInvisibleToActiveTeamm_IsHiddenByFog, a nil global, so the fog was ignored
 		end
 	end
 end)

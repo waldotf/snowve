@@ -343,50 +343,6 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_HOUSES_OF_WORSHIP</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SWORD_PLOWSHARES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_JESUIT_EDUCATION</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_UNDERGROUND_SECT</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_APOSTOLIC_PALACE</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ECUMENICAL_PATRIARCHATE</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_WORK_ETHIQ</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CITY_OF_GOD</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_HOUSES_OF_WORSHIP</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_ADMIRAL</BuildingClassType>
 		</Row>
 		<Row>
@@ -596,10 +552,6 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CEREMONIAL_BURIAL</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CEREMONIAL_BURIAL</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_MERCHANT</BuildingClassType>
 		</Row>
 		<Row>
@@ -624,10 +576,6 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_MERCHANT</BuildingClassType>
 		</Row>
 		<Row>
@@ -652,10 +600,6 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_WORLD_CHURCH</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_MERCHANT</BuildingClassType>
 		</Row>
 		<Row>
@@ -680,10 +624,6 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DAWAH</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_DAWAH</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_MERCHANT</BuildingClassType>
 		</Row>
 		<Row>
@@ -708,10 +648,6 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_HEATHEN_CONVERSION</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_HEATHEN_CONVERSION</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_MERCHANT</BuildingClassType>
 		</Row>
 		<Row>
@@ -736,10 +672,6 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_TITHE</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_TITHE</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_MERCHANT</BuildingClassType>
 		</Row>
 		<Row>
@@ -764,10 +696,6 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_UNDERGROUND_SECT</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_UNDERGROUND_SECT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_MERCHANT</BuildingClassType>
 		</Row>
 		<Row>
@@ -789,10 +717,6 @@
 		<Row>
 			<BeliefType>BELIEF_UNITY_OF_PROPHETS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_ENGINEER</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_UNITY_OF_PROPHETS</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_UNITY_OF_PROPHETS</BeliefType>
@@ -820,10 +744,6 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZAKAT</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_ZAKAT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_MERCHANT</BuildingClassType>
 		</Row>
 		<Row>
@@ -845,10 +765,6 @@
 		<Row>
 			<BeliefType>BELIEF_SALATT</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PIETY_ENGINEER</BuildingClassType>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_SALATT</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PIETY_GENERAL</BuildingClassType>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_SALATT</BeliefType>
@@ -3301,6 +3217,12 @@
 		<Row>
 			<BeliefType>BELIEF_WORK_SPIRITUALS</BeliefType>
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_WORK_SPIRITUALS</BeliefType>
+			<ImprovementType>IMPROVEMENT_RUBBER_PLANTATION</ImprovementType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>2</Yield>
 		</Row>
@@ -10458,7 +10380,7 @@
 			<Description>TXT_KEY_BELIEF_FERTILITY_RITES</Description>
 			<ShortDescription>TXT_KEY_BELIEF_FERTILITY_RITES_SHORT</ShortDescription>
 			<Pantheon>true</Pantheon>
-			<CityGrowthModifier>7</CityGrowthModifier>
+			<CityGrowthModifier>10</CityGrowthModifier>
 		</Row>
 
 	</Beliefs>

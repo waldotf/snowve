@@ -480,17 +480,34 @@ public:
 	int GetBaseCombatStrengthConsideringDamage() const;
 
 	int GetGenericMaxStrengthModifier(const CvUnit* pOtherUnit, const CvPlot* pBattlePlot, bool bIgnoreUnitAdjacency) const;
-	int GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot, const CvUnit* pDefender) const;
-	int GetMaxDefenseStrength(const CvPlot* pInPlot, const CvUnit* pAttacker, bool bFromRangedAttack = false) const;
+	// iModifierAdjust (here and in GetMaxRangedCombatStrength, GetAirCombatDamage, GetRangeCombatDamage) is taken off
+	// the summed % modifier before the -90 floor: the Promotion Damage graph's strength without promotions
+	int GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot, const CvUnit* pDefender, int iModifierAdjust = 0) const;
+	int GetMaxDefenseStrength(const CvPlot* pInPlot, const CvUnit* pAttacker, bool bFromRangedAttack = false, int iModifierAdjust = 0) const;
+
+	// Promotion Damage graph (REPLAYDATASET_PROMOTIONDAMAGE, CvUnitCombat.cpp): the % strength modifiers one fight gets
+	// from promotions the unit's type doesn't come with, split by whether the opponent's own can cancel them. Each mirrors
+	// the strength function of the same name and arguments; keep them in step.
+	struct PromotionCombatMods
+	{
+		int iAlways;	// counted whatever the opponent has (Elite Forces, Lightning Warfare, Clausewitz's Legacy, ...)
+		int iTerrain;	// open/rough/hills/feature/terrain bonuses, cancelled by the opponent's on the same fight
+		int iVsUnit;	// bonuses against the opponent's unit combat type, class or domain (Ambush Formation, ...)
+		PromotionCombatMods() : iAlways(0), iTerrain(0), iVsUnit(0) {}
+	};
+	void GetPromotionAttackMods(PromotionCombatMods& kMods, const CvPlot* pFromPlot, const CvPlot* pToPlot, const CvUnit* pDefender) const;
+	void GetPromotionDefenseMods(PromotionCombatMods& kMods, const CvPlot* pInPlot, const CvUnit* pAttacker, bool bFromRangedAttack) const;
+	void GetPromotionRangedMods(PromotionCombatMods& kMods, const CvUnit* pOtherUnit, const CvCity* pCity, bool bAttacking, bool bForRangedAttack) const;
+	static int GetNetPromotionCombatModifier(const PromotionCombatMods& kMine, const PromotionCombatMods& kTheirs);
 	int GetEmbarkedUnitDefense() const;
 
 	bool canSiege(TeamTypes eTeam) const;
 
 	int GetBaseRangedCombatStrength() const;
-	int GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* pCity, bool bAttacking, bool bForRangedAttack) const;
+	int GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* pCity, bool bAttacking, bool bForRangedAttack, int iModifierAdjust = 0) const;
 
-	int GetAirCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bIncludeRand, int iAssumeExtraDamage = 0) const;
-	int GetRangeCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bIncludeRand, int iAssumeExtraDamage = 0) const;
+	int GetAirCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bIncludeRand, int iAssumeExtraDamage = 0, int iModifierAdjust = 0) const;
+	int GetRangeCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bIncludeRand, int iAssumeExtraDamage = 0, int iModifierAdjust = 0) const;
 
 	bool canAirAttack() const;
 	bool canAirDefend(const CvPlot* pPlot = NULL) const;
