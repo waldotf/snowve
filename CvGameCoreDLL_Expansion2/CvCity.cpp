@@ -15394,7 +15394,7 @@ void CvCity::doGrowth()
 				}
 			}
 
-			GET_PLAYER(getOwner()).ChangeFoodKeptThisTurn(getFoodKept());
+			GET_PLAYER(getOwner()).ChangeTotalFoodKept(getFoodKept());
 			changeFood(-(std::max(0, (growthThreshold() - getFoodKept()))));
 			changePopulation(1);
 

@@ -121223,7 +121223,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_FOODKEPT">
 			<Text>
-				Food [ICON_FOOD] Carried Over on Growth
+				Total Food [ICON_FOOD] Carried Over on Growth
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_GREATPEOPLEGROUP">

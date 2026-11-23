@@ -12972,7 +12972,7 @@ Fruitstrike
 			<Type>REPLAYDATASET_UNEMPLOYEDCITIZENS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_UNEMPLOYEDCITIZENS</Description>
 		</Row>
-		<!-- Food kept by the cities that grew on the turn (Aqueduct, Pagoda, ...), not the overflow; see CvPlayer::GetFoodKeptThisTurn -->
+		<!-- Food kept by growing cities (Aqueduct, Pagoda, ...), not the overflow, as a running total over the game; see CvPlayer::GetTotalFoodKept -->
 		<Row>
 			<ID>115</ID>
 			<Type>REPLAYDATASET_FOODKEPT</Type>

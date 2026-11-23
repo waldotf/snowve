@@ -222,7 +222,7 @@ CvPlayer::CvPlayer() :
 	, m_iBuildingHammersSpent(0)
 	, m_iUnitHammersSpent(0)
 	, m_iKingsdayCount(0)
-	, m_iFoodKeptThisTurn(0)
+	, m_iTotalFoodKept(0)
 	, m_iTotalKingsdays(0)
 	, m_iTotalScience(0)
 	, m_bMayaBoostScientist(false)
@@ -938,7 +938,7 @@ void CvPlayer::uninit()
 	m_iBuildingHammersSpent = 0;
 	m_iUnitHammersSpent = 0;
 	m_iKingsdayCount = 0;
-	m_iFoodKeptThisTurn = 0;
+	m_iTotalFoodKept = 0;
 	m_iTotalKingsdays = 0;
 	m_iTotalScience = 0;
 	m_bMayaBoostScientist = 0;
@@ -4592,7 +4592,6 @@ void CvPlayer::doTurnPostDiplomacy()
 				}
 			}
 			ChangeKingsdayCount(-GetKingsdayCount());
-			m_iFoodKeptThisTurn = 0;
 			int iLoop = 0;
 			for(CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 			{
@@ -9847,15 +9846,16 @@ void CvPlayer::ChangeKingsdayCount(int iChange)
 	m_iKingsdayCount += iChange;
 }
 
-/// Food our cities kept when they grew this turn (Aqueduct, Pagoda, ...: CvCity::getFoodKept), not the overflow
-int CvPlayer::GetFoodKeptThisTurn() const
+/// Food our cities have kept when they grew (Aqueduct, Pagoda, ...: CvCity::getFoodKept), not the overflow, over the
+/// whole game. The replay graph shows the running total, not each turn's amount.
+int CvPlayer::GetTotalFoodKept() const
 {
-	return m_iFoodKeptThisTurn;
+	return m_iTotalFoodKept;
 }
 
-void CvPlayer::ChangeFoodKeptThisTurn(int iChange)
+void CvPlayer::ChangeTotalFoodKept(int iChange)
 {
-	m_iFoodKeptThisTurn += iChange;
+	m_iTotalFoodKept += iChange;
 }
 
 /// Number of times one of our cities has started We Love the King Day, over the whole game
@@ -24591,6 +24591,7 @@ void CvPlayer::Read(FDataStream& kStream)
 		}
 		kStream >> m_iKingsdayCount;
 		kStream >> m_iTotalKingsdays;
+		kStream >> m_iTotalFoodKept;
 		kStream >> m_iTotalScience;
 		kStream >> m_bMayaBoostScientist;
 		kStream >> m_bMayaBoostEngineers;
@@ -25276,6 +25277,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iUnitHammersSpent;
 	kStream << m_iKingsdayCount;
 	kStream << m_iTotalKingsdays;
+	kStream << m_iTotalFoodKept;
 	kStream << m_iTotalScience;
 	kStream << m_bMayaBoostScientist;
 	kStream << m_bMayaBoostEngineers;
@@ -28009,7 +28011,7 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_KINGSDAYCOUNT"), iGameTurn, GetKingsdayCount());
 
-		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FOODKEPT"), iGameTurn, GetFoodKeptThisTurn());
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_FOODKEPT"), iGameTurn, GetTotalFoodKept());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TOTALKINGSDAYS"), iGameTurn, GetTotalKingsdays());
 
