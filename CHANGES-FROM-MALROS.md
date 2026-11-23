@@ -91,7 +91,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 ## Lobby and interface
 
 - Lobby: default teams 1 and 2. The Civilopedia lists the civs of each drafter tier (Civilization Tiers).
-- Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Each player picks one of their civs or mirrors their opponent's. Host option Free Civ Pick. When one team gets a civ with a very strong unique unit in an era, the other team usually gets a civ of the same tier that is strong in that era too.
+- Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Players pick any civ; with the host option Draft Picks Only each player picks one of their civs or mirrors their opponent's. When one team gets a civ with a very strong unique unit in an era, the other team usually gets a civ of the same tier that is strong in that era too.
 - In game: G marks a tile for your team or passes it to a teammate. Hold G and drag to draw an arrow.
 - Hotkeys: every action can be given another key (Hotkey Manager button in the map options), saved on your computer.
 - Works with EUI. Special characters such as in Jönköping display correctly.

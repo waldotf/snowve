@@ -83,7 +83,7 @@ g_MalrosChanges = {
   } },
   { Header = "Lobby and interface", Entries = {
    "Lobby: default teams 1 and 2. The Civilopedia lists the civs of each drafter tier (Civilization Tiers).",
-   "Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Each player picks one of their civs or mirrors their opponent's. Host option Free Civ Pick. A strong unique unit era of one team usually meets one of the other team.",
+   "Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Players pick any civ; with the host option Draft Picks Only each player picks one of their civs or mirrors their opponent's. A strong unique unit era of one team usually meets one of the other team.",
    "In game: G marks a tile for your team or passes it to a teammate. Hold G and drag to draw an arrow.",
    "Hotkeys: every action can be given another key (Hotkey Manager button in the map options), saved on your computer.",
    "Works with EUI. Special characters such as in J\195\182nk\195\182ping display correctly.",

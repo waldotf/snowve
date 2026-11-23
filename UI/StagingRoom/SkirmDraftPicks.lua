@@ -1,14 +1,14 @@
 -- Draft picks: a human player picks one of the civs the lobby drafter gave them (2 or 3, as the host
 -- chose), or mirrors the civ their pair opponent picked. Each drafter pair has one player of each team
 -- (see GetPairing), so with the default teams slot 5 can mirror slot 6 and the other way round. The
--- game option "Free Civ Pick" turns this off. The lobby offers only these civs in the player's civ
+-- game option "Draft Picks Only" turns this on (it is off by default). The lobby offers only these civs in the player's civ
 -- pulldown, blocks their ready check until their civ is allowed, and the host starts no countdown
 -- before every pick is allowed.
 
 SkirmDraft = SkirmDraft or {};
 local M = SkirmDraft;
 
-local FREE_PICK_OPTION = "GAMEOPTION_FREE_CIV_PICK";
+local DRAFT_PICKS_ONLY_OPTION = "GAMEOPTION_DRAFT_PICKS_ONLY";
 
 -- Civilization of each name in the drafter's tier lists: SkirmCivTiers.CivTypes (SkirmCivTiers.lua).
 local CIV_TYPES = SkirmCivTiers.CivTypes;
@@ -114,16 +114,16 @@ function M.GetPairingKey()
 	return table.concat( sides[1], "," ) .. "/" .. table.concat( sides[2], "," );
 end
 
--- Picks apply in a new multiplayer game, unless the host chose the game option "Free Civ Pick".
+-- Picks apply in a new multiplayer game when the host chose the game option "Draft Picks Only".
 function M.IsActive()
 	return not PreGame.IsHotSeatGame()
 		and not PreGame.GameStarted()
 		and PreGame.GetLoadFileName() == ""
-		and PreGame.GetGameOption( FREE_PICK_OPTION ) ~= 1;
+		and PreGame.GetGameOption( DRAFT_PICKS_ONLY_OPTION ) == 1;
 end
 
 -- What the player may pick: { Own = { civID, ... }, OpponentID = playerID or nil, Mirror = civID or nil }.
--- Nil when they pick freely: AI, observer, free pick, in no pair, or no draft for their pair yet.
+-- Nil when they pick freely: AI, observer, option off, in no pair, or no draft for their pair yet.
 function M.GetPicks( playerID )
 	if not M.IsActive() or PreGame.GetSlotStatus( playerID ) ~= SlotStatus.SS_TAKEN then
 		return nil;

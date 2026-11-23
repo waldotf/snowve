@@ -141045,11 +141045,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_LEFT_RIGHT_HELP">
 			<Text>Necessary for backend stuff, turn off if North vs. South</Text>
 		</Row>
-		<Row Tag="TXT_KEY_GAME_OPTION_FREE_CIV_PICK">
-			<Text>[COLOR_POSITIVE_TEXT]Free Civ Pick[ENDCOLOR]</Text>
+		<Row Tag="TXT_KEY_GAME_OPTION_DRAFT_PICKS_ONLY">
+			<Text>[COLOR_POSITIVE_TEXT]Draft Picks Only[ENDCOLOR]</Text>
 		</Row>
-		<Row Tag="TXT_KEY_GAME_OPTION_FREE_CIV_PICK_HELP">
-			<Text>Players can pick any civ. Without this option, each player picks one of the two civs the lobby drafter gave them, or mirrors the civ of their drafter opponent in the other team.</Text>
+		<Row Tag="TXT_KEY_GAME_OPTION_DRAFT_PICKS_ONLY_HELP">
+			<Text>Each player picks one of the civs the lobby drafter gave them, or mirrors the civ of their drafter opponent in the other team. Without this option, players can pick any civ.</Text>
 		</Row>
 
 		<Replace Tag="TXT_KEY_WONDER_LAKE_QUOTE"> 

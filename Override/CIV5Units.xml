@@ -116755,9 +116755,9 @@
 		</Row>
 		<Row>
 			<ID>48</ID>
-			<Type>GAMEOPTION_FREE_CIV_PICK</Type>
-			<Description>TXT_KEY_GAME_OPTION_FREE_CIV_PICK</Description>
-			<Help>TXT_KEY_GAME_OPTION_FREE_CIV_PICK_HELP</Help>
+			<Type>GAMEOPTION_DRAFT_PICKS_ONLY</Type>
+			<Description>TXT_KEY_GAME_OPTION_DRAFT_PICKS_ONLY</Description>
+			<Help>TXT_KEY_GAME_OPTION_DRAFT_PICKS_ONLY_HELP</Help>
 			<Default>false</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
