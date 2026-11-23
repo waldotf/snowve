@@ -14,6 +14,9 @@ tests/verify_xml.py against exactly that set, so a commit is blocked only
 by problems in the XML it's about to record -- not by unrelated dirty
 files elsewhere in the working tree.
 
+If UI/SnowveDraftCivs.lua or docs/Civilizations.md is staged, verify_xml.py runs
+even with no XML staged, for its drafter list and civ docs checks.
+
 If any staged file is Lua or DLL source, also runs tests/check_skipped_hooks.py,
 which fails if a script listens to a GameEvent the DLL no longer raises.
 
@@ -25,6 +28,8 @@ To skip this check for one commit: git commit --no-verify
 import os
 import subprocess
 import sys
+
+DRAFTER_FILES = ("UI/SnowveDraftCivs.lua", "docs/Civilizations.md")
 
 
 def main():
@@ -44,6 +49,11 @@ def main():
         if p.lower().endswith(".xml")
     ]
     xml_files = [p for p in xml_files if os.path.isfile(p)]
+    # The drafter list and the civ docs are checked against each other (check_draft_civs,
+    # check_doc_draft_tiers), which verify_xml.py runs whatever files it is given: name the civ
+    # XML so a commit touching only those two still runs them.
+    if not xml_files and any(p in DRAFTER_FILES for p in staged):
+        xml_files = [os.path.join(repo_root, "Override", "CIV5Civilizations.xml")]
 
     rc = 0
     if xml_files:

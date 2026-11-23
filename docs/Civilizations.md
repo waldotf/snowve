@@ -4,6 +4,8 @@ This document provides comprehensive information about the civilizations availab
 
 **Note**: Leaders, unique abilities and the unique buildings, units and improvements (with what they replace) match what the game loads. Effects are described as the game describes them, with a note where the behaviour is easy to misread.
 
+**Drafter tier** is the civ's tier (S strongest, then A, B, C, D) and power rating (about 1 to 5) in the lobby's civ drafter. They come from `UI/SnowveDraftCivs.lua`, and `tests/verify_xml.py` fails when the two disagree.
+
 **Unique improvements** can only be built in your own territory (or on unowned tiles, where the improvement allows it), never in a teammate's.
 
 ## Table of Contents (Alphabetically Sorted)
@@ -128,6 +130,8 @@ This document provides comprehensive information about the civilizations availab
 ## Akkad
 **Leader**: Sargon
 
+**Drafter tier**: A (rating 3.72)
+
 ### Unique Ability: The Great Unification
 Chops yield both Production and Food.
 
@@ -151,6 +155,8 @@ Battle-hardened Ancient Era Unit that specializes in defeating Mounted Units. Gr
 ## Aksum
 **Leader**: Ezana of Axum
 
+**Drafter tier**: B (rating 3.28)
+
 ### Unique Ability: Saint Elesbaan's Blessing
 Any of your cities emanate 33% additional religious pressure if the City is sending a Trade Route.
 
@@ -170,6 +176,8 @@ Can only be built on Hills or on Quarry resources. Provides extra Production and
 
 ## America
 **Leader**: Washington
+
+**Drafter tier**: S (rating 4.17)
 
 ### Unique Ability: Manifest Destiny
 All land military units have +1 sight. 50% discount when purchasing tiles.
@@ -191,6 +199,8 @@ Unique Settler replacement. Only The United States may build it. Ignores terrain
 ## Anglican England
 **Leader**: Henry VIII
 
+**Drafter tier**: B (rating 3.46)
+
 ### Unique Ability: Book of Common Prayer
 Great Writers give 50% more Culture when they write a Political Treatise. This applies to Great Writers you were gifted as well as ones you generated.
 
@@ -211,6 +221,8 @@ Needs neither a religion nor Temples. When built, destroys all your Temples, and
 
 ## Arabia
 **Leader**: Harun al-Rashid
+
+**Drafter tier**: D (rating 1.89)
 
 ### Unique Ability: Ships of the Desert
 +1 Food from Desert tiles. Caravans gain 50% extended range. Your trade routes spread the home city's religion twice as effectively. Oil resources are doubled.
@@ -235,6 +247,8 @@ Fast Medieval ranged Unit, weak to Pikemen. Only the Arabians may build it. Has 
 ## Argentina
 **Leader**: Eva Perón
 
+**Drafter tier**: A (rating 3.67)
+
 ### Unique Ability: Pride of the People
 Build Pastures and Farms more quickly.
 
@@ -254,6 +268,8 @@ Unique Unit replacing the Horseman. Receives an extra Movement and has an increa
 
 ## Armenia
 **Leader**: Tiridates III
+
+**Drafter tier**: C (rating 2.33)
 
 ### Unique Ability: Splendor of the Caucasus
 Mountains (including mountain natural wonders) provide +1 Food, +1 Gold and +2 Production.
@@ -275,6 +291,8 @@ Armenia's replacement for Horsemen. Has higher combat strength but is more expen
 ## Assyria
 **Leader**: Ashurbanipal
 
+**Drafter tier**: D (rating 2.06)
+
 ### Unique Ability: Siege Warfare
 Siege units receive +1 Movement. Receive a free Great Writer upon the discovery of Philosophy.
 
@@ -294,6 +312,8 @@ Powerful melee siege unit which grants a city attack bonus to nearby units when 
 
 ## Australia
 **Leader**: Henry Parker
+
+**Drafter tier**: A (rating 3.50)
 
 ### Unique Ability: Dreamtime
 +5 Culture from Natural Wonders.
@@ -315,6 +335,8 @@ Unique unit which replaces the Worker. Only Australia may build it. Has +1 Movem
 ## Austria
 **Leader**: Maria Theresa
 
+**Drafter tier**: D (rating 2.28)
+
 ### Unique Ability: Diplomatic Marriage
 +1 Culture from Culture buildings.
 
@@ -334,6 +356,8 @@ Unique unit which replaces the Cavalry. Only the Austrians may build it. Has +1 
 
 ## Ayyubids
 **Leader**: Saladin
+
+**Drafter tier**: B (rating 3.35)
 
 ### Unique Ability: Justice of Saladin
 +50% Worker improvement rates.
@@ -355,6 +379,8 @@ Unique units that replaces the Knight. Has a major combat bonus against Melee (5
 ## Aztecs
 **Leader**: Montezuma
 
+**Drafter tier**: B (rating 3.17)
+
 ### Unique Ability: Sacrificial Captives
 Gains Culture for the empire from each enemy unit killed. Whenever a unit is trained in a city, the borders of the city will grow.
 
@@ -369,6 +395,8 @@ Gains Culture for the empire from each enemy unit killed. Whenever a unit is tra
 
 ## Babylon
 **Leader**: Nebuchadnezzar II
+
+**Drafter tier**: C (rating 2.33)
 
 ### Unique Ability: Ingenuity
 Recieve a free Great Scientist on the discovery of Philosophy. Great Scientist slots provide +1 Production when worked.
@@ -393,6 +421,8 @@ Unlike the Machine Gun that it replaces, the Babylonian Bowman has extra range a
 ## Belgium
 **Leader**: Leopold II
 
+**Drafter tier**: A (rating 3.94)
+
 ### Unique Ability: Colonialist Riches
 +1 Production from Plantations. +1 Gold from Strategic Resources.
 
@@ -412,6 +442,8 @@ Belgian unique unit. Replaces the Great war infantry. Receives the Rough Terrain
 
 ## Boers
 **Leader**: Stephanus Johannes Paulus Kruger
+
+**Drafter tier**: D (rating 2.06)
 
 ### Unique Ability: The Great Trek
 +1 Food from non-freshwater Boer Farms. +1 Culture from non-freshwater Boer Farms upon discovering Acoustics; +1 Culture from freshwater Boer Farms upon discovering Fertilizer.
@@ -441,6 +473,8 @@ The Boer farm can be built anywhere, at any time, for any reason, unless the gam
 ## Bolivia
 **Leader**: Manuel Belzu
 
+**Drafter tier**: C (rating 2.59)
+
 ### Unique Ability: Revolución Nacional
 Expending a Great Artist or unique Bolivian Great Musician improves the yield of Mines with +1 Production and expending a Great Writer improves them with +1 Food instead.
 
@@ -458,6 +492,8 @@ Unique unit for Bolivia. This unit may be used to Either start a Golden age, to 
 
 ## Brazil
 **Leader**: Pedro II
+
+**Drafter tier**: D (rating 1.47)
 
 ### Unique Ability: Carnival
 +100% Tourism and +100% Great Artist, Writer and Musician rates during a Golden Age.
@@ -479,6 +515,8 @@ A Brazilwood Camp can only be built on a Jungle tile. It provides additional Pro
 ## Brunei
 **Leader**: Bolkiah
 
+**Drafter tier**: D (rating 1.97)
+
 ### Unique Ability: Austronesian Thalassocracy
 Purchasing a building or unit with Gold begins a We Love the King Day in that city.
 
@@ -499,6 +537,8 @@ Land version: Built on Marsh, Flood Plains, Lake (unlocked at Guilds). +3 Produc
 ## Bulgaria
 **Leader**: Asparukh Khan
 
+**Drafter tier**: B (rating 3.44)
+
 ### Unique Ability: Cyrillic Script
 Receive +3 Science from Writer Specialists. Receive +1 Culture from Libraries, +2 Culture from Universities, +3 Culture from Public Schools, and +4 Culture from Laboratories.
 
@@ -518,6 +558,8 @@ Unique unit which replaces the Knight. Only Bulgaria may build it. This units pe
 
 ## Burma
 **Leader**: Anawrahta
+
+**Drafter tier**: S (rating 4.55)
 
 ### Unique Ability: Pyu City States
 +1 Happiness per City.
@@ -542,6 +584,8 @@ Unique Settler replacement. Only Burma may build it. This unit is 40% cheaper to
 ## Byzantium
 **Leader**: Theodora
 
+**Drafter tier**: C (rating 2.41)
+
 ### Unique Ability: Patriarchate of Constantinople
 Gain +2 Faith and +2 Culture per turn for every great person expended (besides generals).
 
@@ -562,6 +606,8 @@ This horseman acts as a missionary and can spread religion to friendly cities. S
 ## California
 **Leader**: Jerry Brown
 
+**Drafter tier**: C (rating 2.68)
+
 ### Unique Ability: Gold Rush
 Each time the Capital grows, gain Golden Age points equal to its population. The Capital receives an additional 10% Food carryover during Golden Ages.
 
@@ -579,6 +625,8 @@ Unique building for California. Replaces the National Epic. In addition to the n
 
 ## Canada
 **Leader**: John A. Macdonald
+
+**Drafter tier**: C (rating 2.33)
 
 ### Unique Ability: Canadian Fur Trade
 +2 Gold from Camps. +2 Gold and +1 Culture from Lakes.
@@ -599,6 +647,8 @@ Strong, front-line land Unit of the mid-game.
 
 ## Carthage
 **Leader**: Dido
+
+**Drafter tier**: S (rating 4.17)
 
 ### Unique Ability: Phoenician Heritage
 All coastal Cities get a free Harbor. Civilian units may cross mountains.
@@ -623,6 +673,8 @@ Unique unit, available only to Carthage. Unlike the Horseman that it replaces, i
 ## Celts
 **Leader**: Boudicca
 
+**Drafter tier**: A (rating 3.72)
+
 ### Unique Ability: Druidic Lore
 +1 Food per city with an adjacent Forest. Bonus increases to +2 Food in Cities with 3 or more adjacent Forest tiles.
 
@@ -637,6 +689,8 @@ Replaces the Mint. Provides additional yields and does not require any improved 
 
 ## Chile
 **Leader**: Bernardo O'Higgins
+
+**Drafter tier**: A (rating 3.53)
 
 ### Unique Ability: By Reason or By Force
 Fishing Boats and Dry Docks instantly claim all surrounding neutral tiles. Receive 2 Workers at Optics and a free Great Artist at Astronomy. Melee and Gunpowder units reduce nearby enemy Naval units' Combat Strength by 25%, and Naval Melee units reduce nearby enemy Land units' Combat Strength by 25%.
@@ -658,6 +712,8 @@ Unique Unit for Chile. Similar to the Helicopter Gunship it replaces, but receiv
 ## China
 **Leader**: Wu Zetian
 
+**Drafter tier**: S (rating 4.17)
+
 ### Unique Ability: Yellow River Valley
 +1 Production in cities on Rivers.
 
@@ -677,6 +733,8 @@ Medieval ranged infantry Unit. Only the Chinese may build it. Slightly more expe
 
 ## Croatia
 **Leader**: Ban Josip Jelačić von Bužim
+
+**Drafter tier**: A (rating 3.85)
 
 ### Unique Ability: Catholic Followers
 +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture in cities following a religion. The <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital receives a free Cathedral when it first follows a religion.
@@ -698,6 +756,8 @@ City must have a Workshop.
 ## Cuba
 **Leader**: Fidel Castro
 
+**Drafter tier**: B (rating 3.44)
+
 ### Unique Ability: ¡Viva la Revolución!
 For every other player on your team, receive +1 Culture in your Capital for every 3 Culture their Capital generates each turn. Receive 50% less Unhappiness from Ideology pressure.
 
@@ -717,6 +777,8 @@ Unique unit for Cuba. Different from the standard Great War Infantry it replaces
 
 ## Denmark
 **Leader**: Harald Bluetooth
+
+**Drafter tier**: A (rating 3.76)
 
 ### Unique Ability: Viking Fury
 Embarked units have +1 Movement Movement. Melee units pay no movement point cost to pillage. +1 Production from Fish.
@@ -738,6 +800,8 @@ Strong, front-line land Unit of the Medieval Era that specializes in attacks fro
 ## Egypt
 **Leader**: Ramesses II
 
+**Drafter tier**: B (rating 3.17)
+
 ### Unique Ability: Monument Builders
 +15% Production towards Wonder construction.
 
@@ -757,6 +821,8 @@ A fast Ranged Unit. Only the Egyptians may build it. This Unit does not require 
 
 ## England
 **Leader**: Elizabeth
+
+**Drafter tier**: S (rating 4.39)
 
 ### Unique Ability: Sun Never Sets
 +1 Movement for all civilian units
@@ -778,6 +844,8 @@ Medieval ranged infantry Unit. Only the English may build it. Slightly more expe
 ## Ethiopia
 **Leader**: Haile Selassie
 
+**Drafter tier**: A (rating 3.94)
+
 ### Unique Ability: Spirit of Adwa
 Whenever a National Wonder is completed, gain +1 Food in all Cities.
 
@@ -798,6 +866,8 @@ Unique Unit which replaces the Riflemen. Only the Ethiopians may build it. Has a
 ## Finland
 **Leader**: Mannerheim
 
+**Drafter tier**: A (rating 3.91)
+
 ### Unique Ability: Havumetsä Pact
 All Melee and Mounted units have a 50% increased flanking bonus. +1 Culture from unimproved Forest tiles. Cities receive +1 Local Happiness and +1 Culture for each neighbouring allied Civilization (touching borders).
 
@@ -817,6 +887,8 @@ A Finnish Machine Gun replacement that ignores terrain cost and may pillage with
 
 ## France
 **Leader**: Napoleon
+
+**Drafter tier**: D (rating 1.83)
 
 ### Unique Ability: City of Light
 +2 Culture in the Capital upon the discovery of Writing. +15 Culture upon the discovery of Acoustics. Museum and World Wonder theming bonuses are doubled in the capital.
@@ -841,6 +913,8 @@ A Chateau must be built adjacent to a Luxury resource. It may not be adjacent to
 ## Franks
 **Leader**: Charlemagne
 
+**Drafter tier**: B (rating 3.50)
+
 ### Unique Ability: Holy Roman Empire
 +1 Faith from Farms. All units move faster through Roads and Railroads.
 
@@ -860,6 +934,8 @@ Strong, front-line land Unit, which can only be built by the Gallic. This Unit h
 
 ## Gauls
 **Leader**: Vercingetorix
+
+**Drafter tier**: S (rating 4.33)
 
 ### Unique Ability: Oppidum of Bibracte
 Receive a Murus Gallicus in the Capital.
@@ -881,6 +957,8 @@ Strong, front-line land unit of the Classical Era. Only the Gauls may build it. 
 ## Germany
 **Leader**: Bismarck
 
+**Drafter tier**: S (rating 3.97)
+
 ### Unique Ability: Precision German Engineering
 +1 Production and +1 Science from Water Mills, Workshops, Windmills, Factories and Hydro Plants. Earn Great Engineers 33% Faster.
 
@@ -900,6 +978,8 @@ Unique unit which replaces the Tank. Only the Germans may build it. Has a lot hi
 
 ## Golden Horde
 **Leader**: Batu Khan
+
+**Drafter tier**: A (rating 3.75)
 
 ### Unique Ability: Golden Conquest
 Receive a Jarliq in the Capital upon discovering Philosophy.
@@ -924,6 +1004,8 @@ Unique unit for the Golden Horde. It is weaker than the Tank that it replaces, b
 ## Goths
 **Leader**: Alaric I
 
+**Drafter tier**: C (rating 2.39)
+
 ### Unique Ability: Drauhtinon
 Melee and gunpowder units have +1 Movement.
 
@@ -944,6 +1026,8 @@ Built on Grassland, Plains, Desert, Tundra (unlocked at Mining). +1 Production. 
 ## Greece
 **Leader**: Pericles
 
+**Drafter tier**: A (rating 3.61)
+
 ### Unique Ability: Hellenic League
 A city garrisoned by a Hoplite produces +1 Food, +1 Culture and +1 Gold, once Bronze Working is researched. No other unit counts, not even a Hoplite upgraded to a Pikeman. Starts with two Hoplites instead of a Warrior and a Scout.
 
@@ -963,6 +1047,8 @@ Ancient Era Unit which specializes in defeating Mounted Units. Only the Greeks m
 
 ## Han
 **Leader**: Liu Bang
+
+**Drafter tier**: S (rating 4.00)
 
 ### Unique Ability: Silk Road
 +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold for every land connection to another city (including other players' cities). A city doesn't count if a shortest road to it passes through or next to another city.
@@ -986,6 +1072,8 @@ Available at Construction; a Worker takes 8 turns on Quick speed. Can only be bu
 ## Hittites
 **Leader**: Muwatallis
 
+**Drafter tier**: C (rating 2.78)
+
 ### Unique Ability: Bronze and Iron
 +1 Gold from Mines. Starts with Mining technology.
 
@@ -1005,6 +1093,8 @@ Powerful Ancient Melee Unit, strong in open terrain. Possesses the Shock I promo
 
 ## Hungary
 **Leader**: András II
+
+**Drafter tier**: C (rating 2.39)
 
 ### Unique Ability: Verszerzodes
 +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Walls, Castles, Arsenals and Military Bases.
@@ -1026,6 +1116,8 @@ Replaces the Musketman. Can perform both <img alt="Ranged Strength" src="https:/
 ## Huns
 **Leader**: Attila
 
+**Drafter tier**: A (rating 3.78)
+
 ### Unique Ability: Scourge of God
 Raze Cities at double speed. Borrow City names from other in-game Civs. Start with Animal Husbandry technology. +1 Production per Pasture.
 
@@ -1045,6 +1137,8 @@ A fast Ranged Unit used for hit-and-run attacks. Only the Huns may build it.
 
 ## Inca
 **Leader**: Pachacuti
+
+**Drafter tier**: S (rating 4.89)
 
 ### Unique Ability: Great Andean Road
 Civilian units ignore terrain costs when moving into any tile with Hills. No maintenance costs for improvements in Hills; half cost elsewhere.
@@ -1066,6 +1160,8 @@ The Terrace Farm can only be built on hills and does not need a source of fresh 
 ## India
 **Leader**: Gandhi
 
+**Drafter tier**: B (rating 3.44)
+
 ### Unique Ability: Population Growth
 -1 Food and +2 Production from Cow Cattle tiles. These tiles recieve an additional +2 Faith and +1 Culture at Theology. Spawn a Cow Cattle tile in each city at Chivalry.
 
@@ -1086,6 +1182,8 @@ A fast Ranged Unit highly effective on flat ground. Only the Indians may build i
 ## Indonesia
 **Leader**: Gajah Mada
 
+**Drafter tier**: D (rating 1.88)
+
 ### Unique Ability: Spice Islanders
 The capital Monument, the National Epic, and the National College provide 2 Cloves, 2 Nutmeg, and 2 Pepper respectively. Get +3 Food from the latter two buildings. Gunpowder and Melee units receive the Mystic Blade promotion.
 
@@ -1105,6 +1203,8 @@ Classical Era Melee unit that has a mystical weapon whose abilities will be disc
 
 ## Iran
 **Leader**: Ruhollah Mostafavi Khomeini
+
+**Drafter tier**: A (rating 3.72)
 
 ### Unique Ability: Ma'alim fi at-Tariq
 +1% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +1% <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture in the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital for each building and National Wonder in it. Units and buildings that require Uranium (nuclear weapons, the Nuclear Plant, the Giant Death Robot) take twice as long to build.
@@ -1130,6 +1230,8 @@ The Guided Missile itself is not in Snowve; Iran is the only civ with a unit of 
 ## Ireland
 **Leader**: Michael Collins
 
+**Drafter tier**: C (rating 2.89)
+
 ### Unique Ability: Gaelic Revival
 +2 Happiness from National Wonders (excluding the Palace). +15% Production towards buildings required for National Wonders.
 
@@ -1149,6 +1251,8 @@ Unique Unit for the Irish. This unit is much cheaper than the Great War Infantry
 
 ## Iroquois
 **Leader**: Hiawatha
+
+**Drafter tier**: B (rating 3.33)
 
 ### Unique Ability: The Great Warpath
 Units move through Forest and Jungle in friendly territory as if they were Roads. These tiles can be used to establish City Connections upon researching The Wheel. Caravans move along Forest and Jungle as if they were Roads.
@@ -1170,6 +1274,8 @@ Replaces the Swordsman. This Unit is stronger an receives a major bonus when fig
 ## Israel
 **Leader**: David
 
+**Drafter tier**: A (rating 3.50)
+
 ### Unique Ability: Promised Land
 +1 Culture from Pastures.
 
@@ -1189,6 +1295,8 @@ Starts with the Mobility promotion and earns 100% of opponent strength as Faith.
 
 ## Italy
 **Leader**: Vittorio Emmanuel III
+
+**Drafter tier**: C (rating 3.06)
 
 ### Unique Ability: Rinascimento
 +1 Culture from Specialists. Upon completing a policy tree, the empire immediately enters a Golden Age.
@@ -1210,6 +1318,8 @@ A Great Artist can create a Great Work of Art (generates both Culture and Touris
 ## Japan
 **Leader**: Eisaku Satō
 
+**Drafter tier**: C (rating 2.70)
+
 ### Unique Ability: Bunkazai
 +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold from Landmarks in your territory, +1 more of each for every era after the Medieval Era. Antiquity Sites and Hidden Antiquity Sites in your territory are revealed. Reaching Education places the world's Antiquity Sites. The first time a city completes a University, an Antiquity Site appears near it.
 
@@ -1229,6 +1339,8 @@ Unique GDR, available only to Japan.
 
 ## Jerusalem
 **Leader**: Fulk V
+
+**Drafter tier**: D (rating 2.07)
 
 ### Unique Ability: The Holy Land
 +1 Faith from Luxury Resources upon the discovery of Philosophy.
@@ -1250,6 +1362,8 @@ Unique unit which replaces the Longswordsman. Only Jerusalem may build it. Has a
 ## Khmer
 **Leader**: Suryavarman II
 
+**Drafter tier**: B (rating 3.50)
+
 ### Unique Ability: Grand Baray of Angkor
 Aqueducts are built 50% faster. Barays provide +2 Faith and +2 Food at Drama and Poetry.
 
@@ -1269,6 +1383,8 @@ Replaces the Trebuchet. Available at Machinery. It is considered a ranged mounte
 
 ## Kilwa
 **Leader**: Ali ibn al-Hassan
+
+**Drafter tier**: D (rating 1.67)
 
 ### Unique Ability: Merchant Economy
 +5% Food for every International Trade Route departing the city. +4 Gold from Internal Trade Routes
@@ -1290,6 +1406,8 @@ Fast Medieval exploration Unit. Weaker, but available earlier, cheaper to produc
 ## Kongo
 **Leader**: Nzinga Mbemba
 
+**Drafter tier**: D (rating 2.19)
+
 ### Unique Ability: Heart of Africa
 Borders expand with Culture 33% faster.
 
@@ -1310,6 +1428,8 @@ Unique Kongo unit which replaces the Swordsman. Has a higher Combat Strength and
 ## Korea
 **Leader**: Sejong
 
+**Drafter tier**: B (rating 3.38)
+
 ### Unique Ability: Scholars of the Jade Hall
 +1 Science from the Palace, and +15% Production towards Science buildings. National Wonder techs give a copy of the prerequisite building in the Capital.
 
@@ -1324,6 +1444,8 @@ In addition to the effects of a Public School, the Seowon provides +2 Science fr
 
 ## Lithuania
 **Leader**: Vytautas
+
+**Drafter tier**: B (rating 3.40)
 
 ### Unique Ability: Baltic Mythology
 Receive a Krivis at Engineering and whenever a policy tree is finished. Whenever a national wonder is built for the first time in a city, recieve a Krivis.
@@ -1350,6 +1472,8 @@ The Sacred Grove provides +1 Food, Production, Culture, Faith and Science. Those
 ## Macedonia
 **Leader**: Alexander
 
+**Drafter tier**: S (rating 4.13)
+
 ### Unique Ability: Macedonian Discipline
 Barracks and Armories provide +1 Culture, +1 Happiness and +1 Food. Receive a free Great General at Horseback Riding.
 
@@ -1365,6 +1489,8 @@ Macedonian replacement for the Pikeman. Comes at Philosophy, has a 100% Combat b
 ## Madagascar
 **Leader**: Ralambo
 
+**Drafter tier**: C (rating 2.47)
+
 ### Unique Ability: Sacred Hills of Imerina
 +1 Faith from hills upon discovery of Theology. Receive a Reformation upon enhancing a religion.
 
@@ -1379,6 +1505,8 @@ Walls increase a city's Defense Strength by 5 and Hit Points by 50, making the c
 
 ## Manchuria
 **Leader**: Nurhaci
+
+**Drafter tier**: B (rating 3.19)
 
 ### Unique Ability: Eight Banners
 +1 Food, +1 Production, +1 Culture and +1 Faith from Great People improvements (not generals). Receive a free Great Merchant whenever you complete the East India Company. +100% production to stables.
@@ -1403,6 +1531,8 @@ Mounted Unit capable of fighting toe-to-toe with contemporary infantry units.
 ## Maori
 **Leader**: Te Rauparaha
 
+**Drafter tier**: A (rating 3.63)
+
 ### Unique Ability: Mana of Tumatauenga
 During the first 5 turns, all non-recon and non-air units receive +2 Movement and +1 Sight. After this, they receive +2 Movement during the first turn they appear.
 
@@ -1417,6 +1547,8 @@ Provides a 40% Combat Strength Defensive bonus to units which are stationed on t
 
 ## Maurya
 **Leader**: Ashoka
+
+**Drafter tier**: S (rating 4.53)
 
 ### Unique Ability: Inscriptions of the Dharma
 You already have a worker and a monument, what more do you want? A cookie?
@@ -1438,6 +1570,8 @@ Unique Unit for the Mauryans. Unlike the worker that it replaces, it ignores ter
 ## Maya
 **Leader**: Pacal
 
+**Drafter tier**: A (rating 3.95)
+
 ### Unique Ability: The Long Count
 After researching Theology, receive a bonus Great Person at the end of every Maya Long Count calendar cycle (every 394 years). Each bonus person can only be chosen once.
 
@@ -1457,6 +1591,8 @@ Only the Maya may build this unit. It is cheaper and available sooner than the A
 
 ## Mexico
 **Leader**: Antonio López de Santa Anna
+
+**Drafter tier**: A (rating 3.69)
 
 ### Unique Ability: Encomienda System
 Receive a free Worker upon researching Pottery. Units are 50% more effective at tributing City-States. Gain +6 Influence per turn from City-States that you could demand tribute from but do not.
@@ -1478,6 +1614,8 @@ Unlike the Settler it replaces, the Ranchero does not stop growth while being bu
 ## Mongolia
 **Leader**: Genghis Khan
 
+**Drafter tier**: S (rating 4.56)
+
 ### Unique Ability: Mongol Terror
 +1 Culture from Horse tiles. Upon discovering Chivalry, a Horse tile is revealed in each city, and all Horse tiles yield +1 Food. All mounted and armor units receive +1 Movement.
 
@@ -1497,6 +1635,8 @@ This Mongolian Unique Great Person replaces the Great General. While providing t
 
 ## Moors
 **Leader**: Abd-ar-Rahman III
+
+**Drafter tier**: S (rating 4.40)
 
 ### Unique Ability: Glory of Al-Andalus
 All Cities have a 30% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production bonus towards buildings (except Wonders) in the Medieval Era and a 15% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production bonus in the Renaissance Era.
@@ -1518,6 +1658,8 @@ Unique Unit for the Moors. Unlike the Lancer that it replaces, this Unit is cons
 ## Morocco
 **Leader**: Ahmad al-Mansur
 
+**Drafter tier**: D (rating 2.13)
+
 ### Unique Ability: Gateway to Africa
 +3 Gold and +1 Culture for each Trade Route with a different civ or City-State, increasing by +1 Gold and +1 Culture each Era. Other civs gain +2 Gold for each Trade Route sent to Morocco.
 
@@ -1537,6 +1679,8 @@ A Kasbah can only be built on Desert and Plains tiles. It provides 2 additional 
 
 ## Mysore
 **Leader**: Hyder Ali
+
+**Drafter tier**: C (rating 2.56)
 
 ### Unique Ability: Brahmin Elite
 Receive a free Mysore Walls in the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital at the discovery of Masonry.
@@ -1561,6 +1705,8 @@ Unique unit for the Mysoreans. Unlike the Artillery that it replaces, this unit 
 ## Nabataea
 **Leader**: Aretas III
 
+**Drafter tier**: S (rating 5.00)
+
 ### Unique Ability: Spring of Moses
 Receive a free Rock-Cut Tomb in your capital.
 
@@ -1575,6 +1721,8 @@ Unique Building for Nabataea. Unlike the Circus that it replaces, it provides +2
 
 ## Netherlands
 **Leader**: William
+
+**Drafter tier**: S (rating 4.13)
 
 ### Unique Ability: Dutch East India Company
 Each unique Luxury is worth +1 Happiness for the empire, and Luxury Resource tiles produce +1 Gold.
@@ -1595,6 +1743,8 @@ Land version: Built on Marsh, Flood Plains, Lake (unlocked at Guilds). +3 Food. 
 
 ## New Zealand
 **Leader**: Michael Joseph Savage
+
+**Drafter tier**: A (rating 3.63)
 
 ### Unique Ability: Where She Goes
 Cities grow to revealed Pasture tiles when they are founded. The Center of Progress requires Monuments instead of Factories.
@@ -1622,6 +1772,8 @@ Unique unit available only to New Zealand. Cheaper than the Fighter that it repl
 ## Normandy
 **Leader**: William the Conqueror
 
+**Drafter tier**: D (rating 2.31)
+
 ### Unique Ability: Castle Builders
 All cities have +5 Combat Strength Strength.
 
@@ -1641,6 +1793,8 @@ Motte and Baileys are buildiable on any terrain, but they're not allowed to be n
 
 ## Norway
 **Leader**: Harald Hardrada
+
+**Drafter tier**: C (rating 2.60)
 
 ### Unique Ability: Nordic Bounty
 +1 Production and Food from Snow. +1 Production from Tundra upon the discovery of Philosophy. Civilian, Recon, Range, Melee, Gunpowder, and Paradopper units recieve double movement in Tundra and Snow.
@@ -1662,6 +1816,8 @@ Strong, front-line land Unit of the mid-game that specializes in operating in Sn
 ## Nubia
 **Leader**: Amanitore
 
+**Drafter tier**: B (rating 3.13)
+
 ### Unique Ability: Ta-Seti
 The Capital receives an Iron node beneath it when settled. Start with an extra Apedemak's Bow.
 
@@ -1682,6 +1838,8 @@ Unique unit which replaces the Scout. It's a Ranged unit with 3 range.
 ## Oman
 **Leader**: Saif bin Sultan
 
+**Drafter tier**: B (rating 3.29)
+
 ### Unique Ability: Chain of the Earth
 All naval units ignore Zone of Control. Conquered Cities gain a Free Seaport. Cities get +5% Production for each other city building the same building; they get -5% Production for each other city building the same military unit.
 
@@ -1696,6 +1854,8 @@ Unique Building for Oman. Unlike the Harbor that it replaces, this building give
 
 ## Ottomans
 **Leader**: Suleiman
+
+**Drafter tier**: B (rating 3.20)
 
 ### Unique Ability: Millets
 Completing a building provides one time +5 Food in that City.
@@ -1717,6 +1877,8 @@ One of the first gunpowder units of the game. Only the Ottomans may build it. Th
 ## Papal States
 **Leader**: Urban II
 
+**Drafter tier**: S (rating 4.07)
+
 ### Unique Ability: The Sacred Levy
 Whenever a player on your team expends Great People, receive some small yields in every city: +1 Science when a Scientist is expended, +1 Faith when a Prophet is expended, +1 Gold when a Merchant is expended, +1 Production when an Engineer is expended, +1 Culture when a Writer, Artist or Musician is used. These yields cap at the number of players on your team.
 
@@ -1736,6 +1898,8 @@ Unlike the Landsknecht it replaces, does not require a policy and receives Medic
 
 ## People's Republic of China
 **Leader**: Deng Xiaoping
+
+**Drafter tier**: B (rating 3.50)
 
 ### Unique Ability: Household Responsibility System
 +25% Production toward buildings that may provide Food (Granary, Water Mill, Lighthouse, Aqueduct, Grocer, Stable, Hospital, Medical Lab, Supermarket).
@@ -1762,6 +1926,8 @@ Same as the Tank, but costs the same as a Landship (525 instead of 610) and upgr
 ## Persia
 **Leader**: Darius I
 
+**Drafter tier**: C (rating 2.69)
+
 ### Unique Ability: Achaemenid Legacy
 Golden Ages last 50% longer.
 
@@ -1781,6 +1947,8 @@ Ancient Era Unit which specializes in defeating Mounted Units. Only the Persians
 
 ## Philippines
 **Leader**: Emilio Aguinaldo
+
+**Drafter tier**: S (rating 4.94)
 
 ### Unique Ability: The Good Fight
 All Civilian and Naval units have +2 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement in your own Territory. Your first 2 Expands Receive +1 <img alt="Citizen" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Population.png" width="16" height="16" /> Population.
@@ -1802,6 +1970,8 @@ Unique Unit for the Philippines. Unlike the Marine that it replaces, it is avail
 ## Phoenicia
 **Leader**: Hiram
 
+**Drafter tier**: D (rating 2.13)
+
 ### Unique Ability: Skillful Traders
 Gains 2 additional Trade Routes. Trade Routes is increased by 25% and Sea Trade Routes have an 50% Extended Range.
 
@@ -1816,6 +1986,8 @@ Replacement for the Factory. In Addition to the regular effects of the Factory, 
 
 ## Poland
 **Leader**: Casimir III
+
+**Drafter tier**: B (rating 3.25)
 
 ### Unique Ability: Solidarity
 Culture cost of adopting new Policies reduced by 10%.
@@ -1837,6 +2009,8 @@ Heavy Mounted Unit specialized in defeating enemy mounted units. This unit is fa
 ## Polynesia
 **Leader**: Kamehameha
 
+**Drafter tier**: D (rating 1.13)
+
 ### Unique Ability: Wayfinding
 Can embark and move over Oceans immediately. +1 Sight, +1 Movement, and extra defense when embarked. +10% Combat Strength bonus if within 2 tiles of a Moai.
 
@@ -1856,6 +2030,8 @@ Moai can only be built along rivers. Provides +1 Food at Civil Service and at Fe
 
 ## Portugal
 **Leader**: Maria I
+
+**Drafter tier**: D (rating 2.07)
 
 ### Unique Ability: Mare Clausum
 33% less Production cost for Caravans and Cargo Ships and resource diversity grants twice as much Gold for Portugal in Trade Routes.
@@ -1888,6 +2064,8 @@ The Feitoria - Portuguese for "factory" - were trading posts established in fore
 ## Prussia
 **Leader**: Frederick
 
+**Drafter tier**: C (rating 2.53)
+
 ### Unique Ability: Army with a State
 All Prussian-trained land units may choose Prussian Virtue promotions upon leveling up. +50% Food and Production from Internal Trade Routes.
 
@@ -1911,6 +2089,8 @@ Receives a second attack, unlike the Rifleman it replaces.
 ## Quebec
 **Leader**: René Lévesque
 
+**Drafter tier**: A (rating 3.85)
+
 ### Unique Ability: Maîtres chez nous
 +1 Culture per turn in a city for every 100 Gold spent in a city. Gain +1 Food in cities that touch borders with an internal city; -1 Food in cities that touch a foreign border.
 
@@ -1932,6 +2112,8 @@ Ignores terrain costs. While he stands on a tile, that tile costs half as much G
 ## Romania
 **Leader**: Carol I
 
+**Drafter tier**: C (rating 2.94)
+
 ### Unique Ability: Nihil Sine Deo
 All units have a +10% Combat bonus against wounded units. Cities generate 25% more Culture during Golden Ages.
 
@@ -1951,6 +2133,8 @@ Unique Romanian Gatling Gun. Has a lower Combat strength, but is cheaper and has
 
 ## Rome
 **Leader**: Augustus Caesar
+
+**Drafter tier**: S (rating 4.81)
 
 ### Unique Ability: The Glory of Rome
 +25% Production towards any buildings that already exist in the Capital.
@@ -1972,6 +2156,8 @@ Strong, front-line land Unit of the Classical Era. Only the Romans may build it.
 ## Russia
 **Leader**: Catherine
 
+**Drafter tier**: A (rating 3.75)
+
 ### Unique Ability: Siberian Riches
 Strategic Resources provide +1 Production and Horse, Iron and Uranium Resources provide double quantity.
 
@@ -1991,6 +2177,8 @@ Mounted Unit capable of fighting toe-to-toe with contemporary infantry units. On
 
 ## Scotland
 **Leader**: Robert I Bruce
+
+**Drafter tier**: D (rating 2.06)
 
 ### Unique Ability: Flower of Scotland
 +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +2 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science and +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from Writer's, Artist's and Musician's Guilds. +33% <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great person generation in the <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital.
@@ -2012,6 +2200,8 @@ Unique Scottish Riflemen. Available earlier, cheaper but slightly weaker. Receiv
 ## Shoshone
 **Leader**: Pocatello
 
+**Drafter tier**: B (rating 3.19)
+
 ### Unique Ability: Great Expanse
 Founded cities start with 4 additional tiles.
 
@@ -2031,6 +2221,8 @@ Mounted unit that specializes in quick attacks. May only be built by the Shoshon
 
 ## Siam
 **Leader**: Ramkhamhaeng
+
+**Drafter tier**: S (rating 4.67)
 
 ### Unique Ability: Father Governs Children
 +1 Food from rivers in the Capital.
@@ -2052,6 +2244,8 @@ Powerful Medieval Mounted Unit, weak to Pikemen. Only the Siamese may build it. 
 ## Sioux
 **Leader**: Sitting Bull
 
+**Drafter tier**: C (rating 2.93)
+
 ### Unique Ability: Dwellers of the Prairie
 +15% Combat Bonus in Plains.
 
@@ -2071,6 +2265,8 @@ Classical ranged infantry Unit.
 
 ## Songhai
 **Leader**: Askia
+
+**Drafter tier**: C (rating 2.94)
 
 ### Unique Ability: River Warlord
 Receive triple Gold from Barbarian encampments and pillaging Cities. Land units gain the Amphibious promotion; Civilian units ignore terrain costs when traveling along or across rivers.
@@ -2092,6 +2288,8 @@ Powerful Medieval Mounted Unit, weak to Pikemen. Only the Songhai may build it. 
 ## Spain
 **Leader**: Isabella
 
+**Drafter tier**: S (rating 4.44)
+
 ### Unique Ability: Seven Cities of Gold
 +2 Culture, +2 Food and +100% Happiness from Natural Wonders.
 
@@ -2112,6 +2310,8 @@ Dominant military Unit of the Renaissance Era. Only Spain may build it. This Uni
 ## Sumeria
 **Leader**: Gilgamesh
 
+**Drafter tier**: B (rating 3.38)
+
 ### Unique Ability: Cradle of Civilization
 +2 Culture from cities upon discovering Drama and Poetry.
 
@@ -2131,6 +2331,8 @@ The Phalanx has a +50% combat bonus vs Mounted Units and a 50% bonus to flanking
 
 ## Sweden
 **Leader**: Gustavus Adolphus
+
+**Drafter tier**: D (rating 2.06)
 
 ### Unique Ability: Nobel Prize
 +20% Great Person points in all Cities.
@@ -2155,6 +2357,8 @@ First gunpowder Unit of the game. Fairly cheap and powerful.
 ## Switzerland
 **Leader**: Henri Dufour
 
+**Drafter tier**: D (rating 1.94)
+
 ### Unique Ability: Swiss Banking
 Merchant specialists provide +1 Production and +1 Science. Engineer specialists provide +1 Gold and +1 Science. Scientist specialists provide +1 Gold and +1 Production.
 
@@ -2172,6 +2376,8 @@ Unique building for Switzerland. Replaces the Zoo. In addition to the typical pe
 
 ## The UAE
 **Leader**: Zayed Bin Sultan Al-Nahyan
+
+**Drafter tier**: D (rating 1.14)
 
 ### Unique Ability: Yallah Habibi
 Upon completing a National or Team Wonder, start a We Love The King Day and get +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture in the city where it is built. All Military Units gain 3 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold per turn and +1 Experience on tiles with a Trading Route.
@@ -2192,6 +2398,8 @@ Unique Unit for the U.A.E. Replaces the Privateer. +2 <img alt="Movement" src="h
 
 ## Tibet
 **Leader**: Ngawang Lobsang Gyatso
+
+**Drafter tier**: A (rating 3.55)
 
 ### Unique Ability: Eightfold Path to Nirvana
 The <img alt="Capital" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/OtherIcons/Capital.png" width="16" height="16" /> Capital and the first City founded by a Dalai Lama receive +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food, +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, +2 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science, +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +2 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith upon the discovery of Drama and Poetry. Receive +1 of those yields for every Era you advance to after the Classical Era.
@@ -2215,6 +2423,8 @@ Built on Hill (unlocked at Calendar). +2 <img alt="Faith" src="https://raw.githu
 ## Timurids
 **Leader**: Timur
 
+**Drafter tier**: C (rating 2.40)
+
 ### Unique Ability: Ulugh Beg's Observatory
 +10% Production, +10% Science, +10% Culture, +10% Gold and +5 Combat Strength in the original Capital. This bonus is terminated if the Capital is captured.
 
@@ -2235,6 +2445,8 @@ Unique Anti-Aircraft Gun with 3 Intercept range.
 ## Tokugawa Shogunate
 **Leader**: Oda Nobunaga
 
+**Drafter tier**: C (rating 2.67)
+
 ### Unique Ability: Bushido
 Units fight as though they were at full strength even when damaged. +1 Culture, +1 Food and +1 Faith from each Fishing Boat, +2 Culture from each Atoll, and +8 Culture from Mt. Fuji.
 
@@ -2254,6 +2466,8 @@ Air Unit designed to wrest control of the skies and intercept incoming enemy air
 
 ## Tonga
 **Leader**: 'Aho'eitu
+
+**Drafter tier**: B (rating 3.50)
 
 ### Unique Ability: Voyagers
 Once Sailing is discovered, civilian units standing in your own territory can paradrop up to 5 tiles onto a coastal tile consuming all movement.
@@ -2278,6 +2492,8 @@ Unique Archer. Available immediately. Has 1 additional Movement and Sight. Only 
 ## Turkey
 **Leader**: Ataturk
 
+**Drafter tier**: D (rating 1.88)
+
 ### Unique Ability: Westernization
 Amphitheaters, Opera Houses, Museums and Broadcast Towers are built 50% faster. These buildings and Great Works each provide +1 Science and +1 Production.
 
@@ -2297,6 +2513,8 @@ This Unit replaces the Great War Infantry. It is weaker, but receives +1 Movemen
 
 ## Ukraine
 **Leader**: Yaroslav
+
+**Drafter tier**: C (rating 3.13)
 
 ### Unique Ability: Chumatskyi Shliah
 Upon discovering Archery, cities receive +1 Food from Wheat, Maize, and Salt. +2 Gold from City Connections.
@@ -2318,6 +2536,8 @@ Replaces the Gatling Gun. Considered a Mounted Ranged unit with 2 Range and 4 Mo
 ## Venice
 **Leader**: Enrico Dandolo
 
+**Drafter tier**: D (rating 1.80)
+
 ### Unique Ability: Serenissima
 Recieve +1 Culture for each net import or export of a luxury. Units may embark without sailing, recieve one bonus movement embarked, and may disembark for only one movement. Upon the discovery of Compass, receive a free trade route and a Cargo Ship appears in the Capital.
 
@@ -2337,6 +2557,8 @@ A brutally powerful Medieval Era Naval Unit used to wrest control of the seas wi
 
 ## Vietnam
 **Leader**: Nhi and Trac Trung
+
+**Drafter tier**: A (rating 3.63)
 
 ### Unique Ability: Tam Giaiào
 +2 Food and +2 Production from Marsh. +1 Food from Jungle. Workers may improve Plantations without removing Jungle and Marsh; they improve Oil Wells without removing Jungle and Marsh.
@@ -2358,6 +2580,8 @@ In addition to the regular effects of a Workshop, provides +10% Production to al
 ## Wales
 **Leader**: Owain Glyndwr
 
+**Drafter tier**: S (rating 4.81)
+
 ### Unique Ability: Rhyfelgyrch Gwyr Harlech
 Sheep tiles yield +1 Food.
 
@@ -2377,6 +2601,8 @@ Boosts defensive strength of units on the tile, as well as the gold yield. +1 Cu
 
 ## Zimbabwe
 **Leader**: Nyatsimba Mutota
+
+**Drafter tier**: B (rating 3.50)
 
 ### Unique Ability: Great Zimbabwe
 +25% Production towards buildings and military units in the Capital.
@@ -2398,6 +2624,8 @@ Replaces the Warrior. This unit is slightly stronger and may build farms and qua
 ## Zulus
 **Leader**: Shaka
 
+**Drafter tier**: S (rating 5.00)
+
 ### Unique Ability: Iklwa
 Roads can be constructed without The Wheel. City connected to the capital receive +1 Production and +1 Culture at The Wheel. Melee units cost 50% less maintenance. All units require 25% less experience to earn their next promotion.
 
@@ -2417,5 +2645,5 @@ Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a fi
 
 ## Notes
 
-- **Total Civilizations**: 111 playable civilizations.
+- **Total Civilizations**: 113 playable civilizations.
 - **Source**: last checked against the game on 26 October 2026.

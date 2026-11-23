@@ -540,7 +540,7 @@ def check_misplaced_rows(files, ctx):
                 ))
     return issues
 
-
+
 
 def check_duplicate_ids(files, ctx):
     """Two rows of a table ending up with the same ID make SQLite refuse the
@@ -796,6 +796,64 @@ def check_draft_civs(files, ctx, lua_path=None):
     return issues
 
 
+CIV_DOCS_MD = os.path.join(REPO_ROOT, "docs", "Civilizations.md")
+# docs/Civilizations.md headings that differ from the civ's name in the drafter list's line comment
+CIV_DOCS_NAME_ALIASES = {"People's Republic of China": "PRC"}
+DOC_TIER_RE = re.compile(r"^\*\*Drafter tier\*\*: (\w) \(rating ([0-9.]+)\)\s*$")
+DOC_TOTAL_RE = re.compile(r"^- \*\*Total Civilizations\*\*: (\d+) playable civilizations")
+
+
+def check_doc_draft_tiers(files, ctx, lua_path=None, md_path=None):
+    """docs/Civilizations.md gives each civ's drafter tier and rating ("**Drafter tier**: S (rating
+    4.00)" under its Leader line), copied from UI/SnowveDraftCivs.lua. A civ section without that line,
+    or with a tier or rating that differs from the list, or a civ in the list with no section, is a FAIL,
+    so a tier move updates the docs in the same commit. So is a "**Total Civilizations**: N" in the Notes
+    that is not the number of civs in the list. Sections are matched to list lines by the civ's
+    name in the line's trailing comment (CIV_DOCS_NAME_ALIASES where the heading differs). Runs on every
+    invocation, whatever files were named."""
+    lua_path = lua_path or DRAFT_CIVS_LUA
+    md_path = md_path or CIV_DOCS_MD
+    try:
+        with open(lua_path, encoding="utf-8") as f:
+            lua_lines = f.read().splitlines()
+        with open(md_path, encoding="utf-8") as f:
+            md_lines = f.read().splitlines()
+    except OSError as e:
+        return [Issue("FAIL", md_path, None, "cannot read %s" % e.filename)]
+    listed = {}
+    for line in lua_lines:
+        code, _, comment = line.partition("--")
+        match = DRAFT_LINE_RE.search(code)
+        if match and comment.strip():
+            listed[comment.strip()] = (match.group(2), match.group(3))
+    issues = []
+    documented = set()
+    for number, line in enumerate(md_lines, 1):
+        if not line.startswith("## ") or number >= len(md_lines) or not md_lines[number].startswith("**Leader**"):
+            continue
+        heading = line[3:].strip()
+        name = CIV_DOCS_NAME_ALIASES.get(heading, heading)
+        documented.add(name)
+        if name not in listed:
+            issues.append(Issue("FAIL", md_path, number, "%s has no line in UI/SnowveDraftCivs.lua (by its comment)" % heading))
+            continue
+        tier, rating = listed[name]
+        want = "**Drafter tier**: %s (rating %s)" % (tier, rating)
+        found = next((n for n in range(number + 1, min(number + 4, len(md_lines) + 1))
+                      if DOC_TIER_RE.match(md_lines[n - 1])), None)
+        if found is None:
+            issues.append(Issue("FAIL", md_path, number, "%s has no \"**Drafter tier**\" line; add %s under its Leader line" % (heading, want)))
+        elif md_lines[found - 1].strip() != want:
+            issues.append(Issue("FAIL", md_path, found, "%s says %r but UI/SnowveDraftCivs.lua has %s" % (heading, md_lines[found - 1].strip(), want)))
+    totals = [(n, int(m.group(1))) for n, m in ((n, DOC_TOTAL_RE.match(l)) for n, l in enumerate(md_lines, 1)) if m]
+    for number, total in totals:
+        if total != len(listed):
+            issues.append(Issue("FAIL", md_path, number, "Total Civilizations says %d but UI/SnowveDraftCivs.lua lists %d" % (total, len(listed))))
+    for name in sorted(set(listed) - documented):
+        issues.append(Issue("FAIL", md_path, None, "%s is in UI/SnowveDraftCivs.lua but has no section in docs/Civilizations.md" % name))
+    return issues
+
+
 def skin_directories(root=None):
     """The GameplaySkin <Directory> entries of MPModsPack.Civ5Pkg, as absolute paths."""
     root = root or REPO_ROOT
@@ -900,6 +958,7 @@ CHECKS = [
     check_table_in_one_file,
     check_omitted_true_booleans,
     check_draft_civs,
+    check_doc_draft_tiers,
     check_skin_files,
 ]
 
@@ -963,6 +1022,26 @@ def self_test():
         good = fired == should_fire
         ok = ok and good
         print("%-4s %s on %s fixture" % ("ok" if good else "FAIL", "check_draft_civs", "bad" if should_fire else "good"))
+    # check_doc_draft_tiers: a stale tier, a missing tier line, a listed civ with no section; then in sync
+    tier_lua = 'SnowveDraftCivs = {\r\n\t{ Type = "CIVILIZATION_A", Tier = "S", Rating = 4.00 },\t-- Alpha\r\n};\r\n'
+    for should_fire, md in ((True, "## Alpha\r\n**Leader**: X\r\n\r\n**Drafter tier**: A (rating 4.00)\r\n"),
+                            (True, "## Alpha\r\n**Leader**: X\r\n\r\n### Unique Ability: Y\r\n"),
+                            (True, "## Beta\r\n**Leader**: X\r\n\r\n**Drafter tier**: S (rating 4.00)\r\n"),
+                            (True, "## Alpha\r\n**Leader**: X\r\n\r\n**Drafter tier**: S (rating 4.00)\r\n"
+                                   "## Notes\r\n- **Total Civilizations**: 2 playable civilizations.\r\n"),
+                            (False, "## Alpha\r\n**Leader**: X\r\n\r\n**Drafter tier**: S (rating 4.00)\r\n"
+                                    "## Notes\r\n- **Total Civilizations**: 1 playable civilizations.\r\n")):
+        tmp = tempfile.mkdtemp()
+        lua_path = os.path.join(tmp, "SnowveDraftCivs.lua")
+        md_path = os.path.join(tmp, "Civilizations.md")
+        with open(lua_path, "wb") as f:
+            f.write(tier_lua.encode("utf-8"))
+        with open(md_path, "wb") as f:
+            f.write(md.encode("utf-8"))
+        fired = any(i.level == "FAIL" for i in check_doc_draft_tiers([], None, lua_path, md_path))
+        good = fired == should_fire
+        ok = ok and good
+        print("%-4s %s on %s fixture" % ("ok" if good else "FAIL", "check_doc_draft_tiers", "bad" if should_fire else "good"))
     # check_skin_files: two different files with one name in the skin folders, GameData XML and SQL
     # there; and the good case (unique names, art and UI only)
     pkg = b'<Civ5Package><UISkin><GameplaySkin><Directory>UI</Directory><Directory>Mods</Directory>' \

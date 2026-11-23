@@ -130,12 +130,28 @@ every client, whoever owns it.
 
 ## Player docs: keep docs/Civilizations.md, docs/Policies.md and docs/Religion.md in sync
 
-These three files tell players what is in the game: each civilization's leader, unique ability, units, buildings and improvements; each policy and tenet with its requirements and effect; each belief with its effect. They were audited on 2026-10-26 against the game's compiled database. When a change adds, removes, renames or rebalances a civilization, a policy or a belief, update its entry in the same commit:
+These three files tell players what is in the game: each civilization's leader, drafter tier and rating, unique ability, units, buildings and improvements; each policy and tenet with its requirements and effect; each belief with its effect. They were audited on 2026-10-26 against the game's compiled database. When a change adds, removes, renames or rebalances a civilization, a policy or a belief, update its entry in the same commit.
+
+**docs/Civilizations.md must change in the same commit as any of these** (no separate "docs" commit afterwards):
+- a civ's design: its leader, unique ability, unique units, buildings or improvements (added, removed, replaced, or
+  their effects, stats, costs or help text changed), wherever the change lives (XML, text, Lua or the DLL);
+- a civ's drafter tier or rating in `UI/SnowveDraftCivs.lua`, including the civs moved only to rebalance the tiers
+  (its `**Drafter tier**` line);
+- a civ added or removed: its section, its Table of Contents entry (renumber the list) and the
+  `**Total Civilizations**` count in the Notes at the end.
+
+`tests/verify_xml.py` (`check_doc_draft_tiers`) catches the tier, rating and civ-count parts; nothing checks the
+design text, so compare the civ's section with the in-game text before committing.
 
 - Word the effect like the in-game text (the help text in `Override/CIV5Units_Mongol.xml`), converted to the file's style: `[ICON_*]` tags become the `<img alt="...">` tags the file already uses, other markup (`[COLOR_*]`, `[NEWLINE]`) is removed.
 - Keep each file's layout. Civilizations: alphabetical, each with a Table of Contents link (GitHub anchor), and `(Replaces: X)` on unique units, buildings and improvements. Policies: under the branch, with the `(POLICY_X)` type and, for tenets, `(Tier N)` from `Level`. Religion: under its kind (Pantheon, Follower, Founder, Enhancer, Reformation), heading `#### **Name** (BELIEF_X)`; follower buildings list the Faith cost on Quick speed as the game shows it (`FaithCost` * 67 / 100, rounded down to a multiple of 10).
 - A civilization added or rebalanced also needs its drafter tier and rating: ask the author, and update its line in
-  `UI/SnowveDraftCivs.lua` (see "Civ drafter" below).
+  `UI/SnowveDraftCivs.lua` (see "Civ drafter" below). Each civ's section repeats them as
+  `**Drafter tier**: S (rating 4.00)` in its own paragraph under the Leader line; change it (and those of any civs moved
+  to rebalance the tiers) in the same commit. `tests/verify_xml.py` (`check_doc_draft_tiers`) fails when a section and
+  the list disagree, or when the Notes' `**Total Civilizations**` count is not the number of civs in the list,
+  matching sections to list lines by the civ name in the line's trailing comment (`CIV_DOCS_NAME_ALIASES` where the
+  heading differs, e.g. People's Republic of China / PRC).
 - Don't put build notes ("needs the DLL rebuilt", "CI builds it") in these files: they are easy to forget and go stale. That belongs in the commit message.
 - To re-audit: after the game has loaded the mod once, the cache folder (`Documents/My Games/Sid Meier's Civilization 5/cache`) holds `Civ5DebugDatabase.db` (all tables as the game sees them) and `Localization-Merged.db` (texts, table `LocalizedText`). Compare the docs against those, and against the repo for anything changed since the last game start.
 
@@ -782,7 +798,9 @@ is hidden. Lobby option
   are set up. New games only (`init2`); loaded games keep their civs.
 - **Tiers and ratings:** `UI/SnowveDraftCivs.lua`, maintained by hand in this repo (no outside tier list is
   followed): one line per playable civ, `Tier` S to D and `Rating` about 1 to 5, sorted by tier then rating.
-  `tests/verify_xml.py` (`check_draft_civs`) fails while a playable civ has no line, or a line names no playable civ.
+  `tests/verify_xml.py` (`check_draft_civs`) fails while a playable civ has no line, or a line names no playable civ;
+  `check_doc_draft_tiers` fails while `docs/Civilizations.md` shows a different tier or rating. The pre-commit hook
+  runs both when either file is staged, even with no XML staged.
 - **Adding or editing a civ: ask the author for its drafter tier and rating** (or whether they should change)
   before committing, and change its line in `UI/SnowveDraftCivs.lua` in the same commit.
 - **Keep the tiers balanced.** When changing or adding a ranking, shuffle civs between neighbouring tiers so every
@@ -790,6 +808,7 @@ is hidden. Lobby option
   a lobby's picks from one tier, so a thin tier runs out first ("Tier X has only N civs"). Move the civs closest to
   the border by rating (the lowest of a tier that grew, or the highest of the one below). Propose the whole set of
   moves to the author (civ, old and new tier and rating, resulting tier sizes) and wait for their OK before editing.
+  Then change every moved civ's `**Drafter tier**` line in `docs/Civilizations.md` in the same commit as the list.
 
 ## Lobby patch check (UI/SnowvePatchCheck.lua, CvDllDatabaseUtility.cpp)
 
