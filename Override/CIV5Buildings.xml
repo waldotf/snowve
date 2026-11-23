@@ -8313,6 +8313,11 @@
 			<NumUnits>3</NumUnits>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
+			<UnitType>UNIT_BOROBUDUR_MISSIONARY</UnitType>
+			<NumUnits>3</NumUnits>
+		</Row> 
+		<Row>
 			<BuildingType>BUILDING_GOVERNORS_MANSION</BuildingType>
 			<UnitType>UNIT_WORKER</UnitType>
 			<NumUnits>0</NumUnits>
@@ -14227,17 +14232,7 @@
 		<Row>
 			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
+			<Yield>5</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_PARTHENON</BuildingType>
@@ -34483,10 +34478,10 @@
 			<ArtDefineTag>ART_DEF_BUILDING_BOROBUDUR</ArtDefineTag>
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
-			<FreeBuildingThisCity>BUILDINGCLASS_AQUEDUCT</FreeBuildingThisCity>
+			<FreeBuildingThisCity>BUILDINGCLASS_GARDEN</FreeBuildingThisCity>
 			<PolicyBranchType>POLICY_BRANCH_PIETY</PolicyBranchType>
-			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
-			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType>
+			<PrereqTech>TECH_DRAMA</PrereqTech>
+			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
