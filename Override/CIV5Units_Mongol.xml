@@ -141045,6 +141045,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_LEFT_RIGHT_HELP">
 			<Text>Necessary for backend stuff, turn off if North vs. South</Text>
 		</Row>
+		<Row Tag="TXT_KEY_MALROS_UPDATING_MAPS">
+			<Text>Updating the Malros Mod's maps... Please Wait.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_DRAFT_PICKS_ONLY">
 			<Text>[COLOR_POSITIVE_TEXT]Draft Picks Only[ENDCOLOR]</Text>
 		</Row>

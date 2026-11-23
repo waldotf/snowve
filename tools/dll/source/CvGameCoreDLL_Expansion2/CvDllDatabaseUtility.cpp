@@ -53,18 +53,19 @@
 //
 // Called from DllMain, the earliest point the DLL runs. That is still after the map scan of the same
 // DLC activation (the game parses map scripts before it loads the DLL), so whenever this copied or
-// deleted a file the map list is out of date. PerformDatabasePostProcessing writes the count into
-// Defines as MALROS_MAP_FILES_CHANGED, with MALROS_DLL_LOAD_ID (GetTickCount here, one value per game
-// launch: the DLL stays loaded through DLC reloads) and MALROS_MAP_PACKS (the folder names). The main
-// menu then reloads the DLC once to scan again (MalrosRescanMapsIfStale, UI/MPGameDefaults.lua).
-// Same approach as Snowve's SnowveSyncMapScripts (megawac1/snowve, snowve-dev).
+// deleted a file the map list is out of date. PerformDatabasePostProcessing writes MALROS_MAPS_HASH
+// (a hash of every file in the mod's Maps\ folder, names and bytes, like the maps= part of Snowve's
+// SNOWVE_PATCH_PARTS) and MALROS_MAP_PACKS (the folder names) into Defines. The front end then reloads
+// the DLC once to scan again when the hash differs from the one the map list was last updated for, or
+// a pack folder isn't listed (MalrosRescanMapsIfStale, UI/Main Menu/SkirmMapSync.lua).
+// Same approach as Snowve's SnowveSyncMapScripts / SnowveRescanMapsIfStale (megawac1/snowve, snowve-dev).
 //------------------------------------------------------------------------------
 namespace
 {
 std::string s_strMalrosMapSync;			// what MalrosSyncMapScripts did, for xml.log
 std::string s_strMalrosMapPacks;		// ";"-separated names of the folders copied
-int s_iMalrosMapFilesChanged = 0;		// files copied or deleted by this load
-int s_iMalrosDllLoadId = 0;				// GetTickCount at this load: tells one game launch from the next
+unsigned int s_uiMalrosMapsHash = 0;	// FNV-1a over the mod's map files (relative names and bytes)
+bool s_bMalrosMapsHashed = false;		// false when the copy was skipped: no MALROS_MAPS_HASH then
 
 std::wstring MalrosLower(const std::wstring& sz)
 {
@@ -151,8 +152,18 @@ bool MalrosReadFile(const std::wstring& szPath, std::vector<unsigned char>& aByt
 struct MalrosMapSyncCount
 {
 	int iCopied, iSame, iRemoved;
+	unsigned int uiHash;
 	std::string strFirstError;
-	MalrosMapSyncCount() : iCopied(0), iSame(0), iRemoved(0) {}
+	MalrosMapSyncCount() : iCopied(0), iSame(0), iRemoved(0), uiHash(2166136261u) {}
+
+	void Hash(const unsigned char* pBytes, size_t uiCount)
+	{
+		for(size_t i = 0; i < uiCount; ++i)
+		{
+			uiHash ^= pBytes[i];
+			uiHash *= 16777619u;
+		}
+	}
 
 	void Error(const char* szWhat, const std::wstring& szPath)
 	{
@@ -164,8 +175,9 @@ struct MalrosMapSyncCount
 	}
 };
 
-// Mirrors szSource into szTarget (both end in a separator), subfolders included.
-void MalrosMirrorFolder(const std::wstring& szSource, const std::wstring& szTarget, MalrosMapSyncCount& kCount)
+// Mirrors szSource into szTarget (both end in a separator), subfolders included. Each source file's
+// name relative to the mod's Maps\ (szRel, lowercased) and bytes go into kCount's hash, in name order.
+void MalrosMirrorFolder(const std::wstring& szSource, const std::wstring& szTarget, const std::wstring& szRel, MalrosMapSyncCount& kCount)
 {
 	if(!CreateDirectoryW(szTarget.c_str(), NULL) && GetLastError() != ERROR_ALREADY_EXISTS)
 	{
@@ -175,13 +187,19 @@ void MalrosMirrorFolder(const std::wstring& szSource, const std::wstring& szTarg
 
 	std::vector<std::wstring> aFiles, aFilesLower;
 	MalrosListEntries(szSource, false, aFiles);
+	std::sort(aFiles.begin(), aFiles.end());
 	std::vector<unsigned char> aFrom, aTo;
 	for(size_t i = 0; i < aFiles.size(); ++i)
 	{
 		aFilesLower.push_back(MalrosLower(aFiles[i]));
 		const std::wstring szFrom = szSource + aFiles[i];
 		const std::wstring szTo = szTarget + aFiles[i];
-		if(MalrosReadFile(szFrom, aFrom) && MalrosReadFile(szTo, aTo) && aFrom == aTo)
+		const bool bReadFrom = MalrosReadFile(szFrom, aFrom);
+		const std::string strName = MalrosToUtf8(MalrosLower(szRel + aFiles[i]));
+		kCount.Hash((const unsigned char*)strName.c_str(), strName.size() + 1);	// with its 0, as a separator
+		if(bReadFrom && !aFrom.empty())
+			kCount.Hash(&aFrom[0], aFrom.size());
+		if(bReadFrom && MalrosReadFile(szTo, aTo) && aFrom == aTo)
 		{
 			++kCount.iSame;
 			continue;
@@ -209,8 +227,9 @@ void MalrosMirrorFolder(const std::wstring& szSource, const std::wstring& szTarg
 
 	std::vector<std::wstring> aFolders;
 	MalrosListEntries(szSource, true, aFolders);
+	std::sort(aFolders.begin(), aFolders.end());
 	for(size_t i = 0; i < aFolders.size(); ++i)
-		MalrosMirrorFolder(szSource + aFolders[i] + L"\\", szTarget + aFolders[i] + L"\\", kCount);
+		MalrosMirrorFolder(szSource + aFolders[i] + L"\\", szTarget + aFolders[i] + L"\\", szRel + aFolders[i] + L"\\", kCount);
 }
 }
 
@@ -218,8 +237,8 @@ void MalrosSyncMapScripts(HMODULE hModule)
 {
 	s_strMalrosMapSync.clear();
 	s_strMalrosMapPacks.clear();
-	s_iMalrosMapFilesChanged = 0;
-	s_iMalrosDllLoadId = (int)(GetTickCount() & 0x7FFFFFFF);
+	s_uiMalrosMapsHash = 0;
+	s_bMalrosMapsHashed = false;
 
 	wchar_t szModule[MAX_PATH * 4];
 	const DWORD uiLen = GetModuleFileNameW(hModule, szModule, sizeof(szModule) / sizeof(szModule[0]));
@@ -257,6 +276,7 @@ void MalrosSyncMapScripts(HMODULE hModule)
 	const std::wstring szTarget = szAssets + L"\\Maps\\";
 	std::vector<std::wstring> aPacks;
 	MalrosListEntries(szSource, true, aPacks);
+	std::sort(aPacks.begin(), aPacks.end());
 	if(aPacks.empty())
 	{
 		s_strMalrosMapSync = "skipped: no folders in the mod's Maps folder";
@@ -270,16 +290,17 @@ void MalrosSyncMapScripts(HMODULE hModule)
 	{
 		for(size_t i = 0; i < aPacks.size(); ++i)
 		{
-			MalrosMirrorFolder(szSource + aPacks[i] + L"\\", szTarget + aPacks[i] + L"\\", kCount);
+			MalrosMirrorFolder(szSource + aPacks[i] + L"\\", szTarget + aPacks[i] + L"\\", aPacks[i] + L"\\", kCount);
 			if(!s_strMalrosMapPacks.empty())
 				s_strMalrosMapPacks += ";";
 			s_strMalrosMapPacks += MalrosToUtf8(aPacks[i]);
 		}
 	}
 
-	s_iMalrosMapFilesChanged = kCount.iCopied + kCount.iRemoved;
+	s_uiMalrosMapsHash = kCount.uiHash & 0x7FFFFFFF;	// an int Define, read by Lua as a number
+	s_bMalrosMapsHashed = true;
 	char szSummary[256];
-	sprintf_s(szSummary, ": %d copied, %d unchanged, %d removed", kCount.iCopied, kCount.iSame, kCount.iRemoved);
+	sprintf_s(szSummary, ": %d copied, %d unchanged, %d removed, maps hash %08x", kCount.iCopied, kCount.iSame, kCount.iRemoved, s_uiMalrosMapsHash);
 	s_strMalrosMapSync = MalrosToUtf8(szTarget) + s_strMalrosMapPacks + szSummary;
 	if(!kCount.strFirstError.empty())
 		s_strMalrosMapSync += "; FAILED " + kCount.strFirstError;
@@ -518,8 +539,8 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 		Database::Results kInsertMaps;
 		if(db->Execute(kInsertMaps, "INSERT OR REPLACE INTO Defines(Name, Value) VALUES(?, ?);"))
 		{
-			InsertGameDefine(kInsertMaps, "MALROS_MAP_FILES_CHANGED", s_iMalrosMapFilesChanged);
-			InsertGameDefine(kInsertMaps, "MALROS_DLL_LOAD_ID", s_iMalrosDllLoadId);
+			if(s_bMalrosMapsHashed)
+				InsertGameDefine(kInsertMaps, "MALROS_MAPS_HASH", (int)s_uiMalrosMapsHash);
 			kInsertMaps.Bind(1, "MALROS_MAP_PACKS");
 			kInsertMaps.Bind(2, s_strMalrosMapPacks.c_str());
 			kInsertMaps.Execute();

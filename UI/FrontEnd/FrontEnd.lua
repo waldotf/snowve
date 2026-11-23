@@ -3,7 +3,22 @@
 -- FrontEnd
 -------------------------------------------------
 
+include( "SkirmMapSync" );	-- Malros: MalrosRescanMapsIfStale
+
 function ShowHideHandler( bIsHide, bIsInit )
+
+		-- Malros: the reload that lists the mod's maps when they changed
+		-- (MalrosRescanMapsIfStale, SkirmMapSync.lua) runs here, before the license
+		-- screen, rather than when the main menu opens after it (as in Snowve). The
+		-- game's own startup activation already ran before the front end showed, so
+		-- ActivateDLC normally has nothing to do; it is there in case it hasn't.
+		-- MainMenu.lua's runs again later.
+		if( not bIsHide and not ContextPtr:IsHotLoad() ) then
+			UIManager:SetUICursor( 1 );
+			Modding.ActivateDLC();
+			MalrosRescanMapsIfStale();
+			UIManager:SetUICursor( 0 );
+		end
 
 		-- Check for game invites first.  If we have a game invite, we will have flipped 
 		-- the Civ5App::eHasShownLegal and not show the legal/touch screens.
