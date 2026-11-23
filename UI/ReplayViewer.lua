@@ -1449,6 +1449,11 @@ local function IsTwoTeamGame()
 	return #teamIDs == 2 and IsTeamGame();
 end
 
+-- True when the graphs draw one line per team: the Team Totals checkbox (g_bTeamTotals) is ticked in a team game
+local function IsTeamTotals()
+	return g_bTeamTotals and IsTeamGame();
+end
+
 -- Fill Scores[turn][RELIGION_COMPARE_SCORE] for the current reference and yield choice
 local function ComputeReligionComparison()
 	local playerInfos = g_ReplayInfo.PlayerInfo;
@@ -1462,18 +1467,19 @@ local function ComputeReligionComparison()
 		end
 	end
 
-	-- The lines being drawn: players, or teams (sum of members) when comparing against a team.
-	-- Single yields hide the reference pulldown and always draw one line per player.
+	-- The lines being drawn: one per team (the sum of its members) with Team Totals, else one per player.
+	-- Single yields hide the reference pulldown and plot each line's own yield.
 	local lines = {};
 	local labels = nil;
 	local refMembers = nil;
-	if(ref ~= nil and ref.TeamVsTeam ~= nil and choice.Single == nil and #teamIDs == 2) then
+	local byTeam = IsTeamTotals();
+	if(byTeam and ref ~= nil and ref.TeamVsTeam ~= nil and choice.Single == nil and #teamIDs == 2) then
 		-- One line, drawn on the second team's first member, comparing the two teams' summed vectors
 		local first, second = teams[teamIDs[1]], teams[teamIDs[2]];
 		table.insert(lines, { Members = second, Owner = second[1] });
 		refMembers = first;
 		labels = { [second[1]] = "Team " .. (teamIDs[1] + 1) .. " vs Team " .. (teamIDs[2] + 1) };
-	elseif(ref ~= nil and ref.Team ~= nil and choice.Single == nil) then
+	elseif(byTeam) then
 		labels = {};
 		for _, team in ipairs(teamIDs) do
 			table.insert(lines, { Team = team, Members = teams[team], Owner = teams[team][1] });
@@ -1577,14 +1583,55 @@ local function SetPulldownButtonText(button, width, text)
 	TruncateString(button:GetTextControl(), width - 40, text);
 end
 
+-- The references the pulldown offers. With Team Totals: one Team vs Team entry in two-team games, else every team.
+-- Without: every major player.
+local function GetReligionCompareRefEntries()
+	local entries = {};
+	if(IsTeamTotals()) then
+		if(IsTwoTeamGame()) then
+			table.insert(entries, { TeamVsTeam = true });
+		else
+			local teams, teamIDs = GetReligionTeams();
+			for _, team in ipairs(teamIDs) do
+				table.insert(entries, { Team = team });
+			end
+		end
+	else
+		for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
+			if(IsMajorPlayerInfo(playerInfo)) then
+				table.insert(entries, { Player = i });
+			end
+		end
+	end
+	return entries;
+end
+
+local function IsSameReligionCompareRef(a, b)
+	return (a.TeamVsTeam ~= nil and b.TeamVsTeam ~= nil) or (a.Team ~= nil and a.Team == b.Team)
+		or (a.Player ~= nil and a.Player == b.Player);
+end
+
 local function RefreshReligionComparePulldowns()
-	-- Default reference: Team vs Team in two-team games; in other team games the active player's team (else the first team).
-	-- Otherwise the active player, else the first major player.
+	-- A reference the pulldown no longer offers (Team Totals was switched) is replaced by the default:
+	-- with Team Totals, Team vs Team in two-team games, else the active player's team (else the first team);
+	-- without, the active player, else the first major player.
+	local entries = GetReligionCompareRefEntries();
+	if(g_ReligionCompareRef ~= nil) then
+		local found = false;
+		for _, ref in ipairs(entries) do
+			if(IsSameReligionCompareRef(ref, g_ReligionCompareRef)) then
+				found = true;
+			end
+		end
+		if(not found) then
+			g_ReligionCompareRef = nil;
+		end
+	end
 	local active = g_ReplayInfo.ActivePlayer;
-	if(g_ReligionCompareRef == nil and IsTwoTeamGame()) then
+	if(g_ReligionCompareRef == nil and IsTeamTotals() and IsTwoTeamGame()) then
 		g_ReligionCompareRef = { TeamVsTeam = true };
 	end
-	if(g_ReligionCompareRef == nil and IsTeamGame()) then
+	if(g_ReligionCompareRef == nil and IsTeamTotals()) then
 		local teams, teamIDs = GetReligionTeams();
 		g_ReligionCompareRef = { Team = teamIDs[1] };
 		for _, team in ipairs(teamIDs) do
@@ -1610,26 +1657,6 @@ local function RefreshReligionComparePulldowns()
 
 	local comparePulldown = Controls.ReligionComparePulldown;
 	comparePulldown:ClearEntries();
-	-- Teams first in team games; two-team games get one Team vs Team entry instead of one per team
-	local entries = {};
-	local teams, teamIDs = GetReligionTeams();
-	if(IsTwoTeamGame()) then
-		table.insert(entries, { TeamVsTeam = true });
-	elseif(IsTeamGame()) then
-		for _, team in ipairs(teamIDs) do
-			table.insert(entries, { Team = team });
-		end
-	end
-	for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
-		if(IsMajorPlayerInfo(playerInfo)) then
-			table.insert(entries, { Player = i });
-		end
-	end
-	if(not IsTeamGame()) then
-		for _, team in ipairs(teamIDs) do
-			table.insert(entries, { Team = team });
-		end
-	end
 	for _, ref in ipairs(entries) do
 		local controlTable = {};
 		comparePulldown:BuildEntry( "InstanceOne", controlTable );
@@ -1765,46 +1792,17 @@ local function GetGraphGroupDataSet(group, choice, kindChoice)
 	return group.Members[choice].Type;
 end
 
--- Team-wide graphs: one line per team, drawn from the team's last player
-local g_TeamLastPlayerDataSets = {
-	REPLAYDATASET_TECHSKNOWN = true,
-};
-local TEAM_LAST_PLAYER_SCORE = "TEAMLASTPLAYER_SCORE";	-- computed values are stored in Scores under this key
-
--- Copy dataSetType into Scores[turn][TEAM_LAST_PLAYER_SCORE] for each team's last player only.
--- Returns the team line labels, or nil when the replay has no team data (recorded before REPLAYDATASET_RELIGION_TEAM existed).
-local function ComputeTeamLastPlayerScores(dataSetType)
-	local playerInfos = g_ReplayInfo.PlayerInfo;
-	for i, playerInfo in ipairs(playerInfos) do
-		for turn, turnScores in pairs(playerInfo.Scores) do
-			turnScores[TEAM_LAST_PLAYER_SCORE] = nil;
-		end
-	end
-
-	local teams, teamIDs = GetReligionTeams();
-	if(#teamIDs == 0) then
-		return nil;
-	end
-	local labels = {};
-	for _, team in ipairs(teamIDs) do
-		local members = teams[team];
-		local last = members[#members];
-		labels[last] = GetTeamLabel(team, members);
-		for turn, turnScores in pairs(playerInfos[last].Scores) do
-			turnScores[TEAM_LAST_PLAYER_SCORE] = turnScores[dataSetType];
-		end
-	end
-	return labels;
-end
-
--- Snowve: Team Totals checkbox under the legend. When ticked, every graph not already drawn per team shows one line
--- per team, on its first member: the sum of its members' values each turn (members with no value that turn, such as
--- a dead player, add nothing). A few graphs combine differently (g_TeamTotalCombine). Kept while the context lives.
+-- Snowve: Team Totals checkbox under the legend, shown in team games. When ticked, every graph shows one line per
+-- team, on its first member: the sum of its members' values each turn (members with no value that turn, such as a
+-- dead player, add nothing). A few graphs combine differently (g_TeamTotalCombine). The religion comparison does its
+-- own team sums (ComputeReligionComparison) and offers team references only. Kept while the context lives.
 g_bTeamTotals = false;
 local TEAM_TOTAL_SCORE = "TEAMTOTAL_SCORE";	-- computed values are stored in Scores under this key
 local g_TeamTotalCombine = {
 	REPLAYDATASET_FIGHTINGABILITY = "average",	-- a ratio score (CvPlayer::GetFightingAbility), not an amount
 	REPLAYDATASET_NUMREVEALEDTILES = "max",		-- tiles revealed to the team: every member records the same count
+	-- the team's techs, recorded at each member's turn: the max is the latest (it used to be the last member's line)
+	REPLAYDATASET_TECHSKNOWN = "max",
 };
 
 -- Fill Scores[turn][TEAM_TOTAL_SCORE] on each team's first member from dataSetType, combined over the members.
@@ -1944,16 +1942,12 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	elseif(group ~= nil) then
 		RefreshGraphGroupPulldowns(ds.Type, group);
 		graphPanel.CurrentGraphDataSetIndex = GetGraphGroupDataSet(group, group.Choice, group.KindChoice);
-	elseif(g_TeamLastPlayerDataSets[ds.Type]) then
-		g_GraphLineLabels = ComputeTeamLastPlayerScores(ds.Type);
-		graphPanel.CurrentGraphDataSetIndex = g_GraphLineLabels and TEAM_LAST_PLAYER_SCORE or dataSetIndex;
 	else
 		graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
 	end
-	-- Snowve: Team Totals, for graphs that aren't per team already (the religion comparison is per team in team games)
-	local canTeamTotal = not isReligionCompare and not g_TeamLastPlayerDataSets[ds.Type] and IsTeamGame();
-	Controls.TeamTotalsCheck:SetHide(not canTeamTotal);
-	if(canTeamTotal and g_bTeamTotals) then
+	-- Snowve: Team Totals (the religion comparison did its own, above)
+	Controls.TeamTotalsCheck:SetHide(not IsTeamGame());
+	if(IsTeamTotals() and not isReligionCompare) then
 		local scoreType = graphPanel.CurrentGraphDataSetIndex;
 		local labels = ComputeTeamTotalScores(scoreType, g_TeamTotalCombine[scoreType]);
 		if(labels ~= nil) then

@@ -96,7 +96,7 @@
 				<Stack Anchor="L,T" Offset="0,0" StackGrowth="Bottom" Padding="2" ID="GraphLegendStack" />
 			</ScrollPanel>
 
-			<!-- Snowve: one line per team (ComputeTeamTotalScores); hidden outside team games and on graphs that are per team already -->
+			<!-- Snowve: one line per team (ComputeTeamTotalScores, and the religion comparison's own); hidden outside team games -->
 			<CheckBox Anchor="L,T" TextAnchorSide="Right" Offset="0,354" TextOffset="40,0" IsChecked="0" Font="TwCenMT16" ID="TeamTotalsCheck" String="TXT_KEY_SNOWVE_REPLAY_TEAM_TOTALS" ToolTip="TXT_KEY_SNOWVE_REPLAY_TEAM_TOTALS_TT" Hidden="1" />
 
 			<Box ID="GraphDisplay" Offset="160,20" Color="0,0,0,0" Size="720,360">
