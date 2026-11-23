@@ -234,6 +234,131 @@ const SnowvePatchFingerprint& GetSnowvePatchFingerprint()
 	}
 	return s_kFingerprint;
 }
+
+//------------------------------------------------------------------------------
+// Other mods in Assets\DLC, for the lobby patch check: the folders beside this DLL's own that hold a
+// package (*.Civ5Pkg) and are not one of Firaxis' (SnowveIsOfficialDlcFolder), or are but carry a
+// .dll (official DLC never ships a game core; it is in the game's own folder). Folders named UI_...
+// (any case) are always left out: UI mods such as EUI (UI_bc1) and its add-ons (UI_bc1_xits, ...),
+// which Snowve supports (Claude.md, "Don't rely on EUI"). The game loads every
+// package there, so another mod pack (or an older copy of Snowve) loads alongside this one and can
+// override its XML, UI files or DLL. The patch fingerprint only covers this folder, so it can't see
+// them. Written into Defines as SNOWVE_OTHER_DLC_MODS ("Folder;Folder", empty for none) by
+// PerformDatabasePostProcessing. Empty when this DLL isn't in an Assets\DLC\<folder>.
+//------------------------------------------------------------------------------
+bool SnowveIsOfficialDlcFolder(const std::wstring& szName)	// szName is lowercase
+{
+	static const wchar_t* const s_aszOfficial[] =
+	{
+		L"expansion", L"expansion2", L"shared", L"dlc_deluxe", L"dlc_sp_maps", L"dlc_sp_maps_2", L"dlc_sp_maps_3",
+		L"dlc_01", L"dlc_02", L"dlc_03", L"dlc_04", L"dlc_05", L"dlc_06", L"dlc_07",
+	};
+	for(size_t i = 0; i < sizeof(s_aszOfficial) / sizeof(s_aszOfficial[0]); ++i)
+	{
+		if(szName == s_aszOfficial[i])
+			return true;
+	}
+	return false;
+}
+
+// True if szDir (ending in '\\') directly holds a file matching szPattern.
+bool SnowveFolderHasFile(const std::wstring& szDir, const wchar_t* szPattern)
+{
+	WIN32_FIND_DATAW kFind;
+	HANDLE hFind = FindFirstFileW((szDir + szPattern).c_str(), &kFind);
+	if(hFind == INVALID_HANDLE_VALUE)
+		return false;
+	bool bFound = false;
+	do
+	{
+		if(!(kFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
+			bFound = true;
+	}
+	while(!bFound && FindNextFileW(hFind, &kFind));
+	FindClose(hFind);
+	return bFound;
+}
+
+const std::string& GetSnowveOtherDlcMods()
+{
+	static bool s_bDone = false;
+	static std::string s_strMods;
+	if(s_bDone)
+		return s_strMods;
+	s_bDone = true;
+
+	wchar_t szModule[MAX_PATH * 4];
+	const DWORD uiLen = GetModuleFileNameW((HMODULE)&__ImageBase, szModule, sizeof(szModule) / sizeof(szModule[0]));
+	if(uiLen == 0 || uiLen >= sizeof(szModule) / sizeof(szModule[0]))
+		return s_strMods;
+	// ...\Assets\DLC\<own folder>\CvGameCore_Expansion2.dll
+	std::wstring szPath(szModule, uiLen);
+	for(size_t i = 0; i < szPath.size(); ++i)
+	{
+		if(szPath[i] == L'/')
+			szPath[i] = L'\\';
+	}
+	const size_t iFile = szPath.rfind(L'\\');
+	if(iFile == std::wstring::npos || iFile == 0)
+		return s_strMods;
+	const size_t iOwn = szPath.rfind(L'\\', iFile - 1);
+	if(iOwn == std::wstring::npos || iOwn == 0)
+		return s_strMods;
+	const size_t iDlc = szPath.rfind(L'\\', iOwn - 1);
+	if(iDlc == std::wstring::npos)
+		return s_strMods;
+	std::wstring szDlcName = szPath.substr(iDlc + 1, iOwn - iDlc - 1);
+	std::wstring szOwnName = szPath.substr(iOwn + 1, iFile - iOwn - 1);
+	for(size_t i = 0; i < szDlcName.size(); ++i)
+		szDlcName[i] = (wchar_t)towlower(szDlcName[i]);
+	for(size_t i = 0; i < szOwnName.size(); ++i)
+		szOwnName[i] = (wchar_t)towlower(szOwnName[i]);
+	if(szDlcName != L"dlc")
+		return s_strMods;
+	const std::wstring szDlc = szPath.substr(0, iOwn + 1);
+
+	std::vector<std::string> aMods;
+	WIN32_FIND_DATAW kFind;
+	HANDLE hFind = FindFirstFileW((szDlc + L"*").c_str(), &kFind);
+	if(hFind == INVALID_HANDLE_VALUE)
+		return s_strMods;
+	do
+	{
+		const std::wstring szName(kFind.cFileName);
+		if(szName.empty() || szName[0] == L'.' || !(kFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
+			continue;
+		std::wstring szLower(szName);
+		for(size_t i = 0; i < szLower.size(); ++i)
+			szLower[i] = (wchar_t)towlower(szLower[i]);
+		if(szLower == szOwnName)
+			continue;
+		const std::wstring szDir = szDlc + szName + L"\\";
+		if(!SnowveFolderHasFile(szDir, L"*.civ5pkg"))
+			continue;	// not a package
+		if(szLower.compare(0, 3, L"ui_") == 0)
+			continue;	// a UI mod: EUI (UI_bc1) and its add-ons
+		if(SnowveIsOfficialDlcFolder(szLower) && !SnowveFolderHasFile(szDir, L"*.dll"))
+			continue;	// Firaxis' DLC
+		std::string szUtf8 = SnowveToUtf8(szName);
+		for(size_t i = 0; i < szUtf8.size(); ++i)
+		{
+			if(szUtf8[i] == ';' || szUtf8[i] == '|' || szUtf8[i] == '}' || szUtf8[i] == '{' || szUtf8[i] == '\'')
+				szUtf8[i] = '_';	// the separators of the define and of the lobby stamp, and SQL's quote
+		}
+		aMods.push_back(szUtf8);
+	}
+	while(FindNextFileW(hFind, &kFind));
+	FindClose(hFind);
+
+	std::sort(aMods.begin(), aMods.end());
+	for(size_t i = 0; i < aMods.size(); ++i)
+	{
+		if(i > 0)
+			s_strMods += ";";
+		s_strMods += aMods[i];
+	}
+	return s_strMods;
+}
 }
 
 
@@ -669,6 +794,17 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 		{
 			LogMsg("Snowve patch fingerprint unavailable: the lobby patch check falls back to SNOWVE_VERSION");
 		}
+
+		// Other mod packages beside this one in Assets\DLC (see GetSnowveOtherDlcMods); the lobby warns about them.
+		const std::string& strOtherMods = GetSnowveOtherDlcMods();
+		Database::Results kInsertMods;
+		if(db->Execute(kInsertMods, "INSERT OR REPLACE INTO Defines(Name, Value) VALUES(?, ?);"))
+		{
+			kInsertMods.Bind(1, "SNOWVE_OTHER_DLC_MODS");
+			kInsertMods.Bind(2, strOtherMods.c_str());
+			kInsertMods.Execute();
+		}
+		LogMsg("Snowve other DLC mods: %s", strOtherMods.empty() ? "none" : strOtherMods.c_str());
 	}
 
 	// Snowve maps: what SnowveSyncMapScripts (run from DllMain) did with Maps\ this run.

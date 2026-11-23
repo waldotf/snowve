@@ -843,6 +843,17 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
   snowve's players are experienced and decide for themselves whether to go ahead.
 - `StagingRoom.lua`'s `OnUpdate` now runs whenever the screen is shown (`SetUpdate` in ShowHideHandler, not in
   `StartCountdown`), and the countdown part returns early when `g_fCountdownTimer == -1`.
+- **Other mods in Assets\DLC:** the fingerprint covers only Snowve's folder, but the game loads every package in
+  `Assets\DLC`, so a second mod pack (or an old Snowve copy) beside it can override Snowve without changing the
+  fingerprint. `GetSnowveOtherDlcMods` (CvDllDatabaseUtility.cpp) lists the sibling folders that hold a `*.Civ5Pkg`
+  and are not Firaxis' (`SnowveIsOfficialDlcFolder`: Expansion, Expansion2, Shared, DLC_01-07, DLC_Deluxe,
+  DLC_SP_Maps(_2/_3); a folder with one of those names still counts if it holds a `.dll`, since official DLC never
+  ships a game core; folders named `UI_...`, any case, are always left out: UI mods such as EUI's `UI_bc1` and
+  `UI_bc1_xits`) into the define
+  `SNOWVE_OTHER_DLC_MODS` ("Folder;Folder"). The player gets a note in their own
+  lobby; the list travels as a fifth stamp field, sent only when non-empty so plain stamps still parse on older
+  patches, and the host tells the whole lobby about a player's (a player gets a note about the host's). If a real
+  Firaxis folder ever shows up in the warning, add its lowercase name to `SnowveIsOfficialDlcFolder`.
 - Texts `TXT_KEY_SNOWVE_PATCH_*` in `Override/CIV5Units_Mongol.xml`.
 
 ## Religion limits and Renouncement (CvReligionClasses.cpp, UI/ReligionOverview.lua)

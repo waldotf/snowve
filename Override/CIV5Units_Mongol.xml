@@ -668,6 +668,19 @@
 			not reported (older DLL)
 		</Text>
 	</Row>
+	<!-- Other mod packages beside Snowve in Assets\DLC (GetSnowveOtherDlcMods in CvDllDatabaseUtility.cpp): a
+	     note in the player's own lobby, and from the host to the whole lobby about a player's (a player gets
+	     one about the host's). -->
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_OTHER_MODS_LOCAL">
+		<Text>
+			[COLOR_NEGATIVE_TEXT]Patch check: other mods are installed beside Snowve in your Assets\DLC folder[ENDCOLOR] ({1_Mods}). The game loads them too, and they can override parts of Snowve or desync the game: move them out of the DLC folder before playing.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_PATCH_OTHER_MODS">
+		<Text>
+			[COLOR_NEGATIVE_TEXT]Patch check: {1_Name} has other mods installed beside Snowve in their DLC folder[ENDCOLOR] ({2_Mods}). The game loads them too, and they can override parts of Snowve or desync the game: {1_Name} should move them out of the DLC folder.
+		</Text>
+	</Row>
 	<!-- Civ drafter (UI/SnowveDrafter.lua, included by UI/StagingRoom.lua; game option GAMEOPTION_SNOWVE_DRAFTER, on by
 	     default), always mirrored. The seats are paired (the n-th player of each team,
 	     or slots 1 &amp; 2, 3 &amp; 4... without two teams) and each pair gets the same civs, drawn by the host by rating

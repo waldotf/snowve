@@ -11,6 +11,7 @@
 -- player exchange stamps as lobby chat, hidden from the chat panel (StagingRoom's OnChat drops
 -- every line containing "{SNV"):
 --   {SNV=<SNOWVE_VERSION>|<fingerprint>|<files hashed>|<group=hash;...>}   a stamp
+--   {SNV=...|<group=hash;...>|<folder;folder>}                            a stamp with other mods
 --   {SNV?}                                                                "send me yours"
 -- A player sends both when its lobby opens, i.e. once it has fully connected and loaded the mod;
 -- the host answers with its own stamp. The host sends both when it sees a player connect and every
@@ -28,6 +29,12 @@
 --    older than this check. A later stamp still completes the check.
 -- Stamps match when the fingerprints are equal; if either has none (a DLL older than the check),
 -- when the SNOWVE_VERSIONs are equal.
+-- Other mods: the fingerprint covers only Snowve's own folder, so the DLL also lists the other mod
+-- packages in Assets\DLC (GetSnowveOtherDlcMods, define SNOWVE_OTHER_DLC_MODS), which load alongside
+-- Snowve and can override it. A player with any gets a note in their own lobby
+-- (TXT_KEY_SNOWVE_PATCH_OTHER_MODS_LOCAL); the list rides in the stamp as a fifth field, only when
+-- there is one (so a plain stamp still parses on a patch older than this), and the host tells the
+-- whole lobby about a player's (TXT_KEY_SNOWVE_PATCH_OTHER_MODS); a player gets a note about the host's.
 -- In every network lobby, a new game's or a loaded save's (a mismatch matters most when reloading a
 -- game after someone updated); not in hot seat or once the game has started (hot joins, the in-game
 -- server screen). It only warns: snowve's players are experienced and decide for themselves.
@@ -42,7 +49,7 @@ local UPDATE_EVERY_SECONDS = 0.5;
 
 local g_SnvActive = false;			-- in a lobby the check runs in (not hot seat, not started)
 local g_SnvHostWarned = false;		-- player: warned that the host did not answer
-local g_SnvLocal = nil;				-- { Version, Fingerprint, Files, Parts }
+local g_SnvLocal = nil;				-- { Version, Fingerprint, Files, Parts, OtherMods }
 local g_SnvPeers = {};				-- host: [playerID] = { Name, FirstSeen, LastRequest, Stamp, Warned }
 local g_SnvHostChecked = nil;		-- player: the host whose stamp was compared
 local g_SnvShownAt = 0;
@@ -72,6 +79,7 @@ local function GetLocalStamp()
 			Fingerprint = ReadDefine( "SNOWVE_PATCH_FINGERPRINT" ),
 			Files = ReadDefine( "SNOWVE_PATCH_FILES" ),
 			Parts = ReadDefine( "SNOWVE_PATCH_PARTS" ),
+			OtherMods = ReadDefine( "SNOWVE_OTHER_DLC_MODS" ),
 		};
 	end
 	return g_SnvLocal;
@@ -82,11 +90,16 @@ local function ParseStamp( text )
 	if( s == nil ) then
 		return nil;
 	end
-	local v, f, n, p = string.match( string.sub( text, s ), "^{SNV=([^|}]*)|([^|}]*)|([^|}]*)|([^|}]*)}" );
+	local rest = string.sub( text, s );
+	local v, f, n, p, m = string.match( rest, "^{SNV=([^|}]*)|([^|}]*)|([^|}]*)|([^|}]*)|([^|}]*)}" );
+	if( v == nil ) then
+		v, f, n, p = string.match( rest, "^{SNV=([^|}]*)|([^|}]*)|([^|}]*)|([^|}]*)}" );
+		m = "";
+	end
 	if( v == nil ) then
 		return nil;
 	end
-	return { Version = v, Fingerprint = f, Files = n, Parts = p };
+	return { Version = v, Fingerprint = f, Files = n, Parts = p, OtherMods = m };
 end
 
 local function StampsMatch( a, b )
@@ -135,6 +148,11 @@ local function DescribeDifference( a, b )
 	return table.concat( names, ", " );
 end
 
+-- "LEKMOD, snowve_old": the other mods' folders.
+local function DescribeOtherMods( list )
+	return (string.gsub( list, ";", ", " ));
+end
+
 local function GetPlayerName( playerID )
 	local playerList = Matchmaking.GetPlayerList();
 	if( playerList ~= nil ) then
@@ -149,7 +167,8 @@ end
 
 local function SendStamp()
 	local stamp = GetLocalStamp();
-	Network.SendChat( "{SNV=" .. stamp.Version .. "|" .. stamp.Fingerprint .. "|" .. stamp.Files .. "|" .. stamp.Parts .. "}" );
+	local others = (stamp.OtherMods ~= "") and ("|" .. stamp.OtherMods) or "";
+	Network.SendChat( "{SNV=" .. stamp.Version .. "|" .. stamp.Fingerprint .. "|" .. stamp.Files .. "|" .. stamp.Parts .. others .. "}" );
 end
 
 -- Our stamp, and ask for theirs.
@@ -179,6 +198,9 @@ local function CheckPlayerStamp( peer, stamp )
 		Network.SendChat( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_MISMATCH", peer.Name,
 			DescribeStamp( stamp ), DescribeStamp( hostStamp ), DescribeDifference( stamp, hostStamp ) ) );
 	end
+	if( stamp.OtherMods ~= "" ) then
+		Network.SendChat( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_OTHER_MODS", peer.Name, DescribeOtherMods( stamp.OtherMods ) ) );
+	end
 end
 
 -------------------------------------------------
@@ -193,6 +215,9 @@ function SnowvePatch_OnShow()
 	g_SnvNextUpdate = 0;
 	if( g_SnvActive ) then
 		AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_LOCAL", DescribeStamp( GetLocalStamp() ) ) );
+		if( GetLocalStamp().OtherMods ~= "" ) then
+			AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_OTHER_MODS_LOCAL", DescribeOtherMods( GetLocalStamp().OtherMods ) ) );
+		end
 		if( not Matchmaking.IsHost() ) then
 			Exchange();	-- this lobby is up, so we have fully connected
 		end
@@ -235,7 +260,8 @@ function SnowvePatch_OnChat( fromPlayer, text )
 	end
 	if( bIsHost ) then
 		local peer = GetPeer( fromPlayer, os.clock() );
-		if( peer.Stamp == nil or peer.Stamp.Version ~= stamp.Version or peer.Stamp.Fingerprint ~= stamp.Fingerprint ) then
+		if( peer.Stamp == nil or peer.Stamp.Version ~= stamp.Version or peer.Stamp.Fingerprint ~= stamp.Fingerprint
+			or peer.Stamp.OtherMods ~= stamp.OtherMods ) then
 			peer.Stamp = stamp;
 			CheckPlayerStamp( peer, stamp );
 		end
@@ -244,6 +270,9 @@ function SnowvePatch_OnChat( fromPlayer, text )
 		-- On another patch the host tells the whole lobby; on the same one, this player gets its own note.
 		if( StampsMatch( stamp, GetLocalStamp() ) ) then
 			AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_VERIFIED", ChecksumText( stamp ), GetPlayerName( Matchmaking.GetLocalID() ) ) );
+		end
+		if( stamp.OtherMods ~= "" ) then
+			AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_PATCH_OTHER_MODS", GetPlayerName( fromPlayer ), DescribeOtherMods( stamp.OtherMods ) ) );
 		end
 	end
 	return true;
