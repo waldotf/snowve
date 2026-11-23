@@ -961,7 +961,7 @@
 			<Text>Houses of Worship</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BELIEF_HOUSES_OF_WORSHIP">
-			<Text>Use 100 [ICON_PEACE] Faith to buy Houses of Worship: +2 [ICON_CULTURE] and +2 [ICON_PEACE] Faith, with additional effects: Art Hall (1 Artist Slot), Writing Auditorium (+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production) and Vocal Chamber (+1 [ICON_HAPPINESS_1] Happiness) </Text>
+			<Text>Use 80 [ICON_PEACE] Faith to buy Houses of Worship: +2 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith, with additional effects: Art Hall (1 Artist Slot), Writing Auditorium (+1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production) and Vocal Chamber (+1 [ICON_HAPPINESS_1] Happiness) </Text>
 	</Row>
 	
 	<Row Tag="TXT_KEY_BELIEF_DEVOTED_ELITE_SHORT">
