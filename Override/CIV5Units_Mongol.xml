@@ -144358,7 +144358,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]Patronage[ENDCOLOR][NEWLINE][NEWLINE]Adopting Patronage allows the construction of 2 Supermarkets and 1 Embassay. Unlocks building the Forbidden Palace. 
-				[NEWLINE][NEWLINE]Adopting all policies in the Patronage tree will grant +10% [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_RESEARCH] Science in the [ICON_CAPITAL] Capital and the Embassay and allows purchasing of 1 [ICON_GREAT_PEOPLE] great person of every kind with exception to a scientist in the [ICON_CAPITAL] Capital.
+				[NEWLINE][NEWLINE]Adopting all policies in the Patronage tree will grant +10% [ICON_FOOD] Food, [ICON_PRODUCTION] Production, and [ICON_RESEARCH] Science in the [ICON_CAPITAL] Capital and the Embassay and allows purchasing of 1 [ICON_GREAT_PEOPLE] great person of every kind except a scientist or a general in the [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_EMBASSAY">
