@@ -2,9 +2,11 @@
 -- Diplomacy and Advisors Buttons that float out in the screen
 --
 -- Snowve: copy of the BNW file (Assets/DLC/Expansion2/UI/InGame/WorldView/DiploCorner.lua),
--- also used by EUI, which ships only its own DiploCorner.xml. The one change: lines carrying a
+-- also used by EUI, which ships only its own DiploCorner.xml. Changes: lines carrying a
 -- Snowve code are not shown and do not ding: "{SKP" (city spot marks before they became game
--- state, UI/SnowveSettlePlans.lua) and "{SNR" (the host's Reload from Autosave, UI/SnowveReload.lua).
+-- state, UI/SnowveSettlePlans.lua) and "{SNR" (the host's Reload from Autosave, UI/SnowveReload.lua);
+-- and the Victory Progress entry is named "Team Graphs", the tab that screen opens on. EUI picks a
+-- button's icon by its text, so that entry names its icon in art.
 -------------------------------------------------
 include( "IconSupport" );
 include( "SupportFunctions"  );
@@ -43,7 +45,7 @@ function RefreshAdditionalInformationEntries()
 		{ text = Locale.Lookup("TXT_KEY_DIPLOMACY_OVERVIEW"),				call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_DIPLOMATIC_OVERVIEW); end };
 		{ text = Locale.Lookup("TXT_KEY_MILITARY_OVERVIEW"),				call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_MILITARY_OVERVIEW); end };
 		{ text = Locale.Lookup("TXT_KEY_ECONOMIC_OVERVIEW"),				call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_ECONOMIC_OVERVIEW); end };
-		{ text = Locale.Lookup("TXT_KEY_VP_TT"),							call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_VICTORY_INFO); end };
+		{ text = Locale.Lookup("TXT_KEY_SNOWVE_VP_TAB_GRAPHS"),				call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_VICTORY_INFO); end, art = "DC45_VictoryProgress.dds" };
 		{ text = Locale.Lookup("TXT_KEY_DEMOGRAPHICS"),						call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_DEMOGRAPHICS); end };
 		{ text = Locale.Lookup("TXT_KEY_POP_NOTIFICATION_LOG"),				call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_NOTIFICATION_LOG,Game.GetActivePlayer()); end };
 		{ text = Locale.Lookup("TXT_KEY_TRADE_ROUTE_OVERVIEW"),				call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_TRADE_ROUTE_OVERVIEW); end };

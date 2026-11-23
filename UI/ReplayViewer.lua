@@ -149,6 +149,12 @@ end
 -- Globals
 ----------------------------------------------------------------
 g_bIsEndGame = (ContextPtr:GetID() == "EndGameReplay"); 
+-- Snowve: the Team Graphs tab of Victory Progress (UI/VictoryProgress.xml). Like the end game, built from the
+-- current game when shown, but only the graphs, and only the active player's team (everyone for an observer):
+-- no messages, no map, nothing from other teams.
+g_bIsTeamGraphs = (ContextPtr:GetID() == "TeamGraphs");
+-- MainPanel's offset from the screen center there: centers it in the Victory Progress frame below the tabs
+local TEAM_GRAPHS_OFFSET_Y = 4;
 
 g_GraphVerticalMarkers = {
 	Controls.VerticalLabel1,
@@ -358,10 +364,10 @@ Panels = {
 			--Calculate the graph's bounding rect in absolute coords (kinda a hack since this sasumes the con)
 			local screenX, screenY = UIManager:GetScreenSizeVal();
 			
-			local xAbsoluteOffset = (screenX * 0.5) - (Controls.MainPanel:GetSizeX() * 0.5);
+			local xAbsoluteOffset = (screenX * 0.5) - (Controls.MainPanel:GetSizeX() * 0.5) + Controls.MainPanel:GetOffsetX();
 			xAbsoluteOffset = xAbsoluteOffset + Controls.GraphsPanel:GetOffsetX() + Controls.GraphDisplay:GetOffsetX();
 			
-			local yAbsoluteOffset = (screenY * 0.5) - (Controls.MainPanel:GetSizeY() * 0.5);
+			local yAbsoluteOffset = (screenY * 0.5) - (Controls.MainPanel:GetSizeY() * 0.5) + Controls.MainPanel:GetOffsetY();
 			yAbsoluteOffset = yAbsoluteOffset + Controls.GraphsPanel:GetOffsetY() + Controls.GraphDisplay:GetOffsetY();
 
 			local graphsPanel = Controls.GraphsPanel;
@@ -1265,7 +1271,8 @@ function InputHandler(uiMsg, wParam, lParam)
    
 end
 
-if(not g_bIsEndGame) then
+-- Not in Team Graphs either: Victory Progress handles the keys there (OnBack here deactivates mods)
+if(not g_bIsEndGame and not g_bIsTeamGraphs) then
 	ContextPtr:SetInputHandler(InputHandler);
 end
 
@@ -1894,7 +1901,10 @@ function Refresh()
 	graphPanel.XRangeMaxTurn = nil;
 	
 	for i,v in ipairs(Panels) do
-		v:Refresh();
+		-- Team Graphs has no messages or map
+		if(not g_bIsTeamGraphs or v.Panel == Controls.GraphsPanel) then
+			v:Refresh();
+		end
 	end
 	
 	local restore = g_EndGameRestore;
@@ -1914,7 +1924,7 @@ function Refresh()
 		return;
 	end
 
-	SetCurrentPanel(1);
+	SetCurrentPanel(g_bIsTeamGraphs and 2 or 1);
 
 	-- Get First Dataset Type
 	local firstDataSet;
@@ -1938,12 +1948,16 @@ ContextPtr:SetUpdate(OnUpdate);
 -------------------------------------------------
 function ShowHideHandler( bIsHide )
 	if(not bIsHide) then
-		if(g_bIsEndGame) then
+		if(g_bIsEndGame or g_bIsTeamGraphs) then
+			-- Team Graphs: what was on screen is only put back for the same player (hot seat changes it)
+			if(g_EndGameRestore ~= nil and g_EndGameRestore.ActivePlayer ~= Game.GetActivePlayer()) then
+				g_EndGameRestore = nil;
+			end
 			GenerateReplayInfoFromCurrentGame();
 			Refresh();
 		end
 	else
-		if(g_bIsEndGame and g_ReplayInfo ~= nil and g_CurrentGraphDataSetType ~= nil) then
+		if((g_bIsEndGame or g_bIsTeamGraphs) and g_ReplayInfo ~= nil and g_CurrentGraphDataSetType ~= nil) then
 			local graphPanel = Panels[2];
 			local legendChecks = {};
 			for i, graphLegend in pairs(graphPanel.GraphLegendsByPlayer) do
@@ -1957,6 +1971,7 @@ function ShowHideHandler( bIsHide )
 				XRangeMaxTurn = (graphPanel.XRangeMaxTurn ~= nil and graphPanel.XRangeMaxTurn == graphPanel.XRangeBoundsMax) and math.huge or graphPanel.XRangeMaxTurn,
 				ReligionCompareRef = g_ReligionCompareRef,
 				LegendChecks = legendChecks,
+				ActivePlayer = Game.GetActivePlayer(),
 			};
 		end
 
@@ -2177,9 +2192,14 @@ function GenerateReplayInfoFromCurrentGame()
 	local playerInfos = {};	
 	local playerMap = { [-1] = -1};
 	local playerInfosIndex = 1;
+	-- Team Graphs: only the active team, unless watching as an observer (on no team of its own)
+	local iOnlyTeam = nil;
+	if(g_bIsTeamGraphs and not Players[Game.GetActivePlayer()]:IsObserver()) then
+		iOnlyTeam = Game.GetActiveTeam();
+	end
 	for player_num = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
 		local player = Players[player_num];
-		if(player and player:IsEverAlive()) then
+		if(player and player:IsEverAlive() and (iOnlyTeam == nil or player:GetTeam() == iOnlyTeam)) then
 		
 			local playerInfo = {
 				Civilization = GameInfo.Civilizations[player:GetCivilizationType()].Type,
@@ -2220,6 +2240,13 @@ function GenerateReplayInfoFromCurrentGame()
 	g_ReplayInfo.PlayerInfo = playerInfos;
 	g_ReplayInfo.ActivePlayer = playerMap[Game.GetActivePlayer()];
 	
+	-- Team Graphs shows neither (messages would name other teams' events)
+	if(g_bIsTeamGraphs) then
+		g_ReplayInfo.Messages = {};
+		g_ReplayInfo.Plots = {};
+		return;
+	end
+	
 	-- Populate Messages	
 	-- Grab messages and sort by their turn.
 	local replayMessages = {};
@@ -2247,7 +2274,11 @@ function GenerateReplayInfoFromCurrentGame()
 	
 end
 
-if(g_bIsEndGame) then
+if(g_bIsEndGame or g_bIsTeamGraphs) then
 	Controls.FrontEndReplayViewer:SetHide(true);
+end
+if(g_bIsTeamGraphs) then
+	Controls.ReplayInfoPulldown:SetHide(true);
+	Controls.MainPanel:SetOffsetVal(0, TEAM_GRAPHS_OFFSET_Y);
 end
 

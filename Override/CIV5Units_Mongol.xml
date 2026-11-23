@@ -278,6 +278,21 @@
 			[COLOR_WARNING_TEXT]A player disconnected, so you are no longer ready.[ENDCOLOR] Ready up again once everyone is connected.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_VP_TAB_VICTORY">
+		<Text>
+			Victory Progress
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_VP_TAB_GRAPHS">
+		<Text>
+			Team Graphs
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_VP_TAB_GRAPHS_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Team Graphs[ENDCOLOR][NEWLINE]The replay graphs of you and your teammates up to this turn. Other teams are not shown.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_MAPINFO_OPEN_TT"> 
 		<Text>
 			[COLOR_POSITIVE_TEXT]Map Info[ENDCOLOR][NEWLINE]Strategic resources, luxuries, ideologies and pantheons on this map.

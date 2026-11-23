@@ -881,6 +881,22 @@ there is one). Otherwise the click is undone (`OnReadyCheck`) and a local chat n
 (`TXT_KEY_SNOWVE_READY_*`). When anyone disconnects (`OnDisconnect`), a ready player is set back to not ready. Off in
 hot seat, on a dedicated server and once `PreGame.GameStarted()` (hot joins). UI only; each player's own Ready.
 
+## Team Graphs tab in Victory Progress (UI/VictoryProgress.*, UI/ReplayViewer.lua)
+
+Victory Progress has two tabs: Team Graphs (first, and the one it opens on) and Victory Progress. The entry that
+opens the screen (the additional information menu, EUI's trophy button) is named "Team Graphs" in `UI/DiploCorner.lua`;
+EUI picks those buttons' icons by their text, so the entry gives its icon in `art`. `UI/VictoryProgress.xml` is a copy of BNW's (EUI ships
+none) with a tab bar under the title, everything below it 32px lower and the frame 32px taller (`Offset` 0,20 so it
+still fits 768px screens), and a `LuaContext` of the replay viewer with ID `TeamGraphs`, declared on the screen after
+the Grid. `UI/ReplayViewer.lua` checks that ID (`g_bIsTeamGraphs`), like it does `EndGameReplay`: built from the current
+game each time it is shown, Graphs panel only (the Messages/Graphs/Map pulldown hidden, messages and plots never
+read), and only players on `Game.GetActiveTeam()` (an observer sees everyone). Its `MainPanel` stays centered on the
+screen with `TEAM_GRAPHS_OFFSET_Y`, and the hover box adds MainPanel's offset. Behind it Victory Progress shows the end
+game screen's background (`VICTORY_TIME`'s `VictoryBackground`) at 1/8 alpha, as EndGameMenu does; without it the
+graphs sat on near-black. It sets no input handler (its `OnBack`
+deactivates mods); Victory Progress handles Esc. The picked tab and graph are kept between openings
+(`g_EndGameRestore`, dropped when the active player changes). UI only, nothing sent.
+
 ## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
 
 The Map button in `UI/MiniMapPanel.xml` is a plain `<Button Size="45.45" Texture=...>` with
