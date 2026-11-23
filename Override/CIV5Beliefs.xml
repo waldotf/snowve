@@ -9240,7 +9240,7 @@
 			<Description>TXT_KEY_BELIEF_FERTILITY_RITES</Description>
 			<ShortDescription>TXT_KEY_BELIEF_FERTILITY_RITES_SHORT</ShortDescription>
 			<Pantheon>true</Pantheon>
-			<CityGrowthModifier>7</CityGrowthModifier>
+			<CityGrowthModifier>10</CityGrowthModifier>
 		</Row>
 
 	</Beliefs>
