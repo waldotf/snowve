@@ -2,8 +2,8 @@
 <!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Anton Strenger (Firaxis Games) -->
 <!-- Snowve: copy of the BNW file (Assets/DLC/Expansion2/UI/InGame/Popups/VictoryProgress.xml; EUI does not ship one)
      with two tabs, Team Graphs (the default) and Victory Progress: the tab bar under the title (everything below it moved down
-     32px, the frame 32px taller), the end game's background picture behind the graphs, an ID on the left
-     panel, and the TeamGraphs context at the end
+     32px, the frame 32px taller, and shorter on Team Graphs from Lua), the end game's background picture behind
+     the graphs, IDs on the frame and the left panel, and the TeamGraphs context at the end
      (UI/ReplayViewer.lua showing the active team's graphs only). Re-copy if BNW changes the file. -->
 <Context ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow">
   <!-- Domination Victory Row Instance -->
@@ -138,7 +138,7 @@
   <!-- Screen Main Body -->
   <Box Style="BGBlock_ClearTopBar"/>
   <Box Size="1024,768" Anchor="C,C" Color="255,255,255,0"/>
-  <Grid Size="960,690" Anchor="C,C" Offset="0,20" Padding="0,0" Style="Grid9DetailFive140">
+  <Grid ID="VictoryGrid" Size="960,690" Anchor="C,C" Offset="0,20" Padding="0,0" Style="Grid9DetailFive140">
     <Image Anchor="C,T" AnchorSide="I.O" Size="256,64" Offset="0,-14" Texture="assets\UI\Art\Icons\Top512IconTrim.dds">
       <Image ID="Icon" Anchor="C,C" Size="64,64" Offset="-1,-1" Texture="assets\UI\Art\Icons\CivSymbolsColor512.dds"/>
     </Image>

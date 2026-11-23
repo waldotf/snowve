@@ -88,6 +88,13 @@ local TAB_VICTORY = 1;
 local TAB_GRAPHS = 2;
 local g_iCurrentTab = TAB_GRAPHS;
 
+-- The frame (VictoryGrid) as in the XML, and its height on Team Graphs: the graphs need less, so the frame keeps
+-- its top (the tabs stay put) and its bottom, with the Back button, comes up to 12px under the graphs. Goes with
+-- TEAM_GRAPHS_OFFSET_Y in UI/ReplayViewer.lua, which puts the graphs 4px under the tabs.
+local FRAME_HEIGHT = 690;
+local FRAME_OFFSET_Y = 20;
+local FRAME_HEIGHT_GRAPHS = 634;
+
 function SetTab( iTab )
 	g_iCurrentTab = iTab;
 	local bGraphs = (iTab == TAB_GRAPHS);
@@ -97,6 +104,10 @@ function SetTab( iTab )
 	ShowVictoryDetails();
 	Controls.VictoryLeftPanel:SetHide(bGraphs);
 	Controls.YourDetails:SetHide(bGraphs);
+	local iHeight = bGraphs and FRAME_HEIGHT_GRAPHS or FRAME_HEIGHT;
+	Controls.VictoryGrid:SetSizeY(iHeight);
+	Controls.VictoryGrid:SetOffsetVal(0, FRAME_OFFSET_Y - (FRAME_HEIGHT - iHeight) / 2);
+	Controls.VictoryGrid:ReprocessAnchoring();
 	ShowGraphsBackground(bGraphs);
 	Controls.TeamGraphs:SetHide(not bGraphs);
 end

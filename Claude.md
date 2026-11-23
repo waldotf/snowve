@@ -887,11 +887,12 @@ Victory Progress has two tabs: Team Graphs (first, and the one it opens on) and 
 opens the screen (the additional information menu, EUI's trophy button) is named "Team Graphs" in `UI/DiploCorner.lua`;
 EUI picks those buttons' icons by their text, so the entry gives its icon in `art`. `UI/VictoryProgress.xml` is a copy of BNW's (EUI ships
 none) with a tab bar under the title, everything below it 32px lower and the frame 32px taller (`Offset` 0,20 so it
-still fits 768px screens), and a `LuaContext` of the replay viewer with ID `TeamGraphs`, declared on the screen after
+still fits 768px screens; on Team Graphs `SetTab` makes it 634 high, top kept, so its bottom comes up to the graphs),
+and a `LuaContext` of the replay viewer with ID `TeamGraphs`, declared on the screen after
 the Grid. `UI/ReplayViewer.lua` checks that ID (`g_bIsTeamGraphs`), like it does `EndGameReplay`: built from the current
 game each time it is shown, Graphs panel only (the Messages/Graphs/Map pulldown hidden, messages and plots never
 read), and only players on `Game.GetActiveTeam()` (an observer sees everyone). Its `MainPanel` stays centered on the
-screen with `TEAM_GRAPHS_OFFSET_Y`, and the hover box adds MainPanel's offset. Behind it Victory Progress shows the end
+screen with `TEAM_GRAPHS_OFFSET_Y` (-25: 4px under the tabs; keep it in step with `FRAME_HEIGHT_GRAPHS`), and the hover box adds MainPanel's offset. Behind it Victory Progress shows the end
 game screen's background (`VICTORY_TIME`'s `VictoryBackground`) at 1/8 alpha, as EndGameMenu does; without it the
 graphs sat on near-black. It sets no input handler (its `OnBack`
 deactivates mods); Victory Progress handles Esc. The picked tab and graph are kept between openings

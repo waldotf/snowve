@@ -153,8 +153,10 @@ g_bIsEndGame = (ContextPtr:GetID() == "EndGameReplay");
 -- current game when shown, but only the graphs, and only the active player's team (everyone for an observer):
 -- no messages, no map, nothing from other teams.
 g_bIsTeamGraphs = (ContextPtr:GetID() == "TeamGraphs");
--- MainPanel's offset from the screen center there: centers it in the Victory Progress frame below the tabs
-local TEAM_GRAPHS_OFFSET_Y = 4;
+-- MainPanel's offset from the screen center there: its top 4px under the Victory Progress tabs (frame top at
+-- 20 - 690/2 = -325, tab bar bottom at -325 + 76 = -249, MainPanel 440 high). Goes with FRAME_HEIGHT_GRAPHS in
+-- UI/VictoryProgress.lua, which brings the frame's bottom up to the graphs.
+local TEAM_GRAPHS_OFFSET_Y = -25;
 
 g_GraphVerticalMarkers = {
 	Controls.VerticalLabel1,
