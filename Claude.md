@@ -877,9 +877,13 @@ saved by name, and the DLL fills an ID gap with a NULL info).
 Ready only goes on when every other row of the staging room's player list (`Matchmaking.GetPlayerList()`) is filled
 and reachable: no open slot (a loaded game's reserved slot included), every human slot and every occupied observer
 slot connected and not hot joining, and a ping to each (`Network.GetPingTime` >= 0; the ping column is blank until
-there is one). Otherwise the click is undone (`OnReadyCheck`) and a local chat note lists what is missing
-(`TXT_KEY_SNOWVE_READY_*`). When anyone disconnects (`OnDisconnect`), a ready player is set back to not ready. Off in
-hot seat, on a dedicated server and once `PreGame.GameStarted()` (hot joins). UI only; each player's own Ready.
+there is one). A click before that is remembered (`g_bReadyWhenConnected`): the box shows a faded check (`SetAlpha`
+0.5, re-applied by `SnowveReady_UpdateCheckbox` after `UpdateDisplay` resets the box), a local chat note lists what
+is missing (`TXT_KEY_SNOWVE_READY_*`), and `SnowveReady_Update` (from `OnUpdate`, twice a second) readies up once
+nothing is; clicking the faded check cancels. When anyone disconnects (`OnDisconnect`), a ready player is set back to
+not ready and waits the same way. The wait is local, never sent, and ends when the staging room closes (not when the
+Civilopedia hides it). Off in hot seat, on a dedicated server and once `PreGame.GameStarted()` (hot joins). UI only;
+each player's own Ready.
 
 ## Team Graphs tab in Victory Progress (UI/VictoryProgress.*, UI/ReplayViewer.lua)
 

@@ -255,7 +255,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_READY_BLOCKED">
 		<Text>
-			[COLOR_WARNING_TEXT]Not ready yet:[ENDCOLOR] {1_List}. Ready works once every slot has a player who is connected and has a ping.
+			[COLOR_WARNING_TEXT]Waiting to ready up:[ENDCOLOR] {1_List}. You will be ready as soon as every slot has a player who is connected and has a ping. Click Ready again to cancel.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_READY_EMPTY_SLOT">
@@ -273,9 +273,24 @@
 			no ping to {1_Name} yet
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_AUTO">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Everyone is connected:[ENDCOLOR] you are now ready.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_CANCELLED">
+		<Text>
+			You are no longer waiting to ready up.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_WAITING_TT">
+		<Text>
+			Waiting for every player to connect: you will be ready as soon as they are. Click to cancel.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_READY_UNREADIED">
 		<Text>
-			[COLOR_WARNING_TEXT]A player disconnected, so you are no longer ready.[ENDCOLOR] Ready up again once everyone is connected.
+			[COLOR_WARNING_TEXT]A player disconnected, so you are no longer ready.[ENDCOLOR] You will be ready again once everyone is connected. Click Ready to cancel.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_VP_TAB_VICTORY">

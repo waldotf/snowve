@@ -270,6 +270,7 @@ function OnUpdate( fDTime )
 	-- Snowve: runs while the screen is shown (set in ShowHideHandler), for the patch check;
 	-- the countdown part only while it is ticking down.
 	SnowvePatch_Update();
+	SnowveReady_Update( fDTime );	-- Snowve: ready up once everyone is connected, if Ready was clicked (SnowveReadyGuard.lua)
 	if( g_fCountdownTimer == -1 ) then
 		return;
 	end
@@ -433,10 +434,13 @@ end
 -------------------------------------------------
 -------------------------------------------------
 function OnReadyCheck( bChecked )
-	-- Snowve: Ready stays off until every slot is filled, connected and pinged (SnowveReadyGuard.lua)
+	-- Snowve: Ready stays off until every slot is filled, connected and pinged; a click before that waits for it
+	-- and readies up then (SnowveReadyGuard.lua)
 	if( bChecked and not SnowveReady_CanReady() ) then
-		Controls.LocalReadyCheck:SetCheck( false );
 		return;
+	end
+	if( not bChecked ) then
+		SnowveReady_CancelWait();
 	end
 	PreGame.SetReady( Matchmaking.GetLocalID(), bChecked );
 	Network.BroadcastPlayerInfo();
@@ -1177,6 +1181,7 @@ function UpdateDisplay()
 		UpdateOptions();
 		RefreshPlayerList();
 		DoCheckTeams();
+		SnowveReady_UpdateCheckbox();	-- Snowve: a faded check while waiting to ready up (SnowveReadyGuard.lua)
 
 		-- Allow the host to manually start the game when loading a game.
 		if(m_bIsHost and PreGame.GetLoadFileName() ~= "" and not IsInGameScreen()) then
@@ -1409,6 +1414,7 @@ function ShowHideHandler( bIsHide, bIsInit )
 			g_bCivilopediaOpening = false;
 			if( not g_bHiddenForCivilopedia ) then
 				Controls.ChatStack:DestroyAllChildren();
+				SnowveReady_OnHide();	-- Snowve: leaving the lobby ends a wait to ready up; the Civilopedia doesn't
 			end
 			ContextPtr:ClearUpdate();
 			SnowvePatch_OnHide();
