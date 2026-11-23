@@ -1,7 +1,7 @@
 ----------------------------------------------------------------        
 ----------------------------------------------------------------        
 include( "InstanceManager" );
-include( "SnowveReloadUtils" );	-- SnowveReload_IsAvailable, for the Reload from Autosave button
+include( "SnowveReloadUtils" );	-- SnowveReload_IsAvailable, for the Reload from Autosave and Save and Reload buttons
 
 local g_LegendIM = InstanceManager:new( "LegendKey", "Item", Controls.LegendStack );
 local g_Overlays = GetStrategicViewOverlays();
@@ -259,8 +259,10 @@ function UpdateOptionsPanel()
 	local eui = MapModData and MapModData.UI_bc1;
 	Controls.ShowUnitFlagRims:SetHide( eui ~= nil and eui.MovementOutlines == true );
 
-	-- Snowve: Reload from Autosave, for the host of a network game (checked each time: the host can change)
-	Controls.ReloadButton:SetHide( SnowveReload_IsAvailable == nil or not SnowveReload_IsAvailable() );
+	-- Snowve: Reload from Autosave and Save and Reload, for the host of a network game (checked each time: the host can change)
+	local bNoReload = SnowveReload_IsAvailable == nil or not SnowveReload_IsAvailable();
+	Controls.ReloadButton:SetHide( bNoReload );
+	Controls.SaveReloadButton:SetHide( bNoReload );
 
 	Controls.StrategicStack:CalculateSize();
 	Controls.MainStack:CalculateSize();
@@ -631,7 +633,14 @@ Controls.ReloadButton:RegisterCallback( Mouse.eLClick, function()
 	if not Controls.OptionsPanel:IsHidden() then
 		OnMapOptions();
 	end
-	LuaEvents.SnowveReloadOpen();
+	LuaEvents.SnowveReloadOpen( SNOWVE_RELOAD_MODE_AUTOSAVE );
+end );
+-- Save and Reload (host only): the same screen, saving the game as it is first
+Controls.SaveReloadButton:RegisterCallback( Mouse.eLClick, function()
+	if not Controls.OptionsPanel:IsHidden() then
+		OnMapOptions();
+	end
+	LuaEvents.SnowveReloadOpen( SNOWVE_RELOAD_MODE_SAVE );
 end );
 
 -- View Game Summary (right of the Streamer Panel): opens UI/EndGameMenu. Shown while that screen is closed, once

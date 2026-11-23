@@ -714,7 +714,7 @@ Turn Pauses graph, and posts `TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD`. The usu
 reloading a game to look at the graphs without the clock running out; also after a crash. Only the host sends it,
 so every client pauses at the same point in the message stream, and a player rejoining later sends nothing.
 
-## Reload from Autosave (UI/SnowveReload.*, UI/SnowveReloadUtils.lua)
+## Reload from Autosave, Save and Reload (UI/SnowveReload.*, UI/SnowveReloadUtils.lua)
 
 The host's "Reload from Autosave" (a text button in the map options panel, network games only, not hot seat or
 Pitboss) does a manual reload for everyone: back to the main menu, the host hosts the `AutoSave_Post_` multiplayer
@@ -739,6 +739,20 @@ and in multiplayer only on a launch from the staging room. No DLL code.
 - The save is picked by the turn in its name, not by file time: the autosave folder keeps later turns from earlier
   sessions. The turn goes to the front end in the pending reload (`ReloadTurn`). Among several of that turn the newest
   by `UI.GetSavedGameModificationTimeRaw` wins; its halves are signed 32-bit, so a negative low half gets 2^32 added.
+- Save and Reload (a second button under it, same conditions) does the same with a save of the game as it is, for a
+  desync or a stuck game: on confirm the host deletes `Saves\multi\SnowveReload.Civ5Save` and calls
+  `UI.SaveGame("SnowveReload")` (`SnowveReload_SaveNow`), then goes on as above with pending mode
+  `SNOWVE_RELOAD_MODE_SAVE` and the current turn. `UI.SaveGame` writes the game as it is; the Save menu only calls it
+  when overwriting, and a new name in a started multiplayer game gets `UI.CopyLastAutoSave` (a copy of the last
+  autosave), hence players' "save twice". The front end (`SnowveReload_FindPendingSave`) loads that file only if its
+  header turn is the pending turn.
+- Both buttons are also on the save screen (Ctrl+S, or the game menu's Save), personal and for any player:
+  `UI/SaveMenu.*` is a copy of the base game's `Assets/UI/InGame/Menus/SaveMenu.*` (EUI ships none) with a row of the
+  two buttons above the bottom row, shown in game in a network game, not hot seat or on the dedicated server
+  (`SnowveReload_IsLocalAvailable`; not in the staging room, which loads this screen too). They close the screen and send
+  `LuaEvents.SnowveReloadOpen( mode, true )`: the same confirmation and save, then no chat line; this player sets a
+  pending reload as host and leaves at once, so the front end hosts the save as for the host's reload. The others stay
+  in the game (the engine moves the host role if needed) and can join from the server list.
 - Untested in game when written; `docs/probes/reload-flow.lua` runs the same steps by hand from FireTuner.
 
 ## No humans left: turns held (CvGame::UpdateNoHumansPause)

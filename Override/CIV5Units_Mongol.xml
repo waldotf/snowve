@@ -205,7 +205,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_BUTTON_TT">
 		<Text>
-			[COLOR_POSITIVE_TEXT]Reload from Autosave[ENDCOLOR][NEWLINE]Take everyone back to the lobby and reload your newest AutoSave_Post_ save.
+			[COLOR_POSITIVE_TEXT]Reload from Autosave[ENDCOLOR][NEWLINE]Take everyone back to the lobby and reload the previous turn's AutoSave_Post_ save.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_TITLE">
@@ -233,6 +233,56 @@
 			No AutoSave_Post_ save of the previous turn was found among the multiplayer autosaves, so the game can't be reloaded from one.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SAVE_RELOAD_BUTTON">
+		<Text>
+			Save and Reload
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SAVE_RELOAD_BUTTON_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Save and Reload[ENDCOLOR][NEWLINE]Save the game as it is now, take everyone back to the lobby and reload that save. Nothing is lost: for a desync or a stuck game.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SAVE_RELOAD_TITLE">
+		<Text>
+			Save and Reload
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SAVE_RELOAD_CONFIRM">
+		<Text>
+			Save the game as it is now (turn {1_Turn}) and reload it?[NEWLINE][NEWLINE]Everyone returns to the main menu. Your game then hosts a lobby with this save (SnowveReload), and the other players' games join it. Ready up and launch from the staging room as after a manual reload.[NEWLINE][NEWLINE]Nothing played so far is lost.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SAVE_RELOAD_NO_SAVE">
+		<Text>
+			The save made for Save and Reload (SnowveReload, this turn) wasn't found among the multiplayer saves, so the game can't be reloaded from it.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LOCAL_BUTTON_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Reload from Autosave[ENDCOLOR][NEWLINE]Leave the game and host a lobby with the previous turn's AutoSave_Post_ save. Only you leave: the other players stay in the game.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SAVE_RELOAD_LOCAL_BUTTON_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Save and Reload[ENDCOLOR][NEWLINE]Save the game as it is now, leave it and host a lobby with that save. Only you leave: the other players stay in the game.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LOCAL_CONFIRM">
+		<Text>
+			Leave the game and host a lobby with the autosave of turn {1_Turn} ({2_File})?[NEWLINE][NEWLINE]Only you leave: the other players stay in this game and aren't told. They can join your lobby from the server list.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_SAVE_RELOAD_LOCAL_CONFIRM">
+		<Text>
+			Save the game as it is now (turn {1_Turn}), leave it and host a lobby with that save (SnowveReload)?[NEWLINE][NEWLINE]Only you leave: the other players stay in this game and aren't told. They can join your lobby from the server list.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING_LOCAL">
+		<Text>
+			Leaving the game to host the save...
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING_HOST">
 		<Text>
 			Reloading: waiting for the other players to leave...
@@ -240,7 +290,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING">
 		<Text>
-			{1_Host} is reloading the game from an autosave. Returning to the main menu...
+			{1_Host} is reloading the game. Returning to the main menu...
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_NOT_FOUND">
@@ -250,7 +300,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_FAILED">
 		<Text>
-			The reload couldn't carry on by itself. Host the autosave from Multiplayer > Host Game > Load Game, or join the host's lobby from the server list.
+			The reload couldn't carry on by itself. Host the save (the autosave, or SnowveReload for Save and Reload) from Multiplayer > Host Game > Load Game, or join the host's lobby from the server list.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_READY_BLOCKED">

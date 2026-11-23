@@ -269,7 +269,7 @@ Controls.ExpansionRulesSwitch:RegisterCallback(Mouse.eLClick, OnExpansionRulesSw
 -------------------------------------------------------------------------------
 -- Snowve: Reload from Autosave (UI/SnowveReloadUtils.lua, UI/SnowveReload.lua). Back at the main menu after the
 -- host's Reload, this machine carries on: the host hosts a lobby named after the token with the AutoSave_Post_
--- save (LoadMenu.lua's multiplayer path), which brings up the staging room; everyone else gets the server browser,
+-- save, or Save and Reload's save (LoadMenu.lua's multiplayer path), which brings up the staging room; everyone else gets the server browser,
 -- where UI/Lobby.lua finds that lobby and joins it. Does nothing unless a reload is pending on this machine.
 -------------------------------------------------------------------------------
 local function SnowveReload_Continue()
@@ -285,10 +285,9 @@ local function SnowveReload_Continue()
 
 	if tPending.Role == SNOWVE_RELOAD_ROLE_HOST then
 		SnowveReload_ClearPending();
-		local sFile = SnowveReload_FindPostAutosave( tPending.Turn );
-		local tHeader = sFile ~= nil and PreGame.GetFileHeader( sFile ) or nil;
+		local sFile, tHeader = SnowveReload_FindPendingSave( tPending );
 		if tHeader == nil then
-			Events.FrontEndPopup.CallImmediate( "TXT_KEY_SNOWVE_RELOAD_NO_SAVE" );
+			Events.FrontEndPopup.CallImmediate( tPending.Mode == SNOWVE_RELOAD_MODE_SAVE and "TXT_KEY_SNOWVE_SAVE_RELOAD_NO_SAVE" or "TXT_KEY_SNOWVE_RELOAD_NO_SAVE" );
 			return;
 		end
 		if tPending.Internet then
