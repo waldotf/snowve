@@ -48553,7 +48553,7 @@ Fruitstrike
 			<Civilopedia>TXT_KEY_UNIT_AIRSHIP_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_AIRSHIP_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_AIRSHIP_HELP</Help>
-			<Combat>15</Combat>
+			<Combat>10</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>225</Cost>
 			<FaithCost>0</FaithCost>
