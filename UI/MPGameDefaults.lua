@@ -7,7 +7,8 @@
 -- ResetMultiplayerOptions runs when a player picks Internet, LAN or Hot Seat in
 -- the multiplayer menu and when the host clicks Defaults in the game setup, so a
 -- new lobby starts with these settings:
--- Defiance Skirmish v7 with Frontline Distance 5 and Mirrored Map No, Tiny, Quick,
+-- a 3v3 (the usual skirmish): Defiance Skirmish v7 with Frontline Distance 5 and
+-- Mirrored Map No, Small (6 player slots), Quick,
 -- Classical era, no City-States, no barbarians, turn timer, quick combat and
 -- movement, simultaneous turns, no Diplomatic Victory.
 -------------------------------------------------
@@ -60,8 +61,10 @@ function ResetMultiplayerOptions()
 	PreGame.SetCivilizationShortDescription( 0, "");
 	PreGame.SetCivilizationAdjective( 0, "");
 
-	-- Default Map Size (Malros: Tiny; Defiance sizes the map itself with Land Size X)
-	local worldSize = GameInfo.Worlds["WORLDSIZE_TINY"] or GameInfo.Worlds["WORLDSIZE_SMALL"];
+	-- Default Map Size (Malros: Small, as in every 3v3 replay: its 6 DefaultPlayers are the
+	-- lobby's slots. Defiance's own Land Size X/Y defaults, 30x28, are the 3v3 size; 2v2 games
+	-- are played on Tiny, 1v1 on Duel.)
+	local worldSize = GameInfo.Worlds["WORLDSIZE_SMALL"];
 	if(worldSize == nil) then
 		worldSize = GameInfo.Worlds()(); -- Get first world size found.
 	end
