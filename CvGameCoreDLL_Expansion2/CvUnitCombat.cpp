@@ -2494,6 +2494,19 @@ void CvUnitCombat::ResolveNuclearCombat(const CvCombatInfo& kCombatInfo, uint ui
 }
 
 //	---------------------------------------------------------------------------
+/// Snowve: whether a unit's model is drawn again once its combat is resolved. A unit in a city stays hidden, as
+/// CvUnit::setXY hides every unit that enters one: Firaxis showed every combatant that isn't an invisible type, so a
+/// plane that struck or intercepted from its base, or a garrison that fought, was left drawn on top of the city. It
+/// stayed there for every player, in the fog too, until it moved.
+static bool IsShownAfterCombat(const CvUnit& kUnit, TeamTypes eActiveTeam)
+{
+	if(kUnit.isInvisible(eActiveTeam, false))
+		return false;
+	const CvPlot* pPlot = kUnit.plot();
+	return pPlot == NULL || !pPlot->isCity();
+}
+
+//	---------------------------------------------------------------------------
 void CvUnitCombat::ResolveCombat(const CvCombatInfo& kInfo, uint uiParentEventID /* = 0 */)
 {
 	PlayerTypes eAttackingPlayer = NO_PLAYER;
@@ -2506,21 +2519,21 @@ void CvUnitCombat::ResolveCombat(const CvCombatInfo& kInfo, uint uiParentEventID
 	{
 		eAttackingPlayer = pAttacker->getOwner();
 		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(pAttacker));
-		gDLL->GameplayUnitVisibility(pDllUnit.get(), !pAttacker->isInvisible(eActiveTeam, false));
+		gDLL->GameplayUnitVisibility(pDllUnit.get(), IsShownAfterCombat(*pAttacker, eActiveTeam));
 	}
 
 	CvUnit* pDefender = kInfo.getUnit(BATTLE_UNIT_DEFENDER);
 	if(pDefender)
 	{
 		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(pDefender));
-		gDLL->GameplayUnitVisibility(pDllUnit.get(), !pDefender->isInvisible(eActiveTeam, false));
+		gDLL->GameplayUnitVisibility(pDllUnit.get(), IsShownAfterCombat(*pDefender, eActiveTeam));
 	}
 
 	CvUnit* pDefenderSupport = kInfo.getUnit(BATTLE_UNIT_INTERCEPTOR);
 	if(pDefenderSupport)
 	{
 		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(pDefenderSupport));
-		gDLL->GameplayUnitVisibility(pDllUnit.get(), !pDefenderSupport->isInvisible(eActiveTeam, false));
+		gDLL->GameplayUnitVisibility(pDllUnit.get(), IsShownAfterCombat(*pDefenderSupport, eActiveTeam));
 	}
 	// Nuclear Mission
 	if(kInfo.getAttackIsNuclear())
