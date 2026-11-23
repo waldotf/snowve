@@ -61153,6 +61153,12 @@
 			<Yield>2</Yield>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_SEOWON</BuildingType>
+			<ResourceType>RESOURCE_COCONUT</ResourceType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_TERAKOYA</BuildingType>
 			<ResourceType>RESOURCE_GOLD</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -61341,6 +61347,12 @@
 		<Row>
 			<BuildingType>BUILDING_TERAKOYA</BuildingType>
 			<ResourceType>RESOURCE_RUBBER</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TERAKOYA</BuildingType>
+			<ResourceType>RESOURCE_COCONUT</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -61581,6 +61593,18 @@
 		<Row>
 			<BuildingType>BUILDING_TRADE_HARBOUR</BuildingType>
 			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TRADE_HARBOUR</BuildingType>
+			<ResourceType>RESOURCE_COCONUT</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TRADE_HARBOUR</BuildingType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>2</Yield>
 		</Row>

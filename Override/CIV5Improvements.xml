@@ -3451,6 +3451,30 @@
 			<YieldType>YIELD_GOLD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
+			<ResourceType>RESOURCE_COCONUT</ResourceType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
+			<ResourceType>RESOURCE_COCONUT</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Improvement_ResourceType_Yields>
 
 	<Table name="Improvement_ResourceTypes">
@@ -4812,6 +4836,22 @@
 			<ResourceTrade>true</ResourceTrade> 
 			<DiscoveryRand>0</DiscoveryRand> 
 			<QuantityRequirement>0</QuantityRequirement> 
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
+			<ResourceType>RESOURCE_COCONUT</ResourceType>
+			<ResourceMakesValid>false</ResourceMakesValid>
+			<ResourceTrade>true</ResourceTrade>
+			<DiscoveryRand>0</DiscoveryRand>
+			<QuantityRequirement>0</QuantityRequirement>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
+			<ResourceMakesValid>false</ResourceMakesValid>
+			<ResourceTrade>true</ResourceTrade>
+			<DiscoveryRand>0</DiscoveryRand>
+			<QuantityRequirement>0</QuantityRequirement>
 		</Row>
 	</Improvement_ResourceTypes>
 
