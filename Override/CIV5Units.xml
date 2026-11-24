@@ -28741,6 +28741,66 @@ Fruitstrike
 			<UnitType>UNIT_SHAHED_DRONE</UnitType>
 			<PromotionType>PROMOTION_SHAHED_DRONE</PromotionType>
 		</Row>
+		<Row>
+			<UnitType>UNIT_ARCHER</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BARBARIAN_ARCHER</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BARBARIAN_AXMAN</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_COMPOSITE_BOWMAN</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_CROSSBOWMAN</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_CHINESE_CHUKONU</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ENGLISH_LONGBOWMAN</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_US_LONGBOWMAN</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_INCAN_SLINGER</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MAYAN_ATLATLIST</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MPIAMBINA</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MC_RAPA_NUI_MATATOA</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ZHUGE_NU</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_BUFFALO_HUNTER</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_MC_ROMANIAN_VINATOR</UnitType>
+			<PromotionType>PROMOTION_ARCHERY_TRAINING</PromotionType>
+		</Row>
 	</Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">

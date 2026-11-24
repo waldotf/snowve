@@ -7904,6 +7904,7 @@
 			<PromotionPrereqOr1>PROMOTION_ACCURACY_1</PromotionPrereqOr1>
 			<PromotionPrereqOr2>PROMOTION_BARRAGE_1</PromotionPrereqOr2>
 			<PromotionPrereqOr3>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr3>
+			<PromotionPrereqOr4>PROMOTION_ARCHERY_TRAINING</PromotionPrereqOr4>
 			<PediaType>PEDIA_RANGED</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_VOLLEY</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
@@ -8859,6 +8860,7 @@
 			<PromotionPrereqOr3>PROMOTION_HELI_AMBUSH_2</PromotionPrereqOr3>
 			<PromotionPrereqOr4>PROMOTION_HELI_MOBILITY_2</PromotionPrereqOr4>
 			<PromotionPrereqOr5>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr5>
+			<PromotionPrereqOr6>PROMOTION_ARCHERY_TRAINING</PromotionPrereqOr6>
 			<PediaType>PEDIA_MELEE</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_CHARGE</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
@@ -9137,6 +9139,7 @@
 			<PromotionPrereqOr3>PROMOTION_ACCURACY_2</PromotionPrereqOr3>
 			<PromotionPrereqOr4>PROMOTION_BARRAGE_2</PromotionPrereqOr4>
 			<PromotionPrereqOr5>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr5>
+			<PromotionPrereqOr6>PROMOTION_ARCHERY_TRAINING</PromotionPrereqOr6>
 			<PediaType>PEDIA_HEAL</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_MARCH</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
@@ -9686,6 +9689,7 @@
 			<PromotionPrereqOr3>PROMOTION_TARGETING_2</PromotionPrereqOr3>
 			<PromotionPrereqOr4>PROMOTION_BOMBARDMENT_2</PromotionPrereqOr4>
 			<PromotionPrereqOr5>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr5>
+			<PromotionPrereqOr6>PROMOTION_ARCHERY_TRAINING</PromotionPrereqOr6>
 			<PediaType>PEDIA_RANGED</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_RANGE</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
@@ -9821,7 +9825,7 @@
 			<HeavyCharge>false</HeavyCharge>
 			<PromotionPrereqOr1>PROMOTION_SHOCK_3</PromotionPrereqOr1>
 			<PromotionPrereqOr2>PROMOTION_DRILL_3</PromotionPrereqOr2>
-			<PromotionPrereqOr3>PROMOTION_AIR_AMBUSH_1</PromotionPrereqOr3>
+			<PromotionPrereqOr3>PROMOTION_ARCHERY_TRAINING</PromotionPrereqOr3>
 			<PromotionPrereqOr4>PROMOTION_BOMBARDMENT_1</PromotionPrereqOr4>
 			<PromotionPrereqOr5>PROMOTION_COASTAL_RAIDER_1</PromotionPrereqOr5>
 			<PromotionPrereqOr6>PROMOTION_BOARDING_PARTY_1</PromotionPrereqOr6>
@@ -34784,6 +34788,7 @@
 			<PromotionPrereqOr1>PROMOTION_SHOCK_1</PromotionPrereqOr1>
 			<PromotionPrereqOr2>PROMOTION_DRILL_1</PromotionPrereqOr2>
 			<PromotionPrereqOr3>PROMOTION_SHOOTS_GUNPOWDER</PromotionPrereqOr3>
+			<PromotionPrereqOr4>PROMOTION_ARCHERY_TRAINING</PromotionPrereqOr4>
 			<PediaType>PEDIA_MELEE</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_AMBUSH_FORMATION_1</PediaEntry>
 			<GreatGeneralOnOrAdjacentConfersMovement>0</GreatGeneralOnOrAdjacentConfersMovement>
@@ -44799,6 +44804,20 @@
 			<PediaEntry>TXT_KEY_PROMOTION_SHAHED_DRONE</PediaEntry>
 			<InterceptionDefenseDamageModifier>-75</InterceptionDefenseDamageModifier>
 			<CityAttack>100</CityAttack>
+			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
+		<!-- Archery Training (Unit_FreePromotions on every archery-class unit without Anti Gunpowder): no effect of its own;
+		     an OR prereq of Ambush Formation I, Charge, Volley, March, Range and Mobility, like PROMOTION_SHOOTS_GUNPOWDER
+		     is for the Gatling line. Without a promotion it can pick, a unit gets no XP from buildings (canAcquirePromotionAny). -->
+		<Row>
+			<ID>326</ID>
+			<Type>PROMOTION_ARCHERY_TRAINING</Type>
+			<Description>TXT_KEY_PROMOTION_ARCHERY_TRAINING</Description>
+			<Help>TXT_KEY_PROMOTION_ARCHERY_TRAINING_HELP</Help>
+			<PortraitIndex>55</PortraitIndex>
+			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_ARCHERY_TRAINING</PediaEntry>
 			<CannotBeChosen>true</CannotBeChosen>
 		</Row>
 	</UnitPromotions>

@@ -146065,6 +146065,12 @@ The ship has weather'd every rack; the prize we sought is won."
 	<Row Tag="TXT_KEY_PROMOTION_SHAHED_DRONE_HELP">
 		<Text>Takes 75% less damage from interception. +100% [ICON_RANGE_STRENGTH] Ranged Strength against cities and +50% against gunpowder units. Loses 5 [ICON_RANGE_STRENGTH] Ranged Strength for every 2 tiles to its target.</Text>
 	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_ARCHERY_TRAINING">
+		<Text>Archery Training</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_ARCHERY_TRAINING_HELP">
+		<Text>Can take the same promotions as the Gatling Gun: Ambush Formation I, Charge, Volley, March, Range and Mobility.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SPECIALUNIT_SHAHED">
 		<Text>Drone</Text>
 	</Row>
