@@ -151,6 +151,21 @@ struct TradeConnectionWasPlundered
 
 typedef FStaticVector<TradeConnectionWasPlundered, 10, false, c_eCiv5GameplayDLL > TradeConnectionWasPlunderedList;
 
+// Snowve: Auto-resend. MISSION_ESTABLISH_TRADE_ROUTE's iFlags bit from the trade route popup
+// (UI/ChooseInternationalTradeRoutePopup.lua sends 16777216: keep the two in step). Clear of the MOVE_ and MOVEFLAG_ bits.
+#define SNOWVE_MISSION_FLAG_TRADE_ROUTE_AUTO_RESEND (1 << 24)
+
+// Snowve: a route its owner wants sent again each time it ends (CvPlayerTrade::m_aTradeRouteAutoResend)
+struct TradeRouteAutoResend
+{
+	int m_iOriginX;
+	int m_iOriginY;
+	int m_iDestX;
+	int m_iDestY;
+	DomainTypes m_eDomain;
+	TradeConnectionType m_eConnectionType;
+};
+
 class CvPlayerTrade
 {
 public:
@@ -190,6 +205,11 @@ public:
 	bool CanCreateTradeRoute(DomainTypes eDomain);
 
 	bool CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, DomainTypes eDomain, TradeConnectionType eConnectionType);
+
+	// Snowve: Auto-resend (see m_aTradeRouteAutoResend)
+	void SetTradeRouteAutoResend(const CvCity* pOriginCity, const CvCity* pDestCity, DomainTypes eDomain, TradeConnectionType eConnectionType, bool bAutoResend);
+	bool IsTradeRouteAutoResend(const TradeConnection& kTradeConnection) const;
+	void ClearTradeRouteAutoResendAt(int iX, int iY);
 
 	TradeConnection* GetTradeConnection(CvCity* pOriginCity, CvCity* pDestCity);
 	int GetNumberOfCityStateTradeRoutes();
@@ -232,6 +252,10 @@ public:
 
 	TradeConnectionList m_aRecentlyExpiredConnections;
 	TradeConnectionWasPlunderedList m_aTradeConnectionWasPlundered;
+
+	// Snowve: Auto-resend. Routes sent with the popup's Auto-resend box: when one ends (ExpireRoutes), the unit that
+	// comes home is sent on it again. Kept by origin, destination, domain and type; saved (CvPlayerTrade version 3).
+	std::vector<TradeRouteAutoResend> m_aTradeRouteAutoResend;
 
 	CvPlayer* m_pPlayer;
 };

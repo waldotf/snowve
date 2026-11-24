@@ -1614,7 +1614,9 @@ void CvUnitMission::StartMission(UnitHandle hUnit)
 				CvAssertMsg(pPlot, "pPlot is null! OH NOES, JOEY!");
 				if (pPlot)
 				{
-					if(hUnit->makeTradeRoute(pPlot->getX(), pPlot->getY(), (TradeConnectionType)pkQueueData->iData2))
+					// Snowve: the trade route popup's Auto-resend box sends SNOWVE_MISSION_FLAG_TRADE_ROUTE_AUTO_RESEND
+					const bool bAutoResend = (pkQueueData->iFlags & SNOWVE_MISSION_FLAG_TRADE_ROUTE_AUTO_RESEND) != 0;
+					if(hUnit->makeTradeRoute(pPlot->getX(), pPlot->getY(), (TradeConnectionType)pkQueueData->iData2, bAutoResend))
 					{
 						bAction = true;
 					}

@@ -258,6 +258,16 @@
 			The save made for Save and Reload (SnowveReload, this turn) wasn't found among the multiplayer saves, so the game can't be reloaded from it.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TRADE_ROUTE_AUTO_RESEND">
+		<Text>
+			Auto-resend
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TRADE_ROUTE_AUTO_RESEND_TT">
+		<Text>
+			Each time this route ends, the trade route will automatically be sent again.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LOCAL_BUTTON_TT">
 		<Text>
 			[COLOR_POSITIVE_TEXT]Reload from Autosave[ENDCOLOR][NEWLINE]Leave the game and host a lobby with the previous turn's AutoSave_Post_ save. Only you leave: the other players stay in the game.

@@ -281,7 +281,8 @@ public:
 
 	bool canMakeTradeRoute(const CvPlot* pPlot) const;
 	bool canMakeTradeRouteAt(const CvPlot* pPlot, int iX, int iY, TradeConnectionType eConnectionType) const;
-	bool makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType);
+	// Snowve: bAutoResend sends the unit back on this route each time it ends (CvPlayerTrade::SetTradeRouteAutoResend)
+	bool makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType, bool bAutoResend = false);
 
 	bool canChangeTradeUnitHomeCity(const CvPlot* pPlot) const;
 	bool canChangeTradeUnitHomeCityAt(const CvPlot* pPlot, int iX, int iY) const;

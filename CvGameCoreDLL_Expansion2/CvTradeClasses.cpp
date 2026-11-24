@@ -895,6 +895,13 @@ void CvGameTrade::ClearAllCityTradeRoutes (CvPlot* pPlot)
 	{
 		int iX = pPlot->getX();
 		int iY = pPlot->getY();
+
+		// Snowve: Auto-resend stops for routes from or to a city that changed hands
+		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+		{
+			GET_PLAYER((PlayerTypes)iPlayer).GetTrade()->ClearTradeRouteAutoResendAt(iX, iY);
+		}
+
 		for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 		{
 			if (IsTradeRouteIndexEmpty(ui))
@@ -1801,6 +1808,7 @@ void CvPlayerTrade::Reset(void)
 	m_pPlayer = NULL;
 	m_aRecentlyExpiredConnections.clear();
 	m_aTradeConnectionWasPlundered.clear();
+	m_aTradeRouteAutoResend.clear();
 }
 
 //	--------------------------------------------------------------------------------
@@ -1855,21 +1863,98 @@ void CvPlayerTrade::ExpireRoutes (void)
 				int iOriginX = pTradeConnection->m_iOriginX;
 				int iOriginY = pTradeConnection->m_iOriginY;
 				DomainTypes eDomain = pTradeConnection->m_eDomain;
+				// Snowve: Auto-resend
+				const int iDestX = pTradeConnection->m_iDestX;
+				const int iDestY = pTradeConnection->m_iDestY;
+				const TradeConnectionType eConnectionType = pTradeConnection->m_eConnectionType;
+				const bool bAutoResend = IsTradeRouteAutoResend(*pTradeConnection);
 
 				// wipe trade route
 				pTrade->EmptyTradeRoute(ui);
 				
 				// create new unit
 				UnitTypes eUnitType = GetTradeUnit(eDomain);
-#ifdef CVASSERT_ENABLE
 				CvUnit* pRebornUnit = m_pPlayer->initUnit(eUnitType, iOriginX, iOriginY, UNITAI_TRADE_UNIT);
-
-				DEBUG_VARIABLE(pRebornUnit);
 				CvAssertMsg(pRebornUnit, "pRebornUnit is null. This is bad!!");
-#else
-				m_pPlayer->initUnit(eUnitType, iOriginX, iOriginY, UNITAI_TRADE_UNIT);
-#endif
+
+				// Snowve: Auto-resend: send it straight back on the same route, in game logic so every client does the
+				// same. makeTradeRoute checks the route is still possible (war, range, the city still there) and keeps the
+				// Auto-resend; if it isn't, the unit waits at home for orders as usual. The new route may take this slot
+				// or a later one; either way it isn't due yet, so this loop leaves it alone.
+				if (bAutoResend && pRebornUnit != NULL)
+				{
+					pRebornUnit->makeTradeRoute(iDestX, iDestY, eConnectionType, true);
+				}
 			}
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Snowve: Auto-resend on (bAutoResend) or off for this route. Called by CvUnit::makeTradeRoute for every route sent.
+void CvPlayerTrade::SetTradeRouteAutoResend(const CvCity* pOriginCity, const CvCity* pDestCity, DomainTypes eDomain, TradeConnectionType eConnectionType, bool bAutoResend)
+{
+	if (pOriginCity == NULL || pDestCity == NULL)
+	{
+		return;
+	}
+
+	for (std::vector<TradeRouteAutoResend>::iterator it = m_aTradeRouteAutoResend.begin(); it != m_aTradeRouteAutoResend.end(); )
+	{
+		if (it->m_iOriginX == pOriginCity->getX() && it->m_iOriginY == pOriginCity->getY() &&
+			it->m_iDestX == pDestCity->getX() && it->m_iDestY == pDestCity->getY() &&
+			it->m_eDomain == eDomain && it->m_eConnectionType == eConnectionType)
+		{
+			it = m_aTradeRouteAutoResend.erase(it);
+		}
+		else
+		{
+			++it;
+		}
+	}
+
+	if (bAutoResend)
+	{
+		TradeRouteAutoResend kEntry;
+		kEntry.m_iOriginX = pOriginCity->getX();
+		kEntry.m_iOriginY = pOriginCity->getY();
+		kEntry.m_iDestX = pDestCity->getX();
+		kEntry.m_iDestY = pDestCity->getY();
+		kEntry.m_eDomain = eDomain;
+		kEntry.m_eConnectionType = eConnectionType;
+		m_aTradeRouteAutoResend.push_back(kEntry);
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Snowve: was this route sent with Auto-resend?
+bool CvPlayerTrade::IsTradeRouteAutoResend(const TradeConnection& kTradeConnection) const
+{
+	for (std::vector<TradeRouteAutoResend>::const_iterator it = m_aTradeRouteAutoResend.begin(); it != m_aTradeRouteAutoResend.end(); ++it)
+	{
+		if (it->m_iOriginX == kTradeConnection.m_iOriginX && it->m_iOriginY == kTradeConnection.m_iOriginY &&
+			it->m_iDestX == kTradeConnection.m_iDestX && it->m_iDestY == kTradeConnection.m_iDestY &&
+			it->m_eDomain == kTradeConnection.m_eDomain && it->m_eConnectionType == kTradeConnection.m_eConnectionType)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+//	--------------------------------------------------------------------------------
+/// Snowve: Auto-resend off for every route from or to the city on (iX, iY) (CvGameTrade::ClearAllCityTradeRoutes)
+void CvPlayerTrade::ClearTradeRouteAutoResendAt(int iX, int iY)
+{
+	for (std::vector<TradeRouteAutoResend>::iterator it = m_aTradeRouteAutoResend.begin(); it != m_aTradeRouteAutoResend.end(); )
+	{
+		if ((it->m_iOriginX == iX && it->m_iOriginY == iY) || (it->m_iDestX == iX && it->m_iDestY == iY))
+		{
+			it = m_aTradeRouteAutoResend.erase(it);
+		}
+		else
+		{
+			++it;
 		}
 	}
 }
@@ -3883,6 +3968,8 @@ FDataStream& operator>>(FDataStream& loadFrom, CvPlayerTrade& writeTo)
 	uint uiVersion;
 	loadFrom >> uiVersion;
 
+	writeTo.m_aTradeRouteAutoResend.clear();
+
 	if (uiVersion >= 1) 
 	{
 		int iNum = 0;
@@ -3958,13 +4045,35 @@ FDataStream& operator>>(FDataStream& loadFrom, CvPlayerTrade& writeTo)
 		}
 	}
 
+	// Snowve: Auto-resend (version 3)
+	if (uiVersion >= 3)
+	{
+		int iNum = 0;
+		loadFrom >> iNum;
+		for (int i = 0; i < iNum; i++)
+		{
+			TradeRouteAutoResend kEntry;
+			loadFrom >> kEntry.m_iOriginX;
+			loadFrom >> kEntry.m_iOriginY;
+			loadFrom >> kEntry.m_iDestX;
+			loadFrom >> kEntry.m_iDestY;
+			int iDomain;
+			loadFrom >> iDomain;
+			kEntry.m_eDomain = (DomainTypes)iDomain;
+			int iConnectionType;
+			loadFrom >> iConnectionType;
+			kEntry.m_eConnectionType = (TradeConnectionType)iConnectionType;
+			writeTo.m_aTradeRouteAutoResend.push_back(kEntry);
+		}
+	}
+
 	return loadFrom;
 }
 
 /// Serialization write
 FDataStream& operator<<(FDataStream& saveTo, const CvPlayerTrade& readFrom)
 {
-	uint uiVersion = 2;
+	uint uiVersion = 3;	// Snowve: 3, Auto-resend
 	saveTo << uiVersion;
 
 	saveTo << readFrom.m_aRecentlyExpiredConnections.size();
@@ -4007,6 +4116,18 @@ FDataStream& operator<<(FDataStream& saveTo, const CvPlayerTrade& readFrom)
 		saveTo << readFrom.m_aTradeConnectionWasPlundered[ui].m_kTradeConnection.m_iCircuitsCompleted;
 		saveTo << readFrom.m_aTradeConnectionWasPlundered[ui].m_kTradeConnection.m_iCircuitsToComplete;
 		saveTo << readFrom.m_aTradeConnectionWasPlundered[ui].m_kTradeConnection.m_iTurnRouteComplete;
+	}
+
+	// Snowve: Auto-resend (version 3)
+	saveTo << (int)readFrom.m_aTradeRouteAutoResend.size();
+	for (std::vector<TradeRouteAutoResend>::const_iterator it = readFrom.m_aTradeRouteAutoResend.begin(); it != readFrom.m_aTradeRouteAutoResend.end(); ++it)
+	{
+		saveTo << it->m_iOriginX;
+		saveTo << it->m_iOriginY;
+		saveTo << it->m_iDestX;
+		saveTo << it->m_iDestY;
+		saveTo << (int)it->m_eDomain;
+		saveTo << (int)it->m_eConnectionType;
 	}
 
 	return saveTo;

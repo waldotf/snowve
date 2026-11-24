@@ -705,6 +705,24 @@ the units, and `CvGame::updateMoves`' once-per-turn `activatePlayers` step (next
 processings for a 25-turn route instead of 24). `ExpireRoutes` only ends routes still there, so a rerun after a
 load is harmless.
 
+## Trade route Auto-resend (CvPlayerTrade, UI/ChooseInternationalTradeRoutePopup.*)
+
+The trade route popup's confirmation has an Auto-resend box (from the skirm branch's popup; off each time it opens).
+`UI/ChooseInternationalTradeRoutePopup.*` is a copy of BNW's (EUI ships none). Ticked, the mission goes out with
+`SNOWVE_MISSION_FLAG_TRADE_ROUTE_AUTO_RESEND` (`1 << 24`, `CvTradeClasses.h`; the Lua has the number 16777216, keep
+them in step) in `Game.SelectionListGameNetMessage`'s iFlags, which reach `CvUnitMission`'s ESTABLISH_TRADE_ROUTE
+branch on every client. `CvUnit::makeTradeRoute(..., bAutoResend)` then calls
+`CvPlayerTrade::SetTradeRouteAutoResend` for every route made, so the latest send of a route (origin, destination,
+domain, type) decides whether it repeats. `ExpireRoutes`, after it rebuilds the unit at home, calls
+`makeTradeRoute(..., true)` on it for a marked route: game logic, the same on every client, not a pushed mission.
+If the route can't be made (war with the destination's owner, which declaring war has usually already ended the
+route over; range; the destination gone) the unit waits for orders and the mark stays until the
+route is next sent. `ClearAllCityTradeRoutes` (a city changing hands) drops every player's marks from or to that
+city. Saved in `CvPlayerTrade` version 3. Reset Turn treats the resend like a route sent by hand (the makeTradeRoute
+path records it): a reset that turn cancels it and gives the unit back unsent. Skirm's own version pushed a mission
+from its expiry code with a flag the Lua read from a `SkirmishTradeRoute` table that nothing defines, so its box
+likely never did anything; this one doesn't share that code.
+
 ## Turn timer paused when a network game is loaded from a save (gift unit -11)
 
 The host's `UI/MiniMapPanel.lua`, once on `Events.LoadScreenClose`, sends `Network.SendGiftUnit( -1, -11 )` when the

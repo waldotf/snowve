@@ -6172,7 +6172,7 @@ bool CvUnit::canMakeTradeRouteAt(const CvPlot* pPlot, int iX, int iY, TradeConne
 }
 
 //	--------------------------------------------------------------------------------
-bool CvUnit::makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType)
+bool CvUnit::makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType, bool bAutoResend)
 {
 	if (!canMakeTradeRouteAt(plot(), iX, iY, eConnectionType))
 	{
@@ -6202,6 +6202,8 @@ bool CvUnit::makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType)
 	bool bResult = kOwner.GetTrade()->CreateTradeRoute(pFromCity, pToCity, getDomainType(), eConnectionType);
 	if(bResult)
 	{
+		// Snowve: Auto-resend, set or cleared by each route sent: the latest send of a route decides
+		kOwner.GetTrade()->SetTradeRouteAutoResend(pFromCity, pToCity, getDomainType(), eConnectionType, bAutoResend);
 		kOwner.RecordTurnResetTradeRoute(GC.getGame().GetGameTrade()->m_iNextID - 1, *this);
 	}
 	else
