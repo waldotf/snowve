@@ -22,6 +22,7 @@ local BACKGROUNDS = {
 	"Snowve_Lobby_Port.dds",
 	"Snowve_Lobby_Railroad.dds",
 	"Snowve_Lobby_Tanks.dds",
+	"Snowve_Lobby_Taj.dds",
 };
 local BACKGROUND_SECONDS = 30;
 local FADE_SECONDS = 1.4;
