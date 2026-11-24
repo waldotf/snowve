@@ -44,19 +44,19 @@
 	</Row>
 	<!-- Renouncement (UI/ReligionOverview.lua, CvGameReligions::DoRenounceReligion) -->
 	<Row Tag="TXT_KEY_SNOWVE_RELIGION_RENOUNCED">
-		<Text>{1_CivName} {1: plural 1?has; 2?have;} renounced {@2_ReligionName}. It keeps spreading, with no founder.</Text>
+		<Text>{1_CivName} {1: plural 1?has; 2?have;} renounced {@2_ReligionName}. It keeps spreading, with no founder and no Holy City.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION">
 		<Text>Renounce Religion</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_HELP">
-		<Text>Give up your religion. It keeps spreading with its follower beliefs, but you lose its founder beliefs. You can then pick a pantheon again, which takes over all your cities, and found another religion if your team has any left.</Text>
+		<Text>Give up your religion. It keeps spreading with its follower beliefs, but you lose its founder beliefs and its Holy City. You can then pick a pantheon again, which takes over all your cities, and found another religion if your team has any left.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_TITLE">
 		<Text>Renouncement</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_CONFIRM">
-		<Text>Renounce {@1_ReligionName}?[NEWLINE][NEWLINE]You lose its founder beliefs and your pantheon. {@1_ReligionName} keeps spreading with its follower beliefs, and keeps your Reformation belief; you can never add another.[NEWLINE][NEWLINE]You can pick a new pantheon, which becomes the religion of all your cities at once. A new religion counts against your team's limit, and this one still does. This can't be undone, and Reset Turn is off for the rest of the turn.</Text>
+		<Text>Renounce {@1_ReligionName}?[NEWLINE][NEWLINE]You lose its founder beliefs, its Holy City and your pantheon. {@1_ReligionName} keeps spreading with its follower beliefs, and keeps your Reformation belief; you can never add another.[NEWLINE][NEWLINE]You can pick a new pantheon, which becomes the religion of all your cities at once. A new religion counts against your team's limit, and this one still does. This can't be undone, and Reset Turn is off for the rest of the turn.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_YES">
 		<Text>Renounce</Text>
@@ -66,6 +66,9 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RO_NO_FOUNDER">
 		<Text>No founder</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RO_NO_HOLY_CITY">
+		<Text>None</Text>
 	</Row>
 	<!-- CvDllNetMessageHandler::ResponseGiftUnit -11: the host loaded the game from a save (UI/MiniMapPanel.lua) -->
 	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD">

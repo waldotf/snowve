@@ -1973,6 +1973,9 @@ void CvGameReligions::DoRenounceReligion(PlayerTypes ePlayer)
 		{
 			szReligionName = it->GetName();
 			it->m_eFounder = NO_PLAYER;
+			// It has no Holy City any more (the city's own record goes below); every reader checks the plot
+			it->m_iHolyCityX = -1;
+			it->m_iHolyCityY = -1;
 			break;
 		}
 	}
@@ -1989,6 +1992,12 @@ void CvGameReligions::DoRenounceReligion(PlayerTypes ePlayer)
 
 	kPlayer.RecordTurnResetReligiousAction();	// Reset Turn can't undo it
 
+	// Piety's Reformation gave the founder's Holy City +2 Food as 2 BUILDING_DUMMY_FOOD (UI/prophetreplace.lua)
+	const PolicyTypes eReformation = (PolicyTypes)GC.getInfoTypeForString("POLICY_REFORMATION", true /*bHideAssert*/);
+	const BuildingTypes eDummyFood = (BuildingTypes)GC.getInfoTypeForString("BUILDING_DUMMY_FOOD", true /*bHideAssert*/);
+	const bool bReformationFood = eReformation != NO_POLICY && eDummyFood != NO_BUILDING && kPlayer.GetPlayerPolicies()->HasPolicy(eReformation);
+
+	// The Holy City stops being one, whoever owns it now.
 	// Yields from beliefs: every city following the religion, and ePlayer's cities following its old pantheon
 	for(int iPlayerLoop = 0; iPlayerLoop < MAX_CIV_PLAYERS; iPlayerLoop++)
 	{
@@ -2001,6 +2010,13 @@ void CvGameReligions::DoRenounceReligion(PlayerTypes ePlayer)
 		int iLoop;
 		for(CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
 		{
+			if(pLoopCity->GetCityReligions()->RemoveHolyCity(eReligion) && iPlayerLoop == ePlayer && bReformationFood
+				&& !pLoopCity->GetCityReligions()->IsHolyCityAnyReligion())
+			{
+				CvCityBuildings* pBuildings = pLoopCity->GetCityBuildings();
+				pBuildings->SetNumRealBuilding(eDummyFood, std::max(0, pBuildings->GetNumRealBuilding(eDummyFood) - 2));
+			}
+
 			const ReligionTypes eMajority = pLoopCity->GetCityReligions()->GetReligiousMajority();
 			if(eMajority == eReligion || (eMajority == RELIGION_PANTHEON && iPlayerLoop == ePlayer))
 			{
@@ -2473,7 +2489,8 @@ bool CvGameReligions::CheckSpawnGreatProphet(CvPlayer& kPlayer)
 	CvCity* pSpawnCity = NULL;
 	if(pReligion)
 	{
-		pSpawnCity = GC.getMap().plot(pReligion->m_iHolyCityX, pReligion->m_iHolyCityY)->getPlotCity();
+		CvPlot* pSpawnPlot = GC.getMap().plot(pReligion->m_iHolyCityX, pReligion->m_iHolyCityY);	// NULL once renounced
+		pSpawnCity = pSpawnPlot ? pSpawnPlot->getPlotCity() : NULL;
 	}
 
 	if(pSpawnCity != NULL && pSpawnCity->getOwner() == kPlayer.GetID())
@@ -3886,10 +3903,29 @@ void CvCityReligions::AdoptReligionFully(ReligionTypes eReligion)
 	m_pCity->UpdateReligion(eReligion);
 }
 
+/// snowve: the city stops being eReligion's Holy City, because its founder renounced it
+/// (CvGameReligions::DoRenounceReligion). Only the "founded here" flag goes: followers and pressure stay, and the
+/// Holy City pressure, the conversion rules and every IsHolyCity check treat it as any other city. True if it was.
+bool CvCityReligions::RemoveHolyCity(ReligionTypes eReligion)
+{
+	ReligionInCityList::iterator it;
+	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
+	{
+		if(it->m_eReligion == eReligion && it->m_bFoundedHere)
+		{
+			it->m_bFoundedHere = false;
+			return true;
+		}
+	}
+
+	return false;
+}
+
 /// snowve: the owner renounced its religion and picked a pantheon again (CvGameReligions::FoundPantheon): the
 /// pantheon becomes the city's only religion, as AdoptReligionFully does. Every other religion's followers and
-/// pressure go. A "founded here" record stays, at nothing, so a Holy City stays one; its pressure works again from
-/// the next spread, like every other religion's.
+/// pressure go. A "founded here" record of another religion stays, at nothing, so a Holy City stays one; its
+/// pressure works again from the next spread, like every other religion's. (The renounced religion's own record
+/// is already gone: RemoveHolyCity.)
 void CvCityReligions::AdoptPantheonFully()
 {
 	const ReligionTypes eOldMajority = GetReligiousMajority();

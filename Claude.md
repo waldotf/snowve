@@ -904,16 +904,20 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
   and `DoRenounceReligion` ignores the message. The Religion Overview's button (a copy of BNW's screen; EUI ships none) sends
   `Network.SendGiftUnit( -1, -12 )`; `CvGameReligions::DoRenounceReligion` runs on every client. It sets the
   religion's `m_eFounder` to `NO_PLAYER` (`m_eOriginalFounder` keeps the founder; `CvReligion` save version 5) and
-  erases the player's pantheon record. Founder-only effects stop by themselves (they go through
+  erases the player's pantheon record. The religion also loses its Holy City, whoever owns it:
+  `CvCityReligions::RemoveHolyCity` clears that city's `m_bFoundedHere` (followers and pressure stay), and the
+  religion's `m_iHolyCityX/Y` become -1, so `Game.GetHolyCityForReligion` returns nil (World Religions shows "None";
+  every DLL reader checks the plot for NULL, and new ones must too). If the founder still owns it and has Piety's
+  Reformation, the 2 `BUILDING_DUMMY_FOOD` that `UI/prophetreplace.lua` gave it are taken back. Founder-only effects stop by themselves (they go through
   `GetFounderBenefitsReligion` / founder checks); the places that did `GET_PLAYER(m_eFounder)` unguarded are guarded
   (conversion payouts, spread doubling tech, city-state friendship, Lua `Game.GetFounder`, which returns -1).
   **Code that reads a religion's founder must handle `NO_PLAYER`.** World Religions and Beliefs list renounced
   religions from `Game.GetReligionOriginalFounder`. Reset Turn is blocked for the rest of the turn.
 - The player's next pantheon (`FoundPantheon` with `HasRenouncedReligion`) runs `CvCityReligions::AdoptPantheonFully`
   in each of its cities: the pantheon gets the whole population at 1000 pressure per citizen, like
-  `AdoptReligionFully`, other religions are cleared, and `m_bFoundedHere` records stay at zero so Holy Cities stay
-  Holy Cities. Spread works as usual afterwards (a Holy City adds about 50 pressure a turn, so mostly Missionaries
-  and Prophets turn the cities back).
+  `AdoptReligionFully`, other religions are cleared, and other religions' `m_bFoundedHere` records stay at zero so
+  their Holy Cities stay Holy Cities. Spread works as usual afterwards (the renounced religion has no Holy City
+  pressure, so mostly Missionaries and Prophets turn the cities back).
 - `HasAddedReformationBelief` looks at every religion the player originally founded: one Reformation per player.
 
 ## High Contrast Civ Colors: a per-player display setting (UI/SnowveCivColors.lua, CvGame::SetHighContrastCivColors)

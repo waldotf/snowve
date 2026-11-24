@@ -3799,7 +3799,7 @@ void CvHomelandAI::ExecuteGeneralMoves()
 	if(pMyReligion)
 	{
 		pHolyCityPlot = GC.getMap().plot(pMyReligion->m_iHolyCityX, pMyReligion->m_iHolyCityY);
-		pHolyCity = pHolyCityPlot->getPlotCity();
+		pHolyCity = pHolyCityPlot ? pHolyCityPlot->getPlotCity() : NULL;	// no plot for a renounced religion
 		if(pHolyCity && (pHolyCity->getOwner() == m_pPlayer->GetID()))
 		{
 			bKeepHolyCityClear = true;
@@ -3994,7 +3994,7 @@ void CvHomelandAI::ExecuteAdmiralMoves()
 	if(pMyReligion)
 	{
 		pHolyCityPlot = GC.getMap().plot(pMyReligion->m_iHolyCityX, pMyReligion->m_iHolyCityY);
-		pHolyCity = pHolyCityPlot->getPlotCity();
+		pHolyCity = pHolyCityPlot ? pHolyCityPlot->getPlotCity() : NULL;	// no plot for a renounced religion
 		if(pHolyCity && pHolyCity->isCoastal() && pHolyCity->getOwner() == m_pPlayer->GetID())
 		{
 			bKeepHolyCityClear = true;

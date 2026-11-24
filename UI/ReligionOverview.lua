@@ -535,7 +535,9 @@ function RefreshWorldReligions()
 		if (iOriginalFounder >= 0 and Game.GetFounder(row.ID, -1) == -1) then
 			local holyCity = Game.GetHolyCityForReligion(row.ID, iOriginalFounder);
 			local holyCityName = "TXT_KEY_RO_WR_UNKNOWN_HOLY_CITY";
-			if (holyCity ~= nil and activeTeam:IsHasMet(holyCity:GetTeam())) then
+			if (holyCity == nil) then	-- renouncing takes the Holy City away
+				holyCityName = "TXT_KEY_SNOWVE_RO_NO_HOLY_CITY";
+			elseif (activeTeam:IsHasMet(holyCity:GetTeam())) then
 				holyCityName = holyCity:GetName();
 			end
 			table.insert(religions, {

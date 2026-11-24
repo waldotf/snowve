@@ -397,6 +397,7 @@ public:
 	void AddSpyPressure(ReligionTypes eReligion, int iBasePressure);
 	void AdoptReligionFully(ReligionTypes eReligion);
 	void AdoptPantheonFully();
+	bool RemoveHolyCity(ReligionTypes eReligion);
 	void RemoveFormerPantheon();
 	void RemoveOtherReligions(ReligionTypes eReligion, PlayerTypes eResponsiblePlayer);
 	void IncrementNumTradeRouteConnections(ReligionTypes eReligion, int iNum);
