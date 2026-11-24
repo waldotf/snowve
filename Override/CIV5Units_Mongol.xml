@@ -121100,7 +121100,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMTRAINEDUNITS"> 
 			<Text>
-				Units Trained
+				Military Units Trained
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUMLOSTUNITS"> 
@@ -121200,7 +121200,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNITHAMMERSSPENT">
 			<Text>
-				Production [ICON_PRODUCTION] Spent on Units
+				Production [ICON_PRODUCTION] Spent on Military Units
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNPAUSES">

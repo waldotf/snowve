@@ -126,6 +126,47 @@ static void SentryReportWonderBuilt(CvCity& kCity, CvBuildingEntry* pkBuildingIn
 }
 #endif	// SNOWVE_SENTRY_MONITORING
 
+//	--------------------------------------------------------------------------------
+/// Whether a unit counts in the Units graphs "Military Units Trained" (REPLAYDATASET_NUMTRAINEDUNITS) and "Production
+/// Spent on Military Units" (REPLAYDATASET_UNITHAMMERSSPENT): military units only. Civilian = a civilian default AI
+/// (settlers, workers, work boats, great people, religious, trade, archaeologist and spaceship units), which also
+/// catches the civilians that have a combat strength (Pioneer, Imprenditore, Nelayan, Mpiambina, Hetairoi), or no way
+/// to fight at all (the Trireme, Combat 0). Aircraft and missiles have only a ranged strength and nukes neither, so
+/// they are checked for here; the old test, CvUnit::IsCombatUnit (base Combat > 0), left them out of Units Trained.
+static bool IsMilitaryUnitForGraphs(UnitTypes eUnit)
+{
+	CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eUnit);
+	if(pkUnitInfo == NULL)
+		return false;
+
+	switch(pkUnitInfo->GetDefaultUnitAIType())
+	{
+	case UNITAI_SETTLE:
+	case UNITAI_WORKER:
+	case UNITAI_WORKER_SEA:
+	case UNITAI_ARTIST:
+	case UNITAI_SCIENTIST:
+	case UNITAI_GENERAL:
+	case UNITAI_MERCHANT:
+	case UNITAI_ENGINEER:
+	case UNITAI_SPACESHIP_PART:
+	case UNITAI_TREASURE:
+	case UNITAI_PROPHET:
+	case UNITAI_MISSIONARY:
+	case UNITAI_INQUISITOR:
+	case UNITAI_ADMIRAL:
+	case UNITAI_TRADE_UNIT:
+	case UNITAI_ARCHAEOLOGIST:
+	case UNITAI_WRITER:
+	case UNITAI_MUSICIAN:
+		return false;
+	default:
+		break;
+	}
+
+	return pkUnitInfo->GetCombat() > 0 || pkUnitInfo->GetRangedCombat() > 0 || pkUnitInfo->GetNukeDamageLevel() > 0;
+}
+
 namespace
 {
 // debugging
@@ -13955,7 +13996,10 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				{
 					kOwner.GetTreasury()->ChangeGoldTimes100(iProductionGold);
 				}
-				kOwner.ChangeUnitHammersSpent(iProductionNeeded / 100);
+				if(IsMilitaryUnitForGraphs(eTrainUnit))
+				{
+					kOwner.ChangeUnitHammersSpent(iProductionNeeded / 100);
+				}
 			}
 			else
 			{
@@ -14504,7 +14548,7 @@ int CvCity::CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType, bool bUseToSati
 		IncrementUnitStatCount(pUnit);
 	}
 #endif
-	if (pUnit->IsCombatUnit())
+	if (IsMilitaryUnitForGraphs(pUnit->getUnitType()))
 	{
 		thisPlayer.ChangeNumTrainedUnits(1);
 	}
@@ -15031,7 +15075,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 					LuaSupport::CallHook(pkScriptSystem, "CityTrained", args.get(), bScriptResult);
 				}
 
-				if (pUnit->IsCombatUnit())
+				if (IsMilitaryUnitForGraphs(pUnit->getUnitType()))
 				{
 					kPlayer.ChangeNumTrainedUnits(1);
 				}
@@ -15247,7 +15291,7 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 				GC.getGame().GetGameReligions()->LogReligionMessage(strLogMsg);
 			}
 
-			if (pUnit->IsCombatUnit())
+			if (IsMilitaryUnitForGraphs(pUnit->getUnitType()))
 			{
 				kPlayer.ChangeNumTrainedUnits(1);
 			}
