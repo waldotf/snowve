@@ -457,6 +457,12 @@ function OnRenounceReligionClicked()
 	end
 	local eReligion = Players[iPlayer]:GetReligionCreatedByPlayer();
 	Controls.RenounceConfirmText:LocalizeAndSetText("TXT_KEY_SNOWVE_RENOUNCE_RELIGION_CONFIRM", Game.GetReligionName(eReligion));
+	-- Fit the frame to the text: title and text from the top (text at 66, as in the XML), a gap, the buttons (32),
+	-- then the bottom margin. Labels report a few pixels less than they draw, hence the extra 8.
+	local iButtonsY = 66 + Controls.RenounceConfirmText:GetSizeY() + 8 + 28;
+	Controls.RenounceConfirmButtons:SetOffsetY(iButtonsY);
+	Controls.RenounceConfirmFrame:SetSizeY(iButtonsY + 32 + 36);
+	Controls.RenounceConfirmFrame:ReprocessAnchoring();
 	Controls.RenounceConfirm:SetHide(false);
 end
 Controls.RenounceReligionButton:RegisterCallback(Mouse.eLClick, OnRenounceReligionClicked);

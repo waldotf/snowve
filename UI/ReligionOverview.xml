@@ -322,10 +322,12 @@
 
   <!-- Snowve: Renouncement confirmation, over the whole screen -->
   <Box ID="RenounceConfirm" Size="F,F" Color="0,0,0,120" ConsumeMouse="1" Hidden="1">
-    <Grid Anchor="C,C" Size="560,300" Style="Grid9DetailSix140" Padding="30,30" ConsumeMouse="1">
+    <!-- Height set from the text in OnRenounceReligionClicked. No Padding: on a Grid it means auto-size around the
+         children, which ran while the text was still empty and left the text hanging out of the frame. -->
+    <Grid ID="RenounceConfirmFrame" Anchor="C,C" Size="560,300" Style="Grid9DetailSix140" ConsumeMouse="1">
       <Label Anchor="C,T" Offset="0,26" Font="TwCenMT24" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_TITLE" />
       <Label ID="RenounceConfirmText" Anchor="C,T" Offset="0,66" WrapWidth="480" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" />
-      <Stack Anchor="C,B" Offset="0,30" StackGrowth="Right" Padding="20">
+      <Stack ID="RenounceConfirmButtons" Anchor="C,T" Offset="0,240" StackGrowth="Right" Padding="20">
         <GridButton ID="RenounceYes" Anchor="C,T" Size="180,32" Style="SmallButton">
           <Label Anchor="C,C" String="TXT_KEY_SNOWVE_RENOUNCE_RELIGION_YES" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
         </GridButton>
