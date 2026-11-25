@@ -121292,6 +121292,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Extra Damage from Promotions
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDENAGEPOINTSLEFT">
+			<Text>
+				Points to Next Golden Age
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNEMPLOYEDCITIZENS">
 			<Text>
 				Unemployed Citizens

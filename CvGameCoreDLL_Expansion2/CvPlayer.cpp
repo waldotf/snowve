@@ -27780,6 +27780,9 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 
 		// 	Golden Age turns
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDENAGETURNS"), iGameTurn, getGoldenAgeTurns());
+		// 	Golden Age points still needed for the next one (after this turn's DoProcessGoldenAge; the meter doesn't fill
+		// 	during a golden age, so this stays put then)
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_GOLDENAGEPOINTSLEFT"), iGameTurn, std::max(0, GetGoldenAgeProgressThreshold() - GetGoldenAgeProgressMeter()));
 
 		// 	Population
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_POPULATION"), iGameTurn, getTotalPopulation());
