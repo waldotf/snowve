@@ -298,12 +298,12 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING_HOST">
 		<Text>
-			Reloading: waiting for the other players to leave...
+			Reloading: leaving to host the save...
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING">
 		<Text>
-			{1_Host} is reloading the game. Returning to the main menu...
+			{1_Host} is reloading the game. Returning to the main menu, then joining their lobby...
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_NOT_FOUND">

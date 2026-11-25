@@ -7,7 +7,7 @@
 -- handler returns true for every key, so they never reach anything below it.
 -- Also Reload from Autosave (SnowveReload_*, below): while a reload is pending on
 -- this machine, the browser looks for the host's "Snowve reload <token>" lobby,
--- refreshing every few seconds, and joins it.
+-- refreshing every few seconds, and joins it, not before a few seconds after it opened.
 -- Re-copy it if the base file changes.
 -------------------------------------------------
 include( "SupportFunctions" );
@@ -607,20 +607,33 @@ end
 -------------------------------------------------
 -------------------------------------------------
 -- Snowve: Reload from Autosave. g_iSnowveReloadToken is set while this browser is looking for the host's lobby.
-local SNOWVE_RELOAD_REFRESH_SECONDS = 5;
+-- The host leaves the game without waiting for anyone and hosts the save as soon as its main menu is up, so the lobby
+-- may still be starting when this browser opens: a match is joined only SNOWVE_RELOAD_JOIN_DELAY_SECONDS after that.
+local SNOWVE_RELOAD_REFRESH_SECONDS = 3;
+local SNOWVE_RELOAD_JOIN_DELAY_SECONDS = 10;
 local SNOWVE_RELOAD_SEARCH_SECONDS = 120;
 g_iSnowveReloadToken = nil;
 local g_fSnowveReloadSince = 0;
 local g_fSnowveReloadNextRefresh = 0;
+local g_iSnowveReloadFoundID = nil;	-- the lobby, found before the join delay was up
+
+local function SnowveReload_Join( iServerID )
+	g_iSnowveReloadToken = nil;
+	g_iSnowveReloadFoundID = nil;
+	SnowveReload_ClearPending();
+	ServerListingButtonClick( iServerID );
+end
 
 function SnowveReload_TryJoin( serverEntry )
 	if g_iSnowveReloadToken == nil or serverEntry == nil or serverEntry.serverID == nil then
 		return;
 	end
 	if serverEntry.serverName == SnowveReload_LobbyName( g_iSnowveReloadToken ) then
-		g_iSnowveReloadToken = nil;
-		SnowveReload_ClearPending();
-		ServerListingButtonClick( serverEntry.serverID );
+		if os.clock() - g_fSnowveReloadSince >= SNOWVE_RELOAD_JOIN_DELAY_SECONDS then
+			SnowveReload_Join( serverEntry.serverID );
+		else
+			g_iSnowveReloadFoundID = serverEntry.serverID;
+		end
 	end
 end
 
@@ -628,6 +641,7 @@ local function SnowveReload_StartSearch()
 	local tPending = SnowveReload_GetPending();
 	if tPending ~= nil and tPending.Role == SNOWVE_RELOAD_ROLE_JOIN and tPending.Token ~= nil then
 		g_iSnowveReloadToken = tPending.Token;
+		g_iSnowveReloadFoundID = nil;
 		g_fSnowveReloadSince = os.clock();
 		g_fSnowveReloadNextRefresh = os.clock() + SNOWVE_RELOAD_REFRESH_SECONDS;	-- ShowHideHandler starts one now
 	end
@@ -638,6 +652,12 @@ ContextPtr:SetUpdate( function()
 		return;
 	end
 	local fNow = os.clock();
+	if g_iSnowveReloadFoundID ~= nil then
+		if fNow - g_fSnowveReloadSince >= SNOWVE_RELOAD_JOIN_DELAY_SECONDS then
+			SnowveReload_Join( g_iSnowveReloadFoundID );
+		end
+		return;
+	end
 	if fNow - g_fSnowveReloadSince > SNOWVE_RELOAD_SEARCH_SECONDS then
 		g_iSnowveReloadToken = nil;
 		SnowveReload_ClearPending();
@@ -660,6 +680,7 @@ function ShowHideHandler( bIsHide, bIsInit )
 		-- Snowve: leaving the browser (Back, or joining a lobby) ends a reload search
 		if g_iSnowveReloadToken ~= nil then
 			g_iSnowveReloadToken = nil;
+			g_iSnowveReloadFoundID = nil;
 			SnowveReload_ClearPending();
 		end
 		
