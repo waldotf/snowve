@@ -35,7 +35,7 @@ The DLL is deterministic: every client runs the same code, so an unguarded repor
 player -- six copies of every event in a 3v3, including six copies of the ~450KB game-over attachment.
 Whole-game reports (game start, game over) are therefore gated on `SentryIsDesignatedReporter()` in
 `CvGame.cpp`, which is `gDLL->IsHost()` -- the host sends, and in single-player the one machine is the
-host. Religion and wonder events are gated on the acting player's own client
+host. Wonder events are gated on the acting player's own client
 (`getActivePlayer() == ePlayer`). The game-over guard sits *before* `createInfo()`, so the other five
 clients never build the payload at all.
 
@@ -109,13 +109,11 @@ debug ID.
   City states are skipped (`!isMinorCiv()`) -- they turned a 3v3 into ~40 tag rows. Sent to **Sentry
   Logs** (`CvSentry::CaptureLog`; Explore > Logs, body "Game started", roster in the `extra`
   attribute), not as an issue. See "Error quota" below.
-- **Religion** -- `CvGameReligions::FoundReligion` / `EnhanceReligion` / `AddReformationBelief`, each
-  reporting the religion's *complete* belief list (`BELIEF_*` type strings, not display names), the
-  founder (Steam name + civ) and the turn. Deliberately a full snapshot rather than a diff, so an
-  `enhanced` event still carries the pantheon and founder beliefs and each event stands alone. Tagged
-  `religion_event` (founded/enhanced/reformation), `religion`, `turn`, `team`. Multiplayer only. Note the
-  reformation hook sits *outside* the `NQ_ADD_REFORMATION_LUA_HOOK` block so it doesn't inherit that
-  flag's gating. Pantheons are NOT reported -- `PantheonFounded` has a hook in the same file if wanted.
+- **Religion** -- **removed** (after 9.3.0). Each religion founded, enhanced or reformed in a
+  multiplayer game was its own error event with the full belief list. They filled the issue list and
+  counted against the same error quota that, once used up, made Sentry drop crash reports (see
+  "Error quota"). `git log -S SentryReportReligionEvent` has the code if it is wanted back, as a
+  `CaptureLog` like game start.
 - **Wonders** -- **off for now**: the `SentryReportWonderBuilt` call in `CvCity::popOrder` is
   commented out; uncommented, it goes to Sentry Logs like game start. `CvCity::popOrder`'s
   `ORDER_CONSTRUCT` / `bFinish` branch, right after the `CityConstructed` hook. Reports the wonder (`BUILDING_*` type), builder (Steam name + civ), city and
