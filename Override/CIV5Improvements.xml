@@ -6617,6 +6617,7 @@
 		<Column name="PromptWhenComplete" type="boolean" default="0" />
 		<Column name="Coastal" type="boolean" default="0" />
 		<Column name="WaterAdjacencyMakesValid" type="boolean" default="0" />
+		<Column name="RequiresCoastOrRiver" type="boolean" default="0" />
 		<Column name="Water" type="boolean" default="0" />
 		<Column name="DestroyedWhenPillaged" type="boolean" default="0" />
 		<Column name="DisplacePillager" type="boolean" default="0" />
@@ -7818,7 +7819,8 @@
 			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
-			<RiverSideMakesValid>true</RiverSideMakesValid>
+			<RiverSideMakesValid>false</RiverSideMakesValid>
+			<RequiresCoastOrRiver>true</RequiresCoastOrRiver>
 			<NoFreshWater>false</NoFreshWater>
 			<RequiresFlatlands>false</RequiresFlatlands>
 			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater>

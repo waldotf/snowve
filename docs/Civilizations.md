@@ -2022,7 +2022,7 @@ Stronger Longswordsmen replacement. Does not require Iron. Begins with the Amphi
 ### Unique Improvement
 
 #### Moai
-Moai can only be built along rivers. Provides +1 Food at Civil Service and at Fertilizer. If built next to another Moai, it provides additional Culture. After the Flight technology is researched it also provides extra Gold.
+Moai can only be built on the coast or along a river. Provides +1 Food at Civil Service and at Fertilizer. If built next to another Moai, it provides additional Culture. After the Flight technology is researched it also provides extra Gold.
 
 ---
 
