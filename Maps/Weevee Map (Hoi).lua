@@ -12,7 +12,8 @@
 --	maps as 11.1.0 apart from coconut; its name, "script loaded" log lines,
 --	description and helpers' file names changed, and Snowve added coconut to
 --	the luxuries it places and the Min Unique Luxuries and Min Triplicate
---	Luxuries options (ApplyLuxMinimumOptions). It uses the shared
+--	Luxuries options (ApplyLuxMinimumOptions) and the Back Coast option
+--	(Bridgey: ResolveBridgeyLayout). It uses the shared
 --	Snowve*W.lua helpers plus SnowveWeeveeHoiW.lua: see README.md here.
 ------------------------------------------------------------------------------
 
@@ -110,6 +111,15 @@ local LUX_MIN_UNIQUE_FIRST = 10;
 local LUX_MIN_UNIQUE_LAST = 30;
 local LUX_MIN_TRIP_FIRST = 1;
 local LUX_MIN_TRIP_LAST = 10;
+-- Snowve: the Back Coast option (IsBridgeyBackCoast, ResolveBridgeyLayout).
+-- Position 1 Random (Edge or Bridgey, half and half), 2 Edge (the climate's
+-- own back coast), 3 Bridgey.
+local OPT_BACK_COAST = 4;
+local BACK_COAST_RANDOM = 1;
+local BACK_COAST_BRIDGEY = 3;
+-- Bridgey: a capital is at least this many tiles from the sea and its bridges.
+-- The sea doesn't count as salt water for START_MIN_SALT_WATER_DIST.
+local BRIDGEY_START_MIN_DIST = 2;
 function LuxMinimumOptionValues(first, last)
 	local values = {"Default"};
 	local n = first;
@@ -223,7 +233,7 @@ end
 function GetMapScriptInfo()
 	return {
 		Name = "Weevee Map (Hoi)",
-		Description = "Weevee rebuilt: two teams, west against east, on a mirrored map with a snow barrier in the middle. Pick a climate: Standard, Standard - Diagonal (the front runs diagonally), Murky, Oasis or Peaky. Capitals usually get 4 luxuries close to the city, and on Diagonal each side has at least two ways in through the snow. Made for 3v3 on Small.[NEWLINE][NEWLINE]Weevee 11.1.0 (github.com/brunotho/Weevee-v11.1.0-Map), based on Meota's Weevee v10.5.",
+		Description = "Weevee rebuilt: two teams, west against east, on a mirrored map with a snow barrier in the middle. Pick a climate: Standard, Standard - Diagonal (the front runs diagonally), Murky, Oasis or Peaky. Capitals usually get 4 luxuries close to the city, and on Diagonal each side has at least two ways in through the snow. Back Coast: Bridgey moves the coast off the map edge into an inland sea crossed by land bridges. Made for 3v3 on Small.[NEWLINE][NEWLINE]Weevee 11.1.0 (github.com/brunotho/Weevee-v11.1.0-Map), based on Meota's Weevee v10.5.",
 		IsAdvancedMap = false,
 		SupportsMultiplayer = true,
 		IconIndex = 18,
@@ -258,6 +268,14 @@ function GetMapScriptInfo()
 				Values = LuxMinimumOptionValues(LUX_MIN_TRIP_FIRST, LUX_MIN_TRIP_LAST),
 				DefaultValue = 1,
 				SortPriority = -97,
+			},
+			-- Snowve: OPT_BACK_COAST (IsBridgeyBackCoast)
+			{
+				Name = "Back Coast",
+				Description = "Edge: the coast along the map edge behind each side. Bridgey: no coast on the edge; an inland sea 2 tiles wide in the back half of each side, running straight north-south (each stretch 4-6 tiles long) or diagonally, with land on both sides, crossed by 2-3 land bridges 2-3 tiles wide. Capitals stay at least 2 tiles from the sea and bridges. Random picks one of the two. Standard, Standard - Diagonal and Murky only; the other climates keep their own coast.",
+				Values = {"Random", "Edge", "Bridgey"},
+				DefaultValue = 2,
+				SortPriority = -96,
 			},
 		},
 	}
@@ -1189,6 +1207,11 @@ function TongueIsBarrierPlot(x, y)
 end
 ------------------------------------------------------------------------------
 function PlotRejectsNaturalWonder(x, y)
+	-- Bridgey: none on or near the inland sea, where a mountain wonder could
+	-- close a bridge or the shaping around it could fill or cut the sea.
+	if BridgeyZoneWithin(x, y, 3) then
+		return true
+	end
 	if IsTiltedMirrorAxis() == false then
 		return false
 	end
@@ -2507,7 +2530,14 @@ function StartYAllowed(y, iH)
 end
 ------------------------------------------------------------------------------
 local START_MIN_SALT_WATER_DIST = 3;
-function SaltWaterWithin(x, y, maxD)
+-- Salt water within START_MIN_SALT_WATER_DIST of a start, or on Bridgey a tile
+-- of the inland sea or its bridges closer than BRIDGEY_START_MIN_DIST. The
+-- inland sea has only its own, shorter limit.
+function StartTooCloseToWater(x, y)
+	return SaltWaterWithin(x, y, START_MIN_SALT_WATER_DIST, true) or BridgeyZoneWithin(x, y, BRIDGEY_START_MIN_DIST - 1)
+end
+-- bSkipBridgey: the Bridgey sea doesn't count.
+function SaltWaterWithin(x, y, maxD, bSkipBridgey)
 	if x == nil or y == nil then
 		return false
 	end
@@ -2520,7 +2550,8 @@ function SaltWaterWithin(x, y, maxD)
 		while dx <= x + maxD do
 			if Map.PlotDistance(x, y, dx, dy) <= maxD then
 				local p = Map.GetPlot(dx, dy);
-				if p ~= nil and p:IsWater() and p:IsLake() == false then
+				if p ~= nil and p:IsWater() and p:IsLake() == false
+					and (bSkipBridgey ~= true or BridgeyZoneAt(dx, dy) == false) then
 					return true
 				end
 			end
@@ -2689,7 +2720,7 @@ function FindNearestStartOffEdge(sx, sy, others, minSep)
 					if ok and OasisStartOk(x, y) == false then
 						ok = false;
 					end
-					if ok and SaltWaterWithin(x, y, START_MIN_SALT_WATER_DIST) then
+					if ok and StartTooCloseToWater(x, y) then
 						ok = false;
 					end
 					if ok and CapitalDesertExcess(x, y) > 0 then
@@ -2905,7 +2936,7 @@ function ClampAspStartsOffEdges(asp)
 			if OasisStartOk(sx, sy) == false then
 				needMove = true;
 			end
-			if SaltWaterWithin(sx, sy, START_MIN_SALT_WATER_DIST) then
+			if StartTooCloseToWater(sx, sy) then
 				needMove = true;
 			end
 			if needMove then
@@ -2942,7 +2973,7 @@ function ClampPlayerStartsOffEdges()
 			local sx = plot:GetX();
 			local sy = plot:GetY();
 			if IsMirrorEastSubject(sx, sy) == false then
-				if StartYAllowed(sy, iH) == false or TongueStartTooClose(sx, sy) or OasisStartOk(sx, sy) == false or SaltWaterWithin(sx, sy, START_MIN_SALT_WATER_DIST) then
+				if StartYAllowed(sy, iH) == false or TongueStartTooClose(sx, sy) or OasisStartOk(sx, sy) == false or StartTooCloseToWater(sx, sy) then
 					local others = GatherMirrorAwareOthers(i);
 					local nx, ny = FindNearestStartOffEdge(sx, sy, others);
 					if nx ~= nil then
@@ -3266,6 +3297,7 @@ function ResetWeeveeGenState()
 	peaksJungleCutoffResolved = false;
 	peaksJungleLowY = 0;
 	peaksJungleHighY = 0;
+	ResetBridgeyLayout();
 end
 function ResetWeeveeMapAttempt()
 	local iW, iH = Map.GetGridSize();
@@ -5636,6 +5668,367 @@ function PlaceStandardEdgeSeas(plotTypes, iW, iH)
 	end
 	print("Standard edge seas:", seas);
 end
+------------------------------------------------------------------------------
+-- Snowve: Back Coast option, Bridgey. Each side's salt water moves off the map
+-- edge into an inland sea in the back half of the side: BRIDGEY_WEST_LAND
+-- columns of land on the map edge, then a sea BRIDGEY_SEA_W tiles wide crossed
+-- by 2-3 land bridges 2-3 rows thick, with land at the north and south ends.
+-- Half the maps run it straight north-south, 0-2 columns farther in, with each
+-- stretch of water 4-6 rows long (fewer bridges where that doesn't fit); half slant
+-- it north-east or south-east from its southern end, as far as it can while
+-- staying in the first half of the side's width (an exact hex diagonal, a
+-- column every 2 rows, would run past it, so on Small it moves a column every
+-- 3-4 rows).
+-- Each stretch of water between two bridges has at least BRIDGEY_MIN_STRETCH_ROWS
+-- rows, 6 tiles, so the game counts it as salt water and not a lake
+-- (LAKE_MAX_AREA_SIZE 5): 24-32 tiles per side on Small's 26 rows, scaled with
+-- the height. Standard, Standard - Diagonal and Murky only: the other climates
+-- build their own back coast and ignore it. Capitals stay at least
+-- BRIDGEY_START_MIN_DIST tiles from the sea and its bridges, instead of the 4
+-- from salt water elsewhere (StartTooCloseToWater), and natural wonders and
+-- interior lakes at least 4. Duel is too short for 2 bridges and gets 1.
+------------------------------------------------------------------------------
+local BRIDGEY_WEST_LAND = 3;
+local BRIDGEY_SEA_W = 2;
+local BRIDGEY_MIN_STRETCH_ROWS = 3;
+-- A straight sea's stretches: each this many rows long, at random.
+local BRIDGEY_STRAIGHT_STRETCH_ROWS = {4, 6};
+local bridgeyLayout = nil;
+local bridgeyResolved = false;
+local bridgeyOn = false;
+function ResetBridgeyLayout()
+	bridgeyLayout = nil;
+	bridgeyResolved = false;
+end
+------------------------------------------------------------------------------
+-- Bridgey picked, or rolled by Random (once per map, the first time this is
+-- asked: GetMapInitData), on a climate that takes it. Edge rolls nothing.
+function IsBridgeyBackCoast()
+	if bridgeyResolved then
+		return bridgeyOn
+	end
+	bridgeyResolved = true;
+	bridgeyOn = false;
+	local ops = Map.GetCustomOption(OPT_BACK_COAST);
+	if (ops == BACK_COAST_BRIDGEY or ops == BACK_COAST_RANDOM) and IsSnowNoWrap() then
+		local split = ResolveBarrierSplit();
+		if split == SPLIT_SNOW_V2 or split == SPLIT_TONGUE or split == SPLIT_WETLAND then
+			bridgeyOn = (ops == BACK_COAST_BRIDGEY or Map.Rand(2, "Back Coast Random") == 1);
+		end
+	end
+	print("Back Coast: Bridgey", bridgeyOn);
+	return bridgeyOn
+end
+------------------------------------------------------------------------------
+-- The west side's sea, rolled once per map attempt: rows[y] = {kind, lo, hi}
+-- for every row the sea spans ("sea": water from lo to hi; "bridge": land, lo
+-- to hi covering the water above and below), zone[y * iW + x] = 1 for a sea
+-- tile and 2 for a bridge tile, maxX the farthest sea column. The east side is
+-- the mirror (180 degrees, as every other plot).
+function ResolveBridgeyLayout()
+	if bridgeyLayout ~= nil then
+		return bridgeyLayout
+	end
+	local iW, iH = Map.GetGridSize();
+	local nBridges = 2 + Map.Rand(2, "Bridgey bridges");
+	-- Half the maps run straight north-south, half slant one way or the other.
+	local slanted = (Map.Rand(2, "Bridgey slanted") == 1);
+	local slantNE = slanted and (Map.Rand(2, "Bridgey slant") == 1);
+	local yMin = 1;
+	local yMax = iH - 2;
+	local rowsAvail = yMax - yMin + 1;
+	local water = math.floor((24 + Map.Rand(9, "Bridgey water")) * iH / 26 + 0.5);
+	local bridgeRows = {};
+	local b = 1;
+	while b <= nBridges do
+		bridgeRows[b] = 2 + Map.Rand(2, "Bridgey bridge rows");
+		b = b + 1;
+	end
+	local function sumOf(t)
+		local s = 0;
+		for _, v in ipairs(t) do
+			s = s + v;
+		end
+		return s
+	end
+	-- Too short for all of it: thin a 3-row bridge, then drop a bridge.
+	local minStretch = BRIDGEY_MIN_STRETCH_ROWS;
+	if slanted == false then
+		minStretch = BRIDGEY_STRAIGHT_STRETCH_ROWS[1];
+	end
+	while sumOf(bridgeRows) + (nBridges + 1) * minStretch > rowsAvail do
+		local thinned = false;
+		b = 1;
+		while b <= nBridges and thinned == false do
+			if bridgeRows[b] > 2 then
+				bridgeRows[b] = 2;
+				thinned = true;
+			end
+			b = b + 1;
+		end
+		if thinned == false then
+			if nBridges > 1 then
+				table.remove(bridgeRows);
+				nBridges = nBridges - 1;
+			else
+				break
+			end
+		end
+	end
+	local nStretches = nBridges + 1;
+	local stretchRows = {};
+	local s = 1;
+	local r = 1;
+	if slanted then
+		-- The water spread evenly over the stretches.
+		local stretchTotal = math.floor(water / BRIDGEY_SEA_W + 0.5);
+		stretchTotal = math.max(nStretches * BRIDGEY_MIN_STRETCH_ROWS, math.min(stretchTotal, rowsAvail - sumOf(bridgeRows)));
+		local extra = stretchTotal - nStretches * BRIDGEY_MIN_STRETCH_ROWS;
+		while s <= nStretches do
+			stretchRows[s] = BRIDGEY_MIN_STRETCH_ROWS + math.floor(extra / nStretches);
+			s = s + 1;
+		end
+		while r <= extra % nStretches do
+			s = 1 + Map.Rand(nStretches, "Bridgey stretch rows");
+			stretchRows[s] = stretchRows[s] + 1;
+			r = r + 1;
+		end
+	else
+		-- Straight: each stretch its own length, shortened from the longest
+		-- down if they don't all fit.
+		local lo, hi = BRIDGEY_STRAIGHT_STRETCH_ROWS[1], BRIDGEY_STRAIGHT_STRETCH_ROWS[2];
+		while s <= nStretches do
+			stretchRows[s] = lo + Map.Rand(hi - lo + 1, "Bridgey stretch length");
+			s = s + 1;
+		end
+		while sumOf(bridgeRows) + sumOf(stretchRows) > rowsAvail do
+			local longest = 1;
+			s = 2;
+			while s <= nStretches do
+				if stretchRows[s] > stretchRows[longest] then
+					longest = s;
+				end
+				s = s + 1;
+			end
+			if stretchRows[longest] <= lo then
+				break
+			end
+			stretchRows[longest] = stretchRows[longest] - 1;
+		end
+	end
+	local span = sumOf(stretchRows) + sumOf(bridgeRows);
+	local yFirst = yMin + Map.Rand(math.max(0, rowsAvail - span) + 1, "Bridgey sea y");
+	-- The first half of the side's width, at its narrowest row on Diagonal.
+	local sideW = math.floor(iW / 2);
+	if IsTiltedMirrorAxis() then
+		local yy = 0;
+		while yy < iH do
+			sideW = math.min(sideW, TiltedFoldMid(yy));
+			yy = yy + 1;
+		end
+	end
+	local eastLimit = math.floor(sideW / 2) - 1;
+	local room = math.max(0, eastLimit - (BRIDGEY_SEA_W - 1) - BRIDGEY_WEST_LAND);
+	local shift = 0;
+	local base = BRIDGEY_WEST_LAND;
+	if slanted then
+		shift = math.min(math.floor(span / 2), room);
+	else
+		-- Straight: 0-2 columns farther in, leaving capitals room in front of it.
+		base = BRIDGEY_WEST_LAND + Map.Rand(math.min(3, room + 1), "Bridgey sea x");
+	end
+	-- The sea's west shore in row y: base at one end, shift more at the other,
+	-- a column at a time (consecutive rows stay joined).
+	local function westShore(y)
+		if span <= 1 then
+			return base
+		end
+		local k = y - yFirst;
+		if slantNE == false then
+			k = (span - 1) - k;
+		end
+		return base + math.floor((shift * k * 2 + (span - 1)) / (2 * (span - 1)));
+	end
+	local L = {rows = {}, zone = {}, maxX = 0, yFirst = yFirst, nBridges = nBridges};
+	local y = yFirst;
+	s = 1;
+	while s <= nStretches do
+		r = 1;
+		while r <= stretchRows[s] do
+			local lo = westShore(y);
+			L.rows[y] = {kind = "sea", lo = lo, hi = lo + BRIDGEY_SEA_W - 1};
+			y = y + 1;
+			r = r + 1;
+		end
+		if s <= nBridges then
+			r = 1;
+			while r <= bridgeRows[s] do
+				L.rows[y] = {kind = "bridge"};
+				y = y + 1;
+				r = r + 1;
+			end
+		end
+		s = s + 1;
+	end
+	L.yLast = y - 1;
+	-- A bridge covers the water of the rows on either side of it.
+	y = L.yFirst;
+	while y <= L.yLast do
+		local row = L.rows[y];
+		if row.kind == "bridge" then
+			local above = y - 1;
+			while L.rows[above].kind ~= "sea" do
+				above = above - 1;
+			end
+			local below = y + 1;
+			while L.rows[below].kind ~= "sea" do
+				below = below + 1;
+			end
+			row.lo = math.min(L.rows[above].lo, L.rows[below].lo);
+			row.hi = math.max(L.rows[above].hi, L.rows[below].hi);
+		end
+		local x = row.lo;
+		while x <= row.hi do
+			if row.kind == "sea" then
+				L.zone[y * iW + x] = 1;
+			else
+				L.zone[y * iW + x] = 2;
+			end
+			x = x + 1;
+		end
+		if row.hi > L.maxX then
+			L.maxX = row.hi;
+		end
+		y = y + 1;
+	end
+	bridgeyLayout = L;
+	local slantName = "straight north-south";
+	if slanted and slantNE then
+		slantName = "slanting north-east " .. shift .. " columns";
+	elseif slanted then
+		slantName = "slanting south-east " .. shift .. " columns";
+	end
+	local line = "Bridgey: " .. nBridges .. " bridges (" .. table.concat(bridgeRows, ",") .. " rows), stretches " .. table.concat(stretchRows, ",") .. " rows, rows " .. L.yFirst .. "-" .. L.yLast .. ", " .. slantName .. ", columns " .. base .. "-" .. L.maxX;
+	print(line);
+	WeeveeDbgPersist(line);
+	return L
+end
+------------------------------------------------------------------------------
+-- (x, y) is a sea or bridge tile of either side.
+function BridgeyZoneAt(x, y)
+	if IsBridgeyBackCoast() == false then
+		return false
+	end
+	local L = ResolveBridgeyLayout();
+	local iW, iH = Map.GetGridSize();
+	return L.zone[y * iW + x] ~= nil or L.zone[(iH - 1 - y) * iW + (iW - 1 - x)] ~= nil
+end
+------------------------------------------------------------------------------
+-- A sea or bridge tile of either side within maxD of (x, y).
+function BridgeyZoneWithin(x, y, maxD)
+	if x == nil or y == nil or maxD < 0 or IsBridgeyBackCoast() == false then
+		return false
+	end
+	local L = ResolveBridgeyLayout();
+	local iW, iH = Map.GetGridSize();
+	local dy = y - maxD;
+	while dy <= y + maxD do
+		local dx = x - maxD;
+		while dx <= x + maxD do
+			if dx >= 0 and dx < iW and dy >= 0 and dy < iH and Map.PlotDistance(x, y, dx, dy) <= maxD then
+				if L.zone[dy * iW + dx] ~= nil or L.zone[(iH - 1 - dy) * iW + (iW - 1 - dx)] ~= nil then
+					return true
+				end
+			end
+			dx = dx + 1;
+		end
+		dy = dy + 1;
+	end
+	return false
+end
+------------------------------------------------------------------------------
+-- In place of the back coast (ShapeNoWrapBackstrip and the edge seas): any
+-- other water in the edge columns (the old ocean rim) or within 2 of the sea
+-- becomes land, then the sea is painted, mountains on and at the ends of the
+-- bridges become hills, and the tiles are copied to the east side.
+function PlaceBridgeySea(plotTypes, iW, iH)
+	local L = ResolveBridgeyLayout();
+	local lastX = L.maxX + 3;
+	local y = 0;
+	while y < iH do
+		local row = L.rows[y];
+		local x = 0;
+		while x <= lastX do
+			local i = y * iW + x + 1;
+			local z = L.zone[y * iW + x];
+			local near = (x <= BRIDGEY_WEST_LAND) or BridgeyZoneWithin(x, y, 2);
+			if z == 1 then
+				plotTypes[i] = PlotTypes.PLOT_OCEAN;
+			elseif near and plotTypes[i] == PlotTypes.PLOT_OCEAN then
+				plotTypes[i] = PlotTypes.PLOT_LAND;
+			end
+			if row ~= nil and row.kind == "bridge" and x >= row.lo - 1 and x <= row.hi + 1
+				and plotTypes[i] == PlotTypes.PLOT_MOUNTAIN then
+				plotTypes[i] = PlotTypes.PLOT_HILLS;
+			end
+			if near then
+				plotTypes[(iH - y - 1) * iW + (iW - x - 1) + 1] = plotTypes[i];
+			end
+			x = x + 1;
+		end
+		y = y + 1;
+	end
+end
+------------------------------------------------------------------------------
+-- Last check before the mirror: any mountain a later pass put on a bridge or at
+-- its ends becomes hills and ice on the sea melts; logs how much of the sea and
+-- the bridges is as laid out and whether any stretch became a lake.
+function CheckBridgeySea()
+	if IsBridgeyBackCoast() == false then
+		return
+	end
+	local L = ResolveBridgeyLayout();
+	local iW, iH = Map.GetGridSize();
+	local nSea, nSeaWet, nLake, nBridge, nBridgeDry, nFlattened, nMelted = 0, 0, 0, 0, 0, 0, 0;
+	local y = L.yFirst;
+	while y <= L.yLast do
+		local row = L.rows[y];
+		local x = row.lo - 1;
+		while x <= row.hi + 1 do
+			local plot = Map.GetPlot(x, y);
+			if plot ~= nil then
+				local z = L.zone[y * iW + x];
+				if row.kind == "bridge" and plot:GetPlotType() == PlotTypes.PLOT_MOUNTAIN then
+					plot:SetPlotType(PlotTypes.PLOT_HILLS, false, false);
+					nFlattened = nFlattened + 1;
+				end
+				if z == 1 then
+					nSea = nSea + 1;
+					if plot:IsWater() then
+						nSeaWet = nSeaWet + 1;
+						if plot:IsLake() then
+							nLake = nLake + 1;
+						end
+						if plot:GetFeatureType() == FeatureTypes.FEATURE_ICE then
+							plot:SetFeatureType(FeatureTypes.NO_FEATURE, -1);
+							nMelted = nMelted + 1;
+						end
+					end
+				elseif z == 2 then
+					nBridge = nBridge + 1;
+					if plot:IsWater() == false then
+						nBridgeDry = nBridgeDry + 1;
+					end
+				end
+			end
+			x = x + 1;
+		end
+		y = y + 1;
+	end
+	local line = "Bridgey check: sea " .. nSeaWet .. "/" .. nSea .. " water (" .. nLake .. " lake), bridges " .. nBridgeDry .. "/" .. nBridge .. " land, mountains flattened " .. nFlattened .. ", ice melted " .. nMelted;
+	print(line);
+	WeeveeDbgPersist(line);
+end
 -------------------------------------------------------------------------------
 function FrostyInjectSnowForestResourceLists(self)
 	local iW, iH = Map.GetGridSize();
@@ -7702,6 +8095,9 @@ function MultilayeredFractal:GeneratePlotsByRegion()
 
 		-- Interior lakes. At least 3 columns from both snow seams.
 		local minX, maxX = GetSnowWrapWaterBounds(iW);
+		if IsBridgeyBackCoast() then
+			ResolveBridgeyLayout();	-- rolled before the lakes, so they can keep clear of it
+		end
 		local function hexNeighbors(x, y)
 			if y % 2 == 0 then
 				return {{0, 1}, {1, 0}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
@@ -7712,6 +8108,10 @@ function MultilayeredFractal:GeneratePlotsByRegion()
 		local maxY = iH - 4;
 		local function inLakeRect(x, y)
 			if x < minX or x > maxX or y < minY or y > maxY then
+				return false
+			end
+			-- 4 from the Bridgey sea (PlaceBridgeySea makes land up to 2 from it)
+			if BridgeyZoneWithin(x, y, 3) then
 				return false
 			end
 			if IsTiltedMirrorAxis() and WaterAllowedAtXY(x, y) == false then
@@ -7860,13 +8260,19 @@ function MultilayeredFractal:GeneratePlotsByRegion()
 			FillOasisWestNoOcean(self.wholeworldPlotTypes, iW, iH);
 		elseif IsBramble() then
 			PlaceDiagonalBackWater(self.wholeworldPlotTypes, iW, iH);
+		elseif IsBridgeyBackCoast() then
+			PlaceBridgeySea(self.wholeworldPlotTypes, iW, iH);
 		else
 			ShapeNoWrapBackstrip(self.wholeworldPlotTypes, iW, iH);
 			PlaceBackBayIsland(self.wholeworldPlotTypes, iW, iH);
 		end
 	end
-	PlaceStandardEdgeSeas(self.wholeworldPlotTypes, iW, iH);
-	ConnectInlandSeasToWest(self.wholeworldPlotTypes, iW, iH);
+	-- Bridgey's sea is the side's salt water: no edge seas, and nothing on the
+	-- edge for an inland sea to connect to.
+	if IsBridgeyBackCoast() == false then
+		PlaceStandardEdgeSeas(self.wholeworldPlotTypes, iW, iH);
+		ConnectInlandSeasToWest(self.wholeworldPlotTypes, iW, iH);
+	end
 	if backTectonic ~= nil then
 		RestoreBackTectonicHills(self.wholeworldPlotTypes, backTectonic, iW, iH);
 	end
@@ -22528,6 +22934,7 @@ function StartPlotSystem()
 	WeeveeDbgCall("LogOasisLoneLuxuries", LogOasisLoneLuxuries);
 	WeeveeDbgCall("CheckCapitalDesert", CheckCapitalDesert);
 	WeeveeDbgCall("LogMountainRoll", LogMountainRoll);
+	WeeveeDbgCall("CheckBridgeySea", CheckBridgeySea);
 	WeeveeDbgCall("LogRegionalLuxuryCounts-preMirror", function() LogRegionalLuxuryCounts(start_plot_database, "pre-mirror-final") end);
 	WeeveeDbg("before mirror");
 	if DEF_MIRRORED == 1 then
