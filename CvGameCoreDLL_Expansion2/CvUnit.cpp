@@ -5957,6 +5957,13 @@ bool CvUnit::canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const
 
 			return false;
 		}
+
+		// Snowve: a civilian dropped by the trait can only land on coast (Tonga), so with none in range
+		// the Paradrop button is greyed out rather than leading to a target screen with nothing to pick
+		if(IsTraitCivilianParadrop() && !HasParadropTarget(pPlot))
+		{
+			return false;
+		}
 	}
 
 	return true;
@@ -5972,11 +5979,46 @@ bool CvUnit::canParadropAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
-	CvPlot* pTargetPlot = GC.getMap().plot(iX, iY);
+	return IsParadropTarget(pPlot, GC.getMap().plot(iX, iY));
+}
+
+
+//	--------------------------------------------------------------------------------
+/// Is there any tile this unit could drop onto from pPlot? Asks IsParadropTarget of every tile in range.
+bool CvUnit::HasParadropTarget(const CvPlot* pPlot) const
+{
+	VALIDATE_OBJECT
+	if(pPlot == NULL)
+	{
+		return false;
+	}
+	const int iRange = getDropRange();
+	for(int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for(int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			const CvPlot* pTargetPlot = plotXYWithRangeCheck(pPlot->getX(), pPlot->getY(), iDX, iDY, iRange);
+			if(pTargetPlot != NULL && IsParadropTarget(pPlot, pTargetPlot))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+
+//	--------------------------------------------------------------------------------
+/// The target half of canParadropAt: can this unit, standing on pPlot, land on pTargetPlot?
+bool CvUnit::IsParadropTarget(const CvPlot* pPlot, const CvPlot* pTargetPlot) const
+{
+	VALIDATE_OBJECT
 	if(NULL == pTargetPlot || pTargetPlot == pPlot)
 	{
 		return false;
 	}
+	const int iX = pTargetPlot->getX();
+	const int iY = pTargetPlot->getY();
 
 	if(!pTargetPlot->isVisible(getTeam()))
 	{
