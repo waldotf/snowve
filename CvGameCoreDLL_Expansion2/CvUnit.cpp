@@ -20448,7 +20448,8 @@ void CvUnit::SetActivityType(ActivityTypes eNewValue)
 
 		auto_ptr<ICvPlot1> pDllSelectionPlot(DLLUI->getSelectionPlot());
 		int iSelectionPlotIndex = (pDllSelectionPlot.get() != NULL)? pDllSelectionPlot->GetPlotIndex() : -1;
-		if(pPlot->GetPlotIndex() == iSelectionPlotIndex)
+		// Snowve: a unit off the map has no plot (SNOWVE-J5, a read of 0x4 here)
+		if(pPlot != NULL && pPlot->GetPlotIndex() == iSelectionPlotIndex)
 		{
 			DLLUI->setDirty(PlotListButtons_DIRTY_BIT, true);
 			DLLUI->setDirty(SelectionButtons_DIRTY_BIT, true);
