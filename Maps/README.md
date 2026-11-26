@@ -70,7 +70,9 @@ Snowve options, Min Unique Luxuries and Min Triplicate Luxuries
 (`ApplyLuxMinimumOptions`): each replaces that luxury tier's target (the number
 of luxury types each side has at least 1, or at least 3, copies of) with the
 chosen number. On Default they change nothing, and the target rolls always run,
-so the map's other random choices don't depend on them.
+so the map's other random choices don't depend on them. Hoi also never leaves
+another player's regional luxury in a capital (`CapCapitalLuxuries`): it moves
+toward its owner, and the capital's second luxury is filled from non-regionals.
 
 Not carried over: v10.5's and 11.1.0's non-W8 `AssignStartingPlotsW` and
 `MapGeneratorW` (no map included them).

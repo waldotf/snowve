@@ -10124,10 +10124,13 @@ end
 -- all climates; CAPITAL_LUX_SHORT_CHANCE percent of capitals get one fewer. Corrects the sum of many passes that each add luxuries on their
 -- own (stock placement, start floor, quota padding, regional forcing), so it
 -- runs after the last of them. Excess moves out rather than disappearing, so
--- the quota tiers keep their counts. What moves first: non-regional luxuries,
--- then other players' regionals, and only if still over, the player's own
--- regionals beyond the 3 that belong here. A regional stays within
--- CAPITAL_REGIONAL_RADIUS of its owner's capital, so its region keeps its count.
+-- the quota tiers keep their counts. Other players' regionals always move out,
+-- over the limit or not, so a capital's second luxury is never someone else's
+-- regional (ShapeCapitalLuxuries fills the gap from non-regionals); one with no
+-- legal tile near its owner is removed. Then, if still over: non-regional
+-- luxuries, and only if still over, the player's own regionals beyond the 3
+-- that belong here. A regional stays within CAPITAL_REGIONAL_RADIUS of its
+-- owner's capital, so its region keeps its count.
 local CAPITAL_LUX_MAX = 4;
 local CAPITAL_LUX_SHORT_CHANCE = 15;
 local CAPITAL_RADIUS = 3;
@@ -10211,7 +10214,7 @@ function CapCapitalLuxuries(asp)
 	local function inAnyCapital(x, y)
 		return InAnyCapital(allCapitals, x, y);
 	end
-	local nMoved, nRemoved, nOver = 0, 0, 0;
+	local nMoved, nRemoved, nOver, nForeign = 0, 0, 0, 0;
 	for _, cap in ipairs(westCapitals) do
 		local sx, sy = cap.plot:GetX(), cap.plot:GetY();
 		local others, foreign, own = {}, {}, {};
@@ -10241,41 +10244,56 @@ function CapCapitalLuxuries(asp)
 		asp.capitalLuxLimit = asp.capitalLuxLimit or {};
 		asp.capitalLuxLimit[cap.plot] = limit;
 		local excess = total - limit;
+		-- Farthest from the capital first, so the luxuries that stay sit close.
+		local function farthestFirst(list)
+			local copy = GetShuffledCopyOfTable(list);
+			table.sort(copy, function(a, b)
+				return Map.PlotDistance(sx, sy, a:GetX(), a:GetY()) > Map.PlotDistance(sx, sy, b:GetX(), b:GetY());
+			end);
+			return copy
+		end
+		-- Moves plot's luxury out of the capital; a regional only to tiles no
+		-- farther from its owner's capital than it is now. bForce: a regional
+		-- that finds no tile is searched for farther out, then removed.
+		local function moveOut(plot, bForce)
+			local owner = ownerOf[plot:GetResourceType(-1)];
+			local maxOwnerDist = CAPITAL_REGIONAL_RADIUS;
+			if owner ~= nil then
+				maxOwnerDist = math.max(maxOwnerDist, Map.PlotDistance(plot:GetX(), plot:GetY(), owner:GetX(), owner:GetY()));
+			end
+			local function banned(x, y)
+				return inAnyCapital(x, y)
+					or MirrorOwnsPlot(x, y, mirrored, iW) == false
+					or IsRiverBarrierColumn(x, y)
+					or (owner ~= nil and Map.PlotDistance(x, y, owner:GetX(), owner:GetY()) > maxOwnerDist);
+			end
+			if TryRelocateLuxury(plot, banned, CAPITAL_RADIUS * 2 + 2)
+				or (bForce and TryRelocateLuxury(plot, banned, CAPITAL_RADIUS * 4)) then
+				nMoved = nMoved + 1;
+				return true
+			end
+			if owner == nil or bForce then
+				print("Capital luxury cap: removed", plot:GetResourceType(-1), "at", plot:GetX(), plot:GetY());
+				plot:SetResourceType(-1);
+				nRemoved = nRemoved + 1;
+				return true
+			end
+			return false
+		end
+		for _, plot in ipairs(farthestFirst(foreign)) do
+			if moveOut(plot, true) then
+				nForeign = nForeign + 1;
+				excess = excess - 1;
+			end
+		end
 		if excess > 0 then
 			local queue = {};
-			-- Farthest from the capital first, so the luxuries that stay sit close.
-			local function farthestFirst(list)
-				local copy = GetShuffledCopyOfTable(list);
-				table.sort(copy, function(a, b)
-					return Map.PlotDistance(sx, sy, a:GetX(), a:GetY()) > Map.PlotDistance(sx, sy, b:GetX(), b:GetY());
-				end);
-				return copy
-			end
 			for _, plot in ipairs(farthestFirst(others)) do table.insert(queue, plot); end
-			for _, plot in ipairs(farthestFirst(foreign)) do table.insert(queue, plot); end
 			own = farthestFirst(own);
 			for i = 1, #own - CAPITAL_REGIONAL_IN_RING do table.insert(queue, own[i]); end
 			for _, plot in ipairs(queue) do
-				if excess > 0 then
-					local owner = ownerOf[plot:GetResourceType(-1)];
-					local maxOwnerDist = CAPITAL_REGIONAL_RADIUS;
-					if owner ~= nil then
-						maxOwnerDist = math.max(maxOwnerDist, Map.PlotDistance(plot:GetX(), plot:GetY(), owner:GetX(), owner:GetY()));
-					end
-					local function banned(x, y)
-						return inAnyCapital(x, y)
-							or MirrorOwnsPlot(x, y, mirrored, iW) == false
-							or IsRiverBarrierColumn(x, y)
-							or (owner ~= nil and Map.PlotDistance(x, y, owner:GetX(), owner:GetY()) > maxOwnerDist);
-					end
-					if TryRelocateLuxury(plot, banned, CAPITAL_RADIUS * 2 + 2) then
-						nMoved = nMoved + 1;
-						excess = excess - 1;
-					elseif owner == nil then
-						plot:SetResourceType(-1);
-						nRemoved = nRemoved + 1;
-						excess = excess - 1;
-					end
+				if excess > 0 and moveOut(plot, false) then
+					excess = excess - 1;
 				end
 			end
 			if excess > 0 then
@@ -10283,7 +10301,7 @@ function CapCapitalLuxuries(asp)
 			end
 		end
 	end
-	print("Capital luxury cap: moved", nMoved, "removed", nRemoved, "capitals still over", nOver);
+	print("Capital luxury cap: moved", nMoved, "removed", nRemoved, "other players' regionals moved out", nForeign, "capitals still over", nOver);
 end
 ------------------------------------------------------------------------------
 -- Brings capitals up to CAPITAL_LUX_MAX luxuries and pulls them closer in, as 10.5
