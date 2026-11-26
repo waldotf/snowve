@@ -74,7 +74,7 @@ so the map's other random choices don't depend on them. Hoi also never leaves
 another player's regional luxury in a capital (`CapCapitalLuxuries`): it moves
 toward its owner, and the capital's second luxury is filled from non-regionals.
 
-Hoi's Back Coast option (`OPT_BACK_COAST`: Random, Edge by default, Bridgey;
+Hoi's Back Coast option (`OPT_BACK_COAST`: Random by default, Edge, Bridgey;
 Random is half and half, rolled once per map) has a second layout, Bridgey
 (`ResolveBridgeyLayout`, `PlaceBridgeySea`): no coast on the map edge; 3 columns
 of land, then an inland sea 2 tiles wide in the first half of the side's width,
@@ -85,7 +85,7 @@ that half allows (on Small a column every 3-4 rows). Every stretch of water betw
 water and not a lake. Capitals stay at least 2 tiles from the sea and bridges
 (`StartTooCloseToWater`; the 4 from other salt water doesn't apply to it), and
 natural wonders and interior lakes stay 4 away. Same canvas size as Edge.
-Standard, Standard - Diagonal and Murky only; with Edge the map is unchanged.
+Standard, Standard - Diagonal and Murky only; with Edge the map is as before.
 `Lua.log` has a "Bridgey:" line with the layout and a "Bridgey check:" line
 with what survived the later passes.
 

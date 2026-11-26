@@ -112,8 +112,8 @@ local LUX_MIN_UNIQUE_LAST = 30;
 local LUX_MIN_TRIP_FIRST = 1;
 local LUX_MIN_TRIP_LAST = 10;
 -- Snowve: the Back Coast option (IsBridgeyBackCoast, ResolveBridgeyLayout).
--- Position 1 Random (Edge or Bridgey, half and half), 2 Edge (the climate's
--- own back coast), 3 Bridgey.
+-- Position 1 Random (Edge or Bridgey, half and half; the default), 2 Edge (the
+-- climate's own back coast), 3 Bridgey.
 local OPT_BACK_COAST = 4;
 local BACK_COAST_RANDOM = 1;
 local BACK_COAST_BRIDGEY = 3;
@@ -274,7 +274,7 @@ function GetMapScriptInfo()
 				Name = "Back Coast",
 				Description = "Edge: the coast along the map edge behind each side. Bridgey: no coast on the edge; an inland sea 2 tiles wide in the back half of each side, running straight north-south (each stretch 4-6 tiles long) or diagonally, with land on both sides, crossed by 2-3 land bridges 2-3 tiles wide. Capitals stay at least 2 tiles from the sea and bridges. Random picks one of the two. Standard, Standard - Diagonal and Murky only; the other climates keep their own coast.",
 				Values = {"Random", "Edge", "Bridgey"},
-				DefaultValue = 2,
+				DefaultValue = 1,
 				SortPriority = -96,
 			},
 		},
