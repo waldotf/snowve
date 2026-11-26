@@ -2405,7 +2405,10 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 			break;
 
 		case COMMAND_DELETE:
+			// Snowve: Reset Turn rebuilds the unit and takes the scrap gold back (CvTurnReset.cpp)
+			GET_PLAYER(getOwner()).BeginTurnResetScrap(*this);
 			scrap();
+			CvPlayer::EndTurnResetScrap();
 			bCycle = true;
 			break;
 

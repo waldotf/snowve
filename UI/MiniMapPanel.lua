@@ -751,7 +751,7 @@ Controls.RightCurtainBlock:SetHide( not IsNotificationClickGuardEnabled() );
 -- (Player:GetTurnResetFingerprint()), a request every other player's client confirms before the requester's client
 -- sends the go-ahead (CvTurnReset.cpp; UI/SnowveTurnResetLock.lua locks every screen meanwhile). Then
 -- CvPlayer::DoTurnReset on every client: units back where they started the turn,
--- cities founded this turn back to settlers, tile work and chops undone, deals
+-- units deleted this turn rebuilt, cities founded this turn back to settlers, tile work and chops undone, deals
 -- made this turn broken. Player:GetTurnResetBlocker() says why it can't be used
 -- now; the DLL checks it again when the message arrives. Hidden for observers,
 -- in games where the lobby turned the Reset Turn option off, and for good once
@@ -768,6 +768,7 @@ local TURN_RESET_REASONS = {	-- CvPlayer::TurnResetBlocker
 	[10] = "TXT_KEY_SNOWVE_TURN_RESET_RELIGION",
 	[11] = "TXT_KEY_SNOWVE_TURN_RESET_BARBARIANS",
 	[12] = "TXT_KEY_SNOWVE_TURN_RESET_TECH",
+	[13] = "TXT_KEY_SNOWVE_TURN_RESET_GOLD_SPENT",
 	[-2] = "TXT_KEY_SNOWVE_TURN_RESET_TIME_LOW",	-- not a DLL blocker: IsTurnResetTimeLow below
 };
 local g_iTurnResetBlocker = nil;

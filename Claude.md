@@ -559,8 +559,8 @@ target; marks hidden with the Player Indicators eye count too). The question say
 ## Reset Turn button (CvTurnReset.cpp, UI/MiniMapPanel.lua)
 
 The top button of the minimap column undoes the player's turn: units back where they started it (tile, moves,
-embarked state, orders cleared), cities founded this turn destroyed and their settler rebuilt, tile work and chops
-taken back, deals made this turn broken on both sides. Never while at war with a civ or city-state (barbarians
+embarked state, orders cleared), units deleted this turn rebuilt, cities founded this turn destroyed and their
+settler rebuilt, tile work and chops taken back, deals made this turn broken on both sides. Never while at war with a civ or city-state (barbarians
 don't count), whatever the lobby set; otherwise as often as the player likes, up to a turn the host picks.
 
 - **Lobby option:** "Reset Turn until turn [50]", a checkbox with a number box beside Hide Enemy Scores, built the
@@ -601,6 +601,17 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   `CvGameTrade::EmptyTradeRoute` first (a route can start in a city founded this turn) and rebuilds the unit unsent.
   Route yields and city-state route quests only happen in turn processing, so nothing else needs undoing. Moving a
   trade unit to a new home city (`changeTradeUnitHomeCity`, a `setXY` teleport) records its start of turn too.
+- **Units deleted** (`COMMAND_DELETE` in `CvUnit::doCommand` -> `BeginTurnResetScrap`, `scrap()`,
+  `EndTurnResetScrap`): recorded as used up and rebuilt where they started the turn, like a founding settler. Only the
+  player's own Delete command: `scrap()` itself is also the AI's and the bankruptcy disband's. A religious unit keeps
+  its religion, strength and spreads left (`iReligion`/`iReligiousStrength`/`iSpreadsLeft`, saved from CvPlayer
+  version 24: `initUnit` would give it the religion of the city it stands in). Cargo that dies with its transport is
+  rebuilt too, on the transport's start tile after it, so it loads again. A Great Person deleted doesn't count as used
+  up (`s_iTurnResetScrapDepth` skips `RecordTurnResetUnitKilled`). A unit the founding of a city created this turn
+  (Honor's Great General) isn't rebuilt, since the reset removes it anyway. The scrap gold (own land only) goes into
+  `m_iTurnResetGold` as a negative amount and is taken back; if that would leave the player in debt, because the
+  gold went on something the reset keeps (a purchase in an older city, an upgrade), the reset is refused
+  (`TURN_RESET_GOLD_SPENT`).
 - **Deals** (`CvGameDeals::DoCancelTurnResetDeals`): every deal the player made this game turn, either side.
   Lasting items end as on cancellation; lump-sum gold, the deal's gold costs, embassies and friendship are
   handed back. A deal with a city, peace, third-party war/peace or votes blocks the reset (`TURN_RESET_DEAL_LOCKED`).
@@ -641,7 +652,7 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   turn is already active with the new turn number, and players are activated one by one (a teammate's research
   would otherwise block a player already active).
 - **Refused** for the rest of the turn once a Great Person is used up (planted, bulbed, trade mission, golden age,
-  religion, gifted or deleted): `CvUnit::kill` -> `RecordTurnResetUnitKilled` sets `m_bTurnResetGreatPersonUsed`
+  religion or gifted; not deleted, see above): `CvUnit::kill` -> `RecordTurnResetUnitKilled` sets `m_bTurnResetGreatPersonUsed`
   (`TURN_RESET_GREAT_PERSON`, saved with the player). A Prophet spreading with charges left isn't used up.
 - Network, confirmed before applying: `Network.SendGiftUnit( -1, -1000 - Player:GetTurnResetFingerprint() )` (codes
   from `CvPlayer::TURN_RESET_MESSAGE_BASE` down) is only a request. The fingerprint hashes whether the reset is

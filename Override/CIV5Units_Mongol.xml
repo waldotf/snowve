@@ -81,7 +81,7 @@
 		<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] reset their turn ({2_Num} this game).</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TT">
-		<Text>[COLOR_YELLOW]Reset Turn[ENDCOLOR][NEWLINE]Undo this turn: units return to their starting tiles, and founded cities, tile work, tile purchases, trade routes and deals are undone. Unavailable after using a Great Person, spreading a religion or gaining a technology, while at war, and after turn {1_Turn}.</Text>
+		<Text>[COLOR_YELLOW]Reset Turn[ENDCOLOR][NEWLINE]Undo this turn: units return to their starting tiles, deleted units come back, and founded cities, tile work, tile purchases, trade routes and deals are undone. Unavailable after using a Great Person, spreading a religion or gaining a technology, while at war, and after turn {1_Turn}.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_AT_WAR">
 		<Text>[COLOR_NEGATIVE_TEXT]Not available while at war.[ENDCOLOR]</Text>
@@ -124,6 +124,9 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_DEAL_LOCKED">
 		<Text>[COLOR_NEGATIVE_TEXT]A deal this turn traded a city, made peace or war, or included votes.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_GOLD_SPENT">
+		<Text>[COLOR_NEGATIVE_TEXT]You spent the [ICON_GOLD] Gold from deleting a unit: undoing would leave you in debt.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TURN_TIMER_SPEED_HOST_TT"> 
 		<Text>

@@ -72,8 +72,10 @@
 //	 * Religion Production with every modifier (m_iReligionProductionModified*), appended at the end.
 // Version 23
 //	 * Promotion Damage graph counter (m_iPromotionDamageDealt), appended at the end.
+// Version 24
+//	 * Turn reset: religion data of units used up this turn (CvPlayer::WriteTurnResetUnitReligions), appended at the end.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 23;
+const int g_CurrentCvPlayerVersion = 24;
 
 
 // Fighting Ability: what a city conquest counts as a kill for the conqueror and a loss for the old owner, in units
@@ -25204,6 +25206,11 @@ void CvPlayer::Read(FDataStream& kStream)
 	{
 		m_iPromotionDamageDealt = 0;
 	}
+
+	if(uiVersion >= 24)
+	{
+		ReadTurnResetUnitReligions(kStream);
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -25709,6 +25716,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iReligionProductionModifiedLastTurnTimes100;
 	kStream << m_iReligionProductionModifiedDiscountedTimes100;
 	kStream << m_iPromotionDamageDealt;
+	WriteTurnResetUnitReligions(kStream);
 }
 
 //	--------------------------------------------------------------------------------
