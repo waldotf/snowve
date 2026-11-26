@@ -19196,6 +19196,11 @@ bool CvUnit::isPromotionValid(PromotionTypes ePromotion) const
 	if(IsHoveringUnit() && promotionInfo->IsAllowsEmbarkation())
 		return false;
 
+	// Snowve: units that fly over the tile (DOMAIN_HOVER in their Units row: the Airship, helicopters)
+	// can't take promotions that add Sight, the Airship's Scouting I and II as a Recon unit
+	if(getUnitInfo().GetDomainType() == DOMAIN_HOVER && promotionInfo->GetVisibilityChange() > 0)
+		return false;
+
 	return true;
 }
 
