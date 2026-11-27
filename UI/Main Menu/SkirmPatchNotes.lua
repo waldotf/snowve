@@ -1,5 +1,5 @@
 g_PatchNotes = {
- ID = "8.5.3-B4.2.1", ModVersion = "Malros Mod 8.5.3-B4.2.1",
+ ID = "8.5.3-B4.3", ModVersion = "Malros Mod 8.5.3-B4.3",
  Subtitle = "Skirmish lobby defaults, free civ pick, drafter era balance, religion and War Heroes balance",
  Sections = {
   { Header = "Lobby", Entries = {
