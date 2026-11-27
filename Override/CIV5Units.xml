@@ -45566,7 +45566,7 @@
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_OPERA_HOUSE</BuildingClass> 
 			<ArtDefineTag>OPERA_HOUSE</ArtDefineTag> 
-			<PrereqTech>TECH_ACOUSTICS</PrereqTech> 
+			<PrereqTech>TECH_BANKING</PrereqTech> 
 			<GreatWorkSlotType>GREAT_WORK_SLOT_MUSIC</GreatWorkSlotType> 
 			<GreatWorkCount>1</GreatWorkCount> 
 			<PortraitIndex>49</PortraitIndex> 
