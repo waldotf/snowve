@@ -1,23 +1,24 @@
 g_PatchNotes = {
  ID = "8.5.3-B4.2.1", ModVersion = "Malros Mod 8.5.3-B4.2.1",
- Subtitle = "Mughals, Mali and Buganda, buffs for the fantasy civilizations, Atlantis, Oregon and Olmec reworks",
+ Subtitle = "Skirmish lobby defaults, free civ pick, drafter era balance, religion and War Heroes balance",
  Sections = {
-  { Header = "New civilizations", Entries = {
-   "[COLOR_YELLOW]Mughals[ENDCOLOR] (Akbar, D tier): cities with a majority religion +5% [ICON_RESEARCH] Science, +10% [ICON_CULTURE] Culture and +10% [ICON_GOLD] Gold. Zafarbaksh (Cannon, 3 [ICON_MOVES] Movement), Mansabdari Estate (Caravansary).",
-   "[COLOR_YELLOW]Mali[ENDCOLOR] (Mansa Musa, C tier): the Palace gives +3 [ICON_GOLD] Gold and +2 [ICON_HAPPINESS_1] Happiness. Skirmisher (Composite Bowman, can move after attacking), Grand Treasury (Bank).",
-   "[COLOR_YELLOW]Buganda[ENDCOLOR] (Kabaka Muteesa I, D tier): embarked units +1 [ICON_MOVES] Movement. Abambowa (Musketman, Amphibious), Kabaka's Lake (Worker improvement, +2 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold)."
+  { Header = "Lobby", Entries = {
+   "A new lobby starts with the skirmish settings: a 3v3 on Defiance Skirmish v7 (Small, Frontline Distance 5, not mirrored), Quick speed, Classical era, no City-States, no barbarians, turn timer on. The Defaults button in the game setup does the same.",
+   "Civ pick: players can pick any civ again; the drafted civs are a suggestion. The new host option [COLOR_YELLOW]Draft Picks Only[ENDCOLOR] (replaces Free Civ Pick) keeps the old rule: one of your drafted civs or your opponent's as a mirror.",
+   "Drafter: when one team gets a civ with a very strong unique unit in an era (such as the Janissaries) and the other team has nothing strong then, the other team usually gets a civ of the same tier that is strong in that era. Every civ still comes up about as often as before."
   } },
-  { Header = "Fantasy civilizations", Entries = {
-   "[COLOR_YELLOW]The Empire[ENDCOLOR]: during a [ICON_GOLDEN_AGE] Golden Age every building gives +1 [ICON_PEACE] Faith (was +10% [ICON_STRENGTH] Combat Strength). New Warrior Priest (Swordsman, bought with [ICON_PEACE] Faith only, kills give [ICON_GOLDEN_AGE] Golden Age points). Greatsword 135 [ICON_PRODUCTION] Production (was 145), +10% next to a friendly unit. Steam Tank 40 [ICON_STRENGTH] Combat Strength (was 36), -10% for adjacent enemies.",
-   "[COLOR_YELLOW]Ogre Kingdoms[ENDCOLOR]: Irongut 23 [ICON_STRENGTH] Combat Strength (was 22), 150 [ICON_PRODUCTION] Production (was 165), needs 1 Horse.",
-   "[COLOR_YELLOW]Rohan[ENDCOLOR]: +15% in open terrain (was +10%). [COLOR_YELLOW]Gondor[ENDCOLOR]: Citadel Guard 100 [ICON_PRODUCTION] Production (was 110).",
-   "[COLOR_YELLOW]Mordor[ENDCOLOR]: Morannon Orc 14 [ICON_STRENGTH] Combat Strength (was 13). The Nazg9587l heals every turn (March).",
-   "[COLOR_YELLOW]Isengard[ENDCOLOR]: Uruk-hai 135 [ICON_PRODUCTION] Production (was 145), 3 [ICON_MOVES] Movement, needs 1 Iron. Warg Rider 85 [ICON_PRODUCTION] Production (was 95), pillages without spending Movement and heals 40 HP outside friendly territory."
+  { Header = "Religion", Entries = {
+   "[COLOR_YELLOW]Indulgences[ENDCOLOR]: also +1 [ICON_RESEARCH] Science in cities following this religion. [COLOR_YELLOW]The Covenant[ENDCOLOR]: also +1 [ICON_GOLD] Gold from Luxury resources.",
+   "[COLOR_YELLOW]Karma[ENDCOLOR]: +1 [ICON_RESEARCH] Science and +1 [ICON_GOLD] Gold from Monuments and Amphitheaters (was +8 [ICON_RESEARCH] Science from the Grand Temple).",
+   "[COLOR_YELLOW]Sacred Sites[ENDCOLOR]: +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food and +2 [ICON_GOLD] Gold with 1 religious building (was +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food); +3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food and +2 [ICON_GOLD] Gold with 2 or more."
   } },
-  { Header = "Civilizations", Entries = {
-   "[COLOR_YELLOW]Atlantis[ENDCOLOR]: internal land routes of the Atlantean Cargo Ship yield like a Cargo Ship's (7 [ICON_FOOD] Food or 6 [ICON_PRODUCTION] Production at the start); the trait's +3 [ICON_FOOD] Food on every internal route is gone. Crossing a river does not end the River Guardian's movement.",
-   "[COLOR_YELLOW]Oregon[ENDCOLOR]: Wagon Train internal routes give +2 [ICON_FOOD] Food to cities with 5 or fewer Population.",
-   "[COLOR_YELLOW]Olmec[ENDCOLOR]: Triceratops Pikeman 110 [ICON_PRODUCTION] Production (was 120). Dinosaur units from a city with an Obsidian Altar need 25% less experience for promotions."
+  { Header = "Policies, buildings and wonders", Entries = {
+   "[COLOR_YELLOW]Art of War[ENDCOLOR]: War Heroes gives units trained with a Gallery +2% [ICON_STRENGTH] Combat Strength per level (was +3%).",
+   "[COLOR_YELLOW]Opera House[ENDCOLOR]: unlocked with Banking (was Acoustics). [COLOR_YELLOW]Hanging Gardens[ENDCOLOR]: 225 [ICON_PRODUCTION] Production (was 260)."
+  } },
+  { Header = "Maps and fixes", Entries = {
+   "Without the installer the Defiance maps are now updated before the license screen whenever they changed, at most once per game launch.",
+   "Natural Wonders: with [COLOR_YELLOW]Left vs. Right Map?[ENDCOLOR] turned off, the second team no longer loses the +1 [ICON_HAPPINESS_1] Happiness of Natural Wonders it finds in the east half. With the option on nothing changes."
   } }
  }
 };

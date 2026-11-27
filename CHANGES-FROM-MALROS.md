@@ -1,6 +1,6 @@
 # Changes from the original Malros Mod
 
-Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.2 plus the unreleased changes in `CHANGELOG.md`, which has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
+Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.3. `CHANGELOG.md` has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
 
 ## New civilizations
 
