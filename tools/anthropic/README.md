@@ -24,6 +24,7 @@ see `tools/dll/README.md`):
 cl /EHsc /I tools\dll\source\ThirdPartyLibs\Lua51\include tools\native-civs\check-lua.cpp tools\dll\source\ThirdPartyLibs\Lua51\lib\lua51_Win32.lib /Fecheck-lua.exe
 check-lua.exe --run tools\anthropic\test\mock.lua UI\InGame\SkirmClaude.lua tools\anthropic\test\prompts.lua
 check-lua.exe --run tools\anthropic\test\mock.lua UI\InGame\SkirmClaude.lua tools\anthropic\test\prompts_smart.lua
+check-lua.exe --run tools\anthropic\test\mock.lua UI\InGame\SkirmClaude.lua tools\anthropic\test\prompts_auto.lua
 ```
 
 `prompts_smart.lua` switches on "make no mistakes" and runs the terminal's update loop after each prompt, so the

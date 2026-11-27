@@ -33,6 +33,9 @@ local g_sLastPrompt = nil;   -- last prompt that gave an order, for "again"
 local g_bSmart = false;      -- "make no mistakes": what a prompt leaves open gets the best guess, not the nearest one
 local g_tBattle = nil;       -- smart attacks in progress, one at a time (BattleStep)
 local g_iEndTurnFrames = 0;  -- smart "end turn": frames to wait for the units' orders before the turn ends
+local g_tAuto = nil;         -- autopilot settings { EndTurn, Aggressive, Once } while it is on
+local g_tAutoRun = nil;      -- the autopilot's progress through the current turn (AutoStep)
+local g_bAutoPaused = false; -- a typed prompt paused the autopilot until the next turn
 local g_tLastPlace = nil;    -- { X, Y } of the last place Claude used, for "there"
 
 --------------------------------------------------------------------------------------------------------------------
@@ -950,10 +953,11 @@ end
 
 -- Units waiting for orders hold their position: wounded ones heal, military ones fortify (or sleep), civilians sleep
 -- if bCivilians. Only units within iRadius of pCenter when given. Returns fortified, healing, sleeping.
-local function SmartHoldPosition( pCenter, iRadius, bCivilians )
+local function SmartHoldPosition( pCenter, iRadius, bCivilians, tSkip )
 	local nF, nH, nS = 0, 0, 0;
 	for u in Players[ g_iPlayer ]:Units() do
-		if u:IsReadyToMove() and ( pCenter == nil or Dist( u:GetPlot(), pCenter ) <= iRadius ) and ( bCivilians or u:IsCombatUnit() ) then
+		if u:IsReadyToMove() and ( pCenter == nil or Dist( u:GetPlot(), pCenter ) <= iRadius ) and ( bCivilians or u:IsCombatUnit() )
+			and not ( tSkip and tSkip[ u:GetID() ] ) then
 			local p = u:GetPlot();
 			SelectUnit( u );
 			if u:IsCombatUnit() and u:GetCurrHitPoints() < u:GetMaxHitPoints() / 2 and u:CanStartMission( GameInfoTypes.MISSION_HEAL, -1, -1, p, false ) then
@@ -2270,6 +2274,7 @@ function A.HELP()
 	AddLine( "  [ICON_BULLET]again (repeats your last order) / move the archers to Rome and fortify them" );
 	AddLine( "  [ICON_BULLET]status / my units / my cities / enemies / what can Rome build" );
 	AddLine( "  [ICON_BULLET]look at Paris / zoom out / tell my team we attack Paris / end turn" );
+	AddLine( "  [ICON_BULLET]autopilot / autopilot, aggressive / play this turn / stop" );
 	AddLine( "  Things you leave out, I guess. I'm good at guessing. Mostly. Unless you tell me to make no mistakes." );
 end
 
@@ -2526,6 +2531,262 @@ local function LoadSmart()
 	end );
 end
 
+--------------------------------------------------------------------------------------------------------------------
+-- Autopilot: Claude plays whole turns with the make-no-mistakes picks
+--------------------------------------------------------------------------------------------------------------------
+-- The cheapest technology that unlocks a unit or building, else the cheapest one
+local function AutoTech()
+	local pPlayer = Players[ g_iPlayer ];
+	local iBest, iCost, iUseful, iUsefulCost = nil, 999999999, nil, 999999999;
+	for row in GameInfo.Technologies() do
+		if pPlayer:CanResearch( row.ID ) then
+			local iC = pPlayer:GetResearchCost( row.ID );
+			if iC < iCost then iBest, iCost = row.ID, iC; end
+			if W.UnlockTech[ row.ID ] and iC < iUsefulCost then iUseful, iUsefulCost = row.ID, iC; end
+		end
+	end
+	return iUseful or iBest;
+end
+
+-- Step 2: research, policy and production. Returns report parts.
+local function AutoEmpire()
+	local pPlayer = Players[ g_iPlayer ];
+	local tOut = {};
+	local iTech = pPlayer:GetCurrentResearch();
+	if ( iTech == nil or iTech < 0 ) or pPlayer:GetNumFreeTechs() > 0 then
+		local iNew = AutoTech();
+		if iNew then
+			Network.SendResearch( iNew, pPlayer:GetNumFreeTechs(), -1, false );
+			table.insert( tOut, "research " .. Txt( GameInfo.Technologies[ iNew ].Description ) );
+		end
+	end
+	-- Policies: continue the tree with the most policies, else open the first tree we can
+	local tCount = {};
+	for row in GameInfo.Policies() do
+		if row.PolicyBranchType and pPlayer:HasPolicy( row.ID ) then tCount[ row.PolicyBranchType ] = ( tCount[ row.PolicyBranchType ] or 0 ) + 1; end
+	end
+	local tBest, iBest = nil, -1;
+	for row in GameInfo.Policies() do
+		if pPlayer:CanAdoptPolicy( row.ID ) and not pPlayer:HasPolicy( row.ID ) then
+			local n = tCount[ row.PolicyBranchType or "" ] or 0;
+			if n > iBest then tBest, iBest = row, n; end
+		end
+	end
+	if tBest then
+		Network.SendUpdatePolicies( tBest.ID, true, true );
+		table.insert( tOut, "adopted " .. Txt( tBest.Description ) );
+	else
+		for row in GameInfo.PolicyBranchTypes() do
+			if pPlayer:CanUnlockPolicyBranch( row.ID ) and not pPlayer:IsPolicyBranchUnlocked( row.ID ) then
+				Network.SendUpdatePolicies( row.ID, false, true );
+				table.insert( tOut, "opened " .. Txt( row.Description ) );
+				break;
+			end
+		end
+	end
+	for city in pPlayer:Cities() do
+		if not city:IsProduction() then
+			local iOrder, iID, sName = SmartItem( city, CheapestItem );
+			if iOrder then
+				Game.CityPushOrder( city, iOrder, iID, false, false, true );
+				table.insert( tOut, city:GetName() .. " builds " .. sName );
+			end
+		end
+	end
+	return tOut;
+end
+
+-- Step 4: the army. Healthy idle military units go to the most threatened city; aggressive: else to the front.
+local function AutoArmy( bAggressive, tOrdered )
+	local pPlayer = Players[ g_iPlayer ];
+	local tIdle = {};
+	for u in pPlayer:Units() do
+		if u:IsCombatUnit() and u:IsReadyToMove() and u:MovesLeft() > 0 and u:GetCurrHitPoints() >= u:GetMaxHitPoints() / 2
+			and u:GetDomainType() == DomainTypes.DOMAIN_LAND and not tOrdered[ u:GetID() ] then
+			table.insert( tIdle, u );
+		end
+	end
+	if #tIdle == 0 then return nil; end
+	local city = MostThreatenedCity();
+	local pDest, sWhere = nil, nil;
+	if city then
+		pDest, sWhere = city:Plot(), city:GetName();
+		-- Only units not already there
+		local tGo = {};
+		for _, u in ipairs( tIdle ) do if Dist( u:GetPlot(), pDest ) > 2 and Dist( u:GetPlot(), pDest ) <= 10 then table.insert( tGo, u ); end end
+		tIdle = tGo;
+	elseif bAggressive then
+		SortUnits( tIdle, {}, nil );
+		local pFront, pEnemy = FrontPlot( tIdle[ 1 ]:GetPlot() );
+		if pFront == nil then return nil; end
+		pDest, sWhere = pFront, "the front at " .. pEnemy:GetName();
+		local tGo = {};
+		for _, u in ipairs( tIdle ) do if Dist( u:GetPlot(), pEnemy:Plot() ) > 3 then table.insert( tGo, u ); end end
+		tIdle = tGo;
+	end
+	if pDest == nil or #tIdle == 0 then return nil; end
+	SortUnits( tIdle, {}, pDest );
+	local tPlots = SpreadPlots( pDest, #tIdle, false );
+	for i, u in ipairs( tIdle ) do
+		SelectUnit( u );
+		Game.SelectionListMove( tPlots[ i ] or pDest, false, false, false );
+		tOrdered[ u:GetID() ] = true;
+	end
+	return Plural( #tIdle, "unit" ) .. " to " .. sWhere;
+end
+
+-- Step 5: workers improve the best tiles, settlers found cities at the best spots
+local function AutoCivilians( tOrdered )
+	local pPlayer = Players[ g_iPlayer ];
+	local tOut = {};
+	local tTaken = {};
+	local nWorkers = 0;
+	for u in pPlayer:Units() do
+		if IsWorker( u ) and u:IsReadyToMove() and u:MovesLeft() > 0 and not tOrdered[ u:GetID() ] then
+			local pPlot, iBuild = SmartImproveTile( u, tTaken );
+			if pPlot then
+				tTaken[ pPlot ] = true;
+				SelectUnit( u );
+				if u:GetPlot() == pPlot then
+					PushMission( MissionTypes.MISSION_BUILD, iBuild, -1, false );
+				else
+					Game.SelectionListMove( pPlot, false, false, false );
+					PushMission( MissionTypes.MISSION_BUILD, iBuild, -1, true );
+				end
+				tOrdered[ u:GetID() ] = true;
+				nWorkers = nWorkers + 1;
+			end
+		end
+	end
+	if nWorkers > 0 then table.insert( tOut, Plural( nWorkers, "worker" ) .. " improving" ); end
+	for u in pPlayer:Units() do
+		if u:IsFound() and u:IsReadyToMove() and u:MovesLeft() > 0 and not tOrdered[ u:GetID() ] then
+			local pBest, iBest = nil, nil;
+			for _, p in ipairs( PlotsAround( u:GetPlot(), 5 ) ) do
+				if pPlayer:CanFound( p:GetX(), p:GetY() ) and #EnemiesNear( p, 2 ) == 0 then
+					local iScore = SettleScore( p, u:GetPlot() );
+					if iBest == nil or iScore > iBest then pBest, iBest = p, iScore; end
+				end
+			end
+			if pBest then
+				SelectUnit( u );
+				if u:GetPlot() == pBest then
+					PushMission( MissionTypes.MISSION_FOUND, -1, -1, false );
+				else
+					Game.SelectionListMove( pBest, false, false, false );
+					PushMission( MissionTypes.MISSION_FOUND, -1, -1, true );
+				end
+				tOrdered[ u:GetID() ] = true;
+				table.insert( tOut, "a settler founds a city " .. Where( pBest ) );
+			end
+		end
+	end
+	return tOut;
+end
+
+local function AutoKey() return SmartKey() .. "_auto"; end
+
+-- Settings stored as turn * 4 + mode (1 defensive, 2 aggressive); off when stored after the current turn
+local function SaveAuto()
+	local iValue = 0;
+	if g_tAuto and not g_tAuto.Once then iValue = math.max( 1, Game.GetGameTurn() ) * 4 + ( g_tAuto.Aggressive and 2 or 1 ); end
+	pcall( function() Modding.OpenUserData( "SkirmClaude", 1 ).SetValue( AutoKey(), iValue ); end );
+end
+
+local function LoadAuto()
+	pcall( function()
+		local iValue = Modding.OpenUserData( "SkirmClaude", 1 ).GetValue( AutoKey() );
+		if iValue and iValue > 0 and math.floor( iValue / 4 ) <= math.max( 1, Game.GetGameTurn() ) then
+			g_tAuto = { EndTurn = true, Aggressive = iValue % 4 == 2 };
+		end
+	end );
+end
+
+local function StartAutoTurn()
+	if g_tAuto == nil or g_bAutoPaused then return; end
+	g_tAutoRun = { Step = 1, Wait = 30, Report = {}, Ordered = {} };
+end
+
+local function StopAuto( sWhy )
+	g_tAuto, g_tAutoRun = nil, nil;
+	g_bAutoPaused = false;
+	SaveAuto();
+	if sWhy then Say( sWhy ); end
+end
+
+-- Called every frame while the autopilot plays a turn: one step at a time, waiting for battles and orders
+local function AutoStep()
+	local r = g_tAutoRun;
+	if r == nil then return; end
+	local pPlayer = Players[ g_iPlayer ];
+	if not pPlayer:IsTurnActive() then g_tAutoRun = nil; return; end
+	if g_tBattle then return; end
+	if r.Wait > 0 then r.Wait = r.Wait - 1; return; end
+	local sStep = r.Step;
+	r.Step = r.Step + 1;
+	r.Wait = 15;
+	if sStep == 1 then
+		local nP = 0;
+		for u in pPlayer:Units() do
+			if u:IsPromotionReady() and PromoteUnit( u, {} ) then nP = nP + 1; end
+		end
+		if nP > 0 then table.insert( r.Report, Plural( nP, "promotion" ) ); end
+	elseif sStep == 2 then
+		for _, sPart in ipairs( AutoEmpire() ) do table.insert( r.Report, sPart ); end
+	elseif sStep == 3 then
+		local tActors = {};
+		for u in pPlayer:Units() do if CanAttackNow( u ) then table.insert( tActors, u ); end end
+		if #tActors > 0 and #VisibleEnemyUnits() + #KnownEnemyCities() > 0 then
+			StartBattle( tActors, nil, nil, 60 );
+		end
+	elseif sStep == 4 then
+		local sArmy = AutoArmy( g_tAuto and g_tAuto.Aggressive, r.Ordered );
+		if sArmy then table.insert( r.Report, sArmy ); end
+	elseif sStep == 5 then
+		for _, sPart in ipairs( AutoCivilians( r.Ordered ) ) do table.insert( r.Report, sPart ); end
+		r.Wait = 30;
+	elseif sStep == 6 then
+		local nF, nH, nS = SmartHoldPosition( nil, nil, true, r.Ordered );
+		if nF + nH + nS > 0 then table.insert( r.Report, Plural( nF, "unit" ) .. " fortified, " .. nH .. " healing, " .. nS .. " asleep" ); end
+	else
+		g_tAutoRun = nil;
+		local bEnd = g_tAuto and g_tAuto.EndTurn;
+		local sReport = #r.Report > 0 and ( table.concat( r.Report, "; " ) .. "." ) or "nothing else to do.";
+		Say( "Autopilot, turn " .. Game.GetGameTurn() .. ": " .. sReport .. ( bEnd and " Ending the turn." or " Your turn to check, then say \"end turn\"." ) );
+		if g_tAuto and g_tAuto.Once then g_tAuto = nil; end
+		if bEnd then g_iEndTurnFrames = 30; end
+	end
+end
+
+local AUTO_OFF = { "auto off", "autopilot off", "auto pilot off", "auto mode off", "stop autopilot", "stop auto", "disable autopilot" };
+local AUTO_STOP = { "stop", "manual", "stop playing", "take over", "i take over" };
+local AUTO_ON = { "auto mode", "autopilot", "auto pilot", "play for me", "autoplay", "auto play", "play the game" };
+local AUTO_ONCE = { "play this turn", "play the turn", "play one turn", "do this turn", "play my turn" };
+
+-- Autopilot switches in a prompt. Returns true if the prompt was one.
+local function AutoPrompt( s )
+	if HasAny( s, AUTO_OFF ) or ( g_tAuto and HasAny( s, AUTO_STOP ) ) then
+		if g_tAuto == nil then Say( "The autopilot is already off." ); return true; end
+		g_iEndTurnFrames = 0;
+		g_tBattle = nil;
+		StopAuto( "Autopilot off. You're in control again." );
+		return true;
+	end
+	local bOnce = HasAny( s, AUTO_ONCE );
+	if not bOnce and not HasAny( s, AUTO_ON ) then return false; end
+	if not g_bSmart then SetSmart( true ); end
+	g_tAuto = { EndTurn = not bOnce, Aggressive = Has( s, "aggressive" ) or Has( s, "aggressively" ) or Has( s, "attack mode" ), Once = bOnce };
+	g_bAutoPaused = false;
+	SaveAuto();
+	if bOnce then
+		Say( "Playing this turn for you. I'll make no mistakes, and I won't end the turn." );
+	else
+		Say( "Autopilot on" .. ( g_tAuto.Aggressive and ", aggressive" or ", defensive" ) .. ". I'll make no mistakes and end every turn myself. Type anything to pause for a turn, \"stop\" to take over." );
+	end
+	if Players[ g_iPlayer ]:IsTurnActive() then StartAutoTurn(); end
+	return true;
+end
+
 local SMART_ON = { "make no mistakes", "dont make mistakes", "don t make mistakes", "dont make any mistakes", "don t make any mistakes", "do not make mistakes", "do not make any mistakes", "no mistakes" };
 local SMART_OFF = { "you can make mistakes again", "make mistakes again", "you can make mistakes", "mistakes are fine", "mistakes are ok" };
 
@@ -2546,6 +2807,17 @@ local function OnPrompt( sRaw )
 		Say( SmallTalk( s, sRaw ) );
 		Controls.Prompt:TakeFocus();
 		return;
+	end
+	-- Autopilot switches; any other prompt pauses the autopilot until the next turn
+	if AutoPrompt( s ) then
+		Controls.Prompt:TakeFocus();
+		return;
+	end
+	if g_tAuto and ( g_tAutoRun or g_iEndTurnFrames > 0 or g_tBattle ) then
+		g_tAutoRun, g_tBattle = nil, nil;
+		g_iEndTurnFrames = 0;
+		g_bAutoPaused = true;
+		Say( "Autopilot paused for this turn; it continues next turn. Say \"stop\" to switch it off." );
 	end
 	-- "make no mistakes" switches the careful mode on; the rest of the prompt still runs
 	local bOn, bOff = HasAny( s, SMART_ON ), HasAny( s, SMART_OFF );
@@ -2647,6 +2919,14 @@ ContextPtr:SetUpdate( function()
 			Say( "I ran into an unexpected problem and stopped the attacks. [COLOR_GREY](" .. tostring( sErr ) .. ")[ENDCOLOR]" );
 		end
 	end
+	if g_tAutoRun then
+		local bOk, sErr = pcall( AutoStep );
+		if not bOk then
+			g_tAutoRun = nil;
+			print( "SkirmClaude autopilot error: " .. tostring( sErr ) );
+			Say( "The autopilot ran into an unexpected problem and stopped for this turn. [COLOR_GREY](" .. tostring( sErr ) .. ")[ENDCOLOR]" );
+		end
+	end
 	if g_iEndTurnFrames > 0 then
 		g_iEndTurnFrames = g_iEndTurnFrames - 1;
 		if g_iEndTurnFrames == 0 then
@@ -2690,6 +2970,11 @@ end );
 --------------------------------------------------------------------------------------------------------------------
 Events.ActivePlayerTurnStart.Add( function()
 	if not g_bActive then return; end
+	g_bAutoPaused = false;
+	if g_tAuto then
+		StartAutoTurn();
+		return;
+	end
 	local pPlayer = Players[ g_iPlayer ];
 	local iReady = 0;
 	for u in pPlayer:Units() do if u:IsReadyToMove() then iReady = iReady + 1; end end
@@ -2726,6 +3011,8 @@ local function Init()
 	g_iTeam = pPlayer:GetTeam();
 	ContextPtr:SetHide( false );
 	LoadSmart();
+	LoadAuto();
+	if g_tAuto and pPlayer:IsTurnActive() then StartAutoTurn(); end
 	if not g_bGreeted then
 		g_bGreeted = true;
 		Say( "Hello! I'm Claude, and I'll be running " .. Txt( pPlayer:GetCivilizationShortDescriptionKey() ) .. " for you. Everything goes through me: just tell me what to do. Say \"help\" for examples." );
