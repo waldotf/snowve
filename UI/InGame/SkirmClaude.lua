@@ -26,7 +26,10 @@ local g_iTeam = -1;
 local g_tLines = {};
 local g_tHistory = {};
 local g_iHistory = 0;
-local g_tLastUnit = nil;     -- { ID } of the last unit Claude gave an order, for "it" / "them"
+local g_tLastUnit = nil;     -- { ID } of the last unit Claude gave an order, for "it"
+local g_tLastGroup = {};     -- IDs of the units of the last order, for "them"
+local g_tActed = {};         -- IDs of the units of the order being run
+local g_sLastPrompt = nil;   -- last prompt that gave an order, for "again"
 local g_tLastPlace = nil;    -- { X, Y } of the last place Claude used, for "there"
 
 --------------------------------------------------------------------------------------------------------------------
@@ -151,9 +154,13 @@ local function AddWords( t, sName, tEntry )
 	local tForms = { s, s .. "s", s .. "es" };
 	if string.find( s, "y$" ) then table.insert( tForms, string.sub( s, 1, -2 ) .. "ies" ); end
 	if string.find( s, "man$" ) then table.insert( tForms, string.sub( s, 1, -4 ) .. "men" ); end
-	for _, sForm in ipairs( tForms ) do
+	-- Plural forms get a copy of the entry marked Plural ("archers" means all archers)
+	local tPlural = {};
+	for k, v in pairs( tEntry ) do tPlural[ k ] = v; end
+	tPlural.Plural = true;
+	for i, sForm in ipairs( tForms ) do
 		if t[ sForm ] == nil then
-			t[ sForm ] = tEntry;
+			t[ sForm ] = ( i == 1 or string.find( s, "s$" ) ) and tEntry or tPlural;
 		end
 	end
 end
@@ -219,7 +226,13 @@ local QUALIFIER_WORDS = {
 	["lazy"] = "IDLE",
 };
 
-local ALL_WORDS = { "all", "every", "each", "everyone", "everybody", "both" };
+local ALL_WORDS = { "all", "every", "each", "everyone", "everybody", "both", "everything", "whole army", "entire army" };
+-- Category words that mean a group ("the troops", "the army")
+local PLURAL_CATEGORY = {
+	["units"] = true, ["army"] = true, ["armies"] = true, ["troops"] = true, ["soldiers"] = true, ["fighters"] = true,
+	["ranged units"] = true, ["horses"] = true, ["ships"] = true, ["boats"] = true, ["navy"] = true, ["fleet"] = true,
+	["siege units"] = true, ["builders"] = true, ["civilians"] = true, ["defenders"] = true, ["guys"] = true, ["dudes"] = true,
+};
 local IT_WORDS = { "it", "him", "her", "them", "that unit", "this unit", "the same unit", "same unit", "they" };
 
 local DIRECTION_WORDS = {
@@ -625,6 +638,7 @@ end
 local function SelectUnit( pUnit )
 	UI.SelectUnit( pUnit );
 	g_tLastUnit = { ID = pUnit:GetID() };
+	table.insert( g_tActed, pUnit:GetID() );
 end
 
 local function PushMission( iMission, iData1, iData2, bShift )
@@ -636,6 +650,15 @@ local function LastUnit()
 	local pUnit = Players[ g_iPlayer ]:GetUnitByID( g_tLastUnit.ID );
 	if pUnit == nil or pUnit:IsDead() or pUnit:IsDelayedDeath() then return nil; end
 	return pUnit;
+end
+
+local function LastGroup()
+	local t = {};
+	for _, iID in ipairs( g_tLastGroup ) do
+		local pUnit = Players[ g_iPlayer ]:GetUnitByID( iID );
+		if pUnit and not pUnit:IsDead() and not pUnit:IsDelayedDeath() then table.insert( t, pUnit ); end
+	end
+	return t;
 end
 
 --------------------------------------------------------------------------------------------------------------------
@@ -650,10 +673,12 @@ local function Describe( s, tCities )
 			d.NumClasses = d.NumClasses + 1;
 			d.FirstClassPos = d.FirstClassPos or m.Pos;
 		end
+		if m.Entry.Plural then d.Plural = true; end
 	end
 	for _, m in ipairs( FindWords( s, W.MiscSorted ) ) do
 		local e = m.Entry;
 		if e.Category then d.Category = d.Category or e.Category; d.FirstClassPos = d.FirstClassPos or m.Pos; end
+		if e.Category and PLURAL_CATEGORY[ m.Phrase ] then d.Plural = true; end
 		if e.Qualifier then d.Qualifier = d.Qualifier or e.Qualifier; end
 		if e.Direction then d.Direction = d.Direction or e.Direction; end
 		if e.Terrain then d.Terrain = d.Terrain or e.Terrain; end
@@ -667,13 +692,14 @@ local function Describe( s, tCities )
 	if sNum then d.Distance = tonumber( sNum ) or NUMBER_WORDS[ sNum ]; end
 	local tRes = FindWords( s, W.ResourceSorted );
 	if #tRes > 0 then d.Resource = tRes[ 1 ].Entry.Resource; end
-	d.All = HasAny( s, ALL_WORDS );
+	d.All = HasAny( s, ALL_WORDS ) or d.Plural == true;
 	d.It = HasAny( s, IT_WORDS );
+	d.Them = Has( s, "them" ) or Has( s, "they" ) or Has( s, "those" ) or Has( s, "these" );
 	d.Here = Has( s, "here" ) or Has( s, "where it is" ) or Has( s, "where it stands" ) or Has( s, "in place" );
 	d.There = Has( s, "there" );
 	d.Enemy = Has( s, "enemy" ) or Has( s, "enemies" ) or Has( s, "their" ) or Has( s, "hostile" ) or Has( s, "barbarian" ) or Has( s, "barbarians" );
 	d.Capital = Has( s, "capital" );
-	d.Named = d.NumClasses > 0 or d.Category ~= nil or d.It or d.Qualifier ~= nil;
+	d.Named = d.NumClasses > 0 or d.Category ~= nil or d.It or d.Qualifier ~= nil or d.All;
 	d.HasPlace = d.Coord ~= nil or #d.Cities > 0 or d.Terrain ~= nil or d.Resource ~= nil or d.Here or d.There or d.Capital;
 	return d;
 end
@@ -733,6 +759,10 @@ end
 -- Own units matching a description. fCan filters what the action needs.
 local function OwnUnits( d, fCan )
 	local t = {};
+	if d.Them and d.NumClasses == 0 and d.Category == nil then
+		for _, u in ipairs( LastGroup() ) do if fCan( u ) then table.insert( t, u ); end end
+		if #t > 0 then d.All = true; return t; end
+	end
 	if d.It then
 		local pLast = LastUnit();
 		if pLast and fCan( pLast ) then return { pLast }; end
@@ -822,6 +852,82 @@ end
 --------------------------------------------------------------------------------------------------------------------
 local A = {};
 
+-- Group attack ("all archers attack", "attack with everything"): every unit attacks once, ranged units first.
+-- The damage already sent at a target is counted, so no unit attacks a target that should be dead by then.
+-- Without a condition each unit takes its nearest target (the weakest when equally near); with one, only fights that
+-- meet it, best first.
+local function GroupAttack( tPairs, sCond, bTargetNamed )
+	local tByUnit, tUnits = {}, {};
+	for _, p in ipairs( tPairs ) do
+		local iID = p.Unit:GetID();
+		if tByUnit[ iID ] == nil then tByUnit[ iID ] = {}; table.insert( tUnits, p.Unit ); end
+		table.insert( tByUnit[ iID ], p );
+	end
+	table.sort( tUnits, function( a, b )
+		local ra, rb = a:IsCanAttackRanged(), b:IsCanAttackRanged();
+		if ra ~= rb then return ra; end
+		return a:GetID() < b:GetID();
+	end );
+	local function Key( t )
+		if t.City then return "c" .. t.City:GetOwner() .. ":" .. t.City:GetID(); end
+		return "u" .. t.Unit:GetOwner() .. ":" .. t.Unit:GetID();
+	end
+	local function HP( t )
+		if t.City then return t.City:GetMaxHitPoints() - t.City:GetDamage(); end
+		return t.Unit:GetCurrHitPoints();
+	end
+	local tDealt, tCount, tNames = {}, {}, {};
+	local iAttacks, iHeld = 0, 0;
+	for _, u in ipairs( tUnits ) do
+		local tBest, iBest, iDmg = nil, nil, 0;
+		for _, p in ipairs( tByUnit[ u:GetID() ] ) do
+			local iLeft = HP( p.Target ) - ( tDealt[ Key( p.Target ) ] or 0 );
+			if iLeft > 0 then
+				local iMy, iTheir, _, bDies = Predict( u, p.Target.Unit, p.Target.City );
+				local bKills = iMy >= iLeft;
+				local bOk = true;
+				if sCond then bOk = not bDies and ( sCond ~= "SAFE" or iMy >= iTheir ) and ( sCond ~= "KILL" or bKills ); end
+				if bOk then
+					local iScore = sCond and ( iMy - iTheir + ( bKills and 50 or 0 ) ) or ( -p.Dist * 1000 - iLeft );
+					if iBest == nil or iScore > iBest then tBest, iBest, iDmg = p, iScore, iMy; end
+				end
+			end
+		end
+		if tBest then
+			local t = tBest.Target;
+			local k = Key( t );
+			tDealt[ k ] = ( tDealt[ k ] or 0 ) + iDmg;
+			if tCount[ k ] == nil then
+				tCount[ k ] = 0;
+				table.insert( tNames, k );
+				tNames[ k ] = t.City and t.City:GetName() or EnemyDesc( t.Unit );
+			end
+			tCount[ k ] = tCount[ k ] + 1;
+			SelectUnit( u );
+			if tBest.Ranged then
+				PushMission( MissionTypes.MISSION_RANGE_ATTACK, t.Plot:GetX(), t.Plot:GetY() );
+			else
+				Game.SelectionListMove( t.Plot, false, false, false );
+			end
+			iAttacks = iAttacks + 1;
+		else
+			iHeld = iHeld + 1;
+		end
+	end
+	if iAttacks == 0 then
+		if sCond then return Say( "I checked every unit and no fight meets your condition, so everyone held back. Good thing you asked me to be careful!" ); end
+		return Fail( "every target in reach should already be dead. Overkill is not my style." );
+	end
+	local tParts = {};
+	for _, k in ipairs( tNames ) do table.insert( tParts, tCount[ k ] .. "x " .. tNames[ k ] ); end
+	local tGuesses = {};
+	if not bTargetNamed then table.insert( tGuesses, "you didn't say what to attack, so each unit went for its nearest target" ); end
+	if not sCond then table.insert( tGuesses, "I didn't check the odds, I only made sure nobody hits a target that should already be dead" ); end
+	local sHeld = "";
+	if iHeld > 0 then sHeld = " " .. Plural( iHeld, "unit" ) .. ( sCond and " held back because the odds were bad." or " had nothing left to attack." ); end
+	Reply( Plural( iAttacks, "attack" ) .. ": " .. table.concat( tParts, "; " ) .. "." .. sHeld, tGuesses );
+end
+
 function A.ATTACK( c )
 	local s = c.Text;
 	local sMain, sWith = SplitAt( c.After, { "with", "using", "by" } );
@@ -895,6 +1001,10 @@ function A.ATTACK( c )
 			return Fail( UnitDesc( tActors[ 1 ] ) .. " can't reach " .. ( bTargetNamed and "that target" or "any enemy" ) .. " this turn." );
 		end
 		return Fail( "none of " .. ( dActor.Named and "those units" or "your units" ) .. " can reach " .. ( bTargetNamed and "that target" or "an enemy" ) .. " this turn." );
+	end
+
+	if dActor.All then
+		return GroupAttack( tPairs, sCond, bTargetNamed );
 	end
 
 	-- With a condition: check the combat preview. Without one: nearest pair, as the prompt asked for nothing more.
@@ -1368,35 +1478,84 @@ function A.ADOPT( c )
 	return Fail( "we can't adopt any policy right now. We need more Culture." );
 end
 
+-- Promotions that suit a unit, best first (prefixes of the promotion types)
+local function PromotionPrefs( u )
+	local iCombat = u:GetUnitCombatType();
+	local tCombat = iCombat ~= nil and iCombat >= 0 and GameInfo.UnitCombatInfos[ iCombat ] or nil;
+	local sCombat = tCombat and tCombat.Type or "";
+	if u:GetDomainType() == DomainTypes.DOMAIN_SEA then
+		if u:IsRanged() then return { "BOMBARDMENT", "TARGETING", "COASTAL_RAIDER" }; end
+		return { "BOARDING_PARTY", "COASTAL_RAIDER", "TARGETING" };
+	end
+	if sCombat == "UNITCOMBAT_RECON" then return { "SCOUTING", "SURVIVALISM" }; end
+	if sCombat == "UNITCOMBAT_SIEGE" then return { "SIEGE", "ACCURACY", "BARRAGE", "COVER" }; end
+	if u:IsRanged() then return { "ACCURACY", "BARRAGE", "RANGE", "LOGISTICS", "COVER" }; end
+	if sCombat == "UNITCOMBAT_MOUNTED" then return { "SHOCK", "DRILL", "MOBILITY" }; end
+	local p = u:GetPlot();
+	local iFeature = p:GetFeatureType();
+	local bRough = p:IsHills() or iFeature == GameInfoTypes.FEATURE_FOREST or iFeature == GameInfoTypes.FEATURE_JUNGLE or iFeature == GameInfoTypes.FEATURE_MARSH;
+	if bRough then return { "DRILL", "SHOCK", "COVER", "MARCH", "BLITZ" }; end
+	return { "SHOCK", "DRILL", "COVER", "MARCH", "BLITZ" };
+end
+
+-- Promotes one unit: a promotion named in the prompt, else one that suits it (a heal when badly hurt).
+-- Returns the promotion's name, or nil.
+local function PromoteUnit( u, tNamed )
+	SelectUnit( u );
+	local tAvail = {};
+	for iAction, tAction in pairs( GameInfoActions ) do
+		if tAction.SubType == ActionSubTypes.ACTIONSUBTYPE_PROMOTION and Game.CanHandleAction( iAction ) then
+			local tPromo = GameInfo.UnitPromotions[ tAction.CommandData ];
+			if tPromo then table.insert( tAvail, { Action = iAction, Promo = tPromo } ); end
+		end
+	end
+	if #tAvail == 0 then return nil; end
+	table.sort( tAvail, function( a, b ) return a.Promo.ID < b.Promo.ID; end );
+	local tPick = nil;
+	if next( tNamed ) ~= nil then
+		for _, t in ipairs( tAvail ) do if tNamed[ t.Promo.ID ] then tPick = t; break; end end
+		if tPick == nil then return nil; end
+	else
+		if u:GetCurrHitPoints() < 50 then
+			for _, t in ipairs( tAvail ) do if t.Promo.Type == "PROMOTION_INSTA_HEAL" then tPick = t; break; end end
+		end
+		for _, sPrefix in ipairs( tPick and {} or PromotionPrefs( u ) ) do
+			for _, t in ipairs( tAvail ) do
+				local sType = t.Promo.Type;
+				if sType == "PROMOTION_" .. sPrefix or string.sub( sType, 1, #sPrefix + 11 ) == "PROMOTION_" .. sPrefix .. "_" then tPick = t; break; end
+			end
+			if tPick then break; end
+		end
+		tPick = tPick or tAvail[ 1 ];
+	end
+	Game.HandleAction( tPick.Action );
+	return Txt( tPick.Promo.Description );
+end
+
 function A.PROMOTE( c )
 	local d = Describe( c.Text, c.Cities );
-	local tUnits = OwnUnits( d, function( u ) return u:IsPromotionReady(); end );
+	local tUnits = FilterByPlace( OwnUnits( d, function( u ) return u:IsPromotionReady(); end ), d );
 	if #tUnits == 0 then return Fail( "no unit " .. ( d.Named and "like that " or "" ) .. "is ready for a promotion." ); end
-	SortUnits( tUnits, d, d.HasPlace and ResolvePlace( d, nil ) or nil );
-	local u = tUnits[ 1 ];
+	SortUnits( tUnits, d, nil );
 	local tGuesses = {};
-	if not d.Named and #tUnits > 1 then table.insert( tGuesses, "you didn't say which unit, so I promoted " .. UnitDesc( u ) ); end
-	-- Promotion named in the prompt, else the first one available
+	-- Promotion named in the prompt
 	local tNamed = {};
 	for row in GameInfo.UnitPromotions() do
 		local sName = string.lower( Txt( row.Description ) );
-		sName = string.gsub( string.gsub( sName, "[^%w%s]", " " ), "%s+", " " );
+		sName = string.gsub( string.gsub( string.gsub( sName, "[^%w%s]", " " ), "%s+", " " ), "^ ", "" );
+		sName = string.gsub( sName, " $", "" );
 		if sName ~= "" and Has( c.Text, sName ) then tNamed[ row.ID ] = true; end
 	end
-	SelectUnit( u );
-	local iFirst, sFirst = nil, nil;
-	for iAction, tAction in pairs( GameInfoActions ) do
-		if tAction.SubType == ActionSubTypes.ACTIONSUBTYPE_PROMOTION and Game.CanHandleAction( iAction ) then
-			local iPromo = tAction.CommandData;
-			if next( tNamed ) == nil or tNamed[ iPromo ] then
-				if iFirst == nil or iPromo < sFirst then iFirst, sFirst = iAction, iPromo; end
-			end
-		end
+	local tDo = d.All and tUnits or { tUnits[ 1 ] };
+	if not d.Named and #tUnits > 1 then table.insert( tGuesses, "you didn't say which unit, so I promoted " .. UnitDesc( tUnits[ 1 ] ) ); end
+	local tDone = {};
+	for _, u in ipairs( tDo ) do
+		local sPromo = PromoteUnit( u, tNamed );
+		if sPromo then table.insert( tDone, UnitName( u ) .. ": " .. sPromo ); end
 	end
-	if iFirst == nil then return Fail( "that promotion isn't available for " .. UnitDesc( u ) .. "." ); end
-	if next( tNamed ) == nil then table.insert( tGuesses, "you didn't say which promotion, so I picked one" ); end
-	Game.HandleAction( iFirst );
-	Reply( UnitName( u ) .. " learned " .. Txt( GameInfo.UnitPromotions[ sFirst ].Description ) .. ".", tGuesses );
+	if #tDone == 0 then return Fail( "that promotion isn't available for " .. ( #tDo == 1 and UnitDesc( tDo[ 1 ] ) or "those units" ) .. "." ); end
+	if next( tNamed ) == nil then table.insert( tGuesses, "you didn't say which promotion, so I picked " .. ( #tDone == 1 and "one that suits it" or "ones that suit each unit" ) ); end
+	Reply( "Promoted " .. JoinList( tDone, 12 ) .. ".", tGuesses );
 end
 
 function A.UPGRADE( c )
@@ -1425,7 +1584,7 @@ local BLOCKING_TEXT = {
 	ENDTURN_BLOCKING_PRODUCTION = "a city has nothing to build. Try \"build a warrior in <city>\".",
 	ENDTURN_BLOCKING_POLICY = "we can adopt a social policy. Try \"adopt tradition\".",
 	ENDTURN_BLOCKING_FREE_POLICY = "we get a free social policy. Try \"adopt tradition\".",
-	ENDTURN_BLOCKING_UNIT_PROMOTION = "a unit can be promoted. Try \"promote the archer\".",
+	ENDTURN_BLOCKING_UNIT_PROMOTION = "a unit can be promoted. Try \"promote all\".",
 	ENDTURN_BLOCKING_UNITS = "some units still need orders.",
 	ENDTURN_BLOCKING_UNIT_NEEDS_ORDERS = "some units still need orders.",
 	ENDTURN_BLOCKING_STACKED_UNITS = "two units are standing on the same tile.",
@@ -1539,12 +1698,14 @@ function A.ZOOM_OUT() Events.SerialEventCameraOut( Vector2( 0, 0 ) ); Say( "Zoom
 function A.HELP()
 	Say( "I do whatever you prompt, as precisely as you prompt it. Some examples:" );
 	AddLine( "  [ICON_BULLET]attack the wounded spearman with the archer near Rome, only if we win" );
+	AddLine( "  [ICON_BULLET]all units near Paris attack / attack with everything, only if we win" );
 	AddLine( "  [ICON_BULLET]move the warrior 2 tiles north of Rome / move all swordsmen to Paris" );
 	AddLine( "  [ICON_BULLET]fortify the spearman in Rome / heal it / sleep all workers" );
 	AddLine( "  [ICON_BULLET]settle on the river near Rome / found a city here" );
 	AddLine( "  [ICON_BULLET]build a mine on the hill near Rome / build a road to Paris" );
 	AddLine( "  [ICON_BULLET]build a granary in Rome / queue a warrior in Rome / buy a settler" );
-	AddLine( "  [ICON_BULLET]research writing / adopt tradition / promote the archer / upgrade all units" );
+	AddLine( "  [ICON_BULLET]research writing / adopt tradition / promote all / upgrade all units" );
+	AddLine( "  [ICON_BULLET]again (repeats your last order) / move the archers to Rome and fortify them" );
 	AddLine( "  [ICON_BULLET]status / my units / my cities / enemies / what can Rome build" );
 	AddLine( "  [ICON_BULLET]look at Paris / zoom out / tell my team we attack Paris / end turn" );
 	AddLine( "  Things you leave out, I guess. I'm good at guessing. Mostly." );
@@ -1754,8 +1915,21 @@ local function RunClause( sClause, sRaw, tCities, bQueued )
 	if sAction == "ADOPT" and ( Has( s, "what can" ) or Has( s, "what should" ) or Has( s, "options" ) ) then sAction = "OPTIONS"; end
 	local f = A[ sAction ];
 	if f == nil then Vague( sRaw ); return false; end
+	g_tActed = {};
 	f( c );
-	return true;
+	if #g_tActed > 0 then g_tLastGroup = g_tActed; end
+	return sAction;
+end
+
+-- Actions that change the game; a prompt with one of them is what "again" repeats
+local ORDER_ACTIONS = {
+	ATTACK = true, MOVE = true, FORTIFY = true, SLEEP = true, HEAL = true, SKIP = true, ALERT = true, PILLAGE = true,
+	SETTLE = true, BUILD = true, BUY = true, RESEARCH = true, ADOPT = true, PROMOTE = true, UPGRADE = true,
+};
+
+local function IsRepeat( s )
+	return ( Has( s, "again" ) or Has( s, "repeat" ) or Has( s, "same as last turn" ) or Has( s, "same as before" )
+		or Has( s, "one more time" ) or Has( s, "same thing" ) or Has( s, "same again" ) ) and #FindWords( s, W.ActionSorted ) == 0;
 end
 
 local function OnPrompt( sRaw )
@@ -1776,13 +1950,26 @@ local function OnPrompt( sRaw )
 		Controls.Prompt:TakeFocus();
 		return;
 	end
+	-- "again": the last prompt that gave an order
+	if IsRepeat( s ) then
+		if g_sLastPrompt == nil then
+			Say( "I'd love to repeat myself, but you haven't given me an order yet." );
+			Controls.Prompt:TakeFocus();
+			return;
+		end
+		Say( "Running your last order again: [COLOR_GREY]" .. string.gsub( g_sLastPrompt, "%[", "(" ) .. "[ENDCOLOR]" );
+		sRaw = g_sLastPrompt;
+		s = Normalize( sRaw );
+	end
 	-- A chat message is passed on whole, whatever action words it contains
 	local tClauses = ChatMessage( sRaw ) and { s } or Clauses( s );
+	local bOrder = false;
 	local bOk, sErr = pcall( function()
 		for i, sClause in ipairs( tClauses ) do
-			RunClause( sClause, sRaw, tCities, i > 1 );
+			if ORDER_ACTIONS[ RunClause( sClause, sRaw, tCities, i > 1 ) ] then bOrder = true; end
 		end
 	end );
+	if bOrder then g_sLastPrompt = sRaw; end
 	if not bOk then
 		print( "SkirmClaude error: " .. tostring( sErr ) );
 		Say( "I ran into an unexpected problem and stopped. [COLOR_GREY](" .. tostring( sErr ) .. ")[ENDCOLOR]" );

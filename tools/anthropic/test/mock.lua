@@ -271,6 +271,7 @@ MY_UNITS = {
 	MakeUnit( 0, "UNIT_SETTLER", 4, 4 ),
 	MakeUnit( 0, "UNIT_WORKER", 5, 4 ),
 	MakeUnit( 0, "UNIT_WARRIOR", 2, 2, { hp = 40, promo = true } ),
+	MakeUnit( 0, "UNIT_ARCHER", 6, 6, { promo = true } ),
 };
 ENEMY_UNITS = {
 	MakeUnit( 1, "UNIT_SPEARMAN", 7, 5, { hp = 60 } ),

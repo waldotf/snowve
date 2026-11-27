@@ -59,3 +59,21 @@ for _, s in ipairs( tPrompts ) do
 	print( "> " .. s );
 	fPrompt( s );
 end
+
+-- Group orders, plural, "them", promote all, again
+local tMore = {
+	"all units attack",
+	"attack with everything, only if we win",
+	"move the warriors to paris and fortify them",
+	"fortify the warriors",
+	"promote all",
+	"again",
+	"move the archer 2 tiles north of rome",
+	"again",
+	"do it again",
+}
+for _, s in ipairs( tMore ) do
+	print( "" );
+	print( "> " .. s );
+	fPrompt( s );
+end
