@@ -25510,7 +25510,7 @@
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>1</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
@@ -25528,7 +25528,7 @@
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
@@ -25546,7 +25546,7 @@
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>3</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
@@ -25564,7 +25564,7 @@
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>4</NumBuildings>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 	</Belief_FaithBuildingYieldChanges>
 	
