@@ -73,8 +73,8 @@ TYPE_LIKE_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+$")
 # provenance, outside the installed pack. The imported rows in Override/ are
 # still checked against the pack schema.
 EXCLUDED_RELATIVE_PATHS = {
-    os.path.normpath("tools/civart/warhammer/workshop/ogres/XML/Buildings/Civ5Buildings.xml"),
-    os.path.normpath("tools/civart/warhammer/workshop/ogres/XML/Improvements/Civ5Improvements.xml"),
+    os.path.normpath("tools/civart/warhammer/workshop/ogres/XML/Buildings/Workshop_Civ5Buildings.xml"),
+    os.path.normpath("tools/civart/warhammer/workshop/ogres/XML/Improvements/Workshop_Civ5Improvements.xml"),
 }
 
 
