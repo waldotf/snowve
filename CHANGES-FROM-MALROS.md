@@ -73,6 +73,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Hawk's Spirit**: Aqueducts +3 Gold, +3 Food.
 - **Divine Inspiration**: +2 Faith and +1 Culture from National and World Wonders.
 - **Karma**: +1 Science and +1 Gold from Monuments and Amphitheaters.
+- **Sacred Sites**: +2 Production, +2 Food and +1 Gold in cities with 1 religious building, +3 Production, +3 Food and +1 Gold with 2 or more.
 
 ## Units, buildings and wonders
 

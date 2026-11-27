@@ -9,6 +9,7 @@
 ### Religion
 
 - Karma: +1 Science and +1 Gold from Monuments and Amphitheaters (was +8 Science from the Grand Temple).
+- Sacred Sites: +2 Production, +2 Food and +1 Gold in cities with 1 religious building (was +1 Production, +1 Food). +3 Production, +3 Food and +1 Gold in cities with 2 or more (was +3 Production, +3 Food, and nothing with 3 or more).
 
 ### Buildings
 
