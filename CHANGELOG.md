@@ -6,6 +6,10 @@
 
 - Hanging Gardens: costs 225 Production (was 260).
 
+### Social policies
+
+- Art of War – War Heroes: the free Gallery gives newly trained units +2% Combat Strength per level (was +3%).
+
 ### Religion
 
 - Indulgences: +1 Production, Culture, Faith, Gold, Science and Food in cities following this religion (was no Science).

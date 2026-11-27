@@ -270747,7 +270747,7 @@
 			<PortraitIndex>59</PortraitIndex> 
 			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
 			<CannotBeChosen>true</CannotBeChosen> 
-			<CombatBonusPerLevel>3</CombatBonusPerLevel>
+			<CombatBonusPerLevel>2</CombatBonusPerLevel>
 		</Row>
 		<Row>  
 			<Type>PROMOTION_COLORADO</Type> 
