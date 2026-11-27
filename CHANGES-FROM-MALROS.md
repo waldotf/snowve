@@ -72,6 +72,10 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Kotel**: +6 Happiness.
 - **Hawk's Spirit**: Aqueducts +3 Gold, +3 Food.
 - **Divine Inspiration**: +2 Faith and +1 Culture from National and World Wonders.
+- **Indulgences**: +1 Production, Culture, Faith, Gold, Science and Food in cities following this religion.
+- **The Covenant**: +3 Faith, +1 Culture and +1 Gold from Luxury resources.
+- **Karma**: +1 Science and +1 Gold from Monuments and Amphitheaters.
+- **Sacred Sites**: +2 Production, +2 Food and +2 Gold in cities with 1 religious building, +3 Production, +3 Food and +2 Gold with 2 or more.
 
 ## Units, buildings and wonders
 
@@ -86,6 +90,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Chateau**: must be built next to a Luxury resource.
 - **Blast Furnace**: +1 Production from Coal and Aluminum.
 - **Scriptorium, Gallery, Conservatory**: +1 Culture, +1 Happiness, +1 Tourism.
+- **Opera House**: unlocked with Banking.
 - **Nuclear Missile**: units within 2 tiles take 70 damage, Cities lose 70% Population and half their HP, Cities under 5 Population are destroyed (not original Capitals).
 
 ## Lobby and interface

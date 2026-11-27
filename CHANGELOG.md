@@ -6,6 +6,17 @@
 
 - Hanging Gardens: costs 225 Production (was 260).
 
+### Religion
+
+- Indulgences: +1 Production, Culture, Faith, Gold, Science and Food in cities following this religion (was no Science).
+- The Covenant: +3 Faith, +1 Culture and +1 Gold from Luxury resources (was no Gold).
+- Karma: +1 Science and +1 Gold from Monuments and Amphitheaters (was +8 Science from the Grand Temple).
+- Sacred Sites: +2 Production, +2 Food and +2 Gold in cities with 1 religious building (was +1 Production, +1 Food). +3 Production, +3 Food and +2 Gold in cities with 2 or more (was +3 Production, +3 Food, and nothing with 3 or more).
+
+### Buildings
+
+- Opera House: unlocked with Banking (was Acoustics).
+
 ### Lobby
 
 - Drafter: when one team gets a civ with a very strong unique unit in an era (such as the Janissaries) and the other team has nothing strong in that era, the drafter usually gives the other team a civ of the same tier that is strong in that era. The civs of a pair are also split between the two players so that both teams' strong eras match as well as possible. Every civ still comes up about as often as before.

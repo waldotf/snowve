@@ -24921,9 +24921,27 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_KERMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>8</YieldChange>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_KERMA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_KERMA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_KERMA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DOOMSDAY</BeliefType>
@@ -25480,13 +25498,19 @@
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>1</NumBuildings>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>1</NumBuildings>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>1</NumBuildings>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
@@ -25499,6 +25523,48 @@
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>2</NumBuildings>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>3</NumBuildings>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>3</NumBuildings>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>3</NumBuildings>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>4</NumBuildings>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>4</NumBuildings>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>4</NumBuildings>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>2</YieldChange>
 		</Row>
 	</Belief_FaithBuildingYieldChanges>
 	
@@ -25573,6 +25639,11 @@
 		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
+			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -26276,6 +26347,12 @@
 			<Yield>3</Yield>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_AMBER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_SPIRIT_TREES</BeliefType>
 			<ResourceType>RESOURCE_HARDWOOD</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -26289,9 +26366,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_SPICES</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_CITRUS</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_CITRUS</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26301,9 +26390,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_COCOA</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_COFFEE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_COFFEE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26313,9 +26414,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_COPPER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_CORAL</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_CORAL</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26325,9 +26438,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_COTTON</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_CRAB</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_CRAB</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26337,9 +26462,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_DYE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_FUR</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_FUR</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26349,9 +26486,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_GEMS</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_GOLD</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_GOLD</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26361,9 +26510,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_GLASS</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_INCENSE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_INCENSE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26373,9 +26534,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_IVORY</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_JADE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_JADE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26385,9 +26558,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_LAPIS</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_MARBLE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_MARBLE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26397,9 +26582,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_OLIVE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_PEARLS</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_PEARLS</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26409,9 +26606,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_PERFUME</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_SALT</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_SALT</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26421,9 +26630,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_SILK</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_SILVER</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_SILVER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26433,9 +26654,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_RUBBER</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26445,9 +26678,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_COCONUT</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_SUGAR</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_SUGAR</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26457,9 +26702,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_TEA</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_TOBACCO</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_TOBACCO</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26469,15 +26726,33 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_TRUFFLES</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_WHALE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_WHALE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_WINE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_WINE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		
 		
@@ -45566,7 +45841,7 @@
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_OPERA_HOUSE</BuildingClass> 
 			<ArtDefineTag>OPERA_HOUSE</ArtDefineTag> 
-			<PrereqTech>TECH_ACOUSTICS</PrereqTech> 
+			<PrereqTech>TECH_BANKING</PrereqTech> 
 			<GreatWorkSlotType>GREAT_WORK_SLOT_MUSIC</GreatWorkSlotType> 
 			<GreatWorkCount>1</GreatWorkCount> 
 			<PortraitIndex>49</PortraitIndex> 
