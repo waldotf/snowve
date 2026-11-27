@@ -31,6 +31,10 @@
 
 - Map setup without the installer now works like Snowve's current one. The game data reload that lists the Defiance maps runs before the license screen instead of when the main menu opens, and the "Configuring Game Data" popup says "Updating the Malros Mod's maps" meanwhile. It reloads when the mod's maps changed since the map list was last updated (the DLL now writes a hash of the Maps folder) or a map folder is missing from the list, at most once per game launch. Before, it only reloaded on the one launch where the DLL had to copy files, once per DLL load.
 
+### Fixes
+
+- Natural Wonders: with the game option **Left vs. Right Map?** turned off (for example on a North vs. South map), the second team no longer loses the +1 Happiness of Natural Wonders it finds in the east half of the map. With the option on nothing changes: as before, each team gets no Happiness for finding a Natural Wonder on its own half.
+
 ## 8.5.3-B4.2.1
 
 ### New civilizations
