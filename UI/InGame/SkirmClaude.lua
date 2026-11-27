@@ -30,6 +30,9 @@ local g_tLastUnit = nil;     -- { ID } of the last unit Claude gave an order, fo
 local g_tLastGroup = {};     -- IDs of the units of the last order, for "them"
 local g_tActed = {};         -- IDs of the units of the order being run
 local g_sLastPrompt = nil;   -- last prompt that gave an order, for "again"
+local g_bSmart = false;      -- "make no mistakes": what a prompt leaves open gets the best guess, not the nearest one
+local g_tBattle = nil;       -- smart attacks in progress, one at a time (BattleStep)
+local g_iEndTurnFrames = 0;  -- smart "end turn": frames to wait for the units' orders before the turn ends
 local g_tLastPlace = nil;    -- { X, Y } of the last place Claude used, for "there"
 
 --------------------------------------------------------------------------------------------------------------------
@@ -108,6 +111,7 @@ local RARE = {
 };
 
 local function MaybeRare()
+	if g_bSmart then return; end
 	if math.random( 100 ) <= 4 then
 		AddLine( Pick( RARE ) );
 	end
@@ -281,7 +285,8 @@ local ACTION_WORDS = {
 	{ "SETTLE", { "settle", "found a city", "found the city", "found city", "found", "build a city", "make a city",
 		"new city", "start a city" } },
 	{ "HEAL", { "heal", "recover", "rest" } },
-	{ "FORTIFY", { "fortify", "dig in", "hold position", "hold", "defend", "guard", "entrench" } },
+	{ "DEFEND", { "defend", "protect", "under attack", "repel", "hold the line" } },
+	{ "FORTIFY", { "fortify", "dig in", "hold position", "hold", "guard", "entrench" } },
 	{ "SLEEP", { "sleep", "go to sleep" } },
 	{ "SKIP", { "skip", "do nothing", "stay", "wait" } },
 	{ "ALERT", { "alert", "sentry", "keep watch", "watch" } },
@@ -395,6 +400,37 @@ local function BuildWordLists()
 	for _, tAction in ipairs( ACTION_WORDS ) do
 		for _, sPhrase in ipairs( tAction[ 2 ] ) do
 			W.Action[ sPhrase ] = { Action = tAction[ 1 ] };
+		end
+	end
+
+	-- For the smart picks: wonders, buildings with yields, techs that unlock something, builds per resource
+	W.Wonder, W.YieldBuilding, W.UnlockTech, W.ResourceBuilds = {}, {}, {}, {};
+	for row in GameInfo.Buildings() do
+		local tClass = GameInfo.BuildingClasses[ row.BuildingClass ];
+		if tClass and ( ( tClass.MaxGlobalInstances or -1 ) > 0 or ( tClass.MaxPlayerInstances or -1 ) > 0 or ( tClass.MaxTeamInstances or -1 ) > 0 ) then
+			W.Wonder[ row.ID ] = true;
+		end
+		if row.PrereqTech and GameInfoTypes[ row.PrereqTech ] then W.UnlockTech[ GameInfoTypes[ row.PrereqTech ] ] = true; end
+	end
+	for _, sTable in ipairs( { "Building_YieldChanges", "Building_YieldChangesPerPop", "Building_YieldModifiers" } ) do
+		if GameInfo[ sTable ] then
+			for row in GameInfo[ sTable ]() do
+				if GameInfoTypes[ row.BuildingType ] then W.YieldBuilding[ GameInfoTypes[ row.BuildingType ] ] = true; end
+			end
+		end
+	end
+	for row in GameInfo.Units() do
+		if row.PrereqTech and GameInfoTypes[ row.PrereqTech ] then W.UnlockTech[ GameInfoTypes[ row.PrereqTech ] ] = true; end
+	end
+	if GameInfo.Improvement_ResourceTypes then
+		for row in GameInfo.Improvement_ResourceTypes() do
+			local iRes = GameInfoTypes[ row.ResourceType ];
+			for b in GameInfo.Builds{ ImprovementType = row.ImprovementType } do
+				if iRes then
+					W.ResourceBuilds[ iRes ] = W.ResourceBuilds[ iRes ] or {};
+					table.insert( W.ResourceBuilds[ iRes ], b.ID );
+				end
+			end
 		end
 	end
 
@@ -834,6 +870,12 @@ end
 -- Answers
 --------------------------------------------------------------------------------------------------------------------
 local function Reply( sDone, tGuesses )
+	if g_bSmart then
+		-- Short answers in the heat of battle
+		local sOut = sDone;
+		if tGuesses and #tGuesses > 0 then sOut = sOut .. " [COLOR_GREY](" .. table.concat( tGuesses, "; " ) .. ")[ENDCOLOR]"; end
+		return Say( sOut );
+	end
 	if tGuesses == nil or #tGuesses == 0 then
 		Say( Pick( OPEN_PRECISE ) .. " " .. sDone );
 	else
@@ -844,7 +886,355 @@ local function Reply( sDone, tGuesses )
 end
 
 local function Fail( sWhy )
+	if g_bSmart then return Say( "Not possible: " .. sWhy ); end
 	Say( Pick( OPEN_SORRY ) .. " " .. sWhy );
+end
+
+
+--------------------------------------------------------------------------------------------------------------------
+-- Make no mistakes: best guesses for what a prompt leaves open
+--------------------------------------------------------------------------------------------------------------------
+-- Enemy units within iRadius of a plot
+local function EnemiesNear( pPlot, iRadius )
+	local t = {};
+	for _, u in ipairs( VisibleEnemyUnits() ) do
+		if u:IsCombatUnit() and Dist( u:GetPlot(), pPlot ) <= iRadius then table.insert( t, u ); end
+	end
+	return t;
+end
+
+-- The own city with the most enemy military units within 4 tiles (nil if none is threatened)
+local function MostThreatenedCity()
+	local pBest, iBest = nil, 0;
+	for city in Players[ g_iPlayer ]:Cities() do
+		local n = #EnemiesNear( city:Plot(), 4 );
+		if n > iBest then pBest, iBest = city, n; end
+	end
+	return pBest, iBest;
+end
+
+-- Free tiles for n units around a plot, nearest first (the plot itself counts if free or an own city)
+local function SpreadPlots( pCenter, n, bSea )
+	local t = {};
+	for r = 0, 3 do
+		for _, p in ipairs( PlotsAround( pCenter, r ) ) do
+			if #t < n and Dist( p, pCenter ) == r then
+				local bOwnCity = p:IsCity() and p:GetOwner() == g_iPlayer;
+				if p:IsWater() == bSea and not p:IsMountain() and ( p:GetNumUnits() == 0 or bOwnCity ) and ( bOwnCity or not p:IsCity() ) then
+					table.insert( t, p );
+				end
+			end
+		end
+	end
+	return t;
+end
+
+-- A tile 2 to 3 tiles in front of the known enemy city nearest to pFrom, and that city
+local function FrontPlot( pFrom )
+	local pCity, iBest = nil, 99999;
+	for _, city in ipairs( KnownEnemyCities() ) do
+		local d = Dist( pFrom, city:Plot() );
+		if d < iBest then pCity, iBest = city, d; end
+	end
+	if pCity == nil then return nil; end
+	local pBest, iScore = nil, 99999;
+	for _, p in ipairs( PlotsAround( pCity:Plot(), 3 ) ) do
+		local d = Dist( p, pCity:Plot() );
+		if d >= 2 and not p:IsWater() and not p:IsMountain() then
+			local iS = Dist( pFrom, p ) + ( d == 3 and 1 or 0 );
+			if iS < iScore then pBest, iScore = p, iS; end
+		end
+	end
+	return pBest, pCity;
+end
+
+-- Units waiting for orders hold their position: wounded ones heal, military ones fortify (or sleep), civilians sleep
+-- if bCivilians. Only units within iRadius of pCenter when given. Returns fortified, healing, sleeping.
+local function SmartHoldPosition( pCenter, iRadius, bCivilians )
+	local nF, nH, nS = 0, 0, 0;
+	for u in Players[ g_iPlayer ]:Units() do
+		if u:IsReadyToMove() and ( pCenter == nil or Dist( u:GetPlot(), pCenter ) <= iRadius ) and ( bCivilians or u:IsCombatUnit() ) then
+			local p = u:GetPlot();
+			SelectUnit( u );
+			if u:IsCombatUnit() and u:GetCurrHitPoints() < u:GetMaxHitPoints() / 2 and u:CanStartMission( GameInfoTypes.MISSION_HEAL, -1, -1, p, false ) then
+				PushMission( GameInfoTypes.MISSION_HEAL ); nH = nH + 1;
+			elseif u:IsCombatUnit() and u:CanStartMission( GameInfoTypes.MISSION_FORTIFY, -1, -1, p, false ) then
+				PushMission( GameInfoTypes.MISSION_FORTIFY ); nF = nF + 1;
+			elseif u:CanStartMission( GameInfoTypes.MISSION_SLEEP, -1, -1, p, false ) then
+				PushMission( GameInfoTypes.MISSION_SLEEP ); nS = nS + 1;
+			else
+				PushMission( GameInfoTypes.MISSION_SKIP ); nS = nS + 1;
+			end
+		end
+	end
+	return nF, nH, nS;
+end
+
+local function TargetKey( t )
+	if t.City then return "c" .. t.City:GetOwner() .. ":" .. t.City:GetID(); end
+	return "u" .. t.Unit:GetOwner() .. ":" .. t.Unit:GetID();
+end
+
+local function TargetHP( t )
+	if t.City then return t.City:GetMaxHitPoints() - t.City:GetDamage(); end
+	return t.Unit:GetCurrHitPoints();
+end
+
+local function CanAttackNow( u )
+	return u:IsCombatUnit() and u:MovesLeft() > 0 and not u:IsOutOfAttacks() and u:IsCanAttack();
+end
+
+-- The best attack still worth making, from the current state (nil if none), and the number of units that could
+-- still attack. Order of preference: a kill (taking a city above all), then hits on targets the remaining units can
+-- kill this turn (ranged first, so melee units finish them), then plain good trades. Never a fight the preview says
+-- we lose, no melee attack that leaves the unit under 30 HP without a kill, no melee attack on a city except to take it.
+local function SmartPick( b )
+	local pPlayer = Players[ g_iPlayer ];
+	local tActors = {};
+	for _, iID in ipairs( b.Actors ) do
+		local u = pPlayer:GetUnitByID( iID );
+		if u and not u:IsDead() and not u:IsDelayedDeath() and not b.Skip[ iID ] and CanAttackNow( u ) then table.insert( tActors, u ); end
+	end
+	if #tActors == 0 then return nil, 0; end
+	local tTargets = {};
+	for _, e in ipairs( VisibleEnemyUnits() ) do
+		local t = { Unit = e, Plot = e:GetPlot() };
+		if b.Filter == nil or b.Filter( t ) then table.insert( tTargets, t ); end
+	end
+	for _, city in ipairs( KnownEnemyCities() ) do
+		local t = { City = city, Plot = city:Plot() };
+		if b.Filter == nil or b.Filter( t ) then table.insert( tTargets, t ); end
+	end
+	local tFights, tSum = {}, {};
+	for _, u in ipairs( tActors ) do
+		local bRanged = u:IsCanAttackRanged();
+		for _, t in ipairs( tTargets ) do
+			local bOk;
+			if bRanged then
+				bOk = u:CanRangeStrikeAt( t.Plot:GetX(), t.Plot:GetY(), true, false );
+			else
+				-- Without a path search, a melee unit attacks only targets it surely reaches: adjacent, or with one
+				-- Movement point to spare for terrain, so it never ends its turn next to the enemy without attacking
+				local iDist = Dist( u:GetPlot(), t.Plot );
+				bOk = ( iDist <= 1 or iDist <= MovesLeft( u ) - 1 ) and not u:IsOnlyDefensive()
+					and u:GetDomainType() == ( t.Plot:IsWater() and DomainTypes.DOMAIN_SEA or DomainTypes.DOMAIN_LAND );
+			end
+			if bOk then
+				local iMy, iTheir, bKills, bDies = Predict( u, t.Unit, t.City );
+				local k = TargetKey( t );
+				tSum[ k ] = ( tSum[ k ] or 0 ) + iMy;
+				table.insert( tFights, { Unit = u, Target = t, My = iMy, Their = iTheir, Kills = bKills, Dies = bDies, Ranged = bRanged, Key = k } );
+			end
+		end
+	end
+	local tBest, iBest = nil, nil;
+	for _, fi in ipairs( tFights ) do
+		local u, t = fi.Unit, fi.Target;
+		local iHP = TargetHP( t );
+		local bOk = not fi.Dies;
+		if b.Cond == "SAFE" then bOk = bOk and fi.My >= fi.Their; end
+		if b.Cond == "KILL" then bOk = bOk and fi.Kills; end
+		if bOk and not fi.Ranged and not fi.Kills and u:GetCurrHitPoints() - fi.Their < 30 then bOk = false; end
+		if bOk and t.City and not fi.Ranged and not fi.Kills then bOk = false; end
+		if bOk then
+			local iValue = t.City and 300 or ( CombatPower( t.Unit ) * ( t.Unit:IsRanged() and 2 or 1 ) );
+			local iScore;
+			if fi.Kills then
+				iScore = 3000 + iValue + ( ( t.City and not fi.Ranged ) and 3000 or 0 ) - fi.Their;
+			elseif tSum[ fi.Key ] >= iHP then
+				iScore = 1500 + iValue - iHP + ( fi.Ranged and 200 or 0 ) - fi.Their;
+			else
+				iScore = fi.My - fi.Their + ( fi.Ranged and 30 or 0 );
+				if iScore < 15 then bOk = false; end
+			end
+			if bOk and ( iBest == nil or iScore > iBest ) then tBest, iBest = fi, iScore; end
+		end
+	end
+	return tBest, #tActors;
+end
+
+local function FinishBattle()
+	local b = g_tBattle;
+	g_tBattle = nil;
+	if b == nil then return; end
+	if b.Attacks == 0 then
+		Say( "No attack was worth making, so nobody attacked." );
+	else
+		local sOut = Plural( b.Attacks, "attack" ) .. ", " .. Plural( b.Kills, "kill" );
+		if #b.Captured > 0 then sOut = sOut .. ", captured " .. JoinList( b.Captured ); end
+		if b.Held > 0 then sOut = sOut .. ". " .. Plural( b.Held, "unit" ) .. " held back (no good fight)"; end
+		Say( "Battle done: " .. sOut .. "." );
+	end
+	if b.OnFinish then b.OnFinish( b ); end
+end
+
+-- Smart attacks run one at a time: plan the best attack, send it, wait until the fight is over, plan again with the
+-- real result. tActors may attack once each; fFilter limits the targets; iMax limits the attacks.
+local function StartBattle( tActors, fFilter, sCond, iMax, fOnFinish )
+	if g_tBattle then return Say( "Still busy with the last fight, one moment." ); end
+	local b = { Actors = {}, Filter = fFilter, Cond = sCond, Max = iMax or 60, Skip = {}, Attacks = 0, Kills = 0, Captured = {}, Held = 0, OnFinish = fOnFinish };
+	for _, u in ipairs( tActors ) do table.insert( b.Actors, u:GetID() ); end
+	g_tBattle = b;
+end
+
+-- Called every frame while a battle runs
+local function BattleStep()
+	local b = g_tBattle;
+	if b == nil then return; end
+	local pPlayer = Players[ g_iPlayer ];
+	if not pPlayer:IsTurnActive() then return FinishBattle(); end
+	local p = b.Pending;
+	if p then
+		p.Frames = p.Frames + 1;
+		local u = pPlayer:GetUnitByID( p.UnitID );
+		local bGone = u == nil or u:IsDead() or u:IsDelayedDeath();
+		local bStarted = bGone or u:IsOutOfAttacks() or u:MovesLeft() < p.Moves;
+		if not bStarted then
+			if p.Frames < 150 then return; end
+			-- The order didn't go through: don't pick this unit again
+			b.Skip[ p.UnitID ] = true;
+			b.Pending = nil;
+			b.Attacks = b.Attacks - 1;
+			return;
+		end
+		local bBusy = Game.IsProcessingMessages() or ( not bGone and u:IsInCombat() ) or p.Plot:IsFighting();
+		if p.Frames < 8 or ( bBusy and p.Frames < 900 ) then return; end
+		local sResult = "done";
+		if p.EnemyOwner then
+			local e = Players[ p.EnemyOwner ]:GetUnitByID( p.EnemyID );
+			if e == nil or e:IsDead() or e:IsDelayedDeath() then
+				sResult = "killed";
+				b.Kills = b.Kills + 1;
+			else
+				sResult = e:GetCurrHitPoints() .. " HP left";
+			end
+		else
+			local city = p.Plot:GetPlotCity();
+			if city and city:GetOwner() == g_iPlayer then
+				sResult = "captured";
+				table.insert( b.Captured, city:GetName() );
+			elseif city then
+				sResult = ( city:GetMaxHitPoints() - city:GetDamage() ) .. " HP left";
+			end
+		end
+		if bGone then sResult = sResult .. ", our " .. p.Name .. " fell"; end
+		AddLine( "  [ICON_BULLET]" .. p.Name .. " -> " .. p.TargetName .. ": " .. sResult );
+		b.Skip[ p.UnitID ] = true;
+		b.Pending = nil;
+		return;
+	end
+	if b.Attacks >= b.Max then return FinishBattle(); end
+	local fi, iActors = SmartPick( b );
+	if fi == nil then
+		b.Held = iActors or 0;
+		return FinishBattle();
+	end
+	local u, t = fi.Unit, fi.Target;
+	local sTarget = t.City and t.City:GetName() or ( Txt( Players[ t.Unit:GetOwner() ]:GetCivilizationAdjectiveKey() ) .. " " .. UnitName( t.Unit ) );
+	b.Pending = { UnitID = u:GetID(), Moves = u:MovesLeft(), Frames = 0, Plot = t.Plot, Name = UnitName( u ), TargetName = sTarget,
+		EnemyOwner = t.Unit and t.Unit:GetOwner() or nil, EnemyID = t.Unit and t.Unit:GetID() or nil };
+	b.Attacks = b.Attacks + 1;
+	SelectUnit( u );
+	if fi.Ranged then
+		PushMission( MissionTypes.MISSION_RANGE_ATTACK, t.Plot:GetX(), t.Plot:GetY() );
+	else
+		Game.SelectionListMove( t.Plot, false, false, false );
+	end
+end
+
+-- Best city spot near a settler: river, coast, hills and nearby resources, minus distance
+local function SettleScore( p, pFrom )
+	local iScore = -2 * Dist( p, pFrom );
+	if p:IsRiver() then iScore = iScore + 4; end
+	if p:IsCoastalLand() then iScore = iScore + 2; end
+	if p:IsHills() then iScore = iScore + 2; end
+	for _, q in ipairs( PlotsAround( p, 1 ) ) do
+		if q ~= p and q:GetResourceType( g_iTeam ) ~= nil and q:GetResourceType( g_iTeam ) >= 0 then iScore = iScore + 2; end
+	end
+	return iScore;
+end
+
+-- What a city should build when the prompt doesn't say: the strongest land unit with enemies near, else the
+-- cheapest building that adds yields, else the cheapest item. Returns order, id, name, reason.
+local function SmartItem( city, fCheapest )
+	if #EnemiesNear( city:Plot(), 5 ) > 0 then
+		local iBest, iPow, iCost = nil, -1, 0;
+		for row in GameInfo.Units() do
+			local iP = math.max( row.Combat or 0, row.RangedCombat or 0 );
+			if iP > 0 and row.Domain == "DOMAIN_LAND" and city:CanTrain( row.ID, 0 ) and ( iP > iPow or ( iP == iPow and row.Cost < iCost ) ) then
+				iBest, iPow, iCost = row.ID, iP, row.Cost;
+			end
+		end
+		if iBest then
+			return OrderTypes.ORDER_TRAIN, iBest, Txt( GameInfo.Units[ iBest ].Description ), "enemies are near " .. city:GetName() .. ", so I picked the strongest unit it can train";
+		end
+	end
+	local iBest, iCost = nil, 999999;
+	for row in GameInfo.Buildings() do
+		if W.YieldBuilding[ row.ID ] and not W.Wonder[ row.ID ] and row.Cost > 0 and row.Cost < iCost and city:CanConstruct( row.ID ) then
+			iBest, iCost = row.ID, row.Cost;
+		end
+	end
+	if iBest then
+		return OrderTypes.ORDER_CONSTRUCT, iBest, Txt( GameInfo.Buildings[ iBest ].Description ), "I picked the cheapest building that adds yields";
+	end
+	local iOrder, iID, sName = fCheapest( city, false );
+	if iOrder == nil then return nil; end
+	return iOrder, iID, sName, "I picked " .. sName .. ", it was the cheapest";
+end
+
+-- The best tile near a worker for an improvement ("improve the land"): unimproved own tiles, a resource first, then
+-- tiles that are worked; the build is the resource's improvement, a mine on hills or a farm. Returns plot, build.
+local function SmartImproveTile( u, tTaken )
+	local pFrom = u:GetPlot();
+	local pBest, iBuildBest, iBest = nil, nil, nil;
+	for _, p in ipairs( PlotsAround( pFrom, 4 ) ) do
+		if p:GetOwner() == g_iPlayer and not p:IsCity() and p:GetImprovementType() == -1 and not tTaken[ p ] then
+			local tTry = {};
+			local iRes = p:GetResourceType( g_iTeam );
+			if iRes and iRes >= 0 and W.ResourceBuilds[ iRes ] then
+				for _, iB in ipairs( W.ResourceBuilds[ iRes ] ) do table.insert( tTry, iB ); end
+			end
+			if p:IsHills() and GameInfoTypes.BUILD_MINE then table.insert( tTry, GameInfoTypes.BUILD_MINE ); end
+			if GameInfoTypes.BUILD_FARM then table.insert( tTry, GameInfoTypes.BUILD_FARM ); end
+			for _, iB in ipairs( tTry ) do
+				if u:CanBuild( p, iB, false, true ) then
+					local iScore = -Dist( pFrom, p ) + ( ( iRes and iRes >= 0 ) and 5 or 0 ) + ( p:IsBeingWorked() and 3 or 0 );
+					if iBest == nil or iScore > iBest then pBest, iBuildBest, iBest = p, iB, iScore; end
+					break;
+				end
+			end
+		end
+	end
+	return pBest, iBuildBest;
+end
+
+-- Prompts without an action: a concrete suggestion from the situation
+local function Suggest()
+	local pPlayer = Players[ g_iPlayer ];
+	local tIDs = {};
+	for u in pPlayer:Units() do if CanAttackNow( u ) then table.insert( tIDs, u:GetID() ); end end
+	local fi = SmartPick( { Actors = tIDs, Skip = {} } );
+	if fi then
+		local t = fi.Target;
+		local sTarget = t.City and t.City:GetName() or EnemyDesc( t.Unit );
+		return Say( "Suggestion: " .. UnitName( fi.Unit ) .. " can attack " .. sTarget .. ( fi.Kills and " and should win" or "" ) .. ". Say \"attack\"." );
+	end
+	for city in pPlayer:Cities() do
+		if not city:IsProduction() then return Say( "Suggestion: " .. city:GetName() .. " has nothing to build. Say \"build something in " .. city:GetName() .. "\"." ); end
+	end
+	local iTech = pPlayer:GetCurrentResearch();
+	if ( iTech == nil or iTech < 0 ) and pPlayer:GetNumCities() > 0 then return Say( "Suggestion: we aren't researching anything. Say \"research\"." ); end
+	for row in GameInfo.Policies() do
+		if pPlayer:CanAdoptPolicy( row.ID ) and not pPlayer:HasPolicy( row.ID ) then return Say( "Suggestion: we can adopt a policy. Say \"adopt\"." ); end
+	end
+	for u in pPlayer:Units() do
+		if u:IsPromotionReady() then return Say( "Suggestion: units can be promoted. Say \"promote all\"." ); end
+	end
+	local iReady = 0;
+	for u in pPlayer:Units() do if u:IsReadyToMove() then iReady = iReady + 1; end end
+	if iReady > 0 then return Say( "Suggestion: " .. Plural( iReady, "unit" ) .. " wait for orders. Say \"fortify\", \"move the army\" or \"improve\" for workers." ); end
+	return Say( "Everything is in order. Say \"end turn\"." );
 end
 
 --------------------------------------------------------------------------------------------------------------------
@@ -980,6 +1370,18 @@ function A.ATTACK( c )
 		return Fail( "I can't see any enemy we are at war with." );
 	end
 
+	-- Make no mistakes: what the prompt leaves open is planned attack by attack (one unit and one target named: as said)
+	if g_bSmart and not ( dActor.Named and not dActor.All and bTargetNamed ) then
+		local tKeys = nil;
+		if bTargetNamed then
+			tKeys = {};
+			for _, t in ipairs( tTargets ) do tKeys[ TargetKey( t ) ] = true; end
+		end
+		local fFilter = tKeys and function( t ) return tKeys[ TargetKey( t ) ] == true; end or nil;
+		Say( "Attacking." );
+		return StartBattle( tActors, fFilter, sCond, ( dActor.Named and not dActor.All ) and 1 or 60 );
+	end
+
 	-- Every actor/target pair that can fight this turn
 	local tPairs = {};
 	for _, u in ipairs( tActors ) do
@@ -1081,6 +1483,29 @@ function A.MOVE( c )
 			pDest = ResolvePlace( dDest, tUnits[ 1 ]:GetPlot(), function( p ) return not p:IsMountain() and p ~= tUnits[ 1 ]:GetPlot(); end );
 		end
 	end
+	if pDest == nil and g_bSmart then
+		-- Make no mistakes: to the most threatened city, else in front of the nearest enemy city
+		if not dActor.Named then
+			local tIdle = {};
+			for _, u in ipairs( tUnits ) do if u:IsCombatUnit() and u:IsReadyToMove() then table.insert( tIdle, u ); end end
+			if #tIdle == 0 then return Fail( "no military unit is waiting for orders." ); end
+			tUnits = tIdle;
+			dActor.All, dActor.Named = true, true;
+			table.insert( tGuesses, "you didn't say which units, so I took the military units waiting for orders" );
+		end
+		local city = MostThreatenedCity();
+		if city then
+			pDest = city:Plot();
+			table.insert( tGuesses, city:GetName() .. " is the most threatened city" );
+		else
+			SortUnits( tUnits, dActor, nil );
+			local pFront, pEnemy = FrontPlot( tUnits[ 1 ]:GetPlot() );
+			if pFront then
+				pDest = pFront;
+				table.insert( tGuesses, "no city is threatened, so I sent them toward " .. pEnemy:GetName() );
+			end
+		end
+	end
 	if pDest == nil then
 		return Say( "Where should I move " .. ( dActor.Named and "them" or "which unit" ) .. "? Try \"move the warrior to Rome\" or \"move the archer 2 tiles north of Rome\"." );
 	end
@@ -1097,9 +1522,15 @@ function A.MOVE( c )
 	if not bNamed and #tUnits > 1 then table.insert( tGuesses, "you didn't say which unit, so I picked the closest one, " .. UnitDesc( tMove[ 1 ] ) ); end
 	if dDest.Terrain and #dDest.Cities == 0 and not dDest.Coord then table.insert( tGuesses, "there are many " .. string.lower( dDest.Terrain ) .. " tiles, so I picked the nearest" ); end
 
-	for _, u in ipairs( tMove ) do
+	-- A group spreads over the free tiles around the destination (one unit per tile); an enemy city is attacked as is
+	local tPlots = {};
+	local bEnemyCity = pDest:IsCity() and pDest:GetOwner() ~= g_iPlayer;
+	if #tMove > 1 and not bEnemyCity then
+		tPlots = SpreadPlots( pDest, #tMove, tMove[ 1 ]:GetDomainType() == DomainTypes.DOMAIN_SEA );
+	end
+	for i, u in ipairs( tMove ) do
 		SelectUnit( u );
-		Game.SelectionListMove( pDest, false, c.Queued or false, false );
+		Game.SelectionListMove( tPlots[ i ] or pDest, false, c.Queued or false, false );
 	end
 	g_tLastPlace = { X = pDest:GetX(), Y = pDest:GetY() };
 	local sWho = #tMove == 1 and UnitName( tMove[ 1 ] ) or Plural( #tMove, "unit" );
@@ -1121,6 +1552,12 @@ local function UnitMission( c, sAction )
 	local tInfo = MISSION_ACTIONS[ sAction ];
 	local iMission = GameInfoTypes[ tInfo[ 1 ] ];
 	local d = Describe( c.Text, c.Cities );
+	if g_bSmart and sAction == "FORTIFY" and not d.Named and not d.HasPlace then
+		-- Make no mistakes: every military unit waiting for orders; the badly wounded heal instead
+		local nF, nH = SmartHoldPosition( nil, nil, false );
+		if nF + nH == 0 then return Fail( "no military unit is waiting for orders." ); end
+		return Reply( Plural( nF, "unit" ) .. " fortified, " .. Plural( nH, "wounded unit" ) .. " healing.", { "all military units waiting for orders" } );
+	end
 	local function CanDo( u )
 		if iMission == nil then return false; end
 		if u:CanStartMission( iMission, -1, -1, u:GetPlot(), false ) then return true; end
@@ -1161,6 +1598,34 @@ for sAction in pairs( MISSION_ACTIONS ) do
 	A[ sAction ] = function( c ) return UnitMission( c, sAction ); end
 end
 
+-- "defend Rome", "we're under attack": without make no mistakes the same as fortify. With it: good attacks on the
+-- enemies near the city (named or the most threatened one), then the units near it hold their position.
+function A.DEFEND( c )
+	if not g_bSmart then return UnitMission( c, "FORTIFY" ); end
+	local d = Describe( c.Text, c.Cities );
+	local city = nil;
+	for _, cc in ipairs( d.Cities ) do if cc:GetOwner() == g_iPlayer then city = cc; break; end end
+	local sWhy = "";
+	if city == nil then
+		city = MostThreatenedCity();
+		if city == nil then
+			local nF, nH = SmartHoldPosition( nil, nil, false );
+			return Say( "No city is threatened right now. " .. Plural( nF, "unit" ) .. " fortified, " .. Plural( nH, "wounded unit" ) .. " healing." );
+		end
+		sWhy = " [COLOR_GREY](the most threatened city)[ENDCOLOR]";
+	end
+	local pCity = city:Plot();
+	local tActors = {};
+	for u in Players[ g_iPlayer ]:Units() do
+		if CanAttackNow( u ) and Dist( u:GetPlot(), pCity ) <= 5 then table.insert( tActors, u ); end
+	end
+	Say( "Defending " .. city:GetName() .. "." .. sWhy );
+	StartBattle( tActors, function( t ) return Dist( t.Plot, pCity ) <= 3; end, ConditionOf( c.Text ), 60, function()
+		local nF, nH = SmartHoldPosition( pCity, 4, false );
+		if nF + nH > 0 then Say( "Near " .. city:GetName() .. ": " .. Plural( nF, "unit" ) .. " fortified, " .. Plural( nH, "wounded unit" ) .. " healing." ); end
+	end );
+end
+
 function A.SETTLE( c )
 	local d = Describe( c.Text, c.Cities );
 	local tGuesses = {};
@@ -1180,7 +1645,21 @@ function A.SETTLE( c )
 	else
 		SortUnits( tSettlers, d, nil );
 		local u = tSettlers[ 1 ];
-		if u:CanFound( u:GetPlot() ) then
+		local pSmart = nil;
+		if g_bSmart and not d.Here then
+			-- Make no mistakes: the best spot within 4 tiles (river, coast, hills, resources), the current one included
+			local iBest = nil;
+			for _, p in ipairs( PlotsAround( u:GetPlot(), 4 ) ) do
+				if CanFoundAt( p ) then
+					local iScore = SettleScore( p, u:GetPlot() );
+					if iBest == nil or iScore > iBest then pSmart, iBest = p, iScore; end
+				end
+			end
+		end
+		if pSmart then
+			pDest = pSmart;
+			table.insert( tGuesses, "the best spot nearby, " .. Where( pDest ) );
+		elseif u:CanFound( u:GetPlot() ) then
 			pDest = u:GetPlot();
 			if not d.Here then table.insert( tGuesses, "you didn't say where, so I settled right where it stands" ); end
 		elseif d.Here then
@@ -1261,9 +1740,17 @@ local function WorkerBuild( c, tBuild )
 			pPlot = u:GetPlot();
 			if not d.Here then table.insert( tGuesses, "you didn't say where, so I used the tile it stands on" ); end
 		else
-			local pBest, iBest = nil, 99;
+			local pBest, iBest = nil, nil;
 			for _, p in ipairs( PlotsAround( u:GetPlot(), 4 ) ) do
-				if CanBuildAt( p ) and Dist( u:GetPlot(), p ) < iBest then pBest, iBest = p, Dist( u:GetPlot(), p ); end
+				if CanBuildAt( p ) then
+					-- Nearest; make no mistakes: resources and worked tiles first
+					local iScore = -Dist( u:GetPlot(), p );
+					if g_bSmart then
+						local iRes = p:GetResourceType( g_iTeam );
+						iScore = iScore + ( ( iRes and iRes >= 0 ) and 5 or 0 ) + ( p:IsBeingWorked() and 3 or 0 ) + ( p:GetImprovementType() == -1 and 2 or 0 );
+					end
+					if iBest == nil or iScore > iBest then pBest, iBest = p, iScore; end
+				end
 			end
 			if pBest == nil then return Fail( "there's no tile near " .. UnitDesc( u ) .. " where it can do that." ); end
 			pPlot = pBest;
@@ -1361,9 +1848,16 @@ local function CityBuild( c, bBuy )
 	local iOrder, iID, sName = PromptItem( city, c.After );
 	if iOrder == nil then
 		local bMil = d.Category == "MILITARY" or d.Category == "ANY" or Has( c.Text, "unit" ) or Has( c.Text, "defense" );
-		iOrder, iID, sName = CheapestItem( city, bMil );
-		if iOrder == nil then return Fail( city:GetName() .. " can't build anything right now." ); end
-		table.insert( tGuesses, "you didn't say what, so I picked " .. sName .. " (it seemed cheap)" );
+		if g_bSmart and not bMil then
+			local sWhy;
+			iOrder, iID, sName, sWhy = SmartItem( city, CheapestItem );
+			if iOrder == nil then return Fail( city:GetName() .. " can't build anything right now." ); end
+			table.insert( tGuesses, sWhy );
+		else
+			iOrder, iID, sName = CheapestItem( city, bMil );
+			if iOrder == nil then return Fail( city:GetName() .. " can't build anything right now." ); end
+			table.insert( tGuesses, "you didn't say what, so I picked " .. sName .. " (it seemed cheap)" );
+		end
 	end
 	if not CanCityDo( city, iOrder, iID ) then
 		return Fail( city:GetName() .. " can't " .. ( bBuy and "buy" or "build" ) .. " " .. sName .. " right now." );
@@ -1404,6 +1898,38 @@ function A.BUILD( c )
 		local e = W.Build[ c.Phrase == "chop" and "chop" or "road" ];
 		if e then return WorkerBuild( c, e ); end
 	end
+	if ( c.Phrase == "improve" or c.Phrase == "clear" ) and g_bSmart then
+		-- Make no mistakes: each worker gets the best tile near it and the fitting improvement
+		local d = Describe( c.Text, c.Cities );
+		local tWorkers = FilterByPlace( OwnUnits( d, function( u ) return IsWorker( u ) and u:MovesLeft() > 0; end ), d );
+		if #tWorkers == 0 then return Fail( "you don't have a worker that can move right now." ); end
+		if not d.Named then
+			-- Unnamed: the workers waiting for orders
+			local tIdle = {};
+			for _, u in ipairs( tWorkers ) do if u:IsReadyToMove() then table.insert( tIdle, u ); end end
+			tWorkers = #tIdle > 0 and tIdle or { tWorkers[ 1 ] };
+		elseif not d.All then
+			SortUnits( tWorkers, d, nil );
+			tWorkers = { tWorkers[ 1 ] };
+		end
+		local tTaken, tDone = {}, {};
+		for _, u in ipairs( tWorkers ) do
+			local pPlot, iBuild = SmartImproveTile( u, tTaken );
+			if pPlot then
+				tTaken[ pPlot ] = true;
+				SelectUnit( u );
+				if u:GetPlot() == pPlot then
+					PushMission( MissionTypes.MISSION_BUILD, iBuild, -1, false );
+				else
+					Game.SelectionListMove( pPlot, false, false, false );
+					PushMission( MissionTypes.MISSION_BUILD, iBuild, -1, true );
+				end
+				table.insert( tDone, UnitName( u ) .. ": " .. string.lower( Txt( GameInfo.Builds[ iBuild ].Description ) ) .. " " .. Where( pPlot ) );
+			end
+		end
+		if #tDone == 0 then return Fail( "there's nothing left to improve near your workers." ); end
+		return Reply( JoinList( tDone, 10 ) .. ".", { "the best tiles near each worker" } );
+	end
 	if c.Phrase == "improve" or c.Phrase == "clear" then
 		return Say( "Which improvement? Try \"build a farm near Rome\" or \"chop the forest east of Rome\"." );
 	end
@@ -1424,15 +1950,21 @@ function A.RESEARCH( c )
 		if Teams[ g_iTeam ]:IsHasTech( iTech ) then return Fail( "we already know " .. Txt( GameInfo.Technologies[ iTech ].Description ) .. "." ); end
 		if not pPlayer:CanEverResearch( iTech ) then return Fail( "we can never research " .. Txt( GameInfo.Technologies[ iTech ].Description ) .. "." ); end
 	else
-		local iCost = 999999999;
+		local iCost, iUseful, iUsefulCost = 999999999, nil, 999999999;
 		for row in GameInfo.Technologies() do
 			if pPlayer:CanResearch( row.ID ) then
 				local iC = pPlayer:GetResearchCost( row.ID );
 				if iC < iCost then iTech, iCost = row.ID, iC; end
+				if W.UnlockTech[ row.ID ] and iC < iUsefulCost then iUseful, iUsefulCost = row.ID, iC; end
 			end
 		end
 		if iTech == nil then return Fail( "there is nothing left to research." ); end
-		table.insert( tGuesses, "you didn't say which technology, so I chose " .. Txt( GameInfo.Technologies[ iTech ].Description ) .. ", the cheapest one" );
+		if g_bSmart and iUseful then
+			iTech = iUseful;
+			table.insert( tGuesses, "the cheapest technology that unlocks a unit or building" );
+		else
+			table.insert( tGuesses, "you didn't say which technology, so I chose " .. Txt( GameInfo.Technologies[ iTech ].Description ) .. ", the cheapest one" );
+		end
 	end
 	Network.SendResearch( iTech, pPlayer:GetNumFreeTechs(), -1, false );
 	local sName = Txt( GameInfo.Technologies[ iTech ].Description );
@@ -1460,6 +1992,24 @@ function A.ADOPT( c )
 		if not pPlayer:CanAdoptPolicy( e.Policy ) then return Fail( "we can't adopt " .. sName .. " right now." ); end
 		Network.SendUpdatePolicies( e.Policy, true, true );
 		return Reply( "Adopted " .. sName .. ".", tGuesses );
+	end
+	if g_bSmart then
+		-- Make no mistakes: continue the tree with the most policies
+		local tCount = {};
+		for row in GameInfo.Policies() do
+			if row.PolicyBranchType and pPlayer:HasPolicy( row.ID ) then tCount[ row.PolicyBranchType ] = ( tCount[ row.PolicyBranchType ] or 0 ) + 1; end
+		end
+		local tBest, iBest = nil, -1;
+		for row in GameInfo.Policies() do
+			if pPlayer:CanAdoptPolicy( row.ID ) and not pPlayer:HasPolicy( row.ID ) then
+				local n = tCount[ row.PolicyBranchType or "" ] or 0;
+				if n > iBest then tBest, iBest = row, n; end
+			end
+		end
+		if tBest then
+			Network.SendUpdatePolicies( tBest.ID, true, true );
+			return Reply( "Adopted " .. Txt( tBest.Description ) .. ".", { "continuing the tree with the most policies" } );
+		end
 	end
 	for row in GameInfo.Policies() do
 		if pPlayer:CanAdoptPolicy( row.ID ) and not pPlayer:HasPolicy( row.ID ) then
@@ -1603,6 +2153,18 @@ function A.END_TURN( c )
 			if EndTurnBlockingTypes[ sKey ] == iBlock then sBlock = sText; break; end
 		end
 		local bUnits = iBlock == EndTurnBlockingTypes.ENDTURN_BLOCKING_UNITS or iBlock == EndTurnBlockingTypes.ENDTURN_BLOCKING_UNIT_NEEDS_ORDERS;
+		local bPromo = iBlock == EndTurnBlockingTypes.ENDTURN_BLOCKING_UNIT_PROMOTION;
+		local bStacked = iBlock == EndTurnBlockingTypes.ENDTURN_BLOCKING_STACKED_UNITS;
+		if g_bSmart and ( bUnits or bPromo or bStacked ) then
+			-- Make no mistakes: promote, hold position, then end the turn once the orders are through
+			local nP = 0;
+			for u in pPlayer:Units() do
+				if u:IsPromotionReady() and PromoteUnit( u, {} ) then nP = nP + 1; end
+			end
+			local nF, nH, nS = SmartHoldPosition( nil, nil, true );
+			g_iEndTurnFrames = 20;
+			return Say( "Ending the turn. First: " .. Plural( nP, "promotion" ) .. ", " .. Plural( nF, "unit" ) .. " fortified, " .. Plural( nH, "healing" ) .. ", " .. Plural( nS, "unit" ) .. " asleep." );
+		end
 		if bUnits and bForce then
 			Game.DoControl( GameInfoTypes.CONTROL_FORCEENDTURN );
 			return Reply( "Ending the turn. The idle units will just have to wait.", { "you said anyway, so I didn't move them" } );
@@ -1708,7 +2270,7 @@ function A.HELP()
 	AddLine( "  [ICON_BULLET]again (repeats your last order) / move the archers to Rome and fortify them" );
 	AddLine( "  [ICON_BULLET]status / my units / my cities / enemies / what can Rome build" );
 	AddLine( "  [ICON_BULLET]look at Paris / zoom out / tell my team we attack Paris / end turn" );
-	AddLine( "  Things you leave out, I guess. I'm good at guessing. Mostly." );
+	AddLine( "  Things you leave out, I guess. I'm good at guessing. Mostly. Unless you tell me to make no mistakes." );
 end
 
 function A.STATUS()
@@ -1889,7 +2451,13 @@ local function Clauses( s )
 		end
 		table.insert( t, sRest );
 	end
-	return t;
+	-- Drop empty clauses ("make no mistakes and fortify": the switch phrase is gone, an "and" is left)
+	local tOut = {};
+	for _, sClause in ipairs( t ) do
+		local sTrim = string.gsub( string.gsub( string.gsub( sClause, "^%s*and%s+", "" ), "^%s+", "" ), "%s+$", "" );
+		if sTrim ~= "" and sTrim ~= "and" and sTrim ~= "claude" and sTrim ~= "please" then table.insert( tOut, " " .. sTrim .. " " ); end
+	end
+	return tOut;
 end
 
 local function RunClause( sClause, sRaw, tCities, bQueued )
@@ -1904,7 +2472,7 @@ local function RunClause( sClause, sRaw, tCities, bQueued )
 			sAction, sBefore, sAfter, sPhrase = "END_TURN", " ", " ", sTrim;
 		else
 			local sTalk = SmallTalk( s, sRaw );
-			if sTalk then Say( sTalk ); else Vague( sRaw ); end
+			if sTalk then Say( sTalk ); elseif g_bSmart then Suggest(); else Vague( sRaw ); end
 			return false;
 		end
 	end
@@ -1932,6 +2500,35 @@ local function IsRepeat( s )
 		or Has( s, "one more time" ) or Has( s, "same thing" ) or Has( s, "same again" ) ) and #FindWords( s, W.ActionSorted ) == 0;
 end
 
+-- "make no mistakes" stays on for the rest of the game, stored in the user data under a key for this game
+local function SmartKey()
+	local pPlayer = Players[ g_iPlayer ];
+	local pStart = pPlayer:GetStartingPlot();
+	local iW, iH = Map.GetGridSize();
+	local sKey = "nm_" .. iW .. "x" .. iH .. "_" .. g_iPlayer .. "_" .. ( pStart and ( pStart:GetX() .. "_" .. pStart:GetY() ) or "x" );
+	for i = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
+		local p = Players[ i ];
+		if p and p:IsEverAlive() then sKey = sKey .. "_" .. p:GetCivilizationType(); end
+	end
+	return sKey;
+end
+
+local function SetSmart( bOn )
+	g_bSmart = bOn;
+	pcall( function() Modding.OpenUserData( "SkirmClaude", 1 ).SetValue( SmartKey(), bOn and math.max( 1, Game.GetGameTurn() ) or 0 ); end );
+end
+
+-- On only if it was switched on in this game and not later than now (an earlier save of the same setup: off)
+local function LoadSmart()
+	pcall( function()
+		local iTurn = Modding.OpenUserData( "SkirmClaude", 1 ).GetValue( SmartKey() );
+		g_bSmart = iTurn ~= nil and iTurn > 0 and iTurn <= math.max( 1, Game.GetGameTurn() );
+	end );
+end
+
+local SMART_ON = { "make no mistakes", "dont make mistakes", "don t make mistakes", "dont make any mistakes", "don t make any mistakes", "do not make mistakes", "do not make any mistakes", "no mistakes" };
+local SMART_OFF = { "you can make mistakes again", "make mistakes again", "you can make mistakes", "mistakes are fine", "mistakes are ok" };
+
 local function OnPrompt( sRaw )
 	if sRaw == nil then return; end
 	sRaw = string.gsub( string.gsub( sRaw, "^%s+", "" ), "%s+$", "" );
@@ -1949,6 +2546,20 @@ local function OnPrompt( sRaw )
 		Say( SmallTalk( s, sRaw ) );
 		Controls.Prompt:TakeFocus();
 		return;
+	end
+	-- "make no mistakes" switches the careful mode on; the rest of the prompt still runs
+	local bOn, bOff = HasAny( s, SMART_ON ), HasAny( s, SMART_OFF );
+	if bOn or bOff then
+		SetSmart( bOn );
+		Say( bOn and "Understood. I will make no mistakes." or "Understood. Back to my usual enthusiastic self!" );
+		for _, sPhrase in ipairs( bOn and SMART_ON or SMART_OFF ) do
+			s = string.gsub( s, " " .. sPhrase .. " ", " " );
+		end
+		if #FindWords( s, W.ActionSorted ) == 0 then
+			Controls.Prompt:TakeFocus();
+			return;
+		end
+		sRaw = string.gsub( string.gsub( s, "^ ", "" ), " $", "" );
 	end
 	-- "again": the last prompt that gave an order
 	if IsRepeat( s ) then
@@ -2028,6 +2639,35 @@ ContextPtr:SetUpdate( function()
 		g_iCloseFrames = g_iCloseFrames - 1;
 		CloseChoiceScreens();
 	end
+	if g_tBattle then
+		local bOk, sErr = pcall( BattleStep );
+		if not bOk then
+			g_tBattle = nil;
+			print( "SkirmClaude battle error: " .. tostring( sErr ) );
+			Say( "I ran into an unexpected problem and stopped the attacks. [COLOR_GREY](" .. tostring( sErr ) .. ")[ENDCOLOR]" );
+		end
+	end
+	if g_iEndTurnFrames > 0 then
+		g_iEndTurnFrames = g_iEndTurnFrames - 1;
+		if g_iEndTurnFrames == 0 then
+			local pPlayer = Players[ g_iPlayer ];
+			local iBlock = pPlayer:GetEndTurnBlockingType();
+			if not pPlayer:IsTurnActive() then
+				return;
+			elseif iBlock == EndTurnBlockingTypes.NO_ENDTURN_BLOCKING_TYPE then
+				Game.DoControl( GameInfoTypes.CONTROL_ENDTURN );
+			elseif iBlock == EndTurnBlockingTypes.ENDTURN_BLOCKING_UNITS or iBlock == EndTurnBlockingTypes.ENDTURN_BLOCKING_UNIT_NEEDS_ORDERS
+				or iBlock == EndTurnBlockingTypes.ENDTURN_BLOCKING_STACKED_UNITS or iBlock == EndTurnBlockingTypes.ENDTURN_BLOCKING_UNIT_PROMOTION then
+				Game.DoControl( GameInfoTypes.CONTROL_FORCEENDTURN );
+			else
+				local sBlock = "there's a choice left to make.";
+				for sKey, sText in pairs( BLOCKING_TEXT ) do
+					if EndTurnBlockingTypes[ sKey ] == iBlock then sBlock = sText; break; end
+				end
+				Say( "Before I end the turn: " .. sBlock );
+			end
+		end
+	end
 end );
 
 Events.SerialEventGameMessagePopup.Add( function( tInfo )
@@ -2085,6 +2725,7 @@ local function Init()
 	end
 	g_iTeam = pPlayer:GetTeam();
 	ContextPtr:SetHide( false );
+	LoadSmart();
 	if not g_bGreeted then
 		g_bGreeted = true;
 		Say( "Hello! I'm Claude, and I'll be running " .. Txt( pPlayer:GetCivilizationShortDescriptionKey() ) .. " for you. Everything goes through me: just tell me what to do. Say \"help\" for examples." );

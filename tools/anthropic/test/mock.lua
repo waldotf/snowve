@@ -41,14 +41,14 @@ GameInfo = {
 		{ Type = "UNITCLASS_HORSEMAN", Description = T( "UC_HORSEMAN", "Horseman" ), DefaultUnit = "UNIT_HORSEMAN" },
 	},
 	Units = Table{
-		{ Type = "UNIT_WARRIOR", Class = "UNITCLASS_WARRIOR", Description = T( "U_WARRIOR", "Warrior" ), Cost = 40, Combat = 8, RangedCombat = 0 },
-		{ Type = "UNIT_ARCHER", Class = "UNITCLASS_ARCHER", Description = T( "U_ARCHER", "Archer" ), Cost = 56, Combat = 5, RangedCombat = 7 },
-		{ Type = "UNIT_SPEARMAN", Class = "UNITCLASS_SPEARMAN", Description = T( "U_SPEARMAN", "Spearman" ), Cost = 56, Combat = 11, RangedCombat = 0 },
-		{ Type = "UNIT_SETTLER", Class = "UNITCLASS_SETTLER", Description = T( "U_SETTLER", "Settler" ), Cost = 106, Combat = 0, RangedCombat = 0 },
-		{ Type = "UNIT_WORKER", Class = "UNITCLASS_WORKER", Description = T( "U_WORKER", "Worker" ), Cost = 70, Combat = 0, RangedCombat = 0 },
-		{ Type = "UNIT_MECH", Class = "UNITCLASS_MECH", Description = T( "U_MECH", "Giant Death Robot" ), Cost = 720, Combat = 150, RangedCombat = 0 },
-		{ Type = "UNIT_ANTHROPIC_DEATH_BOT", Class = "UNITCLASS_MECH", Description = T( "U_DB", "Death Bot" ), Cost = 650, Combat = 90, RangedCombat = 0 },
-		{ Type = "UNIT_HORSEMAN", Class = "UNITCLASS_HORSEMAN", Description = T( "U_HORSEMAN", "Horseman" ), Cost = 60, Combat = 12, RangedCombat = 0 },
+		{ Type = "UNIT_WARRIOR", Class = "UNITCLASS_WARRIOR", Description = T( "U_WARRIOR", "Warrior" ), Cost = 40, Combat = 8, RangedCombat = 0, Domain = "DOMAIN_LAND" },
+		{ Type = "UNIT_ARCHER", Class = "UNITCLASS_ARCHER", Description = T( "U_ARCHER", "Archer" ), Cost = 56, Combat = 5, RangedCombat = 7, Domain = "DOMAIN_LAND" },
+		{ Type = "UNIT_SPEARMAN", Class = "UNITCLASS_SPEARMAN", Description = T( "U_SPEARMAN", "Spearman" ), Cost = 56, Combat = 11, RangedCombat = 0, Domain = "DOMAIN_LAND" },
+		{ Type = "UNIT_SETTLER", Class = "UNITCLASS_SETTLER", Description = T( "U_SETTLER", "Settler" ), Cost = 106, Combat = 0, RangedCombat = 0, Domain = "DOMAIN_LAND" },
+		{ Type = "UNIT_WORKER", Class = "UNITCLASS_WORKER", Description = T( "U_WORKER", "Worker" ), Cost = 70, Combat = 0, RangedCombat = 0, Domain = "DOMAIN_LAND" },
+		{ Type = "UNIT_MECH", Class = "UNITCLASS_MECH", Description = T( "U_MECH", "Giant Death Robot" ), Cost = 720, Combat = 150, RangedCombat = 0, Domain = "DOMAIN_LAND" },
+		{ Type = "UNIT_ANTHROPIC_DEATH_BOT", Class = "UNITCLASS_MECH", Description = T( "U_DB", "Death Bot" ), Cost = 650, Combat = 90, RangedCombat = 0, Domain = "DOMAIN_LAND" },
+		{ Type = "UNIT_HORSEMAN", Class = "UNITCLASS_HORSEMAN", Description = T( "U_HORSEMAN", "Horseman" ), Cost = 60, Combat = 12, RangedCombat = 0, Domain = "DOMAIN_LAND" },
 	},
 	BuildingClasses = Table{
 		{ Type = "BUILDINGCLASS_LIBRARY", Description = T( "BC_LIBRARY", "Library" ), DefaultBuilding = "BUILDING_LIBRARY" },
@@ -136,6 +136,12 @@ local function MakePlot( x, y )
 	function p:GetOwner() return self.owner; end
 	function p:IsRevealed() return true; end
 	function p:IsVisible() return true; end
+	function p:IsCity() return self.city ~= nil; end
+	function p:GetPlotCity() return self.city; end
+	function p:GetNumUnits() local n = 0; for _, pl in pairs( Players ) do for _, u in ipairs( pl.units ) do if u.x == self.x and u.y == self.y then n = n + 1; end end end return n; end
+	function p:IsBeingWorked() return false; end
+	function p:GetImprovementType() return -1; end
+	function p:IsFighting() return false; end
 	return p;
 end
 for x = 0, W - 1 do for y = 0, H - 1 do tPlots[ x * 100 + y ] = MakePlot( x, y ); end end
@@ -178,7 +184,9 @@ local function MakeUnit( iOwner, sType, x, y, t )
 	function u:IsCanAttackRanged() return self.ranged; end
 	function u:IsRangedSupportFire() return false; end
 	function u:IsCanAttack() return self.combat > 0; end
-	function u:IsOutOfAttacks() return false; end
+	function u:IsOutOfAttacks() return self.attacked == true; end
+	function u:IsInCombat() return false; end
+	function u:GetMaxHitPoints() return 100; end
 	function u:IsOnlyDefensive() return false; end
 	function u:IsImmobile() return false; end
 	function u:IsFound() return self.found; end
@@ -208,6 +216,8 @@ end
 
 local function MakeCity( iOwner, sName, x, y )
 	local c = { owner = iOwner, name = sName, x = x, y = y, prod = false };
+	Map.GetPlot( x, y ).city = c;
+	function c:GetID() return 1; end
 	function c:GetName() return self.name; end
 	function c:GetOwner() return self.owner; end
 	function c:Plot() return Map.GetPlot( self.x, self.y ); end
@@ -262,6 +272,8 @@ local function MakePlayer( iID, sCiv, tUnits, tCities, iTeam )
 	function p:GetTotalJONSCulturePerTurn() return 4; end
 	function p:GetExcessHappiness() return 6; end
 	function p:GetCurrentResearch() return 0; end
+	function p:IsEverAlive() return true; end
+	function p:GetStartingPlot() return Map.GetPlot( 5, 5 ); end
 	return p;
 end
 
@@ -290,12 +302,34 @@ UI = {
 	LookAt = function( p ) Log( "LookAt " .. p:GetX() .. "," .. p:GetY() ); end,
 	ActivateNotification = function() Log( "ActivateNotification" ); end,
 };
+local function EnemyAt( p )
+	for i, e in ipairs( ENEMY_UNITS ) do if e.x == p:GetX() and e.y == p:GetY() then return e, i; end end
+end
+local function Hit( e, i, iDmg )
+	e.hp = e.hp - iDmg;
+	if e.hp <= 0 then table.remove( ENEMY_UNITS, i ); return true; end
+end
 Game = {
 	GetActivePlayer = function() return 0; end,
 	GetGameTurn = function() return 40; end,
 	IsProcessingMessages = function() return false; end,
-	SelectionListMove = function( p, a, bShift ) Log( "Move unit#" .. pSelected.id .. " to " .. p:GetX() .. "," .. p:GetY() .. ( bShift and " (queued)" or "" ) ); end,
-	SelectionListGameNetMessage = function( m, iMission, d1, d2, _, _, bShift ) Log( "Mission " .. iMission .. " unit#" .. pSelected.id .. " data " .. tostring( d1 ) .. "," .. tostring( d2 ) .. ( bShift and " (queued)" or "" ) ); end,
+	SelectionListMove = function( p, a, bShift )
+		local e, i = EnemyAt( p );
+		if e and Map.PlotDistance( pSelected.x, pSelected.y, p:GetX(), p:GetY() ) <= 2 then
+			local bKill = Hit( e, i, 45 );
+			pSelected.hp = pSelected.hp - 15; pSelected.moves = 0; pSelected.attacked = true;
+			if bKill then pSelected.x, pSelected.y = p:GetX(), p:GetY(); end
+			Log( "Melee unit#" .. pSelected.id .. " hits " .. p:GetX() .. "," .. p:GetY() .. ( bKill and " (kill)" or "" ) );
+			return;
+		end
+		Log( "Move unit#" .. pSelected.id .. " to " .. p:GetX() .. "," .. p:GetY() .. ( bShift and " (queued)" or "" ) );
+	end,
+	SelectionListGameNetMessage = function( m, iMission, d1, d2, _, _, bShift )
+		if iMission == MissionTypes.MISSION_RANGE_ATTACK then
+			local e, i = EnemyAt( Map.GetPlot( d1, d2 ) );
+			if e then local bKill = Hit( e, i, 30 ); pSelected.moves = 0; pSelected.attacked = true; Log( "Ranged unit#" .. pSelected.id .. " hits " .. d1 .. "," .. d2 .. ( bKill and " (kill)" or "" ) ); return; end
+		end
+		Log( "Mission " .. iMission .. " unit#" .. pSelected.id .. " data " .. tostring( d1 ) .. "," .. tostring( d2 ) .. ( bShift and " (queued)" or "" ) ); end,
 	CityPushOrder = function( c, o, id, _, bAppend ) Log( "CityPushOrder " .. c:GetName() .. " order " .. o .. " id " .. id .. ( bAppend and " (append)" or "" ) ); end,
 	CityPurchaseUnit = function( c, id, y ) Log( "PurchaseUnit " .. id .. " yield " .. y ); end,
 	CityPurchaseBuilding = function( c, id, y ) Log( "PurchaseBuilding " .. id .. " yield " .. y ); end,
@@ -328,10 +362,14 @@ ContextPtr = {
 		t.Text = { SetText = function( _, s ) print( "  " .. string.gsub( s, "%[[%u_]+%]", "" ) ); end, GetSizeY = function() return 20; end };
 		t.Box = Control();
 	end,
-	SetInputHandler = function() end, SetUpdate = function() end, SetHide = function() end,
+	SetInputHandler = function() end, SetUpdate = function( self, f ) UPDATE = f; end, SetHide = function() end,
 	LookUpControl = function() return nil; end,
 };
 local function Event() return setmetatable( {}, { __index = function() return function() end; end, __call = function() end } ); end
 Events = setmetatable( {}, { __index = function( t, k ) local e = Event(); rawset( t, k, e ); return e; end } );
 UIManager = { DequeuePopup = function() end };
+local tUserData = {};
+Modding = { OpenUserData = function() return { GetValue = function( k ) return tUserData[ k ]; end, SetValue = function( k, v ) tUserData[ k ] = v; end }; end };
 math.randomseed( 1 );
+
+MOCK_MAKE_UNIT = MakeUnit;
