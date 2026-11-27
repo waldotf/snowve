@@ -130155,7 +130155,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_COVENANT">
 			<Text>
-				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Luxury resources.
+				+3 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Luxury resources.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_COVENANT_SHORT">
