@@ -6,6 +6,10 @@
 
 - Hanging Gardens: costs 225 Production (was 260).
 
+### Religion
+
+- Karma: +1 Science and +1 Gold from Monuments and Amphitheaters (was +8 Science from the Grand Temple).
+
 ### Buildings
 
 - Opera House: unlocked with Banking (was Acoustics).

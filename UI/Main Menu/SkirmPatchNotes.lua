@@ -68,7 +68,8 @@ g_MalrosChanges = {
    "[ICON_PEACE] Faith costs (Quick): Mosque, Gurdwara, Cathedral, Art/Music/Drama House 80, Shinsen 50, Yeshiva 200.",
    "Monasteries +2 [ICON_GOLD] Gold, +1 [ICON_GOLD] Gold per Luxury the city works. Stupas +2 [ICON_FOOD] Food, +2 [ICON_HAPPINESS_1] Happiness. Feed the World: Temples +3 [ICON_FOOD] Food. Zakat: +12 [ICON_GOLD] Gold from the Palace.",
    "Zodiac: Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills +1 [ICON_PEACE] Faith, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food.",
-   "World Church: +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold per 3 followers in foreign cities. Kotel: +6 [ICON_HAPPINESS_1] Happiness. Hawk's Spirit: Aqueducts +3 [ICON_GOLD] Gold, +3 [ICON_FOOD] Food. Divine Inspiration: +2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders."
+   "World Church: +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold per 3 followers in foreign cities. Kotel: +6 [ICON_HAPPINESS_1] Happiness. Hawk's Spirit: Aqueducts +3 [ICON_GOLD] Gold, +3 [ICON_FOOD] Food. Divine Inspiration: +2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders.",
+   "Karma: +1 [ICON_RESEARCH] Science and +1 [ICON_GOLD] Gold from Monuments and Amphitheaters."
   } },
   { Header = "Units, buildings and wonders", Entries = {
    "Archers cannot take Targeting. Siege units cannot take Range or Logistics.",

@@ -130230,7 +130230,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KERMA">
 			<Text>
-				+8 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from the Grand Temple
+				+1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Monuments and Amphitheaters.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KERMA_SHORT">
