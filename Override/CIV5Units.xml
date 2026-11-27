@@ -25643,6 +25643,11 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>

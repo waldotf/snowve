@@ -130135,7 +130135,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [ICON_PEACE] Faith, [ICON_GOLD] Gold, and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in cities following this religion.
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [ICON_PEACE] Faith, [ICON_GOLD] Gold, [ICON_RESEARCH] Science and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] in cities following this religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INDULGENCEZ_SHORT">
