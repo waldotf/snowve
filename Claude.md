@@ -895,8 +895,9 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
   `Assets\DLC`, so a second mod pack (or an old Snowve copy) beside it can override Snowve without changing the
   fingerprint. `GetSnowveOtherDlcMods` (CvDllDatabaseUtility.cpp) lists the sibling folders that hold a `*.Civ5Pkg`
   and are not Firaxis' (`SnowveIsOfficialDlcFolder`: Expansion, Expansion2, Shared, DLC_01-07, DLC_Deluxe,
-  DLC_SP_Maps(_2/_3); a folder with one of those names still counts if it holds a `.dll`, since official DLC never
-  ships a game core; folders named `UI_...`, any case, are always left out: UI mods such as EUI's `UI_bc1` and
+  DLC_SP_Maps(_2/_3), Tablet; a folder with one of those names never counts, whatever it holds: Expansion and
+  Expansion2 ship the game cores `CvGameCore_Expansion1.dll` / `CvGameCore_Expansion2.dll`; folders named `UI_...`,
+  any case, are always left out: UI mods such as EUI's `UI_bc1` and
   `UI_bc1_xits`) into the define
   `SNOWVE_OTHER_DLC_MODS` ("Folder;Folder"). The player gets a note in their own
   lobby; the list travels as a fifth stamp field, sent only when non-empty so plain stamps still parse on older
