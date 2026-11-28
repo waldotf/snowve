@@ -81,7 +81,7 @@
 		<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] reset their turn ({2_Num} this game).</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_TT">
-		<Text>[COLOR_YELLOW]Reset Turn[ENDCOLOR][NEWLINE]Undo this turn: units return to their starting tiles, and founded cities, tile work, tile purchases, trade routes and deals are undone. Unavailable after using a Great Person, spreading a religion or gaining a technology, while at war, and after turn {1_Turn}.</Text>
+		<Text>[COLOR_YELLOW]Reset Turn[ENDCOLOR][NEWLINE]Undo this turn: units return to their starting tiles, deleted units come back, and founded cities, tile work, tile purchases, trade routes and deals are undone. Unavailable after using a Great Person, spreading a religion or gaining a technology, while at war, and after turn {1_Turn}.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_AT_WAR">
 		<Text>[COLOR_NEGATIVE_TEXT]Not available while at war.[ENDCOLOR]</Text>
@@ -124,6 +124,9 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_DEAL_LOCKED">
 		<Text>[COLOR_NEGATIVE_TEXT]A deal this turn traded a city, made peace or war, or included votes.[ENDCOLOR]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_GOLD_SPENT">
+		<Text>[COLOR_NEGATIVE_TEXT]You spent the [ICON_GOLD] Gold from deleting a unit: undoing would leave you in debt.[ENDCOLOR]</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TURN_TIMER_SPEED_HOST_TT"> 
 		<Text>
@@ -298,12 +301,12 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING_HOST">
 		<Text>
-			Reloading: waiting for the other players to leave...
+			Reloading: leaving to host the save...
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_LEAVING">
 		<Text>
-			{1_Host} is reloading the game. Returning to the main menu...
+			{1_Host} is reloading the game. Returning to the main menu, then joining their lobby...
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_RELOAD_NOT_FOUND">
@@ -12790,7 +12793,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 8.1.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -19706,7 +19709,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOAI_HELP"> 
 			<Text>
-				Available at Construction. Can only be built along rivers. No yield of its own: +1 [ICON_CULTURE] Culture for each adjacent Moai, +1 [ICON_FOOD] Food at Civil Service, +1 [ICON_FOOD] Food at Fertilizer and +1 [ICON_GOLD] Gold at Flight.
+				Available at Construction. Can only be built on the coast (not a lake) or along a river. No yield of its own: +1 [ICON_CULTURE] Culture for each adjacent Moai, +1 [ICON_FOOD] Food at Civil Service, +1 [ICON_FOOD] Food at Fertilizer and +1 [ICON_GOLD] Gold at Flight.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOAI_REC"> 
@@ -42773,12 +42776,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_HELP"> 
 			<Text>
-				Available at Construction. Can only be built along rivers. No yield of its own: +1 [ICON_CULTURE] Culture for each adjacent Moai, +1 [ICON_FOOD] Food at Civil Service, +1 [ICON_FOOD] Food at Fertilizer and +1 [ICON_GOLD] Gold at Flight.
+				Available at Construction. Can only be built on the coast (not a lake) or along a river. No yield of its own: +1 [ICON_CULTURE] Culture for each adjacent Moai, +1 [ICON_FOOD] Food at Civil Service, +1 [ICON_FOOD] Food at Fertilizer and +1 [ICON_GOLD] Gold at Flight.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_TEXT"> 
 			<Text>
-				Perhaps better known as the "Easter Island Statues", the Moai are large, humanoid figures carved mostly from volcanic rocks like tuff. 887 of these statues dot Easter Island, and are believed to have been created sometime between 1250 and 1500 AD.  Almost half still remain at the original quarry site, but the rest were transported and erected around the island's coastline.  Easily recognizable by their large heads and elongated features, it is believed that they were individual depictions of deceased ancestors and powerful chiefs.[NEWLINE][NEWLINE]While most scholars agree on why and how the statues were created, the method of their transportation still remains a mystery.  Weighing from 9 to 86 tons a piece, they would have required an amazing feat of engineering to move from quarry to final resting place.[NEWLINE][NEWLINE]In 1994, the Moai statues were given official protection on the UNESCO World Heritage site list.[NEWLINE][NEWLINE]Available at Construction. Can only be built along rivers. No yield of its own: +1 [ICON_CULTURE] Culture for each adjacent Moai, +1 [ICON_FOOD] Food at Civil Service, +1 [ICON_FOOD] Food at Fertilizer and +1 [ICON_GOLD] Gold at Flight.
+				Perhaps better known as the "Easter Island Statues", the Moai are large, humanoid figures carved mostly from volcanic rocks like tuff. 887 of these statues dot Easter Island, and are believed to have been created sometime between 1250 and 1500 AD.  Almost half still remain at the original quarry site, but the rest were transported and erected around the island's coastline.  Easily recognizable by their large heads and elongated features, it is believed that they were individual depictions of deceased ancestors and powerful chiefs.[NEWLINE][NEWLINE]While most scholars agree on why and how the statues were created, the method of their transportation still remains a mystery.  Weighing from 9 to 86 tons a piece, they would have required an amazing feat of engineering to move from quarry to final resting place.[NEWLINE][NEWLINE]In 1994, the Moai statues were given official protection on the UNESCO World Heritage site list.[NEWLINE][NEWLINE]Available at Construction. Can only be built on the coast (not a lake) or along a river. No yield of its own: +1 [ICON_CULTURE] Culture for each adjacent Moai, +1 [ICON_FOOD] Food at Civil Service, +1 [ICON_FOOD] Food at Fertilizer and +1 [ICON_GOLD] Gold at Flight.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_HELP"> 
@@ -67622,7 +67625,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 8.1.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -102322,7 +102325,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 8.1.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.0[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -121312,6 +121315,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Extra Damage from Promotions
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_GOLDENAGEPOINTSLEFT">
+			<Text>
+				Points to Next Golden Age
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_UNEMPLOYEDCITIZENS">
 			<Text>
 				Unemployed Citizens
@@ -137225,7 +137233,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AIRSHIP_HELP"> 
 			<Text>
-				First airship unit, able to move over land and sea.  May cross the center split without restriction, and takes no damage from the Snow Penalty.  Cannot pillage.  Powerful against land targets, but vulnerable to Flyers.
+				First airship unit, able to move over land and sea.  May cross the center split without restriction, and takes no damage from the Snow Penalty.  Cannot pillage or take promotions that add Sight.  Powerful against land targets, but vulnerable to Flyers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AIRSHIP_STRATEGY"> 

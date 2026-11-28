@@ -88,6 +88,7 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_iImprovementUpgrade(NO_IMPROVEMENT),
 	m_bHillsMakesValid(false),
 	m_bWaterAdjacencyMakesValid(false),
+	m_bRequiresCoastOrRiver(false),
 	m_bFreshWaterMakesValid(false),
 	m_bRiverSideMakesValid(false),
 	m_bNoFreshWater(false),
@@ -206,6 +207,7 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	//m_iCultureAdjacentSameType = kResults.GetInt("CultureAdjacentSameType");
 	m_bHillsMakesValid = kResults.GetBool("HillsMakesValid");
 	m_bWaterAdjacencyMakesValid = kResults.GetBool("WaterAdjacencyMakesValid");
+	m_bRequiresCoastOrRiver = kResults.GetBool("RequiresCoastOrRiver");
 	m_bFreshWaterMakesValid = kResults.GetBool("FreshWaterMakesValid");
 	m_bRiverSideMakesValid = kResults.GetBool("RiverSideMakesValid");
 	m_bNoFreshWater = kResults.GetBool("NoFreshWater");
@@ -643,6 +645,13 @@ bool CvImprovementEntry::IsHillsMakesValid() const
 bool CvImprovementEntry::IsWaterAdjacencyMakesValid() const
 {
 	return m_bWaterAdjacencyMakesValid;
+}
+
+// Snowve: can only be built on coast (next to salt water, CvPlot::isCoastalLand) or along a river
+// (CvPlot::isRiverSide). A requirement, not a "makes valid": the tile still needs a valid terrain etc. (Moai)
+bool CvImprovementEntry::IsRequiresCoastOrRiver() const
+{
+	return m_bRequiresCoastOrRiver;
 }
 
 /// Requires fresh water to build

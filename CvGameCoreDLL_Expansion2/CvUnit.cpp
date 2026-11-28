@@ -2405,7 +2405,10 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 			break;
 
 		case COMMAND_DELETE:
+			// Snowve: Reset Turn rebuilds the unit and takes the scrap gold back (CvTurnReset.cpp)
+			GET_PLAYER(getOwner()).BeginTurnResetScrap(*this);
 			scrap();
+			CvPlayer::EndTurnResetScrap();
 			bCycle = true;
 			break;
 
@@ -5954,6 +5957,13 @@ bool CvUnit::canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const
 
 			return false;
 		}
+
+		// Snowve: a civilian dropped by the trait can only land on coast (Tonga), so with none in range
+		// the Paradrop button is greyed out rather than leading to a target screen with nothing to pick
+		if(IsTraitCivilianParadrop() && !HasParadropTarget(pPlot))
+		{
+			return false;
+		}
 	}
 
 	return true;
@@ -5969,11 +5979,46 @@ bool CvUnit::canParadropAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
-	CvPlot* pTargetPlot = GC.getMap().plot(iX, iY);
+	return IsParadropTarget(pPlot, GC.getMap().plot(iX, iY));
+}
+
+
+//	--------------------------------------------------------------------------------
+/// Is there any tile this unit could drop onto from pPlot? Asks IsParadropTarget of every tile in range.
+bool CvUnit::HasParadropTarget(const CvPlot* pPlot) const
+{
+	VALIDATE_OBJECT
+	if(pPlot == NULL)
+	{
+		return false;
+	}
+	const int iRange = getDropRange();
+	for(int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for(int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			const CvPlot* pTargetPlot = plotXYWithRangeCheck(pPlot->getX(), pPlot->getY(), iDX, iDY, iRange);
+			if(pTargetPlot != NULL && IsParadropTarget(pPlot, pTargetPlot))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+
+//	--------------------------------------------------------------------------------
+/// The target half of canParadropAt: can this unit, standing on pPlot, land on pTargetPlot?
+bool CvUnit::IsParadropTarget(const CvPlot* pPlot, const CvPlot* pTargetPlot) const
+{
+	VALIDATE_OBJECT
 	if(NULL == pTargetPlot || pTargetPlot == pPlot)
 	{
 		return false;
 	}
+	const int iX = pTargetPlot->getX();
+	const int iY = pTargetPlot->getY();
 
 	if(!pTargetPlot->isVisible(getTeam()))
 	{
@@ -19151,6 +19196,11 @@ bool CvUnit::isPromotionValid(PromotionTypes ePromotion) const
 	if(IsHoveringUnit() && promotionInfo->IsAllowsEmbarkation())
 		return false;
 
+	// Snowve: units that fly over the tile (DOMAIN_HOVER in their Units row: the Airship, helicopters)
+	// can't take promotions that add Sight, the Airship's Scouting I and II as a Recon unit
+	if(getUnitInfo().GetDomainType() == DOMAIN_HOVER && promotionInfo->GetVisibilityChange() > 0)
+		return false;
+
 	return true;
 }
 
@@ -20445,7 +20495,8 @@ void CvUnit::SetActivityType(ActivityTypes eNewValue)
 
 		auto_ptr<ICvPlot1> pDllSelectionPlot(DLLUI->getSelectionPlot());
 		int iSelectionPlotIndex = (pDllSelectionPlot.get() != NULL)? pDllSelectionPlot->GetPlotIndex() : -1;
-		if(pPlot->GetPlotIndex() == iSelectionPlotIndex)
+		// Snowve: a unit off the map has no plot (SNOWVE-J5, a read of 0x4 here)
+		if(pPlot != NULL && pPlot->GetPlotIndex() == iSelectionPlotIndex)
 		{
 			DLLUI->setDirty(PlotListButtons_DIRTY_BIT, true);
 			DLLUI->setDirty(SelectionButtons_DIRTY_BIT, true);

@@ -559,8 +559,8 @@ target; marks hidden with the Player Indicators eye count too). The question say
 ## Reset Turn button (CvTurnReset.cpp, UI/MiniMapPanel.lua)
 
 The top button of the minimap column undoes the player's turn: units back where they started it (tile, moves,
-embarked state, orders cleared), cities founded this turn destroyed and their settler rebuilt, tile work and chops
-taken back, deals made this turn broken on both sides. Never while at war with a civ or city-state (barbarians
+embarked state, orders cleared), units deleted this turn rebuilt, cities founded this turn destroyed and their
+settler rebuilt, tile work and chops taken back, deals made this turn broken on both sides. Never while at war with a civ or city-state (barbarians
 don't count), whatever the lobby set; otherwise as often as the player likes, up to a turn the host picks.
 
 - **Lobby option:** "Reset Turn until turn [50]", a checkbox with a number box beside Hide Enemy Scores, built the
@@ -601,6 +601,17 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   `CvGameTrade::EmptyTradeRoute` first (a route can start in a city founded this turn) and rebuilds the unit unsent.
   Route yields and city-state route quests only happen in turn processing, so nothing else needs undoing. Moving a
   trade unit to a new home city (`changeTradeUnitHomeCity`, a `setXY` teleport) records its start of turn too.
+- **Units deleted** (`COMMAND_DELETE` in `CvUnit::doCommand` -> `BeginTurnResetScrap`, `scrap()`,
+  `EndTurnResetScrap`): recorded as used up and rebuilt where they started the turn, like a founding settler. Only the
+  player's own Delete command: `scrap()` itself is also the AI's and the bankruptcy disband's. A religious unit keeps
+  its religion, strength and spreads left (`iReligion`/`iReligiousStrength`/`iSpreadsLeft`, saved from CvPlayer
+  version 24: `initUnit` would give it the religion of the city it stands in). Cargo that dies with its transport is
+  rebuilt too, on the transport's start tile after it, so it loads again. A Great Person deleted doesn't count as used
+  up (`s_iTurnResetScrapDepth` skips `RecordTurnResetUnitKilled`). A unit the founding of a city created this turn
+  (Honor's Great General) isn't rebuilt, since the reset removes it anyway. The scrap gold (own land only) goes into
+  `m_iTurnResetGold` as a negative amount and is taken back; if that would leave the player in debt, because the
+  gold went on something the reset keeps (a purchase in an older city, an upgrade), the reset is refused
+  (`TURN_RESET_GOLD_SPENT`).
 - **Deals** (`CvGameDeals::DoCancelTurnResetDeals`): every deal the player made this game turn, either side.
   Lasting items end as on cancellation; lump-sum gold, the deal's gold costs, embassies and friendship are
   handed back. A deal with a city, peace, third-party war/peace or votes blocks the reset (`TURN_RESET_DEAL_LOCKED`).
@@ -641,7 +652,7 @@ don't count), whatever the lobby set; otherwise as often as the player likes, up
   turn is already active with the new turn number, and players are activated one by one (a teammate's research
   would otherwise block a player already active).
 - **Refused** for the rest of the turn once a Great Person is used up (planted, bulbed, trade mission, golden age,
-  religion, gifted or deleted): `CvUnit::kill` -> `RecordTurnResetUnitKilled` sets `m_bTurnResetGreatPersonUsed`
+  religion or gifted; not deleted, see above): `CvUnit::kill` -> `RecordTurnResetUnitKilled` sets `m_bTurnResetGreatPersonUsed`
   (`TURN_RESET_GREAT_PERSON`, saved with the player). A Prophet spreading with charges left isn't used up.
 - Network, confirmed before applying: `Network.SendGiftUnit( -1, -1000 - Player:GetTurnResetFingerprint() )` (codes
   from `CvPlayer::TURN_RESET_MESSAGE_BASE` down) is only a request. The fingerprint hashes whether the reset is
@@ -742,9 +753,10 @@ and in multiplayer only on a launch from the staging room. No DLL code.
 
 - In game (`UI/SnowveReload.lua`, loaded from `UI/InGame.xml` after SnowveTurnResetLock): a confirmation names the
   save and its turn (`PreGame.GetFileHeader`). On Reload the host sends `{SNR=<token>}` as chat to everyone
-  (`UI/DiploCorner.lua` hides `{SNR` lines), and leaves once nobody else is connected or after 8 s: leaving last
-  keeps the engine from migrating the host. A client that gets the line from `Matchmaking.GetHostID()` (a player ID
-  in game, as `UI/UI/MPList.lua` uses it) leaves at once. Both leave with `Events.ExitToMainMenu()`.
+  (`UI/DiploCorner.lua` hides `{SNR` lines), and leaves half a second later (time for the line to go out) without
+  waiting for the others; the engine may migrate the host among them meanwhile, which doesn't matter, as they leave
+  too. A client that gets the line from `Matchmaking.GetHostID()` (a player ID in game, as `UI/UI/MPList.lua` uses
+  it) leaves at once. Both leave with `Events.ExitToMainMenu()`.
 - Carried to the front end in this machine's `SnowveData` user data, numbers only (`SnowveReload_SetPending`): role,
   token, time, internet or LAN. It expires after 300 s and is cleared once acted on, so the front end does nothing
   unless a reload is under way.
@@ -752,8 +764,10 @@ and in multiplayer only on a launch from the staging room. No DLL code.
   a `pcall`. The host re-finds the `AutoSave_Post_` of the pending turn and hosts it as `LoadMenu.lua` does
   (`SetLoadFileName`, `SetWorldSize`, `HostInternetGame`/`HostLANGame` with `ReadActiveSlotCountFromSaveGame()`),
   lobby name `Snowve reload <token>`; the engine then opens the staging room. Everyone else gets the server browser
-  (`MultiplayerSelectScreen/LobbyScreen`), where `UI/Lobby.lua` refreshes every 5 s for up to 120 s and joins the
-  lobby with that name (`SnowveReload_TryJoin`). Back leaves the search. On any failure a popup says to finish by hand.
+  (`MultiplayerSelectScreen/LobbyScreen`), where `UI/Lobby.lua` refreshes every 3 s for up to 120 s and joins the
+  original host's lobby with that name (`SnowveReload_TryJoin`), not before 10 s after the browser opened
+  (`SNOWVE_RELOAD_JOIN_DELAY_SECONDS`; a match found sooner is joined then), so the host has had time to host it.
+  Back leaves the search. On any failure a popup says to finish by hand.
 - The save is picked by the turn in its name, not by file time: the autosave folder keeps later turns from earlier
   sessions. The turn goes to the front end in the pending reload (`ReloadTurn`). Among several of that turn the newest
   by `UI.GetSavedGameModificationTimeRaw` wins; its halves are signed 32-bit, so a negative low half gets 2^32 added.

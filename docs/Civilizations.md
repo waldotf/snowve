@@ -2022,7 +2022,7 @@ Stronger Longswordsmen replacement. Does not require Iron. Begins with the Amphi
 ### Unique Improvement
 
 #### Moai
-Available at Construction. Can only be built along rivers. No yield of its own: +1 Culture for each adjacent Moai, +1 Food at Civil Service, +1 Food at Fertilizer and +1 Gold at Flight.
+Available at Construction. Can only be built on the coast (not a lake) or along a river. No yield of its own: +1 Culture for each adjacent Moai, +1 Food at Civil Service, +1 Food at Fertilizer and +1 Gold at Flight.
 
 ---
 

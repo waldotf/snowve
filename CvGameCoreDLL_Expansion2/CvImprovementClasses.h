@@ -79,6 +79,7 @@ public:
 
 	bool IsHillsMakesValid() const;
 	bool IsWaterAdjacencyMakesValid() const;
+	bool IsRequiresCoastOrRiver() const;
 	bool IsFreshWaterMakesValid() const;
 	bool IsRiverSideMakesValid() const;
 	bool IsNoFreshWater() const;
@@ -195,6 +196,7 @@ protected:
 
 	bool m_bHillsMakesValid;
 	bool m_bWaterAdjacencyMakesValid;
+	bool m_bRequiresCoastOrRiver;
 	bool m_bFreshWaterMakesValid;
 	bool m_bRiverSideMakesValid;
 	bool m_bNoFreshWater;

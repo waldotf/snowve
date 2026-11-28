@@ -12985,6 +12985,13 @@ Fruitstrike
 			<Type>REPLAYDATASET_PROMOTIONDAMAGE</Type>
 			<Description>TXT_KEY_REPLAY_DATA_PROMOTIONDAMAGE</Description>
 		</Row>
+		<!-- Golden Age points (excess happiness) still needed for the next golden age: threshold minus meter, at least 0.
+		     The meter doesn't fill during a golden age, so the line is flat then; see CvPlayer::GatherPerTurnReplayStats -->
+		<Row>
+			<ID>117</ID>
+			<Type>REPLAYDATASET_GOLDENAGEPOINTSLEFT</Type>
+			<Description>TXT_KEY_REPLAY_DATA_GOLDENAGEPOINTSLEFT</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

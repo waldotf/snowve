@@ -5,10 +5,11 @@
 -- LuaEvents.SnowveReloadOpen( mode )). This screen names the AutoSave_Post_ save of the previous turn, or says the game
 -- will be saved as it is, and asks to confirm. On Reload the host (Save and Reload: after saving) sends a
 -- chat line "{SNR=<token>}" to everyone (UI/DiploCorner.lua hides it), sets its pending reload (SnowveReloadUtils.lua)
--- and waits for every other player to leave, at most EXIT_WAIT_SECONDS, before leaving itself: leaving last keeps
--- the game from handing the host role to someone else. Every other client that gets the line from the host sets its
--- own pending reload (to join) and leaves at once. The front end carries on: UI/MainMenu.lua hosts the save on the
--- host, UI/Lobby.lua finds and joins that lobby everywhere else.
+-- and leaves at once (after LEAVE_SECONDS, so the line goes out), without waiting for the others: their game may hand
+-- itself a new host meanwhile, but they are leaving too, and the reload lobby is the original host's. Every other
+-- client that gets the line from the host sets its own pending reload (to join) and leaves at once. The front end
+-- carries on: UI/MainMenu.lua hosts the save on the host, UI/Lobby.lua finds that lobby everywhere else and joins it
+-- a few seconds after the server browser opens, once the host has had time to host it.
 -- The save screen's buttons (UI/SaveMenu.lua, LuaEvents.SnowveReloadOpen( mode, true )) are personal, for any player:
 -- no chat line, this player sets a pending reload as host and leaves at once; the others stay in the game (the
 -- engine hands the host role on if it was the host) and can join the new lobby from the server list.
@@ -17,12 +18,10 @@
 include( "SnowveReloadUtils" );
 
 local CHAT_CODE_PATTERN = "{SNR=(%d+)}";
-local EXIT_WAIT_SECONDS = 8;		-- the host leaves once nobody else is connected, or after this
-local CLIENT_EXIT_SECONDS = 0.5;	-- long enough to draw the status line first
+local LEAVE_SECONDS = 0.5;	-- long enough to draw the status line first, and for the host's chat line to go out
 
 local g_bOpen = false;
 local g_bLeaving = false;
-local g_bHostLeaving = false;
 local g_fLeaveAt = nil;			-- os.clock() at which to leave
 local g_iMode = SNOWVE_RELOAD_MODE_AUTOSAVE;	-- the confirmation: which reload
 local g_bLocal = false;							-- the confirmation: personal (the save screen's), not everyone's
@@ -47,16 +46,6 @@ local function ShowStatus( sText )
 	Controls.Status:SetText( sText );
 	Controls.StatusBox:SetHide( false );
 	Show();
-end
-
-local function AnyoneElseConnected()
-	local iActive = Game.GetActivePlayer();
-	for iPlayer = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
-		if iPlayer ~= iActive and Network.IsPlayerConnected( iPlayer ) then
-			return true;
-		end
-	end
-	return false;
 end
 
 local function Leave()
@@ -120,14 +109,12 @@ Controls.Yes:RegisterCallback( Mouse.eLClick, function()
 	local iToken = math.random( 10000, 99999 );
 	SnowveReload_SetPending( SNOWVE_RELOAD_ROLE_HOST, iToken, PreGame.IsInternetGame(), iTurn, g_iMode );
 	g_bLeaving = true;
+	g_fLeaveAt = os.clock() + LEAVE_SECONDS;
 	if g_bLocal then
-		-- Personal: nobody else is told; leave once the status line is drawn
-		g_fLeaveAt = os.clock() + CLIENT_EXIT_SECONDS;
+		-- Personal: nobody else is told
 		ShowStatus( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_RELOAD_LEAVING_LOCAL" ) );
 		return;
 	end
-	g_bHostLeaving = true;
-	g_fLeaveAt = os.clock() + EXIT_WAIT_SECONDS;
 	Network.SendChat( "{SNR=" .. iToken .. "}", -1, -1 );
 	ShowStatus( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_RELOAD_LEAVING_HOST" ) );
 end );
@@ -143,7 +130,7 @@ Events.GameMessageChat.Add( function( iFromPlayer, iToPlayer, sText, eTargetType
 	end
 	SnowveReload_SetPending( SNOWVE_RELOAD_ROLE_JOIN, tonumber( sToken ), PreGame.IsInternetGame() );
 	g_bLeaving = true;
-	g_fLeaveAt = os.clock() + CLIENT_EXIT_SECONDS;
+	g_fLeaveAt = os.clock() + LEAVE_SECONDS;
 	local pHost = Players[ iFromPlayer ];
 	ShowStatus( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_RELOAD_LEAVING", pHost ~= nil and pHost:GetNickName() or "" ) );
 end );
@@ -153,7 +140,7 @@ ContextPtr:SetUpdate( function()
 	if g_fLeaveAt == nil then
 		return;
 	end
-	if os.clock() >= g_fLeaveAt or ( g_bHostLeaving and not AnyoneElseConnected() ) then
+	if os.clock() >= g_fLeaveAt then
 		Leave();
 	end
 end );

@@ -8,6 +8,7 @@
 	- trade routes sent: cancelled, and the caravan or cargo ship rebuilt unsent on its start tile; one moved to a
 	  new home city goes back to where it started the turn
 	- tiles bought with gold: back to their old owner, the gold refunded and the next tile's price back down
+	- units deleted: rebuilt where they started the turn (cargo that died with them too), the scrap gold taken back
 	- tile work: progress taken off, finished improvements, roads and chopped features put back, chop
 	  production and food taken back from the city, build gold refunded, a Work Boat used up rebuilt
 	- deals made this turn: broken on both sides (CvGameDeals::DoCancelTurnResetDeals)
@@ -48,6 +49,10 @@
 	  processing (CvPlayer::setTurnActive -> doTurn) doesn't count: Begin/EndTurnResetTurnProcessing wrap it.
 	- CvUnit::kill -> RecordTurnResetUnitKilled: a Great Person used up during the turn (planted, bulbed, trade
 	  mission, golden age, ...) blocks the reset for the rest of the turn, since its effect can't be undone
+	- CvUnit::doCommand(COMMAND_DELETE) -> BeginTurnResetScrap, CvUnit::scrap, EndTurnResetScrap: the unit and its
+	  cargo recorded as used up, and the scrap gold as negative m_iTurnResetGold. A Great Person deleted isn't
+	  "used up": deleting it does nothing to undo. Taking the gold back must not leave the player in debt (it may
+	  have gone on something the reset keeps, a purchase in an older city or an upgrade): TURN_RESET_GOLD_SPENT.
 	For humans, queued multi-turn orders (ongoing builds, long moves) only run once the turn is ended, when the
 	reset is no longer available, so everything recorded while the turn is active came from this turn's orders.
 
@@ -74,6 +79,9 @@
 // Depth of players' turn-start processing in progress (CvPlayer::setTurnActive -> doTurn, doTurnUnits). Not saved:
 // it only spans that call.
 static int s_iTurnResetTurnProcessingDepth = 0;
+
+// A unit being deleted (CvUnit::doCommand(COMMAND_DELETE), Begin/EndTurnResetScrap). Not saved: it only spans that call.
+static int s_iTurnResetScrapDepth = 0;
 
 // A requested reset waiting to be confirmed, per requesting player. Each client's own view, not saved and not
 // part of the game state: it only drives the replies, the lock screen and the requester's decision.
@@ -152,11 +160,15 @@ void CvPlayer::RecordUnitTurnStart(const CvUnit& kUnit)
 	kEntry.iExperience = 0;
 	kEntry.iLevel = 0;
 	kEntry.iDamage = 0;
+	kEntry.iReligion = NO_RELIGION;
+	kEntry.iReligiousStrength = 0;
+	kEntry.iSpreadsLeft = -1;
 	m_aTurnResetUnits.push_back(kEntry);
 }
 
 //	--------------------------------------------------------------------------------
-/// The unit is about to be used up (founding a city, or a build that uses it up): remember what it takes to rebuild it
+/// The unit is about to be used up (founding a city, a build that uses it up, a trade route, deleted): remember what
+/// it takes to rebuild it
 void CvPlayer::RecordUnitConsumed(const CvUnit& kUnit)
 {
 	RecordUnitTurnStart(kUnit);
@@ -176,6 +188,9 @@ void CvPlayer::RecordUnitConsumed(const CvUnit& kUnit)
 			kEntry.iLevel = kUnit.getLevel();
 			kEntry.iDamage = kUnit.getDamage();
 			kEntry.strName = kUnit.getNameNoDesc();
+			kEntry.iReligion = kUnit.GetReligionData()->GetReligion();
+			kEntry.iReligiousStrength = kUnit.GetReligionData()->GetReligiousStrength();
+			kEntry.iSpreadsLeft = std::max(0, kUnit.GetReligionData()->GetSpreadsLeft());
 			kEntry.aiPromotions.clear();
 			for(int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 			{
@@ -204,16 +219,83 @@ void CvPlayer::RecordTurnResetTradeRoute(int iRouteID, const CvUnit& kUnit)
 
 //	--------------------------------------------------------------------------------
 /// From CvUnit::kill. A Great Person going away during this player's turn was used up (planted, bulbed, trade
-/// mission, golden age, gifted, disbanded): what it did can't be undone, so the reset is off until next turn.
+/// mission, golden age, gifted, ...): what it did can't be undone, so the reset is off until next turn.
 /// DoTurnReset itself removes Honor's free Great General; that sets the flag too, but the reset then starts the
-/// turn's record over, which clears it.
+/// turn's record over, which clears it. Not for one deleted (BeginTurnResetScrap): the reset rebuilds it.
 void CvPlayer::RecordTurnResetUnitKilled(const CvUnit& kUnit)
 {
-	if(!kUnit.IsGreatPerson() || !isTurnActive() || !PrepareTurnReset())
+	if(s_iTurnResetScrapDepth > 0 || !kUnit.IsGreatPerson() || !isTurnActive() || !PrepareTurnReset())
 	{
 		return;
 	}
 	m_bTurnResetGreatPersonUsed = true;
+}
+
+//	--------------------------------------------------------------------------------
+/// From CvUnit::doCommand(COMMAND_DELETE), just before CvUnit::scrap: the unit and any cargo dying with it
+/// (CvUnit::kill kills a transport's cargo) are recorded as used up, so the reset rebuilds them, and the scrap gold
+/// it is about to pay is taken off m_iTurnResetGold, so the reset takes it back. Until EndTurnResetScrap, killing a
+/// Great Person doesn't count as using it up. A unit that appeared while founding a city this turn (Honor's Great
+/// General) isn't rebuilt: the reset removes it anyway.
+void CvPlayer::BeginTurnResetScrap(const CvUnit& kUnit)
+{
+	s_iTurnResetScrapDepth++;
+	if(kUnit.getOwner() != GetID() || !isHuman() || !isTurnActive() || s_iTurnResetTurnProcessingDepth > 0 ||
+	        kUnit.plot() == NULL || !kUnit.canScrap() || !PrepareTurnReset())
+	{
+		return;
+	}
+	CvPlot* pPlot = kUnit.plot();
+	// what CvUnit::scrap pays: on our own land only, cargo included
+	if(pPlot->getOwner() == GetID())
+	{
+		m_iTurnResetGold -= kUnit.GetScrapGold();
+	}
+
+	int iTransportEntry = -1;
+	if(std::find(m_aiTurnResetCreatedUnits.begin(), m_aiTurnResetCreatedUnits.end(), kUnit.GetID()) == m_aiTurnResetCreatedUnits.end())
+	{
+		RecordUnitConsumed(kUnit);
+		for(unsigned int ui = 0; ui < m_aTurnResetUnits.size(); ui++)
+		{
+			if(m_aTurnResetUnits[ui].iUnitID == kUnit.GetID())
+			{
+				iTransportEntry = (int)ui;
+				break;
+			}
+		}
+	}
+
+	// Cargo goes back aboard: one that didn't move by itself this turn is rebuilt where the transport started the
+	// turn, after it (entries are rebuilt in order), so it loads onto it again (CvUnit::setXY -> load)
+	for(int iI = 0; iI < pPlot->getNumUnits(); iI++)
+	{
+		const CvUnit* pCargo = pPlot->getUnitByIndex(iI);
+		if(pCargo == NULL || pCargo->getTransportUnit() != &kUnit ||
+		        std::find(m_aiTurnResetCreatedUnits.begin(), m_aiTurnResetCreatedUnits.end(), pCargo->GetID()) != m_aiTurnResetCreatedUnits.end())
+		{
+			continue;
+		}
+		const unsigned int uiBefore = m_aTurnResetUnits.size();
+		RecordUnitConsumed(*pCargo);
+		if(m_aTurnResetUnits.size() > uiBefore && iTransportEntry >= 0)
+		{
+			TurnResetUnit& kCargoEntry = m_aTurnResetUnits.back();
+			kCargoEntry.iX = m_aTurnResetUnits[iTransportEntry].iX;
+			kCargoEntry.iY = m_aTurnResetUnits[iTransportEntry].iY;
+			kCargoEntry.bEmbarked = false;
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// After CvUnit::scrap (see BeginTurnResetScrap)
+void CvPlayer::EndTurnResetScrap()
+{
+	if(s_iTurnResetScrapDepth > 0)
+	{
+		s_iTurnResetScrapDepth--;
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -783,7 +865,7 @@ int CvPlayer::GetTurnResetBlocker() const
 	const bool bDeals = (pDeals != NULL && pDeals->HasTurnResetDeal(GetID()));
 	const bool bRecorded = (m_iTurnResetTurn == kGame.getGameTurn()) &&
 	                       (!m_aTurnResetUnits.empty() || !m_aTurnResetPlots.empty() || !m_aTurnResetCities.empty() ||
-	                        !m_aTurnResetChops.empty() || !m_aiTurnResetPlotBuys.empty() || m_iTurnResetGold > 0);
+	                        !m_aTurnResetChops.empty() || !m_aiTurnResetPlotBuys.empty() || m_iTurnResetGold != 0);
 	if(!bDeals && !bRecorded)
 	{
 		return TURN_RESET_NOTHING_TO_RESET;
@@ -803,6 +885,18 @@ int CvPlayer::GetTurnResetBlocker() const
 		{
 			return TURN_RESET_CITY_PURCHASE;
 		}
+	}
+
+	// The gold the reset gives back (tile work, tiles bought) and takes back (units deleted) must not leave the player
+	// in debt: the scrap gold may have gone on something the reset keeps (a purchase in an older city, an upgrade)
+	int iGoldBack = m_iTurnResetGold;
+	for(unsigned int ui = 0; ui + 1 < m_aiTurnResetPlotBuys.size(); ui += 2)
+	{
+		iGoldBack += m_aiTurnResetPlotBuys[ui + 1];
+	}
+	if(GetTreasury()->GetGold() + iGoldBack < 0)
+	{
+		return TURN_RESET_GOLD_SPENT;
 	}
 
 	// a tile a unit started on may hold another player's unit or city now. Any other player, teammates too: one unit
@@ -1163,6 +1257,13 @@ bool CvPlayer::DoTurnReset()
 				{
 					pUnit->setName(kEntry.strName);
 				}
+				// initUnit gave a religious unit the religion of the city it stands in, with full spreads
+				if(kEntry.iSpreadsLeft >= 0 && (pUnit->getUnitInfo().IsSpreadReligion() || pUnit->getUnitInfo().IsRemoveHeresy()))
+				{
+					pUnit->GetReligionData()->SetReligion((ReligionTypes)kEntry.iReligion);
+					pUnit->GetReligionData()->SetReligiousStrength(kEntry.iReligiousStrength);
+					pUnit->GetReligionData()->SetSpreadsLeft(kEntry.iSpreadsLeft);
+				}
 				if(!pUnit->at(kEntry.iX, kEntry.iY))	// initUnit may have bumped it off a full tile
 				{
 					pUnit->setXY(kEntry.iX, kEntry.iY);
@@ -1231,6 +1332,9 @@ void CvPlayer::ReadTurnReset(FDataStream& kStream)
 		kStream >> kEntry.iLevel;
 		kStream >> kEntry.iDamage;
 		kStream >> kEntry.strName;
+		kEntry.iReligion = NO_RELIGION;		// ReadTurnResetUnitReligions, from CvPlayer version 24
+		kEntry.iReligiousStrength = 0;
+		kEntry.iSpreadsLeft = -1;
 		int iNum = 0;
 		kStream >> iNum;
 		kEntry.aiPromotions.resize(iNum);
@@ -1430,6 +1534,41 @@ void CvPlayer::WriteTurnReset(FDataStream& kStream) const
 	kStream << m_bTurnResetReligionUsed;
 	kStream << m_bTurnResetBarbarians;
 	kStream << m_bTurnResetTech;
+}
+
+//	--------------------------------------------------------------------------------
+/// Religion data of the units recorded this turn (CvPlayer version 24), one triple per m_aTurnResetUnits entry
+void CvPlayer::ReadTurnResetUnitReligions(FDataStream& kStream)
+{
+	int iCount = 0;
+	kStream >> iCount;
+	for(int iI = 0; iI < iCount; iI++)
+	{
+		int iReligion = NO_RELIGION;
+		int iReligiousStrength = 0;
+		int iSpreadsLeft = -1;
+		kStream >> iReligion;
+		kStream >> iReligiousStrength;
+		kStream >> iSpreadsLeft;
+		if(iI < (int)m_aTurnResetUnits.size())
+		{
+			m_aTurnResetUnits[iI].iReligion = iReligion;
+			m_aTurnResetUnits[iI].iReligiousStrength = iReligiousStrength;
+			m_aTurnResetUnits[iI].iSpreadsLeft = iSpreadsLeft;
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+void CvPlayer::WriteTurnResetUnitReligions(FDataStream& kStream) const
+{
+	kStream << (int)m_aTurnResetUnits.size();
+	for(unsigned int ui = 0; ui < m_aTurnResetUnits.size(); ui++)
+	{
+		kStream << m_aTurnResetUnits[ui].iReligion;
+		kStream << m_aTurnResetUnits[ui].iReligiousStrength;
+		kStream << m_aTurnResetUnits[ui].iSpreadsLeft;
+	}
 }
 
 //	--------------------------------------------------------------------------------

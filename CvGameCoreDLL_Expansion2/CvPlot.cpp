@@ -2072,6 +2072,12 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 		return false;
 	}
 
+	// Snowve: on coast or along a river (Moai). isCoastalLand counts salt water only (6+ tiles, not lakes).
+	if(pkImprovementInfo->IsRequiresCoastOrRiver() && !isCoastalLand() && !isRiverSide())
+	{
+		return false;
+	}
+
 	if(pkImprovementInfo->IsHillsMakesValid() && isHills())
 	{
 		bValid = true;

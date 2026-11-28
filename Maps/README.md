@@ -70,7 +70,24 @@ Snowve options, Min Unique Luxuries and Min Triplicate Luxuries
 (`ApplyLuxMinimumOptions`): each replaces that luxury tier's target (the number
 of luxury types each side has at least 1, or at least 3, copies of) with the
 chosen number. On Default they change nothing, and the target rolls always run,
-so the map's other random choices don't depend on them.
+so the map's other random choices don't depend on them. Hoi also never leaves
+another player's regional luxury in a capital (`CapCapitalLuxuries`): it moves
+toward its owner, and the capital's second luxury is filled from non-regionals.
+
+Hoi's Back Coast option (`OPT_BACK_COAST`: Random by default, Edge, Bridgey;
+Random is half and half, rolled once per map) has a second layout, Bridgey
+(`ResolveBridgeyLayout`, `PlaceBridgeySea`): no coast on the map edge; 3 columns
+of land, then an inland sea 2 tiles wide in the first half of the side's width,
+crossed by 2-3 land bridges 2-3 rows thick, mirrored to the east side. Half the
+maps run it straight north-south, 0-2 columns farther in, each stretch of water
+4-6 rows long (2 bridges on maps too short for 3); half slant it as far as
+that half allows (on Small a column every 3-4 rows). Every stretch of water between bridges has at least 6 tiles, so it is salt
+water and not a lake. Capitals stay at least 2 tiles from the sea and bridges
+(`StartTooCloseToWater`; the 4 from other salt water doesn't apply to it), and
+natural wonders and interior lakes stay 4 away. Same canvas size as Edge.
+Standard, Standard - Diagonal and Murky only; with Edge the map is as before.
+`Lua.log` has a "Bridgey:" line with the layout and a "Bridgey check:" line
+with what survived the later passes.
 
 Not carried over: v10.5's and 11.1.0's non-W8 `AssignStartingPlotsW` and
 `MapGeneratorW` (no map included them).

@@ -326,7 +326,7 @@ public:
 	int GetNumTimesOpenedDemographics() const;
 	void ChangeNumTimesOpenedDemographics(int Change);
 	// Turn reset (CvTurnReset.cpp; the button is in UI/MiniMapPanel.lua): undoes what this player did this turn --
-	// unit moves, cities founded, tile work and deals -- while at peace, if the lobby turned it on, up to its turn.
+	// unit moves, units deleted, cities founded, tile work and deals -- while at peace, if the lobby turned it on, up to its turn.
 	// GetTurnResetBlocker returns one of these; UI/MiniMapPanel.lua has the same numbers.
 	enum TurnResetBlocker
 	{
@@ -343,6 +343,7 @@ public:
 		TURN_RESET_RELIGION = 10,		// a unit spread a religion or removed heresy this turn
 		TURN_RESET_BARBARIANS = 11,		// a barbarian unit was killed or a barbarian camp cleared this turn
 		TURN_RESET_TECH = 12,			// the team gained a technology during the turn (not from turn-start research)
+		TURN_RESET_GOLD_SPENT = 13,		// taking back a deleted unit's scrap gold would leave negative gold (it was spent)
 	};
 	// Reset Turn travels as gift-unit messages (CvDllNetMessageHandler::ResponseGiftUnit), clear of -1 to -11.
 	// The request (UI/MiniMapPanel.lua) is TURN_RESET_MESSAGE_BASE - fingerprint, codes from -1000 down. Every other
@@ -360,6 +361,8 @@ public:
 	void RecordUnitTurnStart(const CvUnit& kUnit);
 	void RecordUnitConsumed(const CvUnit& kUnit);
 	void RecordTurnResetUnitKilled(const CvUnit& kUnit);
+	void BeginTurnResetScrap(const CvUnit& kUnit);
+	static void EndTurnResetScrap();
 	void RecordTurnResetReligiousAction();
 	void RecordTurnResetBarbarians();
 	void RecordTurnResetTech();
@@ -1953,8 +1956,8 @@ protected:
 	// turn changes (PrepareTurnReset) and after a reset. All of it is saved with the player.
 	bool PrepareTurnReset();
 	void RecordPlotTurnStart(const CvPlot& kPlot, bool bRestoreOwner);
-	// A unit as it was before its first move this turn. bConsumed: it was used up since (founded a city, or a
-	// build that uses the unit up), and the rest of the fields rebuild it.
+	// A unit as it was before its first move this turn. bConsumed: it was used up since (founded a city, a build
+	// that uses the unit up, a trade route, or deleted), and the rest of the fields rebuild it.
 	struct TurnResetUnit
 	{
 		int iUnitID;
@@ -1970,6 +1973,9 @@ protected:
 		int iDamage;
 		CvString strName;
 		std::vector<int> aiPromotions;
+		int iReligion;				// a religious unit's (Missionary, Inquisitor, Great Prophet) religion, strength and
+		int iReligiousStrength;		// spreads left, which initUnit would set from the tile's city instead.
+		int iSpreadsLeft;			// -1: not recorded (not used up, or from a save older than CvPlayer version 24)
 	};
 	// A tile as it was before tile work, a founding or a gold purchase changed it. The owner is only put back for
 	// tiles a founding claimed or that were bought (bRestoreOwner): tile work never changes owners.
@@ -2017,7 +2023,7 @@ protected:
 	std::vector<int> m_aiTurnResetCreatedUnits;		// units that appeared while a city was being founded
 	std::vector<int> m_aiTurnResetTradeRoutes;		// trade routes sent this turn: (route ID, caravan's unit ID) pairs
 	std::vector<int> m_aiTurnResetPlotBuys;			// tiles bought with gold this turn: (city ID, gold paid) pairs
-	int m_iTurnResetGold;							// gold paid for tile work
+	int m_iTurnResetGold;							// gold paid for tile work, less scrap gold from units deleted
 	int m_iTurnResetImprovementsBuilt;				// changeTotalImprovementsBuilt calls from tile work
 	int m_iActionResetCount;						// Reset Turn uses this game, kept across turns
 	bool m_bTurnResetGreatPersonUsed;				// a Great Person was used up this turn: no reset
@@ -2031,6 +2037,8 @@ protected:
 	bool m_bTurnResetBuildActive;
 	void ReadTurnReset(FDataStream& kStream);
 	void WriteTurnReset(FDataStream& kStream) const;
+	void ReadTurnResetUnitReligions(FDataStream& kStream);
+	void WriteTurnResetUnitReligions(FDataStream& kStream) const;
 	int m_iTurnsStagnated;
 	int m_iGoldSpentBuys;
 	int m_iGoldSpentUpgrades;

@@ -3977,7 +3977,7 @@
 		<!-- Mod version, reported to Sentry as the release. Bump it with each release; no DLL rebuild needed. -->
 		<Row>
 			<Name>SNOWVE_VERSION</Name>
-			<Value>8.4.0</Value>
+			<Value>9.3.0</Value>
 		</Row>
 
 		<!-- Snowve: how many turns a trade route lasts on Quick speed, whatever its length, by the sender's era when

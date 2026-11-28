@@ -277,6 +277,8 @@ public:
 	void DoTerrainTurnDamage();
 	bool canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const;
 	bool canParadropAt(const CvPlot* pPlot, int iX, int iY) const;
+	bool IsParadropTarget(const CvPlot* pPlot, const CvPlot* pTargetPlot) const;
+	bool HasParadropTarget(const CvPlot* pPlot) const;
 	bool paradrop(int iX, int iY);
 
 	bool canMakeTradeRoute(const CvPlot* pPlot) const;
