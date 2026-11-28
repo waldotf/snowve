@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Social policies
+
+- Exchange finisher: +25% Food, Culture and Production from Trade Routes (was +50%). With Merchant Confederacy that is +75% (was +100%).
+
 ## 8.5.3-B4.3
 
 ### Wonders
