@@ -1844,8 +1844,16 @@ CvPlot* CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 		if (pNewUnit == NULL)
 			return NULL;
 
+		// Snowve: at game start (no capital yet) a starting defense unit (the era's Warrior, Greece's first
+		// Hoplite) stays on the start tile with the Settler. jumpToNearestValidPlot only keeps a unit on its own
+		// tile in friendly territory, and there is none yet, so it always moved one tile away. A second unit of
+		// the same kind (a military unit already there) still moves.
+		const bool bStartDefenseOnStartTile = (pCapital == NULL && eUnitAI == UNITAI_DEFENSE &&
+		                                       pNewUnit->getDomainType() == DOMAIN_LAND &&
+		                                       pBestPlot->getNumFriendlyUnitsOfType(pNewUnit) <= GC.getPLOT_UNIT_LIMIT());
+
 		// Don't stack any units
-		if(pBestPlot->getNumUnits() > 1)
+		if(pBestPlot->getNumUnits() > 1 && !bStartDefenseOnStartTile)
 		{
 			if (!pNewUnit->jumpToNearestValidPlot())
 			{
@@ -24229,6 +24237,14 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										}
 										incrementGreatPeopleCreated();
 										pNewUnit->jumpToNearestValidPlot();
+									}
+									// Snowve: a human player's free civilian (Collective Rule's Settler, Citizenship's
+									// and Legalism's Workers) stays in the capital even when another civilian is
+									// there; the player moves one of them (end turn asks for it, as for any stacked
+									// units). The AI's units still jump: its end-of-turn unstacking can kill a unit
+									// with no free tile next to it.
+									else if(isHuman() && !pNewUnit->IsCombatUnit() && pNewUnit->getDomainType() == DOMAIN_LAND)
+									{
 									}
 									else
 									{
