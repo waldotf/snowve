@@ -1207,11 +1207,8 @@ function TongueIsBarrierPlot(x, y)
 end
 ------------------------------------------------------------------------------
 function PlotRejectsNaturalWonder(x, y)
-	-- Bridgey: none on or near the inland sea, where a mountain wonder could
-	-- close a bridge or the shaping around it could fill or cut the sea.
-	if BridgeyZoneWithin(x, y, 3) then
-		return true
-	end
+	-- (Bridgey's rules are BridgeyRejectsWonderCore: this one is also asked
+	-- about every tile next to a candidate, which would double their reach.)
 	if IsTiltedMirrorAxis() == false then
 		return false
 	end
@@ -1237,6 +1234,37 @@ function PlotRejectsNaturalWonder(x, y)
 		return true
 	end
 	return false
+end
+------------------------------------------------------------------------------
+-- Bridgey: a natural wonder's core tile (x, y) that is too close to the inland
+-- sea, for wonder type wtype (nil: any). A land wonder stays at least 3 tiles
+-- from a bridge, so it can't be or block one (the tiles around it change with
+-- it), and at least 2 from the sea, so its shaping can't fill it. Krakatoa may
+-- stand in the sea itself where no tile next to it is land (at least 2 tiles
+-- from any land); no other wonder may.
+function BridgeyRejectsWonderCore(x, y, wtype)
+	if IsBridgeyBackCoast() == false then
+		return false
+	end
+	local z = BridgeyZoneKindAt(x, y);
+	if z == 1 then
+		if wtype ~= nil and wtype ~= "FEATURE_VOLCANO" then
+			return true
+		end
+		local d = 0;
+		while d < DirectionTypes.NUM_DIRECTION_TYPES do
+			local adj = PlotDirNoXWrap(x, y, d);
+			if adj == nil or adj:IsWater() == false then
+				return true
+			end
+			d = d + 1;
+		end
+		return false
+	end
+	if z == 2 then
+		return true
+	end
+	return BridgeyZoneWithin(x, y, 2, 2) or BridgeyZoneWithin(x, y, 1, 1)
 end
 ------------------------------------------------------------------------------
 function TongueStartTooClose(x, y)
@@ -5690,8 +5718,9 @@ end
 -- Standard - Diagonal and Murky only: the other climates build their own back
 -- coast and ignore it. Capitals stay at least
 -- BRIDGEY_START_MIN_DIST tiles from the sea and its bridges, instead of the 4
--- from salt water elsewhere (StartTooCloseToWater), and natural wonders and
--- interior lakes at least 4. Duel is too short for 2 bridges and gets 1.
+-- from salt water elsewhere (StartTooCloseToWater), interior lakes at least 4,
+-- and natural wonders at least 3 from a bridge and 2 from the sea, but for
+-- Krakatoa in the sea itself (BridgeyRejectsWonderCore). Duel is too short for 2 bridges and gets 1.
 ------------------------------------------------------------------------------
 local BRIDGEY_WEST_LAND = 3;
 -- The sea's width, at random (once per map, the same in every row).
@@ -5917,6 +5946,20 @@ function ResolveBridgeyLayout()
 	return L
 end
 ------------------------------------------------------------------------------
+-- 1 if (x, y) is a sea tile of either side, 2 for a bridge tile, else nil.
+function BridgeyZoneKindAt(x, y)
+	if IsBridgeyBackCoast() == false then
+		return nil
+	end
+	local L = ResolveBridgeyLayout();
+	local iW, iH = Map.GetGridSize();
+	local z = L.zone[y * iW + x];
+	if z == nil then
+		z = L.zone[(iH - 1 - y) * iW + (iW - 1 - x)];
+	end
+	return z
+end
+------------------------------------------------------------------------------
 -- (x, y) is a sea or bridge tile of either side.
 function BridgeyZoneAt(x, y)
 	if IsBridgeyBackCoast() == false then
@@ -5927,8 +5970,9 @@ function BridgeyZoneAt(x, y)
 	return L.zone[y * iW + x] ~= nil or L.zone[(iH - 1 - y) * iW + (iW - 1 - x)] ~= nil
 end
 ------------------------------------------------------------------------------
--- A sea or bridge tile of either side within maxD of (x, y).
-function BridgeyZoneWithin(x, y, maxD)
+-- A sea or bridge tile of either side within maxD of (x, y); with kind, only
+-- sea (1) or only bridge (2) tiles count.
+function BridgeyZoneWithin(x, y, maxD, kind)
 	if x == nil or y == nil or maxD < 0 or IsBridgeyBackCoast() == false then
 		return false
 	end
@@ -5939,7 +5983,11 @@ function BridgeyZoneWithin(x, y, maxD)
 		local dx = x - maxD;
 		while dx <= x + maxD do
 			if dx >= 0 and dx < iW and dy >= 0 and dy < iH and Map.PlotDistance(x, y, dx, dy) <= maxD then
-				if L.zone[dy * iW + dx] ~= nil or L.zone[(iH - 1 - dy) * iW + (iW - 1 - dx)] ~= nil then
+				local z = L.zone[dy * iW + dx];
+				if z == nil then
+					z = L.zone[(iH - 1 - dy) * iW + (iW - 1 - dx)];
+				end
+				if z ~= nil and (kind == nil or z == kind) then
 					return true
 				end
 			end
@@ -6348,7 +6396,7 @@ function AssignStartingPlots:ExamineCandidatePlotForNaturalWondersEligibility(x,
 	if WonderTooCloseToCapital(x, y) then
 		return false
 	end
-	if PlotRejectsNaturalWonder(x, y) then
+	if PlotRejectsNaturalWonder(x, y) or BridgeyRejectsWonderCore(x, y, nil) then
 		return false
 	end
 	return ASP_ExamineCandidatePlotForNaturalWondersEligibility(self, x, y);
@@ -6361,13 +6409,15 @@ function AssignStartingPlots:AttemptToPlaceNaturalWonder(wonder_number, row_numb
 		return false
 	end
 	local iW = Map.GetGridSize();
+	local wtype = self.wonder_list[wonder_number];
 	local kept = {};
 	local i = 1;
 	while orig[i] ~= nil do
 		local plotIndex = orig[i];
 		local x = (plotIndex - 1) % iW;
 		local y = (plotIndex - x - 1) / iW;
-		if WonderTooCloseToCapital(x, y) == false and PlotRejectsNaturalWonder(x, y) == false then
+		if WonderTooCloseToCapital(x, y) == false and PlotRejectsNaturalWonder(x, y) == false
+			and BridgeyRejectsWonderCore(x, y, wtype) == false then
 			table.insert(kept, plotIndex);
 		end
 		i = i + 1;
@@ -22846,7 +22896,9 @@ function StartPlotSystem()
 	print("Placing Natural Wonders.");
 	local wonders = DEF_NATURAL_WONDERS
 	if wonders == 16 then
-		wonders = 2 + Map.Rand(4, "Number of Wonders 2-5 - Lua");
+		-- Snowve: 4 per side, 5 when one is the Great Barrier Reef (reefBonus).
+		-- Was 2-5 at random.
+		wonders = 4;
 	elseif wonders == 14 then
 		wonders = Map.Rand(13, "Number of Wonders To Spawn - Lua");
 	else
@@ -22858,6 +22910,7 @@ function StartPlotSystem()
 
 	local wonderargs = {
 		wonderamt = wonders,
+		reefBonus = 1,
 	};
 
 	WeeveeDbg("PlaceNaturalWonders");

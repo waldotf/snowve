@@ -6406,6 +6406,20 @@ function AssignStartingPlots:PlaceNaturalWonders(wonderargs)
 	end
 
 	local iNumNWtoPlace = math.min(target_number, iNumNWCandidates);
+	-- Snowve: wonderargs.reefBonus more once the Great Barrier Reef is placed
+	-- (Hoi: 4 wonders, 5 with the reef). Other maps pass none.
+	local iNumPlaced = 0;
+	local reefBonus = 0;
+	if type(wonderargs) == "table" and wonderargs.reefBonus ~= nil then
+		reefBonus = wonderargs.reefBonus;
+	end
+	local function CountPlaced(nw_type)
+		iNumPlaced = iNumPlaced + 1;
+		if reefBonus > 0 and nw_type == "FEATURE_REEF" then
+			iNumNWtoPlace = iNumNWtoPlace + reefBonus;
+			reefBonus = 0;
+		end
+	end
 	local selected_NWs, fallback_NWs = {}, {};
 	for loop, NW in ipairs(NW_eligibility_order) do
 		if loop <= iNumNWtoPlace then
@@ -6430,7 +6444,7 @@ function AssignStartingPlots:PlaceNaturalWonders(wonderargs)
 	]]--
 	
 	-- Place the NWs
-	local iNumPlaced = 0;
+	iNumPlaced = 0;
 	for loop, nw_number in ipairs(selected_NWs) do
 		local nw_type = self.wonder_list[nw_number];
 		-- Obtain the correct Row number from the xml Placement table.
@@ -6443,7 +6457,7 @@ function AssignStartingPlots:PlaceNaturalWonders(wonderargs)
 		-- Place the wonder, using the correct row data from XML.
 		local bSuccess = self:AttemptToPlaceNaturalWonder(nw_number, row_number)
 		if bSuccess then
-			iNumPlaced = iNumPlaced + 1;
+			CountPlaced(nw_type);
 		end
 	end
 	if iNumPlaced < iNumNWtoPlace then
@@ -6462,7 +6476,7 @@ function AssignStartingPlots:PlaceNaturalWonders(wonderargs)
 			-- Place the wonder, using the correct row data from XML.
 			local bSuccess = self:AttemptToPlaceNaturalWonder(nw_number, row_number)
 			if bSuccess then
-				iNumPlaced = iNumPlaced + 1;
+				CountPlaced(nw_type);
 			end
 		end
 	end

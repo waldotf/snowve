@@ -90,10 +90,16 @@ north-south, 0-2 columns farther in, each stretch of water at least 4 rows long
 (on Small a column every 5-6 rows). Every stretch of water between bridges has
 at least 9 tiles, so it is salt water and not a lake. Capitals stay at least 2 tiles from the sea and bridges
 (`StartTooCloseToWater`; the 4 from other salt water doesn't apply to it), and
-natural wonders and interior lakes stay 4 away. Same canvas size as Edge.
+interior lakes stay 4 away. Natural wonders stay 3 from a bridge and 2 from
+the sea (`BridgeyRejectsWonderCore`), except Krakatoa, which may stand in the
+sea where no tile next to it is land. Same canvas size as Edge.
 Standard, Standard - Diagonal and Murky only; with Edge the map is as before.
 `Lua.log` has a "Bridgey:" line with the layout and a "Bridgey check:" line
 with what survived the later passes.
+
+Hoi places 4 natural wonders per side (the shared `PlaceNaturalWonders`'
+`wonderamt`), 5 when one of them is the Great Barrier Reef (`reefBonus`);
+it used to roll 2-5.
 
 Not carried over: v10.5's and 11.1.0's non-W8 `AssignStartingPlotsW` and
 `MapGeneratorW` (no map included them).
