@@ -607,6 +607,17 @@ Controls.HighContrastCivColors:RegisterCheckHandler( function( bIsChecked )
 	LuaEvents.SnowveHighContrastCivColorsToggled( bIsChecked );
 end );
 
+-- Respond to Deal(s) checkbox: the end turn button (UI/ActionInfoPanel.lua) says Respond to Deal(s) and opens
+-- another human's proposed deal before ending the turn. Same per-machine user data; off unless it was switched on.
+local function IsRespondToDealsEnabled()
+	return g_StreamerUserData.GetValue( "bEnabledRespondToDeals" ) == 1;
+end
+
+Controls.RespondToDeals:RegisterCheckHandler( function( bIsChecked )
+	g_StreamerUserData.SetValue( "bEnabledRespondToDeals", bIsChecked and 1 or 0 );
+	LuaEvents.SnowveRespondToDealsToggled( bIsChecked );
+end );
+
 -- Notification Click Guard checkbox: shows RightCurtainBlock, an invisible 100px
 -- strip down the right edge of the screen that consumes clicks, so a click that
 -- misses a notification icon does not land on the map. Same per-machine user
@@ -741,6 +752,7 @@ LayoutButtonColumn();
 Controls.ShowStreamerPanel:SetCheck( IsStreamerPanelEnabled() );
 Controls.ShowTimerSpeedButton:SetCheck( IsTimerSpeedButtonEnabled() );
 Controls.HighContrastCivColors:SetCheck( IsHighContrastCivColorsEnabled() );
+Controls.RespondToDeals:SetCheck( IsRespondToDealsEnabled() );
 Controls.ShowSettlePlanPanel:SetCheck( IsSettlePlanPanelEnabled() );
 Controls.ChumpCheck:SetCheck( IsChumpCheckEnabled() );
 Controls.NotificationClickGuard:SetCheck( IsNotificationClickGuardEnabled() );

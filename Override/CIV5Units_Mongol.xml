@@ -174,6 +174,27 @@
 			[COLOR_POSITIVE_TEXT]High Contrast Civ Colors[ENDCOLOR][NEWLINE]Show the first six civs in England's, Russia's, Greece's, Jerusalem's, Arabia's and Babylon's colors. Everyone who turns it on sees the same colors.
 		</Text>
 	</Row>
+	<!-- Respond to Deal(s) (UI/ActionInfoPanel.lua, map option in UI/MiniMapPanel): this player's screen only. -->
+	<Row Tag="TXT_KEY_SNOWVE_RESPOND_TO_DEALS_OPTION">
+		<Text>
+			Respond to Deals Button
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RESPOND_TO_DEALS_OPTION_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Respond to Deals Button[ENDCOLOR][NEWLINE]While another player has proposed a deal to you, the Next Turn button says Respond to Deal(s) and opens the deal instead of ending the turn. Each deal is offered once per turn: after it opens, the button ends the turn again even if you leave the deal unanswered.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RESPOND_TO_DEALS">
+		<Text>
+			RESPOND TO DEAL(S)
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RESPOND_TO_DEALS_TT">
+		<Text>
+			Another player has proposed a deal to you. Click to open it. Once every waiting deal has been opened, the button ends the turn again.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION">
 		<Text>
 			Movement Outlines

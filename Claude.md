@@ -965,6 +965,16 @@ saved by name, and the DLL fills an ID gap with a NULL info).
   `LuaEvents.SnowveCivColorsChanged` (unit flags), and the DLL calls `UpdateAllCountryBorders`. Cleared in
   `CvGame::uninit` and `CvPreGame::resetGame`, so the front end shows saved colors.
 
+## Respond to Deal(s): a map option on the end turn button (UI/ActionInfoPanel.lua)
+
+`UI/ActionInfoPanel.lua` is a copy of the base game's (EUI ships none; pairs with the base `.xml`) with one addition,
+ported from the ffa branch: with the map options checkbox on (`bEnabledRespondToDeals` in `SnowveData`, off unless
+ticked; `LuaEvents.SnowveRespondToDealsToggled`), while another human's proposed deal to us is waiting
+(`UI.ProposedDealExists`), the button that would say Next Turn, or Please Wait after ending the turn, says Respond to
+Deal(s) and a click opens the deal (`Events.OpenPlayerDealScreenEvent`) instead of ending the turn or taking it back.
+Each sender is offered once per turn (forgotten when their deal goes away, so a new one is offered); a 0.25 s poll
+redraws the button, since no event reports a proposal arriving. UI only. ffa's League vote prompt is not ported.
+
 ## Staging room Ready guard (UI/SnowveReadyGuard.lua)
 
 Ready only goes on when every other row of the staging room's player list (`Matchmaking.GetPlayerList()`) is filled
