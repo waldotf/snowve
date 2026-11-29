@@ -844,6 +844,8 @@ function UpdatePlayer( slotInstance, playerInfo )
         end
 
         slotInstance.ReadyHighlight:SetHide( not (bIsReady and (bIsObserver or not bIsDisabled)) );
+        -- Snowve: waiting to ready up once everyone is connected (SnowveReadyGuard.lua)
+        slotInstance.AutoReadyHighlight:SetHide( bIsReady or not (bIsHuman or bIsObserver) or not SnowveReady_IsWaitingShown( playerID ) );
 
 
 		slotInstance.PlayerNameLabel:SetHide( false );
@@ -1498,6 +1500,7 @@ function ShowHideHandler( bIsHide, bIsInit )
 		UIManager:SetUICursor( 0 );
 
 		SnowvePatch_OnShow();
+		SnowveReady_OnShow();	-- Snowve: ask who is waiting to ready up (SnowveReadyGuard.lua)
 		ContextPtr:SetUpdate( OnUpdate );
 	end
 
@@ -1996,6 +1999,9 @@ end
 function OnChat( fromPlayer, toPlayer, text, eTargetType )
 	if( SnowvePatch_OnChat( fromPlayer, text ) ) then
 		return;	-- a patch check line (UI/SnowvePatchCheck.lua), not for the chat panel
+	end
+	if( SnowveReady_OnChat( fromPlayer, text ) ) then
+		return;	-- a waiting-to-ready line (UI/SnowveReadyGuard.lua)
 	end
 	if( m_PlayerNames[ fromPlayer ] ~= nil ) then
 		AddChatLine( m_PlayerNames[ fromPlayer ] .. ": " .. text );

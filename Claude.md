@@ -971,9 +971,16 @@ there is one). A click before that is remembered (`g_bReadyWhenConnected`): the 
 0.5, re-applied by `SnowveReady_UpdateCheckbox` after `UpdateDisplay` resets the box), a local chat note lists what
 is missing (`TXT_KEY_SNOWVE_READY_*`), and `SnowveReady_Update` (from `OnUpdate`, twice a second) readies up once
 nothing is; clicking the faded check cancels. When anyone disconnects (`OnDisconnect`), a ready player is set back to
-not ready and waits the same way. The wait is local, never sent, and ends when the staging room closes (not when the
-Civilopedia hides it). Off in hot seat, on a dedicated server and once `PreGame.GameStarted()` (hot joins). UI only;
-each player's own Ready.
+not ready and waits the same way. The wait ends when the staging room closes (not when the Civilopedia hides it). Off
+in hot seat, on a dedicated server and once `PreGame.GameStarted()` (hot joins). UI only; each player's own Ready.
+
+The lobby sees who is waiting: their row, and their own top panel, shows the Ready highlight fainter and pulsing
+(`AutoReadyHighlight` in `UI/StagingRoom.xml`: the same `Grid9FrameGreenFade` at alpha 110 in an `AlphaAnim`; the base
+game has only green and red fades, and a tint multiplies, so a yellow one would need a new texture and style). Only
+hidden chat lines go out, dropped by `OnChat`: `{SNAR=1}` when the wait starts, `{SNAR=0}` when it ends, and `{SNAR?}`
+when a lobby opens (`SnowveReady_OnShow`), which every waiting player answers with `{SNAR=1}`, so a player who connects
+later sees it. Each client keeps senders by player ID and name (`g_tWaitingPlayers`): after a slot swap the waiting
+player announces again from its new ID, a row shows it only while the name still matches, and a disconnect forgets it.
 
 ## Team Graphs tab in Victory Progress (UI/VictoryProgress.*, UI/ReplayViewer.lua)
 
