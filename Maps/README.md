@@ -95,8 +95,9 @@ and wherever they land is left to the usual start placement. They stay at least
 2 tiles from the sea and bridges
 (`StartTooCloseToWater`; the 4 from other salt water doesn't apply to it), and
 interior lakes stay 4 away. Natural wonders stay 3 from a bridge and 2 from
-the sea (`BridgeyRejectsWonderCore`), except Krakatoa, which may stand in the
-sea where no tile next to it is land. Same canvas size as Edge.
+the sea (`BridgeyRejectsWonderCore`), except Krakatoa and the Great Barrier
+Reef, which may stand in the sea where no tile next to the core is land (both
+reef tiles on sea tiles). Same canvas size as Edge.
 Standard, Standard - Diagonal and Murky only; with Edge the map is as before.
 `Lua.log` has a "Bridgey:" line with the layout and a "Bridgey check:" line
 with what survived the later passes.

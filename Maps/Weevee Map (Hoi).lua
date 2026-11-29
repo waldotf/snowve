@@ -1242,17 +1242,27 @@ end
 -- Bridgey: a natural wonder's core tile (x, y) that is too close to the inland
 -- sea, for wonder type wtype (nil: any). A land wonder stays at least 3 tiles
 -- from a bridge, so it can't be or block one (the tiles around it change with
--- it), and at least 2 from the sea, so its shaping can't fill it. Krakatoa may
--- stand in the sea itself where no tile next to it is land (at least 2 tiles
--- from any land); no other wonder may.
+-- it), and at least 2 from the sea, so its shaping can't fill it. Krakatoa and
+-- the Great Barrier Reef may stand in the sea itself where no tile next to the
+-- core is land (at least 2 tiles from any land); no other wonder may. The
+-- reef's second tile, south-east of the core, must be a sea tile too: its
+-- placement (NWCustomPlacement method 1) turns that tile into water, which on
+-- a bridge or the shore would cut the bridge or reshape the sea. Its other
+-- tiles only have to be water already, which the reef's own check asks.
 function BridgeyRejectsWonderCore(x, y, wtype)
 	if IsBridgeyBackCoast() == false then
 		return false
 	end
 	local z = BridgeyZoneKindAt(x, y);
 	if z == 1 then
-		if wtype ~= nil and wtype ~= "FEATURE_VOLCANO" then
+		if wtype ~= nil and wtype ~= "FEATURE_VOLCANO" and wtype ~= "FEATURE_REEF" then
 			return true
+		end
+		if wtype == "FEATURE_REEF" then
+			local se = PlotDirNoXWrap(x, y, DirectionTypes.DIRECTION_SOUTHEAST);
+			if se == nil or BridgeyZoneKindAt(se:GetX(), se:GetY()) ~= 1 then
+				return true
+			end
 		end
 		local d = 0;
 		while d < DirectionTypes.NUM_DIRECTION_TYPES do
@@ -5726,7 +5736,7 @@ end
 -- BRIDGEY_START_MIN_DIST tiles from the sea and its bridges, instead of the 4
 -- from salt water elsewhere (StartTooCloseToWater), interior lakes at least 4,
 -- and natural wonders at least 3 from a bridge and 2 from the sea, but for
--- Krakatoa in the sea itself (BridgeyRejectsWonderCore). Duel is too short for 2 bridges and gets 1.
+-- Krakatoa and the Great Barrier Reef in the sea itself (BridgeyRejectsWonderCore). Duel is too short for 2 bridges and gets 1.
 ------------------------------------------------------------------------------
 -- The sea's width, at random (once per map, the same in every row).
 local BRIDGEY_SEA_W = {3, 4};
