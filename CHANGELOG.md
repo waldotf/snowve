@@ -6,6 +6,10 @@
 
 - Exchange finisher: +25% Food, Culture and Production from Trade Routes (was +50%). With Merchant Confederacy that is +75% (was +100%).
 
+### Religion
+
+- Defender's Fervor: +1 Food, +1 Production and +1 Gold in cities following this religion, +1 Happiness from Walls (was +1 Production, +1 Culture and +1 Happiness from Walls, +2 Production from Castles).
+
 ### Fixes
 
 - Leaving a game no longer shows a checkered background while the main menu loads.
