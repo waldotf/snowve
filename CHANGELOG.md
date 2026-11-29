@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- Expansion – Colonialism: newly founded cities now always get the free Monument, the Governor's Mansion and its Worker. In multiplayer they could be missing after a while (seen after a reload), although the extra Population still came.
+
 ## 8.5.3-B4.3
 
 ### Wonders
