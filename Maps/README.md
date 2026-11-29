@@ -76,19 +76,23 @@ toward its owner, and the capital's second luxury is filled from non-regionals.
 
 Hoi's Back Coast option (`OPT_BACK_COAST`: Random by default, Edge, Bridgey;
 Random is half and half, rolled once per map) has a second layout, Bridgey
-(`ResolveBridgeyLayout`, `PlaceBridgeySea`): no coast on the map edge; 3 columns
-of land, then an inland sea 3-4 tiles wide (rolled per map) in the first half of
-the side's width, crossed by 3 land bridges 2-3 rows thick, mirrored to the
+(`ResolveBridgeyLayout`, `PlaceBridgeySea`): no coast on the map edge; a quarter
+of the side's width of land plus 1 (6 columns on Small), then an inland sea 3-4
+tiles wide (rolled per map) in the first half of the side's width, crossed by 3 land bridges 2-3 rows thick, mirrored to the
 east side. The sea runs from the north edge of the map to the south edge, so the
 bridges are the only way across. Bridges are rough: hills (forest and jungle from
 the feature pass), and in every row but one a mountain on 1 tile in 4; that row
 (`pass`) stays free of mountains from shore to shore, so every bridge can be
 crossed (`BridgeyKeepPassable`, rechecked by `CheckBridgeySea` after the late
 passes). Half the maps run it straight
-north-south, 0-2 columns farther in, each stretch of water at least 4 rows long
-(fewer bridges only on Duel); half slant it as far as that half allows
-(on Small a column every 5-6 rows). Every stretch of water between bridges has
-at least 9 tiles, so it is salt water and not a lake. Capitals stay at least 2 tiles from the sea and bridges
+north-south, 0-1 columns farther in, each stretch of water at least 4 rows long
+(fewer bridges only on Duel); half slant it as far as that half allows, starting
+a column nearer the edge (on Small 3-4 columns over the map's height). Every stretch of water between bridges has
+at least 9 tiles, so it is salt water and not a lake. Capitals can start on
+either side of the sea: on Bridgey the start regions and moved starts reach to
+2 columns from the back edge (`BRIDGEY_START_BACK`, instead of `DEF_BACK - 1`),
+and wherever they land is left to the usual start placement. They stay at least
+2 tiles from the sea and bridges
 (`StartTooCloseToWater`; the 4 from other salt water doesn't apply to it), and
 interior lakes stay 4 away. Natural wonders stay 3 from a bridge and 2 from
 the sea (`BridgeyRejectsWonderCore`), except Krakatoa, which may stand in the

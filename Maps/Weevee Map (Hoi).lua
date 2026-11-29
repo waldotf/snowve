@@ -120,6 +120,9 @@ local BACK_COAST_BRIDGEY = 3;
 -- Bridgey: a capital is at least this many tiles from the sea and its bridges.
 -- The sea doesn't count as salt water for START_MIN_SALT_WATER_DIST.
 local BRIDGEY_START_MIN_DIST = 2;
+-- Bridgey: capitals at least this many columns from the back edge, so they
+-- can start behind the sea as well as in front of it.
+local BRIDGEY_START_BACK = 2;
 function LuxMinimumOptionValues(first, last)
 	local values = {"Default"};
 	local n = first;
@@ -272,7 +275,7 @@ function GetMapScriptInfo()
 			-- Snowve: OPT_BACK_COAST (IsBridgeyBackCoast)
 			{
 				Name = "Back Coast",
-				Description = "Edge: the coast along the map edge behind each side. Bridgey: no coast on the edge; an inland sea 3-4 tiles wide in the back half of each side, running from the north edge of the map to the south edge, straight or diagonally, with land on both sides, crossed by 3 land bridges 2-3 tiles wide of hills and mountains (always passable). Capitals stay at least 2 tiles from the sea and bridges. Random picks one of the two. Standard, Standard - Diagonal and Murky only; the other climates keep their own coast.",
+				Description = "Edge: the coast along the map edge behind each side. Bridgey: no coast on the edge; an inland sea 3-4 tiles wide in the middle of each side's back half, running from the north edge of the map to the south edge, straight or diagonally, crossed by 3 land bridges 2-3 tiles wide of hills and mountains (always passable). Capitals can start on either side of it, at least 2 tiles from the sea and bridges. Random picks one of the two. Standard, Standard - Diagonal and Murky only; the other climates keep their own coast.",
 				Values = {"Random", "Edge", "Bridgey"},
 				DefaultValue = 1,
 				SortPriority = -96,
@@ -2711,6 +2714,8 @@ function FindNearestStartOffEdge(sx, sy, others, minSep)
 		local backDist = DEF_BACK - 1;
 		if IsBramble() then
 			backDist = 0;
+		elseif IsBridgeyBackCoast() then
+			backDist = BRIDGEY_START_BACK;
 		end
 		if sx < mid then
 			x0 = backDist;
@@ -5698,20 +5703,21 @@ function PlaceStandardEdgeSeas(plotTypes, iW, iH)
 end
 ------------------------------------------------------------------------------
 -- Snowve: Back Coast option, Bridgey. Each side's salt water moves off the map
--- edge into an inland sea in the back half of the side: BRIDGEY_WEST_LAND
--- columns of land on the map edge, then a sea 3-4 tiles wide (BRIDGEY_SEA_W,
+-- edge into an inland sea in the middle of the side: a quarter of the side's
+-- width of land behind it plus 1 (westLand: 6 columns on Small), room for
+-- capitals there too (starts may be BRIDGEY_START_BACK from the back edge on
+-- Bridgey, not DEF_BACK - 1), then a sea 3-4 tiles wide (BRIDGEY_SEA_W,
 -- rolled once per map) crossed by BRIDGEY_BRIDGES land bridges 2-3 rows thick.
 -- It runs from the north edge of the map to the south edge, so the bridges are
 -- the only way across. Bridges are rough: hills, with a mountain on 1 tile in
 -- BRIDGEY_MOUNTAIN_CHANCE of every row but one (row.pass), which stays free of
 -- mountains from one shore to the other so the bridge can always be crossed.
 -- Forest and jungle come from the feature pass as on other hills.
--- Half the maps run it straight north-south, 0-2 columns farther in, with each
--- stretch of water at least 4 rows long (fewer bridges where that doesn't fit); half slant
--- it north-east or south-east from its southern end, as far as it can while
--- staying in the first half of the side's width (an exact hex diagonal, a
--- column every 2 rows, would run past it, so on Small it moves a column every
--- 5-6 rows).
+-- Half the maps run it straight north-south, 0-1 columns farther in, with each
+-- stretch of water at least 4 rows long (fewer bridges where that doesn't fit);
+-- half slant it north-east or south-east from its southern end, starting a
+-- column nearer the edge, as far as it can while staying in the first half of
+-- the side's width (on Small 3-4 columns over the map's height).
 -- Each stretch of water between two bridges has at least BRIDGEY_MIN_STRETCH_ROWS
 -- rows, 9 tiles, so the game counts it as salt water and not a lake
 -- (LAKE_MAX_AREA_SIZE 5): 51-80 tiles per side on Small's 26 rows. Standard,
@@ -5722,7 +5728,6 @@ end
 -- and natural wonders at least 3 from a bridge and 2 from the sea, but for
 -- Krakatoa in the sea itself (BridgeyRejectsWonderCore). Duel is too short for 2 bridges and gets 1.
 ------------------------------------------------------------------------------
-local BRIDGEY_WEST_LAND = 3;
 -- The sea's width, at random (once per map, the same in every row).
 local BRIDGEY_SEA_W = {3, 4};
 local BRIDGEY_MIN_STRETCH_ROWS = 3;
@@ -5857,15 +5862,20 @@ function ResolveBridgeyLayout()
 			yy = yy + 1;
 		end
 	end
-	local eastLimit = math.floor(sideW / 2) - 1;
-	local room = math.max(0, eastLimit - (seaW - 1) - BRIDGEY_WEST_LAND);
+	-- Land behind the sea: a quarter of the side plus 1, room for a capital
+	-- BRIDGEY_START_BACK from the edge and BRIDGEY_START_MIN_DIST from the sea.
+	local westLand = math.floor(sideW / 4) + 1;
+	local eastLimit = math.floor(sideW / 2);
+	local room = math.max(0, eastLimit - (seaW - 1) - westLand);
 	local shift = 0;
-	local base = BRIDGEY_WEST_LAND;
+	local base = westLand;
 	if slanted then
-		shift = math.min(math.floor(span / 2), room);
+		-- A column nearer the edge at its near end, for a steeper slant.
+		base = westLand - 1;
+		shift = math.min(math.floor(span / 2), room + 1);
 	else
-		-- Straight: 0-2 columns farther in, leaving capitals room in front of it.
-		base = BRIDGEY_WEST_LAND + Map.Rand(math.min(3, room + 1), "Bridgey sea x");
+		-- Straight: 0-1 columns farther in.
+		base = westLand + Map.Rand(math.min(2, room + 1), "Bridgey sea x");
 	end
 	-- The sea's west shore in row y: base at one end, shift more at the other,
 	-- a column at a time (consecutive rows stay joined).
@@ -5879,7 +5889,7 @@ function ResolveBridgeyLayout()
 		end
 		return base + math.floor((shift * k * 2 + (span - 1)) / (2 * (span - 1)));
 	end
-	local L = {rows = {}, zone = {}, maxX = 0, yFirst = yFirst, nBridges = nBridges};
+	local L = {rows = {}, zone = {}, maxX = 0, yFirst = yFirst, nBridges = nBridges, base = base};
 	local y = yFirst;
 	s = 1;
 	while s <= nStretches do
@@ -6027,7 +6037,8 @@ function PlaceBridgeySea(plotTypes, iW, iH)
 		while x <= lastX do
 			local i = y * iW + x + 1;
 			local z = L.zone[y * iW + x];
-			local near = (x <= BRIDGEY_WEST_LAND) or BridgeyZoneWithin(x, y, 2);
+			-- Behind the sea (the land there may hold capitals) or within 2 of it.
+			local near = (x <= L.base) or (row ~= nil and x <= row.hi) or BridgeyZoneWithin(x, y, 2);
 			if z == 1 then
 				plotTypes[i] = PlotTypes.PLOT_OCEAN;
 			elseif z == 2 then
@@ -13919,6 +13930,10 @@ function AssignStartingPlots:GenerateRegions(args)
 	local setback = DEF_FRONTLINE-1;
 
 	local setforward = DEF_BACK-1;
+	-- Bridgey: capitals may start behind the inland sea too.
+	if IsBridgeyBackCoast() then
+		setforward = BRIDGEY_START_BACK;
+	end
 
 	local setrange = setforward + setback;
 
