@@ -1,24 +1,14 @@
 g_PatchNotes = {
  ID = "8.5.3-B4.3", ModVersion = "Malros Mod 8.5.3-B4.3",
- Subtitle = "Skirmish lobby defaults, free civ pick, drafter era balance, religion and War Heroes balance",
+ Subtitle = "Exchange and Defender's Fervor balance, Colonialism and main menu fixes",
  Sections = {
-  { Header = "Lobby", Entries = {
-   "A new lobby starts with the skirmish settings: a 3v3 on Defiance Skirmish v7 (Small, Frontline Distance 5, not mirrored), Quick speed, Classical era, no City-States, no barbarians, turn timer on. The Defaults button in the game setup does the same.",
-   "Civ pick: players can pick any civ again; the drafted civs are a suggestion. The new host option [COLOR_YELLOW]Draft Picks Only[ENDCOLOR] (replaces Free Civ Pick) keeps the old rule: one of your drafted civs or your opponent's as a mirror.",
-   "Drafter: when one team gets a civ with a very strong unique unit in an era (such as the Janissaries) and the other team has nothing strong then, the other team usually gets a civ of the same tier that is strong in that era. Every civ still comes up about as often as before."
+  { Header = "Policies and religion", Entries = {
+   "[COLOR_YELLOW]Exchange[ENDCOLOR]: the finisher gives +25% [ICON_FOOD] Food, [ICON_CULTURE] Culture and [ICON_PRODUCTION] Production from Trade Routes (was +50%). With Merchant Confederacy that is +75% (was +100%).",
+   "[COLOR_YELLOW]Defender's Fervor[ENDCOLOR]: +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold in cities following this religion, +1 [ICON_HAPPINESS_1] Happiness from Walls (was +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness from Walls, +2 [ICON_PRODUCTION] Production from Castles)."
   } },
-  { Header = "Religion", Entries = {
-   "[COLOR_YELLOW]Indulgences[ENDCOLOR]: also +1 [ICON_RESEARCH] Science in cities following this religion. [COLOR_YELLOW]The Covenant[ENDCOLOR]: also +1 [ICON_GOLD] Gold from Luxury resources.",
-   "[COLOR_YELLOW]Karma[ENDCOLOR]: +1 [ICON_RESEARCH] Science and +1 [ICON_GOLD] Gold from Monuments and Amphitheaters (was +8 [ICON_RESEARCH] Science from the Grand Temple).",
-   "[COLOR_YELLOW]Sacred Sites[ENDCOLOR]: +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food and +2 [ICON_GOLD] Gold with 1 religious building (was +1 [ICON_PRODUCTION] Production, +1 [ICON_FOOD] Food); +3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food and +2 [ICON_GOLD] Gold with 2 or more."
-  } },
-  { Header = "Policies, buildings and wonders", Entries = {
-   "[COLOR_YELLOW]Art of War[ENDCOLOR]: War Heroes gives units trained with a Gallery +2% [ICON_STRENGTH] Combat Strength per level (was +3%).",
-   "[COLOR_YELLOW]Opera House[ENDCOLOR]: unlocked with Banking (was Acoustics). [COLOR_YELLOW]Hanging Gardens[ENDCOLOR]: 225 [ICON_PRODUCTION] Production (was 260)."
-  } },
-  { Header = "Maps and fixes", Entries = {
-   "Without the installer the Defiance maps are now updated before the license screen whenever they changed, at most once per game launch.",
-   "Natural Wonders: with [COLOR_YELLOW]Left vs. Right Map?[ENDCOLOR] turned off, the second team no longer loses the +1 [ICON_HAPPINESS_1] Happiness of Natural Wonders it finds in the east half. With the option on nothing changes."
+  { Header = "Fixes", Entries = {
+   "[COLOR_YELLOW]Colonialism[ENDCOLOR]: newly founded cities now always get the free Monument, the Governor's Mansion and its Worker. In multiplayer they could be missing after a while.",
+   "Leaving a game no longer shows a checkered background while the main menu loads."
   } }
  }
 };
