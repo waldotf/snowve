@@ -784,7 +784,9 @@ function OnCategoryButtonClick( cat )
 end
 
 local function SetActionIcon( instance, category, row )
-	if row.IconTexture ~= nil then	-- Snowve actions: the 32px icon at the top left of the texture
+	-- Snowve actions: the 32px icon at the top left of the texture. Checked by category first: reading a column a
+	-- GameInfo row doesn't have logs "Cannot find key", once per action every time the list is built.
+	if category == CUSTOM_CATEGORY and row.IconTexture ~= nil then
 		instance.HotkeyDescriptionIcon32:SetTexture( row.IconTexture );
 		instance.HotkeyDescriptionIcon32:SetTextureOffsetVal( 0, 0 );
 		instance.HotkeyDescriptionIcon:SetHide( true );
