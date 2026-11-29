@@ -90,7 +90,9 @@ public:
 	void initFreeState(CvGameInitialItemsOverrides& kOverrides);
 	void initFreeUnits(CvGameInitialItemsOverrides& kOverrides);
 	void addFreeUnitAI(UnitAITypes eUnitAI, int iCount);
-	CvPlot* addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI = NO_UNITAI);
+	// bCivilianStaysInCapital: a human player's land civilian stays on the capital tile even if another
+	// civilian is there (Snowve; used for trait units granted by a tech).
+	CvPlot* addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI = NO_UNITAI, bool bCivilianStaysInCapital = false);
 
 	CvCity* initCity(int iX, int iY, bool bBumpUnits = true, bool bInitialFounding = true);
 	void acquireCity(CvCity* pCity, bool bConquest, bool bGift);

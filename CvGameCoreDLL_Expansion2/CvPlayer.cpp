@@ -1759,7 +1759,7 @@ void CvPlayer::addFreeUnitAI(UnitAITypes eUnitAI, int iCount)
 
 //	--------------------------------------------------------------------------------
 /// Returns plot where new unit was created
-CvPlot* CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
+CvPlot* CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI, bool bCivilianStaysInCapital)
 {
 	CvPlot* pStartingPlot;
 	CvPlot* pBestPlot;
@@ -1852,8 +1852,14 @@ CvPlot* CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 		                                       pNewUnit->getDomainType() == DOMAIN_LAND &&
 		                                       pBestPlot->getNumFriendlyUnitsOfType(pNewUnit) <= GC.getPLOT_UNIT_LIMIT());
 
+		// Snowve: as with policy free civilians, a human player's free land civilian from a trait (Mexico's
+		// Pottery Worker) stays in the capital even when another civilian is there; the player moves one of
+		// them. The AI's units still jump: its end-of-turn unstacking can kill a unit with no free tile nearby.
+		const bool bCivilianInCapital = (bCivilianStaysInCapital && pCapital != NULL && isHuman() &&
+		                                 !pNewUnit->IsCombatUnit() && pNewUnit->getDomainType() == DOMAIN_LAND);
+
 		// Don't stack any units
-		if(pBestPlot->getNumUnits() > 1 && !bStartDefenseOnStartTile)
+		if(pBestPlot->getNumUnits() > 1 && !bStartDefenseOnStartTile && !bCivilianInCapital)
 		{
 			if (!pNewUnit->jumpToNearestValidPlot())
 			{
