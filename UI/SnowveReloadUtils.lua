@@ -121,6 +121,21 @@ function SnowveReload_ClearPending()
 	g_SnowveReloadData.SetValue( "ReloadRole", 0 );
 end
 
+-- Front end: the multiplayer settings a pending reload needs (internet or LAN), as the multiplayer screen's Internet
+-- and LAN buttons set them. That screen's ShowHideHandler resets PreGame, so the server browser applies them again.
+function SnowveReload_ApplyLobbyMode( tPending )
+	UI.SetMultiplayerLobbyMode( tPending.Internet and MultiplayerLobbyMode.LOBBYMODE_STANDARD_INTERNET or MultiplayerLobbyMode.LOBBYMODE_STANDARD_LAN );
+	PreGame.SetGameType( GameTypes.GAME_NETWORK_MULTIPLAYER );
+	if PreGame.SetInternetGame ~= nil then
+		PreGame.SetInternetGame( tPending.Internet );
+	end
+end
+
+-- Lua.log lines for the reload flow (each machine's own log: Documents/My Games/Sid Meier's Civilization 5/Logs)
+function SnowveReload_Log( sText )
+	print( "Snowve reload: " .. sText );
+end
+
 -- { Role, Token, Internet } while a reload is pending on this machine, else nil (an expired one is cleared)
 function SnowveReload_GetPending()
 	local iRole = g_SnowveReloadData.GetValue( "ReloadRole" );

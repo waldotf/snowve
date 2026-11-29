@@ -108,6 +108,7 @@ Controls.Yes:RegisterCallback( Mouse.eLClick, function()
 	math.randomseed( os.time() );
 	local iToken = math.random( 10000, 99999 );
 	SnowveReload_SetPending( SNOWVE_RELOAD_ROLE_HOST, iToken, PreGame.IsInternetGame(), iTurn, g_iMode );
+	SnowveReload_Log( "reloading as host, token " .. iToken .. ", turn " .. tostring( iTurn ) .. ( g_bLocal and ", alone" or "" ) );
 	g_bLeaving = true;
 	g_fLeaveAt = os.clock() + LEAVE_SECONDS;
 	if g_bLocal then
@@ -128,6 +129,7 @@ Events.GameMessageChat.Add( function( iFromPlayer, iToPlayer, sText, eTargetType
 	if sToken == nil or iFromPlayer == Game.GetActivePlayer() or iFromPlayer ~= Matchmaking.GetHostID() then
 		return;
 	end
+	SnowveReload_Log( "host's line received, token " .. sToken .. ", leaving" );
 	SnowveReload_SetPending( SNOWVE_RELOAD_ROLE_JOIN, tonumber( sToken ), PreGame.IsInternetGame() );
 	g_bLeaving = true;
 	g_fLeaveAt = os.clock() + LEAVE_SECONDS;

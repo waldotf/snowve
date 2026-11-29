@@ -763,8 +763,13 @@ and in multiplayer only on a launch from the staging room. No DLL code.
 - Front end: `UI/MainMenu.lua`'s `RestoreUI "MainMenu"` (after `Modding.ActivateDLC`) runs `SnowveReload_Continue` in
   a `pcall`. The host re-finds the `AutoSave_Post_` of the pending turn and hosts it as `LoadMenu.lua` does
   (`SetLoadFileName`, `SetWorldSize`, `HostInternetGame`/`HostLANGame` with `ReadActiveSlotCountFromSaveGame()`),
-  lobby name `Snowve reload <token>`; the engine then opens the staging room. Everyone else gets the server browser
-  (`MultiplayerSelectScreen/LobbyScreen`), where `UI/Lobby.lua` refreshes every 3 s for up to 120 s and joins the
+  lobby name `Snowve reload <token>`, always public (`PreGame.SetPrivateGame(false)` first): most games are private,
+  a private lobby isn't in the server list, and Lua has no way to send a Steam invite or join a lobby by ID (the
+  staging room's invite pulldown is a base-game stub), so the browser could never find it. Strangers can see it while
+  everyone joins; chosen over the host inviting by hand; the engine then opens the staging room. Everyone else gets the multiplayer
+  screen and then the server browser on it (`MultiplayerSelectScreen/LobbyScreen`, a child context: queued with its
+  parent hidden it is most likely neither drawn nor updated, the likely reason nobody joined in 9.3.1; `MultiplayerSelect`'s ShowHideHandler
+  resets PreGame, so the browser applies the pending lobby mode again, `SnowveReload_ApplyLobbyMode`), where `UI/Lobby.lua` refreshes every 3 s for up to 120 s and joins the
   original host's lobby with that name (`SnowveReload_TryJoin`), not before 10 s after the browser opened
   (`SNOWVE_RELOAD_JOIN_DELAY_SECONDS`; a match found sooner is joined then), so the host has had time to host it.
   Back leaves the search. On any failure a popup says to finish by hand.
@@ -785,7 +790,9 @@ and in multiplayer only on a launch from the staging room. No DLL code.
   `LuaEvents.SnowveReloadOpen( mode, true )`: the same confirmation and save, then no chat line; this player sets a
   pending reload as host and leaves at once, so the front end hosts the save as for the host's reload. The others stay
   in the game (the engine moves the host role if needed) and can join from the server list.
-- Untested in game when written; `docs/probes/reload-flow.lua` runs the same steps by hand from FireTuner.
+- Every step prints a `Snowve reload:` line to that machine's `Lua.log` (`SnowveReload_Log`); a joining player's log
+  says how far it got (host's line received, main menu, server browser opened, looking, found, joining).
+- `docs/probes/reload-flow.lua` runs the same steps by hand from FireTuner.
 
 ## No humans left: turns held (CvGame::UpdateNoHumansPause)
 
