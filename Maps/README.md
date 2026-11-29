@@ -77,12 +77,18 @@ toward its owner, and the capital's second luxury is filled from non-regionals.
 Hoi's Back Coast option (`OPT_BACK_COAST`: Random by default, Edge, Bridgey;
 Random is half and half, rolled once per map) has a second layout, Bridgey
 (`ResolveBridgeyLayout`, `PlaceBridgeySea`): no coast on the map edge; 3 columns
-of land, then an inland sea 2 tiles wide in the first half of the side's width,
-crossed by 2-3 land bridges 2-3 rows thick, mirrored to the east side. Half the
-maps run it straight north-south, 0-2 columns farther in, each stretch of water
-4-6 rows long (2 bridges on maps too short for 3); half slant it as far as
-that half allows (on Small a column every 3-4 rows). Every stretch of water between bridges has at least 6 tiles, so it is salt
-water and not a lake. Capitals stay at least 2 tiles from the sea and bridges
+of land, then an inland sea 3-4 tiles wide (rolled per map) in the first half of
+the side's width, crossed by 3 land bridges 2-3 rows thick, mirrored to the
+east side. The sea runs from the north edge of the map to the south edge, so the
+bridges are the only way across. Bridges are rough: hills (forest and jungle from
+the feature pass), and in every row but one a mountain on 1 tile in 4; that row
+(`pass`) stays free of mountains from shore to shore, so every bridge can be
+crossed (`BridgeyKeepPassable`, rechecked by `CheckBridgeySea` after the late
+passes). Half the maps run it straight
+north-south, 0-2 columns farther in, each stretch of water at least 4 rows long
+(fewer bridges only on Duel); half slant it as far as that half allows
+(on Small a column every 5-6 rows). Every stretch of water between bridges has
+at least 9 tiles, so it is salt water and not a lake. Capitals stay at least 2 tiles from the sea and bridges
 (`StartTooCloseToWater`; the 4 from other salt water doesn't apply to it), and
 natural wonders and interior lakes stay 4 away. Same canvas size as Edge.
 Standard, Standard - Diagonal and Murky only; with Edge the map is as before.

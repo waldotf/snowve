@@ -272,7 +272,7 @@ function GetMapScriptInfo()
 			-- Snowve: OPT_BACK_COAST (IsBridgeyBackCoast)
 			{
 				Name = "Back Coast",
-				Description = "Edge: the coast along the map edge behind each side. Bridgey: no coast on the edge; an inland sea 2 tiles wide in the back half of each side, running straight north-south (each stretch 4-6 tiles long) or diagonally, with land on both sides, crossed by 2-3 land bridges 2-3 tiles wide. Capitals stay at least 2 tiles from the sea and bridges. Random picks one of the two. Standard, Standard - Diagonal and Murky only; the other climates keep their own coast.",
+				Description = "Edge: the coast along the map edge behind each side. Bridgey: no coast on the edge; an inland sea 3-4 tiles wide in the back half of each side, running from the north edge of the map to the south edge, straight or diagonally, with land on both sides, crossed by 3 land bridges 2-3 tiles wide of hills and mountains (always passable). Capitals stay at least 2 tiles from the sea and bridges. Random picks one of the two. Standard, Standard - Diagonal and Murky only; the other climates keep their own coast.",
 				Values = {"Random", "Edge", "Bridgey"},
 				DefaultValue = 1,
 				SortPriority = -96,
@@ -5671,28 +5671,38 @@ end
 ------------------------------------------------------------------------------
 -- Snowve: Back Coast option, Bridgey. Each side's salt water moves off the map
 -- edge into an inland sea in the back half of the side: BRIDGEY_WEST_LAND
--- columns of land on the map edge, then a sea BRIDGEY_SEA_W tiles wide crossed
--- by 2-3 land bridges 2-3 rows thick, with land at the north and south ends.
+-- columns of land on the map edge, then a sea 3-4 tiles wide (BRIDGEY_SEA_W,
+-- rolled once per map) crossed by BRIDGEY_BRIDGES land bridges 2-3 rows thick.
+-- It runs from the north edge of the map to the south edge, so the bridges are
+-- the only way across. Bridges are rough: hills, with a mountain on 1 tile in
+-- BRIDGEY_MOUNTAIN_CHANCE of every row but one (row.pass), which stays free of
+-- mountains from one shore to the other so the bridge can always be crossed.
+-- Forest and jungle come from the feature pass as on other hills.
 -- Half the maps run it straight north-south, 0-2 columns farther in, with each
--- stretch of water 4-6 rows long (fewer bridges where that doesn't fit); half slant
+-- stretch of water at least 4 rows long (fewer bridges where that doesn't fit); half slant
 -- it north-east or south-east from its southern end, as far as it can while
 -- staying in the first half of the side's width (an exact hex diagonal, a
 -- column every 2 rows, would run past it, so on Small it moves a column every
--- 3-4 rows).
+-- 5-6 rows).
 -- Each stretch of water between two bridges has at least BRIDGEY_MIN_STRETCH_ROWS
--- rows, 6 tiles, so the game counts it as salt water and not a lake
--- (LAKE_MAX_AREA_SIZE 5): 24-32 tiles per side on Small's 26 rows, scaled with
--- the height. Standard, Standard - Diagonal and Murky only: the other climates
--- build their own back coast and ignore it. Capitals stay at least
+-- rows, 9 tiles, so the game counts it as salt water and not a lake
+-- (LAKE_MAX_AREA_SIZE 5): 51-80 tiles per side on Small's 26 rows. Standard,
+-- Standard - Diagonal and Murky only: the other climates build their own back
+-- coast and ignore it. Capitals stay at least
 -- BRIDGEY_START_MIN_DIST tiles from the sea and its bridges, instead of the 4
 -- from salt water elsewhere (StartTooCloseToWater), and natural wonders and
 -- interior lakes at least 4. Duel is too short for 2 bridges and gets 1.
 ------------------------------------------------------------------------------
 local BRIDGEY_WEST_LAND = 3;
-local BRIDGEY_SEA_W = 2;
+-- The sea's width, at random (once per map, the same in every row).
+local BRIDGEY_SEA_W = {3, 4};
 local BRIDGEY_MIN_STRETCH_ROWS = 3;
--- A straight sea's stretches: each this many rows long, at random.
-local BRIDGEY_STRAIGHT_STRETCH_ROWS = {4, 6};
+-- Bridges per side (fewer only on a map too short for them, Duel).
+local BRIDGEY_BRIDGES = 3;
+-- A bridge tile outside its passable row is a mountain 1 time in this many.
+local BRIDGEY_MOUNTAIN_CHANCE = 4;
+-- A straight sea's stretches: at least this many rows long each.
+local BRIDGEY_STRAIGHT_MIN_STRETCH_ROWS = 4;
 local bridgeyLayout = nil;
 local bridgeyResolved = false;
 local bridgeyOn = false;
@@ -5730,14 +5740,14 @@ function ResolveBridgeyLayout()
 		return bridgeyLayout
 	end
 	local iW, iH = Map.GetGridSize();
-	local nBridges = 2 + Map.Rand(2, "Bridgey bridges");
+	local nBridges = BRIDGEY_BRIDGES;
 	-- Half the maps run straight north-south, half slant one way or the other.
 	local slanted = (Map.Rand(2, "Bridgey slanted") == 1);
 	local slantNE = slanted and (Map.Rand(2, "Bridgey slant") == 1);
-	local yMin = 1;
-	local yMax = iH - 2;
+	local seaW = BRIDGEY_SEA_W[1] + Map.Rand(BRIDGEY_SEA_W[2] - BRIDGEY_SEA_W[1] + 1, "Bridgey width");
+	local yMin = 0;
+	local yMax = iH - 1;
 	local rowsAvail = yMax - yMin + 1;
-	local water = math.floor((24 + Map.Rand(9, "Bridgey water")) * iH / 26 + 0.5);
 	local bridgeRows = {};
 	local b = 1;
 	while b <= nBridges do
@@ -5754,7 +5764,7 @@ function ResolveBridgeyLayout()
 	-- Too short for all of it: thin a 3-row bridge, then drop a bridge.
 	local minStretch = BRIDGEY_MIN_STRETCH_ROWS;
 	if slanted == false then
-		minStretch = BRIDGEY_STRAIGHT_STRETCH_ROWS[1];
+		minStretch = BRIDGEY_STRAIGHT_MIN_STRETCH_ROWS;
 	end
 	while sumOf(bridgeRows) + (nBridges + 1) * minStretch > rowsAvail do
 		local thinned = false;
@@ -5779,13 +5789,14 @@ function ResolveBridgeyLayout()
 	local stretchRows = {};
 	local s = 1;
 	local r = 1;
+	-- The stretches fill every row the bridges leave, so the sea runs from
+	-- yMin to yMax: edge to edge.
+	local stretchTotal = math.max(nStretches * minStretch, rowsAvail - sumOf(bridgeRows));
+	local extra = stretchTotal - nStretches * minStretch;
 	if slanted then
 		-- The water spread evenly over the stretches.
-		local stretchTotal = math.floor(water / BRIDGEY_SEA_W + 0.5);
-		stretchTotal = math.max(nStretches * BRIDGEY_MIN_STRETCH_ROWS, math.min(stretchTotal, rowsAvail - sumOf(bridgeRows)));
-		local extra = stretchTotal - nStretches * BRIDGEY_MIN_STRETCH_ROWS;
 		while s <= nStretches do
-			stretchRows[s] = BRIDGEY_MIN_STRETCH_ROWS + math.floor(extra / nStretches);
+			stretchRows[s] = minStretch + math.floor(extra / nStretches);
 			s = s + 1;
 		end
 		while r <= extra % nStretches do
@@ -5794,26 +5805,16 @@ function ResolveBridgeyLayout()
 			r = r + 1;
 		end
 	else
-		-- Straight: each stretch its own length, shortened from the longest
-		-- down if they don't all fit.
-		local lo, hi = BRIDGEY_STRAIGHT_STRETCH_ROWS[1], BRIDGEY_STRAIGHT_STRETCH_ROWS[2];
+		-- Straight: the rows over the minimum handed out one at a time, so each
+		-- stretch gets its own length.
 		while s <= nStretches do
-			stretchRows[s] = lo + Map.Rand(hi - lo + 1, "Bridgey stretch length");
+			stretchRows[s] = minStretch;
 			s = s + 1;
 		end
-		while sumOf(bridgeRows) + sumOf(stretchRows) > rowsAvail do
-			local longest = 1;
-			s = 2;
-			while s <= nStretches do
-				if stretchRows[s] > stretchRows[longest] then
-					longest = s;
-				end
-				s = s + 1;
-			end
-			if stretchRows[longest] <= lo then
-				break
-			end
-			stretchRows[longest] = stretchRows[longest] - 1;
+		while r <= extra do
+			s = 1 + Map.Rand(nStretches, "Bridgey stretch length");
+			stretchRows[s] = stretchRows[s] + 1;
+			r = r + 1;
 		end
 	end
 	local span = sumOf(stretchRows) + sumOf(bridgeRows);
@@ -5828,7 +5829,7 @@ function ResolveBridgeyLayout()
 		end
 	end
 	local eastLimit = math.floor(sideW / 2) - 1;
-	local room = math.max(0, eastLimit - (BRIDGEY_SEA_W - 1) - BRIDGEY_WEST_LAND);
+	local room = math.max(0, eastLimit - (seaW - 1) - BRIDGEY_WEST_LAND);
 	local shift = 0;
 	local base = BRIDGEY_WEST_LAND;
 	if slanted then
@@ -5856,14 +5857,16 @@ function ResolveBridgeyLayout()
 		r = 1;
 		while r <= stretchRows[s] do
 			local lo = westShore(y);
-			L.rows[y] = {kind = "sea", lo = lo, hi = lo + BRIDGEY_SEA_W - 1};
+			L.rows[y] = {kind = "sea", lo = lo, hi = lo + seaW - 1};
 			y = y + 1;
 			r = r + 1;
 		end
 		if s <= nBridges then
+			-- One row of the bridge is kept free of mountains (row.pass).
+			local passRow = 1 + Map.Rand(bridgeRows[s], "Bridgey pass row");
 			r = 1;
 			while r <= bridgeRows[s] do
-				L.rows[y] = {kind = "bridge"};
+				L.rows[y] = {kind = "bridge", pass = (r == passRow)};
 				y = y + 1;
 				r = r + 1;
 			end
@@ -5908,7 +5911,7 @@ function ResolveBridgeyLayout()
 	elseif slanted then
 		slantName = "slanting south-east " .. shift .. " columns";
 	end
-	local line = "Bridgey: " .. nBridges .. " bridges (" .. table.concat(bridgeRows, ",") .. " rows), stretches " .. table.concat(stretchRows, ",") .. " rows, rows " .. L.yFirst .. "-" .. L.yLast .. ", " .. slantName .. ", columns " .. base .. "-" .. L.maxX;
+	local line = "Bridgey: " .. seaW .. " wide, " .. nBridges .. " bridges (" .. table.concat(bridgeRows, ",") .. " rows), stretches " .. table.concat(stretchRows, ",") .. " rows, rows " .. L.yFirst .. "-" .. L.yLast .. ", " .. slantName .. ", columns " .. base .. "-" .. L.maxX;
 	print(line);
 	WeeveeDbgPersist(line);
 	return L
@@ -5947,10 +5950,25 @@ function BridgeyZoneWithin(x, y, maxD)
 	return false
 end
 ------------------------------------------------------------------------------
+-- A tile of a bridge row that must not be a mountain: the land at either end
+-- of the bridge, and the passable row from 2 tiles before the bridge to 2
+-- after it.
+function BridgeyKeepPassable(row, x)
+	if row == nil or row.kind ~= "bridge" then
+		return false
+	end
+	if x == row.lo - 1 or x == row.hi + 1 then
+		return true
+	end
+	return row.pass == true and x >= row.lo - 2 and x <= row.hi + 2
+end
+------------------------------------------------------------------------------
 -- In place of the back coast (ShapeNoWrapBackstrip and the edge seas): any
 -- other water in the edge columns (the old ocean rim) or within 2 of the sea
--- becomes land, then the sea is painted, mountains on and at the ends of the
--- bridges become hills, and the tiles are copied to the east side.
+-- becomes land, then the sea is painted, the bridges become hills with some
+-- mountains off their passable row, mountains at the ends of the bridges and
+-- 2 tiles past each end of the passable row become hills, and the tiles are
+-- copied to the east side.
 function PlaceBridgeySea(plotTypes, iW, iH)
 	local L = ResolveBridgeyLayout();
 	local lastX = L.maxX + 3;
@@ -5964,11 +5982,16 @@ function PlaceBridgeySea(plotTypes, iW, iH)
 			local near = (x <= BRIDGEY_WEST_LAND) or BridgeyZoneWithin(x, y, 2);
 			if z == 1 then
 				plotTypes[i] = PlotTypes.PLOT_OCEAN;
+			elseif z == 2 then
+				if row.pass ~= true and Map.Rand(BRIDGEY_MOUNTAIN_CHANCE, "Bridgey bridge mountain") == 0 then
+					plotTypes[i] = PlotTypes.PLOT_MOUNTAIN;
+				else
+					plotTypes[i] = PlotTypes.PLOT_HILLS;
+				end
 			elseif near and plotTypes[i] == PlotTypes.PLOT_OCEAN then
 				plotTypes[i] = PlotTypes.PLOT_LAND;
 			end
-			if row ~= nil and row.kind == "bridge" and x >= row.lo - 1 and x <= row.hi + 1
-				and plotTypes[i] == PlotTypes.PLOT_MOUNTAIN then
+			if z ~= 2 and BridgeyKeepPassable(row, x) and plotTypes[i] == PlotTypes.PLOT_MOUNTAIN then
 				plotTypes[i] = PlotTypes.PLOT_HILLS;
 			end
 			if near then
@@ -5980,9 +6003,11 @@ function PlaceBridgeySea(plotTypes, iW, iH)
 	end
 end
 ------------------------------------------------------------------------------
--- Last check before the mirror: any mountain a later pass put on a bridge or at
--- its ends becomes hills and ice on the sea melts; logs how much of the sea and
--- the bridges is as laid out and whether any stretch became a lake.
+-- Last check before the mirror: any mountain a later pass put on a bridge's
+-- passable row or at its ends becomes hills, a bridge tile a later pass made
+-- flat open land becomes hills again (unless it has a resource), and ice on the
+-- sea melts; logs how much of the sea and the bridges is as laid out and
+-- whether any stretch became a lake.
 function CheckBridgeySea()
 	if IsBridgeyBackCoast() == false then
 		return
@@ -5990,17 +6015,32 @@ function CheckBridgeySea()
 	local L = ResolveBridgeyLayout();
 	local iW, iH = Map.GetGridSize();
 	local nSea, nSeaWet, nLake, nBridge, nBridgeDry, nFlattened, nMelted = 0, 0, 0, 0, 0, 0, 0;
+	local nBridgeMountains, nRaised, nBridgeFlat = 0, 0, 0;
 	local y = L.yFirst;
 	while y <= L.yLast do
 		local row = L.rows[y];
-		local x = row.lo - 1;
-		while x <= row.hi + 1 do
+		local x = row.lo - 2;
+		while x <= row.hi + 2 do
 			local plot = Map.GetPlot(x, y);
 			if plot ~= nil then
 				local z = L.zone[y * iW + x];
-				if row.kind == "bridge" and plot:GetPlotType() == PlotTypes.PLOT_MOUNTAIN then
+				if BridgeyKeepPassable(row, x) and plot:GetPlotType() == PlotTypes.PLOT_MOUNTAIN then
 					plot:SetPlotType(PlotTypes.PLOT_HILLS, false, false);
 					nFlattened = nFlattened + 1;
+				end
+				if z == 2 and plot:GetPlotType() == PlotTypes.PLOT_LAND then
+					local feat = plot:GetFeatureType();
+					if feat ~= FeatureTypes.FEATURE_FOREST and feat ~= FeatureTypes.FEATURE_JUNGLE then
+						if feat == FeatureTypes.NO_FEATURE and plot:GetResourceType(-1) == -1 then
+							plot:SetPlotType(PlotTypes.PLOT_HILLS, false, false);
+							nRaised = nRaised + 1;
+						else
+							nBridgeFlat = nBridgeFlat + 1;
+						end
+					end
+				end
+				if z == 2 and plot:GetPlotType() == PlotTypes.PLOT_MOUNTAIN then
+					nBridgeMountains = nBridgeMountains + 1;
 				end
 				if z == 1 then
 					nSea = nSea + 1;
@@ -6025,7 +6065,7 @@ function CheckBridgeySea()
 		end
 		y = y + 1;
 	end
-	local line = "Bridgey check: sea " .. nSeaWet .. "/" .. nSea .. " water (" .. nLake .. " lake), bridges " .. nBridgeDry .. "/" .. nBridge .. " land, mountains flattened " .. nFlattened .. ", ice melted " .. nMelted;
+	local line = "Bridgey check: sea " .. nSeaWet .. "/" .. nSea .. " water (" .. nLake .. " lake), bridges " .. nBridgeDry .. "/" .. nBridge .. " land (" .. nBridgeMountains .. " mountains, " .. nBridgeFlat .. " flat and open), mountains flattened " .. nFlattened .. ", flat raised to hills " .. nRaised .. ", ice melted " .. nMelted;
 	print(line);
 	WeeveeDbgPersist(line);
 end
