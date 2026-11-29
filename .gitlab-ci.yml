@@ -45,6 +45,12 @@ dll-stale:
   extends: .on-snowve-dev
   image: alpine:3.20
   interruptible: true
+  # The blobless clone fetches each file it reads (dll-stale.sh, ci/dll-build.yml) from gitlab.com
+  # when it is read, so a short network drop fails the job (job 18459702406: "Failed to connect to
+  # gitlab.com port 443" on ci/dll-build.yml, seconds after the clone worked). Rerunning is cheap.
+  retry:
+    max: 2
+    when: script_failure
   variables:
     GIT_STRATEGY: none
   script:

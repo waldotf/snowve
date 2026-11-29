@@ -2514,11 +2514,6 @@
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_TIBET</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
 	</Improvement_AdjacentMountainYieldChanges>
 
 	<Table name="Improvement_CoastalLandYields">
@@ -3146,6 +3141,12 @@
 			<ResourceType>RESOURCE_SHEEP</ResourceType> 
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
+			<ResourceType>RESOURCE_COW</ResourceType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row> 
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType> 
@@ -5009,6 +5010,14 @@
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
+			<ResourceType>RESOURCE_COW</ResourceType>
+			<ResourceMakesValid>false</ResourceMakesValid>
+			<ResourceTrade>true</ResourceTrade>
+			<DiscoveryRand>0</DiscoveryRand>
+			<QuantityRequirement>0</QuantityRequirement>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
 			<ResourceType>RESOURCE_COCONUT</ResourceType>
 			<ResourceMakesValid>false</ResourceMakesValid>
 			<ResourceTrade>true</ResourceTrade>
@@ -6523,17 +6532,7 @@
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -6570,11 +6569,6 @@
 			<ImprovementType>IMPROVEMENT_LAND_AYER</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>0</Yield>
 		</Row>
 		<Row>
 			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
@@ -6617,6 +6611,7 @@
 		<Column name="PromptWhenComplete" type="boolean" default="0" />
 		<Column name="Coastal" type="boolean" default="0" />
 		<Column name="WaterAdjacencyMakesValid" type="boolean" default="0" />
+		<Column name="RequiresCoastOrRiver" type="boolean" default="0" />
 		<Column name="Water" type="boolean" default="0" />
 		<Column name="DestroyedWhenPillaged" type="boolean" default="0" />
 		<Column name="DisplacePillager" type="boolean" default="0" />
@@ -7818,7 +7813,8 @@
 			<OwnLandRestriction>true</OwnLandRestriction>
 			<HillsMakesValid>false</HillsMakesValid>
 			<FreshWaterMakesValid>false</FreshWaterMakesValid>
-			<RiverSideMakesValid>true</RiverSideMakesValid>
+			<RiverSideMakesValid>false</RiverSideMakesValid>
+			<RequiresCoastOrRiver>true</RequiresCoastOrRiver>
 			<NoFreshWater>false</NoFreshWater>
 			<RequiresFlatlands>false</RequiresFlatlands>
 			<RequiresFlatlandsOrFreshWater>false</RequiresFlatlandsOrFreshWater>
@@ -8431,7 +8427,8 @@
 			<ID>33</ID>
 			<Type>IMPROVEMENT_GOTH</Type>
 			<Description>TXT_KEY_IMPROVEMENT_GOTH</Description>
-			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_PLANTATION_TEXT</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_GOTH_HELP</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_GOTH_HELP</Help>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_BARBARIAN_CAMP</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_GOTH</CivilizationType>
@@ -8487,7 +8484,8 @@
 			<ID>34</ID>
 			<Type>IMPROVEMENT_TIBET</Type>
 			<Description>TXT_KEY_IMPROVEMENT_TIBET</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_TIBET</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_TIBET_HELP</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_TIBET_HELP</Help>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_ARCHAEOLOGICAL_DIG</ArtDefineTag>
 			<SpecificCivRequired>true</SpecificCivRequired>
 			<CivilizationType>CIVILIZATION_TIBET</CivilizationType>
@@ -8599,7 +8597,7 @@
 			<ID>36</ID>
 			<Type>IMPROVEMENT_DOCK</Type>
 			<Description>TXT_KEY_IMPROVEMENT_DOCK</Description>
-			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_MANUFACTORY_TEXT</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_DOCK_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MANUFACTORY</ArtDefineTag>
 			<SpecificCivRequired>false</SpecificCivRequired>
 			<HillsMakesValid>false</HillsMakesValid>
@@ -9045,7 +9043,7 @@
 			<ID>44</ID>
 			<Type>IMPROVEMENT_CHILE_DOCK</Type>
 			<Description>TXT_KEY_IMPROVEMENT_DOCK</Description>
-			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_MANUFACTORY_TEXT</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_DOCK_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MANUFACTORY</ArtDefineTag>
 			<SpecificCivRequired>false</SpecificCivRequired>
 			<HillsMakesValid>false</HillsMakesValid>
@@ -9330,7 +9328,7 @@
 		<Row>
 			<Type>IMPROVEMENT_FARMERS_MARKET</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARMERS_MARKET</Description>
-			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_MANUFACTORY_TEXT</Civilopedia>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_FARMERS_MARKET_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_POLDER</ArtDefineTag>
 			<SpecificCivRequired>false</SpecificCivRequired>
 			<HillsMakesValid>false</HillsMakesValid>

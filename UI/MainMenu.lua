@@ -271,17 +271,17 @@ Controls.ExpansionRulesSwitch:RegisterCallback(Mouse.eLClick, OnExpansionRulesSw
 -- host's Reload, this machine carries on: the host hosts a lobby named after the token with the AutoSave_Post_
 -- save, or Save and Reload's save (LoadMenu.lua's multiplayer path), which brings up the staging room; everyone else gets the server browser,
 -- where UI/Lobby.lua finds that lobby and joins it. Does nothing unless a reload is pending on this machine.
+-- The server browser (LobbyScreen) is a child of the multiplayer screen (MultiplayerSelect.xml): shown on its own, with
+-- that screen hidden, it is most likely neither drawn nor updated (players didn't join in 9.3.1). The multiplayer screen goes up first, as when
+-- a player clicks Multiplayer, then Internet.
 -------------------------------------------------------------------------------
 local function SnowveReload_Continue()
 	local tPending = SnowveReload_GetPending();
 	if tPending == nil then
 		return;
 	end
-	UI.SetMultiplayerLobbyMode( tPending.Internet and MultiplayerLobbyMode.LOBBYMODE_STANDARD_INTERNET or MultiplayerLobbyMode.LOBBYMODE_STANDARD_LAN );
-	PreGame.SetGameType( GameTypes.GAME_NETWORK_MULTIPLAYER );
-	if PreGame.SetInternetGame ~= nil then
-		PreGame.SetInternetGame( tPending.Internet );
-	end
+	SnowveReload_Log( "main menu, role " .. tostring( tPending.Role ) .. ", token " .. tostring( tPending.Token ) .. ", internet " .. tostring( tPending.Internet ) );
+	SnowveReload_ApplyLobbyMode( tPending );
 
 	if tPending.Role == SNOWVE_RELOAD_ROLE_HOST then
 		SnowveReload_ClearPending();
@@ -297,22 +297,31 @@ local function SnowveReload_Continue()
 		end
 		PreGame.SetLoadFileName( sFile );
 		PreGame.SetWorldSize( GameInfo.Worlds[ tHeader.WorldSize ].ID );
+		-- Public, whatever the game was: a private lobby isn't in the server list, and there is no Lua call to invite a
+		-- player or join a lobby by ID, so the others' browsers could never find it. Anyone browsing can see it for the
+		-- minute or so it takes everyone to join; the name has the token, and the host can kick.
+		if PreGame.SetPrivateGame ~= nil then
+			PreGame.SetPrivateGame( false );
+		end
 		local sName = SnowveReload_LobbyName( tPending.Token );
 		local iSlots = PreGame.ReadActiveSlotCountFromSaveGame();
+		SnowveReload_Log( "hosting " .. tostring( sName ) .. " with " .. SnowveReload_FileName( sFile ) .. ", " .. tostring( iSlots ) .. " slots, private " .. tostring( PreGame.IsPrivateGame ~= nil and PreGame.IsPrivateGame() ) );
 		if tPending.Internet then
 			Matchmaking.HostInternetGame( sName, iSlots );
 		else
 			Matchmaking.HostLANGame( sName, iSlots );
 		end
 	else
-		-- The pending reload stays: the server browser (Lobby.lua) reads it, joins, then clears it
-		local pLobby = ContextPtr:LookUpControl( "MultiplayerSelectScreen/LobbyScreen" );
-		if pLobby ~= nil then
-			if pLobby:IsHidden() then
-				UIManager:QueuePopup( pLobby, PopupPriority.LobbyScreen );
-			end
-		else
+		-- The pending reload stays: the server browser (Lobby.lua) reads it, joins, then clears it. Its ShowHideHandler
+		-- applies the lobby mode again after the multiplayer screen's PreGame.Reset.
+		if Controls.MultiplayerSelectScreen:IsHidden() then
 			UIManager:QueuePopup( Controls.MultiplayerSelectScreen, PopupPriority.MultiplayerSelectScreen );
+		end
+		SnowveReload_ApplyLobbyMode( tPending );
+		local pLobby = ContextPtr:LookUpControl( "MultiplayerSelectScreen/LobbyScreen" );
+		SnowveReload_Log( "opening the server browser (found " .. tostring( pLobby ~= nil ) .. ")" );
+		if pLobby ~= nil and pLobby:IsHidden() then
+			UIManager:QueuePopup( pLobby, PopupPriority.LobbyScreen );
 		end
 	end
 end

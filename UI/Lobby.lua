@@ -618,6 +618,7 @@ local g_fSnowveReloadNextRefresh = 0;
 local g_iSnowveReloadFoundID = nil;	-- the lobby, found before the join delay was up
 
 local function SnowveReload_Join( iServerID )
+	SnowveReload_Log( "joining server " .. tostring( iServerID ) );
 	g_iSnowveReloadToken = nil;
 	g_iSnowveReloadFoundID = nil;
 	SnowveReload_ClearPending();
@@ -629,6 +630,7 @@ function SnowveReload_TryJoin( serverEntry )
 		return;
 	end
 	if serverEntry.serverName == SnowveReload_LobbyName( g_iSnowveReloadToken ) then
+		SnowveReload_Log( "found " .. tostring( serverEntry.serverName ) .. " after " .. string.format( "%.1f", os.clock() - g_fSnowveReloadSince ) .. " s" );
 		if os.clock() - g_fSnowveReloadSince >= SNOWVE_RELOAD_JOIN_DELAY_SECONDS then
 			SnowveReload_Join( serverEntry.serverID );
 		else
@@ -643,6 +645,7 @@ local function SnowveReload_StartSearch()
 		g_iSnowveReloadToken = tPending.Token;
 		g_iSnowveReloadFoundID = nil;
 		g_fSnowveReloadSince = os.clock();
+		SnowveReload_Log( "looking for " .. SnowveReload_LobbyName( tPending.Token ) );
 		g_fSnowveReloadNextRefresh = os.clock() + SNOWVE_RELOAD_REFRESH_SECONDS;	-- ShowHideHandler starts one now
 	end
 end
@@ -659,6 +662,7 @@ ContextPtr:SetUpdate( function()
 		return;
 	end
 	if fNow - g_fSnowveReloadSince > SNOWVE_RELOAD_SEARCH_SECONDS then
+		SnowveReload_Log( "gave up: no lobby named " .. SnowveReload_LobbyName( g_iSnowveReloadToken ) );
 		g_iSnowveReloadToken = nil;
 		SnowveReload_ClearPending();
 		Events.FrontEndPopup.CallImmediate( "TXT_KEY_SNOWVE_RELOAD_NOT_FOUND" );
@@ -679,6 +683,7 @@ function ShowHideHandler( bIsHide, bIsInit )
 		end
 		-- Snowve: leaving the browser (Back, or joining a lobby) ends a reload search
 		if g_iSnowveReloadToken ~= nil then
+			SnowveReload_Log( "server browser closed while looking" );
 			g_iSnowveReloadToken = nil;
 			g_iSnowveReloadFoundID = nil;
 			SnowveReload_ClearPending();
@@ -689,6 +694,13 @@ function ShowHideHandler( bIsHide, bIsInit )
 		g_Listings = {};
 	else	
 	
+		-- Snowve: a pending reload's internet/LAN mode, which the multiplayer screen's PreGame.Reset cleared
+		pcall( function()
+			local tPending = SnowveReload_GetPending();
+			if tPending ~= nil and tPending.Role == SNOWVE_RELOAD_ROLE_JOIN then
+				SnowveReload_ApplyLobbyMode( tPending );
+			end
+		end );
 		if (IsUsingInternetGameList()) then
 			Matchmaking.InitInternetLobby();
 		else

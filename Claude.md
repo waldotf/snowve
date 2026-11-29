@@ -483,15 +483,16 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   still hides such lines: `UI/DiploCorner.lua` is a copy of the BNW file (EUI ships only `DiploCorner.xml` and
   uses the BNW Lua) whose `OnChat` returns early for lines containing `{SKP`. If EUI or BNW ever change
   `DiploCorner.lua`, re-copy it and redo that one edit.
-- Limits: 40 marks and 4 arrows per player, arrows at most 6 tiles, checked by the UI before sending and again by
+- Limits: 40 marks and 4 arrows per player, arrows at most 10 tiles, checked by the UI before sending and again by
   the DLL (`SETTLE_PLAN_MAX_*` in `CvGame.cpp`, kept equal to the Lua's).
 - Arrows: hold G, drag, release on another tile. Built from dots in world space (`GetArrowDots`): a shaft every
   1/5 hex (`ARROW_DOTS_PER_HEX`) and a triangle head filled with denser dots, so the head lines up with the shaft under the tilted
   camera (a rotated head texture would not: the UI cannot rotate images and the screen angle is not the world
   angle). Each dot is a dark disc (`ArrowShadowStore`) under a player-colored one (`ArrowFillStore`), both
   inside `MarkStore` so they hide with it and draw under the mark icons. Texture `UI/Art/SnowveArrowDot.dds`
-  (64x32, DC45-style header). About 35 dots (70 anchors) for a 4-hex arrow, pooled and reused; 4 arrows per
-  player, at most 6 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; the DLL drops longer ones). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
+  (64x32, DC45-style header; discs of radius 5.6 and 8 px in 20x20 cells, redrawn 20% smaller from 7 and 10). Drawn
+  arrows at alpha 0.7 (`ARROW_ALPHA`), the preview at 0.45. About 35 dots (70 anchors) for a 4-hex arrow, pooled and reused; 4 arrows per
+  player, at most 10 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; the DLL drops longer ones). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
   elsewhere it steps the mark cycle.
 - Player Indicators panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), a header row (title, then
   column icons from `UI/Art/SnowvePanelIcons.dds`, 256x32: city spot at 0,0, arrow at 32,0, eye at 64,0, X at 96,0,
@@ -506,8 +507,10 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Player
   Indicators panel" checkbox in the map options panel (`UI/MiniMapPanel.*`, `LuaEvents.SnowveSettlePlanPanelToggled`;
   a sixth button in the minimap column stuck out above the minimap with the turn timer on), saved as
-  `bEnabledSettlePlanPanel` in the `SnowveData` user data, on unless switched off. Hidden with no marks and
-  in the city screen.
+  `bEnabledSettlePlanPanel` in the `SnowveData` user data, on unless switched off. Shift+G flips the same setting
+  ("Player Indicators Panel", `SNOWVE_PLAYER_INDICATOR_PANEL` in the hotkey manager's Snowve category; handled in
+  `SnowveSettlePlans`' input handler before the Player Indicator key, once per press), and the checkbox follows the
+  event. Hidden with no marks and in the city screen.
 - Highlights: two styles in `UI/Highlights.xml`: `SnowveSettlePlan` (HexContour, width .35, gold
   231,213,0 = COLOR_YIELD_GOLD) and `SnowveSettlePlanFill` (FilledHex, white at alpha 26 = ~10%). That file is
   a copy of EUI's `Core/Highlights.xml` (from `UI_bc1_xits`, a superset of the base game's) plus those styles;
@@ -532,9 +535,11 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   after `ResourceIconManager`, so marks draw over yield/resource icons and under unit flags, city banners,
   panels, chat and popups, and hide with the world view (e.g. diplomacy leader screens). `LoadNewContext` from
   `InGame.lua` would make it the last child of InGame, drawn over every panel. Draw order is child order.
-  The Player Indicators panel can't stay at that layer (WorldView's panels drew over it), so `MovePanelUp`
-  `ChangeParent`s `SpotPanel` into the `SnowvePanels` container that `UI/InGame.xml` declares right after
-  WorldView: over the HUD panels, under popups and the top bar. The container is declared after this context,
+  The Player Indicators panel can't stay at that layer (unit flags and city banners drew over it), so `MovePanelUp`
+  `ChangeParent`s `SpotPanel` into the `SnowvePanels` container that `UI/InGame.xml` declares right before
+  WorldView: over flags and banners, under WorldView's panels (unit list, research, great people and the other info
+  corner lists, chat), popups and the top bar. It used to be right after WorldView, over those panels; players asked
+  for it under them. The container is declared after this context,
   so the lookup runs on first use (RefreshPanel, SequenceGameInitComplete), not while the file loads.
 
 ## Chump Check (UI/SnowveChumpCheck.*, CvGame::handleAction)
@@ -763,8 +768,13 @@ and in multiplayer only on a launch from the staging room. No DLL code.
 - Front end: `UI/MainMenu.lua`'s `RestoreUI "MainMenu"` (after `Modding.ActivateDLC`) runs `SnowveReload_Continue` in
   a `pcall`. The host re-finds the `AutoSave_Post_` of the pending turn and hosts it as `LoadMenu.lua` does
   (`SetLoadFileName`, `SetWorldSize`, `HostInternetGame`/`HostLANGame` with `ReadActiveSlotCountFromSaveGame()`),
-  lobby name `Snowve reload <token>`; the engine then opens the staging room. Everyone else gets the server browser
-  (`MultiplayerSelectScreen/LobbyScreen`), where `UI/Lobby.lua` refreshes every 3 s for up to 120 s and joins the
+  lobby name `Snowve reload <token>`, always public (`PreGame.SetPrivateGame(false)` first): most games are private,
+  a private lobby isn't in the server list, and Lua has no way to send a Steam invite or join a lobby by ID (the
+  staging room's invite pulldown is a base-game stub), so the browser could never find it. Strangers can see it while
+  everyone joins; chosen over the host inviting by hand; the engine then opens the staging room. Everyone else gets the multiplayer
+  screen and then the server browser on it (`MultiplayerSelectScreen/LobbyScreen`, a child context: queued with its
+  parent hidden it is most likely neither drawn nor updated, the likely reason nobody joined in 9.3.1; `MultiplayerSelect`'s ShowHideHandler
+  resets PreGame, so the browser applies the pending lobby mode again, `SnowveReload_ApplyLobbyMode`), where `UI/Lobby.lua` refreshes every 3 s for up to 120 s and joins the
   original host's lobby with that name (`SnowveReload_TryJoin`), not before 10 s after the browser opened
   (`SNOWVE_RELOAD_JOIN_DELAY_SECONDS`; a match found sooner is joined then), so the host has had time to host it.
   Back leaves the search. On any failure a popup says to finish by hand.
@@ -785,7 +795,9 @@ and in multiplayer only on a launch from the staging room. No DLL code.
   `LuaEvents.SnowveReloadOpen( mode, true )`: the same confirmation and save, then no chat line; this player sets a
   pending reload as host and leaves at once, so the front end hosts the save as for the host's reload. The others stay
   in the game (the engine moves the host role if needed) and can join from the server list.
-- Untested in game when written; `docs/probes/reload-flow.lua` runs the same steps by hand from FireTuner.
+- Every step prints a `Snowve reload:` line to that machine's `Lua.log` (`SnowveReload_Log`); a joining player's log
+  says how far it got (host's line received, main menu, server browser opened, looking, found, joining).
+- `docs/probes/reload-flow.lua` runs the same steps by hand from FireTuner.
 
 ## No humans left: turns held (CvGame::UpdateNoHumansPause)
 
@@ -895,8 +907,9 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
   `Assets\DLC`, so a second mod pack (or an old Snowve copy) beside it can override Snowve without changing the
   fingerprint. `GetSnowveOtherDlcMods` (CvDllDatabaseUtility.cpp) lists the sibling folders that hold a `*.Civ5Pkg`
   and are not Firaxis' (`SnowveIsOfficialDlcFolder`: Expansion, Expansion2, Shared, DLC_01-07, DLC_Deluxe,
-  DLC_SP_Maps(_2/_3); a folder with one of those names still counts if it holds a `.dll`, since official DLC never
-  ships a game core; folders named `UI_...`, any case, are always left out: UI mods such as EUI's `UI_bc1` and
+  DLC_SP_Maps(_2/_3), Tablet; a folder with one of those names never counts, whatever it holds: Expansion and
+  Expansion2 ship the game cores `CvGameCore_Expansion1.dll` / `CvGameCore_Expansion2.dll`; folders named `UI_...`,
+  any case, are always left out: UI mods such as EUI's `UI_bc1` and
   `UI_bc1_xits`) into the define
   `SNOWVE_OTHER_DLC_MODS` ("Folder;Folder"). The player gets a note in their own
   lobby; the list travels as a fifth stamp field, sent only when non-empty so plain stamps still parse on older
@@ -947,12 +960,25 @@ saved by name, and the DLL fills an ID gap with a NULL info).
   Lua's `GetPlayerColor(s)` and `PreGame.GetCivilizationColor` all read it. Rules must use
   `CvPreGame::savedPlayerColor` (`addPlayer` and `InitPlayers` do), or clients that differ would decide differently.
 - Who gets which color is shuffled from `CvPreGame::syncRandomSeed()` (the old option's shuffle), so everyone with it on
-  sees the same colors. Civs past the sixth keep theirs unless one of the six now shows it.
+  sees the same colors. The six are the first six major civs by ID with `isEverAlive` (saved game state), not
+  by slot status: slots change between loads (a player who left or hasn't joined has an open or closed slot, a hot
+  join takes it), which used to shift every later civ to another color after a reload. Civs past the sixth keep
+  theirs unless one of the six now shows it.
 - `UI/SnowveCivColors` is the first context in `UI/InGame.xml`: EUI's contexts read every civ's colors once when they load
   (`EUI.ResetCache`), so the colors must be set before them. On a change it fires `Events.AfterModsActivate` (makes
   every EUI context rebuild its cache; nothing else listens to it in game), `SerialEventCityInfoDirty` (banners) and
   `LuaEvents.SnowveCivColorsChanged` (unit flags), and the DLL calls `UpdateAllCountryBorders`. Cleared in
   `CvGame::uninit` and `CvPreGame::resetGame`, so the front end shows saved colors.
+
+## Respond to Deal(s): a map option on the end turn button (UI/ActionInfoPanel.lua)
+
+`UI/ActionInfoPanel.lua` is a copy of the base game's (EUI ships none; pairs with the base `.xml`) with one addition,
+ported from the ffa branch: with the map options checkbox on (`bEnabledRespondToDeals` in `SnowveData`, off unless
+ticked; `LuaEvents.SnowveRespondToDealsToggled`), while another human's proposed deal to us is waiting
+(`UI.ProposedDealExists`), the button that would say Next Turn, or Please Wait after ending the turn, says Respond to
+Deal(s) and a click opens the deal (`Events.OpenPlayerDealScreenEvent`) instead of ending the turn or taking it back.
+Each sender is offered once per turn (forgotten when their deal goes away, so a new one is offered); a 0.25 s poll
+redraws the button, since no event reports a proposal arriving. UI only. ffa's League vote prompt is not ported.
 
 ## Staging room Ready guard (UI/SnowveReadyGuard.lua)
 
@@ -963,9 +989,16 @@ there is one). A click before that is remembered (`g_bReadyWhenConnected`): the 
 0.5, re-applied by `SnowveReady_UpdateCheckbox` after `UpdateDisplay` resets the box), a local chat note lists what
 is missing (`TXT_KEY_SNOWVE_READY_*`), and `SnowveReady_Update` (from `OnUpdate`, twice a second) readies up once
 nothing is; clicking the faded check cancels. When anyone disconnects (`OnDisconnect`), a ready player is set back to
-not ready and waits the same way. The wait is local, never sent, and ends when the staging room closes (not when the
-Civilopedia hides it). Off in hot seat, on a dedicated server and once `PreGame.GameStarted()` (hot joins). UI only;
-each player's own Ready.
+not ready and waits the same way. The wait ends when the staging room closes (not when the Civilopedia hides it). Off
+in hot seat, on a dedicated server and once `PreGame.GameStarted()` (hot joins). UI only; each player's own Ready.
+
+The lobby sees who is waiting: their row, and their own top panel, shows the Ready highlight fainter and pulsing
+(`AutoReadyHighlight` in `UI/StagingRoom.xml`: the same `Grid9FrameGreenFade` at alpha 110 in an `AlphaAnim`; the base
+game has only green and red fades, and a tint multiplies, so a yellow one would need a new texture and style). Only
+hidden chat lines go out, dropped by `OnChat`: `{SNAR=1}` when the wait starts, `{SNAR=0}` when it ends, and `{SNAR?}`
+when a lobby opens (`SnowveReady_OnShow`), which every waiting player answers with `{SNAR=1}`, so a player who connects
+later sees it. Each client keeps senders by player ID and name (`g_tWaitingPlayers`): after a slot swap the waiting
+player announces again from its new ID, a row shows it only while the name still matches, and a disconnect forgets it.
 
 ## Team Graphs tab in Victory Progress (UI/VictoryProgress.*, UI/ReplayViewer.lua)
 

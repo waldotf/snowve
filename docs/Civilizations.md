@@ -168,7 +168,7 @@ Must have built a Monument in all Cities. Upon Completion, every Monument receiv
 ### Unique Improvement
 
 #### Rock-Hewn
-Can only be built on Hills or on Quarry resources. Provides extra Production and Faith.
+Available at Mining. Can only be built on Marble, Obsidian or Stone. +1 Production and +2 Faith. +1 Faith at Theology and +1 Production at Chemistry.
 
 ---
 
@@ -464,7 +464,7 @@ Improves Food Production and Gold by constructing Improvements on map tiles outs
 ### Unique Improvement
 
 #### Boer Farm
-The Boer farm can be built anywhere, at any time, for any reason, unless the game says you can't. It provides +2 Food on non-freshwater tiles, and +1 Food on freshwater tiles, then recieves the yield improvements of a farm. +1 Culture at Fertilizer.
+Available at Agriculture. Can be built on any land terrain, hills included, and on Wheat and Maize. +1 Food on fresh water tiles, +2 Food elsewhere. With fresh water: +1 Food at Civil Service and +1 Culture at Fertilizer. Without fresh water: +1 Culture at Acoustics and +1 Food at Fertilizer.
 
 ---
 
@@ -506,7 +506,7 @@ Modern Era infantry unit that earns points toward a Golden Age when it defeats a
 ### Unique Improvement
 
 #### Brazilwood Camp
-A Brazilwood Camp can only be built on a Jungle tile. It provides additional Production. Also provides +1 Gold once Guilds has been researched, +1 Production once Machinery has been researched, and +2 Culture once Acoustics has been researched.
+Available at Bronze Working. Can only be built on Jungle or Forest, which it keeps. +1 Production. +1 Gold at Guilds, +1 Production at Machinery and +2 Culture at Acoustics.
 
 ---
 
@@ -528,7 +528,7 @@ Unique building for Brunei. Replaces the Oil Refinery. Requires no Oil resources
 ### Unique Improvement
 
 #### Kampong Ayer
-Land version: Built on Marsh, Flood Plains, Lake (unlocked at Guilds). +3 Production. +2 Faith at Theology. +1 Food and +1 Gold at Economics. Water version: Built on Coast, Ocean (unlocked at Guilds). +3 Production. +2 Faith at Theology. +1 Food and +1 Gold at Economics.
+Available at Guilds. Can be built on Marsh and Flood Plains, and on water tiles (Lakes included) next to at least 3 land tiles. +3 Production. +2 Faith at Theology. +1 Food and +1 Gold at Economics. Land units may move through the water version.
 
 ---
 
@@ -904,7 +904,7 @@ Unique Modern Armor, available only to the French.
 ### Unique Improvement
 
 #### Chateau
-A Chateau must be built adjacent to a Luxury resource. It may not be adjacent to another Chateau. It provides the same +50% defense bonus as a Fort. Must be built in French territory. When Flight is researched its Culture yield increases by 1 and its Gold output rises by 2.
+Available at Chivalry. Must be next to a Luxury resource and may not be next to another Chateau. +2 Science, +2 Culture and +1 Gold. +1 Culture and +2 Gold at Flight. Units on it get +50% defense.
 
 ---
 
@@ -1017,7 +1017,7 @@ Strong, front-line land Unit, which can only be built by the Goths. This Unit ha
 ### Unique Improvement
 
 #### Harjis
-Built on Grassland, Plains, Desert, Tundra (unlocked at Mining). +1 Production. +1 Production at Metal Casting. +1 Production at Gunpowder. +1 Production at Railroad. Cannot be built next to another one.
+Available at Mining. Can be built on Grassland, Plains, Desert and Tundra. Must be next to a Luxury resource and may not be next to another Harjis. +1 Production. +1 Production each at Metal Casting, Gunpowder and Railroad.
 
 ---
 
@@ -1151,7 +1151,7 @@ One of the first available ranged Units, this Incan Unique Unit replaces the Arc
 ### Unique Improvement
 
 #### Terrace Farm
-The Terrace Farm can only be built on hills and does not need a source of fresh water to do so. If built next to a mountain it will provide 2 additional food and 1 additional culture.
+Available at Construction. Can only be built on hills and does not need fresh water. +1 Food. +2 Food and +1 Culture for each adjacent Mountain. +1 Food at Civil Service with fresh water, or at Fertilizer without it.
 
 ---
 
@@ -1463,7 +1463,7 @@ Unique unit which replaces the Pikeman. Much cheaper to construct.
 ### Unique Improvement
 
 #### Sacred Grove
-The Sacred Grove provides +1 Food, Production, Culture, Faith and Science. Those yields are increased by 1 upon discovering Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers and Particle Physics, for a total of 8 of each yield.
+Built by a Krivis, which is consumed. +1 Food, Production, Culture and Faith. Each of the four increases by 1 at Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers and Particle Physics, for a total of 8 each. Also +1 Science at Philosophy.
 
 ---
 
@@ -1539,7 +1539,7 @@ During the first 5 turns, all non-recon and non-air units receive +2 Movement an
 ### Unique Improvement
 
 #### Pa
-Provides a 40% Combat Strength Defensive bonus to units which are stationed on the tile. May only be built on a hill, and may not be built next to another Pa. Only the Maori can build it.
+Available at Engineering. Can only be built on a hill and may not be next to another Pa. +2 Food and +1 Faith. +1 Food at Civil Service and +1 Food at Fertilizer. Units on it get +40% defense.
 
 ---
 
@@ -1671,7 +1671,7 @@ Mounted unit that specializes in Desert warfare and protecting Moroccan lands. R
 ### Unique Improvement
 
 #### Kasbah
-A Kasbah can only be built on Desert and Plains tiles. It provides 2 additional Food, one additional Production, and Gold. It also provides the same +50% defense bonus as a Fort. Must be built in Moroccan territory.
+Available at Chivalry. Can only be built on Desert and Plains. +1 Food, +1 Production and +1 Gold. +1 Food at Fertilizer. Units on it get +50% defense.
 
 ---
 
@@ -1735,7 +1735,7 @@ Slightly weaker at attacking Cities than the Privateer which it replaces, howeve
 ### Unique Improvement
 
 #### Polder
-Land version: Built on Marsh, Flood Plains, Lake (unlocked at Guilds). +3 Food. +1 Production and +2 Gold at Economics. Water version: Built on Coast, Ocean (unlocked at Guilds). +3 Food. +1 Production and +2 Gold at Economics.
+Available at Guilds. Can be built on Marsh and Flood Plains, and on water tiles (Lakes included) next to at least 3 land tiles. +3 Food. +1 Production and +2 Gold at Economics. Land units may move through the water version.
 
 ---
 
@@ -1785,7 +1785,7 @@ Replaces the Longswordsman. Cheaper to produce and available at Metal Casting. H
 ### Unique Improvement
 
 #### Motte and Bailey
-Motte and Baileys are buildiable on any terrain, but they're not allowed to be next to each other. Available at Construction, they provide +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold and +25% defense. Additionally they gain an extra +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production on Machinery and +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold at Flight.
+Available at Construction. Can be built on any land terrain but not next to another Motte and Bailey. +1 Food and +1 Gold. +1 Production at Machinery. +2 Culture and +2 Gold at Flight. Units on it get +25% defense.
 
 ---
 
@@ -2022,7 +2022,7 @@ Stronger Longswordsmen replacement. Does not require Iron. Begins with the Amphi
 ### Unique Improvement
 
 #### Moai
-Moai can only be built along rivers. Provides +1 Food at Civil Service and at Fertilizer. If built next to another Moai, it provides additional Culture. After the Flight technology is researched it also provides extra Gold.
+Available at Construction. Can only be built on the coast (not a lake) or along a river. No yield of its own: +1 Culture for each adjacent Moai, +1 Food at Civil Service, +1 Food at Fertilizer and +1 Gold at Flight.
 
 ---
 
@@ -2055,7 +2055,7 @@ Establishes sea-based Trade Routes between two civilizations that yields Gold. C
 ### Unique Improvement
 
 #### Entrepot
-The Feitoria - Portuguese for "factory" - were trading posts established in foreign territories during the Middle Ages. A feitoria served simultaneously as marketplace, warehouse, settlement, and staging point for exploration. Often established with a grant from the Portuguese crown, these private enterprises repaid their debt through the buying and selling of goods on behalf of the crown and through collecting taxes on trade that passed through their gates. During the 15th and 16th centuries, a chain of over 50 feitoria were built along the coasts of west and east Africa, India, Malaya, China and Japan. The feitoria allowed Portugal to dominate the Atlantic and Indian Ocean trade routes for three centuries. A Feitoria can only be built in a City-State's lands, on a coastal tile without a resource. It provides one copy of each Luxury Resource type that the City-State has connected, regardless of your status with that City-State, but that copy cannot be traded. It also provides the same +50% defense bonus as a Fort. Can only be built by the Portuguese.
+Available at Construction. Can only be built along rivers, resources included, and not next to another Entrepot. Connects the land resource under it and adds a bonus for that resource, which is not always the same as its normal improvement gives. +1 Production. +1 Culture at Civil Service, +1 Gold at Physics and +1 Food at Fertilizer. Units on it get +15% defense.
 
 ---
 
@@ -2257,7 +2257,7 @@ Classical ranged infantry Unit.
 ### Unique Improvement
 
 #### Tipi
-+1 Food, +1 Faith. Can only be built on flat plains or flat Deer and Bison and must be adjacent to luxuries. +1 Culture when adjacent to a city, +1 Gold when adjacent to a river. +1 Faith, +1 Culture and +1 Food from adjacent Tipis.
++1 Food, +1 Faith. Can only be built on flat plains or grassland, or flat Deer and Bison, and must be adjacent to luxuries. +1 Culture when adjacent to a city, +1 Gold when adjacent to a river. +1 Faith and +1 Culture from each adjacent Tipi.
 
 ---
 
@@ -2414,7 +2414,7 @@ The first City founded by a Dalai Lama receives the same yields as the <img alt=
 ### Unique Improvement
 
 #### Monastery
-Built on Hill (unlocked at Calendar). +2 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture. +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture for each adjacent Mountain. +1 <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith at Theology, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture at Acoustics, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold at Flight. Preserves Forest and Jungle.
+Available at Calendar. Can only be built on hills and keeps Forest and Jungle. +2 Faith and +1 Culture. +1 Culture for each adjacent Mountain. +1 Faith at Theology, +1 Culture at Acoustics, +1 Culture and +1 Gold at Flight.
 
 ---
 
@@ -2593,7 +2593,7 @@ The Saethwyr replaces the Crossbowmen. It can withstand attacks better and has a
 ### Unique Improvement
 
 #### Caer
-Boosts defensive strength of units on the tile, as well as the gold yield. +1 Culture with Architecture and +1 Production with Gunpowder.
+Available at Chivalry. Can only be built on hills. +1 Gold and +1 Production. +1 Culture at Acoustics, +1 Production at Gunpowder and +1 Gold at Economics. Units on it get +25% defense.
 
 ---
 

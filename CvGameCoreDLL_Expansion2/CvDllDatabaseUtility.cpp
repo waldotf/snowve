@@ -237,8 +237,10 @@ const SnowvePatchFingerprint& GetSnowvePatchFingerprint()
 
 //------------------------------------------------------------------------------
 // Other mods in Assets\DLC, for the lobby patch check: the folders beside this DLL's own that hold a
-// package (*.Civ5Pkg) and are not one of Firaxis' (SnowveIsOfficialDlcFolder), or are but carry a
-// .dll (official DLC never ships a game core; it is in the game's own folder). Folders named UI_...
+// package (*.Civ5Pkg) and are not one of Firaxis' (SnowveIsOfficialDlcFolder). A folder with an
+// official name is never counted, whatever it holds: Expansion and Expansion2 ship the game cores
+// (CvGameCore_Expansion1.dll / CvGameCore_Expansion2.dll), so a .dll there says nothing; 9.3.1 counted
+// such a folder when it held one, and warned about Expansion and Expansion2 in every lobby. Folders named UI_...
 // (any case) are always left out: UI mods such as EUI (UI_bc1) and its add-ons (UI_bc1_xits, ...),
 // which Snowve supports (Claude.md, "Don't rely on EUI"). The game loads every
 // package there, so another mod pack (or an older copy of Snowve) loads alongside this one and can
@@ -251,7 +253,7 @@ bool SnowveIsOfficialDlcFolder(const std::wstring& szName)	// szName is lowercas
 	static const wchar_t* const s_aszOfficial[] =
 	{
 		L"expansion", L"expansion2", L"shared", L"dlc_deluxe", L"dlc_sp_maps", L"dlc_sp_maps_2", L"dlc_sp_maps_3",
-		L"dlc_01", L"dlc_02", L"dlc_03", L"dlc_04", L"dlc_05", L"dlc_06", L"dlc_07",
+		L"dlc_01", L"dlc_02", L"dlc_03", L"dlc_04", L"dlc_05", L"dlc_06", L"dlc_07", L"tablet",
 	};
 	for(size_t i = 0; i < sizeof(s_aszOfficial) / sizeof(s_aszOfficial[0]); ++i)
 	{
@@ -337,7 +339,7 @@ const std::string& GetSnowveOtherDlcMods()
 			continue;	// not a package
 		if(szLower.compare(0, 3, L"ui_") == 0)
 			continue;	// a UI mod: EUI (UI_bc1) and its add-ons
-		if(SnowveIsOfficialDlcFolder(szLower) && !SnowveFolderHasFile(szDir, L"*.dll"))
+		if(SnowveIsOfficialDlcFolder(szLower))
 			continue;	// Firaxis' DLC
 		std::string szUtf8 = SnowveToUtf8(szName);
 		for(size_t i = 0; i < szUtf8.size(); ++i)

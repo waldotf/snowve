@@ -12949,7 +12949,7 @@ Fruitstrike
 			<Type>REPLAYDATASET_GOLDGROUP</Type>
 			<Description>TXT_KEY_REPLAY_DATA_GOLDGROUP</Description>
 		</Row>
-		<!-- Fighting Ability (from skirm), -100 to 100, shown in the Combat graph; see CvPlayer::GetFightingAbility -->
+		<!-- Fighting Ability, a running score in points, shown in the Combat graph; see CvPlayer::GetFightingAbility -->
 		<Row>
 			<ID>107</ID>
 			<Type>REPLAYDATASET_FIGHTINGABILITY</Type>

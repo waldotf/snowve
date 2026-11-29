@@ -174,6 +174,27 @@
 			[COLOR_POSITIVE_TEXT]High Contrast Civ Colors[ENDCOLOR][NEWLINE]Show the first six civs in England's, Russia's, Greece's, Jerusalem's, Arabia's and Babylon's colors. Everyone who turns it on sees the same colors.
 		</Text>
 	</Row>
+	<!-- Respond to Deal(s) (UI/ActionInfoPanel.lua, map option in UI/MiniMapPanel): this player's screen only. -->
+	<Row Tag="TXT_KEY_SNOWVE_RESPOND_TO_DEALS_OPTION">
+		<Text>
+			Respond to Deals Button
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RESPOND_TO_DEALS_OPTION_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Respond to Deals Button[ENDCOLOR][NEWLINE]While another player has proposed a deal to you, the Next Turn button says Respond to Deal(s) and opens the deal instead of ending the turn. Each deal is offered once per turn: after it opens, the button ends the turn again even if you leave the deal unanswered.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RESPOND_TO_DEALS">
+		<Text>
+			RESPOND TO DEAL(S)
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RESPOND_TO_DEALS_TT">
+		<Text>
+			Another player has proposed a deal to you. Click to open it. Once every waiting deal has been opened, the button ends the turn again.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION">
 		<Text>
 			Movement Outlines
@@ -614,6 +635,16 @@
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_UNIT_LIST_HELP">
 		<Text>
 			Open or close the unit list.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_PANEL">
+		<Text>
+			Player Indicators Panel
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_PANEL_HELP">
+		<Text>
+			Show or hide the Player Indicators panel (the same as its checkbox in map options).
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_DIPLOMACY"> 
@@ -4131,10 +4162,10 @@
 			<Text>Pa</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_MC_MAORI_PA_HELP">
-			<Text>Provides a 40% [ICON_STRENGTH] Defensive bonus to units which are stationed on the tile. May only be built on a hill, and may not be built next to another Pa. Only the Maori can build it.</Text>
+			<Text>Available at Engineering. Can only be built on a hill and may not be next to another Pa. +2 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith. +1 [ICON_FOOD] Food at Civil Service and +1 [ICON_FOOD] Food at Fertilizer. Units on it get +40% defense.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MC_MAORI_PA_PEDIA">
-			<Text>While almost any Maori village could be called a pa, today the word has come to refer to fortified hilltop villages almost exclusively. Ringed with palisades and terraces, these monumental structures announced the military power of a rangatira and his iwi to the world. Pa were built in strategic places throughout an iwi’s territory, in order to best guard its fertile lands. A simple pa might consist only of a single palisade, while a more complex pa would consist of multiple rings of palisades, earthen ramparts, ditches from which to defenders can mount ambushes, kumara patches, food storage areas, wells, underground passages, and decorative entryways. During the Musket Wars, a new type of pa was developed - the gunfighter pa. These forts were usually simpler than the older varieties, but could be constructed in a matter of days. The Gunfighter pa provided greater defense against attackers wielding firearms, as well as allowing defenders to the full advantage of their own muskets.</Text>
+			<Text>While almost any Maori village could be called a pa, today the word has come to refer to fortified hilltop villages almost exclusively. Ringed with palisades and terraces, these monumental structures announced the military power of a rangatira and his iwi to the world. Pa were built in strategic places throughout an iwi’s territory, in order to best guard its fertile lands. A simple pa might consist only of a single palisade, while a more complex pa would consist of multiple rings of palisades, earthen ramparts, ditches from which to defenders can mount ambushes, kumara patches, food storage areas, wells, underground passages, and decorative entryways. During the Musket Wars, a new type of pa was developed - the gunfighter pa. These forts were usually simpler than the older varieties, but could be constructed in a matter of days. The Gunfighter pa provided greater defense against attackers wielding firearms, as well as allowing defenders to the full advantage of their own muskets.[NEWLINE][NEWLINE]Available at Engineering. Can only be built on a hill and may not be next to another Pa. +2 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith. +1 [ICON_FOOD] Food at Civil Service and +1 [ICON_FOOD] Food at Fertilizer. Units on it get +40% defense.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_MC_MAORI_PA">
 			<Text> Construct a [LINK=IMPROVEMENT_MC_MAORI_PA]Pa[\LINK]</Text>
@@ -5728,7 +5759,7 @@
 			<Text>[COLOR_CULTURE_STORED]* Unique National Wonder (only a specific civ may build one)[ENDCOLOR][NEWLINE][NEWLINE] Must have built a Monument in all Cities. Upon Completion, every Monument receives +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_ROCK_HEWN_HELP">
-			<Text>Can only be built on Hills or on Quarry resources. Provides extra [ICON_PRODUCTION] Production and [ICON_PEACE] Faith.</Text>
+			<Text>Available at Mining. Can only be built on Marble, Obsidian or Stone. +1 [ICON_PRODUCTION] Production and +2 [ICON_PEACE] Faith. +1 [ICON_PEACE] Faith at Theology and +1 [ICON_PRODUCTION] Production at Chemistry.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_ROCK_HEWN">
 			<Text>Rock-Hewn</Text>
@@ -5797,7 +5828,7 @@
 			<Text>Ezana of Axum</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_ROCK_HEWN_PEDIA">
-			<Text>An Improvement Unique to Aksum. It is available at Mining and yields +1 [ICON_PRODUCTION] Production and +2 [ICON_PEACE] Faith. It can only be built on Quarry Resources ( [ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian, [ICON_RES_STONE] Stone). +1 [ICON_PEACE] Faith at the Theology technology.</Text>
+			<Text>Available at Mining. Can only be built on Marble, Obsidian or Stone. +1 [ICON_PRODUCTION] Production and +2 [ICON_PEACE] Faith. +1 [ICON_PEACE] Faith at Theology and +1 [ICON_PRODUCTION] Production at Chemistry.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_EZANA_EPIC_STRATEGY">
 			<Text>Unlike the National Epic which this building replaces, it requires Shrines to be built in all Cities instead of Monuments and gives extra [ICON_GOLD] Gold, [ICON_PRODUCTION] Production, [ICON_FOOD] Food and [ICON_PEACE] Faith. King Ezana's Stele also yields additional Culture and Faith. Besides this it has the usual effects of a National Epic.</Text>
@@ -7051,16 +7082,16 @@
 			<Text>Caer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE_HELP">
-			<Text>Boosts defensive strength of units on the tile, as well as the [ICON_GOLD] gold yield. +1 [ICON_CULTURE] Culture with Architecture and +1 [ICON_PRODUCTION] Production with Gunpowder.</Text>
+			<Text>Available at Chivalry. Can only be built on hills. +1 [ICON_GOLD] Gold and +1 [ICON_PRODUCTION] Production. +1 [ICON_CULTURE] Culture at Acoustics, +1 [ICON_PRODUCTION] Production at Gunpowder and +1 [ICON_GOLD] Gold at Economics. Units on it get +25% defense.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIVILOPEDIA_MC_SCOTTISH_CLAN_CASTLE_PEDIA">
-			<Text>Caer</Text>
+			<Text>Available at Chivalry. Can only be built on hills. +1 [ICON_GOLD] Gold and +1 [ICON_PRODUCTION] Production. +1 [ICON_CULTURE] Culture at Acoustics, +1 [ICON_PRODUCTION] Production at Gunpowder and +1 [ICON_GOLD] Gold at Economics. Units on it get +25% defense.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_MC_SCOTTISH_CLAN_CASTLE">
 			<Text>Construct a [LINK=IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE]Caer[\LINK]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_MC_SCOTTISH_CLAN_CASTLE_HELP">
-			<Text>A Caer increases the [ICON_GOLD] Gold yield of the tile (and [ICON_CULTURE] Culture + [ICON_PRODUCTION] Production yield, after Architecture and Gunpowder are researched). The Caer also boosts the defensive strength of units stationed on the tiles.</Text>
+			<Text>Available at Chivalry. Can only be built on hills. +1 [ICON_GOLD] Gold and +1 [ICON_PRODUCTION] Production. +1 [ICON_CULTURE] Culture at Acoustics, +1 [ICON_PRODUCTION] Production at Gunpowder and +1 [ICON_GOLD] Gold at Economics. Units on it get +25% defense.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_MC_SCOTTISH_CLAN_CASTLE_REC">
 			<Text>It will help with the defense of the tile!</Text>
@@ -12793,7 +12824,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.3.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -15213,7 +15244,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood.
+				+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood and Rubber.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATHS_SHORT"> 
@@ -15223,7 +15254,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATHS"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Lumbermills. +1 [ICON_CULTURE] from Hardwood.
+				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Lumbermills. +1 [ICON_CULTURE] Culture from Hardwood and Rubber.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH_NWS"> 
@@ -19579,7 +19610,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_FEITORIA_HELP"> 
 			<Text>
-				Constructs a Feitoria in this City-State's lands.  It will provide to you one copy of every Luxury Resource type connected by this City-State, regardless of your relationship with the City-State. Also provides a defensive bonus.
+				Available at Construction. Can only be built along rivers, resources included, and not next to another Entrepot. Connects the land resource under it and adds a bonus for that resource, which is not always the same as its normal improvement gives. +1 [ICON_PRODUCTION] Production. +1 [ICON_CULTURE] Culture at Civil Service, +1 [ICON_GOLD] Gold at Physics and +1 [ICON_FOOD] Food at Fertilizer. Units on it get +15% defense.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_FEITORIA_REC"> 
@@ -19709,7 +19740,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOAI_HELP"> 
 			<Text>
-				Adds a Moai (+1 [ICON_CULTURE] Culture) to the tile. Also provides +1 [ICON_GOLD] Gold after Flight is researched.
+				Available at Construction. Can only be built on the coast (not a lake) or along a river. No yield of its own: +1 [ICON_CULTURE] Culture for each adjacent Moai, +1 [ICON_FOOD] Food at Civil Service, +1 [ICON_FOOD] Food at Fertilizer and +1 [ICON_GOLD] Gold at Flight.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOAI_REC"> 
@@ -19729,7 +19760,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOTTE_BAILEY_HELP"> 
 			<Text>
-				+100% [ICON_STRENGTH] Defensive Strength for any Unit stationed in this Tile. Any enemy unit which ends its turn next to the Motte and Bailey takes 3 damage. Does NOT consume the unit.
+				Available at Construction. Can be built on any land terrain but not next to another Motte and Bailey. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold. +1 [ICON_PRODUCTION] Production at Machinery. +2 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold at Flight. Units on it get +25% defense.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOTTE_BAILEY_REC"> 
@@ -42426,22 +42457,22 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_AYER_HELP"> 
 			<Text>
-				Kampong Ayer
+				Available at Guilds. Can be built on Marsh and Flood Plains, and on water tiles (Lakes included) next to at least 3 land tiles. +3 [ICON_PRODUCTION] Production. +2 [ICON_PEACE] Faith at Theology. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold at Economics. Land units may move through the water version.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_AYER_TEXT"> 
 			<Text>
-				Unique Improvement available to Brunei. Available at Guilds. May be built on Marsh and Flood Plains, and on water tiles adjacent to at least 3 land tiles (including Lakes). Yields +3 [ICON_PRODUCTION] Production. Gains +2 [ICON_PEACE] Faith at Theology, and +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold at Economics. Land units may move through this improvement. 
+				Available at Guilds. Can be built on Marsh and Flood Plains, and on water tiles (Lakes included) next to at least 3 land tiles. +3 [ICON_PRODUCTION] Production. +2 [ICON_PEACE] Faith at Theology. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold at Economics. Land units may move through the water version. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BRAZILWOOD_CAMP_HELP"> 
 			<Text>
-				A Brazilwood Camp can only be built on a Jungle tile. It provides additional [ICON_PRODUCTION] Production. Also provides +1 [ICON_GOLD] Gold once Guilds has been researched, +1 [ICON_PRODUCTION] Production once Machinery has been researched, and +2 [ICON_CULTURE] Culture once Acoustics has been researched.
+				Available at Bronze Working. Can only be built on Jungle or Forest, which it keeps. +1 [ICON_PRODUCTION] Production. +1 [ICON_GOLD] Gold at Guilds, +1 [ICON_PRODUCTION] Production at Machinery and +2 [ICON_CULTURE] Culture at Acoustics.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BRAZILWOOD_CAMP_TEXT"> 
 			<Text>
-				Brazilwood is a tropical hardwood whose bark produces a bright crimson and deep purple extract used in dyes. Its wood is dense, and is prized for crafting stringed instruments (especially the bows) and cabinetry. The harvesting of brazilwood did not cease until 1875, by which time synthetic dyes dominated the textile industry and other hardwoods had been found to be better for musical instruments.[NEWLINE][NEWLINE]A Brazilwood Camp can only be built on a Jungle tile, and will also generate +1 [ICON_GOLD] once Guilds is researched, +1 [ICON_PRODUCTION] once Machinery is researched, and +2 [ICON_CULTURE] Gold Culture once Acoustics is researched.
+				Brazilwood is a tropical hardwood whose bark produces a bright crimson and deep purple extract used in dyes. Its wood is dense, and is prized for crafting stringed instruments (especially the bows) and cabinetry. The harvesting of brazilwood did not cease until 1875, by which time synthetic dyes dominated the textile industry and other hardwoods had been found to be better for musical instruments.[NEWLINE][NEWLINE]Available at Bronze Working. Can only be built on Jungle or Forest, which it keeps. +1 [ICON_PRODUCTION] Production. +1 [ICON_GOLD] Gold at Guilds, +1 [ICON_PRODUCTION] Production at Machinery and +2 [ICON_CULTURE] Culture at Acoustics.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_CAMP"> 
@@ -42476,12 +42507,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_CHATEAU_HELP"> 
 			<Text>
-				A Chateau must be built adjacent to a Luxury resource.  It may not be adjacent to another Chateau. It provides the same +50% defense bonus as a Fort. Must be built in French territory. When Flight is researched its [ICON_CULTURE] Culture yield increases by 1 and its [ICON_GOLD] Gold output rises by 2.
+				Available at Chivalry. Must be next to a Luxury resource and may not be next to another Chateau. +2 [ICON_RESEARCH] Science, +2 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold. +1 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold at Flight. Units on it get +50% defense.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_CHATEAU_TEXT"> 
 			<Text>
-				A chateau is a manor house or country home of gentry, usually without fortifications. In the Middle Ages, a chateau was largely self-sufficient, being supported by the lord's demesne (hereditary lands). In the 1600s, the wealthy and aristocratic French lords dotted the countryside with elegant, luxuriant, architecturally refined mansions such as the Chateau de Maisons. Today, the term chateau is loosely used; for instance, it is common for any winery or inn, no matter how humble, to prefix its name with "Chateau."[NEWLINE][NEWLINE]A Chateau must be built adjacent to a Luxury resource.  It may not be adjacent to another Chateau. It provides one additional [ICON_GOLD] Gold and 2 [ICON_CULTURE] Culture. It also provides the same +50% defense bonus as a Fort. When Flight is researched its [ICON_CULTURE] Culture yield increases by 1 and its [ICON_GOLD] Gold output rises by 2. Must be built in French territory.
+				A chateau is a manor house or country home of gentry, usually without fortifications. In the Middle Ages, a chateau was largely self-sufficient, being supported by the lord's demesne (hereditary lands). In the 1600s, the wealthy and aristocratic French lords dotted the countryside with elegant, luxuriant, architecturally refined mansions such as the Chateau de Maisons. Today, the term chateau is loosely used; for instance, it is common for any winery or inn, no matter how humble, to prefix its name with "Chateau."[NEWLINE][NEWLINE]Available at Chivalry. Must be next to a Luxury resource and may not be next to another Chateau. +2 [ICON_RESEARCH] Science, +2 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold. +1 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold at Flight. Units on it get +50% defense.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_CITADEL_TEXT"> 
@@ -42601,12 +42632,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_FEITORIA_HELP"> 
 			<Text>
-				The Feitoria - Portuguese for "factory" - were trading posts established in foreign territories during the Middle Ages. A feitoria served simultaneously as marketplace, warehouse, settlement, and staging point for exploration. Often established with a grant from the Portuguese crown, these private enterprises repaid their debt through the buying and selling of goods on behalf of the crown and through collecting taxes on trade that passed through their gates. During the 15th and 16th centuries, a chain of over 50 feitoria were built along the coasts of west and east Africa, India, Malaya, China and Japan. The feitoria allowed Portugal to dominate the Atlantic and Indian Ocean trade routes for three centuries.[NEWLINE][NEWLINE]A Feitoria can only be built in a City-State's lands, on a coastal tile without a resource.  It provides one copy of each Luxury Resource type that the City-State has connected, regardless of your status with that City-State, but that copy cannot be traded.  It also provides the same +50% defense bonus as a Fort. Can only be built by the Portuguese.
+				Available at Construction. Can only be built along rivers, resources included, and not next to another Entrepot. Connects the land resource under it and adds a bonus for that resource, which is not always the same as its normal improvement gives. +1 [ICON_PRODUCTION] Production. +1 [ICON_CULTURE] Culture at Civil Service, +1 [ICON_GOLD] Gold at Physics and +1 [ICON_FOOD] Food at Fertilizer. Units on it get +15% defense.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_FEITORIA_TEXT"> 
 			<Text>
-				The Entrepot can be built along river networks and the coast. They can be built on any tile, but not adjacent, and will improve both strategic and luxeries. The improvement will add +1 [ICON_PRODUCTION] hammer along with the normal yields for improving the resource under it. It will receive +1 [ICON_GOLD] gold at Physics and +1 [ICON_CULTURE] culture at Civil Service.
+				Available at Construction. Can only be built along rivers, resources included, and not next to another Entrepot. Connects the land resource under it and adds a bonus for that resource, which is not always the same as its normal improvement gives. +1 [ICON_PRODUCTION] Production. +1 [ICON_CULTURE] Culture at Civil Service, +1 [ICON_GOLD] Gold at Physics and +1 [ICON_FOOD] Food at Fertilizer. Units on it get +15% defense.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_FISHINGBOATS"> 
@@ -42696,12 +42727,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_KASBAH_HELP"> 
 			<Text>
-				A Kasbah can only be built on a Desert tile. It provides 2 additional [ICON_FOOD] Food, one additional [ICON_PRODUCTION] Production, and [ICON_GOLD] Gold. It also provides the same +50% defense bonus as a Fort. Must be built in Moroccan territory.
+				Available at Chivalry. Can only be built on Desert and Plains. +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold. +1 [ICON_FOOD] Food at Fertilizer. Units on it get +50% defense.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_KASBAH_TEXT"> 
 			<Text>
-				A Kasbah is a type of medina (a walled quarter in a city) found in the countryside, usually a small settlement on a hilltop or hillside. Originally the home for a tribal chieftain or important Islamic imam, the Kasbah is characterized by high-walled, windowless houses and narrow, winding streets. It is usually dominated by a single fortified tower. Kasbahs were common along the North African coast and Middle East until the early 1900s. Building a Kasbah was a mark of wealth, influence, and power for Moroccan and Algerian families of Arab descent.[NEWLINE][NEWLINE]A Kasbah can only be built on a Desert tile.
+				A Kasbah is a type of medina (a walled quarter in a city) found in the countryside, usually a small settlement on a hilltop or hillside. Originally the home for a tribal chieftain or important Islamic imam, the Kasbah is characterized by high-walled, windowless houses and narrow, winding streets. It is usually dominated by a single fortified tower. Kasbahs were common along the North African coast and Middle East until the early 1900s. Building a Kasbah was a mark of wealth, influence, and power for Moroccan and Algerian families of Arab descent.[NEWLINE][NEWLINE]Available at Chivalry. Can only be built on Desert and Plains. +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold. +1 [ICON_FOOD] Food at Fertilizer. Units on it get +50% defense.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_LANDMARK_TEXT"> 
@@ -42776,17 +42807,17 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_HELP"> 
 			<Text>
-				Moai can only be built along rivers. Provides +1 [ICON_FOOD] at Civil Service and at Fertilizer. If built next to another Moai, it provides additional [ICON_CULTURE] Culture. After the Flight technology is researched it also provides extra [ICON_GOLD] Gold.
+				Available at Construction. Can only be built on the coast (not a lake) or along a river. No yield of its own: +1 [ICON_CULTURE] Culture for each adjacent Moai, +1 [ICON_FOOD] Food at Civil Service, +1 [ICON_FOOD] Food at Fertilizer and +1 [ICON_GOLD] Gold at Flight.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_TEXT"> 
 			<Text>
-				Perhaps better known as the "Easter Island Statues", the Moai are large, humanoid figures carved mostly from volcanic rocks like tuff. 887 of these statues dot Easter Island, and are believed to have been created sometime between 1250 and 1500 AD.  Almost half still remain at the original quarry site, but the rest were transported and erected around the island's coastline.  Easily recognizable by their large heads and elongated features, it is believed that they were individual depictions of deceased ancestors and powerful chiefs.[NEWLINE][NEWLINE]While most scholars agree on why and how the statues were created, the method of their transportation still remains a mystery.  Weighing from 9 to 86 tons a piece, they would have required an amazing feat of engineering to move from quarry to final resting place.[NEWLINE][NEWLINE]In 1994, the Moai statues were given official protection on the UNESCO World Heritage site list.
+				Perhaps better known as the "Easter Island Statues", the Moai are large, humanoid figures carved mostly from volcanic rocks like tuff. 887 of these statues dot Easter Island, and are believed to have been created sometime between 1250 and 1500 AD.  Almost half still remain at the original quarry site, but the rest were transported and erected around the island's coastline.  Easily recognizable by their large heads and elongated features, it is believed that they were individual depictions of deceased ancestors and powerful chiefs.[NEWLINE][NEWLINE]While most scholars agree on why and how the statues were created, the method of their transportation still remains a mystery.  Weighing from 9 to 86 tons a piece, they would have required an amazing feat of engineering to move from quarry to final resting place.[NEWLINE][NEWLINE]In 1994, the Moai statues were given official protection on the UNESCO World Heritage site list.[NEWLINE][NEWLINE]Available at Construction. Can only be built on the coast (not a lake) or along a river. No yield of its own: +1 [ICON_CULTURE] Culture for each adjacent Moai, +1 [ICON_FOOD] Food at Civil Service, +1 [ICON_FOOD] Food at Fertilizer and +1 [ICON_GOLD] Gold at Flight.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_HELP"> 
 			<Text>
-				Motte and Baileys are buildiable on any terrain, but they're not allowed to be next to each other. Available at Construction, they provide +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold and +25% defense. Additionally they gain an extra +1 [ICON_PRODUCTION] production on machinery and +2 [ICON_CULTURE] culture and +2 [ICON_GOLD] gold at flight
+				Available at Construction. Can be built on any land terrain but not next to another Motte and Bailey. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold. +1 [ICON_PRODUCTION] Production at Machinery. +2 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold at Flight. Units on it get +25% defense.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_OFFSHOREPLATFORM"> 
@@ -42881,12 +42912,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_POLDER_HELP"> 
 			<Text>
-				A Polder can only be built on Flood Plains and Marsh. It boosts food output immediately. It also provides +1 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold once Economics is researched.
+				Available at Guilds. Can be built on Marsh and Flood Plains, and on water tiles (Lakes included) next to at least 3 land tiles. +3 [ICON_FOOD] Food. +1 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold at Economics. Land units may move through the water version.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_POLDER_TEXT"> 
 			<Text>
-				A polder is a low-lying tract enclosed by dikes with the water drained. In general, polder is land reclaimed from a lake or seabed, from flood plains, or from marshes. In time, the drained land subsides so that all polder is eventually below the surrounding water level. Because of this, water seeps into the drained area and must be pumped out or otherwise drained. The dikes are usually made of readily available materials, earth or sand; in modern times these barriers might be covered or completely composed of concrete. The drained land is extremely fertile and makes excellent pasturage or cropland.[NEWLINE][NEWLINE]The first polders of reclaimed land were constructed in the 11th Century AD, although building embankments as barriers to water date back to the Romans. The Dutch have a long history of reclaiming marshes and fenland, and even the seabed, and possess half of the polder acreage in Europe. Although there are polders in other countries of Europe, and examples can be found in Asia and North America, Holland has some 3000 polders accounting for about 27 percent of the country's land. Amsterdam itself is built largely upon polder. As the Dutch homily states, "God made the world, but the Dutch made Holland."
+				A polder is a low-lying tract enclosed by dikes with the water drained. In general, polder is land reclaimed from a lake or seabed, from flood plains, or from marshes. In time, the drained land subsides so that all polder is eventually below the surrounding water level. Because of this, water seeps into the drained area and must be pumped out or otherwise drained. The dikes are usually made of readily available materials, earth or sand; in modern times these barriers might be covered or completely composed of concrete. The drained land is extremely fertile and makes excellent pasturage or cropland.[NEWLINE][NEWLINE]The first polders of reclaimed land were constructed in the 11th Century AD, although building embankments as barriers to water date back to the Romans. The Dutch have a long history of reclaiming marshes and fenland, and even the seabed, and possess half of the polder acreage in Europe. Although there are polders in other countries of Europe, and examples can be found in Asia and North America, Holland has some 3000 polders accounting for about 27 percent of the country's land. Amsterdam itself is built largely upon polder. As the Dutch homily states, "God made the world, but the Dutch made Holland."[NEWLINE][NEWLINE]Available at Guilds. Can be built on Marsh and Flood Plains, and on water tiles (Lakes included) next to at least 3 land tiles. +3 [ICON_FOOD] Food. +1 [ICON_PRODUCTION] Production and +2 [ICON_GOLD] Gold at Economics. Land units may move through the water version.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_QUARRY"> 
@@ -42971,12 +43002,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_SACRED_GROVE_HELP"> 
 			<Text>
-				The Sacred Grove provides +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_CULTURE] Culture, [ICON_PEACE] Faith and [ICON_RESEARCH] Science. Those yields are increased by 1 upon discovering Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers and Particle Physics, for a total of 8 of each yield.
+				Built by a Krivis, which is consumed. +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_CULTURE] Culture and [ICON_PEACE] Faith. Each of the four increases by 1 at Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers and Particle Physics, for a total of 8 each. Also +1 [ICON_RESEARCH] Science at Philosophy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_SACRED_GROVE_TEXT"> 
 			<Text>
-				The Sacred Grove provides +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_CULTURE] Culture, [ICON_PEACE] Faith and [ICON_RESEARCH] Science. Those yields are increased by 1 upon discovering Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers and the Internet, for a total of 8 of each yield.
+				Built by a Krivis, which is consumed. +1 [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_CULTURE] Culture and [ICON_PEACE] Faith. Each of the four increases by 1 at Philosophy, Theology, Acoustics, Archaeology, Plastics, Computers and Particle Physics, for a total of 8 each. Also +1 [ICON_RESEARCH] Science at Philosophy.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_SCHOOL"> 
@@ -43011,27 +43042,27 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TEPE_HELP"> 
 			<Text>
-				+1 [ICON_FOOD] Food, +1 [ICON_PEACE] Faith. Can only be built on flat plains or flat [ICON_RES_DEER] Deer and [ICON_RES_BISON] Bison and must be adjacent to luxuries. +1 [ICON_CULTURE] Culture when adjacent to a city, +1 [ICON_GOLD] Gold when adjacent to a river. +1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food from adjacent Tipis.
+				+1 [ICON_FOOD] Food, +1 [ICON_PEACE] Faith. Can only be built on flat plains or grassland, or flat [ICON_RES_DEER] Deer and [ICON_RES_BISON] Bison, and must be adjacent to luxuries. +1 [ICON_CULTURE] Culture when adjacent to a city, +1 [ICON_GOLD] Gold when adjacent to a river. +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from each adjacent Tipi.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_HELP"> 
 			<Text>
-				The Terrace Farm can only be built on hills and does not need a source of fresh water to do so.  If built next to a mountain it will provide 2 additional food and 1 additional culture.
+				Available at Construction. Can only be built on hills and does not need fresh water. +1 [ICON_FOOD] Food. +2 [ICON_FOOD] Food and +1 [ICON_CULTURE] Culture for each adjacent Mountain. +1 [ICON_FOOD] Food at Civil Service with fresh water, or at Fertilizer without it.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_TEXT"> 
 			<Text>
-				Terrace Farming developed in mountainous areas simultaneously around the world, including Bali, the Philippines, China and Peru.  These skinny, stepped fields are cut into hill and mountain sides, preventing the run off of irrigation water and providing space for arable land, usually where none previously was possible. The Incas in particular were masters of terrace farming, and erected large, drystone walls to hold their terraces in place.  After building the terrace's shape, the Incas then constructed systems of canals and aqueducts to provide the terraces with constant water, increasing the land's fertility.  The ancient Incan's terracing techniques were so successful that modern Peruvian farmers still employ them in their farms today.
+				Terrace Farming developed in mountainous areas simultaneously around the world, including Bali, the Philippines, China and Peru.  These skinny, stepped fields are cut into hill and mountain sides, preventing the run off of irrigation water and providing space for arable land, usually where none previously was possible. The Incas in particular were masters of terrace farming, and erected large, drystone walls to hold their terraces in place.  After building the terrace's shape, the Incas then constructed systems of canals and aqueducts to provide the terraces with constant water, increasing the land's fertility.  The ancient Incan's terracing techniques were so successful that modern Peruvian farmers still employ them in their farms today.[NEWLINE][NEWLINE]Available at Construction. Can only be built on hills and does not need fresh water. +1 [ICON_FOOD] Food. +2 [ICON_FOOD] Food and +1 [ICON_CULTURE] Culture for each adjacent Mountain. +1 [ICON_FOOD] Food at Civil Service with fresh water, or at Fertilizer without it.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BOER_FARM_HELP"> 
 			<Text>
-				The Boer farm can be built anywhere, at any time, for any reason, unless the game says you can't. It provides +2 [ICON_FOOD] Food on non-freshwater tiles, and +1 [ICON_FOOD] Food on freshwater tiles, then recieves the yield improvements of a farm. +1 [ICON_CULTURE] Culture at Fertilizer.
+				Available at Agriculture. Can be built on any land terrain, hills included, and on Wheat and Maize. +1 [ICON_FOOD] Food on fresh water tiles, +2 [ICON_FOOD] Food elsewhere. With fresh water: +1 [ICON_FOOD] Food at Civil Service and +1 [ICON_CULTURE] Culture at Fertilizer. Without fresh water: +1 [ICON_CULTURE] Culture at Acoustics and +1 [ICON_FOOD] Food at Fertilizer.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BOER_FARM_TEXT"> 
 			<Text>
-				The word "Boer" actually means "Farmer"! I don't know anything else about the Boers.
+				The word "Boer" actually means "Farmer"! I don't know anything else about the Boers.[NEWLINE][NEWLINE]Available at Agriculture. Can be built on any land terrain, hills included, and on Wheat and Maize. +1 [ICON_FOOD] Food on fresh water tiles, +2 [ICON_FOOD] Food elsewhere. With fresh water: +1 [ICON_FOOD] Food at Civil Service and +1 [ICON_CULTURE] Culture at Fertilizer. Without fresh water: +1 [ICON_CULTURE] Culture at Acoustics and +1 [ICON_FOOD] Food at Fertilizer.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TIPI_HELP"> 
@@ -43041,7 +43072,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TIPI_TEXT"> 
 			<Text>
-				The tipi (or teepee) is a portable, conical tent constructed of tanned hides and wooden poles traditionally associated with the migratory North American Plains Indians. The word itself comes from the Lakota for "they dwell." Often elaborately painted, tipis not only sheltered the Shoshone but served to identify the separate tribes.[NEWLINE][NEWLINE]A Tipi can only be built on Flat Plains tile (even if it has a feature) not adjacent to another Tipi.
+				The tipi (or teepee) is a portable, conical tent constructed of tanned hides and wooden poles traditionally associated with the migratory North American Plains Indians. The word itself comes from the Lakota for "they dwell." Often elaborately painted, tipis not only sheltered the Sioux but served to identify the separate tribes.[NEWLINE][NEWLINE]A Tipi can only be built on a flat Plains or Grassland tile (even if it has a feature) or on flat Deer and Bison, and must be adjacent to a luxury resource. +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from each adjacent Tipi. +1 [ICON_CULTURE] Culture when adjacent to a city and +1 [ICON_GOLD] Gold when adjacent to a river.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TITLE1_TEXT"> 
@@ -67625,7 +67656,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.3.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -74978,6 +75009,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Customs House
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_IMPROVEMENT_DOCK_PEDIA">
+			<Text>
+				Built by a Great Admiral, who is consumed. Can only be built on a Coast tile next to land. +5 [ICON_PRODUCTION] Production, and +3 [ICON_PRODUCTION] Production at Penicillin. When finished it claims all adjacent unowned tiles. Connects [ICON_RES_OIL] Oil under it.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_IMPROVEMENT_FARMERS_MARKET_PEDIA">
+			<Text>
+				Built by a Great Patron, who is consumed. Can be built on any land terrain. +3 [ICON_FOOD] Food, and +2 [ICON_FOOD] Food at Fertilizer. Connects a Strategic Resource under it.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_DOCK"> 
 			<Text>
 				Drydock
@@ -75035,6 +75076,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_IMPROVEMENT_GOTH"> 
 			<Text>
 				Harjis
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_IMPROVEMENT_GOTH_HELP">
+			<Text>
+				Available at Mining. Can be built on Grassland, Plains, Desert and Tundra. Must be next to a Luxury resource and may not be next to another Harjis. +1 [ICON_PRODUCTION] Production. +1 [ICON_PRODUCTION] Production each at Metal Casting, Gunpowder and Railroad.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_IMPROVEMENT_TIBET_HELP">
+			<Text>
+				Available at Calendar. Can only be built on hills and keeps Forest and Jungle. +2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture. +1 [ICON_CULTURE] Culture for each adjacent Mountain. +1 [ICON_PEACE] Faith at Theology, +1 [ICON_CULTURE] Culture at Acoustics, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold at Flight.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT_HADRIANS_WALL"> 
@@ -102305,7 +102356,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.3.1[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -113618,7 +113669,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPTIVE_MARKET_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Captive Markets[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] and +1 [ICON_PRODUCTION] from Mints, Breweries, Grocers, Censer Makers, Textile Mills, Circuses, Stone Works, and Lighthouses.
+				[COLOR_POSITIVE_TEXT]Captive Markets[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] and +1 [ICON_PRODUCTION] from Mints, Gemcutters, Breweries, Grocers, Censer Makers, Textile Mills, Circuses, Stone Works, and Lighthouses.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPTIVE_MARKET_TEXT"> 
@@ -113993,7 +114044,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_THOUGHT_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Citadel, Trading Post, Brazilwood Camp, Caer, Kasbah, Entrepot, Chateau, and Great Person tile.
+				[COLOR_POSITIVE_TEXT]Free Thought[ENDCOLOR][NEWLINE]+4 [ICON_RESEARCH] Science from every Customs House and Academy and +1 [ICON_RESEARCH] Science from every Citadel, Trading Post, Brazilwood Camp, Caer, Kasbah, Entrepot, Chateau, Motte and Bailey, and Great Person tile.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FUTURISM"> 
@@ -121278,7 +121329,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Team Totals</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SNOWVE_REPLAY_TEAM_TOTALS_TT">
-			<Text>One line per team: the sum of its players' values each turn. Fighting Ability is their average; Techs Known and Revealed Tiles are the team's own count. The religion comparison compares the teams' summed yields.</Text>
+			<Text>One line per team: the sum of its players' values each turn. Techs Known and Revealed Tiles are the team's own count. The religion comparison compares the teams' summed yields.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUKEDAMAGEDEALT">
 			<Text>
@@ -137213,7 +137264,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AIRSHIP_HELP"> 
 			<Text>
-				First airship unit, able to move over land and sea.  May cross the center split without restriction, and takes no damage from the Snow Penalty.  Cannot pillage.  Powerful against land targets, but vulnerable to Flyers.
+				First airship unit, able to move over land and sea.  May cross the center split without restriction, and takes no damage from the Snow Penalty.  Cannot pillage or take promotions that add Sight.  Powerful against land targets, but vulnerable to Flyers.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_AIRSHIP_STRATEGY"> 
@@ -141999,7 +142050,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PENTAGON_HELP"> 
 			<Text>
-				[ICON_GOLD] Gold cost of upgrading military units reduced by 25%.
+				[ICON_GOLD] Gold cost of upgrading military units reduced by 20%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PENTAGON_QUOTE"> 
@@ -143872,7 +143923,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_PATH" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_PATH">
-			<Text>+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood.</Text>
+			<Text>+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood and Rubber.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_VISION_QUESTS" />
 		<Row Tag="TXT_KEY_BELIEF_VISION_QUESTS">

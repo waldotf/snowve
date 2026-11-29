@@ -4,8 +4,9 @@
      changes: SnowveSettlePlans (city spot marks) loads inside WorldViewControls, right after the resource icons,
      so the marks draw just above the map: over yield and resource icons, under unit flags, city banners, every
      panel, the chat and all popups. Loaded from InGame.lua with LoadNewContext it was the last child of InGame
-     and drew over everything. And the SnowvePanels container right after WorldView, which SnowveSettlePlans
-     moves its Player Indicators panel into so that panel draws over WorldView's panels and under the popups.
+     and drew over everything. And the SnowvePanels container right before WorldView, which SnowveSettlePlans
+     moves its Player Indicators panel into so that panel draws over unit flags and city banners but under
+     WorldView's panels (unit list, research, great people and the other info corner lists), chat and popups.
      Also SnowveTurnResetLock after BulkUI: the Reset Turn lock screen, over everything while a reset is confirmed,
      and SnowveReload after it: the host's Reload from Autosave confirmation and everyone's leaving screen,
      and SnowveChumpCheck after that: the question before founding a city off your team's city spot marks.
@@ -27,8 +28,8 @@
 			<Container ID="SelectedUnitContainer" />
 		</Container>
 		<Container ID="PopupTextContainer"/>
-		<LuaContext FileName="Assets/UI/InGame/WorldView/WorldView" ID="WorldView"/>
 		<Container ID="SnowvePanels" Size="F,F" />
+		<LuaContext FileName="Assets/UI/InGame/WorldView/WorldView" ID="WorldView"/>
 		<LuaContext FileName="Assets/UI/InGame/CityView/CityView" ID="CityView" Hidden="True"/>
 		<LuaContext FileName="Assets/UI/InGame/TechTree/TechTree" ID="TechTree" Hidden="True"/>
     <LuaContext FileName="Assets/UI/FrontEnd/Multiplayer/StagingRoom" ID="StagingRoom" Hidden="1"/>

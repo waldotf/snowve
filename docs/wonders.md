@@ -388,8 +388,8 @@ This document lists every World Wonder and National Wonder in Snowve: what each 
 #### **Pentagon** (BUILDING_PENTAGON)
 - **Requires**: Combined Arms
 - **Cost**: 806 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production
-- **Gives**: +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, 2 <img alt="Great Merchant" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Merchant.png" width="16" height="16" /> Great Merchant points
-- **Effect**: <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold cost of upgrading military units reduced by 25%.
+- **Gives**: +10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture, 2 <img alt="Great Merchant" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Merchant.png" width="16" height="16" /> Great Merchant points
+- **Effect**: <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold cost of upgrading military units reduced by 20%.
 
 #### **Sydney Opera House** (BUILDING_SYDNEY_OPERA_HOUSE)
 - **Requires**: Ecology

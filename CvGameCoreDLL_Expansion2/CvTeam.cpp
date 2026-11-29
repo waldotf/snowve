@@ -6240,7 +6240,7 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 				CvCivilizationInfo& playerCivilization = kPlayer.getCivilizationInfo();
 				eLoopUnit = (UnitTypes)playerCivilization.getCivilizationUnits(iUnitClass);
 				iDefaultAI = GC.GetGameUnits()->GetEntry(eLoopUnit)->GetDefaultUnitAIType();
-				pNewUnitPlot = kPlayer.addFreeUnit(eLoopUnit,(UnitAITypes)iDefaultAI);
+				pNewUnitPlot = kPlayer.addFreeUnit(eLoopUnit,(UnitAITypes)iDefaultAI, true);
 				// Gold gained
 				int iExpendGold = kPlayer.GetGreatPersonExpendGold();
 				if(iExpendGold > 0)

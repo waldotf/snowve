@@ -73,21 +73,44 @@ chosen number. On Default they change nothing, and the target rolls always run,
 so the map's other random choices don't depend on them. Hoi also never leaves
 another player's regional luxury in a capital (`CapCapitalLuxuries`): it moves
 toward its owner, and the capital's second luxury is filled from non-regionals.
+Every capital ends with at least 2 luxuries within 3 tiles, its regional and a
+secondary that is no player's regional (`EnsureCapitalLuxuryPair`, after
+`ShapeCapitalLuxuries` and again after the late strip passes): a missing one is
+moved in from the nearest copy outside the capitals, a new copy is placed only
+when none can move, and the cap and fill passes keep a place for both.
 
 Hoi's Back Coast option (`OPT_BACK_COAST`: Random by default, Edge, Bridgey;
 Random is half and half, rolled once per map) has a second layout, Bridgey
-(`ResolveBridgeyLayout`, `PlaceBridgeySea`): no coast on the map edge; 3 columns
-of land, then an inland sea 2 tiles wide in the first half of the side's width,
-crossed by 2-3 land bridges 2-3 rows thick, mirrored to the east side. Half the
-maps run it straight north-south, 0-2 columns farther in, each stretch of water
-4-6 rows long (2 bridges on maps too short for 3); half slant it as far as
-that half allows (on Small a column every 3-4 rows). Every stretch of water between bridges has at least 6 tiles, so it is salt
-water and not a lake. Capitals stay at least 2 tiles from the sea and bridges
+(`ResolveBridgeyLayout`, `PlaceBridgeySea`): no coast on the map edge; a quarter
+of the side's width of land plus 1 (6 columns on Small), then an inland sea 3-4
+tiles wide (rolled per map) in the first half of the side's width, crossed by 3 land bridges 2-3 rows thick, mirrored to the
+east side. On Small half the maps have 2 bridges, and then the sea is 2 tiles wide
+(`BRIDGEY_SEA_W_2_BRIDGES`), its stretches about 7 rows long instead of 4-5. The sea runs from the north edge of the map to the south edge, so the
+bridges are the only way across. Bridges are rough: hills (forest and jungle from
+the feature pass), and in every row but one a mountain on 1 tile in 4; that row
+(`pass`) stays free of mountains from shore to shore, so every bridge can be
+crossed (`BridgeyKeepPassable`, rechecked by `CheckBridgeySea` after the late
+passes). Half the maps run it straight
+north-south, 0-1 columns farther in, each stretch of water at least 4 rows long
+(fewer bridges only on Duel); half slant it as far as that half allows, starting
+a column nearer the edge (on Small 3-4 columns over the map's height). Every stretch of water between bridges has
+at least 9 tiles, so it is salt water and not a lake. Capitals can start on
+either side of the sea: on Bridgey the start regions and moved starts reach to
+2 columns from the back edge (`BRIDGEY_START_BACK`, instead of `DEF_BACK - 1`),
+and wherever they land is left to the usual start placement. They stay at least
+2 tiles from the sea and bridges
 (`StartTooCloseToWater`; the 4 from other salt water doesn't apply to it), and
-natural wonders and interior lakes stay 4 away. Same canvas size as Edge.
+interior lakes stay 4 away. Natural wonders stay 3 from a bridge and 2 from
+the sea (`BridgeyRejectsWonderCore`), except Krakatoa and the Great Barrier
+Reef, which may stand in the sea where no tile next to the core is land (both
+reef tiles on sea tiles). Same canvas size as Edge.
 Standard, Standard - Diagonal and Murky only; with Edge the map is as before.
 `Lua.log` has a "Bridgey:" line with the layout and a "Bridgey check:" line
 with what survived the later passes.
+
+Hoi places 4 natural wonders per side (the shared `PlaceNaturalWonders`'
+`wonderamt`), 5 when one of them is the Great Barrier Reef (`reefBonus`);
+it used to roll 2-5.
 
 Not carried over: v10.5's and 11.1.0's non-W8 `AssignStartingPlotsW` and
 `MapGeneratorW` (no map included them).

@@ -24138,6 +24138,12 @@
 		</Row>
 		<Row>
 			<PolicyType>POLICY_CAPTIVE_MARKET</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GEMCUTTER</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CAPTIVE_MARKET</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
@@ -25807,12 +25813,6 @@
 		</Row>
 		<Row>
 			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType>
-			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType>
 			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -26618,12 +26618,6 @@
 			<ImprovementType>IMPROVEMENT_ENTREPOT</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType>
-			<ImprovementType>IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE</ImprovementType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>0</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_COMMERCE_FINISHER</PolicyType>

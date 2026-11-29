@@ -78,11 +78,11 @@
 const int g_CurrentCvPlayerVersion = 24;
 
 
-// Fighting Ability: what a city conquest counts as a kill for the conqueror and a loss for the old owner, in units
-// (CvPlayer::GetFightingUnitValue); see RecordFightingCityCapture
-static const int FIGHTING_CITY_CAPTURE_UNITS = 8;				// taking someone else's city
-static const int FIGHTING_CITY_RECAPTURE_UNITS = 1;				// taking back a city your team founded
-static const int FIGHTING_SPOILS_UNITS_PER_1000_SCIENCE = 3;	// plus this per 1000 Science of a tech taken by Spoils of War
+// Fighting Ability (CvPlayer::GetFightingAbility): a running score in points, 1 point = 1 Production of unit cost.
+// Internally every amount is in CvUnit::GetFightingValue units (FIGHTING_VALUE_PER_POINT per point).
+static const int FIGHTING_VALUE_PER_POINT = 50;		// GetFightingValue is 50 per point of Production cost
+static const int FIGHTING_DAMAGE_DIVISOR = 200;		// city damage: an average unit * HP / 200, as units' damage (CvUnit::changeDamage)
+static const int FIGHTING_SPOILS_POINTS_PER_SCIENCE = 1;	// Spoils of War: 1 point per Science the tech costs
 
 //Simply empty check utility.
 bool isEmpty(const char* szString)
@@ -1759,7 +1759,7 @@ void CvPlayer::addFreeUnitAI(UnitAITypes eUnitAI, int iCount)
 
 //	--------------------------------------------------------------------------------
 /// Returns plot where new unit was created
-CvPlot* CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
+CvPlot* CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI, bool bCivilianStaysInCapital)
 {
 	CvPlot* pStartingPlot;
 	CvPlot* pBestPlot;
@@ -1844,8 +1844,22 @@ CvPlot* CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 		if (pNewUnit == NULL)
 			return NULL;
 
+		// Snowve: at game start (no capital yet) a starting defense unit (the era's Warrior, Greece's first
+		// Hoplite) stays on the start tile with the Settler. jumpToNearestValidPlot only keeps a unit on its own
+		// tile in friendly territory, and there is none yet, so it always moved one tile away. A second unit of
+		// the same kind (a military unit already there) still moves.
+		const bool bStartDefenseOnStartTile = (pCapital == NULL && eUnitAI == UNITAI_DEFENSE &&
+		                                       pNewUnit->getDomainType() == DOMAIN_LAND &&
+		                                       pBestPlot->getNumFriendlyUnitsOfType(pNewUnit) <= GC.getPLOT_UNIT_LIMIT());
+
+		// Snowve: as with policy free civilians, a human player's free land civilian from a trait (Mexico's
+		// Pottery Worker) stays in the capital even when another civilian is there; the player moves one of
+		// them. The AI's units still jump: its end-of-turn unstacking can kill a unit with no free tile nearby.
+		const bool bCivilianInCapital = (bCivilianStaysInCapital && pCapital != NULL && isHuman() &&
+		                                 !pNewUnit->IsCombatUnit() && pNewUnit->getDomainType() == DOMAIN_LAND);
+
 		// Don't stack any units
-		if(pBestPlot->getNumUnits() > 1)
+		if(pBestPlot->getNumUnits() > 1 && !bStartDefenseOnStartTile && !bCivilianInCapital)
 		{
 			if (!pNewUnit->jumpToNearestValidPlot())
 			{
@@ -1948,9 +1962,21 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 			pNotifications->Add(NOTIFICATION_CITY_LOST, locString.toUTF8(), locSummary.toUTF8(), pOldCity->getX(), pOldCity->getY(), -1);
 		}
 
-		// Fighting Ability: 8 units for a capture, 1 for taking back a city your team founded
-		const bool bFightingRecapture = (GET_PLAYER(pOldCity->getOriginalOwner()).getTeam() == getTeam());
-		RecordFightingCityCapture(pOldCity, 1000 * (bFightingRecapture ? FIGHTING_CITY_RECAPTURE_UNITS : FIGHTING_CITY_CAPTURE_UNITS));
+		// Fighting Ability: population times an average unit; the conqueror only scores the first time its team takes
+		// the city, the old owner always loses it (RecordFightingCityCapture)
+		{
+			bool bFightingTeamOwnedBefore = false;
+			for(int iFightingLoop = 0; iFightingLoop < MAX_PLAYERS; iFightingLoop++)
+			{
+				if(GET_PLAYER((PlayerTypes)iFightingLoop).getTeam() == getTeam() && pOldCity->isEverOwned((PlayerTypes)iFightingLoop))
+				{
+					bFightingTeamOwnedBefore = true;
+					break;
+				}
+			}
+			const long long iFightingCityValue = (long long)std::max(1, pOldCity->getPopulation()) * GetFightingUnitValue(pOldCity->getOwner());
+			RecordFightingCityCapture(pOldCity, iFightingCityValue, !bFightingTeamOwnedBefore);
+		}
 
 		if(!isBarbarian() && !pOldCity->isBarbarian())
 		{
@@ -2096,8 +2122,8 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 			const TechTypes eSpoilsTech = DoTechFromCityConquer(pOldCity);
 			if (eSpoilsTech != NO_TECH)
 			{
-				// Fighting Ability: 3 units more per 1000 Science the tech would have cost this team
-				RecordFightingCityCapture(pOldCity, FIGHTING_SPOILS_UNITS_PER_1000_SCIENCE * GET_TEAM(getTeam()).GetTeamTechs()->GetResearchCost(eSpoilsTech));
+				// Fighting Ability: the Science the tech would have cost this team, for the conqueror and against the old owner
+				RecordFightingCityCapture(pOldCity, (long long)FIGHTING_SPOILS_POINTS_PER_SCIENCE * FIGHTING_VALUE_PER_POINT * GET_TEAM(getTeam()).GetTeamTechs()->GetResearchCost(eSpoilsTech), true);
 			}
 		}
 	//}
@@ -9643,11 +9669,16 @@ void CvPlayer::ChangeUnitsDamageHealed(int iChange)
 }
 
 //	--------------------------------------------------------------------------------
-// Fighting Ability (replay graph, ported from skirm 8.4.3, whose DLL source is not in this repo; the formula was
-// read from its compiled DLL). Every amount is weighted by the unit involved (CvUnit::GetFightingValue): a kill or
-// loss adds the unit's value, damage dealt/taken and healing add 10000 * HP / value. Damage to a city adds
-// 10000 * HP / (50 * its strength value); conquering one adds a number of units to kills/losses (snowve's
-// addition, RecordFightingCityCapture). Barbarians count on neither side.
+// Fighting Ability (replay graph; first ported from skirm 8.4.3's -100..100 ratio, now a running score). Every
+// amount is weighted by what is at stake, in CvUnit::GetFightingValue units (50 per point of Production cost):
+//   + Science of a tech taken by Spoils of War (1 point per Science), - the same for the city's old owner
+//   + a city taken for the first time by your team: population * an average unit (GetFightingUnitValue);
+//     the old owner loses that on every conquest, first or not
+//   + a unit killed: its value; - the same for its owner
+//   + HP taken off an enemy unit: value * HP / 200 (a whole 100 HP is half a kill); - the same for its owner.
+//     HP off a city: an average unit * HP / 200, the same way
+//   + HP healed: value * HP / 400
+// Barbarians count on neither side. GetFightingAbility sums it all and shows points (/ 50).
 void CvPlayer::ChangeFightingKillValue(int iChange)
 {
 	m_iFightingKillValue += iChange;
@@ -9681,14 +9712,13 @@ void CvPlayer::RecordFightingCityDamage(const CvCity* pCity, int iDamage, Player
 		return;
 	}
 
-	const int iWeighted = iDamage * 10000 / std::max(1, pCity->getStrengthValue() * 50);
+	const int iWeighted = (int)std::min((long long)iDamage * GetFightingUnitValue(eAttacker) / FIGHTING_DAMAGE_DIVISOR, (long long)100000000);
 	GET_PLAYER(eAttacker).ChangeFightingDamageDealt(iWeighted);
 	ChangeFightingDamageTaken(iWeighted);
 }
 
-/// Fighting Ability: what one unit is worth when a city changes hands, the average GetFightingValue of the combat
-/// units this player and eOther own right now (both armies; promotions and the half value at sea included). In
-/// acquireCity the conqueror always has at least the unit that took the city, so the average is never empty.
+/// Fighting Ability: what one unit is worth for a city (its capture, per population, and damage to it), the average
+/// GetFightingValue (Production cost) of the combat units this player and eOther own right now (both armies). In acquireCity the conqueror always has at least the unit that took the city.
 int CvPlayer::GetFightingUnitValue(PlayerTypes eOther) const
 {
 	long long iTotal = 0;
@@ -9715,43 +9745,34 @@ int CvPlayer::GetFightingUnitValue(PlayerTypes eOther) const
 	return (iCount > 0) ? (int)(iTotal / iCount) : 0;
 }
 
-/// This player conquered pCity (called from acquireCity before the city changes hands). Counts iUnitsTimes1000 / 1000
-/// units (GetFightingUnitValue) as a kill for this player and a loss for its old owner. acquireCity passes 8 units
-/// for a capture, 1 for taking back a city your team founded, and on a Spoils of War tech another 3 per 1000 Science
-/// the tech would have cost (the FIGHTING_* constants at the top of this file). Not in skirm. Only conquest; gifts,
-/// trades, annexing and revolts do not count, and barbarians count on neither side.
-void CvPlayer::RecordFightingCityCapture(const CvCity* pCity, int iUnitsTimes1000)
+/// This player conquered pCity (called from acquireCity before the city changes hands): its old owner loses iValue
+/// (GetFightingValue units) and, if bConquerorScores, this player gains it. acquireCity calls it for the city
+/// (population * GetFightingUnitValue, scored only when this team never owned the city) and for a Spoils of War tech
+/// (its Science cost; always scored). Only conquest; gifts, trades, annexing and revolts do not count, and barbarians
+/// count on neither side.
+void CvPlayer::RecordFightingCityCapture(const CvCity* pCity, long long iValue, bool bConquerorScores)
 {
-	if(pCity == NULL || iUnitsTimes1000 <= 0 || isBarbarian() || pCity->isBarbarian() || pCity->getOwner() == GetID())
+	if(pCity == NULL || iValue <= 0 || isBarbarian() || pCity->isBarbarian() || pCity->getOwner() == GetID())
 	{
 		return;
 	}
 
-	const long long iValue = (long long)GetFightingUnitValue(pCity->getOwner()) * iUnitsTimes1000 / 1000;
-	if(iValue <= 0)
+	const int iClamped = (int)std::min(iValue, (long long)100000000);	// a sanity cap; real values are well under it
+	if(bConquerorScores)
 	{
-		return;
+		ChangeFightingKillValue(iClamped);
 	}
-	const int iClamped = (int)std::min(iValue, (long long)100000000);	// a sanity cap; real values are under 1M
-	ChangeFightingKillValue(iClamped);
 	GET_PLAYER(pCity->getOwner()).ChangeFightingLossValue(iClamped);
 }
 
-/// -100 to 100: 50% kills vs losses, 30% damage dealt vs taken, 20% healing vs damage taken, each as
-/// 100 * (a - b) / (a + b) (0 while a + b is 0). Integer math rounding toward zero, as skirm's, but in 64 bits:
-/// 100 * a overflows an int past ~21M, which kill values can reach in a long war now that cities count.
-static int FightingRatio(int iA, int iB)
-{
-	const long long iSum = (long long)iA + iB;
-	return (iSum > 0) ? (int)(100 * ((long long)iA - iB) / iSum) : 0;
-}
-
+/// The running score in points (1 point = 1 Production of unit cost): kills - losses + damage dealt - damage taken
+/// + healing, the counters in GetFightingValue units (see the comment above ChangeFightingKillValue), / 50.
+/// Summed in 64 bits; it starts at 0 and has no upper or lower limit.
 int CvPlayer::GetFightingAbility() const
 {
-	const int iKills = FightingRatio(m_iFightingKillValue, m_iFightingLossValue);
-	const int iDamage = FightingRatio(m_iFightingDamageDealt, m_iFightingDamageTaken);
-	const int iHealing = FightingRatio(m_iFightingHealed, m_iFightingDamageTaken);
-	return (50 * iKills + 30 * iDamage + 20 * iHealing) / 100;
+	const long long iTotal = (long long)m_iFightingKillValue - m_iFightingLossValue
+		+ m_iFightingDamageDealt - m_iFightingDamageTaken + m_iFightingHealed;
+	return (int)(iTotal / FIGHTING_VALUE_PER_POINT);
 }
 
 //	--------------------------------------------------------------------------------
@@ -24229,6 +24250,14 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 										}
 										incrementGreatPeopleCreated();
 										pNewUnit->jumpToNearestValidPlot();
+									}
+									// Snowve: a human player's free civilian (Collective Rule's Settler, Citizenship's
+									// and Legalism's Workers) stays in the capital even when another civilian is
+									// there; the player moves one of them (end turn asks for it, as for any stacked
+									// units). The AI's units still jump: its end-of-turn unstacking can kill a unit
+									// with no free tile next to it.
+									else if(isHuman() && !pNewUnit->IsCombatUnit() && pNewUnit->getDomainType() == DOMAIN_LAND)
+									{
 									}
 									else
 									{

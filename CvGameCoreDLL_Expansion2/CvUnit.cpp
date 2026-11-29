@@ -5957,6 +5957,13 @@ bool CvUnit::canParadrop(const CvPlot* pPlot, bool bOnlyTestVisibility) const
 
 			return false;
 		}
+
+		// Snowve: a civilian dropped by the trait can only land on coast (Tonga), so with none in range
+		// the Paradrop button is greyed out rather than leading to a target screen with nothing to pick
+		if(IsTraitCivilianParadrop() && !HasParadropTarget(pPlot))
+		{
+			return false;
+		}
 	}
 
 	return true;
@@ -5972,11 +5979,46 @@ bool CvUnit::canParadropAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
-	CvPlot* pTargetPlot = GC.getMap().plot(iX, iY);
+	return IsParadropTarget(pPlot, GC.getMap().plot(iX, iY));
+}
+
+
+//	--------------------------------------------------------------------------------
+/// Is there any tile this unit could drop onto from pPlot? Asks IsParadropTarget of every tile in range.
+bool CvUnit::HasParadropTarget(const CvPlot* pPlot) const
+{
+	VALIDATE_OBJECT
+	if(pPlot == NULL)
+	{
+		return false;
+	}
+	const int iRange = getDropRange();
+	for(int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for(int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			const CvPlot* pTargetPlot = plotXYWithRangeCheck(pPlot->getX(), pPlot->getY(), iDX, iDY, iRange);
+			if(pTargetPlot != NULL && IsParadropTarget(pPlot, pTargetPlot))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+
+//	--------------------------------------------------------------------------------
+/// The target half of canParadropAt: can this unit, standing on pPlot, land on pTargetPlot?
+bool CvUnit::IsParadropTarget(const CvPlot* pPlot, const CvPlot* pTargetPlot) const
+{
+	VALIDATE_OBJECT
 	if(NULL == pTargetPlot || pTargetPlot == pPlot)
 	{
 		return false;
 	}
+	const int iX = pTargetPlot->getX();
+	const int iY = pTargetPlot->getY();
 
 	if(!pTargetPlot->isVisible(getTeam()))
 	{
@@ -15616,14 +15658,14 @@ int CvUnit::changeDamage(int iChange, PlayerTypes ePlayer, float fAdditionalText
 		GET_PLAYER(getOwner()).ChangeUnitsDamageHealed(-iActualChange);
 	}
 
-	// Fighting Ability: HP lost or healed, weighted by what the unit is worth
+	// Fighting Ability: HP lost (value * HP / 200, half a kill for 100 HP) or healed (value * HP / 400)
 	const int iFightingValue = IsCombatUnit() ? GetFightingValue() : 0;
 	if (iFightingValue > 0)
 	{
 		const bool bOwnerCounts = (getOwner() != NO_PLAYER && getOwner() != BARBARIAN_PLAYER);
 		if (iActualChange > 0 && ePlayer != NO_PLAYER && ePlayer != BARBARIAN_PLAYER)
 		{
-			const int iWeighted = iActualChange * 10000 / iFightingValue;
+			const int iWeighted = iActualChange * iFightingValue / 200;
 			GET_PLAYER(ePlayer).ChangeFightingDamageDealt(iWeighted);
 			if (bOwnerCounts)
 			{
@@ -15632,16 +15674,16 @@ int CvUnit::changeDamage(int iChange, PlayerTypes ePlayer, float fAdditionalText
 		}
 		else if (iActualChange < 0 && bOwnerCounts)
 		{
-			GET_PLAYER(getOwner()).ChangeFightingHealed(-iActualChange * 10000 / iFightingValue);
+			GET_PLAYER(getOwner()).ChangeFightingHealed(-iActualChange * iFightingValue / 400);
 		}
 	}
 	return iActualChange;
 }
 
 //	--------------------------------------------------------------------------------
-/// What this unit is worth to the Fighting Ability replay graph (CvPlayer::GetFightingAbility): 50 per point of
-/// production Cost, +11.5% per promotion level, half for a unit at sea, 0 for a unit with no CombatClass.
-/// Ported from skirm's compiled DLL; same integer order and rounding.
+/// What this unit is worth to the Fighting Ability replay graph (CvPlayer::GetFightingAbility): 50 per point of its
+/// Production cost (the Units row's Cost), so a kill scores the unit's cost in points; 0 for a unit with no
+/// CombatClass. Promotions and the domain don't change it (skirm's had +11.5% per level and half at sea).
 int CvUnit::GetFightingValue() const
 {
 	VALIDATE_OBJECT
@@ -15650,12 +15692,7 @@ int CvUnit::GetFightingValue() const
 		return 0;
 	}
 
-	int iValue = m_pUnitInfo->GetProductionCost() * 50 * (1000 + 115 * getLevel()) / 1000;
-	if (getDomainType() == DOMAIN_SEA)
-	{
-		iValue /= 2;
-	}
-	return iValue;
+	return std::max(0, m_pUnitInfo->GetProductionCost()) * 50;
 }
 
 //	--------------------------------------------------------------------------------
@@ -19152,6 +19189,11 @@ bool CvUnit::isPromotionValid(PromotionTypes ePromotion) const
 
 	// Hovering units (e.g. Helis) cannot embark
 	if(IsHoveringUnit() && promotionInfo->IsAllowsEmbarkation())
+		return false;
+
+	// Snowve: units that fly over the tile (DOMAIN_HOVER in their Units row: the Airship, helicopters)
+	// can't take promotions that add Sight, the Airship's Scouting I and II as a Recon unit
+	if(getUnitInfo().GetDomainType() == DOMAIN_HOVER && promotionInfo->GetVisibilityChange() > 0)
 		return false;
 
 	return true;
