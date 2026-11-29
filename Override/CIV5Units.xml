@@ -198104,7 +198104,7 @@
 			<MinorBullyScoreModifier>0</MinorBullyScoreModifier> 
 			<CityStateTradeChange>0</CityStateTradeChange> 
 			<ThemingBonusMultiplier>0</ThemingBonusMultiplier> 
-			<InternalTradeRouteYieldModifier>50</InternalTradeRouteYieldModifier> 
+			<InternalTradeRouteYieldModifier>25</InternalTradeRouteYieldModifier> 
 			<SharedReligionTourismModifier>0</SharedReligionTourismModifier> 
 			<TradeRouteTourismModifier>0</TradeRouteTourismModifier> 
 			<OpenBordersTourismModifier>0</OpenBordersTourismModifier> 

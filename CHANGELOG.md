@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Social policies
+
+- Exchange finisher: +25% Food, Culture and Production from Trade Routes (was +50%). With Merchant Confederacy that is +75% (was +100%).
+
 ### Fixes
 
 - Leaving a game no longer shows a checkered background while the main menu loads.
