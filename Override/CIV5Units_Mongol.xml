@@ -142050,7 +142050,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PENTAGON_HELP"> 
 			<Text>
-				[ICON_GOLD] Gold cost of upgrading military units reduced by 25%.
+				[ICON_GOLD] Gold cost of upgrading military units reduced by 20%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PENTAGON_QUOTE"> 
