@@ -260,14 +260,14 @@ function GetMapScriptInfo()
 			-- Snowve: OPT_LUX_MIN_UNIQUE and OPT_LUX_MIN_TRIP (ApplyLuxMinimumOptions)
 			{
 				Name = "Min Unique Luxes",	-- short enough for the lobby's label column
-				Description = "The fewest luxury types each side has at least one of. Default rolls 15-24 per game (8-11 with one player per side). A number fixes it: the map adds luxuries up to it and removes extra ones back down toward it. A map that can't reach it is generated again, and kept after 8 tries.",
+				Description = "The fewest luxury types each side has at least one of. Default rolls 15-24 per game (8-11 with one player per side). A number is a minimum: the roll is raised to it when it comes in lower, and otherwise kept. The map adds luxuries up to the target and removes extra ones back down toward it. A map that can't reach it is generated again, and kept after 8 tries.",
 				Values = LuxMinimumOptionValues(LUX_MIN_UNIQUE_FIRST, LUX_MIN_UNIQUE_LAST),
 				DefaultValue = 1,
 				SortPriority = -98,
 			},
 			{
 				Name = "Min Triple Luxes",
-				Description = "The fewest luxury types each side has 3 or more of. Default is 3 (1 with one player per side; 7-13 with four, where it is a middle tier). A number fixes it, the same way as Min Unique Luxes; the unique and duplicate counts are raised to at least it.",
+				Description = "The fewest luxury types each side has 3 or more of. Default rolls 3-8 per game (1 with one player per side; 7-13 with four, where it is a middle tier). A number is a minimum, the same way as Min Unique Luxes; the unique and duplicate counts are raised to at least it.",
 				Values = LuxMinimumOptionValues(LUX_MIN_TRIP_FIRST, LUX_MIN_TRIP_LAST),
 				DefaultValue = 1,
 				SortPriority = -97,
@@ -9901,6 +9901,9 @@ end
 -- types, the last is 3 types, and each civ in between adds a middle tier:
 -- 3v3 is 15-24 / 7-13 / 3, 4v4 is 15-24 / 7-13 / 7-13 / 3 (a type with
 -- 3+ copies also has 2+, so the higher middle tier gets the smaller roll).
+-- With three civs a side the last tier is the triplicate one, rolled from
+-- LUX_TRIP_RANGE (3-8) instead of the flat LUX_TOP_TIER; it is capped at the
+-- duplicate roll so the tiers stay in order.
 -- One civ per side (1v1 on Duel) has its own smaller targets: 10.5 had no
 -- numbers for it, so these are what Duel maps actually reached, and stock
 -- disables 11 luxury types on Duel.
@@ -9910,6 +9913,7 @@ end
 local LUX_UNIQUE_RANGE = {15, 24};
 local LUX_MIDDLE_RANGE = {7, 13};
 local LUX_TOP_TIER = 3;
+local LUX_TRIP_RANGE = {3, 8};
 local LUX_DUEL_TIERS = {{8, 11}, {3, 4}, {1, 1}};
 local LUX_TIER_NAMES = {"unique", "dup", "trip", "quad"};
 function LuxCivsPerSide()
@@ -9972,21 +9976,28 @@ function ResolveLuxTargets()
 			luxWant[i + 1] = middle[i];
 			i = i + 1;
 		end
-		luxWant[nSide] = LUX_TOP_TIER;
+		if nSide == 3 then
+			r = LUX_TRIP_RANGE;
+			luxWant[nSide] = math.min(r[1] + Map.Rand(r[2] - r[1] + 1, "Lux trip target"), luxWant[nSide - 1]);
+		else
+			luxWant[nSide] = LUX_TOP_TIER;
+		end
 	end
 	ApplyLuxMinimumOptions(luxWant);
 	print("Lux targets " .. LuxTierText(nil, luxWant));
 	return luxWant;
 end
 ------------------------------------------------------------------------------
--- Snowve: the lobby's Min Unique Luxuries and Min Triplicate Luxuries replace
--- the unique tier (want[1]) and the triplicate tier (want[3]) with the chosen
--- number. The target is already a minimum: EnsureLuxuryQuota pads up to it,
--- TrimLuxuryQuotaExcess trims extra toward it, and GenerateMap retries a map
--- short of it (keeping the 8th try). The tiers stay in order, since a type with
--- k+1 copies also has k: middle tiers are capped at the unique number, the
--- tiers below triplicate raised to at least it (which can raise the unique
--- number past its option), and the tiers above capped at it. With both on
+-- Snowve: the lobby's Min Unique Luxuries and Min Triplicate Luxuries are
+-- minimums: they raise the unique tier (want[1]) and the triplicate tier
+-- (want[3]) to the chosen number when the roll came in lower, and keep a
+-- higher roll. The target itself is then met both ways: EnsureLuxuryQuota pads
+-- up to it, TrimLuxuryQuotaExcess trims extra toward it, and GenerateMap
+-- retries a map short of it (keeping the 8th try). The tiers stay in order,
+-- since a type with k+1 copies also has k: the tiers below triplicate are
+-- raised to at least it (which can raise the unique number past its option),
+-- and the tiers above capped at it. Raising the unique tier needs no cap, as
+-- every other tier was already at most the roll. With both on
 -- Default this changes nothing; the roll above always runs, so the map's other
 -- random choices are the same whatever is picked.
 function LuxMinimumOption(opt, first, last)
@@ -10005,17 +10016,10 @@ function ApplyLuxMinimumOptions(want)
 	local n = #want;
 	local k;
 	if minUnique ~= nil then
-		want[1] = minUnique;
-		k = 2;
-		while k <= n do
-			if want[k] > want[1] then
-				want[k] = want[1];
-			end
-			k = k + 1;
-		end
+		want[1] = math.max(want[1], minUnique);
 	end
 	if minTrip ~= nil and n >= 3 then
-		want[3] = minTrip;
+		want[3] = math.max(want[3], minTrip);
 		k = 2;
 		while k >= 1 do
 			if want[k] < want[k + 1] then
