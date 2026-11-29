@@ -275,7 +275,7 @@ function GetMapScriptInfo()
 			-- Snowve: OPT_BACK_COAST (IsBridgeyBackCoast)
 			{
 				Name = "Back Coast",
-				Description = "Edge: the coast along the map edge behind each side. Bridgey: no coast on the edge; an inland sea 3-4 tiles wide in the middle of each side's back half, running from the north edge of the map to the south edge, straight or diagonally, crossed by 3 land bridges 2-3 tiles wide of hills and mountains (always passable). Capitals can start on either side of it, at least 2 tiles from the sea and bridges. Random picks one of the two. Standard, Standard - Diagonal and Murky only; the other climates keep their own coast.",
+				Description = "Edge: the coast along the map edge behind each side. Bridgey: no coast on the edge; an inland sea 3-4 tiles wide in the middle of each side's back half, running from the north edge of the map to the south edge, straight or diagonally, crossed by 3 land bridges 2-3 tiles wide of hills and mountains (always passable); on Small half the maps have 2 bridges and a sea 2 tiles wide. Capitals can start on either side of it, at least 2 tiles from the sea and bridges. Random picks one of the two. Standard, Standard - Diagonal and Murky only; the other climates keep their own coast.",
 				Values = {"Random", "Edge", "Bridgey"},
 				DefaultValue = 1,
 				SortPriority = -96,
@@ -5718,6 +5718,9 @@ end
 -- capitals there too (starts may be BRIDGEY_START_BACK from the back edge on
 -- Bridgey, not DEF_BACK - 1), then a sea 3-4 tiles wide (BRIDGEY_SEA_W,
 -- rolled once per map) crossed by BRIDGEY_BRIDGES land bridges 2-3 rows thick.
+-- On Small half the maps have 2 bridges instead, and their sea is
+-- BRIDGEY_SEA_W_2_BRIDGES (2) wide: narrower, with longer stretches between
+-- the bridges (about 7 rows instead of 4-5).
 -- It runs from the north edge of the map to the south edge, so the bridges are
 -- the only way across. Bridges are rough: hills, with a mountain on 1 tile in
 -- BRIDGEY_MOUNTAIN_CHANCE of every row but one (row.pass), which stays free of
@@ -5730,19 +5733,23 @@ end
 -- the side's width (on Small 3-4 columns over the map's height).
 -- Each stretch of water between two bridges has at least BRIDGEY_MIN_STRETCH_ROWS
 -- rows, 9 tiles, so the game counts it as salt water and not a lake
--- (LAKE_MAX_AREA_SIZE 5): 51-80 tiles per side on Small's 26 rows. Standard,
+-- (LAKE_MAX_AREA_SIZE 5; 6 or 8 tiles at width 2): 51-80 tiles per side on
+-- Small's 26 rows with 3 bridges, 40-44 with 2. Standard,
 -- Standard - Diagonal and Murky only: the other climates build their own back
 -- coast and ignore it. Capitals stay at least
 -- BRIDGEY_START_MIN_DIST tiles from the sea and its bridges, instead of the 4
 -- from salt water elsewhere (StartTooCloseToWater), interior lakes at least 4,
 -- and natural wonders at least 3 from a bridge and 2 from the sea, but for
--- Krakatoa and the Great Barrier Reef in the sea itself (BridgeyRejectsWonderCore). Duel is too short for 2 bridges and gets 1.
+-- Krakatoa and the Great Barrier Reef in the sea itself (BridgeyRejectsWonderCore;
+-- a 2-wide sea has no tile for them). Duel is too short for 2 bridges and gets 1.
 ------------------------------------------------------------------------------
 -- The sea's width, at random (once per map, the same in every row).
 local BRIDGEY_SEA_W = {3, 4};
 local BRIDGEY_MIN_STRETCH_ROWS = 3;
--- Bridges per side (fewer only on a map too short for them, Duel).
+-- Bridges per side (fewer only on a map too short for them, Duel). On Small
+-- 2 or 3 at random, and with 2 the sea is BRIDGEY_SEA_W_2_BRIDGES wide.
 local BRIDGEY_BRIDGES = 3;
+local BRIDGEY_SEA_W_2_BRIDGES = 2;
 -- A bridge tile outside its passable row is a mountain 1 time in this many.
 local BRIDGEY_MOUNTAIN_CHANCE = 4;
 -- A straight sea's stretches: at least this many rows long each.
@@ -5785,10 +5792,17 @@ function ResolveBridgeyLayout()
 	end
 	local iW, iH = Map.GetGridSize();
 	local nBridges = BRIDGEY_BRIDGES;
+	if Map.GetWorldSize() == GameInfo.Worlds.WORLDSIZE_SMALL.ID then
+		nBridges = 2 + Map.Rand(2, "Bridgey bridges");
+	end
 	-- Half the maps run straight north-south, half slant one way or the other.
 	local slanted = (Map.Rand(2, "Bridgey slanted") == 1);
 	local slantNE = slanted and (Map.Rand(2, "Bridgey slant") == 1);
 	local seaW = BRIDGEY_SEA_W[1] + Map.Rand(BRIDGEY_SEA_W[2] - BRIDGEY_SEA_W[1] + 1, "Bridgey width");
+	if nBridges == 2 then
+		-- Fewer bridges: a narrower sea, its stretches longer.
+		seaW = BRIDGEY_SEA_W_2_BRIDGES;
+	end
 	local yMin = 0;
 	local yMax = iH - 1;
 	local rowsAvail = yMax - yMin + 1;

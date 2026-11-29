@@ -79,7 +79,8 @@ Random is half and half, rolled once per map) has a second layout, Bridgey
 (`ResolveBridgeyLayout`, `PlaceBridgeySea`): no coast on the map edge; a quarter
 of the side's width of land plus 1 (6 columns on Small), then an inland sea 3-4
 tiles wide (rolled per map) in the first half of the side's width, crossed by 3 land bridges 2-3 rows thick, mirrored to the
-east side. The sea runs from the north edge of the map to the south edge, so the
+east side. On Small half the maps have 2 bridges, and then the sea is 2 tiles wide
+(`BRIDGEY_SEA_W_2_BRIDGES`), its stretches about 7 rows long instead of 4-5. The sea runs from the north edge of the map to the south edge, so the
 bridges are the only way across. Bridges are rough: hills (forest and jungle from
 the feature pass), and in every row but one a mountain on 1 tile in 4; that row
 (`pass`) stays free of mountains from shore to shore, so every bridge can be
