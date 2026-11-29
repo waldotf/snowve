@@ -87,7 +87,7 @@ static const int SETTLE_PLAN_PLOT_SPAN = 16384;		// plots per map at most (a Hug
 // The same limits as SnowveSettlePlans.lua's MAX_OWN_MARKS, MAX_OWN_ARROWS, MAX_ARROW_TILES and CITY_CLEAR_DISTANCE
 static const int SETTLE_PLAN_MAX_MARKS = 40;
 static const int SETTLE_PLAN_MAX_ARROWS = 4;
-static const int SETTLE_PLAN_MAX_ARROW_TILES = 6;
+static const int SETTLE_PLAN_MAX_ARROW_TILES = 10;
 static const int SETTLE_PLAN_CITY_CLEAR_DISTANCE = 2;
 
 #ifdef SNOWVE_SENTRY_MONITORING

@@ -637,6 +637,16 @@
 			Open or close the unit list.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_PANEL">
+		<Text>
+			Player Indicators Panel
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_PANEL_HELP">
+		<Text>
+			Show or hide the Player Indicators panel (the same as its checkbox in map options).
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_DIPLOMACY"> 
 		<Text>
 			Diplomacy Overview
@@ -15234,7 +15244,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood.
+				+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood and Rubber.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATHS_SHORT"> 
@@ -15244,7 +15254,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATHS"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Lumbermills. +1 [ICON_CULTURE] from Hardwood.
+				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Lumbermills. +1 [ICON_CULTURE] Culture from Hardwood and Rubber.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH_NWS"> 
@@ -143913,7 +143923,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_PATH" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_PATH">
-			<Text>+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood.</Text>
+			<Text>+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood and Rubber.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_VISION_QUESTS" />
 		<Row Tag="TXT_KEY_BELIEF_VISION_QUESTS">

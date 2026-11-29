@@ -32,7 +32,7 @@
 --   2 clear every mark and arrow player p set   payload = p (the panel's Clear button)
 --   3 draw an arrow from plot a to plot b       payload = a + b * 16384
 --   4 remove the arrow from a to b              payload = a + b * 16384
--- The DLL enforces the same limits (40 marks, 4 arrows, 6 tiles) and that targets are teammates. Your own presses
+-- The DLL enforces the same limits (40 marks, 4 arrows, 10 tiles) and that targets are teammates. Your own presses
 -- show at once; the screen is then redrawn from the game whenever its marks change (SyncFromGame, on
 -- SerialEventGameDataDirty with Game.GetSettlePlanVersion), but only once every change this machine sent has come back
 -- (Game.GetSettlePlanMessagesFrom), so a quick run of presses doesn't flicker. A team's marks within 2 tiles of a city
@@ -48,7 +48,9 @@
 -- reload everyone is shown. G treats a hidden mark or arrow end as an empty tile, so a press never removes something
 -- you cannot see (a press on a hidden mark sets your own mark there, replacing it for the team). It is toggled by the "Player Indicators panel"
 -- checkbox in the map options panel (MiniMapPanel.lua, LuaEvents.SnowveSettlePlanPanelToggled); the setting is saved per
--- machine in the "SnowveData" user data as bEnabledSettlePlanPanel and is on unless switched off. The panel is
+-- machine in the "SnowveData" user data as bEnabledSettlePlanPanel and is on unless switched off. Shift+G (the
+-- "Player Indicators Panel" action in the Snowve hotkey screen, SNOWVE_PLAYER_INDICATOR_PANEL) flips the same setting
+-- and the checkbox follows (LuaEvents.SnowveSettlePlanPanelToggled). The panel is
 -- hidden while there are no marks or arrows and while the city screen is open.
 --
 -- Differences from the skirm version:
@@ -69,8 +71,9 @@
 -- Loaded from UI/InGame.xml (a copy of the BNW file) inside WorldViewControls, right after the resource icons, so
 -- the marks draw just above the map: under unit flags, city banners, panels, chat and popups. Do not load it from
 -- InGame.lua with LoadNewContext: that makes it the last child of InGame, drawn over everything. The Player Indicators
--- panel must not stay that low (it would sit under WorldView's panels), so MovePanelUp moves it into InGame.xml's
--- SnowvePanels container, right after WorldView: over the HUD panels, under the popups and the top bar.
+-- panel must not stay that low (it would sit under unit flags and city banners), so MovePanelUp moves it into
+-- InGame.xml's SnowvePanels container, right before WorldView: over the flags and banners, under WorldView's panels
+-- (unit list, research, great people and the other info corner lists), the popups and the top bar.
 -------------------------------------------------
 include( "IconSupport" );
 
@@ -78,6 +81,10 @@ include( "IconSupport" );
 -- The Player Indicator key (see the header); iMarkKey = nil when the player left it unbound
 local iMarkKey = Keys.G;
 local bMarkCtrl, bMarkAlt, bMarkShift = false, false, false;
+-- The Player Indicators Panel key (see the header): shows or hides the panel; iPanelKey = nil when unbound
+local iPanelKey = Keys.G;
+local bPanelCtrl, bPanelAlt, bPanelShift = false, false, true;
+local bPanelKeyHeld = false;	-- holding the key repeats KeyDown: toggle once per press
 local sMarkKeyText = "G";
 local WM_SYSKEYDOWN, WM_SYSKEYUP = 260, 261;	-- key messages while Alt is held
 local MAX_OWN_MARKS = 40;
@@ -88,12 +95,13 @@ local FILL_STYLE = "SnowveSettlePlanFill";
 local OUTLINE_COLOR = Vector4( 231 / 255, 213 / 255, 0, 1 );	-- gold (COLOR_YIELD_GOLD)
 local FILL_COLOR = Vector4( 1, 1, 1, 1 );
 local MAX_OWN_ARROWS = 4;
-local MAX_ARROW_TILES = 6;		-- longest arrow, in tiles from start to end (Map.PlotDistance)
+local MAX_ARROW_TILES = 10;		-- longest arrow, in tiles from start to end (Map.PlotDistance)
 local ARROW_DOTS_PER_HEX = 5;		-- dot spacing along the shaft: 1/5 of the distance between two hex centers
 local ARROW_HEAD_LENGTH = 0.8;		-- in hex steps
 local ARROW_HEAD_HALF_WIDTH = 0.42;	-- in hex steps
 local ARROW_HEAD_DENSITY = 0.8;		-- head dot spacing as a fraction of the shaft's, so the head reads as solid
-local ARROW_PREVIEW_ALPHA = 0.6;
+local ARROW_ALPHA = 0.7;			-- drawn arrows: the map shows through them
+local ARROW_PREVIEW_ALPHA = 0.45;	-- the preview while G is held, fainter than a drawn arrow
 
 local tMarks = {};		-- [ "x,y" ] = { X, Y, Setter, Target, Instance, Visible, ActiveUntil }; ActiveUntil (os.clock) is
 				-- set only by your own presses, see the top of the file
@@ -422,7 +430,7 @@ local function ShowArrow( iX1, iY1, iX2, iY2, iSetter )
 	end
 	local tGraphic = nil;
 	if not tHiddenSetters[ iSetter ] then
-		tGraphic = BuildGraphic( iX1, iY1, iX2, iY2, iSetter, 1 );
+		tGraphic = BuildGraphic( iX1, iY1, iX2, iY2, iSetter, ARROW_ALPHA );
 	end
 	tArrows[ sKey ] = { X1 = iX1, Y1 = iY1, X2 = iX2, Y2 = iY2, Setter = iSetter, Graphic = tGraphic };
 	RefreshPanel();
@@ -494,7 +502,7 @@ local function SetSetterHidden( iSetter, bHidden )
 				ReleaseGraphic( tArrow.Graphic );
 				tArrow.Graphic = nil;
 			elseif tArrow.Graphic == nil then
-				tArrow.Graphic = BuildGraphic( tArrow.X1, tArrow.Y1, tArrow.X2, tArrow.Y2, iSetter, 1 );
+				tArrow.Graphic = BuildGraphic( tArrow.X1, tArrow.Y1, tArrow.X2, tArrow.Y2, iSetter, ARROW_ALPHA );
 			end
 		end
 	end
@@ -762,6 +770,21 @@ Events.SerialEventExitCityScreen.Add( function() HighlightAllMarks( true ); end 
 -- Holding the key repeats KeyDown; only the first one starts the drag. If a KeyUp is ever missed (focus lost while
 -- G was held), the next press only ends the old drag, and the press after that works normally.
 local function InputHandler( uiMsg, wParam, lParam )
+	-- The Player Indicators Panel key, with exactly its modifiers; checked first, so with the defaults Shift+G is
+	-- this and plain G the marks
+	if iPanelKey ~= nil and wParam == iPanelKey then
+		if uiMsg == KeyEvents.KeyUp or uiMsg == WM_SYSKEYUP then
+			bPanelKeyHeld = false;
+		elseif ( uiMsg == KeyEvents.KeyDown or uiMsg == WM_SYSKEYDOWN ) and ( UIManager:GetControl() == true ) == bPanelCtrl
+			and ( UIManager:GetAlt() == true ) == bPanelAlt and ( UIManager:GetShift() == true ) == bPanelShift then
+			if not bPanelKeyHeld then
+				bPanelKeyHeld = true;
+				g_PanelUserData.SetValue( "bEnabledSettlePlanPanel", bPanelEnabled and 0 or 1 );
+				LuaEvents.SnowveSettlePlanPanelToggled( not bPanelEnabled );	-- this file and the map options checkbox
+			end
+			return true;
+		end
+	end
 	if iMarkKey == nil or wParam ~= iMarkKey then
 		return false;
 	end
@@ -809,6 +832,12 @@ end
 -- The Player Indicator key from the Snowve hotkey screen: sent when that context loads, when the player rebinds it,
 -- and in answer to LuaEvents.SnowveHotkeysRequestCustom (sent at the end of this file, for when this context loads last)
 LuaEvents.SnowveCustomHotkeyChanged.Add( function( sType, iKey, bCtrl, bAlt, bShift, sText )
+	if sType == "SNOWVE_PLAYER_INDICATOR_PANEL" then
+		iPanelKey = iKey;
+		bPanelCtrl, bPanelAlt, bPanelShift = bCtrl == true, bAlt == true, bShift == true;
+		bPanelKeyHeld = false;
+		return;
+	end
 	if sType ~= "SNOWVE_PLAYER_INDICATOR" then
 		return;
 	end

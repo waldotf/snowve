@@ -25,6 +25,7 @@
 --   SNOWVE_PLAYER_INDICATOR   city spot marks and arrows (UI/SnowveSettlePlans.lua), G by default
 --   SNOWVE_DISMISS_ALL        dismiss all notifications (UI/SnowveDismissAll.lua), Shift+D by default
 --   SNOWVE_UNIT_LIST          open or close the unit list (UI/SnowveUnitListKey.lua), Shift+F3 by default
+--   SNOWVE_PLAYER_INDICATOR_PANEL  show or hide the Player Indicators panel (UI/SnowveSettlePlans.lua), Shift+G by default
 --
 -- Clash warning: confirming a key, or resetting an action to its default, when another action already has that key
 -- (with the same modifiers) opens ClashPopup, which names the others and asks before binding (FindClashes).
@@ -61,6 +62,8 @@ local g_CustomActions = {
 		HotKey = "KB_D", CtrlDown = false, AltDown = false, ShiftDown = true },
 	[2] = { ID = 2, Type = "SNOWVE_UNIT_LIST", Description = "TXT_KEY_SNOWVE_HOTKEYS_UNIT_LIST", Help = "TXT_KEY_SNOWVE_HOTKEYS_UNIT_LIST_HELP",
 		HotKey = "KB_F3", CtrlDown = false, AltDown = false, ShiftDown = true },
+	[3] = { ID = 3, Type = "SNOWVE_PLAYER_INDICATOR_PANEL", Description = "TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_PANEL", Help = "TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_PANEL_HELP",
+		HotKey = "KB_G", CtrlDown = false, AltDown = false, ShiftDown = true, IconTexture = "SnowvePanelIcons.dds" },
 };
 
 local function CategoryName( cat )

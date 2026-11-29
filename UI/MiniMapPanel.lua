@@ -710,6 +710,10 @@ Controls.ShowSettlePlanPanel:RegisterCheckHandler( function( bIsChecked )
 	g_StreamerUserData.SetValue( "bEnabledSettlePlanPanel", bIsChecked and 1 or 0 );
 	LuaEvents.SnowveSettlePlanPanelToggled( bIsChecked );
 end );
+-- The Player Indicators Panel key (Shift+G, UI/SnowveSettlePlans.lua) flips it too: the checkbox follows
+LuaEvents.SnowveSettlePlanPanelToggled.Add( function( bEnabled )
+	Controls.ShowSettlePlanPanel:SetCheck( bEnabled );
+end );
 
 -- Chump Check checkbox: UI/SnowveChumpCheck asks before founding a city on a tile with none of the team's city spot
 -- marks. Same per-machine user data; off unless ticked.
