@@ -113618,7 +113618,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPTIVE_MARKET_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Captive Markets[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] and +1 [ICON_PRODUCTION] from Mints, Breweries, Grocers, Censer Makers, Textile Mills, Circuses, Stone Works, and Lighthouses.
+				[COLOR_POSITIVE_TEXT]Captive Markets[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] and +1 [ICON_PRODUCTION] from Mints, Gemcutters, Breweries, Grocers, Censer Makers, Textile Mills, Circuses, Stone Works, and Lighthouses.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CAPTIVE_MARKET_TEXT"> 
