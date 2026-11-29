@@ -10659,8 +10659,9 @@ end
 -- over the limit or not, so a capital's second luxury is never someone else's
 -- regional (ShapeCapitalLuxuries fills the gap from non-regionals); one with no
 -- legal tile near its owner is removed. Then, if still over: non-regional
--- luxuries, and only if still over, the player's own regionals beyond the 3
--- that belong here. A regional stays within CAPITAL_REGIONAL_RADIUS of its
+-- luxuries but the nearest (the capital's secondary), then the player's own
+-- regionals beyond the 3 that belong here, then beyond 1, so every capital
+-- keeps its pair (EnsureCapitalLuxuryPair). A regional stays within CAPITAL_REGIONAL_RADIUS of its
 -- owner's capital, so its region keeps its count.
 local CAPITAL_LUX_MAX = 4;
 local CAPITAL_LUX_SHORT_CHANCE = 15;
@@ -10819,9 +10820,12 @@ function CapCapitalLuxuries(asp)
 		end
 		if excess > 0 then
 			local queue = {};
-			for _, plot in ipairs(farthestFirst(others)) do table.insert(queue, plot); end
+			-- The last of farthestFirst is the nearest: it stays as the secondary.
+			others = farthestFirst(others);
+			for i = 1, #others - 1 do table.insert(queue, others[i]); end
 			own = farthestFirst(own);
 			for i = 1, #own - CAPITAL_REGIONAL_IN_RING do table.insert(queue, own[i]); end
+			for i = math.max(1, #own - CAPITAL_REGIONAL_IN_RING + 1), #own - 1 do table.insert(queue, own[i]); end
 			for _, plot in ipairs(queue) do
 				if excess > 0 and moveOut(plot, false) then
 					excess = excess - 1;
@@ -10920,8 +10924,23 @@ function ShapeCapitalLuxuries(asp)
 			end
 			return n
 		end
+		local function countSecondary()
+			local n = 0;
+			for _, plot in ipairs(luxuriesIn(sx, sy, 1, CAPITAL_RADIUS)) do
+				local res = plot:GetResourceType(-1);
+				if res ~= cap.lux and ownerOf[res] == nil then
+					n = n + 1;
+				end
+			end
+			return n
+		end
 		for _, source in ipairs(nearestFirst(ownOutside)) do
-			if countOwn() < CAPITAL_REGIONAL_IN_RING and #luxuriesIn(sx, sy, 1, CAPITAL_RADIUS) < want then
+			-- One place stays free for a secondary while the capital has none.
+			local room = want;
+			if countSecondary() == 0 then
+				room = want - 1;
+			end
+			if countOwn() < CAPITAL_REGIONAL_IN_RING and #luxuriesIn(sx, sy, 1, CAPITAL_RADIUS) < room then
 				fillFrom(source);
 			end
 		end
@@ -10939,6 +10958,189 @@ function ShapeCapitalLuxuries(asp)
 		table.insert(summary, #luxuriesIn(sx, sy, 1, CAPITAL_RADIUS) .. "(" .. #luxuriesIn(sx, sy, 1, 2) .. ")");
 	end
 	local line = "Capital luxuries: filled " .. nFilled .. " moved inward " .. nInward .. "; total(within 2): " .. table.concat(summary, " ");
+	print(line);
+	WeeveeDbgPersist(line);
+	EnsureCapitalLuxuryPair(asp, "shape");
+end
+------------------------------------------------------------------------------
+-- Every capital gets at least 2 luxuries within CAPITAL_RADIUS: a copy of its
+-- own regional and a secondary (a luxury that is no player's regional). Run at
+-- the end of ShapeCapitalLuxuries and again after the late passes that strip
+-- luxuries. For each one missing, in order: the nearest copy from elsewhere on
+-- the west side is moved in (the regional from within REGIONAL_LOCAL_R first,
+-- then from anywhere; nothing is taken from another capital), onto a free or
+-- bonus-resource tile in ring 1-2, else ring 3. With no free tile, a capital
+-- holding 2 or more of its regional moves the farthest out (near its owner, as
+-- CapCapitalLuxuries does) and tries again. Only if nothing can be moved is a
+-- new copy placed: the regional, or a non-regional luxury already on the map.
+function EnsureCapitalLuxuryPair(asp, stage)
+	if asp == nil or asp.region_luxury_assignment == nil or asp.player_ID_list == nil then
+		return
+	end
+	local iW, iH = Map.GetGridSize();
+	local mirrored = (DEF_MIRRORED == 1);
+	local allCapitals, westCapitals, ownerOf = GatherCapitals(asp);
+	local nMoved, nPlaced, nMadeRoom, nMissing = 0, 0, 0, 0;
+	-- Non-regional luxury types on the map, for a new secondary.
+	local secondaryTypes, seenType = {}, {};
+	for y = 0, iH - 1 do
+		for x = 0, iW - 1 do
+			local res = Map.GetPlot(x, y):GetResourceType(-1);
+			if IsWeeveeLuxuryID(res) and ownerOf[res] == nil and seenType[res] == nil then
+				seenType[res] = true;
+				table.insert(secondaryTypes, res);
+			end
+		end
+	end
+	for _, cap in ipairs(westCapitals) do
+		local sx, sy = cap.plot:GetX(), cap.plot:GetY();
+		local function inCapital(x, y)
+			return Map.PlotDistance(sx, sy, x, y) <= CAPITAL_RADIUS;
+		end
+		-- Tiles of the capital (not the city tile), nearest rings first.
+		local function capitalTiles(minD, maxD)
+			local tiles = {};
+			for y = sy - maxD, sy + maxD do
+				for x = sx - maxD, sx + maxD do
+					local d = Map.PlotDistance(sx, sy, x, y);
+					local plot = Map.GetPlot(x, y);
+					if plot ~= nil and d >= minD and d <= maxD and MirrorOwnsPlot(x, y, mirrored, iW) then
+						table.insert(tiles, plot);
+					end
+				end
+			end
+			return GetShuffledCopyOfTable(tiles);
+		end
+		local function targets()
+			local list = {};
+			for _, plot in ipairs(capitalTiles(1, 2)) do
+				if plot:IsMountain() == false and PlotHasNaturalWonder(plot) == false then
+					table.insert(list, plot);
+				end
+			end
+			for _, plot in ipairs(capitalTiles(3, CAPITAL_RADIUS)) do
+				if plot:IsMountain() == false and PlotHasNaturalWonder(plot) == false then
+					table.insert(list, plot);
+				end
+			end
+			return list
+		end
+		local function count(isWanted)
+			local n = 0;
+			for _, plot in ipairs(capitalTiles(1, CAPITAL_RADIUS)) do
+				local res = plot:GetResourceType(-1);
+				if IsWeeveeLuxuryID(res) and isWanted(res) then
+					n = n + 1;
+				end
+			end
+			return n
+		end
+		local function isOwn(res)
+			return res == cap.lux;
+		end
+		local function isSecondary(res)
+			return res ~= cap.lux and ownerOf[res] == nil;
+		end
+		-- Luxuries of the wanted kind outside every capital, nearest first.
+		local function sources(isWanted, maxD)
+			local list = {};
+			for y = 0, iH - 1 do
+				for x = 0, iW - 1 do
+					local plot = Map.GetPlot(x, y);
+					local res = plot:GetResourceType(-1);
+					if IsWeeveeLuxuryID(res) and isWanted(res) and MirrorOwnsPlot(x, y, mirrored, iW)
+						and InAnyCapital(allCapitals, x, y) == false
+						and (maxD == nil or Map.PlotDistance(sx, sy, x, y) <= maxD) then
+						table.insert(list, plot);
+					end
+				end
+			end
+			table.sort(list, function(a, b)
+				return Map.PlotDistance(sx, sy, a:GetX(), a:GetY()) < Map.PlotDistance(sx, sy, b:GetX(), b:GetY());
+			end);
+			return list
+		end
+		local function moveIn(isWanted, maxD)
+			for _, source in ipairs(sources(isWanted, maxD)) do
+				if TryMoveLuxury(source, targets(), false) then
+					nMoved = nMoved + 1;
+					return true
+				end
+			end
+			return false
+		end
+		local function placeNew(res)
+			for _, target in ipairs(targets()) do
+				local old, oldAmt = target:GetResourceType(-1), target:GetNumResource();
+				local info = old ~= -1 and GameInfo.Resources[old] or nil;
+				if old == -1 or (info ~= nil and info.ResourceClassType == "RESOURCECLASS_BONUS") then
+					target:SetResourceType(-1);
+					if LuxuryLegalAt(target, res) then
+						target:SetResourceType(res, 1);
+						nPlaced = nPlaced + 1;
+						print("Capital luxury pair: placed new", res, "at", target:GetX(), target:GetY());
+						return true
+					end
+					if old ~= -1 then
+						target:SetResourceType(old, oldAmt);
+					end
+				end
+			end
+			return false
+		end
+		-- With no free tile, the farthest of 2 or more copies of the regional
+		-- goes to a tile near its owner outside every capital.
+		local function makeRoom()
+			if count(isOwn) < 2 then
+				return false
+			end
+			local own = {};
+			for _, plot in ipairs(capitalTiles(1, CAPITAL_RADIUS)) do
+				if plot:GetResourceType(-1) == cap.lux then
+					table.insert(own, plot);
+				end
+			end
+			table.sort(own, function(a, b)
+				return Map.PlotDistance(sx, sy, a:GetX(), a:GetY()) > Map.PlotDistance(sx, sy, b:GetX(), b:GetY());
+			end);
+			local function banned(x, y)
+				return InAnyCapital(allCapitals, x, y)
+					or MirrorOwnsPlot(x, y, mirrored, iW) == false
+					or IsRiverBarrierColumn(x, y)
+					or Map.PlotDistance(x, y, sx, sy) > CAPITAL_REGIONAL_RADIUS;
+			end
+			if TryRelocateLuxury(own[1], banned, CAPITAL_RADIUS * 2 + 2) then
+				nMadeRoom = nMadeRoom + 1;
+				return true
+			end
+			return false
+		end
+		if cap.lux ~= nil and count(isOwn) == 0 then
+			if moveIn(isOwn, REGIONAL_LOCAL_R) == false and moveIn(isOwn, nil) == false
+				and placeNew(cap.lux) == false then
+				nMissing = nMissing + 1;
+				print("Capital luxury pair: no regional for capital at", sx, sy);
+			end
+		end
+		if count(isSecondary) == 0 then
+			local function trySecondary()
+				if moveIn(isSecondary, nil) then
+					return true
+				end
+				for _, res in ipairs(GetShuffledCopyOfTable(secondaryTypes)) do
+					if placeNew(res) then
+						return true
+					end
+				end
+				return false
+			end
+			if trySecondary() == false and (makeRoom() == false or trySecondary() == false) then
+				nMissing = nMissing + 1;
+				print("Capital luxury pair: no secondary for capital at", sx, sy);
+			end
+		end
+	end
+	local line = "Capital luxury pair (" .. tostring(stage) .. "): moved in " .. nMoved .. ", placed new " .. nPlaced .. ", regionals moved out for room " .. nMadeRoom .. ", still missing " .. nMissing;
 	print(line);
 	WeeveeDbgPersist(line);
 end
@@ -23063,6 +23265,8 @@ function StartPlotSystem()
 	-- first sweep and can still edit plots.
 	WeeveeDbgCall("StripIllegalWaterResources-final", StripIllegalWaterResources);
 	WeeveeDbgCall("StripStandardSnowForests", StripStandardSnowForests);
+	-- After the last pass that strips luxuries: put back any capital's pair.
+	WeeveeDbgCall("EnsureCapitalLuxuryPair-final", function() EnsureCapitalLuxuryPair(start_plot_database, "final") end);
 	WeeveeDbgCall("LogOasisLoneLuxuries", LogOasisLoneLuxuries);
 	WeeveeDbgCall("CheckCapitalDesert", CheckCapitalDesert);
 	WeeveeDbgCall("LogMountainRoll", LogMountainRoll);

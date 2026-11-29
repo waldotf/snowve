@@ -73,6 +73,11 @@ chosen number. On Default they change nothing, and the target rolls always run,
 so the map's other random choices don't depend on them. Hoi also never leaves
 another player's regional luxury in a capital (`CapCapitalLuxuries`): it moves
 toward its owner, and the capital's second luxury is filled from non-regionals.
+Every capital ends with at least 2 luxuries within 3 tiles, its regional and a
+secondary that is no player's regional (`EnsureCapitalLuxuryPair`, after
+`ShapeCapitalLuxuries` and again after the late strip passes): a missing one is
+moved in from the nearest copy outside the capitals, a new copy is placed only
+when none can move, and the cap and fill passes keep a place for both.
 
 Hoi's Back Coast option (`OPT_BACK_COAST`: Random by default, Edge, Bridgey;
 Random is half and half, rolled once per map) has a second layout, Bridgey
