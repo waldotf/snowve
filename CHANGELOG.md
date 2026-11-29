@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Religion
+
+- Defender's Fervor: +1 Food, +1 Production and +1 Gold in cities following this religion, +1 Happiness from Walls (was +1 Production, +1 Culture and +1 Happiness from Walls, +2 Production from Castles).
+
 ## 8.5.3-B4.3
 
 ### Wonders

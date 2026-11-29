@@ -71,6 +71,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **World Church**: +1 Culture and +1 Gold per 3 followers in foreign cities.
 - **Kotel**: +6 Happiness.
 - **Hawk's Spirit**: Aqueducts +3 Gold, +3 Food.
+- **Defender's Fervor**: +1 Food, +1 Production and +1 Gold in cities following this religion, +1 Happiness from Walls.
 - **Divine Inspiration**: +2 Faith and +1 Culture from National and World Wonders.
 - **Indulgences**: +1 Production, Culture, Faith, Gold, Science and Food in cities following this religion.
 - **The Covenant**: +3 Faith, +1 Culture and +1 Gold from Luxury resources.
