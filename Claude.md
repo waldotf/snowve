@@ -955,7 +955,10 @@ saved by name, and the DLL fills an ID gap with a NULL info).
   Lua's `GetPlayerColor(s)` and `PreGame.GetCivilizationColor` all read it. Rules must use
   `CvPreGame::savedPlayerColor` (`addPlayer` and `InitPlayers` do), or clients that differ would decide differently.
 - Who gets which color is shuffled from `CvPreGame::syncRandomSeed()` (the old option's shuffle), so everyone with it on
-  sees the same colors. Civs past the sixth keep theirs unless one of the six now shows it.
+  sees the same colors. The six are the first six major civs by ID with `isEverAlive` (saved game state), not
+  by slot status: slots change between loads (a player who left or hasn't joined has an open or closed slot, a hot
+  join takes it), which used to shift every later civ to another color after a reload. Civs past the sixth keep
+  theirs unless one of the six now shows it.
 - `UI/SnowveCivColors` is the first context in `UI/InGame.xml`: EUI's contexts read every civ's colors once when they load
   (`EUI.ResetCache`), so the colors must be set before them. On a change it fires `Events.AfterModsActivate` (makes
   every EUI context rebuild its cache; nothing else listens to it in game), `SerialEventCityInfoDirty` (banners) and
