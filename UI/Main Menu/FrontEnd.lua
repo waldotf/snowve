@@ -47,6 +47,14 @@ include( "SkirmMapSync" );	-- Malros: MalrosRescanMapsIfStale
 
 function ShowHideHandler( bIsHide, bIsInit )
 
+		-- Malros: the background goes on before the reload below. Back from a game
+		-- ActivateDLC reloads all DLC (about 10 s), and the screen showed a checkered
+		-- placeholder for the whole reload while the images had no texture yet.
+		if( not bIsHide ) then
+			Controls.AtlasLogo:SetTexture(tValidBGs[iCurrentBG])
+			Controls.AtlasLogo2:SetTexture(tValidBGs[iCurrentBG])
+		end
+
 		-- Malros: the reload that lists the mod's maps when they changed
 		-- (MalrosRescanMapsIfStale, SkirmMapSync.lua) runs here, before the license
 		-- screen, rather than when the main menu opens after it (as in Snowve). The
@@ -71,9 +79,6 @@ function ShowHideHandler( bIsHide, bIsInit )
 ---------- Temudjin END
 
     if not bIsHide then
-        Controls.AtlasLogo:SetTexture(tValidBGs[iCurrentBG])
-        Controls.AtlasLogo2:SetTexture(tValidBGs[iCurrentBG])
-
         UIManager:QueuePopup( Controls.MainMenu, PopupPriority.MainMenu );
         UIManager:SetUICursor( 0 );
     else

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- Leaving a game no longer shows a checkered background while the main menu loads.
+
 ## 8.5.3-B4.3
 
 ### Wonders
