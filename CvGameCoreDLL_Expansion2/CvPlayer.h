@@ -395,7 +395,8 @@ public:
 	int GetActionResetCount() const;	// Reset Turn uses this game (REPLAYDATASET_ACTIONRESETS)
 	int GetUnitsDamageHealed() const;
 	void ChangeUnitsDamageHealed(int iChange);
-	// Fighting Ability replay graph (ported from skirm): kills, damage and healing weighted by CvUnit::GetFightingValue
+	// Fighting Ability replay graph: a running score of conquests, Spoils of War techs, kills, damage and healing,
+	// weighted by CvUnit::GetFightingValue (see the comment above ChangeFightingKillValue)
 	void ChangeFightingKillValue(int iChange);
 	void ChangeFightingLossValue(int iChange);
 	void ChangeFightingDamageDealt(int iChange);
@@ -403,7 +404,7 @@ public:
 	void ChangeFightingHealed(int iChange);
 	void RecordFightingCityDamage(const CvCity* pCity, int iDamage, PlayerTypes eAttacker);
 	int GetFightingUnitValue(PlayerTypes eOther) const;
-	void RecordFightingCityCapture(const CvCity* pCity, int iUnitsTimes1000);
+	void RecordFightingCityCapture(const CvCity* pCity, long long iValue, bool bConquerorScores);
 	int GetFightingAbility() const;
 	// Nuke replay graphs: HP this player's nukes took off other players' units and cities, and the military units they killed
 	int GetNukeDamageDealt() const;

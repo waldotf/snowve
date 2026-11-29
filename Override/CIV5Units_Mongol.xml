@@ -121329,7 +121329,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Team Totals</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SNOWVE_REPLAY_TEAM_TOTALS_TT">
-			<Text>One line per team: the sum of its players' values each turn. Fighting Ability is their average; Techs Known and Revealed Tiles are the team's own count. The religion comparison compares the teams' summed yields.</Text>
+			<Text>One line per team: the sum of its players' values each turn. Techs Known and Revealed Tiles are the team's own count. The religion comparison compares the teams' summed yields.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUKEDAMAGEDEALT">
 			<Text>

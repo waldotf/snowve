@@ -1799,7 +1799,6 @@ end
 g_bTeamTotals = false;
 local TEAM_TOTAL_SCORE = "TEAMTOTAL_SCORE";	-- computed values are stored in Scores under this key
 local g_TeamTotalCombine = {
-	REPLAYDATASET_FIGHTINGABILITY = "average",	-- a ratio score (CvPlayer::GetFightingAbility), not an amount
 	REPLAYDATASET_NUMREVEALEDTILES = "max",		-- tiles revealed to the team: every member records the same count
 	-- the team's techs, recorded at each member's turn: the max is the latest (it used to be the last member's line)
 	REPLAYDATASET_TECHSKNOWN = "max",
