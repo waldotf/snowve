@@ -1,5 +1,5 @@
 g_PatchNotes = {
- ID = "8.5.3-B4.3", ModVersion = "Malros Mod 8.5.3-B4.3",
+ ID = "8.5.3-B4.4", ModVersion = "Malros Mod 8.5.3-B4.4",
  Subtitle = "Exchange and Defender's Fervor balance, Colonialism and main menu fixes",
  Sections = {
   { Header = "Policies and religion", Entries = {
