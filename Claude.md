@@ -483,15 +483,16 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   still hides such lines: `UI/DiploCorner.lua` is a copy of the BNW file (EUI ships only `DiploCorner.xml` and
   uses the BNW Lua) whose `OnChat` returns early for lines containing `{SKP`. If EUI or BNW ever change
   `DiploCorner.lua`, re-copy it and redo that one edit.
-- Limits: 40 marks and 4 arrows per player, arrows at most 6 tiles, checked by the UI before sending and again by
+- Limits: 40 marks and 4 arrows per player, arrows at most 10 tiles, checked by the UI before sending and again by
   the DLL (`SETTLE_PLAN_MAX_*` in `CvGame.cpp`, kept equal to the Lua's).
 - Arrows: hold G, drag, release on another tile. Built from dots in world space (`GetArrowDots`): a shaft every
   1/5 hex (`ARROW_DOTS_PER_HEX`) and a triangle head filled with denser dots, so the head lines up with the shaft under the tilted
   camera (a rotated head texture would not: the UI cannot rotate images and the screen angle is not the world
   angle). Each dot is a dark disc (`ArrowShadowStore`) under a player-colored one (`ArrowFillStore`), both
   inside `MarkStore` so they hide with it and draw under the mark icons. Texture `UI/Art/SnowveArrowDot.dds`
-  (64x32, DC45-style header). About 35 dots (70 anchors) for a 4-hex arrow, pooled and reused; 4 arrows per
-  player, at most 6 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; the DLL drops longer ones). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
+  (64x32, DC45-style header; discs of radius 5.6 and 8 px in 20x20 cells, redrawn 20% smaller from 7 and 10). Drawn
+  arrows at alpha 0.7 (`ARROW_ALPHA`), the preview at 0.45. About 35 dots (70 anchors) for a 4-hex arrow, pooled and reused; 4 arrows per
+  player, at most 10 tiles long (`MAX_ARROW_TILES`, `Map.PlotDistance`; the DLL drops longer ones). A tap (release on the press tile) on an arrow end clears the arrows ending there and that tile's mark;
   elsewhere it steps the mark cycle.
 - Player Indicators panel: top left (`SpotPanel` in `SnowveSettlePlans.xml`), a header row (title, then
   column icons from `UI/Art/SnowvePanelIcons.dds`, 256x32: city spot at 0,0, arrow at 32,0, eye at 64,0, X at 96,0,
@@ -506,8 +507,10 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   destroyed, because Clear rebuilds the panel from inside its own click callback. Toggled by the "Player
   Indicators panel" checkbox in the map options panel (`UI/MiniMapPanel.*`, `LuaEvents.SnowveSettlePlanPanelToggled`;
   a sixth button in the minimap column stuck out above the minimap with the turn timer on), saved as
-  `bEnabledSettlePlanPanel` in the `SnowveData` user data, on unless switched off. Hidden with no marks and
-  in the city screen.
+  `bEnabledSettlePlanPanel` in the `SnowveData` user data, on unless switched off. Shift+G flips the same setting
+  ("Player Indicators Panel", `SNOWVE_PLAYER_INDICATOR_PANEL` in the hotkey manager's Snowve category; handled in
+  `SnowveSettlePlans`' input handler before the Player Indicator key, once per press), and the checkbox follows the
+  event. Hidden with no marks and in the city screen.
 - Highlights: two styles in `UI/Highlights.xml`: `SnowveSettlePlan` (HexContour, width .35, gold
   231,213,0 = COLOR_YIELD_GOLD) and `SnowveSettlePlanFill` (FilledHex, white at alpha 26 = ~10%). That file is
   a copy of EUI's `Core/Highlights.xml` (from `UI_bc1_xits`, a superset of the base game's) plus those styles;
@@ -532,9 +535,11 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
   after `ResourceIconManager`, so marks draw over yield/resource icons and under unit flags, city banners,
   panels, chat and popups, and hide with the world view (e.g. diplomacy leader screens). `LoadNewContext` from
   `InGame.lua` would make it the last child of InGame, drawn over every panel. Draw order is child order.
-  The Player Indicators panel can't stay at that layer (WorldView's panels drew over it), so `MovePanelUp`
-  `ChangeParent`s `SpotPanel` into the `SnowvePanels` container that `UI/InGame.xml` declares right after
-  WorldView: over the HUD panels, under popups and the top bar. The container is declared after this context,
+  The Player Indicators panel can't stay at that layer (unit flags and city banners drew over it), so `MovePanelUp`
+  `ChangeParent`s `SpotPanel` into the `SnowvePanels` container that `UI/InGame.xml` declares right before
+  WorldView: over flags and banners, under WorldView's panels (unit list, research, great people and the other info
+  corner lists, chat), popups and the top bar. It used to be right after WorldView, over those panels; players asked
+  for it under them. The container is declared after this context,
   so the lookup runs on first use (RefreshPanel, SequenceGameInitComplete), not while the file loads.
 
 ## Chump Check (UI/SnowveChumpCheck.*, CvGame::handleAction)
@@ -960,12 +965,25 @@ saved by name, and the DLL fills an ID gap with a NULL info).
   Lua's `GetPlayerColor(s)` and `PreGame.GetCivilizationColor` all read it. Rules must use
   `CvPreGame::savedPlayerColor` (`addPlayer` and `InitPlayers` do), or clients that differ would decide differently.
 - Who gets which color is shuffled from `CvPreGame::syncRandomSeed()` (the old option's shuffle), so everyone with it on
-  sees the same colors. Civs past the sixth keep theirs unless one of the six now shows it.
+  sees the same colors. The six are the first six major civs by ID with `isEverAlive` (saved game state), not
+  by slot status: slots change between loads (a player who left or hasn't joined has an open or closed slot, a hot
+  join takes it), which used to shift every later civ to another color after a reload. Civs past the sixth keep
+  theirs unless one of the six now shows it.
 - `UI/SnowveCivColors` is the first context in `UI/InGame.xml`: EUI's contexts read every civ's colors once when they load
   (`EUI.ResetCache`), so the colors must be set before them. On a change it fires `Events.AfterModsActivate` (makes
   every EUI context rebuild its cache; nothing else listens to it in game), `SerialEventCityInfoDirty` (banners) and
   `LuaEvents.SnowveCivColorsChanged` (unit flags), and the DLL calls `UpdateAllCountryBorders`. Cleared in
   `CvGame::uninit` and `CvPreGame::resetGame`, so the front end shows saved colors.
+
+## Respond to Deal(s): a map option on the end turn button (UI/ActionInfoPanel.lua)
+
+`UI/ActionInfoPanel.lua` is a copy of the base game's (EUI ships none; pairs with the base `.xml`) with one addition,
+ported from the ffa branch: with the map options checkbox on (`bEnabledRespondToDeals` in `SnowveData`, off unless
+ticked; `LuaEvents.SnowveRespondToDealsToggled`), while another human's proposed deal to us is waiting
+(`UI.ProposedDealExists`), the button that would say Next Turn, or Please Wait after ending the turn, says Respond to
+Deal(s) and a click opens the deal (`Events.OpenPlayerDealScreenEvent`) instead of ending the turn or taking it back.
+Each sender is offered once per turn (forgotten when their deal goes away, so a new one is offered); a 0.25 s poll
+redraws the button, since no event reports a proposal arriving. UI only. ffa's League vote prompt is not ported.
 
 ## Staging room Ready guard (UI/SnowveReadyGuard.lua)
 

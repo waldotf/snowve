@@ -174,6 +174,27 @@
 			[COLOR_POSITIVE_TEXT]High Contrast Civ Colors[ENDCOLOR][NEWLINE]Show the first six civs in England's, Russia's, Greece's, Jerusalem's, Arabia's and Babylon's colors. Everyone who turns it on sees the same colors.
 		</Text>
 	</Row>
+	<!-- Respond to Deal(s) (UI/ActionInfoPanel.lua, map option in UI/MiniMapPanel): this player's screen only. -->
+	<Row Tag="TXT_KEY_SNOWVE_RESPOND_TO_DEALS_OPTION">
+		<Text>
+			Respond to Deals Button
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RESPOND_TO_DEALS_OPTION_TT">
+		<Text>
+			[COLOR_POSITIVE_TEXT]Respond to Deals Button[ENDCOLOR][NEWLINE]While another player has proposed a deal to you, the Next Turn button says Respond to Deal(s) and opens the deal instead of ending the turn. Each deal is offered once per turn: after it opens, the button ends the turn again even if you leave the deal unanswered.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RESPOND_TO_DEALS">
+		<Text>
+			RESPOND TO DEAL(S)
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_RESPOND_TO_DEALS_TT">
+		<Text>
+			Another player has proposed a deal to you. Click to open it. Once every waiting deal has been opened, the button ends the turn again.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION">
 		<Text>
 			Movement Outlines
@@ -619,6 +640,16 @@
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_UNIT_LIST_HELP">
 		<Text>
 			Open or close the unit list.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_PANEL">
+		<Text>
+			Player Indicators Panel
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_PLAYER_INDICATOR_PANEL_HELP">
+		<Text>
+			Show or hide the Player Indicators panel (the same as its checkbox in map options).
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_DIPLOMACY"> 
@@ -12798,7 +12829,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.3.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -15218,7 +15249,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH"> 
 			<Text>
-				+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood.
+				+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood and Rubber.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATHS_SHORT"> 
@@ -15228,7 +15259,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATHS"> 
 			<Text>
-				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Lumbermills. +1 [ICON_CULTURE] from Hardwood.
+				+1 [ICON_FOOD] Food and +2 [ICON_PEACE] Faith from Lumbermills. +1 [ICON_CULTURE] Culture from Hardwood and Rubber.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_SACRED_PATH_NWS"> 
@@ -67630,7 +67661,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.3.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -102330,7 +102361,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.3.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.2[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -121303,7 +121334,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Team Totals</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SNOWVE_REPLAY_TEAM_TOTALS_TT">
-			<Text>One line per team: the sum of its players' values each turn. Fighting Ability is their average; Techs Known and Revealed Tiles are the team's own count. The religion comparison compares the teams' summed yields.</Text>
+			<Text>One line per team: the sum of its players' values each turn. Techs Known and Revealed Tiles are the team's own count. The religion comparison compares the teams' summed yields.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_NUKEDAMAGEDEALT">
 			<Text>
@@ -142024,7 +142055,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PENTAGON_HELP"> 
 			<Text>
-				[ICON_GOLD] Gold cost of upgrading military units reduced by 25%.
+				[ICON_GOLD] Gold cost of upgrading military units reduced by 20%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_PENTAGON_QUOTE"> 
@@ -143897,7 +143928,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_SACRED_PATH" />
 		<Row Tag="TXT_KEY_BELIEF_SACRED_PATH">
-			<Text>+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood.</Text>
+			<Text>+1 [ICON_CULTURE] Culture from Jungles and Forests tiles. +1 [ICON_CULTURE] Culture from Hardwood and Rubber.</Text>
 		</Row>
 		<Delete Tag="TXT_KEY_BELIEF_VISION_QUESTS" />
 		<Row Tag="TXT_KEY_BELIEF_VISION_QUESTS">

@@ -66,6 +66,8 @@
                 <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="1" ID="ShowTimerSpeedButton" String="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION" ToolTip="TXT_KEY_SNOWVE_TIMER_SPEED_OPTION_TT" />
                 <!-- High Contrast Civ Colors: this player's view only (UI/SnowveCivColors, CvGame::SetHighContrastCivColors). Off unless ticked. It used to be a lobby game option for everyone. -->
                 <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="HighContrastCivColors" String="TXT_KEY_SNOWVE_HIGH_CONTRAST_OPTION" ToolTip="TXT_KEY_SNOWVE_HIGH_CONTRAST_OPTION_TT" />
+                <!-- Respond to Deal(s): the end turn button opens other humans' proposed deals first (UI/ActionInfoPanel). Off unless ticked. -->
+                <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="RespondToDeals" String="TXT_KEY_SNOWVE_RESPOND_TO_DEALS_OPTION" ToolTip="TXT_KEY_SNOWVE_RESPOND_TO_DEALS_OPTION_TT" />
                 <!-- Movement Outlines: unit flag rims (UI/UnitFlagManager); hidden when EUI has its own option. -->
                 <CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="ShowUnitFlagRims" String="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION" ToolTip="TXT_KEY_SNOWVE_UNIT_FLAG_RIMS_OPTION_TT" />
                 <!-- Shows/hides RightCurtainBlock, the invisible strip down the right edge that eats clicks missing a notification. Off unless ticked. -->

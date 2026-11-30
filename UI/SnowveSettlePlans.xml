@@ -48,7 +48,8 @@
 	     Icons: UI/Art/SnowvePanelIcons.dds (256x32), city spot at 0,0, arrow at 32,0, eye at 64,0, X at 96,0 and
 	     city spot marked for a player (the city spot hex with a person) at 128,0, 24x24 each; the eye and X are drawn white with a dark outline so Lua can tint them (eye white: shown, grey: hidden;
 	     X white: something to clear, grey: nothing to clear). SpotPanel is moved at run
-	     time into InGame.xml's SnowvePanels container (MovePanelUp), so it draws over WorldView's panels.
+	     time into InGame.xml's SnowvePanels container (MovePanelUp), so it draws over unit flags and city banners
+	     and under WorldView's panels (unit list, research, great people lists).
 	     Color="White,200": the background lets the map through a little, like the base game's tooltip grids; Color
 	     tints only the grid's own texture, so the text and icons stay opaque. -->
 	<Instance Name="SpotRowInstance" >

@@ -13992,6 +13992,11 @@
 			<BuildingType>BUILDING_PENTAGON</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PENTAGON</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>10</Yield>
 		</Row>
 		<!--
 		<Row>
@@ -27786,7 +27791,7 @@
 			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
 			<GreatPersonExpendGold>0</GreatPersonExpendGold>
 			<GoldenAgeModifier>0</GoldenAgeModifier>
-			<UnitUpgradeCostMod>-25</UnitUpgradeCostMod>
+			<UnitUpgradeCostMod>-20</UnitUpgradeCostMod>
 			<Experience>0</Experience>
 			<GlobalExperience>0</GlobalExperience>
 			<FoodKept>0</FoodKept>

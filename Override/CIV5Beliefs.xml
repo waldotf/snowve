@@ -4065,8 +4065,20 @@
 			<Yield>1</Yield>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_SACRED_PATH</BeliefType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_SACRED_PATHS</BeliefType>
 			<ResourceType>RESOURCE_HARDWOOD</ResourceType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SACRED_PATHS</BeliefType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>

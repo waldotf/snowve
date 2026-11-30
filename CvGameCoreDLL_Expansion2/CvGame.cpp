@@ -89,7 +89,7 @@ static const int SETTLE_PLAN_PLOT_SPAN = 16384;		// plots per map at most (a Hug
 // The same limits as SnowveSettlePlans.lua's MAX_OWN_MARKS, MAX_OWN_ARROWS, MAX_ARROW_TILES and CITY_CLEAR_DISTANCE
 static const int SETTLE_PLAN_MAX_MARKS = 40;
 static const int SETTLE_PLAN_MAX_ARROWS = 4;
-static const int SETTLE_PLAN_MAX_ARROW_TILES = 6;
+static const int SETTLE_PLAN_MAX_ARROW_TILES = 10;
 static const int SETTLE_PLAN_CITY_CLEAR_DISTANCE = 2;
 
 #ifdef SNOWVE_SENTRY_MONITORING
@@ -8244,9 +8244,9 @@ bool CvGame::IsTurnResetOption() const
 //	--------------------------------------------------------------------------------
 /// Snowve: high-contrast civ colors, a display setting each player turns on for themselves (map options panel;
 /// UI/SnowveCivColors.lua calls this when the game's UI loads and when the checkbox changes). The first six major
-/// civs by player ID (slot taken or AI; observers don't count) are shown in England's, Russia's, Greece's,
-/// Jerusalem's, Arabia's and Babylon's colors, in an order shuffled from the game's sync seed, so everyone who turns
-/// it on sees the same civ in the same color. Further civs keep their own colors, unless one of the six now shows it:
+/// civs by player ID (every civ the game started with, dead or alive; observers don't count) are shown in
+/// England's, Russia's, Greece's, Jerusalem's, Arabia's and Babylon's colors, in an order shuffled from the game's
+/// sync seed, so everyone who turns it on sees the same civ in the same color. Further civs keep their own colors, unless one of the six now shows it:
 /// then they get one no civ shows. Only CvPreGame's display colors change (CvPreGame::playerColor, which the engine,
 /// Lua's GetPlayerColor(s) and PreGame.GetCivilizationColor read): nothing is saved or sent, so this can differ
 /// between clients, and nothing in the rules may read playerColor (CvPreGame::savedPlayerColor is the game's own).
@@ -8254,13 +8254,20 @@ bool CvGame::IsTurnResetOption() const
 /// bRefresh redraws the borders and the minimap; the UI recolors flags and banners itself.
 static bool s_bHighContrastCivColors = false;
 
+/// A civ the game started with, dead or alive. Not the slot status: that changes between loads (a player who has
+/// left or hasn't joined yet has an open or closed slot, a hot join takes it again), and every civ after a changed
+/// slot would then get another color. isEverAlive is game state, saved and the same on every client.
+static bool IsHighContrastCivColorsPlayer(PlayerTypes ePlayer)
+{
+	return GET_PLAYER(ePlayer).isEverAlive();
+}
+
 static bool IsPlayerColorShownByOther(PlayerColorTypes eColor, PlayerTypes eExcept)
 {
 	for(int iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		const PlayerTypes eLoopPlayer = (PlayerTypes)iI;
-		const SlotStatus eStatus = CvPreGame::slotStatus(eLoopPlayer);
-		if(eLoopPlayer != eExcept && (eStatus == SS_TAKEN || eStatus == SS_COMPUTER) && CvPreGame::playerColor(eLoopPlayer) == eColor)
+		if(eLoopPlayer != eExcept && IsHighContrastCivColorsPlayer(eLoopPlayer) && CvPreGame::playerColor(eLoopPlayer) == eColor)
 			return true;
 	}
 	return false;
@@ -8299,8 +8306,7 @@ void CvGame::SetHighContrastCivColors(bool bOn, bool bRefresh)
 		int iFirstOther = MAX_MAJOR_CIVS;
 		for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 		{
-			const SlotStatus eStatus = CvPreGame::slotStatus((PlayerTypes)iI);
-			if(eStatus == SS_TAKEN || eStatus == SS_COMPUTER)
+			if(IsHighContrastCivColorsPlayer((PlayerTypes)iI))
 			{
 				if(iNextColor == iNumColors)
 				{
@@ -8316,8 +8322,7 @@ void CvGame::SetHighContrastCivColors(bool bOn, bool bRefresh)
 		for(int iI = iFirstOther; iI < MAX_MAJOR_CIVS; iI++)
 		{
 			const PlayerTypes eLoopPlayer = (PlayerTypes)iI;
-			const SlotStatus eStatus = CvPreGame::slotStatus(eLoopPlayer);
-			if((eStatus != SS_TAKEN && eStatus != SS_COMPUTER) || !IsPlayerColorShownByOther(CvPreGame::playerColor(eLoopPlayer), eLoopPlayer))
+			if(!IsHighContrastCivColorsPlayer(eLoopPlayer) || !IsPlayerColorShownByOther(CvPreGame::playerColor(eLoopPlayer), eLoopPlayer))
 				continue;
 
 			for(int iK = 0; iK < iNumPlayerColors; iK++)
