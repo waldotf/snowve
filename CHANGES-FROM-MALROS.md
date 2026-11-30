@@ -63,7 +63,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 
 - **Apostolic Palace**: +5 Food, +5 Gold, +5 Culture. **Holy See** (separate belief): +5 Production, +5 Science.
 - No Walayah.
-- **Faith costs** (Quick): Mosque, Gurdwara, Cathedral, Art/Music/Drama House 80, Shinsen 50, Yeshiva 200.
+- **Faith costs** (Quick): Mosque, Gurdwara, Cathedral, Art/Music/Drama House 80, Shinsen 50, Yeshiva 150.
 - **Monasteries**: +2 Gold, +1 Gold per Luxury resource the city works.
 - **Stupas**: +2 Food, +2 Happiness.
 - **Feed the World**: Temples +3 Food.
@@ -71,12 +71,22 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Zodiac**: Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills +1 Faith, +1 Production, +1 Culture, +1 Food.
 - **World Church**: +1 Culture and +1 Gold per 3 followers in foreign cities.
 - **Kotel**: +6 Happiness.
-- **Hawk's Spirit**: Aqueducts +3 Gold, +3 Food.
+- **Hawk's Spirit**: Aqueducts +3 Gold, +3 Food, +1 Happiness.
 - **Defender's Fervor**: +1 Food, +1 Production and +1 Gold in cities following this religion, +1 Happiness from Walls.
 - **Divine Inspiration**: +2 Faith and +1 Culture from National and World Wonders.
 - **Indulgences**: +1 Production, Culture, Faith, Gold, Science and Food in cities following this religion.
 - **The Covenant**: +3 Faith, +1 Culture and +1 Gold from Luxury resources.
-- **Karma**: +1 Science and +1 Gold from Monuments and Amphitheaters.
+- **Karma**: +2 Science and +1 Culture from Libraries.
+- **Sages and Analects**: +2 Culture, +1 Faith and +1 Gold from Libraries.
+- **Goddess of Protection**: Cities +2 Strength, +25% Bombardment Strength, +2 Faith from Walls.
+- **Messenger of the Gods**: +2 Gold and +1 Faith from City Connections.
+- **Vision Quests**: +1 Happiness and +1 Faith from Shrines.
+- **Church Property**: +3 Gold for each city following this religion.
+- **Evangelism**: +2 Faith in each city following this religion, Missionaries 25% cheaper.
+- **Greed**: Markets +1 Production, +2 Culture, +1 Happiness; Banks +2 Production, +2 Culture; Mints +1 Production.
+- **Obeisance**: Colosseums +2 Food, +1 Culture; Circuses +2 Production.
+- **Jesuit Education**: Science buildings can be bought with Faith and give +1 Production and +1 Science.
+- **Liturgical Drama**: Amphitheaters +1 Production, +2 Science, +1 Gold, +1 Happiness; Opera Houses +3 Science, +2 Gold.
 - **Sacred Sites**: +2 Production, +2 Food and +2 Gold in cities with 1 religious building, +3 Production, +3 Food and +2 Gold with 2 or more.
 
 ## Units, buildings and wonders

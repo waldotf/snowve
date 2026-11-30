@@ -15,6 +15,22 @@
 
 - Forbidden Palace: unlocked with Civil Service (was Chemistry), costs 300 Production (was 400). +2 Production from Workshops and +50% Production towards Workshops and Aqueducts in all cities (was +1 Production from Workshops, Windmills and Factories and +50% Production towards them).
 
+### Religion
+
+- Sages and Analects: +2 Culture, +1 Faith and +1 Gold from Libraries (was +2 Culture and +1 Gold).
+- Karma: +2 Science and +1 Culture from Libraries (was +1 Science and +1 Gold from Monuments and Amphitheaters).
+- Goddess of Protection: also +2 Faith from Walls.
+- Messenger of the Gods: +2 Gold and +1 Faith from City Connections (was +3 Gold).
+- Vision Quests: +1 Happiness and +1 Faith from Shrines (was +1 Gold instead of Faith).
+- Church Property: +3 Gold for each city following this religion (was +2, plus +1 Gold from the Palace).
+- Evangelism: +2 Faith in each city following this religion, Missionaries 25% cheaper (was +1 Faith per following city and +1 Faith per foreign following city).
+- Greed: also +1 Happiness from Markets.
+- Hawk's Spirit: also +1 Happiness from Aqueducts.
+- Obeisance: also +1 Culture from Colosseums.
+- Yeshivas cost 150 Faith (was 200).
+- Jesuit Education: Libraries, Universities, Observatories, Public Schools and Research Labs also give +1 Science.
+- Liturgical Drama: +1 Production, +2 Science, +1 Gold and +1 Happiness from Amphitheaters, +3 Science and +2 Gold from Opera Houses (was +1 Production, +2 Science and +2 Gold from Amphitheaters, +1 Happiness, +3 Science and +1 Gold from Opera Houses).
+
 ## 8.5.3-B4.4
 
 ### Social policies
