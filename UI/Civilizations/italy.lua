@@ -1,180 +1,58 @@
 include("snowveutilities.lua")
 
+-- Italy (Rinascimento): finishing a policy tree starts a Golden Age. Each tree has a
+-- BUILDING_ITALY_TRAIT_* (GoldenAge = true) that is put in the capital once the tree is
+-- finished; the building's Golden Age fires when it is added.
+--
+-- Snowve: the tree must really be finished. The old checks listed a few of each tree's
+-- policies by hand (Aesthetics, Exploration and Rationalism only 2 of 5; Tradition missed
+-- Legalism, Liberty Citizenship and Republic, Honor Warrior Code and Professional Army, Piety
+-- Organized Religion, Patronage Cultural Diplomacy and Merchant Confederacy, Commerce
+-- Mercantilism and Caravans), so the Golden Age came before the tree was done. Now the
+-- adopted policy's branch is asked with IsPolicyBranchFinished, which the engine sets when
+-- every policy of the branch is held (CvPlayerPolicies::SetPolicy), before this hook runs.
+-- Ideology branches have no building and never trigger.
+
 local iCiv = GameInfoTypes["CIVILIZATION_ITALY"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
+
+local tBranchBuildings = {
+	POLICY_BRANCH_TRADITION   = "BUILDING_ITALY_TRAIT_TRADITION",
+	POLICY_BRANCH_LIBERTY     = "BUILDING_ITALY_TRAIT_LIBERTY",
+	POLICY_BRANCH_HONOR       = "BUILDING_ITALY_TRAIT_HONOR",
+	POLICY_BRANCH_PIETY       = "BUILDING_ITALY_TRAIT_PIETY",
+	POLICY_BRANCH_PATRONAGE   = "BUILDING_ITALY_TRAIT_PATRONAGE",
+	POLICY_BRANCH_AESTHETICS  = "BUILDING_ITALY_TRAIT_AESTHETICS",
+	POLICY_BRANCH_COMMERCE    = "BUILDING_ITALY_TRAIT_COMMERCE",
+	POLICY_BRANCH_EXPLORATION = "BUILDING_ITALY_TRAIT_EXPLORATION",
+	POLICY_BRANCH_RATIONALISM = "BUILDING_ITALY_TRAIT_RATIONALISM",
+}
+
 function Italy_OnPolicyAdopted(playerID, policyID)
 	local player = Players[playerID]
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_ITALY"] then
-		if	(policyID == GameInfo.Policies["POLICY_THEOCRACY"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_MANDATE_OF_HEAVEN"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_FREE_RELIGION"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_REFORMATION"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_MANDATE_OF_HEAVEN"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_THEOCRACY"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_FREE_RELIGION"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_REFORMATION"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_FREE_RELIGION"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_MANDATE_OF_HEAVEN"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_THEOCRACY"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_REFORMATION"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_REFORMATION"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_MANDATE_OF_HEAVEN"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_FREE_RELIGION"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_THEOCRACY"].ID)) then
-			local pCity = player:GetCapitalCity();
-			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ITALY_TRAIT_PIETY"], 1);
-		end
-	end 
-end
-
-function ItalyTradition_OnPolicyAdopted(playerID, policyID)
-	local player = Players[playerID]
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_ITALY"] then
-		if	(policyID == GameInfo.Policies["POLICY_ARISTOCRACY"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_LANDED_ELITE"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_MONARCHY"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_OLIGARCHY"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_LANDED_ELITE"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_ARISTOCRACY"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_MONARCHY"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_OLIGARCHY"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_MONARCHY"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_LANDED_ELITE"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_ARISTOCRACY"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_OLIGARCHY"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_OLIGARCHY"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_LANDED_ELITE"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_MONARCHY"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_ARISTOCRACY"].ID)) then
-			local pCity = player:GetCapitalCity();
-			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ITALY_TRAIT_TRADITION"], 1);
-		end
-	end 
-end
-
-function ItalyLiberty_OnPolicyAdopted(playerID, policyID)
-	local player = Players[playerID]
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_ITALY"] then
-		if	(policyID == GameInfo.Policies["POLICY_COLLECTIVE_RULE"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_REPRESENTATION"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_MERITOCRACY"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_REPRESENTATION"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_COLLECTIVE_RULE"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_MERITOCRACY"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_MERITOCRACY"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_COLLECTIVE_RULE"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_REPRESENTATION"].ID)) then
-			local pCity = player:GetCapitalCity();
-			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ITALY_TRAIT_LIBERTY"], 1);
-		end
-	end 
+	if player == nil or player:GetCivilizationType() ~= iCiv then
+		return
+	end
+	local policy = GameInfo.Policies[policyID]
+	if policy == nil or policy.PolicyBranchType == nil then
+		return
+	end
+	local buildingType = tBranchBuildings[policy.PolicyBranchType]
+	local branch = GameInfo.PolicyBranchTypes[policy.PolicyBranchType]
+	if buildingType == nil or branch == nil or not player:IsPolicyBranchFinished(branch.ID) then
+		return
+	end
+	local iBuilding = GameInfoTypes[buildingType]
+	-- Once per tree: the building stays where it was put, even if the capital moves.
+	if iBuilding == nil or player:CountNumBuildings(iBuilding) > 0 then
+		return
+	end
+	local pCity = player:GetCapitalCity()
+	if pCity ~= nil then
+		pCity:SetNumRealBuilding(iBuilding, 1)
+	end
 end
 
 if bIsActive then
-	GameEvents.PlayerAdoptPolicy.Add(Italy_OnPolicyAdopted);
-	GameEvents.PlayerAdoptPolicy.Add(ItalyTradition_OnPolicyAdopted);
-	GameEvents.PlayerAdoptPolicy.Add(ItalyLiberty_OnPolicyAdopted);
+	GameEvents.PlayerAdoptPolicy.Add(Italy_OnPolicyAdopted)
 end
-
-function ItalyHonor_OnPolicyAdopted(playerID, policyID)
-	local player = Players[playerID]
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_ITALY"] then
-		if	(policyID == GameInfo.Policies["POLICY_MILITARY_CASTE"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_TRADITION"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_DISCIPLINE"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_MILITARY_TRADITION"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_CASTE"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_DISCIPLINE"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_DISCIPLINE"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_CASTE"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_MILITARY_TRADITION"].ID)) then
-			local pCity = player:GetCapitalCity();
-			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ITALY_TRAIT_HONOR"], 1);
-		end
-	end 
-end
-
-function ItalyPatronage_OnPolicyAdopted(playerID, policyID)
-	local player = Players[playerID]
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_ITALY"] then
-		if	(policyID == GameInfo.Policies["POLICY_CONSULATES"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_SCHOLASTICISM"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_PHILANTHROPY"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_SCHOLASTICISM"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_CONSULATES"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_PHILANTHROPY"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_PHILANTHROPY"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_CONSULATES"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_SCHOLASTICISM"].ID)) then
-			local pCity = player:GetCapitalCity();
-			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ITALY_TRAIT_PATRONAGE"], 1);
-		end
-	end 
-end
-
-function ItalyAesthetics_OnPolicyAdopted(playerID, policyID)
-	local player = Players[playerID]
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_ITALY"] then
-		if	(policyID == GameInfo.Policies["POLICY_FINE_ARTS"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_FLOURISHING_OF_ARTS"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_FLOURISHING_OF_ARTS"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_FINE_ARTS"].ID)) then
-			local pCity = player:GetCapitalCity();
-			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ITALY_TRAIT_AESTHETICS"], 1);
-		end
-	end 
-end
-
-function ItalyExploration_OnPolicyAdopted(playerID, policyID)
-	local player = Players[playerID]
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_ITALY"] then
-		if	(policyID == GameInfo.Policies["POLICY_TREASURE_FLEETS"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_MERCHANT_NAVY"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_MERCHANT_NAVY"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_TREASURE_FLEETS"].ID)) then
-			local pCity = player:GetCapitalCity();
-			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ITALY_TRAIT_EXPLORATION"], 1);
-		end
-	end 
-end
-
-function ItalyRationalism_OnPolicyAdopted(playerID, policyID)
-	local player = Players[playerID]
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_ITALY"] then
-		if	(policyID == GameInfo.Policies["POLICY_SECULARISM"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_HUMANISM"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_HUMANISM"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_SECULARISM"].ID)) then
-			local pCity = player:GetCapitalCity();
-			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ITALY_TRAIT_RATIONALISM"], 1);
-		end
-	end 
-end
-
-function ItalyCommerce_OnPolicyAdopted(playerID, policyID)
-	local player = Players[playerID]
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_ITALY"] then
-		if	(policyID == GameInfo.Policies["POLICY_ENTREPRENEURSHIP"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_PROTECTIONISM"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_TRADE_UNIONS"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_PROTECTIONISM"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_ENTREPRENEURSHIP"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_TRADE_UNIONS"].ID)) or
-			(policyID == GameInfo.Policies["POLICY_TRADE_UNIONS"].ID 
-			and player:HasPolicy(GameInfo.Policies["POLICY_ENTREPRENEURSHIP"].ID)
-			and player:HasPolicy(GameInfo.Policies["POLICY_PROTECTIONISM"].ID)) then
-			local pCity = player:GetCapitalCity();
-			pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_ITALY_TRAIT_COMMERCE"], 1);
-		end
-	end 
-end
-
-if bIsActive then
-	GameEvents.PlayerAdoptPolicy.Add(ItalyHonor_OnPolicyAdopted);
-	GameEvents.PlayerAdoptPolicy.Add(ItalyPatronage_OnPolicyAdopted);
-	GameEvents.PlayerAdoptPolicy.Add(ItalyAesthetics_OnPolicyAdopted);
-	GameEvents.PlayerAdoptPolicy.Add(ItalyExploration_OnPolicyAdopted);
-	GameEvents.PlayerAdoptPolicy.Add(ItalyRationalism_OnPolicyAdopted);
-	GameEvents.PlayerAdoptPolicy.Add(ItalyCommerce_OnPolicyAdopted);
-end
-
