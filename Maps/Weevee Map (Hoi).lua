@@ -572,11 +572,14 @@ local saltNSeas = 0;
 local saltSeaSizeMin = 3;
 local saltSeaSizeRand = 8;
 local saltAllowEdge = false;
--- Island plan: percent of maps (generic coast branch: Standard, Standard -
--- Diagonal, Murky) that cut half the back coast's rows (cut[1]) and get one
--- big island in a bay of the back coast (PlaceBackBayIsland) plus one edge sea.
--- At 0 nothing is rolled, so maps stay the same as without the plan.
-local SALT_PLAN_ISLAND_PCT = 0;
+-- The generic coast branch's plans (Standard, Standard - Diagonal, Murky), by
+-- percent of maps; the rest (50%) cut a quarter of the back coast's rows
+-- (cut[2]) and grow one edge sea.
+--   island: half the rows cut (cut[1]), one big island in a bay of the back
+--     coast (PlaceBackBayIsland) and one edge sea.
+--   two seas: half the rows cut (cut[1]) and two edge seas.
+local SALT_PLAN_ISLAND_PCT = 25;
+local SALT_PLAN_TWO_SEAS_PCT = 25;
 local saltBigIsland = false;
 function ResolveSaltWaterPlan()
 	if saltPlanResolved then
@@ -630,18 +633,19 @@ function ResolveSaltWaterPlan()
 			saltCutPct = 38 + Map.Rand(5, "Frosty BackCoast Cut");
 			saltNSeas = 0;
 		else
-			-- Half the back coast's rows cut and two edge bays, or a quarter
-			-- and one. cfg.backCoastCut replaces the two cuts (percent).
+			-- One roll picks the plan (SALT_PLAN_ISLAND_PCT,
+			-- SALT_PLAN_TWO_SEAS_PCT, else a quarter cut and one sea).
+			-- cfg.backCoastCut replaces the two cuts (percent).
 			local cut = {50, 25};
 			if cfg ~= nil and cfg.backCoastCut ~= nil then
 				cut = cfg.backCoastCut;
 			end
-			if SALT_PLAN_ISLAND_PCT > 0
-				and Map.Rand(100, "Explo back coast island plan") < SALT_PLAN_ISLAND_PCT then
+			local plan = Map.Rand(100, "Explo back coast plan");
+			if plan < SALT_PLAN_ISLAND_PCT then
 				saltCutPct = cut[1];
 				saltNSeas = 1;
 				saltBigIsland = true;
-			elseif Map.Rand(2, "Explo back coast plan") == 0 then
+			elseif plan < SALT_PLAN_ISLAND_PCT + SALT_PLAN_TWO_SEAS_PCT then
 				saltCutPct = cut[1];
 				saltNSeas = 2;
 			else
