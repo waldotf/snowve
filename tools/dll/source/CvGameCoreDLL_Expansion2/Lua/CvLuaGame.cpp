@@ -225,6 +225,9 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	Method(IsTurnTimerPaused);
 #endif
+#ifdef TURN_TIMER_SPEED_BUTTON
+	Method(GetTurnTimerSpeedPercent);
+#endif
 	Method(GetBestLandUnit);
 	Method(GetBestLandUnitCombat);
 
@@ -1267,6 +1270,14 @@ int CvLuaGame::lIsTurnTimerPaused(lua_State* L)
 {
 	lua_pushboolean(L, GC.getGame().m_bIsPaused);
 	return 1;
+}
+#endif
+#ifdef TURN_TIMER_SPEED_BUTTON
+//------------------------------------------------------------------------------
+//int GetTurnTimerSpeedPercent();
+int CvLuaGame::lGetTurnTimerSpeedPercent(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvGame::GetTurnTimerSpeedPercent);
 }
 #endif
 //------------------------------------------------------------------------------

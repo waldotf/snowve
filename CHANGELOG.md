@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Interface
+
+- Turn timer speed: the host clicks the speed in the middle of the turn timer to make the timer run faster (1x, 1.5x, 2x, 4x, 8x, 16x). Every turn starts at 1x.
+
 ## 8.5.3-B4.4
 
 ### Social policies
