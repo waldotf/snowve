@@ -1920,10 +1920,53 @@ void readArchive(FDataStream& loadFrom, bool bReadVersion)
 	}
 }
 
+// Snowve Reload (UI/MainMenu.lua): the reload lobby is public and named "Snowve reload <token>", so the other players'
+// server browsers can find it (most games are private, and a private lobby isn't in the server list). The front end
+// sets these two options before Matchmaking.HostInternetGame, but hosting a save runs read() below, which replaces
+// every pregame value with the file's: the private flag, the game name, and all options, these two included. So read()
+// looks at them first and, after reading, makes the lobby public and names it again, and keeps the options:
+// SNOWVERELOAD_PUBLIC becomes 2 + the file's private flag. The engine reads the file again at launch, which does the
+// same; CvGame::Read then calls SnowveEndReloadPublic, which puts back the save's private flag and name, so the game
+// itself (and the saves it makes) stays as private as it was. Option names: none may be a prefix of another (strncmp).
+static const char* const SNOWVE_RELOAD_PUBLIC_OPTION = "SNOWVERELOAD_PUBLIC";
+static const char* const SNOWVE_RELOAD_TOKEN_OPTION = "SNOWVERELOAD_TOKEN";
+static CvString s_strSnowveReloadFileGameName;	// the save's own game name, from the last forced read on this machine
+
+void SnowveEndReloadPublic()
+{
+	int iPublic = 0;
+	if(!GetGameOption(SNOWVE_RELOAD_PUBLIC_OPTION, iPublic) || iPublic < 2)
+		return;
+	setPrivateGame(iPublic == 3);
+	if(!s_strSnowveReloadFileGameName.empty())
+		setGameName(s_strSnowveReloadFileGameName);
+	SetGameOption(SNOWVE_RELOAD_PUBLIC_OPTION, 0);
+	SetGameOption(SNOWVE_RELOAD_TOKEN_OPTION, 0);
+}
+
 void read(FDataStream& loadFrom, bool bReadVersion)
 {
+	int iSnowveReloadPublic = 0;
+	int iSnowveReloadToken = 0;
+	GetGameOption(SNOWVE_RELOAD_PUBLIC_OPTION, iSnowveReloadPublic);
+	GetGameOption(SNOWVE_RELOAD_TOKEN_OPTION, iSnowveReloadToken);
+
 	loadSlotHints(loadFrom, bReadVersion);
 	readArchive(loadFrom, bReadVersion);
+
+	if(iSnowveReloadPublic > 0)
+	{
+		s_strSnowveReloadFileGameName = gameName();
+		SetGameOption(SNOWVE_RELOAD_PUBLIC_OPTION, privateGame() ? 3 : 2);
+		SetGameOption(SNOWVE_RELOAD_TOKEN_OPTION, iSnowveReloadToken);
+		setPrivateGame(false);
+		if(iSnowveReloadToken > 0)
+		{
+			char szName[64];
+			sprintf_s(szName, "Snowve reload %d", iSnowveReloadToken);
+			setGameName(CvString(szName));
+		}
+	}
 
 	SyncGameOptionsWithEnumList();
 	for(int i = 0; i < MAX_PLAYERS; ++i)

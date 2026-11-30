@@ -763,10 +763,15 @@ and in multiplayer only on a launch from the staging room. No DLL code.
 - Front end: `UI/MainMenu.lua`'s `RestoreUI "MainMenu"` (after `Modding.ActivateDLC`) runs `SnowveReload_Continue` in
   a `pcall`. The host re-finds the `AutoSave_Post_` of the pending turn and hosts it as `LoadMenu.lua` does
   (`SetLoadFileName`, `SetWorldSize`, `HostInternetGame`/`HostLANGame` with `ReadActiveSlotCountFromSaveGame()`),
-  lobby name `Snowve reload <token>`, always public (`PreGame.SetPrivateGame(false)` first): most games are private,
-  a private lobby isn't in the server list, and Lua has no way to send a Steam invite or join a lobby by ID (the
-  staging room's invite pulldown is a base-game stub), so the browser could never find it. Strangers can see it while
-  everyone joins; chosen over the host inviting by hand; the engine then opens the staging room. Everyone else gets the multiplayer
+  lobby name `Snowve reload <token>`, always public: most games are private, a private lobby isn't in the server list,
+  and Lua has no way to send a Steam invite or join a lobby by ID (the staging room's invite pulldown is a base-game
+  stub), so the browser could never find it. Strangers can see it while everyone joins; chosen over the host inviting
+  by hand. `PreGame.SetPrivateGame(false)` alone is undone (9.3.2's lobby came up private): hosting a save runs
+  `CvPreGame::read`, which puts back the file's private flag, game name and options. So the front end also sets the
+  options `SNOWVERELOAD_PUBLIC` = 1 and `SNOWVERELOAD_TOKEN`; `read()` checks them before reading and afterwards makes
+  the lobby public, names it, and keeps them (`_PUBLIC` = 2 + the file's private flag). The launch reads the file
+  again, the same way; `CvGame::Read` then calls `CvPreGame::SnowveEndReloadPublic`, which puts the save's private
+  flag and name back, so the game and its later saves stay as private as before; the engine then opens the staging room. Everyone else gets the multiplayer
   screen and then the server browser on it (`MultiplayerSelectScreen/LobbyScreen`, a child context: queued with its
   parent hidden it is most likely neither drawn nor updated, the likely reason nobody joined in 9.3.1; `MultiplayerSelect`'s ShowHideHandler
   resets PreGame, so the browser applies the pending lobby mode again, `SnowveReload_ApplyLobbyMode`), where `UI/Lobby.lua` refreshes every 3 s for up to 120 s and joins the

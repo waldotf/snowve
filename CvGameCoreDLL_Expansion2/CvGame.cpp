@@ -10870,6 +10870,9 @@ void CvGame::Read(FDataStream& kStream)
 	//so that updateMoves() can turn active players after loading an autosave in simultaneous turns multiplayer.
 	m_lastTurnAICivsProcessed = -1;
 
+	// Snowve Reload: the reload lobby was public; the game is as private as its save (CvPreGame::read)
+	CvPreGame::SnowveEndReloadPublic();
+
 	CvSentry::NoteGameLoaded();
 }
 

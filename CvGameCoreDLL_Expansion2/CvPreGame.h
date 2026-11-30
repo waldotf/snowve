@@ -247,6 +247,7 @@ void                                       setPitBossTurnTime(int t);
 void                                       setPlayable(PlayerTypes p, bool playable);
 void                                       setPlayerColor(PlayerTypes p, PlayerColorTypes c);
 void                                       setPrivateGame(bool isPrivateGame);
+void                                       SnowveEndReloadPublic();	// Snowve Reload: the save's own private flag and name back (CvPreGame::read)
 void                                       setQuickCombat(bool isQuickCombat);                    // setupdata
 void                                       setQuickCombatDefault(bool isQuickCombat);
 void                                       setQuickHandicap(HandicapTypes h);                  // setupdata

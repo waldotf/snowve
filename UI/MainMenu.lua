@@ -300,9 +300,14 @@ local function SnowveReload_Continue()
 		-- Public, whatever the game was: a private lobby isn't in the server list, and there is no Lua call to invite a
 		-- player or join a lobby by ID, so the others' browsers could never find it. Anyone browsing can see it for the
 		-- minute or so it takes everyone to join; the name has the token, and the host can kick.
+		-- Hosting a save reads its pregame back over these, private flag and name included, so the DLL also takes the
+		-- two options (CvPreGame::read) and makes the lobby public again after that read; the game itself goes back to
+		-- the save's own setting once it loads (CvGame::Read). Without that DLL, PreGame.SetPrivateGame alone is undone.
 		if PreGame.SetPrivateGame ~= nil then
 			PreGame.SetPrivateGame( false );
 		end
+		PreGame.SetGameOption( "SNOWVERELOAD_PUBLIC", 1 );
+		PreGame.SetGameOption( "SNOWVERELOAD_TOKEN", tPending.Token );
 		local sName = SnowveReload_LobbyName( tPending.Token );
 		local iSlots = PreGame.ReadActiveSlotCountFromSaveGame();
 		SnowveReload_Log( "hosting " .. tostring( sName ) .. " with " .. SnowveReload_FileName( sFile ) .. ", " .. tostring( iSlots ) .. " slots, private " .. tostring( PreGame.IsPrivateGame ~= nil and PreGame.IsPrivateGame() ) );
@@ -311,6 +316,7 @@ local function SnowveReload_Continue()
 		else
 			Matchmaking.HostLANGame( sName, iSlots );
 		end
+		SnowveReload_Log( "hosted, private now " .. tostring( PreGame.IsPrivateGame ~= nil and PreGame.IsPrivateGame() ) );
 	else
 		-- The pending reload stays: the server browser (Lobby.lua) reads it, joins, then clears it. Its ShowHideHandler
 		-- applies the lobby mode again after the multiplayer screen's PreGame.Reset.
