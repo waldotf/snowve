@@ -679,6 +679,8 @@
 #define SKIRM_FORTYNINER
 /// Policy_NewFoundCityFreeBuildingClasses (PolicyType, BuildingClassType): free building class in each newly founded city (settler founding only); undef SKIRM_POLICY_NEW_FOUND_CITY_FREE_BUILDING to compile out.
 #define SKIRM_POLICY_NEW_FOUND_CITY_FREE_BUILDING
+/// Policies.NewCityFreeUnitClass: one free unit of this class (the civ's unit for it) in each newly founded city (settler founding only, not conquest); undef SKIRM_POLICY_NEW_CITY_FREE_UNIT to compile out.
+#define SKIRM_POLICY_NEW_CITY_FREE_UNIT
 /// Trait_MajorityReligionYieldModifiers (TraitType, YieldType, Yield): city yield % modifier while the city has a majority religion.
 #define SKIRM_TRAIT_MAJORITY_RELIGION_YIELD_MODIFIERS
 /// Traits.MajorityReligionPopulationLoss: population lost the first time a city adopts a majority religion (minimum 1 pop remains).

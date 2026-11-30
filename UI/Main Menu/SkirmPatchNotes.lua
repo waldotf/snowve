@@ -52,7 +52,7 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]Exchange[ENDCOLOR]: finisher +25% [ICON_FOOD] Food, [ICON_CULTURE] Culture and [ICON_PRODUCTION] Production from Trade Routes.",
    "[COLOR_YELLOW]Art of War[ENDCOLOR]: Epic Training +8 XP per Great Work in the city. War Heroes: units trained with a Gallery +2% [ICON_STRENGTH] Combat Strength per level. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military [ICON_PRODUCTION] Production in its city.",
    "[COLOR_YELLOW]Feudalism[ENDCOLOR]: Landed Knights +15% [ICON_PRODUCTION] Production towards Mounted and Armored units. Affinity: Mounted and Armored units earn 50% more XP.",
-   "[COLOR_YELLOW]Expansion[ENDCOLOR]: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects).",
+   "[COLOR_YELLOW]Expansion[ENDCOLOR]: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects). Colonialism also +1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production in all cities. Frontier Garrisons (replaces Fortified Cities): land units +10% [ICON_STRENGTH] Combat Strength when defending, cities +25% [ICON_STRENGTH] Combat Strength, +1 [ICON_PRODUCTION] Production from defensive buildings. Skilled Labor: a Governor's Mansion in every city. Finisher +2 of each yield from Governor's Mansions (was +3).",
    "[COLOR_YELLOW]Autocracy[ENDCOLOR]: Lightning Warfare gives Armored units +15% [ICON_STRENGTH] Combat Strength when attacking."
   } },
   { Header = "Religion", Entries = {

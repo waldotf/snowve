@@ -38772,11 +38772,6 @@
 			<NumUnits>3</NumUnits> 
 		</Row>
 		<Row> 
-			<BuildingType>BUILDING_GOVERNORS_MANSION</BuildingType> 
-			<UnitType>UNIT_WORKER</UnitType> 
-			<NumUnits>1</NumUnits> 
-		</Row>
-		<Row> 
 			<BuildingType>BUILDING_STPETERS</BuildingType> 
 			<UnitType>UNIT_PROPHET</UnitType> 
 			<NumUnits>1</NumUnits> 
@@ -190554,6 +190549,7 @@
 		<Column name="InternationalTradeRoutesChange" type="INTEGER" default="0" />
 		<Column name="TrainedUnitPromotionType" type="text"  default="NULL"/>
 		<Column name="FreeBuildingAllCities" type="text"  default="NULL"/>
+		<Column name="NewCityFreeUnitClass" type="text" default="NULL"/>
 		<Column name="FreeBuildingNumCities" type="INTEGER" default="0" />
 		<Column name="FreeBuildingCapital" type="text"  default="NULL"/>
 		<Column name="HappinessPerGreatWork" type="INTEGER" default="0" />
@@ -199741,7 +199737,7 @@
 			<PolicyBranchType>POLICY_BRANCH_EXPLORATION</PolicyBranchType> 
 			<NumExtraBranches>0</NumExtraBranches> 
 			<CultureCost>10</CultureCost> 
-			<GridX>3</GridX> 
+			<GridX>5</GridX> 
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
@@ -199820,7 +199816,7 @@
 			<UnitGoldMaintenanceMod>0</UnitGoldMaintenanceMod> 
 			<UnitSupplyMod>0</UnitSupplyMod> 
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
-			<CityStrengthMod>0</CityStrengthMod> 
+			<CityStrengthMod>25</CityStrengthMod> 
 			<CityGrowthMod>0</CityGrowthMod> 
 			<CapitalGrowthMod>0</CapitalGrowthMod> 
 			<SettlerProductionModifier>0</SettlerProductionModifier> 
@@ -200063,7 +200059,7 @@
 			<PolicyBranchType>POLICY_BRANCH_EXPLORATION</PolicyBranchType> 
 			<NumExtraBranches>0</NumExtraBranches> 
 			<CultureCost>10</CultureCost> 
-			<GridX>5</GridX> 
+			<GridX>3</GridX> 
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
@@ -200214,6 +200210,7 @@
 			<TourismPerWonder>0</TourismPerWonder> 
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>2</ExtraTerritoryClaim> 
+			<NewCityFreeUnitClass>UNITCLASS_WORKER</NewCityFreeUnitClass>
 		</Row>
 		<Row> 
 			<ID>60</ID> 
@@ -200536,6 +200533,7 @@
 			<TourismPerWonder>0</TourismPerWonder> 
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim> 
+			<FreeBuildingAllCities>BUILDING_GOVERNORS_MANSION</FreeBuildingAllCities>
 		</Row>
 		<Row> 
 			<ID>62</ID> 
@@ -208719,7 +208717,7 @@
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
-			<CultureChange>3</CultureChange>
+			<CultureChange>2</CultureChange>
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_SILK</PolicyType> 
@@ -209467,19 +209465,19 @@
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType>
@@ -209737,12 +209735,12 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType> 
+			<PolicyType>POLICY_MERCHANT_NAVY</PolicyType> 
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType> 
+			<PolicyType>POLICY_MERCHANT_NAVY</PolicyType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
@@ -210649,6 +210647,10 @@
 			<PolicyType>POLICY_AFFINITY</PolicyType> 
 			<PromotionType>PROMOTION_AFFINITY</PromotionType> 
 		</Row>
+		<Row>
+			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType>
+			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+		</Row>
 		<Row> 
 			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType> 
 			<PromotionType>PROMOTION_LANDED_KNIGHTS</PromotionType> 
@@ -211159,7 +211161,7 @@
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType> 
-			<PrereqPolicy>POLICY_MARITIME_INFRASTRUCTURE</PrereqPolicy> 
+			<PrereqPolicy>POLICY_MERCHANT_NAVY</PrereqPolicy> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_TREASURE_FLEETS</PolicyType> 
@@ -211213,16 +211215,6 @@
 		<Row>
 			<PolicyType>POLICY_OLIGARCHY</PolicyType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_TREASURE_FLEETS</PolicyType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_TREASURE_FLEETS</PolicyType>
-			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Policy_SpecialistExtraYields> 
@@ -271259,6 +271251,19 @@
 	<Row><ID>387</ID><Type>PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</Type><Description>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</Description><Help>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</PediaEntry><DoublePillageHeal>true</DoublePillageHeal></Row>
 	<Row><ID>388</ID><Type>PROMOTION_WH_HERALD_OF_SIGMAR</Type><Description>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR</Description><Help>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><GoldenAgeValueFromKills>100</GoldenAgeValueFromKills><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR</PediaEntry></Row>
 	<Row><ID>389</ID><Type>PROMOTION_OLMEC_ALTAR_BLESSING</Type><Description>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING</Description><Help>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><ExperiencePercent>33</ExperiencePercent><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING</PediaEntry></Row>
+		<Row>
+			<ID>390</ID>
+			<Type>PROMOTION_FRONTIER_GARRISONS</Type>
+			<Description>TXT_KEY_PROMOTION_FRONTIER_GARRISONS</Description>
+			<Help>TXT_KEY_PROMOTION_FRONTIER_GARRISONS_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<DefenseMod>10</DefenseMod>
+			<PediaType>PEDIA_SHARED</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_FRONTIER_GARRISONS</PediaEntry>
+		</Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -271868,6 +271873,46 @@
 	<UnitPromotions_UnitCombats>
 		<Delete />
 
+		<Row>
+			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_EMBARKATION</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 

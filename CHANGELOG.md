@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Social policies
+
+- Expansion:
+  - Colonialism: also +1 Food and +2 Production in all cities (from Fortified Cities). Newly founded cities keep +2 Population, 2 extra tiles, a Monument, a Governor's Mansion and a free Worker. It is now in the middle of the first row and, together with Craft Guilds, unlocks Fertile Rivers.
+  - Frontier Garrisons replaces Fortified Cities: land units +10% Combat Strength when defending, cities +25% Combat Strength, +1 Production from defensive buildings (as before).
+  - Skilled Labor: a Governor's Mansion in every city, existing ones included (was +2 Production and +1 Gold from Specialists). These Mansions bring no Worker.
+  - Finisher: +2 Production, Food, Gold and Culture from Governor's Mansions (was +3), now in every city.
+
 ## 8.5.3-B4.4
 
 ### Social policies

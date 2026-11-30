@@ -590,6 +590,34 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 		}
 	}
 
+#ifdef SKIRM_POLICY_NEW_CITY_FREE_UNIT
+	// Free units for newly founded cities (Policies.NewCityFreeUnitClass), e.g. Colonialism's Worker.
+	// Asks the adopted policies directly, so nothing has to be saved.
+	if(bInitialFounding)
+	{
+		CvPlayerPolicies* pPlayerPolicies = owningPlayer.GetPlayerPolicies();
+		for(int iPolicyLoop = 0; iPolicyLoop < (int)GC.getNumPolicyInfos(); iPolicyLoop++)
+		{
+			const PolicyTypes ePolicy = static_cast<PolicyTypes>(iPolicyLoop);
+			CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
+			if(!pkPolicyInfo || !pPlayerPolicies->HasPolicy(ePolicy) || pPlayerPolicies->IsPolicyBlocked(ePolicy))
+			{
+				continue;
+			}
+			const UnitClassTypes eFreeUnitClass = pkPolicyInfo->GetNewCityFreeUnitClass();
+			if(eFreeUnitClass == NO_UNITCLASS)
+			{
+				continue;
+			}
+			const UnitTypes eFreeUnit = (UnitTypes)thisCiv.getCivilizationUnits(eFreeUnitClass);
+			if(eFreeUnit != NO_UNIT)
+			{
+				owningPlayer.initUnit(eFreeUnit, getX(), getY());
+			}
+		}
+	}
+#endif
+
 	GC.getMap().getArea(pPlot->getArea())->changeCitiesPerPlayer(getOwner(), 1);
 
 	GET_TEAM(getTeam()).changeNumCities(1);
