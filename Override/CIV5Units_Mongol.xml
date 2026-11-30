@@ -130250,7 +130250,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [ICON_RESEARCH] Science, and +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Amphitheaters. +1 [ICON_HAPPINESS_1] Happiness, +3 [ICON_RESEARCH] Science, and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Opera Houses.
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [ICON_RESEARCH] Science, +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], and +1 [ICON_HAPPINESS_1] Happiness from Amphitheaters. +3 [ICON_RESEARCH] Science and +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Opera Houses.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_LITURGICAL_DRAMA_SHORT">

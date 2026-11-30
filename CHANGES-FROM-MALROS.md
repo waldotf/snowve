@@ -77,6 +77,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Indulgences**: +1 Production, Culture, Faith, Gold, Science and Food in cities following this religion.
 - **The Covenant**: +3 Faith, +1 Culture and +1 Gold from Luxury resources.
 - **Karma**: +1 Science and +1 Gold from Monuments and Amphitheaters.
+- **Liturgical Drama**: Amphitheaters +1 Production, +2 Science, +1 Gold, +1 Happiness; Opera Houses +3 Science, +2 Gold.
 - **Sacred Sites**: +2 Production, +2 Food and +2 Gold in cities with 1 religious building, +3 Production, +3 Food and +2 Gold with 2 or more.
 
 ## Units, buildings and wonders
