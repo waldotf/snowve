@@ -6379,7 +6379,8 @@ function AssignStartingPlots:GenerateGlobalResourcePlotLists()
 					and plot:GetFeatureType() ~= FeatureTypes.FEATURE_ICE
 					and plot:GetFeatureType() ~= self.feature_atoll
 					and plot:GetTerrainType() == TerrainTypes.TERRAIN_COAST
-					and plot:IsLake() then
+					and plot:IsLake()
+					and LakeTileNearCoast(x, y) then
 					table.insert(self.coast_list, i);
 					if plot:IsAdjacentToLand() and isMiddle(x) then
 						table.insert(self.front_coast_list, i);
@@ -6960,6 +6961,56 @@ function RestoreBackTectonicHills(plotTypes, tectonic, iW, iH)
 		end
 		y = y + 1;
 	end
+end
+------------------------------------------------------------------------------
+-- Lake fish only within LAKE_FISH_COAST_RANGE tiles of a coastal land tile
+-- (not a mountain, next to salt water), so a city founded on the coast, with
+-- its Lighthouse, can work them.
+LAKE_FISH_COAST_RANGE = 3;
+function LakeTileNearCoast(x, y)
+	local iW, iH = Map.GetGridSize();
+	local r = LAKE_FISH_COAST_RANGE;
+	for ty = y - r, y + r do
+		for tx = x - r - 1, x + r + 1 do
+			if tx >= 0 and tx < iW and ty >= 0 and ty < iH
+				and Map.PlotDistance(x, y, tx, ty) <= r then
+				local plot = Map.GetPlot(tx, ty);
+				if plot ~= nil and plot:IsWater() == false and plot:IsMountain() == false then
+					local d = 0;
+					while d < DirectionTypes.NUM_DIRECTION_TYPES do
+						local adj = PlotDirNoXWrap(tx, ty, d);
+						if adj ~= nil and adj:IsWater() and adj:IsLake() == false then
+							return true
+						end
+						d = d + 1;
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+------------------------------------------------------------------------------
+-- Removes lake fish out of a coastal city's reach (LakeTileNearCoast),
+-- whatever pass put them there. Runs before CapSeaResources, so
+-- EnsureSeaResourceMinimum makes up the count on salt water.
+function PurgeFarLakeFish()
+	local fishID = GameInfoTypes["RESOURCE_FISH"];
+	if fishID == nil then
+		return
+	end
+	local iW, iH = Map.GetGridSize();
+	local removed = 0;
+	for y = 0, iH - 1 do
+		for x = 0, iW - 1 do
+			local plot = Map.GetPlot(x, y);
+			if plot:IsLake() and plot:GetResourceType(-1) == fishID and LakeTileNearCoast(x, y) == false then
+				plot:SetResourceType(-1);
+				removed = removed + 1;
+			end
+		end
+	end
+	print("Lake fish out of coastal reach removed:", removed);
 end
 ------------------------------------------------------------------------------
 function PurgeNearStartLakeFish()
@@ -23257,6 +23308,7 @@ function StartPlotSystem()
 	-- can place a pearls/whale/crab to help hit a target, and a sea-resource
 	-- cap that runs before that can't catch what gets added after it.
 	WeeveeDbgCall("StripIllegalWaterResources", StripIllegalWaterResources);
+	WeeveeDbgCall("PurgeFarLakeFish", PurgeFarLakeFish);
 	WeeveeDbgCall("CapSeaResources", CapSeaResources);
 	WeeveeDbgCall("EnsureSeaResourceMinimum", EnsureSeaResourceMinimum);
 	-- Everything below that can still move a start or edit a plot is confined
