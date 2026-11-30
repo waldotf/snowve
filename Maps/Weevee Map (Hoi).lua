@@ -31,6 +31,11 @@ print("Weevee Map (Hoi) script loaded");
 function WeeveeAtollsInLakes()
 	return true
 end
+-- Snowve: every island of 1-2 tiles gets one extra atoll try next to it
+-- (FeatureGenerator:AddAtolls, SnowveWeeveeHoiW.lua).
+function WeeveeIslandAtolls()
+	return true
+end
 
 local weeveeDbgHandle = nil;
 local WEEVEE_DBG_PATHS = {

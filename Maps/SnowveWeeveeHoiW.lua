@@ -3469,7 +3469,84 @@ function FeatureGenerator:AddAtolls()
 			--print("** ERROR ** Atoll unable to be placed and/or chosen Plot Index was nil.");
 		end
 	end
-	
-	print("Atolls: water=" .. tostring(iNumBiggestOceanPlots) .. " candidates=" .. tostring(table.maxn(alpha_list) + table.maxn(beta_list) + table.maxn(gamma_list) + table.maxn(delta_list) + table.maxn(epsilon_list)) .. " placed=" .. tostring(iNumAtollsPlaced));
+
+	-- Snowve: one extra try per island of 1-2 tiles, on a water tile next to
+	-- it, when the script defines WeeveeIslandAtolls() (Hoi; not Ocean WvE).
+	-- The try picks among the island's neighbours that can take an atoll (the
+	-- rules above: coast, no feature, no snow/ice land or atoll next to it);
+	-- with none, that island gets nothing. Islands are listed in plot order
+	-- (not pairs()) so every machine rolls the same.
+	local nIslandTries, nIslandAtolls = 0, 0;
+	if WeeveeIslandAtolls ~= nil and WeeveeIslandAtolls() == true then
+		local function islandAtollSiteOk(p)
+			if p == nil or p:GetPlotType() ~= PlotTypes.PLOT_OCEAN then
+				return false
+			end
+			if p:GetFeatureType() ~= FeatureTypes.NO_FEATURE or p:GetTerrainType() ~= TerrainTypes.TERRAIN_COAST then
+				return false
+			end
+			for _, direction in ipairs(direction_types) do
+				local adj = Map.PlotDirection(p:GetX(), p:GetY(), direction);
+				if adj ~= nil then
+					local adjFeature = adj:GetFeatureType();
+					if adjFeature == feature_atoll or adjFeature == FeatureTypes.FEATURE_ICE then
+						return false
+					end
+					if adj:GetPlotType() ~= PlotTypes.PLOT_OCEAN then
+						local adjTerrain = adj:GetTerrainType();
+						if adjTerrain == TerrainTypes.TERRAIN_SNOW then
+							return false
+						end
+						if snowBarrier == false and adjTerrain == TerrainTypes.TERRAIN_TUNDRA then
+							return false
+						end
+					end
+				end
+			end
+			return true
+		end
+		local islandOrder, islandTiles = {}, {};
+		for y = 0, iH - 1 do
+			for x = 0, iW - 1 do
+				local plot = Map.GetPlot(x, y);
+				if plot:IsWater() == false then
+					local area = plot:Area();
+					if area ~= nil and area:GetNumTiles() <= 2 then
+						local iArea = plot:GetArea();
+						if islandTiles[iArea] == nil then
+							islandTiles[iArea] = {};
+							table.insert(islandOrder, iArea);
+						end
+						table.insert(islandTiles[iArea], plot);
+					end
+				end
+			end
+		end
+		for _, iArea in ipairs(islandOrder) do
+			nIslandTries = nIslandTries + 1;
+			local sites, seen = {}, {};
+			for _, land in ipairs(islandTiles[iArea]) do
+				for _, direction in ipairs(direction_types) do
+					local adj = Map.PlotDirection(land:GetX(), land:GetY(), direction);
+					if adj ~= nil then
+						local k = adj:GetY() * iW + adj:GetX();
+						if seen[k] == nil then
+							seen[k] = true;
+							if islandAtollSiteOk(adj) then
+								table.insert(sites, adj);
+							end
+						end
+					end
+				end
+			end
+			if #sites > 0 then
+				local pick = sites[1 + Map.Rand(#sites, "Island atoll site - LUA")];
+				pick:SetFeatureType(feature_atoll, -1);
+				nIslandAtolls = nIslandAtolls + 1;
+			end
+		end
+	end
+
+	print("Atolls: water=" .. tostring(iNumBiggestOceanPlots) .. " candidates=" .. tostring(table.maxn(alpha_list) + table.maxn(beta_list) + table.maxn(gamma_list) + table.maxn(delta_list) + table.maxn(epsilon_list)) .. " placed=" .. tostring(iNumAtollsPlaced) .. " island tries=" .. tostring(nIslandTries) .. " island atolls=" .. tostring(nIslandAtolls));
 end
 ------------------------------------------------------------------------------
