@@ -379,6 +379,7 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetBorderTraitYield);
 	Method(GetGoldSpentTraitYield);
 	Method(GetRoadConnectionTraitYield);
+	Method(GetRailroadConnectionTraitYield);
 	Method(GetReligionTraitYield);
 	Method(GetCapitalBuildingTraitModifier);
 	Method(ChangeBaseYieldRateFromReligion);
@@ -3027,10 +3028,19 @@ int CvLuaCity::lGetGoldSpentTraitYield(lua_State* L)
 }
 
 //------------------------------------------------------------------------------
-//int GetRoadConnectionTraitYield(YieldTypes eYield); yield from the cities a road or railroad links this one to directly (Han)
+//int GetRoadConnectionTraitYield(YieldTypes eYield); yield from the cities a road or railroad links this one to directly,
+//until the team can build railroads (Han)
 int CvLuaCity::lGetRoadConnectionTraitYield(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetRoadConnectionTraitYield);
+}
+
+//------------------------------------------------------------------------------
+//int GetRailroadConnectionTraitYield(YieldTypes eYield); yield from the cities an all-railroad route links this one to
+//directly, once the team can build railroads (Han)
+int CvLuaCity::lGetRailroadConnectionTraitYield(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetRailroadConnectionTraitYield);
 }
 
 //------------------------------------------------------------------------------

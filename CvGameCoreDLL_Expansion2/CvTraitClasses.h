@@ -208,6 +208,7 @@ public:
 	int GetForeignBorderCityYieldChange(int i) const;
 	int GetDomesticBorderCityYieldChange(int i) const;
 	int GetRoadConnectedCityYieldChange(int i) const;
+	int GetRailroadConnectedCityYieldChange(int i) const;
 	int GetYieldFromKillsNearBorders(int i) const;
 	int GetYieldChangeInCitiesWithReligion(int i) const;
 	int GetCapitalBuildingYieldModifier(int i) const;
@@ -376,6 +377,7 @@ protected:
 	int* m_paiForeignBorderCityYieldChange;
 	int* m_paiDomesticBorderCityYieldChange;
 	int* m_paiRoadConnectedCityYieldChange;
+	int* m_paiRailroadConnectedCityYieldChange;
 	int* m_paiYieldFromKillsNearBorders;
 	int* m_paiYieldChangeInCitiesWithReligion;
 	int* m_paiCapitalBuildingYieldModifier;
@@ -942,12 +944,20 @@ public:
 		return m_iDomesticBorderCityYieldChange[(int)eYield];
 	};
 	bool IsAnyBorderCityYieldChange() const;
-	// Yield a city gets for each other city, anyone's, a road or railroad links it to directly (Han)
+	// Yield a city gets for each other city, anyone's, a road or railroad links it to directly, until the team can
+	// build railroads (Han)
 	int GetRoadConnectedCityYieldChange(YieldTypes eYield) const
 	{
 		return m_iRoadConnectedCityYieldChange[(int)eYield];
 	};
 	bool IsAnyRoadConnectedCityYieldChange() const;
+	// Yield a city gets for each other city, anyone's, an all-railroad route links it to directly, once the team
+	// can build railroads (Han)
+	int GetRailroadConnectedCityYieldChange(YieldTypes eYield) const
+	{
+		return m_iRailroadConnectedCityYieldChange[(int)eYield];
+	};
+	bool IsAnyRailroadConnectedCityYieldChange() const;
 	// Flat yield for each enemy we kill on or next to our territory (Han)
 	int GetYieldFromKillsNearBorders(YieldTypes eYield) const
 	{
@@ -1212,6 +1222,7 @@ private:
 	int m_iForeignBorderCityYieldChange[NUM_YIELD_TYPES];
 	int m_iDomesticBorderCityYieldChange[NUM_YIELD_TYPES];
 	int m_iRoadConnectedCityYieldChange[NUM_YIELD_TYPES];
+	int m_iRailroadConnectedCityYieldChange[NUM_YIELD_TYPES];
 	int m_iYieldFromKillsNearBorders[NUM_YIELD_TYPES];
 	int m_iYieldChangeInCitiesWithReligion[NUM_YIELD_TYPES];
 	int m_iCapitalBuildingYieldModifier[NUM_YIELD_TYPES];

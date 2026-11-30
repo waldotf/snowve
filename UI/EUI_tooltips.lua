@@ -1889,6 +1889,10 @@ local function getYieldTooltip( city, yieldID, baseYield, totalYield, yieldIconS
 	if yieldID ~= YieldTypes.YIELD_CULTURE and city.GetRoadConnectionTraitYield then
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_ROAD_CONNECTION", city:GetRoadConnectionTraitYield( yieldID ), yieldIconString )
 	end
+	-- Snowve: Han's railroad connection yields, which replace the road ones once Railroad is discovered
+	if yieldID ~= YieldTypes.YIELD_CULTURE and city.GetRailroadConnectionTraitYield then
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_RAILROAD_CONNECTION", city:GetRailroadConnectionTraitYield( yieldID ), yieldIconString )
+	end
 	-- Snowve: Croatia's yields in cities following a religion, same rules as above
 	if yieldID ~= YieldTypes.YIELD_CULTURE and city.GetReligionTraitYield then
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_RELIGION_TRAIT", city:GetReligionTraitYield( yieldID ), yieldIconString )

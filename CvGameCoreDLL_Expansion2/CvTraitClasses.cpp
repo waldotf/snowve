@@ -143,6 +143,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_paiForeignBorderCityYieldChange(NULL),
 	m_paiDomesticBorderCityYieldChange(NULL),
 	m_paiRoadConnectedCityYieldChange(NULL),
+	m_paiRailroadConnectedCityYieldChange(NULL),
 	m_paiYieldFromKillsNearBorders(NULL),
 	m_paiYieldChangeInCitiesWithReligion(NULL),
 	m_paiCapitalBuildingYieldModifier(NULL),
@@ -911,10 +912,18 @@ int CvTraitEntry::GetDomesticBorderCityYieldChange(int i) const
 	return m_paiDomesticBorderCityYieldChange ? m_paiDomesticBorderCityYieldChange[i] : 0;
 }
 
-/// Accessor: yield a city gets for each other city a road or railroad links it to directly (Han)
+/// Accessor: yield a city gets for each other city a road or railroad links it to directly, until the team can
+/// build railroads (Han)
 int CvTraitEntry::GetRoadConnectedCityYieldChange(int i) const
 {
 	return m_paiRoadConnectedCityYieldChange ? m_paiRoadConnectedCityYieldChange[i] : 0;
+}
+
+/// Accessor: yield a city gets for each other city an all-railroad route links it to directly, once the team can
+/// build railroads (Han)
+int CvTraitEntry::GetRailroadConnectedCityYieldChange(int i) const
+{
+	return m_paiRailroadConnectedCityYieldChange ? m_paiRailroadConnectedCityYieldChange[i] : 0;
 }
 
 /// Accessor: flat yield for each enemy killed on or next to our territory (Han)
@@ -1359,6 +1368,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	kUtility.SetYields(m_paiForeignBorderCityYieldChange, "Trait_ForeignBorderCityYieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiDomesticBorderCityYieldChange, "Trait_DomesticBorderCityYieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiRoadConnectedCityYieldChange, "Trait_RoadConnectedCityYieldChanges", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiRailroadConnectedCityYieldChange, "Trait_RailroadConnectedCityYieldChanges", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldFromKillsNearBorders, "Trait_YieldFromKillsNearBorders", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeInCitiesWithReligion, "Trait_YieldChangesInCitiesWithReligion", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiCapitalBuildingYieldModifier, "Trait_CapitalBuildingYieldModifiers", "TraitType", szTraitType);
@@ -1927,6 +1937,7 @@ void CvPlayerTraits::InitPlayerTraits()
 				m_iForeignBorderCityYieldChange[iYield] = trait->GetForeignBorderCityYieldChange(iYield);
 				m_iDomesticBorderCityYieldChange[iYield] = trait->GetDomesticBorderCityYieldChange(iYield);
 				m_iRoadConnectedCityYieldChange[iYield] = trait->GetRoadConnectedCityYieldChange(iYield);
+				m_iRailroadConnectedCityYieldChange[iYield] = trait->GetRailroadConnectedCityYieldChange(iYield);
 				m_iYieldFromKillsNearBorders[iYield] = trait->GetYieldFromKillsNearBorders(iYield);
 				m_iYieldChangeInCitiesWithReligion[iYield] = trait->GetYieldChangeInCitiesWithReligion(iYield);
 				m_iCapitalBuildingYieldModifier[iYield] = trait->GetCapitalBuildingYieldModifier(iYield);
@@ -2064,6 +2075,20 @@ bool CvPlayerTraits::IsAnyRoadConnectedCityYieldChange() const
 	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
 	{
 		if(m_iRoadConnectedCityYieldChange[iYield] != 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/// Does any of this player's traits pay cities for an all-railroad route to another city?
+bool CvPlayerTraits::IsAnyRailroadConnectedCityYieldChange() const
+{
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		if(m_iRailroadConnectedCityYieldChange[iYield] != 0)
 		{
 			return true;
 		}
@@ -2217,6 +2242,7 @@ void CvPlayerTraits::Reset()
 		m_iForeignBorderCityYieldChange[iYield] = 0;
 		m_iDomesticBorderCityYieldChange[iYield] = 0;
 		m_iRoadConnectedCityYieldChange[iYield] = 0;
+		m_iRailroadConnectedCityYieldChange[iYield] = 0;
 		m_iYieldFromKillsNearBorders[iYield] = 0;
 		m_iYieldChangeInCitiesWithReligion[iYield] = 0;
 		m_iCapitalBuildingYieldModifier[iYield] = 0;
@@ -3645,13 +3671,42 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 		ArrayWrapper<int> kCapitalBuildingYieldModifierWrapper(NUM_YIELD_TYPES, m_iCapitalBuildingYieldModifier);
 		kStream >> kCapitalBuildingYieldModifierWrapper;
 	}
+
+	if (uiVersion >= 28)
+	{
+		ArrayWrapper<int> kRailroadConnectedCityYieldChangeWrapper(NUM_YIELD_TYPES, m_iRailroadConnectedCityYieldChange);
+		kStream >> kRailroadConnectedCityYieldChangeWrapper;
+	}
+	else
+	{
+		// A save from before Han's railroad yields: take them from the leader's traits, as InitPlayerTraits does
+		for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+		{
+			m_iRailroadConnectedCityYieldChange[iYield] = 0;
+		}
+		for(size_t uTrait = 0; uTrait < m_vPotentiallyActiveLeaderTraits.size(); uTrait++)
+		{
+			CvTraitEntry* pkTrait = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[uTrait]);
+			if(pkTrait == NULL)
+			{
+				continue;
+			}
+			for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+			{
+				if(pkTrait->GetRailroadConnectedCityYieldChange(iYield) != 0)
+				{
+					m_iRailroadConnectedCityYieldChange[iYield] = pkTrait->GetRailroadConnectedCityYieldChange(iYield);
+				}
+			}
+		}
+	}
 }
 
 /// Serialization write
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-	uint uiVersion = 27;
+	uint uiVersion = 28;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -3839,6 +3894,7 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldFromKillsNearBorders);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldChangeInCitiesWithReligion);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iCapitalBuildingYieldModifier);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iRailroadConnectedCityYieldChange);
 }
 
 // PRIVATE METHODS

@@ -2861,14 +2861,15 @@ local GetCultureTooltip = EUI.GetCultureTooltip
 local GetFaithTooltip = EUI.GetFaithTooltip
 local GetTourismTooltip = EUI.GetTourismTooltip
 
--- Snowve: Snowve's trait yields (Han's road connections, Quebec's borders and gold invested, Croatia's religion) are
--- in the city's base yield, but EUI's tooltip library (Core/EUI_tooltip_library.lua) has no line for them, so the
--- city screen's Food and Gold breakdowns didn't add up to their total. Add them in before the first separator,
+-- Snowve: Snowve's trait yields (Han's road and railroad connections, Quebec's borders and gold invested, Croatia's
+-- religion) are in the city's base yield, but EUI's tooltip library (Core/EUI_tooltip_library.lua) has no line for
+-- them, so the city screen's Food, Gold and Production breakdowns didn't add up to their total. Add them in before the first separator,
 -- unless the library already lists them. The city methods only exist in Snowve's DLL, so each is checked first.
 local g_SnowveTraitYieldLines = {
 	{ "GetBorderTraitYield", "TXT_KEY_YIELD_FROM_BORDERS" },
 	{ "GetGoldSpentTraitYield", "TXT_KEY_YIELD_FROM_GOLD_INVESTED" },
 	{ "GetRoadConnectionTraitYield", "TXT_KEY_YIELD_FROM_ROAD_CONNECTION" },
+	{ "GetRailroadConnectionTraitYield", "TXT_KEY_YIELD_FROM_RAILROAD_CONNECTION" },
 	{ "GetReligionTraitYield", "TXT_KEY_YIELD_FROM_RELIGION_TRAIT" },
 }
 local function SnowveAddTraitYieldLines( tip, city, yieldID, yieldIconString )
@@ -2916,6 +2917,7 @@ local function SnowveWrapYieldTooltip( getTooltip, yieldID, yieldIconString )
 	end
 end
 GetFoodTooltip = SnowveWrapYieldTooltip( GetFoodTooltip, YieldTypes.YIELD_FOOD, "[ICON_FOOD]" )
+GetProductionTooltip = SnowveWrapYieldTooltip( GetProductionTooltip, YieldTypes.YIELD_PRODUCTION, "[ICON_PRODUCTION]" )
 if civ5_mode then
 	GetGoldTooltip = SnowveWrapYieldTooltip( GetGoldTooltip, YieldTypes.YIELD_GOLD, "[ICON_GOLD]" )
 end

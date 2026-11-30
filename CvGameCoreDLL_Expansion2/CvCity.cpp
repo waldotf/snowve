@@ -1005,6 +1005,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_bTouchingForeignBorder = false;
 	m_bTouchingOwnCityBorder = false;
 	m_iNumRoadConnectedCities = 0;
+	m_iNumRailroadConnectedCities = 0;
 	m_iGoldSpentTowardsTraitYields = 0;
 	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
 	{
@@ -9000,7 +9001,7 @@ int CvCity::GetJONSCulturePerTurnFromGreatWorks() const
 int CvCity::GetJONSCulturePerTurnFromTraits() const
 {
 	VALIDATE_OBJECT
-	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderTraitYield(YIELD_CULTURE) + GetGoldSpentTraitYield(YIELD_CULTURE) + GetRoadConnectionTraitYield(YIELD_CULTURE) + GetReligionTraitYield(YIELD_CULTURE);
+	return GET_PLAYER(m_eOwner).GetPlayerTraits()->GetCityCultureBonus() + GetBorderTraitYield(YIELD_CULTURE) + GetGoldSpentTraitYield(YIELD_CULTURE) + GetRoadConnectionTraitYield(YIELD_CULTURE) + GetRailroadConnectionTraitYield(YIELD_CULTURE) + GetReligionTraitYield(YIELD_CULTURE);
 }
 
 //	--------------------------------------------------------------------------------
@@ -9426,12 +9427,13 @@ void CvCity::UpdateBorderFlags()
 
 //	--------------------------------------------------------------------------------
 /// Yield this city gets for each other city, anyone's, that a road or railroad links it to directly (Han), for at
-/// most ROAD_CONNECTED_CITY_YIELD_MAX_CITIES cities (a flat amount per city, so 3 cities and +1 Food = +3 Food at most)
+/// most ROAD_CONNECTED_CITY_YIELD_MAX_CITIES cities (a flat amount per city, so 3 cities and +1 Food = +3 Food at most).
+/// Stops once the team can build railroads: GetRailroadConnectionTraitYield takes over then.
 int CvCity::GetRoadConnectionTraitYield(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
 	int iNumCities = m_iNumRoadConnectedCities;
-	if(iNumCities <= 0)
+	if(iNumCities <= 0 || IsRailroadConnectionTraitEra())
 	{
 		return 0;
 	}
@@ -9443,6 +9445,36 @@ int CvCity::GetRoadConnectionTraitYield(YieldTypes eIndex) const
 	}
 
 	return iNumCities * GET_PLAYER(getOwner()).GetPlayerTraits()->GetRoadConnectedCityYieldChange(eIndex);
+}
+
+//	--------------------------------------------------------------------------------
+/// Yield this city gets for each other city, anyone's, that a route of railroad all the way links it to directly,
+/// once the team can build railroads (Han); capped like the road yield above, by the same define
+int CvCity::GetRailroadConnectionTraitYield(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	int iNumCities = m_iNumRailroadConnectedCities;
+	if(iNumCities <= 0 || !IsRailroadConnectionTraitEra())
+	{
+		return 0;
+	}
+
+	const int iMaxCities = GC.getROAD_CONNECTED_CITY_YIELD_MAX_CITIES();
+	if(iMaxCities > 0 && iNumCities > iMaxCities)
+	{
+		iNumCities = iMaxCities;
+	}
+
+	return iNumCities * GET_PLAYER(getOwner()).GetPlayerTraits()->GetRailroadConnectedCityYieldChange(eIndex);
+}
+
+//	--------------------------------------------------------------------------------
+/// Has this city's team discovered railroads (the best route it can build is the railroad), so that the road
+/// connection yields have given way to the railroad ones? Read from the team, so it switches the turn the tech comes.
+bool CvCity::IsRailroadConnectionTraitEra() const
+{
+	VALIDATE_OBJECT
+	return GET_TEAM(getTeam()).GetBestPossibleRoute() >= ROUTE_RAILROAD;
 }
 
 //	--------------------------------------------------------------------------------
@@ -9542,6 +9574,24 @@ int CvCity::GetNumRoadConnectedCities() const
 	return m_iNumRoadConnectedCities;
 }
 
+int CvCity::GetNumRailroadConnectedCities() const
+{
+	VALIDATE_OBJECT
+	return m_iNumRailroadConnectedCities;
+}
+
+//	--------------------------------------------------------------------------------
+/// Works out both counts once a turn (doTurn). Nothing reads a count unless a trait pays for it, and the search is
+/// not free, so each runs only for a trait that pays; the road one also stops once railroads replace it. The railroad
+/// count is kept up before then, so the switch pays at once the turn Railroad is discovered.
+void CvCity::UpdateRoadConnectedCities()
+{
+	VALIDATE_OBJECT
+	const CvPlayerTraits* pTraits = GET_PLAYER(getOwner()).GetPlayerTraits();
+	m_iNumRoadConnectedCities = (pTraits->IsAnyRoadConnectedCityYieldChange() && !IsRailroadConnectionTraitEra()) ? CountRouteConnectedCities(false) : 0;
+	m_iNumRailroadConnectedCities = pTraits->IsAnyRailroadConnectedCityYieldChange() ? CountRouteConnectedCities(true) : 0;
+}
+
 //	--------------------------------------------------------------------------------
 /// How many other cities, anyone's, does a road or railroad link this city to directly? (Han)
 /// The road network is every unpillaged land route tile plus every city tile. A breadth-first search from this
@@ -9550,14 +9600,13 @@ int CvCity::GetNumRoadConnectedCities() const
 /// third city or lies next to one. So in a chain a - b - c, a counts b but not c, and a longer road around b
 /// doesn't make c count either. On a hex map the tiles around a city all touch their neighbours, which is why
 /// passing next to a city counts as going through it: two roads arriving at Pei from neighbouring sides meet
-/// just outside it. Only land routes count, so harbors and water connections do not.
-void CvCity::UpdateRoadConnectedCities()
+/// just outside it. Only land routes count, so harbors and water connections do not. With bRailroadOnly the network
+/// is unpillaged railroad tiles plus city tiles, so a road tile anywhere on the way breaks the connection.
+int CvCity::CountRouteConnectedCities(bool bRailroadOnly) const
 {
 	VALIDATE_OBJECT
 	int iNumConnected = 0;
 
-	// Nothing reads the answer unless a trait pays for it, and the search is not free
-	if(GET_PLAYER(getOwner()).GetPlayerTraits()->IsAnyRoadConnectedCityYieldChange())
 	{
 		CvMap& kMap = GC.getMap();
 		const int iNumPlots = kMap.numPlots();
@@ -9590,7 +9639,8 @@ void CvCity::UpdateRoadConnectedCities()
 				}
 
 				const bool bCity = pAdjacentPlot->isCity();
-				if(!bCity && (pAdjacentPlot->getRouteType() == NO_ROUTE || pAdjacentPlot->IsRoutePillaged()))
+				if(!bCity && (pAdjacentPlot->getRouteType() == NO_ROUTE || pAdjacentPlot->IsRoutePillaged() ||
+				              (bRailroadOnly && pAdjacentPlot->getRouteType() != ROUTE_RAILROAD)))
 				{
 					continue;
 				}
@@ -9683,7 +9733,7 @@ void CvCity::UpdateRoadConnectedCities()
 		}
 	}
 
-	m_iNumRoadConnectedCities = iNumConnected;
+	return iNumConnected;
 }
 
 //	--------------------------------------------------------------------------------
@@ -11683,6 +11733,7 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 		iValue += GetBorderTraitYield(eIndex);
 		iValue += GetGoldSpentTraitYield(eIndex);
 		iValue += GetRoadConnectionTraitYield(eIndex);
+		iValue += GetRailroadConnectionTraitYield(eIndex);
 		iValue += GetReligionTraitYield(eIndex);
 	}
 	iValue += GetBaseYieldRateFromGreatWorks(eIndex); // NQMP GJS - Artistic Genius fix to add science to Great Works
@@ -16362,6 +16413,15 @@ void CvCity::read(FDataStream& kStream)
 		kStream >> m_iNumRoadConnectedCities;
 	}
 
+	if(uiVersion >= 12)
+	{
+		kStream >> m_iNumRailroadConnectedCities;
+	}
+	else
+	{
+		m_iNumRailroadConnectedCities = 0;
+	}
+
 	if(uiVersion >= 10)
 	{
 		for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
@@ -16391,8 +16451,8 @@ void CvCity::write(FDataStream& kStream) const
 {
 	VALIDATE_OBJECT
 
-	// Current version number (11: auto-promotion wishlists)
-	uint uiVersion = 11;
+	// Current version number (11: auto-promotion wishlists, 12: railroad-connected cities)
+	uint uiVersion = 12;
 	kStream << uiVersion;
 
 	kStream << m_iID;
@@ -16616,6 +16676,7 @@ void CvCity::write(FDataStream& kStream) const
 		kStream << m_aiGoldSpentTraitYield[iYield];
 	}
 	kStream << m_iNumRoadConnectedCities;
+	kStream << m_iNumRailroadConnectedCities;
 	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
 	{
 		kStream << m_aiNearbyHillPlotYield[iYield];

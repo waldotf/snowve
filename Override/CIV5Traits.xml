@@ -12167,7 +12167,8 @@
 	<!-- Han (Liu Bang). Unique ability Silk Road: Trait_RoadConnectedCityYieldChanges pays a city once
 	     for each other city, anyone's, that a road or railroad links it to without passing through another
 	     city (CvCity::UpdateRoadConnectedCities, refreshed each turn), for at most
-	     ROAD_CONNECTED_CITY_YIELD_MAX_CITIES (3, GlobalDefines.xml) cities, and Trait_YieldFromKillsNearBorders
+	     ROAD_CONNECTED_CITY_YIELD_MAX_CITIES (3, GlobalDefines.xml) cities, until the team can build railroads;
+	     then Trait_RailroadConnectedCityYieldChanges pays per all-railroad connection instead, and Trait_YieldFromKillsNearBorders
 	     pays a flat amount for each enemy killed on or next to Han territory (CvPlayer::DoYieldBonusFromKill).
 	     Border Tribe: Improvements.JustOutsideBorders and BecomesBarbarianCamp. Zhuge Nu: the Composite
 	     Bowman 30% cheaper (Cost 53, Faith 105) with PROMOTION_LOGISTICS and no upgrade (no
@@ -12190,6 +12191,22 @@
 			<Yield>1</Yield>
 		</Row>
 	</Trait_RoadConnectedCityYieldChanges>
+
+	<!-- Once the team can build railroads, Trait_RoadConnectedCityYieldChanges stops and these pay instead, per other
+	     city a route of railroad all the way links the city to (same rules and cap otherwise,
+	     CvCity::GetRailroadConnectionTraitYield). -->
+	<Table name="Trait_RailroadConnectedCityYieldChanges">
+		<Column name="TraitType" type="text" reference="Traits(Type)"/>
+		<Column name="YieldType" type="text" reference="Yields(Type)"/>
+		<Column name="Yield" type="integer"/>
+	</Table>
+	<Trait_RailroadConnectedCityYieldChanges>
+		<Row>
+			<TraitType>TRAIT_HAN_SILK_ROAD</TraitType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Trait_RailroadConnectedCityYieldChanges>
 
 	<Table name="Trait_YieldFromKillsNearBorders">
 		<Column name="TraitType" type="text" reference="Traits(Type)"/>

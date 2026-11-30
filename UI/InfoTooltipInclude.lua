@@ -891,6 +891,14 @@ function GetYieldTooltip(pCity, iYieldType, iBase, iTotal, strIconString, strMod
 			strYieldBreakdown = strYieldBreakdown .. "[NEWLINE]";
 		end
 	end
+	-- Snowve: Han's railroad connection yields, which replace the road ones once Railroad is discovered
+	if (iYieldType ~= YieldTypes.YIELD_CULTURE and pCity.GetRailroadConnectionTraitYield ~= nil) then
+		local iYieldFromRailroads = pCity:GetRailroadConnectionTraitYield(iYieldType);
+		if (iYieldFromRailroads ~= 0) then
+			strYieldBreakdown = strYieldBreakdown .. "[ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_YIELD_FROM_RAILROAD_CONNECTION", iYieldFromRailroads, strIconString);
+			strYieldBreakdown = strYieldBreakdown .. "[NEWLINE]";
+		end
+	end
 	-- Snowve: Croatia's yields in cities following a religion, same rules as above
 	if (iYieldType ~= YieldTypes.YIELD_CULTURE and pCity.GetReligionTraitYield ~= nil) then
 		local iYieldFromReligionTrait = pCity:GetReligionTraitYield(iYieldType);

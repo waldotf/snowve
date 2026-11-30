@@ -396,11 +396,15 @@ public:
 	bool IsTouchingOwnCityBorder() const;
 	void UpdateBorderFlags();
 	int GetRoadConnectionTraitYield(YieldTypes eIndex) const;
+	int GetRailroadConnectionTraitYield(YieldTypes eIndex) const;
+	bool IsRailroadConnectionTraitEra() const;
 	int GetReligionTraitYield(YieldTypes eIndex) const;
 	int GetCapitalBuildingTraitModifier(YieldTypes eIndex) const;
 	void SpawnResource(ResourceTypes eResource);
 	int GetNumCapitalTraitBuildings() const;
 	int GetNumRoadConnectedCities() const;
+	int GetNumRailroadConnectedCities() const;
+	int CountRouteConnectedCities(bool bRailroadOnly) const;
 	void UpdateRoadConnectedCities();
 
 	int GetJONSCulturePerTurnFromReligion() const;
@@ -985,6 +989,9 @@ protected:
 	// another city. Worked out once a turn in doTurn like the border flags, so it lags a new or pillaged
 	// road by a turn (Han).
 	int m_iNumRoadConnectedCities;
+	// The same, counting only routes that are railroad all the way (cities count as railroad). Worked out with the
+	// road count; the road count is no longer worked out once the team can build railroads (Han).
+	int m_iNumRailroadConnectedCities;
 	// Yield on each Hills tile this city works that is the city tile or next to it, from buildings
 	// (Building_NearbyHillYieldChanges, Croatia's Utvrda).
 	int m_aiNearbyHillPlotYield[NUM_YIELD_TYPES];
