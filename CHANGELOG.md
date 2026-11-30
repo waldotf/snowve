@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Social policies
+
+- Expansion:
+  - Craft Guilds: +1 Culture and +1 Happiness in every city (was +1 Happiness and +1 Culture from Workshops, Windmills and Factories).
+  - Fortified Cities: +1 Food and +3 Production in all cities (was +2 Production). New: cities +33% Combat Strength. +1 Production from defensive buildings as before.
+  - Fertile Rivers: new: land units +15% Combat Strength when defending. +1 Food from river tiles as before.
+  - Finisher: a Governor's Mansion in every city. +1 Production, Food, Gold and Culture from Governor's Mansions (was +3).
+  - Colonialism: unchanged. Newly founded cities still get the free Worker; Governor's Mansions from the finisher bring none.
+
+### Wonders
+
+- Forbidden Palace: unlocked with Civil Service (was Chemistry), costs 300 Production (was 400). +2 Production from Workshops and +50% Production towards Workshops and Aqueducts in all cities (was +1 Production from Workshops, Windmills and Factories and +50% Production towards them).
+
 ## 8.5.3-B4.4
 
 ### Social policies

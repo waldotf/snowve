@@ -35506,19 +35506,7 @@
 			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NEUSCHWANSTEIN</BuildingType>
@@ -38770,11 +38758,6 @@
 			<BuildingType>BUILDING_BOROBUDUR</BuildingType> 
 			<UnitType>UNIT_MISSIONARY</UnitType> 
 			<NumUnits>3</NumUnits> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GOVERNORS_MANSION</BuildingType> 
-			<UnitType>UNIT_WORKER</UnitType> 
-			<NumUnits>1</NumUnits> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_STPETERS</BuildingType> 
@@ -43104,12 +43087,7 @@
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
-			<ProductionModifier>50</ProductionModifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
 			<ProductionModifier>50</ProductionModifier>
 		</Row>
 
@@ -46991,14 +46969,14 @@
 			<Help>TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP</Help> 
 			<Quote>TXT_KEY_WONDER_FORBIDDENPALACE_QUOTE</Quote>
 			<NukeImmune>true</NukeImmune>
-			<Cost>400</Cost>
+			<Cost>300</Cost>
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_FORBIDDEN_PALACE</BuildingClass> 
 			<ArtDefineTag>FORBIDDEN CITY</ArtDefineTag> 
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra> 
-			<PrereqTech>TECH_CHEMISTRY</PrereqTech> 
+			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech> 
 			<PolicyBranchType>POLICY_BRANCH_EXPLORATION</PolicyBranchType> 
 			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
 			<GreatPeopleRateChange>1</GreatPeopleRateChange>
@@ -190554,6 +190532,7 @@
 		<Column name="InternationalTradeRoutesChange" type="INTEGER" default="0" />
 		<Column name="TrainedUnitPromotionType" type="text"  default="NULL"/>
 		<Column name="FreeBuildingAllCities" type="text"  default="NULL"/>
+		<Column name="NewCityFreeUnitClass" type="text" default="NULL"/>
 		<Column name="FreeBuildingNumCities" type="INTEGER" default="0" />
 		<Column name="FreeBuildingCapital" type="text"  default="NULL"/>
 		<Column name="HappinessPerGreatWork" type="INTEGER" default="0" />
@@ -199820,7 +199799,7 @@
 			<UnitGoldMaintenanceMod>0</UnitGoldMaintenanceMod> 
 			<UnitSupplyMod>0</UnitSupplyMod> 
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
-			<CityStrengthMod>0</CityStrengthMod> 
+			<CityStrengthMod>33</CityStrengthMod> 
 			<CityGrowthMod>0</CityGrowthMod> 
 			<CapitalGrowthMod>0</CapitalGrowthMod> 
 			<SettlerProductionModifier>0</SettlerProductionModifier> 
@@ -200214,6 +200193,7 @@
 			<TourismPerWonder>0</TourismPerWonder> 
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>2</ExtraTerritoryClaim> 
+			<NewCityFreeUnitClass>UNITCLASS_WORKER</NewCityFreeUnitClass>
 		</Row>
 		<Row> 
 			<ID>60</ID> 
@@ -200228,7 +200208,7 @@
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
-			<CulturePerCity>0</CulturePerCity> 
+			<CulturePerCity>1</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
 			<CulturePerTechResearched>0</CulturePerTechResearched> 
@@ -200258,7 +200238,7 @@
 			<GreatScientistRateModifier>0</GreatScientistRateModifier> 
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier> 
 			<ExtraHappiness>0</ExtraHappiness> 
-			<ExtraHappinessPerCity>0</ExtraHappinessPerCity> 
+			<ExtraHappinessPerCity>1</ExtraHappinessPerCity> 
 			<UnhappinessMod>0</UnhappinessMod> 
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
 			<OccupiedPopulationUnhappinessMod>0</OccupiedPopulationUnhappinessMod> 
@@ -200692,6 +200672,7 @@
 			<TourismPerWonder>0</TourismPerWonder> 
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim> 
+			<FreeBuildingAllCities>BUILDING_GOVERNORS_MANSION</FreeBuildingAllCities>
 		</Row>
 		<Row> 
 			<ID>63</ID> 
@@ -208701,25 +208682,10 @@
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType> 
 			<CultureChange>1</CultureChange> 
 		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
-			<CultureChange>3</CultureChange>
+			<CultureChange>1</CultureChange>
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_SILK</PolicyType> 
@@ -208790,21 +208756,6 @@
 		<Row> 
 			<PolicyType>POLICY_SILK</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType> 
-			<Happiness>1</Happiness> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
-			<Happiness>1</Happiness> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
-			<Happiness>1</Happiness> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
 			<Happiness>1</Happiness> 
 		</Row>
 		<Row> 
@@ -209467,19 +209418,19 @@
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType>
@@ -209744,7 +209695,7 @@
 		<Row> 
 			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_FIVE_YEAR_PLAN</PolicyType> 
@@ -210648,6 +210599,10 @@
 		<Row> 
 			<PolicyType>POLICY_AFFINITY</PolicyType> 
 			<PromotionType>PROMOTION_AFFINITY</PromotionType> 
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType> 
@@ -271259,6 +271214,19 @@
 	<Row><ID>387</ID><Type>PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</Type><Description>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</Description><Help>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</PediaEntry><DoublePillageHeal>true</DoublePillageHeal></Row>
 	<Row><ID>388</ID><Type>PROMOTION_WH_HERALD_OF_SIGMAR</Type><Description>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR</Description><Help>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><GoldenAgeValueFromKills>100</GoldenAgeValueFromKills><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR</PediaEntry></Row>
 	<Row><ID>389</ID><Type>PROMOTION_OLMEC_ALTAR_BLESSING</Type><Description>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING</Description><Help>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><ExperiencePercent>33</ExperiencePercent><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING</PediaEntry></Row>
+		<Row>
+			<ID>390</ID>
+			<Type>PROMOTION_FERTILE_RIVERS</Type>
+			<Description>TXT_KEY_PROMOTION_FERTILE_RIVERS</Description>
+			<Help>TXT_KEY_PROMOTION_FERTILE_RIVERS_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<DefenseMod>15</DefenseMod>
+			<PediaType>PEDIA_SHARED</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_FERTILE_RIVERS</PediaEntry>
+		</Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -271868,6 +271836,46 @@
 	<UnitPromotions_UnitCombats>
 		<Delete />
 
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_EMBARKATION</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 

@@ -56,7 +56,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Exchange**: finisher +25% Food, Culture and Production from Trade Routes.
 - **Art of War**: Epic Training +8 XP per Great Work in the city. War Heroes: units trained in a city with a Gallery get +2% Combat Strength per level. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military Production in its city.
 - **Feudalism**: Landed Knights +15% Production towards Mounted and Armored units. Affinity: Mounted and Armored units earn 50% more XP.
-- **Expansion**: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects).
+- **Expansion**: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects). Craft Guilds +1 Culture and +1 Happiness in every city. Fortified Cities +3 Production in all cities, cities +33% Combat Strength. Fertile Rivers: land units +15% Combat Strength when defending. Finisher: a Governor's Mansion in every city, +1 of each yield from Governor's Mansions (was +3).
 - **Autocracy**: Lightning Warfare gives Armored units +15% Combat Strength when attacking.
 
 ## Religion
@@ -84,7 +84,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - Archers cannot take Targeting. Siege units cannot take Range or Logistics.
 - Repairing a pillaged road or improvement takes several turns.
 - **Hanging Gardens**: 225 Production. +8 Food.
-- **Forbidden Palace**: 400 Production. +50% Production towards Workshops, Windmills and Factories, and +1 Production from each of them.
+- **Forbidden Palace**: Civil Service, 300 Production. +2 Production from Workshops, +50% Production towards Workshops and Aqueducts.
 - **Terracotta Army** (Metal Casting, 315 Production): a free Armory in its city and a Terracotta Warrior (20 Combat Strength, March), +1 Great Engineer point. Duplicates no units.
 - **Red Fort**: defensive buildings in all cities of its team are 25% more effective.
 - **Serai**: +1 air unit slot, Airlift to cities with a Serai or Airport.
