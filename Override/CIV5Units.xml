@@ -46976,7 +46976,7 @@
 			<BuildingClass>BUILDINGCLASS_FORBIDDEN_PALACE</BuildingClass> 
 			<ArtDefineTag>FORBIDDEN CITY</ArtDefineTag> 
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra> 
-			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
+			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech> 
 			<PolicyBranchType>POLICY_BRANCH_EXPLORATION</PolicyBranchType> 
 			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
 			<GreatPeopleRateChange>1</GreatPeopleRateChange>

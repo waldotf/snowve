@@ -12,7 +12,7 @@
 
 ### Wonders
 
-- Forbidden Palace: unlocked with Metal Casting (was Chemistry), costs 300 Production (was 400). +2 Production from Workshops and +50% Production towards Workshops and Aqueducts in all cities (was +1 Production from Workshops, Windmills and Factories and +50% Production towards them).
+- Forbidden Palace: unlocked with Civil Service (was Chemistry), costs 300 Production (was 400). +2 Production from Workshops and +50% Production towards Workshops and Aqueducts in all cities (was +1 Production from Workshops, Windmills and Factories and +50% Production towards them).
 
 ## 8.5.3-B4.4
 

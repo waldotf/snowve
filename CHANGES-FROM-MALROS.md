@@ -84,7 +84,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - Archers cannot take Targeting. Siege units cannot take Range or Logistics.
 - Repairing a pillaged road or improvement takes several turns.
 - **Hanging Gardens**: 225 Production. +8 Food.
-- **Forbidden Palace**: Metal Casting, 300 Production. +2 Production from Workshops, +50% Production towards Workshops and Aqueducts.
+- **Forbidden Palace**: Civil Service, 300 Production. +2 Production from Workshops, +50% Production towards Workshops and Aqueducts.
 - **Terracotta Army** (Metal Casting, 315 Production): a free Armory in its city and a Terracotta Warrior (20 Combat Strength, March), +1 Great Engineer point. Duplicates no units.
 - **Red Fort**: defensive buildings in all cities of its team are 25% more effective.
 - **Serai**: +1 air unit slot, Airlift to cities with a Serai or Airport.
