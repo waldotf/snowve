@@ -3464,7 +3464,12 @@ function GetClimateLatitudeAtPlot(iX, iY)
 		end
 		lat = 1 - (Map.PlotDistance(0, iH - 1, iX, iY) / maxDist);
 	else
-		lat = math.abs((iH / 2) - iY) / (iH / 2);
+		-- Snowve: measured from the true middle, (iH - 1) / 2, so the south
+		-- (y = 0) and north (y = iH - 1) edge rows both come out at 1. The
+		-- stock iH / 2 put the equator half a row north, which left the north
+		-- edge a whole row warmer than the south (12/13 on 26 rows).
+		local mid = (iH - 1) / 2;
+		lat = math.abs(mid - iY) / mid;
 	end
 	lat = lat + (128 - variation:GetHeight(iX, iY)) / (255.0 * 5.0);
 	lat = scale * (math.clamp(lat, 0, 1));
@@ -8752,12 +8757,12 @@ end
 -- Standard climate's tundra at the north and south edges: the latitude band
 -- (GetClimateLatitudeAtPlot's distance from the middle row plus noise) at the
 -- fixed scale STANDARD_TUNDRA_SCALE, the same on every map (see
--- TerrainGenerator:GetLatitudeAtPlot). At the stock 0.7 threshold that gave
--- about 100/75/35/0% of the edge row and the 1, 2 and 3 rows in (south edge;
--- the north edge is a row warmer, from the stock formula's equator at row
--- iH/2); 0.69 makes it 100/80/40.
+-- TerrainGenerator:GetLatitudeAtPlot), and the same at both edges. At the
+-- stock 0.7 threshold that gave about 100/75/35/0% of the edge row and the
+-- 1, 2 and 3 rows in on 26 rows; 0.688 makes it 100/80/40 (rows step 1/12.5
+-- in latitude, from the middle at (iH - 1) / 2).
 STANDARD_TUNDRA_SCALE = 0.8;
-STANDARD_TUNDRA_LATITUDE = 0.69;
+STANDARD_TUNDRA_LATITUDE = 0.688;
 -- The bands can't reach 3 rows in on the middle roll, so that row (from each
 -- edge) gets its own chance: each land tile there that isn't already
 -- tundra or snow becomes tundra on this percent. Barrier columns are left out.
