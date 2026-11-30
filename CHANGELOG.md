@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Religion
+
+- Defender's Fervor: +2 Production from Castles again.
+
 ## 8.5.3-B4.4
 
 ### Social policies
