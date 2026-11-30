@@ -160,6 +160,10 @@ CvBeliefEntry::CvBeliefEntry() :
 	m_piLakePlotYieldChange(NULL),
 #endif
 	m_pbFaithPurchaseUnitEraEnabled(NULL),
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+	m_piBuildingClassFaithPurchaseCost(NULL),
+	m_piBuildingClassFaithPurchaseCostPerCity(NULL),
+#endif
 	m_pbBuildingClassEnabled(NULL)
 {
 }
@@ -857,6 +861,24 @@ bool CvBeliefEntry::IsBuildingClassEnabled(int i) const
 	return m_pbBuildingClassEnabled ? m_pbBuildingClassEnabled[i] : false;
 }
 
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+/// Base faith cost to buy this building class (0 = not enabled by this belief)
+int CvBeliefEntry::GetBuildingClassFaithPurchaseCost(int i) const
+{
+	CvAssertMsg(i > -1, "Index out of bounds");
+	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
+	return m_piBuildingClassFaithPurchaseCost ? m_piBuildingClassFaithPurchaseCost[i] : 0;
+}
+
+/// Extra faith cost per city of the buyer
+int CvBeliefEntry::GetBuildingClassFaithPurchaseCostPerCity(int i) const
+{
+	CvAssertMsg(i > -1, "Index out of bounds");
+	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
+	return m_piBuildingClassFaithPurchaseCostPerCity ? m_piBuildingClassFaithPurchaseCostPerCity[i] : 0;
+}
+#endif
+
 /// Load XML data
 bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& kUtility)
 {
@@ -992,6 +1014,10 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	kUtility.PopulateArrayByValue(m_paiYieldChangePerXPop, "Yields", "Belief_YieldChangePerXPop", "YieldType", "BeliefType", szBeliefType, "Population");
 	kUtility.PopulateArrayByExistence(m_pbFaithPurchaseUnitEraEnabled, "Eras", "Belief_EraFaithUnitPurchase", "EraType", "BeliefType", szBeliefType);
 	kUtility.PopulateArrayByExistence(m_pbBuildingClassEnabled, "BuildingClasses", "Belief_BuildingClassFaithPurchase", "BuildingClassType", "BeliefType", szBeliefType);
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+	kUtility.PopulateArrayByValue(m_piBuildingClassFaithPurchaseCost, "BuildingClasses", "Belief_BuildingClassFaithPurchaseCosts", "BuildingClassType", "BeliefType", szBeliefType, "Cost");
+	kUtility.PopulateArrayByValue(m_piBuildingClassFaithPurchaseCostPerCity, "BuildingClasses", "Belief_BuildingClassFaithPurchaseCosts", "BuildingClassType", "BeliefType", szBeliefType, "CostPerCity");
+#endif
 
 	//ImprovementYieldChanges
 	{
@@ -2347,6 +2373,33 @@ bool CvReligionBeliefs::IsDeusVult() const
 	}
 
 	return false;
+}
+#endif
+
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+/// Lowest faith cost (before modifiers) at which a belief of this religion lets a city buy this building class; 0 = none
+int CvReligionBeliefs::GetBuildingClassFaithPurchaseCost(BuildingClassTypes eType, int iNumCities) const
+{
+	CvBeliefXMLEntries* pBeliefs = GC.GetGameBeliefs();
+	int iBest = 0;
+
+	for(int i = 0; i < pBeliefs->GetNumBeliefs(); i++)
+	{
+		if(HasBelief((BeliefTypes)i))
+		{
+			const CvBeliefEntry* pEntry = pBeliefs->GetEntry(i);
+			if(pEntry && pEntry->GetBuildingClassFaithPurchaseCost(eType) > 0)
+			{
+				int iCost = pEntry->GetBuildingClassFaithPurchaseCost(eType) + pEntry->GetBuildingClassFaithPurchaseCostPerCity(eType) * iNumCities;
+				if(iBest == 0 || iCost < iBest)
+				{
+					iBest = iCost;
+				}
+			}
+		}
+	}
+
+	return iBest;
 }
 #endif
 

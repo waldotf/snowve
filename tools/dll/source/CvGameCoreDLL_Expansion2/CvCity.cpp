@@ -6699,6 +6699,26 @@ int CvCity::GetPurchaseCost(BuildingTypes eBuilding)
 	return iCost;
 }
 
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+//	--------------------------------------------------------------------------------
+/// Faith cost (before modifiers) at which this city's majority religion lets it buy the building class; 0 = not enabled
+int CvCity::GetBeliefBuildingClassFaithPurchaseCost(BuildingClassTypes eBuildingClass) const
+{
+	if (eBuildingClass == NO_BUILDINGCLASS)
+		return 0;
+
+	ReligionTypes eMajority = GetCityReligions()->GetReligiousMajority();
+	if (eMajority <= RELIGION_PANTHEON)
+		return 0;
+
+	const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, getOwner());
+	if (pReligion == NULL)
+		return 0;
+
+	return pReligion->m_Beliefs.GetBuildingClassFaithPurchaseCost(eBuildingClass, GET_PLAYER(getOwner()).getNumCities());
+}
+#endif
+
 //	--------------------------------------------------------------------------------
 #ifdef AUI_CONSTIFY
 int CvCity::GetFaithPurchaseCost(BuildingTypes eBuilding) const
@@ -6720,6 +6740,13 @@ int CvCity::GetFaithPurchaseCost(BuildingTypes eBuilding)
 	if (GET_PLAYER(getOwner()).GetPlayerTraits()->IsBuildingClassFaithPurchaseEnabled((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType()))
 	{
 		iCost = pkBuildingInfo->GetTraitFaithCost();
+	}
+	else
+#endif
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+	if (GetBeliefBuildingClassFaithPurchaseCost((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType()) > 0)
+	{
+		iCost = GetBeliefBuildingClassFaithPurchaseCost((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType());
 	}
 	else
 #endif
@@ -17552,6 +17579,20 @@ bool CvCity::IsCanPurchase(bool bTestPurchaseCost, bool bTestTrainable, UnitType
 					return false;
 				}
 #endif
+			}
+#endif
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+			else if (GetBeliefBuildingClassFaithPurchaseCost((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType()) > 0)
+			{
+				// Like gold purchases: a building already in this city's queue may be bought
+				if (!canConstruct(eBuildingType, false, !bTestTrainable, true /*bIgnoreCost*/))
+				{
+					bool bAlreadyUnderConstruction = canConstruct(eBuildingType, true, !bTestTrainable, true /*bIgnoreCost*/) && getFirstBuildingOrder(eBuildingType) != -1;
+					if (!bAlreadyUnderConstruction)
+					{
+						return false;
+					}
+				}
 			}
 #endif
 			else

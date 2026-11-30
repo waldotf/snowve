@@ -25462,6 +25462,168 @@
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
 	</Belief_BuildingClassYieldChanges>
 	
 	
@@ -27815,6 +27977,69 @@
         <Yield>1</Yield>
     </Row>
 </Belief_LakePlotYieldChanges>
+
+<Table name="Belief_BuildingClassFaithPurchaseCosts">
+    <Column name="BeliefType" type="text" reference="Beliefs(Type)" />
+    <Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+    <Column name="Cost" type="integer" default="0" />
+    <Column name="CostPerCity" type="integer" default="0" />
+</Table>
+<Belief_BuildingClassFaithPurchaseCosts>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+</Belief_BuildingClassFaithPurchaseCosts>
 
 
 
@@ -32247,6 +32472,16 @@
 			<Reformation>false</Reformation>
 			<ExtraTradeRoutes>1</ExtraTradeRoutes>
 			<FaithPerIncomingTradeRoute>2</FaithPerIncomingTradeRoute>
+		</Row>
+		<Row>
+			<Type>BELIEF_SANCTIFIED_INNOVATIONS</Type>
+			<Description>TXT_KEY_BELIEF_SANCTIFIED_INNOVATIONS</Description>
+			<ShortDescription>TXT_KEY_BELIEF_SANCTIFIED_INNOVATIONS_SHORT</ShortDescription>
+			<Pantheon>false</Pantheon>
+			<Founder>false</Founder>
+			<Follower>false</Follower>
+			<Enhancer>true</Enhancer>
+			<Reformation>false</Reformation>
 		</Row>
 	</Beliefs>
 

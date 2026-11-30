@@ -63,7 +63,8 @@ g_MalrosChanges = {
    "World Church: +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold per 3 followers in foreign cities. Kotel: +6 [ICON_HAPPINESS_1] Happiness. Hawk's Spirit: Aqueducts +3 [ICON_GOLD] Gold, +3 [ICON_FOOD] Food. Divine Inspiration: +2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders.",
    "Indulgences: +1 [ICON_PRODUCTION] Production, [ICON_CULTURE] Culture, [ICON_PEACE] Faith, [ICON_GOLD] Gold, [ICON_RESEARCH] Science and [ICON_FOOD] Food in cities following this religion. The Covenant: +3 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold from Luxury resources. Karma: +1 [ICON_RESEARCH] Science and +1 [ICON_GOLD] Gold from Monuments and Amphitheaters.",
    "Sacred Sites: +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food and +2 [ICON_GOLD] Gold in cities with 1 religious building, +3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food and +2 [ICON_GOLD] Gold with 2 or more.",
-   "Defender's Fervor: +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold in cities following this religion, +1 [ICON_HAPPINESS_1] Happiness from Walls."
+   "Defender's Fervor: +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold in cities following this religion, +1 [ICON_HAPPINESS_1] Happiness from Walls.",
+   "[COLOR_YELLOW]Sanctified Innovations[ENDCOLOR] (enhancer): Heroic Epic, National Epic, Grand Temple, National Treasury, Circus Maximus, National College, Ironworks, Oxford University and Hermitage can be purchased with [ICON_PEACE] Faith (200, +50 per city) and give +1 [ICON_PEACE] Faith, +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science."
   } },
   { Header = "Units, buildings and wonders", Entries = {
    "Archers cannot take Targeting. Siege units cannot take Range or Logistics.",

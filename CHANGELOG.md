@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Religion
+
+- New enhancer belief Sanctified Innovations (from LEKMOD): Heroic Epic, National Epic, Grand Temple, National Treasury, Circus Maximus, National College, Ironworks, Oxford University and Hermitage can be purchased with Faith (200, +50 per city) and give +1 Faith, +1 Production and +1 Science.
+
 ## 8.5.3-B4.4
 
 ### Social policies

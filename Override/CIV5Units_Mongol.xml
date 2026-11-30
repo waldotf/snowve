@@ -131783,6 +131783,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_BELIEF_DEUS_VULT_SHORT">
 			<Text>Deus Vult</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BELIEF_SANCTIFIED_INNOVATIONS">
+			<Text>Heroic Epic, National Epic, Grand Temple, National Treasury, Circus Maximus, National College, Ironworks, Oxford University and Hermitage can be purchased with [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] (200, +50 per city) and give +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR].</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_SANCTIFIED_INNOVATIONS_SHORT">
+			<Text>Sanctified Innovations</Text>
+		</Row>
 		<Row Tag="TXT_KEY_CITY_NAME_NEBRASKA_01">
 			<Text>Lincoln</Text>
 		</Row>
