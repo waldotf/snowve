@@ -35506,19 +35506,7 @@
 			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NEUSCHWANSTEIN</BuildingType>
@@ -43099,12 +43087,7 @@
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
-			<ProductionModifier>50</ProductionModifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
 			<ProductionModifier>50</ProductionModifier>
 		</Row>
 
@@ -46986,14 +46969,14 @@
 			<Help>TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP</Help> 
 			<Quote>TXT_KEY_WONDER_FORBIDDENPALACE_QUOTE</Quote>
 			<NukeImmune>true</NukeImmune>
-			<Cost>400</Cost>
+			<Cost>300</Cost>
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_FORBIDDEN_PALACE</BuildingClass> 
 			<ArtDefineTag>FORBIDDEN CITY</ArtDefineTag> 
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra> 
-			<PrereqTech>TECH_CHEMISTRY</PrereqTech> 
+			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
 			<PolicyBranchType>POLICY_BRANCH_EXPLORATION</PolicyBranchType> 
 			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
 			<GreatPeopleRateChange>1</GreatPeopleRateChange>
@@ -199737,7 +199720,7 @@
 			<PolicyBranchType>POLICY_BRANCH_EXPLORATION</PolicyBranchType> 
 			<NumExtraBranches>0</NumExtraBranches> 
 			<CultureCost>10</CultureCost> 
-			<GridX>5</GridX> 
+			<GridX>3</GridX> 
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
@@ -199816,7 +199799,7 @@
 			<UnitGoldMaintenanceMod>0</UnitGoldMaintenanceMod> 
 			<UnitSupplyMod>0</UnitSupplyMod> 
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
-			<CityStrengthMod>25</CityStrengthMod> 
+			<CityStrengthMod>33</CityStrengthMod> 
 			<CityGrowthMod>0</CityGrowthMod> 
 			<CapitalGrowthMod>0</CapitalGrowthMod> 
 			<SettlerProductionModifier>0</SettlerProductionModifier> 
@@ -200059,7 +200042,7 @@
 			<PolicyBranchType>POLICY_BRANCH_EXPLORATION</PolicyBranchType> 
 			<NumExtraBranches>0</NumExtraBranches> 
 			<CultureCost>10</CultureCost> 
-			<GridX>3</GridX> 
+			<GridX>5</GridX> 
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
@@ -200225,7 +200208,7 @@
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
-			<CulturePerCity>0</CulturePerCity> 
+			<CulturePerCity>1</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
 			<CulturePerTechResearched>0</CulturePerTechResearched> 
@@ -200255,7 +200238,7 @@
 			<GreatScientistRateModifier>0</GreatScientistRateModifier> 
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier> 
 			<ExtraHappiness>0</ExtraHappiness> 
-			<ExtraHappinessPerCity>0</ExtraHappinessPerCity> 
+			<ExtraHappinessPerCity>1</ExtraHappinessPerCity> 
 			<UnhappinessMod>0</UnhappinessMod> 
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
 			<OccupiedPopulationUnhappinessMod>0</OccupiedPopulationUnhappinessMod> 
@@ -200533,7 +200516,6 @@
 			<TourismPerWonder>0</TourismPerWonder> 
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim> 
-			<FreeBuildingAllCities>BUILDING_GOVERNORS_MANSION</FreeBuildingAllCities>
 		</Row>
 		<Row> 
 			<ID>62</ID> 
@@ -200690,6 +200672,7 @@
 			<TourismPerWonder>0</TourismPerWonder> 
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim> 
+			<FreeBuildingAllCities>BUILDING_GOVERNORS_MANSION</FreeBuildingAllCities>
 		</Row>
 		<Row> 
 			<ID>63</ID> 
@@ -208699,25 +208682,10 @@
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType> 
 			<CultureChange>1</CultureChange> 
 		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
-			<CultureChange>2</CultureChange>
+			<CultureChange>1</CultureChange>
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_SILK</PolicyType> 
@@ -208788,21 +208756,6 @@
 		<Row> 
 			<PolicyType>POLICY_SILK</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType> 
-			<Happiness>1</Happiness> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
-			<Happiness>1</Happiness> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
-			<Happiness>1</Happiness> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
 			<Happiness>1</Happiness> 
 		</Row>
 		<Row> 
@@ -209465,19 +209418,19 @@
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType>
@@ -209735,14 +209688,14 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_MERCHANT_NAVY</PolicyType> 
+			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType> 
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_MERCHANT_NAVY</PolicyType> 
+			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>2</Yield> 
+			<Yield>3</Yield> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_FIVE_YEAR_PLAN</PolicyType> 
@@ -210649,7 +210602,7 @@
 		</Row>
 		<Row>
 			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType>
-			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<PromotionType>PROMOTION_FORTIFIED_CITIES</PromotionType>
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType> 
@@ -211161,7 +211114,7 @@
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType> 
-			<PrereqPolicy>POLICY_MERCHANT_NAVY</PrereqPolicy> 
+			<PrereqPolicy>POLICY_MARITIME_INFRASTRUCTURE</PrereqPolicy> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_TREASURE_FLEETS</PolicyType> 
@@ -211215,6 +211168,16 @@
 		<Row>
 			<PolicyType>POLICY_OLIGARCHY</PolicyType>
 			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TREASURE_FLEETS</PolicyType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TREASURE_FLEETS</PolicyType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Policy_SpecialistExtraYields> 
@@ -271253,16 +271216,16 @@
 	<Row><ID>389</ID><Type>PROMOTION_OLMEC_ALTAR_BLESSING</Type><Description>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING</Description><Help>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><ExperiencePercent>33</ExperiencePercent><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING</PediaEntry></Row>
 		<Row>
 			<ID>390</ID>
-			<Type>PROMOTION_FRONTIER_GARRISONS</Type>
-			<Description>TXT_KEY_PROMOTION_FRONTIER_GARRISONS</Description>
-			<Help>TXT_KEY_PROMOTION_FRONTIER_GARRISONS_HELP</Help>
+			<Type>PROMOTION_FORTIFIED_CITIES</Type>
+			<Description>TXT_KEY_PROMOTION_FORTIFIED_CITIES</Description>
+			<Help>TXT_KEY_PROMOTION_FORTIFIED_CITIES_HELP</Help>
 			<PortraitIndex>59</PortraitIndex>
 			<IconAtlas>ABILITY_ATLAS</IconAtlas>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<CannotBeChosen>true</CannotBeChosen>
-			<DefenseMod>10</DefenseMod>
+			<DefenseMod>15</DefenseMod>
 			<PediaType>PEDIA_SHARED</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_FRONTIER_GARRISONS</PediaEntry>
+			<PediaEntry>TXT_KEY_PROMOTION_FORTIFIED_CITIES</PediaEntry>
 		</Row>
 </UnitPromotions>
 
@@ -271874,43 +271837,43 @@
 		<Delete />
 
 		<Row>
-			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<PromotionType>PROMOTION_FORTIFIED_CITIES</PromotionType>
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<PromotionType>PROMOTION_FORTIFIED_CITIES</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<PromotionType>PROMOTION_FORTIFIED_CITIES</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<PromotionType>PROMOTION_FORTIFIED_CITIES</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<PromotionType>PROMOTION_FORTIFIED_CITIES</PromotionType>
 			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<PromotionType>PROMOTION_FORTIFIED_CITIES</PromotionType>
 			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<PromotionType>PROMOTION_FORTIFIED_CITIES</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<PromotionType>PROMOTION_FORTIFIED_CITIES</PromotionType>
 			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<PromotionType>PROMOTION_FORTIFIED_CITIES</PromotionType>
 			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
 		</Row>
 		<Row>
-			<PromotionType>PROMOTION_FRONTIER_GARRISONS</PromotionType>
+			<PromotionType>PROMOTION_FORTIFIED_CITIES</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
 		</Row>
 		<Row> 

@@ -52,7 +52,7 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]Exchange[ENDCOLOR]: finisher +25% [ICON_FOOD] Food, [ICON_CULTURE] Culture and [ICON_PRODUCTION] Production from Trade Routes.",
    "[COLOR_YELLOW]Art of War[ENDCOLOR]: Epic Training +8 XP per Great Work in the city. War Heroes: units trained with a Gallery +2% [ICON_STRENGTH] Combat Strength per level. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military [ICON_PRODUCTION] Production in its city.",
    "[COLOR_YELLOW]Feudalism[ENDCOLOR]: Landed Knights +15% [ICON_PRODUCTION] Production towards Mounted and Armored units. Affinity: Mounted and Armored units earn 50% more XP.",
-   "[COLOR_YELLOW]Expansion[ENDCOLOR]: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects). Colonialism also +1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production in all cities. Frontier Garrisons (replaces Fortified Cities): land units +10% [ICON_STRENGTH] Combat Strength when defending, cities +25% [ICON_STRENGTH] Combat Strength, +1 [ICON_PRODUCTION] Production from defensive buildings. Skilled Labor: a Governor's Mansion in every city. Finisher +2 of each yield from Governor's Mansions (was +3).",
+   "[COLOR_YELLOW]Expansion[ENDCOLOR]: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects). Craft Guilds +1 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness in every city. Fortified Cities +3 [ICON_PRODUCTION] Production in all cities, land units +15% [ICON_STRENGTH] Combat Strength when defending, cities +33% [ICON_STRENGTH] Combat Strength. Finisher: a Governor's Mansion in every city, +1 of each yield from Governor's Mansions (was +3).",
    "[COLOR_YELLOW]Autocracy[ENDCOLOR]: Lightning Warfare gives Armored units +15% [ICON_STRENGTH] Combat Strength when attacking."
   } },
   { Header = "Religion", Entries = {
@@ -69,7 +69,7 @@ g_MalrosChanges = {
    "Archers cannot take Targeting. Siege units cannot take Range or Logistics.",
    "Repairing a pillaged road or improvement takes several turns.",
    "[COLOR_YELLOW]Hanging Gardens[ENDCOLOR]: 225 [ICON_PRODUCTION] Production. +8 [ICON_FOOD] Food.",
-   "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: 400 [ICON_PRODUCTION] Production. +50% [ICON_PRODUCTION] Production towards Workshops, Windmills and Factories, and +1 [ICON_PRODUCTION] Production from each of them.",
+   "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: Metal Casting, 300 [ICON_PRODUCTION] Production. +2 [ICON_PRODUCTION] Production from Workshops, +50% [ICON_PRODUCTION] Production towards Workshops and Aqueducts.",
    "[COLOR_YELLOW]Terracotta Army[ENDCOLOR] (Metal Casting): a free Armory in its city and a Terracotta Warrior (20 [ICON_STRENGTH], March), +1 Great Engineer point. Duplicates no units.",
    "[COLOR_YELLOW]Red Fort[ENDCOLOR]: defensive buildings in all cities of its team are 25% more effective. [COLOR_YELLOW]Serai[ENDCOLOR]: +1 air unit slot, Airlift to cities with a Serai or Airport.",
    "[COLOR_YELLOW]Field Hospital[ENDCOLOR]: units trained in the city get Medic I. [COLOR_YELLOW]Chateau[ENDCOLOR]: next to a Luxury resource only. [COLOR_YELLOW]Blast Furnace[ENDCOLOR]: +1 [ICON_PRODUCTION] Production from Coal and Aluminum.",

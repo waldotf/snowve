@@ -5,10 +5,14 @@
 ### Social policies
 
 - Expansion:
-  - Colonialism: also +1 Food and +2 Production in all cities (from Fortified Cities). Newly founded cities keep +2 Population, 2 extra tiles, a Monument, a Governor's Mansion and a free Worker. It is now in the middle of the first row and, together with Craft Guilds, unlocks Fertile Rivers.
-  - Frontier Garrisons replaces Fortified Cities: land units +10% Combat Strength when defending, cities +25% Combat Strength, +1 Production from defensive buildings (as before).
-  - Skilled Labor: a Governor's Mansion in every city, existing ones included (was +2 Production and +1 Gold from Specialists). These Mansions bring no Worker.
-  - Finisher: +2 Production, Food, Gold and Culture from Governor's Mansions (was +3), now in every city.
+  - Craft Guilds: +1 Culture and +1 Happiness in every city (was +1 Happiness and +1 Culture from Workshops, Windmills and Factories).
+  - Fortified Cities: +1 Food and +3 Production in all cities (was +2 Production). New: land units +15% Combat Strength when defending, cities +33% Combat Strength. +1 Production from defensive buildings as before.
+  - Finisher: a Governor's Mansion in every city. +1 Production, Food, Gold and Culture from Governor's Mansions (was +3).
+  - Colonialism: unchanged. Newly founded cities still get the free Worker; Governor's Mansions from the finisher bring none.
+
+### Wonders
+
+- Forbidden Palace: unlocked with Metal Casting (was Chemistry), costs 300 Production (was 400). +2 Production from Workshops and +50% Production towards Workshops and Aqueducts in all cities (was +1 Production from Workshops, Windmills and Factories and +50% Production towards them).
 
 ## 8.5.3-B4.4
 
