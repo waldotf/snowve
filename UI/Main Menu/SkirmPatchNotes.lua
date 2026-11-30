@@ -84,7 +84,7 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]Nuclear Missile[ENDCOLOR]: units within 2 tiles take 70 damage, Cities lose 70% [ICON_CITIZEN] Population and half their HP, Cities under 5 [ICON_CITIZEN] Population are destroyed (not original Capitals)."
   } },
   { Header = "Lobby and interface", Entries = {
-   "Lobby: default teams 1 and 2. A new lobby starts as a 3v3 on Defiance Skirmish v7 (Small, Frontline Distance 5, not mirrored), Quick, Classical era, without City-States and barbarians, with turn timer. The Civilopedia lists the civs of each drafter tier (Civilization Tiers).",
+   "Lobby: default teams 1 and 2. A new lobby starts as a 3v3 on Defiance Skirmish v7 (Small, Frontline Distance 5, not mirrored), Quick, Classical era, without City-States and barbarians, with turn timer. The Civilopedia lists the civs of each drafter tier (Civilization Tiers). Clicking a player's leader portrait or civ icon opens that civ in the Civilopedia; right-clicking a civ in the civ list does the same before you pick it.",
    "Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Players pick any civ; with the host option Draft Picks Only each player picks one of their civs or mirrors their opponent's. A strong unique unit era of one team usually meets one of the other team.",
    "In game: G marks a tile for your team or passes it to a teammate. Hold G and drag to draw an arrow.",
    "Hotkeys: every action can be given another key (Hotkey Manager button in the map options), saved on your computer.",
