@@ -5643,7 +5643,11 @@ end
 ------------------------------------------------------------------------------
 -- Standard and Standard-Diagonal: 1-2 bays growing in from the west, north or
 -- south map edge. On Diagonal the north/south seeds stop at the fold.
+-- Each sea's first tile (west side) goes in standardEdgeSeaSeeds, so
+-- BalanceStandardSeaResources can tell the inland seas from the back coast.
+standardEdgeSeaSeeds = {};
 function PlaceStandardEdgeSeas(plotTypes, iW, iH)
+	standardEdgeSeaSeeds = {};
 	if plotTypes == nil or IsStandardClimate() == false then
 		return
 	end
@@ -5716,6 +5720,7 @@ function PlaceStandardEdgeSeas(plotTypes, iW, iH)
 			attempt = attempt + 1;
 		end
 		if seedX ~= nil then
+			table.insert(standardEdgeSeaSeeds, {seedX, seedY});
 			local blob = {{seedX, seedY}};
 			paint(seedX, seedY);
 			while #blob < lakeSize do
@@ -7264,19 +7269,18 @@ function AssignStartingPlots:PlaceFish(frequency, plot_list)
 end
 ------------------------------------------------------------------------------
 -- Sea resources per side: SEA_RESOURCE_MIN to this cap, the same from Tiny
--- up; Duel's much smaller map gets 5 to 8. The Standard climate keeps to
--- STANDARD_SEA_RESOURCE_MIN..CAP: its natural count often came in at 9-10,
--- so EnsureSeaResourceMinimum also tops it up to a per-map roll in that band.
-local STANDARD_SEA_RESOURCE_MIN = 10;
-local STANDARD_SEA_RESOURCE_CAP = 14;
+-- up; Duel's much smaller map gets 5 to 8. The Standard climate (not Duel)
+-- has its own per-water-body targets instead: BalanceStandardSeaResources.
 function SeaResourceBand()
 	if Map.GetWorldSize() == GameInfo.Worlds.WORLDSIZE_DUEL.ID then
 		return 5, 8;
 	end
-	if ResolveBarrierSplit() == SPLIT_SNOW_V2 then
-		return STANDARD_SEA_RESOURCE_MIN, STANDARD_SEA_RESOURCE_CAP;
-	end
 	return SEA_RESOURCE_MIN, 15;
+end
+------------------------------------------------------------------------------
+function UsesStandardSeaBalance()
+	return ResolveBarrierSplit() == SPLIT_SNOW_V2
+		and Map.GetWorldSize() ~= GameInfo.Worlds.WORLDSIZE_DUEL.ID;
 end
 ------------------------------------------------------------------------------
 -- On snow climates coast_list also holds lake tiles, so lakes can get fish
@@ -7304,6 +7308,9 @@ function AssignStartingPlots:PlaceOilInTheSea()
 end
 ------------------------------------------------------------------------------
 function CapSeaResources()
+	if UsesStandardSeaBalance() then
+		return
+	end
 	local seaMin, cap = SeaResourceBand();
 	local iW, iH = Map.GetGridSize();
 	local fishID = GameInfoTypes["RESOURCE_FISH"];
@@ -7376,7 +7383,7 @@ end
 SEA_RESOURCE_MIN = 9;
 function EnsureSeaResourceMinimum()
 	local fishID = GameInfoTypes["RESOURCE_FISH"];
-	if fishID == nil then
+	if fishID == nil or UsesStandardSeaBalance() then
 		return
 	end
 	local seaMin, seaCap = SeaResourceBand();
@@ -7389,12 +7396,6 @@ function EnsureSeaResourceMinimum()
 	if seaCfg ~= nil and seaCfg.kind == "peaks" then
 		minWant = math.min(seaCap, seaMin + Map.Rand(4, "Peaks sea res A") + Map.Rand(3, "Peaks sea res B"));
 		WeeveeDbgPersist("SEA RES peaks floor target=" .. minWant);
-	elseif ResolveBarrierSplit() == SPLIT_SNOW_V2
-		and Map.GetWorldSize() ~= GameInfo.Worlds.WORLDSIZE_DUEL.ID then
-		-- Standard: a per-map target anywhere in the band (10-14), so maps
-		-- that came in low don't all land on the floor itself.
-		minWant = seaMin + Map.Rand(seaCap - seaMin + 1, "Standard sea res target");
-		WeeveeDbgPersist("SEA RES standard floor target=" .. minWant);
 	end
 	local iW, iH = Map.GetGridSize();
 	local existing = {};
@@ -7476,6 +7477,195 @@ function EnsureSeaResourceMinimum()
 	end
 	print("Sea resources (pre-mirror) floor:", n - added, "->", n, "added fish=", added);
 	WeeveeDbgPersist("SEA RES floor before=" .. (n - added) .. " after=" .. n .. " added=" .. added .. " want=" .. minWant);
+end
+------------------------------------------------------------------------------
+-- Standard climate (not Duel; UsesStandardSeaBalance), in place of
+-- CapSeaResources/EnsureSeaResourceMinimum: fish plus sea luxuries
+-- (IsCappedSeaResource), per side (west half, before the mirror), by where
+-- the water is:
+--   back coast: the salt water areas touching the back (west) map edge; on
+--     Bridgey, where none do, the side's biggest salt water area (its sea).
+--   inland seas: the areas the edge seas grew in (standardEdgeSeaSeeds) that
+--     aren't back coast, whether or not the game calls them lakes (< 6 tiles).
+--   anything else (lakes): counted in the total, otherwise left alone.
+-- The back coast is brought to a target rolled in STANDARD_BACK_SEA_RES and
+-- the inland seas (together) to one in STANDARD_INLAND_SEA_RES (0 without an
+-- inland sea): fish added when short (open water next to land, 3 tiles from
+-- other sea resources, then 2), fish removed when over. Then, while the side
+-- has more than STANDARD_SEA_RES_TOTAL_CAP, fish come off the back coast.
+-- Sea luxuries are never removed, so they alone can leave a part over its
+-- target.
+STANDARD_BACK_SEA_RES = {10, 14};
+STANDARD_INLAND_SEA_RES = {1, 3};
+STANDARD_SEA_RES_TOTAL_CAP = 15;
+function BalanceStandardSeaResources()
+	if UsesStandardSeaBalance() == false then
+		return
+	end
+	local fishID = GameInfoTypes["RESOURCE_FISH"];
+	if fishID == nil then
+		return
+	end
+	local iW, iH = Map.GetGridSize();
+	local backAreas, inlandAreas = {}, {};
+	local nBackAreas = 0;
+	for y = 0, iH - 1 do
+		local plot = Map.GetPlot(0, y);
+		if plot ~= nil and plot:IsWater() and plot:IsLake() == false and backAreas[plot:GetArea()] == nil then
+			backAreas[plot:GetArea()] = true;
+			nBackAreas = nBackAreas + 1;
+		end
+	end
+	if nBackAreas == 0 then
+		local best, bestN = nil, 0;
+		for y = 0, iH - 1 do
+			for x = 0, iW - 1 do
+				local plot = Map.GetPlot(x, y);
+				if MirrorSourcePlot(x, y) and plot:IsWater() and plot:IsLake() == false then
+					local n = plot:Area():GetNumTiles();
+					if n > bestN then
+						best = plot:GetArea();
+						bestN = n;
+					end
+				end
+			end
+		end
+		if best ~= nil then
+			backAreas[best] = true;
+			nBackAreas = 1;
+		end
+	end
+	local nInlandAreas = 0;
+	for _, s in ipairs(standardEdgeSeaSeeds) do
+		local plot = Map.GetPlot(s[1], s[2]);
+		if plot ~= nil and plot:IsWater() then
+			local a = plot:GetArea();
+			if backAreas[a] == nil and inlandAreas[a] == nil then
+				inlandAreas[a] = true;
+				nInlandAreas = nInlandAreas + 1;
+			end
+		end
+	end
+	local function partOf(plot)
+		local a = plot:GetArea();
+		if backAreas[a] == true then
+			return "back"
+		elseif inlandAreas[a] == true then
+			return "inland"
+		end
+		return "other"
+	end
+	-- Every sea resource on the side (for spacing and the total), and the
+	-- count and fish of each part.
+	local existing = {};
+	local count = {back = 0, inland = 0, other = 0};
+	local fish = {back = {}, inland = {}, other = {}};
+	for y = 0, iH - 1 do
+		for x = 0, iW - 1 do
+			local plot = Map.GetPlot(x, y);
+			if MirrorSourcePlot(x, y) and plot:IsWater() and IsCappedSeaResource(plot:GetResourceType(-1)) then
+				local part = partOf(plot);
+				table.insert(existing, plot);
+				count[part] = count[part] + 1;
+				if plot:GetResourceType(-1) == fishID then
+					table.insert(fish[part], plot);
+				end
+			end
+		end
+	end
+	local before = count.back .. "/" .. count.inland .. "/" .. count.other;
+	local function touchesLand(plot)
+		local d = 0;
+		while d < DirectionTypes.NUM_DIRECTION_TYPES do
+			local adj = PlotDirNoXWrap(plot:GetX(), plot:GetY(), d);
+			if adj ~= nil and adj:IsWater() == false then
+				return true
+			end
+			d = d + 1;
+		end
+		return false
+	end
+	local function farFromOthers(plot, minDist)
+		for _, other in ipairs(existing) do
+			if other:GetResourceType(-1) ~= -1
+				and Map.PlotDistance(plot:GetX(), plot:GetY(), other:GetX(), other:GetY()) < minDist then
+				return false
+			end
+		end
+		return true
+	end
+	local function addFish(part, want)
+		local minDist = 3;
+		while minDist >= 2 and count[part] < want do
+			local cands = {};
+			for y = 0, iH - 1 do
+				local skip = RowMireSkip(iW, y);
+				for x = 0, iW - 1 do
+					local plot = Map.GetPlot(x, y);
+					if skip[x] ~= true and MirrorSourcePlot(x, y)
+						and plot:IsWater()
+						and partOf(plot) == part
+						and plot:GetFeatureType() == FeatureTypes.NO_FEATURE
+						and plot:GetResourceType(-1) == -1
+						and touchesLand(plot)
+						and (plot:IsLake() == false or LakeTileNearCoast(x, y))
+						and plot:CanHaveResource(fishID, true) then
+						table.insert(cands, plot);
+					end
+				end
+			end
+			cands = GetShuffledCopyOfTable(cands);
+			for _, plot in ipairs(cands) do
+				if count[part] >= want then
+					break
+				end
+				if farFromOthers(plot, minDist) then
+					plot:SetResourceType(fishID, 1);
+					table.insert(existing, plot);
+					table.insert(fish[part], plot);
+					count[part] = count[part] + 1;
+				end
+			end
+			minDist = minDist - 1;
+		end
+	end
+	local function removeFish(part, want)
+		local shuffled = GetShuffledCopyOfTable(fish[part]);
+		local kept = {};
+		for _, plot in ipairs(shuffled) do
+			if count[part] > want then
+				plot:SetResourceType(-1);
+				count[part] = count[part] - 1;
+			else
+				table.insert(kept, plot);
+			end
+		end
+		fish[part] = kept;
+	end
+	local r = STANDARD_BACK_SEA_RES;
+	local backWant = r[1] + Map.Rand(r[2] - r[1] + 1, "Standard back coast sea res");
+	r = STANDARD_INLAND_SEA_RES;
+	local inlandWant = r[1] + Map.Rand(r[2] - r[1] + 1, "Standard inland sea res");
+	if nBackAreas == 0 then
+		backWant = count.back;
+	end
+	if nInlandAreas == 0 then
+		inlandWant = 0;
+	end
+	addFish("back", backWant);
+	removeFish("back", backWant);
+	addFish("inland", inlandWant);
+	removeFish("inland", inlandWant);
+	local total = count.back + count.inland + count.other;
+	if total > STANDARD_SEA_RES_TOTAL_CAP then
+		removeFish("back", count.back - (total - STANDARD_SEA_RES_TOTAL_CAP));
+	end
+	local line = "SEA RES standard back/inland/other " .. before .. " -> "
+		.. count.back .. "/" .. count.inland .. "/" .. count.other
+		.. " want " .. backWant .. "/" .. inlandWant
+		.. " seas " .. nBackAreas .. "/" .. nInlandAreas;
+	print(line);
+	WeeveeDbgPersist(line);
 end
 ------------------------------------------------------------------------------
 -- Final safety net: no land-only resource may ever sit on a water tile
@@ -8497,6 +8687,7 @@ function MultilayeredFractal:GeneratePlotsByRegion()
 	end
 	-- Bridgey's sea is the side's salt water: no edge seas, and nothing on the
 	-- edge for an inland sea to connect to.
+	standardEdgeSeaSeeds = {};
 	if IsBridgeyBackCoast() == false then
 		PlaceStandardEdgeSeas(self.wholeworldPlotTypes, iW, iH);
 		ConnectInlandSeasToWest(self.wholeworldPlotTypes, iW, iH);
@@ -23448,6 +23639,7 @@ function StartPlotSystem()
 	WeeveeDbgCall("PurgeFarLakeFish", PurgeFarLakeFish);
 	WeeveeDbgCall("CapSeaResources", CapSeaResources);
 	WeeveeDbgCall("EnsureSeaResourceMinimum", EnsureSeaResourceMinimum);
+	WeeveeDbgCall("BalanceStandardSeaResources", BalanceStandardSeaResources);
 	-- Everything below that can still move a start or edit a plot is confined
 	-- to the west/canonical side only (IsMirrorEastSubject gates every one of
 	-- them) and must run BEFORE the mirror copy, never after -- the copy is
