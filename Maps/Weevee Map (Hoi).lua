@@ -561,11 +561,18 @@ local saltNSeas = 0;
 local saltSeaSizeMin = 3;
 local saltSeaSizeRand = 8;
 local saltAllowEdge = false;
+-- Island plan: percent of maps (generic coast branch: Standard, Standard -
+-- Diagonal, Murky) that cut half the back coast's rows (cut[1]) and get one
+-- big island in a bay of the back coast (PlaceBackBayIsland) plus one edge sea.
+-- At 0 nothing is rolled, so maps stay the same as without the plan.
+local SALT_PLAN_ISLAND_PCT = 0;
+local saltBigIsland = false;
 function ResolveSaltWaterPlan()
 	if saltPlanResolved then
 		return saltCutPct, saltNSeas, saltSeaSizeMin, saltSeaSizeRand, saltAllowEdge;
 	end
 	saltPlanResolved = true;
+	saltBigIsland = false;
 	if UsesExploCoastShape() then
 		local cfg = GetBarrierConfig();
 		if cfg ~= nil and cfg.kind == "peaks" then
@@ -618,7 +625,12 @@ function ResolveSaltWaterPlan()
 			if cfg ~= nil and cfg.backCoastCut ~= nil then
 				cut = cfg.backCoastCut;
 			end
-			if Map.Rand(2, "Explo back coast plan") == 0 then
+			if SALT_PLAN_ISLAND_PCT > 0
+				and Map.Rand(100, "Explo back coast island plan") < SALT_PLAN_ISLAND_PCT then
+				saltCutPct = cut[1];
+				saltNSeas = 1;
+				saltBigIsland = true;
+			elseif Map.Rand(2, "Explo back coast plan") == 0 then
 				saltCutPct = cut[1];
 				saltNSeas = 2;
 			else
@@ -629,7 +641,7 @@ function ResolveSaltWaterPlan()
 	else
 		saltNSeas = Map.Rand(4, "Snow Wrap Lake Count");
 	end
-	print("Salt plan: cut", saltCutPct, "% back coast, seas", saltNSeas);
+	print("Salt plan: cut", saltCutPct, "% back coast, seas", saltNSeas, "big island", saltBigIsland);
 	return saltCutPct, saltNSeas, saltSeaSizeMin, saltSeaSizeRand, saltAllowEdge;
 end
 ------------------------------------------------------------------------------
@@ -5504,7 +5516,8 @@ function PlaceDiagonalBackWater(plotTypes, iW, iH)
 end
 ------------------------------------------------------------------------------
 -- A bay in the back coast with one big island (5-15 tiles) and a moat, on
--- cfg.backBayIslandChance percent of maps. Placed on rows where the back strip
+-- cfg.backBayIslandChance percent of maps, and on every map the salt plan's
+-- island plan picked (SALT_PLAN_ISLAND_PCT). Placed on rows where the back strip
 -- already reaches the edge, so it reads as part of the coast. Such a map
 -- grows one edge bay fewer (PlaceStandardEdgeSeas), so the climate's water
 -- stays at Standard's share on average.
@@ -5512,11 +5525,19 @@ local backBayPlaced = false;
 function PlaceBackBayIsland(plotTypes, iW, iH)
 	backBayPlaced = false;
 	local cfg = GetBarrierConfig();
-	if plotTypes == nil or cfg == nil or cfg.backBayIslandChance == nil then
+	if plotTypes == nil or cfg == nil then
 		return
 	end
-	if Map.Rand(100, "Back bay island chance") >= cfg.backBayIslandChance then
-		return
+	-- The salt plan's island plan (SALT_PLAN_ISLAND_PCT) always places one,
+	-- on any climate; otherwise only climates with backBayIslandChance roll.
+	ResolveSaltWaterPlan();
+	if saltBigIsland == false then
+		if cfg.backBayIslandChance == nil then
+			return
+		end
+		if Map.Rand(100, "Back bay island chance") >= cfg.backBayIslandChance then
+			return
+		end
 	end
 	local function setPlot(x, y, pt)
 		if x < 0 or x >= iW or y < 0 or y >= iH then
@@ -5610,7 +5631,8 @@ function PlaceStandardEdgeSeas(plotTypes, iW, iH)
 		return
 	end
 	local cutIgnored, seas = ResolveSaltWaterPlan();
-	if backBayPlaced and seas ~= nil then
+	-- The island plan already counts its island in its one sea.
+	if backBayPlaced and saltBigIsland == false and seas ~= nil then
 		seas = seas - 1;
 	end
 	if seas == nil or seas < 1 then
