@@ -199,6 +199,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_piFlavorValue(NULL),
 	m_piLocalResourceAnds(NULL),
 	m_piLocalResourceOrs(NULL),
+	m_piTechBypassPolicies(NULL),
 	m_piLocalSpecialistExtraYield(NULL),
 	m_paiHurryModifier(NULL),
 	m_pbBuildingClassNeededInCity(NULL),
@@ -257,6 +258,7 @@ CvBuildingEntry::~CvBuildingEntry(void)
 	SAFE_DELETE_ARRAY(m_piFlavorValue);
 	SAFE_DELETE_ARRAY(m_piLocalResourceAnds);
 	SAFE_DELETE_ARRAY(m_piLocalResourceOrs);
+	SAFE_DELETE_ARRAY(m_piTechBypassPolicies);
 	SAFE_DELETE_ARRAY(m_piLocalSpecialistExtraYield);
 	SAFE_DELETE_ARRAY(m_paiHurryModifier);
 	SAFE_DELETE_ARRAY(m_pbBuildingClassNeededInCity);
@@ -561,6 +563,8 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	kUtility.PopulateArrayByExistence(m_piPrereqAndTechs, "Technologies", "Building_TechAndPrereqs", "TechType", "BuildingType", szBuildingType);
 	kUtility.PopulateArrayByExistence(m_piLocalResourceAnds, "Resources", "Building_LocalResourceAnds", "ResourceType", "BuildingType", szBuildingType);
 	kUtility.PopulateArrayByExistence(m_piLocalResourceOrs, "Resources", "Building_LocalResourceOrs", "ResourceType", "BuildingType", szBuildingType);
+	// Snowve: more policies that let the building skip its prereq techs, besides the PolicyType column.
+	kUtility.PopulateArrayByExistence(m_piTechBypassPolicies, "Policies", "Building_TechBypassPolicies", "PolicyType", "BuildingType", szBuildingType);
 
 	//ResourceYieldChanges
 	{
@@ -2156,6 +2160,15 @@ int CvBuildingEntry::GetLocalResourceOr(int i) const
 	CvAssertMsg(i < GC.getNUM_BUILDING_RESOURCE_PREREQS(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_piLocalResourceOrs ? m_piLocalResourceOrs[i] : -1;
+}
+
+/// Snowve: the i-th policy (Building_TechBypassPolicies) that lets this building skip its prereq techs, NO_POLICY
+/// after the last one. Read with i < GC.getNumPolicyInfos(): the array is sized to the Policies table.
+int CvBuildingEntry::GetTechBypassPolicy(int i) const
+{
+	CvAssertMsg(i < GC.getNumPolicyInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piTechBypassPolicies ? m_piTechBypassPolicies[i] : -1;
 }
 
 /// Modifier to Hurry cost

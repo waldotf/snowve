@@ -7698,6 +7698,16 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 			bPolicyUnlock = true;
 		}
 	}
+	// Snowve: Building_TechBypassPolicies lists more such policies (People's Army, beside the PolicyType column's
+	// Military Expansionism, for the Armory and Military Academy).
+	for (int iBypass = 0; !bPolicyUnlock && iBypass < GC.getNumPolicyInfos(); iBypass++)
+	{
+		const PolicyTypes eBypass = (PolicyTypes)pBuildingInfo.GetTechBypassPolicy(iBypass);
+		if (eBypass == NO_POLICY)
+			break;
+		if (GetPlayerPolicies()->HasPolicy(eBypass))
+			bPolicyUnlock = true;
+	}
 	if(!bPolicyUnlock)
 	{
 		if(!(currentTeam.GetTeamTechs()->HasTech((TechTypes)(pBuildingInfo.GetPrereqAndTech()))))

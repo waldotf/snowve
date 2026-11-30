@@ -8475,6 +8475,23 @@
 		<Column name="ResourceType" type="text" />
 	</Table>
 
+	<!-- Snowve: more policies that let a building be built without its prereq techs, besides the Buildings
+	     PolicyType column (CvBuildingEntry::GetTechBypassPolicy, CvPlayer::canConstruct). -->
+	<Table name="Building_TechBypassPolicies">
+		<Column name="BuildingType" type="text" />
+		<Column name="PolicyType" type="text" />
+	</Table>
+	<Building_TechBypassPolicies>
+		<Row>
+			<BuildingType>BUILDING_ARMORY</BuildingType>
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MILITARY_ACADEMY</BuildingType>
+			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType>
+		</Row>
+	</Building_TechBypassPolicies>
+
 	<Table name="Building_LocalResourceOrs">
 		<Column name="BuildingType" type="text" />
 		<Column name="ResourceType" type="text" />

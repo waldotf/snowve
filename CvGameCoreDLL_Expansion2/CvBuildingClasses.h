@@ -298,6 +298,7 @@ public:
 	int GetFlavorValue(int i) const;
 	int GetLocalResourceAnd(int i) const;
 	int GetLocalResourceOr(int i) const;
+	int GetTechBypassPolicy(int i) const;
 	int GetHurryModifier(int i) const;
 	bool IsBuildingClassNeededInCity(int i) const;
 	int GetNumFreeUnits(int i) const;
@@ -530,6 +531,7 @@ private:
 	int* m_piFlavorValue;
 	int* m_piLocalResourceAnds;
 	int* m_piLocalResourceOrs;
+	int* m_piTechBypassPolicies;
 	int* m_piLocalSpecialistExtraYield;
 	int* m_paiHurryModifier;
 

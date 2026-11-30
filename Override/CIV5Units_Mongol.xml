@@ -113824,7 +113824,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PEOPLE_ARMY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]People's Army[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] Production towards Military Academies and Armories. Barracks provide +1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture; Armories provide +2 of each of these yields, and Military Academies provide +3 of each of these yields.
+				[COLOR_POSITIVE_TEXT]People's Army[ENDCOLOR][NEWLINE]+50% [ICON_PRODUCTION] Production towards Military Academies and Armories. Barracks provide +1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture; Armories provide +2 of each of these yields, and Military Academies provide +3 of each of these yields. Armories and Military Academies can be built without the prerequisite technologies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DOUBLE_PYRAMID"> 
