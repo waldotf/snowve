@@ -1536,6 +1536,7 @@ end
 local DetermineRegionTypesVanilla = AssignStartingPlots.DetermineRegionTypes;
 function AssignStartingPlots:DetermineRegionTypes()
 	DetermineRegionTypesVanilla(self);
+	SwapStandardFringeTundra(self);
 	if IsBramble() == false then
 		return
 	end
@@ -8731,7 +8732,116 @@ end
 
 ----------------------------------------------------------------------------------
 function TerrainGenerator:GetLatitudeAtPlot(iX, iY)
-	return GetClimateLatitudeAtPlot(iX, iY);
+	local lat = GetClimateLatitudeAtPlot(iX, iY);
+	if ResolveBarrierSplit() == SPLIT_SNOW_V2 then
+		-- Standard: whether a tile is tundra goes by the fixed
+		-- STANDARD_TUNDRA_SCALE (Weevee Map (Standard)'s 0.8), not by
+		-- ResolveClimateScale's warm/middle/cold roll. Other tiles keep the
+		-- rolled latitude for the grassland/plains/desert bands, held just
+		-- under the tundra line so the roll can't make them tundra.
+		local scale = ResolveClimateScale();
+		local fixedLat = STANDARD_TUNDRA_SCALE * lat / scale;
+		if fixedLat >= self.fTundraLatitude then
+			return fixedLat
+		end
+		return math.min(lat, self.fTundraLatitude - 0.001);
+	end
+	return lat;
+end
+----------------------------------------------------------------------------------
+-- Standard climate's tundra at the north and south edges: the latitude band
+-- (GetClimateLatitudeAtPlot's distance from the middle row plus noise) at the
+-- fixed scale STANDARD_TUNDRA_SCALE, the same on every map (see
+-- TerrainGenerator:GetLatitudeAtPlot). At the stock 0.7 threshold that gave
+-- about 100/75/35/0% of the edge row and the 1, 2 and 3 rows in (south edge;
+-- the north edge is a row warmer, from the stock formula's equator at row
+-- iH/2); 0.69 makes it 100/80/40.
+STANDARD_TUNDRA_SCALE = 0.8;
+STANDARD_TUNDRA_LATITUDE = 0.69;
+-- The bands can't reach 3 rows in on the middle roll, so that row (from each
+-- edge) gets its own chance: each land tile there that isn't already
+-- tundra or snow becomes tundra on this percent. Barrier columns are left out.
+STANDARD_TUNDRA_FRINGE_PCT = 20;
+STANDARD_TUNDRA_FRINGE_ROW = 3;
+-- The fringe tiles made this attempt (plot index -> true), for
+-- SwapStandardFringeTundra once region types are known.
+local standardFringeTundra = {};
+function AddStandardEdgeTundraFringe()
+	standardFringeTundra = {};
+	if ResolveBarrierSplit() ~= SPLIT_SNOW_V2 then
+		return
+	end
+	local iW, iH = Map.GetGridSize();
+	local tundra = TerrainTypes.TERRAIN_TUNDRA;
+	local n = 0;
+	local rows = {STANDARD_TUNDRA_FRINGE_ROW, iH - 1 - STANDARD_TUNDRA_FRINGE_ROW};
+	for _, y in ipairs(rows) do
+		for x = 0, iW - 1 do
+			local plot = Map.GetPlot(x, y);
+			if plot ~= nil and plot:IsWater() == false and plot:IsMountain() == false
+				and plot:GetTerrainType() ~= tundra
+				and plot:GetTerrainType() ~= TerrainTypes.TERRAIN_SNOW
+				and IsRiverBarrierColumn(x, y) == false
+				and Map.Rand(100, "Standard tundra fringe") < STANDARD_TUNDRA_FRINGE_PCT then
+				plot:SetTerrainType(tundra, false, false);
+				standardFringeTundra[y * iW + x] = true;
+				n = n + 1;
+			end
+		end
+	end
+	print("Standard tundra fringe: rows", rows[1], rows[2], "tiles", n);
+end
+----------------------------------------------------------------------------------
+-- The fringe tiles (AddStandardEdgeTundraFringe) that are still flat tundra
+-- with no feature once start placement knows the region types
+-- (DetermineRegionTypes; SetDivide has painted the barrier by then) take on
+-- their region: plains -> tundra forest, grassland -> grassland marsh,
+-- desert -> desert hill, any other type (or no region) -> tundra forest.
+-- Region types were measured before this, so the swap doesn't change them.
+local REGION_TYPE_DESERT = 4;
+local REGION_TYPE_PLAINS = 6;
+local REGION_TYPE_GRASSLAND = 7;
+function SwapStandardFringeTundra(asp)
+	if ResolveBarrierSplit() ~= SPLIT_SNOW_V2 or asp == nil or asp.regionData == nil then
+		return
+	end
+	local iW, iH = Map.GetGridSize();
+	local function regionTypeAt(x, y)
+		for r, data in ipairs(asp.regionData) do
+			if x >= data[1] and x < data[1] + data[3] and y >= data[2] and y < data[2] + data[4] then
+				return asp.regionTypes[r]
+			end
+		end
+		return nil
+	end
+	local nForest, nMarsh, nHill = 0, 0, 0;
+	for y = 0, iH - 1 do
+		for x = 0, iW - 1 do
+			local plot = Map.GetPlot(x, y);
+			if standardFringeTundra[y * iW + x] == true and plot ~= nil
+				and plot:GetTerrainType() == TerrainTypes.TERRAIN_TUNDRA
+				and plot:GetPlotType() == PlotTypes.PLOT_LAND
+				and plot:GetFeatureType() == FeatureTypes.NO_FEATURE
+				and IsRiverBarrierColumn(x, y) == false then
+				local regionType = regionTypeAt(x, y);
+				if regionType == REGION_TYPE_GRASSLAND then
+					plot:SetTerrainType(TerrainTypes.TERRAIN_GRASS, false, false);
+					if plot:CanHaveFeature(FeatureTypes.FEATURE_MARSH) then
+						plot:SetFeatureType(FeatureTypes.FEATURE_MARSH, -1);
+					end
+					nMarsh = nMarsh + 1;
+				elseif regionType == REGION_TYPE_DESERT then
+					plot:SetPlotType(PlotTypes.PLOT_HILLS, false, false);
+					plot:SetTerrainType(TerrainTypes.TERRAIN_DESERT, false, false);
+					nHill = nHill + 1;
+				elseif plot:CanHaveFeature(FeatureTypes.FEATURE_FOREST) then
+					plot:SetFeatureType(FeatureTypes.FEATURE_FOREST, -1);
+					nForest = nForest + 1;
+				end
+			end
+		end
+	end
+	print("Standard tundra fringe swap: forest", nForest, "marsh", nMarsh, "desert hill", nHill);
 end
 ----------------------------------------------------------------------------------
 function GenerateTerrain()
@@ -8827,12 +8937,16 @@ function GenerateTerrain()
 		args.fDesertBottomLatitude = 1.1;
 		args.fDesertTopLatitude = 1.1;
 	end
+	if ResolveBarrierSplit() == SPLIT_SNOW_V2 then
+		args.fTundraLatitude = STANDARD_TUNDRA_LATITUDE;
+	end
 	local terraingen = TerrainGenerator.Create(args);
 
 	terrainTypes = terraingen:GenerateTerrain();
-	
+
 	SetTerrainTypes(terrainTypes);
 	WeeveeDbg("SetTerrainTypes done");
+	AddStandardEdgeTundraFringe();
 	AddMireBands();
 	AddPeaksLayout();
 	AddBrambleLayout();
