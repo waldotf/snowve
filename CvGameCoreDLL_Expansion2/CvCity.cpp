@@ -9425,16 +9425,24 @@ void CvCity::UpdateBorderFlags()
 }
 
 //	--------------------------------------------------------------------------------
-/// Yield this city gets for each other city, anyone's, that a road or railroad links it to directly (Han)
+/// Yield this city gets for each other city, anyone's, that a road or railroad links it to directly (Han), for at
+/// most ROAD_CONNECTED_CITY_YIELD_MAX_CITIES cities (a flat amount per city, so 3 cities and +1 Food = +3 Food at most)
 int CvCity::GetRoadConnectionTraitYield(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
-	if(m_iNumRoadConnectedCities <= 0)
+	int iNumCities = m_iNumRoadConnectedCities;
+	if(iNumCities <= 0)
 	{
 		return 0;
 	}
 
-	return m_iNumRoadConnectedCities * GET_PLAYER(getOwner()).GetPlayerTraits()->GetRoadConnectedCityYieldChange(eIndex);
+	const int iMaxCities = GC.getROAD_CONNECTED_CITY_YIELD_MAX_CITIES();
+	if(iMaxCities > 0 && iNumCities > iMaxCities)
+	{
+		iNumCities = iMaxCities;
+	}
+
+	return iNumCities * GET_PLAYER(getOwner()).GetPlayerTraits()->GetRoadConnectedCityYieldChange(eIndex);
 }
 
 //	--------------------------------------------------------------------------------

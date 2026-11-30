@@ -12166,7 +12166,8 @@
 
 	<!-- Han (Liu Bang). Unique ability Silk Road: Trait_RoadConnectedCityYieldChanges pays a city once
 	     for each other city, anyone's, that a road or railroad links it to without passing through another
-	     city (CvCity::UpdateRoadConnectedCities, refreshed each turn), and Trait_YieldFromKillsNearBorders
+	     city (CvCity::UpdateRoadConnectedCities, refreshed each turn), for at most
+	     ROAD_CONNECTED_CITY_YIELD_MAX_CITIES (3, GlobalDefines.xml) cities, and Trait_YieldFromKillsNearBorders
 	     pays a flat amount for each enemy killed on or next to Han territory (CvPlayer::DoYieldBonusFromKill).
 	     Border Tribe: Improvements.JustOutsideBorders and BecomesBarbarianCamp. Zhuge Nu: the Composite
 	     Bowman 30% cheaper (Cost 53, Faith 105) with PROMOTION_LOGISTICS and no upgrade (no

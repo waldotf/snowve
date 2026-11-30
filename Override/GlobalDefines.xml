@@ -4020,6 +4020,13 @@
 			<Name>TRADE_ROUTE_DURATION_QUICK_ERA_FUTURE</Name>
 			<Value>8</Value>
 		</Row>
+		<!-- Snowve: the most connected cities Han's Silk Road (Trait_RoadConnectedCityYieldChanges) pays a city for,
+		     so +1 Food and +1 Gold per connection is +3 of each at most (CvCity::GetRoadConnectionTraitYield).
+		     0 or less: no cap. Needs no DLL rebuild to change once the DLL reads it. -->
+		<Row>
+			<Name>ROAD_CONNECTED_CITY_YIELD_MAX_CITIES</Name>
+			<Value>3</Value>
+		</Row>
 		<Row>
 			<Name>CAN_WORK_WATER_FROM_GAME_START</Name>
 			<Value>1</Value>

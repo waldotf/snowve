@@ -2861,6 +2861,65 @@ local GetCultureTooltip = EUI.GetCultureTooltip
 local GetFaithTooltip = EUI.GetFaithTooltip
 local GetTourismTooltip = EUI.GetTourismTooltip
 
+-- Snowve: Snowve's trait yields (Han's road connections, Quebec's borders and gold invested, Croatia's religion) are
+-- in the city's base yield, but EUI's tooltip library (Core/EUI_tooltip_library.lua) has no line for them, so the
+-- city screen's Food and Gold breakdowns didn't add up to their total. Add them in before the first separator,
+-- unless the library already lists them. The city methods only exist in Snowve's DLL, so each is checked first.
+local g_SnowveTraitYieldLines = {
+	{ "GetBorderTraitYield", "TXT_KEY_YIELD_FROM_BORDERS" },
+	{ "GetGoldSpentTraitYield", "TXT_KEY_YIELD_FROM_GOLD_INVESTED" },
+	{ "GetRoadConnectionTraitYield", "TXT_KEY_YIELD_FROM_ROAD_CONNECTION" },
+	{ "GetReligionTraitYield", "TXT_KEY_YIELD_FROM_RELIGION_TRAIT" },
+}
+local function SnowveAddTraitYieldLines( tip, city, yieldID, yieldIconString )
+	if type( tip ) ~= "string" or not city or not yieldID then
+		return tip
+	end
+	local lines = {}
+	for _, entry in ipairs( g_SnowveTraitYieldLines ) do
+		local method = city[ entry[1] ]
+		if method then
+			local yield = method( city, yieldID )
+			if yield and yield ~= 0 then
+				local line = "[ICON_BULLET]" .. Locale.ConvertTextKey( entry[2], yield, yieldIconString )
+				if not string.find( tip, line, 1, true ) then
+					lines[ #lines + 1 ] = line
+				end
+			end
+		end
+	end
+	if #lines == 0 then
+		return tip
+	end
+	-- this file's 'table' is EUI's, so join by hand
+	local text = ""
+	for _, line in ipairs( lines ) do
+		text = text .. line .. "[NEWLINE]"
+	end
+	local separator = string.find( tip, "----------------", 1, true )
+	if separator then
+		return string.sub( tip, 1, separator - 1 ) .. text .. string.sub( tip, separator )
+	end
+	return text .. tip
+end
+local function SnowveWrapYieldTooltip( getTooltip, yieldID, yieldIconString )
+	if not getTooltip or not yieldID then
+		return getTooltip
+	end
+	return function( city, ... )
+		local tip = getTooltip( city, ... )
+		local ok, result = pcall( SnowveAddTraitYieldLines, tip, city, yieldID, yieldIconString )
+		if ok then
+			return result
+		end
+		return tip
+	end
+end
+GetFoodTooltip = SnowveWrapYieldTooltip( GetFoodTooltip, YieldTypes.YIELD_FOOD, "[ICON_FOOD]" )
+if civ5_mode then
+	GetGoldTooltip = SnowveWrapYieldTooltip( GetGoldTooltip, YieldTypes.YIELD_GOLD, "[ICON_GOLD]" )
+end
+
 include( "SupportFunctions" )
 local TruncateString = TruncateString
 if not civ5_mode then

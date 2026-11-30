@@ -6374,6 +6374,11 @@ public:
 	{
 		return m_iTRADE_ROUTE_DURATION_QUICK;
 	}
+	// Most connected cities Trait_RoadConnectedCityYieldChanges pays a city for (Han); 0 or less means no cap (snowve)
+	inline int getROAD_CONNECTED_CITY_YIELD_MAX_CITIES()
+	{
+		return m_iROAD_CONNECTED_CITY_YIELD_MAX_CITIES;
+	}
 	// Trade route length on Quick for a route sent in eEra: TRADE_ROUTE_DURATION_QUICK_<era Type>, else the above (snowve)
 	int getTradeRouteDurationQuickForEra(EraTypes eEra);
 	// City science cost: default for the lobby's free cities, when a game never set them (snowve)
@@ -9100,6 +9105,7 @@ protected:
 	int m_iSCIENCE_PENALTY_PER_EXTRA_CITY;
 	int m_iSCIENCE_PENALTY_FREE_CITIES;
 	int m_iTRADE_ROUTE_DURATION_QUICK;
+	int m_iROAD_CONNECTED_CITY_YIELD_MAX_CITIES;
 	int m_iUNIVERSITY_SCIENCE_PENALTY_PER_CITY;
 	int m_iUNIVERSITY_SCIENCE_MODIFIER_BASE;
 	int m_iUNIVERSITY_COST_SCIENCE_MODIFIER;

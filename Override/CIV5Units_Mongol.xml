@@ -145650,7 +145650,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>c. 256 - 195 BC</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_HAN_SILK_ROAD_DESC">
-		<Text>+1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold for every land connection to another city (including other players' cities). A city doesn't count if a shortest road to it passes through or next to another city.[NEWLINE]+10 [ICON_CULTURE] Culture, +10 [ICON_GOLD] Gold and +10 [ICON_PEACE] Faith for each enemy unit killed in or next to Han territory.</Text>
+		<Text>+1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold for every land connection to another city (including other players' cities), up to 3. A city doesn't count if a shortest road to it passes through or next to another city.[NEWLINE]+10 [ICON_CULTURE] Culture, +10 [ICON_GOLD] Gold and +10 [ICON_PEACE] Faith for each enemy unit killed in or next to Han territory.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_HAN_SILK_ROAD_SHORT_DESC">
 		<Text>Silk Road</Text>
