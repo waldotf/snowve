@@ -16,6 +16,7 @@
 #include "LintFree.h"
 
 void SnowveSyncMapScripts();	// CvDllDatabaseUtility.cpp: copies Maps\*.lua into Assets\Maps\Snowve
+void SnowveInstallExePatches();	// CvSnowveExePatches.cpp: guards in the game executable
 
 //------------------------------------------------------------------------------
 extern "C" ICvGameContext1* DllGetGameContext()
@@ -35,6 +36,7 @@ BOOL APIENTRY DllMain(HANDLE hModule,
 		OutputDebugString("DLL_PROCESS_ATTACH\n");
 		FDebugHelper::GetInstance().LoadSymbols((HMODULE)hModule);
 		CvSentry::Init();	// install the crash handler and flush any crash report left by a previous run
+		SnowveInstallExePatches();	// before any game runs; see CvSnowveExePatches.cpp
 		SnowveSyncMapScripts();	// as early as the DLL runs; see CvDllDatabaseUtility.cpp
 		// set timer precision
 #ifdef CVASSERT_ENABLE

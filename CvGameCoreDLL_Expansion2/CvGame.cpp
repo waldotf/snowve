@@ -66,6 +66,8 @@
 // must be included after all other headers
 #include "LintFree.h"
 
+void SnowveReportOcclusionQuerySkips(int iTurn);	// CvSnowveExePatches.cpp
+
 //------------------------------------------------------------------------------
 // CvGame Version History
 // Version 1 
@@ -4792,6 +4794,7 @@ void CvGame::setGameTurn(int iNewValue)
 		CvPreGame::setGameTurn(iNewValue);
 		CvAssert(getGameTurn() >= 0);
 		CvSentry::SetGameContext(iNewValue, getActivePlayer());
+		SnowveReportOcclusionQuerySkips(iNewValue);
 
 		setScoreDirty(true);
 

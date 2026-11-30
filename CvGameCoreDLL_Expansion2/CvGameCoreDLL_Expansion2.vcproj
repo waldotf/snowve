@@ -417,6 +417,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\CvSnowveExePatches.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\CvSiteEvaluationClasses.cpp"
 				>
 			</File>

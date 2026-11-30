@@ -1027,6 +1027,28 @@ against units and cities. Not interceptions, air sweeps, a target's air-strike d
 - A unit that upgraded keeps its old type's free promotions unless they are `LostWithUpgrade`; those then count as
   promotions. The heavy charge (150%) stays on both sides of the comparison.
 
+## Patches in the game executable (CvSnowveExePatches.cpp)
+
+`SnowveInstallExePatches` (DllMain, after `CvSentry::Init`) rewrites code in `CivilizationV.exe` in memory, for EXE
+crashes nothing in the DLL or Lua reaches. Each patched site becomes a 5-byte jmp to a stub in a `VirtualAlloc`'d page
+that is never freed (the game unloads the DLL on a content switch, and the EXE must not jump into a DLL that is gone; a
+reloaded DLL finds the page from the jmp and its magic). Patched only when every byte of every site, and a few around
+them, matches Steam's final build, all or nothing; the DX11 and Tablet EXEs and other builds are left alone. The EXE uses
+ASLR: every address is its load address plus an RVA. xml.log says what it did (`Snowve exe patches:`), and so does the
+`exe.patch` breadcrumb.
+
+- **Occlusion query guard** (DX9 only): the renderer's occlusion queries (`IDirect3DQuery9`, 255 slots of 4) are
+  released and zeroed on a lost device or display reset, and the rebuild ignores `CreateQuery` failures; `Issue`
+  (`+0x448984`, `+0x448a83`) and `GetData` (`+0x447dc3`) never check for NULL. Sentry `CivilizationV.exe+0x448986` /
+  `+0x44898b` (SNOWVE-15, -JA, -JR, -JS, -JW...), turns 90-115. The stubs skip the call when the query or its vtable
+  is NULL (GetData answers "not ready" with 0 pixels). Skips: a `render` breadcrumb and the
+  `render.occlusion_query_skipped` counter at each turn change, and one Sentry log per DLL load. A freed query with a
+  garbage vtable still crashes. The DX11 crashes at `CivilizationV_DX11.exe+0x474ff5` / `+0x47530a` are a different
+  NULL renderer object and are not patched.
+- Adding a site: disassemble around it (capstone on the EXE), check that no branch in `.text` lands inside the bytes
+  replaced, keep every register and the stack as the original leaves them on both paths, and check the generated stub
+  by disassembling it before building.
+
 ## Round icon buttons beside the minimap (UI/Art/DC45_Snowve*.dds)
 
 The Map button in `UI/MiniMapPanel.xml` is a plain `<Button Size="45.45" Texture=...>` with

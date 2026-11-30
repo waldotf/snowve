@@ -37,6 +37,8 @@
 // include this after all other headers
 #include "LintFree.h"
 
+const char* SnowveExePatchStatus();	// CvSnowveExePatches.cpp
+
 
 #define GAMEPLAYXML_PATH "Gameplay\\XML\\"
 
@@ -808,6 +810,9 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 		}
 		LogMsg("Snowve other DLC mods: %s", strOtherMods.empty() ? "none" : strOtherMods.c_str());
 	}
+
+	// Snowve exe patches: what SnowveInstallExePatches (run from DllMain) did.
+	LogMsg("Snowve exe patches: %s", SnowveExePatchStatus());
 
 	// Snowve maps: what SnowveSyncMapScripts (run from DllMain) did with Maps\ this run.
 	if(!s_strSnowveMapSync.empty())
