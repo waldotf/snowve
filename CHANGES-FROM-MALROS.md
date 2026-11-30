@@ -63,7 +63,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 
 - **Apostolic Palace**: +5 Food, +5 Gold, +5 Culture. **Holy See** (separate belief): +5 Production, +5 Science.
 - No Walayah.
-- **Faith costs** (Quick): Mosque, Gurdwara, Cathedral, Art/Music/Drama House 80, Shinsen 50, Yeshiva 120.
+- **Faith costs** (Quick): Mosque, Gurdwara, Cathedral, Art/Music/Drama House 80, Shinsen 50, Yeshiva 150.
 - **Monasteries**: +2 Gold, +1 Gold per Luxury resource the city works.
 - **Stupas**: +2 Food, +2 Happiness.
 - **Feed the World**: Temples +3 Food.
@@ -79,16 +79,12 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Karma**: +2 Science and +1 Culture from Libraries.
 - **Sages and Analects**: +2 Culture, +1 Faith and +1 Gold from Libraries.
 - **Goddess of Protection**: Cities +2 Strength, +25% Bombardment Strength, +2 Faith from Walls.
-- **Goddess of Love**: +1 Happiness and +1 Faith in cities with 4 or more Population.
 - **Messenger of the Gods**: +2 Gold and +1 Faith from City Connections.
-- **Council of Shepherds**: +1 Culture and +1 Faith from Sheep and Cows.
-- **Religious Settlements**: +1 Food and +1 Faith from cities, +20% border expansion rate.
 - **Vision Quests**: +1 Happiness and +1 Faith from Shrines.
 - **Church Property**: +3 Gold for each city following this religion.
-- **Evangelism**: +1 Faith and +1 Culture in each city following this religion, Missionaries 25% cheaper.
-- **Just War**: +20% Combat Strength near enemy cities that follow this religion, +10% in friendly territory near cities that follow it.
+- **Evangelism**: +2 Faith in each city following this religion, Missionaries 25% cheaper.
 - **Greed**: Markets +1 Production, +2 Culture, +1 Happiness; Banks +2 Production, +2 Culture; Mints +1 Production.
-- **Obeisance**: Colosseums +2 Food, +1 Production; Circuses +2 Production, +1 Happiness.
+- **Obeisance**: Colosseums +2 Food, +1 Culture; Circuses +2 Production.
 - **Jesuit Education**: Science buildings can be bought with Faith and give +1 Production and +1 Science.
 - **Liturgical Drama**: Amphitheaters +1 Production, +2 Science, +1 Gold, +1 Happiness; Opera Houses +3 Science, +2 Gold.
 - **Sacred Sites**: +2 Production, +2 Food and +2 Gold in cities with 1 religious building, +3 Production, +3 Food and +2 Gold with 2 or more.
