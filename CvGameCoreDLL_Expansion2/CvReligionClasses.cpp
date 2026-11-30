@@ -309,6 +309,14 @@ void CvGameReligions::DoTurn()
 	SpreadReligion();
 }
 
+/// Snowve: with the Middle City-States option, no religion spreads to a city-state while a city-state owns it (pressure,
+/// trade routes, Missionaries, Prophets, spies and anything else that adds followers). Once a player captures it,
+/// religion spreads there as to any city.
+static bool IsReligionBlockedInCity(const CvCity* pCity)
+{
+	return pCity != NULL && pCity->IsNeutralMiddleCityState();
+}
+
 /// Spread religious pressure into adjacent cities
 void CvGameReligions::SpreadReligion()
 {
@@ -334,6 +342,11 @@ void CvGameReligions::SpreadReligionToOneCity(CvCity* pCity)
 {
 	// Used to calculate how many trade routes are applying pressure to this city. This resets the value so we get a true count every turn.
 	pCity->GetCityReligions()->ResetNumTradeRoutePressure();
+
+	if(IsReligionBlockedInCity(pCity))
+	{
+		return;
+	}
 
 	// Is this a city where a religion was founded?
 	if(pCity->GetCityReligions()->IsHolyCityAnyReligion())
@@ -2073,7 +2086,7 @@ int CvGameReligions::GetAdjacentCityReligiousPressure (ReligionTypes eReligion, 
 	int iPressure = 0;
 	iNumTradeRoutesInfluencing = 0;
 
-	if (eReligion <= RELIGION_PANTHEON)
+	if (eReligion <= RELIGION_PANTHEON || IsReligionBlockedInCity(pToCity))
 	{
 		return iPressure;
 	}
@@ -3123,6 +3136,12 @@ bool CvCityReligions::IsReligionHereOtherThan(ReligionTypes eReligion)
 /// Is there an inquisitor from another religion here?
 bool CvCityReligions::IsDefendedAgainstSpread(ReligionTypes eReligion)
 {
+	// Snowve: Missionaries and Prophets can't spread to a city-state owned middle city-state.
+	if(IsReligionBlockedInCity(m_pCity))
+	{
+		return true;
+	}
+
 	CvUnit* pLoopUnit;
 
 	CvPlot* pCityPlot = m_pCity->plot();
@@ -3479,6 +3498,11 @@ void CvCityReligions::DoReligionFounded(ReligionTypes eReligion)
 /// Prophet spread is very powerful: eliminates all existing religions and adds to his
 void CvCityReligions::AddProphetSpread(ReligionTypes eReligion, int iPressure, PlayerTypes eResponsiblePlayer)
 {
+	if(eReligion > RELIGION_PANTHEON && IsReligionBlockedInCity(m_pCity))
+	{
+		return;
+	}
+
 	int iAtheismPressure = 0;
 	int iReligionPressure = 0;
 	int iPressureRetained = 0;
@@ -3556,6 +3580,11 @@ void CvCityReligions::AddProphetSpread(ReligionTypes eReligion, int iPressure, P
 /// Add pressure to recruit followers to a religion
 void CvCityReligions::AddReligiousPressure(CvReligiousFollowChangeReason eReason, ReligionTypes eReligion, int iPressure, PlayerTypes eResponsiblePlayer)
 {
+	if(eReligion > RELIGION_PANTHEON && IsReligionBlockedInCity(m_pCity))
+	{
+		return;
+	}
+
 	bool bFoundIt = false;
 
 	ReligionTypes eOldMajorityReligion = GetReligiousMajority();
@@ -3600,6 +3629,11 @@ void CvCityReligions::AddReligiousPressure(CvReligiousFollowChangeReason eReason
 /// Simulate prophet spread
 void CvCityReligions::SimulateProphetSpread(ReligionTypes eReligion, int iPressure)
 {
+	if(eReligion > RELIGION_PANTHEON && IsReligionBlockedInCity(m_pCity))
+	{
+		return;
+	}
+
 	int iAtheismPressure = 0;
 	int iReligionPressure = 0;
 	int iPressureRetained = 0;
@@ -3653,6 +3687,11 @@ void CvCityReligions::SimulateProphetSpread(ReligionTypes eReligion, int iPressu
 /// Simulate religious pressure addition
 void CvCityReligions::SimulateReligiousPressure(ReligionTypes eReligion, int iPressure)
 {
+	if(eReligion > RELIGION_PANTHEON && IsReligionBlockedInCity(m_pCity))
+	{
+		return;
+	}
+
 	bool bFoundIt = false;
 
 	CopyToSimulatedStatus();
@@ -3697,6 +3736,11 @@ void CvCityReligions::SimulateReligiousPressure(ReligionTypes eReligion, int iPr
 /// Convert some percentage of followers from one religion to another
 void CvCityReligions::ConvertPercentFollowers(ReligionTypes eToReligion, ReligionTypes eFromReligion, int iPercent)
 {
+	if(eToReligion > RELIGION_PANTHEON && IsReligionBlockedInCity(m_pCity))
+	{
+		return;
+	}
+
 	int iPressureConverting = 0;
 
 	// Find old religion
@@ -3746,6 +3790,11 @@ void CvCityReligions::AddHolyCityPressure()
 /// Add pressure to recruit followers to a religion
 void CvCityReligions::AddSpyPressure(ReligionTypes eReligion, int iBasePressure)
 {
+	if(eReligion > RELIGION_PANTHEON && IsReligionBlockedInCity(m_pCity))
+	{
+		return;
+	}
+
 	bool bRecompute = false;
 	ReligionTypes eOldMajorityReligion = GetReligiousMajority();
 
@@ -3773,6 +3822,11 @@ void CvCityReligions::AddSpyPressure(ReligionTypes eReligion, int iBasePressure)
 /// Set this city to have all citizens following a religion (mainly for scripting)
 void CvCityReligions::AdoptReligionFully(ReligionTypes eReligion)
 {
+	if(eReligion > RELIGION_PANTHEON && IsReligionBlockedInCity(m_pCity))
+	{
+		return;
+	}
+
 	m_ReligionStatus.clear();
 
 	CvReligionInCity religion;
