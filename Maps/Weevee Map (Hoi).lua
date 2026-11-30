@@ -7253,10 +7253,17 @@ function AssignStartingPlots:PlaceFish(frequency, plot_list)
 end
 ------------------------------------------------------------------------------
 -- Sea resources per side: SEA_RESOURCE_MIN to this cap, the same from Tiny
--- up; Duel's much smaller map gets 5 to 8.
+-- up; Duel's much smaller map gets 5 to 8. The Standard climate keeps to
+-- STANDARD_SEA_RESOURCE_MIN..CAP: its natural count often came in at 9-10,
+-- so EnsureSeaResourceMinimum also tops it up to a per-map roll in that band.
+local STANDARD_SEA_RESOURCE_MIN = 10;
+local STANDARD_SEA_RESOURCE_CAP = 14;
 function SeaResourceBand()
 	if Map.GetWorldSize() == GameInfo.Worlds.WORLDSIZE_DUEL.ID then
 		return 5, 8;
+	end
+	if ResolveBarrierSplit() == SPLIT_SNOW_V2 then
+		return STANDARD_SEA_RESOURCE_MIN, STANDARD_SEA_RESOURCE_CAP;
 	end
 	return SEA_RESOURCE_MIN, 15;
 end
@@ -7371,6 +7378,12 @@ function EnsureSeaResourceMinimum()
 	if seaCfg ~= nil and seaCfg.kind == "peaks" then
 		minWant = math.min(seaCap, seaMin + Map.Rand(4, "Peaks sea res A") + Map.Rand(3, "Peaks sea res B"));
 		WeeveeDbgPersist("SEA RES peaks floor target=" .. minWant);
+	elseif ResolveBarrierSplit() == SPLIT_SNOW_V2
+		and Map.GetWorldSize() ~= GameInfo.Worlds.WORLDSIZE_DUEL.ID then
+		-- Standard: a per-map target anywhere in the band (10-14), so maps
+		-- that came in low don't all land on the floor itself.
+		minWant = seaMin + Map.Rand(seaCap - seaMin + 1, "Standard sea res target");
+		WeeveeDbgPersist("SEA RES standard floor target=" .. minWant);
 	end
 	local iW, iH = Map.GetGridSize();
 	local existing = {};
