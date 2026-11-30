@@ -26,6 +26,12 @@ include("SnowveWeeveeHoiW"); -- last: replaces the shared helpers' functions tha
 
 print("Weevee Map (Hoi) script loaded");
 
+-- Snowve: lake tiles can get atolls too (FeatureGenerator:AddAtolls in
+-- SnowveWeeveeHoiW.lua, which Ocean WvE shares; it doesn't set this).
+function WeeveeAtollsInLakes()
+	return true
+end
+
 local weeveeDbgHandle = nil;
 local WEEVEE_DBG_PATHS = {
 	"C:\\Users\\bbruno\\Documents\\My Games\\Sid Meier's Civilization 5\\Logs\\weevee_dbg.log",

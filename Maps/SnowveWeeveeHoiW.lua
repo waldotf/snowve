@@ -3213,6 +3213,9 @@ function FeatureGenerator:AddAtolls()
 	else
 		snowBarrier = (Map.GetCustomOption(9) == 8 or Map.GetCustomOption(9) == 9);
 	end
+	-- Snowve: Hoi lets lake tiles be atoll sites too (any number of land
+	-- neighbours, since a lake is ringed by land); other scripts don't.
+	local lakeAtolls = (WeeveeAtollsInLakes ~= nil and WeeveeAtollsInLakes() == true);
 	-- World has oceans, proceed with adding Atolls.
 	local iNumAtollsPlaced = 0;
 	local direction_types = {
@@ -3256,7 +3259,8 @@ function FeatureGenerator:AddAtolls()
 					if waterArea ~= nil then
 						nWater = waterArea:GetNumTiles();
 					end
-					if nWater >= 6 and plot:IsLake() == false then
+					local isLakeSite = lakeAtolls and plot:IsLake();
+					if (nWater >= 6 and plot:IsLake() == false) or isLakeSite then
 						local terrainType = plot:GetTerrainType()
 						if terrainType == TerrainTypes.TERRAIN_COAST then
 							if plot:IsAdjacentToLand() then
@@ -3300,10 +3304,14 @@ function FeatureGenerator:AddAtolls()
 									maxLandAdj = 3;
 									skipBigLand = false;
 								end
+								if isLakeSite then
+									maxLandAdj = 6;
+									skipBigLand = false;
+								end
 								if iNumLandAdjacent >= 1 and iNumLandAdjacent <= maxLandAdj and bPlotValid == true then
 									if skipBigLand == true and biggest_adj_area >= 76 then
 										-- discard this site
-									elseif snowBarrier then
+									elseif snowBarrier or isLakeSite then
 										table.insert(temp_alpha_list, i);
 									elseif biggest_adj_area >= 41 then
 										table.insert(temp_epsilon_list, i);
