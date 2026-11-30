@@ -30,13 +30,22 @@ local g_iBackground = nil;
 local g_fBackgroundTime = 0;
 local g_fFadeTime = nil; -- seconds into the fade, nil when not fading
 
+-- While the "Configuring Game Data" popup is up (UI/ContentSwitch.lua sends
+-- LuaEvents.SnowveContentSwitchShown), the game unmounts every DLC folder, Snowve's
+-- included, so none of the backgrounds above can load: the engine drew its red and
+-- grey missing-texture checkerboard in their place. Meanwhile the background is the
+-- base game's own front end art, which stays loadable, and the slideshow is paused;
+-- once the popup closes it shows the same painting again.
+local BASE_GAME_BACKGROUND = "CivilzationVAtlas.dds"; -- sic, as the base game's FrontEnd.lua spells it
+local g_bContentSwitch = false;
+
 local function ShowBackground( i )
 	g_iBackground = i;
 	g_fBackgroundTime = 0;
 	g_fFadeTime = nil;
 	Controls.AtlasLogoNext:SetHide( true );
 	Controls.AtlasLogoNext:UnloadTexture();
-	Controls.AtlasLogo:SetTexture( BACKGROUNDS[i] );
+	Controls.AtlasLogo:SetTexture( g_bContentSwitch and BASE_GAME_BACKGROUND or BACKGROUNDS[i] );
 end
 
 local function FadeToBackground( i )
@@ -58,6 +67,9 @@ local function NextBackground()
 end
 
 local function OnBackgroundUpdate( fDTime )
+	if g_bContentSwitch then
+		return;
+	end
 	if g_fFadeTime ~= nil then
 		g_fFadeTime = g_fFadeTime + fDTime;
 		if g_fFadeTime >= FADE_SECONDS then
@@ -77,7 +89,7 @@ end
 -- iStep: -1 for the previous background, 1 for the next. A fade in progress is
 -- finished at once, and the 30 second timer restarts.
 local function StepBackground( iStep )
-	if g_iBackground == nil or ContextPtr:IsHidden() then
+	if g_iBackground == nil or ContextPtr:IsHidden() or g_bContentSwitch then
 		return;
 	end
 	if g_fFadeTime ~= nil then
@@ -86,6 +98,21 @@ local function StepBackground( iStep )
 	FadeToBackground( (g_iBackground - 1 + iStep) % #BACKGROUNDS + 1 );
 end
 LuaEvents.SnowveFrontEndBackgroundStep.Add( StepBackground );
+
+LuaEvents.SnowveContentSwitchShown.Add( function( bShown )
+	if bShown == g_bContentSwitch then
+		return;
+	end
+	g_bContentSwitch = bShown;
+	if ContextPtr:IsHidden() then
+		return;
+	end
+	if g_iBackground ~= nil then
+		ShowBackground( g_iBackground );	-- base game art during the switch, the painting after; ends any fade
+	elseif bShown then
+		Controls.AtlasLogo:SetTexture( BASE_GAME_BACKGROUND );
+	end
+end );
 
 -- Snowve: GitLab project and releases (changelog) links above the main menu's version number (SnowveLinks,
 -- FrontEnd.xml), shown while the main menu is (LuaEvents.SnowveMainMenuShown from MainMenu.lua). They open in the

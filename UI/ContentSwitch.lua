@@ -9,7 +9,10 @@
 -- LuaEvents.SnowveContentSwitchMessage instead; nil puts the game's text back.
 -- The text comes already looked up: a text key set here showed raw on the popup
 -- (TXT_KEY_SNOWVE_UPDATING_MAPS), as the reload replaces the text database while
--- the popup is up. Re-copy it if the base file changes.
+-- the popup is up. Showing and hiding the popup is sent as
+-- LuaEvents.SnowveContentSwitchShown( bShown ): during the switch the DLC folders
+-- are unmounted, so UI/FrontEnd.lua swaps its Snowve background for the base
+-- game's art. Re-copy it if the base file changes.
 -------------------------------------------------
 local g_SnowveMessage = nil;
 
@@ -33,5 +36,6 @@ function OnShowHide( isHide, isInit )
 	if(not isHide) then
 		ShowSnowveMessage();
 	end	
+	LuaEvents.SnowveContentSwitchShown( not isHide );
 end
 ContextPtr:SetShowHideHandler( OnShowHide );

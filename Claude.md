@@ -1048,7 +1048,11 @@ Eleven painted splash screens (ten in use: Nuked is left out of both lists on re
 - `Snowve_Lobby_*.dds`, 1920x1200: the front end's `AtlasLogo` (main menu and lobbies). `UI/FrontEnd.lua`
   cycles them with `ww1_tank.dds`, starting on a random one and moving on every 30 seconds (`BACKGROUND_SECONDS`),
   with a 1.4 second crossfade (`FADE_SECONDS`): the next one fades in on `AtlasLogoNext` over `AtlasLogo`, then AtlasLogo
-  takes its texture. `AtlasLogoNext` is the one addition in `UI/FrontEnd.xml`, a copy of the base
+  takes its texture. While the "Configuring Game Data" popup is up the game unmounts every DLC folder, so no painting
+  can load (players saw the engine's red and grey missing-texture checkerboard): `UI/ContentSwitch.lua` sends
+  `LuaEvents.SnowveContentSwitchShown`, and `FrontEnd.lua` shows the base game's `CivilzationVAtlas.dds` and pauses
+  the slideshow until it closes. A Snowve painting there would need a copy in the base game's folder (`Assets\UI\...`
+  loose files stay loadable), which was decided against. `AtlasLogoNext` is the one addition in `UI/FrontEnd.xml`, a copy of the base
   game's `Assets/UI/FrontEnd/FrontEnd.xml` (EUI ships none); re-copy it if the base file ever changes.
   Left/Right arrows on the main menu step back/forward (finishing any fade in progress): `UI/MainMenu.lua` is a copy of the base game's with an input handler appended that sends `LuaEvents.SnowveFrontEndBackgroundStep`.
 - Main menu links: "Snowve on GitLab" and "Changelog" above the version number (`SnowveLinks` in `UI/FrontEnd.xml`,
