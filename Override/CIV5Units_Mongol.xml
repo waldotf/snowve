@@ -129714,7 +129714,7 @@ The ship has weather'd every rack; the prize we sought is won."
 
 		<Replace Tag="TXT_KEY_BELIEF_MESSENGER">
 			<Text>
-				+3 [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections
+				+2 [ICON_GOLD] Gold and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from [ICON_CONNECTED] City Connections
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MESSENGER_SHORT">
@@ -129784,7 +129784,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY">
 			<Text>
-				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from the Palace. +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for each city following this religion
+				+3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for each city following this religion.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT">
@@ -130200,7 +130200,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_JEZZA">
 			<Text>
-				Allows for the purchase of Libraries, Universities, Observatories, Public Schools, and Research Labs with [ICON_PEACE] Faith. Each of these buildings provides +1 [ICON_PRODUCTION] Production.
+				Allows for the purchase of Libraries, Universities, Observatories, Public Schools, and Research Labs with [ICON_PEACE] Faith. Each of these buildings provides +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_JEZZA_SHORT">
@@ -130260,7 +130260,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_LOVE">
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness in cities with 4 or more [ICON_CITIZEN] Population
+				+1 [ICON_HAPPINESS_1] Happiness and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in cities with 4 or more [ICON_CITIZEN] Population
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_LOVE_SHORT">
@@ -130290,7 +130290,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_OBEISANCE">
 			<Text>
-				+2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Colosseums. +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Circuses. 
+				+2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Colosseums. +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [ICON_HAPPINESS_1] Happiness from Circuses. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_OBEISANCE_SHORT">
@@ -130460,7 +130460,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELSET">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +20% border expansion rate from cities.
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +20% border expansion rate from cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELSET_SHORT">
@@ -130575,7 +130575,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_XIAN">
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Markets, and +2 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] Culture from Banks. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Mints. 
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [ICON_HAPPINESS_1] Happiness from Markets, and +2 [ICON_PRODUCTION] Production and +2 [ICON_CULTURE] Culture from Banks. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Mints. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_XIAN_SHORT">
@@ -130645,7 +130645,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_EVANGEL">
 			<Text>
-				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] in each city following this religion, +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from each foreign city following this religion. Missionaries cost 25% less [ICON_PEACE] Faith to purchase.
+				+1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in each city following this religion. Missionaries cost 25% less [ICON_PEACE] Faith to purchase.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_UNITY_OF_PROPHETS">
@@ -130670,7 +130670,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_VISION_QUESTS">
 			<Text>
-				+1 [ICON_HAPPINESS_1] Happiness and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Shrines
+				+1 [ICON_HAPPINESS_1] Happiness and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Shrines
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_VISION_QUESTS_SHORT">
@@ -130680,7 +130680,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WALLS">
 			<Text>
-				Cities receive +2 [ICON_STRENGTH] Strength and +25% Bombardment Strength
+				Cities receive +2 [ICON_STRENGTH] Strength and +25% Bombardment Strength. +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from Walls.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WALLS_SHORT">
@@ -130790,7 +130790,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS">
 			<Text>
-				Use 200 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
+				Use 120 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] to purchase [COLOR_POSITIVE_TEXT]Yeshivas[ENDCOLOR] (+4 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR])
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_YESHIVAS_SHORT">
@@ -133673,7 +133673,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		
 		<Row Tag="TXT_KEY_BELIEF_JUSTWAR">
-			<Text>+20% [ICON_STRENGTH] Combat Strength near enemy cities that follow this religion.</Text>
+			<Text>+20% [ICON_STRENGTH] Combat Strength near enemy cities that follow this religion. +10% [ICON_STRENGTH] Combat Strength in friendly territory near cities that follow this religion.</Text>
 		</Row>
         <Row Tag="TXT_KEY_BELIEF_JUSTWAR_SHORT">
 			<Text>Just War</Text>
@@ -133850,7 +133850,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>+10% [ICON_GREAT_PEOPLE] Great Person generation for each Caravan departing this city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COUNCIL">
-			<Text>+1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from [ICON_RES_SHEEP] Sheep and [ICON_RES_COW] Cows.</Text>
+			<Text>+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from [ICON_RES_SHEEP] Sheep and [ICON_RES_COW] Cows.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_COUNCIL_SHORT">
 			<Text>Council of Shepherds</Text>
@@ -133910,7 +133910,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>+20% [ICON_STRENGTH] Combat Strength when defending</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS">
-			<Text>+3 [ICON_GOLD] Gold and +3 [ICON_FOOD] Food from Aqueducts</Text>
+			<Text>+3 [ICON_GOLD] Gold, +3 [ICON_FOOD] Food and +1 [ICON_HAPPINESS_1] Happiness from Aqueducts</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_HAWKS_SHORT">
 			<Text>Hawk's Spirit</Text>

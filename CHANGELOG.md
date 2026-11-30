@@ -6,6 +6,20 @@
 
 - Sages and Analects: +2 Culture, +1 Faith and +1 Gold from Libraries (was +2 Culture and +1 Gold).
 - Karma: +2 Science and +1 Culture from Libraries (was +1 Science and +1 Gold from Monuments and Amphitheaters).
+- Goddess of Protection: also +2 Faith from Walls.
+- Goddess of Love: +1 Happiness and +1 Faith in cities with 4 or more Population (was no Faith).
+- Messenger of the Gods: +2 Gold and +1 Faith from City Connections (was +3 Gold).
+- Council of Shepherds: +1 Culture and +1 Faith from Sheep and Cows (was no Faith).
+- Religious Settlements: +1 Food and +1 Faith from cities, +20% border expansion rate (was no Faith).
+- Vision Quests: +1 Happiness and +1 Faith from Shrines (was +1 Gold instead of Faith).
+- Church Property: +3 Gold for each city following this religion (was +2, plus +1 Gold from the Palace).
+- Evangelism: +1 Faith and +1 Culture in each city following this religion, Missionaries 25% cheaper (was +1 Faith per following city and +1 Faith per foreign following city).
+- Just War: also +10% Combat Strength in friendly territory near cities that follow this religion.
+- Greed: also +1 Happiness from Markets.
+- Hawk's Spirit: also +1 Happiness from Aqueducts.
+- Obeisance: +2 Food and +1 Production from Colosseums, +2 Production and +1 Happiness from Circuses (was +2 Food and +2 Production).
+- Yeshivas cost 120 Faith (was 200).
+- Jesuit Education: Libraries, Universities, Observatories, Public Schools and Research Labs also give +1 Science.
 - Liturgical Drama: +1 Production, +2 Science, +1 Gold and +1 Happiness from Amphitheaters, +3 Science and +2 Gold from Opera Houses (was +1 Production, +2 Science and +2 Gold from Amphitheaters, +1 Happiness, +3 Science and +1 Gold from Opera Houses).
 
 ## 8.5.3-B4.4
