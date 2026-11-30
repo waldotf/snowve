@@ -130230,7 +130230,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KERMA">
 			<Text>
-				+1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Monuments and Amphitheaters.
+				+2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Libraries.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KERMA_SHORT">
@@ -130700,7 +130700,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANALECT">
 			<Text>
-				+2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Libraries.
+				+2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from Libraries.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_ANALECT_SHORT">
