@@ -20,7 +20,7 @@
 
 - Ready works only once every slot has a player who is connected and has a ping. Clicked earlier, it shows a faded check and readies you up by itself as soon as everyone is there; the lobby sees a pulsing highlight on your row meanwhile. A player who disconnects sets the ready players back to waiting.
 
-- Tech cost free cities (Advanced Options, 4 by default): each player's first cities, up to this number, don't make techs more expensive. Every city beyond them, puppets aside, adds 3% to the cost of every tech, as every city did before. The lobby's options summary shows the number.
+- Tech cost free cities (Advanced Options, 5 by default): each player's first cities, up to this number, don't make techs more expensive. Every city beyond them, puppets aside, adds 3% to the cost of every tech, as every city did before. The lobby's options summary shows the number.
 
 ## 8.5.3-B4.4
 

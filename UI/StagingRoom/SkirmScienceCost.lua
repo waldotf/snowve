@@ -2,11 +2,11 @@
 -- them makes techs NumCitiesTechCostMod% (3%) more expensive. Read by the DLL in
 -- CvGame::GetScienceCostFreeCitiesOption (CvTeamTechs::GetResearchCost).
 -- GAMEOPTION_SCIENCE_COST_CITIES is an integer with no GameOptions row (that table's Default is a boolean), so until
--- it is set it reads nil here and 4 in the DLL. Not a prefix of another option's name (CvPreGame matches with strncmp).
+-- it is set it reads nil here and 5 in the DLL. Not a prefix of another option's name (CvPreGame matches with strncmp).
 -- Included by StagingRoom.lua after MPGameOptions, whose CanEditGameOptions, SendGameOptionChanged and
 -- UpdateGameOptionsDisplay it uses.
 
-local DEFAULT_SCIENCE_COST_CITIES = 4;
+local DEFAULT_SCIENCE_COST_CITIES = 5;
 
 function GetScienceCostCitiesOption()
 	local iCities = PreGame.GetGameOption("GAMEOPTION_SCIENCE_COST_CITIES");

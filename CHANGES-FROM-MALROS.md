@@ -108,7 +108,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - Lobby: Ready waits until every slot has a connected player with a ping, then readies you up by itself; the lobby sees who is waiting.
 - Notifications: "Dismiss all" button and Shift+D dismiss every notification except the research and production prompts.
 - Unit list and Military Overview: a Promotions column with each unit's chosen promotions; the unit list marks planes on intercept, units that will heal and units that have not moved. Shift+F3 opens and closes the unit list.
-- Lobby: Tech cost free cities (4 by default): each player's first cities, up to this number, don't make techs more expensive; every city beyond them adds 3%.
+- Lobby: Tech cost free cities (5 by default): each player's first cities, up to this number, don't make techs more expensive; every city beyond them adds 3%.
 - Works with EUI. Special characters such as in Jönköping display correctly.
 - Main menu: patch notes, own backgrounds and music, own version name.
 - Installer: `Malros-Mod-Installer.zip`. The Defiance Map Pack comes with the mod, without Citrus and forests on desert.

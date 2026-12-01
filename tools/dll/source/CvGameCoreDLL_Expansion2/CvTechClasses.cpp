@@ -2300,7 +2300,7 @@ int CvTeamTechs::GetResearchCost(TechTypes eTech) const
 	iCost = (iCost * 10000) / iResearchMod;
 
 	// Mod for City Count
-	// Skirm: each player's first GAMEOPTION_SCIENCE_COST_CITIES cities (CvGame::GetScienceCostFreeCitiesOption, 4
+	// Skirm: each player's first GAMEOPTION_SCIENCE_COST_CITIES cities (CvGame::GetScienceCostFreeCitiesOption, 5
 	// unless set) don't count.
 	int iCityCountMod = GC.getMap().getWorldInfo().GetNumCitiesTechCostMod();	
 	const int iFreeCities = GC.getGame().GetScienceCostFreeCitiesOption();

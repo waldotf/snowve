@@ -8741,14 +8741,14 @@ void CvGame::setOption(const char* pszOption, bool bEnabled)
 //	--------------------------------------------------------------------------------
 /// How many of each player's cities don't raise tech costs (CvTeamTechs::GetResearchCost): the lobby's number,
 /// GAMEOPTION_SCIENCE_COST_CITIES. It is an integer with no GameOptions row, so a game that never set it, a save from
-/// before the option among them, gets 4. Not a prefix of another option's name (CvPreGame matches with strncmp).
+/// before the option among them, gets 5. Not a prefix of another option's name (CvPreGame matches with strncmp).
 int CvGame::GetScienceCostFreeCitiesOption() const
 {
 	if(m_iScienceCostFreeCitiesOption < 0)
 	{
 		int iValue = -1;
 		if(!CvPreGame::GetGameOption("GAMEOPTION_SCIENCE_COST_CITIES", iValue) || iValue < 0)
-			iValue = 4;
+			iValue = 5;
 		m_iScienceCostFreeCitiesOption = iValue;
 	}
 	return m_iScienceCostFreeCitiesOption;

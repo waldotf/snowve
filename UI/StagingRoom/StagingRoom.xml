@@ -453,7 +453,7 @@
           </Stack>
         </Box>
 
-        <!-- Tech cost free cities (GAMEOPTION_SCIENCE_COST_CITIES, 4 unless set), SkirmScienceCost.lua -->
+        <!-- Tech cost free cities (GAMEOPTION_SCIENCE_COST_CITIES, 5 unless set), SkirmScienceCost.lua -->
         <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" >
           <Stack ID="ScienceCostCitiesStack" Anchor="L,T" Size="463,32" Offset="0,0" StackGrowth="Right">
             <Box Anchor="L,C"  Size="200,32" Color="255,255,200,0" >
