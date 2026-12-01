@@ -11,6 +11,11 @@
 - When every human has left a network game, the next turn is held (no AI turns, no new autosaves over the real saves) until a human takes a civ back.
 
 - A network game loaded from a save starts with the Turn Timer paused. The pause button starts it.
+
+### Lobby
+
+- Patch check: when a player joins, the host compares a fingerprint of the mod's files with theirs and tells the lobby in chat if they are on another build, and which folders differ. Players with other mods installed beside the Malros Mod in Assets\DLC get a warning too. Nobody is kicked.
+
 ## 8.5.3-B4.4
 
 ### Social policies

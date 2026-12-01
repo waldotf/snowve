@@ -10,6 +10,7 @@ include( "TurnStatusBehavior" ); -- for turn status button behavior
 include( "SkirmCivTiers" ); -- tier lists of the drafter
 include( "SkirmDraftPicks" ); -- civ choice limited to the drafted civs
 include( "SkirmCivSpikes" ); -- era spikes the drafter balances between the teams
+include( "SkirmPatchCheck" ); -- lobby patch check, see the file header
 
 -------------------------------------------------
 -- Globals
@@ -414,7 +415,12 @@ Controls.RemoveButton:RegisterCallback( Mouse.eLClick, OnCancel );
 -- Context OnUpdate
 -------------------------------------------------
 function OnUpdate( fDTime )
-	-- OnUpdate only runs when the game start countdown is ticking down.
+	-- Runs while the screen is shown (set in ShowHideHandler), for the patch check;
+	-- the countdown part only while it is ticking down.
+	SkirmPatch_Update();
+	if( g_fCountdownTimer == -1 ) then
+		return;
+	end
 	g_fCountdownTimer = g_fCountdownTimer - fDTime;
 	if( not Network.IsEveryoneConnected() ) then
 		-- not all players are connected anymore.  This is probably due to a player join in progress.
@@ -439,7 +445,6 @@ end
 -------------------------------------------------
 function StartCountdown()
 	g_fCountdownTimer = 10;
-	ContextPtr:SetUpdate( OnUpdate );
 end
 
 -------------------------------------------------
@@ -448,7 +453,6 @@ end
 function StopCountdown()
 	Controls.CountdownButton:SetHide(true);
 	g_fCountdownTimer = -1;
-	ContextPtr:ClearUpdate();
 end
 
 
@@ -1415,6 +1419,7 @@ function OnConnect( playerID )
     	OnChat( playerID, -1, Locale.ConvertTextKey( "TXT_KEY_CONNECTED" ) );
 
     end
+	SkirmPatch_OnConnect( playerID );
 end
 Events.ConnectedToNetworkHost.Add( OnConnect );
 
@@ -1715,6 +1720,8 @@ function ShowHideHandler( bIsHide, bIsInit )
     if( bIsHide and not g_bPediaOpen ) then
 			Controls.ChatStack:DestroyAllChildren();
 			g_ChatInstances = {};
+			ContextPtr:ClearUpdate();
+			SkirmPatch_OnHide();
     end
     
     -- Create slot instances.
@@ -1790,6 +1797,11 @@ function ShowHideHandler( bIsHide, bIsInit )
 		SafeTryAutoUpdateTierDraftDisplay();
 		-- CURSOREND
 		UIManager:SetUICursor( 0 );
+
+		if( not bBackFromPedia ) then
+			SkirmPatch_OnShow();	-- a new lobby: exchange patch stamps (SkirmPatchCheck.lua)
+		end
+		ContextPtr:SetUpdate( OnUpdate );
 	end
 
 end
@@ -2336,11 +2348,21 @@ end
 
 -- Lines that arrive while the Civilopedia is open are added too and show when it closes.
 function OnChat( fromPlayer, toPlayer, text, eTargetType )
+	if( SkirmPatch_OnChat( fromPlayer, text ) ) then
+		return;	-- a patch check line (SkirmPatchCheck.lua), not for the chat panel
+	end
 	if( ( ContextPtr:IsHidden() == false or g_bPediaOpen ) and m_PlayerNames[ fromPlayer ] ~= nil ) then
 		AddChatLine( m_PlayerNames[ fromPlayer ] .. ": " .. text );
 	end
 end
 Events.GameMessageChat.Add( OnChat );
+
+-- Chat line only the local player sees, in the colors the text sets (the patch check's notes).
+function AddChatNote( text )
+	if( ContextPtr:IsHidden() == false or g_bPediaOpen ) then
+		AddChatLine( text );
+	end
+end
 
 -- Chat line only the local player sees.
 function AddLobbyNote( text )

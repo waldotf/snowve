@@ -145129,6 +145129,30 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_OPTION_TT">
 			<Text>[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press the Player Indicator key (G unless changed in the hotkey manager) on a tile to mark a city spot, or hold it and drag to draw an arrow.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_LOCAL">
+			<Text>[COLOR_POSITIVE_TEXT]Patch check:[ENDCOLOR] you are on {1_Stamp}.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_VERIFIED">
+			<Text>[COLOR_POSITIVE_TEXT]Patch check verified {1_Checksum} for {2_Name}[ENDCOLOR]</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_MISMATCH">
+			<Text>[COLOR_NEGATIVE_TEXT]Patch check: {1_Name} is on a different Malros Mod build than the host[ENDCOLOR] ({2_Theirs}, host {3_Host}; differs in: {4_Parts}). The game will desync: {1_Name} should install the host's build, restart Civilization V and rejoin.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_SLOW">
+			<Text>[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] no answer from {1_Name} after {2_Num} seconds. It completes once they finish loading into the lobby. If "Patch check verified" never shows for {1_Name}, have them check their Malros Mod install.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_HOST_NO_ANSWER">
+			<Text>[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] no answer from the host after {1_Num} seconds. The host may be on an older Malros Mod build: compare versions before starting, or the game may desync.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_DIFF_UNKNOWN">
+			<Text>not reported (older DLL)</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_OTHER_MODS_LOCAL">
+			<Text>[COLOR_NEGATIVE_TEXT]Patch check: other mods are installed beside the Malros Mod in your Assets\DLC folder[ENDCOLOR] ({1_Mods}). The game loads them too, and they can override parts of the mod or desync the game: move them out of the DLC folder before playing.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_OTHER_MODS">
+			<Text>[COLOR_NEGATIVE_TEXT]Patch check: {1_Name} has other mods installed beside the Malros Mod in their DLC folder[ENDCOLOR] ({2_Mods}). The game loads them too, and they can override parts of the mod or desync the game: {1_Name} should move them out of the DLC folder.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_NO_HUMANS_PAUSE">
 			<Text>No human players are left in the game: the next turn won't start (no AI turns, no new autosaves) until one comes back.</Text>
 		</Replace>
