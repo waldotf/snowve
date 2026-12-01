@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased
+
+### Interface
+
+- Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors (England, Russia, Greece, Jerusalem, Arabia, Babylon), only on your screen. Everyone who turns it on sees the same colors.
+- Notifications: a "Dismiss all" button above the notifications, and Shift+D (rebindable in the hotkey manager), dismiss every notification except the research and production prompts.
+- Unit list and Military Overview: a Promotions column shows the promotions each unit was given instead of the Status column (sortable by their number). The unit list also marks planes on intercept (and whether they already intercepted this turn), damaged units that will heal, and units that have not moved, and shows a colored Health column. Shift+F3 (rebindable in the hotkey manager) opens and closes the unit list.
+
+### Multiplayer
+
+- When every human has left a network game, the next turn is held (no AI turns, no new autosaves over the real saves) until a human takes a civ back.
+
+- A network game loaded from a save starts with the Turn Timer paused. The pause button starts it.
+
+### Lobby
+
+- Patch check: when a player joins, the host compares a fingerprint of the mod's files with theirs and tells the lobby in chat if they are on another build, and which folders differ. Players with other mods installed beside the Malros Mod in Assets\DLC get a warning too. Nobody is kicked.
+
+- Ready works only once every slot has a player who is connected and has a ping. Clicked earlier, it shows a faded check and readies you up by itself as soon as everyone is there; the lobby sees a pulsing highlight on your row meanwhile. A player who disconnects sets the ready players back to waiting.
+
+- Tech cost free cities (Advanced Options, 5 by default): each player's first cities, up to this number, don't make techs more expensive. Every city beyond them, puppets aside, adds 3% to the cost of every tech, as every city did before. The lobby's options summary shows the number.
+
 ## 8.5.3-B4.4
 
 ### Social policies

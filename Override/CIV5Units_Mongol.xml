@@ -145129,6 +145129,117 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_OPTION_TT">
 			<Text>[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press the Player Indicator key (G unless changed in the hotkey manager) on a tile to mark a city spot, or hold it and drag to draw an arrow.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SCIENCE_COST_CITIES">
+			<Text>Tech cost free cities</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SCIENCE_COST_CITIES_HELP">
+			<Text>Each player's first cities, up to this number, don't make techs more expensive. Every city beyond them, puppets aside, adds 3% to the cost of every tech. 0 makes every city count.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SCIENCE_COST_CITIES_SUMMARY">
+			<Text>Tech cost free cities: {1_Num}</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_BLOCKED">
+			<Text>[COLOR_WARNING_TEXT]Waiting to ready up:[ENDCOLOR] {1_List}. You will be ready as soon as every slot has a player who is connected and has a ping. Click Ready again to cancel.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_EMPTY_SLOT">
+			<Text>slot {1_Num} is empty</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_NOT_CONNECTED">
+			<Text>{1_Name} isn't connected</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_NO_PING">
+			<Text>no ping to {1_Name} yet</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_AUTO">
+			<Text>[COLOR_POSITIVE_TEXT]Everyone is connected:[ENDCOLOR] you are now ready.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_CANCELLED">
+			<Text>You are no longer waiting to ready up.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_WAITING_TT">
+			<Text>Waiting for every player to connect: you will be ready as soon as they are. Click to cancel.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_UNREADIED">
+			<Text>[COLOR_WARNING_TEXT]A player disconnected, so you are no longer ready.[ENDCOLOR] You will be ready again once everyone is connected. Click Ready to cancel.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_LOCAL">
+			<Text>[COLOR_POSITIVE_TEXT]Patch check:[ENDCOLOR] you are on {1_Stamp}.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_VERIFIED">
+			<Text>[COLOR_POSITIVE_TEXT]Patch check verified {1_Checksum} for {2_Name}[ENDCOLOR]</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_MISMATCH">
+			<Text>[COLOR_NEGATIVE_TEXT]Patch check: {1_Name} is on a different Malros Mod build than the host[ENDCOLOR] ({2_Theirs}, host {3_Host}; differs in: {4_Parts}). The game will desync: {1_Name} should install the host's build, restart Civilization V and rejoin.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_SLOW">
+			<Text>[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] no answer from {1_Name} after {2_Num} seconds. It completes once they finish loading into the lobby. If "Patch check verified" never shows for {1_Name}, have them check their Malros Mod install.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_HOST_NO_ANSWER">
+			<Text>[COLOR_NEGATIVE_TEXT]Patch check:[ENDCOLOR] no answer from the host after {1_Num} seconds. The host may be on an older Malros Mod build: compare versions before starting, or the game may desync.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_DIFF_UNKNOWN">
+			<Text>not reported (older DLL)</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_OTHER_MODS_LOCAL">
+			<Text>[COLOR_NEGATIVE_TEXT]Patch check: other mods are installed beside the Malros Mod in your Assets\DLC folder[ENDCOLOR] ({1_Mods}). The game loads them too, and they can override parts of the mod or desync the game: move them out of the DLC folder before playing.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_PATCH_OTHER_MODS">
+			<Text>[COLOR_NEGATIVE_TEXT]Patch check: {1_Name} has other mods installed beside the Malros Mod in their DLC folder[ENDCOLOR] ({2_Mods}). The game loads them too, and they can override parts of the mod or desync the game: {1_Name} should move them out of the DLC folder.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_NO_HUMANS_PAUSE">
+			<Text>No human players are left in the game: the next turn won't start (no AI turns, no new autosaves) until one comes back.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_NO_HUMANS_RESUME">
+			<Text>A human player is back in the game: turns go on.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_TURN_TIMER_PAUSED_ON_LOAD">
+			<Text>The Turn Timer is paused: this game was loaded from a save. Press the pause button to start it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_DISMISS_ALL">
+			<Text>Dismiss all</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_DISMISS_ALL_TT">
+			<Text>Dismiss all notifications except the research and production prompts ({1_Key}).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_DISMISS_ALL">
+			<Text>Dismiss All Notifications</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_DISMISS_ALL_HELP">
+			<Text>Dismiss every notification except the research and production prompts, like the "Dismiss all" button above the notifications.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_UNIT_LIST">
+			<Text>Unit List</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_UNIT_LIST_HELP">
+			<Text>Open the unit list, or close it when it is open.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_PROMOTIONS">
+			<Text>Promotions</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_MO_SORT_PROMOTIONS">
+			<Text>Sort by number of chosen promotions</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_FULL_MOVES">
+			<Text>[ICON_MOVES] Has not moved this turn.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_HEALING">
+			<Text>Damaged and has not moved this turn: heals at the end of the turn.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_FULL_MOVES_EMBARKED">
+			<Text>[ICON_MOVES] Has not moved this turn (embarked units don't heal).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_INTERCEPTING">
+			<Text>On intercept: will intercept enemy air attacks in range.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_INTERCEPT_SPENT">
+			<Text>On intercept, but has already intercepted this turn: won't intercept again until next turn.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HIGH_CONTRAST_OPTION">
+			<Text>High Contrast Civ Colors</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HIGH_CONTRAST_OPTION_TT">
+			<Text>[COLOR_POSITIVE_TEXT]High Contrast Civ Colors[ENDCOLOR][NEWLINE]Show the first six civs in six high-contrast colors (England's, Russia's, Greece's, Jerusalem's, Arabia's and Babylon's) instead of their own. Everyone who turns it on sees the same colors; other players' screens don't change. The setting is saved on this computer.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_ADD">
 			<Text>marked a city spot</Text>
 		</Replace>

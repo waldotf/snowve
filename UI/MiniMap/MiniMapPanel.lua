@@ -83,6 +83,22 @@ function OnPauseTurnTimer()
 end
 Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eLClick, OnPauseTurnTimer );
 
+-- A network game loaded from a save starts with the turn timer paused (Network.SendGiftUnit( -1, -14 ),
+-- CvDllNetMessageHandler::ResponseGiftUnit), so reloading a game to look at the graphs, or after a crash,
+-- doesn't run the clock out. Only the host sends it, once, when the load screen closes; a player rejoining
+-- later sends nothing. Anyone unpauses with the button above.
+local g_bLoadPauseSent = false;
+Events.LoadScreenClose.Add( function()
+	if g_bLoadPauseSent then
+		return;
+	end
+	g_bLoadPauseSent = true;
+	if PreGame.IsMultiplayerGame() and not PreGame.IsHotSeatGame() and Matchmaking.IsHost() and UI:IsLoadedGame()
+		and Game.IsOption( GameOptionTypes.GAMEOPTION_END_TURN_TIMER_ENABLED ) and not Game.IsTurnTimerPaused() then
+		Network.SendGiftUnit( -1, -14 );
+	end
+end );
+
 if(not Game.IsOption("GAMEOPTION_END_TURN_TIMER_ENABLED")) then
 	Controls.ResetTurnTimerButton:SetHide(true);
 end
@@ -714,6 +730,17 @@ Controls.ShowSettlePlanPanel:SetCheck( LekmodData.GetValue( "bEnabledSettlePlanP
 Controls.ShowSettlePlanPanel:RegisterCheckHandler( function( bIsChecked )
 	LekmodData.SetValue( "bEnabledSettlePlanPanel", bIsChecked and 1 or 0 );
 	LuaEvents.SkirmSettlePlanPanelToggled( bIsChecked );
+end );
+
+----------------------------------------------------------------
+-- High Contrast Civ Colors checkbox: applied by UI/InGame/SkirmCivColors.lua,
+-- which also reads the setting when the game's UI loads. Only this player's
+-- screen changes. Saved per machine in LekmodData; off unless switched on.
+----------------------------------------------------------------
+Controls.HighContrastCivColors:SetCheck( LekmodData.GetValue( "bEnabledHighContrastCivColors" ) == 1 );
+Controls.HighContrastCivColors:RegisterCheckHandler( function( bIsChecked )
+	LekmodData.SetValue( "bEnabledHighContrastCivColors", bIsChecked and 1 or 0 );
+	LuaEvents.SkirmHighContrastCivColorsToggled( bIsChecked );
 end );
 
 ----------------------------------------------------------------        
