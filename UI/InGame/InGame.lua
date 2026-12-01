@@ -1391,6 +1391,7 @@ ContextPtr:LoadNewContext("SkirmCod")
 ContextPtr:LoadNewContext("SkirmQuebec")
 ContextPtr:LoadNewContext("SkirmHotkeys")
 ContextPtr:LoadNewContext("SkirmDismissAll")
+ContextPtr:LoadNewContext("SkirmUnitListKey")
 ContextPtr:LoadNewContext("revealsides")
 Events.SequenceGameInitComplete.Add(function()
 	if not Game.GetNativeCivRulesVersion or Game.GetNativeCivRulesVersion() ~= 1 or not Game.GetNativeCreativeNotificationType then

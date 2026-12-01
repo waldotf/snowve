@@ -145198,6 +145198,33 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_DISMISS_ALL_HELP">
 			<Text>Dismiss every notification except the research and production prompts, like the "Dismiss all" button above the notifications.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_UNIT_LIST">
+			<Text>Unit List</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_UNIT_LIST_HELP">
+			<Text>Open the unit list, or close it when it is open.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_PROMOTIONS">
+			<Text>Promotions</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_MO_SORT_PROMOTIONS">
+			<Text>Sort by number of chosen promotions</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_FULL_MOVES">
+			<Text>[ICON_MOVES] Has not moved this turn.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_HEALING">
+			<Text>Damaged and has not moved this turn: heals at the end of the turn.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_FULL_MOVES_EMBARKED">
+			<Text>[ICON_MOVES] Has not moved this turn (embarked units don't heal).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_INTERCEPTING">
+			<Text>On intercept: will intercept enemy air attacks in range.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_INTERCEPT_SPENT">
+			<Text>On intercept, but has already intercepted this turn: won't intercept again until next turn.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_HIGH_CONTRAST_OPTION">
 			<Text>High Contrast Civ Colors</Text>
 		</Replace>

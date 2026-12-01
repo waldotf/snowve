@@ -24,6 +24,7 @@
 -- LuaEvents.SkirmHotkeysRequestCustom, which a listener calls when it loads, so load order does not matter.
 --   SKIRM_PLAYER_INDICATOR    city spot marks and arrows (UI/InGame/SkirmSettlePlans.lua), G by default
 --   SKIRM_DISMISS_ALL         dismiss all notifications (UI/InGame/SkirmDismissAll.lua), Shift+D by default
+--   SKIRM_UNIT_LIST           open or close the unit list (UI/InGame/SkirmUnitListKey.lua), Shift+F3 by default
 --
 -- Clash warning: confirming a key, or resetting an action to its default, when another action already has that key
 -- (with the same modifiers) opens ClashPopup, which names the others and asks before binding (FindClashes).
@@ -58,6 +59,8 @@ local g_CustomActions = {
 		HotKey = "KB_G", CtrlDown = false, AltDown = false, ShiftDown = false, IconTexture = "SkirmPanelIcons.dds" },
 	[1] = { ID = 1, Type = "SKIRM_DISMISS_ALL", Description = "TXT_KEY_SKIRM_HOTKEYS_DISMISS_ALL", Help = "TXT_KEY_SKIRM_HOTKEYS_DISMISS_ALL_HELP",
 		HotKey = "KB_D", CtrlDown = false, AltDown = false, ShiftDown = true },
+	[2] = { ID = 2, Type = "SKIRM_UNIT_LIST", Description = "TXT_KEY_SKIRM_HOTKEYS_UNIT_LIST", Help = "TXT_KEY_SKIRM_HOTKEYS_UNIT_LIST_HELP",
+		HotKey = "KB_F3", CtrlDown = false, AltDown = false, ShiftDown = true },
 };
 
 -- Names shown in this screen for actions whose database name is missing or misleading (Snowve renames them in its

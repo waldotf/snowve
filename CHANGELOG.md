@@ -6,6 +6,7 @@
 
 - Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors (England, Russia, Greece, Jerusalem, Arabia, Babylon), only on your screen. Everyone who turns it on sees the same colors.
 - Notifications: a "Dismiss all" button above the notifications, and Shift+D (rebindable in the hotkey manager), dismiss every notification except the research and production prompts.
+- Unit list and Military Overview: a Promotions column shows the promotions each unit was given instead of the Status column (sortable by their number). The unit list also marks planes on intercept (and whether they already intercepted this turn), damaged units that will heal, and units that have not moved, and shows a colored Health column. Shift+F3 (rebindable in the hotkey manager) opens and closes the unit list.
 
 ### Multiplayer
 
