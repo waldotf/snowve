@@ -83,6 +83,22 @@ function OnPauseTurnTimer()
 end
 Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eLClick, OnPauseTurnTimer );
 
+-- A network game loaded from a save starts with the turn timer paused (Network.SendGiftUnit( -1, -14 ),
+-- CvDllNetMessageHandler::ResponseGiftUnit), so reloading a game to look at the graphs, or after a crash,
+-- doesn't run the clock out. Only the host sends it, once, when the load screen closes; a player rejoining
+-- later sends nothing. Anyone unpauses with the button above.
+local g_bLoadPauseSent = false;
+Events.LoadScreenClose.Add( function()
+	if g_bLoadPauseSent then
+		return;
+	end
+	g_bLoadPauseSent = true;
+	if PreGame.IsMultiplayerGame() and not PreGame.IsHotSeatGame() and Matchmaking.IsHost() and UI:IsLoadedGame()
+		and Game.IsOption( GameOptionTypes.GAMEOPTION_END_TURN_TIMER_ENABLED ) and not Game.IsTurnTimerPaused() then
+		Network.SendGiftUnit( -1, -14 );
+	end
+end );
+
 if(not Game.IsOption("GAMEOPTION_END_TURN_TIMER_ENABLED")) then
 	Controls.ResetTurnTimerButton:SetHide(true);
 end

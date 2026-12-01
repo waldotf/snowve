@@ -145135,6 +145135,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_NO_HUMANS_RESUME">
 			<Text>A human player is back in the game: turns go on.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_TURN_TIMER_PAUSED_ON_LOAD">
+			<Text>The Turn Timer is paused: this game was loaded from a save. Press the pause button to start it.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_HIGH_CONTRAST_OPTION">
 			<Text>High Contrast Civ Colors</Text>
 		</Replace>

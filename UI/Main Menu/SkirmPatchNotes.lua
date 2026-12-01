@@ -84,6 +84,7 @@ g_MalrosChanges = {
    "Hotkeys: every action can be given another key (Hotkey Manager button in the map options), saved on your computer.",
    "Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors, only on your screen.",
    "Multiplayer: when every human has left a network game, the next turn is held until a human comes back.",
+   "Multiplayer: a network game loaded from a save starts with the Turn Timer paused.",
    "Works with EUI. Special characters such as in J\195\182nk\195\182ping display correctly.",
    "Main menu: patch notes, own backgrounds and music, own version name.",
    "Installer: Malros-Mod-Installer.zip. The Defiance Map Pack comes with the mod, without Citrus and forests on desert.",

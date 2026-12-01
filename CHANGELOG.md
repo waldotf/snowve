@@ -10,6 +10,7 @@
 
 - When every human has left a network game, the next turn is held (no AI turns, no new autosaves over the real saves) until a human takes a civ back.
 
+- A network game loaded from a save starts with the Turn Timer paused. The pause button starts it.
 ## 8.5.3-B4.4
 
 ### Social policies
