@@ -5,6 +5,7 @@
 ### Interface
 
 - Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors (England, Russia, Greece, Jerusalem, Arabia, Babylon), only on your screen. Everyone who turns it on sees the same colors.
+- Notifications: a "Dismiss all" button above the notifications, and Shift+D (rebindable in the hotkey manager), dismiss every notification except the research and production prompts.
 
 ### Multiplayer
 

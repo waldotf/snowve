@@ -145186,6 +145186,18 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_TURN_TIMER_PAUSED_ON_LOAD">
 			<Text>The Turn Timer is paused: this game was loaded from a save. Press the pause button to start it.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_DISMISS_ALL">
+			<Text>Dismiss all</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_DISMISS_ALL_TT">
+			<Text>Dismiss all notifications except the research and production prompts ({1_Key}).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_DISMISS_ALL">
+			<Text>Dismiss All Notifications</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_DISMISS_ALL_HELP">
+			<Text>Dismiss every notification except the research and production prompts, like the "Dismiss all" button above the notifications.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_HIGH_CONTRAST_OPTION">
 			<Text>High Contrast Civ Colors</Text>
 		</Replace>
