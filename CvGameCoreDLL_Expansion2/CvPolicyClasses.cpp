@@ -166,6 +166,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iHappinessPerNationalWonder(0),
 	m_iNationalWonderUnitProductionModifier(0),
 	m_iTeammateTradeMissions(0),
+	m_iProductionTowardWorkerAfterShrine(0),
 	m_eGreatGeneralFreeUnitClass(NO_UNITCLASS),
 
 	m_iProductionFromGarrison(0), // NQMP GJS - Military Caste
@@ -439,6 +440,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iHappinessPerNationalWonder = kResults.GetInt("HappinessPerNationalWonder");
 	m_iNationalWonderUnitProductionModifier = kResults.GetInt("NationalWonderUnitProductionModifier");
 	m_iTeammateTradeMissions = kResults.GetInt("TeammateTradeMissions");
+	m_iProductionTowardWorkerAfterShrine = kResults.GetInt("ProductionTowardWorkerAfterShrine");
 
 	m_iProductionFromGarrison = kResults.GetInt("ProductionFromGarrison"); // NQMP GJS - Military Caste
 	m_bGoldenAgeCultureBonusDisabled = kResults.GetBool("GoldenAgeCultureBonusDisabled");
@@ -1570,6 +1572,12 @@ int CvPolicyEntry::GetNationalWonderUnitProductionModifier() const
 int CvPolicyEntry::GetTeammateTradeMissions() const
 {
 	return m_iTeammateTradeMissions;
+}
+
+/// Production put toward a Worker in a city when it finishes a Shrine (Theocracy); adds up across policies
+int CvPolicyEntry::GetProductionTowardWorkerAfterShrine() const
+{
+	return m_iProductionTowardWorkerAfterShrine;
 }
 
 /// Unit class handed out free in the capital whenever a Great General is born (Fascist Art)
@@ -2871,6 +2879,9 @@ int CvPlayerPolicies::GetNumericModifier(PolicyModifierType eType)
 				break;
 			case POLICYMOD_TEAMMATE_TRADE_MISSIONS:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetTeammateTradeMissions();
+				break;
+			case POLICYMOD_PRODUCTION_TOWARD_WORKER_AFTER_SHRINE:
+				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetProductionTowardWorkerAfterShrine();
 				break;
 			// snowve end
 			// NQMP GJS - Military Caste begin

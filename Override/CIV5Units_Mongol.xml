@@ -114980,7 +114980,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold from each Shrine and Temple.[NEWLINE]Holy Sites provide +3 [ICON_GOLD] Gold.[NEWLINE]The Grand Temple boosts [ICON_GOLD] Gold output in its city by 33%.
+				[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold from each Shrine and Temple.[NEWLINE]Building a Shrine puts 13 [ICON_PRODUCTION] Production toward a [ICON_WORKER] Worker in its city.[NEWLINE]Holy Sites provide +3 [ICON_GOLD] Gold.[NEWLINE]The Grand Temple boosts [ICON_GOLD] Gold output in its city by 33%.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_TEXT"> 

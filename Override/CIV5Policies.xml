@@ -178,6 +178,8 @@
 		<Column name="NationalWonderUnitProductionModifier" type="INTEGER" default="0" />
 		<!-- Wealth of Nations: Great Merchants can do Trade Missions in a teammate's territory (CvUnit::canTrade); any value above 0 -->
 		<Column name="TeammateTradeMissions" type="INTEGER" default="0" />
+		<!-- Theocracy: Production toward a Worker in a city that builds a Shrine (CvCity::popOrder) -->
+		<Column name="ProductionTowardWorkerAfterShrine" type="INTEGER" default="0" />
 		<!-- Fascist Art: unit class granted in the capital whenever a Great General is born -->
 		<Column name="GreatGeneralFreeUnitClass" type="text" default="NULL" />
 	</Table>
@@ -3722,6 +3724,7 @@
 			<TourismPerWonder>0</TourismPerWonder>
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange>
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim>
+			<ProductionTowardWorkerAfterShrine>13</ProductionTowardWorkerAfterShrine>
 		</Row>
 		<Row>
 			<ID>22</ID>

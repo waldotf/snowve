@@ -14140,6 +14140,23 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				}
 				kOwner.ChangeBuildingHammersSpent(iProductionNeeded / 100);
 
+				// Theocracy (Policies.ProductionTowardWorkerAfterShrine, from skirm's Mandate of Heaven): building a
+				// Shrine with Production (not buying it) puts Production toward the civ's Worker in this city. It stays
+				// there, like a chop, until a Worker is made.
+				if(pkBuildingInfo->GetBuildingClassType() == (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_SHRINE", true))
+				{
+					const int iWorkerProduction = kOwner.GetPlayerPolicies()->GetNumericModifier(POLICYMOD_PRODUCTION_TOWARD_WORKER_AFTER_SHRINE);
+					const UnitClassTypes eWorkerClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_WORKER", true);
+					if(iWorkerProduction != 0 && eWorkerClass != NO_UNITCLASS)
+					{
+						const UnitTypes eWorkerUnit = (UnitTypes)kOwner.getCivilizationInfo().getCivilizationUnits(eWorkerClass);
+						if(eWorkerUnit != NO_UNIT)
+						{
+							changeUnitProduction(eWorkerUnit, iWorkerProduction);
+						}
+					}
+				}
+
 				if(GC.getLogging() && GC.getAILogging())
 				{
 					CvBuildingEntry* pkConstructBuildingInfo = GC.getBuildingInfo(eConstructBuilding);
