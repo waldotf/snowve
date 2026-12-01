@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Interface
+
+- Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors (England, Russia, Greece, Jerusalem, Arabia, Babylon), only on your screen. Everyone who turns it on sees the same colors.
+
 ## 8.5.3-B4.4
 
 ### Social policies

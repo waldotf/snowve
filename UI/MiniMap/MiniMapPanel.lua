@@ -716,6 +716,17 @@ Controls.ShowSettlePlanPanel:RegisterCheckHandler( function( bIsChecked )
 	LuaEvents.SkirmSettlePlanPanelToggled( bIsChecked );
 end );
 
+----------------------------------------------------------------
+-- High Contrast Civ Colors checkbox: applied by UI/InGame/SkirmCivColors.lua,
+-- which also reads the setting when the game's UI loads. Only this player's
+-- screen changes. Saved per machine in LekmodData; off unless switched on.
+----------------------------------------------------------------
+Controls.HighContrastCivColors:SetCheck( LekmodData.GetValue( "bEnabledHighContrastCivColors" ) == 1 );
+Controls.HighContrastCivColors:RegisterCheckHandler( function( bIsChecked )
+	LekmodData.SetValue( "bEnabledHighContrastCivColors", bIsChecked and 1 or 0 );
+	LuaEvents.SkirmHighContrastCivColorsToggled( bIsChecked );
+end );
+
 ----------------------------------------------------------------        
 ----------------------------------------------------------------   
 function UpdateStrategicViewToggleTT()

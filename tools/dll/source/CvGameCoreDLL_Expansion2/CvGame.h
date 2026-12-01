@@ -642,6 +642,9 @@ public:
 
 	int GetDealDuration();
 	int GetPeaceDuration();
+	// High Contrast Civ Colors: a display setting each player turns on for themselves (map options panel); local only
+	static void SetHighContrastCivColors(bool bOn, bool bRefresh);
+	static bool IsHighContrastCivColors();
 #ifdef SKIRM_EXTENDED_DEAL_DURATION
 	int GetExtendedDealDurationBonus() const;
 	void SetExtendedDealDurationEnabled(bool bEnabled);

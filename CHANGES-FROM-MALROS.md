@@ -101,6 +101,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Players pick any civ; with the host option Draft Picks Only each player picks one of their civs or mirrors their opponent's. When one team gets a civ with a very strong unique unit in an era, the other team usually gets a civ of the same tier that is strong in that era too.
 - In game: G marks a tile for your team or passes it to a teammate. Hold G and drag to draw an arrow.
 - Hotkeys: every action can be given another key (Hotkey Manager button in the map options), saved on your computer.
+- Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors, only on your screen.
 - Works with EUI. Special characters such as in Jönköping display correctly.
 - Main menu: patch notes, own backgrounds and music, own version name.
 - Installer: `Malros-Mod-Installer.zip`. The Defiance Map Pack comes with the mod, without Citrus and forests on desert.

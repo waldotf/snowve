@@ -744,7 +744,7 @@ void CvGame::InitPlayers()
 	for(iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 	{
 		const PlayerTypes eLoopPlayer(static_cast<PlayerTypes>(iI));
-		aePlayerColors[iI] = CvPreGame::playerColor(eLoopPlayer);
+		aePlayerColors[iI] = CvPreGame::savedPlayerColor(eLoopPlayer);
 
 		if(aePlayerColors[iI] == NO_PLAYERCOLOR)
 		{
@@ -1115,8 +1115,119 @@ void CvGame::DoGameStarted()
 
 
 //	--------------------------------------------------------------------------------
+/// High Contrast Civ Colors: a display setting each player turns on for themselves (map options panel;
+/// UI/InGame/SkirmCivColors.lua calls this when the game's UI loads and when the checkbox changes). The first six major
+/// civs by player ID (every civ the game started with, dead or alive; observers don't count) are shown in England's,
+/// Russia's, Greece's, Jerusalem's, Arabia's and Babylon's colors, in an order shuffled from the game's sync seed, so
+/// everyone who turns it on sees the same civ in the same color. Further civs keep their own colors, unless one of the
+/// six now shows it: then they get one no civ shows. Only CvPreGame's display colors change (CvPreGame::playerColor,
+/// which the engine, Lua's GetPlayerColor(s) and PreGame.GetCivilizationColor read): nothing is saved or sent, so this
+/// can differ between clients, and nothing in the rules may read playerColor (CvPreGame::savedPlayerColor is the
+/// game's own). bRefresh redraws the borders and the minimap; the UI recolors banners itself.
+static bool s_bHighContrastCivColors = false;
+
+/// A civ the game started with, dead or alive. Not the slot status: that changes between loads (a player who has
+/// left or hasn't joined yet has an open or closed slot), and every civ after a changed slot would then get another
+/// color. isEverAlive is game state, saved and the same on every client.
+static bool IsHighContrastCivColorsPlayer(PlayerTypes ePlayer)
+{
+	return GET_PLAYER(ePlayer).isEverAlive();
+}
+
+static bool IsPlayerColorShownByOther(PlayerColorTypes eColor, PlayerTypes eExcept)
+{
+	for(int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		const PlayerTypes eLoopPlayer = (PlayerTypes)iI;
+		if(eLoopPlayer != eExcept && IsHighContrastCivColorsPlayer(eLoopPlayer) && CvPreGame::playerColor(eLoopPlayer) == eColor)
+			return true;
+	}
+	return false;
+}
+
+void CvGame::SetHighContrastCivColors(bool bOn, bool bRefresh)
+{
+	CvPreGame::clearDisplayPlayerColors();
+	s_bHighContrastCivColors = bOn;
+
+	if(bOn)
+	{
+		const char* aszPalette[] = { "PLAYERCOLOR_ENGLAND", "PLAYERCOLOR_RUSSIA", "PLAYERCOLOR_GREECE", "PLAYERCOLOR_JER", "PLAYERCOLOR_ARABIA", "PLAYERCOLOR_BABYLON" };
+		const int iPaletteSize = sizeof(aszPalette) / sizeof(aszPalette[0]);
+		int aiPalette[6];
+		int iNumColors = 0;
+		for(int iC = 0; iC < iPaletteSize; iC++)
+		{
+			const int iColor = GC.getInfoTypeForString(aszPalette[iC], true);
+			if(iColor != -1)
+				aiPalette[iNumColors++] = iColor;
+		}
+
+		// Deterministic shuffle from the shared sync seed, so every client that has it on shows the same colors
+		unsigned int uiSeed = CvPreGame::syncRandomSeed() * 2654435761u + 97u;
+		for(int iC = iNumColors - 1; iC > 0; iC--)
+		{
+			uiSeed = uiSeed * 1103515245u + 12345u;
+			const int iSwap = (int)((uiSeed >> 8) % (unsigned int)(iC + 1));
+			const int iTemp = aiPalette[iC];
+			aiPalette[iC] = aiPalette[iSwap];
+			aiPalette[iSwap] = iTemp;
+		}
+
+		int iNextColor = 0;
+		int iFirstOther = MAX_MAJOR_CIVS;
+		for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+		{
+			if(IsHighContrastCivColorsPlayer((PlayerTypes)iI))
+			{
+				if(iNextColor == iNumColors)
+				{
+					iFirstOther = iI;
+					break;
+				}
+				CvPreGame::setDisplayPlayerColor((PlayerTypes)iI, (PlayerColorTypes)aiPalette[iNextColor++]);
+			}
+		}
+
+		// More than six civs: one whose own color went to one of the six gets the first color nobody shows
+		const int iNumPlayerColors = GC.GetNumPlayerColorInfos();
+		for(int iI = iFirstOther; iI < MAX_MAJOR_CIVS; iI++)
+		{
+			const PlayerTypes eLoopPlayer = (PlayerTypes)iI;
+			if(!IsHighContrastCivColorsPlayer(eLoopPlayer) || !IsPlayerColorShownByOther(CvPreGame::playerColor(eLoopPlayer), eLoopPlayer))
+				continue;
+
+			for(int iK = 0; iK < iNumPlayerColors; iK++)
+			{
+				const PlayerColorTypes eColor = (PlayerColorTypes)iK;
+				if(GC.GetPlayerColorInfo(eColor) != NULL && !IsPlayerColorShownByOther(eColor, eLoopPlayer))
+				{
+					CvPreGame::setDisplayPlayerColor(eLoopPlayer, eColor);
+					break;
+				}
+			}
+		}
+	}
+
+	if(bRefresh && DLLUI != NULL)
+	{
+		DLLUI->UpdateAllCountryBorders();
+		DLLUI->setDirty(NationalBorders_DIRTY_BIT, true);
+		DLLUI->setDirty(MinimapSection_DIRTY_BIT, true);
+		DLLUI->setDirty(GameData_DIRTY_BIT, true);
+	}
+}
+
+bool CvGame::IsHighContrastCivColors()
+{
+	return s_bHighContrastCivColors;
+}
+
+//	--------------------------------------------------------------------------------
 void CvGame::uninit()
 {
+	SetHighContrastCivColors(false, false); // the next game starts with its saved colors until its UI sets them
+
 	CvGoodyHuts::Uninit();
 	CvBarbarians::Uninit();
 
@@ -11468,7 +11579,7 @@ void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, Civiliza
 
 	for(int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 	{
-		if(eColor == NO_PLAYERCOLOR || GET_PLAYER((PlayerTypes)iI).getPlayerColor() == eColor)
+		if(eColor == NO_PLAYERCOLOR || CvPreGame::savedPlayerColor((PlayerTypes)iI) == eColor)
 		{
 #ifdef AUI_WARNING_FIXES
 			for (uint iK = 0; iK < GC.GetNumPlayerColorInfos(); iK++)
@@ -11490,7 +11601,7 @@ void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, Civiliza
 
 						for(int iL = 0; iL < MAX_CIV_PLAYERS; iL++)
 						{
-							if(GET_PLAYER((PlayerTypes)iL).getPlayerColor() == ePlayerColor)
+							if(CvPreGame::savedPlayerColor((PlayerTypes)iL) == ePlayerColor)
 							{
 								bValid = false;
 								break;

@@ -321,6 +321,9 @@ protected:
 
 	static int lGetDealDuration(lua_State* L);
 	static int lGetPeaceDuration(lua_State* L);
+	// High Contrast Civ Colors, a per-player display setting (CvGame::SetHighContrastCivColors); local only
+	static int lSetHighContrastCivColors(lua_State* L);
+	static int lIsHighContrastCivColors(lua_State* L);
 #ifdef SKIRM_EXTENDED_DEAL_DURATION
 	static int lGetExtendedDealDurationBonus(lua_State* L);
 	static int lSetExtendedDealDurationEnabled(lua_State* L);
