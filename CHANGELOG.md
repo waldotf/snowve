@@ -6,6 +6,10 @@
 
 - Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors (England, Russia, Greece, Jerusalem, Arabia, Babylon), only on your screen. Everyone who turns it on sees the same colors.
 
+### Multiplayer
+
+- When every human has left a network game, the next turn is held (no AI turns, no new autosaves over the real saves) until a human takes a civ back.
+
 ## 8.5.3-B4.4
 
 ### Social policies

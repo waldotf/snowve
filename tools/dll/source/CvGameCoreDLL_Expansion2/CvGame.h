@@ -645,6 +645,7 @@ public:
 	// High Contrast Civ Colors: a display setting each player turns on for themselves (map options panel); local only
 	static void SetHighContrastCivColors(bool bOn, bool bRefresh);
 	static bool IsHighContrastCivColors();
+	bool UpdateNoHumansPause();
 #ifdef SKIRM_EXTENDED_DEAL_DURATION
 	int GetExtendedDealDurationBonus() const;
 	void SetExtendedDealDurationEnabled(bool bEnabled);
@@ -867,6 +868,9 @@ protected:
 #endif
 	bool    m_sentAutoMoves;
 	bool	m_bForceEndingTurn;
+	// No human players are left in a network game, so turns are held (UpdateNoHumansPause). Not saved: every client
+	// works it out again from the slots.
+	bool	m_bNoHumansPause;
 
 	void initDiplomacy();
 	void initFreeState(CvGameInitialItemsOverrides& kOverrides);

@@ -176,6 +176,7 @@ CvGame::CvGame() :
 #endif
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
+	, m_bNoHumansPause(false)
 	, m_pDiploResponseQuery(NULL)
 	, m_bFOW(true)
 	, m_bArchaeologyTriggered(false)
@@ -1224,6 +1225,37 @@ bool CvGame::IsHighContrastCivColors()
 }
 
 //	--------------------------------------------------------------------------------
+/// True while no human player is left in a network game (all left, so their civs went to the AI, and only observers
+/// remain). The next turn then never starts: no AI turns, no new autosaves over the real saves after the game is over.
+/// Starts again by itself once a human takes a civ back. Slots change the same way on every client, so they all hold
+/// the turn together. Posts a message when it starts and stops holding. Ported from Snowve.
+bool CvGame::UpdateNoHumansPause()
+{
+	bool bNoHumans = false;
+	if(isNetworkMultiPlayer() && getAIAutoPlay() == 0 && !gDLL->GetAutorun())
+	{
+		bNoHumans = true;
+		for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+		{
+			const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+			if(kPlayer.isAlive() && kPlayer.isHuman() && !kPlayer.isObserver())
+			{
+				bNoHumans = false;
+				break;
+			}
+		}
+	}
+
+	if(bNoHumans != m_bNoHumansPause)
+	{
+		m_bNoHumansPause = bNoHumans;
+		DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(),
+		                  GetLocalizedText(bNoHumans ? "TXT_KEY_SKIRM_NO_HUMANS_PAUSE" : "TXT_KEY_SKIRM_NO_HUMANS_RESUME").GetCString());
+	}
+	return bNoHumans;
+}
+
+//	--------------------------------------------------------------------------------
 void CvGame::uninit()
 {
 	SetHighContrastCivColors(false, false); // the next game starts with its saved colors until its UI sets them
@@ -1291,6 +1323,7 @@ void CvGame::uninit()
 	SAFE_DELETE(m_pAdvisorRecommender);
 
 	m_bForceEndingTurn = false;
+	m_bNoHumansPause = false;
 
 	m_lastTurnAICivsProcessed = -1;
 	m_iEndTurnMessagesSent = 0;
@@ -1859,8 +1892,9 @@ void CvGame::update()
 			}
 
 			// If there are no active players, move on to the AI
-
-			if(getNumGameTurnActive() == 0)
+			// Unless every human has left a network game (UpdateNoHumansPause): the turn is held so the AIs don't keep
+			// playing and autosaving over the real saves.
+			if(getNumGameTurnActive() == 0 && !UpdateNoHumansPause())
 			{
 				if(gDLL->CanAdvanceTurn())
 					doTurn();

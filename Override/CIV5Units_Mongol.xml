@@ -145129,6 +145129,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_OPTION_TT">
 			<Text>[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press the Player Indicator key (G unless changed in the hotkey manager) on a tile to mark a city spot, or hold it and drag to draw an arrow.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_NO_HUMANS_PAUSE">
+			<Text>No human players are left in the game: the next turn won't start (no AI turns, no new autosaves) until one comes back.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_NO_HUMANS_RESUME">
+			<Text>A human player is back in the game: turns go on.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_HIGH_CONTRAST_OPTION">
 			<Text>High Contrast Civ Colors</Text>
 		</Replace>
