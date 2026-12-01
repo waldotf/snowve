@@ -11,6 +11,7 @@ include( "SkirmCivTiers" ); -- tier lists of the drafter
 include( "SkirmDraftPicks" ); -- civ choice limited to the drafted civs
 include( "SkirmCivSpikes" ); -- era spikes the drafter balances between the teams
 include( "SkirmPatchCheck" ); -- lobby patch check, see the file header
+include( "SkirmReadyGuard" ); -- Ready only with every slot filled, connected and pinged, see the file header
 
 -------------------------------------------------
 -- Globals
@@ -418,6 +419,7 @@ function OnUpdate( fDTime )
 	-- Runs while the screen is shown (set in ShowHideHandler), for the patch check;
 	-- the countdown part only while it is ticking down.
 	SkirmPatch_Update();
+	SkirmReady_Update( fDTime );	-- ready up once everyone is connected, if Ready was clicked (SkirmReadyGuard.lua)
 	if( g_fCountdownTimer == -1 ) then
 		return;
 	end
@@ -592,6 +594,14 @@ function OnReadyCheck( bChecked )
 	if( bChecked and not SkirmDraft.IsPickValid( Matchmaking.GetLocalID() ) ) then
 		bChecked = false;
 		AddLobbyNote( SkirmDraft.GetNotReadyText( Matchmaking.GetLocalID(), false ) );
+	end
+	-- Ready stays off until every slot is filled, connected and pinged; a click before that waits for it
+	-- and readies up then (SkirmReadyGuard.lua)
+	if( bChecked and not SkirmReady_CanReady() ) then
+		return;
+	end
+	if( not bChecked ) then
+		SkirmReady_CancelWait();
 	end
 	PreGame.SetReady( Matchmaking.GetLocalID(), bChecked );
 	Network.BroadcastPlayerInfo();
@@ -1082,6 +1092,8 @@ function UpdatePlayer( slotInstance, playerInfo )
         end
 
         slotInstance.ReadyHighlight:SetHide( not (bIsReady and (bIsObserver or not bIsDisabled)) );
+        -- waiting to ready up once everyone is connected (SkirmReadyGuard.lua)
+        slotInstance.AutoReadyHighlight:SetHide( bIsReady or not (bIsHuman or bIsObserver) or not SkirmReady_IsWaitingShown( playerID ) );
 
 
 		slotInstance.PlayerNameLabel:SetHide( false );
@@ -1449,6 +1461,7 @@ function OnDisconnect( playerID )
     		OnChat( playerID, -1, Locale.ConvertTextKey( "TXT_KEY_DISCONNECTED" ) );
 			end
     	ShowHideInviteButton();
+		SkirmReady_OnDisconnect( playerID );	-- not ready until everyone is back (SkirmReadyGuard.lua)
 	end
 end
 Events.MultiplayerGamePlayerDisconnected.Add( OnDisconnect );
@@ -1475,6 +1488,7 @@ function UpdateDisplay()
 		UpdateOptions();
 		RefreshPlayerList();
 		DoCheckTeams();
+		SkirmReady_UpdateCheckbox();	-- a faded check while waiting to ready up (SkirmReadyGuard.lua)
 
 		-- Allow the host to manually start the game when loading a game.
 		if(m_bIsHost and PreGame.GetLoadFileName() ~= "" and not IsInGameScreen()) then
@@ -1722,6 +1736,7 @@ function ShowHideHandler( bIsHide, bIsInit )
 			g_ChatInstances = {};
 			ContextPtr:ClearUpdate();
 			SkirmPatch_OnHide();
+			SkirmReady_OnHide();	-- leaving the lobby ends a wait to ready up; the Civilopedia doesn't
     end
     
     -- Create slot instances.
@@ -1800,6 +1815,7 @@ function ShowHideHandler( bIsHide, bIsInit )
 
 		if( not bBackFromPedia ) then
 			SkirmPatch_OnShow();	-- a new lobby: exchange patch stamps (SkirmPatchCheck.lua)
+			SkirmReady_OnShow();	-- ask who is waiting to ready up (SkirmReadyGuard.lua)
 		end
 		ContextPtr:SetUpdate( OnUpdate );
 	end
@@ -2350,6 +2366,9 @@ end
 function OnChat( fromPlayer, toPlayer, text, eTargetType )
 	if( SkirmPatch_OnChat( fromPlayer, text ) ) then
 		return;	-- a patch check line (SkirmPatchCheck.lua), not for the chat panel
+	end
+	if( SkirmReady_OnChat( fromPlayer, text ) ) then
+		return;	-- a waiting-to-ready line (SkirmReadyGuard.lua)
 	end
 	if( ( ContextPtr:IsHidden() == false or g_bPediaOpen ) and m_PlayerNames[ fromPlayer ] ~= nil ) then
 		AddChatLine( m_PlayerNames[ fromPlayer ] .. ": " .. text );

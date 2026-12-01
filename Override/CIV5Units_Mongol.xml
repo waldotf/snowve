@@ -145129,6 +145129,30 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_OPTION_TT">
 			<Text>[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press the Player Indicator key (G unless changed in the hotkey manager) on a tile to mark a city spot, or hold it and drag to draw an arrow.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_BLOCKED">
+			<Text>[COLOR_WARNING_TEXT]Waiting to ready up:[ENDCOLOR] {1_List}. You will be ready as soon as every slot has a player who is connected and has a ping. Click Ready again to cancel.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_EMPTY_SLOT">
+			<Text>slot {1_Num} is empty</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_NOT_CONNECTED">
+			<Text>{1_Name} isn't connected</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_NO_PING">
+			<Text>no ping to {1_Name} yet</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_AUTO">
+			<Text>[COLOR_POSITIVE_TEXT]Everyone is connected:[ENDCOLOR] you are now ready.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_CANCELLED">
+			<Text>You are no longer waiting to ready up.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_WAITING_TT">
+			<Text>Waiting for every player to connect: you will be ready as soon as they are. Click to cancel.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_UNREADIED">
+			<Text>[COLOR_WARNING_TEXT]A player disconnected, so you are no longer ready.[ENDCOLOR] You will be ready again once everyone is connected. Click Ready to cancel.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_PATCH_LOCAL">
 			<Text>[COLOR_POSITIVE_TEXT]Patch check:[ENDCOLOR] you are on {1_Stamp}.</Text>
 		</Replace>
