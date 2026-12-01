@@ -8233,7 +8233,7 @@ int CvGame::GetScienceCostFreeCitiesOption() const
 //	--------------------------------------------------------------------------------
 /// Unit Production cost in percent: the number box "Unit Cost" in the lobby's Rules section. Every military unit's
 /// Production cost (CvPlayer::getProductionNeeded; civilians keep theirs) is multiplied by it, so gold purchases priced from Production
-/// and upgrade costs follow; units with a fixed GoldPurchaseCost and Faith purchases don't. An integer option with no
+/// and upgrade costs follow; units with a fixed GoldPurchaseCost don't. An integer option with no
 /// GameOptions row, so a game that never set it, a save from before the option among them, gets 110.
 int CvGame::GetUnitCostPercentOption() const
 {

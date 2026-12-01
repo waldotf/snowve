@@ -117271,7 +117271,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Unit Cost</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_UNIT_COST_PERCENT_HELP">
-			<Text>Every military unit costs this percentage of its [ICON_PRODUCTION] Production cost (110% by default). Civilian units (Settlers and Pioneers, Workers, Work Boats, Caravans, Missionaries...) keep their cost. [ICON_GOLD] Gold purchase prices and upgrade costs change with it; [ICON_PEACE] Faith purchases don't.</Text>
+			<Text>Every military unit costs this percentage of its [ICON_PRODUCTION] Production cost (110% by default). [ICON_GOLD] Gold purchase prices and upgrade costs change with it.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_UNIT_COST_PERCENT_SUMMARY">
 			<Text>Unit Cost: {1_Num}%</Text>
