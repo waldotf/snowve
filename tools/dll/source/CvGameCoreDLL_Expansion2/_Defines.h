@@ -546,6 +546,8 @@
 #ifdef SKIRM_RENAISSANCE_GREAT_PEOPLE
 #define SKIRM_FAITH_GREAT_PERSON_ERA "ERA_RENAISSANCE"
 #endif
+/// Expansion (POLICY_BRANCH_EXPLORATION) finisher unlocks Great Engineers for Faith (as Tradition does) instead of Great Admirals.
+#define SKIRM_EXPANSION_FAITH_ENGINEERS
 // Escalating culture cost discount on policies after the first four (max 20%); no XML.
 #define SKIRM_POLICY_COST_REDUCTION
 // Policies.FreeBuildingAllCities / FreeBuildingCapital (BuildingType): free building in all cities or current capital only; capital moves via setCapitalCity.
