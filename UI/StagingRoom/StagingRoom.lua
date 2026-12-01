@@ -11,6 +11,7 @@ include( "SkirmCivTiers" ); -- tier lists of the drafter
 include( "SkirmDraftPicks" ); -- civ choice limited to the drafted civs
 include( "SkirmCivSpikes" ); -- era spikes the drafter balances between the teams
 include( "SkirmPatchCheck" ); -- lobby patch check, see the file header
+include( "SkirmScienceCost" ); -- Tech cost free cities box, see the file header
 include( "SkirmReadyGuard" ); -- Ready only with every slot filled, connected and pinged, see the file header
 
 -------------------------------------------------
@@ -1486,6 +1487,7 @@ function UpdateDisplay()
 	if( ContextPtr:IsHidden() == false ) then
 		CheckLocalDraftPick();
 		UpdateOptions();
+		SkirmScienceCost_Refresh();	-- the host's change reaches the other players' box (SkirmScienceCost.lua)
 		RefreshPlayerList();
 		DoCheckTeams();
 		SkirmReady_UpdateCheckbox();	-- a faded check while waiting to ready up (SkirmReadyGuard.lua)
@@ -1978,6 +1980,12 @@ function UpdateOptions()
 				end
 			end
 		end
+
+		-- Tech cost free cities is a number, always listed (SkirmScienceCost.lua)
+		local controlTable = g_AdvancedOptionIM:GetInstance();
+		g_AdvancedOptionsList[count] = controlTable;
+		controlTable.Text:LocalizeAndSetText("TXT_KEY_SKIRM_SCIENCE_COST_CITIES_SUMMARY", GetScienceCostCitiesOption());
+		count = count + 1;
 		
 		-- Update scrollable panel
 		Controls.AdvancedOptions:CalculateSize();

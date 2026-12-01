@@ -2300,7 +2300,10 @@ int CvTeamTechs::GetResearchCost(TechTypes eTech) const
 	iCost = (iCost * 10000) / iResearchMod;
 
 	// Mod for City Count
+	// Skirm: each player's first GAMEOPTION_SCIENCE_COST_CITIES cities (CvGame::GetScienceCostFreeCitiesOption, 4
+	// unless set) don't count.
 	int iCityCountMod = GC.getMap().getWorldInfo().GetNumCitiesTechCostMod();	
+	const int iFreeCities = GC.getGame().GetScienceCostFreeCitiesOption();
 	int iWeightedResearchModDiscount = 0;
 	int iCityCount = 0;
 	int iLoopCityCount = 0;
@@ -2309,7 +2312,7 @@ int CvTeamTechs::GetResearchCost(TechTypes eTech) const
 		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
 		if (kLoopPlayer.getTeam() == m_pTeam->GetID())
 		{
-			iLoopCityCount = kLoopPlayer.GetMaxEffectiveCities(/*bIncludePuppets*/ false);
+			iLoopCityCount = std::max(0, kLoopPlayer.GetMaxEffectiveCities(/*bIncludePuppets*/ false) - iFreeCities);
 			iCityCount += iLoopCityCount;
 			iWeightedResearchModDiscount += kLoopPlayer.GetNumCitiesResearchCostDiscount() * iLoopCityCount;
 		}

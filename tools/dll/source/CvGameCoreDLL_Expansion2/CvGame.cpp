@@ -177,6 +177,7 @@ CvGame::CvGame() :
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
 	, m_bNoHumansPause(false)
+	, m_iScienceCostFreeCitiesOption(-1)
 	, m_pDiploResponseQuery(NULL)
 	, m_bFOW(true)
 	, m_bArchaeologyTriggered(false)
@@ -1324,6 +1325,7 @@ void CvGame::uninit()
 
 	m_bForceEndingTurn = false;
 	m_bNoHumansPause = false;
+	m_iScienceCostFreeCitiesOption = -1;
 
 	m_lastTurnAICivsProcessed = -1;
 	m_iEndTurnMessagesSent = 0;
@@ -8726,12 +8728,30 @@ bool CvGame::isOption(const char* pszOption) const
 void CvGame::setOption(GameOptionTypes eIndex, bool bEnabled)
 {
 	CvPreGame::SetGameOption(eIndex, (int)bEnabled);
+	m_iScienceCostFreeCitiesOption = -1;
 }
 
 //	--------------------------------------------------------------------------------
 void CvGame::setOption(const char* pszOption, bool bEnabled)
 {
 	CvPreGame::SetGameOption(pszOption, (int)bEnabled);
+	m_iScienceCostFreeCitiesOption = -1;
+}
+
+//	--------------------------------------------------------------------------------
+/// How many of each player's cities don't raise tech costs (CvTeamTechs::GetResearchCost): the lobby's number,
+/// GAMEOPTION_SCIENCE_COST_CITIES. It is an integer with no GameOptions row, so a game that never set it, a save from
+/// before the option among them, gets 4. Not a prefix of another option's name (CvPreGame matches with strncmp).
+int CvGame::GetScienceCostFreeCitiesOption() const
+{
+	if(m_iScienceCostFreeCitiesOption < 0)
+	{
+		int iValue = -1;
+		if(!CvPreGame::GetGameOption("GAMEOPTION_SCIENCE_COST_CITIES", iValue) || iValue < 0)
+			iValue = 4;
+		m_iScienceCostFreeCitiesOption = iValue;
+	}
+	return m_iScienceCostFreeCitiesOption;
 }
 
 

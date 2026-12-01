@@ -424,6 +424,7 @@ public:
 #endif
 	void setOption(GameOptionTypes eIndex, bool bEnabled);
 	void setOption(const char* pszOption, bool bEnabled);
+	int GetScienceCostFreeCitiesOption() const;
 
 	bool isMPOption(MultiplayerOptionTypes eIndex) const;
 	void setMPOption(MultiplayerOptionTypes eIndex, bool bEnabled);
@@ -871,6 +872,8 @@ protected:
 	// No human players are left in a network game, so turns are held (UpdateNoHumansPause). Not saved: every client
 	// works it out again from the slots.
 	bool	m_bNoHumansPause;
+	// GetScienceCostFreeCitiesOption's lobby value, -1 until read. Not saved: read again from the options.
+	mutable int m_iScienceCostFreeCitiesOption;
 
 	void initDiplomacy();
 	void initFreeState(CvGameInitialItemsOverrides& kOverrides);

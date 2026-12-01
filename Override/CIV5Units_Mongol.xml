@@ -145129,6 +145129,15 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_OPTION_TT">
 			<Text>[COLOR_POSITIVE_TEXT]Player Indicators[ENDCOLOR][NEWLINE]Show the panel at the top left that counts each teammate's city spots and arrows and clears them. Press the Player Indicator key (G unless changed in the hotkey manager) on a tile to mark a city spot, or hold it and drag to draw an arrow.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SCIENCE_COST_CITIES">
+			<Text>Tech cost free cities</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SCIENCE_COST_CITIES_HELP">
+			<Text>Each player's first cities, up to this number, don't make techs more expensive. Every city beyond them, puppets aside, adds 3% to the cost of every tech. 0 makes every city count.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SCIENCE_COST_CITIES_SUMMARY">
+			<Text>Tech cost free cities: {1_Num}</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_READY_BLOCKED">
 			<Text>[COLOR_WARNING_TEXT]Waiting to ready up:[ENDCOLOR] {1_List}. You will be ready as soon as every slot has a player who is connected and has a ping. Click Ready again to cancel.</Text>
 		</Replace>
