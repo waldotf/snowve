@@ -6583,6 +6583,12 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_TRADITION", true /*bHideAssert*/);
 						bPolicyCanBuy = (kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && 
 										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch));
+#ifdef SKIRM_EXPANSION_FAITH_ENGINEERS
+						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_EXPLORATION", true /*bHideAssert*/);
+						bPolicyCanBuy = (bPolicyCanBuy || 
+										kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && 
+										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch));
+#endif
 					}
 					else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL", true /*bHideAssert*/))
 					{
@@ -6594,8 +6600,10 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 					}
 					else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_ADMIRAL", true /*bHideAssert*/))
 					{
+#ifndef SKIRM_EXPANSION_FAITH_ENGINEERS
 						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_EXPLORATION", true /*bHideAssert*/);
 						bPolicyCanBuy = (kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && !kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch));
+#endif
 						iNum = kPlayer.getAdmiralsFromFaith();
 					}
 
