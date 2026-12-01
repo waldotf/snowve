@@ -8354,9 +8354,25 @@ int CvPlayer::getProductionNeeded(UnitTypes eUnit) const
 	iProductionNeeded *= GC.getUNIT_PRODUCTION_PERCENT();
 	iProductionNeeded /= 100;
 
-	// Snowve: the lobby's Unit Cost percentage (CvGame::GetUnitCostPercentOption, 110 unless set)
-	iProductionNeeded *= GC.getGame().GetUnitCostPercentOption();
-	iProductionNeeded /= 100;
+	// Snowve: the lobby's Unit Cost percentage (CvGame::GetUnitCostPercentOption, 110 unless set), military units
+	// only. Civilians keep their cost: units with no melee or ranged strength that aren't nukes (Settlers, Workers,
+	// Caravans, Missionaries...), and the Settler, Worker and Work Boat classes even with strength (Pioneers,
+	// Imprenditore, Nelayan).
+	bool bMilitaryUnitCost = pkUnitEntry->GetCombat() > 0 || pkUnitEntry->GetRangedCombat() > 0 || pkUnitEntry->GetNukeDamageLevel() > 0;
+	if(bMilitaryUnitCost)
+	{
+		static const char* aszCivilianClasses[] = { "UNITCLASS_SETTLER", "UNITCLASS_WORKER", "UNITCLASS_WORKBOAT" };
+		for(int iI = 0; iI < 3 && bMilitaryUnitCost; iI++)
+		{
+			if(eUnitClass == (UnitClassTypes)GC.getInfoTypeForString(aszCivilianClasses[iI], true))
+				bMilitaryUnitCost = false;
+		}
+	}
+	if(bMilitaryUnitCost)
+	{
+		iProductionNeeded *= GC.getGame().GetUnitCostPercentOption();
+		iProductionNeeded /= 100;
+	}
 
 	iProductionNeeded *= GC.getGame().getGameSpeedInfo().getTrainPercent();
 	iProductionNeeded /= 100;

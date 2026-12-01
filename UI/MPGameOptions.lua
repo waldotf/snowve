@@ -1097,7 +1097,7 @@ Controls.ResetTurnEdit:RegisterCallback( OnResetTurnEditBoxChange )
 -- GAMEOPTION_SCORE_REVEAL_TURN above.
 -------------------------------------------------
 local DEFAULT_SCIENCE_COST_CITIES = 7;
--- Unit Cost (Rules section): every unit's Production cost in percent, read by the DLL in
+-- Unit Cost (Rules section): every military unit's Production cost in percent (civilians keep theirs), read by the DLL in
 -- CvGame::GetUnitCostPercentOption. GAMEOPTION_UNIT_COST_PERCENT is an integer with no GameOptions row, so until
 -- it is set it reads nil here and 110 in the DLL. Not a prefix of another option's name (CvPreGame matches with
 -- strncmp).

@@ -176,7 +176,7 @@
               <CheckBox ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" Font="TwCenMT20" Anchor="L,C" TextAnchorSide="Right" TextOffset="40,0" String="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST" ToolTip="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_HELP" IsChecked="0" ID="UniversityScienceCostCheck" ConsumeMouse="1" />
             </Box>
 
-            <!-- Unit Cost: every unit's Production cost in percent (GAMEOPTION_UNIT_COST_PERCENT, 110 unless set) -->
+            <!-- Unit Cost: every military unit's Production cost in percent (GAMEOPTION_UNIT_COST_PERCENT, 110 unless set) -->
             <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" >
               <Stack ID="UnitCostPercentStack" Anchor="L,T" Size="463,32" Offset="0,0" StackGrowth="Right">
                 <Box Anchor="L,C"  Size="220,32" Color="255,255,200,0" >
