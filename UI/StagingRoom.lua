@@ -1677,6 +1677,12 @@ function UpdateOptions()
 			controlTable.Text:LocalizeAndSetText("TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST_SUMMARY", GetScienceCostCitiesOption());
 		end
 		count = count + 1;
+
+		-- Snowve: the unit cost (Rules section) is always listed too
+		controlTable = g_AdvancedOptionIM:GetInstance();
+		g_AdvancedOptionsList[count] = controlTable;
+		controlTable.Text:LocalizeAndSetText("TXT_KEY_GAME_OPTION_UNIT_COST_PERCENT_SUMMARY", GetUnitCostPercentOption());
+		count = count + 1;
 		
 		-- Update scrollable panel
 		Controls.AdvancedOptions:CalculateSize();

@@ -1097,6 +1097,11 @@ Controls.ResetTurnEdit:RegisterCallback( OnResetTurnEditBoxChange )
 -- GAMEOPTION_SCORE_REVEAL_TURN above.
 -------------------------------------------------
 local DEFAULT_SCIENCE_COST_CITIES = 7;
+-- Unit Cost (Rules section): every unit's Production cost in percent, read by the DLL in
+-- CvGame::GetUnitCostPercentOption. GAMEOPTION_UNIT_COST_PERCENT is an integer with no GameOptions row, so until
+-- it is set it reads nil here and 110 in the DLL. Not a prefix of another option's name (CvPreGame matches with
+-- strncmp).
+local DEFAULT_UNIT_COST_PERCENT = 110;
 -- AI Settings, DLC Allowed and Victory Types: collapsed until their header is clicked (not remembered: each
 -- screen opens them collapsed).
 local g_bSnowveAIExpanded = false;
@@ -1109,6 +1114,14 @@ function GetScienceCostCitiesOption()
 		iCities = DEFAULT_SCIENCE_COST_CITIES;
 	end
 	return iCities;
+end
+
+function GetUnitCostPercentOption()
+	local iPercent = PreGame.GetGameOption("GAMEOPTION_UNIT_COST_PERCENT");
+	if(iPercent == nil or iPercent <= 0) then
+		iPercent = DEFAULT_UNIT_COST_PERCENT;
+	end
+	return iPercent;
 end
 
 function IsUniversityScienceCostOption()
@@ -1134,6 +1147,7 @@ function RefreshSnowveOptionSections()
 	Controls.UniversityScienceCostCheck:SetDisabled( not bCanEdit );
 	Controls.ScienceCostCitiesEditbox:SetHide( bUniversity );
 	Controls.ScienceCostCitiesEdit:SetText( GetScienceCostCitiesOption() );
+	Controls.UnitCostPercentEdit:SetText( GetUnitCostPercentOption() );
 
 	Controls.CityScienceCostStack:CalculateSize();
 	Controls.CityScienceCostStack:ReprocessAnchoring();
@@ -1202,6 +1216,19 @@ function OnScienceCostCitiesEditBoxChange()
 	end
 end
 Controls.ScienceCostCitiesEdit:RegisterCallback( OnScienceCostCitiesEditBoxChange )
+
+-- An empty box or 0 changes nothing.
+function OnUnitCostPercentEditBoxChange()
+	if(not CanEditGameOptions()) then
+		return;
+	end
+	local iPercent = tonumber( Controls.UnitCostPercentEdit:GetText() );
+	if(iPercent ~= nil and iPercent > 0) then
+		PreGame.SetGameOption("GAMEOPTION_UNIT_COST_PERCENT", iPercent);
+		SendGameOptionChanged();
+	end
+end
+Controls.UnitCostPercentEdit:RegisterCallback( OnUnitCostPercentEditBoxChange )
 
 ----------------------------------------------------------------
 ----------------------------------------------------------------

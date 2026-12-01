@@ -390,6 +390,7 @@ public:
 	void DoPlaceMiddleCityStates();
 	bool IsUniversityScienceCostOption() const;
 	int GetScienceCostFreeCitiesOption() const;
+	int GetUnitCostPercentOption() const;
 	// Reset Turn button (CvTurnReset.cpp): on in this game, and the last elapsed turn it works on
 	bool IsTurnResetOption() const;
 	bool IsDealsEndAfterTurnOption() const;
@@ -642,6 +643,9 @@ public:
 	// Science modifier. Not saved; reset() and setOption clear them.
 	mutable int m_iUniversityScienceCostOption;
 	mutable int m_iScienceCostFreeCitiesOption;
+	// GAMEOPTION_UNIT_COST_PERCENT (-1 not read yet, else the percentage), read on first use: asked for in every
+	// unit cost. Not saved; reset() and setOption clear it.
+	mutable int m_iUnitCostPercentOption;
 	mutable int m_iTurnResetOption;
 	mutable int m_iTurnResetLastTurnOption;
 	mutable int m_iDealsEndAfterTurnOption;	// GAMEOPTION_DEALS_END_AFTER_TURN: -1 not read yet, else 0/1

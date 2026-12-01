@@ -132,6 +132,7 @@ CvGame::CvGame() :
 	, m_iMiddleCityStatesOption(-1)
 	, m_iUniversityScienceCostOption(-1)
 	, m_iScienceCostFreeCitiesOption(-1)
+	, m_iUnitCostPercentOption(-1)
 	, m_iTurnResetOption(-1)
 	, m_iTurnResetLastTurnOption(-1)
 	, m_iDealsEndAfterTurnOption(-1)
@@ -1277,6 +1278,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iMiddleCityStatesOption = -1;
 	m_iUniversityScienceCostOption = -1;
 	m_iScienceCostFreeCitiesOption = -1;
+	m_iUnitCostPercentOption = -1;
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
 	m_iDealsEndAfterTurnOption = -1;
@@ -8229,6 +8231,26 @@ int CvGame::GetScienceCostFreeCitiesOption() const
 }
 
 //	--------------------------------------------------------------------------------
+/// Unit Production cost in percent: the number box "Unit Cost" in the lobby's Rules section. Every unit's
+/// Production cost (CvPlayer::getProductionNeeded) is multiplied by it, so gold purchases priced from Production
+/// and upgrade costs follow; units with a fixed GoldPurchaseCost and Faith purchases don't. An integer option with no
+/// GameOptions row, so a game that never set it, a save from before the option among them, gets 110.
+int CvGame::GetUnitCostPercentOption() const
+{
+	if(m_iUnitCostPercentOption < 0)
+	{
+		int iValue = -1;
+		if(!CvPreGame::GetGameOption("GAMEOPTION_UNIT_COST_PERCENT", iValue) || iValue <= 0)
+		{
+			iValue = 110;
+		}
+		m_iUnitCostPercentOption = iValue;
+	}
+
+	return m_iUnitCostPercentOption;
+}
+
+//	--------------------------------------------------------------------------------
 /// Is the Reset Turn button on in this game? Lobby checkbox, on by default (its GameOptions row), so a save from
 /// before the option reads the default.
 bool CvGame::IsTurnResetOption() const
@@ -8452,6 +8474,7 @@ void CvGame::setOption(GameOptionTypes eIndex, bool bEnabled)
 	m_iMiddleCityStatesOption = -1;
 	m_iUniversityScienceCostOption = -1;
 	m_iScienceCostFreeCitiesOption = -1;
+	m_iUnitCostPercentOption = -1;
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
 	m_iDealsEndAfterTurnOption = -1;
@@ -8466,6 +8489,7 @@ void CvGame::setOption(const char* pszOption, bool bEnabled)
 	m_iMiddleCityStatesOption = -1;
 	m_iUniversityScienceCostOption = -1;
 	m_iScienceCostFreeCitiesOption = -1;
+	m_iUnitCostPercentOption = -1;
 	m_iTurnResetOption = -1;
 	m_iTurnResetLastTurnOption = -1;
 	m_iDealsEndAfterTurnOption = -1;

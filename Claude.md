@@ -700,6 +700,16 @@ so the screen left it blank); it now matches `GetTradeRoutes`. New routes get
 `m_iTurnRouteComplete` (which the UI's turns-left also reads); the unit loops until then. The base game ran a whole
 number of round trips (at least 2), so routes lasted 13 to 59 turns on Quick.
 
+## Unit Cost (GAMEOPTION_UNIT_COST_PERCENT, CvGame::GetUnitCostPercentOption)
+
+A number box "Unit Cost [110] %" in the lobby's Rules section, under the science cost (`MPGameOptions.lua`,
+`OnUnitCostPercentEditBoxChange`; `StagingRoom.xml` and `MPGameSetupScreen.xml`). An integer option with no
+`GameOptions` row: unset (or 0) it is 110 in the DLL and in Lua (`DEFAULT_UNIT_COST_PERCENT`). The lobby summary
+always lists it. `CvPlayer::getProductionNeeded(UnitTypes)` multiplies every unit's cost by it, right after
+`UNIT_PRODUCTION_PERCENT`, so everything built on that function follows: city production, gold purchases priced
+from Production, upgrade costs, the Civilopedia and tooltips. Units with a fixed `GoldPurchaseCost` and Faith
+purchases don't change. Unit costs written in `docs/` and in texts are the XML values, before this percentage.
+
 ## Deals End After Turn Processing (GAMEOPTION_DEALS_END_AFTER_TURN, CvGame::DoDealsTurn)
 
 Advanced lobby checkbox, off by default (`GameOptions` ID 56; the generic checkbox list shows it). Off: deals end in

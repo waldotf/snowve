@@ -8354,6 +8354,10 @@ int CvPlayer::getProductionNeeded(UnitTypes eUnit) const
 	iProductionNeeded *= GC.getUNIT_PRODUCTION_PERCENT();
 	iProductionNeeded /= 100;
 
+	// Snowve: the lobby's Unit Cost percentage (CvGame::GetUnitCostPercentOption, 110 unless set)
+	iProductionNeeded *= GC.getGame().GetUnitCostPercentOption();
+	iProductionNeeded /= 100;
+
 	iProductionNeeded *= GC.getGame().getGameSpeedInfo().getTrainPercent();
 	iProductionNeeded /= 100;
 

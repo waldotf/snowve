@@ -176,6 +176,21 @@
               <CheckBox ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" Font="TwCenMT20" Anchor="L,C" TextAnchorSide="Right" TextOffset="40,0" String="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST" ToolTip="TXT_KEY_GAME_OPTION_UNIVERSITY_SCIENCE_COST_HELP" IsChecked="0" ID="UniversityScienceCostCheck" ConsumeMouse="1" />
             </Box>
 
+            <!-- Unit Cost: every unit's Production cost in percent (GAMEOPTION_UNIT_COST_PERCENT, 110 unless set) -->
+            <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" >
+              <Stack ID="UnitCostPercentStack" Anchor="L,T" Size="463,32" Offset="0,0" StackGrowth="Right">
+                <Box Anchor="L,C"  Size="220,32" Color="255,255,200,0" >
+                  <Label Anchor="L,C" Offset="40,0" String="TXT_KEY_GAME_OPTION_UNIT_COST_PERCENT" ToolTip="TXT_KEY_GAME_OPTION_UNIT_COST_PERCENT_HELP" Font="TwCenMT20" />
+                </Box>
+                <Box Anchor="L,C"  Size="34,24" Color="255,255,200,255" ID="UnitCostPercentEditbox" ToolTip="TXT_KEY_GAME_OPTION_UNIT_COST_PERCENT_HELP">
+                  <Box Anchor="C,C"  Offset="0,0" Size="32,22" Color="0,0,0,255" >
+                    <EditBox Size="30,18" Anchor="L,C" ID="UnitCostPercentEdit" Font="TwCenMT14" NumberInput="1" MaxLength="3" CallOnChar="1" />
+                  </Box>
+                  <Label  Anchor="R,C"  AnchorSide="O,I" Offset="5,0" String="%" Font="TwCenMT20" />
+                </Box>
+              </Stack>
+            </Box>
+
             <!-- Rules checkboxes, and any option no category lists -->
             <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="GameOptionsStack" />
 
