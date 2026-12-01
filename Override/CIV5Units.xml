@@ -209735,7 +209735,7 @@
 		<Row> 
 			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>3</Yield> 
+			<Yield>2</Yield> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_FIVE_YEAR_PLAN</PolicyType> 
