@@ -36,6 +36,7 @@ g_MalrosChanges = {
    "Abilities and uniques: see the Civilopedia."
   } },
   { Header = "Civilizations", Entries = {
+   "[COLOR_YELLOW]Bavaria[ENDCOLOR]: the Schloss gets its +1 [ICON_PRODUCTION] Production for Feudalism when the tree is completed (was already with the opener).",
    "[COLOR_YELLOW]Quebec[ENDCOLOR] (Ren\195\169 L\195\169vesque): a city gets +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold for every 100 [ICON_GOLD] Gold spent in it. +1 [ICON_FOOD] Food in cities bordering another Quebec city, -1 [ICON_FOOD] Food in cities bordering another player. Cabane \195\160 Sucre needs a Lumbermill in the city.",
    "[COLOR_YELLOW]Prussia[ENDCOLOR]: Zielstrebigkeit cannot be combined with Logistics or Blitz. Fleiss: +25% [ICON_STRENGTH] Combat Strength for all units, ranged included.",
    "[COLOR_YELLOW]Tibet[ENDCOLOR]: +5 [ICON_PEACE] Faith on Mountain tiles in every city. [COLOR_YELLOW]Iceland[ENDCOLOR]: a free Skald at Guilds. [COLOR_YELLOW]Greenland[ENDCOLOR]: land units +5% [ICON_STRENGTH] Combat Strength in Tundra.",

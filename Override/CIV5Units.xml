@@ -211018,7 +211018,7 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_RATIONALISM</PolicyType> 
+			<PolicyType>POLICY_RATIONALISM_FINISHER</PolicyType> 
 			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 

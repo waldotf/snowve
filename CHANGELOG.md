@@ -31,6 +31,10 @@
 - Jesuit Education: Libraries, Universities, Observatories, Public Schools and Research Labs also give +1 Science.
 - Liturgical Drama: +1 Production, +2 Science, +1 Gold and +1 Happiness from Amphitheaters, +3 Science and +2 Gold from Opera Houses (was +1 Production, +2 Science and +2 Gold from Amphitheaters, +1 Happiness, +3 Science and +1 Gold from Opera Houses).
 
+### Fixes
+
+- Bavaria: the Schloss gets its +1 Production for Feudalism when the tree is completed, like for every other tree (was already with the opener).
+
 ## 8.5.3-B4.4
 
 ### Social policies
