@@ -43,6 +43,7 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_DENMARK", Tier = "A", Rating = 3.76 },	-- Denmark
 	{ Type = "CIVILIZATION_HORDE", Tier = "A", Rating = 3.75 },	-- Golden Horde
 	{ Type = "CIVILIZATION_RUSSIA", Tier = "A", Rating = 3.75 },	-- Russia
+	{ Type = "CIVILIZATION_CALI", Tier = "A", Rating = 3.73 },	-- California
 	{ Type = "CIVILIZATION_LITE_AKKAD", Tier = "A", Rating = 3.72 },	-- Akkad
 	{ Type = "CIVILIZATION_CELTS", Tier = "A", Rating = 3.72 },	-- Celts
 	{ Type = "CIVILIZATION_IRAN", Tier = "A", Rating = 3.72 },	-- Iran
@@ -91,7 +92,6 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_HITTITE", Tier = "C", Rating = 2.78 },	-- Hittites
 	{ Type = "CIVILIZATION_MODERN_JAPAN", Tier = "C", Rating = 2.70 },	-- Japan
 	{ Type = "CIVILIZATION_PERSIA", Tier = "C", Rating = 2.69 },	-- Persia
-	{ Type = "CIVILIZATION_CALI", Tier = "C", Rating = 2.68 },	-- California
 	{ Type = "CIVILIZATION_JAPAN", Tier = "C", Rating = 2.67 },	-- Tokugawa Shogunate
 	{ Type = "CIVILIZATION_NORSK", Tier = "C", Rating = 2.60 },	-- Norway
 	{ Type = "CIVILIZATION_LEU_BOLIVIA_BELZU", Tier = "C", Rating = 2.59 },	-- Bolivia
