@@ -19,6 +19,7 @@
 
 ### Religion
 
+- New enhancer belief Sanctified Innovations (from LEKMOD): Heroic Epic, National Epic, Grand Temple, National Treasury, Circus Maximus, National College, Ironworks, Oxford University and Hermitage can be purchased with Faith (200, +50 per city) and give +1 Faith, +1 Production and +1 Science.
 - Sages and Analects: +2 Culture, +1 Faith and +1 Gold from Libraries (was +2 Culture and +1 Gold).
 - Karma: +2 Science and +1 Culture from Libraries (was +1 Science and +1 Gold from Monuments and Amphitheaters).
 - Goddess of Protection: also +2 Faith from Walls.

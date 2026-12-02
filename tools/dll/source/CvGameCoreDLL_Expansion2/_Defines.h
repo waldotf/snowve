@@ -810,6 +810,8 @@
 #define SKIRM_TRAIT_CITY_FOUND_BUILDING_PRODUCTION_BURST
 /// Trait_BuildingClassFaithPurchase (TraitType, BuildingClassType) + Buildings.TraitFaithCost: enables trait faith purchase using TraitFaithCost instead of FaithCost; undef to compile out.
 #define SKIRM_TRAIT_BUILDING_CLASS_FAITH_PURCHASE
+/// Belief_BuildingClassFaithPurchaseCosts (BeliefType, BuildingClassType, Cost, CostPerCity): cities whose majority religion has the belief may buy that building class with faith for Cost + CostPerCity x owner's cities (then era, policy, speed and team faith cost modifiers as usual); undef to compile out.
+#define SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
 /// Units.SpreadsFounderReligion: always uses the owner's founded religion and is not disbanded after using all spread charges; undef to compile out.
 #define SKIRM_UNIT_SPREADS_FOUNDER_RELIGION
 /// Minimap share button: build a JSON game snapshot (player names + civilizations) and POST it to a configured web endpoint; undef to compile out.

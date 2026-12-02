@@ -78,6 +78,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Indulgences**: +1 Production, Culture, Faith, Gold, Science and Food in cities following this religion.
 - **The Covenant**: +3 Faith, +1 Culture and +1 Gold from Luxury resources.
 - **Karma**: +2 Science and +1 Culture from Libraries.
+- **Sanctified Innovations** (enhancer): Heroic Epic, National Epic, Grand Temple, National Treasury, Circus Maximus, National College, Ironworks, Oxford University and Hermitage can be purchased with Faith (200, +50 per city) and give +1 Faith, +1 Production and +1 Science.
 - **Sages and Analects**: +2 Culture, +1 Faith and +1 Gold from Libraries.
 - **Goddess of Protection**: Cities +2 Strength, +25% Bombardment Strength, +2 Faith from Walls.
 - **Messenger of the Gods**: +2 Gold and +1 Faith from City Connections.
