@@ -40,6 +40,329 @@
 
 
 //------------------------------------------------------------------------------
+// Malros patch fingerprint, for the lobby patch check (UI/StagingRoom/SkirmPatchCheck.lua).
+//
+// Ported from Snowve (GetSnowvePatchFingerprint, megawac1/snowve 9.1.0 to 9.3.1).
+//
+// A hash of the files in this DLL's own folder (Assets/DLC/<mod folder>) that change what the game runs:
+// every .xml, .lua and .sql, and the .dll files. Two players with the same fingerprint run the same
+// build, whether or not the version was bumped (a pull, a rebuilt DLL, one edited file). Skipped:
+// folders starting with '.', and the top-level folders listed in MalrosIsSkippedTopDir (tools, with
+// the DLL source and the installer, and tests; release zips leave them out); art (.dds) and
+// everything else. CR bytes are dropped from text files, so a Windows git checkout (core.autocrlf,
+// CRLF) and a release zip (LF) of the same commit hash the same. Paths are hashed lowercased and sorted.
+// Computed once per run (the files can't change under a loaded DLL) and written into Defines by
+// PerformDatabasePostProcessing as MALROS_PATCH_FINGERPRINT (16 hex digits),
+// MALROS_PATCH_FILES (number of files hashed) and MALROS_PATCH_PARTS ("group=6 hex;..." per
+// top-level folder, "root" for the files beside the DLL), so the front end can read them with
+// DB.Query (Game is not there in the front end).
+//------------------------------------------------------------------------------
+extern "C" IMAGE_DOS_HEADER __ImageBase;	// this DLL's own image, to find its folder
+
+namespace
+{
+typedef unsigned __int64 MalrosHash;
+const MalrosHash MALROS_FNV_OFFSET = 14695981039346656037ULL;	// FNV-1a 64
+const MalrosHash MALROS_FNV_PRIME = 1099511628211ULL;
+
+struct MalrosPatchFingerprint
+{
+	std::string strHash;	// empty if the folder could not be read
+	std::string strParts;
+	int iNumFiles;
+};
+
+void MalrosHashBytes(MalrosHash& h, const unsigned char* p, size_t n)
+{
+	for(size_t i = 0; i < n; ++i)
+	{
+		h ^= p[i];
+		h *= MALROS_FNV_PRIME;
+	}
+}
+
+void MalrosHashU64(MalrosHash& h, MalrosHash v)
+{
+	unsigned char a[8];
+	for(int i = 0; i < 8; ++i)
+		a[i] = (unsigned char)(v >> (8 * i));
+	MalrosHashBytes(h, a, 8);
+}
+
+// 0 = not hashed, 1 = text (CR bytes dropped), 2 = binary. szName is lowercase.
+int MalrosFileKind(const std::wstring& szName)
+{
+	const size_t iDot = szName.rfind(L'.');
+	if(iDot == std::wstring::npos)
+		return 0;
+	const std::wstring szExt = szName.substr(iDot);
+	if(szExt == L".xml" || szExt == L".lua" || szExt == L".sql")
+		return 1;
+	if(szExt == L".dll")
+		return 2;
+	return 0;
+}
+
+bool MalrosIsSkippedTopDir(const std::wstring& szName)
+{
+	return szName == L"tools" || szName == L"tests";
+}
+
+// Appends the lowercase paths (relative to szRoot, '\\'-separated) of every hashed file under szRel.
+void MalrosCollectFiles(const std::wstring& szRoot, const std::wstring& szRel, std::vector<std::wstring>& aFiles)
+{
+	WIN32_FIND_DATAW kFind;
+	HANDLE hFind = FindFirstFileW((szRoot + szRel + L"*").c_str(), &kFind);
+	if(hFind == INVALID_HANDLE_VALUE)
+		return;
+	do
+	{
+		std::wstring szName(kFind.cFileName);
+		if(szName.empty() || szName[0] == L'.')
+			continue;
+		for(size_t i = 0; i < szName.size(); ++i)
+			szName[i] = (wchar_t)towlower(szName[i]);
+		if(kFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+		{
+			if(kFind.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT)
+				continue;	// a junction could loop
+			if(szRel.empty() && MalrosIsSkippedTopDir(szName))
+				continue;
+			MalrosCollectFiles(szRoot, szRel + szName + L"\\", aFiles);
+		}
+		else if(MalrosFileKind(szName) != 0)
+		{
+			aFiles.push_back(szRel + szName);
+		}
+	}
+	while(FindNextFileW(hFind, &kFind));
+	FindClose(hFind);
+}
+
+bool MalrosHashFile(const std::wstring& szPath, bool bText, MalrosHash& h)
+{
+	HANDLE hFile = CreateFileW(szPath.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+	                           NULL, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, NULL);
+	if(hFile == INVALID_HANDLE_VALUE)
+		return false;
+	h = MALROS_FNV_OFFSET;
+	std::vector<unsigned char> aBuffer(1 << 16);
+	DWORD uiRead = 0;
+	while(ReadFile(hFile, &aBuffer[0], (DWORD)aBuffer.size(), &uiRead, NULL) && uiRead > 0)
+	{
+		for(DWORD i = 0; i < uiRead; ++i)
+		{
+			const unsigned char c = aBuffer[i];
+			if(bText && c == '\r')
+				continue;
+			h ^= c;
+			h *= MALROS_FNV_PRIME;
+		}
+	}
+	CloseHandle(hFile);
+	return true;
+}
+
+std::string MalrosPatchToUtf8(const std::wstring& sz)
+{
+	if(sz.empty())
+		return std::string();
+	const int iLen = WideCharToMultiByte(CP_UTF8, 0, sz.c_str(), (int)sz.size(), NULL, 0, NULL, NULL);
+	if(iLen <= 0)
+		return std::string();
+	std::string szOut(iLen, '\0');
+	WideCharToMultiByte(CP_UTF8, 0, sz.c_str(), (int)sz.size(), &szOut[0], iLen, NULL, NULL);
+	return szOut;
+}
+
+const MalrosPatchFingerprint& GetMalrosPatchFingerprint()
+{
+	static bool s_bDone = false;
+	static MalrosPatchFingerprint s_kFingerprint;
+	if(s_bDone)
+		return s_kFingerprint;
+	s_bDone = true;
+	s_kFingerprint.iNumFiles = 0;
+
+	wchar_t szModule[MAX_PATH * 4];
+	const DWORD uiLen = GetModuleFileNameW((HMODULE)&__ImageBase, szModule, sizeof(szModule) / sizeof(szModule[0]));
+	if(uiLen == 0 || uiLen >= sizeof(szModule) / sizeof(szModule[0]))
+		return s_kFingerprint;
+	std::wstring szRoot(szModule, uiLen);
+	const size_t iSlash = szRoot.find_last_of(L"\\/");
+	if(iSlash == std::wstring::npos)
+		return s_kFingerprint;
+	szRoot.erase(iSlash + 1);
+
+	std::vector<std::wstring> aFiles;
+	MalrosCollectFiles(szRoot, L"", aFiles);
+	std::sort(aFiles.begin(), aFiles.end());
+	if(aFiles.empty())
+		return s_kFingerprint;
+
+	MalrosHash hAll = MALROS_FNV_OFFSET;
+	std::map<std::string, MalrosHash> kParts;
+	for(size_t i = 0; i < aFiles.size(); ++i)
+	{
+		MalrosHash hFile;
+		if(!MalrosHashFile(szRoot + aFiles[i], MalrosFileKind(aFiles[i]) == 1, hFile))
+			continue;
+		const std::string szPath = MalrosPatchToUtf8(aFiles[i]);
+		const size_t iSep = szPath.find('\\');
+		const std::string szGroup = (iSep == std::string::npos) ? std::string("root") : szPath.substr(0, iSep);
+		std::map<std::string, MalrosHash>::iterator it = kParts.find(szGroup);
+		if(it == kParts.end())
+			it = kParts.insert(std::make_pair(szGroup, MALROS_FNV_OFFSET)).first;
+
+		MalrosHashBytes(hAll, (const unsigned char*)szPath.c_str(), szPath.size() + 1);
+		MalrosHashU64(hAll, hFile);
+		MalrosHashBytes(it->second, (const unsigned char*)szPath.c_str(), szPath.size() + 1);
+		MalrosHashU64(it->second, hFile);
+		++s_kFingerprint.iNumFiles;
+	}
+
+	char szHex[32];
+	sprintf_s(szHex, "%016I64x", hAll);
+	s_kFingerprint.strHash = szHex;
+	for(std::map<std::string, MalrosHash>::const_iterator it = kParts.begin(); it != kParts.end(); ++it)
+	{
+		sprintf_s(szHex, "%06x", (unsigned int)(it->second & 0xFFFFFF));
+		if(!s_kFingerprint.strParts.empty())
+			s_kFingerprint.strParts += ";";
+		s_kFingerprint.strParts += it->first + "=" + szHex;
+	}
+	return s_kFingerprint;
+}
+
+//------------------------------------------------------------------------------
+// Other mods in Assets\DLC, for the lobby patch check: the folders beside this DLL's own that hold a
+// package (*.Civ5Pkg) and are not one of Firaxis' (MalrosIsOfficialDlcFolder). A folder with an
+// official name is never counted, whatever it holds: Expansion and Expansion2 ship the game cores
+// (CvGameCore_Expansion1.dll / CvGameCore_Expansion2.dll), so a .dll there says nothing; Folders named UI_...
+// (any case) are always left out: UI mods such as EUI (UI_bc1) and its add-ons (UI_bc1_xits, ...),
+// which the mod supports. The game loads every
+// package there, so another mod pack (or an older copy of Malros) loads alongside this one and can
+// override its XML, UI files or DLL. The patch fingerprint only covers this folder, so it can't see
+// them. Written into Defines as MALROS_OTHER_DLC_MODS ("Folder;Folder", empty for none) by
+// PerformDatabasePostProcessing. Empty when this DLL isn't in an Assets\DLC\<folder>.
+//------------------------------------------------------------------------------
+bool MalrosIsOfficialDlcFolder(const std::wstring& szName)	// szName is lowercase
+{
+	static const wchar_t* const s_aszOfficial[] =
+	{
+		L"expansion", L"expansion2", L"shared", L"dlc_deluxe", L"dlc_sp_maps", L"dlc_sp_maps_2", L"dlc_sp_maps_3",
+		L"dlc_01", L"dlc_02", L"dlc_03", L"dlc_04", L"dlc_05", L"dlc_06", L"dlc_07", L"tablet",
+	};
+	for(size_t i = 0; i < sizeof(s_aszOfficial) / sizeof(s_aszOfficial[0]); ++i)
+	{
+		if(szName == s_aszOfficial[i])
+			return true;
+	}
+	return false;
+}
+
+// True if szDir (ending in '\\') directly holds a file matching szPattern.
+bool MalrosFolderHasFile(const std::wstring& szDir, const wchar_t* szPattern)
+{
+	WIN32_FIND_DATAW kFind;
+	HANDLE hFind = FindFirstFileW((szDir + szPattern).c_str(), &kFind);
+	if(hFind == INVALID_HANDLE_VALUE)
+		return false;
+	bool bFound = false;
+	do
+	{
+		if(!(kFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
+			bFound = true;
+	}
+	while(!bFound && FindNextFileW(hFind, &kFind));
+	FindClose(hFind);
+	return bFound;
+}
+
+const std::string& GetMalrosOtherDlcMods()
+{
+	static bool s_bDone = false;
+	static std::string s_strMods;
+	if(s_bDone)
+		return s_strMods;
+	s_bDone = true;
+
+	wchar_t szModule[MAX_PATH * 4];
+	const DWORD uiLen = GetModuleFileNameW((HMODULE)&__ImageBase, szModule, sizeof(szModule) / sizeof(szModule[0]));
+	if(uiLen == 0 || uiLen >= sizeof(szModule) / sizeof(szModule[0]))
+		return s_strMods;
+	// ...\Assets\DLC\<own folder>\CvGameCore_Expansion2.dll
+	std::wstring szPath(szModule, uiLen);
+	for(size_t i = 0; i < szPath.size(); ++i)
+	{
+		if(szPath[i] == L'/')
+			szPath[i] = L'\\';
+	}
+	const size_t iFile = szPath.rfind(L'\\');
+	if(iFile == std::wstring::npos || iFile == 0)
+		return s_strMods;
+	const size_t iOwn = szPath.rfind(L'\\', iFile - 1);
+	if(iOwn == std::wstring::npos || iOwn == 0)
+		return s_strMods;
+	const size_t iDlc = szPath.rfind(L'\\', iOwn - 1);
+	if(iDlc == std::wstring::npos)
+		return s_strMods;
+	std::wstring szDlcName = szPath.substr(iDlc + 1, iOwn - iDlc - 1);
+	std::wstring szOwnName = szPath.substr(iOwn + 1, iFile - iOwn - 1);
+	for(size_t i = 0; i < szDlcName.size(); ++i)
+		szDlcName[i] = (wchar_t)towlower(szDlcName[i]);
+	for(size_t i = 0; i < szOwnName.size(); ++i)
+		szOwnName[i] = (wchar_t)towlower(szOwnName[i]);
+	if(szDlcName != L"dlc")
+		return s_strMods;
+	const std::wstring szDlc = szPath.substr(0, iOwn + 1);
+
+	std::vector<std::string> aMods;
+	WIN32_FIND_DATAW kFind;
+	HANDLE hFind = FindFirstFileW((szDlc + L"*").c_str(), &kFind);
+	if(hFind == INVALID_HANDLE_VALUE)
+		return s_strMods;
+	do
+	{
+		const std::wstring szName(kFind.cFileName);
+		if(szName.empty() || szName[0] == L'.' || !(kFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
+			continue;
+		std::wstring szLower(szName);
+		for(size_t i = 0; i < szLower.size(); ++i)
+			szLower[i] = (wchar_t)towlower(szLower[i]);
+		if(szLower == szOwnName)
+			continue;
+		const std::wstring szDir = szDlc + szName + L"\\";
+		if(!MalrosFolderHasFile(szDir, L"*.civ5pkg"))
+			continue;	// not a package
+		if(szLower.compare(0, 3, L"ui_") == 0)
+			continue;	// a UI mod: EUI (UI_bc1) and its add-ons
+		if(MalrosIsOfficialDlcFolder(szLower))
+			continue;	// Firaxis' DLC
+		std::string szUtf8 = MalrosPatchToUtf8(szName);
+		for(size_t i = 0; i < szUtf8.size(); ++i)
+		{
+			if(szUtf8[i] == ';' || szUtf8[i] == '|' || szUtf8[i] == '}' || szUtf8[i] == '{' || szUtf8[i] == '\'')
+				szUtf8[i] = '_';	// the separators of the define and of the lobby stamp, and SQL's quote
+		}
+		aMods.push_back(szUtf8);
+	}
+	while(FindNextFileW(hFind, &kFind));
+	FindClose(hFind);
+
+	std::sort(aMods.begin(), aMods.end());
+	for(size_t i = 0; i < aMods.size(); ++i)
+	{
+		if(i > 0)
+			s_strMods += ";";
+		s_strMods += aMods[i];
+	}
+	return s_strMods;
+}
+}
+
+
+//------------------------------------------------------------------------------
 // Malros maps: copy this DLC folder's Maps\<pack>\ folders into Assets\Maps\<pack>\.
 //
 // The game lists map scripts only from Assets\Maps (and Documents' Maps) and from the MapDirectory
@@ -532,6 +855,41 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 		InsertGameDefine(kInsertDefine, "CITY_HOME_PLOT", CITY_HOME_PLOT);
 		InsertGameDefine(kInsertDefine, "CITY_PLOTS_RADIUS", CITY_PLOTS_RADIUS);
 		InsertGameDefine(kInsertDefine, "CITY_PLOTS_DIAMETER", CITY_PLOTS_DIAMETER);
+	}
+
+	// Lobby patch check: the fingerprint of this DLC folder's files (see GetMalrosPatchFingerprint).
+	{
+		cvStopWatch kPerfTest("MalrosPatchFingerprint", "xml-perf.log");
+		const MalrosPatchFingerprint& kFingerprint = GetMalrosPatchFingerprint();
+		Database::Results kInsertPatch;
+		if(!kFingerprint.strHash.empty() && db->Execute(kInsertPatch, "INSERT OR REPLACE INTO Defines(Name, Value) VALUES(?, ?);"))
+		{
+			kInsertPatch.Bind(1, "MALROS_PATCH_FINGERPRINT");
+			kInsertPatch.Bind(2, kFingerprint.strHash.c_str());
+			kInsertPatch.Execute();
+			kInsertPatch.Reset();
+			kInsertPatch.Bind(1, "MALROS_PATCH_PARTS");
+			kInsertPatch.Bind(2, kFingerprint.strParts.c_str());
+			kInsertPatch.Execute();
+			kInsertPatch.Reset();
+			InsertGameDefine(kInsertPatch, "MALROS_PATCH_FILES", kFingerprint.iNumFiles);
+			LogMsg("Malros patch fingerprint %s (%d files): %s", kFingerprint.strHash.c_str(), kFingerprint.iNumFiles, kFingerprint.strParts.c_str());
+		}
+		else
+		{
+			LogMsg("Malros patch fingerprint unavailable: the lobby patch check falls back to the version");
+		}
+
+		// Other mod packages beside this one in Assets\DLC (see GetMalrosOtherDlcMods); the lobby warns about them.
+		const std::string& strOtherMods = GetMalrosOtherDlcMods();
+		Database::Results kInsertMods;
+		if(db->Execute(kInsertMods, "INSERT OR REPLACE INTO Defines(Name, Value) VALUES(?, ?);"))
+		{
+			kInsertMods.Bind(1, "MALROS_OTHER_DLC_MODS");
+			kInsertMods.Bind(2, strOtherMods.c_str());
+			kInsertMods.Execute();
+		}
+		LogMsg("Malros other DLC mods: %s", strOtherMods.empty() ? "none" : strOtherMods.c_str());
 	}
 
 	// Malros maps: what MalrosSyncMapScripts (run from DllMain) did with Maps\ this load.
