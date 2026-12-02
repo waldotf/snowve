@@ -194310,7 +194310,7 @@
 			<GridX>1</GridX> 
 			<GridY>2</GridY> 
 			<Level>0</Level> 
-			<FaithOnSettlerTrained>25</FaithOnSettlerTrained>
+			<FaithOnSettlerTrained>0</FaithOnSettlerTrained>
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
@@ -209344,6 +209344,12 @@
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>1</YieldChange>  
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<YieldType>YIELD_FAITH</YieldType> 
 			<YieldChange>1</YieldChange>  
 		</Row>
 		<Row> 

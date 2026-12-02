@@ -101063,7 +101063,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from Shrines.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production and +2 [ICON_HAPPINESS_1] Happiness from Temples.[NEWLINE][ICON_MINUS] +25 [ICON_PEACE] Faith whenever a city completes a Settler.
+				[COLOR_POSITIVE_TEXT]Religious Tolerance[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from Shrines.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production, +1 [ICON_PEACE] Faith and +2 [ICON_HAPPINESS_1] Happiness from Temples.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_FREE_SPEECH"> 

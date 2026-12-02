@@ -11,7 +11,7 @@
   - Finisher: a Governor's Mansion in every city. +1 Production, Food, Gold and Culture from Governor's Mansions (was +3). Allows the purchase of Great Engineers with Faith from the Renaissance Era (was Great Admirals).
   - Colonialism: unchanged. Newly founded cities still get the free Worker; Governor's Mansions from the finisher bring none.
 - Piety:
-  - Religious Tolerance: also +1 Production from Temples.
+  - Religious Tolerance: also +1 Production and +1 Faith from Temples. No more +25 Faith when a city completes a Settler.
 
 ### Wonders
 
