@@ -5789,7 +5789,7 @@ bool CvPlayerPolicies::IsTimeToChooseIdeology() const
 	else
 	{
 		CvBuildingXMLEntries* pkGameBuildings = GC.GetGameBuildings();
-		CvCivilizationInfo* pkInfo = GC.getCivilizationInfo(m_pPlayer->getCivilizationType());
+		CvCivilizationInfo* pkInfo = (&m_pPlayer->getCivilizationInfo());
 		if(pkInfo)
 		{
 			// Find a building that triggers an ideology

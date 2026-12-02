@@ -3577,7 +3577,7 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 	}
 #endif
 
-	CvCivilizationInfo& thisCivInfo = *GC.getCivilizationInfo(getCivilizationType());
+	CvCivilizationInfo& thisCivInfo = getCivilizationInfo();
 	int iNumBuildingClassInfos = GC.getNumBuildingClassInfos();
 
 	// Can't construct a building to reduce occupied unhappiness if the city isn't occupied
@@ -19031,7 +19031,7 @@ void CvCity::read(FDataStream& kStream)
 
 	if (uiVersion < 6)
 	{
-		CvCivilizationInfo& thisCivInfo = *GC.getCivilizationInfo(getCivilizationType());
+		CvCivilizationInfo& thisCivInfo = getCivilizationInfo();
 #ifdef AUI_WARNING_FIXES
 		for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 #else

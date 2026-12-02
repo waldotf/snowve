@@ -18,29 +18,6 @@
 
 
 #ifdef SKIRM_RANDOM_UA
-struct SkirmRandomUAOverrideTrack
-{
-	CivilizationTypes m_eCiv;
-	UnitClassTypes m_eUnitClass;
-	BuildingClassTypes m_eBuildingClass;
-
-	SkirmRandomUAOverrideTrack()
-		: m_eCiv(NO_CIVILIZATION)
-		, m_eUnitClass(NO_UNITCLASS)
-		, m_eBuildingClass(NO_BUILDINGCLASS)
-	{
-	}
-
-	SkirmRandomUAOverrideTrack(CivilizationTypes eCiv, UnitClassTypes eUnitClass, BuildingClassTypes eBuildingClass)
-		: m_eCiv(eCiv)
-		, m_eUnitClass(eUnitClass)
-		, m_eBuildingClass(eBuildingClass)
-	{
-	}
-};
-
-static std::vector<SkirmRandomUAOverrideTrack> g_vSkirmRandomUAOverrides;
-
 static void SkirmClearNonNativeRandomUAOverrides(CvCivilizationInfo& kCiv)
 {
 	const int iNumUnitClasses = GC.getNumUnitClassInfos();
@@ -72,79 +49,33 @@ static void SkirmClearNonNativeRandomUAOverrides(CvCivilizationInfo& kCiv)
 	}
 }
 
-static void SkirmClearTrackedRandomUAOverrides(CivilizationTypes eCiv)
+// Loads a fresh, private CvCivilizationInfo for eCiv straight from the game database,
+// the same way CvDllDatabaseUtility::PrefetchCollection fills the global table.
+static CvCivilizationInfo* SkirmLoadPrivateCivilizationInfo(CivilizationTypes eCiv)
 {
-	CvCivilizationInfo* pkCiv = GC.getCivilizationInfo(eCiv);
-	if(pkCiv == NULL)
+	if(eCiv == NO_CIVILIZATION)
 	{
-		return;
+		return NULL;
 	}
 
-	for(size_t i = 0; i < g_vSkirmRandomUAOverrides.size(); )
+	char szWhere[64];
+	sprintf_s(szWhere, "ID = %d", (int)eCiv);
+
+	Database::Results kResults;
+	CvDatabaseUtility kUtility;
+	if(!DB.SelectWhere(kResults, "Civilizations", szWhere) || !kResults.Step())
 	{
-		const SkirmRandomUAOverrideTrack& kTrack = g_vSkirmRandomUAOverrides[i];
-		if(kTrack.m_eCiv != eCiv)
-		{
-			i++;
-			continue;
-		}
-
-		if(kTrack.m_eUnitClass != NO_UNITCLASS)
-		{
-			CvUnitClassInfo* pkUnitClass = GC.getUnitClassInfo(kTrack.m_eUnitClass);
-			if(pkUnitClass)
-			{
-				pkCiv->setCivilizationUnitOverride(kTrack.m_eUnitClass, pkUnitClass->getDefaultUnitIndex(), false);
-			}
-		}
-
-		if(kTrack.m_eBuildingClass != NO_BUILDINGCLASS)
-		{
-			CvBuildingClassInfo* pkBuildingClass = GC.getBuildingClassInfo(kTrack.m_eBuildingClass);
-			if(pkBuildingClass)
-			{
-				pkCiv->setCivilizationBuildingOverride(kTrack.m_eBuildingClass, pkBuildingClass->getDefaultBuildingIndex(), false);
-			}
-		}
-
-		g_vSkirmRandomUAOverrides.erase(g_vSkirmRandomUAOverrides.begin() + i);
-	}
-}
-
-static void SkirmTrackRandomUAUnitOverride(CivilizationTypes eCiv, UnitClassTypes eUnitClass)
-{
-	if(eCiv == NO_CIVILIZATION || eUnitClass == NO_UNITCLASS)
-	{
-		return;
+		return NULL;
 	}
 
-	for(size_t i = 0; i < g_vSkirmRandomUAOverrides.size(); i++)
+	CvCivilizationInfo* pkInfo = FNEW(CvCivilizationInfo, c_eCiv5GameplayDLL, 0);
+	if(!pkInfo->CacheResults(kResults, kUtility))
 	{
-		if(g_vSkirmRandomUAOverrides[i].m_eCiv == eCiv && g_vSkirmRandomUAOverrides[i].m_eUnitClass == eUnitClass)
-		{
-			return;
-		}
+		delete pkInfo;
+		return NULL;
 	}
 
-	g_vSkirmRandomUAOverrides.push_back(SkirmRandomUAOverrideTrack(eCiv, eUnitClass, NO_BUILDINGCLASS));
-}
-
-static void SkirmTrackRandomUABuildingOverride(CivilizationTypes eCiv, BuildingClassTypes eBuildingClass)
-{
-	if(eCiv == NO_CIVILIZATION || eBuildingClass == NO_BUILDINGCLASS)
-	{
-		return;
-	}
-
-	for(size_t i = 0; i < g_vSkirmRandomUAOverrides.size(); i++)
-	{
-		if(g_vSkirmRandomUAOverrides[i].m_eCiv == eCiv && g_vSkirmRandomUAOverrides[i].m_eBuildingClass == eBuildingClass)
-		{
-			return;
-		}
-	}
-
-	g_vSkirmRandomUAOverrides.push_back(SkirmRandomUAOverrideTrack(eCiv, NO_UNITCLASS, eBuildingClass));
+	return pkInfo;
 }
 #endif
 
@@ -3173,7 +3104,8 @@ CvTraitEntry* CvTraitXMLEntries::GetEntry(int index)
 /// Constructor
 CvPlayerTraits::CvPlayerTraits()
 #ifdef SKIRM_RANDOM_UA
-	: m_eRandomGrantedTrait(NO_TRAIT)
+	: m_pkRandomUACivilizationInfo(NULL)
+	, m_eRandomGrantedTrait(NO_TRAIT)
 	, m_eRandomGrantedUUClass(NO_UNITCLASS)
 	, m_eRandomGrantedUUType(NO_UNIT)
 	, m_eRandomGrantedUBClass(NO_BUILDINGCLASS)
@@ -3187,6 +3119,9 @@ CvPlayerTraits::CvPlayerTraits()
 CvPlayerTraits::~CvPlayerTraits(void)
 {
 	Uninit();
+#ifdef SKIRM_RANDOM_UA
+	DeleteRandomUACivilizationInfo();
+#endif
 }
 
 /// Initialize
@@ -3195,6 +3130,11 @@ void CvPlayerTraits::Init(CvTraitXMLEntries* pTraits, CvPlayer* pPlayer)
 	// Store off the pointers to objects we'll need later
 	m_pTraits = pTraits;
 	m_pPlayer = pPlayer;
+
+#ifdef SKIRM_RANDOM_UA
+	// Drop the previous game's private civ table before anything can read it.
+	DeleteRandomUACivilizationInfo();
+#endif
 
 	Reset();
 
@@ -4716,6 +4656,60 @@ BuildingTypes CvPlayerTraits::GetRandomGrantedUBType() const
 	return m_eRandomGrantedUBType;
 }
 
+CvCivilizationInfo* CvPlayerTraits::GetRandomUACivilizationInfo() const
+{
+	return m_pkRandomUACivilizationInfo;
+}
+
+void CvPlayerTraits::DeleteRandomUACivilizationInfo()
+{
+	if(m_pkRandomUACivilizationInfo != NULL)
+	{
+		delete m_pkRandomUACivilizationInfo;
+		m_pkRandomUACivilizationInfo = NULL;
+	}
+}
+
+// Builds (once) this player's own copy of its civ table and writes the random UU/UB into it.
+// Before this existed the picks went into the shared GC civ table, so two players of the
+// same RandomUA civ (e.g. two Las Vegas) got each other's units through every code path
+// that reads getCivilizationInfo() directly (upgrades, free units, ruins, great people ...).
+void CvPlayerTraits::RefreshRandomUACivilizationInfo()
+{
+	if(m_pPlayer == NULL)
+	{
+		return;
+	}
+
+	if(m_eRandomGrantedUUType == NO_UNIT && m_eRandomGrantedUBType == NO_BUILDING && m_pkRandomUACivilizationInfo == NULL)
+	{
+		return;
+	}
+
+	if(m_pkRandomUACivilizationInfo == NULL)
+	{
+		m_pkRandomUACivilizationInfo = SkirmLoadPrivateCivilizationInfo(m_pPlayer->getCivilizationType());
+		if(m_pkRandomUACivilizationInfo == NULL)
+		{
+			CvAssertMsg(false, "SKIRM_RANDOM_UA: could not load private civilization info");
+			return;
+		}
+	}
+
+	CvCivilizationInfo& kCiv = *m_pkRandomUACivilizationInfo;
+	SkirmClearNonNativeRandomUAOverrides(kCiv);
+
+	if(m_eRandomGrantedUUClass != NO_UNITCLASS && m_eRandomGrantedUUType != NO_UNIT)
+	{
+		kCiv.setCivilizationUnitOverride(m_eRandomGrantedUUClass, m_eRandomGrantedUUType, true);
+	}
+
+	if(m_eRandomGrantedUBClass != NO_BUILDINGCLASS && m_eRandomGrantedUBType != NO_BUILDING)
+	{
+		kCiv.setCivilizationBuildingOverride(m_eRandomGrantedUBClass, m_eRandomGrantedUBType, true);
+	}
+}
+
 BuildingTypes CvPlayerTraits::GetEffectiveCivilizationBuilding(BuildingClassTypes eClass) const
 {
 	if(m_pPlayer == NULL || eClass == NO_BUILDINGCLASS)
@@ -4825,19 +4819,15 @@ void CvPlayerTraits::ApplyRandomUATrait()
 		return;
 	}
 
-	const CivilizationTypes ePlayerCiv = m_pPlayer->getCivilizationType();
-	CvCivilizationInfo* pkCivilizationInfo = GC.getCivilizationInfo(ePlayerCiv);
-	if(pkCivilizationInfo == NULL)
+	if(GC.getCivilizationInfo(m_pPlayer->getCivilizationType()) == NULL)
 	{
 		return;
 	}
-	CvCivilizationInfo& kCivilizationInfo = *pkCivilizationInfo;
 
-	// Restart/new-game safety: CvCivilizationInfo overrides persist for the process lifetime.
+	// Game start: roll everything fresh and rebuild the private civ table.
 	if(!m_bRandomUAStartStateProcessed && m_pPlayer->getNumCities() == 0)
 	{
-		SkirmClearTrackedRandomUAOverrides(ePlayerCiv);
-		SkirmClearNonNativeRandomUAOverrides(kCivilizationInfo);
+		DeleteRandomUACivilizationInfo();
 
 		m_eRandomGrantedTrait = NO_TRAIT;
 		m_eRandomGrantedUUClass = NO_UNITCLASS;
@@ -4963,17 +4953,7 @@ void CvPlayerTraits::ApplyRandomUATrait()
 		}
 	}
 
-	if(m_eRandomGrantedUUClass != NO_UNITCLASS && m_eRandomGrantedUUType != NO_UNIT)
-	{
-		kCivilizationInfo.setCivilizationUnitOverride(m_eRandomGrantedUUClass, m_eRandomGrantedUUType, true);
-		SkirmTrackRandomUAUnitOverride(ePlayerCiv, m_eRandomGrantedUUClass);
-	}
-
-	if(m_eRandomGrantedUBClass != NO_BUILDINGCLASS && m_eRandomGrantedUBType != NO_BUILDING)
-	{
-		kCivilizationInfo.setCivilizationBuildingOverride(m_eRandomGrantedUBClass, m_eRandomGrantedUBType, true);
-		SkirmTrackRandomUABuildingOverride(ePlayerCiv, m_eRandomGrantedUBClass);
-	}
+	RefreshRandomUACivilizationInfo();
 
 	if(m_pPlayer != NULL && m_pPlayer->GetPlayerTechs() != NULL)
 	{
@@ -7528,6 +7508,9 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 	}
 
 	m_bRandomUAStartStateProcessed = (m_pPlayer != NULL && m_pPlayer->getNumCities() > 0);
+
+	DeleteRandomUACivilizationInfo();
+	RefreshRandomUACivilizationInfo();
 #endif
 
 #if defined(SKIRM_TRAIT_BUILDING_CLASS_HAPPINESS) || defined(SKIRM_TRAIT_BUILDING_CLASS_PRODUCTION_MODIFIERS) || defined(SKIRM_TRAIT_BUILDING_CLASS_FAITH_PURCHASE) || defined(SKIRM_GERMANY) || defined(SKIRM_TRAIT_BUILDING_CONSTRUCTION_ALLOWED)

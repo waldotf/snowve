@@ -688,7 +688,7 @@ void CvPlayerTechs::Reset()
 	// Tweak tech priorities to recognize unique properties of this civ
 	if(!m_pPlayer->isMinorCiv() && !m_pPlayer->isBarbarian() && m_pPlayer->getCivilizationType() != NO_CIVILIZATION)
 	{
-		CvCivilizationInfo* pkInfo = GC.getCivilizationInfo(m_pPlayer->getCivilizationType());
+		CvCivilizationInfo* pkInfo = (&m_pPlayer->getCivilizationInfo());
 		if(pkInfo)
 		{
 			// Loop through all building classes
@@ -855,7 +855,7 @@ void CvPlayerTechs::RefreshCivTechUniqueCaches()
 		return;
 	}
 
-	CvCivilizationInfo* pkInfo = GC.getCivilizationInfo(m_pPlayer->getCivilizationType());
+	CvCivilizationInfo* pkInfo = (&m_pPlayer->getCivilizationInfo());
 	if(pkInfo == NULL)
 	{
 		return;

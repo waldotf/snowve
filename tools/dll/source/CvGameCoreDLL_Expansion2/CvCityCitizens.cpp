@@ -3182,8 +3182,8 @@ void CvCityCitizens::DoSpecialists()
 
 						// Now... actually create the GP!
 						const UnitClassTypes eUnitClass = (UnitClassTypes) pkSpecialistInfo->getGreatPeopleUnitClass();
-						const CivilizationTypes eCivilization = GetCity()->getCivilizationType();
-						CvCivilizationInfo* pCivilizationInfo = GC.getCivilizationInfo(eCivilization);
+						// Owner's own civ table (Random UA players have a private one).
+						CvCivilizationInfo* pCivilizationInfo = &GetCity()->getCivilizationInfo();
 						if(pCivilizationInfo != NULL)
 						{
 							UnitTypes eUnit = (UnitTypes) pCivilizationInfo->getCivilizationUnits(eUnitClass);
