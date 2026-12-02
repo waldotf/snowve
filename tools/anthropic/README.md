@@ -53,6 +53,8 @@ Faith purchases, city management and autopilot choice resolution. It asserts the
 `prompts_stats.lua` checks data-driven choices and autopilot production, benchmarks, wonder warnings,
 and fallback behaviour using a fake statistics table.
 
+`prompts_fixes.lua` checks fixes from the first in-game test (front without visible enemies, pantheon fit).
+
 `prompts_debug.lua` checks the test aids (self-check, debug log of orders, unlocking input).
 
 (`lua51_Win32.dll` from the Civ V folder must be next to `check-lua.exe`.) The mock only checks the prompt logic;

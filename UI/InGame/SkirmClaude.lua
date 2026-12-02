@@ -93,6 +93,7 @@ end
 local function Say( sText )
 	if ORD.Prefix then sText, ORD.Prefix = ORD.Prefix .. sText, nil; end
 	if ORD.Warm then sText, ORD.Warm = "Happy to help. " .. sText, nil; end
+	print( "SkirmClaude reply: " .. sText );
 	AddLine( "[COLOR_YIELD_FOOD]Claude:[ENDCOLOR] " .. sText );
 end
 
@@ -1563,10 +1564,59 @@ function TAC.Front( pFrom )
 		end
 		if pBest then return pBest, "the front near " .. city:GetName(); end
 	end
-	if pFrom then
-		local p, city = FrontPlot( pFrom );
-		if p then return p, "the front at " .. city:GetName(); end
+	local pAnchor = pFrom;
+	if not pAnchor then
+		local capital = Players[ g_iPlayer ]:GetCapitalCity();
+		pAnchor = capital and capital:Plot();
 	end
+	if pAnchor then
+		local p, sWhere = TAC.FrontLine( pAnchor );
+		if p then return p, sWhere; end
+		local pDeep, city = FrontPlot( pAnchor );
+		if pDeep then return pDeep, "the front at " .. city:GetName(); end
+	end
+end
+
+-- No enemies in sight: the front is a few tiles out from our city that faces the nearest enemy (a known enemy city,
+-- else an enemy's start position), on our or neutral land, closest to the enemy, hills and forest preferred.
+function TAC.FrontLine( pFrom )
+	local tTargets = {};
+	for _, city in ipairs( KnownEnemyCities() ) do table.insert( tTargets, { Plot = city:Plot(), Name = city:GetName() } ); end
+	for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local other = Players[ i ];
+		if other and other:IsAlive() and i ~= g_iPlayer and IsAtWarWith( i ) then
+			local ok, pStart = pcall( function() return other:GetStartingPlot(); end );
+			if ok and pStart then table.insert( tTargets, { Plot = pStart, Name = Txt( other:GetCivilizationShortDescriptionKey() ) } ); end
+		end
+	end
+	local target, iTarget = nil, math.huge;
+	for _, e in ipairs( tTargets ) do
+		local d = Dist( pFrom, e.Plot );
+		if d < iTarget then target, iTarget = e, d; end
+	end
+	if not target then return nil; end
+	local anchor, iAnchor = nil, math.huge;
+	for city in Players[ g_iPlayer ]:Cities() do
+		local d = Dist( city:Plot(), target.Plot );
+		if d < iAnchor then anchor, iAnchor = city, d; end
+	end
+	if not anchor then return nil; end
+	local pBest, iBest = nil, math.huge;
+	for _, p in ipairs( PlotsAround( anchor:Plot(), 4 ) ) do
+		local iOwner = p:GetOwner();
+		local bOurs = iOwner == -1 or iOwner == g_iPlayer or ( Players[ iOwner ] and Players[ iOwner ]:GetTeam() == g_iTeam );
+		local d = Dist( p, anchor:Plot() );
+		if bOurs and d >= 2 and not p:IsWater() and not p:IsMountain() and not p:IsCity()
+			and Dist( p, target.Plot ) < iAnchor then
+			local iScore = Dist( p, target.Plot ) * 10;
+			if p:IsHills() then iScore = iScore - 4; end
+			local iFeature = p:GetFeatureType();
+			if iFeature == GameInfoTypes.FEATURE_FOREST or iFeature == GameInfoTypes.FEATURE_JUNGLE then iScore = iScore - 3; end
+			if iScore < iBest then pBest, iBest = p, iScore; end
+		end
+	end
+	if not pBest then return nil; end
+	return pBest, "the front between " .. anchor:GetName() .. " and " .. target.Name;
 end
 
 function TAC.Parse( c, sAction )
@@ -2911,31 +2961,78 @@ function CHO.Beliefs( sSlot, tUsed )
 	return t;
 end
 
+-- How well a belief fits our land: tiles in or near our cities (radius 3) with its resources, with resources its
+-- improvement works, or with its feature / terrain. Nil when the belief doesn't depend on tiles at all.
+function CHO.BeliefFit( iBelief )
+	local sType = GameInfo.Beliefs[ iBelief ].Type;
+	local tRes, tImp, tFeat, tTerr, bTiles = {}, {}, {}, {}, false;
+	local function Rows( sTable, sKey, tInto )
+		if not GameInfo[ sTable ] then return; end
+		for row in GameInfo[ sTable ]{ BeliefType = sType } do
+			local id = GameInfoTypes[ row[ sKey ] ];
+			if id then tInto[ id ] = true; bTiles = true; end
+		end
+	end
+	Rows( "Belief_ResourceYieldChanges", "ResourceType", tRes );
+	Rows( "Belief_ResourceHappiness", "ResourceType", tRes );
+	Rows( "Belief_ImprovementYieldChanges", "ImprovementType", tImp );
+	Rows( "Belief_FeatureYieldChanges", "FeatureType", tFeat );
+	Rows( "Belief_TerrainYieldChanges", "TerrainType", tTerr );
+	if not bTiles then return nil; end
+	-- Resources an improvement belief pays for (marble and stone for quarries, ...)
+	if GameInfo.Improvement_ResourceTypes then
+		for iImp in pairs( tImp ) do
+			for row in GameInfo.Improvement_ResourceTypes{ ImprovementType = GameInfo.Improvements[ iImp ].Type } do
+				local id = GameInfoTypes[ row.ResourceType ];
+				if id then tRes[ id ] = true; end
+			end
+		end
+	end
+	local nRes, nArea, tSeen = 0, 0, {};
+	for city in Players[ g_iPlayer ]:Cities() do
+		for _, p in ipairs( PlotsAround( city:Plot(), 3 ) ) do
+			local k = p:GetX() .. "," .. p:GetY();
+			local iOwner = p:GetOwner();
+			if not tSeen[ k ] and ( iOwner == g_iPlayer or iOwner == -1 ) then
+				tSeen[ k ] = true;
+				if tRes[ p:GetResourceType() ] or tImp[ p:GetImprovementType() ] then nRes = nRes + 1; end
+				if tFeat[ p:GetFeatureType() ] or tTerr[ p:GetTerrainType() ] then nArea = nArea + 1; end
+			end
+		end
+	end
+	-- Feature and terrain tiles are common: three of them count like one resource
+	return nRes + math.floor( nArea / 3 ), nRes;
+end
+
+-- Smart pick: beliefs that pay off on our tiles (at least 2 fitting tiles) first, the best fit winning; otherwise the
+-- most picked belief from real games that doesn't need tiles we don't have.
 function CHO.SmartBelief( sSlot, tOptions )
 	local t = tOptions or CHO.Beliefs( sSlot );
 	local data = STA.Data();
 	local tRanked = data and data.Beliefs and data.Beliefs[ sSlot ];
-	for _, entry in ipairs( tRanked or CHO.PREFER[ sSlot ] or {} ) do
+	local tOrder, tRank = {}, {};
+	for i, entry in ipairs( tRanked or CHO.PREFER[ sSlot ] or {} ) do
 		local sName = tRanked and entry.Name or entry;
-		for _, o in ipairs( t ) do
-			if o.Name == sName then
-				local bResource = Has( " god of agriculture goddess of the fields sun god religious idols mystic rituals earth mother tears of the gods goddess of festivals ", string.lower( sName ) );
-				if not bResource then return o; end
-				local tResources, n = {}, 0;
-				for row in GameInfo.Belief_ResourceYieldChanges{ BeliefType = GameInfo.Beliefs[ o.ID ].Type } do
-					local iResource = GameInfoTypes[ row.ResourceType ];
-					if iResource then tResources[ iResource ] = true; end
-				end
-				for i = 0, Map.GetNumPlots() - 1 do
-					local p = Map.GetPlotByIndex( i );
-					if p:GetOwner() == g_iPlayer and tResources[ p:GetResourceType() ] then
-						n = n + 1;
-						if n == 2 then return o; end
-					end
-				end
-			end
+		tRank[ sName ] = i;
+		table.insert( tOrder, sName );
+	end
+	local oFit, iFit, iFitRank;
+	local tFit = {};
+	for _, o in ipairs( t ) do
+		local iScore = CHO.BeliefFit( o.ID );
+		tFit[ o.ID ] = iScore;
+		local iRank = tRank[ o.Name ] or 999;
+		if iScore and iScore >= 2 and ( not iFit or iScore > iFit or ( iScore == iFit and iRank < iFitRank ) ) then
+			oFit, iFit, iFitRank = o, iScore, iRank;
 		end
 	end
+	if oFit then return oFit; end
+	for _, sName in ipairs( tOrder ) do
+		for _, o in ipairs( t ) do
+			if o.Name == sName and tFit[ o.ID ] == nil then return o; end
+		end
+	end
+	for _, o in ipairs( t ) do if tFit[ o.ID ] == nil then return o; end end
 	return t[ 1 ];
 end
 
@@ -5409,6 +5506,7 @@ local function OnPrompt( sRaw )
 	table.insert( g_tHistory, sRaw );
 	g_iHistory = #g_tHistory + 1;
 	AddLine( "[COLOR_GREY]> " .. string.gsub( sRaw, "%[", "(" ) .. "[ENDCOLOR]", true );
+	print( "SkirmClaude prompt: " .. sRaw );
 	if DBG.Command( sRaw ) then Controls.Prompt:TakeFocus(); return; end
 	ORD.Count( sRaw );
 	if W == nil then BuildWordLists(); end
@@ -5559,6 +5657,13 @@ function DBG.Command( sRaw )
 end
 
 ContextPtr:SetUpdate( function()
+	if DBG.CheckFrames then
+		DBG.CheckFrames = DBG.CheckFrames - 1;
+		if DBG.CheckFrames <= 0 then
+			DBG.CheckFrames, DBG.Checked = nil, true;
+			if g_bActive then pcall( DBG.SelfCheck, false ); end
+		end
+	end
 	if ORD.MoveDirty and g_bActive and not Game.IsProcessingMessages() then
 		ORD.MoveFrames = ( ORD.MoveFrames or 0 ) + 1;
 		if ORD.MoveFrames >= 30 then
@@ -5755,12 +5860,10 @@ local function Init()
 		g_bGreeted = true;
 		Say( "Hello! I'm Claude, and I'll be running " .. Txt( pPlayer:GetCivilizationShortDescriptionKey() ) .. " for you. Everything goes through me: just tell me what to do. Say \"help\" for examples." );
 	end
-	if not DBG.Checked then
-		DBG.Checked = true;
-		pcall( DBG.SelfCheck, false );
-	end
 	Controls.Prompt:TakeFocus();
 end
 
 Events.LoadScreenClose.Add( Init );
+-- The self-check waits until the other screens have loaded (they load after this context starts)
+Events.LoadScreenClose.Add( function() if not DBG.Checked then DBG.CheckFrames = 30; end end );
 Init();
