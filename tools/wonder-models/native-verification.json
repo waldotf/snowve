@@ -1,0 +1,50 @@
+{
+  "in_game_visual_test": "pending",
+  "checks": [
+    {
+      "building": "BUILDING_NINE_GARRISONS",
+      "sha256": "21cd1a906de360fc059c2dd40c3018f3ebebe74ed786e6c1e84b309f82b5d4a5",
+      "reference_checks": "passed",
+      "native_round_trip": "passed_without_gsd",
+      "construction_triangles": 1568,
+      "constructed_triangles": 5272,
+      "tree_cut_triangles": 2
+    },
+    {
+      "building": "BUILDING_ALTHING",
+      "sha256": "26ca2d7a4fd83fa7720d736585c5ede4521b665e6e0c824a24d530d33e4862d9",
+      "reference_checks": "passed",
+      "native_round_trip": "passed_without_gsd",
+      "construction_triangles": 2100,
+      "constructed_triangles": 3008,
+      "tree_cut_triangles": 2
+    },
+    {
+      "building": "BUILDING_LAKE_WONDER",
+      "sha256": "f4f927836b142f4a8b8413fd18401657b9d6507b4df3bc30338a88516ed6e11f",
+      "reference_checks": "passed",
+      "native_round_trip": "passed_without_gsd",
+      "construction_triangles": 1072,
+      "constructed_triangles": 1824,
+      "tree_cut_triangles": 2
+    },
+    {
+      "building": "BUILDING_TINTAGEL",
+      "sha256": "0e9082ada491fefbd400de8786d1a6768300b4e4d2f4cebebe1c6f174d414169",
+      "reference_checks": "passed",
+      "native_round_trip": "passed_without_gsd",
+      "construction_triangles": 1276,
+      "constructed_triangles": 3872,
+      "tree_cut_triangles": 2
+    },
+    {
+      "building": "BUILDING_APPIAN",
+      "sha256": "53b3a47df883894539703e20ced2a965b6801cbabcdd3bbba000ac713f5c1357",
+      "reference_checks": "passed",
+      "native_round_trip": "passed_without_gsd",
+      "construction_triangles": 2944,
+      "constructed_triangles": 6348,
+      "tree_cut_triangles": 2
+    }
+  ]
+}
