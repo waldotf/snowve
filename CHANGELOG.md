@@ -4,7 +4,7 @@
 
 ### Social policies
 
-- Liberty – Meritocracy: +15% Gold income from City Connections (was +1 Gold from Monuments) and -5% Unhappiness from Citizens in non-occupied cities, as in Snowve.
+- Liberty – Meritocracy: also -5% Unhappiness from Citizens in non-occupied cities (as in Snowve).
 - Expansion:
   - Craft Guilds: +1 Culture and +1 Happiness in every city (was +1 Happiness and +1 Culture from Workshops, Windmills and Factories).
   - Fortified Cities: new: cities +33% Combat Strength. +1 Food and +2 Production in all cities and +1 Production from defensive buildings as before.
