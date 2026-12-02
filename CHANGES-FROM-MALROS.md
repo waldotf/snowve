@@ -50,7 +50,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 ## Social policies
 
 - **Tradition**: finisher +25% Growth in every city. Legalism +1 Population in your 2nd and 3rd city.
-- **Liberty**: Meritocracy +15% Gold income from City Connections (instead of +1 Gold from Monuments) and -5% Unhappiness from Citizens in non-occupied cities. Finisher +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.
+- **Liberty**: Meritocracy -5% Unhappiness from Citizens in non-occupied cities. Finisher +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.
 - **Honor**: Professional Army: newly trained and purchased land units earn 50% more Great General points from combat. Finisher +50% Production towards Armories.
 - **Piety**: opener +1 Culture and +1 Faith in the Capital, no Production. Mandate of Heaven +1 Food from Shrines, +2 Food from Temples. Religious Tolerance +1 Production and Gold from Shrines, +1 Production, +1 Faith and +2 Happiness from Temples, no Faith from Settlers. Reformation +1 of all yields from the Grand Temple.
 - **Commerce**: finisher +2 Gold and +2 Science from Markets, +5 Gold and +5 Science from Banks and Stock Exchanges, no Gold-to-Science conversion. Workers bought with Gold cost 70% less. Mercantilism does not speed up Great Merchants.

@@ -191708,7 +191708,7 @@
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier> 
 			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier> 
 			<BuildingPurchaseCostModifier>0</BuildingPurchaseCostModifier> 
-			<CityConnectionTradeRouteGoldModifier>15</CityConnectionTradeRouteGoldModifier> 
+			<CityConnectionTradeRouteGoldModifier>0</CityConnectionTradeRouteGoldModifier> 
 			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
 			<FaithCostModifier>0</FaithCostModifier> 
 			<CulturalPlunderMultiplier>0</CulturalPlunderMultiplier> 
@@ -209551,6 +209551,12 @@
 	<Policy_BuildingClassYieldChanges>
 		<Delete />
 
+		<Row> 
+			<PolicyType>POLICY_MERITOCRACY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
 		<Row>
 			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
