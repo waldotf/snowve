@@ -44,6 +44,7 @@
 ### Civilizations
 
 - **Sim City** – Simming to Space: +1 Science per building in the city, wonders no longer count (was per building and wonder).
+- **Wallachia** – House of Dracul: also, killing an enemy unit in or next to team territory gives Culture equal to its Combat Strength. Fortified Church: +1 Faith.
 
 ### Interface
 

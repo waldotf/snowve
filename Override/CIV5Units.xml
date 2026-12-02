@@ -143248,6 +143248,7 @@
 			<Yield>1</Yield> 
 		</Row>
 	  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><YieldType>YIELD_PRODUCTION</YieldType><Yield>1</Yield></Row>
+	  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><YieldType>YIELD_FAITH</YieldType><Yield>1</Yield></Row>
 	<Row><ImprovementType>IMPROVEMENT_BUGANDA_LAKE</ImprovementType><YieldType>YIELD_FOOD</YieldType><Yield>2</Yield></Row>
 	<Row><ImprovementType>IMPROVEMENT_BUGANDA_LAKE</ImprovementType><YieldType>YIELD_GOLD</YieldType><Yield>1</Yield></Row>
 </Improvement_Yields>

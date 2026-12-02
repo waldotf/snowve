@@ -46,6 +46,21 @@ inline int ChurchCombatPenalty(const CvUnit* unit)
     }
     return 0;
 }
+// House of Dracul: Culture (percent of the killed unit's strength) for kills on or next to team territory.
+inline int WallachiaKillCulture(PlayerTypes owner, int x, int y)
+{
+    if (!Trait(owner, "TRAIT_WALLACHIA")) return 0;
+    const TeamTypes team = GET_PLAYER(owner).getTeam();
+    const CvPlot* plot = GC.getMap().plot(x, y);
+    if (!plot) return 0;
+    if (plot->getTeam() == team) return 100;
+    for (int direction = 0; direction < NUM_DIRECTION_TYPES; ++direction)
+    {
+        const CvPlot* adjacent = plotDirection(x, y, (DirectionTypes)direction);
+        if (adjacent && adjacent->getTeam() == team) return 100;
+    }
+    return 0;
+}
 inline bool RiverGuardianKeepsMovement(const CvUnit* unit)
 {
     return Promo(unit, "PROMOTION_ATLANTIS_RIVER_GUARDIAN");
