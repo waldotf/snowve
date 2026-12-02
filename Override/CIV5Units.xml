@@ -200540,7 +200540,7 @@
 			<PlotGoldCostMod>0</PlotGoldCostMod> 
 			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
 			<PlotCultureExponentModifier>0</PlotCultureExponentModifier> 
-			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount> 
+			<NumCitiesPolicyCostDiscount>-20</NumCitiesPolicyCostDiscount> 
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier> 
 			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier> 
 			<BuildingPurchaseCostModifier>0</BuildingPurchaseCostModifier> 

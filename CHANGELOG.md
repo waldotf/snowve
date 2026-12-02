@@ -5,7 +5,7 @@
 ### Social policies
 
 - Expansion:
-  - Craft Guilds: +1 Culture and +1 Happiness in every city (was +1 Happiness and +1 Culture from Workshops, Windmills and Factories).
+  - Craft Guilds: +1 Culture and +1 Happiness in every city, and each city raises the Culture cost of policies 20% less (stacks with Representation). Was +1 Happiness and +1 Culture from Workshops, Windmills and Factories.
   - Fortified Cities: new: cities +33% Combat Strength. +1 Food and +2 Production in all cities and +1 Production from defensive buildings as before.
   - Fertile Rivers: new: land units +15% Combat Strength when defending. +1 Food from river tiles as before.
   - Finisher: a Governor's Mansion in every city. +1 Production, Food, Gold and Culture from Governor's Mansions (was +3). Allows the purchase of Great Engineers with Faith from the Renaissance Era (was Great Admirals).

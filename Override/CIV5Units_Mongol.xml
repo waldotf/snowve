@@ -101504,7 +101504,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Craft Guilds[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [ICON_HAPPINESS_1] Happiness in every city.
+				[COLOR_POSITIVE_TEXT]Craft Guilds[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [ICON_HAPPINESS_1] Happiness in every city.[NEWLINE][ICON_MINUS] Each city you found increases the [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] cost of policies by 20% less than normal.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL_TEXT"> 
