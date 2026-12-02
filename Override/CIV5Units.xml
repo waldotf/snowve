@@ -25664,6 +25664,12 @@
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_PROTECC</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
 	</Belief_BuildingClassYieldChanges>
 	
 	

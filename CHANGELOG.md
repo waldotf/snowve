@@ -33,6 +33,7 @@
 - Yeshivas cost 150 Faith (was 200).
 - Jesuit Education: Libraries, Universities, Observatories, Public Schools and Research Labs also give +1 Science.
 - Liturgical Drama: +1 Production, +2 Science, +1 Gold and +1 Happiness from Amphitheaters, +3 Science and +2 Gold from Opera Houses (was +1 Production, +2 Science and +2 Gold from Amphitheaters, +1 Happiness, +3 Science and +1 Gold from Opera Houses).
+- Defender's Fervor: +2 Production from Castles again.
 
 ### Interface
 
