@@ -191678,7 +191678,7 @@
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier> 
 			<ExtraHappiness>0</ExtraHappiness> 
 			<ExtraHappinessPerCity>0</ExtraHappinessPerCity> 
-			<UnhappinessMod>0</UnhappinessMod> 
+			<UnhappinessMod>-5</UnhappinessMod> 
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
 			<OccupiedPopulationUnhappinessMod>0</OccupiedPopulationUnhappinessMod> 
 			<CapitalUnhappinessMod>0</CapitalUnhappinessMod> 
@@ -191708,7 +191708,7 @@
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier> 
 			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier> 
 			<BuildingPurchaseCostModifier>0</BuildingPurchaseCostModifier> 
-			<CityConnectionTradeRouteGoldModifier>0</CityConnectionTradeRouteGoldModifier> 
+			<CityConnectionTradeRouteGoldModifier>15</CityConnectionTradeRouteGoldModifier> 
 			<TradeMissionGoldModifier>0</TradeMissionGoldModifier> 
 			<FaithCostModifier>0</FaithCostModifier> 
 			<CulturalPlunderMultiplier>0</CulturalPlunderMultiplier> 
@@ -209551,12 +209551,6 @@
 	<Policy_BuildingClassYieldChanges>
 		<Delete />
 
-		<Row> 
-			<PolicyType>POLICY_MERITOCRACY</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
 		<Row>
 			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
