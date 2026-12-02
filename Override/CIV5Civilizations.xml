@@ -1003,11 +1003,6 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
-			<BuildingClassType>BUILDINGCLASS_GROCER</BuildingClassType> 
-			<BuildingType>BUILDING_CALIFORNIA_GROCER</BuildingType> 
-		</Row>
-		<Row> 
-			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType> 
 			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType> 
 		</Row>

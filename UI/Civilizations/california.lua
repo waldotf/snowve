@@ -92,6 +92,8 @@ function CaliforniaSiliconYieldsBuilt(playerID, cityID, buildingID)
 end
 
 if bIsActive then
+    -- +2 Production from the luxury buildings (Policy_BuildingClassYieldChanges)
+    GiveDummyPolicy(iCiv, GameInfoTypes["POLICY_DUMMY_CALI"])
     GameEvents.TeamSetHasTech.Add(CaliforniaSiliconYieldsTech)
     GameEvents.CityConstructed.Add(CaliforniaSiliconYieldsBuilt)
     GameEvents.SetPopulation.Add(CaliforniaGrowth)
