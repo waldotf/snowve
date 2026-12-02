@@ -146958,7 +146958,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_CIV_SIMCITY_ADJECTIVE"><Text>Sim</Text></Replace>
   <Replace Tag="TXT_KEY_LEADER_SIMCITY_CIRRIA"><Text>Rowboat</Text></Replace>
   <Replace Tag="TXT_KEY_TRAIT_SIMCITY_SHORT"><Text>Simming to Space</Text></Replace>
-  <Replace Tag="TXT_KEY_TRAIT_SIMCITY"><Text>While not at war with any civilization or city-state, +100% [ICON_FOOD] Food and +100% [ICON_PRODUCTION] Production in all cities. +1 [ICON_RESEARCH] Science in each city for every building and wonder in it.</Text></Replace>
+  <Replace Tag="TXT_KEY_TRAIT_SIMCITY"><Text>While not at war with any civilization or city-state, +100% [ICON_FOOD] Food and +100% [ICON_PRODUCTION] Production in all cities. +1 [ICON_RESEARCH] Science in each city for every building in it.</Text></Replace>
   <Replace Tag="TXT_KEY_PRODMOD_SIMCITY_PEACE"><Text>[NEWLINE][ICON_BULLET]Simming to Space (peace): {1_Num}%</Text></Replace>
   <Replace Tag="TXT_KEY_PRODMOD_SIMCITY_ROCKET"><Text>[NEWLINE][ICON_BULLET]Rocket Scientists: {1_Num}%</Text></Replace>
   <Replace Tag="TXT_KEY_UNIT_SIMCITY_CITY_FOUNDER"><Text>City Founder</Text></Replace>
