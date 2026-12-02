@@ -1092,11 +1092,11 @@ local function SmartHoldPosition( pCenter, iRadius, bCivilians, tSkip )
 			and not ( tSkip and tSkip[ u:GetID() ] ) then
 			local p = u:GetPlot();
 			SelectUnit( u );
-			if u:IsCombatUnit() and u:GetCurrHitPoints() < u:GetMaxHitPoints() / 2 and u:CanStartMission( GameInfoTypes.MISSION_HEAL, -1, -1, p, false ) then
+			if u:IsCombatUnit() and u:GetCurrHitPoints() < u:GetMaxHitPoints() / 2 and u:CanStartMission( GameInfoTypes.MISSION_HEAL, -1, -1, p, 0 ) then
 				PushMission( GameInfoTypes.MISSION_HEAL ); nH = nH + 1;
-			elseif u:IsCombatUnit() and u:CanStartMission( GameInfoTypes.MISSION_FORTIFY, -1, -1, p, false ) then
+			elseif u:IsCombatUnit() and u:CanStartMission( GameInfoTypes.MISSION_FORTIFY, -1, -1, p, 0 ) then
 				PushMission( GameInfoTypes.MISSION_FORTIFY ); nF = nF + 1;
-			elseif u:CanStartMission( GameInfoTypes.MISSION_SLEEP, -1, -1, p, false ) then
+			elseif u:CanStartMission( GameInfoTypes.MISSION_SLEEP, -1, -1, p, 0 ) then
 				PushMission( GameInfoTypes.MISSION_SLEEP ); nS = nS + 1;
 			else
 				PushMission( GameInfoTypes.MISSION_SKIP ); nS = nS + 1;
@@ -1335,7 +1335,7 @@ local function SmartImproveTile( u, tTaken )
 			if p:IsHills() and GameInfoTypes.BUILD_MINE then table.insert( tTry, GameInfoTypes.BUILD_MINE ); end
 			if GameInfoTypes.BUILD_FARM then table.insert( tTry, GameInfoTypes.BUILD_FARM ); end
 			for _, iB in ipairs( tTry ) do
-				if u:CanBuild( p, iB, false, true ) then
+				if u:CanBuild( p, iB, 0, 1 ) then
 					local iScore = -Dist( pFrom, p ) + ( ( iRes and iRes >= 0 ) and 5 or 0 ) + ( p:IsBeingWorked() and 3 or 0 );
 					if iBest == nil or iScore > iBest then pBest, iBuildBest, iBest = p, iB, iScore; end
 					break;
@@ -1802,7 +1802,7 @@ function TAC.Execute( tAssign, sThen, bQueued )
 		if bMove then Game.SelectionListMove( p, false, bQueued or false, false ); end
 		if sThen == "FORTIFY" then
 			local bFortify = bFollow and u:IsEverFortifyable()
-				or ( not bFollow and u:CanStartMission( GameInfoTypes.MISSION_FORTIFY, -1, -1, p, false ) );
+				or ( not bFollow and u:CanStartMission( GameInfoTypes.MISSION_FORTIFY, -1, -1, p, 0 ) );
 			PushMission( bFortify and GameInfoTypes.MISSION_FORTIFY or GameInfoTypes.MISSION_SLEEP, -1, -1, bFollow );
 		elseif sThen == "HEAL" and u:IsHurt() then
 			PushMission( GameInfoTypes.MISSION_HEAL, -1, -1, bFollow );
@@ -2140,9 +2140,9 @@ local function UnitMission( c, sAction )
 	end
 	local function CanDo( u )
 		if iMission == nil then return false; end
-		if u:CanStartMission( iMission, -1, -1, u:GetPlot(), false ) then return true; end
+		if u:CanStartMission( iMission, -1, -1, u:GetPlot(), 0 ) then return true; end
 		-- Units that cannot fortify sleep instead
-		return sAction == "FORTIFY" and u:CanStartMission( GameInfoTypes.MISSION_SLEEP, -1, -1, u:GetPlot(), false );
+		return sAction == "FORTIFY" and u:CanStartMission( GameInfoTypes.MISSION_SLEEP, -1, -1, u:GetPlot(), 0 );
 	end
 	local tUnits = FilterByPlace( OwnUnits( d, CanDo ), d );
 	if #tUnits == 0 then
@@ -2165,7 +2165,7 @@ local function UnitMission( c, sAction )
 	local tDo = d.All and tUnits or { tUnits[ 1 ] };
 	for _, u in ipairs( tDo ) do
 		SelectUnit( u );
-		if u:CanStartMission( iMission, -1, -1, u:GetPlot(), false ) then
+		if u:CanStartMission( iMission, -1, -1, u:GetPlot(), 0 ) then
 			PushMission( iMission, -1, -1, c.Queued );
 		else
 			PushMission( GameInfoTypes.MISSION_SLEEP, -1, -1, c.Queued );
@@ -2311,7 +2311,7 @@ local function WorkerBuild( c, tBuild, pBuilder, sBuilder )
 	SortUnits( tWorkers, d, nil );
 	local pPlot = nil;
 	local u = tWorkers[ 1 ];
-	local function CanBuildAt( p ) return ( tBuild.Route or p:GetOwner() == g_iPlayer ) and u:CanBuild( p, iBuild, false, true ); end
+	local function CanBuildAt( p ) return ( tBuild.Route or p:GetOwner() == g_iPlayer ) and u:CanBuild( p, iBuild, 0, 1 ); end
 	if d.Coord or d.Terrain or d.Resource or d.Direction ~= nil or #d.Cities > 0 or d.Capital then
 		pPlot = ResolvePlace( d, u:GetPlot(), CanBuildAt );
 		if pPlot == nil then
@@ -2326,11 +2326,11 @@ local function WorkerBuild( c, tBuild, pBuilder, sBuilder )
 		SortUnits( tWorkers, d, pPlot );
 		if not d.Named then
 			for _, w in ipairs( tWorkers ) do
-				if ( tBuild.Route or pPlot:GetOwner() == g_iPlayer ) and w:CanBuild( pPlot, iBuild, false, true ) then u = w; break; end
+				if ( tBuild.Route or pPlot:GetOwner() == g_iPlayer ) and w:CanBuild( pPlot, iBuild, 0, 1 ) then u = w; break; end
 			end
 		end
 	else
-		if u:CanBuild( u:GetPlot(), iBuild, false, true ) then
+		if u:CanBuild( u:GetPlot(), iBuild, 0, 1 ) then
 			pPlot = u:GetPlot();
 			if not d.Here then table.insert( tGuesses, "you didn't say where, so I used the tile it stands on" ); end
 		else
@@ -2437,7 +2437,7 @@ end
 
 function STA.Workers( p )
 	local n = 0;
-	for u in p:Units() do if u:GetUnitAIType() == UnitAITypes.UNITAI_WORKER then n = n + 1; end end
+	for u in p:Units() do if CHO.IsUnit( GameInfo.Units[ u:GetUnitType() ], "UNIT_WORKER" ) then n = n + 1; end end
 	return n;
 end
 
@@ -2814,7 +2814,7 @@ end
 
 function A.UPGRADE( c )
 	local d = Describe( c.Text, c.Cities );
-	local tUnits = OwnUnits( d, function( u ) return u:CanUpgradeRightNow( false ); end );
+	local tUnits = OwnUnits( d, function( u ) return u:CanUpgradeRightNow( 0 ); end );
 	if #tUnits == 0 then return Fail( "no unit " .. ( d.Named and "like that " or "" ) .. "can be upgraded right now. Upgrades need Gold and our territory." ); end
 	tUnits = FilterByPlace( tUnits, d );
 	local tDo = d.All and tUnits or { tUnits[ 1 ] };
@@ -3083,7 +3083,7 @@ end
 
 function CHO.Receive( sKind, info )
 	if ( sKind == "pantheon" or sKind == "greatperson" or sKind == "faithperson" or sKind == "goody" )
-		and info.Data1 ~= nil and info.Data1 ~= g_iPlayer then return; end
+		and info.Data1 ~= nil and info.Data1 >= 0 and info.Data1 ~= g_iPlayer then return; end
 	local q = { Info = info };
 	if sKind == "goody" then
 		local u = Players[ g_iPlayer ]:GetUnitByID( info.Data2 );
@@ -3313,8 +3313,12 @@ end
 function CHO.OpenBlockingChoice( p, iBlock )
 	local sKind = CHO.BlockKind( iBlock );
 	if not sKind or CHO.Pending[ sKind ] then return false; end
+	-- Once per turn and blocker: if the screen didn't turn into a question, don't keep reopening it
+	local iTurn = Game.GetGameTurn();
+	if not CHO.Opened or CHO.Opened.Turn ~= iTurn then CHO.Opened = { Turn = iTurn }; end
+	if CHO.Opened[ iBlock ] then return false; end
 	local iIndex = p:GetEndTurnBlockingNotificationIndex();
-	if iIndex and iIndex >= 0 then UI.ActivateNotification( iIndex ); return true; end
+	if iIndex and iIndex >= 0 then CHO.Opened[ iBlock ] = true; UI.ActivateNotification( iIndex ); return true; end
 	return false;
 end
 
@@ -3525,7 +3529,7 @@ function A.ABILITY( c )
 		if CHO.IsUnit( GameInfo.Units[ u:GetUnitType() ], sBuilder ) then
 			if g_bSmart then return CHO.PersonBuild( c, sBuild, u ); end
 			local tBuild = FindWords( Normalize( sBuild ), W.BuildSorted );
-			if tBuild[ 1 ] and u:CanBuild( u:GetPlot(), tBuild[ 1 ].Entry.Build, false, false ) then
+			if tBuild[ 1 ] and u:CanBuild( u:GetPlot(), tBuild[ 1 ].Entry.Build, 0, 0 ) then
 				table.insert( tNames, "build a " .. sBuild );
 			end
 		end
@@ -4732,7 +4736,7 @@ function ORD.Check( kind, unit )
 					fire = city:IsHasBuilding( o.iItem );
 				else
 					local count = ORD.UnitCount( p, o.iItem );
-					fire = o.iReady or ( o.iCount and count > o.iCount and city:GetProductionUnit() ~= o.iItem );
+					fire = o.iReady or ( not ORD.TrainedHook and o.iCount and count > o.iCount and city:GetProductionUnit() ~= o.iItem );
 					local baseline = city:GetProductionUnit() == o.iItem and count or nil;
 					if baseline ~= o.iCount then o.iCount, changed = baseline, true; end
 				end
@@ -4808,6 +4812,8 @@ function ORD.Run( task )
 end
 
 function ORD.Drain()
+	local p = g_bActive and Players[ g_iPlayer ];
+	if not p or not p:IsTurnActive() or ( PreGame.IsMultiplayerGame() and Network.HasSentNetTurnComplete() ) then return; end
 	while g_bActive and #ORD.Queue > 0 and not g_tBattle and not TAC.PendingAttack and not Game.IsProcessingMessages() and not ORD.Current do
 		ORD.Run( table.remove( ORD.Queue, 1 ) );
 	end
@@ -4820,7 +4826,7 @@ function ORD.UnitCreated( player, id )
 	ORD.Created[ id ] = true;
 	local plot = unit:GetPlot();
 	local city = plot and plot:GetPlotCity();
-	if city and city:GetOwner() == g_iPlayer then
+	if city and city:GetOwner() == g_iPlayer and not ORD.TrainedHook then
 		for _, o in ipairs( ORD.List ) do
 			if o.sTrigger == "after" and o.iKind == OrderTypes.ORDER_TRAIN and o.iCity == city:GetID() and o.iItem == unit:GetUnitType() then
 				o.iReady = 1;
@@ -4912,6 +4918,7 @@ function STA.AutoProduction( p, tOut )
 		end
 	end
 	local bMilitary = might and data.FirstKill and iTurn >= data.FirstKill - 15 and p:GetMilitaryMight() < might;
+	local tDone = {};
 	for city in p:Cities() do
 		if data.FirstKill and iTurn >= data.FirstKill - 10 and STA.EnemyNear( city, enemies, 4 ) then
 			STA.BuyMilitary( p, city, iTurn, tOut );
@@ -4940,12 +4947,13 @@ function STA.AutoProduction( p, tOut )
 			if order then
 				name = name or Txt( GameInfo.Units[ id ].Description );
 				Game.CityPushOrder( city, order, id, false, false, true );
+				tDone[ city:GetID() ] = true;
 				local warning = order == OrderTypes.ORDER_CONSTRUCT and STA.WonderWarning( name, city:GetBuildingProductionTurnsLeft( id ) ) or "";
 				table.insert( tOut, city:GetName() .. " builds " .. name .. warning .. ( reason and " (" .. reason .. ")" or "" ) );
 			end
 		end
 	end
-	return true;
+	return tDone;
 end
 
 local function AutoEmpire()
@@ -4995,9 +5003,9 @@ local function AutoEmpire()
 			end
 		end
 	end
-	if STA.AutoProduction( pPlayer, tOut ) then return tOut; end
+	local tDone = STA.AutoProduction( pPlayer, tOut ) or {};
 	for city in pPlayer:Cities() do
-		if not city:IsProduction() then
+		if not city:IsProduction() and not tDone[ city:GetID() ] then
 			local iOrder, iID, sName = SmartItem( city, CheapestItem );
 			if iOrder then
 				Game.CityPushOrder( city, iOrder, iID, false, false, true );
@@ -5551,6 +5559,15 @@ function DBG.Command( sRaw )
 end
 
 ContextPtr:SetUpdate( function()
+	if ORD.MoveDirty and g_bActive and not Game.IsProcessingMessages() then
+		ORD.MoveFrames = ( ORD.MoveFrames or 0 ) + 1;
+		if ORD.MoveFrames >= 30 then
+			ORD.MoveDirty, ORD.MoveFrames = nil, 0;
+			ORD.Check( "enemynear" );
+			ORD.Drain();
+		end
+	end
+	if #ORD.Queue > 0 and g_bActive then ORD.Drain(); end
 	if g_bActive and #CHO.Notifications > 0 and not Game.IsProcessingMessages() then
 		local t = table.remove( CHO.Notifications, 1 );
 		CHO.Prune();
@@ -5646,7 +5663,7 @@ function ORD.EnemyMoved( player )
 	if not g_bActive or player == g_iPlayer then return; end
 	for _, order in ipairs( ORD.List ) do
 		if order.sTrigger == "enemynear" or ( order.tUntil and order.tUntil.Safe ) then
-			ORD.Check( "enemynear" );
+			ORD.MoveDirty = true;
 			return;
 		end
 	end
@@ -5655,6 +5672,21 @@ end
 Events.SerialEventUnitMove.Add( ORD.EnemyMoved );
 if GameEvents then
 	GameEvents.UnitSetXY.Add( ORD.EnemyMoved );
+	if GameEvents.CityTrained then
+		-- "after <city> trains X" only counts units the city finished itself, not bought ones
+		ORD.TrainedHook = true;
+		GameEvents.CityTrained.Add( function( player, cityID, unitID, bGold, bFaith )
+			if not g_bActive or player ~= g_iPlayer or bGold or bFaith then return; end
+			local unit = Players[ player ]:GetUnitByID( unitID );
+			if not unit then return; end
+			for _, o in ipairs( ORD.List ) do
+				if o.sTrigger == "after" and o.iKind == OrderTypes.ORDER_TRAIN and o.iCity == cityID and o.iItem == unit:GetUnitType() then
+					o.iReady = 1;
+					ORD.Save();
+				end
+			end
+		end );
+	end
 	GameEvents.TeamTechResearched.Add( function( team, tech )
 		if g_bActive and team == g_iTeam and tech == GameInfoTypes.TECH_COMBUSTION then ORD.CheckTech = true; end
 	end );

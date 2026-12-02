@@ -212,18 +212,24 @@ local function MakeUnit( iOwner, sType, x, y, t )
 	function u:IsReadyToMove() return self.moves > 0; end
 	function u:IsInvisible() return false; end
 	function u:IsPromotionReady() return self.promo == true; end
-	function u:CanUpgradeRightNow() return false; end
+	function u:CanUpgradeRightNow( iOnly ) assert( iOnly == nil or type( iOnly ) == "number", "CanUpgradeRightNow flag must be a number" ); return false; end
 	function u:GetUnitCombatType() return self.ranged and 1 or 0; end
 	function u:GetBaseCombatStrength() return self.combat; end
 	function u:GetBaseRangedCombatStrength() return self.rangedCombat; end
 	function u:CanStartMission( iMission, iData1, iData2, plot, iVisible )
+		assert( iVisible == nil or type( iVisible ) == "number", "CanStartMission flag must be a number" );
 		if GameInfoActions[ iMission ] and GameInfoActions[ iMission ].SubType == ActionSubTypes.ACTIONSUBTYPE_MISSION then
 			assert( type( iVisible ) == "number", "CanStartMission expects an integer visibility flag" );
 		end
 		return iMission ~= GameInfoTypes.MISSION_FORTIFY or self.combat > 0;
 	end
 	function u:CanFound( p ) return self.found and Map.PlotDistance( p:GetX(), p:GetY(), 5, 5 ) >= 3; end
-	function u:CanBuild( p, iBuild ) return self.work and ( iBuild ~= GameInfoTypes.BUILD_MINE or p.hills ); end
+	function u:CanBuild( p, iBuild, iVisible, iGold )
+		-- The DLL reads both flags with luaL_optint: booleans raise an error in the game
+		assert( iVisible == nil or type( iVisible ) == "number", "CanBuild flags must be numbers" );
+		assert( iGold == nil or type( iGold ) == "number", "CanBuild flags must be numbers" );
+		return self.work and ( iBuild ~= GameInfoTypes.BUILD_MINE or p.hills );
+	end
 	function u:CanRangeStrikeAt( x, y ) return self.ranged and Map.PlotDistance( self.x, self.y, x, y ) <= 2; end
 	function u:GetRangeCombatDamage() return 30; end
 	function u:GetMaxAttackStrength() return self.combat * 100; end

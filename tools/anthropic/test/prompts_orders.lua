@@ -100,12 +100,13 @@ Run( "list orders", "No standing orders" );
 
 Run( "if an enemy comes near Rome, attack it", "Standing order 4" );
 n = #LOG;
+-- Enemy moves are checked from the update loop, at most every 30 frames
 Events.SerialEventUnitMove( 1, ENEMY_UNITS[ 1 ]:GetID() );
-update();
+for _ = 1, 31 do update(); end
 assert( Found( LOG, n, "hits 7,5" ) );
 n = #LOG;
 Events.SerialEventUnitMove( 1, ENEMY_UNITS[ 1 ]:GetID() );
-update();
+for _ = 1, 31 do update(); end
 assert( #LOG == n );
 Run( "forget order 4", "Cancelled order 4" );
 
