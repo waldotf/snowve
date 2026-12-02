@@ -200208,7 +200208,7 @@
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
-			<CulturePerCity>0</CulturePerCity> 
+			<CulturePerCity>1</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
 			<CulturePerTechResearched>0</CulturePerTechResearched> 
@@ -200265,7 +200265,7 @@
 			<PlotGoldCostMod>0</PlotGoldCostMod> 
 			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
 			<PlotCultureExponentModifier>0</PlotCultureExponentModifier> 
-			<NumCitiesPolicyCostDiscount>-33</NumCitiesPolicyCostDiscount> 
+			<NumCitiesPolicyCostDiscount>-20</NumCitiesPolicyCostDiscount> 
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier> 
 			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier> 
 			<BuildingPurchaseCostModifier>0</BuildingPurchaseCostModifier> 
