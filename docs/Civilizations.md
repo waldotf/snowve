@@ -626,7 +626,7 @@ National Wonder (each player may build one) Unique building for California. Repl
 ## Canada
 **Leader**: John A. Macdonald
 
-**Drafter tier**: C (rating 2.33)
+**Drafter tier**: D (rating 2.33)
 
 ### Unique Ability: Canadian Fur Trade
 +2 Gold from Camps. +2 Gold and +1 Culture from Lakes.
@@ -800,7 +800,7 @@ Strong, front-line land Unit of the Medieval Era that specializes in attacks fro
 ## Egypt
 **Leader**: Ramesses II
 
-**Drafter tier**: B (rating 3.17)
+**Drafter tier**: C (rating 3.17)
 
 ### Unique Ability: Monument Builders
 +15% Production towards Wonder construction.

@@ -80,8 +80,8 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_SHOSHONE", Tier = "B", Rating = 3.19 },	-- Shoshone
 	{ Type = "CIVILIZATION_JURCHEN", Tier = "B", Rating = 3.19 },	-- Manchuria
 	{ Type = "CIVILIZATION_AZTEC", Tier = "B", Rating = 3.17 },	-- Aztecs
-	{ Type = "CIVILIZATION_EGYPT", Tier = "B", Rating = 3.17 },	-- Egypt
 	-- Tier C
+	{ Type = "CIVILIZATION_EGYPT", Tier = "C", Rating = 3.17 },	-- Egypt
 	{ Type = "CIVILIZATION_NUBIA", Tier = "C", Rating = 3.13 },	-- Nubia
 	{ Type = "CIVILIZATION_UKRAINE", Tier = "C", Rating = 3.13 },	-- Ukraine
 	{ Type = "CIVILIZATION_ITALY", Tier = "C", Rating = 3.06 },	-- Italy
@@ -104,8 +104,8 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_HUNGARY", Tier = "C", Rating = 2.39 },	-- Hungary
 	{ Type = "CIVILIZATION_BABYLON", Tier = "C", Rating = 2.33 },	-- Babylon
 	{ Type = "CIVILIZATION_ARMENIA", Tier = "C", Rating = 2.33 },	-- Armenia
-	{ Type = "CIVILIZATION_CANADA", Tier = "C", Rating = 2.33 },	-- Canada
 	-- Tier D
+	{ Type = "CIVILIZATION_CANADA", Tier = "D", Rating = 2.33 },	-- Canada
 	{ Type = "CIVILIZATION_NORM", Tier = "D", Rating = 2.31 },	-- Normandy
 	{ Type = "CIVILIZATION_AUSTRIA", Tier = "D", Rating = 2.28 },	-- Austria
 	{ Type = "CIVILIZATION_KONGO", Tier = "D", Rating = 2.19 },	-- Kongo
