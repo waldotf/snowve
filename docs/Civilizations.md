@@ -313,7 +313,7 @@ Powerful melee siege unit which grants a city attack bonus to nearby units when 
 ## Australia
 **Leader**: Henry Parker
 
-**Drafter tier**: A (rating 3.50)
+**Drafter tier**: B (rating 3.50)
 
 ### Unique Ability: Dreamtime
 +5 Culture from Natural Wonders.
@@ -1816,7 +1816,7 @@ Strong, front-line land Unit of the mid-game that specializes in operating in Sn
 ## Nubia
 **Leader**: Amanitore
 
-**Drafter tier**: B (rating 3.13)
+**Drafter tier**: C (rating 3.13)
 
 ### Unique Ability: Ta-Seti
 The Capital receives an Iron node beneath it when settled. Start with an extra Apedemak's Bow.
