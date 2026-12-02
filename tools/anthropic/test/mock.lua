@@ -128,8 +128,11 @@ local function MakePlot( x, y )
 	function p:IsHills() return self.hills; end
 	function p:IsRiver() return self.river; end
 	function p:IsCoastalLand() return false; end
-	function p:IsWater() return false; end
-	function p:IsMountain() return false; end
+	function p:IsWater() return self.water == true; end
+	function p:IsMountain() return self.mountain == true; end
+	function p:IsImpassable() return false; end
+	function p:GetTeam() return self.owner; end
+	function p:MovementCost() return self.hills and 120 or 60; end
 	function p:GetFeatureType() return self.feature; end
 	function p:GetTerrainType() return self.terrain; end
 	function p:GetResourceType() return self.resource; end
@@ -149,6 +152,7 @@ Map = {
 	GetPlot = function( x, y ) return tPlots[ x * 100 + y ]; end,
 	GetGridSize = function() return W, H; end,
 	IsWrapX = function() return false; end,
+	IsWrapY = function() return false; end,
 	PlotDistance = function( x1, y1, x2, y2 )
 		-- offset (odd rows shifted right) to cube distance
 		local function cube( x, y ) local q = x - ( y - ( y % 2 ) ) / 2; return q, y, -q - y; end
@@ -167,7 +171,7 @@ local function MakeUnit( iOwner, sType, x, y, t )
 	t = t or {};
 	local row = GameInfo.Units[ sType ];
 	local u = { id = iNextUnit, owner = iOwner, type = row.ID, class = GameInfoTypes[ row.Class ], x = x, y = y, hp = t.hp or 100,
-		moves = ( t.moves or 2 ) * 60, ranged = row.RangedCombat > 0, combat = row.Combat, rangedCombat = row.RangedCombat,
+		moves = ( t.moves or 2 ) * 60, maxMoves = ( t.moves or 2 ) * 60, ranged = row.RangedCombat > 0, combat = row.Combat, rangedCombat = row.RangedCombat,
 		found = sType == "UNIT_SETTLER", work = sType == "UNIT_WORKER", promo = t.promo };
 	iNextUnit = iNextUnit + 1;
 	function u:GetID() return self.id; end
@@ -192,6 +196,10 @@ local function MakeUnit( iOwner, sType, x, y, t )
 	function u:IsFound() return self.found; end
 	function u:WorkRate() return self.work and 100 or 0; end
 	function u:MovesLeft() return self.moves; end
+	function u:MaxMoves() return self.maxMoves; end
+	function u:Range() return self.ranged and 2 or 0; end
+	function u:CanEnterTerritory() return true; end
+	function u:IsEverFortifyable() return self:IsCombatUnit(); end
 	function u:GetDomainType() return 0; end
 	function u:IsHurt() return self.hp < 100; end
 	function u:GetCurrHitPoints() return self.hp; end
@@ -314,6 +322,7 @@ Game = {
 	GetGameTurn = function() return 40; end,
 	IsProcessingMessages = function() return false; end,
 	SelectionListMove = function( p, a, bShift )
+		if MOCK_ORDER then MOCK_ORDER( "move", pSelected, p, bShift ); end
 		local e, i = EnemyAt( p );
 		if e and Map.PlotDistance( pSelected.x, pSelected.y, p:GetX(), p:GetY() ) <= 2 then
 			local bKill = Hit( e, i, 45 );
@@ -325,6 +334,7 @@ Game = {
 		Log( "Move unit#" .. pSelected.id .. " to " .. p:GetX() .. "," .. p:GetY() .. ( bShift and " (queued)" or "" ) );
 	end,
 	SelectionListGameNetMessage = function( m, iMission, d1, d2, _, _, bShift )
+		if MOCK_ORDER then MOCK_ORDER( "mission", pSelected, iMission, bShift ); end
 		if iMission == MissionTypes.MISSION_RANGE_ATTACK then
 			local e, i = EnemyAt( Map.GetPlot( d1, d2 ) );
 			if e then local bKill = Hit( e, i, 30 ); pSelected.moves = 0; pSelected.attacked = true; Log( "Ranged unit#" .. pSelected.id .. " hits " .. d1 .. "," .. d2 .. ( bKill and " (kill)" or "" ) ); return; end

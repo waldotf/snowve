@@ -212,6 +212,7 @@ end
 -- Word lists from the database (built once)
 --------------------------------------------------------------------------------------------------------------------
 local W = nil;
+local TAC = {};
 
 local CATEGORY_WORDS = {
 	["unit"] = "ANY", ["units"] = "ANY", ["army"] = "MILITARY", ["armies"] = "MILITARY", ["troops"] = "MILITARY",
@@ -289,14 +290,20 @@ local ACTION_WORDS = {
 		"new city", "start a city" } },
 	{ "HEAL", { "heal", "recover", "rest" } },
 	{ "DEFEND", { "defend", "protect", "under attack", "repel", "hold the line" } },
-	{ "FORTIFY", { "fortify", "dig in", "hold position", "hold", "guard", "entrench" } },
+	{ "FORTIFY", { "fortify", "dig in", "hold position", "hold", "entrench" } },
 	{ "SLEEP", { "sleep", "go to sleep" } },
 	{ "SKIP", { "skip", "do nothing", "stay", "wait" } },
 	{ "ALERT", { "alert", "sentry", "keep watch", "watch" } },
+	{ "BLOCK", { "block", "intercept", "cut off", "screen", "stand in the way of", "get in the way of" } },
+	{ "SURROUND", { "surround", "encircle", "flank", "box in", "trap" } },
+	{ "GUARD", { "guard", "escort", "cover", "accompany", "stay with" } },
+	{ "RETREAT", { "retreat", "fall back", "pull back", "withdraw", "run away", "flee" } },
+	{ "LINE", { "form a line", "hold the line at", "make a wall", "wall off", "line up" } },
+	{ "SIEGE", { "besiege", "siege", "lay siege to" } },
 	{ "ATTACK", { "attack", "strike", "hit", "kill", "assault", "charge", "bombard", "shoot", "fire at", "engage",
 		"destroy", "capture", "conquer", "take out", "fight", "smash", "crush", "murder", "obliterate" } },
-	{ "MOVE", { "move", "go", "walk", "march", "send", "head", "advance", "retreat", "run", "bring", "station",
-		"relocate", "fall back", "travel", "embark", "sail" } },
+	{ "MOVE", { "move", "go", "walk", "march", "send", "head", "advance", "run", "bring", "station",
+		"relocate", "travel", "embark", "sail" } },
 	{ "BUILD", { "build", "make", "produce", "train", "construct", "create", "queue", "recruit", "draft", "mine",
 		"farm", "chop", "clear", "connect", "pave", "improve", "work on" } },
 };
@@ -736,10 +743,12 @@ local function Describe( s, tCities )
 	d.Them = Has( s, "them" ) or Has( s, "they" ) or Has( s, "those" ) or Has( s, "these" );
 	d.Here = Has( s, "here" ) or Has( s, "where it is" ) or Has( s, "where it stands" ) or Has( s, "in place" );
 	d.There = Has( s, "there" );
-	d.Enemy = Has( s, "enemy" ) or Has( s, "enemies" ) or Has( s, "their" ) or Has( s, "hostile" ) or Has( s, "barbarian" ) or Has( s, "barbarians" );
+	d.Enemy = HasAny( s, { "enemy", "enemies", "their", "hostile", "barbarian", "barbarians", "opponent",
+		"opponents", "opponent s", "foe", "foes", "rival", "rivals" } );
+	d.Front = HasAny( s, { "front", "frontline", "front line" } );
 	d.Capital = Has( s, "capital" );
 	d.Named = d.NumClasses > 0 or d.Category ~= nil or d.It or d.Qualifier ~= nil or d.All;
-	d.HasPlace = d.Coord ~= nil or #d.Cities > 0 or d.Terrain ~= nil or d.Resource ~= nil or d.Here or d.There or d.Capital;
+	d.HasPlace = d.Front or d.Coord ~= nil or #d.Cities > 0 or d.Terrain ~= nil or d.Resource ~= nil or d.Here or d.There or d.Capital;
 	return d;
 end
 
@@ -758,6 +767,10 @@ end
 
 -- The plot a place description points at, near an optional anchor plot. Returns plot, guessed text or nil.
 local function ResolvePlace( d, pNear, fFilter )
+	if d.Front then
+		local city = Players[ g_iPlayer ]:GetCapitalCity();
+		return TAC.Front( pNear or ( city and city:Plot() ) );
+	end
 	if d.Coord then return d.Coord; end
 	if d.There and g_tLastPlace then return Map.GetPlot( g_tLastPlace.X, g_tLastPlace.Y ); end
 	local pCenter = nil;
@@ -852,10 +865,14 @@ end
 
 -- Splits a clause into the text before the action word, the action word and the rest.
 local function FindAction( s )
-	local tFound = FindWords( s, W.ActionSorted );
-	if #tFound == 0 then return nil; end
-	local m = tFound[ 1 ];
-	return m.Entry.Action, string.sub( s, 1, m.Pos ), string.sub( s, m.Last ), m.Phrase;
+	for _, m in ipairs( FindWords( s, W.ActionSorted ) ) do
+		local sAfter = string.sub( s, m.Last );
+		-- "Siege units" is a unit category when it precedes the action.
+		if m.Phrase ~= "siege" or not string.match( sAfter, "^ units? " ) then
+			return m.Entry.Action, string.sub( s, 1, m.Pos ), sAfter, m.Phrase;
+		end
+	end
+	return nil;
 end
 
 -- Splits text at the first of the given prepositions: before, after (both padded with spaces).
@@ -1322,6 +1339,466 @@ local function GroupAttack( tPairs, sCond, bTargetNamed )
 	Reply( Plural( iAttacks, "attack" ) .. ": " .. table.concat( tParts, "; " ) .. "." .. sHeld, tGuesses );
 end
 
+function TAC.EnemyTargets( dTarget, pNear )
+	-- Targets: enemy units and cities matching the target description
+	local tTargets = {};
+	local bTargetNamed = dTarget.NumClasses > 0 or dTarget.Category ~= nil or #dTarget.Cities > 0 or dTarget.Coord ~= nil or dTarget.Qualifier ~= nil or dTarget.Capital;
+	local pTargetPlace = ( dTarget.Direction or dTarget.Terrain ) and ResolvePlace( { Cities = dTarget.Cities, Direction = dTarget.Direction, Terrain = dTarget.Terrain, Distance = dTarget.Distance } ) or nil;
+	local bCityWord = Has( dTarget.Text, "city" ) or Has( dTarget.Text, "cities" ) or dTarget.Capital;
+	local bOnlyCities = ( #dTarget.Cities > 0 or bCityWord ) and dTarget.NumClasses == 0 and dTarget.Category == nil and dTarget.Direction == nil and not pNear;
+	if not bOnlyCities then
+		for _, u in ipairs( VisibleEnemyUnits() ) do
+			local bOk = true;
+			if dTarget.NumClasses > 0 then bOk = dTarget.Classes[ u:GetUnitClassType() ] == true; end
+			if bOk and dTarget.Category then bOk = MatchesCategory( u, dTarget.Category ); end
+			if bOk and dTarget.Coord then bOk = u:GetPlot() == dTarget.Coord; end
+			if bOk and dTarget.Qualifier == "WOUNDED" then bOk = u:IsHurt(); end
+			if bOk and pNear then bOk = Dist( u:GetPlot(), pNear ) <= 3; end
+			if bOk and pTargetPlace then bOk = Dist( u:GetPlot(), pTargetPlace ) <= 1; end
+			if bOk and #dTarget.Cities > 0 and not pTargetPlace then bOk = Dist( u:GetPlot(), dTarget.Cities[ 1 ]:Plot() ) <= 3; end
+			if bOk then table.insert( tTargets, { Unit = u, Plot = u:GetPlot() } ); end
+		end
+	end
+	if dTarget.NumClasses == 0 and dTarget.Category == nil and dTarget.Qualifier == nil then
+		for _, city in ipairs( KnownEnemyCities() ) do
+			local bOk = true;
+			if #dTarget.Cities > 0 then
+				bOk = false;
+				for _, c2 in ipairs( dTarget.Cities ) do if c2 == city then bOk = true; end end
+			end
+			if bOk and pNear then bOk = Dist( city:Plot(), pNear ) <= 3; end
+			if bOk and dTarget.Capital then bOk = city:IsCapital(); end
+			if bOk and dTarget.Coord then bOk = city:Plot() == dTarget.Coord; end
+			if bOk then table.insert( tTargets, { City = city, Plot = city:Plot() } ); end
+		end
+	end
+	return tTargets, bTargetNamed;
+end
+
+--------------------------------------------------------------------------------------------------------------------
+-- Tactical movement
+--------------------------------------------------------------------------------------------------------------------
+function TAC.Threats()
+	local t = {};
+	for _, u in ipairs( VisibleEnemyUnits() ) do
+		if u:IsCombatUnit() then
+			local p = u:GetPlot();
+			local _, d = NearestCity( p, true );
+			if d <= 6 then table.insert( t, { Unit = u, Plot = p } ); end
+		end
+	end
+	return t;
+end
+
+-- Average in hex-map coordinates, unwrapping around the first unit at the map seam.
+function TAC.Centroid( t )
+	local w, h = Map.GetGridSize();
+	local pFirst = t[ 1 ].Plot;
+	local x0, y0 = pFirst:GetX(), pFirst:GetY();
+	local x, y = 0, 0;
+	for _, target in ipairs( t ) do
+		local px, py = target.Plot:GetX(), target.Plot:GetY();
+		if Map.IsWrapX() then px = x0 + ( px - x0 + w / 2 ) % w - w / 2; end
+		if Map.IsWrapY() then py = y0 + ( py - y0 + h / 2 ) % h - h / 2; end
+		x, y = x + px + ( py % 2 ) / 2, y + py;
+	end
+	return x / #t, y / #t;
+end
+
+function TAC.CenterDistance( p, x, y )
+	local w, h = Map.GetGridSize();
+	local dx, dy = p:GetX() + ( p:GetY() % 2 ) / 2 - x, p:GetY() - y;
+	if Map.IsWrapX() then dx = ( dx + w / 2 ) % w - w / 2; end
+	if Map.IsWrapY() then dy = ( dy + h / 2 ) % h - h / 2; end
+	return dx * dx + dy * dy * 0.75;
+end
+
+function TAC.Front( pFrom )
+	local t = TAC.Threats();
+	if #t > 0 then
+		local x, y = TAC.Centroid( t );
+		local city, iCity = nil, math.huge;
+		for c in Players[ g_iPlayer ]:Cities() do
+			local d = TAC.CenterDistance( c:Plot(), x, y );
+			if d < iCity then city, iCity = c, d; end
+		end
+		local pBest, iBest = nil, math.huge;
+		for _, target in ipairs( t ) do
+			for _, p in ipairs( PlotsAround( target.Plot, 2 ) ) do
+				if Dist( p, target.Plot ) == 2 and not p:IsWater() and not p:IsMountain()
+					and not ( p:IsCity() and IsAtWarWith( p:GetOwner() ) )
+					and Dist( p, city:Plot() ) < Dist( target.Plot, city:Plot() ) then
+					local bClear = true;
+					for _, enemy in ipairs( t ) do
+						if Dist( p, enemy.Plot ) < 2 then bClear = false; break; end
+					end
+					local d = TAC.CenterDistance( p, x, y );
+					if bClear and d < iBest then pBest, iBest = p, d; end
+				end
+			end
+		end
+		if pBest then return pBest, "the front near " .. city:GetName(); end
+	end
+	if pFrom then
+		local p, city = FrontPlot( pFrom );
+		if p then return p, "the front at " .. city:GetName(); end
+	end
+end
+
+function TAC.Parse( c, sAction )
+	local sObject, sWith = SplitAt( c.After, { "with", "using" } );
+	local sAnchor;
+	-- LINE uses the whole place phrase, including directions such as "east of Rome".
+	if sAction ~= "LINE" then
+		sObject, sAnchor = SplitAt( sObject, { "from", "at", "near", "around" } );
+	end
+	if sWith then
+		local sTrailing;
+		sWith, sTrailing = SplitAt( sWith, { "from" } );
+		sAnchor = sAnchor or sTrailing;
+	end
+	if sAction == "RETREAT" then
+		return Describe( c.Before .. sObject .. ( sWith or "" ), c.Cities ), nil, Describe( sAnchor or " ", c.Cities );
+	end
+	return Describe( c.Before .. ( sWith or "" ), c.Cities ), Describe( sObject, c.Cities ), Describe( sAnchor or " ", c.Cities );
+end
+
+function TAC.GuardTargets( d, dAnchor, pNear, bGuess )
+	if d.Enemy then return {}; end
+	if not d.Named then
+		local city = d.Cities[ 1 ] or ( d.Capital and Players[ g_iPlayer ]:GetCapitalCity() );
+		if city and city:GetOwner() == g_iPlayer then return { { City = city, Plot = city:Plot() } }; end
+		if not bGuess then return {}; end
+	end
+	local tUnits = FilterByPlace( OwnUnits( d, function( u )
+		return d.Named or u:IsFound() or IsWorker( u ) or MatchesCategory( u, "SIEGE" )
+			or u:GetUnitClassType() == GameInfoTypes.UNITCLASS_GREAT_GENERAL;
+	end ), dAnchor.HasPlace and dAnchor or d );
+	SortUnits( tUnits, d, pNear );
+	local t = {};
+	for _, u in ipairs( tUnits ) do
+		table.insert( t, { Unit = u, Plot = u:GetPlot() } );
+		if not d.All then break; end
+	end
+	return t;
+end
+
+-- Predict uses the defender's current tile, so this is an estimate of next turn's damage.
+function TAC.Danger( pPlot, pUnit, tEnemies, tCities )
+	local iDamage = 0;
+	for _, e in ipairs( tEnemies or VisibleEnemyUnits() ) do
+		if e:IsCombatUnit() then
+			local iReach = e:IsRanged() and e:Range() + 1 or e:MaxMoves() / MOVE_DENOM;
+			if Dist( e:GetPlot(), pPlot ) <= iReach then
+				iDamage = iDamage + Predict( e, pUnit, nil );
+			end
+		end
+	end
+	for _, city in ipairs( tCities or KnownEnemyCities() ) do
+		if Dist( city:Plot(), pPlot ) <= 2 then iDamage = iDamage + city:GetStrengthValue() / 100 * 3; end
+	end
+	return iDamage, iDamage >= pUnit:GetCurrHitPoints();
+end
+
+function TAC.TileKey( p )
+	return p:GetX() .. ":" .. p:GetY();
+end
+
+function TAC.Passable( p, u )
+	local iDomain = u:GetDomainType();
+	return ( iDomain == DomainTypes.DOMAIN_LAND or iDomain == DomainTypes.DOMAIN_SEA )
+		and p:IsWater() == ( iDomain == DomainTypes.DOMAIN_SEA ) and not p:IsMountain() and not p:IsImpassable()
+		and not ( p:IsCity() and IsAtWarWith( p:GetOwner() ) )
+		and ( p:GetOwner() < 0 or u:CanEnterTerritory( p:GetTeam(), false, p:IsCity() ) );
+end
+
+function TAC.Free( p, u )
+	local n = p:GetNumUnits();
+	return TAC.Passable( p, u ) and ( n == 0 or ( n == 1 and Dist( p, u:GetPlot() ) == 0 ) );
+end
+
+-- Explore short legal paths with the DLL's terrain movement costs. An expensive last step may use up the turn.
+function TAC.Reachable( u, iRadius )
+	local pFrom = u:GetPlot();
+	local tQueue = { { Plot = pFrom, Moves = u:MovesLeft() } };
+	local tBest = { [ TAC.TileKey( pFrom ) ] = u:MovesLeft() };
+	local tPlots = { pFrom };
+	local i = 1;
+	while i <= #tQueue do
+		local from = tQueue[ i ];
+		i = i + 1;
+		if from.Moves > 0 and from.Moves == tBest[ TAC.TileKey( from.Plot ) ] then
+			for _, p in ipairs( PlotsAround( from.Plot, 1 ) ) do
+				if Dist( p, from.Plot ) == 1 and Dist( p, pFrom ) <= iRadius and TAC.Free( p, u ) then
+					local k = TAC.TileKey( p );
+					local iLeft = math.max( 0, from.Moves - p:MovementCost( u, from.Plot ) );
+					if tBest[ k ] == nil then table.insert( tPlots, p ); end
+					if iLeft > ( tBest[ k ] or -1 ) then
+						tBest[ k ] = iLeft;
+						table.insert( tQueue, { Plot = p, Moves = iLeft } );
+					end
+				end
+			end
+		end
+	end
+	return tPlots;
+end
+
+function TAC.Plan( sAction, tUnits, tTargets, pAnchor, tGuesses, tEnemies, tCities )
+	local tPlots = {};
+	local function Add( p, iScore, fUnit, tTarget )
+		table.insert( tPlots, { Plot = p, Score = iScore, Accepts = fUnit, Target = tTarget } );
+	end
+	if sAction == "RETREAT" then
+		for _, u in ipairs( tUnits ) do
+			local city, d = NearestCity( u:GetPlot(), true );
+			local fUnit = function( other ) return other == u; end;
+			if city and d <= 4 then Add( city:Plot(), math.huge, fUnit ); end
+			for _, p in ipairs( TAC.Reachable( u, 3 ) ) do
+				Add( p, -TAC.Danger( p, u, tEnemies, tCities ), fUnit );
+			end
+		end
+	elseif sAction == "LINE" then
+		local tThreats = TAC.Threats();
+		if #tThreats == 0 then
+			local _, city = FrontPlot( pAnchor );
+			if city then tThreats = { { Plot = city:Plot() } }; end
+		end
+		local pEnemy;
+		if #tThreats > 0 then
+			local x, y = TAC.Centroid( tThreats );
+			local pFirst = tThreats[ 1 ].Plot;
+			local w, h = Map.GetGridSize();
+			local iy = math.floor( y + 0.5 );
+			local ix = math.floor( x - ( iy % 2 ) / 2 + 0.5 );
+			if Map.IsWrapX() then ix = ix % w; end
+			if Map.IsWrapY() then iy = iy % h; end
+			pEnemy = Map.GetPlot( ix, iy ) or pFirst;
+		end
+		local city = NearestCity( pAnchor, true );
+		if not pEnemy or Dist( pEnemy, pAnchor ) == 0 then
+			pEnemy = city and city:Plot() or pAnchor;
+		end
+		local iRing = Dist( pAnchor, pEnemy );
+		for _, p in ipairs( PlotsAround( pAnchor, math.min( #tUnits, iRing * 3 ) ) ) do
+			if Dist( p, pEnemy ) == iRing then
+				local d = city and Dist( p, city:Plot() ) or 0;
+				Add( p, -Dist( p, pAnchor ) - d / ( d + 1 ) );
+			end
+		end
+	else
+		local tAnchors = {};
+		for _, target in ipairs( tTargets ) do
+			local pTarget = target.Plot;
+			local city = sAction == "BLOCK" and not pAnchor and NearestCity( pTarget, true );
+			local pProtected = pAnchor or ( city and city:Plot() );
+			if city and not tAnchors[ city:GetName() ] then
+				tAnchors[ city:GetName() ] = true;
+				table.insert( tGuesses, "protecting " .. city:GetName() .. ", the nearest city" );
+			end
+			if sAction ~= "BLOCK" or pProtected then
+				for _, p in ipairs( PlotsAround( pTarget, sAction == "SIEGE" and 2 or 1 ) ) do
+					local d = Dist( p, pTarget );
+					if sAction == "SIEGE" and d > 0 then
+						Add( p, g_bSmart and d or 0, function( u )
+							local bRanged = u:IsRanged() or MatchesCategory( u, "SIEGE" );
+							return ( d == 2 ) == bRanged;
+						end, target );
+					elseif sAction == "BLOCK" and d == 1 and Dist( p, pProtected ) < Dist( pTarget, pProtected ) then
+						local bCover = p:IsHills() or IsTerrain( p, "FOREST" ) or IsTerrain( p, "JUNGLE" );
+						Add( p, bCover and 2 or 1, nil, target );
+					elseif sAction == "GUARD" and ( d == 1 or target.City ) then
+						Add( p, d == 0 and 1 or 0, function( u ) return not target.Unit or u:GetID() ~= target.Unit:GetID(); end, target );
+					elseif sAction == "SURROUND" and d == 1 then
+						Add( p, 0, nil, target );
+					end
+				end
+			end
+		end
+	end
+	return tPlots;
+end
+
+function TAC.Assign( tUnits, tPlots, sAction, bGuess, tEnemies, tCities, tPriorMoves )
+	local tAssign, tTaken, tUsed, tCovered = {}, {}, {}, {};
+	local function PickUnit( t )
+		local uBest, iBest = nil, math.huge;
+		for _, u in ipairs( tUnits ) do
+			if not tUsed[ u:GetID() ] and ( not t.Accepts or t.Accepts( u ) ) and TAC.Free( t.Plot, u )
+				and ( Dist( t.Plot, u:GetPlot() ) == 0 or ( u:MovesLeft() > 0 and not u:IsImmobile() ) ) then
+				local n = g_bSmart and TAC.Danger( t.Plot, u, tEnemies, tCities ) or 0;
+				local pFrom = ( tPriorMoves and tPriorMoves[ u:GetID() ] ) or u:GetPlot();
+				local d = Dist( pFrom, t.Plot );
+				if bGuess and g_bSmart and ( sAction == "BLOCK" or sAction == "SURROUND" or sAction == "LINE" )
+					and not MatchesCategory( u, "MELEE" ) then d = d + 10000; end
+				if d < iBest and n <= u:GetCurrHitPoints() * 0.6 then uBest, iBest = u, d; end
+			end
+		end
+		return uBest, iBest;
+	end
+	while #tAssign < #tUnits do
+		local tBest, uBest, iBest, iBestScore = nil, nil, math.huge, -math.huge;
+		for _, t in ipairs( tPlots ) do
+			-- Cover distinct targets first. Grow a line from its seed without leaving gaps.
+			local iScore = t.Score + ( t.Target and not tCovered[ t.Target ] and 10 or 0 );
+			if iScore >= iBestScore and not tTaken[ TAC.TileKey( t.Plot ) ] then
+				local bConnected = sAction ~= "LINE" or #tAssign == 0;
+				if not bConnected then
+					for _, a in ipairs( tAssign ) do
+						if Dist( a.Plot, t.Plot ) == 1 then bConnected = true; break; end
+					end
+				end
+				if bConnected then
+					local u, d = PickUnit( t );
+					if u and ( iScore > iBestScore or d < iBest ) then
+						tBest, uBest, iBest, iBestScore = t, u, d, iScore;
+					end
+				end
+			end
+		end
+		if not tBest then break; end
+		local pPrior = tPriorMoves and tPriorMoves[ uBest:GetID() ];
+		table.insert( tAssign, { Unit = uBest, Plot = tBest.Plot, Prior = pPrior } );
+		tTaken[ TAC.TileKey( tBest.Plot ) ], tUsed[ uBest:GetID() ] = true, true;
+		for _, t in ipairs( tPlots ) do
+			if t.Target and Dist( t.Plot, tBest.Plot ) == 0 and ( not t.Accepts or t.Accepts( uBest ) ) then
+				tCovered[ t.Target ] = true;
+			end
+		end
+	end
+	return tAssign, tCovered;
+end
+
+function TAC.Execute( tAssign, sThen, bQueued )
+	for _, t in ipairs( tAssign ) do
+		local u, p = t.Unit, t.Plot;
+		local bMove = Dist( t.Prior or u:GetPlot(), p ) > 0;
+		local bFollow = bMove or t.Prior ~= nil;
+		SelectUnit( u );
+		if bMove then Game.SelectionListMove( p, false, bQueued or false, false ); end
+		if sThen == "FORTIFY" then
+			local bFortify = bFollow and u:IsEverFortifyable()
+				or ( not bFollow and u:CanStartMission( GameInfoTypes.MISSION_FORTIFY, -1, -1, p, false ) );
+			PushMission( bFortify and GameInfoTypes.MISSION_FORTIFY or GameInfoTypes.MISSION_SLEEP, -1, -1, bFollow );
+		elseif sThen == "HEAL" and u:IsHurt() then
+			PushMission( GameInfoTypes.MISSION_HEAL, -1, -1, bFollow );
+		end
+	end
+end
+
+function TAC.Run( c, sAction )
+	local dActor, dObject, dAnchor = TAC.Parse( c, sAction );
+	local tGuesses, tTargets = {}, {};
+	local city = Players[ g_iPlayer ]:GetCapitalCity();
+	local pHome = city and city:Plot();
+	local pAnchor = dAnchor.HasPlace and ResolvePlace( dAnchor, pHome ) or nil;
+	local bInherited = not dActor.Named and c.Queued and c.PriorMoves and sAction ~= "RETREAT";
+	if bInherited then dActor.Them, dActor.Named, dActor.All = true, true, true; end
+	local tEnemies, tCities = VisibleEnemyUnits(), KnownEnemyCities();
+	local tUnits = FilterByPlace( OwnUnits( dActor, function( u )
+		if not dActor.Named and not u:IsCombatUnit() then return false; end
+		if not dActor.Named and sAction == "RETREAT" then
+			return u:GetCurrHitPoints() < u:GetMaxHitPoints() / 2 and #EnemiesNear( u:GetPlot(), 2 ) > 0;
+		end
+		return dActor.Named or not g_bSmart or ( u:IsReadyToMove() and u:GetCurrHitPoints() >= u:GetMaxHitPoints() / 2 );
+	end ), dActor );
+	if #tUnits == 0 then return Fail( "I couldn't find any units for that order." ); end
+	SortUnits( tUnits, dActor, pAnchor );
+	local pNear = pAnchor or ( dActor.Named and tUnits[ 1 ]:GetPlot() ) or pHome or tUnits[ 1 ]:GetPlot();
+	local sWhere;
+	if sAction == "LINE" then
+		if dObject.HasPlace or dObject.Direction then
+			pAnchor, sWhere = ResolvePlace( dObject, pNear );
+		else
+			pAnchor, sWhere = TAC.Front( pNear );
+			if pAnchor then table.insert( tGuesses, "forming the line at the front" ); end
+		end
+		if not pAnchor then return Fail( "I couldn't find a place to form the line." ); end
+		sWhere = sWhere or Where( pAnchor );
+	elseif sAction == "GUARD" then
+		local bGuess = not dObject.Named and #dObject.Cities == 0 and not dObject.Capital and not dObject.Enemy;
+		tTargets = TAC.GuardTargets( dObject, dAnchor, pNear, bGuess );
+		if bGuess and #tTargets > 0 then table.insert( tGuesses, "I picked the nearest unit to escort" ); end
+	elseif sAction ~= "RETREAT" then
+		local bNamed;
+		tTargets, bNamed = TAC.EnemyTargets( dObject, sAction ~= "BLOCK" and pAnchor or nil );
+		if sAction == "SIEGE" then
+			local tOnlyCities = {};
+			for _, t in ipairs( tTargets ) do
+				if t.City then table.insert( tOnlyCities, t ); end
+			end
+			tTargets = tOnlyCities;
+			if not bNamed and #tTargets > 0 then table.insert( tGuesses, "I picked the nearest enemy city" ); end
+		elseif not bNamed then
+			tTargets = TAC.Threats();
+			if sAction == "SURROUND" and pAnchor then
+				local tNear = {};
+				for _, t in ipairs( tTargets ) do if Dist( t.Plot, pAnchor ) <= 3 then table.insert( tNear, t ); end end
+				tTargets = tNear;
+			end
+			if #tTargets > 0 then table.insert( tGuesses, "I targeted the enemies near our cities" ); end
+		end
+		if ( bNamed or sAction == "SIEGE" ) and not dObject.All and #tTargets > 1 then
+			local iBest = 1;
+			for i = 2, #tTargets do
+				if Dist( tTargets[ i ].Plot, pNear ) < Dist( tTargets[ iBest ].Plot, pNear ) then iBest = i; end
+			end
+			tTargets = { tTargets[ iBest ] };
+		end
+	end
+	if sAction ~= "RETREAT" and sAction ~= "LINE" and #tTargets == 0 then
+		return Fail( sAction == "GUARD" and "I couldn't find an own unit or city to guard." or "I couldn't find an enemy target like that." );
+	end
+	local pSort = ( tTargets[ 1 ] and tTargets[ 1 ].Plot ) or pAnchor;
+	SortUnits( tUnits, dActor, pSort );
+	local bWoundedGroup = sAction == "RETREAT" and dActor.Qualifier == "WOUNDED" and dActor.NumClasses == 0 and not dActor.Category and not dActor.It;
+	if dActor.Named and not dActor.All and not bWoundedGroup then tUnits = { tUnits[ 1 ] }; end
+	if bInherited then
+		table.insert( tGuesses, "I used the units from the move order" );
+	elseif not dActor.Named then
+		local sGuess = g_bSmart and "healthy military units waiting for orders" or "the nearest suitable units";
+		if sAction == "RETREAT" then sGuess = "units below half health within two tiles of an enemy"; end
+		table.insert( tGuesses, "I chose " .. sGuess );
+	end
+
+	local tPlots = TAC.Plan( sAction, tUnits, tTargets, pAnchor, tGuesses, tEnemies, tCities );
+	local tAssign, tCovered = TAC.Assign( tUnits, tPlots, sAction, not dActor.Named, tEnemies, tCities, c.PriorMoves );
+	if #tAssign == 0 then return Fail( Plural( #tUnits, "unit" ) .. " had no " .. ( g_bSmart and "safe, " or "" ) .. "free tile." ); end
+	local tNames, tPositionedTargets = {}, {};
+	for _, t in ipairs( tTargets ) do
+		if tCovered[ t ] then
+			table.insert( tPositionedTargets, t );
+			table.insert( tNames, t.City and t.City:GetName() or ( sAction == "GUARD" and UnitDesc( t.Unit ) or EnemyDesc( t.Unit ) ) );
+		end
+	end
+	local sDetail = #tNames > 0 and ( " " .. JoinList( tNames, 3 ) ) or "";
+	if sWhere then sDetail = " at " .. sWhere; end
+	if sAction == "BLOCK" and pAnchor then
+		local protected = pAnchor:GetPlotCity();
+		sDetail = sDetail .. ( protected and ( " from " .. protected:GetName() ) or ( " " .. Where( pAnchor ) ) );
+	end
+	local sThen = ( sAction == "RETREAT" and "HEAL" )
+		or ( ( sAction == "BLOCK" or sAction == "LINE" or sAction == "GUARD" ) and "FORTIFY" );
+	TAC.Execute( tAssign, sThen, c.Queued );
+	local pLast = pAnchor or ( tTargets[ 1 ] and tTargets[ 1 ].Plot ) or tAssign[ 1 ].Plot;
+	g_tLastPlace = { X = pLast:GetX(), Y = pLast:GetY() };
+	local tVerbs = { BLOCK = "block", SURROUND = "surround", GUARD = "guard", RETREAT = "retreat", LINE = "form a line", SIEGE = "besiege" };
+	local sVerb = tVerbs[ sAction ];
+	if #tAssign == 1 then sVerb = sAction == "LINE" and "forms a line" or sVerb .. "s"; end
+	local sDone = Plural( #tAssign, "unit" ) .. " " .. sVerb .. sDetail .. ".";
+	if #tAssign < #tUnits then
+		sDone = sDone .. " " .. Plural( #tUnits - #tAssign, "unit" ) .. " had no free tile.";
+	end
+	Reply( sDone, tGuesses );
+	if sAction == "SURROUND" or sAction == "SIEGE" then return { Assign = tAssign, Targets = tPositionedTargets }; end
+	return true;
+end
+
+for _, sAction in ipairs( { "BLOCK", "SURROUND", "GUARD", "RETREAT", "LINE", "SIEGE" } ) do
+	A[ sAction ] = function( c ) return TAC.Run( c, sAction ); end
+end
+
+
 function A.ATTACK( c )
 	local s = c.Text;
 	local sMain, sWith = SplitAt( c.After, { "with", "using", "by" } );
@@ -1339,36 +1816,7 @@ function A.ATTACK( c )
 		return Fail( "none of your units can attack right now." );
 	end
 
-	-- Targets: enemy units and cities matching the target description
-	local tTargets = {};
-	local bTargetNamed = dTarget.NumClasses > 0 or dTarget.Category ~= nil or #dTarget.Cities > 0 or dTarget.Coord ~= nil or dTarget.Qualifier ~= nil or dTarget.Capital;
-	local pTargetPlace = ( dTarget.Direction or dTarget.Terrain ) and ResolvePlace( { Cities = dTarget.Cities, Direction = dTarget.Direction, Terrain = dTarget.Terrain, Distance = dTarget.Distance } ) or nil;
-	local bCityWord = Has( sMain, "city" ) or Has( sMain, "cities" ) or dTarget.Capital;
-	local bOnlyCities = ( #dTarget.Cities > 0 or bCityWord ) and dTarget.NumClasses == 0 and dTarget.Category == nil and dTarget.Direction == nil;
-	if not bOnlyCities then
-		for _, u in ipairs( VisibleEnemyUnits() ) do
-			local bOk = true;
-			if dTarget.NumClasses > 0 then bOk = dTarget.Classes[ u:GetUnitClassType() ] == true; end
-			if bOk and dTarget.Category then bOk = MatchesCategory( u, dTarget.Category ); end
-			if bOk and dTarget.Coord then bOk = u:GetPlot() == dTarget.Coord; end
-			if bOk and dTarget.Qualifier == "WOUNDED" then bOk = u:IsHurt(); end
-			if bOk and pTargetPlace then bOk = Dist( u:GetPlot(), pTargetPlace ) <= 1; end
-			if bOk and #dTarget.Cities > 0 and not pTargetPlace then bOk = Dist( u:GetPlot(), dTarget.Cities[ 1 ]:Plot() ) <= 3; end
-			if bOk then table.insert( tTargets, { Unit = u, Plot = u:GetPlot() } ); end
-		end
-	end
-	if dTarget.NumClasses == 0 and dTarget.Category == nil and dTarget.Qualifier == nil then
-		for _, city in ipairs( KnownEnemyCities() ) do
-			local bOk = true;
-			if #dTarget.Cities > 0 then
-				bOk = false;
-				for _, c2 in ipairs( dTarget.Cities ) do if c2 == city then bOk = true; end end
-			end
-			if bOk and dTarget.Capital then bOk = city:IsCapital(); end
-			if bOk and dTarget.Coord then bOk = city:Plot() == dTarget.Coord; end
-			if bOk then table.insert( tTargets, { City = city, Plot = city:Plot() } ); end
-		end
-	end
+	local tTargets, bTargetNamed = TAC.EnemyTargets( dTarget );
 	if #tTargets == 0 then
 		if bTargetNamed then return Fail( "I can't see an enemy like that. Are we at war with them?" ); end
 		return Fail( "I can't see any enemy we are at war with." );
@@ -1465,7 +1913,7 @@ function A.MOVE( c )
 		return Fail( dActor.Named and "none of the units you described can move right now." or "none of your units can move right now." );
 	end
 
-	local pDest = nil;
+	local pDest, sFront = nil, nil;
 	if dDest.HasPlace or dDest.Direction or dDest.Coord then
 		local pNear = nil;
 		if not dDest.HasPlace and dDest.Direction ~= nil then
@@ -1484,7 +1932,7 @@ function A.MOVE( c )
 		else
 			-- Terrain without a city ("move the archer to the hill"): nearest to the unit
 			SortUnits( tUnits, dActor, nil );
-			pDest = ResolvePlace( dDest, tUnits[ 1 ]:GetPlot(), function( p ) return not p:IsMountain() and p ~= tUnits[ 1 ]:GetPlot(); end );
+			pDest, sFront = ResolvePlace( dDest, tUnits[ 1 ]:GetPlot(), function( p ) return not p:IsMountain() and p ~= tUnits[ 1 ]:GetPlot(); end );
 		end
 	end
 	if pDest == nil and g_bSmart then
@@ -1532,15 +1980,19 @@ function A.MOVE( c )
 	if #tMove > 1 and not bEnemyCity then
 		tPlots = SpreadPlots( pDest, #tMove, tMove[ 1 ]:GetDomainType() == DomainTypes.DOMAIN_SEA );
 	end
+	local tDestinations = {};
 	for i, u in ipairs( tMove ) do
+		local p = tPlots[ i ] or pDest;
+		tDestinations[ u:GetID() ] = p;
 		SelectUnit( u );
-		Game.SelectionListMove( tPlots[ i ] or pDest, false, c.Queued or false, false );
+		Game.SelectionListMove( p, false, c.Queued or false, false );
 	end
 	g_tLastPlace = { X = pDest:GetX(), Y = pDest:GetY() };
 	local sWho = #tMove == 1 and UnitName( tMove[ 1 ] ) or Plural( #tMove, "unit" );
-	local sWhere = Where( pDest );
+	local sWhere = sFront and ( "to " .. sFront ) or Where( pDest );
 	if string.find( sWhere, "^in " ) then sWhere = "to " .. string.sub( sWhere, 4 ); end
 	Reply( sWho .. ( #tMove == 1 and " heads " or " head " ) .. sWhere .. ".", tGuesses );
+	return tDestinations;
 end
 
 local MISSION_ACTIONS = {
@@ -1605,6 +2057,10 @@ end
 -- "defend Rome", "we're under attack": without make no mistakes the same as fortify. With it: good attacks on the
 -- enemies near the city (named or the most threatened one), then the units near it hold their position.
 function A.DEFEND( c )
+	if c.Phrase == "protect" then
+		local _, dObject, dAnchor = TAC.Parse( c, "GUARD" );
+		if dObject.Named and #TAC.GuardTargets( dObject, dAnchor, nil, false ) > 0 then return A.GUARD( c ); end
+	end
 	if not g_bSmart then return UnitMission( c, "FORTIFY" ); end
 	local d = Describe( c.Text, c.Cities );
 	local city = nil;
@@ -2266,6 +2722,8 @@ function A.HELP()
 	AddLine( "  [ICON_BULLET]attack the wounded spearman with the archer near Rome, only if we win" );
 	AddLine( "  [ICON_BULLET]all units near Paris attack / attack with everything, only if we win" );
 	AddLine( "  [ICON_BULLET]move the warrior 2 tiles north of Rome / move all swordsmen to Paris" );
+	AddLine( "  [ICON_BULLET]move warriors to the front and block the opponent warriors / form a line at the front" );
+	AddLine( "  [ICON_BULLET]guard the settler with the spearman / pull back the wounded / besiege Paris" );
 	AddLine( "  [ICON_BULLET]fortify the spearman in Rome / heal it / sleep all workers" );
 	AddLine( "  [ICON_BULLET]settle on the river near Rome / found a city here" );
 	AddLine( "  [ICON_BULLET]build a mine on the hill near Rome / build a road to Paris" );
@@ -2465,7 +2923,7 @@ local function Clauses( s )
 	return tOut;
 end
 
-local function RunClause( sClause, sRaw, tCities, bQueued )
+local function RunClause( sClause, sRaw, tCities, bQueued, sPrevious, tTactic )
 	local s = " " .. string.gsub( string.gsub( sClause, "^%s+", "" ), "%s+$", "" ) .. " ";
 	s = string.gsub( s, " please ", " " );
 	s = string.gsub( s, " claude ", " " );
@@ -2481,21 +2939,34 @@ local function RunClause( sClause, sRaw, tCities, bQueued )
 			return false;
 		end
 	end
-	local c = { Text = s, Raw = sRaw, Before = sBefore, After = sAfter, Phrase = sPhrase, Cities = tCities, Queued = bQueued };
+	local c = { Text = s, Raw = sRaw, Before = sBefore, After = sAfter, Phrase = sPhrase, Cities = tCities, Queued = bQueued, PriorMoves = sPrevious == "MOVE" and tTactic or nil };
 	-- "what can rome build" is a question, not an order
 	if sAction == "BUILD" and ( Has( s, "what can" ) or Has( s, "what could" ) or Has( s, "what should" ) ) then sAction = "OPTIONS"; end
 	if sAction == "RESEARCH" and ( Has( s, "what can" ) or Has( s, "what should" ) or Has( s, "options" ) ) then sAction = "OPTIONS"; end
 	if sAction == "ADOPT" and ( Has( s, "what can" ) or Has( s, "what should" ) or Has( s, "options" ) ) then sAction = "OPTIONS"; end
+	if sAction == "ATTACK" and ( sPrevious == "SURROUND" or sPrevious == "SIEGE" ) then
+		local dActor = Describe( c.Before, tCities );
+		local dTarget = Describe( c.After, tCities );
+		if not dActor.Named and not dTarget.Named and not dTarget.HasPlace then
+			if tTactic then
+				TAC.PendingAttack = { Tactic = tTactic, Condition = ConditionOf( s ), Frames = 0, Turn = Game.GetGameTurn() };
+			else
+				Fail( "no units took up positions for that attack." );
+			end
+			return sAction;
+		end
+	end
 	local f = A[ sAction ];
 	if f == nil then Vague( sRaw ); return false; end
 	g_tActed = {};
-	f( c );
+	local tResult = f( c );
 	if #g_tActed > 0 then g_tLastGroup = g_tActed; end
-	return sAction;
+	return sAction, tResult;
 end
 
 -- Actions that change the game; a prompt with one of them is what "again" repeats
 local ORDER_ACTIONS = {
+	BLOCK = true, SURROUND = true, GUARD = true, RETREAT = true, LINE = true, SIEGE = true,
 	ATTACK = true, MOVE = true, FORTIFY = true, SLEEP = true, HEAL = true, SKIP = true, ALERT = true, PILLAGE = true,
 	SETTLE = true, BUILD = true, BUY = true, RESEARCH = true, ADOPT = true, PROMOTE = true, UPGRADE = true,
 };
@@ -2790,11 +3261,53 @@ end
 local SMART_ON = { "make no mistakes", "dont make mistakes", "don t make mistakes", "dont make any mistakes", "don t make any mistakes", "do not make mistakes", "do not make any mistakes", "no mistakes" };
 local SMART_OFF = { "you can make mistakes again", "make mistakes again", "you can make mistakes", "mistakes are fine", "mistakes are ok" };
 
+-- Wait for the positioning moves to land before an implied "and attack".
+function TAC.AttackStep()
+	local a = TAC.PendingAttack;
+	if not a then return; end
+	if Game.GetGameTurn() ~= a.Turn or not Players[ g_iPlayer ]:IsTurnActive() then
+		TAC.PendingAttack = nil;
+		return;
+	end
+	a.Frames = a.Frames + 1;
+	if Game.IsProcessingMessages() or g_tBattle then return; end
+	local tUnits, tKeys = {}, {};
+	for _, t in ipairs( a.Tactic.Assign ) do
+		local u = Players[ g_iPlayer ]:GetUnitByID( t.Unit:GetID() );
+		if u and CanAttackNow( u ) then
+			if Dist( u:GetPlot(), t.Plot ) == 0 then table.insert( tUnits, u );
+			elseif a.Frames < 150 then return; end
+		end
+	end
+	TAC.PendingAttack = nil;
+	if #tUnits == 0 then return Fail( "none of those units can attack after moving." ); end
+	for _, t in ipairs( a.Tactic.Targets ) do tKeys[ TargetKey( t ) ] = true; end
+	local function Matches( t ) return tKeys[ TargetKey( t ) ] == true; end
+	if g_bSmart then return StartBattle( tUnits, Matches, a.Condition ); end
+	local tPairs = {};
+	local tTargets = TAC.EnemyTargets( { Text = " ", Cities = {}, NumClasses = 0 } );
+	for _, u in ipairs( tUnits ) do
+		for _, t in ipairs( tTargets ) do
+			if Matches( t ) then
+				local d = Dist( u:GetPlot(), t.Plot );
+				local bRanged = u:IsCanAttackRanged();
+				if ( bRanged and u:CanRangeStrikeAt( t.Plot:GetX(), t.Plot:GetY(), true, false ) )
+					or ( not bRanged and d == 1 and not u:IsOnlyDefensive() ) then
+					table.insert( tPairs, { Unit = u, Target = t, Dist = d, Ranged = bRanged } );
+				end
+			end
+		end
+	end
+	if #tPairs == 0 then return Fail( "none of those units can reach their target after moving." ); end
+	GroupAttack( tPairs, a.Condition, true );
+end
+
 local function OnPrompt( sRaw )
 	if sRaw == nil then return; end
 	sRaw = string.gsub( string.gsub( sRaw, "^%s+", "" ), "%s+$", "" );
 	Controls.Prompt:ClearString();
 	if sRaw == "" then return; end
+	TAC.PendingAttack = nil;
 	table.insert( g_tHistory, sRaw );
 	g_iHistory = #g_tHistory + 1;
 	AddLine( "[COLOR_GREY]> " .. string.gsub( sRaw, "%[", "(" ) .. "[ENDCOLOR]" );
@@ -2848,8 +3361,10 @@ local function OnPrompt( sRaw )
 	local tClauses = ChatMessage( sRaw ) and { s } or Clauses( s );
 	local bOrder = false;
 	local bOk, sErr = pcall( function()
+		local sPrevious, tTactic;
 		for i, sClause in ipairs( tClauses ) do
-			if ORDER_ACTIONS[ RunClause( sClause, sRaw, tCities, i > 1 ) ] then bOrder = true; end
+			sPrevious, tTactic = RunClause( sClause, sRaw, tCities, i > 1, sPrevious, tTactic );
+			if ORDER_ACTIONS[ sPrevious ] or ( sPrevious == "DEFEND" and tTactic ) then bOrder = true; end
 		end
 	end );
 	if bOrder then g_sLastPrompt = sRaw; end
@@ -2910,6 +3425,14 @@ ContextPtr:SetUpdate( function()
 	if g_iCloseFrames > 0 then
 		g_iCloseFrames = g_iCloseFrames - 1;
 		CloseChoiceScreens();
+	end
+	if TAC.PendingAttack then
+		local bOk, sErr = pcall( TAC.AttackStep );
+		if not bOk then
+			TAC.PendingAttack = nil;
+			print( "SkirmClaude tactics error: " .. tostring( sErr ) );
+			Say( "I ran into an unexpected problem and stopped the attacks." );
+		end
 	end
 	if g_tBattle then
 		local bOk, sErr = pcall( BattleStep );
