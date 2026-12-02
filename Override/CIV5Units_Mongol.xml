@@ -42462,12 +42462,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_AYER_HELP"> 
 			<Text>
-				Available at Guilds. Can be built on Marsh and Flood Plains, and on water tiles (Lakes included) next to at least 3 land tiles. +3 [ICON_PRODUCTION] Production. +2 [ICON_PEACE] Faith at Theology. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold at Economics. Land units may move through the water version.
+				Available at Optics. Can be built on Marsh and Flood Plains, and on water tiles (Lakes included) next to at least 3 land tiles. +3 [ICON_PRODUCTION] Production. +2 [ICON_PEACE] Faith at Theology. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold at Economics. Land units may move through the water version.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_AYER_TEXT"> 
 			<Text>
-				Available at Guilds. Can be built on Marsh and Flood Plains, and on water tiles (Lakes included) next to at least 3 land tiles. +3 [ICON_PRODUCTION] Production. +2 [ICON_PEACE] Faith at Theology. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold at Economics. Land units may move through the water version. 
+				Available at Optics. Can be built on Marsh and Flood Plains, and on water tiles (Lakes included) next to at least 3 land tiles. +3 [ICON_PRODUCTION] Production. +2 [ICON_PEACE] Faith at Theology. +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold at Economics. Land units may move through the water version. 
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_BRAZILWOOD_CAMP_HELP"> 

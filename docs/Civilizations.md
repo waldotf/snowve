@@ -528,7 +528,7 @@ Unique building for Brunei. Replaces the Oil Refinery. Requires no Oil resources
 ### Unique Improvement
 
 #### Kampong Ayer
-Available at Guilds. Can be built on Marsh and Flood Plains, and on water tiles (Lakes included) next to at least 3 land tiles. +3 Production. +2 Faith at Theology. +1 Food and +1 Gold at Economics. Land units may move through the water version.
+Available at Optics. Can be built on Marsh and Flood Plains, and on water tiles (Lakes included) next to at least 3 land tiles. +3 Production. +2 Faith at Theology. +1 Food and +1 Gold at Economics. Land units may move through the water version.
 
 ---
 
