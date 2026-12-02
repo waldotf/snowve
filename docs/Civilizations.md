@@ -515,10 +515,10 @@ Available at Bronze Working. Can only be built on Jungle or Forest, which it kee
 ## Brunei
 **Leader**: Bolkiah
 
-**Drafter tier**: D (rating 1.97)
+**Drafter tier**: B (rating 3.50)
 
 ### Unique Ability: Austronesian Thalassocracy
-Purchasing a building or unit with Gold begins a We Love the King Day in that city.
+Discovering Sailing grows the Capital by 1 Population. Purchasing a building or unit with Gold begins a We Love the King Day in that city.
 
 ### Unique Building
 

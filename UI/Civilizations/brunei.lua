@@ -26,7 +26,26 @@ function BruneiGoldPurchaseWLTKD(playerID, cityID, iItemID, bGold, bFaithOrCultu
     end
 end
 
+-- Discovering Sailing grows the capital by 1 Population.
+local iSailing = GameInfoTypes["TECH_SAILING"]
+
+function BruneiSailingCapitalGrowth(teamID, techID, iChange)
+    if techID ~= iSailing or iChange <= 0 then
+        return
+    end
+    for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+        local player = Players[playerID]
+        if player:IsAlive() and player:GetTeam() == teamID and player:GetCivilizationType() == iCiv then
+            local capital = player:GetCapitalCity()
+            if capital then
+                capital:ChangePopulation(1, true)
+            end
+        end
+    end
+end
+
 if bIsActive then
+    GameEvents.TeamTechResearched.Add(BruneiSailingCapitalGrowth)
     GameEvents.CityConstructed.Add(BruneiGoldPurchaseWLTKD)
     GameEvents.CityTrained.Add(BruneiGoldPurchaseWLTKD)
 end

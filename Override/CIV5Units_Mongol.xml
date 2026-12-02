@@ -135519,7 +135519,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BRUNE"> 
 			<Text>
-				Purchasing a building or unit with [ICON_GOLD] Gold begins a [COLOR_POSITIVE_TEXT]We Love the King Day[ENDCOLOR] in that city.
+				Discovering Sailing grows the [ICON_CAPITAL] Capital by 1 [ICON_CITIZEN] Population. Purchasing a building or unit with [ICON_GOLD] Gold begins a [COLOR_POSITIVE_TEXT]We Love the King Day[ENDCOLOR] in that city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_BRUNE_SHORT"> 
