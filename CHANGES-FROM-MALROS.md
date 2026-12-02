@@ -52,7 +52,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Tradition**: finisher +25% Growth in every city. Legalism +1 Population in your 2nd and 3rd city.
 - **Liberty**: finisher +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.
 - **Honor**: Professional Army: newly trained and purchased land units earn 50% more Great General points from combat. Finisher +50% Production towards Armories.
-- **Piety**: opener +1 Culture and +1 Faith in the Capital, no Production. Mandate of Heaven +1 Food from Shrines, +2 Food from Temples. Reformation +1 of all yields from the Grand Temple.
+- **Piety**: opener +1 Culture and +1 Faith in the Capital, no Production. Mandate of Heaven +1 Food from Shrines, +2 Food from Temples. Religious Tolerance +1 Production and Gold from Shrines, +1 Production, +1 Faith and +2 Happiness from Temples, no Faith from Settlers. Reformation +1 of all yields from the Grand Temple.
 - **Commerce**: finisher +2 Gold and +2 Science from Markets, +5 Gold and +5 Science from Banks and Stock Exchanges, no Gold-to-Science conversion. Workers bought with Gold cost 70% less. Mercantilism does not speed up Great Merchants.
 - **Exchange**: finisher +25% Food, Culture and Production from Trade Routes.
 - **Art of War**: Epic Training +8 XP per Great Work in the city. War Heroes: units trained in a city with a Gallery get +2% Combat Strength per level. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military Production in its city.
