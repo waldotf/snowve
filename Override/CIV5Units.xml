@@ -209065,6 +209065,11 @@
 		<Delete />
 
 
+		<Row>
+			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
+			<Happiness>-1</Happiness>
+		</Row>
 		<Row> 
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
