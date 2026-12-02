@@ -617,7 +617,7 @@ Each time the Capital grows, gain Golden Age points equal to the square of its p
 Unique building for California. In addition to the usual effects of a Grocer, it provides +1 Happiness and +1 Production, and gives the following bonuses to luxuries: - Wine: +2 Culture - Whales: +2 Culture - Furs: +2 Gold - Gold: +2 Production - Crabs: +2 Food - Citrus: +1 Production - Olives: +1 Production Does not require any nearby resources to build.
 
 #### Silicon Valley (Replaces: National Epic)
-Unique building for California. Replaces the National Epic. In addition to the normal effects, provides +4 Gold and +10% Gold. It also provides +20% Science and +20% Production in the city at Economics, and then another 30% of those yields at Computers.
+Unique building for California. Replaces the National Epic, but has no Great Work of Writing slot. +25% Great People generation, +4 Gold and +10% Gold in this City. Gain an additional trade route slot. Trade routes other players make to this City generate an extra 4 Gold for the city owner and the trade route owner gains an additional 2 Gold. At Economics: +20% Science and +20% Production in this City. At Computers: another +30% of each. Must have built a Monument in all Cities. The cost goes up the more cities there are in the empire.
 
 ---
 
