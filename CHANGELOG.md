@@ -54,6 +54,8 @@
 
 - Tech cost free cities (Advanced Options, 5 by default): each player's first cities, up to this number, don't make techs more expensive. Every city beyond them, puppets aside, adds 3% to the cost of every tech, as every city did before. The lobby's options summary shows the number.
 
+- Click a player's civ icon or portrait, or right-click a civ in the civ list, to open it in the Civilopedia.
+
 ### Fixes
 
 - Bavaria: the Schloss gets its +1 Production for Feudalism when the tree is completed, like for every other tree (was already with the opener).

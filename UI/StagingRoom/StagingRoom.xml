@@ -63,6 +63,9 @@
         </AlphaAnim>
       </Box>
 
+      <!-- Click on leader portrait or civ icon: Civilopedia page of this civ (OnCivPediaClicked) -->
+      <Button ID="CivPediaButton" Anchor="L,C" Size="122,64" Offset="0,0" />
+
       <!-- WaitOnPlayer -->
       <Image Anchor="L,C" Hidden="1" Size="32,32"  Texture="Assets/UI/Art/Icons/WaitOnPlayer32.dds"  ID="WaitOnPlayer" />
 
@@ -256,6 +259,9 @@
           </Image>
         </AlphaAnim>
       </Box>
+
+      <!-- Click on leader portrait or civ icon: Civilopedia page of this civ (OnCivPediaClicked) -->
+      <Button ID="CivPediaButton" Anchor="L,C" Size="122,64" Offset="0,0" />
       
       <!-- Left to Right Stack of Elements -->
       <Stack Anchor="L,T" Offset="128,3" Padding="6" StackGrowth="Right" >

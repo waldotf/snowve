@@ -39,6 +39,7 @@ local m_bEditOptions = false;
 
 local g_fCountdownTimer = -1;  --Start game countdown timer.  Set to -1 when not in use.
 local CIV_PULLDOWN_SEARCH_VOID = -2;
+local CIV_PEDIA_BUTTON_TOOLTIP = "Open in the Civilopedia[NEWLINE]Right-click a civ in the civ list to look it up";
 
 -- CURSORSTART
 local MALROS_TIER_DRAFT_SEED_OPTION = "MALROS_TIER_DRAFT_SEED";
@@ -2065,6 +2066,12 @@ local function AddCivPulldownButtonEntry( pullDown, playerID, civID, title, desc
 	textControl:SetTruncateWidth( bw );
 
 	controlTable.Button:SetToolTipString( description );
+	-- Right click: the Civilopedia page of this civ (OpenPediaForCiv), without picking it.
+	if( civID >= 0 ) then
+		controlTable.Button:RegisterCallback( Mouse.eRClick, function()
+			OpenPediaForCiv( civID );
+		end );
+	end
 	return controlTable.Button;
 end
 
@@ -2490,6 +2497,9 @@ function CreateSlots()
 		instance.EditButton:SetVoid1( i );
 		instance.SwapButton:RegisterCallback( Mouse.eLClick, OnSwapPlayer );
 		instance.SwapButton:SetVoid1( i );
+		instance.CivPediaButton:RegisterCallback( Mouse.eLClick, OnCivPediaClicked );
+		instance.CivPediaButton:SetVoid1( i );
+		instance.CivPediaButton:SetToolTipString( CIV_PEDIA_BUTTON_TOOLTIP );
 
 		-- CURSORSTART
 		if( instance.ReadyCheck ~= nil ) then
@@ -2610,10 +2620,51 @@ end
 Events.MultiplayerGameAbandoned.Add( OnAbandoned );
 
 -------------------------------------------------
+-- Civ to show when the Civilopedia opens: nil = where it was, -1 = Civilizations home page.
+local g_PendingPediaCivID = nil;
+
 Controls.CivilopediaButton:RegisterCallback( Mouse.eLClick, function()
+	g_PendingPediaCivID = nil;
 	g_bPediaOpen = true;
 	UIManager:QueuePopup(Controls.Civilopedia, PopupPriority.HallOfFame);
 end);
+
+-------------------------------------------------
+-- Click on a slot's leader portrait or civ icon, or right click on a civ in a civ list: the Civilopedia
+-- opens on that civ. The Civilopedia context is only loaded when it first shows (DeferLoad), so the civ
+-- waits here until it says it is shown (SkirmPediaShown) and is then sent with SkirmPediaSelectCiv.
+-------------------------------------------------
+function OpenPediaForCiv( civID )
+	if( civID == nil or civID < 0 or GameInfo.Civilizations[ civID ] == nil ) then
+		civID = -1;
+	end
+	g_PendingPediaCivID = civID;
+	g_bPediaOpen = true;
+	UIManager:QueuePopup(Controls.Civilopedia, PopupPriority.HallOfFame);
+end
+
+function OnCivPediaClicked( selectionIndex )
+	local playerID = GetPlayerIDBySelectionIndex( selectionIndex );
+	local civID = -1;
+	if( playerID ~= nil and playerID >= 0 ) then
+		local slotStatus = PreGame.GetSlotStatus( playerID );
+		if( slotStatus == SlotStatus.SS_COMPUTER or slotStatus == SlotStatus.SS_TAKEN ) then
+			civID = PreGame.GetCivilization( playerID );
+		end
+	end
+	OpenPediaForCiv( civID );
+end
+Controls.CivPediaButton:SetVoid1( 0 );
+Controls.CivPediaButton:RegisterCallback( Mouse.eLClick, OnCivPediaClicked );
+Controls.CivPediaButton:SetToolTipString( CIV_PEDIA_BUTTON_TOOLTIP );
+
+LuaEvents.SkirmPediaShown.Add( function()
+	if( g_PendingPediaCivID ~= nil ) then
+		local civID = g_PendingPediaCivID;
+		g_PendingPediaCivID = nil;
+		LuaEvents.SkirmPediaSelectCiv( civID );
+	end
+end );
 
 -- ====== Tier lists ======
 -- The lists are in SkirmCivTiers.lua (shared with the Civilopedia).

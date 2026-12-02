@@ -7332,7 +7332,24 @@ end
 ContextPtr:SetInputHandler( InputHandler );
 
 
+-- Skirm lobby (StagingRoom.lua): a click on a civ there opens the Civilopedia on that civ.
+-- Only the Civilopedia that is shown takes it; the Other menu has its own hidden copy.
+local g_bPediaShown = false;
+
+function OnSkirmPediaSelectCiv( civID )
+	if( not g_bPediaShown ) then
+		return;
+	end
+	if( civID ~= nil and civID >= 0 and categorizedList[(CategoryCivilizations * absurdlyLargeNumTopicsInCategory) + civID] ~= nil ) then
+		CivilopediaCategory[CategoryCivilizations].SelectArticle( civID, addToList );
+	else
+		CivilopediaCategory[CategoryHomePage].SelectArticle( CategoryCivilizations, addToList );
+	end
+end
+LuaEvents.SkirmPediaSelectCiv.Add( OnSkirmPediaSelectCiv );
+
 function ShowHideHandler( isHide )
+	g_bPediaShown = not isHide;
     if( isHide ) then
 		Controls.Portrait:UnloadTexture();
         Events.SystemUpdateUI.CallImmediate( SystemUpdateUIType.BulkShowUI );
@@ -7351,6 +7368,7 @@ function ShowHideHandler( isHide )
 			end
 		end
 
+		LuaEvents.SkirmPediaShown(); -- the lobby may now send the civ to show (OnSkirmPediaSelectCiv)
 	end
 end
 ContextPtr:SetShowHideHandler( ShowHideHandler );
