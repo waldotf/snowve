@@ -96,6 +96,52 @@ local function Say( sText )
 	AddLine( "[COLOR_YIELD_FOOD]Claude:[ENDCOLOR] " .. sText );
 end
 
+--------------------------------------------------------------------------------------------------------------------
+-- Test aids: "debug on" shows every order sent, Ctrl+Shift+F12 / "unlock input" frees mouse and keyboard,
+-- a self-check at load lists screens and game types the terminal relies on but can't find.
+--------------------------------------------------------------------------------------------------------------------
+local DBG = { On = false, Unlocked = false };
+DBG.GameCalls = {
+	SelectionListMove = true, SelectionListGameNetMessage = true, HandleAction = true, CityPushOrder = true,
+	CityPurchaseUnit = true, CityPurchaseBuilding = true, CityPurchaseProject = true, DoControl = true,
+};
+
+function DBG.Arg( a )
+	if type( a ) ~= "table" then return tostring( a ); end
+	local ok, s = pcall( function()
+		if a.GetUnitType then return "unit " .. a:GetID(); end
+		if a.GetName and a.Plot then return "city " .. a:GetName(); end
+		if a.GetX and a.GetY then return "plot (" .. a:GetX() .. "," .. a:GetY() .. ")"; end
+		return "table";
+	end );
+	return ok and s or "table";
+end
+
+function DBG.Log( s )
+	print( "SkirmClaude debug: " .. s );
+	if DBG.On then AddLine( "[COLOR_GREY][debug] " .. string.gsub( s, "%[", "(" ) .. "[ENDCOLOR]", true ); end
+end
+
+-- Our context's Game / Network go through a proxy that logs the order calls while debug is on.
+-- Only this context sees the proxy; other screens keep the engine's tables.
+function DBG.Wrap( sLib, tReal )
+	if type( tReal ) ~= "table" then return tReal; end
+	return setmetatable( {}, { __index = function( _, k )
+		local f = tReal[ k ];
+		if not DBG.On or type( f ) ~= "function" then return f; end
+		if sLib == "Game" and not DBG.GameCalls[ k ] then return f; end
+		if sLib == "Network" and string.sub( k, 1, 4 ) ~= "Send" then return f; end
+		return function( ... )
+			local tArgs = {};
+			for i = 1, select( "#", ... ) do tArgs[ i ] = DBG.Arg( ( select( i, ... ) ) ); end
+			DBG.Log( sLib .. "." .. k .. "( " .. table.concat( tArgs, ", " ) .. " )" );
+			return f( ... );
+		end;
+	end } );
+end
+Game = DBG.Wrap( "Game", Game );
+Network = DBG.Wrap( "Network", Network );
+
 local function Pick( t )
 	return t[ math.random( #t ) ];
 end
@@ -5355,6 +5401,7 @@ local function OnPrompt( sRaw )
 	table.insert( g_tHistory, sRaw );
 	g_iHistory = #g_tHistory + 1;
 	AddLine( "[COLOR_GREY]> " .. string.gsub( sRaw, "%[", "(" ) .. "[ENDCOLOR]", true );
+	if DBG.Command( sRaw ) then Controls.Prompt:TakeFocus(); return; end
 	ORD.Count( sRaw );
 	if W == nil then BuildWordLists(); end
 	local ok, err = pcall( ORD.Flavour, Normalize( string.gsub( sRaw, ";", " then " ) ), sRaw );
@@ -5378,6 +5425,11 @@ end
 
 ContextPtr:SetInputHandler( function( uiMsg, wParam, lParam )
 	if not g_bActive then return false; end
+	if uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_F12 and UIManager:GetControl() and UIManager:GetShift() then
+		DBG.SetUnlocked( not DBG.Unlocked );
+		return true;
+	end
+	if DBG.Unlocked then return false; end
 	-- A focused prompt gets the keys before any input handler. Keys that arrive here would be hotkeys.
 	if uiMsg == KeyEvents.KeyDown or uiMsg == KeyEvents.KeyUp then
 		if PASS_KEYS[ wParam ] then return false; end
@@ -5415,9 +5467,87 @@ function CHO.CloseScreen( sPath )
 end
 
 local function CloseChoiceScreens()
+	if DBG.Unlocked then return; end
 	for _, sPath in ipairs( POPUP_CONTEXTS ) do CHO.CloseScreen( sPath ); end
 	-- Kept for all close frames: the generic popup may only show a few frames after the event
 	if CHO.CloseCaptured then CHO.CloseScreen( "/InGame/GenericPopup" ); end
+end
+
+function DBG.SetUnlocked( bUnlocked )
+	DBG.Unlocked = bUnlocked;
+	Controls.ClickBlocker:SetHide( bUnlocked );
+	if bUnlocked and PreGame.IsMultiplayerGame() then
+		-- Everyone sees it: unlocking is a test aid, not a way around the civ's rule
+		pcall( function()
+			local p = Players[ g_iPlayer ];
+			local sName = p.GetNickName and p:GetNickName() or p:GetName();
+			Network.SendChat( "[Claude] " .. sName .. " unlocked mouse and keyboard (test mode).", -1, -1 );
+		end );
+	end
+	Say( bUnlocked and 'Mouse and keyboard unlocked for testing; screens stay open. Ctrl+Shift+F12 or "lock input" locks them again.'
+		or "Back to prompts only." );
+	Controls.Prompt:TakeFocus();
+end
+
+function DBG.SelfCheck( bVerbose )
+	local tMissing = {};
+	local function Need( bOk, sWhat ) if not bOk then table.insert( tMissing, sWhat ); end end
+	local tPaths = {};
+	for _, sPath in ipairs( POPUP_CONTEXTS ) do table.insert( tPaths, sPath ); end
+	table.insert( tPaths, "/InGame/GenericPopup" );
+	for _, sPath in ipairs( tPaths ) do
+		local bOk, pCtrl = pcall( function() return ContextPtr:LookUpControl( sPath ); end );
+		Need( bOk and pCtrl ~= nil, "screen " .. sPath );
+	end
+	for sType in pairs( CHO.Popup ) do Need( ButtonPopupTypes ~= nil and ButtonPopupTypes[ sType ] ~= nil, sType ); end
+	for _, a in ipairs( CHO.Abilities ) do Need( ( pcall( CHO.MissionAction, a[ 1 ] ) ) and CHO.MissionAction( a[ 1 ] ) ~= nil, "mission " .. a[ 1 ] ); end
+	Need( MissionTypes ~= nil and MissionTypes.MISSION_ESTABLISH_TRADE_ROUTE ~= nil, "MISSION_ESTABLISH_TRADE_ROUTE" );
+	for sKey in pairs( CHO.NotificationKinds or {} ) do Need( NotificationTypes ~= nil and NotificationTypes[ sKey ] ~= nil, sKey ); end
+	for sKey in pairs( CHO.BlockKinds or {} ) do Need( EndTurnBlockingTypes ~= nil and EndTurnBlockingTypes[ sKey ] ~= nil, sKey ); end
+	for _, sKey in ipairs( { "TASK_ANNEX_PUPPET", "TASK_CREATE_PUPPET", "TASK_RAZE", "TASK_CHANGE_WORKING_PLOT" } ) do
+		Need( TaskTypes ~= nil and TaskTypes[ sKey ] ~= nil, sKey );
+	end
+	Need( CityAIFocusTypes ~= nil and CityAIFocusTypes.CITY_AI_FOCUS_TYPE_PRODUCTION ~= nil, "CityAIFocusTypes" );
+	for _, sCall in ipairs( { "SendFoundPantheon", "SendFoundReligion", "SendEnhanceReligion", "SendGreatPersonChoice",
+		"SendFaithGreatPersonChoice", "SendIdeologyChoice", "SendGoodyChoice", "SendDoTask", "SendLiberateMinor",
+		"SendSetCityAIFocus", "SendSetCityAvoidGrowth", "SendCityBuyPlot", "SendResearch", "SendUpdatePolicies",
+		"SendChat", "SendTurnUnready" } ) do
+		Need( Network[ sCall ] ~= nil, "Network." .. sCall );
+	end
+	for _, sType in ipairs( { "UNIT_ANTHROPIC_DEATH_BOT", "PROMOTION_ANTHROPIC_DEATH_BOT", "BUILDING_ANTHROPIC_SLOP_MACHINE" } ) do
+		Need( GameInfoTypes[ sType ] ~= nil, sType );
+	end
+	Need( STA.Data() ~= nil, "SkirmClaudeStats.lua (pace and picks from real games are off)" );
+	print( "SkirmClaude self-check: " .. ( #tMissing == 0 and "all found" or table.concat( tMissing, "; " ) ) );
+	if #tMissing == 0 then
+		if bVerbose then Say( "Self-check: everything I rely on is there." ); end
+	elseif bVerbose then
+		Say( "Self-check, not found: " .. table.concat( tMissing, ", " ) .. "." );
+	else
+		Say( "Self-check: " .. Plural( #tMissing, "thing" ) .. ' I rely on not found. Say "self check" for the list.' );
+	end
+	return tMissing;
+end
+
+function DBG.Command( sRaw )
+	local s = string.gsub( string.gsub( string.lower( sRaw ), "[%p]", " " ), "%s+", " " );
+	s = string.match( s, "^%s*(.-)%s*$" );
+	if s == "debug on" or s == "debug mode on" or s == "debug" then
+		DBG.On = true;
+		Say( "Debug on: every order I send is shown here and written to Lua.log." );
+	elseif s == "debug off" or s == "debug mode off" then
+		DBG.On = false;
+		Say( "Debug off." );
+	elseif s == "self check" or s == "selfcheck" or s == "run self check" then
+		DBG.SelfCheck( true );
+	elseif s == "unlock input" or s == "unlock controls" or s == "unlock mouse" then
+		DBG.SetUnlocked( true );
+	elseif s == "lock input" or s == "lock controls" or s == "lock mouse" then
+		DBG.SetUnlocked( false );
+	else
+		return false;
+	end
+	return true;
 end
 
 ContextPtr:SetUpdate( function()
@@ -5592,6 +5722,10 @@ local function Init()
 	if not g_bGreeted then
 		g_bGreeted = true;
 		Say( "Hello! I'm Claude, and I'll be running " .. Txt( pPlayer:GetCivilizationShortDescriptionKey() ) .. " for you. Everything goes through me: just tell me what to do. Say \"help\" for examples." );
+	end
+	if not DBG.Checked then
+		DBG.Checked = true;
+		pcall( DBG.SelfCheck, false );
 	end
 	Controls.Prompt:TakeFocus();
 end

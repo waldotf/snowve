@@ -53,5 +53,18 @@ Faith purchases, city management and autopilot choice resolution. It asserts the
 `prompts_stats.lua` checks data-driven choices and autopilot production, benchmarks, wonder warnings,
 and fallback behaviour using a fake statistics table.
 
+`prompts_debug.lua` checks the test aids (self-check, debug log of orders, unlocking input).
+
 (`lua51_Win32.dll` from the Civ V folder must be next to `check-lua.exe`.) The mock only checks the prompt logic;
 input lock, popups, camera and multiplayer behaviour need the game.
+
+## Testing in the game
+
+`TEST-CHECKLIST.md` lists what to try. Test aids in the terminal:
+
+- `debug on` / `debug off`: every order Claude sends (`Game.*` order calls, `Network.Send*`) is shown in grey and
+  written to `Lua.log` (`SkirmClaude debug: ...`).
+- `self check`: lists screens, game types and network calls the terminal relies on but can't find; it also runs
+  once at game start and only speaks up when something is missing.
+- **Ctrl+Shift+F12** or `unlock input` / `lock input`: frees mouse and keyboard and lets choice screens stay open,
+  for when the terminal gets stuck. In multiplayer it posts a chat line to everyone.
