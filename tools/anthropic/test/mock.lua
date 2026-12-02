@@ -109,7 +109,12 @@ OrderTypes = { ORDER_TRAIN = 0, ORDER_CONSTRUCT = 1, ORDER_CREATE = 2, ORDER_MAI
 YieldTypes = { YIELD_GOLD = 2, YIELD_FAITH = 5 };
 EndTurnBlockingTypes = { NO_ENDTURN_BLOCKING_TYPE = -1, ENDTURN_BLOCKING_UNITS = 1, ENDTURN_BLOCKING_RESEARCH = 2, ENDTURN_BLOCKING_UNIT_NEEDS_ORDERS = 3, ENDTURN_BLOCKING_PRODUCTION = 4 };
 ActionSubTypes = { ACTIONSUBTYPE_PROMOTION = 7 };
-ButtonPopupTypes = { BUTTONPOPUP_CHOOSETECH = 1, BUTTONPOPUP_CHOOSEPRODUCTION = 2 };
+ButtonPopupTypes = { BUTTONPOPUP_CHOOSETECH = 1, BUTTONPOPUP_CHOOSEPRODUCTION = 2,
+	BUTTONPOPUP_FOUND_PANTHEON = 3, BUTTONPOPUP_FOUND_RELIGION = 4, BUTTONPOPUP_CITY_CAPTURED = 5,
+	BUTTONPOPUP_CHOOSE_FREE_GREAT_PERSON = 6, BUTTONPOPUP_CHOOSE_FAITH_GREAT_PERSON = 7,
+	BUTTONPOPUP_CHOOSE_IDEOLOGY = 8, BUTTONPOPUP_CHOOSE_GOODY_HUT_REWARD = 9,
+	BUTTONPOPUP_CHOOSE_INTERNATIONAL_TRADE_ROUTE = 10,
+};
 KeyEvents = { KeyDown = 256, KeyUp = 257 };
 Keys = { VK_ESCAPE = 27, VK_LEFT = 37, VK_UP = 38, VK_RIGHT = 39, VK_DOWN = 40 };
 Mouse = { eLClick = 1, eRClick = 2 };
@@ -211,7 +216,12 @@ local function MakeUnit( iOwner, sType, x, y, t )
 	function u:GetUnitCombatType() return self.ranged and 1 or 0; end
 	function u:GetBaseCombatStrength() return self.combat; end
 	function u:GetBaseRangedCombatStrength() return self.rangedCombat; end
-	function u:CanStartMission( iMission ) return iMission ~= GameInfoTypes.MISSION_FORTIFY or self.combat > 0; end
+	function u:CanStartMission( iMission, iData1, iData2, plot, iVisible )
+		if GameInfoActions[ iMission ] and GameInfoActions[ iMission ].SubType == ActionSubTypes.ACTIONSUBTYPE_MISSION then
+			assert( type( iVisible ) == "number", "CanStartMission expects an integer visibility flag" );
+		end
+		return iMission ~= GameInfoTypes.MISSION_FORTIFY or self.combat > 0;
+	end
 	function u:CanFound( p ) return self.found and Map.PlotDistance( p:GetX(), p:GetY(), 5, 5 ) >= 3; end
 	function u:CanBuild( p, iBuild ) return self.work and ( iBuild ~= GameInfoTypes.BUILD_MINE or p.hills ); end
 	function u:CanRangeStrikeAt( x, y ) return self.ranged and Map.PlotDistance( self.x, self.y, x, y ) <= 2; end
@@ -224,6 +234,10 @@ end
 
 local function MakeCity( iOwner, sName, x, y )
 	local c = { owner = iOwner, name = sName, x = x, y = y, prod = false };
+	function c:GetX() return self.x; end
+	function c:GetY() return self.y; end
+	function c:GetProductionBuilding() return -1; end
+	function c:GetReligiousMajority() return -1; end
 	Map.GetPlot( x, y ).city = c;
 	function c:GetID() return 1; end
 	function c:GetName() return self.name; end
@@ -333,8 +347,11 @@ Game = {
 		end
 		Log( "Move unit#" .. pSelected.id .. " to " .. p:GetX() .. "," .. p:GetY() .. ( bShift and " (queued)" or "" ) );
 	end,
-	SelectionListGameNetMessage = function( m, iMission, d1, d2, _, _, bShift )
+	SelectionListGameNetMessage = function( m, iMission, d1, d2, iFlags, _, bShift )
 		if MOCK_ORDER then MOCK_ORDER( "mission", pSelected, iMission, bShift ); end
+		if iMission == MissionTypes.MISSION_ESTABLISH_TRADE_ROUTE then
+			return Log( "TradeRoute " .. d1 .. " " .. d2 .. " " .. iFlags );
+		end
 		if iMission == MissionTypes.MISSION_RANGE_ATTACK then
 			local e, i = EnemyAt( Map.GetPlot( d1, d2 ) );
 			if e then local bKill = Hit( e, i, 30 ); pSelected.moves = 0; pSelected.attacked = true; Log( "Ranged unit#" .. pSelected.id .. " hits " .. d1 .. "," .. d2 .. ( bKill and " (kill)" or "" ) ); return; end
@@ -369,13 +386,19 @@ end
 Controls = setmetatable( {}, { __index = function( t, k ) local c = Control(); rawset( t, k, c ); return c; end } );
 ContextPtr = {
 	BuildInstanceForControl = function( self, sName, t )
-		t.Text = { SetText = function( _, s ) print( "  " .. string.gsub( s, "%[[%u_]+%]", "" ) ); end, GetSizeY = function() return 20; end };
+		t.Text = { SetText = function( _, s ) if MOCK_REPLY then MOCK_REPLY( s ); end; print( "  " .. string.gsub( s, "%[[%u_]+%]", "" ) ); end, GetSizeY = function() return 20; end };
 		t.Box = Control();
 	end,
 	SetInputHandler = function() end, SetUpdate = function( self, f ) UPDATE = f; end, SetHide = function() end,
 	LookUpControl = function() return nil; end,
 };
-local function Event() return setmetatable( {}, { __index = function() return function() end; end, __call = function() end } ); end
+local function Event()
+	local t = {};
+	return setmetatable( { Add = function( f ) table.insert( t, f ); end }, {
+		__index = function() return function() end; end,
+		__call = function( _, ... ) for _, f in ipairs( t ) do f( ... ); end end,
+	} );
+end
 Events = setmetatable( {}, { __index = function( t, k ) local e = Event(); rawset( t, k, e ); return e; end } );
 UIManager = { DequeuePopup = function() end };
 local tUserData = {};
@@ -383,3 +406,125 @@ Modding = { OpenUserData = function() return { GetValue = function( k ) return t
 math.randomseed( 1 );
 
 MOCK_MAKE_UNIT = MakeUnit;
+
+-- Choice fixtures are installed by prompts_choices so the other suites keep their original world.
+function MOCK_CHOICES()
+	local function Extend( sTable, rows )
+		local t = GameInfo[ sTable ]._rows;
+		for _, row in ipairs( rows ) do table.insert( t, row ); end
+		GameInfo[ sTable ] = Table( t );
+		for _, row in ipairs( rows ) do GameInfoTypes[ row.Type ] = row.ID; end
+	end
+	for _, entry in ipairs( {
+		{ "PROPHET", "Great Prophet", true }, { "MISSIONARY", "Missionary" },
+		{ "CARAVAN", "Caravan" }, { "ENGINEER", "Great Engineer", true },
+	} ) do
+		local suffix, name, person = unpack( entry );
+		local class, unit = "UNITCLASS_" .. suffix, "UNIT_" .. suffix;
+		Extend( "UnitClasses", { { Type = class, Description = name, DefaultUnit = unit } } );
+		Extend( "Units", { { Type = unit, Class = class, Description = name, Cost = 0, Combat = 0,
+			RangedCombat = 0, Domain = "DOMAIN_LAND", Special = person and "SPECIALUNIT_PEOPLE" or nil } } );
+		local u = MakeUnit( 0, unit, 5, 5 );
+		function u:GetReligion() return 1; end
+		table.insert( MY_UNITS, u );
+	end
+	GameInfo.Beliefs = Table{
+		{ Type = "BELIEF_WAR", ShortDescription = "God of War" }, { Type = "BELIEF_CRAFT", ShortDescription = "God of Craftsmen" },
+		{ Type = "BELIEF_TITHE", ShortDescription = "Tithe" }, { Type = "BELIEF_FEED", ShortDescription = "Feed the World" },
+		{ Type = "BELIEF_CATHEDRALS", ShortDescription = "Cathedrals" }, { Type = "BELIEF_JIZYA", ShortDescription = "Jizya" },
+	};
+	GameInfo.Religions = Table{ { Description = "Pantheon" }, { Description = "Catholicism" }, { Description = "Islam" } };
+	GameInfo.Belief_ResourceYieldChanges = Table{};
+	GameInfo.GoodyHuts = Table{ { ChooseDescription = "Gold" }, { ChooseDescription = "Culture" } };
+	Extend( "PolicyBranchTypes", {
+		{ Type = "POLICY_BRANCH_FREEDOM", Description = "Freedom" },
+		{ Type = "POLICY_BRANCH_ORDER", Description = "Order" },
+		{ Type = "POLICY_BRANCH_AUTOCRACY", Description = "Autocracy" },
+	} );
+	Game.GetAvailablePantheonBeliefs = function() return { 0, 1 }; end;
+	Game.GetAvailableFounderBeliefs = function() return { 2 }; end;
+	Game.GetAvailableFollowerBeliefs = function() return { 3, 4 }; end;
+	Game.GetAvailableEnhancerBeliefs = function() return { 5 }; end;
+	Game.GetBeliefsInReligion = function() return { 2, 3 }; end;
+	Game.GetNumReligionsStillToFound = function() return 2; end;
+	Game.GetReligionName = function( id ) return GameInfo.Religions[ id ].Description; end;
+	GameDefines.MAX_MAJOR_CIVS = 2;
+	ReligionTypes = { RELIGION_PANTHEON = 0 };
+	BeliefTypes = { NO_BELIEF = -1 };
+	TaskTypes = { TASK_ANNEX_PUPPET = 1, TASK_CREATE_PUPPET = 2, TASK_RAZE = 3, TASK_CHANGE_WORKING_PLOT = 4 };
+	CityAIFocusTypes = { CITY_AI_FOCUS_TYPE_PRODUCTION = 2, NO_CITY_AI_FOCUS_TYPE = -1 };
+	SkirmishTradeRoute = { MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT = 32 };
+	YieldTypes.YIELD_SCIENCE = 3;
+	Locale.Lookup = Locale.ConvertTextKey;
+	Locale.Compare = function( a, b ) return a == b and 0 or ( a < b and -1 or 1 ); end;
+	ActionSubTypes.ACTIONSUBTYPE_MISSION = 8;
+	for i, s in ipairs( { "HURRY", "SPREAD_RELIGION", "FOUND_RELIGION", "ENHANCE_RELIGION", "ESTABLISH_TRADE_ROUTE" } ) do
+		MissionTypes[ "MISSION_" .. s ] = 20 + i;
+		GameInfoActions[ 20 + i ] = { Type = "MISSION_" .. s, SubType = 8, MissionData = 20 + i };
+	end
+	local fCan = Game.CanHandleAction;
+	Game.CanHandleAction = function( i ) return i >= 21 or fCan( i ); end;
+
+	local p = Players[ 0 ];
+	function p:CanCreatePantheon() return not self.pantheon; end
+	function p:HasCreatedPantheon() return self.pantheon == true; end
+	function p:HasCreatedReligion() return self.religion ~= nil; end
+	function p:GetReligionCreatedByPlayer() return self.religion or -1; end
+	function p:IsTraitBonusReligiousBelief() return false; end
+	function p:MayNotAnnex() return false; end
+	function p:CanRaze() return true; end
+	function p:GetUnhappinessForecast( annex, puppet ) return annex and 6 or 3; end
+	function p:GetUnhappiness() return 2; end
+	function p:GetLateGamePolicyTree() return self.ideology or -1; end
+	function p:GetNumFreeGreatPeople() return self.freePeople or 0; end
+	function p:GetNumFaithGreatPeople() return self.faithPeople or 0; end
+	function p:IsPolicyBranchFinished() return true; end
+	function p:CanGetGoody() return true; end
+	function p:CanTrain() return true; end
+	function p:GetCityByID( id )
+		for _, city in ipairs( self.cities ) do if city:GetID() == id then return city; end end
+	end
+	Players[ 1 ].HasCreatedReligion = function() return false; end;
+	local rome = p:GetCapitalCity();
+	function rome:GetProductionBuilding() return GameInfoTypes.BUILDING_MONUMENT; end
+	GameInfo.BuildingClasses.BUILDINGCLASS_MONUMENT.MaxGlobalInstances = 1;
+	function rome:CanBuyPlotAt( x, y ) return x == 6 and y == 5; end
+	function rome:GetBuyPlotCost() return 30; end
+	function rome:GetReligiousMajority() return -1; end
+	function rome:IsHolyCityAnyReligion() return false; end
+	function rome:CanWork( plot ) return plot == Map.GetPlot( 6, 5 ); end
+	function rome:GetCityPlotIndex( plot ) return self:CanWork( plot ) and 3 or -1; end
+	function rome:IsWorkingPlot() return false; end
+	function rome:IsForcedAvoidGrowth() return self.avoidGrowth == true; end
+	Map.GetPlot( 6, 5 ).resource = GameInfoTypes.RESOURCE_IRON;
+	local paris = Players[ 1 ]:GetCapitalCity();
+	local berlin = MakeCity( 1, "Berlin", 11, 6 );
+	table.insert( Players[ 1 ].cities, berlin );
+	function p:GetPotentialInternationalTradeRouteDestinations()
+		return {
+			{ X = berlin.x, Y = berlin.y, TradeConnectionType = 0, Yields = { {}, {}, { Mine = 200 }, { Mine = 100 } } },
+			{ X = paris.x, Y = paris.y, TradeConnectionType = 0, Yields = { {}, {}, { Mine = 400 }, { Mine = 200 } } },
+		};
+	end
+	for _, city in ipairs( { rome, paris, berlin } ) do
+		local plot = city:Plot();
+		function plot:GetPlotIndex() return self.y * W + self.x; end
+	end
+	local captured = MakeCity( 0, "Lyon", 8, 5 );
+	function captured:GetID() return 2; end
+	table.insert( p.cities, captured );
+	for _, name in ipairs( { "FoundPantheon", "FoundReligion", "EnhanceReligion", "GreatPersonChoice",
+		"FaithGreatPersonChoice", "IdeologyChoice", "DoTask", "LiberateMinor", "GoodyChoice", "SetCityAIFocus",
+		"SetCityAvoidGrowth", "CityBuyPlot" } ) do
+		Network[ "Send" .. name ] = function( ... )
+			local t = {};
+			for i = 1, select( "#", ... ) do t[ i ] = tostring( select( i, ... ) ); end
+			Log( "Send" .. name .. " " .. table.concat( t, " " ) );
+			if name == "FoundPantheon" then p.pantheon = true; end
+			if name == "FoundReligion" then p.religion = select( 2, ... ); end
+			if name == "GreatPersonChoice" then p.freePeople = p.freePeople - 1; end
+			if name == "IdeologyChoice" then p.ideology = select( 2, ... ); end
+			if name == "SetCityAvoidGrowth" then rome.avoidGrowth = select( 2, ... ); end
+		end;
+	end
+end

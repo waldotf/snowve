@@ -213,6 +213,20 @@ end
 --------------------------------------------------------------------------------------------------------------------
 local W = nil;
 local TAC = {};
+local CHO = {};
+-- Unit type or the same class ("UNIT_PROPHET" also matches a civ's unique prophet)
+function CHO.IsUnit( row, sType )
+	return row and ( row.Type == sType or row.Class == ( sType:gsub( "^UNIT_", "UNITCLASS_" ) ) );
+end
+-- Fill in the founder, follower, enhancer and reformation preferences here.
+CHO.PREFER = {
+	pantheon = {
+		"God of Agriculture", "God of Craftsmen", "Goddess of the Fields", "Sun God", "Tears of the Gods", "God of War",
+		"Stone Circles", "Religious Idols", "Mystic Rituals", "Earth Mother", "Monument to the Gods", "Ritual Sacrifice",
+		"Goddess of Festivals", "God of the Sea", "Spirit Trees",
+	},
+	founder = {}, follower = {}, enhancer = {}, reformation = {},
+};
 
 local CATEGORY_WORDS = {
 	["unit"] = "ANY", ["units"] = "ANY", ["army"] = "MILITARY", ["armies"] = "MILITARY", ["troops"] = "MILITARY",
@@ -281,6 +295,7 @@ local ACTION_WORDS = {
 	{ "LOOK", { "look at", "show me", "where is", "where are", "center on", "focus on", "find", "locate", "camera",
 		"go look at" } },
 	{ "RESEARCH", { "research", "study", "learn", "discover", "tech", "go for", "aim for" } },
+	{ "CHOOSE", { "choose", "pick", "take", "select", "go with", "i want", "lets go with", "let s go with", "we want" } },
 	{ "ADOPT", { "adopt", "unlock", "take the policy", "pick the policy", "choose the policy", "policy", "open" } },
 	{ "BUY", { "buy", "purchase", "rush buy", "rush", "pay for" } },
 	{ "UPGRADE", { "upgrade" } },
@@ -321,7 +336,11 @@ local function BuildWordLists()
 	for row in GameInfo.Units() do
 		local tClass = GameInfo.UnitClasses[ row.Class ];
 		if tClass then
-			AddWords( W.Unit, Txt( row.Description ), { Class = tClass.ID } );
+			local sName = Txt( row.Description );
+			AddWords( W.Unit, sName, { Class = tClass.ID } );
+			if row.Special == "SPECIALUNIT_PEOPLE" and string.sub( sName, 1, 6 ) == "Great " then
+				AddWords( W.Unit, string.sub( sName, 7 ), { Class = tClass.ID } );
+			end
 		end
 	end
 	AddWords( W.Unit, "gdr", { Class = GameInfoTypes.UNITCLASS_MECH } );
@@ -2149,7 +2168,7 @@ function A.SETTLE( c )
 end
 
 -- Worker builds ("build a mine on the hill near Rome", "road to Paris")
-local function WorkerBuild( c, tBuild )
+local function WorkerBuild( c, tBuild, pBuilder, sBuilder )
 	local iBuild = tBuild.Build;
 	local tBuildInfo = GameInfo.Builds[ iBuild ];
 	-- "build a mine", "remove forest"
@@ -2158,9 +2177,14 @@ local function WorkerBuild( c, tBuild )
 	local _, sDest = SplitAt( c.After, { "to", "towards", "toward" } );
 	local d = Describe( c.Text, c.Cities );
 	local tGuesses = {};
-	local function CanWork( u ) return IsWorker( u ) and u:MovesLeft() > 0; end
+	local function CanWork( u )
+		if u:MovesLeft() <= 0 then return false; end
+		if pBuilder then return pBuilder == u; end
+		if sBuilder then return CHO.IsUnit( GameInfo.Units[ u:GetUnitType() ], sBuilder ); end
+		return IsWorker( u );
+	end
 	local tWorkers = OwnUnits( d, CanWork );
-	if #tWorkers == 0 then return Fail( "you don't have a worker that can move right now." ); end
+	if #tWorkers == 0 then return Fail( "you don't have " .. ( sBuilder and "a great person for that build" or "a worker" ) .. " that can move right now." ); end
 
 	-- Roads to a city: route-to mission
 	if tBuild.Route and sDest then
@@ -2194,7 +2218,11 @@ local function WorkerBuild( c, tBuild )
 		end
 		if pPlot == nil then return Fail( "I couldn't find a tile like that where I could " .. sWhat .. "." ); end
 		SortUnits( tWorkers, d, pPlot );
-		if not d.Named then u = tWorkers[ 1 ]; end
+		if not d.Named then
+			for _, w in ipairs( tWorkers ) do
+				if ( tBuild.Route or pPlot:GetOwner() == g_iPlayer ) and w:CanBuild( pPlot, iBuild, false, true ) then u = w; break; end
+			end
+		end
 	else
 		if u:CanBuild( u:GetPlot(), iBuild, false, true ) then
 			pPlot = u:GetPlot();
@@ -2217,7 +2245,9 @@ local function WorkerBuild( c, tBuild )
 			table.insert( tGuesses, "you didn't say where, so I picked the nearest tile that allows it, " .. Where( pPlot ) );
 		end
 	end
-	if not d.Named and #tWorkers > 1 then table.insert( tGuesses, "you didn't say which worker, so I used " .. UnitDesc( u ) ); end
+	if not d.Named and ( sBuilder or #tWorkers > 1 ) then
+		table.insert( tGuesses, "I used " .. UnitDesc( u ) );
+	end
 	SelectUnit( u );
 	if u:GetPlot() == pPlot then
 		PushMission( MissionTypes.MISSION_BUILD, iBuild, -1, false );
@@ -2306,6 +2336,24 @@ local function CityBuild( c, bBuy )
 	if sCityGuess then table.insert( tGuesses, sCityGuess ); end
 
 	local iOrder, iID, sName = PromptItem( city, c.After );
+	local row = iOrder == OrderTypes.ORDER_TRAIN and GameInfo.Units[ iID ];
+	local bFaith = bBuy and ( Has( c.Text, "faith" ) or ( row and
+		( row.Special == "SPECIALUNIT_PEOPLE" or CHO.IsUnit( row, "UNIT_MISSIONARY" ) or CHO.IsUnit( row, "UNIT_INQUISITOR" ) ) ) );
+	if bBuy and #d.Cities > 0 and d.Cities[ 1 ] ~= city then return Fail( "name one of our cities." ); end
+	if bFaith and not iOrder then return Fail( "say what to buy with Faith." ); end
+	if bFaith and #d.Cities == 0 and not d.Capital then
+		local iUnit = iOrder == OrderTypes.ORDER_TRAIN and iID or -1;
+		local iBuilding = iOrder == OrderTypes.ORDER_CONSTRUCT and iID or -1;
+		local iProject = iOrder == OrderTypes.ORDER_CREATE and iID or -1;
+		local pFirst;
+		for candidate in Players[ g_iPlayer ]:Cities() do
+			if candidate:IsCanPurchase( true, true, iUnit, iBuilding, iProject, YieldTypes.YIELD_FAITH ) then
+				pFirst = pFirst or candidate;
+				if CHO.IsUnit( row, "UNIT_PROPHET" ) and candidate:IsHolyCityAnyReligion() then pFirst = candidate; break; end
+			end
+		end
+		if pFirst then city, tGuesses = pFirst, { "I used " .. pFirst:GetName() }; end
+	end
 	if iOrder == nil then
 		local bMil = d.Category == "MILITARY" or d.Category == "ANY" or Has( c.Text, "unit" ) or Has( c.Text, "defense" );
 		if g_bSmart and not bMil then
@@ -2319,12 +2367,11 @@ local function CityBuild( c, bBuy )
 			table.insert( tGuesses, "you didn't say what, so I picked " .. sName .. " (it seemed cheap)" );
 		end
 	end
-	if not CanCityDo( city, iOrder, iID ) then
+	if not bFaith and not CanCityDo( city, iOrder, iID ) then
 		return Fail( city:GetName() .. " can't " .. ( bBuy and "buy" or "build" ) .. " " .. sName .. " right now." );
 	end
 
 	if bBuy then
-		local bFaith = Has( c.Text, "faith" );
 		local iYield = bFaith and YieldTypes.YIELD_FAITH or YieldTypes.YIELD_GOLD;
 		local iUnit = iOrder == OrderTypes.ORDER_TRAIN and iID or -1;
 		local iBuilding = iOrder == OrderTypes.ORDER_CONSTRUCT and iID or -1;
@@ -2588,6 +2635,887 @@ function A.UPGRADE( c )
 	Reply( ( #tDo == 1 and UnitName( tDo[ 1 ] ) or Plural( #tDo, "unit" ) ) .. " upgraded.", tGuesses );
 end
 
+CHO.Pending = {};
+CHO.Notifications = {};
+CHO.NotificationKinds = {
+	NOTIFICATION_FOUND_PANTHEON = "pantheon", NOTIFICATION_ADD_REFORMATION_BELIEF = "pantheon",
+	NOTIFICATION_FOUND_RELIGION = "religion", NOTIFICATION_ENHANCE_RELIGION = "religion",
+	NOTIFICATION_FREE_GREAT_PERSON = "greatperson", NOTIFICATION_FAITH_GREAT_PERSON = "faithperson",
+	NOTIFICATION_CHOOSE_IDEOLOGY = "ideology",
+};
+CHO.BlockKinds = {
+	ENDTURN_BLOCKING_FOUND_PANTHEON = "pantheon", ENDTURN_BLOCKING_ADD_REFORMATION_BELIEF = "pantheon",
+	ENDTURN_BLOCKING_FOUND_RELIGION = "religion", ENDTURN_BLOCKING_ENHANCE_RELIGION = "religion",
+	ENDTURN_BLOCKING_FREE_ITEMS = "greatperson", ENDTURN_BLOCKING_FAITH_GREAT_PERSON = "faithperson",
+	ENDTURN_BLOCKING_CHOOSE_IDEOLOGY = "ideology",
+};
+CHO.Popup = {
+	BUTTONPOPUP_FOUND_PANTHEON = { "ChoosePantheon", "pantheon" },
+	BUTTONPOPUP_FOUND_RELIGION = { "ChooseReligion", "religion" },
+	BUTTONPOPUP_CITY_CAPTURED = { "GenericPopup", "city" },
+	BUTTONPOPUP_CHOOSE_FREE_GREAT_PERSON = { "ChooseFreeItem", "greatperson" },
+	BUTTONPOPUP_CHOOSE_FAITH_GREAT_PERSON = { "ChooseFaithGreatPerson", "faithperson" },
+	BUTTONPOPUP_CHOOSE_IDEOLOGY = { "ChooseIdeology", "ideology" },
+	BUTTONPOPUP_CHOOSE_GOODY_HUT_REWARD = { "ChooseGoodyHutRewardPopup", "goody" },
+	BUTTONPOPUP_CHOOSE_INTERNATIONAL_TRADE_ROUTE = { "ChooseInternationalTradeRoute" },
+};
+CHO.Order = { "pantheon", "religion", "city", "greatperson", "faithperson", "ideology", "goody" };
+CHO.BeliefAPI = {
+	pantheon = "GetAvailablePantheonBeliefs", enhanced = "GetAvailableEnhancedPantheonBeliefs",
+	reformation = "GetAvailableReformationBeliefs", founder = "GetAvailableFounderBeliefs",
+	follower = "GetAvailableFollowerBeliefs", enhancer = "GetAvailableEnhancerBeliefs",
+	bonus = "GetAvailableBonusBeliefs",
+};
+CHO.CityWords = {
+	{ "annex", "keep", "occupy" }, { "puppet" },
+	{ "raze", "burn", "destroy" }, { "liberate", "free", "give back" },
+};
+CHO.CityTasks = { "TASK_ANNEX_PUPPET", "TASK_CREATE_PUPPET", "TASK_RAZE" };
+CHO.PersonRank = { UNIT_ENGINEER = 1, UNIT_SCIENTIST = 2, UNIT_MERCHANT = 3, UNIT_PROPHET = 4 };
+CHO.FaithBranches = {
+	UNIT_MERCHANT = "COMMERCE", UNIT_SCIENTIST = "RATIONALISM", UNIT_WRITER = "AESTHETICS",
+	UNIT_ARTIST = "AESTHETICS", UNIT_MUSICIAN = "AESTHETICS", UNIT_GREAT_GENERAL = "HONOR",
+	UNIT_GREAT_ADMIRAL = "EXPLORATION", UNIT_ENGINEER = "TRADITION",
+};
+
+function CHO.Add( t, iID, sName, tAliases )
+	table.insert( t, { ID = iID, Name = sName, Aliases = tAliases } );
+end
+
+function CHO.Match( s, t, bExact )
+	local tExact, tPartial = {}, {};
+	for _, o in ipairs( t ) do
+		local sName = Normalize( o.Name );
+		if string.find( s, sName, 1, true ) or ( o.Aliases and HasAny( s, o.Aliases ) ) then
+			table.insert( tExact, o );
+		elseif not bExact then
+			for word in string.gmatch( s, "%S+" ) do
+				if #word > 2 and not Has( " the and with our choose pick take select want religion pantheon reformation enhance found please ", word )
+					and Has( sName, word ) then
+					table.insert( tPartial, o );
+					break;
+				end
+			end
+		end
+	end
+	if #tExact == 1 then return tExact[ 1 ]; end
+	if #tExact == 0 and #tPartial == 1 then return tPartial[ 1 ]; end
+	return nil, #tExact > 1 or #tPartial > 1;
+end
+
+function CHO.Beliefs( sSlot, tUsed )
+	local t = {};
+	for _, iID in ipairs( Game[ CHO.BeliefAPI[ sSlot ] ]() ) do
+		local row = GameInfo.Beliefs[ iID ];
+		if row and not ( tUsed and tUsed[ iID ] ) then
+			CHO.Add( t, iID, Locale.Lookup( row.ShortDescription ) );
+		end
+	end
+	return t;
+end
+
+function CHO.SmartBelief( sSlot, tOptions )
+	local t = tOptions or CHO.Beliefs( sSlot );
+	for _, sName in ipairs( CHO.PREFER[ sSlot ] or {} ) do
+		for _, o in ipairs( t ) do
+			if o.Name == sName then
+				local bResource = Has( " god of agriculture goddess of the fields sun god religious idols mystic rituals earth mother tears of the gods goddess of festivals ", string.lower( sName ) );
+				if not bResource then return o; end
+				local tResources, n = {}, 0;
+				for row in GameInfo.Belief_ResourceYieldChanges{ BeliefType = GameInfo.Beliefs[ o.ID ].Type } do
+					local iResource = GameInfoTypes[ row.ResourceType ];
+					if iResource then tResources[ iResource ] = true; end
+				end
+				for i = 0, Map.GetNumPlots() - 1 do
+					local p = Map.GetPlotByIndex( i );
+					if p:GetOwner() == g_iPlayer and tResources[ p:GetResourceType() ] then
+						n = n + 1;
+						if n == 2 then return o; end
+					end
+				end
+			end
+		end
+	end
+	return t[ 1 ];
+end
+
+function CHO.Slots( q )
+	local p = Players[ g_iPlayer ];
+	if not q.Info.Option1 then return { "follower", "enhancer" }; end
+	local t = {};
+	if not p:HasCreatedPantheon() then table.insert( t, "pantheon" ); end
+	table.insert( t, "founder" );
+	table.insert( t, "follower" );
+	if p:IsTraitBonusReligiousBelief() then table.insert( t, "bonus" ); end
+	return t;
+end
+
+function CHO.Religions( bAvailable )
+	local t, tTaken = {}, {};
+	for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local p = Players[ i ];
+		if p and p:IsEverAlive() and p:HasCreatedReligion() then
+			tTaken[ p:GetReligionCreatedByPlayer() ] = true;
+		end
+	end
+	for row in GameInfo.Religions() do
+		if row.ID > ReligionTypes.RELIGION_PANTHEON and ( not bAvailable or not tTaken[ row.ID ] ) then
+			CHO.Add( t, row.ID, Locale.Lookup( row.Description ) );
+		end
+	end
+	table.sort( t, function( a, b ) return Locale.Compare( a.Name, b.Name ) < 0; end );
+	return t;
+end
+
+function CHO.Options( sKind, q )
+	local p, info, t = Players[ g_iPlayer ], q.Info, {};
+	if sKind == "pantheon" then return CHO.Beliefs( q.Slot ); end
+	if sKind == "religion" then
+		local tUsed = {};
+		for _, o in pairs( q.Beliefs ) do tUsed[ o.ID ] = true; end
+		for _, sSlot in ipairs( CHO.Slots( q ) ) do
+			if not q.Beliefs[ sSlot ] then
+				for _, o in ipairs( CHO.Beliefs( sSlot, tUsed ) ) do
+					if not tUsed[ o.ID ] then table.insert( t, o ); tUsed[ o.ID ] = true; end
+				end
+			end
+		end
+	elseif sKind == "city" then
+		local city = p:GetCityByID( info.Data1 );
+		if city then
+			if not p:MayNotAnnex() then CHO.Add( t, 1, "annex", CHO.CityWords[ 1 ] ); end
+			CHO.Add( t, 2, "puppet" );
+			if p:CanRaze( city ) then CHO.Add( t, 3, "raze", CHO.CityWords[ 3 ] ); end
+			if ( info.Data5 or -1 ) >= 0 then CHO.Add( t, 4, "liberate", CHO.CityWords[ 4 ] ); end
+		end
+	elseif sKind == "greatperson" or sKind == "faithperson" then
+		local bFaith = sKind == "faithperson";
+		for row in GameInfo.Units{ Special = "SPECIALUNIT_PEOPLE" } do
+			local bAllowed = bFaith or row.Class ~= "UNITCLASS_GREAT_GENERAL";
+			if row.FoundReligion or CHO.IsUnit( row, "UNIT_PROPHET" ) then
+				bAllowed = bAllowed and p:HasCreatedPantheon();
+				if bFaith then bAllowed = bAllowed and ( p:HasCreatedReligion() or Game.GetNumReligionsStillToFound() > 0 ); end
+			end
+			local sBranch = bFaith and CHO.FaithBranches[ row.Type ];
+			if sBranch then bAllowed = bAllowed and p:IsPolicyBranchFinished( GameInfoTypes[ "POLICY_BRANCH_" .. sBranch ] ); end
+			if bAllowed and p:CanTrain( row.ID, true, true, true, false ) then CHO.Add( t, row.ID, Txt( row.Description ) ); end
+		end
+	elseif sKind == "ideology" then
+		for _, sBranch in ipairs( { "FREEDOM", "ORDER", "AUTOCRACY" } ) do
+			local row = GameInfo.PolicyBranchTypes[ "POLICY_BRANCH_" .. sBranch ];
+			if row then CHO.Add( t, row.ID, Txt( row.Description ) ); end
+		end
+	elseif sKind == "goody" then
+		local u = p:GetUnitByID( info.Data2 );
+		if u and u:GetX() == q.X and u:GetY() == q.Y then
+			for row in GameInfo.GoodyHuts() do
+				if p:CanGetGoody( u:GetPlot(), row.ID, u ) then CHO.Add( t, row.ID, Txt( row.ChooseDescription ) ); end
+			end
+		end
+	end
+	return t;
+end
+
+function CHO.HasReligionBelief( p, sColumn )
+	if not p:HasCreatedReligion() then return false; end
+	for _, id in ipairs( Game.GetBeliefsInReligion( p:GetReligionCreatedByPlayer() ) ) do
+		if GameInfo.Beliefs[ id ][ sColumn ] then return true; end
+	end
+	return false;
+end
+
+function CHO.Prune()
+	local p, t = Players[ g_iPlayer ], CHO.Pending;
+	if t.pantheon and t.pantheon.Slot == "pantheon" and not p:CanCreatePantheon( false ) then t.pantheon = nil; end
+	if t.pantheon and ( #CHO.Options( "pantheon", t.pantheon ) == 0 or
+		( t.pantheon.Slot == "reformation" and CHO.HasReligionBelief( p, "Reformation" ) ) ) then t.pantheon = nil; end
+	if t.religion then
+		local info = t.religion.Info;
+		local plot = Map.GetPlot( info.Data1, info.Data2 );
+		if not plot or not plot:GetPlotCity() or plot:GetOwner() ~= g_iPlayer or
+			( info.Option1 and ( p:HasCreatedReligion() or Game.GetNumReligionsStillToFound() == 0 ) ) or
+			( not info.Option1 and ( not p:HasCreatedReligion() or CHO.HasReligionBelief( p, "Enhancer" ) ) ) then t.religion = nil; end
+	end
+	if t.city then
+		for i = #t.city, 1, -1 do
+			local city = p:GetCityByID( t.city[ i ].Info.Data1 );
+			if not city or city:GetOwner() ~= g_iPlayer then table.remove( t.city, i ); end
+		end
+		if #t.city == 0 then t.city = nil; end
+	end
+	if t.greatperson and p:GetNumFreeGreatPeople() <= 0 then t.greatperson = nil; end
+	if t.faithperson and ( p:GetNumFaithGreatPeople() <= 0 or #CHO.Options( "faithperson", t.faithperson ) == 0 ) then
+		t.faithperson = nil;
+	end
+	if t.ideology and p:GetLateGamePolicyTree() >= 0 then t.ideology = nil; end
+	if t.goody and #CHO.Options( "goody", t.goody ) == 0 then t.goody = nil; end
+end
+
+function CHO.Get( sKind, s )
+	local q = CHO.Pending[ sKind ];
+	if sKind ~= "city" or not q then return q; end
+	local bNamed = false;
+	for _, m in ipairs( FindWords( s, CityWords() ) ) do
+		bNamed = true;
+		for i = #q, 1, -1 do
+			if m.Entry.City and m.Entry.City:GetID() == q[ i ].Info.Data1 and m.Entry.City:GetOwner() == g_iPlayer then
+				return q[ i ];
+			end
+		end
+	end
+	if not bNamed then return q[ #q ]; end
+end
+
+function CHO.Question( sKind, q, bAll )
+	local tNames = {};
+	for _, o in ipairs( CHO.Options( sKind, q ) ) do table.insert( tNames, o.Name ); end
+	local sLabel = sKind;
+	if sKind == "city" then sLabel = Players[ g_iPlayer ]:GetCityByID( q.Info.Data1 ):GetName();
+	elseif sKind == "pantheon" and q.Slot ~= "pantheon" then sLabel = q.Slot .. " belief";
+	elseif sKind == "greatperson" then sLabel = "free great person";
+	elseif sKind == "faithperson" then sLabel = "faith great person";
+	elseif sKind == "religion" then sLabel = q.Info.Option1 and "beliefs to found our religion" or "beliefs to enhance our religion"; end
+	local n = bAll and #tNames or 8;
+	if sKind == "city" then return "We took " .. sLabel .. ". What now: " .. JoinList( tNames, n ) .. "?"; end
+	return "Choose " .. sLabel .. ": " .. JoinList( tNames, n ) ..
+		( #tNames > n and '; say "list ' .. sKind .. '" for all' or "" ) .. "?";
+end
+
+function CHO.Receive( sKind, info )
+	if ( sKind == "pantheon" or sKind == "greatperson" or sKind == "faithperson" or sKind == "goody" )
+		and info.Data1 ~= nil and info.Data1 ~= g_iPlayer then return; end
+	local q = { Info = info };
+	if sKind == "goody" then
+		local u = Players[ g_iPlayer ]:GetUnitByID( info.Data2 );
+		if not u then return; end
+		q.X, q.Y = u:GetX(), u:GetY();
+	end
+	if sKind == "pantheon" then q.Slot = ( { [0] = "reformation", "pantheon", "enhanced" } )[ info.Data2 ] or "pantheon"; end
+	if sKind == "religion" then
+		local old = CHO.Pending.religion;
+		if old and old.Info.Data1 == info.Data1 and old.Info.Data2 == info.Data2 and old.Info.Option1 == info.Option1 then q = old; end
+		q.Beliefs = q.Beliefs or {};
+	end
+	if sKind == "city" then
+		local t = CHO.Pending.city or {};
+		for i = #t, 1, -1 do if t[ i ].Info.Data1 == info.Data1 then table.remove( t, i ); end end
+		table.insert( t, q );
+		CHO.Pending.city = t;
+	else
+		CHO.Pending[ sKind ] = q;
+	end
+	CHO.Prune();
+	if CHO.Pending[ sKind ] then Say( CHO.Question( sKind, q ) ); end
+end
+
+function CHO.Religion( q, s, bSmart )
+	local p, info, tGuesses = Players[ g_iPlayer ], q.Info, {};
+	local tSlots, tUsed = CHO.Slots( q ), {};
+	if info.Option1 then
+		local o, bAmbiguous = CHO.Match( s, CHO.Religions( false ) );
+		if o then q.Religion = o; elseif bAmbiguous then return Say( "Which religion should we found?" ); end
+	end
+	-- A named belief may have become unavailable while the question was open.
+	for row in GameInfo.Beliefs() do
+		if Has( s, string.match( Normalize( Locale.Lookup( row.ShortDescription ) ), "^%s*(.-)%s*$" ) ) then
+			local bAvailable = false;
+			for _, sSlot in ipairs( tSlots ) do
+				for _, o in ipairs( CHO.Beliefs( sSlot ) ) do if o.ID == row.ID then bAvailable = true; break; end end
+				if bAvailable then break; end
+			end
+			if not bAvailable then return Say( Locale.Lookup( row.ShortDescription ) .. " is unavailable for this choice." ); end
+		end
+	end
+	local tMissing = {};
+	for _, sSlot in ipairs( tSlots ) do
+		local t = CHO.Beliefs( sSlot, tUsed );
+		local o, bAmbiguous = CHO.Match( s, t );
+		if not o then
+			for _, e in ipairs( t ) do
+				if q.Beliefs[ sSlot ] and e.ID == q.Beliefs[ sSlot ].ID then o = e; break; end
+			end
+			if not o and not bAmbiguous and bSmart then
+				o = CHO.SmartBelief( sSlot, t );
+				if o then table.insert( tGuesses, sSlot .. ": " .. o.Name ); end
+			end
+		end
+		q.Beliefs[ sSlot ] = o;
+		if o then tUsed[ o.ID ] = true; end
+		if not o or bAmbiguous then table.insert( tMissing, sSlot ); end
+	end
+	if #tMissing > 0 then return Say( "Still need " .. JoinList( tMissing ) .. ". " .. CHO.Question( "religion", q ) ); end
+	local r;
+	if info.Option1 then
+		local t = CHO.Religions( true );
+		r = q.Religion or t[ 1 ];
+		local bAvailable = false;
+		for _, o in ipairs( t ) do if r and r.ID == o.ID then bAvailable = true; break; end end
+		if not bAvailable then return Say( "That religion is no longer available. Choose another religion." ); end
+		if not q.Religion then table.insert( tGuesses, "religion: " .. r.Name ); end
+	else
+		local iReligion = p:GetReligionCreatedByPlayer();
+		r = { ID = iReligion, Name = Game.GetReligionName( iReligion ) };
+	end
+	local tIDs, tNames = {}, {};
+	for _, sSlot in ipairs( tSlots ) do
+		local o = q.Beliefs[ sSlot ];
+		table.insert( tIDs, o.ID );
+		table.insert( tNames, o.Name );
+	end
+	if info.Option1 then
+		for i = #tIDs + 1, 4 do tIDs[ i ] = BeliefTypes.NO_BELIEF; end
+		Network.SendFoundReligion( g_iPlayer, r.ID, nil, tIDs[ 1 ], tIDs[ 2 ], tIDs[ 3 ], tIDs[ 4 ], info.Data1, info.Data2 );
+	else
+		Network.SendEnhanceReligion( g_iPlayer, r.ID, nil, tIDs[ 1 ], tIDs[ 2 ], info.Data1, info.Data2 );
+	end
+	CHO.Pending.religion = nil;
+	Reply( r.Name .. ( info.Option1 and " founded" or " enhanced" ) .. " with " .. JoinList( tNames ) .. ".", tGuesses );
+end
+
+function CHO.AnnexCost( city, info )
+	local p = Players[ g_iPlayer ];
+	local iForecast = info.Option1 and p:GetUnhappinessForecast( nil, city ) or p:GetUnhappinessForecast( city, nil );
+	return iForecast - p:GetUnhappiness();
+end
+
+function CHO.SmartOption( sKind, q, t )
+	local p = Players[ g_iPlayer ];
+	if sKind == "pantheon" then return CHO.SmartBelief( q.Slot, t ); end
+	if sKind == "city" then
+		local city = p:GetCityByID( q.Info.Data1 );
+		local iID = not p:MayNotAnnex() and p:GetExcessHappiness() - CHO.AnnexCost( city, q.Info ) >= 0 and 1 or 2;
+		for _, o in ipairs( t ) do if o.ID == iID then return o; end end
+	elseif sKind == "greatperson" or sKind == "faithperson" then
+		local tCount = {};
+		for u in p:Units() do
+			local iType = u:GetUnitType();
+			tCount[ iType ] = ( tCount[ iType ] or 0 ) + 1;
+		end
+		local oBest, iBest;
+		for _, o in ipairs( t ) do
+			local iScore = ( tCount[ o.ID ] or 0 ) * 5 + ( CHO.PersonRank[ GameInfo.Units[ o.ID ].Type ] or 5 );
+			if not iBest or iScore < iBest then oBest, iBest = o, iScore; end
+		end
+		return oBest;
+	elseif sKind == "ideology" then
+		local oBest, iBest;
+		for _, o in ipairs( t ) do
+			local iScore = o.ID == GameInfoTypes.POLICY_BRANCH_ORDER and 1 or 0;
+			for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+				local other = Players[ i ];
+				if i ~= g_iPlayer and other and other:IsAlive() and other:GetTeam() == g_iTeam and other:GetLateGamePolicyTree() == o.ID then
+					iScore = iScore + 2 * other:GetNumPoliciesInBranch( o.ID );
+				end
+			end
+			if not iBest or iScore > iBest then oBest, iBest = o, iScore; end
+		end
+		return oBest;
+	end
+	return t[ 1 ];
+end
+
+function CHO.Answer( sKind, q, s, bSmart )
+	if sKind == "religion" then return CHO.Religion( q, s, bSmart ); end
+	local t = CHO.Options( sKind, q );
+	local o, bAmbiguous = CHO.Match( s, t );
+	local bGuess = not o and not bAmbiguous and bSmart;
+	if bGuess then o = CHO.SmartOption( sKind, q, t ); end
+	if not o then return Say( CHO.Question( sKind, q ) ); end
+	local info, sDone = q.Info;
+	if sKind == "pantheon" then
+		Network.SendFoundPantheon( g_iPlayer, o.ID );
+		sDone = ( q.Slot == "pantheon" and "Pantheon founded: " or "Belief chosen: " ) .. o.Name;
+	elseif sKind == "city" then
+		local city = Players[ g_iPlayer ]:GetCityByID( info.Data1 );
+		local sEffect = ( { "annexed", "puppeted", "razed", "liberated" } )[ o.ID ];
+		sDone = city:GetName() .. " " .. sEffect;
+		if o.ID == 1 then sDone = sDone .. string.format( " (%+d Happiness)", -CHO.AnnexCost( city, info ) ); end
+		if o.ID == 4 then Network.SendLiberateMinor( info.Data5, info.Data1 );
+		else Network.SendDoTask( info.Data1, TaskTypes[ CHO.CityTasks[ o.ID ] ], -1, -1, false, false, false, false ); end
+	elseif sKind == "greatperson" then
+		Network.SendGreatPersonChoice( g_iPlayer, o.ID );
+	elseif sKind == "faithperson" then
+		Network.SendFaithGreatPersonChoice( g_iPlayer, o.ID );
+	elseif sKind == "ideology" then
+		Network.SendIdeologyChoice( g_iPlayer, o.ID );
+		sDone = "Adopted " .. o.Name;
+	elseif sKind == "goody" then
+		local plot = Players[ g_iPlayer ]:GetUnitByID( info.Data2 ):GetPlot();
+		Network.SendGoodyChoice( g_iPlayer, plot:GetX(), plot:GetY(), o.ID, info.Data2 );
+	end
+	if sKind == "city" then
+		for i, pending in ipairs( CHO.Pending.city ) do
+			if pending == q then table.remove( CHO.Pending.city, i ); break; end
+		end
+		if #CHO.Pending.city == 0 then CHO.Pending.city = nil; end
+	else
+		CHO.Pending[ sKind ] = nil;
+	end
+	Reply( ( sDone or "Chose " .. o.Name ) .. ".", bGuess and { "I picked " .. o.Name } or {} );
+end
+
+CHO.Vague = { "do whatever", "your call", "you choose", "dealer choice", "surprise me", "anything" };
+
+function CHO.CityOrder( s )
+	for _, tWords in ipairs( CHO.CityWords ) do if HasAny( s, tWords ) then return true; end end
+	return Has( s, "take" ) and ( HasAny( s, { "it", "city" } ) or #FindWords( s, CityWords() ) > 0 or s == " take " );
+end
+
+function CHO.Kind( s, bList )
+	local tAliases = {
+		pantheon = { "pantheon", "pantheons", "reformation" },
+		religion = { "religion", "religions", "call it", "belief", "beliefs" },
+		city = { "city", "captured city" }, greatperson = { "greatperson", "great people", "free great person" },
+		faithperson = { "faithperson", "faith great person" }, ideology = { "ideology", "ideologies" },
+		goody = { "goody", "goody hut", "reward", "rewards" },
+	};
+	for _, sKind in ipairs( CHO.Order ) do
+		local q = CHO.Get( sKind, s );
+		if q then
+			if HasAny( s, tAliases[ sKind ] ) and ( bList or sKind == "religion" or sKind == "pantheon" ) then return sKind, q; end
+		end
+	end
+	if bList then return; end
+	for _, bExact in ipairs( { true, false } ) do
+		for _, sKind in ipairs( CHO.Order ) do
+			local q = CHO.Get( sKind, s );
+			if q then
+				local o, bAmbiguous = CHO.Match( s, CHO.Options( sKind, q ), bExact );
+				if o or bAmbiguous then return sKind, q; end
+				if sKind == "religion" and q.Info.Option1 and CHO.Match( s, CHO.Religions( false ), bExact ) then return sKind, q; end
+				if sKind == "city" and not bExact and CHO.CityOrder( s ) then return sKind, q; end
+			end
+		end
+	end
+end
+
+function CHO.First()
+	for _, sKind in ipairs( CHO.Order ) do
+		local q = CHO.Get( sKind, " " );
+		if q then return sKind, q; end
+	end
+end
+
+function CHO.BlockKind( iBlock )
+	for key, sKind in pairs( CHO.BlockKinds ) do
+		if EndTurnBlockingTypes[ key ] == iBlock then return sKind; end
+	end
+end
+
+function CHO.BlockQuestion( iBlock )
+	CHO.Prune();
+	local sKind = CHO.BlockKind( iBlock );
+	local q = sKind and CHO.Get( sKind, " " );
+	if not q then sKind, q = CHO.First(); end
+	return q and CHO.Question( sKind, q );
+end
+
+function CHO.OpenBlockingChoice( p, iBlock )
+	local sKind = CHO.BlockKind( iBlock );
+	if not sKind or CHO.Pending[ sKind ] then return false; end
+	local iIndex = p:GetEndTurnBlockingNotificationIndex();
+	if iIndex and iIndex >= 0 then UI.ActivateNotification( iIndex ); return true; end
+	return false;
+end
+
+function A.CHOOSE( c )
+	local sKind, q = CHO.Kind( c.Text );
+	if not q and CHO.Pending.city and CHO.CityOrder( c.Text ) then
+		return Fail( "there's no pending choice for that city." );
+	end
+	if not q then sKind, q = CHO.First(); end
+	if not q then return Fail( "there's no pending choice." ); end
+	if sKind == "city" and Has( c.Text, "take" ) and not CHO.Match( c.Text, CHO.Options( sKind, q ) ) then
+		return CHO.Answer( sKind, q, " annex ", false );
+	end
+	local bVague = HasAny( c.Text, CHO.Vague );
+	local bSmart = ( g_bSmart or g_tAuto ) and ( bVague or sKind == "religion" );
+	CHO.Answer( sKind, q, bVague and " " or c.Text, bSmart );
+end
+
+CHO.Abilities = {
+	{ "FOUND_RELIGION", { "UNIT_PROPHET" }, { "found a religion", "found our religion", "found religion", "found the religion" }, "found a religion" },
+	{ "ENHANCE_RELIGION", { "UNIT_PROPHET" }, { "enhance" }, "enhance our religion" },
+	{ "SPREAD_RELIGION", { "UNIT_MISSIONARY", "UNIT_PROPHET" }, { "spread", "convert", "missionary to" }, "spread religion" },
+	{ "REMOVE_HERESY", { "UNIT_INQUISITOR" }, { "remove heresy" }, "remove heresy" },
+	{ "HURRY", { "UNIT_ENGINEER" }, { "rush the wonder", "rush a wonder", "hurry" }, "hurry production" },
+	{ "DISCOVER", { "UNIT_SCIENTIST" }, { "bulb", "discover a tech", "discover a technology" }, "discover a technology" },
+	{ "TRADE", { "UNIT_MERCHANT" }, { "trade mission" }, "conduct a trade mission" },
+	{ "GOLDEN_AGE", { "UNIT_ARTIST" }, { "golden age" }, "start a golden age" },
+	{ "CREATE_GREAT_WORK", { "UNIT_WRITER", "UNIT_ARTIST", "UNIT_MUSICIAN" }, { "great work", "write", "paint", "compose" }, "create a great work" },
+};
+CHO.PersonBuilds = {
+	citadel = "UNIT_GREAT_GENERAL", manufactory = "UNIT_ENGINEER", academy = "UNIT_SCIENTIST",
+	["customs house"] = "UNIT_MERCHANT", ["holy site"] = "UNIT_PROPHET", landmark = "UNIT_ARTIST",
+};
+
+function CHO.MissionAction( sMission )
+	local iMission = MissionTypes[ "MISSION_" .. sMission ] or GameInfoTypes[ "MISSION_" .. sMission ];
+	if not iMission then return; end
+	for i, row in pairs( GameInfoActions ) do
+		if row.SubType == ActionSubTypes.ACTIONSUBTYPE_MISSION and ( row.MissionData == iMission or row.Type == "MISSION_" .. sMission ) then
+			return i, iMission;
+		end
+	end
+end
+
+function CHO.CanAbility( u, iMission, plot )
+	-- The DLL's Lua wrapper reads the visibility flag as an integer.
+	return iMission and u:CanStartMission( iMission, -1, -1, plot, 0 );
+end
+
+function CHO.Wonder( city )
+	local row = GameInfo.Buildings[ city:GetProductionBuilding() ];
+	local class = row and GameInfo.BuildingClasses[ row.BuildingClass ];
+	return class and class.MaxGlobalInstances > 0 and row.Cost or 0;
+end
+
+function CHO.AbilityCity( u, a, city, bSmart, bWonder )
+	local p = Players[ g_iPlayer ];
+	local sMission = a[ 1 ];
+	local _, iMission = CHO.MissionAction( sMission );
+	local iReligion = ( sMission == "SPREAD_RELIGION" or sMission == "ENHANCE_RELIGION" ) and u:GetReligion();
+	local function Consider( target )
+		local bOwn = target:GetOwner() == g_iPlayer;
+		local pOwner = Players[ target:GetOwner() ];
+		local plot = target:Plot();
+		local iScore = -Dist( u, target );
+		if sMission == "FOUND_RELIGION" then
+			if not bOwn or ( not city and target:GetReligiousMajority() > ReligionTypes.RELIGION_PANTHEON ) then return; end
+		elseif sMission == "ENHANCE_RELIGION" then
+			if not bOwn or ( not target:IsHolyCityForReligion( iReligion ) and target:GetReligiousMajority() ~= iReligion ) then return; end
+		elseif sMission == "SPREAD_RELIGION" then
+			if not city and target:GetReligiousMajority() == iReligion then return; end
+			if not city and bOwn then iScore = iScore + 10000; end
+			if not city and bSmart and bOwn then iScore = iScore + 100 * target:GetPopulation(); end
+		elseif sMission == "TRADE" then
+			if not pOwner:IsMinorCiv() or ( not city and not Teams[ g_iTeam ]:IsHasMet( pOwner:GetTeam() ) ) then return; end
+		elseif not bOwn then return;
+		elseif sMission == "HURRY" and ( bSmart or bWonder ) then
+			local iCost = CHO.Wonder( target );
+			if iCost == 0 then return; end
+			if bSmart then iScore = iScore + 1000 * iCost; end
+		end
+		if sMission == "SPREAD_RELIGION" or sMission == "TRADE" then
+			local pBest, iDist;
+			for _, candidate in ipairs( PlotsAround( plot, 1 ) ) do
+				local n = Dist( u, candidate );
+				if ( not iDist or n < iDist ) and ( candidate == u:GetPlot() or TAC.Passable( candidate, u ) ) and CHO.CanAbility( u, iMission, candidate ) then
+					pBest, iDist = candidate, n;
+				end
+			end
+			plot = pBest;
+		elseif not CHO.CanAbility( u, iMission, plot ) then return; end
+		if sMission == "ENHANCE_RELIGION" and target:IsHolyCityForReligion( iReligion ) then iScore = iScore + 10000; end
+		return plot, iScore;
+	end
+	if city then return Consider( city ); end
+	local pBest, iBest, cityBest;
+	for i = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
+		local other = Players[ i ];
+		if other and other:IsAlive() then
+			for target in other:Cities() do
+				if target:Plot():IsRevealed( g_iTeam, false ) then
+					local plot, iScore = Consider( target );
+					if plot and ( not iBest or iScore > iBest ) then pBest, iBest, cityBest = plot, iScore, target; end
+				end
+			end
+		end
+	end
+	return pBest, iBest, cityBest;
+end
+
+function CHO.AbilityPlot( u, a, city, bSmart, bWonder )
+	if a[ 1 ] == "DISCOVER" or a[ 1 ] == "GOLDEN_AGE" then
+		local _, iMission = CHO.MissionAction( a[ 1 ] );
+		if CHO.CanAbility( u, iMission, u:GetPlot() ) then return u:GetPlot(), 0; end
+	elseif a[ 1 ] == "CREATE_GREAT_WORK" then
+		local _, iMission = CHO.MissionAction( a[ 1 ] );
+		local slot = u:GetGreatWorkSlotType();
+		local p = Players[ g_iPlayer ];
+		local target = city or p:GetCityOfClosestGreatWorkSlot( u:GetX(), u:GetY(), slot );
+		if target and target:GetOwner() == g_iPlayer and
+			( not city or p:GetCityOfClosestGreatWorkSlot( city:GetX(), city:GetY(), slot ) == city ) then
+			if CHO.CanAbility( u, iMission, target:Plot() ) then return target:Plot(), -Dist( u, target ), target; end
+		end
+	else
+		return CHO.AbilityCity( u, a, city, bSmart, bWonder );
+	end
+end
+
+function CHO.ExecuteAbility( c, u, a, plot, city, bGuess, sGuess )
+	local iAction, iMission = CHO.MissionAction( a[ 1 ] );
+	if not iAction then return Fail( "that ability is unavailable." ); end
+	local tGuesses = {};
+	if bGuess then table.insert( tGuesses, "I used " .. UnitDesc( u ) ); end
+	if sGuess then table.insert( tGuesses, sGuess ); end
+	local bMove = u:GetPlot() ~= plot;
+	if city then
+		if #Describe( c.Text, c.Cities ).Cities == 0 then table.insert( tGuesses, "I picked " .. city:GetName() ); end
+	end
+	SelectUnit( u );
+	if bMove then
+		Game.SelectionListMove( plot, false, c.Queued, false );
+		PushMission( iMission, -1, -1, true );
+	else
+		if not Game.CanHandleAction( iAction, plot, false ) then return Fail( UnitName( u ) .. " can't " .. a[ 4 ] .. " here." ); end
+		Game.HandleAction( iAction );
+	end
+	Reply( UnitName( u ) .. " will " .. a[ 4 ] .. ( city and " at " .. city:GetName() or "" ) ..
+		( bMove and " on arrival." or "." ), tGuesses );
+end
+
+function CHO.Ability( s )
+	for _, a in ipairs( CHO.Abilities ) do if HasAny( s, a[ 3 ] ) then return a; end end
+	if Has( s, "engineer" ) and HasAny( s, { "wonder", "rush" } ) then return CHO.Abilities[ 5 ]; end
+end
+
+function CHO.PersonBuild( c, sBuild, u )
+	local t = FindWords( Normalize( sBuild ), W.BuildSorted );
+	if #t == 0 then return Fail( "I can't find the build for " .. sBuild .. "." ); end
+	return WorkerBuild( c, t[ 1 ].Entry, u, CHO.PersonBuilds[ sBuild ] );
+end
+
+function A.ABILITY( c )
+	local d = Describe( c.Text, c.Cities );
+	local a = CHO.Ability( c.Text );
+	local city = d.Cities[ 1 ];
+	if not city and a and HasAny( c.Text, { "to", "in", "at" } ) then return Fail( "I couldn't find the named city." ); end
+	local tUnits = OwnUnits( d, function( u )
+		local row = GameInfo.Units[ u:GetUnitType() ];
+		if u:MovesLeft() <= 0 then return false; end
+		if not a then return row.Special == "SPECIALUNIT_PEOPLE" or CHO.IsUnit( row, "UNIT_MISSIONARY" ) or CHO.IsUnit( row, "UNIT_INQUISITOR" ); end
+		if a[ 1 ] == "GOLDEN_AGE" and row.Special == "SPECIALUNIT_PEOPLE" then return true; end
+		for _, sType in ipairs( a[ 2 ] ) do if CHO.IsUnit( row, sType ) then return true; end end
+		return false;
+	end );
+	if #tUnits == 0 then return Fail( "no suitable unit can move right now." ); end
+	if a then
+		local uBest, pBest, iBest, cityBest;
+		for _, u in ipairs( tUnits ) do
+			local plot, iScore, target = CHO.AbilityPlot( u, a, city, false, Has( c.Text, "wonder" ) );
+			if plot and ( not iBest or iScore > iBest ) then uBest, pBest, iBest, cityBest = u, plot, iScore, city or target; end
+		end
+		if not uBest then return Fail( "there's no eligible place to " .. a[ 4 ] .. ( city and " at " .. city:GetName() or "" ) .. "." ); end
+		return CHO.ExecuteAbility( c, uBest, a, pBest, cityBest, not d.Named );
+	end
+	SortUnits( tUnits, d, city and city:Plot() );
+	local u = tUnits[ 1 ];
+	local sType = GameInfo.Units[ u:GetUnitType() ].Type;
+	local tSkills = {
+		UNIT_ENGINEER = { 5 }, UNIT_SCIENTIST = { 6 }, UNIT_MERCHANT = { 7 },
+		UNIT_PROPHET = { 1, 2, 3 }, UNIT_ARTIST = { 8, 9 }, UNIT_WRITER = { 9 },
+		UNIT_MUSICIAN = { 9 }, UNIT_MISSIONARY = { 3 }, UNIT_INQUISITOR = { 4 },
+	};
+	if not tSkills[ sType ] then return Say( UnitName( u ) .. " can follow the army. Say where to plant a citadel when you want one." ); end
+	local tNames = {};
+	for _, i in ipairs( tSkills[ sType ] ) do
+		local skill = CHO.Abilities[ i ];
+		if g_bSmart then
+			local plot, _, target = CHO.AbilityPlot( u, skill, city, true );
+			if plot then return CHO.ExecuteAbility( c, u, skill, plot, city or target, not d.Named, "I picked " .. skill[ 4 ] ); end
+		end
+		local iAction = CHO.MissionAction( skill[ 1 ] );
+		if iAction then
+			SelectUnit( u );
+			if Game.CanHandleAction( iAction, u:GetPlot(), false ) then table.insert( tNames, skill[ 4 ] ); end
+		end
+	end
+	for sBuild, sBuilder in pairs( CHO.PersonBuilds ) do
+		if CHO.IsUnit( GameInfo.Units[ u:GetUnitType() ], sBuilder ) then
+			if g_bSmart then return CHO.PersonBuild( c, sBuild, u ); end
+			local tBuild = FindWords( Normalize( sBuild ), W.BuildSorted );
+			if tBuild[ 1 ] and u:CanBuild( u:GetPlot(), tBuild[ 1 ].Entry.Build, false, false ) then
+				table.insert( tNames, "build a " .. sBuild );
+			end
+		end
+	end
+	return Say( "What should " .. UnitName( u ) .. " do?" .. ( #tNames > 0 and " It can " .. JoinList( tNames ) .. "." or "" ) );
+end
+
+-- TradeConnectionType values from CvEnums.h. The DLL passes these as numbers.
+CHO.TradeKind = { international = 0, food = 1, production = 2, culture = 3 };
+
+function CHO.TradeUnit( u )
+	local row = GameInfo.Units[ u:GetUnitType() ];
+	return CHO.IsUnit( row, "UNIT_CARAVAN" ) or CHO.IsUnit( row, "UNIT_CARGO_SHIP" );
+end
+
+function CHO.TradePick( tUnits, origin, target, iKind, bSmart )
+	local p = Players[ g_iPlayer ];
+	local best, iBest;
+	for _, u in ipairs( tUnits ) do
+		local city = u:GetPlot():GetPlotCity();
+		if city and city:GetOwner() == g_iPlayer and ( not origin or city == origin ) then
+			for _, route in ipairs( p:GetPotentialInternationalTradeRouteDestinations( u ) ) do
+				local plot = Map.GetPlot( route.X, route.Y );
+				local dest = plot and plot:GetPlotCity();
+				local iType = route.TradeConnectionType;
+				if dest and ( not target or target == dest ) and ( not iKind or iType == iKind ) then
+					local iScore = -Dist( u, dest );
+					if bSmart then
+						if iType == CHO.TradeKind.international then
+							local tYields = route.Yields or {};
+							local gold, science = tYields[ YieldTypes.YIELD_GOLD + 1 ], tYields[ YieldTypes.YIELD_SCIENCE + 1 ];
+							iScore = ( gold and gold.Mine or 0 ) + ( science and science.Mine or 0 );
+						else
+							local iYield = iType == CHO.TradeKind.food and YieldTypes.YIELD_FOOD or
+								( iType == CHO.TradeKind.production and YieldTypes.YIELD_PRODUCTION or YieldTypes.YIELD_CULTURE );
+							iScore = -dest:GetYieldRate( iYield );
+						end
+					end
+					if not iBest or iScore > iBest then
+						best, iBest = { Unit = u, Origin = city, Dest = dest, Plot = plot, Kind = iType }, iScore;
+					end
+				end
+			end
+		end
+	end
+	return best;
+end
+
+function CHO.SendTrade( route, bRepeat, tGuesses )
+	local iFlags = bRepeat and SkirmishTradeRoute and SkirmishTradeRoute.MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT or 0;
+	SelectUnit( route.Unit );
+	Game.SelectionListGameNetMessage( GameMessageTypes.GAMEMESSAGE_PUSH_MISSION, MissionTypes.MISSION_ESTABLISH_TRADE_ROUTE,
+		route.Plot:GetPlotIndex(), route.Kind, iFlags, false, nil );
+	local sKind = route.Kind == CHO.TradeKind.food and "food" or
+		( route.Kind == CHO.TradeKind.production and "production" or
+			( route.Kind == CHO.TradeKind.culture and "culture" or "international" ) );
+	local sArticle = route.Kind == CHO.TradeKind.international and "an " or "a ";
+	Reply( UnitName( route.Unit ) .. " starts " .. sArticle .. sKind .. " route from " .. route.Origin:GetName() .. " to " ..
+		route.Dest:GetName() .. ( iFlags ~= 0 and " with auto-repeat." or "." ), tGuesses );
+end
+
+function A.TRADE_ROUTE( c )
+	local d = Describe( c.Text, c.Cities );
+	local _, sOrigin = SplitAt( c.Text, { "from" } );
+	local _, sTarget = SplitAt( c.Text, { "to" } );
+	local origin = sOrigin and Describe( sOrigin, c.Cities ).Cities[ 1 ];
+	local target = sTarget and Describe( sTarget, c.Cities ).Cities[ 1 ] or ( not sOrigin and d.Cities[ 1 ] );
+	if sOrigin and not origin then return Fail( "I couldn't find the origin city." ); end
+	if sTarget and not target then return Fail( "I couldn't find the destination city." ); end
+	local iKind;
+	if Has( c.Text, "food" ) then iKind = CHO.TradeKind.food;
+	elseif Has( c.Text, "production" ) then iKind = CHO.TradeKind.production;
+	elseif HasAny( c.Text, { "gold", "international" } ) then iKind = CHO.TradeKind.international; end
+	local tUnits = OwnUnits( d, function( u ) return CHO.TradeUnit( u ) and u:IsReadyToMove(); end );
+	local route = CHO.TradePick( tUnits, origin, target, iKind, g_bSmart );
+	if not route then
+		if origin then
+			local bThere = false;
+			for _, u in ipairs( tUnits ) do if u:GetPlot():GetPlotCity() == origin then bThere = true; break; end end
+			if not bThere then return Fail( "the trade unit must be in " .. origin:GetName() .. "." ); end
+		end
+		return Fail( "there's no valid trade route for that order." );
+	end
+	local tGuesses = {};
+	if not target then table.insert( tGuesses, "I picked " .. route.Dest:GetName() ); end
+	if not origin then table.insert( tGuesses, "I used " .. route.Origin:GetName() .. " as the origin" ); end
+	if not d.Named then table.insert( tGuesses, "I used " .. UnitDesc( route.Unit ) ); end
+	if not iKind then
+		for sKind, iType in pairs( CHO.TradeKind ) do
+			if iType == route.Kind then table.insert( tGuesses, "I picked a route of type " .. sKind ); break; end
+		end
+	end
+	CHO.SendTrade( route, HasAny( c.Text, { "repeat", "keep", "auto", "forever" } ), tGuesses );
+end
+
+CHO.Focus = {
+	food = "FOOD", production = "PRODUCTION", gold = "GOLD", science = "SCIENCE", culture = "CULTURE", faith = "FAITH",
+	["great people"] = "GREAT_PEOPLE", balanced = "DEFAULT", default = "DEFAULT",
+};
+
+function A.CITY_MANAGE( c )
+	local d = Describe( c.Text, c.Cities );
+	local city, sGuess = PromptCity( d, "MANAGE" );
+	if not city or ( #d.Cities > 0 and d.Cities[ 1 ] ~= city ) then return Fail( "name one of our cities." ); end
+	local tGuesses = sGuess and { sGuess } or {};
+	if Has( c.Text, "focus" ) then
+		for sName, sEnum in pairs( CHO.Focus ) do
+			if Has( c.Text, sName ) then
+				local iFocus = sEnum == "DEFAULT" and CityAIFocusTypes.NO_CITY_AI_FOCUS_TYPE or CityAIFocusTypes[ "CITY_AI_FOCUS_TYPE_" .. sEnum ];
+				Network.SendSetCityAIFocus( city:GetID(), iFocus );
+				return Reply( city:GetName() .. " now has " .. sName .. " focus.", tGuesses );
+			end
+		end
+		return Fail( "say what the city should focus on." );
+	end
+	if HasAny( c.Text, { "grow", "growing", "growth" } ) then
+		local bAvoid = Has( c.Text, "stop" );
+		if city:IsForcedAvoidGrowth() ~= bAvoid then Network.SendSetCityAvoidGrowth( city:GetID(), bAvoid ); end
+		return Reply( city:GetName() .. ( bAvoid and " will avoid growth." or " can grow." ), tGuesses );
+	end
+	local bWork = Has( c.Text, "work" );
+	local iRadius = bWork and ( GameDefines.MAXIMUM_WORK_PLOT_DISTANCE or 3 ) or ( GameDefines.MAXIMUM_BUY_PLOT_DISTANCE or 3 );
+	local best, iBest, iIndex;
+	for _, plot in ipairs( PlotsAround( city:Plot(), iRadius ) ) do
+		local x, y = plot:GetX(), plot:GetY();
+		local iRes = plot:GetResourceType( g_iTeam );
+		local idx = bWork and city:GetCityPlotIndex( plot ) or -1;
+		if ( not d.Coord or d.Coord == plot ) and ( not d.Resource or d.Resource == iRes ) and
+			( not d.Terrain or IsTerrain( plot, d.Terrain ) ) and
+			( not d.Direction or Compass( city, plot ) == d.Direction ) and
+			( ( bWork and idx > 0 and plot:GetOwner() == g_iPlayer and city:CanWork( plot ) ) or ( not bWork and city:CanBuyPlotAt( x, y, false ) ) ) then
+			local iScore = -Dist( city, plot );
+			if not bWork then
+				iScore = -city:GetBuyPlotCost( x, y );
+				local row = GameInfo.Resources[ iRes ];
+				if row and ( row.ResourceClassType == "RESOURCECLASS_LUXURY" or row.ResourceClassType == "RESOURCECLASS_RUSH" or row.ResourceClassType == "RESOURCECLASS_MODERN" ) then
+					iScore = iScore + 100000;
+				end
+			end
+			if not iBest or iScore > iBest then best, iBest, iIndex = plot, iScore, idx; end
+		end
+	end
+	if not best then return Fail( "there's no matching tile " .. city:GetName() .. " can " .. ( bWork and "work." or "buy." ) ); end
+	local sTile = "(" .. best:GetX() .. ", " .. best:GetY() .. ")";
+	if not d.Coord then table.insert( tGuesses, "I picked tile " .. sTile ); end
+	if bWork then
+		if not city:IsWorkingPlot( best ) then
+			Network.SendDoTask( city:GetID(), TaskTypes.TASK_CHANGE_WORKING_PLOT, iIndex, -1, false, false, false, false );
+		end
+	else
+		Network.SendCityBuyPlot( city:GetID(), best:GetX(), best:GetY() );
+	end
+	Reply( city:GetName() .. ( bWork and " will work tile " or " bought tile " ) .. sTile .. ".", tGuesses );
+end
+
+function CHO.Action( s, sAction )
+	CHO.Prune();
+	local bList = Has( s, "list" ) or sAction == "OPTIONS";
+	if bList and CHO.Kind( s, true ) then return "OPTIONS"; end
+	if sAction == "OPTIONS" then return sAction; end
+	if HasAny( s, { "use faith", "faith buy", "faith purchase" } ) then return "BUY"; end
+	if Has( s, "focus" ) and not Has( s, "focus on" ) or HasAny( s, { "stop growing", "stop growth" } )
+		or ( Has( s, "let" ) and Has( s, "grow" ) ) then return "CITY_MANAGE"; end
+	if Has( s, "work" ) and not HasAny( s, { "great work", "work on" } ) then return "CITY_MANAGE"; end
+	if sAction == "BUY" then
+		if HasAny( s, { "tile", "plot" } ) or #FindWords( s, W.ResourceSorted ) > 0 then return "CITY_MANAGE"; end
+		return sAction;
+	end
+	if HasAny( s, { "trade route", "food route", "production route", "gold route", "international route" } ) or
+		( HasAny( s, { "caravan", "cargo ship" } ) and Has( s, "send" ) ) then return "TRADE_ROUTE"; end
+	for sBuild in pairs( CHO.PersonBuilds ) do
+		if Has( s, sBuild ) and ( HasAny( s, { "build", "plant", "use" } ) or sBuild == "citadel" ) then return "PERSON_BUILD"; end
+	end
+	if CHO.Pending.pantheon and Has( s, "pantheon" ) then return "CHOOSE"; end
+	if CHO.Pending.religion and HasAny( s, { "found", "enhance", "call it" } ) then return "CHOOSE"; end
+	if CHO.Pending.city and CHO.CityOrder( s ) and not CHO.Get( "city", s ) then return "CHOOSE"; end
+	if CHO.Ability( s ) then return "ABILITY"; end
+	if ( sAction == nil or sAction == "CHOOSE" or sAction == "ADOPT" or sAction == "MOVE" or sAction == "ATTACK" )
+		and CHO.Kind( s ) then return "CHOOSE"; end
+	if Has( s, "use" ) and ( #FindWords( s, W.UnitSorted ) > 0 or Has( s, "great person" ) ) then return "ABILITY"; end
+	if CHO.First() and ( sAction == nil or HasAny( s, CHO.Vague ) ) then return "CHOOSE"; end
+	return sAction;
+end
+
+function A.PERSON_BUILD( c )
+	for sBuild in pairs( CHO.PersonBuilds ) do
+		if Has( c.Text, sBuild ) then return CHO.PersonBuild( c, sBuild ); end
+	end
+end
+
 local BLOCKING_TEXT = {
 	ENDTURN_BLOCKING_RESEARCH = "we need to choose a research. Try \"research writing\".",
 	ENDTURN_BLOCKING_FREE_TECH = "we may choose a free technology. Try \"research writing\".",
@@ -2598,6 +3526,13 @@ local BLOCKING_TEXT = {
 	ENDTURN_BLOCKING_UNITS = "some units still need orders.",
 	ENDTURN_BLOCKING_UNIT_NEEDS_ORDERS = "some units still need orders.",
 	ENDTURN_BLOCKING_STACKED_UNITS = "two units are standing on the same tile.",
+	ENDTURN_BLOCKING_FOUND_PANTHEON = 'choose a pantheon. Say "list pantheons".',
+	ENDTURN_BLOCKING_ADD_REFORMATION_BELIEF = 'choose a reformation belief. Say "list pantheons".',
+	ENDTURN_BLOCKING_FOUND_RELIGION = 'found a religion. Say "list beliefs".',
+	ENDTURN_BLOCKING_ENHANCE_RELIGION = 'enhance our religion. Say "list beliefs".',
+	ENDTURN_BLOCKING_FREE_ITEMS = 'choose a free great person. Say "list greatperson".',
+	ENDTURN_BLOCKING_FAITH_GREAT_PERSON = 'choose a faith great person. Say "list faithperson".',
+	ENDTURN_BLOCKING_CHOOSE_IDEOLOGY = 'choose an ideology. Say "list ideologies".',
 };
 
 function A.END_TURN( c )
@@ -2606,6 +3541,9 @@ function A.END_TURN( c )
 	if Game.IsProcessingMessages() then return Say( "Give me a second, the game is still busy." ); end
 	if PreGame.IsMultiplayerGame() and Network.HasSentNetTurnComplete() then return Say( "We already ended the turn. Say \"cancel end turn\" if you want to do more." ); end
 	local iBlock = pPlayer:GetEndTurnBlockingType();
+	local sQuestion = CHO.BlockQuestion( iBlock );
+	if sQuestion then return Say( "Before I end the turn: " .. sQuestion ); end
+	if CHO.OpenBlockingChoice( pPlayer, iBlock ) then return; end
 	local bForce = Has( c.Text, "anyway" ) or Has( c.Text, "force" ) or Has( c.Text, "regardless" );
 	if iBlock ~= EndTurnBlockingTypes.NO_ENDTURN_BLOCKING_TYPE then
 		local sBlock = nil;
@@ -2630,7 +3568,7 @@ function A.END_TURN( c )
 			return Reply( "Ending the turn. The idle units will just have to wait.", { "you said anyway, so I didn't move them" } );
 		end
 		if sBlock == nil then
-			-- Pantheon, religion, great person, ...: those popups stay clickable
+			-- Other engine blockers still use their original screen.
 			local iIndex = pPlayer:GetEndTurnBlockingNotificationIndex();
 			UI.ActivateNotification( iIndex );
 			return Say( "Before I can end the turn, there's a choice in the popup I just opened. That one you can click yourself!" );
@@ -2718,6 +3656,9 @@ function A.ZOOM_IN() Events.SerialEventCameraIn( Vector2( 0, 0 ) ); Say( "Enhanc
 function A.ZOOM_OUT() Events.SerialEventCameraOut( Vector2( 0, 0 ) ); Say( "Zooming out. Big picture thinking, I like it." ); end
 
 function A.HELP()
+	Say( 'Choices: "pick God of War", "puppet it", "list beliefs".' );
+	Say( 'Great people: "use the engineer", "spread religion to Paris".' );
+	Say( 'Cities and trade: "send the caravan to Paris", "Rome focus production".' );
 	Say( "I do whatever you prompt, as precisely as you prompt it. Some examples:" );
 	AddLine( "  [ICON_BULLET]attack the wounded spearman with the archer near Rome, only if we win" );
 	AddLine( "  [ICON_BULLET]all units near Paris attack / attack with everything, only if we win" );
@@ -2799,6 +3740,9 @@ function A.ENEMIES()
 end
 
 function A.OPTIONS( c )
+	local sKind, q = CHO.Kind( c.Text, true );
+	if not q and not HasAny( c.Text, { "research", "tech", "policy", "policies", "build", "buy" } ) then sKind, q = CHO.First(); end
+	if q then return Say( CHO.Question( sKind, q, true ) ); end
 	local pPlayer = Players[ g_iPlayer ];
 	local s = c.Text;
 	if Has( s, "research" ) or Has( s, "tech" ) or Has( s, "techs" ) or Has( s, "technology" ) then
@@ -2928,6 +3872,10 @@ local function RunClause( sClause, sRaw, tCities, bQueued, sPrevious, tTactic )
 	s = string.gsub( s, " please ", " " );
 	s = string.gsub( s, " claude ", " " );
 	local sAction, sBefore, sAfter, sPhrase = FindAction( s );
+	local sChoiceAction = CHO.Action( s, sAction );
+	if sChoiceAction ~= sAction then
+		sAction, sBefore, sAfter = sChoiceAction, " ", s;
+	end
 	if sAction == nil then
 		-- Whole-prompt shortcuts
 		local sTrim = string.gsub( string.gsub( s, "^ ", "" ), " $", "" );
@@ -3191,8 +4139,20 @@ local function AutoStep()
 	if r == nil then return; end
 	local pPlayer = Players[ g_iPlayer ];
 	if not pPlayer:IsTurnActive() then g_tAutoRun = nil; return; end
-	if g_tBattle then return; end
+	if g_tBattle or Game.IsProcessingMessages() then return; end
 	if r.Wait > 0 then r.Wait = r.Wait - 1; return; end
+	CHO.Prune();
+	for _, sKind in ipairs( CHO.Order ) do
+		local q = CHO.Get( sKind, " " );
+		if q then
+			CHO.Answer( sKind, q, " ", true );
+			if CHO.Get( sKind, " " ) ~= q then r.Wait = 15; return; end
+		end
+	end
+	if CHO.OpenBlockingChoice( pPlayer, pPlayer:GetEndTurnBlockingType() ) then
+		r.Wait = 15;
+		return;
+	end
 	local sStep = r.Step;
 	r.Step = r.Step + 1;
 	r.Wait = 15;
@@ -3214,6 +4174,15 @@ local function AutoStep()
 		local sArmy = AutoArmy( g_tAuto and g_tAuto.Aggressive, r.Ordered );
 		if sArmy then table.insert( r.Report, sArmy ); end
 	elseif sStep == 5 then
+		for u in pPlayer:Units() do
+			if CHO.TradeUnit( u ) and u:IsReadyToMove() and not r.Ordered[ u:GetID() ] then
+				local route = CHO.TradePick( { u }, nil, nil, nil, true );
+				if route then
+					CHO.SendTrade( route, true, {} );
+					r.Ordered[ u:GetID() ] = true;
+				end
+			end
+		end
 		for _, sPart in ipairs( AutoCivilians( r.Ordered ) ) do table.insert( r.Report, sPart ); end
 		r.Wait = 30;
 	elseif sStep == 6 then
@@ -3236,7 +4205,8 @@ local AUTO_ONCE = { "play this turn", "play the turn", "play one turn", "do this
 
 -- Autopilot switches in a prompt. Returns true if the prompt was one.
 local function AutoPrompt( s )
-	if HasAny( s, AUTO_OFF ) or ( g_tAuto and HasAny( s, AUTO_STOP ) ) then
+	if HasAny( s, AUTO_OFF ) or ( g_tAuto and HasAny( s, AUTO_STOP ) and
+		not HasAny( s, { "stop growing", "stop growth" } ) ) then
 		if g_tAuto == nil then Say( "The autopilot is already off." ); return true; end
 		g_iEndTurnFrames = 0;
 		g_tBattle = nil;
@@ -3340,7 +4310,7 @@ local function OnPrompt( sRaw )
 		for _, sPhrase in ipairs( bOn and SMART_ON or SMART_OFF ) do
 			s = string.gsub( s, " " .. sPhrase .. " ", " " );
 		end
-		if #FindWords( s, W.ActionSorted ) == 0 then
+		if not string.find( s, "%S" ) then
 			Controls.Prompt:TakeFocus();
 			return;
 		end
@@ -3409,22 +4379,36 @@ for _, sType in ipairs( { "BUTTONPOPUP_CHOOSETECH", "BUTTONPOPUP_TECH_TREE", "BU
 	"BUTTONPOPUP_CHOOSEPOLICY", "BUTTONPOPUP_CHOOSE_TECH_TO_STEAL" } ) do
 	if ButtonPopupTypes[ sType ] then CLOSED_POPUPS[ ButtonPopupTypes[ sType ] ] = sType; end
 end
+for sType, t in pairs( CHO.Popup ) do
+	if ButtonPopupTypes[ sType ] then CLOSED_POPUPS[ ButtonPopupTypes[ sType ] ] = sType; end
+	if t[ 1 ] ~= "GenericPopup" then table.insert( POPUP_CONTEXTS, "/InGame/" .. t[ 1 ] ); end
+end
 local g_iCloseFrames = 0;
 
-local function CloseChoiceScreens()
-	for _, sPath in ipairs( POPUP_CONTEXTS ) do
-		local bOk, pCtrl = pcall( function() return ContextPtr:LookUpControl( sPath ); end );
-		if bOk and pCtrl and not pCtrl:IsHidden() then
-			pcall( function() UIManager:DequeuePopup( pCtrl ); end );
-			pcall( function() pCtrl:SetHide( true ); end );
-		end
+function CHO.CloseScreen( sPath )
+	local bOk, pCtrl = pcall( function() return ContextPtr:LookUpControl( sPath ); end );
+	if bOk and pCtrl and not pCtrl:IsHidden() then
+		pcall( function() UIManager:DequeuePopup( pCtrl ); end );
+		pcall( function() pCtrl:SetHide( true ); end );
 	end
 end
 
+local function CloseChoiceScreens()
+	for _, sPath in ipairs( POPUP_CONTEXTS ) do CHO.CloseScreen( sPath ); end
+	-- Kept for all close frames: the generic popup may only show a few frames after the event
+	if CHO.CloseCaptured then CHO.CloseScreen( "/InGame/GenericPopup" ); end
+end
+
 ContextPtr:SetUpdate( function()
+	if g_bActive and #CHO.Notifications > 0 and not Game.IsProcessingMessages() then
+		local t = table.remove( CHO.Notifications, 1 );
+		CHO.Prune();
+		if not CHO.Pending[ t.Kind ] then UI.ActivateNotification( t.ID ); end
+	end
 	if g_iCloseFrames > 0 then
 		g_iCloseFrames = g_iCloseFrames - 1;
 		CloseChoiceScreens();
+		if g_iCloseFrames == 0 then CHO.CloseCaptured = nil; end
 	end
 	if TAC.PendingAttack then
 		local bOk, sErr = pcall( TAC.AttackStep );
@@ -3455,7 +4439,12 @@ ContextPtr:SetUpdate( function()
 		if g_iEndTurnFrames == 0 then
 			local pPlayer = Players[ g_iPlayer ];
 			local iBlock = pPlayer:GetEndTurnBlockingType();
+			local sQuestion = CHO.BlockQuestion( iBlock );
 			if not pPlayer:IsTurnActive() then
+				return;
+			elseif sQuestion then
+				Say( "Before I end the turn: " .. sQuestion );
+			elseif CHO.OpenBlockingChoice( pPlayer, iBlock ) then
 				return;
 			elseif iBlock == EndTurnBlockingTypes.NO_ENDTURN_BLOCKING_TYPE then
 				Game.DoControl( GameInfoTypes.CONTROL_ENDTURN );
@@ -3475,10 +4464,15 @@ end );
 
 Events.SerialEventGameMessagePopup.Add( function( tInfo )
 	if not g_bActive or tInfo == nil then return; end
+	if tInfo.Type ~= ButtonPopupTypes.BUTTONPOPUP_CITY_CAPTURED then CHO.CloseCaptured = nil; end
 	local sType = CLOSED_POPUPS[ tInfo.Type ];
 	if sType == nil then return; end
 	g_iCloseFrames = 30;
-	if sType == "BUTTONPOPUP_CHOOSEPRODUCTION" then
+	local tChoice = CHO.Popup[ sType ];
+	if tChoice then
+		if tChoice[ 1 ] == "GenericPopup" then CHO.CloseCaptured = true; end
+		if tChoice[ 2 ] then CHO.Receive( tChoice[ 2 ], tInfo ); end
+	elseif sType == "BUTTONPOPUP_CHOOSEPRODUCTION" then
 		local city = Players[ g_iPlayer ]:GetCityByID( tInfo.Data1 );
 		if city then Say( city:GetName() .. " needs something to build. What should it be?" ); end
 	elseif sType == "BUTTONPOPUP_CHOOSETECH" then
@@ -3514,6 +4508,12 @@ end );
 Events.NotificationAdded.Add( function( iId, iType, sToolTip, sSummary, iValue, iExtra, iPlayer )
 	if not g_bActive then return; end
 	if iPlayer ~= nil and iPlayer ~= g_iPlayer then return; end
+	for sNotification, sKind in pairs( CHO.NotificationKinds ) do
+		if NotificationTypes and NotificationTypes[ sNotification ] == iType then
+			table.insert( CHO.Notifications, { Kind = sKind, ID = iId } );
+			break;
+		end
+	end
 	if sSummary and sSummary ~= "" then
 		AddLine( "[COLOR_GREY][ICON_BULLET]" .. sSummary .. "[ENDCOLOR]" );
 	end
@@ -3524,6 +4524,7 @@ end );
 --------------------------------------------------------------------------------------------------------------------
 local g_bGreeted = false;
 local function Init()
+	if g_iPlayer ~= Game.GetActivePlayer() then CHO.Pending, CHO.Notifications = {}, {}; end
 	g_iPlayer = Game.GetActivePlayer();
 	local pPlayer = Players[ g_iPlayer ];
 	g_bActive = CIV_ANTHROPIC ~= nil and pPlayer ~= nil and pPlayer:IsAlive() and pPlayer:GetCivilizationType() == CIV_ANTHROPIC;

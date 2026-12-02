@@ -26,6 +26,7 @@ check-lua.exe --run tools\anthropic\test\mock.lua UI\InGame\SkirmClaude.lua tool
 check-lua.exe --run tools\anthropic\test\mock.lua UI\InGame\SkirmClaude.lua tools\anthropic\test\prompts_smart.lua
 check-lua.exe --run tools\anthropic\test\mock.lua UI\InGame\SkirmClaude.lua tools\anthropic\test\prompts_auto.lua
 check-lua.exe --run tools\anthropic\test\mock.lua UI\InGame\SkirmClaude.lua tools\anthropic\test\prompts_tactics.lua
+check-lua.exe --run tools\anthropic\test\mock.lua UI\InGame\SkirmClaude.lua tools\anthropic\test\prompts_choices.lua
 ```
 
 `prompts_smart.lua` switches on "make no mistakes" and runs the terminal's update loop after each prompt, so the
@@ -34,6 +35,9 @@ one-at-a-time attacks play out; the mock applies fixed damage (ranged 30, melee 
 `prompts_tactics.lua` checks front movement, blocking, surrounding, guarding, retreating, forming a line, and
 besieging in both modes. It checks destinations and queued missions, including smart-mode danger and an explicit
 follow-up attack.
+
+`prompts_choices.lua` checks popup answers, pending religion beliefs, great-person abilities, trade routes,
+Faith purchases, city management and autopilot choice resolution. It asserts the resulting game orders.
 
 (`lua51_Win32.dll` from the Civ V folder must be next to `check-lua.exe`.) The mock only checks the prompt logic;
 input lock, popups, camera and multiplayer behaviour need the game.
