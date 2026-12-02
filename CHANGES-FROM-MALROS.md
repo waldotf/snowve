@@ -105,6 +105,8 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Blast Furnace**: +1 Production from Coal and Aluminum.
 - **Scriptorium, Gallery, Conservatory**: +1 Culture, +1 Happiness, +1 Tourism.
 - **Opera House**: unlocked with Banking.
+- **Windmill**: +20% Production towards buildings.
+- **Starbucks** (Washington): Coffee Rush lasts 5 turns.
 - **Nuclear Missile**: units within 2 tiles take 70 damage, Cities lose 70% Population and half their HP, Cities under 5 Population are destroyed (not original Capitals).
 
 ## Lobby and interface

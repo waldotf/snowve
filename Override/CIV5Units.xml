@@ -45830,7 +45830,7 @@
 			<Cost>200</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<ConquestProb>66</ConquestProb> 
-			<BuildingProductionModifier>10</BuildingProductionModifier> 
+			<BuildingProductionModifier>20</BuildingProductionModifier> 
 			<BuildingClass>BUILDINGCLASS_WINDMILL</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag> 
 			<PrereqTech>TECH_BANKING</PrereqTech> 
@@ -51187,7 +51187,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_WINDMILL_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_WINDMILL_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_CATNIP_HELP</Help> 
-			<BuildingProductionModifier>10</BuildingProductionModifier> 
+			<BuildingProductionModifier>20</BuildingProductionModifier> 
 			<Cost>125</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<BuildingClass>BUILDINGCLASS_WINDMILL</BuildingClass> 
@@ -270566,7 +270566,7 @@
 			<PediaEntry>TXT_KEY_PROMOTION_MORALE</PediaEntry> 
 			<ExtraAttacks>1</ExtraAttacks>
 			<MovesChange>1</MovesChange>
-			<DeletesAfter>7</DeletesAfter><!--Add +1 to however many turns you want to retain this promotion I CANNOT be bothered-->
+			<DeletesAfter>5</DeletesAfter><!--Add +1 to however many turns you want to retain this promotion I CANNOT be bothered-->
 			<CombatPercent>10</CombatPercent> 
 		</Row>
 		<Row> 

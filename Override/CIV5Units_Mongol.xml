@@ -7800,7 +7800,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WINDMILL_HELP"> 
 			<Text>
-				+10% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards buildings. +1 [ICON_PRODUCTION] Production from Lakes and Oases.
+				+20% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] towards buildings. +1 [ICON_PRODUCTION] Production from Lakes and Oases.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WINDMILL_STRATEGY"> 
@@ -140711,7 +140711,7 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Starbucks</Text>
     </Row>
 	<Row Tag="TXT_KEY_BUILDING_STARBUCKS_HELP">
-      <Text>Unique Caravansary available to Washington. Unlocked at Civil Service instead of Horseback Riding and costs a bit more [ICON_PRODUCTION] Production. Upon finishing construction, all Bonus resources part of this city will be converted to [ICON_RES_COFFEE] Coffee. +1 [ICON_GOLD] Gold from [ICON_RES_COFFEE] Coffee. Additionally, all units trained in this city receive the [COLOR_POSITIVE_TEXT]Coffee Rush[ENDCOLOR] promotion for 7 turns after they are trained.</Text>
+      <Text>Unique Caravansary available to Washington. Unlocked at Civil Service instead of Horseback Riding and costs a bit more [ICON_PRODUCTION] Production. Upon finishing construction, all Bonus resources part of this city will be converted to [ICON_RES_COFFEE] Coffee. +1 [ICON_GOLD] Gold from [ICON_RES_COFFEE] Coffee. Additionally, all units trained in this city receive the [COLOR_POSITIVE_TEXT]Coffee Rush[ENDCOLOR] promotion for 5 turns after they are trained.</Text>
     </Row>
 	<Row Tag="TXT_KEY_UNIT_TEXAS_RANGER">
       <Text>Texas Ranger</Text>
@@ -140753,7 +140753,7 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>[ICON_POSITIVE_TEXT]Coffee Rush![ENDCOLOR]</Text>
     </Row>
 	<Row Tag="TXT_KEY_PROMOTION_COFFEERUSH_HELP">
-      <Text>+1 Movement, +1 Attack, and +10% [ICON_STRENGTH] Combat Strength. Turns into [COLOR_RED]'Caffeine Crash'[ENDCOLOR] in 7 turns.</Text>
+      <Text>+1 Movement, +1 Attack, and +10% [ICON_STRENGTH] Combat Strength. Turns into [COLOR_RED]'Caffeine Crash'[ENDCOLOR] in 5 turns.</Text>
     </Row>
 	<Row Tag="TXT_KEY_PROMOTION_COFFEERUSHDOWNFALL">
       <Text>[COLOR_RED]Caffeine Crash[ENDCOLOR]</Text>
