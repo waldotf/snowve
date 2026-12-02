@@ -33,7 +33,7 @@
 
 ### Lobby
 
-- Clicking a player's leader portrait or civ icon opens that civ in the Civilopedia. Right-clicking a civ in the civ list does the same before you pick it.
+- Click a player's civ icon or portrait, or right-click a civ in the civ list, to open it in the Civilopedia.
 
 ## 8.5.3-B4.4
 
