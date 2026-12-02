@@ -611,10 +611,13 @@ This horseman acts as a missionary and can spread religion to friendly cities. S
 ### Unique Ability: Gold Rush
 Each time the Capital grows, gain Golden Age points equal to the square of its population (100 when it grows to 10). The Capital receives an additional 10% Food carryover during Golden Ages. +2 Production from Breweries, Censer Makers, Mints, Grocers, Textile Mills and Gemcutters.
 
-### Unique Building
+### Unique Buildings
 
 #### Silicon Valley (Replaces: National Epic)
 Unique building for California. Replaces the National Epic, but has no Great Work of Writing slot. +25% Great People generation, +4 Gold and +10% Gold in this City. Gain an additional trade route slot. Trade routes other players make to this City generate an extra 4 Gold for the city owner and the trade route owner gains an additional 2 Gold. At Economics: +20% Science and +20% Production in this City. At Computers: another +30% of each. Must have built a Monument in all Cities. The cost goes up the more cities there are in the empire.
+
+#### Hollywood (Replaces: Hermitage)
+National Wonder (each player may build one) Unique building for California. Replaces the Hermitage. +50% Culture in this City. Has 1 slot for an Artist specialist. Must have built an Amphitheater in all Cities. Unlike the Hermitage, the cost does not go up with the number of cities.
 
 ---
 

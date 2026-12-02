@@ -1341,6 +1341,18 @@
 	<Row Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_STRATEGY">			
 		<Text>The Silicon Valley should be placed in an incredibly strong city so that you get any bonus out of it at all.</Text>
 	</Row>
+	<Row Tag="TXT_KEY_BUILDING_HOLLYWOOD">
+		<Text>Hollywood</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_HOLLYWOOD_HELP">
+		<Text>[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Unique building for California. Replaces the Hermitage. +50% [ICON_CULTURE] Culture in this City. Has 1 slot for an Artist specialist.[NEWLINE][NEWLINE]Must have built an Amphitheater in all Cities. Unlike the Hermitage, the cost does not go up with the number of cities.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_HOLLYWOOD_PEDIA">
+		<Text>Hollywood, a neighborhood of Los Angeles, became the center of the American film industry in the 1910s, when studios moved west for its sunshine, varied scenery and distance from the East Coast patent holders. By the 1920s its studios turned out most of the world's films, and the name came to stand for American cinema as a whole.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_HOLLYWOOD_STRATEGY">
+		<Text>Hollywood is California's Hermitage. It needs Amphitheaters instead of Opera Houses, comes earlier and does not get more expensive as the empire grows.</Text>
+	</Row>
 
 	<Row Tag="TXT_KEY_CITY_NAME_CALI_0">			
 		<Text>Sacramento</Text>

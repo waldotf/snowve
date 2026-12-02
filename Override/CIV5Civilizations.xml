@@ -1007,6 +1007,11 @@
 			<BuildingType>BUILDING_SILICON_VALLEY</BuildingType> 
 		</Row>
 		<Row> 
+			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
+			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType> 
+			<BuildingType>BUILDING_HOLLYWOOD</BuildingType> 
+		</Row>
+		<Row> 
 			<CivilizationType>CIVILIZATION_MC_NEW_ZEALAND</CivilizationType> 
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType> 
 			<BuildingType>BUILDING_WAR_MEMORIAL</BuildingType> 
