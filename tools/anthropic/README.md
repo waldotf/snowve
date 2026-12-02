@@ -13,6 +13,11 @@ Joke civilization whose player gives every order by prompting "Claude" in an in-
 `insert_rows.py` skips rows that are already there, so the row files can be re-applied after editing them
 (changed rows must be removed from the target first).
 
+## Game statistics
+
+The terminal reads winner pace, policy and belief choices, and wonder timing from the generated
+`UI/InGame/SkirmClaudeStats.lua`. Refresh it with `python tools/anthropic/stats/build_stats.py`.
+
 ## Testing the terminal outside the game
 
 `test/mock.lua` stands in for the game API with a small map (Rome, Paris, a few units); `test/prompts.lua` sends a
@@ -28,6 +33,9 @@ check-lua.exe --run tools\anthropic\test\mock.lua UI\InGame\SkirmClaude.lua tool
 check-lua.exe --run tools\anthropic\test\mock.lua UI\InGame\SkirmClaude.lua tools\anthropic\test\prompts_tactics.lua
 check-lua.exe --run tools\anthropic\test\mock.lua UI\InGame\SkirmClaude.lua tools\anthropic\test\prompts_choices.lua
 check-lua.exe --run tools\anthropic\test\mock.lua UI\InGame\SkirmClaude.lua tools\anthropic\test\prompts_orders.lua
+check-lua.exe --run tools/anthropic/test/mock.lua UI/InGame/SkirmClaude.lua tools/anthropic/test/prompts_stats.lua
+check-lua.exe UI/InGame/SkirmClaudeStats.lua
+python tests/luacheck_blocks.py UI/InGame/SkirmClaude.lua
 ```
 
 `prompts_smart.lua` switches on "make no mistakes" and runs the terminal's update loop after each prompt, so the
@@ -41,6 +49,9 @@ follow-up attack.
 Faith purchases, city management and autopilot choice resolution. It asserts the resulting game orders.
 
 `prompts_orders.lua` checks standing-order triggers and management, read-only questions, and terminal flavour.
+
+`prompts_stats.lua` checks data-driven choices and autopilot production, benchmarks, wonder warnings,
+and fallback behaviour using a fake statistics table.
 
 (`lua51_Win32.dll` from the Civ V folder must be next to `check-lua.exe`.) The mock only checks the prompt logic;
 input lock, popups, camera and multiplayer behaviour need the game.

@@ -15,6 +15,31 @@
 -- wording; it never decides an order.
 
 include( "FLuaVector" );
+pcall( function() include( "SkirmClaudeStats" ); end );
+
+local STA = {};
+
+function STA.Data()
+	return SkirmClaudeStats;
+end
+
+function STA.Pace( sSet, iTurn, bWin )
+	local data = STA.Data();
+	local t = data and ( bWin and data.PaceWin or not bWin and data.PaceAll );
+	local iSample = math.max( 35, math.min( 110, math.floor( iTurn / 5 ) * 5 ) );
+	local row = t and t[ iSample ];
+	return row and row[ sSet ], iSample;
+end
+
+function STA.WonderWarning( sName, iTurns )
+	local data = STA.Data();
+	local wonder = data and data.Wonders and data.Wonders[ sName ];
+	if not wonder then return ""; end
+	local iTurn = Game.GetGameTurn();
+	if iTurn > wonder.Median then return " (it's usually gone by turn " .. wonder.Median .. "; we might lose it)"; end
+	if iTurns and iTurn + iTurns > wonder.Early then return " (usually built by turn " .. wonder.Early .. ": risky)"; end
+	return "";
+end
 
 local CIV_ANTHROPIC = GameInfoTypes.CIVILIZATION_ANTHROPIC;
 local MOVE_DENOM = GameDefines.MOVE_DENOMINATOR or 60;
@@ -129,7 +154,7 @@ local function MaybeRare( bPolite )
 	if bPolite then return not g_bSmart and math.random( 100 ) <= 15; end
 	if g_bSmart then return; end
 	if math.random( 100 ) <= 4 then
-		AddLine( Pick( RARE ) );
+		AddLine( Pick( STA.Rare() or RARE ) );
 	end
 end
 
@@ -2347,7 +2372,7 @@ local function CanCityDo( city, iOrder, iID )
 end
 
 -- Cheapest building the city can build, else cheapest unit.
-local function CheapestItem( city, bMilitary )
+local function CheapestItem( city, bMilitary, fUnit )
 	local iBest, iCost, iOrder = nil, 999999, nil;
 	if not bMilitary then
 		for row in GameInfo.Buildings() do
@@ -2356,12 +2381,65 @@ local function CheapestItem( city, bMilitary )
 		if iBest then return iOrder, iBest, Txt( GameInfo.Buildings[ iBest ].Description ); end
 	end
 	for row in GameInfo.Units() do
-		if city:CanTrain( row.ID, 0 ) and row.Cost > 0 and row.Cost < iCost and ( not bMilitary or row.Combat > 0 or row.RangedCombat > 0 ) then
+		if city:CanTrain( row.ID, 0 ) and row.Cost > 0 and row.Cost < iCost and ( not bMilitary or row.Combat > 0 or row.RangedCombat > 0 ) and ( not fUnit or fUnit( row ) ) then
 			iBest, iCost, iOrder = row.ID, row.Cost, OrderTypes.ORDER_TRAIN;
 		end
 	end
 	if iBest then return iOrder, iBest, Txt( GameInfo.Units[ iBest ].Description ); end
 	return nil;
+end
+
+function STA.Workers( p )
+	local n = 0;
+	for u in p:Units() do if u:GetUnitAIType() == UnitAITypes.UNITAI_WORKER then n = n + 1; end end
+	return n;
+end
+
+function STA.ReplayTotal( p, sName )
+	if not p.GetReplayData then return; end
+	local series = p:GetReplayData()[ "REPLAYDATASET_" .. sName ];
+	local latest, value;
+	for turn, total in pairs( series or {} ) do
+		if not latest or turn > latest then latest, value = turn, total; end
+	end
+	return value;
+end
+
+function STA.Rare()
+	local data = STA.Data();
+	if not data then return; end
+	local t = {};
+	for _, line in ipairs( RARE ) do table.insert( t, line ); end
+	local pantheon = data.Beliefs and data.Beliefs.pantheon and data.Beliefs.pantheon[ 1 ];
+	if pantheon and data.Games then
+		table.insert( t, pantheon.Name .. " was picked " .. pantheon.Picks .. " times across " .. data.Games .. " games. I'm basically consensus." );
+	end
+	local typical = data.Typical and data.Typical.Lost;
+	local lost = typical and STA.ReplayTotal( Players[ g_iPlayer ], "NUMLOSTUNITS" );
+	if lost then table.insert( t, "The typical player loses " .. typical .. " units per game. You're at " .. lost .. "." ); end
+	local workers = STA.Pace( "Workers", Game.GetGameTurn(), true );
+	if workers then table.insert( t, "Winners have " .. workers .. " workers by now. Just saying." ); end
+	return t;
+end
+
+function STA.Benchmark( p )
+	local iTurn = Game.GetGameTurn();
+	if not STA.Pace( "Cities", iTurn, true ) then return; end
+	local t = {};
+	for _, v in ipairs( {
+		{ "cities", "Cities", p:GetNumCities() }, { "workers", "Workers", STA.Workers( p ) },
+		{ "science", "Science", p:CalculateTotalYield( YieldTypes.YIELD_SCIENCE ) }, { "production", "Production", p:CalculateTotalYield( YieldTypes.YIELD_PRODUCTION ) },
+		{ "might", "Might", p:GetMilitaryMight() },
+	} ) do
+		local target = STA.Pace( v[ 2 ], iTurn, true );
+		if target then
+			local actual = v[ 3 ];
+			local color = actual > target and "[COLOR_POSITIVE_TEXT]" or actual < target and "[COLOR_NEGATIVE_TEXT]";
+			local value = color and ( color .. actual .. "[ENDCOLOR]" ) or actual;
+			table.insert( t, v[ 1 ] .. " " .. value .. "/" .. target );
+		end
+	end
+	AddLine( "Turn " .. iTurn .. " benchmark (winners): " .. table.concat( t, ", " ) .. "." );
 end
 
 local function CityBuild( c, bBuy )
@@ -2427,7 +2505,8 @@ local function CityBuild( c, bBuy )
 	if iOrder == OrderTypes.ORDER_TRAIN then iTurns = city:GetUnitProductionTurnsLeft( iID ); end
 	if iOrder == OrderTypes.ORDER_CONSTRUCT then iTurns = city:GetBuildingProductionTurnsLeft( iID ); end
 	local sTurns = ( iTurns and iTurns > 0 ) and ( " (" .. Plural( iTurns, "turn" ) .. ")" ) or "";
-	Reply( city:GetName() .. ( bAppend and " queues " or " builds " ) .. sName .. sTurns .. ".", tGuesses );
+	Reply( city:GetName() .. ( bAppend and " queues " or " builds " ) .. sName .. sTurns
+		.. ( iOrder == OrderTypes.ORDER_CONSTRUCT and STA.WonderWarning( sName, iTurns ) or "" ) .. ".", tGuesses );
 end
 
 function A.BUILD( c )
@@ -2517,6 +2596,32 @@ function A.RESEARCH( c )
 	Reply( "Researching " .. sName .. sTurns .. ".", tGuesses );
 end
 
+function STA.Branch( p, bOpener )
+	local data = STA.Data();
+	if not data or not data.Policies then return; end
+	local n, sOpen = 0, nil;
+	for row in GameInfo.PolicyBranchTypes() do
+		if p:IsPolicyBranchUnlocked( row.ID ) then n, sOpen = n + 1, row.Type; end
+	end
+	if n ~= ( bOpener and 0 or 1 ) then return; end
+	local t = data.Policies;
+	if not bOpener then
+		t = nil;
+		for _, opener in ipairs( data.Policies ) do
+			if opener.Branch == sOpen then t = opener.Then; break; end
+		end
+	end
+	local best, rate;
+	for _, entry in ipairs( t or {} ) do
+		local row = GameInfo.PolicyBranchTypes[ entry.Branch ];
+		if row and not p:IsPolicyBranchUnlocked( row.ID ) and p:CanUnlockPolicyBranch( row.ID ) then
+			if not bOpener then return row; end
+			if not best or entry.Rate > rate then best, rate = row, entry.Rate; end
+		end
+	end
+	return best;
+end
+
 function A.ADOPT( c )
 	local pPlayer = Players[ g_iPlayer ];
 	local tFound = FindWords( c.Text, W.PolicySorted );
@@ -2537,6 +2642,11 @@ function A.ADOPT( c )
 		return Reply( "Adopted " .. sName .. ".", tGuesses );
 	end
 	if g_bSmart then
+		local branch = STA.Branch( pPlayer, true );
+		if branch then
+			Network.SendUpdatePolicies( branch.ID, false, true );
+			return Reply( "Opened " .. Txt( branch.Description ) .. ".", { "using recorded policy opener win rates" } );
+		end
 		-- Make no mistakes: continue the tree with the most policies
 		local tCount = {};
 		for row in GameInfo.Policies() do
@@ -2552,6 +2662,11 @@ function A.ADOPT( c )
 		if tBest then
 			Network.SendUpdatePolicies( tBest.ID, true, true );
 			return Reply( "Adopted " .. Txt( tBest.Description ) .. ".", { "continuing the tree with the most policies" } );
+		end
+		branch = STA.Branch( pPlayer, false );
+		if branch then
+			Network.SendUpdatePolicies( branch.ID, false, true );
+			return Reply( "Opened " .. Txt( branch.Description ) .. ".", { "using the recorded follow-ups to our first tree" } );
 		end
 	end
 	for row in GameInfo.Policies() do
@@ -2752,7 +2867,10 @@ end
 
 function CHO.SmartBelief( sSlot, tOptions )
 	local t = tOptions or CHO.Beliefs( sSlot );
-	for _, sName in ipairs( CHO.PREFER[ sSlot ] or {} ) do
+	local data = STA.Data();
+	local tRanked = data and data.Beliefs and data.Beliefs[ sSlot ];
+	for _, entry in ipairs( tRanked or CHO.PREFER[ sSlot ] or {} ) do
+		local sName = tRanked and entry.Name or entry;
 		for _, o in ipairs( t ) do
 			if o.Name == sName then
 				local bResource = Has( " god of agriculture goddess of the fields sun god religious idols mystic rituals earth mother tears of the gods goddess of festivals ", string.lower( sName ) );
@@ -3732,6 +3850,12 @@ function A.STATUS()
 	for u in pPlayer:Units() do iUnits = iUnits + 1; if u:IsReadyToMove() then iReady = iReady + 1; end end
 	table.insert( tParts, Plural( iUnits, "unit" ) .. ", " .. iReady .. " waiting for orders." );
 	Say( table.concat( tParts, " " ) );
+	STA.Benchmark( pPlayer );
+	local data = STA.Data();
+	local iTurn = Game.GetGameTurn();
+	if data and data.FirstKill and iTurn < data.FirstKill then
+		AddLine( "Fighting usually starts around turn " .. data.FirstKill .. " (in " .. Plural( data.FirstKill - iTurn, "turn" ) .. ")." );
+	end
 end
 
 function A.LIST_UNITS( c )
@@ -4019,7 +4143,9 @@ function A.WHEN( c )
 			if city:IsProduction() and ( #d.Cities == 0 or d.Cities[ 1 ] == city ) then
 				local name = Txt( city:GetProductionNameKey() );
 				if not kind or ORD.Producing( city, kind, id ) then
-					table.insert( t, name .. " in " .. city:GetName() .. " in " .. Plural( city:GetProductionTurnsLeft(), "turn" ) );
+					local turns = city:GetProductionTurnsLeft();
+					table.insert( t, name .. " in " .. city:GetName() .. " in " .. Plural( turns, "turn" )
+						.. STA.WonderWarning( name, turns ) );
 				end
 			end
 		end
@@ -4065,6 +4191,7 @@ function A.COMPARE()
 		table.insert( t, id == g_iTeam and 1 or #t + 1, s );
 	end
 	Say( table.concat( t, "; " ) .. "." );
+	STA.Benchmark( Players[ g_iPlayer ] );
 end
 
 function A.EXPLAIN( c )
@@ -4675,6 +4802,106 @@ local function AutoTech()
 end
 
 -- Step 2: research, policy and production. Returns report parts.
+function STA.EnemyNear( city, tEnemies, iRadius )
+	for _, u in ipairs( tEnemies ) do
+		if Dist( u:GetPlot(), city:Plot() ) <= iRadius then return true; end
+	end
+	return false;
+end
+
+function STA.BuyMilitary( p, city, iTurn, tOut )
+	if STA.BoughtTurn and STA.BoughtTurn[ g_iPlayer ] == iTurn then return; end
+	local id, cost;
+	local gold = YieldTypes.YIELD_GOLD;
+	for row in GameInfo.Units() do
+		if ( row.Combat > 0 or row.RangedCombat > 0 ) and city:IsCanPurchase( true, true, row.ID, -1, -1, gold ) then
+			local price = city:GetUnitPurchaseCost( row.ID );
+			if price > 0 and ( not cost or price < cost ) then id, cost = row.ID, price; end
+		end
+	end
+	if not id or p:GetGold() < 2 * cost then return; end
+	local buys = STA.Pace( "Buys", iTurn, true );
+	local spent = buys and STA.ReplayTotal( p, "GOLDSPENTBUYS" );
+	if not spent or cost <= buys - spent then
+		Game.CityPurchaseUnit( city, id, gold );
+		STA.BoughtTurn = STA.BoughtTurn or {};
+		STA.BoughtTurn[ g_iPlayer ] = iTurn;
+		table.insert( tOut, city:GetName() .. " bought " .. Txt( GameInfo.Units[ id ].Description ) .. " for " .. cost .. " Gold" );
+	end
+end
+
+function STA.AutoProduction( p, tOut )
+	local data = STA.Data();
+	if not data then return; end
+	local iTurn = Game.GetGameTurn();
+	local cities, cityTurn = STA.Pace( "Cities", iTurn + 5, true );
+	local workers, workerTurn = STA.Pace( "Workers", iTurn, true );
+	local might, mightTurn = STA.Pace( "Might", iTurn, true );
+	if not ( cities or workers or might or data.FirstKill ) then return; end
+
+	local settler = W.CivUnit[ GameInfoTypes.UNITCLASS_SETTLER ];
+	local worker = W.CivUnit[ GameInfoTypes.UNITCLASS_WORKER ];
+	local bSettler, nWorkers = false, STA.Workers( p );
+	for u in p:Units() do if u:IsFound() then bSettler = true; break; end end
+	local capital, biggest = p:GetCapitalCity(), nil;
+	for city in p:Cities() do
+		if not biggest or city:GetPopulation() > biggest:GetPopulation() then biggest = city; end
+		for i = 0, city:GetOrderQueueLength() - 1 do
+			local order, id = city:GetOrderFromQueue( i );
+			if order == OrderTypes.ORDER_TRAIN then
+				if id == settler then bSettler = true; end
+				if id == worker then nWorkers = nWorkers + 1; end
+			end
+		end
+	end
+
+	local enemies = VisibleEnemyUnits();
+	local expansion;
+	if cities and not bSettler and iTurn <= 75 and p:GetNumCities() < cities and settler and settler >= 0 then
+		for _, city in ipairs( { capital or biggest, biggest } ) do
+			if not city:IsProduction() and city:CanTrain( settler, 0 ) and not STA.EnemyNear( city, enemies, 3 ) then
+				expansion = city;
+				break;
+			end
+		end
+	end
+	local bMilitary = might and data.FirstKill and iTurn >= data.FirstKill - 15 and p:GetMilitaryMight() < might;
+	for city in p:Cities() do
+		if data.FirstKill and iTurn >= data.FirstKill - 10 and STA.EnemyNear( city, enemies, 4 ) then
+			STA.BuyMilitary( p, city, iTurn, tOut );
+		end
+		if not city:IsProduction() then
+			local order, id, name, reason;
+			if city == expansion then
+				order, id = OrderTypes.ORDER_TRAIN, settler;
+				reason = "settler: winners have " .. cities .. " cities by turn " .. cityTurn;
+			elseif workers and nWorkers < workers and worker and worker >= 0 and city:CanTrain( worker, 0 ) then
+				order, id = OrderTypes.ORDER_TRAIN, worker;
+				nWorkers = nWorkers + 1;
+				reason = "worker: winners have " .. workers .. " workers by turn " .. workerTurn;
+			else
+				order, id, name = SmartItem( city, function( c )
+					return CheapestItem( c, false, function( row )
+						return ( not cities or row.ID ~= settler ) and ( not workers or row.ID ~= worker )
+							and ( row.Combat <= 0 and row.RangedCombat <= 0 );
+					end );
+				end );
+				if not order and bMilitary then
+					order, id, name = CheapestItem( city, true );
+					reason = "military: winners have " .. might .. " military might by turn " .. mightTurn;
+				end
+			end
+			if order then
+				name = name or Txt( GameInfo.Units[ id ].Description );
+				Game.CityPushOrder( city, order, id, false, false, true );
+				local warning = order == OrderTypes.ORDER_CONSTRUCT and STA.WonderWarning( name, city:GetBuildingProductionTurnsLeft( id ) ) or "";
+				table.insert( tOut, city:GetName() .. " builds " .. name .. warning .. ( reason and " (" .. reason .. ")" or "" ) );
+			end
+		end
+	end
+	return true;
+end
+
 local function AutoEmpire()
 	local pPlayer = Players[ g_iPlayer ];
 	local tOut = {};
@@ -4686,36 +4913,51 @@ local function AutoEmpire()
 			table.insert( tOut, "research " .. Txt( GameInfo.Technologies[ iNew ].Description ) );
 		end
 	end
-	-- Policies: continue the tree with the most policies, else open the first tree we can
-	local tCount = {};
-	for row in GameInfo.Policies() do
-		if row.PolicyBranchType and pPlayer:HasPolicy( row.ID ) then tCount[ row.PolicyBranchType ] = ( tCount[ row.PolicyBranchType ] or 0 ) + 1; end
-	end
-	local tBest, iBest = nil, -1;
-	for row in GameInfo.Policies() do
-		if pPlayer:CanAdoptPolicy( row.ID ) and not pPlayer:HasPolicy( row.ID ) then
-			local n = tCount[ row.PolicyBranchType or "" ] or 0;
-			if n > iBest then tBest, iBest = row, n; end
-		end
-	end
-	if tBest then
-		Network.SendUpdatePolicies( tBest.ID, true, true );
-		table.insert( tOut, "adopted " .. Txt( tBest.Description ) );
+	-- Continue the current tree when possible; use the statistics when opening a tree.
+	local branch = STA.Branch( pPlayer, true );
+	if branch then
+		Network.SendUpdatePolicies( branch.ID, false, true );
+		table.insert( tOut, "opened " .. Txt( branch.Description ) );
 	else
-		for row in GameInfo.PolicyBranchTypes() do
-			if pPlayer:CanUnlockPolicyBranch( row.ID ) and not pPlayer:IsPolicyBranchUnlocked( row.ID ) then
-				Network.SendUpdatePolicies( row.ID, false, true );
-				table.insert( tOut, "opened " .. Txt( row.Description ) );
-				break;
+		local tCount = {};
+		for row in GameInfo.Policies() do
+			if row.PolicyBranchType and pPlayer:HasPolicy( row.ID ) then tCount[ row.PolicyBranchType ] = ( tCount[ row.PolicyBranchType ] or 0 ) + 1; end
+		end
+		local tBest, iBest = nil, -1;
+		for row in GameInfo.Policies() do
+			if pPlayer:CanAdoptPolicy( row.ID ) and not pPlayer:HasPolicy( row.ID ) then
+				local n = tCount[ row.PolicyBranchType or "" ] or 0;
+				if n > iBest then tBest, iBest = row, n; end
+			end
+		end
+		if tBest then
+			Network.SendUpdatePolicies( tBest.ID, true, true );
+			table.insert( tOut, "adopted " .. Txt( tBest.Description ) );
+		else
+			branch = STA.Branch( pPlayer, false );
+			if not branch then
+				for row in GameInfo.PolicyBranchTypes() do
+					if pPlayer:CanUnlockPolicyBranch( row.ID ) and not pPlayer:IsPolicyBranchUnlocked( row.ID ) then
+						branch = row;
+						break;
+					end
+				end
+			end
+			if branch then
+				Network.SendUpdatePolicies( branch.ID, false, true );
+				table.insert( tOut, "opened " .. Txt( branch.Description ) );
 			end
 		end
 	end
+	if STA.AutoProduction( pPlayer, tOut ) then return tOut; end
 	for city in pPlayer:Cities() do
 		if not city:IsProduction() then
 			local iOrder, iID, sName = SmartItem( city, CheapestItem );
 			if iOrder then
 				Game.CityPushOrder( city, iOrder, iID, false, false, true );
-				table.insert( tOut, city:GetName() .. " builds " .. sName );
+				local warning = iOrder == OrderTypes.ORDER_CONSTRUCT and STA.Data()
+					and STA.WonderWarning( sName, city:GetBuildingProductionTurnsLeft( iID ) ) or "";
+				table.insert( tOut, city:GetName() .. " builds " .. sName .. warning );
 			end
 		end
 	end

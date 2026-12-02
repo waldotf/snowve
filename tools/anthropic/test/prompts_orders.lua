@@ -133,7 +133,7 @@ research = 0;
 Run( "cancel all orders", "Cancelled all standing orders" );
 
 for i = 1, 8 do Run( "build settlers in Rome every turn", "Standing order " .. ( i + 8 ) ); end
-Run( "build settlers in Rome every turn", "Oldest: 9." );
+Run( "build settlers in Rome every turn", "the oldest is 9." );
 Events.LoadScreenClose();
 Run( "what are my orders", "16. [turn]" );
 Run( "cancel all orders", "Cancelled all standing orders" );
