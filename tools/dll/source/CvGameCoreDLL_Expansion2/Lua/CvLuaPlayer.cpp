@@ -2688,7 +2688,7 @@ int CvLuaPlayer::lGetBuildingOfClosestGreatWorkSlot(lua_State* L)
 	int iSlot;
 #endif
 	CvCity* pkCity = pkPlayer->GetCulture()->GetClosestAvailableGreatWorkSlot(iX, iY, eGreatWorkSlot, &eBuildingClass, &iSlot);
-	CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(pkPlayer->getCivilizationType());
+	CvCivilizationInfo *pkCivInfo = &pkPlayer->getCivilizationInfo();
 	if (pkCity && pkCivInfo)
 	{
 		int iBuilding = pkCivInfo->getCivilizationBuildings(eBuildingClass);

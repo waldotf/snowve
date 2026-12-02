@@ -20702,6 +20702,17 @@ HandicapTypes CvPlayer::getHandicapType() const
 //	--------------------------------------------------------------------------------
 CvCivilizationInfo& CvPlayer::getCivilizationInfo() const
 {
+#ifdef SKIRM_RANDOM_UA
+	// Random UA players (Las Vegas) read their own civ table with their own UU/UB.
+	if(m_pTraits != NULL)
+	{
+		CvCivilizationInfo* pkRandomUACivInfo = m_pTraits->GetRandomUACivilizationInfo();
+		if(pkRandomUACivInfo != NULL)
+		{
+			return *pkRandomUACivInfo;
+		}
+	}
+#endif
 	CvCivilizationInfo* pkCivilizationInfo = GC.getCivilizationInfo(getCivilizationType());
 	if(pkCivilizationInfo == NULL)
 	{

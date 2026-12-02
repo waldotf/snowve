@@ -13,8 +13,8 @@
   - Craft Guilds: +1 Culture and +1 Happiness in every city, and each city raises the Culture cost of policies 20% less (stacks with Representation). Was +1 Happiness and +1 Culture from Workshops, Windmills and Factories.
   - Fortified Cities: new: cities +33% Combat Strength. +1 Food and +2 Production in all cities and +1 Production from defensive buildings as before.
   - Fertile Rivers: new: land units +15% Combat Strength when defending. +1 Food from river tiles as before.
-  - Finisher: a Governor's Mansion in every city. +1 Production, Food, Gold and Culture from Governor's Mansions (was +3). Allows the purchase of Great Engineers with Faith from the Renaissance Era (was Great Admirals).
-  - Colonialism: unchanged. Newly founded cities still get the free Worker; Governor's Mansions from the finisher bring none.
+  - Finisher: a new Prefecture in every city (+1 Production, Food, Gold, Culture and Happiness, also in cities founded later). +2 Production, Food, Gold and Culture from Governor's Mansions (was +3). Allows the purchase of Great Engineers with Faith from the Renaissance Era (was Great Admirals).
+  - Colonialism: unchanged. Newly founded cities still get the free Worker and the Governor's Mansion.
 - Piety:
   - Religious Tolerance: also +1 Production and +1 Faith from Temples. No more +25 Faith when a city completes a Settler.
 

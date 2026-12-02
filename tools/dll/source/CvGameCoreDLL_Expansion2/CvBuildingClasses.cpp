@@ -3955,7 +3955,7 @@ int CvCityBuildings::GetBuildingYieldChange(BuildingClassTypes eBuildingClass, Y
 void CvCityBuildings::SetBuildingYieldChange(BuildingClassTypes eBuildingClass, YieldTypes eYield, int iChange)
 {
 #ifdef AUI_WARNING_FIXES
-	CvCivilizationInfo* pCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+	CvCivilizationInfo* pCivInfo = (&m_pCity->getCivilizationInfo());
 	if (!pCivInfo)
 		return;
 #endif
@@ -3979,7 +3979,7 @@ void CvCityBuildings::SetBuildingYieldChange(BuildingClassTypes eBuildingClass, 
 #ifdef AUI_WARNING_FIXES
 				BuildingTypes eBuilding = (BuildingTypes)pCivInfo->getCivilizationBuildings(eBuildingClass);
 #else
-				BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(m_pCity->getCivilizationType())->getCivilizationBuildings(eBuildingClass);
+				BuildingTypes eBuilding = (BuildingTypes)(&m_pCity->getCivilizationInfo())->getCivilizationBuildings(eBuildingClass);
 #endif
 				if(NO_BUILDING != eBuilding)
 				{
@@ -4218,7 +4218,7 @@ int CvCityBuildings::GetNumAvailableGreatWorkSlots() const
 #endif
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo *pkCivInfo = (&m_pCity->getCivilizationInfo());
 		if (pkCivInfo)
 		{
 			BuildingTypes eBuilding = (BuildingTypes)pkCivInfo->getCivilizationBuildings(eLoopBuildingClass);
@@ -4268,7 +4268,7 @@ int CvCityBuildings::GetNumAvailableGreatWorkSlots(GreatWorkSlotType eSlotType) 
 #endif
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo *pkCivInfo = (&m_pCity->getCivilizationInfo());
 		if (pkCivInfo)
 		{
 			BuildingTypes eBuilding = (BuildingTypes)pkCivInfo->getCivilizationBuildings(eLoopBuildingClass);
@@ -4316,7 +4316,7 @@ bool CvCityBuildings::GetNextAvailableGreatWorkSlot(BuildingClassTypes *eBuildin
 	{
 #ifdef AUI_WARNING_FIXES
 		CvBuildingEntry* pBuildingInfo;
-		CvCivilizationInfo* pCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo* pCivInfo = (&m_pCity->getCivilizationInfo());
 		if (!pCivInfo)
 			return false;
 		for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
@@ -4328,7 +4328,7 @@ bool CvCityBuildings::GetNextAvailableGreatWorkSlot(BuildingClassTypes *eBuildin
 #ifdef AUI_WARNING_FIXES
 			BuildingTypes eBuilding = (BuildingTypes)pCivInfo->getCivilizationBuildings(eLoopBuildingClass);
 #else
-			BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(m_pCity->getCivilizationType())->getCivilizationBuildings(eLoopBuildingClass);
+			BuildingTypes eBuilding = (BuildingTypes)(&m_pCity->getCivilizationInfo())->getCivilizationBuildings(eLoopBuildingClass);
 #endif
 			if(NO_BUILDING != eBuilding)
 			{
@@ -4371,7 +4371,7 @@ bool CvCityBuildings::GetNextAvailableGreatWorkSlot(GreatWorkSlotType eGreatWork
 	{
 #ifdef AUI_WARNING_FIXES
 		CvBuildingEntry* pBuildingInfo;
-		CvCivilizationInfo* pCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo* pCivInfo = (&m_pCity->getCivilizationInfo());
 		if (!pCivInfo)
 			return false;
 		for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
@@ -4383,7 +4383,7 @@ bool CvCityBuildings::GetNextAvailableGreatWorkSlot(GreatWorkSlotType eGreatWork
 #ifdef AUI_WARNING_FIXES
 			BuildingTypes eBuilding = (BuildingTypes)pCivInfo->getCivilizationBuildings(eLoopBuildingClass);
 #else
-			BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(m_pCity->getCivilizationType())->getCivilizationBuildings(eLoopBuildingClass);
+			BuildingTypes eBuilding = (BuildingTypes)(&m_pCity->getCivilizationInfo())->getCivilizationBuildings(eLoopBuildingClass);
 #endif
 			if(NO_BUILDING != eBuilding)
 			{
@@ -4468,7 +4468,7 @@ int CvCityBuildings::GetNumGreatWorks(GreatWorkSlotType eGreatWorkSlot) const
 	int iRtnValue = 0;
 #endif
 
-	CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+	CvCivilizationInfo *pkCivInfo = (&m_pCity->getCivilizationInfo());
 	if (pkCivInfo)
 	{
 		for(std::vector<BuildingGreatWork>::const_iterator it = m_aBuildingGreatWork.begin(); it != m_aBuildingGreatWork.end(); ++it)
@@ -4536,7 +4536,7 @@ int CvCityBuildings::GetThemingBonuses() const
 #endif
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo *pkCivInfo = (&m_pCity->getCivilizationInfo());
 		if (pkCivInfo)
 		{
 			BuildingTypes eBuilding = (BuildingTypes)pkCivInfo->getCivilizationBuildings(eLoopBuildingClass);
@@ -4565,7 +4565,7 @@ int CvCityBuildings::GetNumBuildingsFromFaith() const
 #endif
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo *pkCivInfo = (&m_pCity->getCivilizationInfo());
 		if (pkCivInfo)
 		{
 			BuildingTypes eBuilding = (BuildingTypes)pkCivInfo->getCivilizationBuildings(eLoopBuildingClass);
@@ -4601,7 +4601,7 @@ int CvCityBuildings::GetCityStateTradeRouteProductionModifier() const
 #endif
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo *pkCivInfo = (&m_pCity->getCivilizationInfo());
 		if (pkCivInfo)
 		{
 			BuildingTypes eBuilding = (BuildingTypes)pkCivInfo->getCivilizationBuildings(eLoopBuildingClass);
@@ -4636,7 +4636,7 @@ int CvCityBuildings::GetCityStateTradeRouteGoldModifier() const
 	for(uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo *pkCivInfo = (&m_pCity->getCivilizationInfo());
 		if (pkCivInfo)
 		{
 			BuildingTypes eBuilding = (BuildingTypes)pkCivInfo->getCivilizationBuildings(eLoopBuildingClass);

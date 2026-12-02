@@ -11943,6 +11943,18 @@ bool CvGame::isUnitEverActive(UnitTypes eUnit) const
 		}
 	}
 
+#ifdef SKIRM_RANDOM_UA
+	// Random UA picks live in the players' private civ tables, not in the global ones.
+	for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; ++iPlayer)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if(kPlayer.isEverAlive() && kPlayer.GetPlayerTraits()->GetRandomGrantedUUType() == eUnit)
+		{
+			return true;
+		}
+	}
+#endif
+
 	return false;
 }
 
@@ -11971,6 +11983,18 @@ bool CvGame::isBuildingEverActive(BuildingTypes eBuilding) const
 				}
 			}
 		}
+
+#ifdef SKIRM_RANDOM_UA
+		// Random UA picks live in the players' private civ tables, not in the global ones.
+		for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; ++iPlayer)
+		{
+			const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			if(kPlayer.isEverAlive() && kPlayer.GetPlayerTraits()->GetRandomGrantedUBType() == eBuilding)
+			{
+				return true;
+			}
+		}
+#endif
 	}
 
 	return false;

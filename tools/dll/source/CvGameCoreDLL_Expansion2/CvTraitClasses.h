@@ -881,6 +881,10 @@ public:
 	BuildingTypes GetRandomGrantedUBType() const;
 	BuildingTypes GetEffectiveCivilizationBuilding(BuildingClassTypes eClass) const;
 	UnitTypes GetEffectiveCivilizationUnit(UnitClassTypes eClass) const;
+	// Per-player copy of the civ's unit/building table with this player's random UU/UB.
+	// NULL unless the player has the RandomUA trait. Several players of the same civ
+	// must never share their picks, so the global CvCivilizationInfo stays untouched.
+	CvCivilizationInfo* GetRandomUACivilizationInfo() const;
 #endif
 	int GetGreatPeopleRateModifier() const
 	{
@@ -1779,12 +1783,15 @@ private:
 #endif
 #ifdef SKIRM_RANDOM_UA
 	void ApplyRandomUATrait();
+	void RefreshRandomUACivilizationInfo();
+	void DeleteRandomUACivilizationInfo();
 	static bool IsTraitUsedByMajorLeader(TraitTypes eTrait);
 #endif
 
 	CvTraitXMLEntries* m_pTraits;
 	CvPlayer* m_pPlayer;
 #ifdef SKIRM_RANDOM_UA
+	CvCivilizationInfo* m_pkRandomUACivilizationInfo;
 	TraitTypes m_eRandomGrantedTrait;
 	UnitClassTypes m_eRandomGrantedUUClass;
 	UnitTypes m_eRandomGrantedUUType;
