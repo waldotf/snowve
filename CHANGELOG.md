@@ -46,6 +46,8 @@
 
 - A network game loaded from a save starts with the Turn Timer paused. The pause button starts it.
 
+- Turn timer speed: the host clicks the speed in the middle of the turn timer to make the timer run faster (1x, 1.5x, 2x, 4x, 8x, 16x). Every turn starts at 1x.
+
 ### Lobby
 
 - Patch check: when a player joins, the host compares a fingerprint of the mod's files with theirs and tells the lobby in chat if they are on another build, and which folders differ. Players with other mods installed beside the Malros Mod in Assets\DLC get a warning too. Nobody is kicked.

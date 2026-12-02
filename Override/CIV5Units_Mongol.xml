@@ -21,6 +21,21 @@
 			The Turn Timer has been unpaused by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_MISC_TURN_TIMER_SPEED">
+		<Text>
+			The Turn Timer speed has been set to [COLOR_POSITIVE_TEXT]{2_Speed}[ENDCOLOR] by [COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TURN_TIMER_SPEED_HOST_TT">
+		<Text>
+			[COLOR_YELLOW]Turn Timer Speed: {1_Speed}[ENDCOLOR][NEWLINE]Click to make the turn timer run faster: 1x, 1.5x, 2x, 4x, 8x, 16x, then back to 1x. Every turn starts at 1x.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TURN_TIMER_SPEED_TT">
+		<Text>
+			[COLOR_YELLOW]Turn Timer Speed: {1_Speed}[ENDCOLOR][NEWLINE]Only the host can change it. Every turn starts at 1x.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_RESET_TURN_TIMER"> 
 		<Text>
 			Reset/Pause Turn Timer

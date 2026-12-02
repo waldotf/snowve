@@ -183,6 +183,9 @@ protected:
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	static int lIsTurnTimerPaused(lua_State* L);
 #endif
+#ifdef TURN_TIMER_SPEED_BUTTON
+	static int lGetTurnTimerSpeedPercent(lua_State* L);
+#endif
 	static int lGetBestLandUnit(lua_State* L);
 	static int lGetBestLandUnitCombat(lua_State* L);
 

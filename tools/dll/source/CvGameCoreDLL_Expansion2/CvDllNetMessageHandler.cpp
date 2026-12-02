@@ -1283,7 +1283,26 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 	}
 	else
 #endif
-#if defined(TURN_TIMER_RESET_BUTTON) || defined(TURN_TIMER_PAUSE_BUTTON) || defined(ENHANCED_GRAPHS) || defined(SKIRM_CONCEDE)
+#ifdef TURN_TIMER_SPEED_BUTTON
+	// -15 -- the host stepped the turn timer speed (the text in the turn timer circle, UI/InGame/WorldView/MPTurnPanel.lua).
+	// Only the host's client shows it clickable; this end cannot tell who the host is.
+	if (iUnitID == -15) {
+		CvGame& kGame = GC.getGame();
+		kGame.CycleTurnTimerSpeed();
+		const int iPercent = kGame.GetTurnTimerSpeedPercent();
+		CvString strSpeed;
+		if (iPercent % 100 == 0) {
+			strSpeed.Format("%dx", iPercent / 100);
+		}
+		else {
+			strSpeed.Format("%d.%dx", iPercent / 100, (iPercent % 100) / 10);
+		}
+		DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_MISC_TURN_TIMER_SPEED", GET_PLAYER(ePlayer).getName(), strSpeed.c_str()).GetCString());
+		DLLUI->setDirty(GameData_DIRTY_BIT, true);
+	}
+	else
+#endif
+#if defined(TURN_TIMER_RESET_BUTTON) || defined(TURN_TIMER_PAUSE_BUTTON) || defined(ENHANCED_GRAPHS) || defined(SKIRM_CONCEDE) || defined(TURN_TIMER_SPEED_BUTTON)
 	{
 #endif
 		CvUnit* pkUnit = GET_PLAYER(ePlayer).getUnit(iUnitID);
@@ -1301,7 +1320,7 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 #endif
 		GET_PLAYER(eMinor).DoDistanceGift(ePlayer, pkUnit);
 
-#if defined(TURN_TIMER_RESET_BUTTON) || defined(TURN_TIMER_PAUSE_BUTTON) || defined(ENHANCED_GRAPHS) || defined(SKIRM_CONCEDE)
+#if defined(TURN_TIMER_RESET_BUTTON) || defined(TURN_TIMER_PAUSE_BUTTON) || defined(ENHANCED_GRAPHS) || defined(SKIRM_CONCEDE) || defined(TURN_TIMER_SPEED_BUTTON)
 	}
 #endif
 }

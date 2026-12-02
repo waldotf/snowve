@@ -614,6 +614,11 @@ public:
 
 	void updateTurnTimer();
 	bool hasTurnTimerExpired(PlayerTypes playerID);
+#ifdef TURN_TIMER_SPEED_BUTTON
+	int GetTurnTimerSpeedPercent() const;
+	void CycleTurnTimerSpeed();
+	float UpdateTurnTimerSpeedAcceleration(float fTimerReading);
+#endif
 #ifdef TURN_TIMER_DISABLE_UNIT_MOVES_BUFFER
 	struct SkirmTurnTimerDeferredMove
 	{
@@ -672,6 +677,14 @@ public:
 #endif
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	bool m_bIsPaused;
+#endif
+#ifdef TURN_TIMER_SPEED_BUTTON
+	// Extra elapsed time handed to the turn timer by the host-set timer speed, the reading
+	// it was last accrued against, and the speed (index into TURN_TIMER_SPEED_PERCENTS,
+	// back to 0 every turn). Not saved: a loaded game starts its turn at normal speed.
+	float	m_fTurnTimerSpeedAcceleration;
+	float	m_fLastTurnTimerReading;
+	int		m_iTurnTimerSpeedIndex;
 #endif
 
 	bool AnyoneHasBuildingClass(BuildingClassTypes iBuildingClassType) const;

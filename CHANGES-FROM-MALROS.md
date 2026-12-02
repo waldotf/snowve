@@ -112,6 +112,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - Lobby: default teams 1 and 2. A new lobby starts as a 3v3 on Defiance Skirmish v7 (Small, Frontline Distance 5, not mirrored), Quick, Classical era, without City-States and barbarians, with turn timer. The Civilopedia lists the civs of each drafter tier (Civilization Tiers). Click a player's civ icon or portrait, or right-click a civ in the civ list, to open it in the Civilopedia.
 - Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Players pick any civ; with the host option Draft Picks Only each player picks one of their civs or mirrors their opponent's. When one team gets a civ with a very strong unique unit in an era, the other team usually gets a civ of the same tier that is strong in that era too.
 - In game: G marks a tile for your team or passes it to a teammate. Hold G and drag to draw an arrow.
+- Turn timer: the host clicks the speed in the middle of the turn timer to make it run faster (1x to 16x). Every turn starts at 1x.
 - Hotkeys: every action can be given another key (Hotkey Manager button in the map options), saved on your computer.
 - Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors, only on your screen.
 - Multiplayer: when every human has left a network game, the next turn is held until a human comes back.

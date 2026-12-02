@@ -439,6 +439,8 @@
 #define TURN_TIMER_RESET_BUTTON
 ///
 #define TURN_TIMER_PAUSE_BUTTON
+/// The host can speed the turn timer up mid turn (1x .. 16x, back to 1x every turn), from megawac1/snowve b5e0191b
+#define TURN_TIMER_SPEED_BUTTON
 /// Prevent timer mid-turn fluctuations - update it once per turn
 #define GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 /// Player can move only one unit while MP turn is loading

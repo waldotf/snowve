@@ -174,6 +174,11 @@ CvGame::CvGame() :
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	, m_bIsPaused(false)
 #endif
+#ifdef TURN_TIMER_SPEED_BUTTON
+	, m_fTurnTimerSpeedAcceleration(0.f)
+	, m_fLastTurnTimerReading(-1.f)
+	, m_iTurnTimerSpeedIndex(0)
+#endif
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
 	, m_bNoHumansPause(false)
@@ -1438,6 +1443,11 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	uninit();
 
 	m_fCurrentTurnTimerPauseDelta = 0.f;
+#ifdef TURN_TIMER_SPEED_BUTTON
+	m_fTurnTimerSpeedAcceleration = 0.f;
+	m_fLastTurnTimerReading = -1.f;
+	m_iTurnTimerSpeedIndex = 0;
+#endif
 
 	CvString strUTF8DatabasePath = gDLL->GetCacheFolderPath();
 	strUTF8DatabasePath += "Civ5SavedGameDatabase.db";
@@ -2858,14 +2868,21 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 				//Time since the current player's turn started.  Used for measuring time for players in sequential turn mode.
 				float timeSinceCurrentTurnStart = m_curTurnTimer.Peek() + m_fCurrentTurnTimerPauseDelta; 
 				//Time since the game (year) turn started.  Used for measuring time for players in simultaneous turn mode.
-				float timeSinceGameTurnStart = m_timeSinceGameTurnStart.Peek() + m_fCurrentTurnTimerPauseDelta; 
-				
+				float timeSinceGameTurnStart = m_timeSinceGameTurnStart.Peek() + m_fCurrentTurnTimerPauseDelta;
+
+#ifdef TURN_TIMER_SPEED_BUTTON
+				//The host can speed the clock up (the text in the turn timer circle) so a long
+				//timer, a timer reset or a reload does not leave everyone waiting on one player.
+				const float fSpeedAcceleration = UpdateTurnTimerSpeedAcceleration(timeSinceGameTurnStart);
+#else
+				const float fSpeedAcceleration = 0.f;
+#endif
 
 #ifdef TURN_TIMER_PAUSE_BUTTON
-				setTimeElapsed((curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart));
+				setTimeElapsed((curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart) + fSpeedAcceleration);
 				float timeElapsed = getTimeElapsed();
 #else
-				float timeElapsed = (curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart);
+				float timeElapsed = (curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart) + fSpeedAcceleration;
 #endif
 				if(curPlayer.isTurnActive())
 				{//The timer is ticking for our turn
@@ -2995,6 +3012,44 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 
 	return gameTurnTimerExpired;
 }
+
+#ifdef TURN_TIMER_SPEED_BUTTON
+//	-----------------------------------------------------------------------------------------------
+/// The turn timer speeds the host cycles through, in percent of real time. Index 0 is normal speed.
+static const int TURN_TIMER_SPEED_PERCENTS[] = { 100, 150, 200, 400, 800, 1600 };
+static const int NUM_TURN_TIMER_SPEEDS = sizeof(TURN_TIMER_SPEED_PERCENTS) / sizeof(TURN_TIMER_SPEED_PERCENTS[0]);
+
+//	-----------------------------------------------------------------------------------------------
+/// How fast the turn timer runs this turn, in percent of real time (100 = normal).
+int CvGame::GetTurnTimerSpeedPercent() const
+{
+	return TURN_TIMER_SPEED_PERCENTS[m_iTurnTimerSpeedIndex];
+}
+
+//	-----------------------------------------------------------------------------------------------
+/// Step to the next speed, wrapping back to normal after the fastest. Runs on every client from
+/// the host's net message (CvDllNetMessageHandler::ResponseGiftUnit, code -15).
+void CvGame::CycleTurnTimerSpeed()
+{
+	m_iTurnTimerSpeedIndex = (m_iTurnTimerSpeedIndex + 1) % NUM_TURN_TIMER_SPEEDS;
+}
+
+//	-----------------------------------------------------------------------------------------------
+/// Elapsed time to add on top of the real clock for the host-set turn timer speed.
+/// Accrued against the timer's own reading rather than recomputed from a start mark, so the
+/// bar only ever changes rate -- it never jumps, and it does not matter how often this is called.
+float CvGame::UpdateTurnTimerSpeedAcceleration(float fTimerReading)
+{
+	if(m_fLastTurnTimerReading >= 0.f && fTimerReading > m_fLastTurnTimerReading)
+	{
+		m_fTurnTimerSpeedAcceleration +=
+			(fTimerReading - m_fLastTurnTimerReading) * (GetTurnTimerSpeedPercent() - 100) / 100.f;
+	}
+
+	m_fLastTurnTimerReading = fTimerReading;
+	return m_fTurnTimerSpeedAcceleration;
+}
+#endif
 
 //	-----------------------------------------------------------------------------------------------
 #ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
@@ -5872,6 +5927,10 @@ void CvGame::resetTurnTimer(bool resetGameTurnStart)
 {
 	m_curTurnTimer.Start();
 	m_fCurrentTurnTimerPauseDelta = 0;
+#ifdef TURN_TIMER_SPEED_BUTTON
+	m_fTurnTimerSpeedAcceleration = 0.f;
+	m_fLastTurnTimerReading = -1.f;
+#endif
 #ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 	if(resetGameTurnStart)
 	{
@@ -9109,6 +9168,10 @@ void CvGame::doTurn()
 #endif
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	GC.getGame().m_bIsPaused = false;
+#endif
+#ifdef TURN_TIMER_SPEED_BUTTON
+	//Every turn starts at normal timer speed; the host speeds it up again if they want to.
+	m_iTurnTimerSpeedIndex = 0;
 #endif
 	//We reset the turn timer now so that we know that the turn timer has been reset at least once for
 	//this turn.  CvGameController::Update() will continue to reset the timer if there is prolonged ai processing.
