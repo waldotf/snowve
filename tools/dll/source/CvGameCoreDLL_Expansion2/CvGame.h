@@ -424,6 +424,7 @@ public:
 #endif
 	void setOption(GameOptionTypes eIndex, bool bEnabled);
 	void setOption(const char* pszOption, bool bEnabled);
+	int GetScienceCostFreeCitiesOption() const;
 
 	bool isMPOption(MultiplayerOptionTypes eIndex) const;
 	void setMPOption(MultiplayerOptionTypes eIndex, bool bEnabled);
@@ -613,6 +614,11 @@ public:
 
 	void updateTurnTimer();
 	bool hasTurnTimerExpired(PlayerTypes playerID);
+#ifdef TURN_TIMER_SPEED_BUTTON
+	int GetTurnTimerSpeedPercent() const;
+	void CycleTurnTimerSpeed();
+	float UpdateTurnTimerSpeedAcceleration(float fTimerReading);
+#endif
 #ifdef TURN_TIMER_DISABLE_UNIT_MOVES_BUFFER
 	struct SkirmTurnTimerDeferredMove
 	{
@@ -642,6 +648,10 @@ public:
 
 	int GetDealDuration();
 	int GetPeaceDuration();
+	// High Contrast Civ Colors: a display setting each player turns on for themselves (map options panel); local only
+	static void SetHighContrastCivColors(bool bOn, bool bRefresh);
+	static bool IsHighContrastCivColors();
+	bool UpdateNoHumansPause();
 #ifdef SKIRM_EXTENDED_DEAL_DURATION
 	int GetExtendedDealDurationBonus() const;
 	void SetExtendedDealDurationEnabled(bool bEnabled);
@@ -667,6 +677,14 @@ public:
 #endif
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	bool m_bIsPaused;
+#endif
+#ifdef TURN_TIMER_SPEED_BUTTON
+	// Extra elapsed time handed to the turn timer by the host-set timer speed, the reading
+	// it was last accrued against, and the speed (index into TURN_TIMER_SPEED_PERCENTS,
+	// back to 0 every turn). Not saved: a loaded game starts its turn at normal speed.
+	float	m_fTurnTimerSpeedAcceleration;
+	float	m_fLastTurnTimerReading;
+	int		m_iTurnTimerSpeedIndex;
 #endif
 
 	bool AnyoneHasBuildingClass(BuildingClassTypes iBuildingClassType) const;
@@ -864,6 +882,11 @@ protected:
 #endif
 	bool    m_sentAutoMoves;
 	bool	m_bForceEndingTurn;
+	// No human players are left in a network game, so turns are held (UpdateNoHumansPause). Not saved: every client
+	// works it out again from the slots.
+	bool	m_bNoHumansPause;
+	// GetScienceCostFreeCitiesOption's lobby value, -1 until read. Not saved: read again from the options.
+	mutable int m_iScienceCostFreeCitiesOption;
 
 	void initDiplomacy();
 	void initFreeState(CvGameInitialItemsOverrides& kOverrides);

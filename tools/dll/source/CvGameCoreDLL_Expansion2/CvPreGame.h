@@ -149,7 +149,10 @@ int                                        numDefinedPlayers();
 int                                        numHumans();
 int                                        numMinorCivs();
 int                                        pitBossTurnTime();
-PlayerColorTypes                           playerColor(PlayerTypes p);
+PlayerColorTypes                           playerColor(PlayerTypes p);           // the color this machine shows: the display color if set, else the saved one
+PlayerColorTypes                           savedPlayerColor(PlayerTypes p);      // the game's own color, the same on every client
+void                                       setDisplayPlayerColor(PlayerTypes p, PlayerColorTypes c); // local only, not saved or sent; NO_PLAYERCOLOR = the saved color
+void                                       clearDisplayPlayerColors();
 bool                                       privateGame();
 bool                                       quickCombat();
 bool                                       quickCombatDefault();

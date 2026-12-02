@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Anton Strenger (Firaxis Games) -->
-<!-- Skirm: copy of the BNW file (Assets/DLC/Expansion2/UI/InGame/InGame.xml; EUI ships none), approach from Snowve. SkirmSettlePlans loads in WorldViewControls after the resource icons, so its marks draw above the map but under unit flags, city banners, panels, chat and popups. SkirmPanels holds its Player Indicators panel, over the HUD panels and under the popups. -->
+<!-- Skirm: copy of the BNW file (Assets/DLC/Expansion2/UI/InGame/InGame.xml; EUI ships none), approach from Snowve. SkirmSettlePlans loads in WorldViewControls after the resource icons, so its marks draw above the map but under unit flags, city banners, panels, chat and popups. SkirmPanels holds its Player Indicators panel, over the HUD panels and under the popups. SkirmCivColors comes first of all: it sets this player's High Contrast Civ Colors before any other context loads, because EUI's contexts read the civ colors once when they load. -->
 <Context Name="InGame">
+	<LuaContext FileName="SkirmCivColors" ID="SkirmCivColors" Hidden="1"/>
 	<LuaContext FileName="Assets/UI/Civilopedia/CivilopediaScreen" ID="CivilopediaScreen" Hidden="True"/>
 	<Container Size="F,F" ID="BulkUI">
 		<Container ID="WorldViewControls">

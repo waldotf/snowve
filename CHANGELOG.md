@@ -6,13 +6,122 @@
 
 - **Anthropic** (Claude, not in the drafter) – All orders are given by prompting Claude in the Claude terminal; the rest of the interface cannot be clicked. Slop Machine replaces the Library: while you own one, +1 Science for every 5 Science and +1 Culture for every 5 Culture of your teammates. Death Bot replaces the Giant Death Robot: available with Combustion, 90 Combat Strength, +100% Combat Strength when attacking non-mechanized units.
 
+### Social policies
+
+- Liberty – Meritocracy: also -5% Unhappiness from Citizens in non-occupied cities (as in Snowve).
+- Expansion:
+  - Craft Guilds: +1 Culture and +1 Happiness in every city, and each city raises the Culture cost of policies 20% less (stacks with Representation). Was +1 Happiness and +1 Culture from Workshops, Windmills and Factories.
+  - Fortified Cities: new: cities +33% Combat Strength. +1 Food and +2 Production in all cities and +1 Production from defensive buildings as before.
+  - Fertile Rivers: new: land units +15% Combat Strength when defending. +1 Food from river tiles as before.
+  - Finisher: a Governor's Mansion in every city. +1 Production, Food, Gold and Culture from Governor's Mansions (was +3). Allows the purchase of Great Engineers with Faith from the Renaissance Era (was Great Admirals).
+  - Colonialism: unchanged. Newly founded cities still get the free Worker; Governor's Mansions from the finisher bring none.
+- Piety:
+  - Religious Tolerance: also +1 Production and +1 Faith from Temples. No more +25 Faith when a city completes a Settler.
+
+### Wonders
+
+- Forbidden Palace: unlocked with Civil Service (was Chemistry), costs 300 Production (was 400). +2 Production from Workshops and +50% Production towards Workshops and Aqueducts in all cities (was +1 Production from Workshops, Windmills and Factories and +50% Production towards them).
+
+### Buildings
+
+- Windmill: +20% Production towards buildings (was +10%). Also the Feline Empire's Catnip.
+- Washington's Starbucks: Coffee Rush lasts 5 turns (was 7).
+
+### Religion
+
+- New enhancer belief Sanctified Innovations (from LEKMOD): Heroic Epic, National Epic, Grand Temple, National Treasury, Circus Maximus, National College, Ironworks, Oxford University and Hermitage can be purchased with Faith (200, +50 per city) and give +1 Faith, +1 Production and +1 Science.
+- Sages and Analects: +2 Culture, +1 Faith and +1 Gold from Libraries (was +2 Culture and +1 Gold).
+- Karma: +2 Science and +1 Culture from Libraries (was +1 Science and +1 Gold from Monuments and Amphitheaters).
+- Goddess of Protection: also +2 Faith from Walls.
+- Messenger of the Gods: +2 Gold and +1 Faith from City Connections (was +3 Gold).
+- Vision Quests: +1 Happiness and +1 Faith from Shrines (was +1 Gold instead of Faith).
+- Church Property: +3 Gold for each city following this religion (was +2, plus +1 Gold from the Palace).
+- Evangelism: +2 Faith in each city following this religion, Missionaries 25% cheaper (was +1 Faith per following city and +1 Faith per foreign following city).
+- Greed: also +1 Happiness from Markets.
+- Hawk's Spirit: also +1 Happiness from Aqueducts.
+- Obeisance: also +1 Culture from Colosseums.
+- Yeshivas cost 150 Faith (was 200).
+- Jesuit Education: Libraries, Universities, Observatories, Public Schools and Research Labs also give +1 Science.
+- Liturgical Drama: +1 Production, +2 Science, +1 Gold and +1 Happiness from Amphitheaters, +3 Science and +2 Gold from Opera Houses (was +1 Production, +2 Science and +2 Gold from Amphitheaters, +1 Happiness, +3 Science and +1 Gold from Opera Houses).
+- Defender's Fervor: +2 Production from Castles again.
+
+### Interface
+
+- Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors (England, Russia, Greece, Jerusalem, Arabia, Babylon), only on your screen. Everyone who turns it on sees the same colors.
+- Notifications: a "Dismiss all" button above the notifications, and Shift+D (rebindable in the hotkey manager), dismiss every notification except the research and production prompts.
+- Unit list and Military Overview: a Promotions column shows the promotions each unit was given instead of the Status column (sortable by their number). The unit list also marks planes on intercept (and whether they already intercepted this turn), damaged units that will heal, and units that have not moved, and shows a colored Health column. Shift+F3 (rebindable in the hotkey manager) opens and closes the unit list.
+
+### Multiplayer
+
+- When every human has left a network game, the next turn is held (no AI turns, no new autosaves over the real saves) until a human takes a civ back.
+
+- A network game loaded from a save starts with the Turn Timer paused. The pause button starts it.
+
+- Turn timer speed: the host clicks the speed in the middle of the turn timer to make the timer run faster (1x, 1.5x, 2x, 4x, 8x, 16x). Every turn starts at 1x.
+
+### Lobby
+
+- Patch check: when a player joins, the host compares a fingerprint of the mod's files with theirs and tells the lobby in chat if they are on another build, and which folders differ. Players with other mods installed beside the Malros Mod in Assets\DLC get a warning too. Nobody is kicked.
+
+- Ready works only once every slot has a player who is connected and has a ping. Clicked earlier, it shows a faded check and readies you up by itself as soon as everyone is there; the lobby sees a pulsing highlight on your row meanwhile. A player who disconnects sets the ready players back to waiting.
+
+- Tech cost free cities (Advanced Options, 5 by default): each player's first cities, up to this number, don't make techs more expensive. Every city beyond them, puppets aside, adds 3% to the cost of every tech, as every city did before. The lobby's options summary shows the number.
+
+- Click a player's civ icon or portrait, or right-click a civ in the civ list, to open it in the Civilopedia.
+
+### Fixes
+
+- Bavaria: the Schloss gets its +1 Production for Feudalism when the tree is completed, like for every other tree (was already with the opener).
+
+## 8.5.3-B4.4
+
+### Social policies
+
+- Exchange finisher: +25% Food, Culture and Production from Trade Routes (was +50%). With Merchant Confederacy that is +75% (was +100%).
+
+### Religion
+
+- Defender's Fervor: +1 Food, +1 Production and +1 Gold in cities following this religion, +1 Happiness from Walls (was +1 Production, +1 Culture and +1 Happiness from Walls, +2 Production from Castles).
+
+### Fixes
+
+- Expansion – Colonialism: newly founded cities now always get the free Monument, the Governor's Mansion and its Worker. In multiplayer they could be missing after a while (seen after a reload), although the extra Population still came.
+- Leaving a game no longer shows a checkered background while the main menu loads.
+
+## 8.5.3-B4.3
+
 ### Wonders
 
 - Hanging Gardens: costs 225 Production (was 260).
 
+### Social policies
+
+- Art of War – War Heroes: the free Gallery gives newly trained units +2% Combat Strength per level (was +3%).
+
+### Religion
+
+- Indulgences: +1 Production, Culture, Faith, Gold, Science and Food in cities following this religion (was no Science).
+- The Covenant: +3 Faith, +1 Culture and +1 Gold from Luxury resources (was no Gold).
+- Karma: +1 Science and +1 Gold from Monuments and Amphitheaters (was +8 Science from the Grand Temple).
+- Sacred Sites: +2 Production, +2 Food and +2 Gold in cities with 1 religious building (was +1 Production, +1 Food). +3 Production, +3 Food and +2 Gold in cities with 2 or more (was +3 Production, +3 Food, and nothing with 3 or more).
+
+### Buildings
+
+- Opera House: unlocked with Banking (was Acoustics).
+
 ### Lobby
 
 - Drafter: when one team gets a civ with a very strong unique unit in an era (such as the Janissaries) and the other team has nothing strong in that era, the drafter usually gives the other team a civ of the same tier that is strong in that era. The civs of a pair are also split between the two players so that both teams' strong eras match as well as possible. Every civ still comes up about as often as before.
+- Lobby defaults: a new multiplayer lobby (Internet, LAN or Hot Seat) and the Defaults button in the game setup now start with the skirmish settings instead of the base game's: map Defiance Skirmish v7 with Frontline Distance 5 and Mirrored Map No (other map options as the map's own defaults), map size Small with 6 player slots (a 3v3, the map's own Land Size 30x28), no City-States, Quick speed, Classical era, no barbarians, turn timer on, quick combat and quick movement, simultaneous turns (Hot Seat keeps turns one after another) and no Diplomatic Victory. Without Defiance Skirmish v7 in the map list the map is Continents as before.
+- Civ pick: players can pick any civ again, also one the drafter did not give them; the drafted civs are a suggestion. A host who wants the old rule (only your drafted civs, or your opponent's civ as a mirror) turns on the new game option **Draft Picks Only**, which replaces Free Civ Pick.
+
+### Maps
+
+- Map setup without the installer now works like Snowve's current one. The game data reload that lists the Defiance maps runs before the license screen instead of when the main menu opens, and the "Configuring Game Data" popup says "Updating the Malros Mod's maps" meanwhile. It reloads when the mod's maps changed since the map list was last updated (the DLL now writes a hash of the Maps folder) or a map folder is missing from the list, at most once per game launch. Before, it only reloaded on the one launch where the DLL had to copy files, once per DLL load.
+
+### Fixes
+
+- Natural Wonders: with the game option **Left vs. Right Map?** turned off (for example on a North vs. South map), the second team no longer loses the +1 Happiness of Natural Wonders it finds in the east half of the map. With the option on nothing changes: as before, each team gets no Happiness for finding a Natural Wonder on its own half.
 
 ## 8.5.3-B4.2.1
 

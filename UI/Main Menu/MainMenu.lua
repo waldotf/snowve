@@ -32,7 +32,8 @@ function ShowHideHandler( bIsHide, bIsInit )
         if (not ContextPtr:IsHotLoad()) then
 			UIManager:SetUICursor( 1 );
 			Modding.ActivateDLC();
-			-- Malros: reload once if the DLL's copy of the mod's maps changed files (SkirmMapSync.lua)
+			-- Malros: reload once per launch if the mod's maps changed or aren't listed (SkirmMapSync.lua);
+			-- FrontEnd.lua normally did this already, before the license screen
 			MalrosRescanMapsIfStale();
 			PreGame.LoadPreGameSettings();
 			UIManager:SetUICursor( 0 );

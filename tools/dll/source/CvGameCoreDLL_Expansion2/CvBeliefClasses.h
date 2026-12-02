@@ -161,6 +161,10 @@ public:
 #endif
 	bool IsFaithUnitPurchaseEra(int i) const;
 	bool IsBuildingClassEnabled(int i) const;
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+	int GetBuildingClassFaithPurchaseCost(int i) const;
+	int GetBuildingClassFaithPurchaseCostPerCity(int i) const;
+#endif
 
 	virtual bool CacheResults(Database::Results& kResults, CvDatabaseUtility& kUtility);
 
@@ -313,6 +317,10 @@ protected:
 #endif
 	bool* m_pbFaithPurchaseUnitEraEnabled;
     bool* m_pbBuildingClassEnabled;
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+	int* m_piBuildingClassFaithPurchaseCost;
+	int* m_piBuildingClassFaithPurchaseCostPerCity;
+#endif
 
 private:
 	CvBeliefEntry(const CvBeliefEntry&);
@@ -587,6 +595,9 @@ public:
 #endif
 
 	bool IsBuildingClassEnabled(BuildingClassTypes eType) const;
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+	int GetBuildingClassFaithPurchaseCost(BuildingClassTypes eType, int iNumCities) const;
+#endif
 	bool IsFaithBuyingEnabled(EraTypes eEra) const;
 	bool IsConvertsBarbarians() const;
 #ifdef NQ_DEUS_VULT

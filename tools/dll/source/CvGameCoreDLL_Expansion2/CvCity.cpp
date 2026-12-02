@@ -590,6 +590,34 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 		}
 	}
 
+#ifdef SKIRM_POLICY_NEW_CITY_FREE_UNIT
+	// Free units for newly founded cities (Policies.NewCityFreeUnitClass), e.g. Colonialism's Worker.
+	// Asks the adopted policies directly, so nothing has to be saved.
+	if(bInitialFounding)
+	{
+		CvPlayerPolicies* pPlayerPolicies = owningPlayer.GetPlayerPolicies();
+		for(int iPolicyLoop = 0; iPolicyLoop < (int)GC.getNumPolicyInfos(); iPolicyLoop++)
+		{
+			const PolicyTypes ePolicy = static_cast<PolicyTypes>(iPolicyLoop);
+			CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
+			if(!pkPolicyInfo || !pPlayerPolicies->HasPolicy(ePolicy) || pPlayerPolicies->IsPolicyBlocked(ePolicy))
+			{
+				continue;
+			}
+			const UnitClassTypes eFreeUnitClass = pkPolicyInfo->GetNewCityFreeUnitClass();
+			if(eFreeUnitClass == NO_UNITCLASS)
+			{
+				continue;
+			}
+			const UnitTypes eFreeUnit = (UnitTypes)thisCiv.getCivilizationUnits(eFreeUnitClass);
+			if(eFreeUnit != NO_UNIT)
+			{
+				owningPlayer.initUnit(eFreeUnit, getX(), getY());
+			}
+		}
+	}
+#endif
+
 	GC.getMap().getArea(pPlot->getArea())->changeCitiesPerPlayer(getOwner(), 1);
 
 	GET_TEAM(getTeam()).changeNumCities(1);
@@ -6555,6 +6583,12 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_TRADITION", true /*bHideAssert*/);
 						bPolicyCanBuy = (kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && 
 										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch));
+#ifdef SKIRM_EXPANSION_FAITH_ENGINEERS
+						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_EXPLORATION", true /*bHideAssert*/);
+						bPolicyCanBuy = (bPolicyCanBuy || 
+										kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && 
+										!kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch));
+#endif
 					}
 					else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_GENERAL", true /*bHideAssert*/))
 					{
@@ -6566,8 +6600,10 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 					}
 					else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_ADMIRAL", true /*bHideAssert*/))
 					{
+#ifndef SKIRM_EXPANSION_FAITH_ENGINEERS
 						eBranch = (PolicyBranchTypes)GC.getInfoTypeForString("POLICY_BRANCH_EXPLORATION", true /*bHideAssert*/);
 						bPolicyCanBuy = (kPlayer.GetPlayerPolicies()->IsPolicyBranchFinished(eBranch) && !kPlayer.GetPlayerPolicies()->IsPolicyBranchBlocked(eBranch));
+#endif
 						iNum = kPlayer.getAdmiralsFromFaith();
 					}
 
@@ -6699,6 +6735,26 @@ int CvCity::GetPurchaseCost(BuildingTypes eBuilding)
 	return iCost;
 }
 
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+//	--------------------------------------------------------------------------------
+/// Faith cost (before modifiers) at which this city's majority religion lets it buy the building class; 0 = not enabled
+int CvCity::GetBeliefBuildingClassFaithPurchaseCost(BuildingClassTypes eBuildingClass) const
+{
+	if (eBuildingClass == NO_BUILDINGCLASS)
+		return 0;
+
+	ReligionTypes eMajority = GetCityReligions()->GetReligiousMajority();
+	if (eMajority <= RELIGION_PANTHEON)
+		return 0;
+
+	const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eMajority, getOwner());
+	if (pReligion == NULL)
+		return 0;
+
+	return pReligion->m_Beliefs.GetBuildingClassFaithPurchaseCost(eBuildingClass, GET_PLAYER(getOwner()).getNumCities());
+}
+#endif
+
 //	--------------------------------------------------------------------------------
 #ifdef AUI_CONSTIFY
 int CvCity::GetFaithPurchaseCost(BuildingTypes eBuilding) const
@@ -6720,6 +6776,13 @@ int CvCity::GetFaithPurchaseCost(BuildingTypes eBuilding)
 	if (GET_PLAYER(getOwner()).GetPlayerTraits()->IsBuildingClassFaithPurchaseEnabled((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType()))
 	{
 		iCost = pkBuildingInfo->GetTraitFaithCost();
+	}
+	else
+#endif
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+	if (GetBeliefBuildingClassFaithPurchaseCost((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType()) > 0)
+	{
+		iCost = GetBeliefBuildingClassFaithPurchaseCost((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType());
 	}
 	else
 #endif
@@ -17552,6 +17615,20 @@ bool CvCity::IsCanPurchase(bool bTestPurchaseCost, bool bTestTrainable, UnitType
 					return false;
 				}
 #endif
+			}
+#endif
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+			else if (GetBeliefBuildingClassFaithPurchaseCost((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType()) > 0)
+			{
+				// Like gold purchases: a building already in this city's queue may be bought
+				if (!canConstruct(eBuildingType, false, !bTestTrainable, true /*bIgnoreCost*/))
+				{
+					bool bAlreadyUnderConstruction = canConstruct(eBuildingType, true, !bTestTrainable, true /*bIgnoreCost*/) && getFirstBuildingOrder(eBuildingType) != -1;
+					if (!bAlreadyUnderConstruction)
+					{
+						return false;
+					}
+				}
 			}
 #endif
 			else

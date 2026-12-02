@@ -12451,7 +12451,25 @@ bool CvPlayer::IsFreeBuildingNewFoundCity(BuildingClassTypes eBuildingClass) con
 {
 	CvAssertMsg(eBuildingClass < GC.getNumBuildingClassInfos(), "Index out of bounds");
 	CvAssertMsg(eBuildingClass > -1, "Index out of bounds");
+#ifdef SKIRM_POLICY_NEW_FOUND_CITY_FREE_BUILDING
+	// Ask the adopted policies directly instead of trusting m_pabNewFoundCityFreeBuilding:
+	// that counter is not saved and could get lost (seen in a multiplayer game after a
+	// reload), so Colonialism stopped giving its Monument and Governor's Mansion to new cities.
+	CvPlayerPolicies* pPlayerPolicies = GetPlayerPolicies();
+	for(int iPolicyLoop = 0; iPolicyLoop < (int)GC.getNumPolicyInfos(); iPolicyLoop++)
+	{
+		const PolicyTypes ePolicy = static_cast<PolicyTypes>(iPolicyLoop);
+		CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
+		if(pkPolicyInfo && pkPolicyInfo->IsNewFoundCityFreeBuildingClass(eBuildingClass)
+			&& pPlayerPolicies->HasPolicy(ePolicy) && !pPlayerPolicies->IsPolicyBlocked(ePolicy))
+		{
+			return true;
+		}
+	}
+	return false;
+#else
 	return m_pabNewFoundCityFreeBuilding[eBuildingClass];
+#endif
 }
 //	--------------------------------------------------------------------------------
 /// Changes number of newly founded cities to get a free building

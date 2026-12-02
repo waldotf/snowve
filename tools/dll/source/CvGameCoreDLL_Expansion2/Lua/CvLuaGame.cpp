@@ -225,6 +225,9 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	Method(IsTurnTimerPaused);
 #endif
+#ifdef TURN_TIMER_SPEED_BUTTON
+	Method(GetTurnTimerSpeedPercent);
+#endif
 	Method(GetBestLandUnit);
 	Method(GetBestLandUnitCombat);
 
@@ -360,6 +363,8 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 
 	Method(GetDealDuration);
 	Method(GetPeaceDuration);
+	Method(SetHighContrastCivColors);
+	Method(IsHighContrastCivColors);
 #ifdef SKIRM_EXTENDED_DEAL_DURATION
 	Method(GetExtendedDealDurationBonus);
 	Method(SetExtendedDealDurationEnabled);
@@ -1267,6 +1272,14 @@ int CvLuaGame::lIsTurnTimerPaused(lua_State* L)
 {
 	lua_pushboolean(L, GC.getGame().m_bIsPaused);
 	return 1;
+}
+#endif
+#ifdef TURN_TIMER_SPEED_BUTTON
+//------------------------------------------------------------------------------
+//int GetTurnTimerSpeedPercent();
+int CvLuaGame::lGetTurnTimerSpeedPercent(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvGame::GetTurnTimerSpeedPercent);
 }
 #endif
 //------------------------------------------------------------------------------
@@ -2216,6 +2229,22 @@ int CvLuaGame::lGetDealDuration(lua_State* L)
 int CvLuaGame::lGetPeaceDuration(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvGame::GetPeaceDuration);
+}
+//------------------------------------------------------------------------------
+//void SetHighContrastCivColors(bool bOn, bool bRefresh); this machine only: nothing is sent (CvGame::SetHighContrastCivColors)
+int CvLuaGame::lSetHighContrastCivColors(lua_State* L)
+{
+	const bool bOn = lua_toboolean(L, 1) != 0;
+	const bool bRefresh = lua_toboolean(L, 2) != 0;
+	CvGame::SetHighContrastCivColors(bOn, bRefresh);
+	return 0;
+}
+//------------------------------------------------------------------------------
+//bool IsHighContrastCivColors();
+int CvLuaGame::lIsHighContrastCivColors(lua_State* L)
+{
+	lua_pushboolean(L, CvGame::IsHighContrastCivColors());
+	return 1;
 }
 //------------------------------------------------------------------------------
 #ifdef SKIRM_EXTENDED_DEAL_DURATION

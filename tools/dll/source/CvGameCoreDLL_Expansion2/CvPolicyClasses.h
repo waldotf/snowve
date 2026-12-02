@@ -426,6 +426,10 @@ public:
 	//bool ReworkedSettlerProduction() const;
 
 	BuildingTypes GetFreeBuildingOnConquest() const;
+#ifdef SKIRM_POLICY_NEW_CITY_FREE_UNIT
+	/// UnitClass of a free unit in each newly founded city while this policy is active (Policies.NewCityFreeUnitClass).
+	UnitClassTypes GetNewCityFreeUnitClass() const;
+#endif
 #ifdef SKIRM_POLICY_BUILDING
 	/// BuildingType granted as a free building in every owned city while this policy is active (Policies.FreeBuildingAllCities); refcount via CvPlayer::changeFreeBuildingCount.
 	BuildingTypes GetFreeBuildingAllCities() const;
@@ -780,6 +784,9 @@ private:
 	CvString m_wstrWeLoveTheKing;
 
 	BuildingTypes m_eFreeBuildingOnConquest;
+#ifdef SKIRM_POLICY_NEW_CITY_FREE_UNIT
+	UnitClassTypes m_eNewCityFreeUnitClass;
+#endif
 #ifdef SKIRM_POLICY_BUILDING
 	BuildingTypes m_eFreeBuildingAllCities;
 	int m_iFreeBuildingNumCities;

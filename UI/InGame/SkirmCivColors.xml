@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- High Contrast Civ Colors, a per-player map option. No controls; logic in SkirmCivColors.lua. Loaded first in
+     InGame.xml. -->
+<Context>
+</Context>

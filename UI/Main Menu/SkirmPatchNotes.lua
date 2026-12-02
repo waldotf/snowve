@@ -1,23 +1,14 @@
 g_PatchNotes = {
- ID = "8.5.3-B4.2.1", ModVersion = "Malros Mod 8.5.3-B4.2.1",
- Subtitle = "Mughals, Mali and Buganda, buffs for the fantasy civilizations, Atlantis, Oregon and Olmec reworks",
+ ID = "8.5.3-B4.4", ModVersion = "Malros Mod 8.5.3-B4.4",
+ Subtitle = "Exchange and Defender's Fervor balance, Colonialism and main menu fixes",
  Sections = {
-  { Header = "New civilizations", Entries = {
-   "[COLOR_YELLOW]Mughals[ENDCOLOR] (Akbar, D tier): cities with a majority religion +5% [ICON_RESEARCH] Science, +10% [ICON_CULTURE] Culture and +10% [ICON_GOLD] Gold. Zafarbaksh (Cannon, 3 [ICON_MOVES] Movement), Mansabdari Estate (Caravansary).",
-   "[COLOR_YELLOW]Mali[ENDCOLOR] (Mansa Musa, C tier): the Palace gives +3 [ICON_GOLD] Gold and +2 [ICON_HAPPINESS_1] Happiness. Skirmisher (Composite Bowman, can move after attacking), Grand Treasury (Bank).",
-   "[COLOR_YELLOW]Buganda[ENDCOLOR] (Kabaka Muteesa I, D tier): embarked units +1 [ICON_MOVES] Movement. Abambowa (Musketman, Amphibious), Kabaka's Lake (Worker improvement, +2 [ICON_FOOD] Food, +1 [ICON_GOLD] Gold)."
+  { Header = "Policies and religion", Entries = {
+   "[COLOR_YELLOW]Exchange[ENDCOLOR]: the finisher gives +25% [ICON_FOOD] Food, [ICON_CULTURE] Culture and [ICON_PRODUCTION] Production from Trade Routes (was +50%). With Merchant Confederacy that is +75% (was +100%).",
+   "[COLOR_YELLOW]Defender's Fervor[ENDCOLOR]: +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold in cities following this religion, +1 [ICON_HAPPINESS_1] Happiness from Walls (was +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness from Walls, +2 [ICON_PRODUCTION] Production from Castles)."
   } },
-  { Header = "Fantasy civilizations", Entries = {
-   "[COLOR_YELLOW]The Empire[ENDCOLOR]: during a [ICON_GOLDEN_AGE] Golden Age every building gives +1 [ICON_PEACE] Faith (was +10% [ICON_STRENGTH] Combat Strength). New Warrior Priest (Swordsman, bought with [ICON_PEACE] Faith only, kills give [ICON_GOLDEN_AGE] Golden Age points). Greatsword 135 [ICON_PRODUCTION] Production (was 145), +10% next to a friendly unit. Steam Tank 40 [ICON_STRENGTH] Combat Strength (was 36), -10% for adjacent enemies.",
-   "[COLOR_YELLOW]Ogre Kingdoms[ENDCOLOR]: Irongut 23 [ICON_STRENGTH] Combat Strength (was 22), 150 [ICON_PRODUCTION] Production (was 165), needs 1 Horse.",
-   "[COLOR_YELLOW]Rohan[ENDCOLOR]: +15% in open terrain (was +10%). [COLOR_YELLOW]Gondor[ENDCOLOR]: Citadel Guard 100 [ICON_PRODUCTION] Production (was 110).",
-   "[COLOR_YELLOW]Mordor[ENDCOLOR]: Morannon Orc 14 [ICON_STRENGTH] Combat Strength (was 13). The Nazg9587l heals every turn (March).",
-   "[COLOR_YELLOW]Isengard[ENDCOLOR]: Uruk-hai 135 [ICON_PRODUCTION] Production (was 145), 3 [ICON_MOVES] Movement, needs 1 Iron. Warg Rider 85 [ICON_PRODUCTION] Production (was 95), pillages without spending Movement and heals 40 HP outside friendly territory."
-  } },
-  { Header = "Civilizations", Entries = {
-   "[COLOR_YELLOW]Atlantis[ENDCOLOR]: internal land routes of the Atlantean Cargo Ship yield like a Cargo Ship's (7 [ICON_FOOD] Food or 6 [ICON_PRODUCTION] Production at the start); the trait's +3 [ICON_FOOD] Food on every internal route is gone. Crossing a river does not end the River Guardian's movement.",
-   "[COLOR_YELLOW]Oregon[ENDCOLOR]: Wagon Train internal routes give +2 [ICON_FOOD] Food to cities with 5 or fewer Population.",
-   "[COLOR_YELLOW]Olmec[ENDCOLOR]: Triceratops Pikeman 110 [ICON_PRODUCTION] Production (was 120). Dinosaur units from a city with an Obsidian Altar need 25% less experience for promotions."
+  { Header = "Fixes", Entries = {
+   "[COLOR_YELLOW]Colonialism[ENDCOLOR]: newly founded cities now always get the free Monument, the Governor's Mansion and its Worker. In multiplayer they could be missing after a while.",
+   "Leaving a game no longer shows a checkered background while the main menu loads."
   } }
  }
 };
@@ -46,6 +37,7 @@ g_MalrosChanges = {
    "Abilities and uniques: see the Civilopedia."
   } },
   { Header = "Civilizations", Entries = {
+   "[COLOR_YELLOW]Bavaria[ENDCOLOR]: the Schloss gets its +1 [ICON_PRODUCTION] Production for Feudalism when the tree is completed (was already with the opener).",
    "[COLOR_YELLOW]Quebec[ENDCOLOR] (Ren\195\169 L\195\169vesque): a city gets +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold for every 100 [ICON_GOLD] Gold spent in it. +1 [ICON_FOOD] Food in cities bordering another Quebec city, -1 [ICON_FOOD] Food in cities bordering another player. Cabane \195\160 Sucre needs a Lumbermill in the city.",
    "[COLOR_YELLOW]Prussia[ENDCOLOR]: Zielstrebigkeit cannot be combined with Logistics or Blitz. Fleiss: +25% [ICON_STRENGTH] Combat Strength for all units, ranged included.",
    "[COLOR_YELLOW]Tibet[ENDCOLOR]: +5 [ICON_PEACE] Faith on Mountain tiles in every city. [COLOR_YELLOW]Iceland[ENDCOLOR]: a free Skald at Guilds. [COLOR_YELLOW]Greenland[ENDCOLOR]: land units +5% [ICON_STRENGTH] Combat Strength in Tundra.",
@@ -55,38 +47,61 @@ g_MalrosChanges = {
   } },
   { Header = "Social policies", Entries = {
    "[COLOR_YELLOW]Tradition[ENDCOLOR]: finisher +25% Growth in every city. Legalism +1 [ICON_CITIZEN] Population in your 2nd and 3rd city.",
-   "[COLOR_YELLOW]Liberty[ENDCOLOR]: finisher +15% [ICON_PRODUCTION] Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.",
+   "[COLOR_YELLOW]Liberty[ENDCOLOR]: Meritocracy -5% [ICON_HAPPINESS_4] Unhappiness from [ICON_CITIZEN] Citizens in non-occupied cities. Finisher +15% [ICON_PRODUCTION] Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.",
    "[COLOR_YELLOW]Honor[ENDCOLOR]: Professional Army: newly trained and purchased land units earn 50% more Great General points from combat. Finisher +50% [ICON_PRODUCTION] Production towards Armories.",
-   "[COLOR_YELLOW]Piety[ENDCOLOR]: opener +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital, no [ICON_PRODUCTION] Production. Mandate of Heaven +1 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food from Temples. Reformation +1 of all yields from the Grand Temple.",
+   "[COLOR_YELLOW]Piety[ENDCOLOR]: opener +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital, no [ICON_PRODUCTION] Production. Mandate of Heaven +1 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food from Temples. Religious Tolerance +1 [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from Shrines, +1 [ICON_PRODUCTION] Production, +1 [ICON_PEACE] Faith and +2 [ICON_HAPPINESS_1] Happiness from Temples, no [ICON_PEACE] Faith from Settlers. Reformation +1 of all yields from the Grand Temple.",
    "[COLOR_YELLOW]Commerce[ENDCOLOR]: finisher +2 [ICON_GOLD] Gold and +2 [ICON_RESEARCH] Science from Markets, +5 each from Banks and Stock Exchanges, no Gold-to-Science conversion. Workers bought with [ICON_GOLD] Gold cost 70% less. Mercantilism does not speed up Great Merchants.",
-   "[COLOR_YELLOW]Art of War[ENDCOLOR]: Epic Training +8 XP per Great Work in the city. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military [ICON_PRODUCTION] Production in its city.",
+   "[COLOR_YELLOW]Exchange[ENDCOLOR]: finisher +25% [ICON_FOOD] Food, [ICON_CULTURE] Culture and [ICON_PRODUCTION] Production from Trade Routes.",
+   "[COLOR_YELLOW]Art of War[ENDCOLOR]: Epic Training +8 XP per Great Work in the city. War Heroes: units trained with a Gallery +2% [ICON_STRENGTH] Combat Strength per level. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military [ICON_PRODUCTION] Production in its city.",
    "[COLOR_YELLOW]Feudalism[ENDCOLOR]: Landed Knights +15% [ICON_PRODUCTION] Production towards Mounted and Armored units. Affinity: Mounted and Armored units earn 50% more XP.",
-   "[COLOR_YELLOW]Expansion[ENDCOLOR]: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects).",
+   "[COLOR_YELLOW]Expansion[ENDCOLOR]: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects). Craft Guilds +1 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness in every city, and each city raises [ICON_CULTURE] policy costs 20% less. Fortified Cities: cities +33% [ICON_STRENGTH] Combat Strength. Fertile Rivers: land units +15% [ICON_STRENGTH] Combat Strength when defending. Finisher: a Governor's Mansion in every city, +1 of each yield from Governor's Mansions (was +3), [ICON_GREAT_ENGINEER] Great Engineers for [ICON_PEACE] Faith instead of Great Admirals.",
    "[COLOR_YELLOW]Autocracy[ENDCOLOR]: Lightning Warfare gives Armored units +15% [ICON_STRENGTH] Combat Strength when attacking."
   } },
   { Header = "Religion", Entries = {
    "[COLOR_YELLOW]Apostolic Palace[ENDCOLOR]: +5 [ICON_FOOD] Food, +5 [ICON_GOLD] Gold, +5 [ICON_CULTURE] Culture. [COLOR_YELLOW]Holy See[ENDCOLOR] (separate belief): +5 [ICON_PRODUCTION] Production, +5 [ICON_RESEARCH] Science. No Walayah.",
-   "[ICON_PEACE] Faith costs (Quick): Mosque, Gurdwara, Cathedral, Art/Music/Drama House 80, Shinsen 50, Yeshiva 200.",
+   "[ICON_PEACE] Faith costs (Quick): Mosque, Gurdwara, Cathedral, Art/Music/Drama House 80, Shinsen 50, Yeshiva 150.",
    "Monasteries +2 [ICON_GOLD] Gold, +1 [ICON_GOLD] Gold per Luxury the city works. Stupas +2 [ICON_FOOD] Food, +2 [ICON_HAPPINESS_1] Happiness. Feed the World: Temples +3 [ICON_FOOD] Food. Zakat: +12 [ICON_GOLD] Gold from the Palace.",
    "Zodiac: Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills +1 [ICON_PEACE] Faith, +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture, +1 [ICON_FOOD] Food.",
-   "World Church: +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold per 3 followers in foreign cities. Kotel: +6 [ICON_HAPPINESS_1] Happiness. Hawk's Spirit: Aqueducts +3 [ICON_GOLD] Gold, +3 [ICON_FOOD] Food. Divine Inspiration: +2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders."
+   "World Church: +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold per 3 followers in foreign cities. Kotel: +6 [ICON_HAPPINESS_1] Happiness. Hawk's Spirit: Aqueducts +3 [ICON_GOLD] Gold, +3 [ICON_FOOD] Food, +1 [ICON_HAPPINESS_1] Happiness. Divine Inspiration: +2 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from National and World Wonders.",
+   "Indulgences: +1 [ICON_PRODUCTION] Production, [ICON_CULTURE] Culture, [ICON_PEACE] Faith, [ICON_GOLD] Gold, [ICON_RESEARCH] Science and [ICON_FOOD] Food in cities following this religion. The Covenant: +3 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold from Luxury resources. Karma: +2 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture from Libraries.",
+   "Sages and Analects: +2 [ICON_CULTURE] Culture, +1 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold from Libraries.",
+   "Goddess of Protection: also +2 [ICON_PEACE] Faith from Walls. Messenger of the Gods: +2 [ICON_GOLD] Gold and +1 [ICON_PEACE] Faith from City Connections.",
+   "Vision Quests: +1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PEACE] Faith from Shrines.",
+   "Church Property: +3 [ICON_GOLD] Gold for each city following this religion. Evangelism: +2 [ICON_PEACE] Faith in each city following this religion, Missionaries 25% cheaper.",
+   "Greed: Markets +1 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness. Obeisance: Colosseums +2 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture; Circuses +2 [ICON_PRODUCTION] Production. Jesuit Education: Science buildings bought with [ICON_PEACE] Faith, +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science each.",
+   "Liturgical Drama: Amphitheaters +1 [ICON_PRODUCTION] Production, +2 [ICON_RESEARCH] Science, +1 [ICON_GOLD] Gold, +1 [ICON_HAPPINESS_1] Happiness; Opera Houses +3 [ICON_RESEARCH] Science, +2 [ICON_GOLD] Gold.",
+   "Sacred Sites: +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food and +2 [ICON_GOLD] Gold in cities with 1 religious building, +3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food and +2 [ICON_GOLD] Gold with 2 or more.",
+   "Defender's Fervor: +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold in cities following this religion, +1 [ICON_HAPPINESS_1] Happiness from Walls, +2 [ICON_PRODUCTION] Production from Castles.",
+   "[COLOR_YELLOW]Sanctified Innovations[ENDCOLOR] (enhancer): Heroic Epic, National Epic, Grand Temple, National Treasury, Circus Maximus, National College, Ironworks, Oxford University and Hermitage can be purchased with [ICON_PEACE] Faith (200, +50 per city) and give +1 [ICON_PEACE] Faith, +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science."
   } },
   { Header = "Units, buildings and wonders", Entries = {
    "Archers cannot take Targeting. Siege units cannot take Range or Logistics.",
    "Repairing a pillaged road or improvement takes several turns.",
    "[COLOR_YELLOW]Hanging Gardens[ENDCOLOR]: 225 [ICON_PRODUCTION] Production. +8 [ICON_FOOD] Food.",
-   "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: 400 [ICON_PRODUCTION] Production. +50% [ICON_PRODUCTION] Production towards Workshops, Windmills and Factories, and +1 [ICON_PRODUCTION] Production from each of them.",
+   "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: Civil Service, 300 [ICON_PRODUCTION] Production. +2 [ICON_PRODUCTION] Production from Workshops, +50% [ICON_PRODUCTION] Production towards Workshops and Aqueducts.",
    "[COLOR_YELLOW]Terracotta Army[ENDCOLOR] (Metal Casting): a free Armory in its city and a Terracotta Warrior (20 [ICON_STRENGTH], March), +1 Great Engineer point. Duplicates no units.",
    "[COLOR_YELLOW]Red Fort[ENDCOLOR]: defensive buildings in all cities of its team are 25% more effective. [COLOR_YELLOW]Serai[ENDCOLOR]: +1 air unit slot, Airlift to cities with a Serai or Airport.",
    "[COLOR_YELLOW]Field Hospital[ENDCOLOR]: units trained in the city get Medic I. [COLOR_YELLOW]Chateau[ENDCOLOR]: next to a Luxury resource only. [COLOR_YELLOW]Blast Furnace[ENDCOLOR]: +1 [ICON_PRODUCTION] Production from Coal and Aluminum.",
    "[COLOR_YELLOW]Scriptorium, Gallery, Conservatory[ENDCOLOR]: +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_TOURISM] Tourism.",
+   "[COLOR_YELLOW]Opera House[ENDCOLOR]: unlocked with Banking.",
+   "[COLOR_YELLOW]Windmill[ENDCOLOR]: +20% [ICON_PRODUCTION] Production towards buildings.",
+   "[COLOR_YELLOW]Starbucks[ENDCOLOR] (Washington): Coffee Rush lasts 5 turns.",
    "[COLOR_YELLOW]Nuclear Missile[ENDCOLOR]: units within 2 tiles take 70 damage, Cities lose 70% [ICON_CITIZEN] Population and half their HP, Cities under 5 [ICON_CITIZEN] Population are destroyed (not original Capitals)."
   } },
   { Header = "Lobby and interface", Entries = {
-   "Lobby: default teams 1 and 2. The Civilopedia lists the civs of each drafter tier (Civilization Tiers).",
-   "Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Each player picks one of their civs or mirrors their opponent's. Host option Free Civ Pick. A strong unique unit era of one team usually meets one of the other team.",
+   "Lobby: default teams 1 and 2. A new lobby starts as a 3v3 on Defiance Skirmish v7 (Small, Frontline Distance 5, not mirrored), Quick, Classical era, without City-States and barbarians, with turn timer. The Civilopedia lists the civs of each drafter tier (Civilization Tiers). Click a player's civ icon or portrait, or right-click a civ in the civ list, to open it in the Civilopedia.",
+   "Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Players pick any civ; with the host option Draft Picks Only each player picks one of their civs or mirrors their opponent's. A strong unique unit era of one team usually meets one of the other team.",
    "In game: G marks a tile for your team or passes it to a teammate. Hold G and drag to draw an arrow.",
+   "Turn timer: the host clicks the speed in the middle of the turn timer to make it run faster (1x to 16x). Every turn starts at 1x.",
    "Hotkeys: every action can be given another key (Hotkey Manager button in the map options), saved on your computer.",
+   "Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors, only on your screen.",
+   "Multiplayer: when every human has left a network game, the next turn is held until a human comes back.",
+   "Multiplayer: a network game loaded from a save starts with the Turn Timer paused.",
+   "Lobby patch check: the host compares a fingerprint of each player's mod files with its own and warns in chat about another build or other mods installed beside the Malros Mod.",
+   "Lobby: Ready waits until every slot has a connected player with a ping, then readies you up by itself; the lobby sees who is waiting.",
+   "Notifications: \"Dismiss all\" button and Shift+D dismiss every notification except the research and production prompts.",
+   "Unit list and Military Overview: a Promotions column with each unit's chosen promotions; the unit list marks planes on intercept, units that will heal and units that have not moved. Shift+F3 opens and closes the unit list.",
+   "Lobby: Tech cost free cities (5 by default): each player's first cities, up to this number, don't make techs more expensive; every city beyond them adds 3%.",
    "Works with EUI. Special characters such as in J\195\182nk\195\182ping display correctly.",
    "Main menu: patch notes, own backgrounds and music, own version name.",
    "Installer: Malros-Mod-Installer.zip. The Defiance Map Pack comes with the mod, without Citrus and forests on desert.",

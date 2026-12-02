@@ -44,6 +44,11 @@
       <!-- Ready to Play Highlight-->
       <Grid Size="575,107" Style="Grid9FrameGreenFade" Color="White.164" Anchor="C,C" Hidden="1" ID="ReadyHighlight" />
 
+      <!-- Waiting to ready up once everyone is connected (SkirmReadyGuard.lua): the Ready highlight, fainter and pulsing -->
+      <AlphaAnim ID="AutoReadyHighlight" Anchor="C,C" Size="575,107" Hidden="1" Pause="0" Cycle="Bounce" Speed="0.8" AlphaStart="1" AlphaEnd="0.35" >
+        <Grid Size="575,107" Style="Grid9FrameGreenFade" Color="White.110" Anchor="C,C" />
+      </AlphaAnim>
+
       <!-- Leader Portrait -->
       <Image Anchor="L,C" Size="64,64" Offset="0,0"  Texture="Assets/UI/Art/Icons/IconFrame64.dds"  >
         <Image Anchor="L,T" Offset="0,0" Size="64,64"   Texture="Assets/UI/Art/Icons/LeaderPortraits512.dds"  ConsumeMouse="1" ID="Portrait" />
@@ -57,6 +62,9 @@
           </Image>
         </AlphaAnim>
       </Box>
+
+      <!-- Click on leader portrait or civ icon: Civilopedia page of this civ (OnCivPediaClicked) -->
+      <Button ID="CivPediaButton" Anchor="L,C" Size="122,64" Offset="0,0" />
 
       <!-- WaitOnPlayer -->
       <Image Anchor="L,C" Hidden="1" Size="32,32"  Texture="Assets/UI/Art/Icons/WaitOnPlayer32.dds"  ID="WaitOnPlayer" />
@@ -233,6 +241,11 @@
       <!-- Ready to Play Highlight-->
       <Grid Size="575,107" Style="Grid9FrameGreenFade" Color="White.164" Anchor="C,C" Hidden="1" ID="ReadyHighlight" />
 
+      <!-- Waiting to ready up once everyone is connected (SkirmReadyGuard.lua): the Ready highlight, fainter and pulsing -->
+      <AlphaAnim ID="AutoReadyHighlight" Anchor="C,C" Size="575,107" Hidden="1" Pause="0" Cycle="Bounce" Speed="0.8" AlphaStart="1" AlphaEnd="0.35" >
+        <Grid Size="575,107" Style="Grid9FrameGreenFade" Color="White.110" Anchor="C,C" />
+      </AlphaAnim>
+
       <!-- Leader Portrait -->
       <Image Anchor="L,C" Size="64,64" Offset="0,0"  Texture="Assets/UI/Art/Icons/IconFrame64.dds"  >
         <Image Anchor="L,T" Offset="0,0" Size="64,64"   Texture="Assets/UI/Art/Icons/LeaderPortraits512.dds"  ID="Portrait" />
@@ -246,6 +259,9 @@
           </Image>
         </AlphaAnim>
       </Box>
+
+      <!-- Click on leader portrait or civ icon: Civilopedia page of this civ (OnCivPediaClicked) -->
+      <Button ID="CivPediaButton" Anchor="L,C" Size="122,64" Offset="0,0" />
       
       <!-- Left to Right Stack of Elements -->
       <Stack Anchor="L,T" Offset="128,3" Padding="6" StackGrowth="Right" >
@@ -439,6 +455,20 @@
                 <EditBox Size="30,18" Anchor="L,C" ID="TurnTimerEdit" Font="TwCenMT14" NumberInput="1" MaxLength="3" CallOnChar="1" />
               </Box>
               <Label  Anchor="R,C"  AnchorSide="O,I" Offset="5,0" ID="TurnTimerUnits" String="" Font="TwCenMT20" />
+            </Box>
+          </Stack>
+        </Box>
+
+        <!-- Tech cost free cities (GAMEOPTION_SCIENCE_COST_CITIES, 5 unless set), SkirmScienceCost.lua -->
+        <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" >
+          <Stack ID="ScienceCostCitiesStack" Anchor="L,T" Size="463,32" Offset="0,0" StackGrowth="Right">
+            <Box Anchor="L,C"  Size="200,32" Color="255,255,200,0" >
+              <Label Anchor="L,C" Offset="40,0" String="TXT_KEY_SKIRM_SCIENCE_COST_CITIES" ToolTip="TXT_KEY_SKIRM_SCIENCE_COST_CITIES_HELP" Font="TwCenMT20" />
+            </Box>
+            <Box Anchor="L,C"  Size="34,24" Color="255,255,200,255" ID="ScienceCostCitiesEditbox" ToolTip="TXT_KEY_SKIRM_SCIENCE_COST_CITIES_HELP">
+              <Box Anchor="C,C"  Offset="0,0" Size="32,22" Color="0,0,0,255" >
+                <EditBox Size="30,18" Anchor="L,C" ID="ScienceCostCitiesEdit" Font="TwCenMT14" NumberInput="1" MaxLength="2" CallOnChar="1" />
+              </Box>
             </Box>
           </Stack>
         </Box>

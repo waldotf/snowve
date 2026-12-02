@@ -411,6 +411,9 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iFreeBuildingNumCities(0),
 	m_eFreeBuildingCapital(NO_BUILDING),
 #endif
+#ifdef SKIRM_POLICY_NEW_CITY_FREE_UNIT
+	m_eNewCityFreeUnitClass(NO_UNITCLASS),
+#endif
 #ifdef SKIRM_POLICY_TECH
 	m_eGrantTech(NO_TECH),
 #endif
@@ -843,6 +846,15 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	{
 		m_eFreeBuildingOnConquest = (BuildingTypes)GC.getInfoTypeForString(szFreeBuilding, true);
 	}
+
+#ifdef SKIRM_POLICY_NEW_CITY_FREE_UNIT
+	m_eNewCityFreeUnitClass = NO_UNITCLASS;
+	const char* szNewCityFreeUnitClass = kResults.GetText("NewCityFreeUnitClass");
+	if(szNewCityFreeUnitClass)
+	{
+		m_eNewCityFreeUnitClass = (UnitClassTypes)GC.getInfoTypeForString(szNewCityFreeUnitClass, true);
+	}
+#endif
 
 #ifdef SKIRM_POLICY_BUILDING
 	m_eFreeBuildingAllCities = NO_BUILDING;
@@ -3031,6 +3043,13 @@ BuildingTypes CvPolicyEntry::GetFreeBuildingOnConquest() const
 {
 	return m_eFreeBuildingOnConquest;
 }
+
+#ifdef SKIRM_POLICY_NEW_CITY_FREE_UNIT
+UnitClassTypes CvPolicyEntry::GetNewCityFreeUnitClass() const
+{
+	return m_eNewCityFreeUnitClass;
+}
+#endif
 
 #ifdef SKIRM_POLICY_BUILDING
 BuildingTypes CvPolicyEntry::GetFreeBuildingAllCities() const
