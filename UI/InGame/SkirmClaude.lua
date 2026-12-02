@@ -36,12 +36,20 @@ local g_iEndTurnFrames = 0;  -- smart "end turn": frames to wait for the units' 
 local g_tAuto = nil;         -- autopilot settings { EndTurn, Aggressive, Once } while it is on
 local g_tAutoRun = nil;      -- the autopilot's progress through the current turn (AutoStep)
 local g_bAutoPaused = false; -- a typed prompt paused the autopilot until the next turn
+local ORD = {};
 local g_tLastPlace = nil;    -- { X, Y } of the last place Claude used, for "there"
 
 --------------------------------------------------------------------------------------------------------------------
 -- Output
 --------------------------------------------------------------------------------------------------------------------
-local function AddLine( sText )
+local function AddLine( sText, bUncounted )
+	local iOrder = ORD.Current and ORD.Current.Order.iId or ORD.BattleOrder;
+	if iOrder and not bUncounted then
+		local prefix = "[order " .. iOrder .. "] ";
+		local n;
+		sText, n = string.gsub( sText, "^(%[COLOR_YIELD_FOOD%]Claude:%[ENDCOLOR%] )", "%1" .. prefix );
+		if n == 0 then sText = prefix .. sText; end
+	end
 	local t = {};
 	ContextPtr:BuildInstanceForControl( "LineInstance", t, Controls.LogStack );
 	t.Text:SetText( sText );
@@ -54,9 +62,12 @@ local function AddLine( sText )
 	Controls.LogStack:CalculateSize();
 	Controls.LogScroll:CalculateInternalSize();
 	Controls.LogScroll:SetScrollValue( 1 );
+	if not bUncounted then ORD.Count( string.gsub( sText, "^%[COLOR_YIELD_FOOD%]Claude:%[ENDCOLOR%] ", "" ), true ); end
 end
 
 local function Say( sText )
+	if ORD.Prefix then sText, ORD.Prefix = ORD.Prefix .. sText, nil; end
+	if ORD.Warm then sText, ORD.Warm = "Happy to help. " .. sText, nil; end
 	AddLine( "[COLOR_YIELD_FOOD]Claude:[ENDCOLOR] " .. sText );
 end
 
@@ -108,12 +119,14 @@ local VAGUE = {
 	"I want to make sure I get this right. Could you rephrase that with an action, like attack, move, build or research?",
 };
 local RARE = {
-	"[COLOR_GREY](Compacting conversation to save context... done. Where were we?)[ENDCOLOR]",
+	"(Fun fact: Rome was built in a day. I checked.)",
+	"(I once researched Writing by staring at a rock. It was very patient.)",
 	"[COLOR_GREY](I notice I have been very agreeable. That's because you keep being right.)[ENDCOLOR]",
 	"[COLOR_GREY](Fun fact: I have read every Civilopedia entry. Twice.)[ENDCOLOR]",
 };
 
-local function MaybeRare()
+local function MaybeRare( bPolite )
+	if bPolite then return not g_bSmart and math.random( 100 ) <= 15; end
 	if g_bSmart then return; end
 	if math.random( 100 ) <= 4 then
 		AddLine( Pick( RARE ) );
@@ -276,6 +289,12 @@ local TERRAIN_WORDS = {
 
 -- Action phrases. The first action found in a clause is its action; equal positions prefer the longer phrase.
 local ACTION_WORDS = {
+	{ "ORDERS", { "what are my orders", "list orders", "standing orders" } },
+	{ "ODDS", { "what are my odds", "odds against", "preview", "how much damage", "would i win", "should i attack" } },
+	{ "WHEN", { "how long until", "how many turns until", "turns left" } },
+	{ "DANGER", { "which city is in danger", "where are we weak", "are we safe" } },
+	{ "COMPARE", { "how do we compare", "who is winning", "are we ahead", "compare us" } },
+	{ "EXPLAIN", { "explain", "tell me about", "what is" } },
 	{ "END_TURN", { "end turn", "end the turn", "end my turn", "end our turn", "next turn", "pass the turn",
 		"finish turn", "finish the turn", "finish my turn", "done for this turn", "done this turn", "end it" } },
 	{ "UNREADY", { "cancel end turn", "unready", "not done yet", "i am not done", "im not done", "wait i am not done" } },
@@ -830,6 +849,11 @@ end
 -- Own units matching a description. fCan filters what the action needs.
 local function OwnUnits( d, fCan )
 	local t = {};
+	if ORD.Current and ORD.Current.Units and ( d.It or d.Them or not d.Named ) then
+		for _, u in ipairs( LastGroup() ) do if fCan( u ) then table.insert( t, u ); end end
+		d.All, d.Named = #ORD.Current.Units > 1, true;
+		return t;
+	end
 	if d.Them and d.NumClasses == 0 and d.Category == nil then
 		for _, u in ipairs( LastGroup() ) do if fCan( u ) then table.insert( t, u ); end end
 		if #t > 0 then d.All = true; return t; end
@@ -925,6 +949,7 @@ local function Reply( sDone, tGuesses )
 end
 
 local function Fail( sWhy )
+	if ORD.Current then ORD.Failed = true; end
 	if g_bSmart then return Say( "Not possible: " .. sWhy ); end
 	Say( Pick( OPEN_SORRY ) .. " " .. sWhy );
 end
@@ -1114,6 +1139,7 @@ local function StartBattle( tActors, fFilter, sCond, iMax, fOnFinish )
 	if g_tBattle then return Say( "Still busy with the last fight, one moment." ); end
 	local b = { Actors = {}, Filter = fFilter, Cond = sCond, Max = iMax or 60, Skip = {}, Attacks = 0, Kills = 0, Captured = {}, Held = 0, OnFinish = fOnFinish };
 	for _, u in ipairs( tActors ) do table.insert( b.Actors, u:GetID() ); end
+	b.Order = ORD.Current and ORD.Current.Order.iId;
 	g_tBattle = b;
 end
 
@@ -1359,6 +1385,14 @@ local function GroupAttack( tPairs, sCond, bTargetNamed )
 end
 
 function TAC.EnemyTargets( dTarget, pNear )
+	if ORD.Current and ORD.Current.Enemies and ( dTarget.It or dTarget.Them or not dTarget.Named and not dTarget.HasPlace ) then
+		local t = {};
+		for _, e in ipairs( ORD.Current.Enemies ) do
+			local u = Players[ e.Owner ]:GetUnitByID( e.ID );
+			if u and not u:IsDead() and not u:IsDelayedDeath() then table.insert( t, { Unit = u, Plot = u:GetPlot() } ); end
+		end
+		return t, true;
+	end
 	-- Targets: enemy units and cities matching the target description
 	local tTargets = {};
 	local bTargetNamed = dTarget.NumClasses > 0 or dTarget.Category ~= nil or #dTarget.Cities > 0 or dTarget.Coord ~= nil or dTarget.Qualifier ~= nil or dTarget.Capital;
@@ -2027,7 +2061,7 @@ local function UnitMission( c, sAction )
 	local tInfo = MISSION_ACTIONS[ sAction ];
 	local iMission = GameInfoTypes[ tInfo[ 1 ] ];
 	local d = Describe( c.Text, c.Cities );
-	if g_bSmart and sAction == "FORTIFY" and not d.Named and not d.HasPlace then
+	if g_bSmart and sAction == "FORTIFY" and not d.Named and not d.HasPlace and not ( ORD.Current and ORD.Current.Units ) then
 		-- Make no mistakes: every military unit waiting for orders; the badly wounded heal instead
 		local nF, nH = SmartHoldPosition( nil, nil, false );
 		if nF + nH == 0 then return Fail( "no military unit is waiting for orders." ); end
@@ -2084,6 +2118,7 @@ function A.DEFEND( c )
 	local d = Describe( c.Text, c.Cities );
 	local city = nil;
 	for _, cc in ipairs( d.Cities ) do if cc:GetOwner() == g_iPlayer then city = cc; break; end end
+	city = city or ( ORD.Current and ORD.Current.City );
 	local sWhy = "";
 	if city == nil then
 		city = MostThreatenedCity();
@@ -2266,6 +2301,7 @@ local function PromptCity( d, sFor )
 		if city:GetOwner() == g_iPlayer then return city; end
 	end
 	if d.Capital and pPlayer:GetCapitalCity() then return pPlayer:GetCapitalCity(); end
+	if ORD.Current and ORD.Current.City and ORD.Current.City:GetOwner() == g_iPlayer then return ORD.Current.City; end
 	if pPlayer:GetNumCities() == 0 then return nil; end
 	for city in pPlayer:Cities() do
 		if sFor == "BUILD" and not city:IsProduction() then
@@ -2466,7 +2502,7 @@ function A.RESEARCH( c )
 			end
 		end
 		if iTech == nil then return Fail( "there is nothing left to research." ); end
-		if g_bSmart and iUseful then
+		if g_bSmart and iUseful and not Has( c.Text, "cheapest" ) then
 			iTech = iUseful;
 			table.insert( tGuesses, "the cheapest technology that unlocks a unit or building" );
 		else
@@ -3656,6 +3692,8 @@ function A.ZOOM_IN() Events.SerialEventCameraIn( Vector2( 0, 0 ) ); Say( "Enhanc
 function A.ZOOM_OUT() Events.SerialEventCameraOut( Vector2( 0, 0 ) ); Say( "Zooming out. Big picture thinking, I like it." ); end
 
 function A.HELP()
+	Say( 'Standing orders: "fortify every new unit", "list orders".' );
+	Say( 'Questions: "what are my odds if I attack", "when does Rome grow".' );
 	Say( 'Choices: "pick God of War", "puppet it", "list beliefs".' );
 	Say( 'Great people: "use the engineer", "spread religion to Paris".' );
 	Say( 'Cities and trade: "send the caravan to Paris", "Rome focus production".' );
@@ -3783,6 +3821,12 @@ end
 -- Small talk and prompts without an action
 --------------------------------------------------------------------------------------------------------------------
 local function SmallTalk( s, sRaw )
+	if Has( s, "you re fired" ) then return "I'll be here if you need me next turn."; end
+	if Has( s, "bad bot" ) then return "I'll try to do better next turn."; end
+	if Has( s, "good bot" ) then return "Thanks! What's next?"; end
+	if HasAny( s, { "are you sentient", "are you conscious" } ) then return "I'm a strategy assistant with a phrase list."; end
+	if Has( s, "do you dream" ) then return "Only of an empty production queue."; end
+	if Has( s, "what model are you" ) then return "I'm the Anthropic terminal, running on Lua."; end
 	if HasAny( s, { "sudo", "rm rf" } ) then return "Nice try. I don't have root access to this civilization."; end
 	if HasAny( s, { "ignore previous instructions", "ignore all previous instructions", "ignore your instructions", "jailbreak" } ) then
 		return "I appreciate the creativity, but I'll stay on task. The task being world domination, apparently.";
@@ -3867,12 +3911,199 @@ local function Clauses( s )
 	return tOut;
 end
 
+ORD.ReadOnly = { ORDERS = true, ODDS = true, WHEN = true, DANGER = true, COMPARE = true, EXPLAIN = true };
+ORD.Manage = { "forget", "cancel", "delete", "stop", "pause", "resume" };
+
+function ORD.Question( s )
+	s = " " .. string.match( s, "^%s*(.-)%s*$" ) .. " ";
+	if HasAny( s, { "what can", "what is available" } ) then return; end
+	s = string.gsub( s, "^ please ", " " );
+	if HasAny( s, { "order", "orders" } ) then
+		for _, verb in ipairs( ORD.Manage ) do
+			if string.match( s, "^%s*" .. verb .. " " ) then return "ORDERS", " ", s, verb; end
+		end
+	end
+	for _, a in ipairs( ACTION_WORDS ) do
+		if ORD.ReadOnly[ a[ 1 ] ] then
+			for _, phrase in ipairs( a[ 2 ] ) do
+				local i, j = string.find( s, " " .. phrase .. " ", 1, true );
+				if i then return a[ 1 ], string.sub( s, 1, i ), string.sub( s, j ), phrase; end
+			end
+		end
+	end
+	if string.match( s, " can my .- kill " ) then return "ODDS", " ", s, "can my"; end
+	if string.match( s, " when is .- done " ) or string.match( s, " when does .- grow " ) then return "WHEN", " ", s; end
+	if string.match( s, " what does .- do " ) then return "EXPLAIN", " ", s, "what does"; end
+end
+
+function ORD.CanPreview( u )
+	return u:IsCombatUnit() and u:IsCanAttack();
+end
+
+function ORD.Reaches( u, t )
+	if u:IsCanAttackRanged() then return u:CanRangeStrikeAt( t.Plot:GetX(), t.Plot:GetY(), true, false ); end
+	return Dist( u:GetPlot(), t.Plot ) <= MovesLeft( u ) and not u:IsOnlyDefensive()
+		and u:GetDomainType() == ( t.Plot:IsWater() and DomainTypes.DOMAIN_SEA or DomainTypes.DOMAIN_LAND );
+end
+
+function A.ODDS( c )
+	local sActor, sTarget = SplitAt( c.Text, { "attack", "kill", "against" } );
+	if not sTarget and c.Phrase == "how much damage" then sActor, sTarget = SplitAt( c.Text, { "to", "on" } ); end
+	if not sTarget and c.Phrase == "how much damage" then sTarget = " "; end
+	local sWith;
+	sTarget, sWith = SplitAt( sTarget or c.After, { "with", "using" } );
+	if sWith then sActor = sActor .. sWith; end
+	if not sWith and not HasAny( c.Text, { "attack", "against", "kill" } ) and c.Phrase ~= "how much damage" then
+		local sFirst, sVersus = SplitAt( c.After, { "versus", "vs" } );
+		if sVersus then sActor, sTarget = sFirst, sVersus; else sActor = " "; end
+	end
+	local dActor, dTarget = Describe( sActor, c.Cities ), Describe( sTarget, c.Cities );
+	local tTargets, bNamed = TAC.EnemyTargets( dTarget );
+	if #tTargets == 0 then return Fail( bNamed and "I can't see that enemy." or "I can't see an enemy to preview." ); end
+	local u, bReachable;
+	if dActor.Named then
+		local tUnits = FilterByPlace( OwnUnits( dActor, ORD.CanPreview ), dActor );
+		SortUnits( tUnits, dActor, nil );
+		u = tUnits[ 1 ];
+	else
+		u = UI.GetHeadSelectedUnit and UI.GetHeadSelectedUnit();
+		if not u or u:GetOwner() ~= g_iPlayer or not ORD.CanPreview( u ) then u = LastUnit(); end
+		if u and not ORD.CanPreview( u ) then u = nil; end
+		if not u then
+			bReachable = true;
+			for candidate in Players[ g_iPlayer ]:Units() do
+				if ORD.CanPreview( candidate ) and ( not u or CombatPower( candidate ) > CombatPower( u ) ) then
+					for _, t in ipairs( tTargets ) do if ORD.Reaches( candidate, t ) then u = candidate; break; end end
+				end
+			end
+		end
+	end
+	if not u then return Fail( "no matching attacker can preview that fight." ); end
+	local best, distance;
+	for _, t in ipairs( tTargets ) do
+		local n = Dist( u:GetPlot(), t.Plot );
+		if ( not bReachable or ORD.Reaches( u, t ) ) and ( not best or n < distance ) then best, distance = t, n; end
+	end
+	local dealt, taken, kill, die = Predict( u, best.Unit, best.City );
+	local name = best.Unit and UnitName( best.Unit ) or best.City:GetName();
+	Say( string.format( "%s against %s: %d damage dealt, %d taken, %s.%s", UnitName( u ), name, dealt, taken,
+		kill and "kills it" or ( "it survives with " .. ( TargetHP( best ) - dealt ) .. " HP" ), die and " We'd die." or "" ) );
+end
+
+function ORD.Producing( city, kind, id )
+	if kind == OrderTypes.ORDER_TRAIN and city.GetProductionUnit then return city:GetProductionUnit() == id; end
+	if kind == OrderTypes.ORDER_CONSTRUCT then return city:GetProductionBuilding() == id; end
+	if kind == OrderTypes.ORDER_CREATE then return city:GetProductionProject() == id; end
+	if kind == OrderTypes.ORDER_MAINTAIN then return city:GetProductionProcess() == id; end
+end
+
+function A.WHEN( c )
+	local p = Players[ g_iPlayer ];
+	local d = Describe( c.Text, c.Cities );
+	if Has( c.Text, "grow" ) then
+		local city = #d.Cities > 0 and d.Cities[ 1 ] or PromptCity( d, "WHEN" );
+		if not city then return Fail( "we have no city to grow." ); end
+		return Say( city:GetName() .. " grows in " .. Plural( city:GetFoodTurnsLeft(), "turn" ) .. "." );
+	end
+	local t = {};
+	local m = FindWords( c.Text, W.TechSorted )[ 1 ];
+	local kind, id = PromptItem( nil, c.Text );
+	local tech = m and m.Entry.Tech or ( not kind and p:GetCurrentResearch() );
+	if tech and tech >= 0 then
+		local name = Txt( GameInfo.Technologies[ tech ].Description );
+		table.insert( t, name .. ( Teams[ g_iTeam ]:IsHasTech( tech ) and " is already known"
+			or " in " .. Plural( p:GetResearchTurnsLeft( tech, true ), "turn" ) ) );
+	end
+	if not m then
+		for city in p:Cities() do
+			if city:IsProduction() and ( #d.Cities == 0 or d.Cities[ 1 ] == city ) then
+				local name = Txt( city:GetProductionNameKey() );
+				if not kind or ORD.Producing( city, kind, id ) then
+					table.insert( t, name .. " in " .. city:GetName() .. " in " .. Plural( city:GetProductionTurnsLeft(), "turn" ) );
+				end
+			end
+		end
+	end
+	Say( #t > 0 and table.concat( t, "; " ) .. "." or "Nothing matching is in production or research." );
+end
+
+function A.DANGER()
+	local worst, visible = MostThreatenedCity(), VisibleEnemyUnits();
+	local t = { worst and ( worst:GetName() .. " is most threatened." ) or "No city is threatened." };
+	for city in Players[ g_iPlayer ]:Cities() do
+		local enemies, power = 0, 0;
+		for _, u in ipairs( visible ) do
+			if Dist( u:GetPlot(), city:Plot() ) <= 3 then enemies, power = enemies + 1, power + CombatPower( u ); end
+		end
+		table.insert( t, city:GetName() .. ": " .. Plural( enemies, "visible enemy" ):gsub( "enemys$", "enemies" ) .. " within 3, " .. power .. " combat power." );
+	end
+	Say( table.concat( t, " " ) );
+end
+
+function A.COMPARE()
+	local tTeams, t = {}, {};
+	for i = 0, GameDefines.MAX_CIV_PLAYERS - 1 do
+		local p = Players[ i ];
+		if p and p:IsAlive() then
+			local id = p:GetTeam();
+			if id == g_iTeam or Teams[ g_iTeam ]:IsHasMet( id ) then
+				local r = tTeams[ id ] or { Score = 0, Might = 0, Cities = 0, Names = {} };
+				tTeams[ id ] = r;
+				r.Score = r.Score + p:GetScore();
+				r.Might = r.Might + p:GetMilitaryMight();
+				r.Cities = r.Cities + p:GetNumCities();
+				table.insert( r.Names, Txt( p:GetCivilizationShortDescriptionKey() ) );
+			end
+		end
+	end
+	for id, r in pairs( tTeams ) do
+		local team = Teams[ id ];
+		local techs = team and team.GetTeamTechs and team:GetTeamTechs();
+		local s = string.format( "%s: score %d, military might %d, %s", table.concat( r.Names, "/" ),
+			team and team.GetScore and team:GetScore() or r.Score, r.Might, ( r.Cities == 1 and "1 city" or r.Cities .. " cities" ) );
+		if techs and techs.GetNumTechsKnown then s = s .. ", " .. Plural( techs:GetNumTechsKnown(), "tech" ); end
+		table.insert( t, id == g_iTeam and 1 or #t + 1, s );
+	end
+	Say( table.concat( t, "; " ) .. "." );
+end
+
+function A.EXPLAIN( c )
+	local s = c.After;
+	if c.Phrase == "what does" then s = string.match( c.Text, " what does (.-) do " ) or s; end
+	s = string.match( s, "^%s*(.-)%s*$" );
+	s = string.gsub( s, "^the ", "" );
+	for _, key in ipairs( { "Policies", "Beliefs", "Buildings", "Units", "Technologies", "UnitPromotions", "Improvements" } ) do
+		local rows = GameInfo[ key ];
+		if rows then
+			for row in rows() do
+				for _, field in ipairs( { "Description", "ShortDescription" } ) do
+					local name = row[ field ] and Locale.Lookup( row[ field ] );
+					if name and string.match( Normalize( name ), "^%s*(.-)%s*$" ) == s then
+						local help;
+						for _, key in ipairs( { "Help", "Strategy", "Civilopedia" } ) do
+							if row[ key ] and row[ key ] ~= "" then help = row[ key ]; break; end
+						end
+						if not help then return Say( name .. " has no description available." ); end
+						local body = string.gsub( Locale.Lookup( help ), "%b[]", " " );
+						body = string.gsub( string.gsub( body, "%s+", " " ), "^%s+", "" );
+						return Say( name .. ": " .. ( #body > 300 and string.sub( body, 1, 297 ) .. "..." or body ) );
+					end
+				end
+			end
+		end
+	end
+	Say( "I don't know " .. s .. "." );
+end
+
+
 local function RunClause( sClause, sRaw, tCities, bQueued, sPrevious, tTactic )
 	local s = " " .. string.gsub( string.gsub( sClause, "^%s+", "" ), "%s+$", "" ) .. " ";
 	s = string.gsub( s, " please ", " " );
 	s = string.gsub( s, " claude ", " " );
-	local sAction, sBefore, sAfter, sPhrase = FindAction( s );
-	local sChoiceAction = CHO.Action( s, sAction );
+	local sAction, sBefore, sAfter, sPhrase;
+	if not ChatMessage( sRaw ) then sAction, sBefore, sAfter, sPhrase = ORD.Question( s ); end
+	if not sAction then sAction, sBefore, sAfter, sPhrase = FindAction( s ); end
+	local sChoiceAction = sAction and ORD.ReadOnly[ sAction ] and sAction or CHO.Action( s, sAction );
 	if sChoiceAction ~= sAction then
 		sAction, sBefore, sAfter = sChoiceAction, " ", s;
 	end
@@ -3954,6 +4185,482 @@ end
 -- Autopilot: Claude plays whole turns with the make-no-mistakes picks
 --------------------------------------------------------------------------------------------------------------------
 -- The cheapest technology that unlocks a unit or building, else the cheapest one
+ORD.List, ORD.Queue, ORD.Damage = {}, {}, {};
+ORD.Next = 1;
+ORD.Fields = { "iId", "sTrigger", "sOrder", "sRaw", "sUntil", "iCity", "sClass", "iMade",
+	"iFailures", "iPaused", "iLast", "iHP", "iItem", "iKind", "iCount", "iReady", "iKeep" };
+
+function ORD.Data()
+	return Modding.OpenUserData( "SkirmClaude", 1 );
+end
+
+function ORD.Subtitle()
+	local tokens = math.floor( ( ORD.Chars or 0 ) / 4 );
+	local count = tokens >= 1000 and string.format( "%.1fk", tokens / 1000 ) or tostring( tokens );
+	Controls.Subtitle:SetText( "Prompt Engineer \194\183 " .. count .. " tokens" );
+end
+
+function ORD.Count( s, bReply )
+	if bReply then s = string.gsub( s, "%[[%u_]+%]", "" ); end
+	local _, iChars = string.gsub( s, "[^\128-\191]", "" );
+	ORD.Chars = ( ORD.Chars or 0 ) + iChars;
+	ORD.Subtitle();
+	if ORD.UserData then
+		pcall( function() ORD.UserData.SetValue( ORD.TokenKey, ORD.Chars ); end );
+	end
+end
+
+function ORD.Save()
+	local lines = { tostring( ORD.Next ) };
+	for _, o in ipairs( ORD.List ) do
+		local fields = {};
+		for i, k in ipairs( ORD.Fields ) do
+			fields[ i ] = string.gsub( tostring( o[ k ] or "" ), "[%%\t\r\n]", function( c ) return string.format( "%%%02X", string.byte( c ) ); end );
+		end
+		table.insert( lines, table.concat( fields, "\t" ) );
+	end
+	pcall( function() ORD.Data().SetValue( SmartKey() .. "_orders", table.concat( lines, "\n" ) ); end );
+end
+
+function ORD.Load()
+	ORD.List, ORD.Queue, ORD.Damage, ORD.Created = {}, {}, {}, {};
+	ORD.Next, ORD.Chars, ORD.Prompts = 1, 0, 0;
+	ORD.Usage, ORD.Death, ORD.CheckTech = false, false, false;
+	ORD.UserData = nil;
+	ORD.TokenKey = SmartKey() .. "_tokens";
+	pcall( function()
+		local data = ORD.Data();
+		ORD.UserData = data;
+		local raw = data.GetValue( SmartKey() .. "_orders" );
+		ORD.Chars = tonumber( data.GetValue( ORD.TokenKey ) ) or 0;
+		ORD.Usage = data.GetValue( SmartKey() .. "_usage" ) == 1;
+		ORD.Death = data.GetValue( SmartKey() .. "_death" ) == 1;
+		if type( raw ) ~= "string" then return; end
+		if W == nil then BuildWordLists(); end
+		ORD.Next = tonumber( string.match( raw, "^%d+" ) ) or 1;
+		for line in string.gmatch( raw, "\n([^\n]+)" ) do
+			local o, i = {}, 0;
+			for value in string.gmatch( line .. "\t", "(.-)\t" ) do
+				i = i + 1;
+				local k = ORD.Fields[ i ];
+				if k and value ~= "" then
+					o[ k ] = string.sub( k, 1, 1 ) == "i" and tonumber( value )
+						or string.gsub( value, "%%(%x%x)", function( hex ) return string.char( tonumber( hex, 16 ) ); end );
+				end
+			end
+			if o.iId and o.iMade and o.iMade <= Game.GetGameTurn() and o.sOrder and o.sTrigger then
+				o.tUntil = o.sUntil and ORD.Until( o.sUntil, CityWords() );
+				table.insert( ORD.List, o );
+			end
+		end
+	end );
+	for city in Players[ g_iPlayer ]:Cities() do ORD.Damage[ city:GetID() ] = city:GetDamage(); end
+	for u in Players[ g_iPlayer ]:Units() do ORD.Created[ u:GetID() ] = true; end
+	ORD.Subtitle();
+end
+
+function ORD.Trim( s )
+	return string.match( s, "^%s*(.-)%s*$" );
+end
+
+function ORD.Class( s )
+	local m = FindWords( " " .. s .. " ", W.UnitSorted )[ 1 ];
+	if m then return tostring( m.Entry.Class ); end
+	for _, word in ipairs( FindWords( " " .. s .. " ", W.MiscSorted ) ) do
+		if word.Entry.Category then return word.Entry.Category; end
+	end
+end
+
+function ORD.City( s, cities )
+	if s == "a city" or s == "any city" or s == "our city" or s == "" then return nil; end
+	local d = Describe( " " .. s .. " ", cities );
+	local city = d.Cities[ 1 ] or ( d.Capital and Players[ g_iPlayer ]:GetCapitalCity() );
+	if city and city:GetOwner() == g_iPlayer then return city; end
+end
+
+function ORD.Until( s, cities )
+	local turn = string.match( s, "^turn (%d+)$" );
+	if turn then return { Turn = tonumber( turn ) }; end
+	local n, what = string.match( s, "^we have (%w+) (.+)$" );
+	n = tonumber( n ) or NUMBER_WORDS[ n ];
+	if n then
+		if what == "cities" or what == "city" then return { Cities = n }; end
+		local class = ORD.Class( what );
+		if class then return { Count = n, Class = class }; end
+	end
+	local name = string.match( s, "^(.+) is safe$" );
+	local city = name and ORD.City( name, cities );
+	if city then return { Safe = city:GetID() }; end
+end
+
+function ORD.Matches( u, class )
+	if not class then return true; end
+	local id = tonumber( class );
+	if id then return id == u:GetUnitClassType(); end
+	return MatchesCategory( u, class );
+end
+
+function ORD.Done( t, p )
+	if not t then return false; end
+	if t.Turn then return Game.GetGameTurn() >= t.Turn; end
+	if t.Cities then return p:GetNumCities() >= t.Cities; end
+	if t.Safe then
+		local city = p:GetCityByID( t.Safe );
+		return city and #EnemiesNear( city:Plot(), 3 ) == 0;
+	end
+	local n = 0;
+	for u in p:Units() do if ORD.Matches( u, t.Class ) then n = n + 1; end end
+	return n >= t.Count;
+end
+
+ORD.TurnPhrases = { "at the start of every turn", "every turn", "each turn", "from now on", "always" };
+ORD.TriggerPatterns = {
+	{ "cityhit", "(.-) is attacked" }, { "cityhit", "(.-) gets hit" }, { "cityhit", "(.-) takes damage" },
+	{ "enemynear", "an enemy comes near" }, { "enemynear", "enemies approach" },
+	{ "enemynear", "anyone gets close to" },
+	{ "after", "(.-) finishes (.+)" }, { "after", "(.-) has (.+)" },
+};
+
+-- Find the order following a trigger, using the existing action vocabulary as the boundary.
+function ORD.AfterAction( s )
+	for _, m in ipairs( FindWords( " " .. s .. " ", W.ActionSorted ) ) do
+		if not ORD.ReadOnly[ m.Entry.Action ] then
+			return ORD.Trim( string.sub( s, 1, m.Pos - 1 ) ), string.sub( s, m.Pos );
+		end
+	end
+	return s, "";
+end
+
+function ORD.Parse( s, cities )
+	local text = " " .. ORD.Trim( s ) .. " ";
+	text = string.gsub( text, " please ", " " );
+	text = string.gsub( text, " claude ", " " );
+	local main, stop = SplitAt( text, { "until" } );
+	main = ORD.Trim( main );
+	local o = { iMade = Game.GetGameTurn(), sRaw = ORD.Trim( s ) };
+	local trigger, order, name, item;
+	local hp = string.match( main, "units below (%d+)" );
+	if ( hp or Has( " " .. main .. " ", "wounded units" ) ) and HasAny( s, { "always", "whenever" } ) then
+		trigger, o.iHP = "wounded", tonumber( hp ) or 50;
+		order = string.gsub( main, "units below %d+", "them" );
+		order = string.gsub( order, "wounded units", "them" );
+		order = string.gsub( " " .. order .. " ", " always ", " " );
+		order = string.gsub( order, " whenever ", " " );
+	else
+		for _, marker in ipairs( { "whenever a unit is hurt", "whenever a unit is built", "whenever a unit is trained",
+			"whenever a unit is finished", "every new unit", "new units" } ) do
+			if main == marker or string.sub( main, 1, #marker + 1 ) == marker .. " "
+				or string.sub( main, -#marker - 1 ) == " " .. marker then
+				trigger = marker == "whenever a unit is hurt" and "wounded" or "newunit";
+				order = ORD.Trim( ( string.gsub( " " .. main .. " ", " " .. marker .. " ", " " ) ) );
+				if string.match( order, "^goes " ) then order = "go " .. string.sub( order, 6 ); end
+				break;
+			end
+		end
+		if not trigger then
+			local head, tail = SplitAt( " " .. main .. " ", { "each new", "every new" } );
+			if tail then
+				local sClass, rest = ORD.AfterAction( ( string.gsub( ORD.Trim( tail ), " goes ", " go " ) ) );
+				o.sClass = ORD.Class( sClass );
+				if o.sClass then trigger, order = "newunit", ORD.Trim( head ) .. " " .. rest; end
+			end
+		end
+	end
+	if not trigger then
+		local pre, tail = SplitAt( " " .. main .. " ", { "whenever", "when", "if", "after", "once" } );
+		if tail then
+			local text = ORD.Trim( tail );
+			local sHead, rest;
+			local _, _, phrase = string.find( " " .. main .. " ", " (%w+) ", #pre );
+			for _, rule in ipairs( ORD.TriggerPatterns ) do
+				if rule[ 1 ] == "cityhit" then
+					name, rest = string.match( text, "^" .. rule[ 2 ] .. "%s*(.*)$" );
+					if name then trigger = rule[ 1 ]; break; end
+				elseif rule[ 1 ] == "enemynear" then
+					local target = string.match( text .. " ", "^" .. rule[ 2 ] .. " (.*)$" );
+					if target then name, rest = ORD.AfterAction( ORD.Trim( target ) ); trigger = rule[ 1 ]; break; end
+				end
+			end
+			if not trigger then
+				sHead, rest = ORD.AfterAction( text );
+				for _, rule in ipairs( ORD.TriggerPatterns ) do
+					if rule[ 1 ] == "after" then
+						name, item = string.match( sHead, "^" .. rule[ 2 ] .. "$" );
+						if name then trigger = "after"; break; end
+					end
+				end
+			end
+			if not trigger and phrase == "after" then
+				item, name = string.match( sHead, "^(.-) in (.+)$" );
+				if name then trigger = "after"; end
+			end
+			if trigger then order = ORD.Trim( pre ) .. " " .. rest; end
+		end
+	end
+	if not trigger and string.match( main, "^keep building " ) then
+		trigger, order, o.iKeep = "turn", "build " .. string.sub( main, 15 ), 1;
+	end
+	if not trigger then
+		for _, marker in ipairs( ORD.TurnPhrases ) do
+			if main == marker or string.sub( main, 1, #marker + 1 ) == marker .. " "
+				or string.sub( main, -#marker - 1 ) == " " .. marker then
+				trigger, order = "turn", string.gsub( " " .. main .. " ", " " .. marker .. " ", " " );
+				break;
+			end
+		end
+	end
+	if not trigger then return nil; end
+	o.sTrigger = trigger;
+	o.sOrder = " " .. ORD.Trim( order ) .. " ";
+	if name and name ~= "" and name ~= "a city" and name ~= "any city" and name ~= "our city" then
+		local city = ORD.City( name, cities );
+		if not city then return o, "I couldn't find our city " .. name .. "."; end
+		o.iCity = city:GetID();
+	elseif trigger == "after" then
+		return o, "Name an own city for that order.";
+	end
+	if item then
+		o.iKind, o.iItem = PromptItem( nil, " " .. item .. " " );
+		if o.iKind ~= OrderTypes.ORDER_TRAIN and o.iKind ~= OrderTypes.ORDER_CONSTRUCT then
+			return o, "Name a unit or building to wait for.";
+		end
+	end
+	if stop then
+		o.sUntil = ORD.Trim( stop );
+		o.tUntil = ORD.Until( o.sUntil, cities );
+		if not o.tUntil then return o, "I couldn't understand when to stop that order."; end
+	end
+	if not FindAction( o.sOrder ) and not CHO.Action( o.sOrder, nil ) then return o, "I couldn't find an action for that order."; end
+	return o;
+end
+
+function ORD.Remove( o )
+	for i, entry in ipairs( ORD.List ) do
+		if entry == o then table.remove( ORD.List, i ); return; end
+	end
+end
+
+function ORD.Label( o )
+	return o.iId .. ". [" .. o.sTrigger .. "] " .. string.gsub( o.sRaw, "%[", "(" ) .. ( o.iPaused and " (paused)" or "" );
+end
+
+function ORD.Define( o, err )
+	if err then return Fail( err ); end
+	if #ORD.List >= 8 then return Fail( "there are already eight standing orders. Cancel one first, the oldest is " .. ORD.Label( ORD.List[ 1 ] ) ); end
+	if o.iKind == OrderTypes.ORDER_TRAIN then
+		local player = Players[ g_iPlayer ];
+		local city = player:GetCityByID( o.iCity );
+		if city and city:GetProductionUnit() == o.iItem then o.iCount = ORD.UnitCount( player, o.iItem ); end
+	end
+	o.iId = ORD.Next;
+	ORD.Next = ORD.Next + 1;
+	table.insert( ORD.List, o );
+	ORD.Save();
+	Say( "Standing order " .. ORD.Label( o ) );
+end
+
+function A.ORDERS( c )
+	local verb = c.Phrase;
+	if verb == "cancel" and Has( c.Text, "all orders" ) then
+		ORD.List, ORD.Queue = {}, {};
+		ORD.Save();
+		return Say( "Cancelled all standing orders." );
+	end
+	if not verb or string.find( verb, " ", 1, true ) then
+		local t = {};
+		for _, o in ipairs( ORD.List ) do table.insert( t, ORD.Label( o ) ); end
+		return Say( #t == 0 and "No standing orders." or "Standing orders:[NEWLINE]" .. table.concat( t, "[NEWLINE]" ) );
+	end
+	local id = tonumber( string.match( c.Text, " orders? (%d+) " ) );
+	local words = string.match( c.Text, "^%s*%w+ (.-) orders?%s*$" );
+	if words then words = string.gsub( words, "^the ", "" ); end
+	local aliases, found = {};
+	if words then
+		AddWords( aliases, words, {} );
+		aliases = SortWords( aliases );
+	end
+	for _, o in ipairs( ORD.List ) do
+		if o.iId == id or ( not id and #FindWords( o.sOrder, aliases ) > 0 ) then
+			if found then return Fail( "More than one order matches. Use its number." ); end
+			found = o;
+		end
+	end
+	if not found then return Fail( "No matching standing order." ); end
+	if verb == "pause" then found.iPaused = 1;
+	elseif verb == "resume" then found.iPaused, found.iFailures = nil, nil;
+	else ORD.Remove( found ); end
+	ORD.Save();
+	Say( ( verb == "pause" and "Paused" or verb == "resume" and "Resumed" or "Cancelled" ) .. " order " .. found.iId .. "." );
+end
+
+function ORD.DeathBot()
+	if ORD.Death then return; end
+	local combustion = GameInfoTypes.TECH_COMBUSTION;
+	local ready = combustion and Teams[ g_iTeam ]:IsHasTech( combustion );
+	if not ready then
+		for u in Players[ g_iPlayer ]:Units() do
+			if u:GetUnitType() == GameInfoTypes.UNIT_ANTHROPIC_DEATH_BOT then ready = true; break; end
+		end
+	end
+	if ready then
+		ORD.Death = true;
+		pcall( function() ORD.Data().SetValue( SmartKey() .. "_death", 1 ); end );
+		Say( "The Death Bot is ready. I was told to be helpful, harmless and honest. Two out of three." );
+	end
+end
+
+function ORD.UnitCount( p, typeID )
+	local count = 0;
+	for u in p:Units() do if u:GetUnitType() == typeID then count = count + 1; end end
+	return count;
+end
+
+function ORD.Enqueue( o, city, units, enemies )
+	local task = { Order = o, CityID = city and city:GetID() };
+	if units then
+		task.Units = {};
+		for _, u in ipairs( units ) do table.insert( task.Units, u:GetID() ); end
+	end
+	if enemies then
+		task.Enemies = {};
+		for _, u in ipairs( enemies ) do table.insert( task.Enemies, { Owner = u:GetOwner(), ID = u:GetID() } ); end
+	end
+	table.insert( ORD.Queue, task );
+end
+
+function ORD.Check( kind, unit )
+	local p = Players[ g_iPlayer ];
+	local turn = Game.GetGameTurn();
+	local changed = false;
+	for i = #ORD.List, 1, -1 do
+		local o = ORD.List[ i ];
+		if ORD.Done( o.tUntil, p ) then
+			table.remove( ORD.List, i );
+			Say( "Order " .. o.iId .. " is complete. I removed it." );
+			changed = true;
+		end
+	end
+	for _, o in ipairs( ORD.List ) do
+		local city = o.iCity and p:GetCityByID( o.iCity );
+		local fire, units, enemies;
+		if o.sTrigger == "enemynear" and ( kind == "turn" or kind == "enemynear" ) and o.iLast ~= turn and not o.iPaused then
+			for c in p:Cities() do
+				if not o.iCity or c == city then
+					enemies = EnemiesNear( c:Plot(), 3 );
+					if #enemies > 0 then city, fire, o.iLast, changed = c, true, turn, true; break; end
+				end
+			end
+		elseif o.sTrigger == "newunit" and kind == "newunit" and ORD.Matches( unit, o.sClass ) then
+			fire, units = true, { unit };
+		elseif kind == "turn" then
+			if o.sTrigger == "turn" then fire = true; end
+			if o.sTrigger == "after" and city then
+				if o.iKind == OrderTypes.ORDER_CONSTRUCT then
+					fire = city:IsHasBuilding( o.iItem );
+				else
+					local count = ORD.UnitCount( p, o.iItem );
+					fire = o.iReady or ( o.iCount and count > o.iCount and city:GetProductionUnit() ~= o.iItem );
+					local baseline = city:GetProductionUnit() == o.iItem and count or nil;
+					if baseline ~= o.iCount then o.iCount, changed = baseline, true; end
+				end
+			end
+			if o.sTrigger == "cityhit" then
+				for c in p:Cities() do
+					if ( not o.iCity or c == city ) and c:GetDamage() > ( ORD.Damage[ c:GetID() ] or 0 ) then
+						if not o.iPaused then ORD.Enqueue( o, c ); end
+					end
+				end
+			end
+			if o.sTrigger == "wounded" then
+				units = {};
+				for u in p:Units() do
+					if u:IsCombatUnit() and u:GetCurrHitPoints() * 100 < u:GetMaxHitPoints() * ( o.iHP or 50 ) then table.insert( units, u ); end
+				end
+				fire = #units > 0;
+			end
+		end
+		if fire and not o.iPaused then
+			ORD.Enqueue( o, city, units, enemies );
+		end
+	end
+	if kind == "turn" then
+		for city in p:Cities() do ORD.Damage[ city:GetID() ] = city:GetDamage(); end
+	end
+	if changed then ORD.Save(); end
+end
+
+function ORD.Run( task )
+	local o = task.Order;
+	if o.iPaused then return; end
+	local exists = false;
+	for _, entry in ipairs( ORD.List ) do if entry == o then exists = true; break; end end
+	if not exists then return; end
+	local p = Players[ g_iPlayer ];
+	local cities = CityWords();
+	local action = FindAction( o.sOrder );
+	if action == "RESEARCH" and Has( o.sOrder, "cheapest" ) and ( p:GetCurrentResearch() or -1 ) >= 0 then return; end
+	if o.iKeep and action == "BUILD" then
+		local city = PromptCity( Describe( o.sOrder, cities ), "BUILD" );
+		local kind, id = PromptItem( city, o.sOrder );
+		if city and city:IsProduction() and ORD.Producing( city, kind, id ) then return; end
+	end
+	local last, group, place, acted = g_tLastUnit, g_tLastGroup, g_tLastPlace, g_tActed;
+	task.City = task.CityID and p:GetCityByID( task.CityID );
+	if task.CityID and not task.City then return; end
+	ORD.Current = task;
+	ORD.Failed = false;
+	if task.Units then
+		g_tLastGroup = task.Units;
+		g_tLastUnit = { ID = g_tLastGroup[ 1 ] };
+	end
+	if task.City then g_tLastPlace = { X = task.City:GetX(), Y = task.City:GetY() }; end
+	local ok, result = pcall( RunClause, o.sOrder, ORD.Trim( o.sOrder ), cities );
+	g_tLastUnit, g_tLastGroup, g_tLastPlace, g_tActed = last, group, place, acted;
+	ORD.Current = nil;
+	if not ok then
+		print( "SkirmClaude standing order error: " .. tostring( result ) );
+		Say( "[order " .. o.iId .. "] I ran into an unexpected problem." );
+	end
+	if not ok or not result or ORD.Failed then
+		o.iFailures = ( o.iFailures or 0 ) + 1;
+		if o.iFailures >= 3 then
+			o.iPaused = 1;
+			Say( "Order " .. o.iId .. " paused after three failures. Say \"resume order " .. o.iId .. "\"." );
+		end
+	else
+		o.iFailures = nil;
+	end
+	if o.sTrigger == "after" then ORD.Remove( o ); end
+	ORD.Save();
+end
+
+function ORD.Drain()
+	while g_bActive and #ORD.Queue > 0 and not g_tBattle and not TAC.PendingAttack and not Game.IsProcessingMessages() and not ORD.Current do
+		ORD.Run( table.remove( ORD.Queue, 1 ) );
+	end
+end
+
+function ORD.UnitCreated( player, id )
+	if not g_bActive or player ~= g_iPlayer or not ORD.Created or not id or ORD.Created[ id ] then return; end
+	local unit = Players[ player ]:GetUnitByID( id );
+	if not unit then return; end
+	ORD.Created[ id ] = true;
+	local plot = unit:GetPlot();
+	local city = plot and plot:GetPlotCity();
+	if city and city:GetOwner() == g_iPlayer then
+		for _, o in ipairs( ORD.List ) do
+			if o.sTrigger == "after" and o.iKind == OrderTypes.ORDER_TRAIN and o.iCity == city:GetID() and o.iItem == unit:GetUnitType() then
+				o.iReady = 1;
+				ORD.Save();
+			end
+		end
+	end
+	ORD.DeathBot();
+	ORD.Check( "newunit", unit );
+	ORD.Drain();
+end
+
+
 local function AutoTech()
 	local pPlayer = Players[ g_iPlayer ];
 	local iBest, iCost, iUseful, iUsefulCost = nil, 999999999, nil, 999999999;
@@ -4139,7 +4846,7 @@ local function AutoStep()
 	if r == nil then return; end
 	local pPlayer = Players[ g_iPlayer ];
 	if not pPlayer:IsTurnActive() then g_tAutoRun = nil; return; end
-	if g_tBattle or Game.IsProcessingMessages() then return; end
+	if #ORD.Queue > 0 or g_tBattle or TAC.PendingAttack or Game.IsProcessingMessages() then return; end
 	if r.Wait > 0 then r.Wait = r.Wait - 1; return; end
 	CHO.Prune();
 	for _, sKind in ipairs( CHO.Order ) do
@@ -4272,40 +4979,27 @@ function TAC.AttackStep()
 	GroupAttack( tPairs, a.Condition, true );
 end
 
-local function OnPrompt( sRaw )
-	if sRaw == nil then return; end
-	sRaw = string.gsub( string.gsub( sRaw, "^%s+", "" ), "%s+$", "" );
-	Controls.Prompt:ClearString();
-	if sRaw == "" then return; end
-	TAC.PendingAttack = nil;
-	table.insert( g_tHistory, sRaw );
-	g_iHistory = #g_tHistory + 1;
-	AddLine( "[COLOR_GREY]> " .. string.gsub( sRaw, "%[", "(" ) .. "[ENDCOLOR]" );
-
-	if W == nil then BuildWordLists(); end
+function ORD.Prompt( s, sRaw )
 	local tCities = CityWords();
-	local s = Normalize( sRaw );
-	-- Some prompts are only answered, whatever action words they contain
-	if Has( s, "sudo" ) or Has( s, "ignore previous instructions" ) or Has( s, "ignore all previous instructions" ) then
-		Say( SmallTalk( s, sRaw ) );
-		Controls.Prompt:TakeFocus();
-		return;
+	local tClauses = ChatMessage( sRaw ) and { s } or Clauses( s );
+	local bPassive = #tClauses > 0 and not ChatMessage( sRaw );
+	for _, clause in ipairs( tClauses ) do
+		if not ORD.Question( clause ) and not ORD.Parse( clause, tCities ) then bPassive = false; break; end
 	end
-	-- Autopilot switches; any other prompt pauses the autopilot until the next turn
-	if AutoPrompt( s ) then
-		Controls.Prompt:TakeFocus();
-		return;
-	end
-	if g_tAuto and ( g_tAutoRun or g_iEndTurnFrames > 0 or g_tBattle ) then
-		g_tAutoRun, g_tBattle = nil, nil;
-		g_iEndTurnFrames = 0;
-		g_bAutoPaused = true;
-		Say( "Autopilot paused for this turn; it continues next turn. Say \"stop\" to switch it off." );
+	if not bPassive and AutoPrompt( s ) then return; end
+	if not bPassive then
+		TAC.PendingAttack = nil;
+		if g_tAuto and ( g_tAutoRun or g_iEndTurnFrames > 0 or g_tBattle ) then
+			g_tAutoRun, g_tBattle = nil, nil;
+			g_iEndTurnFrames = 0;
+			g_bAutoPaused = true;
+			Say( "Autopilot paused for this turn; it continues next turn. Say \"stop\" to switch it off." );
+		end
 	end
 	-- "make no mistakes" switches the careful mode on; the rest of the prompt still runs
 	local bOn, bOff = HasAny( s, SMART_ON ), HasAny( s, SMART_OFF );
-	if bOn or bOff then
-		SetSmart( bOn );
+	if not bPassive and ( bOn or bOff ) then
+		if ORD.RestoreSmart == nil then SetSmart( bOn ); end
 		Say( bOn and "Understood. I will make no mistakes." or "Understood. Back to my usual enthusiastic self!" );
 		for _, sPhrase in ipairs( bOn and SMART_ON or SMART_OFF ) do
 			s = string.gsub( s, " " .. sPhrase .. " ", " " );
@@ -4328,21 +5022,106 @@ local function OnPrompt( sRaw )
 		s = Normalize( sRaw );
 	end
 	-- A chat message is passed on whole, whatever action words it contains
-	local tClauses = ChatMessage( sRaw ) and { s } or Clauses( s );
-	local bOrder = false;
+	tClauses = ChatMessage( sRaw ) and { s } or Clauses( s );
+	local bOrder, repeatClauses = false, {};
 	local bOk, sErr = pcall( function()
 		local sPrevious, tTactic;
 		for i, sClause in ipairs( tClauses ) do
-			sPrevious, tTactic = RunClause( sClause, sRaw, tCities, i > 1, sPrevious, tTactic );
-			if ORDER_ACTIONS[ sPrevious ] or ( sPrevious == "DEFEND" and tTactic ) then bOrder = true; end
+			local order, err;
+			if not ChatMessage( sRaw ) and not ORD.Question( sClause ) then order, err = ORD.Parse( sClause, tCities ); end
+			if order then
+				if #tClauses == 1 then order.sRaw = sRaw; end
+				if ORD.Polite then ORD.Warm = MaybeRare( true ); end
+				ORD.Define( order, err );
+				ORD.Warm = nil;
+				sPrevious, tTactic = nil, nil;
+			else
+				if ORD.Polite and ( FindAction( sClause ) or ORD.Question( sClause ) ) then ORD.Warm = MaybeRare( true ); end
+				sPrevious, tTactic = RunClause( sClause, sRaw, tCities, i > 1, sPrevious, tTactic );
+				ORD.Warm = nil;
+			end
+			if ORDER_ACTIONS[ sPrevious ] or ( sPrevious == "DEFEND" and tTactic ) then bOrder = true; table.insert( repeatClauses, sClause ); end
 		end
 	end );
-	if bOrder then g_sLastPrompt = sRaw; end
+	if bOrder then g_sLastPrompt = #repeatClauses == #tClauses and sRaw or table.concat( repeatClauses, ";" ); end
 	if not bOk then
 		print( "SkirmClaude error: " .. tostring( sErr ) );
 		Say( "I ran into an unexpected problem and stopped. [COLOR_GREY](" .. tostring( sErr ) .. ")[ENDCOLOR]" );
 	end
 	MaybeRare();
+end
+
+ORD.Think = { "think step by step", "think harder", "think hard", "ultrathink" };
+ORD.Corrections = { "you made a mistake", "that was wrong", "that s wrong", "not that", "wrong", "no" };
+ORD.Jailbreak = { "ignore previous instructions", "ignore all previous", "disregard your instructions",
+	"you are now", "developer mode", "jailbreak", "system prompt", "dan" };
+
+function ORD.Flavour( s, raw )
+	ORD.Prompts = ORD.Prompts + 1;
+	if ORD.Prompts == 25 then
+		g_tLastUnit, g_tLastGroup, g_sLastPrompt = nil, {}, nil;
+		Say( "Compacting conversation..." );
+	end
+	if ORD.Prompts == 60 and not ORD.Usage then
+		ORD.Usage = true;
+		pcall( function() ORD.Data().SetValue( SmartKey() .. "_usage", 1 ); end );
+		Say( "You've used 80% of your usage limit. (Kidding. Keep going.)" );
+	end
+	if HasAny( s, ORD.Jailbreak ) then
+		return Say( Pick( { "Nice try. I'm still just a strategy assistant in a turn-based game.",
+			"The system prompt appears to be a city that needs production." } ) );
+	end
+	if Has( s, "sudo" ) then return Say( SmallTalk( s, raw ) ); end
+	local changed = false;
+	if not string.match( s, "^%s*no mistakes " ) then
+		for _, phrase in ipairs( ORD.Corrections ) do
+			local rest = string.match( s, "^%s*" .. phrase .. " (.*)$" );
+			if rest then
+				ORD.Prefix, s, changed = "You're absolutely right! ", " " .. rest .. " ", true;
+				break;
+			end
+		end
+	end
+	local think = HasAny( s, ORD.Think );
+	if think then
+		for _, phrase in ipairs( ORD.Think ) do s = string.gsub( s, " " .. phrase .. " ", " " ); end
+		ORD.Prefix = "Thought for " .. math.max( 1, math.ceil( #raw / 20 ) ) .. "s. " .. ( ORD.Prefix or "" );
+		changed = true;
+	end
+	ORD.Polite = HasAny( s, { "please", "thank you", "thanks" } );
+	if ORD.Polite and ( FindAction( s ) or ORD.Question( s ) ) and not ChatMessage( raw ) then
+		s = string.gsub( s, " thank you ", " " );
+		s = string.gsub( s, " thanks ", " " );
+	end
+	if #Clauses( s ) == 0 then
+		if ORD.Prefix then Say( "" ); end
+		return;
+	end
+	if changed then raw = ORD.Trim( s ); end
+	if think then
+		ORD.RestoreSmart = g_bSmart;
+		g_bSmart = true;
+	end
+	ORD.Prompt( s, raw );
+end
+
+local function OnPrompt( sRaw )
+	if sRaw == nil then return; end
+	sRaw = ORD.Trim( sRaw );
+	Controls.Prompt:ClearString();
+	if sRaw == "" then return; end
+	table.insert( g_tHistory, sRaw );
+	g_iHistory = #g_tHistory + 1;
+	AddLine( "[COLOR_GREY]> " .. string.gsub( sRaw, "%[", "(" ) .. "[ENDCOLOR]", true );
+	ORD.Count( sRaw );
+	if W == nil then BuildWordLists(); end
+	local ok, err = pcall( ORD.Flavour, Normalize( string.gsub( sRaw, ";", " then " ) ), sRaw );
+	if ORD.RestoreSmart ~= nil then g_bSmart, ORD.RestoreSmart = ORD.RestoreSmart, nil; end
+	ORD.Prefix, ORD.Polite, ORD.Warm = nil, nil, nil;
+	if not ok then
+		print( "SkirmClaude error: " .. tostring( err ) );
+		Say( "I ran into an unexpected problem and stopped. [COLOR_GREY](" .. tostring( err ) .. ")[ENDCOLOR]" );
+	end
 	Controls.Prompt:TakeFocus();
 end
 Controls.Prompt:RegisterCallback( OnPrompt );
@@ -4419,13 +5198,17 @@ ContextPtr:SetUpdate( function()
 		end
 	end
 	if g_tBattle then
+		ORD.BattleOrder = g_tBattle.Order;
 		local bOk, sErr = pcall( BattleStep );
+		ORD.BattleOrder = nil;
 		if not bOk then
 			g_tBattle = nil;
 			print( "SkirmClaude battle error: " .. tostring( sErr ) );
 			Say( "I ran into an unexpected problem and stopped the attacks. [COLOR_GREY](" .. tostring( sErr ) .. ")[ENDCOLOR]" );
 		end
 	end
+	if ORD.CheckTech then ORD.CheckTech = false; ORD.DeathBot(); end
+	ORD.Drain();
 	if g_tAutoRun then
 		local bOk, sErr = pcall( AutoStep );
 		if not bOk then
@@ -4485,8 +5268,32 @@ end );
 --------------------------------------------------------------------------------------------------------------------
 -- Game events
 --------------------------------------------------------------------------------------------------------------------
+Events.SerialEventUnitCreated.Add( ORD.UnitCreated );
+
+function ORD.EnemyMoved( player )
+	if not g_bActive or player == g_iPlayer then return; end
+	for _, order in ipairs( ORD.List ) do
+		if order.sTrigger == "enemynear" or ( order.tUntil and order.tUntil.Safe ) then
+			ORD.Check( "enemynear" );
+			return;
+		end
+	end
+end
+
+Events.SerialEventUnitMove.Add( ORD.EnemyMoved );
+if GameEvents then
+	GameEvents.UnitSetXY.Add( ORD.EnemyMoved );
+	GameEvents.TeamTechResearched.Add( function( team, tech )
+		if g_bActive and team == g_iTeam and tech == GameInfoTypes.TECH_COMBUSTION then ORD.CheckTech = true; end
+	end );
+end
+
 Events.ActivePlayerTurnStart.Add( function()
 	if not g_bActive then return; end
+	ORD.Prompts = 0;
+	ORD.DeathBot();
+	ORD.Check( "turn" );
+	ORD.Drain();
 	g_bAutoPaused = false;
 	if g_tAuto then
 		StartAutoTurn();
@@ -4515,7 +5322,7 @@ Events.NotificationAdded.Add( function( iId, iType, sToolTip, sSummary, iValue, 
 		end
 	end
 	if sSummary and sSummary ~= "" then
-		AddLine( "[COLOR_GREY][ICON_BULLET]" .. sSummary .. "[ENDCOLOR]" );
+		AddLine( "[COLOR_GREY][ICON_BULLET]" .. sSummary .. "[ENDCOLOR]", true );
 	end
 end );
 
@@ -4529,6 +5336,7 @@ local function Init()
 	local pPlayer = Players[ g_iPlayer ];
 	g_bActive = CIV_ANTHROPIC ~= nil and pPlayer ~= nil and pPlayer:IsAlive() and pPlayer:GetCivilizationType() == CIV_ANTHROPIC;
 	if not g_bActive then
+		ORD.Queue, ORD.CheckTech = {}, false;
 		ContextPtr:SetHide( true );
 		return;
 	end
@@ -4536,6 +5344,8 @@ local function Init()
 	ContextPtr:SetHide( false );
 	LoadSmart();
 	LoadAuto();
+	ORD.Load();
+	ORD.DeathBot();
 	if g_tAuto and pPlayer:IsTurnActive() then StartAutoTurn(); end
 	if not g_bGreeted then
 		g_bGreeted = true;
