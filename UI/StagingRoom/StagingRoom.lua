@@ -36,7 +36,7 @@ local m_bEditOptions = false;
 
 local g_fCountdownTimer = -1;  --Start game countdown timer.  Set to -1 when not in use.
 local CIV_PULLDOWN_SEARCH_VOID = -2;
-local CIV_PEDIA_BUTTON_TOOLTIP = "Open in the Civilopedia[NEWLINE]Right-click a civ in the civ list to look it up";
+local CIV_PEDIA_BUTTON_TOOLTIP = "Open in the Civilopedia";
 
 -- CURSORSTART
 local MALROS_TIER_DRAFT_SEED_OPTION = "MALROS_TIER_DRAFT_SEED";
