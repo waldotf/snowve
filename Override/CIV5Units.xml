@@ -35736,6 +35736,17 @@
 		</Row>
   <Row><Type>BUILDINGCLASS_ASSASSIN_TARGET_X</Type><DefaultBuilding>BUILDING_ASSASSIN_TARGET_X</DefaultBuilding><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
   <Row><Type>BUILDINGCLASS_ASSASSIN_TARGET_Y</Type><DefaultBuilding>BUILDING_ASSASSIN_TARGET_Y</DefaultBuilding><Description>TXT_KEY_BUILDING_ASSASSIN_TARGET</Description><MaxGlobalInstances>-1</MaxGlobalInstances><MaxTeamInstances>-1</MaxTeamInstances><MaxPlayerInstances>-1</MaxPlayerInstances><ExtraPlayerInstances>0</ExtraPlayerInstances><NoLimit>false</NoLimit><Monument>false</Monument></Row>
+		<Row> 
+			<Type>BUILDINGCLASS_PREFECTURE</Type> 
+			<Description>TXT_KEY_BUILDING_PREFECTURE_DESC</Description> 
+			<DefaultBuilding>BUILDING_PREFECTURE</DefaultBuilding> 
+			<MaxGlobalInstances>-1</MaxGlobalInstances> 
+			<MaxTeamInstances>-1</MaxTeamInstances> 
+			<MaxPlayerInstances>-1</MaxPlayerInstances> 
+			<ExtraPlayerInstances>0</ExtraPlayerInstances> 
+			<NoLimit>false</NoLimit> 
+			<Monument>false</Monument> 
+		</Row>
 </BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -43738,6 +43749,26 @@
 		<Row>
 			<BuildingType>BUILDING_GOVERNORS_MANSION</BuildingType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PREFECTURE</BuildingType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PREFECTURE</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PREFECTURE</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PREFECTURE</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -51939,6 +51970,21 @@
   <Row><ID>691</ID><Type>BUILDING_MEC_MEARAS_STABLE</Type><Description>TXT_KEY_BUILDING_MEC_MEARAS_STABLE</Description><Civilopedia>TXT_KEY_CIV_BUILDINGS_MEC_MEARAS_STABLE</Civilopedia><Strategy>TXT_KEY_BUILDING_MEC_MEARAS_STABLE_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_MEC_MEARAS_STABLE_HELP</Help><GoldMaintenance>1</GoldMaintenance><Cost>100</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_STABLE</BuildingClass><ArtDefineTag>ART_DEF_BUILDING_STABLE</ArtDefineTag><PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech><PortraitIndex>5</PortraitIndex><IconAtlas>LOTR_ICON_ATLAS</IconAtlas></Row>
 	<Row><ID>692</ID><Type>BUILDING_MUGHALS_ESTATE</Type><Description>TXT_KEY_BUILDING_MUGHALS_ESTATE</Description><Civilopedia>TXT_KEY_BUILDING_MUGHALS_ESTATE_PEDIA</Civilopedia><Strategy>TXT_KEY_BUILDING_MUGHALS_ESTATE_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_MUGHALS_ESTATE_HELP</Help><Cost>90</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><TradeRouteLandDistanceModifier>50</TradeRouteLandDistanceModifier><TradeRouteLandGoldBonus>200</TradeRouteLandGoldBonus><BuildingClass>BUILDINGCLASS_CARAVANSARY</BuildingClass><ArtDefineTag>ART_DEF_BUILDING_CARAVANSARY</ArtDefineTag><PrereqTech>TECH_CURRENCY</PrereqTech><PortraitIndex>2</PortraitIndex><IconAtlas>LEKMOD_MUGHALS_ATLAS</IconAtlas><ArtInfoEraVariation>true</ArtInfoEraVariation><GoldMaintenance>0</GoldMaintenance></Row>
 	<Row><ID>693</ID><Type>BUILDING_MALI_TREASURY</Type><Description>TXT_KEY_BUILDING_MALI_TREASURY</Description><Civilopedia>TXT_KEY_BUILDING_MALI_TREASURY_PEDIA</Civilopedia><Strategy>TXT_KEY_BUILDING_MALI_TREASURY_STRATEGY</Strategy><Help>TXT_KEY_BUILDING_MALI_TREASURY_HELP</Help><Cost>180</Cost><HurryCostModifier>15</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><TradeRouteRecipientBonus>1</TradeRouteRecipientBonus><TradeRouteTargetBonus>1</TradeRouteTargetBonus><BuildingClass>BUILDINGCLASS_BANK</BuildingClass><ArtDefineTag>ART_DEF_BUILDING_BANK</ArtDefineTag><FreeStartEra>ERA_FUTURE</FreeStartEra><PrereqTech>TECH_BANKING</PrereqTech><SpecialistType>SPECIALIST_MERCHANT</SpecialistType><SpecialistCount>1</SpecialistCount><PortraitIndex>0</PortraitIndex><IconAtlas>EXPANSION2_WONDER_ATLAS</IconAtlas><GoldMaintenance>0</GoldMaintenance><GoldPurchasedUnitXP>10</GoldPurchasedUnitXP></Row>
+		<Row> 
+			<Type>BUILDING_PREFECTURE</Type> 
+			<Description>TXT_KEY_BUILDING_PREFECTURE_DESC</Description> 
+			<Civilopedia>TXT_KEY_BUILDING_PREFECTURE_PEDIA</Civilopedia> 
+			<Strategy>TXT_KEY_BUILDING_PREFECTURE_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_PREFECTURE_STRATEGY</Help> 
+			<NukeImmune>true</NukeImmune> 
+			<Cost>-1</Cost> 
+			<MinAreaSize>-1</MinAreaSize> 
+			<Happiness>1</Happiness> 
+			<BuildingClass>BUILDINGCLASS_PREFECTURE</BuildingClass> 
+			<ArtDefineTag>COURTHOUSE</ArtDefineTag> 
+			<PortraitIndex>63</PortraitIndex> 
+			<IconAtlas>BW_ATLAS_1</IconAtlas> 
+		</Row>
 </Buildings>
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -200953,7 +200999,7 @@
 			<TourismPerWonder>0</TourismPerWonder> 
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim> 
-			<FreeBuildingAllCities>BUILDING_GOVERNORS_MANSION</FreeBuildingAllCities>
+			<FreeBuildingAllCities>BUILDING_PREFECTURE</FreeBuildingAllCities>
 		</Row>
 		<Row> 
 			<ID>63</ID> 
@@ -208966,7 +209012,7 @@
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
-			<CultureChange>1</CultureChange>
+			<CultureChange>2</CultureChange>
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_SILK</PolicyType> 
@@ -209019,6 +209065,11 @@
 		<Delete />
 
 
+		<Row>
+			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
+			<Happiness>-1</Happiness>
+		</Row>
 		<Row> 
 			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
@@ -209711,19 +209762,19 @@
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType>
