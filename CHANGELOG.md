@@ -18,6 +18,11 @@
 
 - Forbidden Palace: unlocked with Civil Service (was Chemistry), costs 300 Production (was 400). +2 Production from Workshops and +50% Production towards Workshops and Aqueducts in all cities (was +1 Production from Workshops, Windmills and Factories and +50% Production towards them).
 
+### Buildings
+
+- Windmill: +20% Production towards buildings (was +10%). Also the Feline Empire's Catnip.
+- Washington's Starbucks: Coffee Rush lasts 5 turns (was 7).
+
 ### Religion
 
 - New enhancer belief Sanctified Innovations (from LEKMOD): Heroic Epic, National Epic, Grand Temple, National Treasury, Circus Maximus, National College, Ironworks, Oxford University and Hermitage can be purchased with Faith (200, +50 per city) and give +1 Faith, +1 Production and +1 Science.

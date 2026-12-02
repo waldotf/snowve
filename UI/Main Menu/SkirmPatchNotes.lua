@@ -83,6 +83,8 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]Field Hospital[ENDCOLOR]: units trained in the city get Medic I. [COLOR_YELLOW]Chateau[ENDCOLOR]: next to a Luxury resource only. [COLOR_YELLOW]Blast Furnace[ENDCOLOR]: +1 [ICON_PRODUCTION] Production from Coal and Aluminum.",
    "[COLOR_YELLOW]Scriptorium, Gallery, Conservatory[ENDCOLOR]: +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_TOURISM] Tourism.",
    "[COLOR_YELLOW]Opera House[ENDCOLOR]: unlocked with Banking.",
+   "[COLOR_YELLOW]Windmill[ENDCOLOR]: +20% [ICON_PRODUCTION] Production towards buildings.",
+   "[COLOR_YELLOW]Starbucks[ENDCOLOR] (Washington): Coffee Rush lasts 5 turns.",
    "[COLOR_YELLOW]Nuclear Missile[ENDCOLOR]: units within 2 tiles take 70 damage, Cities lose 70% [ICON_CITIZEN] Population and half their HP, Cities under 5 [ICON_CITIZEN] Population are destroyed (not original Capitals)."
   } },
   { Header = "Lobby and interface", Entries = {
