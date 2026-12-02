@@ -1234,6 +1234,29 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		}
 	}
 	else
+	// -14 -- the host loaded this game from a save (UI/MiniMap/MiniMapPanel.lua, once on LoadScreenClose): pause the
+	// turn timer like -7, so a game reloaded to look at graphs, or after a crash, doesn't run the clock out. Only
+	// pauses, and anyone unpauses it with the usual button. Sent by the host alone, so every client pauses at the same
+	// point; a player rejoining later sends nothing. Ported from Snowve (-11 there; -11 is a concede code here).
+	if (iUnitID == -14) {
+		CvGame& kGame = GC.getGame();
+		if(kGame.isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && !kGame.m_bIsPaused)
+		{
+			kGame.m_fCurrentTurnTimerPauseDelta += kGame.m_curTurnTimer.Stop();
+			kGame.m_timeSinceGameTurnStart.Stop();
+			kGame.m_bIsPaused = true;
+			DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SKIRM_TURN_TIMER_PAUSED_ON_LOAD").GetCString());
+			ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+			if (pkScriptSystem)
+			{
+				CvLuaArgsHandle args;
+				bool bResult;
+				args->Push(kGame.m_bIsPaused);
+				LuaSupport::CallHook(pkScriptSystem, "EndTurnTimerPause", args.get(), bResult);
+			}
+		}
+	}
+	else
 #endif
 #ifdef ENHANCED_GRAPHS
 	// -8 -- increment num times opened demographics
@@ -1260,7 +1283,26 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 	}
 	else
 #endif
-#if defined(TURN_TIMER_RESET_BUTTON) || defined(TURN_TIMER_PAUSE_BUTTON) || defined(ENHANCED_GRAPHS) || defined(SKIRM_CONCEDE)
+#ifdef TURN_TIMER_SPEED_BUTTON
+	// -15 -- the host stepped the turn timer speed (the text in the turn timer circle, UI/InGame/WorldView/MPTurnPanel.lua).
+	// Only the host's client shows it clickable; this end cannot tell who the host is.
+	if (iUnitID == -15) {
+		CvGame& kGame = GC.getGame();
+		kGame.CycleTurnTimerSpeed();
+		const int iPercent = kGame.GetTurnTimerSpeedPercent();
+		CvString strSpeed;
+		if (iPercent % 100 == 0) {
+			strSpeed.Format("%dx", iPercent / 100);
+		}
+		else {
+			strSpeed.Format("%d.%dx", iPercent / 100, (iPercent % 100) / 10);
+		}
+		DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_MISC_TURN_TIMER_SPEED", GET_PLAYER(ePlayer).getName(), strSpeed.c_str()).GetCString());
+		DLLUI->setDirty(GameData_DIRTY_BIT, true);
+	}
+	else
+#endif
+#if defined(TURN_TIMER_RESET_BUTTON) || defined(TURN_TIMER_PAUSE_BUTTON) || defined(ENHANCED_GRAPHS) || defined(SKIRM_CONCEDE) || defined(TURN_TIMER_SPEED_BUTTON)
 	{
 #endif
 		CvUnit* pkUnit = GET_PLAYER(ePlayer).getUnit(iUnitID);
@@ -1278,7 +1320,7 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 #endif
 		GET_PLAYER(eMinor).DoDistanceGift(ePlayer, pkUnit);
 
-#if defined(TURN_TIMER_RESET_BUTTON) || defined(TURN_TIMER_PAUSE_BUTTON) || defined(ENHANCED_GRAPHS) || defined(SKIRM_CONCEDE)
+#if defined(TURN_TIMER_RESET_BUTTON) || defined(TURN_TIMER_PAUSE_BUTTON) || defined(ENHANCED_GRAPHS) || defined(SKIRM_CONCEDE) || defined(TURN_TIMER_SPEED_BUTTON)
 	}
 #endif
 }

@@ -1003,6 +1003,9 @@ public:
 	CvCityStrategyAI* GetCityStrategyAI() const;
 	CvCityCitizens* GetCityCitizens() const;
 	CvCityReligions* GetCityReligions() const;
+#ifdef SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
+	int GetBeliefBuildingClassFaithPurchaseCost(BuildingClassTypes eBuildingClass) const;
+#endif
 	CvCityEmphases* GetCityEmphases() const;
 	CvCityEspionage* GetCityEspionage() const;
 	CvCityCulture* GetCityCulture() const;

@@ -174,8 +174,15 @@ CvGame::CvGame() :
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	, m_bIsPaused(false)
 #endif
+#ifdef TURN_TIMER_SPEED_BUTTON
+	, m_fTurnTimerSpeedAcceleration(0.f)
+	, m_fLastTurnTimerReading(-1.f)
+	, m_iTurnTimerSpeedIndex(0)
+#endif
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
+	, m_bNoHumansPause(false)
+	, m_iScienceCostFreeCitiesOption(-1)
 	, m_pDiploResponseQuery(NULL)
 	, m_bFOW(true)
 	, m_bArchaeologyTriggered(false)
@@ -744,7 +751,7 @@ void CvGame::InitPlayers()
 	for(iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 	{
 		const PlayerTypes eLoopPlayer(static_cast<PlayerTypes>(iI));
-		aePlayerColors[iI] = CvPreGame::playerColor(eLoopPlayer);
+		aePlayerColors[iI] = CvPreGame::savedPlayerColor(eLoopPlayer);
 
 		if(aePlayerColors[iI] == NO_PLAYERCOLOR)
 		{
@@ -1115,8 +1122,150 @@ void CvGame::DoGameStarted()
 
 
 //	--------------------------------------------------------------------------------
+/// High Contrast Civ Colors: a display setting each player turns on for themselves (map options panel;
+/// UI/InGame/SkirmCivColors.lua calls this when the game's UI loads and when the checkbox changes). The first six major
+/// civs by player ID (every civ the game started with, dead or alive; observers don't count) are shown in England's,
+/// Russia's, Greece's, Jerusalem's, Arabia's and Babylon's colors, in an order shuffled from the game's sync seed, so
+/// everyone who turns it on sees the same civ in the same color. Further civs keep their own colors, unless one of the
+/// six now shows it: then they get one no civ shows. Only CvPreGame's display colors change (CvPreGame::playerColor,
+/// which the engine, Lua's GetPlayerColor(s) and PreGame.GetCivilizationColor read): nothing is saved or sent, so this
+/// can differ between clients, and nothing in the rules may read playerColor (CvPreGame::savedPlayerColor is the
+/// game's own). bRefresh redraws the borders and the minimap; the UI recolors banners itself.
+static bool s_bHighContrastCivColors = false;
+
+/// A civ the game started with, dead or alive. Not the slot status: that changes between loads (a player who has
+/// left or hasn't joined yet has an open or closed slot), and every civ after a changed slot would then get another
+/// color. isEverAlive is game state, saved and the same on every client.
+static bool IsHighContrastCivColorsPlayer(PlayerTypes ePlayer)
+{
+	return GET_PLAYER(ePlayer).isEverAlive();
+}
+
+static bool IsPlayerColorShownByOther(PlayerColorTypes eColor, PlayerTypes eExcept)
+{
+	for(int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		const PlayerTypes eLoopPlayer = (PlayerTypes)iI;
+		if(eLoopPlayer != eExcept && IsHighContrastCivColorsPlayer(eLoopPlayer) && CvPreGame::playerColor(eLoopPlayer) == eColor)
+			return true;
+	}
+	return false;
+}
+
+void CvGame::SetHighContrastCivColors(bool bOn, bool bRefresh)
+{
+	CvPreGame::clearDisplayPlayerColors();
+	s_bHighContrastCivColors = bOn;
+
+	if(bOn)
+	{
+		const char* aszPalette[] = { "PLAYERCOLOR_ENGLAND", "PLAYERCOLOR_RUSSIA", "PLAYERCOLOR_GREECE", "PLAYERCOLOR_JER", "PLAYERCOLOR_ARABIA", "PLAYERCOLOR_BABYLON" };
+		const int iPaletteSize = sizeof(aszPalette) / sizeof(aszPalette[0]);
+		int aiPalette[6];
+		int iNumColors = 0;
+		for(int iC = 0; iC < iPaletteSize; iC++)
+		{
+			const int iColor = GC.getInfoTypeForString(aszPalette[iC], true);
+			if(iColor != -1)
+				aiPalette[iNumColors++] = iColor;
+		}
+
+		// Deterministic shuffle from the shared sync seed, so every client that has it on shows the same colors
+		unsigned int uiSeed = CvPreGame::syncRandomSeed() * 2654435761u + 97u;
+		for(int iC = iNumColors - 1; iC > 0; iC--)
+		{
+			uiSeed = uiSeed * 1103515245u + 12345u;
+			const int iSwap = (int)((uiSeed >> 8) % (unsigned int)(iC + 1));
+			const int iTemp = aiPalette[iC];
+			aiPalette[iC] = aiPalette[iSwap];
+			aiPalette[iSwap] = iTemp;
+		}
+
+		int iNextColor = 0;
+		int iFirstOther = MAX_MAJOR_CIVS;
+		for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+		{
+			if(IsHighContrastCivColorsPlayer((PlayerTypes)iI))
+			{
+				if(iNextColor == iNumColors)
+				{
+					iFirstOther = iI;
+					break;
+				}
+				CvPreGame::setDisplayPlayerColor((PlayerTypes)iI, (PlayerColorTypes)aiPalette[iNextColor++]);
+			}
+		}
+
+		// More than six civs: one whose own color went to one of the six gets the first color nobody shows
+		const int iNumPlayerColors = GC.GetNumPlayerColorInfos();
+		for(int iI = iFirstOther; iI < MAX_MAJOR_CIVS; iI++)
+		{
+			const PlayerTypes eLoopPlayer = (PlayerTypes)iI;
+			if(!IsHighContrastCivColorsPlayer(eLoopPlayer) || !IsPlayerColorShownByOther(CvPreGame::playerColor(eLoopPlayer), eLoopPlayer))
+				continue;
+
+			for(int iK = 0; iK < iNumPlayerColors; iK++)
+			{
+				const PlayerColorTypes eColor = (PlayerColorTypes)iK;
+				if(GC.GetPlayerColorInfo(eColor) != NULL && !IsPlayerColorShownByOther(eColor, eLoopPlayer))
+				{
+					CvPreGame::setDisplayPlayerColor(eLoopPlayer, eColor);
+					break;
+				}
+			}
+		}
+	}
+
+	if(bRefresh && DLLUI != NULL)
+	{
+		DLLUI->UpdateAllCountryBorders();
+		DLLUI->setDirty(NationalBorders_DIRTY_BIT, true);
+		DLLUI->setDirty(MinimapSection_DIRTY_BIT, true);
+		DLLUI->setDirty(GameData_DIRTY_BIT, true);
+	}
+}
+
+bool CvGame::IsHighContrastCivColors()
+{
+	return s_bHighContrastCivColors;
+}
+
+//	--------------------------------------------------------------------------------
+/// True while no human player is left in a network game (all left, so their civs went to the AI, and only observers
+/// remain). The next turn then never starts: no AI turns, no new autosaves over the real saves after the game is over.
+/// Starts again by itself once a human takes a civ back. Slots change the same way on every client, so they all hold
+/// the turn together. Posts a message when it starts and stops holding. Ported from Snowve.
+bool CvGame::UpdateNoHumansPause()
+{
+	bool bNoHumans = false;
+	if(isNetworkMultiPlayer() && getAIAutoPlay() == 0 && !gDLL->GetAutorun())
+	{
+		bNoHumans = true;
+		for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+		{
+			const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+			if(kPlayer.isAlive() && kPlayer.isHuman() && !kPlayer.isObserver())
+			{
+				bNoHumans = false;
+				break;
+			}
+		}
+	}
+
+	if(bNoHumans != m_bNoHumansPause)
+	{
+		m_bNoHumansPause = bNoHumans;
+		DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(),
+		                  GetLocalizedText(bNoHumans ? "TXT_KEY_SKIRM_NO_HUMANS_PAUSE" : "TXT_KEY_SKIRM_NO_HUMANS_RESUME").GetCString());
+	}
+	return bNoHumans;
+}
+
+//	--------------------------------------------------------------------------------
 void CvGame::uninit()
 {
+	SetHighContrastCivColors(false, false); // the next game starts with its saved colors until its UI sets them
+
 	CvGoodyHuts::Uninit();
 	CvBarbarians::Uninit();
 
@@ -1180,6 +1329,8 @@ void CvGame::uninit()
 	SAFE_DELETE(m_pAdvisorRecommender);
 
 	m_bForceEndingTurn = false;
+	m_bNoHumansPause = false;
+	m_iScienceCostFreeCitiesOption = -1;
 
 	m_lastTurnAICivsProcessed = -1;
 	m_iEndTurnMessagesSent = 0;
@@ -1292,6 +1443,11 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	uninit();
 
 	m_fCurrentTurnTimerPauseDelta = 0.f;
+#ifdef TURN_TIMER_SPEED_BUTTON
+	m_fTurnTimerSpeedAcceleration = 0.f;
+	m_fLastTurnTimerReading = -1.f;
+	m_iTurnTimerSpeedIndex = 0;
+#endif
 
 	CvString strUTF8DatabasePath = gDLL->GetCacheFolderPath();
 	strUTF8DatabasePath += "Civ5SavedGameDatabase.db";
@@ -1748,8 +1904,9 @@ void CvGame::update()
 			}
 
 			// If there are no active players, move on to the AI
-
-			if(getNumGameTurnActive() == 0)
+			// Unless every human has left a network game (UpdateNoHumansPause): the turn is held so the AIs don't keep
+			// playing and autosaving over the real saves.
+			if(getNumGameTurnActive() == 0 && !UpdateNoHumansPause())
 			{
 				if(gDLL->CanAdvanceTurn())
 					doTurn();
@@ -2711,14 +2868,21 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 				//Time since the current player's turn started.  Used for measuring time for players in sequential turn mode.
 				float timeSinceCurrentTurnStart = m_curTurnTimer.Peek() + m_fCurrentTurnTimerPauseDelta; 
 				//Time since the game (year) turn started.  Used for measuring time for players in simultaneous turn mode.
-				float timeSinceGameTurnStart = m_timeSinceGameTurnStart.Peek() + m_fCurrentTurnTimerPauseDelta; 
-				
+				float timeSinceGameTurnStart = m_timeSinceGameTurnStart.Peek() + m_fCurrentTurnTimerPauseDelta;
+
+#ifdef TURN_TIMER_SPEED_BUTTON
+				//The host can speed the clock up (the text in the turn timer circle) so a long
+				//timer, a timer reset or a reload does not leave everyone waiting on one player.
+				const float fSpeedAcceleration = UpdateTurnTimerSpeedAcceleration(timeSinceGameTurnStart);
+#else
+				const float fSpeedAcceleration = 0.f;
+#endif
 
 #ifdef TURN_TIMER_PAUSE_BUTTON
-				setTimeElapsed((curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart));
+				setTimeElapsed((curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart) + fSpeedAcceleration);
 				float timeElapsed = getTimeElapsed();
 #else
-				float timeElapsed = (curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart);
+				float timeElapsed = (curPlayer.isSimultaneousTurns() ? timeSinceGameTurnStart : timeSinceCurrentTurnStart) + fSpeedAcceleration;
 #endif
 				if(curPlayer.isTurnActive())
 				{//The timer is ticking for our turn
@@ -2848,6 +3012,44 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 
 	return gameTurnTimerExpired;
 }
+
+#ifdef TURN_TIMER_SPEED_BUTTON
+//	-----------------------------------------------------------------------------------------------
+/// The turn timer speeds the host cycles through, in percent of real time. Index 0 is normal speed.
+static const int TURN_TIMER_SPEED_PERCENTS[] = { 100, 150, 200, 400, 800, 1600 };
+static const int NUM_TURN_TIMER_SPEEDS = sizeof(TURN_TIMER_SPEED_PERCENTS) / sizeof(TURN_TIMER_SPEED_PERCENTS[0]);
+
+//	-----------------------------------------------------------------------------------------------
+/// How fast the turn timer runs this turn, in percent of real time (100 = normal).
+int CvGame::GetTurnTimerSpeedPercent() const
+{
+	return TURN_TIMER_SPEED_PERCENTS[m_iTurnTimerSpeedIndex];
+}
+
+//	-----------------------------------------------------------------------------------------------
+/// Step to the next speed, wrapping back to normal after the fastest. Runs on every client from
+/// the host's net message (CvDllNetMessageHandler::ResponseGiftUnit, code -15).
+void CvGame::CycleTurnTimerSpeed()
+{
+	m_iTurnTimerSpeedIndex = (m_iTurnTimerSpeedIndex + 1) % NUM_TURN_TIMER_SPEEDS;
+}
+
+//	-----------------------------------------------------------------------------------------------
+/// Elapsed time to add on top of the real clock for the host-set turn timer speed.
+/// Accrued against the timer's own reading rather than recomputed from a start mark, so the
+/// bar only ever changes rate -- it never jumps, and it does not matter how often this is called.
+float CvGame::UpdateTurnTimerSpeedAcceleration(float fTimerReading)
+{
+	if(m_fLastTurnTimerReading >= 0.f && fTimerReading > m_fLastTurnTimerReading)
+	{
+		m_fTurnTimerSpeedAcceleration +=
+			(fTimerReading - m_fLastTurnTimerReading) * (GetTurnTimerSpeedPercent() - 100) / 100.f;
+	}
+
+	m_fLastTurnTimerReading = fTimerReading;
+	return m_fTurnTimerSpeedAcceleration;
+}
+#endif
 
 //	-----------------------------------------------------------------------------------------------
 #ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
@@ -5725,6 +5927,10 @@ void CvGame::resetTurnTimer(bool resetGameTurnStart)
 {
 	m_curTurnTimer.Start();
 	m_fCurrentTurnTimerPauseDelta = 0;
+#ifdef TURN_TIMER_SPEED_BUTTON
+	m_fTurnTimerSpeedAcceleration = 0.f;
+	m_fLastTurnTimerReading = -1.f;
+#endif
 #ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 	if(resetGameTurnStart)
 	{
@@ -8581,12 +8787,30 @@ bool CvGame::isOption(const char* pszOption) const
 void CvGame::setOption(GameOptionTypes eIndex, bool bEnabled)
 {
 	CvPreGame::SetGameOption(eIndex, (int)bEnabled);
+	m_iScienceCostFreeCitiesOption = -1;
 }
 
 //	--------------------------------------------------------------------------------
 void CvGame::setOption(const char* pszOption, bool bEnabled)
 {
 	CvPreGame::SetGameOption(pszOption, (int)bEnabled);
+	m_iScienceCostFreeCitiesOption = -1;
+}
+
+//	--------------------------------------------------------------------------------
+/// How many of each player's cities don't raise tech costs (CvTeamTechs::GetResearchCost): the lobby's number,
+/// GAMEOPTION_SCIENCE_COST_CITIES. It is an integer with no GameOptions row, so a game that never set it, a save from
+/// before the option among them, gets 5. Not a prefix of another option's name (CvPreGame matches with strncmp).
+int CvGame::GetScienceCostFreeCitiesOption() const
+{
+	if(m_iScienceCostFreeCitiesOption < 0)
+	{
+		int iValue = -1;
+		if(!CvPreGame::GetGameOption("GAMEOPTION_SCIENCE_COST_CITIES", iValue) || iValue < 0)
+			iValue = 5;
+		m_iScienceCostFreeCitiesOption = iValue;
+	}
+	return m_iScienceCostFreeCitiesOption;
 }
 
 
@@ -8944,6 +9168,10 @@ void CvGame::doTurn()
 #endif
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	GC.getGame().m_bIsPaused = false;
+#endif
+#ifdef TURN_TIMER_SPEED_BUTTON
+	//Every turn starts at normal timer speed; the host speeds it up again if they want to.
+	m_iTurnTimerSpeedIndex = 0;
 #endif
 	//We reset the turn timer now so that we know that the turn timer has been reset at least once for
 	//this turn.  CvGameController::Update() will continue to reset the timer if there is prolonged ai processing.
@@ -11468,7 +11696,7 @@ void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, Civiliza
 
 	for(int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 	{
-		if(eColor == NO_PLAYERCOLOR || GET_PLAYER((PlayerTypes)iI).getPlayerColor() == eColor)
+		if(eColor == NO_PLAYERCOLOR || CvPreGame::savedPlayerColor((PlayerTypes)iI) == eColor)
 		{
 #ifdef AUI_WARNING_FIXES
 			for (uint iK = 0; iK < GC.GetNumPlayerColorInfos(); iK++)
@@ -11490,7 +11718,7 @@ void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, Civiliza
 
 						for(int iL = 0; iL < MAX_CIV_PLAYERS; iL++)
 						{
-							if(GET_PLAYER((PlayerTypes)iL).getPlayerColor() == ePlayerColor)
+							if(CvPreGame::savedPlayerColor((PlayerTypes)iL) == ePlayerColor)
 							{
 								bValid = false;
 								break;

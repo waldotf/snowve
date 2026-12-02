@@ -1,6 +1,6 @@
 # Changes from the original Malros Mod
 
-Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.2 plus the unreleased changes in `CHANGELOG.md`, which has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
+Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.4. `CHANGELOG.md` has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
 
 ## New civilizations
 
@@ -34,6 +34,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 
 ## Civilizations
 
+- **Bavaria**: the Schloss gets its +1 Production for Feudalism when the tree is completed (was already with the opener).
 - **Quebec** (René Lévesque): a city gets +1 Culture and +1 Gold for every 100 Gold spent in it. +1 Food in cities bordering another Quebec city, -1 Food in cities bordering another player. Cabane à Sucre needs a Lumbermill in the city.
 - **Prussia**: Zielstrebigkeit cannot be combined with Logistics or Blitz. Fleiss: +25% Combat Strength for all units, ranged included.
 - **Tibet**: +5 Faith on Mountain tiles in every city.
@@ -50,20 +51,21 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 ## Social policies
 
 - **Tradition**: finisher +25% Growth in every city. Legalism +1 Population in your 2nd and 3rd city.
-- **Liberty**: finisher +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.
+- **Liberty**: Meritocracy -5% Unhappiness from Citizens in non-occupied cities. Finisher +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.
 - **Honor**: Professional Army: newly trained and purchased land units earn 50% more Great General points from combat. Finisher +50% Production towards Armories.
-- **Piety**: opener +1 Culture and +1 Faith in the Capital, no Production. Mandate of Heaven +1 Food from Shrines, +2 Food from Temples. Reformation +1 of all yields from the Grand Temple.
+- **Piety**: opener +1 Culture and +1 Faith in the Capital, no Production. Mandate of Heaven +1 Food from Shrines, +2 Food from Temples. Religious Tolerance +1 Production and Gold from Shrines, +1 Production, +1 Faith and +2 Happiness from Temples, no Faith from Settlers. Reformation +1 of all yields from the Grand Temple.
 - **Commerce**: finisher +2 Gold and +2 Science from Markets, +5 Gold and +5 Science from Banks and Stock Exchanges, no Gold-to-Science conversion. Workers bought with Gold cost 70% less. Mercantilism does not speed up Great Merchants.
-- **Art of War**: Epic Training +8 XP per Great Work in the city. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military Production in its city.
+- **Exchange**: finisher +25% Food, Culture and Production from Trade Routes.
+- **Art of War**: Epic Training +8 XP per Great Work in the city. War Heroes: units trained in a city with a Gallery get +2% Combat Strength per level. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military Production in its city.
 - **Feudalism**: Landed Knights +15% Production towards Mounted and Armored units. Affinity: Mounted and Armored units earn 50% more XP.
-- **Expansion**: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects).
+- **Expansion**: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects). Craft Guilds +1 Culture and +1 Happiness in every city, and each city raises policy costs 20% less. Fortified Cities: cities +33% Combat Strength. Fertile Rivers: land units +15% Combat Strength when defending. Finisher: a Governor's Mansion in every city, +1 of each yield from Governor's Mansions (was +3), Great Engineers for Faith instead of Great Admirals.
 - **Autocracy**: Lightning Warfare gives Armored units +15% Combat Strength when attacking.
 
 ## Religion
 
 - **Apostolic Palace**: +5 Food, +5 Gold, +5 Culture. **Holy See** (separate belief): +5 Production, +5 Science.
 - No Walayah.
-- **Faith costs** (Quick): Mosque, Gurdwara, Cathedral, Art/Music/Drama House 80, Shinsen 50, Yeshiva 200.
+- **Faith costs** (Quick): Mosque, Gurdwara, Cathedral, Art/Music/Drama House 80, Shinsen 50, Yeshiva 150.
 - **Monasteries**: +2 Gold, +1 Gold per Luxury resource the city works.
 - **Stupas**: +2 Food, +2 Happiness.
 - **Feed the World**: Temples +3 Food.
@@ -71,15 +73,31 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Zodiac**: Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills +1 Faith, +1 Production, +1 Culture, +1 Food.
 - **World Church**: +1 Culture and +1 Gold per 3 followers in foreign cities.
 - **Kotel**: +6 Happiness.
-- **Hawk's Spirit**: Aqueducts +3 Gold, +3 Food.
+- **Hawk's Spirit**: Aqueducts +3 Gold, +3 Food, +1 Happiness.
+- **Defender's Fervor**: +1 Food, +1 Production and +1 Gold in cities following this religion, +1 Happiness from Walls, +2 Production from Castles.
 - **Divine Inspiration**: +2 Faith and +1 Culture from National and World Wonders.
+- **Indulgences**: +1 Production, Culture, Faith, Gold, Science and Food in cities following this religion.
+- **The Covenant**: +3 Faith, +1 Culture and +1 Gold from Luxury resources.
+- **Karma**: +2 Science and +1 Culture from Libraries.
+- **Sanctified Innovations** (enhancer): Heroic Epic, National Epic, Grand Temple, National Treasury, Circus Maximus, National College, Ironworks, Oxford University and Hermitage can be purchased with Faith (200, +50 per city) and give +1 Faith, +1 Production and +1 Science.
+- **Sages and Analects**: +2 Culture, +1 Faith and +1 Gold from Libraries.
+- **Goddess of Protection**: Cities +2 Strength, +25% Bombardment Strength, +2 Faith from Walls.
+- **Messenger of the Gods**: +2 Gold and +1 Faith from City Connections.
+- **Vision Quests**: +1 Happiness and +1 Faith from Shrines.
+- **Church Property**: +3 Gold for each city following this religion.
+- **Evangelism**: +2 Faith in each city following this religion, Missionaries 25% cheaper.
+- **Greed**: Markets +1 Production, +2 Culture, +1 Happiness; Banks +2 Production, +2 Culture; Mints +1 Production.
+- **Obeisance**: Colosseums +2 Food, +1 Culture; Circuses +2 Production.
+- **Jesuit Education**: Science buildings can be bought with Faith and give +1 Production and +1 Science.
+- **Liturgical Drama**: Amphitheaters +1 Production, +2 Science, +1 Gold, +1 Happiness; Opera Houses +3 Science, +2 Gold.
+- **Sacred Sites**: +2 Production, +2 Food and +2 Gold in cities with 1 religious building, +3 Production, +3 Food and +2 Gold with 2 or more.
 
 ## Units, buildings and wonders
 
 - Archers cannot take Targeting. Siege units cannot take Range or Logistics.
 - Repairing a pillaged road or improvement takes several turns.
 - **Hanging Gardens**: 225 Production. +8 Food.
-- **Forbidden Palace**: 400 Production. +50% Production towards Workshops, Windmills and Factories, and +1 Production from each of them.
+- **Forbidden Palace**: Civil Service, 300 Production. +2 Production from Workshops, +50% Production towards Workshops and Aqueducts.
 - **Terracotta Army** (Metal Casting, 315 Production): a free Armory in its city and a Terracotta Warrior (20 Combat Strength, March), +1 Great Engineer point. Duplicates no units.
 - **Red Fort**: defensive buildings in all cities of its team are 25% more effective.
 - **Serai**: +1 air unit slot, Airlift to cities with a Serai or Airport.
@@ -87,14 +105,26 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Chateau**: must be built next to a Luxury resource.
 - **Blast Furnace**: +1 Production from Coal and Aluminum.
 - **Scriptorium, Gallery, Conservatory**: +1 Culture, +1 Happiness, +1 Tourism.
+- **Opera House**: unlocked with Banking.
+- **Windmill**: +20% Production towards buildings.
+- **Starbucks** (Washington): Coffee Rush lasts 5 turns.
 - **Nuclear Missile**: units within 2 tiles take 70 damage, Cities lose 70% Population and half their HP, Cities under 5 Population are destroyed (not original Capitals).
 
 ## Lobby and interface
 
-- Lobby: default teams 1 and 2. The Civilopedia lists the civs of each drafter tier (Civilization Tiers).
-- Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Each player picks one of their civs or mirrors their opponent's. Host option Free Civ Pick. When one team gets a civ with a very strong unique unit in an era, the other team usually gets a civ of the same tier that is strong in that era too.
+- Lobby: default teams 1 and 2. A new lobby starts as a 3v3 on Defiance Skirmish v7 (Small, Frontline Distance 5, not mirrored), Quick, Classical era, without City-States and barbarians, with turn timer. The Civilopedia lists the civs of each drafter tier (Civilization Tiers). Click a player's civ icon or portrait, or right-click a civ in the civ list, to open it in the Civilopedia.
+- Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Players pick any civ; with the host option Draft Picks Only each player picks one of their civs or mirrors their opponent's. When one team gets a civ with a very strong unique unit in an era, the other team usually gets a civ of the same tier that is strong in that era too.
 - In game: G marks a tile for your team or passes it to a teammate. Hold G and drag to draw an arrow.
+- Turn timer: the host clicks the speed in the middle of the turn timer to make it run faster (1x to 16x). Every turn starts at 1x.
 - Hotkeys: every action can be given another key (Hotkey Manager button in the map options), saved on your computer.
+- Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors, only on your screen.
+- Multiplayer: when every human has left a network game, the next turn is held until a human comes back.
+- Multiplayer: a network game loaded from a save starts with the Turn Timer paused.
+- Lobby patch check: the host compares a fingerprint of each player's mod files with its own and warns in chat about another build or other mods installed beside the Malros Mod.
+- Lobby: Ready waits until every slot has a connected player with a ping, then readies you up by itself; the lobby sees who is waiting.
+- Notifications: "Dismiss all" button and Shift+D dismiss every notification except the research and production prompts.
+- Unit list and Military Overview: a Promotions column with each unit's chosen promotions; the unit list marks planes on intercept, units that will heal and units that have not moved. Shift+F3 opens and closes the unit list.
+- Lobby: Tech cost free cities (5 by default): each player's first cities, up to this number, don't make techs more expensive; every city beyond them adds 3%.
 - Works with EUI. Special characters such as in Jönköping display correctly.
 - Main menu: patch notes, own backgrounds and music, own version name.
 - Installer: `Malros-Mod-Installer.zip`. The Defiance Map Pack comes with the mod, without Citrus and forests on desert.

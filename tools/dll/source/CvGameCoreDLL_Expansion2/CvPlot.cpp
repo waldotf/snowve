@@ -9498,7 +9498,8 @@ bool CvPlot::setRevealed(TeamTypes eTeam, bool bNewValue, bool bTerrainOnly, Tea
 					TeamTypes eLeftTeam = (TeamTypes)0;
 					TeamTypes eRightTeam = (TeamTypes)1;
 
-					if (bIsCustomOptionEnabled && (eTeam == eLeftTeam && bOnLeftSide) || (eTeam == eRightTeam && bOnRightSide))
+					// The option gates both sides: without the outer brackets the right team lost its own-side wonders even with the option off
+					if (bIsCustomOptionEnabled && ((eTeam == eLeftTeam && bOnLeftSide) || (eTeam == eRightTeam && bOnRightSide)))
 					{
 						GET_TEAM(eTeam).ChangeNumNaturalWondersDiscoveredOtherSide(1);
 					}

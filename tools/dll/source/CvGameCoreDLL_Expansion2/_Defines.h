@@ -439,6 +439,8 @@
 #define TURN_TIMER_RESET_BUTTON
 ///
 #define TURN_TIMER_PAUSE_BUTTON
+/// The host can speed the turn timer up mid turn (1x .. 16x, back to 1x every turn), from megawac1/snowve b5e0191b
+#define TURN_TIMER_SPEED_BUTTON
 /// Prevent timer mid-turn fluctuations - update it once per turn
 #define GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 /// Player can move only one unit while MP turn is loading
@@ -546,6 +548,8 @@
 #ifdef SKIRM_RENAISSANCE_GREAT_PEOPLE
 #define SKIRM_FAITH_GREAT_PERSON_ERA "ERA_RENAISSANCE"
 #endif
+/// Expansion (POLICY_BRANCH_EXPLORATION) finisher unlocks Great Engineers for Faith (as Tradition does) instead of Great Admirals.
+#define SKIRM_EXPANSION_FAITH_ENGINEERS
 // Escalating culture cost discount on policies after the first four (max 20%); no XML.
 #define SKIRM_POLICY_COST_REDUCTION
 // Policies.FreeBuildingAllCities / FreeBuildingCapital (BuildingType): free building in all cities or current capital only; capital moves via setCapitalCity.
@@ -679,6 +683,8 @@
 #define SKIRM_FORTYNINER
 /// Policy_NewFoundCityFreeBuildingClasses (PolicyType, BuildingClassType): free building class in each newly founded city (settler founding only); undef SKIRM_POLICY_NEW_FOUND_CITY_FREE_BUILDING to compile out.
 #define SKIRM_POLICY_NEW_FOUND_CITY_FREE_BUILDING
+/// Policies.NewCityFreeUnitClass: one free unit of this class (the civ's unit for it) in each newly founded city (settler founding only, not conquest); undef SKIRM_POLICY_NEW_CITY_FREE_UNIT to compile out.
+#define SKIRM_POLICY_NEW_CITY_FREE_UNIT
 /// Trait_MajorityReligionYieldModifiers (TraitType, YieldType, Yield): city yield % modifier while the city has a majority religion.
 #define SKIRM_TRAIT_MAJORITY_RELIGION_YIELD_MODIFIERS
 /// Traits.MajorityReligionPopulationLoss: population lost the first time a city adopts a majority religion (minimum 1 pop remains).
@@ -806,6 +812,8 @@
 #define SKIRM_TRAIT_CITY_FOUND_BUILDING_PRODUCTION_BURST
 /// Trait_BuildingClassFaithPurchase (TraitType, BuildingClassType) + Buildings.TraitFaithCost: enables trait faith purchase using TraitFaithCost instead of FaithCost; undef to compile out.
 #define SKIRM_TRAIT_BUILDING_CLASS_FAITH_PURCHASE
+/// Belief_BuildingClassFaithPurchaseCosts (BeliefType, BuildingClassType, Cost, CostPerCity): cities whose majority religion has the belief may buy that building class with faith for Cost + CostPerCity x owner's cities (then era, policy, speed and team faith cost modifiers as usual); undef to compile out.
+#define SKIRM_BELIEF_BUILDING_CLASS_FAITH_PURCHASE_COST
 /// Units.SpreadsFounderReligion: always uses the owner's founded religion and is not disbanded after using all spread charges; undef to compile out.
 #define SKIRM_UNIT_SPREADS_FOUNDER_RELIGION
 /// Minimap share button: build a JSON game snapshot (player names + civilizations) and POST it to a configured web endpoint; undef to compile out.

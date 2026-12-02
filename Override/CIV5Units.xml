@@ -24741,7 +24741,7 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_LITURGICAL_DRAMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
@@ -24752,6 +24752,16 @@
 		<Row>
 			<BeliefType>BELIEF_CREATIVE_DISCIPLES</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_FORGE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_XIAN</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_HAWKS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 	</Belief_BuildingClassHappiness>
@@ -24826,7 +24836,7 @@
 		<Row>
 			<BeliefType>BELIEF_VISION_QUESTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
+			<YieldType>YIELD_FAITH</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -24869,12 +24879,6 @@
 			<BeliefType>BELIEF_GOD_KING</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_CHURCH_PROPERTY</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
-			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
@@ -24921,9 +24925,15 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_KERMA</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldChange>8</YieldChange>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_KERMA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_DOOMSDAY</BeliefType>
@@ -24965,7 +24975,7 @@
 			<BeliefType>BELIEF_LITURGICAL_DRAMA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_LITURGICAL_DRAMA</BeliefType>
@@ -24977,7 +24987,7 @@
 			<BeliefType>BELIEF_LITURGICAL_DRAMA</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
@@ -25050,24 +25060,6 @@
 			<BuildingClassType>BUILDINGCLASS_MINT</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_PROTECC</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_PROTECC</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BeliefType>BELIEF_PROTECC</BeliefType>
-			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GOD_KING</BeliefType>
@@ -25294,6 +25286,12 @@
 			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_ANALECT</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_ZODIAC</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -25462,6 +25460,216 @@
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>3</YieldChange>
 		</Row>
+		<Row>
+			<BeliefType>BELIEF_WALLS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_JEZZA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_JEZZA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_JEZZA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_OBSERVATORY</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_JEZZA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_JEZZA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_OBEISANCE</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_COLOSSEUM</BuildingClassType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<YieldChange>1</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_PROTECC</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
 	</Belief_BuildingClassYieldChanges>
 	
 	
@@ -25480,13 +25688,19 @@
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>1</NumBuildings>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
 			<NumBuildings>1</NumBuildings>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>1</NumBuildings>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
@@ -25499,6 +25713,48 @@
 			<NumBuildings>2</NumBuildings>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>2</NumBuildings>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>3</NumBuildings>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>3</NumBuildings>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>3</NumBuildings>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>4</NumBuildings>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>4</NumBuildings>
+			<YieldType>YIELD_FOOD</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_ZACRED_SITES</BeliefType>
+			<NumBuildings>4</NumBuildings>
+			<YieldType>YIELD_GOLD</YieldType>
+			<YieldChange>2</YieldChange>
 		</Row>
 	</Belief_FaithBuildingYieldChanges>
 	
@@ -25548,7 +25804,7 @@
 		<Row>
 			<BeliefType>BELIEF_EVANGEL</BeliefType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<Yield>2</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_GOD_CRAFTS</BeliefType>
@@ -25577,6 +25833,11 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -25593,6 +25854,21 @@
 		<Row>
 			<BeliefType>BELIEF_INDULGENCEZ</BeliefType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_PROTECC</BeliefType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_PROTECC</BeliefType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_PROTECC</BeliefType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
@@ -26276,6 +26552,12 @@
 			<Yield>3</Yield>
 		</Row>
 		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_AMBER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_SPIRIT_TREES</BeliefType>
 			<ResourceType>RESOURCE_HARDWOOD</ResourceType>
 			<YieldType>YIELD_CULTURE</YieldType>
@@ -26289,9 +26571,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_SPICES</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_CITRUS</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_CITRUS</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26301,9 +26595,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_COCOA</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_COFFEE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_COFFEE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26313,9 +26619,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_COPPER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_CORAL</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_CORAL</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26325,9 +26643,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_COTTON</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_CRAB</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_CRAB</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26337,9 +26667,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_DYE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_FUR</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_FUR</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26349,9 +26691,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_GEMS</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_GOLD</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_GOLD</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26361,9 +26715,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_GLASS</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_INCENSE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_INCENSE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26373,9 +26739,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_IVORY</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_JADE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_JADE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26385,9 +26763,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_LAPIS</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_MARBLE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_MARBLE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26397,9 +26787,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_OLIVE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_PEARLS</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_PEARLS</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26409,9 +26811,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_PERFUME</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_SALT</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_SALT</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26421,9 +26835,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_SILK</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_SILVER</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_SILVER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26433,9 +26859,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_RUBBER</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_RUBBER</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26445,9 +26883,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_COCONUT</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_SUGAR</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_SUGAR</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26457,9 +26907,21 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_TEA</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_TOBACCO</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_TOBACCO</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
@@ -26469,15 +26931,33 @@
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_TRUFFLES</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_WHALE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_WHALE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
 			<ResourceType>RESOURCE_WINE</ResourceType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_COVENANT</BeliefType>
+			<ResourceType>RESOURCE_WINE</ResourceType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
 		</Row>
 		
 		
@@ -27487,11 +27967,6 @@
 	</Table>
 	<Belief_YieldChangePerForeignCity>
 		<Delete />
-		<Row>
-			<BeliefType>BELIEF_EVANGEL</BeliefType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
-		</Row>
 	</Belief_YieldChangePerForeignCity>
 
 	<Table name="Belief_YieldChangePerXForeignFollowers">
@@ -27525,7 +28000,12 @@
 		<Row>
 			<BeliefType>BELIEF_MESSENGER</BeliefType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
+			<Yield>2</Yield>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_MESSENGER</BeliefType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Belief_YieldChangeTradeRoute>
 
@@ -27543,6 +28023,69 @@
         <Yield>1</Yield>
     </Row>
 </Belief_LakePlotYieldChanges>
+
+<Table name="Belief_BuildingClassFaithPurchaseCosts">
+    <Column name="BeliefType" type="text" reference="Beliefs(Type)" />
+    <Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+    <Column name="Cost" type="integer" default="0" />
+    <Column name="CostPerCity" type="integer" default="0" />
+</Table>
+<Belief_BuildingClassFaithPurchaseCosts>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_CIRCUS_MAXIMUS</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_NATIONAL_COLLEGE</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_IRONWORKS</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_OXFORD_UNIVERSITY</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+    <Row>
+        <BeliefType>BELIEF_SANCTIFIED_INNOVATIONS</BeliefType>
+        <BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
+        <Cost>300</Cost>
+        <CostPerCity>75</CostPerCity>
+    </Row>
+</Belief_BuildingClassFaithPurchaseCosts>
 
 
 
@@ -28207,7 +28750,7 @@
 			<WonderProductionModifier>0</WonderProductionModifier>
 			<PlayerHappiness>0</PlayerHappiness>
 			<PlayerCultureModifier>0</PlayerCultureModifier>
-			<GoldPerFollowingCity>2</GoldPerFollowingCity>
+			<GoldPerFollowingCity>3</GoldPerFollowingCity>
 			<GoldPerXFollowers>0</GoldPerXFollowers>
 			<GoldPerFirstCityConversion>0</GoldPerFirstCityConversion>
 			<SciencePerOtherReligionFollower>0</SciencePerOtherReligionFollower>
@@ -31976,6 +32519,16 @@
 			<ExtraTradeRoutes>1</ExtraTradeRoutes>
 			<FaithPerIncomingTradeRoute>2</FaithPerIncomingTradeRoute>
 		</Row>
+		<Row>
+			<Type>BELIEF_SANCTIFIED_INNOVATIONS</Type>
+			<Description>TXT_KEY_BELIEF_SANCTIFIED_INNOVATIONS</Description>
+			<ShortDescription>TXT_KEY_BELIEF_SANCTIFIED_INNOVATIONS_SHORT</ShortDescription>
+			<Pantheon>false</Pantheon>
+			<Founder>false</Founder>
+			<Follower>false</Follower>
+			<Enhancer>true</Enhancer>
+			<Reformation>false</Reformation>
+		</Row>
 	</Beliefs>
 
 	<Table name="BuildFeatures">
@@ -35234,19 +35787,7 @@
 			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>1</YieldChange>
+			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_NEUSCHWANSTEIN</BuildingType>
@@ -38499,11 +39040,6 @@
 			<BuildingType>BUILDING_BOROBUDUR</BuildingType> 
 			<UnitType>UNIT_MISSIONARY</UnitType> 
 			<NumUnits>3</NumUnits> 
-		</Row>
-		<Row> 
-			<BuildingType>BUILDING_GOVERNORS_MANSION</BuildingType> 
-			<UnitType>UNIT_WORKER</UnitType> 
-			<NumUnits>1</NumUnits> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_STPETERS</BuildingType> 
@@ -42833,12 +43369,7 @@
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
-			<ProductionModifier>50</ProductionModifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
 			<ProductionModifier>50</ProductionModifier>
 		</Row>
 
@@ -45301,7 +45832,7 @@
 			<Cost>200</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<ConquestProb>66</ConquestProb> 
-			<BuildingProductionModifier>10</BuildingProductionModifier> 
+			<BuildingProductionModifier>20</BuildingProductionModifier> 
 			<BuildingClass>BUILDINGCLASS_WINDMILL</BuildingClass> 
 			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag> 
 			<PrereqTech>TECH_BANKING</PrereqTech> 
@@ -45568,7 +46099,7 @@
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_OPERA_HOUSE</BuildingClass> 
 			<ArtDefineTag>OPERA_HOUSE</ArtDefineTag> 
-			<PrereqTech>TECH_ACOUSTICS</PrereqTech> 
+			<PrereqTech>TECH_BANKING</PrereqTech> 
 			<GreatWorkSlotType>GREAT_WORK_SLOT_MUSIC</GreatWorkSlotType> 
 			<GreatWorkCount>1</GreatWorkCount> 
 			<PortraitIndex>49</PortraitIndex> 
@@ -46721,14 +47252,14 @@
 			<Help>TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP</Help> 
 			<Quote>TXT_KEY_WONDER_FORBIDDENPALACE_QUOTE</Quote>
 			<NukeImmune>true</NukeImmune>
-			<Cost>400</Cost>
+			<Cost>300</Cost>
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_FORBIDDEN_PALACE</BuildingClass> 
 			<ArtDefineTag>FORBIDDEN CITY</ArtDefineTag> 
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra> 
-			<PrereqTech>TECH_CHEMISTRY</PrereqTech> 
+			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech> 
 			<PolicyBranchType>POLICY_BRANCH_EXPLORATION</PolicyBranchType> 
 			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
 			<GreatPeopleRateChange>1</GreatPeopleRateChange>
@@ -49373,7 +49904,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_MOSQUE_STRATEGY</Strategy> 
 			<Cost>-1</Cost> 
-			<FaithCost>300</FaithCost> 
+			<FaithCost>225</FaithCost> 
 			<UnlockedByBelief>true</UnlockedByBelief> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
@@ -50658,7 +51189,7 @@
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_WINDMILL_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_WINDMILL_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_CATNIP_HELP</Help> 
-			<BuildingProductionModifier>10</BuildingProductionModifier> 
+			<BuildingProductionModifier>20</BuildingProductionModifier> 
 			<Cost>125</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<BuildingClass>BUILDINGCLASS_WINDMILL</BuildingClass> 
@@ -116798,9 +117329,9 @@
 		</Row>
 		<Row>
 			<ID>48</ID>
-			<Type>GAMEOPTION_FREE_CIV_PICK</Type>
-			<Description>TXT_KEY_GAME_OPTION_FREE_CIV_PICK</Description>
-			<Help>TXT_KEY_GAME_OPTION_FREE_CIV_PICK_HELP</Help>
+			<Type>GAMEOPTION_DRAFT_PICKS_ONLY</Type>
+			<Description>TXT_KEY_GAME_OPTION_DRAFT_PICKS_ONLY</Description>
+			<Help>TXT_KEY_GAME_OPTION_DRAFT_PICKS_ONLY_HELP</Help>
 			<Default>false</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>false</SupportsSinglePlayer>
@@ -190342,6 +190873,7 @@
 		<Column name="InternationalTradeRoutesChange" type="INTEGER" default="0" />
 		<Column name="TrainedUnitPromotionType" type="text"  default="NULL"/>
 		<Column name="FreeBuildingAllCities" type="text"  default="NULL"/>
+		<Column name="NewCityFreeUnitClass" type="text" default="NULL"/>
 		<Column name="FreeBuildingNumCities" type="INTEGER" default="0" />
 		<Column name="FreeBuildingCapital" type="text"  default="NULL"/>
 		<Column name="HappinessPerGreatWork" type="INTEGER" default="0" />
@@ -191206,7 +191738,7 @@
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier> 
 			<ExtraHappiness>0</ExtraHappiness> 
 			<ExtraHappinessPerCity>0</ExtraHappinessPerCity> 
-			<UnhappinessMod>0</UnhappinessMod> 
+			<UnhappinessMod>-5</UnhappinessMod> 
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
 			<OccupiedPopulationUnhappinessMod>0</OccupiedPopulationUnhappinessMod> 
 			<CapitalUnhappinessMod>0</CapitalUnhappinessMod> 
@@ -194079,7 +194611,7 @@
 			<GridX>1</GridX> 
 			<GridY>2</GridY> 
 			<Level>0</Level> 
-			<FaithOnSettlerTrained>25</FaithOnSettlerTrained>
+			<FaithOnSettlerTrained>0</FaithOnSettlerTrained>
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
@@ -197889,7 +198421,7 @@
 			<MinorBullyScoreModifier>0</MinorBullyScoreModifier> 
 			<CityStateTradeChange>0</CityStateTradeChange> 
 			<ThemingBonusMultiplier>0</ThemingBonusMultiplier> 
-			<InternalTradeRouteYieldModifier>50</InternalTradeRouteYieldModifier> 
+			<InternalTradeRouteYieldModifier>25</InternalTradeRouteYieldModifier> 
 			<SharedReligionTourismModifier>0</SharedReligionTourismModifier> 
 			<TradeRouteTourismModifier>0</TradeRouteTourismModifier> 
 			<OpenBordersTourismModifier>0</OpenBordersTourismModifier> 
@@ -199608,7 +200140,7 @@
 			<UnitGoldMaintenanceMod>0</UnitGoldMaintenanceMod> 
 			<UnitSupplyMod>0</UnitSupplyMod> 
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
-			<CityStrengthMod>0</CityStrengthMod> 
+			<CityStrengthMod>33</CityStrengthMod> 
 			<CityGrowthMod>0</CityGrowthMod> 
 			<CapitalGrowthMod>0</CapitalGrowthMod> 
 			<SettlerProductionModifier>0</SettlerProductionModifier> 
@@ -200002,6 +200534,7 @@
 			<TourismPerWonder>0</TourismPerWonder> 
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>2</ExtraTerritoryClaim> 
+			<NewCityFreeUnitClass>UNITCLASS_WORKER</NewCityFreeUnitClass>
 		</Row>
 		<Row> 
 			<ID>60</ID> 
@@ -200016,7 +200549,7 @@
 			<GridY>1</GridY> 
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
-			<CulturePerCity>0</CulturePerCity> 
+			<CulturePerCity>1</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
 			<CulturePerTechResearched>0</CulturePerTechResearched> 
@@ -200046,7 +200579,7 @@
 			<GreatScientistRateModifier>0</GreatScientistRateModifier> 
 			<DomesticGreatGeneralRateModifier>0</DomesticGreatGeneralRateModifier> 
 			<ExtraHappiness>0</ExtraHappiness> 
-			<ExtraHappinessPerCity>0</ExtraHappinessPerCity> 
+			<ExtraHappinessPerCity>1</ExtraHappinessPerCity> 
 			<UnhappinessMod>0</UnhappinessMod> 
 			<CityCountUnhappinessMod>0</CityCountUnhappinessMod> 
 			<OccupiedPopulationUnhappinessMod>0</OccupiedPopulationUnhappinessMod> 
@@ -200073,7 +200606,7 @@
 			<PlotGoldCostMod>0</PlotGoldCostMod> 
 			<PlotCultureCostModifier>0</PlotCultureCostModifier> 
 			<PlotCultureExponentModifier>0</PlotCultureExponentModifier> 
-			<NumCitiesPolicyCostDiscount>0</NumCitiesPolicyCostDiscount> 
+			<NumCitiesPolicyCostDiscount>-20</NumCitiesPolicyCostDiscount> 
 			<GarrisonedCityRangeStrikeModifier>0</GarrisonedCityRangeStrikeModifier> 
 			<UnitPurchaseCostModifier>0</UnitPurchaseCostModifier> 
 			<BuildingPurchaseCostModifier>0</BuildingPurchaseCostModifier> 
@@ -200480,6 +201013,7 @@
 			<TourismPerWonder>0</TourismPerWonder> 
 			<InternalTradeRouteGoldChange>0</InternalTradeRouteGoldChange> 
 			<ExtraTerritoryClaim>0</ExtraTerritoryClaim> 
+			<FreeBuildingAllCities>BUILDING_GOVERNORS_MANSION</FreeBuildingAllCities>
 		</Row>
 		<Row> 
 			<ID>63</ID> 
@@ -208489,25 +209023,10 @@
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType> 
 			<CultureChange>1</CultureChange> 
 		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
-			<CultureChange>1</CultureChange> 
-		</Row>
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
-			<CultureChange>3</CultureChange>
+			<CultureChange>1</CultureChange>
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_SILK</PolicyType> 
@@ -208578,21 +209097,6 @@
 		<Row> 
 			<PolicyType>POLICY_SILK</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType> 
-			<Happiness>1</Happiness> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType> 
-			<Happiness>1</Happiness> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType> 
-			<Happiness>1</Happiness> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_NAVIGATION_SCHOOL</PolicyType> 
-			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType> 
 			<Happiness>1</Happiness> 
 		</Row>
 		<Row> 
@@ -209138,6 +209642,18 @@
 			<YieldChange>1</YieldChange>  
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<YieldChange>1</YieldChange>  
+		</Row>
+		<Row> 
+			<PolicyType>POLICY_FREE_RELIGION</PolicyType> 
+			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType> 
+			<YieldType>YIELD_FAITH</YieldType> 
+			<YieldChange>1</YieldChange>  
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_TRADERS_HUB</PolicyType> 
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
@@ -209255,19 +209771,19 @@
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_EXPLORATION_FINISHER</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_GOVERNORS_MANSION</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldChange>3</YieldChange>
+			<YieldChange>1</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_MARITIME_INFRASTRUCTURE</PolicyType>
@@ -210437,6 +210953,10 @@
 			<PolicyType>POLICY_AFFINITY</PolicyType> 
 			<PromotionType>PROMOTION_AFFINITY</PromotionType> 
 		</Row>
+		<Row>
+			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+		</Row>
 		<Row> 
 			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType> 
 			<PromotionType>PROMOTION_LANDED_KNIGHTS</PromotionType> 
@@ -210811,7 +211331,7 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_RATIONALISM</PolicyType> 
+			<PolicyType>POLICY_RATIONALISM_FINISHER</PolicyType> 
 			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
 			<YieldType>YIELD_PRODUCTION</YieldType> 
 			<Yield>1</Yield> 
@@ -270114,7 +270634,7 @@
 			<PediaEntry>TXT_KEY_PROMOTION_MORALE</PediaEntry> 
 			<ExtraAttacks>1</ExtraAttacks>
 			<MovesChange>1</MovesChange>
-			<DeletesAfter>7</DeletesAfter><!--Add +1 to however many turns you want to retain this promotion I CANNOT be bothered-->
+			<DeletesAfter>5</DeletesAfter><!--Add +1 to however many turns you want to retain this promotion I CANNOT be bothered-->
 			<CombatPercent>10</CombatPercent> 
 		</Row>
 		<Row> 
@@ -270534,7 +271054,7 @@
 			<PortraitIndex>59</PortraitIndex> 
 			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
 			<CannotBeChosen>true</CannotBeChosen> 
-			<CombatBonusPerLevel>3</CombatBonusPerLevel>
+			<CombatBonusPerLevel>2</CombatBonusPerLevel>
 		</Row>
 		<Row>  
 			<Type>PROMOTION_COLORADO</Type> 
@@ -271049,7 +271569,20 @@
 	<Row><ID>387</ID><Type>PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</Type><Description>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</Description><Help>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_BUGANDA_DOUBLE_PILLAGE_HEAL</PediaEntry><DoublePillageHeal>true</DoublePillageHeal></Row>
 	<Row><ID>388</ID><Type>PROMOTION_WH_HERALD_OF_SIGMAR</Type><Description>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR</Description><Help>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><GoldenAgeValueFromKills>100</GoldenAgeValueFromKills><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_WH_HERALD_OF_SIGMAR</PediaEntry></Row>
 	<Row><ID>389</ID><Type>PROMOTION_OLMEC_ALTAR_BLESSING</Type><Description>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING</Description><Help>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>true</LostWithUpgrade><ExperiencePercent>33</ExperiencePercent><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_OLMEC_ALTAR_BLESSING</PediaEntry></Row>
-  <Row><ID>390</ID><Type>PROMOTION_ANTHROPIC_DEATH_BOT</Type><Description>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</Description><Help>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT_HELP</Help><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>false</LostWithUpgrade><PortraitIndex>2</PortraitIndex><IconAtlas>ANTHROPIC_ATLAS</IconAtlas><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</PediaEntry></Row>
+		<Row>
+			<ID>390</ID>
+			<Type>PROMOTION_FERTILE_RIVERS</Type>
+			<Description>TXT_KEY_PROMOTION_FERTILE_RIVERS</Description>
+			<Help>TXT_KEY_PROMOTION_FERTILE_RIVERS_HELP</Help>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<DefenseMod>15</DefenseMod>
+			<PediaType>PEDIA_SHARED</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_FERTILE_RIVERS</PediaEntry>
+		</Row>
+  <Row><ID>391</ID><Type>PROMOTION_ANTHROPIC_DEATH_BOT</Type><Description>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</Description><Help>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT_HELP</Help><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>false</LostWithUpgrade><PortraitIndex>2</PortraitIndex><IconAtlas>ANTHROPIC_ATLAS</IconAtlas><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</PediaEntry></Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -271659,6 +272192,46 @@
 	<UnitPromotions_UnitCombats>
 		<Delete />
 
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+		</Row>
 		<Row> 
 			<PromotionType>PROMOTION_EMBARKATION</PromotionType> 
 			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType> 

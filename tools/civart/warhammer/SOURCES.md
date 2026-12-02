@@ -175,3 +175,5 @@ The Steam Tank reuses the Smoky Skies Landship model, icon and flag shipped
 with Gods & Kings. The Maw Pit uses the stock Temple city art and Workshop
 portraits. No Warrior Priest art, Maw Pit improvement art, or music is installed.
 The GR2 repack follows the [Granny2 file format documentation](https://github.com/arves100/Granny2-research/wiki/File-Format-Documentation).
+
+The five Workshop XML files named like the game's core files carry a `Workshop_` prefix (`Workshop_Civ5Units.xml` in both mods, `Workshop_Civ5Buildings.xml`, `Workshop_Civ5Improvements.xml`, `Workshop_Civ5UnitPromotions.xml`); the `.modinfo` files still list the original names. With their original names they replaced the base game's core XML when the whole repository was copied into `Assets\DLC` (the game picks up every file there by name), so the core database was never built and joining a game crashed. Release zips leave out `tools/`, but other installers may not.
