@@ -7,25 +7,46 @@ local siliconValley = GameInfoTypes["BUILDING_SILICON_VALLEY"]
 local cali1 = GameInfoTypes["BUILDING_CALIFORNIA_SILICON_1"]
 local cali2 = GameInfoTypes["BUILDING_CALIFORNIA_SILICON_2"]
 
-function CaliforniaGAFood(playerID)
-    local player = Players[playerID]
-    if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_CALI"] and player:IsAlive() then
-        local city = player:GetCapitalCity()
-        if (city:GetNumBuilding(caliFoodBuilding) > 0) then
-            city:SetNumRealBuilding(caliFoodBuilding, 0)
-        end
-        if player:IsGoldenAge() then
-            city:SetNumRealBuilding(caliFoodBuilding, 1)
-        end
+-- Extra Food carryover for the Capital during Golden Ages, in percent of the growth threshold.
+local iGoldenAgeFoodKeptPercent = 10
+
+-- Gold Rush: each time the Capital grows, Golden Age points equal to the square of its new
+-- population; during a Golden Age the growth also keeps an extra 10% of the Food box.
+-- The carryover is added here rather than by a FoodKept dummy building: SetPopulation fires inside
+-- CvCity::doGrowth, after CvPlayer::DoProcessGoldenAge has started or ended this turn's Golden Age,
+-- while no Lua hook runs between the two to switch a building in time. FoodKept keeps up to
+-- threshold * percent of the box; Lua can't read the threshold of the old population, so this uses
+-- the new one, at most about 1 Food more.
+function CaliforniaGrowth(iX, iY, oldPopulation, newPopulation)
+    if oldPopulation <= 0 or newPopulation <= oldPopulation then
+        return
+    end
+    local plot = Map.GetPlot(iX, iY)
+    local city = plot and plot:GetPlotCity()
+    if city == nil or not city:IsCapital() then
+        return
+    end
+    local player = Players[city:GetOwner()]
+    if player:GetCivilizationType() ~= iCiv or not player:IsAlive() then
+        return
+    end
+    player:ChangeGoldenAgeProgressMeter(newPopulation * newPopulation)
+    if player:IsGoldenAge() and newPopulation == oldPopulation + 1 then
+        city:ChangeFood(math.floor(city:GrowthThreshold() * iGoldenAgeFoodKeptPercent / 100))
     end
 end
 
-function CaliforniaGAPoints(iX, iY, oldPopulation, newPopulation)
-    local plot = Map.GetPlot(iX, iY)
-    local city = plot:GetPlotCity()
-    local player = Players[city:GetOwner()]
-    if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_CALI"] and player:IsAlive() and city == player:GetCapitalCity() then
-        player:ChangeGoldenAgeProgressMeter(newPopulation)
+-- Games saved before the carryover moved to CaliforniaGrowth can still have the old dummy building
+-- in a city, giving it +10% FoodKept for good.
+function CaliforniaRemoveOldFoodBuilding(playerID)
+    local player = Players[playerID]
+    if player == nil or player:GetCivilizationType() ~= iCiv then
+        return
+    end
+    for city in player:Cities() do
+        if city:IsHasBuilding(caliFoodBuilding) then
+            city:SetNumRealBuilding(caliFoodBuilding, 0)
+        end
     end
 end
 
@@ -71,8 +92,8 @@ function CaliforniaSiliconYieldsBuilt(playerID, cityID, buildingID)
 end
 
 if bIsActive then
-    GameEvents.TeamSetHasTech.Add(CaliforniaGAFood)
     GameEvents.TeamSetHasTech.Add(CaliforniaSiliconYieldsTech)
     GameEvents.CityConstructed.Add(CaliforniaSiliconYieldsBuilt)
-    GameEvents.SetPopulation.Add(CaliforniaGAPoints)
+    GameEvents.SetPopulation.Add(CaliforniaGrowth)
+    GameEvents.PlayerDoTurn.Add(CaliforniaRemoveOldFoodBuilding)
 end

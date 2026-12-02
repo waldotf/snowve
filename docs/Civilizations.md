@@ -609,7 +609,7 @@ This horseman acts as a missionary and can spread religion to friendly cities. S
 **Drafter tier**: C (rating 2.68)
 
 ### Unique Ability: Gold Rush
-Each time the Capital grows, gain Golden Age points equal to its population. The Capital receives an additional 10% Food carryover during Golden Ages.
+Each time the Capital grows, gain Golden Age points equal to the square of its population (100 when it grows to 10). The Capital receives an additional 10% Food carryover during Golden Ages.
 
 ### Unique Buildings
 
