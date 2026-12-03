@@ -6,7 +6,7 @@ $release = Join-Path $NexusSource 'NexusBuddy\bin\Release'
 if (-not (Test-Path -LiteralPath $project)) { throw 'Clone Deliverator Nexus-Buddy-2 into .toolchain/nexus-buddy first. See README.' }
 & (Join-Path $framework 'MSBuild.exe') $project /p:Configuration=Release /p:Platform=x86 /verbosity:quiet /nologo /p:WarningLevel=0
 if ($LASTEXITCODE -ne 0) { throw 'Nexus Buddy build failed' }
-$compilerArgs = @('/nologo','/platform:x86',"/out:$release\Gr2Convert.exe",
+$compilerArgs = @('/nologo','/platform:x86','/unsafe',"/out:$release\Gr2Convert.exe",
     "/r:$release\NexusBuddy2.exe", "/r:$release\Firaxis.Framework.dll",
     "/r:$release\Firaxis.Framework.Granny.dll", '/r:System.Windows.Forms.dll',
     "$PSScriptRoot\Gr2Convert.cs")

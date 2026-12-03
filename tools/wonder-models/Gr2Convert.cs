@@ -97,6 +97,11 @@ class Gr2Convert
                     }
                     return 0;
                 }
+                if(args.Length==3 && args[0]=="--export-obj")
+                {
+                    ExportObj(context.LoadGrannyFile(Path.GetFullPath(args[1])),Path.GetFullPath(args[2]));
+                    return 0;
+                }
                 if(args.Length!=2) throw new ArgumentException("Expected input.br2 output.gr2");
                 Type importer=typeof(NexusBuddyApplicationForm).Assembly.GetType("NexusBuddy.FileOps.BR2Importer",true);
                 importer.GetMethod("importBR2").Invoke(null,new object[]{Path.GetFullPath(args[0]),Path.GetFullPath(args[1]),context});
@@ -110,5 +115,68 @@ class Gr2Convert
             Console.Error.WriteLine(ex.ToString());
             return 1;
         }
+    }
+
+    static string J(string s){ return (s??"").Replace("\\","\\\\").Replace("\"","\\\""); }
+
+    static string Clean(string s){ return new string((s??"unnamed").Select(c=>char.IsLetterOrDigit(c)||c=='_'||c=='-'?c:'_').ToArray()); }
+
+    static string Texture(IGrannyMaterial mat,string set,string param)
+    {
+        try { var p=mat.FindParameterSet(set); if(p==null) return null; var v=p.GetParameterValue(param); return v==null?null:v.ToString(); }
+        catch { return null; }
+    }
+
+    // Writes every mesh of a GR2 as OBJ (positions as stored, all triangle groups with their
+    // material) plus materials.json with shader and texture names. For kitbashing Firaxis parts.
+    static unsafe void ExportObj(IGrannyFile file,string outDir)
+    {
+        Directory.CreateDirectory(outDir);
+        var inv=CultureInfo.InvariantCulture;
+        var json=new System.Text.StringBuilder("[\n");
+        int meshNo=0;
+        foreach(var model in file.Models)
+        foreach(var mesh in model.MeshBindings)
+        {
+            var w=new GrannyMeshWrapper(mesh);
+            var info=w.getMeshInfo();
+            int topo=*(int*)w.getPrimaryTopologyPtr();
+            int groupCount=*(int*)(topo+0); int groups=*(int*)(topo+4);
+            var idx=new System.Collections.Generic.List<int>();
+            int n16=w.getNumIndices16(), n32=w.getNumIndices();
+            if(n16>0) for(int i=0;i<n16;i++) idx.Add(*(ushort*)(*(int*)(topo+20)+i*2));
+            else for(int i=0;i<n32;i++) idx.Add(*(int*)(*(int*)(topo+12)+i*4));
+            string stem=(meshNo++).ToString("00")+"_"+Clean(model.Name)+"__"+Clean(info.name);
+            using(var o=new StreamWriter(Path.Combine(outDir,stem+".obj")))
+            {
+                o.WriteLine("# "+model.Name+" / "+info.name+" bones: "+string.Join(",",info.boneBindings));
+                foreach(var v in info.vertices) o.WriteLine(string.Format(inv,"v {0} {1} {2}",v.position[0],v.position[1],v.position[2]));
+                foreach(var v in info.vertices) o.WriteLine(v.uv==null?"vt 0 0":string.Format(inv,"vt {0} {1}",v.uv[0],1-v.uv[1]));
+                foreach(var v in info.vertices) o.WriteLine(v.normal==null?"vn 0 0 1":string.Format(inv,"vn {0} {1} {2}",v.normal[0],v.normal[1],v.normal[2]));
+                for(int g=0;g<groupCount;g++)
+                {
+                    int matIndex=*(int*)(groups+g*12), first=*(int*)(groups+g*12+4), count=*(int*)(groups+g*12+8);
+                    o.WriteLine("usemtl m"+matIndex);
+                    for(int t=first;t<first+count;t++)
+                    {
+                        int a=idx[t*3]+1,b=idx[t*3+1]+1,c=idx[t*3+2]+1;
+                        o.WriteLine("f "+a+"/"+a+"/"+a+" "+b+"/"+b+"/"+b+" "+c+"/"+c+"/"+c);
+                    }
+                }
+            }
+            json.Append("  {\"obj\": \""+stem+".obj\", \"model\": \""+J(model.Name)+"\", \"mesh\": \""+J(info.name)+"\", \"materials\": [");
+            for(int m=0;m<mesh.MaterialBindings.Count;m++)
+            {
+                var mat=mesh.MaterialBindings[m];
+                string diffuse=Texture(mat,"BuildingTextures","Diffuse")??Texture(mat,"LandmarkShaderTextures","BaseTextureMap")??Texture(mat,"UnitShaderTextures","BaseTextureMap");
+                string sref=Texture(mat,"BuildingTextures","BuildingSREF")??Texture(mat,"UnitShaderTextures","SREFMap")??Texture(mat,"LandmarkShaderTextures","SpecTextureMap");
+                json.Append((m>0?", ":"")+"{\"name\": \""+J(mat.Name)+"\", \"shader\": \""+J(mat.ShaderSet)+"\", \"diffuse\": \""+J(diffuse)+"\", \"sref\": \""+J(sref)+"\"}");
+            }
+            json.Append("]},\n");
+            Console.WriteLine("EXPORTED "+stem+" verts="+info.vertices.Count+" groups="+groupCount);
+        }
+        if(json.Length>2) json.Length-=2;
+        json.Append("\n]\n");
+        File.WriteAllText(Path.Combine(outDir,"materials.json"),json.ToString());
     }
 }
