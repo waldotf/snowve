@@ -1,5 +1,5 @@
 g_PatchNotes = {
- ID = "8.5.3-B4.4", ModVersion = "Malros Mod 8.5.3-B4.4",
+ ID = "8.5.3-B4.5", ModVersion = "Malros Mod 8.5.3-B4.5",
  Subtitle = "Expansion rework, religion and building balance, new wonder models, lobby patch check and turn timer speed",
  Sections = {
   { Header = "Policies", Entries = {
