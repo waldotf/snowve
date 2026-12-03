@@ -15916,6 +15916,20 @@ Fruitstrike
 			<InstanceCostModifier>0</InstanceCostModifier>
 			<DefaultUnit>UNIT_GUIDED_MISSILE</DefaultUnit>
 		</Row>
+		<!-- California starts with a Pioneer: Civilization_FreeUnits names this class, whose default unit is the
+		     Pioneer. The Pioneer's own Class stays UNITCLASS_SETTLER, where California's unit is the Settler, so
+		     California cannot train one (CvPlayer::canTrain checks the unit's own class). No unit has this class and
+		     no Civilization_UnitClassOverrides row names it, so no screen lists the Pioneer as a California unit. -->
+		<Row>
+			<ID>126</ID>
+			<Type>UNITCLASS_CALI_PIONEER</Type>
+			<Description>TXT_KEY_UNIT_PIONEER</Description>
+			<MaxGlobalInstances>-1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<InstanceCostModifier>0</InstanceCostModifier>
+			<DefaultUnit>UNIT_PIONEER</DefaultUnit>
+		</Row>
 	</UnitClasses>
 
 	<Table name="UnitCombatInfos">

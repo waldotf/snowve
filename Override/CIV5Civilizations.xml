@@ -18282,7 +18282,7 @@
 		</Row>
 		<Row> 
 			<CivilizationType>CIVILIZATION_CALI</CivilizationType> 
-			<UnitClassType>UNITCLASS_SETTLER</UnitClassType> 
+			<UnitClassType>UNITCLASS_CALI_PIONEER</UnitClassType> 
 			<UnitAIType>UNITAI_SETTLE</UnitAIType> 
 			<Count>1</Count> 
 		</Row>

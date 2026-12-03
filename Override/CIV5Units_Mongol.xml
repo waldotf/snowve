@@ -1523,7 +1523,7 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_DESC">			
-		<Text>Each time the Capital grows, gain [ICON_GOLDEN_AGE] Golden Age points equal to the square of its population (100 when it grows to 10). The Capital receives an additional 10% [ICON_FOOD] Food carryover during Golden Ages. +2 [ICON_PRODUCTION] Production from Breweries, Censer Makers, Mints, Grocers, Textile Mills and Gemcutters.</Text>
+		<Text>Each time the Capital grows, gain [ICON_GOLDEN_AGE] Golden Age points equal to the square of its population (100 when it grows to 10). The Capital receives an additional 10% [ICON_FOOD] Food carryover during Golden Ages. +2 [ICON_PRODUCTION] Production from Breweries, Censer Makers, Mints, Grocers, Textile Mills and Gemcutters. Starts the game with a Pioneer instead of a Settler.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_SHORT_DESC">			
 		<Text>Gold Rush</Text>
