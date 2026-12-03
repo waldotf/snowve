@@ -4,7 +4,7 @@ import json
 import math
 import struct
 from PIL import Image
-from materials import KEYS
+from materials import tile_index
 
 ROOT=Path(__file__).resolve().parent
 
@@ -25,7 +25,7 @@ def validate(folder,stem=None):
         elif fields[0]=='f':
             assert len(fields)==4
             vi=[]
-            tile=KEYS.index(material)
+            tile=tile_index(material)
             for ref in fields[1:]:
                 a,b=map(int,ref.split('/'))
                 assert 1<=a<=len(vertices) and 1<=b<=len(uvs)
@@ -81,9 +81,11 @@ if __name__=='__main__':
             name=entry['completed_model']; folder=ROOT/'assets'/name
             assert entry['name']==name+'_hb' and entry['state']=='UnderConstruction'
             assert (folder/'construction-preview.png').exists()
-            def terrain_vertices(stem):
-                vs=[line for line in (folder/(stem+'.obj')).read_text().splitlines() if line.startswith('v ')]
-                # Initial primitive is the common terrain: a box for Huey, rock elsewhere.
-                return vs[:8 if name=='huey_teocalli' else 40]
-            assert terrain_vertices(name)==terrain_vertices(name+'_hb'),name+' terrain origin mismatch'
-        print('All five construction states present; terrain vertices match completed sources')
+            shared_vertices={'huey_teocalli':8,'tintagel_castle':142,'via_appia':8}
+            if name in shared_vertices:
+                def foundation_vertices(stem):
+                    lines=(folder/(stem+'.obj')).read_text().splitlines()
+                    vertices=[line for line in lines if line.startswith('v ')]
+                    return vertices[:shared_vertices[name]]
+                assert foundation_vertices(name)==foundation_vertices(name+'_hb'),name+' foundation mismatch'
+        print('All five construction states present; shared foundations match completed sources')

@@ -1,11 +1,11 @@
 [
   {
     "name": "nine_garrisons",
-    "vertices": 3308,
-    "triangles": 5272,
+    "vertices": 3856,
+    "triangles": 6100,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 3,
+    "material_revision": 6,
     "texture_size": [
       1024,
       512
@@ -19,11 +19,11 @@
   },
   {
     "name": "althing",
-    "vertices": 1602,
-    "triangles": 3008,
+    "vertices": 2108,
+    "triangles": 3864,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 3,
+    "material_revision": 6,
     "texture_size": [
       1024,
       512
@@ -37,11 +37,11 @@
   },
   {
     "name": "huey_teocalli",
-    "vertices": 1184,
-    "triangles": 1824,
+    "vertices": 1482,
+    "triangles": 2288,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 3,
+    "material_revision": 6,
     "texture_size": [
       1024,
       512
@@ -55,11 +55,11 @@
   },
   {
     "name": "tintagel_castle",
-    "vertices": 2240,
-    "triangles": 3872,
+    "vertices": 2246,
+    "triangles": 3772,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 3,
+    "material_revision": 6,
     "texture_size": [
       1024,
       512
@@ -73,11 +73,11 @@
   },
   {
     "name": "via_appia",
-    "vertices": 3534,
-    "triangles": 6348,
+    "vertices": 3790,
+    "triangles": 6736,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 3,
+    "material_revision": 6,
     "texture_size": [
       1024,
       512

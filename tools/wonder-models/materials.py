@@ -7,15 +7,22 @@ import math
 import random
 from PIL import Image, ImageDraw, ImageFilter
 
-KEYS=['stone','dark','roof','red','grass','earth','white','water']
-BASE=[(151,143,122),(75,81,77),(80,94,98),(151,68,48),
-      (100,112,68),(115,98,74),(199,188,158),(58,109,126)]
+KEYS=['stone','dark','roof','red','grass','earth','white','blue']
+BASE=[(156,147,128),(77,78,78),(93,92,87),(160,67,48),
+      (100,117,78),(126,94,69),(221,209,181),(68,116,122)]
 TILE=256
 GUTTER=8
 
 
+def tile_index(material):
+    return KEYS.index('white' if material=='cloth' else material)
+
+
 def atlas_uv(material,u,v):
-    i=KEYS.index(material)
+    i=tile_index(material)
+    if material=='cloth':
+        # Sample the pale interior of one block for an unbleached cloth canopy.
+        u,v=(78+15*u-GUTTER)/(TILE-2*GUTTER),1-(31+9*v-GUTTER)/(TILE-2*GUTTER)
     return ((i%4*TILE+GUTTER+u*(TILE-2*GUTTER))/1024,
             1-(i//4*TILE+GUTTER+(1-v)*(TILE-2*GUTTER))/512)
 
@@ -37,6 +44,7 @@ def make_textures():
                 grain=rng.gauss(0,3)
                 tone=(cp[x,y]-128)*.28+grain
                 relief=128+grain
+                color=BASE[index]
                 if key in ('stone','white','red'):
                     course=22 if key!='red' else 15
                     row=y//course
@@ -44,7 +52,11 @@ def make_textures():
                     if joint:
                         tone-=30; relief-=36
                     else:
-                        tone+=((x+(row%2)*24)//48*7+row*13)%13-6
+                        block=(x+(row%2)*24)//48
+                        tone+=(block*7+row*13)%13-6
+                        if key!='red':
+                            warmth=(block*11+row*7)%7-3
+                            color=(color[0]+warmth*2,color[1]+warmth,color[2]-warmth*2)
                     # Subtle lower-edge weathering and lichen.
                     tone-=max(0,y-155)*.06
                 elif key=='roof':
@@ -60,12 +72,12 @@ def make_textures():
                 elif key=='grass':
                     tone+=(cp[x,y]-128)*.22
                     relief+=rng.randrange(-8,9)
+                    green=(cp[x,y]-128)*.07
+                    color=(color[0]-green,color[1]+green,color[2])
                 elif key=='earth':
                     if rng.random()<.04:
                         tone+=18; relief+=12
-                else:
-                    tone+=math.sin(y*.3+math.sin(x*.06))*6
-                dp[x,y]=tuple(max(0,min(255,int(c+tone))) for c in BASE[index])
+                dp[x,y]=tuple(max(0,min(255,int(c+tone))) for c in color)
                 hp[x,y]=max(0,min(255,int(relief)))
         if key in ('stone','dark','white'):
             td,hd=ImageDraw.Draw(tile),ImageDraw.Draw(height)
@@ -86,7 +98,7 @@ def make_textures():
             tex.paste(tex.crop((0,247,256,248)).resize((256,8)),(0,248))
         offset=(index%4*TILE,index//4*TILE)
         diffuse.paste(tile,offset); heights.paste(height,offset)
-        s=18 if key in ('grass','earth') else 38 if key!='water' else 110
+        s=18 if key in ('grass','earth') else 38
         specular.paste(Image.new('RGB',tile.size,(s,s,s)),offset)
     normal=Image.new('RGB',diffuse.size,(128,128,255)); np=normal.load(); hp=heights.load()
     for y in range(512):

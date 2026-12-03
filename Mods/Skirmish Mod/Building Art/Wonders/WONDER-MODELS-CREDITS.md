@@ -19,4 +19,4 @@ The tool and its dependencies are not shipped with the modpack.
 unchanged copy of the expansion's file with this mod's five wonder entries added
 (the only way this modpack can register new wonder art).
 
-Checked in game: Althing and Via Appia.
+Checked in game (previous model version, 2026-12-02): Althing and Via Appia.

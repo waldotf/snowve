@@ -7,7 +7,7 @@ import json
 import math
 import random
 from PIL import Image
-from build_models import Model, ROOT, OUT, preview
+from build_models import Model, ROOT, OUT, appian_roadbed, preview, tintagel_rock
 
 
 def beam(m,a,b,r=.035,mat='earth'):
@@ -49,7 +49,6 @@ def supplies(m,x,y,z=0,seed=1):
 
 def nine_hb():
     m=Model('nine_garrisons_hb')
-    m.rock(0,0,-.18,7.4,4.8,.18,29,'earth')
     for row in range(3):
         for col in range(3):
             x,y=(col-1)*3.8+(row%2)*.2,(row-1)*2.5
@@ -57,7 +56,8 @@ def nine_hb():
             for a,b in [((-1.45,-.85),(1.45,-.85)),((-1.45,.85),(1.45,.85)),
                         ((-1.45,-.85),(-1.45,.85)),((1.45,-.85),(1.45,.85))]:
                 m.wall((x+a[0],y+a[1]),(x+b[0],y+b[1]),0,h)
-            m.box(x,y,0,1.1,.95,.55 if row==1 else .25,'white')
+            m.box(x,y,0,1.42,1.24,.15,'stone')
+            m.box(x,y,.15,1.1,.95,.4 if row==1 else .15,'white')
             if row==1:
                 scaffold(m,x,y+.65,0,1.5,1.35)
             for sx in (-1.45,1.45):
@@ -68,7 +68,6 @@ def nine_hb():
 
 def althing_hb():
     m=Model('althing_hb')
-    m.rock(0,0,-.22,6,4.8,.22,41,'grass')
     # The natural escarpment already exists before the assembly site is prepared.
     for i in range(11):
         m.rock(-2.2+.2*math.sin(i),-3.5+i*.66,-.04,.6,.6,
@@ -78,7 +77,7 @@ def althing_hb():
         a=-1.25+i*2.5/8
         m.rock(math.cos(a)*2.3-.9,math.sin(a)*2.3,-.02,.22,.16,.17,900+i,'stone')
     for x,y in [(-3,-2.5),(-2.8,3),(1,3.1)]:
-        m.box(x,y,0,1.4,.9,.12,'earth')
+        m.box(x,y,0,1.55,1.05,.14,'stone')
         for dy in (-.45,.45):
             beam(m,(x-.7,y+dy,.12),(x,y+dy,.8))
             beam(m,(x+.7,y+dy,.12),(x,y+dy,.8))
@@ -91,7 +90,9 @@ def huey_hb():
     m=Model('huey_teocalli_hb')
     m.box(0,0,-.08,8,7.6,.08,'stone')
     for i in range(3):
-        m.taper(0,0,i*.6,6.8-i*.8,5.8-i*.7,.6,.88,'white')
+        width, depth = 6.8-i*.8, 5.8-i*.7
+        m.taper(0,0,i*.6,width,depth,.53,.88,'white')
+        m.box(0,0,i*.6+.53,width*.9,depth*.9,.07,'stone')
     m.box(0,0,1.8,3,2,.2,'white')
     for x in (-.85,.85):
         for i in range(15):
@@ -109,14 +110,17 @@ def huey_hb():
 
 def tintagel_hb():
     m=Model('tintagel_castle_hb')
-    m.rock(0,0,-1.7,5.2,4.3,1.85,82)
-    m.rock(0,0,.05,4,3.1,.13,82,'grass')
-    for i in range(8):
-        a=i*math.tau/8
-        m.rock(4*math.cos(a),3.2*math.sin(a),-1.5,.8,.6,.7,500+i)
+    tintagel_rock(m)
     points=[(-3,-2),(2.5,-2),(3,0),(1.8,2.1),(-2.4,2.1),(-3,-2)]
     for i,(a,b) in enumerate(zip(points,points[1:])):
+        if i == 3:
+            m.wall(a,(.64,2.1),.2,.25)
+            m.wall((-.64,2.1),b,.2,.25)
+            continue
         m.wall(a,b,.2,.25 if i%2 else .45)
+    for x in (-.525,.525):
+        m.box(x,2.1,.2,.294,.444,.14,'stone')
+        m.box(x,2.1,.34,.21,.37,.22,'stone')
     for a,b in [((-1.6,-.2),(-1.6,1.2)),((-1.6,1.2),(.6,1.2)),
                 ((.6,1.2),(.6,-.2)),((.6,-.2),(-1.6,-.2))]:
         m.wall(a,b,.2,.32)
@@ -127,14 +131,15 @@ def tintagel_hb():
 
 def appian_hb():
     m=Model('via_appia_hb')
-    m.rock(0,0,-.14,4.2,7.5,.14,99,'grass')
-    m.box(0,0,0,2.5,11.4,.025,'earth')
+    appian_roadbed(m)
     for row in range(12):
         for col in range(5):
             m.rock((col-2)*.48+(.12 if row%2 else 0),(row-12.5)*.43,
                    .025,.29,.25,.05,row*5+col,'dark',n=6)
     for x in (-1.4,1.4):
         m.box(x,-3,0,.16,5.7,.16,'white')
+        m.box(x,1.9,.08,.35,.82,.14,'stone')
+        m.box(x,1.9,.22,.25,.68,.68,'white')
     for x,y in [(-2.5,-3.5),(2.5,0),(-2.5,3)]:
         m.box(x,y,0,1.3,1.35,.25,'white')
         m.round(x,y,.25,.58,.4,'stone',n=20)
@@ -152,7 +157,7 @@ if __name__=='__main__':
     sheet=Image.new('RGB',(2100,1100),(24,31,39))
     for i,m in enumerate(models):
         folder=OUT/m.name.removesuffix('_hb')
-        entry=m.export(folder)
+        entry=m.export(folder,write_materials=False)
         entry.update({'state':'UnderConstruction','completed_model':m.name.removesuffix('_hb'),
                       'origin_matches_completed':True,'stage_type':'static_half_built'})
         manifest.append(entry)

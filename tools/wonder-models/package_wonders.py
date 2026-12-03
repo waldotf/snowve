@@ -24,6 +24,7 @@ MODELS={
     'tintagel_castle':'BUILDING_TINTAGEL',
     'via_appia':'BUILDING_APPIAN',
 }
+ART_SCALE=0.06
 DEFINES=DEST/'Civ5ArtDefines_Expansion2_Wonders.xml'
 BEGIN=b'\t<!-- SKIRM CUSTOM WONDERS BEGIN: added by tools/wonder-models/package_wonders.py -->\r\n'
 END=b'\t<!-- SKIRM CUSTOM WONDERS END -->'
@@ -94,14 +95,12 @@ def main(converted=None,bnw_defines=None):
         tag='SKIRM_WONDER_'+name.upper()
         ET.SubElement(entry,'Type').text=tag
         state=ET.SubElement(entry,'WonderArtState',state='Any')
-        # BR2 authoring scale 24; 0.05 matches the retained Hagia Sophia template.
-        # This is an initial scale requiring visual verification in the game.
-        ET.SubElement(state,'fScale').text='0.05'
+        ET.SubElement(state,'fScale').text=str(ART_SCALE)
         ET.SubElement(state,'Granny').text=stem+'.fxsxml'
         manifest.append({'building':building,'art_define':tag,'file':stem+'.gr2',
             'sha256':hashlib.sha256((DEST/(stem+'.gr2')).read_bytes()).hexdigest(),
             'states':{'UnderConstruction':'HBHagia_Sophia','Constructed':'Hagia_Sophia','TreeCut':'TreeCut'},
-            'source_to_gr2_scale':24,'art_scale':.05,'in_game_visual_test':'pending'})
+            'source_to_gr2_scale':24,'art_scale':ART_SCALE,'in_game_visual_test':'pending'})
     register_art(art,bnw_defines)
     # Byte edits keep the large combined game database file's formatting intact.
     db=REPO/'Override/CIV5Units.xml';data=db.read_bytes()

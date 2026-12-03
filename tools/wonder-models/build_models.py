@@ -9,15 +9,12 @@ import json
 import math
 import random
 from PIL import Image, ImageDraw, ImageFont
-from materials import make_textures, atlas_uv
+from materials import KEYS, make_textures, atlas_uv
 from export_glb import export_glb
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'assets'
-COLORS = {'stone': (146, 135, 112), 'dark': (71, 75, 76),
-          'roof': (79, 101, 113), 'red': (153, 57, 44),
-          'grass': (102, 120, 73), 'earth': (109, 88, 63),
-          'white': (206, 197, 164), 'water': (52, 115, 140)}
+MATERIALS = (*KEYS,'cloth')
 TEXTURES = make_textures()
 
 
@@ -54,10 +51,10 @@ class Model:
                    for a,b in ((-1,-1),(1,-1),(1,1),(-1,1))],
                   [(3,2,1,0),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,6,7)],mat)
 
-    def roof(self,x,y,z,w,d,h):
+    def roof(self,x,y,z,w,d,h,material):
         self.mesh([(x-w/2,y-d/2,z),(x+w/2,y-d/2,z),(x+w/2,y+d/2,z),
                    (x-w/2,y+d/2,z),(x,y-d/2,z+h),(x,y+d/2,z+h)],
-                  [(3,2,1,0),(0,1,4),(1,2,5,4),(2,3,5),(3,0,4,5)],'roof')
+                  [(3,2,1,0),(0,1,4),(1,2,5,4),(2,3,5),(3,0,4,5)],material)
 
     def round(self,x,y,z,r,h,mat='stone',top=None,n=16):
         top=r if top is None else top
@@ -107,6 +104,22 @@ class Model:
             self.wall((a[0]+i*dx,a[1]+i*dy),
                       (a[0]+(i+1)*dx,a[1]+(i+1)*dy),z,h)
 
+    def arch(self, x, y, z, radius, spring, thickness, depth, material='white'):
+        """Build a masonry opening facing along the Y axis."""
+        for side in (-1, 1):
+            pier_x = x + side * (radius + thickness / 2)
+            self.box(pier_x, y, z, thickness, depth, spring, material)
+            self.box(pier_x, y, z, thickness * 1.4, depth * 1.2, .14, 'stone')
+        for i in range(9):
+            angles = (math.pi * i / 9, math.pi * (i + 1) / 9)
+            profile = [(radius, angles[0]), (radius + thickness, angles[0]),
+                       (radius + thickness, angles[1]), (radius, angles[1])]
+            vertices = [(x + r * math.cos(a), y + dy, z + spring + r * math.sin(a))
+                        for dy in (-depth / 2, depth / 2) for r, a in profile]
+            self.mesh(vertices, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1),
+                                 (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)],
+                      'stone' if i == 4 else material)
+
     def wall(self,a,b,z,height,mat='stone',crenels=False):
         dx,dy=b[0]-a[0],b[1]-a[1]
         length=math.hypot(dx,dy)
@@ -122,7 +135,7 @@ class Model:
             self.vertices[i]=((a[0]+b[0])/2+x*math.cos(angle)-y*math.sin(angle),
                               (a[1]+b[1])/2+x*math.sin(angle)+y*math.cos(angle),vz)
 
-    def export(self, folder=None):
+    def export(self, folder=None, write_materials=True):
         folder=OUT/self.name if folder is None else folder
         folder.mkdir(parents=True,exist_ok=True)
         lines=['# Original procedural wonder source. Z up.','mtllib materials.mtl']
@@ -133,22 +146,22 @@ class Model:
         for i,(face,mat) in enumerate(self.faces):
             lines += [f'usemtl {mat}','f '+' '.join(f'{v+1}/{i*3+j+1}' for j,v in enumerate(face))]
         (folder/(self.name+'.obj')).write_text('\n'.join(lines)+'\n')
-        (folder/'materials.mtl').write_text('\n'.join(
-            f'newmtl {k}\nKd 1 1 1\nKa 0.2 0.2 0.2\nKs 0.12 0.12 0.12\nNs 12\nmap_Kd diffuse.png\nmap_Bump -bm 0.2 height.png\nmap_Ks specular.png\n'
-            for k in COLORS))
-        for name,texture in TEXTURES.items():
-            texture.save(folder/(name+'.png'))
-            texture.convert('RGB').save(folder/(name+'.dds'))
+        if write_materials:
+            (folder/'materials.mtl').write_text('\n'.join(
+                f'newmtl {k}\nKd 1 1 1\nKa 0.2 0.2 0.2\nKs 0.12 0.12 0.12\nNs 12\nmap_Kd diffuse.png\nmap_Bump -bm 0.2 height.png\nmap_Ks specular.png\n'
+                for k in MATERIALS))
+            for name,texture in TEXTURES.items():
+                texture.save(folder/(name+'.png'))
+                texture.convert('RGB').save(folder/(name+'.dds'))
         export_glb(self,folder/(self.name+'.glb'),TEXTURES['diffuse'])
         return {'name':self.name,'vertices':len(self.vertices),'triangles':len(self.faces),
                 'status':'authoring_source','up_axis':'Z',
-                'material_revision':3,'texture_size':[1024,512],
+                'material_revision':6,'texture_size':[1024,512],
                 'maps':list(TEXTURES)}
 
 
 def nine():
     m=Model('nine_garrisons')
-    m.rock(0,0,-.18,7.4,4.8,.18,29,'earth')
     # Nine distinct linked compounds rather than one generic tower.
     for row in range(3):
         for col in range(3):
@@ -157,42 +170,75 @@ def nine():
                         ((-1.45,-.85),(-1.45,.85)),((1.45,-.85),(1.45,.85))]:
                 m.wall((x+a[0],y+a[1]),(x+b[0],y+b[1]),0,.65,crenels=True)
             height=1.15 if row!=1 or col!=1 else 1.65
+            m.box(x,y,0,1.42,1.24,.15,'stone')
             m.box(x,y,0,1.1,.95,height,'white')
-            for dx in (-.45,.45):
-                m.round(x+dx,y-.48,0,.045,height,'red',n=8)
+            for dx in (-.46,.46):
+                m.round(x+dx,y+.49,.12,.075,height-.12,'red',n=8)
+            m.box(x,y,height-.14,1.28,1.13,.14,'earth')
             m.box(x,y-.482,.15,.31,.025,.72,'dark')
+            m.box(x,y+.48,.15,.36,.025,.65,'dark')
             m.pagoda(x,y,height,1.85,1.55,.65)
             if height>1.5:
-                m.pagoda(x,y,height-.65,1.7,1.45,.45)
+                m.pagoda(x,y,height-.73,1.96,1.62,.45)
+                m.box(x,y,height+.58,.73,.6,.48,'red')
+                m.pagoda(x,y,height+1.06,1.13,.91,.47)
+                m.taper(x,y,height+1.53,.17,.17,.25,.25,'white')
+                for side in (-1,1):
+                    pole = x + side * .72
+                    m.round(pole,y+.65,0,.045,2.24,'earth',n=8)
+                    m.round(pole,y+.65,2.24,.085,.10,'white',top=.045,n=8)
+                    m.box(pole,y+.65,1.94,.37,.075,.055,'earth')
+                    m.taper(pole,y+.68,1.42,.24,.055,.52,1.38,'red')
+                    m.box(pole,y+.72,1.67,.17,.025,.055,'white')
             for sx in (-1.45,1.45):
                 m.box(x+sx,y+.85,0,.48,.48,1.1)
+                m.box(x+sx,y+.85,.91,.57,.57,.19,'stone')
                 m.pagoda(x+sx,y+.85,1.1,.85,.85,.32)
             # Gate opening and a tiled canopy on the viewer-facing wall.
             m.box(x,y+.98,.05,.48,.025,.55,'dark')
             m.pagoda(x,y+.9,.72,.95,.7,.3)
+            m.box(x,y+1.23,.005,.54,.42,.045,'stone')
     return m
 
 
 def althing():
     m=Model('althing')
-    m.rock(0,0,-.22,6,4.8,.22,41,'grass')
     for i in range(11):
         m.rock(-2.2+.2*math.sin(i),-3.5+i*.66,-.04,.6,.6,
                1.05+.45*math.sin(i*.65)**2,120+i)
     m.rock(-.9,0,0,1,.8,.25,18)
     m.rock(-1.3,.25,.2,.48,.45,.6,19)
     for row in range(2):
-        for i in range(12):
-            a=-1.25+i*2.5/8
+        for i in range(11):
+            a=-1.28+i*2.56/10
             r=2.3+row*.85
             x,y=math.cos(a)*r-.9,math.sin(a)*r
             m.rock(x,y,-.02,.22,.16,.17,900+row*12+i,'stone')
     for x,y in [(-3,-2.5),(-2.8,3),(1,3.1)]:
-        m.box(x,y,0,1.4,.9,.32,'earth')
-        m.roof(x,y,.32,1.65,1.15,.48)
+        m.box(x,y,0,1.55,1.05,.14,'stone')
+        m.box(x,y,.14,1.4,.9,.28,'grass')
+        m.roof(x,y,.42,1.65,1.15,.63,'cloth')
         m.box(x,y+.46,.02,.35,.025,.3,'dark')
+        for dx in (-.53,.53):
+            m.box(x+dx,y+.46,.14,.08,.08,.27,'white')
+    for i in range(8):
+        x = -.6 + i * .29
+        m.rock(x,0,0,.2,.17,.05,611+i,'stone',n=6)
+    for i, (x, y, h) in enumerate(((1.55,-1.05,.82),(1.85,.88,.97),(.8,2.25,.72))):
+        m.rock(x,y,0,.22,.17,h,321+i,'stone',n=7)
+        m.box(x,y+.13,h*.35,.055,.025,h*.28,'earth')
+    m.rock(-1.18,-.21,.17,.51,.43,.33,918,'stone',n=8)
+    m.rock(-1.41,-.22,.44,.19,.16,.51,919,'white',n=8)
+    m.round(.64,0,0,.44,.11,'dark',n=12)
+    for i in range(10):
+        angle = i * math.tau / 10
+        m.rock(.64+.36*math.cos(angle),.36*math.sin(angle),.02,.105,.1,.15,
+               840+i,'stone',n=6)
+    for x,y,h in ((.53,.03,.35),(.68,-.06,.53),(.76,.11,.29)):
+        m.taper(x,y,.10,.18,.17,h,.11,'red')
+        m.taper(x,y,.12,.095,.09,h*.55,.16,'white')
     m.box(-.7,.65,.35,.07,.07,1.9,'earth')
-    m.box(-.4,.65,1.7,.6,.04,.38,'red')
+    m.box(-.4,.65,1.7,.6,.04,.38,'cloth')
     return m
 
 
@@ -200,10 +246,13 @@ def huey():
     m=Model('huey_teocalli')
     m.box(0,0,-.08,8,7.6,.08,'stone')
     for i in range(5):
-        m.taper(0,0,i*.6,6.8-i*.8,5.8-i*.7,.6,.88,'white')
-    for x,mat in [(-.85,'red'),(.85,'roof')]:
-        m.box(x,.35,3,1.35,1.65,1.3,mat)
-        m.box(x,-.49,3.1,.55,.04,.9,'dark')
+        width, depth = 6.8-i*.8, 5.8-i*.7
+        m.taper(0,0,i*.6,width,depth,.53,.88,'white')
+        m.box(0,0,i*.6+.53,width*.9,depth*.9,.07,'stone')
+    for x,mat in [(-.85,'red'),(.85,'blue')]:
+        m.box(x,.35,3,1.35,1.65,1.3,'white')
+        m.box(x,.35,3.23,1.38,1.68,.78,mat)
+        m.box(x,1.19,3.1,.55,.04,.81,'dark')
         m.box(x,.35,4.3,1.6,1.85,.22,'white')
         m.box(x,.35,4.52,.3,1.8,.45,mat)
         for dx in (-.53,.53):
@@ -211,6 +260,10 @@ def huey():
         # Repeated colored cornice panels break up the broad shrine walls.
         for k in range(6):
             m.box(x-.55+k*.22,1.185,4,.12,.025,.16,'white')
+        for dx in (-.55,.55):
+            m.box(x+dx,.35,4.52,.23,1.74,.19,mat)
+            m.box(x+dx,1.19,3.55,.13,.09,.46,'white')
+        m.box(x,.35,4.96,.29,1.52,.13,'white')
     # Staircases face the preview camera and reach the summit continuously.
     for x in (-.85,.85):
         for i in range(26):
@@ -218,20 +271,57 @@ def huey():
         for dx in (-.56,.56):
             for i in range(13):
                 m.box(x+dx,3.65-i*.224,0,.13,.23,(i+1)*3/13+.12,'stone')
-        m.rock(x,3.85,0,.22,.35,.28,44+int(x*10),'stone')
+        m.taper(x,3.85,0,.49,.59,.22,.88,'stone')
+        m.rock(x,3.85,.22,.22,.29,.29,44+int(x*10),'white',n=8)
+        m.taper(x,4.10,.23,.36,.33,.15,.79,'stone')
+        m.box(x,4.265,.28,.25,.027,.063,'dark')
+        for side in (-1,1):
+            m.round(x+side*.135,4.02,.39,.066,.081,'stone',n=8)
+            m.round(x+side*.135,4.02,.47,.035,.025,'dark',n=8)
+        m.box(x,4.22,.24,.22,.038,.045,'white')
     return m
+
+
+def tintagel_rock(m):
+    m.rock(-.12,-.16,-1.12,4.45,3.46,1.3,82)
+    rim = [(-3.29,-2.16),(2.64,-2.18),(3.22,.04),(1.96,2.25),
+           (.55,2.26),(.49,1.92),(-.49,1.92),(-.55,2.24),(-2.61,2.25)]
+    count = len(rim)
+    vertices = [(x,y,z) for z in (-.12,.2) for x,y in rim]
+    faces = [(i,(i+1)%count,(i+1)%count+count,i+count) for i in range(count)]
+    # Split the top at the gate recess so there is open space below the bridge.
+    for face in ((0,1,2,5,6),(2,3,4,5),(0,6,7,8)):
+        faces.append(tuple(i+count for i in face))
+        faces.append(tuple(reversed(face)))
+    m.mesh(vertices,faces,'stone')
+    for x,y,z in [(3.3,.8,-.94),(3.1,.7,-.66),(2.9,.6,-.38)]:
+        m.rock(x,y,z,.57,.45,.53,int((z+2)*100),'dark',n=9)
 
 
 def tintagel():
     m=Model('tintagel_castle')
-    m.rock(0,0,-1.7,5.2,4.3,1.85,82)
-    m.rock(0,0,.05,4,3.1,.13,82,'grass')
-    for i in range(8):
-        a=i*math.tau/8
-        m.rock(4*math.cos(a),3.2*math.sin(a),-1.5,.8,.6,.7,500+i)
+    tintagel_rock(m)
     points=[(-3,-2),(2.5,-2),(3,0),(1.8,2.1),(-2.4,2.1),(-3,-2)]
     for i,(a,b) in enumerate(zip(points,points[1:])):
+        if i == 3:
+            m.ruin(a,(.64,2.1),.2,.9,103)
+            m.ruin((-.64,2.1),b,.2,.95,104)
+            continue
         m.ruin(a,b,.2,.7+(i%3)*.25,100+i)
+    m.arch(0,2.1,.2,.42,.58,.21,.37,'stone')
+    m.box(-2.51,-1.73,.19,.88,.85,1.48,'stone')
+    m.box(-2.51,-1.73,1.6,.99,.96,.16,'white')
+    for dx,dy in ((-.37,-.35),(.37,-.35),(-.37,.35)):
+        m.box(-2.51+dx,-1.73+dy,1.76,.22,.23,.22,'stone')
+    m.box(-2.51,-1.29,.87,.10,.045,.36,'dark')
+    # A short timber bridge makes the gate read as an entrance over the cliff.
+    for i in range(10):
+        m.box(0,2.22+i*.14,.215,.73,.132,.065,'earth')
+    for x in (-.38,.38):
+        m.box(x,2.85,.18,.09,1.47,.10,'dark')
+        for y in (2.35,2.87,3.39):
+            m.box(x,y,.26,.075,.075,.37,'earth')
+        m.box(x,2.87,.59,.078,1.17,.064,'earth')
     for x,y,h in [(-2.6,-1.8,1.3),(2.4,-1.7,.65),(-2,1.9,.8)]:
         m.ruin((x-.4,y-.4),(x-.4,y+.4),.2,h,700)
         m.ruin((x-.4,y+.4),(x+.4,y+.4),.2,h,701)
@@ -244,16 +334,33 @@ def tintagel():
     return m
 
 
+def appian_roadbed(m):
+    m.box(0,0,-.04,2.96,11.7,.065,'earth')
+
+
 def appian():
     m=Model('via_appia')
-    m.rock(0,0,-.14,4.2,7.5,.14,99,'grass')
+    appian_roadbed(m)
     rng=random.Random(124)
     for row in range(26):
         for col in range(5):
             m.rock((col-2)*.48+(.12 if row%2 else 0),(row-12.5)*.43,
-                   0,.29,.25,.05,row*5+col,'dark',n=6)
+                   .025,.29,.25,.05,row*5+col,'dark',n=6)
     for x in (-1.4,1.4):
         m.box(x,0,0,.16,11.7,.16,'white')
+    m.arch(0,1.9,.08,1.19,1.12,.25,.68)
+    m.box(0,1.9,2.61,3.07,.83,.15,'stone')
+    m.box(0,1.9,2.76,2.75,.65,.27,'white')
+    m.box(0,1.9,3.03,3.0,.76,.10,'white')
+    for x in (-1.34,1.34):
+        m.round(x,2.25,.21,.15,1.02,'white',n=10)
+        m.box(x,2.25,1.20,.32,.31,.14,'stone')
+    for i in range(7):
+        m.box((i-3)*.36,2.24,2.80,.24,.046,.16,'stone')
+    m.round(0,1.9,3.13,.32,.11,'stone',n=12)
+    m.taper(0,1.9,3.24,.41,.30,.41,.57,'dark')
+    for side in (-1,1):
+        m.taper(side*.21,1.9,3.30,.26,.24,.29,.56,'stone')
     for x,y in [(-2.5,-3.5),(2.5,0),(-2.5,3)]:
         m.box(x,y,0,1.3,1.35,.25,'white')
         m.round(x,y,.25,.58,1.1,'stone',n=20)
@@ -272,7 +379,7 @@ def appian():
     return m
 
 
-def preview(m,size=(700,550)):
+def preview(m,size=(700,550),pixels_per_unit=None):
     im=Image.new('RGB',size,(24,31,39)); draw=ImageDraw.Draw(im)
     def proj(v):
         x,y,z=v
@@ -280,7 +387,9 @@ def preview(m,size=(700,550)):
     points=[proj(v) for v in m.vertices]
     minx,maxx=min(v[0] for v in points),max(v[0] for v in points)
     miny,maxy=min(v[1] for v in points),max(v[1] for v in points)
-    scale=min((size[0]-70)/(maxx-minx),(size[1]-110)/(maxy-miny))
+    scale=(pixels_per_unit if pixels_per_unit is not None
+           else min((size[0]-70)/(maxx-minx),(size[1]-110)/(maxy-miny)))
+    top=65 if pixels_per_unit is None else (size[1]-(maxy-miny)*scale)/2
     pixels=im.load()
     depth=[[-float('inf')]*size[0] for _ in range(size[1])]
     texture=TEXTURES['diffuse']; tp=texture.load()
@@ -292,7 +401,7 @@ def preview(m,size=(700,550)):
         shade=.48+.52*max(0,(n[0]*.3+n[1]*.5+n[2]*.8)/norm)
         uv=m.uvs[fi]
         poly=[((points[i][0]-(minx+maxx)/2)*scale+size[0]/2,
-               (points[i][1]-miny)*scale+65) for i in face]
+               (points[i][1]-miny)*scale+top) for i in face]
         x0=max(0,int(min(p[0] for p in poly))); x1=min(size[0]-1,int(max(p[0] for p in poly))+1)
         y0=max(0,int(min(p[1] for p in poly))); y1=min(size[1]-1,int(max(p[1] for p in poly))+1)
         ax,ay=poly[0]; bx,by=poly[1]; cx,cy=poly[2]
@@ -315,9 +424,9 @@ def preview(m,size=(700,550)):
                     tx=min(1023,max(0,int(tu*1024)))
                     ty=min(511,max(0,int((1-tv)*512)))
                     pixels[xx,yy]=tuple(int(c*shade) for c in tp[tx,ty])
-    draw=ImageDraw.Draw(im)
-    draw.text((24,20),m.name.replace('_',' ').title(),fill=(235,231,213),font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',23))
-    draw.text((24,size[1]-26),f'{len(m.faces):,} triangles | textured source | not an in-game render',fill=(157,171,179))
+    if pixels_per_unit is None:
+        draw.text((24,20),m.name.replace('_',' ').title(),fill=(235,231,213),font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',23))
+        draw.text((24,size[1]-26),f'{len(m.faces):,} triangles | textured source | not an in-game render',fill=(157,171,179))
     return im
 
 

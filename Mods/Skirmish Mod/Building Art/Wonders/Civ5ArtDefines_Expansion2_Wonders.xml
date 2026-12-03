@@ -68,35 +68,35 @@
 	<WonderArtInfo>
 		<Type>SKIRM_WONDER_NINE_GARRISONS</Type>
 		<WonderArtState state="Any">
-			<fScale>0.05</fScale>
+			<fScale>0.06</fScale>
 			<Granny>Skirm_nine_garrisons.fxsxml</Granny>
 		</WonderArtState>
 	</WonderArtInfo>
 	<WonderArtInfo>
 		<Type>SKIRM_WONDER_ALTHING</Type>
 		<WonderArtState state="Any">
-			<fScale>0.05</fScale>
+			<fScale>0.06</fScale>
 			<Granny>Skirm_althing.fxsxml</Granny>
 		</WonderArtState>
 	</WonderArtInfo>
 	<WonderArtInfo>
 		<Type>SKIRM_WONDER_HUEY_TEOCALLI</Type>
 		<WonderArtState state="Any">
-			<fScale>0.05</fScale>
+			<fScale>0.06</fScale>
 			<Granny>Skirm_huey_teocalli.fxsxml</Granny>
 		</WonderArtState>
 	</WonderArtInfo>
 	<WonderArtInfo>
 		<Type>SKIRM_WONDER_TINTAGEL_CASTLE</Type>
 		<WonderArtState state="Any">
-			<fScale>0.05</fScale>
+			<fScale>0.06</fScale>
 			<Granny>Skirm_tintagel_castle.fxsxml</Granny>
 		</WonderArtState>
 	</WonderArtInfo>
 	<WonderArtInfo>
 		<Type>SKIRM_WONDER_VIA_APPIA</Type>
 		<WonderArtState state="Any">
-			<fScale>0.05</fScale>
+			<fScale>0.06</fScale>
 			<Granny>Skirm_via_appia.fxsxml</Granny>
 		</WonderArtState>
 	</WonderArtInfo>

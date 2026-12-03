@@ -13,6 +13,23 @@ profiles and irregular cliffs for Tintagel; rounded roadside monuments, mileston
 and irregular paving for Via Appia. Large rectangular terrain plinths have been
 replaced by thin irregular patches (Tintagel retains a cliff).
 
+The next geometry pass adds vermilion gatehouse trim to Nine Garrisons, a
+clearer assembly crescent and stone approach to Althing, stronger terrace
+bands and two colored summit shrines to Huey Teocalli, a ruined gate arch
+to Tintagel Castle, and a freestanding Roman arch to Via Appia. The
+half-built meshes include the matching foundations and unfinished piers.
+
+The open-ground draft removes the decorative terrain mesh from Nine Garrisons
+and Althing. Both stages of Via Appia share a narrow roadbed, and both stages of
+Tintagel share a smaller rock spur with a recess at the gate. Huey Teocalli
+retains its stone plinth. The packaged GR2s were rebuilt from these sources on
+2026-12-03 (test build W3); W1 and W2 still had the terrain meshes.
+
+Material pass 6 draws on Ming frontier brickwork and roof tiles for Nine
+Garrisons, turf-and-stone booths with woollen covers for Althing, and painted
+stucco for Huey Teocalli. The Templo Mayor's two shrines retain muted red and
+blue-green accents. Via Appia pairs dark paving with pale travertine-style stone.
+
 Material pass 3 adds an original 1024 x 512 atlas with eight material regions,
 polygon-continuous planar UV projection, brick joints, roof tiles, cracks and
 weathering. Diffuse, tangent-space normal (+Y), height and grayscale specular maps
@@ -115,8 +132,10 @@ Sophia visible geometry and unused material references are removed.
 The visible models use `BuildingShader`, a diffuse atlas and conservative SREF.
 The generic source normal/height maps are not incorrectly bound to shader slots
 that do not accept them. Both shipped DDSs have complete 11-level mip chains.
-BR2 scale is 24 and wonder art scale is 0.05, an initial placement scale requiring
-in-game visual review. No installed game files were modified.
+Material pass 4 uses warmer stone, terracotta red, stronger blue roof tiles,
+and greener grass. BR2 scale is 24 and the wonder art scale is 0.06 for both
+model states (`ART_SCALE` in `package_wonders.py`; 0.05 until W1). The larger
+placement scale still requires in-game visual review. No installed game files were modified.
 
 `native-verification.json` records successful independent reads of all five
 packaged files without the source GSD. Model/mesh counts, stage triangle counts,
