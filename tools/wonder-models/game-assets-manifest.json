@@ -3,7 +3,7 @@
     "building": "BUILDING_NINE_GARRISONS",
     "art_define": "SKIRM_WONDER_NINE_GARRISONS",
     "file": "Skirm_nine_garrisons.gr2",
-    "sha256": "5f2e652fb6f758786337aaaff7e2864d11a1329ba646e2cd6685120ed03542b8",
+    "sha256": "81317b6a036d3dd410ac3ead0838363a0cc84dfbf0964a99030adc62d47eaffe",
     "template": "Mausoleum of Halicarnassus (DLC_06)",
     "states": {
       "UnderConstruction": "HB_Halicarnassus",
@@ -20,7 +20,7 @@
     "building": "BUILDING_ALTHING",
     "art_define": "SKIRM_WONDER_ALTHING",
     "file": "Skirm_althing.gr2",
-    "sha256": "6513acc6539d901bc654b5697077f380bb39d4b3927046e28bd5769247752cf8",
+    "sha256": "73e282dc2c342e8aa30ab4c090a4ca253ea607db674f091a435c83cc1343d9f7",
     "template": "Mausoleum of Halicarnassus (DLC_06)",
     "states": {
       "UnderConstruction": "HB_Halicarnassus",
@@ -37,7 +37,7 @@
     "building": "BUILDING_LAKE_WONDER",
     "art_define": "SKIRM_WONDER_HUEY_TEOCALLI",
     "file": "Skirm_huey_teocalli.gr2",
-    "sha256": "54757dec018eb3dc6a8a00b6807deafbe684d8bf4162650f6fcbedddf0ff7ae3",
+    "sha256": "1b4a3e20c0873c245852cabcd030871abb47443d60ae7e4d3bde333dc3481224",
     "template": "Mausoleum of Halicarnassus (DLC_06)",
     "states": {
       "UnderConstruction": "HB_Halicarnassus",
@@ -54,7 +54,7 @@
     "building": "BUILDING_TINTAGEL",
     "art_define": "SKIRM_WONDER_TINTAGEL_CASTLE",
     "file": "Skirm_tintagel_castle.gr2",
-    "sha256": "71a27b713c72fbb70b79b7cf3983d01ee0cab38141db316eda5129b74b084c59",
+    "sha256": "b7b706bb28f38851d750c954b74a5e2be0bebd654205d62c7b10b64242451390",
     "template": "Mausoleum of Halicarnassus (DLC_06)",
     "states": {
       "UnderConstruction": "HB_Halicarnassus",
@@ -71,7 +71,7 @@
     "building": "BUILDING_APPIAN",
     "art_define": "SKIRM_WONDER_VIA_APPIA",
     "file": "Skirm_via_appia.gr2",
-    "sha256": "ea3773ce797de02571c4fde3b28946552aa0420d7e9f02b8802c991b2fa31871",
+    "sha256": "854ed675df60609813ef3238a03a05db963d085bce0cb0637c6ecf74b16264eb",
     "template": "Mausoleum of Halicarnassus (DLC_06)",
     "states": {
       "UnderConstruction": "HB_Halicarnassus",

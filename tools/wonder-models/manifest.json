@@ -1,14 +1,14 @@
 [
   {
     "name": "nine_garrisons",
-    "vertices": 3856,
-    "triangles": 6100,
+    "vertices": 4072,
+    "triangles": 6424,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 6,
+    "material_revision": 8,
     "texture_size": [
       1024,
-      512
+      1024
     ],
     "maps": [
       "diffuse",
@@ -19,14 +19,14 @@
   },
   {
     "name": "althing",
-    "vertices": 2108,
-    "triangles": 3864,
+    "vertices": 2200,
+    "triangles": 4000,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 6,
+    "material_revision": 8,
     "texture_size": [
       1024,
-      512
+      1024
     ],
     "maps": [
       "diffuse",
@@ -41,10 +41,10 @@
     "triangles": 2288,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 6,
+    "material_revision": 8,
     "texture_size": [
       1024,
-      512
+      1024
     ],
     "maps": [
       "diffuse",
@@ -59,10 +59,10 @@
     "triangles": 3772,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 6,
+    "material_revision": 8,
     "texture_size": [
       1024,
-      512
+      1024
     ],
     "maps": [
       "diffuse",
@@ -77,10 +77,10 @@
     "triangles": 6736,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 6,
+    "material_revision": 8,
     "texture_size": [
       1024,
-      512
+      1024
     ],
     "maps": [
       "diffuse",

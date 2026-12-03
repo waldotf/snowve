@@ -24,6 +24,7 @@ MODELS={
     'tintagel_castle':'BUILDING_TINTAGEL',
     'via_appia':'BUILDING_APPIAN',
 }
+from materials import ATLAS
 from export_br2 import ART_SCALE, BR2_SCALE
 GROUND_TEXTURES=('SkirmWonder_GroundSREF.dds','SkirmWonder_GroundHeight.dds')
 DEFINES=DEST/'Civ5ArtDefines_Expansion2_Wonders.xml'
@@ -79,7 +80,7 @@ def main(converted=None,bnw_defines=None):
         save_dds_mips(diffuse,DEST/'SkirmWonder_Diffuse.dds')
     # BuildingShader SREF is a conservative low-reflectance map, not the generic
     # source normal/height maps. Those remain authoring assets only.
-    save_dds_mips(Image.new('RGB',(1024,512),(16,16,16)),DEST/'SkirmWonder_SREF.dds')
+    save_dds_mips(Image.new('RGB',ATLAS,(16,16,16)),DEST/'SkirmWonder_SREF.dds')
     # The ground decals' LandmarkShader also samples a spec and a height map: flat and dull.
     save_dds_mips(Image.new('RGB',(16,16),(10,10,10)),DEST/GROUND_TEXTURES[0])
     save_dds_mips(Image.new('RGB',(16,16),(128,128,128)),DEST/GROUND_TEXTURES[1])

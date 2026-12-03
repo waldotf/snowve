@@ -7,11 +7,15 @@ import math
 import random
 from PIL import Image, ImageDraw, ImageFilter
 
-KEYS=['stone','dark','roof','red','grass','earth','white','blue']
+KEYS=['stone','dark','roof','red','grass','earth','white','blue','rock','paving','roof2']
 # Pass 7: warmer and brighter than pass 6, closer to Civ V's own wonder palette.
 BASE=[(178,164,136),(88,84,78),(102,98,92),(178,62,40),
-      (96,132,64),(140,98,62),(232,220,190),(52,128,140)]
+      (96,132,64),(140,98,62),(232,220,190),(52,128,140),
+      # Pass 8: warm grey-brown rock, lighter basalt paving, warmer roof tiles.
+      (132,120,104),(138,136,130),(128,110,96)]
 TILE=256
+ROWS=(len(KEYS)+3)//4          # atlas rows of four tiles
+ATLAS=(1024,1<<(TILE*ROWS-1).bit_length())             # power-of-two height: 512 or 1024
 GUTTER=8
 
 
@@ -25,11 +29,11 @@ def atlas_uv(material,u,v):
         # Sample the pale interior of one block for an unbleached cloth canopy.
         u,v=(78+15*u-GUTTER)/(TILE-2*GUTTER),1-(31+9*v-GUTTER)/(TILE-2*GUTTER)
     return ((i%4*TILE+GUTTER+u*(TILE-2*GUTTER))/1024,
-            1-(i//4*TILE+GUTTER+(1-v)*(TILE-2*GUTTER))/512)
+            1-(i//4*TILE+GUTTER+(1-v)*(TILE-2*GUTTER))/ATLAS[1])
 
 
 def make_textures():
-    diffuse=Image.new('RGB',(1024,512))
+    diffuse=Image.new('RGB',ATLAS)
     heights=Image.new('L',diffuse.size)
     specular=Image.new('RGB',diffuse.size)
     for index,key in enumerate(KEYS):
@@ -46,8 +50,8 @@ def make_textures():
                 tone=(cp[x,y]-128)*.28+grain
                 relief=128+grain
                 color=BASE[index]
-                if key in ('stone','white','red'):
-                    course=22 if key!='red' else 15
+                if key in ('stone','white','red','paving'):
+                    course={'red':15,'paving':12}.get(key,22)
                     row=y//course
                     joint=y%course<2 or (x+(row%2)*24)%48<2
                     if joint:
@@ -60,14 +64,14 @@ def make_textures():
                             color=(color[0]+warmth*2,color[1]+warmth,color[2]-warmth*2)
                     # Subtle lower-edge weathering and lichen.
                     tone-=max(0,y-155)*.06
-                elif key=='roof':
+                elif key in ('roof','roof2'):
                     # Raised overlapping tile ribs and dark overlaps.
                     rib=(x%13)/13
                     tone+=8*math.cos(rib*math.tau)
                     relief+=15*math.cos(rib*math.tau)
                     if y%24<2:
                         tone-=24; relief-=22
-                elif key=='dark':
+                elif key in ('dark','rock'):
                     vein=math.sin(x*.11+math.sin(y*.04)*2)
                     tone+=vein*5; relief+=vein*7
                 elif key=='grass':
@@ -80,7 +84,7 @@ def make_textures():
                         tone+=18; relief+=12
                 dp[x,y]=tuple(max(0,min(255,int(c+tone))) for c in color)
                 hp[x,y]=max(0,min(255,int(relief)))
-        if key in ('stone','dark','white'):
+        if key in ('stone','dark','white','rock'):
             td,hd=ImageDraw.Draw(tile),ImageDraw.Draw(height)
             for _ in range(7):
                 x,y=rng.randrange(256),rng.randrange(256)
@@ -102,8 +106,8 @@ def make_textures():
         s=18 if key in ('grass','earth') else 38
         specular.paste(Image.new('RGB',tile.size,(s,s,s)),offset)
     normal=Image.new('RGB',diffuse.size,(128,128,255)); np=normal.load(); hp=heights.load()
-    for y in range(512):
-        for x in range(1024):
+    for y in range(ATLAS[1]):
+        for x in range(ATLAS[0]):
             xlo=x//256*256; ylo=y//256*256
             dx=(hp[min(xlo+255,x+1),y]-hp[max(xlo,x-1),y])*.012
             dy=(hp[x,min(ylo+255,y+1)]-hp[x,max(ylo,y-1)])*.012

@@ -7,6 +7,7 @@ from pathlib import Path
 import struct
 import subprocess
 import xml.etree.ElementTree as ET
+from materials import ATLAS
 from package_wonders import ROOT,REPO,DEST,MODELS,DEFINES
 
 
@@ -70,7 +71,7 @@ def verify(native=False):
         data=(DEST/name).read_bytes()
         assert data[:4]==b'DDS '
         height,width=struct.unpack_from('<II',data,12)
-        assert (width,height)==(1024,512)
+        assert (width,height)==ATLAS
         levels=struct.unpack_from('<I',data,28)[0]
         assert levels==11
         expected=128+sum(max(1,width>>i)*max(1,height>>i)*4 for i in range(levels))

@@ -140,7 +140,11 @@ from BR2 scale `BR2_SCALE` = 7.68 times art scale `ART_SCALE` = 0.25, all in
 units), which has to cover every footprint. Since W5 the buildings are also stretched
 1.5x in height (`HEIGHT_SCALE`); footprints and ground decals keep their size.
 
-Material pass 7 (`materials.py`) is warmer and brighter. Content pass for W4: Althing's
+Material pass 7 (`materials.py`) is warmer and brighter. Pass 8 (W6) grows the atlas to
+1024 x 1024 (`ATLAS`) for three more tiles: `rock` (warm grey-brown, Althing's rocks),
+`paving` (lighter basalt with joints, Via Appia) and `roof2` (warmer tiles, every other
+Nine Garrisons compound). W6 also gives Althing five turf-roofed booths, Via Appia wider
+kerbs and every Nine Garrisons compound a red gate frame. Content pass for W4: Althing's
 escarpment is higher, its booths stand closer with turf roofs and a tall red flag;
 Via Appia's arch and tombs, Tintagel's keep and the central Nine Garrisons compound
 are taller. No installed game files were modified.

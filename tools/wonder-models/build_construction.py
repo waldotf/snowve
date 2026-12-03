@@ -71,12 +71,12 @@ def althing_hb():
     # The natural escarpment already exists before the assembly site is prepared.
     for i in range(11):
         m.rock(-2.2+.2*math.sin(i),-3.5+i*.66,-.04,.6,.6,
-               1.4+.6*math.sin(i*.65)**2,120+i)
-    m.rock(-.9,0,0,1,.8,.25,18)
+               1.4+.6*math.sin(i*.65)**2,120+i,'rock')
+    m.rock(-.9,0,0,1,.8,.25,18,'rock')
     for i in range(7):
         a=-1.25+i*2.5/8
         m.rock(math.cos(a)*2.3-.9,math.sin(a)*2.3,-.02,.22,.16,.17,900+i,'stone')
-    for x,y in [(-2.7,-2.2),(-2.6,2.6),(.9,2.7)]:
+    for x,y in [(-2.7,-2.2),(-2.6,2.6),(.9,2.7),(2.2,-2.0),(2.9,1.4)]:
         m.box(x,y,0,1.55,1.05,.14,'stone')
         for dy in (-.45,.45):
             beam(m,(x-.7,y+dy,.12),(x,y+dy,.8))
@@ -135,9 +135,9 @@ def appian_hb():
     for row in range(12):
         for col in range(5):
             m.rock((col-2)*.48+(.12 if row%2 else 0),(row-12.5)*.43,
-                   .025,.29,.25,.05,row*5+col,'dark',n=6)
+                   .025,.29,.25,.05,row*5+col,'paving',n=6)
     for x in (-1.4,1.4):
-        m.box(x,-3,0,.16,5.7,.16,'white')
+        m.box(x,-3,0,.28,5.7,.2,'white')
         m.box(x,1.9,.08,.35,.82,.14,'stone')
         m.box(x,1.9,.22,.25,.68,.68,'white')
     for x,y in [(-2.5,-3.5),(2.5,0),(-2.5,3)]:

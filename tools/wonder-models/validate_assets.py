@@ -4,7 +4,7 @@ import json
 import math
 import struct
 from PIL import Image
-from materials import tile_index
+from materials import ATLAS, tile_index
 
 ROOT=Path(__file__).resolve().parent
 
@@ -32,7 +32,8 @@ def validate(folder,stem=None):
                 vi.append(a-1)
                 u,v=uvs[b-1]
                 assert tile%4/4<u<(tile%4+1)/4,(folder.name,material,u)
-                assert tile//4/2<1-v<(tile//4+1)/2,(folder.name,material,v)
+                rows=ATLAS[1]/256
+                assert tile//4/rows<1-v<(tile//4+1)/rows,(folder.name,material,v)
             a,b,c=[vertices[i] for i in vi]
             p=[b[i]-a[i] for i in range(3)]; q=[c[i]-a[i] for i in range(3)]
             cross=[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]]
@@ -43,7 +44,7 @@ def validate(folder,stem=None):
     for name in ('diffuse','normal','height','specular'):
         for ext in ('png','dds'):
             with Image.open(folder/(name+'.'+ext)) as im:
-                assert im.size==(1024,512)
+                assert im.size==ATLAS
                 im.load()
     raw=(folder/(stem+'.glb')).read_bytes()
     magic,version,size=struct.unpack_from('<III',raw)

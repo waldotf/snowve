@@ -5,10 +5,10 @@
     "triangles": 1600,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 6,
+    "material_revision": 8,
     "texture_size": [
       1024,
-      512
+      1024
     ],
     "maps": [
       "diffuse",
@@ -23,14 +23,14 @@
   },
   {
     "name": "althing_hb",
-    "vertices": 1112,
-    "triangles": 2024,
+    "vertices": 1248,
+    "triangles": 2248,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 6,
+    "material_revision": 8,
     "texture_size": [
       1024,
-      512
+      1024
     ],
     "maps": [
       "diffuse",
@@ -49,10 +49,10 @@
     "triangles": 1108,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 6,
+    "material_revision": 8,
     "texture_size": [
       1024,
-      512
+      1024
     ],
     "maps": [
       "diffuse",
@@ -71,10 +71,10 @@
     "triangles": 840,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 6,
+    "material_revision": 8,
     "texture_size": [
       1024,
-      512
+      1024
     ],
     "maps": [
       "diffuse",
@@ -93,10 +93,10 @@
     "triangles": 2916,
     "status": "authoring_source",
     "up_axis": "Z",
-    "material_revision": 6,
+    "material_revision": 8,
     "texture_size": [
       1024,
-      512
+      1024
     ],
     "maps": [
       "diffuse",

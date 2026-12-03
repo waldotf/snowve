@@ -9,7 +9,7 @@ import json
 import math
 import random
 from PIL import Image, ImageDraw, ImageFont
-from materials import KEYS, make_textures, atlas_uv
+from materials import ATLAS, KEYS, make_textures, atlas_uv
 from export_glb import export_glb
 
 ROOT = Path(__file__).resolve().parent
@@ -81,7 +81,7 @@ class Model:
         fs += [(2*n+i,2*n+(i+1)%n,3*n) for i in range(n)]
         self.mesh(vs,fs,mat)
 
-    def pagoda(self,x,y,z,w,d,h):
+    def pagoda(self,x,y,z,w,d,h,mat='roof'):
         # Hipped roof rings: low projecting eaves, curved slope, narrow ridge.
         vs=[]
         rings=[(1,0),(.83,.06),(.59,.32),(.28,.78),(.06,1)]
@@ -92,7 +92,7 @@ class Model:
         fs += [(j*4+i,j*4+(i+1)%4,(j+1)*4+(i+1)%4,(j+1)*4+i)
                for j in range(4) for i in range(4)]
         fs.append((16,17,18,19))
-        self.mesh(vs,fs,'roof')
+        self.mesh(vs,fs,mat)
         self.box(x,y,z+h,w*.09,d*.45,.07,'dark')
 
     def ruin(self,a,b,z,height,seed):
@@ -156,7 +156,7 @@ class Model:
         export_glb(self,folder/(self.name+'.glb'),TEXTURES['diffuse'])
         return {'name':self.name,'vertices':len(self.vertices),'triangles':len(self.faces),
                 'status':'authoring_source','up_axis':'Z',
-                'material_revision':6,'texture_size':[1024,512],
+                'material_revision':8,'texture_size':list(ATLAS),
                 'maps':list(TEXTURES)}
 
 
@@ -177,7 +177,7 @@ def nine():
             m.box(x,y,height-.14,1.28,1.13,.14,'earth')
             m.box(x,y-.482,.15,.31,.025,.72,'dark')
             m.box(x,y+.48,.15,.36,.025,.65,'dark')
-            m.pagoda(x,y,height,1.85,1.55,.65)
+            m.pagoda(x,y,height,1.85,1.55,.65,'roof2' if (row+col)%2 else 'roof')
             if height>1.5:
                 m.pagoda(x,y,height-.73,1.96,1.62,.45)
                 m.box(x,y,height+.58,.73,.6,.48,'red')
@@ -196,6 +196,10 @@ def nine():
                 m.pagoda(x+sx,y+.85,1.1,.85,.85,.32)
             # Gate opening and a tiled canopy on the viewer-facing wall.
             m.box(x,y+.98,.05,.48,.025,.55,'dark')
+            # Red gate frame on every compound, not only the central one.
+            for dx in (-.29,.29):
+                m.box(x+dx,y+.99,.05,.09,.045,.66,'red')
+            m.box(x,y+.99,.64,.68,.045,.1,'red')
             m.pagoda(x,y+.9,.72,.95,.7,.3)
             m.box(x,y+1.23,.005,.54,.42,.045,'stone')
     return m
@@ -205,16 +209,16 @@ def althing():
     m=Model('althing')
     for i in range(11):
         m.rock(-2.2+.2*math.sin(i),-3.5+i*.66,-.04,.6,.6,
-               1.4+.6*math.sin(i*.65)**2,120+i)
-    m.rock(-.9,0,0,1,.8,.25,18)
-    m.rock(-1.3,.25,.2,.48,.45,.6,19)
+               1.4+.6*math.sin(i*.65)**2,120+i,'rock')
+    m.rock(-.9,0,0,1,.8,.25,18,'rock')
+    m.rock(-1.3,.25,.2,.48,.45,.6,19,'rock')
     for row in range(2):
         for i in range(11):
             a=-1.28+i*2.56/10
             r=2.3+row*.85
             x,y=math.cos(a)*r-.9,math.sin(a)*r
             m.rock(x,y,-.02,.22,.16,.17,900+row*12+i,'stone')
-    for x,y in [(-2.7,-2.2),(-2.6,2.6),(.9,2.7)]:
+    for x,y in [(-2.7,-2.2),(-2.6,2.6),(.9,2.7),(2.2,-2.0),(2.9,1.4)]:
         m.box(x,y,0,1.55,1.05,.14,'stone')
         m.box(x,y,.14,1.4,.9,.28,'grass')
         m.roof(x,y,.42,1.65,1.15,.63,'grass')   # turf roof
@@ -345,9 +349,9 @@ def appian():
     for row in range(26):
         for col in range(5):
             m.rock((col-2)*.48+(.12 if row%2 else 0),(row-12.5)*.43,
-                   .025,.29,.25,.05,row*5+col,'dark',n=6)
+                   .025,.29,.25,.05,row*5+col,'paving',n=6)
     for x in (-1.4,1.4):
-        m.box(x,0,0,.16,11.7,.16,'white')
+        m.box(x,0,0,.28,11.7,.2,'white')
     m.arch(0,1.9,.08,1.19,1.8,.3,.75)
     m.box(0,1.9,3.29,3.07,.83,.15,'stone')
     m.box(0,1.9,3.44,2.75,.65,.27,'white')
@@ -421,8 +425,8 @@ def preview(m,size=(700,550),pixels_per_unit=None):
                     depth[yy][xx]=z
                     tu=wa*uv[0][0]+wb*uv[1][0]+wc*uv[2][0]
                     tv=wa*uv[0][1]+wb*uv[1][1]+wc*uv[2][1]
-                    tx=min(1023,max(0,int(tu*1024)))
-                    ty=min(511,max(0,int((1-tv)*512)))
+                    tx=min(ATLAS[0]-1,max(0,int(tu*ATLAS[0])))
+                    ty=min(ATLAS[1]-1,max(0,int((1-tv)*ATLAS[1])))
                     pixels[xx,yy]=tuple(int(c*shade) for c in tp[tx,ty])
     if pixels_per_unit is None:
         draw.text((24,20),m.name.replace('_',' ').title(),fill=(235,231,213),font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',23))
