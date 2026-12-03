@@ -1,6 +1,6 @@
 # Changes from the original Malros Mod
 
-Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.4. `CHANGELOG.md` has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
+Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.5. `CHANGELOG.md` has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
 
 ## New civilizations
 
@@ -101,6 +101,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - Repairing a pillaged road or improvement takes several turns.
 - **Hanging Gardens**: 225 Production. +8 Food.
 - **Forbidden Palace**: Civil Service, 300 Production. +2 Production from Workshops, +50% Production towards Workshops and Aqueducts.
+- **Althing, Tintagel Castle, Nine Garrisons, Via Appia, Huey Teocalli**: own 3D models with a half-built state (were borrowed from Petra, the Porcelain Tower and the Hanging Gardens).
 - **Terracotta Army** (Metal Casting, 315 Production): a free Armory in its city and a Terracotta Warrior (20 Combat Strength, March), +1 Great Engineer point. Duplicates no units.
 - **Red Fort**: defensive buildings in all cities of its team are 25% more effective.
 - **Serai**: +1 air unit slot, Airlift to cities with a Serai or Airport.

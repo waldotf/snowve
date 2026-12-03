@@ -1,14 +1,34 @@
 g_PatchNotes = {
  ID = "8.5.3-B4.4", ModVersion = "Malros Mod 8.5.3-B4.4",
- Subtitle = "Exchange and Defender's Fervor balance, Colonialism and main menu fixes",
+ Subtitle = "Expansion rework, religion and building balance, new wonder models, lobby patch check and turn timer speed",
  Sections = {
-  { Header = "Policies and religion", Entries = {
-   "[COLOR_YELLOW]Exchange[ENDCOLOR]: the finisher gives +25% [ICON_FOOD] Food, [ICON_CULTURE] Culture and [ICON_PRODUCTION] Production from Trade Routes (was +50%). With Merchant Confederacy that is +75% (was +100%).",
-   "[COLOR_YELLOW]Defender's Fervor[ENDCOLOR]: +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production and +1 [ICON_GOLD] Gold in cities following this religion, +1 [ICON_HAPPINESS_1] Happiness from Walls (was +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness from Walls, +2 [ICON_PRODUCTION] Production from Castles)."
+  { Header = "Policies", Entries = {
+   "[COLOR_YELLOW]Expansion[ENDCOLOR]: Craft Guilds gives +1 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness in every city, and each city raises policy costs 20% less. Fortified Cities: cities +33% [ICON_STRENGTH] Combat Strength. Fertile Rivers: land units +15% [ICON_STRENGTH] Combat Strength when defending. The finisher gives every city a Prefecture (+1 [ICON_PRODUCTION] Production, [ICON_FOOD] Food, [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_HAPPINESS_1] Happiness) and Great Engineers for [ICON_PEACE] Faith from the Renaissance.",
+   "[COLOR_YELLOW]Meritocracy[ENDCOLOR]: also -5% Unhappiness from Citizens. [COLOR_YELLOW]Oligarchy[ENDCOLOR]: its bonuses for every 7 Citizens (was 8). [COLOR_YELLOW]Religious Tolerance[ENDCOLOR]: +1 [ICON_PRODUCTION] Production and +1 [ICON_PEACE] Faith from Temples, no more [ICON_PEACE] Faith from Settlers."
   } },
-  { Header = "Fixes", Entries = {
-   "[COLOR_YELLOW]Colonialism[ENDCOLOR]: newly founded cities now always get the free Monument, the Governor's Mansion and its Worker. In multiplayer they could be missing after a while.",
-   "Leaving a game no longer shows a checkered background while the main menu loads."
+  { Header = "Religion", Entries = {
+   "New enhancer belief [COLOR_YELLOW]Sanctified Innovations[ENDCOLOR]: nine National Wonders, from the Heroic Epic to the Hermitage, can be bought with [ICON_PEACE] Faith and give +1 [ICON_PEACE] Faith, +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science.",
+   "Reworked beliefs: Sages and Analects, Karma, Jesuit Education, Liturgical Drama, Choral Music, Kotel (now +3 [ICON_HAPPINESS_1] Happiness in every Capital following the religion), Church Property, Evangelism, Messenger of the Gods, Goddess of Protection, Vision Quests, Greed, Hawk's Spirit and Obeisance. Defender's Fervor gives +2 [ICON_PRODUCTION] Production from Castles again. Yeshivas cost 150 [ICON_PEACE] Faith."
+  } },
+  { Header = "Buildings and wonders", Entries = {
+   "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: Civil Service, 300 [ICON_PRODUCTION] Production, +2 [ICON_PRODUCTION] Production from Workshops and +50% [ICON_PRODUCTION] Production towards Workshops and Aqueducts.",
+   "[COLOR_YELLOW]Windmill[ENDCOLOR] (and Catnip): +20% [ICON_PRODUCTION] Production towards buildings. [COLOR_YELLOW]Forge[ENDCOLOR]: +1 [ICON_RES_IRON] Iron. Starbucks: Coffee Rush lasts 5 turns.",
+   "Althing, Tintagel Castle, Nine Garrisons, Via Appia and Huey Teocalli have their own 3D models, with a half-built state."
+  } },
+  { Header = "Civilizations", Entries = {
+   "[COLOR_YELLOW]Wallachia[ENDCOLOR]: kills in or next to team territory give [ICON_CULTURE] Culture equal to the unit's [ICON_STRENGTH] Combat Strength; Fortified Church +1 [ICON_PEACE] Faith.",
+   "[COLOR_YELLOW]Sim City[ENDCOLOR]: wonders no longer give [ICON_RESEARCH] Science. [COLOR_YELLOW]Moors[ENDCOLOR]: Granadine Cavalry needs 1 Horse. [COLOR_YELLOW]Moldova[ENDCOLOR]: Castel with Machinery. [COLOR_YELLOW]Hittites[ENDCOLOR]: Lion's Gate costs 60 [ICON_PRODUCTION] Production. Colombia moves to tier A."
+  } },
+  { Header = "Lobby and multiplayer", Entries = {
+   "Patch check: when a player joins, the host tells the lobby if they have another build or other mods installed.",
+   "Ready only counts once every slot is filled and connected; clicked earlier, it readies you up by itself.",
+   "Tech cost: each player's first 5 cities (Advanced Options) no longer make techs more expensive.",
+   "Turn timer: the host can speed it up (1x to 16x), a network game loaded from a save starts paused, and turns are held while no human is in the game.",
+   "Click a civ icon or portrait in the lobby to open it in the Civilopedia."
+  } },
+  { Header = "Interface and fixes", Entries = {
+   "Map option [COLOR_YELLOW]High Contrast Civ Colors[ENDCOLOR]. Notifications: a Dismiss all button and Shift+D. Unit list: Promotions and Health columns, Shift+F3 opens it.",
+   "[COLOR_YELLOW]Bavaria[ENDCOLOR]: the Schloss gets its Feudalism [ICON_PRODUCTION] Production with the finisher, like for the other trees."
   } }
  }
 };
@@ -79,6 +99,7 @@ g_MalrosChanges = {
    "Repairing a pillaged road or improvement takes several turns.",
    "[COLOR_YELLOW]Hanging Gardens[ENDCOLOR]: 225 [ICON_PRODUCTION] Production. +8 [ICON_FOOD] Food.",
    "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: Civil Service, 300 [ICON_PRODUCTION] Production. +2 [ICON_PRODUCTION] Production from Workshops, +50% [ICON_PRODUCTION] Production towards Workshops and Aqueducts.",
+   "[COLOR_YELLOW]Althing, Tintagel Castle, Nine Garrisons, Via Appia, Huey Teocalli[ENDCOLOR]: own 3D models with a half-built state.",
    "[COLOR_YELLOW]Terracotta Army[ENDCOLOR] (Metal Casting): a free Armory in its city and a Terracotta Warrior (20 [ICON_STRENGTH], March), +1 Great Engineer point. Duplicates no units.",
    "[COLOR_YELLOW]Red Fort[ENDCOLOR]: defensive buildings in all cities of its team are 25% more effective. [COLOR_YELLOW]Serai[ENDCOLOR]: +1 air unit slot, Airlift to cities with a Serai or Airport.",
    "[COLOR_YELLOW]Field Hospital[ENDCOLOR]: units trained in the city get Medic I. [COLOR_YELLOW]Chateau[ENDCOLOR]: next to a Luxury resource only. [COLOR_YELLOW]Blast Furnace[ENDCOLOR]: +1 [ICON_PRODUCTION] Production from Coal and Aluminum.",
