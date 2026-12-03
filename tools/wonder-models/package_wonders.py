@@ -96,6 +96,7 @@ def main(converted=None,bnw_defines=None):
         asset=ET.Element('Asset')
         ET.SubElement(asset,'Mesh',file=stem+'.gr2',source='Max')
         for tex in ('SkirmWonder_Diffuse.dds','SkirmWonder_SREF.dds','Unit_Irradiance.dds',
+                    'Unit_Environment_Sharp.dds','Unit_Environment_Dull.dds',
                     stem+'_Ground.dds',stem+'_GroundHB.dds')+GROUND_TEXTURES:
             ET.SubElement(asset,'Texture',file=tex,source='Max')
         ET.indent(asset)

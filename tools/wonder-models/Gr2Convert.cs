@@ -126,6 +126,9 @@ class Gr2Convert
                     textures.SetParameterValue("Diffuse","SkirmWonder_Diffuse.dds");
                     textures.SetParameterValue("BuildingSREF","SkirmWonder_SREF.dds");
                     textures.SetParameterValue("Irradiance","Unit_Irradiance.dds");
+                    // Like the template wonder: environment maps for the specular terms (base game textures).
+                    textures.SetParameterValue("SpecSharp","Unit_Environment_Sharp.dds");
+                    textures.SetParameterValue("SpecSoft","Unit_Environment_Dull.dds");
                     file.AddMaterialReference(material);
                     foreach(var model in file.Models.Where(m=>m.Name=="Halicarnassus"||m.Name=="HB_Halicarnassus"))
                         foreach(var mesh in model.MeshBindings)
@@ -155,6 +158,29 @@ class Gr2Convert
                         var info=new GrannyMeshWrapper(model.MeshBindings[0]).getMeshInfo();
                         string tex=Texture(mat,"BuildingTextures","Diffuse")??Texture(mat,"LandmarkShaderTextures","BaseTextureMap");
                         Console.WriteLine("VERIFIED "+model.Name+" triangles="+info.triangles.Count+" shader="+mat.ShaderSet+" texture="+tex);
+                    }
+                    return 0;
+                }
+                if(args.Length==2 && args[0]=="--materials")
+                {
+                    // Every texture parameter of every bound material (to check wrapper lists).
+                    var sets=new[]{
+                        new[]{"BuildingTextures","Diffuse","Irradiance","BuildingSREF","SpecSharp","SpecSoft","ColorCorrection","DistanceFogRamp","FOWBaseLayer","FOWColorKey","FOWMask"},
+                        new[]{"LandmarkShaderTextures","BaseTextureMap","HeightTextureMap","SpecTextureMap"},
+                        new[]{"UnitShaderTextures","BaseTextureMap","SREFMap","IrradianceCubeMap","EnvironmentCubeMap","DullEnvironmentCubeMap","DistanceFogRamp"},
+                        new[]{"MaskMap","Mask"},new[]{"TransparencyMap","Transparency"}};
+                    var file=context.LoadGrannyFile(Path.GetFullPath(args[1]));
+                    foreach(var model in file.Models)
+                    foreach(var mesh in model.MeshBindings)
+                    foreach(var mat in mesh.MaterialBindings)
+                    {
+                        Console.WriteLine("MODEL "+model.Name+" MATERIAL "+mat.Name+" shader="+mat.ShaderSet);
+                        foreach(var set in sets)
+                            for(int i=1;i<set.Length;i++)
+                            {
+                                string v=Texture(mat,set[0],set[i]);
+                                if(v!=null) Console.WriteLine("  "+set[0]+"."+set[i]+" = "+v);
+                            }
                     }
                     return 0;
                 }

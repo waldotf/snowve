@@ -28,7 +28,7 @@ def verify(native=False):
     sources={e['name']:e for e in json.loads((ROOT/'manifest.json').read_text())}
     half={e['completed_model']:e for e in json.loads((ROOT/'construction-manifest.json').read_text())}
     reports=[]
-    builtins={'Unit_Irradiance.dds'}
+    builtins={'Unit_Irradiance.dds','Unit_Environment_Sharp.dds','Unit_Environment_Dull.dds'}
     for name,building in MODELS.items():
         tag='SKIRM_WONDER_'+name.upper()
         assert buildings[building].findtext('ArtDefineTag')==tag

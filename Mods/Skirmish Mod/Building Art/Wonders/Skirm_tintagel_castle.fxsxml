@@ -4,6 +4,8 @@
   <Texture file="SkirmWonder_Diffuse.dds" source="Max" />
   <Texture file="SkirmWonder_SREF.dds" source="Max" />
   <Texture file="Unit_Irradiance.dds" source="Max" />
+  <Texture file="Unit_Environment_Sharp.dds" source="Max" />
+  <Texture file="Unit_Environment_Dull.dds" source="Max" />
   <Texture file="Skirm_tintagel_castle_Ground.dds" source="Max" />
   <Texture file="Skirm_tintagel_castle_GroundHB.dds" source="Max" />
   <Texture file="SkirmWonder_GroundSREF.dds" source="Max" />
