@@ -54,6 +54,7 @@
 - **Moors** – Granadine Cavalry: needs 1 Horse, like the Lancer.
 - **Moldova** – Castel: unlocked with Machinery (was Chivalry).
 - **Hittites** – Lion's Gate: costs 60 Production (was 75).
+- **Wallachia** – House of Dracul: also, killing an enemy unit in or next to team territory gives Culture equal to its Combat Strength. Fortified Church: +1 Faith.
 - Lobby tier list: Colombia B → A.
 
 ### Interface

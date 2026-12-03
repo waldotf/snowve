@@ -12551,6 +12551,7 @@ void CvPlayer::DoYieldBonusFromKill(YieldTypes eYield, UnitTypes eAttackingUnitT
 
 			case YIELD_CULTURE:
 				iTraitValue += GetPlayerTraits()->GetCultureFromKills();
+				iTraitValue += NativeCivs::WallachiaKillCulture(GetID(), iX, iY);
 				iPolicyValue += GetPlayerPolicies()->GetNumericModifier(POLICYMOD_CULTURE_FROM_KILLS);
 
 				// Do we get it for barbarians?
