@@ -24,7 +24,8 @@ MODELS={
     'tintagel_castle':'BUILDING_TINTAGEL',
     'via_appia':'BUILDING_APPIAN',
 }
-ART_SCALE=0.06
+from export_br2 import ART_SCALE, BR2_SCALE
+GROUND_TEXTURES=('SkirmWonder_GroundSREF.dds','SkirmWonder_GroundHeight.dds')
 DEFINES=DEST/'Civ5ArtDefines_Expansion2_Wonders.xml'
 BEGIN=b'\t<!-- SKIRM CUSTOM WONDERS BEGIN: added by tools/wonder-models/package_wonders.py -->\r\n'
 END=b'\t<!-- SKIRM CUSTOM WONDERS END -->'
@@ -79,16 +80,23 @@ def main(converted=None,bnw_defines=None):
     # BuildingShader SREF is a conservative low-reflectance map, not the generic
     # source normal/height maps. Those remain authoring assets only.
     save_dds_mips(Image.new('RGB',(1024,512),(16,16,16)),DEST/'SkirmWonder_SREF.dds')
+    # The ground decals' LandmarkShader also samples a spec and a height map: flat and dull.
+    save_dds_mips(Image.new('RGB',(16,16),(10,10,10)),DEST/GROUND_TEXTURES[0])
+    save_dds_mips(Image.new('RGB',(16,16),(128,128,128)),DEST/GROUND_TEXTURES[1])
     art=ET.Element('WonderArtInfos')
     manifest=[]
     for name,building in MODELS.items():
         stem='Skirm_'+name
         shutil.copyfile(converted/(stem+'.gr2'),DEST/(stem+'.gr2'))
+        for src,suffix in (('ground.png','_Ground.dds'),('ground_hb.png','_GroundHB.dds')):
+            with Image.open(ROOT/'assets'/name/src) as ground:
+                save_dds_mips(ground,DEST/(stem+suffix))
+        # Like the DLC wonders built on the same template: no decision tree, every texture listed.
         asset=ET.Element('Asset')
         ET.SubElement(asset,'Mesh',file=stem+'.gr2',source='Max')
-        for tex in ('SkirmWonder_Diffuse.dds','SkirmWonder_SREF.dds','Unit_Irradiance.dds','Generic_Grey_8.dds'):
+        for tex in ('SkirmWonder_Diffuse.dds','SkirmWonder_SREF.dds','Unit_Irradiance.dds',
+                    stem+'_Ground.dds',stem+'_GroundHB.dds')+GROUND_TEXTURES:
             ET.SubElement(asset,'Texture',file=tex,source='Max')
-        ET.SubElement(asset,'DecisionTree',file='Wonder_DecisionTree.ddtxml',source='Tool')
         ET.indent(asset)
         ET.ElementTree(asset).write(DEST/(stem+'.fxsxml'),encoding='utf-8',xml_declaration=True)
         entry=ET.SubElement(art,'WonderArtInfo')
@@ -99,8 +107,10 @@ def main(converted=None,bnw_defines=None):
         ET.SubElement(state,'Granny').text=stem+'.fxsxml'
         manifest.append({'building':building,'art_define':tag,'file':stem+'.gr2',
             'sha256':hashlib.sha256((DEST/(stem+'.gr2')).read_bytes()).hexdigest(),
-            'states':{'UnderConstruction':'HBHagia_Sophia','Constructed':'Hagia_Sophia','TreeCut':'TreeCut'},
-            'source_to_gr2_scale':24,'art_scale':ART_SCALE,'in_game_visual_test':'pending'})
+            'template':'Mausoleum of Halicarnassus (DLC_06)',
+            'states':{'UnderConstruction':'HB_Halicarnassus','Constructed':'Halicarnassus',
+                      'Ground':'Ground','UnderConstructionGround':'HB_Ground','TreeCut':'Tree_Cutter'},
+            'source_to_gr2_scale':round(BR2_SCALE,4),'art_scale':ART_SCALE,'in_game_visual_test':'pending'})
     register_art(art,bnw_defines)
     # Byte edits keep the large combined game database file's formatting intact.
     db=REPO/'Override/CIV5Units.xml';data=db.read_bytes()

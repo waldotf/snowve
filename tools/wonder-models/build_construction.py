@@ -71,12 +71,12 @@ def althing_hb():
     # The natural escarpment already exists before the assembly site is prepared.
     for i in range(11):
         m.rock(-2.2+.2*math.sin(i),-3.5+i*.66,-.04,.6,.6,
-               1.05+.45*math.sin(i*.65)**2,120+i)
+               1.4+.6*math.sin(i*.65)**2,120+i)
     m.rock(-.9,0,0,1,.8,.25,18)
     for i in range(7):
         a=-1.25+i*2.5/8
         m.rock(math.cos(a)*2.3-.9,math.sin(a)*2.3,-.02,.22,.16,.17,900+i,'stone')
-    for x,y in [(-3,-2.5),(-2.8,3),(1,3.1)]:
+    for x,y in [(-2.7,-2.2),(-2.6,2.6),(.9,2.7)]:
         m.box(x,y,0,1.55,1.05,.14,'stone')
         for dy in (-.45,.45):
             beam(m,(x-.7,y+dy,.12),(x,y+dy,.8))

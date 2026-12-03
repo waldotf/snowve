@@ -123,19 +123,26 @@ has BNW, so every player loads the copy. Do not add `<WonderDefines>` to
 `MPModsPack.Civ5Pkg`.
 The existing production icons and completion splash pictures are unchanged.
 
-Each GR2 retains the local Hagia Sophia template's model order, names, skeletons
-and placements: `HBHagia_Sophia`, `TreeCut`, `Hagia_Sophia`. The meshes for the first
-and last models are replaced by the corresponding custom sources. The engine's
-built-in `Wonder_DecisionTree.ddtxml` is referenced by the wrapper. Original Hagia
-Sophia visible geometry and unused material references are removed.
+Since W4 each GR2 is built on the Mausoleum of Halicarnassus (DLC_06) as its template,
+like Firaxis' own DLC wonders: models `HB_Ground`, `HB_Halicarnassus`, `Tree_Cutter`,
+`Ground`, `Halicarnassus`. `Gr2Convert --landmark-wonder` replaces the two building
+meshes with our sources (`BuildingShader`, shared atlas) and keeps the template's ground
+quads and their `LandmarkShader` materials, pointing them at this wonder's decals
+(`Skirm_<name>_Ground.dds`, `Skirm_<name>_GroundHB.dds`, painted by
+`make_ground_decals.py` from each model's footprint, soft and frayed towards the
+terrain) plus a flat `SkirmWonder_GroundSREF.dds` and `SkirmWonder_GroundHeight.dds`.
+The wrappers list every texture and, like the DLC wonders, carry no decision tree.
+Until W3 the template was Hagia Sophia (three models, no ground decal).
 
-The visible models use `BuildingShader`, a diffuse atlas and conservative SREF.
-The generic source normal/height maps are not incorrectly bound to shader slots
-that do not accept them. Both shipped DDSs have complete 11-level mip chains.
-Material pass 4 uses warmer stone, terracotta red, stronger blue roof tiles,
-and greener grass. BR2 scale is 24 and the wonder art scale is 0.06 for both
-model states (`ART_SCALE` in `package_wonders.py`; 0.05 until W1). The larger
-placement scale still requires in-game visual review. No installed game files were modified.
+Scale: one source unit is `WORLD_PER_UNIT` = 1.92 game units (1.2 until W1, 1.44 in W3),
+from BR2 scale `BR2_SCALE` = 7.68 times art scale `ART_SCALE` = 0.25, all in
+`export_br2.py`. The art scale also sizes the template's ground quad (about 40 game
+units), which has to cover every footprint.
+
+Material pass 7 (`materials.py`) is warmer and brighter. Content pass for W4: Althing's
+escarpment is higher, its booths stand closer with turf roofs and a tall red flag;
+Via Appia's arch and tombs, Tintagel's keep and the central Nine Garrisons compound
+are taller. No installed game files were modified.
 
 `native-verification.json` records successful independent reads of all five
 packaged files without the source GSD. Model/mesh counts, stage triangle counts,

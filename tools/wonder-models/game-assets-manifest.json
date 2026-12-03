@@ -3,70 +3,85 @@
     "building": "BUILDING_NINE_GARRISONS",
     "art_define": "SKIRM_WONDER_NINE_GARRISONS",
     "file": "Skirm_nine_garrisons.gr2",
-    "sha256": "4a37ac1647288bf5c3cf1b8186bd2e43e5a6a406a63f5839119f58dccba95bc8",
+    "sha256": "4b04e36b562043f2066f85c7855398e102731328cff72a63b65be9e74699f935",
+    "template": "Mausoleum of Halicarnassus (DLC_06)",
     "states": {
-      "UnderConstruction": "HBHagia_Sophia",
-      "Constructed": "Hagia_Sophia",
-      "TreeCut": "TreeCut"
+      "UnderConstruction": "HB_Halicarnassus",
+      "Constructed": "Halicarnassus",
+      "Ground": "Ground",
+      "UnderConstructionGround": "HB_Ground",
+      "TreeCut": "Tree_Cutter"
     },
-    "source_to_gr2_scale": 24,
-    "art_scale": 0.06,
+    "source_to_gr2_scale": 7.68,
+    "art_scale": 0.25,
     "in_game_visual_test": "pending"
   },
   {
     "building": "BUILDING_ALTHING",
     "art_define": "SKIRM_WONDER_ALTHING",
     "file": "Skirm_althing.gr2",
-    "sha256": "f99a967975f0d6ad3a6ded88a64e9e515bbe56adda86489abf111c0b6a250530",
+    "sha256": "65b7b23400aaef09986ffb6da240c37ff54e39141b9b476951d3756f08e8cb70",
+    "template": "Mausoleum of Halicarnassus (DLC_06)",
     "states": {
-      "UnderConstruction": "HBHagia_Sophia",
-      "Constructed": "Hagia_Sophia",
-      "TreeCut": "TreeCut"
+      "UnderConstruction": "HB_Halicarnassus",
+      "Constructed": "Halicarnassus",
+      "Ground": "Ground",
+      "UnderConstructionGround": "HB_Ground",
+      "TreeCut": "Tree_Cutter"
     },
-    "source_to_gr2_scale": 24,
-    "art_scale": 0.06,
+    "source_to_gr2_scale": 7.68,
+    "art_scale": 0.25,
     "in_game_visual_test": "pending"
   },
   {
     "building": "BUILDING_LAKE_WONDER",
     "art_define": "SKIRM_WONDER_HUEY_TEOCALLI",
     "file": "Skirm_huey_teocalli.gr2",
-    "sha256": "9450ef7743b09ce870fb624d67056fe371d07af03bfd47d273402faa3deafd71",
+    "sha256": "156a2181718b52c9b428ccec047f15337be8fccf67c57ae3389858ec9b5bd1c0",
+    "template": "Mausoleum of Halicarnassus (DLC_06)",
     "states": {
-      "UnderConstruction": "HBHagia_Sophia",
-      "Constructed": "Hagia_Sophia",
-      "TreeCut": "TreeCut"
+      "UnderConstruction": "HB_Halicarnassus",
+      "Constructed": "Halicarnassus",
+      "Ground": "Ground",
+      "UnderConstructionGround": "HB_Ground",
+      "TreeCut": "Tree_Cutter"
     },
-    "source_to_gr2_scale": 24,
-    "art_scale": 0.06,
+    "source_to_gr2_scale": 7.68,
+    "art_scale": 0.25,
     "in_game_visual_test": "pending"
   },
   {
     "building": "BUILDING_TINTAGEL",
     "art_define": "SKIRM_WONDER_TINTAGEL_CASTLE",
     "file": "Skirm_tintagel_castle.gr2",
-    "sha256": "bbb959344ad08cca95b6461402db42859e706be5ff43c79a2d6a49cdaf9c554e",
+    "sha256": "6e0c08dd8f007a7d796a4632b4e2651d40071c15e33723dc0cd01077a1b47212",
+    "template": "Mausoleum of Halicarnassus (DLC_06)",
     "states": {
-      "UnderConstruction": "HBHagia_Sophia",
-      "Constructed": "Hagia_Sophia",
-      "TreeCut": "TreeCut"
+      "UnderConstruction": "HB_Halicarnassus",
+      "Constructed": "Halicarnassus",
+      "Ground": "Ground",
+      "UnderConstructionGround": "HB_Ground",
+      "TreeCut": "Tree_Cutter"
     },
-    "source_to_gr2_scale": 24,
-    "art_scale": 0.06,
+    "source_to_gr2_scale": 7.68,
+    "art_scale": 0.25,
     "in_game_visual_test": "pending"
   },
   {
     "building": "BUILDING_APPIAN",
     "art_define": "SKIRM_WONDER_VIA_APPIA",
     "file": "Skirm_via_appia.gr2",
-    "sha256": "48b5392a38b28930f8c4407874f7b3aae464c8708016ad68fa8a67da841dd46b",
+    "sha256": "0c5d598d68577feb07ad4bbe5dc9c2554d8211d04c1cbad222bdb957f3475430",
+    "template": "Mausoleum of Halicarnassus (DLC_06)",
     "states": {
-      "UnderConstruction": "HBHagia_Sophia",
-      "Constructed": "Hagia_Sophia",
-      "TreeCut": "TreeCut"
+      "UnderConstruction": "HB_Halicarnassus",
+      "Constructed": "Halicarnassus",
+      "Ground": "Ground",
+      "UnderConstructionGround": "HB_Ground",
+      "TreeCut": "Tree_Cutter"
     },
-    "source_to_gr2_scale": 24,
-    "art_scale": 0.06,
+    "source_to_gr2_scale": 7.68,
+    "art_scale": 0.25,
     "in_game_visual_test": "pending"
   }
 ]

@@ -8,8 +8,9 @@ import random
 from PIL import Image, ImageDraw, ImageFilter
 
 KEYS=['stone','dark','roof','red','grass','earth','white','blue']
-BASE=[(156,147,128),(77,78,78),(93,92,87),(160,67,48),
-      (100,117,78),(126,94,69),(221,209,181),(68,116,122)]
+# Pass 7: warmer and brighter than pass 6, closer to Civ V's own wonder palette.
+BASE=[(178,164,136),(88,84,78),(102,98,92),(178,62,40),
+      (96,132,64),(140,98,62),(232,220,190),(52,128,140)]
 TILE=256
 GUTTER=8
 

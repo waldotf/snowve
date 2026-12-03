@@ -54,9 +54,19 @@ def export(source,target,bone,scale=24):
     return len(faces)
 
 
+# Template: the Mausoleum of Halicarnassus GR2 (a DLC wonder with ground decal quads).
+# One source unit is WORLD_PER_UNIT units in game: 1.2 until W1, 1.44 in W3, now 1.6x the
+# original. ART_SCALE is the fScale in the art defines; it also sizes the template's ground
+# quad (158 mesh units, about 40 world units at 0.25), which must cover every footprint.
+WORLD_PER_UNIT=1.92
+ART_SCALE=0.25
+BR2_SCALE=WORLD_PER_UNIT/ART_SCALE
+STATES=(('','Halicarnassus'),('_hb','HB_Halicarnassus'))
+
+
 if __name__=='__main__':
     for name in ('nine_garrisons','althing','huey_teocalli','tintagel_castle','via_appia'):
-        for suffix,bone in (('', 'Hagia_Sophia'),('_hb','HBHagia_Sophia')):
+        for suffix,bone in STATES:
             stem=name+suffix
-            count=export(ROOT/'assets'/name/(stem+'.obj'),ROOT/'.toolchain/br2'/(stem+'.br2'),bone)
+            count=export(ROOT/'assets'/name/(stem+'.obj'),ROOT/'.toolchain/br2'/(stem+'.br2'),bone,BR2_SCALE)
             print(stem,count,'triangles')

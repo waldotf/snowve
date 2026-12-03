@@ -97,6 +97,67 @@ class Gr2Convert
                     }
                     return 0;
                 }
+                if(args.Length==6 && args[0]=="--landmark-wonder")
+                {
+                    // Template: the Mausoleum of Halicarnassus (DLC wonder with ground decals):
+                    // models HB_Ground, HB_Halicarnassus, Tree_Cutter, Ground, Halicarnassus.
+                    // Only the two building models are replaced; the ground quads stay and get
+                    // this wonder's decal textures (args: template constructed.br2 hb.br2 name out).
+                    string output=Path.GetFullPath(args[5]);
+                    string name=args[4];
+                    if(File.Exists(output)) throw new IOException("Refusing to overwrite "+output);
+                    var file=form.openFileAsTempFileCopy(Path.GetFullPath(args[1]),"skirmwonder");
+                    file.Filename=output;
+                    var importerType=typeof(NexusBuddyApplicationForm).Assembly.GetType("NexusBuddy.FileOps.BR2Importer",true);
+                    var overwrite=importerType.GetMethod("overwriteMeshes");
+                    ((RadioButton)typeof(NexusBuddyApplicationForm).GetField("useSceneTemplateRadioButton",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(form)).Checked=true;
+                    foreach(string state in new[]{"Halicarnassus","HB_Halicarnassus"})
+                    {
+                        int index=file.Models.FindIndex(m=>m.Name==state);
+                        if(index<0) throw new Exception("Required wonder state absent: "+state);
+                        overwrite.Invoke(null,new object[]{file,Path.GetFullPath(args[state.StartsWith("HB")?3:2]),context,index});
+                        file=NexusBuddyApplicationForm.loadedFile;
+                    }
+                    NexusBuddyApplicationForm.loadedFile=file;
+                    var material=form.GetMaterialFromTemplateFile("BuildingShader");
+                    if(material==null) throw new Exception("No building shader template");
+                    material.Name="SkirmWonderAtlas";
+                    var textures=material.FindParameterSet("BuildingTextures");
+                    textures.SetParameterValue("Diffuse","SkirmWonder_Diffuse.dds");
+                    textures.SetParameterValue("BuildingSREF","SkirmWonder_SREF.dds");
+                    textures.SetParameterValue("Irradiance","Unit_Irradiance.dds");
+                    file.AddMaterialReference(material);
+                    foreach(var model in file.Models.Where(m=>m.Name=="Halicarnassus"||m.Name=="HB_Halicarnassus"))
+                        foreach(var mesh in model.MeshBindings)
+                        {
+                            foreach(var old in mesh.MaterialBindings.ToArray()) mesh.RemoveMaterialBinding(old);
+                            mesh.MaterialBindings.Clear();
+                            mesh.AddMaterialBinding(material);
+                        }
+                    // Ground decals: keep the template's LandmarkShader materials, swap textures.
+                    foreach(var pair in new[]{new[]{"Ground","_Ground.dds"},new[]{"HB_Ground","_GroundHB.dds"}})
+                    {
+                        var ground=file.Models.First(m=>m.Name==pair[0]).MeshBindings[0].MaterialBindings[0];
+                        var set=ground.FindParameterSet("LandmarkShaderTextures");
+                        set.SetParameterValue("BaseTextureMap","Skirm_"+name+pair[1]);
+                        set.SetParameterValue("SpecTextureMap","SkirmWonder_GroundSREF.dds");
+                        set.SetParameterValue("HeightTextureMap","SkirmWonder_GroundHeight.dds");
+                    }
+                    var bound=file.Models.SelectMany(m=>m.MeshBindings).SelectMany(m=>m.MaterialBindings).ToList();
+                    foreach(var old in file.Materials.ToArray())
+                        if(!bound.Any(m=>m.Name==old.Name)) file.RemoveMaterial(old);
+                    form.saveAsAction(file,output,false);
+                    var verified=context.LoadGrannyFile(output);
+                    if(verified.Models.Count!=5) throw new Exception("Wonder model count changed");
+                    foreach(var model in verified.Models)
+                    {
+                        var mat=model.MeshBindings[0].MaterialBindings[0];
+                        var info=new GrannyMeshWrapper(model.MeshBindings[0]).getMeshInfo();
+                        string tex=Texture(mat,"BuildingTextures","Diffuse")??Texture(mat,"LandmarkShaderTextures","BaseTextureMap");
+                        Console.WriteLine("VERIFIED "+model.Name+" triangles="+info.triangles.Count+" shader="+mat.ShaderSet+" texture="+tex);
+                    }
+                    return 0;
+                }
                 if(args.Length==3 && args[0]=="--export-obj")
                 {
                     ExportObj(context.LoadGrannyFile(Path.GetFullPath(args[1])),Path.GetFullPath(args[2]));

@@ -7,11 +7,18 @@ import argparse
 import struct
 
 ROOT=Path(__file__).resolve().parent
-WANTED={'hagia_sophia.gr2','wondermodels_stringdatabase.gsd'}
+# archive -> files needed from it. Halicarnassus is the template (ground decal quads);
+# Hagia Sophia and the wonder string database are kept for the older tools.
+WANTED={'WonderModels.fpk':{'hagia_sophia.gr2','wondermodels_stringdatabase.gsd'},
+        'AncientWondersModels.fpk':{'halicarnassus.gr2'}}
 
 
 def extract(game):
-    archive=game/'Resource/Common/WonderModels.fpk'
+    for archive_name,wanted in WANTED.items():
+        extract_from(game/'Resource/Common'/archive_name,wanted)
+
+
+def extract_from(archive,wanted):
     target=ROOT/'.toolchain/vanilla';target.mkdir(parents=True,exist_ok=True)
     found=set();total=archive.stat().st_size
     with archive.open('rb') as f:
@@ -28,12 +35,12 @@ def extract(game):
             f.read(padding)
             _,size,offset=struct.unpack('<III',f.read(12))
             if offset+size>total: raise ValueError('FPK entry exceeds archive')
-            if name in WANTED:
+            if name in wanted:
                 back=f.tell();f.seek(offset);data=f.read(size);f.seek(back)
                 if len(data)!=size: raise ValueError('Truncated FPK entry')
                 (target/name).write_bytes(data);found.add(name)
                 print('Extracted local template:',name)
-    if found!=WANTED: raise ValueError('Missing template entries: '+str(WANTED-found))
+    if found!=wanted: raise ValueError('Missing template entries: '+str(wanted-found))
 
 
 if __name__=='__main__':

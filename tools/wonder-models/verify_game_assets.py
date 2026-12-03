@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import struct
 import subprocess
@@ -26,7 +27,7 @@ def verify(native=False):
     sources={e['name']:e for e in json.loads((ROOT/'manifest.json').read_text())}
     half={e['completed_model']:e for e in json.loads((ROOT/'construction-manifest.json').read_text())}
     reports=[]
-    builtins={'Generic_Grey_8.dds','Unit_Irradiance.dds'}
+    builtins={'Unit_Irradiance.dds'}
     for name,building in MODELS.items():
         tag='SKIRM_WONDER_'+name.upper()
         assert buildings[building].findtext('ArtDefineTag')==tag
@@ -39,7 +40,10 @@ def verify(native=False):
         assert gr2.exists() and gr2.stat().st_size>4096
         entry=next(e for e in manifest if e['building']==building)
         assert hashlib.sha256(gr2.read_bytes()).hexdigest()==entry['sha256']
-        assert asset.find('DecisionTree').get('file')=='Wonder_DecisionTree.ddtxml'
+        # Halicarnassus-template wonders, like the DLC wonders, carry no decision tree.
+        assert asset.find('DecisionTree') is None
+        listed={t.get('file') for t in asset.findall('Texture')}
+        assert {f'Skirm_{name}_Ground.dds',f'Skirm_{name}_GroundHB.dds'}<=listed
         for tex in asset.findall('Texture'):
             assert tex.get('file') in builtins or (DEST/tex.get('file')).is_file()
         report={'building':building,'sha256':entry['sha256'],'reference_checks':'passed'}
@@ -48,16 +52,18 @@ def verify(native=False):
             result=subprocess.run([str(exe),'--inspect-contained',str(gr2)],text=True,capture_output=True,timeout=60)
             if result.returncode: raise RuntimeError(result.stdout+result.stderr)
             output=result.stdout
-            expected={name:sources[name]['triangles'],name+'_hb':half[name]['triangles'],'TreeCut':2}
-            assert 'MODELS=3 MESHES=3' in output
+            expected={name:sources[name]['triangles'],name+'_hb':half[name]['triangles'],
+                      'Ground':2,'HB_Ground':2,'Tree_Cutter':2}
+            assert 'MODELS=5 MESHES=5' in output
             assert 'Loaded wonder strings' not in output
             for stem,count in expected.items():
                 assert f'MESH {stem} verts=' in output
                 assert f'tris={count}' in output
             assert output.count('MATERIAL SkirmWonderAtlas shader=BuildingShader')==2
-            assert 'MATERIAL Tree cut shader=LandmarkShader_Stencil' in output
+            assert len(re.findall(r'shader=LandmarkShader\s',output))==2
+            assert output.count('shader=LandmarkShader_Stencil')==1
             report.update({'native_round_trip':'passed_without_gsd','construction_triangles':expected[name+'_hb'],
-                           'constructed_triangles':expected[name],'tree_cut_triangles':2})
+                           'constructed_triangles':expected[name],'ground_decal_triangles':2,'tree_cut_triangles':2})
         reports.append(report)
         print(name+': packaged references'+(' and native round-trip' if native else '')+' passed')
     for name in ('SkirmWonder_Diffuse.dds','SkirmWonder_SREF.dds'):

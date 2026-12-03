@@ -169,7 +169,7 @@ def nine():
             for a,b in [((-1.45,-.85),(1.45,-.85)),((-1.45,.85),(1.45,.85)),
                         ((-1.45,-.85),(-1.45,.85)),((1.45,-.85),(1.45,.85))]:
                 m.wall((x+a[0],y+a[1]),(x+b[0],y+b[1]),0,.65,crenels=True)
-            height=1.15 if row!=1 or col!=1 else 1.65
+            height=1.15 if row!=1 or col!=1 else 2.3
             m.box(x,y,0,1.42,1.24,.15,'stone')
             m.box(x,y,0,1.1,.95,height,'white')
             for dx in (-.46,.46):
@@ -205,7 +205,7 @@ def althing():
     m=Model('althing')
     for i in range(11):
         m.rock(-2.2+.2*math.sin(i),-3.5+i*.66,-.04,.6,.6,
-               1.05+.45*math.sin(i*.65)**2,120+i)
+               1.4+.6*math.sin(i*.65)**2,120+i)
     m.rock(-.9,0,0,1,.8,.25,18)
     m.rock(-1.3,.25,.2,.48,.45,.6,19)
     for row in range(2):
@@ -214,10 +214,10 @@ def althing():
             r=2.3+row*.85
             x,y=math.cos(a)*r-.9,math.sin(a)*r
             m.rock(x,y,-.02,.22,.16,.17,900+row*12+i,'stone')
-    for x,y in [(-3,-2.5),(-2.8,3),(1,3.1)]:
+    for x,y in [(-2.7,-2.2),(-2.6,2.6),(.9,2.7)]:
         m.box(x,y,0,1.55,1.05,.14,'stone')
         m.box(x,y,.14,1.4,.9,.28,'grass')
-        m.roof(x,y,.42,1.65,1.15,.63,'cloth')
+        m.roof(x,y,.42,1.65,1.15,.63,'grass')   # turf roof
         m.box(x,y+.46,.02,.35,.025,.3,'dark')
         for dx in (-.53,.53):
             m.box(x+dx,y+.46,.14,.08,.08,.27,'white')
@@ -237,8 +237,8 @@ def althing():
     for x,y,h in ((.53,.03,.35),(.68,-.06,.53),(.76,.11,.29)):
         m.taper(x,y,.10,.18,.17,h,.11,'red')
         m.taper(x,y,.12,.095,.09,h*.55,.16,'white')
-    m.box(-.7,.65,.35,.07,.07,1.9,'earth')
-    m.box(-.4,.65,1.7,.6,.04,.38,'cloth')
+    m.box(-.7,.65,.35,.08,.08,2.8,'earth')
+    m.box(-.2,.65,2.5,.95,.05,.6,'red')
     return m
 
 
@@ -309,10 +309,10 @@ def tintagel():
             continue
         m.ruin(a,b,.2,.7+(i%3)*.25,100+i)
     m.arch(0,2.1,.2,.42,.58,.21,.37,'stone')
-    m.box(-2.51,-1.73,.19,.88,.85,1.48,'stone')
-    m.box(-2.51,-1.73,1.6,.99,.96,.16,'white')
+    m.box(-2.51,-1.73,.19,.88,.85,2.3,'stone')
+    m.box(-2.51,-1.73,2.42,.99,.96,.16,'white')
     for dx,dy in ((-.37,-.35),(.37,-.35),(-.37,.35)):
-        m.box(-2.51+dx,-1.73+dy,1.76,.22,.23,.22,'stone')
+        m.box(-2.51+dx,-1.73+dy,2.58,.22,.23,.22,'stone')
     m.box(-2.51,-1.29,.87,.10,.045,.36,'dark')
     # A short timber bridge makes the gate read as an entrance over the cliff.
     for i in range(10):
@@ -348,24 +348,24 @@ def appian():
                    .025,.29,.25,.05,row*5+col,'dark',n=6)
     for x in (-1.4,1.4):
         m.box(x,0,0,.16,11.7,.16,'white')
-    m.arch(0,1.9,.08,1.19,1.12,.25,.68)
-    m.box(0,1.9,2.61,3.07,.83,.15,'stone')
-    m.box(0,1.9,2.76,2.75,.65,.27,'white')
-    m.box(0,1.9,3.03,3.0,.76,.10,'white')
+    m.arch(0,1.9,.08,1.19,1.8,.3,.75)
+    m.box(0,1.9,3.29,3.07,.83,.15,'stone')
+    m.box(0,1.9,3.44,2.75,.65,.27,'white')
+    m.box(0,1.9,3.71,3.0,.76,.10,'white')
     for x in (-1.34,1.34):
-        m.round(x,2.25,.21,.15,1.02,'white',n=10)
-        m.box(x,2.25,1.20,.32,.31,.14,'stone')
+        m.round(x,2.25,.21,.15,1.7,'white',n=10)
+        m.box(x,2.25,1.88,.32,.31,.14,'stone')
     for i in range(7):
-        m.box((i-3)*.36,2.24,2.80,.24,.046,.16,'stone')
-    m.round(0,1.9,3.13,.32,.11,'stone',n=12)
-    m.taper(0,1.9,3.24,.41,.30,.41,.57,'dark')
+        m.box((i-3)*.36,2.24,3.48,.24,.046,.16,'stone')
+    m.round(0,1.9,3.81,.32,.11,'stone',n=12)
+    m.taper(0,1.9,3.92,.41,.30,.41,.57,'dark')
     for side in (-1,1):
-        m.taper(side*.21,1.9,3.30,.26,.24,.29,.56,'stone')
+        m.taper(side*.21,1.9,3.98,.26,.24,.29,.56,'stone')
     for x,y in [(-2.5,-3.5),(2.5,0),(-2.5,3)]:
         m.box(x,y,0,1.3,1.35,.25,'white')
-        m.round(x,y,.25,.58,1.1,'stone',n=20)
-        m.round(x,y,1.35,.7,.12,'white',n=20)
-        m.round(x,y,1.47,.61,.35,'stone',top=.15,n=20)
+        m.round(x,y,.25,.58,1.7,'stone',n=20)
+        m.round(x,y,1.95,.7,.12,'white',n=20)
+        m.round(x,y,2.07,.61,.35,'stone',top=.15,n=20)
         m.box(x,y+.58,.6,.36,.025,.48,'dark')
         for dx in (-.27,.27):
             m.round(x+dx,y+.57,.3,.055,.9,'white',n=8)

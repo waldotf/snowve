@@ -4,11 +4,14 @@ Nine Garrisons, Althing, Huey Teocalli, Tintagel Castle and Via Appia visible me
 and diffuse atlas: original procedural assets authored for this repository in
 `tools/wonder-models/`. Includes both completed and half-built geometry.
 
-GR2 structure, the retained wonder skeletons and two-triangle TreeCut mesh:
-Firaxis Games / Civilization V, using the locally installed Hagia Sophia as the
-conversion template. The original visible Hagia Sophia meshes are replaced.
-The wrappers reference the game's own Wonder_DecisionTree.ddtxml,
-Generic_Grey_8.dds and Unit_Irradiance.dds; these built-ins are not copied here.
+Ground decals (Skirm_*_Ground*.dds, SkirmWonder_Ground*.dds): painted for this
+repository from each model's footprint (`tools/wonder-models/make_ground_decals.py`).
+
+GR2 structure, skeletons, ground quads with their LandmarkShader materials and the
+tree-cutter mesh: Firaxis Games / Civilization V, using the locally installed
+Mausoleum of Halicarnassus (Ancient Wonders DLC) as the conversion template. Its
+building meshes and textures are replaced. The wrappers reference the game's own
+Unit_Irradiance.dds, which is not copied here.
 
 Conversion: Nexus Buddy 2 by Deliverator,
 https://github.com/deliverator23/Nexus-Buddy-2
