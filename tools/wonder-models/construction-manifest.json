@@ -1,0 +1,112 @@
+[
+  {
+    "name": "nine_garrisons_hb",
+    "vertices": 1024,
+    "triangles": 1600,
+    "status": "authoring_source",
+    "up_axis": "Z",
+    "material_revision": 8,
+    "texture_size": [
+      1024,
+      1024
+    ],
+    "maps": [
+      "diffuse",
+      "normal",
+      "height",
+      "specular"
+    ],
+    "state": "UnderConstruction",
+    "completed_model": "nine_garrisons",
+    "origin_matches_completed": true,
+    "stage_type": "static_half_built"
+  },
+  {
+    "name": "althing_hb",
+    "vertices": 1248,
+    "triangles": 2248,
+    "status": "authoring_source",
+    "up_axis": "Z",
+    "material_revision": 8,
+    "texture_size": [
+      1024,
+      1024
+    ],
+    "maps": [
+      "diffuse",
+      "normal",
+      "height",
+      "specular"
+    ],
+    "state": "UnderConstruction",
+    "completed_model": "althing",
+    "origin_matches_completed": true,
+    "stage_type": "static_half_built"
+  },
+  {
+    "name": "huey_teocalli_hb",
+    "vertices": 700,
+    "triangles": 1108,
+    "status": "authoring_source",
+    "up_axis": "Z",
+    "material_revision": 8,
+    "texture_size": [
+      1024,
+      1024
+    ],
+    "maps": [
+      "diffuse",
+      "normal",
+      "height",
+      "specular"
+    ],
+    "state": "UnderConstruction",
+    "completed_model": "huey_teocalli",
+    "origin_matches_completed": true,
+    "stage_type": "static_half_built"
+  },
+  {
+    "name": "tintagel_castle_hb",
+    "vertices": 502,
+    "triangles": 840,
+    "status": "authoring_source",
+    "up_axis": "Z",
+    "material_revision": 8,
+    "texture_size": [
+      1024,
+      1024
+    ],
+    "maps": [
+      "diffuse",
+      "normal",
+      "height",
+      "specular"
+    ],
+    "state": "UnderConstruction",
+    "completed_model": "tintagel_castle",
+    "origin_matches_completed": true,
+    "stage_type": "static_half_built"
+  },
+  {
+    "name": "via_appia_hb",
+    "vertices": 1660,
+    "triangles": 2916,
+    "status": "authoring_source",
+    "up_axis": "Z",
+    "material_revision": 8,
+    "texture_size": [
+      1024,
+      1024
+    ],
+    "maps": [
+      "diffuse",
+      "normal",
+      "height",
+      "specular"
+    ],
+    "state": "UnderConstruction",
+    "completed_model": "via_appia",
+    "origin_matches_completed": true,
+    "stage_type": "static_half_built"
+  }
+]

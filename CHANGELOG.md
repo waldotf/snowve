@@ -18,6 +18,9 @@
 ### Wonders
 
 - Forbidden Palace: unlocked with Civil Service (was Chemistry), costs 300 Production (was 400). +2 Production from Workshops and +50% Production towards Workshops and Aqueducts in all cities (was +1 Production from Workshops, Windmills and Factories and +50% Production towards them).
+- Althing, Tintagel Castle, Nine Garrisons, Via Appia and Huey Teocalli have their own 3D models in the city instead of the models of Petra, the Porcelain Tower and the Hanging Gardens, each with its own half-built state. Original low-poly models made for this mod (sources and build scripts in `tools/wonder-models/`), converted with Nexus Buddy 2 using the Mausoleum of Halicarnassus as the template, so each stands on a soft ground decal like Firaxis' own wonders.
+- Technical: the game ignores wonder art defines registered in this package (the first attempt in November made the city disappear), so the art types are added to a copy of BNW's `Civ5ArtDefines_Expansion2_Wonders.xml` in `Mods/Skirmish Mod/Building Art/Wonders/`, which replaces the original. BNW's own wonders are unchanged.
+- Unchanged: these wonders still show the completion image of Petra, the Porcelain Tower and the Hanging Gardens, and the Great Firewall still uses the Terracotta Army's model.
 
 ### Buildings
 
