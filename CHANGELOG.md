@@ -51,6 +51,7 @@
 - **Moors** – Granadine Cavalry: needs 1 Horse, like the Lancer.
 - **Moldova** – Castel: unlocked with Machinery (was Chivalry).
 - **Hittites** – Lion's Gate: costs 60 Production (was 75).
+- Lobby tier list: Colombia B → A.
 
 ### Interface
 

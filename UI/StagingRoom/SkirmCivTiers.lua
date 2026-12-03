@@ -60,7 +60,8 @@ M.A = {
 	"Argentina",
 	"Wales",
 	"Texas",
-	"Lithuania"
+	"Lithuania",
+	"Colombia"
 }
 
 M.B = {
@@ -81,7 +82,6 @@ M.B = {
 	"Qin",
 	"Netherlands",
 	"Songhai",
-	"Colombia",
 	"Triumvirate",
 	"Paraguay",
 	"Olmec",
