@@ -137,7 +137,8 @@ Until W3 the template was Hagia Sophia (three models, no ground decal).
 Scale: one source unit is `WORLD_PER_UNIT` = 1.92 game units (1.2 until W1, 1.44 in W3),
 from BR2 scale `BR2_SCALE` = 7.68 times art scale `ART_SCALE` = 0.25, all in
 `export_br2.py`. The art scale also sizes the template's ground quad (about 40 game
-units), which has to cover every footprint.
+units), which has to cover every footprint. Since W5 the buildings are also stretched
+1.5x in height (`HEIGHT_SCALE`); footprints and ground decals keep their size.
 
 Material pass 7 (`materials.py`) is warmer and brighter. Content pass for W4: Althing's
 escarpment is higher, its booths stand closer with turf roofs and a tall red flag;

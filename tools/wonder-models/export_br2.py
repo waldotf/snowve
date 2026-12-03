@@ -20,12 +20,14 @@ def unit(v):
     return tuple(x/length for x in v)
 
 
-def export(source,target,bone,scale=24):
+def export(source,target,bone,scale=24,height=1.0):
     vertices=[];uvs=[];faces=[]
     for line in source.read_text().splitlines():
         s=line.split()
         if not s: continue
-        if s[0]=='v': vertices.append(tuple(float(x)*scale for x in s[1:]))
+        if s[0]=='v':
+            x,y,z=(float(v) for v in s[1:4])
+            vertices.append((x*scale,y*scale,z*scale*height))
         elif s[0]=='vt': uvs.append(tuple(map(float,s[1:])))
         elif s[0]=='f': faces.append([tuple(int(i)-1 for i in x.split('/')) for x in s[1:]])
     identity=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]
@@ -61,6 +63,9 @@ def export(source,target,bone,scale=24):
 WORLD_PER_UNIT=1.92
 ART_SCALE=0.25
 BR2_SCALE=WORLD_PER_UNIT/ART_SCALE
+# Vertical stretch of the buildings only (footprints and ground decals keep their size):
+# vanilla wonders are about as tall as they are wide, the low-poly sources much flatter.
+HEIGHT_SCALE=1.5
 STATES=(('','Halicarnassus'),('_hb','HB_Halicarnassus'))
 
 
@@ -68,5 +73,5 @@ if __name__=='__main__':
     for name in ('nine_garrisons','althing','huey_teocalli','tintagel_castle','via_appia'):
         for suffix,bone in STATES:
             stem=name+suffix
-            count=export(ROOT/'assets'/name/(stem+'.obj'),ROOT/'.toolchain/br2'/(stem+'.br2'),bone,BR2_SCALE)
+            count=export(ROOT/'assets'/name/(stem+'.obj'),ROOT/'.toolchain/br2'/(stem+'.br2'),bone,BR2_SCALE,HEIGHT_SCALE)
             print(stem,count,'triangles')

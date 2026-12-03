@@ -3,7 +3,7 @@
   "checks": [
     {
       "building": "BUILDING_NINE_GARRISONS",
-      "sha256": "4b04e36b562043f2066f85c7855398e102731328cff72a63b65be9e74699f935",
+      "sha256": "5f2e652fb6f758786337aaaff7e2864d11a1329ba646e2cd6685120ed03542b8",
       "reference_checks": "passed",
       "native_round_trip": "passed_without_gsd",
       "construction_triangles": 1600,
@@ -13,7 +13,7 @@
     },
     {
       "building": "BUILDING_ALTHING",
-      "sha256": "65b7b23400aaef09986ffb6da240c37ff54e39141b9b476951d3756f08e8cb70",
+      "sha256": "6513acc6539d901bc654b5697077f380bb39d4b3927046e28bd5769247752cf8",
       "reference_checks": "passed",
       "native_round_trip": "passed_without_gsd",
       "construction_triangles": 2024,
@@ -23,7 +23,7 @@
     },
     {
       "building": "BUILDING_LAKE_WONDER",
-      "sha256": "156a2181718b52c9b428ccec047f15337be8fccf67c57ae3389858ec9b5bd1c0",
+      "sha256": "54757dec018eb3dc6a8a00b6807deafbe684d8bf4162650f6fcbedddf0ff7ae3",
       "reference_checks": "passed",
       "native_round_trip": "passed_without_gsd",
       "construction_triangles": 1108,
@@ -33,7 +33,7 @@
     },
     {
       "building": "BUILDING_TINTAGEL",
-      "sha256": "6e0c08dd8f007a7d796a4632b4e2651d40071c15e33723dc0cd01077a1b47212",
+      "sha256": "71a27b713c72fbb70b79b7cf3983d01ee0cab38141db316eda5129b74b084c59",
       "reference_checks": "passed",
       "native_round_trip": "passed_without_gsd",
       "construction_triangles": 840,
@@ -43,7 +43,7 @@
     },
     {
       "building": "BUILDING_APPIAN",
-      "sha256": "0c5d598d68577feb07ad4bbe5dc9c2554d8211d04c1cbad222bdb957f3475430",
+      "sha256": "ea3773ce797de02571c4fde3b28946552aa0420d7e9f02b8802c991b2fa31871",
       "reference_checks": "passed",
       "native_round_trip": "passed_without_gsd",
       "construction_triangles": 2916,
