@@ -1081,6 +1081,103 @@
 		</Row>
 	</Trait_MovesChangeUnitCombats>
 
+	<!-- Hidden "dummy" policies that carry part of a UA. CvPlayerTraits::GrantFreePolicies gives them to the
+	     trait's holder once the game is set up (before the starting units exist, so their free promotions
+	     reach the first Settler) and when a tech enables the trait; they count as free policies. -->
+	<Table name="Trait_FreePolicies">
+		<Column name="TraitType" type="text" reference="Traits(Type)" notnull="true" />
+		<Column name="PolicyType" type="text" reference="Policies(Type)" notnull="true" />
+	</Table>
+	<Trait_FreePolicies>
+		<Row>
+			<TraitType>TRAIT_EPIC_OF_THE_BATTLE</TraitType>
+			<PolicyType>POLICY_DUMMY_AKKAD</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ANNEX_CITY_STATE</TraitType>
+			<PolicyType>POLICY_DUMMY_AUSTRIA</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CALIFORNIA_DREAMING</TraitType>
+			<PolicyType>POLICY_DUMMY_CALI</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_OCEAN_MOVEMENT</TraitType>
+			<PolicyType>POLICY_DUMMY_ENGLAND</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_BONUS_AGAINST_TECH</TraitType>
+			<PolicyType>POLICY_DUMMY_ETHIOPIA</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CONVERTS_LAND_BARBARIANS</TraitType>
+			<PolicyType>POLICY_DUMMY_GERMANY</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_LELKEK</TraitType>
+			<PolicyType>POLICY_DUMMY_GOTH</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_GAELIC</TraitType>
+			<PolicyType>POLICY_DUMMY_IRELAND</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_EIGHT_BANNERS</TraitType>
+			<PolicyType>POLICY_DUMMY_MANCHURIA</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_ANGKOR</TraitType>
+			<PolicyType>POLICY_DUMMY_KHMER</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_MERCHANTS</TraitType>
+			<PolicyType>POLICY_DUMMY_KILWA</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_SCHOLARS_JADE_HALL</TraitType>
+			<PolicyType>POLICY_DUMMY_KOREA</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_LEXICO</TraitType>
+			<PolicyType>POLICY_DUMMY_LEXICO</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_LEXICO</TraitType>
+			<PolicyType>POLICY_DUMMY_MEXICO</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_MANA</TraitType>
+			<PolicyType>POLICY_DUMMY_MAORI</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_NORDIC_BOUNTY</TraitType>
+			<PolicyType>POLICY_DUMMY_NORWAY</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_PRC_HRS</TraitType>
+			<PolicyType>POLICY_DUMMY_PRC</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_PRUSSIA</TraitType>
+			<PolicyType>POLICY_DUMMY_PRUSSIA</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_MC_NIHIL_SINE_DEO</TraitType>
+			<PolicyType>POLICY_DUMMY_ROMANIA</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_LAST_OF_THE_FREE</TraitType>
+			<PolicyType>POLICY_DUMMY_SCOTLAND</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_WESTERNIZATION</TraitType>
+			<PolicyType>POLICY_DUMMY_TURKEY</PolicyType>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_TAMGIAO</TraitType>
+			<PolicyType>POLICY_DUMMY_VIETNAM</PolicyType>
+		</Row>
+	</Trait_FreePolicies>
 	<Table name="Trait_NoTrain">
 		<Column name="TraitType" type="text" />
 		<Column name="UnitClassType" type="text" notnull="true" />
@@ -1713,6 +1810,10 @@
 		<Column name="UniqueLuxuryRequiresNewArea" type="boolean" default="0" />
 		<Column name="RiverTradeRoad" type="boolean" default="0" />
 		<Column name="AngerFreeIntrusionOfCityStates" type="boolean" default="0" />
+		<!-- Las Vegas: RandomUA rolls another civ's trait, UU and UB at game start (CvPlayerTraits::ApplyRandomUATrait);
+		     ExcludeFromRandomUA keeps a trait out of the roll, for traits partly made by code keyed on their civ's type -->
+		<Column name="RandomUA" type="boolean" default="0" />
+		<Column name="ExcludeFromRandomUA" type="boolean" default="0" />
 		<Column name="FreeUnit" type="text" default="NULL" />
 		<Column name="FreeUnitPrereqTech" type="text" default="NULL" />
 		<Column name="CombatBonusImprovement" type="text" default="NULL" />
@@ -1729,6 +1830,9 @@
 		<Column name="FreeBuildingPrereqTech" type="text" default="NULL" />
 		<Column name="CapitalFreeBuildingPrereqTech" type="text" default="NULL" />
 		<Column name="FreeCapitalBuilding" type="text" default="NULL" />
+		<!-- kept in the Capital and every city connected to it once the team has the tech (CvPlayer::DoUpdateTraitConnectedCityBuilding) -->
+		<Column name="ConnectedCityBuilding" type="text" reference="Buildings(Type)" default="NULL" />
+		<Column name="ConnectedCityBuildingPrereqTech" type="text" reference="Technologies(Type)" default="NULL" />
 		<!-- Snowve: the capital gets this building free when it first follows a religion (Croatia; CvCityReligions::CityConvertsReligion) -->
 		<Column name="FreeCapitalBuildingOnReligion" type="text" default="NULL" />
 		<!-- Ashwin: edit kill yield caps here-->
@@ -2772,6 +2876,7 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 		<Row>
 			<ID>11</ID>
@@ -3425,6 +3530,7 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 		<Row>
 			<ID>18</ID>
@@ -5577,6 +5683,9 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<!-- +1 Production and +1 Culture in connected cities at The Wheel (was UI/Civilizations/zulu.lua) -->
+			<ConnectedCityBuilding>BUILDING_ZULU_CITY_CONNECTION</ConnectedCityBuilding>
+			<ConnectedCityBuildingPrereqTech>TECH_THE_WHEEL</ConnectedCityBuildingPrereqTech>
 		</Row>
 		<Row>
 			<ID>42</ID>
@@ -7351,6 +7460,7 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 		<Row>
 			<ID>61</ID>
@@ -7634,6 +7744,7 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 		<Row>
 			<ID>64</ID>
@@ -8194,6 +8305,7 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 		<Row>
 			<ID>70</ID>
@@ -8949,6 +9061,9 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<!-- free in the Capital at Philosophy (was UI/Civilizations/horde.lua) -->
+			<FreeCapitalBuilding>BUILDING_JARLIQ</FreeCapitalBuilding>
+			<CapitalFreeBuildingPrereqTech>TECH_PHILOSOPHY</CapitalFreeBuildingPrereqTech>
 		</Row>
 		<Row>
 			<ID>78</ID>
@@ -9042,6 +9157,7 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 		<Row>
 			<ID>79</ID>
@@ -9609,7 +9725,6 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
-
 		</Row>
 		<Row>
 			<ID>85</ID>
@@ -9893,6 +10008,7 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 		<Row>
 			<ID>88</ID>
@@ -10079,6 +10195,7 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 		<Row>
 			<ID>90</ID>
@@ -11761,6 +11878,7 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 		<Row>
 			<ID>108</ID>
@@ -12041,16 +12159,19 @@
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<HappinessPerReligion>0</HappinessPerReligion>
 			<SciencePerGreatPersonBorn>0</SciencePerGreatPersonBorn>
+			<!-- free in the Capital at Masonry (was UI/Civilizations/mysore.lua) -->
+			<FreeCapitalBuilding>BUILDING_MYSORE_WALLS</FreeCapitalBuilding>
+			<CapitalFreeBuildingPrereqTech>TECH_MASONRY</CapitalFreeBuildingPrereqTech>
 		</Row>
 		<Row>
 			<Type>TRAIT_SWISS_BANKS</Type> 
 			<Description>TXT_KEY_TRAIT_SWISS_BANKS_DESC</Description> 
-			<ShortDescription>TXT_KEY_TRAIT_SWISS_BANKS_SHORT_DESC</ShortDescription> 
+			<ShortDescription>TXT_KEY_TRAIT_SWISS_BANKS_SHORT_DESC</ShortDescription>
 		</Row>
 		<Row>
 			<Type>TRAIT_CALIFORNIA_DREAMING</Type> 
 			<Description>TXT_KEY_TRAIT_CALIFORNIA_DREAMING_DESC</Description> 
-			<ShortDescription>TXT_KEY_TRAIT_CALIFORNIA_DREAMING_SHORT_DESC</ShortDescription> 
+			<ShortDescription>TXT_KEY_TRAIT_CALIFORNIA_DREAMING_SHORT_DESC</ShortDescription>
 		</Row>
 		<Row>
 			<ID>115</ID>
@@ -12093,6 +12214,7 @@
 			<Description>TXT_KEY_TRAIT_JAPAN_BUNKAZAI_DESC</Description>
 			<ShortDescription>TXT_KEY_TRAIT_JAPAN_BUNKAZAI_SHORT_DESC</ShortDescription>
 			<ArchaeologicalSitesTech>TECH_EDUCATION</ArchaeologicalSitesTech>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 		<Row>
 			<ID>113</ID>
@@ -12106,6 +12228,13 @@
 			<Description>TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_DESC</Description>
 			<ShortDescription>TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_SHORT_DESC</ShortDescription>
 			<GreatWriterCultureModifier>50</GreatWriterCultureModifier>
+		</Row>
+		<Row>
+			<ID>120</ID>
+			<Type>TRAIT_VEGAS</Type>
+			<Description>TXT_KEY_TRAIT_VEGAS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_VEGAS_SHORT</ShortDescription>
+			<RandomUA>true</RandomUA>
 		</Row>
 	</Traits>
 

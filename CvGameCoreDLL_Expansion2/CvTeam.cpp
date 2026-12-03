@@ -6229,6 +6229,8 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 			// Update our traits (some may have become obsolete)
 			kPlayer.GetPlayerTraits()->Reset();
 			kPlayer.GetPlayerTraits()->InitPlayerTraits();
+			kPlayer.GetPlayerTraits()->GrantFreePolicies();
+			kPlayer.DoUpdateTraitConnectedCityBuilding();
 			kPlayer.recomputePolicyCostModifier();
 
 			// Does our trait give us a new unit when we reach this tech?

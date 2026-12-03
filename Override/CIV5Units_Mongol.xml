@@ -1286,6 +1286,207 @@
 
 	<!-- california -->
 
+	<Row Tag="TXT_KEY_CIV_VEGAS_DESC">
+		<Text>Las Vegas</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_VEGAS_SHORT_DESC">
+		<Text>Las Vegas</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_VEGAS_ADJECTIVE">
+		<Text>Mafia</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_VEGAS">
+		<Text>At game start, receive the Unique Ability of a random civilization, and two of these from other civilizations, picked at random: a Unique Unit, a Unique Building, a Unique Improvement. Every Las Vegas in the game receives the same ones.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_VEGAS_SHORT">
+		<Text>Beating the Odds</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_DAWN_VEGAS_TEXT">
+		<Text>Good Evening, Mr. Siegel, cunning and notorious kingpin of Las Vegas. Although your rise to power was cut short, your brash and defiant nature solidified your place as the face of a generation in America's city of lights. After taking part in the assassination of Salvatore Maranzano, the Boss of all Bosses in the American Mafia, you quickly established yourself as a ruthless and cutthroat capo in your own right. Your role as a Mafia power on the West Coast solidified organized crime presences not only in Las Vegas, but throughout California as well.[NEWLINE][NEWLINE]Bugsy, Las Vegas once again requires the service of a ruthless strongman, one who can return the family to its rightful reputation. Can you grease the palms of the powers-that-be, or will you work to conquer your enemies through illicit trade? Can you build a civilization that will stand the test of time?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_BUGSY_SIEGEL">
+		<Text>Bugsy Siegel</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_BUGSY_SIEGEL_PEDIA">
+		<Text>Bugsy Siegel was shot to death in his girlfriend's home in Hollywood, California.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL_FACT_1">
+		<Text>The Flamingo Hotel opened in 1946.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL_LIVED">
+		<Text>1906 - 1947 AD</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL_NAME">
+		<Text>Bugsy Siegel</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL_SUBTITLE">
+		<Text>Capo of Las Vegas</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL_TITLES_1">
+		<Text>Mob Boss</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_FACTOID_HEADING">
+		<Text>Factoids</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_FACTOID_TEXT">
+		<Text><!-- Add Civilopedia text here --></Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_HEADING_2">
+		<Text>Terrain</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_HEADING_3">
+		<Text>Tourism</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_HEADING_4">
+		<Text>The Strip</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_HEADING_5">
+		<Text>Government</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_TEXT">
+		<Text>Las Vegas</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_TEXT_1">
+		<Text>A young Mexican scout named Rafael Rivera is credited as the first non-Native American to encounter the valley, in 1829. Trader Antonio Armijo led a 60-man party along the Spanish Trail to Los Angeles, California in 1829. The area was named Las Vegas, which is Spanish for "the meadows", as it featured abundant wild grasses, as well as desert spring waters for westward travelers. The year 1844 marked the arrival of John C. Fremont, whose writings helped lure pioneers to the area. Downtown Las Vegas' Fremont Street is named after him.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_TEXT_2">
+		<Text>Las Vegas is situated within Clark County in a basin on the floor of the Mojave Desert and is surrounded by mountain ranges on all sides. Much of the landscape is rocky and arid with desert vegetation and wildlife. It can be subjected to torrential flash floods, although much has been done to mitigate the effects of flash floods through improved drainage systems.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_TEXT_3">
+		<Text>The major attractions in Las Vegas are the casinos and the hotels, although in recent years other new attractions have begun to emerge. Most casinos in the downtown area are located on the Fremont Street Experience, The Stratosphere being one of the exceptions. Fremont East, adjacent to the Fremont Street Experience, was granted variances to allow bars to be closer together, similar to the Gaslamp Quarter of San Diego, the goal being to attract a different demographic than the Strip attracts.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_TEXT_4">
+		<Text>The center of the gambling and entertainment industry, however, is located on the Las Vegas Strip, outside the city limits in the surrounding unincorporated communities of Paradise and Winchester in Clark County. The largest and most notable casinos and buildings are located there.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_TEXT_5">
+		<Text>The city of Las Vegas government operates as a council–manager government. The Mayor sits as a Council member-at-large and presides over all of the City Council meetings. In the event that the Mayor cannot preside over a City Council meeting, the Mayor Pro-Tem is the presiding officer of the meeting until such time as the Mayor returns to his/her seat. The City Manager is responsible for the administration and the day-to-day operations of all municipal services and city departments. The City Manager maintains intergovernmental relationships with federal, state, county and other local governments.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_VEGAS_TITLE">
+		<Text>Las Vegas</Text>
+	</Row>
+	<Row Tag="TXT_KEY_VEGAS_ROLLED_HEADING">
+		<Text>[COLOR_POSITIVE_TEXT]Beating the Odds[ENDCOLOR] rolled:</Text>
+	</Row>
+	<Row Tag="TXT_KEY_VEGAS_ROLLED_UNIT">
+		<Text>Unique Unit: {1_Unit} (replaces {2_Unit})</Text>
+	</Row>
+	<Row Tag="TXT_KEY_VEGAS_ROLLED_BUILDING">
+		<Text>Unique Building: {1_Building} (replaces {2_Building})</Text>
+	</Row>
+	<Row Tag="TXT_KEY_VEGAS_ROLLED_IMPROVEMENT">
+		<Text>Unique Improvement: {1_Improvement}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_0">
+		<Text>Flamingo</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_1">
+		<Text>Caesars Palace</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_2">
+		<Text>The Sands</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_3">
+		<Text>Bellagio</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_4">
+		<Text>Stardust</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_5">
+		<Text>Desert Inn</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_6">
+		<Text>MGM Grand</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_7">
+		<Text>The Venetian</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_8">
+		<Text>Golden Nugget</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_9">
+		<Text>Wynn</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_10">
+		<Text>The Mirage</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_11">
+		<Text>Sahara</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_12">
+		<Text>Riviera</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_13">
+		<Text>Tropicana</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_14">
+		<Text>The Dunes</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_15">
+		<Text>Binion's Horseshoe</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_16">
+		<Text>Circus Circus</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_17">
+		<Text>Luxor</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_18">
+		<Text>Mandalay Bay</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_19">
+		<Text>Excalibur</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_20">
+		<Text>New York-New York</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_21">
+		<Text>Paris Las Vegas</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_22">
+		<Text>The Cosmopolitan</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_23">
+		<Text>Aria</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_24">
+		<Text>Treasure Island</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_25">
+		<Text>The Palazzo</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_26">
+		<Text>Fontainebleau</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_27">
+		<Text>Resorts World</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_28">
+		<Text>Planet Hollywood</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_29">
+		<Text>El Cortez</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_30">
+		<Text>Four Queens</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_31">
+		<Text>Golden Gate</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_32">
+		<Text>The Frontier</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_33">
+		<Text>Hacienda</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_34">
+		<Text>Aladdin</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_35">
+		<Text>The Palms</Text>
+	</Row>
 	<Row Tag="TXT_KEY_CIV_CALI_DESC">				
 		<Text>California State</Text>
 	</Row>

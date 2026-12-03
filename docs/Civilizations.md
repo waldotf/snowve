@@ -70,60 +70,61 @@ This document provides comprehensive information about the civilizations availab
 57. [Kilwa](#kilwa)
 58. [Kongo](#kongo)
 59. [Korea](#korea)
-60. [Lithuania](#lithuania)
-61. [Macedonia](#macedonia)
-62. [Madagascar](#madagascar)
-63. [Manchuria](#manchuria)
-64. [Maori](#maori)
-65. [Maurya](#maurya)
-66. [Maya](#maya)
-67. [Mexico](#mexico)
-68. [Mongolia](#mongolia)
-69. [Moors](#moors)
-70. [Morocco](#morocco)
-71. [Mysore](#mysore)
-72. [Nabataea](#nabataea)
-73. [Netherlands](#netherlands)
-74. [New Zealand](#new-zealand)
-75. [Normandy](#normandy)
-76. [Norway](#norway)
-77. [Nubia](#nubia)
-78. [Oman](#oman)
-79. [Ottomans](#ottomans)
-80. [Papal States](#papal-states)
-81. [People's Republic of China](#peoples-republic-of-china)
-82. [Persia](#persia)
-83. [Philippines](#philippines)
-84. [Phoenicia](#phoenicia)
-85. [Poland](#poland)
-86. [Polynesia](#polynesia)
-87. [Portugal](#portugal)
-88. [Prussia](#prussia)
-89. [Quebec](#quebec)
-90. [Romania](#romania)
-91. [Rome](#rome)
-92. [Russia](#russia)
-93. [Scotland](#scotland)
-94. [Shoshone](#shoshone)
-95. [Siam](#siam)
-96. [Sioux](#sioux)
-97. [Songhai](#songhai)
-98. [Spain](#spain)
-99. [Sumeria](#sumeria)
-100. [Sweden](#sweden)
-101. [Switzerland](#switzerland)
-102. [The UAE](#the-uae)
-103. [Tibet](#tibet)
-104. [Timurids](#timurids)
-105. [Tokugawa Shogunate](#tokugawa-shogunate)
-106. [Tonga](#tonga)
-107. [Turkey](#turkey)
-108. [Ukraine](#ukraine)
-109. [Venice](#venice)
-110. [Vietnam](#vietnam)
-111. [Wales](#wales)
-112. [Zimbabwe](#zimbabwe)
-113. [Zulus](#zulus)
+60. [Las Vegas](#las-vegas)
+61. [Lithuania](#lithuania)
+62. [Macedonia](#macedonia)
+63. [Madagascar](#madagascar)
+64. [Manchuria](#manchuria)
+65. [Maori](#maori)
+66. [Maurya](#maurya)
+67. [Maya](#maya)
+68. [Mexico](#mexico)
+69. [Mongolia](#mongolia)
+70. [Moors](#moors)
+71. [Morocco](#morocco)
+72. [Mysore](#mysore)
+73. [Nabataea](#nabataea)
+74. [Netherlands](#netherlands)
+75. [New Zealand](#new-zealand)
+76. [Normandy](#normandy)
+77. [Norway](#norway)
+78. [Nubia](#nubia)
+79. [Oman](#oman)
+80. [Ottomans](#ottomans)
+81. [Papal States](#papal-states)
+82. [People's Republic of China](#peoples-republic-of-china)
+83. [Persia](#persia)
+84. [Philippines](#philippines)
+85. [Phoenicia](#phoenicia)
+86. [Poland](#poland)
+87. [Polynesia](#polynesia)
+88. [Portugal](#portugal)
+89. [Prussia](#prussia)
+90. [Quebec](#quebec)
+91. [Romania](#romania)
+92. [Rome](#rome)
+93. [Russia](#russia)
+94. [Scotland](#scotland)
+95. [Shoshone](#shoshone)
+96. [Siam](#siam)
+97. [Sioux](#sioux)
+98. [Songhai](#songhai)
+99. [Spain](#spain)
+100. [Sumeria](#sumeria)
+101. [Sweden](#sweden)
+102. [Switzerland](#switzerland)
+103. [The UAE](#the-uae)
+104. [Tibet](#tibet)
+105. [Timurids](#timurids)
+106. [Tokugawa Shogunate](#tokugawa-shogunate)
+107. [Tonga](#tonga)
+108. [Turkey](#turkey)
+109. [Ukraine](#ukraine)
+110. [Venice](#venice)
+111. [Vietnam](#vietnam)
+112. [Wales](#wales)
+113. [Zimbabwe](#zimbabwe)
+114. [Zulus](#zulus)
 
 ---
 
@@ -379,7 +380,7 @@ Unique units that replaces the Knight. Has a major combat bonus against Melee (5
 ## Aztecs
 **Leader**: Montezuma
 
-**Drafter tier**: B (rating 3.17)
+**Drafter tier**: C (rating 3.17)
 
 ### Unique Ability: Sacrificial Captives
 Gains Culture for the empire from each enemy unit killed. Whenever a unit is trained in a city, the borders of the city will grow.
@@ -396,7 +397,7 @@ Gains Culture for the empire from each enemy unit killed. Whenever a unit is tra
 ## Babylon
 **Leader**: Nebuchadnezzar II
 
-**Drafter tier**: C (rating 2.33)
+**Drafter tier**: D (rating 2.33)
 
 ### Unique Ability: Ingenuity
 Recieve a free Great Scientist on the discovery of Philosophy. Great Scientist slots provide +1 Production when worked.
@@ -1437,6 +1438,20 @@ Unique Kongo unit which replaces the Swordsman. Has a higher Combat Strength and
 
 #### Seowon (Replaces: Public School)
 In addition to the effects of a Public School, the Seowon provides +2 Science from Luxury Resources.
+
+---
+
+---
+
+## Las Vegas
+**Leader**: Bugsy Siegel
+
+**Drafter tier**: B (rating 3.40)
+
+### Unique Ability: Beating the Odds
+At game start, receive the Unique Ability of a random civilization, and two of these from other civilizations, picked at random: a Unique Unit, a Unique Building, a Unique Improvement. Every Las Vegas in the game receives the same ones.
+
+Las Vegas has no unique units, buildings or improvements of its own. The roll draws from the playable civilizations, leaving out the abilities, units and improvements that only work for their own civilization. A Unique Improvement roll gives all of that civilization's unique improvements (the Netherlands' Polder comes with its water Polder).
 
 ---
 
@@ -2645,5 +2660,5 @@ Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a fi
 
 ## Notes
 
-- **Total Civilizations**: 113 playable civilizations.
+- **Total Civilizations**: 114 playable civilizations.
 - **Source**: last checked against the game on 26 October 2026.

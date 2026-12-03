@@ -223,9 +223,12 @@ void DoSnowveCivUnitMoveEffects(CvUnit& kUnit)
 		kUnit.setHasPromotion(eMountaineerActive, bNearMountain);
 	}
 
-	// Akkad and Turkey Great General auras (akkad.lua, turkey.lua).
+	// Akkad and Turkey Great General auras (akkad.lua, turkey.lua). Akkad's is its UA, keyed on the trait
+	// so a Las Vegas that rolled it gets it too; Turkey's only reaches its unique units, so it stays on the civ.
 	const char* szCivKey = GET_PLAYER(kUnit.getOwner()).getCivilizationTypeKey();
-	if(szCivKey != NULL && strcmp(szCivKey, "CIVILIZATION_LITE_AKKAD") == 0)
+	static const TraitTypes eAkkadTrait = (TraitTypes)GC.getInfoTypeForString("TRAIT_EPIC_OF_THE_BATTLE", true);
+	CvPlayerTraits* pkOwnerTraits = GET_PLAYER(kUnit.getOwner()).GetPlayerTraits();
+	if(eAkkadTrait != NO_TRAIT && pkOwnerTraits != NULL && pkOwnerTraits->HasTrait(eAkkadTrait))
 	{
 		static const PromotionTypes eAkkadAura = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_LITE_AKKAD_CITY_BONUS", true);
 		SnowveGeneralAuraOnMove(kUnit, eAkkadAura, true);

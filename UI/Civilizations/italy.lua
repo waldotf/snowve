@@ -14,7 +14,7 @@ include("snowveutilities.lua")
 -- Ideology branches have no building and never trigger.
 
 local iCiv = GameInfoTypes["CIVILIZATION_ITALY"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 
 local tBranchBuildings = {
 	POLICY_BRANCH_TRADITION   = "BUILDING_ITALY_TRAIT_TRADITION",
@@ -30,7 +30,7 @@ local tBranchBuildings = {
 
 function Italy_OnPolicyAdopted(playerID, policyID)
 	local player = Players[playerID]
-	if player == nil or player:GetCivilizationType() ~= iCiv then
+	if player == nil or not SnowvePlayerHasTraitOf(player, iCiv) then
 		return
 	end
 	local policy = GameInfo.Policies[policyID]

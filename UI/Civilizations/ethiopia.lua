@@ -1,9 +1,8 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_ETHIOPIA"]
-local iPol = GameInfoTypes["POLICY_DUMMY_ETHIOPIA"]
 local iFoodBuilding = GameInfoTypes["BUILDING_DUMMY_ETHIOPIA"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 
 local function EthiopiaSyncWonderFood(player)
     local capital = player:GetCapitalCity()
@@ -21,7 +20,7 @@ end
 
 function EthiopiaNationalWonderBuilt(playerID, cityID, buildingID)
     local player = Players[playerID]
-    if not player:IsAlive() or player:GetCivilizationType() ~= iCiv then
+    if not player:IsAlive() or not SnowvePlayerHasTraitOf(player, iCiv) then
         return
     end
 
@@ -35,13 +34,12 @@ end
 
 function EthiopiaWonderFoodSync(playerID)
     local player = Players[playerID]
-    if player:IsAlive() and player:GetCivilizationType() == iCiv then
+    if player:IsAlive() and SnowvePlayerHasTraitOf(player, iCiv) then
         EthiopiaSyncWonderFood(player)
     end
 end
 
 if bIsActive then
-    GiveDummyPolicy(iCiv, iPol)
     GameEvents.CityConstructed.Add(EthiopiaNationalWonderBuilt)
     GameEvents.PlayerDoTurn.Add(EthiopiaWonderFoodSync)
 end

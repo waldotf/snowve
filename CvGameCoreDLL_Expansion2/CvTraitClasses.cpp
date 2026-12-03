@@ -12,6 +12,68 @@
 #include "CvInfosSerializationHelper.h"
 #include "CvDiplomacyAI.h"
 #include "CvGrandStrategyAI.h"
+#include "CvTechClasses.h"
+#include "CvDatabaseUtility.h"
+
+// Las Vegas (Traits.RandomUA): drop a civ table's own unique units and buildings, except the rows
+// marked ExcludeFromRandomUA, so only the rolled ones are left.
+static void SnowveClearRandomUAOverrides(CvCivilizationInfo& kCiv)
+{
+	const int iNumUnitClasses = GC.getNumUnitClassInfos();
+	for(int iClass = 0; iClass < iNumUnitClasses; iClass++)
+	{
+		if(kCiv.isCivilizationUnitOverridden(iClass) && !kCiv.isCivilizationUnitExcludedFromRandomUA(iClass))
+		{
+			CvUnitClassInfo* pkUnitClass = GC.getUnitClassInfo((UnitClassTypes)iClass);
+			if(pkUnitClass)
+			{
+				kCiv.setCivilizationUnitOverride(iClass, pkUnitClass->getDefaultUnitIndex(), false);
+			}
+		}
+	}
+
+	const int iNumBuildingClasses = GC.getNumBuildingClassInfos();
+	for(int iClass = 0; iClass < iNumBuildingClasses; iClass++)
+	{
+		if(kCiv.isCivilizationBuildingOverridden(iClass) && !kCiv.isCivilizationBuildingExcludedFromRandomUA(iClass))
+		{
+			CvBuildingClassInfo* pkBuildingClass = GC.getBuildingClassInfo((BuildingClassTypes)iClass);
+			if(pkBuildingClass)
+			{
+				kCiv.setCivilizationBuildingOverride(iClass, pkBuildingClass->getDefaultBuildingIndex(), false);
+			}
+		}
+	}
+}
+
+// A fresh CvCivilizationInfo for eCiv, read from the game database the way
+// CvDllDatabaseUtility::PrefetchCollection fills the global table. The caller owns it.
+static CvCivilizationInfo* SnowveLoadPrivateCivilizationInfo(CivilizationTypes eCiv)
+{
+	if(eCiv == NO_CIVILIZATION)
+	{
+		return NULL;
+	}
+
+	char szWhere[64];
+	sprintf_s(szWhere, "ID = %d", (int)eCiv);
+
+	Database::Results kResults;
+	CvDatabaseUtility kUtility;
+	if(!DB.SelectWhere(kResults, "Civilizations", szWhere) || !kResults.Step())
+	{
+		return NULL;
+	}
+
+	CvCivilizationInfo* pkInfo = FNEW(CvCivilizationInfo, c_eCiv5GameplayDLL, 0);
+	if(!pkInfo->CacheResults(kResults, kUtility))
+	{
+		delete pkInfo;
+		return NULL;
+	}
+
+	return pkInfo;
+}
 
 #include "LintFree.h"
 
@@ -104,6 +166,8 @@ CvTraitEntry::CvTraitEntry() :
 	m_eFreeBuilding(NO_BUILDING),
 
 	m_eFreeCapitalBuilding(NO_BUILDING),
+	m_eConnectedCityBuilding(NO_BUILDING),
+	m_eConnectedCityBuildingPrereqTech(NO_TECH),
 	m_eFreeBuildingPrereqTech(NO_TECH),
 	m_eCapitalFreeBuildingPrereqTech(NO_TECH),
 
@@ -133,6 +197,8 @@ CvTraitEntry::CvTraitEntry() :
 	m_bCrossesMountainsAfterGreatGeneral(false),
 	m_bMayaCalendarBonuses(false),
 	m_bNoAnnexing(false),
+	m_bRandomUA(false),
+	m_bExcludeFromRandomUA(false),
 	m_bTechFromCityConquer(false),
 	m_bUniqueLuxuryRequiresNewArea(false),
 
@@ -699,6 +765,18 @@ BuildingTypes CvTraitEntry::GetFreeCapitalBuilding() const
 	return m_eFreeCapitalBuilding;
 }
 
+/// Building kept in the Capital and every city connected to it (Zulu)
+BuildingTypes CvTraitEntry::GetConnectedCityBuilding() const
+{
+	return m_eConnectedCityBuilding;
+}
+
+/// Tech the team needs before ConnectedCityBuilding is placed, or NO_TECH
+TechTypes CvTraitEntry::GetConnectedCityBuildingPrereqTech() const
+{
+	return m_eConnectedCityBuildingPrereqTech;
+}
+
 /// Accessor: free building in each city conquered
 BuildingTypes CvTraitEntry::GetFreeBuildingOnConquest() const
 {
@@ -843,6 +921,24 @@ bool CvTraitEntry::IsMayaCalendarBonuses() const
 bool CvTraitEntry::IsNoAnnexing() const
 {
 	return m_bNoAnnexing;
+}
+
+/// Accessor: the policies this trait's holder gets (Trait_FreePolicies)
+const std::vector<PolicyTypes>& CvTraitEntry::GetFreePolicies() const
+{
+	return m_aeFreePolicies;
+}
+
+/// Accessor: does this trait roll another civ's trait, unique unit and unique building at game start (Las Vegas)?
+bool CvTraitEntry::IsRandomUA() const
+{
+	return m_bRandomUA;
+}
+
+/// Accessor: is this trait never rolled for a RandomUA civ?
+bool CvTraitEntry::IsExcludeFromRandomUA() const
+{
+	return m_bExcludeFromRandomUA;
 }
 
 /// Accessor: does this civ get a tech from conquering a city?
@@ -1324,6 +1420,18 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 		m_eFreeCapitalBuilding = (BuildingTypes)GC.getInfoTypeForString(szTextVal, true);
 	}
 
+	szTextVal = kResults.GetText("ConnectedCityBuilding");
+	if(szTextVal)
+	{
+		m_eConnectedCityBuilding = (BuildingTypes)GC.getInfoTypeForString(szTextVal, true);
+	}
+
+	szTextVal = kResults.GetText("ConnectedCityBuildingPrereqTech");
+	if(szTextVal)
+	{
+		m_eConnectedCityBuildingPrereqTech = (TechTypes)GC.getInfoTypeForString(szTextVal, true);
+	}
+
 	szTextVal = kResults.GetText("FreeBuildingOnConquest");
 	if(szTextVal)
 	{
@@ -1357,6 +1465,8 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_bUniqueLuxuryRequiresNewArea = kResults.GetBool("UniqueLuxuryRequiresNewArea");
 	m_bRiverTradeRoad = kResults.GetBool("RiverTradeRoad");
 	m_bAngerFreeIntrusionOfCityStates = kResults.GetBool("AngerFreeIntrusionOfCityStates");
+	m_bRandomUA = kResults.GetBool("RandomUA");
+	m_bExcludeFromRandomUA = kResults.GetBool("ExcludeFromRandomUA");
 
 	//Arrays
 	const char* szTraitType = GetType();
@@ -1609,6 +1719,25 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 		}
 	}
 
+	// Trait_FreePolicies
+	{
+		m_aeFreePolicies.clear();
+
+		std::string strKey("Trait_FreePolicies");
+		Database::Results* pResults = kUtility.GetResults(strKey);
+		if (pResults == NULL)
+		{
+			pResults = kUtility.PrepareResults(strKey, "SELECT Policies.ID FROM Trait_FreePolicies inner join Policies on Trait_FreePolicies.PolicyType = Policies.Type where TraitType = ?");
+		}
+
+		pResults->Bind(1, szTraitType);
+
+		while (pResults->Step())
+		{
+			m_aeFreePolicies.push_back((PolicyTypes)pResults->GetInt(0));
+		}
+	}
+
 	// FreeResourceXCities
 	{
 		// Init vector
@@ -1692,6 +1821,14 @@ CvTraitEntry* CvTraitXMLEntries::GetEntry(int index)
 //=====================================
 /// Constructor
 CvPlayerTraits::CvPlayerTraits()
+	: m_pkRandomUACivilizationInfo(NULL)
+	, m_eRandomGrantedTrait(NO_TRAIT)
+	, m_eRandomGrantedUUClass(NO_UNITCLASS)
+	, m_eRandomGrantedUUType(NO_UNIT)
+	, m_eRandomGrantedUBClass(NO_BUILDINGCLASS)
+	, m_eRandomGrantedUBType(NO_BUILDING)
+	, m_eRandomGrantedUICiv(NO_CIVILIZATION)
+	, m_bRandomUAStartStateProcessed(false)
 {
 }
 
@@ -1699,6 +1836,7 @@ CvPlayerTraits::CvPlayerTraits()
 CvPlayerTraits::~CvPlayerTraits(void)
 {
 	Uninit();
+	DeleteRandomUACivilizationInfo();
 }
 
 /// Initialize
@@ -1707,6 +1845,17 @@ void CvPlayerTraits::Init(CvTraitXMLEntries* pTraits, CvPlayer* pPlayer)
 	// Store off the pointers to objects we'll need later
 	m_pTraits = pTraits;
 	m_pPlayer = pPlayer;
+
+	// Las Vegas: forget the previous game's roll. Init() runs only from CvPlayer::reset (new game),
+	// not when a tech refreshes the traits (Reset + InitPlayerTraits), which must keep the roll.
+	DeleteRandomUACivilizationInfo();
+	m_eRandomGrantedTrait = NO_TRAIT;
+	m_eRandomGrantedUUClass = NO_UNITCLASS;
+	m_eRandomGrantedUUType = NO_UNIT;
+	m_eRandomGrantedUBClass = NO_BUILDINGCLASS;
+	m_eRandomGrantedUBType = NO_BUILDING;
+	m_eRandomGrantedUICiv = NO_CIVILIZATION;
+	m_bRandomUAStartStateProcessed = false;
 
 	Reset();
 
@@ -1741,6 +1890,10 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_vPotentiallyActiveLeaderTraits.push_back( (TraitTypes)iI );
 		}
 	}
+
+	// Las Vegas: roll (or copy) the random trait, UU and UB, and count the trait as the leader's
+	ApplyRandomUATrait();
+
 	for(int iI = 0; iI < GC.getNumTraitInfos(); iI++)
 
 	{
@@ -2319,12 +2472,450 @@ bool CvPlayerTraits::HasTrait(TraitTypes eTrait) const
 	{
 		CvAssertMsg((m_pPlayer->getLeaderType() >= 0), "getLeaderType() is less than zero");
 		CvAssertMsg((eTrait >= 0), "eTrait is less than zero");
-		return m_pPlayer->getLeaderInfo().hasTrait(eTrait) && !m_pTraits->GetEntry(eTrait)->IsObsoleteByTech(m_pPlayer->getTeam()) && m_pTraits->GetEntry(eTrait)->IsEnabledByTech(m_pPlayer->getTeam());
+		const bool bLeaderHasTrait = m_pPlayer->getLeaderInfo().hasTrait(eTrait) || (eTrait == m_eRandomGrantedTrait && m_eRandomGrantedTrait != NO_TRAIT);
+		return bLeaderHasTrait && !m_pTraits->GetEntry(eTrait)->IsObsoleteByTech(m_pPlayer->getTeam()) && m_pTraits->GetEntry(eTrait)->IsEnabledByTech(m_pPlayer->getTeam());
 	}
 	else
 	{
 		return false;
 	}
+}
+
+/// Give the player the policies of its traits (Trait_FreePolicies) that it does not have yet. These are
+/// the hidden "dummy" policies that carry part of a civ's UA. Keyed on the trait, so Las Vegas gets them
+/// with a rolled trait. Called once the game is set up (CvPlayer::initFreeState) and after a tech refreshes
+/// the traits (CvTeam), for a trait with a PrereqTech; never taken away. Like the Lua GiveDummyPolicy it
+/// replaced, a granted policy counts as a free one, so it does not raise the cost of the next policy.
+void CvPlayerTraits::GrantFreePolicies()
+{
+	if(m_pPlayer == NULL || m_pTraits == NULL || m_pPlayer->GetPlayerPolicies() == NULL)
+	{
+		return;
+	}
+
+	bool bGranted = false;
+	for(int iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		const TraitTypes eTrait = (TraitTypes)iI;
+		CvTraitEntry* pkTrait = m_pTraits->GetEntry(eTrait);
+		if(pkTrait == NULL || pkTrait->GetFreePolicies().empty() || !HasTrait(eTrait))
+		{
+			continue;
+		}
+
+		const std::vector<PolicyTypes>& aePolicies = pkTrait->GetFreePolicies();
+		for(size_t i = 0; i < aePolicies.size(); ++i)
+		{
+			const PolicyTypes ePolicy = aePolicies[i];
+			if(ePolicy != NO_POLICY && !m_pPlayer->GetPlayerPolicies()->HasPolicy(ePolicy))
+			{
+				m_pPlayer->ChangeNumFreePoliciesEver(1);
+				m_pPlayer->setHasPolicy(ePolicy, true);
+				bGranted = true;
+			}
+		}
+	}
+
+	if(bGranted)
+	{
+		m_pPlayer->DoUpdateNextPolicyCost();
+	}
+}
+
+// LAS VEGAS (Traits.RandomUA)
+
+TraitTypes CvPlayerTraits::GetRandomGrantedTrait() const
+{
+	return m_eRandomGrantedTrait;
+}
+
+UnitClassTypes CvPlayerTraits::GetRandomGrantedUUClass() const
+{
+	return m_eRandomGrantedUUClass;
+}
+
+UnitTypes CvPlayerTraits::GetRandomGrantedUUType() const
+{
+	return m_eRandomGrantedUUType;
+}
+
+BuildingClassTypes CvPlayerTraits::GetRandomGrantedUBClass() const
+{
+	return m_eRandomGrantedUBClass;
+}
+
+BuildingTypes CvPlayerTraits::GetRandomGrantedUBType() const
+{
+	return m_eRandomGrantedUBType;
+}
+
+CivilizationTypes CvPlayerTraits::GetRandomGrantedUICivilization() const
+{
+	return m_eRandomGrantedUICiv;
+}
+
+/// Has this player's random trait, UU and UB been settled for this game?
+bool CvPlayerTraits::IsRandomUARolled() const
+{
+	return m_bRandomUAStartStateProcessed;
+}
+
+CvCivilizationInfo* CvPlayerTraits::GetRandomUACivilizationInfo() const
+{
+	return m_pkRandomUACivilizationInfo;
+}
+
+/// The unit this player builds for eClass (its civ table, with the random UU written into it)
+UnitTypes CvPlayerTraits::GetEffectiveCivilizationUnit(UnitClassTypes eClass) const
+{
+	if(m_pPlayer == NULL || eClass == NO_UNITCLASS)
+	{
+		return NO_UNIT;
+	}
+	return (UnitTypes)m_pPlayer->getCivilizationInfo().getCivilizationUnits(eClass);
+}
+
+/// The building this player builds for eClass (its civ table, with the random UB written into it)
+BuildingTypes CvPlayerTraits::GetEffectiveCivilizationBuilding(BuildingClassTypes eClass) const
+{
+	if(m_pPlayer == NULL || eClass == NO_BUILDINGCLASS)
+	{
+		return NO_BUILDING;
+	}
+	return (BuildingTypes)m_pPlayer->getCivilizationInfo().getCivilizationBuildings(eClass);
+}
+
+/// May this player build eImprovement? Every improvement that is not civ-unique, its own civ's unique ones,
+/// and for Las Vegas the unique ones of the civ it rolled, except those marked ExcludeFromRandomUA.
+bool CvPlayerTraits::IsCivImprovementAllowed(ImprovementTypes eImprovement) const
+{
+	if(eImprovement == NO_IMPROVEMENT)
+	{
+		return true;
+	}
+	CvImprovementEntry* pkEntry = GC.getImprovementInfo(eImprovement);
+	if(pkEntry == NULL || !pkEntry->IsSpecificCivRequired())
+	{
+		return true;
+	}
+	const CivilizationTypes eCiv = pkEntry->GetRequiredCivilization();
+	if(m_pPlayer != NULL && eCiv == m_pPlayer->getCivilizationType())
+	{
+		return true;
+	}
+	return m_eRandomGrantedUICiv != NO_CIVILIZATION && eCiv == m_eRandomGrantedUICiv && !pkEntry->IsExcludeFromRandomUA();
+}
+
+void CvPlayerTraits::DeleteRandomUACivilizationInfo()
+{
+	if(m_pkRandomUACivilizationInfo != NULL)
+	{
+		delete m_pkRandomUACivilizationInfo;
+		m_pkRandomUACivilizationInfo = NULL;
+	}
+}
+
+/// Build (once) this player's own copy of its civ table and write the random UU and UB into it.
+/// With the picks in the shared GC table, two players of one civ would get each other's units
+/// through every path that reads getCivilizationInfo() (upgrades, free units, great people...).
+void CvPlayerTraits::RefreshRandomUACivilizationInfo()
+{
+	if(m_pPlayer == NULL)
+	{
+		return;
+	}
+
+	if(m_eRandomGrantedTrait == NO_TRAIT && m_eRandomGrantedUUType == NO_UNIT && m_eRandomGrantedUBType == NO_BUILDING && m_pkRandomUACivilizationInfo == NULL)
+	{
+		return;
+	}
+
+	if(m_pkRandomUACivilizationInfo == NULL)
+	{
+		m_pkRandomUACivilizationInfo = SnowveLoadPrivateCivilizationInfo(m_pPlayer->getCivilizationType());
+		if(m_pkRandomUACivilizationInfo == NULL)
+		{
+			CvAssertMsg(false, "Las Vegas: could not load the player's own civilization info");
+			return;
+		}
+	}
+
+	CvCivilizationInfo& kCiv = *m_pkRandomUACivilizationInfo;
+	SnowveClearRandomUAOverrides(kCiv);
+
+	if(m_eRandomGrantedUUClass != NO_UNITCLASS && m_eRandomGrantedUUType != NO_UNIT)
+	{
+		kCiv.setCivilizationUnitOverride(m_eRandomGrantedUUClass, m_eRandomGrantedUUType, true);
+	}
+
+	if(m_eRandomGrantedUBClass != NO_BUILDINGCLASS && m_eRandomGrantedUBType != NO_BUILDING)
+	{
+		kCiv.setCivilizationBuildingOverride(m_eRandomGrantedUBClass, m_eRandomGrantedUBType, true);
+	}
+
+	// The rolled trait's civ: its free buildings (often the hidden building carrying the UA), free techs and
+	// free units, not its unit swaps. Adding them twice changes nothing, so this may run on every refresh.
+	if(m_eRandomGrantedTrait != NO_TRAIT)
+	{
+		for(int iCiv = 0; iCiv < GC.getNumCivilizationInfos(); iCiv++)
+		{
+			const CvCivilizationInfo* pkSourceCiv = GC.getCivilizationInfo((CivilizationTypes)iCiv);
+			if(pkSourceCiv == NULL || !pkSourceCiv->isPlayable() || iCiv == (int)m_pPlayer->getCivilizationType())
+			{
+				continue;
+			}
+
+			for(int iLeader = 0; iLeader < GC.getNumLeaderHeadInfos(); iLeader++)
+			{
+				CvLeaderHeadInfo* pkLeader = GC.getLeaderHeadInfo((LeaderHeadTypes)iLeader);
+				if(pkSourceCiv->isLeaders(iLeader) && pkLeader != NULL && pkLeader->hasTrait(m_eRandomGrantedTrait))
+				{
+					kCiv.AddFreeItemsFrom(*pkSourceCiv);
+					break;
+				}
+			}
+		}
+	}
+}
+
+/// Count the random trait as one of the leader's (m_vLeaderHasTrait, m_vPotentiallyActiveLeaderTraits)
+void CvPlayerTraits::AddRandomGrantedTraitToLeaderTraits()
+{
+	if(m_eRandomGrantedTrait == NO_TRAIT || m_eRandomGrantedTrait >= (int)m_vLeaderHasTrait.size())
+	{
+		return;
+	}
+
+	m_vLeaderHasTrait[m_eRandomGrantedTrait] = true;
+	if(std::find(m_vPotentiallyActiveLeaderTraits.begin(), m_vPotentiallyActiveLeaderTraits.end(), m_eRandomGrantedTrait) == m_vPotentiallyActiveLeaderTraits.end())
+	{
+		m_vPotentiallyActiveLeaderTraits.push_back(m_eRandomGrantedTrait);
+	}
+}
+
+/// Is eTrait the trait of a leader of a playable civilization?
+bool CvPlayerTraits::IsTraitOfPlayableCiv(TraitTypes eTrait)
+{
+	if(eTrait == NO_TRAIT)
+	{
+		return false;
+	}
+
+	for(int iCiv = 0; iCiv < GC.getNumCivilizationInfos(); iCiv++)
+	{
+		const CvCivilizationInfo* pkCiv = GC.getCivilizationInfo((CivilizationTypes)iCiv);
+		if(pkCiv == NULL || !pkCiv->isPlayable())
+		{
+			continue;
+		}
+
+		for(int iLeader = 0; iLeader < GC.getNumLeaderHeadInfos(); iLeader++)
+		{
+			if(!pkCiv->isLeaders(iLeader))
+			{
+				continue;
+			}
+			CvLeaderHeadInfo* pkLeader = GC.getLeaderHeadInfo((LeaderHeadTypes)iLeader);
+			if(pkLeader != NULL && pkLeader->hasTrait(eTrait))
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+
+/// Las Vegas: at game start roll another civ's trait, then two of the three kinds of unique (unit,
+/// building, one civ's improvements; which two is rolled too), from the playable civs, leaving out
+/// RandomUA traits and rows marked ExcludeFromRandomUA. A Las Vegas player
+/// copies the roll of an earlier Las Vegas player in the game instead, so they all mirror each other.
+/// Players are initialised in ID order (CvGame::InitPlayers), so a lower ID has already rolled for this
+/// game, and a higher ID may still hold the previous game's roll: only lower IDs are looked at.
+/// Runs from every InitPlayerTraits (each tech refreshes the traits); after the first it only reapplies.
+void CvPlayerTraits::ApplyRandomUATrait()
+{
+	if(m_pPlayer == NULL || m_pTraits == NULL || !m_pPlayer->isMajorCiv() || !m_pPlayer->isAlive())
+	{
+		return;
+	}
+
+	bool bRandomUA = false;
+	for(int iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		if(m_pPlayer->getLeaderInfo().hasTrait(iI))
+		{
+			const CvTraitEntry* pkTrait = m_pTraits->GetEntry(iI);
+			if(pkTrait != NULL && pkTrait->IsRandomUA())
+			{
+				bRandomUA = true;
+				break;
+			}
+		}
+	}
+
+	if(!bRandomUA || GC.getCivilizationInfo(m_pPlayer->getCivilizationType()) == NULL)
+	{
+		return;
+	}
+
+	if(!m_bRandomUAStartStateProcessed)
+	{
+		m_bRandomUAStartStateProcessed = true;
+
+		DeleteRandomUACivilizationInfo();
+		m_eRandomGrantedTrait = NO_TRAIT;
+		m_eRandomGrantedUUClass = NO_UNITCLASS;
+		m_eRandomGrantedUUType = NO_UNIT;
+		m_eRandomGrantedUBClass = NO_BUILDINGCLASS;
+		m_eRandomGrantedUBType = NO_BUILDING;
+		m_eRandomGrantedUICiv = NO_CIVILIZATION;
+
+		// Mirror: take the roll of the first Las Vegas player that has one
+		bool bCopied = false;
+		for(int iPlayer = 0; iPlayer < (int)m_pPlayer->GetID() && iPlayer < MAX_MAJOR_CIVS; iPlayer++)
+		{
+			CvPlayer& kOther = GET_PLAYER((PlayerTypes)iPlayer);
+			if(!kOther.isAlive() || !kOther.isMajorCiv() || kOther.getCivilizationType() != m_pPlayer->getCivilizationType())
+			{
+				continue;
+			}
+
+			const CvPlayerTraits* pkOtherTraits = kOther.GetPlayerTraits();
+			if(pkOtherTraits == NULL || !pkOtherTraits->IsRandomUARolled())
+			{
+				continue;
+			}
+
+			m_eRandomGrantedTrait = pkOtherTraits->GetRandomGrantedTrait();
+			m_eRandomGrantedUUClass = pkOtherTraits->GetRandomGrantedUUClass();
+			m_eRandomGrantedUUType = pkOtherTraits->GetRandomGrantedUUType();
+			m_eRandomGrantedUBClass = pkOtherTraits->GetRandomGrantedUBClass();
+			m_eRandomGrantedUBType = pkOtherTraits->GetRandomGrantedUBType();
+			m_eRandomGrantedUICiv = pkOtherTraits->GetRandomGrantedUICivilization();
+			bCopied = true;
+			break;
+		}
+
+		if(!bCopied)
+		{
+			// Trait
+			std::vector<TraitTypes> vTraitCandidates;
+			for(int iI = 0; iI < GC.getNumTraitInfos(); iI++)
+			{
+				const TraitTypes eTrait = (TraitTypes)iI;
+				const CvTraitEntry* pkTrait = m_pTraits->GetEntry(eTrait);
+				if(pkTrait == NULL || pkTrait->IsRandomUA() || pkTrait->IsExcludeFromRandomUA() || m_pPlayer->getLeaderInfo().hasTrait(eTrait))
+				{
+					continue;
+				}
+				if(IsTraitOfPlayableCiv(eTrait))
+				{
+					vTraitCandidates.push_back(eTrait);
+				}
+			}
+			if(!vTraitCandidates.empty())
+			{
+				m_eRandomGrantedTrait = vTraitCandidates[GC.getGame().getJonRandNum((int)vTraitCandidates.size(), "Las Vegas trait pick")];
+			}
+
+			// Two of the three kinds of unique: 0 = unit and building, 1 = improvement and unit,
+			// 2 = improvement and building
+			const int iKinds = GC.getGame().getJonRandNum(3, "Las Vegas unique kinds");
+			const bool bRollUnit = (iKinds != 2);
+			const bool bRollBuilding = (iKinds != 1);
+			const bool bRollImprovement = (iKinds != 0);
+
+			// Unique unit and unique building, each counted once even when two civs share it
+			std::vector< std::pair<UnitClassTypes, UnitTypes> > vUnitCandidates;
+			std::vector< std::pair<BuildingClassTypes, BuildingTypes> > vBuildingCandidates;
+			for(int iCiv = 0; iCiv < GC.getNumCivilizationInfos(); iCiv++)
+			{
+				const CvCivilizationInfo* pkLoopCiv = GC.getCivilizationInfo((CivilizationTypes)iCiv);
+				if(pkLoopCiv == NULL || !pkLoopCiv->isPlayable() || iCiv == (int)m_pPlayer->getCivilizationType())
+				{
+					continue;
+				}
+
+				for(int iClass = 0; iClass < GC.getNumUnitClassInfos(); iClass++)
+				{
+					if(!pkLoopCiv->isCivilizationUnitOverridden(iClass) || pkLoopCiv->isCivilizationUnitExcludedFromRandomUA(iClass))
+					{
+						continue;
+					}
+					const UnitTypes eUnit = (UnitTypes)pkLoopCiv->getCivilizationUnits(iClass);
+					const std::pair<UnitClassTypes, UnitTypes> kPick((UnitClassTypes)iClass, eUnit);
+					if(eUnit != NO_UNIT && std::find(vUnitCandidates.begin(), vUnitCandidates.end(), kPick) == vUnitCandidates.end())
+					{
+						vUnitCandidates.push_back(kPick);
+					}
+				}
+
+				for(int iClass = 0; iClass < GC.getNumBuildingClassInfos(); iClass++)
+				{
+					if(!pkLoopCiv->isCivilizationBuildingOverridden(iClass) || pkLoopCiv->isCivilizationBuildingExcludedFromRandomUA(iClass))
+					{
+						continue;
+					}
+					const BuildingTypes eBuilding = (BuildingTypes)pkLoopCiv->getCivilizationBuildings(iClass);
+					const std::pair<BuildingClassTypes, BuildingTypes> kPick((BuildingClassTypes)iClass, eBuilding);
+					if(eBuilding != NO_BUILDING && std::find(vBuildingCandidates.begin(), vBuildingCandidates.end(), kPick) == vBuildingCandidates.end())
+					{
+						vBuildingCandidates.push_back(kPick);
+					}
+				}
+			}
+			if(bRollUnit && !vUnitCandidates.empty())
+			{
+				const int iUU = GC.getGame().getJonRandNum((int)vUnitCandidates.size(), "Las Vegas unique unit pick");
+				m_eRandomGrantedUUClass = vUnitCandidates[iUU].first;
+				m_eRandomGrantedUUType = vUnitCandidates[iUU].second;
+			}
+			if(bRollBuilding && !vBuildingCandidates.empty())
+			{
+				const int iUB = GC.getGame().getJonRandNum((int)vBuildingCandidates.size(), "Las Vegas unique building pick");
+				m_eRandomGrantedUBClass = vBuildingCandidates[iUB].first;
+				m_eRandomGrantedUBType = vBuildingCandidates[iUB].second;
+			}
+
+			// Unique improvements: a playable civ with at least one not marked ExcludeFromRandomUA. The roll
+			// gives all of that civ's (the Netherlands' Polder and its water Polder come together).
+			if(bRollImprovement)
+			{
+				std::vector<CivilizationTypes> vImprovementCivCandidates;
+				for(int iImprovement = 0; iImprovement < GC.getNumImprovementInfos(); iImprovement++)
+				{
+					const CvImprovementEntry* pkImprovement = GC.getImprovementInfo((ImprovementTypes)iImprovement);
+					if(pkImprovement == NULL || !pkImprovement->IsSpecificCivRequired() || pkImprovement->IsExcludeFromRandomUA())
+					{
+						continue;
+					}
+					const CivilizationTypes eImprovementCiv = pkImprovement->GetRequiredCivilization();
+					if(eImprovementCiv == NO_CIVILIZATION || eImprovementCiv == m_pPlayer->getCivilizationType())
+					{
+						continue;
+					}
+					const CvCivilizationInfo* pkImprovementCiv = GC.getCivilizationInfo(eImprovementCiv);
+					if(pkImprovementCiv != NULL && pkImprovementCiv->isPlayable() &&
+						std::find(vImprovementCivCandidates.begin(), vImprovementCivCandidates.end(), eImprovementCiv) == vImprovementCivCandidates.end())
+					{
+						vImprovementCivCandidates.push_back(eImprovementCiv);
+					}
+				}
+				if(!vImprovementCivCandidates.empty())
+				{
+					m_eRandomGrantedUICiv = vImprovementCivCandidates[GC.getGame().getJonRandNum((int)vImprovementCivCandidates.size(), "Las Vegas unique improvement pick")];
+				}
+			}
+		}
+	}
+
+	RefreshRandomUACivilizationInfo();
+	if(m_pPlayer->GetPlayerTechs() != NULL)
+	{
+		m_pPlayer->GetPlayerTechs()->RefreshCivTechUniqueCaches();
+	}
+	AddRandomGrantedTraitToLeaderTraits();
 }
 
 /// Will settling a city in this new area unlock a unique luxury?
@@ -2770,6 +3361,36 @@ TechTypes CvPlayerTraits::GetFreeBuildingPrereqTech() const
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->GetFreeBuildingPrereqTech())
 			return pkTraitInfo->GetFreeBuildingPrereqTech();
+	}
+
+	return NO_TECH;
+}
+
+/// The building of the player's trait with a ConnectedCityBuilding (Zulu), or NO_BUILDING
+BuildingTypes CvPlayerTraits::GetConnectedCityBuilding() const
+{
+	for(size_t iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
+	{
+		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->GetConnectedCityBuilding() != NO_BUILDING)
+		{
+			return pkTraitInfo->GetConnectedCityBuilding();
+		}
+	}
+
+	return NO_BUILDING;
+}
+
+/// The tech that trait needs before its ConnectedCityBuilding is placed, or NO_TECH
+TechTypes CvPlayerTraits::GetConnectedCityBuildingPrereqTech() const
+{
+	for(size_t iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
+	{
+		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->GetConnectedCityBuilding() != NO_BUILDING)
+		{
+			return pkTraitInfo->GetConnectedCityBuildingPrereqTech();
+		}
 	}
 
 	return NO_TECH;
@@ -3700,13 +4321,37 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 			}
 		}
 	}
+
+	// Las Vegas: the roll is settled for a loaded game, so InitPlayerTraits never rolls again
+	DeleteRandomUACivilizationInfo();
+	if (uiVersion >= 29)
+	{
+		m_eRandomGrantedTrait = (TraitTypes)CvInfosSerializationHelper::ReadHashed(kStream);
+		m_eRandomGrantedUUClass = (UnitClassTypes)CvInfosSerializationHelper::ReadHashed(kStream);
+		m_eRandomGrantedUUType = (UnitTypes)CvInfosSerializationHelper::ReadHashed(kStream);
+		m_eRandomGrantedUBClass = (BuildingClassTypes)CvInfosSerializationHelper::ReadHashed(kStream);
+		m_eRandomGrantedUBType = (BuildingTypes)CvInfosSerializationHelper::ReadHashed(kStream);
+		m_eRandomGrantedUICiv = (CivilizationTypes)CvInfosSerializationHelper::ReadHashed(kStream);
+	}
+	else
+	{
+		m_eRandomGrantedTrait = NO_TRAIT;
+		m_eRandomGrantedUUClass = NO_UNITCLASS;
+		m_eRandomGrantedUUType = NO_UNIT;
+		m_eRandomGrantedUBClass = NO_BUILDINGCLASS;
+		m_eRandomGrantedUBType = NO_BUILDING;
+		m_eRandomGrantedUICiv = NO_CIVILIZATION;
+	}
+	m_bRandomUAStartStateProcessed = true;
+	RefreshRandomUACivilizationInfo();
+	AddRandomGrantedTraitToLeaderTraits();
 }
 
 /// Serialization write
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-	uint uiVersion = 28;
+	uint uiVersion = 29;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -3895,6 +4540,14 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldChangeInCitiesWithReligion);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iCapitalBuildingYieldModifier);
 	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iRailroadConnectedCityYieldChange);
+
+	// Las Vegas (version 29), by hash so a save survives a database change; 0 for none
+	CvInfosSerializationHelper::WriteHashed(kStream, (m_eRandomGrantedTrait != NO_TRAIT) ? (const CvBaseInfo*)GC.getTraitInfo(m_eRandomGrantedTrait) : NULL);
+	CvInfosSerializationHelper::WriteHashed(kStream, (m_eRandomGrantedUUClass != NO_UNITCLASS) ? (const CvBaseInfo*)GC.getUnitClassInfo(m_eRandomGrantedUUClass) : NULL);
+	CvInfosSerializationHelper::WriteHashed(kStream, (m_eRandomGrantedUUType != NO_UNIT) ? (const CvBaseInfo*)GC.getUnitInfo(m_eRandomGrantedUUType) : NULL);
+	CvInfosSerializationHelper::WriteHashed(kStream, (m_eRandomGrantedUBClass != NO_BUILDINGCLASS) ? (const CvBaseInfo*)GC.getBuildingClassInfo(m_eRandomGrantedUBClass) : NULL);
+	CvInfosSerializationHelper::WriteHashed(kStream, (m_eRandomGrantedUBType != NO_BUILDING) ? (const CvBaseInfo*)GC.getBuildingInfo(m_eRandomGrantedUBType) : NULL);
+	CvInfosSerializationHelper::WriteHashed(kStream, (m_eRandomGrantedUICiv != NO_CIVILIZATION) ? (const CvBaseInfo*)GC.getCivilizationInfo(m_eRandomGrantedUICiv) : NULL);
 }
 
 // PRIVATE METHODS

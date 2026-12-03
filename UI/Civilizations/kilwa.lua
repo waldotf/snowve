@@ -1,8 +1,7 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_MC_KILWA"]
-local iPol = GameInfoTypes["POLICY_DUMMY_KILWA"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 
 function GetTradeRoutesNumber(player, city)
     local tradeRoutes = player:GetTradeRoutes()
@@ -19,7 +18,7 @@ end
 local buildingTraitKilwaID = GameInfoTypes["BUILDING_KILWA_TRAIT"]
 function KilwaTrait(playerID)
     local player = Players[playerID]
-    if player:IsEverAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_KILWA"] then
+    if player:IsEverAlive() and SnowvePlayerHasTraitOf(player, GameInfoTypes["CIVILIZATION_MC_KILWA"]) then
         for city in player:Cities() do
             city:SetNumRealBuilding(buildingTraitKilwaID, math.min(GetTradeRoutesNumber(player, city), 420))
         end
@@ -27,6 +26,5 @@ function KilwaTrait(playerID)
 end
 
 if bIsActive then
-    GiveDummyPolicy(iCiv, iPol)
     GameEvents.PlayerDoTurn.Add(KilwaTrait)
 end

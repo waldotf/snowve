@@ -1569,6 +1569,9 @@ void CvPlayer::initFreeState(CvGameInitialItemsOverrides& kOverrides)
 
 	}
 
+	// The hidden policies of the player's traits (Trait_FreePolicies), Las Vegas' rolled one included
+	GetPlayerTraits()->GrantFreePolicies();
+
 	DoUpdateHappiness();
 
 	clearResearchQueue();
@@ -7325,6 +7328,9 @@ void CvPlayer::found(int iX, int iY)
 		bool bResult;
 		LuaSupport::CallHook(pkScriptSystem, "PlayerCityFounded", args.get(), bResult);
 	}
+
+	// Traits.ConnectedCityBuilding: a new city connected to the Capital gets it now, not next turn
+	DoUpdateTraitConnectedCityBuilding();
 }
 
 
@@ -9245,19 +9251,11 @@ bool CvPlayer::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestEra, b
 		}
 	}
 
-	// Is this an improvement that is only useable by a specific civ?
+	// Is this an improvement that is only useable by a specific civ? (or the civ Las Vegas rolled)
 	ImprovementTypes eImprovement = (ImprovementTypes)GC.getBuildInfo(eBuild)->getImprovement();
-	if(eImprovement != NO_IMPROVEMENT)
+	if(eImprovement != NO_IMPROVEMENT && !GetPlayerTraits()->IsCivImprovementAllowed(eImprovement))
 	{
-		CvImprovementEntry* pkEntry = GC.getImprovementInfo(eImprovement);
-		if(pkEntry->IsSpecificCivRequired())
-		{
-			CivilizationTypes eCiv = pkEntry->GetRequiredCivilization();
-			if(eCiv != getCivilizationType())
-			{
-				return false;
-			}
-		}
+		return false;
 	}
 
 	if(!bTestVisible)
@@ -13806,6 +13804,37 @@ int CvPlayer::GetHappinessFromTradeRoutes() const
 }
 
 //	--------------------------------------------------------------------------------
+/// Traits.ConnectedCityBuilding (Zulu, was zulu.lua): once the team has ConnectedCityBuildingPrereqTech, the
+/// Capital and every city with a route to it (CvCity::IsRouteToCapitalConnected, the connection that pays
+/// city connection gold) have the building; a city that loses the route loses it. Runs after the turn's
+/// connection update, when a city is founded and when the team gets a tech. Keyed on the trait, so it
+/// works for Las Vegas with a rolled Zulu UA.
+void CvPlayer::DoUpdateTraitConnectedCityBuilding()
+{
+	const BuildingTypes eBuilding = GetPlayerTraits()->GetConnectedCityBuilding();
+	if(eBuilding == NO_BUILDING || GC.getBuildingInfo(eBuilding) == NULL)
+	{
+		return;
+	}
+
+	const TechTypes eTech = GetPlayerTraits()->GetConnectedCityBuildingPrereqTech();
+	if(eTech != NO_TECH && !GET_TEAM(getTeam()).GetTeamTechs()->HasTech(eTech))
+	{
+		return;
+	}
+
+	int iLoop;
+	for(CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		const int iWanted = (pLoopCity->isCapital() || pLoopCity->IsRouteToCapitalConnected()) ? 1 : 0;
+		if(pLoopCity->GetCityBuildings()->GetNumRealBuilding(eBuilding) != iWanted)
+		{
+			pLoopCity->GetCityBuildings()->SetNumRealBuilding(eBuilding, iWanted);
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
 /// How much Happiness coming from Trade Routes?
 void CvPlayer::DoUpdateCityConnectionHappiness()
 {
@@ -18215,6 +18244,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 					// This block all has things which might change based on city connections changing
 					m_pCityConnections->Update();
 					GetTreasury()->DoUpdateCityConnectionGold();
+					DoUpdateTraitConnectedCityBuilding();
 					DoUpdateHappiness();
 				}
 
@@ -18768,6 +18798,16 @@ HandicapTypes CvPlayer::getHandicapType() const
 //	--------------------------------------------------------------------------------
 CvCivilizationInfo& CvPlayer::getCivilizationInfo() const
 {
+	// Las Vegas reads its own copy of its civ table, with its random unique unit and building
+	if(m_pTraits != NULL)
+	{
+		CvCivilizationInfo* pkRandomUACivInfo = m_pTraits->GetRandomUACivilizationInfo();
+		if(pkRandomUACivInfo != NULL)
+		{
+			return *pkRandomUACivInfo;
+		}
+	}
+
 	CvCivilizationInfo* pkCivilizationInfo = GC.getCivilizationInfo(getCivilizationType());
 	if(pkCivilizationInfo == NULL)
 	{

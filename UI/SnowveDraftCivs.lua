@@ -69,6 +69,7 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_UC_CUBA_BATISTA", Tier = "B", Rating = 3.44 },	-- Cuba
 	{ Type = "CIVILIZATION_BULGARIA", Tier = "B", Rating = 3.44 },	-- Bulgaria
 	{ Type = "CIVILIZATION_LITHUANIA", Tier = "B", Rating = 3.40 },	-- Lithuania
+	{ Type = "CIVILIZATION_VEGAS", Tier = "B", Rating = 3.40 },	-- Las Vegas
 	{ Type = "CIVILIZATION_KOREA", Tier = "B", Rating = 3.38 },	-- Korea
 	{ Type = "CIVILIZATION_SUMER", Tier = "B", Rating = 3.38 },	-- Sumeria
 	{ Type = "CIVILIZATION_AYYUBID", Tier = "B", Rating = 3.35 },	-- Ayyubids
@@ -79,8 +80,8 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_OTTOMAN", Tier = "B", Rating = 3.20 },	-- Ottomans
 	{ Type = "CIVILIZATION_SHOSHONE", Tier = "B", Rating = 3.19 },	-- Shoshone
 	{ Type = "CIVILIZATION_JURCHEN", Tier = "B", Rating = 3.19 },	-- Manchuria
-	{ Type = "CIVILIZATION_AZTEC", Tier = "B", Rating = 3.17 },	-- Aztecs
 	-- Tier C
+	{ Type = "CIVILIZATION_AZTEC", Tier = "C", Rating = 3.17 },	-- Aztecs
 	{ Type = "CIVILIZATION_EGYPT", Tier = "C", Rating = 3.17 },	-- Egypt
 	{ Type = "CIVILIZATION_NUBIA", Tier = "C", Rating = 3.13 },	-- Nubia
 	{ Type = "CIVILIZATION_UKRAINE", Tier = "C", Rating = 3.13 },	-- Ukraine
@@ -102,9 +103,9 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_TIMUR", Tier = "C", Rating = 2.40 },	-- Timurids
 	{ Type = "CIVILIZATION_GOTH", Tier = "C", Rating = 2.39 },	-- Goths
 	{ Type = "CIVILIZATION_HUNGARY", Tier = "C", Rating = 2.39 },	-- Hungary
-	{ Type = "CIVILIZATION_BABYLON", Tier = "C", Rating = 2.33 },	-- Babylon
 	{ Type = "CIVILIZATION_ARMENIA", Tier = "C", Rating = 2.33 },	-- Armenia
 	-- Tier D
+	{ Type = "CIVILIZATION_BABYLON", Tier = "D", Rating = 2.33 },	-- Babylon
 	{ Type = "CIVILIZATION_CANADA", Tier = "D", Rating = 2.33 },	-- Canada
 	{ Type = "CIVILIZATION_NORM", Tier = "D", Rating = 2.31 },	-- Normandy
 	{ Type = "CIVILIZATION_AUSTRIA", Tier = "D", Rating = 2.28 },	-- Austria

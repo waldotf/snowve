@@ -2,8 +2,7 @@ include("snowveutilities.lua")
 include("PlotIterators")
 
 local iCiv = GameInfoTypes["CIVILIZATION_LITE_AKKAD"]
-local iPol = GameInfoTypes["POLICY_DUMMY_AKKAD"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 
 local Laputtu = GameInfoTypes.UNIT_LITE_AKKAD_LAPUTTU
 local Pyramids = GameInfoTypes.BUILDINGCLASS_PYRAMID
@@ -39,7 +38,7 @@ local greatGeneralPoints = 2
 
 function liteGreatGeneralBonusReset(playerID)
     local player = Players[playerID]
-    if player:GetCivilizationType() == civilizationID then
+    if SnowvePlayerHasTraitOf(player, civilizationID) then
         local greatGenerals = {}
         for unit in player:Units() do
             if unit:IsHasPromotion(promotionID) then
@@ -65,7 +64,7 @@ end
 
 function liteGreatGeneralBonusAgainstCities(playerID, unitID, unitX, unitY)
     local player = Players[playerID]
-    if player:GetCivilizationType() == civilizationID and (player:GetUnitClassCount(GameInfoTypes["UNITCLASS_GREAT_GENERAL"]) > 0) then
+    if SnowvePlayerHasTraitOf(player, civilizationID) and (player:GetUnitClassCount(GameInfoTypes["UNITCLASS_GREAT_GENERAL"]) > 0) then
         local unit = player:GetUnitByID(unitID)
         local plot = unit:GetPlot()
         if unit:IsHasPromotion(GameInfoTypes["PROMOTION_GREAT_GENERAL"]) then
@@ -94,7 +93,7 @@ end
 function liteGreatGeneralPointsfromImproving(playerID, plotX, plotY, improvementID)
     local player = Players[playerID]
     if improvementID then
-        if player:GetCivilizationType() == civilizationID then
+        if SnowvePlayerHasTraitOf(player, civilizationID) then
             local plot = Map.GetPlot(plotX, plotY)
             local city = plot:GetWorkingCity()
             if city and city:IsOccupied() then
@@ -105,7 +104,6 @@ function liteGreatGeneralPointsfromImproving(playerID, plotX, plotY, improvement
 end
 
 if bIsActive then
-    GiveDummyPolicy(iCiv, iPol)
     GameEvents.PlayerDoTurn.Add(AkkadOverseer)
     GameEvents.PlayerDoTurn.Add(liteGreatGeneralBonusReset)
     -- Moved into the DLL (CvUnit.cpp DoSnowveCivUnitMoveEffects): UnitSetXY fired on every step of every unit.

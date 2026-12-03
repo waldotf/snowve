@@ -646,6 +646,12 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetID);
 	Method(GetHandicapType);
 	Method(GetCivilizationType);
+	Method(GetRandomGrantedTrait);
+	Method(GetRandomGrantedUUType);
+	Method(GetRandomGrantedUBType);
+	Method(GetRandomGrantedUICivilization);
+	Method(GetEffectiveCivilizationUnit);
+	Method(GetEffectiveCivilizationBuilding);
 	Method(GetLeaderType);
 	Method(GetPersonalityType);
 	Method(SetPersonalityType);
@@ -2602,7 +2608,7 @@ int CvLuaPlayer::lGetBuildingOfClosestGreatWorkSlot(lua_State* L)
 	BuildingClassTypes eBuildingClass;
 	int iSlot;
 	CvCity* pkCity = pkPlayer->GetCulture()->GetClosestAvailableGreatWorkSlot(iX, iY, eGreatWorkSlot, &eBuildingClass, &iSlot);
-	CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(pkPlayer->getCivilizationType());
+	CvCivilizationInfo *pkCivInfo = (&pkPlayer->getCivilizationInfo());
 	if (pkCity && pkCivInfo)
 	{
 		int iBuilding = pkCivInfo->getCivilizationBuildings(eBuildingClass);
@@ -6820,6 +6826,66 @@ int CvLuaPlayer::lGetHandicapType(lua_State* L)
 int CvLuaPlayer::lGetCivilizationType(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvPlayerAI::getCivilizationType);
+}
+//------------------------------------------------------------------------------
+//TraitTypes GetRandomGrantedTrait(); Las Vegas' rolled trait, or -1
+int CvLuaPlayer::lGetRandomGrantedTrait(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	lua_pushinteger(L, pkPlayer->GetPlayerTraits()->GetRandomGrantedTrait());
+	return 1;
+}
+//------------------------------------------------------------------------------
+//UnitTypes GetRandomGrantedUUType(); Las Vegas' rolled unique unit, or -1
+int CvLuaPlayer::lGetRandomGrantedUUType(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	lua_pushinteger(L, pkPlayer->GetPlayerTraits()->GetRandomGrantedUUType());
+	return 1;
+}
+//------------------------------------------------------------------------------
+//BuildingTypes GetRandomGrantedUBType(); Las Vegas' rolled unique building, or -1
+int CvLuaPlayer::lGetRandomGrantedUBType(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	lua_pushinteger(L, pkPlayer->GetPlayerTraits()->GetRandomGrantedUBType());
+	return 1;
+}
+//------------------------------------------------------------------------------
+//CivilizationTypes GetRandomGrantedUICivilization(); the civ whose unique improvements Las Vegas rolled, or -1
+int CvLuaPlayer::lGetRandomGrantedUICivilization(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	lua_pushinteger(L, pkPlayer->GetPlayerTraits()->GetRandomGrantedUICivilization());
+	return 1;
+}
+//------------------------------------------------------------------------------
+//UnitTypes GetEffectiveCivilizationUnit(UnitClassTypes eClass); the unit this player builds for the class
+int CvLuaPlayer::lGetEffectiveCivilizationUnit(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	const int iClass = lua_tointeger(L, 2);
+	UnitTypes eUnit = NO_UNIT;
+	if(iClass >= 0 && iClass < GC.getNumUnitClassInfos())
+	{
+		eUnit = pkPlayer->GetPlayerTraits()->GetEffectiveCivilizationUnit((UnitClassTypes)iClass);
+	}
+	lua_pushinteger(L, eUnit);
+	return 1;
+}
+//------------------------------------------------------------------------------
+//BuildingTypes GetEffectiveCivilizationBuilding(BuildingClassTypes eClass); the building this player builds for the class
+int CvLuaPlayer::lGetEffectiveCivilizationBuilding(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	const int iClass = lua_tointeger(L, 2);
+	BuildingTypes eBuilding = NO_BUILDING;
+	if(iClass >= 0 && iClass < GC.getNumBuildingClassInfos())
+	{
+		eBuilding = pkPlayer->GetPlayerTraits()->GetEffectiveCivilizationBuilding((BuildingClassTypes)iClass);
+	}
+	lua_pushinteger(L, eBuilding);
+	return 1;
 }
 //------------------------------------------------------------------------------
 //LeaderHeadTypes  getLeaderType();

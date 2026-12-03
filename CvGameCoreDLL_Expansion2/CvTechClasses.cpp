@@ -729,7 +729,7 @@ void CvPlayerTechs::Reset()
 				CvImprovementEntry* pkImprovementEntry = GC.getImprovementInfo((ImprovementTypes)iI);
 				if(pkImprovementEntry)
 				{
-					if(pkImprovementEntry->IsSpecificCivRequired() && pkImprovementEntry->GetRequiredCivilization() == m_pPlayer->getCivilizationType())
+					if(pkImprovementEntry->IsSpecificCivRequired() && m_pPlayer->GetPlayerTraits() != NULL && m_pPlayer->GetPlayerTraits()->IsCivImprovementAllowed((ImprovementTypes)iI))
 					{
 						// Find corresponding build
 						for(int jJ = 0; jJ < GC.getNumBuildInfos(); jJ++)
@@ -801,6 +801,65 @@ void CvPlayerTechs::Reset()
 
 	// Reset AI too
 	m_pTechAI->Reset();
+}
+
+/// Unique units and buildings per tech from the player's own civ table (CvPlayer::getCivilizationInfo),
+/// which holds Las Vegas' random UU and UB. Reset fills them from the shared table, before the roll.
+void CvPlayerTechs::RefreshCivTechUniqueCaches()
+{
+	if(m_pTechs == NULL || m_peCivTechUniqueUnits == NULL || m_peCivTechUniqueBuildings == NULL)
+	{
+		return;
+	}
+
+	for(int iI = 0; iI < m_pTechs->GetNumTechs(); iI++)
+	{
+		m_peCivTechUniqueUnits[iI] = NO_UNIT;
+		m_peCivTechUniqueBuildings[iI] = NO_BUILDING;
+	}
+
+	if(m_pPlayer == NULL || m_pPlayer->isMinorCiv() || m_pPlayer->isBarbarian() || m_pPlayer->getCivilizationType() == NO_CIVILIZATION)
+	{
+		return;
+	}
+
+	const CvCivilizationInfo& kCiv = m_pPlayer->getCivilizationInfo();
+
+	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		if(!kCiv.isCivilizationBuildingOverridden(iI))
+		{
+			continue;
+		}
+		const BuildingTypes eBuilding = static_cast<BuildingTypes>(kCiv.getCivilizationBuildings(iI));
+		CvBuildingEntry* pkBuildingInfo = (eBuilding != NO_BUILDING) ? GC.getBuildingInfo(eBuilding) : NULL;
+		if(pkBuildingInfo)
+		{
+			const int iTech = pkBuildingInfo->GetPrereqAndTech();
+			if(iTech != NO_TECH)
+			{
+				m_peCivTechUniqueBuildings[iTech] = eBuilding;
+			}
+		}
+	}
+
+	for(int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	{
+		if(!kCiv.isCivilizationUnitOverridden(iI))
+		{
+			continue;
+		}
+		const UnitTypes eUnit = static_cast<UnitTypes>(kCiv.getCivilizationUnits(iI));
+		CvUnitEntry* pkUnitInfo = (eUnit != NO_UNIT) ? GC.getUnitInfo(eUnit) : NULL;
+		if(pkUnitInfo)
+		{
+			const int iTech = pkUnitInfo->GetPrereqAndTech();
+			if(iTech != NO_TECH)
+			{
+				m_peCivTechUniqueUnits[iTech] = eUnit;
+			}
+		}
+	}
 }
 
 /// Serialization read

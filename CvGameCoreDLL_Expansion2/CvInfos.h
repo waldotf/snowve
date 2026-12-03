@@ -632,6 +632,15 @@ public:
 	int getCivilizationUnits(int i) const;
 	bool isCivilizationBuildingOverridden(int i) const;
 	bool isCivilizationUnitOverridden(int i) const;
+	// Las Vegas (Traits.RandomUA): rows with ExcludeFromRandomUA are never rolled for it, and it keeps its own
+	bool isCivilizationBuildingExcludedFromRandomUA(int i) const;
+	bool isCivilizationUnitExcludedFromRandomUA(int i) const;
+	// Only for a player's private copy of its civ table (CvPlayerTraits::RefreshRandomUACivilizationInfo)
+	void setCivilizationBuildingOverride(int i, int iBuildingType, bool bOverridden);
+	void setCivilizationUnitOverride(int i, int iUnitType, bool bOverridden);
+	// Only for a player's private copy: add kSource's free buildings, techs and units (Las Vegas takes them
+	// with the civ's rolled trait, as they carry part of its UA). Not its unit swaps: those stay with the civ.
+	void AddFreeItemsFrom(const CvCivilizationInfo& kSource);
 	int getCivilizationFreeUnitsClass(int i) const;
 	int getCivilizationFreeUnitsDefaultUnitAI(int i) const;
 
@@ -696,6 +705,8 @@ protected:
 
 	std::vector<bool> m_CivilizationBuildingOverridden;
 	std::vector<bool> m_CivilizationUnitOverridden;
+	std::vector<bool> m_CivilizationBuildingExcludeFromRandomUA;
+	std::vector<bool> m_CivilizationUnitExcludeFromRandomUA;
 
 	std::vector< std::pair<UnitTypes, UnitTypes> > m_aUnitTypeSwaps;			// (original, this civ's unit)
 	std::vector< std::pair<UnitTypes, UnitTypes> > m_aUnitTypeSwapsReverted;	// the rows other civs turn back

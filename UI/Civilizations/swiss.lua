@@ -7,9 +7,9 @@ include("PlotIterators")
 
 
 local civSwiss = GameInfoTypes["CIVILIZATION_SWISS"];
-local swissIsActive = JFD_IsCivilisationActive(civSwiss);
-
 local skiResort = GameInfoTypes["BUILDING_SWISS_SKI_RESORT"];
+-- Switzerland, or a Las Vegas that rolled the Ski Resort
+local swissIsActive = SnowveIsUniqueBuildingActive(civSwiss, skiResort);
 local skiResortM = GameInfoTypes["BUILDING_SWISS_SKI_RESORT_MOUNTAIN"];
 
 local swissTrait = GameInfoTypes["BUILDING_SWISS_TRAIT"];
@@ -47,7 +47,7 @@ end
 
 function SkiResortMountainCheck(playerID, cityID, buildingID)
 	local player = Players[playerID]
-	if player:IsAlive() and player:GetCivilizationType() == civSwiss then 
+	if player:IsAlive() and SnowvePlayerHasUniqueBuilding(player, skiResort) then 
     local city = player:GetCityByID(cityID)
 		if buildingID == skiResort then
             adjacentMountains = 0

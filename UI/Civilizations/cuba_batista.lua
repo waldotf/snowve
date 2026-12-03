@@ -1,11 +1,14 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_UC_CUBA_BATISTA"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
+local danceHall = GameInfoTypes.BUILDING_DANCE_HALL
+-- Cuba, or a Las Vegas that rolled the Dance Hall
+local bDanceHallActive = SnowveIsUniqueBuildingActive(iCiv, danceHall)
 
 function DanceHallDo(iPlayer)
     local pPlayer = Players[iPlayer]
-    if pPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UC_CUBA_BATISTA"] then
+    if SnowvePlayerHasUniqueBuilding(pPlayer, danceHall) then
         for pCity in pPlayer:Cities() do
             if pCity:IsHasBuilding(GameInfoTypes.BUILDING_DANCE_HALL) then
                 if pCity:GetNumGreatWorksInBuilding(GameInfoTypes.BUILDINGCLASS_OPERA_HOUSE) > 0 then
@@ -20,7 +23,7 @@ end
 
 function CubaCultureYoink(iPlayer)
     local player = Players[iPlayer]
-    if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UC_CUBA_BATISTA"] then
+    if SnowvePlayerHasTraitOf(player, GameInfoTypes["CIVILIZATION_UC_CUBA_BATISTA"]) then
         local capital = player:GetCapitalCity()
         if (capital ~= nil) then
             local iNumToSet = 0
@@ -38,7 +41,10 @@ function CubaCultureYoink(iPlayer)
     end
 end
 
-if bIsActive then
+if bDanceHallActive then
     GameEvents.PlayerDoTurn.Add(DanceHallDo)
+end
+
+if bIsActive then
     GameEvents.PlayerDoTurn.Add(CubaCultureYoink)
 end

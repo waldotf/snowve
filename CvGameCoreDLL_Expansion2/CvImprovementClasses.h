@@ -110,6 +110,8 @@ public:
 	bool IsAllowsSailLand() const;
 	bool IsCreatedByGreatPerson() const;
 	bool IsSpecificCivRequired() const;
+	// Las Vegas: never rolled as its unique improvement (CvPlayerTraits::ApplyRandomUATrait)
+	bool IsExcludeFromRandomUA() const;
 
 	CivilizationTypes GetRequiredCivilization() const;
 
@@ -227,6 +229,7 @@ protected:
 	bool m_bAllowsSailLand;
 	bool m_bCreatedByGreatPerson;
 	bool m_bSpecificCivRequired;
+	bool m_bExcludeFromRandomUA;
 
 	CvString m_strArtDefineTag;
 	ImprovementUsageTypes m_eImprovementUsageType;

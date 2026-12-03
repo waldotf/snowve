@@ -2854,7 +2854,7 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 		return false;
 	}
 
-	CvCivilizationInfo& thisCivInfo = *GC.getCivilizationInfo(getCivilizationType());
+	CvCivilizationInfo& thisCivInfo = GET_PLAYER(getOwner()).getCivilizationInfo();
 	int iNumBuildingClassInfos = GC.getNumBuildingClassInfos();
 
 	// Can't construct a building to reduce occupied unhappiness if the city isn't occupied

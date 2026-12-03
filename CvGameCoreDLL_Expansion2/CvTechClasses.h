@@ -221,6 +221,8 @@ public:
 	int GetLocaleTechPriority(TechTypes eIndex) const;
 	ResourceTypes GetLocaleTechResource(TechTypes eIndex) const;
 	UnitTypes GetCivTechUniqueUnit(TechTypes eIndex) const;
+	// Recompute the unique units and buildings per tech from the player's civ table (Las Vegas' roll)
+	void RefreshCivTechUniqueCaches();
 	BuildingTypes GetCivTechUniqueBuilding(TechTypes eIndex) const;
 	ImprovementTypes GetCivTechUniqueImprovement(TechTypes eIndex) const;
 	void SetLocalePriorities();

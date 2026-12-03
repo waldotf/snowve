@@ -194,6 +194,51 @@ function OnShowHide( isHide, isInit )
 end
 ContextPtr:SetShowHideHandler( OnShowHide );
 
+----------------------------------------------------------------
+-- The civ's trait, and for Las Vegas the trait and the uniques it rolled at game start
+----------------------------------------------------------------
+function GetTraitToolTip( pPlayer, gameTrait )
+	local text = Locale.ConvertTextKey( gameTrait.ShortDescription ) .. "[NEWLINE]" .. Locale.ConvertTextKey( gameTrait.Description );
+	if pPlayer.GetRandomGrantedTrait == nil then
+		return text;
+	end
+
+	local rolledTrait = GameInfo.Traits[ pPlayer:GetRandomGrantedTrait() ];
+	local rolledUnit = GameInfo.Units[ pPlayer:GetRandomGrantedUUType() ];
+	local rolledBuilding = GameInfo.Buildings[ pPlayer:GetRandomGrantedUBType() ];
+	local rolledImprovementCiv = pPlayer.GetRandomGrantedUICivilization and GameInfo.Civilizations[ pPlayer:GetRandomGrantedUICivilization() ];
+	local rolledImprovements = {};
+	if rolledImprovementCiv then
+		for row in GameInfo.Improvements{ CivilizationType = rolledImprovementCiv.Type } do
+			if row.SpecificCivRequired and not row.ExcludeFromRandomUA then
+				table.insert( rolledImprovements, Locale.ConvertTextKey( row.Description ) );
+			end
+		end
+	end
+	if rolledTrait == nil and rolledUnit == nil and rolledBuilding == nil and #rolledImprovements == 0 then
+		return text;
+	end
+
+	text = text .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_VEGAS_ROLLED_HEADING" );
+	if rolledTrait then
+		text = text .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey( rolledTrait.ShortDescription ) .. "[NEWLINE]" .. Locale.ConvertTextKey( rolledTrait.Description );
+	end
+	if rolledUnit then
+		local unitClass = GameInfo.UnitClasses[ rolledUnit.Class ];
+		local defaultUnit = unitClass and GameInfo.Units[ unitClass.DefaultUnit ];
+		text = text .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey( "TXT_KEY_VEGAS_ROLLED_UNIT", rolledUnit.Description, defaultUnit and defaultUnit.Description or rolledUnit.Description );
+	end
+	if rolledBuilding then
+		local buildingClass = GameInfo.BuildingClasses[ rolledBuilding.BuildingClass ];
+		local defaultBuilding = buildingClass and GameInfo.Buildings[ buildingClass.DefaultBuilding ];
+		text = text .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey( "TXT_KEY_VEGAS_ROLLED_BUILDING", rolledBuilding.Description, defaultBuilding and defaultBuilding.Description or rolledBuilding.Description );
+	end
+	if #rolledImprovements > 0 then
+		text = text .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey( "TXT_KEY_VEGAS_ROLLED_IMPROVEMENT", table.concat( rolledImprovements, ", " ) );
+	end
+	return text;
+end
+
 ----------------------------------------------------------------        
 ----------------------------------------------------------------        
 function PopulateGameData()
@@ -221,17 +266,17 @@ function PopulateGameData()
 	if(Game:IsNetworkMultiPlayer() and pPlayer:GetNickName() ~= "") then
 		local myCivType = pPlayer:GetCivilizationType();
 		local myCivInfo = GameInfo.Civilizations[myCivType];
-		Controls.CivIconFrame:SetToolTipString( Locale.ConvertTextKey( myCivInfo.ShortDescription )  .. "     " .. Locale.ConvertTextKey( gameTrait.ShortDescription ) .. "[NEWLINE]" .. Locale.ConvertTextKey( gameTrait.Description ) );
+		Controls.CivIconFrame:SetToolTipString( Locale.ConvertTextKey( myCivInfo.ShortDescription )  .. "     " .. GetTraitToolTip( pPlayer, gameTrait ) );
 		Controls.LeaderFrame:SetToolTipString( pPlayer:GetNickName() );
 		
 	elseif( iPlayer == Game.GetActivePlayer() and PreGame.GetCivilizationShortDescription( 0 ) ~= "" ) then
-		Controls.CivIconFrame:SetToolTipString( PreGame.GetCivilizationShortDescription( 0 ) .. "     " .. Locale.ConvertTextKey( gameTrait.ShortDescription ) .. "[NEWLINE]" .. Locale.ConvertTextKey( gameTrait.Description ) );
+		Controls.CivIconFrame:SetToolTipString( PreGame.GetCivilizationShortDescription( 0 ) .. "     " .. GetTraitToolTip( pPlayer, gameTrait ) );
 		Controls.LeaderFrame:SetToolTipString( PreGame.GetLeaderName( 0 ) );
 
 	else
 		local myCivType = pPlayer:GetCivilizationType();
 		local myCivInfo = GameInfo.Civilizations[ myCivType ];
-		Controls.CivIconFrame:SetToolTipString( Locale.ConvertTextKey( myCivInfo.ShortDescription ) .. "     " .. Locale.ConvertTextKey( gameTrait.ShortDescription ) .. "[NEWLINE]" .. Locale.ConvertTextKey( gameTrait.Description ) );
+		Controls.CivIconFrame:SetToolTipString( Locale.ConvertTextKey( myCivInfo.ShortDescription ) .. "     " .. GetTraitToolTip( pPlayer, gameTrait ) );
 		Controls.LeaderFrame:SetToolTipString( Locale.ConvertTextKey( leaderDescription ) );
 	end
 	

@@ -165,6 +165,10 @@ public:
 	BuildingTypes GetFreeCapitalBuilding() const;
 	BuildingTypes GetFreeCapitalBuildingOnReligion() const;
 	BuildingTypes GetFreeBuildingOnConquest() const;
+	// Traits.ConnectedCityBuilding: kept in the Capital and every city connected to it, once the team has
+	// ConnectedCityBuildingPrereqTech (CvPlayer::DoUpdateTraitConnectedCityBuilding)
+	BuildingTypes GetConnectedCityBuilding() const;
+	TechTypes GetConnectedCityBuildingPrereqTech() const;
 
 	bool IsFightWellDamaged() const;
 	bool IsMoveFriendlyWoodsAsRoad() const;
@@ -192,6 +196,8 @@ public:
 	bool IsCrossesMountainsAfterGreatGeneral() const;
 	bool IsMayaCalendarBonuses() const;
 	bool IsNoAnnexing() const;
+	bool IsRandomUA() const;
+	bool IsExcludeFromRandomUA() const;
 	bool IsTechFromCityConquer() const;
 	bool IsUniqueLuxuryRequiresNewArea() const;
 	bool IsRiverTradeRoad() const;
@@ -238,6 +244,8 @@ public:
 	bool IsEnabledByTech(TeamTypes eTeam);
 
 	bool NoTrain(UnitClassTypes eUnitClassType);
+	// Trait_FreePolicies: policies the trait's holder gets (CvPlayerTraits::GrantFreePolicies)
+	const std::vector<PolicyTypes>& GetFreePolicies() const;
 
 	virtual bool CacheResults(Database::Results& kResults, CvDatabaseUtility& kUtility);
 
@@ -337,6 +345,8 @@ protected:
 	TechTypes m_eCapitalFreeBuildingPrereqTech;
 	BuildingTypes m_eFreeCapitalBuildingOnReligion;
 	BuildingTypes m_eFreeBuildingOnConquest;
+	BuildingTypes m_eConnectedCityBuilding;
+	TechTypes m_eConnectedCityBuildingPrereqTech;
 
 	bool m_bFightWellDamaged;
 	bool m_bMoveFriendlyWoodsAsRoad;
@@ -366,6 +376,8 @@ protected:
 	bool m_bUniqueLuxuryRequiresNewArea;
 	bool m_bRiverTradeRoad;
 	bool m_bAngerFreeIntrusionOfCityStates;
+	bool m_bRandomUA;
+	bool m_bExcludeFromRandomUA;
 
 	CvString m_strShortDescription;
 
@@ -401,6 +413,7 @@ protected:
 	std::multimap<int, int> m_FreePromotionUnitCombats;
 	std::vector<FreeResourceXCities> m_aFreeResourceXCities;
 	std::vector<bool> m_abNoTrainUnitClass;
+	std::vector<PolicyTypes> m_aeFreePolicies;
 	std::vector<TraitImprovementYieldPerEra> m_aImprovementYieldChangesPerEra;
 
 private:
@@ -1041,6 +1054,9 @@ public:
 	BuildingTypes GetFreeBuilding() const;
 	BuildingTypes GetFreeCapitalBuilding() const;
 	BuildingTypes GetFreeCapitalBuildingOnReligion() const;
+	// The building and tech of the player's trait with a ConnectedCityBuilding, or NO_BUILDING / NO_TECH
+	BuildingTypes GetConnectedCityBuilding() const;
+	TechTypes GetConnectedCityBuildingPrereqTech() const;
 	int GetResourceProductionCostModifier(ResourceTypes eResource) const;
 	bool IsResourceRevealedInBorders(ResourceTypes eResource) const;
 	bool IsArchaeologicalSitesTech(TechTypes eTech) const;
@@ -1082,7 +1098,46 @@ public:
 
 	const std::vector<TraitTypes> GetPotentiallyActiveTraits() { return m_vPotentiallyActiveLeaderTraits; }
 
+	// Las Vegas (Traits.RandomUA): at game start the player rolls another civ's trait and two of the three
+	// kinds of unique: a unique unit, a unique building, and one civ's unique improvements. Every Las Vegas
+	// player in a game gets the same roll (the first one rolls, the others copy it). NO_* when the player
+	// has no RandomUA trait or did not roll that kind.
+	// Give the policies of the player's traits (Trait_FreePolicies) that it does not have yet
+	void GrantFreePolicies();
+
+	TraitTypes GetRandomGrantedTrait() const;
+	UnitClassTypes GetRandomGrantedUUClass() const;
+	UnitTypes GetRandomGrantedUUType() const;
+	BuildingClassTypes GetRandomGrantedUBClass() const;
+	BuildingTypes GetRandomGrantedUBType() const;
+	// The civ whose unique improvements Las Vegas rolled (those without ExcludeFromRandomUA)
+	CivilizationTypes GetRandomGrantedUICivilization() const;
+	// May this player build eImprovement: not a civ-unique one, its own civ's, or the rolled civ's
+	bool IsCivImprovementAllowed(ImprovementTypes eImprovement) const;
+	bool IsRandomUARolled() const;
+	// The unit or building this player builds for a class, with the random UU/UB applied
+	UnitTypes GetEffectiveCivilizationUnit(UnitClassTypes eClass) const;
+	BuildingTypes GetEffectiveCivilizationBuilding(BuildingClassTypes eClass) const;
+	// This player's own copy of its civ table with the random UU/UB written in, or NULL.
+	// CvPlayer::getCivilizationInfo returns it, so two players of one civ never share the picks.
+	CvCivilizationInfo* GetRandomUACivilizationInfo() const;
+
 private:
+	void ApplyRandomUATrait();
+	void AddRandomGrantedTraitToLeaderTraits();
+	void RefreshRandomUACivilizationInfo();
+	void DeleteRandomUACivilizationInfo();
+	static bool IsTraitOfPlayableCiv(TraitTypes eTrait);
+
+	CvCivilizationInfo* m_pkRandomUACivilizationInfo;
+	TraitTypes m_eRandomGrantedTrait;
+	UnitClassTypes m_eRandomGrantedUUClass;
+	UnitTypes m_eRandomGrantedUUType;
+	BuildingClassTypes m_eRandomGrantedUBClass;
+	BuildingTypes m_eRandomGrantedUBType;
+	CivilizationTypes m_eRandomGrantedUICiv;
+	bool m_bRandomUAStartStateProcessed;
+
 	bool ConvertBarbarianCamp(CvPlot* pPlot);
 	bool ConvertBarbarianNavalUnit(UnitHandle pUnit);
 

@@ -1,7 +1,9 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_MC_OMAN"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local minaa = GameInfoTypes["BUILDING_MC_OMANI_MINAA"]
+-- Oman, or a Las Vegas that rolled the Minaa'
+local bIsActive = SnowveIsUniqueBuildingActive(iCiv, minaa)
 
 local direction_types = {
 	DirectionTypes.DIRECTION_NORTHEAST,
@@ -14,7 +16,7 @@ local direction_types = {
 
 function JFD_MinaaAttrition(playerID)
 	local player = Players[playerID]
-	if player:IsAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_OMAN"] then
+	if player:IsAlive() and SnowvePlayerHasUniqueBuilding(player, minaa) then
 		for city in player:Cities() do
 			if city and city:IsHasBuilding(GameInfoTypes["BUILDING_MC_OMANI_MINAA"]) then
 				local plot = Map.GetPlot(city:GetX(), city:GetY())
@@ -38,7 +40,7 @@ end
 
 function JFD_MinaaNavalProduction(playerID)
 	local player = Players[playerID]
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_OMAN"] and player:IsAlive() then
+	if SnowvePlayerHasUniqueBuilding(player, minaa) and player:IsAlive() then
 		for city in player:Cities() do
 			if city:IsHasBuilding(GameInfoTypes["BUILDING_MC_OMANI_MINAA"]) then
 				local numDomesticRoutes = JFD_GetNumDomesticRoutesFromThisCity(player, city)

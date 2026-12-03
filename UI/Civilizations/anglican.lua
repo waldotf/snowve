@@ -1,8 +1,9 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_ANGLICAN"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
 local canterbury = GameInfoTypes["BUILDING_CANTERBURY"]
+-- Anglican England, or a Las Vegas that rolled Canterbury Cathedral
+local bIsActive = SnowveIsUniqueBuildingActive(iCiv, canterbury)
 local dissolved = GameInfoTypes["BUILDING_ANGLICAN_DISSOLVED"]
 local noTemple = GameInfoTypes["BUILDING_ANGLICAN_NO_TEMPLE"]
 
@@ -39,7 +40,7 @@ end
 
 function AnglicanUpdateAllCities(playerID)
     local player = Players[playerID]
-    if player:GetCivilizationType() == iCiv and player:IsAlive() and AnglicanHasDissolved(player) then
+    if SnowvePlayerHasUniqueBuilding(player, canterbury) and player:IsAlive() and AnglicanHasDissolved(player) then
         for city in player:Cities() do
             AnglicanUpdateCity(city)
         end
@@ -54,7 +55,7 @@ end
 
 function AnglicanCityFounded(playerID, iX, iY)
     local player = Players[playerID]
-    if player:GetCivilizationType() == iCiv and AnglicanHasDissolved(player) then
+    if SnowvePlayerHasUniqueBuilding(player, canterbury) and AnglicanHasDissolved(player) then
         local city = Map.GetPlot(iX, iY):GetPlotCity()
         if city then
             AnglicanUpdateCity(city)
@@ -64,7 +65,7 @@ end
 
 function AnglicanCityCaptured(oldOwnerID, bCapital, iX, iY, newOwnerID)
     local player = Players[newOwnerID]
-    if player:GetCivilizationType() == iCiv and AnglicanHasDissolved(player) then
+    if SnowvePlayerHasUniqueBuilding(player, canterbury) and AnglicanHasDissolved(player) then
         local city = Map.GetPlot(iX, iY):GetPlotCity()
         if city then
             AnglicanUpdateCity(city)

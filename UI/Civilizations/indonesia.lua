@@ -18,7 +18,7 @@ local foodFromNW = 3
 
 function indonesiaLuxurySpawn(playerID, cityID, buildingID)
     local player = Players[playerID]
-    if player:GetCivilizationType() == iCiv then
+    if SnowvePlayerHasTraitOf(player, iCiv) then
         local city = player:GetCityByID(cityID)
         if buildingID == nationalEpicID then
             city:SetNumRealBuilding(nutmegBuilding, 1)
@@ -38,7 +38,7 @@ end
 
 function indonesiaLegalismLuxurySpawn(playerID, policyID)
     local player = Players[playerID]
-    if player:GetCivilizationType() == iCiv then
+    if SnowvePlayerHasTraitOf(player, iCiv) then
         if policyID == GameInfoTypes["POLICY_LEGALISM"] then
             local city = player:GetCapitalCity()
             city:SetNumRealBuilding(clovesBuilding, 1)
@@ -47,7 +47,7 @@ function indonesiaLegalismLuxurySpawn(playerID, policyID)
 end
 
 
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 
 if bIsActive then
     GameEvents.CityConstructed.Add(indonesiaLuxurySpawn)

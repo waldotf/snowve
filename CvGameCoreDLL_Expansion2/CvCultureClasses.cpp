@@ -4917,7 +4917,7 @@ int CvCityCulture::GetCultureFromWonders() const
 	int iRtnValue = 0;
 	CvPlayer &kPlayer = GET_PLAYER(m_pCity->getOwner());
 
-	CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(kPlayer.getCivilizationType());
+	CvCivilizationInfo *pkCivInfo = (&kPlayer.getCivilizationInfo());
 	if (pkCivInfo)
 	{
 		int iNumBuildingClassInfos = GC.getNumBuildingClassInfos();
@@ -5050,7 +5050,7 @@ void CvCityCulture::LogGreatWorks(FILogFile* pLog)
 int CvCityCulture::GetThemingBonusIndex(BuildingClassTypes eBuildingClass) const
 {  
 	vector<int> aGreatWorkIndices;
-	CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+	CvCivilizationInfo *pkCivInfo = (&GET_PLAYER(m_pCity->getOwner()).getCivilizationInfo());
 	if (pkCivInfo)
 	{
 		BuildingTypes eBuilding = (BuildingTypes)pkCivInfo->getCivilizationBuildings(eBuildingClass);

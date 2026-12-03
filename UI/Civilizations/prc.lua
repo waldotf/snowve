@@ -1,9 +1,9 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_PRC"]
-local iPol = GameInfoTypes["POLICY_DUMMY_PRC"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
 local tve = GameInfoTypes["BUILDING_TVE"]
+-- The PRC, or a Las Vegas that rolled the TVE
+local bIsActive = SnowveIsUniqueBuildingActive(iCiv, tve)
 local tveLuxury = GameInfoTypes["BUILDING_TVE_LUXURY"]
 
 -- Count by class rather than by building type
@@ -42,7 +42,7 @@ end
 
 function PRCUpdateAllTVE(playerID)
     local player = Players[playerID]
-    if player:GetCivilizationType() == iCiv and player:IsAlive() then
+    if SnowvePlayerHasUniqueBuilding(player, tve) and player:IsAlive() then
         for city in player:Cities() do
             PRCUpdateTVE(city)
         end
@@ -51,7 +51,7 @@ end
 
 function PRCBuildingChanged(playerID, cityID, buildingID)
     local player = Players[playerID]
-    if buildingID ~= tveLuxury and player:GetCivilizationType() == iCiv then
+    if buildingID ~= tveLuxury and SnowvePlayerHasUniqueBuilding(player, tve) then
         local city = player:GetCityByID(cityID)
         if city then
             PRCUpdateTVE(city)
@@ -61,7 +61,7 @@ end
 
 function PRCCityCaptured(oldOwnerID, bCapital, iX, iY, newOwnerID)
     local player = Players[newOwnerID]
-    if player:GetCivilizationType() == iCiv then
+    if SnowvePlayerHasUniqueBuilding(player, tve) then
         local city = Map.GetPlot(iX, iY):GetPlotCity()
         if city then
             PRCUpdateTVE(city)
@@ -70,7 +70,6 @@ function PRCCityCaptured(oldOwnerID, bCapital, iX, iY, newOwnerID)
 end
 
 if bIsActive then
-    GiveDummyPolicy(iCiv, iPol)
     GameEvents.CityConstructed.Add(PRCBuildingChanged)
     GameEvents.CitySoldBuilding.Add(PRCBuildingChanged)
     GameEvents.CityCaptureComplete.Add(PRCCityCaptured)

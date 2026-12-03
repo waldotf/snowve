@@ -5,8 +5,9 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_EGYPT"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
 local obeliskID = GameInfoTypes["BUILDING_BURIAL_TOMB"]
+-- Egypt, or a Las Vegas that rolled the Obelisk
+local bIsActive = SnowveIsUniqueBuildingActive(iCiv, obeliskID)
 local iNumGrows = 2
 
 function ObeliskBorderGrow(playerID, cityID, buildingID)

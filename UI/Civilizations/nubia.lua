@@ -4,7 +4,7 @@ include("snowveutilities.lua")
 
 
 local iCiv = GameInfoTypes["CIVILIZATION_NUBIA"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 local iMiningTech = GameInfoTypes["TECH_MINING"]
 
 local function SetNubiaCityIron(pCity)
@@ -29,7 +29,7 @@ GameEvents.TeamSetHasTech.Add(function(iTeam, iTech, bAdopted)
 	print("working: Nubia ontechbonus")
 	for playerID, player in pairs(Players) do
 		local player = Players[playerID];
-		if player:GetCivilizationType() == iCiv then
+		if SnowvePlayerHasTraitOf(player, iCiv) then
 			if player:GetTeam() == iTeam then 
 				if (iTech == iMiningTech) then 
 					SetNubiaCityIron(player:GetCapitalCity())
@@ -41,7 +41,7 @@ end);
 
 GameEvents.PlayerCityFounded.Add(function(playerID, iX, iY)
 	local pPlayer = Players[playerID]
-	if pPlayer:GetCivilizationType() == iCiv and pPlayer:IsAlive() and Teams[pPlayer:GetTeam()]:IsHasTech(iMiningTech) then
+	if SnowvePlayerHasTraitOf(pPlayer, iCiv) and pPlayer:IsAlive() and Teams[pPlayer:GetTeam()]:IsHasTech(iMiningTech) then
 		local pPlot = Map.GetPlot(iX, iY)
 		if pPlot then
 			local pCity = pPlot:GetPlotCity()

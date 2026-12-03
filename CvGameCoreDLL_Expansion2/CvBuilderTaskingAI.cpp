@@ -75,8 +75,7 @@ void CvBuilderTaskingAI::Init(CvPlayer* pPlayer)
 
 		if(pkImprovementInfo->IsSpecificCivRequired())
 		{
-			CivilizationTypes eCiv = pkImprovementInfo->GetRequiredCivilization();
-			if(eCiv == pPlayer->getCivilizationType())
+			if(pPlayer->GetPlayerTraits()->IsCivImprovementAllowed(eImprovement))
 			{
 				if(pkImprovementInfo->GetFeatureMakesValid(FEATURE_MARSH))
 				{

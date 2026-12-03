@@ -6,7 +6,7 @@ include("PlotIterators.lua")
 include("FLuaVector")
 
 local iCiv = GameInfoTypes["CIVILIZATION_MC_NEW_ZEALAND"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 
 local g_MapGetPlot		= Map.GetPlot
 local horseTech = GameInfoTypes["TECH_ANIMAL_HUSBANDRY"]
@@ -16,7 +16,7 @@ local function NZPlayerCityFounded(playerID, plotX, plotY)
     local player = Players[playerID]
     local playerIsHuman = player:IsHuman()
 
-    if (player:IsAlive() and player:GetCivilizationType() == iCiv) then
+    if (player:IsAlive() and SnowvePlayerHasTraitOf(player, iCiv)) then
         local plot = g_MapGetPlot(plotX, plotY)
         local city = plot:GetPlotCity()
         local cityID = city:GetID()

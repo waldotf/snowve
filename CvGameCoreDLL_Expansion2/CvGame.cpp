@@ -11417,6 +11417,16 @@ bool CvGame::isUnitEverActive(UnitTypes eUnit) const
 		}
 	}
 
+	// Las Vegas' random unique unit is only in its players' own civ tables
+	for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; ++iPlayer)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if(kPlayer.isEverAlive() && kPlayer.GetPlayerTraits()->GetRandomGrantedUUType() == eUnit)
+		{
+			return true;
+		}
+	}
+
 	return false;
 }
 
@@ -11439,6 +11449,16 @@ bool CvGame::isBuildingEverActive(BuildingTypes eBuilding) const
 						return true;
 					}
 				}
+			}
+		}
+
+		// Las Vegas' random unique building is only in its players' own civ tables
+		for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; ++iPlayer)
+		{
+			const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			if(kPlayer.isEverAlive() && kPlayer.GetPlayerTraits()->GetRandomGrantedUBType() == eBuilding)
+			{
+				return true;
 			}
 		}
 	}

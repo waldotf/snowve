@@ -6,14 +6,15 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_BURMA"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
 local burmaSettlerID = GameInfoTypes["UNIT_BURMA_SETTLER"]
+-- Burma, or a Las Vegas that rolled the Aahkyayhkya Sai
+local bIsActive = SnowveIsUniqueUnitActive(iCiv, burmaSettlerID)
 
 function BurmaSettlerPopulationCost(playerID, cityID, unitID)
 	local player = Players[playerID]
 	local unit = player:GetUnitByID(unitID)
 	local unitType = unit:GetUnitType()
-	if unitType == burmaSettlerID and player:GetCivilizationType() == iCiv then
+	if unitType == burmaSettlerID and SnowvePlayerHasUniqueUnit(player, burmaSettlerID) then
 		local city = player:GetCityByID(cityID)
 
 		local currentPop = city:GetPopulation()

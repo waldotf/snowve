@@ -30,6 +30,54 @@ plot in `CvUnit::baseMoves()`, with the movement pool topped up in
 `PROMOTION_GOOD_FIGHT` on the unit from `UnitSetXY`, which is why a Worker had
 to own the tile at the start of a turn before it moved any faster.
 
+**Dummy policies** - `Trait_FreePolicies` (TraitType, PolicyType), granted by
+`CvPlayerTraits::GrantFreePolicies` from `CvPlayer::initFreeState` and after a
+tech refreshes the traits (CvTeam). The scripts called `GiveDummyPolicy(iCiv, ...)`
+once the game was set up, after the starting units existed: a +moves promotion
+from the policy (England's `PROMOTION_CIVIL_MOVES`, Maori's
+`PROMOTION_MAORI_CIVILIAN`) reached the first Settler with its moves for turn 0
+already filled, so it only moved faster from turn 1. Now the policy comes before
+`initFreeUnits`. Keyed on the trait, the policy also reaches Las Vegas when it
+rolls the UA. Granted policies still count as free ones (no policy cost increase).
+Austria, England, Germany, Goths, Ireland, Manchuria (`jurchen.lua`), Khmer,
+Mexico (`lexico.lua`), Prussia, Scotland and Vietnam had nothing else and are
+gone; Akkad, California, Ethiopia, Kilwa, Korea, Maori, Norway, PRC, Romania and
+Turkey keep their other code. Madagascar's Reformation policy still comes from Lua.
+
+**Mysore and Golden Horde** - their free Capital building at a tech (Mysore Walls
+at Masonry, Jarliq at Philosophy) is `FreeCapitalBuilding` +
+`CapitalFreeBuildingPrereqTech` on the trait; `mysore.lua` and `horde.lua` are
+gone. The DLL places it as a free building (`SetNumFreeBuilding`), not a built
+one: both have no maintenance, but a free one cannot be sold.
+
+**Zulu city connection** - `ConnectedCityBuilding` + `ConnectedCityBuildingPrereqTech`
+on Traits: `CvPlayer::DoUpdateTraitConnectedCityBuilding` keeps the building
+(`BUILDING_ZULU_CITY_CONNECTION`, +1 Production and +1 Culture) in the Capital and in
+every city with `IsRouteToCapitalConnected` once the team has The Wheel, after the
+turn's connection update, on founding and on a tech. `zulu.lua` did the same from
+`PlayerDoTurn` with a path search per city and is gone.
+
+**Unique-building and unique-unit scripts follow the unique, not the civ** - Las Vegas can
+roll another civ's UB or UU. The scripts for Canterbury Cathedral, the Obelisk, the Dance
+Hall, the Minaa', the Rock-Cut Tomb, the Mercado do Bolhão, the TVE, the Ski Resort, the
+Langi and Mala'e, Silicon Valley and the Aahkyayhkya Sai now load when
+`SnowveIsUniqueBuildingActive` / `SnowveIsUniqueUnitActive` (UI/snowveutilities.lua) say
+the unique is in the game, and act for players for whom `SnowvePlayerHasUniqueBuilding` /
+`SnowvePlayerHasUniqueUnit` are true (the player's own civ table through the DLL's
+`GetEffectiveCivilization*`, so its civ's unique or its Las Vegas roll), instead of
+checking the civ type. UA code in the same files (Cuba, California) keeps its civ check.
+
+**UA scripts follow the trait, not the civ** - so a Las Vegas that rolled the UA gets it.
+`SnowveIsTraitActive(iCiv)` (the civ is in the game, or a Las Vegas rolled its trait)
+replaces `JFD_IsCivilisationActive` as the gate, and `SnowvePlayerHasTraitOf(player, iCiv)`
+replaces `player:GetCivilizationType() == iCiv`, in the scripts of Akkad, Aksum, Bolivia,
+Byzantium, California, Chile, Cuba, Ethiopia, Finland, France, India, Indonesia, Italy,
+Kilwa, Korea, Madagascar, Maori, Mongolia, Moors, New Zealand, Norway, Nubia, the
+Ottomans, the Papal States, the Philippines, Romania, the UAE, Ukraine and Venice. Korea's
+free buildings are the player's own building of each class. Akkad's Great General aura in
+`DoSnowveCivUnitMoveEffects` checks its trait. Left on the civ: Turkey's aura (it only
+reaches Turkish unique units), Bolivia's Colorado refresh and the UAE Cargo Ship plunder.
+
 ## Worth moving to the DLL, in order
 
 ### 1. Akkad and Turkey Great General aura (`akkad.lua` 40-92, `turkey.lua` 9-61)
@@ -127,15 +175,10 @@ in games with no Greece in them.
   after the line that calls it. The call on line 50 hits a nil global and throws,
   which means the definition on line 56 never runs either. Qasimi plunder gold
   has never worked. Move the function to file scope.
-- **`uae.lua` 78**: `Events.UnitSelectionChanged.Add(ZabonahRouteHighlight)` -
-  that function does not exist in this file or anywhere else in `UI/`.
 - **`oman.lua` 26**: `A and B or C or D or E` binds as `(A and B) or C or D or E`,
   so the at-war check only guards `UNITCOMBAT_NAVALRANGED`. Adjacent melee ships,
   submarines and carriers take 30 damage at peace. Parenthesise the combat-type
   test.
-- **`maori.lua` 16**: `if (not player:GetCivilizationType() == X)` parses as
-  `(not civType) == X`, i.e. `false == number`, always false - the guard never
-  fires and the function walks every player's units every turn.
 - **`portugal.lua` 8,13**: two `print()` calls, one of them outside the civ
   guard, so every player's turn writes to Lua.log.
 - **`philippines.lua` 14**: `pCity:IsCapital()` on the result of `GetPlotCity()`

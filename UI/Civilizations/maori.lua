@@ -1,8 +1,7 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_MC_MAORI"]
-local iPol = GameInfoTypes["POLICY_DUMMY_MAORI"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 
 local unitPromotionStaticID = GameInfoTypes["PROMOTION_MAORI_DULL"]
 local unitPromotionActiveID = GameInfoTypes["PROMOTION_MAORI"]
@@ -13,7 +12,7 @@ function EAP_Maori_Turn(playerID)
     local Gameturn = Game.GetGameTurn()
     if (not player:IsAlive()) then return end
     if player:IsBarbarian() then return end
-    if (not player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_MAORI"]) then return end
+    if not SnowvePlayerHasTraitOf(player, iCiv) then return end
     for unit in player:Units() do
         local isPromotionValid = false
         if Gameturn >= 5 then
@@ -30,6 +29,5 @@ function EAP_Maori_Turn(playerID)
 end
 
 if bIsActive then
-    GiveDummyPolicy(iCiv, iPol)
     GameEvents.PlayerDoTurn.Add(EAP_Maori_Turn)
 end

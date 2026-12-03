@@ -1,7 +1,8 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_MC_TONGA"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+-- Tonga, or a Las Vegas that rolled the Mala'e or the Langi
+local bIsActive = SnowveIsUniqueBuildingActive(iCiv, GameInfoTypes["BUILDING_MC_TONGAN_MALAE"]) or SnowveIsUniqueBuildingActive(iCiv, GameInfoTypes["BUILDING_MC_TONGAN_LANGI"])
 
 local direction_types = {
     DirectionTypes["DIRECTION_NORTHEAST"],
@@ -63,7 +64,7 @@ end
 
 function TongaUpdateAllLangi(playerID)
     local player = Players[playerID]
-    if player:GetCivilizationType() == iCiv and player:IsAlive() then
+    if SnowvePlayerHasUniqueBuilding(player, langi) and player:IsAlive() then
         for city in player:Cities() do
             TongaUpdateLangi(city)
         end
@@ -72,7 +73,7 @@ end
 
 function TongaBuildingChanged(playerID, cityID, buildingID)
     local player = Players[playerID]
-    if buildingID == langi and player:GetCivilizationType() == iCiv then
+    if buildingID == langi and SnowvePlayerHasUniqueBuilding(player, langi) then
         local city = player:GetCityByID(cityID)
         if city then
             TongaUpdateLangi(city)

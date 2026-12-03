@@ -1,7 +1,7 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_AKSUM"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 
 function GetTradeRoutesNumberAksum(player, city)
     local tradeRoutes = player:GetTradeRoutes()
@@ -18,7 +18,7 @@ end
 local buildingTraitAksumID = GameInfoTypes["BUILDING_AKSUM_TRAIT"]
 function AksumTrait(playerID)
     local player = Players[playerID]
-    if player:IsEverAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_AKSUM"] then
+    if player:IsEverAlive() and SnowvePlayerHasTraitOf(player, GameInfoTypes["CIVILIZATION_AKSUM"]) then
         for city in player:Cities() do
             city:SetNumRealBuilding(buildingTraitAksumID, math.min(GetTradeRoutesNumberAksum(player, city), 1))
         end

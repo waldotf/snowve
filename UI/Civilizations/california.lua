@@ -1,11 +1,13 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_CALI"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 local caliFoodBuilding = GameInfoTypes["BUILDING_CALIFORNIA_TRAIT"]
 local siliconValley = GameInfoTypes["BUILDING_SILICON_VALLEY"]
 local cali1 = GameInfoTypes["BUILDING_CALIFORNIA_SILICON_1"]
 local cali2 = GameInfoTypes["BUILDING_CALIFORNIA_SILICON_2"]
+-- California, or a Las Vegas that rolled Silicon Valley
+local bSiliconActive = SnowveIsUniqueBuildingActive(iCiv, siliconValley)
 
 -- Extra Food carryover for the Capital during Golden Ages, in percent of the growth threshold.
 local iGoldenAgeFoodKeptPercent = 10
@@ -27,7 +29,7 @@ function CaliforniaGrowth(iX, iY, oldPopulation, newPopulation)
         return
     end
     local player = Players[city:GetOwner()]
-    if player:GetCivilizationType() ~= iCiv or not player:IsAlive() then
+    if not SnowvePlayerHasTraitOf(player, iCiv) or not player:IsAlive() then
         return
     end
     player:ChangeGoldenAgeProgressMeter(newPopulation * newPopulation)
@@ -40,7 +42,7 @@ end
 -- in a city, giving it +10% FoodKept for good.
 function CaliforniaRemoveOldFoodBuilding(playerID)
     local player = Players[playerID]
-    if player == nil or player:GetCivilizationType() ~= iCiv then
+    if player == nil or not SnowvePlayerHasTraitOf(player, iCiv) then
         return
     end
     for city in player:Cities() do
@@ -53,7 +55,7 @@ end
 function CaliforniaSiliconYieldsTech(iTeam, iTech, bAdopted)
     for playerID, player in pairs(Players) do
         local player = Players[playerID]
-        if player:GetCivilizationType() == iCiv then
+        if SnowvePlayerHasUniqueBuilding(player, siliconValley) then
             if player:GetTeam() == iTeam then
                 if (iTech == GameInfoTypes["TECH_ECONOMICS"]) then
                     if player:IsAlive() then
@@ -91,11 +93,12 @@ function CaliforniaSiliconYieldsBuilt(playerID, cityID, buildingID)
     end
 end
 
-if bIsActive then
-    -- +2 Production from the luxury buildings (Policy_BuildingClassYieldChanges)
-    GiveDummyPolicy(iCiv, GameInfoTypes["POLICY_DUMMY_CALI"])
+if bSiliconActive then
     GameEvents.TeamSetHasTech.Add(CaliforniaSiliconYieldsTech)
     GameEvents.CityConstructed.Add(CaliforniaSiliconYieldsBuilt)
+end
+
+if bIsActive then
     GameEvents.SetPopulation.Add(CaliforniaGrowth)
     GameEvents.PlayerDoTurn.Add(CaliforniaRemoveOldFoodBuilding)
 end

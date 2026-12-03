@@ -503,6 +503,8 @@ public:
 
 	int GetHappinessFromTradeRoutes() const;
 	void DoUpdateCityConnectionHappiness();
+	// Traits.ConnectedCityBuilding (Zulu): the building in the Capital and every city connected to it
+	void DoUpdateTraitConnectedCityBuilding();
 
 	// Culture
 

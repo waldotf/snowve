@@ -25191,6 +25191,22 @@
 			<Blue>0.376</Blue>
 			<Alpha>1</Alpha>
 		</Row>
+		<Row>
+			<ID>383</ID>
+			<Type>COLOR_PLAYER_VEGAS_ICON</Type>
+			<Red>0</Red>
+			<Green>0</Green>
+			<Blue>0</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<ID>384</ID>
+			<Type>COLOR_PLAYER_VEGAS_BACKGROUND</Type>
+			<Red>1</Red>
+			<Green>0.73</Green>
+			<Blue>0.73</Blue>
+			<Alpha>1</Alpha>
+		</Row>
 	</Colors>
 
 	<Table name="EntityEvent_AnimationPaths">
@@ -41173,6 +41189,97 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<Row>
+			<Atlas>VEGAS_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>VegasIconAtlas256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VEGAS_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>VegasIconAtlas128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VEGAS_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>VegasIconAtlas80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VEGAS_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>VegasIconAtlas64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VEGAS_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>VegasIconAtlas45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VEGAS_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>VegasIconAtlas32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VEGAS_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>VegasAlphaAtlas128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VEGAS_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>VegasAlphaAtlas80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VEGAS_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>VegasAlphaAtlas64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VEGAS_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>VegasAlphaAtlas48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VEGAS_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>VegasAlphaAtlas32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VEGAS_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>VegasAlphaAtlas24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>VEGAS_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>VegasAlphaAtlas16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases>
 
 	<Table name="PlayerColors">
@@ -42450,6 +42557,13 @@
 			<Type>PLAYERCOLOR_TOKUGAWA</Type>
 			<PrimaryColor>COLOR_PLAYER_TOKUGAWA_BACKGROUND</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_TOKUGAWA_ICON</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
+			<ID>182</ID>
+			<Type>PLAYERCOLOR_VEGAS</Type>
+			<PrimaryColor>COLOR_PLAYER_VEGAS_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_VEGAS_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 	</PlayerColors>

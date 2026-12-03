@@ -1,14 +1,14 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_MC_LITE_MOOR"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 
 function MoorsEraUA(playerID)
 	for playerID, player in pairs(Players) do
 			local player = Players[playerID];
 			local pCity = player:GetCapitalCity();
 			if pCity ~= nil then
-				if (player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_LITE_MOOR"] and player:GetCurrentEra() == GameInfoTypes["ERA_MEDIEVAL"]) then
+				if (SnowvePlayerHasTraitOf(player, GameInfoTypes["CIVILIZATION_MC_LITE_MOOR"]) and player:GetCurrentEra() == GameInfoTypes["ERA_MEDIEVAL"]) then
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT"], 1);
 					for pCity in player:Cities() do
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT"], 1);
@@ -27,7 +27,7 @@ function MoorsEraUA2(playerID)
 			local player = Players[playerID];
 			local pCity = player:GetCapitalCity();
 			if pCity ~= nil then
-				if (player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_LITE_MOOR"] and player:GetCurrentEra() == GameInfoTypes["ERA_RENAISSANCE"]) then
+				if (SnowvePlayerHasTraitOf(player, GameInfoTypes["CIVILIZATION_MC_LITE_MOOR"]) and player:GetCurrentEra() == GameInfoTypes["ERA_RENAISSANCE"]) then
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 1);
 					for pCity in player:Cities() do
 					pCity:SetNumRealBuilding(GameInfoTypes["BUILDING_MOORS_TRAIT2"], 1);

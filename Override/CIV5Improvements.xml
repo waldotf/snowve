@@ -6659,6 +6659,9 @@
 		<!-- Snowve: OwnLandRestriction = can't be built on a tile another player owns, a teammate's included (CvPlot::canBuild).
 		     Set on every civ-unique (SpecificCivRequired) improvement; false for general ones, which teammates may build in each other's land. -->
 		<Column name="OwnLandRestriction" type="boolean" default="false" />
+		<!-- Las Vegas: a civ-unique improvement it never rolls (CvPlayerTraits::ApplyRandomUATrait), for one only
+		     its own civ can use. Sacred Grove: only Lithuania's Krivis builds it. -->
+		<Column name="ExcludeFromRandomUA" type="boolean" default="false" />
 	</Table>
 	<Improvements>
 		<Delete />
@@ -8312,6 +8315,7 @@
 		<Row>
 			<ID>31</ID>
 			<Type>IMPROVEMENT_SACRED_GROVE</Type>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 			<Description>TXT_KEY_IMPROVEMENT_SACRED_GROVE</Description>
 			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_SACRED_GROVE_TEXT</Civilopedia>
 			<Help>TXT_KEY_CIV5_IMPROVEMENTS_SACRED_GROVE_HELP</Help>

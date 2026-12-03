@@ -119,7 +119,8 @@ that never appear:
   plot's fog redraw; Lua that reveals plots must end with `Map.UpdateDeferredFog()`, or the tiles stay black until
   a unit is selected (`CvGame::selectUnit` is the only other flush at game start).
 - **Barbarians only through Han**: the Border Tribe improvement turns into a barbarian camp
-  (`IsBecomesBarbarianCamp`), so barbarian units and camps exist only in games with Han. Handle them when a rule
+  (`IsBecomesBarbarianCamp`), so barbarian units and camps exist only in games with Han, or with a Las Vegas that
+  rolled Han's improvements. Handle them when a rule
   touches combat or camps (Reset Turn blocks after a barbarian kill or camp clear).
 
 ## Ignore AI behaviour

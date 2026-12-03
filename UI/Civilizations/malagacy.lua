@@ -1,7 +1,7 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_MALAGASY"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 
 if bIsActive then
   local malagacyFaithBuilding = GameInfoTypes["BUILDING_MALAGASY"]
@@ -13,7 +13,7 @@ if bIsActive then
     print("working: malagasy ontechbonus")
     for playerID, player in pairs(Players) do
       local player = Players[playerID]
-      if player:GetCivilizationType() == iCiv then
+      if SnowvePlayerHasTraitOf(player, iCiv) then
         if player:GetTeam() == iTeam then
           if iTech == faithBuildingTechReq then
             for pCity in player:Cities() do
@@ -27,7 +27,7 @@ if bIsActive then
 
   GameEvents.PlayerCityFounded.Add(function(playerID, iX, iY)
     local pPlayer = Players[playerID]
-    if pPlayer:GetCivilizationType() == iCiv and pPlayer:IsAlive() and Teams[pPlayer:GetTeam()]:IsHasTech(faithBuildingTechReq) then
+    if SnowvePlayerHasTraitOf(pPlayer, iCiv) and pPlayer:IsAlive() and Teams[pPlayer:GetTeam()]:IsHasTech(faithBuildingTechReq) then
       local pPlot = Map.GetPlot(iX, iY)
       local pCity = pPlot:GetPlotCity()
       pCity:SetNumRealBuilding(malagacyFaithBuilding, 1)
@@ -36,7 +36,7 @@ if bIsActive then
 
   GameEvents.ReligionEnhanced.Add(function(iplayer)
     local pPlayer = Players[iplayer]
-    if pPlayer:GetCivilizationType() == iCiv and pPlayer:IsAlive() then
+    if SnowvePlayerHasTraitOf(pPlayer, iCiv) and pPlayer:IsAlive() then
       if not pPlayer:HasPolicy(malagacyReformation) then
         print("working: malagasy reformation")
         GiveDummyPolicy(pPlayer, malagacyReformation)

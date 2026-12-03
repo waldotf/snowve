@@ -2232,6 +2232,81 @@ bool CvCivilizationInfo::isCivilizationUnitOverridden(int i) const
 	return m_CivilizationUnitOverridden[i];
 }
 //------------------------------------------------------------------------------
+bool CvCivilizationInfo::isCivilizationBuildingExcludedFromRandomUA(int i) const
+{
+	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_CivilizationBuildingExcludeFromRandomUA[i];
+}
+//------------------------------------------------------------------------------
+bool CvCivilizationInfo::isCivilizationUnitExcludedFromRandomUA(int i) const
+{
+	CvAssertMsg(i < GC.getNumUnitClassInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_CivilizationUnitExcludeFromRandomUA[i];
+}
+//------------------------------------------------------------------------------
+void CvCivilizationInfo::setCivilizationBuildingOverride(int i, int iBuildingType, bool bOverridden)
+{
+	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	if(m_piCivilizationBuildings)
+	{
+		m_piCivilizationBuildings[i] = iBuildingType;
+	}
+	m_CivilizationBuildingOverridden[i] = bOverridden;
+}
+//------------------------------------------------------------------------------
+void CvCivilizationInfo::setCivilizationUnitOverride(int i, int iUnitType, bool bOverridden)
+{
+	CvAssertMsg(i < GC.getNumUnitClassInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	if(m_piCivilizationUnits)
+	{
+		m_piCivilizationUnits[i] = iUnitType;
+	}
+	m_CivilizationUnitOverridden[i] = bOverridden;
+}
+//------------------------------------------------------------------------------
+void CvCivilizationInfo::AddFreeItemsFrom(const CvCivilizationInfo& kSource)
+{
+	if(m_pbCivilizationFreeBuildingClass)
+	{
+		for(int i = 0; i < GC.getNumBuildingClassInfos(); i++)
+		{
+			if(kSource.isCivilizationFreeBuildingClass(i))
+			{
+				m_pbCivilizationFreeBuildingClass[i] = true;
+			}
+		}
+	}
+
+	if(m_pbCivilizationFreeTechs)
+	{
+		for(int i = 0; i < GC.getNumTechInfos(); i++)
+		{
+			if(kSource.isCivilizationFreeTechs(i))
+			{
+				m_pbCivilizationFreeTechs[i] = true;
+			}
+		}
+	}
+
+	// Free units: the larger count of each class (both start with a Settler, not two)
+	if(m_piCivilizationFreeUnitsClass && m_piCivilizationFreeUnitsDefaultUnitAI)
+	{
+		for(int i = 0; i < GC.getNumUnitClassInfos(); i++)
+		{
+			const int iCount = kSource.getCivilizationFreeUnitsClass(i);
+			if(iCount > m_piCivilizationFreeUnitsClass[i])
+			{
+				m_piCivilizationFreeUnitsClass[i] = iCount;
+				m_piCivilizationFreeUnitsDefaultUnitAI[i] = kSource.getCivilizationFreeUnitsDefaultUnitAI(i);
+			}
+		}
+	}
+}
+//------------------------------------------------------------------------------
 int CvCivilizationInfo::getCivilizationFreeUnitsClass(int i) const
 {
 	CvAssertMsg(i < GC.getNumUnitClassInfos(), "Index out of bounds");
@@ -2405,12 +2480,15 @@ bool CvCivilizationInfo::CacheResults(Database::Results& kResults, CvDatabaseUti
 		m_CivilizationBuildingOverridden.reserve(maxBuildingClasses);
 		m_CivilizationBuildingOverridden.clear();
 		m_CivilizationBuildingOverridden.resize(maxBuildingClasses, false);
+		m_CivilizationBuildingExcludeFromRandomUA.reserve(maxBuildingClasses);
+		m_CivilizationBuildingExcludeFromRandomUA.clear();
+		m_CivilizationBuildingExcludeFromRandomUA.resize(maxBuildingClasses, false);
 
 		std::string key = "Civilization_BuildingClassOverrides";
 		Database::Results* pResults = kUtility.GetResults(key);
 		if(pResults == NULL)
 		{
-			pResults = kUtility.PrepareResults(key, "select BuildingClasses.ID, coalesce(Buildings.ID, -1) from Civilization_BuildingClassOverrides inner join BuildingClasses on BuildingClassType = BuildingClasses.Type left outer join Buildings on BuildingType = Buildings.Type where CivilizationType = ?");
+			pResults = kUtility.PrepareResults(key, "select BuildingClasses.ID, coalesce(Buildings.ID, -1), coalesce(Civilization_BuildingClassOverrides.ExcludeFromRandomUA, 0) from Civilization_BuildingClassOverrides inner join BuildingClasses on BuildingClassType = BuildingClasses.Type left outer join Buildings on BuildingType = Buildings.Type where CivilizationType = ?");
 
 		}
 
@@ -2423,6 +2501,7 @@ bool CvCivilizationInfo::CacheResults(Database::Results& kResults, CvDatabaseUti
 
 			m_piCivilizationBuildings[idx] = buildingID;
 			m_CivilizationBuildingOverridden[idx] = true;
+			m_CivilizationBuildingExcludeFromRandomUA[idx] = pResults->GetInt(2) != 0;
 		}
 
 		pResults->Reset();
@@ -2436,12 +2515,15 @@ bool CvCivilizationInfo::CacheResults(Database::Results& kResults, CvDatabaseUti
 		m_CivilizationUnitOverridden.reserve(maxUnitClasses);
 		m_CivilizationUnitOverridden.clear();
 		m_CivilizationUnitOverridden.resize(maxUnitClasses,false);
+		m_CivilizationUnitExcludeFromRandomUA.reserve(maxUnitClasses);
+		m_CivilizationUnitExcludeFromRandomUA.clear();
+		m_CivilizationUnitExcludeFromRandomUA.resize(maxUnitClasses, false);
 
 		std::string key = "Civilization_UnitClassOverrides";
 		Database::Results* pResults = kUtility.GetResults(key);
 		if(pResults == NULL)
 		{
-			pResults = kUtility.PrepareResults(key, "select UnitClasses.ID, coalesce(Units.ID, -1) from Civilization_UnitClassOverrides inner join UnitClasses on UnitClassType = UnitClasses.Type left outer join Units on UnitType = Units.Type where CivilizationType = ?");
+			pResults = kUtility.PrepareResults(key, "select UnitClasses.ID, coalesce(Units.ID, -1), coalesce(Civilization_UnitClassOverrides.ExcludeFromRandomUA, 0) from Civilization_UnitClassOverrides inner join UnitClasses on UnitClassType = UnitClasses.Type left outer join Units on UnitType = Units.Type where CivilizationType = ?");
 		}
 
 		pResults->Bind(1, szType);
@@ -2453,6 +2535,7 @@ bool CvCivilizationInfo::CacheResults(Database::Results& kResults, CvDatabaseUti
 
 			m_piCivilizationUnits[idx] = unitID;
 			m_CivilizationUnitOverridden[idx] = true;
+			m_CivilizationUnitExcludeFromRandomUA[idx] = pResults->GetInt(2) != 0;
 		}
 
 		pResults->Reset();

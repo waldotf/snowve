@@ -1,15 +1,14 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_VATICAN"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 
 function VaticanGreatLeachTrait(playerID, unitID)
     local player = Players[playerID]
-    local civ = player:GetCivilizationType()
-    if civ ~= GameInfoTypes["CIVILIZATION_VATICAN"] then
+    if not SnowvePlayerHasTraitOf(player, iCiv) then
         local numTeammates = Teams[player:GetTeam()]:GetNumMembers()
         for otherPlayerID, otherPlayer in pairs(Players) do
-            if otherPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_VATICAN"] and otherPlayer:GetTeam() == player:GetTeam() then
+            if SnowvePlayerHasTraitOf(otherPlayer, iCiv) and otherPlayer:GetTeam() == player:GetTeam() then
                 local buildingType = nil
                 if unitID == GameInfoTypes["UNIT_PROPHET"] or unitID == GameInfoTypes["UNIT_COG_PROPHET"] then
                     buildingType = "BUILDING_VATICAN_TRAIT_PROPHET"

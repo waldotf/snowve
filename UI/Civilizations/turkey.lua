@@ -2,7 +2,6 @@ include("snowveutilities.lua")
 include("PlotIterators")
 
 local iCiv = GameInfoTypes["CIVILIZATION_UC_TURKEY"]
-local iPol = GameInfoTypes["POLICY_DUMMY_TURKEY"]
 local bIsActive = JFD_IsCivilisationActive(iCiv)
 local promoID = GameInfoTypes["PROMOTION_UNIT_TURKISH_GWI"]
 
@@ -63,7 +62,6 @@ function TurksGeneralbonus(playerID, unitID, unitX, unitY)
 end
 
 if bIsActive then
-    GiveDummyPolicy(iCiv, iPol)
     GameEvents.PlayerDoTurn.Add(TurksGeneralreset)
     -- Moved into the DLL (CvUnit.cpp DoSnowveCivUnitMoveEffects): UnitSetXY fired on every step of every unit.
 end

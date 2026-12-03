@@ -1,11 +1,11 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_UAE"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local bIsActive = SnowveIsTraitActive(iCiv)
 
 function ZabonahRouteGold(iPlayer)
 	local pPlayer = Players[iPlayer]
-	if pPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UAE"] then
+	if SnowvePlayerHasTraitOf(pPlayer, GameInfoTypes["CIVILIZATION_UAE"]) then
 		for pUnit in pPlayer:Units() do
 				local pPlot = pUnit:GetPlot()
 				local tTradeRoutes = pPlayer:GetInternationalTradeRoutePlotToolTip(pPlot);
@@ -16,7 +16,7 @@ function ZabonahRouteGold(iPlayer)
 					pUnit:ChangeExperience(1)
 
 					if iPlayer == Game.GetActivePlayer() then
-						if pPlayer:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UAE"] then
+						if SnowvePlayerHasTraitOf(pPlayer, GameInfoTypes["CIVILIZATION_UAE"]) then
 							local iX = pPlot:GetX()
 							local iY = pPlot:GetY()
 							local pHexPos = ToHexFromGrid{x=iX, y=iY}
@@ -36,7 +36,7 @@ end
 function UAEWonderBuilt(playerID, cityID, buildingID)
 	local player = Players[playerID]
 	local cultureBuilding = GameInfoTypes["BUILDING_DUMMY_CULTURE"];
-	if player:IsAlive() and player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_UAE"] then 
+	if player:IsAlive() and SnowvePlayerHasTraitOf(player, GameInfoTypes["CIVILIZATION_UAE"]) then 
     local city = player:GetCityByID(cityID)
 		if (isNationalWonder(buildingID)) then
 			city:ChangeWeLoveTheKingDayCounter(6)
@@ -47,7 +47,6 @@ function UAEWonderBuilt(playerID, cityID, buildingID)
 end
 
 if bIsActive then
-Events.UnitSelectionChanged.Add(ZabonahRouteHighlight)
 GameEvents.PlayerDoTurn.Add(ZabonahRouteGold)
 GameEvents.CityConstructed.Add(UAEWonderBuilt)
 end

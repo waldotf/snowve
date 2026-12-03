@@ -119,6 +119,7 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_bAllowsSailLand(false),
 	m_bCreatedByGreatPerson(false),
 	m_bSpecificCivRequired(false),
+	m_bExcludeFromRandomUA(false),
 	m_eImprovementUsageType(IMPROVEMENTUSAGE_BASIC),
 	m_eRequiredCivilization(NO_CIVILIZATION),
 	m_iWorldSoundscapeScriptId(0),
@@ -251,6 +252,7 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	m_bAllowsSailLand = kResults.GetBool("AllowsSailLand"); // from Izy
 	m_bCreatedByGreatPerson = kResults.GetBool("CreatedByGreatPerson");
 	m_bSpecificCivRequired = kResults.GetBool("SpecificCivRequired");
+	m_bExcludeFromRandomUA = kResults.GetBool("ExcludeFromRandomUA");
 	m_iResourceExtractionMod = kResults.GetInt("ResourceExtractionMod");
 	m_iLuxuryCopiesSiphonedFromMinor = kResults.GetInt("LuxuryCopiesSiphonedFromMinor");
 
@@ -829,6 +831,12 @@ bool CvImprovementEntry::IsCreatedByGreatPerson() const
 bool CvImprovementEntry::IsSpecificCivRequired() const
 {
 	return m_bSpecificCivRequired;
+}
+
+/// Accessor: is this civ-unique improvement never rolled for a RandomUA civ?
+bool CvImprovementEntry::IsExcludeFromRandomUA() const
+{
+	return m_bExcludeFromRandomUA;
 }
 
 CivilizationTypes CvImprovementEntry::GetRequiredCivilization() const

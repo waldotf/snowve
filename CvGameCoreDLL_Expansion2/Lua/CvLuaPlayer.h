@@ -629,6 +629,12 @@ protected:
 	static int lGetID(lua_State* L);
 	static int lGetHandicapType(lua_State* L);
 	static int lGetCivilizationType(lua_State* L);
+	static int lGetRandomGrantedTrait(lua_State* L);
+	static int lGetRandomGrantedUUType(lua_State* L);
+	static int lGetRandomGrantedUBType(lua_State* L);
+	static int lGetRandomGrantedUICivilization(lua_State* L);
+	static int lGetEffectiveCivilizationUnit(lua_State* L);
+	static int lGetEffectiveCivilizationBuilding(lua_State* L);
 	static int lGetLeaderType(lua_State* L);
 	static int lGetPersonalityType(lua_State* L);
 	static int lSetPersonalityType(lua_State* L);

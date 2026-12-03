@@ -4,7 +4,7 @@ local ottoID = GameInfoTypes.CIVILIZATION_OTTOMAN
 
 function OttoCityBuiltBuilding(playerID, cityID)
     local player = Players[playerID]
-    if player:GetCivilizationType() == ottoID then
+    if SnowvePlayerHasTraitOf(player, ottoID) then
         local city = player:GetCityByID(cityID)
         city:ChangeFood(5)
     end

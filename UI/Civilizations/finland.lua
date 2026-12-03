@@ -45,7 +45,7 @@ end
 
 local function UpdateFinlandCityBonus(playerID, cityID)
   local player = Players[playerID]
-  if not player or not player:IsAlive() or player:GetCivilizationType() ~= FINLAND_CIV then
+  if not player or not player:IsAlive() or not SnowvePlayerHasTraitOf(player, FINLAND_CIV) then
     return
   end
 
@@ -65,7 +65,7 @@ end
 
 local function CheckAllFinlandCities(playerID)
   local player = Players[playerID]
-  if not player or not player:IsAlive() or player:GetCivilizationType() ~= FINLAND_CIV then
+  if not player or not player:IsAlive() or not SnowvePlayerHasTraitOf(player, FINLAND_CIV) then
     return
   end
 
@@ -76,7 +76,7 @@ end
 
 local function OnFinlandCityFounded(playerID, cityX, cityY)
   local player = Players[playerID]
-  if not player or not player:IsAlive() or player:GetCivilizationType() ~= FINLAND_CIV then
+  if not player or not player:IsAlive() or not SnowvePlayerHasTraitOf(player, FINLAND_CIV) then
     return
   end
 
@@ -91,7 +91,7 @@ end
 
 local function OnFinlandCityBoughtPlot(playerId, cityId)
   local player = Players[playerId]
-  if not player or not player:IsAlive() or player:GetCivilizationType() ~= FINLAND_CIV then
+  if not player or not player:IsAlive() or not SnowvePlayerHasTraitOf(player, FINLAND_CIV) then
     return
   end
 
@@ -102,7 +102,7 @@ end
 -- resync), so it changed the building count there alone. The count is saved with the city and
 -- PlayerDoTurn keeps it current.
 
-local bIsActive = JFD_IsCivilisationActive(FINLAND_CIV)
+local bIsActive = SnowveIsTraitActive(FINLAND_CIV)
 if bIsActive then
   print("Finland Lua Loaded")
 

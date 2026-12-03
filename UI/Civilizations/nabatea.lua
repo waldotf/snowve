@@ -1,12 +1,14 @@
 include("snowveutilities.lua")
 
 local iCiv = GameInfoTypes["CIVILIZATION_MC_NABATEA"]
-local bIsActive = JFD_IsCivilisationActive(iCiv)
+local kokh = GameInfoTypes["BUILDING_MC_KOKH"]
+-- Nabataea, or a Las Vegas that rolled the Rock-Cut Tomb
+local bIsActive = SnowveIsUniqueBuildingActive(iCiv, kokh)
 local iZabonah = GameInfoTypes.UNIT_MC_ZABONAH
 
 function JFD_TombProduction(playerID)
 	local player = Players[playerID]
-	if player:GetCivilizationType() == GameInfoTypes["CIVILIZATION_MC_NABATEA"] and player:IsAlive() then
+	if SnowvePlayerHasUniqueBuilding(player, kokh) and player:IsAlive() then
 		for city in player:Cities() do
 			if city:IsHasBuilding(GameInfoTypes["BUILDING_MC_KOKH"]) then
 				local numDomesticRoutes = JFD_GetNumDomesticRoutesFromThisCity(player, city)

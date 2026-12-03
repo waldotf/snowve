@@ -33517,6 +33517,10 @@
 			<LeaderType>LEADER_EISAKU_SATO</LeaderType>
 			<TraitType>TRAIT_JAPAN_BUNKAZAI</TraitType>
 		</Row>
+		<Row>
+			<LeaderType>LEADER_VEGAS</LeaderType>
+			<TraitType>TRAIT_VEGAS</TraitType>
+		</Row>
 	</Leader_Traits>
 
 	<Table name="Leaders">
@@ -36397,6 +36401,29 @@
 			<Meanness>4</Meanness>
 			<PortraitIndex>0</PortraitIndex>
 			<IconAtlas>SATO_LEADER_ATLAS</IconAtlas>
+		</Row>
+		<Row>
+			<ID>115</ID>
+			<Type>LEADER_VEGAS</Type>
+			<Description>TXT_KEY_LEADER_BUGSY_SIEGEL</Description>
+			<Civilopedia>TXT_KEY_LEADER_BUGSY_SIEGEL_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_BUGSY_SIEGEL</CivilopediaTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>6</VictoryCompetitiveness>
+			<WonderCompetitiveness>7</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>6</Boldness>
+			<DiploBalance>6</DiploBalance>
+			<WarmongerHate>6</WarmongerHate>
+			<DenounceWillingness>5</DenounceWillingness>
+			<DoFWillingness>6</DoFWillingness>
+			<Loyalty>6</Loyalty>
+			<Neediness>5</Neediness>
+			<Forgiveness>5</Forgiveness>
+			<Chattiness>5</Chattiness>
+			<Meanness>6</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>VEGAS_ATLAS</IconAtlas>
 		</Row>
 	</Leaders>
 </GameData>

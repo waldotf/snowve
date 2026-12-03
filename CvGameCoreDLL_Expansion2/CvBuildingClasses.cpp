@@ -3255,7 +3255,7 @@ void CvCityBuildings::SetBuildingYieldChange(BuildingClassTypes eBuildingClass, 
 					(*it).iChange = iChange;
 				}
 
-				BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(m_pCity->getCivilizationType())->getCivilizationBuildings(eBuildingClass);
+				BuildingTypes eBuilding = (BuildingTypes)(&GET_PLAYER(m_pCity->getOwner()).getCivilizationInfo())->getCivilizationBuildings(eBuildingClass);
 				if(NO_BUILDING != eBuilding)
 				{
 					if(GetNumActiveBuilding(eBuilding) > 0)
@@ -3398,7 +3398,7 @@ int CvCityBuildings::GetNumAvailableGreatWorkSlots() const
 	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo *pkCivInfo = (&GET_PLAYER(m_pCity->getOwner()).getCivilizationInfo());
 		if (pkCivInfo)
 		{
 			BuildingTypes eBuilding = (BuildingTypes)pkCivInfo->getCivilizationBuildings(eLoopBuildingClass);
@@ -3432,7 +3432,7 @@ int CvCityBuildings::GetNumAvailableGreatWorkSlots(GreatWorkSlotType eSlotType) 
 	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo *pkCivInfo = (&GET_PLAYER(m_pCity->getOwner()).getCivilizationInfo());
 		if (pkCivInfo)
 		{
 			BuildingTypes eBuilding = (BuildingTypes)pkCivInfo->getCivilizationBuildings(eLoopBuildingClass);
@@ -3469,7 +3469,7 @@ bool CvCityBuildings::GetNextAvailableGreatWorkSlot(BuildingClassTypes *eBuildin
 		for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 		{
 			BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-			BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(m_pCity->getCivilizationType())->getCivilizationBuildings(eLoopBuildingClass);
+			BuildingTypes eBuilding = (BuildingTypes)(&GET_PLAYER(m_pCity->getOwner()).getCivilizationInfo())->getCivilizationBuildings(eLoopBuildingClass);
 			if(NO_BUILDING != eBuilding)
 			{
 				if (GetNumBuilding(eBuilding) > 0)
@@ -3500,7 +3500,7 @@ bool CvCityBuildings::GetNextAvailableGreatWorkSlot(GreatWorkSlotType eGreatWork
 		for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 		{
 			BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-			BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(m_pCity->getCivilizationType())->getCivilizationBuildings(eLoopBuildingClass);
+			BuildingTypes eBuilding = (BuildingTypes)(&GET_PLAYER(m_pCity->getOwner()).getCivilizationInfo())->getCivilizationBuildings(eLoopBuildingClass);
 			if(NO_BUILDING != eBuilding)
 			{
 				if (GetNumBuilding(eBuilding) > 0)
@@ -3559,7 +3559,7 @@ int CvCityBuildings::GetNumGreatWorks(GreatWorkSlotType eGreatWorkSlot) const
 {
 	int iRtnValue = 0;
 
-	CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+	CvCivilizationInfo *pkCivInfo = (&GET_PLAYER(m_pCity->getOwner()).getCivilizationInfo());
 	if (pkCivInfo)
 	{
 		for(std::vector<BuildingGreatWork>::const_iterator it = m_aBuildingGreatWork.begin(); it != m_aBuildingGreatWork.end(); ++it)
@@ -3623,7 +3623,7 @@ int CvCityBuildings::GetThemingBonuses() const
 	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo *pkCivInfo = (&GET_PLAYER(m_pCity->getOwner()).getCivilizationInfo());
 		if (pkCivInfo)
 		{
 			BuildingTypes eBuilding = (BuildingTypes)pkCivInfo->getCivilizationBuildings(eLoopBuildingClass);
@@ -3648,7 +3648,7 @@ int CvCityBuildings::GetNumBuildingsFromFaith() const
 	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo *pkCivInfo = (&GET_PLAYER(m_pCity->getOwner()).getCivilizationInfo());
 		if (pkCivInfo)
 		{
 			BuildingTypes eBuilding = (BuildingTypes)pkCivInfo->getCivilizationBuildings(eLoopBuildingClass);
@@ -3680,7 +3680,7 @@ int CvCityBuildings::GetCityStateTradeRouteProductionModifier() const
 	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo *pkCivInfo = (&GET_PLAYER(m_pCity->getOwner()).getCivilizationInfo());
 		if (pkCivInfo)
 		{
 			BuildingTypes eBuilding = (BuildingTypes)pkCivInfo->getCivilizationBuildings(eLoopBuildingClass);
@@ -3715,7 +3715,7 @@ int CvCityBuildings::GetCityStateTradeRouteGoldModifier() const
 	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes) iI;
-		CvCivilizationInfo *pkCivInfo = GC.getCivilizationInfo(m_pCity->getCivilizationType());
+		CvCivilizationInfo *pkCivInfo = (&GET_PLAYER(m_pCity->getOwner()).getCivilizationInfo());
 		if (pkCivInfo)
 		{
 			BuildingTypes eBuilding = (BuildingTypes)pkCivInfo->getCivilizationBuildings(eLoopBuildingClass);
