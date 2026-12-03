@@ -202,6 +202,11 @@
       <Box Anchor="L,T" Size="320,24" Offset="614,0" Color="255.255.255.0" ID="GameOptionsSummaryTitle">
         <Label Anchor="C,C" ColorSet="Beige_Black_Alpha" Font="TwCenMT22" FontStyle="Shadow" String="TXT_KEY_AD_SETUP_GAME_OPTIONS" />
       </Box>
+      <!-- Snowve: Reset to Defaults, where the summary's title is on the players tab: the host's game options tab only
+           (StagingRoom.lua, ShowHideSnowveResetButton; ResetSnowveStagingRoomOptions in MPGameDefaults.lua) -->
+      <GridButton Anchor="L,T" Style="SmallButton" Size="200,26" Offset="670,0" StateOffsetIncrement="0,0" ID="SnowveResetOptionsButton" ToolTip="TXT_KEY_SNOWVE_RESET_LOBBY_OPTIONS_TT" Hidden="1" >
+        <Label Anchor="C,C" Offset="0,0" String="TXT_KEY_SNOWVE_RESET_LOBBY_OPTIONS" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+      </GridButton>
       <Image Anchor="C,B" Offset="0,0" Texture="HorizontalTrim.dds" Size="924.5" />
     </Box>
 

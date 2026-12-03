@@ -11,6 +11,9 @@
 -------------------------------------------------
 local SNOWVE_DEFAULT_MAP_NAME = "Weevee Map (Standard)";
 local SNOWVE_DEFAULT_MAP_PREFIX = "Weevee Map";
+-- The staging room's Reset to Defaults keeps this map when it is the one picked
+-- (ResetSnowveStagingRoomOptions), with its script's own option defaults.
+local SNOWVE_HOI_MAP_NAME = "Weevee Map (Hoi)";
 
 -- Lobby defaults for Weevee Map (Standard)'s own options, set only when that exact script
 -- is the default (another version may number its options differently). Option
@@ -240,13 +243,18 @@ end
 
 -------------------------------------------------
 -------------------------------------------------
--- Snowve: true if fileName is the default map (Weevee Map (Standard)).
-function IsSnowveDefaultMapScript(fileName)
+-- Snowve: true if fileName is the map script named mapName.
+local function IsMapScriptNamed(fileName, mapName)
 	if(fileName == nil) then
 		return false;
 	end
 	local row = GameInfo.MapScripts{FileName = fileName}();
-	return row ~= nil and row.Name == SNOWVE_DEFAULT_MAP_NAME;
+	return row ~= nil and row.Name == mapName;
+end
+
+-- Snowve: true if fileName is the default map (Weevee Map (Standard)).
+function IsSnowveDefaultMapScript(fileName)
+	return IsMapScriptNamed(fileName, SNOWVE_DEFAULT_MAP_NAME);
 end
 
 -- Snowve: called by the Map Type pulldowns (MPGameOptions.lua, the single player
@@ -266,11 +274,61 @@ function ApplySnowveMapPresetsOnPick(previousFileName)
 	return true;
 end
 
+-- Snowve: game options that are not settings, left alone by the staging room's Reset to
+-- Defaults (ResetSnowveTableGameOptions): Pitboss is the kind of lobby, and the mods are
+-- fixed once it is hosted.
+local SNOWVE_RESET_KEEPS_GAME_OPTIONS = {
+	GAMEOPTION_PITBOSS = true,
+	GAMEOPTION_LOCK_MODS = true,
+};
+
+-- Snowve: the lobby's number boxes that have no GameOptions row (MPGameOptions.lua).
+-- Unset, each reads as its default there and in the DLL; so does -1, which is how
+-- ResetSnowveTableGameOptions unsets them (Lua can't remove an option).
+local SNOWVE_ROWLESS_INTEGER_OPTIONS = {
+	"GAMEOPTION_RESET_TURN_LIMIT",
+	"GAMEOPTION_SCIENCE_COST_CITIES",
+	"GAMEOPTION_UNIT_COST_PERCENT",
+};
+
+-- Snowve: what PreGame.ResetGameOptions does to the lobby's settings, for the staging
+-- room, where that call can't be used: it clears every game option, and the staging room
+-- keeps the civ drafter's settings and picks (SNOWVEDRAFT_*, SnowveDrafter.lua), the reload
+-- markers (SNOWVERELOAD_*, MainMenu.lua) and Pitboss in game options too. So: each
+-- GameOptions row back to its Default (what an unset option reads, CvPreGame::GetGameOption),
+-- the number boxes without a row unset, and every victory allowed.
+local function ResetSnowveTableGameOptions()
+	-- DB.Query, not GameInfo: Default is a boolean column, but GAMEOPTION_ALLOW_SAMETURN_BELIEFS
+	-- (2) and GAMEOPTION_SCORE_REVEAL_TURN (10) keep integers in it.
+	for row in DB.Query("select Type, \"Default\" as DefaultValue from GameOptions") do
+		if(not SNOWVE_RESET_KEEPS_GAME_OPTIONS[row.Type]) then
+			local value = row.DefaultValue;
+			if(value == true) then
+				value = 1;
+			elseif(type(value) ~= "number") then
+				value = tonumber(value) or 0;
+			end
+			PreGame.SetGameOption(row.Type, value);
+		end
+	end
+	for _, optionType in ipairs(SNOWVE_ROWLESS_INTEGER_OPTIONS) do
+		PreGame.SetGameOption(optionType, -1);
+	end
+	for row in GameInfo.Victories() do
+		PreGame.SetVictory(row.ID, true);
+	end
+end
+
 -- Snowve: the lobby's defaults, shared by the multiplayer Reset
--- (ResetMultiplayerOptions) and the single player setup's Reset (AdvancedSetup.lua).
+-- (ResetMultiplayerOptions), the single player setup's Reset (AdvancedSetup.lua) and the
+-- staging room's Reset to Defaults (ResetSnowveStagingRoomOptions).
 -- With bSinglePlayer it leaves out what single player doesn't offer: game options it
 -- hides (SupportsSinglePlayer false, such as the turn timer) and the turn timer length.
-function ApplySnowveLobbyDefaults(bSinglePlayer)
+-- mapScriptFileName: the map to set, the default map (GetSnowveDefaultMapScript) when nil;
+-- its options are its script's defaults, plus SNOWVE_DEFAULT_MAP_OPTIONS on Weevee Map
+-- (Standard). bInStagingRoom: reset the game options with ResetSnowveTableGameOptions,
+-- not PreGame.ResetGameOptions.
+function ApplySnowveLobbyDefaults(bSinglePlayer, mapScriptFileName, bInStagingRoom)
 	-- Default Map Size
 	local worldSize = GameInfo.Worlds["WORLDSIZE_SMALL"];
 	if(worldSize == nil) then
@@ -283,7 +341,9 @@ function ApplySnowveLobbyDefaults(bSinglePlayer)
 	-- Default Map Type
 	PreGame.SetLoadWBScenario(false);
 	PreGame.SetRandomMapScript(false);
-	local mapScriptFileName = GetSnowveDefaultMapScript();
+	if(mapScriptFileName == nil) then
+		mapScriptFileName = GetSnowveDefaultMapScript();
+	end
 	if(mapScriptFileName ~= nil) then
 		PreGame.SetMapScript(mapScriptFileName);
 	end
@@ -297,7 +357,11 @@ function ApplySnowveLobbyDefaults(bSinglePlayer)
 	-- Reset Max Turns
 	PreGame.SetMaxTurns(0);
 
-	PreGame.ResetGameOptions();
+	if(bInStagingRoom) then
+		ResetSnowveTableGameOptions();
+	else
+		PreGame.ResetGameOptions();
+	end
 	PreGame.ResetMapOptions();
 
 	-- Snowve: Weevee Map (Standard)'s options (after ResetMapOptions, which clears them)
@@ -323,6 +387,32 @@ function ApplySnowveLobbyDefaults(bSinglePlayer)
 	end
 end
 
+-- Snowve: turn mode for a reset: sequential in hotseat, simultaneous online.
+local function ApplySnowveTurnModeDefault()
+	if (PreGame.IsHotSeatGame()) then
+		PreGame.SetGameOption("GAMEOPTION_DYNAMIC_TURNS", false);
+		PreGame.SetGameOption("GAMEOPTION_SIMULTANEOUS_TURNS", false);
+	else
+		PreGame.SetGameOption("GAMEOPTION_DYNAMIC_TURNS", false);
+		PreGame.SetGameOption("GAMEOPTION_SIMULTANEOUS_TURNS", true);
+	end
+end
+
+-- Snowve: the staging room's Reset to Defaults (host, game options tab; StagingRoom.lua).
+-- The lobby defaults on Weevee Map (Standard), or on Weevee Map (Hoi) when that is the
+-- map, which keeps it with its script's option defaults (Hoi has no presets). Leaves alone
+-- what isn't on the game options tab: the players' slots, civs, teams and names, the civ
+-- drafter's settings and picks, Pitboss, the allowed DLC, and the game's name and privacy.
+-- The caller refreshes the screen and broadcasts the settings.
+function ResetSnowveStagingRoomOptions()
+	local mapScriptFileName = nil;
+	if(not PreGame.IsRandomMapScript() and IsMapScriptNamed(PreGame.GetMapScript(), SNOWVE_HOI_MAP_NAME)) then
+		mapScriptFileName = PreGame.GetMapScript();
+	end
+	ApplySnowveLobbyDefaults(false, mapScriptFileName, true);
+	ApplySnowveTurnModeDefault();
+end
+
 function ResetMultiplayerOptions()
 
 	-- Default custom civ names
@@ -334,13 +424,7 @@ function ResetMultiplayerOptions()
 	ApplySnowveLobbyDefaults(false);
 
 	-- Default Game Options
-	if (PreGame.IsHotSeatGame()) then
-		PreGame.SetGameOption("GAMEOPTION_DYNAMIC_TURNS", false);
-		PreGame.SetGameOption("GAMEOPTION_SIMULTANEOUS_TURNS", false);
-	else
-		PreGame.SetGameOption("GAMEOPTION_DYNAMIC_TURNS", false);
-		PreGame.SetGameOption("GAMEOPTION_SIMULTANEOUS_TURNS", true);
-	end
+	ApplySnowveTurnModeDefault();
 end
 
 -------------------------------------------------

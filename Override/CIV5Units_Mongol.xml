@@ -117456,6 +117456,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_SNOWVE_GAME_SETTINGS">
 			<Text>Game Settings</Text>
 		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_RESET_LOBBY_OPTIONS">
+			<Text>Reset to Defaults</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SNOWVE_RESET_LOBBY_OPTIONS_TT">
+			<Text>Put the map and game options back to Snowve's defaults: Weevee Map (Standard) with its presets, or, when Weevee Map (Hoi) is the map, Hoi with its own default map options. Players, civs, teams, the civ drafter's picks and the allowed DLC stay as they are.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CITY_SCIENCE_COST">
 			<Text>City Science Cost</Text>
 		</Row>

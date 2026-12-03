@@ -360,7 +360,14 @@ check before it queues the license screen (the game's own startup activation is 
 says "Updating Snowve's maps" (`UI/ContentSwitch.lua`, `LuaEvents.SnowveContentSwitchMessage`).
 Reset in the multiplayer lobby and in the single player setup (`UI/AdvancedSetup.lua`) apply the same defaults
 (`ApplySnowveLobbyDefaults`, single player skips the game options it hides, such as the turn timer), and picking Weevee Map
-(Standard) from another map applies its presets (`ApplySnowveMapPresetsOnPick`). Each map's hover text is the `Description`
+(Standard) from another map applies its presets (`ApplySnowveMapPresetsOnPick`). The staging room's game options tab has
+Reset to Defaults for the host (`SnowveResetOptionsButton` in the top bar, where the summary's title is on the players tab;
+`ResetSnowveStagingRoomOptions`): the same defaults, but Weevee Map (Hoi) stays when it is the map, with its script's
+own option defaults (Hoi has no presets). It can't call `PreGame.ResetGameOptions`, which clears every game option,
+the civ drafter's `SNOWVEDRAFT_*`, the reload's `SNOWVERELOAD_*` and Pitboss among them; `ResetSnowveTableGameOptions`
+sets each `GameOptions` row to its `Default` instead (read with `DB.Query`: some rows keep integers in that boolean
+column), skips Pitboss and Lock Mods, and sets the row-less number boxes (Reset Turn limit, science cost cities, unit
+cost) to -1, which every reader takes as unset. Players, civs, teams, the allowed DLC and the game's name stay. Each map's hover text is the `Description`
 in its `GetMapScriptInfo`.
 Layout, naming rules and the upstream update steps: `Maps/README.md`.
 

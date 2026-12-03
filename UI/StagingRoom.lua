@@ -154,6 +154,28 @@ function ShowHideBackButton()
 end
 
 -------------------------------------------------
+-- Snowve: Reset to Defaults, on the game options tab, for whoever can edit the options
+-- (the host of a new game; CanEditGameOptions in MPGameOptions.lua).
+-------------------------------------------------
+function ShowHideSnowveResetButton()
+	local bShow = m_bEditOptions and CanEditGameOptions() and not IsInGameScreen() and not PreGame.GameStarted();
+	Controls.SnowveResetOptionsButton:SetHide( not bShow );
+end
+
+-- The map and game options back to Snowve's defaults for Weevee Map (Standard), or for
+-- Weevee Map (Hoi) when that is the map (ResetSnowveStagingRoomOptions, MPGameDefaults.lua).
+-- UpdatePageTabView rebuilds the options page for the new map and broadcasts the settings.
+function OnSnowveResetOptions()
+	if( not m_bEditOptions or not CanEditGameOptions() or PreGame.GameStarted() ) then
+		return;
+	end
+	ResetSnowveStagingRoomOptions();
+	UpdatePageTabView(false);
+	UpdateDisplay();
+end
+Controls.SnowveResetOptionsButton:RegisterCallback( Mouse.eLClick, OnSnowveResetOptions );
+
+-------------------------------------------------
 -------------------------------------------------
 function ShowHideInviteButton()
 	local bShow = PreGame.IsInternetGame() and not Network.IsDedicatedServer();
@@ -1356,6 +1378,7 @@ function UpdatePageTabView(bUpdateOnly)
 	Controls.GameOptionsSummary:SetHide( m_bEditOptions );
 	Controls.GameOptionsSummaryTitle:SetHide( m_bEditOptions );
 	Controls.VerticalTrim:SetHide( m_bEditOptions );
+	ShowHideSnowveResetButton();	-- Snowve
 	
 	UpdatePageTitle();
 	if (m_bEditOptions) then
