@@ -358,7 +358,7 @@ inline int SimCityModifier(const CvCity* city, YieldTypes yield, CvString* tip)
     }
     return modifier;
 }
-// +1 Science per constructed building or wonder; hidden helper buildings (Cost -1) do not count.
+// +1 Science per constructed building; wonders (world, team, national) and hidden helper buildings (Cost -1) do not count.
 inline int SimCityBuildingScience(const CvCity* city, YieldTypes yield)
 {
     if (yield != YIELD_SCIENCE || !Civ(city->getOwner(), "CIVILIZATION_SIMCITY")) return 0;
@@ -366,8 +366,10 @@ inline int SimCityBuildingScience(const CvCity* city, YieldTypes yield)
     for (int i = 0; i < GC.getNumBuildingInfos(); ++i)
     {
         CvBuildingEntry* info = GC.getBuildingInfo((BuildingTypes)i);
-        if (info && info->GetProductionCost() > 0 && city->GetCityBuildings()->GetNumBuilding((BuildingTypes)i) > 0)
-            ++count;
+        if (!info || info->GetProductionCost() <= 0 || city->GetCityBuildings()->GetNumBuilding((BuildingTypes)i) <= 0) continue;
+        const CvBuildingClassInfo* cls = GC.getBuildingClassInfo((BuildingClassTypes)info->GetBuildingClassType());
+        if (cls && (cls->getMaxGlobalInstances() > 0 || cls->getMaxTeamInstances() > 0 || cls->getMaxPlayerInstances() > 0)) continue;
+        ++count;
     }
     return count;
 }

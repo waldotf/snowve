@@ -44,6 +44,10 @@
 - Liturgical Drama: +1 Production, +2 Science, +1 Gold and +1 Happiness from Amphitheaters, +3 Science and +2 Gold from Opera Houses (was +1 Production, +2 Science and +2 Gold from Amphitheaters, +1 Happiness, +3 Science and +1 Gold from Opera Houses).
 - Defender's Fervor: +2 Production from Castles again.
 
+### Civilizations
+
+- **Sim City** – Simming to Space: +1 Science per building in the city, wonders no longer count (was per building and wonder).
+
 ### Interface
 
 - Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors (England, Russia, Greece, Jerusalem, Arabia, Babylon), only on your screen. Everyone who turns it on sees the same colors.
