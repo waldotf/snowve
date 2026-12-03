@@ -24680,6 +24680,11 @@
 		<Delete />
 
 		<Row>
+			<BeliefType>BELIEF_KOTELMA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+			<Happiness>3</Happiness>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_VISION_QUESTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 			<Happiness>1</Happiness>
@@ -24993,13 +24998,13 @@
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PEACE_GARDEN</BeliefType>
@@ -30088,7 +30093,7 @@
 			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
 			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
 			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>6</PlayerHappiness>
+			<PlayerHappiness>0</PlayerHappiness>
 			<PlayerCultureModifier>0</PlayerCultureModifier>
 			<GoldPerFollowingCity>0</GoldPerFollowingCity>
 			<GoldPerXFollowers>0</GoldPerXFollowers>
@@ -39624,6 +39629,26 @@
 			<Quantity>1</Quantity>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_FORGE</BuildingType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<Quantity>1</Quantity>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_GERMANY_FORGE</BuildingType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<Quantity>1</Quantity>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BLAST_FURNACE</BuildingType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<Quantity>1</Quantity>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_QIN_CAST_IRON_FORGE</BuildingType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<Quantity>1</Quantity>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_TINTAGEL</BuildingType>
 			<ResourceType>RESOURCE_EXCALIBUR</ResourceType>
 			<Quantity>1</Quantity>
@@ -48882,8 +48907,8 @@
 			<Strategy>TXT_KEY_BUILDING_WALLS_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_WALLS_STRATEGY</Help> 
 			<NeverCapture>true</NeverCapture> 
-			<Cost>75</Cost> 
-			<TraitFaithCost>150</TraitFaithCost> 
+			<Cost>60</Cost> 
+			<TraitFaithCost>120</TraitFaithCost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<Defense>500</Defense> 
@@ -51393,7 +51418,7 @@
 			<ExtraCityHitPoints>25</ExtraCityHitPoints> 
 			<BuildingClass>BUILDINGCLASS_CASTLE</BuildingClass> 
 			<ArtDefineTag>CASTLE</ArtDefineTag> 
-			<PrereqTech>TECH_CHIVALRY</PrereqTech> 
+			<PrereqTech>TECH_MACHINERY</PrereqTech> 
 			<DisplayPosition>1</DisplayPosition> 
 			<PortraitIndex>3</PortraitIndex> 
 			<IconAtlas>MOLDOVA_ATLAS</IconAtlas> 
@@ -192227,7 +192252,7 @@
 			<HappinessPerGarrisonedUnit>0</HappinessPerGarrisonedUnit>
 			<CulturePerGarrisonedUnit>0</CulturePerGarrisonedUnit>
 			<HappinessPerTradeRoute>0</HappinessPerTradeRoute>
-			<HappinessPerXPopulation>8</HappinessPerXPopulation>
+			<HappinessPerXPopulation>7</HappinessPerXPopulation>
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod>
 			<NumExtraBuilders>0</NumExtraBuilders>
@@ -211663,12 +211688,12 @@
 		<Row> 
 			<PolicyType>POLICY_OLIGARCHY</PolicyType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>13</Yield> 
+			<Yield>15</Yield> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_OLIGARCHY</PolicyType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>13</Yield> 
+			<Yield>15</Yield> 
 		</Row>
 	</Policy_AllCitiesYieldPerPopChanges>
 
@@ -282878,6 +282903,11 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_LANCER</UnitType> 
+			<ResourceType>RESOURCE_HORSE</ResourceType> 
+			<Cost>1</Cost> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_MC_LITE_GRANADINE_CAVALRY</UnitType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
 			<Cost>1</Cost> 
 		</Row>
