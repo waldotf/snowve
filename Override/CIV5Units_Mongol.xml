@@ -5467,7 +5467,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_FORGE_HELP"> 
 			<Text>
-				+15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Land Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_IRON] Iron worked by this City produces +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]City must have a mined source of Iron nearby.
+				+1 [ICON_RES_IRON] Iron resource.[NEWLINE][NEWLINE]+15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Land Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_IRON] Iron worked by this City produces +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]City must have a mined source of Iron nearby.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_FORGE_STRATEGY"> 
@@ -101564,7 +101564,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from [ICON_CITIZEN] Specialists.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_GOLD] Gold, and +1 [ICON_CULTURE] Culture for every 8 [ICON_CITIZEN] Citizens in a City.
+				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from [ICON_CITIZEN] Specialists.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_GOLD] Gold, and +1 [ICON_CULTURE] Culture for every 7 [ICON_CITIZEN] Citizens in a City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_TEXT"> 
@@ -129789,7 +129789,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
 			<Text>
-				+4 [ICON_PEACE] Faith, +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED]Only 1 Temple Follower belief is allowed per religion.[ENDCOLOR]
+				+3 [ICON_PEACE] Faith, +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED]Only 1 Temple Follower belief is allowed per religion.[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
@@ -130255,7 +130255,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KOTEL">
 			<Text>
-				+6 [ICON_HAPPINESS_1] Happiness.
+				+3 [ICON_HAPPINESS_1] Happiness from the Palace.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KOTEL_SHORT">
@@ -143682,7 +143682,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Cast Iron Forge</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE_HELP">
-			<Text>Unique Qin Forge replacement. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Land Units and +20% when building Melee Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_IRON] Iron worked by this City produces +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]Melee Units created in the city start with the Mass Produced promotion.</Text>
+			<Text>Unique Qin Forge replacement. +1 [ICON_RES_IRON] Iron resource. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Land Units and +20% when building Melee Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_IRON] Iron worked by this City produces +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]Melee Units created in the city start with the Mass Produced promotion.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE_STRATEGY">
 			<Text>In addition to the regular abilities of the Forge which it replaces, the Cast Iron Forge provides +20% [ICON_PRODUCTION] Production when building Melee Units. It is available with Engineering instead of Metal Casting and needs no source of [ICON_RES_IRON] Iron nearby. Melee Units created within the city start with the Mass Produced promotion: -10% [ICON_STRENGTH] Combat Strength. Only the Qin may build it.</Text>

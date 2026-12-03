@@ -13,6 +13,7 @@
   - Colonialism: unchanged. Newly founded cities still get the free Worker and the Governor's Mansion.
 - Piety:
   - Religious Tolerance: also +1 Production and +1 Faith from Temples. No more +25 Faith when a city completes a Settler.
+- Tradition – Oligarchy: +1 Happiness, +1 Gold and +1 Culture for every 7 Citizens in a city (was 8).
 
 ### Wonders
 
@@ -22,6 +23,7 @@
 
 - Windmill: +20% Production towards buildings (was +10%). Also the Feline Empire's Catnip.
 - Washington's Starbucks: Coffee Rush lasts 5 turns (was 7).
+- Forge: +1 Iron. Also Nubia's Blast Furnace and Qin's Cast Iron Forge.
 
 ### Religion
 
@@ -40,10 +42,15 @@
 - Jesuit Education: Libraries, Universities, Observatories, Public Schools and Research Labs also give +1 Science.
 - Liturgical Drama: +1 Production, +2 Science, +1 Gold and +1 Happiness from Amphitheaters, +3 Science and +2 Gold from Opera Houses (was +1 Production, +2 Science and +2 Gold from Amphitheaters, +1 Happiness, +3 Science and +1 Gold from Opera Houses).
 - Defender's Fervor: +2 Production from Castles again.
+- Choral Music: +3 Faith and +3 Culture from Temples (was +4 each), +1 Happiness as before.
+- Kotel: +3 Happiness in each Capital following this religion, so teammates get it too (was +6 Happiness for the founder only).
 
 ### Civilizations
 
 - **Sim City** – Simming to Space: +1 Science per building in the city, wonders no longer count (was per building and wonder).
+- **Moors** – Granadine Cavalry: needs 1 Horse, like the Lancer.
+- **Moldova** – Castel: unlocked with Machinery (was Chivalry).
+- **Hittites** – Lion's Gate: costs 60 Production (was 75).
 
 ### Interface
 

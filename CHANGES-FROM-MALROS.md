@@ -45,11 +45,14 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Bengal**: Big Elephant Xbow (Crossbowman) costs 150 Production.
 - **Wales**: Saethwyr (Crossbowman) costs 135 Production.
 - **Unique Warriors** (Jaguar, Maori Warrior, Nelayan, Shona) become obsolete with Steel.
+- **Moors**: Granadine Cavalry needs 1 Horse.
+- **Moldova**: Castel unlocked with Machinery.
+- **Hittites**: Lion's Gate costs 60 Production.
 - **Units**: Jaeger +20% Combat Strength when defending. Swiss Guard starts with Medic I and II. Percival has Medic I to III. Reisläufer earns Gold equal to twice the Combat Strength of defeated enemies. Pracinha +20% Combat Strength outside friendly territory. Mehal Sefari +30% Combat Strength near the Capital. Sissi pillages without spending Movement.
 
 ## Social policies
 
-- **Tradition**: finisher +25% Growth in every city. Legalism +1 Population in your 2nd and 3rd city.
+- **Tradition**: finisher +25% Growth in every city. Legalism +1 Population in your 2nd and 3rd city. Oligarchy +1 Happiness, +1 Gold and +1 Culture for every 7 Citizens.
 - **Liberty**: Meritocracy -5% Unhappiness from Citizens in non-occupied cities. Finisher +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.
 - **Honor**: Professional Army: newly trained and purchased land units earn 50% more Great General points from combat. Finisher +50% Production towards Armories.
 - **Piety**: opener +1 Culture and +1 Faith in the Capital, no Production. Mandate of Heaven +1 Food from Shrines, +2 Food from Temples. Religious Tolerance +1 Production and Gold from Shrines, +1 Production, +1 Faith and +2 Happiness from Temples, no Faith from Settlers. Reformation +1 of all yields from the Grand Temple.
@@ -71,7 +74,8 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Zakat**: +12 Gold from the Palace.
 - **Zodiac**: Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills +1 Faith, +1 Production, +1 Culture, +1 Food.
 - **World Church**: +1 Culture and +1 Gold per 3 followers in foreign cities.
-- **Kotel**: +6 Happiness.
+- **Kotel**: +3 Happiness in each Capital following this religion.
+- **Choral Music**: Temples +3 Faith, +3 Culture, +1 Happiness.
 - **Hawk's Spirit**: Aqueducts +3 Gold, +3 Food, +1 Happiness.
 - **Defender's Fervor**: +1 Food, +1 Production and +1 Gold in cities following this religion, +1 Happiness from Walls, +2 Production from Castles.
 - **Divine Inspiration**: +2 Faith and +1 Culture from National and World Wonders.
@@ -106,6 +110,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Scriptorium, Gallery, Conservatory**: +1 Culture, +1 Happiness, +1 Tourism.
 - **Opera House**: unlocked with Banking.
 - **Windmill**: +20% Production towards buildings.
+- **Forge**: +1 Iron.
 - **Starbucks** (Washington): Coffee Rush lasts 5 turns.
 - **Nuclear Missile**: units within 2 tiles take 70 damage, Cities lose 70% Population and half their HP, Cities under 5 Population are destroyed (not original Capitals).
 
