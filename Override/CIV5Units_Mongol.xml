@@ -1379,6 +1379,12 @@
 	<Row Tag="TXT_KEY_VEGAS_ROLLED_IMPROVEMENT">
 		<Text>Unique Improvement: {1_Improvement}</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_VEGAS_ROLL_TITLE">
+		<Text>Las Vegas</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_VEGAS_ROLL_PLAYERS">
+		<Text>Playing Las Vegas: {1_Players}. Every Las Vegas player has the same roll.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_0">
 		<Text>Flamingo</Text>
 	</Row>

@@ -729,7 +729,10 @@ void CvPlayerTechs::Reset()
 				CvImprovementEntry* pkImprovementEntry = GC.getImprovementInfo((ImprovementTypes)iI);
 				if(pkImprovementEntry)
 				{
-					if(pkImprovementEntry->IsSpecificCivRequired() && m_pPlayer->GetPlayerTraits() != NULL && m_pPlayer->GetPlayerTraits()->IsCivImprovementAllowed((ImprovementTypes)iI))
+					// CvPlayer::reset runs this before m_pTraits->Init, so on a player's first reset the traits
+					// object has no player yet: check our own civ here, and ask the traits only for Las Vegas' roll.
+					if(pkImprovementEntry->IsSpecificCivRequired() && (pkImprovementEntry->GetRequiredCivilization() == m_pPlayer->getCivilizationType()
+						|| (m_pPlayer->GetPlayerTraits() != NULL && m_pPlayer->GetPlayerTraits()->IsCivImprovementAllowed((ImprovementTypes)iI))))
 					{
 						// Find corresponding build
 						for(int jJ = 0; jJ < GC.getNumBuildInfos(); jJ++)
