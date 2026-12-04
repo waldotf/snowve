@@ -569,6 +569,17 @@ target; marks hidden with the Player Indicators eye count too). The question say
 - Texts `TXT_KEY_SNOWVE_CHUMP_CHECK_*` in `Override/CIV5Units_Mongol.xml`. Needs a DLL rebuild; with an older DLL
   (no `Game.SetChumpCheck`) the checkbox does nothing.
 
+## Las Vegas' roll: where players see it (UI/SnowveVegasRollText.lua)
+
+What Las Vegas rolled (its UA and two of a UU, UB and UI; the same for every Las Vegas player in a game) is listed
+in two places, both from `SnowveGetVegasRolledLines( pPlayer )` in `UI/SnowveVegasRollText.lua` (an include):
+the game menu's civ icon tooltip (`GetTraitToolTip` in `UI/GameMenu.lua`, your own civ only), and a popup on turn 0
+for everyone, observers included (`UI/SnowveVegasRoll.*`, loaded from `UI/InGame.xml` after SnowveChumpCheck). The
+popup opens on `Events.LoadScreenClose` while `Game.GetElapsedGameTurns()` is 0 (so a reload of turn 0 shows it again),
+names the Las Vegas players and lists the roll; Close, Esc or Enter dismiss it. Nothing without a Las Vegas or with a
+DLL older than it. UI only. Texts `TXT_KEY_VEGAS_ROLLED_*` and `TXT_KEY_SNOWVE_VEGAS_ROLL_*` in
+`Override/CIV5Units_Mongol.xml`.
+
 ## Reset Turn button (CvTurnReset.cpp, UI/MiniMapPanel.lua)
 
 The top button of the minimap column undoes the player's turn: units back where they started it (tile, moves,

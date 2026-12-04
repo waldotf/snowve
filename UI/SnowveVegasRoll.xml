@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Snowve: the turn 0 popup listing what Las Vegas rolled. Logic in SnowveVegasRoll.lua; loaded from InGame.xml
+     after SnowveChumpCheck. The window's height is set from the text in Lua. -->
+<Context>
+	<Box Size="F,F" Color="0,0,0,120" ConsumeMouse="1" />
+	<Grid ID="Window" Anchor="C,C" Size="600,240" Style="Grid9DetailSix140" Padding="30,30" ConsumeMouse="1">
+		<Label Anchor="C,T" Offset="0,26" Font="TwCenMT24" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_SNOWVE_VEGAS_ROLL_TITLE" />
+		<Label ID="RollText" Anchor="L,T" Offset="40,70" WrapWidth="520" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" />
+		<GridButton ID="CloseButton" Anchor="C,B" Offset="0,30" Size="180,32" Style="SmallButton">
+			<Label Anchor="C,C" String="TXT_KEY_CLOSE" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+		</GridButton>
+	</Grid>
+</Context>
