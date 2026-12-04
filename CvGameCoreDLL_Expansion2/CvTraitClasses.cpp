@@ -1829,6 +1829,8 @@ CvPlayerTraits::CvPlayerTraits()
 	, m_eRandomGrantedUBType(NO_BUILDING)
 	, m_eRandomGrantedUICiv(NO_CIVILIZATION)
 	, m_bRandomUAStartStateProcessed(false)
+	, m_pTraits(NULL)
+	, m_pPlayer(NULL)
 {
 }
 
