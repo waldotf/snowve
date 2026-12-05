@@ -571,13 +571,18 @@ target; marks hidden with the Player Indicators eye count too). The question say
 
 ## Las Vegas' roll: where players see it (UI/SnowveVegasRollText.lua)
 
-What Las Vegas rolled (its UA and two of a UU, UB and UI; the same for every Las Vegas player in a game) is listed
+What Las Vegas rolled (its UA and two of a UU, UB and UI; mirrored by slot pair, see below) is listed
 in two places, both from `SnowveGetVegasRolledLines( pPlayer )` in `UI/SnowveVegasRollText.lua` (an include):
 the game menu's civ icon tooltip (`GetTraitToolTip` in `UI/GameMenu.lua`, your own civ only), and a notification on
 turn 0 for every player (`UI/SnowveVegasRoll.lua`, a Lua-only context loaded from `UI/InGame.lua` after RevealOptions).
 The notification is sent like the old luxury count: on `Events.SequenceGameInitComplete`, while
 `Game.GetElapsedGameTurns()` is 0, every client adds the same `NOTIFICATION_GENERIC` to every living major civ. It
-names the Las Vegas players and lists the roll once. Nothing without a Las Vegas or with a DLL older than it. Texts
+lists each different roll once, under the Las Vegas players who have it.
+
+**Mirrored by slot pair** (`CvPlayerTraits::ApplyRandomUATrait`, `GetRandomUAMirrorPartner`): players 0 and 1, 2 and
+3 ... (lobby slots 1 and 2, 3 and 4 ...: the default teams' pairs) share a roll when both are Las Vegas: the lower ID
+rolls, the other copies it. Every other Las Vegas player rolls its own, so two pairs usually differ. Players are
+initialised in ID order, so the rolls use the same random numbers in the same order on every client. Nothing without a Las Vegas or with a DLL older than it. Texts
 `TXT_KEY_VEGAS_ROLLED_*` and `TXT_KEY_SNOWVE_VEGAS_ROLL_*` in `Override/CIV5Units_Mongol.xml`.
 
 9.3.4 showed it as a modal popup with its own XML context in `UI/InGame.xml` instead. With plain EUI (`UI_bc1`, not

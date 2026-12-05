@@ -1099,8 +1099,9 @@ public:
 	const std::vector<TraitTypes> GetPotentiallyActiveTraits() { return m_vPotentiallyActiveLeaderTraits; }
 
 	// Las Vegas (Traits.RandomUA): at game start the player rolls another civ's trait and two of the three
-	// kinds of unique: a unique unit, a unique building, and one civ's unique improvements. Every Las Vegas
-	// player in a game gets the same roll (the first one rolls, the others copy it). NO_* when the player
+	// kinds of unique: a unique unit, a unique building, and one civ's unique improvements. Mirrored by slot
+	// pair: the two players of a pair (0 and 1, 2 and 3, ...) share a roll when both are Las Vegas, the lower
+	// ID rolls and the other copies it; other Las Vegas players roll their own. NO_* when the player
 	// has no RandomUA trait or did not roll that kind.
 	// Give the policies of the player's traits (Trait_FreePolicies) that it does not have yet
 	void GrantFreePolicies();
@@ -1115,6 +1116,8 @@ public:
 	// May this player build eImprovement: not a civ-unique one, its own civ's, or the rolled civ's
 	bool IsCivImprovementAllowed(ImprovementTypes eImprovement) const;
 	bool IsRandomUARolled() const;
+	// The other player of ePlayer's slot pair (0 and 1, 2 and 3, ...), whose roll a Las Vegas mirrors
+	static PlayerTypes GetRandomUAMirrorPartner(PlayerTypes ePlayer);
 	// The unit or building this player builds for a class, with the random UU/UB applied
 	UnitTypes GetEffectiveCivilizationUnit(UnitClassTypes eClass) const;
 	BuildingTypes GetEffectiveCivilizationBuilding(BuildingClassTypes eClass) const;

@@ -1296,7 +1296,7 @@
 		<Text>Mafia</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_VEGAS">
-		<Text>At game start, receive the Unique Ability of a random civilization, and two of these from other civilizations, picked at random: a Unique Unit, a Unique Building, a Unique Improvement. Every Las Vegas in the game receives the same ones.</Text>
+		<Text>At game start, receive the Unique Ability of a random civilization, and two of these from other civilizations, picked at random: a Unique Unit, a Unique Building, a Unique Improvement. Players 1 and 2, 3 and 4 and so on receive the same ones when both are Las Vegas.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_VEGAS_SHORT">
 		<Text>Beating the Odds</Text>
@@ -1383,7 +1383,7 @@
 		<Text>Las Vegas</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_VEGAS_ROLL_PLAYERS">
-		<Text>Playing Las Vegas: {1_Players}. Every Las Vegas player has the same roll.</Text>
+		<Text>[COLOR_POSITIVE_TEXT]Beating the Odds[ENDCOLOR] rolled for {1_Players}:</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_0">
 		<Text>Flamingo</Text>
