@@ -2728,12 +2728,26 @@ bool CvPlayerTraits::IsTraitOfPlayableCiv(TraitTypes eTrait)
 	return false;
 }
 
+/// Las Vegas' mirror partner of a player: the other player of its slot pair (0 and 1, 2 and 3, ...), the
+/// lobby's default teams' pairs (slots 1, 3, 5... in one team, 2, 4, 6... in the other). Only major civ IDs.
+PlayerTypes CvPlayerTraits::GetRandomUAMirrorPartner(PlayerTypes ePlayer)
+{
+	if(ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS)
+	{
+		return NO_PLAYER;
+	}
+	const int iPartner = ((int)ePlayer) ^ 1;
+	return (iPartner < MAX_MAJOR_CIVS) ? (PlayerTypes)iPartner : NO_PLAYER;
+}
+
 /// Las Vegas: at game start roll another civ's trait, then two of the three kinds of unique (unit,
 /// building, one civ's improvements; which two is rolled too), from the playable civs, leaving out
-/// RandomUA traits and rows marked ExcludeFromRandomUA. A Las Vegas player
-/// copies the roll of an earlier Las Vegas player in the game instead, so they all mirror each other.
-/// Players are initialised in ID order (CvGame::InitPlayers), so a lower ID has already rolled for this
-/// game, and a higher ID may still hold the previous game's roll: only lower IDs are looked at.
+/// RandomUA traits and rows marked ExcludeFromRandomUA. Mirrored by slot pair (players 0 and 1, 2 and 3,
+/// ...): a Las Vegas player whose partner (GetRandomUAMirrorPartner) is also Las Vegas and has a lower ID
+/// copies the partner's roll instead; every other Las Vegas player rolls its own, so different pairs can
+/// get different rolls. Players are initialised in ID order (CvGame::InitPlayers), so a lower ID has
+/// already rolled for this game, and a higher ID may still hold the previous game's roll: only a
+/// lower-ID partner is copied from.
 /// Runs from every InitPlayerTraits (each tech refreshes the traits); after the first it only reapplies.
 void CvPlayerTraits::ApplyRandomUATrait()
 {
@@ -2773,30 +2787,29 @@ void CvPlayerTraits::ApplyRandomUATrait()
 		m_eRandomGrantedUBType = NO_BUILDING;
 		m_eRandomGrantedUICiv = NO_CIVILIZATION;
 
-		// Mirror: take the roll of the first Las Vegas player that has one
+		// Mirror: take the roll of the slot partner (0 and 1, 2 and 3, ...) if it is a Las Vegas that has
+		// already rolled, i.e. has the lower ID. Otherwise roll, and a higher-ID partner copies this one.
 		bool bCopied = false;
-		for(int iPlayer = 0; iPlayer < (int)m_pPlayer->GetID() && iPlayer < MAX_MAJOR_CIVS; iPlayer++)
+		const PlayerTypes ePartner = GetRandomUAMirrorPartner(m_pPlayer->GetID());
+		if(ePartner != NO_PLAYER && ePartner < m_pPlayer->GetID())
 		{
-			CvPlayer& kOther = GET_PLAYER((PlayerTypes)iPlayer);
-			if(!kOther.isAlive() || !kOther.isMajorCiv() || kOther.getCivilizationType() != m_pPlayer->getCivilizationType())
-			{
-				continue;
-			}
-
+			CvPlayer& kOther = GET_PLAYER(ePartner);
 			const CvPlayerTraits* pkOtherTraits = kOther.GetPlayerTraits();
-			if(pkOtherTraits == NULL || !pkOtherTraits->IsRandomUARolled())
+			if(!kOther.isAlive() || !kOther.isMajorCiv() || kOther.getCivilizationType() != m_pPlayer->getCivilizationType() ||
+				pkOtherTraits == NULL || !pkOtherTraits->IsRandomUARolled())
 			{
-				continue;
+				pkOtherTraits = NULL;
 			}
-
-			m_eRandomGrantedTrait = pkOtherTraits->GetRandomGrantedTrait();
-			m_eRandomGrantedUUClass = pkOtherTraits->GetRandomGrantedUUClass();
-			m_eRandomGrantedUUType = pkOtherTraits->GetRandomGrantedUUType();
-			m_eRandomGrantedUBClass = pkOtherTraits->GetRandomGrantedUBClass();
-			m_eRandomGrantedUBType = pkOtherTraits->GetRandomGrantedUBType();
-			m_eRandomGrantedUICiv = pkOtherTraits->GetRandomGrantedUICivilization();
-			bCopied = true;
-			break;
+			if(pkOtherTraits != NULL)
+			{
+				m_eRandomGrantedTrait = pkOtherTraits->GetRandomGrantedTrait();
+				m_eRandomGrantedUUClass = pkOtherTraits->GetRandomGrantedUUClass();
+				m_eRandomGrantedUUType = pkOtherTraits->GetRandomGrantedUUType();
+				m_eRandomGrantedUBClass = pkOtherTraits->GetRandomGrantedUBClass();
+				m_eRandomGrantedUBType = pkOtherTraits->GetRandomGrantedUBType();
+				m_eRandomGrantedUICiv = pkOtherTraits->GetRandomGrantedUICivilization();
+				bCopied = true;
+			}
 		}
 
 		if(!bCopied)

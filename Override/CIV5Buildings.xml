@@ -3612,6 +3612,18 @@
 			<NoLimit>false</NoLimit>
 			<Monument>false</Monument>
 		</Row>
+		<Row>
+			<ID>302</ID>
+			<Type>BUILDINGCLASS_ANNISTON_ARMORY</Type>
+			<Description>TXT_KEY_BUILDING_ANNISTON_ARMORY</Description>
+			<DefaultBuilding>BUILDING_ANNISTON_ARMORY</DefaultBuilding>
+			<MaxGlobalInstances>1</MaxGlobalInstances>
+			<MaxTeamInstances>-1</MaxTeamInstances>
+			<MaxPlayerInstances>-1</MaxPlayerInstances>
+			<ExtraPlayerInstances>0</ExtraPlayerInstances>
+			<NoLimit>false</NoLimit>
+			<Monument>false</Monument>
+		</Row>
 	</BuildingClasses>
 
 	<Table name="Building_AreaYieldModifiers">
@@ -15120,6 +15132,11 @@
 			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ANNISTON_ARMORY</BuildingType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>5</Yield>
 		</Row>
 	</Building_YieldChanges>
 
@@ -63376,6 +63393,31 @@
 			<MountainScienceYield>0</MountainScienceYield>
 			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
 			<FreeFlatFaith>0</FreeFlatFaith>
+		</Row>
+		<Row>
+			<ID>446</ID>
+			<Type>BUILDING_ANNISTON_ARMORY</Type>
+			<Description>TXT_KEY_BUILDING_ANNISTON_ARMORY</Description>
+			<Civilopedia>TXT_KEY_WONDER_ANNISTON_ARMORY_DESC</Civilopedia>
+			<Strategy>TXT_KEY_WONDER_ANNISTON_ARMORY_STRAT</Strategy>
+			<Help>TXT_KEY_WONDER_ANNISTON_ARMORY_HELP</Help>
+			<Quote>TXT_KEY_WONDER_ANNISTON_ARMORY_QUOTE</Quote>
+			<NukeImmune>true</NukeImmune>
+			<Cost>1060</Cost>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>100</ConquestProb>
+			<BuildingClass>BUILDINGCLASS_ANNISTON_ARMORY</BuildingClass>
+			<ArtDefineTag>ART_DEF_BUILDING_MILITARY_ACADEMY</ArtDefineTag>
+			<MaxStartEra>ERA_MODERN</MaxStartEra>
+			<PrereqTech>TECH_BALLISTICS</PrereqTech>
+			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+			<GreatPeopleRateChange>1</GreatPeopleRateChange>
+			<DisplayPosition>2</DisplayPosition>
+			<PortraitIndex>0</PortraitIndex>
+			<WonderSplashImage>anniston_armory_splash.dds</WonderSplashImage>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>ANNISTON_ARMORY_WONDER</IconAtlas>
 		</Row>
 	</Buildings>
 

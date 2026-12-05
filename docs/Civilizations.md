@@ -1449,7 +1449,7 @@ In addition to the effects of a Public School, the Seowon provides +2 Science fr
 **Drafter tier**: B (rating 3.40)
 
 ### Unique Ability: Beating the Odds
-At game start, receive the Unique Ability of a random civilization, and two of these from other civilizations, picked at random: a Unique Unit, a Unique Building, a Unique Improvement. Every Las Vegas in the game receives the same ones.
+At game start, receive the Unique Ability of a random civilization, and two of these from other civilizations, picked at random: a Unique Unit, a Unique Building, a Unique Improvement. Players 1 and 2, 3 and 4 and so on receive the same ones when both are Las Vegas.
 
 Las Vegas has no unique units, buildings or improvements of its own. The roll draws from the playable civilizations, leaving out the abilities, units and improvements that only work for their own civilization. A Unique Improvement roll gives all of that civilization's unique improvements (the Netherlands' Polder comes with its water Polder).
 

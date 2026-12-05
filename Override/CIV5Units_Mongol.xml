@@ -1296,7 +1296,7 @@
 		<Text>Mafia</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_VEGAS">
-		<Text>At game start, receive the Unique Ability of a random civilization, and two of these from other civilizations, picked at random: a Unique Unit, a Unique Building, a Unique Improvement. Every Las Vegas in the game receives the same ones.</Text>
+		<Text>At game start, receive the Unique Ability of a random civilization, and two of these from other civilizations, picked at random: a Unique Unit, a Unique Building, a Unique Improvement. Players 1 and 2, 3 and 4 and so on receive the same ones when both are Las Vegas.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_VEGAS_SHORT">
 		<Text>Beating the Odds</Text>
@@ -1383,7 +1383,7 @@
 		<Text>Las Vegas</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_VEGAS_ROLL_PLAYERS">
-		<Text>Playing Las Vegas: {1_Players}. Every Las Vegas player has the same roll.</Text>
+		<Text>[COLOR_POSITIVE_TEXT]Beating the Odds[ENDCOLOR] rolled for {1_Players}:</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_VEGAS_0">
 		<Text>Flamingo</Text>
@@ -13036,7 +13036,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.3.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -19394,6 +19394,31 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		<Replace Tag="TXT_KEY_WONDER_MARAGHEH_QUOTE"> 
 			<Text>
 				"Look at the sky above us, so vast and endless. Are we not, each of us, a child of that immensity?"
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ANNISTON_ARMORY"> 
+			<Text>
+				Anniston Armory
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_ANNISTON_ARMORY_HELP"> 
+			<Text>
+				Upgrading a unit gives it +1 Experience for every 10 [ICON_GOLD] Gold the upgrade costs.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_ANNISTON_ARMORY_STRAT"> 
+			<Text>
+				Build Anniston Armory before upgrading your army: every upgrade then also gives the unit Experience, so a costly upgrade can bring a promotion with it. It also gives +5 [ICON_GOLD] Gold and a [ICON_GREAT_MERCHANT] Merchant point.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_ANNISTON_ARMORY_DESC"> 
+			<Text>
+				Opened during the Second World War in Anniston, Alabama, the Anniston Army Depot is where the United States Army sends its tracked combat vehicles to be overhauled, repaired and upgraded. From the M1 Abrams tank to self-propelled artillery, worn-out machines come in through its long workshops and leave ready for the field again.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WONDER_ANNISTON_ARMORY_QUOTE"> 
+			<Text>
+				"Every tank that rolls out of these doors carries the work of a thousand hands."
 			</Text>
 		</Replace>
 
@@ -67868,7 +67893,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.3.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -102568,7 +102593,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.3.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 

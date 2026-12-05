@@ -41280,6 +41280,41 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<Row>
+			<Atlas>ANNISTON_ARMORY_WONDER</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>anniston_armory_icon256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANNISTON_ARMORY_WONDER</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>anniston_armory_icon128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANNISTON_ARMORY_WONDER</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>anniston_armory_icon80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANNISTON_ARMORY_WONDER</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>anniston_armory_icon64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANNISTON_ARMORY_WONDER</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>anniston_armory_icon45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases>
 
 	<Table name="PlayerColors">

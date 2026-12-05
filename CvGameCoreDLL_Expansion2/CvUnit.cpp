@@ -10377,6 +10377,19 @@ CvUnit* CvUnit::DoUpgrade()
 #endif
 
 		pNewUnit->convert(this, true);
+
+		// Anniston Armory: +1 XP for every 10 Gold this upgrade cost (rounded down). Added after convert(),
+		// which copies the old unit's XP. Plain XP: no combat or Great General modifiers.
+		const BuildingClassTypes eAnnistonClass = (BuildingClassTypes)GC.getInfoTypeForString("BUILDINGCLASS_ANNISTON_ARMORY", true);
+		if(eAnnistonClass != NO_BUILDINGCLASS && thisPlayer.getBuildingClassCount(eAnnistonClass) > 0)
+		{
+			const int iAnnistonXP = iUpgradeCost / 10;
+			if(iAnnistonXP > 0)
+			{
+				pNewUnit->changeExperience(iAnnistonXP, -1, false, false, false);
+			}
+		}
+
 		pNewUnit->setupGraphical();
 
 		// Can't move after upgrading

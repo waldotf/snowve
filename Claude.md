@@ -164,7 +164,8 @@ Style: this mod's wonder art is a painted/illustrated look, not photographic. If
 
 Icon format (`*_iconNN.dds`, NN = 256/128/80/64/45):
 - Uncompressed 32-bit BGRA, full mipmap chain down to 1x1.
-- The circular badge look (e.g. Lockheed Martin, Nan Madol) comes from REAL alpha-channel transparency on a square image, not a painted dark vignette. Build a radial alpha mask: alpha=1 inside r0, feathers to 0 at r1, where r0/r1 are fractions of the half-icon-width. Current finalized values: r0=0.70, r1=0.85 (this was tuned down from an initial 0.90/0.99 after in-game feedback that the icon read too large/the border needed more inward buffer - don't go back to a larger radius without new feedback).
+- The round look comes from REAL alpha-channel transparency on a square image, not a painted dark vignette. **Match the base game's wonder icons exactly: a hard-edged disc of radius 0.668 of the half-icon-width** (85.5 px at 256, 15 px at 45), anti-aliased over one pixel, no feather: `alpha = clip(0.668 * n/2 - dist_from_center + 0.5, 0, 1)`, center `(n-1)/2`. Measured on every icon of `WonderAtlas.dds` (256) and `WonderAtlas360.dds` (45): area-equivalent radius 0.667-0.681, median 0.668, alpha 1 out to 0.65. Those atlases are packed in `Resource/DX9/UITextures.fpk` (Civ V install folder): each entry is a u32 name length, the name padded to 4 bytes, two u32s, then u32 size and u32 absolute offset of the `.dds`; PIL reads the DXT5 inside. The icon in a tech tree, city or production slot is drawn at the size the atlas row gives, so a bigger disc reads bigger in game.
+  History: 0.90/0.99 at first, then a soft ramp from 0.70 to 0.85 (area-equivalent 0.776) after feedback that it read too large. That was still 16% wider than the base game's and visibly bigger beside them in the tech tree (Anniston Armory next to the Kremlin under Ballistics, 2026-12-04), so every icon in `UI/Wonders/` was redone at 0.668: the existing ones by shrinking their art by 0.668/0.775 about the center (the old ramp kept the art's colors, so nothing was lost) and re-masking each size. Check a new icon with the area-equivalent radius, `sqrt(sum(alpha) / (pi * (n/2)^2))`: it must be 0.668.
 - Header gotcha: don't trust the DDS spec defaults. A spec-valid uncompressed-RGBA header using `DDSD_PITCH` + per-row pitch will NOT necessarily match what this game's loader expects. The proven-working convention (verified byte-for-byte against `nan_madol_iconNN.dds`) uses `DDSD_LINEARSIZE` instead of `DDSD_PITCH` in `dwFlags` (flags = 0x000A1007), with `dwPitchOrLinearSize` set to the TOTAL byte size of the base mip level (width*height*4), not the row pitch. `dwCaps` = 0x401008 (TEXTURE|COMPLEX|MIPMAP). Pixel format: `dwFlags`=0x41 (RGB|ALPHAPIXELS), 32bpp, masks R=0x00FF0000 G=0x0000FF00 B=0x000000FF A=0xFF000000.
 
 Splash format (`*_splash.dds`):
@@ -571,14 +572,25 @@ target; marks hidden with the Player Indicators eye count too). The question say
 
 ## Las Vegas' roll: where players see it (UI/SnowveVegasRollText.lua)
 
-What Las Vegas rolled (its UA and two of a UU, UB and UI; the same for every Las Vegas player in a game) is listed
+What Las Vegas rolled (its UA and two of a UU, UB and UI; mirrored by slot pair, see below) is listed
 in two places, both from `SnowveGetVegasRolledLines( pPlayer )` in `UI/SnowveVegasRollText.lua` (an include):
-the game menu's civ icon tooltip (`GetTraitToolTip` in `UI/GameMenu.lua`, your own civ only), and a popup on turn 0
-for everyone, observers included (`UI/SnowveVegasRoll.*`, loaded from `UI/InGame.xml` after SnowveChumpCheck). The
-popup opens on `Events.LoadScreenClose` while `Game.GetElapsedGameTurns()` is 0 (so a reload of turn 0 shows it again),
-names the Las Vegas players and lists the roll; Close, Esc or Enter dismiss it. Nothing without a Las Vegas or with a
-DLL older than it. UI only. Texts `TXT_KEY_VEGAS_ROLLED_*` and `TXT_KEY_SNOWVE_VEGAS_ROLL_*` in
-`Override/CIV5Units_Mongol.xml`.
+the game menu's civ icon tooltip (`GetTraitToolTip` in `UI/GameMenu.lua`, your own civ only), and a notification on
+turn 0 for every player (`UI/SnowveVegasRoll.lua`, a Lua-only context loaded from `UI/InGame.lua` after RevealOptions).
+The notification is sent like the old luxury count: on `Events.SequenceGameInitComplete`, while
+`Game.GetElapsedGameTurns()` is 0, every client adds the same `NOTIFICATION_GENERIC` to every living major civ. It
+lists each different roll once, under the Las Vegas players who have it.
+
+**Mirrored by slot pair** (`CvPlayerTraits::ApplyRandomUATrait`, `GetRandomUAMirrorPartner`): players 0 and 1, 2 and
+3 ... (lobby slots 1 and 2, 3 and 4 ...: the default teams' pairs) share a roll when both are Las Vegas: the lower ID
+rolls, the other copies it. Every other Las Vegas player rolls its own, so two pairs usually differ. Players are
+initialised in ID order, so the rolls use the same random numbers in the same order on every client. Nothing without a Las Vegas or with a DLL older than it. Texts
+`TXT_KEY_VEGAS_ROLLED_*` and `TXT_KEY_SNOWVE_VEGAS_ROLL_*` in `Override/CIV5Units_Mongol.xml`.
+
+9.3.4 showed it as a modal popup with its own XML context in `UI/InGame.xml` instead. With plain EUI (`UI_bc1`, not
+xits) the game then never ran most of EUI's in-game panels (no "Loading EUI ..." lines in Lua.log after the top
+panel's, no error either), so there was no HUD at all: confirmed, taking that one context out brought it back; with xits it once crashed in the EXE while building the in-game contexts
+(`CivilizationV.exe+0x2c9428`, a garbage child pointer). Don't add XML contexts to `UI/InGame.xml` without testing
+with both EUI builds and without EUI.
 
 ## Reset Turn button (CvTurnReset.cpp, UI/MiniMapPanel.lua)
 
