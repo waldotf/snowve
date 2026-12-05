@@ -100475,7 +100475,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [ICON_PRODUCTION] Production in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Civilian units move 25% faster along roads.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards a Granary in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Via Appia, as well as [COLOR_POSITIVE_TEXT]Waystations[ENDCOLOR] at Guilds.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +25% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [ICON_CULTURE] Culture, and [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Trade Routes.
+				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Civilian units move 25% faster along roads.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards a Granary in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Via Appia, as well as [COLOR_POSITIVE_TEXT]Waystations[ENDCOLOR] at Guilds.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +25% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [ICON_CULTURE] Culture, and [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY"> 
@@ -100755,7 +100755,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE][ICON_MINUS] Earn [ICON_GREAT_ARTIST] Artists, [ICON_GREAT_WRITER] Writers, and [ICON_GREAT_MUSICIAN] Musicians 50% faster.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from Artist, Writer, and Musician slots.
+				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE][ICON_MINUS] A [ICON_GREAT_WRITER] Great Writer spawns near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Earn [ICON_GREAT_ARTIST] Artists, [ICON_GREAT_WRITER] Writers, and [ICON_GREAT_MUSICIAN] Musicians 50% faster.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from Artist, Writer, and Musician slots.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_TEXT"> 
@@ -101328,7 +101328,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Fortified Cities[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production in all cities.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from defensive buildings.[NEWLINE][ICON_MINUS] Cities +33% [ICON_STRENGTH] Combat Strength.
+				[COLOR_POSITIVE_TEXT]Fortified Cities[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production in all cities.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from defensive buildings.[NEWLINE][ICON_MINUS] Cities +20% [ICON_STRENGTH] Combat Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_TEXT"> 
@@ -101509,7 +101509,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Fertile Rivers[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from river tiles.[NEWLINE][ICON_MINUS] Land units +15% [ICON_STRENGTH] Combat Strength when defending.
+				[COLOR_POSITIVE_TEXT]Fertile Rivers[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from river tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL"> 
@@ -111634,7 +111634,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_SOCIALPOLICY_PATRONAGE_HEADING3_BODY"> 
 			<Text>
-				+2 [ICON_CULTURE] and +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in the [ICON_CAPITAL] Capital. Exchange becomes available upon entering the Classical Era.
+				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital. Exchange becomes available upon entering the Classical Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SOCIALPOLICY_PATRONAGE_HEADING3_TITLE"> 
@@ -141185,14 +141185,14 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS] Newly trained units get +8 XP for every [ICON_GREAT_WORK] Great Work in their city.[NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR] in all cities, which grants +50% extra flanking to newly trained units, as well as a Writer Specialist and Great Work of Writing slot.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS] Newly trained units get +5 XP for every [ICON_GREAT_WORK] Great Work in their city.[NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR] in all cities, which grants +50% extra flanking to newly trained units, as well as a Writer Specialist and Great Work of Writing slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING">
 			<Text>Epic Training</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_RALLYING_CRY_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Rallying Cry[ENDCOLOR][NEWLINE][ICON_MINUS]a [ICON_GREAT_WRITER] Great Writer spawns near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] [ICON_GREAT_WORK] Great Works provide +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, and +2 [ICON_CULTURE] Culture.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Conservatory[ENDCOLOR] in all cities, which grant +10% attack bonus to newly trained units as well as a Musician Specialist and Great Work of Music slot.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Rallying Cry[ENDCOLOR][NEWLINE][ICON_MINUS] [ICON_GREAT_WORK] Great Works provide +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, and +2 [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Conservatory[ENDCOLOR] in all cities, which grant +10% attack bonus to newly trained units as well as a Musician Specialist and Great Work of Music slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_RALLYING_CRY">
 			<Text>Rallying Cry</Text>
