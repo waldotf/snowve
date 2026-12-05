@@ -312,6 +312,13 @@ This document lists every World Wonder and National Wonder in Snowve: what each 
 
 ### Modern Era
 
+#### **Anniston Armory** (BUILDING_ANNISTON_ARMORY)
+- **Requires**: Ballistics
+- **Cost**: 710 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production
+- **Gives**: +5 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold, 1 <img alt="Great Merchant" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Merchant.png" width="16" height="16" /> Great Merchant point
+- **Effect**: Upgrading a unit gives it +1 Experience for every 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold the upgrade costs.
+- **Note**: The Experience is the Gold the upgrade actually cost (after discounts such as the Pentagon's) divided by 10, rounded down, and is not raised by Experience modifiers.
+
 #### **Broadway** (BUILDING_BROADWAY)
 - **Requires**: Radio
 - **Cost**: 710 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production
