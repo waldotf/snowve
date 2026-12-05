@@ -100755,7 +100755,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE][ICON_MINUS] A [ICON_GREAT_WRITER] Great Writer spawns near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Earn [ICON_GREAT_ARTIST] Artists, [ICON_GREAT_WRITER] Writers, and [ICON_GREAT_MUSICIAN] Musicians 50% faster.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from Artist, Writer, and Musician slots.
+				[COLOR_POSITIVE_TEXT]Cultural Centers[ENDCOLOR][NEWLINE][ICON_MINUS] Earn [ICON_GREAT_ARTIST] Artists, [ICON_GREAT_WRITER] Writers, and [ICON_GREAT_MUSICIAN] Musicians 50% faster.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from Artist, Writer, and Musician slots.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_CULTURAL_CENTERS_TEXT"> 
@@ -141192,7 +141192,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_RALLYING_CRY_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Rallying Cry[ENDCOLOR][NEWLINE][ICON_MINUS] [ICON_GREAT_WORK] Great Works provide +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, and +2 [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Conservatory[ENDCOLOR] in all cities, which grant +10% attack bonus to newly trained units as well as a Musician Specialist and Great Work of Music slot.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Rallying Cry[ENDCOLOR][NEWLINE][ICON_MINUS] A [ICON_GREAT_WRITER] Great Writer spawns near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] [ICON_GREAT_WORK] Great Works provide +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, and +2 [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Conservatory[ENDCOLOR] in all cities, which grant +10% attack bonus to newly trained units as well as a Musician Specialist and Great Work of Music slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_RALLYING_CRY">
 			<Text>Rallying Cry</Text>

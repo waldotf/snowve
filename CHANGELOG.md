@@ -5,9 +5,8 @@
 ### Social policies
 
 - Art of War:
-  - Cultural Centers: a Great Writer appears near the Capital (moved from Rallying Cry).
   - Epic Training: newly trained units get +5 XP for every Great Work in their city (was +8).
-  - Rallying Cry: Great Works provide +2 Production, +2 Food and +2 Gold (was +2 Culture instead of Food). No more free Great Writer.
+  - Rallying Cry: Great Works provide +2 Production, +2 Food and +2 Gold (was +2 Culture instead of Food).
 - Expansion:
   - Fortified Cities: cities +20% Combat Strength (was +33%).
   - Fertile Rivers: no more +15% Combat Strength for land units when defending. +1 Food from river tiles as before.
