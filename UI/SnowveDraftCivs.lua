@@ -20,6 +20,7 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_MONGOL", Tier = "S", Rating = 4.56 },	-- Mongolia
 	{ Type = "CIVILIZATION_BURMA", Tier = "S", Rating = 4.55 },	-- Burma
 	{ Type = "CIVILIZATION_MC_MAURYA", Tier = "S", Rating = 4.53 },	-- Maurya
+	{ Type = "CIVILIZATION_CALI", Tier = "S", Rating = 4.50 },	-- California
 	{ Type = "CIVILIZATION_SPAIN", Tier = "S", Rating = 4.44 },	-- Spain
 	{ Type = "CIVILIZATION_MC_LITE_MOOR", Tier = "S", Rating = 4.40 },	-- Moors
 	{ Type = "CIVILIZATION_ENGLAND", Tier = "S", Rating = 4.39 },	-- England
@@ -43,7 +44,6 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_DENMARK", Tier = "A", Rating = 3.76 },	-- Denmark
 	{ Type = "CIVILIZATION_HORDE", Tier = "A", Rating = 3.75 },	-- Golden Horde
 	{ Type = "CIVILIZATION_RUSSIA", Tier = "A", Rating = 3.75 },	-- Russia
-	{ Type = "CIVILIZATION_CALI", Tier = "A", Rating = 3.73 },	-- California
 	{ Type = "CIVILIZATION_LITE_AKKAD", Tier = "A", Rating = 3.72 },	-- Akkad
 	{ Type = "CIVILIZATION_CELTS", Tier = "A", Rating = 3.72 },	-- Celts
 	{ Type = "CIVILIZATION_IRAN", Tier = "A", Rating = 3.72 },	-- Iran
