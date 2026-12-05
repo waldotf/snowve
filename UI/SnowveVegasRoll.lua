@@ -1,29 +1,19 @@
 -------------------------------------------------
--- Snowve: a popup on turn 0 telling every player what Las Vegas rolled (its UA and two of a UU, UB and UI)
+-- Snowve: on turn 0, a notification telling every player what Las Vegas rolled (its UA and two of a UU, UB and UI)
 --
--- Every Las Vegas player in a game has the same roll (CvPlayerTraits::ApplyRandomUATrait copies a lower-ID Las
--- Vegas player's), so the popup shows one list and names who plays Las Vegas. Shown to everyone, observers
--- included, when the load screen closes while no turn has passed (Game.GetElapsedGameTurns() == 0), so a reload of
--- turn 0 shows it again. Nothing in a game without a Las Vegas, or with a DLL older than it. The list comes from
--- UI/SnowveVegasRollText.lua, like the game menu's civ icon tooltip (UI/GameMenu.lua), where a Las Vegas player
--- can look it up again later. UI only: nothing sent, nothing saved.
--- Loaded from UI/InGame.xml after SnowveChumpCheck.
+-- Sent the way the old luxury count was (UI/RevealOptions.lua before d6daf4c2): on Events.SequenceGameInitComplete,
+-- every client adds the same NOTIFICATION_GENERIC to every living major civ, so each player finds it in their
+-- notification list and log. Only while no turn has passed (Game.GetElapsedGameTurns() == 0); a reload of turn 0
+-- sends it again. Every Las Vegas player has the same roll (CvPlayerTraits::ApplyRandomUATrait copies a lower-ID Las
+-- Vegas player's), so one notification lists it once and names who plays Las Vegas. Nothing in a game without a Las
+-- Vegas, or with a DLL older than it. The list comes from UI/SnowveVegasRollText.lua, like the game menu's civ icon
+-- tooltip (UI/GameMenu.lua), where a Las Vegas player can look it up again later.
+--
+-- A Lua-only context loaded from UI/InGame.lua. Until 9.3.4 this was a popup with its own XML context in
+-- UI/InGame.xml; with plain EUI (UI_bc1, not xits) that left the in-game UI without its EUI panels (no HUD at all),
+-- and it is the likely cause of a crash while the in-game screens were being built.
 -------------------------------------------------
 include( "SnowveVegasRollText" );
-
-local WINDOW_MIN_HEIGHT = 240;
--- Space above the text (title) and below it (button and margins); labels report a few pixels less than they draw
-local WINDOW_EXTRA_HEIGHT = 170;
-
-local g_bOpen = false;
-
-local function Close()
-	if g_bOpen then
-		g_bOpen = false;
-		UIManager:PopModal( ContextPtr );
-		ContextPtr:SetHide( true );
-	end
-end
 
 local function GetPlayerName( pPlayer )
 	local sName = pPlayer:GetNickName();
@@ -33,8 +23,8 @@ local function GetPlayerName( pPlayer )
 	return sName;
 end
 
-local function ShowIfRolled()
-	if g_bOpen or Game.GetElapsedGameTurns() > 0 then
+local function SendVegasRollNotifications()
+	if Game.GetElapsedGameTurns() > 0 then
 		return;
 	end
 
@@ -59,31 +49,19 @@ local function ShowIfRolled()
 	for _, sLine in ipairs( tRolledLines ) do
 		sText = sText .. "[NEWLINE][ICON_BULLET]" .. sLine;
 	end
-	Controls.RollText:SetText( sText );
-	Controls.Window:SetSizeY( math.max( WINDOW_MIN_HEIGHT, Controls.RollText:GetSizeY() + WINDOW_EXTRA_HEIGHT ) );
+	local sTitle = Locale.ConvertTextKey( "TXT_KEY_SNOWVE_VEGAS_ROLL_TITLE" );
 
-	g_bOpen = true;
-	UIManager:PushModal( ContextPtr, true );
+	for iPlayer = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local pPlayer = Players[iPlayer];
+		if pPlayer ~= nil and pPlayer:IsAlive() then
+			pPlayer:AddNotification( NotificationTypes.NOTIFICATION_GENERIC, sText, sTitle, -1, -1, -1 );
+		end
+	end
 end
 
-Controls.CloseButton:RegisterCallback( Mouse.eLClick, Close );
-
-Events.LoadScreenClose.Add( function()
-	local bOk, sError = pcall( ShowIfRolled );
+Events.SequenceGameInitComplete.Add( function()
+	local bOk, sError = pcall( SendVegasRollNotifications );
 	if not bOk then
 		print( "SnowveVegasRoll: " .. tostring( sError ) );
 	end
 end );
-
--- Esc or Enter closes it; nothing else gets past it while it is up
-ContextPtr:SetInputHandler( function( uiMsg, wParam, lParam )
-	if not g_bOpen then
-		return false;
-	end
-	if uiMsg == KeyEvents.KeyDown and ( wParam == Keys.VK_ESCAPE or wParam == Keys.VK_RETURN ) then
-		Close();
-	end
-	return true;
-end );
-
-ContextPtr:SetHide( true );

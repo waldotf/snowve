@@ -1269,6 +1269,7 @@ ContextPtr:LoadNewContext("Patronage5_Consulates")
 ContextPtr:LoadNewContext("prophetreplace")
 ContextPtr:LoadNewContext("mountain")
 ContextPtr:LoadNewContext("RevealOptions")
+ContextPtr:LoadNewContext("SnowveVegasRoll") -- turn 0 notification of what Las Vegas rolled
 ContextPtr:LoadNewContext("SnowveMapInfo")
 
 ContextPtr:LoadNewContext("civilizations")

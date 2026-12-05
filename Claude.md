@@ -573,12 +573,18 @@ target; marks hidden with the Player Indicators eye count too). The question say
 
 What Las Vegas rolled (its UA and two of a UU, UB and UI; the same for every Las Vegas player in a game) is listed
 in two places, both from `SnowveGetVegasRolledLines( pPlayer )` in `UI/SnowveVegasRollText.lua` (an include):
-the game menu's civ icon tooltip (`GetTraitToolTip` in `UI/GameMenu.lua`, your own civ only), and a popup on turn 0
-for everyone, observers included (`UI/SnowveVegasRoll.*`, loaded from `UI/InGame.xml` after SnowveChumpCheck). The
-popup opens on `Events.LoadScreenClose` while `Game.GetElapsedGameTurns()` is 0 (so a reload of turn 0 shows it again),
-names the Las Vegas players and lists the roll; Close, Esc or Enter dismiss it. Nothing without a Las Vegas or with a
-DLL older than it. UI only. Texts `TXT_KEY_VEGAS_ROLLED_*` and `TXT_KEY_SNOWVE_VEGAS_ROLL_*` in
-`Override/CIV5Units_Mongol.xml`.
+the game menu's civ icon tooltip (`GetTraitToolTip` in `UI/GameMenu.lua`, your own civ only), and a notification on
+turn 0 for every player (`UI/SnowveVegasRoll.lua`, a Lua-only context loaded from `UI/InGame.lua` after RevealOptions).
+The notification is sent like the old luxury count: on `Events.SequenceGameInitComplete`, while
+`Game.GetElapsedGameTurns()` is 0, every client adds the same `NOTIFICATION_GENERIC` to every living major civ. It
+names the Las Vegas players and lists the roll once. Nothing without a Las Vegas or with a DLL older than it. Texts
+`TXT_KEY_VEGAS_ROLLED_*` and `TXT_KEY_SNOWVE_VEGAS_ROLL_*` in `Override/CIV5Units_Mongol.xml`.
+
+9.3.4 showed it as a modal popup with its own XML context in `UI/InGame.xml` instead. With plain EUI (`UI_bc1`, not
+xits) the game then never ran most of EUI's in-game panels (no "Loading EUI ..." lines in Lua.log after the top
+panel's, no error either), so there was no HUD at all: confirmed, taking that one context out brought it back; with xits it once crashed in the EXE while building the in-game contexts
+(`CivilizationV.exe+0x2c9428`, a garbage child pointer). Don't add XML contexts to `UI/InGame.xml` without testing
+with both EUI builds and without EUI.
 
 ## Reset Turn button (CvTurnReset.cpp, UI/MiniMapPanel.lua)
 
