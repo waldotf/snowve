@@ -199081,7 +199081,7 @@
 			<EnablesSSPartPurchase>false</EnablesSSPartPurchase> 
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates> 
 			<OneShot>false</OneShot> 
-			<IncludesOneShotFreeUnits>false</IncludesOneShotFreeUnits> 
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits> 
 			<PortraitIndex>2</PortraitIndex> 
 			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas> 
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved> 
@@ -199273,7 +199273,7 @@
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<FreeBuildingAllCities>BUILDING_SCRIPTORIUM</FreeBuildingAllCities>
-			<GreatWorkBuildingTrainedUnitXP>8</GreatWorkBuildingTrainedUnitXP>
+			<GreatWorkBuildingTrainedUnitXP>5</GreatWorkBuildingTrainedUnitXP>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
@@ -199569,7 +199569,7 @@
 			<EnablesSSPartPurchase>false</EnablesSSPartPurchase> 
 			<AbleToAnnexCityStates>false</AbleToAnnexCityStates> 
 			<OneShot>false</OneShot> 
-			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits> 
+			<IncludesOneShotFreeUnits>false</IncludesOneShotFreeUnits> 
 			<PortraitIndex>0</PortraitIndex> 
 			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas> 
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved> 
@@ -200152,7 +200152,7 @@
 			<UnitGoldMaintenanceMod>0</UnitGoldMaintenanceMod> 
 			<UnitSupplyMod>0</UnitSupplyMod> 
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
-			<CityStrengthMod>33</CityStrengthMod> 
+			<CityStrengthMod>20</CityStrengthMod> 
 			<CityGrowthMod>0</CityGrowthMod> 
 			<CapitalGrowthMod>0</CapitalGrowthMod> 
 			<SettlerProductionModifier>0</SettlerProductionModifier> 
@@ -209967,11 +209967,6 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_PATRONAGE</PolicyType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
 			<PolicyType>POLICY_LEGALISM</PolicyType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>3</Yield> 
@@ -210970,10 +210965,6 @@
 			<PolicyType>POLICY_AFFINITY</PolicyType> 
 			<PromotionType>PROMOTION_AFFINITY</PromotionType> 
 		</Row>
-		<Row>
-			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
-			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
-		</Row>
 		<Row> 
 			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType> 
 			<PromotionType>PROMOTION_LANDED_KNIGHTS</PromotionType> 
@@ -211076,7 +211067,7 @@
 			<Count>1</Count> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_RALLYING_CRY</PolicyType> 
+			<PolicyType>POLICY_CULTURAL_CENTERS</PolicyType> 
 			<UnitClassType>UNITCLASS_WRITER</UnitClassType> 
 			<Count>1</Count> 
 		</Row>
@@ -211144,7 +211135,7 @@
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_RALLYING_CRY</PolicyType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
 		<Row> 
@@ -271594,8 +271585,6 @@
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<CannotBeChosen>true</CannotBeChosen>
 			<DefenseMod>15</DefenseMod>
-			<PediaType>PEDIA_SHARED</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_FERTILE_RIVERS</PediaEntry>
 		</Row>
 </UnitPromotions>
 
