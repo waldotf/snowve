@@ -4,7 +4,9 @@
 -- Snowve: copy of the BNW file (Assets/DLC/Expansion2/UI/InGame/WorldView/DiploCorner.lua),
 -- also used by EUI, which ships only its own DiploCorner.xml. The one change: city spot mark
 -- lines (a "{SKP" code, see UI/InGame/SkirmSettlePlans.lua) are not shown and do not ding, so
--- placing, removing or syncing a mark leaves no trace in the chat panel.
+-- placing, removing or syncing a mark leaves no trace in the chat panel. The Victory Progress entry is named
+-- "Team Graphs", the tab that screen opens on (from Snowve); EUI picks a button's icon by its text, so that entry
+-- names its icon in art.
 -------------------------------------------------
 include( "IconSupport" );
 include( "SupportFunctions"  );
@@ -43,7 +45,7 @@ function RefreshAdditionalInformationEntries()
 		{ text = Locale.Lookup("TXT_KEY_DIPLOMACY_OVERVIEW"),				call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_DIPLOMATIC_OVERVIEW); end };
 		{ text = Locale.Lookup("TXT_KEY_MILITARY_OVERVIEW"),				call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_MILITARY_OVERVIEW); end };
 		{ text = Locale.Lookup("TXT_KEY_ECONOMIC_OVERVIEW"),				call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_ECONOMIC_OVERVIEW); end };
-		{ text = Locale.Lookup("TXT_KEY_VP_TT"),							call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_VICTORY_INFO); end };
+		{ text = Locale.Lookup("TXT_KEY_SKIRM_VP_TAB_GRAPHS"),				call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_VICTORY_INFO); end, art = "DC45_VictoryProgress.dds" };
 		{ text = Locale.Lookup("TXT_KEY_DEMOGRAPHICS"),						call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_DEMOGRAPHICS); end };
 		{ text = Locale.Lookup("TXT_KEY_POP_NOTIFICATION_LOG"),				call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_NOTIFICATION_LOG,Game.GetActivePlayer()); end };
 		{ text = Locale.Lookup("TXT_KEY_TRADE_ROUTE_OVERVIEW"),				call=function() Popup(ButtonPopupTypes.BUTTONPOPUP_TRADE_ROUTE_OVERVIEW); end };

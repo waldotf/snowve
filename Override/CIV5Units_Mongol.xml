@@ -145149,6 +145149,15 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_ARROW_LIMIT">
 			<Text>You already have {1_Num} arrows. Clear one (press {2_Key} on its start or end tile) to draw a new one.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_VP_TAB_VICTORY">
+			<Text>Victory Progress</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_VP_TAB_GRAPHS">
+			<Text>Team Graphs</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_VP_TAB_GRAPHS_TT">
+			<Text>[COLOR_POSITIVE_TEXT]Team Graphs[ENDCOLOR][NEWLINE]The replay graphs of you and your teammates up to this turn. Other teams are not shown.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_ARROW_TOO_LONG">
 			<Text>An arrow can be at most {1_Num} tiles long.</Text>
 		</Replace>
