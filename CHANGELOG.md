@@ -10,6 +10,10 @@
 
 - Defender's Fervor: +1 Gold now comes from Walls instead of every city following this religion. +1 Food and +1 Production per following city, +1 Happiness from Walls and +2 Production from Castles as before.
 
+### Units
+
+- Mounted ranged units (e.g. Chariot Archers, War Elephants, Granadine Cavalry, Tachanka) can no longer take Logistics, so they cannot move after attacking. The Keshik and the Camel Archer still can. Range and March stay.
+
 ### Civilizations
 
 - The Christian Empire – Communion: the texts name Catholicism instead of Christianity and show the religion icons the bonuses depend on.
