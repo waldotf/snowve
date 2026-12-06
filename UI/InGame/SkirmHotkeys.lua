@@ -802,8 +802,10 @@ function OnCategoryButtonClick( cat )
 end
 
 local function SetActionIcon( instance, category, row )
-	if row.IconTexture ~= nil then	-- Mod actions: the 32px icon at the top left of the texture
-		instance.HotkeyDescriptionIcon32:SetTexture( row.IconTexture );
+	-- rawget: GameInfo rows log "Cannot find key" for a missing column
+	local iconTexture = type( row ) == "table" and rawget( row, "IconTexture" ) or nil;
+	if iconTexture ~= nil then	-- Mod actions: the 32px icon at the top left of the texture
+		instance.HotkeyDescriptionIcon32:SetTexture( iconTexture );
 		instance.HotkeyDescriptionIcon32:SetTextureOffsetVal( 0, 0 );
 		instance.HotkeyDescriptionIcon:SetHide( true );
 		instance.HotkeyDescriptionIcon32:SetHide( false );

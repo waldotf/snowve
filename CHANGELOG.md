@@ -10,6 +10,12 @@
 
 - The Christian Empire – Communion: the texts name Catholicism instead of Christianity and show the religion icons the bonuses depend on.
 
+### Fixes
+
+- Fixed a crash when the game sent a notification to a player that cannot receive any (crash report from a B4.5 game).
+- Rashidun's Mosques without the belief and the Estate's Happiness from worked Horses, Sheep and Cattle now come from the game data, as intended; until now they only worked through workarounds. No change in game.
+- Hotkey manager: no longer writes hundreds of error lines to Lua.log at every game start.
+
 ## 8.5.3-B4.6
 
 ### New civilizations
