@@ -101509,7 +101509,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Fertile Rivers[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from river tiles.
+				[COLOR_POSITIVE_TEXT]Fertile Rivers[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from river tiles.[NEWLINE][ICON_MINUS] Land units +5% [ICON_STRENGTH] Combat Strength in friendly territory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL"> 
@@ -141279,7 +141279,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Fertile Rivers</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_FERTILE_RIVERS_HELP">
-			<Text>+15% [ICON_STRENGTH] Combat Strength when defending</Text>
+			<Text>+5% [ICON_STRENGTH] Combat Strength in friendly territory.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_PREFECTURE_DESC">
 			<Text>Prefecture</Text>

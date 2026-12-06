@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Social policies
+
+- Expansion – Fertile Rivers: land units +5% Combat Strength in friendly territory (own and allied, attacking and defending). +1 Food from river tiles as before.
+
 ### Civilizations
 
 - The Christian Empire – Communion: the texts name Catholicism instead of Christianity and show the religion icons the bonuses depend on.
