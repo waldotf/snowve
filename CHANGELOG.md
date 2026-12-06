@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Civilizations
+
+- The Christian Empire – Communion: the texts name Catholicism instead of Christianity and show the religion icons the bonuses depend on.
+
 ## 8.5.3-B4.6
 
 ### New civilizations
