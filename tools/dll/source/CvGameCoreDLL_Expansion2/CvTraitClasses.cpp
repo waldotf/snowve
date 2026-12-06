@@ -134,6 +134,9 @@ CvTraitEntry::CvTraitEntry() :
 #ifdef SKIRM_TRAIT_GOLDEN_AGE_CULTURE_MODIFIER
 	m_iGoldenAgeCultureModifier(0),
 #endif
+#ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
+	m_iProphetFaithCostModifier(0),
+#endif
 	m_iObsoleteTech(NO_TECH),
 	m_iPrereqTech(NO_TECH),
 	m_iExtraEmbarkMoves(0),
@@ -775,6 +778,13 @@ int CvTraitEntry::GetGoldenAgeGreatWriterRateModifier() const
 int CvTraitEntry::GetGoldenAgeCultureModifier() const
 {
 	return m_iGoldenAgeCultureModifier;
+}
+#endif
+#ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
+/// % change of the Faith needed for the next Great Prophet
+int CvTraitEntry::GetProphetFaithCostModifier() const
+{
+	return m_iProphetFaithCostModifier;
 }
 #endif
 
@@ -2022,6 +2032,9 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 #ifdef SKIRM_TRAIT_GOLDEN_AGE_CULTURE_MODIFIER
 	m_iGoldenAgeCultureModifier				= kResults.GetInt("GoldenAgeCultureModifier");
 #endif
+#ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
+	m_iProphetFaithCostModifier				= kResults.GetInt("ProphetFaithCostModifier");
+#endif
 	m_iExtraEmbarkMoves						= kResults.GetInt("ExtraEmbarkMoves");
 	m_iNaturalWonderFirstFinderGold         = kResults.GetInt("NaturalWonderFirstFinderGold");
 	// Skirm TraitReformation
@@ -3238,6 +3251,9 @@ void CvPlayerTraits::InitPlayerTraits()
 #ifdef SKIRM_TRAIT_GOLDEN_AGE_CULTURE_MODIFIER
 			m_iGoldenAgeCultureModifier += trait->GetGoldenAgeCultureModifier();
 #endif
+#ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
+			m_iProphetFaithCostModifier += trait->GetProphetFaithCostModifier();
+#endif
 			m_iExtraEmbarkMoves += trait->GetExtraEmbarkMoves();
 			m_iNaturalWonderFirstFinderGold += trait->GetNaturalWonderFirstFinderGold();
 			m_iNaturalWonderSubsequentFinderGold += trait->GetNaturalWonderSubsequentFinderGold();
@@ -4038,6 +4054,9 @@ void CvPlayerTraits::Reset()
 	m_iGoldenAgeGreatWriterRateModifier = 0;
 #ifdef SKIRM_TRAIT_GOLDEN_AGE_CULTURE_MODIFIER
 	m_iGoldenAgeCultureModifier = 0;
+#endif
+#ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
+	m_iProphetFaithCostModifier = 0;
 #endif
 	m_iExtraEmbarkMoves = 0;
 	m_iNaturalWonderFirstFinderGold = 0;
@@ -6998,6 +7017,9 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 #ifdef SKIRM_TRAIT_GOLDEN_AGE_CULTURE_MODIFIER
 	kStream >> m_iGoldenAgeCultureModifier;
 #endif
+#ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
+	kStream >> m_iProphetFaithCostModifier;
+#endif
 #ifdef SKIRM_ENGLAND
 	kStream >> m_iCivilianExtraMoves;
 #endif
@@ -7661,6 +7683,9 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 #endif
 #ifdef SKIRM_TRAIT_GOLDEN_AGE_CULTURE_MODIFIER
 	kStream << m_iGoldenAgeCultureModifier;
+#endif
+#ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
+	kStream << m_iProphetFaithCostModifier;
 #endif
 #ifdef SKIRM_ENGLAND
 	kStream << m_iCivilianExtraMoves;

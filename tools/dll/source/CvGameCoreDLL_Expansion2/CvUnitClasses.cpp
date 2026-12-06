@@ -44,6 +44,9 @@ CvUnitEntry::CvUnitEntry(void) :
 #ifdef SKIRM_UNIT_SPREADS_FOUNDER_RELIGION
 	m_bSpreadsFounderReligion(false),
 #endif
+#ifdef SKIRM_UNIT_KEEP_AFTER_LAST_SPREAD
+	m_bKeepAfterLastSpread(false),
+#endif
 	m_bFoundReligion(false),
 	m_bRequiresEnhancedReligion(false),
 	m_bProhibitsSpread(false),
@@ -241,6 +244,9 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	m_iReligiousStrength = kResults.GetInt("ReligiousStrength");
 #ifdef SKIRM_UNIT_SPREADS_FOUNDER_RELIGION
 	m_bSpreadsFounderReligion = kResults.GetBool("SpreadsFounderReligion");
+#endif
+#ifdef SKIRM_UNIT_KEEP_AFTER_LAST_SPREAD
+	m_bKeepAfterLastSpread = kResults.GetBool("KeepAfterLastSpread");
 #endif
 	m_bFoundReligion = kResults.GetBool("FoundReligion");
 	m_bRequiresEnhancedReligion = kResults.GetBool("RequiresEnhancedReligion");
@@ -706,6 +712,14 @@ int CvUnitEntry::GetReligiousStrength() const
 bool CvUnitEntry::IsSpreadsFounderReligion() const
 {
 	return m_bSpreadsFounderReligion;
+}
+#endif
+
+#ifdef SKIRM_UNIT_KEEP_AFTER_LAST_SPREAD
+/// Does this unit stay after using all its spread charges?
+bool CvUnitEntry::IsKeepAfterLastSpread() const
+{
+	return m_bKeepAfterLastSpread;
 }
 #endif
 

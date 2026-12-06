@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### New civilizations
+
+- **The Christian Empire** (Jesus, A) – When an enemy kills one of its units, 10% chance the unit returns in the original Capital with 10 HP and its promotions. Communion replaces the Temple. The Pope replaces the Great Prophet.
+
 ### Social policies
 
 - Art of War:

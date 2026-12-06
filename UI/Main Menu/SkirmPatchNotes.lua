@@ -41,7 +41,7 @@ g_MalrosChanges = {
  Sections = {
   { Header = "New civilizations", Entries = {
    "[COLOR_YELLOW]S tier:[ENDCOLOR] Atlantis, Bingus Empire, Minecraft.",
-   "[COLOR_YELLOW]A tier:[ENDCOLOR] Call of Duty, Pokemon, Sim City, Tikal.",
+   "[COLOR_YELLOW]A tier:[ENDCOLOR] Call of Duty, Christian Empire, Pokemon, Sim City, Tikal.",
    "[COLOR_YELLOW]B tier:[ENDCOLOR] Assassin's Creed, Olmec, Oregon, Paraguay, Qin, Triumvirate, Wallachia.",
    "[COLOR_YELLOW]C tier:[ENDCOLOR] Mali, R'lyeh. [COLOR_YELLOW]D tier:[ENDCOLOR] Buganda, Gondor, Mordor, Mughals, North Korea, Rohan, Skyrim, The Empire. [COLOR_YELLOW]F tier:[ENDCOLOR] Isengard, Ogre Kingdoms.",
    "[COLOR_YELLOW]The Empire[ENDCOLOR]: during a [ICON_GOLDEN_AGE] Golden Age, every building gives +1 [ICON_PEACE] Faith. Greatsword (Longswordsman, +10% [ICON_STRENGTH] Combat Strength when adjacent to a friendly military unit), Warrior Priest (Swordsman, bought with [ICON_PEACE] Faith only, no Iron, kills give [ICON_GOLDEN_AGE] Golden Age points), Steam Tank (Cavalry, Armored, 40 [ICON_STRENGTH] Combat Strength, requires Iron; adjacent enemy land units suffer -10% [ICON_STRENGTH] Combat Strength).",
@@ -53,6 +53,7 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]Mughals[ENDCOLOR]: Cities with a majority religion gain +5% [ICON_RESEARCH] Science, +10% [ICON_CULTURE] Culture and +10% [ICON_GOLD] Gold. Zafarbaksh (Cannon, 16 [ICON_STRENGTH] Combat Strength, 3 [ICON_MOVES] Movement), Mansabdari Estate (Caravansary, Currency, +1 [ICON_CULTURE] Culture).",
    "[COLOR_YELLOW]Mali[ENDCOLOR]: The Palace provides +3 [ICON_GOLD] Gold and +2 local [ICON_HAPPINESS_1] Happiness. Skirmisher (Composite Bowman, 8 [ICON_STRENGTH] Combat Strength, can move after attacking), Grand Treasury of Mali (Bank, 180 [ICON_PRODUCTION] Production, +2 [ICON_PEACE] Faith, units bought here with [ICON_GOLD] Gold gain +10 XP).",
    "[COLOR_YELLOW]Buganda[ENDCOLOR]: Embarked units gain +1 [ICON_MOVES] Movement. Abambowa (Musketman, Amphibious, +100% embarked defense, heals up to 40 HP when pillaging improvements outside friendly team territory), Kabaka's Lake (Civil Service, +2 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold on flat land by the coast, a river or fresh water).",
+   "[COLOR_YELLOW]The Christian Empire[ENDCOLOR]: when an enemy kills one of its units, 10% chance the unit returns in the original [ICON_CAPITAL] Capital with 10 HP and its promotions. Communion (Temple, +1 [ICON_GOLD] Gold maintenance; by the icon of the city's majority religion +3 [ICON_FOOD] Food for Christianity, +2 [ICON_PRODUCTION] Production for Protestantism, +4 [ICON_GOLD] Gold for Judaism, +2 [ICON_RESEARCH] Science for Islam), The Pope (Great Prophet, costs 10% more [ICON_PEACE] Faith, +1 [ICON_HAPPINESS_1] Happiness each time one is born, spreads religion once and is not consumed).",
    "Abilities and uniques: see the Civilopedia."
   } },
   { Header = "Civilizations", Entries = {
