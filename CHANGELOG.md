@@ -17,12 +17,17 @@
 ### Interface
 
 - Auto-promotions are now **Training Plans**. A plan applies to all cities, including new, captured and annexed ones; a city can still have its own. Promotions show with icons, grouped by line; entries can be moved up and down or removed one by one, and changes save on their own. The panel shows how much XP a unit from the city starts with and which entries it takes. Plans set earlier show again after loading a game. Open it from the city screen (button next to the city name), the Military Overview or with Shift+T.
+- **New main menu backgrounds:** five oil paintings made for this mod: Rowboat crossing an icy river with the rocket scientists, two teams of leaders drafting civilizations at a congress table, the Christian Empire's Jesus and Pope above a kneeling crowd, rulers of all ages gambling for abilities at a Las Vegas table, and a steam tank leading a battle line towards a city with a half-built wonder. The starry sky stays; all other old backgrounds are gone.
 
 ### Fixes
 
 - Fixed a crash when the game sent a notification to a player that cannot receive any (crash report from a B4.5 game).
 - Rashidun's Mosques without the belief and the Estate's Happiness from worked Horses, Sheep and Cattle now come from the game data, as intended; until now they only worked through workarounds. No change in game.
 - Hotkey manager: no longer writes hundreds of error lines to Lua.log at every game start.
+
+### Technical notes
+
+- Main menu backgrounds: the painted sources are in `tools/menu-bg/src/`; `python tools/menu-bg/build_backgrounds.py` scales each to cover 1920×1200, crops it (centered, the Christian Empire picture from the top so the figures stay clear of the logo) and writes uncompressed BGRA DDS files to `UI/Main Menu/`. Add new ones there and to `tValidBGs` in `UI/Main Menu/FrontEnd.lua`.
 
 ## 8.5.3-B4.6
 
