@@ -8,6 +8,22 @@
 
 ### Social policies
 
+- Art of War:
+  - Epic Training: newly trained units get +5 XP for every Great Work in their city (was +8).
+  - Rallying Cry: Great Works provide +2 Production, +2 Food and +2 Gold (was +2 Culture instead of Food).
+- Expansion:
+  - Fortified Cities: cities +20% Combat Strength (was +33%).
+  - Fertile Rivers: no more +15% Combat Strength for land units when defending. +1 Food from river tiles as before.
+- Exchange: the opener no longer gives +1 Production in the Capital. +1 Culture in the Capital as before.
+- Art of War – War Heroes: the free Gallery gives newly trained units +3% Combat Strength per level (was +2%).
+- Feudalism:
+  - Three-Field System: +15 Culture whenever a city gains a Population (was +10).
+  - Divine Right: also +4 Faith in every city with a majority religion.
+
+## 8.5.3-B4.5
+
+### Social policies
+
 - Liberty – Meritocracy: also -5% Unhappiness from Citizens in non-occupied cities (as in Snowve).
 - Expansion:
   - Craft Guilds: +1 Culture and +1 Happiness in every city, and each city raises the Culture cost of policies 20% less (stacks with Representation). Was +1 Happiness and +1 Culture from Workshops, Windmills and Factories.
@@ -17,15 +33,20 @@
   - Colonialism: unchanged. Newly founded cities still get the free Worker and the Governor's Mansion.
 - Piety:
   - Religious Tolerance: also +1 Production and +1 Faith from Temples. No more +25 Faith when a city completes a Settler.
+- Tradition – Oligarchy: +1 Happiness, +1 Gold and +1 Culture for every 7 Citizens in a city (was 8).
 
 ### Wonders
 
 - Forbidden Palace: unlocked with Civil Service (was Chemistry), costs 300 Production (was 400). +2 Production from Workshops and +50% Production towards Workshops and Aqueducts in all cities (was +1 Production from Workshops, Windmills and Factories and +50% Production towards them).
+- Althing, Tintagel Castle, Nine Garrisons, Via Appia and Huey Teocalli have their own 3D models in the city instead of the models of Petra, the Porcelain Tower and the Hanging Gardens, each with its own half-built state. Original low-poly models made for this mod (sources and build scripts in `tools/wonder-models/`), converted with Nexus Buddy 2 using the Mausoleum of Halicarnassus as the template, so each stands on a soft ground decal like Firaxis' own wonders.
+- Technical: the game ignores wonder art defines registered in this package (the first attempt in November made the city disappear), so the art types are added to a copy of BNW's `Civ5ArtDefines_Expansion2_Wonders.xml` in `Mods/Skirmish Mod/Building Art/Wonders/`, which replaces the original. BNW's own wonders are unchanged.
+- Unchanged: these wonders still show the completion image of Petra, the Porcelain Tower and the Hanging Gardens, and the Great Firewall still uses the Terracotta Army's model.
 
 ### Buildings
 
 - Windmill: +20% Production towards buildings (was +10%). Also the Feline Empire's Catnip.
 - Washington's Starbucks: Coffee Rush lasts 5 turns (was 7).
+- Forge: +1 Iron. Also Nubia's Blast Furnace and Qin's Cast Iron Forge.
 
 ### Religion
 
@@ -44,6 +65,17 @@
 - Jesuit Education: Libraries, Universities, Observatories, Public Schools and Research Labs also give +1 Science.
 - Liturgical Drama: +1 Production, +2 Science, +1 Gold and +1 Happiness from Amphitheaters, +3 Science and +2 Gold from Opera Houses (was +1 Production, +2 Science and +2 Gold from Amphitheaters, +1 Happiness, +3 Science and +1 Gold from Opera Houses).
 - Defender's Fervor: +2 Production from Castles again.
+- Choral Music: +3 Faith and +3 Culture from Temples (was +4 each), +1 Happiness as before.
+- Kotel: +3 Happiness in each Capital following this religion, so teammates get it too (was +6 Happiness for the founder only).
+
+### Civilizations
+
+- **Sim City** – Simming to Space: +1 Science per building in the city, wonders no longer count (was per building and wonder).
+- **Moors** – Granadine Cavalry: needs 1 Horse, like the Lancer.
+- **Moldova** – Castel: unlocked with Machinery (was Chivalry).
+- **Hittites** – Lion's Gate: costs 60 Production (was 75).
+- **Wallachia** – House of Dracul: also, killing an enemy unit in or next to team territory gives Culture equal to its Combat Strength. Fortified Church: +1 Faith.
+- Lobby tier list: Colombia B → A.
 
 ### Interface
 

@@ -5467,7 +5467,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_FORGE_HELP"> 
 			<Text>
-				+15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Land Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_IRON] Iron worked by this City produces +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]City must have a mined source of Iron nearby.
+				+1 [ICON_RES_IRON] Iron resource.[NEWLINE][NEWLINE]+15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Land Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_IRON] Iron worked by this City produces +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]City must have a mined source of Iron nearby.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_FORGE_STRATEGY"> 
@@ -5497,7 +5497,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GALLERY_STRATEGY"> 
 			<Text>
-				Every city receives a Gallery when you adopt War Heroes. It provides +1 [ICON_HAPPINESS_1] Happiness, an Artist Specialist slot and a Great Work of Art slot. Units trained in the city get +2% [ICON_STRENGTH] Combat Strength per level.
+				Every city receives a Gallery when you adopt War Heroes. It provides +1 [ICON_HAPPINESS_1] Happiness, an Artist Specialist slot and a Great Work of Art slot. Units trained in the city get +3% [ICON_STRENGTH] Combat Strength per level.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GARDEN"> 
@@ -100475,7 +100475,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [ICON_PRODUCTION] Production in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Civilian units move 25% faster along roads.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards a Granary in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Via Appia, as well as [COLOR_POSITIVE_TEXT]Waystations[ENDCOLOR] at Guilds.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +25% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [ICON_CULTURE] Culture, and [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Trade Routes.
+				[COLOR_POSITIVE_TEXT]Exchange[ENDCOLOR] enhances Trade Routes.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Opener:[ENDCOLOR][NEWLINE][ICON_MINUS] +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Civilian units move 25% faster along roads.[NEWLINE][ICON_MINUS] +100% [ICON_PRODUCTION] Production towards a Granary in the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] Unlocks building the Via Appia, as well as [COLOR_POSITIVE_TEXT]Waystations[ENDCOLOR] at Guilds.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Finisher:[ENDCOLOR][NEWLINE][ICON_MINUS] +2 [ICON_INTERNATIONAL_TRADE] Trade Route slots.[NEWLINE][ICON_MINUS] +25% [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [ICON_CULTURE] Culture, and [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Trade Routes.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BRANCH_PIETY"> 
@@ -101328,7 +101328,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Fortified Cities[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production in all cities.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from defensive buildings.[NEWLINE][ICON_MINUS] Cities +33% [ICON_STRENGTH] Combat Strength.
+				[COLOR_POSITIVE_TEXT]Fortified Cities[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food and +2 [ICON_PRODUCTION] Production in all cities.[NEWLINE][ICON_MINUS] +1 [ICON_PRODUCTION] Production from defensive buildings.[NEWLINE][ICON_MINUS] Cities +20% [ICON_STRENGTH] Combat Strength.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE_TEXT"> 
@@ -101509,7 +101509,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Fertile Rivers[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from river tiles.[NEWLINE][ICON_MINUS] Land units +15% [ICON_STRENGTH] Combat Strength when defending.
+				[COLOR_POSITIVE_TEXT]Fertile Rivers[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from river tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL"> 
@@ -101564,7 +101564,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from [ICON_CITIZEN] Specialists.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_GOLD] Gold, and +1 [ICON_CULTURE] Culture for every 8 [ICON_CITIZEN] Citizens in a City.
+				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from [ICON_CITIZEN] Specialists.[NEWLINE][ICON_MINUS] +1 [ICON_HAPPINESS_1] Happiness, +1 [ICON_GOLD] Gold, and +1 [ICON_CULTURE] Culture for every 7 [ICON_CITIZEN] Citizens in a City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_TEXT"> 
@@ -111634,7 +111634,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_SOCIALPOLICY_PATRONAGE_HEADING3_BODY"> 
 			<Text>
-				+2 [ICON_CULTURE] and +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in the [ICON_CAPITAL] Capital. Exchange becomes available upon entering the Classical Era.
+				+1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] in the [ICON_CAPITAL] Capital. Exchange becomes available upon entering the Classical Era.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SOCIALPOLICY_PATRONAGE_HEADING3_TITLE"> 
@@ -129789,7 +129789,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ">
 			<Text>
-				+4 [ICON_PEACE] Faith, +4 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED]Only 1 Temple Follower belief is allowed per religion.[ENDCOLOR]
+				+3 [ICON_PEACE] Faith, +3 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], and +1 [ICON_HAPPINESS_1] Happiness from Temples. [COLOR_RED]Only 1 Temple Follower belief is allowed per religion.[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHORAL_MUSIQ_SHORT">
@@ -130255,7 +130255,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KOTEL">
 			<Text>
-				+6 [ICON_HAPPINESS_1] Happiness.
+				+3 [ICON_HAPPINESS_1] Happiness from the Palace.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_KOTEL_SHORT">
@@ -141100,14 +141100,14 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_DIVINE_RIGHT_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Divine Right[ENDCOLOR][NEWLINE][ICON_MINUS]+2 [ICON_HAPPINESS_1] Happiness from cities with a majority religion.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Divine Right[ENDCOLOR][NEWLINE][ICON_MINUS]+2 [ICON_HAPPINESS_1] Happiness and +4 [ICON_PEACE] Faith from cities with a majority religion.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_DIVINE_RIGHT">
 			<Text>Divine Right</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_THREE_FIELD_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Three-Field System[ENDCOLOR][NEWLINE][ICON_MINUS]+1 [ICON_FOOD] Food from Farms and +10 [ICON_CULTURE] Culture whenever a city gains a [ICON_CITIZEN] Population.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Three-Field System[ENDCOLOR][NEWLINE][ICON_MINUS]+1 [ICON_FOOD] Food from Farms and +15 [ICON_CULTURE] Culture whenever a city gains a [ICON_CITIZEN] Population.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_THREE_FIELD">
 			<Text>Three-Field System</Text>
@@ -141185,21 +141185,21 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS] Newly trained units get +8 XP for every [ICON_GREAT_WORK] Great Work in their city.[NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR] in all cities, which grants +50% extra flanking to newly trained units, as well as a Writer Specialist and Great Work of Writing slot.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Epic Training[ENDCOLOR][NEWLINE][ICON_MINUS] Newly trained units get +5 XP for every [ICON_GREAT_WORK] Great Work in their city.[NEWLINE][ICON_MINUS] Provides a free [COLOR_POSITIVE_TEXT]Scriptorium[ENDCOLOR] in all cities, which grants +50% extra flanking to newly trained units, as well as a Writer Specialist and Great Work of Writing slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_EPIC_TRAINING">
 			<Text>Epic Training</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_RALLYING_CRY_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Rallying Cry[ENDCOLOR][NEWLINE][ICON_MINUS]a [ICON_GREAT_WRITER] Great Writer spawns near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] [ICON_GREAT_WORK] Great Works provide +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, and +2 [ICON_CULTURE] Culture.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Conservatory[ENDCOLOR] in all cities, which grant +10% attack bonus to newly trained units as well as a Musician Specialist and Great Work of Music slot.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Rallying Cry[ENDCOLOR][NEWLINE][ICON_MINUS] A [ICON_GREAT_WRITER] Great Writer spawns near the [ICON_CAPITAL] Capital.[NEWLINE][ICON_MINUS] [ICON_GREAT_WORK] Great Works provide +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food, and +2 [ICON_GOLD] Gold.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Conservatory[ENDCOLOR] in all cities, which grant +10% attack bonus to newly trained units as well as a Musician Specialist and Great Work of Music slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_RALLYING_CRY">
 			<Text>Rallying Cry</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_WAR_HEROES_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]War Heroes[ENDCOLOR][NEWLINE][ICON_MINUS][ICON_GOLDEN_AGE] Golden Ages last 50% longer.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Gallery[ENDCOLOR] in all cities, which grants +2% [ICON_STRENGTH] Combat Strength per level to all newly trained units as well as an Artist Specialist and Great Work of Art slot.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]War Heroes[ENDCOLOR][NEWLINE][ICON_MINUS][ICON_GOLDEN_AGE] Golden Ages last 50% longer.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Gallery[ENDCOLOR] in all cities, which grants +3% [ICON_STRENGTH] Combat Strength per level to all newly trained units as well as an Artist Specialist and Great Work of Art slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_WAR_HEROES">
 			<Text>War Heroes</Text>
@@ -141725,7 +141725,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>War Heroes</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_WAR_HEROES_HELP">
-			<Text>+2% [ICON_STRENGTH] Combat Strength per level.</Text>
+			<Text>+3% [ICON_STRENGTH] Combat Strength per level.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_EPIC_TRAINING">
 			<Text>Epic Training</Text>
@@ -143682,7 +143682,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Cast Iron Forge</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE_HELP">
-			<Text>Unique Qin Forge replacement. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Land Units and +20% when building Melee Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_IRON] Iron worked by this City produces +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]Melee Units created in the city start with the Mass Produced promotion.</Text>
+			<Text>Unique Qin Forge replacement. +1 [ICON_RES_IRON] Iron resource. +15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Land Units and +20% when building Melee Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_IRON] Iron worked by this City produces +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]Melee Units created in the city start with the Mass Produced promotion.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_QIN_CAST_IRON_FORGE_STRATEGY">
 			<Text>In addition to the regular abilities of the Forge which it replaces, the Cast Iron Forge provides +20% [ICON_PRODUCTION] Production when building Melee Units. It is available with Engineering instead of Metal Casting and needs no source of [ICON_RES_IRON] Iron nearby. Melee Units created within the city start with the Mass Produced promotion: -10% [ICON_STRENGTH] Combat Strength. Only the Qin may build it.</Text>
@@ -145409,7 +145409,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 
 	  <Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"><Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B4.4[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B4.5[ENDCOLOR]
 			</Text></Replace>
   <Replace Tag="TXT_KEY_1066_SCENARIO_CIV_ENGLAND_TEXT_1"><Text>
 				With the death of Edward the Confessor in 1065, the English throne was quickly awarded to Harold Godwinson by the council of English noblemen known as the “Witenagemot”. Not long after, invasions by the Norwegian King Harald Hardrada and more importantly William, Duke of Normandy, would change the political landscape of England forever. Successfully defeating Harald at the Battle of Stamford Bridge in September of 1066, Godwinson would have to quickly regroup and head south to face William only a few short weeks later. However, the Norman armies led by William would prove too much for Godwinson. They would crush Harold's forces at the Battle of Hastings in 1066, leaving Harold dead and England open for the taking.
@@ -146763,7 +146763,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_CIV_WALLACHIA_ADJECTIVE"><Text>Wallachian</Text></Replace>
   <Replace Tag="TXT_KEY_LEADER_VLAD"><Text>Vlad III Tepes</Text></Replace>
   <Replace Tag="TXT_KEY_TRAIT_WALLACHIA_SHORT"><Text>House of Dracul</Text></Replace>
-  <Replace Tag="TXT_KEY_TRAIT_WALLACHIA"><Text>Markets, Workshops and Universities each provide +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold and reduce population Unhappiness in their own city by 10% (30% with all three). Unique replacements count.</Text></Replace>
+  <Replace Tag="TXT_KEY_TRAIT_WALLACHIA"><Text>Markets, Workshops and Universities each provide +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold and reduce population Unhappiness in their own city by 10% (30% with all three). Unique replacements count. Killing an enemy unit in or next to team territory gives [ICON_CULTURE] Culture equal to its [ICON_STRENGTH] Combat Strength.</Text></Replace>
   <Replace Tag="TXT_KEY_UNIT_WALLACHIA_VITEAZ"><Text>Viteaz</Text></Replace>
   <Replace Tag="TXT_KEY_UNIT_HELP_WALLACHIA_VITEAZ"><Text>Wallachian Knight replacement. Ignores enemy Zones of Control and heals 15 additional HP when pillaging a non-route improvement (35 HP instead of the normal 20, up to missing HP). Keeps both abilities on upgrade.</Text></Replace>
   <Replace Tag="TXT_KEY_UNIT_WALLACHIA_VITEAZ_STRATEGY"><Text>The Viteaz replaces the Knight. It ignores enemy Zones of Control and heals 15 additional HP when pillaging a non-route improvement. Both abilities are kept on upgrade. Like the Knight, it can move after attacking, receives no defensive terrain bonuses and has a penalty when attacking Cities.</Text></Replace>
@@ -146774,10 +146774,10 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_BUILDING_WALLACHIA_FORTIFIED_CHURCH_STRATEGY"><Text>This legacy Temple replacement is disabled. Wallachia uses the normal Temple without free Walls; Workers construct the Fortified Church tile improvement.</Text></Replace>
   <Replace Tag="TXT_KEY_BUILDING_WALLACHIA_FORTIFIED_CHURCH_TEXT"><Text>A fortified church is a church built to play a defensive role in times of war, with military features such as thick walls, battlements and embrasures. Some, like the Cathedral of Avila, were made part of the town wall; monastic communities such as Lerins Abbey are often surrounded by a wall of their own. South-eastern Transylvania has one of the highest numbers of fortified churches still standing, built from the thirteenth to the sixteenth centuries, and in Wallachia Vlad III founded the fortified monastery of Comana in 1461.</Text></Replace>
   <Replace Tag="TXT_KEY_IMPROVEMENT_WALLACHIA_IMPALED_FOREST"><Text>Fortified Church</Text></Replace>
-  <Replace Tag="TXT_KEY_CIV5_IMPROVEMENT_WALLACHIA_IMPALED_FOREST_HELP"><Text>Unique Wallachian tile improvement. Enemy units at war with its owner have -10% Combat Strength while directly adjacent to an unpillaged Fortified Church; multiple churches do not stack. +1 [ICON_PRODUCTION] Production; +1 [ICON_GOLD] Gold with Guilds, +1 [ICON_CULTURE] Culture with Chivalry, +1 additional [ICON_PRODUCTION] Production with Chemistry. Built in team territory, on flat land or Hills, including resources (connects them without adding other improvements' yields). No two may be adjacent. Construction removes Forest, Jungle and Marsh. Pillaging disables its effects until repaired.</Text></Replace>
+  <Replace Tag="TXT_KEY_CIV5_IMPROVEMENT_WALLACHIA_IMPALED_FOREST_HELP"><Text>Unique Wallachian tile improvement. Enemy units at war with its owner have -10% Combat Strength while directly adjacent to an unpillaged Fortified Church; multiple churches do not stack. +1 [ICON_PRODUCTION] Production and +1 [ICON_PEACE] Faith; +1 [ICON_GOLD] Gold with Guilds, +1 [ICON_CULTURE] Culture with Chivalry, +1 additional [ICON_PRODUCTION] Production with Chemistry. Built in team territory, on flat land or Hills, including resources (connects them without adding other improvements' yields). No two may be adjacent. Construction removes Forest, Jungle and Marsh. Pillaging disables its effects until repaired.</Text></Replace>
   <Replace Tag="TXT_KEY_CIV5_IMPROVEMENT_WALLACHIA_IMPALED_FOREST_TEXT"><Text>Fortified churches served as places of worship and refuges during conflict. Defensive walls, towers and protected enclosures helped communities shelter from raiders. This unique Wallachian tile improvement represents such a defended religious site.</Text></Replace>
   <Replace Tag="TXT_KEY_BUILD_WALLACHIA_IMPALED_FOREST"><Text>Construct a [LINK=IMPROVEMENT_WALLACHIA_IMPALED_FOREST]Fortified Church[\LINK]</Text></Replace>
-  <Replace Tag="TXT_KEY_BUILD_WALLACHIA_IMPALED_FOREST_HELP"><Text>Constructs a Fortified Church in team territory. Directly adjacent enemy units have -10% Combat Strength while it is unpillaged. Connects resources; no two churches may be adjacent. Removes Forest, Jungle and Marsh. +1 Production; +1 Gold with Guilds, +1 Culture with Chivalry and +1 additional Production with Chemistry.</Text></Replace>
+  <Replace Tag="TXT_KEY_BUILD_WALLACHIA_IMPALED_FOREST_HELP"><Text>Constructs a Fortified Church in team territory. Directly adjacent enemy units have -10% Combat Strength while it is unpillaged. Connects resources; no two churches may be adjacent. Removes Forest, Jungle and Marsh. +1 Production and +1 Faith; +1 Gold with Guilds, +1 Culture with Chivalry and +1 additional Production with Chemistry.</Text></Replace>
   <Replace Tag="TXT_KEY_CIV5_DAWN_WALLACHIA_TEXT"><Text>Fearsome Vlad Tepes, son of the Dragon, your enemies await their judgement. Rebelling against the Ottoman Sultan, Mehmed II, you led Wallachia through her darkest times. Using wicked and ruthless punishment, you subdued the forces that conspired against you, striking horror into your enemies and securing your realm. And though your cruelty precedes you, your name stands as a symbol of the fierce will of the Romanian nation.[NEWLINE][NEWLINE]Great prince, the enemies of Wallachia once more surround you and threaten your claim to the throne. Can you lead your armies into battle and devastate your foes? Can you inspire terror and dread in those who would oppose you? Can you build a civilization that will stand the test of time?</Text></Replace>
   <Replace Tag="TXT_KEY_CIV5_WALLACHIA_HEADING_1"><Text>History</Text></Replace>
   <Replace Tag="TXT_KEY_CIV5_WALLACHIA_TEXT_1"><Text>Wallachia is a historical and geographical region of Romania, north of the Danube and south of the Southern Carpathians. It is traditionally divided into Muntenia (Greater Wallachia) and Oltenia (Lesser Wallachia); Wallachia as a whole is sometimes called Muntenia after the larger of the two.[NEWLINE][NEWLINE]Wallachia was founded as a principality in the early 14th century by Basarab I, after a rebellion against Charles I of Hungary, although the first mention of the land west of the river Olt dates to a charter given to the voivode Seneslau in 1246 by Bela IV of Hungary. In 1417 Wallachia accepted the suzerainty of the Ottoman Empire, which lasted until the 19th century, with brief periods of Russian occupation between 1768 and 1854. In 1859 Wallachia united with Moldavia to form the United Principalities, which took the name Romania in 1866 and became the Kingdom of Romania in 1881. In 1918-1920, after the dissolution of Austria-Hungary, Transylvania, Banat, Crisana, Maramures and Bukovina joined the Kingdom of Romania, forming the modern Romanian state.</Text></Replace>
@@ -146958,7 +146958,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_CIV_SIMCITY_ADJECTIVE"><Text>Sim</Text></Replace>
   <Replace Tag="TXT_KEY_LEADER_SIMCITY_CIRRIA"><Text>Rowboat</Text></Replace>
   <Replace Tag="TXT_KEY_TRAIT_SIMCITY_SHORT"><Text>Simming to Space</Text></Replace>
-  <Replace Tag="TXT_KEY_TRAIT_SIMCITY"><Text>While not at war with any civilization or city-state, +100% [ICON_FOOD] Food and +100% [ICON_PRODUCTION] Production in all cities. +1 [ICON_RESEARCH] Science in each city for every building and wonder in it.</Text></Replace>
+  <Replace Tag="TXT_KEY_TRAIT_SIMCITY"><Text>While not at war with any civilization or city-state, +100% [ICON_FOOD] Food and +100% [ICON_PRODUCTION] Production in all cities. +1 [ICON_RESEARCH] Science in each city for every building in it.</Text></Replace>
   <Replace Tag="TXT_KEY_PRODMOD_SIMCITY_PEACE"><Text>[NEWLINE][ICON_BULLET]Simming to Space (peace): {1_Num}%</Text></Replace>
   <Replace Tag="TXT_KEY_PRODMOD_SIMCITY_ROCKET"><Text>[NEWLINE][ICON_BULLET]Rocket Scientists: {1_Num}%</Text></Replace>
   <Replace Tag="TXT_KEY_UNIT_SIMCITY_CITY_FOUNDER"><Text>City Founder</Text></Replace>

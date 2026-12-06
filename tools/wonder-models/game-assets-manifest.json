@@ -1,0 +1,87 @@
+[
+  {
+    "building": "BUILDING_NINE_GARRISONS",
+    "art_define": "SKIRM_WONDER_NINE_GARRISONS",
+    "file": "Skirm_nine_garrisons.gr2",
+    "sha256": "f943348863320ef7c5a7044d2bf505036bae3f3b43d62b343d2e863efa68a4b0",
+    "template": "Mausoleum of Halicarnassus (DLC_06)",
+    "states": {
+      "UnderConstruction": "HB_Halicarnassus",
+      "Constructed": "Halicarnassus",
+      "Ground": "Ground",
+      "UnderConstructionGround": "HB_Ground",
+      "TreeCut": "Tree_Cutter"
+    },
+    "source_to_gr2_scale": 7.68,
+    "art_scale": 0.25,
+    "in_game_visual_test": "pending"
+  },
+  {
+    "building": "BUILDING_ALTHING",
+    "art_define": "SKIRM_WONDER_ALTHING",
+    "file": "Skirm_althing.gr2",
+    "sha256": "e03f0d505ed8580b0a542fe9597627905271c2a603547303c32cb20b65becbe7",
+    "template": "Mausoleum of Halicarnassus (DLC_06)",
+    "states": {
+      "UnderConstruction": "HB_Halicarnassus",
+      "Constructed": "Halicarnassus",
+      "Ground": "Ground",
+      "UnderConstructionGround": "HB_Ground",
+      "TreeCut": "Tree_Cutter"
+    },
+    "source_to_gr2_scale": 7.68,
+    "art_scale": 0.25,
+    "in_game_visual_test": "pending"
+  },
+  {
+    "building": "BUILDING_LAKE_WONDER",
+    "art_define": "SKIRM_WONDER_HUEY_TEOCALLI",
+    "file": "Skirm_huey_teocalli.gr2",
+    "sha256": "b85fa07335103c2609e9d4baa233e4e1095b38bf6fd2e815163f56a8fa2e670f",
+    "template": "Mausoleum of Halicarnassus (DLC_06)",
+    "states": {
+      "UnderConstruction": "HB_Halicarnassus",
+      "Constructed": "Halicarnassus",
+      "Ground": "Ground",
+      "UnderConstructionGround": "HB_Ground",
+      "TreeCut": "Tree_Cutter"
+    },
+    "source_to_gr2_scale": 7.68,
+    "art_scale": 0.25,
+    "in_game_visual_test": "pending"
+  },
+  {
+    "building": "BUILDING_TINTAGEL",
+    "art_define": "SKIRM_WONDER_TINTAGEL_CASTLE",
+    "file": "Skirm_tintagel_castle.gr2",
+    "sha256": "f568918404aa6335ec5cf7f56d6b8f21119c857540f9c6e919ad22f73721fe02",
+    "template": "Mausoleum of Halicarnassus (DLC_06)",
+    "states": {
+      "UnderConstruction": "HB_Halicarnassus",
+      "Constructed": "Halicarnassus",
+      "Ground": "Ground",
+      "UnderConstructionGround": "HB_Ground",
+      "TreeCut": "Tree_Cutter"
+    },
+    "source_to_gr2_scale": 7.68,
+    "art_scale": 0.25,
+    "in_game_visual_test": "pending"
+  },
+  {
+    "building": "BUILDING_APPIAN",
+    "art_define": "SKIRM_WONDER_VIA_APPIA",
+    "file": "Skirm_via_appia.gr2",
+    "sha256": "5dc14ae08b6a8c64c6538190edd544daa06566f11bc922e4cab10169631649a0",
+    "template": "Mausoleum of Halicarnassus (DLC_06)",
+    "states": {
+      "UnderConstruction": "HB_Halicarnassus",
+      "Constructed": "Halicarnassus",
+      "Ground": "Ground",
+      "UnderConstructionGround": "HB_Ground",
+      "TreeCut": "Tree_Cutter"
+    },
+    "source_to_gr2_scale": 7.68,
+    "art_scale": 0.25,
+    "in_game_visual_test": "pending"
+  }
+]

@@ -24680,6 +24680,11 @@
 		<Delete />
 
 		<Row>
+			<BeliefType>BELIEF_KOTELMA</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+			<Happiness>3</Happiness>
+		</Row>
+		<Row>
 			<BeliefType>BELIEF_VISION_QUESTS</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_SHRINE</BuildingClassType>
 			<Happiness>1</Happiness>
@@ -24993,13 +24998,13 @@
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_CHORAL_MUSIQ</BeliefType>
 			<BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>4</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<BeliefType>BELIEF_PEACE_GARDEN</BeliefType>
@@ -30088,7 +30093,7 @@
 			<CityStateFriendshipModifier>0</CityStateFriendshipModifier>
 			<LandBarbarianConversionPercent>0</LandBarbarianConversionPercent>
 			<WonderProductionModifier>0</WonderProductionModifier>
-			<PlayerHappiness>6</PlayerHappiness>
+			<PlayerHappiness>0</PlayerHappiness>
 			<PlayerCultureModifier>0</PlayerCultureModifier>
 			<GoldPerFollowingCity>0</GoldPerFollowingCity>
 			<GoldPerXFollowers>0</GoldPerXFollowers>
@@ -39625,6 +39630,26 @@
 			<Quantity>1</Quantity>
 		</Row>
 		<Row>
+			<BuildingType>BUILDING_FORGE</BuildingType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<Quantity>1</Quantity>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_GERMANY_FORGE</BuildingType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<Quantity>1</Quantity>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BLAST_FURNACE</BuildingType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<Quantity>1</Quantity>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_QIN_CAST_IRON_FORGE</BuildingType>
+			<ResourceType>RESOURCE_IRON</ResourceType>
+			<Quantity>1</Quantity>
+		</Row>
+		<Row>
 			<BuildingType>BUILDING_TINTAGEL</BuildingType>
 			<ResourceType>RESOURCE_EXCALIBUR</ResourceType>
 			<Quantity>1</Quantity>
@@ -48884,8 +48909,8 @@
 			<Strategy>TXT_KEY_BUILDING_WALLS_STRATEGY</Strategy> 
 			<Help>TXT_KEY_BUILDING_WALLS_STRATEGY</Help> 
 			<NeverCapture>true</NeverCapture> 
-			<Cost>75</Cost> 
-			<TraitFaithCost>150</TraitFaithCost> 
+			<Cost>60</Cost> 
+			<TraitFaithCost>120</TraitFaithCost> 
 			<HurryCostModifier>25</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<Defense>500</Defense> 
@@ -49635,7 +49660,7 @@
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_ALTHING</BuildingClass> 
-			<ArtDefineTag>PETRA</ArtDefineTag> 
+			<ArtDefineTag>SKIRM_WONDER_ALTHING</ArtDefineTag>
 			<NearbyTerrainRequired>TERRAIN_TUNDRA</NearbyTerrainRequired> 
 			<MaxStartEra>ERA_MEDIEVAL</MaxStartEra> 
 			<PrereqTech>TECH_METAL_CASTING</PrereqTech> 
@@ -51362,7 +51387,7 @@
 			<PrereqTech>TECH_CIVIL_SERVICE</PrereqTech> 
 			<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 			<GreatPeopleRateChange>1</GreatPeopleRateChange> 
-			<ArtDefineTag>THE HANGING GARDENS</ArtDefineTag>
+			<ArtDefineTag>SKIRM_WONDER_HUEY_TEOCALLI</ArtDefineTag>
 			<DisplayPosition>2</DisplayPosition> 
 			<PortraitIndex>0</PortraitIndex> 
 			<WonderSplashImage>WonderConceptHangingGardens.dds</WonderSplashImage> 
@@ -51395,7 +51420,7 @@
 			<ExtraCityHitPoints>25</ExtraCityHitPoints> 
 			<BuildingClass>BUILDINGCLASS_CASTLE</BuildingClass> 
 			<ArtDefineTag>CASTLE</ArtDefineTag> 
-			<PrereqTech>TECH_CHIVALRY</PrereqTech> 
+			<PrereqTech>TECH_MACHINERY</PrereqTech> 
 			<DisplayPosition>1</DisplayPosition> 
 			<PortraitIndex>3</PortraitIndex> 
 			<IconAtlas>MOLDOVA_ATLAS</IconAtlas> 
@@ -51435,7 +51460,7 @@
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_TINTAGEL</BuildingClass> 
-			<ArtDefineTag>PORCELAIN TOWER</ArtDefineTag> 
+			<ArtDefineTag>SKIRM_WONDER_TINTAGEL_CASTLE</ArtDefineTag>
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra> 
 			<PrereqTech>TECH_METALLURGY</PrereqTech> 
 			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType> 
@@ -51458,7 +51483,7 @@
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_NINE_GARRISONS</BuildingClass> 
-			<ArtDefineTag>PORCELAIN TOWER</ArtDefineTag> 
+			<ArtDefineTag>SKIRM_WONDER_NINE_GARRISONS</ArtDefineTag>
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra> 
 			<PrereqTech>TECH_GUNPOWDER</PrereqTech> 
 			<PolicyBranchType>POLICY_BRANCH_AESTHETICS</PolicyBranchType> 
@@ -51483,7 +51508,7 @@
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_APPIAN</BuildingClass> 
-			<ArtDefineTag>PORCELAIN TOWER</ArtDefineTag> 
+			<ArtDefineTag>SKIRM_WONDER_VIA_APPIA</ArtDefineTag>
 			<NumTradeRouteBonus>1</NumTradeRouteBonus>
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra> 
 			<PrereqTech>TECH_MATHEMATICS</PrereqTech> 
@@ -143305,6 +143330,7 @@
 			<Yield>1</Yield> 
 		</Row>
 	  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><YieldType>YIELD_PRODUCTION</YieldType><Yield>1</Yield></Row>
+	  <Row><ImprovementType>IMPROVEMENT_WALLACHIA_IMPALED_FOREST</ImprovementType><YieldType>YIELD_FAITH</YieldType><Yield>1</Yield></Row>
 	<Row><ImprovementType>IMPROVEMENT_BUGANDA_LAKE</ImprovementType><YieldType>YIELD_FOOD</YieldType><Yield>2</Yield></Row>
 	<Row><ImprovementType>IMPROVEMENT_BUGANDA_LAKE</ImprovementType><YieldType>YIELD_GOLD</YieldType><Yield>1</Yield></Row>
 </Improvement_Yields>
@@ -190912,6 +190938,7 @@
 		<Column name="AllowsGoldScienceConversion" type="boolean" default="false" />
 		<Column name="CulturePerCityGrowth" type="INTEGER" default="0" />
 		<Column name="HappinessPerCityWithMajorityReligion" type="INTEGER" default="0" />
+		<Column name="FaithPerCityWithMajorityReligion" type="INTEGER" default="0" />
 		<Column name="FaithPurchaseAllMilitaryUnits" type="boolean" default="false" />
 		<Column name="GreatWorkBuildingTrainedUnitXP" type="INTEGER" default="0" />
 		<Column name="GoldenAgeTurnsFromGreatWorkCreated" type="INTEGER" default="0" />
@@ -192287,7 +192314,7 @@
 			<HappinessPerGarrisonedUnit>0</HappinessPerGarrisonedUnit>
 			<CulturePerGarrisonedUnit>0</CulturePerGarrisonedUnit>
 			<HappinessPerTradeRoute>0</HappinessPerTradeRoute>
-			<HappinessPerXPopulation>8</HappinessPerXPopulation>
+			<HappinessPerXPopulation>7</HappinessPerXPopulation>
 			<ExtraHappinessPerLuxury>0</ExtraHappinessPerLuxury>
 			<UnhappinessFromUnitsMod>0</UnhappinessFromUnitsMod>
 			<NumExtraBuilders>0</NumExtraBuilders>
@@ -197243,7 +197270,7 @@
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
-			<CulturePerCityGrowth>10</CulturePerCityGrowth>
+			<CulturePerCityGrowth>15</CulturePerCityGrowth>
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
 			<CulturePerTechResearched>0</CulturePerTechResearched> 
 			<CultureImprovementChange>0</CultureImprovementChange> 
@@ -197404,6 +197431,7 @@
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<HappinessPerCityWithMajorityReligion>2</HappinessPerCityWithMajorityReligion>
+			<FaithPerCityWithMajorityReligion>4</FaithPerCityWithMajorityReligion>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
@@ -199307,7 +199335,7 @@
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<FreeBuildingAllCities>BUILDING_SCRIPTORIUM</FreeBuildingAllCities>
-			<GreatWorkBuildingTrainedUnitXP>8</GreatWorkBuildingTrainedUnitXP>
+			<GreatWorkBuildingTrainedUnitXP>5</GreatWorkBuildingTrainedUnitXP>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
@@ -200186,7 +200214,7 @@
 			<UnitGoldMaintenanceMod>0</UnitGoldMaintenanceMod> 
 			<UnitSupplyMod>0</UnitSupplyMod> 
 			<UnitUpgradeCostMod>0</UnitUpgradeCostMod> 
-			<CityStrengthMod>33</CityStrengthMod> 
+			<CityStrengthMod>20</CityStrengthMod> 
 			<CityGrowthMod>0</CityGrowthMod> 
 			<CapitalGrowthMod>0</CapitalGrowthMod> 
 			<SettlerProductionModifier>0</SettlerProductionModifier> 
@@ -210001,11 +210029,6 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_PATRONAGE</PolicyType> 
-			<YieldType>YIELD_PRODUCTION</YieldType> 
-			<Yield>1</Yield> 
-		</Row>
-		<Row> 
 			<PolicyType>POLICY_LEGALISM</PolicyType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
 			<Yield>3</Yield> 
@@ -211004,10 +211027,6 @@
 			<PolicyType>POLICY_AFFINITY</PolicyType> 
 			<PromotionType>PROMOTION_AFFINITY</PromotionType> 
 		</Row>
-		<Row>
-			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
-			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
-		</Row>
 		<Row> 
 			<PolicyType>POLICY_LANDED_KNIGHTS</PolicyType> 
 			<PromotionType>PROMOTION_LANDED_KNIGHTS</PromotionType> 
@@ -211178,7 +211197,7 @@
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_RALLYING_CRY</PolicyType> 
-			<YieldType>YIELD_CULTURE</YieldType> 
+			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
 		<Row> 
@@ -211723,12 +211742,12 @@
 		<Row> 
 			<PolicyType>POLICY_OLIGARCHY</PolicyType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>13</Yield> 
+			<Yield>15</Yield> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_OLIGARCHY</PolicyType> 
 			<YieldType>YIELD_CULTURE</YieldType> 
-			<Yield>13</Yield> 
+			<Yield>15</Yield> 
 		</Row>
 	</Policy_AllCitiesYieldPerPopChanges>
 
@@ -271105,7 +271124,7 @@
 			<PortraitIndex>59</PortraitIndex> 
 			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
 			<CannotBeChosen>true</CannotBeChosen> 
-			<CombatBonusPerLevel>2</CombatBonusPerLevel>
+			<CombatBonusPerLevel>3</CombatBonusPerLevel>
 		</Row>
 		<Row>  
 			<Type>PROMOTION_COLORADO</Type> 
@@ -271630,8 +271649,6 @@
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<CannotBeChosen>true</CannotBeChosen>
 			<DefenseMod>15</DefenseMod>
-			<PediaType>PEDIA_SHARED</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_FERTILE_RIVERS</PediaEntry>
 		</Row>
   <Row><ID>391</ID><Type>PROMOTION_ANTHROPIC_DEATH_BOT</Type><Description>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</Description><Help>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT_HELP</Help><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>false</LostWithUpgrade><PortraitIndex>2</PortraitIndex><IconAtlas>ANTHROPIC_ATLAS</IconAtlas><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</PediaEntry></Row>
 </UnitPromotions>
@@ -282949,6 +282966,11 @@
 		</Row>
 		<Row> 
 			<UnitType>UNIT_LANCER</UnitType> 
+			<ResourceType>RESOURCE_HORSE</ResourceType> 
+			<Cost>1</Cost> 
+		</Row>
+		<Row> 
+			<UnitType>UNIT_MC_LITE_GRANADINE_CAVALRY</UnitType> 
 			<ResourceType>RESOURCE_HORSE</ResourceType> 
 			<Cost>1</Cost> 
 		</Row>

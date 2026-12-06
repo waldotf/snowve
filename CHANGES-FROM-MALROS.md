@@ -1,6 +1,6 @@
 # Changes from the original Malros Mod
 
-Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.4. `CHANGELOG.md` has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
+Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.5. `CHANGELOG.md` has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
 
 ## New civilizations
 
@@ -22,7 +22,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Qin** (Qin Shi Huang, B): Culture when your units are killed. Cast Iron Forge (Forge), Nu Bing (Composite Bowman).
 - **R'lyeh** (Cthulhu, C): Holy Sites +1 Food and +1 Production. Shoggoth (Longswordsman, never obsolete), Blood Shrine (Shrine), Temple of the Nameless City (Temple).
 - **Triumvirate** (Crassus, B): units bought with Gold cost 20% less, military ones start with 15 XP. +2 Gold in garrisoned cities. Legio Mercenaria (Swordsman, Gold only), Cohors Vigilum (Workshop).
-- **Wallachia** (Vlad III, B): Markets, Workshops and Universities +1 Culture, +1 Gold and less Unhappiness. Viteaz (Knight), Fortified Church (improvement, -10% Combat Strength for adjacent enemies).
+- **Wallachia** (Vlad III, B): Markets, Workshops and Universities +1 Culture, +1 Gold and less Unhappiness; Culture for kills in or next to team territory. Viteaz (Knight), Fortified Church (improvement, +1 Faith, -10% Combat Strength for adjacent enemies).
 - **Skyrim** (Dragonborn, D): +1 Faith in cities training a unit, melee units move after attacking. Dovahkiin (Spearman, pushes back the enemies it attacks), Sovngarde (Shrine).
 - **The Empire** (Karl Franz, D): during a Golden Age, every building gives +1 Faith. Greatsword (Longswordsman, +10% Combat Strength when adjacent to a friendly military unit), Warrior Priest (Swordsman, bought with Faith only, no Iron, kills give Golden Age points), Steam Tank (Cavalry, Armored, 40 Combat Strength, requires Iron; adjacent enemy land units suffer -10% Combat Strength).
 - **The Ogre Kingdoms** (Greasus, F): +1 Food in a city for each of its trade routes to another civilization, double Gold from capturing cities and clearing Barbarian encampments. Irongut (Knight, 23 Combat Strength, 150 Production, requires 1 Horse, heals 25 HP on kills), Maw Pit (Temple, +1 Food from worked Cattle and Sheep).
@@ -46,11 +46,14 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Bengal**: Big Elephant Xbow (Crossbowman) costs 150 Production.
 - **Wales**: Saethwyr (Crossbowman) costs 135 Production.
 - **Unique Warriors** (Jaguar, Maori Warrior, Nelayan, Shona) become obsolete with Steel.
+- **Moors**: Granadine Cavalry needs 1 Horse.
+- **Moldova**: Castel unlocked with Machinery.
+- **Hittites**: Lion's Gate costs 60 Production.
 - **Units**: Jaeger +20% Combat Strength when defending. Swiss Guard starts with Medic I and II. Percival has Medic I to III. Reisläufer earns Gold equal to twice the Combat Strength of defeated enemies. Pracinha +20% Combat Strength outside friendly territory. Mehal Sefari +30% Combat Strength near the Capital. Sissi pillages without spending Movement.
 
 ## Social policies
 
-- **Tradition**: finisher +25% Growth in every city. Legalism +1 Population in your 2nd and 3rd city.
+- **Tradition**: finisher +25% Growth in every city. Legalism +1 Population in your 2nd and 3rd city. Oligarchy +1 Happiness, +1 Gold and +1 Culture for every 7 Citizens.
 - **Liberty**: Meritocracy -5% Unhappiness from Citizens in non-occupied cities. Finisher +15% Production towards Monuments, Libraries, Temples, Barracks, Markets, Workshops, Colosseums, Universities, Opera Houses, Constables and Hotels.
 - **Honor**: Professional Army: newly trained and purchased land units earn 50% more Great General points from combat. Finisher +50% Production towards Armories.
 - **Piety**: opener +1 Culture and +1 Faith in the Capital, no Production. Mandate of Heaven +1 Food from Shrines, +2 Food from Temples. Religious Tolerance +1 Production and Gold from Shrines, +1 Production, +1 Faith and +2 Happiness from Temples, no Faith from Settlers. Reformation +1 of all yields from the Grand Temple.
@@ -72,7 +75,8 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Zakat**: +12 Gold from the Palace.
 - **Zodiac**: Gem Cutters, Breweries, Grocers, Censer Makers and Textile Mills +1 Faith, +1 Production, +1 Culture, +1 Food.
 - **World Church**: +1 Culture and +1 Gold per 3 followers in foreign cities.
-- **Kotel**: +6 Happiness.
+- **Kotel**: +3 Happiness in each Capital following this religion.
+- **Choral Music**: Temples +3 Faith, +3 Culture, +1 Happiness.
 - **Hawk's Spirit**: Aqueducts +3 Gold, +3 Food, +1 Happiness.
 - **Defender's Fervor**: +1 Food, +1 Production and +1 Gold in cities following this religion, +1 Happiness from Walls, +2 Production from Castles.
 - **Divine Inspiration**: +2 Faith and +1 Culture from National and World Wonders.
@@ -98,6 +102,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - Repairing a pillaged road or improvement takes several turns.
 - **Hanging Gardens**: 225 Production. +8 Food.
 - **Forbidden Palace**: Civil Service, 300 Production. +2 Production from Workshops, +50% Production towards Workshops and Aqueducts.
+- **Althing, Tintagel Castle, Nine Garrisons, Via Appia, Huey Teocalli**: own 3D models with a half-built state (were borrowed from Petra, the Porcelain Tower and the Hanging Gardens).
 - **Terracotta Army** (Metal Casting, 315 Production): a free Armory in its city and a Terracotta Warrior (20 Combat Strength, March), +1 Great Engineer point. Duplicates no units.
 - **Red Fort**: defensive buildings in all cities of its team are 25% more effective.
 - **Serai**: +1 air unit slot, Airlift to cities with a Serai or Airport.
@@ -107,6 +112,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Scriptorium, Gallery, Conservatory**: +1 Culture, +1 Happiness, +1 Tourism.
 - **Opera House**: unlocked with Banking.
 - **Windmill**: +20% Production towards buildings.
+- **Forge**: +1 Iron.
 - **Starbucks** (Washington): Coffee Rush lasts 5 turns.
 - **Nuclear Missile**: units within 2 tiles take 70 damage, Cities lose 70% Population and half their HP, Cities under 5 Population are destroyed (not original Capitals).
 
