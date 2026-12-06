@@ -1,5 +1,5 @@
 g_PatchNotes = {
- ID = "8.5.3-B4.5", ModVersion = "Malros Mod 8.5.3-B4.5",
+ ID = "8.5.3-B4.6", ModVersion = "Malros Mod 8.5.3-B4.6",
  Subtitle = "New civilization The Christian Empire, Art of War, Expansion, Exchange and Feudalism balance, Longswordsmen until Rifling",
  Sections = {
   { Header = "Civilizations", Entries = {
