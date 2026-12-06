@@ -16,6 +16,10 @@
   - Three-Field System: +15 Culture whenever a city gains a Population (was +10).
   - Divine Right: also +4 Faith in every city with a majority religion.
 
+### Units
+
+- Longswordsmen and their unique replacements (Berserker, Reisläufer, Razeshi, Greatsword, Uruk-hai) can be built until Rifling (was Gunpowder, Berserker Metallurgy).
+
 ## 8.5.3-B4.5
 
 ### Social policies
