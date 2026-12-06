@@ -237,9 +237,25 @@ int CvDllPlot::GetNumResource() const
 	return m_pPlot->getNumResource();
 }
 //------------------------------------------------------------------------------
+// Snowve: the engine draws an improvement with the art of the type these return; gameplay and Lua read
+// CvPlot directly. A Moai on a tile with no coast (the river ones) is drawn as IMPROVEMENT_MOAI_RIVER_ART:
+// the Moai art's SPECIAL layout handler places the statues relative to the coast and draws nothing without
+// one, so the river art uses SNAPSHOT instead.
+static ImprovementTypes SnowveImprovementForArt(const CvPlot* pPlot, ImprovementTypes eImprovement)
+{
+	if(eImprovement == NO_IMPROVEMENT || pPlot->isCoastalLand())
+		return eImprovement;
+
+	if(eImprovement != (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_MOAI", true))
+		return eImprovement;
+
+	const ImprovementTypes eRiverArt = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_MOAI_RIVER_ART", true);
+	return (eRiverArt != NO_IMPROVEMENT)? eRiverArt : eImprovement;
+}
+//------------------------------------------------------------------------------
 ImprovementTypes CvDllPlot::GetImprovementType() const
 {
-	return m_pPlot->getImprovementType();
+	return SnowveImprovementForArt(m_pPlot, m_pPlot->getImprovementType());
 }
 //------------------------------------------------------------------------------
 bool CvDllPlot::IsImprovementPillaged() const
@@ -286,7 +302,7 @@ bool CvDllPlot::IsRevealed(TeamTypes eTeam, bool bDebug) const
 //------------------------------------------------------------------------------
 ImprovementTypes CvDllPlot::GetRevealedImprovementType(TeamTypes eTeam, bool bDebug) const
 {
-	return m_pPlot->getRevealedImprovementType(eTeam, bDebug);
+	return SnowveImprovementForArt(m_pPlot, m_pPlot->getRevealedImprovementType(eTeam, bDebug));
 }
 //------------------------------------------------------------------------------
 int CvDllPlot::GetBuildProgress(BuildTypes eBuild) const

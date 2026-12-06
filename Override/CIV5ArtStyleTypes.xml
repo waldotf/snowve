@@ -704,6 +704,11 @@
 			<FriendlyName>Moai Statues</FriendlyName>
 		</Row>
 		<Row>
+			<Type>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</Type>
+			<LandmarkType>Improvement</LandmarkType>
+			<FriendlyName>Moai Statues (River)</FriendlyName>
+		</Row>
+		<Row>
 			<Type>ART_DEF_FEATURE_HADRIANS_WALL_1</Type>
 			<LandmarkType>Improvement</LandmarkType>
 			<FriendlyName>Hadrians Wall 1</FriendlyName>
@@ -4459,6 +4464,48 @@
 			<ImprovementType>ART_DEF_IMPROVEMENT_MOAI_STATUES</ImprovementType>
 			<LayoutHandler>SNAPSHOT</LayoutHandler>
 			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<TerrainContour>0</TerrainContour>
+		</Row>
+		<!-- Snowve: Moai with no coast (river ones), drawn via IMPROVEMENT_MOAI_RIVER_ART: SNAPSHOT, since
+		     the SPECIAL handler above places the statues relative to the coast and draws nothing without one. -->
+		<Row>
+			<Era>Any</Era>
+			<State>UnderConstruction</State>
+			<Scale>1</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>HB_Moai_Statues.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
+		<Row>
+			<Era>Any</Era>
+			<State>Constructed</State>
+			<Scale>1</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>Moai_Statues.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
+		<Row>
+			<Era>Any</Era>
+			<State>Pillaged</State>
+			<Scale>1</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>PL_Moai_Statues.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
+		<Row>
+			<Era>Any</Era>
+			<State>Pillaged</State>
+			<Scale>1</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>PL_Moai_Statues_FX.fxsxml</Model>
 			<TerrainContour>0</TerrainContour>
 		</Row>
 		<Row>
@@ -8418,6 +8465,11 @@
 		</Row>
 		<Row>
 			<StrategicViewType>ART_DEF_IMPROVEMENT_MOAI_STATUES</StrategicViewType>
+			<TileType>Improvement</TileType>
+			<Asset>SV_Moai.dds</Asset>
+		</Row>
+		<Row>
+			<StrategicViewType>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</StrategicViewType>
 			<TileType>Improvement</TileType>
 			<Asset>SV_Moai.dds</Asset>
 		</Row>

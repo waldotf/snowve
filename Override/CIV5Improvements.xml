@@ -9452,6 +9452,21 @@
 			<PortraitIndex>0</PortraitIndex>
 			<IconAtlas>HAN_BORDER_TRIBE_ATLAS</IconAtlas>
 		</Row>
+		<!-- Snowve: art only. The DLL (CvDllPlot.cpp) has the engine draw a Moai on a tile with no coast as this:
+		     the Moai art's SPECIAL layout handler draws nothing without a coast. Nothing builds it. -->
+		<Row>
+			<ID>52</ID>
+			<Type>IMPROVEMENT_MOAI_RIVER_ART</Type>
+			<Description>TXT_KEY_IMPROVEMENT_MOAI</Description>
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_MOAI_TEXT</Civilopedia>
+			<Help>TXT_KEY_CIV5_IMPROVEMENTS_MOAI_HELP</Help>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</ArtDefineTag>
+			<SpecificCivRequired>true</SpecificCivRequired>
+			<CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType>
+			<GraphicalOnly>true</GraphicalOnly>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>DLC03_TERRAIN_ATLAS</IconAtlas>
+		</Row>
 	</Improvements>
 
 	<Table name="Natural_Wonder_Placement">
