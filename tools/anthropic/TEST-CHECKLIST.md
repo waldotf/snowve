@@ -81,4 +81,8 @@ save/load, multiplayer. Tick what works, note what doesn't (with the prompt you 
 
 ## What to send back
 
+After the game: `python tools/anthropic/stats/pace_report.py` (reads Lua.log) shows how the game kept pace with the
+winners of real games.
+
+
 `Lua.log` (or the `SkirmClaude` lines from it) and the prompts that went wrong, ideally with a screenshot.

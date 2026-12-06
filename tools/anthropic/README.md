@@ -70,3 +70,7 @@ input lock, popups, camera and multiplayer behaviour need the game.
   once at game start and only speaks up when something is missing.
 - **Ctrl+Shift+F12** or `unlock input` / `lock input`: frees mouse and keyboard and lets choice screens stay open,
   for when the terminal gets stuck. In multiplayer it posts a chat line to everyone.
+
+Every turn the terminal writes a pace line to `Lua.log` (`SkirmClaude pace: turn N | cities 3/3 | ...`, ours / the
+winners' median from `SkirmClaudeStats.lua`). `python tools/anthropic/stats/pace_report.py [Lua.log]` turns them into
+a table plus the average share of the winners' numbers from turn 40 on, to compare test games.

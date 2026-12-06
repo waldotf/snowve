@@ -73,4 +73,30 @@ function enemy:GetStartingPlot() return Map.GetPlot( 12, 5 ); end
 
 -- The front faces the nearest enemy from our nearest city (here Lyon towards Berlin, both from MOCK_CHOICES)
 Run( "move the warrior to the front", "Move unit#1 to", "heads to the front between " );
+
+----------------------------------------------------------------------------------------------------------------------
+-- Strategy talk never buys: "rush" only buys when something buyable follows
+----------------------------------------------------------------------------------------------------------------------
+for _, text in ipairs( { "6 city liberty xbow rush", "liberty xbow rush", "tradition into art of war" } ) do
+	local n = #LOG;
+	Run( text, nil, "game plan" );
+	assert( #LOG == n, text .. " sent an order" );
+end
+Run( "rush the monument in Rome", "Purchase", nil );
+
+-- Same item in every city
+Run( "build warriors in all cities", "CityPushOrder Lyon", "in Rome" );
+Run( "build warriors in every city", "CityPushOrder Rome", "Building Warrior" );
+
+----------------------------------------------------------------------------------------------------------------------
+-- Pace line in Lua.log at turn start
+----------------------------------------------------------------------------------------------------------------------
+local printed = {};
+local oldPrint = print;
+print = function( s ) table.insert( printed, tostring( s ) ); oldPrint( s ); end;
+Events.ActivePlayerTurnStart();
+print = oldPrint;
+local found = false;
+for _, s in ipairs( printed ) do if string.find( s, "SkirmClaude pace: turn ", 1, true ) then found = true; end end
+assert( found, "no pace line at turn start" );
 print( "fixes tests done" );

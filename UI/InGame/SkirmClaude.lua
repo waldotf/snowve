@@ -2538,6 +2538,33 @@ function STA.Benchmark( p )
 	AddLine( "Turn " .. iTurn .. " benchmark (winners): " .. table.concat( t, ", " ) .. "." );
 end
 
+-- One line per turn in Lua.log: our numbers against the winners' medians from real games (actual/target), so a test
+-- game can be measured afterwards ("SkirmClaude pace: ...").
+function STA.PaceLog( p )
+	local iTurn = Game.GetGameTurn();
+	local tParts = { "turn " .. iTurn };
+	for _, v in ipairs( {
+		{ "cities", "Cities", function() return p:GetNumCities(); end },
+		{ "pop", "Pop", function() return p:GetTotalPopulation(); end },
+		{ "workers", "Workers", function() return STA.Workers( p ); end },
+		{ "science", "Science", function() return p:GetScience(); end },
+		{ "culture", "Culture", function() return p:GetTotalJONSCulturePerTurn(); end },
+		{ "production", "Production", function() return p:CalculateTotalYield( YieldTypes.YIELD_PRODUCTION ); end },
+		{ "gold", "Gold", function() return p:CalculateGoldRate(); end },
+		{ "faith", "Faith", function() return p:GetTotalFaithPerTurn(); end },
+		{ "policies", "Policies", function() return p:GetNumPolicies(); end },
+		{ "might", "Might", function() return p:GetMilitaryMight(); end },
+	} ) do
+		local ok, actual = pcall( v[ 3 ] );
+		local target = STA.Pace( v[ 2 ], iTurn, true );
+		table.insert( tParts, v[ 1 ] .. " " .. ( ok and tostring( actual ) or "?" ) .. "/" .. ( target and tostring( target ) or "-" ) );
+	end
+	local ok, iHappy = pcall( function() return p:GetExcessHappiness(); end );
+	table.insert( tParts, "happiness " .. ( ok and tostring( iHappy ) or "?" ) );
+	table.insert( tParts, "mode " .. ( g_tAuto and "autopilot" or g_bSmart and "smart" or "normal" ) );
+	print( "SkirmClaude pace: " .. table.concat( tParts, " | " ) );
+end
+
 local function CityBuild( c, bBuy )
 	local d = Describe( c.Text, c.Cities );
 	local tGuesses = {};
@@ -2651,10 +2678,76 @@ function A.BUILD( c )
 	if c.Phrase == "improve" or c.Phrase == "clear" then
 		return Say( "Which improvement? Try \"build a farm near Rome\" or \"chop the forest east of Rome\"." );
 	end
+	if HasAny( c.Text, STA.ALL_CITIES ) then return STA.AllCities( c, false ); end
 	return CityBuild( c, false );
 end
 
+-- "build crossbows in all cities", "buy walls in every city": the same item in each city that can take it.
+-- Purchases stop when the Gold or Faith runs out (orders are sent before the game deducts anything).
+STA.ALL_CITIES = { "all cities", "all my cities", "all our cities", "all the cities", "every city", "each city",
+	"every one of our cities", "everywhere" };
+function STA.AllCities( c, bBuy )
+	local p = Players[ g_iPlayer ];
+	local cap = p:GetCapitalCity();
+	if not cap then return Fail( "you don't have a city yet. Maybe settle one first?" ); end
+	local iOrder, iID, sName = PromptItem( cap, c.After );
+	if not iOrder then iOrder, iID, sName = PromptItem( cap, c.Text ); end
+	if not iOrder then return Fail( "say what to " .. ( bBuy and "buy" or "build" ) .. " in every city." ); end
+	local bFaith = bBuy and Has( c.Text, "faith" );
+	local iYield = bFaith and YieldTypes.YIELD_FAITH or YieldTypes.YIELD_GOLD;
+	local iBudget = bBuy and ( bFaith and p:GetFaith() or p:GetGold() ) or 0;
+	local bAppend = HasAny( c.Text, { "queue", "after", "next", "afterwards", "also" } );
+	local iUnit = iOrder == OrderTypes.ORDER_TRAIN and iID or -1;
+	local iBuilding = iOrder == OrderTypes.ORDER_CONSTRUCT and iID or -1;
+	local iProject = iOrder == OrderTypes.ORDER_CREATE and iID or -1;
+	local tDone, tSkipped = {}, {};
+	for city in p:Cities() do
+		local bOk = false;
+		if bBuy then
+			local iCost = 0;
+			if iUnit >= 0 then iCost = bFaith and city:GetUnitFaithPurchaseCost( iUnit ) or city:GetUnitPurchaseCost( iUnit );
+			elseif iBuilding >= 0 then iCost = bFaith and city:GetBuildingFaithPurchaseCost( iBuilding ) or city:GetBuildingPurchaseCost( iBuilding );
+			elseif iProject >= 0 then iCost = city:GetProjectPurchaseCost( iProject ); end
+			if iCost > 0 and iCost <= iBudget and city:IsCanPurchase( true, true, iUnit, iBuilding, iProject, iYield ) then
+				if iUnit >= 0 then Game.CityPurchaseUnit( city, iUnit, iYield );
+				elseif iBuilding >= 0 then Game.CityPurchaseBuilding( city, iBuilding, iYield );
+				else Game.CityPurchaseProject( city, iProject, iYield ); end
+				iBudget = iBudget - iCost;
+				bOk = true;
+			end
+		elseif CanCityDo( city, iOrder, iID ) then
+			Game.CityPushOrder( city, iOrder, iID, false, bAppend, true );
+			bOk = true;
+		end
+		table.insert( bOk and tDone or tSkipped, city:GetName() );
+	end
+	if #tDone == 0 then return Fail( "no city can " .. ( bBuy and "buy " or "build " ) .. sName .. " right now." ); end
+	local s = ( bBuy and "Bought " or ( bAppend and "Queued " or "Building " ) ) .. sName .. " in " .. JoinList( tDone ) .. ".";
+	if #tSkipped > 0 then
+		s = s .. " Not in " .. JoinList( tSkipped ) .. ( bBuy and " (not enough " .. ( bFaith and "Faith" or "Gold" ) .. " or not allowed there)." or " (can't build it there)." );
+	end
+	return Reply( s, {} );
+end
+
+-- Strategy talk ("liberty xbow rush", "tradition into art of war") is not a purchase. Game plans aren't in yet,
+-- so Claude says so instead of guessing something to buy.
+STA.TREES = { "tradition", "liberty", "honor", "piety", "exchange", "expansion", "art of war", "aow", "feudalism",
+	"commerce", "rationalism", "patronage", "aesthetics" };
+function STA.PlanTalk( s )
+	return HasAny( s, STA.TREES ) and HasAny( s, { "into", "then", "rush", "opener", "open" } );
+end
+function STA.PlanReply()
+	Say( "That sounds like a game plan. I can't follow game plans yet (they're next on my list), so I did nothing. "
+		.. 'For now: "adopt Liberty", "research Machinery", "build crossbows in all cities", or "autopilot".' );
+end
+
 function A.BUY( c )
+	-- "rush" alone only buys when something buyable follows ("rush the library"), never a guess ("xbow rush")
+	if c.Phrase == "rush" then
+		local city = Players[ g_iPlayer ]:GetCapitalCity();
+		if city == nil or PromptItem( city, c.After ) == nil then return STA.PlanReply(); end
+	end
+	if HasAny( c.Text, STA.ALL_CITIES ) then return STA.AllCities( c, true ); end
 	return CityBuild( c, true );
 end
 
@@ -4388,7 +4481,8 @@ local function RunClause( sClause, sRaw, tCities, bQueued, sPrevious, tTactic )
 			sAction, sBefore, sAfter, sPhrase = "END_TURN", " ", " ", sTrim;
 		else
 			local sTalk = SmallTalk( s, sRaw );
-			if sTalk then Say( sTalk ); elseif g_bSmart then Suggest(); else Vague( sRaw ); end
+			if STA.PlanTalk( s ) then STA.PlanReply();
+			elseif sTalk then Say( sTalk ); elseif g_bSmart then Suggest(); else Vague( sRaw ); end
 			return false;
 		end
 	end
@@ -5799,6 +5893,7 @@ end
 
 Events.ActivePlayerTurnStart.Add( function()
 	if not g_bActive then return; end
+	pcall( STA.PaceLog, Players[ g_iPlayer ] );
 	ORD.Prompts = 0;
 	ORD.DeathBot();
 	ORD.Check( "turn" );
