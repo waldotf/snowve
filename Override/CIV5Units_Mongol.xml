@@ -125546,7 +125546,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_TABOR_HELP"> 
 			<Text>
-				Unique Great General replacement for Bohemia. The Tabor grants the Logistics promotion to Ranged units it finishes the turn under for that turn only. The Tabor does not have the ability to construct citadels.
+				Unique Great General replacement for Bohemia. The Tabor grants the Logistics promotion to all units it finishes the turn under, mounted ranged units included, for that turn only. The Tabor does not have the ability to construct citadels.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MONGOL_MERKITS"> 
@@ -131556,7 +131556,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Tabor</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_TABOR_HELP">
-			<Text>Grants the Logistics promotion to ranged units ending their turn over the Tabor for 1 turn.</Text>
+			<Text>Grants the Logistics promotion to all units ending their turn over the Tabor, mounted ranged units included, for 1 turn.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_US_WALES_ADJECTIVE">
 			<Text>Welsh</Text>
@@ -132312,7 +132312,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Unique Bohemian Great General replacement that increases the [ICON_STRENGTH] Defensive Strength of Combat Units beginning on the same tile and allows Ranged Units beginning on the same tile to attack twice in one turn. This only applies within your borders.[NEWLINE][NEWLINE]May be purchased with [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] after Metal Casting. +1 [ICON_STRENGTH] Defense for adjacent cities. Costs 1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] maintenance.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_JFD_TABOR_STRATEGY">
-			<Text>The Tabor is the unique Great General for Bohemia. This unit is unlike the Great General in that it cannot be used to create Citadels. Instead, the Tabor increases the [ICON_STRENGTH] Defensive Strength of any Combat Unit beginning on the same tile by 100% and if that unit is a Ranged Unit, the Tabor allows that unit to attack twice in one turn. In addition, if beginning adjacent to a city, this unit increases the city's [ICON_STRENGTH] Defense by +1. This effect may stack. Finally, the Tabor may be purchased with [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] upon the discovery of Metal Casting.</Text>
+			<Text>The Tabor is the unique Great General for Bohemia. This unit is unlike the Great General in that it cannot be used to create Citadels. Instead, the Tabor increases the [ICON_STRENGTH] Defensive Strength of any Combat Unit beginning on the same tile by 100%, and the Tabor allows that unit, mounted ranged units included, to attack twice in one turn. In addition, if beginning adjacent to a city, this unit increases the city's [ICON_STRENGTH] Defense by +1. This effect may stack. Finally, the Tabor may be purchased with [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] upon the discovery of Metal Casting.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_JFD_TABOR_TEXT">
 			<Text>A Tabor is a kind of mobile fortification; a horse-drawn wagon composed of a mix of soldiers used to form an impenetrable square defense - practically invulnerable to cavalry charges. The Bohemian Hussites were famous for their use of tabors. In the 15th century, during the Hussite Wars, the Hussites first began using tabors in order to face numerically superior forces.</Text>
