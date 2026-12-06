@@ -211202,6 +211202,10 @@
 			<PolicyType>POLICY_AFFINITY</PolicyType>
 			<PromotionType>PROMOTION_MOUNTED_FASTER_EXPERIENCE</PromotionType>
 		</Row>
+		<Row>
+			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
+			<PromotionType>PROMOTION_FERTILE_RIVERS</PromotionType>
+		</Row>
 	</Policy_FreePromotions> 
 	
 	<!--disabled for now<Table name="Policy_OCCFreePromotions">
@@ -271800,7 +271804,9 @@
 			<IconAtlas>ABILITY_ATLAS</IconAtlas>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<CannotBeChosen>true</CannotBeChosen>
-			<DefenseMod>15</DefenseMod>
+			<FriendlyLandsModifier>5</FriendlyLandsModifier>
+			<PediaType>PEDIA_SHARED</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_FERTILE_RIVERS</PediaEntry>
 		</Row>
   <Row><ID>391</ID><Type>PROMOTION_ANTHROPIC_DEATH_BOT</Type><Description>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</Description><Help>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT_HELP</Help><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>false</LostWithUpgrade><PortraitIndex>2</PortraitIndex><IconAtlas>ANTHROPIC_ATLAS</IconAtlas><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</PediaEntry></Row>
 </UnitPromotions>

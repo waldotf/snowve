@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Social policies
+
+- Expansion – Fertile Rivers: land units +5% Combat Strength in friendly territory (own and allied, attacking and defending). +1 Food from river tiles as before.
+
 ## 8.5.3-B4.6
 
 ### New civilizations
