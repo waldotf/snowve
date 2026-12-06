@@ -205,7 +205,8 @@ bool CvDatabaseUtility::PopulateArrayByExistence(bool*& pArray, const char* szTy
 	if(pResults == NULL)
 	{
 		char szSQL[512];
-		sprintf_s(szSQL, "select %s.ID from %s inner join %s on %s = %s.Type where %s = ?", szTypeTableName, szDataTableName, szTypeTableName, szTypeColumn, szTypeTableName, szFilterColumn);
+		// Columns qualified with the data table: unqualified names are ambiguous when the type table has a column of the same name (Buildings.TraitType)
+		sprintf_s(szSQL, "select %s.ID from %s inner join %s on %s.%s = %s.Type where %s.%s = ?", szTypeTableName, szDataTableName, szTypeTableName, szDataTableName, szTypeColumn, szTypeTableName, szDataTableName, szFilterColumn);
 
 		pResults = PrepareResults(strKey, szSQL);
 		if(pResults == NULL)
@@ -242,7 +243,8 @@ bool CvDatabaseUtility::PopulateArrayByExistence(int*& pArray, const char* szTyp
 	if(pResults == NULL)
 	{
 		char szSQL[512];
-		sprintf_s(szSQL, "select %s.ID from %s inner join %s on %s = %s.Type where %s = ?", szTypeTableName, szDataTableName, szTypeTableName, szTypeColumn, szTypeTableName, szFilterColumn);
+		// Columns qualified with the data table: unqualified names are ambiguous when the type table has a column of the same name (Buildings.TraitType)
+		sprintf_s(szSQL, "select %s.ID from %s inner join %s on %s.%s = %s.Type where %s.%s = ?", szTypeTableName, szDataTableName, szTypeTableName, szDataTableName, szTypeColumn, szTypeTableName, szDataTableName, szFilterColumn);
 		pResults = PrepareResults(strKey, szSQL);
 		if(pResults == NULL)
 			return false;
@@ -281,7 +283,8 @@ bool CvDatabaseUtility::PopulateArrayByValue(int*& pArray, const char* szTypeTab
 	if(pResults == NULL)
 	{
 		char szSQL[512];
-		sprintf_s(szSQL, "select %s.ID, %s from %s inner join %s on %s = %s.Type where %s = ?", szTypeTableName, szValueColumn, szDataTableName, szTypeTableName, szTypeColumn, szTypeTableName, szFilterColumn);
+		// Columns qualified with the data table: unqualified names are ambiguous when the type table has a column of the same name (Resources.Happiness)
+		sprintf_s(szSQL, "select %s.ID, %s.%s from %s inner join %s on %s.%s = %s.Type where %s.%s = ?", szTypeTableName, szDataTableName, szValueColumn, szDataTableName, szTypeTableName, szDataTableName, szTypeColumn, szTypeTableName, szDataTableName, szFilterColumn);
 		pResults = PrepareResults(strKey, szSQL);
 		if(pResults == NULL)
 			return false;
