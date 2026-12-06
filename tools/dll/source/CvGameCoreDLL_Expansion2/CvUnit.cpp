@@ -1662,13 +1662,13 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 #ifdef SKIRM_FIGHTING_ABILITY
 	if (getUnitCombatType() != NO_UNITCOMBAT && ePlayer != NO_PLAYER && ePlayer != BARBARIAN_PLAYER)
 	{
-		const int iMight = GetMightNoHP();
-		if (iMight > 0)
+		const int iFightingValue = GetFightingValue();
+		if (iFightingValue > 0)
 		{
-			GET_PLAYER(ePlayer).ChangeFAKilledMight(iMight);
+			GET_PLAYER(ePlayer).ChangeFightingKillValue(iFightingValue);
 			if (getOwner() != NO_PLAYER && getOwner() != BARBARIAN_PLAYER)
 			{
-				GET_PLAYER(getOwner()).ChangeFALostMight(iMight);
+				GET_PLAYER(getOwner()).ChangeFightingLossValue(iFightingValue);
 			}
 		}
 	}
@@ -6053,6 +6053,23 @@ int CvUnit::GetMightNoHP() const
 		return iMight;
 	}
 	return 0;
+}
+#endif
+
+#ifdef SKIRM_FIGHTING_ABILITY
+//	--------------------------------------------------------------------------------
+/// What this unit is worth to the Fighting Ability replay graph (CvPlayer::GetFightingAbility): 50 per point of its
+/// Production cost (the Units row's Cost), so a kill scores the unit's cost in points; 0 for a unit with no
+/// CombatClass. Promotions and the domain don't change it (unlike GetMightNoHP).
+int CvUnit::GetFightingValue() const
+{
+	VALIDATE_OBJECT
+	if (getUnitCombatType() == NO_UNITCOMBAT)
+	{
+		return 0;
+	}
+
+	return std::max(0, getUnitInfo().GetProductionCost()) * 50;
 }
 #endif
 
@@ -17546,16 +17563,17 @@ int CvUnit::setDamage(int iNewValue, PlayerTypes ePlayer, float fAdditionalTextD
 	int iDiff = m_iDamage - iOldValue;
 
 #ifdef SKIRM_FIGHTING_ABILITY
+	// Fighting Ability: HP lost, value * HP / 200 (half a kill for 100 HP)
 	if (IsCombatUnit() && iDiff > 0 && ePlayer != NO_PLAYER && ePlayer != BARBARIAN_PLAYER)
 	{
-		const int iMight = GetMightNoHP();
-		if (iMight > 0)
+		const int iFightingValue = GetFightingValue();
+		if (iFightingValue > 0)
 		{
-			const int iPct = (iDiff * 10000) / iMight;
-			GET_PLAYER(ePlayer).ChangeFADamageDealtPct(iPct);
+			const int iWeighted = iDiff * iFightingValue / 200;
+			GET_PLAYER(ePlayer).ChangeFightingDamageDealt(iWeighted);
 			if (getOwner() != NO_PLAYER && getOwner() != BARBARIAN_PLAYER)
 			{
-				GET_PLAYER(getOwner()).ChangeFADamageTakenPct(iPct);
+				GET_PLAYER(getOwner()).ChangeFightingDamageTaken(iWeighted);
 			}
 		}
 	}
@@ -17669,15 +17687,15 @@ int CvUnit::changeDamage(int iChange, PlayerTypes ePlayer, float fAdditionalText
 	}
 #endif
 #ifdef SKIRM_FIGHTING_ABILITY
+	// Fighting Ability: HP healed, value * HP / 400
 	if (IsCombatUnit() && iActualChange < 0)
 	{
-		const int iMight = GetMightNoHP();
-		if (iMight > 0)
+		const int iFightingValue = GetFightingValue();
+		if (iFightingValue > 0)
 		{
-			const int iPct = (-iActualChange * 10000) / iMight;
 			if (getOwner() != NO_PLAYER && getOwner() != BARBARIAN_PLAYER)
 			{
-				GET_PLAYER(getOwner()).ChangeFAHealingPct(iPct);
+				GET_PLAYER(getOwner()).ChangeFightingHealed(-iActualChange * iFightingValue / 400);
 			}
 		}
 	}

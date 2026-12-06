@@ -27,6 +27,7 @@
 ### Interface
 
 - Replay graphs: Combat and Units entries, each with a second pulldown for the graph inside. Combat holds Fighting Ability, Damage Healed, Number of Killed Units and Number of Lost Units; Units holds Number of Trained Units, Gold Spent on Upgrades and Military Might.
+- Fighting Ability graph: a running score in points of unit Production cost (was a ratio from -100 to 100). A kill scores the unit's Production cost, 100 HP of damage half of it and 100 HP healed a quarter; losses and damage taken count against you. Conquering a city scores its Population times an average unit, only the first time your team takes it; the old owner loses as much on every conquest. A Spoils of War tech scores its Science cost.
 
 ## 8.5.3-B4.5
 

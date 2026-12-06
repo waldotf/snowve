@@ -1320,6 +1320,9 @@ public:
 	int GetMight() const;
 	int GetMightNoHP() const;
 #endif
+#ifdef SKIRM_FIGHTING_ABILITY
+	int GetFightingValue() const;
+#endif
 
 	bool AreUnitsOfSameType(const CvUnit& pUnit2, const bool bPretendEmbarked = false) const;
 	bool CanSwapWithUnitHere(CvPlot& pPlot) const;

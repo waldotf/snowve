@@ -317,12 +317,14 @@ public:
 	int GetUnitsDamageHealed() const;
 	void ChangeUnitsDamageHealed(int iChange);
 #ifdef SKIRM_FIGHTING_ABILITY
-	void ChangeFAKilledMight(int iChange);
-	void ChangeFALostMight(int iChange);
-	void ChangeFADamageDealtPct(int iChange);
-	void ChangeFADamageTakenPct(int iChange);
-	void ChangeFAHealingPct(int iChange);
+	void ChangeFightingKillValue(int iChange);
+	void ChangeFightingLossValue(int iChange);
+	void ChangeFightingDamageDealt(int iChange);
+	void ChangeFightingDamageTaken(int iChange);
+	void ChangeFightingHealed(int iChange);
 	void RecordFightingAbilityCityDamage(const CvCity* pCity, int iDamage, PlayerTypes eAttacker);
+	int GetFightingUnitValue(PlayerTypes eOther) const;
+	void RecordFightingCityCapture(const CvCity* pCity, long long iValue, bool bConquerorScores);
 	int GetFightingAbility() const;
 #endif
 	int GetGoldSpentBuys() const;
@@ -529,7 +531,7 @@ public:
 #ifdef NQ_GREAT_WORK_ON_UNIQUE_CONQUEST
 	void DoGreatWorkFromCityConquer(CvCity* pConqueredCity);
 #endif
-	void DoTechFromCityConquer(CvCity* pConqueredCity);
+	TechTypes DoTechFromCityConquer(CvCity* pConqueredCity);
 
 	// Faith
 	int GetTotalFaithPerTurn() const;
@@ -2094,11 +2096,11 @@ protected:
 #endif
 	int m_iUnitsDamageHealed;
 #ifdef SKIRM_FIGHTING_ABILITY
-	int m_iFAKilledMight;
-	int m_iFALostMight;
-	int m_iFADamageDealtPct;
-	int m_iFADamageTakenPct;
-	int m_iFAHealingPct;
+	int m_iFightingKillValue;
+	int m_iFightingLossValue;
+	int m_iFightingDamageDealt;
+	int m_iFightingDamageTaken;
+	int m_iFightingHealed;
 #endif
 #ifdef ENHANCED_GRAPHS
 	int m_iTotalScience;
