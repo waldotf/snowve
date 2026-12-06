@@ -130420,7 +130420,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROTECC">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in cities following this religion. +1 [ICON_HAPPINESS_1] Happiness from Walls, +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Castles.
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in cities following this religion. +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +1 [ICON_HAPPINESS_1] Happiness from Walls, +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Castles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROTECC_SHORT">
