@@ -4672,6 +4672,10 @@ bool CvUnit::CanEverEmbark() const
 void CvUnit::embark(CvPlot* pPlot)
 {
 	VALIDATE_OBJECT
+	// Snowve: hovering units (Helicopter Gunships) fly over water and never embark
+	if(IsHoveringUnit())
+		return;
+
 	if (canChangeVisibility())
 		pPlot->changeAdjacentSight(getTeam(), visibilityRange(), false, getSeeInvisibleType(), getFacingDirection(true));
 
@@ -4709,6 +4713,11 @@ void CvUnit::disembark(CvPlot* pPlot)
 void CvUnit::setEmbarked(bool bValue)
 {
 	VALIDATE_OBJECT
+	// Snowve: hovering units never embark. convert() copies the old unit's flag, so an Anti-Tank Gun or Forest
+	// Elephant upgraded while embarked became an embarked Helicopter Gunship; a captured unit is set embarked too.
+	if(bValue && IsHoveringUnit())
+		bValue = false;
+
 	if(m_bEmbarked != bValue)
 	{
 		m_bEmbarked = bValue;
@@ -13329,6 +13338,15 @@ void CvUnit::ChangeHoveringUnitCount(int iValue)
 	if(iValue != 0)
 	{
 		m_iHoveringUnitCount += iValue;
+
+		// Snowve: a unit that starts hovering while embarked steps out of its boat (hovering units never embark)
+		if(IsHoveringUnit() && isEmbarked())
+		{
+			if(plot() != NULL)
+				disembark(plot());
+			else
+				m_bEmbarked = false;
+		}
 	}
 }
 
@@ -19605,6 +19623,10 @@ void CvUnit::read(FDataStream& kStream)
 	// all FAutoVariables in the m_syncArchive will be read
 	// automagically, no need to explicitly load them here
 	kStream >> m_syncArchive;
+
+	// Snowve: hovering units never embark; frees a Helicopter Gunship saved embarked before setEmbarked refused it
+	if(m_bEmbarked && IsHoveringUnit())
+		m_bEmbarked = false;
 
 	// anything not in m_syncArchive needs to be explicitly
 	// read
