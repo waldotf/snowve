@@ -10,6 +10,10 @@
 
 - The Christian Empire – Communion: the texts name Catholicism instead of Christianity and show the religion icons the bonuses depend on.
 
+### Interface
+
+- Auto-promotions are now **Training Plans**. A plan applies to all cities, including new, captured and annexed ones; a city can still have its own. Promotions show with icons, grouped by line; entries can be moved up and down or removed one by one, and changes save on their own. The panel shows how much XP a unit from the city starts with and which entries it takes. Plans set earlier show again after loading a game. Open it from the city screen (button next to the city name), the Military Overview or with Shift+T.
+
 ## 8.5.3-B4.6
 
 ### New civilizations

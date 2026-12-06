@@ -141129,49 +141129,85 @@ The ship has weather'd every rack; the prize we sought is won."
 		
 
 		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_BUTTON_TT">
-			<Text>Set promotion order for unit types or combat classes trained in this city (unit-type lists apply before combat-class lists).</Text>
+			<Text>Training Plans: the promotions units take from their starting XP when trained.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TITLE">
-			<Text>Auto-promotions</Text>
+			<Text>Training Plans</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT">
-			<Text>Choose a unit type this city can train.</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_INTRO">
+			<Text>Units take these promotions from their starting XP when they are trained or bought, in this order. A plan applies to all cities unless a city has its own.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT_COMBAT">
-			<Text>Choose a unit combat class this city can train.</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_UNITS">
+			<Text>Units</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TAB_UNITS">
-			<Text>Unit Types</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_PICK">
+			<Text>Choose a unit class on the left.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TAB_COMBAT">
-			<Text>Combat Classes</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_NO_CITY">
+			<Text>You have no city.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COMBAT_PREFIX">
-			<Text>[Combat]</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_CLASS_TT">
+			<Text>Plan for every {1} unit.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_PROMO">
-			<Text>Tap promotions to add in order. The game still requires XP and valid branches at train time.</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_UNIT_TT">
+			<Text>Plan for {1} only. It comes before the {2} plan.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_UNDO">
-			<Text>Remove last</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_UNIT_FIRST">
+			<Text>Comes before the {1} plan.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVED_EMPTY">
-			<Text>Empty</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_OWN_MARK">
+			<Text>own</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVED_HEADER">
-			<Text>Saved Wishlists</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SCOPE_EMPIRE">
+			<Text>All cities</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_CLEAR">
-			<Text>Clear Wishlist</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SCOPE_EMPIRE_TT">
+			<Text>Change the plan of all cities. Cities with their own plan keep it.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVE">
-			<Text>Save Wishlist</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_BACK_TO_EMPIRE_TT">
+			<Text>{1} uses the plan of all cities again.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_ORDER_PREFIX">
-			<Text>Order:</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SCOPE_CITY">
+			<Text>Only {1}</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_STATUS">
-			<Text>Last saved: {1} promotion(s) for {2}.</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SCOPE_CITY_TT">
+			<Text>Give {1} its own plan.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_XP">
+			<Text>{1} from {2}: starts with {3} XP and takes {4_Num} {4_Num: plural 1?promotion; other?promotions;}.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_XP_NONE">
+			<Text>{1} from {2}: starts with {3} XP, not enough for a promotion.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_ORDER">
+			<Text>Order</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_EMPTY">
+			<Text>No promotions yet: click one below.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_ADD">
+			<Text>Promotions: click to add, click again to remove</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_TAKEN">
+			<Text>Taken</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_TAKEN_TT">
+			<Text>Units take it when trained.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SPARE">
+			<Text>Spare</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SPARE_TT">
+			<Text>Taken with more XP, or when an earlier promotion is not possible.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_UP">
+			<Text>Up</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_DOWN">
+			<Text>Down</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_REMOVE">
+			<Text>Remove</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONFIRM_BUTTON">
 			<Text>Confirm</Text>
@@ -141312,9 +141348,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_TRADE_ROUTE_AUTO_RESEND">
 			<Text>Auto-resend</Text>
-		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COPY_ALL">
-			<Text>Copy to all Cities</Text>
 		</Row>
 
 
@@ -145250,6 +145283,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_UNIT_LIST_HELP">
 			<Text>Open the unit list, or close it when it is open.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_TRAINING_PLANS">
+			<Text>Training Plans</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_TRAINING_PLANS_HELP">
+			<Text>Open the training plans, or close them when they are open.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_PROMOTIONS">
 			<Text>Promotions</Text>
 		</Replace>
@@ -146496,7 +146535,6 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_4"><Text>Jörg</Text></Row>
   <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_5"><Text>Jørgen</Text></Row>
   <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_9"><Text>György</Text></Row>
-  <Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_BUTTON"><Text>Auto-promotions…</Text></Row>
   <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_TEXT_1"><Text>
 				Mikhail Sergeyevich Gorbachev was a Soviet and Russian politician who served as the last leader of the Soviet Union from 1985 to the country's dissolution in 1991. He served as General Secretary of the Communist Party of the Soviet Union from 1985 and as the only President of the Soviet Union from 1990 to 1991. Gorbachev was born in Privolnoye, Russian SFSR, to a poor peasant family of Russian and Ukrainian heritage. Although committed to preserving the Soviet state and its Marxist–Leninist ideals, Gorbachev believed significant reform was necessary for its survival. He withdrew troops from the Soviet–Afghan War and embarked on summits with United States president Ronald Reagan to limit nuclear weapons and end the Cold War. Domestically, his policy of glasnost allowed for enhanced freedom of speech and press, while his perestroika sought to decentralize economic decision-making to improve its efficiency. His democratization measures and formation of the elected Congress of People's Deputies undermined the one-party state. Gorbachev declined to intervene militarily when various Warsaw Pact countries abandoned Marxist–Leninist governance in 1989. Internally, Gorbachev wanted to transform the Soviet Union into a less centralized federation but moved towards supporting a loose confederation by April 1991, proposing the New Union Treaty. Growing nationalist sentiment within constituent republics threatened to break up the Soviet Union, leading the hardliners within the Communist Party to launch the unsuccessful coup against Gorbachev in August 1991. In the coup's wake, the Soviet Union dissolved against Gorbachev's wishes.
 			</Text></Row>
