@@ -5497,7 +5497,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GALLERY_STRATEGY"> 
 			<Text>
-				Every city receives a Gallery when you adopt War Heroes. It provides +1 [ICON_HAPPINESS_1] Happiness, an Artist Specialist slot and a Great Work of Art slot. Units trained in the city get +2% [ICON_STRENGTH] Combat Strength per level.
+				Every city receives a Gallery when you adopt War Heroes. It provides +1 [ICON_HAPPINESS_1] Happiness, an Artist Specialist slot and a Great Work of Art slot. Units trained in the city get +3% [ICON_STRENGTH] Combat Strength per level.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GARDEN"> 
@@ -141100,14 +141100,14 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_DIVINE_RIGHT_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Divine Right[ENDCOLOR][NEWLINE][ICON_MINUS]+2 [ICON_HAPPINESS_1] Happiness from cities with a majority religion.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Divine Right[ENDCOLOR][NEWLINE][ICON_MINUS]+2 [ICON_HAPPINESS_1] Happiness and +4 [ICON_PEACE] Faith from cities with a majority religion.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_DIVINE_RIGHT">
 			<Text>Divine Right</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_THREE_FIELD_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Three-Field System[ENDCOLOR][NEWLINE][ICON_MINUS]+1 [ICON_FOOD] Food from Farms and +10 [ICON_CULTURE] Culture whenever a city gains a [ICON_CITIZEN] Population.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Three-Field System[ENDCOLOR][NEWLINE][ICON_MINUS]+1 [ICON_FOOD] Food from Farms and +15 [ICON_CULTURE] Culture whenever a city gains a [ICON_CITIZEN] Population.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_THREE_FIELD">
 			<Text>Three-Field System</Text>
@@ -141199,7 +141199,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 
 		<Row Tag="TXT_KEY_POLICY_WAR_HEROES_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]War Heroes[ENDCOLOR][NEWLINE][ICON_MINUS][ICON_GOLDEN_AGE] Golden Ages last 50% longer.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Gallery[ENDCOLOR] in all cities, which grants +2% [ICON_STRENGTH] Combat Strength per level to all newly trained units as well as an Artist Specialist and Great Work of Art slot.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]War Heroes[ENDCOLOR][NEWLINE][ICON_MINUS][ICON_GOLDEN_AGE] Golden Ages last 50% longer.[NEWLINE][ICON_MINUS] Receive a free [COLOR_POSITIVE_TEXT]Gallery[ENDCOLOR] in all cities, which grants +3% [ICON_STRENGTH] Combat Strength per level to all newly trained units as well as an Artist Specialist and Great Work of Art slot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_WAR_HEROES">
 			<Text>War Heroes</Text>
@@ -141725,7 +141725,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>War Heroes</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_WAR_HEROES_HELP">
-			<Text>+2% [ICON_STRENGTH] Combat Strength per level.</Text>
+			<Text>+3% [ICON_STRENGTH] Combat Strength per level.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_EPIC_TRAINING">
 			<Text>Epic Training</Text>

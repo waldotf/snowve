@@ -41,6 +41,9 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iCulturePerCityGrowth(0),
 	m_iHappinessPerCityWithMajorityReligion(0),
 	m_iFaithPurchaseAllMilitaryUnits(0),
+#ifdef SKIRM_POLICY_FAITH_PER_MAJORITY_RELIGION_CITY
+	m_iFaithPerCityWithMajorityReligion(0),
+#endif
 	m_paiStrategicResourceBaseQuantityModifier(NULL),
 #endif
 	m_iCultureFromKills(0),
@@ -540,6 +543,9 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iCulturePerCityGrowth = kResults.GetInt("CulturePerCityGrowth");
 	m_iHappinessPerCityWithMajorityReligion = kResults.GetInt("HappinessPerCityWithMajorityReligion");
 	m_iFaithPurchaseAllMilitaryUnits = kResults.GetInt("FaithPurchaseAllMilitaryUnits");
+#ifdef SKIRM_POLICY_FAITH_PER_MAJORITY_RELIGION_CITY
+	m_iFaithPerCityWithMajorityReligion = kResults.GetInt("FaithPerCityWithMajorityReligion");
+#endif
 #endif
 	m_iCultureFromKills = kResults.GetInt("CultureFromKills");
 	m_iCultureFromBarbarianKills = kResults.GetInt("CultureFromBarbarianKills");
@@ -1312,6 +1318,13 @@ int CvPolicyEntry::GetFaithPurchaseAllMilitaryUnits() const
 {
 	return m_iFaithPurchaseAllMilitaryUnits;
 }
+
+#ifdef SKIRM_POLICY_FAITH_PER_MAJORITY_RELIGION_CITY
+int CvPolicyEntry::GetFaithPerCityWithMajorityReligion() const
+{
+	return m_iFaithPerCityWithMajorityReligion;
+}
+#endif
 
 int CvPolicyEntry::GetStrategicResourceBaseQuantityModifier(int i) const
 {
@@ -3888,6 +3901,11 @@ int CvPlayerPolicies::GetNumericModifier(PolicyModifierType eType)
 			case POLICYMOD_FAITH_PURCHASE_ALL_MILITARY_UNITS:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetFaithPurchaseAllMilitaryUnits();
 				break;
+#ifdef SKIRM_POLICY_FAITH_PER_MAJORITY_RELIGION_CITY
+			case POLICYMOD_FAITH_PER_CITY_WITH_MAJORITY_RELIGION:
+				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetFaithPerCityWithMajorityReligion();
+				break;
+#endif
 #endif
 			case POLICYMOD_CULTURE_FROM_BARBARIAN_KILLS:
 				rtnValue += m_pPolicies->GetPolicyEntry(i)->GetCultureFromBarbarianKills();

@@ -619,6 +619,8 @@
 #define SKIRM_HAPPINESS_PER_GREAT_WORK_FROM_POLICIES
 #define SKIRM_COMMERCE
 #define SKIRM_FEUDALISM
+/// Policies.FaithPerCityWithMajorityReligion: flat Faith in every own city that has a majority religion (Divine Right); undef SKIRM_POLICY_FAITH_PER_MAJORITY_RELIGION_CITY to compile out.
+#define SKIRM_POLICY_FAITH_PER_MAJORITY_RELIGION_CITY
 /// Policies.NumFreeMountedUnits: one-shot best-available mounted units near capital on adoption (Deus Vult unit pick); undef SKIRM_POLICY_FREE_MOUNTED_UNITS to compile out.
 #define SKIRM_POLICY_FREE_MOUNTED_UNITS
 /// Policy_IncomingTradeRouteBuildingClassProductionModifiers (PolicyType, BuildingClassType, ProductionModifier): building production % in cities receiving an internal (food/production) trade route.

@@ -11,6 +11,10 @@
   - Fortified Cities: cities +20% Combat Strength (was +33%).
   - Fertile Rivers: no more +15% Combat Strength for land units when defending. +1 Food from river tiles as before.
 - Exchange: the opener no longer gives +1 Production in the Capital. +1 Culture in the Capital as before.
+- Art of War – War Heroes: the free Gallery gives newly trained units +3% Combat Strength per level (was +2%).
+- Feudalism:
+  - Three-Field System: +15 Culture whenever a city gains a Population (was +10).
+  - Divine Right: also +4 Faith in every city with a majority religion.
 
 ## 8.5.3-B4.5
 
