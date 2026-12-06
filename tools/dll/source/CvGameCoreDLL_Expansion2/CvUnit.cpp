@@ -9413,6 +9413,13 @@ bool CvUnit::DoSpreadReligion()
 				}
 				else
 #endif
+#ifdef SKIRM_UNIT_KEEP_AFTER_LAST_SPREAD
+				if (getUnitInfo().IsKeepAfterLastSpread())
+				{
+					finishMoves();
+				}
+				else
+#endif
 				{
 					if(IsGreatPerson())
 					{

@@ -115,6 +115,9 @@ public:
 #ifdef SKIRM_TRAIT_GOLDEN_AGE_CULTURE_MODIFIER
 	int GetGoldenAgeCultureModifier() const;
 #endif
+#ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
+	int GetProphetFaithCostModifier() const;
+#endif
 	// Skirm TraitReformation
 	bool IsReligionEnhanceReformation() const;
 #ifdef SKIRM_AKSUM
@@ -477,6 +480,9 @@ protected:
 	int m_iGoldenAgeGreatWriterRateModifier;
 #ifdef SKIRM_TRAIT_GOLDEN_AGE_CULTURE_MODIFIER
 	int m_iGoldenAgeCultureModifier;
+#endif
+#ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
+	int m_iProphetFaithCostModifier;
 #endif
 	int m_iObsoleteTech;
 	int m_iPrereqTech;
@@ -1052,6 +1058,12 @@ public:
 	int GetGoldenAgeCultureModifier() const
 	{
 		return m_iGoldenAgeCultureModifier;
+	};
+#endif
+#ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
+	int GetProphetFaithCostModifier() const
+	{
+		return m_iProphetFaithCostModifier;
 	};
 #endif
 	int GetExtraEmbarkMoves() const
@@ -1850,6 +1862,9 @@ private:
 	int m_iGoldenAgeGreatWriterRateModifier;
 #ifdef SKIRM_TRAIT_GOLDEN_AGE_CULTURE_MODIFIER
 	int m_iGoldenAgeCultureModifier;
+#endif
+#ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
+	int m_iProphetFaithCostModifier;
 #endif
 	int m_iExtraEmbarkMoves;
 	int m_iNaturalWonderFirstFinderGold;
