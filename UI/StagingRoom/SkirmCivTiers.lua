@@ -61,7 +61,8 @@ M.A = {
 	"Wales",
 	"Texas",
 	"Lithuania",
-	"Colombia"
+	"Colombia",
+	"Christian Empire"
 }
 
 M.B = {
@@ -203,6 +204,7 @@ M.CivTypes = {
 	["Carthage"] = "CIVILIZATION_CARTHAGE",
 	["Celts"] = "CIVILIZATION_CELTS",
 	["China"] = "CIVILIZATION_CHINA",
+	["Christian Empire"] = "CIVILIZATION_CHRISTIAN",
 	["Colombia"] = "CIVILIZATION_COLOMBIA",
 	["Commonwealth"] = "CIVILIZATION_JFD_POLAND_LITHUANIA",
 	["Cuba"] = "CIVILIZATION_CUBA",

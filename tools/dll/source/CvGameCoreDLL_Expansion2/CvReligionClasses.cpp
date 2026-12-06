@@ -3183,6 +3183,15 @@ int CvPlayerReligions::GetCostNextProphet(bool bIncludeBeliefDiscounts, bool bAd
 		}
 	}
 
+#ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
+	int iTraitProphetCostMod = m_pPlayer->GetPlayerTraits()->GetProphetFaithCostModifier();
+	if (iTraitProphetCostMod != 0)
+	{
+		iCost *= (100 + iTraitProphetCostMod);
+		iCost /= 100;
+	}
+#endif
+
 	if (bAdjustForSpeedDifficulty)
 	{
 		// Adjust for game speed

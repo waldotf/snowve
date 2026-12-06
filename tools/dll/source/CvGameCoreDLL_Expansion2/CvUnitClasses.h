@@ -59,6 +59,9 @@ public:
 #ifdef SKIRM_UNIT_SPREADS_FOUNDER_RELIGION
 	bool IsSpreadsFounderReligion() const;
 #endif
+#ifdef SKIRM_UNIT_KEEP_AFTER_LAST_SPREAD
+	bool IsKeepAfterLastSpread() const;
+#endif
 	bool IsFoundReligion() const;
 	bool IsRequiresEnhancedReligion() const;
 	bool IsProhibitsSpread() const;
@@ -242,6 +245,9 @@ private:
 	int m_iReligiousStrength;
 #ifdef SKIRM_UNIT_SPREADS_FOUNDER_RELIGION
 	bool m_bSpreadsFounderReligion;
+#endif
+#ifdef SKIRM_UNIT_KEEP_AFTER_LAST_SPREAD
+	bool m_bKeepAfterLastSpread;
 #endif
 	bool m_bFoundReligion;
 	bool m_bRequiresEnhancedReligion;
