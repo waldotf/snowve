@@ -1,34 +1,19 @@
 g_PatchNotes = {
  ID = "8.5.3-B4.5", ModVersion = "Malros Mod 8.5.3-B4.5",
- Subtitle = "Expansion rework, religion and building balance, new wonder models, lobby patch check and turn timer speed",
+ Subtitle = "New civilization The Christian Empire, Art of War, Expansion, Exchange and Feudalism balance, Longswordsmen until Rifling",
  Sections = {
-  { Header = "Policies", Entries = {
-   "[COLOR_YELLOW]Expansion[ENDCOLOR]: Craft Guilds gives +1 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness in every city, and each city raises policy costs 20% less. Fortified Cities: cities +33% [ICON_STRENGTH] Combat Strength. Fertile Rivers: land units +15% [ICON_STRENGTH] Combat Strength when defending. The finisher gives every city a Prefecture (+1 [ICON_PRODUCTION] Production, [ICON_FOOD] Food, [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_HAPPINESS_1] Happiness) and Great Engineers for [ICON_PEACE] Faith from the Renaissance.",
-   "[COLOR_YELLOW]Meritocracy[ENDCOLOR]: also -5% Unhappiness from Citizens. [COLOR_YELLOW]Oligarchy[ENDCOLOR]: its bonuses for every 7 Citizens (was 8). [COLOR_YELLOW]Religious Tolerance[ENDCOLOR]: +1 [ICON_PRODUCTION] Production and +1 [ICON_PEACE] Faith from Temples, no more [ICON_PEACE] Faith from Settlers."
-  } },
-  { Header = "Religion", Entries = {
-   "New enhancer belief [COLOR_YELLOW]Sanctified Innovations[ENDCOLOR]: nine National Wonders, from the Heroic Epic to the Hermitage, can be bought with [ICON_PEACE] Faith and give +1 [ICON_PEACE] Faith, +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science.",
-   "Reworked beliefs: Sages and Analects, Karma, Jesuit Education, Liturgical Drama, Choral Music, Kotel (now +3 [ICON_HAPPINESS_1] Happiness in every Capital following the religion), Church Property, Evangelism, Messenger of the Gods, Goddess of Protection, Vision Quests, Greed, Hawk's Spirit and Obeisance. Defender's Fervor gives +2 [ICON_PRODUCTION] Production from Castles again. Yeshivas cost 150 [ICON_PEACE] Faith."
-  } },
-  { Header = "Buildings and wonders", Entries = {
-   "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: Civil Service, 300 [ICON_PRODUCTION] Production, +2 [ICON_PRODUCTION] Production from Workshops and +50% [ICON_PRODUCTION] Production towards Workshops and Aqueducts.",
-   "[COLOR_YELLOW]Windmill[ENDCOLOR] (and Catnip): +20% [ICON_PRODUCTION] Production towards buildings. [COLOR_YELLOW]Forge[ENDCOLOR]: +1 [ICON_RES_IRON] Iron. Starbucks: Coffee Rush lasts 5 turns.",
-   "Althing, Tintagel Castle, Nine Garrisons, Via Appia and Huey Teocalli have their own 3D models, with a half-built state."
-  } },
   { Header = "Civilizations", Entries = {
-   "[COLOR_YELLOW]Wallachia[ENDCOLOR]: kills in or next to team territory give [ICON_CULTURE] Culture equal to the unit's [ICON_STRENGTH] Combat Strength; Fortified Church +1 [ICON_PEACE] Faith.",
-   "[COLOR_YELLOW]Sim City[ENDCOLOR]: wonders no longer give [ICON_RESEARCH] Science. [COLOR_YELLOW]Moors[ENDCOLOR]: Granadine Cavalry needs 1 Horse. [COLOR_YELLOW]Moldova[ENDCOLOR]: Castel with Machinery. [COLOR_YELLOW]Hittites[ENDCOLOR]: Lion's Gate costs 60 [ICON_PRODUCTION] Production. Colombia moves to tier A."
+   "New: [COLOR_YELLOW]The Christian Empire[ENDCOLOR] (Jesus, A tier): when an enemy kills one of its units, 10% chance the unit returns in the original [ICON_CAPITAL] Capital with 10 HP and its promotions. Communion replaces the Temple, The Pope replaces the Great Prophet.",
+   "Experimental and not drafted: [COLOR_YELLOW]zzAnthropic[ENDCOLOR] (Claude). Every order is typed to Claude in a terminal; its Civilopedia page explains how. Got it by random pick? Ctrl+Shift+F12 gives normal control."
   } },
-  { Header = "Lobby and multiplayer", Entries = {
-   "Patch check: when a player joins, the host tells the lobby if they have another build or other mods installed.",
-   "Ready only counts once every slot is filled and connected; clicked earlier, it readies you up by itself.",
-   "Tech cost: each player's first 5 cities (Advanced Options) no longer make techs more expensive.",
-   "Turn timer: the host can speed it up (1x to 16x), a network game loaded from a save starts paused, and turns are held while no human is in the game.",
-   "Click a civ icon or portrait in the lobby to open it in the Civilopedia."
+  { Header = "Policies", Entries = {
+   "[COLOR_YELLOW]Art of War[ENDCOLOR]: Epic Training +5 XP for every Great Work in the city (was +8). Rallying Cry: Great Works give +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food and +2 [ICON_GOLD] Gold ([ICON_FOOD] Food instead of [ICON_CULTURE] Culture). War Heroes: +3% [ICON_STRENGTH] Combat Strength per level (was +2%).",
+   "[COLOR_YELLOW]Expansion[ENDCOLOR]: Fortified Cities +20% city [ICON_STRENGTH] Combat Strength (was +33%). Fertile Rivers no longer gives land units +15% [ICON_STRENGTH] Combat Strength when defending.",
+   "[COLOR_YELLOW]Exchange[ENDCOLOR]: the opener no longer gives +1 [ICON_PRODUCTION] Production in the [ICON_CAPITAL] Capital.",
+   "[COLOR_YELLOW]Feudalism[ENDCOLOR]: Three-Field System +15 [ICON_CULTURE] Culture whenever a city grows (was +10). Divine Right: also +4 [ICON_PEACE] Faith in every city with a majority religion."
   } },
-  { Header = "Interface and fixes", Entries = {
-   "Map option [COLOR_YELLOW]High Contrast Civ Colors[ENDCOLOR]. Notifications: a Dismiss all button and Shift+D. Unit list: Promotions and Health columns, Shift+F3 opens it.",
-   "[COLOR_YELLOW]Bavaria[ENDCOLOR]: the Schloss gets its Feudalism [ICON_PRODUCTION] Production with the finisher, like for the other trees."
+  { Header = "Units", Entries = {
+   "Longswordsmen and their unique replacements (Berserker, Reisl95tufer, Razeshi, Greatsword, Uruk-hai) can be built until Rifling (was Gunpowder, Berserker Metallurgy)."
   } }
  }
 };
