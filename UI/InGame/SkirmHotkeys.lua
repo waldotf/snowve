@@ -805,8 +805,9 @@ function OnCategoryButtonClick( cat )
 end
 
 local function SetActionIcon( instance, category, row )
-	-- rawget: GameInfo rows log "Cannot find key" for a missing column
-	local iconTexture = type( row ) == "table" and rawget( row, "IconTexture" ) or nil;
+	-- Only mod actions (g_CustomActions) have IconTexture; asking a GameInfo row for a column it lacks logs "Cannot find
+	-- key", and the game's Lua has no rawget.
+	local iconTexture = category == CUSTOM_CATEGORY and row.IconTexture or nil;
 	if iconTexture ~= nil then	-- Mod actions: the 32px icon at the top left of the texture
 		instance.HotkeyDescriptionIcon32:SetTexture( iconTexture );
 		instance.HotkeyDescriptionIcon32:SetTextureOffsetVal( 0, 0 );
