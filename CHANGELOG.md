@@ -10,6 +10,10 @@
 
 - Defender's Fervor: +1 Gold now comes from Walls instead of every city following this religion. +1 Food and +1 Production per following city, +1 Happiness from Walls and +2 Production from Castles as before.
 
+### Units
+
+- Mounted ranged units (e.g. Chariot Archers, War Elephants, Granadine Cavalry, Tachanka) can no longer take Logistics, so they cannot move after attacking. The Keshik and the Camel Archer still can. Range and March stay.
+
 ### Civilizations
 
 - The Christian Empire – Communion: the texts name Catholicism instead of Christianity and show the religion icons the bonuses depend on.
@@ -21,6 +25,7 @@
 
 ### Fixes
 
+- Tabor: its texts now say that it grants Logistics to all units on its tile, mounted ranged units included, as it already did.
 - Fixed a crash when the game sent a notification to a player that cannot receive any (crash report from a B4.5 game).
 - Rashidun's Mosques without the belief and the Estate's Happiness from worked Horses, Sheep and Cattle now come from the game data, as intended; until now they only worked through workarounds. No change in game.
 - Hotkey manager: no longer writes hundreds of error lines to Lua.log at every game start.

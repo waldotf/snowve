@@ -99,7 +99,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 
 ## Units, buildings and wonders
 
-- Archers cannot take Targeting. Siege units cannot take Range or Logistics.
+- Archers cannot take Targeting. Siege units cannot take Range or Logistics. Mounted ranged units cannot take Logistics.
 - Repairing a pillaged road or improvement takes several turns.
 - Longswordsmen and their unique replacements can be built until Rifling.
 - **Hanging Gardens**: 225 Production. +8 Food.

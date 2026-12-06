@@ -82,7 +82,7 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]Sanctified Innovations[ENDCOLOR] (enhancer): Heroic Epic, National Epic, Grand Temple, National Treasury, Circus Maximus, National College, Ironworks, Oxford University and Hermitage can be purchased with [ICON_PEACE] Faith (200, +50 per city) and give +1 [ICON_PEACE] Faith, +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science."
   } },
   { Header = "Units, buildings and wonders", Entries = {
-   "Archers cannot take Targeting. Siege units cannot take Range or Logistics.",
+   "Archers cannot take Targeting. Siege units cannot take Range or Logistics. Mounted ranged units cannot take Logistics.",
    "Repairing a pillaged road or improvement takes several turns.",
    "Longswordsmen and their unique replacements can be built until Rifling.",
    "[COLOR_YELLOW]Hanging Gardens[ENDCOLOR]: 225 [ICON_PRODUCTION] Production. +8 [ICON_FOOD] Food.",
