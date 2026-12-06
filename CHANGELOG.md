@@ -5,6 +5,7 @@
 ### New civilizations
 
 - **The Christian Empire** (Jesus, A) – When an enemy kills one of its units, 10% chance the unit returns in the original Capital with 10 HP and its promotions. Communion replaces the Temple. The Pope replaces the Great Prophet.
+- **Anthropic** (Claude, experimental, not in the drafter) – All orders are given by prompting Claude in the Claude terminal; the rest of the interface cannot be clicked. The Civilopedia page explains the first prompts; Ctrl+Shift+F12 gives normal control if you got the civ by accident (everyone sees a chat line). The AI never plays it. Slop Machine replaces the Library: while you own one, +1 Science for every 5 Science and +1 Culture for every 5 Culture of your teammates. Death Bot replaces the Giant Death Robot: available with Combustion, 90 Combat Strength, +100% Combat Strength when attacking non-mechanized units.
 
 ### Social policies
 

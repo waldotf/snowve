@@ -1394,6 +1394,8 @@ ContextPtr:LoadNewContext("SkirmHotkeys")
 ContextPtr:LoadNewContext("SkirmDismissAll")
 ContextPtr:LoadNewContext("SkirmUnitListKey")
 ContextPtr:LoadNewContext("revealsides")
+-- Anthropic: the Claude terminal. Loaded last, so it lies above the other in-game contexts.
+ContextPtr:LoadNewContext("SkirmClaude")
 Events.SequenceGameInitComplete.Add(function()
 	if not Game.GetNativeCivRulesVersion or Game.GetNativeCivRulesVersion() ~= 1 or not Game.GetNativeCreativeNotificationType then
 		Events.GameplayAlertMessage("[COLOR_NEGATIVE_TEXT]Malros 8.5.3-B4.5: wrong DLL installed. Use the DLL supplied with this test build.[ENDCOLOR]");

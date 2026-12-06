@@ -11613,6 +11613,7 @@ int CvPlayer::GetTotalJONSCulturePerTurnTimes100() const
 #ifdef SKIRM_EXCHANGE
 	iCulturePerTurn += GetYieldFromMilitaryStandingOnOwnCaravanRoutes(YIELD_CULTURE) * 100;
 	iCulturePerTurn += GetYieldFromExtraLuxuryPolicies(YIELD_CULTURE) * 100;
+	iCulturePerTurn += NativeCivs::SlopTimes100(*this, YIELD_CULTURE);
 #endif
 #else
 	iCulturePerTurn += GetJONSCulturePerTurnFromCities();
@@ -11638,6 +11639,7 @@ int CvPlayer::GetTotalJONSCulturePerTurnTimes100() const
 #ifdef SKIRM_EXCHANGE
 	iCulturePerTurn += GetYieldFromMilitaryStandingOnOwnCaravanRoutes(YIELD_CULTURE);
 	iCulturePerTurn += GetYieldFromExtraLuxuryPolicies(YIELD_CULTURE);
+	iCulturePerTurn += NativeCivs::SlopTimes100(*this, YIELD_CULTURE) / 100;
 #endif
 #endif
 
@@ -21058,6 +21060,8 @@ int CvPlayer::GetScienceTimes100() const
 	iValue += GetYieldFromExtraLuxuryPolicies(YIELD_SCIENCE) * 100;
 #endif
 
+	// Anthropic: Slop Machine
+	iValue += NativeCivs::SlopTimes100(*this, YIELD_SCIENCE);
 	// If we have a negative Treasury + GPT then it gets removed from Science
 	iValue += GetScienceFromBudgetDeficitTimes100();
 
