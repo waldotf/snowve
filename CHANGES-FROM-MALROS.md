@@ -99,6 +99,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 
 - Archers cannot take Targeting. Siege units cannot take Range or Logistics.
 - Repairing a pillaged road or improvement takes several turns.
+- Longswordsmen and their unique replacements can be built until Rifling.
 - **Hanging Gardens**: 225 Production. +8 Food.
 - **Forbidden Palace**: Civil Service, 300 Production. +2 Production from Workshops, +50% Production towards Workshops and Aqueducts.
 - **Althing, Tintagel Castle, Nine Garrisons, Via Appia, Huey Teocalli**: own 3D models with a half-built state (were borrowed from Petra, the Porcelain Tower and the Hanging Gardens).

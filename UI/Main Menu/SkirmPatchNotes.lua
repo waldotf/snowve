@@ -97,6 +97,7 @@ g_MalrosChanges = {
   { Header = "Units, buildings and wonders", Entries = {
    "Archers cannot take Targeting. Siege units cannot take Range or Logistics.",
    "Repairing a pillaged road or improvement takes several turns.",
+   "Longswordsmen and their unique replacements can be built until Rifling.",
    "[COLOR_YELLOW]Hanging Gardens[ENDCOLOR]: 225 [ICON_PRODUCTION] Production. +8 [ICON_FOOD] Food.",
    "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: Civil Service, 300 [ICON_PRODUCTION] Production. +2 [ICON_PRODUCTION] Production from Workshops, +50% [ICON_PRODUCTION] Production towards Workshops and Aqueducts.",
    "[COLOR_YELLOW]Althing, Tintagel Castle, Nine Garrisons, Via Appia, Huey Teocalli[ENDCOLOR]: own 3D models with a half-built state.",
