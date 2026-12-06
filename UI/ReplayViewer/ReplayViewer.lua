@@ -1278,14 +1278,89 @@ function SetCurrentPanel(panelIndex)
 	CurrentPanelIndex = panelIndex;
 end
 
+-- Graphs that bundle several datasets behind one entry, picked with the graph group pulldown.
+-- Members are named after their dataset and sorted by name; Default marks the entry shown first.
+local g_GraphGroups = {
+	REPLAYDATASET_COMBATGROUP = {
+		Members = {
+			{ Type = "REPLAYDATASET_FIGHTINGABILITY", Default = true },
+			{ Type = "REPLAYDATASET_UNITSDAMAGEHEALED" },
+			{ Type = "REPLAYDATASET_NUMKILLEDUNITS" },
+			{ Type = "REPLAYDATASET_NUMLOSTUNITS" },
+		},
+	},
+	REPLAYDATASET_UNITSGROUP = {
+		Members = {
+			{ Type = "REPLAYDATASET_NUMTRAINEDUNITS", Default = true },
+			{ Type = "REPLAYDATASET_GOLDSPENTUPGRADES" },
+			{ Type = "REPLAYDATASET_MILITARYMIGHT" },
+		},
+	},
+};
+
+-- Graph names without icons or other [] markup, for sorting
+local function GetGraphSortName(name)
+	return (name:gsub("%[[^%]]*%]", ""):gsub("%s+", " "):gsub("^ ", ""):gsub(" $", ""));
+end
+
+-- Sort entries by name and return the index of the Default one
+local function SortGraphGroupEntries(entries)
+	table.sort(entries, function(a, b)
+		return Locale.Compare(GetGraphSortName(a.Name), GetGraphSortName(b.Name)) == -1;
+	end);
+	for i, entry in ipairs(entries) do
+		if(entry.Default) then
+			return i;
+		end
+	end
+	return 1;
+end
+
+-- Datasets reached through a group's entry instead of their own
+local g_GraphGroupMembers = {};
+for _, group in pairs(g_GraphGroups) do
+	for _, member in ipairs(group.Members) do
+		member.Name = Locale.ConvertTextKey(GameInfo.ReplayDataSets[member.Type].Description);
+		g_GraphGroupMembers[member.Type] = true;
+	end
+	group.Choice = SortGraphGroupEntries(group.Members);
+end
+
+local function RefreshGraphGroupPulldown(groupType, group)
+	local pulldown = Controls.GraphGroupPulldown;
+	pulldown:ClearEntries();
+	for i, member in ipairs(group.Members) do
+		local controlTable = {};
+		pulldown:BuildEntry( "InstanceOne", controlTable );
+		controlTable.Button:SetText(member.Name);
+		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
+			group.Choice = i;
+			SetCurrentGraphDataSet(groupType);
+		end);
+	end
+	pulldown:CalculateInternals();
+	pulldown:GetButton():SetText(group.Members[group.Choice].Name);
+end
+
 function SetCurrentGraphDataSet(dataSetIndex)
 
 	local ds = GameInfo.ReplayDataSets[dataSetIndex];
-	local graphDataSetPulldownButton = Controls.GraphDataSetPulldown:GetButton();
-	graphDataSetPulldownButton:LocalizeAndSetText(ds.Description);
+	local group = g_GraphGroups[ds.Type];
+
+	-- A grouped graph shares the row with its group pulldown, so it uses the narrower graph name box
+	Controls.GraphDataSetPulldown:SetHide(group ~= nil);
+	Controls.GraphDataSetPulldownNarrow:SetHide(group == nil);
+	Controls.GraphGroupPulldown:SetHide(group == nil);
+	Controls.GraphDataSetPulldown:GetButton():LocalizeAndSetText(ds.Description);
+	Controls.GraphDataSetPulldownNarrow:GetButton():LocalizeAndSetText(ds.Description);
 	
 	local graphPanel = Panels[2];
-	graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
+	if(group ~= nil) then
+		RefreshGraphGroupPulldown(ds.Type, group);
+		graphPanel.CurrentGraphDataSetIndex = group.Members[group.Choice].Type;
+	else
+		graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
+	end
 	graphPanel:DrawGraph();
 end
 
@@ -1306,11 +1381,11 @@ function Refresh()
 	
 	SetCurrentPanel(1);
 
-	-- Get First Dataset Type (lowest ID, ID 0 first)
+	-- Get First Dataset Type (lowest ID, ID 0 first), skipping datasets shown inside a group
 	local firstDataSet;
 	local lowestID = nil;
 	for row in GameInfo.ReplayDataSets() do
-		if(lowestID == nil or row.ID < lowestID) then
+		if(not g_GraphGroupMembers[row.Type] and (lowestID == nil or row.ID < lowestID)) then
 			lowestID = row.ID;
 			firstDataSet = row.Type;
 		end
@@ -1476,26 +1551,29 @@ replayInfoPulldown:CalculateInternals();
 
 function RefreshGraphDataSets()		
 	
-	local graphDataSetPulldown = Controls.GraphDataSetPulldown;
-	graphDataSetPulldown:ClearEntries();
-	
 	local graphEntries = {};
 	for row in GameInfo.ReplayDataSets() do
-		table.insert(graphEntries, {Locale.Lookup(row.Description), row.Type, row.ID});
+		-- Members of a graph group are reached through the group's entry
+		if(not g_GraphGroupMembers[row.Type]) then
+			table.insert(graphEntries, {Locale.Lookup(row.Description), row.Type, row.ID});
+		end
 	end	
 	
 	table.sort(graphEntries, function(a,b) return a[3] < b[3]; end);
 	
-	for i,v in ipairs(graphEntries) do
-		local controlTable = {};
-		graphDataSetPulldown:BuildEntry( "InstanceOne", controlTable );
-		controlTable.Button:LocalizeAndSetText(v[1]);
+	for _, graphDataSetPulldown in ipairs({ Controls.GraphDataSetPulldown, Controls.GraphDataSetPulldownNarrow }) do
+		graphDataSetPulldown:ClearEntries();
+		for i,v in ipairs(graphEntries) do
+			local controlTable = {};
+			graphDataSetPulldown:BuildEntry( "InstanceOne", controlTable );
+			controlTable.Button:LocalizeAndSetText(v[1]);
 
-		controlTable.Button:RegisterCallback(Mouse.eLClick, function()
-			SetCurrentGraphDataSet(v[2]);
-		end);
+			controlTable.Button:RegisterCallback(Mouse.eLClick, function()
+				SetCurrentGraphDataSet(v[2]);
+			end);
+		end
+		graphDataSetPulldown:CalculateInternals();
 	end
-	graphDataSetPulldown:CalculateInternals();
 	
 end
 

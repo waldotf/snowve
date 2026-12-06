@@ -229,6 +229,9 @@
 			</Box>
 
 			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="500,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="0,-35" ID="GraphDataSetPulldown" />
+			<!-- Narrower copy shown on grouped graphs (Combat, Units), beside the pulldown that picks the graph inside the group -->
+			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="320,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="0,-35" ID="GraphDataSetPulldownNarrow" Hidden="1" />
+			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="330,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="325,-35" ID="GraphGroupPulldown" Hidden="1" />
 			<Label Anchor="L,T" Offset="170,2" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="GraphStartTurnLabel" String="Start: Turn 0" />
 			<Slider ID="GraphStartTurnSlider" Anchor="L,T" Offset="290,3" Length="250" Style="Slider" WheelSteps="10" />
 			<Label Anchor="L,T" Offset="550,2" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="GraphEndTurnLabel" String="End: Turn 0" />

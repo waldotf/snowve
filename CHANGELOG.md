@@ -24,6 +24,10 @@
 
 - Longswordsmen and their unique replacements (Berserker, Reisläufer, Razeshi, Greatsword, Uruk-hai) can be built until Rifling (was Gunpowder, Berserker Metallurgy).
 
+### Interface
+
+- Replay graphs: Combat and Units entries, each with a second pulldown for the graph inside. Combat holds Fighting Ability, Damage Healed, Number of Killed Units and Number of Lost Units; Units holds Number of Trained Units, Gold Spent on Upgrades and Military Might.
+
 ## 8.5.3-B4.5
 
 ### Social policies
