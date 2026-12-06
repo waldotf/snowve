@@ -275,6 +275,7 @@ local function MakePlayer( iID, sCiv, tUnits, tCities, iTeam )
 	function p:GetCivilizationType() return GameInfoTypes[ sCiv ]; end
 	function p:GetCivilizationAdjectiveKey() return sCiv == "CIVILIZATION_FRANCE" and "French" or "Anthropic"; end
 	function p:GetCivilizationShortDescriptionKey() return "Anthropic"; end
+	function p:GetCivilizationDescriptionKey() return "Anthropic"; end
 	function p:Units() local i = 0; return function() i = i + 1; return self.units[ i ]; end; end
 	function p:Cities() local i = 0; return function() i = i + 1; return self.cities[ i ]; end; end
 	function p:GetUnitByID( id ) for _, u in ipairs( self.units ) do if u.id == id then return u; end end end

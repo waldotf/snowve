@@ -147830,7 +147830,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_BUILD_BUGANDA_LAKE"><Text>Construct a Kabaka's Lake</Text></Replace>
   <Replace Tag="TXT_KEY_BUILD_BUGANDA_LAKE_HELP"><Text>+2 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold. Build on flat land in friendly team territory by the coast, a river or fresh water. Cannot be built next to another Kabaka's Lake.</Text></Replace>
   <Replace Tag="TXT_KEY_CIV_ANTHROPIC_DESC"><Text>Anthropic</Text></Replace>
-  <Replace Tag="TXT_KEY_CIV_ANTHROPIC_SHORT_DESC"><Text>Anthropic</Text></Replace>
+  <Replace Tag="TXT_KEY_CIV_ANTHROPIC_SHORT_DESC"><Text>zzAnthropic</Text></Replace>
   <Replace Tag="TXT_KEY_CIV_ANTHROPIC_ADJECTIVE"><Text>Anthropic</Text></Replace>
   <Replace Tag="TXT_KEY_CIV5_ANTHROPIC"><Text>Anthropic</Text></Replace>
   <Replace Tag="TXT_KEY_CIV5_ANTHROPIC_HEADING_1"><Text>History</Text></Replace>

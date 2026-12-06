@@ -5953,7 +5953,7 @@ local function Init()
 	if g_tAuto and pPlayer:IsTurnActive() then StartAutoTurn(); end
 	if not g_bGreeted then
 		g_bGreeted = true;
-		Say( "Hello! I'm Claude, and I'll be running " .. Txt( pPlayer:GetCivilizationShortDescriptionKey() ) .. " for you. Everything goes through me: just tell me what to do. Say \"help\" for examples." );
+		Say( "Hello! I'm Claude, and I'll be running " .. Txt( pPlayer:GetCivilizationDescriptionKey() ) .. " for you. Everything goes through me: just tell me what to do. Say \"help\" for examples." );
 		Say( "Got Anthropic by accident (random civ)? Ctrl+Shift+F12 gives you normal mouse and keyboard control for this game; everyone will see a chat line about it." );
 	end
 	Controls.Prompt:TakeFocus();

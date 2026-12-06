@@ -3,7 +3,7 @@
 <GameData>
   <Language_en_US>
     <Replace Tag="TXT_KEY_CIV_ANTHROPIC_DESC"><Text>Anthropic</Text></Replace>
-    <Replace Tag="TXT_KEY_CIV_ANTHROPIC_SHORT_DESC"><Text>Anthropic</Text></Replace>
+    <Replace Tag="TXT_KEY_CIV_ANTHROPIC_SHORT_DESC"><Text>zzAnthropic</Text></Replace>
     <Replace Tag="TXT_KEY_CIV_ANTHROPIC_ADJECTIVE"><Text>Anthropic</Text></Replace>
     <Replace Tag="TXT_KEY_CIV5_ANTHROPIC"><Text>Anthropic</Text></Replace>
     <Replace Tag="TXT_KEY_CIV5_ANTHROPIC_HEADING_1"><Text>History</Text></Replace>
