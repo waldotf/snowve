@@ -63403,14 +63403,13 @@
 			<Help>TXT_KEY_WONDER_ANNISTON_ARMORY_HELP</Help>
 			<Quote>TXT_KEY_WONDER_ANNISTON_ARMORY_QUOTE</Quote>
 			<NukeImmune>true</NukeImmune>
-			<Cost>1060</Cost>
+			<Cost>1203</Cost>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>100</ConquestProb>
 			<BuildingClass>BUILDINGCLASS_ANNISTON_ARMORY</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_MILITARY_ACADEMY</ArtDefineTag>
-			<MaxStartEra>ERA_MODERN</MaxStartEra>
-			<PrereqTech>TECH_BALLISTICS</PrereqTech>
+			<PrereqTech>TECH_COMBINED_ARMS</PrereqTech>
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 			<GreatPeopleRateChange>1</GreatPeopleRateChange>
 			<DisplayPosition>2</DisplayPosition>
