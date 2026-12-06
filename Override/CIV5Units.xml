@@ -190878,6 +190878,7 @@
 		<Column name="AllowsGoldScienceConversion" type="boolean" default="false" />
 		<Column name="CulturePerCityGrowth" type="INTEGER" default="0" />
 		<Column name="HappinessPerCityWithMajorityReligion" type="INTEGER" default="0" />
+		<Column name="FaithPerCityWithMajorityReligion" type="INTEGER" default="0" />
 		<Column name="FaithPurchaseAllMilitaryUnits" type="boolean" default="false" />
 		<Column name="GreatWorkBuildingTrainedUnitXP" type="INTEGER" default="0" />
 		<Column name="GoldenAgeTurnsFromGreatWorkCreated" type="INTEGER" default="0" />
@@ -197209,7 +197210,7 @@
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
-			<CulturePerCityGrowth>10</CulturePerCityGrowth>
+			<CulturePerCityGrowth>15</CulturePerCityGrowth>
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
 			<CulturePerTechResearched>0</CulturePerTechResearched> 
 			<CultureImprovementChange>0</CultureImprovementChange> 
@@ -197370,6 +197371,7 @@
 			<Level>0</Level> 
 			<PolicyCostModifier>0</PolicyCostModifier> 
 			<HappinessPerCityWithMajorityReligion>2</HappinessPerCityWithMajorityReligion>
+			<FaithPerCityWithMajorityReligion>4</FaithPerCityWithMajorityReligion>
 			<CulturePerCity>0</CulturePerCity> 
 			<CulturePerWonder>0</CulturePerWonder> 
 			<CultureWonderMultiplier>0</CultureWonderMultiplier> 
@@ -271060,7 +271062,7 @@
 			<PortraitIndex>59</PortraitIndex> 
 			<IconAtlas>ABILITY_ATLAS</IconAtlas> 
 			<CannotBeChosen>true</CannotBeChosen> 
-			<CombatBonusPerLevel>2</CombatBonusPerLevel>
+			<CombatBonusPerLevel>3</CombatBonusPerLevel>
 		</Row>
 		<Row>  
 			<Type>PROMOTION_COLORADO</Type> 

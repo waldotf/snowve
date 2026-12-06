@@ -51,6 +51,10 @@ public:
 	int GetHappinessPerCityWithMajorityReligion() const;
 	/// Enables Holy Warriors-style faith purchasing for all military units.
 	int GetFaithPurchaseAllMilitaryUnits() const;
+#ifdef SKIRM_POLICY_FAITH_PER_MAJORITY_RELIGION_CITY
+	/// Flat Faith in every own city that currently has a majority religion.
+	int GetFaithPerCityWithMajorityReligion() const;
+#endif
 	/// Percent modifier (can be negative) on this resource's current strategic total; SQL Policy_StrategicResourceBaseQuantityModifiers.
 	int GetStrategicResourceBaseQuantityModifier(int i) const;
 #endif
@@ -494,6 +498,9 @@ private:
 	int m_iCulturePerCityGrowth;
 	int m_iHappinessPerCityWithMajorityReligion;
 	int m_iFaithPurchaseAllMilitaryUnits;
+#ifdef SKIRM_POLICY_FAITH_PER_MAJORITY_RELIGION_CITY
+	int m_iFaithPerCityWithMajorityReligion;
+#endif
 	int* m_paiStrategicResourceBaseQuantityModifier;
 #endif
 	int m_iCultureFromKills;
@@ -1087,6 +1094,9 @@ enum PolicyModifierType
 	POLICYMOD_CULTURE_PER_CITY_GROWTH,
 	POLICYMOD_HAPPINESS_PER_CITY_WITH_MAJORITY_RELIGION,
 	POLICYMOD_FAITH_PURCHASE_ALL_MILITARY_UNITS,
+#ifdef SKIRM_POLICY_FAITH_PER_MAJORITY_RELIGION_CITY
+	POLICYMOD_FAITH_PER_CITY_WITH_MAJORITY_RELIGION,
+#endif
 #endif
 #ifdef SKIRM_EXCHANGE
 	/// Sum with other policies: percent faster movement along roads/railroads for land non-combat units (lower tile cost).

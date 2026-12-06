@@ -10901,7 +10901,17 @@ void CvCity::ChangeFaithPerTurnFromBuildings(int iChange)
 int CvCity::GetFaithPerTurnFromPolicies() const
 {
 	VALIDATE_OBJECT
+#ifdef SKIRM_POLICY_FAITH_PER_MAJORITY_RELIGION_CITY
+	int iValue = m_iFaithPerTurnFromPolicies;
+	const int iFaithPerMajorityReligionCity = GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_FAITH_PER_CITY_WITH_MAJORITY_RELIGION);
+	if(iFaithPerMajorityReligionCity != 0 && GetCityReligions()->GetReligiousMajority() > RELIGION_PANTHEON)
+	{
+		iValue += iFaithPerMajorityReligionCity;
+	}
+	return iValue;
+#else
 	return m_iFaithPerTurnFromPolicies;
+#endif
 }
 
 //	--------------------------------------------------------------------------------
