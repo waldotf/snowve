@@ -52,6 +52,12 @@ function OnClose()
 end
 Controls.CloseButton:RegisterCallback( Mouse.eLClick, OnClose);
 
+-- The training plans panel is not a popup and would sit below this screen, so close this one first
+Controls.TrainingPlansButton:RegisterCallback( Mouse.eLClick, function()
+	OnClose();
+	LuaEvents.SkirmTrainingPlansOpen();
+end );
+
 
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
