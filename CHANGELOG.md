@@ -4,7 +4,7 @@
 
 ### New civilizations
 
-- **Anthropic** (Claude, not in the drafter) – All orders are given by prompting Claude in the Claude terminal; the rest of the interface cannot be clicked. Slop Machine replaces the Library: while you own one, +1 Science for every 5 Science and +1 Culture for every 5 Culture of your teammates. Death Bot replaces the Giant Death Robot: available with Combustion, 90 Combat Strength, +100% Combat Strength when attacking non-mechanized units.
+- **Anthropic** (Claude, experimental, not in the drafter) – All orders are given by prompting Claude in the Claude terminal; the rest of the interface cannot be clicked. The Civilopedia page explains the first prompts; Ctrl+Shift+F12 gives normal control if you got the civ by accident (everyone sees a chat line). The AI never plays it. Slop Machine replaces the Library: while you own one, +1 Science for every 5 Science and +1 Culture for every 5 Culture of your teammates. Death Bot replaces the Giant Death Robot: available with Combustion, 90 Combat Strength, +100% Combat Strength when attacking non-mechanized units.
 
 ### Social policies
 
