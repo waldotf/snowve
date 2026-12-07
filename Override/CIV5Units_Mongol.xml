@@ -145165,6 +145165,69 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_SETTLE_PLAN_ARROW_LIMIT">
 			<Text>You already have {1_Num} arrows. Clear one (press {2_Key} on its start or end tile) to draw a new one.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_BUTTON">
+			<Text>Reload from Autosave</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_BUTTON_TT">
+			<Text>[COLOR_POSITIVE_TEXT]Reload from Autosave[ENDCOLOR][NEWLINE]Take everyone back to the main menu and host a lobby with the previous turn's AutoSave_Post_ save.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_TITLE">
+			<Text>Reload from Autosave</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_CONFIRM">
+			<Text>Reload the game from the autosave of turn {1_Turn} ({2_File})?[NEWLINE][NEWLINE]Everyone returns to the main menu. Your game then hosts a lobby with this save; the other players join it there (invite them, or they find it in the server list if the game is public). Ready up and launch from the staging room as after a manual reload.[NEWLINE][NEWLINE]Everything played since that save is lost.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_YES">
+			<Text>Reload</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_NO">
+			<Text>Cancel</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_NO_SAVE">
+			<Text>No AutoSave_Post_ save of the previous turn was found among the multiplayer autosaves, so the game can't be reloaded from one.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SAVE_RELOAD_BUTTON">
+			<Text>Save and Reload</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SAVE_RELOAD_BUTTON_TT">
+			<Text>[COLOR_POSITIVE_TEXT]Save and Reload[ENDCOLOR][NEWLINE]Save the game as it is now, take everyone back to the main menu and host a lobby with that save. Nothing is lost: for a desync or a stuck game.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SAVE_RELOAD_TITLE">
+			<Text>Save and Reload</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SAVE_RELOAD_CONFIRM">
+			<Text>Save the game as it is now (turn {1_Turn}) and reload it?[NEWLINE][NEWLINE]Everyone returns to the main menu. Your game then hosts a lobby with this save (SkirmReload); the other players join it there (invite them, or they find it in the server list if the game is public). Ready up and launch from the staging room as after a manual reload.[NEWLINE][NEWLINE]Nothing played so far is lost.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SAVE_RELOAD_NO_SAVE">
+			<Text>The save made for Save and Reload (SkirmReload, this turn) wasn't found among the multiplayer saves, so the game can't be reloaded from it.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_LOCAL_BUTTON_TT">
+			<Text>[COLOR_POSITIVE_TEXT]Reload from Autosave[ENDCOLOR][NEWLINE]Leave the game and host a lobby with the previous turn's AutoSave_Post_ save. Only you leave: the other players stay in the game.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SAVE_RELOAD_LOCAL_BUTTON_TT">
+			<Text>[COLOR_POSITIVE_TEXT]Save and Reload[ENDCOLOR][NEWLINE]Save the game as it is now, leave it and host a lobby with that save. Only you leave: the other players stay in the game.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_LOCAL_CONFIRM">
+			<Text>Leave the game and host a lobby with the autosave of turn {1_Turn} ({2_File})?[NEWLINE][NEWLINE]Only you leave: the other players stay in this game and aren't told.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_SAVE_RELOAD_LOCAL_CONFIRM">
+			<Text>Save the game as it is now (turn {1_Turn}), leave it and host a lobby with that save (SkirmReload)?[NEWLINE][NEWLINE]Only you leave: the other players stay in this game and aren't told.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_LEAVING_LOCAL">
+			<Text>Leaving the game to host the save...</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_LEAVING_HOST">
+			<Text>Reloading: leaving to host the save...</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_LEAVING">
+			<Text>{1_Host} is reloading the game. Returning to the main menu: join their lobby from there.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_JOIN">
+			<Text>The host is reloading the game and hosting a lobby with the save. Join it: accept the host's invite, or find it in the multiplayer server list if the game is public.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_RELOAD_FAILED">
+			<Text>The reload couldn't carry on by itself. Host the save (the autosave, or SkirmReload for Save and Reload) from Multiplayer > Host Game > Load Game, or join the host's lobby.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_VP_TAB_VICTORY">
 			<Text>Victory Progress</Text>
 		</Replace>

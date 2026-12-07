@@ -4,7 +4,8 @@
 -- Snowve: copy of the BNW file (Assets/DLC/Expansion2/UI/InGame/WorldView/DiploCorner.lua),
 -- also used by EUI, which ships only its own DiploCorner.xml. The one change: city spot mark
 -- lines (a "{SKP" code, see UI/InGame/SkirmSettlePlans.lua) are not shown and do not ding, so
--- placing, removing or syncing a mark leaves no trace in the chat panel. The Victory Progress entry is named
+-- placing, removing or syncing a mark leaves no trace in the chat panel. The same for "{SNR" lines (the host's
+-- Reload from Autosave / Save and Reload, UI/InGame/SkirmReload.lua). The Victory Progress entry is named
 -- "Team Graphs", the tab that screen opens on (from Snowve); EUI picks a button's icon by its text, so that entry
 -- names its icon in art.
 -------------------------------------------------
@@ -141,7 +142,7 @@ local bFlipper = false;
 function OnChat( fromPlayer, toPlayer, text, eTargetType )
 
 	-- Snowve: city spot marks (UI/InGame/SkirmSettlePlans.lua) travel as chat; keep them out of the chat panel
-	if text ~= nil and string.find( text, "{SKP", 1, true ) ~= nil then
+	if text ~= nil and ( string.find( text, "{SKP", 1, true ) ~= nil or string.find( text, "{SNR", 1, true ) ~= nil ) then
 		return;
 	end
 

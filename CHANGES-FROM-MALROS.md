@@ -136,5 +136,6 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - Main menu: patch notes, own backgrounds and music, own version name.
 - Installer: `Malros-Mod-Installer.zip`. The Defiance Map Pack comes with the mod, without Citrus and forests on desert.
 - Map Defiance Lanes: every player shares a lane with one opponent. Mountain walls separate the lanes and are open only at the back edges of the map.
+- Reload from Autosave and Save and Reload: the host takes everyone back to the main menu and hosts a lobby with the previous turn's autosave, or a save of the game as it is (map options panel). The save screen has both for any player, who leaves alone.
 - Team Graphs: Victory Progress opens on a tab with the replay graphs of you and your teammates up to this turn. A Team Totals checkbox (there and in the end game screen) draws one line per team, the sum of its players' values.
 - Replay graphs: Combat and Units entries, each with a second pulldown for the graph inside. Combat also shows the Production of the units you killed and lost. Fighting Ability is a running score in points of unit Production cost: kills, damage dealt and healing count for you, losses and damage taken against you; conquering a city scores its Population times an average unit (the first time your team takes it), a Spoils of War tech its Science cost.

@@ -3,6 +3,7 @@
 ----------------------------------------------------------------       
 ----------------------------------------------------------------        
 include( "InstanceManager" );
+include( "SkirmReloadUtils" );	-- SkirmReload_IsAvailable, for the Reload from Autosave and Save and Reload buttons
 
 local g_LegendIM = InstanceManager:new( "LegendKey", "Item", Controls.LegendStack );
 local g_Overlays = GetStrategicViewOverlays();
@@ -343,6 +344,21 @@ Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function()
 	LuaEvents.SkirmHotkeysOpen();
 end );
 
+-- Reload from Autosave (host only): UI/InGame/SkirmReload.lua asks to confirm. Close the panel first, as for the hotkeys.
+Controls.ReloadButton:RegisterCallback( Mouse.eLClick, function()
+	if not Controls.OptionsPanel:IsHidden() then
+		OnMapOptions();
+	end
+	LuaEvents.SkirmReloadOpen( SKIRM_RELOAD_MODE_AUTOSAVE );
+end );
+-- Save and Reload (host only): the same screen, saving the game as it is first
+Controls.SaveReloadButton:RegisterCallback( Mouse.eLClick, function()
+	if not Controls.OptionsPanel:IsHidden() then
+		OnMapOptions();
+	end
+	LuaEvents.SkirmReloadOpen( SKIRM_RELOAD_MODE_SAVE );
+end );
+
 
 ----------------------------------------------------------------        
 ----------------------------------------------------------------        
@@ -466,6 +482,11 @@ function UpdateOptionsPanel()
 	SetLegend(mapOptions.SVOverlayMode);
 	
 	Controls.IconDropDown:GetButton():SetText( Locale.ConvertTextKey( g_IconModes[mapOptions.SVIconMode] ));
+
+	-- Reload from Autosave and Save and Reload, for the host of a network game (checked each time: the host can change)
+	local bNoReload = SkirmReload_IsAvailable == nil or not SkirmReload_IsAvailable();
+	Controls.ReloadButton:SetHide( bNoReload );
+	Controls.SaveReloadButton:SetHide( bNoReload );
 	
 	Controls.StrategicStack:CalculateSize();
 	Controls.MainStack:CalculateSize();

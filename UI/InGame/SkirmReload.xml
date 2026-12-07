@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reload from Autosave and Save and Reload (ported from Snowve): the confirmation and everyone's "returning to the main menu" screen.
+     Logic in SkirmReload.lua; loaded last in UI/InGame/InGame.xml, so it draws over every panel. -->
+<Context>
+	<Box Size="F,F" Color="0,0,0,120" ConsumeMouse="1" />
+	<Grid ID="Confirm" Anchor="C,C" Size="560,280" Style="Grid9DetailSix140" Padding="30,30" ConsumeMouse="1" Hidden="1">
+		<Label ID="Title" Anchor="C,T" Offset="0,26" Font="TwCenMT24" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_SKIRM_RELOAD_TITLE" />
+		<Label ID="ConfirmText" Anchor="C,T" Offset="0,66" WrapWidth="480" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" />
+		<Stack Anchor="C,B" Offset="0,30" StackGrowth="Right" Padding="20">
+			<GridButton ID="Yes" Anchor="C,T" Size="180,32" Style="SmallButton">
+				<Label Anchor="C,C" String="TXT_KEY_SKIRM_RELOAD_YES" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+			</GridButton>
+			<GridButton ID="No" Anchor="C,T" Size="180,32" Style="SmallButton">
+				<Label Anchor="C,C" String="TXT_KEY_SKIRM_RELOAD_NO" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+			</GridButton>
+		</Stack>
+	</Grid>
+	<Box ID="StatusBox" Anchor="C,C" Size="640,56" Color="0,0,0,210" Hidden="1">
+		<Label ID="Status" Anchor="C,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" />
+	</Box>
+</Context>
