@@ -213119,6 +213119,15 @@
 			<Type>REPLAYDATASET_NUMKILLEDUNITS</Type>
 			<Description>TXT_KEY_REPLAY_DATA_NUMKILLEDUNITS</Description>
 		</Row>
+		<!-- Production of the units killed and lost (CvPlayer::ChangeKilledUnitsProduction), in the Combat group -->
+		<Row>
+			<Type>REPLAYDATASET_KILLEDUNITSPRODUCTION</Type>
+			<Description>TXT_KEY_REPLAY_DATA_KILLEDUNITSPRODUCTION</Description>
+		</Row>
+		<Row>
+			<Type>REPLAYDATASET_LOSTUNITSPRODUCTION</Type>
+			<Description>TXT_KEY_REPLAY_DATA_LOSTUNITSPRODUCTION</Description>
+		</Row>
 		<!-- Grouped graphs: the Replay Viewer picks the dataset inside the group in a second pulldown -->
 		<Row>
 			<Type>REPLAYDATASET_COMBATGROUP</Type>

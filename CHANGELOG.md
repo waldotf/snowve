@@ -31,6 +31,7 @@
 - Player Indicators: arrows can be up to 10 tiles long (was 6) and are drawn fainter, with smaller dots, so the map shows through.
 - Victory Progress opens on a new Team Graphs tab: the replay graphs of you and your teammates up to this turn, without other teams. Its button is named Team Graphs.
 - Replay graphs: a Team Totals checkbox under the legend draws one line per team, the sum of its players' values each turn. In team games, in the end game screen and on Team Graphs.
+- Replay graphs: Killed Units Production and Lost Units Production in the Combat group, the Production cost of the units you killed and lost (an upgraded unit at its upgraded cost).
 
 ## 8.5.3-B4.5
 

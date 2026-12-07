@@ -107838,6 +107838,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_REPLAY_TEAM_TOTALS_TT">
 			<Text>One line per team: the sum of its players' values each turn.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_KILLEDUNITSPRODUCTION">
+			<Text>
+				Killed Units [ICON_PRODUCTION] Production
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_LOSTUNITSPRODUCTION">
+			<Text>
+				Lost Units [ICON_PRODUCTION] Production
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_COMBATGROUP">
 			<Text>
 				Combat

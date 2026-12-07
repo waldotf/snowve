@@ -130,7 +130,7 @@ g_MalrosChanges = {
    "Installer: Malros-Mod-Installer.zip. The Defiance Map Pack comes with the mod, without Citrus and forests on desert.",
    "Map Defiance Lanes: every player shares a lane with one opponent. Mountain walls separate the lanes and are open only at the back edges of the map.",
    "Team Graphs: Victory Progress opens on a tab with your team's replay graphs up to this turn. Team Totals draws one line per team.",
-   "Replay graphs: Combat and Units entries with a second pulldown. Fighting Ability is a running score in points of unit Production cost: kills, damage and healing for you, losses and damage taken against you, plus conquered cities and Spoils of War techs."
+   "Replay graphs: Combat and Units entries with a second pulldown; Combat also shows the Production of units killed and lost. Fighting Ability is a running score in points of unit Production cost: kills, damage and healing for you, losses and damage taken against you, plus conquered cities and Spoils of War techs."
   } }
  }
 };

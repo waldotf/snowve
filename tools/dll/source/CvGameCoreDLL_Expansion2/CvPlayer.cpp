@@ -95,8 +95,10 @@
 //	 * SKIRM_POLICY_FOOD_WHILE_CONSTRUCTING_SHRINE_TEMPLE Policies.FoodWhileConstructingShrineOrTemple (player aggregate m_iFoodWhileConstructingShrineOrTemple).
 // Version 31
 //	 * SKIRM_TRAIT_MOURNING Kim Dynasty mourning turns left (m_iMourningTurns).
+// Version 32
+//	 * Replay graphs: Production of units killed and lost (m_iKilledUnitsProduction, m_iLostUnitsProduction).
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 31;
+const int g_CurrentCvPlayerVersion = 32;
 
 #ifdef SKIRM_FIGHTING_ABILITY
 // Fighting Ability replay graph (CvPlayer::GetFightingAbility): a running score in points, 1 point = 1 Production of
@@ -225,6 +227,8 @@ CvPlayer::CvPlayer() :
 	, m_bBlockEndTurnUnend(false)
 #endif
 	, m_iUnitsDamageHealed(0)
+	, m_iKilledUnitsProduction(0)
+	, m_iLostUnitsProduction(0)
 #ifdef SKIRM_FIGHTING_ABILITY
 	, m_iFightingKillValue(0)
 	, m_iFightingLossValue(0)
@@ -1067,6 +1071,8 @@ void CvPlayer::uninit()
 	m_bBlockEndTurnUnend = false;
 #endif
 	m_iUnitsDamageHealed = 0;
+	m_iKilledUnitsProduction = 0;
+	m_iLostUnitsProduction = 0;
 #ifdef SKIRM_FIGHTING_ABILITY
 	m_iFightingKillValue = 0;
 	m_iFightingLossValue = 0;
@@ -10799,6 +10805,30 @@ int CvPlayer::GetNumLostUnits() const
 void CvPlayer::ChangeNumLostUnits(int iChange)
 {
 	m_iNumLostUnits = (m_iNumLostUnits + iChange);
+}
+
+//	--------------------------------------------------------------------------------
+// Replay graphs: Production of the units this player killed and lost, counted wherever NumKilledUnits and
+// NumLostUnits are, each unit at CvUnit::GetGraphProductionCost (its current type, so an upgraded unit counts at the
+// upgraded cost).
+int CvPlayer::GetKilledUnitsProduction() const
+{
+	return m_iKilledUnitsProduction;
+}
+
+void CvPlayer::ChangeKilledUnitsProduction(int iChange)
+{
+	m_iKilledUnitsProduction += iChange;
+}
+
+int CvPlayer::GetLostUnitsProduction() const
+{
+	return m_iLostUnitsProduction;
+}
+
+void CvPlayer::ChangeLostUnitsProduction(int iChange)
+{
+	m_iLostUnitsProduction += iChange;
 }
 int CvPlayer::GetProductionGoldFromWonders() const
 {
@@ -28497,6 +28527,16 @@ void CvPlayer::Read(FDataStream& kStream)
 		m_iMourningTurns = 0;
 	}
 #endif
+	if (uiVersion >= 32)
+	{
+		kStream >> m_iKilledUnitsProduction;
+		kStream >> m_iLostUnitsProduction;
+	}
+	else
+	{
+		m_iKilledUnitsProduction = 0;
+		m_iLostUnitsProduction = 0;
+	}
 	kStream >> m_aiExtraYieldThreshold;
 	kStream >> m_aiSpecialistExtraYield;
 	kStream >> m_aiProximityToPlayer;
@@ -29145,6 +29185,8 @@ void CvPlayer::Write(FDataStream& kStream) const
 #ifdef SKIRM_TRAIT_MOURNING
 	kStream << m_iMourningTurns;
 #endif
+	kStream << m_iKilledUnitsProduction;
+	kStream << m_iLostUnitsProduction;
 	kStream << m_aiExtraYieldThreshold;
 	kStream << m_aiSpecialistExtraYield;
 	kStream << m_aiProximityToPlayer;
@@ -31654,6 +31696,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMTRAINEDUNITS"), iGameTurn, GetNumTrainedUnits());
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMLOSTUNITS"), iGameTurn, GetNumLostUnits());
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMKILLEDUNITS"), iGameTurn, GetNumKilledUnits());
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_KILLEDUNITSPRODUCTION"), iGameTurn, GetKilledUnitsProduction());
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_LOSTUNITSPRODUCTION"), iGameTurn, GetLostUnitsProduction());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMBUILTWONDERS"), iGameTurn, GetNumWonders());
 
