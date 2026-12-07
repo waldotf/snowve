@@ -35,6 +35,9 @@
 - Rashidun's Mosques without the belief and the Estate's Happiness from worked Horses, Sheep and Cattle now come from the game data, as intended; until now they only worked through workarounds. No change in game.
 - Hotkey manager: no longer writes hundreds of error lines to Lua.log at every game start.
 - Replays: a player losing or recovering their original Capital now shows up as an event (the message was empty and missing).
+- Messages with missing names or numbers: your own pantheon notification, "A unit was captured by …", "You have lost your Capital! … other players remain …", and "… regained their original Capital. You control the most …".
+- Obsidian: the notification when a city gets it showed raw text keys.
+- Public Opinion tooltip: no more raw text key at the end.
 
 ### Technical notes
 

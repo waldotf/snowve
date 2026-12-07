@@ -133684,6 +133684,21 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_CIV5_RESOURCE_OBSIDIAN_TEXT">
 			<Text>Cities with an improved source of [ICON_RES_OBSIDIAN] Obsidian construct melee units faster.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_RESOURCE_PROD_COST_MOD">
+			<Text>{2_ResourceName:textkey} is now available in {1_CityName:textkey}!{3_List}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_RESOURCE_PROD_COST_MOD_LIST">
+			<Text>[ICON_BULLET] {1_UnitCombat:textkey}: {2_Num}% [ICON_PRODUCTION] Production cost{3_Eras}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_RESOURCE_PROD_COST_MOD_BUILDING">
+			<Text>Buildings</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_RESOURCE_PROD_COST_MOD_ERA_PREREQUISITE">
+			<Text>from the {1_Era:textkey}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_CITY_RESOURCE_PROD_COST_MOD_ERA_OBSOLETE">
+			<Text>until the {1_Era:textkey}</Text>
+		</Row>
 		<Row Tag="TXT_KEY_RESOURCE_COCONUT">
 			<Text>Coconut</Text>
 		</Row>

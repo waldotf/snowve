@@ -3747,9 +3747,12 @@ void CvPlayerCulture::DoPublicOpinion()
 
 #ifdef NQ_IDEOLOGY_PRESSURE_UNHAPPINESS_MODIFIER_FROM_POLICIES
 			int iUnhappinessModifier = m_pPlayer->GetPlayerPolicies()->GetNumericModifier(POLICYMOD_IDEOLOGY_PRESSURE_UNHAPPINESS_MODIFIER);
-			locText = Localization::Lookup("TXT_KEY_CO_OPINION_TT_UNHAPPINESS_LINE5");
-			locText << -iUnhappinessModifier;
-			m_strOpinionUnhappinessTooltip += locText.toUTF8();
+			if(iUnhappinessModifier != 0) // no policy has this modifier and the line has no text, so the raw key showed in the tooltip
+			{
+				locText = Localization::Lookup("TXT_KEY_CO_OPINION_TT_UNHAPPINESS_LINE5");
+				locText << -iUnhappinessModifier;
+				m_strOpinionUnhappinessTooltip += locText.toUTF8();
+			}
 #endif
 		}
 	}
