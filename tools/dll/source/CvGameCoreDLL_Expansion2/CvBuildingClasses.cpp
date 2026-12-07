@@ -290,6 +290,9 @@ CvBuildingEntry::CvBuildingEntry(void):
 #else
 	m_ppaiResourceYieldChange(NULL),
 	m_piGarrisonYieldChange(NULL), // Skirm Garrison
+#ifdef SKIRM_TOKUGAWA
+	m_iInternalTradeRouteFoodProductionChange(0),
+#endif
 #ifdef SKIRM_BUILDING_TRADE_ROUTE_YIELD_CHANGES
 	m_piTradeRouteYieldChange(NULL),
 #endif
@@ -808,6 +811,9 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	kUtility.PopulateArrayByExistence(m_piLocalResourceOrs, "Resources", "Building_LocalResourceOrs", "ResourceType", "BuildingType", szBuildingType);
 	// Skirm Garrison
 	kUtility.SetYields(m_piGarrisonYieldChange, "Building_GarrisonYieldChanges", "BuildingType", szBuildingType);
+#ifdef SKIRM_TOKUGAWA
+	m_iInternalTradeRouteFoodProductionChange = kResults.GetInt("InternalTradeRouteFoodProductionChange");
+#endif
 #ifdef SKIRM_BUILDING_TRADE_ROUTE_YIELD_CHANGES
 	kUtility.SetYields(m_piTradeRouteYieldChange, "Building_TradeRouteYieldChanges", "BuildingType", szBuildingType);
 #endif

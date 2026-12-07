@@ -17,6 +17,7 @@
 
 ### Civilizations
 
+- Added the Tokugawa Shogunate (Tokugawa Ieyasu, C tier) with Bakuhan, the Teppo Ashigaru and the Shukuba.
 - The Christian Empire – Communion: the texts name Catholicism instead of Christianity and show the religion icons the bonuses depend on.
 
 ### Interface

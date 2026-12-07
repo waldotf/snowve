@@ -390,6 +390,9 @@ public:
 	int GetFreeUnitPromotion(int i) const;
 #endif
 	int GetGarrisonYieldChange(int j) const; // Skirm Garrison
+#ifdef SKIRM_TOKUGAWA
+	int GetInternalTradeRouteFoodProductionChange() const { return m_iInternalTradeRouteFoodProductionChange; }
+#endif
 #ifdef SKIRM_BUILDING_TRADE_ROUTE_YIELD_CHANGES
 	int GetTradeRouteYieldChange(int j) const;
 #endif
@@ -715,6 +718,9 @@ private:
 	std::pair<int**, size_t> m_ppiBuildingClassYieldChanges;
 #else
 	int* m_piGarrisonYieldChange; // Skirm Garrison
+#ifdef SKIRM_TOKUGAWA
+	int m_iInternalTradeRouteFoodProductionChange;
+#endif
 #ifdef SKIRM_BUILDING_TRADE_ROUTE_YIELD_CHANGES
 	int* m_piTradeRouteYieldChange;
 #endif

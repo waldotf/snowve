@@ -822,6 +822,8 @@
 #define SKIRM_UNIT_KEEP_AFTER_LAST_SPREAD
 /// Traits.ProphetFaithCostModifier: % change of the Faith needed for the next Great Prophet; undef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER to compile out.
 #define SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
+/// Tokugawa: Traits.ForeignTradeRouteGoldChange, Trait_InternalTradeRouteYieldPerBuildingClass and Buildings.InternalTradeRouteFoodProductionChange (internal trade route bonuses); undef SKIRM_TOKUGAWA to compile out.
+#define SKIRM_TOKUGAWA
 /// Minimap share button: build a JSON game snapshot (player names + civilizations) and POST it to a configured web endpoint; undef to compile out.
 #define SKIRM_GAME_SNAPSHOT_UPLOAD
 /// Minimap concede button: team concede vote with domination victory for the opponent when enough teammates confirm; undef to compile out.

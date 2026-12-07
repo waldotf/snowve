@@ -118,6 +118,10 @@ public:
 #ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
 	int GetProphetFaithCostModifier() const;
 #endif
+#ifdef SKIRM_TOKUGAWA
+	int GetForeignTradeRouteGoldChange() const { return m_iForeignTradeRouteGoldChange; }
+	int GetInternalTradeRouteBuildingYield(const CvCity& kCity, YieldTypes eYield) const;
+#endif
 	// Skirm TraitReformation
 	bool IsReligionEnhanceReformation() const;
 #ifdef SKIRM_AKSUM
@@ -483,6 +487,16 @@ protected:
 #endif
 #ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
 	int m_iProphetFaithCostModifier;
+#endif
+#ifdef SKIRM_TOKUGAWA
+	struct InternalTradeBuildingYield
+	{
+		BuildingClassTypes eBuildingClass;
+		YieldTypes eYield;
+		int iYield;
+	};
+	std::vector<InternalTradeBuildingYield> m_vInternalTradeBuildingYields;
+	int m_iForeignTradeRouteGoldChange;
 #endif
 	int m_iObsoleteTech;
 	int m_iPrereqTech;
@@ -874,6 +888,10 @@ public:
 
 	// Accessor functions
 	bool HasTrait(TraitTypes eTrait) const;
+#ifdef SKIRM_TOKUGAWA
+	int GetForeignTradeRouteGoldChange() const;
+	int GetInternalTradeRouteBuildingYield(const CvCity& kCity, YieldTypes eYield) const;
+#endif
 	int GetBuildingClassLocalPopulationUnhappinessModifier(BuildingClassTypes eBuildingClass) const;
 #ifdef SKIRM_TRAIT_MOURNING
 	int GetMourningInterval() const;

@@ -118,7 +118,8 @@ M.C = {
 	"R'lyeh",
 	"Ukraine",
 	"Golden Horde",
-	"Mali"
+	"Mali",
+	"Tokugawa Shogunate"
 }
 
 M.D = {
@@ -238,6 +239,7 @@ M.CivTypes = {
 	["Israel"] = "CIVILIZATION_ISRAEL",
 	["Italy"] = "CIVILIZATION_ITALY",
 	["Japan"] = "CIVILIZATION_JAPAN",
+	["Tokugawa Shogunate"] = "CIVILIZATION_TOKUGAWA",
 	["Jerusalem"] = "CIVILIZATION_JER",
 	["Khmer"] = "CIVILIZATION_KHMER",
 	["Kongo"] = "CIVILIZATION_KONGO",

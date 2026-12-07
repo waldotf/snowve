@@ -4215,6 +4215,30 @@ int CvLuaPlayer::lGetTradeToYouRoutesTTString(lua_State* L)
 }
 
 //------------------------------------------------------------------------------
+#ifdef SKIRM_TOKUGAWA
+static void SetTradeOverviewDestinationLabel(lua_State* L, int iTable, const CvCity& kCity,
+	const TradeConnection& kConnection, CvPlayerTrade& kDestTrade)
+{
+	if (kConnection.m_eOriginOwner != kConnection.m_eDestOwner)
+		return;
+
+	const int iScience = kDestTrade.GetTradeConnectionValueTimes100(kConnection, YIELD_SCIENCE, false);
+	const int iCulture = kDestTrade.GetTradeConnectionValueTimes100(kConnection, YIELD_CULTURE, false);
+	if (iScience == kDestTrade.GetTradeConnectionValueTimes100(kConnection, YIELD_SCIENCE, false, false) &&
+		iCulture == kDestTrade.GetTradeConnectionValueTimes100(kConnection, YIELD_CULTURE, false, false))
+		return;
+
+	CvString strLabel;
+	if (iScience != 0)
+		strLabel += CvString::format("%g[ICON_RESEARCH] ", iScience / 100.0);
+	if (iCulture != 0)
+		strLabel += CvString::format("%g[ICON_CULTURE] ", iCulture / 100.0);
+	strLabel += kCity.getName();
+	lua_pushstring(L, strLabel.c_str());
+	lua_setfield(L, iTable, "ToCityName");
+}
+#endif
+
 int CvLuaPlayer::lGetTradeRoutes(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
@@ -4265,6 +4289,9 @@ int CvLuaPlayer::lGetTradeRoutes(lua_State* L)
 		lua_setfield(L, t, "ToCityName");
 		CvLuaCity::Push(L, pToCity);
 		lua_setfield(L, t, "ToCity");
+#ifdef SKIRM_TOKUGAWA
+		SetTradeOverviewDestinationLabel(L, t, *pToCity, *pConnection, *pToPlayer->GetTrade());
+#endif
 #ifdef AUI_WARNING_FIXES
 		lua_pushinteger(L, pPlayerTrade->GetTradeConnectionValueTimes100(*pConnection, YIELD_GOLD, true));
 		lua_setfield(L, t, "FromGPT");
@@ -4291,6 +4318,10 @@ int CvLuaPlayer::lGetTradeRoutes(lua_State* L)
 		lua_pushinteger(L, pToPlayer->GetTrade()->GetTradeConnectionValueTimes100(*pConnection, YIELD_SCIENCE, false));
 #endif
 		lua_setfield(L, t, "ToScience");
+#ifdef SKIRM_TOKUGAWA
+		lua_pushinteger(L, pToPlayer->GetTrade()->GetTradeConnectionValueTimes100(*pConnection, YIELD_CULTURE, false));
+		lua_setfield(L, t, "ToCulture");
+#endif
 
 
 		ReligionTypes eToReligion = NO_RELIGION;
@@ -4438,6 +4469,9 @@ int CvLuaPlayer::lGetTradeRoutesAvailable(lua_State* L)
 						lua_setfield(L, t, "ToCityName");
 						CvLuaCity::Push(L, pDestCity);
 						lua_setfield(L, t, "ToCity");
+#ifdef SKIRM_TOKUGAWA
+						SetTradeOverviewDestinationLabel(L, t, *pDestCity, kConnection, *GET_PLAYER(eOtherPlayer).GetTrade());
+#endif
 #ifdef AUI_WARNING_FIXES
 						lua_pushinteger(L, pPlayerTrade->GetTradeConnectionValueTimes100(kConnection, YIELD_GOLD, true));
 						lua_setfield(L, t, "FromGPT");
@@ -4464,6 +4498,10 @@ int CvLuaPlayer::lGetTradeRoutesAvailable(lua_State* L)
 						lua_pushinteger(L, GET_PLAYER(eOtherPlayer).GetTrade()->GetTradeConnectionValueTimes100(kConnection, YIELD_SCIENCE, false));
 #endif
 						lua_setfield(L, t, "ToScience");
+#ifdef SKIRM_TOKUGAWA
+						lua_pushinteger(L, GET_PLAYER(eOtherPlayer).GetTrade()->GetTradeConnectionValueTimes100(kConnection, YIELD_CULTURE, false));
+						lua_setfield(L, t, "ToCulture");
+#endif
 
 						ReligionTypes eToReligion = NO_RELIGION;
 						int iToPressure = 0;
@@ -4602,6 +4640,10 @@ int CvLuaPlayer::lGetTradeRoutesToYou(lua_State* L)
 		lua_pushinteger(L, pToPlayer->GetTrade()->GetTradeConnectionValueTimes100(*pConnection, YIELD_SCIENCE, false));
 #endif
 		lua_setfield(L, t, "ToScience");
+#ifdef SKIRM_TOKUGAWA
+		lua_pushinteger(L, pToPlayer->GetTrade()->GetTradeConnectionValueTimes100(*pConnection, YIELD_CULTURE, false));
+		lua_setfield(L, t, "ToCulture");
+#endif
 
 		ReligionTypes eToReligion = NO_RELIGION;
 		int iToPressure = 0;
