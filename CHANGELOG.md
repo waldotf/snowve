@@ -35,6 +35,7 @@
 - Rashidun's Mosques without the belief and the Estate's Happiness from worked Horses, Sheep and Cattle now come from the game data, as intended; until now they only worked through workarounds. No change in game.
 - Hotkey manager: no longer writes hundreds of error lines to Lua.log at every game start.
 - Replays: a player losing or recovering their original Capital now shows up as an event (the message was empty and missing).
+- Maori and Bolivia: their civilization emblem shows again on unit flags, in the score list and other small icons (it was blank).
 
 ### Technical notes
 
