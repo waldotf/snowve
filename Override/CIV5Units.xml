@@ -38953,6 +38953,10 @@
 	<!-- Christian Empire -->
 	<Row><BuildingType>BUILDING_CHRISTIAN_COMMUNION</BuildingType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>40</Flavor></Row>
   <Row><BuildingType>BUILDING_ANTHROPIC_SLOP_MACHINE</BuildingType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>40</Flavor></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><BuildingType>BUILDING_TOKUGAWA_SHUKUBA</BuildingType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>10</Flavor></Row>
+	<Row><BuildingType>BUILDING_TOKUGAWA_SHUKUBA</BuildingType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>10</Flavor></Row>
+	<Row><BuildingType>BUILDING_TOKUGAWA_SHUKUBA</BuildingType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>10</Flavor></Row>
 </Building_Flavors>
 
 	<Table name="Building_FreeSpecialistCounts">
@@ -39682,6 +39686,8 @@
 			<ResourceType>RESOURCE_NUTMEG</ResourceType>
 			<Quantity>2</Quantity>
 		</Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><BuildingType>BUILDING_TOKUGAWA_SHUKUBA</BuildingType><ResourceType>RESOURCE_HORSE</ResourceType><Quantity>1</Quantity></Row>
 	</Building_ResourceQuantity> 
 
 	<Table name="Building_ResourceQuantityRequirements">
@@ -45064,6 +45070,9 @@
 	<Row><BuildingType>BUILDING_CHRISTIAN_COMMUNION_PRODUCTION</BuildingType><YieldType>YIELD_PRODUCTION</YieldType><Yield>2</Yield></Row>
 	<Row><BuildingType>BUILDING_CHRISTIAN_COMMUNION_GOLD</BuildingType><YieldType>YIELD_GOLD</YieldType><Yield>4</Yield></Row>
 	<Row><BuildingType>BUILDING_CHRISTIAN_COMMUNION_SCIENCE</BuildingType><YieldType>YIELD_SCIENCE</YieldType><Yield>2</Yield></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><BuildingType>BUILDING_TOKUGAWA_SHUKUBA</BuildingType><YieldType>YIELD_GOLD</YieldType><Yield>2</Yield></Row>
+	<Row><BuildingType>BUILDING_TOKUGAWA_SHUKUBA</BuildingType><YieldType>YIELD_CULTURE</YieldType><Yield>1</Yield></Row>
 </Building_YieldChanges>
 
 	<Table name="Building_YieldChangesPerPop">
@@ -45402,6 +45411,7 @@
 
 
 	<Table name="Buildings">
+		<Column name="InternalTradeRouteFoodProductionChange" type="integer" default="0"/>
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
 		<Column name="Type" type="text"  unique="true" notnull="true" />
 		<Column name="Description" type="text"  />
@@ -52034,6 +52044,8 @@
 	<Row><Type>BUILDING_CHRISTIAN_COMMUNION_GOLD</Type><Description>TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_GOLD</Description><Civilopedia>TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_GOLD_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_GOLD_HELP</Strategy><Help>TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_GOLD_HELP</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_CHRISTIAN_COMMUNION_GOLD</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>3</PortraitIndex><IconAtlas>CHRISTIAN_ATLAS</IconAtlas></Row>
 	<Row><Type>BUILDING_CHRISTIAN_COMMUNION_SCIENCE</Type><Description>TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_SCIENCE</Description><Civilopedia>TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_SCIENCE_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_SCIENCE_HELP</Strategy><Help>TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_SCIENCE_HELP</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><BuildingClass>BUILDINGCLASS_CHRISTIAN_COMMUNION_SCIENCE</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>3</PortraitIndex><IconAtlas>CHRISTIAN_ATLAS</IconAtlas></Row>
 	<Row><Type>BUILDING_CHRISTIAN_POPE_HAPPINESS</Type><Description>TXT_KEY_BUILDING_CHRISTIAN_POPE_HAPPINESS</Description><Civilopedia>TXT_KEY_BUILDING_CHRISTIAN_POPE_HAPPINESS_HELP</Civilopedia><Strategy>TXT_KEY_BUILDING_CHRISTIAN_POPE_HAPPINESS_HELP</Strategy><Help>TXT_KEY_BUILDING_CHRISTIAN_POPE_HAPPINESS_HELP</Help><NeverCapture>true</NeverCapture><NukeImmune>true</NukeImmune><Cost>-1</Cost><HurryCostModifier>-1</HurryCostModifier><MinAreaSize>-1</MinAreaSize><UnmoddedHappiness>1</UnmoddedHappiness><BuildingClass>BUILDINGCLASS_CHRISTIAN_POPE_HAPPINESS</BuildingClass><ArtDefineTag>MONUMENT</ArtDefineTag><GreatWorkCount>-1</GreatWorkCount><PortraitIndex>2</PortraitIndex><IconAtlas>CHRISTIAN_ATLAS</IconAtlas></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><Type>BUILDING_TOKUGAWA_SHUKUBA</Type><Description>TXT_KEY_BUILDING_TOKUGAWA_SHUKUBA</Description><Civilopedia>TXT_KEY_BUILDING_TOKUGAWA_SHUKUBA_PEDIA</Civilopedia><Strategy>TXT_KEY_BUILDING_TOKUGAWA_SHUKUBA_HELP</Strategy><Help>TXT_KEY_BUILDING_TOKUGAWA_SHUKUBA_HELP</Help><Cost>90</Cost><HurryCostModifier>25</HurryCostModifier><MinAreaSize>-1</MinAreaSize><ConquestProb>66</ConquestProb><BuildingClass>BUILDINGCLASS_CARAVANSARY</BuildingClass><ArtDefineTag>ART_DEF_BUILDING_CARAVANSARY</ArtDefineTag><PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech><PortraitIndex>3</PortraitIndex><IconAtlas>TOKUGAWA_ATLAS</IconAtlas><ArtInfoEraVariation>true</ArtInfoEraVariation><GoldMaintenance>0</GoldMaintenance><InternalTradeRouteFoodProductionChange>2</InternalTradeRouteFoodProductionChange></Row>
 </Buildings>
 	<Table name="Builds">
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
@@ -55367,6 +55379,8 @@
 	<!-- Christian Empire -->
 	<Row><CivilizationType>CIVILIZATION_CHRISTIAN</CivilizationType><BuildingClassType>BUILDINGCLASS_TEMPLE</BuildingClassType><BuildingType>BUILDING_CHRISTIAN_COMMUNION</BuildingType></Row>
   <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType><BuildingType>BUILDING_ANTHROPIC_SLOP_MACHINE</BuildingType></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType><BuildingType>BUILDING_TOKUGAWA_SHUKUBA</BuildingType></Row>
 </Civilization_BuildingClassOverrides>
 
 	<Table name="Civilization_CityNames">
@@ -73923,6 +73937,32 @@
   <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_18</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_19</CityName></Row>
   <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><CityName>TXT_KEY_CITY_NAME_ANTHROPIC_20</CityName></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_0</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_1</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_2</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_3</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_4</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_5</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_6</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_7</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_8</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_9</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_10</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_11</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_12</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_13</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_14</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_15</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_16</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_17</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_18</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_19</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_20</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_21</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_22</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_23</CityName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><CityName>TXT_KEY_CITY_NAME_TOKUGAWA_24</CityName></Row>
 </Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -76736,6 +76776,8 @@
 	<!-- Christian Empire -->
 	<Row><CivilizationType>CIVILIZATION_CHRISTIAN</CivilizationType><LeaderheadType>LEADER_CHRISTIAN_JESUS</LeaderheadType></Row>
   <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><LeaderheadType>LEADER_ANTHROPIC_CLAUDE</LeaderheadType></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><LeaderheadType>LEADER_TOKUGAWA</LeaderheadType></Row>
 </Civilization_Leaders>
 
 	<Table name="Civilization_Religions">
@@ -77330,6 +77372,8 @@
 	<!-- Christian Empire -->
 	<Row><CivilizationType>CIVILIZATION_CHRISTIAN</CivilizationType><ReligionType>RELIGION_CHRISTIANITY</ReligionType></Row>
   <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><ReligionType>RELIGION_CONFUCIANISM</ReligionType></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><ReligionType>RELIGION_SHINTO</ReligionType></Row>
 </Civilization_Religions>
 
 	<Table name="Civilization_SpyNames">
@@ -83309,6 +83353,17 @@
   <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_6</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_7</SpyName></Row>
   <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_8</SpyName></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_TOKUGAWA_0</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_TOKUGAWA_1</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_TOKUGAWA_2</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_TOKUGAWA_3</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_TOKUGAWA_4</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_TOKUGAWA_5</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_TOKUGAWA_6</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_TOKUGAWA_7</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_TOKUGAWA_8</SpyName></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><SpyName>TXT_KEY_SPY_NAME_TOKUGAWA_9</SpyName></Row>
 </Civilization_SpyNames>
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -84382,6 +84437,8 @@
 	<!-- Christian Empire -->
 	<Row><CivilizationType>CIVILIZATION_CHRISTIAN</CivilizationType><UnitClassType>UNITCLASS_PROPHET</UnitClassType><UnitType>UNIT_CHRISTIAN_POPE</UnitType></Row>
   <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><UnitClassType>UNITCLASS_MECH</UnitClassType><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType><UnitType>UNIT_TOKUGAWA_ASHIGARU</UnitType></Row>
 </Civilization_UnitClassOverrides>
 
 	<Table name="Civilizations">
@@ -87708,6 +87765,8 @@
 	<!-- Christian Empire -->
 	<Row><ID>165</ID><Type>CIVILIZATION_CHRISTIAN</Type><Description>TXT_KEY_CIV_CHRISTIAN_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_CHRISTIAN</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_CHRISTIAN_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_CHRISTIAN_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_CHRISTIAN</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_ROME</ArtDefineTag><ArtStyleType>ARTSTYLE_GRECO_ROMAN</ArtStyleType><ArtStyleSuffix>_MED</ArtStyleSuffix><ArtStylePrefix>MEDITERRANEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>CHRISTIAN_ATLAS</IconAtlas><AlphaIconAtlas>CHRISTIAN_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_CHRISTIAN_TEXT</DawnOfManQuote><DawnOfManImage>Christian_DoM.dds</DawnOfManImage><SoundtrackTag>Venice</SoundtrackTag><Civilopedia>TXT_KEY_CIV_CHRISTIAN_PEDIA</Civilopedia></Row>
   <Row><ID>166</ID><Type>CIVILIZATION_ANTHROPIC</Type><Description>TXT_KEY_CIV_ANTHROPIC_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_ANTHROPIC</CivilopediaTag><Playable>true</Playable><AIPlayable>false</AIPlayable><ShortDescription>TXT_KEY_CIV_ANTHROPIC_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_ANTHROPIC_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_ANTHROPIC</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>ANTHROPIC_ATLAS</IconAtlas><AlphaIconAtlas>ANTHROPIC_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_CIV5_DAWN_ANTHROPIC_TEXT</DawnOfManQuote><DawnOfManImage>Anthropic_DoM.dds</DawnOfManImage><SoundtrackTag>America</SoundtrackTag></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><ID>167</ID><Type>CIVILIZATION_TOKUGAWA</Type><Description>TXT_KEY_CIV_TOKUGAWA_DESC</Description><CivilopediaTag>TXT_KEY_CIV5_TOKUGAWA</CivilopediaTag><Playable>true</Playable><AIPlayable>true</AIPlayable><ShortDescription>TXT_KEY_CIV_TOKUGAWA_SHORT_DESC</ShortDescription><Adjective>TXT_KEY_CIV_TOKUGAWA_ADJECTIVE</Adjective><DefaultPlayerColor>PLAYERCOLOR_TOKUGAWA</DefaultPlayerColor><ArtDefineTag>ART_DEF_CIVILIZATION_JAPAN</ArtDefineTag><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN</ArtStylePrefix><PortraitIndex>0</PortraitIndex><IconAtlas>TOKUGAWA_ATLAS</IconAtlas><AlphaIconAtlas>TOKUGAWA_ALPHA_ATLAS</AlphaIconAtlas><MapImage>generic_map.dds</MapImage><DawnOfManQuote>TXT_KEY_DAWN_OF_MAN_TOKUGAWA_TEXT</DawnOfManQuote><DawnOfManImage>Tokugawa_DoM.dds</DawnOfManImage><SoundtrackTag>Japan</SoundtrackTag><Civilopedia>TXT_KEY_CIV_TOKUGAWA_PEDIA</Civilopedia></Row>
 </Civilizations>
 
 	<Table name="Climates">
@@ -91291,6 +91350,9 @@
 	<Row><ID>669</ID><Type>COLOR_PLAYER_CHRISTIAN_BACKGROUND</Type><Red>0.36</Red><Green>0.11</Green><Blue>0.38</Blue><Alpha>1</Alpha></Row>
   <Row><ID>670</ID><Type>COLOR_PLAYER_ANTHROPIC_ICON</Type><Red>0.96</Red><Green>0.93</Green><Blue>0.86</Blue><Alpha>1</Alpha></Row>
   <Row><ID>671</ID><Type>COLOR_PLAYER_ANTHROPIC_BACKGROUND</Type><Red>0.78</Red><Green>0.40</Green><Blue>0.25</Blue><Alpha>1</Alpha></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><ID>672</ID><Type>COLOR_PLAYER_TOKUGAWA_ICON</Type><Red>0.9</Red><Green>0.72</Green><Blue>0.3</Blue><Alpha>1</Alpha></Row>
+	<Row><ID>673</ID><Type>COLOR_PLAYER_TOKUGAWA_BACKGROUND</Type><Red>0.09</Red><Green>0.24</Green><Blue>0.17</Blue><Alpha>1</Alpha></Row>
 </Colors>
 
 	<Table name="Commands">
@@ -113852,6 +113914,9 @@
 	<Row><LeaderType>LEADER_CHRISTIAN_JESUS</LeaderType><ResponseType>RESPONSE_DEFEATED</ResponseType><Response>TXT_KEY_LEADER_CHRISTIAN_JESUS_DEFEATED_%</Response><Bias>1</Bias></Row>
   <Row><LeaderType>LEADER_ANTHROPIC_CLAUDE</LeaderType><ResponseType>RESPONSE_FIRST_GREETING</ResponseType><Response>TXT_KEY_LEADER_ANTHROPIC_CLAUDE_FIRSTGREETING_%</Response><Bias>1</Bias></Row>
   <Row><LeaderType>LEADER_ANTHROPIC_CLAUDE</LeaderType><ResponseType>RESPONSE_DEFEATED</ResponseType><Response>TXT_KEY_LEADER_ANTHROPIC_CLAUDE_DEFEATED_%</Response><Bias>1</Bias></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><ResponseType>RESPONSE_FIRST_GREETING</ResponseType><Response>TXT_KEY_LEADER_TOKUGAWA_FIRST_GREETING_%</Response><Bias>1</Bias></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><ResponseType>RESPONSE_DEFEATED</ResponseType><Response>TXT_KEY_LEADER_TOKUGAWA_DEFEATED_%</Response><Bias>1</Bias></Row>
 	</Diplomacy_Responses> 
 
 	<Table name="Domains">
@@ -139221,6 +139286,20 @@
 	<Row><Atlas>CHRISTIAN_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>ChristianAlpha_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
 	<Row><Atlas>CHRISTIAN_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>ChristianAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
 	<Row><Atlas>CHRISTIAN_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>ChristianAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ATLAS</Atlas><IconSize>256</IconSize><Filename>TokugawaAtlas_256.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ATLAS</Atlas><IconSize>128</IconSize><Filename>TokugawaAtlas_128.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ATLAS</Atlas><IconSize>80</IconSize><Filename>TokugawaAtlas_80.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ATLAS</Atlas><IconSize>64</IconSize><Filename>TokugawaAtlas_64.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ATLAS</Atlas><IconSize>45</IconSize><Filename>TokugawaAtlas_45.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ATLAS</Atlas><IconSize>32</IconSize><Filename>TokugawaAtlas_32.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>TokugawaAlpha_128.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas><IconSize>80</IconSize><Filename>TokugawaAlpha_80.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>TokugawaAlpha_64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>TokugawaAlpha_48.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas><IconSize>45</IconSize><Filename>TokugawaAlpha_45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>TokugawaAlpha_32.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>TokugawaAlpha_24.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+	<Row><Atlas>TOKUGAWA_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>TokugawaAlpha_16.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
   <Row><Atlas>ANTHROPIC_ATLAS</Atlas><IconSize>256</IconSize><Filename>AnthropicAtlas_256.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
   <Row><Atlas>ANTHROPIC_ATLAS</Atlas><IconSize>128</IconSize><Filename>AnthropicAtlas_128.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
   <Row><Atlas>ANTHROPIC_ATLAS</Atlas><IconSize>80</IconSize><Filename>AnthropicAtlas_80.dds</Filename><IconsPerRow>2</IconsPerRow><IconsPerColumn>2</IconsPerColumn></Row>
@@ -171507,6 +171586,46 @@
 	<Row><LeaderType>LEADER_CHRISTIAN_JESUS</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>5</Flavor></Row>
 	<Row><LeaderType>LEADER_CHRISTIAN_JESUS</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>5</Flavor></Row>
 	<Row><LeaderType>LEADER_CHRISTIAN_JESUS</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>5</Flavor></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>8</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType><Flavor>8</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_RECON</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_RANGED</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_MOBILE</FlavorType><Flavor>4</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_NAVAL</FlavorType><Flavor>7</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_NAVAL_RECON</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_NAVAL_GROWTH</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_NAVAL_TILE_IMPROVEMENT</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_AIR</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_EXPANSION</FlavorType><Flavor>8</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_SCIENCE</FlavorType><Flavor>4</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_CULTURE</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_HAPPINESS</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_WONDER</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_RELIGION</FlavorType><Flavor>4</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_DIPLOMACY</FlavorType><Flavor>7</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_SPACESHIP</FlavorType><Flavor>7</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_WATER_CONNECTION</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_NUKE</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_USE_NUKE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_ESPIONAGE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_ANTIAIR</FlavorType><Flavor>6</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_AIR_CARRIER</FlavorType><Flavor>8</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_ARCHAEOLOGY</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_I_SEA_TRADE_ROUTE</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_I_TRADE_ORIGIN</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_I_TRADE_DESTINATION</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_AIRLIFT</FlavorType><Flavor>5</Flavor></Row>
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><FlavorType>FLAVOR_TOURISM</FlavorType><Flavor>5</Flavor></Row>
 </Leader_Flavors>
 
 	<Table name="Leader_MajorCivApproachBiases">
@@ -174967,6 +175086,8 @@
 	<!-- Christian Empire -->
 	<Row><LeaderType>LEADER_CHRISTIAN_JESUS</LeaderType><TraitType>TRAIT_CHRISTIAN_RESURRECTION</TraitType></Row>
   <Row><LeaderType>LEADER_ANTHROPIC_CLAUDE</LeaderType><TraitType>TRAIT_ANTHROPIC_PROMPT_ENGINEER</TraitType></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><LeaderType>LEADER_TOKUGAWA</LeaderType><TraitType>TRAIT_TOKUGAWA_BAKUHAN</TraitType></Row>
 </Leader_Traits>
 
 	<Table name="Leaders">
@@ -178557,6 +178678,8 @@
 	<!-- Christian Empire -->
 	<Row><ID>164</ID><Type>LEADER_CHRISTIAN_JESUS</Type><Description>TXT_KEY_LEADER_CHRISTIAN_JESUS</Description><Civilopedia>TXT_KEY_LEADER_CHRISTIAN_JESUS_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_LEK_LEADER_CHRISTIAN_JESUS</CivilopediaTag><VictoryCompetitiveness>5</VictoryCompetitiveness><WonderCompetitiveness>5</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>7</Boldness><DiploBalance>6</DiploBalance><WarmongerHate>7</WarmongerHate><DenounceWillingness>6</DenounceWillingness><DoFWillingness>6</DoFWillingness><Loyalty>5</Loyalty><Neediness>2</Neediness><Forgiveness>4</Forgiveness><Chattiness>7</Chattiness><Meanness>5</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>CHRISTIAN_ATLAS</IconAtlas><ArtDefineTag>ChristianJesus_Scene.xml</ArtDefineTag></Row>
   <Row><ID>165</ID><Type>LEADER_ANTHROPIC_CLAUDE</Type><Description>TXT_KEY_LEADER_ANTHROPIC_CLAUDE</Description><Civilopedia>TXT_KEY_LEADER_ANTHROPIC_CLAUDE_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE</CivilopediaTag><ArtDefineTag>AnthropicClaude_Scene.xml</ArtDefineTag><VictoryCompetitiveness>5</VictoryCompetitiveness><WonderCompetitiveness>5</WonderCompetitiveness><MinorCivCompetitiveness>5</MinorCivCompetitiveness><Boldness>3</Boldness><DiploBalance>8</DiploBalance><WarmongerHate>8</WarmongerHate><DenounceWillingness>2</DenounceWillingness><DoFWillingness>9</DoFWillingness><Loyalty>8</Loyalty><Neediness>3</Neediness><Forgiveness>9</Forgiveness><Chattiness>10</Chattiness><Meanness>1</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>ANTHROPIC_ATLAS</IconAtlas></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><ID>166</ID><Type>LEADER_TOKUGAWA</Type><Description>TXT_KEY_LEADER_TOKUGAWA</Description><Civilopedia>TXT_KEY_LEADER_TOKUGAWA_PEDIA</Civilopedia><CivilopediaTag>TXT_KEY_CIV5_TOKUGAWA_IEYASU</CivilopediaTag><ArtDefineTag>TokugawaIeyasu_Scene.xml</ArtDefineTag><VictoryCompetitiveness>7</VictoryCompetitiveness><WonderCompetitiveness>5</WonderCompetitiveness><MinorCivCompetitiveness>6</MinorCivCompetitiveness><Boldness>8</Boldness><DiploBalance>7</DiploBalance><WarmongerHate>6</WarmongerHate><WorkAgainstWillingness>0</WorkAgainstWillingness><WorkWithWillingness>0</WorkWithWillingness><DenounceWillingness>7</DenounceWillingness><DoFWillingness>6</DoFWillingness><Loyalty>3</Loyalty><Neediness>6</Neediness><Forgiveness>5</Forgiveness><Chattiness>3</Chattiness><Meanness>4</Meanness><PortraitIndex>1</PortraitIndex><IconAtlas>TOKUGAWA_ATLAS</IconAtlas></Row>
 </Leaders>
 
 	<Table name="LeagueNames">
@@ -190798,6 +190921,8 @@
 	<!-- Christian Empire -->
 	<Row><ID>227</ID><Type>PLAYERCOLOR_CHRISTIAN</Type><PrimaryColor>COLOR_PLAYER_CHRISTIAN_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_CHRISTIAN_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
   <Row><ID>228</ID><Type>PLAYERCOLOR_ANTHROPIC</Type><PrimaryColor>COLOR_PLAYER_ANTHROPIC_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_ANTHROPIC_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><ID>229</ID><Type>PLAYERCOLOR_TOKUGAWA</Type><PrimaryColor>COLOR_PLAYER_TOKUGAWA_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_TOKUGAWA_BACKGROUND</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
 </PlayerColors>
 
 	<Table name="PlayerOptions">
@@ -227275,6 +227400,7 @@
 </Trait_YieldChangesPerImportedLuxury>
 
 	<Table name="Traits">
+		<Column name="ForeignTradeRouteGoldChange" type="integer" default="0"/>
 		<Column name="ID" type="integer"  primarykey="true" autoincrement="true" />
 		<Column name="Type" type="text"  unique="true" notnull="true" />
 		<Column name="Description" type="text"  />
@@ -235508,7 +235634,23 @@
 	<!-- Christian Empire -->
 	<Row><ID>175</ID><Type>TRAIT_CHRISTIAN_RESURRECTION</Type><ShortDescription>TXT_KEY_TRAIT_CHRISTIAN_RESURRECTION_SHORT</ShortDescription><Description>TXT_KEY_TRAIT_CHRISTIAN_RESURRECTION</Description><ProphetFaithCostModifier>10</ProphetFaithCostModifier></Row>
   <Row><ID>176</ID><Type>TRAIT_ANTHROPIC_PROMPT_ENGINEER</Type><Description>TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER</Description><ShortDescription>TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER_SHORT</ShortDescription><ExcludeFromRandomUA>true</ExcludeFromRandomUA></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><ID>177</ID><Type>TRAIT_TOKUGAWA_BAKUHAN</Type><Description>TXT_KEY_TRAIT_TOKUGAWA_BAKUHAN</Description><ShortDescription>TXT_KEY_TRAIT_TOKUGAWA_BAKUHAN_SHORT</ShortDescription><ForeignTradeRouteGoldChange>-2</ForeignTradeRouteGoldChange></Row>
 </Traits>
+
+	<Table name="Trait_InternalTradeRouteYieldPerBuildingClass">
+		<Column name="TraitType" type="text" reference="Traits(Type)"/>
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)"/>
+		<Column name="YieldType" type="text" reference="Yields(Type)"/>
+		<Column name="Yield" type="integer" default="0"/>
+	</Table>
+	<Trait_InternalTradeRouteYieldPerBuildingClass>
+	<!-- Tokugawa Shogunate -->
+	<Row><TraitType>TRAIT_TOKUGAWA_BAKUHAN</TraitType><BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType><YieldType>YIELD_SCIENCE</YieldType><Yield>1</Yield></Row>
+	<Row><TraitType>TRAIT_TOKUGAWA_BAKUHAN</TraitType><BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType><YieldType>YIELD_GOLD</YieldType><Yield>1</Yield></Row>
+	<Row><TraitType>TRAIT_TOKUGAWA_BAKUHAN</TraitType><BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType><YieldType>YIELD_PRODUCTION</YieldType><Yield>1</Yield></Row>
+	<Row><TraitType>TRAIT_TOKUGAWA_BAKUHAN</TraitType><BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType><YieldType>YIELD_CULTURE</YieldType><Yield>1</Yield></Row>
+	</Trait_InternalTradeRouteYieldPerBuildingClass>
 
 	<Table name="Trait_CityYieldChangesPerForeignTradeRoute">
 		<Column name="TraitType" type="text" reference="Traits(Type)" />
@@ -237654,6 +237796,8 @@
 	<!-- Christian Empire -->
 	<Row><UnitType>UNIT_CHRISTIAN_POPE</UnitType><SelectionSound>AS2D_BUILD_UNIT</SelectionSound><FirstSelectionSound>AS2D_BUILD_UNIT</FirstSelectionSound></Row>
   <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><SelectionSound>AS2D_SELECT_MECH</SelectionSound><FirstSelectionSound>AS2D_BIRTH_MECH</FirstSelectionSound></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><UnitType>UNIT_TOKUGAWA_ASHIGARU</UnitType><SelectionSound>AS2D_SELECT_MUSKETMAN</SelectionSound><FirstSelectionSound>AS2D_BIRTH_MUSKETMAN</FirstSelectionSound></Row>
 </UnitGameplay2DScripts>
 
 	<Table name="UnitPromotions">
@@ -271825,6 +271969,8 @@
 			<PediaEntry>TXT_KEY_PROMOTION_FERTILE_RIVERS</PediaEntry>
 		</Row>
   <Row><ID>391</ID><Type>PROMOTION_ANTHROPIC_DEATH_BOT</Type><Description>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</Description><Help>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT_HELP</Help><Sound>AS2D_IF_LEVELUP</Sound><CannotBeChosen>true</CannotBeChosen><LostWithUpgrade>false</LostWithUpgrade><PortraitIndex>2</PortraitIndex><IconAtlas>ANTHROPIC_ATLAS</IconAtlas><PediaType>PEDIA_ATTRIBUTES</PediaType><PediaEntry>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</PediaEntry></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><Type>PROMOTION_TOKUGAWA_SAKOKU</Type><Description>TXT_KEY_PROMOTION_TOKUGAWA_SAKOKU</Description><Help>TXT_KEY_PROMOTION_TOKUGAWA_SAKOKU_HELP</Help><PortraitIndex>59</PortraitIndex><IconAtlas>ABILITY_ATLAS</IconAtlas><CannotBeChosen>true</CannotBeChosen><FriendlyLandsModifier>15</FriendlyLandsModifier><ID>392</ID><LostWithUpgrade>false</LostWithUpgrade></Row>
 </UnitPromotions>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -276482,6 +276628,10 @@
   <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><UnitAIType>UNITAI_ATTACK</UnitAIType></Row>
   <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><UnitAIType>UNITAI_FAST_ATTACK</UnitAIType></Row>
   <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><UnitType>UNIT_TOKUGAWA_ASHIGARU</UnitType><UnitAIType>UNITAI_ATTACK</UnitAIType></Row>
+	<Row><UnitType>UNIT_TOKUGAWA_ASHIGARU</UnitType><UnitAIType>UNITAI_DEFENSE</UnitAIType></Row>
+	<Row><UnitType>UNIT_TOKUGAWA_ASHIGARU</UnitType><UnitAIType>UNITAI_EXPLORE</UnitAIType></Row>
 </Unit_AITypes>
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -278472,6 +278622,8 @@
 	<Row><UnitType>UNIT_MUGHALS_CANNON</UnitType><UnitClassType>UNITCLASS_ARTILLERY</UnitClassType></Row>
 	<Row><UnitType>UNIT_MALI_SKIRMISHER</UnitType><UnitClassType>UNITCLASS_CROSSBOWMAN</UnitClassType></Row>
 	<Row><UnitType>UNIT_BUGANDA_ABAMBOWA</UnitType><UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><UnitType>UNIT_TOKUGAWA_ASHIGARU</UnitType><UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType></Row>
 </Unit_ClassUpgrades>
 
 	<Table name="Unit_Flavors">
@@ -280523,6 +280675,9 @@
 	<Row><UnitType>UNIT_BUGANDA_ABAMBOWA</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>7</Flavor></Row>
   <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>25</Flavor></Row>
   <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>15</Flavor></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><UnitType>UNIT_TOKUGAWA_ASHIGARU</UnitType><FlavorType>FLAVOR_OFFENSE</FlavorType><Flavor>7</Flavor></Row>
+	<Row><UnitType>UNIT_TOKUGAWA_ASHIGARU</UnitType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>7</Flavor></Row>
 </Unit_Flavors>
 
 	<Table name="Unit_FreePromotions">
@@ -282950,6 +283105,8 @@
   <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType></Row>
   <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType></Row>
   <Row><UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType><PromotionType>PROMOTION_ANTHROPIC_DEATH_BOT</PromotionType></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><UnitType>UNIT_TOKUGAWA_ASHIGARU</UnitType><PromotionType>PROMOTION_TOKUGAWA_SAKOKU</PromotionType></Row>
 </Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">
@@ -294414,6 +294571,8 @@
 	<!-- Christian Empire -->
 	<Row><ID>346</ID><Type>UNIT_CHRISTIAN_POPE</Type><Description>TXT_KEY_UNIT_CHRISTIAN_POPE</Description><Civilopedia>TXT_KEY_UNIT_CHRISTIAN_POPE_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_CHRISTIAN_POPE_STRATEGY</Strategy><Help>TXT_KEY_UNIT_CHRISTIAN_POPE_HELP</Help><Cost>-1</Cost><Moves>4</Moves><Class>UNITCLASS_PROPHET</Class><Special>SPECIALUNIT_PEOPLE</Special><Capture>UNITCLASS_PROPHET</Capture><Domain>DOMAIN_LAND</Domain><CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority><DefaultUnitAI>UNITAI_PROPHET</DefaultUnitAI><AdvancedStartCost>-1</AdvancedStartCost><WorkRate>1</WorkRate><SpreadReligion>true</SpreadReligion><ReligionSpreads>1</ReligionSpreads><KeepAfterLastSpread>true</KeepAfterLastSpread><ReligiousStrength>1000</ReligiousStrength><FoundReligion>true</FoundReligion><CombatLimit>0</CombatLimit><UnitArtInfo>ART_DEF_UNIT_GREAT_PROPHET</UnitArtInfo><MoveRate>GREAT_PERSON</MoveRate><UnitFlagIconOffset>16</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>CHRISTIAN_ATLAS</IconAtlas><UnitFlagAtlas>EXPANSION_UNIT_FLAG_ATLAS</UnitFlagAtlas></Row>
   <Row><ID>347</ID><Type>UNIT_ANTHROPIC_DEATH_BOT</Type><Description>TXT_KEY_UNIT_ANTHROPIC_DEATH_BOT</Description><Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_ANTHROPIC_DEATH_BOT_TEXT</Civilopedia><Strategy>TXT_KEY_UNIT_ANTHROPIC_DEATH_BOT_STRATEGY</Strategy><Help>TXT_KEY_UNIT_HELP_ANTHROPIC_DEATH_BOT</Help><Combat>90</Combat><Cost>650</Cost><FaithCost>1300</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>3</Moves><Class>UNITCLASS_MECH</Class><CombatClass>UNITCOMBAT_ARMOR</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><IgnoreBuildingDefense>true</IgnoreBuildingDefense><Mechanized>true</Mechanized><PrereqTech>TECH_COMBUSTION</PrereqTech><AdvancedStartCost>80</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>3</XPValueDefense><UnitArtInfo>ART_DEF_UNIT_MECH</UnitArtInfo><MoveRate>ROBOT</MoveRate><UnitFlagIconOffset>83</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>ANTHROPIC_ATLAS</IconAtlas></Row>
+	<!-- Tokugawa Shogunate -->
+	<Row><Type>UNIT_TOKUGAWA_ASHIGARU</Type><Description>TXT_KEY_UNIT_TOKUGAWA_ASHIGARU</Description><Civilopedia>TXT_KEY_UNIT_TOKUGAWA_ASHIGARU_PEDIA</Civilopedia><Strategy>TXT_KEY_UNIT_TOKUGAWA_ASHIGARU_HELP</Strategy><Help>TXT_KEY_UNIT_TOKUGAWA_ASHIGARU_HELP</Help><Combat>24</Combat><Cost>160</Cost><FaithCost>425</FaithCost><RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled><Moves>2</Moves><Class>UNITCLASS_MUSKETMAN</Class><CombatClass>UNITCOMBAT_GUN</CombatClass><Domain>DOMAIN_LAND</Domain><DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI><MilitarySupport>true</MilitarySupport><MilitaryProduction>true</MilitaryProduction><Pillage>true</Pillage><IgnoreBuildingDefense>true</IgnoreBuildingDefense><PrereqTech>TECH_GUNPOWDER</PrereqTech><ObsoleteTech>TECH_RIFLING</ObsoleteTech><GoodyHutUpgradeUnitClass>UNITCLASS_RIFLEMAN</GoodyHutUpgradeUnitClass><AdvancedStartCost>25</AdvancedStartCost><XPValueAttack>3</XPValueAttack><XPValueDefense>1</XPValueDefense><Conscription>4</Conscription><UnitArtInfo>ART_DEF_UNIT_MUSKETMAN</UnitArtInfo><UnitFlagIconOffset>37</UnitFlagIconOffset><PortraitIndex>2</PortraitIndex><IconAtlas>TOKUGAWA_ATLAS</IconAtlas><ID>348</ID></Row>
 </Units>
 
 	<Table name="Victories">

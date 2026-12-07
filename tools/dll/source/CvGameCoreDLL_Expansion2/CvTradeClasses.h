@@ -320,7 +320,11 @@ public:
 #ifdef SKIRM_BELIEF_FAITH_PER_INCOMING_TRADE_ROUTE
 	int GetTradeConnectionIncomingBeliefFaithTimes100(const TradeConnection& kTradeConnection) const;
 #endif
-	int GetTradeConnectionValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer) const;
+	int GetTradeConnectionValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer
+#ifdef SKIRM_TOKUGAWA
+		, bool bIncludeBuildingBonuses = true
+#endif
+	) const;
 #else
 	int GetTradeConnectionBaseValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer);
 	int GetTradeConnectionGPTValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer, bool bOriginCity);
@@ -338,7 +342,11 @@ public:
 #ifdef SKIRM_BELIEF_FAITH_PER_INCOMING_TRADE_ROUTE
 	int GetTradeConnectionIncomingBeliefFaithTimes100(const TradeConnection& kTradeConnection);
 #endif
-	int GetTradeConnectionValueTimes100 (const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer);
+	int GetTradeConnectionValueTimes100 (const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer
+#ifdef SKIRM_TOKUGAWA
+		, bool bIncludeBuildingBonuses = true
+#endif
+	);
 #endif
 	void UpdateTradeConnectionValues (void); // updates the all the values for the trade routes that go to and from this player
 

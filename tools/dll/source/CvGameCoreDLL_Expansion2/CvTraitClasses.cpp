@@ -137,6 +137,9 @@ CvTraitEntry::CvTraitEntry() :
 #ifdef SKIRM_TRAIT_PROPHET_FAITH_COST_MODIFIER
 	m_iProphetFaithCostModifier(0),
 #endif
+#ifdef SKIRM_TOKUGAWA
+	m_iForeignTradeRouteGoldChange(0),
+#endif
 	m_iObsoleteTech(NO_TECH),
 	m_iPrereqTech(NO_TECH),
 	m_iExtraEmbarkMoves(0),
@@ -2445,6 +2448,32 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	const int iNumTerrains = GC.getNumTerrainInfos();
 
 
+#ifdef SKIRM_TOKUGAWA
+	m_iForeignTradeRouteGoldChange = kResults.GetInt("ForeignTradeRouteGoldChange");
+	m_vInternalTradeBuildingYields.clear();
+	const char* szTradeYieldKey = "Trait_InternalTradeRouteYieldPerBuildingClass";
+	Database::Results* pTradeYields = kUtility.GetResults(szTradeYieldKey);
+	if (pTradeYields == NULL)
+	{
+		pTradeYields = kUtility.PrepareResults(szTradeYieldKey,
+			"SELECT BuildingClasses.ID, Yields.ID, T.Yield "
+			"FROM Trait_InternalTradeRouteYieldPerBuildingClass T "
+			"JOIN BuildingClasses ON BuildingClasses.Type = T.BuildingClassType "
+			"JOIN Yields ON Yields.Type = T.YieldType WHERE T.TraitType = ?");
+	}
+	pTradeYields->Bind(1, szTraitType);
+	while (pTradeYields->Step())
+	{
+		InternalTradeBuildingYield kYield = {
+			(BuildingClassTypes)pTradeYields->GetInt(0),
+			(YieldTypes)pTradeYields->GetInt(1),
+			pTradeYields->GetInt(2)
+		};
+		m_vInternalTradeBuildingYields.push_back(kYield);
+	}
+	pTradeYields->Reset();
+#endif
+
 	// Skirm TraitRoateMovementChanges
 	{
 		kUtility.InitializeArray(m_paiRouteMovementChange, "Routes", 0);
@@ -4577,6 +4606,46 @@ int CvPlayerTraits::GetMourningTurns() const
 			iTurns = std::max(iTurns, pTrait->GetMourningTurns());
 	}
 	return iTurns;
+}
+#endif
+
+#ifdef SKIRM_TOKUGAWA
+int CvTraitEntry::GetInternalTradeRouteBuildingYield(const CvCity& kCity, YieldTypes eYield) const
+{
+	int iYield = 0;
+	for (size_t i = 0; i < m_vInternalTradeBuildingYields.size(); ++i)
+	{
+		const InternalTradeBuildingYield& kBonus = m_vInternalTradeBuildingYields[i];
+		if (kBonus.eYield == eYield && kCity.GetCityBuildings()->HasBuildingClass(kBonus.eBuildingClass))
+			iYield += kBonus.iYield;
+	}
+	return iYield;
+}
+
+int CvPlayerTraits::GetForeignTradeRouteGoldChange() const
+{
+	int iChange = 0;
+	for (size_t i = 0; i < m_vPotentiallyActiveLeaderTraits.size(); ++i)
+	{
+		const TraitTypes eTrait = m_vPotentiallyActiveLeaderTraits[i];
+		const CvTraitEntry* pkTrait = GC.getTraitInfo(eTrait);
+		if (pkTrait && HasTrait(eTrait))
+			iChange += pkTrait->GetForeignTradeRouteGoldChange();
+	}
+	return iChange;
+}
+
+int CvPlayerTraits::GetInternalTradeRouteBuildingYield(const CvCity& kCity, YieldTypes eYield) const
+{
+	int iYield = 0;
+	for (size_t i = 0; i < m_vPotentiallyActiveLeaderTraits.size(); ++i)
+	{
+		const TraitTypes eTrait = m_vPotentiallyActiveLeaderTraits[i];
+		const CvTraitEntry* pkTrait = GC.getTraitInfo(eTrait);
+		if (pkTrait && HasTrait(eTrait))
+			iYield += pkTrait->GetInternalTradeRouteBuildingYield(kCity, eYield);
+	}
+	return iYield;
 }
 #endif
 

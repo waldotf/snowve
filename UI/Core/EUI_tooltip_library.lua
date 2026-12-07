@@ -2353,7 +2353,7 @@ local function GetMoodInfo( playerID )
 			if isUs or route.ToID == playerID then
 				local tip = "   [ICON_INTERNATIONAL_TRADE]" .. route.FromCityName .. " "
 						.. routeBonus( route, "From" )
-						.. "[ICON_MOVES]" .. route.ToCityName
+						.. "[ICON_MOVES]" .. route.ToCity:GetName()
 				if route.ToID == activePlayerID then
 					tip = tip .. " ".. routeBonus( route, "To" )
 				end
@@ -2362,7 +2362,7 @@ local function GetMoodInfo( playerID )
 		end
 		for _, route in ipairs( activePlayer:GetTradeRoutesToYou() ) do
 			if isUs or route.FromID == playerID then
-				tradeRoutes:insert( "   [ICON_INTERNATIONAL_TRADE]" .. route.FromCityName .. "[ICON_MOVES]" .. route.ToCityName .. " "
+				tradeRoutes:insert( "   [ICON_INTERNATIONAL_TRADE]" .. route.FromCityName .. "[ICON_MOVES]" .. route.ToCity:GetName() .. " "
 						.. routeBonus( route, "To" )
 						)
 			end

@@ -3531,10 +3531,59 @@ int CvPlayerTrade::GetTradeConnectionIncomingBeliefFaithTimes100(const TradeConn
 #endif
 
 //	--------------------------------------------------------------------------------
+#ifdef SKIRM_TOKUGAWA
+static int GetInternalTradeBuildingBonusesTimes100(const TradeConnection& kConnection, YieldTypes eYield)
+{
+	if (kConnection.m_eOriginOwner == NO_PLAYER || kConnection.m_eDestOwner == NO_PLAYER ||
+		kConnection.m_eConnectionType == TRADE_CONNECTION_INTERNATIONAL)
+		return 0;
+
+	int iBonus = 0;
+	if (kConnection.m_eOriginOwner == kConnection.m_eDestOwner)
+	{
+		const CvCity* pDest = CvGameTrade::GetDestCity(kConnection);
+		if (pDest && pDest->getOwner() == kConnection.m_eDestOwner)
+		{
+			const CvPlayerTraits* pTraits = GET_PLAYER(kConnection.m_eOriginOwner).GetPlayerTraits();
+			iBonus += pTraits->GetInternalTradeRouteBuildingYield(*pDest, eYield);
+		}
+	}
+
+	if ((eYield == YIELD_FOOD && kConnection.m_eConnectionType == TRADE_CONNECTION_FOOD) ||
+		(eYield == YIELD_PRODUCTION && kConnection.m_eConnectionType == TRADE_CONNECTION_PRODUCTION))
+	{
+		const CvCity* pOrigin = CvGameTrade::GetOriginCity(kConnection);
+		if (pOrigin && pOrigin->getOwner() == kConnection.m_eOriginOwner)
+		{
+			const CvCityBuildings* pBuildings = pOrigin->GetCityBuildings();
+			const std::vector<BuildingTypes>& vBuildings = pBuildings->GetAllBuildingsHere();
+			for (size_t i = 0; i < vBuildings.size(); ++i)
+			{
+				const CvBuildingEntry* pkBuilding = GC.getBuildingInfo(vBuildings[i]);
+				if (pkBuilding && pkBuilding->GetInternalTradeRouteFoodProductionChange() != 0)
+				{
+					iBonus += pkBuilding->GetInternalTradeRouteFoodProductionChange() *
+						pBuildings->GetNumActiveBuilding(vBuildings[i]);
+				}
+			}
+		}
+	}
+	return iBonus * 100;
+}
+#endif
+
 #ifdef AUI_CONSTIFY
-int CvPlayerTrade::GetTradeConnectionValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer) const
+int CvPlayerTrade::GetTradeConnectionValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer
+#ifdef SKIRM_TOKUGAWA
+		, bool bIncludeBuildingBonuses
+#endif
+	) const
 #else
-int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer)
+int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer
+#ifdef SKIRM_TOKUGAWA
+		, bool bIncludeBuildingBonuses
+#endif
+	)
 #endif
 {
 	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
@@ -3835,6 +3884,19 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTrad
 	}
 #endif
 
+#ifdef SKIRM_TOKUGAWA
+	if (bAsOriginPlayer && eYield == YIELD_GOLD && kTradeConnection.m_eOriginOwner != NO_PLAYER &&
+		kTradeConnection.m_eDestOwner != NO_PLAYER && kTradeConnection.m_eOriginOwner != kTradeConnection.m_eDestOwner)
+	{
+		const CvPlayerTraits* pTraits = GET_PLAYER(kTradeConnection.m_eOriginOwner).GetPlayerTraits();
+		const int iGoldChange = pTraits->GetForeignTradeRouteGoldChange();
+		if (iGoldChange != 0)
+			iValue = max(0, iValue + iGoldChange * 100);
+	}
+	if (!bAsOriginPlayer && bIncludeBuildingBonuses)
+		iValue += GetInternalTradeBuildingBonusesTimes100(kTradeConnection, eYield);
+#endif
+
 	return iValue;	
 }
 
@@ -3869,7 +3931,12 @@ void CvPlayerTrade::UpdateTradeConnectionValues (void)
 		{
 			for (uint uiYields = 0; uiYields < NUM_YIELD_TYPES; uiYields++)
 			{
+				// Destination building bonuses are evaluated against the current city state.
+#ifdef SKIRM_TOKUGAWA
+				pConnection->m_aiDestYields[uiYields] = GetTradeConnectionValueTimes100(*pConnection, (YieldTypes)uiYields, false, false);
+#else
 				pConnection->m_aiDestYields[uiYields] = GetTradeConnectionValueTimes100(*pConnection, (YieldTypes)uiYields, false);
+#endif
 			}
 		}
 	}
@@ -3919,6 +3986,9 @@ int CvPlayerTrade::GetTradeValuesAtCityTimes100 (const CvCity *const pCity, Yiel
 			if (pConnection->m_iDestX == iCityX && pConnection->m_iDestY == iCityY)
 			{
 				iResult += pConnection->m_aiDestYields[eYield];
+#ifdef SKIRM_TOKUGAWA
+				iResult += GetInternalTradeBuildingBonusesTimes100(*pConnection, eYield);
+#endif
 			}
 		}
 	}
@@ -3962,6 +4032,9 @@ int CvPlayerTrade::GetAllTradeValueTimes100 (YieldTypes eYield)
 		if (pConnection->m_eDestOwner == m_pPlayer->GetID())
 		{
 			iTotal += pConnection->m_aiDestYields[eYield];
+#ifdef SKIRM_TOKUGAWA
+			iTotal += GetInternalTradeBuildingBonusesTimes100(*pConnection, eYield);
+#endif
 		}
 	}
 
@@ -4004,6 +4077,9 @@ int CvPlayerTrade::GetAllTradeValueFromPlayerTimes100 (YieldTypes eYield, Player
 		if (pConnection->m_eDestOwner == m_pPlayer->GetID() && pConnection->m_eOriginOwner == ePlayer)
 		{
 			iTotal += pConnection->m_aiDestYields[eYield];
+#ifdef SKIRM_TOKUGAWA
+			iTotal += GetInternalTradeBuildingBonusesTimes100(*pConnection, eYield);
+#endif
 		}
 	}
 
