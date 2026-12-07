@@ -22,6 +22,7 @@
 
 - Olmec: no longer drafted; listed as "zzOlmec" at the end of the civ list like the other unused civs. It can still be picked freely.
 - The Christian Empire – Communion: the texts name Catholicism instead of Christianity and show the religion icons the bonuses depend on.
+- The Christian Empire: Jesus' Civilopedia page shows its texts again (it showed raw text keys). Resurrection says it is for combat units and keeps their experience; Communion states its maintenance as 3 Gold (the Temple's is 2), as before.
 
 ### Interface
 
