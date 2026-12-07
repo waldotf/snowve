@@ -1806,7 +1806,18 @@ function ShowHideHandler( bIsHide, bIsInit )
 		AdjustScreenSize();
 	
 		ValidateCivSelections();
-   		BuildSlots();		-- Populate the civs for the slots.  This can change so it must be done every time.
+		if( bBackFromPedia ) then
+			-- Back from the Civilopedia (as in Snowve): nothing the civ, invite and handicap pulldowns are built from
+			-- changed while it was open, and rebuilding them all (24 civ pulldowns of every civ) made closing it
+			-- lag. Only the team pulldowns follow the player count, which can change meanwhile; a player's civ list
+			-- follows a new draft through UpdateDisplay (UpdateCivPulldownPicks).
+			for i = 1, GameDefines.MAX_MAJOR_CIVS, 1 do
+				PopulateTeamPulldown( m_SlotInstances[i].TeamPulldown, i );
+			end
+			PopulateTeamPulldown( Controls.TeamPulldown, 0 );
+		else
+   			BuildSlots();		-- Populate the civs for the slots.  This can change so it must be done every time.
+		end
         BuildPlayerNames();
 		UpdateDisplay();
 		ShowHideSaveButton();
