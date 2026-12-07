@@ -29,6 +29,16 @@
 
 - Auto-promotions are now **Training Plans**. A plan applies to all cities, including new, captured and annexed ones; a city can still have its own. Promotions show with icons, grouped by line; entries can be moved up and down or removed one by one, and changes save on their own. The panel shows how much XP a unit from the city starts with and which entries it takes. Plans set earlier show again after loading a game. Open it from the city screen (button next to the city name), the Military Overview or with Shift+T.
 - **New main menu backgrounds:** five oil paintings made for this mod: Rowboat crossing an icy river with the rocket scientists, two teams of leaders drafting civilizations at a congress table, the Christian Empire's Jesus and Pope above a kneeling crowd, rulers of all ages gambling for abilities at a Las Vegas table, and a steam tank leading a battle line towards a city with a half-built wonder. The starry sky stays; all other old backgrounds are gone.
+- Replay graphs: Combat and Units entries, each with a second pulldown for the graph inside. Combat holds Fighting Ability, Damage Healed, Number of Killed Units and Number of Lost Units; Units holds Number of Trained Units, Gold Spent on Upgrades and Military Might.
+- Fighting Ability graph: a running score in points of unit Production cost (was a ratio from -100 to 100). A kill scores the unit's Production cost, 100 HP of damage half of it and 100 HP healed a quarter; losses and damage taken count against you. Conquering a city scores its Population times an average unit, only the first time your team takes it; the old owner loses as much on every conquest. A Spoils of War tech scores its Science cost.
+- Player Indicators: arrows can be up to 10 tiles long (was 6) and are drawn fainter, with smaller dots, so the map shows through.
+- Victory Progress opens on a new Team Graphs tab: the replay graphs of you and your teammates up to this turn, without other teams. Its button is named Team Graphs.
+- Replay graphs: a Team Totals checkbox under the legend draws one line per team, the sum of its players' values each turn. In team games, in the end game screen and on Team Graphs.
+- Replay graphs: Killed Units Production and Lost Units Production in the Combat group, the Production cost of the units you killed and lost (an upgraded unit at its upgraded cost).
+- Reload from Autosave and Save and Reload: two buttons for the host in the map options panel take everyone back to the main menu, and the host's game hosts a lobby with the previous turn's autosave, or with a save of the game as it is (nothing lost, for a desync or a stuck game). The others join that lobby from the main menu. The save screen (Ctrl+S) has both buttons for any player, who then leaves alone and hosts the save.
+- Movement Outlines (map options): the flag outline of your military units shows what they can still do this turn: green unmoved, red moved, purple attacked, grey out of moves. Off unless ticked.
+- Drafter: click a drafted civ to open it in the Civilopedia; hovering shows its tier.
+- Lobby: closing the Civilopedia no longer lags: the lobby no longer rebuilds every player's civ list when it comes back.
 
 ### Fixes
 
@@ -70,19 +80,6 @@
 ### Units
 
 - Longswordsmen and their unique replacements (Berserker, Reisläufer, Razeshi, Greatsword, Uruk-hai) can be built until Rifling (was Gunpowder, Berserker Metallurgy).
-
-### Interface
-
-- Replay graphs: Combat and Units entries, each with a second pulldown for the graph inside. Combat holds Fighting Ability, Damage Healed, Number of Killed Units and Number of Lost Units; Units holds Number of Trained Units, Gold Spent on Upgrades and Military Might.
-- Fighting Ability graph: a running score in points of unit Production cost (was a ratio from -100 to 100). A kill scores the unit's Production cost, 100 HP of damage half of it and 100 HP healed a quarter; losses and damage taken count against you. Conquering a city scores its Population times an average unit, only the first time your team takes it; the old owner loses as much on every conquest. A Spoils of War tech scores its Science cost.
-- Player Indicators: arrows can be up to 10 tiles long (was 6) and are drawn fainter, with smaller dots, so the map shows through.
-- Victory Progress opens on a new Team Graphs tab: the replay graphs of you and your teammates up to this turn, without other teams. Its button is named Team Graphs.
-- Replay graphs: a Team Totals checkbox under the legend draws one line per team, the sum of its players' values each turn. In team games, in the end game screen and on Team Graphs.
-- Replay graphs: Killed Units Production and Lost Units Production in the Combat group, the Production cost of the units you killed and lost (an upgraded unit at its upgraded cost).
-- Reload from Autosave and Save and Reload: two buttons for the host in the map options panel take everyone back to the main menu, and the host's game hosts a lobby with the previous turn's autosave, or with a save of the game as it is (nothing lost, for a desync or a stuck game). The others join that lobby from the main menu. The save screen (Ctrl+S) has both buttons for any player, who then leaves alone and hosts the save.
-- Movement Outlines (map options): the flag outline of your military units shows what they can still do this turn: green unmoved, red moved, purple attacked, grey out of moves. Off unless ticked.
-- Drafter: click a drafted civ to open it in the Civilopedia; hovering shows its tier.
-- Lobby: closing the Civilopedia no longer lags: the lobby no longer rebuilds every player's civ list when it comes back.
 
 ## 8.5.3-B4.5
 

@@ -1,19 +1,26 @@
 g_PatchNotes = {
  ID = "8.5.3-B4.6", ModVersion = "Malros Mod 8.5.3-B4.6",
- Subtitle = "New civilization The Christian Empire, Art of War, Expansion, Exchange and Feudalism balance, Longswordsmen until Rifling",
+ Subtitle = "New civilization Tokugawa Shogunate, Training Plans, team replay graphs, Reload from Autosave, religion balance",
  Sections = {
   { Header = "Civilizations", Entries = {
-   "New: [COLOR_YELLOW]The Christian Empire[ENDCOLOR] (Jesus, A tier): when an enemy kills one of its units, 10% chance the unit returns in the original [ICON_CAPITAL] Capital with 10 HP and its promotions. Communion replaces the Temple, The Pope replaces the Great Prophet.",
-   "Experimental and not drafted: [COLOR_YELLOW]zzAnthropic[ENDCOLOR] (Claude). Every order is typed to Claude in a terminal; its Civilopedia page explains how. Got it by random pick? Ctrl+Shift+F12 gives normal control."
+   "New: [COLOR_YELLOW]Tokugawa Shogunate[ENDCOLOR] (Tokugawa Ieyasu, C tier). Each Trade Route between your cities gives the destination +1 [ICON_RESEARCH] Science with a Library, +1 [ICON_GOLD] Gold with a Market, +1 [ICON_PRODUCTION] Production with a Workshop and +1 [ICON_CULTURE] Culture with an Amphitheater; routes to other players give 2 less [ICON_GOLD] Gold. Teppo Ashigaru replaces the Musketman, Shukuba replaces the Caravansary.",
+   "[COLOR_YELLOW]Olmec[ENDCOLOR] is no longer drafted (listed as zzOlmec, still free to pick). [COLOR_YELLOW]The Christian Empire[ENDCOLOR]: Jesus' Civilopedia page shows its texts; Communion names [ICON_RELIGION_CHRISTIANITY] Catholicism. Maori and Bolivia show their emblem again."
   } },
-  { Header = "Policies", Entries = {
-   "[COLOR_YELLOW]Art of War[ENDCOLOR]: Epic Training +5 XP for every Great Work in the city (was +8). Rallying Cry: Great Works give +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food and +2 [ICON_GOLD] Gold ([ICON_FOOD] Food instead of [ICON_CULTURE] Culture). War Heroes: +3% [ICON_STRENGTH] Combat Strength per level (was +2%).",
-   "[COLOR_YELLOW]Expansion[ENDCOLOR]: Fortified Cities +20% city [ICON_STRENGTH] Combat Strength (was +33%). Fertile Rivers no longer gives land units +15% [ICON_STRENGTH] Combat Strength when defending.",
-   "[COLOR_YELLOW]Exchange[ENDCOLOR]: the opener no longer gives +1 [ICON_PRODUCTION] Production in the [ICON_CAPITAL] Capital.",
-   "[COLOR_YELLOW]Feudalism[ENDCOLOR]: Three-Field System +15 [ICON_CULTURE] Culture whenever a city grows (was +10). Divine Right: also +4 [ICON_PEACE] Faith in every city with a majority religion."
+  { Header = "Religion and policies", Entries = {
+   "[COLOR_YELLOW]Defender's Fervor[ENDCOLOR]: back to the original, with +4 [ICON_PRODUCTION] Production from Castles. [COLOR_YELLOW]Indulgences[ENDCOLOR]: no more [ICON_CULTURE] Culture. [COLOR_YELLOW]Sacred Sites[ENDCOLOR]: +1 [ICON_GOLD] Gold (was +2). [COLOR_YELLOW]Church Property[ENDCOLOR]: +2 [ICON_GOLD] Gold per following city and +1 [ICON_GOLD] Gold from the Palace again.",
+   "[COLOR_YELLOW]Fertile Rivers[ENDCOLOR]: land units +5% [ICON_STRENGTH] Combat Strength in friendly territory."
   } },
   { Header = "Units", Entries = {
-   "Longswordsmen and their unique replacements (Berserker, Reisl\195\164ufer, Razeshi, Greatsword, Uruk-hai) can be built until Rifling (was Gunpowder, Berserker Metallurgy)."
+   "Mounted ranged units can no longer take Logistics (Keshik and Camel Archer still can). The Longswordsman is obsolete with Gunpowder again; only the unique Longswordsmen can be built until Rifling."
+  } },
+  { Header = "Interface", Entries = {
+   "[COLOR_YELLOW]Training Plans[ENDCOLOR] replace auto-promotions: one plan for all cities, a city can have its own (city screen, Military Overview or Shift+T).",
+   "Victory Progress opens on [COLOR_YELLOW]Team Graphs[ENDCOLOR]: your team's replay graphs so far. Replay graphs: Combat and Units groups, a Team Totals checkbox, Production of units killed and lost; Fighting Ability is a running score in points.",
+   "[COLOR_YELLOW]Reload from Autosave[ENDCOLOR] and Save and Reload for the host (map options). Movement Outlines (map options) colour your unit flags by what they can still do. Player Indicators: fainter arrows up to 10 tiles.",
+   "Drafter: click a drafted civ to open it in the Civilopedia. Closing the Civilopedia in the lobby no longer lags. Five new painted main menu backgrounds."
+  } },
+  { Header = "Fixes", Entries = {
+   "A crash when a notification went to a player who cannot receive one. Messages with missing names or numbers (pantheon, captured units, lost and regained Capitals), the Obsidian notification and the Public Opinion tooltip. Replays show losing and regaining the original Capital. The hotkey manager no longer floods Lua.log."
   } }
  }
 };
@@ -62,7 +69,7 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]Exchange[ENDCOLOR]: finisher +25% [ICON_FOOD] Food, [ICON_CULTURE] Culture and [ICON_PRODUCTION] Production from Trade Routes.",
    "[COLOR_YELLOW]Art of War[ENDCOLOR]: Epic Training +8 XP per Great Work in the city. War Heroes: units trained with a Gallery +2% [ICON_STRENGTH] Combat Strength per level. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military [ICON_PRODUCTION] Production in its city.",
    "[COLOR_YELLOW]Feudalism[ENDCOLOR]: Landed Knights +15% [ICON_PRODUCTION] Production towards Mounted and Armored units. Affinity: Mounted and Armored units earn 50% more XP.",
-   "[COLOR_YELLOW]Expansion[ENDCOLOR]: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects). Craft Guilds +1 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness in every city, and each city raises [ICON_CULTURE] policy costs 20% less. Fortified Cities: cities +33% [ICON_STRENGTH] Combat Strength. Fertile Rivers: land units +15% [ICON_STRENGTH] Combat Strength when defending. Finisher: a Prefecture in every city (+1 [ICON_PRODUCTION] Production, [ICON_FOOD] Food, [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_HAPPINESS_1] Happiness), +2 of each yield from Governor's Mansions (was +3), [ICON_GREAT_ENGINEER] Great Engineers for [ICON_PEACE] Faith instead of Great Admirals.",
+   "[COLOR_YELLOW]Expansion[ENDCOLOR]: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects). Craft Guilds +1 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness in every city, and each city raises [ICON_CULTURE] policy costs 20% less. Fortified Cities: cities +20% [ICON_STRENGTH] Combat Strength. Fertile Rivers: land units +5% [ICON_STRENGTH] Combat Strength in friendly territory. Finisher: a Prefecture in every city (+1 [ICON_PRODUCTION] Production, [ICON_FOOD] Food, [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_HAPPINESS_1] Happiness), +2 of each yield from Governor's Mansions (was +3), [ICON_GREAT_ENGINEER] Great Engineers for [ICON_PEACE] Faith instead of Great Admirals.",
    "[COLOR_YELLOW]Autocracy[ENDCOLOR]: Lightning Warfare gives Armored units +15% [ICON_STRENGTH] Combat Strength when attacking."
   } },
   { Header = "Religion", Entries = {
