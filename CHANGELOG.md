@@ -2,9 +2,44 @@
 
 ## Unreleased
 
+### Social policies
+
+- Expansion – Fertile Rivers: land units +5% Combat Strength in friendly territory (own and allied, attacking and defending). +1 Food from river tiles as before.
+
+### Religion
+
+- Defender's Fervor: +1 Gold now comes from Walls instead of every city following this religion. +1 Food and +1 Production per following city, +1 Happiness from Walls and +2 Production from Castles as before.
+
+### Units
+
+- Mounted ranged units (e.g. Chariot Archers, War Elephants, Granadine Cavalry, Tachanka) can no longer take Logistics, so they cannot move after attacking. The Keshik and the Camel Archer still can. Range and March stay.
+
+### Civilizations
+
+- The Christian Empire – Communion: the texts name Catholicism instead of Christianity and show the religion icons the bonuses depend on.
+
+### Interface
+
+- Auto-promotions are now **Training Plans**. A plan applies to all cities, including new, captured and annexed ones; a city can still have its own. Promotions show with icons, grouped by line; entries can be moved up and down or removed one by one, and changes save on their own. The panel shows how much XP a unit from the city starts with and which entries it takes. Plans set earlier show again after loading a game. Open it from the city screen (button next to the city name), the Military Overview or with Shift+T.
+- **New main menu backgrounds:** five oil paintings made for this mod: Rowboat crossing an icy river with the rocket scientists, two teams of leaders drafting civilizations at a congress table, the Christian Empire's Jesus and Pope above a kneeling crowd, rulers of all ages gambling for abilities at a Las Vegas table, and a steam tank leading a battle line towards a city with a half-built wonder. The starry sky stays; all other old backgrounds are gone.
+
+### Fixes
+
+- Tabor: its texts now say that it grants Logistics to all units on its tile, mounted ranged units included, as it already did.
+- Fixed a crash when the game sent a notification to a player that cannot receive any (crash report from a B4.5 game).
+- Rashidun's Mosques without the belief and the Estate's Happiness from worked Horses, Sheep and Cattle now come from the game data, as intended; until now they only worked through workarounds. No change in game.
+- Hotkey manager: no longer writes hundreds of error lines to Lua.log at every game start.
+
+### Technical notes
+
+- Main menu backgrounds: the painted sources are in `tools/menu-bg/src/`; `python tools/menu-bg/build_backgrounds.py` scales each to cover 1920×1200, crops it (centered, the Christian Empire picture from the top so the figures stay clear of the logo) and writes uncompressed BGRA DDS files to `UI/Main Menu/`. Add new ones there and to `tValidBGs` in `UI/Main Menu/FrontEnd.lua`.
+
+## 8.5.3-B4.6
+
 ### New civilizations
 
 - **The Christian Empire** (Jesus, A) – When an enemy kills one of its units, 10% chance the unit returns in the original Capital with 10 HP and its promotions. Communion replaces the Temple. The Pope replaces the Great Prophet.
+- **Anthropic** (Claude, experimental, not in the drafter) – All orders are given by prompting Claude in the Claude terminal; the rest of the interface cannot be clicked. The Civilopedia page explains the first prompts; Ctrl+Shift+F12 gives normal control if you got the civ by accident (everyone sees a chat line). The AI never plays it. Slop Machine replaces the Library: while you own one, +1 Science for every 5 Science and +1 Culture for every 5 Culture of your teammates. Death Bot replaces the Giant Death Robot: available with Combustion, 90 Combat Strength, +100% Combat Strength when attacking non-mechanized units.
 
 ### Social policies
 

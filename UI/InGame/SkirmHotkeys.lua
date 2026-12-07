@@ -25,6 +25,7 @@
 --   SKIRM_PLAYER_INDICATOR    city spot marks and arrows (UI/InGame/SkirmSettlePlans.lua), G by default
 --   SKIRM_DISMISS_ALL         dismiss all notifications (UI/InGame/SkirmDismissAll.lua), Shift+D by default
 --   SKIRM_UNIT_LIST           open or close the unit list (UI/InGame/SkirmUnitListKey.lua), Shift+F3 by default
+--   SKIRM_TRAINING_PLANS      open or close the training plans (UI/Popups/AutoPromo/SkirmAutoPromoPopup.lua), Shift+T by default
 --
 -- Clash warning: confirming a key, or resetting an action to its default, when another action already has that key
 -- (with the same modifiers) opens ClashPopup, which names the others and asks before binding (FindClashes).
@@ -61,6 +62,8 @@ local g_CustomActions = {
 		HotKey = "KB_D", CtrlDown = false, AltDown = false, ShiftDown = true },
 	[2] = { ID = 2, Type = "SKIRM_UNIT_LIST", Description = "TXT_KEY_SKIRM_HOTKEYS_UNIT_LIST", Help = "TXT_KEY_SKIRM_HOTKEYS_UNIT_LIST_HELP",
 		HotKey = "KB_F3", CtrlDown = false, AltDown = false, ShiftDown = true },
+	[3] = { ID = 3, Type = "SKIRM_TRAINING_PLANS", Description = "TXT_KEY_SKIRM_HOTKEYS_TRAINING_PLANS", Help = "TXT_KEY_SKIRM_HOTKEYS_TRAINING_PLANS_HELP",
+		HotKey = "KB_T", CtrlDown = false, AltDown = false, ShiftDown = true },
 };
 
 -- Names shown in this screen for actions whose database name is missing or misleading (Snowve renames them in its
@@ -802,8 +805,11 @@ function OnCategoryButtonClick( cat )
 end
 
 local function SetActionIcon( instance, category, row )
-	if row.IconTexture ~= nil then	-- Mod actions: the 32px icon at the top left of the texture
-		instance.HotkeyDescriptionIcon32:SetTexture( row.IconTexture );
+	-- Only mod actions (g_CustomActions) have IconTexture; asking a GameInfo row for a column it lacks logs "Cannot find
+	-- key", and the game's Lua has no rawget.
+	local iconTexture = category == CUSTOM_CATEGORY and row.IconTexture or nil;
+	if iconTexture ~= nil then	-- Mod actions: the 32px icon at the top left of the texture
+		instance.HotkeyDescriptionIcon32:SetTexture( iconTexture );
 		instance.HotkeyDescriptionIcon32:SetTextureOffsetVal( 0, 0 );
 		instance.HotkeyDescriptionIcon:SetHide( true );
 		instance.HotkeyDescriptionIcon32:SetHide( false );

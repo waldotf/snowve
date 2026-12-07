@@ -13555,6 +13555,7 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 
 	// Generic Attack bonus
 	iModifier += NativeCivs::PackAttack(this, pFromPlot ? pFromPlot : plot());
+	iModifier += NativeCivs::DeathBotAttack(this, pDefender);
 	iTempModifier = getAttackModifier();
 	iModifier += iTempModifier;
 

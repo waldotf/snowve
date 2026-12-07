@@ -1,13 +1,13 @@
 # Changes from the original Malros Mod
 
-Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.5. `CHANGELOG.md` has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
+Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.6. `CHANGELOG.md` has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
 
 ## New civilizations
 
 - **Atlantis** (Amphitrite, S): internal trade routes +1 Culture, River tiles +1 Gold from Civil Service. River Guardian (Spearman, crossing a river does not end its movement). The Atlantean Cargo Ship (Caravan) gives internal land Food and Production routes the same yields as a Cargo Ship.
 - **Bingus Empire** (Bingus, S): +1 Happiness from cities on rivers. Bingus Worker (cheaper, no maintenance), Bingus Colosseum (+2 Production, +1 Food while the city has no Granary).
 - **Buganda** (Kabaka Muteesa I, D): embarked units gain +1 Movement. Abambowa (Musketman, Amphibious, +100% embarked defense, heals up to 40 HP when pillaging improvements outside friendly team territory), Kabaka's Lake (Civil Service, +2 Food and +1 Gold on flat land by the coast, a river or fresh water).
-- **The Christian Empire** (Jesus, A): when an enemy kills one of its units, 10% chance the unit returns in the original Capital with 10 HP and its promotions. Communion (Temple, +1 Gold maintenance; by the icon of the city's majority religion +3 Food for Christianity, +2 Production for Protestantism, +4 Gold for Judaism, +2 Science for Islam), The Pope (Great Prophet, costs 10% more Faith, +1 Happiness each time one is born, spreads religion once and is not consumed).
+- **The Christian Empire** (Jesus, A): when an enemy kills one of its units, 10% chance the unit returns in the original Capital with 10 HP and its promotions. Communion (Temple, +1 Gold maintenance; by the icon of the city's majority religion +3 Food for Catholicism, +2 Production for Protestantism, +4 Gold for Judaism, +2 Science for Islam), The Pope (Great Prophet, costs 10% more Faith, +1 Happiness each time one is born, spreads religion once and is not consumed).
 - **Mali** (Mansa Musa, C): the Palace provides +3 Gold and +2 local Happiness. Skirmisher (Composite Bowman, 8 Combat Strength, can move after attacking), Grand Treasury of Mali (Bank, 180 Production, +2 Faith, units bought here with Gold gain +10 XP).
 - **Minecraft** (Steve, S): Creative Mode, choose a bonus for the Capital every turn. Steve (Worker), Creeper (Catapult), Crafting Table (Workshop).
 - **Call of Duty** (Captain Price, A): gunpowder units +50% Combat Strength, removed after 10 turns. 25 kills in a row give a Nuclear Missile. COD Lobby (Monument), 360 No-scoper (Crossbowman).
@@ -31,6 +31,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Gondor** (Aragorn, D): workers build improvements 25% faster. +50% Production towards Walls and Castles. Citadel Guard (Pikeman, 100 Production, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).
 - **Mordor** (Sauron, D): land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 14 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras; adjacent enemy land units suffer -10% Combat Strength; March (heals every turn, even after moving or attacking)).
 - **Isengard** (Saruman, F): +10 Production from removing Forests, Jungles and Marshes. +1 Production from Lumber Mills. Uruk-hai (Longswordsman, 135 Production, 3 Movement, requires 1 Iron), Warg Rider (Horseman, 85 Production, no Horses). Warg Riders pillage for no Movement and heal 40 HP when pillaging improvements outside friendly territory.
+- **Anthropic** (Claude, experimental, not drafted): all orders are given by prompting Claude in the Claude terminal; the rest of the interface cannot be clicked (Ctrl+Shift+F12 gives normal control, with a chat line to everyone). The AI never plays it. Slop Machine (Library, +1 Science and +1 Culture for every 5 Science and Culture of your teammates), Death Bot (Giant Death Robot, available with Combustion, 90 Combat Strength, +100% Combat Strength when attacking non-mechanized units).
 
 ## Civilizations
 
@@ -78,7 +79,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Kotel**: +3 Happiness in each Capital following this religion.
 - **Choral Music**: Temples +3 Faith, +3 Culture, +1 Happiness.
 - **Hawk's Spirit**: Aqueducts +3 Gold, +3 Food, +1 Happiness.
-- **Defender's Fervor**: +1 Food, +1 Production and +1 Gold in cities following this religion, +1 Happiness from Walls, +2 Production from Castles.
+- **Defender's Fervor**: +1 Food and +1 Production in cities following this religion, +1 Gold and +1 Happiness from Walls, +2 Production from Castles.
 - **Divine Inspiration**: +2 Faith and +1 Culture from National and World Wonders.
 - **Indulgences**: +1 Production, Culture, Faith, Gold, Science and Food in cities following this religion.
 - **The Covenant**: +3 Faith, +1 Culture and +1 Gold from Luxury resources.
@@ -98,7 +99,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 
 ## Units, buildings and wonders
 
-- Archers cannot take Targeting. Siege units cannot take Range or Logistics.
+- Archers cannot take Targeting. Siege units cannot take Range or Logistics. Mounted ranged units cannot take Logistics.
 - Repairing a pillaged road or improvement takes several turns.
 - Longswordsmen and their unique replacements can be built until Rifling.
 - **Hanging Gardens**: 225 Production. +8 Food.
@@ -131,6 +132,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - Lobby: Ready waits until every slot has a connected player with a ping, then readies you up by itself; the lobby sees who is waiting.
 - Notifications: "Dismiss all" button and Shift+D dismiss every notification except the research and production prompts.
 - Unit list and Military Overview: a Promotions column with each unit's chosen promotions; the unit list marks planes on intercept, units that will heal and units that have not moved. Shift+F3 opens and closes the unit list.
+- Training Plans (in place of the auto-promotions panel): the promotions units take from their starting XP when trained or bought, per unit class or unit type, for all cities; a city can have its own. Shows which entries a unit from the city takes. Opened from the city screen, the Military Overview or with Shift+T.
 - Lobby: Tech cost free cities (5 by default): each player's first cities, up to this number, don't make techs more expensive; every city beyond them adds 3%.
 - Works with EUI. Special characters such as in Jönköping display correctly.
 - Main menu: patch notes, own backgrounds and music, own version name.

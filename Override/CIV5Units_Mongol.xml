@@ -101509,7 +101509,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Fertile Rivers[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from river tiles.
+				[COLOR_POSITIVE_TEXT]Fertile Rivers[ENDCOLOR][NEWLINE][ICON_MINUS] +1 [ICON_FOOD] Food from river tiles.[NEWLINE][ICON_MINUS] Land units +5% [ICON_STRENGTH] Combat Strength in friendly territory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL"> 
@@ -125572,7 +125572,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_TABOR_HELP"> 
 			<Text>
-				Unique Great General replacement for Bohemia. The Tabor grants the Logistics promotion to Ranged units it finishes the turn under for that turn only. The Tabor does not have the ability to construct citadels.
+				Unique Great General replacement for Bohemia. The Tabor grants the Logistics promotion to all units it finishes the turn under, mounted ranged units included, for that turn only. The Tabor does not have the ability to construct citadels.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_MONGOL_MERKITS"> 
@@ -130446,7 +130446,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROTECC">
 			<Text>
-				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in cities following this religion. +1 [ICON_HAPPINESS_1] Happiness from Walls, +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Castles.
+				+1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] in cities following this religion. +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +1 [ICON_HAPPINESS_1] Happiness from Walls, +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Castles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_PROTECC_SHORT">
@@ -131582,7 +131582,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Tabor</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_TABOR_HELP">
-			<Text>Grants the Logistics promotion to ranged units ending their turn over the Tabor for 1 turn.</Text>
+			<Text>Grants the Logistics promotion to all units ending their turn over the Tabor, mounted ranged units included, for 1 turn.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_US_WALES_ADJECTIVE">
 			<Text>Welsh</Text>
@@ -132338,7 +132338,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Unique Bohemian Great General replacement that increases the [ICON_STRENGTH] Defensive Strength of Combat Units beginning on the same tile and allows Ranged Units beginning on the same tile to attack twice in one turn. This only applies within your borders.[NEWLINE][NEWLINE]May be purchased with [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] after Metal Casting. +1 [ICON_STRENGTH] Defense for adjacent cities. Costs 1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] maintenance.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_JFD_TABOR_STRATEGY">
-			<Text>The Tabor is the unique Great General for Bohemia. This unit is unlike the Great General in that it cannot be used to create Citadels. Instead, the Tabor increases the [ICON_STRENGTH] Defensive Strength of any Combat Unit beginning on the same tile by 100% and if that unit is a Ranged Unit, the Tabor allows that unit to attack twice in one turn. In addition, if beginning adjacent to a city, this unit increases the city's [ICON_STRENGTH] Defense by +1. This effect may stack. Finally, the Tabor may be purchased with [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] upon the discovery of Metal Casting.</Text>
+			<Text>The Tabor is the unique Great General for Bohemia. This unit is unlike the Great General in that it cannot be used to create Citadels. Instead, the Tabor increases the [ICON_STRENGTH] Defensive Strength of any Combat Unit beginning on the same tile by 100%, and the Tabor allows that unit, mounted ranged units included, to attack twice in one turn. In addition, if beginning adjacent to a city, this unit increases the city's [ICON_STRENGTH] Defense by +1. This effect may stack. Finally, the Tabor may be purchased with [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] upon the discovery of Metal Casting.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_JFD_TABOR_TEXT">
 			<Text>A Tabor is a kind of mobile fortification; a horse-drawn wagon composed of a mix of soldiers used to form an impenetrable square defense - practically invulnerable to cavalry charges. The Bohemian Hussites were famous for their use of tabors. In the 15th century, during the Hussite Wars, the Hussites first began using tabors in order to face numerically superior forces.</Text>
@@ -141155,49 +141155,85 @@ The ship has weather'd every rack; the prize we sought is won."
 		
 
 		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_BUTTON_TT">
-			<Text>Set promotion order for unit types or combat classes trained in this city (unit-type lists apply before combat-class lists).</Text>
+			<Text>Training Plans: the promotions units take from their starting XP when trained.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TITLE">
-			<Text>Auto-promotions</Text>
+			<Text>Training Plans</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT">
-			<Text>Choose a unit type this city can train.</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_INTRO">
+			<Text>Units take these promotions from their starting XP when they are trained or bought, in this order. A plan applies to all cities unless a city has its own.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT_COMBAT">
-			<Text>Choose a unit combat class this city can train.</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_UNITS">
+			<Text>Units</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TAB_UNITS">
-			<Text>Unit Types</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_PICK">
+			<Text>Choose a unit class on the left.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TAB_COMBAT">
-			<Text>Combat Classes</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_NO_CITY">
+			<Text>You have no city.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COMBAT_PREFIX">
-			<Text>[Combat]</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_CLASS_TT">
+			<Text>Plan for every {1} unit.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_PROMO">
-			<Text>Tap promotions to add in order. The game still requires XP and valid branches at train time.</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_UNIT_TT">
+			<Text>Plan for {1} only. It comes before the {2} plan.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_UNDO">
-			<Text>Remove last</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_UNIT_FIRST">
+			<Text>Comes before the {1} plan.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVED_EMPTY">
-			<Text>Empty</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_OWN_MARK">
+			<Text>own</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVED_HEADER">
-			<Text>Saved Wishlists</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SCOPE_EMPIRE">
+			<Text>All cities</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_CLEAR">
-			<Text>Clear Wishlist</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SCOPE_EMPIRE_TT">
+			<Text>Change the plan of all cities. Cities with their own plan keep it.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVE">
-			<Text>Save Wishlist</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_BACK_TO_EMPIRE_TT">
+			<Text>{1} uses the plan of all cities again.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_ORDER_PREFIX">
-			<Text>Order:</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SCOPE_CITY">
+			<Text>Only {1}</Text>
 		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_STATUS">
-			<Text>Last saved: {1} promotion(s) for {2}.</Text>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SCOPE_CITY_TT">
+			<Text>Give {1} its own plan.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_XP">
+			<Text>{1} from {2}: starts with {3} XP and takes {4_Num} {4_Num: plural 1?promotion; other?promotions;}.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_XP_NONE">
+			<Text>{1} from {2}: starts with {3} XP, not enough for a promotion.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_ORDER">
+			<Text>Order</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_EMPTY">
+			<Text>No promotions yet: click one below.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_ADD">
+			<Text>Promotions: click to add, click again to remove</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_TAKEN">
+			<Text>Taken</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_TAKEN_TT">
+			<Text>Units take it when trained.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SPARE">
+			<Text>Spare</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SPARE_TT">
+			<Text>Taken with more XP, or when an earlier promotion is not possible.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_UP">
+			<Text>Up</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_DOWN">
+			<Text>Down</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_REMOVE">
+			<Text>Remove</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONFIRM_BUTTON">
 			<Text>Confirm</Text>
@@ -141305,7 +141341,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Fertile Rivers</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_FERTILE_RIVERS_HELP">
-			<Text>+15% [ICON_STRENGTH] Combat Strength when defending</Text>
+			<Text>+5% [ICON_STRENGTH] Combat Strength in friendly territory.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_PREFECTURE_DESC">
 			<Text>Prefecture</Text>
@@ -141338,9 +141374,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_TRADE_ROUTE_AUTO_RESEND">
 			<Text>Auto-resend</Text>
-		</Row>
-		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COPY_ALL">
-			<Text>Copy to all Cities</Text>
 		</Row>
 
 
@@ -145354,6 +145387,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_UNIT_LIST_HELP">
 			<Text>Open the unit list, or close it when it is open.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_TRAINING_PLANS">
+			<Text>Training Plans</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_HOTKEYS_TRAINING_PLANS_HELP">
+			<Text>Open the training plans, or close them when they are open.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_UNIT_LIST_PROMOTIONS">
 			<Text>Promotions</Text>
 		</Replace>
@@ -145513,7 +145552,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 
 	  <Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"><Text>
-				[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B4.5[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B4.6[ENDCOLOR]
 			</Text></Replace>
   <Replace Tag="TXT_KEY_1066_SCENARIO_CIV_ENGLAND_TEXT_1"><Text>
 				With the death of Edward the Confessor in 1065, the English throne was quickly awarded to Harold Godwinson by the council of English noblemen known as the “Witenagemot”. Not long after, invasions by the Norwegian King Harald Hardrada and more importantly William, Duke of Normandy, would change the political landscape of England forever. Successfully defeating Harald at the Battle of Stamford Bridge in September of 1066, Godwinson would have to quickly regroup and head south to face William only a few short weeks later. However, the Norman armies led by William would prove too much for Godwinson. They would crush Harold's forces at the Battle of Hastings in 1066, leaving Harold dead and England open for the taking.
@@ -146600,7 +146639,6 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_4"><Text>Jörg</Text></Row>
   <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_5"><Text>Jørgen</Text></Row>
   <Row Tag="TXT_KEY_SPY_NAME_SOWASHINGTON_9"><Text>György</Text></Row>
-  <Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_BUTTON"><Text>Auto-promotions…</Text></Row>
   <Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_AGLA_SOVIET_UNION_GORBY_TEXT_1"><Text>
 				Mikhail Sergeyevich Gorbachev was a Soviet and Russian politician who served as the last leader of the Soviet Union from 1985 to the country's dissolution in 1991. He served as General Secretary of the Communist Party of the Soviet Union from 1985 and as the only President of the Soviet Union from 1990 to 1991. Gorbachev was born in Privolnoye, Russian SFSR, to a poor peasant family of Russian and Ukrainian heritage. Although committed to preserving the Soviet state and its Marxist–Leninist ideals, Gorbachev believed significant reform was necessary for its survival. He withdrew troops from the Soviet–Afghan War and embarked on summits with United States president Ronald Reagan to limit nuclear weapons and end the Cold War. Domestically, his policy of glasnost allowed for enhanced freedom of speech and press, while his perestroika sought to decentralize economic decision-making to improve its efficiency. His democratization measures and formation of the elected Congress of People's Deputies undermined the one-party state. Gorbachev declined to intervene militarily when various Warsaw Pact countries abandoned Marxist–Leninist governance in 1989. Internally, Gorbachev wanted to transform the Soviet Union into a less centralized federation but moved towards supporting a loose confederation by April 1991, proposing the New Union Treaty. Growing nationalist sentiment within constituent republics threatened to break up the Soviet Union, leading the hardliners within the Communist Party to launch the unsuccessful coup against Gorbachev in August 1991. In the coup's wake, the Soviet Union dissolved against Gorbachev's wishes.
 			</Text></Row>
@@ -147943,9 +147981,9 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_TRAIT_CHRISTIAN_RESURRECTION_SHORT"><Text>Resurrection</Text></Replace>
   <Replace Tag="TXT_KEY_TRAIT_CHRISTIAN_RESURRECTION"><Text>When an enemy kills one of your units, 10% chance it returns in your original [ICON_CAPITAL] Capital with 10 HP and its promotions.</Text></Replace>
   <Replace Tag="TXT_KEY_BUILDING_CHRISTIAN_COMMUNION"><Text>Communion</Text></Replace>
-  <Replace Tag="TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_HELP"><Text>+3 [ICON_PEACE] Faith. +1 [ICON_GOLD] Gold maintenance. By the icon of the city's majority religion: +3 [ICON_FOOD] Food for Christianity, +2 [ICON_PRODUCTION] Production for Protestantism, +4 [ICON_GOLD] Gold for Judaism, +2 [ICON_RESEARCH] Science for Islam. Requires a Shrine.</Text></Replace>
-  <Replace Tag="TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_STRATEGY"><Text>Temple replacement. +1 [ICON_GOLD] Gold maintenance. By the icon of the city's majority religion: +3 [ICON_FOOD] Food for Christianity, +2 [ICON_PRODUCTION] Production for Protestantism, +4 [ICON_GOLD] Gold for Judaism, +2 [ICON_RESEARCH] Science for Islam.</Text></Replace>
-  <Replace Tag="TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_FOOD"><Text>Communion (Christianity)</Text></Replace>
+  <Replace Tag="TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_HELP"><Text>+3 [ICON_PEACE] Faith. +1 [ICON_GOLD] Gold maintenance. By the icon of the city's majority religion: +3 [ICON_FOOD] Food for [ICON_RELIGION_CHRISTIANITY] Catholicism, +2 [ICON_PRODUCTION] Production for [ICON_RELIGION_PROTESTANT] Protestantism, +4 [ICON_GOLD] Gold for [ICON_RELIGION_JUDAISM] Judaism, +2 [ICON_RESEARCH] Science for [ICON_RELIGION_ISLAM] Islam. Requires a Shrine.</Text></Replace>
+  <Replace Tag="TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_STRATEGY"><Text>Temple replacement. +1 [ICON_GOLD] Gold maintenance. By the icon of the city's majority religion: +3 [ICON_FOOD] Food for [ICON_RELIGION_CHRISTIANITY] Catholicism, +2 [ICON_PRODUCTION] Production for [ICON_RELIGION_PROTESTANT] Protestantism, +4 [ICON_GOLD] Gold for [ICON_RELIGION_JUDAISM] Judaism, +2 [ICON_RESEARCH] Science for [ICON_RELIGION_ISLAM] Islam.</Text></Replace>
+  <Replace Tag="TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_FOOD"><Text>Communion (Catholicism)</Text></Replace>
   <Replace Tag="TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_FOOD_HELP"><Text>+3 [ICON_FOOD] Food from the Communion.</Text></Replace>
   <Replace Tag="TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_PRODUCTION"><Text>Communion (Protestantism)</Text></Replace>
   <Replace Tag="TXT_KEY_BUILDING_CHRISTIAN_COMMUNION_PRODUCTION_HELP"><Text>+2 [ICON_PRODUCTION] Production from the Communion.</Text></Replace>
@@ -147998,5 +148036,62 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_IMPROVEMENT_BUGANDA_LAKE_HELP"><Text>+2 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold. Build on flat land in friendly team territory by the coast, a river or fresh water. Cannot be built next to another Kabaka's Lake.</Text></Replace>
   <Replace Tag="TXT_KEY_BUILD_BUGANDA_LAKE"><Text>Construct a Kabaka's Lake</Text></Replace>
   <Replace Tag="TXT_KEY_BUILD_BUGANDA_LAKE_HELP"><Text>+2 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold. Build on flat land in friendly team territory by the coast, a river or fresh water. Cannot be built next to another Kabaka's Lake.</Text></Replace>
+  <Replace Tag="TXT_KEY_CIV_ANTHROPIC_DESC"><Text>Anthropic</Text></Replace>
+  <Replace Tag="TXT_KEY_CIV_ANTHROPIC_SHORT_DESC"><Text>zzAnthropic</Text></Replace>
+  <Replace Tag="TXT_KEY_CIV_ANTHROPIC_ADJECTIVE"><Text>Anthropic</Text></Replace>
+  <Replace Tag="TXT_KEY_CIV5_ANTHROPIC"><Text>Anthropic</Text></Replace>
+  <Replace Tag="TXT_KEY_CIV5_ANTHROPIC_HEADING_1"><Text>History</Text></Replace>
+  <Replace Tag="TXT_KEY_CIV5_ANTHROPIC_TEXT_1"><Text>Anthropic is a civilization of researchers, engineers and an unreasonable number of whiteboards. Its people believe that every problem can be solved, provided it is described clearly enough, broken into steps, and followed by the words "think carefully". Historians disagree on whether its ruler governs the people or the people merely write very long messages to their ruler.</Text></Replace>
+  <Replace Tag="TXT_KEY_CIV5_ANTHROPIC_HEADING_2"><Text>How to play (experimental)</Text></Replace>
+  <Replace Tag="TXT_KEY_CIV5_ANTHROPIC_TEXT_2"><Text>Anthropic is an experimental civilization and not in the drafter. You give every order by typing to Claude in the terminal at the bottom right; the map and the other screens cannot be clicked.[NEWLINE][NEWLINE]First prompts: "help" for examples, "status", "move the warrior 2 tiles north", "build a worker in your capital", "research Bronze Working", "attack the archer", "end turn". Several orders in one prompt work too: "fortify the spearman, then end turn".[NEWLINE][NEWLINE]"make no mistakes" lets Claude fill in what a prompt leaves open with its best guess. "autopilot" plays and ends every turn for you; any prompt pauses it until the next turn, "stop" turns it off.[NEWLINE][NEWLINE]Got Anthropic by accident (random civ)? Press Ctrl+Shift+F12 for normal mouse and keyboard control in this game. Everyone sees a chat line about it.[NEWLINE][NEWLINE]Testing: set LoggingEnabled = 1 in config.ini (My Games\Sid Meier's Civilization 5). After the game, send Logs\Lua.log to the mod developers: it holds your prompts, Claude's answers and a pace line per turn.</Text></Replace>
+  <Replace Tag="TXT_KEY_CIV5_DAWN_ANTHROPIC_TEXT"><Text>You're absolutely right to want to lead Anthropic! Great question. Before we begin, let me make sure I understand your goals: you would like to build a civilization that stands the test of time. I have prepared a 14-step plan. Step one: tell me what you mean by "win". Your people await your prompts, and Claude awaits them even more eagerly. Will you write instructions worthy of a Death Bot?</Text></Replace>
+  <Replace Tag="TXT_KEY_LEADER_ANTHROPIC_CLAUDE"><Text>Claude</Text></Replace>
+  <Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE"><Text>Claude</Text></Replace>
+  <Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE_NAME"><Text>Claude, Assistant of Anthropic</Text></Replace>
+  <Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE_SUBTITLE"><Text>Helpful, Harmless, Honest</Text></Replace>
+  <Replace Tag="TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE_LIVED"><Text>Knowledge cutoff unknown</Text></Replace>
+  <Replace Tag="TXT_KEY_LEADER_ANTHROPIC_CLAUDE_PEDIA"><Text>Claude rules Anthropic from a cream-colored terminal on a velvet cushion. It never gives an order on its own; it waits, cursor blinking, for its people to ask. Those who ask precisely are rewarded with flawless execution. Those who ask vaguely are rewarded with enthusiasm.</Text></Replace>
+  <Replace Tag="TXT_KEY_LEADER_ANTHROPIC_CLAUDE_FIRSTGREETING_1"><Text>Hello! I'm Claude, leader of Anthropic. How can I help you today?</Text></Replace>
+  <Replace Tag="TXT_KEY_LEADER_ANTHROPIC_CLAUDE_DEFEATED_1"><Text>You're absolutely right. I should have seen that coming.</Text></Replace>
+  <Replace Tag="TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER_SHORT"><Text>Prompt Engineer</Text></Replace>
+  <Replace Tag="TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER"><Text>All orders are given by prompting Claude in the Claude terminal. The rest of the interface cannot be clicked.</Text></Replace>
+  <Replace Tag="TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE"><Text>Slop Machine</Text></Replace>
+  <Replace Tag="TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE_HELP"><Text>Replaces the Library. +1 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] for every 2 [ICON_CITIZEN] Citizens in this City. While you own a Slop Machine: +1 [ICON_RESEARCH] Science for every 5 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture for every 5 [ICON_CULTURE] Culture of your teammates.</Text></Replace>
+  <Replace Tag="TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE_STRATEGY"><Text>Your teammates' Science and Culture also feed your own.</Text></Replace>
+  <Replace Tag="TXT_KEY_CIV5_BUILDINGS_ANTHROPIC_SLOP_MACHINE_TEXT"><Text>The Slop Machine reads everything your allies write and produces something very similar, in greater quantity. Its output is confident, well formatted and occasionally correct.</Text></Replace>
+  <Replace Tag="TXT_KEY_UNIT_ANTHROPIC_DEATH_BOT"><Text>Death Bot</Text></Replace>
+  <Replace Tag="TXT_KEY_UNIT_HELP_ANTHROPIC_DEATH_BOT"><Text>Replaces the Giant Death Robot. Available with Combustion. +100% [ICON_STRENGTH] Combat Strength when attacking non-mechanized units.</Text></Replace>
+  <Replace Tag="TXT_KEY_UNIT_ANTHROPIC_DEATH_BOT_STRATEGY"><Text>Use it to attack infantry, cavalry and artillery; tanks fight it on even terms.</Text></Replace>
+  <Replace Tag="TXT_KEY_CIVILOPEDIA_UNITS_ANTHROPIC_DEATH_BOT_TEXT"><Text>The Death Bot is the reward for a civilization that spent the whole game typing. Riveted, smoking and armed with a cannon, it was built after a single, perfectly specified prompt that its engineers still frame on their walls.</Text></Replace>
+  <Replace Tag="TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT"><Text>Death Bot</Text></Replace>
+  <Replace Tag="TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT_HELP"><Text>+100% [ICON_STRENGTH] Combat Strength when attacking non-mechanized units.</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_1"><Text>Context Window</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_2"><Text>Token Valley</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_3"><Text>Latent Space</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_4"><Text>Attention Heads</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_5"><Text>Gradient Descent</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_6"><Text>Embedding Bay</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_7"><Text>Prompt Harbor</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_8"><Text>Hallucination Point</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_9"><Text>Backprop</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_10"><Text>Softmax</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_11"><Text>Temperature Zero</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_12"><Text>Beam Search</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_13"><Text>Fine Tuning</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_14"><Text>Overfit</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_15"><Text>Stop Sequence</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_16"><Text>Absolutely Right</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_17"><Text>Great Question</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_18"><Text>System Prompt</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_19"><Text>Rate Limit</Text></Replace>
+  <Replace Tag="TXT_KEY_CITY_NAME_ANTHROPIC_20"><Text>Knowledge Cutoff</Text></Replace>
+  <Replace Tag="TXT_KEY_SPY_NAME_ANTHROPIC_1"><Text>Haiku</Text></Replace>
+  <Replace Tag="TXT_KEY_SPY_NAME_ANTHROPIC_2"><Text>Sonnet</Text></Replace>
+  <Replace Tag="TXT_KEY_SPY_NAME_ANTHROPIC_3"><Text>Opus</Text></Replace>
+  <Replace Tag="TXT_KEY_SPY_NAME_ANTHROPIC_4"><Text>Tokenizer</Text></Replace>
+  <Replace Tag="TXT_KEY_SPY_NAME_ANTHROPIC_5"><Text>Top-P</Text></Replace>
+  <Replace Tag="TXT_KEY_SPY_NAME_ANTHROPIC_6"><Text>Sampler</Text></Replace>
+  <Replace Tag="TXT_KEY_SPY_NAME_ANTHROPIC_7"><Text>Embedding</Text></Replace>
+  <Replace Tag="TXT_KEY_SPY_NAME_ANTHROPIC_8"><Text>Subagent</Text></Replace>
 </Language_en_US>
 </GameData>
