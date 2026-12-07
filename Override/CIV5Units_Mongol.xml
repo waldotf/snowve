@@ -145228,6 +145228,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_RELOAD_FAILED">
 			<Text>The reload couldn't carry on by itself. Host the save (the autosave, or SkirmReload for Save and Reload) from Multiplayer > Host Game > Load Game, or join the host's lobby.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_FLAG_RIMS_OPTION">
+			<Text>Movement Outlines</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_UNIT_FLAG_RIMS_OPTION_TT">
+			<Text>[COLOR_POSITIVE_TEXT]Movement Outlines[ENDCOLOR][NEWLINE]Color unit flag outlines by what the unit can still do this turn: green unmoved, red moved, purple attacked, grey out of moves.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_VP_TAB_VICTORY">
 			<Text>Victory Progress</Text>
 		</Replace>

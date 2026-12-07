@@ -33,6 +33,7 @@
 - Replay graphs: a Team Totals checkbox under the legend draws one line per team, the sum of its players' values each turn. In team games, in the end game screen and on Team Graphs.
 - Replay graphs: Killed Units Production and Lost Units Production in the Combat group, the Production cost of the units you killed and lost (an upgraded unit at its upgraded cost).
 - Reload from Autosave and Save and Reload: two buttons for the host in the map options panel take everyone back to the main menu, and the host's game hosts a lobby with the previous turn's autosave, or with a save of the game as it is (nothing lost, for a desync or a stuck game). The others join that lobby from the main menu. The save screen (Ctrl+S) has both buttons for any player, who then leaves alone and hosts the save.
+- Movement Outlines (map options): the flag outline of your military units shows what they can still do this turn: green unmoved, red moved, purple attacked, grey out of moves. Off unless ticked.
 
 ## 8.5.3-B4.5
 

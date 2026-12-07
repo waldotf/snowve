@@ -14,6 +14,7 @@ local g_IconModes = GetStrategicViewIconSettings();
 
 --add lekmoddata for remembering stratview and streamer panel
 
+g_EUIOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );	-- Movement Outlines (UnitFlagRims)
 if LekmodData == nil then
 	LekmodData = Modding.OpenUserData("LekmodData", 1);
 end
@@ -359,6 +360,11 @@ Controls.SaveReloadButton:RegisterCallback( Mouse.eLClick, function()
 	LuaEvents.SkirmReloadOpen( SKIRM_RELOAD_MODE_SAVE );
 end );
 
+-- Movement Outlines (from Snowve): the rim of the active team's military unit flags shows what they can still do this
+-- turn (UI/InGame/UnitFlagManager.lua). One setting, UnitFlagRims in EUI's "Enhanced User Interface Options" user data,
+-- shared with an EUI that has its own checkbox in Options > Interface (EUI.MovementOutlines); this one is hidden then.
+-- The checkbox handler is further down, with the other map option checkboxes; g_EUIOptions is opened at the top.
+
 
 ----------------------------------------------------------------        
 ----------------------------------------------------------------        
@@ -482,6 +488,11 @@ function UpdateOptionsPanel()
 	SetLegend(mapOptions.SVOverlayMode);
 	
 	Controls.IconDropDown:GetButton():SetText( Locale.ConvertTextKey( g_IconModes[mapOptions.SVIconMode] ));
+
+	-- Movement Outlines (see its checkbox below)
+	Controls.ShowUnitFlagRims:SetCheck( g_EUIOptions.GetValue( "UnitFlagRims" ) == 1 );
+	local eui = MapModData and MapModData.UI_bc1;
+	Controls.ShowUnitFlagRims:SetHide( eui ~= nil and eui.MovementOutlines == true );
 
 	-- Reload from Autosave and Save and Reload, for the host of a network game (checked each time: the host can change)
 	local bNoReload = SkirmReload_IsAvailable == nil or not SkirmReload_IsAvailable();
@@ -762,6 +773,11 @@ Controls.HighContrastCivColors:SetCheck( LekmodData.GetValue( "bEnabledHighContr
 Controls.HighContrastCivColors:RegisterCheckHandler( function( bIsChecked )
 	LekmodData.SetValue( "bEnabledHighContrastCivColors", bIsChecked and 1 or 0 );
 	LuaEvents.SkirmHighContrastCivColorsToggled( bIsChecked );
+end );
+
+Controls.ShowUnitFlagRims:RegisterCheckHandler( function( bIsChecked )
+	g_EUIOptions.SetValue( "UnitFlagRims", bIsChecked and 1 or 0 );
+	LuaEvents.EUI_MovementOutlinesChanged( bIsChecked );
 end );
 
 ----------------------------------------------------------------        
