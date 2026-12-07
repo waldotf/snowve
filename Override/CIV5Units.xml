@@ -2200,13 +2200,13 @@ Fruitstrike
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
 		<!-- Read by CvGameReligions::CanRenounceReligion: players may renounce their religion on the Religion Overview
-		     (Renouncement). Off by default. Not a prefix of another option's name. -->
+		     (Renouncement). On by default. Not a prefix of another option's name. -->
 		<Row>
 			<ID>60</ID>
 			<Type>GAMEOPTION_SNOWVE_RENOUNCEMENT</Type>
 			<Description>TXT_KEY_GAME_OPTION_SNOWVE_RENOUNCEMENT</Description>
 			<Help>TXT_KEY_GAME_OPTION_SNOWVE_RENOUNCEMENT_HELP</Help>
-			<Default>false</Default>
+			<Default>true</Default>
 			<Visible>true</Visible>
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
