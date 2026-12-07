@@ -287885,7 +287885,7 @@
 			<MilitaryProduction>true</MilitaryProduction> 
 			<Pillage>true</Pillage> 
 			<PrereqTech>TECH_STEEL</PrereqTech> 
-			<ObsoleteTech>TECH_RIFLING</ObsoleteTech> 
+			<ObsoleteTech>TECH_GUNPOWDER</ObsoleteTech> 
 			<GoodyHutUpgradeUnitClass>UNITCLASS_MUSKETMAN</GoodyHutUpgradeUnitClass> 
 			<AdvancedStartCost>25</AdvancedStartCost> 
 			<XPValueAttack>3</XPValueAttack> 

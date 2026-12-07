@@ -13,7 +13,7 @@ g_PatchNotes = {
    "[COLOR_YELLOW]Feudalism[ENDCOLOR]: Three-Field System +15 [ICON_CULTURE] Culture whenever a city grows (was +10). Divine Right: also +4 [ICON_PEACE] Faith in every city with a majority religion."
   } },
   { Header = "Units", Entries = {
-   "Longswordsmen and their unique replacements (Berserker, Reisl95tufer, Razeshi, Greatsword, Uruk-hai) can be built until Rifling (was Gunpowder, Berserker Metallurgy)."
+   "Longswordsmen and their unique replacements (Berserker, Reisl\195\164ufer, Razeshi, Greatsword, Uruk-hai) can be built until Rifling (was Gunpowder, Berserker Metallurgy)."
   } }
  }
 };
@@ -84,7 +84,7 @@ g_MalrosChanges = {
   { Header = "Units, buildings and wonders", Entries = {
    "Archers cannot take Targeting. Siege units cannot take Range or Logistics. Mounted ranged units cannot take Logistics.",
    "Repairing a pillaged road or improvement takes several turns.",
-   "Longswordsmen and their unique replacements can be built until Rifling.",
+   "Unique Longswordsmen (Berserker, Reisl\195\164ufer, Razeshi, Greatsword, Uruk-hai) can be built until Rifling.",
    "[COLOR_YELLOW]Hanging Gardens[ENDCOLOR]: 225 [ICON_PRODUCTION] Production. +8 [ICON_FOOD] Food.",
    "[COLOR_YELLOW]Forbidden Palace[ENDCOLOR]: Civil Service, 300 [ICON_PRODUCTION] Production. +2 [ICON_PRODUCTION] Production from Workshops, +50% [ICON_PRODUCTION] Production towards Workshops and Aqueducts.",
    "[COLOR_YELLOW]Althing, Tintagel Castle, Nine Garrisons, Via Appia, Huey Teocalli[ENDCOLOR]: own 3D models with a half-built state.",
