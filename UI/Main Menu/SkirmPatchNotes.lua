@@ -77,7 +77,7 @@ g_MalrosChanges = {
    "Evangelism: +2 [ICON_PEACE] Faith in each city following this religion, Missionaries 25% cheaper.",
    "Greed: Markets +1 [ICON_PRODUCTION] Production, +2 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness. Obeisance: Colosseums +2 [ICON_FOOD] Food, +1 [ICON_CULTURE] Culture; Circuses +2 [ICON_PRODUCTION] Production. Jesuit Education: Science buildings bought with [ICON_PEACE] Faith, +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science each.",
    "Liturgical Drama: Amphitheaters +1 [ICON_PRODUCTION] Production, +2 [ICON_RESEARCH] Science, +1 [ICON_GOLD] Gold, +1 [ICON_HAPPINESS_1] Happiness; Opera Houses +3 [ICON_RESEARCH] Science, +2 [ICON_GOLD] Gold.",
-   "Sacred Sites: +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold in cities with 1 religious building, +3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food and +2 [ICON_GOLD] Gold with 2 or more.",
+   "Sacred Sites: +2 [ICON_PRODUCTION] Production, +2 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold in cities with 1 religious building, +3 [ICON_PRODUCTION] Production, +3 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold with 2 or more.",
    "Defender's Fervor: Castles +4 [ICON_PRODUCTION] Production.",
    "[COLOR_YELLOW]Sanctified Innovations[ENDCOLOR] (enhancer): Heroic Epic, National Epic, Grand Temple, National Treasury, Circus Maximus, National College, Ironworks, Oxford University and Hermitage can be purchased with [ICON_PEACE] Faith (200, +50 per city) and give +1 [ICON_PEACE] Faith, +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science."
   } },

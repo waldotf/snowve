@@ -94,7 +94,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Obeisance**: Colosseums +2 Food, +1 Culture; Circuses +2 Production.
 - **Jesuit Education**: Science buildings can be bought with Faith and give +1 Production and +1 Science.
 - **Liturgical Drama**: Amphitheaters +1 Production, +2 Science, +1 Gold, +1 Happiness; Opera Houses +3 Science, +2 Gold.
-- **Sacred Sites**: +2 Production, +2 Food and +1 Gold in cities with 1 religious building, +3 Production, +3 Food and +2 Gold with 2 or more.
+- **Sacred Sites**: +2 Production, +2 Food and +1 Gold in cities with 1 religious building, +3 Production, +3 Food and +1 Gold with 2 or more.
 
 ## Units, buildings and wonders
 
