@@ -1275,3 +1275,5 @@ ContextPtr:LoadNewContext("SnowveMapInfo")
 ContextPtr:LoadNewContext("civilizations")
 ContextPtr:LoadNewContext("nukes")
 ContextPtr:LoadNewContext("FreeMind")
+-- Anthropic: the Claude terminal. Loaded last, so it lies above the other in-game contexts.
+ContextPtr:LoadNewContext("SkirmClaude")

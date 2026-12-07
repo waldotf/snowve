@@ -11568,6 +11568,16 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 	iTempModifier = getAttackModifier();
 	iModifier += iTempModifier;
 
+	// Anthropic's Death Bot: +100% attacking a unit without the Mechanized flag
+	if(pDefender != NULL && !pDefender->getUnitInfo().IsMechUnit())
+	{
+		const PromotionTypes eDeathBot = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_ANTHROPIC_DEATH_BOT", true);
+		if(eDeathBot != NO_PROMOTION && isHasPromotion(eDeathBot))
+		{
+			iModifier += 100;
+		}
+	}
+
 	// Kamikaze attack
 	if(getKamikazePercent() != 0)
 	{

@@ -10539,6 +10539,13 @@ int CvPlayer::GetTotalJONSCulturePerTurn() const
 
 int CvPlayer::GetTotalJONSCulturePerTurnTimes100() const
 {
+	return GetTotalJONSCulturePerTurnTimes100Impl(true);
+}
+
+// bIncludeSlopMachine false: without this player's Slop Machine share, which is what a teammate's Slop Machine
+// counts (so two Anthropic teammates don't count each other's share, and the sum can't recurse).
+int CvPlayer::GetTotalJONSCulturePerTurnTimes100Impl(bool bIncludeSlopMachine) const
+{
 	if(GC.getGame().isOption(GAMEOPTION_NO_POLICIES))
 	{
 		return 0;
@@ -10572,6 +10579,12 @@ int CvPlayer::GetTotalJONSCulturePerTurnTimes100() const
 
 	// Temporary boost from bonus turns
 	iCulturePerTurn += GetCulturePerTurnFromBonusTurnsTimes100();
+
+	// Anthropic's Slop Machine
+	if(bIncludeSlopMachine)
+	{
+		iCulturePerTurn += GetSlopMachineYieldTimes100(YIELD_CULTURE);
+	}
 
 	// Golden Age bonus
 	if (isGoldenAge() && !IsGoldenAgeCultureBonusDisabled())
@@ -19100,6 +19113,12 @@ int CvPlayer::GetScience() const
 //	--------------------------------------------------------------------------------
 int CvPlayer::GetScienceTimes100() const
 {
+	return GetScienceTimes100Impl(true);
+}
+
+// bIncludeSlopMachine: see GetTotalJONSCulturePerTurnTimes100Impl
+int CvPlayer::GetScienceTimes100Impl(bool bIncludeSlopMachine) const
+{
 	// If we're in anarchy, then no Research is done!
 	if(IsAnarchy())
 		return 0;
@@ -19124,10 +19143,41 @@ int CvPlayer::GetScienceTimes100() const
 	// science from traits
 	iValue += GetScienceFromTraitsTimes100();
 
+	// Anthropic's Slop Machine
+	if(bIncludeSlopMachine)
+	{
+		iValue += GetSlopMachineYieldTimes100(YIELD_SCIENCE);
+	}
+
 	// If we have a negative Treasury + GPT then it gets removed from Science
 	iValue += GetScienceFromBudgetDeficitTimes100();
 
 	return max(iValue, 0);
+}
+
+//	--------------------------------------------------------------------------------
+/// Anthropic's Slop Machine: while this player owns one, +1 Science (Culture) for every 5 Science (Culture) of its
+/// living teammates, each counted without their own Slop Machine share. Keyed on owning the building, not on the
+/// civ. No static state: the UI thread calls this as well.
+int CvPlayer::GetSlopMachineYieldTimes100(YieldTypes eYield) const
+{
+	if(eYield != YIELD_SCIENCE && eYield != YIELD_CULTURE)
+		return 0;
+
+	const BuildingTypes eSlopMachine = (BuildingTypes)GC.getInfoTypeForString("BUILDING_ANTHROPIC_SLOP_MACHINE", true);
+	if(eSlopMachine == NO_BUILDING || countNumBuildings(eSlopMachine) <= 0)
+		return 0;
+
+	int iTotal = 0;
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		const CvPlayer& kOther = GET_PLAYER((PlayerTypes)iI);
+		if(kOther.GetID() == GetID() || !kOther.isAlive() || kOther.getTeam() != getTeam())
+			continue;
+		iTotal += (eYield == YIELD_SCIENCE) ? kOther.GetScienceTimes100Impl(false) : kOther.GetTotalJONSCulturePerTurnTimes100Impl(false);
+	}
+
+	return iTotal / 500 * 100;
 }
 
 

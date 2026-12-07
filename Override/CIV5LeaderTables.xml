@@ -4309,6 +4309,19 @@
 			<ResponseType>RESPONSE_DEFEATED</ResponseType>
 			<Response>TXT_KEY_LEADER_MC_AKBAR_DEFEATED_%</Response>
 		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<LeaderType>LEADER_ANTHROPIC_CLAUDE</LeaderType>
+			<ResponseType>RESPONSE_FIRST_GREETING</ResponseType>
+			<Response>TXT_KEY_LEADER_ANTHROPIC_CLAUDE_FIRSTGREETING_%</Response>
+			<Bias>1</Bias>
+		</Row>
+		<Row>
+			<LeaderType>LEADER_ANTHROPIC_CLAUDE</LeaderType>
+			<ResponseType>RESPONSE_DEFEATED</ResponseType>
+			<Response>TXT_KEY_LEADER_ANTHROPIC_CLAUDE_DEFEATED_%</Response>
+			<Bias>1</Bias>
+		</Row>
 	</Diplomacy_Responses>
 
 	<Table name="Leader_Flavors">
@@ -33717,6 +33730,11 @@
 			<LeaderType>LEADER_JOHN_MCLOUGHLIN</LeaderType>
 			<TraitType>TRAIT_OREGON</TraitType>
 		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<LeaderType>LEADER_ANTHROPIC_CLAUDE</LeaderType>
+			<TraitType>TRAIT_ANTHROPIC_PROMPT_ENGINEER</TraitType>
+		</Row>
 	</Leader_Traits>
 
 	<Table name="Leaders">
@@ -36644,6 +36662,30 @@
 			<Meanness>3</Meanness>
 			<PortraitIndex>1</PortraitIndex>
 			<IconAtlas>OREGON_ATLAS</IconAtlas>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<ID>117</ID>
+			<Type>LEADER_ANTHROPIC_CLAUDE</Type>
+			<Description>TXT_KEY_LEADER_ANTHROPIC_CLAUDE</Description>
+			<Civilopedia>TXT_KEY_LEADER_ANTHROPIC_CLAUDE_PEDIA</Civilopedia>
+			<CivilopediaTag>TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE</CivilopediaTag>
+			<ArtDefineTag>Snowve_Scene.xml</ArtDefineTag>
+			<VictoryCompetitiveness>5</VictoryCompetitiveness>
+			<WonderCompetitiveness>5</WonderCompetitiveness>
+			<MinorCivCompetitiveness>5</MinorCivCompetitiveness>
+			<Boldness>3</Boldness>
+			<DiploBalance>8</DiploBalance>
+			<WarmongerHate>8</WarmongerHate>
+			<DenounceWillingness>2</DenounceWillingness>
+			<DoFWillingness>9</DoFWillingness>
+			<Loyalty>8</Loyalty>
+			<Neediness>3</Neediness>
+			<Forgiveness>9</Forgiveness>
+			<Chattiness>10</Chattiness>
+			<Meanness>1</Meanness>
+			<PortraitIndex>1</PortraitIndex>
+			<IconAtlas>ANTHROPIC_ATLAS</IconAtlas>
 		</Row>
 	</Leaders>
 </GameData>

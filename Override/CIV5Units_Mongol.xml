@@ -146991,5 +146991,179 @@ The ship has weather'd every rack; the prize we sought is won."
 	<Row Tag="TXT_KEY_LEADER_JOHN_MCLOUGHLIN_PEDIA">
 		<Text>John McLoughlin was born in 1784 at Rivière-du-Loup in Quebec. He trained as a physician and joined the North West Company as a doctor and fur trader, and after its merger with the Hudson's Bay Company in 1821 he was sent to the Columbia District. In 1825 he founded Fort Vancouver, which he ran for more than twenty years as the centre of the fur trade in the Pacific Northwest, with farms, mills and a shipyard. Against the interests of his company he helped the American emigrants who arrived exhausted from the Oregon Trail with food, seed and credit. He left the company in 1846, settled at Oregon City and became an American citizen. He died there in 1857. In 1957 the Oregon Legislative Assembly named him the Father of Oregon.</Text>
 	</Row>
+
+	<!-- Anthropic (Claude) -->
+
+	<Row Tag="TXT_KEY_CIV_ANTHROPIC_DESC">
+		<Text>Anthropic</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANTHROPIC_SHORT_DESC">
+		<Text>Anthropic</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANTHROPIC_ADJECTIVE">
+		<Text>Anthropic</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ANTHROPIC">
+		<Text>Anthropic</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ANTHROPIC_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ANTHROPIC_TEXT_1">
+		<Text>Anthropic is a civilization of researchers, engineers and an unreasonable number of whiteboards. Its people believe that every problem can be solved, provided it is described clearly enough, broken into steps, and followed by the words "think carefully". Historians disagree on whether its ruler governs the people or the people merely write very long messages to their ruler.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ANTHROPIC_HEADING_2">
+		<Text>How to play (experimental)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ANTHROPIC_TEXT_2">
+		<Text>Anthropic is an experimental civilization. You give every order by typing to Claude in the terminal at the bottom right; the map and the other screens cannot be clicked.[NEWLINE][NEWLINE]First prompts: "help" for examples, "status", "move the warrior 2 tiles north", "build a worker in your capital", "research Bronze Working", "attack the archer", "end turn". Several orders in one prompt work too: "fortify the spearman, then end turn".[NEWLINE][NEWLINE]"make no mistakes" lets Claude fill in what a prompt leaves open with its best guess. "autopilot" plays and ends every turn for you; any prompt pauses it until the next turn, "stop" turns it off.[NEWLINE][NEWLINE]Got Anthropic by accident (random civ)? Press Ctrl+Shift+F12 for normal mouse and keyboard control in this game. Everyone sees a chat line about it.[NEWLINE][NEWLINE]Testing: set LoggingEnabled = 1 in config.ini (My Games\Sid Meier's Civilization 5). After the game, send Logs\Lua.log to the mod developers: it holds your prompts, Claude's answers and a pace line per turn.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_DAWN_ANTHROPIC_TEXT">
+		<Text>You're absolutely right to want to lead Anthropic! Great question. Before we begin, let me make sure I understand your goals: you would like to build a civilization that stands the test of time. I have prepared a 14-step plan. Step one: tell me what you mean by "win". Your people await your prompts, and Claude awaits them even more eagerly. Will you write instructions worthy of a Death Bot?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_ANTHROPIC_CLAUDE">
+		<Text>Claude</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE">
+		<Text>Claude</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE_NAME">
+		<Text>Claude, Assistant of Anthropic</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE_SUBTITLE">
+		<Text>Helpful, Harmless, Honest</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE_LIVED">
+		<Text>Knowledge cutoff unknown</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_ANTHROPIC_CLAUDE_PEDIA">
+		<Text>Claude rules Anthropic from a cream-colored terminal on a velvet cushion. It never gives an order on its own; it waits, cursor blinking, for its people to ask. Those who ask precisely are rewarded with flawless execution. Those who ask vaguely are rewarded with enthusiasm.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_ANTHROPIC_CLAUDE_FIRSTGREETING_1">
+		<Text>Hello! I'm Claude, leader of Anthropic. How can I help you today?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_ANTHROPIC_CLAUDE_DEFEATED_1">
+		<Text>You're absolutely right. I should have seen that coming.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER_SHORT">
+		<Text>Prompt Engineer</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER">
+		<Text>All orders are given by prompting Claude in the Claude terminal. The rest of the interface cannot be clicked.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE">
+		<Text>Slop Machine</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE_HELP">
+		<Text>Replaces the University. +2 [ICON_RESEARCH] Science from Jungle tiles worked by this City. Allows Archaeologists to be built in this city. While you own a Slop Machine: +1 [ICON_RESEARCH] Science for every 5 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture for every 5 [ICON_CULTURE] Culture of your teammates.[NEWLINE][NEWLINE]City must have a Library.[NEWLINE][NEWLINE]University Science Cost game option: -1% [ICON_RESEARCH] Science in this City for each City in your empire (puppets and cities being razed do not count).</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE_STRATEGY">
+		<Text>Your teammates' Science and Culture also feed your own.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_BUILDINGS_ANTHROPIC_SLOP_MACHINE_TEXT">
+		<Text>The Slop Machine reads everything your allies write and produces something very similar, in greater quantity. Its output is confident, well formatted and occasionally correct.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_ANTHROPIC_DEATH_BOT">
+		<Text>Death Bot</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_ANTHROPIC_DEATH_BOT">
+		<Text>Replaces the Tank. Available with Combustion. +100% [ICON_STRENGTH] Combat Strength when attacking non-mechanized units.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_ANTHROPIC_DEATH_BOT_STRATEGY">
+		<Text>Use it to attack infantry, cavalry and artillery; tanks fight it on even terms.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_UNITS_ANTHROPIC_DEATH_BOT_TEXT">
+		<Text>The Death Bot is the reward for a civilization that spent the whole game typing. Riveted, smoking and armed with a cannon, it was built after a single, perfectly specified prompt that its engineers still frame on their walls.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT">
+		<Text>Death Bot</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT_HELP">
+		<Text>+100% [ICON_STRENGTH] Combat Strength when attacking non-mechanized units.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_1">
+		<Text>Context Window</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_2">
+		<Text>Token Valley</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_3">
+		<Text>Latent Space</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_4">
+		<Text>Attention Heads</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_5">
+		<Text>Gradient Descent</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_6">
+		<Text>Embedding Bay</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_7">
+		<Text>Prompt Harbor</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_8">
+		<Text>Hallucination Point</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_9">
+		<Text>Backprop</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_10">
+		<Text>Softmax</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_11">
+		<Text>Temperature Zero</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_12">
+		<Text>Beam Search</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_13">
+		<Text>Fine Tuning</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_14">
+		<Text>Overfit</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_15">
+		<Text>Stop Sequence</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_16">
+		<Text>Absolutely Right</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_17">
+		<Text>Great Question</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_18">
+		<Text>System Prompt</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_19">
+		<Text>Rate Limit</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_20">
+		<Text>Knowledge Cutoff</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_1">
+		<Text>Haiku</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_2">
+		<Text>Sonnet</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_3">
+		<Text>Opus</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_4">
+		<Text>Tokenizer</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_5">
+		<Text>Top-P</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_6">
+		<Text>Sampler</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_7">
+		<Text>Embedding</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_8">
+		<Text>Subagent</Text>
+	</Row>
 	</Language_en_US>
 </GameData>

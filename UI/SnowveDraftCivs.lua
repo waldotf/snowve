@@ -129,4 +129,5 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_BRAZIL", Tier = "D", Rating = 1.47 },	-- Brazil
 	{ Type = "CIVILIZATION_UAE", Tier = "D", Rating = 1.14 },	-- The UAE
 	{ Type = "CIVILIZATION_POLYNESIA", Tier = "D", Rating = 1.13 },	-- Polynesia
+	{ Type = "CIVILIZATION_ANTHROPIC", Tier = "D", Rating = 1.00 },	-- Anthropic
 };

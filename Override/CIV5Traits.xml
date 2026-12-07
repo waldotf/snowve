@@ -12249,6 +12249,14 @@
 			<ShortDescription>TXT_KEY_TRAIT_OREGON_SHORT</ShortDescription>
 			<ImprovementMaintenanceModifier>-50</ImprovementMaintenanceModifier>
 		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<ID>122</ID>
+			<Type>TRAIT_ANTHROPIC_PROMPT_ENGINEER</Type>
+			<Description>TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER</Description>
+			<ShortDescription>TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER_SHORT</ShortDescription>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
 	</Traits>
 
 

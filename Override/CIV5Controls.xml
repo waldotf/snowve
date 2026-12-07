@@ -44850,5 +44850,19 @@
 			<PediaEntry>TXT_KEY_PROMOTION_OREGON_SETTLER</PediaEntry>
 			<MovesChange>1</MovesChange>
 		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<ID>328</ID>
+			<Type>PROMOTION_ANTHROPIC_DEATH_BOT</Type>
+			<Description>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</Description>
+			<Help>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT_HELP</Help>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<LostWithUpgrade>false</LostWithUpgrade>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>ANTHROPIC_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT</PediaEntry>
+		</Row>
 	</UnitPromotions>
 </GameData>

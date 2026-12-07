@@ -25350,6 +25350,23 @@
 			<Blue>0.5098039215686274</Blue>
 			<Alpha>1</Alpha>
 		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<ID>387</ID>
+			<Type>COLOR_PLAYER_ANTHROPIC_ICON</Type>
+			<Red>0.96</Red>
+			<Green>0.93</Green>
+			<Blue>0.86</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<ID>388</ID>
+			<Type>COLOR_PLAYER_ANTHROPIC_BACKGROUND</Type>
+			<Red>0.78</Red>
+			<Green>0.40</Green>
+			<Blue>0.25</Blue>
+			<Alpha>1</Alpha>
+		</Row>
 	</Colors>
 
 	<Table name="EntityEvent_AnimationPaths">
@@ -41564,6 +41581,105 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<Atlas>ANTHROPIC_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>AnthropicAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>AnthropicAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>AnthropicAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>AnthropicAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>AnthropicAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>AnthropicAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>AnthropicAlpha_128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>AnthropicAlpha_80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>AnthropicAlpha_64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>AnthropicAlpha_48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>AnthropicAlpha_45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>AnthropicAlpha_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>AnthropicAlpha_24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>AnthropicAlpha_16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 	</IconTextureAtlases>
 
 	<Table name="PlayerColors">
@@ -42856,6 +42972,14 @@
 			<Type>PLAYERCOLOR_OREGON</Type>
 			<PrimaryColor>COLOR_PLAYER_OREGON_ICON</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_OREGON_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<ID>184</ID>
+			<Type>PLAYERCOLOR_ANTHROPIC</Type>
+			<PrimaryColor>COLOR_PLAYER_ANTHROPIC_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_ANTHROPIC_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
 	</PlayerColors>

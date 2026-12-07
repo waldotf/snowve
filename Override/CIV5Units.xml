@@ -16942,6 +16942,12 @@ Fruitstrike
 			<SelectionSound>AS2D_SELECT_SETTLER</SelectionSound>
 			<FirstSelectionSound>AS2D_BIRTH_SETTLER</FirstSelectionSound>
 		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType>
+			<SelectionSound>AS2D_SELECT_MECH</SelectionSound>
+			<FirstSelectionSound>AS2D_BIRTH_MECH</FirstSelectionSound>
+		</Row>
 	</UnitGameplay2DScripts>
 
 	<Table name="UnitPromotions_CivilianUnitType">
@@ -22012,6 +22018,15 @@ Fruitstrike
 			<UnitType>UNIT_KAMI_NO_TE</UnitType>
 			<UnitAIType>UNITAI_ARCHAEOLOGIST</UnitAIType>
 		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType>
+			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType>
+			<UnitAIType>UNITAI_FAST_ATTACK</UnitAIType>
+		</Row>
 	</Unit_AITypes>
 
 	<Table name="Unit_BuildingClassRequireds">
@@ -24098,6 +24113,11 @@ Fruitstrike
 		<Row>
 			<UnitType>UNIT_CHAMPLAIN</UnitType>
 			<UnitClassType>UNITCLASS_AIRSHIP</UnitClassType>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType>
+			<UnitClassType>UNITCLASS_MODERN_ARMOR</UnitClassType>
 		</Row>
 	</Unit_ClassUpgrades>
 
@@ -26488,6 +26508,22 @@ Fruitstrike
 			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
 			<FlavorType>FLAVOR_I_LAND_TRADE_ROUTE</FlavorType>
 			<Flavor>20</Flavor>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>14</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>11</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType>
+			<FlavorType>FLAVOR_MOBILE</FlavorType>
+			<Flavor>12</Flavor>
 		</Row>
 	</Unit_Flavors>
 
@@ -29099,6 +29135,19 @@ Fruitstrike
 			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
 			<PromotionType>PROMOTION_SIGHT_PENALTY</PromotionType>
 		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType>
+			<PromotionType>PROMOTION_NO_DEFENSIVE_BONUSES</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType>
+			<PromotionType>PROMOTION_CAN_MOVE_AFTER_ATTACKING</PromotionType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType>
+			<PromotionType>PROMOTION_ANTHROPIC_DEATH_BOT</PromotionType>
+		</Row>
 	</Unit_FreePromotions>
 
 	<Table name="Unit_GreatPersons">
@@ -29526,6 +29575,12 @@ Fruitstrike
 		</Row>
 		<Row>
 			<UnitType>UNIT_MARK_IV</UnitType>
+			<ResourceType>RESOURCE_OIL</ResourceType>
+			<Cost>1</Cost>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType>
 			<ResourceType>RESOURCE_OIL</ResourceType>
 			<Cost>1</Cost>
 		</Row>
@@ -55561,6 +55616,96 @@ Fruitstrike
 			<PortraitIndex>2</PortraitIndex>
 			<IconAtlas>OREGON_ATLAS</IconAtlas>
 			<UnitFlagAtlas>OREGON_WAGON_FLAG_ATLAS</UnitFlagAtlas>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<ID>313</ID>
+			<Type>UNIT_ANTHROPIC_DEATH_BOT</Type>
+			<Description>TXT_KEY_UNIT_ANTHROPIC_DEATH_BOT</Description>
+			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_ANTHROPIC_DEATH_BOT_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_ANTHROPIC_DEATH_BOT_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HELP_ANTHROPIC_DEATH_BOT</Help>
+			<Combat>90</Combat>
+			<RangedCombat>0</RangedCombat>
+			<Cost>650</Cost>
+			<FaithCost>1300</FaithCost>
+			<RequiresFaithPurchaseEnabled>true</RequiresFaithPurchaseEnabled>
+			<PurchaseOnly>false</PurchaseOnly>
+			<MoveAfterPurchase>false</MoveAfterPurchase>
+			<Moves>3</Moves>
+			<Immobile>false</Immobile>
+			<Range>0</Range>
+			<BaseSightRange>2</BaseSightRange>
+			<Class>UNITCLASS_TANK</Class>
+			<CombatClass>UNITCOMBAT_ARMOR</CombatClass>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_FAST_ATTACK</DefaultUnitAI>
+			<Food>false</Food>
+			<NoBadGoodies>false</NoBadGoodies>
+			<RivalTerritory>false</RivalTerritory>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>true</MilitaryProduction>
+			<Pillage>true</Pillage>
+			<Found>false</Found>
+			<FoundAbroad>false</FoundAbroad>
+			<CultureBombRadius>0</CultureBombRadius>
+			<GoldenAgeTurns>0</GoldenAgeTurns>
+			<FreePolicies>0</FreePolicies>
+			<OneShotTourism>0</OneShotTourism>
+			<OneShotTourismPercentOthers>0</OneShotTourismPercentOthers>
+			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
+			<PrereqResources>false</PrereqResources>
+			<Mechanized>true</Mechanized>
+			<Suicide>false</Suicide>
+			<CaptureWhileEmbarked>false</CaptureWhileEmbarked>
+			<PrereqTech>TECH_COMBUSTION</PrereqTech>
+			<GoodyHutUpgradeUnitClass>UNITCLASS_MODERN_ARMOR</GoodyHutUpgradeUnitClass>
+			<HurryCostModifier>0</HurryCostModifier>
+			<AdvancedStartCost>50</AdvancedStartCost>
+			<MinAreaSize>-1</MinAreaSize>
+			<AirInterceptRange>0</AirInterceptRange>
+			<AirUnitCap>0</AirUnitCap>
+			<NukeDamageLevel>-1</NukeDamageLevel>
+			<WorkRate>0</WorkRate>
+			<NumFreeTechs>0</NumFreeTechs>
+			<BaseBeakersTurnsToCount>0</BaseBeakersTurnsToCount>
+			<BaseCultureTurnsToCount>0</BaseCultureTurnsToCount>
+			<RushBuilding>false</RushBuilding>
+			<BaseHurry>0</BaseHurry>
+			<HurryMultiplier>0</HurryMultiplier>
+			<BaseGold>0</BaseGold>
+			<NumGoldPerEra>0</NumGoldPerEra>
+			<SpreadReligion>false</SpreadReligion>
+			<RemoveHeresy>false</RemoveHeresy>
+			<ReligionSpreads>0</ReligionSpreads>
+			<ReligiousStrength>0</ReligiousStrength>
+			<FoundReligion>false</FoundReligion>
+			<RequiresEnhancedReligion>false</RequiresEnhancedReligion>
+			<ProhibitsSpread>false</ProhibitsSpread>
+			<CanBuyCityState>false</CanBuyCityState>
+			<CombatLimit>100</CombatLimit>
+			<RangeAttackOnlyInDomain>false</RangeAttackOnlyInDomain>
+			<RangeAttackIgnoreLOS>false</RangeAttackIgnoreLOS>
+			<Trade>false</Trade>
+			<NumExoticGoods>0</NumExoticGoods>
+			<RangedCombatLimit>0</RangedCombatLimit>
+			<XPValueAttack>3</XPValueAttack>
+			<XPValueDefense>3</XPValueDefense>
+			<Conscription>0</Conscription>
+			<ExtraMaintenanceCost>0</ExtraMaintenanceCost>
+			<NoMaintenance>false</NoMaintenance>
+			<Unhappiness>0</Unhappiness>
+			<UnitArtInfo>ART_DEF_UNIT_MECH</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>false</UnitArtInfoCulturalVariation>
+			<UnitArtInfoEraVariation>false</UnitArtInfoEraVariation>
+			<LeaderExperience>0</LeaderExperience>
+			<DontShowYields>false</DontShowYields>
+			<ShowInPedia>true</ShowInPedia>
+			<MoveRate>ROBOT</MoveRate>
+			<UnitFlagIconOffset>83</UnitFlagIconOffset>
+			<PortraitIndex>2</PortraitIndex>
+			<IconAtlas>ANTHROPIC_ATLAS</IconAtlas>
+			<UnitFlagAtlas>UNIT_FLAG_ATLAS</UnitFlagAtlas>
 		</Row>
 	</Units>
 
