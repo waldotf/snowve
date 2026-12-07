@@ -21779,6 +21779,21 @@
 			<IconAtlas>POLICY_ATLAS</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
 		</Row>
+		<Row>
+			<ID>140</ID>
+			<Type>POLICY_DUMMY_CAMELOT</Type>
+			<Description>TXT_KEY_TRAIT_CAMELOT_ROUND_TABLE_SHORT_DESC</Description>
+			<Civilopedia>TXT_KEY_TRAIT_CAMELOT_ROUND_TABLE_DESC</Civilopedia>
+			<Help>NotVisible</Help>
+			<NumExtraBranches>0</NumExtraBranches>
+			<CultureCost>-1</CultureCost>
+			<GridX>0</GridX>
+			<GridY>0</GridY>
+			<Level>0</Level>
+			<PortraitIndex>24</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
 	</Policies>
 
 	<Table name="PolicyBranchTypes">
@@ -23203,6 +23218,26 @@
 		<Row>
 			<PolicyType>POLICY_DUMMY_PRC</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_SUPERMARKET</BuildingClassType>
+			<ProductionModifier>25</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_CAMELOT</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
+			<ProductionModifier>25</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_CAMELOT</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+			<ProductionModifier>25</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_CAMELOT</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType>
+			<ProductionModifier>25</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DUMMY_CAMELOT</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MILITARY_BASE</BuildingClassType>
 			<ProductionModifier>25</ProductionModifier>
 		</Row>
 	</Policy_BuildingClassProductionModifiers>

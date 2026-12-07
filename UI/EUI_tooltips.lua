@@ -2282,6 +2282,9 @@ local function getFaithTooltip( city )
 		-- Faith from Religion
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_FAITH_FROM_RELIGION", city:GetFaithPerTurnFromReligion() )
 
+		-- Percent from buildings (Sir Percival's garrison)
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_SNOWVE_FAITH_BUILDING_MODIFIER", city:GetYieldRateModifier( YieldTypes.YIELD_FAITH ) )
+
 		-- Puppet modifier
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_PRODMOD_PUPPET", city:IsPuppet() and GameDefines.PUPPET_FAITH_MODIFIER or 0 )
 

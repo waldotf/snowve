@@ -16560,6 +16560,86 @@
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_VEGAS_35</CityName>
 		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_0</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_1</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_2</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_3</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_4</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_6</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_7</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_8</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_9</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_10</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_12</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_17</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_18</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_CAMELOT_19</CityName>
+		</Row>
 	</Civilization_CityNames>
 
 	<Table name="Civilization_DisableTechs">
@@ -17117,6 +17197,10 @@
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
 	</Civilization_FreeBuildingClasses>
 
 	<Table name="Civilization_FreeTechs">
@@ -17604,6 +17688,10 @@
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
 			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
 	</Civilization_FreeTechs>
@@ -18334,6 +18422,12 @@
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
 			<Count>1</Count>
 		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
 	</Civilization_FreeUnits>
 
 	<Table name="Civilization_Leaders">
@@ -18811,6 +18905,10 @@
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType>
 			<LeaderheadType>LEADER_VEGAS</LeaderheadType>
 		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<LeaderheadType>LEADER_CAMELOT_ARTHUR</LeaderheadType>
+		</Row>
 	</Civilization_Leaders>
 
 	<Table name="Civilization_Religions">
@@ -19263,6 +19361,10 @@
 		<Row>
 			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
 			<ReligionType>RELIGION_SHINTO</ReligionType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<ReligionType>RELIGION_CHRISTIANITY</ReligionType>
 		</Row>
 	</Civilization_Religions>
 
@@ -23863,6 +23965,46 @@
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_AMERICA_9</SpyName>
 		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_CAMELOT_0</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_CAMELOT_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_CAMELOT_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_CAMELOT_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_CAMELOT_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_CAMELOT_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_CAMELOT_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_CAMELOT_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_CAMELOT_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_CAMELOT_9</SpyName>
+		</Row>
 	</Civilization_SpyNames>
 
 	<Table name="Civilization_Start_Along_Ocean">
@@ -25124,6 +25266,96 @@
 			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
 			<UnitClassType>UNITCLASS_ARCHAEOLOGIST</UnitClassType>
 			<UnitType>UNIT_KAMI_NO_TE</UnitType>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_ARTHUR</UnitClassType>
+			<UnitType>UNIT_CAMELOT_ARTHUR</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_LANCELOT</UnitClassType>
+			<UnitType>UNIT_CAMELOT_LANCELOT</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_GAWAIN</UnitClassType>
+			<UnitType>UNIT_CAMELOT_GAWAIN</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_GERAINT</UnitClassType>
+			<UnitType>UNIT_CAMELOT_GERAINT</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_PERCIVAL</UnitClassType>
+			<UnitType>UNIT_CAMELOT_PERCIVAL</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_BORS</UnitClassType>
+			<UnitType>UNIT_CAMELOT_BORS</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_LAMORAK</UnitClassType>
+			<UnitType>UNIT_CAMELOT_LAMORAK</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_TRISTAN</UnitClassType>
+			<UnitType>UNIT_CAMELOT_TRISTAN</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_KAY</UnitClassType>
+			<UnitType>UNIT_CAMELOT_KAY</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_BEDIVERE</UnitClassType>
+			<UnitType>UNIT_CAMELOT_BEDIVERE</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_DAGONET</UnitClassType>
+			<UnitType>UNIT_CAMELOT_DAGONET</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_PELLINORE</UnitClassType>
+			<UnitType>UNIT_CAMELOT_PELLINORE</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_LIONEL</UnitClassType>
+			<UnitType>UNIT_CAMELOT_LIONEL</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_GARETH</UnitClassType>
+			<UnitType>UNIT_CAMELOT_GARETH</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
+			<UnitClassType>UNITCLASS_CAMELOT_ECTOR</UnitClassType>
+			<UnitType>UNIT_CAMELOT_ECTOR</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
 		</Row>
 	</Civilization_UnitClassOverrides>
 
@@ -27831,6 +28063,28 @@
 			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_VEGAS_TEXT</DawnOfManQuote>
 			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<Row>
+			<ID>117</ID>
+			<Type>CIVILIZATION_CAMELOT</Type>
+			<Description>TXT_KEY_CIV_CAMELOT_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV_CAMELOT_PEDIA</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_CAMELOT_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_CAMELOT_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_CAMELOT</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_ENGLAND</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>CAMELOT_ICON_ATLAS</IconAtlas>
+			<AlphaIconAtlas>CAMELOT_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>Snowve_DoM.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV_CAMELOT_DAWN_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
+			<DawnOfManAudio>AS2D_DOM_SPEECH_ENGLAND</DawnOfManAudio>
 		</Row>
 	</Civilizations>
 

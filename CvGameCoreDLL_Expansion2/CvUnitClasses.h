@@ -35,6 +35,7 @@ public:
 	bool IsRequiresFaithPurchaseEnabled() const;
 	bool IsPurchaseOnly() const;
 	int GetGoldPurchaseCost() const;
+	int GetUpgradeGoldCost() const;
 	int GetRangedCombatLossPerStep() const;
 	int GetRangedCombatLossStepTiles() const;
 	bool CanMoveAfterPurchase() const;
@@ -177,6 +178,7 @@ private:
 	bool m_bRequiresFaithPurchaseEnabled;
 	bool m_bPurchaseOnly;
 	int m_iGoldPurchaseCost;
+	int m_iUpgradeGoldCost;
 	int m_iRangedCombatLossPerStep;
 	int m_iRangedCombatLossStepTiles;
 	bool m_bMoveAfterPurchase;

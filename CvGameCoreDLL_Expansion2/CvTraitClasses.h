@@ -246,6 +246,11 @@ public:
 	bool NoTrain(UnitClassTypes eUnitClassType);
 	// Trait_FreePolicies: policies the trait's holder gets (CvPlayerTraits::GrantFreePolicies)
 	const std::vector<PolicyTypes>& GetFreePolicies() const;
+	// Knights of the Round Table: Traits.SequenceUnitBuildingClass, Traits.SequenceUnitMarkBuilding and the unit
+	// classes of Trait_SequenceUnits in Sequence order (CvCity::DoTraitSequenceUnit)
+	BuildingClassTypes GetSequenceUnitBuildingClass() const;
+	BuildingTypes GetSequenceUnitMarkBuilding() const;
+	const std::vector<UnitClassTypes>& GetSequenceUnits() const;
 
 	virtual bool CacheResults(Database::Results& kResults, CvDatabaseUtility& kUtility);
 
@@ -414,6 +419,9 @@ protected:
 	std::vector<FreeResourceXCities> m_aFreeResourceXCities;
 	std::vector<bool> m_abNoTrainUnitClass;
 	std::vector<PolicyTypes> m_aeFreePolicies;
+	BuildingClassTypes m_eSequenceUnitBuildingClass;
+	BuildingTypes m_eSequenceUnitMarkBuilding;
+	std::vector<UnitClassTypes> m_aeSequenceUnits;
 	std::vector<TraitImprovementYieldPerEra> m_aImprovementYieldChangesPerEra;
 
 private:
@@ -1105,6 +1113,9 @@ public:
 	// has no RandomUA trait or did not roll that kind.
 	// Give the policies of the player's traits (Trait_FreePolicies) that it does not have yet
 	void GrantFreePolicies();
+	// Knights of the Round Table: the sequence units of the first of the player's traits whose
+	// SequenceUnitBuildingClass is eBuildingClass (Las Vegas' rolled trait included); false when none has it
+	bool GetSequenceUnits(BuildingClassTypes eBuildingClass, const std::vector<UnitClassTypes>*& paeUnits, BuildingTypes& eMarkBuilding) const;
 
 	TraitTypes GetRandomGrantedTrait() const;
 	UnitClassTypes GetRandomGrantedUUClass() const;

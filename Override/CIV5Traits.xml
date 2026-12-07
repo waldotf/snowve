@@ -1177,7 +1177,89 @@
 			<TraitType>TRAIT_TAMGIAO</TraitType>
 			<PolicyType>POLICY_DUMMY_VIETNAM</PolicyType>
 		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<PolicyType>POLICY_DUMMY_CAMELOT</PolicyType>
+		</Row>
 	</Trait_FreePolicies>
+	<!-- Knights of the Round Table: the units a trait's SequenceUnitBuildingClass brings, one per city, in Sequence order -->
+	<Table name="Trait_SequenceUnits">
+		<Column name="TraitType" type="text" reference="Traits(Type)" notnull="true" />
+		<Column name="UnitClassType" type="text" reference="UnitClasses(Type)" notnull="true" />
+		<Column name="Sequence" type="integer" notnull="true" />
+	</Table>
+	<Trait_SequenceUnits>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_LANCELOT</UnitClassType>
+			<Sequence>1</Sequence>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_GAWAIN</UnitClassType>
+			<Sequence>2</Sequence>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_GERAINT</UnitClassType>
+			<Sequence>3</Sequence>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_PERCIVAL</UnitClassType>
+			<Sequence>4</Sequence>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_BORS</UnitClassType>
+			<Sequence>5</Sequence>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_LAMORAK</UnitClassType>
+			<Sequence>6</Sequence>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_TRISTAN</UnitClassType>
+			<Sequence>7</Sequence>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_KAY</UnitClassType>
+			<Sequence>8</Sequence>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_BEDIVERE</UnitClassType>
+			<Sequence>9</Sequence>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_DAGONET</UnitClassType>
+			<Sequence>10</Sequence>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_PELLINORE</UnitClassType>
+			<Sequence>11</Sequence>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_LIONEL</UnitClassType>
+			<Sequence>12</Sequence>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_GARETH</UnitClassType>
+			<Sequence>13</Sequence>
+		</Row>
+		<Row>
+			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
+			<UnitClassType>UNITCLASS_CAMELOT_ECTOR</UnitClassType>
+			<Sequence>14</Sequence>
+		</Row>
+	</Trait_SequenceUnits>
 	<Table name="Trait_NoTrain">
 		<Column name="TraitType" type="text" />
 		<Column name="UnitClassType" type="text" notnull="true" />
@@ -1854,6 +1936,10 @@
 		<Column name="StartingExploreUnitChange" type="integer" default="0"/>
 		<!-- Philippines: extra movement civilian and naval units get while standing in our own borders -->
 		<Column name="FriendlyTerritoryMoveChange" type="integer" default="0"/>
+		<!-- Knights of the Round Table: completing a building of this class in a city its owner founded brings the next unit of Trait_SequenceUnits there (CvCity::DoTraitSequenceUnit) -->
+		<Column name="SequenceUnitBuildingClass" type="text" reference="BuildingClasses(Type)" />
+		<!-- hidden building that marks a city as having given its unit (kept on capture) -->
+		<Column name="SequenceUnitMarkBuilding" type="text" reference="Buildings(Type)" />
 	</Table>
 	<Traits>
 		<Delete />
@@ -12235,6 +12321,16 @@
 			<Description>TXT_KEY_TRAIT_VEGAS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_VEGAS_SHORT</ShortDescription>
 			<RandomUA>true</RandomUA>
+		</Row>
+		<Row>
+			<ID>121</ID>
+			<Type>TRAIT_CAMELOT_ROUND_TABLE</Type>
+			<Description>TXT_KEY_TRAIT_CAMELOT_ROUND_TABLE_DESC</Description>
+			<ShortDescription>TXT_KEY_TRAIT_CAMELOT_ROUND_TABLE_SHORT_DESC</ShortDescription>
+			<StartingDefenseUnitChange>-1</StartingDefenseUnitChange>
+			<FreeUnit>UNITCLASS_CAMELOT_ARTHUR</FreeUnit>
+			<SequenceUnitBuildingClass>BUILDINGCLASS_CASTLE</SequenceUnitBuildingClass>
+			<SequenceUnitMarkBuilding>BUILDING_CAMELOT_CASTLE_MARK</SequenceUnitMarkBuilding>
 		</Row>
 	</Traits>
 

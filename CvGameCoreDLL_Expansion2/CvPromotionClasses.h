@@ -151,6 +151,10 @@ public:
 	bool IsIgnoreTerrainCost() const;
 	bool IsRoughTerrainEndsTurn() const;
 	bool IsIgnoreTerrainCostExceptRivers() const;
+	bool IsCivilianReceivesMovement() const;
+	bool IsNoRiverMovePenalty() const;
+	int GetCultureFromKills() const;
+	BuildingTypes GetGarrisonBuilding() const;
 	bool IsHoveringUnit() const;
 	bool IsFlatMovementCost() const;
 	bool IsCanMoveImpassable() const;
@@ -323,6 +327,10 @@ protected:
 	bool m_bIgnoreTerrainCost;
 	bool m_bRoughTerrainEndsTurn;
 	bool m_bIgnoreTerrainCostExceptRivers;
+	bool m_bCivilianReceivesMovement;
+	bool m_bNoRiverMovePenalty;
+	int m_iCultureFromKills;
+	BuildingTypes m_eGarrisonBuilding;
 	bool m_bHoveringUnit;
 	bool m_bFlatMovementCost;
 	bool m_bCanMoveImpassable;
@@ -410,11 +418,23 @@ public:
 	void DeleteArray();
 
 	const std::vector<PromotionTypes>& GetEnemyRouteAuraPromotions();
+	// Promotions with CivilianReceivesMovement, NoRiverMovePenalty, CultureFromKills or GarrisonBuilding, so units
+	// check only those (CvUnit::IsCivilianReceivesMovement etc.); worked out once after the database has loaded
+	const std::vector<PromotionTypes>& GetCivilianReceivesMovementPromotions();
+	const std::vector<PromotionTypes>& GetNoRiverMovePenaltyPromotions();
+	const std::vector<PromotionTypes>& GetCultureFromKillsPromotions();
+	const std::vector<PromotionTypes>& GetGarrisonBuildingPromotions();
 
 private:
 	std::vector<CvPromotionEntry*> m_paPromotionEntries;
 	std::vector<PromotionTypes> m_aEnemyRouteAuraPromotions;
 	bool m_bEnemyRouteAuraCached;
+	void CacheUnitEffectPromotions();
+	std::vector<PromotionTypes> m_aCivilianReceivesMovementPromotions;
+	std::vector<PromotionTypes> m_aNoRiverMovePenaltyPromotions;
+	std::vector<PromotionTypes> m_aCultureFromKillsPromotions;
+	std::vector<PromotionTypes> m_aGarrisonBuildingPromotions;
+	bool m_bUnitEffectPromotionsCached;
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

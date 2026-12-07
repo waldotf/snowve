@@ -19,6 +19,7 @@ CvUnitEntry::CvUnitEntry(void) :
 	m_bRequiresFaithPurchaseEnabled(false),
 	m_bPurchaseOnly(false),
 	m_iGoldPurchaseCost(0),
+	m_iUpgradeGoldCost(0),
 	m_iRangedCombatLossPerStep(0),
 	m_iRangedCombatLossStepTiles(0),
 	m_bMoveAfterPurchase(false),
@@ -167,6 +168,7 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	m_bRequiresFaithPurchaseEnabled = kResults.GetBool("RequiresFaithPurchaseEnabled");
 	m_bPurchaseOnly = kResults.GetBool("PurchaseOnly");
 	m_iGoldPurchaseCost = kResults.GetInt("GoldPurchaseCost");
+	m_iUpgradeGoldCost = kResults.GetInt("UpgradeGoldCost");
 	m_iRangedCombatLossPerStep = kResults.GetInt("RangedCombatLossPerStep");
 	m_iRangedCombatLossStepTiles = kResults.GetInt("RangedCombatLossStepTiles");
 	m_bMoveAfterPurchase = kResults.GetBool("MoveAfterPurchase");
@@ -498,6 +500,13 @@ bool CvUnitEntry::IsPurchaseOnly() const
 int CvUnitEntry::GetGoldPurchaseCost() const
 {
 	return m_iGoldPurchaseCost;
+}
+
+/// Gold to upgrade a unit of this type before upgrade discounts, in place of the price worked out from the
+/// Production difference and the era (0 = worked out; the Knights of the Round Table). Game speed does not apply.
+int CvUnitEntry::GetUpgradeGoldCost() const
+{
+	return m_iUpgradeGoldCost;
 }
 
 /// Ranged Combat Strength lost per RangedCombatLossStepTiles tiles between the unit and its target (Shahed Drone)
