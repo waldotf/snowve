@@ -7601,8 +7601,11 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 					return false;			
 			}
 
+			// snowve: only when adding it to a queue. A queued trade unit isn't dropped (CvCity::CleanUpQueue, bContinue)
+			// because no new route of its domain is open this turn: every reachable destination already has one, or war,
+			// an embargo or a blocked path closes them for now. Routes free up again; the unit can wait for one.
 			DomainTypes eDomain = (DomainTypes)pUnitInfo.GetDomainType();
-			if (!GetTrade()->CanCreateTradeRoute(eDomain))
+			if (!bContinue && !GetTrade()->CanCreateTradeRoute(eDomain))
 			{
 				if (eDomain == DOMAIN_LAND)
 				{
