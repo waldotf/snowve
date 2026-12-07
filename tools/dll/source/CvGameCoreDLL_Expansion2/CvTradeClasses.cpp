@@ -3555,15 +3555,17 @@ static int GetInternalTradeBuildingBonusesTimes100(const TradeConnection& kConne
 		const CvCity* pOrigin = CvGameTrade::GetOriginCity(kConnection);
 		if (pOrigin && pOrigin->getOwner() == kConnection.m_eOriginOwner)
 		{
+			// GetAllBuildingsHere() is never filled in this DLL, so every building type is checked.
 			const CvCityBuildings* pBuildings = pOrigin->GetCityBuildings();
-			const std::vector<BuildingTypes>& vBuildings = pBuildings->GetAllBuildingsHere();
-			for (size_t i = 0; i < vBuildings.size(); ++i)
+			const int iNumBuildings = GC.getNumBuildingInfos();
+			for (int i = 0; i < iNumBuildings; ++i)
 			{
-				const CvBuildingEntry* pkBuilding = GC.getBuildingInfo(vBuildings[i]);
+				const BuildingTypes eBuilding = static_cast<BuildingTypes>(i);
+				const CvBuildingEntry* pkBuilding = GC.getBuildingInfo(eBuilding);
 				if (pkBuilding && pkBuilding->GetInternalTradeRouteFoodProductionChange() != 0)
 				{
 					iBonus += pkBuilding->GetInternalTradeRouteFoodProductionChange() *
-						pBuildings->GetNumActiveBuilding(vBuildings[i]);
+						pBuildings->GetNumActiveBuilding(eBuilding);
 				}
 			}
 		}

@@ -3326,15 +3326,18 @@ int CvCityBuildings::GetNumBuilding(BuildingTypes eIndex) const
 	}
 }
 
-/// Accessor: Is there at least one building of the class in the city? Potentially faster function than the above.
+/// Accessor: Is there at least one building of the class in the city?
+/// m_buildingsThatExistAtLeastOnce is never filled in this DLL, so every building of the class is checked.
 bool CvCityBuildings::HasBuildingClass(BuildingClassTypes eIndex) const
 {
 	CvAssertMsg(eIndex != NO_BUILDINGCLASS, "BuildingClassTypes eIndex is expected to not be NO_BUILDINGCLASS");
 
-	for (std::vector<BuildingTypes>::const_iterator iI = m_buildingsThatExistAtLeastOnce.begin(); iI != m_buildingsThatExistAtLeastOnce.end(); ++iI)
+	const int iNumBuildings = GC.getNumBuildingInfos();
+	for (int iI = 0; iI < iNumBuildings; iI++)
 	{
-		CvBuildingEntry* pkInfo = GC.getBuildingInfo(*iI);
-		if (pkInfo && pkInfo->GetBuildingClassType() == eIndex && GetNumBuilding(*iI) > 0)
+		const BuildingTypes eBuilding = static_cast<BuildingTypes>(iI);
+		CvBuildingEntry* pkInfo = GC.getBuildingInfo(eBuilding);
+		if (pkInfo && pkInfo->GetBuildingClassType() == eIndex && GetNumBuilding(eBuilding) > 0)
 		{
 			return true;
 		}

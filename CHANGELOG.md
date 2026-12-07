@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- Tokugawa Shogunate: the Bakuhan bonuses (+1 Science with a Library, +1 Gold with a Market, +1 Production with a Workshop, +1 Culture with an Amphitheater) and the Shukuba's +2 Food or Production on internal routes did not apply at all.
+
 ## 8.5.3-B4.7
 
 ### Social policies
