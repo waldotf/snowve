@@ -1806,7 +1806,18 @@ function ShowHideHandler( bIsHide, bIsInit )
 		AdjustScreenSize();
 	
 		ValidateCivSelections();
-   		BuildSlots();		-- Populate the civs for the slots.  This can change so it must be done every time.
+		if( bBackFromPedia ) then
+			-- Back from the Civilopedia (as in Snowve): nothing the civ, invite and handicap pulldowns are built from
+			-- changed while it was open, and rebuilding them all (24 civ pulldowns of every civ) made closing it
+			-- lag. Only the team pulldowns follow the player count, which can change meanwhile; a player's civ list
+			-- follows a new draft through UpdateDisplay (UpdateCivPulldownPicks).
+			for i = 1, GameDefines.MAX_MAJOR_CIVS, 1 do
+				PopulateTeamPulldown( m_SlotInstances[i].TeamPulldown, i );
+			end
+			PopulateTeamPulldown( Controls.TeamPulldown, 0 );
+		else
+   			BuildSlots();		-- Populate the civs for the slots.  This can change so it must be done every time.
+		end
         BuildPlayerNames();
 		UpdateDisplay();
 		ShowHideSaveButton();
@@ -3658,6 +3669,69 @@ function ApplyTierDraftPanelLayout()
 	end
 end
 
+-- Tier of a drafter civ name ("S" to "F"), or nil when it is in no tier list
+local function GetDraftCivTier( civName )
+	for _, tierKey in ipairs( g_TierDraftTierOrder ) do
+		for _, name in ipairs( g_TierPools[ tierKey ] or {} ) do
+			if( name == civName ) then
+				return tierKey;
+			end
+		end
+	end
+	return nil;
+end
+
+-- A player's line of a drafted pair: the "P1:" label, then each civ name as a button that opens the civ in the
+-- Civilopedia (OpenPediaForCiv, as the slot icons do), with its tier on hover. Names that would make Row1 wider than
+-- DRAFT_LINE_WIDTH go on in Row2. A pair instance is reused with the names it had, so each row keeps its own manager.
+local DRAFT_LINE_WIDTH = 196;
+local function RenderTierDraftCivLine( instance, rowPrefix, label, civNames )
+	local rows = {};
+	for r = 1, 2 do
+		local row = instance[ rowPrefix .. "Row" .. r ];
+		local managerName = rowPrefix .. "Row" .. r .. "IM";
+		instance[ managerName ] = instance[ managerName ] or InstanceManager:new( "TierDraftCivName", "Button", row );
+		instance[ managerName ]:ResetInstances();
+		rows[ r ] = { Row = row, Manager = instance[ managerName ] };
+	end
+	instance[ rowPrefix .. "Line" ]:SetText( label );
+
+	local r = 1;
+	for i, civName in ipairs( civNames ) do
+		local civType = SkirmCivTiers.CivTypes[ civName ];
+		local civ = civType and GameInfo.Civilizations[ civType ];
+		local text = civName .. ( ( i < #civNames ) and "," or "" );
+		local tierKey = GetDraftCivTier( civName );
+		local toolTip = tierKey and ( civName .. ": " .. tierKey .. " Tier" ) or civName;
+
+		local nameInstance = rows[ r ].Manager:GetInstance();
+		nameInstance.Button:SetText( text );
+		rows[ r ].Row:CalculateSize();
+		if( r == 1 and i > 1 and rows[ 1 ].Row:GetSizeX() > DRAFT_LINE_WIDTH ) then
+			-- Too wide: this name and the rest go on the second line
+			rows[ 1 ].Manager:ReleaseInstance( nameInstance );
+			rows[ 1 ].Row:CalculateSize();
+			r = 2;
+			nameInstance = rows[ 2 ].Manager:GetInstance();
+			nameInstance.Button:SetText( text );
+		end
+
+		if( civ ~= nil ) then
+			local civID = civ.ID;
+			nameInstance.Button:SetToolTipString( toolTip .. "[NEWLINE]Click to open it in the Civilopedia." );
+			nameInstance.Button:RegisterCallback( Mouse.eLClick, function() OpenPediaForCiv( civID ); end );
+		else
+			nameInstance.Button:SetToolTipString( toolTip );
+			nameInstance.Button:ClearCallback( Mouse.eLClick );
+		end
+	end
+
+	for _, row in ipairs( rows ) do
+		row.Row:CalculateSize();
+	end
+	rows[ 2 ].Row:SetHide( r == 1 );
+end
+
 function RenderTierDraftPanel( draftResults, gameRankKey )
 	if( Controls.TierDraftPanel == nil or Controls.TierDraftStack == nil ) then
 		return;
@@ -3714,8 +3788,8 @@ function RenderTierDraftPanel( draftResults, gameRankKey )
 			slot2,
 			tierLabel
 		) );
-		instance.Player1Line:SetText( "P" .. slot1 .. ": " .. table.concat( draft.player1Civs, ", " ) );
-		instance.Player2Line:SetText( "P" .. slot2 .. ": " .. table.concat( draft.player2Civs, ", " ) );
+		RenderTierDraftCivLine( instance, "Player1", "P" .. slot1 .. ":", draft.player1Civs );
+		RenderTierDraftCivLine( instance, "Player2", "P" .. slot2 .. ":", draft.player2Civs );
 
 		-- With 3 civs a line can wrap: the pair grows with its lines.
 		if( instance.Lines ~= nil ) then

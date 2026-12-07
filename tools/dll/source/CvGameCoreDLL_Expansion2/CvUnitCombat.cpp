@@ -533,23 +533,25 @@ void CvUnitCombat::ResolveMeleeCombat(const CvCombatInfo& kCombatInfo, uint uiPa
 				if (pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+					GET_PLAYER(pkDefender->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 				}
 				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				GET_PLAYER(pkAttacker->getOwner()).ChangeLostUnitsProduction(pkAttacker->GetGraphProductionCost());
 			}
 #endif
 #ifdef SKIRM_FIGHTING_ABILITY
 			if (pkAttacker->getUnitCombatType() != NO_UNITCOMBAT)
 			{
-				const int iAttackerMight = pkAttacker->GetMightNoHP();
-				if (iAttackerMight > 0)
+				const int iAttackerValue = pkAttacker->GetFightingValue();
+				if (iAttackerValue > 0)
 				{
 					if (pkDefender->getOwner() != NO_PLAYER && pkDefender->getOwner() != BARBARIAN_PLAYER)
 					{
-						GET_PLAYER(pkDefender->getOwner()).ChangeFAKilledMight(iAttackerMight);
+						GET_PLAYER(pkDefender->getOwner()).ChangeFightingKillValue(iAttackerValue);
 					}
 					if (pkAttacker->getOwner() != NO_PLAYER && pkAttacker->getOwner() != BARBARIAN_PLAYER)
 					{
-						GET_PLAYER(pkAttacker->getOwner()).ChangeFALostMight(iAttackerMight);
+						GET_PLAYER(pkAttacker->getOwner()).ChangeFightingLossValue(iAttackerValue);
 					}
 				}
 			}
@@ -1492,23 +1494,25 @@ void CvUnitCombat::ResolveCityMeleeCombat(const CvCombatInfo& kCombatInfo, uint 
 				if (pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+					GET_PLAYER(pkDefender->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 				}
 				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				GET_PLAYER(pkAttacker->getOwner()).ChangeLostUnitsProduction(pkAttacker->GetGraphProductionCost());
 			}
 #endif
 #ifdef SKIRM_FIGHTING_ABILITY
 			if (pkAttacker->getUnitCombatType() != NO_UNITCOMBAT)
 			{
-				const int iAttackerMight = pkAttacker->GetMightNoHP();
-				if (iAttackerMight > 0)
+				const int iAttackerValue = pkAttacker->GetFightingValue();
+				if (iAttackerValue > 0)
 				{
 					if (pkDefender->getOwner() != NO_PLAYER && pkDefender->getOwner() != BARBARIAN_PLAYER)
 					{
-						GET_PLAYER(pkDefender->getOwner()).ChangeFAKilledMight(iAttackerMight);
+						GET_PLAYER(pkDefender->getOwner()).ChangeFightingKillValue(iAttackerValue);
 					}
 					if (pkAttacker->getOwner() != NO_PLAYER && pkAttacker->getOwner() != BARBARIAN_PLAYER)
 					{
-						GET_PLAYER(pkAttacker->getOwner()).ChangeFALostMight(iAttackerMight);
+						GET_PLAYER(pkAttacker->getOwner()).ChangeFightingLossValue(iAttackerValue);
 					}
 				}
 			}
@@ -1557,23 +1561,25 @@ void CvUnitCombat::ResolveCityMeleeCombat(const CvCombatInfo& kCombatInfo, uint 
 				if (pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+					GET_PLAYER(pkDefender->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 				}
 				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				GET_PLAYER(pkAttacker->getOwner()).ChangeLostUnitsProduction(pkAttacker->GetGraphProductionCost());
 			}
 #endif
 #ifdef SKIRM_FIGHTING_ABILITY
 			if (pkAttacker->getUnitCombatType() != NO_UNITCOMBAT)
 			{
-				const int iAttackerMight = pkAttacker->GetMightNoHP();
-				if (iAttackerMight > 0)
+				const int iAttackerValue = pkAttacker->GetFightingValue();
+				if (iAttackerValue > 0)
 				{
 					if (pkDefender->getOwner() != NO_PLAYER && pkDefender->getOwner() != BARBARIAN_PLAYER)
 					{
-						GET_PLAYER(pkDefender->getOwner()).ChangeFAKilledMight(iAttackerMight);
+						GET_PLAYER(pkDefender->getOwner()).ChangeFightingKillValue(iAttackerValue);
 					}
 					if (pkAttacker->getOwner() != NO_PLAYER && pkAttacker->getOwner() != BARBARIAN_PLAYER)
 					{
-						GET_PLAYER(pkAttacker->getOwner()).ChangeFALostMight(iAttackerMight);
+						GET_PLAYER(pkAttacker->getOwner()).ChangeFightingLossValue(iAttackerValue);
 					}
 				}
 			}
@@ -2068,6 +2074,7 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 					if (pkDefender->getOwner() != NO_PLAYER)
 					{
 						GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+						GET_PLAYER(pkDefender->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 					}
 				}
 				else
@@ -2076,23 +2083,25 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 					if (pCity->getOwner() != NO_PLAYER)
 					{
 						GET_PLAYER(pCity->getOwner()).ChangeNumKilledUnits(1);
+						GET_PLAYER(pCity->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 					}
 				}
 				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				GET_PLAYER(pkAttacker->getOwner()).ChangeLostUnitsProduction(pkAttacker->GetGraphProductionCost());
 			}
 #endif
 #ifdef SKIRM_FIGHTING_ABILITY
 			if (pkAttacker->getUnitCombatType() != NO_UNITCOMBAT)
 			{
-				const int iAttackerMight = pkAttacker->GetMightNoHP();
-				if (iAttackerMight > 0)
+				const int iAttackerValue = pkAttacker->GetFightingValue();
+				if (iAttackerValue > 0)
 				{
 					if (!pkTargetPlot->isCity())
 					{
 						CvUnit* pkDefender = kCombatInfo.getUnit(BATTLE_UNIT_DEFENDER);
 						if (pkDefender && pkDefender->getOwner() != NO_PLAYER && pkDefender->getOwner() != BARBARIAN_PLAYER)
 						{
-							GET_PLAYER(pkDefender->getOwner()).ChangeFAKilledMight(iAttackerMight);
+							GET_PLAYER(pkDefender->getOwner()).ChangeFightingKillValue(iAttackerValue);
 						}
 					}
 					else
@@ -2100,12 +2109,12 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 						CvCity* pCity = pkTargetPlot->getPlotCity();
 						if (pCity && pCity->getOwner() != NO_PLAYER && pCity->getOwner() != BARBARIAN_PLAYER)
 						{
-							GET_PLAYER(pCity->getOwner()).ChangeFAKilledMight(iAttackerMight);
+							GET_PLAYER(pCity->getOwner()).ChangeFightingKillValue(iAttackerValue);
 						}
 					}
 					if (pkAttacker->getOwner() != NO_PLAYER && pkAttacker->getOwner() != BARBARIAN_PLAYER)
 					{
-						GET_PLAYER(pkAttacker->getOwner()).ChangeFALostMight(iAttackerMight);
+						GET_PLAYER(pkAttacker->getOwner()).ChangeFightingLossValue(iAttackerValue);
 					}
 				}
 			}

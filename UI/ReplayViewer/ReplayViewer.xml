@@ -86,14 +86,18 @@
 
 		<Box ID="GraphsPanel" Offset="0,35" Color="0,0,0,0" Size="920,405" Hidden="1" >
 
-			<ScrollPanel Offset="0,0" Anchor="L,T" AutoScrollBar="1" Size="160,380" Vertical="1" ID="GraphLegendScrollPanel" >
+			<!-- 30px shorter (was 380) to make room for the Team Totals checkbox under it -->
+			<ScrollPanel Offset="0,0" Anchor="L,T" AutoScrollBar="1" Size="160,350" Vertical="1" ID="GraphLegendScrollPanel" >
 
-				<ScrollBar Style="VertSlider" Length="344" Offset="0,18" Anchor="R,T" AnchorSide="I,I" />
+				<ScrollBar Style="VertSlider" Length="314" Offset="0,18" Anchor="R,T" AnchorSide="I,I" />
 				<UpButton  Offset="0,0"  Style="ScrollBarUp"  Anchor="R,T" AnchorSide="I,I" />
-				<DownButton Offset="0,360" Style="ScrollBarDown"  Anchor="R,T" AnchorSide="I,I" />
+				<DownButton Offset="0,330" Style="ScrollBarDown"  Anchor="R,T" AnchorSide="I,I" />
 
 				<Stack Anchor="L,T" Offset="0,0" StackGrowth="Bottom" Padding="2" ID="GraphLegendStack" />
 			</ScrollPanel>
+
+			<!-- One line per team (ComputeTeamTotalScores); hidden outside team games and in the front end replay viewer -->
+			<CheckBox Anchor="L,T" TextAnchorSide="Right" Offset="0,354" TextOffset="40,0" IsChecked="0" Font="TwCenMT16" ID="TeamTotalsCheck" String="TXT_KEY_SKIRM_REPLAY_TEAM_TOTALS" ToolTip="TXT_KEY_SKIRM_REPLAY_TEAM_TOTALS_TT" Hidden="1" />
 
 			<Box ID="GraphDisplay" Offset="160,20" Color="0,0,0,0" Size="720,360">
 				<Box ID="GraphCanvas" Anchor="L,T" Offset="0,0" Color="0,0,0,200" Size="720,360" />
@@ -229,6 +233,9 @@
 			</Box>
 
 			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="500,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="0,-35" ID="GraphDataSetPulldown" />
+			<!-- Narrower copy shown on grouped graphs (Combat, Units), beside the pulldown that picks the graph inside the group -->
+			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="320,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="0,-35" ID="GraphDataSetPulldownNarrow" Hidden="1" />
+			<PullDown  Anchor="L,T" Style="GenericPullDown" ScrollThreshold="330" Size="330,27" AutoSizePopUp="1" SpaceForScroll="1" Offset="325,-35" ID="GraphGroupPulldown" Hidden="1" />
 			<Label Anchor="L,T" Offset="170,2" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="GraphStartTurnLabel" String="Start: Turn 0" />
 			<Slider ID="GraphStartTurnSlider" Anchor="L,T" Offset="290,3" Length="250" Style="Slider" WheelSteps="10" />
 			<Label Anchor="L,T" Offset="550,2" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="GraphEndTurnLabel" String="End: Turn 0" />

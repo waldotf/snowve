@@ -31,6 +31,14 @@
 				<GridButton Anchor="C,T" Offset="0,0" Size="210,32" Style="SmallButton" ID="HotkeysButton" ToolTip="TXT_KEY_SKIRM_HOTKEYS_OPEN_TT" >
 					<Label Anchor="C,C" Offset="0,0" String="TXT_KEY_SKIRM_HOTKEYS_OPEN" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
 				</GridButton>
+				<!-- Reload from Autosave (UI/InGame/SkirmReload): the host of a network game only, shown by UpdateOptionsPanel -->
+				<GridButton Anchor="C,T" Offset="0,4" Size="210,32" Style="SmallButton" ID="ReloadButton" ToolTip="TXT_KEY_SKIRM_RELOAD_BUTTON_TT" Hidden="1" >
+					<Label Anchor="C,C" Offset="0,0" String="TXT_KEY_SKIRM_RELOAD_BUTTON" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+				</GridButton>
+				<!-- Save and Reload (UI/InGame/SkirmReload): the same, with a save of the game as it is; shown with ReloadButton -->
+				<GridButton Anchor="C,T" Offset="0,4" Size="210,32" Style="SmallButton" ID="SaveReloadButton" ToolTip="TXT_KEY_SKIRM_SAVE_RELOAD_BUTTON_TT" Hidden="1" >
+					<Label Anchor="C,C" Offset="0,0" String="TXT_KEY_SKIRM_SAVE_RELOAD_BUTTON" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+				</GridButton>
 				<Box Anchor="C,T" Offset="0,5" Size="175,1" Color="Beige,120" />
 				<Stack Anchor="C,T" Offset="0,0" Padding="0" StackGrowth="Bottom" ID="StrategicStack" >
 					<Label Anchor="L,T" ColorSet="Beige_Black" Font="TwCenMT18" Offset="0,5" FontStyle="Shadow" ID="OverlayName" String="TXT_KEY_STRAT_OVERLAY"/>
@@ -53,6 +61,8 @@
 				<CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="1" ID="ShowSettlePlanPanel" String="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_OPTION" ToolTip="TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_OPTION_TT" />
 				<!-- High Contrast Civ Colors: this player's view only (UI/InGame/SkirmCivColors, CvGame::SetHighContrastCivColors). Off unless ticked. -->
 				<CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="HighContrastCivColors" String="TXT_KEY_SKIRM_HIGH_CONTRAST_OPTION" ToolTip="TXT_KEY_SKIRM_HIGH_CONTRAST_OPTION_TT" />
+				<!-- Movement Outlines: unit flag rims (UI/InGame/UnitFlagManager, from Snowve); hidden when EUI has its own option. -->
+				<CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="ShowUnitFlagRims" String="TXT_KEY_SKIRM_UNIT_FLAG_RIMS_OPTION" ToolTip="TXT_KEY_SKIRM_UNIT_FLAG_RIMS_OPTION_TT" />
 				<Box Anchor="C,T" Size="210,1" Color="0,0,0,0" />
 			</Stack>
 		</Grid>

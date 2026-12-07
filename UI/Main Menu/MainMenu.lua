@@ -5,6 +5,7 @@ include( "MPGameDefaults" );
 include( "InstanceManager" );
 include( "SkirmPatchNotes" );
 include( "SkirmMapSync" );
+include( "SkirmReloadUtils" );	-- Reload from Autosave / Save and Reload carrying on here (SkirmReload_Continue)
 
 -------------------------------------------------
 -- Script Body
@@ -340,11 +341,63 @@ end
 Controls.ExpansionRulesSwitch:RegisterCallback(Mouse.eLClick, OnExpansionRulesSwitch);
 
 -------------------------------------------------------------------------------
+-- Reload from Autosave and Save and Reload (UI/Core/SkirmReloadUtils.lua, UI/InGame/SkirmReload.lua, from Snowve).
+-- Back at the main menu after a reload, this machine carries on: the host hosts a lobby with the previous turn's
+-- AutoSave_Post_ save, or Save and Reload's save, as LoadMenu.lua's multiplayer path does, which brings up the staging
+-- room; everyone else gets a popup to join the host's lobby. Hosting a save reads its pregame back (the game's name and
+-- private flag included), so the lobby is as public or private as the game was. Does nothing unless a reload is
+-- pending on this machine.
+-------------------------------------------------------------------------------
+local function SkirmReload_Continue()
+	local tPending = SkirmReload_GetPending();
+	if tPending == nil then
+		return;
+	end
+	SkirmReload_Log( "main menu, role " .. tostring( tPending.Role ) .. ", token " .. tostring( tPending.Token ) .. ", internet " .. tostring( tPending.Internet ) );
+	SkirmReload_ClearPending();
+
+	if tPending.Role ~= SKIRM_RELOAD_ROLE_HOST then
+		Events.FrontEndPopup.CallImmediate( Locale.ConvertTextKey( "TXT_KEY_SKIRM_RELOAD_JOIN" ) );
+		return;
+	end
+
+	SkirmReload_ApplyLobbyMode( tPending );
+	local sFile, tHeader = SkirmReload_FindPendingSave( tPending );
+	if tHeader == nil then
+		Events.FrontEndPopup.CallImmediate( Locale.ConvertTextKey( tPending.Mode == SKIRM_RELOAD_MODE_SAVE and "TXT_KEY_SKIRM_SAVE_RELOAD_NO_SAVE" or "TXT_KEY_SKIRM_RELOAD_NO_SAVE" ) );
+		return;
+	end
+	if tPending.Internet then
+		Matchmaking.InitInternetLobby();
+	else
+		Matchmaking.InitLanLobby();
+	end
+	PreGame.SetLoadFileName( sFile );
+	PreGame.SetWorldSize( GameInfo.Worlds[ tHeader.WorldSize ].ID );
+	local sName = SkirmReload_LobbyName( tPending.Token );
+	local iSlots = PreGame.ReadActiveSlotCountFromSaveGame();
+	SkirmReload_Log( "hosting with " .. SkirmReload_FileName( sFile ) .. ", " .. tostring( iSlots ) .. " slots" );
+	if tPending.Internet then
+		Matchmaking.HostInternetGame( sName, iSlots );
+	else
+		Matchmaking.HostLANGame( sName, iSlots );
+	end
+end
+
+-------------------------------------------------------------------------------
 function OnSystemUpdateUI( type, tag  )
     if( type == SystemUpdateUIType.RestoreUI) then
 		if (tag == "MainMenu") then
 			-- Look for any cached invite
 			UI:CheckForCommandLineInvitation();    		
+
+			-- Carry on with a reload; an error here must not stop the main menu
+			local bOk, sError = pcall( SkirmReload_Continue );
+			if not bOk then
+				print( "Skirm reload: " .. tostring( sError ) );
+				SkirmReload_ClearPending();
+				Events.FrontEndPopup.CallImmediate( Locale.ConvertTextKey( "TXT_KEY_SKIRM_RELOAD_FAILED" ) );
+			end
 			
 			if (Network.IsDedicatedServer()) then
 					ResetMultiplayerOptions(); 

@@ -86,12 +86,13 @@ local FILL_STYLE = "SkirmSettlePlanFill";
 local OUTLINE_COLOR = Vector4( 231 / 255, 213 / 255, 0, 1 );	-- gold (COLOR_YIELD_GOLD)
 local FILL_COLOR = Vector4( 1, 1, 1, 1 );
 local MAX_OWN_ARROWS = 4;
-local MAX_ARROW_TILES = 6;		-- longest arrow, in tiles from start to end (Map.PlotDistance)
+local MAX_ARROW_TILES = 10;		-- longest arrow, in tiles from start to end (Map.PlotDistance)
 local ARROW_DOTS_PER_HEX = 5;		-- dot spacing along the shaft: 1/5 of the distance between two hex centers
 local ARROW_HEAD_LENGTH = 0.8;		-- in hex steps
 local ARROW_HEAD_HALF_WIDTH = 0.42;	-- in hex steps
 local ARROW_HEAD_DENSITY = 0.8;		-- head dot spacing as a fraction of the shaft's, so the head reads as solid
-local ARROW_PREVIEW_ALPHA = 0.6;
+local ARROW_ALPHA = 0.7;			-- drawn arrows: the map shows through them
+local ARROW_PREVIEW_ALPHA = 0.45;	-- the preview while G is held, fainter than a drawn arrow
 
 local tMarks = {};		-- [ "x,y" ] = { X, Y, Setter, Target, Instance, Visible, ActiveUntil }; ActiveUntil (os.clock) is
 				-- set only by your own presses, see the top of the file
@@ -392,7 +393,7 @@ local function ShowArrow( iX1, iY1, iX2, iY2, iSetter )
 	end
 	local tGraphic = nil;
 	if not tHiddenSetters[ iSetter ] then
-		tGraphic = BuildGraphic( iX1, iY1, iX2, iY2, iSetter, 1 );
+		tGraphic = BuildGraphic( iX1, iY1, iX2, iY2, iSetter, ARROW_ALPHA );
 	end
 	tArrows[ sKey ] = { X1 = iX1, Y1 = iY1, X2 = iX2, Y2 = iY2, Setter = iSetter, Graphic = tGraphic };
 	RefreshPanel();
@@ -464,7 +465,7 @@ local function SetSetterHidden( iSetter, bHidden )
 				ReleaseGraphic( tArrow.Graphic );
 				tArrow.Graphic = nil;
 			elseif tArrow.Graphic == nil then
-				tArrow.Graphic = BuildGraphic( tArrow.X1, tArrow.Y1, tArrow.X2, tArrow.Y2, iSetter, 1 );
+				tArrow.Graphic = BuildGraphic( tArrow.X1, tArrow.Y1, tArrow.X2, tArrow.Y2, iSetter, ARROW_ALPHA );
 			end
 		end
 	end

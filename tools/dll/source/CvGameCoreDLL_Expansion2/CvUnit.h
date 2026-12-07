@@ -1320,6 +1320,11 @@ public:
 	int GetMight() const;
 	int GetMightNoHP() const;
 #endif
+#ifdef SKIRM_FIGHTING_ABILITY
+	int GetFightingValue() const;
+#endif
+	// Production this unit's type costs its owner now, for the replay graphs of Production in units killed and lost
+	int GetGraphProductionCost() const;
 
 	bool AreUnitsOfSameType(const CvUnit& pUnit2, const bool bPretendEmbarked = false) const;
 	bool CanSwapWithUnitHere(CvPlot& pPlot) const;

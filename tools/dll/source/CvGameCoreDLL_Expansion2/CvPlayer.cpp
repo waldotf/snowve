@@ -95,8 +95,18 @@
 //	 * SKIRM_POLICY_FOOD_WHILE_CONSTRUCTING_SHRINE_TEMPLE Policies.FoodWhileConstructingShrineOrTemple (player aggregate m_iFoodWhileConstructingShrineOrTemple).
 // Version 31
 //	 * SKIRM_TRAIT_MOURNING Kim Dynasty mourning turns left (m_iMourningTurns).
+// Version 32
+//	 * Replay graphs: Production of units killed and lost (m_iKilledUnitsProduction, m_iLostUnitsProduction).
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 31;
+const int g_CurrentCvPlayerVersion = 32;
+
+#ifdef SKIRM_FIGHTING_ABILITY
+// Fighting Ability replay graph (CvPlayer::GetFightingAbility): a running score in points, 1 point = 1 Production of
+// unit cost. Internally every amount is in CvUnit::GetFightingValue units (FIGHTING_VALUE_PER_POINT per point).
+static const int FIGHTING_VALUE_PER_POINT = 50;		// CvUnit::GetFightingValue is 50 per point of Production cost
+static const int FIGHTING_DAMAGE_DIVISOR = 200;		// city damage: an average unit * HP / 200, as units' damage (CvUnit::setDamage)
+static const int FIGHTING_SPOILS_POINTS_PER_SCIENCE = 1;	// Spoils of War: 1 point per Science the tech costs
+#endif
 
 //Simply empty check utility.
 bool isEmpty(const char* szString)
@@ -217,12 +227,14 @@ CvPlayer::CvPlayer() :
 	, m_bBlockEndTurnUnend(false)
 #endif
 	, m_iUnitsDamageHealed(0)
+	, m_iKilledUnitsProduction(0)
+	, m_iLostUnitsProduction(0)
 #ifdef SKIRM_FIGHTING_ABILITY
-	, m_iFAKilledMight(0)
-	, m_iFALostMight(0)
-	, m_iFADamageDealtPct(0)
-	, m_iFADamageTakenPct(0)
-	, m_iFAHealingPct(0)
+	, m_iFightingKillValue(0)
+	, m_iFightingLossValue(0)
+	, m_iFightingDamageDealt(0)
+	, m_iFightingDamageTaken(0)
+	, m_iFightingHealed(0)
 #endif
 	, m_iGoldSpentBuys(0)
 	, m_iGoldSpentUpgrades(0)
@@ -1059,12 +1071,14 @@ void CvPlayer::uninit()
 	m_bBlockEndTurnUnend = false;
 #endif
 	m_iUnitsDamageHealed = 0;
+	m_iKilledUnitsProduction = 0;
+	m_iLostUnitsProduction = 0;
 #ifdef SKIRM_FIGHTING_ABILITY
-	m_iFAKilledMight = 0;
-	m_iFALostMight = 0;
-	m_iFADamageDealtPct = 0;
-	m_iFADamageTakenPct = 0;
-	m_iFAHealingPct = 0;
+	m_iFightingKillValue = 0;
+	m_iFightingLossValue = 0;
+	m_iFightingDamageDealt = 0;
+	m_iFightingDamageTaken = 0;
+	m_iFightingHealed = 0;
 #endif
 	m_iGoldSpentBuys = 0;
 	m_iGoldSpentUpgrades = 0;
@@ -2358,6 +2372,24 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 			pNotifications->Add(NOTIFICATION_CITY_LOST, locString.toUTF8(), locSummary.toUTF8(), pOldCity->getX(), pOldCity->getY(), -1);
 		}
 
+#ifdef SKIRM_FIGHTING_ABILITY
+		// Fighting Ability: population times an average unit; the conqueror only scores the first time its team takes
+		// the city, the old owner always loses it (RecordFightingCityCapture)
+		{
+			bool bFightingTeamOwnedBefore = false;
+			for (int iFightingLoop = 0; iFightingLoop < MAX_PLAYERS; iFightingLoop++)
+			{
+				if (GET_PLAYER((PlayerTypes)iFightingLoop).getTeam() == getTeam() && pOldCity->isEverOwned((PlayerTypes)iFightingLoop))
+				{
+					bFightingTeamOwnedBefore = true;
+					break;
+				}
+			}
+			const long long iFightingCityValue = (long long)std::max(1, pOldCity->getPopulation()) * GetFightingUnitValue(pOldCity->getOwner());
+			RecordFightingCityCapture(pOldCity, iFightingCityValue, !bFightingTeamOwnedBefore);
+		}
+#endif
+
 		if(!isBarbarian() && !pOldCity->isBarbarian())
 		{
 			int iDefaultCityValue = /*150*/ GC.getWAR_DAMAGE_LEVEL_CITY_WEIGHT();
@@ -2521,7 +2553,16 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 		}
 		if (!bTeamHasCaptured && !GET_PLAYER(pOldCity->getOriginalOwner()).isMinorCiv())
 		{
+#ifdef SKIRM_FIGHTING_ABILITY
+			const TechTypes eSpoilsTech = DoTechFromCityConquer(pOldCity);
+			if (eSpoilsTech != NO_TECH)
+			{
+				// Fighting Ability: the Science the tech would have cost this team, for the conqueror and against the old owner
+				RecordFightingCityCapture(pOldCity, (long long)FIGHTING_SPOILS_POINTS_PER_SCIENCE * FIGHTING_VALUE_PER_POINT * GET_TEAM(getTeam()).GetTeamTechs()->GetResearchCost(eSpoilsTech), true);
+			}
+#else
 			DoTechFromCityConquer(pOldCity);
+#endif
 		}
 	//}
 #endif
@@ -10765,6 +10806,30 @@ void CvPlayer::ChangeNumLostUnits(int iChange)
 {
 	m_iNumLostUnits = (m_iNumLostUnits + iChange);
 }
+
+//	--------------------------------------------------------------------------------
+// Replay graphs: Production of the units this player killed and lost, counted wherever NumKilledUnits and
+// NumLostUnits are, each unit at CvUnit::GetGraphProductionCost (its current type, so an upgraded unit counts at the
+// upgraded cost).
+int CvPlayer::GetKilledUnitsProduction() const
+{
+	return m_iKilledUnitsProduction;
+}
+
+void CvPlayer::ChangeKilledUnitsProduction(int iChange)
+{
+	m_iKilledUnitsProduction += iChange;
+}
+
+int CvPlayer::GetLostUnitsProduction() const
+{
+	return m_iLostUnitsProduction;
+}
+
+void CvPlayer::ChangeLostUnitsProduction(int iChange)
+{
+	m_iLostUnitsProduction += iChange;
+}
 int CvPlayer::GetProductionGoldFromWonders() const
 {
 	return m_iProductionGoldFromWonders;
@@ -10801,69 +10866,109 @@ void CvPlayer::ChangeUnitsDamageHealed(int iChange)
 }
 
 #ifdef SKIRM_FIGHTING_ABILITY
-namespace
+// Fighting Ability (replay graph): a running score in points from 0, with no limit; 1 point = 1 Production of unit
+// cost. Every amount is weighted by what is at stake, in CvUnit::GetFightingValue units (50 per point):
+//   + Science of a tech taken by Spoils of War (1 point per Science), - the same for the city's old owner
+//   + a city taken for the first time by your team: population * an average unit (GetFightingUnitValue);
+//     the old owner loses that on every conquest, first or not
+//   + a unit killed: its value; - the same for its owner
+//   + HP taken off an enemy unit: value * HP / 200 (a whole 100 HP is half a kill); - the same for its owner.
+//     HP off a city: an average unit * HP / 200, the same way
+//   + HP healed: value * HP / 400
+// Barbarians count on neither side. GetFightingAbility sums it all and shows points (/ 50).
+void CvPlayer::ChangeFightingKillValue(int iChange)
 {
-	int CalcFABilateral(int iPositive, int iNegative)
-	{
-		const int iSum = iPositive + iNegative;
-		if (iSum <= 0)
-		{
-			return 0;
-		}
-		return ((iPositive - iNegative) * 100) / iSum;
-	}
+	m_iFightingKillValue += iChange;
 }
 
-void CvPlayer::ChangeFAKilledMight(int iChange)
+void CvPlayer::ChangeFightingLossValue(int iChange)
 {
-	m_iFAKilledMight += iChange;
+	m_iFightingLossValue += iChange;
 }
 
-void CvPlayer::ChangeFALostMight(int iChange)
+void CvPlayer::ChangeFightingDamageDealt(int iChange)
 {
-	m_iFALostMight += iChange;
+	m_iFightingDamageDealt += iChange;
 }
 
-void CvPlayer::ChangeFADamageDealtPct(int iChange)
+void CvPlayer::ChangeFightingDamageTaken(int iChange)
 {
-	m_iFADamageDealtPct += iChange;
+	m_iFightingDamageTaken += iChange;
 }
 
-void CvPlayer::ChangeFADamageTakenPct(int iChange)
+void CvPlayer::ChangeFightingHealed(int iChange)
 {
-	m_iFADamageTakenPct += iChange;
+	m_iFightingHealed += iChange;
 }
 
-void CvPlayer::ChangeFAHealingPct(int iChange)
-{
-	m_iFAHealingPct += iChange;
-}
-
+/// eAttacker's unit did iDamage to pCity, which this player owns
 void CvPlayer::RecordFightingAbilityCityDamage(const CvCity* pCity, int iDamage, PlayerTypes eAttacker)
 {
-	if (pCity == NULL || iDamage <= 0 || eAttacker == NO_PLAYER || eAttacker == BARBARIAN_PLAYER)
+	if (pCity == NULL || iDamage <= 0 || isBarbarian() || eAttacker == NO_PLAYER || eAttacker == BARBARIAN_PLAYER || !GET_PLAYER(eAttacker).isAlive())
 	{
 		return;
 	}
 
-	CvPlayer& kAttacker = GET_PLAYER(eAttacker);
-	if (!kAttacker.isAlive())
-	{
-		return;
-	}
-
-	const int iMight = pCity->GetMightNoHP();
-	const int iPct = (iDamage * 10000) / max(iMight, 1);
-	kAttacker.ChangeFADamageDealtPct(iPct);
-	ChangeFADamageTakenPct(iPct);
+	const int iWeighted = (int)std::min((long long)iDamage * GetFightingUnitValue(eAttacker) / FIGHTING_DAMAGE_DIVISOR, (long long)100000000);
+	GET_PLAYER(eAttacker).ChangeFightingDamageDealt(iWeighted);
+	ChangeFightingDamageTaken(iWeighted);
 }
 
+/// What one unit is worth for a city (its capture, per population, and damage to it): the average
+/// CvUnit::GetFightingValue of the combat units this player and eOther own right now (both armies). In acquireCity
+/// the conqueror always has at least the unit that took the city.
+int CvPlayer::GetFightingUnitValue(PlayerTypes eOther) const
+{
+	long long iTotal = 0;
+	int iCount = 0;
+	for (int iSide = 0; iSide < 2; iSide++)
+	{
+		const PlayerTypes ePlayer = (iSide == 0) ? GetID() : eOther;
+		if (ePlayer == NO_PLAYER || (iSide == 1 && ePlayer == GetID()))
+		{
+			continue;
+		}
+		const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		int iLoop;
+		for (const CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+		{
+			const int iValue = pLoopUnit->IsCombatUnit() ? pLoopUnit->GetFightingValue() : 0;
+			if (iValue > 0)
+			{
+				iTotal += iValue;
+				iCount++;
+			}
+		}
+	}
+	return (iCount > 0) ? (int)(iTotal / iCount) : 0;
+}
+
+/// This player conquered pCity (called from acquireCity before the city changes hands): its old owner loses iValue
+/// (GetFightingValue units) and, if bConquerorScores, this player gains it. acquireCity calls it for the city
+/// (population * GetFightingUnitValue, scored only when this team never owned the city) and for a Spoils of War tech
+/// (its Science cost; always scored). Only conquest; gifts, trades and revolts do not count, and barbarians count on
+/// neither side.
+void CvPlayer::RecordFightingCityCapture(const CvCity* pCity, long long iValue, bool bConquerorScores)
+{
+	if (pCity == NULL || iValue <= 0 || isBarbarian() || pCity->isBarbarian() || pCity->getOwner() == GetID())
+	{
+		return;
+	}
+
+	const int iClamped = (int)std::min(iValue, (long long)100000000);	// a sanity cap; real values are well under it
+	if (bConquerorScores)
+	{
+		ChangeFightingKillValue(iClamped);
+	}
+	GET_PLAYER(pCity->getOwner()).ChangeFightingLossValue(iClamped);
+}
+
+/// kills - losses + damage dealt - damage taken + healing, summed in 64 bits, in points (/ 50)
 int CvPlayer::GetFightingAbility() const
 {
-	const int iF1 = CalcFABilateral(m_iFAKilledMight, m_iFALostMight);
-	const int iF2 = CalcFABilateral(m_iFADamageDealtPct, m_iFADamageTakenPct);
-	const int iF3 = CalcFABilateral(m_iFAHealingPct, m_iFADamageTakenPct);
-	return (50 * iF1 + 30 * iF2 + 20 * iF3) / 100;
+	const long long iTotal = (long long)m_iFightingKillValue - m_iFightingLossValue
+		+ m_iFightingDamageDealt - m_iFightingDamageTaken + m_iFightingHealed;
+	return (int)(iTotal / FIGHTING_VALUE_PER_POINT);
 }
 #endif
 
@@ -12992,8 +13097,8 @@ void CvPlayer::DoGreatWorkFromCityConquer(CvCity* pConqueredCity)
 #endif
 
 //	--------------------------------------------------------------------------------
-/// Each a technology from conquering a city
-void CvPlayer::DoTechFromCityConquer(CvCity* pConqueredCity)
+/// Each a technology from conquering a city; returns the tech given, or NO_TECH
+TechTypes CvPlayer::DoTechFromCityConquer(CvCity* pConqueredCity)
 {
 	PlayerTypes eOpponent = pConqueredCity->getOwner();
 	FStaticVector<TechTypes, 128, true, c_eCiv5GameplayDLL> vePossibleTechs;
@@ -13042,8 +13147,10 @@ void CvPlayer::DoTechFromCityConquer(CvCity* pConqueredCity)
 		{
 			GET_TEAM(getTeam()).setHasTech(eFreeTech, true, GetID(), true, true);
 			GET_TEAM(getTeam()).GetTeamTechs()->SetNoTradeTech(eFreeTech, true);
+			return eFreeTech;
 		}
 	}
+	return NO_TECH;
 }
 
 //	--------------------------------------------------------------------------------
@@ -27896,11 +28003,11 @@ void CvPlayer::Read(FDataStream& kStream)
 		kStream >> m_iNumTimesOpenedDemographics;
 		kStream >> m_iUnitsDamageHealed;
 #ifdef SKIRM_FIGHTING_ABILITY
-		kStream >> m_iFAKilledMight;
-		kStream >> m_iFALostMight;
-		kStream >> m_iFADamageDealtPct;
-		kStream >> m_iFADamageTakenPct;
-		kStream >> m_iFAHealingPct;
+		kStream >> m_iFightingKillValue;
+		kStream >> m_iFightingLossValue;
+		kStream >> m_iFightingDamageDealt;
+		kStream >> m_iFightingDamageTaken;
+		kStream >> m_iFightingHealed;
 #endif
 		kStream >> m_iGoldSpentBuys;
 		kStream >> m_iGoldSpentUpgrades;
@@ -28424,6 +28531,16 @@ void CvPlayer::Read(FDataStream& kStream)
 		m_iMourningTurns = 0;
 	}
 #endif
+	if (uiVersion >= 32)
+	{
+		kStream >> m_iKilledUnitsProduction;
+		kStream >> m_iLostUnitsProduction;
+	}
+	else
+	{
+		m_iKilledUnitsProduction = 0;
+		m_iLostUnitsProduction = 0;
+	}
 	kStream >> m_aiExtraYieldThreshold;
 	kStream >> m_aiSpecialistExtraYield;
 	kStream >> m_aiProximityToPlayer;
@@ -28733,11 +28850,11 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iNumTimesOpenedDemographics;
 	kStream << m_iUnitsDamageHealed;
 #ifdef SKIRM_FIGHTING_ABILITY
-	kStream << m_iFAKilledMight;
-	kStream << m_iFALostMight;
-	kStream << m_iFADamageDealtPct;
-	kStream << m_iFADamageTakenPct;
-	kStream << m_iFAHealingPct;
+	kStream << m_iFightingKillValue;
+	kStream << m_iFightingLossValue;
+	kStream << m_iFightingDamageDealt;
+	kStream << m_iFightingDamageTaken;
+	kStream << m_iFightingHealed;
 #endif
 	kStream << m_iGoldSpentBuys;
 	kStream << m_iGoldSpentUpgrades;
@@ -29072,6 +29189,8 @@ void CvPlayer::Write(FDataStream& kStream) const
 #ifdef SKIRM_TRAIT_MOURNING
 	kStream << m_iMourningTurns;
 #endif
+	kStream << m_iKilledUnitsProduction;
+	kStream << m_iLostUnitsProduction;
 	kStream << m_aiExtraYieldThreshold;
 	kStream << m_aiSpecialistExtraYield;
 	kStream << m_aiProximityToPlayer;
@@ -31581,6 +31700,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMTRAINEDUNITS"), iGameTurn, GetNumTrainedUnits());
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMLOSTUNITS"), iGameTurn, GetNumLostUnits());
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMKILLEDUNITS"), iGameTurn, GetNumKilledUnits());
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_KILLEDUNITSPRODUCTION"), iGameTurn, GetKilledUnitsProduction());
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_LOSTUNITSPRODUCTION"), iGameTurn, GetLostUnitsProduction());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMBUILTWONDERS"), iGameTurn, GetNumWonders());
 

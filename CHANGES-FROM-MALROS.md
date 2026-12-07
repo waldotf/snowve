@@ -121,8 +121,8 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 ## Lobby and interface
 
 - Lobby: default teams 1 and 2. A new lobby starts as a 3v3 on Defiance Skirmish v7 (Small, Frontline Distance 5, not mirrored), Quick, Classical era, without City-States and barbarians, with turn timer. The Civilopedia lists the civs of each drafter tier (Civilization Tiers). Click a player's civ icon or portrait, or right-click a civ in the civ list, to open it in the Civilopedia.
-- Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Players pick any civ; with the host option Draft Picks Only each player picks one of their civs or mirrors their opponent's. When one team gets a civ with a very strong unique unit in an era, the other team usually gets a civ of the same tier that is strong in that era too.
-- In game: G marks a tile for your team or passes it to a teammate. Hold G and drag to draw an arrow.
+- Drafter: every civ equally likely, no civ shown twice, 2 or 3 civs per player. Players pick any civ; with the host option Draft Picks Only each player picks one of their civs or mirrors their opponent's. When one team gets a civ with a very strong unique unit in an era, the other team usually gets a civ of the same tier that is strong in that era too. A click on a drafted civ opens it in the Civilopedia.
+- In game: G marks a tile for your team or passes it to a teammate. Hold G and drag to draw an arrow, up to 10 tiles long.
 - Turn timer: the host clicks the speed in the middle of the turn timer to make it run faster (1x to 16x). Every turn starts at 1x.
 - Hotkeys: every action can be given another key (Hotkey Manager button in the map options), saved on your computer.
 - Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors, only on your screen.
@@ -138,3 +138,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - Main menu: patch notes, own backgrounds and music, own version name.
 - Installer: `Malros-Mod-Installer.zip`. The Defiance Map Pack comes with the mod, without Citrus and forests on desert.
 - Map Defiance Lanes: every player shares a lane with one opponent. Mountain walls separate the lanes and are open only at the back edges of the map.
+- Movement Outlines (map options): the flag outline of your military units shows what they can still do this turn: green unmoved, red moved, purple attacked, grey out of moves.
+- Reload from Autosave and Save and Reload: the host takes everyone back to the main menu and hosts a lobby with the previous turn's autosave, or a save of the game as it is (map options panel). The save screen has both for any player, who leaves alone.
+- Team Graphs: Victory Progress opens on a tab with the replay graphs of you and your teammates up to this turn. A Team Totals checkbox (there and in the end game screen) draws one line per team, the sum of its players' values.
+- Replay graphs: Combat and Units entries, each with a second pulldown for the graph inside. Combat also shows the Production of the units you killed and lost. Fighting Ability is a running score in points of unit Production cost: kills, damage dealt and healing count for you, losses and damage taken against you; conquering a city scores its Population times an average unit (the first time your team takes it), a Spoils of War tech its Science cost.

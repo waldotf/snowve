@@ -81,6 +81,8 @@
 		<LuaContext FileName="Assets/UI/InGame/Menus/GameMenu" ID="GameMenu" Hidden="True"/>
 		<LuaContext FileName="Assets/UI/InGame/PlayerChange" ID="PlayerChange" Hidden="True"/>
 		<LuaContext FileName="Assets/UI/FrontEnd/ContentSwitch" ID="ContentSwitch" Hidden="1" />
+		<!-- Reload from Autosave / Save and Reload (map options panel, save screen): the confirmation and everyone's leaving screen, over every panel -->
+		<LuaContext FileName="SkirmReload" ID="SkirmReload" Hidden="1"/>
 		<Container ID="ScreenEdgeScrolling" Size="F,F">
 			<Button Anchor="C,T" Size="F,2" ID="ScrollTop"/>
 			<Button Anchor="C,B" Size="F,2" ID="ScrollBottom"/>
