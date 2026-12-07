@@ -30,6 +30,7 @@
 - Fixed a crash when the game sent a notification to a player that cannot receive any (crash report from a B4.5 game).
 - Rashidun's Mosques without the belief and the Estate's Happiness from worked Horses, Sheep and Cattle now come from the game data, as intended; until now they only worked through workarounds. No change in game.
 - Hotkey manager: no longer writes hundreds of error lines to Lua.log at every game start.
+- Replays: a player losing or recovering their original Capital now shows up as an event (the message was empty and missing).
 
 ### Technical notes
 
