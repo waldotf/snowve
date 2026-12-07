@@ -20,6 +20,7 @@
 
 ### Civilizations
 
+- Olmec: no longer drafted; listed as "zzOlmec" at the end of the civ list like the other unused civs. It can still be picked freely.
 - The Christian Empire – Communion: the texts name Catholicism instead of Christianity and show the religion icons the bonuses depend on.
 
 ### Interface

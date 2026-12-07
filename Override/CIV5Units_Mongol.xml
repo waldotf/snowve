@@ -144411,7 +144411,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Olmec Civilization</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_OLMEC_SHORT_DESC">
-			<Text>Olmec</Text>
+			<Text>zzOlmec</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV_OLMEC_ADJECTIVE">
 			<Text>Olmec</Text>

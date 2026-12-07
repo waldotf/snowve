@@ -85,7 +85,7 @@ M.B = {
 	"Songhai",
 	"Triumvirate",
 	"Paraguay",
-	"Olmec",
+	--"Olmec",
 	"Oregon",
 	"Wallachia",
 	"Assassin's Creed",

@@ -17,7 +17,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Sim City** (Rowboat, A): +100% Food and Production while at peace, +1 Science per building. City Founder (Settler), Rocket Scientists (Apollo Program, half cost).
 - **Tikal** (Chak Tok Ich'aak I, A): Jungle tiles +2 Production. K'uh Nah (Shrine), Ajaw (ranged Great General, Range 3).
 - **Assassin's Creed** (Ezio Auditore, B): every 5 turns, vision on a random enemy city while at war. Assassin (Scout), Stonemason's Temple (Temple).
-- **Olmec** (Lo-Pok, B): Dinosaur units with their own promotions. Raptor Scout, Triceratops Pikeman, Rex Rider, Obsidian Altar (Shrine; Dinosaur units from its city get Pack Hunter and need 25% less experience for promotions).
+- **Olmec** (Lo-Pok, not drafted): Dinosaur units with their own promotions. Raptor Scout, Triceratops Pikeman, Rex Rider, Obsidian Altar (Shrine; Dinosaur units from its city get Pack Hunter and need 25% less experience for promotions).
 - **Oregon** (John McLoughlin, B): Settlers +1 Movement, roads cost half maintenance. The Wagon Train (Caravan) gives +2 Food on internal land Food and Production routes to cities with 5 or fewer Population. +25% Production towards the Wagon Train. Frontier Post (improvement).
 - **Paraguay** (Francisco Solano López, B): enemy land units spend 1 extra Movement per tile in your territory. Mbareté (Lancer), Red de Estancias (Stable).
 - **Qin** (Qin Shi Huang, B): Culture when your units are killed. Cast Iron Forge (Forge), Nu Bing (Composite Bowman).
