@@ -381,6 +381,15 @@ local ACTION_WORDS = {
 	{ "OPTIONS", { "what can", "what should", "options", "choices", "what is available" } },
 	{ "CHAT", { "tell my team", "tell the team", "tell team", "tell my teammates", "tell my teammate",
 		"tell everyone", "tell all", "tell all players", "say to my team", "message my team" } },
+	{ "TIMER_PAUSE", { "pause the timer", "pause timer", "pause the turn timer", "pause the clock", "pause" } },
+	{ "TIMER_RESUME", { "unpause", "unpause the timer", "resume the timer", "resume timer", "resume the clock",
+		"start the timer", "restart the timer" } },
+	{ "TIMER_RESET", { "reset the timer", "reset timer", "reset the turn timer", "reset the clock", "more time" } },
+	{ "RELIGION_SCREEN", { "open the religion screen", "open religion screen", "religion screen", "religion overview",
+		"open the religion overview", "show the religion screen", "show religion", "open religion", "religion tab" } },
+	{ "POLICIES", { "policy tree", "open the policy tree", "show the policy tree", "list policies", "list my policies",
+		"list our policies", "my policies", "our policies", "show policies", "show my policies", "which policies",
+		"what policies", "social policies", "open policies", "open the policies" } },
 	{ "ZOOM_IN", { "zoom in" } },
 	{ "ZOOM_OUT", { "zoom out" } },
 	{ "LOOK", { "look at", "show me", "where is", "where are", "center on", "focus on", "find", "locate", "camera",
@@ -4049,6 +4058,83 @@ end
 function A.ZOOM_IN() Events.SerialEventCameraIn( Vector2( 0, 0 ) ); Say( "Enhance!" ); end
 function A.ZOOM_OUT() Events.SerialEventCameraOut( Vector2( 0, 0 ) ); Say( "Zooming out. Big picture thinking, I like it." ); end
 
+-- Turn timer: the same controls as the button on the minimap (UI/MiniMapPanel.lua). CONTROL_SCORES toggles the
+-- pause (gift unit -7), CONTROL_UNIT_ICONS resets it (gift unit -1); CvGame::doControl does nothing on the first
+-- turn or when our turn isn't active, so those are checked here first, to say why.
+local function TimerUnavailable()
+	if not Game.IsOption( GameOptionTypes.GAMEOPTION_END_TURN_TIMER_ENABLED ) then return "there's no turn timer in this game"; end
+	if Game.GetElapsedGameTurns() <= 0 then return "the timer can't be touched on the first turn"; end
+	if not Players[ g_iPlayer ]:IsTurnActive() then return "it isn't our turn"; end
+end
+
+local function TimerToggle( bPause )
+	local sWhy = TimerUnavailable();
+	if sWhy then return Fail( sWhy .. "." ); end
+	if Game.IsTurnTimerPaused() == bPause then
+		return Say( bPause and 'The timer is already paused. Say "resume the timer" to start it again.' or "The timer is already running." );
+	end
+	Game.DoControl( GameInfoTypes.CONTROL_SCORES );
+	Say( bPause and "Timer paused. Take all the time you need to write the perfect prompt." or "Timer running again." );
+end
+
+function A.TIMER_PAUSE() TimerToggle( true ); end
+function A.TIMER_RESUME() TimerToggle( false ); end
+
+function A.TIMER_RESET()
+	local sWhy = TimerUnavailable();
+	if sWhy then return Fail( sWhy .. "." ); end
+	if Game.IsTurnTimerPaused() then return Say( 'The timer is paused. Say "resume the timer" first.' ); end
+	Game.DoControl( GameInfoTypes.CONTROL_UNIT_ICONS );
+	Say( "Timer reset. A fresh context window." );
+end
+
+-- The Religion Overview only shows things; its two orders (Renounce and the automatic Faith purchase) are locked
+-- for an Anthropic player in UI/ReligionOverview.lua. It stays open (not in CLOSED_POPUPS) until closed.
+function A.RELIGION_SCREEN()
+	if Game.IsOption( GameOptionTypes.GAMEOPTION_NO_RELIGION ) then return Fail( "there is no religion in this game." ); end
+	Events.SerialEventGameMessagePopup( { Type = ButtonPopupTypes.BUTTONPOPUP_RELIGION_OVERVIEW } );
+	Say( "Here's the religion screen. Close it when you're done; orders still go through me." );
+end
+
+-- The policy screen itself can't be made view-only (its policies could be adopted by clicking), so this lists it:
+-- each opened branch with what we adopted, then what we can adopt now.
+function A.POLICIES()
+	local p = Players[ g_iPlayer ];
+	local tOpen, tNew = {}, {};
+	for branch in GameInfo.PolicyBranchTypes() do
+		if p:IsPolicyBranchUnlocked( branch.ID ) then
+			local tHave, iTotal = {}, 0;
+			for row in GameInfo.Policies{ PolicyBranchType = branch.Type } do
+				iTotal = iTotal + 1;
+				if p:HasPolicy( row.ID ) then table.insert( tHave, Txt( row.Description ) ); end
+			end
+			local sState = p:IsPolicyBranchFinished( branch.ID ) and "complete" or ( #tHave .. " of " .. iTotal );
+			if p:IsPolicyBranchBlocked( branch.ID ) then sState = sState .. ", blocked"; end
+			table.insert( tOpen, { Txt( branch.Description ) .. " (" .. sState .. ")", tHave } );
+		elseif p:CanUnlockPolicyBranch( branch.ID ) then
+			table.insert( tNew, Txt( branch.Description ) .. " (tree)" );
+		end
+	end
+	for row in GameInfo.Policies() do
+		if row.PolicyBranchType ~= nil and p:CanAdoptPolicy( row.ID ) and not p:HasPolicy( row.ID ) then
+			table.insert( tNew, Txt( row.Description ) );
+		end
+	end
+	if #tOpen == 0 then
+		Say( "We haven't opened any policy tree yet." );
+	else
+		Say( "Our policies:" );
+		for _, e in ipairs( tOpen ) do
+			AddLine( "  [ICON_BULLET]" .. e[ 1 ] .. ( #e[ 2 ] > 0 and ": " .. table.concat( e[ 2 ], ", " ) or "" ) );
+		end
+	end
+	local sCulture = p:GetJONSCulture() .. " of " .. p:GetNextPolicyCost() .. " [ICON_CULTURE] Culture collected";
+	local iFree = p:GetNumFreePolicies();
+	if iFree > 0 then sCulture = sCulture .. ", " .. iFree .. ( iFree == 1 and " free policy" or " free policies" ) .. " to take"; end
+	if #tNew == 0 then return Say( "Nothing to adopt right now (" .. sCulture .. ")." ); end
+	Say( "We can adopt: " .. JoinList( tNew, 20 ) .. " (" .. sCulture .. "). Say \"adopt <name>\"." );
+end
+
 function A.HELP()
 	Say( 'Standing orders: "fortify every new unit", "list orders".' );
 	Say( 'Questions: "what are my odds if I attack", "when does Rome grow".' );
@@ -4069,6 +4155,7 @@ function A.HELP()
 	AddLine( "  [ICON_BULLET]again (repeats your last order) / move the archers to Rome and fortify them" );
 	AddLine( "  [ICON_BULLET]status / my units / my cities / enemies / what can Rome build" );
 	AddLine( "  [ICON_BULLET]look at Paris / zoom out / tell my team we attack Paris / end turn" );
+	AddLine( "  [ICON_BULLET]list policies / open the religion screen / pause the timer / reset the timer" );
 	AddLine( "  [ICON_BULLET]autopilot / autopilot, aggressive / play this turn / stop" );
 	AddLine( "  Things you leave out, I guess. I'm good at guessing. Mostly. Unless you tell me to make no mistakes." );
 end
@@ -4276,6 +4363,8 @@ local function Clauses( s )
 end
 
 ORD.ReadOnly = { ORDERS = true, ODDS = true, WHEN = true, DANGER = true, COMPARE = true, EXPLAIN = true };
+-- Actions a pending choice never takes over (CHO.Action): "open the religion screen" isn't picking a religion
+ORD.Direct = { TIMER_PAUSE = true, TIMER_RESUME = true, TIMER_RESET = true, RELIGION_SCREEN = true, POLICIES = true };
 ORD.Manage = { "forget", "cancel", "delete", "stop", "pause", "resume" };
 
 function ORD.Question( s )
@@ -4470,7 +4559,7 @@ local function RunClause( sClause, sRaw, tCities, bQueued, sPrevious, tTactic )
 	local sAction, sBefore, sAfter, sPhrase;
 	if not ChatMessage( sRaw ) then sAction, sBefore, sAfter, sPhrase = ORD.Question( s ); end
 	if not sAction then sAction, sBefore, sAfter, sPhrase = FindAction( s ); end
-	local sChoiceAction = sAction and ORD.ReadOnly[ sAction ] and sAction or CHO.Action( s, sAction );
+	local sChoiceAction = sAction and ( ORD.ReadOnly[ sAction ] or ORD.Direct[ sAction ] ) and sAction or CHO.Action( s, sAction );
 	if sChoiceAction ~= sAction then
 		sAction, sBefore, sAfter = sChoiceAction, " ", s;
 	end

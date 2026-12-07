@@ -148,6 +148,14 @@ end
 	
 -------------------------------------------------
 -------------------------------------------------
+-- Snowve: an Anthropic player (Prompt Engineer) gives orders only through the Claude terminal
+function IsPromptOnlyPlayer()
+	local pPlayer = Players[Game.GetActivePlayer()];
+	return pPlayer ~= nil and GameInfoTypes.CIVILIZATION_ANTHROPIC ~= nil
+		and pPlayer:GetCivilizationType() == GameInfoTypes.CIVILIZATION_ANTHROPIC;
+end
+
+-------------------------------------------------
 function OnPopupMessage(popupInfo)
 	
 	local popupType = popupInfo.Type;
@@ -438,7 +446,10 @@ function RefreshYourReligion()
 	end);
 
 	-- Snowve: Renouncement, only with a religion of your own
-	Controls.RenounceReligionButton:SetHide(not Game.CanRenounceReligion(Game.GetActivePlayer()));
+	Controls.RenounceReligionButton:SetHide(not Game.CanRenounceReligion(Game.GetActivePlayer()) or IsPromptOnlyPlayer());
+	-- Snowve: Anthropic gives every order through the Claude terminal (UI/SkirmClaude.lua), which can open this
+	-- screen to look at; the automatic Faith purchase stays shown but can't be changed here.
+	automaticPurchasePullDown:SetDisabled(IsPromptOnlyPlayer());
 end
 
 g_Tabs["YourReligion"].RefreshContent = RefreshYourReligion;
