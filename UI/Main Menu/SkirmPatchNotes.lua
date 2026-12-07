@@ -20,7 +20,8 @@ g_PatchNotes = {
    "Drafter: click a drafted civ to open it in the Civilopedia. Closing the Civilopedia in the lobby no longer lags. Five new painted main menu backgrounds."
   } },
   { Header = "Fixes", Entries = {
-   "A crash when a notification went to a player who cannot receive one. Messages with missing names or numbers (pantheon, captured units, lost and regained Capitals), the Obsidian notification and the Public Opinion tooltip. Replays show losing and regaining the original Capital. The hotkey manager no longer floods Lua.log."
+   "A crash when a notification went to a player who cannot receive one. Messages with missing names or numbers (pantheon, captured units, lost and regained Capitals), the Obsidian notification and the Public Opinion tooltip. Replays show losing and regaining the original Capital. The hotkey manager no longer floods Lua.log.",
+   "[COLOR_YELLOW]Tokugawa Shogunate[ENDCOLOR] (in 8.5.3-B4.7): the Library, Market, Workshop and Amphitheater bonuses on internal Trade Routes and the Shukuba's +2 [ICON_FOOD] Food or [ICON_PRODUCTION] Production did nothing; they apply now."
   } }
  }
 };
