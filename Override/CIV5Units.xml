@@ -74615,6 +74615,7 @@
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
 	<!-- Christian Empire -->
 	<Row><CivilizationType>CIVILIZATION_CHRISTIAN</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
   <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row>
 </Civilization_FreeBuildingClasses>
 
@@ -75233,6 +75234,7 @@
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
 	<!-- Christian Empire -->
 	<Row><CivilizationType>CIVILIZATION_CHRISTIAN</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
   <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><TechType>TECH_AGRICULTURE</TechType></Row>
 </Civilization_FreeTechs>
 
@@ -76153,6 +76155,7 @@
 	<Row><CivilizationType>CIVILIZATION_BUGANDA</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
 	<!-- Christian Empire -->
 	<Row><CivilizationType>CIVILIZATION_CHRISTIAN</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
+	<Row><CivilizationType>CIVILIZATION_TOKUGAWA</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><UnitAIType>UNITAI_SETTLE</UnitAIType><Count>1</Count></Row>
   <Row><CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType><UnitClassType>UNITCLASS_SETTLER</UnitClassType><Count>1</Count><UnitAIType>UNITAI_SETTLE</UnitAIType></Row>
 </Civilization_FreeUnits>
 
