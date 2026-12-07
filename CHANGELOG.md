@@ -39,6 +39,7 @@
 - Messages with missing names or numbers: your own pantheon notification, "A unit was captured by …", "You have lost your Capital! … other players remain …", and "… regained their original Capital. You control the most …".
 - Obsidian: the notification when a city gets it showed raw text keys.
 - Public Opinion tooltip: no more raw text key at the end.
+- Maori and Bolivia: their civilization emblem shows again on unit flags, in the score list and other small icons (it was blank).
 
 ### Technical notes
 

@@ -789,6 +789,92 @@ KNOWN_ISSUES = [
 ]
 
 
+def collect_override_rows(ctx):
+    """table name -> [(path, row element, {column: text})] for every <Row> in Override/ gameplay files."""
+    rows = defaultdict(list)
+    for path, root in ctx.roots.items():
+        if root is None or ("%sOverride%s" % (os.sep, os.sep)) not in os.path.normpath(path):
+            continue
+        for table in root:
+            name = local_tag(table)
+            if name == "Table":
+                continue
+            for row in table:
+                if local_tag(row) == "Row":
+                    values = dict((local_tag(c), (c.text or "").strip()) for c in row)
+                    rows[name].append((path, row, values))
+    return rows
+
+
+def check_civ_setup(files, ctx):
+    """Every playable civilization needs the rows the game needs to start it: a free Settler, a free
+    Palace, a free tech, a leader with a trait, city names, a player color and its icon atlases, and
+    its unique units/buildings must exist. A civ without its Settler row starts without units and
+    loses on the first turn (Tokugawa, 2026-12-07); an undefined AlphaIconAtlas leaves its emblem
+    blank (Maori, Bolivia)."""
+    rows = collect_override_rows(ctx)
+    if not rows.get("Civilizations"):
+        return []
+    targets = set(os.path.normpath(f) for f in files)
+
+    def types(table, column="Type"):
+        return set(v.get(column) for _, _, v in rows.get(table, ()))
+
+    def by_civ(table, column="CivilizationType"):
+        out = defaultdict(list)
+        for _, _, v in rows.get(table, ()):
+            out[v.get(column)].append(v)
+        return out
+
+    units, buildings, leaders, traits = types("Units"), types("Buildings"), types("Leaders"), types("Traits")
+    colors, atlases = types("PlayerColors"), types("IconTextureAtlases", "Atlas")
+    free_units, free_buildings = by_civ("Civilization_FreeUnits"), by_civ("Civilization_FreeBuildingClasses")
+    free_techs, civ_leaders = by_civ("Civilization_FreeTechs"), by_civ("Civilization_Leaders")
+    city_names = by_civ("Civilization_CityNames")
+    unit_overrides, building_overrides = by_civ("Civilization_UnitClassOverrides"), by_civ("Civilization_BuildingClassOverrides")
+    leader_traits = by_civ("Leader_Traits", "LeaderType")
+
+    issues = []
+    for path, row, civ in rows["Civilizations"]:
+        if os.path.normpath(path) not in targets or civ.get("Playable", "").lower() not in ("true", "1"):
+            continue
+        name = civ.get("Type")
+        problems = []
+        if not any(r.get("UnitClassType") == "UNITCLASS_SETTLER" for r in free_units[name]):
+            problems.append("no Civilization_FreeUnits Settler row (the player starts without units)")
+        if not any(r.get("BuildingClassType") == "BUILDINGCLASS_PALACE" for r in free_buildings[name]):
+            problems.append("no Civilization_FreeBuildingClasses Palace row")
+        if not free_techs[name]:
+            problems.append("no Civilization_FreeTechs row")
+        if not city_names[name]:
+            problems.append("no Civilization_CityNames rows")
+        if not civ_leaders[name]:
+            problems.append("no Civilization_Leaders row")
+        for r in civ_leaders[name]:
+            leader = r.get("LeaderheadType")
+            if leader not in leaders:
+                problems.append("leader %s is not defined" % leader)
+            if not leader_traits[leader]:
+                problems.append("leader %s has no Leader_Traits row" % leader)
+            for t in leader_traits[leader]:
+                if t.get("TraitType") not in traits:
+                    problems.append("trait %s is not defined" % t.get("TraitType"))
+        for r in unit_overrides[name]:
+            if r.get("UnitType") not in ("", "NULL", None) and r.get("UnitType") not in units:
+                problems.append("unique unit %s is not defined" % r.get("UnitType"))
+        for r in building_overrides[name]:
+            if r.get("BuildingType") not in ("", "NULL", None) and r.get("BuildingType") not in buildings:
+                problems.append("unique building %s is not defined" % r.get("BuildingType"))
+        if civ.get("DefaultPlayerColor") not in colors:
+            problems.append("player color %s is not defined" % civ.get("DefaultPlayerColor"))
+        for column in ("IconAtlas", "AlphaIconAtlas"):
+            if civ.get(column) and civ.get(column) not in atlases:
+                problems.append("%s %s has no IconTextureAtlases rows" % (column, civ.get(column)))
+        for problem in problems:
+            issues.append(Issue("FAIL", path, line_of(row), "%s: %s" % (name, problem)))
+    return issues
+
+
 def downgrade_known(issues):
     """FAILs listed in KNOWN_ISSUES become WARNs marked as known."""
     out = []
@@ -816,6 +902,7 @@ CHECKS = [
     check_line_endings,
     check_duplicate_ids,
     check_skin_files,
+    check_civ_setup,
 ]
 
 
@@ -850,6 +937,30 @@ def self_test():
         good = fired == should_fire
         ok = ok and good
         print("%-4s %s on %s fixture" % ("ok" if good else "FAIL", name, "bad" if should_fire else "good"))
+    # check_civ_setup: a playable civ without its free Settler row; and the complete civ
+    civ_rows = ('<Civilizations><Row><Type>CIVILIZATION_X</Type><Playable>true</Playable>'
+                '<DefaultPlayerColor>PLAYERCOLOR_X</DefaultPlayerColor><IconAtlas>X_ATLAS</IconAtlas></Row></Civilizations>'
+                '<PlayerColors><Row><Type>PLAYERCOLOR_X</Type></Row></PlayerColors>'
+                '<IconTextureAtlases><Row><Atlas>X_ATLAS</Atlas></Row></IconTextureAtlases>'
+                '<Leaders><Row><Type>LEADER_X</Type></Row></Leaders><Traits><Row><Type>TRAIT_X</Type></Row></Traits>'
+                '<Leader_Traits><Row><LeaderType>LEADER_X</LeaderType><TraitType>TRAIT_X</TraitType></Row></Leader_Traits>'
+                '<Civilization_Leaders><Row><CivilizationType>CIVILIZATION_X</CivilizationType><LeaderheadType>LEADER_X</LeaderheadType></Row></Civilization_Leaders>'
+                '<Civilization_CityNames><Row><CivilizationType>CIVILIZATION_X</CivilizationType><CityName>A</CityName></Row></Civilization_CityNames>'
+                '<Civilization_FreeTechs><Row><CivilizationType>CIVILIZATION_X</CivilizationType><TechType>TECH_A</TechType></Row></Civilization_FreeTechs>'
+                '<Civilization_FreeBuildingClasses><Row><CivilizationType>CIVILIZATION_X</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row></Civilization_FreeBuildingClasses>')
+    settler = ('<Civilization_FreeUnits><Row><CivilizationType>CIVILIZATION_X</CivilizationType>'
+               '<UnitClassType>UNITCLASS_SETTLER</UnitClassType></Row></Civilization_FreeUnits>')
+    for should_fire, text in ((True, civ_rows), (False, civ_rows + settler)):
+        tmp = tempfile.mkdtemp()
+        os.mkdir(os.path.join(tmp, "Override"))
+        path = os.path.join(tmp, "Override", "fixture.xml")
+        with open(path, "wb") as f:
+            f.write(('<?xml version="1.0" encoding="utf-8"?>\r\n<GameData>' + text + '</GameData>\r\n').encode("utf-8"))
+        ctx = build_context([path])
+        fired = any(i.level == "FAIL" for i in check_civ_setup([path], ctx))
+        good = fired == should_fire
+        ok = ok and good
+        print("%-4s %s on %s fixture" % ("ok" if good else "FAIL", "check_civ_setup", "bad" if should_fire else "good"))
     # check_skin_files: two different files with one name in the skin folders, GameData XML and SQL
     # there; and the good case (unique names, art and UI only)
     pkg = b'<Civ5Package><UISkin><GameplaySkin><Directory>UI</Directory><Directory>Mods</Directory>' \
