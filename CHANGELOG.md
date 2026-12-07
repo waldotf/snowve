@@ -10,7 +10,8 @@
 
 - Defender's Fervor: back to the original Malros version, with stronger Castles: +1 Production, +1 Culture and +1 Happiness from Walls, +4 Production from Castles (was +1 Food, +1 Production and +1 Gold in every city following this religion, +1 Happiness from Walls, +2 Production from Castles).
 - Indulgences: +1 Production, Faith, Gold, Science and Food in cities following this religion (Culture removed).
-- Sacred Sites: +1 Gold in cities with religious buildings (was +2). Production and Food unchanged.
+- Sacred Sites: +1 Gold in cities with 1 religious building (was +2). +2 Gold with 2 or more, Production and Food unchanged.
+- Church Property: +2 Gold for each city following this religion and +1 Gold from the Palace again (was +3 per city).
 
 ### Units
 

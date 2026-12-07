@@ -129825,7 +129825,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY">
 			<Text>
-				+3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for each city following this religion.
+				+1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] from the Palace. +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for each city following this religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_CHURCH_PROPERTY_SHORT">
@@ -133857,7 +133857,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>With this option enabled, your side of the map is revealed turn 0.</Text>
 		</Row>
 	    <Row Tag="TXT_KEY_BELIEF_ZACRED_SITES">
-			<Text>+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in cities with 1 religious building. +3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in cities with 2 or more.</Text>
+			<Text>+2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in cities with 1 religious building. +3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in cities with 2 or more.</Text>
 		</Row>
 		 <Row Tag="TXT_KEY_BELIEF_ZACRED_SITES_SHORT">
 			<Text>Sacred Sites</Text>
