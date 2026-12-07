@@ -13,6 +13,7 @@
 ### Units
 
 - Mounted ranged units (e.g. Chariot Archers, War Elephants, Granadine Cavalry, Tachanka) can no longer take Logistics, so they cannot move after attacking. The Keshik and the Camel Archer still can. Range and March stay.
+- The Longswordsman becomes obsolete with Gunpowder again. Only the unique Longswordsmen (Berserker, Reisläufer, Razeshi, Greatsword, Uruk-hai) can be built until Rifling.
 
 ### Civilizations
 
