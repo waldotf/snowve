@@ -74,8 +74,10 @@
 //	 * Promotion Damage graph counter (m_iPromotionDamageDealt), appended at the end.
 // Version 24
 //	 * Turn reset: religion data of units used up this turn (CvPlayer::WriteTurnResetUnitReligions), appended at the end.
+// Version 25
+//	 * Production of units killed and lost (m_iKilledUnitsProduction, m_iLostUnitsProduction), appended at the end.
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 24;
+const int g_CurrentCvPlayerVersion = 25;
 
 
 // Fighting Ability (CvPlayer::GetFightingAbility): a running score in points, 1 point = 1 Production of unit cost.
@@ -199,6 +201,8 @@ CvPlayer::CvPlayer() :
 	, m_iNumChops(0)
 	, m_iNumTimesOpenedDemographics(0)
 	, m_iUnitsDamageHealed(0)
+	, m_iKilledUnitsProduction(0)
+	, m_iLostUnitsProduction(0)
 	, m_iFightingKillValue(0)
 	, m_iFightingLossValue(0)
 	, m_iFightingDamageDealt(0)
@@ -906,6 +910,8 @@ void CvPlayer::uninit()
 	m_iNumChops = 0;
 	m_iNumTimesOpenedDemographics = 0;
 	m_iUnitsDamageHealed = 0;
+	m_iKilledUnitsProduction = 0;
+	m_iLostUnitsProduction = 0;
 	m_iFightingKillValue = 0;
 	m_iFightingLossValue = 0;
 	m_iFightingDamageDealt = 0;
@@ -9556,6 +9562,30 @@ int CvPlayer::GetNumLostUnits() const
 void CvPlayer::ChangeNumLostUnits(int iChange)
 {
 	m_iNumLostUnits = (m_iNumLostUnits + iChange);
+}
+
+//	--------------------------------------------------------------------------------
+// Replay graphs: Production of the units this player killed and lost, counted wherever NumKilledUnits and
+// NumLostUnits are, each unit at CvUnit::GetGraphProductionCost (its current type, so an upgraded unit counts at the
+// upgraded cost).
+int CvPlayer::GetKilledUnitsProduction() const
+{
+	return m_iKilledUnitsProduction;
+}
+
+void CvPlayer::ChangeKilledUnitsProduction(int iChange)
+{
+	m_iKilledUnitsProduction += iChange;
+}
+
+int CvPlayer::GetLostUnitsProduction() const
+{
+	return m_iLostUnitsProduction;
+}
+
+void CvPlayer::ChangeLostUnitsProduction(int iChange)
+{
+	m_iLostUnitsProduction += iChange;
 }
 int CvPlayer::GetUnitsDamageDealt() const
 {
@@ -25310,6 +25340,17 @@ void CvPlayer::Read(FDataStream& kStream)
 	{
 		ReadTurnResetUnitReligions(kStream);
 	}
+
+	if(uiVersion >= 25)
+	{
+		kStream >> m_iKilledUnitsProduction;
+		kStream >> m_iLostUnitsProduction;
+	}
+	else
+	{
+		m_iKilledUnitsProduction = 0;
+		m_iLostUnitsProduction = 0;
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -25816,6 +25857,8 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iReligionProductionModifiedDiscountedTimes100;
 	kStream << m_iPromotionDamageDealt;
 	WriteTurnResetUnitReligions(kStream);
+	kStream << m_iKilledUnitsProduction;
+	kStream << m_iLostUnitsProduction;
 }
 
 //	--------------------------------------------------------------------------------
@@ -28060,6 +28103,8 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMTRAINEDUNITS"), iGameTurn, GetNumTrainedUnits());
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMLOSTUNITS"), iGameTurn, GetNumLostUnits());
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMKILLEDUNITS"), iGameTurn, GetNumKilledUnits());
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_KILLEDUNITSPRODUCTION"), iGameTurn, GetKilledUnitsProduction());
+		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_LOSTUNITSPRODUCTION"), iGameTurn, GetLostUnitsProduction());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_NUMBUILTWONDERS"), iGameTurn, GetNumWonders());
 

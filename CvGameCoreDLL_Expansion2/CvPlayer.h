@@ -295,6 +295,11 @@ public:
 	void ChangeNumKilledUnits(int iChange);
 	int GetNumLostUnits() const;
 	void ChangeNumLostUnits(int iChange);
+	// Production of the units counted by NumKilledUnits / NumLostUnits (CvUnit::GetGraphProductionCost)
+	int GetKilledUnitsProduction() const;
+	void ChangeKilledUnitsProduction(int iChange);
+	int GetLostUnitsProduction() const;
+	void ChangeLostUnitsProduction(int iChange);
 	int GetUnitsDamageDealt() const;
 	void ChangeUnitsDamageDealt(int iChange);
 	int GetUnitsDamageTaken() const;
@@ -1949,6 +1954,8 @@ protected:
 	int m_iNumChops;
 	int m_iNumTimesOpenedDemographics;
 	int m_iUnitsDamageHealed;
+	int m_iKilledUnitsProduction;
+	int m_iLostUnitsProduction;
 	int m_iFightingKillValue;
 	int m_iFightingLossValue;
 	int m_iFightingDamageDealt;

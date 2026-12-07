@@ -571,11 +571,13 @@ void CvUnitCombat::ResolveMeleeCombat(const CvCombatInfo& kCombatInfo, uint uiPa
 				if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+					GET_PLAYER(pkDefender->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 					pkAttacker->RecordFightingKill(pkDefender->getOwner());
 				}
 				if (pkAttacker->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+					GET_PLAYER(pkAttacker->getOwner()).ChangeLostUnitsProduction(pkAttacker->GetGraphProductionCost());
 				}
 			}
 			pkAttacker->kill(true);
@@ -1201,11 +1203,13 @@ void CvUnitCombat::ResolveCityMeleeCombat(const CvCombatInfo& kCombatInfo, uint 
 				if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+					GET_PLAYER(pkDefender->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 					pkAttacker->RecordFightingKill(pkDefender->getOwner());
 				}
 				if (pkAttacker->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+					GET_PLAYER(pkAttacker->getOwner()).ChangeLostUnitsProduction(pkAttacker->GetGraphProductionCost());
 				}
 			}
 			pkAttacker->kill(true);
@@ -1251,9 +1255,11 @@ void CvUnitCombat::ResolveCityMeleeCombat(const CvCombatInfo& kCombatInfo, uint 
 				if (pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+					GET_PLAYER(pkDefender->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 					pkAttacker->RecordFightingKill(pkDefender->getOwner());
 				}
 				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				GET_PLAYER(pkAttacker->getOwner()).ChangeLostUnitsProduction(pkAttacker->GetGraphProductionCost());
 			}
 
 			// Treat this as a conquest
@@ -1756,6 +1762,7 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 					if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 					{
 						GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+						GET_PLAYER(pkDefender->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 						pkAttacker->RecordFightingKill(pkDefender->getOwner());
 					}
 				}
@@ -1765,12 +1772,14 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 					if (pCity != NULL && pCity->getOwner() != NO_PLAYER)
 					{
 						GET_PLAYER(pCity->getOwner()).ChangeNumKilledUnits(1);
+						GET_PLAYER(pCity->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 						pkAttacker->RecordFightingKill(pCity->getOwner());
 					}
 				}
 				if (pkAttacker->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+					GET_PLAYER(pkAttacker->getOwner()).ChangeLostUnitsProduction(pkAttacker->GetGraphProductionCost());
 				}
 			}
 			pkAttacker->kill(true);

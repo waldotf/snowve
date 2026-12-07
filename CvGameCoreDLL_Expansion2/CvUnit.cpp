@@ -1517,6 +1517,9 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 	{
 		GET_PLAYER(ePlayer).ChangeNumKilledUnits(1);
 		GET_PLAYER(getOwner()).ChangeNumLostUnits(1);
+		const int iGraphProduction = GetGraphProductionCost();
+		GET_PLAYER(ePlayer).ChangeKilledUnitsProduction(iGraphProduction);
+		GET_PLAYER(getOwner()).ChangeLostUnitsProduction(iGraphProduction);
 		RecordFightingKill(ePlayer);
 	}
 
@@ -15709,6 +15712,21 @@ int CvUnit::GetFightingValue() const
 	}
 
 	return std::max(0, m_pUnitInfo->GetProductionCost()) * 50;
+}
+
+//	--------------------------------------------------------------------------------
+/// Production this unit's type costs its owner now (CvPlayer::getProductionNeeded: game speed, era and the owner's
+/// modifiers), for the replay graphs of Production in units killed and lost (CvPlayer::ChangeKilledUnitsProduction).
+/// An upgraded unit is of its new type, so it counts at the upgraded cost. 0 for a unit that can't be built (Cost -1).
+int CvUnit::GetGraphProductionCost() const
+{
+	VALIDATE_OBJECT
+	if (getOwner() == NO_PLAYER || getUnitInfo().GetProductionCost() <= 0)
+	{
+		return 0;
+	}
+
+	return std::max(0, GET_PLAYER(getOwner()).getProductionNeeded(getUnitType()));
 }
 
 //	--------------------------------------------------------------------------------

@@ -1255,6 +1255,9 @@ public:
 	int GetFightingValue() const;
 	void RecordFightingKill(PlayerTypes eKiller) const;
 
+	// Production this unit's type costs its owner now, for the replay graphs of Production in units killed and lost
+	int GetGraphProductionCost() const;
+
 	bool IsCanAttackWithMove() const;
 	bool IsCanAttackRanged() const;
 	bool IsCanAttack() const;
