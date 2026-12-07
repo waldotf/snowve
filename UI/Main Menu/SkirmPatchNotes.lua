@@ -1,5 +1,5 @@
 g_PatchNotes = {
- ID = "8.5.3-B4.6", ModVersion = "Malros Mod 8.5.3-B4.6",
+ ID = "8.5.3-B4.7", ModVersion = "Malros Mod 8.5.3-B4.7",
  Subtitle = "New civilization Tokugawa Shogunate, Training Plans, team replay graphs, Reload from Autosave, religion balance",
  Sections = {
   { Header = "Civilizations", Entries = {
