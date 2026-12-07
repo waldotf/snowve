@@ -935,6 +935,11 @@ public:
 	bool IsStackedGreatGeneral() const;
 	int GetGreatGeneralStackMovement() const;
 	int GetEmbarkedUnitStackMovement() const; // NQMP GJS - Danish Longship
+	// Knights of the Round Table promotions (CvPromotionXMLEntries::Get*Promotions)
+	int GetCivilianStackMovement() const;
+	bool IsCivilianReceivesMovement() const;
+	bool IsNoRiverMovePenalty() const;
+	int GetPromotionCultureFromKills() const;
 	int GetReverseGreatGeneralModifier() const;
 	int GetNearbyImprovementModifier() const;
 
@@ -1254,6 +1259,9 @@ public:
 	// Fighting Ability replay graph (see CvPlayer::GetFightingAbility)
 	int GetFightingValue() const;
 	void RecordFightingKill(PlayerTypes eKiller) const;
+
+	// Production this unit's type costs its owner now, for the replay graphs of Production in units killed and lost
+	int GetGraphProductionCost() const;
 
 	bool IsCanAttackWithMove() const;
 	bool IsCanAttackRanged() const;

@@ -34,99 +34,100 @@ This document provides comprehensive information about the civilizations availab
 21. [Burma](#burma)
 22. [Byzantium](#byzantium)
 23. [California](#california)
-24. [Canada](#canada)
-25. [Carthage](#carthage)
-26. [Celts](#celts)
-27. [Chile](#chile)
-28. [China](#china)
-29. [Croatia](#croatia)
-30. [Cuba](#cuba)
-31. [Denmark](#denmark)
-32. [Egypt](#egypt)
-33. [England](#england)
-34. [Ethiopia](#ethiopia)
-35. [Finland](#finland)
-36. [France](#france)
-37. [Franks](#franks)
-38. [Gauls](#gauls)
-39. [Germany](#germany)
-40. [Golden Horde](#golden-horde)
-41. [Goths](#goths)
-42. [Greece](#greece)
-43. [Han](#han)
-44. [Hittites](#hittites)
-45. [Hungary](#hungary)
-46. [Huns](#huns)
-47. [Inca](#inca)
-48. [India](#india)
-49. [Indonesia](#indonesia)
-50. [Iran](#iran)
-51. [Ireland](#ireland)
-52. [Iroquois](#iroquois)
-53. [Israel](#israel)
-54. [Italy](#italy)
-55. [Japan](#japan)
-56. [Jerusalem](#jerusalem)
-57. [Khmer](#khmer)
-58. [Kilwa](#kilwa)
-59. [Kongo](#kongo)
-60. [Korea](#korea)
-61. [Las Vegas](#las-vegas)
-62. [Lithuania](#lithuania)
-63. [Macedonia](#macedonia)
-64. [Madagascar](#madagascar)
-65. [Manchuria](#manchuria)
-66. [Maori](#maori)
-67. [Maurya](#maurya)
-68. [Maya](#maya)
-69. [Mexico](#mexico)
-70. [Mongolia](#mongolia)
-71. [Moors](#moors)
-72. [Morocco](#morocco)
-73. [Mysore](#mysore)
-74. [Nabataea](#nabataea)
-75. [Netherlands](#netherlands)
-76. [New Zealand](#new-zealand)
-77. [Normandy](#normandy)
-78. [Norway](#norway)
-79. [Nubia](#nubia)
-80. [Oman](#oman)
-81. [Oregon](#oregon)
-82. [Ottomans](#ottomans)
-83. [Papal States](#papal-states)
-84. [People's Republic of China](#peoples-republic-of-china)
-85. [Persia](#persia)
-86. [Philippines](#philippines)
-87. [Phoenicia](#phoenicia)
-88. [Poland](#poland)
-89. [Polynesia](#polynesia)
-90. [Portugal](#portugal)
-91. [Prussia](#prussia)
-92. [Quebec](#quebec)
-93. [Romania](#romania)
-94. [Rome](#rome)
-95. [Russia](#russia)
-96. [Scotland](#scotland)
-97. [Shoshone](#shoshone)
-98. [Siam](#siam)
-99. [Sioux](#sioux)
-100. [Songhai](#songhai)
-101. [Spain](#spain)
-102. [Sumeria](#sumeria)
-103. [Sweden](#sweden)
-104. [Switzerland](#switzerland)
-105. [The UAE](#the-uae)
-106. [Tibet](#tibet)
-107. [Timurids](#timurids)
-108. [Tokugawa Shogunate](#tokugawa-shogunate)
-109. [Tonga](#tonga)
-110. [Turkey](#turkey)
-111. [Ukraine](#ukraine)
-112. [Venice](#venice)
-113. [Vietnam](#vietnam)
-114. [Wales](#wales)
-115. [Zimbabwe](#zimbabwe)
-116. [Zulus](#zulus)
+24. [Camelot](#camelot)
+25. [Canada](#canada)
+26. [Carthage](#carthage)
+27. [Celts](#celts)
+28. [Chile](#chile)
+29. [China](#china)
+30. [Croatia](#croatia)
+31. [Cuba](#cuba)
+32. [Denmark](#denmark)
+33. [Egypt](#egypt)
+34. [England](#england)
+35. [Ethiopia](#ethiopia)
+36. [Finland](#finland)
+37. [France](#france)
+38. [Franks](#franks)
+39. [Gauls](#gauls)
+40. [Germany](#germany)
+41. [Golden Horde](#golden-horde)
+42. [Goths](#goths)
+43. [Greece](#greece)
+44. [Han](#han)
+45. [Hittites](#hittites)
+46. [Hungary](#hungary)
+47. [Huns](#huns)
+48. [Inca](#inca)
+49. [India](#india)
+50. [Indonesia](#indonesia)
+51. [Iran](#iran)
+52. [Ireland](#ireland)
+53. [Iroquois](#iroquois)
+54. [Israel](#israel)
+55. [Italy](#italy)
+56. [Japan](#japan)
+57. [Jerusalem](#jerusalem)
+58. [Khmer](#khmer)
+59. [Kilwa](#kilwa)
+60. [Kongo](#kongo)
+61. [Korea](#korea)
+62. [Las Vegas](#las-vegas)
+63. [Lithuania](#lithuania)
+64. [Macedonia](#macedonia)
+65. [Madagascar](#madagascar)
+66. [Manchuria](#manchuria)
+67. [Maori](#maori)
+68. [Maurya](#maurya)
+69. [Maya](#maya)
+70. [Mexico](#mexico)
+71. [Mongolia](#mongolia)
+72. [Moors](#moors)
+73. [Morocco](#morocco)
+74. [Mysore](#mysore)
+75. [Nabataea](#nabataea)
+76. [Netherlands](#netherlands)
+77. [New Zealand](#new-zealand)
+78. [Normandy](#normandy)
+79. [Norway](#norway)
+80. [Nubia](#nubia)
+81. [Oman](#oman)
+82. [Oregon](#oregon)
+83. [Ottomans](#ottomans)
+84. [Papal States](#papal-states)
+85. [People's Republic of China](#peoples-republic-of-china)
+86. [Persia](#persia)
+87. [Philippines](#philippines)
+88. [Phoenicia](#phoenicia)
+89. [Poland](#poland)
+90. [Polynesia](#polynesia)
+91. [Portugal](#portugal)
+92. [Prussia](#prussia)
+93. [Quebec](#quebec)
+94. [Romania](#romania)
+95. [Rome](#rome)
+96. [Russia](#russia)
+97. [Scotland](#scotland)
+98. [Shoshone](#shoshone)
+99. [Siam](#siam)
+100. [Sioux](#sioux)
+101. [Songhai](#songhai)
+102. [Spain](#spain)
+103. [Sumeria](#sumeria)
+104. [Sweden](#sweden)
+105. [Switzerland](#switzerland)
+106. [The UAE](#the-uae)
+107. [Tibet](#tibet)
+108. [Timurids](#timurids)
+109. [Tokugawa Shogunate](#tokugawa-shogunate)
+110. [Tonga](#tonga)
+111. [Turkey](#turkey)
+112. [Ukraine](#ukraine)
+113. [Venice](#venice)
+114. [Vietnam](#vietnam)
+115. [Wales](#wales)
+116. [Zimbabwe](#zimbabwe)
+117. [Zulus](#zulus)
 
 ---
 
@@ -641,6 +642,67 @@ Unique building for California. Replaces the National Epic, but has no Great Wor
 
 #### Hollywood (Replaces: Hermitage)
 National Wonder (each player may build one) Unique building for California. Replaces the Hermitage. +50% Culture in this City. Has 1 slot for an Artist specialist. Must have built an Amphitheater in all Cities. Unlike the Hermitage, the cost does not go up with the number of cities.
+
+---
+
+---
+
+## Camelot
+**Leader**: King Arthur
+
+**Drafter tier**: D (rating 1.48)
+
+### Unique Ability: The Round Table
+Starts with King Arthur instead of a Warrior. +25% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production toward Walls, Castles, Arsenals and Military Bases. The first Castle completed in a city Camelot founded brings the next Knight of the Round Table there, with the city's experience and free promotions. The knights come in this order: Lancelot, Gawain, Geraint, Percival, Bors, Lamorak, Tristan, Kay, Bedivere, Dagonet, Pellinore, Lionel, Gareth and Ector. A knight garrisoning a city gives it his bonuses, also as Cavalry.
+
+A Castle bought with Gold counts. A Castle completed again after being sold, or completed in a captured city, brings no knight. A knight who dies is not replaced, and after Sir Ector, Castles bring no more knights. A city's garrison is the military unit on its tile.
+
+### Unique Units
+
+#### King Arthur
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Starts the game on the Settler's tile. Charge, Ambush Formation I, March and Morale. A civilian that starts its turn on his tile gets his <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Lancelot
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. Charge, Ambush Formation I and II. While garrisoning a city: +5 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +5 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Gawain
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. Volley and March. While garrisoning a city: +5 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and 10% of <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food kept after growth there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Geraint
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. Heals 50 HP when he kills a unit. While garrisoning a city: +5 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold and +10% <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Percival
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. Medic I and II. While garrisoning a city: +10% <img alt="Faith" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Faith.png" width="16" height="16" /> Faith and +10% <img alt="Great People" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/UnitPortraits/Great%20Scientist.png" width="16" height="16" /> Great Person generation there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Bors
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. Crossing a river costs no extra <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Pillaging costs no <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. While garrisoning a city: +5 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +10% <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Lamorak
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. +30% flanking bonus. While garrisoning a city: +5 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +15 XP for units trained there there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Tristan
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. Kills give <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture equal to twice the killed unit's <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength. While garrisoning a city: +5 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +2 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> local Happiness there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Kay
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. Morale. While garrisoning a city: +5 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +5 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Bedivere
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. Heals at double rate. While garrisoning a city: +10 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> City Strength and +2 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> local Happiness there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Dagonet
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. -1 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. +30% <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength when attacking. While garrisoning a city: +2 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> local Happiness and +10% <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Pellinore
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. +15% <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength outside friendly territory. While garrisoning a city: +5 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +10% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production toward military units there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Lionel
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. Ambush Formation I. While garrisoning a city: +5 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production and +10% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production toward buildings there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Gareth
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. +10% <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength in friendly territory. While garrisoning a city: +10 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> City Strength and +10% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production toward military units there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
+
+#### Sir Ector
+Unique unit for Camelot; replaces no unit. Knight stats: 20 <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength, 4 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Knight of the Round Table. +25% <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength when defending in a city. While garrisoning a city: +5 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science and +15 XP for units trained there there. Upgrades to Cavalry for 10 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold. Cannot be trained.
 
 ---
 
@@ -2702,5 +2764,5 @@ Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a fi
 
 ## Notes
 
-- **Total Civilizations**: 116 playable civilizations.
+- **Total Civilizations**: 117 playable civilizations.
 - **Source**: last checked against the game on 26 October 2026.

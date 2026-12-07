@@ -1748,6 +1748,7 @@ void CvCity::doTurn()
 
 	UpdateBorderFlags();
 	UpdateRoadConnectedCities();
+	UpdateGarrisonPromotionBuildings();
 
 	if(getDamage() > 0)
 	{
@@ -8357,6 +8358,114 @@ CvUnit* CvCity::GetGarrisonedUnit() const
 }
 
 //	--------------------------------------------------------------------------------
+/// Knights of the Round Table: the city has the hidden building (UnitPromotions.GarrisonBuilding) of each promotion of
+/// its garrison (GetGarrisonedUnit, the owner's best defender on the city tile), as a free building, and none of the
+/// others. Called when a unit enters or leaves the city tile (CvUnit::setXY, kill included), when a unit in the city
+/// gains or loses such a promotion (an upgrade copies them onto the new unit), and from doTurn.
+void CvCity::UpdateGarrisonPromotionBuildings()
+{
+	VALIDATE_OBJECT
+	const std::vector<PromotionTypes>& aePromotions = GC.GetGamePromotions()->GetGarrisonBuildingPromotions();
+	if(aePromotions.empty())
+	{
+		return;
+	}
+
+	CvUnit* pGarrison = GetGarrisonedUnit();
+	if(pGarrison != NULL && (pGarrison->getOwner() != getOwner() || pGarrison->isDelayedDeath()))
+	{
+		pGarrison = NULL;
+	}
+
+	for(size_t i = 0; i < aePromotions.size(); ++i)
+	{
+		CvPromotionEntry* pkPromotion = GC.getPromotionInfo(aePromotions[i]);
+		const BuildingTypes eBuilding = (pkPromotion != NULL) ? pkPromotion->GetGarrisonBuilding() : NO_BUILDING;
+		if(eBuilding == NO_BUILDING)
+		{
+			continue;
+		}
+
+		const int iWanted = (pGarrison != NULL && pGarrison->isHasPromotion(aePromotions[i])) ? 1 : 0;
+		if(m_pCityBuildings->GetNumFreeBuilding(eBuilding) != iWanted)
+		{
+			m_pCityBuildings->SetNumFreeBuilding(eBuilding, iWanted);
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Knights of the Round Table: the first time a city its owner founded completes a building of the class one of the
+/// owner's traits names (Traits.SequenceUnitBuildingClass), the owner gets the next unit of that trait's
+/// Trait_SequenceUnits there, with the city's experience and free promotions. Once per city (the trait's
+/// SequenceUnitMarkBuilding, kept on capture, marks it, so selling and rebuilding gives nothing) and once per unit for
+/// the game (CvPlayer::GetSequenceUnitsGiven): a unit that dies is not replaced, and after the last one nothing comes.
+void CvCity::DoTraitSequenceUnit(BuildingTypes eBuilding)
+{
+	VALIDATE_OBJECT
+	CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+	if(pkBuildingInfo == NULL || getOriginalOwner() != getOwner())
+	{
+		return;
+	}
+
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwner());
+	const std::vector<UnitClassTypes>* paeUnits = NULL;
+	BuildingTypes eMarkBuilding = NO_BUILDING;
+	if(!kPlayer.GetPlayerTraits()->GetSequenceUnits((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType(), paeUnits, eMarkBuilding) || paeUnits == NULL)
+	{
+		return;
+	}
+
+	if(eMarkBuilding != NO_BUILDING)
+	{
+		if(m_pCityBuildings->GetNumBuilding(eMarkBuilding) > 0)
+		{
+			return;
+		}
+		m_pCityBuildings->SetNumRealBuilding(eMarkBuilding, 1);
+	}
+
+	const int iGiven = kPlayer.GetSequenceUnitsGiven();
+	if(iGiven < 0 || iGiven >= (int)paeUnits->size())
+	{
+		return;
+	}
+	kPlayer.ChangeSequenceUnitsGiven(1);
+
+	const UnitTypes eUnit = (UnitTypes)kPlayer.getCivilizationInfo().getCivilizationUnits((*paeUnits)[iGiven]);
+	if(eUnit == NO_UNIT)
+	{
+		return;
+	}
+
+	CvUnit* pUnit = kPlayer.initUnit(eUnit, getX(), getY());
+	if(pUnit == NULL)
+	{
+		return;
+	}
+
+	addProductionExperience(pUnit);
+
+	if(!pUnit->jumpToNearestValidPlot())
+	{
+		pUnit->kill(false);
+		return;
+	}
+
+	CvNotifications* pNotifications = kPlayer.GetNotifications();
+	if(pNotifications)
+	{
+		Localization::String strText = Localization::Lookup("TXT_KEY_NOTIFICATION_SEQUENCE_UNIT");
+		strText << pUnit->getUnitInfo().GetDescription();
+		strText << getNameKey();
+		Localization::String strSummary = Localization::Lookup("TXT_KEY_NOTIFICATION_SUMMARY_SEQUENCE_UNIT");
+		strSummary << pUnit->getUnitInfo().GetDescription();
+		pNotifications->Add(NOTIFICATION_GENERIC, strText.toUTF8(), strSummary.toUTF8(), getX(), getY(), -1);
+	}
+}
+
+//	--------------------------------------------------------------------------------
 CvPlot* CvCity::getRallyPlot() const
 {
 	VALIDATE_OBJECT
@@ -9781,7 +9890,14 @@ int CvCity::GetFaithPerTurn() const
 	iFaith += GetFaithPerTurnFromTraits();
 	iFaith += GetFaithPerTurnFromReligion();
 
-	// Puppet?
+	// Percent from buildings (Building_YieldModifiers YIELD_FAITH: Sir Percival's garrison)
+	const int iFaithModifier = getYieldRateModifier(YIELD_FAITH);
+	if(iFaithModifier != 0)
+	{
+		iFaith *= std::max(0, 100 + iFaithModifier);
+		iFaith /= 100;
+	}
+
 	int iModifier = 0;
 	if(IsPuppet())
 	{
@@ -14649,6 +14765,7 @@ bool CvCity::CreateBuilding(BuildingTypes eBuildingType)
 	}
 
 	m_pCityBuildings->SetNumRealBuilding(eBuildingType, m_pCityBuildings->GetNumRealBuilding(eBuildingType) + 1);
+	DoTraitSequenceUnit(eBuildingType);
 
 	//Achievements
 	if(kPlayer.isHuman() && !GC.getGame().isGameMultiPlayer())

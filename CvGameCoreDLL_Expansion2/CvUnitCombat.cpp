@@ -571,11 +571,13 @@ void CvUnitCombat::ResolveMeleeCombat(const CvCombatInfo& kCombatInfo, uint uiPa
 				if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+					GET_PLAYER(pkDefender->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 					pkAttacker->RecordFightingKill(pkDefender->getOwner());
 				}
 				if (pkAttacker->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+					GET_PLAYER(pkAttacker->getOwner()).ChangeLostUnitsProduction(pkAttacker->GetGraphProductionCost());
 				}
 			}
 			pkAttacker->kill(true);
@@ -1201,11 +1203,13 @@ void CvUnitCombat::ResolveCityMeleeCombat(const CvCombatInfo& kCombatInfo, uint 
 				if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+					GET_PLAYER(pkDefender->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 					pkAttacker->RecordFightingKill(pkDefender->getOwner());
 				}
 				if (pkAttacker->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+					GET_PLAYER(pkAttacker->getOwner()).ChangeLostUnitsProduction(pkAttacker->GetGraphProductionCost());
 				}
 			}
 			pkAttacker->kill(true);
@@ -1251,9 +1255,11 @@ void CvUnitCombat::ResolveCityMeleeCombat(const CvCombatInfo& kCombatInfo, uint 
 				if (pkDefender->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+					GET_PLAYER(pkDefender->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 					pkAttacker->RecordFightingKill(pkDefender->getOwner());
 				}
 				GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+				GET_PLAYER(pkAttacker->getOwner()).ChangeLostUnitsProduction(pkAttacker->GetGraphProductionCost());
 			}
 
 			// Treat this as a conquest
@@ -1756,6 +1762,7 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 					if (pkDefender != NULL && pkDefender->getOwner() != NO_PLAYER)
 					{
 						GET_PLAYER(pkDefender->getOwner()).ChangeNumKilledUnits(1);
+						GET_PLAYER(pkDefender->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 						pkAttacker->RecordFightingKill(pkDefender->getOwner());
 					}
 				}
@@ -1765,12 +1772,14 @@ void CvUnitCombat::ResolveAirUnitVsCombat(const CvCombatInfo& kCombatInfo, uint 
 					if (pCity != NULL && pCity->getOwner() != NO_PLAYER)
 					{
 						GET_PLAYER(pCity->getOwner()).ChangeNumKilledUnits(1);
+						GET_PLAYER(pCity->getOwner()).ChangeKilledUnitsProduction(pkAttacker->GetGraphProductionCost());
 						pkAttacker->RecordFightingKill(pCity->getOwner());
 					}
 				}
 				if (pkAttacker->getOwner() != NO_PLAYER)
 				{
 					GET_PLAYER(pkAttacker->getOwner()).ChangeNumLostUnits(1);
+					GET_PLAYER(pkAttacker->getOwner()).ChangeLostUnitsProduction(pkAttacker->GetGraphProductionCost());
 				}
 			}
 			pkAttacker->kill(true);
@@ -3500,6 +3509,30 @@ void CvUnitCombat::ApplyPostCombatTraitEffects(CvUnit* pkWinner, CvUnit* pkLoser
 			kPlayer.ChangeFaith(iValue);
 
 			CvString yieldString = "[COLOR_WHITE]+%d[ENDCOLOR][ICON_PEACE]";
+
+			if(pkWinner->getOwner() == GC.getGame().getActivePlayer())
+			{
+				char text[256] = {0};
+				float fDelay = GC.getPOST_COMBAT_TEXT_DELAY() * 1.5f;
+				sprintf_s(text, yieldString, iValue);
+				GC.GetEngineUserInterface()->AddPopupText(pkLoser->getX(), pkLoser->getY(), text, fDelay);
+
+				iExistingDelay++;
+			}
+		}
+	}
+
+	// Culture from kills on the winner's promotions (Sir Tristan), a percent of the killed unit's base strength
+	const int iCultureFromKills = pkWinner->GetPromotionCultureFromKills();
+	if (iCultureFromKills > 0)
+	{
+		int iCombatStrength = max(pkLoser->getUnitInfo().GetCombat(), pkLoser->getUnitInfo().GetRangedCombat());
+		if(iCombatStrength > 0)
+		{
+			int iValue = iCombatStrength * iCultureFromKills / 100;
+			kPlayer.changeJONSCulture(iValue);
+
+			CvString yieldString = "[COLOR_WHITE]+%d[ENDCOLOR][ICON_CULTURE]";
 
 			if(pkWinner->getOwner() == GC.getGame().getActivePlayer())
 			{

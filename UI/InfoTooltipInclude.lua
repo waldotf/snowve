@@ -746,6 +746,12 @@ function GetFaithTooltip(pCity)
 				
 			table.insert(faithTips, "[ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_FAITH_FROM_RELIGION", iFaithFromReligion));
 		end
+
+		-- Percent from buildings (Sir Percival's garrison)
+		local iFaithModifier = pCity:GetYieldRateModifier(YieldTypes.YIELD_FAITH);
+		if (iFaithModifier ~= 0) then
+			table.insert(faithTips, "[ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_SNOWVE_FAITH_BUILDING_MODIFIER", iFaithModifier));
+		end
 		
 		-- Puppet modifier
 		if (pCity:IsPuppet()) then

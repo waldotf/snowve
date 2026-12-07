@@ -17,6 +17,11 @@
 -- (SnowveLiveUnit) and skip one that is already gone. The engine can send a unit's embark, garrison or move event
 -- after deleting it, and the unit saved in the flag then errored on its first call (Sentry SNOWVE-GR).
 --
+-- Snowve: EUI copy only: another team's flag is never shaded by its unit's moves, which showed whether an enemy
+-- unit had moved. EUI dims only the active team on UnitShouldDimFlag, but CreateNewFlag shaded every flag by
+-- CanMove (a reload mid-turn, a unit trained, bought or upgraded), and the turn-start refresh now unshades the rest.
+-- The plain EUI build (UI_bc1, not xits) dims every team on UnitShouldDimFlag too; this file replaces it.
+--
 -- Snowve: LuaEvents.SnowveCivColorsChanged (High Contrast Civ Colors map option, UI/SnowveCivColors.lua) recolors
 -- every flag at once in both copies; new flags read the new colors anyway.
 --
@@ -2563,7 +2568,9 @@ local function CreateNewFlag( playerID, unitID, isSelected, isHiddenByFog, isInv
 		---------------------------------------------------------
 		-- update all other info
 		flag.Anchor:SetHide( isHiddenByFog or isInvisibleToActiveTeam )
-		flag.FlagShadow:SetAlpha( unit:CanMove() and 1 or 0.5 )
+		-- Snowve: shade only the active team's flags by their moves; another team's flag must not show that its unit has
+		-- moved (UnitShouldDimFlag below checks the team the same way; EUI checked it only there)
+		flag.FlagShadow:SetAlpha( ( g_activeTeamID ~= teamID or unit:CanMove() ) and 1 or 0.5 )
 		flag.Button:SetDisabled( g_activeTeamID ~= teamID )
 		flag.Button:SetConsumeMouseOver( g_activeTeamID == teamID )
 		UpdateFlagType( flag )
@@ -2819,6 +2826,8 @@ local function SnowveRefreshAttackedShade()
 					SnowveUpdateRim( flag, unit )
 					if player:GetTeam() == activeTeam then
 						flag.FlagShadow:SetAlpha( unit:MovesLeft() <= 0 and 0.5 or 1 )
+					else
+						flag.FlagShadow:SetAlpha( 1 ) -- another team's moves are not shown
 					end
 				end
 			end

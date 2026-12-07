@@ -164,8 +164,9 @@ Style: this mod's wonder art is a painted/illustrated look, not photographic. If
 
 Icon format (`*_iconNN.dds`, NN = 256/128/80/64/45):
 - Uncompressed 32-bit BGRA, full mipmap chain down to 1x1.
+- **The same disc goes for unit and building portraits** (any `IconAtlas` shown in the tech tree, city and production lists): the tech tree draws units, buildings and wonders at one size (Ballistics: Anti-Tank Gun, Machine Gun, Kremlin). Not for unit action buttons (`UNIT_ACTION_ATLAS`-style, e.g. `HanBorderTribeAction*.dds`), which sit inside the button's own frame.
 - The round look comes from REAL alpha-channel transparency on a square image, not a painted dark vignette. **Match the base game's wonder icons exactly: a hard-edged disc of radius 0.668 of the half-icon-width** (85.5 px at 256, 15 px at 45), anti-aliased over one pixel, no feather: `alpha = clip(0.668 * n/2 - dist_from_center + 0.5, 0, 1)`, center `(n-1)/2`. Measured on every icon of `WonderAtlas.dds` (256) and `WonderAtlas360.dds` (45): area-equivalent radius 0.667-0.681, median 0.668, alpha 1 out to 0.65. Those atlases are packed in `Resource/DX9/UITextures.fpk` (Civ V install folder): each entry is a u32 name length, the name padded to 4 bytes, two u32s, then u32 size and u32 absolute offset of the `.dds`; PIL reads the DXT5 inside. The icon in a tech tree, city or production slot is drawn at the size the atlas row gives, so a bigger disc reads bigger in game.
-  History: 0.90/0.99 at first, then a soft ramp from 0.70 to 0.85 (area-equivalent 0.776) after feedback that it read too large. That was still 16% wider than the base game's and visibly bigger beside them in the tech tree (Anniston Armory next to the Kremlin under Ballistics, 2026-12-04), so every icon in `UI/Wonders/` was redone at 0.668: the existing ones by shrinking their art by 0.668/0.775 about the center (the old ramp kept the art's colors, so nothing was lost) and re-masking each size. Check a new icon with the area-equivalent radius, `sqrt(sum(alpha) / (pi * (n/2)^2))`: it must be 0.668.
+  History: 0.90/0.99 at first, then a soft ramp from 0.70 to 0.85 (area-equivalent 0.776) after feedback that it read too large. That was still 16% wider than the base game's and visibly bigger beside them in the tech tree (Anniston Armory next to the Kremlin under Ballistics, 2026-12-04), so every icon made with it was redone at 0.668 (all of `UI/Wonders/`, the Mark IV and Recon Corps portraits, and Sherkat Naft, whose hard edge sat at 0.804): each by shrinking its art about the center so its old edge (area-equivalent radius) lands on 0.668 (the old ramp kept the art's colors, so nothing was lost) and re-masking each size. Check a new icon with the area-equivalent radius, `sqrt(sum(alpha) / (pi * (n/2)^2))`: it must be 0.668.
 - Header gotcha: don't trust the DDS spec defaults. A spec-valid uncompressed-RGBA header using `DDSD_PITCH` + per-row pitch will NOT necessarily match what this game's loader expects. The proven-working convention (verified byte-for-byte against `nan_madol_iconNN.dds`) uses `DDSD_LINEARSIZE` instead of `DDSD_PITCH` in `dwFlags` (flags = 0x000A1007), with `dwPitchOrLinearSize` set to the TOTAL byte size of the base mip level (width*height*4), not the row pitch. `dwCaps` = 0x401008 (TEXTURE|COMPLEX|MIPMAP). Pixel format: `dwFlags`=0x41 (RGB|ALPHAPIXELS), 32bpp, masks R=0x00FF0000 G=0x0000FF00 B=0x000000FF A=0xFF000000.
 
 Splash format (`*_splash.dds`):
@@ -1172,3 +1173,43 @@ Eleven painted splash screens (ten in use: Nuked is left out of both lists on re
   empty, and the browser while `ConnectIPEdit` is, so the arrows still move the cursor in typed text.
 To add one, crop the source to each aspect, encode DXT1 and copy the header from an existing file, then add its name
 to `LOAD_SPLASHES` and `BACKGROUNDS`.
+
+## Camelot: Knights of the Round Table (DLL columns, CvCity::DoTraitSequenceUnit)
+
+Camelot (`CIVILIZATION_CAMELOT`, King Arthur) is built from generic columns, so other civs can reuse them:
+
+- **Arthur on the Settler:** the trait's `FreeUnit` with no `FreeUnitPrereqTech` (given in `initFreeUnits`) and
+  `StartingDefenseUnitChange` -1. Arthur's `DefaultUnitAI` is `UNITAI_DEFENSE`, which is what lets `addFreeUnit` keep
+  him on the start tile with the Settler instead of jumping him a tile away.
+- **Castle knights:** `Traits.SequenceUnitBuildingClass` + `Trait_SequenceUnits` (in `Sequence` order) +
+  `Traits.SequenceUnitMarkBuilding`. `CvCity::CreateBuilding` (built, bought, faith, AI, league reward) calls
+  `DoTraitSequenceUnit`: only in a city whose original owner is its owner, once per city (the mark building, kept on
+  capture, so selling and rebuilding gives nothing), and once per unit for the game (`CvPlayer::m_iSequenceUnitsGiven`,
+  save version 26). The unit gets `addProductionExperience` (XP and free promotions such as the Alhambra's).
+- **Garrison bonuses:** `UnitPromotions.GarrisonBuilding`. Each knight's identity promotion names a hidden building
+  (`BUILDING_CAMELOT_*`, all effects in XML) that `CvCity::UpdateGarrisonPromotionBuildings` keeps as a free building
+  while that unit is the city's garrison (`GetGarrisonedUnit`, the best defender). Updated from `CvUnit::setXY` (old
+  and new city; `kill` goes through it), from `setHasPromotion` in a city (an upgrade copies the promotions onto the
+  new unit) and from `CvCity::doTurn`. Promotions survive the upgrade to Cavalry, so the bonuses do too. Not Lua: see
+  `docs/civ-lua-audit.md` on `UnitSetXY` and `PlayerDoTurn` dummy buildings.
+- **Promotion columns:** `CivilianReceivesMovement` (Arthur: a civilian of his player on his tile gets his
+  `maxMoves` in `CvPlayer::DoUnitReset`, like the Hakkapeliitta/Longship stack movement), `NoRiverMovePenalty`
+  (Bors: `CvUnitMovement` ignores the crossing), `CultureFromKills` (Tristan: percent of the killed unit's base
+  strength, in `ApplyPostCombatTraitEffects`). `CvUnit` checks these through short cached promotion lists
+  (`CvPromotionXMLEntries::Get*Promotions`), so nothing new is saved per unit.
+- **Upgrade price:** `Units.UpgradeGoldCost` replaces the base cost, Production difference and era multiplier in
+  `CvUnit::upgradePrice`; discounts, policy modifiers and the visible divisor still apply, game speed does not.
+- **Faith percent:** `GetFaithPerTurn` now applies `getYieldRateModifier(YIELD_FAITH)` (Building_YieldModifiers rows for
+  YIELD_FAITH; before Camelot none existed and nothing applied them). Both faith tooltips show it
+  (`TXT_KEY_SNOWVE_FAITH_BUILDING_MODIFIER`).
+- The +25% toward defensive buildings is `POLICY_DUMMY_CAMELOT` (`Trait_FreePolicies`): snowve has no trait table for
+  building-class production. The knights have no `PrereqTech`, or every civ's tech tree would show all 14 under
+  Chivalry (each class's default unit is the knight); their `Civilization_UnitClassOverrides` rows only make them show
+  as Camelot's uniques and are `ExcludeFromRandomUA`.
+- Icons (`UI/Civilizations/Camelot`): civ, alpha and leader icons are generated placeholders (sword in the stone,
+  crown). All 15 unit portraits are in one atlas, `CAMELOT_UNIT_ATLAS` (`CamelotUnits<size>.dds`, 8x2), and all 15 unit
+  flags in one, `CAMELOT_FLAG_ATLAS` (`CamelotFlags.dds`, 32 px cells, 8x2). Both use the same index per unit: 0 Arthur,
+  then the knights in Trait_SequenceUnits order (1 Lancelot ... 14 Ector), as `PortraitIndex` and
+  `UnitFlagIconOffset`; the garrison buildings use their knight's portrait. Cut from the author's heraldic sheet of the
+  Round Table: each rider cut out of the white background (the sword-arm gap removed), set on a parchment disc of
+  radius 0.668; each flag is the knight's shield in white with its charges cut out.

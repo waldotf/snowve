@@ -1517,6 +1517,9 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 	{
 		GET_PLAYER(ePlayer).ChangeNumKilledUnits(1);
 		GET_PLAYER(getOwner()).ChangeNumLostUnits(1);
+		const int iGraphProduction = GetGraphProductionCost();
+		GET_PLAYER(ePlayer).ChangeKilledUnitsProduction(iGraphProduction);
+		GET_PLAYER(getOwner()).ChangeLostUnitsProduction(iGraphProduction);
 		RecordFightingKill(ePlayer);
 	}
 
@@ -10305,6 +10308,14 @@ int CvUnit::upgradePrice(UnitTypes eUnit) const
 		iPrice = int(iPrice * fMultiplier);
 	}
 
+	// A set price for this unit type (Units.UpgradeGoldCost, the Knights of the Round Table) replaces the base cost,
+	// the Production difference and the era multiplier; discounts and modifiers below still apply
+	const int iUpgradeGoldCost = getUnitInfo().GetUpgradeGoldCost();
+	if(iUpgradeGoldCost > 0)
+	{
+		iPrice = iUpgradeGoldCost;
+	}
+
 	if(!isHuman() && !kPlayer.IsAITeammateOfHuman() && !isBarbarian())
 	{
 		iPrice *= GC.getGame().getHandicapInfo().getAIUnitUpgradePercent();
@@ -15326,6 +15337,16 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 	if (bOwnerIsActivePlayer)
 		DLLUI->SetDontShowPopups(false);
 
+	// Knights of the Round Table: the garrison of the city left or entered may have changed
+	if(pOldPlot != NULL && pOldPlot->isCity())
+	{
+		pOldPlot->getPlotCity()->UpdateGarrisonPromotionBuildings();
+	}
+	if(pNewPlot != NULL && pNewPlot != pOldPlot && pNewPlot->isCity())
+	{
+		pNewPlot->getPlotCity()->UpdateGarrisonPromotionBuildings();
+	}
+
 	// Send out a message that the unit has updated the garrison for the city it was in.
 	CvCity* pkNewGarrisonCity = GetGarrisonedCity();
 	if (pkNewGarrisonCity && pkNewGarrisonCity != pkPrevGarrisonedCity)
@@ -15735,6 +15756,21 @@ int CvUnit::GetFightingValue() const
 	}
 
 	return std::max(0, m_pUnitInfo->GetProductionCost()) * 50;
+}
+
+//	--------------------------------------------------------------------------------
+/// Production this unit's type costs its owner now (CvPlayer::getProductionNeeded: game speed, era and the owner's
+/// modifiers), for the replay graphs of Production in units killed and lost (CvPlayer::ChangeKilledUnitsProduction).
+/// An upgraded unit is of its new type, so it counts at the upgraded cost. 0 for a unit that can't be built (Cost -1).
+int CvUnit::GetGraphProductionCost() const
+{
+	VALIDATE_OBJECT
+	if (getOwner() == NO_PLAYER || getUnitInfo().GetProductionCost() <= 0)
+	{
+		return 0;
+	}
+
+	return std::max(0, GET_PLAYER(getOwner()).getProductionNeeded(getUnitType()));
 }
 
 //	--------------------------------------------------------------------------------
@@ -17469,6 +17505,86 @@ int CvUnit::GetEmbarkedUnitStackMovement() const
 	return iRtnValue;
 }
 // NQMP GJS - Danish Longship END
+
+//	--------------------------------------------------------------------------------
+/// Has this unit a promotion with CivilianReceivesMovement (King Arthur)?
+bool CvUnit::IsCivilianReceivesMovement() const
+{
+	VALIDATE_OBJECT
+	const std::vector<PromotionTypes>& aePromotions = GC.GetGamePromotions()->GetCivilianReceivesMovementPromotions();
+	for(size_t i = 0; i < aePromotions.size(); ++i)
+	{
+		if(isHasPromotion(aePromotions[i]))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+/// Has this unit a promotion with NoRiverMovePenalty (Sir Bors)?
+bool CvUnit::IsNoRiverMovePenalty() const
+{
+	VALIDATE_OBJECT
+	const std::vector<PromotionTypes>& aePromotions = GC.GetGamePromotions()->GetNoRiverMovePenaltyPromotions();
+	for(size_t i = 0; i < aePromotions.size(); ++i)
+	{
+		if(isHasPromotion(aePromotions[i]))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+/// Culture per kill from this unit's promotions, a percent of the killed unit's base strength (Sir Tristan)
+int CvUnit::GetPromotionCultureFromKills() const
+{
+	VALIDATE_OBJECT
+	int iPercent = 0;
+	const std::vector<PromotionTypes>& aePromotions = GC.GetGamePromotions()->GetCultureFromKillsPromotions();
+	for(size_t i = 0; i < aePromotions.size(); ++i)
+	{
+		if(isHasPromotion(aePromotions[i]))
+		{
+			CvPromotionEntry* pkEntry = GC.getPromotionInfo(aePromotions[i]);
+			if(pkEntry != NULL)
+			{
+				iPercent += pkEntry->GetCultureFromKills();
+			}
+		}
+	}
+	return iPercent;
+}
+
+/// Moves this civilian gets at the start of its turn from a unit of the same player and domain on its tile with
+/// CivilianReceivesMovement (King Arthur): the most maximum moves among them, or 0 when there is none
+int CvUnit::GetCivilianStackMovement() const
+{
+	VALIDATE_OBJECT
+	int iRtnValue = 0;
+
+	CvPlot* pLoopPlot = plot();
+	if(pLoopPlot == NULL)
+	{
+		return 0;
+	}
+
+	IDInfo* pUnitNode = pLoopPlot->headUnitNode();
+	while(pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(*pUnitNode);
+		pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+
+		if(pLoopUnit != NULL && pLoopUnit != this && pLoopUnit->getOwner() == getOwner() &&
+		        pLoopUnit->getDomainType() == getDomainType() && pLoopUnit->IsCivilianReceivesMovement())
+		{
+			iRtnValue = std::max(iRtnValue, pLoopUnit->maxMoves());
+		}
+	}
+
+	return iRtnValue;
+}
 
 //	--------------------------------------------------------------------------------
 int CvUnit::GetReverseGreatGeneralModifier()const
@@ -19461,6 +19577,12 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		if (getConvertDomainUnitType() == NO_UNIT && thisPromotion.GetConvertDomainUnit() != NO_UNIT)
 		{
 			ChangeConvertDomainUnit((UnitTypes)thisPromotion.GetConvertDomainUnit());
+		}
+
+		// A garrison promotion (Knights of the Round Table) gained or lost in a city
+		if(thisPromotion.GetGarrisonBuilding() != NO_BUILDING && plot() != NULL && plot()->isCity())
+		{
+			plot()->getPlotCity()->UpdateGarrisonPromotionBuildings();
 		}
 
 		if(IsSelected())

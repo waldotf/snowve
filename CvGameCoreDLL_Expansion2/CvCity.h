@@ -317,6 +317,10 @@ public:
 	CvArea* waterArea() const;
 
 	CvUnit* GetGarrisonedUnit() const;
+	// Knights of the Round Table: the hidden buildings of the garrison's promotions (UnitPromotions.GarrisonBuilding)
+	void UpdateGarrisonPromotionBuildings();
+	// Knights of the Round Table: the next unit of the owner's Trait_SequenceUnits when this city completes a building
+	void DoTraitSequenceUnit(BuildingTypes eBuilding);
 
 	CvPlot* getRallyPlot() const;
 	void setRallyPlot(CvPlot* pPlot);

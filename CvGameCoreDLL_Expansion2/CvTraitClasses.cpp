@@ -161,6 +161,8 @@ CvTraitEntry::CvTraitEntry() :
 	m_iFriendlyTerritoryMoveChange(0),
 
 	m_eFreeUnitPrereqTech(NO_TECH),
+	m_eSequenceUnitBuildingClass(NO_BUILDINGCLASS),
+	m_eSequenceUnitMarkBuilding(NO_BUILDING),
 	m_eCivilianParadropPrereqTech(NO_TECH),
 	m_eArchaeologicalSitesTech(NO_TECH),
 	m_eFreeBuilding(NO_BUILDING),
@@ -929,6 +931,24 @@ const std::vector<PolicyTypes>& CvTraitEntry::GetFreePolicies() const
 	return m_aeFreePolicies;
 }
 
+/// Accessor: completing a building of this class in a city its owner founded brings the next sequence unit
+BuildingClassTypes CvTraitEntry::GetSequenceUnitBuildingClass() const
+{
+	return m_eSequenceUnitBuildingClass;
+}
+
+/// Accessor: hidden building that marks a city as having given its sequence unit
+BuildingTypes CvTraitEntry::GetSequenceUnitMarkBuilding() const
+{
+	return m_eSequenceUnitMarkBuilding;
+}
+
+/// Accessor: the unit classes of Trait_SequenceUnits, in Sequence order
+const std::vector<UnitClassTypes>& CvTraitEntry::GetSequenceUnits() const
+{
+	return m_aeSequenceUnits;
+}
+
 /// Accessor: does this trait roll another civ's trait, unique unit and unique building at game start (Las Vegas)?
 bool CvTraitEntry::IsRandomUA() const
 {
@@ -1362,6 +1382,18 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 		m_eFreeUnitPrereqTech = (TechTypes)GC.getInfoTypeForString(szTextVal, true);
 	}
 
+	szTextVal = kResults.GetText("SequenceUnitBuildingClass");
+	if(szTextVal)
+	{
+		m_eSequenceUnitBuildingClass = (BuildingClassTypes)GC.getInfoTypeForString(szTextVal, true);
+	}
+
+	szTextVal = kResults.GetText("SequenceUnitMarkBuilding");
+	if(szTextVal)
+	{
+		m_eSequenceUnitMarkBuilding = (BuildingTypes)GC.getInfoTypeForString(szTextVal, true);
+	}
+
 	szTextVal = kResults.GetText("CivilianParadropPrereqTech");
 	if(szTextVal)
 	{
@@ -1735,6 +1767,25 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 		while (pResults->Step())
 		{
 			m_aeFreePolicies.push_back((PolicyTypes)pResults->GetInt(0));
+		}
+	}
+
+	// Trait_SequenceUnits, in Sequence order
+	{
+		m_aeSequenceUnits.clear();
+
+		std::string strKey("Trait_SequenceUnits");
+		Database::Results* pResults = kUtility.GetResults(strKey);
+		if (pResults == NULL)
+		{
+			pResults = kUtility.PrepareResults(strKey, "SELECT UnitClasses.ID FROM Trait_SequenceUnits inner join UnitClasses on Trait_SequenceUnits.UnitClassType = UnitClasses.Type where TraitType = ? ORDER BY Trait_SequenceUnits.Sequence");
+		}
+
+		pResults->Bind(1, szTraitType);
+
+		while (pResults->Step())
+		{
+			m_aeSequenceUnits.push_back((UnitClassTypes)pResults->GetInt(0));
 		}
 	}
 
@@ -2522,6 +2573,34 @@ void CvPlayerTraits::GrantFreePolicies()
 	{
 		m_pPlayer->DoUpdateNextPolicyCost();
 	}
+}
+
+/// Knights of the Round Table: the sequence units of the first of the player's traits whose SequenceUnitBuildingClass
+/// is eBuildingClass (HasTrait, so Las Vegas' rolled trait counts); false when none has it
+bool CvPlayerTraits::GetSequenceUnits(BuildingClassTypes eBuildingClass, const std::vector<UnitClassTypes>*& paeUnits, BuildingTypes& eMarkBuilding) const
+{
+	paeUnits = NULL;
+	eMarkBuilding = NO_BUILDING;
+	if(m_pTraits == NULL || eBuildingClass == NO_BUILDINGCLASS)
+	{
+		return false;
+	}
+
+	for(int iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		const TraitTypes eTrait = (TraitTypes)iI;
+		CvTraitEntry* pkTrait = m_pTraits->GetEntry(eTrait);
+		if(pkTrait == NULL || pkTrait->GetSequenceUnitBuildingClass() != eBuildingClass || pkTrait->GetSequenceUnits().empty() || !HasTrait(eTrait))
+		{
+			continue;
+		}
+
+		paeUnits = &pkTrait->GetSequenceUnits();
+		eMarkBuilding = pkTrait->GetSequenceUnitMarkBuilding();
+		return true;
+	}
+
+	return false;
 }
 
 // LAS VEGAS (Traits.RandomUA)
