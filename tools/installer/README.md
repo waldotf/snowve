@@ -20,13 +20,13 @@ This is our own code. The LEKMOD installer (`EnormousApplePie/Lekmod`, folder `L
 
 ## Publishing a build
 
-A tag publishes a build. `tools/set-version.sh` sets the version everywhere it is shown (`MPModsPack.Civ5Pkg`, `Override/CIV5Units_Mongol.xml`, `UI/InGame/InGame.lua`, `UI/Main Menu/SkirmPatchNotes.lua`), turns `## Unreleased` in `CHANGELOG.md` into the version and commits. Then tag that commit on `skirm` with an annotated tag whose message lists what is new:
+A tag publishes a build. `tools/set-version.sh` sets the version everywhere it is shown (`MPModsPack.Civ5Pkg`, `Override/CIV5Units_Mongol.xml`, `UI/InGame/InGame.lua`, `UI/Main Menu/SkirmPatchNotes.lua`), turns `## Unreleased` in `CHANGELOG.md` into the version and commits "Version <version>". It then commits the build's files on the local `skirm` branch as "Update skirm to <version>": the files of that commit without what `publish.py` leaves out (`EXCLUDED`: `tools/`, `tests/`, `.gitignore`, `.gitlab-ci.yml`), so `skirm` holds one snapshot per release. It uses a temporary index, so nothing is checked out. Then tag the "Version" commit (the snapshot has no `.gitlab-ci.yml` for CI to run) with an annotated tag whose message lists what is new, and push both branches and the tag (the script prints the commands):
 
 ```sh
 tools/set-version.sh 8.5.3-B3.4
 git tag -a 8.5.3-B3.4 -m "New since 8.5.3-B3.3
 - ..."
-git push fevzi skirm 8.5.3-B3.4
+git push fevzi skirm-dev skirm 8.5.3-B3.4
 ```
 
 GitLab CI (`.gitlab-ci.yml`, only in this project) then runs `publish.py --tag`. It stops unless `MPModsPack.Civ5Pkg` of the tagged commit names the tag's version, so a tag on the wrong commit publishes nothing. It zips the tagged tree with the top folder `Malros Mod <tag>`, leaving out `tools/`, `.gitignore` and `.gitlab-ci.yml`, and adds a `TEST-BUILD.txt` from the tag message and `INSTALL.txt`. With the job token it uploads to the generic package registry of the public project `FevziVila/snowve-bingusslopification` (ID 87808505):

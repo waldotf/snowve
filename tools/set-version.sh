@@ -7,8 +7,13 @@
 #   - UI/InGame/InGame.lua:             chat line at game start and the wrong-DLL alert
 #   - UI/Main Menu/SkirmPatchNotes.lua: patch notes ID and ModVersion
 #   - CHANGELOG.md:                     the "## Unreleased" heading becomes "## <version>"
-# The old version is read from MPModsPack.Civ5Pkg. Only these files are committed; nothing is
-# tagged or pushed. The commands for that are printed at the end (see tools/installer/README.md).
+# The old version is read from MPModsPack.Civ5Pkg. Only these files are committed.
+# Then the local `skirm` branch, which holds one snapshot commit per release, gets the release bundle as
+# "Update skirm to <version>": exactly the files publish.py zips (the "Version" commit without its
+# EXCLUDED paths: tools/, tests/, .gitignore, .gitlab-ci.yml), as if skirm were checked out, every file
+# deleted and the bundle extracted. It is built with a temporary index, so nothing is checked out and
+# the working tree is untouched. Nothing is tagged or pushed; the commands for that are printed at the
+# end (see tools/installer/README.md).
 set -euo pipefail
 
 die() { echo "error: $*" >&2; exit 1; }
@@ -33,6 +38,26 @@ done
 if git rev-parse -q --verify "refs/tags/$NEW" >/dev/null; then
 	die "tag $NEW already exists"
 fi
+
+# The release branch: one snapshot commit per release, updated at the end. Checked first, so a failure
+# leaves nothing half done. The paths left out are publish.py's EXCLUDED.
+RELEASE=skirm
+EXCLUDED=(tools tests .gitignore .gitlab-ci.yml)
+grep -q "^EXCLUDED = \['tools', 'tests', '.gitignore', '.gitlab-ci.yml'\]" tools/installer/publish.py ||
+	die "EXCLUDED in tools/installer/publish.py changed; update EXCLUDED in $0 to match"
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+[ "$BRANCH" != HEAD ] || die "HEAD is detached; check out the branch to release from (e.g. skirm-dev)"
+[ "$BRANCH" != "$RELEASE" ] || die "run this on the development branch (e.g. skirm-dev), not on $RELEASE"
+git rev-parse -q --verify "refs/heads/$RELEASE" >/dev/null ||
+	die "no local $RELEASE branch; create it with: git branch $RELEASE origin/$RELEASE"
+if git worktree list --porcelain | grep -qx "branch refs/heads/$RELEASE"; then
+	die "$RELEASE is checked out in a worktree; switch it to another branch first"
+fi
+# A remote's skirm with commits the local one lacks would make the push fail; say so now, but go on.
+for ref in $(git for-each-ref --format='%(refname)' "refs/remotes/*/$RELEASE"); do
+	git merge-base --is-ancestor "$ref" "refs/heads/$RELEASE" ||
+		echo "warning: ${ref#refs/remotes/} has commits that the local $RELEASE doesn't; pushing $RELEASE will be refused" >&2
+done
 
 OLD=$(sed -n 's#.*MP ModsPack - Malros \([^<]*\)</Value>.*#\1#p' "$PKG" | head -1)
 [ -n "$OLD" ] || die "no 'MP ModsPack - Malros <version>' in $PKG"
@@ -77,10 +102,30 @@ fi
 git add -- "${FILES[@]}"
 git commit -q -m "Version $NEW" -- "${FILES[@]}"
 
-BRANCH=$(git rev-parse --abbrev-ref HEAD)
+VERSION_COMMIT=$(git rev-parse HEAD)
 echo
-echo "Committed 'Version $NEW' on $(git rev-parse --short HEAD) ($BRANCH). Not tagged, not pushed."
-echo "Tag it with the release notes players see in the installer, then push:"
-echo "  git tag -a $NEW -m \"New since $OLD"
+echo "Committed 'Version $NEW' on $(git rev-parse --short HEAD) ($BRANCH)."
+
+# skirm gets the bundle's files: the Version commit's tree without EXCLUDED, read into a temporary
+# index (the real index and working tree are not touched), committed on top of skirm.
+OLD_RELEASE=$(git rev-parse "refs/heads/$RELEASE")
+TMP_INDEX=$(mktemp)
+trap 'rm -f "$TMP_INDEX"' EXIT
+GIT_INDEX_FILE="$TMP_INDEX" git read-tree "$VERSION_COMMIT"
+GIT_INDEX_FILE="$TMP_INDEX" git rm -r -q --cached --ignore-unmatch -- "${EXCLUDED[@]}"
+TREE=$(GIT_INDEX_FILE="$TMP_INDEX" git write-tree)
+if [ "$TREE" = "$(git rev-parse "$OLD_RELEASE^{tree}")" ]; then
+	echo "$RELEASE already has these files; left as it is."
+else
+	SNAPSHOT=$(git commit-tree "$TREE" -p "$OLD_RELEASE" -m "Update skirm to $NEW")
+	git update-ref -m "set-version.sh: Update skirm to $NEW" "refs/heads/$RELEASE" "$SNAPSHOT" "$OLD_RELEASE"
+	echo "Committed 'Update skirm to $NEW' on $(git rev-parse --short "$SNAPSHOT") ($RELEASE, was $(git rev-parse --short "$OLD_RELEASE"))."
+	git diff --shortstat "$OLD_RELEASE" "$SNAPSHOT"
+fi
+
+# The tag goes on the Version commit, not on skirm: CI (.gitlab-ci.yml) and publish.py come from the
+# tagged commit, and the skirm snapshot has neither.
+echo "Not tagged, not pushed. Tag the Version commit with the release notes players see in the installer, then push:"
+echo "  git tag -a $NEW $(git rev-parse --short "$VERSION_COMMIT") -m \"New since $OLD"
 echo "  - ...\""
-echo "  git push origin $BRANCH $NEW"
+echo "  git push origin $BRANCH $RELEASE $NEW"

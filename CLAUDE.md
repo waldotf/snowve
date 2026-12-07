@@ -50,7 +50,9 @@ Older changelog entries have such notes; leave them, but don't add new ones.
 1. Write the patch notes in `g_PatchNotes` (Subtitle and Sections).
 2. `tools/set-version.sh <version>` (e.g. `8.5.3-B4.0`) sets the version in every place it is shown
    (`MPModsPack.Civ5Pkg`, the lobby title in `Override/CIV5Units_Mongol.xml`, `UI/InGame/InGame.lua`, the patch
-   notes ID), renames `## Unreleased` in the changelog and commits "Version <version>". It tags and pushes nothing.
+   notes ID), renames `## Unreleased` in the changelog and commits "Version <version>". It then commits the build's
+   files (that commit without `publish.py`'s `EXCLUDED`) on the local `skirm` branch as "Update skirm to <version>",
+   without checking anything out. It tags and pushes nothing; it prints the commands. Run it on `skirm-dev`.
 3. Tag and publish as in `tools/installer/README.md`.
 
 Between releases the version labels show the last release. That is expected; only the script changes them.
