@@ -992,6 +992,9 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
   (conversion payouts, spread doubling tech, city-state friendship, Lua `Game.GetFounder`, which returns -1).
   **Code that reads a religion's founder must handle `NO_PLAYER`.** World Religions and Beliefs list renounced
   religions from `Game.GetReligionOriginalFounder`. Reset Turn is blocked for the rest of the turn.
+  A renounced religion can't be founded again, by anyone: `CanFoundReligion` refuses it (its `m_eFounder` is
+  `NO_PLAYER`, so it counts as another player's), and `UI/ChooseReligionPopup.lua` greys its icon out and drops it if
+  it is still the popup's remembered selection (the renouncer's, from founding it).
 - The player's next pantheon (`FoundPantheon` with `HasRenouncedReligion`) runs `CvCityReligions::AdoptPantheonFully`
   in each of its cities: the pantheon gets the whole population at 1000 pressure per citizen, like
   `AdoptReligionFully`, other religions are cleared, and other religions' `m_bFoundedHere` records stay at zero so
