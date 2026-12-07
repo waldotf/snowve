@@ -21779,8 +21779,25 @@
 			<IconAtlas>POLICY_ATLAS</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
 		</Row>
+		<!-- Oregon -->
+		<!-- Manifest Destiny: PROMOTION_OREGON_SETTLER on Settlers (TRAIT_OREGON's Trait_FreePolicies) -->
 		<Row>
 			<ID>140</ID>
+			<Type>POLICY_DUMMY_OREGON</Type>
+			<Description>TXT_KEY_POLICY_BRANCH_LIBERTY</Description>
+			<Civilopedia>TXT_KEY_CIV5_POLICY_LIBERTY_TEXT</Civilopedia>
+			<Help>NotVisible</Help>
+			<NumExtraBranches>0</NumExtraBranches>
+			<CultureCost>-1</CultureCost>
+			<GridX>0</GridX>
+			<GridY>0</GridY>
+			<Level>0</Level>
+			<PortraitIndex>24</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>141</ID>
 			<Type>POLICY_DUMMY_CAMELOT</Type>
 			<Description>TXT_KEY_TRAIT_CAMELOT_ROUND_TABLE_SHORT_DESC</Description>
 			<Civilopedia>TXT_KEY_TRAIT_CAMELOT_ROUND_TABLE_DESC</Civilopedia>
@@ -25505,6 +25522,11 @@
 		<Row>
 			<PolicyType>POLICY_DUMMY_AUTOCRACY</PolicyType>
 			<PromotionType>PROMOTION_AUTOCRACY_WORKER</PromotionType>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<PolicyType>POLICY_DUMMY_OREGON</PolicyType>
+			<PromotionType>PROMOTION_OREGON_SETTLER</PromotionType>
 		</Row>
 	</Policy_FreePromotions>
 

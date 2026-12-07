@@ -3257,32 +3257,30 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 	int iMoveCost = targetPlot.movementCost(this, plot(), getMoves());
 
 	// we need to get our dis/embarking on
-	if (pOldPlot && CanEverEmbark() && (targetPlot.isWater() != pOldPlot->isWater() || targetPlot.IsAllowsWalkWater() && pOldPlot->isWater() ||
-		targetPlot.isWater() && pOldPlot->IsAllowsWalkWater()))
+	// Snowve: decided by the target alone. Land and walk-water tiles (Polder, Ayer, Pontoon Bridge) are walked on,
+	// other water needs embarking. It used to go by the old tile, and treated an embarked unit leaving a walk-water
+	// tile as moving from land: a Worker embarked on a water tile while it built a Water Polder or Ayer there then
+	// stayed embarked on land.
+	if (pOldPlot && CanEverEmbark())
 	{
-		if(pOldPlot->isWater() && !pOldPlot->IsAllowsWalkWater())  // moving from water to the land
+		const bool bTargetNeedsEmbark = targetPlot.isWater() && !targetPlot.IsAllowsWalkWater();
+		if(isEmbarked() && !bTargetNeedsEmbark)  // moving to the land
 		{
-			if(isEmbarked())
-			{
-				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the disembark is done at the proper location visually
-					PublishQueuedVisualizationMoves();
-				FlushQuickMoveTeleport();
+			if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the disembark is done at the proper location visually
+				PublishQueuedVisualizationMoves();
+			FlushQuickMoveTeleport();
 
-				disembark(pOldPlot);
-			}
+			disembark(pOldPlot);
 		}
-		else
+		else if(!isEmbarked() && bTargetNeedsEmbark && canEmbarkOnto(*pOldPlot, targetPlot))  // moving to the water
 		{
-			if(!isEmbarked() && canEmbarkOnto(*pOldPlot, targetPlot))  // moving from land to the water
-			{
-				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the embark is done at the proper location visually
-					PublishQueuedVisualizationMoves();
-				FlushQuickMoveTeleport();
+			if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the embark is done at the proper location visually
+				PublishQueuedVisualizationMoves();
+			FlushQuickMoveTeleport();
 
-				embark(pOldPlot);
-				finishMoves();
-				bShouldDeductCost = false;
-			}
+			embark(pOldPlot);
+			finishMoves();
+			bShouldDeductCost = false;
 		}
 	}
 
@@ -4677,6 +4675,10 @@ bool CvUnit::CanEverEmbark() const
 void CvUnit::embark(CvPlot* pPlot)
 {
 	VALIDATE_OBJECT
+	// Snowve: hovering units (Helicopter Gunships) fly over water and never embark
+	if(IsHoveringUnit())
+		return;
+
 	if (canChangeVisibility())
 		pPlot->changeAdjacentSight(getTeam(), visibilityRange(), false, getSeeInvisibleType(), getFacingDirection(true));
 
@@ -4714,6 +4716,11 @@ void CvUnit::disembark(CvPlot* pPlot)
 void CvUnit::setEmbarked(bool bValue)
 {
 	VALIDATE_OBJECT
+	// Snowve: hovering units never embark. convert() copies the old unit's flag, so an Anti-Tank Gun or Forest
+	// Elephant upgraded while embarked became an embarked Helicopter Gunship; a captured unit is set embarked too.
+	if(bValue && IsHoveringUnit())
+		bValue = false;
+
 	if(m_bEmbarked != bValue)
 	{
 		m_bEmbarked = bValue;
@@ -11572,6 +11579,16 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 	iTempModifier = getAttackModifier();
 	iModifier += iTempModifier;
 
+	// Anthropic's Death Bot: +100% attacking a unit without the Mechanized flag
+	if(pDefender != NULL && !pDefender->getUnitInfo().IsMechUnit())
+	{
+		const PromotionTypes eDeathBot = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_ANTHROPIC_DEATH_BOT", true);
+		if(eDeathBot != NO_PROMOTION && isHasPromotion(eDeathBot))
+		{
+			iModifier += 100;
+		}
+	}
+
 	// Kamikaze attack
 	if(getKamikazePercent() != 0)
 	{
@@ -13342,6 +13359,15 @@ void CvUnit::ChangeHoveringUnitCount(int iValue)
 	if(iValue != 0)
 	{
 		m_iHoveringUnitCount += iValue;
+
+		// Snowve: a unit that starts hovering while embarked steps out of its boat (hovering units never embark)
+		if(IsHoveringUnit() && isEmbarked())
+		{
+			if(plot() != NULL)
+				disembark(plot());
+			else
+				m_bEmbarked = false;
+		}
 	}
 }
 
@@ -19729,6 +19755,10 @@ void CvUnit::read(FDataStream& kStream)
 	// all FAutoVariables in the m_syncArchive will be read
 	// automagically, no need to explicitly load them here
 	kStream >> m_syncArchive;
+
+	// Snowve: hovering units never embark; frees a Helicopter Gunship saved embarked before setEmbarked refused it
+	if(m_bEmbarked && IsHoveringUnit())
+		m_bEmbarked = false;
 
 	// anything not in m_syncArchive needs to be explicitly
 	// read

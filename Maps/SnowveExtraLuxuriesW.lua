@@ -17,13 +17,15 @@
 ------------------------------------------------------------------------------
 SNOWVE_EXTRA_LUXURIES = {
 	-- Jungle or forest over plains or grass, flat or hills: cocoa's weights,
-	-- plus a hills weight, since cocoa is flat only.
+	-- plus a hills weight, since cocoa is flat only. Leans to jungle: twice
+	-- cocoa's weight in jungle regions (80, so about a quarter of them), and
+	-- both jungle lists (flat, then hills) before the forest ones.
 	RESOURCE_RUBBER = {
 		IDField = "rubber_ID",
-		Regions = {[2] = 40, [3] = 10, [5] = 8, [8] = 5},
+		Regions = {[2] = 80, [3] = 10, [5] = 8, [8] = 5},
 		Fallback = 5,
 		CityState = 5,
-		PlotLists = {8, 15, 6, 7},
+		PlotLists = {8, 6, 15, 7},
 	},
 	-- Jungle or forest over plains or grass, flat only: citrus's weights.
 	RESOURCE_COCONUT = {

@@ -154,10 +154,14 @@ checks:
 # change the DLL costs only the clone. Only exists when SENTRY_AUTH_TOKEN is set; if that variable
 # is Protected, snowve has to be a protected branch. allow_failure: a failed upload shows as a
 # warning. --wait reports server-side processing errors instead of returning once the bytes are sent.
+# The image is pinned by digest (the last one that worked, 2026-11-29): GitLab runs the script with
+# sh, and the image published by 2026-12-04 has none ("exec: sh: executable file not found"), so
+# the unpinned image failed every upload from 2026-12-04 on. Before moving the pin, check the new image
+# still has sh.
 upload-pdb:
   stage: publish
   image:
-    name: getsentry/sentry-cli
+    name: getsentry/sentry-cli@sha256:633122f5fbd774716a0ebbcd7ece9c0584aa781cc61a84e7ce57964c635d6559
     entrypoint: [""]
   needs: []
   allow_failure: true

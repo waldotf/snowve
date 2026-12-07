@@ -1058,6 +1058,13 @@
 			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
 			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
 		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
+			<BuildingType>BUILDING_ANTHROPIC_SLOP_MACHINE</BuildingType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
 	</Civilization_BuildingClassOverrides>
 
 	<Table name="Civilization_CityNames">
@@ -16560,6 +16567,168 @@
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_VEGAS_35</CityName>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_1</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_2</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_3</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_4</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_6</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_7</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_8</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_9</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_10</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_12</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_17</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_18</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_19</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_OREGON_20</CityName>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_1</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_2</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_3</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_4</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_5</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_6</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_7</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_8</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_9</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_10</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_11</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_12</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_13</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_14</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_15</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_16</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_17</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_18</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_19</CityName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<CityName>TXT_KEY_CITY_NAME_ANTHROPIC_20</CityName>
+		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
 			<CityName>TXT_KEY_CITY_NAME_CAMELOT_0</CityName>
@@ -17197,6 +17366,16 @@
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
@@ -17688,6 +17867,16 @@
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<TechType>TECH_AGRICULTURE</TechType>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
 			<TechType>TECH_AGRICULTURE</TechType>
 		</Row>
 		<Row>
@@ -18422,6 +18611,20 @@
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
 			<Count>1</Count>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+			<Count>1</Count>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+			<Count>1</Count>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
 			<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
@@ -18905,6 +19108,16 @@
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType>
 			<LeaderheadType>LEADER_VEGAS</LeaderheadType>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<LeaderheadType>LEADER_JOHN_MCLOUGHLIN</LeaderheadType>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<LeaderheadType>LEADER_ANTHROPIC_CLAUDE</LeaderheadType>
+		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
 			<LeaderheadType>LEADER_CAMELOT_ARTHUR</LeaderheadType>
@@ -19361,6 +19574,16 @@
 		<Row>
 			<CivilizationType>CIVILIZATION_MODERN_JAPAN</CivilizationType>
 			<ReligionType>RELIGION_SHINTO</ReligionType>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<ReligionType>RELIGION_PROTESTANTISM</ReligionType>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<ReligionType>RELIGION_CONFUCIANISM</ReligionType>
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
@@ -23965,6 +24188,80 @@
 			<CivilizationType>CIVILIZATION_VEGAS</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_AMERICA_9</SpyName>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_8</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_9</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_OREGON_10</SpyName>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_1</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_2</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_3</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_4</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_5</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_6</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_7</SpyName>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<SpyName>TXT_KEY_SPY_NAME_ANTHROPIC_8</SpyName>
+		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
 			<SpyName>TXT_KEY_SPY_NAME_CAMELOT_0</SpyName>
@@ -25267,6 +25564,19 @@
 			<UnitClassType>UNITCLASS_ARCHAEOLOGIST</UnitClassType>
 			<UnitType>UNIT_KAMI_NO_TE</UnitType>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<UnitClassType>UNITCLASS_CARAVAN</UnitClassType>
+			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<CivilizationType>CIVILIZATION_ANTHROPIC</CivilizationType>
+			<UnitClassType>UNITCLASS_TANK</UnitClassType>
+			<UnitType>UNIT_ANTHROPIC_DEATH_BOT</UnitType>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_CAMELOT</CivilizationType>
 			<UnitClassType>UNITCLASS_CAMELOT_ARTHUR</UnitClassType>
@@ -25404,6 +25714,14 @@
 			<CivilizationType>CIVILIZATION_TIBET</CivilizationType>
 			<OriginalUnitType>UNIT_PROPHET</OriginalUnitType>
 			<UnitType>UNIT_DALAILAMA</UnitType>
+		</Row>
+		<!-- Oregon -->
+		<!-- a Wagon Train whose route ends comes back as a Wagon Train, not a Caravan -->
+		<Row>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<OriginalUnitType>UNIT_CARAVAN</OriginalUnitType>
+			<UnitType>UNIT_OREGON_WAGON_TRAIN</UnitType>
+			<OthersRevert>true</OthersRevert>
 		</Row>
 	</Civilization_UnitTypeSwaps>
 
@@ -28064,8 +28382,54 @@
 			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
 			<SoundtrackTag>America</SoundtrackTag>
 		</Row>
+		<!-- Oregon -->
 		<Row>
 			<ID>117</ID>
+			<Type>CIVILIZATION_OREGON</Type>
+			<Description>TXT_KEY_CIV_OREGON_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_OREGON</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>true</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_OREGON_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_OREGON_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_OREGON</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>OREGON_ATLAS</IconAtlas>
+			<AlphaIconAtlas>OREGON_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>Snowve_DoM.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_OREGON_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<ID>118</ID>
+			<Type>CIVILIZATION_ANTHROPIC</Type>
+			<Description>TXT_KEY_CIV_ANTHROPIC_DESC</Description>
+			<CivilopediaTag>TXT_KEY_CIV5_ANTHROPIC</CivilopediaTag>
+			<Playable>true</Playable>
+			<AIPlayable>false</AIPlayable>
+			<ShortDescription>TXT_KEY_CIV_ANTHROPIC_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_ANTHROPIC_ADJECTIVE</Adjective>
+			<DefaultPlayerColor>PLAYERCOLOR_ANTHROPIC</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_AMERICA</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+			<ArtStyleSuffix>_EURO</ArtStyleSuffix>
+			<ArtStylePrefix>EUROPEAN</ArtStylePrefix>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>ANTHROPIC_ATLAS</IconAtlas>
+			<AlphaIconAtlas>ANTHROPIC_ALPHA_ATLAS</AlphaIconAtlas>
+			<MapImage>Snowve_DoM.dds</MapImage>
+			<DawnOfManQuote>TXT_KEY_CIV5_DAWN_ANTHROPIC_TEXT</DawnOfManQuote>
+			<DawnOfManImage>Snowve_DoM.dds</DawnOfManImage>
+			<SoundtrackTag>America</SoundtrackTag>
+		</Row>
+		<Row>
+			<ID>119</ID>
 			<Type>CIVILIZATION_CAMELOT</Type>
 			<Description>TXT_KEY_CIV_CAMELOT_DESC</Description>
 			<CivilopediaTag>TXT_KEY_CIV_CAMELOT_PEDIA</CivilopediaTag>

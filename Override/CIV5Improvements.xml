@@ -977,6 +977,34 @@
 			<Cost>0</Cost>
 			<Remove>true</Remove>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<BuildType>BUILD_OREGON_FRONTIER_POST</BuildType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+			<Time>550</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_OREGON_FRONTIER_POST</BuildType>
+			<FeatureType>FEATURE_FOREST</FeatureType>
+			<PrereqTech>TECH_MINING</PrereqTech>
+			<Time>400</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
+		<Row>
+			<BuildType>BUILD_OREGON_FRONTIER_POST</BuildType>
+			<FeatureType>FEATURE_MARSH</FeatureType>
+			<PrereqTech>TECH_MASONRY</PrereqTech>
+			<Time>600</Time>
+			<Production>20</Production>
+			<Cost>0</Cost>
+			<Remove>true</Remove>
+		</Row>
 	</BuildFeatures>
 
 	<Table name="Build_TechTimeChanges">
@@ -2487,6 +2515,12 @@
 		<Row>
 			<ImprovementType>IMPROVEMENT_MOAI</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Improvement_AdjacentSameTypeYieldChanges>
@@ -6326,6 +6360,23 @@
 			<ImprovementType>IMPROVEMENT_HAN_BORDER_TRIBE</ImprovementType>
 			<TerrainType>TERRAIN_SNOW</TerrainType>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<TerrainType>TERRAIN_GRASS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<TerrainType>TERRAIN_PLAINS</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<TerrainType>TERRAIN_DESERT</TerrainType>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<TerrainType>TERRAIN_TUNDRA</TerrainType>
+		</Row>
 	</Improvement_ValidTerrains>
 
 	<Table name="Improvement_YieldPerEra">
@@ -6584,6 +6635,17 @@
 			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>0</Yield>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Improvement_Yields>
 
@@ -9451,6 +9513,36 @@
 			<BuildableOnResources>true</BuildableOnResources>
 			<PortraitIndex>0</PortraitIndex>
 			<IconAtlas>HAN_BORDER_TRIBE_ATLAS</IconAtlas>
+		</Row>
+		<!-- Snowve: art only. The DLL (CvDllPlot.cpp) has the engine draw a Moai on a tile with no coast as this:
+		     the Moai art's SPECIAL layout handler draws nothing without a coast. Nothing builds it. -->
+		<Row>
+			<ID>52</ID>
+			<Type>IMPROVEMENT_MOAI_RIVER_ART</Type>
+			<Description>TXT_KEY_IMPROVEMENT_MOAI</Description>
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_MOAI_TEXT</Civilopedia>
+			<Help>TXT_KEY_CIV5_IMPROVEMENTS_MOAI_HELP</Help>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</ArtDefineTag>
+			<SpecificCivRequired>true</SpecificCivRequired>
+			<CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType>
+			<GraphicalOnly>true</GraphicalOnly>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>DLC03_TERRAIN_ATLAS</IconAtlas>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<ID>53</ID>
+			<Type>IMPROVEMENT_OREGON_FRONTIER_POST</Type>
+			<Description>TXT_KEY_IMPROVEMENT_OREGON_FRONTIER_POST</Description>
+			<Civilopedia>TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_TEXT</Civilopedia>
+			<Help>TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_HELP</Help>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_OREGON_FRONTIER_POST</ArtDefineTag>
+			<RequiresFlatlands>true</RequiresFlatlands>
+			<SpecificCivRequired>true</SpecificCivRequired>
+			<CivilizationType>CIVILIZATION_OREGON</CivilizationType>
+			<PillageGold>18</PillageGold>
+			<PortraitIndex>3</PortraitIndex>
+			<IconAtlas>OREGON_ATLAS</IconAtlas>
 		</Row>
 	</Improvements>
 

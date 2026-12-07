@@ -13036,7 +13036,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.3.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -67893,7 +67893,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.3.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -102593,7 +102593,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.3.2[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.3.5[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -146832,6 +146832,348 @@ The ship has weather'd every rack; the prize we sought is won."
 	</Row>
 	<Row Tag="TXT_KEY_SPY_NAME_MODERN_JAPAN_9">
 		<Text>Emi</Text>
+	</Row>
+
+	<!-- Oregon (John McLoughlin) -->
+
+	<Row Tag="TXT_KEY_CIV_OREGON_DESC">
+		<Text>Oregon Country</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_OREGON_SHORT_DESC">
+		<Text>Oregon</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_OREGON_ADJECTIVE">
+		<Text>Oregonian</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_JOHN_MCLOUGHLIN">
+		<Text>John McLoughlin</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_OREGON_SHORT">
+		<Text>Manifest Destiny</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_OREGON">
+		<Text>Settlers have +1 [ICON_MOVES] Movement. Roads and Railroads cost 50% less [ICON_GOLD] Gold maintenance.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN">
+		<Text>Wagon Train</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_OREGON_WAGON_TRAIN">
+		<Text>Internal land [ICON_FOOD] Food and [ICON_PRODUCTION] Production routes give +2 [ICON_FOOD] Food to cities with 10 or fewer Population. +25% [ICON_PRODUCTION] Production towards the Wagon Train.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_TEXT">
+		<Text>Between 1841 and 1869 several hundred thousand emigrants travelled the Oregon Trail, some 2,000 miles from the Missouri River to the Willamette Valley. Families joined in wagon trains of dozens of covered wagons, each pulled by oxen or mules and loaded with food, tools and seeds. The journey took four to six months; the travellers crossed prairies, rivers, deserts and the Blue Mountains, and many of them walked most of the way beside their wagons.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_OREGON_SETTLER">
+		<Text>Manifest Destiny</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_OREGON_SETTLER_HELP">
+		<Text>+1 [ICON_MOVES] Movement.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_IMPROVEMENT_OREGON_FRONTIER_POST">
+		<Text>Frontier Post</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_HELP">
+		<Text>A Frontier Post can only be built on flat Grassland, Plains, Desert or Tundra tiles without a resource. It provides +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production, and +1 [ICON_GOLD] Gold for each adjacent Frontier Post. Building it removes Forest, Jungle and Marsh. Can only be built by Oregon.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_IMPROVEMENTS_OREGON_FRONTIER_POST_TEXT">
+		<Text>Before the settlers came, the Oregon Country was held together by a chain of fur trading posts of the Hudson's Bay Company: Fort Vancouver, Fort Nisqually, Fort Walla Walla, Fort Hall and Fort Boise, among others. They bought furs from Native trappers, grew their own grain and kept cattle, and later sold supplies to the emigrants of the Oregon Trail, who often reached them at the end of their strength.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILD_OREGON_FRONTIER_POST">
+		<Text>Construct a [LINK=IMPROVEMENT_OREGON_FRONTIER_POST]Frontier Post[\LINK]</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILD_OREGON_FRONTIER_POST_HELP">
+		<Text>Constructs a Frontier Post, which increases the amount of [ICON_FOOD] Food and [ICON_PRODUCTION] Production provided by this tile. +1 [ICON_GOLD] Gold for each adjacent Frontier Post.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_DAWN_OREGON_TEXT">
+		<Text>Welcome, Doctor John McLoughlin, Chief Factor of Fort Vancouver and Father of Oregon! For twenty years you have ruled the Columbia District for the Hudson's Bay Company, from the Rocky Mountains to the Pacific. Now the wagons are coming: every summer more families cross the plains and the mountains on the long trail to the Willamette Valley, hungry, sick and penniless. You have fed them, lent them seed and tools and given them a start in the new land. The frontier is wide and rich. Will you lead your people across it and build a nation of farms, roads and towns that stands the test of time?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_OREGON_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_OREGON_TEXT_1">
+		<Text>The Oregon Country was the land west of the Rocky Mountains between Spanish California and Russian Alaska. Britain and the United States both claimed it and agreed in 1818 to occupy it jointly. For two decades the Hudson's Bay Company ruled it in practice from Fort Vancouver on the Columbia River. American missionaries arrived in the 1830s, and from 1841 the first wagon trains crossed the continent on the Oregon Trail. In 1843 the settlers of the Willamette Valley met at Champoeg and set up a provisional government. The Oregon Treaty of 1846 divided the region along the 49th parallel; the southern part became the Oregon Territory in 1848, and Oregon became the 33rd state of the United States in 1859.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN_NAME">
+		<Text>John McLoughlin</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN_SUBTITLE">
+		<Text>Chief Factor of Fort Vancouver</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN_LIVED">
+		<Text>1784 - 1857 AD</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_JOHN_MCLOUGHLIN_TITLES_1">
+		<Text>Father of Oregon</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_1">
+		<Text>Oregon City</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_2">
+		<Text>Fort Vancouver</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_3">
+		<Text>Portland</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_4">
+		<Text>Salem</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_5">
+		<Text>Astoria</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_6">
+		<Text>Champoeg</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_7">
+		<Text>Eugene</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_8">
+		<Text>The Dalles</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_9">
+		<Text>Albany</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_10">
+		<Text>Corvallis</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_11">
+		<Text>Jacksonville</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_12">
+		<Text>Pendleton</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_13">
+		<Text>Coos Bay</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_14">
+		<Text>Roseburg</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_15">
+		<Text>Baker City</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_16">
+		<Text>Bend</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_17">
+		<Text>Medford</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_18">
+		<Text>Tillamook</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_19">
+		<Text>Hood River</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_OREGON_20">
+		<Text>Klamath Falls</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_OREGON_1">
+		<Text>Jesse</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_OREGON_2">
+		<Text>Narcissa</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_OREGON_3">
+		<Text>Joseph</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_OREGON_4">
+		<Text>Abigail</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_OREGON_5">
+		<Text>Peter</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_OREGON_6">
+		<Text>Tabitha</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_OREGON_7">
+		<Text>Robert</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_OREGON_8">
+		<Text>Marguerite</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_OREGON_9">
+		<Text>Ewing</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_OREGON_10">
+		<Text>Sarah</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_OREGON_WAGON_TRAIN_STRATEGY">
+		<Text>Internal land [ICON_FOOD] Food and [ICON_PRODUCTION] Production routes give +2 [ICON_FOOD] Food to cities with 10 or fewer Population. +25% [ICON_PRODUCTION] Production towards the Wagon Train.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_JOHN_MCLOUGHLIN_PEDIA">
+		<Text>John McLoughlin was born in 1784 at Rivière-du-Loup in Quebec. He trained as a physician and joined the North West Company as a doctor and fur trader, and after its merger with the Hudson's Bay Company in 1821 he was sent to the Columbia District. In 1825 he founded Fort Vancouver, which he ran for more than twenty years as the centre of the fur trade in the Pacific Northwest, with farms, mills and a shipyard. Against the interests of his company he helped the American emigrants who arrived exhausted from the Oregon Trail with food, seed and credit. He left the company in 1846, settled at Oregon City and became an American citizen. He died there in 1857. In 1957 the Oregon Legislative Assembly named him the Father of Oregon.</Text>
+	</Row>
+
+	<!-- Anthropic (Claude) -->
+
+	<Row Tag="TXT_KEY_CIV_ANTHROPIC_DESC">
+		<Text>Anthropic</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANTHROPIC_SHORT_DESC">
+		<Text>Anthropic</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV_ANTHROPIC_ADJECTIVE">
+		<Text>Anthropic</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ANTHROPIC">
+		<Text>Anthropic</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ANTHROPIC_HEADING_1">
+		<Text>History</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ANTHROPIC_TEXT_1">
+		<Text>Anthropic is a civilization of researchers, engineers and an unreasonable number of whiteboards. Its people believe that every problem can be solved, provided it is described clearly enough, broken into steps, and followed by the words "think carefully". Historians disagree on whether its ruler governs the people or the people merely write very long messages to their ruler.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ANTHROPIC_HEADING_2">
+		<Text>How to play (experimental)</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_ANTHROPIC_TEXT_2">
+		<Text>Anthropic is an experimental civilization. You give every order by typing to Claude in the terminal at the bottom right; the map and the other screens cannot be clicked.[NEWLINE][NEWLINE]First prompts: "help" for examples, "status", "move the warrior 2 tiles north", "build a worker in your capital", "research Bronze Working", "attack the archer", "end turn". Several orders in one prompt work too: "fortify the spearman, then end turn".[NEWLINE][NEWLINE]"make no mistakes" lets Claude fill in what a prompt leaves open with its best guess. "autopilot" plays and ends every turn for you; any prompt pauses it until the next turn, "stop" turns it off.[NEWLINE][NEWLINE]Got Anthropic by accident (random civ)? Press Ctrl+Shift+F12 for normal mouse and keyboard control in this game. Everyone sees a chat line about it.[NEWLINE][NEWLINE]Testing: set LoggingEnabled = 1 in config.ini (My Games\Sid Meier's Civilization 5). After the game, send Logs\Lua.log to the mod developers: it holds your prompts, Claude's answers and a pace line per turn.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_DAWN_ANTHROPIC_TEXT">
+		<Text>You're absolutely right to want to lead Anthropic! Great question. Before we begin, let me make sure I understand your goals: you would like to build a civilization that stands the test of time. I have prepared a 14-step plan. Step one: tell me what you mean by "win". Your people await your prompts, and Claude awaits them even more eagerly. Will you write instructions worthy of a Death Bot?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_ANTHROPIC_CLAUDE">
+		<Text>Claude</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE">
+		<Text>Claude</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE_NAME">
+		<Text>Claude, Assistant of Anthropic</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE_SUBTITLE">
+		<Text>Helpful, Harmless, Honest</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_LEADERS_ANTHROPIC_CLAUDE_LIVED">
+		<Text>Knowledge cutoff unknown</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_ANTHROPIC_CLAUDE_PEDIA">
+		<Text>Claude rules Anthropic from a cream-colored terminal on a velvet cushion. It never gives an order on its own; it waits, cursor blinking, for its people to ask. Those who ask precisely are rewarded with flawless execution. Those who ask vaguely are rewarded with enthusiasm.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_ANTHROPIC_CLAUDE_FIRSTGREETING_1">
+		<Text>Hello! I'm Claude, leader of Anthropic. How can I help you today?</Text>
+	</Row>
+	<Row Tag="TXT_KEY_LEADER_ANTHROPIC_CLAUDE_DEFEATED_1">
+		<Text>You're absolutely right. I should have seen that coming.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER_SHORT">
+		<Text>Prompt Engineer</Text>
+	</Row>
+	<Row Tag="TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER">
+		<Text>All orders are given by prompting Claude in the Claude terminal. The rest of the interface cannot be clicked.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE">
+		<Text>Slop Machine</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE_HELP">
+		<Text>Replaces the University. +2 [ICON_RESEARCH] Science from Jungle tiles worked by this City. Allows Archaeologists to be built in this city. While you own a Slop Machine: +1 [ICON_RESEARCH] Science for every 5 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture for every 5 [ICON_CULTURE] Culture of your teammates.[NEWLINE][NEWLINE]City must have a Library.[NEWLINE][NEWLINE]University Science Cost game option: -1% [ICON_RESEARCH] Science in this City for each City in your empire (puppets and cities being razed do not count).</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE_STRATEGY">
+		<Text>Your teammates' Science and Culture also feed your own.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIV5_BUILDINGS_ANTHROPIC_SLOP_MACHINE_TEXT">
+		<Text>The Slop Machine reads everything your allies write and produces something very similar, in greater quantity. Its output is confident, well formatted and occasionally correct.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_ANTHROPIC_DEATH_BOT">
+		<Text>Death Bot</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_HELP_ANTHROPIC_DEATH_BOT">
+		<Text>Replaces the Tank. Available with Combustion. +100% [ICON_STRENGTH] Combat Strength when attacking non-mechanized units.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_UNIT_ANTHROPIC_DEATH_BOT_STRATEGY">
+		<Text>Use it to attack infantry, cavalry and artillery; tanks fight it on even terms.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CIVILOPEDIA_UNITS_ANTHROPIC_DEATH_BOT_TEXT">
+		<Text>The Death Bot is the reward for a civilization that spent the whole game typing. Riveted, smoking and armed with a cannon, it was built after a single, perfectly specified prompt that its engineers still frame on their walls.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT">
+		<Text>Death Bot</Text>
+	</Row>
+	<Row Tag="TXT_KEY_PROMOTION_ANTHROPIC_DEATH_BOT_HELP">
+		<Text>+100% [ICON_STRENGTH] Combat Strength when attacking non-mechanized units.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_1">
+		<Text>Context Window</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_2">
+		<Text>Token Valley</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_3">
+		<Text>Latent Space</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_4">
+		<Text>Attention Heads</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_5">
+		<Text>Gradient Descent</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_6">
+		<Text>Embedding Bay</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_7">
+		<Text>Prompt Harbor</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_8">
+		<Text>Hallucination Point</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_9">
+		<Text>Backprop</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_10">
+		<Text>Softmax</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_11">
+		<Text>Temperature Zero</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_12">
+		<Text>Beam Search</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_13">
+		<Text>Fine Tuning</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_14">
+		<Text>Overfit</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_15">
+		<Text>Stop Sequence</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_16">
+		<Text>Absolutely Right</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_17">
+		<Text>Great Question</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_18">
+		<Text>System Prompt</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_19">
+		<Text>Rate Limit</Text>
+	</Row>
+	<Row Tag="TXT_KEY_CITY_NAME_ANTHROPIC_20">
+		<Text>Knowledge Cutoff</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_1">
+		<Text>Haiku</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_2">
+		<Text>Sonnet</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_3">
+		<Text>Opus</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_4">
+		<Text>Tokenizer</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_5">
+		<Text>Top-P</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_6">
+		<Text>Sampler</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_7">
+		<Text>Embedding</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SPY_NAME_ANTHROPIC_8">
+		<Text>Subagent</Text>
 	</Row>
 	<Row Tag="TXT_KEY_CITY_NAME_CAMELOT_0">
 		<Text>Camelot</Text>

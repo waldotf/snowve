@@ -518,7 +518,9 @@ function RefreshReligions()
 		end
 	end
 	
-	-- Snowve: a religion its founder renounced is still taken (CvGameReligions::CanFoundReligion)
+	-- Snowve: a religion its founder renounced is still taken (CvGameReligions::CanFoundReligion), its founder
+	-- included. This popup stays loaded, so the player who renounced it still has it selected from founding it:
+	-- drop that selection, as when someone else takes the selected religion, so they pick a new icon.
 	for row in GameInfo.Religions("Type <> 'RELIGION_PANTHEON'") do
 		local iOriginalFounder = Game.GetReligionOriginalFounder(row.ID);
 		if (iOriginalFounder >= 0 and takenReligions[row.ID] == nil) then
@@ -527,6 +529,12 @@ function RefreshReligions()
 				takenReligions[row.ID] = pFounder:GetName();
 			else
 				takenReligions[row.ID] = Locale.ConvertTextKey("TXT_KEY_CHOOSE_RELIGION_UNMET_PLAYER");
+			end
+			if (g_CurrentReligionID == row.ID) then
+				Controls.ReligionPanel:SetHide(true);
+				g_CurrentReligionID = nil;
+				g_CurrentReligionName = nil;
+				g_Beliefs = {};
 			end
 		end
 	end

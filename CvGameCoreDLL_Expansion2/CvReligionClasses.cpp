@@ -3483,12 +3483,31 @@ void CvCityReligions::DoPopulationChange(int iChange)
 }
 
 /// Note that a religion was founded here
+/// snowve: the Holy City always converts. The base game only added the new religion's pressure next to what was
+/// there, so a city with more pressure from other religions (or its pantheon) could keep its old majority, or none.
+/// Now the whole city follows the new religion, as after a Prophet: every other religion's followers and pressure go.
+/// A "founded here" record of another religion stays, at nothing, so a Holy City stays one (as AdoptPantheonFully).
 void CvCityReligions::DoReligionFounded(ReligionTypes eReligion)
 {
-	int iInitialPressure;
 	ReligionTypes eOldMajorityReligion = GetReligiousMajority();
 
-	iInitialPressure = GC.getRELIGION_INITIAL_FOUNDING_CITY_PRESSURE() * m_pCity->getPopulation();
+	ReligionInCityList kHolyCityRecords;
+	ReligionInCityList::iterator it;
+	for(it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
+	{
+		if(it->m_bFoundedHere && it->m_eReligion != eReligion)
+		{
+			kHolyCityRecords.push_back(CvReligionInCity(it->m_eReligion, true, 0, 0));
+		}
+	}
+
+	m_ReligionStatus.clear();
+	for(it = kHolyCityRecords.begin(); it != kHolyCityRecords.end(); ++it)
+	{
+		m_ReligionStatus.push_back(*it);
+	}
+
+	int iInitialPressure = GC.getRELIGION_INITIAL_FOUNDING_CITY_PRESSURE() * m_pCity->getPopulation();
 	CvReligionInCity newReligion(eReligion, true, 0, iInitialPressure);
 	m_ReligionStatus.push_back(newReligion);
 

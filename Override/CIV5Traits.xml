@@ -1177,6 +1177,11 @@
 			<TraitType>TRAIT_TAMGIAO</TraitType>
 			<PolicyType>POLICY_DUMMY_VIETNAM</PolicyType>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<TraitType>TRAIT_OREGON</TraitType>
+			<PolicyType>POLICY_DUMMY_OREGON</PolicyType>
+		</Row>
 		<Row>
 			<TraitType>TRAIT_CAMELOT_ROUND_TABLE</TraitType>
 			<PolicyType>POLICY_DUMMY_CAMELOT</PolicyType>
@@ -12322,8 +12327,24 @@
 			<ShortDescription>TXT_KEY_TRAIT_VEGAS_SHORT</ShortDescription>
 			<RandomUA>true</RandomUA>
 		</Row>
+		<!-- Oregon -->
 		<Row>
 			<ID>121</ID>
+			<Type>TRAIT_OREGON</Type>
+			<Description>TXT_KEY_TRAIT_OREGON</Description>
+			<ShortDescription>TXT_KEY_TRAIT_OREGON_SHORT</ShortDescription>
+			<ImprovementMaintenanceModifier>-50</ImprovementMaintenanceModifier>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<ID>122</ID>
+			<Type>TRAIT_ANTHROPIC_PROMPT_ENGINEER</Type>
+			<Description>TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER</Description>
+			<ShortDescription>TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER_SHORT</ShortDescription>
+			<ExcludeFromRandomUA>true</ExcludeFromRandomUA>
+		</Row>
+		<Row>
+			<ID>123</ID>
 			<Type>TRAIT_CAMELOT_ROUND_TABLE</Type>
 			<Description>TXT_KEY_TRAIT_CAMELOT_ROUND_TABLE_DESC</Description>
 			<ShortDescription>TXT_KEY_TRAIT_CAMELOT_ROUND_TABLE_SHORT_DESC</ShortDescription>

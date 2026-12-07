@@ -4373,6 +4373,11 @@
 			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<BuildingType>BUILDING_ANTHROPIC_SLOP_MACHINE</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
+		</Row>
 	</Building_ClassesNeededInCity>
 
 	<Table name="Building_DomainFreeExperiencePerGreatWork">
@@ -5917,6 +5922,13 @@
 			<BuildingType>BUILDING_MARAGHEH</BuildingType>
 			<FeatureType>FEATURE_VOLCANO</FeatureType>
 			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<BuildingType>BUILDING_ANTHROPIC_SLOP_MACHINE</BuildingType>
+			<FeatureType>FEATURE_JUNGLE</FeatureType>
+			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>2</Yield>
 		</Row>
 	</Building_FeatureYieldChanges>
@@ -8380,6 +8392,22 @@
 			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
 			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
 			<Flavor>25</Flavor>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<BuildingType>BUILDING_ANTHROPIC_SLOP_MACHINE</BuildingType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>50</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ANTHROPIC_SLOP_MACHINE</BuildingType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ANTHROPIC_SLOP_MACHINE</BuildingType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>10</Flavor>
 		</Row>
 	</Building_Flavors>
 
@@ -15783,6 +15811,12 @@
 			<BuildingType>BUILDING_SHERKAT_NAFT</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>10</Yield>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<BuildingType>BUILDING_ANTHROPIC_SLOP_MACHINE</BuildingType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>28</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_CAMELOT_GERAINT</BuildingType>
@@ -63638,14 +63672,13 @@
 			<Help>TXT_KEY_WONDER_ANNISTON_ARMORY_HELP</Help>
 			<Quote>TXT_KEY_WONDER_ANNISTON_ARMORY_QUOTE</Quote>
 			<NukeImmune>true</NukeImmune>
-			<Cost>1060</Cost>
+			<Cost>1203</Cost>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>100</ConquestProb>
 			<BuildingClass>BUILDINGCLASS_ANNISTON_ARMORY</BuildingClass>
 			<ArtDefineTag>ART_DEF_BUILDING_MILITARY_ACADEMY</ArtDefineTag>
-			<MaxStartEra>ERA_MODERN</MaxStartEra>
-			<PrereqTech>TECH_BALLISTICS</PrereqTech>
+			<PrereqTech>TECH_COMBINED_ARMS</PrereqTech>
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 			<GreatPeopleRateChange>1</GreatPeopleRateChange>
 			<DisplayPosition>2</DisplayPosition>
@@ -63654,8 +63687,146 @@
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
 			<IconAtlas>ANNISTON_ARMORY_WONDER</IconAtlas>
 		</Row>
+		<!-- Anthropic -->
 		<Row>
 			<ID>447</ID>
+			<Type>BUILDING_ANTHROPIC_SLOP_MACHINE</Type>
+			<Description>TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE</Description>
+			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_ANTHROPIC_SLOP_MACHINE_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE_HELP</Help>
+			<GoldMaintenance>2</GoldMaintenance>
+			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
+			<TeamShare>false</TeamShare>
+			<Water>false</Water>
+			<River>false</River>
+			<FreshWater>false</FreshWater>
+			<Mountain>false</Mountain>
+			<NearbyMountainRequired>false</NearbyMountainRequired>
+			<Hill>false</Hill>
+			<Flat>false</Flat>
+			<FoundsReligion>false</FoundsReligion>
+			<IsReligious>false</IsReligious>
+			<BorderObstacle>false</BorderObstacle>
+			<PlayerBorderObstacle>false</PlayerBorderObstacle>
+			<Capital>false</Capital>
+			<GoldenAge>false</GoldenAge>
+			<MapCentering>false</MapCentering>
+			<NeverCapture>false</NeverCapture>
+			<NukeImmune>false</NukeImmune>
+			<AllowsWaterRoutes>false</AllowsWaterRoutes>
+			<ExtraLuxuries>false</ExtraLuxuries>
+			<DiplomaticVoting>false</DiplomaticVoting>
+			<AffectSpiesNow>false</AffectSpiesNow>
+			<NullifyInfluenceModifier>false</NullifyInfluenceModifier>
+			<Cost>160</Cost>
+			<FaithCost>300</FaithCost>
+			<LeagueCost>0</LeagueCost>
+			<UnlockedByBelief>true</UnlockedByBelief>
+			<UnlockedByLeague>false</UnlockedByLeague>
+			<HolyCity>false</HolyCity>
+			<NumCityCostMod>0</NumCityCostMod>
+			<HurryCostModifier>15</HurryCostModifier>
+			<MinAreaSize>-1</MinAreaSize>
+			<ConquestProb>66</ConquestProb>
+			<CitiesPrereq>0</CitiesPrereq>
+			<LevelPrereq>0</LevelPrereq>
+			<CultureRateModifier>0</CultureRateModifier>
+			<GlobalCultureRateModifier>0</GlobalCultureRateModifier>
+			<GreatPeopleRateModifier>0</GreatPeopleRateModifier>
+			<GlobalGreatPeopleRateModifier>0</GlobalGreatPeopleRateModifier>
+			<GreatGeneralRateModifier>0</GreatGeneralRateModifier>
+			<GreatPersonExpendGold>0</GreatPersonExpendGold>
+			<GoldenAgeModifier>0</GoldenAgeModifier>
+			<UnitUpgradeCostMod>0</UnitUpgradeCostMod>
+			<Experience>0</Experience>
+			<GlobalExperience>0</GlobalExperience>
+			<FoodKept>0</FoodKept>
+			<Airlift>false</Airlift>
+			<AirModifier>0</AirModifier>
+			<NukeModifier>0</NukeModifier>
+			<NukeExplosionRand>0</NukeExplosionRand>
+			<HealRateChange>0</HealRateChange>
+			<Happiness>0</Happiness>
+			<UnmoddedHappiness>0</UnmoddedHappiness>
+			<UnhappinessModifier>0</UnhappinessModifier>
+			<HappinessPerCity>0</HappinessPerCity>
+			<HappinessPerXPolicies>0</HappinessPerXPolicies>
+			<CityCountUnhappinessMod>0</CityCountUnhappinessMod>
+			<NoOccupiedUnhappiness>false</NoOccupiedUnhappiness>
+			<WorkerSpeedModifier>0</WorkerSpeedModifier>
+			<MilitaryProductionModifier>0</MilitaryProductionModifier>
+			<SpaceProductionModifier>0</SpaceProductionModifier>
+			<GlobalSpaceProductionModifier>0</GlobalSpaceProductionModifier>
+			<BuildingProductionModifier>0</BuildingProductionModifier>
+			<WonderProductionModifier>0</WonderProductionModifier>
+			<CityConnectionTradeRouteModifier>0</CityConnectionTradeRouteModifier>
+			<CapturePlunderModifier>0</CapturePlunderModifier>
+			<PolicyCostModifier>0</PolicyCostModifier>
+			<PlotCultureCostModifier>0</PlotCultureCostModifier>
+			<GlobalPlotCultureCostModifier>0</GlobalPlotCultureCostModifier>
+			<PlotBuyCostModifier>0</PlotBuyCostModifier>
+			<GlobalPlotBuyCostModifier>0</GlobalPlotBuyCostModifier>
+			<GlobalPopulationChange>0</GlobalPopulationChange>
+			<TechShare>0</TechShare>
+			<FreeTechs>0</FreeTechs>
+			<FreePolicies>0</FreePolicies>
+			<FreeGreatPeople>0</FreeGreatPeople>
+			<MedianTechPercentChange>0</MedianTechPercentChange>
+			<Gold>0</Gold>
+			<AllowsRangeStrike>false</AllowsRangeStrike>
+			<Espionage>false</Espionage>
+			<AllowsFoodTradeRoutes>false</AllowsFoodTradeRoutes>
+			<AllowsProductionTradeRoutes>false</AllowsProductionTradeRoutes>
+			<Defense>0</Defense>
+			<ExtraCityHitPoints>0</ExtraCityHitPoints>
+			<GlobalDefenseMod>0</GlobalDefenseMod>
+			<MinorFriendshipChange>0</MinorFriendshipChange>
+			<VictoryPoints>0</VictoryPoints>
+			<ExtraMissionarySpreads>0</ExtraMissionarySpreads>
+			<ReligiousPressureModifier>0</ReligiousPressureModifier>
+			<EspionageModifier>0</EspionageModifier>
+			<GlobalEspionageModifier>0</GlobalEspionageModifier>
+			<ExtraSpies>0</ExtraSpies>
+			<SpyRankChange>0</SpyRankChange>
+			<InstantSpyRankChange>0</InstantSpyRankChange>
+			<TradeRouteRecipientBonus>0</TradeRouteRecipientBonus>
+			<TradeRouteTargetBonus>0</TradeRouteTargetBonus>
+			<NumTradeRouteBonus>0</NumTradeRouteBonus>
+			<LandmarksTourismPercent>0</LandmarksTourismPercent>
+			<InstantMilitaryIncrease>0</InstantMilitaryIncrease>
+			<GreatWorksTourismModifier>0</GreatWorksTourismModifier>
+			<XBuiltTriggersIdeologyChoice>0</XBuiltTriggersIdeologyChoice>
+			<TradeRouteSeaDistanceModifier>0</TradeRouteSeaDistanceModifier>
+			<TradeRouteSeaGoldBonus>0</TradeRouteSeaGoldBonus>
+			<TradeRouteLandDistanceModifier>0</TradeRouteLandDistanceModifier>
+			<TradeRouteLandGoldBonus>0</TradeRouteLandGoldBonus>
+			<CityStateTradeRouteProductionModifier>0</CityStateTradeRouteProductionModifier>
+			<GreatScientistBeakerModifier>0</GreatScientistBeakerModifier>
+			<BuildingClass>BUILDINGCLASS_UNIVERSITY</BuildingClass>
+			<ArtDefineTag>ART_DEF_BUILDING_UNIVERSITY</ArtDefineTag>
+			<TechEnhancedTourism>0</TechEnhancedTourism>
+			<PrereqTech>TECH_EDUCATION</PrereqTech>
+			<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+			<SpecialistCount>2</SpecialistCount>
+			<GreatWorkCount>0</GreatWorkCount>
+			<SpecialistExtraCulture>0</SpecialistExtraCulture>
+			<GreatPeopleRateChange>0</GreatPeopleRateChange>
+			<ExtraLeagueVotes>0</ExtraLeagueVotes>
+			<CityWall>false</CityWall>
+			<DisplayPosition>0</DisplayPosition>
+			<PortraitIndex>3</PortraitIndex>
+			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<IconAtlas>ANTHROPIC_ATLAS</IconAtlas>
+			<ArtInfoCulturalVariation>false</ArtInfoCulturalVariation>
+			<ArtInfoEraVariation>false</ArtInfoEraVariation>
+			<ArtInfoRandomVariation>false</ArtInfoRandomVariation>
+			<MountainScienceYield>0</MountainScienceYield>
+			<CityStateTradeRouteGoldModifier>0</CityStateTradeRouteGoldModifier>
+			<FreeFlatFaith>0</FreeFlatFaith>
+		</Row>
+		<Row>
+			<ID>448</ID>
 			<Type>BUILDING_CAMELOT_LANCELOT</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_LANCELOT</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63677,7 +63848,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>448</ID>
+			<ID>449</ID>
 			<Type>BUILDING_CAMELOT_GAWAIN</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_GAWAIN</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63700,7 +63871,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>449</ID>
+			<ID>450</ID>
 			<Type>BUILDING_CAMELOT_GERAINT</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_GERAINT</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63722,7 +63893,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>450</ID>
+			<ID>451</ID>
 			<Type>BUILDING_CAMELOT_PERCIVAL</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_PERCIVAL</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63745,7 +63916,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>451</ID>
+			<ID>452</ID>
 			<Type>BUILDING_CAMELOT_BORS</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_BORS</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63768,7 +63939,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>452</ID>
+			<ID>453</ID>
 			<Type>BUILDING_CAMELOT_LAMORAK</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_LAMORAK</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63791,7 +63962,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>453</ID>
+			<ID>454</ID>
 			<Type>BUILDING_CAMELOT_TRISTAN</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_TRISTAN</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63814,7 +63985,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>454</ID>
+			<ID>455</ID>
 			<Type>BUILDING_CAMELOT_KAY</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_KAY</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63836,7 +64007,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>455</ID>
+			<ID>456</ID>
 			<Type>BUILDING_CAMELOT_BEDIVERE</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_BEDIVERE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63860,7 +64031,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>456</ID>
+			<ID>457</ID>
 			<Type>BUILDING_CAMELOT_DAGONET</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_DAGONET</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63884,7 +64055,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>457</ID>
+			<ID>458</ID>
 			<Type>BUILDING_CAMELOT_PELLINORE</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_PELLINORE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63907,7 +64078,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>458</ID>
+			<ID>459</ID>
 			<Type>BUILDING_CAMELOT_LIONEL</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_LIONEL</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63930,7 +64101,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>459</ID>
+			<ID>460</ID>
 			<Type>BUILDING_CAMELOT_GARETH</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_GARETH</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63954,7 +64125,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>460</ID>
+			<ID>461</ID>
 			<Type>BUILDING_CAMELOT_ECTOR</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_ECTOR</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>
@@ -63977,7 +64148,7 @@
 			<IconAtlas>CAMELOT_UNIT_ATLAS</IconAtlas>
 		</Row>
 		<Row>
-			<ID>461</ID>
+			<ID>462</ID>
 			<Type>BUILDING_CAMELOT_CASTLE_MARK</Type>
 			<Description>TXT_KEY_BUILDING_CAMELOT_CASTLE_MARK</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CAMELOT_HIDDEN_PEDIA</Civilopedia>

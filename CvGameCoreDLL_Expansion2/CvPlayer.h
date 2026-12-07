@@ -517,6 +517,7 @@ public:
 	// Culture
 
 	int GetTotalJONSCulturePerTurnTimes100() const;
+	int GetTotalJONSCulturePerTurnTimes100Impl(bool bIncludeSlopMachine) const;
 	int GetJONSCulturePerTurnFromCitiesTimes100() const;
 	int GetJONSCulturePerTurnFromExcessHappinessTimes100() const;
 	int GetTotalJONSCulturePerTurn() const;
@@ -1343,6 +1344,9 @@ public:
 
 	int GetScience() const;
 	int GetScienceTimes100() const;
+	int GetScienceTimes100Impl(bool bIncludeSlopMachine) const;
+	// Anthropic's Slop Machine: +1 Science / Culture per 5 of the teammates' own
+	int GetSlopMachineYieldTimes100(YieldTypes eYield) const;
 
 	int GetScienceFromCitiesTimes100(bool bIgnoreTrade) const;
 	int GetScienceFromOtherPlayersTimes100() const;

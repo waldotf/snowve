@@ -704,6 +704,11 @@
 			<FriendlyName>Moai Statues</FriendlyName>
 		</Row>
 		<Row>
+			<Type>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</Type>
+			<LandmarkType>Improvement</LandmarkType>
+			<FriendlyName>Moai Statues (River)</FriendlyName>
+		</Row>
+		<Row>
 			<Type>ART_DEF_FEATURE_HADRIANS_WALL_1</Type>
 			<LandmarkType>Improvement</LandmarkType>
 			<FriendlyName>Hadrians Wall 1</FriendlyName>
@@ -992,6 +997,12 @@
 			<Type>ART_DEF_IMPROVEMENT_MC_MAORI_PA</Type>
 			<LandmarkType>Improvement</LandmarkType>
 			<FriendlyName>Pa</FriendlyName>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>ART_DEF_IMPROVEMENT_OREGON_FRONTIER_POST</Type>
+			<LandmarkType>Improvement</LandmarkType>
+			<FriendlyName>Frontier Post</FriendlyName>
 		</Row>
 	</ArtDefine_LandmarkTypes>
 
@@ -4461,6 +4472,48 @@
 			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
 			<TerrainContour>0</TerrainContour>
 		</Row>
+		<!-- Snowve: Moai with no coast (river ones), drawn via IMPROVEMENT_MOAI_RIVER_ART: SNAPSHOT, since
+		     the SPECIAL handler above places the statues relative to the coast and draws nothing without one. -->
+		<Row>
+			<Era>Any</Era>
+			<State>UnderConstruction</State>
+			<Scale>1</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>HB_Moai_Statues.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
+		<Row>
+			<Era>Any</Era>
+			<State>Constructed</State>
+			<Scale>1</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>Moai_Statues.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
+		<Row>
+			<Era>Any</Era>
+			<State>Pillaged</State>
+			<Scale>1</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>PL_Moai_Statues.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
+		<Row>
+			<Era>Any</Era>
+			<State>Pillaged</State>
+			<Scale>1</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>PL_Moai_Statues_FX.fxsxml</Model>
+			<TerrainContour>0</TerrainContour>
+		</Row>
 		<Row>
 			<Era>Any</Era>
 			<State>Any</State>
@@ -7433,6 +7486,37 @@
 			<Model>pa_pl.fxsxml</Model>
 			<TerrainContour>1</TerrainContour>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Era>Any</Era>
+			<State>UnderConstruction</State>
+			<Scale>0.9</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>FTPHB.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
+		<Row>
+			<Era>Any</Era>
+			<State>Constructed</State>
+			<Scale>0.9</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>FTP.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
+		<Row>
+			<Era>Any</Era>
+			<State>Pillaged</State>
+			<Scale>0.9</Scale>
+			<ImprovementType>ART_DEF_IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
+			<Model>FTPPL.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
 	</ArtDefine_Landmarks>
 
 	<ArtDefine_StrategicView>
@@ -8422,6 +8506,11 @@
 			<Asset>SV_Moai.dds</Asset>
 		</Row>
 		<Row>
+			<StrategicViewType>ART_DEF_IMPROVEMENT_MOAI_STATUES_RIVER</StrategicViewType>
+			<TileType>Improvement</TileType>
+			<Asset>SV_Moai.dds</Asset>
+		</Row>
+		<Row>
 			<StrategicViewType>ART_DEF_UNIT_U_DANISH_BERSERKER</StrategicViewType>
 			<TileType>Unit</TileType>
 			<Asset>SV_Berserker.dds</Asset>
@@ -9140,6 +9229,17 @@
 			<StrategicViewType>ART_DEF_UNIT_MC_ZABONAH</StrategicViewType>
 			<TileType>Unit</TileType>
 			<Asset>sv_Zabonah.dds</Asset>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<StrategicViewType>ART_DEF_UNIT_OREGON_WAGON_TRAIN</StrategicViewType>
+			<TileType>Unit</TileType>
+			<Asset>sv_oregon_wagon.dds</Asset>
+		</Row>
+		<Row>
+			<StrategicViewType>ART_DEF_IMPROVEMENT_OREGON_FRONTIER_POST</StrategicViewType>
+			<TileType>Improvement</TileType>
+			<Asset>sv_oregon_frontier_post.dds</Asset>
 		</Row>
 	</ArtDefine_StrategicView>
 
@@ -10854,6 +10954,12 @@
 			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_MC_GRANADINECAVALRY</UnitMemberInfoType>
 			<NumMembers>5</NumMembers>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<UnitInfoType>ART_DEF_UNIT_OREGON_WAGON_TRAIN</UnitInfoType>
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_OREGON_WAGON_TRAIN</UnitMemberInfoType>
+			<NumMembers>2</NumMembers>
+		</Row>
 	</ArtDefine_UnitInfoMemberInfos>
 
 	<ArtDefine_UnitInfos>
@@ -12037,6 +12143,12 @@
 			<Formation>DefaultCavalry</Formation>
 		</Row>
 
+		<!-- Oregon -->
+		<Row>
+			<Type>ART_DEF_UNIT_OREGON_WAGON_TRAIN</Type>
+			<DamageStates>1</DamageStates>
+			<Formation>ChariotElephant</Formation>
+		</Row>
 	</ArtDefine_UnitInfos>
 
 	<ArtDefine_UnitMemberCombatWeapons>
@@ -17744,6 +17856,12 @@
 			<ReformBeforeCombat>1</ReformBeforeCombat>
 			<OnlyTurnInMovementActions>1</OnlyTurnInMovementActions>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<UnitMemberType>ART_DEF_UNIT_MEMBER_OREGON_WAGON_TRAIN</UnitMemberType>
+			<EnableActions>Idle Death BombardDefend Run</EnableActions>
+			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
+		</Row>
 	</ArtDefine_UnitMemberCombats>
 
 	<ArtDefine_UnitMemberInfos>
@@ -20055,6 +20173,14 @@
 			<Model>MC_GranadineCavalry.fxsxml</Model>
 			<MaterialTypeTag>CLOTH</MaterialTypeTag>
 			<MaterialTypeSoundOverrideTag>FLESH</MaterialTypeSoundOverrideTag>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Type>ART_DEF_UNIT_MEMBER_OREGON_WAGON_TRAIN</Type>
+			<Scale>0.11999999731779</Scale>
+			<Model>SupplyTrain.fxsxml</Model>
+			<MaterialTypeTag>CLOTH</MaterialTypeTag>
+			<MaterialTypeSoundOverrideTag>WOODSM</MaterialTypeSoundOverrideTag>
 		</Row>
 	</ArtDefine_UnitMemberInfos>
 
@@ -25207,8 +25333,42 @@
 			<Blue>0.73</Blue>
 			<Alpha>1</Alpha>
 		</Row>
+		<!-- Oregon -->
 		<Row>
 			<ID>385</ID>
+			<Type>COLOR_PLAYER_OREGON_ICON</Type>
+			<Red>0.41568627450980394</Red>
+			<Green>0.24313725490196078</Green>
+			<Blue>0.1568627450980392</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<ID>386</ID>
+			<Type>COLOR_PLAYER_OREGON_BACKGROUND</Type>
+			<Red>0.7137254901960784</Red>
+			<Green>0.807843137254902</Green>
+			<Blue>0.5098039215686274</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<ID>387</ID>
+			<Type>COLOR_PLAYER_ANTHROPIC_ICON</Type>
+			<Red>0.96</Red>
+			<Green>0.93</Green>
+			<Blue>0.86</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<ID>388</ID>
+			<Type>COLOR_PLAYER_ANTHROPIC_BACKGROUND</Type>
+			<Red>0.78</Red>
+			<Green>0.40</Green>
+			<Blue>0.25</Blue>
+			<Alpha>1</Alpha>
+		</Row>
+		<Row>
+			<ID>389</ID>
 			<Type>COLOR_PLAYER_CAMELOT_ICON</Type>
 			<Red>0.886</Red>
 			<Green>0.729</Green>
@@ -25216,7 +25376,7 @@
 			<Alpha>1</Alpha>
 		</Row>
 		<Row>
-			<ID>386</ID>
+			<ID>390</ID>
 			<Type>COLOR_PLAYER_CAMELOT_BACKGROUND</Type>
 			<Red>0.227</Red>
 			<Green>0.094</Green>
@@ -41331,6 +41491,211 @@
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<Atlas>OREGON_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>OregonAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>OregonAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>OregonAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>OregonAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>OregonAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>OregonAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>OregonAlpha_128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>OregonAlpha_80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>OregonAlpha_64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>OregonAlpha_48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>OregonAlpha_45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>OregonAlpha_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>OregonAlpha_24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>OregonAlpha_16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>OREGON_WAGON_FLAG_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>OregonWagonFlag_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<Atlas>ANTHROPIC_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>AnthropicAtlas_256.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>AnthropicAtlas_128.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>AnthropicAtlas_80.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>AnthropicAtlas_64.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>AnthropicAtlas_45.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>AnthropicAtlas_32.dds</Filename>
+			<IconsPerRow>2</IconsPerRow>
+			<IconsPerColumn>2</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>AnthropicAlpha_128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>AnthropicAlpha_80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>AnthropicAlpha_64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>48</IconSize>
+			<Filename>AnthropicAlpha_48.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>AnthropicAlpha_45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>AnthropicAlpha_32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>24</IconSize>
+			<Filename>AnthropicAlpha_24.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>ANTHROPIC_ALPHA_ATLAS</Atlas>
+			<IconSize>16</IconSize>
+			<Filename>AnthropicAlpha_16.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
 		<Row>
 			<Atlas>CAMELOT_ICON_ATLAS</Atlas>
 			<IconSize>256</IconSize>
@@ -42841,8 +43206,24 @@
 			<SecondaryColor>COLOR_PLAYER_VEGAS_BACKGROUND</SecondaryColor>
 			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
 		</Row>
+		<!-- Oregon -->
 		<Row>
 			<ID>183</ID>
+			<Type>PLAYERCOLOR_OREGON</Type>
+			<PrimaryColor>COLOR_PLAYER_OREGON_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_OREGON_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<!-- Anthropic -->
+		<Row>
+			<ID>184</ID>
+			<Type>PLAYERCOLOR_ANTHROPIC</Type>
+			<PrimaryColor>COLOR_PLAYER_ANTHROPIC_ICON</PrimaryColor>
+			<SecondaryColor>COLOR_PLAYER_ANTHROPIC_BACKGROUND</SecondaryColor>
+			<TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+		</Row>
+		<Row>
+			<ID>185</ID>
 			<Type>PLAYERCOLOR_CAMELOT</Type>
 			<PrimaryColor>COLOR_PLAYER_CAMELOT_BACKGROUND</PrimaryColor>
 			<SecondaryColor>COLOR_PLAYER_CAMELOT_ICON</SecondaryColor>

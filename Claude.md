@@ -909,8 +909,13 @@ is hidden. Lobby option
   `tests/verify_xml.py` (`check_draft_civs`) fails while a playable civ has no line, or a line names no playable civ;
   `check_doc_draft_tiers` fails while `docs/Civilizations.md` shows a different tier or rating. The pre-commit hook
   runs both when either file is staged, even with no XML staged.
-- **Adding or editing a civ: ask the author for its drafter tier and rating** (or whether they should change)
-  before committing, and change its line in `UI/SnowveDraftCivs.lua` in the same commit.
+- **Not drafted:** a playable civ the author wants out of the drafter (Oregon, Anthropic) goes in
+  `SnowveNotDraftedCivs` at the end of the same file instead of the tier list; it can still be picked by hand. The
+  drafter never reads that list; it only tells both checks the civ's missing tier is deliberate. Its section in
+  `docs/Civilizations.md` says `**Drafter tier**: not drafted`, and it still counts in **Total Civilizations**.
+- **Adding or editing a civ: ask the author for its drafter tier and rating** (or whether they should change, or
+  whether it should be drafted at all) before committing, and change its line in `UI/SnowveDraftCivs.lua` in the
+  same commit.
 - **Keep the tiers balanced.** When changing or adding a ranking, shuffle civs between neighbouring tiers so every
   tier keeps about the same number of civs (22 or 23 each with 113 civs, as of the Han move). By Tier draws all of
   a lobby's picks from one tier, so a thin tier runs out first ("Tier X has only N civs"). Move the civs closest to
@@ -975,7 +980,7 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
   the base game's TopPanel and Religion Overview call it with no argument; game-state Lua must pass a player.
 - **Pantheons**: `CanCreatePantheon` no longer refuses once a religion is enhanced.
 - **Renouncement**: only with the lobby option Allow Renouncement (`GAMEOPTION_SNOWVE_RENOUNCEMENT`, `GameOptions`
-  ID 60, off by default, listed under Rules): `CanRenounceReligion` checks it, so without it the button stays hidden
+  ID 60, on by default, listed under Rules): `CanRenounceReligion` checks it, so without it the button stays hidden
   and `DoRenounceReligion` ignores the message. The Religion Overview's button (a copy of BNW's screen; EUI ships none) sends
   `Network.SendGiftUnit( -1, -12 )`; `CvGameReligions::DoRenounceReligion` runs on every client. It sets the
   religion's `m_eFounder` to `NO_PLAYER` (`m_eOriginalFounder` keeps the founder; `CvReligion` save version 5) and
@@ -988,6 +993,10 @@ keep it in step with the C++. If a new top-level folder holds non-game `.xml`/`.
   (conversion payouts, spread doubling tech, city-state friendship, Lua `Game.GetFounder`, which returns -1).
   **Code that reads a religion's founder must handle `NO_PLAYER`.** World Religions and Beliefs list renounced
   religions from `Game.GetReligionOriginalFounder`. Reset Turn is blocked for the rest of the turn.
+  `CvPlayer::GetScoreFromReligion` sums every religion whose original founder is the player, renounced ones too.
+  A renounced religion can't be founded again, by anyone: `CanFoundReligion` refuses it (its `m_eFounder` is
+  `NO_PLAYER`, so it counts as another player's), and `UI/ChooseReligionPopup.lua` greys its icon out and drops it if
+  it is still the popup's remembered selection (the renouncer's, from founding it).
 - The player's next pantheon (`FoundPantheon` with `HasRenouncedReligion`) runs `CvCityReligions::AdoptPantheonFully`
   in each of its cities: the pantheon gets the whole population at 1000 pressure per citizen, like
   `AdoptReligionFully`, other religions are cleared, and other religions' `m_bFoundedHere` records stay at zero so

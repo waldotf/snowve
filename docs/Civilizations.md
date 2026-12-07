@@ -15,117 +15,119 @@ This document provides comprehensive information about the civilizations availab
 2. [Aksum](#aksum)
 3. [America](#america)
 4. [Anglican England](#anglican-england)
-5. [Arabia](#arabia)
-6. [Argentina](#argentina)
-7. [Armenia](#armenia)
-8. [Assyria](#assyria)
-9. [Australia](#australia)
-10. [Austria](#austria)
-11. [Ayyubids](#ayyubids)
-12. [Aztecs](#aztecs)
-13. [Babylon](#babylon)
-14. [Belgium](#belgium)
-15. [Boers](#boers)
-16. [Bolivia](#bolivia)
-17. [Brazil](#brazil)
-18. [Brunei](#brunei)
-19. [Bulgaria](#bulgaria)
-20. [Burma](#burma)
-21. [Byzantium](#byzantium)
-22. [California](#california)
-23. [Camelot](#camelot)
-24. [Canada](#canada)
-25. [Carthage](#carthage)
-26. [Celts](#celts)
-27. [Chile](#chile)
-28. [China](#china)
-29. [Croatia](#croatia)
-30. [Cuba](#cuba)
-31. [Denmark](#denmark)
-32. [Egypt](#egypt)
-33. [England](#england)
-34. [Ethiopia](#ethiopia)
-35. [Finland](#finland)
-36. [France](#france)
-37. [Franks](#franks)
-38. [Gauls](#gauls)
-39. [Germany](#germany)
-40. [Golden Horde](#golden-horde)
-41. [Goths](#goths)
-42. [Greece](#greece)
-43. [Han](#han)
-44. [Hittites](#hittites)
-45. [Hungary](#hungary)
-46. [Huns](#huns)
-47. [Inca](#inca)
-48. [India](#india)
-49. [Indonesia](#indonesia)
-50. [Iran](#iran)
-51. [Ireland](#ireland)
-52. [Iroquois](#iroquois)
-53. [Israel](#israel)
-54. [Italy](#italy)
-55. [Japan](#japan)
-56. [Jerusalem](#jerusalem)
-57. [Khmer](#khmer)
-58. [Kilwa](#kilwa)
-59. [Kongo](#kongo)
-60. [Korea](#korea)
-61. [Las Vegas](#las-vegas)
-62. [Lithuania](#lithuania)
-63. [Macedonia](#macedonia)
-64. [Madagascar](#madagascar)
-65. [Manchuria](#manchuria)
-66. [Maori](#maori)
-67. [Maurya](#maurya)
-68. [Maya](#maya)
-69. [Mexico](#mexico)
-70. [Mongolia](#mongolia)
-71. [Moors](#moors)
-72. [Morocco](#morocco)
-73. [Mysore](#mysore)
-74. [Nabataea](#nabataea)
-75. [Netherlands](#netherlands)
-76. [New Zealand](#new-zealand)
-77. [Normandy](#normandy)
-78. [Norway](#norway)
-79. [Nubia](#nubia)
-80. [Oman](#oman)
-81. [Ottomans](#ottomans)
-82. [Papal States](#papal-states)
-83. [People's Republic of China](#peoples-republic-of-china)
-84. [Persia](#persia)
-85. [Philippines](#philippines)
-86. [Phoenicia](#phoenicia)
-87. [Poland](#poland)
-88. [Polynesia](#polynesia)
-89. [Portugal](#portugal)
-90. [Prussia](#prussia)
-91. [Quebec](#quebec)
-92. [Romania](#romania)
-93. [Rome](#rome)
-94. [Russia](#russia)
-95. [Scotland](#scotland)
-96. [Shoshone](#shoshone)
-97. [Siam](#siam)
-98. [Sioux](#sioux)
-99. [Songhai](#songhai)
-100. [Spain](#spain)
-101. [Sumeria](#sumeria)
-102. [Sweden](#sweden)
-103. [Switzerland](#switzerland)
-104. [The UAE](#the-uae)
-105. [Tibet](#tibet)
-106. [Timurids](#timurids)
-107. [Tokugawa Shogunate](#tokugawa-shogunate)
-108. [Tonga](#tonga)
-109. [Turkey](#turkey)
-110. [Ukraine](#ukraine)
-111. [Venice](#venice)
-112. [Vietnam](#vietnam)
-113. [Wales](#wales)
-114. [Zimbabwe](#zimbabwe)
-115. [Zulus](#zulus)
+5. [Anthropic](#anthropic)
+6. [Arabia](#arabia)
+7. [Argentina](#argentina)
+8. [Armenia](#armenia)
+9. [Assyria](#assyria)
+10. [Australia](#australia)
+11. [Austria](#austria)
+12. [Ayyubids](#ayyubids)
+13. [Aztecs](#aztecs)
+14. [Babylon](#babylon)
+15. [Belgium](#belgium)
+16. [Boers](#boers)
+17. [Bolivia](#bolivia)
+18. [Brazil](#brazil)
+19. [Brunei](#brunei)
+20. [Bulgaria](#bulgaria)
+21. [Burma](#burma)
+22. [Byzantium](#byzantium)
+23. [California](#california)
+24. [Camelot](#camelot)
+25. [Canada](#canada)
+26. [Carthage](#carthage)
+27. [Celts](#celts)
+28. [Chile](#chile)
+29. [China](#china)
+30. [Croatia](#croatia)
+31. [Cuba](#cuba)
+32. [Denmark](#denmark)
+33. [Egypt](#egypt)
+34. [England](#england)
+35. [Ethiopia](#ethiopia)
+36. [Finland](#finland)
+37. [France](#france)
+38. [Franks](#franks)
+39. [Gauls](#gauls)
+40. [Germany](#germany)
+41. [Golden Horde](#golden-horde)
+42. [Goths](#goths)
+43. [Greece](#greece)
+44. [Han](#han)
+45. [Hittites](#hittites)
+46. [Hungary](#hungary)
+47. [Huns](#huns)
+48. [Inca](#inca)
+49. [India](#india)
+50. [Indonesia](#indonesia)
+51. [Iran](#iran)
+52. [Ireland](#ireland)
+53. [Iroquois](#iroquois)
+54. [Israel](#israel)
+55. [Italy](#italy)
+56. [Japan](#japan)
+57. [Jerusalem](#jerusalem)
+58. [Khmer](#khmer)
+59. [Kilwa](#kilwa)
+60. [Kongo](#kongo)
+61. [Korea](#korea)
+62. [Las Vegas](#las-vegas)
+63. [Lithuania](#lithuania)
+64. [Macedonia](#macedonia)
+65. [Madagascar](#madagascar)
+66. [Manchuria](#manchuria)
+67. [Maori](#maori)
+68. [Maurya](#maurya)
+69. [Maya](#maya)
+70. [Mexico](#mexico)
+71. [Mongolia](#mongolia)
+72. [Moors](#moors)
+73. [Morocco](#morocco)
+74. [Mysore](#mysore)
+75. [Nabataea](#nabataea)
+76. [Netherlands](#netherlands)
+77. [New Zealand](#new-zealand)
+78. [Normandy](#normandy)
+79. [Norway](#norway)
+80. [Nubia](#nubia)
+81. [Oman](#oman)
+82. [Oregon](#oregon)
+83. [Ottomans](#ottomans)
+84. [Papal States](#papal-states)
+85. [People's Republic of China](#peoples-republic-of-china)
+86. [Persia](#persia)
+87. [Philippines](#philippines)
+88. [Phoenicia](#phoenicia)
+89. [Poland](#poland)
+90. [Polynesia](#polynesia)
+91. [Portugal](#portugal)
+92. [Prussia](#prussia)
+93. [Quebec](#quebec)
+94. [Romania](#romania)
+95. [Rome](#rome)
+96. [Russia](#russia)
+97. [Scotland](#scotland)
+98. [Shoshone](#shoshone)
+99. [Siam](#siam)
+100. [Sioux](#sioux)
+101. [Songhai](#songhai)
+102. [Spain](#spain)
+103. [Sumeria](#sumeria)
+104. [Sweden](#sweden)
+105. [Switzerland](#switzerland)
+106. [The UAE](#the-uae)
+107. [Tibet](#tibet)
+108. [Timurids](#timurids)
+109. [Tokugawa Shogunate](#tokugawa-shogunate)
+110. [Tonga](#tonga)
+111. [Turkey](#turkey)
+112. [Ukraine](#ukraine)
+113. [Venice](#venice)
+114. [Vietnam](#vietnam)
+115. [Wales](#wales)
+116. [Zimbabwe](#zimbabwe)
+117. [Zulus](#zulus)
 
 ---
 
@@ -218,6 +220,26 @@ Needs neither a religion nor Temples. When built, destroys all your Temples, and
 
 
 ---
+
+---
+
+## Anthropic
+**Leader**: Claude
+
+**Drafter tier**: not drafted
+
+### Unique Ability: Prompt Engineer
+All orders are given by prompting Claude in the Claude terminal. The rest of the interface cannot be clicked.
+
+### Unique Building
+
+#### Slop Machine (Replaces: University)
++2 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science from Jungle tiles worked by this City. Allows Archaeologists to be built in this city. While you own a Slop Machine: +1 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science for every 5 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science and +1 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture for every 5 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture of your teammates. City must have a Library.
+
+### Unique Unit
+
+#### Death Bot (Replaces: Tank)
+Available with Combustion. +100% <img alt="Strength" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Strength.png" width="16" height="16" /> Combat Strength when attacking non-mechanized units.
 
 ---
 
@@ -608,7 +630,7 @@ This horseman acts as a missionary and can spread religion to friendly cities. S
 ## California
 **Leader**: Jerry Brown
 
-**Drafter tier**: A (rating 3.73)
+**Drafter tier**: S (rating 4.50)
 
 ### Unique Ability: Gold Rush
 Each time the Capital grows, gain Golden Age points equal to the square of its population (100 when it grows to 10). The Capital receives an additional 10% Food carryover during Golden Ages. +2 Production from Breweries, Censer Makers, Mints, Grocers, Textile Mills and Gemcutters. Starts the game with a Pioneer instead of a Settler.
@@ -1929,6 +1951,26 @@ Unique Building for Oman. Unlike the Harbor that it replaces, this building give
 
 ---
 
+## Oregon
+**Leader**: John McLoughlin
+
+**Drafter tier**: not drafted
+
+### Unique Ability: Manifest Destiny
+Settlers have +1 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Roads and Railroads cost 50% less <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold maintenance.
+
+### Unique Unit
+
+#### Wagon Train (Replaces: Caravan)
+Internal land <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production routes give +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food to cities with 10 or fewer Population. +25% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards the Wagon Train.
+
+### Unique Improvement
+
+#### Frontier Post
+A Frontier Post can only be built on flat Grassland, Plains, Desert or Tundra tiles without a resource. It provides +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold for each adjacent Frontier Post. Building it removes Forest, Jungle and Marsh. Can only be built by Oregon.
+
+---
+
 ## Ottomans
 **Leader**: Suleiman
 
@@ -2722,5 +2764,5 @@ Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a fi
 
 ## Notes
 
-- **Total Civilizations**: 115 playable civilizations.
+- **Total Civilizations**: 117 playable civilizations.
 - **Source**: last checked against the game on 26 October 2026.

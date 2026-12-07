@@ -5516,21 +5516,24 @@ int CvPlayer::GetScoreFromReligion() const
 	{
 		return 0;
 	}
+	// snowve: every religion this player founded counts, a renounced one included (its m_eOriginalFounder stays this
+	// player; GetReligionCreatedByPlayer only finds the one it still owns), so renouncing keeps the first religion's
+	// score and founding another adds the new one's.
+	const bool bTweaked = GC.getGame().isOption("GAMEOPTION_TWEAKED_SCORING");
+	const int iBeliefMultiplier = bTweaked ? GC.getNEW_SCORE_BELIEF_MULTIPLIER() : GC.getSCORE_BELIEF_MULTIPLIER();
+	const int iCityMultiplier = bTweaked ? GC.getNEW_SCORE_RELIGION_CITIES_MULTIPLIER() : GC.getSCORE_RELIGION_CITIES_MULTIPLIER();
 	int iScore = 0;
 	CvGameReligions *pGameReligions = GC.getGame().GetGameReligions();
-	ReligionTypes eReligion = GetReligions()->GetReligionCreatedByPlayer();
-	if (eReligion > RELIGION_PANTHEON)
+	for (int iI = RELIGION_PANTHEON + 1; iI < GC.getNumReligionInfos(); iI++)
 	{
+		const ReligionTypes eReligion = (ReligionTypes)iI;
+		if (pGameReligions->GetOriginalFounder(eReligion) != GetID())
+			continue;
 		const CvReligion *pReligion = pGameReligions->GetReligion(eReligion, GetID());
-		iScore = pReligion->m_Beliefs.GetNumBeliefs();
-		if (GC.getGame().isOption("GAMEOPTION_TWEAKED_SCORING"))
-			iScore *= GC.getNEW_SCORE_BELIEF_MULTIPLIER();
-		else
-			iScore *= GC.getSCORE_BELIEF_MULTIPLIER();
-		if (GC.getGame().isOption("GAMEOPTION_TWEAKED_SCORING"))
-			iScore += pGameReligions->GetNumCitiesFollowing(eReligion) * GC.getNEW_SCORE_RELIGION_CITIES_MULTIPLIER();
-		else
-			iScore += pGameReligions->GetNumCitiesFollowing(eReligion) * GC.getSCORE_RELIGION_CITIES_MULTIPLIER();
+		if (pReligion == NULL)
+			continue;
+		iScore += pReligion->m_Beliefs.GetNumBeliefs() * iBeliefMultiplier;
+		iScore += pGameReligions->GetNumCitiesFollowing(eReligion) * iCityMultiplier;
 	}
 	return iScore;
 }
@@ -7620,8 +7623,11 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 					return false;			
 			}
 
+			// snowve: only when adding it to a queue. A queued trade unit isn't dropped (CvCity::CleanUpQueue, bContinue)
+			// because no new route of its domain is open this turn: every reachable destination already has one, or war,
+			// an embargo or a blocked path closes them for now. Routes free up again; the unit can wait for one.
 			DomainTypes eDomain = (DomainTypes)pUnitInfo.GetDomainType();
-			if (!GetTrade()->CanCreateTradeRoute(eDomain))
+			if (!bContinue && !GetTrade()->CanCreateTradeRoute(eDomain))
 			{
 				if (eDomain == DOMAIN_LAND)
 				{
@@ -10592,6 +10598,13 @@ int CvPlayer::GetTotalJONSCulturePerTurn() const
 
 int CvPlayer::GetTotalJONSCulturePerTurnTimes100() const
 {
+	return GetTotalJONSCulturePerTurnTimes100Impl(true);
+}
+
+// bIncludeSlopMachine false: without this player's Slop Machine share, which is what a teammate's Slop Machine
+// counts (so two Anthropic teammates don't count each other's share, and the sum can't recurse).
+int CvPlayer::GetTotalJONSCulturePerTurnTimes100Impl(bool bIncludeSlopMachine) const
+{
 	if(GC.getGame().isOption(GAMEOPTION_NO_POLICIES))
 	{
 		return 0;
@@ -10625,6 +10638,12 @@ int CvPlayer::GetTotalJONSCulturePerTurnTimes100() const
 
 	// Temporary boost from bonus turns
 	iCulturePerTurn += GetCulturePerTurnFromBonusTurnsTimes100();
+
+	// Anthropic's Slop Machine
+	if(bIncludeSlopMachine)
+	{
+		iCulturePerTurn += GetSlopMachineYieldTimes100(YIELD_CULTURE);
+	}
 
 	// Golden Age bonus
 	if (isGoldenAge() && !IsGoldenAgeCultureBonusDisabled())
@@ -19153,6 +19172,12 @@ int CvPlayer::GetScience() const
 //	--------------------------------------------------------------------------------
 int CvPlayer::GetScienceTimes100() const
 {
+	return GetScienceTimes100Impl(true);
+}
+
+// bIncludeSlopMachine: see GetTotalJONSCulturePerTurnTimes100Impl
+int CvPlayer::GetScienceTimes100Impl(bool bIncludeSlopMachine) const
+{
 	// If we're in anarchy, then no Research is done!
 	if(IsAnarchy())
 		return 0;
@@ -19177,10 +19202,41 @@ int CvPlayer::GetScienceTimes100() const
 	// science from traits
 	iValue += GetScienceFromTraitsTimes100();
 
+	// Anthropic's Slop Machine
+	if(bIncludeSlopMachine)
+	{
+		iValue += GetSlopMachineYieldTimes100(YIELD_SCIENCE);
+	}
+
 	// If we have a negative Treasury + GPT then it gets removed from Science
 	iValue += GetScienceFromBudgetDeficitTimes100();
 
 	return max(iValue, 0);
+}
+
+//	--------------------------------------------------------------------------------
+/// Anthropic's Slop Machine: while this player owns one, +1 Science (Culture) for every 5 Science (Culture) of its
+/// living teammates, each counted without their own Slop Machine share. Keyed on owning the building, not on the
+/// civ. No static state: the UI thread calls this as well.
+int CvPlayer::GetSlopMachineYieldTimes100(YieldTypes eYield) const
+{
+	if(eYield != YIELD_SCIENCE && eYield != YIELD_CULTURE)
+		return 0;
+
+	const BuildingTypes eSlopMachine = (BuildingTypes)GC.getInfoTypeForString("BUILDING_ANTHROPIC_SLOP_MACHINE", true);
+	if(eSlopMachine == NO_BUILDING || countNumBuildings(eSlopMachine) <= 0)
+		return 0;
+
+	int iTotal = 0;
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		const CvPlayer& kOther = GET_PLAYER((PlayerTypes)iI);
+		if(kOther.GetID() == GetID() || !kOther.isAlive() || kOther.getTeam() != getTeam())
+			continue;
+		iTotal += (eYield == YIELD_SCIENCE) ? kOther.GetScienceTimes100Impl(false) : kOther.GetTotalJONSCulturePerTurnTimes100Impl(false);
+	}
+
+	return iTotal / 500 * 100;
 }
 
 
