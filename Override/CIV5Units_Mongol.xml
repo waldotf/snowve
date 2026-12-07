@@ -107832,6 +107832,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				Gold [ICON_GOLD] Spent on Upgrades
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_REPLAY_TEAM_TOTALS">
+			<Text>Team Totals</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_REPLAY_TEAM_TOTALS_TT">
+			<Text>One line per team: the sum of its players' values each turn.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_COMBATGROUP">
 			<Text>
 				Combat

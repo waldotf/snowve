@@ -178,7 +178,18 @@ g_GraphLegendInstanceManager = InstanceManager:new("GraphLegendInstance", "Graph
 g_GraphHoverInstanceManager = InstanceManager:new("GraphHoverEntryInstance", "GraphHoverEntry", Controls.GraphHoverStack);
 g_LineSegmentInstanceManager = InstanceManager:new("GraphLineInstance","LineSegment", Controls.GraphCanvas);
 
+-- Team Totals (from Snowve, see ComputeTeamTotalScores): team lines are stored in Scores under TEAM_TOTAL_SCORE, on
+-- each team's first player; g_TeamTotalSourceType is the dataset they total. g_GraphLineLabels names those lines
+-- ([playerInfo index] = label), or is nil when every player has their own line.
+local TEAM_TOTAL_SCORE = "TEAMTOTAL_SCORE";
+g_TeamTotalSourceType = nil;
+g_GraphLineLabels = nil;
+g_bTeamTotals = false;	-- the Team Totals checkbox, kept while the context lives
+
 local function GraphUsesZeroReferenceLine(scoreType)
+	if(scoreType == TEAM_TOTAL_SCORE) then
+		scoreType = g_TeamTotalSourceType;
+	end
 	return scoreType == "REPLAYDATASET_EXCESSHAPINESS" or scoreType == "REPLAYDATASET_FIGHTINGABILITY";
 end
 
@@ -451,12 +462,15 @@ Panels = {
 					local civ = GameInfo.Civilizations[playerInfo.Civilization];
 					if(civ ~= nil and civ.Type ~= "CIVILIZATION_MINOR") then
 						local graphLegend = panel.GraphLegendsByPlayer[i];
-						if(graphLegend == nil or graphLegend.ShowHide:IsChecked()) then
+						local lineLabel = g_GraphLineLabels and g_GraphLineLabels[i];
+						if((g_GraphLineLabels == nil or lineLabel ~= nil) and (graphLegend == nil or graphLegend.ShowHide:IsChecked())) then
 							local hoverEntry = g_GraphHoverInstanceManager:GetInstance();
 							IconHookup(civ.PortraitIndex, 32, civ.IconAtlas, hoverEntry.HoverIcon);
 							
 							local civName;
-							if(playerInfo.CivShortDescription ~= nil) then
+							if(lineLabel ~= nil) then
+								civName = lineLabel;
+							elseif(playerInfo.CivShortDescription ~= nil) then
 								civName = Locale.Lookup(playerInfo.CivShortDescription);
 							else
 								civName = Locale.Lookup(civ.ShortDescription);
@@ -1287,6 +1301,113 @@ function SetCurrentPanel(panelIndex)
 	CurrentPanelIndex = panelIndex;
 end
 
+local function GetPlayerInfoName(playerInfo)
+	if(playerInfo.CivShortDescription ~= nil) then
+		return Locale.Lookup(playerInfo.CivShortDescription);
+	end
+	return Locale.Lookup(GameInfo.Civilizations[playerInfo.Civilization].ShortDescription);
+end
+
+-- Teams by ID, each with its members (playerInfo indices, ascending; major civs only). The team comes from
+-- playerInfo.Team, which GenerateReplayInfoFromCurrentGame sets (end game screen, Team Graphs); replay files have
+-- none, so there are no teams in the front end replay viewer.
+local function GetGraphTeams()
+	local teams = {};
+	local teamIDs = {};
+	for i, playerInfo in ipairs(g_ReplayInfo.PlayerInfo) do
+		local civ = GameInfo.Civilizations[playerInfo.Civilization];
+		if(playerInfo.Team ~= nil and civ ~= nil and civ.Type ~= "CIVILIZATION_MINOR") then
+			if(teams[playerInfo.Team] == nil) then
+				teams[playerInfo.Team] = {};
+				table.insert(teamIDs, playerInfo.Team);
+			end
+			table.insert(teams[playerInfo.Team], i);
+		end
+	end
+	table.sort(teamIDs);
+	return teams, teamIDs;
+end
+
+-- True when some team has more than one major player
+local function IsTeamGame()
+	local teams, teamIDs = GetGraphTeams();
+	for _, team in ipairs(teamIDs) do
+		if(#teams[team] > 1) then
+			return true;
+		end
+	end
+	return false;
+end
+
+-- "Team 2 (Rome, Inca, Aztec)"
+local function GetTeamLabel(team, members)
+	local names = {};
+	for _, i in ipairs(members) do
+		table.insert(names, GetPlayerInfoName(g_ReplayInfo.PlayerInfo[i]));
+	end
+	return "Team " .. (team + 1) .. " (" .. table.concat(names, ", ") .. ")";
+end
+
+-- How a dataset's team line combines its members' values; the rest are summed
+local g_TeamTotalCombine = {
+	REPLAYDATASET_NUMREVEALEDTILES = "max",		-- tiles revealed to the team: every member records the same count
+};
+
+-- Fill Scores[turn][TEAM_TOTAL_SCORE] on each team's first member from dataSetType, combined over the members
+-- (a member with no value that turn, such as a dead player, adds nothing). Returns the team line labels.
+local function ComputeTeamTotalScores(dataSetType, combine)
+	local playerInfos = g_ReplayInfo.PlayerInfo;
+	for i, playerInfo in ipairs(playerInfos) do
+		for turn, turnScores in pairs(playerInfo.Scores) do
+			turnScores[TEAM_TOTAL_SCORE] = nil;
+		end
+	end
+
+	local teams, teamIDs = GetGraphTeams();
+	local labels = {};
+	for _, team in ipairs(teamIDs) do
+		local members = teams[team];
+		local first = members[1];
+		labels[first] = GetTeamLabel(team, members);
+		local totals = {};
+		for _, i in ipairs(members) do
+			for turn, turnScores in pairs(playerInfos[i].Scores) do
+				local value = turnScores[dataSetType];
+				if(value ~= nil) then
+					if(totals[turn] == nil) then
+						totals[turn] = value;
+					elseif(combine == "max") then
+						totals[turn] = math.max(totals[turn], value);
+					else
+						totals[turn] = totals[turn] + value;
+					end
+				end
+			end
+		end
+		local firstScores = playerInfos[first].Scores;
+		for turn, total in pairs(totals) do
+			if(firstScores[turn] == nil) then
+				firstScores[turn] = {};
+			end
+			firstScores[turn][TEAM_TOTAL_SCORE] = total;
+		end
+	end
+	return labels;
+end
+
+-- Name the legend entries after g_GraphLineLabels (team names), hiding members whose team line is drawn elsewhere
+local function ApplyGraphLineLabels()
+	for i, graphLegend in pairs(Panels[2].GraphLegendsByPlayer) do
+		local playerInfo = g_ReplayInfo.PlayerInfo[i];
+		local label = g_GraphLineLabels and g_GraphLineLabels[i];
+		graphLegend.GraphLegend:SetHide(g_GraphLineLabels ~= nil and label == nil);
+		graphLegend.LegendName:SetText(label or GetPlayerInfoName(playerInfo));
+	end
+	Controls.GraphLegendStack:CalculateSize();
+	Controls.GraphLegendStack:ReprocessAnchoring();
+	Controls.GraphLegendScrollPanel:CalculateInternalSize();
+end
+
 -- Graphs that bundle several datasets behind one entry, picked with the graph group pulldown.
 -- Members are named after their dataset and sorted by name; Default marks the entry shown first.
 local g_GraphGroups = {
@@ -1364,14 +1485,34 @@ function SetCurrentGraphDataSet(dataSetIndex)
 	Controls.GraphDataSetPulldownNarrow:GetButton():LocalizeAndSetText(ds.Description);
 	
 	local graphPanel = Panels[2];
+	g_CurrentGraphDataSetType = ds.Type;
 	if(group ~= nil) then
 		RefreshGraphGroupPulldown(ds.Type, group);
 		graphPanel.CurrentGraphDataSetIndex = group.Members[group.Choice].Type;
 	else
 		graphPanel.CurrentGraphDataSetIndex = dataSetIndex;
 	end
+	-- Team Totals: one line per team, shown in team games with team data (not in the front end replay viewer)
+	local bTeamGame = IsTeamGame();
+	Controls.TeamTotalsCheck:SetHide(not bTeamGame);
+	g_GraphLineLabels = nil;
+	g_TeamTotalSourceType = nil;
+	if(bTeamGame and g_bTeamTotals) then
+		local scoreType = graphPanel.CurrentGraphDataSetIndex;
+		g_GraphLineLabels = ComputeTeamTotalScores(scoreType, g_TeamTotalCombine[scoreType]);
+		g_TeamTotalSourceType = scoreType;
+		graphPanel.CurrentGraphDataSetIndex = TEAM_TOTAL_SCORE;
+	end
+	ApplyGraphLineLabels();
 	graphPanel:DrawGraph();
 end
+
+Controls.TeamTotalsCheck:RegisterCheckHandler(function(bCheck)
+	g_bTeamTotals = bCheck;
+	if(g_CurrentGraphDataSetType ~= nil and g_ReplayInfo ~= nil) then
+		SetCurrentGraphDataSet(g_CurrentGraphDataSetType);
+	end
+end);
 
 function Refresh()
 	print("Refreshing Replay Viewer");
@@ -1640,6 +1781,7 @@ function GenerateReplayInfoFromCurrentGame()
 		if(player and player:IsEverAlive() and (iOnlyTeam == nil or player:GetTeam() == iOnlyTeam)) then
 		
 			local playerInfo = {
+				Team = player:GetTeam(),	-- for Team Totals; replay files have no team
 				Civilization = GameInfo.Civilizations[player:GetCivilizationType()].Type,
 				Leader = GameInfo.Leaders[player:GetLeaderType()].Type,
 				PlayerColor = GameInfo.PlayerColors[player:GetPlayerColor()].Type,

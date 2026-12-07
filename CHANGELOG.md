@@ -30,6 +30,7 @@
 - Fighting Ability graph: a running score in points of unit Production cost (was a ratio from -100 to 100). A kill scores the unit's Production cost, 100 HP of damage half of it and 100 HP healed a quarter; losses and damage taken count against you. Conquering a city scores its Population times an average unit, only the first time your team takes it; the old owner loses as much on every conquest. A Spoils of War tech scores its Science cost.
 - Player Indicators: arrows can be up to 10 tiles long (was 6) and are drawn fainter, with smaller dots, so the map shows through.
 - Victory Progress opens on a new Team Graphs tab: the replay graphs of you and your teammates up to this turn, without other teams. Its button is named Team Graphs.
+- Replay graphs: a Team Totals checkbox under the legend draws one line per team, the sum of its players' values each turn. In team games, in the end game screen and on Team Graphs.
 
 ## 8.5.3-B4.5
 
