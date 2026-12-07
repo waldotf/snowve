@@ -15,12 +15,14 @@
 -- wording; it never decides an order.
 
 include( "FLuaVector" );
-pcall( function() include( "SkirmClaudeStats" ); end );
 
 local STA = {};
 
+-- skirm's SkirmClaudeStats.lua (pace, wonder and pick statistics from skirm's own games) isn't shipped in snowve, so
+-- there is no data: every STA.Data() caller falls back (no pace benchmarks or wonder warnings, beliefs and policy
+-- trees picked by CHO.PREFER and by continuing the tree with the most policies).
 function STA.Data()
-	return SkirmClaudeStats;
+	return nil;
 end
 
 function STA.Pace( sSet, iTurn, bWin )
@@ -5806,7 +5808,6 @@ function DBG.SelfCheck( bVerbose )
 	for _, sType in ipairs( { "UNIT_ANTHROPIC_DEATH_BOT", "PROMOTION_ANTHROPIC_DEATH_BOT", "BUILDING_ANTHROPIC_SLOP_MACHINE" } ) do
 		Need( GameInfoTypes[ sType ] ~= nil, sType );
 	end
-	Need( STA.Data() ~= nil, "SkirmClaudeStats.lua (pace and picks from real games are off)" );
 	print( "SkirmClaude self-check: " .. ( #tMissing == 0 and "all found" or table.concat( tMissing, "; " ) ) );
 	if #tMissing == 0 then
 		if bVerbose then Say( "Self-check: everything I rely on is there." ); end
