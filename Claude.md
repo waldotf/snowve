@@ -908,8 +908,13 @@ is hidden. Lobby option
   `tests/verify_xml.py` (`check_draft_civs`) fails while a playable civ has no line, or a line names no playable civ;
   `check_doc_draft_tiers` fails while `docs/Civilizations.md` shows a different tier or rating. The pre-commit hook
   runs both when either file is staged, even with no XML staged.
-- **Adding or editing a civ: ask the author for its drafter tier and rating** (or whether they should change)
-  before committing, and change its line in `UI/SnowveDraftCivs.lua` in the same commit.
+- **Not drafted:** a playable civ the author wants out of the drafter (Oregon, Anthropic) goes in
+  `SnowveNotDraftedCivs` at the end of the same file instead of the tier list; it can still be picked by hand. The
+  drafter never reads that list; it only tells both checks the civ's missing tier is deliberate. Its section in
+  `docs/Civilizations.md` says `**Drafter tier**: not drafted`, and it still counts in **Total Civilizations**.
+- **Adding or editing a civ: ask the author for its drafter tier and rating** (or whether they should change, or
+  whether it should be drafted at all) before committing, and change its line in `UI/SnowveDraftCivs.lua` in the
+  same commit.
 - **Keep the tiers balanced.** When changing or adding a ranking, shuffle civs between neighbouring tiers so every
   tier keeps about the same number of civs (22 or 23 each with 113 civs, as of the Han move). By Tier draws all of
   a lobby's picks from one tier, so a thin tier runs out first ("Tier X has only N civs"). Move the civs closest to

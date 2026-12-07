@@ -225,7 +225,7 @@ Needs neither a religion nor Temples. When built, destroys all your Temples, and
 ## Anthropic
 **Leader**: Claude
 
-**Drafter tier**: D (rating 1.00)
+**Drafter tier**: not drafted
 
 ### Unique Ability: Prompt Engineer
 All orders are given by prompting Claude in the Claude terminal. The rest of the interface cannot be clicked.
@@ -1892,7 +1892,7 @@ Unique Building for Oman. Unlike the Harbor that it replaces, this building give
 ## Oregon
 **Leader**: John McLoughlin
 
-**Drafter tier**: A (rating 3.60)
+**Drafter tier**: not drafted
 
 ### Unique Ability: Manifest Destiny
 Settlers have +1 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Roads and Railroads cost 50% less <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold maintenance.

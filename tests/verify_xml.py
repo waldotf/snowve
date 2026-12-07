@@ -721,6 +721,27 @@ def check_omitted_true_booleans(files, ctx):
 DRAFT_CIVS_LUA = os.path.join(REPO_ROOT, "UI", "SnowveDraftCivs.lua")
 DRAFT_TIERS = ("S", "A", "B", "C", "D")
 DRAFT_LINE_RE = re.compile(r'Type\s*=\s*"(\w+)"\s*,\s*Tier\s*=\s*"(\w*)"\s*,\s*Rating\s*=\s*([0-9.]+)')
+NOT_DRAFTED_LINE_RE = re.compile(r'Type\s*=\s*"(\w+)"\s*\}')
+NOT_DRAFTED_DOC = "**Drafter tier**: not drafted"
+
+
+def read_not_drafted(lines):
+    """{civ type: (line number, name in the line's comment)} of SnowveNotDraftedCivs in UI/SnowveDraftCivs.lua:
+    playable civs the drafter leaves out on purpose (one `{ Type = "CIVILIZATION_X" },\t-- Name` per line)."""
+    civs = {}
+    inside = False
+    for number, line in enumerate(lines, 1):
+        code, _, comment = line.partition("--")
+        if code.strip().startswith("SnowveNotDraftedCivs"):
+            inside = True
+            continue
+        if inside and code.strip().startswith("}"):
+            inside = False
+            continue
+        match = NOT_DRAFTED_LINE_RE.search(code) if inside else None
+        if match:
+            civs[match.group(1)] = (number, comment.strip())
+    return civs
 
 
 def playable_civs(ctx):
@@ -760,9 +781,10 @@ def playable_civs(ctx):
 def check_draft_civs(files, ctx, lua_path=None):
     """The lobby's civ drafter (UI/SnowveDrafter.lua) draws from UI/SnowveDraftCivs.lua, a hand-kept
     tier (S-D) and rating for every playable civ. A civ missing from it is never drafted, so a new civ
-    must get a line (ask the author for its tier and rating); a line for a civ that is gone or not
-    playable, a repeated civ, or a tier or rating out of range is a FAIL too. Runs on every invocation,
-    whatever files were named: the list and the civs live in different files."""
+    must get a line (ask the author for its tier and rating), or a line in SnowveNotDraftedCivs when the
+    author wants it left out; a line for a civ that is gone or not playable, a civ in both lists, a
+    repeated civ, or a tier or rating out of range is a FAIL too. Runs on every invocation, whatever
+    files were named: the list and the civs live in different files."""
     lua_path = lua_path or DRAFT_CIVS_LUA
     issues = []
     try:
@@ -786,12 +808,19 @@ def check_draft_civs(files, ctx, lua_path=None):
             issues.append(Issue("FAIL", lua_path, number, "%s has tier %r, not one of %s" % (civ_type, tier, "/".join(DRAFT_TIERS))))
         if not 0 < rating <= 10:
             issues.append(Issue("FAIL", lua_path, number, "%s has rating %s" % (civ_type, match.group(3))))
+    not_drafted = read_not_drafted(lines)
+    for civ_type, (number, _) in sorted(not_drafted.items()):
+        if civ_type in listed:
+            issues.append(Issue("FAIL", lua_path, number, "%s is in SnowveNotDraftedCivs and also has a tier (line %d)"
+                                % (civ_type, listed[civ_type])))
+        if civ_type not in playable:
+            issues.append(Issue("FAIL", lua_path, number, "%s is not a playable civilization in the XML" % civ_type))
     for civ_type, (path, row) in sorted(playable.items()):
-        if civ_type not in listed:
+        if civ_type not in listed and civ_type not in not_drafted:
             issues.append(Issue(
                 "FAIL", path, line_of(row),
                 "playable %s has no line in UI/SnowveDraftCivs.lua, so the lobby drafter never offers it -- "
-                "ask the author for its tier and rating and add it" % civ_type,
+                "ask the author for its tier and rating and add it (or list it in SnowveNotDraftedCivs)" % civ_type,
             ))
     return issues
 
@@ -805,10 +834,11 @@ DOC_TOTAL_RE = re.compile(r"^- \*\*Total Civilizations\*\*: (\d+) playable civil
 
 def check_doc_draft_tiers(files, ctx, lua_path=None, md_path=None):
     """docs/Civilizations.md gives each civ's drafter tier and rating ("**Drafter tier**: S (rating
-    4.00)" under its Leader line), copied from UI/SnowveDraftCivs.lua. A civ section without that line,
+    4.00)" under its Leader line), copied from UI/SnowveDraftCivs.lua, or "**Drafter tier**: not drafted"
+    for a civ in SnowveNotDraftedCivs. A civ section without that line,
     or with a tier or rating that differs from the list, or a civ in the list with no section, is a FAIL,
     so a tier move updates the docs in the same commit. So is a "**Total Civilizations**: N" in the Notes
-    that is not the number of civs in the list. Sections are matched to list lines by the civ's
+    that is not the number of civs in the two lists. Sections are matched to list lines by the civ's
     name in the line's trailing comment (CIV_DOCS_NAME_ALIASES where the heading differs). Runs on every
     invocation, whatever files were named."""
     lua_path = lua_path or DRAFT_CIVS_LUA
@@ -826,6 +856,7 @@ def check_doc_draft_tiers(files, ctx, lua_path=None, md_path=None):
         match = DRAFT_LINE_RE.search(code)
         if match and comment.strip():
             listed[comment.strip()] = (match.group(2), match.group(3))
+    not_drafted = set(name for _, name in read_not_drafted(lua_lines).values() if name)
     issues = []
     documented = set()
     for number, line in enumerate(md_lines, 1):
@@ -834,6 +865,13 @@ def check_doc_draft_tiers(files, ctx, lua_path=None, md_path=None):
         heading = line[3:].strip()
         name = CIV_DOCS_NAME_ALIASES.get(heading, heading)
         documented.add(name)
+        if name in not_drafted:
+            found = next((n for n in range(number + 1, min(number + 4, len(md_lines) + 1))
+                          if md_lines[n - 1].startswith("**Drafter tier**")), None)
+            if found is None or md_lines[found - 1].strip() != NOT_DRAFTED_DOC:
+                issues.append(Issue("FAIL", md_path, found or number,
+                                    "%s is in SnowveNotDraftedCivs; its section needs %s" % (heading, NOT_DRAFTED_DOC)))
+            continue
         if name not in listed:
             issues.append(Issue("FAIL", md_path, number, "%s has no line in UI/SnowveDraftCivs.lua (by its comment)" % heading))
             continue
@@ -847,9 +885,10 @@ def check_doc_draft_tiers(files, ctx, lua_path=None, md_path=None):
             issues.append(Issue("FAIL", md_path, found, "%s says %r but UI/SnowveDraftCivs.lua has %s" % (heading, md_lines[found - 1].strip(), want)))
     totals = [(n, int(m.group(1))) for n, m in ((n, DOC_TOTAL_RE.match(l)) for n, l in enumerate(md_lines, 1)) if m]
     for number, total in totals:
-        if total != len(listed):
-            issues.append(Issue("FAIL", md_path, number, "Total Civilizations says %d but UI/SnowveDraftCivs.lua lists %d" % (total, len(listed))))
-    for name in sorted(set(listed) - documented):
+        if total != len(listed) + len(not_drafted):
+            issues.append(Issue("FAIL", md_path, number, "Total Civilizations says %d but UI/SnowveDraftCivs.lua lists %d"
+                                % (total, len(listed) + len(not_drafted))))
+    for name in sorted((set(listed) | not_drafted) - documented):
         issues.append(Issue("FAIL", md_path, None, "%s is in UI/SnowveDraftCivs.lua but has no section in docs/Civilizations.md" % name))
     return issues
 
@@ -1009,7 +1048,11 @@ def self_test():
     for should_fire, lua in ((True, 'SnowveDraftCivs = {\r\n};\r\n'),
                              (True, 'SnowveDraftCivs = {\r\n\t{ Type = "CIVILIZATION_A", Tier = "S", Rating = 4.00 },\r\n'
                                     '\t{ Type = "CIVILIZATION_HIDDEN", Tier = "D", Rating = 1.00 },\r\n};\r\n'),
-                             (False, 'SnowveDraftCivs = {\r\n\t{ Type = "CIVILIZATION_A", Tier = "S", Rating = 4.00 },\t-- A\r\n};\r\n')):
+                             (True, 'SnowveDraftCivs = {\r\n\t{ Type = "CIVILIZATION_A", Tier = "S", Rating = 4.00 },\t-- A\r\n};\r\n'
+                                    'SnowveNotDraftedCivs = {\r\n\t{ Type = "CIVILIZATION_A" },\t-- A\r\n};\r\n'),
+                             (False, 'SnowveDraftCivs = {\r\n\t{ Type = "CIVILIZATION_A", Tier = "S", Rating = 4.00 },\t-- A\r\n};\r\n'),
+                             (False, 'SnowveDraftCivs = {\r\n};\r\n'
+                                     'SnowveNotDraftedCivs = {\r\n\t{ Type = "CIVILIZATION_A" },\t-- A\r\n};\r\n')):
         tmp = tempfile.mkdtemp()
         os.mkdir(os.path.join(tmp, "Override"))
         path = os.path.join(tmp, "Override", "fixture.xml")
@@ -1024,18 +1067,30 @@ def self_test():
         print("%-4s %s on %s fixture" % ("ok" if good else "FAIL", "check_draft_civs", "bad" if should_fire else "good"))
     # check_doc_draft_tiers: a stale tier, a missing tier line, a listed civ with no section; then in sync
     tier_lua = 'SnowveDraftCivs = {\r\n\t{ Type = "CIVILIZATION_A", Tier = "S", Rating = 4.00 },\t-- Alpha\r\n};\r\n'
-    for should_fire, md in ((True, "## Alpha\r\n**Leader**: X\r\n\r\n**Drafter tier**: A (rating 4.00)\r\n"),
+    for case in ((True, "## Alpha\r\n**Leader**: X\r\n\r\n**Drafter tier**: A (rating 4.00)\r\n"),
                             (True, "## Alpha\r\n**Leader**: X\r\n\r\n### Unique Ability: Y\r\n"),
                             (True, "## Beta\r\n**Leader**: X\r\n\r\n**Drafter tier**: S (rating 4.00)\r\n"),
                             (True, "## Alpha\r\n**Leader**: X\r\n\r\n**Drafter tier**: S (rating 4.00)\r\n"
                                    "## Notes\r\n- **Total Civilizations**: 2 playable civilizations.\r\n"),
                             (False, "## Alpha\r\n**Leader**: X\r\n\r\n**Drafter tier**: S (rating 4.00)\r\n"
-                                    "## Notes\r\n- **Total Civilizations**: 1 playable civilizations.\r\n")):
+                                    "## Notes\r\n- **Total Civilizations**: 1 playable civilizations.\r\n"),
+                            # a civ in SnowveNotDraftedCivs: its section says so, and it counts in the total
+                            (True, "## Alpha\r\n**Leader**: X\r\n\r\n**Drafter tier**: S (rating 4.00)\r\n"
+                                   "## Gamma\r\n**Leader**: X\r\n\r\n**Drafter tier**: D (rating 1.00)\r\n"
+                                   "## Notes\r\n- **Total Civilizations**: 2 playable civilizations.\r\n", True),
+                            (True, "## Alpha\r\n**Leader**: X\r\n\r\n**Drafter tier**: S (rating 4.00)\r\n"
+                                   "## Gamma\r\n**Leader**: X\r\n\r\n**Drafter tier**: not drafted\r\n"
+                                   "## Notes\r\n- **Total Civilizations**: 1 playable civilizations.\r\n", True),
+                            (False, "## Alpha\r\n**Leader**: X\r\n\r\n**Drafter tier**: S (rating 4.00)\r\n"
+                                    "## Gamma\r\n**Leader**: X\r\n\r\n**Drafter tier**: not drafted\r\n"
+                                    "## Notes\r\n- **Total Civilizations**: 2 playable civilizations.\r\n", True)):
+        should_fire, md, with_gamma = (case + (False,))[:3]
         tmp = tempfile.mkdtemp()
         lua_path = os.path.join(tmp, "SnowveDraftCivs.lua")
         md_path = os.path.join(tmp, "Civilizations.md")
         with open(lua_path, "wb") as f:
-            f.write(tier_lua.encode("utf-8"))
+            f.write((tier_lua + ('SnowveNotDraftedCivs = {\r\n\t{ Type = "CIVILIZATION_G" },\t-- Gamma\r\n};\r\n'
+                                 if with_gamma else '')).encode("utf-8"))
         with open(md_path, "wb") as f:
             f.write(md.encode("utf-8"))
         fired = any(i.level == "FAIL" for i in check_doc_draft_tiers([], None, lua_path, md_path))

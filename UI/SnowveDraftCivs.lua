@@ -2,7 +2,8 @@
 -- Civs of the lobby drafter (UI/SnowveDrafter.lua): every playable civ's tier (S best to D) and power
 -- rating (about 1 to 5; drafting By Rating draws the civs closest to a target rating). Maintained here.
 -- When a civ is added or rebalanced, ask the mod's author for its tier and rating before changing its line;
--- tests/verify_xml.py fails while a playable civ has no line (check_draft_civs). Keep the tiers about the
+-- tests/verify_xml.py fails while a playable civ has no line here or in SnowveNotDraftedCivs at the end
+-- (check_draft_civs). Keep the tiers about the
 -- same size: propose moves between neighbouring tiers to the author too (Claude.md, "Civ drafter").
 -- Sorted by tier, then rating. Order matters only within this patch: the lobby stores drafted civs as
 -- positions in this list, so every player needs the same list (the patch check warns otherwise). Between
@@ -53,7 +54,6 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_MC_MAORI", Tier = "A", Rating = 3.63 },	-- Maori
 	{ Type = "CIVILIZATION_MC_NEW_ZEALAND", Tier = "A", Rating = 3.63 },	-- New Zealand
 	{ Type = "CIVILIZATION_GREECE", Tier = "A", Rating = 3.61 },	-- Greece
-	{ Type = "CIVILIZATION_OREGON", Tier = "A", Rating = 3.60 },	-- Oregon
 	{ Type = "CIVILIZATION_TIBET", Tier = "A", Rating = 3.55 },	-- Tibet
 	{ Type = "CIVILIZATION_CHILE", Tier = "A", Rating = 3.53 },	-- Chile
 	{ Type = "CIVILIZATION_ISRAEL", Tier = "A", Rating = 3.50 },	-- Israel
@@ -129,5 +129,12 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_BRAZIL", Tier = "D", Rating = 1.47 },	-- Brazil
 	{ Type = "CIVILIZATION_UAE", Tier = "D", Rating = 1.14 },	-- The UAE
 	{ Type = "CIVILIZATION_POLYNESIA", Tier = "D", Rating = 1.13 },	-- Polynesia
-	{ Type = "CIVILIZATION_ANTHROPIC", Tier = "D", Rating = 1.00 },	-- Anthropic
+};
+
+-- Playable civs the drafter leaves out on purpose (the author's call): never drafted, still pickable by hand.
+-- The drafter doesn't read this; it tells tests/verify_xml.py that their missing tier is deliberate.
+-- docs/Civilizations.md gives them "**Drafter tier**: not drafted".
+SnowveNotDraftedCivs = {
+	{ Type = "CIVILIZATION_ANTHROPIC" },	-- Anthropic
+	{ Type = "CIVILIZATION_OREGON" },	-- Oregon
 };
