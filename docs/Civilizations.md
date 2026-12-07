@@ -90,41 +90,42 @@ This document provides comprehensive information about the civilizations availab
 77. [Norway](#norway)
 78. [Nubia](#nubia)
 79. [Oman](#oman)
-80. [Ottomans](#ottomans)
-81. [Papal States](#papal-states)
-82. [People's Republic of China](#peoples-republic-of-china)
-83. [Persia](#persia)
-84. [Philippines](#philippines)
-85. [Phoenicia](#phoenicia)
-86. [Poland](#poland)
-87. [Polynesia](#polynesia)
-88. [Portugal](#portugal)
-89. [Prussia](#prussia)
-90. [Quebec](#quebec)
-91. [Romania](#romania)
-92. [Rome](#rome)
-93. [Russia](#russia)
-94. [Scotland](#scotland)
-95. [Shoshone](#shoshone)
-96. [Siam](#siam)
-97. [Sioux](#sioux)
-98. [Songhai](#songhai)
-99. [Spain](#spain)
-100. [Sumeria](#sumeria)
-101. [Sweden](#sweden)
-102. [Switzerland](#switzerland)
-103. [The UAE](#the-uae)
-104. [Tibet](#tibet)
-105. [Timurids](#timurids)
-106. [Tokugawa Shogunate](#tokugawa-shogunate)
-107. [Tonga](#tonga)
-108. [Turkey](#turkey)
-109. [Ukraine](#ukraine)
-110. [Venice](#venice)
-111. [Vietnam](#vietnam)
-112. [Wales](#wales)
-113. [Zimbabwe](#zimbabwe)
-114. [Zulus](#zulus)
+80. [Oregon](#oregon)
+81. [Ottomans](#ottomans)
+82. [Papal States](#papal-states)
+83. [People's Republic of China](#peoples-republic-of-china)
+84. [Persia](#persia)
+85. [Philippines](#philippines)
+86. [Phoenicia](#phoenicia)
+87. [Poland](#poland)
+88. [Polynesia](#polynesia)
+89. [Portugal](#portugal)
+90. [Prussia](#prussia)
+91. [Quebec](#quebec)
+92. [Romania](#romania)
+93. [Rome](#rome)
+94. [Russia](#russia)
+95. [Scotland](#scotland)
+96. [Shoshone](#shoshone)
+97. [Siam](#siam)
+98. [Sioux](#sioux)
+99. [Songhai](#songhai)
+100. [Spain](#spain)
+101. [Sumeria](#sumeria)
+102. [Sweden](#sweden)
+103. [Switzerland](#switzerland)
+104. [The UAE](#the-uae)
+105. [Tibet](#tibet)
+106. [Timurids](#timurids)
+107. [Tokugawa Shogunate](#tokugawa-shogunate)
+108. [Tonga](#tonga)
+109. [Turkey](#turkey)
+110. [Ukraine](#ukraine)
+111. [Venice](#venice)
+112. [Vietnam](#vietnam)
+113. [Wales](#wales)
+114. [Zimbabwe](#zimbabwe)
+115. [Zulus](#zulus)
 
 ---
 
@@ -1867,6 +1868,26 @@ Unique Building for Oman. Unlike the Harbor that it replaces, this building give
 
 ---
 
+## Oregon
+**Leader**: John McLoughlin
+
+**Drafter tier**: A (rating 3.60)
+
+### Unique Ability: Manifest Destiny
+Settlers have +1 <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Roads and Railroads cost 50% less <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold maintenance.
+
+### Unique Unit
+
+#### Wagon Train (Replaces: Caravan)
+Internal land <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production routes give +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food to cities with 10 or fewer Population. +25% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards the Wagon Train.
+
+### Unique Improvement
+
+#### Frontier Post
+A Frontier Post can only be built on flat Grassland, Plains, Desert or Tundra tiles without a resource. It provides +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +1 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production, and +1 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold for each adjacent Frontier Post. Building it removes Forest, Jungle and Marsh. Can only be built by Oregon.
+
+---
+
 ## Ottomans
 **Leader**: Suleiman
 
@@ -2660,5 +2681,5 @@ Unique Unit that replaces the Pikemen. Only the Zulu may build it. Performs a fi
 
 ## Notes
 
-- **Total Civilizations**: 114 playable civilizations.
+- **Total Civilizations**: 115 playable civilizations.
 - **Source**: last checked against the game on 26 October 2026.

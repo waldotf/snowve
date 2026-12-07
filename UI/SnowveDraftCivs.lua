@@ -53,6 +53,7 @@ SnowveDraftCivs = {
 	{ Type = "CIVILIZATION_MC_MAORI", Tier = "A", Rating = 3.63 },	-- Maori
 	{ Type = "CIVILIZATION_MC_NEW_ZEALAND", Tier = "A", Rating = 3.63 },	-- New Zealand
 	{ Type = "CIVILIZATION_GREECE", Tier = "A", Rating = 3.61 },	-- Greece
+	{ Type = "CIVILIZATION_OREGON", Tier = "A", Rating = 3.60 },	-- Oregon
 	{ Type = "CIVILIZATION_TIBET", Tier = "A", Rating = 3.55 },	-- Tibet
 	{ Type = "CIVILIZATION_CHILE", Tier = "A", Rating = 3.53 },	-- Chile
 	{ Type = "CIVILIZATION_ISRAEL", Tier = "A", Rating = 3.50 },	-- Israel

@@ -3710,6 +3710,22 @@
 			<ShowInPedia>true</ShowInPedia>
 			<ShowInTechTree>true</ShowInTechTree>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<ID>77</ID>
+			<Type>BUILD_OREGON_FRONTIER_POST</Type>
+			<PrereqTech>TECH_TRAPPING</PrereqTech>
+			<Time>700</Time>
+			<ImprovementType>IMPROVEMENT_OREGON_FRONTIER_POST</ImprovementType>
+			<Description>TXT_KEY_BUILD_OREGON_FRONTIER_POST</Description>
+			<Help>TXT_KEY_BUILD_OREGON_FRONTIER_POST_HELP</Help>
+			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
+			<OrderPriority>95</OrderPriority>
+			<IconIndex>3</IconIndex>
+			<IconAtlas>OREGON_ATLAS</IconAtlas>
+			<ShowInPedia>true</ShowInPedia>
+			<ShowInTechTree>true</ShowInTechTree>
+		</Row>
 	</Builds>
 	<Table name="Commands">
 		<Column name="ID" type="integer" primarykey="true" autoincrement="true" />
@@ -44819,6 +44835,20 @@
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_ARCHERY_TRAINING</PediaEntry>
 			<CannotBeChosen>true</CannotBeChosen>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<ID>327</ID>
+			<Type>PROMOTION_OREGON_SETTLER</Type>
+			<Description>TXT_KEY_PROMOTION_OREGON_SETTLER</Description>
+			<Help>TXT_KEY_PROMOTION_OREGON_SETTLER_HELP</Help>
+			<PortraitIndex>33</PortraitIndex>
+			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_OREGON_SETTLER</PediaEntry>
+			<MovesChange>1</MovesChange>
 		</Row>
 	</UnitPromotions>
 </GameData>

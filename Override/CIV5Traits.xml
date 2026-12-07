@@ -1177,6 +1177,11 @@
 			<TraitType>TRAIT_TAMGIAO</TraitType>
 			<PolicyType>POLICY_DUMMY_VIETNAM</PolicyType>
 		</Row>
+		<!-- Oregon -->
+		<Row>
+			<TraitType>TRAIT_OREGON</TraitType>
+			<PolicyType>POLICY_DUMMY_OREGON</PolicyType>
+		</Row>
 	</Trait_FreePolicies>
 	<Table name="Trait_NoTrain">
 		<Column name="TraitType" type="text" />
@@ -12235,6 +12240,14 @@
 			<Description>TXT_KEY_TRAIT_VEGAS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_VEGAS_SHORT</ShortDescription>
 			<RandomUA>true</RandomUA>
+		</Row>
+		<!-- Oregon -->
+		<Row>
+			<ID>121</ID>
+			<Type>TRAIT_OREGON</Type>
+			<Description>TXT_KEY_TRAIT_OREGON</Description>
+			<ShortDescription>TXT_KEY_TRAIT_OREGON_SHORT</ShortDescription>
+			<ImprovementMaintenanceModifier>-50</ImprovementMaintenanceModifier>
 		</Row>
 	</Traits>
 

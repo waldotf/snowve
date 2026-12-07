@@ -2577,6 +2577,25 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTrad
 
 				break;
 			}
+
+			// Snowve: Oregon's Wagon Train. Internal land Food and Production routes of a player whose Caravan is the
+			// Wagon Train give +2 Food to a destination city of 10 or fewer Population. Keyed on the unit, not the civ,
+			// so a Las Vegas that rolled the Wagon Train gets it too.
+			if (eYield == YIELD_FOOD && kTradeConnection.m_eDomain == DOMAIN_LAND &&
+				(kTradeConnection.m_eConnectionType == TRADE_CONNECTION_FOOD || kTradeConnection.m_eConnectionType == TRADE_CONNECTION_PRODUCTION))
+			{
+				const UnitClassTypes eCaravanClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_CARAVAN", true);
+				const UnitTypes eWagonTrain = (UnitTypes)GC.getInfoTypeForString("UNIT_OREGON_WAGON_TRAIN", true);
+				if (eCaravanClass != NO_UNITCLASS && eWagonTrain != NO_UNIT &&
+					(UnitTypes)GET_PLAYER(kTradeConnection.m_eOriginOwner).getCivilizationInfo().getCivilizationUnits(eCaravanClass) == eWagonTrain)
+				{
+					const CvCity* pDestCity = CvGameTrade::GetDestCity(kTradeConnection);
+					if (pDestCity != NULL && pDestCity->getPopulation() <= 10)
+					{
+						iValue += 200;
+					}
+				}
+			}
 		}
 	}
 
