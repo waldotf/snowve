@@ -5497,21 +5497,24 @@ int CvPlayer::GetScoreFromReligion() const
 	{
 		return 0;
 	}
+	// snowve: every religion this player founded counts, a renounced one included (its m_eOriginalFounder stays this
+	// player; GetReligionCreatedByPlayer only finds the one it still owns), so renouncing keeps the first religion's
+	// score and founding another adds the new one's.
+	const bool bTweaked = GC.getGame().isOption("GAMEOPTION_TWEAKED_SCORING");
+	const int iBeliefMultiplier = bTweaked ? GC.getNEW_SCORE_BELIEF_MULTIPLIER() : GC.getSCORE_BELIEF_MULTIPLIER();
+	const int iCityMultiplier = bTweaked ? GC.getNEW_SCORE_RELIGION_CITIES_MULTIPLIER() : GC.getSCORE_RELIGION_CITIES_MULTIPLIER();
 	int iScore = 0;
 	CvGameReligions *pGameReligions = GC.getGame().GetGameReligions();
-	ReligionTypes eReligion = GetReligions()->GetReligionCreatedByPlayer();
-	if (eReligion > RELIGION_PANTHEON)
+	for (int iI = RELIGION_PANTHEON + 1; iI < GC.getNumReligionInfos(); iI++)
 	{
+		const ReligionTypes eReligion = (ReligionTypes)iI;
+		if (pGameReligions->GetOriginalFounder(eReligion) != GetID())
+			continue;
 		const CvReligion *pReligion = pGameReligions->GetReligion(eReligion, GetID());
-		iScore = pReligion->m_Beliefs.GetNumBeliefs();
-		if (GC.getGame().isOption("GAMEOPTION_TWEAKED_SCORING"))
-			iScore *= GC.getNEW_SCORE_BELIEF_MULTIPLIER();
-		else
-			iScore *= GC.getSCORE_BELIEF_MULTIPLIER();
-		if (GC.getGame().isOption("GAMEOPTION_TWEAKED_SCORING"))
-			iScore += pGameReligions->GetNumCitiesFollowing(eReligion) * GC.getNEW_SCORE_RELIGION_CITIES_MULTIPLIER();
-		else
-			iScore += pGameReligions->GetNumCitiesFollowing(eReligion) * GC.getSCORE_RELIGION_CITIES_MULTIPLIER();
+		if (pReligion == NULL)
+			continue;
+		iScore += pReligion->m_Beliefs.GetNumBeliefs() * iBeliefMultiplier;
+		iScore += pGameReligions->GetNumCitiesFollowing(eReligion) * iCityMultiplier;
 	}
 	return iScore;
 }
