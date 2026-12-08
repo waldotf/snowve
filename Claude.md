@@ -1186,7 +1186,7 @@ Camelot (`CIVILIZATION_CAMELOT`, King Arthur) is built from generic columns, so 
   `DoTraitSequenceUnit`: only in a city whose original owner is its owner, once per city (the mark building, kept on
   capture, so selling and rebuilding gives nothing), and once per unit for the game (`CvPlayer::m_iSequenceUnitsGiven`,
   save version 26). The unit gets `addProductionExperience` (XP and free promotions such as the Alhambra's).
-- **Garrison bonuses:** `UnitPromotions.GarrisonBuilding`. Each knight's identity promotion names a hidden building
+- **Garrison bonuses:** `UnitPromotions.GarrisonBuilding`. Each knight's identity promotion (and Arthur's: +2 Gold) names a hidden building
   (`BUILDING_CAMELOT_*`, all effects in XML) that `CvCity::UpdateGarrisonPromotionBuildings` keeps as a free building
   while that unit is the city's garrison (`GetGarrisonedUnit`, the best defender). Updated from `CvUnit::setXY` (old
   and new city; `kill` goes through it), from `setHasPromotion` in a city (an upgrade copies the promotions onto the

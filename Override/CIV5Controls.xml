@@ -44883,6 +44883,7 @@
 			<CannotBeChosen>true</CannotBeChosen>
 			<LostWithUpgrade>false</LostWithUpgrade>
 			<CivilianReceivesMovement>true</CivilianReceivesMovement>
+			<GarrisonBuilding>BUILDING_CAMELOT_ARTHUR</GarrisonBuilding>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_CAMELOT_ARTHUR</PediaEntry>
 		</Row>

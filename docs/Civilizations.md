@@ -658,7 +658,7 @@ Starts with King Arthur instead of a Warrior. +25% <img alt="Production" src="ht
 ### Unique Units
 
 #### King Arthur
-Unique unit for Camelot; replaces no unit. Charge, Ambush Formation I, March and Morale. Civilians starting their turn on his tile get his <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement.
+Unique unit for Camelot; replaces no unit. Charge, Ambush Formation I, March and Morale. Civilians starting their turn on his tile get his <img alt="Movement" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Movement.png" width="16" height="16" /> Movement. Garrisoned: +2 <img alt="Gold" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Gold.png" width="16" height="16" /> Gold.
 
 #### Sir Lancelot
 Unique unit for Camelot; replaces no unit. Charge, Ambush Formation I and II. Garrisoned: +5 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and +5 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production.

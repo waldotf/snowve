@@ -147316,6 +147316,12 @@ The ship has weather'd every rack; the prize we sought is won."
 	<Row Tag="TXT_KEY_SPY_NAME_CAMELOT_9">
 		<Text>Mordred</Text>
 	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CAMELOT_ARTHUR">
+		<Text>King Arthur's Seat</Text>
+	</Row>
+	<Row Tag="TXT_KEY_BUILDING_CAMELOT_ARTHUR_HELP">
+		<Text>Garrisoned: +2 [ICON_GOLD] Gold.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_LANCELOT">
 		<Text>Sir Lancelot's Seat</Text>
 	</Row>
@@ -147470,7 +147476,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Arthur Pendragon, son of Uther, drew the sword from the stone and was crowned king of the Britons. With the sword Excalibur and the counsel of Merlin he gathered the knights of the Round Table at Camelot and held back the Saxons, until treason and the battle of Camlann ended his reign.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_ARTHUR_HELP">
-		<Text>Charge, Ambush Formation I, March and Morale. Civilians starting their turn on his tile get his [ICON_MOVES] Movement.</Text>
+		<Text>Charge, Ambush Formation I, March and Morale. Civilians starting their turn on his tile get his [ICON_MOVES] Movement. Garrisoned: +2 [ICON_GOLD] Gold.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_ARTHUR_STRATEGY">
 		<Text>King Arthur starts on Camelot's Settler instead of a Warrior. End a turn with a Worker or Settler on his tile and it moves as far as he can on the next.</Text>
@@ -147479,7 +147485,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Pendragon</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_ARTHUR_HELP">
-		<Text>A civilian that starts its turn on this unit's tile gets its [ICON_MOVES] Movement.</Text>
+		<Text>A civilian that starts its turn on this unit's tile gets its [ICON_MOVES] Movement. Garrisoned: +2 [ICON_GOLD] Gold.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_LANCELOT">
 		<Text>Sir Lancelot</Text>
