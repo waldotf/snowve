@@ -100,10 +100,10 @@ local function Say( sText )
 end
 
 --------------------------------------------------------------------------------------------------------------------
--- Test aids: "debug on" shows every order sent, Ctrl+Shift+F12 / "unlock input" frees mouse and keyboard,
--- a self-check at load lists screens and game types the terminal relies on but can't find.
+-- Test aids: "debug on" shows every order sent, a self-check at load lists screens and game types the terminal relies
+-- on but can't find. There is no way to free mouse and keyboard: everything goes through the terminal.
 --------------------------------------------------------------------------------------------------------------------
-local DBG = { On = false, Unlocked = false };
+local DBG = { On = false };
 local OPS = {};              -- spies, air missions and unit gifts (Spies, aircraft and gifts section)
 local DEAL = {};             -- messages to one player and deals with human players (Diplomacy section)
 DBG.GameCalls = {
@@ -6649,30 +6649,23 @@ local DRAG = { On = false, Frames = 0 };
 function DRAG.Stop()
 	if not DRAG.On then return; end
 	DRAG.On, DRAG.Frames = false, 0;
-	Controls.ClickBlocker:SetHide( DBG.Unlocked == true );
+	Controls.ClickBlocker:SetHide( false );
 	Controls.Prompt:TakeFocus();
 end
 
 ContextPtr:SetInputHandler( function( uiMsg, wParam, lParam )
 	if not g_bActive then return false; end
-	if not DBG.Unlocked then
-		if uiMsg == MouseEvents.LButtonDown and not DRAG.On and not Controls.Panel:HasMouseOver() then
-			DRAG.On, DRAG.Frames = true, 1200;
-			Controls.ClickBlocker:SetHide( true );
-			return false;
-		elseif DRAG.On and ( uiMsg == MouseEvents.LButtonUp or uiMsg == MouseEvents.PointerUp
-				or uiMsg == MouseEvents.RButtonDown or uiMsg == MouseEvents.RButtonUp ) then
-			DRAG.Stop();
-			return true;
-		elseif DRAG.On and ( uiMsg == KeyEvents.KeyDown or uiMsg == KeyEvents.KeyUp ) then
-			DRAG.Stop();
-		end
-	end
-	if uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_F12 and UIManager:GetControl() and UIManager:GetShift() then
-		DBG.SetUnlocked( not DBG.Unlocked );
+	if uiMsg == MouseEvents.LButtonDown and not DRAG.On and not Controls.Panel:HasMouseOver() then
+		DRAG.On, DRAG.Frames = true, 1200;
+		Controls.ClickBlocker:SetHide( true );
+		return false;
+	elseif DRAG.On and ( uiMsg == MouseEvents.LButtonUp or uiMsg == MouseEvents.PointerUp
+			or uiMsg == MouseEvents.RButtonDown or uiMsg == MouseEvents.RButtonUp ) then
+		DRAG.Stop();
 		return true;
+	elseif DRAG.On and ( uiMsg == KeyEvents.KeyDown or uiMsg == KeyEvents.KeyUp ) then
+		DRAG.Stop();
 	end
-	if DBG.Unlocked then return false; end
 	-- A focused prompt gets the keys before any input handler. Keys that arrive here would be hotkeys.
 	if uiMsg == KeyEvents.KeyDown or uiMsg == KeyEvents.KeyUp then
 		if PASS_KEYS[ wParam ] then return false; end
@@ -6712,30 +6705,12 @@ function CHO.CloseScreen( sPath )
 end
 
 local function CloseChoiceScreens()
-	if DBG.Unlocked then return; end
 	for _, sPath in ipairs( POPUP_CONTEXTS ) do
 		-- The policy screen opened to look at stays (A.POLICY_SCREEN)
 		if not ( sPath == "/InGame/SocialPolicyPopup" and ( g_iViewPolicy > 0 or g_bViewLocked ) ) then CHO.CloseScreen( sPath ); end
 	end
 	-- Kept for all close frames: the generic popup may only show a few frames after the event
 	if CHO.CloseCaptured then CHO.CloseScreen( "/InGame/GenericPopup" ); end
-end
-
-function DBG.SetUnlocked( bUnlocked )
-	DBG.Unlocked = bUnlocked;
-	DRAG.On, DRAG.Frames = false, 0;
-	Controls.ClickBlocker:SetHide( bUnlocked );
-	if bUnlocked and PreGame.IsMultiplayerGame() then
-		-- Everyone sees it: unlocking is a test aid, not a way around the civ's rule
-		pcall( function()
-			local p = Players[ g_iPlayer ];
-			local sName = p.GetNickName and p:GetNickName() or p:GetName();
-			Network.SendChat( "[Claude] " .. sName .. " unlocked mouse and keyboard (test mode).", -1, -1 );
-		end );
-	end
-	Say( bUnlocked and 'Mouse and keyboard unlocked for testing; screens stay open. Ctrl+Shift+F12 or "lock input" locks them again.'
-		or "Back to prompts only." );
-	Controls.Prompt:TakeFocus();
 end
 
 function DBG.SelfCheck( bVerbose )
@@ -6793,9 +6768,7 @@ function DBG.Command( sRaw )
 	elseif s == "self check" or s == "selfcheck" or s == "run self check" then
 		DBG.SelfCheck( true );
 	elseif s == "unlock input" or s == "unlock controls" or s == "unlock mouse" then
-		DBG.SetUnlocked( true );
-	elseif s == "lock input" or s == "lock controls" or s == "lock mouse" then
-		DBG.SetUnlocked( false );
+		Say( "No can do: Anthropic plays through this terminal only. Prompt away." );
 	else
 		return false;
 	end
