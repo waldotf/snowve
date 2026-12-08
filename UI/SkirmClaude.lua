@@ -3783,6 +3783,8 @@ end
 
 function CHO.SendTrade( route, bRepeat, tGuesses )
 	local iFlags = bRepeat and SkirmishTradeRoute and SkirmishTradeRoute.MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT or 0;
+	-- Auto-repeat is skirm's (SkirmishTradeRoute); snowve has no such flag, so say the route runs once
+	if bRepeat and iFlags == 0 then table.insert( tGuesses, "routes can't auto-repeat here, so it runs once" ); end
 	SelectUnit( route.Unit );
 	Game.SelectionListGameNetMessage( GameMessageTypes.GAMEMESSAGE_PUSH_MISSION, MissionTypes.MISSION_ESTABLISH_TRADE_ROUTE,
 		route.Plot:GetPlotIndex(), route.Kind, iFlags, false, nil );
