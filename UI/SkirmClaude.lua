@@ -392,6 +392,8 @@ local ACTION_WORDS = {
 	{ "POLICIES", { "policy tree", "open the policy tree", "show the policy tree", "list policies", "list my policies",
 		"list our policies", "my policies", "our policies", "show policies", "show my policies", "which policies",
 		"what policies", "social policies", "open policies", "open the policies" } },
+	{ "DELETE", { "delete", "disband", "scrap", "dismiss", "get rid of" } },
+	{ "SELL", { "sell", "sell off" } },
 	{ "ZOOM_IN", { "zoom in" } },
 	{ "ZOOM_OUT", { "zoom out" } },
 	{ "LOOK", { "look at", "show me", "where is", "where are", "center on", "focus on", "find", "locate", "camera",
@@ -4060,6 +4062,75 @@ end
 function A.ZOOM_IN() Events.SerialEventCameraIn( Vector2( 0, 0 ) ); Say( "Enhance!" ); end
 function A.ZOOM_OUT() Events.SerialEventCameraOut( Vector2( 0, 0 ) ); Say( "Zooming out. Big picture thinking, I like it." ); end
 
+-- Delete units: COMMAND_DELETE for each, sent the way the unit panel's Delete is once its confirmation is accepted
+-- (GAMEMESSAGE_DO_COMMAND for the selected unit), so no confirmation screen opens. Never a guess: the prompt has to
+-- say which units ("delete the warrior near Rome", "disband all workers", "scrap it").
+function A.DELETE( c )
+	local d = Describe( c.Text, c.Cities );
+	if not d.Named then return Fail( 'say which unit to delete, like "delete the warrior near Rome". I don\'t guess for this one.' ); end
+	local tUnits = OwnUnits( d, function( u ) return u:CanScrap(); end );
+	if #tUnits == 0 then return Fail( "no unit " .. ( d.Named and "like that " or "" ) .. "can be deleted right now." ); end
+	tUnits = FilterByPlace( tUnits, d );
+	local tDo = d.All and tUnits or { tUnits[ 1 ] };
+	local tNames, iGold = {}, 0;
+	for _, u in ipairs( tDo ) do
+		table.insert( tNames, UnitDesc( u ) );
+		iGold = iGold + ( u:GetScrapGold() or 0 );
+		SelectUnit( u );
+		Game.SelectionListGameNetMessage( GameMessageTypes.GAMEMESSAGE_DO_COMMAND, CommandTypes.COMMAND_DELETE, -1, -1, 0, false );
+	end
+	Reply( "Deleted " .. JoinList( tNames, 12 ) .. ( iGold > 0 and " (+" .. iGold .. " [ICON_GOLD] Gold)" or "" ) .. ".", {} );
+end
+
+-- Sell a building: the city screen's Sell (Network.SendSellBuilding, then SendUpdateCityCitizens). The building is
+-- named by class, so "aqueduct" also finds a unique replacement; the city is the one named, else the only city of ours
+-- that has the building. CvCityBuildings::IsBuildingSellable decides; it says no without a reason, so the rules are
+-- listed when it does.
+function A.SELL( c )
+	local d = Describe( c.Text, c.Cities );
+	local iClass = nil;
+	for _, m in ipairs( FindWords( c.Text, W.BuildingSorted ) ) do
+		if m.Entry.BuildingClass then iClass = m.Entry.BuildingClass; break; end
+	end
+	if iClass == nil then return Fail( 'say which building to sell, like "sell the aqueduct in London".' ); end
+	local sClass = GameInfo.BuildingClasses[ iClass ].Type;
+	local function BuildingIn( city )
+		for row in GameInfo.Buildings{ BuildingClass = sClass } do
+			if city:IsHasBuilding( row.ID ) then return row.ID; end
+		end
+	end
+	local p = Players[ g_iPlayer ];
+	local city = nil;
+	for _, named in ipairs( d.Cities ) do
+		if named:GetOwner() == g_iPlayer then city = named; break; end
+	end
+	if city == nil and d.Capital then city = p:GetCapitalCity(); end
+	if city == nil then
+		local tHave = {};
+		for loop in p:Cities() do
+			if BuildingIn( loop ) then table.insert( tHave, loop ); end
+		end
+		if #tHave == 0 then return Fail( "none of our cities has a " .. Txt( GameInfo.BuildingClasses[ iClass ].Description ) .. "." ); end
+		if #tHave > 1 then
+			local tNames = {};
+			for _, h in ipairs( tHave ) do table.insert( tNames, h:GetName() ); end
+			return Fail( "say which city: " .. JoinList( tNames, 12 ) .. " all have one." );
+		end
+		city = tHave[ 1 ];
+	end
+	local iBuilding = BuildingIn( city );
+	if iBuilding == nil then return Fail( city:GetName() .. " has no " .. Txt( GameInfo.BuildingClasses[ iClass ].Description ) .. "." ); end
+	local sName = Txt( GameInfo.Buildings[ iBuilding ].Description );
+	if not city:IsBuildingSellable( iBuilding ) then
+		return Fail( "the " .. sName .. " in " .. city:GetName() .. " can't be sold. A city sells one building per turn, and free "
+			.. "buildings, buildings without upkeep, Shrines and buildings holding Great Works can't be sold." );
+	end
+	local iRefund = city:GetSellBuildingRefund( iBuilding );
+	Network.SendSellBuilding( city:GetID(), iBuilding );
+	Network.SendUpdateCityCitizens( city:GetID() );
+	Reply( "Sold the " .. sName .. " in " .. city:GetName() .. " for " .. iRefund .. " [ICON_GOLD] Gold.", {} );
+end
+
 -- Turn timer: the same controls as the button on the minimap (UI/MiniMapPanel.lua). CONTROL_SCORES toggles the
 -- pause (gift unit -7), CONTROL_UNIT_ICONS resets it (gift unit -1); CvGame::doControl does nothing on the first
 -- turn or when our turn isn't active, so those are checked here first, to say why.
@@ -4158,6 +4229,8 @@ function A.HELP()
 	AddLine( "  [ICON_BULLET]status / my units / my cities / enemies / what can Rome build" );
 	AddLine( "  [ICON_BULLET]look at Paris / zoom out / tell my team we attack Paris / end turn" );
 	AddLine( "  [ICON_BULLET]list policies / open the religion screen / pause the timer / reset the timer" );
+	AddLine( "  [ICON_BULLET]sell the aqueduct in London / delete the warrior near Rome / disband all workers" );
+	AddLine( "  Click the map to look there; the mouse wheel zooms." );
 	AddLine( "  [ICON_BULLET]autopilot / autopilot, aggressive / play this turn / stop" );
 	AddLine( "  Things you leave out, I guess. I'm good at guessing. Mostly. Unless you tell me to make no mistakes." );
 end
@@ -4366,7 +4439,7 @@ end
 
 ORD.ReadOnly = { ORDERS = true, ODDS = true, WHEN = true, DANGER = true, COMPARE = true, EXPLAIN = true };
 -- Actions a pending choice never takes over (CHO.Action): "open the religion screen" isn't picking a religion
-ORD.Direct = { TIMER_PAUSE = true, TIMER_RESUME = true, TIMER_RESET = true, RELIGION_SCREEN = true, POLICIES = true };
+ORD.Direct = { DELETE = true, SELL = true, TIMER_PAUSE = true, TIMER_RESUME = true, TIMER_RESET = true, RELIGION_SCREEN = true, POLICIES = true };
 ORD.Manage = { "forget", "cancel", "delete", "stop", "pause", "resume" };
 
 function ORD.Question( s )
@@ -5730,7 +5803,13 @@ ContextPtr:SetInputHandler( function( uiMsg, wParam, lParam )
 	return false;
 end );
 
-Controls.ClickBlocker:RegisterCallback( Mouse.eLClick, function() Controls.Prompt:TakeFocus(); end );
+-- A left click on the map pans there: the camera centers on the tile under the mouse (mouse-over reaches the map,
+-- ConsumeMouseOver="0"). Nothing else: no selection, no order. The prompt keeps the focus.
+Controls.ClickBlocker:RegisterCallback( Mouse.eLClick, function()
+	local pPlot = Map.GetPlot( UI.GetMouseOverHex() );
+	if pPlot then UI.LookAt( pPlot, 0 ); end
+	Controls.Prompt:TakeFocus();
+end );
 Controls.ClickBlocker:RegisterCallback( Mouse.eRClick, function() Controls.Prompt:TakeFocus(); end );
 
 -- Screens that would let the player choose by clicking: closed as soon as they open
