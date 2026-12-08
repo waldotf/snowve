@@ -147269,85 +147269,85 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Sir Lancelot's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_LANCELOT_HELP">
-		<Text>While garrisoning a city: +5 [ICON_FOOD] Food and +5 [ICON_PRODUCTION] Production there.</Text>
+		<Text>Garrisoned: +5 [ICON_FOOD] Food and +5 [ICON_PRODUCTION] Production.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_GAWAIN">
 		<Text>Sir Gawain's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_GAWAIN_HELP">
-		<Text>While garrisoning a city: +5 [ICON_FOOD] Food and 10% of [ICON_FOOD] Food kept after growth there.</Text>
+		<Text>Garrisoned: +5 [ICON_FOOD] Food and 10% of [ICON_FOOD] Food kept after growth.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_GERAINT">
 		<Text>Sir Geraint's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_GERAINT_HELP">
-		<Text>While garrisoning a city: +5 [ICON_GOLD] Gold and +10% [ICON_GOLD] Gold there.</Text>
+		<Text>Garrisoned: +5 [ICON_GOLD] Gold and +10% [ICON_GOLD] Gold.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_PERCIVAL">
 		<Text>Sir Percival's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_PERCIVAL_HELP">
-		<Text>While garrisoning a city: +10% [ICON_PEACE] Faith and +10% [ICON_GREAT_PEOPLE] Great Person generation there.</Text>
+		<Text>Garrisoned: +10% [ICON_PEACE] Faith and +10% [ICON_GREAT_PEOPLE] Great Person generation.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_BORS">
 		<Text>Sir Bors's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_BORS_HELP">
-		<Text>While garrisoning a city: +5 [ICON_CULTURE] Culture and +10% [ICON_CULTURE] Culture there.</Text>
+		<Text>Garrisoned: +5 [ICON_CULTURE] Culture and +10% [ICON_CULTURE] Culture.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_LAMORAK">
 		<Text>Sir Lamorak's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_LAMORAK_HELP">
-		<Text>While garrisoning a city: +5 [ICON_PRODUCTION] Production and +15 XP for units trained there there.</Text>
+		<Text>Garrisoned: +5 [ICON_PRODUCTION] Production and +15 XP for units trained there.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_TRISTAN">
 		<Text>Sir Tristan's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_TRISTAN_HELP">
-		<Text>While garrisoning a city: +5 [ICON_CULTURE] Culture and +2 [ICON_HAPPINESS_1] local Happiness there.</Text>
+		<Text>Garrisoned: +5 [ICON_CULTURE] Culture and +2 [ICON_HAPPINESS_1] local Happiness.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_KAY">
 		<Text>Sir Kay's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_KAY_HELP">
-		<Text>While garrisoning a city: +5 [ICON_FOOD] Food and +5 [ICON_GOLD] Gold there.</Text>
+		<Text>Garrisoned: +5 [ICON_FOOD] Food and +5 [ICON_GOLD] Gold.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_BEDIVERE">
 		<Text>Sir Bedivere's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_BEDIVERE_HELP">
-		<Text>While garrisoning a city: +10 [ICON_STRENGTH] City Strength and +2 [ICON_HAPPINESS_1] local Happiness there.</Text>
+		<Text>Garrisoned: +10 [ICON_STRENGTH] City Strength and +2 [ICON_HAPPINESS_1] local Happiness.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_DAGONET">
 		<Text>Sir Dagonet's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_DAGONET_HELP">
-		<Text>While garrisoning a city: +2 [ICON_HAPPINESS_1] local Happiness and +10% [ICON_CULTURE] Culture there.</Text>
+		<Text>Garrisoned: +2 [ICON_HAPPINESS_1] local Happiness and +10% [ICON_CULTURE] Culture.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_PELLINORE">
 		<Text>Sir Pellinore's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_PELLINORE_HELP">
-		<Text>While garrisoning a city: +5 [ICON_FOOD] Food and +10% [ICON_PRODUCTION] Production toward military units there.</Text>
+		<Text>Garrisoned: +5 [ICON_FOOD] Food and +10% [ICON_PRODUCTION] Production toward military units.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_LIONEL">
 		<Text>Sir Lionel's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_LIONEL_HELP">
-		<Text>While garrisoning a city: +5 [ICON_PRODUCTION] Production and +10% [ICON_PRODUCTION] Production toward buildings there.</Text>
+		<Text>Garrisoned: +5 [ICON_PRODUCTION] Production and +10% [ICON_PRODUCTION] Production toward buildings.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_GARETH">
 		<Text>Sir Gareth's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_GARETH_HELP">
-		<Text>While garrisoning a city: +10 [ICON_STRENGTH] City Strength and +10% [ICON_PRODUCTION] Production toward military units there.</Text>
+		<Text>Garrisoned: +10 [ICON_STRENGTH] City Strength and +10% [ICON_PRODUCTION] Production toward military units.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_ECTOR">
 		<Text>Sir Ector's Seat</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_ECTOR_HELP">
-		<Text>While garrisoning a city: +5 [ICON_RESEARCH] Science and +15 XP for units trained there there.</Text>
+		<Text>Garrisoned: +5 [ICON_RESEARCH] Science and +15 XP for units trained there.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_CAMELOT_CASTLE_MARK">
 		<Text>Round Table Castle</Text>
@@ -147401,7 +147401,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>The Round Table</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_CAMELOT_ROUND_TABLE_DESC">
-		<Text>Starts with King Arthur instead of a Warrior. +25% [ICON_PRODUCTION] Production toward Walls, Castles, Arsenals and Military Bases. The first Castle completed in a city Camelot founded brings the next Knight of the Round Table there, with the city's experience and free promotions. The knights come in this order: Lancelot, Gawain, Geraint, Percival, Bors, Lamorak, Tristan, Kay, Bedivere, Dagonet, Pellinore, Lionel, Gareth and Ector. A knight garrisoning a city gives it his bonuses, also as Cavalry.</Text>
+		<Text>Starts with King Arthur instead of a Warrior. +25% [ICON_PRODUCTION] Production toward defensive buildings. Castles bring Knights of the Round Table, who give bonuses to the city they garrison.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_FAITH_BUILDING_MODIFIER">
 		<Text>{1_Num: number +#;-#}% [ICON_PEACE] Faith from Buildings</Text>
@@ -147419,7 +147419,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Arthur Pendragon, son of Uther, drew the sword from the stone and was crowned king of the Britons. With the sword Excalibur and the counsel of Merlin he gathered the knights of the Round Table at Camelot and held back the Saxons, until treason and the battle of Camlann ended his reign.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_ARTHUR_HELP">
-		<Text>Starts the game on the Settler's tile. Charge, Ambush Formation I, March and Morale. A civilian that starts its turn on his tile gets his [ICON_MOVES] Movement. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>Charge, Ambush Formation I, March and Morale. Civilians starting their turn on his tile get his [ICON_MOVES] Movement.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_ARTHUR_STRATEGY">
 		<Text>King Arthur starts on Camelot's Settler instead of a Warrior. End a turn with a Worker or Settler on his tile and it moves as far as he can on the next.</Text>
@@ -147437,16 +147437,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Lancelot du Lac, raised by the Lady of the Lake, was counted the greatest knight of the Round Table and Arthur's foremost champion. His love for Queen Guinevere divided the fellowship and opened the way to its fall.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_LANCELOT_HELP">
-		<Text>Knight of the Round Table. Charge, Ambush Formation I and II. While garrisoning a city: +5 [ICON_FOOD] Food and +5 [ICON_PRODUCTION] Production there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>Charge, Ambush Formation I and II. Garrisoned: +5 [ICON_FOOD] Food and +5 [ICON_PRODUCTION] Production.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_LANCELOT_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_LANCELOT">
 		<Text>Sir Lancelot</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_LANCELOT_HELP">
-		<Text>While garrisoning a city: +5 [ICON_FOOD] Food and +5 [ICON_PRODUCTION] Production there.</Text>
+		<Text>Garrisoned: +5 [ICON_FOOD] Food and +5 [ICON_PRODUCTION] Production.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_GAWAIN">
 		<Text>Sir Gawain</Text>
@@ -147455,16 +147455,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Gawain, son of King Lot of Orkney and Arthur's nephew, was said to grow stronger as the sun climbed toward noon. He answered the challenge of the Green Knight and kept his word through the year that followed.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_GAWAIN_HELP">
-		<Text>Knight of the Round Table. Volley and March. While garrisoning a city: +5 [ICON_FOOD] Food and 10% of [ICON_FOOD] Food kept after growth there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>Volley and March. Garrisoned: +5 [ICON_FOOD] Food and 10% of [ICON_FOOD] Food kept after growth.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_GAWAIN_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_GAWAIN">
 		<Text>Sir Gawain</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_GAWAIN_HELP">
-		<Text>While garrisoning a city: +5 [ICON_FOOD] Food and 10% of [ICON_FOOD] Food kept after growth there.</Text>
+		<Text>Garrisoned: +5 [ICON_FOOD] Food and 10% of [ICON_FOOD] Food kept after growth.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_GERAINT">
 		<Text>Sir Geraint</Text>
@@ -147473,16 +147473,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Geraint, a prince of Dumnonia in the south-west, is remembered for his tale with Enid, the wife whose loyalty he doubted and who rode beside him through every danger until he learned his error.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_GERAINT_HELP">
-		<Text>Knight of the Round Table. Heals 50 HP when he kills a unit. While garrisoning a city: +5 [ICON_GOLD] Gold and +10% [ICON_GOLD] Gold there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>Heals 50 HP when he kills a unit. Garrisoned: +5 [ICON_GOLD] Gold and +10% [ICON_GOLD] Gold.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_GERAINT_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_GERAINT">
 		<Text>Sir Geraint</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_GERAINT_HELP">
-		<Text>While garrisoning a city: +5 [ICON_GOLD] Gold and +10% [ICON_GOLD] Gold there.</Text>
+		<Text>Garrisoned: +5 [ICON_GOLD] Gold and +10% [ICON_GOLD] Gold.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_PERCIVAL">
 		<Text>Sir Percival</Text>
@@ -147491,16 +147491,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Percival came to Camelot as an untaught youth from the Welsh forests. In the oldest tellings he is the knight who sees the Grail in the castle of the wounded Fisher King, and his innocence is what carries him to it.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_PERCIVAL_HELP">
-		<Text>Knight of the Round Table. Medic I and II. While garrisoning a city: +10% [ICON_PEACE] Faith and +10% [ICON_GREAT_PEOPLE] Great Person generation there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>Medic I and II. Garrisoned: +10% [ICON_PEACE] Faith and +10% [ICON_GREAT_PEOPLE] Great Person generation.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_PERCIVAL_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_PERCIVAL">
 		<Text>Sir Percival</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_PERCIVAL_HELP">
-		<Text>While garrisoning a city: +10% [ICON_PEACE] Faith and +10% [ICON_GREAT_PEOPLE] Great Person generation there.</Text>
+		<Text>Garrisoned: +10% [ICON_PEACE] Faith and +10% [ICON_GREAT_PEOPLE] Great Person generation.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_BORS">
 		<Text>Sir Bors</Text>
@@ -147509,16 +147509,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Bors the Younger, cousin of Lancelot, was one of the three knights to achieve the Grail and the only one to return to Camelot, where he told the court what he had seen.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_BORS_HELP">
-		<Text>Knight of the Round Table. Crossing a river costs no extra [ICON_MOVES] Movement. Pillaging costs no [ICON_MOVES] Movement. While garrisoning a city: +5 [ICON_CULTURE] Culture and +10% [ICON_CULTURE] Culture there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>Crossing a river costs no extra [ICON_MOVES] Movement. Pillaging costs no [ICON_MOVES] Movement. Garrisoned: +5 [ICON_CULTURE] Culture and +10% [ICON_CULTURE] Culture.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_BORS_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_BORS">
 		<Text>Sir Bors</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_BORS_HELP">
-		<Text>Crossing a river costs no extra [ICON_MOVES] Movement. While garrisoning a city: +5 [ICON_CULTURE] Culture and +10% [ICON_CULTURE] Culture there.</Text>
+		<Text>Crossing a river costs no extra [ICON_MOVES] Movement. Garrisoned: +5 [ICON_CULTURE] Culture and +10% [ICON_CULTURE] Culture.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_LAMORAK">
 		<Text>Sir Lamorak</Text>
@@ -147527,16 +147527,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Lamorak of Wales, a son of King Pellinore, was held to be among the strongest knights of the court, surpassed only by Lancelot and Tristan. The feud between his family and the sons of Lot ended in his death.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_LAMORAK_HELP">
-		<Text>Knight of the Round Table. +30% flanking bonus. While garrisoning a city: +5 [ICON_PRODUCTION] Production and +15 XP for units trained there there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>+30% flanking bonus. Garrisoned: +5 [ICON_PRODUCTION] Production and +15 XP for units trained there.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_LAMORAK_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_LAMORAK">
 		<Text>Sir Lamorak</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_LAMORAK_HELP">
-		<Text>+30% flanking bonus. While garrisoning a city: +5 [ICON_PRODUCTION] Production and +15 XP for units trained there there.</Text>
+		<Text>+30% flanking bonus. Garrisoned: +5 [ICON_PRODUCTION] Production and +15 XP for units trained there.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_TRISTAN">
 		<Text>Sir Tristan</Text>
@@ -147545,16 +147545,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Tristan of Lyonesse, harper and huntsman, was sent to Ireland to bring Isolde to his uncle King Mark of Cornwall. A love potion bound the two together, and their story became one of the great romances of the Middle Ages.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_TRISTAN_HELP">
-		<Text>Knight of the Round Table. Kills give [ICON_CULTURE] Culture equal to twice the killed unit's [ICON_STRENGTH] Combat Strength. While garrisoning a city: +5 [ICON_CULTURE] Culture and +2 [ICON_HAPPINESS_1] local Happiness there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>Kills give [ICON_CULTURE] Culture equal to twice the killed unit's [ICON_STRENGTH] Combat Strength. Garrisoned: +5 [ICON_CULTURE] Culture and +2 [ICON_HAPPINESS_1] local Happiness.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_TRISTAN_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_TRISTAN">
 		<Text>Sir Tristan</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_TRISTAN_HELP">
-		<Text>Kills give [ICON_CULTURE] Culture equal to twice the killed unit's [ICON_STRENGTH] Combat Strength. While garrisoning a city: +5 [ICON_CULTURE] Culture and +2 [ICON_HAPPINESS_1] local Happiness there.</Text>
+		<Text>Kills give [ICON_CULTURE] Culture equal to twice the killed unit's [ICON_STRENGTH] Combat Strength. Garrisoned: +5 [ICON_CULTURE] Culture and +2 [ICON_HAPPINESS_1] local Happiness.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_KAY">
 		<Text>Sir Kay</Text>
@@ -147563,16 +147563,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Kay, Arthur's foster brother, served as seneschal of Camelot and kept the king's household, hall and kitchens. Sharp of tongue and quick to mock, he was one of the first companions to stand with Arthur.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_KAY_HELP">
-		<Text>Knight of the Round Table. Morale. While garrisoning a city: +5 [ICON_FOOD] Food and +5 [ICON_GOLD] Gold there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>Morale. Garrisoned: +5 [ICON_FOOD] Food and +5 [ICON_GOLD] Gold.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_KAY_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_KAY">
 		<Text>Sir Kay</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_KAY_HELP">
-		<Text>While garrisoning a city: +5 [ICON_FOOD] Food and +5 [ICON_GOLD] Gold there.</Text>
+		<Text>Garrisoned: +5 [ICON_FOOD] Food and +5 [ICON_GOLD] Gold.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_BEDIVERE">
 		<Text>Sir Bedivere</Text>
@@ -147581,16 +147581,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Bedivere, Arthur's marshal, was among his earliest and most loyal companions. After the battle of Camlann he alone stood by the dying king and, at the third command, cast Excalibur back into the lake.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_BEDIVERE_HELP">
-		<Text>Knight of the Round Table. Heals at double rate. While garrisoning a city: +10 [ICON_STRENGTH] City Strength and +2 [ICON_HAPPINESS_1] local Happiness there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>Heals at double rate. Garrisoned: +10 [ICON_STRENGTH] City Strength and +2 [ICON_HAPPINESS_1] local Happiness.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_BEDIVERE_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_BEDIVERE">
 		<Text>Sir Bedivere</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_BEDIVERE_HELP">
-		<Text>While garrisoning a city: +10 [ICON_STRENGTH] City Strength and +2 [ICON_HAPPINESS_1] local Happiness there.</Text>
+		<Text>Garrisoned: +10 [ICON_STRENGTH] City Strength and +2 [ICON_HAPPINESS_1] local Happiness.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_DAGONET">
 		<Text>Sir Dagonet</Text>
@@ -147599,16 +147599,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Dagonet was Arthur's fool, knighted in jest by the king himself. His pranks and mock jousts lifted the spirits of the court, and in the later tales he weeps for Camelot when no one else will.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_DAGONET_HELP">
-		<Text>Knight of the Round Table. -1 [ICON_MOVES] Movement. +30% [ICON_STRENGTH] Combat Strength when attacking. While garrisoning a city: +2 [ICON_HAPPINESS_1] local Happiness and +10% [ICON_CULTURE] Culture there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>-1 [ICON_MOVES] Movement. +30% [ICON_STRENGTH] Combat Strength when attacking. Garrisoned: +2 [ICON_HAPPINESS_1] local Happiness and +10% [ICON_CULTURE] Culture.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_DAGONET_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_DAGONET">
 		<Text>Sir Dagonet</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_DAGONET_HELP">
-		<Text>-1 [ICON_MOVES] Movement. +30% [ICON_STRENGTH] Combat Strength when attacking. While garrisoning a city: +2 [ICON_HAPPINESS_1] local Happiness and +10% [ICON_CULTURE] Culture there.</Text>
+		<Text>-1 [ICON_MOVES] Movement. +30% [ICON_STRENGTH] Combat Strength when attacking. Garrisoned: +2 [ICON_HAPPINESS_1] local Happiness and +10% [ICON_CULTURE] Culture.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_PELLINORE">
 		<Text>Sir Pellinore</Text>
@@ -147617,16 +147617,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Pellinore, King of Listenoise, spent his life hunting the Questing Beast through the forests of Britain. He unhorsed the young Arthur in their first meeting and later swore himself to the Round Table.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_PELLINORE_HELP">
-		<Text>Knight of the Round Table. +15% [ICON_STRENGTH] Combat Strength outside friendly territory. While garrisoning a city: +5 [ICON_FOOD] Food and +10% [ICON_PRODUCTION] Production toward military units there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>+15% [ICON_STRENGTH] Combat Strength outside friendly territory. Garrisoned: +5 [ICON_FOOD] Food and +10% [ICON_PRODUCTION] Production toward military units.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_PELLINORE_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_PELLINORE">
 		<Text>Sir Pellinore</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_PELLINORE_HELP">
-		<Text>+15% [ICON_STRENGTH] Combat Strength outside friendly territory. While garrisoning a city: +5 [ICON_FOOD] Food and +10% [ICON_PRODUCTION] Production toward military units there.</Text>
+		<Text>+15% [ICON_STRENGTH] Combat Strength outside friendly territory. Garrisoned: +5 [ICON_FOOD] Food and +10% [ICON_PRODUCTION] Production toward military units.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_LIONEL">
 		<Text>Sir Lionel</Text>
@@ -147635,16 +147635,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Lionel, elder brother of Bors and cousin of Lancelot, was raised with them by the Lady of the Lake. He followed Lancelot into exile and, in some tellings, ruled Gaul in his name.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_LIONEL_HELP">
-		<Text>Knight of the Round Table. Ambush Formation I. While garrisoning a city: +5 [ICON_PRODUCTION] Production and +10% [ICON_PRODUCTION] Production toward buildings there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>Ambush Formation I. Garrisoned: +5 [ICON_PRODUCTION] Production and +10% [ICON_PRODUCTION] Production toward buildings.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_LIONEL_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_LIONEL">
 		<Text>Sir Lionel</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_LIONEL_HELP">
-		<Text>While garrisoning a city: +5 [ICON_PRODUCTION] Production and +10% [ICON_PRODUCTION] Production toward buildings there.</Text>
+		<Text>Garrisoned: +5 [ICON_PRODUCTION] Production and +10% [ICON_PRODUCTION] Production toward buildings.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_GARETH">
 		<Text>Sir Gareth</Text>
@@ -147653,16 +147653,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Gareth, youngest of the sons of Lot, came to Camelot in disguise and worked a year in Kay's kitchens, mocked as Beaumains, before he rode out on his first quest and won his name.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_GARETH_HELP">
-		<Text>Knight of the Round Table. +10% [ICON_STRENGTH] Combat Strength in friendly territory. While garrisoning a city: +10 [ICON_STRENGTH] City Strength and +10% [ICON_PRODUCTION] Production toward military units there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>+10% [ICON_STRENGTH] Combat Strength in friendly territory. Garrisoned: +10 [ICON_STRENGTH] City Strength and +10% [ICON_PRODUCTION] Production toward military units.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_GARETH_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_GARETH">
 		<Text>Sir Gareth</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_GARETH_HELP">
-		<Text>+10% [ICON_STRENGTH] Combat Strength in friendly territory. While garrisoning a city: +10 [ICON_STRENGTH] City Strength and +10% [ICON_PRODUCTION] Production toward military units there.</Text>
+		<Text>+10% [ICON_STRENGTH] Combat Strength in friendly territory. Garrisoned: +10 [ICON_STRENGTH] City Strength and +10% [ICON_PRODUCTION] Production toward military units.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_ECTOR">
 		<Text>Sir Ector</Text>
@@ -147671,16 +147671,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Ector raised the infant Arthur, given into his care by Merlin, as his own son beside Kay. When Arthur drew the sword from the stone, Ector was the first to kneel to him as king.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_ECTOR_HELP">
-		<Text>Knight of the Round Table. +25% [ICON_STRENGTH] Combat Strength when defending in a city. While garrisoning a city: +5 [ICON_RESEARCH] Science and +15 XP for units trained there there. Upgrades to Cavalry for 10 [ICON_GOLD] Gold. Cannot be trained.</Text>
+		<Text>+25% [ICON_STRENGTH] Combat Strength when defending in a city. Garrisoned: +5 [ICON_RESEARCH] Science and +15 XP for units trained there.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_UNIT_CAMELOT_ECTOR_STRATEGY">
-		<Text>A Knight of the Round Table comes from the first Castle completed in a city Camelot founded. Keep him in a city for his bonuses, and lead him out to fight.</Text>
+		<Text>Comes from a Castle. Garrison him in a city for his bonuses.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_ECTOR">
 		<Text>Sir Ector</Text>
 	</Row>
 	<Row Tag="TXT_KEY_PROMOTION_CAMELOT_ECTOR_HELP">
-		<Text>+25% [ICON_STRENGTH] Combat Strength when defending in a city. While garrisoning a city: +5 [ICON_RESEARCH] Science and +15 XP for units trained there there.</Text>
+		<Text>+25% [ICON_STRENGTH] Combat Strength when defending in a city. Garrisoned: +5 [ICON_RESEARCH] Science and +15 XP for units trained there.</Text>
 	</Row>
 	</Language_en_US>
 </GameData>
