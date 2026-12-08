@@ -1207,8 +1207,10 @@ Camelot (`CIVILIZATION_CAMELOT`, King Arthur) is built from generic columns, so 
   building-class production. The knights have no `PrereqTech`, or every civ's tech tree would show all 14 under
   Chivalry (each class's default unit is the knight); their `Civilization_UnitClassOverrides` rows only make them show
   as Camelot's uniques and are `ExcludeFromRandomUA`.
-- Icons (`UI/Civilizations/Camelot`): civ, alpha and leader icons are generated placeholders (sword in the stone,
-  crown). All 15 unit portraits are in one atlas, `CAMELOT_UNIT_ATLAS` (`CamelotUnits<size>.dds`, 8x2), and all 15 unit
+- Icons (`UI/Civilizations/Camelot`): the civ icon is the author's medallion (gold castle and sword over a round
+  table on blue), cut to a hard-edged disc of radius 0.64 like the placeholder before it; the alpha icon is the castle,
+  sword and table in white, with the blue field and the dark outlines (windows, gate, the sword's edge) cut out. The
+  leader icon is still a generated placeholder (crown). All 15 unit portraits are in one atlas, `CAMELOT_UNIT_ATLAS` (`CamelotUnits<size>.dds`, 8x2), and all 15 unit
   flags in one, `CAMELOT_FLAG_ATLAS` (`CamelotFlags.dds`, 32 px cells, 8x2). Both use the same index per unit: 0 Arthur,
   then the knights in Trait_SequenceUnits order (1 Lancelot ... 14 Ector), as `PortraitIndex` and
   `UnitFlagIconOffset`; the garrison buildings use their knight's portrait. Cut from the author's heraldic sheet of the
