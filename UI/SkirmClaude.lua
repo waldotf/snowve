@@ -875,6 +875,12 @@ local function Describe( s, tCities )
 	end
 	local _, _, sx, sy = string.find( s, "(%d+)#(%d+)" );
 	if sx then d.Coord = Map.GetPlot( tonumber( sx ), tonumber( sy ) ); end
+	-- Every coordinate, in order ("work 12,34, 13,35": Normalize made them "12#34 13#35")
+	d.Coords = {};
+	for sCx, sCy in string.gmatch( s, "(%d+)#(%d+)" ) do
+		local pPlot = Map.GetPlot( tonumber( sCx ), tonumber( sCy ) );
+		if pPlot then table.insert( d.Coords, pPlot ); end
+	end
 	local _, _, sNum = string.find( s, " (%w+) tiles? " );
 	if sNum then d.Distance = tonumber( sNum ) or NUMBER_WORDS[ sNum ]; end
 	local tRes = FindWords( s, W.ResourceSorted );
@@ -3863,32 +3869,171 @@ function A.TRADE_ROUTE( c )
 	CHO.SendTrade( route, HasAny( c.Text, { "repeat", "keep", "auto", "forever" } ), tGuesses );
 end
 
-CHO.Focus = {
-	food = "FOOD", production = "PRODUCTION", gold = "GOLD", science = "SCIENCE", culture = "CULTURE", faith = "FAITH",
-	["great people"] = "GREAT_PEOPLE", balanced = "DEFAULT", default = "DEFAULT",
+-- City focus words, longest first where one contains another ("great people" before "people" would matter)
+CHO.FocusWords = {
+	{ "great people", "GREAT_PEOPLE" }, { "great person", "GREAT_PEOPLE" }, { "gp", "GREAT_PEOPLE" },
+	{ "food", "FOOD" }, { "production", "PRODUCTION" }, { "prod", "PRODUCTION" }, { "hammers", "PRODUCTION" },
+	{ "gold", "GOLD" }, { "science", "SCIENCE" }, { "research", "SCIENCE" }, { "culture", "CULTURE" },
+	{ "faith", "FAITH" }, { "balanced", "DEFAULT" }, { "default", "DEFAULT" }, { "no focus", "DEFAULT" },
 };
+CHO.FocusLabel = {
+	FOOD = "food", PRODUCTION = "production", GOLD = "gold", SCIENCE = "science", CULTURE = "culture", FAITH = "faith",
+	GREAT_PEOPLE = "great people",
+};
+CHO.AllCities = { "all cities", "all my cities", "all our cities", "every city", "each city", "everywhere" };
+
+-- The focus words of a prompt in the order they appear: { Pos, Enum }
+function CHO.FocusMentions( s )
+	local t, tUsed = {}, {};
+	for _, f in ipairs( CHO.FocusWords ) do
+		local iStart = 1;
+		while true do
+			local a, b = string.find( s, " " .. f[ 1 ] .. " ", iStart, true );
+			if a == nil then break; end
+			if not tUsed[ a + 1 ] then
+				for i = a + 1, b - 1 do tUsed[ i ] = true; end
+				table.insert( t, { Pos = a, Enum = f[ 2 ] } );
+			end
+			iStart = b;
+		end
+	end
+	table.sort( t, function( x, y ) return x.Pos < y.Pos; end );
+	return t;
+end
+
+-- "Rome focus production", "Rome production focus, Paris food focus", "all cities focus gold", "Rome no focus".
+-- One focus for every city named, or one per city in the order they are named.
+function CHO.SetFocus( c )
+	local s = c.Text;
+	local pPlayer = Players[ g_iPlayer ];
+	local tFocus = CHO.FocusMentions( s );
+	if #tFocus == 0 then
+		return Fail( "say what the city should focus on: food, production, gold, science, culture, faith, great people or balanced." );
+	end
+	local tCities, tSeen, bOthers = {}, {}, false;
+	for _, m in ipairs( FindWords( s, c.Cities ) ) do
+		local city = m.Entry.City;
+		if city:GetOwner() ~= g_iPlayer then
+			bOthers = true;
+		elseif not tSeen[ city:GetID() ] then
+			tSeen[ city:GetID() ] = true;
+			table.insert( tCities, city );
+		end
+	end
+	local tGuesses, tPairs = {}, {};
+	if #tCities == 0 and HasAny( s, CHO.AllCities ) then
+		if #tFocus > 1 then return Fail( "give all cities one focus, or name each city with its own." ); end
+		for city in pPlayer:Cities() do table.insert( tPairs, { City = city, Focus = tFocus[ 1 ] } ); end
+	elseif #tCities == 0 then
+		if bOthers then return Fail( "name one of our cities." ); end
+		if #tFocus > 1 then return Fail( "name the city for each focus, like \"Rome focus production, Paris focus food\"." ); end
+		local city, sGuess = PromptCity( Describe( s, c.Cities ), "MANAGE" );
+		if not city then return Fail( "name one of our cities." ); end
+		if sGuess then table.insert( tGuesses, sGuess ); end
+		table.insert( tPairs, { City = city, Focus = tFocus[ 1 ] } );
+	elseif #tFocus == 1 then
+		for _, city in ipairs( tCities ) do table.insert( tPairs, { City = city, Focus = tFocus[ 1 ] } ); end
+	elseif #tFocus == #tCities then
+		for i, city in ipairs( tCities ) do table.insert( tPairs, { City = city, Focus = tFocus[ i ] } ); end
+	else
+		return Fail( "give each city one focus, like \"Rome focus production, Paris focus food\"." );
+	end
+	local tDone = {};
+	for _, p in ipairs( tPairs ) do
+		local sEnum = p.Focus.Enum;
+		local iFocus = sEnum == "DEFAULT" and CityAIFocusTypes.NO_CITY_AI_FOCUS_TYPE or CityAIFocusTypes[ "CITY_AI_FOCUS_TYPE_" .. sEnum ];
+		if iFocus ~= nil then
+			if p.City:GetFocusType() ~= iFocus then Network.SendSetCityAIFocus( p.City:GetID(), iFocus ); end
+			table.insert( tDone, p.City:GetName() .. ( sEnum == "DEFAULT" and " has no focus" or ( " has " .. CHO.FocusLabel[ sEnum ] .. " focus" ) ) );
+		end
+	end
+	if #tDone == 0 then return Fail( "I couldn't set that focus." ); end
+	return Reply( table.concat( tDone, ", " ) .. ".", tGuesses );
+end
+
+-- "Rome work 12,34, 13,35, 14,33": works every listed tile the city can work. Tiles it already works stay. The citizens
+-- come from the unemployed first, then from the worked tiles that weren't listed (not hand-picked ones first, then the
+-- lowest yield), taken off explicitly before the listed ones go on: a listed tile then never needs a citizen the game
+-- would find for it itself (DoRemoveWorstCitizen), which could take one off another listed tile.
+function CHO.WorkTiles( city, tPlots, tGuesses )
+	local sCity = city:GetName();
+	local function Key( p ) return p:GetX() .. "," .. p:GetY(); end
+	local function Tile( p ) return "(" .. p:GetX() .. ", " .. p:GetY() .. ")"; end
+	local sHome = Key( city:Plot() );
+	local tListed, tWant, tSkipped = {}, {}, {};
+	for _, plot in ipairs( tPlots ) do
+		local sKey = Key( plot );
+		if not tListed[ sKey ] then
+			tListed[ sKey ] = true;
+			local iIndex = city:GetCityPlotIndex( plot );
+			if sKey ~= sHome and iIndex and iIndex > 0 and plot:GetOwner() == g_iPlayer and city:CanWork( plot ) then
+				table.insert( tWant, { Plot = plot, Index = iIndex } );
+			elseif sKey ~= sHome then
+				table.insert( tSkipped, Tile( plot ) );
+			end
+		end
+	end
+	if #tWant == 0 then return Fail( sCity .. " can't work any of those tiles." ); end
+	local tTodo = {};
+	for _, t in ipairs( tWant ) do
+		if not city:IsWorkingPlot( t.Plot ) then table.insert( tTodo, t ); end
+	end
+	local iFree = city:GetSpecialistCount( GameDefines.DEFAULT_SPECIALIST ) or 0;
+	local tOthers = {};
+	for i = 1, city:GetNumCityPlots() - 1 do
+		local p = city:GetCityIndexPlot( i );
+		if p and city:IsWorkingPlot( p ) and not tListed[ Key( p ) ] then
+			local iYield = 0;
+			for _, iType in ipairs( { YieldTypes.YIELD_FOOD, YieldTypes.YIELD_PRODUCTION, YieldTypes.YIELD_GOLD, YieldTypes.YIELD_SCIENCE } ) do
+				iYield = iYield + p:CalculateYield( iType, true );
+			end
+			table.insert( tOthers, { Plot = p, Index = i, Forced = city:IsForcedWorkingPlot( p ), Yield = iYield } );
+		end
+	end
+	table.sort( tOthers, function( x, y )
+		if x.Forced ~= y.Forced then return not x.Forced; end
+		if x.Yield ~= y.Yield then return x.Yield < y.Yield; end
+		return x.Index < y.Index;
+	end );
+	-- More tiles than citizens: the last ones listed wait
+	local tNoRoom, tLeft = {}, {};
+	while #tTodo > iFree + #tOthers do
+		local t = table.remove( tTodo );
+		table.insert( tNoRoom, 1, Tile( t.Plot ) );
+		tLeft[ Key( t.Plot ) ] = true;
+	end
+	local tFreed = {};
+	for i = 1, math.max( 0, #tTodo - iFree ) do
+		Network.SendDoTask( city:GetID(), TaskTypes.TASK_CHANGE_WORKING_PLOT, tOthers[ i ].Index, -1, false, false, false, false );
+		table.insert( tFreed, Tile( tOthers[ i ].Plot ) );
+	end
+	for _, t in ipairs( tTodo ) do
+		Network.SendDoTask( city:GetID(), TaskTypes.TASK_CHANGE_WORKING_PLOT, t.Index, -1, false, false, false, false );
+	end
+	local tWorked = {};
+	for _, t in ipairs( tWant ) do
+		if not tLeft[ Key( t.Plot ) ] then table.insert( tWorked, Tile( t.Plot ) ); end
+	end
+	local sDone = sCity .. " will work " .. table.concat( tWorked, ", " ) .. ".";
+	if #tFreed > 0 then sDone = sDone .. " I took the citizens off " .. table.concat( tFreed, ", " ) .. "."; end
+	if #tNoRoom > 0 then sDone = sDone .. " Not enough citizens for " .. table.concat( tNoRoom, ", " ) .. "."; end
+	if #tSkipped > 0 then sDone = sDone .. " " .. sCity .. " can't work " .. table.concat( tSkipped, ", " ) .. "."; end
+	return Reply( sDone, tGuesses );
+end
 
 function A.CITY_MANAGE( c )
+	if Has( c.Text, "focus" ) then return CHO.SetFocus( c ); end
 	local d = Describe( c.Text, c.Cities );
 	local city, sGuess = PromptCity( d, "MANAGE" );
 	if not city or ( #d.Cities > 0 and d.Cities[ 1 ] ~= city ) then return Fail( "name one of our cities." ); end
 	local tGuesses = sGuess and { sGuess } or {};
-	if Has( c.Text, "focus" ) then
-		for sName, sEnum in pairs( CHO.Focus ) do
-			if Has( c.Text, sName ) then
-				local iFocus = sEnum == "DEFAULT" and CityAIFocusTypes.NO_CITY_AI_FOCUS_TYPE or CityAIFocusTypes[ "CITY_AI_FOCUS_TYPE_" .. sEnum ];
-				Network.SendSetCityAIFocus( city:GetID(), iFocus );
-				return Reply( city:GetName() .. " now has " .. sName .. " focus.", tGuesses );
-			end
-		end
-		return Fail( "say what the city should focus on." );
-	end
 	if HasAny( c.Text, { "grow", "growing", "growth" } ) then
 		local bAvoid = Has( c.Text, "stop" );
 		if city:IsForcedAvoidGrowth() ~= bAvoid then Network.SendSetCityAvoidGrowth( city:GetID(), bAvoid ); end
 		return Reply( city:GetName() .. ( bAvoid and " will avoid growth." or " can grow." ), tGuesses );
 	end
 	local bWork = Has( c.Text, "work" );
+	if bWork and #d.Coords > 1 then return CHO.WorkTiles( city, d.Coords, tGuesses ); end
 	local iRadius = bWork and ( GameDefines.MAXIMUM_WORK_PLOT_DISTANCE or 3 ) or ( GameDefines.MAXIMUM_BUY_PLOT_DISTANCE or 3 );
 	local best, iBest, iIndex;
 	for _, plot in ipairs( PlotsAround( city:Plot(), iRadius ) ) do
@@ -3931,7 +4076,7 @@ function CHO.Action( s, sAction )
 	if bList and CHO.Kind( s, true ) then return "OPTIONS"; end
 	if sAction == "OPTIONS" then return sAction; end
 	if HasAny( s, { "use faith", "faith buy", "faith purchase" } ) then return "BUY"; end
-	if Has( s, "focus" ) and not Has( s, "focus on" ) or HasAny( s, { "stop growing", "stop growth" } )
+	if Has( s, "focus" ) and ( not Has( s, "focus on" ) or #CHO.FocusMentions( s ) > 0 ) or HasAny( s, { "stop growing", "stop growth" } )
 		or ( Has( s, "let" ) and Has( s, "grow" ) ) then return "CITY_MANAGE"; end
 	if Has( s, "work" ) and not HasAny( s, { "great work", "work on" } ) then return "CITY_MANAGE"; end
 	if sAction == "BUY" then
@@ -4908,7 +5053,7 @@ function A.HELP()
 	Say( 'Questions: "what are my odds if I attack", "when does Rome grow".' );
 	Say( 'Choices: "pick God of War", "puppet it", "list beliefs".' );
 	Say( 'Great people: "use the engineer", "spread religion to Paris".' );
-	Say( 'Cities and trade: "send the caravan to Paris", "Rome focus production".' );
+	Say( 'Cities and trade: "send the caravan to Paris", "Rome focus production, Paris focus food", "all cities focus gold", "Rome work 12,34, 13,35".' );
 	Say( "I do whatever you prompt, as precisely as you prompt it. Some examples:" );
 	AddLine( "  [ICON_BULLET]attack the wounded spearman with the archer near Rome, only if we win" );
 	AddLine( "  [ICON_BULLET]all units near Paris attack / attack with everything, only if we win" );
