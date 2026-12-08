@@ -1277,3 +1277,5 @@ ContextPtr:LoadNewContext("nukes")
 ContextPtr:LoadNewContext("FreeMind")
 -- Anthropic: the Claude terminal. Loaded last, so it lies above the other in-game contexts.
 ContextPtr:LoadNewContext("SkirmClaude")
+-- Its view-only lock over the policy screen, after it (SkirmClaudeViewLock.lua)
+ContextPtr:LoadNewContext("SkirmClaudeViewLock")

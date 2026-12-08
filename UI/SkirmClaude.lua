@@ -390,9 +390,12 @@ local ACTION_WORDS = {
 	{ "TIMER_RESET", { "reset the timer", "reset timer", "reset the turn timer", "reset the clock", "more time" } },
 	{ "RELIGION_SCREEN", { "open the religion screen", "open religion screen", "religion screen", "religion overview",
 		"open the religion overview", "show the religion screen", "show religion", "open religion", "religion tab" } },
-	{ "POLICIES", { "policy tree", "open the policy tree", "show the policy tree", "list policies", "list my policies",
-		"list our policies", "my policies", "our policies", "show policies", "show my policies", "which policies",
-		"what policies", "social policies", "open policies", "open the policies" } },
+	{ "POLICIES", { "list policies", "list my policies", "list our policies", "my policies", "our policies",
+		"show my policies", "which policies", "what policies", "social policies" } },
+	{ "POLICY_SCREEN", { "policy tree", "open the policy tree", "show the policy tree", "policy screen",
+		"open the policy screen", "show the policy screen", "open policies", "open the policies", "show policies" } },
+	{ "GREAT_PEOPLE", { "great people progress", "great person progress", "great people generation", "gp progress",
+		"great people points", "show great people", "list great people", "great people rates" } },
 	{ "SCREEN", { "unit list", "open the unit list", "show the unit list", "military overview", "demographics",
 		"open demographics", "show demographics", "victory progress", "open victory progress", "graphs", "show graphs",
 		"open the graphs", "show the graphs" } },
@@ -4530,6 +4533,75 @@ function A.SCREEN( c )
 	Fail( "I can open the unit list, Demographics, or Victory Progress and its graphs." );
 end
 
+-- The policy screen, to look at: opened, kept open (CloseChoiceScreens and the popup listener leave it while
+-- g_iViewPolicy runs), and covered by the view-only lock (UI/SkirmClaudeViewLock.lua) as soon as it shows; the lock
+-- takes every click and key, and a click or Esc closes both. g_iViewPolicy counts the frames left to see it show.
+local g_iViewPolicy = 0;
+local g_bViewLocked = false;
+function A.POLICY_SCREEN()
+	g_iViewPolicy, g_bViewLocked = 60, false;
+	Events.SerialEventGameMessagePopup( { Type = ButtonPopupTypes.BUTTONPOPUP_CHOOSEPOLICY } );
+	Say( 'Here are the policies, view only: click or press Esc to close. "Adopt <policy>" adopts one; "list policies" has the details.' );
+end
+LuaEvents.SkirmClaudeViewLockEnded.Add( function()
+	g_iViewPolicy, g_bViewLocked = 0, false;
+	Controls.Prompt:TakeFocus();
+end );
+
+-- Great people generation, per city: points, threshold and turns for each great person a city earns points toward,
+-- with the city screen's rate (UI/CityView.lua, Great Person Meters: specialists and buildings, times the player,
+-- policy, World Congress, city and Golden Age modifiers). Then Great General and Admiral progress.
+function A.GREAT_PEOPLE()
+	local p = Players[ g_iPlayer ];
+	local league = Game.GetNumActiveLeagues and Game.GetNumActiveLeagues() > 0 and Game.GetActiveLeague() or nil;
+	local tByClass = {
+		UNITCLASS_WRITER = { "GetGreatWriterRateModifier", "GetPolicyGreatWriterRateModifier", "GetArtsyGreatPersonRateModifier", "GetGoldenAgeGreatWriterRateModifier" },
+		UNITCLASS_ARTIST = { "GetGreatArtistRateModifier", "GetPolicyGreatArtistRateModifier", "GetArtsyGreatPersonRateModifier", "GetGoldenAgeGreatArtistRateModifier" },
+		UNITCLASS_MUSICIAN = { "GetGreatMusicianRateModifier", "GetPolicyGreatMusicianRateModifier", "GetArtsyGreatPersonRateModifier", "GetGoldenAgeGreatMusicianRateModifier" },
+		UNITCLASS_SCIENTIST = { "GetGreatScientistRateModifier", "GetPolicyGreatScientistRateModifier", "GetScienceyGreatPersonRateModifier" },
+		UNITCLASS_MERCHANT = { "GetGreatMerchantRateModifier", "GetPolicyGreatMerchantRateModifier", "GetScienceyGreatPersonRateModifier" },
+		UNITCLASS_ENGINEER = { "GetGreatEngineerRateModifier", "GetPolicyGreatEngineerRateModifier", "GetScienceyGreatPersonRateModifier" },
+	};
+	local bGolden = p:GetGoldenAgeTurns() > 0;
+	local bAny = false;
+	for city in p:Cities() do
+		local tParts = {};
+		for spec in GameInfo.Specialists() do
+			local class = spec.GreatPeopleUnitClass and GameInfo.UnitClasses[ spec.GreatPeopleUnitClass ];
+			if class then
+				local iThreshold = city:GetSpecialistUpgradeThreshold( class.ID );
+				local fProgress = city:GetSpecialistGreatPersonProgressTimes100( spec.ID ) / 100;
+				local fRate = spec.GreatPeopleRateChange * city:GetSpecialistCount( spec.ID );
+				for building in GameInfo.Buildings{ SpecialistType = spec.Type } do
+					if city:IsHasBuilding( building.ID ) then fRate = fRate + building.GreatPeopleRateChange; end
+				end
+				-- Player modifier (it includes the policy and World Congress ones), city and Golden Age modifiers
+				local iMod = p:GetGreatPeopleRateModifier() + city:GetGreatPeopleRateModifier();
+				local t = tByClass[ class.Type ];
+				if t then
+					iMod = iMod + p[ t[ 1 ] ]( p );
+					if t[ 4 ] and bGolden and p[ t[ 4 ] ]( p ) > 0 then iMod = iMod + p[ t[ 4 ] ]( p ); end
+				end
+				fRate = ( iMod / 100 + 1 ) * fRate;
+				if fProgress > 0 or fRate > 0 then
+					local sTurns = fRate > 0 and ( ", " .. Plural( math.ceil( ( iThreshold - fProgress ) / fRate ), "turn" ) ) or "";
+					table.insert( tParts, Txt( class.Description ) .. " " .. math.floor( fProgress ) .. "/" .. iThreshold
+						.. " (+" .. ( math.floor( fRate * 10 + 0.5 ) / 10 ) .. sTurns .. ")" );
+				end
+			end
+		end
+		if #tParts > 0 then
+			if not bAny then Say( "Great people generation:" ); bAny = true; end
+			AddLine( "  [ICON_BULLET]" .. city:GetName() .. ": " .. table.concat( tParts, ", " ) );
+		end
+	end
+	if not bAny then Say( "No city is earning great person points yet." ); end
+	local tMil = {};
+	if p:GetCombatExperience() > 0 then table.insert( tMil, "Great General " .. p:GetCombatExperience() .. "/" .. p:GreatGeneralThreshold() ); end
+	if p:GetNavalCombatExperience() > 0 then table.insert( tMil, "Great Admiral " .. p:GetNavalCombatExperience() .. "/" .. p:GreatAdmiralThreshold() ); end
+	if #tMil > 0 then AddLine( "  [ICON_BULLET]" .. table.concat( tMil, ", " ) ); end
+end
+
 -- Turn timer: the same controls as the button on the minimap (UI/MiniMapPanel.lua). CONTROL_SCORES toggles the
 -- pause (gift unit -7), CONTROL_UNIT_ICONS resets it (gift unit -1); CvGame::doControl does nothing on the first
 -- turn or when our turn isn't active, so those are checked here first, to say why.
@@ -4627,7 +4699,7 @@ function A.HELP()
 	AddLine( "  [ICON_BULLET]again (repeats your last order) / move the archers to Rome and fortify them" );
 	AddLine( "  [ICON_BULLET]status / my units / my cities / enemies / what can Rome build" );
 	AddLine( "  [ICON_BULLET]look at Paris / zoom out / tell my team we attack Paris / end turn" );
-	AddLine( "  [ICON_BULLET]unit list / demographics / victory progress / graphs" );
+	AddLine( "  [ICON_BULLET]unit list / demographics / victory progress / graphs / policy screen / great people progress" );
 	AddLine( "  [ICON_BULLET]list policies / open the religion screen / pause the timer / reset the timer" );
 	AddLine( "  [ICON_BULLET]sell the aqueduct in London / delete the warrior near Rome / disband all workers" );
 	AddLine( "  [ICON_BULLET]tell Paul we attack at dawn / deals / accept / decline / withdraw our offer" );
@@ -4841,7 +4913,7 @@ end
 
 ORD.ReadOnly = { ORDERS = true, ODDS = true, WHEN = true, DANGER = true, COMPARE = true, EXPLAIN = true };
 -- Actions a pending choice never takes over (CHO.Action): "open the religion screen" isn't picking a religion
-ORD.Direct = { SCREEN = true, DELETE = true, SELL = true, DEALS = true, DEAL_ACCEPT = true, DEAL_DECLINE = true, DEAL_WITHDRAW = true,
+ORD.Direct = { SCREEN = true, POLICY_SCREEN = true, GREAT_PEOPLE = true, DELETE = true, SELL = true, DEALS = true, DEAL_ACCEPT = true, DEAL_DECLINE = true, DEAL_WITHDRAW = true,
 	PROPOSE = true, TIMER_PAUSE = true, TIMER_RESUME = true, TIMER_RESET = true, RELIGION_SCREEN = true, POLICIES = true };
 ORD.Manage = { "forget", "cancel", "delete", "stop", "pause", "resume" };
 
@@ -6247,7 +6319,10 @@ end
 
 local function CloseChoiceScreens()
 	if DBG.Unlocked then return; end
-	for _, sPath in ipairs( POPUP_CONTEXTS ) do CHO.CloseScreen( sPath ); end
+	for _, sPath in ipairs( POPUP_CONTEXTS ) do
+		-- The policy screen opened to look at stays (A.POLICY_SCREEN)
+		if not ( sPath == "/InGame/SocialPolicyPopup" and ( g_iViewPolicy > 0 or g_bViewLocked ) ) then CHO.CloseScreen( sPath ); end
+	end
 	-- Kept for all close frames: the generic popup may only show a few frames after the event
 	if CHO.CloseCaptured then CHO.CloseScreen( "/InGame/GenericPopup" ); end
 end
@@ -6329,6 +6404,15 @@ function DBG.Command( sRaw )
 end
 
 ContextPtr:SetUpdate( function()
+	-- The policy screen opened to look at: the lock goes over it as soon as it shows
+	if g_iViewPolicy > 0 and not g_bViewLocked then
+		g_iViewPolicy = g_iViewPolicy - 1;
+		local bOk, pCtrl = pcall( function() return ContextPtr:LookUpControl( "/InGame/SocialPolicyPopup" ); end );
+		if bOk and pCtrl and not pCtrl:IsHidden() then
+			g_bViewLocked = true;
+			LuaEvents.SkirmClaudeViewLock();
+		end
+	end
 	if DBG.CheckFrames then
 		DBG.CheckFrames = DBG.CheckFrames - 1;
 		if DBG.CheckFrames <= 0 then
@@ -6416,6 +6500,7 @@ Events.SerialEventGameMessagePopup.Add( function( tInfo )
 	if tInfo.Type ~= ButtonPopupTypes.BUTTONPOPUP_CITY_CAPTURED then CHO.CloseCaptured = nil; end
 	local sType = CLOSED_POPUPS[ tInfo.Type ];
 	if sType == nil then return; end
+	if sType == "BUTTONPOPUP_CHOOSEPOLICY" and g_iViewPolicy > 0 then return; end	-- opened to look at
 	g_iCloseFrames = 30;
 	local tChoice = CHO.Popup[ sType ];
 	if tChoice then
