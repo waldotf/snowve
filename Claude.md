@@ -924,7 +924,7 @@ is hidden. Lobby option
   Then change every moved civ's `**Drafter tier**` line in `docs/Civilizations.md` in the same commit as the list.
 - **raffyG's results** are one input when proposing a tier or rating: `python3 scripts/game-stats.py civ
   --sort edge` lists each civ's record from raffyG's game log beside its current tier and rating (see "Game
-  stats" below). Quote it in the proposal as "raffyG thinks ...", with its sample size.
+  stats" below). Quote it in the proposal as "raffyG thinks ...", as percentages (no game counts).
 
 ## Game stats: raffyG's game log (docs/game-stats/, scripts/game-stats.py)
 
@@ -943,15 +943,19 @@ streaks, upsets, nemeses). `python3 scripts/game-stats.py --help` lists the comm
 should name the picks the log shows over- or under-performing; drafter tiers see "Civ drafter".
 
 - **Say whose it is: "raffyG thinks ...".** These are raffyG's games and results, not the mod's view or Claude's.
-  Open every answer or suggestion drawn from them with raffyG's name and give the numbers behind it: "raffyG
-  thinks Goddess of the Hunt is the best pantheon: 26-13 (66.7%, edge +14.9) over both teams' picks in raffyG's
-  400 games." The same goes in a balance or tier proposal ("raffyG's games have England 0-6") and for the civ notes
-  ("raffyG thinks: settle Norway on tundra hills"). The script words its output the same way.
+  Open every answer or suggestion drawn from them with raffyG's name and give the percentages behind it: "raffyG
+  thinks Goddess of the Hunt is the best pantheon: it wins 66.7% (edge +14.9)." The same goes in a balance or tier
+  proposal ("raffyG's games have England winning 0%") and for the civ notes ("raffyG thinks: settle Norway on
+  tundra hills"). The script words its output the same way.
+- **No game counts.** raffyG asked for none in the outputs: give Win %, xW, Edge, ranks and "recently" percentages,
+  never how many games, records (26-13) or pick counts, in the script's output or in answers. Where a sample is
+  thin, say "few games" instead of a number. The script still leaves out picks below `--min` decided games.
 - **Read it right.** Win % is what was asked for and the default sort; give Edge beside it (Win % minus
   the average xW: how much better a pick did than the teams that took it were expected to, the fairer measure).
   Belief tables count both teams' picks, as the sheet's own stats tabs do. Fewer than about 10 decided games is
-  noise, and a civ has at most 14. Balance has changed across versions (7.x to 9.x), so show the last 100 games too
-  (`setup` prints each pick's; `--recent 100` for the rest) and say when they disagree. It is one team's games in
+  noise, and a civ has at most 14. Balance has changed across versions (7.x to 9.x), so give the recent win % too
+  (`setup` and `winrate` print it as "recently", the last 100 games; `--recent 100` for the rest) and say when
+  they disagree. It is one team's games in
   one group's meta, not a measure of raw strength.
 - **Refresh it before answering about current stats** when the sheet may have new games (the last row's date is
   in the output's first line). The shell can't reach Google (cloud or the user's machine): open

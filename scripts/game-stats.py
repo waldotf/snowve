@@ -20,10 +20,12 @@ Answers from it are raffyG's view: present them as "raffyG thinks ...", with the
 
 Filters (any command): --recent N (last N games), --since-game N, --since-mod 8.0.0, --map Hoi,
 --tree Lib, --civ Inca, --mine. Ranking: --sort winrate (default) | edge | games | name, --min N (decided
-games needed to be listed; default 10 for beliefs, 3 for civs and combos), --top N.
+games needed to be listed; default 10 for beliefs, 5 for civs, combos and matchups), --top N.
 
 How it counts:
-- Results: W and WW are wins, L a loss, S a scrap. Scraps are listed but left out of Win % and Edge.
+- Results: W and WW are wins, L a loss, S a scrap, left out of Win % and Edge.
+- Output gives percentages, not game counts or records (raffyG's choice). --min still hides picks with too few
+  decided games to tell; a pick shown with "too few games to rank" is below the default minimum.
 - Belief tables count both teams' picks, as the sheet's stats tabs do: our pick scores our result, the other
   team's pick scores theirs. A belief both teams took that game scores one win and one loss. --mine counts only
   our picks. --tree and --civ describe our side, so with them (and in combos) only our picks count.
@@ -257,23 +259,17 @@ def print_table(title, section, recs, a, min_decided):
 	rows.sort(key=sort_key(a))
 	if a.top:
 		rows = rows[:a.top]
-	hidden = sum(1 for k, r in recs.items() if k != 'NA' and r.decided < min_decided)
+	hidden = any(k != 'NA' and r.decided < min_decided for k, r in recs.items())
 	tiers = draft_tiers() if section == 'civ' else {}
 	print(title)
-	both = section in SLOTS and not a.mine_only
-	head = '  %-34s %6s %11s %7s %7s %6s' % ('', 'Games', 'W-L-S', 'Win %', 'xW', 'Edge')
-	if both:
-		head += '  %9s' % 'Us/Them'
+	head = '  %-34s %7s %7s %6s' % ('', 'Win %', 'xW', 'Edge')
 	if section == 'civ':
 		head += '  %-11s' % 'Tier/Rating'
 	if a.turns:
 		head += '  %5s' % 'Turns'
 	print(head)
 	for k, r in rows:
-		line = '  %-34s %6d %11s %7s %7s %6s' % (label(section, k)[:34], r.decided + r.S,
-			'%d-%d-%d' % (r.W, r.L, r.S), pct(r.winrate), pct(r.expected), signed(r.edge))
-		if both:
-			line += '  %9s' % ('%d/%d' % (r.mine, r.theirs))
+		line = '  %-34s %7s %7s %6s' % (label(section, k)[:34], pct(r.winrate), pct(r.expected), signed(r.edge))
 		if section == 'civ':
 			t = tiers.get(CIV_ALIASES.get(k, k))
 			line += '  %-11s' % ('?' if not t else ('not drafted' if t[1] is None else '%s %.2f' % t))
@@ -281,7 +277,7 @@ def print_table(title, section, recs, a, min_decided):
 			line += '  %5s' % ('%.0f' % (r.turns / r.nturns) if r.nturns else '')
 		print(line)
 	if hidden:
-		print('  (%d more with fewer than %d decided games; --min to show them)' % (hidden, min_decided))
+		print('  (picks with too few games to tell are left out; --min to show them)')
 	print()
 
 
@@ -295,14 +291,14 @@ def describe(games, a):
 			extra.append('%s=%s' % (k.replace('_', '-'), getattr(a, k)))
 	if a.mine_only:
 		extra.append('our picks only')
-	print("raffyG's games: %d, #%d (%s, mod %s) to #%d (%s, mod %s)%s\n" % (len(games), first['n'], first['date'] or '?',
-		first['mod'], last['n'], last['date'] or '?', last['mod'], ('; ' + ', '.join(extra)) if extra else ''))
+	print("raffyG's games: %s (mod %s) to %s (mod %s)%s\n" % (first['date'] or '?',
+		first['mod'], last['date'] or '?', last['mod'], ('; ' + ', '.join(extra)) if extra else ''))
 
 
 def default_min(section, a):
 	if a.min is not None:
 		return a.min
-	return 3 if section in ('civ', 'combo', 'mod', 'month') else (1 if section in ('tree', 'side', 'era', 'weekday') else 10)
+	return 5 if section in ('civ', 'combo', 'mod', 'month') else (1 if section in ('tree', 'side', 'era', 'weekday') else 10)
 
 
 def cmd_rank(games, a, section):
@@ -322,23 +318,23 @@ def best(recs, a, min_decided, n=1, exclude=()):
 def cmd_setup(games, a):
 	describe(games, a)
 	mn = a.min if a.min is not None else (5 if (a.tree or a.civ or a.recent) else 10)
-	print('raffyG thinks the best setup is (by %s, at least %d decided games per pick):' % (a.sort, mn))
-	print('  (a pick with a weak record over the last %d games may have been rebalanced since: check --recent %d)' % (RECENT, RECENT))
+	print('raffyG thinks the best setup is (by %s):' % a.sort)
+	print('  ("recently" is the latest games: a pick that has fallen off may have been rebalanced; --recent %d)' % RECENT)
 	if not a.tree:
+		recent = tally(games[-RECENT:], 'tree')
 		for k, r in best(tally(games, 'tree'), a, 1):
-			print('  %-12s %-34s %s, edge %s, %d games' % ('Tree', label('tree', k), pct(r.winrate).strip(),
-				signed(r.edge).strip(), r.decided + r.S))
+			print('  %-12s %-34s %s, edge %s%s' % ('Tree', label('tree', k), pct(r.winrate).strip(),
+				signed(r.edge).strip(), recently(recent.get(k), games)))
 	for section in SLOTS:
 		recs = tally(games, section, a.mine_only)
 		picks = best(recs, a, mn, 2 if section == 'follower' else 1)
 		recent = tally(games[-RECENT:], section, a.mine_only)
 		for k, r in picks:
 			rr = recent.get(k)
-			print('  %-12s %-34s %s, edge %s, %d-%d-%d%s' % (section.capitalize(), label(section, k), pct(r.winrate).strip(),
-				signed(r.edge).strip(), r.W, r.L, r.S,
-				'; last %d games %d-%d' % (RECENT, rr.W, rr.L) if rr and len(games) > RECENT else ''))
+			print('  %-12s %-34s %s, edge %s%s' % (section.capitalize(), label(section, k), pct(r.winrate).strip(),
+				signed(r.edge).strip(), recently(rr, games)))
 		if not picks:
-			print('  %-12s (nothing with %d decided games)' % (section.capitalize(), mn))
+			print('  %-12s (too few games to tell)' % section.capitalize())
 	# The full six-belief setups we actually played, most successful first.
 	full = defaultdict(Rec)
 	for g in games:
@@ -350,8 +346,15 @@ def cmd_setup(games, a):
 	if rep:
 		print('\nWhole setups we played more than once (our side):')
 		for k, r in rep[:a.top or 8]:
-			print('  %-78s %d-%d-%d' % (' / '.join(k), r.W, r.L, r.S))
+			print('  %-78s %s' % (' / '.join(k), pct(r.winrate)))
 	print()
+
+
+def recently(rr, games):
+	"""'; recently 62%': the win % over the last RECENT games, when there are more games than that."""
+	if not rr or not rr.decided or len(games) <= RECENT:
+		return ''
+	return '; recently %s' % pct(rr.winrate).strip()
 
 
 def pair_values(g, section):
@@ -374,11 +377,11 @@ def cmd_combo(games, a, s1, s2):
 	rows.sort(key=sort_key(a) if a.sort != 'name' else (lambda kv: kv[0]))
 	if a.top:
 		rows = rows[:a.top]
-	print('%s + %s (our side), by %s, at least %d decided games:' % (s1.capitalize(), s2, a.sort, mn))
-	print('  %-50s %6s %11s %7s %7s %6s' % ('', 'Games', 'W-L-S', 'Win %', 'xW', 'Edge'))
+	print('%s + %s (our side), by %s:' % (s1.capitalize(), s2, a.sort))
+	print('  %-50s %7s %7s %6s' % ('', 'Win %', 'xW', 'Edge'))
 	for (v1, v2), r in rows:
-		print('  %-50s %6d %11s %7s %7s %6s' % (('%s + %s' % (label(s1, v1), label(s2, v2)))[:50], r.decided + r.S,
-			'%d-%d-%d' % (r.W, r.L, r.S), pct(r.winrate), pct(r.expected), signed(r.edge)))
+		print('  %-50s %7s %7s %6s' % (('%s + %s' % (label(s1, v1), label(s2, v2)))[:50],
+			pct(r.winrate), pct(r.expected), signed(r.edge)))
 	print()
 
 
@@ -409,32 +412,14 @@ def cmd_matchup(games, a, section):
 	for g in games:
 		if g[ours] not in ('', 'NA') and g[theirs] not in ('', 'NA'):
 			recs[(g[ours], g[theirs])].add(g, True)
-	mn = a.min if a.min is not None else 3
+	mn = a.min if a.min is not None else 5
 	rows = [(k, r) for k, r in recs.items() if r.decided >= mn]
 	rows.sort(key=sort_key(a) if a.sort != 'name' else (lambda kv: kv[0]))
-	print('Our %s against theirs, by %s, at least %d decided games:' % (section, a.sort, mn))
+	print('Our %s against theirs, by %s:' % (section, a.sort))
 	for (u, t), r in rows[:a.top or len(rows)]:
-		print('  %-58s %11s %7s  edge %s' % (('%s vs %s' % (label(section, u), label(section, t)))[:58],
-			'%d-%d-%d' % (r.W, r.L, r.S), pct(r.winrate), signed(r.edge)))
+		print('  %-58s %7s  edge %s' % (('%s vs %s' % (label(section, u), label(section, t)))[:58],
+			pct(r.winrate), signed(r.edge)))
 	print()
-
-
-def streaks(games):
-	best_w = best_l = cur = 0
-	best_w_end = best_l_end = None
-	run_kind = None
-	for g in games:
-		if g['res'] == 'S':
-			continue
-		if g['res'] == run_kind:
-			cur += 1
-		else:
-			run_kind, cur = g['res'], 1
-		if run_kind == 'W' and cur > best_w:
-			best_w, best_w_end = cur, g['n']
-		if run_kind == 'L' and cur > best_l:
-			best_l, best_l_end = cur, g['n']
-	return best_w, best_w_end, best_l, best_l_end, run_kind, cur
 
 
 def cmd_fun(games, a):
@@ -442,14 +427,12 @@ def cmd_fun(games, a):
 	total = Rec()
 	for g in games:
 		total.add(g)
-	print("raffyG's record: %d-%d with %d scraps: %s of decided games, expected %s from xW, so %+.1f wins over expectation (%s)."
-		% (total.W, total.L, total.S, pct(total.winrate).strip(), pct(total.expected).strip(), total.W - total.xw,
-		'lucky or underrated' if total.W > total.xw else 'unlucky or overrated'))
+	print("raffyG wins %s of decided games against %s expected from xW: edge %s (%s)." % (pct(total.winrate).strip(),
+		pct(total.expected).strip(), signed(total.edge).strip(),
+		'lucky or underrated' if total.edge > 0 else 'unlucky or overrated'))
 	ww = sum(1 for g in games if g['result'] == 'WW')
-	print('WW results: %d of %d wins.' % (ww, total.W))
-	bw, bwe, bl, ble, kind, cur = streaks(games)
-	print('Longest win streak: %d (ending game #%s). Longest losing streak: %d (ending #%s). Now: %d %s in a row.'
-		% (bw, bwe, bl, ble, cur, 'win' + ('s' if cur != 1 else '') if kind == 'W' else 'loss' + ('es' if cur != 1 else '')))
+	if total.W:
+		print('WW results: %s of wins.' % pct(ww / total.W).strip())
 	dec = [g for g in games if g['res'] != 'S' and g['x'] is not None]
 	if dec:
 		up = min((g for g in dec if g['res'] == 'W'), key=lambda g: g['x'], default=None)
@@ -471,32 +454,32 @@ def cmd_fun(games, a):
 			q = Rec()
 			for g in quick:
 				q.add(g)
-			print('Games decided before turn 50: %d (%d-%d), mostly early quits.' % (len(quick), q.W, q.L))
+			print('Games decided before turn 50 (mostly early quits): %s won.' % pct(q.winrate).strip())
 	civs = Counter(g['civ'] for g in games)
 	top = civs.most_common(3)
-	print('Most played civs: %s.' % ', '.join('%s %d' % c for c in top))
+	print('Most played civs: %s.' % ', '.join(c for c, _ in top))
 	crec = tally(games, 'civ')
 	good = [(k, r) for k, r in crec.items() if r.decided >= 5]
 	if good:
 		b = max(good, key=lambda kv: (kv[1].edge, kv[1].decided))
 		w = min(good, key=lambda kv: (kv[1].edge, -kv[1].decided))
-		print('Best civ for raffyG (5+ decided): %s %d-%d (edge %s). Worst: %s %d-%d (edge %s).' % (b[0], b[1].W, b[1].L,
-			signed(b[1].edge).strip(), w[0], w[1].W, w[1].L, signed(w[1].edge).strip()))
+		print('Best civ for raffyG: %s, %s (edge %s). Worst: %s, %s (edge %s).' % (b[0], pct(b[1].winrate).strip(),
+			signed(b[1].edge).strip(), w[0], pct(w[1].winrate).strip(), signed(w[1].edge).strip()))
 	full = Counter()
 	for g in games:
 		if g['founder'] != 'NA':
 			full[(g['pantheon'], g['founder'], g['reformation'], g['enhancer'])] += 1
 	if full:
 		(p, f, r, e), n = full.most_common(1)[0]
-		print('Favourite core (pantheon/founder/reformation/enhancer): %s / %s / %s / %s, %d games.' % (
-			label('pantheon', p), label('founder', f), label('reformation', r), label('enhancer', e), n))
+		print('Favourite core (pantheon/founder/reformation/enhancer): %s / %s / %s / %s.' % (
+			label('pantheon', p), label('founder', f), label('reformation', r), label('enhancer', e)))
 	mirror = Rec()
 	for g in games:
 		if g['founder'] not in ('', 'NA') and g['founder'] == g['o_founder']:
 			mirror.add(g)
 	if mirror.decided:
-		print('Same founder as the other team: %d-%d-%d.' % (mirror.W, mirror.L, mirror.S))
-	print("\nraffyG's nemeses: the other team's picks raffyG's team did worst against (8+ decided games):")
+		print('Same founder as the other team: %s won.' % pct(mirror.winrate).strip())
+	print("\nraffyG's nemeses: the other team's picks raffyG's team did worst against:")
 	for section in SLOTS:
 		recs = defaultdict(Rec)
 		for g in games:
@@ -506,7 +489,7 @@ def cmd_fun(games, a):
 		rows = [(k, r) for k, r in recs.items() if r.decided >= 8]
 		if rows:
 			k, r = min(rows, key=lambda kv: (kv[1].edge, kv[1].winrate))
-			print('  %-12s %-34s we went %d-%d (%s, edge %s)' % (section.capitalize(), label(section, k), r.W, r.L,
+			print('  %-12s %-34s %s won (edge %s)' % (section.capitalize(), label(section, k),
 				pct(r.winrate).strip(), signed(r.edge).strip()))
 	print()
 	for section, title in (('side', 'Start side'), ('weekday', 'Day of the week'), ('era', 'Mod major version')):
@@ -539,7 +522,6 @@ def cmd_game(games, a, number):
 
 
 def cmd_show(games, a, text):
-	print("raffyG's games: %d, #%d to #%d" % (len(games), games[0]['n'], games[-1]['n']))
 	found = False
 	for section in list(SLOTS) + ['tree']:
 		k = resolve(section, text)
@@ -550,12 +532,11 @@ def cmd_show(games, a, text):
 			rank = sorted(((kk, rr) for kk, rr in recs.items() if kk != 'NA' and rr.decided >= 10), key=sort_key(a))
 			pos = next((i + 1 for i, (kk, _) in enumerate(rank) if kk == k), None)
 			rr = tally(games[-RECENT:], section, a.mine_only).get(k)
-			print('raffyG thinks %s (%s) wins %s: %d-%d with %d scraps, expected %s from xW, edge %s%s%s.' % (
-				label(section, k), section, pct(r.winrate).strip(), r.W, r.L, r.S, pct(r.expected).strip(),
-				signed(r.edge).strip(), '; #%d of %d by %s' % (pos, len(rank), a.sort) if pos else '',
-				'; last %d games %d-%d' % (RECENT, rr.W, rr.L) if rr and len(games) > RECENT else ''))
+			print('raffyG thinks %s (%s) wins %s, expected %s from xW, edge %s%s%s.' % (
+				label(section, k), section, pct(r.winrate).strip(), pct(r.expected).strip(),
+				signed(r.edge).strip(), '; #%d of %d by %s' % (pos, len(rank), a.sort) if pos else '; too few games to rank',
+				recently(rr, games)))
 			if section in SLOTS:
-				print('  picked by us %d times, by the other team %d times' % (r.mine, r.theirs))
 				for other in SLOTS:
 					if other == section:
 						continue
@@ -564,10 +545,10 @@ def cmd_show(games, a, text):
 						if any(g[c] == k for c in SLOTS[section][0]):
 							for v, _ in pair_values(g, other):
 								pr[v].add(g, True)
-					top = [(kk, rr) for kk, rr in pr.items() if rr.decided >= 2]
+					top = [(kk, rr) for kk, rr in pr.items() if rr.decided >= 5]
 					top.sort(key=lambda kv: (-kv[1].winrate, -kv[1].decided))
 					if top:
-						print('  with %-12s %s' % (other + ':', ', '.join('%s %d-%d' % (label(other, kk), rr.W, rr.L) for kk, rr in top[:4])))
+						print('  with %-12s %s' % (other + ':', ', '.join('%s %s' % (label(other, kk), pct(rr.winrate).strip()) for kk, rr in top[:4])))
 	civ = [g for g in games if g['civ'].lower() == text.lower() or CIV_ALIASES.get(g['civ'], '').lower() == text.lower()]
 	if civ:
 		found = True
@@ -575,12 +556,9 @@ def cmd_show(games, a, text):
 		for g in civ:
 			r.add(g)
 		t = draft_tiers().get(CIV_ALIASES.get(civ[0]['civ'], civ[0]['civ']))
-		print('raffyG thinks %s (civ) wins %s: %d-%d with %d scraps, expected %s from xW, edge %s; drafter %s.' % (
-			civ[0]['civ'], pct(r.winrate).strip(), r.W, r.L, r.S,
-			pct(r.expected).strip(), signed(r.edge).strip(),
+		print('raffyG thinks %s (civ) wins %s, expected %s from xW, edge %s; drafter %s.' % (
+			civ[0]['civ'], pct(r.winrate).strip(), pct(r.expected).strip(), signed(r.edge).strip(),
 			'?' if not t else ('not drafted' if t[1] is None else 'tier %s, rating %.2f' % t)))
-		for g in civ:
-			print('  #%d %s %s %s xW %s%%' % (g['n'], g['date'], g['tree'], g['result'], g['xw']))
 	if not found:
 		sys.exit('Nothing called %r in the log.' % text)
 
