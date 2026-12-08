@@ -1,108 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Training plans (UI/Popups/AutoPromo/SkirmAutoPromoPopup.lua) -->
 <Context ColorSet="Beige_Black_Alpha" Font="TwCenMT16" FontStyle="Shadow">
-  <!-- Overlay button for UI mods that replace CityView (same spot as TitlePanel auto-promo button). -->
+  <!-- Button in the city screen, next to the city name -->
   <Container ID="OverlayRoot" Size="Full,Full" Hidden="1" ConsumeMouseOver="0">
-    <Container ID="AutoPromoTitleHook" Anchor="C,T" Offset="0,36" Size="512,128">
-      <Button ID="OverlayAutoPromotionButton" Anchor="R,C" Size="45,45" Offset="-6,-26" Texture="assets\UI\Art\Icons\45x45FrameButton.dds" ToolTip="Configure city auto-promotion wishlists for unit types and combat classes." ConsumeMouse="1" NoStateChange="1" Hidden="1">
+    <Container Anchor="C,T" Offset="0,36" Size="512,128">
+      <Button ID="OverlayAutoPromotionButton" Anchor="R,C" Size="45,45" Offset="-6,-26" Texture="assets\UI\Art\Icons\45x45FrameButton.dds" ToolTip="TXT_KEY_SKIRM_AUTO_PROMO_BUTTON_TT" ConsumeMouse="1" NoStateChange="1">
         <Label Anchor="C,C" Offset="0,0" String="[ICON_WAR]" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
       </Button>
-      <Label ID="OverlayAutoPromotionSummaryLabel" Anchor="R,C" Offset="-6,22" String="" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" WrapWidth="200" Hidden="1"/>
     </Container>
   </Container>
-  <Instance Name="AutoPromoUnitInstance">
-    <Button ID="AutoPromoUnitButton" Anchor="L,C" Size="300,30" Style="SmallButton">
-      <Label ID="AutoPromoUnitLabel" Anchor="L,C" Offset="10,0" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
-    </Button>
+
+  <!-- A unit class or unit type in the list on the left -->
+  <Instance Name="TargetInstance">
+    <GridButton ID="TargetButton" Anchor="L,T" Size="224,28" Style="SmallButton">
+      <Label ID="TargetLabel" Anchor="L,C" Offset="10,0" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+    </GridButton>
   </Instance>
-  <Instance Name="AutoPromoPromotionInstance">
-    <Button ID="AutoPromoPromotionButton" Anchor="L,C" Size="300,30" Style="SmallButton">
-      <Label ID="AutoPromoPromotionLabel" Anchor="L,C" Offset="10,0" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
-    </Button>
-  </Instance>
-  <Instance Name="AutoPromoSelectedRowInstance">
-    <Stack ID="AutoPromoSelectedRowStack" Anchor="L,T" Size="552,28" StackGrowth="Right" Padding="4">
-      <Grid ID="AutoPromoSelectedCell1" Anchor="L,C" Size="272,26" Style="GridBlack8">
-        <Label ID="AutoPromoSelectedLabel1" Anchor="L,C" Offset="8,0" WrapWidth="256" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
-      </Grid>
-      <Grid ID="AutoPromoSelectedCell2" Anchor="L,C" Size="272,26" Style="GridBlack8">
-        <Label ID="AutoPromoSelectedLabel2" Anchor="L,C" Offset="8,0" WrapWidth="256" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
-      </Grid>
-    </Stack>
-  </Instance>
-  <Instance Name="AutoPromoSavedWishlistInstance">
-    <Grid ID="AutoPromoSavedWishlistRow" Anchor="L,T" Size="298,54" Style="GridBlack8">
-      <Label ID="AutoPromoSavedWishlistLabel" Anchor="L,T" Offset="8,6" Size="282,24" WrapWidth="282" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
-      <GridButton ID="AutoPromoSavedClearButton" Anchor="L,B" Offset="8,6" Size="72,28" Style="SmallButton" ToolTip="TXT_KEY_SKIRM_AUTO_PROMO_CLEAR">
-        <Label Anchor="C,C" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_AUTO_PROMO_CLEAR"/>
-      </GridButton>
-      <GridButton ID="AutoPromoSavedCopyAllButton" Anchor="R,B" Offset="8,6" Size="148,28" Style="SmallButton" ToolTip="TXT_KEY_SKIRM_AUTO_PROMO_COPY_ALL_TT">
-        <Label Anchor="C,C" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_AUTO_PROMO_COPY_ALL"/>
-      </GridButton>
-    </Grid>
-  </Instance>
-  <Box ID="AutoPromotionPanelBlocker" Color="Black.100" Size="Full,Full" Hidden="1" ConsumeMouseOver="1">
-    <Grid ID="AutoPromotionPanel" Size="760,640" Anchor="C,C" Style="Grid9DetailFive140">
-      <Label Anchor="C,T" Offset="0,15" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_AUTO_PROMO_TITLE"/>
-      <Grid ID="AutoPromoUnitListBox" Anchor="L,T" Offset="26,58" Size="340,172" Style="GridBlack8">
-        <Stack Anchor="C,T" Offset="0,8" Size="0,0" StackGrowth="Right" Padding="4">
-          <GridButton ID="AutoPromoUnitTypeTabButton" Size="118,24" Style="SmallButton">
-            <Label Anchor="C,C" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_AUTO_PROMO_TAB_UNITS"/>
-          </GridButton>
-          <GridButton ID="AutoPromoUnitCombatTabButton" Size="118,24" Style="SmallButton">
-            <Label Anchor="C,C" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_AUTO_PROMO_TAB_COMBAT"/>
-          </GridButton>
-        </Stack>
-        <Label ID="AutoPromoUnitListHeader" Anchor="C,T" Offset="0,36" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_AUTO_PROMO_TAB_UNITS"/>
-        <ScrollPanel ID="AutoPromoUnitScroll" Anchor="L,T" Offset="8,62" Size="306,98" Vertical="1" AutoScrollBar="0" ConsumeMouseOver="1">
-          <Stack ID="AutoPromoUnitStack" Anchor="L,T" Size="0,0" StackGrowth="Bottom" Padding="2"/>
-          <ScrollBar Style="VertSlider" Length="66" Offset="0,0" Anchor="R,C" AnchorSide="O,I"/>
-          <UpButton Offset="0,0" Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I"/>
-          <DownButton Offset="0,0" Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
-        </ScrollPanel>
-      </Grid>
-      <Grid ID="AutoPromoSavedWishlistListBox" Anchor="L,T" Offset="26,238" Size="340,256" Style="GridBlack8">
-        <Label Anchor="C,T" Offset="0,10" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_AUTO_PROMO_SAVED_HEADER"/>
-        <ScrollPanel ID="AutoPromoSavedWishlistScroll" Anchor="L,T" Offset="8,36" Size="306,212" Vertical="1" AutoScrollBar="0" ConsumeMouseOver="1">
-          <Stack ID="AutoPromoSavedWishlistStack" Anchor="L,T" Size="0,0" StackGrowth="Bottom" Padding="2"/>
-          <ScrollBar Style="VertSlider" Length="180" Offset="0,0" Anchor="R,C" AnchorSide="O,I"/>
-          <UpButton Offset="0,0" Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I"/>
-          <DownButton Offset="0,0" Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
-        </ScrollPanel>
-      </Grid>
-      <Grid ID="AutoPromoPromotionListBox" Anchor="R,T" Offset="26,58" Size="340,436" Style="GridBlack8">
-        <Label ID="AutoPromoPromotionHeader" Anchor="L,T" Offset="8,8" Size="290,28" WrapWidth="290" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="Eligible Promotions"/>
-        <ScrollPanel ID="AutoPromoPromotionScroll" Anchor="L,T" Offset="8,40" Size="306,384" Vertical="1" AutoScrollBar="0" ConsumeMouseOver="1">
-          <Stack ID="AutoPromoPromotionStack" Anchor="L,T" Size="0,0" StackGrowth="Bottom" Padding="2">
-            <Container Size="298,2"/>
-          </Stack>
-          <ScrollBar Style="VertSlider" Length="352" Offset="0,0" Anchor="R,C" AnchorSide="O,I"/>
-          <UpButton Offset="0,0" Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I"/>
-          <DownButton Offset="0,0" Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
-        </ScrollPanel>
-      </Grid>
-      <Grid ID="AutoPromoSelectedListBox" Anchor="C,B" Offset="0,70" Size="708,132" Style="GridBlack8">
-        <Label Anchor="C,T" Offset="0,6" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="Selected Order"/>
-        <ScrollPanel ID="AutoPromoSelectedScroll" Anchor="L,T" Offset="8,26" Size="552,96" Vertical="1" AutoScrollBar="0" ConsumeMouseOver="1">
-          <Stack ID="AutoPromoSelectedStack" Anchor="L,T" Size="0,0" StackGrowth="Bottom" Padding="2"/>
-          <ScrollBar Style="VertSlider" Length="64" Offset="0,0" Anchor="R,C" AnchorSide="O,I"/>
-          <UpButton Offset="0,0" Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I"/>
-          <DownButton Offset="0,0" Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
-        </ScrollPanel>
-        <GridButton ID="AutoPromoClearSelectionButton" Anchor="R,B" Offset="8,8" Size="120,28" Style="SmallButton">
-          <Label Anchor="C,C" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="Clear"/>
+
+  <!-- One entry of the plan -->
+  <Instance Name="PlanRowInstance">
+    <Grid ID="PlanRow" Anchor="L,T" Size="570,36" Style="GridBlack8">
+      <Label ID="PlanNumber" Anchor="L,C" Offset="8,0" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+      <Image ID="PlanIcon" Anchor="L,C" Offset="28,0" Size="32,32"/>
+      <Label ID="PlanName" Anchor="L,C" Offset="66,0" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+      <Label ID="PlanStatus" Anchor="L,C" Offset="276,0" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+      <Stack Anchor="R,C" Offset="4,0" StackGrowth="Right" Padding="4">
+        <GridButton ID="PlanUp" Size="54,28" Style="SmallButton">
+          <Label Anchor="C,C" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_TRAINING_PLANS_UP"/>
         </GridButton>
-      </Grid>
-      <Stack Anchor="C,B" Offset="0,24" Size="0,0" StackGrowth="Right" Padding="10">
-        <GridButton ID="AutoPromoBackButton" Size="140,34" Style="SmallButton">
-          <Label Anchor="C,C" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="Back"/>
+        <GridButton ID="PlanDown" Size="54,28" Style="SmallButton">
+          <Label Anchor="C,C" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_TRAINING_PLANS_DOWN"/>
         </GridButton>
-        <GridButton ID="AutoPromoConfirmButton" Size="220,34" Style="BaseButton">
-          <Label Anchor="C,C" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_AUTO_PROMO_SAVE"/>
-        </GridButton>
-        <GridButton ID="AutoPromoCloseButton" Size="140,34" Style="SmallButton">
-          <Label Anchor="C,C" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="Cancel"/>
+        <GridButton ID="PlanRemove" Size="70,28" Style="SmallButton">
+          <Label Anchor="C,C" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_TRAINING_PLANS_REMOVE"/>
         </GridButton>
       </Stack>
+    </Grid>
+  </Instance>
+
+  <!-- A line of promotions (Shock I, II, III ...) -->
+  <Instance Name="ChipRowInstance">
+    <Stack ID="ChipRowStack" Anchor="L,T" StackGrowth="Right" Padding="4"/>
+  </Instance>
+  <Instance Name="ChipInstance">
+    <GridButton ID="ChipButton" Anchor="L,T" Size="140,38" Style="SmallButton">
+      <Image ID="ChipIcon" Anchor="L,C" Offset="3,0" Size="32,32"/>
+      <Label ID="ChipLabel" Anchor="L,C" Offset="38,0" WrapWidth="98" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+      <Label ID="ChipNumber" Anchor="R,T" Offset="4,2" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+    </GridButton>
+  </Instance>
+
+  <Box ID="AutoPromotionPanelBlocker" Color="Black.150" Size="Full,Full" Hidden="1" ConsumeMouseOver="1" ConsumeMouse="1">
+    <Grid ID="AutoPromotionPanel" Size="920,680" Anchor="C,C" Style="Grid9DetailFive140" ConsumeMouse="1">
+      <Label Anchor="C,T" Offset="0,16" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_AUTO_PROMO_TITLE"/>
+      <Label Anchor="C,T" Offset="0,46" WrapWidth="860" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_TRAINING_PLANS_INTRO"/>
+
+      <!-- Unit classes and unit types -->
+      <Grid Anchor="L,T" Offset="22,84" Size="258,528" Style="GridBlack8">
+        <Label Anchor="C,T" Offset="0,8" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_TRAINING_PLANS_UNITS"/>
+        <ScrollPanel ID="TargetScroll" Anchor="L,T" Offset="8,34" Size="228,486" Vertical="1" AutoScrollBar="1" ConsumeMouseOver="1">
+          <Stack ID="TargetStack" Anchor="L,T" StackGrowth="Bottom" Padding="2"/>
+          <ScrollBar Style="VertSlider" Length="450" Anchor="R,C" AnchorSide="O,I"/>
+          <UpButton Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I"/>
+          <DownButton Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
+        </ScrollPanel>
+      </Grid>
+
+      <!-- The selected plan -->
+      <Label ID="TargetHeader" Anchor="L,T" Offset="296,86" Font="TwCenMT22" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+      <Stack Anchor="R,T" Offset="22,84" StackGrowth="Right" Padding="6">
+        <GridButton ID="ScopeEmpireButton" Size="170,30" Style="SmallButton">
+          <Label ID="ScopeEmpireLabel" Anchor="C,C" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+        </GridButton>
+        <GridButton ID="ScopeCityButton" Size="170,30" Style="SmallButton">
+          <Label ID="ScopeCityLabel" Anchor="C,C" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+        </GridButton>
+      </Stack>
+      <Label ID="InfoLabel" Anchor="L,T" Offset="296,120" WrapWidth="600" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+
+      <Grid Anchor="L,T" Offset="290,160" Size="608,204" Style="GridBlack8">
+        <Label Anchor="L,T" Offset="10,6" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_TRAINING_PLANS_ORDER"/>
+        <Label ID="PlanEmptyLabel" Anchor="C,C" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_TRAINING_PLANS_EMPTY"/>
+        <ScrollPanel ID="PlanScroll" Anchor="L,T" Offset="8,28" Size="574,168" Vertical="1" AutoScrollBar="1" ConsumeMouseOver="1">
+          <Stack ID="PlanStack" Anchor="L,T" StackGrowth="Bottom" Padding="2"/>
+          <ScrollBar Style="VertSlider" Length="132" Anchor="R,C" AnchorSide="O,I"/>
+          <UpButton Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I"/>
+          <DownButton Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
+        </ScrollPanel>
+      </Grid>
+
+      <Grid Anchor="L,T" Offset="290,372" Size="608,240" Style="GridBlack8">
+        <Label Anchor="L,T" Offset="10,6" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_SKIRM_TRAINING_PLANS_ADD"/>
+        <ScrollPanel ID="ChipScroll" Anchor="L,T" Offset="8,28" Size="574,204" Vertical="1" AutoScrollBar="1" ConsumeMouseOver="1">
+          <Stack ID="ChipStack" Anchor="L,T" StackGrowth="Bottom" Padding="4"/>
+          <ScrollBar Style="VertSlider" Length="168" Anchor="R,C" AnchorSide="O,I"/>
+          <UpButton Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I"/>
+          <DownButton Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
+        </ScrollPanel>
+      </Grid>
+
+      <GridButton ID="AutoPromoCloseButton" Anchor="C,B" Offset="0,22" Size="180,34" Style="BaseButton">
+        <Label Anchor="C,C" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_CLOSE"/>
+      </GridButton>
     </Grid>
   </Box>
 </Context>

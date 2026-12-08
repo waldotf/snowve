@@ -819,7 +819,7 @@ public:
 
 	int CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType = NO_UNITAI, bool bUseToSatisfyOperation=true);
 
-	// Auto-promotion wishlists (UI/SkirmAutoPromoCore.lua): ordered promotions a unit trained or bought here gets
+	// Auto-promotion wishlists (Training Plans, UI/SkirmAutoPromoPopup.lua): ordered promotions a unit trained or bought here gets
 	// right away, as far as its experience allows; the unit type's list first, then its combat class's.
 	enum { AUTO_PROMOTION_FOR_UNIT = 0, AUTO_PROMOTION_FOR_UNIT_COMBAT = 1, MAX_AUTO_PROMOTIONS_PER_LIST = 16 };
 	bool IsAutoTrainPromotionAllowed(int iUnitType, int iPromotion) const;

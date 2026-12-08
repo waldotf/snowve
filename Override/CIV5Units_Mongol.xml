@@ -585,42 +585,87 @@
 			Press on a tile to mark a city spot for your team; press again to pick a teammate or clear it. Hold and drag to draw an arrow.
 		</Text>
 	</Row>
-	<!-- Auto-promotion wishlists (UI/SkirmAutoPromoCore.lua, texts from the skirm branch) -->
+	<!-- Training Plans (UI/SkirmAutoPromoPopup.lua, texts from the skirm branch) -->
+	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_BUTTON_TT">
+		<Text>Training Plans: the promotions units take from their starting XP when trained.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TITLE">
-		<Text>Auto-promotions</Text>
+		<Text>Training Plans</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT">
-		<Text>Choose a unit type this city can train.</Text>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_ADD">
+		<Text>Promotions: click to add, click again to remove</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_PICK_UNIT_COMBAT">
-		<Text>Choose a unit combat class this city can train.</Text>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_BACK_TO_EMPIRE_TT">
+		<Text>{1} uses the plan of all cities again.</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TAB_UNITS">
-		<Text>Unit Types</Text>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_CLASS_TT">
+		<Text>Plan for every {1} unit.</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_TAB_COMBAT">
-		<Text>Combat Classes</Text>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_DOWN">
+		<Text>Down</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COMBAT_PREFIX">
-		<Text>[Combat]</Text>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_EMPTY">
+		<Text>No promotions yet: click one below.</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVED_EMPTY">
-		<Text>Empty</Text>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_INTRO">
+		<Text>Units take these promotions from their starting XP when they are trained or bought, in this order. A plan applies to all cities unless a city has its own.</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVED_HEADER">
-		<Text>Saved Wishlists</Text>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_NO_CITY">
+		<Text>You have no city.</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_CLEAR">
-		<Text>Clear Wishlist</Text>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_ORDER">
+		<Text>Order</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_SAVE">
-		<Text>Save Wishlist</Text>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_OWN_MARK">
+		<Text>own</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COPY_ALL">
-		<Text>Copy to all Cities</Text>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_PICK">
+		<Text>Choose a unit class on the left.</Text>
 	</Row>
-	<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_COPY_ALL_TT">
-		<Text>Apply this wishlist to every city except puppets.</Text>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_REMOVE">
+		<Text>Remove</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SCOPE_CITY">
+		<Text>Only {1}</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SCOPE_CITY_TT">
+		<Text>Give {1} its own plan.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SCOPE_EMPIRE">
+		<Text>All cities</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SCOPE_EMPIRE_TT">
+		<Text>Change the plan of all cities. Cities with their own plan keep it.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SPARE">
+		<Text>Spare</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_SPARE_TT">
+		<Text>Taken with more XP, or when an earlier promotion is not possible.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_TAKEN">
+		<Text>Taken</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_TAKEN_TT">
+		<Text>Units take it when trained.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_UNITS">
+		<Text>Units</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_UNIT_FIRST">
+		<Text>Comes before the {1} plan.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_UNIT_TT">
+		<Text>Plan for {1} only. It comes before the {2} plan.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_UP">
+		<Text>Up</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_XP">
+		<Text>{1} from {2}: starts with {3} XP and takes {4_Num} {4_Num: plural 1?promotion; other?promotions;}.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SKIRM_TRAINING_PLANS_XP_NONE">
+		<Text>{1} from {2}: starts with {3} XP, not enough for a promotion.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_DISMISS_ALL">
 		<Text>
@@ -651,6 +696,12 @@
 		<Text>
 			Show or hide the Player Indicators panel (the same as its checkbox in map options).
 		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_TRAINING_PLANS">
+		<Text>Training Plans</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_TRAINING_PLANS_HELP">
+		<Text>Open the training plans, or close them when they are open.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_HOTKEYS_CONTROL_DIPLOMACY"> 
 		<Text>

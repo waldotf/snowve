@@ -328,6 +328,8 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(IsSkirmAutoTrainPromotionAllowed);
 	Method(IsSkirmAutoTrainPromotionAllowedForUnitCombat);
 	Method(GetSkirmAutoPromotionWishlists);
+	Method(GetSkirmAutoTrainPromotionWishlist);
+	Method(GetSkirmAutoTrainPromotionWishlistForUnitCombat);
 	Method(SetPuppet);
 
 	Method(GetHappinessFromBuildings);
@@ -2767,6 +2769,36 @@ int CvLuaCity::lGetSkirmAutoPromotionWishlists(lua_State* L)
 		}
 	}
 	return 2;
+}
+//------------------------------------------------------------------------------
+// One list of the city's wishlists as { promotion, ... } in its order (empty when there is none): the calls skirm's
+// Training Plans panel (UI/SkirmAutoPromoPopup.lua) reads
+static int PushSkirmAutoPromotionList(lua_State* L, int iKind)
+{
+	CvCity* pkCity = CvLuaCity::GetInstance(L);
+	const int iTarget = lua_tointeger(L, 2);
+	const std::vector<int>& aiEntries = pkCity->GetAutoPromotionEntries();
+	lua_createtable(L, 0, 0);
+	int iIndex = 1;
+	for(uint ui = 0; ui + 2 < aiEntries.size(); ui += 3)
+	{
+		if(aiEntries[ui] == iKind && aiEntries[ui + 1] == iTarget)
+		{
+			lua_pushinteger(L, aiEntries[ui + 2]);
+			lua_rawseti(L, -2, iIndex++);
+		}
+	}
+	return 1;
+}
+//table GetSkirmAutoTrainPromotionWishlist(int iUnitType);
+int CvLuaCity::lGetSkirmAutoTrainPromotionWishlist(lua_State* L)
+{
+	return PushSkirmAutoPromotionList(L, CvCity::AUTO_PROMOTION_FOR_UNIT);
+}
+//table GetSkirmAutoTrainPromotionWishlistForUnitCombat(int iUnitCombat);
+int CvLuaCity::lGetSkirmAutoTrainPromotionWishlistForUnitCombat(lua_State* L)
+{
+	return PushSkirmAutoPromotionList(L, CvCity::AUTO_PROMOTION_FOR_UNIT_COMBAT);
 }
 //------------------------------------------------------------------------------
 //void SetPuppet(bool bValue);

@@ -9339,27 +9339,36 @@ void CvCity::ApplyAutoPromotions(CvUnit* pUnit)
 	{
 		return;
 	}
-	for(int iKind = AUTO_PROMOTION_FOR_UNIT; iKind <= AUTO_PROMOTION_FOR_UNIT_COMBAT; iKind++)
+	// The unit-type list, then the unit-combat list, each in its order; walked again while a pass took something, so an
+	// entry listed before its prerequisite is still taken (as skirm's Training Plans panel shows it,
+	// UI/SkirmAutoPromoPopup.lua TakenEntries)
+	bool bProgress = true;
+	while(bProgress)
 	{
-		const int iTarget = (iKind == AUTO_PROMOTION_FOR_UNIT) ? (int)pUnit->getUnitType() : (int)pUnit->getUnitCombatType();
-		if(iTarget < 0)
+		bProgress = false;
+		for(int iKind = AUTO_PROMOTION_FOR_UNIT; iKind <= AUTO_PROMOTION_FOR_UNIT_COMBAT; iKind++)
 		{
-			continue;
-		}
-		for(uint ui = 0; ui + 2 < m_aiAutoPromotions.size(); ui += 3)
-		{
-			if(m_aiAutoPromotions[ui] != iKind || m_aiAutoPromotions[ui + 1] != iTarget)
+			const int iTarget = (iKind == AUTO_PROMOTION_FOR_UNIT) ? (int)pUnit->getUnitType() : (int)pUnit->getUnitCombatType();
+			if(iTarget < 0)
 			{
 				continue;
 			}
-			if(!pUnit->isPromotionReady())
+			for(uint ui = 0; ui + 2 < m_aiAutoPromotions.size(); ui += 3)
 			{
-				return;
-			}
-			const PromotionTypes ePromotion = (PromotionTypes)m_aiAutoPromotions[ui + 2];
-			if(!pUnit->isHasPromotion(ePromotion) && pUnit->canPromote(ePromotion, -1))
-			{
-				pUnit->promote(ePromotion, -1);
+				if(m_aiAutoPromotions[ui] != iKind || m_aiAutoPromotions[ui + 1] != iTarget)
+				{
+					continue;
+				}
+				if(!pUnit->isPromotionReady())
+				{
+					return;
+				}
+				const PromotionTypes ePromotion = (PromotionTypes)m_aiAutoPromotions[ui + 2];
+				if(!pUnit->isHasPromotion(ePromotion) && pUnit->canPromote(ePromotion, -1))
+				{
+					pUnit->promote(ePromotion, -1);
+					bProgress = true;
+				}
 			}
 		}
 	}
