@@ -2,7 +2,8 @@
 <!-- Claude terminal of Anthropic (Prompt Engineer). Logic in SkirmClaude.lua. Shown only to an Anthropic player.
      ClickBlocker covers the whole screen under the terminal and eats mouse clicks, so the map and the rest of the
      interface cannot be clicked (a click puts the cursor back into the prompt); mouse-over and the mouse wheel should
-     still reach the map. Modal popups draw above it. -->
+     still reach the map. A left-button drag pans the map: SkirmClaude.lua hides it for the drag and swallows the
+     release (DRAG). Modal popups draw above it. -->
 <Context ColorSet="Beige_Black_Alpha" FontStyle="Shadow" Font="TwCenMT16" >
 
 	<Instance Name="LineInstance" >

@@ -1,7 +1,7 @@
 -- Claude terminal of Anthropic (unique ability Prompt Engineer). Layout in SkirmClaude.xml.
 --
 -- Only for an Anthropic player: the terminal is shown, a full-screen ClickBlocker eats mouse clicks on the map and the
--- interface, keys other than the camera keys are swallowed, and the research, production and policy screens are closed
+-- interface (dragging still pans the map), keys other than the camera keys are swallowed, and the research, production and policy screens are closed
 -- when they open. Everything is ordered by English prompts. There is no language model: the prompt is matched against
 -- word lists built from the game database (units, buildings, techs, policies, improvements, cities, terrain, ...).
 --
@@ -4704,7 +4704,7 @@ function A.HELP()
 	AddLine( "  [ICON_BULLET]sell the aqueduct in London / delete the warrior near Rome / disband all workers" );
 	AddLine( "  [ICON_BULLET]tell Paul we attack at dawn / deals / accept / decline / withdraw our offer" );
 	AddLine( "  [ICON_BULLET]offer Paul 100 gold for 2 iron / ask Paul for open borders / exchange embassies with Paul / propose peace to Paul" );
-	AddLine( "  Click the map to look there; the mouse wheel zooms." );
+	AddLine( "  Drag the map to look around; the mouse wheel zooms." );
 	AddLine( "  [ICON_BULLET]autopilot / autopilot, aggressive / play this turn / stop" );
 	AddLine( "  Things you leave out, I guess. I'm good at guessing. Mostly. Unless you tell me to make no mistakes." );
 end
@@ -6268,8 +6268,34 @@ for _, sKey in ipairs( { "VK_ESCAPE", "VK_LEFT", "VK_RIGHT", "VK_UP", "VK_DOWN",
 	if Keys[ sKey ] then PASS_KEYS[ Keys[ sKey ] ] = true; end
 end
 
+-- Dragging the map. The ClickBlocker stays over the screen, but when the left button goes down on it (not on the
+-- terminal), it is hidden for that one drag: the press falls through to the map, and the game drags the camera itself.
+-- The release is swallowed here, before any control or InGame.lua's ClickSelect sees it, so nothing is selected or
+-- clicked (a press over a HUD button never becomes a click), and the blocker comes back. Right button and keys also
+-- bring it back; DRAG.Frames does after about 20 seconds whatever happens, in case the release went elsewhere.
+local DRAG = { On = false, Frames = 0 };
+function DRAG.Stop()
+	if not DRAG.On then return; end
+	DRAG.On, DRAG.Frames = false, 0;
+	Controls.ClickBlocker:SetHide( DBG.Unlocked == true );
+	Controls.Prompt:TakeFocus();
+end
+
 ContextPtr:SetInputHandler( function( uiMsg, wParam, lParam )
 	if not g_bActive then return false; end
+	if not DBG.Unlocked then
+		if uiMsg == MouseEvents.LButtonDown and not DRAG.On and not Controls.Panel:HasMouseOver() then
+			DRAG.On, DRAG.Frames = true, 1200;
+			Controls.ClickBlocker:SetHide( true );
+			return false;
+		elseif DRAG.On and ( uiMsg == MouseEvents.LButtonUp or uiMsg == MouseEvents.PointerUp
+				or uiMsg == MouseEvents.RButtonDown or uiMsg == MouseEvents.RButtonUp ) then
+			DRAG.Stop();
+			return true;
+		elseif DRAG.On and ( uiMsg == KeyEvents.KeyDown or uiMsg == KeyEvents.KeyUp ) then
+			DRAG.Stop();
+		end
+	end
 	if uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_F12 and UIManager:GetControl() and UIManager:GetShift() then
 		DBG.SetUnlocked( not DBG.Unlocked );
 		return true;
@@ -6284,13 +6310,9 @@ ContextPtr:SetInputHandler( function( uiMsg, wParam, lParam )
 	return false;
 end );
 
--- A left click on the map pans there: the camera centers on the tile under the mouse (mouse-over reaches the map,
--- ConsumeMouseOver="0"). Nothing else: no selection, no order. The prompt keeps the focus.
-Controls.ClickBlocker:RegisterCallback( Mouse.eLClick, function()
-	local pPlot = Map.GetPlot( UI.GetMouseOverHex() );
-	if pPlot then UI.LookAt( pPlot, 0 ); end
-	Controls.Prompt:TakeFocus();
-end );
+-- A click that reaches the blocker (the drag above didn't take it) only puts the cursor back into the prompt: no
+-- selection, no order. Mouse-over and the wheel reach the map (ConsumeMouseOver="0").
+Controls.ClickBlocker:RegisterCallback( Mouse.eLClick, function() Controls.Prompt:TakeFocus(); end );
 Controls.ClickBlocker:RegisterCallback( Mouse.eRClick, function() Controls.Prompt:TakeFocus(); end );
 
 -- Screens that would let the player choose by clicking: closed as soon as they open
@@ -6329,6 +6351,7 @@ end
 
 function DBG.SetUnlocked( bUnlocked )
 	DBG.Unlocked = bUnlocked;
+	DRAG.On, DRAG.Frames = false, 0;
 	Controls.ClickBlocker:SetHide( bUnlocked );
 	if bUnlocked and PreGame.IsMultiplayerGame() then
 		-- Everyone sees it: unlocking is a test aid, not a way around the civ's rule
@@ -6404,6 +6427,10 @@ function DBG.Command( sRaw )
 end
 
 ContextPtr:SetUpdate( function()
+	if DRAG.On then
+		DRAG.Frames = DRAG.Frames - 1;
+		if DRAG.Frames <= 0 then DRAG.Stop(); end
+	end
 	-- The policy screen opened to look at: the lock goes over it as soon as it shows
 	if g_iViewPolicy > 0 and not g_bViewLocked then
 		g_iViewPolicy = g_iViewPolicy - 1;
