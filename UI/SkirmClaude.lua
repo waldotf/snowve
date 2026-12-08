@@ -104,6 +104,7 @@ end
 -- a self-check at load lists screens and game types the terminal relies on but can't find.
 --------------------------------------------------------------------------------------------------------------------
 local DBG = { On = false, Unlocked = false };
+local DEAL = {};             -- messages to one player and deals with human players (Diplomacy section)
 DBG.GameCalls = {
 	SelectionListMove = true, SelectionListGameNetMessage = true, HandleAction = true, CityPushOrder = true,
 	CityPurchaseUnit = true, CityPurchaseBuilding = true, CityPurchaseProject = true, DoControl = true,
@@ -393,6 +394,12 @@ local ACTION_WORDS = {
 		"list our policies", "my policies", "our policies", "show policies", "show my policies", "which policies",
 		"what policies", "social policies", "open policies", "open the policies" } },
 	{ "DELETE", { "delete", "disband", "scrap", "dismiss", "get rid of" } },
+	{ "DEALS", { "deals", "list deals", "show deals", "what deals", "any deals", "pending deals", "incoming deals",
+		"trade offers", "any offers", "what offers", "our offer", "their offer" } },
+	{ "DEAL_ACCEPT", { "accept", "accept the deal", "accept the offer", "agree to the deal", "take the deal" } },
+	{ "DEAL_DECLINE", { "decline", "reject", "refuse", "turn down", "decline the deal", "reject the deal" } },
+	{ "DEAL_WITHDRAW", { "withdraw our offer", "withdraw the offer", "withdraw the deal", "withdraw our deal",
+		"cancel our offer", "cancel the deal", "cancel our deal", "take back our offer", "retract" } },
 	{ "SELL", { "sell", "sell off" } },
 	{ "ZOOM_IN", { "zoom in" } },
 	{ "ZOOM_OUT", { "zoom out" } },
@@ -4006,7 +4013,72 @@ local CHAT_PREFIXES = {
 	{ "tell everyone", true }, { "tell all", true },
 };
 
--- The chat prefix a prompt starts with: text after it, to everyone. Nil if the prompt is no chat.
+--------------------------------------------------------------------------------------------------------------------
+-- Diplomacy: other players by name, messages to one of them, deals with human players
+--------------------------------------------------------------------------------------------------------------------
+-- Other living major civs with the names a prompt may use: the nickname always (chat shows it), the leader and
+-- civilization names only once met (the interface hides them before). Longest names first.
+function DEAL.Players()
+	local t = {};
+	local pTeam = Teams[ g_iTeam ];
+	for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local p = Players[ i ];
+		if p and i ~= g_iPlayer and p:IsAlive() then
+			local sNick = p.GetNickName and p:GetNickName() or "";
+			if sNick ~= "" then table.insert( t, { ID = i, Name = sNick } ); end
+			if pTeam:IsHasMet( p:GetTeam() ) then
+				table.insert( t, { ID = i, Name = p:GetName() } );
+				local civ = GameInfo.Civilizations[ p:GetCivilizationType() ];
+				if civ then table.insert( t, { ID = i, Name = Txt( civ.ShortDescription ) } ); end
+			end
+		end
+	end
+	table.sort( t, function( a, b ) return #a.Name > #b.Name; end );
+	return t;
+end
+
+-- The player a prompt names: ID, the matched name, and where it is in the normalized text. Nil if none.
+function DEAL.Find( s )
+	for _, e in ipairs( DEAL.Players() ) do
+		local sName = string.gsub( string.gsub( Normalize( e.Name ), "^ ", "" ), " $", "" );
+		if sName ~= "" then
+			local a, b = string.find( s, " " .. sName .. " ", 1, true );
+			if a then return e.ID, e.Name, a, b; end
+		end
+	end
+end
+
+-- What the interface calls a player: the nickname, else the leader.
+function DEAL.Name( i )
+	local p = Players[ i ];
+	local sNick = p.GetNickName and p:GetNickName() or "";
+	return sNick ~= "" and sNick or p:GetName();
+end
+
+-- "tell Paul ...", "message Paul ...", "whisper to Paul ...": the message and the player, if Paul is a human player.
+local WHISPER_VERBS = { "whisper to ", "whisper ", "message ", "say to ", "tell ", "msg ", "dm " };
+function DEAL.Whisper( sRaw )
+	local sLower = string.lower( sRaw );
+	sLower = string.gsub( string.gsub( sLower, "^%s*claude[%s,:]+", "" ), "^%s*please%s+", "" );
+	local iCut = #string.lower( sRaw ) - #sLower;
+	for _, sVerb in ipairs( WHISPER_VERBS ) do
+		if string.sub( sLower, 1, #sVerb ) == sVerb then
+			local sRest = string.sub( sLower, #sVerb + 1 );
+			for _, e in ipairs( DEAL.Players() ) do
+				local sName = string.lower( e.Name );
+				if sName ~= "" and string.sub( sRest, 1, #sName ) == sName and not string.find( string.sub( sRest, #sName + 1, #sName + 1 ), "%w" )
+					and Players[ e.ID ]:IsHuman() then
+					local sMsg = string.sub( sRaw, iCut + #sVerb + #sName + 1 );
+					sMsg = string.gsub( string.gsub( sMsg, "^[%s:,]+", "" ), "^[Tt]hat%s+", "" );
+					return sMsg, e.ID;
+				end
+			end
+		end
+	end
+end
+
+-- The chat prefix a prompt starts with: the text after it, whether it goes to everyone, and the one player it goes
+-- to ("tell Paul ..."). Nil if the prompt is no chat.
 local function ChatMessage( sRaw )
 	local sLower = string.lower( sRaw );
 	for _, t in ipairs( CHAT_PREFIXES ) do
@@ -4016,14 +4088,319 @@ local function ChatMessage( sRaw )
 			return sMsg, t[ 2 ];
 		end
 	end
+	local sMsg, iTo = DEAL.Whisper( sRaw );
+	if sMsg then return sMsg, false, iTo; end
 	return nil;
 end
 
 function A.CHAT( c )
-	local sMsg, bAll = ChatMessage( c.Raw );
+	local sMsg, bAll, iTo = ChatMessage( c.Raw );
 	if sMsg == nil or sMsg == "" then return Say( "What should I tell them?" ); end
+	if iTo then
+		-- To one player, as the chat panel's player entry does (team -1, that player)
+		Network.SendChat( "[Claude] " .. sMsg, -1, iTo );
+		return Say( "Message sent to " .. DEAL.Name( iTo ) .. ". Just between the two of you." );
+	end
 	Network.SendChat( "[Claude] " .. sMsg, bAll and -1 or g_iTeam, -1 );
 	Say( "Message sent" .. ( bAll and " to everyone" or " to your team" ) .. ". I phrased it very politely." );
+end
+
+-- Deals with human players, through the same calls as the trade screen (TradeLogic.lua): the scratch deal built item by
+-- item, each checked with IsPossibleToTradeItem first, then UI.DoProposeDeal; an offer answered or withdrawn with
+-- UI.DoFinalizePlayerDeal. Only one offer of ours can be out at a time. AI players are left out: their answers come
+-- through the leader screen.
+DEAL.Verbs = { "offer", "propose", "trade", "give", "gift", "ask", "request", "demand" };
+
+-- Is the prompt a deal offer? A deal verb first and a player named. Passed on whole, like a chat message, so its "and"
+-- doesn't split it ("offer Paul gold for iron and open borders").
+function DEAL.IsOffer( sRaw )
+	local s = Normalize( sRaw );
+	s = string.gsub( string.gsub( s, "^ claude ", " " ), "^ please ", " " );
+	if HasAny( s, { "trade route", "food route", "production route", "gold route", "international route", "caravan", "cargo ship" } ) then return false; end
+	for _, sVerb in ipairs( DEAL.Verbs ) do
+		if string.sub( s, 1, #sVerb + 2 ) == " " .. sVerb .. " " then return DEAL.Find( s ) ~= nil; end
+	end
+	return false;
+end
+
+-- A prompt run whole: a chat message or a deal offer.
+function DEAL.Whole( sRaw )
+	return ChatMessage( sRaw ) ~= nil or DEAL.IsOffer( sRaw );
+end
+
+local function TeamLeaderName( iTeam )
+	local pTeam = Teams[ iTeam ];
+	local iLeader = pTeam and pTeam:GetLeaderID();
+	return iLeader and iLeader >= 0 and DEAL.Name( iLeader ) or "another team";
+end
+
+-- One deal item in words.
+function DEAL.ItemText( iType, iDuration, iData1, iData2 )
+	local TI = TradeableItems;
+	if iType == TI.TRADE_ITEM_GOLD then return iData1 .. " [ICON_GOLD] Gold"; end
+	if iType == TI.TRADE_ITEM_GOLD_PER_TURN then return iData1 .. " [ICON_GOLD] Gold per turn (" .. iDuration .. " turns)"; end
+	if iType == TI.TRADE_ITEM_RESOURCES then
+		local res = GameInfo.Resources[ iData1 ];
+		return iData2 .. " " .. ( res and Txt( res.Description ) or "resource" ) .. ( iDuration and iDuration > 0 and " (" .. iDuration .. " turns)" or "" );
+	end
+	if iType == TI.TRADE_ITEM_CITIES then
+		local plot = Map.GetPlot( iData1, iData2 );
+		local city = plot and plot:GetPlotCity();
+		return "the city of " .. ( city and city:GetName() or "?" );
+	end
+	if iType == TI.TRADE_ITEM_OPEN_BORDERS then return "Open Borders"; end
+	if iType == TI.TRADE_ITEM_ALLOW_EMBASSY then return "an embassy"; end
+	if iType == TI.TRADE_ITEM_DEFENSIVE_PACT then return "a Defensive Pact"; end
+	if iType == TI.TRADE_ITEM_RESEARCH_AGREEMENT then return "a Research Agreement"; end
+	if iType == TI.TRADE_ITEM_PEACE_TREATY then return "peace"; end
+	if iType == TI.TRADE_ITEM_DECLARATION_OF_FRIENDSHIP then return "a Declaration of Friendship"; end
+	if iType == TI.TRADE_ITEM_MAPS then return "the world map"; end
+	if iType == TI.TRADE_ITEM_UNITS then return "a unit"; end
+	if iType == TI.TRADE_ITEM_THIRD_PARTY_PEACE then return "peace with " .. TeamLeaderName( iData1 ); end
+	if iType == TI.TRADE_ITEM_THIRD_PARTY_WAR then return "war on " .. TeamLeaderName( iData1 ); end
+	if iType == TI.TRADE_ITEM_VOTE_COMMITMENT then return "World Congress votes"; end
+	return "something else";
+end
+
+-- The proposed deal from iFrom to iTo in words: "Paul gives ...; we give ...".
+function DEAL.Describe( iFrom, iTo )
+	UI.LoadProposedDeal( iFrom, iTo );
+	local deal = UI.GetScratchDeal();
+	local tBy = {};
+	deal:ResetIterator();
+	local iType, iDuration, _, iData1, iData2, _, _, iBy = deal:GetNextItem();
+	while iType ~= nil do
+		tBy[ iBy ] = tBy[ iBy ] or {};
+		table.insert( tBy[ iBy ], DEAL.ItemText( iType, iDuration, iData1, iData2 ) );
+		iType, iDuration, _, iData1, iData2, _, _, iBy = deal:GetNextItem();
+	end
+	local iOther = iFrom == g_iPlayer and iTo or iFrom;
+	local tParts = {};
+	if tBy[ iOther ] then table.insert( tParts, DEAL.Name( iOther ) .. " gives " .. JoinList( tBy[ iOther ], 20 ) ); end
+	if tBy[ g_iPlayer ] then table.insert( tParts, "we give " .. JoinList( tBy[ g_iPlayer ], 20 ) ); end
+	if #tParts == 0 then return "an empty deal"; end
+	return table.concat( tParts, "; " );
+end
+
+-- Offers waiting for us (player IDs), and the player our own offer went to (or nil).
+function DEAL.Incoming()
+	local t = {};
+	for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		if i ~= g_iPlayer and Players[ i ] and Players[ i ]:IsAlive() and UI.ProposedDealExists( i, g_iPlayer ) then table.insert( t, i ); end
+	end
+	return t;
+end
+
+function DEAL.Outgoing()
+	local iTo = UI.HasMadeProposal( g_iPlayer );
+	if iTo ~= nil and iTo >= 0 and UI.ProposedDealExists( g_iPlayer, iTo ) then return iTo; end
+end
+
+function A.DEALS()
+	local tIn = DEAL.Incoming();
+	local iOut = DEAL.Outgoing();
+	if #tIn == 0 and iOut == nil then return Say( "No deals waiting, and no offer of ours out." ); end
+	for _, i in ipairs( tIn ) do
+		Say( DEAL.Name( i ) .. " offers: " .. DEAL.Describe( i, g_iPlayer ) .. '. Say "accept" or "decline".' );
+	end
+	if iOut then Say( "Our offer to " .. DEAL.Name( iOut ) .. ": " .. DEAL.Describe( g_iPlayer, iOut ) .. '. "Withdraw our offer" takes it back.' ); end
+end
+
+-- The incoming offer a prompt means: the named player's, else the only one.
+local function IncomingFor( c, sVerb )
+	local tIn = DEAL.Incoming();
+	if #tIn == 0 then return nil, "there's no deal waiting for us."; end
+	local iNamed = DEAL.Find( c.Text );
+	if iNamed then
+		for _, i in ipairs( tIn ) do if i == iNamed then return i; end end
+		return nil, DEAL.Name( iNamed ) .. " hasn't offered us a deal.";
+	end
+	if #tIn == 1 then return tIn[ 1 ]; end
+	local tNames = {};
+	for _, i in ipairs( tIn ) do table.insert( tNames, DEAL.Name( i ) ); end
+	return nil, "say whose deal to " .. sVerb .. ": " .. JoinList( tNames, 12 ) .. ".";
+end
+
+function A.DEAL_ACCEPT( c )
+	local iFrom, sWhy = IncomingFor( c, "accept" );
+	if not iFrom then return Fail( sWhy ); end
+	local sDeal = DEAL.Describe( iFrom, g_iPlayer );
+	UI.DoFinalizePlayerDeal( iFrom, g_iPlayer, true );
+	Reply( "Accepted " .. DEAL.Name( iFrom ) .. "'s deal: " .. sDeal .. ".", {} );
+end
+
+function A.DEAL_DECLINE( c )
+	local iFrom, sWhy = IncomingFor( c, "decline" );
+	if not iFrom then return Fail( sWhy ); end
+	UI.DoFinalizePlayerDeal( iFrom, g_iPlayer, false );
+	Reply( "Declined " .. DEAL.Name( iFrom ) .. "'s deal.", {} );
+end
+
+function A.DEAL_WITHDRAW()
+	local iTo = DEAL.Outgoing();
+	if not iTo then return Fail( "we have no offer out." ); end
+	UI.DoFinalizePlayerDeal( g_iPlayer, iTo, false );
+	Reply( "Withdrew our offer to " .. DEAL.Name( iTo ) .. ".", {} );
+end
+
+-- The items one side of an offer names, from iFrom to iTo: { Type, Data1, Data2, Text, Both } each.
+-- "<n> gpt" / "<n> gold per turn", "<n> gold", resources ("2 iron"; bare "gold" is the resource), cities of iFrom,
+-- open borders, embassy, and the two-sided ones (peace, defensive pact, research agreement, friendship).
+function DEAL.Parse( s, iFrom, tCities )
+	local t = {};
+	s = " " .. s .. " ";
+	local function Take( sPattern )
+		local a, b, n = string.find( s, sPattern );
+		if a then s = string.sub( s, 1, a ) .. string.sub( s, b ); return tonumber( n ) or true; end
+	end
+	local TI = TradeableItems;
+	local iGPT = Take( " (%d+) gpt " ) or Take( " (%d+) gold per turn " ) or Take( " (%d+) per turn " );
+	if iGPT then table.insert( t, { Type = TI.TRADE_ITEM_GOLD_PER_TURN, Data1 = iGPT } ); end
+	local iGold = Take( " (%d+) gold " );
+	if iGold then table.insert( t, { Type = TI.TRADE_ITEM_GOLD, Data1 = iGold } ); end
+	for _, sWords in ipairs( { "open borders", "embassy", "embassies" } ) do
+		if Take( " " .. sWords .. " " ) then
+			table.insert( t, { Type = sWords == "open borders" and TI.TRADE_ITEM_OPEN_BORDERS or TI.TRADE_ITEM_ALLOW_EMBASSY } );
+		end
+	end
+	for _, tBoth in ipairs( { { "defensive pact", TI.TRADE_ITEM_DEFENSIVE_PACT }, { "research agreement", TI.TRADE_ITEM_RESEARCH_AGREEMENT },
+		{ "declaration of friendship", TI.TRADE_ITEM_DECLARATION_OF_FRIENDSHIP }, { "friendship", TI.TRADE_ITEM_DECLARATION_OF_FRIENDSHIP },
+		{ "peace treaty", TI.TRADE_ITEM_PEACE_TREATY }, { "peace", TI.TRADE_ITEM_PEACE_TREATY } } ) do
+		if Take( " " .. tBoth[ 1 ] .. " " ) then table.insert( t, { Type = tBoth[ 2 ], Both = true } ); end
+	end
+	for _, m in ipairs( FindWords( s, W.ResourceSorted ) ) do
+		local iQty = tonumber( string.match( string.sub( s, 1, m.Pos ), "(%d+)%s*$" ) ) or 1;
+		table.insert( t, { Type = TI.TRADE_ITEM_RESOURCES, Data1 = m.Entry.Resource, Data2 = iQty } );
+	end
+	for _, city in ipairs( Describe( s, tCities ).Cities ) do
+		if city:GetOwner() == iFrom then table.insert( t, { Type = TI.TRADE_ITEM_CITIES, Data1 = city:GetX(), Data2 = city:GetY(), CityID = city:GetID() } ); end
+	end
+	return t;
+end
+
+-- Checks one item with IsPossibleToTradeItem and adds it to the scratch deal. False if it can't be traded.
+function DEAL.Add( deal, e, iFrom, iTo )
+	local TI = TradeableItems;
+	local iDur = Game.GetDealDuration();
+	local iType = e.Type;
+	if iType == TI.TRADE_ITEM_GOLD then
+		if not deal:IsPossibleToTradeItem( iFrom, iTo, iType, e.Data1 ) then return false; end
+		deal:AddGoldTrade( iFrom, e.Data1 );
+	elseif iType == TI.TRADE_ITEM_GOLD_PER_TURN then
+		if not deal:IsPossibleToTradeItem( iFrom, iTo, iType, e.Data1, iDur ) then return false; end
+		deal:AddGoldPerTurnTrade( iFrom, e.Data1, iDur );
+	elseif iType == TI.TRADE_ITEM_RESOURCES then
+		if not deal:IsPossibleToTradeItem( iFrom, iTo, iType, e.Data1, e.Data2 ) then return false; end
+		deal:AddResourceTrade( iFrom, e.Data1, e.Data2, iDur );
+	elseif iType == TI.TRADE_ITEM_CITIES then
+		if not deal:IsPossibleToTradeItem( iFrom, iTo, iType, e.Data1, e.Data2 ) then return false; end
+		deal:AddCityTrade( iFrom, e.CityID );
+	elseif iType == TI.TRADE_ITEM_OPEN_BORDERS then
+		if not deal:IsPossibleToTradeItem( iFrom, iTo, iType, iDur ) then return false; end
+		deal:AddOpenBorders( iFrom, iDur );
+	elseif iType == TI.TRADE_ITEM_ALLOW_EMBASSY then
+		if not deal:IsPossibleToTradeItem( iFrom, iTo, iType, iDur ) then return false; end
+		deal:AddAllowEmbassy( iFrom );
+	elseif iType == TI.TRADE_ITEM_PEACE_TREATY then
+		local iPeace = Game.GetPeaceDuration();
+		if not deal:IsPossibleToTradeItem( iFrom, iTo, iType, iPeace ) or not deal:IsPossibleToTradeItem( iTo, iFrom, iType, iPeace ) then return false; end
+		deal:AddPeaceTreaty( iFrom, iPeace );
+		deal:AddPeaceTreaty( iTo, iPeace );
+	else
+		-- Defensive pact, research agreement, friendship: both sides, as the trade screen adds them
+		if not deal:IsPossibleToTradeItem( iFrom, iTo, iType, iDur ) or not deal:IsPossibleToTradeItem( iTo, iFrom, iType, iDur ) then return false; end
+		local tAdd = { [ TI.TRADE_ITEM_DEFENSIVE_PACT ] = "AddDefensivePact", [ TI.TRADE_ITEM_RESEARCH_AGREEMENT ] = "AddResearchAgreement",
+			[ TI.TRADE_ITEM_DECLARATION_OF_FRIENDSHIP ] = "AddDeclarationOfFriendship" };
+		local sAdd = tAdd[ iType ];
+		if not sAdd then return false; end
+		if iType == TI.TRADE_ITEM_DECLARATION_OF_FRIENDSHIP then
+			deal[ sAdd ]( deal, iFrom );
+			deal[ sAdd ]( deal, iTo );
+		else
+			deal[ sAdd ]( deal, iFrom, iDur );
+			deal[ sAdd ]( deal, iTo, iDur );
+		end
+	end
+	return true;
+end
+
+-- "offer Paul 100 gold for 2 iron", "trade 5 gpt to Paul for his horses", "give Paul an embassy", "ask Paul for open
+-- borders", "propose peace to Paul", "exchange embassies with Paul". What comes before "for" we give, what comes after
+-- they give; without "for", "ask"/"request"/"demand" is all theirs and anything else all ours. "exchange"/"swap"/
+-- "each other"/"mutual" makes open borders and embassies go both ways.
+function A.PROPOSE( c )
+	local s = c.Text;
+	local iThem, sName, a, b = DEAL.Find( s );
+	if not iThem then return Fail( "say who the deal is for." ); end
+	local pThem = Players[ iThem ];
+	if not pThem:IsHuman() then return Fail( "I only make deals with human players here." ); end
+	if pThem:GetTeam() == g_iTeam then return Fail( DEAL.Name( iThem ) .. " is on our team; teammates don't trade." ); end
+	if not Teams[ g_iTeam ]:IsHasMet( pThem:GetTeam() ) then return Fail( "we haven't met " .. DEAL.Name( iThem ) .. " yet." ); end
+	if UI.ProposedDealExists( iThem, g_iPlayer ) then
+		return Fail( DEAL.Name( iThem ) .. " already has an offer waiting for us; accept or decline it first." );
+	end
+	local iOut = DEAL.Outgoing();
+	if iOut then return Fail( "our offer to " .. DEAL.Name( iOut ) .. " is still out; withdraw it first (one offer at a time)." ); end
+	-- The name out of the text, then split at "for"
+	s = string.sub( s, 1, a ) .. string.sub( s, b );
+	s = string.gsub( s, " in exchange ", " " );
+	local sGive, sGet;
+	local f = string.find( s, " for ", 1, true );
+	if f then
+		sGive, sGet = string.sub( s, 1, f ), string.sub( s, f + 4 );
+	elseif HasAny( s, { "ask", "request", "demand" } ) then
+		sGive, sGet = "", s;
+	else
+		sGive, sGet = s, "";
+	end
+	local bMutual = HasAny( s, { "exchange", "swap", "each other", "mutual", "both ways" } );
+	local tGive = DEAL.Parse( sGive, g_iPlayer, c.Cities );
+	local tGet = DEAL.Parse( sGet, iThem, c.Cities );
+	if #tGive == 0 and #tGet == 0 then
+		return Fail( 'I didn\'t find anything to trade. Try "offer ' .. sName .. ' 100 gold for 2 iron", "5 gpt", "open borders", "embassy", "peace", "research agreement" or a city.' );
+	end
+	if bMutual then
+		local TI = TradeableItems;
+		for _, tPair in ipairs( { { tGive, tGet }, { tGet, tGive } } ) do
+			for _, e in ipairs( tPair[ 1 ] ) do
+				if e.Type == TI.TRADE_ITEM_OPEN_BORDERS or e.Type == TI.TRADE_ITEM_ALLOW_EMBASSY then
+					local bHas = false;
+					for _, o in ipairs( tPair[ 2 ] ) do if o.Type == e.Type then bHas = true; end end
+					if not bHas then table.insert( tPair[ 2 ], { Type = e.Type } ); end
+				end
+			end
+		end
+	end
+	local deal = UI.GetScratchDeal();
+	deal:ClearItems();
+	deal:SetFromPlayer( g_iPlayer );
+	deal:SetToPlayer( iThem );
+	local tBad, tGiveText, tGetText, tBothText = {}, {}, {}, {};
+	local tDone = {};
+	for _, tSide in ipairs( { { tGive, g_iPlayer, iThem, tGiveText }, { tGet, iThem, g_iPlayer, tGetText } } ) do
+		for _, e in ipairs( tSide[ 1 ] ) do
+			local sText = DEAL.ItemText( e.Type, Game.GetDealDuration(), e.Data1, e.Data2 );
+			if e.Type == TradeableItems.TRADE_ITEM_CITIES then sText = DEAL.ItemText( e.Type, 0, e.Data1, e.Data2 ); end
+			if not ( e.Both and tDone[ e.Type ] ) then
+				if DEAL.Add( deal, e, tSide[ 2 ], tSide[ 3 ] ) then
+					table.insert( e.Both and tBothText or tSide[ 4 ], sText );
+					if e.Both then tDone[ e.Type ] = true; end
+				else
+					table.insert( tBad, sText .. ( e.Both and "" or ( tSide[ 2 ] == g_iPlayer and " from us" or " from " .. DEAL.Name( iThem ) ) ) );
+				end
+			end
+		end
+	end
+	if #tBad > 0 then
+		deal:ClearItems();
+		return Fail( "that can't be traded right now: " .. JoinList( tBad, 12 ) .. ". Nothing was sent." );
+	end
+	UI.DoProposeDeal();
+	local tParts = {};
+	if #tBothText > 0 then table.insert( tParts, JoinList( tBothText, 12 ) ); end
+	if #tGiveText > 0 then table.insert( tParts, "we give " .. JoinList( tGiveText, 12 ) ); end
+	if #tGetText > 0 then table.insert( tParts, DEAL.Name( iThem ) .. " gives " .. JoinList( tGetText, 12 ) ); end
+	Reply( "Offered " .. DEAL.Name( iThem ) .. ": " .. table.concat( tParts, "; " ) .. ". I'll tell you when they answer.", {} );
 end
 
 function A.LOOK( c )
@@ -4232,6 +4609,8 @@ function A.HELP()
 	AddLine( "  [ICON_BULLET]look at Paris / zoom out / tell my team we attack Paris / end turn" );
 	AddLine( "  [ICON_BULLET]list policies / open the religion screen / pause the timer / reset the timer" );
 	AddLine( "  [ICON_BULLET]sell the aqueduct in London / delete the warrior near Rome / disband all workers" );
+	AddLine( "  [ICON_BULLET]tell Paul we attack at dawn / deals / accept / decline / withdraw our offer" );
+	AddLine( "  [ICON_BULLET]offer Paul 100 gold for 2 iron / ask Paul for open borders / exchange embassies with Paul / propose peace to Paul" );
 	AddLine( "  Click the map to look there; the mouse wheel zooms." );
 	AddLine( "  [ICON_BULLET]autopilot / autopilot, aggressive / play this turn / stop" );
 	AddLine( "  Things you leave out, I guess. I'm good at guessing. Mostly. Unless you tell me to make no mistakes." );
@@ -4441,7 +4820,8 @@ end
 
 ORD.ReadOnly = { ORDERS = true, ODDS = true, WHEN = true, DANGER = true, COMPARE = true, EXPLAIN = true };
 -- Actions a pending choice never takes over (CHO.Action): "open the religion screen" isn't picking a religion
-ORD.Direct = { DELETE = true, SELL = true, TIMER_PAUSE = true, TIMER_RESUME = true, TIMER_RESET = true, RELIGION_SCREEN = true, POLICIES = true };
+ORD.Direct = { DELETE = true, SELL = true, DEALS = true, DEAL_ACCEPT = true, DEAL_DECLINE = true, DEAL_WITHDRAW = true,
+	PROPOSE = true, TIMER_PAUSE = true, TIMER_RESUME = true, TIMER_RESET = true, RELIGION_SCREEN = true, POLICIES = true };
 ORD.Manage = { "forget", "cancel", "delete", "stop", "pause", "resume" };
 
 function ORD.Question( s )
@@ -4634,7 +5014,13 @@ local function RunClause( sClause, sRaw, tCities, bQueued, sPrevious, tTactic )
 	s = string.gsub( s, " please ", " " );
 	s = string.gsub( s, " claude ", " " );
 	local sAction, sBefore, sAfter, sPhrase;
-	if not ChatMessage( sRaw ) then sAction, sBefore, sAfter, sPhrase = ORD.Question( s ); end
+	if ChatMessage( sRaw ) then
+		sAction, sBefore, sAfter = "CHAT", " ", s;
+	elseif DEAL.IsOffer( sRaw ) then
+		sAction, sBefore, sAfter = "PROPOSE", " ", s;
+	else
+		sAction, sBefore, sAfter, sPhrase = ORD.Question( s );
+	end
 	if not sAction then sAction, sBefore, sAfter, sPhrase = FindAction( s ); end
 	local sChoiceAction = sAction and ( ORD.ReadOnly[ sAction ] or ORD.Direct[ sAction ] ) and sAction or CHO.Action( s, sAction );
 	if sChoiceAction ~= sAction then
@@ -5634,8 +6020,8 @@ end
 
 function ORD.Prompt( s, sRaw )
 	local tCities = CityWords();
-	local tClauses = ChatMessage( sRaw ) and { s } or Clauses( s );
-	local bPassive = #tClauses > 0 and not ChatMessage( sRaw );
+	local tClauses = DEAL.Whole( sRaw ) and { s } or Clauses( s );
+	local bPassive = #tClauses > 0 and not DEAL.Whole( sRaw );
 	for _, clause in ipairs( tClauses ) do
 		if not ORD.Question( clause ) and not ORD.Parse( clause, tCities ) then bPassive = false; break; end
 	end
@@ -5674,14 +6060,14 @@ function ORD.Prompt( s, sRaw )
 		sRaw = g_sLastPrompt;
 		s = Normalize( sRaw );
 	end
-	-- A chat message is passed on whole, whatever action words it contains
-	tClauses = ChatMessage( sRaw ) and { s } or Clauses( s );
+	-- A chat message or a deal offer is passed on whole, whatever action words it contains
+	tClauses = DEAL.Whole( sRaw ) and { s } or Clauses( s );
 	local bOrder, repeatClauses = false, {};
 	local bOk, sErr = pcall( function()
 		local sPrevious, tTactic;
 		for i, sClause in ipairs( tClauses ) do
 			local order, err;
-			if not ChatMessage( sRaw ) and not ORD.Question( sClause ) then order, err = ORD.Parse( sClause, tCities ); end
+			if not DEAL.Whole( sRaw ) and not ORD.Question( sClause ) then order, err = ORD.Parse( sClause, tCities ); end
 			if order then
 				if #tClauses == 1 then order.sRaw = sRaw; end
 				if ORD.Polite then ORD.Warm = MaybeRare( true ); end
@@ -6099,6 +6485,14 @@ Events.NotificationAdded.Add( function( iId, iType, sToolTip, sSummary, iValue, 
 	end
 	if sSummary and sSummary ~= "" then
 		AddLine( "[COLOR_GREY][ICON_BULLET]" .. sSummary .. "[ENDCOLOR]", true );
+	end
+	-- A deal offer can't be opened by clicking its notification: say what it is and how to answer
+	if NotificationTypes and iType == NotificationTypes.NOTIFICATION_PLAYER_DEAL_RECEIVED then
+		pcall( function()
+			for _, i in ipairs( DEAL.Incoming() ) do
+				Say( DEAL.Name( i ) .. " offers: " .. DEAL.Describe( i, g_iPlayer ) .. '. Say "accept" or "decline".' );
+			end
+		end );
 	end
 end );
 
