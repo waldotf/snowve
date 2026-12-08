@@ -3955,7 +3955,7 @@ end
 -- come from the unemployed first, then from the worked tiles that weren't listed (not hand-picked ones first, then the
 -- lowest yield), taken off explicitly before the listed ones go on: a listed tile then never needs a citizen the game
 -- would find for it itself (DoRemoveWorstCitizen), which could take one off another listed tile.
-function CHO.WorkTiles( city, tPlots, tGuesses )
+function CHO.WorkTiles( city, tPlots, tGuesses, sSummary )
 	local sCity = city:GetName();
 	local function Key( p ) return p:GetX() .. "," .. p:GetY(); end
 	local function Tile( p ) return "(" .. p:GetX() .. ", " .. p:GetY() .. ")"; end
@@ -4014,10 +4014,156 @@ function CHO.WorkTiles( city, tPlots, tGuesses )
 	for _, t in ipairs( tWant ) do
 		if not tLeft[ Key( t.Plot ) ] then table.insert( tWorked, Tile( t.Plot ) ); end
 	end
-	local sDone = sCity .. " will work " .. table.concat( tWorked, ", " ) .. ".";
+	local sDone = sCity .. ( sSummary or ( " will work " .. table.concat( tWorked, ", " ) ) ) .. ".";
 	if #tFreed > 0 then sDone = sDone .. " I took the citizens off " .. table.concat( tFreed, ", " ) .. "."; end
 	if #tNoRoom > 0 then sDone = sDone .. " Not enough citizens for " .. table.concat( tNoRoom, ", " ) .. "."; end
 	if #tSkipped > 0 then sDone = sDone .. " " .. sCity .. " can't work " .. table.concat( tSkipped, ", " ) .. "."; end
+	return Reply( sDone, tGuesses );
+end
+
+-- Yield words for "work max food": { phrase, yield, label }
+CHO.YieldWords = {
+	{ "food", YieldTypes.YIELD_FOOD, "Food" }, { "production", YieldTypes.YIELD_PRODUCTION, "Production" },
+	{ "prod", YieldTypes.YIELD_PRODUCTION, "Production" }, { "hammers", YieldTypes.YIELD_PRODUCTION, "Production" },
+	{ "hammer", YieldTypes.YIELD_PRODUCTION, "Production" }, { "gold", YieldTypes.YIELD_GOLD, "Gold" },
+	{ "science", YieldTypes.YIELD_SCIENCE, "Science" }, { "research", YieldTypes.YIELD_SCIENCE, "Science" },
+	{ "beakers", YieldTypes.YIELD_SCIENCE, "Science" }, { "culture", YieldTypes.YIELD_CULTURE, "Culture" },
+	{ "faith", YieldTypes.YIELD_FAITH, "Faith" },
+};
+CHO.MaxWords = { "max", "maximum", "maximize", "maximise", "most", "all the", "every" };
+
+function CHO.YieldOf( s )
+	for _, y in ipairs( CHO.YieldWords ) do
+		if Has( s, y[ 1 ] ) then return y[ 2 ], y[ 3 ]; end
+	end
+end
+
+-- "Rome work max food": the city's citizens on tiles (and the unemployed) move to every tile that yields the most of
+-- it, best first, ties broken by the tile's other yields. Only tiles that yield some of it count: with fewer of those
+-- than citizens, the rest keep their tiles. Specialists stay where they are.
+function CHO.WorkMax( city, iYield, sLabel, tGuesses )
+	local tCand, iWorked = {}, 0;
+	for i = 1, city:GetNumCityPlots() - 1 do
+		local p = city:GetCityIndexPlot( i );
+		if p then
+			if city:IsWorkingPlot( p ) then iWorked = iWorked + 1; end
+			if p:GetOwner() == g_iPlayer and city:CanWork( p ) then
+				local iY = p:CalculateYield( iYield, true );
+				if iY > 0 then
+					local iTotal = 0;
+					for _, y in ipairs( CHO.YieldWords ) do iTotal = iTotal + p:CalculateYield( y[ 2 ], true ); end
+					table.insert( tCand, { Plot = p, Index = i, Y = iY, Total = iTotal } );
+				end
+			end
+		end
+	end
+	if #tCand == 0 then return Fail( city:GetName() .. " has no tile with " .. sLabel .. " it can work." ); end
+	table.sort( tCand, function( x, y )
+		if x.Y ~= y.Y then return x.Y > y.Y; end
+		if x.Total ~= y.Total then return x.Total > y.Total; end
+		return x.Index < y.Index;
+	end );
+	local iCitizens = iWorked + ( city:GetSpecialistCount( GameDefines.DEFAULT_SPECIALIST ) or 0 );
+	if iCitizens == 0 then return Fail( city:GetName() .. " has no citizens on tiles; they're all specialists." ); end
+	local tPlots, iSum = {}, 0;
+	for i = 1, math.min( iCitizens, #tCand ) do
+		table.insert( tPlots, tCand[ i ].Plot );
+		iSum = iSum + tCand[ i ].Y;
+	end
+	return CHO.WorkTiles( city, tPlots, tGuesses,
+		" works its " .. #tPlots .. " best " .. sLabel .. " tiles (" .. iSum .. " " .. sLabel .. " from tiles)" );
+end
+
+-- Specialist types a prompt names ("artist", "engineers"): set of Specialists.Type
+function CHO.SpecialistsIn( s )
+	local t = {};
+	for row in GameInfo.Specialists() do
+		if row.ID ~= GameDefines.DEFAULT_SPECIALIST then
+			local tNames = { string.lower( Txt( row.Description ) ), string.lower( string.gsub( string.gsub( row.Type, "^SPECIALIST_", "" ), "_", " " ) ) };
+			for _, sName in ipairs( tNames ) do
+				if sName ~= "" and ( Has( s, sName ) or Has( s, sName .. "s" ) ) then t[ row.Type ] = true; end
+			end
+		end
+	end
+	return t;
+end
+
+-- "Rome work the university slots", "work artist slots in Rome", "Rome work 2 engineer slots", "fill all slots in Rome".
+-- Named buildings give their slots (only of the named specialist types, if any are named too); otherwise every
+-- building of the city with slots of the named types. Each slot is filled with TASK_ADD_SPECIALIST, as clicking it on
+-- the city screen does: the DLL takes an unemployed citizen first, then the worst tile (hand-picked tiles last).
+function CHO.WorkSlots( c, city, tGuesses )
+	local s = c.Text;
+	local sCity = city:GetName();
+	local tTypes = CHO.SpecialistsIn( s );
+	local bTypes = next( tTypes ) ~= nil;
+	local tTargets, tSeen, tMissing = {}, {}, {};
+	local function Add( iB )
+		if not tSeen[ iB ] then tSeen[ iB ] = true; table.insert( tTargets, iB ); end
+	end
+	local function HasSlots( iB, row )
+		return row.SpecialistType ~= nil and ( row.SpecialistCount or 0 ) > 0 and city:IsHasBuilding( iB )
+			and city:GetNumSpecialistsAllowedByBuilding( iB ) > 0;
+	end
+	local bNamed = false;
+	for _, m in ipairs( FindWords( s, W.BuildingSorted ) ) do
+		local iB = m.Entry.BuildingClass and W.CivBuilding[ m.Entry.BuildingClass ];
+		local row = iB and iB >= 0 and GameInfo.Buildings[ iB ];
+		if row then
+			bNamed = true;
+			if not HasSlots( iB, row ) then
+				table.insert( tMissing, Txt( row.Description ) );
+			elseif not bTypes or tTypes[ row.SpecialistType ] then
+				Add( iB );
+			end
+		end
+	end
+	if not bNamed and ( bTypes or HasAny( s, { "all", "every", "each" } ) ) then
+		for row in GameInfo.Buildings() do
+			if ( not bTypes or tTypes[ row.SpecialistType ] ) and HasSlots( row.ID, row ) then Add( row.ID ); end
+		end
+	end
+	if #tTargets == 0 then
+		if #tMissing > 0 then return Fail( sCity .. " has no " .. table.concat( tMissing, " or " ) .. " with specialist slots." ); end
+		if bTypes then return Fail( sCity .. " has no building with slots for those specialists." ); end
+		return Fail( "name the slots: a building like the University, or a specialist: artist, engineer, merchant, scientist, writer or musician." );
+	end
+	-- How many: a number in the prompt, one for "a ... slot", else every free slot
+	local iWant;
+	for sWord in string.gmatch( s, "%S+" ) do
+		iWant = tonumber( sWord ) or ( sWord ~= "a" and NUMBER_WORDS[ sWord ] ) or nil;
+		if iWant then break; end
+	end
+	if not iWant and Has( s, "slot" ) and not Has( s, "slots" ) then iWant = 1; end
+	-- Citizens that can move: everyone not already in these slots
+	local iIn = 0;
+	for _, iB in ipairs( tTargets ) do iIn = iIn + city:GetNumSpecialistsInBuilding( iB ); end
+	local iBudget = math.min( city:GetPopulation() - iIn, iWant or 999 );
+	local tDone, iAdded = {}, 0;
+	for _, iB in ipairs( tTargets ) do
+		local row = GameInfo.Buildings[ iB ];
+		local n = math.max( 0, math.min( city:GetNumSpecialistsAllowedByBuilding( iB ) - city:GetNumSpecialistsInBuilding( iB ), iBudget - iAdded ) );
+		if n > 0 then
+			if iAdded == 0 and not city:IsNoAutoAssignSpecialists() then
+				-- As the city screen does: otherwise the city's governor moves them back
+				Network.SendDoTask( city:GetID(), TaskTypes.TASK_NO_AUTO_ASSIGN_SPECIALISTS, -1, -1, true, false, false, false );
+				table.insert( tGuesses, "I switched off automatic specialists in " .. sCity .. " so they stay" );
+			end
+			local iSpec = GameInfoTypes[ row.SpecialistType ];
+			for _ = 1, n do
+				Network.SendDoTask( city:GetID(), TaskTypes.TASK_ADD_SPECIALIST, iSpec, iB, false, false, false, false );
+			end
+			local spec = GameInfo.Specialists[ iSpec ];
+			table.insert( tDone, n .. " " .. ( spec and Txt( spec.Description ) or "specialist" ) .. ( n > 1 and "s" or "" ) .. " in the " .. Txt( row.Description ) );
+			iAdded = iAdded + n;
+		end
+	end
+	if iAdded == 0 then
+		if city:GetPopulation() - iIn <= 0 then return Fail( "every citizen of " .. sCity .. " is already in those slots." ); end
+		return Fail( "those slots in " .. sCity .. " are already full." );
+	end
+	local sDone = sCity .. " now has " .. table.concat( tDone, ", " ) .. ".";
+	if #tMissing > 0 then sDone = sDone .. " It has no " .. table.concat( tMissing, " or " ) .. " with slots."; end
 	return Reply( sDone, tGuesses );
 end
 
@@ -4032,7 +4178,15 @@ function A.CITY_MANAGE( c )
 		if city:IsForcedAvoidGrowth() ~= bAvoid then Network.SendSetCityAvoidGrowth( city:GetID(), bAvoid ); end
 		return Reply( city:GetName() .. ( bAvoid and " will avoid growth." or " can grow." ), tGuesses );
 	end
+	if HasAny( c.Text, { "slot", "slots", "specialist", "specialists" } )
+		or ( Has( c.Text, "work" ) and #d.Coords == 0 and next( CHO.SpecialistsIn( c.Text ) ) ~= nil ) then
+		return CHO.WorkSlots( c, city, tGuesses );
+	end
 	local bWork = Has( c.Text, "work" );
+	if bWork and #d.Coords == 0 and HasAny( c.Text, CHO.MaxWords ) then
+		local iYield, sLabel = CHO.YieldOf( c.Text );
+		if iYield then return CHO.WorkMax( city, iYield, sLabel, tGuesses ); end
+	end
 	if bWork and #d.Coords > 1 then return CHO.WorkTiles( city, d.Coords, tGuesses ); end
 	local iRadius = bWork and ( GameDefines.MAXIMUM_WORK_PLOT_DISTANCE or 3 ) or ( GameDefines.MAXIMUM_BUY_PLOT_DISTANCE or 3 );
 	local best, iBest, iIndex;
@@ -4079,6 +4233,7 @@ function CHO.Action( s, sAction )
 	if Has( s, "focus" ) and ( not Has( s, "focus on" ) or #CHO.FocusMentions( s ) > 0 ) or HasAny( s, { "stop growing", "stop growth" } )
 		or ( Has( s, "let" ) and Has( s, "grow" ) ) then return "CITY_MANAGE"; end
 	if Has( s, "work" ) and not HasAny( s, { "great work", "work on" } ) then return "CITY_MANAGE"; end
+	if HasAny( s, { "slot", "slots" } ) and HasAny( s, { "fill", "assign", "use", "put" } ) then return "CITY_MANAGE"; end
 	if sAction == "BUY" then
 		if HasAny( s, { "tile", "plot" } ) or #FindWords( s, W.ResourceSorted ) > 0 then return "CITY_MANAGE"; end
 		return sAction;
@@ -5053,7 +5208,7 @@ function A.HELP()
 	Say( 'Questions: "what are my odds if I attack", "when does Rome grow".' );
 	Say( 'Choices: "pick God of War", "puppet it", "list beliefs".' );
 	Say( 'Great people: "use the engineer", "spread religion to Paris".' );
-	Say( 'Cities and trade: "send the caravan to Paris", "Rome focus production, Paris focus food", "all cities focus gold", "Rome work 12,34, 13,35".' );
+	Say( 'Cities and trade: "send the caravan to Paris", "Rome focus production, Paris focus food", "all cities focus gold", "Rome work 12,34, 13,35", "Rome work max food", "Rome work the university slots", "work artist slots in Rome".' );
 	Say( "I do whatever you prompt, as precisely as you prompt it. Some examples:" );
 	AddLine( "  [ICON_BULLET]attack the wounded spearman with the archer near Rome, only if we win" );
 	AddLine( "  [ICON_BULLET]all units near Paris attack / attack with everything, only if we win" );
