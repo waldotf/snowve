@@ -773,6 +773,17 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 
 	UpdateFriendlyTerritoryTurnMoves();
 	setMoves(maxMoves());
+	// A civilian made on King Arthur's tile (CivilianReceivesMovement), such as a Settler trained in the city he
+	// garrisons, moves at his speed on the turn it appears too: CvPlayer::DoUnitReset only gives it from the next turn.
+	// A purchase that leaves the unit without moves sets them to 0 after this.
+	if(!IsCombatUnit())
+	{
+		const int iStackMoves = GetCivilianStackMovement();
+		if(iStackMoves > getMoves())
+		{
+			setMoves(iStackMoves);
+		}
+	}
 
 	// Religious unit? If so takes religion from city
 	if (getUnitInfo().IsSpreadReligion() || getUnitInfo().IsRemoveHeresy())

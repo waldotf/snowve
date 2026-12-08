@@ -1194,7 +1194,8 @@ Camelot (`CIVILIZATION_CAMELOT`, King Arthur) is built from generic columns, so 
   `docs/civ-lua-audit.md` on `UnitSetXY` and `PlayerDoTurn` dummy buildings.
 - **Promotion columns:** `CivilianReceivesMovement` (Arthur: a civilian of his player on his tile gets his
   `maxMoves` in `CvPlayer::DoUnitReset`, like the Hakkapeliitta/Longship stack movement; that runs at the end of a
-  turn, so `initFreeUnits` does the same for the first turn and the Settler moves at his speed from turn 0), `NoRiverMovePenalty`
+  turn, so `initFreeUnits` does the same for the first turn and the Settler moves at his speed from turn 0, and
+  `CvUnit::init` for a civilian made on his tile, such as a Settler trained in the city he garrisons), `NoRiverMovePenalty`
   (Bors: `CvUnitMovement` ignores the crossing), `CultureFromKills` (Tristan: percent of the killed unit's base
   strength, in `ApplyPostCombatTraitEffects`). `CvUnit` checks these through short cached promotion lists
   (`CvPromotionXMLEntries::Get*Promotions`), so nothing new is saved per unit.
