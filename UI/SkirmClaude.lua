@@ -393,6 +393,9 @@ local ACTION_WORDS = {
 	{ "POLICIES", { "policy tree", "open the policy tree", "show the policy tree", "list policies", "list my policies",
 		"list our policies", "my policies", "our policies", "show policies", "show my policies", "which policies",
 		"what policies", "social policies", "open policies", "open the policies" } },
+	{ "SCREEN", { "unit list", "open the unit list", "show the unit list", "military overview", "demographics",
+		"open demographics", "show demographics", "victory progress", "open victory progress", "graphs", "show graphs",
+		"open the graphs", "show the graphs" } },
 	{ "DELETE", { "delete", "disband", "scrap", "dismiss", "get rid of" } },
 	{ "DEALS", { "deals", "list deals", "show deals", "what deals", "any deals", "pending deals", "incoming deals",
 		"trade offers", "any offers", "what offers", "our offer", "their offer" } },
@@ -4510,6 +4513,23 @@ function A.SELL( c )
 	Reply( "Sold the " .. sName .. " in " .. city:GetName() .. " for " .. iRefund .. " [ICON_GOLD] Gold.", {} );
 end
 
+-- Screens to look at (not in CLOSED_POPUPS, so they stay open until closed). They give no orders: the unit list's
+-- clicks only select and center units, Demographics and Victory Progress (with the graphs) only show.
+local VIEW_SCREENS = {
+	{ { "unit list", "military overview" }, "BUTTONPOPUP_MILITARY_OVERVIEW", "the unit list" },
+	{ { "demographics" }, "BUTTONPOPUP_DEMOGRAPHICS", "Demographics" },
+	{ { "victory progress", "graphs" }, "BUTTONPOPUP_VICTORY_INFO", "Victory Progress (the graphs are a tab there)" },
+};
+function A.SCREEN( c )
+	for _, e in ipairs( VIEW_SCREENS ) do
+		if HasAny( c.Text, e[ 1 ] ) and ButtonPopupTypes[ e[ 2 ] ] then
+			Events.SerialEventGameMessagePopup( { Type = ButtonPopupTypes[ e[ 2 ] ] } );
+			return Say( "Here's " .. e[ 3 ] .. ". Close it when you're done; orders still go through me." );
+		end
+	end
+	Fail( "I can open the unit list, Demographics, or Victory Progress and its graphs." );
+end
+
 -- Turn timer: the same controls as the button on the minimap (UI/MiniMapPanel.lua). CONTROL_SCORES toggles the
 -- pause (gift unit -7), CONTROL_UNIT_ICONS resets it (gift unit -1); CvGame::doControl does nothing on the first
 -- turn or when our turn isn't active, so those are checked here first, to say why.
@@ -4607,6 +4627,7 @@ function A.HELP()
 	AddLine( "  [ICON_BULLET]again (repeats your last order) / move the archers to Rome and fortify them" );
 	AddLine( "  [ICON_BULLET]status / my units / my cities / enemies / what can Rome build" );
 	AddLine( "  [ICON_BULLET]look at Paris / zoom out / tell my team we attack Paris / end turn" );
+	AddLine( "  [ICON_BULLET]unit list / demographics / victory progress / graphs" );
 	AddLine( "  [ICON_BULLET]list policies / open the religion screen / pause the timer / reset the timer" );
 	AddLine( "  [ICON_BULLET]sell the aqueduct in London / delete the warrior near Rome / disband all workers" );
 	AddLine( "  [ICON_BULLET]tell Paul we attack at dawn / deals / accept / decline / withdraw our offer" );
@@ -4820,7 +4841,7 @@ end
 
 ORD.ReadOnly = { ORDERS = true, ODDS = true, WHEN = true, DANGER = true, COMPARE = true, EXPLAIN = true };
 -- Actions a pending choice never takes over (CHO.Action): "open the religion screen" isn't picking a religion
-ORD.Direct = { DELETE = true, SELL = true, DEALS = true, DEAL_ACCEPT = true, DEAL_DECLINE = true, DEAL_WITHDRAW = true,
+ORD.Direct = { SCREEN = true, DELETE = true, SELL = true, DEALS = true, DEAL_ACCEPT = true, DEAL_DECLINE = true, DEAL_WITHDRAW = true,
 	PROPOSE = true, TIMER_PAUSE = true, TIMER_RESUME = true, TIMER_RESET = true, RELIGION_SCREEN = true, POLICIES = true };
 ORD.Manage = { "forget", "cancel", "delete", "stop", "pause", "resume" };
 
