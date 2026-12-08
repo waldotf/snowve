@@ -1697,6 +1697,21 @@ void CvPlayer::initFreeUnits(CvGameInitialItemsOverrides& /*kOverrides*/)
 			}
 		}
 	}
+
+	// King Arthur (CivilianReceivesMovement) starts on the Settler's tile. DoUnitReset, which gives a civilian there his
+	// moves, only runs at the end of a turn, so the first turn gets it here
+	int iStackLoop;
+	for(CvUnit* pLoopUnit = firstUnit(&iStackLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iStackLoop))
+	{
+		if(!pLoopUnit->IsCombatUnit() && !pLoopUnit->isEmbarked())
+		{
+			const int iStackMoves = pLoopUnit->GetCivilianStackMovement();
+			if(iStackMoves > pLoopUnit->getMoves())
+			{
+				pLoopUnit->setMoves(iStackMoves);
+			}
+		}
+	}
 }
 
 
