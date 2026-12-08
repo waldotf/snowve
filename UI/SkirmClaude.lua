@@ -104,6 +104,7 @@ end
 -- a self-check at load lists screens and game types the terminal relies on but can't find.
 --------------------------------------------------------------------------------------------------------------------
 local DBG = { On = false, Unlocked = false };
+local OPS = {};              -- spies, air missions and unit gifts (Spies, aircraft and gifts section)
 local DEAL = {};             -- messages to one player and deals with human players (Diplomacy section)
 DBG.GameCalls = {
 	SelectionListMove = true, SelectionListGameNetMessage = true, HandleAction = true, CityPushOrder = true,
@@ -399,6 +400,10 @@ local ACTION_WORDS = {
 	{ "SCREEN", { "unit list", "open the unit list", "show the unit list", "military overview", "demographics",
 		"open demographics", "show demographics", "victory progress", "open victory progress", "graphs", "show graphs",
 		"open the graphs", "show the graphs" } },
+	{ "SPY", { "spy", "spies", "diplomat", "diplomats" } },
+	{ "AIR", { "rebase", "air patrol", "air sweep", "airlift", "air lift", "paradrop", "para drop", "nuke",
+		"nuclear strike" } },
+	{ "GIFT_UNIT", { "gift", "donate" } },
 	{ "DELETE", { "delete", "disband", "scrap", "dismiss", "get rid of" } },
 	{ "DEALS", { "deals", "list deals", "show deals", "what deals", "any deals", "pending deals", "incoming deals",
 		"trade offers", "any offers", "what offers", "our offer", "their offer" } },
@@ -3563,7 +3568,12 @@ CHO.Abilities = {
 	{ "TRADE", { "UNIT_MERCHANT" }, { "trade mission" }, "conduct a trade mission" },
 	{ "GOLDEN_AGE", { "UNIT_ARTIST" }, { "golden age" }, "start a golden age" },
 	{ "CREATE_GREAT_WORK", { "UNIT_WRITER", "UNIT_ARTIST", "UNIT_MUSICIAN" }, { "great work", "write", "paint", "compose" }, "create a great work" },
+	{ "GIVE_POLICIES", { "UNIT_WRITER" }, { "political treatise", "treatise", "bulb for culture", "for culture" }, "write a political treatise" },
+	{ "ONE_SHOT_TOURISM", { "UNIT_MUSICIAN" }, { "concert tour", "tour", "tourism bomb", "for tourism" }, "go on a concert tour" },
 };
+-- "Bulb" by the great person named: Scientists discover, Writers write a treatise, Musicians tour, Artists start a
+-- Golden Age. Their own words (above) are checked first, so "write a treatise" isn't a great work.
+CHO.Bulbs = { { "writer", 10 }, { "musician", 11 }, { "artist", 8 }, { "scientist", 6 } };
 CHO.PersonBuilds = {
 	citadel = "UNIT_GREAT_GENERAL", manufactory = "UNIT_ENGINEER", academy = "UNIT_SCIENTIST",
 	["customs house"] = "UNIT_MERCHANT", ["holy site"] = "UNIT_PROPHET", landmark = "UNIT_ARTIST",
@@ -3610,13 +3620,17 @@ function CHO.AbilityCity( u, a, city, bSmart, bWonder )
 			if not city and bSmart and bOwn then iScore = iScore + 100 * target:GetPopulation(); end
 		elseif sMission == "TRADE" then
 			if not pOwner:IsMinorCiv() or ( not city and not Teams[ g_iTeam ]:IsHasMet( pOwner:GetTeam() ) ) then return; end
+		elseif sMission == "ONE_SHOT_TOURISM" then
+			-- Inside another major civ's borders, not at war; the most populous civ's city first when none is named
+			if bOwn or pOwner:IsMinorCiv() or IsAtWarWith( target:GetOwner() ) then return; end
+			if not city then iScore = iScore + 10 * target:GetPopulation(); end
 		elseif not bOwn then return;
 		elseif sMission == "HURRY" and ( bSmart or bWonder ) then
 			local iCost = CHO.Wonder( target );
 			if iCost == 0 then return; end
 			if bSmart then iScore = iScore + 1000 * iCost; end
 		end
-		if sMission == "SPREAD_RELIGION" or sMission == "TRADE" then
+		if sMission == "SPREAD_RELIGION" or sMission == "TRADE" or sMission == "ONE_SHOT_TOURISM" then
 			local pBest, iDist;
 			for _, candidate in ipairs( PlotsAround( plot, 1 ) ) do
 				local n = Dist( u, candidate );
@@ -3646,7 +3660,7 @@ function CHO.AbilityCity( u, a, city, bSmart, bWonder )
 end
 
 function CHO.AbilityPlot( u, a, city, bSmart, bWonder )
-	if a[ 1 ] == "DISCOVER" or a[ 1 ] == "GOLDEN_AGE" then
+	if a[ 1 ] == "DISCOVER" or a[ 1 ] == "GOLDEN_AGE" or a[ 1 ] == "GIVE_POLICIES" then
 		local _, iMission = CHO.MissionAction( a[ 1 ] );
 		if CHO.CanAbility( u, iMission, u:GetPlot() ) then return u:GetPlot(), 0; end
 	elseif a[ 1 ] == "CREATE_GREAT_WORK" then
@@ -3686,6 +3700,12 @@ function CHO.ExecuteAbility( c, u, a, plot, city, bGuess, sGuess )
 end
 
 function CHO.Ability( s )
+	for i = 10, 11 do if HasAny( s, CHO.Abilities[ i ][ 3 ] ) then return CHO.Abilities[ i ]; end end
+	if Has( s, "bulb" ) then
+		for _, b in ipairs( CHO.Bulbs ) do
+			if Has( s, b[ 1 ] ) or Has( s, b[ 1 ] .. "s" ) then return CHO.Abilities[ b[ 2 ] ]; end
+		end
+	end
 	for _, a in ipairs( CHO.Abilities ) do if HasAny( s, a[ 3 ] ) then return a; end end
 	if Has( s, "engineer" ) and HasAny( s, { "wonder", "rush" } ) then return CHO.Abilities[ 5 ]; end
 end
@@ -3724,8 +3744,8 @@ function A.ABILITY( c )
 	local sType = GameInfo.Units[ u:GetUnitType() ].Type;
 	local tSkills = {
 		UNIT_ENGINEER = { 5 }, UNIT_SCIENTIST = { 6 }, UNIT_MERCHANT = { 7 },
-		UNIT_PROPHET = { 1, 2, 3 }, UNIT_ARTIST = { 8, 9 }, UNIT_WRITER = { 9 },
-		UNIT_MUSICIAN = { 9 }, UNIT_MISSIONARY = { 3 }, UNIT_INQUISITOR = { 4 },
+		UNIT_PROPHET = { 1, 2, 3 }, UNIT_ARTIST = { 8, 9 }, UNIT_WRITER = { 9, 10 },
+		UNIT_MUSICIAN = { 9, 11 }, UNIT_MISSIONARY = { 3 }, UNIT_INQUISITOR = { 4 },
 	};
 	if not tSkills[ sType ] then return Say( UnitName( u ) .. " can follow the army. Say where to plant a citadel when you want one." ); end
 	local tNames = {};
@@ -3904,6 +3924,8 @@ function A.CITY_MANAGE( c )
 end
 
 function CHO.Action( s, sAction )
+	local sOps = OPS.Action( s );
+	if sOps then return sOps; end
 	CHO.Prune();
 	local bList = Has( s, "list" ) or sAction == "OPTIONS";
 	if bList and CHO.Kind( s, true ) then return "OPTIONS"; end
@@ -4123,6 +4145,8 @@ function DEAL.IsOffer( sRaw )
 	local s = Normalize( sRaw );
 	s = string.gsub( string.gsub( s, "^ claude ", " " ), "^ please ", " " );
 	if HasAny( s, { "trade route", "food route", "production route", "gold route", "international route", "caravan", "cargo ship" } ) then return false; end
+	-- Units can't be traded: "give my warrior to Paul" is a unit gift (A.GIFT_UNIT)
+	if #FindWords( s, W.UnitSorted ) > 0 then return false; end
 	for _, sVerb in ipairs( DEAL.Verbs ) do
 		if string.sub( s, 1, #sVerb + 2 ) == " " .. sVerb .. " " then return DEAL.Find( s ) ~= nil; end
 	end
@@ -4602,6 +4626,206 @@ function A.GREAT_PEOPLE()
 	if #tMil > 0 then AddLine( "  [ICON_BULLET]" .. table.concat( tMil, ", " ) ); end
 end
 
+--------------------------------------------------------------------------------------------------------------------
+-- Spies, aircraft and gifts
+--------------------------------------------------------------------------------------------------------------------
+-- Which of these a prompt is, when another verb came first ("move my spy to Rome", "send fighters to patrol",
+-- "give my warrior to Paul"). Nil if none.
+OPS.AirNamedWords = { "patrol", "intercept", "sweep" };
+function OPS.NamesAir( s )
+	for _, m in ipairs( FindWords( s, W.UnitSorted ) ) do
+		local class = GameInfo.UnitClasses[ m.Entry.Class ];
+		for row in GameInfo.Units{ Class = class and class.Type or "" } do
+			if row.Domain == "DOMAIN_AIR" then return true; end
+		end
+	end
+	return HasAny( s, { "aircraft", "air units", "planes", "fighters", "bombers" } );
+end
+function OPS.Action( s )
+	if HasAny( s, { "spy", "spies", "diplomat", "diplomats" } ) then return "SPY"; end
+	if HasAny( s, { "rebase", "air patrol", "air sweep", "airlift", "air lift", "paradrop", "para drop", "nuke", "nuclear strike" } )
+		or ( HasAny( s, OPS.AirNamedWords ) and OPS.NamesAir( s ) ) then return "AIR"; end
+	if HasAny( s, { "gift", "donate" } ) or ( Has( s, "give" ) and Has( s, "to" ) ) then
+		local d = Describe( s, {} );
+		if d.NumClasses > 0 or d.It then return "GIFT_UNIT"; end
+	end
+end
+
+-- Spies: list them, move one to a city (as a diplomat when asked, for another major civ's capital), or recall one.
+-- Network.SendMoveSpy, as the Espionage screen sends it; a city -1 recalls. Where a spy may go is
+-- Player:GetAvailableSpyRelocationCities (CvPlayerEspionage::CanMoveSpyTo).
+OPS.RecallWords = { "recall", "withdraw", "bring back", "pull out", "remove", "unassign", "extract", "call back" };
+function OPS.SpyCity( spy )
+	if spy.CityX == nil or spy.CityX < 0 then return nil; end
+	local plot = Map.GetPlot( spy.CityX, spy.CityY );
+	return plot and plot:GetPlotCity();
+end
+function OPS.SpyText( spy )
+	local city = OPS.SpyCity( spy );
+	local sState = Txt( spy.State or "" );
+	local s = Txt( spy.Rank or "" ) .. " " .. Txt( spy.Name ) .. ": " .. sState;
+	if city then s = s .. " in " .. city:GetName() .. ( spy.IsDiplomat and " (diplomat)" or "" ); end
+	if spy.TurnsLeft and spy.TurnsLeft > 0 and spy.State ~= "TXT_KEY_SPY_STATE_UNASSIGNED" then s = s .. ", " .. Plural( spy.TurnsLeft, "turn" ) .. " left"; end
+	return s;
+end
+function A.SPY( c )
+	local p = Players[ g_iPlayer ];
+	local tSpies = {};
+	for _, spy in ipairs( p.GetEspionageSpies and p:GetEspionageSpies() or {} ) do
+		if spy.State ~= "TXT_KEY_SPY_STATE_DEAD" then table.insert( tSpies, spy ); end
+	end
+	if #tSpies == 0 then return Fail( "we have no spies yet." ); end
+	local s = c.Text;
+	local d = Describe( s, c.Cities );
+	local city = d.Cities[ 1 ];
+	if d.Capital and not city then city = p:GetCapitalCity(); end
+	local bRecall = HasAny( s, OPS.RecallWords );
+	if not city and not bRecall then
+		Say( "Our spies:" );
+		for _, spy in ipairs( tSpies ) do AddLine( "  [ICON_BULLET]" .. OPS.SpyText( spy ) ); end
+		return;
+	end
+	-- The spy: named, else (recall) the one in the named city, else an unassigned one
+	local spyUse;
+	for _, spy in ipairs( tSpies ) do
+		if Has( s, string.lower( Txt( spy.Name ) ) ) then spyUse = spy; break; end
+	end
+	if not spyUse and bRecall and city then
+		for _, spy in ipairs( tSpies ) do if OPS.SpyCity( spy ) == city then spyUse = spy; break; end end
+		if not spyUse then return Fail( "we have no spy in " .. city:GetName() .. "." ); end
+	end
+	local bGuess = spyUse == nil;
+	if not spyUse then
+		for _, spy in ipairs( tSpies ) do
+			if bRecall == ( OPS.SpyCity( spy ) ~= nil ) then spyUse = spy; break; end
+		end
+	end
+	if not spyUse then
+		return Fail( bRecall and "no spy is in a city." or "every spy is busy. Name one, like \"move " .. Txt( tSpies[ 1 ].Name ) .. " to <city>\"." );
+	end
+	local sName = Txt( spyUse.Name );
+	if bRecall then
+		local cityFrom = OPS.SpyCity( spyUse );
+		if not cityFrom then return Fail( sName .. " isn't in a city." ); end
+		Network.SendMoveSpy( g_iPlayer, spyUse.AgentID, -1, -1, false );
+		return Reply( "Recalled " .. sName .. " from " .. cityFrom:GetName() .. ".", bGuess and { "I picked " .. sName } or {} );
+	end
+	local bOk = false;
+	for _, e in ipairs( p:GetAvailableSpyRelocationCities( spyUse.AgentID ) or {} ) do
+		if e.PlayerID == city:GetOwner() and e.CityID == city:GetID() then bOk = true; break; end
+	end
+	if not bOk then return Fail( sName .. " can't go to " .. city:GetName() .. " (already there, another spy is there, or we haven't seen it)." ); end
+	local pOwner = Players[ city:GetOwner() ];
+	local bDiplomat = HasAny( s, { "diplomat", "diplomats" } );
+	if bDiplomat and ( city:GetOwner() == g_iPlayer or pOwner:IsMinorCiv() or not city:IsCapital() ) then
+		return Fail( "a diplomat can only go to another major civilization's capital." );
+	end
+	Network.SendMoveSpy( g_iPlayer, spyUse.AgentID, city:GetOwner(), city:GetID(), bDiplomat );
+	local sRole = bDiplomat and "as a diplomat" or ( city:GetOwner() == g_iPlayer and "for counter-intelligence" or "as a spy" );
+	local tGuesses = bGuess and { "I picked " .. sName } or {};
+	if not bDiplomat and city:IsCapital() and city:GetOwner() ~= g_iPlayer and not pOwner:IsMinorCiv() then
+		table.insert( tGuesses, 'say "as a diplomat" to send a diplomat instead' );
+	end
+	Reply( "Sent " .. sName .. " to " .. city:GetName() .. " " .. sRole .. ".", tGuesses );
+end
+
+-- Air missions, through the same missions as the unit panel: rebase, air patrol (intercept), air sweep, airlift,
+-- paradrop, nuclear strike. Air strikes are attacks ("attack Rome with the bombers"). The unit's own plot is the
+-- mission's plot; the target tile goes in the data (CvUnitMission::CanStartMission). A target is never guessed.
+OPS.Air = {
+	{ "NUKE", { "nuke", "nuclear strike" }, "nuke" },
+	{ "PARADROP", { "paradrop", "para drop" }, "paradrop" },
+	{ "AIRLIFT", { "airlift", "air lift" }, "airlift" },
+	{ "REBASE", { "rebase" }, "rebase" },
+	{ "AIR_SWEEP", { "air sweep", "sweep" }, "air sweep" },
+	{ "AIRPATROL", { "air patrol", "patrol", "intercept" }, "air patrol" },
+};
+function A.AIR( c )
+	local m;
+	for _, e in ipairs( OPS.Air ) do if HasAny( c.Text, e[ 2 ] ) then m = e; break; end end
+	if not m then return Fail( "say rebase, air patrol, air sweep, airlift, paradrop or nuke." ); end
+	local _, iMission = CHO.MissionAction( m[ 1 ] );
+	if not iMission then return Fail( "that mission isn't available." ); end
+	local sBefore, sAfter = SplitAt( c.Text, { "to", "at", "on", "over", "into" } );
+	local pTarget;
+	if m[ 1 ] ~= "AIRPATROL" then
+		-- "nuke Rome": no preposition, so the place is anywhere in the prompt
+		pTarget = ResolvePlace( Describe( sAfter and ( " " .. sAfter ) or c.Text, c.Cities ), nil );
+		if not pTarget then return Fail( 'say where, like "' .. m[ 3 ] .. " ... to Rome\" or a tile like 12#30. I don't guess for this one." ); end
+	end
+	local d = Describe( sBefore, {} );
+	local function Can( u )
+		if pTarget then return u:CanStartMission( iMission, pTarget:GetX(), pTarget:GetY(), u:GetPlot(), 0 ); end
+		return u:CanStartMission( iMission, -1, -1, u:GetPlot(), 0 );
+	end
+	local tUnits = OwnUnits( d, Can );
+	if #tUnits == 0 then
+		return Fail( "no unit " .. ( d.Named and "like that " or "" ) .. "can " .. m[ 3 ] .. ( pTarget and " there" or "" ) .. " right now." );
+	end
+	if pTarget then table.sort( tUnits, function( a, b ) return Dist( a:GetPlot(), pTarget ) < Dist( b:GetPlot(), pTarget ); end ); end
+	-- One unit unless "all" is said (one nuke too)
+	local tDo = d.All and tUnits or { tUnits[ 1 ] };
+	local tNames = {};
+	for _, u in ipairs( tDo ) do
+		table.insert( tNames, UnitDesc( u ) );
+		SelectUnit( u );
+		if pTarget then PushMission( iMission, pTarget:GetX(), pTarget:GetY() ); else PushMission( iMission ); end
+	end
+	local sWhere = "";
+	if pTarget then
+		local city = pTarget:GetPlotCity();
+		sWhere = " to " .. ( city and city:GetName() or ( pTarget:GetX() .. "#" .. pTarget:GetY() ) );
+	end
+	Reply( ( m[ 1 ] == "AIRPATROL" and "On air patrol: " or ( string.upper( string.sub( m[ 3 ], 1, 1 ) ) .. string.sub( m[ 3 ], 2 ) .. sWhere .. ": " ) )
+		.. JoinList( tNames, 12 ) .. ".", d.Named and {} or { "I used the nearest unit that can" } );
+end
+
+-- Gift a unit: inside the receiver's borders, the unit panel's Gift (COMMAND_GIFT, to the tile's owner, CvUnit::gift);
+-- to a city-state from anywhere it may, the distance gift (Network.SendGiftUnit, CvPlayer::DoDistanceGift). The
+-- receiver: a civilization or player named, a city-state's name, the owner of a city named, else the owner of the
+-- tile the unit stands on. The unit must be named.
+function OPS.Receiver( s, tCities )
+	local iTo = DEAL.Find( s );
+	if iTo then return iTo; end
+	for i = GameDefines.MAX_MAJOR_CIVS, GameDefines.MAX_CIV_PLAYERS - 1 do
+		local p = Players[ i ];
+		if p and p:IsAlive() and Teams[ g_iTeam ]:IsHasMet( p:GetTeam() ) and Has( s, string.lower( p:GetName() ) ) then return i; end
+	end
+	local d = Describe( s, tCities );
+	if d.Cities[ 1 ] then return d.Cities[ 1 ]:GetOwner(); end
+end
+function A.GIFT_UNIT( c )
+	local sBefore, sAfter = SplitAt( c.Text, { "to" } );
+	local d = Describe( sBefore, {} );
+	if not d.Named then return Fail( 'say which unit to gift, like "gift the warrior to Geneva". I don\'t guess for this one.' ); end
+	local iTo = sAfter and OPS.Receiver( " " .. sAfter, c.Cities );
+	local tUnits = OwnUnits( d, function( u )
+		local iOwner = u:GetPlot():GetOwner();
+		local iRecv = iTo or iOwner;
+		if iRecv == nil or iRecv < 0 or iRecv == g_iPlayer then return false; end
+		if iOwner == iRecv and u:CanGift( false, false ) then return true; end
+		return Players[ iRecv ]:IsMinorCiv() and u:CanDistanceGift( iRecv );
+	end );
+	if #tUnits == 0 then
+		return Fail( "no unit like that can be gifted " .. ( iTo and ( "to " .. Players[ iTo ]:GetName() ) or "here" )
+			.. ". A unit must stand inside the receiver's borders (city-states also take some units from afar)." );
+	end
+	local tDo = d.All and tUnits or { tUnits[ 1 ] };
+	local tNames, sTo = {}, nil;
+	for _, u in ipairs( tDo ) do
+		local iRecv = iTo or u:GetPlot():GetOwner();
+		sTo = Players[ iRecv ]:GetName();
+		table.insert( tNames, UnitDesc( u ) );
+		if u:GetPlot():GetOwner() == iRecv and u:CanGift( false, false ) then
+			SelectUnit( u );
+			Game.SelectionListGameNetMessage( GameMessageTypes.GAMEMESSAGE_DO_COMMAND, CommandTypes.COMMAND_GIFT, -1, -1, 0, false );
+		else
+			Network.SendGiftUnit( iRecv, u:GetID() );
+		end
+	end
+	Reply( "Gifted " .. JoinList( tNames, 12 ) .. " to " .. sTo .. ".", iTo and {} or { "I gave it to the owner of the tile it stands on" } );
+end
+
 -- Turn timer: the same controls as the button on the minimap (UI/MiniMapPanel.lua). CONTROL_SCORES toggles the
 -- pause (gift unit -7), CONTROL_UNIT_ICONS resets it (gift unit -1); CvGame::doControl does nothing on the first
 -- turn or when our turn isn't active, so those are checked here first, to say why.
@@ -4700,6 +4924,9 @@ function A.HELP()
 	AddLine( "  [ICON_BULLET]status / my units / my cities / enemies / what can Rome build" );
 	AddLine( "  [ICON_BULLET]look at Paris / zoom out / tell my team we attack Paris / end turn" );
 	AddLine( "  [ICON_BULLET]unit list / demographics / victory progress / graphs / policy screen / great people progress" );
+	AddLine( "  [ICON_BULLET]spies / move a spy to Rome (as a diplomat) / recall the spy from Rome" );
+	AddLine( "  [ICON_BULLET]rebase the fighters to London / set the fighters to air patrol / airlift / paradrop / nuke Rome" );
+	AddLine( "  [ICON_BULLET]gift the warrior to Geneva / bulb the writer / concert tour with the musician" );
 	AddLine( "  [ICON_BULLET]list policies / open the religion screen / pause the timer / reset the timer" );
 	AddLine( "  [ICON_BULLET]sell the aqueduct in London / delete the warrior near Rome / disband all workers" );
 	AddLine( "  [ICON_BULLET]tell Paul we attack at dawn / deals / accept / decline / withdraw our offer" );
@@ -4913,7 +5140,7 @@ end
 
 ORD.ReadOnly = { ORDERS = true, ODDS = true, WHEN = true, DANGER = true, COMPARE = true, EXPLAIN = true };
 -- Actions a pending choice never takes over (CHO.Action): "open the religion screen" isn't picking a religion
-ORD.Direct = { SCREEN = true, POLICY_SCREEN = true, GREAT_PEOPLE = true, DELETE = true, SELL = true, DEALS = true, DEAL_ACCEPT = true, DEAL_DECLINE = true, DEAL_WITHDRAW = true,
+ORD.Direct = { SPY = true, AIR = true, GIFT_UNIT = true, SCREEN = true, POLICY_SCREEN = true, GREAT_PEOPLE = true, DELETE = true, SELL = true, DEALS = true, DEAL_ACCEPT = true, DEAL_DECLINE = true, DEAL_WITHDRAW = true,
 	PROPOSE = true, TIMER_PAUSE = true, TIMER_RESUME = true, TIMER_RESET = true, RELIGION_SCREEN = true, POLICIES = true };
 ORD.Manage = { "forget", "cancel", "delete", "stop", "pause", "resume" };
 
@@ -6388,8 +6615,12 @@ function DBG.SelfCheck( bVerbose )
 	for _, sCall in ipairs( { "SendFoundPantheon", "SendFoundReligion", "SendEnhanceReligion", "SendGreatPersonChoice",
 		"SendFaithGreatPersonChoice", "SendIdeologyChoice", "SendGoodyChoice", "SendDoTask", "SendLiberateMinor",
 		"SendSetCityAIFocus", "SendSetCityAvoidGrowth", "SendCityBuyPlot", "SendResearch", "SendUpdatePolicies",
-		"SendChat", "SendTurnUnready" } ) do
+		"SendChat", "SendTurnUnready", "SendMoveSpy", "SendGiftUnit" } ) do
 		Need( Network[ sCall ] ~= nil, "Network." .. sCall );
+	end
+	Need( CommandTypes ~= nil and CommandTypes.COMMAND_GIFT ~= nil, "CommandTypes.COMMAND_GIFT" );
+	for _, sMission in ipairs( { "REBASE", "AIRPATROL", "AIR_SWEEP", "AIRLIFT", "PARADROP", "NUKE", "GIVE_POLICIES", "ONE_SHOT_TOURISM" } ) do
+		Need( select( 2, CHO.MissionAction( sMission ) ) ~= nil, "MISSION_" .. sMission );
 	end
 	for _, sType in ipairs( { "UNIT_ANTHROPIC_DEATH_BOT", "PROMOTION_ANTHROPIC_DEATH_BOT", "BUILDING_ANTHROPIC_SLOP_MACHINE" } ) do
 		Need( GameInfoTypes[ sType ] ~= nil, sType );
