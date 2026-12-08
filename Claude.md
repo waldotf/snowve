@@ -922,6 +922,49 @@ is hidden. Lobby option
   the border by rating (the lowest of a tier that grew, or the highest of the one below). Propose the whole set of
   moves to the author (civ, old and new tier and rating, resulting tier sizes) and wait for their OK before editing.
   Then change every moved civ's `**Drafter tier**` line in `docs/Civilizations.md` in the same commit as the list.
+- **raffyG's results** are one input when proposing a tier or rating: `python3 scripts/game-stats.py civ
+  --sort edge` lists each civ's record from raffyG's game log beside its current tier and rating (see "Game
+  stats" below). Quote it in the proposal as "raffyG thinks ...", with its sample size.
+
+## Game stats: raffyG's game log (docs/game-stats/, scripts/game-stats.py)
+
+raffyG logs every game they play in a published Google Sheet ("religion": the "My games" tab), one row per
+game: date, their policy tree and civ, the result (W or WW a win, L a loss, S a scrap), xW (their team's expected
+win chance from raffyG's Elo model), side, turns, mod and map version, and both teams' six religion picks.
+`docs/game-stats/games.csv` is a copy of that tab without teammate and opponent names, times and the free-text
+notes; `notes.csv` holds the "Notes for civ" column of the Civ stats tab.
+
+**Answer "what wins" questions from it, and use it when suggesting changes**: the best setup, which pantheon,
+founder, follower, reformation or enhancer to play, how a tree or civ does, combos, and the fun facts (`fun`:
+streaks, upsets, nemeses). `python3 scripts/game-stats.py --help` lists the commands (`setup`, `pantheon` ...
+`enhancer`, `tree`, `civ`, `combo A B`, `faced`, `matchup`, `game N`, `fun`; "what is the win % of X" is
+`winrate X`, which takes a belief, tree or civ by its short or in-game name) and filters (`--recent N`,
+`--since-mod`, `--map`, `--tree`, `--civ`, `--mine`; `--sort winrate|edge`). Belief and policy balance suggestions
+should name the picks the log shows over- or under-performing; drafter tiers see "Civ drafter".
+
+- **Say whose it is: "raffyG thinks ...".** These are raffyG's games and results, not the mod's view or Claude's.
+  Open every answer or suggestion drawn from them with raffyG's name and give the numbers behind it: "raffyG
+  thinks Goddess of the Hunt is the best pantheon: 26-13 (66.7%, edge +14.9) over both teams' picks in raffyG's
+  400 games." The same goes in a balance or tier proposal ("raffyG's games have England 0-6") and for the civ notes
+  ("raffyG thinks: settle Norway on tundra hills"). The script words its output the same way.
+- **Read it right.** Win % is what was asked for and the default sort; give Edge beside it (Win % minus
+  the average xW: how much better a pick did than the teams that took it were expected to, the fairer measure).
+  Belief tables count both teams' picks, as the sheet's own stats tabs do. Fewer than about 10 decided games is
+  noise, and a civ has at most 14. Balance has changed across versions (7.x to 9.x), so show the last 100 games too
+  (`setup` prints each pick's; `--recent 100` for the rest) and say when they disagree. It is one team's games in
+  one group's meta, not a measure of raw strength.
+- **Refresh it before answering about current stats** when the sheet may have new games (the last row's date is
+  in the output's first line). The shell can't reach Google (cloud or the user's machine): open
+  `https://docs.google.com/spreadsheets/d/e/2PACX-1vTOBPqOL0PXAXtmUvuqsVW21FZZ4JX9nPGk-Wz_dRErknvnv8_F8_PplqHt2dm3OXw7XHZpBYuQ8ypq/pubhtml`
+  in the built-in browser and run `scripts/game-stats.js` there with `SINCE` set to the last game number in
+  games.csv. It leaves the new rows in `window.__snowveStats.games` and their SHA-256 in `.sha256`; append them to
+  games.csv (LF line endings, as it has) and check `tail -n <count> docs/game-stats/games.csv | sha256sum` against
+  it, since the rows are copied by hand through the conversation. 400 games were copied in four 100-row chunks,
+  each hash-checked. Commit as "Game stats: games N to M".
+- **New names.** The sheet uses short names (`Spanimals`, `ChurchProp`, `Barracks` = Blessed Armaments); `NAMES`
+  in the script maps them to the in-game names in `docs/Religion.md`, and `CIV_ALIASES` maps civ names that
+  differ from `UI/SnowveDraftCivs.lua`'s comments. Add a name there when the sheet gains one (until then it prints
+  raw, and a civ shows `?` for its tier).
 
 ## Lobby patch check (UI/SnowvePatchCheck.lua, CvDllDatabaseUtility.cpp)
 
