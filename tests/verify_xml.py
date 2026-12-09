@@ -907,6 +907,37 @@ def check_class_references(files, ctx):
     return issues
 
 
+def check_portrait_index(files, ctx):
+    """A row that names an IconAtlas must also give its PortraitIndex when the table's default is -1
+    (Buildings, Units ...): -1 means "no icon", and the game shows an empty frame. Rows ported from a
+    mod whose schema defaults it to 0 lose it when that 0 is left out (Canterbury Cathedral, Mark IV,
+    Type 59, Silicon Valley, King Arthur, 2026-12-09)."""
+    defaults = {}
+    for path in ctx.schemas:
+        for table_name, info in (ctx.schemas.get(path) or {}).items():
+            for col in info["columns"]:
+                if col.name == "PortraitIndex" and col.default is not None:
+                    defaults[table_name] = col.default.strip()
+    issues = []
+    for path in files:
+        root = ctx.roots.get(path)
+        if root is None:
+            continue
+        for elem in root.iter():
+            table = local_tag(elem)
+            if defaults.get(table) != "-1":
+                continue
+            for row in elem:
+                if local_tag(row) != "Row":
+                    continue
+                names = set(local_tag(f) for f in row if isinstance(f.tag, str))
+                if "IconAtlas" in names and "PortraitIndex" not in names:
+                    issues.append(Issue("FAIL", path, line_of(row),
+                                        "<%s> row (%s): <IconAtlas> without <PortraitIndex>; the default -1 "
+                                        "shows no icon" % (table, row_identity(row))))
+    return issues
+
+
 def downgrade_known(issues):
     """FAILs listed in KNOWN_ISSUES become WARNs marked as known."""
     out = []
@@ -936,6 +967,7 @@ CHECKS = [
     check_skin_files,
     check_civ_setup,
     check_class_references,
+    check_portrait_index,
 ]
 
 
