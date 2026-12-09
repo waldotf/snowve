@@ -148510,7 +148510,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_CIV_ANGLICAN_DAWN_TEXT"><Text>Your Majesty King Henry, the realm is yours, and now the church is too. Rome would not grant you what you asked, so you have made yourself Supreme Head of the Church of England. The abbeys and priories that once answered to a foreign Pope stand empty, and their stones, lands and treasure belong to the Crown. Your archbishop at Canterbury will give the people a Bible and a prayer book in their own tongue. Will you build a kingdom fit for the faith you have made?</Text></Replace>
   <!-- Camelot (Snowve) -->
   <Replace Tag="TXT_KEY_CIV_CAMELOT_DESC"><Text>Kingdom of Camelot</Text></Replace>
-  <Replace Tag="TXT_KEY_CIV_CAMELOT_SHORT_DESC"><Text>Camelot</Text></Replace>
+  <Replace Tag="TXT_KEY_CIV_CAMELOT_SHORT_DESC"><Text>zzCamelot</Text></Replace>
   <Replace Tag="TXT_KEY_CIV_CAMELOT_ADJECTIVE"><Text>Arthurian</Text></Replace>
   <Replace Tag="TXT_KEY_CIV_CAMELOT_DAWN_TEXT"><Text>Hail, Arthur Pendragon, rightful king of the Britons! When no lord could move it, you drew the sword from the stone, and at the lake the Lady gave you Excalibur. At Camelot you raised a table where no knight sits above another, and to it came Lancelot and Gawain, Percival and Bors, Tristan and Bedivere and all the rest, sworn to defend the weak and keep the peace of the realm. Raise your castles, King Arthur, and the knights will come to fill their seats. Can you hold your fellowship together where the old tales say it broke, and build a kingdom that will never fall?</Text></Replace>
   <!-- Nabataea (Snowve) -->

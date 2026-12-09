@@ -151,7 +151,7 @@ M.D = {
 	"Rohan",
 	"Gondor", "Mordor",
 	"Mughals", "Buganda",
-	"Camelot"
+	--"Camelot"
 }
 
 M.F = {
