@@ -1043,6 +1043,12 @@ public:
 	bool IsStackedGreatGeneral() const;
 	int GetGreatGeneralStackMovement() const;
 	int GetEmbarkedUnitStackMovement() const; // NQMP GJS - Danish Longship
+	// Knights of the Round Table promotions (CvPromotionXMLEntries::Get*Promotions)
+	int GetCivilianStackMovement() const;
+	bool IsIgnoreTerrainCostExceptRivers() const;
+	bool IsCivilianReceivesMovement() const;
+	bool IsNoRiverMovePenalty() const;
+	int GetPromotionCultureFromKills() const;
 	int GetReverseGreatGeneralModifier() const;
 	int GetNearbyImprovementModifier() const;
 

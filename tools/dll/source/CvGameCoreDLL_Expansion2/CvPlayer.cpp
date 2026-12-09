@@ -98,7 +98,8 @@
 // Version 32
 //	 * Replay graphs: Production of units killed and lost (m_iKilledUnitsProduction, m_iLostUnitsProduction).
 //------------------------------------------------------------------------------
-const int g_CurrentCvPlayerVersion = 32;
+// Version 33 stores the number of sequence units already granted.
+const int g_CurrentCvPlayerVersion = 33;
 
 #ifdef SKIRM_FIGHTING_ABILITY
 // Fighting Ability replay graph (CvPlayer::GetFightingAbility): a running score in points, 1 point = 1 Production of
@@ -227,6 +228,7 @@ CvPlayer::CvPlayer() :
 	, m_bBlockEndTurnUnend(false)
 #endif
 	, m_iUnitsDamageHealed(0)
+	, m_iSequenceUnitsGiven(0)
 	, m_iKilledUnitsProduction(0)
 	, m_iLostUnitsProduction(0)
 #ifdef SKIRM_FIGHTING_ABILITY
@@ -1071,6 +1073,7 @@ void CvPlayer::uninit()
 	m_bBlockEndTurnUnend = false;
 #endif
 	m_iUnitsDamageHealed = 0;
+	m_iSequenceUnitsGiven = 0;
 	m_iKilledUnitsProduction = 0;
 	m_iLostUnitsProduction = 0;
 #ifdef SKIRM_FIGHTING_ABILITY
@@ -1912,6 +1915,7 @@ void CvPlayer::initFreeUnits(CvGameInitialItemsOverrides& /*kOverrides*/)
 	// Defensive units
 	iFreeCount = gameStartEra.getStartingDefenseUnits();
 	iFreeCount += playerHandicap.getStartingDefenseUnits();
+	iFreeCount += GetPlayerTraits()->GetStartingDefenseUnitChange();
 
 #ifdef NQ_AI_HANDICAP_START // From Bing <3 thanks bruv - Higher level AIs don't start with tech's and units which the player doesn't get.
 	if(!GC.getGame().isOption("GAMEOPTION_AI_HANDICAP_START"))
@@ -2031,6 +2035,21 @@ void CvPlayer::initFreeUnits(CvGameInitialItemsOverrides& /*kOverrides*/)
 		}
 	}
 #endif
+
+	// King Arthur (CivilianReceivesMovement) starts on the Settler's tile. DoUnitReset, which gives a civilian there his
+	// moves, only runs at the end of a turn, so the first turn gets it here
+	int iStackLoop;
+	for(CvUnit* pLoopUnit = firstUnit(&iStackLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iStackLoop))
+	{
+		if(!pLoopUnit->IsCombatUnit() && !pLoopUnit->isEmbarked())
+		{
+			const int iStackMoves = pLoopUnit->GetCivilianStackMovement();
+			if(iStackMoves > pLoopUnit->getMoves())
+			{
+				pLoopUnit->setMoves(iStackMoves);
+			}
+		}
+	}
 }
 
 
@@ -5625,6 +5644,15 @@ void CvPlayer::DoUnitReset()
 			}
 			// NQMP GJS - fix Hakkapeliitta reducing Great General movement if they would normally have more END
 		}
+		// A civilian starting its turn on King Arthur's tile (CivilianReceivesMovement) gets his moves
+		if(!pLoopUnit->IsCombatUnit() && !pLoopUnit->isEmbarked())
+		{
+			const int iStackMoves = pLoopUnit->GetCivilianStackMovement();
+			if(iStackMoves > pLoopUnit->getMoves())
+			{
+				pLoopUnit->setMoves(iStackMoves);
+			}
+		}
 		// NQMP GJS - Danish Longship BEGIN
 		if (pLoopUnit->isEmbarked())
 		{
@@ -8838,6 +8866,13 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 	}
 #endif
 
+	// Building_InstancesPerEraTech (PRC's TVE): hidden until a tech of a listed era allows the first one
+	const int iEraTechInstances = GetBuildingInstancesFromEraTechs(eBuilding);
+	if(iEraTechInstances == 0)
+	{
+		return false;
+	}
+
 	///////////////////////////////////////////////////////////////////////////////////
 	// Everything above this is what is checked to see if Building shows up in the list of construction items
 	///////////////////////////////////////////////////////////////////////////////////
@@ -8926,6 +8961,15 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 		if(isBuildingClassMaxedOut(eBuildingClass, (getBuildingClassMaking(eBuildingClass) + ((bContinue) ? -1 : 0))))
 		{
 			GC.getGame().BuildCannotPerformActionHelpText(toolTipSink, "TXT_KEY_NO_ACTION_PLAYER_COUNT_MAX", "", "", kBuildingClass.getMaxPlayerInstances());
+			if(toolTipSink == NULL)
+				return false;
+		}
+
+		// Owned plus queued anywhere (less the order being continued) must stay under the era tech allowance,
+		// counted like MaxPlayerInstances just above, so two cities cannot both start the last one
+		if(iEraTechInstances > 0 && getBuildingClassCount(eBuildingClass) + getBuildingClassMaking(eBuildingClass) + ((bContinue) ? -1 : 0) >= iEraTechInstances)
+		{
+			GC.getGame().BuildCannotPerformActionHelpText(toolTipSink, "TXT_KEY_SNOWVE_NO_ACTION_ERA_TECH_COUNT_MAX", "", "", iEraTechInstances);
 			if(toolTipSink == NULL)
 				return false;
 		}
@@ -9463,6 +9507,16 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 	if(pkBuildingInfo->GetNumCityCostMod() > 0 && getNumCities() > 0)
 	{
 		iProductionNeeded += (pkBuildingInfo->GetNumCityCostMod() * getNumCities());
+	}
+
+	// Extra cost per finished building of a class (Canterbury Cathedral: +30 per Temple)
+	for(int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		const int iExtraCost = pkBuildingInfo->GetExtraCostPerBuildingClass(iI);
+		if(iExtraCost != 0)
+		{
+			iProductionNeeded += iExtraCost * getBuildingClassCount((BuildingClassTypes)iI);
+		}
 	}
 
 	if(isMinorCiv())
@@ -10808,6 +10862,16 @@ void CvPlayer::ChangeNumLostUnits(int iChange)
 }
 
 //	--------------------------------------------------------------------------------
+int CvPlayer::GetSequenceUnitsGiven() const
+{
+	return m_iSequenceUnitsGiven;
+}
+
+void CvPlayer::ChangeSequenceUnitsGiven(int iChange)
+{
+	m_iSequenceUnitsGiven += iChange;
+}
+
 // Replay graphs: Production of the units this player killed and lost, counted wherever NumKilledUnits and
 // NumLostUnits are, each unit at CvUnit::GetGraphProductionCost (its current type, so an upgraded unit counts at the
 // upgraded cost).
@@ -12706,7 +12770,19 @@ void CvPlayer::DoYieldBonusFromKill(YieldTypes eYield, UnitTypes eAttackingUnitT
 			iTraitValue = (iTraitValue * iCombatStrength) / 100;
 			iBeliefValue = (iBeliefValue * iCombatStrength) / 100;
 			iOtherValue = (iOtherValue * iCombatStrength) / 100;
-			int iTotalValue = iPolicyValue + iTraitValue + iBeliefValue + iOtherValue;
+
+			// Flat, whatever the killed unit's strength, when it died on our territory or next to it (Han)
+			int iNearBordersValue = GetPlayerTraits()->GetYieldFromKillsNearBorders(eYield);
+			if(iNearBordersValue != 0)
+			{
+				const CvPlot* pKillPlot = GC.getMap().plot(iX, iY);
+				if(pKillPlot == NULL || (pKillPlot->getOwner() != GetID() && !pKillPlot->isAdjacentPlayer(GetID())))
+				{
+					iNearBordersValue = 0;
+				}
+			}
+
+			int iTotalValue = iPolicyValue + iTraitValue + iBeliefValue + iOtherValue + iNearBordersValue;
 
 			if(iTotalValue > 0)
 			{
@@ -23362,6 +23438,40 @@ bool CvPlayer::isBuildingClassMaxedOut(BuildingClassTypes eIndex, int iExtra) co
 	return ((getBuildingClassCount(eIndex) + iExtra) >= (pkBuildingClassInfo->getMaxPlayerInstances() + pkBuildingClassInfo->getExtraPlayerInstances()));
 }
 
+//	--------------------------------------------------------------------------------
+/// How many of eBuilding this player may own: the sum, over every tech the team knows, of the building's
+/// Building_InstancesPerEraTech value for that tech's era (PRC's TVE: 1 per Renaissance tech, 3 per Industrial tech).
+/// -1 if the building has no such rows and is not limited this way.
+int CvPlayer::GetBuildingInstancesFromEraTechs(BuildingTypes eBuilding) const
+{
+	CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+	if(pkBuildingInfo == NULL || !pkBuildingInfo->IsLimitedByEraTechs())
+	{
+		return -1;
+	}
+
+	const CvTeamTechs* pTeamTechs = GET_TEAM(getTeam()).GetTeamTechs();
+	const int iNumEras = GC.getNumEraInfos();
+	int iInstances = 0;
+	for(int iTech = 0; iTech < GC.getNumTechInfos(); iTech++)
+	{
+		const TechTypes eTech = static_cast<TechTypes>(iTech);
+		CvTechEntry* pkTechInfo = GC.getTechInfo(eTech);
+		if(pkTechInfo == NULL || !pTeamTechs->HasTech(eTech))
+		{
+			continue;
+		}
+
+		const int iEra = pkTechInfo->GetEra();
+		if(iEra >= 0 && iEra < iNumEras)
+		{
+			iInstances += pkBuildingInfo->GetInstancesPerEraTech(iEra);
+		}
+	}
+
+	return iInstances;
+}
+
 
 //	--------------------------------------------------------------------------------
 void CvPlayer::changeBuildingClassCount(BuildingClassTypes eIndex, int iChange)
@@ -28561,6 +28671,14 @@ void CvPlayer::Read(FDataStream& kStream)
 		m_iKilledUnitsProduction = 0;
 		m_iLostUnitsProduction = 0;
 	}
+	if (uiVersion >= 33)
+	{
+		kStream >> m_iSequenceUnitsGiven;
+	}
+	else
+	{
+		m_iSequenceUnitsGiven = 0;
+	}
 	kStream >> m_aiExtraYieldThreshold;
 	kStream >> m_aiSpecialistExtraYield;
 	kStream >> m_aiProximityToPlayer;
@@ -29211,6 +29329,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 #endif
 	kStream << m_iKilledUnitsProduction;
 	kStream << m_iLostUnitsProduction;
+	kStream << m_iSequenceUnitsGiven;
 	kStream << m_aiExtraYieldThreshold;
 	kStream << m_aiSpecialistExtraYield;
 	kStream << m_aiProximityToPlayer;

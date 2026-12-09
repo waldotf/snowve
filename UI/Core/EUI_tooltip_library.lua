@@ -1595,6 +1595,14 @@ local function GetYieldTooltip( city, yieldID, baseYield, totalYield, yieldIconS
 	-- Base Yield from Specialists
 	tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_SPECIALISTS", city:GetBaseYieldRateFromSpecialists( yieldID ), yieldIconString )
 
+	-- Han: road connection yields, replaced by the railroad ones once Railroad is discovered
+	if yieldID ~= YieldTypes.YIELD_CULTURE and city.GetRoadConnectionTraitYield then
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_ROAD_CONNECTION", city:GetRoadConnectionTraitYield( yieldID ), yieldIconString )
+	end
+	if yieldID ~= YieldTypes.YIELD_CULTURE and city.GetRailroadConnectionTraitYield then
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_RAILROAD_CONNECTION", city:GetRailroadConnectionTraitYield( yieldID ), yieldIconString )
+	end
+
 	-- Base Yield from Misc
 	tips:insertLocalizedBulletIfNonZero( yieldID == YieldTypes.YIELD_SCIENCE and "TXT_KEY_YIELD_FROM_POP" or "TXT_KEY_YIELD_FROM_MISC", city:GetBaseYieldRateFromMisc( yieldID ), yieldIconString )
 
@@ -2084,6 +2092,9 @@ local function GetFaithTooltip( city )
 
 		-- Faith from Religion
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_FAITH_FROM_RELIGION", city:GetFaithPerTurnFromReligion() )
+
+		-- Percent from buildings (Sir Percival's garrison)
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_SNOWVE_FAITH_BUILDING_MODIFIER", city:GetYieldRateModifier( YieldTypes.YIELD_FAITH ) )
 
 		-- Puppet modifier
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_PRODMOD_PUPPET", city:IsPuppet() and GameDefines.PUPPET_FAITH_MODIFIER or 0 )

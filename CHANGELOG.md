@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Civilizations
+
+- Added six civilizations from Snowve: Nabataea (Aretas IV, S tier), Han (Liu Bang, S tier), Golden State (Jerry Brown, S tier), PRC (Deng Xiaoping, B tier), Anglican England (Henry VIII, B tier), Camelot (King Arthur). They play as in Snowve, except that the PRC's Lighthouse bonuses were removed. Camelot is not drafted for now and is listed as "zzCamelot" at the end of the civ list; it can still be picked freely.
+
 ## 8.5.3-B4.7.1
 
 ### Fixes

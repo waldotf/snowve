@@ -350,6 +350,8 @@ public:
 #endif
 	int GetLakePlotYieldChange(int i) const;
 	int* GetLakePlotYieldChangeArray() const;
+	int GetInstancesPerEraTech(int i) const;
+	bool IsLimitedByEraTechs() const;
 	int GetSeaResourceYieldChange(int i) const;
 	int* GetSeaResourceYieldChangeArray() const;
 	int GetSpecialistCount(int i) const;
@@ -365,6 +367,7 @@ public:
 	int GetBuildingClassProductionModifier(int i) const;
 #endif
 	int GetLockedBuildingClasses(int i) const;
+	int GetExtraCostPerBuildingClass(int i) const;
 	int GetPrereqAndTechs(int i) const;
 	int GetResourceQuantityRequirement(int i) const;
 	int GetResourceQuantity(int i) const;
@@ -657,6 +660,7 @@ private:
 	// Arrays
 
 	int* m_piLockedBuildingClasses;
+	int* m_piExtraCostPerBuildingClass;
 	int* m_piPrereqAndTechs;
 	int* m_piResourceQuantityRequirements;
 	int* m_piResourceQuantity;
@@ -675,6 +679,8 @@ private:
 	int* m_piFlatDesertPlotYieldChange;
 #endif
 	int* m_piLakePlotYieldChange;
+	int* m_piInstancesPerEraTech;
+	bool m_bLimitedByEraTechs;
 	int* m_piSeaResourceYieldChange;
 	int* m_piYieldChange;
 	int* m_piYieldChangePerPop;

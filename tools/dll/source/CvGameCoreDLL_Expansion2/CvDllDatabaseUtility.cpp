@@ -14,6 +14,7 @@
 //  PURPOSE: Group of functions to load in the xml files for Civilization 5
 //
 #include "CvGameCoreDLLPCH.h"
+#include "CvPromotionClasses.h"
 #include <algorithm>
 #include <cwctype>
 #include "CvDLLDatabaseUtility.h"
@@ -1027,6 +1028,7 @@ bool CvDllDatabaseUtility::PrefetchGameData()
 	PrefetchCollection(GC.getSpecialUnitInfo(), "SpecialUnits");
 	PrefetchCollection(GC.getUnitClassInfo(), "UnitClasses");
 	PrefetchCollection(GC.getPromotionInfo(), "UnitPromotions");
+	GC.GetGamePromotions()->CacheUnitEffectPromotions();
 	PrefetchCollection(GC.getUnitInfo(), "Units");
 
 	//Civilizations - must be after buildings and units

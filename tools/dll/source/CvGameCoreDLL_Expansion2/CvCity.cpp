@@ -1169,6 +1169,8 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_bOccupied = false;
 	m_bPuppet = false;
 	m_bIgnoreCityForHappiness = false;
+	m_iNumRoadConnectedCities = 0;
+	m_iNumRailroadConnectedCities = 0;
 	m_bEverCapital = false;
 	m_bIndustrialRouteToCapital = false;
 	m_bFeatureSurrounded = false;
@@ -2043,6 +2045,8 @@ void CvCity::doTurn()
 	VALIDATE_OBJECT
 	CvPlot* pLoopPlot;
 	int iI;
+	UpdateRoadConnectedCities();
+	UpdateGarrisonPromotionBuildings();
 
 	if(getDamage() > 0)
 	{
@@ -10001,6 +10005,114 @@ CvUnit* CvCity::GetGarrisonedUnit() const
 }
 
 //	--------------------------------------------------------------------------------
+/// Knights of the Round Table: the city has the hidden building (UnitPromotions.GarrisonBuilding) of each promotion of
+/// its garrison (GetGarrisonedUnit, the owner's best defender on the city tile), as a free building, and none of the
+/// others. Called when a unit enters or leaves the city tile (CvUnit::setXY, kill included), when a unit in the city
+/// gains or loses such a promotion (an upgrade copies them onto the new unit), and from doTurn.
+void CvCity::UpdateGarrisonPromotionBuildings()
+{
+	VALIDATE_OBJECT
+	const std::vector<PromotionTypes>& aePromotions = GC.GetGamePromotions()->GetGarrisonBuildingPromotions();
+	if(aePromotions.empty())
+	{
+		return;
+	}
+
+	CvUnit* pGarrison = GetGarrisonedUnit();
+	if(pGarrison != NULL && (pGarrison->getOwner() != getOwner() || pGarrison->isDelayedDeath()))
+	{
+		pGarrison = NULL;
+	}
+
+	for(size_t i = 0; i < aePromotions.size(); ++i)
+	{
+		CvPromotionEntry* pkPromotion = GC.getPromotionInfo(aePromotions[i]);
+		const BuildingTypes eBuilding = (pkPromotion != NULL) ? pkPromotion->GetGarrisonBuilding() : NO_BUILDING;
+		if(eBuilding == NO_BUILDING)
+		{
+			continue;
+		}
+
+		const int iWanted = (pGarrison != NULL && pGarrison->isHasPromotion(aePromotions[i])) ? 1 : 0;
+		if(m_pCityBuildings->GetNumFreeBuilding(eBuilding) != iWanted)
+		{
+			m_pCityBuildings->SetNumFreeBuilding(eBuilding, iWanted);
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Knights of the Round Table: the first time a city its owner founded completes a building of the class one of the
+/// owner's traits names (Traits.SequenceUnitBuildingClass), the owner gets the next unit of that trait's
+/// Trait_SequenceUnits there, with the city's experience and free promotions. Once per city (the trait's
+/// SequenceUnitMarkBuilding, kept on capture, marks it, so selling and rebuilding gives nothing) and once per unit for
+/// the game (CvPlayer::GetSequenceUnitsGiven): a unit that dies is not replaced, and after the last one nothing comes.
+void CvCity::DoTraitSequenceUnit(BuildingTypes eBuilding)
+{
+	VALIDATE_OBJECT
+	CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+	if(pkBuildingInfo == NULL || getOriginalOwner() != getOwner())
+	{
+		return;
+	}
+
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwner());
+	const std::vector<UnitClassTypes>* paeUnits = NULL;
+	BuildingTypes eMarkBuilding = NO_BUILDING;
+	if(!kPlayer.GetPlayerTraits()->GetSequenceUnits((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType(), paeUnits, eMarkBuilding) || paeUnits == NULL)
+	{
+		return;
+	}
+
+	if(eMarkBuilding != NO_BUILDING)
+	{
+		if(m_pCityBuildings->GetNumBuilding(eMarkBuilding) > 0)
+		{
+			return;
+		}
+		m_pCityBuildings->SetNumRealBuilding(eMarkBuilding, 1);
+	}
+
+	const int iGiven = kPlayer.GetSequenceUnitsGiven();
+	if(iGiven < 0 || iGiven >= (int)paeUnits->size())
+	{
+		return;
+	}
+	kPlayer.ChangeSequenceUnitsGiven(1);
+
+	const UnitTypes eUnit = (UnitTypes)kPlayer.getCivilizationInfo().getCivilizationUnits((*paeUnits)[iGiven]);
+	if(eUnit == NO_UNIT)
+	{
+		return;
+	}
+
+	CvUnit* pUnit = kPlayer.initUnit(eUnit, getX(), getY());
+	if(pUnit == NULL)
+	{
+		return;
+	}
+
+	addProductionExperience(pUnit);
+
+	if(!pUnit->jumpToNearestValidPlot())
+	{
+		pUnit->kill(false);
+		return;
+	}
+
+	CvNotifications* pNotifications = kPlayer.GetNotifications();
+	if(pNotifications)
+	{
+		Localization::String strText = Localization::Lookup("TXT_KEY_NOTIFICATION_SEQUENCE_UNIT");
+		strText << pUnit->getUnitInfo().GetDescription();
+		strText << getNameKey();
+		Localization::String strSummary = Localization::Lookup("TXT_KEY_NOTIFICATION_SUMMARY_SEQUENCE_UNIT");
+		strSummary << pUnit->getUnitInfo().GetDescription();
+		pNotifications->Add(NOTIFICATION_GENERIC, strText.toUTF8(), strSummary.toUTF8(), getX(), getY(), -1);
+	}
+}
+
+//	--------------------------------------------------------------------------------
 CvPlot* CvCity::getRallyPlot() const
 {
 	VALIDATE_OBJECT
@@ -10802,6 +10914,7 @@ int CvCity::GetJONSCulturePerTurnFromTraits() const
 #ifdef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES
 	iValue += GetTraitYieldChangeFromGoldSpent(YIELD_CULTURE);
 #endif
+	iValue += GetRoadConnectionTraitYield(YIELD_CULTURE) + GetRailroadConnectionTraitYield(YIELD_CULTURE);
 	return iValue;
 }
 
@@ -10834,6 +10947,202 @@ int CvCity::GetJONSCulturePerTurnFromLeagues() const
 }
 
 //	--------------------------------------------------------------------------------
+int CvCity::GetRoadConnectionTraitYield(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	int iNumCities = m_iNumRoadConnectedCities;
+	if(iNumCities <= 0 || IsRailroadConnectionTraitEra())
+	{
+		return 0;
+	}
+
+	const int iMaxCities = GC.getROAD_CONNECTED_CITY_YIELD_MAX_CITIES();
+	if(iMaxCities > 0 && iNumCities > iMaxCities)
+	{
+		iNumCities = iMaxCities;
+	}
+
+	return iNumCities * GET_PLAYER(getOwner()).GetPlayerTraits()->GetRoadConnectedCityYieldChange(eIndex);
+}
+
+int CvCity::GetRailroadConnectionTraitYield(YieldTypes eIndex) const
+{
+	VALIDATE_OBJECT
+	int iNumCities = m_iNumRailroadConnectedCities;
+	if(iNumCities <= 0 || !IsRailroadConnectionTraitEra())
+	{
+		return 0;
+	}
+
+	const int iMaxCities = GC.getROAD_CONNECTED_CITY_YIELD_MAX_CITIES();
+	if(iMaxCities > 0 && iNumCities > iMaxCities)
+	{
+		iNumCities = iMaxCities;
+	}
+
+	return iNumCities * GET_PLAYER(getOwner()).GetPlayerTraits()->GetRailroadConnectedCityYieldChange(eIndex);
+}
+
+bool CvCity::IsRailroadConnectionTraitEra() const
+{
+	VALIDATE_OBJECT
+	return GET_TEAM(getTeam()).GetBestPossibleRoute() >= ROUTE_RAILROAD;
+}
+
+int CvCity::GetNumRoadConnectedCities() const
+{
+	VALIDATE_OBJECT
+	return m_iNumRoadConnectedCities;
+}
+
+int CvCity::GetNumRailroadConnectedCities() const
+{
+	VALIDATE_OBJECT
+	return m_iNumRailroadConnectedCities;
+}
+
+void CvCity::UpdateRoadConnectedCities()
+{
+	VALIDATE_OBJECT
+	const CvPlayerTraits* pTraits = GET_PLAYER(getOwner()).GetPlayerTraits();
+	m_iNumRoadConnectedCities = (pTraits->IsAnyRoadConnectedCityYieldChange() && !IsRailroadConnectionTraitEra()) ? CountRouteConnectedCities(false) : 0;
+	m_iNumRailroadConnectedCities = pTraits->IsAnyRailroadConnectedCityYieldChange() ? CountRouteConnectedCities(true) : 0;
+}
+
+int CvCity::CountRouteConnectedCities(bool bRailroadOnly) const
+{
+	VALIDATE_OBJECT
+	int iNumConnected = 0;
+
+	{
+		CvMap& kMap = GC.getMap();
+		const int iNumPlots = kMap.numPlots();
+		const int iStartIndex = plot()->GetPlotIndex();
+
+		// Road distance from this city to every tile of the network it reaches
+		std::vector<int> aiDistance(iNumPlots, -1);
+		std::vector<int> aiQueue;
+		std::vector<int> aiCitiesReached;
+		aiDistance[iStartIndex] = 0;
+		aiQueue.push_back(iStartIndex);
+
+		for(size_t uHead = 0; uHead < aiQueue.size(); uHead++)
+		{
+			const int iIndex = aiQueue[uHead];
+			const CvPlot* pPlot = kMap.plotByIndexUnchecked(iIndex);
+
+			for(int iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; iDirectionLoop++)
+			{
+				const CvPlot* pAdjacentPlot = plotDirection(pPlot->getX(), pPlot->getY(), (DirectionTypes)iDirectionLoop);
+				if(pAdjacentPlot == NULL)
+				{
+					continue;
+				}
+
+				const int iAdjacentIndex = pAdjacentPlot->GetPlotIndex();
+				if(aiDistance[iAdjacentIndex] >= 0)
+				{
+					continue;
+				}
+
+				const bool bCity = pAdjacentPlot->isCity();
+				if(!bCity && (pAdjacentPlot->getRouteType() == NO_ROUTE || pAdjacentPlot->IsRoutePillaged() ||
+				              (bRailroadOnly && pAdjacentPlot->getRouteType() != ROUTE_RAILROAD)))
+				{
+					continue;
+				}
+
+				aiDistance[iAdjacentIndex] = aiDistance[iIndex] + 1;
+				aiQueue.push_back(iAdjacentIndex);
+				if(bCity)
+				{
+					aiCitiesReached.push_back(iAdjacentIndex);
+				}
+			}
+		}
+
+		// For each city reached, walk back over every tile that lies on some shortest path to it (a neighbour one
+		// step closer to this city) and look for a third city on or next to those tiles
+		std::vector<int> aiSeenFor(iNumPlots, -1);
+		std::vector<int> aiStack;
+		for(size_t uCity = 0; uCity < aiCitiesReached.size(); uCity++)
+		{
+			const int iTargetIndex = aiCitiesReached[uCity];
+			bool bTouchesOtherCity = false;
+
+			aiStack.clear();
+			aiStack.push_back(iTargetIndex);
+			aiSeenFor[iTargetIndex] = iTargetIndex;
+
+			while(!aiStack.empty() && !bTouchesOtherCity)
+			{
+				const int iIndex = aiStack.back();
+				aiStack.pop_back();
+				const CvPlot* pPlot = kMap.plotByIndexUnchecked(iIndex);
+
+				if(iIndex != iTargetIndex)
+				{
+					if(pPlot->isCity())
+					{
+						bTouchesOtherCity = true;
+						break;
+					}
+
+					for(int iRingLoop = 0; iRingLoop < NUM_DIRECTION_TYPES; iRingLoop++)
+					{
+						const CvPlot* pRingPlot = plotDirection(pPlot->getX(), pPlot->getY(), (DirectionTypes)iRingLoop);
+						if(pRingPlot == NULL || !pRingPlot->isCity())
+						{
+							continue;
+						}
+
+						const int iCityIndex = pRingPlot->GetPlotIndex();
+						if(iCityIndex != iStartIndex && iCityIndex != iTargetIndex)
+						{
+							bTouchesOtherCity = true;
+							break;
+						}
+					}
+					if(bTouchesOtherCity)
+					{
+						break;
+					}
+				}
+
+				const int iPreviousDistance = aiDistance[iIndex] - 1;
+				if(iPreviousDistance <= 0)
+				{
+					// Next step back is this city itself
+					continue;
+				}
+
+				for(int iDirectionLoop = 0; iDirectionLoop < NUM_DIRECTION_TYPES; iDirectionLoop++)
+				{
+					const CvPlot* pAdjacentPlot = plotDirection(pPlot->getX(), pPlot->getY(), (DirectionTypes)iDirectionLoop);
+					if(pAdjacentPlot == NULL)
+					{
+						continue;
+					}
+
+					const int iAdjacentIndex = pAdjacentPlot->GetPlotIndex();
+					if(aiDistance[iAdjacentIndex] == iPreviousDistance && aiSeenFor[iAdjacentIndex] != iTargetIndex)
+					{
+						aiSeenFor[iAdjacentIndex] = iTargetIndex;
+						aiStack.push_back(iAdjacentIndex);
+					}
+				}
+			}
+
+			if(!bTouchesOtherCity)
+			{
+				iNumConnected++;
+			}
+		}
+	}
+
+	return iNumConnected;
+}
+
 int CvCity::GetFaithPerTurn() const
 {
 	VALIDATE_OBJECT
@@ -10855,6 +11164,14 @@ int CvCity::GetFaithPerTurn() const
 #ifdef SKIRM_BELIEF_FAITH_PER_INCOMING_TRADE_ROUTE
 	iFaith += GET_PLAYER(m_eOwner).GetTrade()->GetTradeValuesAtCityTimes100(this, YIELD_FAITH) / 100;
 #endif
+
+	// Garrison buildings can grant a city faith multiplier.
+	const int iFaithModifier = getYieldRateModifier(YIELD_FAITH);
+	if(iFaithModifier != 0)
+	{
+		iFaith *= std::max(0, 100 + iFaithModifier);
+		iFaith /= 100;
+	}
 
 	// Puppet?
 	int iModifier = 0;
@@ -13663,6 +13980,7 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 
 	int iValue = 0;
 	iValue += GetBaseYieldRateFromTerrain(eIndex);
+	iValue += GetRoadConnectionTraitYield(eIndex) + GetRailroadConnectionTraitYield(eIndex);
 	iValue += GetBaseYieldRateFromBuildings(eIndex);
 	iValue += GetBaseYieldRateFromSpecialists(eIndex);
 	iValue += GetBaseYieldRateFromMisc(eIndex);
@@ -17093,6 +17411,7 @@ bool CvCity::CreateBuilding(BuildingTypes eBuildingType)
 	}
 
 	m_pCityBuildings->SetNumRealBuilding(eBuildingType, m_pCityBuildings->GetNumRealBuilding(eBuildingType) + 1);
+	DoTraitSequenceUnit(eBuildingType);
 	NativeCivs::Gym(this, eBuildingType);
 
 	//Achievements
@@ -19269,6 +19588,17 @@ void CvCity::read(FDataStream& kStream)
 	}
 #endif
 
+	if (uiVersion >= 12)
+	{
+		kStream >> m_iNumRoadConnectedCities;
+		kStream >> m_iNumRailroadConnectedCities;
+	}
+	else
+	{
+		m_iNumRoadConnectedCities = 0;
+		m_iNumRailroadConnectedCities = 0;
+	}
+
 	kStream >> m_yieldChanges;
 
 	CvCityManager::OnCityCreated(this);
@@ -19280,17 +19610,7 @@ void CvCity::write(FDataStream& kStream) const
 	VALIDATE_OBJECT
 
 	// Current version number
-#if defined(SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES)
-	uint uiVersion = 11;
-#elif defined(SKIRM_BOLIVIA_UA)
-	uint uiVersion = 10;
-#elif defined(SKIRM_CITY_AUTO_TRAIN_PROMOTIONS)
-	uint uiVersion = 9;
-#elif defined(SKIRM_TRADITION)
-	uint uiVersion = 7;
-#else
-	uint uiVersion = 6;
-#endif
+	uint uiVersion = 12;
 	kStream << uiVersion;
 
 	kStream << m_iID;
@@ -19538,6 +19858,8 @@ void CvCity::write(FDataStream& kStream) const
 #ifdef SKIRM_TRAIT_GOLD_SPENT_YIELD_CHANGES
 	kStream << m_iGoldSpentInCity;
 #endif
+	kStream << m_iNumRoadConnectedCities;
+	kStream << m_iNumRailroadConnectedCities;
 	kStream << m_yieldChanges;
 }
 

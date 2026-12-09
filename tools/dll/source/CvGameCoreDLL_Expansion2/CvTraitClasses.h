@@ -191,6 +191,14 @@ public:
 	int GetLuxuryHappinessRetention() const;
 	int GetExtraHappinessPerLuxury() const; // NQMP GJS - New Netherlands UA
 	int GetExtraSpies() const;
+	int GetGreatWriterCultureModifier() const;
+	int GetStartingDefenseUnitChange() const;
+	int GetRoadConnectedCityYieldChange(int i) const;
+	int GetRailroadConnectedCityYieldChange(int i) const;
+	int GetYieldFromKillsNearBorders(int i) const;
+	BuildingClassTypes GetSequenceUnitBuildingClass() const;
+	BuildingTypes GetSequenceUnitMarkBuilding() const;
+	const std::vector<UnitClassTypes>& GetSequenceUnits() const;
 	int GetHappinessPerReligion() const; // NQMP GJS - New Ottoman UA
 #ifdef SKIRM_OTTOMAN_UA
 	float GetTrainedUnitXPPerFaithPerTurn() const;
@@ -568,6 +576,8 @@ protected:
 	int m_iLuxuryHappinessRetention;
 	int m_iExtraHappinessPerLuxury; // NQMP GJS - New Netherlands UA
 	int m_iExtraSpies;
+	int m_iGreatWriterCultureModifier;
+	int m_iStartingDefenseUnitChange;
 	int m_iHappinessPerReligion; // NQMP GJS - New Ottoman UA
 #ifdef SKIRM_OTTOMAN_UA
 	float m_fTrainedUnitXPPerFaithPerTurn;
@@ -701,6 +711,12 @@ protected:
 #ifdef SKIRM_TRAIT_BUILDING_CONSTRUCTION_ALLOWED
 	bool* m_pbBuildingConstructionAllowed;
 #endif
+	int* m_paiRoadConnectedCityYieldChange;
+	int* m_paiRailroadConnectedCityYieldChange;
+	int* m_paiYieldFromKillsNearBorders;
+	BuildingClassTypes m_eSequenceUnitBuildingClass;
+	BuildingTypes m_eSequenceUnitMarkBuilding;
+	std::vector<UnitClassTypes> m_aeSequenceUnits;
 	int* m_paiYieldChangeStrategicResources;
 	int* m_paiYieldChangeLuxuryResources; // NQMP GJS - New Netherlands UA
 	int* m_paiYieldChangeNaturalWonder;
@@ -1168,6 +1184,15 @@ public:
 	};
 #endif
 	// NQMP GJS - New Ottoman UA end
+	int GetGreatWriterCultureModifier() const { return m_iGreatWriterCultureModifier; }
+	int GetStartingDefenseUnitChange() const { return m_iStartingDefenseUnitChange; }
+	int GetRoadConnectedCityYieldChange(YieldTypes eYield) const { return m_iRoadConnectedCityYieldChange[eYield]; }
+	int GetRailroadConnectedCityYieldChange(YieldTypes eYield) const { return m_iRailroadConnectedCityYieldChange[eYield]; }
+	int GetYieldFromKillsNearBorders(YieldTypes eYield) const { return m_iYieldFromKillsNearBorders[eYield]; }
+	bool IsAnyRoadConnectedCityYieldChange() const;
+	bool IsAnyRailroadConnectedCityYieldChange() const;
+	bool GetSequenceUnits(BuildingClassTypes eBuildingClass, const std::vector<UnitClassTypes>*& paeUnits, BuildingTypes& eMarkBuilding) const;
+
 	int GetUnresearchedTechBonusFromKills() const
 	{
 		return m_iUnresearchedTechBonusFromKills;
@@ -1947,6 +1972,8 @@ private:
 	int m_iLuxuryHappinessRetention;
 	int m_iExtraHappinessPerLuxury; // NQMP GJS - New Netherlands UA
 	int m_iExtraSpies;
+	int m_iGreatWriterCultureModifier;
+	int m_iStartingDefenseUnitChange;
 	int m_iHappinessPerReligion; //NQMP GJS - New Ottoman UA
 #ifdef SKIRM_OTTOMAN_UA
 	float m_fTrainedUnitXPPerFaithPerTurn;
@@ -2070,6 +2097,9 @@ private:
 
 	int m_iExtraYieldThreshold[NUM_YIELD_TYPES];
 	int m_iFreeCityYield[NUM_YIELD_TYPES];
+	int m_iRoadConnectedCityYieldChange[NUM_YIELD_TYPES];
+	int m_iRailroadConnectedCityYieldChange[NUM_YIELD_TYPES];
+	int m_iYieldFromKillsNearBorders[NUM_YIELD_TYPES];
 	int m_iYieldChangeStrategicResources[NUM_YIELD_TYPES];
 	int m_iYieldChangeLuxuryResources[NUM_YIELD_TYPES]; // NQMP GJS - New Netherlands UA
 	int m_iYieldChangeNaturalWonder[NUM_YIELD_TYPES];

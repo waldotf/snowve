@@ -49,12 +49,13 @@ void CvUnitMovement::GetCostsForMove(const CvUnit* pUnit, const CvPlot* pFromPlo
 	bool bFasterAlongRiver = pTraits->IsFasterAlongRiver();
 	bool bFasterInHills = pTraits->IsFasterInHills();
 	bool bIgnoreTerrainCost = pUnit->ignoreTerrainCost();
+	const bool bIgnoreTerrainCostExceptRivers = pUnit->IsIgnoreTerrainCostExceptRivers();
 	//int iBaseMoves = pUnit->baseMoves(isWater()?DOMAIN_SEA:NO_DOMAIN);
 	TeamTypes eUnitTeam = pUnit->getTeam();
 	CvTeam& kUnitTeam = GET_TEAM(eUnitTeam);
 	int iMoveDenominator = GC.getMOVE_DENOMINATOR();
 	bool bRiverCrossing = pFromPlot->isRiverCrossing(directionXY(pFromPlot, pToPlot)) &&
-		!NativeCivs::RiverGuardianKeepsMovement(pUnit);
+		!NativeCivs::RiverGuardianKeepsMovement(pUnit) && !pUnit->IsNoRiverMovePenalty();
 	FeatureTypes eFeature = pToPlot->getFeatureType();
 	CvFeatureInfo* pFeatureInfo = (eFeature > NO_FEATURE) ? GC.getFeatureInfo(eFeature) : 0;
 	TerrainTypes eTerrain = pToPlot->getTerrainType();
@@ -64,11 +65,11 @@ void CvUnitMovement::GetCostsForMove(const CvUnit* pUnit, const CvPlot* pFromPlo
 	
 
 #ifdef NQ_FIX_FASTER_ALONG_RIVER
-	if	(bIgnoreTerrainCost || 
+	if	(bIgnoreTerrainCost || bIgnoreTerrainCostExceptRivers ||
 		(bFasterAlongRiver && pToPlot->isRiver() && pFromPlot->isRiver()) && !pUnit->IsCombatUnit() || 
 		(bFasterInHills && pToPlot->isHills() && !pUnit->IsCombatUnit()))
 #else
-	if(bIgnoreTerrainCost || (bFasterAlongRiver && pToPlot->isRiver()) || (bFasterInHills && pToPlot->isHills() && !pUnit->IsCombatUnit()))
+	if(bIgnoreTerrainCost || bIgnoreTerrainCostExceptRivers || (bFasterAlongRiver && pToPlot->isRiver()) || (bFasterInHills && pToPlot->isHills() && !pUnit->IsCombatUnit()))
 #endif
 	{
 		iRegularCost = 1;
@@ -91,11 +92,15 @@ void CvUnitMovement::GetCostsForMove(const CvUnit* pUnit, const CvPlot* pFromPlo
 		
 	}
 
+	// Mark IV ignores terrain costs, but rivers still end its movement.
+	const bool bMarkIVRiverCrossing = bIgnoreTerrainCostExceptRivers && bRiverCrossing &&
+		!(bIgnoreTerrainCost || (bFasterAlongRiver && !pUnit->IsCombatUnit()));
+
 	// Is a unit's movement consumed for entering rough terrain?
 #ifdef NQ_FIX_MOVES_THAT_CONSUME_ALL_MOVEMENT
-	if ((pToPlot->isRoughGround() && pUnit->IsRoughTerrainEndsTurn()) || (!(bIgnoreTerrainCost || bFasterAlongRiver) && bRiverCrossing))
+	if (bMarkIVRiverCrossing || (pToPlot->isRoughGround() && pUnit->IsRoughTerrainEndsTurn()) || (!(bIgnoreTerrainCost || bFasterAlongRiver) && bRiverCrossing))
 #else
-	if(pToPlot->isRoughGround() && pUnit->IsRoughTerrainEndsTurn())
+	if(bMarkIVRiverCrossing || (pToPlot->isRoughGround() && pUnit->IsRoughTerrainEndsTurn()))
 #endif
 	{
 		iRegularCost = INT_MAX;

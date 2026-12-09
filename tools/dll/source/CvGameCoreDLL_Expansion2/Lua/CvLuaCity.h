@@ -414,6 +414,8 @@ protected:
 	static int lGetTraitYieldChangeFromForeignTradeRoutes(lua_State* L);
 #endif
 	static int lGetBaseYieldRateFromReligion(lua_State* L);
+	static int lGetRoadConnectionTraitYield(lua_State* L);
+	static int lGetRailroadConnectionTraitYield(lua_State* L);
 	static int lChangeBaseYieldRateFromReligion(lua_State* L);
 
 #ifdef SKIRM_TRADITION
@@ -500,6 +502,7 @@ protected:
 	//Lekmod_SetNumRealBuildingClass
 	static int lSetNumRealBuildingClass(lua_State* L);
 	static int lGetNumFreeBuilding(lua_State* L);
+	static int lSetNumFreeBuilding(lua_State* L);
 	static int lIsBuildingSellable(lua_State* L);
 	static int lGetSellBuildingRefund(lua_State* L);
 	static int lGetTotalBaseBuildingMaintenance(lua_State* L);

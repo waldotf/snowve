@@ -840,7 +840,9 @@ def check_civ_setup(files, ctx):
             continue
         name = civ.get("Type")
         problems = []
-        if not any(r.get("UnitClassType") == "UNITCLASS_SETTLER" for r in free_units[name]):
+        # a settling start unit may come from its own class (Golden State starts with a Pioneer)
+        if not any(r.get("UnitClassType") == "UNITCLASS_SETTLER" or r.get("UnitAIType") == "UNITAI_SETTLE"
+                   for r in free_units[name]):
             problems.append("no Civilization_FreeUnits Settler row (the player starts without units)")
         if not any(r.get("BuildingClassType") == "BUILDINGCLASS_PALACE" for r in free_buildings[name]):
             problems.append("no Civilization_FreeBuildingClasses Palace row")
@@ -875,6 +877,67 @@ def check_civ_setup(files, ctx):
     return issues
 
 
+def check_class_references(files, ctx):
+    """Every building class and unit class a gameplay row names must be defined in BuildingClasses /
+    UnitClasses. A building whose BuildingClass is missing has no class info in the DLL, and the AI's
+    flavor setup dereferences it while the players are created: the game crashes while loading
+    (Golden State's Silicon Valley bonus buildings with Snowve's BUILDINGCLASS_AKKAD, 2026-12-09)."""
+    rows = collect_override_rows(ctx)
+    if not rows.get("BuildingClasses") or not rows.get("UnitClasses"):
+        return []
+    targets = set(os.path.normpath(f) for f in files)
+    classes = {
+        "BuildingClass": set(v.get("Type") for _, _, v in rows["BuildingClasses"]),
+        "UnitClass": set(v.get("Type") for _, _, v in rows["UnitClasses"]),
+    }
+    checks = [("Buildings", "BuildingClass", "BuildingClass"), ("Units", "Class", "UnitClass")]
+    for table in rows:
+        if table.startswith(("Trait_", "Building_", "Civilization_", "Unit_", "Policy_", "Belief_")):
+            checks.append((table, "BuildingClassType", "BuildingClass"))
+            checks.append((table, "UnitClassType", "UnitClass"))
+    issues = []
+    for table, column, kind in checks:
+        for path, row, values in rows.get(table, ()):
+            if os.path.normpath(path) not in targets:
+                continue
+            value = values.get(column)
+            if value and value != "NULL" and value not in classes[kind]:
+                issues.append(Issue("FAIL", path, line_of(row), "<%s> row (%s): <%s>%s</%s> is not a defined %s"
+                                    % (table, row_identity(row), column, value, column, kind)))
+    return issues
+
+
+def check_portrait_index(files, ctx):
+    """A row that names an IconAtlas must also give its PortraitIndex when the table's default is -1
+    (Buildings, Units ...): -1 means "no icon", and the game shows an empty frame. Rows ported from a
+    mod whose schema defaults it to 0 lose it when that 0 is left out (Canterbury Cathedral, Mark IV,
+    Type 59, Silicon Valley, King Arthur, 2026-12-09)."""
+    defaults = {}
+    for path in ctx.schemas:
+        for table_name, info in (ctx.schemas.get(path) or {}).items():
+            for col in info["columns"]:
+                if col.name == "PortraitIndex" and col.default is not None:
+                    defaults[table_name] = col.default.strip()
+    issues = []
+    for path in files:
+        root = ctx.roots.get(path)
+        if root is None:
+            continue
+        for elem in root.iter():
+            table = local_tag(elem)
+            if defaults.get(table) != "-1":
+                continue
+            for row in elem:
+                if local_tag(row) != "Row":
+                    continue
+                names = set(local_tag(f) for f in row if isinstance(f.tag, str))
+                if "IconAtlas" in names and "PortraitIndex" not in names:
+                    issues.append(Issue("FAIL", path, line_of(row),
+                                        "<%s> row (%s): <IconAtlas> without <PortraitIndex>; the default -1 "
+                                        "shows no icon" % (table, row_identity(row))))
+    return issues
+
+
 def downgrade_known(issues):
     """FAILs listed in KNOWN_ISSUES become WARNs marked as known."""
     out = []
@@ -903,6 +966,8 @@ CHECKS = [
     check_duplicate_ids,
     check_skin_files,
     check_civ_setup,
+    check_class_references,
+    check_portrait_index,
 ]
 
 

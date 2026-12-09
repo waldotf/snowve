@@ -157,6 +157,11 @@ CvPromotionEntry::CvPromotionEntry():
 	m_bHillsDoubleMove(false),
 	m_bIgnoreTerrainCost(false),
 	m_bRoughTerrainEndsTurn(false),
+	m_bIgnoreTerrainCostExceptRivers(false),
+	m_bCivilianReceivesMovement(false),
+	m_bNoRiverMovePenalty(false),
+	m_iCultureFromKills(0),
+	m_eGarrisonBuilding(NO_BUILDING),
 	m_bHoveringUnit(false),
 	m_bFlatMovementCost(false),
 	m_bCanMoveImpassable(false),
@@ -277,6 +282,12 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 	m_bHillsDoubleMove = kResults.GetBool("HillsDoubleMove");
 	m_bIgnoreTerrainCost = kResults.GetBool("IgnoreTerrainCost");
 	m_bRoughTerrainEndsTurn = kResults.GetBool("RoughTerrainEndsTurn");
+	m_bIgnoreTerrainCostExceptRivers = kResults.GetBool("IgnoreTerrainCostExceptRivers");
+	m_bCivilianReceivesMovement = kResults.GetBool("CivilianReceivesMovement");
+	m_bNoRiverMovePenalty = kResults.GetBool("NoRiverMovePenalty");
+	m_iCultureFromKills = kResults.GetInt("CultureFromKills");
+	const char* szGarrisonBuilding = kResults.GetText("GarrisonBuilding");
+	m_eGarrisonBuilding = (BuildingTypes)GC.getInfoTypeForString(szGarrisonBuilding, true);
 	m_bHoveringUnit = kResults.GetBool("HoveringUnit");
 	m_bFlatMovementCost = kResults.GetBool("FlatMovementCost");
 	m_bCanMoveImpassable = kResults.GetBool("CanMoveImpassable");
@@ -1509,6 +1520,38 @@ bool CvPromotionEntry::IsRoughTerrainEndsTurn() const
 	return m_bRoughTerrainEndsTurn;
 }
 
+/// Accessor: Every tile costs 1 move, like IgnoreTerrainCost, but crossing a river still ends the move (Mark IV)
+bool CvPromotionEntry::IsIgnoreTerrainCostExceptRivers() const
+{
+	return m_bIgnoreTerrainCostExceptRivers;
+}
+
+/// Accessor: a civilian of the same player that starts its turn on this unit's tile gets this unit's maximum
+/// moves for that turn (King Arthur; CvPlayer::DoUnitReset)
+bool CvPromotionEntry::IsCivilianReceivesMovement() const
+{
+	return m_bCivilianReceivesMovement;
+}
+
+/// Accessor: crossing a river costs no more than entering the tile would (Sir Bors; CvUnitMovement)
+bool CvPromotionEntry::IsNoRiverMovePenalty() const
+{
+	return m_bNoRiverMovePenalty;
+}
+
+/// Accessor: Culture for each unit this one kills, as a percent of the killed unit's base strength (Sir Tristan)
+int CvPromotionEntry::GetCultureFromKills() const
+{
+	return m_iCultureFromKills;
+}
+
+/// Accessor: a hidden building the city has while a unit with this promotion is its garrison
+/// (the Knights of the Round Table; CvCity::UpdateGarrisonPromotionBuildings)
+BuildingTypes CvPromotionEntry::GetGarrisonBuilding() const
+{
+	return m_eGarrisonBuilding;
+}
+
 /// Accessor: Unit may pass over coast and Mountains
 bool CvPromotionEntry::IsHoveringUnit() const
 {
@@ -2195,6 +2238,70 @@ void CvPromotionXMLEntries::DeleteArray()
 	}
 
 	m_paPromotionEntries.clear();
+}
+
+/// Promotions with CivilianReceivesMovement, NoRiverMovePenalty, CultureFromKills or GarrisonBuilding, worked out
+/// once after the database has loaded
+void CvPromotionXMLEntries::CacheUnitEffectPromotions()
+{
+	m_aCivilianReceivesMovementPromotions.clear();
+	m_aNoRiverMovePenaltyPromotions.clear();
+	m_aCultureFromKillsPromotions.clear();
+	m_aGarrisonBuildingPromotions.clear();
+	m_aIgnoreTerrainCostExceptRiversPromotions.clear();
+	for (int iI = 0; iI < (int)m_paPromotionEntries.size(); iI++)
+	{
+		const CvPromotionEntry* pkEntry = m_paPromotionEntries[iI];
+		if (pkEntry == NULL)
+		{
+			continue;
+		}
+		if (pkEntry->IsIgnoreTerrainCostExceptRivers())
+		{
+			m_aIgnoreTerrainCostExceptRiversPromotions.push_back((PromotionTypes)iI);
+		}
+		if (pkEntry->IsCivilianReceivesMovement())
+		{
+			m_aCivilianReceivesMovementPromotions.push_back((PromotionTypes)iI);
+		}
+		if (pkEntry->IsNoRiverMovePenalty())
+		{
+			m_aNoRiverMovePenaltyPromotions.push_back((PromotionTypes)iI);
+		}
+		if (pkEntry->GetCultureFromKills() != 0)
+		{
+			m_aCultureFromKillsPromotions.push_back((PromotionTypes)iI);
+		}
+		if (pkEntry->GetGarrisonBuilding() != NO_BUILDING)
+		{
+			m_aGarrisonBuildingPromotions.push_back((PromotionTypes)iI);
+		}
+	}
+}
+
+const std::vector<PromotionTypes>& CvPromotionXMLEntries::GetIgnoreTerrainCostExceptRiversPromotions()
+{
+	return m_aIgnoreTerrainCostExceptRiversPromotions;
+}
+
+const std::vector<PromotionTypes>& CvPromotionXMLEntries::GetCivilianReceivesMovementPromotions()
+{
+	return m_aCivilianReceivesMovementPromotions;
+}
+
+const std::vector<PromotionTypes>& CvPromotionXMLEntries::GetNoRiverMovePenaltyPromotions()
+{
+	return m_aNoRiverMovePenaltyPromotions;
+}
+
+const std::vector<PromotionTypes>& CvPromotionXMLEntries::GetCultureFromKillsPromotions()
+{
+	return m_aCultureFromKillsPromotions;
+}
+
+const std::vector<PromotionTypes>& CvPromotionXMLEntries::GetGarrisonBuildingPromotions()
+{
+	return m_aGarrisonBuildingPromotions;
 }
 
 //=====================================

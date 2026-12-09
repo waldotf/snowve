@@ -309,6 +309,8 @@ public:
 	int GetNumLostUnits() const;
 	void ChangeNumLostUnits(int iChange);
 	// Production of the units counted by NumKilledUnits / NumLostUnits (CvUnit::GetGraphProductionCost)
+	int GetSequenceUnitsGiven() const;
+	void ChangeSequenceUnitsGiven(int iChange);
 	int GetKilledUnitsProduction() const;
 	void ChangeKilledUnitsProduction(int iChange);
 	int GetLostUnitsProduction() const;
@@ -1534,6 +1536,7 @@ public:
 
 	int getBuildingClassCount(BuildingClassTypes eIndex) const;
 	bool isBuildingClassMaxedOut(BuildingClassTypes eIndex, int iExtra = 0) const;
+	int GetBuildingInstancesFromEraTechs(BuildingTypes eBuilding) const;
 	void changeBuildingClassCount(BuildingClassTypes eIndex, int iChange);
 	int getBuildingClassMaking(BuildingClassTypes eIndex) const;
 	void changeBuildingClassMaking(BuildingClassTypes eIndex, int iChange);
@@ -2100,6 +2103,7 @@ protected:
 	bool m_bBlockEndTurnUnend;
 #endif
 	int m_iUnitsDamageHealed;
+	int m_iSequenceUnitsGiven;
 	int m_iKilledUnitsProduction;
 	int m_iLostUnitsProduction;
 #ifdef SKIRM_FIGHTING_ABILITY

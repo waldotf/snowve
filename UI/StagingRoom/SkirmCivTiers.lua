@@ -27,7 +27,10 @@ M.S = {
 	"Minecraft",
 	"Bingus Empire",
 	"Soviet Union",
-	"Papal States"
+	"Papal States",
+	"Nabataea",
+	"Han",
+	"Golden State"
 }
 
 M.A = {
@@ -92,7 +95,9 @@ M.B = {
     "Iroquois",
     "Normandy",
     "Zimbabwe",
-	"Aztecs"
+	"Aztecs",
+	"PRC",
+	"Anglican England"
 }
 
 M.C = {
@@ -145,7 +150,8 @@ M.D = {
 	"The Empire",
 	"Rohan",
 	"Gondor", "Mordor",
-	"Mughals", "Buganda"
+	"Mughals", "Buganda",
+	--"Camelot"
 }
 
 M.F = {
@@ -172,6 +178,12 @@ M.F = {
 M.CivTypes = {
 	["Afghanistan"] = "CIVILIZATION_JFD_AFGHANISTAN_DURRANI",
 	["Akkad"] = "CIVILIZATION_AKKAD",
+	["Anglican England"] = "CIVILIZATION_ANGLICAN",
+	["Camelot"] = "CIVILIZATION_CAMELOT",
+	["Golden State"] = "CIVILIZATION_CALI",
+	["Han"] = "CIVILIZATION_HAN",
+	["Nabataea"] = "CIVILIZATION_MC_NABATEA",
+	["PRC"] = "CIVILIZATION_PRC",
 	["Aksum"] = "CIVILIZATION_AKSUM",
 	["America"] = "CIVILIZATION_AMERICA",
 	["Arabia"] = "CIVILIZATION_ARABIA",
