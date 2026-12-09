@@ -8,7 +8,7 @@ Every civilization you can play in the Skirmish Mod: its leader, unique ability,
 
 **Unit stats** show the unique unit's values, with the unit it replaces in brackets where they differ. Costs are before game speed.
 
-**157 civilizations** (S: 24, A: 34, B: 26, C: 31, D: 24, F: 18).
+**162 civilizations** (S: 27, A: 34, B: 28, C: 31, D: 24, F: 18).
 
 ## Table of Contents
 
@@ -16,159 +16,164 @@ Every civilization you can play in the Skirmish Mod: its leader, unique ability,
 2. [Akkad](#akkad) (C)
 3. [Aksum](#aksum) (D)
 4. [America](#america) (A)
-5. [Arabia](#arabia) (B)
-6. [Argentina](#argentina) (A)
-7. [Armenia](#armenia) (D)
-8. [Assassin's Creed](#assassins-creed) (B)
-9. [Assyria](#assyria) (F)
-10. [Atlantis](#atlantis) (S)
-11. [Australia](#australia) (D)
-12. [Austria](#austria) (F)
-13. [Ayyubids](#ayyubids) (A)
-14. [Aztecs](#aztecs) (B)
-15. [Babylon](#babylon) (C)
-16. [Bavaria](#bavaria) (D)
-17. [Belgium](#belgium) (C)
-18. [Bengal](#bengal) (A)
-19. [Bingus Empire](#bingus-empire) (S)
-20. [Blackfoot](#blackfoot) (F)
-21. [Boers](#boers) (F)
-22. [Bohemia](#bohemia) (C)
-23. [Bolivia](#bolivia) (B)
-24. [Brazil](#brazil) (C)
-25. [Brunei](#brunei) (A)
-26. [Buganda](#buganda) (D)
-27. [Bulgaria](#bulgaria) (C)
-28. [Burma](#burma) (S)
-29. [Byzantium](#byzantium) (S)
-30. [California](#california) (B)
-31. [Call of Duty](#call-of-duty) (A)
-32. [Canada](#canada) (F)
-33. [Canada 2](#canada-2) (A)
-34. [Carthage](#carthage) (B)
-35. [Celts](#celts) (B)
-36. [China](#china) (S)
-37. [Christian Empire](#christian-empire) (A)
-38. [Colombia](#colombia) (A)
-39. [Commonwealth](#commonwealth) (S)
-40. [Cuba](#cuba) (A)
-41. [Denmark](#denmark) (A)
-42. [Egypt](#egypt) (F)
-43. [England](#england) (S)
-44. [Ethiopia](#ethiopia) (D)
-45. [Finland](#finland) (F)
-46. [France](#france) (B)
-47. [Franks](#franks) (C)
-48. [Gauls](#gauls) (S)
-49. [Georgia](#georgia) (A)
-50. [Germany](#germany) (C)
-51. [Golden Horde](#golden-horde) (C)
-52. [Gondor](#gondor) (D)
-53. [Goths](#goths) (S)
-54. [Greece](#greece) (A)
-55. [Greenland](#greenland) (D)
-56. [Hawai'i](#hawaii) (S)
-57. [Hittites](#hittites) (D)
-58. [Hormuz](#hormuz) (F)
-59. [Hungary](#hungary) (B)
-60. [Huns](#huns) (S)
-61. [Iceland](#iceland) (F)
-62. [Inca](#inca) (D)
-63. [India](#india) (F)
-64. [Indonesia](#indonesia) (F)
-65. [Ireland](#ireland) (C)
-66. [Iroquois](#iroquois) (B)
-67. [Isengard](#isengard) (F)
-68. [Israel](#israel) (F)
-69. [Italy](#italy) (D)
-70. [Japan](#japan) (D)
-71. [Jerusalem](#jerusalem) (C)
-72. [Khmer](#khmer) (C)
-73. [Kongo](#kongo) (B)
-74. [Korea](#korea) (A)
-75. [Las Vegas](#las-vegas) (C)
-76. [Latvia](#latvia) (A)
-77. [Lithuania](#lithuania) (A)
-78. [Livonian Order](#livonian-order) (S)
-79. [Los Angeles](#los-angeles) (A)
-80. [Macedonia](#macedonia) (S)
-81. [Madagascar](#madagascar) (A)
-82. [Mali](#mali) (C)
-83. [Manchuria](#manchuria) (C)
-84. [Maori](#maori) (A)
-85. [Maurya](#maurya) (S)
-86. [Maya](#maya) (C)
-87. [Mexico](#mexico) (C)
-88. [Minecraft](#minecraft) (S)
-89. [Missouri](#missouri) (A)
-90. [Moldova](#moldova) (C)
-91. [Mongolia](#mongolia) (C)
-92. [Moors](#moors) (C)
-93. [Mordor](#mordor) (D)
-94. [Morocco](#morocco) (C)
-95. [Mughals](#mughals) (D)
-96. [Mysore](#mysore) (F)
-97. [Nebraska](#nebraska) (A)
-98. [Netherlands](#netherlands) (B)
-99. [Nigeria](#nigeria) (S)
-100. [Normandy](#normandy) (B)
-101. [North Korea](#north-korea) (D)
-102. [Norway](#norway) (B)
-103. [Nubia](#nubia) (S)
-104. [Oregon](#oregon) (B)
-105. [Ottomans](#ottomans) (B)
-106. [Palmyra](#palmyra) (D)
-107. [Papal States](#papal-states) (S)
-108. [Paraguay](#paraguay) (B)
-109. [Persia](#persia) (B)
-110. [Philippines](#philippines) (A)
-111. [Pokemon](#pokemon) (A)
-112. [Poland](#poland) (C)
-113. [Polynesia](#polynesia) (A)
-114. [Portugal](#portugal) (A)
-115. [Prussia](#prussia) (C)
-116. [Qin](#qin) (B)
-117. [Quebec](#quebec) (B)
-118. [R'lyeh](#rlyeh) (C)
-119. [Rashidun](#rashidun) (A)
-120. [Romania](#romania) (C)
-121. [Rome](#rome) (S)
-122. [Russia](#russia) (S)
-123. [Scotland](#scotland) (F)
-124. [Shoshone](#shoshone) (D)
-125. [Siam](#siam) (B)
-126. [Sim City](#sim-city) (A)
-127. [Sioux](#sioux) (A)
-128. [Skyrim](#skyrim) (D)
-129. [Songhai](#songhai) (B)
-130. [Soviet Union](#soviet-union) (S)
-131. [Spain](#spain) (C)
-132. [Sparta](#sparta) (S)
-133. [State Of Israel](#state-of-israel) (A)
-134. [Sumeria](#sumeria) (D)
-135. [Sweden](#sweden) (F)
-136. [Switzerland](#switzerland) (C)
-137. [Teutonic Order](#teutonic-order) (S)
-138. [Texas](#texas) (A)
-139. [The Empire](#the-empire) (D)
-140. [The Ogre Kingdoms](#the-ogre-kingdoms) (F)
-141. [Tibet](#tibet) (D)
-142. [Tikal](#tikal) (A)
-143. [Timurids](#timurids) (B)
-144. [Tokugawa Shogunate](#tokugawa-shogunate) (C)
-145. [Triumvirate](#triumvirate) (B)
-146. [Turkey](#turkey) (F)
-147. [Ukraine](#ukraine) (C)
-148. [Umayyads](#umayyads) (C)
-149. [United Kingdom](#united-kingdom) (D)
-150. [Uruguay](#uruguay) (S)
-151. [Vandals](#vandals) (D)
-152. [Venice](#venice) (C)
-153. [Wales](#wales) (A)
-154. [Wallachia](#wallachia) (B)
-155. [Washington](#washington) (D)
-156. [Zimbabwe](#zimbabwe) (B)
-157. [Zulus](#zulus) (A)
+5. [Anglican England](#anglican-england) (B)
+6. [Arabia](#arabia) (B)
+7. [Argentina](#argentina) (A)
+8. [Armenia](#armenia) (D)
+9. [Assassin's Creed](#assassins-creed) (B)
+10. [Assyria](#assyria) (F)
+11. [Atlantis](#atlantis) (S)
+12. [Australia](#australia) (D)
+13. [Austria](#austria) (F)
+14. [Ayyubids](#ayyubids) (A)
+15. [Aztecs](#aztecs) (B)
+16. [Babylon](#babylon) (C)
+17. [Bavaria](#bavaria) (D)
+18. [Belgium](#belgium) (C)
+19. [Bengal](#bengal) (A)
+20. [Bingus Empire](#bingus-empire) (S)
+21. [Blackfoot](#blackfoot) (F)
+22. [Boers](#boers) (F)
+23. [Bohemia](#bohemia) (C)
+24. [Bolivia](#bolivia) (B)
+25. [Brazil](#brazil) (C)
+26. [Brunei](#brunei) (A)
+27. [Buganda](#buganda) (D)
+28. [Bulgaria](#bulgaria) (C)
+29. [Burma](#burma) (S)
+30. [Byzantium](#byzantium) (S)
+31. [California](#california) (B)
+32. [Call of Duty](#call-of-duty) (A)
+33. [Canada](#canada) (F)
+34. [Canada 2](#canada-2) (A)
+35. [Carthage](#carthage) (B)
+36. [Celts](#celts) (B)
+37. [China](#china) (S)
+38. [Christian Empire](#christian-empire) (A)
+39. [Colombia](#colombia) (A)
+40. [Commonwealth](#commonwealth) (S)
+41. [Cuba](#cuba) (A)
+42. [Denmark](#denmark) (A)
+43. [Egypt](#egypt) (F)
+44. [England](#england) (S)
+45. [Ethiopia](#ethiopia) (D)
+46. [Finland](#finland) (F)
+47. [France](#france) (B)
+48. [Franks](#franks) (C)
+49. [Gauls](#gauls) (S)
+50. [Georgia](#georgia) (A)
+51. [Germany](#germany) (C)
+52. [Golden Horde](#golden-horde) (C)
+53. [Golden State](#golden-state) (S)
+54. [Gondor](#gondor) (D)
+55. [Goths](#goths) (S)
+56. [Greece](#greece) (A)
+57. [Greenland](#greenland) (D)
+58. [Han](#han) (S)
+59. [Hawai'i](#hawaii) (S)
+60. [Hittites](#hittites) (D)
+61. [Hormuz](#hormuz) (F)
+62. [Hungary](#hungary) (B)
+63. [Huns](#huns) (S)
+64. [Iceland](#iceland) (F)
+65. [Inca](#inca) (D)
+66. [India](#india) (F)
+67. [Indonesia](#indonesia) (F)
+68. [Ireland](#ireland) (C)
+69. [Iroquois](#iroquois) (B)
+70. [Isengard](#isengard) (F)
+71. [Israel](#israel) (F)
+72. [Italy](#italy) (D)
+73. [Japan](#japan) (D)
+74. [Jerusalem](#jerusalem) (C)
+75. [Khmer](#khmer) (C)
+76. [Kongo](#kongo) (B)
+77. [Korea](#korea) (A)
+78. [Las Vegas](#las-vegas) (C)
+79. [Latvia](#latvia) (A)
+80. [Lithuania](#lithuania) (A)
+81. [Livonian Order](#livonian-order) (S)
+82. [Los Angeles](#los-angeles) (A)
+83. [Macedonia](#macedonia) (S)
+84. [Madagascar](#madagascar) (A)
+85. [Mali](#mali) (C)
+86. [Manchuria](#manchuria) (C)
+87. [Maori](#maori) (A)
+88. [Maurya](#maurya) (S)
+89. [Maya](#maya) (C)
+90. [Mexico](#mexico) (C)
+91. [Minecraft](#minecraft) (S)
+92. [Missouri](#missouri) (A)
+93. [Moldova](#moldova) (C)
+94. [Mongolia](#mongolia) (C)
+95. [Moors](#moors) (C)
+96. [Mordor](#mordor) (D)
+97. [Morocco](#morocco) (C)
+98. [Mughals](#mughals) (D)
+99. [Mysore](#mysore) (F)
+100. [Nabataea](#nabataea) (S)
+101. [Nebraska](#nebraska) (A)
+102. [Netherlands](#netherlands) (B)
+103. [Nigeria](#nigeria) (S)
+104. [Normandy](#normandy) (B)
+105. [North Korea](#north-korea) (D)
+106. [Norway](#norway) (B)
+107. [Nubia](#nubia) (S)
+108. [Oregon](#oregon) (B)
+109. [Ottomans](#ottomans) (B)
+110. [Palmyra](#palmyra) (D)
+111. [Papal States](#papal-states) (S)
+112. [Paraguay](#paraguay) (B)
+113. [Persia](#persia) (B)
+114. [Philippines](#philippines) (A)
+115. [Pokemon](#pokemon) (A)
+116. [Poland](#poland) (C)
+117. [Polynesia](#polynesia) (A)
+118. [Portugal](#portugal) (A)
+119. [PRC](#prc) (B)
+120. [Prussia](#prussia) (C)
+121. [Qin](#qin) (B)
+122. [Quebec](#quebec) (B)
+123. [R'lyeh](#rlyeh) (C)
+124. [Rashidun](#rashidun) (A)
+125. [Romania](#romania) (C)
+126. [Rome](#rome) (S)
+127. [Russia](#russia) (S)
+128. [Scotland](#scotland) (F)
+129. [Shoshone](#shoshone) (D)
+130. [Siam](#siam) (B)
+131. [Sim City](#sim-city) (A)
+132. [Sioux](#sioux) (A)
+133. [Skyrim](#skyrim) (D)
+134. [Songhai](#songhai) (B)
+135. [Soviet Union](#soviet-union) (S)
+136. [Spain](#spain) (C)
+137. [Sparta](#sparta) (S)
+138. [State Of Israel](#state-of-israel) (A)
+139. [Sumeria](#sumeria) (D)
+140. [Sweden](#sweden) (F)
+141. [Switzerland](#switzerland) (C)
+142. [Teutonic Order](#teutonic-order) (S)
+143. [Texas](#texas) (A)
+144. [The Empire](#the-empire) (D)
+145. [The Ogre Kingdoms](#the-ogre-kingdoms) (F)
+146. [Tibet](#tibet) (D)
+147. [Tikal](#tikal) (A)
+148. [Timurids](#timurids) (B)
+149. [Tokugawa Shogunate](#tokugawa-shogunate) (C)
+150. [Triumvirate](#triumvirate) (B)
+151. [Turkey](#turkey) (F)
+152. [Ukraine](#ukraine) (C)
+153. [Umayyads](#umayyads) (C)
+154. [United Kingdom](#united-kingdom) (D)
+155. [Uruguay](#uruguay) (S)
+156. [Vandals](#vandals) (D)
+157. [Venice](#venice) (C)
+158. [Wales](#wales) (A)
+159. [Wallachia](#wallachia) (B)
+160. [Washington](#washington) (D)
+161. [Zimbabwe](#zimbabwe) (B)
+162. [Zulus](#zulus) (A)
 
 ---
 
@@ -275,6 +280,33 @@ Ignores terrain costs and has combat strength compared to a regular settler.
 *Combat Strength 24, Moves 2, Cost 170, needs Gunpowder*
 
 One of the first gunpowder units of the game. Only the Americans may build it. Replaces the Musketman. This Unit may move through rough ground as though it were flat, receives a bonus when fighting in rough terrain, and earns points toward a Golden Age when it defeats an enemy.
+
+---
+
+## Anglican England
+
+**Leader**: Henry VIII  
+**Drafter tier**: B
+
+### Unique Ability: Book of Common Prayer
+
+Great Writers give 50% more Culture when they write a Political Treatise, including Great Writers you are gifted.
+
+### Unique Unit
+
+#### Mark IV (replaces Landship)
+
+*Combat Strength 65 (60), Moves 4, Cost 450, needs Combustion*
+
+Unique Landship for Anglican England. Stronger than the Landship (65 Combat Strength instead of 60), and every tile costs it only 1 movement point, except that crossing a river still ends its move.
+
+### Unique Building
+
+#### Canterbury Cathedral (replaces Grand Temple)
+
+*Cost 125, needs Philosophy*
+
+Unique Grand Temple for Anglican England. Needs neither a religion nor Temples. When built, destroys all your Temples, and Temples can no longer be built or bought in your cities. +16 Faith, +4 Happiness and 2 Great Musician points. Costs 125 Production, plus 30 for each Temple in your empire (before game speed). Each city that lost a Temple, including Temples in cities you capture later, gets +3 Production and +3 Food.
 
 ---
 
@@ -1569,6 +1601,41 @@ The Monument increases the Culture of a city, speeding the growth of the city's 
 
 ---
 
+## Golden State
+
+**Leader**: Jerry Brown  
+**Drafter tier**: S
+
+### Unique Ability: Gold Rush
+
+Each time the Capital grows, gain Golden Age points equal to the square of its population (100 when it grows to 10). The Capital receives an additional 10% Food carryover during Golden Ages. +2 Production from Breweries, Censer Makers, Mints, Grocers, Textile Mills and Gemcutters. Starts the game with a Pioneer instead of a Settler.
+
+### Unique Buildings
+
+#### Silicon Valley (replaces National Epic)
+
+*Cost 125, needs Drama and Poetry*
+
+Unique building for the Golden State. Replaces the National Epic, but has no Great Work of Writing slot.
+
++25% Great People generation, +4 Gold and +10% Gold in this City. Gain an additional trade route slot. Trade routes other players make to this City generate an extra 4 Gold for the city owner and the trade route owner gains an additional 2 Gold.
+
+At Economics: +20% Science and +20% Production in this City. At Computers: another +30% of each.
+
+Must have built a Monument in all Cities. The cost goes up the more cities there are in the empire.
+
+#### Hollywood (replaces Hermitage)
+
+*Cost 125, needs Guilds*
+
+National Wonder (each player may build one)
+
+Unique building for the Golden State. Replaces the Hermitage. +50% Culture in this City. Has 1 slot for an Artist specialist.
+
+Must have built an Amphitheater in all Cities. Unlike the Hermitage, the cost does not go up with the number of cities.
+
+---
+
 ## Gondor
 
 **Leader**: Aragorn  
@@ -1666,6 +1733,33 @@ Fast and powerful early game Mounted Unit. Weak to Spearmen.
 ### Unique Improvement
 
 #### Polar Bear Free Zone
+
+---
+
+## Han
+
+**Leader**: Liu Bang  
+**Drafter tier**: S
+
+### Unique Ability: Silk Road
+
++1 Food and +1 Gold for every land connection to another city (including other players' cities), up to 3. A city doesn't count if a shortest road to it passes through or next to another city. Once Railroad is discovered, this is replaced by +1 Production for every connection to another city that is railroad all the way, up to 3.
+
++10 Culture, +10 Gold and +10 Faith for each enemy unit killed in or next to Han territory.
+
+### Unique Unit
+
+#### Zhuge Nu (replaces Composite Bowman)
+
+*Combat Strength 7, Ranged Strength 11, Moves 2, Cost 56 (80), needs Construction*
+
+Unique Composite Bowman for the Han. 30% cheaper, and starts with Logistics: it may attack twice per turn and move after attacking. Cannot be upgraded.
+
+### Unique Improvement
+
+#### Border Tribe
+
+Available at Construction; a Worker takes 8 turns on Quick speed. Can only be built on an unowned tile next to the territory of the Han or a teammate. When finished it becomes a barbarian encampment guarded by a barbarian Warrior, and from then on it is an ordinary encampment: it spawns barbarian units, pays the usual gold when cleared, and disappears if borders grow over it. Works even with barbarians turned off: its camps are then the only ones.
 
 ---
 
@@ -2802,6 +2896,25 @@ Must have built Walls in all Cities instead of Opera Houses. Provides more yield
 
 ---
 
+## Nabataea
+
+**Leader**: Aretas III  
+**Drafter tier**: S
+
+### Unique Ability: Spring of Moses
+
+Receive a free Rock-Cut Tomb in your capital.
+
+### Unique Building
+
+#### Rock-Cut Tomb (replaces Circus)
+
+*Cost 100 (75), needs Trapping*
+
+Unique Building for Nabataea. Unlike the Circus that it replaces, it provides +2 Food and has no requirements though is more expensive. In addition, every Trade Route Departing the city yields an additional Food.
+
+---
+
 ## Nebraska
 
 **Leader**: J. S. Morton  
@@ -3289,6 +3402,35 @@ City must be built next to a River.
 #### Entrepot
 
 A Feitoria can only be built in a City-State's lands, on a coastal tile without a resource. It provides to you one copy of each Luxury Resource type that City-State has connected, regardless of your status with that City-State, but that copy cannot be traded. It also provides the same +50% defense bonus as a Fort. Can only be built by the Portuguese.
+
+---
+
+## PRC
+
+**Leader**: Deng Xiaoping  
+**Drafter tier**: B
+
+### Unique Ability: Household Responsibility System
+
++25% Production toward Granary, Water Mill, Aqueduct, Grocer, Stable, Hospital and Medical Lab.
+
+### Unique Unit
+
+#### Type 59 (replaces Tank)
+
+*Combat Strength 75, Moves 5, Cost 450 (540), needs Combined Arms*
+
+Unique Tank for the PRC. Cheaper than the Tank (it costs the same as a Landship), and it upgrades to Modern Armor for free.
+
+### Unique Building
+
+#### Township and Village Enterprise (replaces Factory)
+
+*Cost 250 (330)*
+
+Unique Factory for the PRC which is cheaper than a Factory. Like the Factory, one is needed in every city for the Center of Progress, which unlocks Ideology. City must have a Workshop.
+
+It needs no technology: each Renaissance era technology you know allows one, and each Industrial era technology three more. In addition to the usual effects of a Factory, it provides +2 Production for each building in the city which is enabled by luxuries.
 
 ---
 
@@ -4461,4 +4603,4 @@ Unique Zulu Barracks replacement. Grants unique promotions to pre-gunpowder mele
 
 ## Unused civilizations
 
-Still in the game's data, but named "zz..." (listed last in the lobby) and never drafted: Anthropic, Barbarians, Feline Empire, Galax, Olmec, Vietnam.
+Still in the game's data, but named "zz..." (listed last in the lobby) and never drafted: Anthropic, Barbarians, Camelot, Feline Empire, Galax, Olmec, Vietnam.
