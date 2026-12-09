@@ -14,6 +14,10 @@
 # deleted and the bundle extracted. It is built with a temporary index, so nothing is checked out and
 # the working tree is untouched. Nothing is tagged or pushed; the commands for that are printed at the
 # end (see tools/installer/README.md).
+# A checkout whose own development branch is called skirm keeps the snapshots on another local branch:
+# `git config skirm.releaseBranch release-skirm` (or SKIRM_RELEASE_BRANCH=release-skirm for one run). If
+# that branch tracks a remote branch (git branch --track release-skirm upstream/skirm), the remote's
+# branch is checked like a remote skirm and the push command names it.
 set -euo pipefail
 
 die() { echo "error: $*" >&2; exit 1; }
@@ -41,7 +45,7 @@ fi
 
 # The release branch: one snapshot commit per release, updated at the end. Checked first, so a failure
 # leaves nothing half done. The paths left out are publish.py's EXCLUDED.
-RELEASE=skirm
+RELEASE=${SKIRM_RELEASE_BRANCH:-$(git config --get skirm.releaseBranch || echo skirm)}
 EXCLUDED=(tools tests .gitignore .gitlab-ci.yml)
 grep -q "^EXCLUDED = \['tools', 'tests', '.gitignore', '.gitlab-ci.yml'\]" tools/installer/publish.py ||
 	die "EXCLUDED in tools/installer/publish.py changed; update EXCLUDED in $0 to match"
@@ -53,8 +57,14 @@ git rev-parse -q --verify "refs/heads/$RELEASE" >/dev/null ||
 if git worktree list --porcelain | grep -qx "branch refs/heads/$RELEASE"; then
 	die "$RELEASE is checked out in a worktree; switch it to another branch first"
 fi
+# The remote branch the release branch tracks, if any: "<remote> refs/heads/<branch>".
+read -r RELEASE_REMOTE RELEASE_REMOTE_REF <<<"$(git for-each-ref --format='%(upstream:remotename) %(upstream:remoteref)' "refs/heads/$RELEASE")" || true
+RELEASE_TRACKED=
+if [ -n "${RELEASE_REMOTE:-}" ] && [ -n "${RELEASE_REMOTE_REF:-}" ]; then
+	RELEASE_TRACKED="refs/remotes/$RELEASE_REMOTE/${RELEASE_REMOTE_REF#refs/heads/}"
+fi
 # A remote's skirm with commits the local one lacks would make the push fail; say so now, but go on.
-for ref in $(git for-each-ref --format='%(refname)' "refs/remotes/*/$RELEASE"); do
+for ref in $(git for-each-ref --format='%(refname)' "refs/remotes/*/$RELEASE" $RELEASE_TRACKED | sort -u); do
 	git merge-base --is-ancestor "$ref" "refs/heads/$RELEASE" ||
 		echo "warning: ${ref#refs/remotes/} has commits that the local $RELEASE doesn't; pushing $RELEASE will be refused" >&2
 done
@@ -128,4 +138,9 @@ fi
 echo "Not tagged, not pushed. Tag the Version commit with the release notes players see in the installer, then push:"
 echo "  git tag -a $NEW $(git rev-parse --short "$VERSION_COMMIT") -m \"New since $OLD"
 echo "  - ...\""
-echo "  git push origin $BRANCH $RELEASE $NEW"
+if [ -n "$RELEASE_TRACKED" ] && [ "$RELEASE_REMOTE_REF" != "refs/heads/$RELEASE" ]; then
+	echo "  git push origin $BRANCH $NEW"
+	echo "  git push $RELEASE_REMOTE $RELEASE:${RELEASE_REMOTE_REF#refs/heads/}"
+else
+	echo "  git push origin $BRANCH $RELEASE $NEW"
+fi
