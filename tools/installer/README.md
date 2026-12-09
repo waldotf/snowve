@@ -29,6 +29,15 @@ git tag -a 8.5.3-B3.4 -m "New since 8.5.3-B3.3
 git push fevzi skirm-dev skirm 8.5.3-B3.4
 ```
 
+In this fork the development branch is itself called `skirm`, so the snapshots go to another local branch, `release-skirm`, which tracks `skirm` of megawac1/snowve (the `upstream` remote). Set it up once per clone:
+
+```sh
+git branch --track release-skirm upstream/skirm
+git config skirm.releaseBranch release-skirm
+```
+
+The script then commits the snapshot on `release-skirm`, warns if `upstream/skirm` has commits it lacks, and prints `git push upstream release-skirm:skirm` as a separate push (`SKIRM_RELEASE_BRANCH=<branch>` overrides the setting for one run).
+
 GitLab CI (`.gitlab-ci.yml`, only in this project) then runs `publish.py --tag`. It stops unless `MPModsPack.Civ5Pkg` of the tagged commit names the tag's version, so a tag on the wrong commit publishes nothing. It zips the tagged tree with the top folder `Malros Mod <tag>`, leaving out `tools/`, `.gitignore` and `.gitlab-ci.yml`, and adds a `TEST-BUILD.txt` from the tag message and `INSTALL.txt`. With the job token it uploads to the generic package registry of the public project `FevziVila/snowve-bingusslopification` (ID 87808505):
 
 - the build: `malros-mod/<version>/<zip name>` and `malros-mod/<version>/info.json` (version, date, folder, size, SHA-256, longest path, notes)

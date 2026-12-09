@@ -53,6 +53,9 @@ Older changelog entries have such notes; leave them, but don't add new ones.
    notes ID), renames `## Unreleased` in the changelog and commits "Version <version>". It then commits the build's
    files (that commit without `publish.py`'s `EXCLUDED`) on the local `skirm` branch as "Update skirm to <version>",
    without checking anything out. It tags and pushes nothing; it prints the commands. Run it on `skirm-dev`.
+   In this fork the development branch itself is `skirm`, so the snapshots go to the local `release-skirm`
+   (`git config skirm.releaseBranch release-skirm`), which tracks `upstream/skirm` (megawac1/snowve); the script
+   then prints `git push upstream release-skirm:skirm`. Run it on the release branch (e.g. `release/<version>`).
 3. Tag and publish as in `tools/installer/README.md`.
 
 Between releases the version labels show the last release. That is expected; only the script changes them.
