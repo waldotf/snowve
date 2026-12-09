@@ -39,6 +39,8 @@ checks:
         - "**/*.lua"
         - "**/*.xml"
         - tests/**/*
+        - docs/Civilizations.md
+        - tools/gen_civ_docs.py
         - .gitlab-ci.yml
     - if: $CI_PIPELINE_SOURCE =~ /^(web|api)$/ && $CI_PROJECT_PATH == "FevziVila/snowve-bingusslopification"
   script:
@@ -66,6 +68,7 @@ checks:
       run "verify_xml.py self-test"                  python3 tests/verify_xml.py --self-test
       run "Lua block structure (luacheck_blocks.py)" lua_blocks
       run "Game XML structure (verify_xml.py)"       python3 tests/verify_xml.py
+      run "Civ docs up to date (gen_civ_docs.py)"    python3 tools/gen_civ_docs.py --check
       echo ""
       echo "===== Summary"
       printf '%s' "$summary"
