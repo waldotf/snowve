@@ -46,3 +46,14 @@ To fix a published build without a new version, commit the fix on `skirm`, move 
 After a change to `MalrosInstaller.ps1`, raise `$InstallerVersion`; the next build publishes it, and older installers then show a link to it. If the installer files differ from the zip published under the same version, the job uploads them again under that version (the registry serves the newest upload), so a fix can keep the version number; installers already downloaded then show no notice.
 
 The installer downloads without a token. If the job warns that a file cannot be downloaded anonymously, set Settings > General > Visibility > Package registry to "Everyone with access".
+
+## Discord announcement
+
+After a successful publish, the `announce` job (`announce_discord.py`) posts the tag message to a Discord channel: an embed titled "Malros Mod <version>" that links to the release, the notes (`###` headings as bold lines) and a link to the installer. Long notes are split over several embeds or messages. Nobody is pinged. If the tag was moved and pushed again (the release is more than an hour old), the title says "updated". The job fails without harm to the release (`allow_failure`), so the pipeline only shows a warning.
+
+It runs only if the CI/CD variable `DISCORD_RELEASE_WEBHOOK` is set:
+
+1. Discord: the channel's settings > Integrations > Webhooks > New Webhook, then Copy Webhook URL.
+2. GitLab: Settings > CI/CD > Variables > Add variable: key `DISCORD_RELEASE_WEBHOOK`, the URL as value, Visibility "Masked". Leave "Protect variable" off, unless the version tags are protected tags (Settings > Repository > Protected tags): a protected variable reaches only jobs of protected tags.
+
+Anyone with the URL can post in the channel, so it goes only into that variable, never into the repo. `python3 tools/installer/announce_discord.py --tag 8.5.3-B3.4 --dry-run` prints the messages of a tag without sending them.
