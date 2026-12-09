@@ -9187,14 +9187,7 @@ void CvGame::doTurn()
 
 	gDLL->DoTurn();
 
-#ifndef SKIRM_OPTIMIZATIONS_3
 	CvBarbarians::BeginTurn();
-#else
-	if(!SKIRM_MP_HUMAN_ONLY_MATCH())
-	{
-		CvBarbarians::BeginTurn();
-	}
-#endif
 
 	doUpdateCacheOnTurn();
 
@@ -9227,18 +9220,8 @@ void CvGame::doTurn()
 	if (!isOption(GAMEOPTION_DYNAMIC_TURNS) && !isOption(GAMEOPTION_SIMULTANEOUS_TURNS))
 #endif
 	{
-#ifndef SKIRM_OPTIMIZATIONS_3
 	CvBarbarians::DoCamps();
-
 	CvBarbarians::DoUnits();
-#else
-	if(!SKIRM_MP_HUMAN_ONLY_MATCH())
-	{
-		CvBarbarians::DoCamps();
-
-		CvBarbarians::DoUnits();
-	}
-#endif
 #ifdef AUI_GAME_FIX_MULTIPLAYER_BARBARIANS_SPAWN_AFTER_MOVING
 	}
 #endif
@@ -10132,16 +10115,8 @@ void CvGame::updateMoves()
 			// Only spawn barbarians now, otherwise the barbarian player gets a turn to move/attack after its units spawn before the human players do
 			if (GC.getGame().getElapsedGameTurns() > 0)
 			{
-#ifndef SKIRM_OPTIMIZATIONS_3
-			CvBarbarians::DoCamps();
-			CvBarbarians::DoUnits();
-#else
-			if(!SKIRM_MP_HUMAN_ONLY_MATCH())
-			{
 				CvBarbarians::DoCamps();
 				CvBarbarians::DoUnits();
-			}
-#endif
 			}
 #endif
 			// KWG: This code should go into CheckPlayerTurnDeactivate

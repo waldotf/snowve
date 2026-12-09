@@ -105,6 +105,9 @@ public:
 	bool IsRequiresAdjacentNaturalWonder() const;
 	bool IsAdjacentNaturalWonderYields() const;
 #endif
+	bool IsJustOutsideBorders() const;
+	bool IsBecomesBarbarianCamp() const;
+	bool IsOwnLandRestriction() const;
 	bool IsAllowsWalkWater() const;
 	bool IsAllowsSailLand() const;
 	bool IsCreatedByGreatPerson() const;
@@ -234,6 +237,9 @@ protected:
 	bool m_bRequiresAdjacentNaturalWonder;
 	bool m_bAdjacentNaturalWonderYields;
 #endif
+	bool m_bJustOutsideBorders;
+	bool m_bBecomesBarbarianCamp;
+	bool m_bOwnLandRestriction;
 	bool m_bAllowsWalkWater;
 	bool m_bAllowsSailLand;
 	bool m_bCreatedByGreatPerson;

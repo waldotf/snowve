@@ -411,6 +411,8 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetTraitYieldChangeFromForeignTradeRoutes);
 #endif
 	Method(GetBaseYieldRateFromReligion);
+	Method(GetRoadConnectionTraitYield);
+	Method(GetRailroadConnectionTraitYield);
 	Method(ChangeBaseYieldRateFromReligion);
 
 #ifdef SKIRM_TRADITION
@@ -494,6 +496,7 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(SetNumRealBuilding);
 	Method(SetNumRealBuildingClass);
 	Method(GetNumFreeBuilding);
+	Method(SetNumFreeBuilding);
 	Method(IsBuildingSellable);
 	Method(GetSellBuildingRefund);
 	Method(GetTotalBaseBuildingMaintenance);
@@ -3215,6 +3218,22 @@ int CvLuaCity::lGetBaseYieldRateFromPolicies(lua_State* L)
 #endif
 
 //------------------------------------------------------------------------------
+//int GetRoadConnectionTraitYield(YieldTypes eYield); yield from the cities a road or railroad links this one to directly,
+//until the team can build railroads (Han)
+int CvLuaCity::lGetRoadConnectionTraitYield(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetRoadConnectionTraitYield);
+}
+
+//------------------------------------------------------------------------------
+//int GetRailroadConnectionTraitYield(YieldTypes eYield); yield from the cities an all-railroad route links this one to
+//directly, once the team can build railroads (Han)
+int CvLuaCity::lGetRailroadConnectionTraitYield(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetRailroadConnectionTraitYield);
+}
+
+//------------------------------------------------------------------------------
 int CvLuaCity::lChangeBaseYieldRateFromReligion(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::ChangeBaseYieldRateFromReligion);
@@ -3988,6 +4007,20 @@ int CvLuaCity::lGetNumFreeBuilding(lua_State* L)
 	{
 		lua_pushinteger(L, 0);
 	}
+	return 1;
+}
+//------------------------------------------------------------------------------
+//void setNumFreeBuilding(BuildingTypes iIndex, int iNewValue);
+int CvLuaCity::lSetNumFreeBuilding(lua_State* L)
+{
+	CvCity* pkCity = GetInstance(L);
+	const BuildingTypes iIndex = toValue<BuildingTypes>(L, 2);
+	if(iIndex != NO_BUILDING)
+	{
+		const int iNewValue = lua_tointeger(L, 3);
+		pkCity->GetCityBuildings()->SetNumFreeBuilding(iIndex, iNewValue);
+	}
+
 	return 1;
 }
 //------------------------------------------------------------------------------

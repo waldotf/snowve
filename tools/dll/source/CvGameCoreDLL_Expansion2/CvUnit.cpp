@@ -740,6 +740,17 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 	}
 
 	setMoves(maxMoves());
+	// A civilian made on King Arthur's tile (CivilianReceivesMovement), such as a Settler trained in the city he
+	// garrisons, moves at his speed on the turn it appears too: CvPlayer::DoUnitReset only gives it from the next turn.
+	// A purchase that leaves the unit without moves sets them to 0 after this.
+	if(!IsCombatUnit())
+	{
+		const int iStackMoves = GetCivilianStackMovement();
+		if(iStackMoves > getMoves())
+		{
+			setMoves(iStackMoves);
+		}
+	}
 
 	// Religious unit? If so takes religion from city
 	if (getUnitInfo().IsSpreadReligion() || getUnitInfo().IsRemoveHeresy())
@@ -11036,6 +11047,10 @@ int CvUnit::getGivePoliciesCulture()
 			iValue = kPlayer.GetCultureYieldFromPreviousTurns(GC.getGame().getGameTurn(), iPreviousTurnsToCount);
 		}
 
+		// Trait bonus (Anglican England: +50%)
+		iValue *= (100 + kPlayer.GetPlayerTraits()->GetGreatWriterCultureModifier());
+		iValue /= 100;
+
 		// Modify based on game speed
 		iValue *= GC.getGame().getGameSpeedInfo().getCulturePercent();
 		iValue /= 100;
@@ -12038,6 +12053,14 @@ int CvUnit::upgradePrice(UnitTypes eUnit) const
 		fMultiplier += (eUpgradeEra* /*0.3*/ GC.getUNIT_UPGRADE_COST_MULTIPLIER_PER_ERA());
 
 		iPrice = int(iPrice * fMultiplier);
+	}
+
+	// A set price for this unit type (Units.UpgradeGoldCost, the Knights of the Round Table) replaces the base cost,
+	// the Production difference and the era multiplier; discounts and modifiers below still apply
+	const int iUpgradeGoldCost = getUnitInfo().GetUpgradeGoldCost();
+	if(iUpgradeGoldCost > 0)
+	{
+		iPrice = iUpgradeGoldCost;
 	}
 
 	if(!isHuman() && !kPlayer.IsAITeammateOfHuman() && !isBarbarian())
@@ -17292,6 +17315,16 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 	if (bOwnerIsActivePlayer)
 		DLLUI->SetDontShowPopups(false);
 
+	// Knights of the Round Table: the garrison of the city left or entered may have changed
+	if(pOldPlot != NULL && pOldPlot->isCity())
+	{
+		pOldPlot->getPlotCity()->UpdateGarrisonPromotionBuildings();
+	}
+	if(pNewPlot != NULL && pNewPlot != pOldPlot && pNewPlot->isCity())
+	{
+		pNewPlot->getPlotCity()->UpdateGarrisonPromotionBuildings();
+	}
+
 	// Send out a message that the unit has updated the garrison for the city it was in.
 	CvCity* pkNewGarrisonCity = GetGarrisonedCity();
 	if (pkNewGarrisonCity && pkNewGarrisonCity != pkPrevGarrisonedCity)
@@ -20233,6 +20266,101 @@ int CvUnit::GetEmbarkedUnitStackMovement() const
 // NQMP GJS - Danish Longship END
 
 //	--------------------------------------------------------------------------------
+bool CvUnit::IsIgnoreTerrainCostExceptRivers() const
+{
+	const std::vector<PromotionTypes>& aePromotions = GC.GetGamePromotions()->GetIgnoreTerrainCostExceptRiversPromotions();
+	for (size_t i = 0; i < aePromotions.size(); ++i)
+	{
+		if (isHasPromotion(aePromotions[i]))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+
+//	--------------------------------------------------------------------------------
+/// Has this unit a promotion with CivilianReceivesMovement (King Arthur)?
+bool CvUnit::IsCivilianReceivesMovement() const
+{
+	VALIDATE_OBJECT
+	const std::vector<PromotionTypes>& aePromotions = GC.GetGamePromotions()->GetCivilianReceivesMovementPromotions();
+	for(size_t i = 0; i < aePromotions.size(); ++i)
+	{
+		if(isHasPromotion(aePromotions[i]))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+/// Has this unit a promotion with NoRiverMovePenalty (Sir Bors)?
+bool CvUnit::IsNoRiverMovePenalty() const
+{
+	VALIDATE_OBJECT
+	const std::vector<PromotionTypes>& aePromotions = GC.GetGamePromotions()->GetNoRiverMovePenaltyPromotions();
+	for(size_t i = 0; i < aePromotions.size(); ++i)
+	{
+		if(isHasPromotion(aePromotions[i]))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+/// Culture per kill from this unit's promotions, a percent of the killed unit's base strength (Sir Tristan)
+int CvUnit::GetPromotionCultureFromKills() const
+{
+	VALIDATE_OBJECT
+	int iPercent = 0;
+	const std::vector<PromotionTypes>& aePromotions = GC.GetGamePromotions()->GetCultureFromKillsPromotions();
+	for(size_t i = 0; i < aePromotions.size(); ++i)
+	{
+		if(isHasPromotion(aePromotions[i]))
+		{
+			CvPromotionEntry* pkEntry = GC.getPromotionInfo(aePromotions[i]);
+			if(pkEntry != NULL)
+			{
+				iPercent += pkEntry->GetCultureFromKills();
+			}
+		}
+	}
+	return iPercent;
+}
+
+/// Moves this civilian gets at the start of its turn from a unit of the same player and domain on its tile with
+/// CivilianReceivesMovement (King Arthur): the most maximum moves among them, or 0 when there is none
+int CvUnit::GetCivilianStackMovement() const
+{
+	VALIDATE_OBJECT
+	int iRtnValue = 0;
+
+	CvPlot* pLoopPlot = plot();
+	if(pLoopPlot == NULL)
+	{
+		return 0;
+	}
+
+	IDInfo* pUnitNode = pLoopPlot->headUnitNode();
+	while(pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(*pUnitNode);
+		pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+
+		if(pLoopUnit != NULL && pLoopUnit != this && pLoopUnit->getOwner() == getOwner() &&
+		        pLoopUnit->getDomainType() == getDomainType() && pLoopUnit->IsCivilianReceivesMovement())
+		{
+			iRtnValue = std::max(iRtnValue, pLoopUnit->maxMoves());
+		}
+	}
+
+	return iRtnValue;
+}
+
+//	--------------------------------------------------------------------------------
 int CvUnit::GetReverseGreatGeneralModifier()const
 {
 	VALIDATE_OBJECT
@@ -22415,6 +22543,12 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		if (getConvertDomainUnitType() == NO_UNIT && thisPromotion.GetConvertDomainUnit() != NO_UNIT)
 		{
 			ChangeConvertDomainUnit((UnitTypes)thisPromotion.GetConvertDomainUnit());
+		}
+
+		// A garrison promotion (Knights of the Round Table) gained or lost in a city
+		if(thisPromotion.GetGarrisonBuilding() != NO_BUILDING && plot() != NULL && plot()->isCity())
+		{
+			plot()->getPlotCity()->UpdateGarrisonPromotionBuildings();
 		}
 
 		if(IsSelected())

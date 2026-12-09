@@ -840,7 +840,9 @@ def check_civ_setup(files, ctx):
             continue
         name = civ.get("Type")
         problems = []
-        if not any(r.get("UnitClassType") == "UNITCLASS_SETTLER" for r in free_units[name]):
+        # a settling start unit may come from its own class (Golden State starts with a Pioneer)
+        if not any(r.get("UnitClassType") == "UNITCLASS_SETTLER" or r.get("UnitAIType") == "UNITAI_SETTLE"
+                   for r in free_units[name]):
             problems.append("no Civilization_FreeUnits Settler row (the player starts without units)")
         if not any(r.get("BuildingClassType") == "BUILDINGCLASS_PALACE" for r in free_buildings[name]):
             problems.append("no Civilization_FreeBuildingClasses Palace row")

@@ -224,6 +224,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_bAllowsProductionTradeRoutes(false),
 	m_bNullifyInfluenceModifier(false),
 	m_piLockedBuildingClasses(NULL),
+	m_piExtraCostPerBuildingClass(NULL),
 	m_piPrereqAndTechs(NULL),
 	m_piResourceQuantityRequirements(NULL),
 	m_piResourceQuantity(NULL),
@@ -242,6 +243,8 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_piFlatDesertPlotYieldChange(NULL),
 #endif
 	m_piLakePlotYieldChange(NULL),
+	m_piInstancesPerEraTech(NULL),
+	m_bLimitedByEraTechs(false),
 	m_piSeaResourceYieldChange(NULL),
 	m_piYieldChange(NULL),
 	m_piYieldChangePerPop(NULL),
@@ -326,6 +329,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 CvBuildingEntry::~CvBuildingEntry(void)
 {
 	SAFE_DELETE_ARRAY(m_piLockedBuildingClasses);
+	SAFE_DELETE_ARRAY(m_piExtraCostPerBuildingClass);
 	SAFE_DELETE_ARRAY(m_piPrereqAndTechs);
 	SAFE_DELETE_ARRAY(m_piResourceQuantityRequirements);
 	SAFE_DELETE_ARRAY(m_piResourceQuantity);
@@ -344,6 +348,7 @@ CvBuildingEntry::~CvBuildingEntry(void)
 	SAFE_DELETE_ARRAY(m_piFlatDesertPlotYieldChange);
 #endif
 	SAFE_DELETE_ARRAY(m_piLakePlotYieldChange);
+	SAFE_DELETE_ARRAY(m_piInstancesPerEraTech);
 	SAFE_DELETE_ARRAY(m_piSeaResourceYieldChange);
 	SAFE_DELETE_ARRAY(m_piYieldChange);
 	SAFE_DELETE_ARRAY(m_piYieldChangePerPop);
@@ -697,6 +702,17 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	kUtility.SetYields(m_piFlatDesertPlotYieldChange, "Building_FlatDesertPlotYieldChanges", "BuildingType", szBuildingType);
 #endif
 	kUtility.SetYields(m_piLakePlotYieldChange, "Building_LakePlotYieldChanges", "BuildingType", szBuildingType);
+
+	// Building_InstancesPerEraTech: how many of this building the player may own per known tech of each era (PRC's TVE)
+	kUtility.PopulateArrayByValue(m_piInstancesPerEraTech, "Eras", "Building_InstancesPerEraTech", "EraType", "BuildingType", szBuildingType, "Instances");
+	{
+		const int iNumEras = kUtility.MaxRows("Eras");
+		for(int iEra = 0; iEra < iNumEras; iEra++)
+		{
+			if(m_piInstancesPerEraTech[iEra] != 0)
+				m_bLimitedByEraTechs = true;
+		}
+	}
 	kUtility.SetYields(m_piSeaResourceYieldChange, "Building_SeaResourceYieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piYieldChange, "Building_YieldChanges", "BuildingType", szBuildingType);
 	kUtility.SetYields(m_piYieldChangePerPop, "Building_YieldChangesPerPop", "BuildingType", szBuildingType);
@@ -806,6 +822,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	kUtility.PopulateArrayByValue(m_paiBuildingClassHappiness, "BuildingClasses", "Building_BuildingClassHappiness", "BuildingClassType", "BuildingType", szBuildingType, "Happiness");
 
 	kUtility.PopulateArrayByExistence(m_piLockedBuildingClasses, "BuildingClasses", "Building_LockedBuildingClasses", "BuildingClassType", "BuildingType", szBuildingType);
+	kUtility.PopulateArrayByValue(m_piExtraCostPerBuildingClass, "BuildingClasses", "Building_ExtraCostPerBuildingClass", "BuildingClassType", "BuildingType", szBuildingType, "Cost");
 	kUtility.PopulateArrayByExistence(m_piPrereqAndTechs, "Technologies", "Building_TechAndPrereqs", "TechType", "BuildingType", szBuildingType);
 	kUtility.PopulateArrayByExistence(m_piLocalResourceAnds, "Resources", "Building_LocalResourceAnds", "ResourceType", "BuildingType", szBuildingType);
 	kUtility.PopulateArrayByExistence(m_piLocalResourceOrs, "Resources", "Building_LocalResourceOrs", "ResourceType", "BuildingType", szBuildingType);
@@ -2521,6 +2538,20 @@ int* CvBuildingEntry::GetLakePlotYieldChangeArray() const
 	return m_piLakePlotYieldChange;
 }
 
+/// How many of this building the player may own for each tech of era i they know (Building_InstancesPerEraTech, PRC's TVE)
+int CvBuildingEntry::GetInstancesPerEraTech(int i) const
+{
+	CvAssertMsg(i < GC.getNumEraInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piInstancesPerEraTech ? m_piInstancesPerEraTech[i] : 0;
+}
+
+/// Does Building_InstancesPerEraTech cap how many of this building a player may own?
+bool CvBuildingEntry::IsLimitedByEraTechs() const
+{
+	return m_bLimitedByEraTechs;
+}
+
 /// Sea resource yield changes by type
 int CvBuildingEntry::GetSeaResourceYieldChange(int i) const
 {
@@ -2590,6 +2621,14 @@ int CvBuildingEntry::GetLockedBuildingClasses(int i) const
 	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_piLockedBuildingClasses ? m_piLockedBuildingClasses[i] : -1;
+}
+
+/// Extra Production cost for each building of this BuildingClass the player owns
+int CvBuildingEntry::GetExtraCostPerBuildingClass(int i) const
+{
+	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return m_piExtraCostPerBuildingClass ? m_piExtraCostPerBuildingClass[i] : 0;
 }
 
 /// Prerequisite techs with AND

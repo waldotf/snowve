@@ -160,6 +160,8 @@ CvTraitEntry::CvTraitEntry() :
 	m_iLuxuryHappinessRetention(0),
 	m_iExtraHappinessPerLuxury(0), // NQMP GJS - New Netherlands UA
 	m_iExtraSpies(0),
+	m_iGreatWriterCultureModifier(0),
+	m_iStartingDefenseUnitChange(0),
 	m_iHappinessPerReligion(0), // NQMP GJS - New Ottoman UA
 #ifdef SKIRM_OTTOMAN_UA
 	m_fTrainedUnitXPPerFaithPerTurn(0.0f),
@@ -230,6 +232,8 @@ CvTraitEntry::CvTraitEntry() :
 	m_iCityFoundBuildingProductionBurst(0),
 #endif
 
+	m_eSequenceUnitBuildingClass(NO_BUILDINGCLASS),
+	m_eSequenceUnitMarkBuilding(NO_BUILDING),
 	m_eFreeUnitPrereqTech(NO_TECH),
 	m_eFreeBuilding(NO_BUILDING),
 
@@ -336,6 +340,9 @@ CvTraitEntry::CvTraitEntry() :
 	m_paiRouteMovementChange(NULL), // Skirm TraitRoad
 	m_paiExtraYieldThreshold(NULL),
 	m_paiYieldChange(NULL),
+	m_paiRoadConnectedCityYieldChange(NULL),
+	m_paiRailroadConnectedCityYieldChange(NULL),
+	m_paiYieldFromKillsNearBorders(NULL),
 	m_paiYieldChangeStrategicResources(NULL),
 	m_paiYieldChangeLuxuryResources(NULL), // NQMP GJS - New Netherlands UA
 	m_paiYieldChangeNaturalWonder(NULL),
@@ -451,6 +458,9 @@ CvTraitEntry::CvTraitEntry() :
 /// Destructor
 CvTraitEntry::~CvTraitEntry()
 {
+	SAFE_DELETE_ARRAY(m_paiRoadConnectedCityYieldChange);
+	SAFE_DELETE_ARRAY(m_paiRailroadConnectedCityYieldChange);
+	SAFE_DELETE_ARRAY(m_paiYieldFromKillsNearBorders);
 #ifdef AUI_DATABASE_UTILITY_PROPER_2D_ALLOCATION_AND_DESTRUCTION
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiImprovementYieldChanges.first, m_ppiImprovementYieldChanges.second);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiSpecialistYieldChanges.first, m_ppiSpecialistYieldChanges.second);
@@ -1027,6 +1037,46 @@ int CvTraitEntry::GetExtraSpies() const
 
 // NQMP GJS - New Ottoman UA begin
 /// Accessor: number of extra spies
+int CvTraitEntry::GetGreatWriterCultureModifier() const
+{
+	return m_iGreatWriterCultureModifier;
+}
+
+int CvTraitEntry::GetStartingDefenseUnitChange() const
+{
+	return m_iStartingDefenseUnitChange;
+}
+
+BuildingClassTypes CvTraitEntry::GetSequenceUnitBuildingClass() const
+{
+	return m_eSequenceUnitBuildingClass;
+}
+
+BuildingTypes CvTraitEntry::GetSequenceUnitMarkBuilding() const
+{
+	return m_eSequenceUnitMarkBuilding;
+}
+
+const std::vector<UnitClassTypes>& CvTraitEntry::GetSequenceUnits() const
+{
+	return m_aeSequenceUnits;
+}
+
+int CvTraitEntry::GetRoadConnectedCityYieldChange(int i) const
+{
+	return m_paiRoadConnectedCityYieldChange ? m_paiRoadConnectedCityYieldChange[i] : 0;
+}
+
+int CvTraitEntry::GetRailroadConnectedCityYieldChange(int i) const
+{
+	return m_paiRailroadConnectedCityYieldChange ? m_paiRailroadConnectedCityYieldChange[i] : 0;
+}
+
+int CvTraitEntry::GetYieldFromKillsNearBorders(int i) const
+{
+	return m_paiYieldFromKillsNearBorders ? m_paiYieldFromKillsNearBorders[i] : 0;
+}
+
 int CvTraitEntry::GetHappinessPerReligion() const
 {
 	return m_iHappinessPerReligion;
@@ -2106,6 +2156,8 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_iLuxuryHappinessRetention				= kResults.GetInt("LuxuryHappinessRetention");
 	m_iExtraHappinessPerLuxury				= kResults.GetInt("ExtraHappinessPerLuxury"); // NQMP GJS - New Netherlands UA
 	m_iExtraSpies							= kResults.GetInt("ExtraSpies");
+	m_iGreatWriterCultureModifier = kResults.GetInt("GreatWriterCultureModifier");
+	m_iStartingDefenseUnitChange = kResults.GetInt("StartingDefenseUnitChange");
 	m_iHappinessPerReligion					= kResults.GetInt("HappinessPerReligion"); // NQMP GJS - New Ottoman UA
 #ifdef SKIRM_OTTOMAN_UA
 	m_fTrainedUnitXPPerFaithPerTurn			= kResults.GetFloat("TrainedUnitXPPerFaithPerTurn");
@@ -2179,6 +2231,19 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 #endif
 
 	const char* szTextVal = NULL;
+	szTextVal = kResults.GetText("SequenceUnitBuildingClass");
+	if(szTextVal)
+	{
+		m_eSequenceUnitBuildingClass = (BuildingClassTypes)GC.getInfoTypeForString(szTextVal, true);
+	}
+
+	szTextVal = kResults.GetText("SequenceUnitMarkBuilding");
+	if(szTextVal)
+	{
+		m_eSequenceUnitMarkBuilding = (BuildingTypes)GC.getInfoTypeForString(szTextVal, true);
+	}
+
+
 	szTextVal = kResults.GetText("FreeUnit");
 	if(szTextVal)
 	{
@@ -2302,6 +2367,9 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	kUtility.SetYields(m_paiExtraYieldThreshold, "Trait_ExtraYieldThresholds", "TraitType", szTraitType);
 
 	kUtility.SetYields(m_paiYieldChange, "Trait_YieldChanges", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiRoadConnectedCityYieldChange, "Trait_RoadConnectedCityYieldChanges", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiRailroadConnectedCityYieldChange, "Trait_RailroadConnectedCityYieldChanges", "TraitType", szTraitType);
+	kUtility.SetYields(m_paiYieldFromKillsNearBorders, "Trait_YieldFromKillsNearBorders", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeStrategicResources, "Trait_YieldChangesStrategicResources", "TraitType", szTraitType);
 	kUtility.SetYields(m_paiYieldChangeLuxuryResources, "Trait_YieldChangesLuxuryResources", "TraitType", szTraitType); // NQMP GJS - New Netherlands UA
 	kUtility.SetYields(m_paiYieldChangeNaturalWonder, "Trait_YieldChangesNaturalWonder", "TraitType", szTraitType);
@@ -3027,6 +3095,28 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
         }
     }
 
+	// Trait_SequenceUnits, in Sequence order
+	{
+		m_aeSequenceUnits.clear();
+
+		std::string strKey("Trait_SequenceUnits");
+		Database::Results* pResults = kUtility.GetResults(strKey);
+		if (pResults == NULL)
+		{
+			pResults = kUtility.PrepareResults(strKey, "SELECT UnitClasses.ID FROM Trait_SequenceUnits inner join UnitClasses on Trait_SequenceUnits.UnitClassType = UnitClasses.Type where TraitType = ? ORDER BY Trait_SequenceUnits.Sequence, UnitClasses.ID");
+		}
+
+		if (pResults != NULL)
+		{
+			pResults->Bind(1, szTraitType);
+			while (pResults->Step())
+			{
+				m_aeSequenceUnits.push_back((UnitClassTypes)pResults->GetInt(0));
+			}
+			pResults->Reset();
+		}
+	}
+
 	// FreeResourceXCities
 	{
 		// Init vector
@@ -3300,6 +3390,8 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_iLuxuryHappinessRetention += trait->GetLuxuryHappinessRetention();
 			m_iExtraHappinessPerLuxury += trait->GetExtraHappinessPerLuxury(); // NQMP GJS - New Netherlands UA
 			m_iExtraSpies += trait->GetExtraSpies();
+			m_iGreatWriterCultureModifier += trait->GetGreatWriterCultureModifier();
+			m_iStartingDefenseUnitChange += trait->GetStartingDefenseUnitChange();
 			m_iHappinessPerReligion += trait->GetHappinessPerReligion(); // NQMP GJS - New Ottoman UA
 #ifdef SKIRM_TRAIT_MAJORITY_RELIGION_POPULATION_LOSS
 			m_iMajorityReligionPopulationLoss += trait->GetMajorityReligionPopulationLoss();
@@ -3581,6 +3673,9 @@ void CvPlayerTraits::InitPlayerTraits()
 					m_iExtraYieldThreshold[iYield] = trait->GetExtraYieldThreshold(iYield);
 				}
 				m_iFreeCityYield[iYield] = trait->GetYieldChange(iYield);
+				m_iRoadConnectedCityYieldChange[iYield] = trait->GetRoadConnectedCityYieldChange(iYield);
+				m_iRailroadConnectedCityYieldChange[iYield] = trait->GetRailroadConnectedCityYieldChange(iYield);
+				m_iYieldFromKillsNearBorders[iYield] = trait->GetYieldFromKillsNearBorders(iYield);
 				m_iYieldChangeStrategicResources[iYield] = trait->GetYieldChangeStrategicResources(iYield);
 				m_iYieldChangeLuxuryResources[iYield] = trait->GetYieldChangeLuxuryResources(iYield); // NQMP GJS - New Netherlands UA
 				m_iYieldChangeNaturalWonder[iYield] = trait->GetYieldChangeNaturalWonder(iYield);
@@ -4027,6 +4122,58 @@ void CvPlayerTraits::Uninit()
 #endif
 }
 
+bool CvPlayerTraits::GetSequenceUnits(BuildingClassTypes eBuildingClass, const std::vector<UnitClassTypes>*& paeUnits, BuildingTypes& eMarkBuilding) const
+{
+	paeUnits = NULL;
+	eMarkBuilding = NO_BUILDING;
+	if(m_pTraits == NULL || eBuildingClass == NO_BUILDINGCLASS)
+	{
+		return false;
+	}
+
+	for(int iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	{
+		const TraitTypes eTrait = (TraitTypes)iI;
+		CvTraitEntry* pkTrait = m_pTraits->GetEntry(eTrait);
+		if(pkTrait == NULL || pkTrait->GetSequenceUnitBuildingClass() != eBuildingClass || pkTrait->GetSequenceUnits().empty() || !HasTrait(eTrait))
+		{
+			continue;
+		}
+
+		paeUnits = &pkTrait->GetSequenceUnits();
+		eMarkBuilding = pkTrait->GetSequenceUnitMarkBuilding();
+		return true;
+	}
+
+	return false;
+}
+
+bool CvPlayerTraits::IsAnyRoadConnectedCityYieldChange() const
+{
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		if(m_iRoadConnectedCityYieldChange[iYield] != 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+bool CvPlayerTraits::IsAnyRailroadConnectedCityYieldChange() const
+{
+	for(int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+	{
+		if(m_iRailroadConnectedCityYieldChange[iYield] != 0)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 /// Reset data members
 void CvPlayerTraits::Reset()
 {
@@ -4104,6 +4251,8 @@ void CvPlayerTraits::Reset()
 	m_iLuxuryHappinessRetention = 0;
 	m_iExtraHappinessPerLuxury = 0; // NQMP GJS - New Netherlands UA
 	m_iExtraSpies = 0;
+	m_iGreatWriterCultureModifier = 0;
+	m_iStartingDefenseUnitChange = 0;
 	m_iHappinessPerReligion = 0; // NQMP GJS - New Ottoman UA
 #ifdef SKIRM_TRAIT_MAJORITY_RELIGION_POPULATION_LOSS
 	m_iMajorityReligionPopulationLoss = 0;
@@ -4334,6 +4483,9 @@ void CvPlayerTraits::Reset()
 	{
 		m_iExtraYieldThreshold[iYield] = 0;
 		m_iFreeCityYield[iYield] = 0;
+		m_iRoadConnectedCityYieldChange[iYield] = 0;
+		m_iRailroadConnectedCityYieldChange[iYield] = 0;
+		m_iYieldFromKillsNearBorders[iYield] = 0;
 		m_iYieldChangeStrategicResources[iYield] = 0;
 		m_iYieldChangeLuxuryResources[iYield] = 0; // NQMP GJS - New Netherlands UA
 		m_iYieldChangeNaturalWonder[iYield] = 0;
@@ -7610,17 +7762,36 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 #ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
 	RefreshCityYieldChangesPerForeignTradeRoute();
 #endif
+
+	if (uiVersion >= 35)
+	{
+		kStream >> m_iGreatWriterCultureModifier;
+		kStream >> m_iStartingDefenseUnitChange;
+		ArrayWrapper<int> kRoadConnectedCityYieldChange(NUM_YIELD_TYPES, m_iRoadConnectedCityYieldChange);
+		kStream >> kRoadConnectedCityYieldChange;
+		ArrayWrapper<int> kRailroadConnectedCityYieldChange(NUM_YIELD_TYPES, m_iRailroadConnectedCityYieldChange);
+		kStream >> kRailroadConnectedCityYieldChange;
+		ArrayWrapper<int> kYieldFromKillsNearBorders(NUM_YIELD_TYPES, m_iYieldFromKillsNearBorders);
+		kStream >> kYieldFromKillsNearBorders;
+	}
+	else
+	{
+		m_iGreatWriterCultureModifier = 0;
+		m_iStartingDefenseUnitChange = 0;
+		for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+		{
+			m_iRoadConnectedCityYieldChange[iYield] = 0;
+			m_iRailroadConnectedCityYieldChange[iYield] = 0;
+			m_iYieldFromKillsNearBorders[iYield] = 0;
+		}
+	}
 }
 
 /// Serialization write
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-#ifdef SKIRM_RANDOM_UA
-	const uint uiVersion = 34;
-#else
-	const uint uiVersion = 34;
-#endif
+	const uint uiVersion = 35;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -7962,6 +8133,12 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << (int)m_eRandomGrantedUBClass;
 	kStream << (int)m_eRandomGrantedUBType;
 #endif
+
+	kStream << m_iGreatWriterCultureModifier;
+	kStream << m_iStartingDefenseUnitChange;
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iRoadConnectedCityYieldChange);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iRailroadConnectedCityYieldChange);
+	kStream << ArrayWrapper<int>(NUM_YIELD_TYPES, m_iYieldFromKillsNearBorders);
 }
 
 // PRIVATE METHODS

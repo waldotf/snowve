@@ -13,6 +13,7 @@
 
 /// Constructor
 CvUnitEntry::CvUnitEntry(void) :
+	m_iUpgradeGoldCost(0),
 	m_iProductionCost(0),
 	m_iFaithCost(0),
 	m_bRequiresFaithPurchaseEnabled(false),
@@ -214,6 +215,7 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 		return false;
 
 	//Basic Properties
+	m_iUpgradeGoldCost = kResults.GetInt("UpgradeGoldCost");
 	m_iProductionCost = kResults.GetInt("Cost");
 	m_iFaithCost = kResults.GetInt("FaithCost");
 	m_bRequiresFaithPurchaseEnabled = kResults.GetBool("RequiresFaithPurchaseEnabled");
@@ -540,6 +542,11 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 }
 
 /// Shields to construct the unit
+int CvUnitEntry::GetUpgradeGoldCost() const
+{
+	return m_iUpgradeGoldCost;
+}
+
 int CvUnitEntry::GetProductionCost() const
 {
 	return m_iProductionCost;

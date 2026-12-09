@@ -386,6 +386,10 @@ public:
 	CvArea* waterArea() const;
 
 	CvUnit* GetGarrisonedUnit() const;
+	// Knights of the Round Table: the hidden buildings of the garrison's promotions (UnitPromotions.GarrisonBuilding)
+	void UpdateGarrisonPromotionBuildings();
+	// Knights of the Round Table: the next unit of the owner's Trait_SequenceUnits when this city completes a building
+	void DoTraitSequenceUnit(BuildingTypes eBuilding);
 
 	CvPlot* getRallyPlot() const;
 	void setRallyPlot(CvPlot* pPlot);
@@ -461,6 +465,11 @@ public:
 	int GetJONSCulturePerTurnFromGreatWorks() const;
 
 	int GetJONSCulturePerTurnFromTraits() const;
+	int GetRoadConnectionTraitYield(YieldTypes eIndex) const;
+	int GetRailroadConnectionTraitYield(YieldTypes eIndex) const;
+	bool IsRailroadConnectionTraitEra() const;
+	int GetNumRoadConnectedCities() const;
+	int GetNumRailroadConnectedCities() const;
 
 	int GetJONSCulturePerTurnFromReligion() const;
 	void ChangeJONSCulturePerTurnFromReligion(int iChange);
@@ -1169,6 +1178,11 @@ protected:
 	FAutoVariable<bool, CvCity> m_bOccupied;
 	FAutoVariable<bool, CvCity> m_bPuppet;
 	bool m_bIgnoreCityForHappiness;
+
+	void UpdateRoadConnectedCities();
+	int CountRouteConnectedCities(bool bRailroadOnly) const;
+	int m_iNumRoadConnectedCities;
+	int m_iNumRailroadConnectedCities;
 	FAutoVariable<bool, CvCity> m_bEverCapital;
 	FAutoVariable<bool, CvCity> m_bIndustrialRouteToCapital;
 	FAutoVariable<bool, CvCity> m_bFeatureSurrounded;

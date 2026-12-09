@@ -28,6 +28,7 @@ public:
 	virtual bool CacheResults(Database::Results& kResults, CvDatabaseUtility& kUtility);
 
 	// Accessor Functions (Non-Arrays)
+	int GetUpgradeGoldCost() const;
 	int GetProductionCost() const;
 
 	int GetFaithCost() const;
@@ -216,6 +217,7 @@ public:
 
 private:
 
+	int m_iUpgradeGoldCost;
 	int m_iProductionCost;
 	int m_iFaithCost;
 	bool m_bRequiresFaithPurchaseEnabled;

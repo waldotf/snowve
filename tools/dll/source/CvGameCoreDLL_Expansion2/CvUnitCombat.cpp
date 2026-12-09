@@ -4041,6 +4041,30 @@ void CvUnitCombat::ApplyPostCombatTraitEffects(CvUnit* pkWinner, CvUnit* pkLoser
 		}
 	}
 
+	// Culture from kills on the winner's promotions (Sir Tristan), a percent of the killed unit's base strength
+	const int iCultureFromKills = pkWinner->GetPromotionCultureFromKills();
+	if (iCultureFromKills > 0)
+	{
+		int iCombatStrength = max(pkLoser->getUnitInfo().GetCombat(), pkLoser->getUnitInfo().GetRangedCombat());
+		if(iCombatStrength > 0)
+		{
+			int iValue = iCombatStrength * iCultureFromKills / 100;
+			kPlayer.changeJONSCulture(iValue);
+
+			CvString yieldString = "[COLOR_WHITE]+%d[ENDCOLOR][ICON_CULTURE]";
+
+			if(pkWinner->getOwner() == GC.getGame().getActivePlayer())
+			{
+				char text[256] = {0};
+				float fDelay = GC.getPOST_COMBAT_TEXT_DELAY() * 1.5f;
+				sprintf_s(text, yieldString, iValue);
+				GC.GetEngineUserInterface()->AddPopupText(pkLoser->getX(), pkLoser->getY(), text, fDelay);
+
+				iExistingDelay++;
+			}
+		}
+	}
+
 	// Earn bonuses for kills?
 	kPlayer.DoYieldsFromKill(pkWinner->getUnitType(), pkLoser->getUnitType(), pkLoser->getX(), pkLoser->getY(), pkLoser->isBarbarian(), iExistingDelay);
 
