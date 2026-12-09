@@ -148536,7 +148536,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <Replace Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_DESC"><Text>Each time the Capital grows, gain [ICON_GOLDEN_AGE] Golden Age points equal to the square of its population (100 when it grows to 10). The Capital receives an additional 10% [ICON_FOOD] Food carryover during Golden Ages. +2 [ICON_PRODUCTION] Production from Breweries, Censer Makers, Mints, Grocers, Textile Mills and Gemcutters. Starts the game with a Pioneer instead of a Settler.</Text></Replace>
   <Replace Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_SHORT_DESC"><Text>Gold Rush</Text></Replace>
   <!-- PRC (Snowve) -->
-  <Replace Tag="TXT_KEY_TRAIT_PRC_HRS_DESC"><Text>+25% [ICON_PRODUCTION] Production toward Granary, Water Mill, Aqueduct, Grocer, Stable, Hospital, Medical Lab, and Supermarket.</Text></Replace>
+  <Replace Tag="TXT_KEY_TRAIT_PRC_HRS_DESC"><Text>+25% [ICON_PRODUCTION] Production toward Granary, Water Mill, Aqueduct, Grocer, Stable, Hospital and Medical Lab.</Text></Replace>
   <Replace Tag="TXT_KEY_TRAIT_PRC_HRS_SHORT_DESC"><Text>Household Responsibility System</Text></Replace>
   <!-- Anglican England (Snowve) -->
   <Replace Tag="TXT_KEY_TRAIT_ANGLICAN_PRAYER_BOOK_DESC"><Text>Great Writers give 50% more [ICON_CULTURE] Culture when they write a Political Treatise, including Great Writers you are gifted.</Text></Replace>
