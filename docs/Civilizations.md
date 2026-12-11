@@ -3710,7 +3710,7 @@ Mounted unit that specializes in quick attacks. May only be built by the Shoshon
 
 *Cost 60, needs Pottery*
 
-Each source of Wheat, Bananas, Deer, and Bison worked by this City produce +1 Food.
+Each source of Wheat, Bananas, Deer, and Bison worked by this City produce +1 Food. Each source of Deer, Bison, and Furs worked by this City produce +1 Faith.
 
 Allows Food to be moved from this city along trade routes inside your civilization.
 

@@ -5741,6 +5741,11 @@
 				Hunting Grounds
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_GUNT_HELP">
+			<Text>
+				Each source of [ICON_RES_WHEAT] Wheat, [ICON_RES_BANANA] Bananas, [ICON_RES_DEER] Deer, and [ICON_RES_BISON] Bison worked by this City produce +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR]. Each source of [ICON_RES_DEER] Deer, [ICON_RES_BISON] Bison, and [ICON_RES_FUR] Furs worked by this City produce +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR].[NEWLINE][NEWLINE]Allows [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] to be moved from this city along trade routes inside your civilization.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HACIENDA"> 
 			<Text>
 				Hacienda

@@ -8,6 +8,7 @@
 
 ### Fixes
 
+- Shoshone: the Hunting Grounds tooltip now shows the +1 Faith from Deer, Bison and Furs (it showed the plain Granary text).
 - Bavaria: the Schloss now also gets +1 Production when Art of War is completed, like for every other tree (it was missing).
 
 ## 8.5.3-B4.7.1
