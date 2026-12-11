@@ -36,6 +36,7 @@
   - Water Mill and Garden (Palmyra): own text; they need no River or Lake, the Garden gives +20% Great People.
   - Tercio (Spain): +20% against mounted units.
   - Colorado (Bolivia): base Combat Strength 35, same +200% bonus against armored units as the Anti-Tank Rifle.
+  - East India Company: +4 Gold and +20% Gold in its city (text said +10%).
 - Bavaria: the Schloss now also gets +1 Production when Art of War is completed, like for every other tree (it was missing).
 
 ## 8.5.3-B4.7.1

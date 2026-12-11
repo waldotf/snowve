@@ -5370,7 +5370,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_EAST_INDIA_STRATEGY"> 
 			<Text>
-				The East India Company increases the amount of [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] a city generates. Trade routes other players make to a city with an East India Company will generate an extra 4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for the city owner and the trade route owner gains an additional 2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for the trade route.
+				The East India Company gives +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +20% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in its city. Trade routes other players make to a city with an East India Company will generate an extra 4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for the city owner and the trade route owner gains an additional 2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for the trade route.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_EIFFEL_TOWER"> 
@@ -6646,7 +6646,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_NATIONAL_TREASURY_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Must have built a Market in all Cities. The cost goes up the more cities there are in the empire. Gain an additional trade route slot and +10% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in the city in which it is built. Trade routes other players make to a city with an East India Company will generate an extra 4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for the city owner and the trade route owner gains an additional 2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Must have built a Market in all Cities. The cost goes up the more cities there are in the empire. Gain an additional trade route slot, +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] and +20% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in the city in which it is built. Trade routes other players make to a city with an East India Company will generate an extra 4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for the city owner and the trade route owner gains an additional 2 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_NATIONAL_TREASURY_PEDIA"> 
