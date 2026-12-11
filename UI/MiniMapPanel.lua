@@ -90,6 +90,57 @@ Events.LoadScreenClose.Add( function()
 	end
 end );
 
+-- A civ's player disconnecting pauses the turn timer, and their return unpauses it if that pause still stands
+-- (Network.SendGiftUnit( -1, -200 - p ) and ( -1, -300 - p ), CvDllNetMessageHandler::ResponseGiftUnit, which also
+-- leaves a pause made by hand alone). Every client notes who left and is waited for; only the lowest-ID player still
+-- connected sends, so the host leaving needs no host migration. A repeat sent while views disagree is ignored by the
+-- DLL. "Back" means connected and done hot joining (loading back in), so the clock doesn't run during their load.
+local g_tAwaitingReconnect = {};
+
+local function IsDisconnectPauseSender( iSkipPlayer )
+	local iLocal = Game.GetActivePlayer();
+	for iPlayer = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		if iPlayer == iLocal then
+			return true;
+		end
+		if iPlayer ~= iSkipPlayer and Network.IsPlayerConnected( iPlayer ) then
+			return false;
+		end
+	end
+	-- An observer beyond the major civ slots sends only when no civ's player is connected
+	return true;
+end
+
+local function IsDisconnectPauseGame()
+	return PreGame.IsMultiplayerGame() and not PreGame.IsHotSeatGame()
+		and Game.IsOption( GameOptionTypes.GAMEOPTION_END_TURN_TIMER_ENABLED );
+end
+
+Events.MultiplayerGamePlayerDisconnected.Add( function( iPlayer )
+	if not IsDisconnectPauseGame() or iPlayer == nil or iPlayer < 0 or iPlayer >= GameDefines.MAX_MAJOR_CIVS
+		or PreGame.GetSlotStatus( iPlayer ) == SlotStatus.SS_OBSERVER or not Players[iPlayer]:IsAlive()
+		or Network.IsPlayerKicked( iPlayer ) then
+		return;
+	end
+	g_tAwaitingReconnect[iPlayer] = true;
+	if IsDisconnectPauseSender( iPlayer ) then
+		Network.SendGiftUnit( -1, -200 - iPlayer );
+	end
+end );
+
+local function CheckReconnects()
+	for iPlayer in pairs( g_tAwaitingReconnect ) do
+		if Network.IsPlayerConnected( iPlayer ) and not Network.IsPlayerHotJoining( iPlayer ) then
+			g_tAwaitingReconnect[iPlayer] = nil;
+			if IsDisconnectPauseSender( iPlayer ) then
+				Network.SendGiftUnit( -1, -300 - iPlayer );
+			end
+		end
+	end
+end
+Events.MultiplayerGamePlayerUpdated.Add( CheckReconnects );
+Events.MultiplayerHotJoinCompleted.Add( CheckReconnects );
+
 if(not Game.IsOption("GAMEOPTION_END_TURN_TIMER_ENABLED")) then
 	Controls.ResetTurnTimerButton:SetHide(true);
 end

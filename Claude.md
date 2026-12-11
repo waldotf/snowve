@@ -556,12 +556,15 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
 
 A per-player checkbox in the map options panel (`UI/MiniMapPanel.*`, saved as `bEnabledChumpCheck` in `SnowveData`,
 off unless ticked): asks before founding a city on a tile with none of the team's city spot marks (any setter, any
-target; marks hidden with the Player Indicators eye count too). The question says how far the nearest mark is.
+target; marks hidden with the Player Indicators eye count too), or while the player has the Culture for a policy
+(`getNextPolicyCost() <= getJONSCulture()` and `GetNumPoliciesCanBeAdopted() > 0`, as the "enough Culture" notification;
+not before the first city), since a new city raises the policy's cost. The question gives each reason that applies
+(`TXT_KEY_SNOWVE_CHUMP_CHECK_POLICY`, then the mark text with how far the nearest mark is).
 
 - **Caught in the DLL, not the UI**, so B, a rebound key and the button of either unit panel all go through it:
   `CvGame::handleAction`'s `MISSION_FOUND` branch (where the base game already asks before founding on an antiquity
-  site) holds the order while `s_bChumpCheck` is on and `IsSettlePlanMarkAt(getActiveTeam(), plot)` is false, and
-  calls `GameEvents.SnowveChumpCheck( iAction, iX, iY )` (`LuaSupport::CallHook`). handleAction runs only for this
+  site) holds the order while `s_bChumpCheck` is on and either reason applies, and
+  calls `GameEvents.SnowveChumpCheck( iAction, iX, iY, bNoMark, bPolicy )` (`LuaSupport::CallHook`). handleAction runs only for this
   player's own input, before anything is sent, so the flag is a plain static (`CvGame::SetChumpCheck`, Lua
   `Game.SetChumpCheck`; cleared in `uninit`), never saved or sent, and can differ between clients.
 - `UI/SnowveChumpCheck` (loaded from `UI/InGame.xml` after SnowveReload) sets the flag on load and on
@@ -790,6 +793,29 @@ game is a network one loaded from a save (`UI:IsLoadedGame()`) with the turn tim
 Turn Pauses graph, and posts `TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD`. The usual pause button unpauses. Main use:
 reloading a game to look at the graphs without the clock running out; also after a crash. Only the host sends it,
 so every client pauses at the same point in the message stream, and a player rejoining later sends nothing.
+
+## Turn timer paused while a player is disconnected (gift unit -200 - p / -300 - p)
+
+`UI/MiniMapPanel.lua`: when a civ's player disconnects (`Events.MultiplayerGamePlayerDisconnected`; not observers,
+dead civs or kicks), the lowest-ID player still connected sends `Network.SendGiftUnit( -1, -200 - p )`; every client
+remembers p, and once p is connected and done hot joining (`MultiplayerGamePlayerUpdated` / `MultiplayerHotJoinCompleted`)
+the same rule sends `-300 - p`. The lowest-ID sender, not the host, so the host leaving needs no migration handling.
+`CvDllNetMessageHandler::ResponseGiftUnit` pauses the timer unless it is already paused by hand, records p in
+`CvGame::m_iDisconnectPauseMask`, and unpauses once the mask empties. A manual pause/unpause (-7), a timer reset and a new
+turn (`resetTurnTimer`) clear the mask, so a reconnect then changes nothing: the timer is only unpaused if the pause
+is still the disconnect's. Repeats are ignored (bit already set / not set). Not saved; Pitboss skips it. Counts toward
+nobody's Turn Pauses. Text `TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_DISCONNECT` / `_RESUMED_RECONNECT`.
+
+## Replay graph "Time with Turn Ended" (REPLAYDATASET_TURNENDEDTIME, ID 120)
+
+Seconds each human civ's turn sat ended while another human was still playing, as a running total over the game;
+network games only, ungrouped. `CvGame::UpdateTurnEndedTime` (each `CvGame::update`) adds the wall-clock time since
+its last call, at most 10 s a call, to `CvPlayer::m_iTurnEndedMs` for every alive human civ with
+`gDLL->HasReceivedTurnComplete` (the scoreboard's check mark), as long as at least one is still playing: once all are
+done the turn is processing and counts for nobody. Paused time counts. Zeroed when the game turn changes.
+`GatherPerTurnReplayStats` records the last recorded value (an earlier turn if the civ was the AI's meanwhile) plus
+this turn's seconds, so a loaded game goes on from the graph without saving anything else. Each machine measures
+its own clock, so clients' values can differ by a fraction of a second a turn; nothing but the graph reads it.
 
 ## Reload from Autosave, Save and Reload (UI/SnowveReload.*, UI/SnowveReloadUtils.lua)
 

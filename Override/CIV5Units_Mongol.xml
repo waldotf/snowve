@@ -74,6 +74,13 @@
 	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD">
 		<Text>Turn timer paused after loading a save. Press pause to resume it.</Text>
 	</Row>
+	<!-- CvDllNetMessageHandler::ResponseGiftUnit -200 - p / -300 - p: a player disconnected / is back (UI/MiniMapPanel.lua) -->
+	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_DISCONNECT">
+		<Text>{1_PlyrName} disconnected. Turn timer paused until they are back.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_RESUMED_RECONNECT">
+		<Text>{1_PlyrName} is back. Turn timer running again.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_MISMATCH">
 		<Text>{1_PlyrName}'s turn reset differed on this machine; the game may have desynced. Consider reloading.</Text>
 	</Row>
@@ -1057,7 +1064,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_OPTION_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Chump Check[ENDCOLOR][NEWLINE]Ask before founding a city on a tile with no city spot marked.
+			[COLOR_POSITIVE_TEXT]Chump Check[ENDCOLOR][NEWLINE]Ask before founding a city on a tile with no city spot marked, or while you have enough [ICON_CULTURE] Culture for a Social Policy.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_TITLE"> 
@@ -1073,6 +1080,11 @@
 	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_NEAREST"> 
 		<Text>
 			The nearest city spot is {1_Num} {1_Num: plural 1?tile; other?tiles;} away.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_POLICY">
+		<Text>
+			You have enough [ICON_CULTURE] Culture for a Social Policy, and a new city raises its cost. Found a city before adopting it?
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_YES"> 
@@ -121576,6 +121588,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_REPLAY_DATA_ACTIONRESETS">
 			<Text>
 				Actions Reset
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNENDEDTIME">
+			<Text>
+				Time with Turn Ended (seconds)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_HAPPINESSFROMLUXURIES">

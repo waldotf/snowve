@@ -1119,6 +1119,7 @@ void CvPlayer::uninit()
 	m_iMaxNumBuilders = 0;
 	m_iTurnPauseCount = 0;
 	m_iTurnResetCount = 0;
+	m_iTurnEndedMs = 0;
 	m_iCityStrengthMod = 0;
 	m_iCityGrowthMod = 0;
 	m_iCapitalGrowthMod = 0;
@@ -3993,6 +3994,17 @@ void CvPlayer::ChangeMaxNumBuilders(int iChange)
 	{
 		SetMaxNumBuilders(GetMaxNumBuilders() + iChange);
 	}
+}
+
+//	--------------------------------------------------------------------------------
+void CvPlayer::ChangeTurnEndedMs(int iChange)
+{
+	m_iTurnEndedMs += iChange;
+}
+
+void CvPlayer::ResetTurnEndedMs()
+{
+	m_iTurnEndedMs = 0;
 }
 
 //	--------------------------------------------------------------------------------
@@ -28283,6 +28295,24 @@ void CvPlayer::GatherPerTurnReplayStats(int iGameTurn)
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_TURNRESETS"), iGameTurn, GetTurnResetCount());
 
 		setReplayDataValue(getReplayDataSetIndex("REPLAYDATASET_ACTIONRESETS"), iGameTurn, GetActionResetCount());
+
+		// Time with Turn Ended, in seconds, a running total: this turn's time on top of the last turn recorded (an
+		// earlier turn if the civ was the AI's for a while). Read back from the graph, so a loaded game goes on from it.
+		{
+			const unsigned int uiSet = getReplayDataSetIndex("REPLAYDATASET_TURNENDEDTIME");
+			int iTotal = 0;
+			if(uiSet < m_ReplayDataSetValues.size())
+			{
+				const TurnData& kData = m_ReplayDataSetValues[uiSet];
+				TurnData::const_iterator it = kData.lower_bound((unsigned int)iGameTurn);
+				if(it != kData.begin())
+				{
+					--it;
+					iTotal = std::max(0, it->second);
+				}
+			}
+			setReplayDataValue(uiSet, iGameTurn, iTotal + (m_iTurnEndedMs + 500) / 1000);
+		}
 
 	}
 }
