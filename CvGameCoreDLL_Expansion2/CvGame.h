@@ -398,6 +398,7 @@ public:
 	void DoDealsTurn();
 	int GetTurnResetLastTurnOption() const;
 	bool UpdateNoHumansPause();
+	void UpdateTurnEndedTime();
 	// High-contrast civ colors: a display setting each player turns on for themselves (map options panel); local only
 	static void SetHighContrastCivColors(bool bOn, bool bRefresh);
 	static bool IsHighContrastCivColors();
@@ -664,6 +665,9 @@ public:
 	// Snowve: no human players are left in a network game, so turns are held (UpdateNoHumansPause). Not saved:
 	// every client works it out again from the slots.
 	bool m_bNoHumansPause;
+	// UpdateTurnEndedTime: timeGetTime() at its last call (0: none yet) and the turn it counts for. Not saved.
+	unsigned int m_uiTurnEndedLastTick;
+	int m_iTurnEndedTurn;
 
 	bool AnyoneHasBuildingClass(BuildingClassTypes iBuildingClassType) const;
 

@@ -129,6 +129,8 @@ CvGame::CvGame() :
 	, m_iTurnTimerSpeedIndex(0)
 	, m_bIsPaused(false)
 	, m_iDisconnectPauseMask(0)
+	, m_uiTurnEndedLastTick(0)
+	, m_iTurnEndedTurn(-1)
 	, m_iAutocracyWorkerTerrainOption(-1)
 	, m_iMiddleCityStatesOption(-1)
 	, m_iUniversityScienceCostOption(-1)
@@ -1726,6 +1728,8 @@ void CvGame::update()
 
 		{
 			sendPlayerOptions();
+
+			UpdateTurnEndedTime();
 
 			if(getTurnSlice() == 0 && !isPaused())
 			{
@@ -8435,6 +8439,63 @@ void CvGame::DoDealsTurn()
 	}
 	m_iDealsTurnDone = iTurn;
 	m_kGameDeals.DoTurn();
+}
+
+//	--------------------------------------------------------------------------------
+// The "Time with Turn Ended" graph (REPLAYDATASET_TURNENDEDTIME, CvPlayer::GatherPerTurnReplayStats): in a network
+// game, each human civ whose turn is ended (turn complete received, the scoreboard's check mark) gets the wall-clock
+// time since the last update while at least one other human civ is still playing. Once all are done the turn is
+// processing, which counts for nobody. A paused timer still counts: they are still waiting. Measured on each machine,
+// so values can differ by a fraction of a second between clients; only the graph uses them.
+void CvGame::UpdateTurnEndedTime()
+{
+	const unsigned int uiNow = (unsigned int)timeGetTime();
+	const unsigned int uiDelta = (m_uiTurnEndedLastTick == 0) ? 0 : uiNow - m_uiTurnEndedLastTick;
+	m_uiTurnEndedLastTick = uiNow;
+
+	if(!isNetworkMultiPlayer() || getGameState() != GAMESTATE_ON)
+	{
+		return;
+	}
+	if(m_iTurnEndedTurn != getGameTurn())
+	{
+		m_iTurnEndedTurn = getGameTurn();
+		for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+		{
+			GET_PLAYER((PlayerTypes)iI).ResetTurnEndedMs();
+		}
+		return;
+	}
+	// A hitch (loading, a long AI step) isn't counted beyond 10 s
+	const int iDelta = (int)std::min(uiDelta, 10000u);
+	if(iDelta <= 0)
+	{
+		return;
+	}
+
+	bool abEnded[MAX_MAJOR_CIVS];
+	bool bAnyPlaying = false;
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		const bool bCounts = kPlayer.isAlive() && kPlayer.isHuman() && !kPlayer.isObserver();
+		abEnded[iI] = bCounts && gDLL->HasReceivedTurnComplete((PlayerTypes)iI);
+		if(bCounts && !abEnded[iI])
+		{
+			bAnyPlaying = true;
+		}
+	}
+	if(!bAnyPlaying)
+	{
+		return;
+	}
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		if(abEnded[iI])
+		{
+			GET_PLAYER((PlayerTypes)iI).ChangeTurnEndedMs(iDelta);
+		}
+	}
 }
 
 //	--------------------------------------------------------------------------------

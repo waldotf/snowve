@@ -13003,6 +13003,13 @@ Fruitstrike
 			<Type>REPLAYDATASET_GOLDENAGEPOINTSLEFT</Type>
 			<Description>TXT_KEY_REPLAY_DATA_GOLDENAGEPOINTSLEFT</Description>
 		</Row>
+		<!-- Seconds a human civ's turn sat ended while another human still played, a running total; network games only.
+		     See CvGame::UpdateTurnEndedTime -->
+		<Row>
+			<ID>120</ID>
+			<Type>REPLAYDATASET_TURNENDEDTIME</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TURNENDEDTIME</Description>
+		</Row>
 	</ReplayDataSets>
 
 	<Table name="ResolutionDecisions">

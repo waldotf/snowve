@@ -803,6 +803,17 @@ turn (`resetTurnTimer`) clear the mask, so a reconnect then changes nothing: the
 is still the disconnect's. Repeats are ignored (bit already set / not set). Not saved; Pitboss skips it. Counts toward
 nobody's Turn Pauses. Text `TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_DISCONNECT` / `_RESUMED_RECONNECT`.
 
+## Replay graph "Time with Turn Ended" (REPLAYDATASET_TURNENDEDTIME, ID 120)
+
+Seconds each human civ's turn sat ended while another human was still playing, as a running total over the game;
+network games only, ungrouped. `CvGame::UpdateTurnEndedTime` (each `CvGame::update`) adds the wall-clock time since
+its last call, at most 10 s a call, to `CvPlayer::m_iTurnEndedMs` for every alive human civ with
+`gDLL->HasReceivedTurnComplete` (the scoreboard's check mark), as long as at least one is still playing: once all are
+done the turn is processing and counts for nobody. Paused time counts. Zeroed when the game turn changes.
+`GatherPerTurnReplayStats` records the last recorded value (an earlier turn if the civ was the AI's meanwhile) plus
+this turn's seconds, so a loaded game goes on from the graph without saving anything else. Each machine measures
+its own clock, so clients' values can differ by a fraction of a second a turn; nothing but the graph reads it.
+
 ## Reload from Autosave, Save and Reload (UI/SnowveReload.*, UI/SnowveReloadUtils.lua)
 
 The host's "Reload from Autosave" (a text button in the map options panel, network games only, not hot seat or

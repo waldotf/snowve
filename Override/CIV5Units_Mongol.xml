@@ -121585,6 +121585,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Actions Reset
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_REPLAY_DATA_TURNENDEDTIME">
+			<Text>
+				Time with Turn Ended (seconds)
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_REPLAY_DATA_HAPPINESSFROMLUXURIES">
 			<Text>
 				Happiness [ICON_HAPPINESS_1] from Luxuries

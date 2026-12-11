@@ -128,6 +128,10 @@ public:
 	void ChangeTurnPauseCount(int iChange);
 	int GetTurnResetCount() const;
 	void SetTurnResetCount(int iNum);
+	// Time with the turn ended this turn, in ms (CvGame::UpdateTurnEndedTime); the "Time with Turn Ended" graph
+	// (REPLAYDATASET_TURNENDEDTIME) adds it to its running total
+	void ChangeTurnEndedMs(int iChange);
+	void ResetTurnEndedMs();
 	void ChangeTurnResetCount(int iChange);
 
 	int GetNumUnitsWithUnitAI(UnitAITypes eUnitAIType, bool bIncludeBeingTrained = false, bool bIncludeWater = true);
@@ -2402,6 +2406,8 @@ protected:
 	// Turn timer statistics for enhanced graphs
 	int m_iTurnPauseCount;
 	int m_iTurnResetCount;
+	// Wall-clock time, measured on this machine, so not saved and not in sync: only the graph shows it
+	int m_iTurnEndedMs;
 
 	void doResearch();
 	void doWarnings();
