@@ -30,6 +30,12 @@
   - Entrepot (Portugal): next to a River, +1 Production, +1 Food on resources, +1 Gold on Luxuries.
   - Vo Khi (Vietnam): Marsh +3 Food and +1 Production, Jungle +1 Production, no Culture.
   - Longhouse, Crystal Forge and Field Hospital: allow Food trade routes too.
+  - Spartan Barracks: +2% military unit Production per 5 Faith.
+  - Floating Gardens (Aztecs): +10% Food.
+  - Walls of Babylon: +10 Defense and +60 HP.
+  - Water Mill and Garden (Palmyra): own text; they need no River or Lake, the Garden gives +20% Great People.
+  - Tercio (Spain): +20% against mounted units.
+  - Colorado (Bolivia): base Combat Strength 35, same +200% bonus against armored units as the Anti-Tank Rifle.
 - Bavaria: the Schloss now also gets +1 Production when Art of War is completed, like for every other tree (it was missing).
 
 ## 8.5.3-B4.7.1

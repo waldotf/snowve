@@ -51049,8 +51049,8 @@
 			<Type>BUILDING_WATERMILL_PALMYRA</Type> 
 			<Description>TXT_KEY_BUILDING_WATERMILL</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_WATERMILL_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_WATERMILL_STRATEGY</Strategy> 
-			<Help>TXT_KEY_BUILDING_WATERMILL_HELP</Help> 
+			<Strategy>TXT_KEY_BUILDING_WATERMILL_PALMYRA_HELP</Strategy> 
+			<Help>TXT_KEY_BUILDING_WATERMILL_PALMYRA_HELP</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
 			<Cost>75</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
@@ -51084,8 +51084,8 @@
 			<Type>BUILDING_GARDEN_PALMYRA</Type> 
 			<Description>TXT_KEY_BUILDING_GARDEN</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_GARDEN_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_GARDEN_STRATEGY</Strategy> 
-			<Help>TXT_KEY_BUILDING_GARDEN_HELP</Help> 
+			<Strategy>TXT_KEY_BUILDING_GARDEN_PALMYRA_HELP</Strategy> 
+			<Help>TXT_KEY_BUILDING_GARDEN_PALMYRA_HELP</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
 			<Cost>95</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
@@ -51186,7 +51186,7 @@
 			<Type>BUILDING_SPARTAN_BARRACKS</Type> 
 			<Description>TXT_KEY_BUILDING_SPARTAN_BARRACKS</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_BARRACKS_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_BARRACKS_STRATEGY</Strategy> 
+			<Strategy>TXT_KEY_BUILDING_SPARTAN_BARRACKS_HELP</Strategy> 
 			<Help>TXT_KEY_BUILDING_SPARTAN_BARRACKS_HELP</Help> 
 			<GoldMaintenance>1</GoldMaintenance> 
 			 <UnitProductionModifierPer5Faith>2</UnitProductionModifierPer5Faith>

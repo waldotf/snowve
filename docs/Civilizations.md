@@ -584,7 +584,7 @@ Fairly weak early-game military Unit. Only the Aztecs may build it. This Unit fi
 
 *Cost 75, needs The Wheel*
 
-+15% Food. Each worked Lake tile provides +2 Food.
++10% Food. Each worked Lake tile provides +2 Food.
 
 City must be built next to a River or Lake.
 
@@ -613,7 +613,7 @@ this Babylonian Unique Unit replaces the Composite Bowman. The Bowman is a bit w
 
 *Cost 65 (75), needs Masonry*
 
-Replaces Walls. Slightly cheaper and provides better defense.
+Replaces Walls. Costs 65 instead of 75 Production. +10 Combat Strength Defense and +60 HP (Walls: +5 and +50).
 
 ---
 
@@ -823,7 +823,7 @@ Expending a Great Artist improves the yield of Mines with +1 Production and expe
 
 *Combat Strength 35 (30), Moves 2, Cost 350, needs Dynamite*
 
-Unique Anti-Rank Rifle replacement for Bolivia. This unit is unlocked at Dynamite technology and gains +2 Combat Strength for every 5 Happiness the Empire has.
+Unique Anti-Tank Rifle replacement for Bolivia. This unit is unlocked at Dynamite technology and gains +2 Combat Strength for every 5 Happiness the Empire has.
 
 #### Comparsa Folklórica (replaces Great Musician)
 
@@ -3175,15 +3175,13 @@ Unique building for Palmyra. Replaces the Amphitheater. In addition to the typic
 
 *Cost 75, needs The Wheel*
 
-City must be built next to a River.
+Replaces the Water Mill. Unlike the Water Mill, the City does not need to be next to a River.
 
 #### Garden (replaces Garden)
 
 *Cost 95, needs Drama and Poetry*
 
-+25% Great People generation in this City.
-
-City must be built next to a River or Lake.
+Replaces the Garden. +20% Great People generation in this City (Garden: +25%). Unlike the Garden, the City does not need to be next to a River or Lake.
 
 ---
 
@@ -3885,7 +3883,7 @@ Doubles yield from Natural Wonders.
 
 *Combat Strength 26 (24), Moves 2, Cost 170, needs Gunpowder*
 
-Dominant military Unit of the Renaissance Era. Only Spain may build it. This Unit has a higher Combat Strength than the Musketman which it replaces, as well as the Bonus vs Mounted (50) promotion. However it is also more expensive to build.
+Dominant military Unit of the Renaissance Era. Only Spain may build it. This Unit has a higher Combat Strength than the Musketman which it replaces, as well as the +20% Combat Strength bonus vs mounted units. However it is also more expensive to build.
 
 ### Unique Building
 
@@ -3920,7 +3918,7 @@ Unique Spearman replacement. Only the Spartans may build it. Gains a 20% Combat 
 
 *Cost 75, needs Bronze Working*
 
-Unique Barracks replacement. Only the Spartans may build it. Spawns a free Helot unit in its city upon finishing construction. Provides +3% Military Unit Production for every 5 Faith per turn this city generates.
+Unique Barracks replacement. Only the Spartans may build it. Spawns a free Helot unit in its city upon finishing construction. Provides +2% Military Unit Production for every 5 Faith per turn this city generates.
 
 ---
 
