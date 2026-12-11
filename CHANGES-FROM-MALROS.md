@@ -42,7 +42,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 
 ## Civilizations
 
-- **Bavaria**: the Schloss gets its +1 Production for Feudalism when the tree is completed (was already with the opener).
+- **Bavaria**: the Schloss gets its +1 Production for Feudalism when the tree is completed (was already with the opener), and also for completing Art of War (was missing).
 - **Quebec** (René Lévesque): a city gets +1 Culture and +1 Gold for every 100 Gold spent in it. +1 Food in cities bordering another Quebec city, -1 Food in cities bordering another player. Cabane à Sucre needs a Lumbermill in the city.
 - **Prussia**: Zielstrebigkeit cannot be combined with Logistics or Blitz. Fleiss: +25% Combat Strength for all units, ranged included.
 - **Tibet**: +5 Faith on Mountain tiles in every city.

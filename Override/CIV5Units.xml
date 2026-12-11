@@ -212845,6 +212845,12 @@
 			<Yield>1</Yield> 
 		</Row>
 		<Row> 
+			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType> 
+			<ImprovementType>IMPROVEMENT_SCHLOSS</ImprovementType> 
+			<YieldType>YIELD_PRODUCTION</YieldType> 
+			<Yield>1</Yield> 
+		</Row>
+		<Row> 
 			<PolicyType>POLICY_THREE_FIELD</PolicyType> 
 			<ImprovementType>IMPROVEMENT_FARM</ImprovementType> 
 			<YieldType>YIELD_FOOD</YieldType> 
