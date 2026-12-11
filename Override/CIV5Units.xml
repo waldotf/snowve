@@ -48795,8 +48795,8 @@
 			<Type>BUILDING_STADE</Type> 
 			<Description>TXT_KEY_BUILDING_STADE</Description> 
 			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_THEATRE_STRATEGY</Strategy> 
-			<Help>TXT_KEY_BUILDING_THEATRE_HELP</Help> 
+			<Strategy>TXT_KEY_BUILDING_STADE_HELP</Strategy> 
+			<Help>TXT_KEY_BUILDING_STADE_HELP</Help> 
 			 
 			<Cost>175</Cost> 
 			<HurryCostModifier>1</HurryCostModifier> 
@@ -48878,7 +48878,7 @@
 			<Type>BUILDING_DARBAS</Type> 
 			<Description>TXT_KEY_BUILDING_DARBAS</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_OBSERVATORY_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_OBSERVATORY_STRATEGY</Strategy> 
+			<Strategy>TXT_KEY_BUILDING_DARBAS_HELP</Strategy> 
 			<Help>TXT_KEY_BUILDING_DARBAS_HELP</Help> 
 			<GoldMaintenance>1</GoldMaintenance> 
 			 
@@ -49252,8 +49252,8 @@
 			<Type>BUILDING_GRANDCANAL</Type> 
 			<Description>TXT_KEY_BUILDING_GRANDCANAL</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_EAST_INDIA_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_EAST_INDIA_STRATEGY</Strategy> 
-			<Help>TXT_KEY_BUILDING_NATIONAL_TREASURY_HELP</Help> 
+			<Strategy>TXT_KEY_BUILDING_GRANDCANAL_HELP</Strategy> 
+			<Help>TXT_KEY_BUILDING_GRANDCANAL_HELP</Help> 
 			<NeverCapture>true</NeverCapture> 
 			<NukeImmune>true</NukeImmune> 
 			<Cost>125</Cost> 
@@ -49347,7 +49347,7 @@
 			<Description>TXT_KEY_BUILDING_ORSZ</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_PALACE_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_PALACE_STRATEGY</Strategy> 
-			<Help>TXT_KEY_BUILDING_PALACE_HELP</Help> 
+			<Help>TXT_KEY_BUILDING_ORSZ_HELP</Help> 
 			<GoldMaintenance>1</GoldMaintenance> 
 			<MutuallyExclusiveGroup>2</MutuallyExclusiveGroup> 
 			<Capital>true</Capital> 
@@ -50662,8 +50662,8 @@
 			<Type>BUILDING_GERMANY_FORGE</Type> 
 			<Description>TXT_KEY_BUILDING_FORGE</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_FORGE_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_FORGE_STRATEGY</Strategy> 
-			<Help>TXT_KEY_BUILDING_FORGE_HELP</Help> 
+			<Strategy>TXT_KEY_BUILDING_GERMANY_FORGE_HELP</Strategy> 
+			<Help>TXT_KEY_BUILDING_GERMANY_FORGE_HELP</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
 			 
 			<Cost>122</Cost> 
@@ -50682,8 +50682,8 @@
 			<Type>BUILDING_GERMANY_STONE_WORKS</Type> 
 			<Description>TXT_KEY_BUILDING_STONE_WORKS</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_STONE_WORKS_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_STONE_WORKS_STRATEGY</Strategy> 
-			<Help>TXT_KEY_BUILDING_STONE_WORKS_HELP</Help> 
+			<Strategy>TXT_KEY_BUILDING_GERMANY_STONE_WORKS_HELP</Strategy> 
+			<Help>TXT_KEY_BUILDING_GERMANY_STONE_WORKS_HELP</Help> 
 			<GoldMaintenance>1</GoldMaintenance> 
 			 
 			<Cost>75</Cost> 
@@ -292659,8 +292659,8 @@
 			<Type>UNIT_TACHANKA</Type> 
 			<Description>TXT_KEY_UNIT_TACHANKA</Description> 
 			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_RENAISSANCE_CANNON_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_UNIT_CANNON_STRATEGY</Strategy> 
-			<Help>TXT_KEY_UNIT_HELP_CANNON</Help> 
+			<Strategy>TXT_KEY_UNIT_TACHANKA_HELP</Strategy> 
+			<Help>TXT_KEY_UNIT_TACHANKA_HELP</Help> 
 			<Combat>14</Combat> 
 			<RangedCombat>21</RangedCombat> 
 			<Cost>190</Cost> 

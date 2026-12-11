@@ -395,7 +395,7 @@ Fast and powerful early game Mounted Unit. Weak to Spearmen.
 
 *Cost 175 (200), needs Education*
 
-Compared to the Observatory, the Darbas has +2 Culture. The Darbas provides +2 Culture and +2 Science on mountains.
+Replaces the Observatory. +3 Science and +2 Culture. +2 Science and +2 Culture on Mountain tiles. No Science from Tundra tiles.
 
 ---
 
@@ -663,7 +663,7 @@ An infantry unit that specializes fighting in rough terrain and against wounded 
 
 *Cost 175 (200), needs Physics*
 
-It cannot provide more Happiness than there are Citizens in a city. City must have a Colosseum.
+Replaces the Zoo. +2 Food and +3 Gold, no Gold maintenance. It cannot provide more Happiness than there are Citizens in a city. Does not need a Colosseum in the city.
 
 ---
 
@@ -803,6 +803,8 @@ Unique Great General replacement for Bohemia. The Tabor grants the Logistics pro
 *Cost 122, needs Metal Casting*
 
 Spawns a Glass resource, if available, on an unimproved tile within 2 tiles of the city.
+
+Allows Food and Production to be moved from this city along trade routes inside your civilization.
 
 ---
 
@@ -1442,7 +1444,7 @@ One of the first gunpowder units of the game. Only the French may build it. This
 
 #### Chateau
 
-A Chateau must be built adjacent to a Luxury resource. It may not be adjacent to another Chateau. It provides the same +50% defense bonus as a Fort. Must be built by the French.
+A Chateau must be built adjacent to a Luxury resource. It may not be adjacent to another Chateau. It provides a 30% Combat Strength Defense modifier. Must be built by the French.
 
 ---
 
@@ -1558,9 +1560,9 @@ Unique German Bank replacement. Trade routes other players make to a city with a
 
 *Cost 75, needs Calendar*
 
-Each source of Marble and Stone worked by this City produce +1 Production.
+Each source of Marble, Stone and Obsidian worked by this City produces +1 Production.
 
-City must have at least one of these resources improved with a Quarry.
+Unlike the Stone Works, it needs none of these resources near the City.
 
 #### Forge (replaces Forge)
 
@@ -1570,9 +1572,9 @@ City must have at least one of these resources improved with a Quarry.
 
 +15% Production when building Land Units.
 
-Each source of Iron worked by this City produces +1 Production.
+Each source of Iron, Coal and Aluminum worked by this City produces +1 Production.
 
-City must have a mined source of Iron nearby.
+Unlike the Forge, it needs no Iron near the City.
 
 ---
 
@@ -1873,7 +1875,7 @@ Indicates this City is the Capital of the empire. Contains 1 slot for a Great Wo
 
 Connecting other Cities to the Capital by Road will produce additional Gold.
 
-+3 Production, +3 Science, +3 Gold
++3 Production, +3 Science, +4 Gold, +1 Culture. +25% Great People generation in this City.
 
 ---
 
@@ -1919,7 +1921,7 @@ Cities get +5% Production for each other city building the same building; they g
 
 *Moves 4*
 
-May be expended to hurry production. Stationing the Skald in a city provides the city with +20% Military unit Production.
+May be expended to hurry production. Stationing the Skald in a city provides the city with +33% Military unit Production.
 
 #### Gunnar (replaces Spearman)
 
@@ -2060,7 +2062,9 @@ Strong, front-line land Unit of the Classical Era. Only the Iroquois may build i
 
 *Cost 82 (122), needs Metal Casting*
 
-+1 Production from each worked Forest tile.
++1 Production from each worked Forest and Jungle tile.
+
+Allows Food and Production to be moved from this city along trade routes inside your civilization.
 
 ---
 
@@ -2436,21 +2440,15 @@ Barracks and Armories provide +1 Food, +1 Culture, and +1 Happiness in the City.
 
 Unique Great General. Only Macedonia may earn it. Base Combat Strength scales with era.
 
-Ancient = 12
+Ancient and Classical = 14
 
-Classical = 15
+Medieval = 22
 
-Medieval =23
+Renaissance = 28
 
-Renaissance =30
+Industrial = 37
 
-Industrial = 40
-
-Modern = 65
-
-Atomic = 80
-
-Information = 100
+Modern and later = 65
 
 #### Companion Cavalry (replaces Horseman)
 
@@ -2836,7 +2834,7 @@ Mounted unit that specializes in Desert warfare and protecting Moroccan lands. R
 
 #### Kasbah
 
-A Kasbah can only be built on a Desert tile. It provides one additional Food, Production, and Gold. It also provides the same +50% defense bonus as a Fort. Must be built in Moroccan territory.
+A Kasbah can only be built on a Desert or Plains tile. It provides one additional Food, Production, and Gold. It also provides a 30% Combat Strength Defense modifier. Must be built in Moroccan territory.
 
 ---
 
@@ -3011,7 +3009,7 @@ Front-line land Unit of the Classical Era. Only Normandy may build it. Unlike th
 
 #### Motte and Bailey
 
-Built by Norman Swordsmen, the Motte and Bailey provides +100% Combat Strength Defensive Strength for any Unit stationed in this Tile.
+Built by Workers and Pedites. Provides a 30% Combat Strength Defense modifier. +1 Production; +1 Food and +1 Gold with Guilds, +1 Culture with Chivalry. Can be built on resources; two may not be adjacent.
 
 ---
 
@@ -3403,7 +3401,7 @@ City must be built next to a River.
 
 #### Entrepot
 
-A Feitoria can only be built in a City-State's lands, on a coastal tile without a resource. It provides to you one copy of each Luxury Resource type that City-State has connected, regardless of your status with that City-State, but that copy cannot be traded. It also provides the same +50% defense bonus as a Fort. Can only be built by the Portuguese.
+Can only be built next to a River, also on resources, which it connects. Two Entrepots may not be adjacent. +1 Production; +1 Food on resource tiles and +1 Gold on Luxury resources. +1 Food with Civil Service, +1 Culture with Acoustics. Provides a 15% Combat Strength Defense modifier. Can only be built by the Portuguese.
 
 ---
 
@@ -4325,7 +4323,7 @@ Available at Acoustics, this unit is weaker and takes more damage than the Rifle
 
 *Combat Strength 14, Ranged Strength 21 (22), Moves 4 (2), Cost 190 (210), needs Gunpowder*
 
-Powerful Renaissance Era Siege Unit. Must set up prior to firing.
+Mounted ranged unit of the Renaissance Era. Unlike the Cannon it replaces, it does not need to set up before firing and has 4 Movement, but it has no bonus against Cities and cannot fire over obstacles.
 
 ### Unique Building
 
@@ -4388,6 +4386,8 @@ Receive Blitz if trained during a WLTKD.
 *Cost 122, needs Metal Casting*
 
 Provides all units trained in this city the Medic 1 promotion. Constructed 50% faster if the the city constructing it is undergoing a WLTKD.
+
+Allows Food and Production to be moved from this city along trade routes inside your civilization.
 
 ---
 
@@ -4470,7 +4470,7 @@ First gunpowder Unit of the game. Fairly cheap and powerful.
 
 National Wonder (each player may build one)
 
-Must have built a Market in all Cities. The cost goes up the more cities there are in the empire. Gain an additional trade route slot and +10% Gold in the city in which it is built. Trade routes other players make to a city with an East India Company will generate an extra 4 Gold for the city owner and the trade route owner gains an additional 2 Gold.
+Must have built a Market in all Cities. The cost goes up the more cities there are in the empire. Gain two additional trade route slots, +8 Happiness and +20% Gold in the city in which it is built. Trade routes other players make to this city generate an extra 8 Gold for the city owner, and the trade route owner gains an additional 4 Gold.
 
 ---
 
@@ -4495,7 +4495,7 @@ The Saethwyr replaces the Crossbowmen. It comes with the Indirect Fire promotion
 
 #### Caer
 
-Provides a 30% Combat Strength Defense modifier. +3 Gold, +1 Culture and +1 Production. +1 Culture with Acoustics.
+Must be built on Hills. Provides a 25% Combat Strength Defense modifier. +3 Gold, +1 Culture and +1 Production. +1 Culture with Acoustics.
 
 ---
 

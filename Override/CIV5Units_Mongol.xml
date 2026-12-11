@@ -5304,7 +5304,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DARBAS_HELP"> 
 			<Text>
-				Compared to the Observatory, the Darbas has +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. The Darbas provides +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] on mountains.
+				Replaces the Observatory. +3 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] and +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. +2 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] and +2 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] on Mountain tiles. No [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR] from Tundra tiles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_DIFFERENCE_ENGINE"> 
@@ -5465,6 +5465,11 @@
 				Forge
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_GERMANY_FORGE_HELP">
+			<Text>
+				+1 [ICON_RES_IRON] Iron resource.[NEWLINE][NEWLINE]+15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Land Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_IRON] Iron, [ICON_RES_COAL] Coal and [ICON_RES_ALUMINUM] Aluminum worked by this City produces +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]Unlike the Forge, it needs no [ICON_RES_IRON] Iron near the City.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_FORGE_HELP"> 
 			<Text>
 				+1 [ICON_RES_IRON] Iron resource.[NEWLINE][NEWLINE]+15% [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] when building Land Units.[NEWLINE][NEWLINE]Each source of [ICON_RES_IRON] Iron worked by this City produces +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]City must have a mined source of Iron nearby.
@@ -5576,6 +5581,11 @@
 		<Replace Tag="TXT_KEY_BUILDING_GRANDCANAL"> 
 			<Text>
 				Grand Canal of Venice
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_GRANDCANAL_HELP">
+			<Text>
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Must have built a Market in all Cities. The cost goes up the more cities there are in the empire. Gain two additional trade route slots, +8 [ICON_HAPPINESS_1] Happiness and +20% [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] in the city in which it is built. Trade routes other players make to this city generate an extra 8 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] for the city owner, and the trade route owner gains an additional 4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GRANDSTAND"> 
@@ -6232,7 +6242,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_LONGHOUSE_HELP"> 
 			<Text>
-				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from each worked Forest tile.
+				+1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from each worked Forest and Jungle tile.[NEWLINE][NEWLINE]Allows [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] to be moved from this city along trade routes inside your civilization.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_LONGHOUSE_PEDIA"> 
@@ -6370,7 +6380,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MEAD_HALL_STRATEGY"> 
 			<Text>
-				The Mead Hall increases [ICON_HAPPINESS_1] Happiness and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] by 2.
+				The Mead Hall increases [ICON_HAPPINESS_1] Happiness by 3 and [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] by 1.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_MEDICAL_LAB"> 
@@ -6757,6 +6767,11 @@
 		<Replace Tag="TXT_KEY_BUILDING_ORSZ"> 
 			<Text>
 				Orszaggyules
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_ORSZ_HELP">
+			<Text>
+				Indicates this City is the [ICON_CAPITAL] Capital of the empire. Contains 1 slot for a Great Work of Art.[NEWLINE][NEWLINE][ICON_CONNECTED] Connecting other Cities to the [ICON_CAPITAL] Capital by Road will produce additional [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE]+3 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], +3 [COLOR_BLUEK][ICON_RESEARCH] Science[ENDCOLOR], +4 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR]. +25% [ICON_GREAT_PEOPLE] Great People generation in this City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OUTREMER"> 
@@ -7261,6 +7276,11 @@
 				Stade
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_STADE_HELP">
+			<Text>
+				Replaces the Zoo. +2 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], no [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] maintenance. It cannot provide more [ICON_HAPPINESS_1] Happiness than there are [ICON_CITIZEN] Citizens in a city. Does not need a Colosseum in the city.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STADIUM_DESC"> 
 			<Text>
 				Stadium
@@ -7355,6 +7375,11 @@
 		<Replace Tag="TXT_KEY_BUILDING_STONE_WORKS"> 
 			<Text>
 				Stone Works
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_GERMANY_STONE_WORKS_HELP">
+			<Text>
+				Each source of [ICON_RES_MARBLE] Marble, [ICON_RES_STONE] Stone and [ICON_RES_OBSIDIAN] Obsidian worked by this City produces +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].[NEWLINE][NEWLINE]Unlike the Stone Works, it needs none of these resources near the City.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STONE_WORKS_HELP"> 
@@ -7726,7 +7751,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VOKHI_HELP"> 
 			<Text>
-				In addition to the regular effects of an Armory, the Vo Khi provides the Woodsman promotion to melee and gunpowder units, +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Jungle and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Marsh. 15% of [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] is carried over after a new [ICON_CITIZEN] Citizen is born.
+				In addition to the regular effects of an Armory, the Vo Khi provides the Woodsman promotion to melee and gunpowder units, +3 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Marsh and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] from Jungle. 15% of [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] is carried over after a new [ICON_CITIZEN] Citizen is born.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VOLK"> 
@@ -8092,7 +8117,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_FEITORIA_HELP"> 
 			<Text>
-				Constructs an Entrepot which improves all but pasture resources, and provides a defensive bonus.
+				Constructs an Entrepot, which improves the tile and its resource and provides a defensive bonus.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_FEITORIA_REC"> 
@@ -8232,7 +8257,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOTTE_BAILEY_HELP"> 
 			<Text>
-				+100% [ICON_STRENGTH] Defensive Strength for any Unit stationed in this Tile. Any enemy unit which ends its turn next to the Motte and Bailey takes 3 damage. Does NOT consume the unit.
+				+30% [ICON_STRENGTH] Defensive Strength for any Unit stationed in this Tile. Does NOT consume the unit.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_MOTTE_BAILEY_REC"> 
@@ -30237,7 +30262,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_CHATEAU_HELP"> 
 			<Text>
-				A Chateau must be built adjacent to a Luxury resource.  It may not be adjacent to another Chateau. It provides the same +50% defense bonus as a Fort. Must be built by the French.
+				A Chateau must be built adjacent to a Luxury resource.  It may not be adjacent to another Chateau. It provides a 30% [ICON_STRENGTH] Defense modifier. Must be built by the French.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_CHATEAU_TEXT"> 
@@ -30367,12 +30392,12 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_FEITORIA_HELP"> 
 			<Text>
-				A Feitoria can only be built in a City-State's lands, on a coastal tile without a resource.  It provides to you one copy of each Luxury Resource type that City-State has connected, regardless of your status with that City-State, but that copy cannot be traded.  It also provides the same +50% defense bonus as a Fort. Can only be built by the Portuguese.
+				Can only be built next to a River, also on resources, which it connects. Two Entrepots may not be adjacent. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]; +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] on resource tiles and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] on Luxury resources. +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] with Civil Service, +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] with Acoustics. Provides a 15% [ICON_STRENGTH] Defense modifier. Can only be built by the Portuguese.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_FEITORIA_TEXT"> 
 			<Text>
-			May only be constructed along rivers. Provides a 15% [ICON_STRENGTH] Defense modifier. Two Feitorias may not be constructed adjacent to each other. +1 [ICON_PRODUCTION] Production when built on any resource tile as well as +1 [ICON_GOLD] Gold when built on a Luxury resource. Connects Strategic and Luxury resources. +1 [ICON_CULTURE] Food at Civil Service and +1 [ICON_CULTURE] Culture at Acoustics.
+			Can only be built next to a River, also on resources, which it connects. Two Entrepots may not be adjacent. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]; +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] on resource tiles and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] on Luxury resources. +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] with Civil Service, +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] with Acoustics. Provides a 15% [ICON_STRENGTH] Defense modifier. Can only be built by the Portuguese.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_FISHINGBOATS"> 
@@ -30457,12 +30482,12 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_KASBAH_HELP"> 
 			<Text>
-				A Kasbah can only be built on a Desert tile.  It provides one additional [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR]. It also provides the same +50% defense bonus as a Fort. Must be built in Moroccan territory.
+				A Kasbah can only be built on a Desert or Plains tile. It provides one additional [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR], and [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR]. It also provides a 30% [ICON_STRENGTH] Defense modifier. Must be built in Moroccan territory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_KASBAH_TEXT"> 
 			<Text>
-				A Kasbah is a type of medina (a walled quarter in a city) found in the countryside, usually a small settlement on a hilltop or hillside. Originally the home for a tribal chieftain or important Islamic imam, the Kasbah is characterized by high-walled, windowless houses and narrow, winding streets. It is usually dominated by a single fortified tower. Kasbahs were common along the North African coast and Middle East until the early 1900s. Building a Kasbah was a mark of wealth, influence, and power for Moroccan and Algerian families of Arab descent.[NEWLINE][NEWLINE]A Kasbah can only be built on a Desert tile.
+				A Kasbah is a type of medina (a walled quarter in a city) found in the countryside, usually a small settlement on a hilltop or hillside. Originally the home for a tribal chieftain or important Islamic imam, the Kasbah is characterized by high-walled, windowless houses and narrow, winding streets. It is usually dominated by a single fortified tower. Kasbahs were common along the North African coast and Middle East until the early 1900s. Building a Kasbah was a mark of wealth, influence, and power for Moroccan and Algerian families of Arab descent.[NEWLINE][NEWLINE]A Kasbah can only be built on a Desert or Plains tile.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_LANDMARK_TEXT"> 
@@ -30547,7 +30572,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_HELP"> 
 			<Text>
-				Built by Norman Swordsmen, the Motte and Bailey provides +100% [ICON_STRENGTH] Defensive Strength for any Unit stationed in this Tile.
+				Built by Workers and Pedites. Provides a 30% [ICON_STRENGTH] Defense modifier. +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]; +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] with Guilds, +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] with Chivalry. Can be built on resources; two may not be adjacent.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOTTE_BAILEY_TEXT"> 
@@ -125169,7 +125194,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HETAIROI_STRATEGY"> 
 			<Text>
-				Unique [ICON_GREAT_GENERAL] Great General. Only Macedonia may earn it. Base [ICON_STRENGTH] Combat Strength scales with era.[NEWLINE]Ancient = 12[NEWLINE]Classical = 15[NEWLINE]Medieval =23[NEWLINE]Renaissance =30[NEWLINE]Industrial = 40[NEWLINE]Modern = 65[NEWLINE]Atomic = 80[NEWLINE]Information = 100
+				Unique [ICON_GREAT_GENERAL] Great General. Only Macedonia may earn it. Base [ICON_STRENGTH] Combat Strength scales with era.[NEWLINE]Ancient and Classical = 14[NEWLINE]Medieval = 22[NEWLINE]Renaissance = 28[NEWLINE]Industrial = 37[NEWLINE]Modern and later = 65
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HITTITE_WARCHARIOT"> 
@@ -126182,6 +126207,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_UNIT_TACHANKA"> 
 			<Text>
 				Tachanka
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_TACHANKA_HELP">
+			<Text>
+				Mounted ranged unit of the Renaissance Era. Unlike the Cannon it replaces, it does not need to set up before firing and has 4 [ICON_MOVES] Movement, but it has no bonus against Cities and cannot fire over obstacles.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_TANK"> 
@@ -131567,16 +131597,16 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Caer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE_HELP">
-			<Text>Provides a 30% [ICON_STRENGTH] Defense modifier. +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [ICON_PRODUCTION] Production. +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] with Acoustics.</Text>
+			<Text>Must be built on Hills. Provides a 25% [ICON_STRENGTH] Defense modifier. +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]. +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] with Acoustics.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIVILOPEDIA_MC_SCOTTISH_CLAN_CASTLE_PEDIA">
-			<Text>Provides a 30% [ICON_STRENGTH] Defense modifier. +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [ICON_PRODUCTION] Production. +1[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] with Acoustics.</Text>
+			<Text>Must be built on Hills. Provides a 25% [ICON_STRENGTH] Defense modifier. +3 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and +1 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR]. +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] with Acoustics.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_MC_SCOTTISH_CLAN_CASTLE">
 			<Text>Construct a [LINK=IMPROVEMENT_MC_SCOTTISH_CLAN_CASTLE]Caer[\LINK]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_MC_SCOTTISH_CLAN_CASTLE_HELP">
-			<Text>A Caer increases the [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR] yield of the tile (and[COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] + [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] yield, after Architecture and Gunpowder are researched). The Caer also boosts the defensive strength of units stationed on the tiles.</Text>
+			<Text>A Caer increases the [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR], [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] and [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] yield of the tile. The Caer also boosts the defensive strength of units stationed on the tile.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_MC_SCOTTISH_CLAN_CASTLE_REC">
 			<Text>It will help with the defense of the tile!</Text>
@@ -133873,7 +133903,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Crystal Forge</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_GLASS_WORKSHOP_HELP">
-			<Text>Spawns a [ICON_RES_GLASS] Glass resource, if available, on an unimproved tile within 2 tiles of the city.</Text>
+			<Text>Spawns a [ICON_RES_GLASS] Glass resource, if available, on an unimproved tile within 2 tiles of the city.[NEWLINE][NEWLINE]Allows [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] to be moved from this city along trade routes inside your civilization.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_MC_HAWAIIAN_KOA">
 			<Text>Koa</Text>
@@ -134957,7 +134987,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Field Hospital</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_FIELD_HOSPITAL_HELP">
-			<Text>Provides all units trained in this city the Medic 1 promotion. Constructed 50% faster if the the city constructing it is undergoing a WLTKD.</Text>
+			<Text>Provides all units trained in this city the Medic 1 promotion. Constructed 50% faster if the the city constructing it is undergoing a WLTKD.[NEWLINE][NEWLINE]Allows [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] and [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] to be moved from this city along trade routes inside your civilization.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_ROYAL_MARINE">
 			<Text>Royal Marine</Text>
@@ -134966,7 +134996,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Receive [COLOR_POSITIVE_TEXT]Blitz[ENDCOLOR] if trained during a WLTKD.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_SKALD_STRATEGY">
-			<Text>May be expended to hurry production. Stationing the Skald in a city provides the city with +20% Military unit [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].</Text>
+			<Text>May be expended to hurry production. Stationing the Skald in a city provides the city with +33% Military unit [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR].</Text>
 		</Row>
 		
 			<Row Tag="TXT_KEY_MC_ZIMBABWE_DESC">

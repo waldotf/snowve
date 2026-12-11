@@ -17,6 +17,19 @@
   - Rock-Cut Tomb (Nabataea): land trade routes from the city have +50% range and +2 Gold.
   - Staatsmuseum (Boers), Hippodrome (Byzantium) and Hammam (Ottomans): own text with their bonus; they need no Amphitheater or Monument.
   - Baray (Khmer), Cabane à Sucre (Quebec) and Tribal Council (Blackfoot): the Civilopedia no longer shows the Aqueduct, Mint or National Epic text.
+- Texts that contradicted the data now match it (no gameplay change):
+  - Caer (Wales): 25% defense, Hills only; its yields need no tech.
+  - Darbas (Armenia), Stade (Belgium), Stone Works and Forge (Germany), Tachanka (Ukraine): own text instead of the replaced building's or unit's; the German buildings need no resource nearby.
+  - Grand Canal (Venice): two trade route slots, +8 Happiness, +20% Gold, 8/4 Gold from foreign trade routes.
+  - Orszaggyules (Hungary): +4 Gold and +25% Great People in the city.
+  - Mead Hall (Franks): +3 Happiness, +1 Culture.
+  - Hetairoi (Macedonia): Combat Strength by era 14/22/28/37/65.
+  - Skald: +33% military unit Production.
+  - Kasbah (Morocco): Desert or Plains, 30% defense. Chateau (France): 30% defense.
+  - Motte and Bailey (Normans): 30% defense, no damage to adjacent enemies, built by Workers and Pedites.
+  - Entrepot (Portugal): next to a River, +1 Production, +1 Food on resources, +1 Gold on Luxuries.
+  - Vo Khi (Vietnam): Marsh +3 Food and +1 Production, Jungle +1 Production, no Culture.
+  - Longhouse, Crystal Forge and Field Hospital: allow Food trade routes too.
 - Bavaria: the Schloss now also gets +1 Production when Art of War is completed, like for every other tree (it was missing).
 
 ## 8.5.3-B4.7.1
