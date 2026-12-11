@@ -791,6 +791,18 @@ Turn Pauses graph, and posts `TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD`. The usu
 reloading a game to look at the graphs without the clock running out; also after a crash. Only the host sends it,
 so every client pauses at the same point in the message stream, and a player rejoining later sends nothing.
 
+## Turn timer paused while a player is disconnected (gift unit -200 - p / -300 - p)
+
+`UI/MiniMapPanel.lua`: when a civ's player disconnects (`Events.MultiplayerGamePlayerDisconnected`; not observers,
+dead civs or kicks), the lowest-ID player still connected sends `Network.SendGiftUnit( -1, -200 - p )`; every client
+remembers p, and once p is connected and done hot joining (`MultiplayerGamePlayerUpdated` / `MultiplayerHotJoinCompleted`)
+the same rule sends `-300 - p`. The lowest-ID sender, not the host, so the host leaving needs no migration handling.
+`CvDllNetMessageHandler::ResponseGiftUnit` pauses the timer unless it is already paused by hand, records p in
+`CvGame::m_iDisconnectPauseMask`, and unpauses once the mask empties. A manual pause/unpause (-7), a timer reset and a new
+turn (`resetTurnTimer`) clear the mask, so a reconnect then changes nothing: the timer is only unpaused if the pause
+is still the disconnect's. Repeats are ignored (bit already set / not set). Not saved; Pitboss skips it. Counts toward
+nobody's Turn Pauses. Text `TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_DISCONNECT` / `_RESUMED_RECONNECT`.
+
 ## Reload from Autosave, Save and Reload (UI/SnowveReload.*, UI/SnowveReloadUtils.lua)
 
 The host's "Reload from Autosave" (a text button in the map options panel, network games only, not hot seat or

@@ -128,6 +128,7 @@ CvGame::CvGame() :
 	, m_fLastTurnTimerReading(-1.f)
 	, m_iTurnTimerSpeedIndex(0)
 	, m_bIsPaused(false)
+	, m_iDisconnectPauseMask(0)
 	, m_iAutocracyWorkerTerrainOption(-1)
 	, m_iMiddleCityStatesOption(-1)
 	, m_iUniversityScienceCostOption(-1)
@@ -4999,6 +5000,7 @@ void CvGame::resetTurnTimer(bool resetGameTurnStart)
 		m_timeSinceGameTurnStart.Start();
 	}
 	m_bIsPaused = false;
+	m_iDisconnectPauseMask = 0;
 }
 
 //	--------------------------------------------------------------------------------
@@ -10683,6 +10685,7 @@ void CvGame::Read(FDataStream& kStream)
 	kStream >> m_fPreviousTurnLen;
 	kStream >> m_fTimeElapsed;
 	kStream >> m_bIsPaused;
+	m_iDisconnectPauseMask = 0;
 
 	kStream >> m_bScoreDirty;
 	kStream >> m_bCircumnavigated;

@@ -74,6 +74,13 @@
 	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD">
 		<Text>Turn timer paused after loading a save. Press pause to resume it.</Text>
 	</Row>
+	<!-- CvDllNetMessageHandler::ResponseGiftUnit -200 - p / -300 - p: a player disconnected / is back (UI/MiniMapPanel.lua) -->
+	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_DISCONNECT">
+		<Text>{1_PlyrName} disconnected. Turn timer paused until they are back.</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_RESUMED_RECONNECT">
+		<Text>{1_PlyrName} is back. Turn timer running again.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_RESET_MISMATCH">
 		<Text>{1_PlyrName}'s turn reset differed on this machine; the game may have desynced. Consider reloading.</Text>
 	</Row>
