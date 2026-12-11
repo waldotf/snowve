@@ -9,6 +9,14 @@
 ### Fixes
 
 - Shoshone: the Hunting Grounds tooltip now shows the +1 Faith from Deer, Bison and Furs (it showed the plain Granary text).
+- Texts of unique buildings and units that showed the text of the building or unit they replace, or left out an effect (no gameplay change):
+  - Khambar (Bulgaria): +1 Gold from Cattle and Wheat.
+  - Divan (Afghanistan): allows Food trade routes.
+  - Stave Church (Norway) and Vo Khi (Vietnam): 15% of Food is carried over after a new Citizen is born.
+  - Pittore (Italy): its Golden Age lasts 50% longer.
+  - Rock-Cut Tomb (Nabataea): land trade routes from the city have +50% range and +2 Gold.
+  - Staatsmuseum (Boers), Hippodrome (Byzantium) and Hammam (Ottomans): own text with their bonus; they need no Amphitheater or Monument.
+  - Baray (Khmer), Cabane à Sucre (Quebec) and Tribal Council (Blackfoot): the Civilopedia no longer shows the Aqueduct, Mint or National Epic text.
 - Bavaria: the Schloss now also gets +1 Production when Art of War is completed, like for every other tree (it was missing).
 
 ## 8.5.3-B4.7.1

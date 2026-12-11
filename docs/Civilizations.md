@@ -202,6 +202,8 @@ Performs a 2 range ranged attack instead of a melee attack.
 
 +1 Horse resource.
 
+Allows Food to be moved from this city along trade routes inside your civilization.
+
 ---
 
 ## Akkad
@@ -773,7 +775,7 @@ Basic Infantry Unit of the Modern Era.
 
 *Cost 150 (175), needs Guilds*
 
-The Opera House is a Renaissance-era building which increases a city's Culture. The city needs to have an Amphitheater in order to construct the Opera House. Contains 1 slot for a Great Work of Music.
+Replaces the Opera House. +2 Production and 1 Musician specialist slot. Does not need an Amphitheater in the city.
 
 ---
 
@@ -927,7 +929,7 @@ Powerful Medieval Mounted Unit, weak to Pikemen.
 
 *Cost 55 (60), needs Pottery*
 
-Each source of Wheat, Bananas, Deer, and Bison worked by this City produce +1 Food.
+Each source of Wheat, Bananas, Deer, and Bison worked by this City produce +1 Food. Each source of Cow Cattle and Wheat worked by this City produce +1 Gold.
 
 Allows Food to be moved from this city along trade routes inside your civilization.
 
@@ -983,7 +985,7 @@ Fast and powerful early game Mounted Unit. Weak to Spearmen. Only the Byzantines
 
 *Cost 75, needs Mathematics*
 
-The Amphitheater increases the Culture of a city, speeding the growth of the city's territory and the civilization's acquisition of Social Policies. The city must contain a Monument (or a Stele) before the Amphitheater can be constructed. Contains 1 slot for a Great Work of Writing.
+Replaces the Amphitheater. +2 Faith. Does not need a Monument in the city.
 
 ---
 
@@ -2131,7 +2133,7 @@ Unique to Israel. Replaces the National College. In addition, this building yiel
 
 *Moves 4*
 
-A Great Artist can create a Great Work of Art (generates both Culture and Tourism) that is placed in the nearest city that has an appropriate building with an empty slot (like the Palace, a Museum, or a Cathedral). A Great Artist can also create a Golden Age. Great Artists are expended when used either of these ways.
+Unique Italian Great Artist. The Golden Age it starts lasts 50% longer.
 
 #### Latin Knight (replaces Knight)
 
@@ -2911,7 +2913,7 @@ Receive a free Rock-Cut Tomb in your capital.
 
 *Cost 100 (75), needs Trapping*
 
-Unique Building for Nabataea. Unlike the Circus that it replaces, it provides +2 Food and has no requirements though is more expensive. In addition, every Trade Route Departing the city yields an additional Food.
+Unique Building for Nabataea. Unlike the Circus that it replaces, it provides +2 Food and has no requirements though is more expensive. In addition, every Trade Route Departing the city yields an additional Food. Land trade routes from this city have +50% range and +2 Gold.
 
 ---
 
@@ -3063,7 +3065,7 @@ Strong, front-line land Unit of the mid-game that specializes in operating in Sn
 
 *Cost 100, needs Philosophy*
 
-The Stave Church increases the Faith of a city. The city must contain a Shrine before the Stave Church can be constructed. +1 Faith from Silver Mining Luxuries, and Iron.
+The Stave Church increases the Faith of a city. The city must contain a Shrine before the Stave Church can be constructed. +1 Faith from Silver Mining Luxuries, and Iron. 15% of Food is carried over after a new Citizen is born.
 
 ---
 
@@ -3142,7 +3144,7 @@ One of the first gunpowder units of the game. Only the Ottomans may build it. Th
 
 *Cost 75, needs Engineering*
 
-The Amphitheater increases the Culture of a city, speeding the growth of the city's territory and the civilization's acquisition of Social Policies. The city must contain a Monument (or a Stele) before the Amphitheater can be constructed. Contains 1 slot for a Great Work of Writing.
+Replaces the Amphitheater. +2 Happiness. Does not need a Monument in the city.
 
 ---
 

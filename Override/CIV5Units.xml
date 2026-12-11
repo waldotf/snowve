@@ -48815,7 +48815,8 @@
 			<Type>BUILDING_STAAATSMUSEUM</Type> 
 			<Description>TXT_KEY_BUILDING_STAATSMUSEUM</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_STAATSMUSEUM_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_OPERA_HOUSE_STRATEGY</Strategy> 
+			<Strategy>TXT_KEY_BUILDING_STAATSMUSEUM_HELP</Strategy> 
+			<Help>TXT_KEY_BUILDING_STAATSMUSEUM_HELP</Help> 
 			<GoldMaintenance>1</GoldMaintenance> 
 			 
 			<Cost>150</Cost> 
@@ -48838,7 +48839,7 @@
 			<Description>TXT_KEY_BUILDING_KHAMBAR</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_GRANARY_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_GRANARY_STRATEGY</Strategy> 
-			<Help>TXT_KEY_BUILDING_GRANARY_HELP</Help> 
+			<Help>TXT_KEY_BUILDING_KHAMBAR_HELP</Help> 
 			<GoldMaintenance>1</GoldMaintenance> 
 			 
 			<Cost>55</Cost> 
@@ -49232,7 +49233,7 @@
 			<Type>BUILDING_BARAY</Type> 
 			<Description>TXT_KEY_BUILDING_BARAY</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_AQUEDUCT_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_AQUEDUCT_STRATEGY</Strategy> 
+			<Strategy>TXT_KEY_BUILDING_BARAY_HELP</Strategy> 
 			<Help>TXT_KEY_BUILDING_BARAY_HELP</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
 			<Cost>95</Cost> 
@@ -49646,6 +49647,7 @@
 			<Description>TXT_KEY_BUILDING_STAVE_DESC</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_STAVE_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_STAVE_CHURCH_STRATEGY</Strategy> 
+			<Help>TXT_KEY_BUILDING_STAVE_CHURCH_STRATEGY</Help> 
 			<GoldMaintenance>2</GoldMaintenance> 
 			<Cost>100</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
@@ -49699,7 +49701,8 @@
 			<Type>BUILDING_HIPPODROME</Type> 
 			<Description>TXT_KEY_BUILDING_HIPPODROME</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_AMPHITHEATER_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_AMPHITHEATER_STRATEGY</Strategy> 
+			<Strategy>TXT_KEY_BUILDING_HIPPODROME_HELP</Strategy> 
+			<Help>TXT_KEY_BUILDING_HIPPODROME_HELP</Help> 
 			<NeverCapture>true</NeverCapture> 
 			<Cost>75</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
@@ -49933,7 +49936,8 @@
 			<Type>BUILDING_HAMMAM</Type> 
 			<Description>TXT_KEY_BUILDING_HAMMAM</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_AMPHITHEATER_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_AMPHITHEATER_STRATEGY</Strategy> 
+			<Strategy>TXT_KEY_BUILDING_HAMMAM_HELP</Strategy> 
+			<Help>TXT_KEY_BUILDING_HAMMAM_HELP</Help> 
 			<GoldMaintenance>1</GoldMaintenance> 
 			<Cost>75</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
@@ -50697,7 +50701,7 @@
 			<Type>BUILDING_TRIBAL_COUNCIL</Type> 
 			<Description>TXT_KEY_BUILDING_TRIBAL_COUNCIL</Description> 
 			<Civilopedia>TXT_KEY_BUILDING_NATIONAL_EPIC_PEDIA</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_NATIONAL_EPIC_STRATEGY</Strategy> 
+			<Strategy>TXT_KEY_BUILDING_TRIBAL_COUNCIL_HELP</Strategy> 
 			<Help>TXT_KEY_BUILDING_TRIBAL_COUNCIL_HELP</Help> 
 			 
 			<NeverCapture>true</NeverCapture> 
@@ -50720,7 +50724,7 @@
 			<Description>TXT_KEY_BUILDING_DIVAN</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_CARAVANSARY_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_BUILDING_CARAVANSARY_STRATEGY</Strategy> 
-			<Help>TXT_KEY_BUILDING_CARAVANSARY_HELP</Help> 
+			<Help>TXT_KEY_BUILDING_DIVAN_HELP</Help> 
 			 
 			<Cost>90</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
@@ -51724,7 +51728,7 @@
 			<Type>BUILDING_CABANE</Type> 
 			<Description>TXT_KEY_BUILDING_CABANE</Description> 
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINT_TEXT</Civilopedia> 
-			<Strategy>TXT_KEY_BUILDING_MINT_STRATEGY</Strategy> 
+			<Strategy>TXT_KEY_BUILDING_CABANE_HELP</Strategy> 
 			<Help>TXT_KEY_BUILDING_CABANE_HELP</Help> 
 			<Cost>100</Cost> 
 			<HurryCostModifier>25</HurryCostModifier> 
@@ -292224,6 +292228,7 @@
 			<Description>TXT_KEY_UNIT_ITALARTIST</Description> 
 			<Civilopedia>TXT_KEY_CIV5_GREATARTISTS_TEXT</Civilopedia> 
 			<Strategy>TXT_KEY_UNIT_GREAT_ARTIST_STRATEGY</Strategy> 
+			<Help>TXT_KEY_UNIT_ITALARTIST_HELP</Help> 
 			<Cost>-1</Cost> 
 			<Moves>4</Moves> 
 			<Class>UNITCLASS_ARTIST</Class> 

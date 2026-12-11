@@ -5774,6 +5774,11 @@
 				Hammam
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_HAMMAM_HELP">
+			<Text>
+				Replaces the Amphitheater. +2 [ICON_HAPPINESS_1] Happiness. Does not need a Monument in the city.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HANGING_GARDEN"> 
 			<Text>
 				Hanging Gardens
@@ -5884,6 +5889,11 @@
 		<Replace Tag="TXT_KEY_BUILDING_HIPPODROME"> 
 			<Text>
 				Hippodrome
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_HIPPODROME_HELP">
+			<Text>
+				Replaces the Amphitheater. +2 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR]. Does not need a Monument in the city.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HOSPITAL"> 
@@ -6092,6 +6102,11 @@
 		<Replace Tag="TXT_KEY_BUILDING_KHAMBAR"> 
 			<Text>
 				Khambar
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_KHAMBAR_HELP">
+			<Text>
+				Each source of [ICON_RES_WHEAT] Wheat, [ICON_RES_BANANA] Bananas, [ICON_RES_DEER] Deer, and [ICON_RES_BISON] Bison worked by this City produce +1 [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR]. Each source of [ICON_RES_COW] Cattle and [ICON_RES_WHEAT] Wheat worked by this City produce +1 [COLOR_YELLOWK][ICON_GOLD] Gold[ENDCOLOR].[NEWLINE][NEWLINE]Allows [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] to be moved from this city along trade routes inside your civilization.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_KNYAZ"> 
@@ -7216,6 +7231,11 @@
 				Staatsmuseum
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_STAATSMUSEUM_HELP">
+			<Text>
+				Replaces the Opera House. +2 [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and 1 Musician specialist slot. Does not need an Amphitheater in the city.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAATSMUSEUM_STRATEGY"> 
 			<Text>
 				The Staatsmuseum is a Boer-unique building which increases the city's output of [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] (especially when housing Great Works). It comes pre-built with 1 Great Work. A European civs capturing a city with a Staatsmuseum will gain VP for capturing artifact(s). It replaces the Museum.
@@ -7284,7 +7304,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAVE_CHURCH_STRATEGY"> 
 			<Text>
-				The Stave Church increases the [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] of a city. The city must contain a Shrine before the Stave Church can be constructed. +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from [ICON_RES_SILVER] Mining Luxuries, and [ICON_RES_IRON] Iron.
+				The Stave Church increases the [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] of a city. The city must contain a Shrine before the Stave Church can be constructed. +1 [COLOR_BEIGEK][ICON_PEACE] Faith[ENDCOLOR] from [ICON_RES_SILVER] Mining Luxuries, and [ICON_RES_IRON] Iron. 15% of [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] is carried over after a new [ICON_CITIZEN] Citizen is born.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAVE_DESC"> 
@@ -7706,7 +7726,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VOKHI_HELP"> 
 			<Text>
-				In addition to the regular effects of an Armory, the Vo Khi provides the Woodsman promotion to melee and gunpowder units, +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Jungle and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Marsh.
+				In addition to the regular effects of an Armory, the Vo Khi provides the Woodsman promotion to melee and gunpowder units, +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR] from Jungle and +1 [COLOR_PURPLEK][ICON_CULTURE] Culture[ENDCOLOR], [COLOR_BROWNK][ICON_PRODUCTION] Production[ENDCOLOR] and [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] from Marsh. 15% of [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] is carried over after a new [ICON_CITIZEN] Citizen is born.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_VOLK"> 
@@ -125294,6 +125314,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				Pittore
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ITALARTIST_HELP">
+			<Text>
+				Unique Italian Great Artist. The [ICON_GOLDEN_AGE] Golden Age it starts lasts 50% longer.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_JAPANESE_SAMURAI"> 
 			<Text>
 				Samurai
@@ -134918,6 +134943,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_DIVAN">
 			<Text>Divan</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_DIVAN_HELP">
+			<Text>+1 [ICON_RES_HORSE] Horse resource.[NEWLINE][NEWLINE]Allows [COLOR_GREENK][ICON_FOOD] Food[ENDCOLOR] to be moved from this city along trade routes inside your civilization.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_JEZA">
 			<Text>Jezailchi</Text>
@@ -148183,7 +148211,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
   <!-- Nabataea (Snowve) -->
   <Replace Tag="TXT_KEY_BUILDING_MC_KOKH"><Text>Rock-Cut Tomb</Text></Replace>
   <Replace Tag="TXT_KEY_CIV5_MC_KOKH_TEXT"><Text>Perhaps the best known feature of Nabataean culture were the intricate rock-cut façades of their tombs. The tomb façades draw upon a rich array of Hellenistic and Near Eastern architecture and, in this sense, their architecture reflects the diverse and different cultures with which the Nabateans traded, interacted, and even intermarried (King Aretas IV''s daughter was married to Herod Antipas, the son of Herod the Great, whose mother was also Nabataean). Many of the tombs contain niches or small chambers for burials, cut into the stone walls. No human remains have ever been found in any of the tombs, and the exact funerary practices of the Nabataeans remain unknown.</Text></Replace>
-  <Replace Tag="TXT_KEY_BUILDING_MC_KOKH_HELP"><Text>Unique Building for Nabataea. Unlike the Circus that it replaces, it provides +2 [ICON_FOOD] Food and has no requirements though is more expensive. In addition, every Trade Route Departing the city yields an additional [ICON_FOOD] Food.</Text></Replace>
+  <Replace Tag="TXT_KEY_BUILDING_MC_KOKH_HELP"><Text>Unique Building for Nabataea. Unlike the Circus that it replaces, it provides +2 [ICON_FOOD] Food and has no requirements though is more expensive. In addition, every Trade Route Departing the city yields an additional [ICON_FOOD] Food. Land trade routes from this city have +50% range and +2 [ICON_GOLD] Gold.</Text></Replace>
   <!-- Golden State (Snowve) -->
   <Replace Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY"><Text>Silicon Valley</Text></Replace>
   <Replace Tag="TXT_KEY_BUILDING_CALIFORNIA_SILICON_VALLEY_PEDIA"><Text>Silicon Valley is a region in Northern California that is a global center for high technology and innovation. Located in the southern part of the San Francisco Bay Area, it corresponds roughly to the geographical area of the Santa Clara Valley. The term "Silicon Valley" refers to the area in which high-tech business has proliferated in Northern California, and it also serves as a general metonym for California's high-tech business sector. (Wikipedia)</Text></Replace>
