@@ -1064,7 +1064,7 @@
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_OPTION_TT"> 
 		<Text>
-			[COLOR_POSITIVE_TEXT]Chump Check[ENDCOLOR][NEWLINE]Ask before founding a city on a tile with no city spot marked.
+			[COLOR_POSITIVE_TEXT]Chump Check[ENDCOLOR][NEWLINE]Ask before founding a city on a tile with no city spot marked, or while you have enough [ICON_CULTURE] Culture for a Social Policy.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_TITLE"> 
@@ -1080,6 +1080,11 @@
 	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_NEAREST"> 
 		<Text>
 			The nearest city spot is {1_Num} {1_Num: plural 1?tile; other?tiles;} away.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_POLICY">
+		<Text>
+			You have enough [ICON_CULTURE] Culture for a Social Policy, and a new city raises its cost. Found a city before adopting it?
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_CHUMP_CHECK_YES"> 

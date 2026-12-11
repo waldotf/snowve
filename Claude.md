@@ -556,12 +556,15 @@ Ported from the skirm branch's `UI/InGame/SkirmSettlePlans.*`; the file header l
 
 A per-player checkbox in the map options panel (`UI/MiniMapPanel.*`, saved as `bEnabledChumpCheck` in `SnowveData`,
 off unless ticked): asks before founding a city on a tile with none of the team's city spot marks (any setter, any
-target; marks hidden with the Player Indicators eye count too). The question says how far the nearest mark is.
+target; marks hidden with the Player Indicators eye count too), or while the player has the Culture for a policy
+(`getNextPolicyCost() <= getJONSCulture()` and `GetNumPoliciesCanBeAdopted() > 0`, as the "enough Culture" notification;
+not before the first city), since a new city raises the policy's cost. The question gives each reason that applies
+(`TXT_KEY_SNOWVE_CHUMP_CHECK_POLICY`, then the mark text with how far the nearest mark is).
 
 - **Caught in the DLL, not the UI**, so B, a rebound key and the button of either unit panel all go through it:
   `CvGame::handleAction`'s `MISSION_FOUND` branch (where the base game already asks before founding on an antiquity
-  site) holds the order while `s_bChumpCheck` is on and `IsSettlePlanMarkAt(getActiveTeam(), plot)` is false, and
-  calls `GameEvents.SnowveChumpCheck( iAction, iX, iY )` (`LuaSupport::CallHook`). handleAction runs only for this
+  site) holds the order while `s_bChumpCheck` is on and either reason applies, and
+  calls `GameEvents.SnowveChumpCheck( iAction, iX, iY, bNoMark, bPolicy )` (`LuaSupport::CallHook`). handleAction runs only for this
   player's own input, before anything is sent, so the flag is a plain static (`CvGame::SetChumpCheck`, Lua
   `Game.SetChumpCheck`; cleared in `uninit`), never saved or sent, and can differ between clients.
 - `UI/SnowveChumpCheck` (loaded from `UI/InGame.xml` after SnowveReload) sets the flag on load and on

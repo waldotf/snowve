@@ -3322,7 +3322,8 @@ bool CvGame::canHandleAction(int iAction, CvPlot* pPlot, bool bTestVisible)
 //	--------------------------------------------------------------------------------
 /// Snowve: Chump Check, a setting each player turns on for themselves (map options panel, UI/SnowveChumpCheck.lua calls
 /// this when the game's UI loads and when the checkbox changes). While on, handleAction holds a found-city order whose
-/// tile has none of the team's city spot marks and calls GameEvents.SnowveChumpCheck(iAction, iX, iY); that context
+/// tile has none of the team's city spot marks, or that comes while the player has the Culture for a policy (a new
+/// city would raise its cost), and calls GameEvents.SnowveChumpCheck(iAction, iX, iY, bNoMark, bPolicy); that context
 /// asks the player and, on Yes, turns this off for one Game.HandleAction(iAction). handleAction only runs for the local
 /// player's own clicks and keys before anything is sent, so nothing here is game state and it can differ by client.
 static bool s_bChumpCheck = false;
@@ -3429,7 +3430,18 @@ void CvGame::handleAction(int iAction)
 					CvUnit* pkHeadSelectedUnit = GC.UnwrapUnitPointer(pHeadSelectedUnit.get());
 					CvPlot* pPlot = pkHeadSelectedUnit->plot();
 					ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
-					if(pPlot != NULL && s_bChumpCheck && pkScriptSystem != NULL && !IsSettlePlanMarkAt(getActiveTeam(), pPlot->GetPlotIndex()))
+					bool bChumpNoMark = false;
+					bool bChumpPolicy = false;
+					if(pPlot != NULL && s_bChumpCheck && pkScriptSystem != NULL)
+					{
+						bChumpNoMark = !IsSettlePlanMarkAt(getActiveTeam(), pPlot->GetPlotIndex());
+						// A policy the player can adopt now, as the "enough Culture" notification checks (CvPlayer::doTurn).
+						// Founding first raises its cost. Not the first city: policies cost nothing to wait for then.
+						CvPlayer& kActive = GET_PLAYER(getActivePlayer());
+						bChumpPolicy = kActive.getNumCities() > 0 && kActive.getNextPolicyCost() <= kActive.getJONSCulture()
+							&& kActive.GetPlayerPolicies()->GetNumPoliciesCanBeAdopted() > 0;
+					}
+					if(bChumpNoMark || bChumpPolicy)
 					{
 						// Snowve: Chump Check (see SetChumpCheck). The popup re-sends the action on Yes, which then
 						// gets the antiquity site question below if it applies.
@@ -3437,6 +3449,8 @@ void CvGame::handleAction(int iAction)
 						args->Push(iAction);
 						args->Push(pPlot->getX());
 						args->Push(pPlot->getY());
+						args->Push(bChumpNoMark);
+						args->Push(bChumpPolicy);
 						bool bResult = false;
 						LuaSupport::CallHook(pkScriptSystem, "SnowveChumpCheck", args.get(), bResult);
 						bSkipMissionAdd = true;
