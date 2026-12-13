@@ -13,6 +13,7 @@
 
 ### Fixes
 
+- Multiplayer: after a reload or a rejoin the game reported a desync once a player had founded a city with a free building (e.g. Colonialism's Monument). Two counters behind it were not saved; they no longer change.
 - Tokugawa Shogunate: the Shukuba now gives land trade routes +50% range and +2 Gold like the Caravansary it replaces.
 - Shoshone: the Hunting Grounds tooltip now shows the +1 Faith from Deer, Bison and Furs (it showed the plain Granary text).
 - Texts of unique buildings and units that showed the text of the building or unit they replace, or left out an effect (no gameplay change):
