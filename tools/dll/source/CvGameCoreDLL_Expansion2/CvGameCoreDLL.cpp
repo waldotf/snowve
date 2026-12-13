@@ -10,6 +10,7 @@
 #include "ICvDLLUserInterface.h"
 #include "Win32/FDebugHelper.h"
 #include "CvDllContext.h"
+#include "CvSkirmDesyncReport.h"
 #ifdef SKIRM_MP_DIAGNOSTICS
 #include "CvSkirmMpDiagnostics.h"
 #endif
@@ -40,6 +41,9 @@ BOOL APIENTRY DllMain(HANDLE hModule,
 		OutputDebugString("DLL_PROCESS_ATTACH\n");
 		FDebugHelper::GetInstance().LoadSymbols((HMODULE)hModule);
 		MalrosSyncMapScripts((HMODULE)hModule);	// as early as the DLL runs; see CvDllDatabaseUtility.cpp
+#ifdef SKIRM_DESYNC_REPORT
+		SkirmDesync::Init(hModule);
+#endif
 		// set timer precision
 #ifdef CVASSERT_ENABLE
 		MMRESULT iTimeSet = timeBeginPeriod(1);		// set timeGetTime and sleep resolution to 1 ms, otherwise it's 10-16ms

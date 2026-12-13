@@ -18,6 +18,7 @@
 #include "CvDllCity.h"
 #include "CvDllUnit.h"
 #include "CvDllCombatInfo.h"
+#include "CvSkirmDesyncReport.h"
 
 // include this after all other headers
 #include "LintFree.h"
@@ -3102,6 +3103,9 @@ void CvUnitCombat::ResolveNuclearCombat(const CvCombatInfo& kCombatInfo, uint ui
 //	---------------------------------------------------------------------------
 void CvUnitCombat::ResolveCombat(const CvCombatInfo& kInfo, uint uiParentEventID /* = 0 */)
 {
+#ifdef SKIRM_DESYNC_REPORT
+	SkirmDesync::NoteCombat(kInfo);
+#endif
 	PlayerTypes eAttackingPlayer = NO_PLAYER;
 	// Restore visibility
 	CvUnit* pAttacker = kInfo.getUnit(BATTLE_UNIT_ATTACKER);

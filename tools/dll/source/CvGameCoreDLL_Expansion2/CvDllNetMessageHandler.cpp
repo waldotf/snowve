@@ -16,6 +16,7 @@
 #ifdef SKIRM_CONCEDE
 #include "CvSkirmConcede.h"
 #endif
+#include "CvSkirmDesyncReport.h"
 #if defined(SKIRM_MP_DIAGNOSTICS) || defined(SKIRM_OPTIMIZATIONS_9) || defined(SKIRM_OPTIMIZATION_5)
 #include "CvSkirmMpDiagnostics.h"
 
@@ -291,6 +292,7 @@ void CvDllNetMessageHandler::ResponseAdvancedStartAction(PlayerTypes ePlayer, Ad
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseAutoMission(PlayerTypes ePlayer, int iUnitID)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "AutoMission", iUnitID, -1, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -307,6 +309,7 @@ void CvDllNetMessageHandler::ResponseAutoMission(PlayerTypes ePlayer, int iUnitI
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseBarbarianRansom(PlayerTypes ePlayer, int iOptionChosen, int iUnitID)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "BarbarianRansom", iUnitID, iOptionChosen, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -339,6 +342,7 @@ void CvDllNetMessageHandler::ResponseBarbarianRansom(PlayerTypes ePlayer, int iO
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseChangeWar(PlayerTypes ePlayer, TeamTypes eRivalTeam, bool bWar)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "ChangeWar", eRivalTeam, bWar ? 1 : 0, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -389,6 +393,7 @@ void CvDllNetMessageHandler::ResponseIgnoreWarning(PlayerTypes ePlayer, TeamType
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseCityBuyPlot(PlayerTypes ePlayer, int iCityID, int iX, int iY)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "CityBuyPlot", iCityID, iX, iY);
 #ifdef SKIRM_OPTIMIZATIONS_2
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -433,6 +438,7 @@ void CvDllNetMessageHandler::ResponseCityBuyPlot(PlayerTypes ePlayer, int iCityI
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseCityDoTask(PlayerTypes ePlayer, int iCityID, TaskTypes eTask, int iData1, int iData2, bool bOption, bool bAlt, bool bShift, bool bCtrl)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "CityDoTask", iCityID, eTask, iData1);
 #ifdef SKIRM_OPTIMIZATIONS_2
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -450,6 +456,7 @@ void CvDllNetMessageHandler::ResponseCityDoTask(PlayerTypes ePlayer, int iCityID
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseCityPopOrder(PlayerTypes ePlayer, int iCityID, int iNum)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "CityPopOrder", iCityID, iNum, -1);
 #ifdef SKIRM_OPTIMIZATIONS_2
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -466,11 +473,13 @@ void CvDllNetMessageHandler::ResponseCityPopOrder(PlayerTypes ePlayer, int iCity
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseCityPurchase(PlayerTypes ePlayer, int iCityID, UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectTypes eProjectType)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "CityPurchase", iCityID, eUnitType, eBuildingType);
 	ResponseCityPurchase(ePlayer, iCityID, eUnitType, eBuildingType, eProjectType, NO_YIELD);
 }
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseCityPurchase(PlayerTypes ePlayer, int iCityID, UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectTypes eProjectType, int ePurchaseYield)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "CityPurchase", iCityID, eUnitType, eBuildingType);
 #ifdef SKIRM_OPTIMIZATIONS_2
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -487,6 +496,7 @@ void CvDllNetMessageHandler::ResponseCityPurchase(PlayerTypes ePlayer, int iCity
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseCityPushOrder(PlayerTypes ePlayer, int iCityID, OrderTypes eOrder, int iData, bool bAlt, bool bShift, bool bCtrl)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "CityPushOrder", iCityID, eOrder, iData);
 #ifdef SKIRM_OPTIMIZATIONS_2
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -503,6 +513,7 @@ void CvDllNetMessageHandler::ResponseCityPushOrder(PlayerTypes ePlayer, int iCit
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseCitySwapOrder(PlayerTypes ePlayer, int iCityID, int iNum)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "CitySwapOrder", iCityID, iNum, -1);
 #ifdef SKIRM_OPTIMIZATIONS_2
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -528,6 +539,7 @@ void CvDllNetMessageHandler::ResponseChooseElection(PlayerTypes ePlayer, int iSe
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseDestroyUnit(PlayerTypes ePlayer, int iUnitID)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "DestroyUnit", iUnitID, -1, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -597,6 +609,7 @@ void CvDllNetMessageHandler::ResponseDiploVote(PlayerTypes ePlayer, PlayerTypes 
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseDoCommand(PlayerTypes ePlayer, int iUnitID, CommandTypes eCommand, int iData1, int iData2, bool bAlt)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "DoCommand", iUnitID, eCommand, iData1);
 #ifdef SKIRM_OPTIMIZATIONS_2
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -683,6 +696,7 @@ void CvDllNetMessageHandler::ResponseExtendedGame(PlayerTypes ePlayer)
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseFoundPantheon(PlayerTypes ePlayer, BeliefTypes eBelief)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "FoundPantheon", eBelief, -1, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -767,6 +781,7 @@ void CvDllNetMessageHandler::ResponseFoundPantheon(PlayerTypes ePlayer, BeliefTy
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseFoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* szCustomName, BeliefTypes eBelief1, BeliefTypes eBelief2, BeliefTypes eBelief3, BeliefTypes eBelief4, int iCityX, int iCityY)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "FoundReligion", eReligion, eBelief1, eBelief2);
 #ifdef SKIRM_OPTIMIZATIONS // I forgot to properly do this. up to CvCity* is changed.
 #endif
 #ifdef SKIRM_OPTIMIZATIONS_8
@@ -837,6 +852,8 @@ void CvDllNetMessageHandler::ResponseEnhanceReligion(PlayerTypes ePlayer, Religi
 void CvDllNetMessageHandler::ResponseEnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* szCustomName, BeliefTypes eBelief1, BeliefTypes eBelief2, int iCityX, int iCityY)
 #endif
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "EnhanceReligion", eReligion, eBelief1, eBelief2);
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "EnhanceReligion", eReligion, eBelief1, eBelief2);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -891,6 +908,7 @@ void CvDllNetMessageHandler::ResponseEnhanceReligion(PlayerTypes ePlayer, Religi
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseMoveSpy(PlayerTypes ePlayer, int iSpyIndex, int iTargetPlayer, int iTargetCity, bool bAsDiplomat)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "MoveSpy", iSpyIndex, iTargetPlayer, iTargetCity);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -951,6 +969,7 @@ void CvDllNetMessageHandler::ResponseStageCoup(PlayerTypes eSpyPlayer, int iSpyI
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseFaithPurchase(PlayerTypes ePlayer, FaithPurchaseTypes eFaithPurchaseType, int iFaithPurchaseIndex)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "FaithPurchase", eFaithPurchaseType, iFaithPurchaseIndex, -1);
 	CvAssertMsg(ePlayer != NO_PLAYER, "ePlayer invalid");
 	CvAssertMsg(eFaithPurchaseType > -1, "Faith Purchase Type invalid");
 	CvAssertMsg(iFaithPurchaseIndex > -1, "Faith Purchase Index invalid");
@@ -1163,6 +1182,7 @@ void CvDllNetMessageHandler::ResponseMoveGreatWorks(PlayerTypes ePlayer, int iCi
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseChangeIdeology(PlayerTypes ePlayer)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "ChangeIdeology", -1, -1, -1);
 	CvAssertMsg(ePlayer != NO_PLAYER, "ePlayer invalid");
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
@@ -1182,6 +1202,7 @@ void CvDllNetMessageHandler::ResponseChangeIdeology(PlayerTypes ePlayer)
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes eMinor, int iUnitID)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "GiftUnit", iUnitID, eMinor, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -1344,6 +1365,7 @@ void CvDllNetMessageHandler::ResponseLaunchSpaceship(PlayerTypes ePlayer, Victor
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseLiberatePlayer(PlayerTypes ePlayer, PlayerTypes eLiberatedPlayer, int iCityID)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "LiberatePlayer", eLiberatedPlayer, iCityID, -1);
 #ifdef SKIRM_OPTIMIZATIONS_2
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS || eLiberatedPlayer < 0 || eLiberatedPlayer >= MAX_PLAYERS)
 	{
@@ -1355,16 +1377,19 @@ void CvDllNetMessageHandler::ResponseLiberatePlayer(PlayerTypes ePlayer, PlayerT
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseMinorCivBullyGold(PlayerTypes ePlayer, PlayerTypes eMinor, int iGold)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "MinorCivBullyGold", eMinor, iGold, -1);
 	GET_PLAYER(eMinor).GetMinorCivAI()->DoMajorBullyGold(ePlayer, iGold);
 }
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseMinorCivBullyUnit(PlayerTypes ePlayer, PlayerTypes eMinor, UnitTypes eUnitType)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "MinorCivBullyUnit", eMinor, eUnitType, -1);
 	GET_PLAYER(eMinor).GetMinorCivAI()->DoMajorBullyUnit(ePlayer, eUnitType);
 }
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseMinorCivGiftGold(PlayerTypes ePlayer, PlayerTypes eMinor, int iGold)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "MinorCivGiftGold", eMinor, iGold, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS || eMinor < 0 || eMinor >= MAX_PLAYERS)
 	{
@@ -1439,6 +1464,7 @@ void CvDllNetMessageHandler::ResponseMinorNoUnitSpawning(PlayerTypes ePlayer, Pl
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponsePlayerDealFinalized(PlayerTypes eFromPlayer, PlayerTypes eToPlayer, PlayerTypes eActBy, bool bAccepted)
 {
+	SKIRM_DESYNC_NOTE_ORDER(eFromPlayer, "PlayerDealFinalized", eToPlayer, eActBy, bAccepted ? 1 : 0);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(eFromPlayer < 0 || eFromPlayer >= MAX_PLAYERS || eToPlayer < 0 || eToPlayer >= MAX_PLAYERS)
 	{
@@ -1540,6 +1566,7 @@ void CvDllNetMessageHandler::ResponsePledgeMinorProtection(PlayerTypes ePlayer, 
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponsePushMission(PlayerTypes ePlayer, int iUnitID, MissionTypes eMission, int iData1, int iData2, int iFlags, bool bShift)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "PushMission", iUnitID, eMission, iData1 * 1000 + iData2);
 	CvUnit::dispatchingNetMessage(true);
 
 #ifdef SKIRM_OPTIMIZATIONS_2
@@ -1603,6 +1630,7 @@ void CvDllNetMessageHandler::ResponsePushMission(PlayerTypes ePlayer, int iUnitI
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseGreatPersonChoice(PlayerTypes ePlayer, UnitTypes eGreatPersonUnit)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "GreatPersonChoice", eGreatPersonUnit, -1, -1);
 	if (NativeCivs::CreativeChoice(ePlayer, eGreatPersonUnit)) return;
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
@@ -1626,6 +1654,7 @@ void CvDllNetMessageHandler::ResponseGreatPersonChoice(PlayerTypes ePlayer, Unit
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseMayaBonusChoice(PlayerTypes ePlayer, UnitTypes eGreatPersonUnit)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "MayaBonusChoice", eGreatPersonUnit, -1, -1);
 	if (NativeCivs::CreativeChoice(ePlayer, eGreatPersonUnit)) return;
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
@@ -1653,6 +1682,7 @@ void CvDllNetMessageHandler::ResponseMayaBonusChoice(PlayerTypes ePlayer, UnitTy
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseFaithGreatPersonChoice(PlayerTypes ePlayer, UnitTypes eGreatPersonUnit)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "FaithGreatPersonChoice", eGreatPersonUnit, -1, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -1670,6 +1700,7 @@ void CvDllNetMessageHandler::ResponseFaithGreatPersonChoice(PlayerTypes ePlayer,
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseGoodyChoice(PlayerTypes ePlayer, int iPlotX, int iPlotY, GoodyTypes eGoody, int iUnitID)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "GoodyChoice", iUnitID, eGoody, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -1688,6 +1719,7 @@ void CvDllNetMessageHandler::ResponseGoodyChoice(PlayerTypes ePlayer, int iPlotX
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseArchaeologyChoice(PlayerTypes ePlayer, ArchaeologyChoiceType eChoice)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "ArchaeologyChoice", eChoice, -1, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -1700,6 +1732,7 @@ void CvDllNetMessageHandler::ResponseArchaeologyChoice(PlayerTypes ePlayer, Arch
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseIdeologyChoice(PlayerTypes ePlayer, PolicyBranchTypes eChoice)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "IdeologyChoice", eChoice, -1, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -1754,11 +1787,13 @@ void CvDllNetMessageHandler::ResponseRenameUnit(PlayerTypes ePlayer, int iUnitID
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseResearch(PlayerTypes ePlayer, TechTypes eTech, int iDiscover, bool bShift)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "Research", eTech, iDiscover, -1);
 	ResponseResearch(ePlayer, eTech, iDiscover, NO_PLAYER, bShift);
 }
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseResearch(PlayerTypes ePlayer, TechTypes eTech, int iDiscover, PlayerTypes ePlayerToStealFrom, bool bShift)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "Research", eTech, iDiscover, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -1824,6 +1859,7 @@ void CvDllNetMessageHandler::ResponseResearch(PlayerTypes ePlayer, TechTypes eTe
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseReturnCivilian(PlayerTypes ePlayer, PlayerTypes eToPlayer, int iUnitID, bool bReturn)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "ReturnCivilian", iUnitID, eToPlayer, bReturn ? 1 : 0);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS || eToPlayer < 0 || eToPlayer >= MAX_PLAYERS)
 	{
@@ -1835,6 +1871,7 @@ void CvDllNetMessageHandler::ResponseReturnCivilian(PlayerTypes ePlayer, PlayerT
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseSellBuilding(PlayerTypes ePlayer, int iCityID, BuildingTypes eBuilding)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "SellBuilding", iCityID, eBuilding, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -1862,6 +1899,7 @@ void CvDllNetMessageHandler::ResponseSellBuilding(PlayerTypes ePlayer, int iCity
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseSetCityAIFocus(PlayerTypes ePlayer, int iCityID, CityAIFocusTypes eFocus)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "SetCityAIFocus", iCityID, eFocus, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -1881,6 +1919,7 @@ void CvDllNetMessageHandler::ResponseSetCityAIFocus(PlayerTypes ePlayer, int iCi
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseSetCityAvoidGrowth(PlayerTypes ePlayer, int iCityID, bool bAvoidGrowth)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "SetCityAvoidGrowth", iCityID, bAvoidGrowth ? 1 : 0, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -1900,6 +1939,7 @@ void CvDllNetMessageHandler::ResponseSetCityAvoidGrowth(PlayerTypes ePlayer, int
 #ifdef SKIRM_OPTIMIZATIONS
 void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes eMission, int iData1, int iData2, int iFlags, bool bShift)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "SwapUnits", iUnitID, eMission, iData1 * 1000 + iData2);
 	CvUnit::dispatchingNetMessage(true);
 
 #if defined(SKIRM_OPTIMIZATIONS_9) || defined(SKIRM_OPTIMIZATION_5)
@@ -1984,6 +2024,7 @@ void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID,
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes eMission, int iData1, int iData2, int iFlags, bool bShift)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "SwapUnits", iUnitID, eMission, iData1 * 1000 + iData2);
 	CvUnit::dispatchingNetMessage(true);
 
 #ifdef SKIRM_OPTIMIZATIONS_2
@@ -2092,6 +2133,7 @@ void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID,
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseUpdateCityCitizens(PlayerTypes ePlayer, int iCityID)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "UpdateCityCitizens", iCityID, -1, -1);
 #ifdef SKIRM_OPTIMIZATIONS_2
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -2112,6 +2154,7 @@ void CvDllNetMessageHandler::ResponseUpdateCityCitizens(PlayerTypes ePlayer, int
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseUpdatePolicies(PlayerTypes ePlayer, bool bNOTPolicyBranch, int iPolicyID, bool bValue)
 {
+	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "UpdatePolicies", iPolicyID, bNOTPolicyBranch ? 1 : 0, bValue ? 1 : 0);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
