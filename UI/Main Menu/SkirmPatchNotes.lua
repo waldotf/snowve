@@ -1,5 +1,5 @@
 g_PatchNotes = {
- ID = "8.5.3-B4.7.1", ModVersion = "Malros Mod 8.5.3-B4.7.1",
+ ID = "8.5.3-B4.8", ModVersion = "Malros Mod 8.5.3-B4.8",
  Subtitle = "Six civilizations from Snowve, Tintagel Castle brings back its Knights, desync reports, unique texts that match their data",
  Sections = {
   { Header = "Civilizations", Entries = {

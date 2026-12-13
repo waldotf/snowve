@@ -13,7 +13,7 @@ include( "Bombardment");
 -------------------------------------------------
 function OutputVersionChecker()
 if Game.IsNetworkMultiPlayer() then
-    local message = "[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B4.7.1[ENDCOLOR]"
+    local message = "[COLOR_POSITIVE_TEXT]Malros Mod 8.5.3-B4.8[ENDCOLOR]"
     Network.SendChat(message)  
 end
 end
@@ -1402,6 +1402,6 @@ ContextPtr:LoadNewContext("revealsides")
 ContextPtr:LoadNewContext("SkirmClaude")
 Events.SequenceGameInitComplete.Add(function()
 	if not Game.GetNativeCivRulesVersion or Game.GetNativeCivRulesVersion() ~= 1 or not Game.GetNativeCreativeNotificationType then
-		Events.GameplayAlertMessage("[COLOR_NEGATIVE_TEXT]Malros 8.5.3-B4.7.1: wrong DLL installed. Use the DLL supplied with this test build.[ENDCOLOR]");
+		Events.GameplayAlertMessage("[COLOR_NEGATIVE_TEXT]Malros 8.5.3-B4.8: wrong DLL installed. Use the DLL supplied with this test build.[ENDCOLOR]");
 	end
 end);
