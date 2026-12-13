@@ -1,27 +1,20 @@
 g_PatchNotes = {
  ID = "8.5.3-B4.7.1", ModVersion = "Malros Mod 8.5.3-B4.7.1",
- Subtitle = "New civilization Tokugawa Shogunate, Training Plans, team replay graphs, Reload from Autosave, religion balance",
+ Subtitle = "Six civilizations from Snowve, Tintagel Castle brings back its Knights, desync reports, unique texts that match their data",
  Sections = {
   { Header = "Civilizations", Entries = {
-   "New: [COLOR_YELLOW]Tokugawa Shogunate[ENDCOLOR] (Tokugawa Ieyasu, C tier). Each Trade Route between your cities gives the destination +1 [ICON_RESEARCH] Science with a Library, +1 [ICON_GOLD] Gold with a Market, +1 [ICON_PRODUCTION] Production with a Workshop and +1 [ICON_CULTURE] Culture with an Amphitheater; routes to other players give 2 less [ICON_GOLD] Gold. Teppo Ashigaru replaces the Musketman, Shukuba replaces the Caravansary.",
-   "[COLOR_YELLOW]Olmec[ENDCOLOR] is no longer drafted (listed as zzOlmec, still free to pick). [COLOR_YELLOW]The Christian Empire[ENDCOLOR]: Jesus' Civilopedia page shows its texts; Communion names [ICON_RELIGION_CHRISTIANITY] Catholicism. Maori and Bolivia show their emblem again."
+   "New from Snowve: [COLOR_YELLOW]Nabataea[ENDCOLOR] (Aretas IV, S tier), [COLOR_YELLOW]Han[ENDCOLOR] (Liu Bang, S tier), [COLOR_YELLOW]Golden State[ENDCOLOR] (Jerry Brown, S tier), [COLOR_YELLOW]PRC[ENDCOLOR] (Deng Xiaoping, B tier), [COLOR_YELLOW]Anglican England[ENDCOLOR] (Henry VIII, B tier). They play as in Snowve; the PRC has no Lighthouse bonuses. [COLOR_YELLOW]Camelot[ENDCOLOR] (King Arthur) is not drafted (listed as zzCamelot, free to pick).",
+   "[COLOR_YELLOW]Tokugawa Shogunate[ENDCOLOR]: the Shukuba gives land Trade Routes +50% range and +2 [ICON_GOLD] Gold, like the Caravansary. [COLOR_YELLOW]Bavaria[ENDCOLOR]: the Schloss also gets +1 [ICON_PRODUCTION] Production when Art of War is completed."
   } },
-  { Header = "Religion and policies", Entries = {
-   "[COLOR_YELLOW]Defender's Fervor[ENDCOLOR]: back to the original, with +4 [ICON_PRODUCTION] Production from Castles. [COLOR_YELLOW]Indulgences[ENDCOLOR]: no more [ICON_CULTURE] Culture. [COLOR_YELLOW]Sacred Sites[ENDCOLOR]: +1 [ICON_GOLD] Gold (was +2). [COLOR_YELLOW]Church Property[ENDCOLOR]: +2 [ICON_GOLD] Gold per following city and +1 [ICON_GOLD] Gold from the Palace again.",
-   "[COLOR_YELLOW]Fertile Rivers[ENDCOLOR]: land units +5% [ICON_STRENGTH] Combat Strength in friendly territory."
+  { Header = "Wonders", Entries = {
+   "[COLOR_YELLOW]Tintagel Castle[ENDCOLOR]: a killed Knight of the Round Table has a 50% chance to return in the city with Tintagel Castle, with his promotions and XP and half his HP. It costs 400 [ICON_PRODUCTION] Production (was 600) and needs Chivalry (was Metallurgy)."
   } },
-  { Header = "Units", Entries = {
-   "Mounted ranged units can no longer take Logistics (Keshik and Camel Archer still can). The Longswordsman is obsolete with Gunpowder again; only the unique Longswordsmen can be built until Rifling."
+  { Header = "Multiplayer", Entries = {
+   "[COLOR_YELLOW]Desync reports[ENDCOLOR]: when a game goes out of sync or is reloaded during play (resync, rejoin), a short report is saved in My Games\\Sid Meier's Civilization 5\\Logs\\SkirmDesync. After a game with bad resyncs, please post the reports of that game in the Discord.",
+   "A reload or rejoin no longer leads to desyncs once a player has founded a city with a free building (e.g. Colonialism's Monument). The match stats include the mod version and the host's desync count."
   } },
-  { Header = "Interface", Entries = {
-   "[COLOR_YELLOW]Training Plans[ENDCOLOR] replace auto-promotions: one plan for all cities, a city can have its own (city screen, Military Overview or Shift+T).",
-   "Victory Progress opens on [COLOR_YELLOW]Team Graphs[ENDCOLOR]: your team's replay graphs so far. Replay graphs: Combat and Units groups, a Team Totals checkbox, Production of units killed and lost; Fighting Ability is a running score in points.",
-   "[COLOR_YELLOW]Reload from Autosave[ENDCOLOR] and Save and Reload for the host (map options). Movement Outlines (map options) colour your unit flags by what they can still do. Player Indicators: fainter arrows up to 10 tiles.",
-   "Drafter: click a drafted civ to open it in the Civilopedia. Closing the Civilopedia in the lobby no longer lags. Five new painted main menu backgrounds."
-  } },
-  { Header = "Fixes", Entries = {
-   "A crash when a notification went to a player who cannot receive one. Messages with missing names or numbers (pantheon, captured units, lost and regained Capitals), the Obsidian notification and the Public Opinion tooltip. Replays show losing and regaining the original Capital. The hotkey manager no longer floods Lua.log.",
-   "[COLOR_YELLOW]Tokugawa Shogunate[ENDCOLOR] (in 8.5.3-B4.7.1): the Library, Market, Workshop and Amphitheater bonuses on internal Trade Routes and the Shukuba's +2 [ICON_FOOD] Food or [ICON_PRODUCTION] Production did nothing; they apply now."
+  { Header = "Texts", Entries = {
+   "About 40 unique buildings and units have their own text that matches what they do (no gameplay change), e.g. Grand Canal, Walls of Babylon, Hetairoi, Colorado, East India Company. The Hunting Grounds tooltip shows its [ICON_PEACE] Faith."
   } }
  }
 };
@@ -121,6 +114,7 @@ g_MalrosChanges = {
    "Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors, only on your screen.",
    "Multiplayer: when every human has left a network game, the next turn is held until a human comes back.",
    "Multiplayer: a network game loaded from a save starts with the Turn Timer paused.",
+   "Multiplayer: when a game goes out of sync or is reloaded during play, a desync report is saved in My Games\\Sid Meier's Civilization 5\\Logs\\SkirmDesync (the last 40 are kept).",
    "Lobby patch check: the host compares a fingerprint of each player's mod files with its own and warns in chat about another build or other mods installed beside the Malros Mod.",
    "Lobby: Ready waits until every slot has a connected player with a ping, then readies you up by itself; the lobby sees who is waiting.",
    "Notifications: \"Dismiss all\" button and Shift+D dismiss every notification except the research and production prompts.",

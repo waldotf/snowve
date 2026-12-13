@@ -1,6 +1,6 @@
 # Changes from the original Malros Mod
 
-Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.7. `CHANGELOG.md` has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
+Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.8. `CHANGELOG.md` has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
 
 ## New civilizations
 
@@ -134,6 +134,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors, only on your screen.
 - Multiplayer: when every human has left a network game, the next turn is held until a human comes back.
 - Multiplayer: a network game loaded from a save starts with the Turn Timer paused.
+- Multiplayer: when a game goes out of sync or is reloaded during play (resync, rejoin), a desync report is saved in `My Games\Sid Meier's Civilization 5\Logs\SkirmDesync`; the last 40 are kept.
 - Lobby patch check: the host compares a fingerprint of each player's mod files with its own and warns in chat about another build or other mods installed beside the Malros Mod.
 - Lobby: Ready waits until every slot has a connected player with a ping, then readies you up by itself; the lobby sees who is waiting.
 - Notifications: "Dismiss all" button and Shift+D dismiss every notification except the research and production prompts.
