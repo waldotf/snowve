@@ -21009,14 +21009,11 @@ bool CvUnit::SkirmHasChoosablePromotion() const
 		return false;
 	}
 
-	// canPromote() requires isPromotionReady(), so the flag is raised for the check. Set it directly: setPromotionReady()
-	// would also clear the unit's automation and mission queue and wake it, and those stayed lost when the flag was put
-	// back (every turn in doTurn and after every combat, for a unit with enough XP but nothing it can pick).
 	CvUnit* pUnit = const_cast<CvUnit*>(this);
 	const bool bWasReady = isPromotionReady();
 	if(!bWasReady)
 	{
-		pUnit->m_bPromotionReady = true;
+		pUnit->setPromotionReady(true, false);
 	}
 
 	bool bHasChoosablePromotion = false;
@@ -21031,7 +21028,7 @@ bool CvUnit::SkirmHasChoosablePromotion() const
 
 	if(!bWasReady)
 	{
-		pUnit->m_bPromotionReady = false;
+		pUnit->setPromotionReady(false, false);
 	}
 
 	return bHasChoosablePromotion;

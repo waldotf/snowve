@@ -5,7 +5,6 @@
 ### Fixes
 
 - Multiplayer: after a reload or a rejoin the game reported a desync once a player had founded a city with a free building (e.g. Colonialism's Monument). Two counters behind it were not saved; they no longer change.
-- Units with enough XP but no promotion they could pick lost their automation and their queued orders and were woken up every turn and after every combat.
 
 ## 8.5.3-B4.7.1
 
