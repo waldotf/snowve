@@ -68,7 +68,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Commerce**: finisher +2 Gold and +2 Science from Markets, +5 Gold and +5 Science from Banks and Stock Exchanges, no Gold-to-Science conversion. Workers bought with Gold cost 70% less. Mercantilism does not speed up Great Merchants.
 - **Exchange**: finisher +25% Food, Culture and Production from Trade Routes.
 - **Art of War**: Epic Training +8 XP per Great Work in the city. War Heroes: units trained in a city with a Gallery get +2% Combat Strength per level. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military Production in its city.
-- **Feudalism**: Landed Knights +15% Production towards Mounted and Armored units. Affinity: Mounted and Armored units earn 50% more XP.
+- **Feudalism**: Landed Knights +15% Production towards Mounted and Armored units. Affinity: Mounted and Armored units earn 50% more XP. Tintagel Castle costs 400 Production, needs Chivalry, and a killed Knight of the Round Table has a 50% chance to return in its city.
 - **Expansion**: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects). Craft Guilds +1 Culture and +1 Happiness in every city, and each city raises policy costs 20% less. Fortified Cities: cities +20% Combat Strength. Fertile Rivers: land units +5% Combat Strength in friendly territory. Finisher: a Prefecture in every city (+1 Production, Food, Gold, Culture and Happiness), +2 of each yield from Governor's Mansions (was +3), Great Engineers for Faith instead of Great Admirals.
 - **Autocracy**: Lightning Warfare gives Armored units +15% Combat Strength when attacking.
 

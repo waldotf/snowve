@@ -263,6 +263,10 @@ CvBuildingEntry::CvBuildingEntry(void):
 #ifdef SKIRM_BUILDING_MODIFIER
 	m_piBuildingClassProductionModifiers(NULL),
 #endif
+#ifdef SKIRM_BUILDING_REVIVE_UNIT_CLASS
+	m_piReviveUnitClassChance(NULL),
+	m_bAnyReviveUnitClass(false),
+#endif
 	m_piPrereqNumOfBuildingClass(NULL),
 #ifdef SKIRM_TRAIT_NATIONAL_WONDER_PREREQ_BUILDING_ON_TECH
 	m_pbNationalWonderPrereqGrantOnTech(NULL),
@@ -366,6 +370,9 @@ CvBuildingEntry::~CvBuildingEntry(void)
 	SAFE_DELETE_ARRAY(m_piDomainProductionModifier);
 #ifdef SKIRM_BUILDING_MODIFIER
 	SAFE_DELETE_ARRAY(m_piBuildingClassProductionModifiers);
+#endif
+#ifdef SKIRM_BUILDING_REVIVE_UNIT_CLASS
+	SAFE_DELETE_ARRAY(m_piReviveUnitClassChance);
 #endif
 	SAFE_DELETE_ARRAY(m_piPrereqNumOfBuildingClass);
 #ifdef SKIRM_TRAIT_NATIONAL_WONDER_PREREQ_BUILDING_ON_TECH
@@ -761,6 +768,22 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	kUtility.PopulateArrayByValue(m_piDomainProductionModifier, "Domains", "Building_DomainProductionModifiers", "DomainType", "BuildingType", szBuildingType, "Modifier", 0, NUM_DOMAIN_TYPES);
 #ifdef SKIRM_BUILDING_MODIFIER
 	kUtility.PopulateArrayByValue(m_piBuildingClassProductionModifiers, "BuildingClasses", "Building_BuildingClassProductionModifiers", "BuildingClassType", "BuildingType", szBuildingType, "ProductionModifier");
+#endif
+#ifdef SKIRM_BUILDING_REVIVE_UNIT_CLASS
+	kUtility.PopulateArrayByValue(m_piReviveUnitClassChance, "UnitClasses", "Building_ReviveUnitClasses", "UnitClassType", "BuildingType", szBuildingType, "Chance");
+	m_bAnyReviveUnitClass = false;
+	if(m_piReviveUnitClassChance != NULL)
+	{
+		const int iNumUnitClasses = kUtility.MaxRows("UnitClasses");
+		for(int iI = 0; iI < iNumUnitClasses; iI++)
+		{
+			if(m_piReviveUnitClassChance[iI] > 0)
+			{
+				m_bAnyReviveUnitClass = true;
+				break;
+			}
+		}
+	}
 #endif
 
 	kUtility.PopulateArrayByValue(m_piPrereqNumOfBuildingClass, "BuildingClasses", "Building_PrereqBuildingClasses", "BuildingClassType", "BuildingType", szBuildingType, "NumBuildingNeeded");
@@ -2612,6 +2635,20 @@ int CvBuildingEntry::GetBuildingClassProductionModifier(int i) const
 	CvAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_piBuildingClassProductionModifiers ? m_piBuildingClassProductionModifiers[i] : 0;
+}
+#endif
+
+#ifdef SKIRM_BUILDING_REVIVE_UNIT_CLASS
+int CvBuildingEntry::GetReviveUnitClassChance(int i) const
+{
+	CvAssertMsg(i < GC.getNumUnitClassInfos(), "Index out of bounds");
+	CvAssertMsg(i > -1, "Index out of bounds");
+	return (m_piReviveUnitClassChance && i >= 0) ? m_piReviveUnitClassChance[i] : 0;
+}
+
+bool CvBuildingEntry::HasAnyReviveUnitClass() const
+{
+	return m_bAnyReviveUnitClass;
 }
 #endif
 

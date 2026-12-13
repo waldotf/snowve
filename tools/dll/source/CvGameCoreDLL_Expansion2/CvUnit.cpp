@@ -1663,6 +1663,14 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 		}
 	}
 
+#ifdef SKIRM_BUILDING_REVIVE_UNIT_CLASS
+	// Killed by another player (the delayed second kill() has no killer): chance to return in the city with the building.
+	if(ePlayer != NO_PLAYER && ePlayer != getOwner() && !isDelayedDeath())
+	{
+		SkirmTryReviveAtBuilding();
+	}
+#endif
+
 #ifdef ENHANCED_GRAPHS
 	if (getUnitCombatType() != NO_UNITCOMBAT && ePlayer != NO_PLAYER && ePlayer != BARBARIAN_PLAYER)
 	{
@@ -7931,6 +7939,122 @@ bool CvUnit::ExcaliburUse()
 	}
 
 	return true;
+}
+#endif
+#ifdef SKIRM_BUILDING_REVIVE_UNIT_CLASS
+//	--------------------------------------------------------------------------------
+/// Building_ReviveUnitClasses: this unit is about to die; if its owner has a city with a building that revives
+/// its unit class, roll the chance and create a copy there (same promotions, level, XP and name, half HP, no moves).
+CvUnit* CvUnit::SkirmTryReviveAtBuilding()
+{
+	VALIDATE_OBJECT
+	const PlayerTypes eOwner = getOwner();
+	if(eOwner == NO_PLAYER || eOwner == BARBARIAN_PLAYER)
+	{
+		return NULL;
+	}
+
+	const UnitClassTypes eUnitClass = (UnitClassTypes)getUnitInfo().GetUnitClassType();
+	if(eUnitClass == NO_UNITCLASS)
+	{
+		return NULL;
+	}
+
+	CvPlayer& kPlayer = GET_PLAYER(eOwner);
+	CvCity* pReviveCity = NULL;
+	int iChance = 0;
+
+#ifdef AUI_WARNING_FIXES
+	for(uint iBuilding = 0; iBuilding < GC.getNumBuildingInfos() && pReviveCity == NULL; iBuilding++)
+#else
+	for(int iBuilding = 0; iBuilding < GC.getNumBuildingInfos() && pReviveCity == NULL; iBuilding++)
+#endif
+	{
+		const BuildingTypes eBuilding = (BuildingTypes)iBuilding;
+		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+		if(pkBuildingInfo == NULL || !pkBuildingInfo->HasAnyReviveUnitClass())
+		{
+			continue;
+		}
+
+		const int iBuildingChance = pkBuildingInfo->GetReviveUnitClassChance(eUnitClass);
+		if(iBuildingChance <= 0)
+		{
+			continue;
+		}
+
+		int iLoop;
+		for(CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			if(pLoopCity->GetCityBuildings()->GetNumBuilding(eBuilding) > 0)
+			{
+				pReviveCity = pLoopCity;
+				iChance = iBuildingChance;
+				break;
+			}
+		}
+	}
+
+	if(pReviveCity == NULL)
+	{
+		return NULL;
+	}
+
+	if(GC.getGame().getJonRandNum(100, "Skirm building revive roll") >= iChance)
+	{
+		return NULL;
+	}
+
+	CvUnit* pNewUnit = kPlayer.initUnit(getUnitType(), pReviveCity->getX(), pReviveCity->getY(), AI_getUnitAIType());
+	if(pNewUnit == NULL)
+	{
+		return NULL;
+	}
+
+	// Don't stack combat units in the city
+	if(pNewUnit->plot() != NULL && pNewUnit->plot()->getNumUnits() > 1)
+	{
+		if(!pNewUnit->jumpToNearestValidPlot())
+		{
+			pNewUnit->kill(false);
+			return NULL;
+		}
+	}
+
+#ifdef AUI_WARNING_FIXES
+	for(uint iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+#else
+	for(int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+#endif
+	{
+		const PromotionTypes ePromotion = (PromotionTypes)iI;
+		if(isHasPromotion(ePromotion) && !pNewUnit->isHasPromotion(ePromotion))
+		{
+			pNewUnit->setHasPromotion(ePromotion, true);
+		}
+	}
+
+	pNewUnit->setLevel(getLevel());
+	pNewUnit->setExperience(getExperience());
+	if(!getNameNoDesc().IsEmpty())
+	{
+		pNewUnit->setName(getNameNoDesc());
+	}
+	pNewUnit->setDamage(pNewUnit->GetMaxHitPoints() / 2);
+	pNewUnit->finishMoves();
+
+	CvNotifications* pNotifications = kPlayer.GetNotifications();
+	if(pNotifications)
+	{
+		Localization::String strMessage = Localization::Lookup("TXT_KEY_NOTIFICATION_SKIRM_UNIT_REVIVED");
+		strMessage << pNewUnit->getUnitInfo().GetTextKey();
+		strMessage << pReviveCity->getNameKey();
+		Localization::String strSummary = Localization::Lookup("TXT_KEY_NOTIFICATION_SUMMARY_SKIRM_UNIT_REVIVED");
+		strSummary << pNewUnit->getUnitInfo().GetTextKey();
+		pNotifications->Add(NOTIFICATION_GENERIC, strMessage.toUTF8(), strSummary.toUTF8(), pNewUnit->getX(), pNewUnit->getY(), -1);
+	}
+
+	return pNewUnit;
 }
 #endif
 //	--------------------------------------------------------------------------------

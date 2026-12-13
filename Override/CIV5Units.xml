@@ -43484,6 +43484,47 @@
 
 	</Building_BuildingClassProductionModifiers>
 
+	<Table name="Building_ReviveUnitClasses">
+		<Column name="BuildingType" type="text" />
+		<Column name="UnitClassType" type="text" />
+		<Column name="Chance" type="integer" default="0" />
+	</Table>
+
+	<Building_ReviveUnitClasses>
+		<Delete />
+
+		<Row>
+			<BuildingType>BUILDING_TINTAGEL</BuildingType>
+			<UnitClassType>UNITCLASS_ARTHUR</UnitClassType>
+			<Chance>50</Chance>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TINTAGEL</BuildingType>
+			<UnitClassType>UNITCLASS_GAWAIN</UnitClassType>
+			<Chance>50</Chance>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TINTAGEL</BuildingType>
+			<UnitClassType>UNITCLASS_GERAINT</UnitClassType>
+			<Chance>50</Chance>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TINTAGEL</BuildingType>
+			<UnitClassType>UNITCLASS_LANCELOT</UnitClassType>
+			<Chance>50</Chance>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TINTAGEL</BuildingType>
+			<UnitClassType>UNITCLASS_PERCIVAL</UnitClassType>
+			<Chance>50</Chance>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TINTAGEL</BuildingType>
+			<UnitClassType>UNITCLASS_BORS</UnitClassType>
+			<Chance>50</Chance>
+		</Row>
+	</Building_ReviveUnitClasses>
+
 
 	<Table name="Building_RoutePlotYieldChanges">
 		<Column name="BuildingType" type="text"  />
@@ -51581,14 +51622,14 @@
 			<Help>TXT_KEY_WONDER_TINTAGEL_HELP</Help> 
 			<Quote>TXT_KEY_WONDER_TINTAGEL_QUOTE</Quote> 
 			<NukeImmune>true</NukeImmune> 
-			<Cost>600</Cost> 
+			<Cost>400</Cost> 
 			<HurryCostModifier>-1</HurryCostModifier> 
 			<MinAreaSize>-1</MinAreaSize> 
 			<ConquestProb>100</ConquestProb> 
 			<BuildingClass>BUILDINGCLASS_TINTAGEL</BuildingClass> 
 			<ArtDefineTag>SKIRM_WONDER_TINTAGEL_CASTLE</ArtDefineTag>
 			<MaxStartEra>ERA_INDUSTRIAL</MaxStartEra> 
-			<PrereqTech>TECH_METALLURGY</PrereqTech> 
+			<PrereqTech>TECH_CHIVALRY</PrereqTech> 
 			<PolicyBranchType>POLICY_BRANCH_RATIONALISM</PolicyBranchType> 
 			<DisplayPosition>2</DisplayPosition> 
 			<PortraitIndex>1</PortraitIndex> 

@@ -334,6 +334,9 @@ public:
 	bool IsExcaliburBlessed() const;
 	bool IsMountedUnitForExcalibur() const;
 #endif
+#ifdef SKIRM_BUILDING_REVIVE_UNIT_CLASS
+	CvUnit* SkirmTryReviveAtBuilding();
+#endif
 
 	bool canRebase(const CvPlot* pPlot) const;
 	bool canRebaseAt(const CvPlot* pPlot, int iX, int iY) const;

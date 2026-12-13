@@ -6,6 +6,10 @@
 
 - Added six civilizations from Snowve: Nabataea (Aretas IV, S tier), Han (Liu Bang, S tier), Golden State (Jerry Brown, S tier), PRC (Deng Xiaoping, B tier), Anglican England (Henry VIII, B tier), Camelot (King Arthur). They play as in Snowve, except that the PRC's Lighthouse bonuses were removed. Camelot is not drafted for now and is listed as "zzCamelot" at the end of the civ list; it can still be picked freely.
 
+### Wonders
+
+- Tintagel Castle: when a Knight of the Round Table is killed, he has a 50% chance to return in the city with Tintagel Castle, with his promotions and XP, half his HP and no moves that turn. Tintagel Castle now costs 400 Production (was 600) and needs Chivalry (was Metallurgy).
+
 ### Fixes
 
 - Tokugawa Shogunate: the Shukuba now gives land trade routes +50% range and +2 Gold like the Caravansary it replaces.
