@@ -7,6 +7,7 @@
 	------------------------------------------------------------------------------------------------------- */
 #include "CvGameCoreDLLPCH.h"
 #include "CvDllContext.h"
+#include "CvSkirmDesyncReport.h"
 #ifdef SKIRM_MP_DIAGNOSTICS
 #include "CvSkirmMpDiagnostics.h"
 #endif
@@ -893,6 +894,13 @@ bool CvDllGameContext::RandomNumberGeneratorSyncCheck(PlayerTypes ePlayer, ICvRa
 
 	if(localSimRandomNumberGenerator != *pkRandom)
 	{
+#ifdef SKIRM_DESYNC_REPORT
+#ifdef AUI_WARNING_FIXES
+		SkirmDesync::OnRngMismatch(-1, localSimRandomNumberGenerator.getCallCount(), pkRandom->getCallCount());
+#else
+		SkirmDesync::OnRngMismatch((int)ePlayer, localSimRandomNumberGenerator.getCallCount(), pkRandom->getCallCount());
+#endif
+#endif
 #ifdef SKIRM_MP_DIAGNOSTICS
 		SkirmMpDiagLog(
 			SKIRM_MP_DIAG_SYNC_CHECK,

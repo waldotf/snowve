@@ -6,6 +6,11 @@
 
 - Added six civilizations from Snowve: Nabataea (Aretas IV, S tier), Han (Liu Bang, S tier), Golden State (Jerry Brown, S tier), PRC (Deng Xiaoping, B tier), Anglican England (Henry VIII, B tier), Camelot (King Arthur). They play as in Snowve, except that the PRC's Lighthouse bonuses were removed. Camelot is not drafted for now and is listed as "zzCamelot" at the end of the civ list; it can still be picked freely.
 
+### Multiplayer
+
+- Desync reports: when a multiplayer game goes out of sync or is reloaded during play (resync, rejoin), the game saves a short report in `My Games\Sid Meier's Civilization 5\Logs\SkirmDesync`. The last 40 are kept. After a game with bad resyncs, please post the reports of that game in the Discord: comparing the files of two players shows what went out of sync.
+- The match stats sent at the end of a game also include the mod version and how many desyncs and reloads the host saw.
+
 ### Fixes
 
 - Shoshone: the Hunting Grounds tooltip now shows the +1 Faith from Deer, Bison and Furs (it showed the plain Granary text).

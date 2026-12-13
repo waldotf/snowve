@@ -40,6 +40,7 @@
 #if defined(SKIRM_MP_DIAGNOSTICS) || defined(SKIRM_OPTIMIZATIONS_9)
 #include "CvSkirmMpDiagnostics.h"
 #endif
+#include "CvSkirmDesyncReport.h"
 
 #include "cvStopWatch.h"
 #include "CvUnitMission.h"
@@ -1960,6 +1961,9 @@ void CvGame::update()
 	// Send a Lua event at the end of the update
 #ifdef SKIRM_MP_DIAGNOSTICS
 	CvSkirmMpDiagnostics::GetInstance().OnGameUpdateEnd();
+#endif
+#ifdef SKIRM_DESYNC_REPORT
+	SkirmDesync::OnGameUpdate();
 #endif
 	{
 		ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
@@ -9151,6 +9155,9 @@ void CvGame::doTurn()
 		SkirmMpDiagLog(SKIRM_MP_DIAG_TURN_BOUNDARY, "DO_TURN", getGameTurn(), getTurnSlice(), -1);
 	}
 #endif
+#ifdef SKIRM_DESYNC_REPORT
+	SkirmDesync::OnDoTurn();
+#endif
 
 	int aiShuffle[MAX_PLAYERS];
 	int iLoopPlayer;
@@ -11146,6 +11153,9 @@ void CvGame::Read(FDataStream& kStream)
 {
 	int iI;
 
+#ifdef SKIRM_DESYNC_REPORT
+	SkirmDesync::OnLoadBegin();
+#endif
 	reset(NO_HANDICAP);
 
 	// Version number to maintain backwards compatibility
@@ -11396,6 +11406,9 @@ void CvGame::Read(FDataStream& kStream)
 	//when loading from file, we need to reset m_lastTurnAICivsProcessed 
 	//so that updateMoves() can turn active players after loading an autosave in simultaneous turns multiplayer.
 	m_lastTurnAICivsProcessed = -1;
+#ifdef SKIRM_DESYNC_REPORT
+	SkirmDesync::OnLoadEnd();
+#endif
 }
 
 //	---------------------------------------------------------------------------

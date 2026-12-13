@@ -533,6 +533,8 @@
 #define SKIRM_OPTIMIZATIONS_3
 /// MP crash diagnostics: ring-buffer logging, minidump context flush, stall watchdog — comment out to disable.
 //#define SKIRM_MP_DIAGNOSTICS
+/// Desync reports: keeps the last synced random calls, combats and incoming orders and writes them to Logs\SkirmDesync\ on a desync or a reload of the running MP game; counts both for the stats upload (CvSkirmDesyncReport) — comment out to disable.
+#define SKIRM_DESYNC_REPORT
 //Misc 
 #define SKIRM_MISC
 // New xml variable for units that allows them to only be built in a player's capital

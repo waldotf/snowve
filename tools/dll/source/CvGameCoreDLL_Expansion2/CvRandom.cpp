@@ -11,6 +11,7 @@
 #include "CvGlobals.h"
 #include "FCallStack.h"
 #include "FStlContainerSerialization.h"
+#include "CvSkirmDesyncReport.h"
 
 #ifdef WIN32
 #	include "Win32/FDebugHelper.h"
@@ -240,6 +241,20 @@ unsigned short CvRandom::get(unsigned short usNum, const char* pszLog)
 			}
 		}
 	}
+
+#ifdef SKIRM_DESYNC_REPORT
+	CvGame* pkSkirmGame = GC.getGamePointer();
+	if(pkSkirmGame != NULL && (m_bSynchronous || this == &pkSkirmGame->getMapRand()))
+	{
+#ifdef AUI_USE_SFMT_RNG
+		SkirmDesync::NoteRandom(this, uiNum, uiRtnValue, m_ulCallCount, pszLog);
+#elif defined(AUI_WARNING_FIXES)
+		SkirmDesync::NoteRandom(this, uiNum, (uint)us, m_ulCallCount, pszLog);
+#else
+		SkirmDesync::NoteRandom(this, (uint)usNum, (uint)us, m_ulCallCount, pszLog);
+#endif
+	}
+#endif
 
 #ifdef AUI_USE_SFMT_RNG
 	return uiRtnValue;
