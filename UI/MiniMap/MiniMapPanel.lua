@@ -3,6 +3,7 @@
 ----------------------------------------------------------------       
 ----------------------------------------------------------------        
 include( "InstanceManager" );
+include( "SkirmReloadUtils" );	-- SkirmReload_IsAvailable, for the Reload from Autosave and Save and Reload buttons
 
 local g_LegendIM = InstanceManager:new( "LegendKey", "Item", Controls.LegendStack );
 local g_Overlays = GetStrategicViewOverlays();
@@ -13,6 +14,7 @@ local g_IconModes = GetStrategicViewIconSettings();
 
 --add lekmoddata for remembering stratview and streamer panel
 
+g_EUIOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );	-- Movement Outlines (UnitFlagRims)
 if LekmodData == nil then
 	LekmodData = Modding.OpenUserData("LekmodData", 1);
 end
@@ -82,6 +84,22 @@ function OnPauseTurnTimer()
 	end		
 end
 Controls.ResetTurnTimerButton:RegisterCallback( Mouse.eLClick, OnPauseTurnTimer );
+
+-- A network game loaded from a save starts with the turn timer paused (Network.SendGiftUnit( -1, -14 ),
+-- CvDllNetMessageHandler::ResponseGiftUnit), so reloading a game to look at the graphs, or after a crash,
+-- doesn't run the clock out. Only the host sends it, once, when the load screen closes; a player rejoining
+-- later sends nothing. Anyone unpauses with the button above.
+local g_bLoadPauseSent = false;
+Events.LoadScreenClose.Add( function()
+	if g_bLoadPauseSent then
+		return;
+	end
+	g_bLoadPauseSent = true;
+	if PreGame.IsMultiplayerGame() and not PreGame.IsHotSeatGame() and Matchmaking.IsHost() and UI:IsLoadedGame()
+		and Game.IsOption( GameOptionTypes.GAMEOPTION_END_TURN_TIMER_ENABLED ) and not Game.IsTurnTimerPaused() then
+		Network.SendGiftUnit( -1, -14 );
+	end
+end );
 
 if(not Game.IsOption("GAMEOPTION_END_TURN_TIMER_ENABLED")) then
 	Controls.ResetTurnTimerButton:SetHide(true);
@@ -319,6 +337,34 @@ function OnMapOptions()
 end
 Controls.MapOptionsButton:RegisterCallback( Mouse.eLClick, OnMapOptions );
 
+-- The hotkey manager button (UI/InGame/SkirmHotkeys) sits in the map options panel; close the panel when it opens the screen.
+Controls.HotkeysButton:RegisterCallback( Mouse.eLClick, function()
+	if not Controls.OptionsPanel:IsHidden() then
+		OnMapOptions();
+	end
+	LuaEvents.SkirmHotkeysOpen();
+end );
+
+-- Reload from Autosave (host only): UI/InGame/SkirmReload.lua asks to confirm. Close the panel first, as for the hotkeys.
+Controls.ReloadButton:RegisterCallback( Mouse.eLClick, function()
+	if not Controls.OptionsPanel:IsHidden() then
+		OnMapOptions();
+	end
+	LuaEvents.SkirmReloadOpen( SKIRM_RELOAD_MODE_AUTOSAVE );
+end );
+-- Save and Reload (host only): the same screen, saving the game as it is first
+Controls.SaveReloadButton:RegisterCallback( Mouse.eLClick, function()
+	if not Controls.OptionsPanel:IsHidden() then
+		OnMapOptions();
+	end
+	LuaEvents.SkirmReloadOpen( SKIRM_RELOAD_MODE_SAVE );
+end );
+
+-- Movement Outlines (from Snowve): the rim of the active team's military unit flags shows what they can still do this
+-- turn (UI/InGame/UnitFlagManager.lua). One setting, UnitFlagRims in EUI's "Enhanced User Interface Options" user data,
+-- shared with an EUI that has its own checkbox in Options > Interface (EUI.MovementOutlines); this one is hidden then.
+-- The checkbox handler is further down, with the other map option checkboxes; g_EUIOptions is opened at the top.
+
 
 ----------------------------------------------------------------        
 ----------------------------------------------------------------        
@@ -442,6 +488,16 @@ function UpdateOptionsPanel()
 	SetLegend(mapOptions.SVOverlayMode);
 	
 	Controls.IconDropDown:GetButton():SetText( Locale.ConvertTextKey( g_IconModes[mapOptions.SVIconMode] ));
+
+	-- Movement Outlines (see its checkbox below)
+	Controls.ShowUnitFlagRims:SetCheck( g_EUIOptions.GetValue( "UnitFlagRims" ) == 1 );
+	local eui = MapModData and MapModData.UI_bc1;
+	Controls.ShowUnitFlagRims:SetHide( eui ~= nil and eui.MovementOutlines == true );
+
+	-- Reload from Autosave and Save and Reload, for the host of a network game (checked each time: the host can change)
+	local bNoReload = SkirmReload_IsAvailable == nil or not SkirmReload_IsAvailable();
+	Controls.ReloadButton:SetHide( bNoReload );
+	Controls.SaveReloadButton:SetHide( bNoReload );
 	
 	Controls.StrategicStack:CalculateSize();
 	Controls.MainStack:CalculateSize();
@@ -706,6 +762,22 @@ Controls.ShowSettlePlanPanel:SetCheck( LekmodData.GetValue( "bEnabledSettlePlanP
 Controls.ShowSettlePlanPanel:RegisterCheckHandler( function( bIsChecked )
 	LekmodData.SetValue( "bEnabledSettlePlanPanel", bIsChecked and 1 or 0 );
 	LuaEvents.SkirmSettlePlanPanelToggled( bIsChecked );
+end );
+
+----------------------------------------------------------------
+-- High Contrast Civ Colors checkbox: applied by UI/InGame/SkirmCivColors.lua,
+-- which also reads the setting when the game's UI loads. Only this player's
+-- screen changes. Saved per machine in LekmodData; off unless switched on.
+----------------------------------------------------------------
+Controls.HighContrastCivColors:SetCheck( LekmodData.GetValue( "bEnabledHighContrastCivColors" ) == 1 );
+Controls.HighContrastCivColors:RegisterCheckHandler( function( bIsChecked )
+	LekmodData.SetValue( "bEnabledHighContrastCivColors", bIsChecked and 1 or 0 );
+	LuaEvents.SkirmHighContrastCivColorsToggled( bIsChecked );
+end );
+
+Controls.ShowUnitFlagRims:RegisterCheckHandler( function( bIsChecked )
+	g_EUIOptions.SetValue( "UnitFlagRims", bIsChecked and 1 or 0 );
+	LuaEvents.EUI_MovementOutlinesChanged( bIsChecked );
 end );
 
 ----------------------------------------------------------------        

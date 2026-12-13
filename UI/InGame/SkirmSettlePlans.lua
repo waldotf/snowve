@@ -2,7 +2,12 @@
 -- Skirm settle plans (city spot marks and arrows)
 --
 -- Player Indicators from Snowve (megawac1/snowve, snowve-dev, UI/SnowveSettlePlans.lua), which built them on top of
--- the first version of this file. Like Snowve, the key is plain G; the grid toggle in InGame.lua is Ctrl+G.
+-- the first version of this file. Like Snowve, the key is plain G by default; the grid toggle in InGame.lua is Ctrl+G.
+-- Players can rebind it as "Player Indicator" in the hotkey manager (UI/InGame/SkirmHotkeys.lua), which sends it with
+-- LuaEvents.SkirmCustomHotkeyChanged; this context asks for it on load with LuaEvents.SkirmHotkeysRequestCustom and
+-- keeps G until it hears back. Only that key with exactly its modifiers counts. Bound to a key a game action also
+-- uses, this context gets the key first. Texts that name the key take it as a parameter (sMarkKeyText). "G" in the
+-- comments below means this key.
 --
 -- G on an empty tile sets a city spot for you. A mark you set stays active for ACTIVE_SECONDS after each press:
 -- G on it while active steps it to the next living teammate in player order (after the last one it is removed),
@@ -67,6 +72,12 @@ include( "IconSupport" );
 local CODE_PATTERN = "{SKP([%+%-%?=%*<>#])([%d,;]*)}";
 local MAX_CODE_LENGTH = 200;
 local CITY_CLEAR_DISTANCE = 2;
+
+-- The Player Indicator key (see the header); iMarkKey = nil when the player left it unbound
+local iMarkKey = Keys.G;
+local bMarkCtrl, bMarkAlt, bMarkShift = false, false, false;
+local sMarkKeyText = "G";
+local WM_SYSKEYDOWN, WM_SYSKEYUP = 260, 261;	-- key messages while Alt is held
 local MAX_OWN_MARKS = 40;
 local ACTIVE_SECONDS = 5;		-- how long after a press G on your mark steps it instead of removing it
 local OUTLINE_STYLE = "SkirmSettlePlan";
@@ -75,12 +86,13 @@ local FILL_STYLE = "SkirmSettlePlanFill";
 local OUTLINE_COLOR = Vector4( 231 / 255, 213 / 255, 0, 1 );	-- gold (COLOR_YIELD_GOLD)
 local FILL_COLOR = Vector4( 1, 1, 1, 1 );
 local MAX_OWN_ARROWS = 4;
-local MAX_ARROW_TILES = 6;		-- longest arrow, in tiles from start to end (Map.PlotDistance)
+local MAX_ARROW_TILES = 10;		-- longest arrow, in tiles from start to end (Map.PlotDistance)
 local ARROW_DOTS_PER_HEX = 5;		-- dot spacing along the shaft: 1/5 of the distance between two hex centers
 local ARROW_HEAD_LENGTH = 0.8;		-- in hex steps
 local ARROW_HEAD_HALF_WIDTH = 0.42;	-- in hex steps
 local ARROW_HEAD_DENSITY = 0.8;		-- head dot spacing as a fraction of the shaft's, so the head reads as solid
-local ARROW_PREVIEW_ALPHA = 0.6;
+local ARROW_ALPHA = 0.7;			-- drawn arrows: the map shows through them
+local ARROW_PREVIEW_ALPHA = 0.45;	-- the preview while G is held, fainter than a drawn arrow
 
 local tMarks = {};		-- [ "x,y" ] = { X, Y, Setter, Target, Instance, Visible, ActiveUntil }; ActiveUntil (os.clock) is
 				-- set only by your own presses, see the top of the file
@@ -225,9 +237,9 @@ local function ShowMark( iX, iY, iSetter, iTarget )
 	end
 	-- What G does here for the viewer: step your own mark, clear someone else's
 	if iSetter == Game.GetActivePlayer() then
-		sToolTip = sToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_HINT_NEXT", ACTIVE_SECONDS );
+		sToolTip = sToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_HINT_NEXT", ACTIVE_SECONDS, sMarkKeyText );
 	else
-		sToolTip = sToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_HINT_CLEAR" );
+		sToolTip = sToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_HINT_CLEAR", sMarkKeyText );
 	end
 	tInstance.Mark:SetToolTipString( sToolTip );
 	RefreshPanel();
@@ -381,7 +393,7 @@ local function ShowArrow( iX1, iY1, iX2, iY2, iSetter )
 	end
 	local tGraphic = nil;
 	if not tHiddenSetters[ iSetter ] then
-		tGraphic = BuildGraphic( iX1, iY1, iX2, iY2, iSetter, 1 );
+		tGraphic = BuildGraphic( iX1, iY1, iX2, iY2, iSetter, ARROW_ALPHA );
 	end
 	tArrows[ sKey ] = { X1 = iX1, Y1 = iY1, X2 = iX2, Y2 = iY2, Setter = iSetter, Graphic = tGraphic };
 	RefreshPanel();
@@ -453,7 +465,7 @@ local function SetSetterHidden( iSetter, bHidden )
 				ReleaseGraphic( tArrow.Graphic );
 				tArrow.Graphic = nil;
 			elseif tArrow.Graphic == nil then
-				tArrow.Graphic = BuildGraphic( tArrow.X1, tArrow.Y1, tArrow.X2, tArrow.Y2, iSetter, 1 );
+				tArrow.Graphic = BuildGraphic( tArrow.X1, tArrow.Y1, tArrow.X2, tArrow.Y2, iSetter, ARROW_ALPHA );
 			end
 		end
 	end
@@ -588,7 +600,7 @@ local function CycleMark( pPlot )
 		SendCode( "TXT_KEY_SKIRM_SETTLE_PLAN_CHAT_REMOVE", "{SKP-" .. sKey .. "}" );
 	elseif tMark == nil and CountMarks( iActive ) >= MAX_OWN_MARKS then
 		-- This press would add a mark to the ones you set
-		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_LIMIT", MAX_OWN_MARKS ) );
+		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_LIMIT", MAX_OWN_MARKS, sMarkKeyText ) );
 	else
 		ShowMark( iX, iY, iActive, iNextTarget );
 		tMarks[ sKey ].ActiveUntil = os.clock() + ACTIVE_SECONDS;
@@ -626,7 +638,7 @@ local function DrawArrow( pStart, pEnd )
 		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_ARROW_TOO_LONG", MAX_ARROW_TILES ) );
 		return;
 	elseif CountArrows( iActive ) >= MAX_OWN_ARROWS then
-		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_ARROW_LIMIT", MAX_OWN_ARROWS ) );
+		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_ARROW_LIMIT", MAX_OWN_ARROWS, sMarkKeyText ) );
 		return;
 	end
 	ShowArrow( iX1, iY1, iX2, iY2, iActive );
@@ -759,10 +771,11 @@ Events.SerialEventExitCityScreen.Add( function() HighlightAllMarks( true ); end 
 -- tile -> DrawArrow. Holding the key repeats KeyDown; only the first one starts the drag. If a KeyUp is ever missed
 -- (focus lost while G was held), the next press only ends the old drag, and the press after that works normally.
 local function InputHandler( uiMsg, wParam, lParam )
-	if wParam ~= Keys.G then
+	if iMarkKey == nil or wParam ~= iMarkKey then
 		return false;
 	end
-	if uiMsg == KeyEvents.KeyUp then
+	-- Modifiers are not checked on release: one may already be up
+	if uiMsg == KeyEvents.KeyUp or uiMsg == WM_SYSKEYUP then
 		if bKeyHeld then
 			bKeyHeld = false;
 			HidePreview();
@@ -779,8 +792,9 @@ local function InputHandler( uiMsg, wParam, lParam )
 		end
 		return false;
 	end
-	-- Plain G only: Ctrl+G is the grid toggle (InGame.lua)
-	if uiMsg == KeyEvents.KeyDown and not UIManager:GetControl() and not UIManager:GetAlt() and not UIManager:GetShift() then
+	-- Exactly the bound modifiers: with the default plain G, Ctrl+G stays the grid toggle (InGame.lua)
+	if ( uiMsg == KeyEvents.KeyDown or uiMsg == WM_SYSKEYDOWN ) and ( UIManager:GetControl() == true ) == bMarkCtrl
+		and ( UIManager:GetAlt() == true ) == bMarkAlt and ( UIManager:GetShift() == true ) == bMarkShift then
 		if not bKeyHeld then
 			bKeyHeld = true;
 			pDragStart = Map.GetPlot( UI.GetMouseOverHex() );
@@ -790,6 +804,37 @@ local function InputHandler( uiMsg, wParam, lParam )
 	return false;
 end
 ContextPtr:SetInputHandler( InputHandler );
+
+-- Texts that name the Player Indicator key: the panel's column icons and every mark's tooltip
+local function RefreshKeyTexts()
+	Controls.SpotsHeaderIcon:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_SPOTS_TT", sMarkKeyText ) );
+	Controls.ArrowsHeaderIcon:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_SKIRM_SETTLE_PLAN_PANEL_ARROWS_TT", sMarkKeyText ) );
+	for _, tMark in pairs( tMarks ) do
+		ShowMark( tMark.X, tMark.Y, tMark.Setter, tMark.Target );
+	end
+end
+
+-- The Player Indicator key from the hotkey manager: sent when that context loads, when the player rebinds it,
+-- and in answer to LuaEvents.SkirmHotkeysRequestCustom (sent at the end of this file, for when this context loads last)
+LuaEvents.SkirmCustomHotkeyChanged.Add( function( sType, iKey, bCtrl, bAlt, bShift, sText )
+	if sType ~= "SKIRM_PLAYER_INDICATOR" then
+		return;
+	end
+	bCtrl, bAlt, bShift = bCtrl == true, bAlt == true, bShift == true;
+	if iKey == iMarkKey and bCtrl == bMarkCtrl and bAlt == bMarkAlt and bShift == bMarkShift then
+		return;
+	end
+	-- A drag in progress would wait forever for the old key to come up
+	if bKeyHeld then
+		bKeyHeld = false;
+		pDragStart = nil;
+		HidePreview();
+	end
+	iMarkKey = iKey;
+	bMarkCtrl, bMarkAlt, bMarkShift = bCtrl, bAlt, bShift;
+	sMarkKeyText = sText or "--";
+	RefreshKeyTexts();
+end );
 
 -- While G is held, the preview arrow follows the mouse from tile to tile.
 ContextPtr:SetUpdate( function()
@@ -812,3 +857,5 @@ ContextPtr:SetUpdate( function()
 	sPreviewEnd = sEnd;
 end );
 RefreshPanel();
+RefreshKeyTexts();
+LuaEvents.SkirmHotkeysRequestCustom();

@@ -4,6 +4,8 @@
 include( "MPGameDefaults" );
 include( "InstanceManager" );
 include( "SkirmPatchNotes" );
+include( "SkirmMapSync" );
+include( "SkirmReloadUtils" );	-- Reload from Autosave / Save and Reload carrying on here (SkirmReload_Continue)
 
 -------------------------------------------------
 -- Script Body
@@ -31,6 +33,9 @@ function ShowHideHandler( bIsHide, bIsInit )
         if (not ContextPtr:IsHotLoad()) then
 			UIManager:SetUICursor( 1 );
 			Modding.ActivateDLC();
+			-- Malros: reload once per launch if the mod's maps changed or aren't listed (SkirmMapSync.lua);
+			-- FrontEnd.lua normally did this already, before the license screen
+			MalrosRescanMapsIfStale();
 			PreGame.LoadPreGameSettings();
 			UIManager:SetUICursor( 0 );
 			
@@ -70,25 +75,44 @@ end)
 -------------------------------------------------
 -- Patch Notes
 -------------------------------------------------
-local g_PatchNotesHeaderIM = InstanceManager:new( "PatchNotesHeader", "Root", Controls.PatchNotesStack );
-local g_PatchNotesEntryIM = InstanceManager:new( "PatchNotesEntry", "Text", Controls.PatchNotesStack );
+-- Two lists in the same panel: this version's patch notes and the changes from the
+-- original Malros Mod. Each has its own stack, so both are built once.
+function BuildNotesList( tNotes, stack, scroll )
+	local headerIM = InstanceManager:new( "PatchNotesHeader", "Root", stack );
+	local entryIM = InstanceManager:new( "PatchNotesEntry", "Text", stack );
 
-function BuildPatchNotes()
-	Controls.PatchNotesTitle:SetText( g_PatchNotes.ModVersion );
-	Controls.PatchNotesSubtitle:SetText( g_PatchNotes.Subtitle );
-
-	for _, tSection in ipairs( g_PatchNotes.Sections ) do
-		g_PatchNotesHeaderIM:GetInstance().Text:SetText( tSection.Header );
+	for _, tSection in ipairs( tNotes.Sections ) do
+		headerIM:GetInstance().Text:SetText( tSection.Header );
 		for _, sEntry in ipairs( tSection.Entries ) do
-			g_PatchNotesEntryIM:GetInstance().Text:SetText( "[ICON_BULLET]" .. sEntry );
+			entryIM:GetInstance().Text:SetText( "[ICON_BULLET]" .. sEntry );
 		end
 	end
 
-	Controls.PatchNotesStack:CalculateSize();
-	Controls.PatchNotesStack:ReprocessAnchoring();
-	Controls.PatchNotesScroll:CalculateInternalSize();
+	stack:CalculateSize();
+	stack:ReprocessAnchoring();
+	scroll:CalculateInternalSize();
 end
-BuildPatchNotes();
+BuildNotesList( g_PatchNotes, Controls.PatchNotesStack, Controls.PatchNotesScroll );
+BuildNotesList( g_MalrosChanges, Controls.MalrosChangesStack, Controls.MalrosChangesScroll );
+
+function ShowMalrosChanges( bShow )
+	Controls.PatchNotesScroll:SetHide( bShow );
+	Controls.MalrosChangesScroll:SetHide( not bShow );
+	if bShow then
+		Controls.PatchNotesTitle:SetText( g_MalrosChanges.Title );
+		Controls.PatchNotesSubtitle:SetText( g_MalrosChanges.Subtitle );
+		Controls.PatchNotesModeLabel:SetText( "Latest patch notes" );
+	else
+		Controls.PatchNotesTitle:SetText( g_PatchNotes.ModVersion );
+		Controls.PatchNotesSubtitle:SetText( g_PatchNotes.Subtitle );
+		Controls.PatchNotesModeLabel:SetText( "Changes from Malros Mod" );
+	end
+end
+ShowMalrosChanges( false );
+
+Controls.PatchNotesMode:RegisterCallback( Mouse.eLClick, function()
+	ShowMalrosChanges( Controls.MalrosChangesScroll:IsHidden() );
+end)
 
 -- Hiding stores the notes' ID, so the panel stays hidden until the notes change.
 function ShowPatchNotes( bShow )
@@ -317,11 +341,63 @@ end
 Controls.ExpansionRulesSwitch:RegisterCallback(Mouse.eLClick, OnExpansionRulesSwitch);
 
 -------------------------------------------------------------------------------
+-- Reload from Autosave and Save and Reload (UI/Core/SkirmReloadUtils.lua, UI/InGame/SkirmReload.lua, from Snowve).
+-- Back at the main menu after a reload, this machine carries on: the host hosts a lobby with the previous turn's
+-- AutoSave_Post_ save, or Save and Reload's save, as LoadMenu.lua's multiplayer path does, which brings up the staging
+-- room; everyone else gets a popup to join the host's lobby. Hosting a save reads its pregame back (the game's name and
+-- private flag included), so the lobby is as public or private as the game was. Does nothing unless a reload is
+-- pending on this machine.
+-------------------------------------------------------------------------------
+local function SkirmReload_Continue()
+	local tPending = SkirmReload_GetPending();
+	if tPending == nil then
+		return;
+	end
+	SkirmReload_Log( "main menu, role " .. tostring( tPending.Role ) .. ", token " .. tostring( tPending.Token ) .. ", internet " .. tostring( tPending.Internet ) );
+	SkirmReload_ClearPending();
+
+	if tPending.Role ~= SKIRM_RELOAD_ROLE_HOST then
+		Events.FrontEndPopup.CallImmediate( Locale.ConvertTextKey( "TXT_KEY_SKIRM_RELOAD_JOIN" ) );
+		return;
+	end
+
+	SkirmReload_ApplyLobbyMode( tPending );
+	local sFile, tHeader = SkirmReload_FindPendingSave( tPending );
+	if tHeader == nil then
+		Events.FrontEndPopup.CallImmediate( Locale.ConvertTextKey( tPending.Mode == SKIRM_RELOAD_MODE_SAVE and "TXT_KEY_SKIRM_SAVE_RELOAD_NO_SAVE" or "TXT_KEY_SKIRM_RELOAD_NO_SAVE" ) );
+		return;
+	end
+	if tPending.Internet then
+		Matchmaking.InitInternetLobby();
+	else
+		Matchmaking.InitLanLobby();
+	end
+	PreGame.SetLoadFileName( sFile );
+	PreGame.SetWorldSize( GameInfo.Worlds[ tHeader.WorldSize ].ID );
+	local sName = SkirmReload_LobbyName( tPending.Token );
+	local iSlots = PreGame.ReadActiveSlotCountFromSaveGame();
+	SkirmReload_Log( "hosting with " .. SkirmReload_FileName( sFile ) .. ", " .. tostring( iSlots ) .. " slots" );
+	if tPending.Internet then
+		Matchmaking.HostInternetGame( sName, iSlots );
+	else
+		Matchmaking.HostLANGame( sName, iSlots );
+	end
+end
+
+-------------------------------------------------------------------------------
 function OnSystemUpdateUI( type, tag  )
     if( type == SystemUpdateUIType.RestoreUI) then
 		if (tag == "MainMenu") then
 			-- Look for any cached invite
 			UI:CheckForCommandLineInvitation();    		
+
+			-- Carry on with a reload; an error here must not stop the main menu
+			local bOk, sError = pcall( SkirmReload_Continue );
+			if not bOk then
+				print( "Skirm reload: " .. tostring( sError ) );
+				SkirmReload_ClearPending();
+				Events.FrontEndPopup.CallImmediate( Locale.ConvertTextKey( "TXT_KEY_SKIRM_RELOAD_FAILED" ) );
+			end
 			
 			if (Network.IsDedicatedServer()) then
 					ResetMultiplayerOptions(); 

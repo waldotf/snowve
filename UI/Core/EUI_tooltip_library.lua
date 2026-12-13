@@ -1595,6 +1595,14 @@ local function GetYieldTooltip( city, yieldID, baseYield, totalYield, yieldIconS
 	-- Base Yield from Specialists
 	tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_SPECIALISTS", city:GetBaseYieldRateFromSpecialists( yieldID ), yieldIconString )
 
+	-- Han: road connection yields, replaced by the railroad ones once Railroad is discovered
+	if yieldID ~= YieldTypes.YIELD_CULTURE and city.GetRoadConnectionTraitYield then
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_ROAD_CONNECTION", city:GetRoadConnectionTraitYield( yieldID ), yieldIconString )
+	end
+	if yieldID ~= YieldTypes.YIELD_CULTURE and city.GetRailroadConnectionTraitYield then
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_RAILROAD_CONNECTION", city:GetRailroadConnectionTraitYield( yieldID ), yieldIconString )
+	end
+
 	-- Base Yield from Misc
 	tips:insertLocalizedBulletIfNonZero( yieldID == YieldTypes.YIELD_SCIENCE and "TXT_KEY_YIELD_FROM_POP" or "TXT_KEY_YIELD_FROM_MISC", city:GetBaseYieldRateFromMisc( yieldID ), yieldIconString )
 
@@ -1628,6 +1636,9 @@ local function GetYieldTooltip( city, yieldID, baseYield, totalYield, yieldIconS
 		traitYield = traitYield + city:GetTraitYieldChangeFromNonCapitalPassingTradeRoutes( yieldID )
 	end
 	tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_TRAITS", traitYield, yieldIconString )
+	if city.GetTraitYieldChangeFromForeignTradeRoutes then
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_FOREIGN_TRADE_ROUTES_TRAIT", city:GetTraitYieldChangeFromForeignTradeRoutes( yieldID ), yieldIconString )
+	end
 
 	if civBE_mode then
 		-- Yield from Production Processes
@@ -1943,6 +1954,9 @@ local function GetCultureTooltip( city )
 
 	-- Culture from Traits
 	tips:insertLocalizedBulletIfNonZero( "TXT_KEY_CULTURE_FROM_TRAITS", cultureFromTraits )
+	if city.GetTraitYieldChangeFromForeignTradeRoutes then
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_FOREIGN_TRADE_ROUTES_TRAIT", city:GetTraitYieldChangeFromForeignTradeRoutes( YieldTypes.YIELD_CULTURE ), "[ICON_CULTURE]" )
+	end
 	-- Base Total
 	if baseCulturePerTurn ~= culturePerTurn then
 		tips:insert( "----------------" )
@@ -2066,6 +2080,9 @@ local function GetFaithTooltip( city )
 
 		-- Faith from Traits
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_FAITH_FROM_TRAITS", city:GetFaithPerTurnFromTraits() )
+		if city.GetTraitYieldChangeFromForeignTradeRoutes then
+			tips:insertLocalizedBulletIfNonZero( "TXT_KEY_YIELD_FROM_FOREIGN_TRADE_ROUTES_TRAIT", city:GetTraitYieldChangeFromForeignTradeRoutes( YieldTypes.YIELD_FAITH ), "[ICON_PEACE]" )
+		end
 
 		-- Faith from Terrain
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_FAITH_FROM_TERRAIN", city:GetBaseYieldRateFromTerrain( YieldTypes.YIELD_FAITH ) )
@@ -2075,6 +2092,9 @@ local function GetFaithTooltip( city )
 
 		-- Faith from Religion
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_FAITH_FROM_RELIGION", city:GetFaithPerTurnFromReligion() )
+
+		-- Percent from buildings (Sir Percival's garrison)
+		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_SNOWVE_FAITH_BUILDING_MODIFIER", city:GetYieldRateModifier( YieldTypes.YIELD_FAITH ) )
 
 		-- Puppet modifier
 		tips:insertLocalizedBulletIfNonZero( "TXT_KEY_PRODMOD_PUPPET", city:IsPuppet() and GameDefines.PUPPET_FAITH_MODIFIER or 0 )
@@ -2344,7 +2364,7 @@ local function GetMoodInfo( playerID )
 			if isUs or route.ToID == playerID then
 				local tip = "   [ICON_INTERNATIONAL_TRADE]" .. route.FromCityName .. " "
 						.. routeBonus( route, "From" )
-						.. "[ICON_MOVES]" .. route.ToCityName
+						.. "[ICON_MOVES]" .. route.ToCity:GetName()
 				if route.ToID == activePlayerID then
 					tip = tip .. " ".. routeBonus( route, "To" )
 				end
@@ -2353,7 +2373,7 @@ local function GetMoodInfo( playerID )
 		end
 		for _, route in ipairs( activePlayer:GetTradeRoutesToYou() ) do
 			if isUs or route.FromID == playerID then
-				tradeRoutes:insert( "   [ICON_INTERNATIONAL_TRADE]" .. route.FromCityName .. "[ICON_MOVES]" .. route.ToCityName .. " "
+				tradeRoutes:insert( "   [ICON_INTERNATIONAL_TRADE]" .. route.FromCityName .. "[ICON_MOVES]" .. route.ToCity:GetName() .. " "
 						.. routeBonus( route, "To" )
 						)
 			end

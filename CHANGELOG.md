@@ -1,5 +1,424 @@
 # Changelog
 
+## 8.5.3-B4.8
+
+### Civilizations
+
+- Added six civilizations from Snowve: Nabataea (Aretas IV, S tier), Han (Liu Bang, S tier), Golden State (Jerry Brown, S tier), PRC (Deng Xiaoping, B tier), Anglican England (Henry VIII, B tier), Camelot (King Arthur). They play as in Snowve, except that the PRC's Lighthouse bonuses were removed. Camelot is not drafted for now and is listed as "zzCamelot" at the end of the civ list; it can still be picked freely.
+
+### Multiplayer
+
+- Desync reports: when a multiplayer game goes out of sync or is reloaded during play (resync, rejoin), the game saves a short report in `My Games\Sid Meier's Civilization 5\Logs\SkirmDesync`. The last 40 are kept. After a game with bad resyncs, please post the reports of that game in the Discord: comparing the files of two players shows what went out of sync.
+- The match stats sent at the end of a game also include the mod version and how many desyncs and reloads the host saw.
+
+### Wonders
+
+- Tintagel Castle: when a Knight of the Round Table is killed, he has a 50% chance to return in the city with Tintagel Castle, with his promotions and XP, half his HP and no moves that turn. Tintagel Castle now costs 400 Production (was 600) and needs Chivalry (was Metallurgy).
+
+### Fixes
+
+- Multiplayer: after a reload or a rejoin the game reported a desync once a player had founded a city with a free building (e.g. Colonialism's Monument). Two counters behind it were not saved; they no longer change.
+- Tokugawa Shogunate: the Shukuba now gives land trade routes +50% range and +2 Gold like the Caravansary it replaces.
+- Shoshone: the Hunting Grounds tooltip now shows the +1 Faith from Deer, Bison and Furs (it showed the plain Granary text).
+- Texts of unique buildings and units that showed the text of the building or unit they replace, or left out an effect (no gameplay change):
+  - Khambar (Bulgaria): +1 Gold from Cattle and Wheat.
+  - Divan (Afghanistan): allows Food trade routes.
+  - Stave Church (Norway) and Vo Khi (Vietnam): 15% of Food is carried over after a new Citizen is born.
+  - Pittore (Italy): its Golden Age lasts 50% longer.
+  - Rock-Cut Tomb (Nabataea): land trade routes from the city have +50% range and +2 Gold.
+  - Staatsmuseum (Boers), Hippodrome (Byzantium) and Hammam (Ottomans): own text with their bonus; they need no Amphitheater or Monument.
+  - Baray (Khmer), Cabane à Sucre (Quebec) and Tribal Council (Blackfoot): the Civilopedia no longer shows the Aqueduct, Mint or National Epic text.
+- Texts that contradicted the data now match it (no gameplay change):
+  - Caer (Wales): 25% defense, Hills only; its yields need no tech.
+  - Darbas (Armenia), Stade (Belgium), Stone Works and Forge (Germany), Tachanka (Ukraine): own text instead of the replaced building's or unit's; the German buildings need no resource nearby.
+  - Grand Canal (Venice): two trade route slots, +8 Happiness, +20% Gold, 8/4 Gold from foreign trade routes.
+  - Orszaggyules (Hungary): +4 Gold and +25% Great People in the city.
+  - Mead Hall (Franks): +3 Happiness, +1 Culture.
+  - Hetairoi (Macedonia): Combat Strength by era 14/22/28/37/65.
+  - Skald: +33% military unit Production.
+  - Kasbah (Morocco): Desert or Plains, 30% defense. Chateau (France): 30% defense.
+  - Motte and Bailey (Normans): 30% defense, no damage to adjacent enemies, built by Workers and Pedites.
+  - Entrepot (Portugal): next to a River, +1 Production, +1 Food on resources, +1 Gold on Luxuries.
+  - Vo Khi (Vietnam): Marsh +3 Food and +1 Production, Jungle +1 Production, no Culture.
+  - Longhouse, Crystal Forge and Field Hospital: allow Food trade routes too.
+  - Spartan Barracks: +2% military unit Production per 5 Faith.
+  - Floating Gardens (Aztecs): +10% Food.
+  - Walls of Babylon: +10 Defense and +60 HP.
+  - Water Mill and Garden (Palmyra): own text; they need no River or Lake, the Garden gives +20% Great People.
+  - Tercio (Spain): +20% against mounted units.
+  - Colorado (Bolivia): base Combat Strength 35, same +200% bonus against armored units as the Anti-Tank Rifle.
+  - East India Company: +4 Gold and +20% Gold in its city (text said +10%).
+- Bavaria: the Schloss now also gets +1 Production when Art of War is completed, like for every other tree (it was missing).
+
+## 8.5.3-B4.7.1
+
+### Fixes
+
+- Tokugawa Shogunate: the Bakuhan bonuses (+1 Science with a Library, +1 Gold with a Market, +1 Production with a Workshop, +1 Culture with an Amphitheater) and the Shukuba's +2 Food or Production on internal routes did not apply at all.
+
+## 8.5.3-B4.7
+
+### Social policies
+
+- Expansion – Fertile Rivers: land units +5% Combat Strength in friendly territory (own and allied, attacking and defending). +1 Food from river tiles as before.
+
+### Religion
+
+- Defender's Fervor: back to the original Malros version, with stronger Castles: +1 Production, +1 Culture and +1 Happiness from Walls, +4 Production from Castles (was +1 Food, +1 Production and +1 Gold in every city following this religion, +1 Happiness from Walls, +2 Production from Castles).
+- Indulgences: +1 Production, Faith, Gold, Science and Food in cities following this religion (Culture removed).
+- Sacred Sites: +1 Gold in cities with religious buildings (was +2). Production and Food unchanged.
+- Church Property: +2 Gold for each city following this religion and +1 Gold from the Palace again (was +3 per city).
+
+### Units
+
+- Mounted ranged units (e.g. Chariot Archers, War Elephants, Granadine Cavalry, Tachanka) can no longer take Logistics, so they cannot move after attacking. The Keshik and the Camel Archer still can. Range and March stay.
+- The Longswordsman becomes obsolete with Gunpowder again. Only the unique Longswordsmen (Berserker, Reisläufer, Razeshi, Greatsword, Uruk-hai) can be built until Rifling.
+
+### Civilizations
+
+- Olmec: no longer drafted; listed as "zzOlmec" at the end of the civ list like the other unused civs. It can still be picked freely.
+- Added the Tokugawa Shogunate (Tokugawa Ieyasu, C tier) with Bakuhan, the Teppo Ashigaru and the Shukuba.
+- The Christian Empire – Communion: the texts name Catholicism instead of Christianity and show the religion icons the bonuses depend on.
+- The Christian Empire: Jesus' Civilopedia page shows its texts again (it showed raw text keys). Resurrection says it is for combat units and keeps their experience; Communion states its maintenance as 3 Gold (the Temple's is 2), as before.
+
+### Interface
+
+- Auto-promotions are now **Training Plans**. A plan applies to all cities, including new, captured and annexed ones; a city can still have its own. Promotions show with icons, grouped by line; entries can be moved up and down or removed one by one, and changes save on their own. The panel shows how much XP a unit from the city starts with and which entries it takes. Plans set earlier show again after loading a game. Open it from the city screen (button next to the city name), the Military Overview or with Shift+T.
+- **New main menu backgrounds:** five oil paintings made for this mod: Rowboat crossing an icy river with the rocket scientists, two teams of leaders drafting civilizations at a congress table, the Christian Empire's Jesus and Pope above a kneeling crowd, rulers of all ages gambling for abilities at a Las Vegas table, and a steam tank leading a battle line towards a city with a half-built wonder. The starry sky stays; all other old backgrounds are gone.
+- Replay graphs: Combat and Units entries, each with a second pulldown for the graph inside. Combat holds Fighting Ability, Damage Healed, Number of Killed Units and Number of Lost Units; Units holds Number of Trained Units, Gold Spent on Upgrades and Military Might.
+- Fighting Ability graph: a running score in points of unit Production cost (was a ratio from -100 to 100). A kill scores the unit's Production cost, 100 HP of damage half of it and 100 HP healed a quarter; losses and damage taken count against you. Conquering a city scores its Population times an average unit, only the first time your team takes it; the old owner loses as much on every conquest. A Spoils of War tech scores its Science cost.
+- Player Indicators: arrows can be up to 10 tiles long (was 6) and are drawn fainter, with smaller dots, so the map shows through.
+- Victory Progress opens on a new Team Graphs tab: the replay graphs of you and your teammates up to this turn, without other teams. Its button is named Team Graphs.
+- Replay graphs: a Team Totals checkbox under the legend draws one line per team, the sum of its players' values each turn. In team games, in the end game screen and on Team Graphs.
+- Replay graphs: Killed Units Production and Lost Units Production in the Combat group, the Production cost of the units you killed and lost (an upgraded unit at its upgraded cost).
+- Reload from Autosave and Save and Reload: two buttons for the host in the map options panel take everyone back to the main menu, and the host's game hosts a lobby with the previous turn's autosave, or with a save of the game as it is (nothing lost, for a desync or a stuck game). The others join that lobby from the main menu. The save screen (Ctrl+S) has both buttons for any player, who then leaves alone and hosts the save.
+- Movement Outlines (map options): the flag outline of your military units shows what they can still do this turn: green unmoved, red moved, purple attacked, grey out of moves. Off unless ticked.
+- Drafter: click a drafted civ to open it in the Civilopedia; hovering shows its tier.
+- Lobby: closing the Civilopedia no longer lags: the lobby no longer rebuilds every player's civ list when it comes back.
+
+### Fixes
+
+- Tabor: its texts now say that it grants Logistics to all units on its tile, mounted ranged units included, as it already did.
+- Fixed a crash when the game sent a notification to a player that cannot receive any (crash report from a B4.5 game).
+- Rashidun's Mosques without the belief and the Estate's Happiness from worked Horses, Sheep and Cattle now come from the game data, as intended; until now they only worked through workarounds. No change in game.
+- Hotkey manager: no longer writes hundreds of error lines to Lua.log at every game start.
+- Replays: a player losing or recovering their original Capital now shows up as an event (the message was empty and missing).
+- Messages with missing names or numbers: your own pantheon notification, "A unit was captured by …", "You have lost your Capital! … other players remain …", and "… regained their original Capital. You control the most …".
+- Obsidian: the notification when a city gets it showed raw text keys.
+- Public Opinion tooltip: no more raw text key at the end.
+- Maori and Bolivia: their civilization emblem shows again on unit flags, in the score list and other small icons (it was blank).
+
+### Technical notes
+
+- Main menu backgrounds: the painted sources are in `tools/menu-bg/src/`; `python tools/menu-bg/build_backgrounds.py` scales each to cover 1920×1200, crops it (centered, the Christian Empire picture from the top so the figures stay clear of the logo) and writes uncompressed BGRA DDS files to `UI/Main Menu/`. Add new ones there and to `tValidBGs` in `UI/Main Menu/FrontEnd.lua`.
+
+## 8.5.3-B4.6
+
+### New civilizations
+
+- **The Christian Empire** (Jesus, A) – When an enemy kills one of its units, 10% chance the unit returns in the original Capital with 10 HP and its promotions. Communion replaces the Temple. The Pope replaces the Great Prophet.
+- **Anthropic** (Claude, experimental, not in the drafter) – All orders are given by prompting Claude in the Claude terminal; the rest of the interface cannot be clicked. The Civilopedia page explains the first prompts; Ctrl+Shift+F12 gives normal control if you got the civ by accident (everyone sees a chat line). The AI never plays it. Slop Machine replaces the Library: while you own one, +1 Science for every 5 Science and +1 Culture for every 5 Culture of your teammates. Death Bot replaces the Giant Death Robot: available with Combustion, 90 Combat Strength, +100% Combat Strength when attacking non-mechanized units.
+
+### Social policies
+
+- Art of War:
+  - Epic Training: newly trained units get +5 XP for every Great Work in their city (was +8).
+  - Rallying Cry: Great Works provide +2 Production, +2 Food and +2 Gold (was +2 Culture instead of Food).
+- Expansion:
+  - Fortified Cities: cities +20% Combat Strength (was +33%).
+  - Fertile Rivers: no more +15% Combat Strength for land units when defending. +1 Food from river tiles as before.
+- Exchange: the opener no longer gives +1 Production in the Capital. +1 Culture in the Capital as before.
+- Art of War – War Heroes: the free Gallery gives newly trained units +3% Combat Strength per level (was +2%).
+- Feudalism:
+  - Three-Field System: +15 Culture whenever a city gains a Population (was +10).
+  - Divine Right: also +4 Faith in every city with a majority religion.
+
+### Units
+
+- Longswordsmen and their unique replacements (Berserker, Reisläufer, Razeshi, Greatsword, Uruk-hai) can be built until Rifling (was Gunpowder, Berserker Metallurgy).
+
+## 8.5.3-B4.5
+
+### Social policies
+
+- Liberty – Meritocracy: also -5% Unhappiness from Citizens in non-occupied cities (as in Snowve).
+- Expansion:
+  - Craft Guilds: +1 Culture and +1 Happiness in every city, and each city raises the Culture cost of policies 20% less (stacks with Representation). Was +1 Happiness and +1 Culture from Workshops, Windmills and Factories.
+  - Fortified Cities: new: cities +33% Combat Strength. +1 Food and +2 Production in all cities and +1 Production from defensive buildings as before.
+  - Fertile Rivers: new: land units +15% Combat Strength when defending. +1 Food from river tiles as before.
+  - Finisher: a new Prefecture in every city (+1 Production, Food, Gold, Culture and Happiness, also in cities founded later). +2 Production, Food, Gold and Culture from Governor's Mansions (was +3). Allows the purchase of Great Engineers with Faith from the Renaissance Era (was Great Admirals).
+  - Colonialism: unchanged. Newly founded cities still get the free Worker and the Governor's Mansion.
+- Piety:
+  - Religious Tolerance: also +1 Production and +1 Faith from Temples. No more +25 Faith when a city completes a Settler.
+- Tradition – Oligarchy: +1 Happiness, +1 Gold and +1 Culture for every 7 Citizens in a city (was 8).
+
+### Wonders
+
+- Forbidden Palace: unlocked with Civil Service (was Chemistry), costs 300 Production (was 400). +2 Production from Workshops and +50% Production towards Workshops and Aqueducts in all cities (was +1 Production from Workshops, Windmills and Factories and +50% Production towards them).
+- Althing, Tintagel Castle, Nine Garrisons, Via Appia and Huey Teocalli have their own 3D models in the city instead of the models of Petra, the Porcelain Tower and the Hanging Gardens, each with its own half-built state. Original low-poly models made for this mod (sources and build scripts in `tools/wonder-models/`), converted with Nexus Buddy 2 using the Mausoleum of Halicarnassus as the template, so each stands on a soft ground decal like Firaxis' own wonders.
+- Technical: the game ignores wonder art defines registered in this package (the first attempt in November made the city disappear), so the art types are added to a copy of BNW's `Civ5ArtDefines_Expansion2_Wonders.xml` in `Mods/Skirmish Mod/Building Art/Wonders/`, which replaces the original. BNW's own wonders are unchanged.
+- Unchanged: these wonders still show the completion image of Petra, the Porcelain Tower and the Hanging Gardens, and the Great Firewall still uses the Terracotta Army's model.
+
+### Buildings
+
+- Windmill: +20% Production towards buildings (was +10%). Also the Feline Empire's Catnip.
+- Washington's Starbucks: Coffee Rush lasts 5 turns (was 7).
+- Forge: +1 Iron. Also Nubia's Blast Furnace and Qin's Cast Iron Forge.
+
+### Religion
+
+- New enhancer belief Sanctified Innovations (from LEKMOD): Heroic Epic, National Epic, Grand Temple, National Treasury, Circus Maximus, National College, Ironworks, Oxford University and Hermitage can be purchased with Faith (200, +50 per city) and give +1 Faith, +1 Production and +1 Science.
+- Sages and Analects: +2 Culture, +1 Faith and +1 Gold from Libraries (was +2 Culture and +1 Gold).
+- Karma: +2 Science and +1 Culture from Libraries (was +1 Science and +1 Gold from Monuments and Amphitheaters).
+- Goddess of Protection: also +2 Faith from Walls.
+- Messenger of the Gods: +2 Gold and +1 Faith from City Connections (was +3 Gold).
+- Vision Quests: +1 Happiness and +1 Faith from Shrines (was +1 Gold instead of Faith).
+- Church Property: +3 Gold for each city following this religion (was +2, plus +1 Gold from the Palace).
+- Evangelism: +2 Faith in each city following this religion, Missionaries 25% cheaper (was +1 Faith per following city and +1 Faith per foreign following city).
+- Greed: also +1 Happiness from Markets.
+- Hawk's Spirit: also +1 Happiness from Aqueducts.
+- Obeisance: also +1 Culture from Colosseums.
+- Yeshivas cost 150 Faith (was 200).
+- Jesuit Education: Libraries, Universities, Observatories, Public Schools and Research Labs also give +1 Science.
+- Liturgical Drama: +1 Production, +2 Science, +1 Gold and +1 Happiness from Amphitheaters, +3 Science and +2 Gold from Opera Houses (was +1 Production, +2 Science and +2 Gold from Amphitheaters, +1 Happiness, +3 Science and +1 Gold from Opera Houses).
+- Defender's Fervor: +2 Production from Castles again.
+- Choral Music: +3 Faith and +3 Culture from Temples (was +4 each), +1 Happiness as before.
+- Kotel: +3 Happiness in each Capital following this religion, so teammates get it too (was +6 Happiness for the founder only).
+
+### Civilizations
+
+- **Sim City** – Simming to Space: +1 Science per building in the city, wonders no longer count (was per building and wonder).
+- **Moors** – Granadine Cavalry: needs 1 Horse, like the Lancer.
+- **Moldova** – Castel: unlocked with Machinery (was Chivalry).
+- **Hittites** – Lion's Gate: costs 60 Production (was 75).
+- **Wallachia** – House of Dracul: also, killing an enemy unit in or next to team territory gives Culture equal to its Combat Strength. Fortified Church: +1 Faith.
+- Lobby tier list: Colombia B → A.
+
+### Interface
+
+- Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors (England, Russia, Greece, Jerusalem, Arabia, Babylon), only on your screen. Everyone who turns it on sees the same colors.
+- Notifications: a "Dismiss all" button above the notifications, and Shift+D (rebindable in the hotkey manager), dismiss every notification except the research and production prompts.
+- Unit list and Military Overview: a Promotions column shows the promotions each unit was given instead of the Status column (sortable by their number). The unit list also marks planes on intercept (and whether they already intercepted this turn), damaged units that will heal, and units that have not moved, and shows a colored Health column. Shift+F3 (rebindable in the hotkey manager) opens and closes the unit list.
+
+### Multiplayer
+
+- When every human has left a network game, the next turn is held (no AI turns, no new autosaves over the real saves) until a human takes a civ back.
+
+- A network game loaded from a save starts with the Turn Timer paused. The pause button starts it.
+
+- Turn timer speed: the host clicks the speed in the middle of the turn timer to make the timer run faster (1x, 1.5x, 2x, 4x, 8x, 16x). Every turn starts at 1x.
+
+### Lobby
+
+- Patch check: when a player joins, the host compares a fingerprint of the mod's files with theirs and tells the lobby in chat if they are on another build, and which folders differ. Players with other mods installed beside the Malros Mod in Assets\DLC get a warning too. Nobody is kicked.
+
+- Ready works only once every slot has a player who is connected and has a ping. Clicked earlier, it shows a faded check and readies you up by itself as soon as everyone is there; the lobby sees a pulsing highlight on your row meanwhile. A player who disconnects sets the ready players back to waiting.
+
+- Tech cost free cities (Advanced Options, 5 by default): each player's first cities, up to this number, don't make techs more expensive. Every city beyond them, puppets aside, adds 3% to the cost of every tech, as every city did before. The lobby's options summary shows the number.
+
+- Click a player's civ icon or portrait, or right-click a civ in the civ list, to open it in the Civilopedia.
+
+### Fixes
+
+- Bavaria: the Schloss gets its +1 Production for Feudalism when the tree is completed, like for every other tree (was already with the opener).
+
+## 8.5.3-B4.4
+
+### Social policies
+
+- Exchange finisher: +25% Food, Culture and Production from Trade Routes (was +50%). With Merchant Confederacy that is +75% (was +100%).
+
+### Religion
+
+- Defender's Fervor: +1 Food, +1 Production and +1 Gold in cities following this religion, +1 Happiness from Walls (was +1 Production, +1 Culture and +1 Happiness from Walls, +2 Production from Castles).
+
+### Fixes
+
+- Expansion – Colonialism: newly founded cities now always get the free Monument, the Governor's Mansion and its Worker. In multiplayer they could be missing after a while (seen after a reload), although the extra Population still came.
+- Leaving a game no longer shows a checkered background while the main menu loads.
+
+## 8.5.3-B4.3
+
+### Wonders
+
+- Hanging Gardens: costs 225 Production (was 260).
+
+### Social policies
+
+- Art of War – War Heroes: the free Gallery gives newly trained units +2% Combat Strength per level (was +3%).
+
+### Religion
+
+- Indulgences: +1 Production, Culture, Faith, Gold, Science and Food in cities following this religion (was no Science).
+- The Covenant: +3 Faith, +1 Culture and +1 Gold from Luxury resources (was no Gold).
+- Karma: +1 Science and +1 Gold from Monuments and Amphitheaters (was +8 Science from the Grand Temple).
+- Sacred Sites: +2 Production, +2 Food and +2 Gold in cities with 1 religious building (was +1 Production, +1 Food). +3 Production, +3 Food and +2 Gold in cities with 2 or more (was +3 Production, +3 Food, and nothing with 3 or more).
+
+### Buildings
+
+- Opera House: unlocked with Banking (was Acoustics).
+
+### Lobby
+
+- Drafter: when one team gets a civ with a very strong unique unit in an era (such as the Janissaries) and the other team has nothing strong in that era, the drafter usually gives the other team a civ of the same tier that is strong in that era. The civs of a pair are also split between the two players so that both teams' strong eras match as well as possible. Every civ still comes up about as often as before.
+- Lobby defaults: a new multiplayer lobby (Internet, LAN or Hot Seat) and the Defaults button in the game setup now start with the skirmish settings instead of the base game's: map Defiance Skirmish v7 with Frontline Distance 5 and Mirrored Map No (other map options as the map's own defaults), map size Small with 6 player slots (a 3v3, the map's own Land Size 30x28), no City-States, Quick speed, Classical era, no barbarians, turn timer on, quick combat and quick movement, simultaneous turns (Hot Seat keeps turns one after another) and no Diplomatic Victory. Without Defiance Skirmish v7 in the map list the map is Continents as before.
+- Civ pick: players can pick any civ again, also one the drafter did not give them; the drafted civs are a suggestion. A host who wants the old rule (only your drafted civs, or your opponent's civ as a mirror) turns on the new game option **Draft Picks Only**, which replaces Free Civ Pick.
+
+### Maps
+
+- Map setup without the installer now works like Snowve's current one. The game data reload that lists the Defiance maps runs before the license screen instead of when the main menu opens, and the "Configuring Game Data" popup says "Updating the Malros Mod's maps" meanwhile. It reloads when the mod's maps changed since the map list was last updated (the DLL now writes a hash of the Maps folder) or a map folder is missing from the list, at most once per game launch. Before, it only reloaded on the one launch where the DLL had to copy files, once per DLL load.
+
+### Fixes
+
+- Natural Wonders: with the game option **Left vs. Right Map?** turned off (for example on a North vs. South map), the second team no longer loses the +1 Happiness of Natural Wonders it finds in the east half of the map. With the option on nothing changes: as before, each team gets no Happiness for finding a Natural Wonder on its own half.
+
+## 8.5.3-B4.2.1
+
+### New civilizations
+
+- **Mughals** (Akbar, D) – Cities with a majority religion gain +5% Science, +10% Culture and +10% Gold. Zafarbaksh replaces the Cannon. Mansabdari Estate replaces the Caravansary.
+- **Mali** (Mansa Musa, C) – The Palace provides +3 Gold and +2 local Happiness. Skirmisher replaces the Composite Bowman. Grand Treasury of Mali replaces the Bank.
+- **Buganda** (Kabaka Muteesa I, D) – Embarked units gain +1 Movement. Abambowa replaces the Musketman. Workers can build Kabaka's Lake from Civil Service.
+
+### Civilizations
+
+- **The Empire** – Steam Tank has 40 Combat Strength (was 36). Adjacent enemy land units suffer -10% Combat Strength.
+- **The Empire** – Sigmar's Heirs gives +1 Faith per building during Golden Ages (was +10% Combat Strength during Golden Ages).
+- **The Empire** – Warrior Priest is a third unique unit. It replaces the Swordsman, can only be bought with Faith, needs no Iron, and killing an enemy unit gives Golden Age points equal to its Combat Strength.
+- **The Empire** – Greatsword costs 135 Production (was 145) and gets +10% Combat Strength when adjacent to a friendly military unit.
+- **The Ogre Kingdoms** – Irongut: 23 Combat Strength (was 22), 150 Production (was 165), requires 1 Horse. Costs 240 Faith on Quick (was 260).
+- **Rohan** – Riders of the Riddermark gives mounted melee units +15% Combat Strength in open terrain (was +10%).
+- **Gondor** – Citadel Guard costs 100 Production (was 110) and 160 Faith on Quick (was 180).
+- **Mordor** – Morannon Orc has 14 Combat Strength (was 13).
+- **Mordor** – Nazgûl: March (heals every turn, even after moving or attacking).
+- **Isengard** – Uruk-hai costs 135 Production (was 145), has 3 Movement (was 2), and requires 1 Iron.
+- **Isengard** – Warg Rider costs 85 Production (was 95). Pillaging costs no Movement and heals 40 HP instead of 20 outside friendly territory.
+- **Atlantis** – Crossing a river does not end the River Guardian's movement.
+- **Atlantis** – Atlantean Cargo Ship internal Food routes start at 7 Food (was 6.5). Production routes start at 6 Production (was 3 Production and 3 Food).
+- **Atlantis** – City of Riches gives +1 Culture on internal routes and +1 Gold on River tiles from Civil Service. Internal routes lose the trait's +3 Food.
+- **Olmec** – Triceratops Pikeman costs 110 Production (was 120). Dinosaur units from a city with an Obsidian Altar need 25% less experience for promotions.
+- **Oregon** – Wagon Train internal routes to cities with 5 or fewer Population give +2 Food. Food routes start at 5.5 Food (was 3.5). Production routes start at 3 Production and 2 Food (was 3 Production).
+
+## 8.5.3-B4.2
+
+### Maps
+
+- Defiance maps: when picking start positions, the map now rates the candidate tile itself (Hills and rivers on it count). Before, every candidate was rated with the same tile in the map corner.
+
+### New civilizations
+
+- **The Empire** (Karl Franz, D tier): Sigmar's Heirs gives all units +10% Combat Strength during Golden Ages. Greatsword replaces the Longswordsman (22 Combat Strength, 145 Production). Steam Tank replaces Cavalry (36 Combat Strength, 3 Moves, 300 Production, Armored, requires 1 Iron).
+- **The Ogre Kingdoms** (Greasus, F tier): The Great Hunger gives +1 Food in a city for each of its trade routes to another civilization and doubles Gold from capturing cities and clearing Barbarian encampments. Irongut replaces the Knight (22 Combat Strength, 3 Moves, 165 Production, needs no Horses, heals 25 HP when it destroys an enemy unit). Maw Pit replaces the Temple and gives +1 Food from worked Cattle and Sheep.
+- **Rohan** (Théoden, D tier): Riders of the Riddermark gives mounted melee units +10% Combat Strength in open terrain. Rohirrim replace Knights and have 5 Movement. Mearas Stables replace Stables and give +1 Culture from worked Horses.
+- **Gondor** (Aragorn, D tier): Workers build improvements 25% faster. +50% Production towards Walls and Castles. Citadel Guard (Pikeman, bonus near the Capital), Ithilien Ranger (Composite Bowman, +1 Sight, double movement in Forest and Jungle).
+- **Mordor** (Sauron, D tier): land combat units cost 25% less Gold maintenance. Morannon Orc (Swordsman, 13 Combat Strength, 70 Production, heals 25 HP after destroying an enemy unit), Nazgûl (fighting Great General, 14 Combat Strength before the Medieval Era, increasing in later eras; adjacent enemy land units suffer -10% Combat Strength).
+- **Isengard** (Saruman, F tier): Industry of Isengard gives +10 Production from removing Forests, Jungles and Marshes and +1 Production from Lumber Mills. Uruk-hai replaces the Longswordsman (145 Production, requires no Iron). Warg Rider replaces the Horseman (95 Production, requires no Horses).
+- Art: The Empire and the Ogre Kingdoms from RSJ-87's Workshop civilizations; Rohan, Gondor, Mordor and Isengard unit models and icons from Yenyang's Middle Earth Civilizations, with painted leader screens and leader icons made for this mod. See the [art credits](NATIVE-CIVS-ART-CREDITS.md).
+
+### Civilizations
+
+- Sweden – Swedish Arms gives 2 Caroleans (was 1, as its tooltip already said) and costs 248 Production (was 165).
+- Bengal – Big Elephant Xbow (Crossbowman replacement) costs 150 Production (was 220).
+- Wales – Saethwyr costs 135 Production, the same as the Crossbowman (was 155).
+- Unique Warriors (Jaguar, Maori Warrior, Nelayan, Shona) become obsolete with Steel (was Metal Casting).
+- R'lyeh – the Shoggoth no longer becomes obsolete (was with Gunpowder).
+- Normandy – the Pedite's tooltip and Civilopedia text describe the Pedite (Shock I, Foraging, 100% faster experience, builds the Motte and Bailey) instead of the Roman Legion.
+- Call of Duty – the 360 No-scoper has its own unit flag on the map (a crossbow inside a circular arrow) instead of the Crossbowman's.
+- Lobby tier list: Papal States F → S, Lithuania F → A, Texas B → A, Wales S → A, Aztecs A → B, R'lyeh B → C, Ukraine and Golden Horde D → C, Skyrim C → D, Hormuz D → F.
+
+### Wonders
+
+- Hanging Gardens: +8 Food (was +6).
+
+## 8.5.3-B4.1
+
+### Maps
+
+- The DLL copies the mod's map folder (`Maps\Defiance Map Pack v2.0.3`) into `Assets\Maps` when the game starts, so the Defiance maps show without the installer's map step (after unpacking the zip by hand, or when the copy in `Assets\Maps` was deleted or is out of date). On a launch where it had to copy something, the main menu reloads the game data once ("Configuring Game Data", a few seconds) so the maps are listed right away. Same approach as Snowve's. Not yet tested in the game.
+
+### Social policies and beliefs
+
+- Honor – Professional Army: newly trained and purchased land units get the Professional Army promotion (+50% Great General points from combat). It adds to Great Generals I on units that already have it.
+- Piety opener: +1 Culture and +1 Faith in the Capital; the +1 Production is gone.
+- Piety – Reformation: +1 of all yields from the Grand Temple (was +2).
+- Tradition – Aristocracy: +25% Production towards National Wonders only; the +25% towards World Wonders is gone.
+- Divine Inspiration (founder belief): +2 Faith and +1 Culture from National and World Wonders (was +3 Faith).
+- Liberty – Republic, Honor – Discipline and Piety – Mandate of Heaven are back to their 8.5.3-B3.9 values: Republic gives +1 Production in every city (no Food), Discipline gives +4 Food, +4 Production and +4 Gold from Courthouses (no Production from Barracks), Mandate of Heaven gives +2 Food from Temples.
+
+### Civilizations
+
+- Argentina moves from S tier to A tier in the lobby's tier list.
+- Soviet Union moves from A tier to S tier in the lobby's tier list.
+
+### Unit art
+
+- Terracotta Warrior: new unit icon (a photo of a real terracotta warrior instead of a render of the 3D model) and its own unit flag (a warrior with a halberd) instead of the Longswordsman's.
+
+## 8.5.3-B4.0
+
+Not yet tested in a live game.
+
+### Hotkey manager (from Snowve)
+
+- New screen **Hotkeys**, opened with the Hotkey Manager button at the top of the map options panel (next to the minimap). Every unit action, build, promotion, interface mode and game control can be given another key, with Ctrl, Alt and Shift. Per action: Reset to the default; Reset All Hotkeys resets everything. Promotions no unit can choose, internal and unused actions are hidden unless Show Hidden Actions is ticked.
+- Before a key that another action already has is bound, the screen names those actions and asks. Actions that share a key on purpose (Sleep, Fortify and Wake on F; the variants of one build) move together.
+- The Player Indicator key (city spot marks and arrows, G by default) is in the list too, under Malros. Its texts (mark tooltips, the panel's column icons, the limit messages) name the key that is set.
+- Bindings are saved on this computer and apply in every game. They change only your own keys, nothing in the game rules, so players with different bindings can play together.
+- Ported from Snowve: ashwintrisal's hotkey manager from Lekmod, the clash warning and the Player Indicator key by megawac. Not ported: Snowve's Dismiss All and Unit List keys (Malros has neither), and the unit panel's key labels.
+
+### Lobby and Civilopedia
+
+- The Ratings panel is removed from the lobby, with its Suggest teams button. UpdateRatings.cmd and UpdateRatings.ps1 are no longer in the mod folder.
+- New Civilopedia page **Civilization Tiers** (Civilizations, below the category's home page; also found by the search): the civs of each drafter tier (S, A, B, C, D, F), then the civs the drafter never offers.
+- Installer 1.3: no longer has the option to download the lobby ratings.
+- The drafter's tiers and their order are unchanged, so a seed gives the same drafts as before.
+
+### Leader art
+
+- Atlantis, Olmec, Oregon, Tikal and Triumvirate: new painted leader icons (lobby, diplomacy, Civilopedia) instead of photos of statues and artefacts, and their own leader screens instead of the borrowed ones of Alexander, Montezuma, Washington, Pacal and Augustus.
+
+### Wonders
+
+- Forbidden Palace: +50% Production towards Workshops, Windmills and Factories in all cities again, on top of the +1 Production from each of them (B3.9 had replaced the +50% with the +1). Cost stays at 400.
+- Terracotta Army: reworked. Now needs Metal Casting (was Construction) and costs 315 Production (was 260). Gives a free Armory in its city (no maintenance, no Barracks needed) and 1 Terracotta Warrior. It no longer duplicates trained land units, no longer adds +80% to their cost, no longer gives them -50% XP, and no longer yields +1 Culture. It keeps +1 Great Engineer point. Construction now has no World Wonder.
+- New unit Terracotta Warrior: only from the Terracotta Army, cannot be built or bought, own unit class (every civilization gets the same unit). 20 Combat Strength, 2 Moves, melee, needs no Iron. Starts with March (heals every turn, even after moving or attacking). Upgrades to Musketman and keeps March. 3D model "Longswordsman China v2" from danrell's Civ5 Ancient Unit Pack 07: China (CivFanatics), with its own icon. Unit flag and strategic-view symbol are still the Longswordsman's.
+- Wonders that borrow another wonder's 3D model now have their own quote and Civilopedia text. Before, Althing showed Petra's quote and Civilopedia text. Tintagel Castle, Nine Garrisons and Via Appia showed the Porcelain Tower's quote and had no Civilopedia text. Huey Teocalli's quote and Civilopedia text were just its name.
+- Althing, Tintagel Castle, Nine Garrisons and Via Appia no longer play the narration of Petra or the Porcelain Tower when completed. They now play no narration, like Huey Teocalli.
+- Unchanged: these wonders still use the 3D model and completion image of Petra, Porcelain Tower and Hanging Gardens, and the Great Firewall still uses the Terracotta Army's model.
+
+### Social policies
+
+- Commerce finisher: Markets (including unique replacements) provide +2 Gold and +2 Science (was +5 each). Banks and Stock Exchanges keep +5 Gold and +5 Science.
+- Commerce finisher: the tooltip now names its -25% building maintenance, which it always had.
+- Liberty – Republic: +1 Food in every city, in addition to the +1 Production. In the archived matches Liberty won clearly less often than the players' ratings predicted.
+- Honor – Discipline: +1 Production from Barracks (including unique replacements). Courthouses no longer give +4 Food, +4 Production and +4 Gold; they are still built twice as fast.
+- Piety – Mandate of Heaven: +1 Food from Temples (was +2). Shrines keep +1 Food.
+- Commerce – Mercantilism: no longer speeds up Great Merchants by 50%. The tooltip never named this bonus; Entrepreneurship keeps its +50%.
+- Feudalism and Art of War: the first line of the tree description now fits the tree (it still described Rationalism's Science and Aesthetics' Culture).
+- Expansion: three policies are renamed to fit their effects, which do not change. Luxury Manufactory is now Fertile Rivers (+1 Food from river tiles), Military Schools is now Craft Guilds (Happiness and Culture from Workshops, Windmills and Factories), Grand Canals is now Skilled Labor (Production and Gold from Specialists).
+
+### Defiance maps and Installer 1.3
+
+- New map **Defiance Lanes v0.1**, next to the other Defiance maps, which are unchanged. Every player shares a lane with one opponent: one team starts in the west, the other in the east, and mountain walls two tiles thick separate the lanes. A wall is open only at the two back edges of the map (Back Door Width, 2 tiles), so the way into another lane leads around the back. Each lane is mirrored: both players of a lane have the same land.
+- Defiance Lanes: starts are close to the middle. With Frontline Distance 3 and Start Zone Depth 4 a capital is 3 to 6 tiles from the middle of the map; Wall Distance 3 keeps it away from the walls. With Lanes and Land Size X on Auto the map sizes itself to the teams: 20x10, 28x22, 30x34 and 38x46 for 1v1 to 4v4 at Lane Height 10. The opponents of a lane are the players at the same place of the two teams in slot order (first against first, second against second); which lane a pair gets is random.
+- With the new map the pack is **Defiance Map Pack v2.0.3** and belongs in Sid Meier's Civilization V\Assets\Maps\Defiance Map Pack v2.0.3; the build has it in Maps\Defiance Map Pack v2.0.3. Every player needs the new pack: in multiplayer the game finds a map by its folder, and a player with the maps in another folder (such as Defiance Map Pack v2.0.2-test, or Defiance Map Pack v2.0.2 from the 8.5.3-B3.8 installer) sees the map in red in the lobby.
+- The installer leaves Defiance Map Pack v2.0.3 as it is if it has the same map scripts as the build, and installs it otherwise. Every other copy of the map pack (in Assets\Maps or Documents\My Games\Sid Meier's Civilization 5\Maps) goes to MalrosMapsBackup, whatever its version. Before, every copy went there, and the pack was installed as Defiance Map Pack v2.0.2. Download Installer 1.3.
+
+### Civilizations
+
+- Tikal – Ajaw: Range 3 (has the Range promotion instead of Logistics). It no longer attacks twice per turn or moves after attacking.
+- Call of Duty – Tactical Insertion: a killstreak of 25 now gives a Nuclear Missile in the Capital. Before, it gave nothing: the Atomic Bomb it was meant to give does not exist in this mod.
+- Skyrim – Dovahkiin, Fus Ro Dah: an enemy that survives the attack is always pushed back. Before, this happened only if the Dovahkiin dealt more damage than it took, which against Swordsmen almost never happened. If the enemy cannot retreat, the Dovahkiin still gets +50% Strength. Upgraded units keep Fus Ro Dah, now also stated in its description.
+
+### Nuclear Missile
+
+- The Nuclear Missile now does damage. Before, it did almost nothing: no damage to units, no Population loss, fallout only on the target tile.
+- Units within 2 tiles take 70 damage, also inside Cities. Cities lose 70% of their Population and half of their remaining HP. Cities with fewer than 5 Citizens are destroyed, except original Capitals. Fallout appears on about half of the tiles and stays until a Worker removes it.
+
+### Main menu
+
+- The patch notes panel has a "Changes from Malros Mod" button. It lists where this mod differs from the original Malros Mod 8.5.3: new and changed civilizations, policies, religion, units, buildings, lobby and interface. The same list is in CHANGES-FROM-MALROS.md in the mod folder.
+
 ## 8.5.3-B3.9
 
 Not yet tested in a live game. Everyone must reinstall this build and start a new game.

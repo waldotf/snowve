@@ -7,8 +7,12 @@ include( "InstanceManager" );
 include( "UniqueBonuses" );
 include( "MPGameOptions" );
 include( "TurnStatusBehavior" ); -- for turn status button behavior
-include( "SkirmEloLobby" ); -- ELO panel and team balancing
+include( "SkirmCivTiers" ); -- tier lists of the drafter
 include( "SkirmDraftPicks" ); -- civ choice limited to the drafted civs
+include( "SkirmCivSpikes" ); -- era spikes the drafter balances between the teams
+include( "SkirmPatchCheck" ); -- lobby patch check, see the file header
+include( "SkirmScienceCost" ); -- Tech cost free cities box, see the file header
+include( "SkirmReadyGuard" ); -- Ready only with every slot filled, connected and pinged, see the file header
 
 -------------------------------------------------
 -- Globals
@@ -35,6 +39,7 @@ local m_bEditOptions = false;
 
 local g_fCountdownTimer = -1;  --Start game countdown timer.  Set to -1 when not in use.
 local CIV_PULLDOWN_SEARCH_VOID = -2;
+local CIV_PEDIA_BUTTON_TOOLTIP = "Open in the Civilopedia";
 
 -- CURSORSTART
 local MALROS_TIER_DRAFT_SEED_OPTION = "MALROS_TIER_DRAFT_SEED";
@@ -413,7 +418,13 @@ Controls.RemoveButton:RegisterCallback( Mouse.eLClick, OnCancel );
 -- Context OnUpdate
 -------------------------------------------------
 function OnUpdate( fDTime )
-	-- OnUpdate only runs when the game start countdown is ticking down.
+	-- Runs while the screen is shown (set in ShowHideHandler), for the patch check;
+	-- the countdown part only while it is ticking down.
+	SkirmPatch_Update();
+	SkirmReady_Update( fDTime );	-- ready up once everyone is connected, if Ready was clicked (SkirmReadyGuard.lua)
+	if( g_fCountdownTimer == -1 ) then
+		return;
+	end
 	g_fCountdownTimer = g_fCountdownTimer - fDTime;
 	if( not Network.IsEveryoneConnected() ) then
 		-- not all players are connected anymore.  This is probably due to a player join in progress.
@@ -438,7 +449,6 @@ end
 -------------------------------------------------
 function StartCountdown()
 	g_fCountdownTimer = 10;
-	ContextPtr:SetUpdate( OnUpdate );
 end
 
 -------------------------------------------------
@@ -447,7 +457,6 @@ end
 function StopCountdown()
 	Controls.CountdownButton:SetHide(true);
 	g_fCountdownTimer = -1;
-	ContextPtr:ClearUpdate();
 end
 
 
@@ -587,6 +596,14 @@ function OnReadyCheck( bChecked )
 	if( bChecked and not SkirmDraft.IsPickValid( Matchmaking.GetLocalID() ) ) then
 		bChecked = false;
 		AddLobbyNote( SkirmDraft.GetNotReadyText( Matchmaking.GetLocalID(), false ) );
+	end
+	-- Ready stays off until every slot is filled, connected and pinged; a click before that waits for it
+	-- and readies up then (SkirmReadyGuard.lua)
+	if( bChecked and not SkirmReady_CanReady() ) then
+		return;
+	end
+	if( not bChecked ) then
+		SkirmReady_CancelWait();
 	end
 	PreGame.SetReady( Matchmaking.GetLocalID(), bChecked );
 	Network.BroadcastPlayerInfo();
@@ -855,7 +872,6 @@ function RefreshPlayerList()
 	Controls.SlotStack:ReprocessAnchoring();
 	ApplyStagingRoomListLayout();
 	ApplyTierDraftPanelLayout();
-	SkirmElo.Refresh();
 end
 
 
@@ -1078,6 +1094,8 @@ function UpdatePlayer( slotInstance, playerInfo )
         end
 
         slotInstance.ReadyHighlight:SetHide( not (bIsReady and (bIsObserver or not bIsDisabled)) );
+        -- waiting to ready up once everyone is connected (SkirmReadyGuard.lua)
+        slotInstance.AutoReadyHighlight:SetHide( bIsReady or not (bIsHuman or bIsObserver) or not SkirmReady_IsWaitingShown( playerID ) );
 
 
 		slotInstance.PlayerNameLabel:SetHide( false );
@@ -1415,6 +1433,7 @@ function OnConnect( playerID )
     	OnChat( playerID, -1, Locale.ConvertTextKey( "TXT_KEY_CONNECTED" ) );
 
     end
+	SkirmPatch_OnConnect( playerID );
 end
 Events.ConnectedToNetworkHost.Add( OnConnect );
 
@@ -1444,6 +1463,7 @@ function OnDisconnect( playerID )
     		OnChat( playerID, -1, Locale.ConvertTextKey( "TXT_KEY_DISCONNECTED" ) );
 			end
     	ShowHideInviteButton();
+		SkirmReady_OnDisconnect( playerID );	-- not ready until everyone is back (SkirmReadyGuard.lua)
 	end
 end
 Events.MultiplayerGamePlayerDisconnected.Add( OnDisconnect );
@@ -1468,8 +1488,10 @@ function UpdateDisplay()
 	if( ContextPtr:IsHidden() == false ) then
 		CheckLocalDraftPick();
 		UpdateOptions();
+		SkirmScienceCost_Refresh();	-- the host's change reaches the other players' box (SkirmScienceCost.lua)
 		RefreshPlayerList();
 		DoCheckTeams();
+		SkirmReady_UpdateCheckbox();	-- a faded check while waiting to ready up (SkirmReadyGuard.lua)
 
 		-- Allow the host to manually start the game when loading a game.
 		if(m_bIsHost and PreGame.GetLoadFileName() ~= "" and not IsInGameScreen()) then
@@ -1715,6 +1737,9 @@ function ShowHideHandler( bIsHide, bIsInit )
     if( bIsHide and not g_bPediaOpen ) then
 			Controls.ChatStack:DestroyAllChildren();
 			g_ChatInstances = {};
+			ContextPtr:ClearUpdate();
+			SkirmPatch_OnHide();
+			SkirmReady_OnHide();	-- leaving the lobby ends a wait to ready up; the Civilopedia doesn't
     end
     
     -- Create slot instances.
@@ -1737,7 +1762,6 @@ function ShowHideHandler( bIsHide, bIsInit )
 			g_iLocalDefaultTeamSlot = nil; -- new lobby: take the default team of the slot again
 			-- No new draft here: the screen can also show again within the same lobby. Leaving the
 			-- lobby (HandleExitRequest) and the reload of the front end after a game reset the draft.
-			SkirmElo.NewLobby(); -- new lobby: the host shares all its ratings again
 		end
 
 		if( not bBackFromPedia and
@@ -1782,7 +1806,18 @@ function ShowHideHandler( bIsHide, bIsInit )
 		AdjustScreenSize();
 	
 		ValidateCivSelections();
-   		BuildSlots();		-- Populate the civs for the slots.  This can change so it must be done every time.
+		if( bBackFromPedia ) then
+			-- Back from the Civilopedia (as in Snowve): nothing the civ, invite and handicap pulldowns are built from
+			-- changed while it was open, and rebuilding them all (24 civ pulldowns of every civ) made closing it
+			-- lag. Only the team pulldowns follow the player count, which can change meanwhile; a player's civ list
+			-- follows a new draft through UpdateDisplay (UpdateCivPulldownPicks).
+			for i = 1, GameDefines.MAX_MAJOR_CIVS, 1 do
+				PopulateTeamPulldown( m_SlotInstances[i].TeamPulldown, i );
+			end
+			PopulateTeamPulldown( Controls.TeamPulldown, 0 );
+		else
+   			BuildSlots();		-- Populate the civs for the slots.  This can change so it must be done every time.
+		end
         BuildPlayerNames();
 		UpdateDisplay();
 		ShowHideSaveButton();
@@ -1791,6 +1826,12 @@ function ShowHideHandler( bIsHide, bIsInit )
 		SafeTryAutoUpdateTierDraftDisplay();
 		-- CURSOREND
 		UIManager:SetUICursor( 0 );
+
+		if( not bBackFromPedia ) then
+			SkirmPatch_OnShow();	-- a new lobby: exchange patch stamps (SkirmPatchCheck.lua)
+			SkirmReady_OnShow();	-- ask who is waiting to ready up (SkirmReadyGuard.lua)
+		end
+		ContextPtr:SetUpdate( OnUpdate );
 	end
 
 end
@@ -1951,6 +1992,12 @@ function UpdateOptions()
 				end
 			end
 		end
+
+		-- Tech cost free cities is a number, always listed (SkirmScienceCost.lua)
+		local controlTable = g_AdvancedOptionIM:GetInstance();
+		g_AdvancedOptionsList[count] = controlTable;
+		controlTable.Text:LocalizeAndSetText("TXT_KEY_SKIRM_SCIENCE_COST_CITIES_SUMMARY", GetScienceCostCitiesOption());
+		count = count + 1;
 		
 		-- Update scrollable panel
 		Controls.AdvancedOptions:CalculateSize();
@@ -2030,6 +2077,12 @@ local function AddCivPulldownButtonEntry( pullDown, playerID, civID, title, desc
 	textControl:SetTruncateWidth( bw );
 
 	controlTable.Button:SetToolTipString( description );
+	-- Right click: the Civilopedia page of this civ (OpenPediaForCiv), without picking it.
+	if( civID >= 0 ) then
+		controlTable.Button:RegisterCallback( Mouse.eRClick, function()
+			OpenPediaForCiv( civID );
+		end );
+	end
 	return controlTable.Button;
 end
 
@@ -2337,11 +2390,24 @@ end
 
 -- Lines that arrive while the Civilopedia is open are added too and show when it closes.
 function OnChat( fromPlayer, toPlayer, text, eTargetType )
+	if( SkirmPatch_OnChat( fromPlayer, text ) ) then
+		return;	-- a patch check line (SkirmPatchCheck.lua), not for the chat panel
+	end
+	if( SkirmReady_OnChat( fromPlayer, text ) ) then
+		return;	-- a waiting-to-ready line (SkirmReadyGuard.lua)
+	end
 	if( ( ContextPtr:IsHidden() == false or g_bPediaOpen ) and m_PlayerNames[ fromPlayer ] ~= nil ) then
 		AddChatLine( m_PlayerNames[ fromPlayer ] .. ": " .. text );
 	end
 end
 Events.GameMessageChat.Add( OnChat );
+
+-- Chat line only the local player sees, in the colors the text sets (the patch check's notes).
+function AddChatNote( text )
+	if( ContextPtr:IsHidden() == false or g_bPediaOpen ) then
+		AddChatLine( text );
+	end
+end
 
 -- Chat line only the local player sees.
 function AddLobbyNote( text )
@@ -2442,6 +2508,9 @@ function CreateSlots()
 		instance.EditButton:SetVoid1( i );
 		instance.SwapButton:RegisterCallback( Mouse.eLClick, OnSwapPlayer );
 		instance.SwapButton:SetVoid1( i );
+		instance.CivPediaButton:RegisterCallback( Mouse.eLClick, OnCivPediaClicked );
+		instance.CivPediaButton:SetVoid1( i );
+		instance.CivPediaButton:SetToolTipString( CIV_PEDIA_BUTTON_TOOLTIP );
 
 		-- CURSORSTART
 		if( instance.ReadyCheck ~= nil ) then
@@ -2562,161 +2631,61 @@ end
 Events.MultiplayerGameAbandoned.Add( OnAbandoned );
 
 -------------------------------------------------
+-- Civ to show when the Civilopedia opens: nil = where it was, -1 = Civilizations home page.
+local g_PendingPediaCivID = nil;
+
 Controls.CivilopediaButton:RegisterCallback( Mouse.eLClick, function()
+	g_PendingPediaCivID = nil;
 	g_bPediaOpen = true;
 	UIManager:QueuePopup(Controls.Civilopedia, PopupPriority.HallOfFame);
 end);
 
+-------------------------------------------------
+-- Click on a slot's leader portrait or civ icon, or right click on a civ in a civ list: the Civilopedia
+-- opens on that civ. The Civilopedia context is only loaded when it first shows (DeferLoad), so the civ
+-- waits here until it says it is shown (SkirmPediaShown) and is then sent with SkirmPediaSelectCiv.
+-------------------------------------------------
+function OpenPediaForCiv( civID )
+	if( civID == nil or civID < 0 or GameInfo.Civilizations[ civID ] == nil ) then
+		civID = -1;
+	end
+	g_PendingPediaCivID = civID;
+	g_bPediaOpen = true;
+	UIManager:QueuePopup(Controls.Civilopedia, PopupPriority.HallOfFame);
+end
+
+function OnCivPediaClicked( selectionIndex )
+	local playerID = GetPlayerIDBySelectionIndex( selectionIndex );
+	local civID = -1;
+	if( playerID ~= nil and playerID >= 0 ) then
+		local slotStatus = PreGame.GetSlotStatus( playerID );
+		if( slotStatus == SlotStatus.SS_COMPUTER or slotStatus == SlotStatus.SS_TAKEN ) then
+			civID = PreGame.GetCivilization( playerID );
+		end
+	end
+	OpenPediaForCiv( civID );
+end
+Controls.CivPediaButton:SetVoid1( 0 );
+Controls.CivPediaButton:RegisterCallback( Mouse.eLClick, OnCivPediaClicked );
+Controls.CivPediaButton:SetToolTipString( CIV_PEDIA_BUTTON_TOOLTIP );
+
+LuaEvents.SkirmPediaShown.Add( function()
+	if( g_PendingPediaCivID ~= nil ) then
+		local civID = g_PendingPediaCivID;
+		g_PendingPediaCivID = nil;
+		LuaEvents.SkirmPediaSelectCiv( civID );
+	end
+end );
+
 -- ====== Tier lists ======
+-- The lists are in SkirmCivTiers.lua (shared with the Civilopedia).
 
-local scivs = {
-    "Argentina", 
-	"Burma", "Byzantium", 
-	"Commonwealth", "China", 
-	"England",
-	"Gauls", "Goths",
-	"Huns",
-	"Macedonia", "Maurya", 
-	"Nubia", 
-	"Rome", 
-	"Nigeria", 
-	"Sparta",
-	"Livonian Order",
-	"Teutonic Order",
-	"Russia",
-	"Uruguay",
-	"Hawaii",
-	"Wales",
-	"Atlantis",
-	"Minecraft",
-	"Bingus Empire"
-}
-
-local acivs = {
-    "America", "Ayyubids", "Aztecs", 
-    "Cuba",
-	"Nebraska",
-	"Afghanistan",
-    "Maori", "Madagascar", 
-	"Georgia",
-	"Missouri", 
-	"Los Angeles", 
-	"Denmark",
-	"Latvia",
-	"State of Israel",
-	"Canada 2",
-	"Sioux",
-	"Korea",
-	"Rashidun",
-	"Portugal",
-	"Greece",
-	"Bengal",
-	"Philippines", 
-	"Soviet Union",
-	"Polynesia",
-    "Zulu",
-	"Brunei",
-	"Tikal",
-	"Pokemon",
-	"Call of Duty",
-	"Sim City"
-}
-
-local bcivs = {
-    "Celts",
-	"Arabia", 
-	--"Feline Empire",
-	"Timurids",
-	"Carthage", "California",
-	"France",
-	"Quebec",
-	"Siam",
-	"Ottomans",
-	"Bolivia",
-	"Kongo",
-    "Norway",
-	"Persia", 
-    "Hungary",
-	"Qin",
-	"Netherlands",
-	"Texas",
-	"Songhai",
-	"Colombia",
-	"Triumvirate",
-	"Paraguay",
-	"Olmec",
-	"Oregon",
-	"R'lyeh",
-	"Wallachia",
-	"Assassin's Creed",
-    "Iroquois",
-    "Normandy",
-    "Zimbabwe"
-}
-
-local ccivs = {
-    "Babylon", "Belgium", "Bohemia", "Brazil", "Bulgaria",
-    "Franks",
-	"Mexico", "Moors",
-	"Germany", 
-	"Akkad",
-	"Umayyads",
-	"Moldova",
-	"Prussia",
-	"Jerusalem",
-	"Khmer", 
-	"Maya",
-	"Las Vegas",
-	"Poland", 
-    "Ireland",
-    "Mongolia", "Manchuria", 
-    "Romania",
-    "Spain", "Switzerland",
-    "Venice",
-	"Morocco",
-	"Skyrim"
-}
-
-local dcivs = {
-    "Australia",
-    "Greenland",
-	"Armenia",
-	"Hormuz",
-	"Bavaria",
-	"Aksum", 
-	"Sumeria",
-	"Vandals",
-	"Shoshone",
-	"Italy",
-	"Golden Horde",
-    "Hittites",
-    "Inca",
-    "Japan",  
-	"Palmyra",
-	"Ethiopia",
-	"Tibet", 
-	"Ukraine",
-	"Washington",
-	"United Kingdom",
-	"North Korea"
-}
-
-local fcivs = {
-    "Assyria", "Austria",
-    "Blackfoot", "Boers",
-    "Canada",
-    "Egypt",
-	"Indonesia",
-    "Finland",
-    "Iceland", "India", "Israel",
-    "Lithuania",
-    "Scotland",
-    "Mysore",
-    "Papal States",
-    "Sweden",
-	--"Vietnam", "Barbarians", 
-    "Turkey"
-}
+local scivs = SkirmCivTiers.S;
+local acivs = SkirmCivTiers.A;
+local bcivs = SkirmCivTiers.B;
+local ccivs = SkirmCivTiers.C;
+local dcivs = SkirmCivTiers.D;
+local fcivs = SkirmCivTiers.F;
 
 -- Tier pool map used by tiered drafter button callback.
 local g_TierPools = {
@@ -3339,10 +3308,151 @@ local function MarkDraftCivs( draft, civs )
 	end
 end
 
+-- ====== Era spikes (SkirmCivSpikes.lua) ======
+-- The drafter evens out the era spikes of the two teams without drafting a spike civ less often:
+-- it splits each pair's civs between the two players so that the spikes fit best, and when one team
+-- still has a spike of 3 in a window and the other team at most 1, it gives the other team, with
+-- ERA_ANSWER_CHANCE, a civ of the same tier with a spike of 2 or more in that window in place of one of
+-- its civs. Spikes count per player: the highest spike among the civs they may pick. The first player
+-- of every pair is in the first team (GetPairOf in SkirmDraftPicks.lua).
+local ERA_SPIKE_WEIGHTS = { K = 1, M = 1, R = 1, I = 0.5 }; -- fewer games reach the Cavalry window
+local ERA_SPIKE_SUM_WEIGHT = 0.25; -- the teams' sums of spikes count less than their highest spikes
+local ERA_ANSWER_CHANCE = 75; -- percent; an unanswered spike only gets rarer
+
+local function MaxEraSpike( civs, window )
+	local best = 0;
+	for _, civ in ipairs( civs ) do
+		best = math.max( best, SkirmCivSpikes.Get( civ, window ) );
+	end
+	return best;
+end
+
+-- Highest spike and sum of the players' spikes of each team in a window.
+local function GetTeamEraSpikes( drafts, window )
+	local max1, max2, sum1, sum2 = 0, 0, 0, 0;
+	for _, draft in pairs( drafts ) do
+		local spike1, spike2 = MaxEraSpike( draft.player1Civs, window ), MaxEraSpike( draft.player2Civs, window );
+		max1, max2 = math.max( max1, spike1 ), math.max( max2, spike2 );
+		sum1, sum2 = sum1 + spike1, sum2 + spike2;
+	end
+	return max1, max2, sum1, sum2;
+end
+
+local function GetEraSpikePenalty( drafts )
+	local penalty = 0;
+	for _, window in ipairs( SkirmCivSpikes.Windows ) do
+		local max1, max2, sum1, sum2 = GetTeamEraSpikes( drafts, window );
+		penalty = penalty + ERA_SPIKE_WEIGHTS[ window ] * ( ( max1 - max2 ) ^ 2 + ERA_SPIKE_SUM_WEIGHT * ( sum1 - sum2 ) ^ 2 );
+	end
+	return penalty;
+end
+
+-- Calls fn( player1Civs, player2Civs ) for every split of civs into two groups of civsPerPlayer.
+local function ForEachPairSplit( civs, civsPerPlayer, fn )
+	local function Extend( nextIndex, group )
+		if( #group == civsPerPlayer ) then
+			local inGroup, rest = {}, {};
+			for _, civ in ipairs( group ) do
+				inGroup[ civ ] = true;
+			end
+			for _, civ in ipairs( civs ) do
+				if( not inGroup[ civ ] ) then
+					table.insert( rest, civ );
+				end
+			end
+			fn( group, rest );
+			fn( rest, group );
+			return;
+		end
+
+		for index = nextIndex, #civs do
+			local nextGroup = { unpack( group ) };
+			table.insert( nextGroup, civs[ index ] );
+			Extend( index + 1, nextGroup );
+		end
+	end
+
+	Extend( 2, { civs[1] } ); -- the first civ in the first group; fn sees each split both ways round
+end
+
+-- Host: fills draft.player1Civs and draft.player2Civs from civs with the split that evens out the era
+-- spikes best together with otherDrafts; a random one of the best splits.
+local function SplitPairByEraSpikes( draft, civs, civsPerPlayer, otherDrafts )
+	local drafts = {};
+	for _, other in ipairs( otherDrafts ) do
+		table.insert( drafts, other );
+	end
+	local candidate = { player1Civs = {}, player2Civs = {} };
+	table.insert( drafts, candidate );
+
+	local bestPenalty, bestSplits = nil, {};
+	ForEachPairSplit( civs, civsPerPlayer, function( player1Civs, player2Civs )
+		candidate.player1Civs, candidate.player2Civs = player1Civs, player2Civs;
+		local penalty = GetEraSpikePenalty( drafts );
+		if( bestPenalty == nil or penalty < bestPenalty - 0.001 ) then
+			bestPenalty, bestSplits = penalty, {};
+		end
+		if( penalty < bestPenalty + 0.001 ) then
+			table.insert( bestSplits, { player1Civs, player2Civs } );
+		end
+	end );
+
+	local split = bestSplits[ DraftRand() % #bestSplits + 1 ];
+	draft.player1Civs, draft.player2Civs = split[1], split[2];
+end
+
+-- Host: gives a team an answer to an unanswered spike (see above), only in the pairs of changeablePairs
+-- (pairIndex -> true), which must have a draft in drafts (pairIndex -> draft). Changes those drafts and
+-- marks the new civs in usedCivs.
+local function AddEraSpikeAnswers( drafts, changeablePairs, usedCivs )
+	for _, window in ipairs( SkirmCivSpikes.Windows ) do
+		local max1, max2 = GetTeamEraSpikes( drafts, window );
+		local answeringPlayer = nil;
+		if( max1 == 3 and max2 <= 1 ) then
+			answeringPlayer = "player2Civs";
+		elseif( max2 == 3 and max1 <= 1 ) then
+			answeringPlayer = "player1Civs";
+		end
+
+		if( answeringPlayer ~= nil and DraftRand() % 100 < ERA_ANSWER_CHANCE ) then
+			local options = {};
+			for pairIndex = 0, DRAFT_MAX_PAIRS - 1 do
+				local draft = drafts[ pairIndex ];
+				if( changeablePairs[ pairIndex ] and draft ~= nil and g_TierPools[ draft.tierKey ] ~= nil ) then
+					for _, civ in ipairs( FilterUsedCivs( g_TierPools[ draft.tierKey ], usedCivs ) ) do
+						if( SkirmCivSpikes.Get( civ, window ) >= 2 ) then
+							table.insert( options, { Draft = draft, Civ = civ } );
+						end
+					end
+				end
+			end
+
+			if( #options > 0 ) then
+				local option = options[ DraftRand() % #options + 1 ];
+				local civs = option.Draft[ answeringPlayer ];
+				-- In place of the civ with the fewest spikes.
+				local replaceIndex, fewest = 1, nil;
+				for index, civ in ipairs( civs ) do
+					local total = 0;
+					for _, otherWindow in ipairs( SkirmCivSpikes.Windows ) do
+						total = total + SkirmCivSpikes.Get( civ, otherWindow );
+					end
+					if( fewest == nil or total < fewest ) then
+						replaceIndex, fewest = index, total;
+					end
+				end
+				civs[ replaceIndex ] = option.Civ;
+				usedCivs[ option.Civ ] = true;
+			end
+		end
+	end
+end
+
 -- Host: a new draft for a pair, civsPerPlayer civs for each player and none of usedCivs. Only tiers the
 -- lobby rank allows with enough unused civs, weighted by those civs, so all civs come from the tier the
 -- drafter names. bAllowMixed: when no tier has enough civs left, any allowed civs, shown as mixed.
-local function GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, bAllowMixed )
+-- otherDrafts: the drafts of the other pairs, for the split of the civs between the players.
+local function GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, bAllowMixed, otherDrafts )
 	if( gameRankKey == nil ) then
 		return nil;
 	end
@@ -3367,11 +3477,20 @@ local function GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, use
 		return nil;
 	end
 
-	local draft = { pairIndex = pairIndex, tierKey = tierKey, player1Civs = {}, player2Civs = {} };
-	for index, civ in ipairs( civs ) do
-		table.insert( ( index <= civsPerPlayer ) and draft.player1Civs or draft.player2Civs, civ );
-	end
+	local draft = { pairIndex = pairIndex, tierKey = tierKey };
+	SplitPairByEraSpikes( draft, civs, civsPerPlayer, otherDrafts or {} );
 	return draft;
+end
+
+-- Drafts of the pairs in drafts (pairIndex -> draft), as a list in pair order.
+local function ListDrafts( drafts )
+	local list = {};
+	for pairIndex = 0, DRAFT_MAX_PAIRS - 1 do
+		if( drafts[ pairIndex ] ~= nil ) then
+			table.insert( list, drafts[ pairIndex ] );
+		end
+	end
+	return list;
 end
 
 local function GetSyncedTierDraftSeed()
@@ -3400,14 +3519,24 @@ local function EnsureHostDraft( gameRankKey )
 		end
 	end
 
-	local bChanged = false;
+	-- New drafts only for the pairs without one; era spike answers only change those.
+	local newPairs = {};
 	for pairIndex = 0, pairCount - 1 do
 		if( drafts[ pairIndex ] == nil ) then
-			local draft = GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, true );
+			newPairs[ pairIndex ] = true;
+			local draft = GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, true, ListDrafts( drafts ) );
 			if( draft ~= nil ) then
+				drafts[ pairIndex ] = draft;
 				MarkDraftCivs( draft, usedCivs );
 			end
-			bChanged = WriteStoredDraft( pairIndex, draft, civsPerPlayer ) or bChanged;
+		end
+	end
+	AddEraSpikeAnswers( drafts, newPairs, usedCivs );
+
+	local bChanged = false;
+	for pairIndex = 0, pairCount - 1 do
+		if( newPairs[ pairIndex ] ) then
+			bChanged = WriteStoredDraft( pairIndex, drafts[ pairIndex ], civsPerPlayer ) or bChanged;
 		end
 	end
 
@@ -3418,22 +3547,33 @@ end
 -- enough civs, without its own. The other pairs keep theirs.
 local function RerollHostDraftPair( pairIndex, gameRankKey )
 	local civsPerPlayer = GetDraftCivsPerPlayer();
-	local otherCivs, usedCivs = {}, {};
+	local drafts, otherCivs, usedCivs = {}, {}, {};
 	for otherIndex = 0, GetMalrosTierDraftPairCount() - 1 do
 		local draft = ReadStoredDraft( otherIndex, civsPerPlayer );
 		if( draft ~= nil ) then
 			MarkDraftCivs( draft, usedCivs );
 			if( otherIndex ~= pairIndex ) then
+				drafts[ otherIndex ] = draft;
 				MarkDraftCivs( draft, otherCivs );
 			end
 		end
 	end
 
-	local draft = GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, false )
-		or GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, otherCivs, true );
-	if( draft == nil ) then
-		return false;
+	local otherDrafts = ListDrafts( drafts );
+	local draft = GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, usedCivs, false, otherDrafts );
+	if( draft ~= nil ) then
+		MarkDraftCivs( draft, usedCivs );
+	else
+		draft = GeneratePairTierDraft( pairIndex, gameRankKey, civsPerPlayer, otherCivs, true, otherDrafts );
+		if( draft == nil ) then
+			return false;
+		end
+		MarkDraftCivs( draft, usedCivs );
 	end
+
+	-- Era spike answers change only the new draft; the other pairs keep theirs.
+	drafts[ pairIndex ] = draft;
+	AddEraSpikeAnswers( drafts, { [ pairIndex ] = true }, usedCivs );
 
 	return WriteStoredDraft( pairIndex, draft, civsPerPlayer );
 end
@@ -3527,10 +3667,69 @@ function ApplyTierDraftPanelLayout()
 		Controls.TierDraftScroll:SetSizeY( panelHeight - 62 );
 		Controls.TierDraftScroll:CalculateInternalSize();
 	end
+end
 
-	-- ELO panel: mirror of the tier panels on the right, from the lobby tier top to the drafter bottom.
-	local eloTop = math.max( listTop - LOBBY_TIER_PANEL_HEIGHT - LOBBY_TIER_PANEL_GAP, 0 );
-	SkirmElo.ApplyLayout( mainGridWidth - tierDraftX - TIER_DRAFT_PANEL_WIDTH, eloTop, listTop + panelHeight - eloTop, listBottom - eloTop );
+-- Tier of a drafter civ name ("S" to "F"), or nil when it is in no tier list
+local function GetDraftCivTier( civName )
+	for _, tierKey in ipairs( g_TierDraftTierOrder ) do
+		for _, name in ipairs( g_TierPools[ tierKey ] or {} ) do
+			if( name == civName ) then
+				return tierKey;
+			end
+		end
+	end
+	return nil;
+end
+
+-- A player's line of a drafted pair: the "P1:" label, then each civ name as a button that opens the civ in the
+-- Civilopedia (OpenPediaForCiv, as the slot icons do), with its tier on hover. Names that would make Row1 wider than
+-- DRAFT_LINE_WIDTH go on in Row2. A pair instance is reused with the names it had, so each row keeps its own manager.
+local DRAFT_LINE_WIDTH = 196;
+local function RenderTierDraftCivLine( instance, rowPrefix, label, civNames )
+	local rows = {};
+	for r = 1, 2 do
+		local row = instance[ rowPrefix .. "Row" .. r ];
+		local managerName = rowPrefix .. "Row" .. r .. "IM";
+		instance[ managerName ] = instance[ managerName ] or InstanceManager:new( "TierDraftCivName", "Button", row );
+		instance[ managerName ]:ResetInstances();
+		rows[ r ] = { Row = row, Manager = instance[ managerName ] };
+	end
+	instance[ rowPrefix .. "Line" ]:SetText( label );
+
+	local r = 1;
+	for i, civName in ipairs( civNames ) do
+		local civType = SkirmCivTiers.CivTypes[ civName ];
+		local civ = civType and GameInfo.Civilizations[ civType ];
+		local text = civName .. ( ( i < #civNames ) and "," or "" );
+		local tierKey = GetDraftCivTier( civName );
+		local toolTip = tierKey and ( civName .. ": " .. tierKey .. " Tier" ) or civName;
+
+		local nameInstance = rows[ r ].Manager:GetInstance();
+		nameInstance.Button:SetText( text );
+		rows[ r ].Row:CalculateSize();
+		if( r == 1 and i > 1 and rows[ 1 ].Row:GetSizeX() > DRAFT_LINE_WIDTH ) then
+			-- Too wide: this name and the rest go on the second line
+			rows[ 1 ].Manager:ReleaseInstance( nameInstance );
+			rows[ 1 ].Row:CalculateSize();
+			r = 2;
+			nameInstance = rows[ 2 ].Manager:GetInstance();
+			nameInstance.Button:SetText( text );
+		end
+
+		if( civ ~= nil ) then
+			local civID = civ.ID;
+			nameInstance.Button:SetToolTipString( toolTip .. "[NEWLINE]Click to open it in the Civilopedia." );
+			nameInstance.Button:RegisterCallback( Mouse.eLClick, function() OpenPediaForCiv( civID ); end );
+		else
+			nameInstance.Button:SetToolTipString( toolTip );
+			nameInstance.Button:ClearCallback( Mouse.eLClick );
+		end
+	end
+
+	for _, row in ipairs( rows ) do
+		row.Row:CalculateSize();
+	end
+	rows[ 2 ].Row:SetHide( r == 1 );
 end
 
 function RenderTierDraftPanel( draftResults, gameRankKey )
@@ -3589,8 +3788,8 @@ function RenderTierDraftPanel( draftResults, gameRankKey )
 			slot2,
 			tierLabel
 		) );
-		instance.Player1Line:SetText( "P" .. slot1 .. ": " .. table.concat( draft.player1Civs, ", " ) );
-		instance.Player2Line:SetText( "P" .. slot2 .. ": " .. table.concat( draft.player2Civs, ", " ) );
+		RenderTierDraftCivLine( instance, "Player1", "P" .. slot1 .. ":", draft.player1Civs );
+		RenderTierDraftCivLine( instance, "Player2", "P" .. slot2 .. ":", draft.player2Civs );
 
 		-- With 3 civs a line can wrap: the pair grows with its lines.
 		if( instance.Lines ~= nil ) then

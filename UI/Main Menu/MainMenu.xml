@@ -86,7 +86,7 @@
 	<Label Anchor="C,B" Offset="0,12" String="InvalidVersionNumber" Font="TwCenMT16" ID="VersionNumber"/>
 	<Button Anchor="R,B" Size="128,128" TextureOffset="384,128" ToolTip="TXT_KEY_TOUCH_HELP" Texture="Civ5_TouchIconAtlas_128.dds" NoStateChange="1" ID="TouchHelpButton" />
 
-	<!-- Patch Notes (texts in SkirmPatchNotes.lua) -->
+	<!-- Patch Notes and changes from Malros Mod (texts in SkirmPatchNotes.lua) -->
 	<Grid ID="PatchNotesPanel" Anchor="R,C" Offset="24,-20" Size="460,540" Padding="0,0" Style="Grid9DetailFive140" ConsumeMouse="1" Hidden="1">
 		<Label ID="PatchNotesTitle" Style="MenuTitleCaption"/>
 		<Label ID="PatchNotesSubtitle" Anchor="C,T" Offset="0,46" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
@@ -99,7 +99,18 @@
 			<DownButton Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
 		</ScrollPanel>
 
-		<GridButton ID="PatchNotesHide" Anchor="C,B" Offset="0,40" Size="150,32" Style="SmallButton" StateOffsetIncrement="0,0" ToolTip="Shows again when new patch notes are available.">
+		<ScrollPanel ID="MalrosChangesScroll" Anchor="L,T" Offset="24,78" Size="392,380" Vertical="1" AutoScrollBar="1">
+			<Stack ID="MalrosChangesStack" Anchor="L,T" StackGrowth="Bottom" Padding="6"/>
+			<ScrollBar Style="VertSlider" Anchor="R,C" AnchorSide="O,I" Length="344"/>
+			<UpButton Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I"/>
+			<DownButton Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I"/>
+		</ScrollPanel>
+
+		<GridButton ID="PatchNotesMode" Anchor="L,B" Offset="40,40" Size="210,32" Style="SmallButton" StateOffsetIncrement="0,0">
+			<Label ID="PatchNotesModeLabel" Anchor="C,C" String="Changes from Malros Mod" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+		</GridButton>
+
+		<GridButton ID="PatchNotesHide" Anchor="R,B" Offset="40,40" Size="130,32" Style="SmallButton" StateOffsetIncrement="0,0" ToolTip="Shows again when new patch notes are available.">
 			<Label Anchor="C,C" String="Hide" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
 		</GridButton>
 	</Grid>

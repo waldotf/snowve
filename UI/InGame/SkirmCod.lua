@@ -4,13 +4,13 @@
 -- CvUnit::convert copies the creation turn, so an upgraded unit keeps its count.
 -- Killstreak: GameEvents.UnitKilledInCombat (killer, killed, unit type) fires only for units killed in combat, not for
 -- captured, upgraded, disbanded or removed units (CvUnit::setDamage, nuke and city-capture paths in the DLL source).
--- Each enemy unit killed in combat adds one, each own unit killed in combat resets to 0. At 25 an Atomic Bomb is
--- created in the Capital and the count starts again. The count is kept as copies of the hidden BUILDING_COD_KILLSTREAK
+-- Each enemy unit killed in combat adds one, each own unit killed in combat resets to 0. At 25 a Nuclear Missile is
+-- created in the Capital (the Malros database has no UNIT_ATOMIC_BOMB) and the count starts again. The count is kept as copies of the hidden BUILDING_COD_KILLSTREAK
 -- in the Capital so it survives saving and loading; it is moved when the Capital changes.
 
 local iCod = GameInfoTypes.CIVILIZATION_COD;
 local iStreakBuilding = GameInfoTypes.BUILDING_COD_KILLSTREAK;
-local iBomb = GameInfoTypes.UNIT_ATOMIC_BOMB;
+local iBomb = GameInfoTypes.UNIT_NUCLEAR_MISSILE;
 local iLifetime = 10;
 local iStreakGoal = 25;
 
