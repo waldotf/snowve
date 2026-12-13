@@ -8,6 +8,7 @@
 
 ### Fixes
 
+- Tokugawa Shogunate: the Shukuba now gives +2 Gold on land trade routes like the Caravansary it replaces.
 - Shoshone: the Hunting Grounds tooltip now shows the +1 Faith from Deer, Bison and Furs (it showed the plain Granary text).
 - Texts of unique buildings and units that showed the text of the building or unit they replace, or left out an effect (no gameplay change):
   - Khambar (Bulgaria): +1 Gold from Cattle and Wheat.
