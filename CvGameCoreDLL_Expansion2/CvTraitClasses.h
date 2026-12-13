@@ -1132,6 +1132,7 @@ public:
 	// The unit or building this player builds for a class, with the random UU/UB applied
 	UnitTypes GetEffectiveCivilizationUnit(UnitClassTypes eClass) const;
 	BuildingTypes GetEffectiveCivilizationBuilding(BuildingClassTypes eClass) const;
+	bool HasCivilizationInfo() const;
 	// This player's own copy of its civ table with the random UU/UB written in, or NULL.
 	// CvPlayer::getCivilizationInfo returns it, so two players of one civ never share the picks.
 	CvCivilizationInfo* GetRandomUACivilizationInfo() const;
