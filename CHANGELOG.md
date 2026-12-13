@@ -11,6 +11,10 @@
 - Desync reports: when a multiplayer game goes out of sync or is reloaded during play (resync, rejoin), the game saves a short report in `My Games\Sid Meier's Civilization 5\Logs\SkirmDesync`. The last 40 are kept. After a game with bad resyncs, please post the reports of that game in the Discord: comparing the files of two players shows what went out of sync.
 - The match stats sent at the end of a game also include the mod version and how many desyncs and reloads the host saw.
 
+### Wonders
+
+- Tintagel Castle: when a Knight of the Round Table is killed, he has a 50% chance to return in the city with Tintagel Castle, with his promotions and XP, half his HP and no moves that turn. Tintagel Castle now costs 400 Production (was 600) and needs Chivalry (was Metallurgy).
+
 ### Fixes
 
 - Multiplayer: after a reload or a rejoin the game reported a desync once a player had founded a city with a free building (e.g. Colonialism's Monument). Two counters behind it were not saved; they no longer change.

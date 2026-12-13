@@ -642,6 +642,8 @@
 #define SKIRM_SOVIET_TRAIT
 /// Building ProvidesExcalibur grants 1 RESOURCE_EXCALIBUR; mounted units use MISSION_EXCALIBUR (consumes resource, grants PROMOTION_SKIRM_EXCALIBUR_BLESSED); undef to compile out.
 #define SKIRM_EXCALIBUR
+/// Building_ReviveUnitClasses (BuildingType, UnitClassType, Chance): when an own unit of that class is killed by another player, Chance % to return in the city with the building (keeps promotions/XP, half HP, no moves); undef to compile out.
+#define SKIRM_BUILDING_REVIVE_UNIT_CLASS
 /// Building MilitaryProductionModifierPerGreatWork: +% military unit production per filled Great Work in that city (requires the source building); undef to compile out.
 #define SKIRM_NINE_GARRISONS
 /// Traits.StarvingProductionModifier: city production % while net food per turn is negative; undef to compile out.

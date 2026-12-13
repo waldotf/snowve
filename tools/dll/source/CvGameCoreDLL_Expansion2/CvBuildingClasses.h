@@ -366,6 +366,10 @@ public:
 #ifdef SKIRM_BUILDING_MODIFIER
 	int GetBuildingClassProductionModifier(int i) const;
 #endif
+#ifdef SKIRM_BUILDING_REVIVE_UNIT_CLASS
+	int GetReviveUnitClassChance(int i) const;
+	bool HasAnyReviveUnitClass() const;
+#endif
 	int GetLockedBuildingClasses(int i) const;
 	int GetExtraCostPerBuildingClass(int i) const;
 	int GetPrereqAndTechs(int i) const;
@@ -698,6 +702,10 @@ private:
 	int* m_piDomainProductionModifier;
 #ifdef SKIRM_BUILDING_MODIFIER
 	int* m_piBuildingClassProductionModifiers;
+#endif
+#ifdef SKIRM_BUILDING_REVIVE_UNIT_CLASS
+	int* m_piReviveUnitClassChance;
+	bool m_bAnyReviveUnitClass;
 #endif
 	int* m_piPrereqNumOfBuildingClass;
 #ifdef SKIRM_TRAIT_NATIONAL_WONDER_PREREQ_BUILDING_ON_TECH

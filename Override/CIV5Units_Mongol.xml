@@ -141812,7 +141812,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Tintagel Castle</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_TINTAGEL_HELP">
-			<Text>Requires Feudalism. Provides 1 [ICON_RES_EXCALIBUR] Excalibur. May equip Excalibur to any Mounted unit. It gains +25% Attack bonus and +50HP when healing.</Text>
+			<Text>Requires Feudalism. Provides 1 [ICON_RES_EXCALIBUR] Excalibur. May equip Excalibur to any Mounted unit. It gains +25% Attack bonus and +50HP when healing.[NEWLINE][NEWLINE]When a Knight of the Round Table is killed, 50% chance that he returns in this city with his promotions and half his HP.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SKIRM_UNIT_REVIVED">
+			<Text>{1_Unit} has returned to {2_City}.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_SKIRM_UNIT_REVIVED">
+			<Text>{1_Unit} returned</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_APPIAN">
 			<Text>Via Appia</Text>
