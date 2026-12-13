@@ -4248,7 +4248,7 @@ Cheaper than the Musketman. +15% Combat Strength in friendly territory.
 
 *Cost 90, needs Horseback Riding*
 
-Internal Food and Production Trade Routes from this city deliver +2 Food or +2 Production of the route’s yield. Land trade routes from this city give +2 Gold. +2 Gold, +1 Culture and +1 Horse.
+Internal Food and Production Trade Routes from this city deliver +2 Food or +2 Production of the route’s yield. Land trade routes from this city have +50% range and +2 Gold. +2 Gold, +1 Culture and +1 Horse.
 
 ---
 
