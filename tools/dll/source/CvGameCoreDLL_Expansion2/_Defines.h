@@ -838,6 +838,8 @@
 #define SKIRM_BUILDING_FREE_UNIT_PROMOTION
 /// Policies.AllowsCapitalProductionTradeRoutes: capital may send internal production (hammer) trade routes without a workshop-style building; undef to compile out.
 #define SKIRM_POLICY_CAPITAL_PRODUCTION_TRADE_ROUTES
+/// Buildings.ProductionTradeRoutesOwnCitiesOnly: production trade routes this building allows may only go to the owner's own cities, not to teammates (Waystation); undef to compile out.
+#define SKIRM_BUILDING_PRODUCTION_TRADE_ROUTES_OWN_CITIES_ONLY
 /// MP turn timer / turn-loading hardening: configurable grace slices, mission grace, reject outgoing orders during turn loading — comment out to disable.
 #define SKIRM_OPTIMIZATIONS_9
 #ifdef SKIRM_OPTIMIZATIONS_9

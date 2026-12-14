@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Social policies
+
+- Exchange: Waystations allow Production trade routes only to your own cities (were also to teammates' cities). Workshops still allow them to teammates.
+
 ## 8.5.3-B4.8
 
 ### Civilizations

@@ -222,6 +222,9 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_bEspionage(false),
 	m_bAllowsFoodTradeRoutes(false),
 	m_bAllowsProductionTradeRoutes(false),
+#ifdef SKIRM_BUILDING_PRODUCTION_TRADE_ROUTES_OWN_CITIES_ONLY
+	m_bProductionTradeRoutesOwnCitiesOnly(false),
+#endif
 	m_bNullifyInfluenceModifier(false),
 	m_piLockedBuildingClasses(NULL),
 	m_piExtraCostPerBuildingClass(NULL),
@@ -466,6 +469,9 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	m_bEspionage = kResults.GetBool("Espionage");
 	m_bAllowsFoodTradeRoutes = kResults.GetBool("AllowsFoodTradeRoutes");
 	m_bAllowsProductionTradeRoutes = kResults.GetBool("AllowsProductionTradeRoutes");
+#ifdef SKIRM_BUILDING_PRODUCTION_TRADE_ROUTES_OWN_CITIES_ONLY
+	m_bProductionTradeRoutesOwnCitiesOnly = kResults.GetBool("ProductionTradeRoutesOwnCitiesOnly");
+#endif
 	m_bNullifyInfluenceModifier = kResults.GetBool("NullifyInfluenceModifier");
 	m_iNumCityCostMod = kResults.GetInt("NumCityCostMod");
 	m_iHurryCostModifier = kResults.GetInt("HurryCostModifier");
@@ -2252,6 +2258,13 @@ bool CvBuildingEntry::AllowsProductionTradeRoutes() const
 {
 	return m_bAllowsProductionTradeRoutes;
 }
+
+#ifdef SKIRM_BUILDING_PRODUCTION_TRADE_ROUTES_OWN_CITIES_ONLY
+bool CvBuildingEntry::IsProductionTradeRoutesOwnCitiesOnly() const
+{
+	return m_bProductionTradeRoutesOwnCitiesOnly;
+}
+#endif
 
 bool CvBuildingEntry::NullifyInfluenceModifier() const
 {

@@ -216,6 +216,10 @@ bool CvGameTrade::CanCreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Do
 		else if (eConnectionType == TRADE_CONNECTION_PRODUCTION)
 		{
 			bool bAllowsProductionConnection = false;
+#ifdef SKIRM_BUILDING_PRODUCTION_TRADE_ROUTES_OWN_CITIES_ONLY
+			// true once a building allows production routes to teammates' cities as well
+			bool bAllowsTeamProductionConnection = false;
+#endif
 #ifdef AUI_WARNING_FIXES
 			for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 #else
@@ -238,6 +242,12 @@ bool CvGameTrade::CanCreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Do
 						if (pOriginCity->GetCityBuildings()->GetNumBuilding((BuildingTypes)pBuildingEntry->GetID()) > 0)
 						{
 							bAllowsProductionConnection = true;
+#ifdef SKIRM_BUILDING_PRODUCTION_TRADE_ROUTES_OWN_CITIES_ONLY
+							if (!pBuildingEntry->IsProductionTradeRoutesOwnCitiesOnly())
+							{
+								bAllowsTeamProductionConnection = true;
+							}
+#endif
 						}
 					}
 				}
@@ -249,6 +259,9 @@ bool CvGameTrade::CanCreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Do
 				&& GET_PLAYER(pOriginCity->getOwner()).isAllowsCapitalProductionTradeRoutes())
 			{
 				bAllowsProductionConnection = true;
+#ifdef SKIRM_BUILDING_PRODUCTION_TRADE_ROUTES_OWN_CITIES_ONLY
+				bAllowsTeamProductionConnection = true;
+#endif
 			}
 #endif
 
@@ -256,6 +269,12 @@ bool CvGameTrade::CanCreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Do
 			{
 				return false;
 			}
+#ifdef SKIRM_BUILDING_PRODUCTION_TRADE_ROUTES_OWN_CITIES_ONLY
+			if (!bAllowsTeamProductionConnection && pOriginCity->getOwner() != pDestCity->getOwner())
+			{
+				return false;
+			}
+#endif
 		}
 #ifdef SKIRM_CULTURE_INTERNAL_TRADE_ROUTE
 		else if (eConnectionType == TRADE_CONNECTION_CULTURE)
