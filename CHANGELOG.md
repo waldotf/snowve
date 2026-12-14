@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- Christian Empire: the Pope can still plant a Holy Site after spreading the religion (it could not once it had spread).
+
 ## 8.5.3-B4.8
 
 ### Civilizations

@@ -11414,7 +11414,12 @@ bool CvUnit::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible,
 	}
 
 	// If prophet has  started spreading religion, can't do other functions
+#ifdef SKIRM_UNIT_KEEP_AFTER_LAST_SPREAD
+	// Units kept after their last spread (Christian Pope) may still plant their improvement (Holy Site).
+	if(m_pUnitInfo->IsSpreadReligion() && !m_pUnitInfo->IsKeepAfterLastSpread())
+#else
 	if(m_pUnitInfo->IsSpreadReligion())
+#endif
 	{
 		if (GetReligionData()->GetReligion() != NO_RELIGION && GetReligionData()->GetSpreadsLeft() < m_pUnitInfo->GetReligionSpreads())
 		{
