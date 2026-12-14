@@ -8725,6 +8725,14 @@
 			<BuildingType>BUILDING_MILITARY_ACADEMY</BuildingType>
 			<PolicyType>POLICY_PEOPLE_ARMY</PolicyType>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_HOSPITAL</BuildingType>
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MEDICAL_LAB</BuildingType>
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE_F</PolicyType>
+		</Row>
 	</Building_TechBypassPolicies>
 
 	<Table name="Building_LocalResourceOrs">
