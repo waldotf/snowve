@@ -5,9 +5,10 @@
   python3 tools/installer/announce_discord.py --tag 8.5.3-B3.3 --dry-run   # print the messages, send nothing
 
 It posts the tag message (the build's notes, the same text as the release) to the Discord webhook in the CI/CD
-variable DISCORD_RELEASE_WEBHOOK: one embed titled "Malros Mod <tag>" that links to the release, the notes below it
-(### headings become bold lines) and a link to the installer. Long notes are split into several embeds, and into
-several messages if they pass Discord's limits. Nobody is pinged. If the release was created more than an hour
+variable DISCORD_RELEASE_WEBHOOK: one embed titled "Malros Mod <tag>" that links to the release, first a direct
+download link to this version's zip (with its size from the build's info.json; a click starts the download, no GitLab
+page in between), how to install it by hand and a link to the installer as the other way, then the notes (### headings
+become bold lines). Long notes are split into several embeds, and into several messages if they pass Discord's limits. Nobody is pinged. If the release was created more than an hour
 before (the tag was moved to a fixed commit and pushed again), the title says "updated" instead.
 """
 import argparse
@@ -99,13 +100,38 @@ def release_created(tag):
         return None
 
 
-def messages(tag, notes, updated):
+def build_info(version):
+    """The build's info.json from the package registry (publish.py uploaded it), or None."""
+    url = '%s/packages/generic/malros-mod/%s/info.json' % (PROJECT_API, urllib.parse.quote(version, safe=''))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': USER_AGENT}), timeout=60) as r:
+            return json.loads(r.read().decode('utf-8'))
+    except Exception as e:  # The link still works without the size.
+        print('Could not read info.json (%s); announcing the download without its size.' % e)
+        return None
+
+
+def download_block(tag, info):
+    """Direct link to this version's zip (the release link redirects to the file, so the browser just saves it),
+    the steps by hand and the installer as the other way."""
+    url = PROJECT_URL + '/-/releases/' + urllib.parse.quote(tag, safe='') + '/downloads/Malros-Mod.zip'
+    name = (info or {}).get('file') or 'Malros-Mod.zip'
+    size = (info or {}).get('size')
+    return '\n'.join([
+        '**Download:** [%s](%s)%s' % (name, url, ' (%d MB)' % round(size / 2 ** 20) if size else ''),
+        "**Install by hand:** remove your old Malros Mod folder from `...\\Sid Meier's Civilization V\\Assets\\DLC`, "
+        "copy the folder from the zip there, then delete the contents of "
+        "`Documents\\My Games\\Sid Meier's Civilization 5\\cache`.",
+        '**Or** let the [Malros Mod Installer](%s) do it.' % INSTALLER_URL,
+    ])
+
+
+def messages(tag, notes, updated, info=None):
     version = tag[1:] if re.match(r'^v\d', tag) else tag
     title = 'Malros Mod %s%s' % (version, ' updated' if updated else '')
-    footer = ('**Update:** run the Malros Mod Installer and pick %s, or [download the installer](%s).'
-              % (version, INSTALLER_URL))
+    download = download_block(tag, info)
     body = discord_markdown(notes)
-    parts = chunks(body + '\n\n' + footer if body else footer, EMBED_TEXT - len(title))
+    parts = chunks(download + '\n\n' + body if body else download, EMBED_TEXT - len(title))
     embeds = [{'description': part, 'color': COLOR} for part in parts]
     embeds[0]['title'] = title
     embeds[0]['url'] = PROJECT_URL + '/-/releases/' + urllib.parse.quote(tag, safe='')
@@ -142,7 +168,8 @@ def main():
 
     created = None if args.dry_run else release_created(args.tag)
     updated = created is not None and datetime.datetime.now(datetime.timezone.utc) - created > UPDATED_AFTER
-    result = messages(args.tag, tag_notes(args.tag), updated)
+    version = args.tag[1:] if re.match(r'^v\d', args.tag) else args.tag
+    result = messages(args.tag, tag_notes(args.tag), updated, build_info(version))
     if args.dry_run:
         sys.stdout.reconfigure(encoding='utf-8')
         print(json.dumps(result, indent=2, ensure_ascii=False))

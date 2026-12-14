@@ -58,7 +58,7 @@ The installer downloads without a token. If the job warns that a file cannot be 
 
 ## Discord announcement
 
-After a successful publish, the `announce` job (`announce_discord.py`) posts the tag message to a Discord channel: an embed titled "Malros Mod <version>" that links to the release, the notes (`###` headings as bold lines) and a link to the installer. Long notes are split over several embeds or messages. Nobody is pinged. If the tag was moved and pushed again (the release is more than an hour old), the title says "updated". The job fails without harm to the release (`allow_failure`), so the pipeline only shows a warning.
+After a successful publish, the `announce` job (`announce_discord.py`) posts the tag message to a Discord channel: an embed titled "Malros Mod <version>" that links to the release. First comes a direct download link to this version's zip (`.../-/releases/<version>/downloads/Malros-Mod.zip`, with its size from `info.json`): the release link redirects to the file, so a click in Discord starts the download without a GitLab page. Below it the steps to install by hand and the installer as the other way, then the notes (`###` headings as bold lines). The zip is too big for a Discord attachment (over 250 MB; Discord takes 10 MB, 100 MB with a level 3 boost). Long notes are split over several embeds or messages. Nobody is pinged. If the tag was moved and pushed again (the release is more than an hour old), the title says "updated". The job fails without harm to the release (`allow_failure`), so the pipeline only shows a warning.
 
 It runs only if the CI/CD variable `DISCORD_RELEASE_WEBHOOK` is set:
 
