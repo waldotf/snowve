@@ -11286,7 +11286,10 @@ int CvPlayer::GetNumCitiesFreeChosenBuilding(BuildingClassTypes eBuildingClass) 
 /// Changes number of cities remaining to get a free building
 void CvPlayer::ChangeNumCitiesFreeChosenBuilding(BuildingClassTypes eBuildingClass, int iChange)
 {
-	m_paiNumCitiesFreeChosenBuilding.setAt(eBuildingClass, (m_paiNumCitiesFreeChosenBuilding[eBuildingClass] + iChange));
+	// Never below 0: nothing raises this count, but every free building placed (e.g. Colonialism's Monument in a new
+	// city) lowered it, so it went negative. It is not saved, so after a reload or a rejoin that player's machine had 0
+	// while the others had the negative value, and the sync check reported a desync.
+	m_paiNumCitiesFreeChosenBuilding.setAt(eBuildingClass, std::max(0, m_paiNumCitiesFreeChosenBuilding[eBuildingClass] + iChange));
 }
 /// New Founded City waiting to get a free unit?
 bool CvPlayer::IsFreeUnitNewFoundCity(UnitClassTypes eUnitClass) const
