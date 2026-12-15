@@ -17179,6 +17179,17 @@ void CvPlayer::SetHasLostCapital(bool bValue, PlayerTypes eConqueror)
 						else // if no one is winning
 						{
 							localizedBuffer = Localization::Lookup("TXT_KEY_NOTIFICATION_YOU_LOST_CAPITAL");
+							// {1_NumPlayers}: other players that still hold their original Capital (was missing)
+							int iPlayersWithCapital = 0;
+							for(int iCapitalLoop = 0; iCapitalLoop < MAX_MAJOR_CIVS; iCapitalLoop++)
+							{
+								const CvPlayer& kCapitalPlayer = GET_PLAYER((PlayerTypes)iCapitalLoop);
+								if(iCapitalLoop != GetID() && kCapitalPlayer.isAlive() && !kCapitalPlayer.IsHasLostCapital())
+								{
+									iPlayersWithCapital++;
+								}
+							}
+							localizedBuffer << iPlayersWithCapital;
 						}
 					}
 					// Known player
@@ -17447,6 +17458,15 @@ void CvPlayer::SetHasLostCapital(bool bValue, PlayerTypes eConqueror)
 								if (eWinningPlayer == ePlayer)
 								{
 									localizedBuffer = Localization::Lookup("TXT_KEY_NOTIFICATION_OTHER_REGAINED_CAPITAL_YOU_WINNING");
+									// The text starts with the player's name ({1_PlayerName}), which was missing
+									if (GC.getGame().isGameMultiPlayer() && isHuman())
+									{
+										localizedBuffer << getNickName();
+									}
+									else
+									{
+										localizedBuffer << getNameKey();
+									}
 									localizedBuffer << iMostOriginalCapitals;
 								}
 								else if (eWinningPlayer != NO_PLAYER)

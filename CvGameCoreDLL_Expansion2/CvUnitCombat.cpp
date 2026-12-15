@@ -2878,7 +2878,7 @@ CvUnitCombat::ATTACK_RESULT CvUnitCombat::Attack(CvUnit& kAttacker, CvPlot& targ
 			else
 			{
 				strMessage = Localization::Lookup("TXT_KEY_UNIT_CAPTURED_DETAILED");
-				strMessage << pDefender->getUnitInfo().GetTextKey();
+				strMessage << pDefender->getUnitInfo().GetTextKey() << GET_PLAYER(kAttacker.getOwner()).getNameKey(); // {2_CivName} was missing; same arguments as in CvUnit
 				strSummary = Localization::Lookup("TXT_KEY_UNIT_CAPTURED");
 			}
 		}
