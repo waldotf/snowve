@@ -13,7 +13,7 @@
 --	description and helpers' file names changed, and Snowve added coconut to
 --	the luxuries it places and the Min Unique Luxuries and Min Triplicate
 --	Luxuries options (ApplyLuxMinimumOptions) and the Back Coast option
---	(Bridgey: ResolveBridgeyLayout). It uses the shared
+--	(Bridgey: ResolveBridgeyLayout) and Lanes (IsLanesMap) options. It uses the shared
 --	Snowve*W.lua helpers plus SnowveWeeveeHoiW.lua: see README.md here.
 ------------------------------------------------------------------------------
 
@@ -240,6 +240,534 @@ function RiverFrontZone()
 end
 
 ------------------------------------------------------------------------------
+-- Snowve: the Lanes option (IsLanesMap, GetLaneLayout). Each side is cut into
+-- one lane per player by separators LANE_SEP_ROWS rows thick that run from the
+-- back of the map to the snow barrier. A separator is rough land (hills, or
+-- flat land with forest, jungle or marsh) with a few lone mountains and 1-tile
+-- lakes, never two of them next to each other, so it slows an army down but
+-- can be crossed anywhere. The west side is made and MirrorPlotsAfterResourcePlacement
+-- copies it east (180 degrees, as every other plot), so the west player of a
+-- lane faces the mirror image of the west player of the opposite lane.
+-- Standard and Murky only (their front runs straight north-south), and only
+-- with two teams of 2 or more.
+-- Position 1 Off (the default), 2 On.
+local OPT_LANES = 5;
+local LANES_ON = 2;
+-- Rows of each separator.
+local LANE_SEP_ROWS = 2;
+-- Fewest rows a lane gets: the canvas grows taller when the players need it
+-- (GetMapInitData). 3v3 on Small fits without growing (7, 8 and 7 rows).
+local LANE_MIN_ROWS = 7;
+-- A capital is at least this many tiles from a separator row (so 2 lane rows
+-- between them), which keeps capitals in neighbouring lanes 7 rows apart, and
+-- at least LANE_START_EDGE_MIN rows from the top and bottom edge of the map
+-- (instead of START_EDGE_MIN, which leaves an outer lane of 7 rows only one row
+-- for a capital). On Standard rows 0-2 are mostly tundra; rows 3-4 mostly not.
+local LANE_START_SEP_DIST = 3;
+local LANE_START_EDGE_MIN = 3;
+-- Chance a flat separator tile becomes hills; the flat ones get forest
+-- (EnforceLaneSeparatorFeatures).
+local LANE_HILL_PCT = 45;
+-- One separator mountain per this many separator land tiles, one lake per
+-- LANE_LAKE_EVERY.
+local LANE_MOUNTAIN_EVERY = 10;
+local LANE_LAKE_EVERY = 16;
+-- The west side keeps at most this much more mountains than it had before the
+-- separators: lane mountains away from the front give way to separator ones.
+local LANE_MOUNTAIN_EXTRA_PCT = 20;
+local laneOptionResolved = false;
+local laneOptionOn = false;
+local laneMapResolved = false;
+local laneMapOn = false;
+local laneCount = 0;
+local laneLayout = nil;
+-- What PaintLaneSeparatorPlots did, for the "Lanes:" log line.
+local laneStats = {};
+function ResetLaneLayout()
+	laneOptionResolved = false;
+	laneOptionOn = false;
+	laneMapResolved = false;
+	laneMapOn = false;
+	laneCount = 0;
+	laneLayout = nil;
+	laneStats = {};
+end
+------------------------------------------------------------------------------
+-- Lanes picked on a climate that takes it, whatever the players. Bridgey is off
+-- then (IsBridgeyBackCoast): its sea would cut every lane in two.
+function IsLanesOptionOn()
+	if laneOptionResolved then
+		return laneOptionOn
+	end
+	laneOptionResolved = true;
+	laneOptionOn = false;
+	if Map.GetCustomOption(OPT_LANES) == LANES_ON and IsSnowNoWrap() then
+		local split = ResolveBarrierSplit();
+		if split == SPLIT_SNOW_V2 or split == SPLIT_WETLAND then
+			laneOptionOn = true;
+		else
+			print("Lanes: off, only Standard and Murky have lanes");
+		end
+	end
+	return laneOptionOn
+end
+------------------------------------------------------------------------------
+-- Majors on the larger of the two teams; -1 when there aren't exactly two
+-- teams, 0 when no player can be seen yet.
+function CountLanePlayersPerSide()
+	local perTeam = {};
+	local teams = 0;
+	local i = 0;
+	while i < GameDefines.MAX_MAJOR_CIVS do
+		local p = Players[i];
+		if p ~= nil and p:IsEverAlive() then
+			local t = p:GetTeam();
+			if perTeam[t] == nil then
+				perTeam[t] = 0;
+				teams = teams + 1;
+			end
+			perTeam[t] = perTeam[t] + 1;
+		end
+		i = i + 1;
+	end
+	if teams == 0 then
+		return 0
+	end
+	if teams ~= 2 then
+		return -1
+	end
+	local n = 0;
+	for _, c in pairs(perTeam) do
+		if c > n then
+			n = c;
+		end
+	end
+	return n
+end
+------------------------------------------------------------------------------
+-- The map has lanes: the option is on and two teams of 2 or more play. Asked
+-- first in GetMapInitData; if the players can't be seen there yet, asked again
+-- later (the canvas then keeps its size).
+function IsLanesMap()
+	if laneMapResolved then
+		return laneMapOn
+	end
+	if IsLanesOptionOn() == false then
+		laneMapResolved = true;
+		laneMapOn = false;
+		return false
+	end
+	local ok, n = pcall(CountLanePlayersPerSide);
+	if ok ~= true or n == nil or n == 0 then
+		return false
+	end
+	laneMapResolved = true;
+	if n < 2 then
+		laneMapOn = false;
+		print("Lanes: off, needs two teams of 2 or more players");
+		return false
+	end
+	laneMapOn = true;
+	laneCount = n;
+	print("Lanes:", n, "lanes per side");
+	return true
+end
+------------------------------------------------------------------------------
+-- The rows of each lane and separator, worked out from the grid. Lane heights
+-- are symmetric (lane k as tall as lane n + 1 - k), so row y and row iH - 1 - y
+-- are alike and the mirrored east side's separators continue the west side's.
+-- n lanes; lanes[k] = {y0, y1}; rowLane[y] = k on lane rows; rowSep[y] = s on
+-- the rows of separator s (between lanes s and s + 1).
+function GetLaneLayout()
+	if laneLayout ~= nil then
+		return laneLayout
+	end
+	if IsLanesMap() == false then
+		return nil
+	end
+	local iW, iH = Map.GetGridSize();
+	local n = laneCount;
+	local laneRows = iH - (n - 1) * LANE_SEP_ROWS;
+	local base = math.floor(laneRows / n);
+	local heights = {};
+	local k = 1;
+	while k <= n do
+		heights[k] = base;
+		k = k + 1;
+	end
+	local extra = laneRows - base * n;
+	-- An odd remainder only happens with an odd number of lanes (the grid
+	-- height is even): the middle lane takes it. The rest goes in pairs, from
+	-- the middle outwards.
+	if extra % 2 == 1 and n % 2 == 1 then
+		local m = (n + 1) / 2;
+		heights[m] = heights[m] + 1;
+		extra = extra - 1;
+	end
+	local a = math.floor(n / 2);
+	while extra >= 2 and a >= 1 do
+		local b = n + 1 - a;
+		heights[a] = heights[a] + 1;
+		heights[b] = heights[b] + 1;
+		extra = extra - 2;
+		a = a - 1;
+	end
+	-- Only an odd grid height leaves anything here; the top lane takes it.
+	heights[n] = heights[n] + extra;
+	local layout = {n = n, lanes = {}, rowLane = {}, rowSep = {}};
+	local y = 0;
+	k = 1;
+	while k <= n do
+		layout.lanes[k] = {y0 = y, y1 = y + heights[k] - 1};
+		local r = y;
+		while r <= y + heights[k] - 1 do
+			layout.rowLane[r] = k;
+			r = r + 1;
+		end
+		y = y + heights[k];
+		if k < n then
+			r = 0;
+			while r < LANE_SEP_ROWS do
+				layout.rowSep[y + r] = k;
+				r = r + 1;
+			end
+			y = y + LANE_SEP_ROWS;
+		end
+		k = k + 1;
+	end
+	if base < LANE_MIN_ROWS then
+		print("Lanes: only", base, "rows per lane on a", iH, "row map; capitals may not fit");
+	end
+	laneLayout = layout;
+	local text = {};
+	k = 1;
+	while k <= n do
+		table.insert(text, tostring(heights[k]));
+		k = k + 1;
+	end
+	print("Lanes: " .. n .. " lanes of " .. table.concat(text, "/") .. " rows, separators of " .. LANE_SEP_ROWS .. " rows");
+	return layout
+end
+------------------------------------------------------------------------------
+-- Rows a capital may be on: the lane's rows LANE_START_SEP_DIST or more from a
+-- separator row and LANE_START_EDGE_MIN or more from the map edge. A lane too
+-- short for that (the canvas couldn't grow: GetMapInitData didn't see the
+-- players) gets its middle row.
+function LaneStartRows(k, iH)
+	local L = GetLaneLayout();
+	local lane = L.lanes[k];
+	local lo = lane.y0;
+	local hi = lane.y1;
+	if k > 1 then
+		lo = lane.y0 - 1 + LANE_START_SEP_DIST;
+	end
+	if k < L.n then
+		hi = lane.y1 + 1 - LANE_START_SEP_DIST;
+	end
+	lo = math.max(lo, LANE_START_EDGE_MIN);
+	hi = math.min(hi, iH - 1 - LANE_START_EDGE_MIN);
+	if lo > hi then
+		local m = math.floor((lane.y0 + lane.y1) / 2);
+		return m, m
+	end
+	return lo, hi
+end
+------------------------------------------------------------------------------
+-- StartYAllowed on a lanes map.
+function LaneStartRowOk(y, iH)
+	local k = GetLaneLayout().rowLane[y];
+	if k == nil then
+		return false
+	end
+	local lo, hi = LaneStartRows(k, iH);
+	return y >= lo and y <= hi
+end
+------------------------------------------------------------------------------
+-- The lane of a start on row y: its own, or on a separator row the nearest.
+function LaneOfStartRow(y)
+	local L = GetLaneLayout();
+	if L.rowLane[y] ~= nil then
+		return L.rowLane[y]
+	end
+	local best = 1;
+	local bestD = 9999;
+	local k = 1;
+	while k <= L.n do
+		local lane = L.lanes[k];
+		local d = math.max(lane.y0 - y, y - lane.y1, 0);
+		if d < bestD then
+			best = k;
+			bestD = d;
+		end
+		k = k + 1;
+	end
+	return best
+end
+------------------------------------------------------------------------------
+-- West columns the separators cover: from the back edge to the front mountain
+-- line (the barrier's own transition column stays as it is). Separator
+-- mountains and lakes stay behind the front mountain columns, which the
+-- climate's own front mountains use.
+function LaneSeparatorXs()
+	local iW = Map.GetGridSize();
+	local c1, c2, c3, c4, c5 = GetFrontMountainColumns5West(iW);
+	return c2, c5 - 1
+end
+------------------------------------------------------------------------------
+-- A separator mountain or lake: no mountain or water next to it, so the
+-- separator never gets a wall in it.
+function LaneBlockerOk(x, y, forLake)
+	local plot = Map.GetPlot(x, y);
+	if plot == nil or plot:IsWater() or plot:GetPlotType() == PlotTypes.PLOT_MOUNTAIN then
+		return false
+	end
+	if forLake and WaterAllowedAtXY(x, y) == false then
+		return false
+	end
+	local d = 0;
+	while d < DirectionTypes.NUM_DIRECTION_TYPES do
+		local adj = PlotDirNoXWrap(x, y, d);
+		if adj == nil then
+			return false
+		end
+		if adj:IsWater() or adj:GetPlotType() == PlotTypes.PLOT_MOUNTAIN then
+			return false
+		end
+		d = d + 1;
+	end
+	return true
+end
+------------------------------------------------------------------------------
+-- Places `want` blockers on separator s, spread along it: its columns are cut
+-- into `want` stretches and each gets one, on a random tile of the stretch that
+-- LaneBlockerOk takes. Returns how many were placed.
+function PlaceLaneBlockers(s, xLo, xHi, want, plotType, forLake)
+	local L = GetLaneLayout();
+	local iW, iH = Map.GetGridSize();
+	local rows = {};
+	local y = 0;
+	while y < iH do
+		if L.rowSep[y] == s then
+			table.insert(rows, y);
+		end
+		y = y + 1;
+	end
+	local placed = 0;
+	local span = xHi - xLo + 1;
+	local i = 0;
+	while i < want and span > 0 do
+		local a = xLo + math.floor(i * span / want);
+		local b = xLo + math.floor((i + 1) * span / want) - 1;
+		local cands = {};
+		local x = a;
+		while x <= b do
+			for _, y in ipairs(rows) do
+				if LaneBlockerOk(x, y, forLake) then
+					table.insert(cands, {x, y});
+				end
+			end
+			x = x + 1;
+		end
+		if #cands > 0 then
+			local c = cands[1 + Map.Rand(#cands, "Lane Separator Blocker")];
+			local plot = Map.GetPlot(c[1], c[2]);
+			if forLake then
+				plot:SetArea(-1);
+			end
+			plot:SetPlotType(plotType, false, false);
+			placed = placed + 1;
+		end
+		i = i + 1;
+	end
+	return placed
+end
+------------------------------------------------------------------------------
+function CountWestMountains()
+	local iW, iH = Map.GetGridSize();
+	local mid = math.floor(iW / 2);
+	local n = 0;
+	for y = 0, iH - 1 do
+		for x = 0, mid - 1 do
+			local plot = Map.GetPlot(x, y);
+			if plot ~= nil and plot:GetPlotType() == PlotTypes.PLOT_MOUNTAIN then
+				n = n + 1;
+			end
+		end
+	end
+	return n
+end
+------------------------------------------------------------------------------
+-- Plot types of the separators, west side (GeneratePlotTypes, before the
+-- coasts): their mountains become hills, flat tiles become hills at
+-- LANE_HILL_PCT, then each gets its mountains and lakes. Lane mountains behind
+-- the front columns then turn to hills until the west side has at most
+-- LANE_MOUNTAIN_EXTRA_PCT more mountains than before.
+function PaintLaneSeparatorPlots()
+	local L = GetLaneLayout();
+	if L == nil then
+		return
+	end
+	local iW, iH = Map.GetGridSize();
+	local xHi, xBlockHi = LaneSeparatorXs();
+	local before = CountWestMountains();
+	laneStats = {mountainsBefore = before, sepMountains = 0, sepLakes = 0, demoted = 0};
+	local landPerSep = {};
+	for y = 0, iH - 1 do
+		local s = L.rowSep[y];
+		local x = 0;
+		if s == nil then
+			x = xHi + 1;
+		end
+		while x <= xHi do
+			local plot = Map.GetPlot(x, y);
+			if plot ~= nil and plot:IsWater() == false then
+				local pt = plot:GetPlotType();
+				if pt == PlotTypes.PLOT_MOUNTAIN then
+					if x <= xBlockHi then
+						plot:SetPlotType(PlotTypes.PLOT_HILLS, false, false);
+					end
+				elseif pt == PlotTypes.PLOT_LAND then
+					if Map.Rand(100, "Lane Separator Hills") < LANE_HILL_PCT then
+						plot:SetPlotType(PlotTypes.PLOT_HILLS, false, false);
+					end
+				end
+				if x <= xBlockHi then
+					landPerSep[s] = (landPerSep[s] or 0) + 1;
+				end
+			end
+			x = x + 1;
+		end
+	end
+	local s = 1;
+	while s < L.n do
+		local land = landPerSep[s] or 0;
+		local wantM = math.max(1, math.floor(land / LANE_MOUNTAIN_EVERY + 0.5));
+		local wantL = math.floor(land / LANE_LAKE_EVERY + 0.5);
+		-- Lakes first: they have fewer places they may go (WaterAllowedAtXY).
+		laneStats.sepLakes = laneStats.sepLakes + PlaceLaneBlockers(s, 0, xBlockHi, wantL, PlotTypes.PLOT_OCEAN, true);
+		laneStats.sepMountains = laneStats.sepMountains + PlaceLaneBlockers(s, 0, xBlockHi, wantM, PlotTypes.PLOT_MOUNTAIN, false);
+		s = s + 1;
+	end
+	local cap = before + math.max(2, math.ceil(before * LANE_MOUNTAIN_EXTRA_PCT / 100));
+	local now = CountWestMountains();
+	if now > cap then
+		local cands = {};
+		for y = 0, iH - 1 do
+			if L.rowLane[y] ~= nil then
+				for x = 0, xBlockHi do
+					local plot = Map.GetPlot(x, y);
+					if plot ~= nil and plot:GetPlotType() == PlotTypes.PLOT_MOUNTAIN then
+						table.insert(cands, plot);
+					end
+				end
+			end
+		end
+		cands = GetShuffledCopyOfTable(cands);
+		local i = 1;
+		while now > cap and cands[i] ~= nil do
+			cands[i]:SetPlotType(PlotTypes.PLOT_HILLS, false, false);
+			now = now - 1;
+			laneStats.demoted = laneStats.demoted + 1;
+			i = i + 1;
+		end
+	end
+	laneStats.mountainsAfter = now;
+	print("Lanes: separators got", laneStats.sepMountains, "mountains and", laneStats.sepLakes, "lakes; west mountains", before, "->", now, "(" .. laneStats.demoted .. " lane mountains to hills, cap " .. cap .. ")");
+end
+------------------------------------------------------------------------------
+-- Every flat separator tile gets a rough feature: forest, else jungle, else it
+-- becomes hills (snow, desert). Forest, jungle and marsh already there stay;
+-- flood plains and oasis give way. West side only. After the features
+-- (AddFeatures) and again before the mirror, since later passes add and clear
+-- features; that time a tile with a resource is left as it is, so the
+-- resource stays legal. Returns the flat tiles left without one.
+function EnforceLaneSeparatorFeatures(stage)
+	local L = GetLaneLayout();
+	if L == nil then
+		return 0
+	end
+	local final = (stage == "final");
+	local xHi = LaneSeparatorXs();
+	local iW, iH = Map.GetGridSize();
+	local counts = {hills = 0, rough = 0, forested = 0, toHills = 0, left = 0, water = 0, mountains = 0};
+	for y = 0, iH - 1 do
+		local x = 0;
+		if L.rowSep[y] == nil then
+			x = xHi + 1;
+		end
+		while x <= xHi do
+			local plot = Map.GetPlot(x, y);
+			if plot ~= nil then
+				local f = plot:GetFeatureType();
+				if plot:IsWater() then
+					counts.water = counts.water + 1;
+				elseif plot:GetPlotType() == PlotTypes.PLOT_MOUNTAIN then
+					counts.mountains = counts.mountains + 1;
+				elseif PlotHasNaturalWonder(plot) then
+					counts.rough = counts.rough + 1;
+				elseif f == FeatureTypes.FEATURE_FOREST or f == FeatureTypes.FEATURE_JUNGLE or f == FeatureTypes.FEATURE_MARSH then
+					counts.rough = counts.rough + 1;
+				elseif plot:GetPlotType() == PlotTypes.PLOT_HILLS then
+					counts.hills = counts.hills + 1;
+				elseif final and plot:GetResourceType(-1) ~= -1 then
+					counts.left = counts.left + 1;
+				else
+					if f ~= FeatureTypes.NO_FEATURE then
+						plot:SetFeatureType(FeatureTypes.NO_FEATURE, -1);
+					end
+					if plot:CanHaveFeature(FeatureTypes.FEATURE_FOREST) then
+						plot:SetFeatureType(FeatureTypes.FEATURE_FOREST, -1);
+						counts.forested = counts.forested + 1;
+					elseif plot:CanHaveFeature(FeatureTypes.FEATURE_JUNGLE) then
+						plot:SetFeatureType(FeatureTypes.FEATURE_JUNGLE, -1);
+						counts.forested = counts.forested + 1;
+					else
+						plot:SetPlotType(PlotTypes.PLOT_HILLS, false, false);
+						counts.toHills = counts.toHills + 1;
+					end
+				end
+			end
+			x = x + 1;
+		end
+	end
+	print("Lanes: separator tiles (" .. tostring(stage) .. "): " .. counts.hills .. " hills, " .. counts.rough .. " forest/jungle/marsh, "
+		.. counts.mountains .. " mountains, " .. counts.water .. " water; " .. counts.forested .. " got forest or jungle, "
+		.. counts.toHills .. " became hills, " .. counts.left .. " flat left (resource)");
+	return counts.left
+end
+------------------------------------------------------------------------------
+-- Start regions on a lanes map: one per player, each a whole lane between
+-- westX and westX + width - 1 (StartYAllowed keeps the capital off the
+-- separators). The lanes are handed out in a random order; the east team gets
+-- the mirrored lanes in the same order.
+function DefineLaneStartRegions(asp, numCivs, westX, width, mirrorLanes)
+	local L = GetLaneLayout();
+	if asp.laneOrder == nil then
+		local order = {};
+		local k = 1;
+		while k <= L.n do
+			table.insert(order, k);
+			k = k + 1;
+		end
+		asp.laneOrder = GetShuffledCopyOfTable(order);
+	end
+	local i = 1;
+	while i <= numCivs do
+		local k = asp.laneOrder[(i - 1) % L.n + 1];
+		if mirrorLanes then
+			k = L.n + 1 - k;
+		end
+		local lane = L.lanes[k];
+		local southY = lane.y0;
+		local height = lane.y1 - lane.y0 + 1;
+		local fert_table, fertCount, plotCount = asp:MeasureStartPlacementFertilityInRectangle(westX, southY, width, height);
+		local rect_table = {westX, southY, width, height, -1, fertCount, plotCount};
+		asp:DivideIntoRegions(1, fert_table, rect_table);
+		print("Lanes: start region in lane", k, "rows", lane.y0, "-", lane.y1, "columns", westX, "-", westX + width - 1);
+		i = i + 1;
+	end
+end
+------------------------------------------------------------------------------
 function GetResourceSetting()
 	return DEF_RESOURCES;
 end
@@ -247,7 +775,7 @@ end
 function GetMapScriptInfo()
 	return {
 		Name = "Weevee Map (Hoi)",
-		Description = "Weevee rebuilt: two teams, west against east, on a mirrored map with a snow barrier in the middle. Pick a climate: Standard, Standard - Diagonal (the front runs diagonally), Murky, Oasis or Peaky. Capitals usually get 4 luxuries close to the city, and on Diagonal each side has at least two ways in through the snow. Back Coast: Bridgey moves the coast off the map edge into an inland sea crossed by land bridges. Made for 3v3 on Small.[NEWLINE][NEWLINE]Weevee 11.1.0 (github.com/brunotho/Weevee-v11.1.0-Map), based on Meota's Weevee v10.5.",
+		Description = "Weevee rebuilt: two teams, west against east, on a mirrored map with a snow barrier in the middle. Pick a climate: Standard, Standard - Diagonal (the front runs diagonally), Murky, Oasis or Peaky. Capitals usually get 4 luxuries close to the city, and on Diagonal each side has at least two ways in through the snow. Back Coast: Bridgey moves the coast off the map edge into an inland sea crossed by land bridges. Lanes gives each player a lane of their own, between separators of rough land. Made for 3v3 on Small.[NEWLINE][NEWLINE]Weevee 11.1.0 (github.com/brunotho/Weevee-v11.1.0-Map), based on Meota's Weevee v10.5.",
 		IsAdvancedMap = false,
 		SupportsMultiplayer = true,
 		IconIndex = 18,
@@ -290,6 +818,14 @@ function GetMapScriptInfo()
 				Values = {"Random", "Edge", "Bridgey"},
 				DefaultValue = 2,
 				SortPriority = -96,
+			},
+			-- Snowve: OPT_LANES (IsLanesMap)
+			{
+				Name = "Lanes",
+				Description = "On: each side is cut into one lane per player by separators 2 tiles thick that run from the back of the map to the snow: hills and forest with a few lone mountains and lakes, never two next to each other, so they slow armies down but can be crossed anywhere. Each capital starts in its own lane, at least 3 tiles from a separator. The map gets taller when a lane would have fewer than 7 rows (4 or more players per side on Small). The east side is the west side turned around, so the two players of a lane don't get the same land. Standard and Murky only, with two teams of 2 or more players; turns Bridgey off.",
+				Values = {"Off", "On"},
+				DefaultValue = 1,
+				SortPriority = -95,
 			},
 		},
 	}
@@ -2592,6 +3128,9 @@ function StartYAllowed(y, iH)
 	if y == nil or iH == nil then
 		return false
 	end
+	if GetLaneLayout() ~= nil then
+		return LaneStartRowOk(y, iH)
+	end
 	if iH <= START_EDGE_MIN * 2 then
 		return y > 0 and y < iH - 1;
 	end
@@ -2774,9 +3313,15 @@ function FindNearestStartOffEdge(sx, sy, others, minSep)
 	local bestSepY = nil;
 	local bestSep = -1;
 	local bestSepNear = 9999;
+	-- Lanes: a moved start stays in its lane.
+	local L = GetLaneLayout();
+	local laneK = nil;
+	if L ~= nil then
+		laneK = LaneOfStartRow(sy);
+	end
 	local y = 0;
 	while y < iH do
-		if StartYAllowed(y, iH) then
+		if StartYAllowed(y, iH) and (laneK == nil or L.rowLane[y] == laneK) then
 			local x = x0;
 			while x <= x1 do
 				local plot = Map.GetPlot(x, y);
@@ -3298,6 +3843,15 @@ function GetMapInitData(worldSize)
 			h = math.max(16, 4 * math.floor(ScaleCanvasRows(20, worldSize) / 4 + 0.5));
 			w = w + 2 * ScaleCanvasCols(3, worldSize);
 		end
+		if IsLanesMap() then
+			-- At least LANE_MIN_ROWS rows per lane; an even height, as the mirror needs.
+			local need = laneCount * LANE_MIN_ROWS + (laneCount - 1) * LANE_SEP_ROWS;
+			need = need + need % 2;
+			if h < need then
+				print("Lanes: canvas", h, "rows high, raised to", need);
+				h = need;
+			end
+		end
 		print("Map canvas:", w, "x", h, "(base", grid_size[1], "x", grid_size[2], ")");
 		WeeveeDbg("canvas " .. tostring(w) .. "x" .. tostring(h) .. " wrapX=" .. tostring(IsSnowWrapX()));
 		return {
@@ -3369,6 +3923,7 @@ function ResetWeeveeGenState()
 	peaksJungleLowY = 0;
 	peaksJungleHighY = 0;
 	ResetBridgeyLayout();
+	ResetLaneLayout();
 end
 function ResetWeeveeMapAttempt()
 	local iW, iH = Map.GetGridSize();
@@ -5819,7 +6374,7 @@ function IsBridgeyBackCoast()
 	bridgeyResolved = true;
 	bridgeyOn = false;
 	local ops = Map.GetCustomOption(OPT_BACK_COAST);
-	if (ops == BACK_COAST_BRIDGEY or ops == BACK_COAST_RANDOM) and IsSnowNoWrap() then
+	if (ops == BACK_COAST_BRIDGEY or ops == BACK_COAST_RANDOM) and IsSnowNoWrap() and IsLanesOptionOn() == false then
 		local split = ResolveBarrierSplit();
 		if split == SPLIT_SNOW_V2 or split == SPLIT_TONGUE or split == SPLIT_WETLAND then
 			bridgeyOn = (ops == BACK_COAST_BRIDGEY or Map.Rand(2, "Back Coast Random") == 1);
@@ -8923,6 +9478,8 @@ function GeneratePlotTypes()
 			applyDehills(x_wrap_east - wPad, x_wrap_east + wPad, FRONT_DEHILL_CHANCE)
 		end
 	end
+
+	PaintLaneSeparatorPlots();
 
 	local args = {bExpandCoasts = false};
 	GenerateCoasts(args);
@@ -13169,6 +13726,7 @@ function AddFeatures()
 	AddFrostyJungleFingers();
 	AddBrambleFeatures();
 	ForestMountainsToBareTarget();
+	EnforceLaneSeparatorFeatures("features");
 	WeeveeLogFlatHillSample();
 end
 ------------------------------------------------------------------------------
@@ -14652,15 +15210,19 @@ function AssignStartingPlots:GenerateRegions(args)
 				self.inhabited_Width = 2;
 			end
 		end
-		-- Obtain "Start Placement Fertility" inside the rectangle.
-		-- Data returned is: fertility table, sum of all fertility, plot count.
-		local fert_table, fertCount, plotCount = self:MeasureStartPlacementFertilityInRectangle(self.inhabited_WestX, 
-		                                         self.inhabited_SouthY, self.inhabited_Width, self.inhabited_Height)
-		-- Assemble the Rectangle data table:
-		local rect_table = {self.inhabited_WestX, self.inhabited_SouthY, self.inhabited_Width, 
-		                    self.inhabited_Height, -1, fertCount, plotCount}; -- AreaID -1 means ignore area IDs.
-		-- Divide the rectangle.
-		self:DivideIntoRegions(iNumCivsInWest, fert_table, rect_table)
+		if GetLaneLayout() ~= nil then
+			DefineLaneStartRegions(self, iNumCivsInWest, self.inhabited_WestX, self.inhabited_Width, false);
+		else
+			-- Obtain "Start Placement Fertility" inside the rectangle.
+			-- Data returned is: fertility table, sum of all fertility, plot count.
+			local fert_table, fertCount, plotCount = self:MeasureStartPlacementFertilityInRectangle(self.inhabited_WestX, 
+			                                         self.inhabited_SouthY, self.inhabited_Width, self.inhabited_Height)
+			-- Assemble the Rectangle data table:
+			local rect_table = {self.inhabited_WestX, self.inhabited_SouthY, self.inhabited_Width, 
+			                    self.inhabited_Height, -1, fertCount, plotCount}; -- AreaID -1 means ignore area IDs.
+			-- Divide the rectangle.
+			self:DivideIntoRegions(iNumCivsInWest, fert_table, rect_table)
+		end
 
 		-- Process the team in the east.
 		self.inhabited_WestX = (math.floor(iW / 2)) + setback;
@@ -14703,15 +15265,19 @@ function AssignStartingPlots:GenerateRegions(args)
 				self.inhabited_Width = 2;
 			end
 		end
-		-- Obtain "Start Placement Fertility" inside the rectangle.
-		-- Data returned is: fertility table, sum of all fertility, plot count.
-		local fert_table, fertCount, plotCount = self:MeasureStartPlacementFertilityInRectangle(self.inhabited_WestX, 
-		                                         self.inhabited_SouthY, self.inhabited_Width, self.inhabited_Height)
-		-- Assemble the Rectangle data table:
-		local rect_table = {self.inhabited_WestX, self.inhabited_SouthY, self.inhabited_Width, 
-		                    self.inhabited_Height, -1, fertCount, plotCount}; -- AreaID -1 means ignore area IDs.
-		-- Divide the rectangle.
-		self:DivideIntoRegions(iNumCivsInEast, fert_table, rect_table)
+		if GetLaneLayout() ~= nil then
+			DefineLaneStartRegions(self, iNumCivsInEast, self.inhabited_WestX, self.inhabited_Width, true);
+		else
+			-- Obtain "Start Placement Fertility" inside the rectangle.
+			-- Data returned is: fertility table, sum of all fertility, plot count.
+			local fert_table, fertCount, plotCount = self:MeasureStartPlacementFertilityInRectangle(self.inhabited_WestX, 
+			                                         self.inhabited_SouthY, self.inhabited_Width, self.inhabited_Height)
+			-- Assemble the Rectangle data table:
+			local rect_table = {self.inhabited_WestX, self.inhabited_SouthY, self.inhabited_Width, 
+			                    self.inhabited_Height, -1, fertCount, plotCount}; -- AreaID -1 means ignore area IDs.
+			-- Divide the rectangle.
+			self:DivideIntoRegions(iNumCivsInEast, fert_table, rect_table)
+		end
 		-- The regions have been defined.
 
 	-- If number of teams is any number other than two, use standard One Landmass division.
@@ -23686,6 +24252,8 @@ function StartPlotSystem()
 	WeeveeDbgCall("EnsureCapitalLuxuryPair-final", function() EnsureCapitalLuxuryPair(start_plot_database, "final") end);
 	WeeveeDbgCall("LogOasisLoneLuxuries", LogOasisLoneLuxuries);
 	WeeveeDbgCall("CheckCapitalDesert", CheckCapitalDesert);
+	-- After the last pass that adds or clears features, before the mirror.
+	WeeveeDbgCall("EnforceLaneSeparatorFeatures", function() EnforceLaneSeparatorFeatures("final") end);
 	WeeveeDbgCall("LogMountainRoll", LogMountainRoll);
 	WeeveeDbgCall("CheckBridgeySea", CheckBridgeySea);
 	WeeveeDbgCall("LogRegionalLuxuryCounts-preMirror", function() LogRegionalLuxuryCounts(start_plot_database, "pre-mirror-final") end);
