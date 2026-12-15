@@ -2425,7 +2425,7 @@ function AssignStartingPlots:EvaluateCandidatePlot(plotIndex, region_type)
 		
 	-- Check candidate plot for hills and river
 	local innerRingScore = 0;
-	local result = self:MeasureSinglePlot(searchX, searchY, region_type, 0)
+	local result = self:MeasureSinglePlot(x, y, region_type, 0)
 	if result[2] then
 		innerRingScore = innerRingScore + 4;
 		if result[5] then
