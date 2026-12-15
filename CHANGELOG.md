@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Interface
+
+- Streamer Panel: shows the beliefs of the religion most of your cities follow, or your pantheon (was always your own founded religion); another player's religion shows its founder's name.
+
 ### Fixes
 
 - Christian Empire: the Pope can still plant a Holy Site after spreading the religion (it could not once it had spread).
