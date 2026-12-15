@@ -945,8 +945,48 @@ local function ApplyStreamerPanelLayout(bShowRandomUA)
 	Controls.StreamerPanel:SetSizeVal(STREAMER_PANEL_WIDTH, panelHeight);
 end
 
+-- The religion (or pantheon) that is the majority in the most of the player's cities.
+-- Returns the religion ID, ReligionTypes.RELIGION_PANTHEON for the pantheon, or nil when
+-- none of the player's cities follows anything. Ties go to the player's own religion,
+-- then any religion over the pantheon, then the lower religion ID, so it does not flicker.
+local function GetStreamerMajorityReligion(pPlayer)
+	local counts = {};
+	for pCity in pPlayer:Cities() do
+		local eReligion = pCity:GetReligiousMajority();
+		if (eReligion ~= nil and eReligion >= ReligionTypes.RELIGION_PANTHEON) then
+			counts[eReligion] = (counts[eReligion] or 0) + 1;
+		end
+	end
+
+	local eOwn = pPlayer:HasCreatedReligion() and pPlayer:GetReligionCreatedByPlayer() or nil;
+	local function Better(eA, eB)
+		if (counts[eA] ~= counts[eB]) then
+			return counts[eA] > counts[eB];
+		end
+		if ((eA == eOwn) ~= (eB == eOwn)) then
+			return eA == eOwn;
+		end
+		local bPantheonA = (eA == ReligionTypes.RELIGION_PANTHEON);
+		if (bPantheonA ~= (eB == ReligionTypes.RELIGION_PANTHEON)) then
+			return not bPantheonA;
+		end
+		return eA < eB;
+	end
+
+	local eBest = nil;
+	for eReligion in pairs(counts) do
+		if (eBest == nil or Better(eReligion, eBest)) then
+			eBest = eReligion;
+		end
+	end
+	return eBest;
+end
+
 function UpdateStreamerView()
 	local pActivePlayer = Players[ Game.GetActivePlayer() ];
+	if (pActivePlayer == nil) then
+		return;
+	end
 
 	-- Policies
 	local strPoliciesTextFull = "";
@@ -993,12 +1033,17 @@ function UpdateStreamerView()
 		strPoliciesText = strPoliciesTextFull;
 	end
 
-	-- religion strings
+	-- religion strings: the religion most of the player's cities follow
 	local strReligion1Text = "";
 	local strReligion2Text = "";
-	if (pActivePlayer:HasCreatedReligion()) then
+	local eMajority = GetStreamerMajorityReligion(pActivePlayer);
+	if (eMajority == nil and pActivePlayer:HasCreatedReligion()) then
+		-- no city follows anything yet: fall back to the player's own
+		eMajority = pActivePlayer:GetReligionCreatedByPlayer();
+	end
+	if (eMajority ~= nil and eMajority > ReligionTypes.RELIGION_PANTHEON) then
 		local beliefCount = 0;
-		local eReligion = pActivePlayer:GetReligionCreatedByPlayer();
+		local eReligion = eMajority;
 		for i,v in ipairs(Game.GetBeliefsInReligion(eReligion)) do
 			local belief = GameInfo.Beliefs[v];
 			if (belief ~= nil) then
@@ -1018,6 +1063,16 @@ function UpdateStreamerView()
 					strReligion2Text = strReligion2Text .. Locale.ConvertTextKey(belief.ShortDescription);
 				end
 				beliefCount = beliefCount + 1;
+			end
+		end
+		local iFounder = Game.GetFounder(eReligion, -1);
+		if (iFounder ~= nil and iFounder >= 0 and iFounder ~= pActivePlayer:GetID() and Players[iFounder] ~= nil) then
+			-- someone else's religion, so say whose it is
+			local strFounder = " (" .. Players[iFounder]:GetName() .. ")";
+			if (strReligion2Text ~= "") then
+				strReligion2Text = strReligion2Text .. strFounder;
+			else
+				strReligion1Text = strReligion1Text .. strFounder;
 			end
 		end
 	elseif (pActivePlayer:HasCreatedPantheon()) then
@@ -1089,4 +1144,17 @@ GameEvents.PantheonFounded.Add(UpdateStreamerView);
 GameEvents.ReligionFounded.Add(UpdateStreamerView);
 GameEvents.ReligionEnhanced.Add(UpdateStreamerView);
 GameEvents.ReformationAdded.Add(UpdateStreamerView);
+-- the majority religion changes when the active player's cities convert, are taken or are founded
+local function UpdateStreamerViewForPlayer(iPlayer)
+	if (iPlayer == Game.GetActivePlayer()) then
+		UpdateStreamerView();
+	end
+end
+GameEvents.CityConvertsReligion.Add(function(iOwner) UpdateStreamerViewForPlayer(iOwner); end);
+GameEvents.PlayerCityFounded.Add(function(iPlayer) UpdateStreamerViewForPlayer(iPlayer); end);
+GameEvents.CityCaptureComplete.Add(function(iOldOwner, bCapital, iX, iY, iNewOwner)
+	if (iOldOwner == Game.GetActivePlayer() or iNewOwner == Game.GetActivePlayer()) then
+		UpdateStreamerView();
+	end
+end);
 UpdateStreamerView();
