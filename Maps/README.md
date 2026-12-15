@@ -108,6 +108,28 @@ Standard, Standard - Diagonal and Murky only; with Edge the map is as before.
 `Lua.log` has a "Bridgey:" line with the layout and a "Bridgey check:" line
 with what survived the later passes.
 
+Hoi's Lanes option (`OPT_LANES`: Off by default, On; `IsLanesMap`) cuts each
+side into one lane per player, with separators 2 rows thick (`GetLaneLayout`)
+from the back edge to the front mountain line. Lane heights are symmetric, so
+the 180-degree mirror lines the east side's separators up with the west's; the
+west player of a lane faces the mirror image of the west player of the
+opposite lane, so the two don't get the same land. A separator is rough land
+(`PaintLaneSeparatorPlots`, `EnforceLaneSeparatorFeatures`): its mountains
+become hills, 45% of its flat tiles too, and the rest get forest (jungle, or
+hills where neither grows); then one lone mountain per 10 land tiles and one
+1-tile lake per 16, spread along it, behind the front mountain columns, never
+next to another mountain or water, so it can be crossed anywhere. Lane
+mountains behind the front turn to hills until the west side has at most 20%
+more mountains than before. The features are enforced again before the mirror,
+skipping tiles with a resource. Each lane is one start region, and capitals
+stay 3 tiles from a separator and 3 rows from the map edge (`StartYAllowed`,
+`LaneStartRows`), so capitals in neighbouring lanes are at least 7 rows apart;
+a moved start stays in its lane (`FindNearestStartOffEdge`). Lanes have at
+least 7 rows: the canvas grows taller when the players need it (4 or more per
+side on Small; 3v3 fits as 7, 8 and 7 rows). Standard and Murky only, with two
+teams of 2 or more players; it turns Bridgey off. `Lua.log` has "Lanes:" lines
+with the layout, what the separators got, and their tiles after each pass.
+
 Hoi places 4 natural wonders per side (the shared `PlaceNaturalWonders`'
 `wonderamt`), 5 when one of them is the Great Barrier Reef (`reefBonus`);
 it used to roll 2-5.
@@ -150,7 +172,8 @@ Updating Hoi from upstream
    `GetMapScriptInfo`, the `Description`, the two "script loaded" lines, the
    header note, and the two luxury options (`OPT_LUX_MIN_*`, their entries in
    `CustomOptions`, `ApplyLuxMinimumOptions` and its call in
-   `ResolveLuxTargets`).
+   `ResolveLuxTargets`), and the Back Coast and Lanes options with every call
+   into them.
 4. Update the version in the table above and in the script's header note.
 5. If the repo's `oceanwve` script changed, redo Ocean WvE the same way (its
    `include` lines, `Name` and header note).
