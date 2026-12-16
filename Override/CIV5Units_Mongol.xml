@@ -352,6 +352,11 @@
 			[COLOR_WARNING_TEXT]Waiting to ready up:[ENDCOLOR] {1_List}. You will be ready as soon as every slot has a player who is connected and has a ping. Click Ready again to cancel.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_BLOCKED_HOT_JOIN">
+		<Text>
+			[COLOR_WARNING_TEXT]Waiting to ready up:[ENDCOLOR] {1_List}. You will be ready as soon as you have a ping to every player in the game. Click Ready again to cancel.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_READY_EMPTY_SLOT">
 		<Text>
 			slot {1_Num} is empty
@@ -380,6 +385,11 @@
 	<Row Tag="TXT_KEY_SNOWVE_READY_WAITING_TT">
 		<Text>
 			Waiting for every player to connect: you will be ready as soon as they are. Click to cancel.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_WAITING_HOT_JOIN_TT">
+		<Text>
+			Waiting for a ping to every player in the game: you will be ready as soon as you have one. Click to cancel.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_READY_UNREADIED">

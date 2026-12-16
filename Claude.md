@@ -1120,7 +1120,14 @@ there is one). A click before that is remembered (`g_bReadyWhenConnected`): the 
 is missing (`TXT_KEY_SNOWVE_READY_*`), and `SnowveReady_Update` (from `OnUpdate`, twice a second) readies up once
 nothing is; clicking the faded check cancels. When anyone disconnects (`OnDisconnect`), a ready player is set back to
 not ready and waits the same way. The wait ends when the staging room closes (not when the Civilopedia hides it). Off
-in hot seat, on a dedicated server and once `PreGame.GameStarted()` (hot joins). UI only; each player's own Ready.
+in hot seat and on a dedicated server. UI only; each player's own Ready.
+
+Joining a started game (`PreGame.GameStarted()`: a hot join, usually a reconnect) uses `SnowveReady_GetHotJoinProblems`
+instead: a ping to every connected or hot joining player, and no human slot (`SS_TAKEN`) left unconnected. Open slots
+don't count, nor do players who dropped: `CvPlayer::disconnected` gives their slot to the AI (except in Pitboss, where
+unconnected human slots are skipped), and `g_tLeftPlayers` covers one who drops while we are in the staging room. A
+disconnect never un-readies a hot joiner, as Ready already started the load, and no `{SNAR` lines are sent: the in-game
+chat (`UI/DiploCorner.lua`) doesn't drop them.
 
 The lobby sees who is waiting: their row, and their own top panel, shows the Ready highlight fainter and pulsing
 (`AutoReadyHighlight` in `UI/StagingRoom.xml`: the same `Grid9FrameGreenFade` at alpha 110 in an `AlphaAnim`; the base
