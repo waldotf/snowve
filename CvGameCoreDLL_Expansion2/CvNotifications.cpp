@@ -395,6 +395,14 @@ int CvNotifications::AddByName(const char* pszNotificationName, const char* strM
 /// Adds a new notification to the list
 int CvNotifications::Add(NotificationTypes eNotificationType, const char* strMessage, const char* strSummary, int iX, int iY, int iGameDataIndex, int iExtraGameData)
 {
+	// Callers often use GET_PLAYER(x).GetNotifications()->Add(...) without a null check; only major civs own a CvNotifications,
+	// so a notification for anyone else (in practice barbarians) reached here with this == NULL and crashed. Add is not virtual,
+	// so the check works with this compiler.
+	if(this == NULL)
+	{
+		return -1;
+	}
+
 	// if the player is not human, do not record
 	if(!GET_PLAYER(m_ePlayer).isHuman())
 	{

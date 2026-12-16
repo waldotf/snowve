@@ -11286,7 +11286,10 @@ int CvPlayer::GetNumCitiesFreeChosenBuilding(BuildingClassTypes eBuildingClass) 
 /// Changes number of cities remaining to get a free building
 void CvPlayer::ChangeNumCitiesFreeChosenBuilding(BuildingClassTypes eBuildingClass, int iChange)
 {
-	m_paiNumCitiesFreeChosenBuilding.setAt(eBuildingClass, (m_paiNumCitiesFreeChosenBuilding[eBuildingClass] + iChange));
+	// Never below 0: nothing raises this count, but every free building placed (e.g. Colonialism's Monument in a new
+	// city) lowered it, so it went negative. It is not saved, so after a reload or a rejoin that player's machine had 0
+	// while the others had the negative value, and the sync check reported a desync.
+	m_paiNumCitiesFreeChosenBuilding.setAt(eBuildingClass, std::max(0, m_paiNumCitiesFreeChosenBuilding[eBuildingClass] + iChange));
 }
 /// New Founded City waiting to get a free unit?
 bool CvPlayer::IsFreeUnitNewFoundCity(UnitClassTypes eUnitClass) const
@@ -17176,6 +17179,17 @@ void CvPlayer::SetHasLostCapital(bool bValue, PlayerTypes eConqueror)
 						else // if no one is winning
 						{
 							localizedBuffer = Localization::Lookup("TXT_KEY_NOTIFICATION_YOU_LOST_CAPITAL");
+							// {1_NumPlayers}: other players that still hold their original Capital (was missing)
+							int iPlayersWithCapital = 0;
+							for(int iCapitalLoop = 0; iCapitalLoop < MAX_MAJOR_CIVS; iCapitalLoop++)
+							{
+								const CvPlayer& kCapitalPlayer = GET_PLAYER((PlayerTypes)iCapitalLoop);
+								if(iCapitalLoop != GetID() && kCapitalPlayer.isAlive() && !kCapitalPlayer.IsHasLostCapital())
+								{
+									iPlayersWithCapital++;
+								}
+							}
+							localizedBuffer << iPlayersWithCapital;
 						}
 					}
 					// Known player
@@ -17317,7 +17331,7 @@ void CvPlayer::SetHasLostCapital(bool bValue, PlayerTypes eConqueror)
 					pNotifications->Add(eNotificationType, localizedBuffer.toUTF8(), localizedSummary.toUTF8(), -1, -1, -1);
 				}
 
-				//replay message
+				//replay message (the arguments went into localizedBuffer, so the text was empty and the event never showed in replays)
 				{
 					Localization::String message;
 					if (eWinningPlayer != NO_PLAYER)
@@ -17325,49 +17339,49 @@ void CvPlayer::SetHasLostCapital(bool bValue, PlayerTypes eConqueror)
 						message = Localization::Lookup("TXT_KEY_NOTIFICATION_OTHER_LOST_CAPITAL_OTHER_WINNING");
 						if (GC.getGame().isGameMultiPlayer() && isHuman())
 						{
-							localizedBuffer << getNickName();
+							message << getNickName();
 						}
 						else
 						{
-							localizedBuffer << getNameKey();
+							message << getNameKey();
 						}
 
 						if(GC.getGame().isGameMultiPlayer() && GET_PLAYER(eWinningPlayer).isHuman())
 						{
-							localizedBuffer << GET_PLAYER(eWinningPlayer).getNickName();
+							message << GET_PLAYER(eWinningPlayer).getNickName();
 						}
 						else
 						{
-							localizedBuffer << GET_PLAYER(eWinningPlayer).getNameKey();
+							message << GET_PLAYER(eWinningPlayer).getNameKey();
 						}
 
-						localizedBuffer << iMostOriginalCapitals;
+						message << iMostOriginalCapitals;
 					}
 					else if (eWinningTeam != NO_TEAM)
 					{
 						message = Localization::Lookup("TXT_KEY_NOTIFICATION_OTHER_LOST_CAPITAL_TEAM_WINNING");
 						if (GC.getGame().isGameMultiPlayer() && isHuman())
 						{
-							localizedBuffer << getNickName();
+							message << getNickName();
 						}
 						else
 						{
-							localizedBuffer << getNameKey();
+							message << getNameKey();
 						}
 
-						localizedBuffer << (int)eWinningTeam;
-						localizedBuffer << iMostOriginalCapitals;
+						message << (int)eWinningTeam;
+						message << iMostOriginalCapitals;
 					}
 					else
 					{
 						message = Localization::Lookup("TXT_KEY_NOTIFICATION_OTHER_LOST_CAPITAL");
 						if (GC.getGame().isGameMultiPlayer() && isHuman())
 						{
-							localizedBuffer << getNickName();
+							message << getNickName();
 						}
 						else
 						{
-							localizedBuffer << getNameKey();
+							message << getNameKey();
 						}
 					}
 
@@ -17444,6 +17458,15 @@ void CvPlayer::SetHasLostCapital(bool bValue, PlayerTypes eConqueror)
 								if (eWinningPlayer == ePlayer)
 								{
 									localizedBuffer = Localization::Lookup("TXT_KEY_NOTIFICATION_OTHER_REGAINED_CAPITAL_YOU_WINNING");
+									// The text starts with the player's name ({1_PlayerName}), which was missing
+									if (GC.getGame().isGameMultiPlayer() && isHuman())
+									{
+										localizedBuffer << getNickName();
+									}
+									else
+									{
+										localizedBuffer << getNameKey();
+									}
 									localizedBuffer << iMostOriginalCapitals;
 								}
 								else if (eWinningPlayer != NO_PLAYER)
@@ -17559,7 +17582,7 @@ void CvPlayer::SetHasLostCapital(bool bValue, PlayerTypes eConqueror)
 					pNotifications->Add(NOTIFICATION_CAPITAL_RECOVERED, localizedBuffer.toUTF8(), localizedSummary.toUTF8(), -1, -1, -1);
 				}
 
-				//replay message
+				//replay message (the arguments went into localizedBuffer, so the text was empty and the event never showed in replays)
 				{
 					Localization::String message;
 					if (eWinningPlayer != NO_PLAYER)
@@ -17567,49 +17590,49 @@ void CvPlayer::SetHasLostCapital(bool bValue, PlayerTypes eConqueror)
 						message = Localization::Lookup("TXT_KEY_NOTIFICATION_OTHER_REGAINED_CAPITAL_OTHER_WINNING");
 						if (GC.getGame().isGameMultiPlayer() && isHuman())
 						{
-							localizedBuffer << getNickName();
+							message << getNickName();
 						}
 						else
 						{
-							localizedBuffer << getNameKey();
+							message << getNameKey();
 						}
 
 						if(GC.getGame().isGameMultiPlayer() && GET_PLAYER(eWinningPlayer).isHuman())
 						{
-							localizedBuffer << GET_PLAYER(eWinningPlayer).getNickName();
+							message << GET_PLAYER(eWinningPlayer).getNickName();
 						}
 						else
 						{
-							localizedBuffer << GET_PLAYER(eWinningPlayer).getNameKey();
+							message << GET_PLAYER(eWinningPlayer).getNameKey();
 						}
 
-						localizedBuffer << iMostOriginalCapitals;
+						message << iMostOriginalCapitals;
 					}
 					else if (eWinningTeam != NO_TEAM)
 					{
 						message = Localization::Lookup("TXT_KEY_NOTIFICATION_OTHER_REGAINED_CAPITAL_TEAM_WINNING");
 						if (GC.getGame().isGameMultiPlayer() && isHuman())
 						{
-							localizedBuffer << getNickName();
+							message << getNickName();
 						}
 						else
 						{
-							localizedBuffer << getNameKey();
+							message << getNameKey();
 						}
 
-						localizedBuffer << (int)eWinningTeam;
-						localizedBuffer << iMostOriginalCapitals;
+						message << (int)eWinningTeam;
+						message << iMostOriginalCapitals;
 					}
 					else
 					{
 						message = Localization::Lookup("TXT_KEY_NOTIFICATION_OTHER_REGAINED_CAPITAL");
 						if (GC.getGame().isGameMultiPlayer() && isHuman())
 						{
-							localizedBuffer << getNickName();
+							message << getNickName();
 						}
 						else
 						{
-							localizedBuffer << getNameKey();
+							message << getNameKey();
 						}
 					}
 

@@ -2646,10 +2646,18 @@ CvCivilizationInfo* CvPlayerTraits::GetRandomUACivilizationInfo() const
 	return m_pkRandomUACivilizationInfo;
 }
 
+/// Has this player a civ table to read? An empty slot (NO_CIVILIZATION) has none, and
+/// CvPlayer::getCivilizationInfo() then dereferences NULL. Lua reaches empty slots through
+/// pairs(Players): 9.3.5 crashed every client at turn 0 that way (CaliforniaSiliconYieldsTech).
+bool CvPlayerTraits::HasCivilizationInfo() const
+{
+	return m_pkRandomUACivilizationInfo != NULL || GC.getCivilizationInfo(m_pPlayer->getCivilizationType()) != NULL;
+}
+
 /// The unit this player builds for eClass (its civ table, with the random UU written into it)
 UnitTypes CvPlayerTraits::GetEffectiveCivilizationUnit(UnitClassTypes eClass) const
 {
-	if(m_pPlayer == NULL || eClass == NO_UNITCLASS)
+	if(m_pPlayer == NULL || eClass == NO_UNITCLASS || !HasCivilizationInfo())
 	{
 		return NO_UNIT;
 	}
@@ -2659,7 +2667,7 @@ UnitTypes CvPlayerTraits::GetEffectiveCivilizationUnit(UnitClassTypes eClass) co
 /// The building this player builds for eClass (its civ table, with the random UB written into it)
 BuildingTypes CvPlayerTraits::GetEffectiveCivilizationBuilding(BuildingClassTypes eClass) const
 {
-	if(m_pPlayer == NULL || eClass == NO_BUILDINGCLASS)
+	if(m_pPlayer == NULL || eClass == NO_BUILDINGCLASS || !HasCivilizationInfo())
 	{
 		return NO_BUILDING;
 	}

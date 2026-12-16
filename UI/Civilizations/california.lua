@@ -11,9 +11,13 @@ local bSiliconActive = SnowveIsUniqueBuildingActive(iCiv, siliconValley)
 
 -- Extra Food carryover for the Capital during Golden Ages, in percent of the growth threshold.
 local iGoldenAgeFoodKeptPercent = 10
+-- Golden Age points per Capital growth, per point of its new population (50 when it grows to 10).
+local iGoldenAgePointsPerPop = 5
 
--- Gold Rush: each time the Capital grows, Golden Age points equal to the square of its new
--- population; during a Golden Age the growth also keeps an extra 10% of the Food box.
+-- Gold Rush: each time the Capital grows, Golden Age points equal to 5 times its new population
+-- (was the square of it: far too fast late game. Growing to 15-19 gives 425 points, to 22-25
+-- gives 470; 10x and 6x were tried first and judged too much). Points still bank during a Golden Age,
+-- and growth during one also keeps an extra 10% of the Food box.
 -- The carryover is added here rather than by a FoodKept dummy building: SetPopulation fires inside
 -- CvCity::doGrowth, after CvPlayer::DoProcessGoldenAge has started or ended this turn's Golden Age,
 -- while no Lua hook runs between the two to switch a building in time. FoodKept keeps up to
@@ -32,7 +36,7 @@ function CaliforniaGrowth(iX, iY, oldPopulation, newPopulation)
     if not SnowvePlayerHasTraitOf(player, iCiv) or not player:IsAlive() then
         return
     end
-    player:ChangeGoldenAgeProgressMeter(newPopulation * newPopulation)
+    player:ChangeGoldenAgeProgressMeter(newPopulation * iGoldenAgePointsPerPop)
     if player:IsGoldenAge() and newPopulation == oldPopulation + 1 then
         city:ChangeFood(math.floor(city:GrowthThreshold() * iGoldenAgeFoodKeptPercent / 100))
     end
