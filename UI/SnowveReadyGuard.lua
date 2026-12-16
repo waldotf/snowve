@@ -10,7 +10,13 @@
 -- lists what is missing, and the player readies up by themselves once the lobby passes the check (polled twice a
 -- second from OnUpdate). Clicking the faded check again cancels it. When anyone disconnects, a player who is ready
 -- is set back to not ready and waits the same way to be ready again. The wait ends when the staging room closes.
--- Off in hot seat, on a dedicated server, and once the game has started (hot joins).
+-- Off in hot seat and on a dedicated server.
+--
+-- Joining a game that has started (a hot join, usually a reconnect) has its own check, SnowveReady_GetHotJoinProblems:
+-- a ping to every player in the game, since Ready is what starts loading into it. Open slots don't count, nor do
+-- players who are gone: their slot went to the AI (CvPlayer::disconnected). A slot that is still a human's without
+-- being connected is a player this client has not reached yet. Nobody is set back to not ready there (Ready already
+-- started the load), and no {SNAR lines go out: the players in the game would see them in their chat.
 --
 -- The lobby sees who is waiting: their row (and their own, in the top panel) shows the Ready highlight fainter and
 -- pulsing (AutoReadyHighlight in StagingRoom.xml). The wait itself stays local; only a hidden chat line goes out:
@@ -31,9 +37,11 @@ local AUTO_READY_OFF = "{SNAR=0}";
 local AUTO_READY_REQUEST = "{SNAR?}";
 local g_tWaitingPlayers = {};	-- player ID -> name, for other players whose {SNAR=1} came and no {SNAR=0} since
 local g_iAnnouncedID = -1;		-- the local player ID our wait was announced from, -1 when not announced
+local g_bWaitIsHotJoin = false;	-- the wait is for joining a started game
+local g_tLeftPlayers = {};		-- player ID -> true, who disconnected while we were in this staging room
 
 local function SnowveReady_IsGuarded()
-	return not PreGame.IsHotSeatGame() and not Network.IsDedicatedServer() and not PreGame.GameStarted();
+	return not PreGame.IsHotSeatGame() and not Network.IsDedicatedServer();
 end
 
 local function SnowveReady_PlayerName( playerInfo )
@@ -55,6 +63,9 @@ end
 
 -- Tell the lobby whether we wait to ready up (OFF only after an ON)
 local function SnowveReady_Announce( bWaiting )
+	if PreGame.GameStarted() then
+		return;		-- the players in the game would see the line in their chat
+	end
 	if bWaiting then
 		g_iAnnouncedID = Matchmaking.GetLocalID();
 		Network.SendChat( AUTO_READY_ON );
@@ -100,6 +111,34 @@ function SnowveReady_GetProblems()
 	return tProblems;
 end
 
+-- The same for joining a game that has started: a ping to every player in it
+local function SnowveReady_GetHotJoinProblems()
+	local tProblems = {};
+	local iLocalID = Matchmaking.GetLocalID();
+	local bPitboss = PreGame.GetGameOption( "GAMEOPTION_PITBOSS" ) == 1;	-- absent players keep their slot
+	for _, playerInfo in ipairs( Matchmaking.GetPlayerList() or {} ) do
+		local playerID = playerInfo.playerID;
+		if playerID ~= iLocalID then
+			if Network.IsPlayerConnected( playerID ) or Network.IsPlayerHotJoining( playerID ) then
+				g_tLeftPlayers[ playerID ] = nil;
+				if Network.GetPingTime( playerID ) < 0 then
+					table.insert( tProblems, Locale.ConvertTextKey( "TXT_KEY_SNOWVE_READY_NO_PING", SnowveReady_PlayerName( playerInfo ) ) );
+				end
+			elseif PreGame.GetSlotStatus( playerID ) == SlotStatus.SS_TAKEN and not bPitboss and not g_tLeftPlayers[ playerID ] then
+				table.insert( tProblems, Locale.ConvertTextKey( "TXT_KEY_SNOWVE_READY_NOT_CONNECTED", SnowveReady_PlayerName( playerInfo ) ) );
+			end
+		end
+	end
+	return tProblems;
+end
+
+local function SnowveReady_GetCurrentProblems()
+	if PreGame.GameStarted() then
+		return SnowveReady_GetHotJoinProblems();
+	end
+	return SnowveReady_GetProblems();
+end
+
 -- The Ready box while waiting: a faded check (the real state is still not ready). From UpdateDisplay, after
 -- UpdateLocalPlayer has set the box from PreGame.IsReady.
 function SnowveReady_UpdateCheckbox()
@@ -107,7 +146,7 @@ function SnowveReady_UpdateCheckbox()
 	if bWaiting then
 		Controls.LocalReadyCheck:SetCheck( true );
 		Controls.LocalReadyCheck:SetAlpha( 0.5 );
-		Controls.LocalReadyCheck:LocalizeAndSetToolTip( "TXT_KEY_SNOWVE_READY_WAITING_TT" );
+		Controls.LocalReadyCheck:LocalizeAndSetToolTip( g_bWaitIsHotJoin and "TXT_KEY_SNOWVE_READY_WAITING_HOT_JOIN_TT" or "TXT_KEY_SNOWVE_READY_WAITING_TT" );
 	else
 		Controls.LocalReadyCheck:SetAlpha( 1.0 );
 	end
@@ -116,6 +155,7 @@ end
 
 local function SnowveReady_StartWaiting()
 	g_bReadyWhenConnected = true;
+	g_bWaitIsHotJoin = PreGame.GameStarted();
 	g_fReadyPollTimer = READY_POLL_SECONDS;
 	SnowveReady_UpdateCheckbox();
 	SnowveReady_Announce( true );
@@ -134,12 +174,12 @@ function SnowveReady_CanReady()
 	if not SnowveReady_IsGuarded() then
 		return true;
 	end
-	local tProblems = SnowveReady_GetProblems();
+	local tProblems = SnowveReady_GetCurrentProblems();
 	if #tProblems == 0 then
 		return true;
 	end
 	SnowveReady_StartWaiting();
-	AddChatNote( Locale.ConvertTextKey( "TXT_KEY_SNOWVE_READY_BLOCKED", table.concat( tProblems, ", " ) ) );
+	AddChatNote( Locale.ConvertTextKey( g_bWaitIsHotJoin and "TXT_KEY_SNOWVE_READY_BLOCKED_HOT_JOIN" or "TXT_KEY_SNOWVE_READY_BLOCKED", table.concat( tProblems, ", " ) ) );
 	return false;
 end
 
@@ -161,15 +201,15 @@ function SnowveReady_Update( fDTime )
 		return;
 	end
 	g_fReadyPollTimer = READY_POLL_SECONDS;
-	if PreGame.IsReady( Matchmaking.GetLocalID() ) or not SnowveReady_IsGuarded() then
-		-- Readied some other way, or the check no longer applies
+	if PreGame.IsReady( Matchmaking.GetLocalID() ) or not SnowveReady_IsGuarded() or PreGame.GameStarted() ~= g_bWaitIsHotJoin then
+		-- Readied some other way, or the check no longer applies (the host launched the game while we waited)
 		SnowveReady_StopWaiting();
 		return;
 	end
 	if g_iAnnouncedID ~= Matchmaking.GetLocalID() then
 		SnowveReady_Announce( true );	-- a slot swap gave us another player ID
 	end
-	if #SnowveReady_GetProblems() == 0 then
+	if #SnowveReady_GetCurrentProblems() == 0 then
 		SnowveReady_StopWaiting();
 		Controls.LocalReadyCheck:SetCheck( true );
 		OnReadyCheck( true );
@@ -182,6 +222,7 @@ function SnowveReady_OnHide()
 	g_bReadyWhenConnected = false;
 	g_iAnnouncedID = -1;	-- nothing sent: leaving disconnects us, which ends it for the others
 	g_tWaitingPlayers = {};
+	g_tLeftPlayers = {};
 	Controls.LocalReadyCheck:SetAlpha( 1.0 );
 	Controls.AutoReadyHighlight:SetHide( true );
 end
@@ -223,10 +264,12 @@ function SnowveReady_OnChat( fromPlayer, text )
 	return true;
 end
 
--- From OnDisconnect: someone left, so a ready local player is not ready any more, and waits to be ready again
+-- From OnDisconnect: someone left, so a ready local player is not ready any more, and waits to be ready again (not in
+-- a hot join: Ready already started loading into the game)
 function SnowveReady_OnDisconnect( playerID )
 	g_tWaitingPlayers[ playerID ] = nil;
-	if not SnowveReady_IsGuarded() or playerID == Matchmaking.GetLocalID() then
+	g_tLeftPlayers[ playerID ] = true;
+	if not SnowveReady_IsGuarded() or PreGame.GameStarted() or playerID == Matchmaking.GetLocalID() then
 		return;
 	end
 	if PreGame.IsReady( Matchmaking.GetLocalID() ) then

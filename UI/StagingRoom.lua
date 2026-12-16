@@ -456,8 +456,8 @@ end
 -------------------------------------------------
 -------------------------------------------------
 function OnReadyCheck( bChecked )
-	-- Snowve: Ready stays off until every slot is filled, connected and pinged; a click before that waits for it
-	-- and readies up then (SnowveReadyGuard.lua)
+	-- Snowve: Ready stays off until every slot is filled, connected and pinged (joining a started game: until there
+	-- is a ping to every player in it); a click before that waits for it and readies up then (SnowveReadyGuard.lua)
 	if( bChecked and not SnowveReady_CanReady() ) then
 		return;
 	end
