@@ -1,5 +1,5 @@
 g_PatchNotes = {
- ID = "8.5.3-B4.8", ModVersion = "Malros Mod 8.5.3-B4.8",
+ ID = "8.5.3-B4.9", ModVersion = "Malros Mod 8.5.3-B4.9",
  Subtitle = "Fight check against desyncs, less lag and fewer crashes in team games, civ bonuses kept after a reload, Waystations feed only your own cities",
  Sections = {
   { Header = "Policies", Entries = {
