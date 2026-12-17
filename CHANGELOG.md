@@ -5,6 +5,12 @@
 ### Fixes
 
 - Christian Empire: the Pope can still plant a Holy Site after spreading the religion (it could not once it had spread).
+- After loading a save (also after a resync or a rejoin) some civ bonuses were missing until the team's next technology. They now work right after the load:
+  - Moors: the Production bonus towards buildings in the Medieval and Renaissance Era.
+  - Ethiopia: the 20% Combat Strength for new units, and switching it on and off.
+  - Commonwealth and Bengal: the Horses and Ivory under new cities. Bengal: the vision of enemy Trebuchets.
+  - California: the Mining resources within 2 tiles of a new city.
+  - Bolivia: the Mine bonus from expending a Great Artist or Great Writer.
 
 ## 8.5.3-B4.8
 
