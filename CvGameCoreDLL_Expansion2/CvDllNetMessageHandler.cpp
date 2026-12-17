@@ -57,6 +57,8 @@ void CvDllNetMessageHandler::ResponseAdvancedStartAction(PlayerTypes ePlayer, Ad
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseAutoMission(PlayerTypes ePlayer, int iUnitID)
 {
+	GC.getGame().ExtendTurnTimerForLateOrder(ePlayer, /*bSending*/ false);
+
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
 	if(pkUnit)
@@ -161,6 +163,11 @@ void CvDllNetMessageHandler::ResponseCityBuyPlot(PlayerTypes ePlayer, int iCityI
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseCityDoTask(PlayerTypes ePlayer, int iCityID, TaskTypes eTask, int iData1, int iData2, bool bOption, bool bAlt, bool bShift, bool bCtrl)
 {
+	if(eTask == TASK_RANGED_ATTACK)
+	{
+		GC.getGame().ExtendTurnTimerForLateOrder(ePlayer, /*bSending*/ false);
+	}
+
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvCity* pkCity = kPlayer.getCity(iCityID);
 
@@ -253,6 +260,8 @@ void CvDllNetMessageHandler::ResponseDiploVote(PlayerTypes ePlayer, PlayerTypes 
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseDoCommand(PlayerTypes ePlayer, int iUnitID, CommandTypes eCommand, int iData1, int iData2, bool bAlt)
 {
+	GC.getGame().ExtendTurnTimerForLateOrder(ePlayer, /*bSending*/ false);
+
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
 	CvGame& game = GC.getGame();
@@ -965,6 +974,8 @@ void CvDllNetMessageHandler::ResponsePledgeMinorProtection(PlayerTypes ePlayer, 
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponsePushMission(PlayerTypes ePlayer, int iUnitID, MissionTypes eMission, int iData1, int iData2, int iFlags, bool bShift)
 {
+	GC.getGame().ExtendTurnTimerForLateOrder(ePlayer, /*bSending*/ false);
+
 	CvUnit::dispatchingNetMessage(true);
 
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
@@ -1207,6 +1218,8 @@ void CvDllNetMessageHandler::ResponseSetCityAvoidGrowth(PlayerTypes ePlayer, int
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes /*eMission*/, int iData1, int iData2, int /*iFlags*/, bool bShift)
 {
+	GC.getGame().ExtendTurnTimerForLateOrder(ePlayer, /*bSending*/ false);
+
 	CvUnit::dispatchingNetMessage(true);
 
 	if (ePlayer < 0 || ePlayer >= MAX_PLAYERS)
