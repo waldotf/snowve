@@ -195,7 +195,7 @@ Notes:
   - Effect: Maritime Infrastructure +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from fishing boats and Drydocks.
 - **Naval Tradition**
   - Requirements: Maritime Infrastructure
-  - Effect: Naval Tradition +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness and +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture for each Lighthouse, Harbor, and Seaport.
+  - Effect: Naval Tradition +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness for each Lighthouse, Harbor, and Seaport.
 - **Treasure Fleets**
   - Requirements: Navigation School, Naval Tradition
   - Effect: Treasure Fleets +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from Fishing Boats and Drydocks.
