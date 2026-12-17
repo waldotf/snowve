@@ -129,7 +129,8 @@ g_MalrosChanges = {
    "Reload from Autosave and Save and Reload (map options panel, host): everyone back to the main menu, the host hosts the save.",
    "Team Graphs: Victory Progress opens on a tab with your team's replay graphs up to this turn. Team Totals draws one line per team.",
    "Replay graphs: Combat and Units entries with a second pulldown; Combat also shows the Production of units killed and lost. Fighting Ability is a running score in points of unit Production cost: kills, damage and healing for you, losses and damage taken against you, plus conquered cities and Spoils of War techs.",
-   "Streamer Panel: shows the religion most of your cities follow, or your pantheon."
+   "Streamer Panel: shows the religion most of your cities follow, or your pantheon.",
+   "Trade routes: with Auto-resend ticked, the trade unit is sent on the same route again each time it ends."
   } }
  }
 };

@@ -288,7 +288,12 @@ public:
 
 	bool canMakeTradeRoute(const CvPlot* pPlot) const;
 	bool canMakeTradeRouteAt(const CvPlot* pPlot, int iX, int iY, TradeConnectionType eConnectionType) const;
+#ifdef SKIRM_TRADE_ROUTE_AUTO_REPEAT
+	// bAutoRepeat sends the unit back on this route each time it ends (CvPlayerTrade::UpdateTradeRouteAutoRepeatPreference)
+	bool makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType, bool bAutoRepeat = false);
+#else
 	bool makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType);
+#endif
 
 	bool canChangeTradeUnitHomeCity(const CvPlot* pPlot) const;
 	bool canChangeTradeUnitHomeCityAt(const CvPlot* pPlot, int iX, int iY) const;

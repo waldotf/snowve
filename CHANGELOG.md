@@ -8,6 +8,7 @@
 
 ### Fixes
 
+- Trade routes: Auto-resend works: the trade unit is sent on the same route again each time it ends (the box did nothing).
 - Christian Empire: the Pope can still plant a Holy Site after spreading the religion (it could not once it had spread).
 - Wonders: once a World Wonder is completed, no city can add it to its queue for the rest of that turn (cities already building it can still finish it that turn).
 

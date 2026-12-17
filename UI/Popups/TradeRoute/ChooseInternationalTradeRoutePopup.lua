@@ -395,10 +395,8 @@ end
 function OnConfirmYes( )
 	local kPlot = Map.GetPlot( g_selectedPlotX, g_selectedPlotY );
 	local bAuto = Controls.AutoResendTradeRouteCheck:IsChecked();
-	local iFlags = 0;
-	if bAuto and SkirmishTradeRoute and SkirmishTradeRoute.MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT then
-		iFlags = SkirmishTradeRoute.MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT;
-	end
+	-- MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT (1 << 24) in the DLL's _Defines.h: keep the two in step
+	local iFlags = bAuto and 16777216 or 0;
 	Controls.ChooseConfirm:SetHide(true);
 	
 	Game.SelectionListGameNetMessage(GameMessageTypes.GAMEMESSAGE_PUSH_MISSION, MissionTypes.MISSION_ESTABLISH_TRADE_ROUTE, kPlot:GetPlotIndex(), g_selectedTradeType, iFlags, false, nil);

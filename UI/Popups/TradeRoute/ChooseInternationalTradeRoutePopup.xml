@@ -109,7 +109,7 @@
       </Image>
       <Label Anchor="C,T" ID="ConfirmText" Offset="0,74" WrapWidth="440" Font="TwCenMT22" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_CONFIRM_CHOOSE_TRADE_ROUTE"/>
       <Stack Anchor="C,B" Offset="0,80" Padding="24" StackGrowth="Bottom" ID="ButtonStack">
-        <CheckBox Style="SquareCheck" Anchor="C,T" Offset="0,0" Font="TwCenMT18" FontStyle="Shadow" String="TXT_KEY_TRADE_ROUTE_AUTO_RESEND" IsChecked="0" ID="AutoResendTradeRouteCheck" TextAnchorSide="Right" TextOffset="36,0"/>
+        <CheckBox Style="SquareCheck" Anchor="C,T" Offset="0,0" Font="TwCenMT18" FontStyle="Shadow" String="TXT_KEY_TRADE_ROUTE_AUTO_RESEND" ToolTip="TXT_KEY_TRADE_ROUTE_AUTO_RESEND_TT" IsChecked="0" ID="AutoResendTradeRouteCheck" TextAnchorSide="Right" TextOffset="36,0"/>
         <!-- Yes Button  -->
         <GridButton Style="BaseButton" ID="ConfirmYes" Size="400,42" Anchor="C,T" Offset="0,0" Hidden="0">
           <Label Anchor="C,C" Offset="0,0" String="TXT_KEY_YES_BUTTON" ColorSet="Beige_Black" Font="TwCenMT24" FontStyle="Shadow"/>

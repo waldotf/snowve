@@ -7154,23 +7154,16 @@ bool CvUnit::canMakeTradeRouteAt(const CvPlot* pPlot, int iX, int iY, TradeConne
 }
 
 //	--------------------------------------------------------------------------------
+#ifdef SKIRM_TRADE_ROUTE_AUTO_REPEAT
+bool CvUnit::makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType, bool bAutoRepeat)
+#else
 bool CvUnit::makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType)
+#endif
 {
 	if (!canMakeTradeRouteAt(plot(), iX, iY, eConnectionType))
 	{
 		return false;
 	}
-
-#ifdef SKIRM_TRADE_ROUTE_AUTO_REPEAT
-	int iEstablishFlags = 0;
-	{
-		const MissionData* pkMission = GetHeadMissionData();
-		if (pkMission != NULL && pkMission->eMissionType == CvTypes::getMISSION_ESTABLISH_TRADE_ROUTE())
-		{
-			iEstablishFlags = pkMission->iFlags;
-		}
-	}
-#endif
 
 	kill(true);
 
@@ -7190,9 +7183,9 @@ bool CvUnit::makeTradeRoute(int iX, int iY, TradeConnectionType eConnectionType)
 
 	bool bResult = GET_PLAYER(getOwner()).GetTrade()->CreateTradeRoute(pFromCity, pToCity, getDomainType(), eConnectionType);
 #ifdef SKIRM_TRADE_ROUTE_AUTO_REPEAT
+	// Set or cleared by each route sent: the latest send of a route decides
 	if (bResult && pFromCity && pToCity)
 	{
-		const bool bAutoRepeat = ((iEstablishFlags & MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT) != 0);
 		GET_PLAYER(getOwner()).GetTrade()->UpdateTradeRouteAutoRepeatPreference(pFromCity, pToCity, getDomainType(), eConnectionType, bAutoRepeat);
 	}
 #endif

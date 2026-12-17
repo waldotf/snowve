@@ -72,7 +72,7 @@ Run( "use the engineer", "HandleAction 21" );
 Run( "spread religion to Paris", "Mission 22" );
 Run( "you can make mistakes again" );
 Run( "send the caravan to Paris", "TradeRoute 112 0 0" );
-Run( "send the caravan to Berlin from Rome and repeat", "TradeRoute 131 0 32" );
+Run( "send the caravan to Berlin from Rome and repeat", "TradeRoute 131 0 16777216" );
 Run( "trade route from Lyon to Paris", nil, "must be in Lyon" );
 Run( "make no mistakes" );
 Run( "send the caravan", "TradeRoute 112 0 0" );
