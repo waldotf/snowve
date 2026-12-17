@@ -8,6 +8,7 @@
 - Less lag while others play: another team's moves, heals and fights no longer make every player's game rebuild its unit panel.
 - Less lag while others play: another team's cities only redraw their own banner, not every banner, the top panel and the civ list, and another team's resources no longer redraw the top panel.
 - Quick Movement: a moving unit jumps to the end of its move at once instead of hopping from tile to tile.
+- DirectX 9: a crash of the game itself after its graphics were reset (e.g. Alt+Tab out of fullscreen) is avoided: the game skips the broken graphics query and goes on.
 
 ### Fixes
 

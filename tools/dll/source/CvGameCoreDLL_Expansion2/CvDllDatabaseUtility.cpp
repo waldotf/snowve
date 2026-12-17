@@ -37,6 +37,10 @@
 // include this after all other headers
 #include "LintFree.h"
 
+#ifdef SKIRM_EXE_PATCHES
+const char* SnowveExePatchStatus();	// CvSnowveExePatches.cpp
+#endif
+
 #define GAMEPLAYXML_PATH "Gameplay\\XML\\"
 
 
@@ -908,6 +912,11 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 		if(!s_strMalrosMapSync.empty())
 			LogMsg("Malros maps: %s", s_strMalrosMapSync.c_str());
 	}
+
+#ifdef SKIRM_EXE_PATCHES
+	// What SnowveInstallExePatches (run from DllMain) did.
+	LogMsg("Snowve exe patches: %s", SnowveExePatchStatus());
+#endif
 
 	db->EndTransaction();
 

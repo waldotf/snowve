@@ -21,6 +21,9 @@
 // must be included after all other headers
 #include "LintFree.h"
 
+#ifdef SKIRM_EXE_PATCHES
+void SnowveInstallExePatches();	// CvSnowveExePatches.cpp: guards in the game executable
+#endif
 void MalrosSyncMapScripts(HMODULE hModule);	// CvDllDatabaseUtility.cpp: copies Maps\<pack>\ into Assets\Maps\<pack>\
 
 //------------------------------------------------------------------------------
@@ -40,6 +43,9 @@ BOOL APIENTRY DllMain(HANDLE hModule,
 		// The DLL is being loaded into the virtual address space of the current process as a result of the process starting up
 		OutputDebugString("DLL_PROCESS_ATTACH\n");
 		FDebugHelper::GetInstance().LoadSymbols((HMODULE)hModule);
+#ifdef SKIRM_EXE_PATCHES
+		SnowveInstallExePatches();	// before any game runs; see CvSnowveExePatches.cpp
+#endif
 		MalrosSyncMapScripts((HMODULE)hModule);	// as early as the DLL runs; see CvDllDatabaseUtility.cpp
 #ifdef SKIRM_DESYNC_REPORT
 		SkirmDesync::Init(hModule);
