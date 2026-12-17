@@ -460,7 +460,6 @@ function MOCK_CHOICES()
 	BeliefTypes = { NO_BELIEF = -1 };
 	TaskTypes = { TASK_ANNEX_PUPPET = 1, TASK_CREATE_PUPPET = 2, TASK_RAZE = 3, TASK_CHANGE_WORKING_PLOT = 4 };
 	CityAIFocusTypes = { CITY_AI_FOCUS_TYPE_PRODUCTION = 2, NO_CITY_AI_FOCUS_TYPE = -1 };
-	SkirmishTradeRoute = { MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT = 32 };
 	YieldTypes.YIELD_SCIENCE = 3;
 	Locale.Lookup = Locale.ConvertTextKey;
 	Locale.Compare = function( a, b ) return a == b and 0 or ( a < b and -1 or 1 ); end;

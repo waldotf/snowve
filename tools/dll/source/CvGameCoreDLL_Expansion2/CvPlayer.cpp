@@ -8832,6 +8832,17 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 		}
 	}
 
+#ifdef WEEVEE_WORLD_WONDERS_SAME_TURN
+	// CvGame::isBuildingClassMaxedOut doesn't count a world wonder as built on the turn it was completed, so a city
+	// already building it can still finish it that turn. That is for orders being continued: a new order can't start a
+	// wonder that is already built, or every city on the map could queue it for the rest of that turn.
+	if(!bContinue && ::isWorldWonderClass(kBuildingClass) &&
+		GC.getGame().getBuildingClassCreatedCount(eBuildingClass) >= kBuildingClass.getMaxGlobalInstances())
+	{
+		return false;
+	}
+#endif
+
 	if(GC.getGame().isBuildingClassMaxedOut(eBuildingClass))
 	{
 		return false;

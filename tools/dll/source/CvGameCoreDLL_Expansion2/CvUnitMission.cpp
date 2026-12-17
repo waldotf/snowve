@@ -1727,7 +1727,13 @@ void CvUnitMission::StartMission(UnitHandle hUnit)
 				CvAssertMsg(pPlot, "pPlot is null! OH NOES, JOEY!");
 				if (pPlot)
 				{
+#ifdef SKIRM_TRADE_ROUTE_AUTO_REPEAT
+					// The trade route popup's Auto-resend box sends MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT
+					const bool bAutoRepeat = (pkQueueData->iFlags & MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT) != 0;
+					if(hUnit->makeTradeRoute(pPlot->getX(), pPlot->getY(), (TradeConnectionType)pkQueueData->iData2, bAutoRepeat))
+#else
 					if(hUnit->makeTradeRoute(pPlot->getX(), pPlot->getY(), (TradeConnectionType)pkQueueData->iData2))
+#endif
 					{
 						bAction = true;
 					}

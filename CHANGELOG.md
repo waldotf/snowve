@@ -13,8 +13,13 @@
 - DirectX 9: a crash of the game itself after its graphics were reset (e.g. Alt+Tab out of fullscreen) is avoided: the game skips the broken graphics query and goes on.
 - The game no longer pauses its own logic in the middle of a fight, a move or a unit's death for script events that no script in the mod uses. Snowve made the same change against crashes in the middle of a turn and lag in team games.
 
+### Interface
+
+- Streamer Panel: shows the beliefs of the religion most of your cities follow, or your pantheon (was always your own founded religion); another player's religion shows its founder's name.
+
 ### Fixes
 
+- Trade routes: Auto-resend works: the trade unit is sent on the same route again each time it ends (the box did nothing).
 - Christian Empire: the Pope can still plant a Holy Site after spreading the religion (it could not once it had spread).
 - After loading a save (also after a resync or a rejoin) some civ bonuses were missing until the team's next technology. They now work right after the load:
   - Moors: the Production bonus towards buildings in the Medieval and Renaissance Era.
@@ -24,6 +29,7 @@
   - Bolivia: the Mine bonus from expending a Great Artist or Great Writer.
 - Multiplayer: the turn after a resync or a reload no longer runs the other players' queued unit orders over and over. This made that turn very slow and could bring the game out of sync again.
 - Multiplayer: with lag, a promotion, upgrade or other command given right after a unit's move or attack could get lost on one player's computer only. It is now always carried out.
+- Wonders: once a World Wonder is completed, no city can add it to its queue for the rest of that turn (cities already building it can still finish it that turn).
 
 ## 8.5.3-B4.8
 

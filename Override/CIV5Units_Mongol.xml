@@ -141463,6 +141463,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_TRADE_ROUTE_AUTO_RESEND">
 			<Text>Auto-resend</Text>
 		</Row>
+		<Row Tag="TXT_KEY_TRADE_ROUTE_AUTO_RESEND_TT">
+			<Text>Each time this route ends, the trade route will automatically be sent again.</Text>
+		</Row>
 
 
 

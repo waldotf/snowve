@@ -2865,34 +2865,28 @@ void CvPlayerTrade::MoveUnits (void)
 #ifdef SKIRM_TRADE_ROUTE_AUTO_REPEAT
 				CvUnit* pRebornUnit = m_pPlayer->initUnit(eUnitType, iOriginX, iOriginY, UNITAI_TRADE_UNIT);
 				CvAssertMsg(pRebornUnit, "pRebornUnit is null. This is bad!!");
+				// Send it straight back on the same route, in game logic so every client does the same. makeTradeRoute
+				// checks the route is still possible (war, range, the city still there) and keeps the repeat; if it isn't,
+				// the unit waits at home for orders. The new route may take this slot or a later one; either way it isn't
+				// due yet, so this loop leaves it alone.
 				if (pRebornUnit && m_pPlayer->isAlive())
 				{
-					CvPlot* pDestPlot = GC.getMap().plot(kExpiredSnap.m_iDestX, kExpiredSnap.m_iDestY);
-					CvPlot* pOriginPlot = GC.getMap().plot(iOriginX, iOriginY);
-					CvCity* pOriginCity = pOriginPlot ? pOriginPlot->getPlotCity() : NULL;
-					CvCity* pDestCity = pDestPlot ? pDestPlot->getPlotCity() : NULL;
-					if (pOriginCity && pDestCity && pDestCity->getOwner() != NO_PLAYER)
+					bool bWantRepeat = false;
+					for (std::vector<TradeRouteAutoRepeatEntry>::const_iterator it = m_aTradeRouteAutoRepeat.begin(); it != m_aTradeRouteAutoRepeat.end(); ++it)
 					{
-						bool bWantRepeat = false;
-						for (std::vector<TradeRouteAutoRepeatEntry>::const_iterator it = m_aTradeRouteAutoRepeat.begin(); it != m_aTradeRouteAutoRepeat.end(); ++it)
+						if (!it->m_bEnabled)
+							continue;
+						if (it->m_iOriginX == kExpiredSnap.m_iOriginX && it->m_iOriginY == kExpiredSnap.m_iOriginY &&
+							it->m_iDestX == kExpiredSnap.m_iDestX && it->m_iDestY == kExpiredSnap.m_iDestY &&
+							it->m_eDomain == kExpiredSnap.m_eDomain && it->m_eConnectionType == kExpiredSnap.m_eConnectionType)
 						{
-							if (!it->m_bEnabled)
-								continue;
-							if (it->m_iOriginX == kExpiredSnap.m_iOriginX && it->m_iOriginY == kExpiredSnap.m_iOriginY &&
-								it->m_iDestX == kExpiredSnap.m_iDestX && it->m_iDestY == kExpiredSnap.m_iDestY &&
-								it->m_eDomain == kExpiredSnap.m_eDomain && it->m_eConnectionType == kExpiredSnap.m_eConnectionType)
-							{
-								bWantRepeat = true;
-								break;
-							}
+							bWantRepeat = true;
+							break;
 						}
-						if (bWantRepeat && CanCreateTradeRoute(pOriginCity, pDestCity, eDomain, kExpiredSnap.m_eConnectionType, false))
-						{
-							const int iDestPlotIndex = (int)pDestPlot->GetPlotIndex();
-							CvUnit::dispatchingNetMessage(true);
-							pRebornUnit->PushMission(CvTypes::getMISSION_ESTABLISH_TRADE_ROUTE(), iDestPlotIndex, (int)kExpiredSnap.m_eConnectionType, MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT, false, true);
-							CvUnit::dispatchingNetMessage(false);
-						}
+					}
+					if (bWantRepeat)
+					{
+						pRebornUnit->makeTradeRoute(kExpiredSnap.m_iDestX, kExpiredSnap.m_iDestY, kExpiredSnap.m_eConnectionType, true);
 					}
 				}
 #elif defined(CVASSERT_ENABLE)
