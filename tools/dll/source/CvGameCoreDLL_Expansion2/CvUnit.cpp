@@ -72,8 +72,21 @@ static bool PlotHasEnemyGreatGeneral(const CvPlot* pPlot, TeamTypes eAttackerTea
 namespace FSerialization
 {
 std::set<CvUnit*> unitsToCheck;
+
+// unitsToCheck is changed on the game core thread (unit constructor and destructor) and read from the
+// UI thread on every Lua unit call (CvUnit::IsLiveInstance via CvLuaUnit::GetInstance) and by the
+// EXE's sync checks. A std::set read while another thread inserts or erases can follow a freed node.
+// Initialised at static-init time, never deleted. From Snowve (snowve-dev d475fe0e).
+CRITICAL_SECTION g_UnitSyncLock;
+struct UnitSyncLockInit
+{
+	UnitSyncLockInit() { InitializeCriticalSection(&g_UnitSyncLock); }
+};
+static UnitSyncLockInit s_kUnitSyncLockInit;
+
 void SyncUnits()
 {
+	EnterCriticalSection(&g_UnitSyncLock);
 	if(GC.getGame().isNetworkMultiPlayer())
 	{
 		PlayerTypes authoritativePlayer = GC.getGame().getActivePlayer();
@@ -100,12 +113,14 @@ void SyncUnits()
 			}
 		}
 	}
+	LeaveCriticalSection(&g_UnitSyncLock);
 }
 
 //	--------------------------------------------------------------------------------
 // clears ALL deltas for ALL units
 void ClearUnitDeltas()
 {
+	EnterCriticalSection(&g_UnitSyncLock);
 	std::set<CvUnit*>::iterator i;
 	for(i = unitsToCheck.begin(); i != unitsToCheck.end(); ++i)
 	{
@@ -117,6 +132,7 @@ void ClearUnitDeltas()
 			archive.clearDelta();
 		}
 	}
+	LeaveCriticalSection(&g_UnitSyncLock);
 }
 }
 
@@ -404,8 +420,21 @@ CvUnit::CvUnit() :
 {
 	initPromotions();
 	OBJECT_ALLOCATED
+	EnterCriticalSection(&FSerialization::g_UnitSyncLock);
 	FSerialization::unitsToCheck.insert(this);
+	LeaveCriticalSection(&FSerialization::g_UnitSyncLock);
 	reset(0, NO_UNIT, NO_PLAYER, true);
+}
+
+//	--------------------------------------------------------------------------------
+bool CvUnit::IsLiveInstance(const CvUnit* pUnit)
+{
+	// unitsToCheck is filled by the constructor and emptied by the destructor, so it is exactly the set
+	// of live units.
+	EnterCriticalSection(&FSerialization::g_UnitSyncLock);
+	const bool bLive = FSerialization::unitsToCheck.count(const_cast<CvUnit*>(pUnit)) != 0;
+	LeaveCriticalSection(&FSerialization::g_UnitSyncLock);
+	return bLive;
 }
 
 
@@ -413,7 +442,9 @@ CvUnit::CvUnit() :
 CvUnit::~CvUnit()
 {
 	m_thisHandle.ignoreDestruction(true);
+	EnterCriticalSection(&FSerialization::g_UnitSyncLock);
 	FSerialization::unitsToCheck.erase(this);
+	LeaveCriticalSection(&FSerialization::g_UnitSyncLock);
 	if(!gDLL->GetDone() && GC.IsGraphicsInitialized())  // don't need to remove entity when the app is shutting down, or crash can occur
 	{
 #ifdef AUI_WARNING_FIXES
@@ -1310,6 +1341,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iScenarioData = 0;
 
 	m_unitMoveLocs.clear();
+	m_bQuickMoveTeleportPending = false;
 
 	uninitInfos();
 
@@ -4086,6 +4118,7 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 				{
 					if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the disembark is done at the proper location visually
 						PublishQueuedVisualizationMoves();
+					FlushQuickMoveTeleport();
 
 					disembark(pOldPlot);
 				}
@@ -4094,6 +4127,7 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 			{
 				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the embark is done at the proper location visually
 					PublishQueuedVisualizationMoves();
+				FlushQuickMoveTeleport();
 
 				embark(pOldPlot);
 				finishMoves();
@@ -4113,6 +4147,7 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 			{
 				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the disembark is done at the proper location visually
 					PublishQueuedVisualizationMoves();
+				FlushQuickMoveTeleport();
 
 				disembark(pOldPlot);
 			}
@@ -4123,6 +4158,7 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 			{
 				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the embark is done at the proper location visually
 					PublishQueuedVisualizationMoves();
+				FlushQuickMoveTeleport();
 
 				embark(pOldPlot);
 				finishMoves();
@@ -17242,6 +17278,12 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 			{
 				QueueMoveForVisualization(pNewPlot);
 			}
+			else if(CvPreGame::quickMovement() && IsQuickMoveTeleportDeferrable())
+			{
+				// During a move mission, defer the teleport: CvUnitMission::ContinueMission flushes it once the unit
+				// stops, so the engine and the Lua UI get one teleport per move, not one per tile (Snowve a4201d5d).
+				m_bQuickMoveTeleportPending = true;
+			}
 			else
 			{
 				SetPosition(pNewPlot);
@@ -21392,6 +21434,13 @@ void CvUnit::setInfoBarDirty(bool bNewValue)
 {
 	VALIDATE_OBJECT
 
+	// The unit panel only shows the local player's selection. Without this check every step, heal or damage
+	// of any player's unit rebuilt the panel on every PC, in MP about once per frame while anyone else moves
+	// units. UI only, nothing synced. From Snowve (snowve-dev 6aec50b0), but per team, not per player:
+	// UnitFlagManager's movement outlines of teammates' units refresh on the same event.
+	if(bNewValue && getTeam() != GC.getGame().getActiveTeam() && !IsSelected())
+		return;
+
 	DLLUI->setDirty(UnitInfo_DIRTY_BIT, bNewValue);
 }
 
@@ -23720,6 +23769,42 @@ void CvUnit::SetPosition(CvPlot* pkPlot)
 	gDLL->GameplayUnitTeleported(pDllUnit.get(), pDllPlot.get());
 
 	m_unitMoveLocs.clear();
+	m_bQuickMoveTeleportPending = false;
+}
+
+//	--------------------------------------------------------------------------------
+/// True while CvUnitMission::ContinueMission is walking this unit along a move path (Snowve a4201d5d)
+bool CvUnit::IsQuickMoveTeleportDeferrable()
+{
+	if((m_iFlags & UNITFLAG_EVALUATING_MISSION) == 0)
+		return false;
+
+	const MissionData* pkMissionData = GetHeadMissionData();
+	if(pkMissionData == NULL)
+		return false;
+
+	const MissionTypes eMission = pkMissionData->eMissionType;
+	return eMission == CvTypes::getMISSION_MOVE_TO() ||
+	       eMission == CvTypes::getMISSION_ROUTE_TO() ||
+	       eMission == CvTypes::getMISSION_MOVE_TO_UNIT() ||
+	       eMission == CvTypes::getMISSION_EMBARK() ||
+	       eMission == CvTypes::getMISSION_DISEMBARK();
+}
+
+//	--------------------------------------------------------------------------------
+/// Sends the teleport setXY deferred under Quick Movement, if any. Visual only.
+void CvUnit::FlushQuickMoveTeleport()
+{
+	VALIDATE_OBJECT
+	if(m_bQuickMoveTeleportPending)
+	{
+		m_bQuickMoveTeleportPending = false;
+		CvPlot* pkPlot = plot();
+		if(pkPlot && GC.IsGraphicsInitialized())
+		{
+			SetPosition(pkPlot);
+		}
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -24227,6 +24312,7 @@ bool CvUnit::UpdatePathCache(CvPlot* pDestPlot, int iFlags)
 bool CvUnit::UnitAttack(int iX, int iY, int iFlags, int iSteps)
 {
 	VALIDATE_OBJECT
+	FlushQuickMoveTeleport();	// show the unit where it attacks from (Quick Movement)
 	CvMap& kMap = GC.getMap();
 	CvPlot* pDestPlot = kMap.plot(iX, iY);
 

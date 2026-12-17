@@ -2418,7 +2418,9 @@ void CvCityCitizens::SetWorkingPlot(CvPlot* pPlot, bool bNewValue, bool bUseUnas
 			GC.GetEngineUserInterface()->setDirty(ColoredPlots_DIRTY_BIT, true);
 		}
 
-		GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
+		// Other teams' banners don't show worked tiles, so skip their refresh (Snowve 88d53a66).
+		if(GetCity()->getTeam() == GC.getGame().getActiveTeam())
+			GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
 
 #ifdef SKIRM_ESTATE
 		if(pPlot != NULL)

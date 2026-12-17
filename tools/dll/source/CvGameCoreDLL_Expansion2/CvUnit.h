@@ -85,6 +85,10 @@ public:
 	CvUnit();
 	~CvUnit();
 
+	// True while pUnit points at a constructed, not yet destroyed CvUnit. Only compares the pointer
+	// value, so it is safe to ask about a pointer to freed memory; see CvLuaUnit::GetInstance.
+	static bool IsLiveInstance(const CvUnit* pUnit);
+
 	enum
 	{
 	    MOVEFLAG_ATTACK						  = 0x001,
@@ -1354,6 +1358,9 @@ public:
 	void IncrementFirstTimeSelected();
 
 	void SetPosition(CvPlot* pkPlot);
+	// With Quick Movement, send one teleport per move instead of one per tile (from Snowve)
+	void FlushQuickMoveTeleport();
+	bool IsQuickMoveTeleportDeferrable();
 
 	const FAutoArchive& getSyncArchive() const;
 	FAutoArchive& getSyncArchive();
@@ -1793,6 +1800,7 @@ protected:
 	UnitHandle  m_thisHandle;
 
 	UnitMovementQueue m_unitMoveLocs;
+	bool m_bQuickMoveTeleportPending; // visual only, never read by game logic, not saved
 
 	bool m_bIgnoreDangerWakeup; // slewis - make this an autovariable when saved games are broken
 	int m_iEmbarkedAllWaterCount;

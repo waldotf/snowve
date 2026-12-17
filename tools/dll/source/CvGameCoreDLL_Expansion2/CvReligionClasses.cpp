@@ -4831,7 +4831,7 @@ void CvCityReligions::RecomputeFollowers(CvReligiousFollowChangeReason eReason, 
 	if(eMajority != eOldMajorityReligion || iFollowers != iOldFollowers)
 	{
 		CityConvertsReligion(eMajority, eOldMajorityReligion, eResponsibleParty);
-		GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
+		m_pCity->SetCityInfoDirtyForActiveTeam();
 		LogFollowersChange(eReason);
 	}
 }

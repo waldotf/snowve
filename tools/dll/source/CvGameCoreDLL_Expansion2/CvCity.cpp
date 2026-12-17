@@ -114,6 +114,10 @@ void SyncCities()
 // clears ALL deltas for ALL units
 void ClearCityDeltas()
 {
+#ifdef SKIRM_OPTIMIZATIONS
+	CheckInitLock();
+	EnterCriticalSection(&g_CitySyncLock);	// a city destroyed on capture or raze erases from the set
+#endif
 	std::set<CvCity*>::iterator i;
 	for(i = citiesToCheck.begin(); i != citiesToCheck.end(); ++i)
 	{
@@ -125,6 +129,9 @@ void ClearCityDeltas()
 			archive.clearDelta();
 		}
 	}
+#ifdef SKIRM_OPTIMIZATIONS
+	LeaveCriticalSection(&g_CitySyncLock);
+#endif
 }
 }
 
@@ -386,7 +393,15 @@ CvCity::CvCity() :
 CvCity::~CvCity()
 {
 	CvCityManager::OnCityDestroyed(this);
+#ifdef SKIRM_OPTIMIZATIONS
+	// The constructor's insert and SyncCities take the lock too; from Snowve (snowve-dev 761a9dac).
+	FSerialization::CheckInitLock();
+	EnterCriticalSection(&FSerialization::g_CitySyncLock);
+#endif
 	FSerialization::citiesToCheck.erase(this);
+#ifdef SKIRM_OPTIMIZATIONS
+	LeaveCriticalSection(&FSerialization::g_CitySyncLock);
+#endif
 
 	uninit();
 
@@ -10320,7 +10335,7 @@ void CvCity::setPopulation(int iNewValue, bool bReassignPop /* = true */)
 		//updateGenericBuildings();
 		updateStrengthValue();
 
-		DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
+		SetCityInfoDirtyForActiveTeam();
 #ifdef AUI_CITIZENS_MID_TURN_ASSIGN_RUNS_SELF_CONSISTENCY
 		GetPlayer()->doSelfConsistencyCheckAllCities();
 #endif
@@ -15191,7 +15206,25 @@ void CvCity::updateStrengthValue()
 		m_iStrengthValue += /*3*/ GC.getCITY_STRENGTH_HILL_CHANGE();
 	}
 
-	DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
+	SetCityInfoDirtyForActiveTeam();
+}
+
+//	--------------------------------------------------------------------------------
+// CityInfo_DIRTY_BIT makes every PC redraw every city banner, the top panel and the civ list. Only the active
+// team's cities need that; any other city only needs its own banner redrawn, and only if the active team can see
+// it. UI only, nothing synced. From Snowve (snowve-dev 88d53a66).
+void CvCity::SetCityInfoDirtyForActiveTeam()
+{
+	const TeamTypes eActiveTeam = GC.getGame().getActiveTeam();
+	if(getTeam() == eActiveTeam || eActiveTeam == NO_TEAM)
+	{
+		DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
+	}
+	else if(plot()->isRevealed(eActiveTeam))
+	{
+		auto_ptr<ICvCity1> pCity = GC.WrapCityPointer(this);
+		DLLUI->SetSpecificCityInfoDirty(pCity.get(), CITY_UPDATE_TYPE_BANNER);
+	}
 }
 
 //	--------------------------------------------------------------------------------

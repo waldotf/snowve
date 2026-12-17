@@ -541,6 +541,8 @@
 #define SKIRM_FIGHT_DICE
 /// Network games: a command (promotion, upgrade, wake, delete ...) for a unit that is still busy is no longer dropped; the unit finishes its mission step first — comment out to disable.
 #define SKIRM_MP_COMMAND_WHEN_BUSY
+/// DX9 crash guard: patches CivilizationV.exe in memory so NULL occlusion queries are skipped instead of crashing (CvSnowveExePatches.cpp, from Snowve) — comment out to disable.
+#define SKIRM_EXE_PATCHES
 //Misc 
 #define SKIRM_MISC
 // New xml variable for units that allows them to only be built in a player's capital

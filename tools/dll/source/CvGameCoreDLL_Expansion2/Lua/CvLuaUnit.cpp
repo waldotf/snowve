@@ -26,6 +26,22 @@ void CvLuaUnit::HandleMissingInstance(lua_State* L)
 	luaL_error(L, "Instance no longer exists.");
 }
 //------------------------------------------------------------------------------
+// A Lua unit is just a raw pointer, and every Lua->DLL call takes the game core lock separately, so the
+// game core can delete a unit between two calls a UI script makes on it (UnitList.lua rebuilding its list
+// while units upgrade or die). Refuse dead units here instead of running on freed memory: the script gets
+// "Instance no longer exists" (or NULL if it asked not to error). From Snowve (snowve-dev 357a3b4e).
+CvUnit* CvLuaUnit::GetInstance(lua_State* L, int idx, bool bErrorOnFail)
+{
+	CvUnit* pkUnit = CvLuaScopedInstance<CvLuaUnit, CvUnit>::GetInstance(L, idx, bErrorOnFail);
+	if(pkUnit != NULL && !CvUnit::IsLiveInstance(pkUnit))
+	{
+		if(bErrorOnFail)
+			HandleMissingInstance(L);	// raises a Lua error; does not return
+		return NULL;
+	}
+	return pkUnit;
+}
+//------------------------------------------------------------------------------
 void CvLuaUnit::PushMethods(lua_State* L, int t)
 {
 	Method(IsNone);

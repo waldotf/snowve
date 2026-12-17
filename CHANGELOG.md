@@ -6,6 +6,11 @@
 
 - Fight check: after every fight the attacker's game tells the other players the result, and their games compare it with their own. If a fight ended differently, a desync report names that fight (`My Games\Sid Meier's Civilization 5\Logs\SkirmDesync`, section `[fightcheck]`). It corrects nothing yet. The match stats include the number of fights checked and of differences.
 - Every fight and every pillage now uses its own random numbers, so fights of two players that arrive in a different order can no longer swap them. This concerns the damage of city attacks, interception, withdrawing, capturing units, pillage and capture Gold, buildings in captured cities and Tintagel's revival. The chances are the same; damage between land units was never random.
+- Fewer crashes in the middle of a turn: interface scripts no longer use a unit that was just killed or upgraded, and the game's sync check no longer reads its list of units or cities while one is created or removed.
+- Less lag while others play: another team's moves, heals and fights no longer make every player's game rebuild its unit panel.
+- Less lag while others play: another team's cities only redraw their own banner, not every banner, the top panel and the civ list, and another team's resources no longer redraw the top panel.
+- Quick Movement: a moving unit jumps to the end of its move at once instead of hopping from tile to tile.
+- DirectX 9: a crash of the game itself after its graphics were reset (e.g. Alt+Tab out of fullscreen) is avoided: the game skips the broken graphics query and goes on.
 
 ### Fixes
 

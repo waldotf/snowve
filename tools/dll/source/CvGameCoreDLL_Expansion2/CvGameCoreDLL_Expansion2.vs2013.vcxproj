@@ -243,6 +243,7 @@
     <ClCompile Include="CvSiteEvaluationClasses.cpp" />
     <ClCompile Include="CvSkirmDesyncReport.cpp" />
     <ClCompile Include="CvSkirmFightDice.cpp" />
+    <ClCompile Include="CvSnowveExePatches.cpp" />
     <ClCompile Include="CvSkirmMpDiagnostics.cpp" />
     <ClCompile Include="CvSkirmConcede.cpp" />
     <ClCompile Include="CvSkirmGameSnapshot.cpp" />

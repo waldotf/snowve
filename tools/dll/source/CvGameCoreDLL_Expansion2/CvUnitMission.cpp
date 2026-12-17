@@ -914,6 +914,7 @@ void CvUnitMission::ContinueMission(UnitHandle hUnit, int iSteps, int iETA)
 	}
 ContinueMissionExit: // goto destination to clean up the flag value
 	hUnit->m_iFlags =hUnit-> m_iFlags & ~CvUnit::UNITFLAG_EVALUATING_MISSION;
+	hUnit->FlushQuickMoveTeleport(); // one teleport per move under Quick Movement (see CvUnit::setXY)
 	GC.getGame().SetCombatWarned(false);
 }
 
