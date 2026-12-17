@@ -883,6 +883,7 @@ public:
 	void changeSpecialistFreeExperience(int iChange);
 
 	void updateStrengthValue();
+	void SetCityInfoDirtyForActiveTeam();
 	int getStrengthValue(bool bForRangeStrike = false) const;
 #ifdef SKIRM_MILITARY_MIGHT
 	int GetMightNoHP() const;
