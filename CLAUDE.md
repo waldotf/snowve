@@ -73,7 +73,12 @@ Between releases the version labels show the last release. That is expected; onl
 
 `tests/` holds checkers taken from megawac1/snowve: `verify_xml.py` (well-formed XML, rows in the wrong table or
 nested in another row, unknown columns, duplicate IDs, broken references, CRLF, file names used twice in `UI/` and
-`Mods/`) and `luacheck_blocks.py` (Lua `function`/`if`/`for` ... `end` pairing). Run `python tests/verify_xml.py`
-before committing XML. `sh tests/install-hooks.sh` installs a pre-commit hook that runs both on the staged files;
+`Mods/`), `luacheck_blocks.py` (Lua `function`/`if`/`for` ... `end` pairing) and `check_skipped_hooks.py`.
+Run `python tests/verify_xml.py` before committing XML. `sh tests/install-hooks.sh` installs a pre-commit hook that
+runs them on the staged files;
 GitLab CI runs them over the whole tree on pushes to the fork. Findings the repo already had are listed in
 `KNOWN_ISSUES` in `verify_xml.py` and only warn; when you fix one, remove its entry.
+
+The DLL answers GameEvents nothing listens to without releasing the game core lock (`s_aszUnlistenedLuaHooks` in
+`Lua/CvLuaSupport.cpp`). Before adding a `GameEvents.<Name>` listener, remove `<Name>` from that table, or the listener
+never runs; `check_skipped_hooks.py` fails until you do. A new GameEvent with no listener can go into the table.

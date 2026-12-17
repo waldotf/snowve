@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 Logic for the git pre-commit hook. Taken from megawac1/snowve (snowve-dev, tests/) and cut down
-to the checks that fit this repo: there is no DLL source here (it lives on the dll-source branch),
-so the C++ lint and the GameEvents listener check are left out.
+to the checks that fit this repo: the C++ lint is left out.
 
 This file is the tracked source of truth for the hook's behavior. It is invoked by the installed
 hook at .git/hooks/pre-commit (see tests/pre-commit-hook.sh and tests/install-hooks.sh).
@@ -13,6 +12,8 @@ touched to wire it up.
   commit is blocked only by problems in the XML it is about to record. (Its file-name check over
   UI/ and Mods/ runs on every call, whatever files were named.)
 - Staged Lua files: tests/luacheck_blocks.py (function/if/for/... matched against end).
+- Staged Lua files or DLL source (tools/dll/source): tests/check_skipped_hooks.py over the whole repo, so
+  no script listens to a GameEvent the DLL skips.
 
 To skip the checks for one commit: git commit --no-verify
 """
@@ -61,6 +62,14 @@ def main():
             print("\n".join(problems))
         if result.stderr:
             print(result.stderr, end="")
+        if result.returncode != 0:
+            print("(To bypass this check for one commit: git commit --no-verify)")
+            rc = rc or result.returncode
+
+    if lua_files or any(p.replace("\\", "/").startswith("tools/dll/source/") for p in staged):
+        print("pre-commit: checking skipped GameEvents with check_skipped_hooks.py...")
+        script = os.path.join(repo_root, "tests", "check_skipped_hooks.py")
+        result = subprocess.run([sys.executable, script], cwd=repo_root)
         if result.returncode != 0:
             print("(To bypass this check for one commit: git commit --no-verify)")
             rc = rc or result.returncode

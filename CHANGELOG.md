@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Multiplayer
+
+- The game no longer pauses its own logic in the middle of a fight, a move or a unit's death for script events that no script in the mod uses. Snowve made the same change against crashes in the middle of a turn and lag in team games.
+
 ### Fixes
 
 - Christian Empire: the Pope can still plant a Holy Site after spreading the religion (it could not once it had spread).
