@@ -39,6 +39,7 @@ checks:
         - "**/*.lua"
         - "**/*.xml"
         - tests/**/*
+        - tools/dll/source/CvGameCoreDLL_Expansion2/CvTraitClasses.*
         - docs/Civilizations.md
         - tools/gen_civ_docs.py
         - .gitlab-ci.yml
@@ -68,6 +69,8 @@ checks:
       run "verify_xml.py self-test"                  python3 tests/verify_xml.py --self-test
       run "Lua block structure (luacheck_blocks.py)" lua_blocks
       run "Game XML structure (verify_xml.py)"       python3 tests/verify_xml.py
+      run "check_trait_save.py self-test"            python3 tests/check_trait_save.py --self-test
+      run "Trait values survive a load"              python3 tests/check_trait_save.py
       run "Civ docs up to date (gen_civ_docs.py)"    python3 tools/gen_civ_docs.py --check
       echo ""
       echo "===== Summary"
