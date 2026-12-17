@@ -45641,6 +45641,7 @@
 		<Column name="Espionage" type="boolean"  default="0"/>
 		<Column name="AllowsFoodTradeRoutes" type="boolean"  default="0"/>
 		<Column name="AllowsProductionTradeRoutes" type="boolean"  default="0"/>
+		<Column name="ProductionTradeRoutesOwnCitiesOnly" type="boolean"  default="0"/>
 		<Column name="Defense" type="integer"  default="0"/>
 		<Column name="ExtraCityHitPoints" type="integer"  default="0"/>
 		<Column name="GlobalDefenseMod" type="integer"  default="0"/> <!--v8 Changes to flat defense increase (100 defense = 1 strength)-->
@@ -51842,6 +51843,7 @@
 			<PortraitIndex>3</PortraitIndex> 
 			<IconAtlas>UMAYYADS_ATLAS</IconAtlas> 
 			<AllowsProductionTradeRoutes>true</AllowsProductionTradeRoutes>
+			<ProductionTradeRoutesOwnCitiesOnly>true</ProductionTradeRoutesOwnCitiesOnly>
 			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType> 
 		</Row>
 		<Row>

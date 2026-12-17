@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Social policies
+
+- Exchange: Waystations allow Production trade routes only to your own cities (were also to teammates' cities). Workshops still allow them to teammates.
+
 ### Multiplayer
 
 - Fight check: after every fight the attacker's game tells the other players the result, and their games compare it with their own. If a fight ended differently, a desync report names that fight (`My Games\Sid Meier's Civilization 5\Logs\SkirmDesync`, section `[fightcheck]`). It corrects nothing yet. The match stats include the number of fights checked and of differences.

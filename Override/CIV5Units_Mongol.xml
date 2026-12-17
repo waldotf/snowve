@@ -143553,7 +143553,7 @@ The ship has weather'd every rack; the prize we sought is won."
       <Text>Waystation</Text>
     </Row>
     <Row Tag="TXT_KEY_BUILDING_EXCHANGE_HELP">
-      <Text>Allows for this city to send [ICON_PRODUCTION] Production Trade Routes.</Text>
+      <Text>Allows this city to send [ICON_PRODUCTION] Production Trade Routes to your own cities.</Text>
     </Row>
 
 

@@ -309,6 +309,9 @@ public:
 	bool IsResourceSpawn() const;
 	bool AllowsFoodTradeRoutes() const;
 	bool AllowsProductionTradeRoutes() const;
+#ifdef SKIRM_BUILDING_PRODUCTION_TRADE_ROUTES_OWN_CITIES_ONLY
+	bool IsProductionTradeRoutesOwnCitiesOnly() const;
+#endif
 	bool NullifyInfluenceModifier() const;
 
 	const char* GetArtDefineTag() const;
@@ -648,6 +651,9 @@ private:
 	bool m_bEspionage;
 	bool m_bAllowsFoodTradeRoutes;
 	bool m_bAllowsProductionTradeRoutes;
+#ifdef SKIRM_BUILDING_PRODUCTION_TRADE_ROUTES_OWN_CITIES_ONLY
+	bool m_bProductionTradeRoutesOwnCitiesOnly;
+#endif
 	bool m_bNullifyInfluenceModifier;
 
 	bool m_bArtInfoCulturalVariation;
