@@ -2,9 +2,22 @@
 
 ## Unreleased
 
+### Multiplayer
+
+- Fight check: after every fight the attacker's game tells the other players the result, and their games compare it with their own. If a fight ended differently, a desync report names that fight (`My Games\Sid Meier's Civilization 5\Logs\SkirmDesync`, section `[fightcheck]`). It corrects nothing yet. The match stats include the number of fights checked and of differences.
+- Every fight and every pillage now uses its own random numbers, so fights of two players that arrive in a different order can no longer swap them. This concerns the damage of city attacks, interception, withdrawing, capturing units, pillage and capture Gold, buildings in captured cities and Tintagel's revival. The chances are the same; damage between land units was never random.
+
 ### Fixes
 
 - Christian Empire: the Pope can still plant a Holy Site after spreading the religion (it could not once it had spread).
+- After loading a save (also after a resync or a rejoin) some civ bonuses were missing until the team's next technology. They now work right after the load:
+  - Moors: the Production bonus towards buildings in the Medieval and Renaissance Era.
+  - Ethiopia: the 20% Combat Strength for new units, and switching it on and off.
+  - Commonwealth and Bengal: the Horses and Ivory under new cities. Bengal: the vision of enemy Trebuchets.
+  - California: the Mining resources within 2 tiles of a new city.
+  - Bolivia: the Mine bonus from expending a Great Artist or Great Writer.
+- Multiplayer: the turn after a resync or a reload no longer runs the other players' queued unit orders over and over. This made that turn very slow and could bring the game out of sync again.
+- Multiplayer: with lag, a promotion, upgrade or other command given right after a unit's move or attack could get lost on one player's computer only. It is now always carried out.
 
 ## 8.5.3-B4.8
 

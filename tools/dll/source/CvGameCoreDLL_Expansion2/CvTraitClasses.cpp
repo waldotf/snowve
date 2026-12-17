@@ -3527,12 +3527,6 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_bDoubleSpecialistUnhappiness = true;
 		}
 #endif
-#ifdef SKIRM_TRAIT_EXPAND_MINING
-			if (trait->IsExpandMining())
-			{
-				m_bExpandMining = true;
-			}
-#endif
 #ifdef SKIRM_NEBRASKA
 			if (trait->IsNebraskaFarms())
 			{
@@ -3543,24 +3537,6 @@ void CvPlayerTraits::InitPlayerTraits()
 			if (trait->IsCityAdjacentFreshWater())
 			{
 				m_bCityAdjacentFreshWater = true;
-			}
-#endif
-#ifdef SKIRM_TRAIT_MOORS
-			if (trait->IsMoors())
-			{
-				m_bMoors = true;
-			}
-#endif
-#ifdef SKIRM_TRAIT_REVEAL_NON_TEAM_TREBUCHETS
-			if (trait->IsRevealNonTeamTrebuchets())
-			{
-				m_bRevealNonTeamTrebuchets = true;
-			}
-#endif
-#ifdef SKIRM_BOLIVIA_UA
-			if (trait->IsGreatPersonMineYield())
-			{
-				m_bGreatPersonMineYield = true;
 			}
 #endif
 #ifdef SKIRM_SOVIET_TRAIT
@@ -3996,36 +3972,10 @@ void CvPlayerTraits::InitPlayerTraits()
 				m_paiMaintenanceModifierUnitCombat[jJ] += trait->GetMaintenanceModifierUnitCombat(jJ);
 			}
 
-#ifdef AUI_WARNING_FIXES
-			for (uint iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#else
-			for(int iResourceLoop = 0; iResourceLoop < GC.getNumResourceInfos(); iResourceLoop++)
-#endif
-			{
-				FreeResourceXCities temp = trait->GetFreeResourceXCities((ResourceTypes)iResourceLoop);
-				if(temp.m_iResourceQuantity > 0)
-				{
-					m_aFreeResourceXCities[iResourceLoop] = temp;
-				}
-			}
-#ifdef SKIRM_TRAIT_TECH_RESOURCE_SPAWN
-			{
-				const std::vector<TraitTechResourceSpawn>& vTraitTechResourceSpawns = trait->GetTechResourceSpawns();
-				for(size_t iSpawn = 0; iSpawn < vTraitTechResourceSpawns.size(); iSpawn++)
-				{
-					m_vTechResourceSpawns.push_back(vTraitTechResourceSpawns[iSpawn]);
-				}
-			}
-#endif
-#ifdef SKIRM_TRAIT_LOWEST_TEAM_MILITARY_PROMOTION
-			if(trait->GetLowestTeamMilitaryPromotion() != NO_PROMOTION)
-			{
-				m_eLowestTeamMilitaryPromotion = trait->GetLowestTeamMilitaryPromotion();
-			}
-#endif
 		}
 	}
 
+	RefreshTraitDataNotInSave();
 #if defined(SKIRM_TRAIT_BUILDING_CLASS_HAPPINESS) || defined(SKIRM_TRAIT_BUILDING_CLASS_PRODUCTION_MODIFIERS) || defined(SKIRM_TRAIT_BUILDING_CLASS_FAITH_PURCHASE) || defined(SKIRM_GERMANY) || defined(SKIRM_TRAIT_BUILDING_CONSTRUCTION_ALLOWED)
 	RefreshDerivedBuildingClassTraitData();
 #endif
@@ -6819,6 +6769,85 @@ bool CvPlayerTraits::IsFreeMayaGreatPersonChoice() const
 	return ((int)m_aMayaBonusChoices.size() >= iNumGreatPeopleTypes);
 }
 
+// Rebuild the XML-derived trait data that Read/Write leave out, on initialization and after loading the player's traits.
+// Without the call in Read these stayed empty after every load until the team's next tech (CvTeam calls Reset and
+// InitPlayerTraits then). tests/check_trait_save.py fails on a member that is neither saved nor rebuilt.
+void CvPlayerTraits::RefreshTraitDataNotInSave()
+{
+#ifdef SKIRM_TRAIT_EXPAND_MINING
+	m_bExpandMining = false;
+#endif
+#ifdef SKIRM_TRAIT_MOORS
+	m_bMoors = false;
+#endif
+#ifdef SKIRM_TRAIT_REVEAL_NON_TEAM_TREBUCHETS
+	m_bRevealNonTeamTrebuchets = false;
+#endif
+#ifdef SKIRM_BOLIVIA_UA
+	m_bGreatPersonMineYield = false;
+#endif
+#ifdef SKIRM_TRAIT_LOWEST_TEAM_MILITARY_PROMOTION
+	m_eLowestTeamMilitaryPromotion = NO_PROMOTION;
+#endif
+#ifdef SKIRM_TRAIT_TECH_RESOURCE_SPAWN
+	m_vTechResourceSpawns.clear();
+#endif
+	m_aFreeResourceXCities.clear();
+	m_aFreeResourceXCities.resize(GC.getNumResourceInfos());
+
+	for (std::vector<TraitTypes>::const_iterator it = m_vPotentiallyActiveLeaderTraits.begin(); it != m_vPotentiallyActiveLeaderTraits.end(); ++it)
+	{
+		CvTraitEntry* pTrait = GC.getTraitInfo(*it);
+		if (pTrait == NULL || !HasTrait(*it))
+		{
+			continue;
+		}
+
+#ifdef SKIRM_TRAIT_EXPAND_MINING
+		if (pTrait->IsExpandMining())
+		{
+			m_bExpandMining = true;
+		}
+#endif
+#ifdef SKIRM_TRAIT_MOORS
+		if (pTrait->IsMoors())
+		{
+			m_bMoors = true;
+		}
+#endif
+#ifdef SKIRM_TRAIT_REVEAL_NON_TEAM_TREBUCHETS
+		if (pTrait->IsRevealNonTeamTrebuchets())
+		{
+			m_bRevealNonTeamTrebuchets = true;
+		}
+#endif
+#ifdef SKIRM_BOLIVIA_UA
+		if (pTrait->IsGreatPersonMineYield())
+		{
+			m_bGreatPersonMineYield = true;
+		}
+#endif
+#ifdef SKIRM_TRAIT_LOWEST_TEAM_MILITARY_PROMOTION
+		if (pTrait->GetLowestTeamMilitaryPromotion() != NO_PROMOTION)
+		{
+			m_eLowestTeamMilitaryPromotion = pTrait->GetLowestTeamMilitaryPromotion();
+		}
+#endif
+#ifdef SKIRM_TRAIT_TECH_RESOURCE_SPAWN
+		const std::vector<TraitTechResourceSpawn>& vTechResourceSpawns = pTrait->GetTechResourceSpawns();
+		m_vTechResourceSpawns.insert(m_vTechResourceSpawns.end(), vTechResourceSpawns.begin(), vTechResourceSpawns.end());
+#endif
+		for (int iResource = 0; iResource < GC.getNumResourceInfos(); iResource++)
+		{
+			const FreeResourceXCities kFreeResource = pTrait->GetFreeResourceXCities((ResourceTypes)iResource);
+			if (kFreeResource.m_iResourceQuantity > 0)
+			{
+				m_aFreeResourceXCities[iResource] = kFreeResource;
+			}
+		}
+	}
+}
+
 #ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
 // Rebuild this XML-derived array on initialization and after loading the player's traits.
 void CvPlayerTraits::RefreshCityYieldChangesPerForeignTradeRoute()
@@ -7756,6 +7785,7 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 	RefreshRandomUACivilizationInfo();
 #endif
 
+	RefreshTraitDataNotInSave();
 #if defined(SKIRM_TRAIT_BUILDING_CLASS_HAPPINESS) || defined(SKIRM_TRAIT_BUILDING_CLASS_PRODUCTION_MODIFIERS) || defined(SKIRM_TRAIT_BUILDING_CLASS_FAITH_PURCHASE) || defined(SKIRM_GERMANY) || defined(SKIRM_TRAIT_BUILDING_CONSTRUCTION_ALLOWED)
 	RefreshDerivedBuildingClassTraitData();
 #endif

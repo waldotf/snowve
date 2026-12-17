@@ -28926,6 +28926,13 @@ void CvPlayer::Read(FDataStream& kStream)
 		//m_bTurnActive = bHuman;
 		//m_bAutoMoves = !bHuman;
 		m_bEndTurn = false;
+		// The save is made at the end of the turn, with the humans' auto-moves still on. They have to go off together
+		// with m_bEndTurn: setEndTurn(false) at the start of the next turn returns early for a remote player with ready
+		// units once m_bEndTurn is false, so every machine kept auto-moves on for the other players, but not for its
+		// own. Their queued orders then ran on every slice of the turn after a resync or rejoin (slow turn) and at
+		// another time than on their own machine.
+		if (bHuman)
+			m_bAutoMoves = false;
 	}
 #endif
 

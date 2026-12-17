@@ -473,6 +473,7 @@ public:
 	int getMapRandNum(int iNum, const char* pszLog);
 
 	CvRandom& getJonRand();
+	CvRandom& SyncedDice();
 	int getJonRandNum(int iNum, const char* pszLog);
 #ifdef AUI_BINOM_RNG
 	int getJonRandNumBinom(int iNum, const char* pszLog);

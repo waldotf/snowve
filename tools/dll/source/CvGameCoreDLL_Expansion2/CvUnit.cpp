@@ -44,6 +44,7 @@
 #include "CvGameQueries.h"
 #include "CvBarbarians.h"
 #include "CvTraitClasses.h"
+#include "CvSkirmFightDice.h"
 
 #if !defined(FINAL_RELEASE)
 #include <sstream>
@@ -2671,7 +2672,28 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 
 	CvAssert(getOwner() != NO_PLAYER);
 
-	if(canDoCommand(eCommand, iData1, iData2))
+	bool bTestBusy = true;
+#ifdef SKIRM_MP_COMMAND_WHEN_BUSY
+	// The busy time after a mission is counted in the turn slices of this machine. With lag a command can arrive
+	// while the unit is still busy here but not on the other machines: dropping it (canDoCommand) lost e.g. a
+	// promotion on one machine only. Run the rest of the mission timer now, as if the command had come later.
+	if(GC.getGame().isNetworkMultiPlayer())
+	{
+		const PlayerTypes eOwner = getOwner();
+		const int iUnitID = GetID();
+		for(int iI = 0; iI < 20 && GetMissionTimer() > 0; iI++)
+		{
+			UpdateMission();
+			if(GET_PLAYER(eOwner).getUnit(iUnitID) != this || isDelayedDeath())
+			{
+				return;
+			}
+		}
+		bTestBusy = false;
+	}
+#endif
+
+	if(canDoCommand(eCommand, iData1, iData2, false, bTestBusy))
 	{
 		switch(eCommand)
 		{
@@ -8748,6 +8770,9 @@ bool CvUnit::canPillage(const CvPlot* pPlot) const
 bool CvUnit::pillage()
 {
 	VALIDATE_OBJECT
+#ifdef SKIRM_FIGHT_DICE
+	const CvSkirmFightDice kFightDice(CvSkirmFightDice::KIND_PILLAGE, *this, getX(), getY());
+#endif
 	CvString strBuffer;
 
 	ImprovementTypes eTempImprovement = NO_IMPROVEMENT;

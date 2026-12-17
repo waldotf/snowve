@@ -1833,6 +1833,7 @@ private:
 #if defined(SKIRM_TRAIT_BUILDING_CLASS_HAPPINESS) || defined(SKIRM_TRAIT_BUILDING_CLASS_PRODUCTION_MODIFIERS) || defined(SKIRM_TRAIT_BUILDING_CLASS_FAITH_PURCHASE) || defined(SKIRM_GERMANY) || defined(SKIRM_TRAIT_BUILDING_CONSTRUCTION_ALLOWED)
 	void RefreshDerivedBuildingClassTraitData();
 #endif
+	void RefreshTraitDataNotInSave();
 #ifdef SKIRM_TRAIT_CITY_YIELD_CHANGES_PER_FOREIGN_TRADE_ROUTE
 	void RefreshCityYieldChangesPerForeignTradeRoute();
 #endif

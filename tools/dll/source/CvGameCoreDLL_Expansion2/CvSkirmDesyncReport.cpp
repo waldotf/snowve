@@ -7,6 +7,7 @@
 #include "CvPlayer.h"
 #include "CvPreGame.h"
 #include "CvRandom.h"
+#include "CvSkirmFightDice.h"
 #include "CvStructs.h"
 #include "CvUnit.h"
 #include "CvCity.h"
@@ -54,7 +55,7 @@ namespace
 		unsigned int uiRange;
 		unsigned int uiValue;
 		unsigned long ulCall;
-		char cInstance;		// J = game (Jon) random, M = map random, S = other synced instance
+		char cInstance;		// J = game (Jon) random, F = dice of one fight, M = map random, S = other synced instance
 		char szReason[REASON_CHARS];
 	};
 
@@ -140,6 +141,51 @@ namespace
 	std::string s_strIdBeforeLoad;
 	bool s_bHadDataBeforeLoad = false;
 
+#ifdef SKIRM_FIGHT_RESULT_CHECK
+	// All times in turn slices (about 8 per second). Orders can wait for a unit that is still moving, so a code
+	// and the fight it belongs to may be some slices apart.
+	enum
+	{
+		FIGHT_CODE_WAIT = 40,		// a code without an equal fight here: compare after this time
+		FIGHT_LOCAL_WAIT = 160,		// a fight here without a code from the attacker: it did not happen there
+		MAX_PENDING_FIGHTS = 256,
+		MAX_FIGHT_DIFFS = 200,
+		MAX_FIGHT_REPORTS = 8,
+		CITY_HP_MASK = 0x3FF,
+		UNIT_HP_MASK = 0x7F,
+	};
+
+	struct PendingFight
+	{
+		int iPlayer;		// owner of the attacker
+		int iTurn;
+		int iSlice;
+		unsigned int uiCode;
+		int iUnitID;		// attacker here, -1 for a city or if only the code is known
+	};
+
+	struct FightDiff
+	{
+		int iTurn;
+		int iSlice;
+		int iPlayer;
+		const char* szKind;	// DIFFERENT, MISSING (only at the attacker's), EXTRA (only here)
+		int iUnitID;
+		unsigned int uiTheirCode;	// 0 = none
+		unsigned int uiOurCode;		// 0 = none
+	};
+
+	std::vector<int> s_aFightCodesToSend;
+	std::vector<PendingFight> s_aFightsHere;	// fights of other players, waiting for the attacker's code
+	std::vector<PendingFight> s_aFightCodes;	// codes of other players, waiting for the fight here
+	std::vector<FightDiff> s_aFightDiffs;
+	std::vector<int> s_aFightDiffTurns;
+	int s_iFightDiffCount = 0;
+	int s_iFightsChecked = 0;
+	int s_iFightReports = 0;
+	int s_iLastFightReportTurn = -1;
+#endif
+
 	std::string s_strPackage;
 	std::string s_strDllStamp;
 	std::wstring s_szReportDir;
@@ -182,6 +228,17 @@ namespace
 		s_uiLastDoTurnMs = 0;
 		s_uiPendingLoadMs = 0;
 		s_bReportAfterLoad = false;
+#ifdef SKIRM_FIGHT_RESULT_CHECK
+		s_aFightCodesToSend.clear();
+		s_aFightsHere.clear();
+		s_aFightCodes.clear();
+		s_aFightDiffs.clear();
+		s_aFightDiffTurns.clear();
+		s_iFightDiffCount = 0;
+		s_iFightsChecked = 0;
+		s_iFightReports = 0;
+		s_iLastFightReportTurn = -1;
+#endif
 	}
 
 	// A new game (not a reload of the one recorded) starts a new record.
@@ -287,6 +344,16 @@ namespace
 		fprintf(pFile, " %s=p%d unit=%d type=%d city=%d dealt=%d finalDmg=%d xp=%d", szLabel, kSide.iOwner, kSide.iUnitID, kSide.iUnitType, kSide.iCityID, kSide.iInflicted, kSide.iFinalDamage, kSide.iExperience);
 	}
 
+#ifdef SKIRM_FIGHT_RESULT_CHECK
+	void WriteFightCode(FILE* pFile, unsigned int uiCode)
+	{
+		if(uiCode == 0)
+			fprintf(pFile, " -/-");
+		else
+			fprintf(pFile, " %u/%u", (uiCode >> 12) & CITY_HP_MASK, (uiCode >> 5) & UNIT_HP_MASK);
+	}
+#endif
+
 	void WriteReport(const char* szReason)
 	{
 		if(s_iReportsWritten >= MAX_REPORTS_PER_GAME)
@@ -338,6 +405,18 @@ namespace
 			const EventEntry& kEntry = s_aEvents[i];
 			fprintf(pFile, "%d %d %s %d %d\n", kEntry.iTurn, kEntry.iSlice, kEntry.szKind, kEntry.iData0, kEntry.iData1);
 		}
+
+#ifdef SKIRM_FIGHT_RESULT_CHECK
+		fprintf(pFile, "\n[fightcheck] turn slice attackingPlayer kind attackerUnitHere | total damage of defender/attacker: at the attacker's, here  (%d fights equal, %d different; first difference = cause)\n", s_iFightsChecked, s_iFightDiffCount);
+		for(size_t i = 0; i < s_aFightDiffs.size(); ++i)
+		{
+			const FightDiff& kDiff = s_aFightDiffs[i];
+			fprintf(pFile, "%d %d %d %s %d |", kDiff.iTurn, kDiff.iSlice, kDiff.iPlayer, kDiff.szKind, kDiff.iUnitID);
+			WriteFightCode(pFile, kDiff.uiTheirCode);
+			WriteFightCode(pFile, kDiff.uiOurCode);
+			fprintf(pFile, "\n");
+		}
+#endif
 
 		fprintf(pFile, "\n[turns] turn checksum jonSeed jonCalls mapSeed secondsSincePreviousTurn  (state when the turn ended)\n");
 		for(size_t i = 0; i < s_aTurns.size(); ++i)
@@ -400,6 +479,191 @@ namespace
 		kSide.iFinalDamage = kInfo.getFinalDamage(eSide);
 		kSide.iExperience = kInfo.getExperience(eSide);
 	}
+
+#ifdef SKIRM_FIGHT_RESULT_CHECK
+	unsigned int HashFightValue(unsigned int uiHash, int iValue)
+	{
+		// FNV-1a over the four bytes, then folded
+		for(int i = 0; i < 4; ++i)
+		{
+			uiHash ^= ((unsigned int)iValue >> (8 * i)) & 0xFFu;
+			uiHash *= 16777619u;
+		}
+		return uiHash;
+	}
+
+	unsigned int FoldFightHash(unsigned int uiHash, unsigned int uiMask)
+	{
+		return (uiHash ^ (uiHash >> 9) ^ (uiHash >> 18) ^ (uiHash >> 27)) & uiMask;
+	}
+
+	unsigned int ClampHP(int iDamage, int iMax)
+	{
+		return (unsigned int)((iDamage < 0) ? 0 : ((iDamage > iMax) ? iMax : iDamage));
+	}
+
+	// Bits: 31-30 marker "10", 29-22 attacker, 21-12 total damage of the defender, 11-5 total damage of the
+	// attacker, 4-0 check value over defender, plot and kind.
+	unsigned int MakeFightCode(const CombatEntry& kEntry)
+	{
+		unsigned int uiAttacker = HashFightValue(2166136261u, kEntry.kAttacker.iUnitID);
+		uiAttacker = HashFightValue(uiAttacker, kEntry.kAttacker.iCityID);
+
+		unsigned int uiCheck = HashFightValue(2166136261u, kEntry.kDefender.iOwner);
+		uiCheck = HashFightValue(uiCheck, kEntry.kDefender.iUnitID);
+		uiCheck = HashFightValue(uiCheck, kEntry.kDefender.iCityID);
+		uiCheck = HashFightValue(uiCheck, kEntry.iX);
+		uiCheck = HashFightValue(uiCheck, kEntry.iY);
+		uiCheck = HashFightValue(uiCheck, (int)kEntry.cKind);
+
+		return 0x80000000u
+		       | (FoldFightHash(uiAttacker, 0xFFu) << 22)
+		       | (ClampHP(kEntry.kDefender.iFinalDamage, CITY_HP_MASK) << 12)
+		       | (ClampHP(kEntry.kAttacker.iFinalDamage, UNIT_HP_MASK) << 5)
+		       | FoldFightHash(uiCheck, 0x1Fu);
+	}
+
+	unsigned int FightAttacker(unsigned int uiCode)
+	{
+		return (uiCode >> 22) & 0xFFu;
+	}
+
+	bool IsRemoteHuman(int iPlayer)
+	{
+		if(iPlayer < 0 || iPlayer >= MAX_MAJOR_CIVS || iPlayer == (int)GC.getGame().getActivePlayer())
+			return false;
+		return GET_PLAYER((PlayerTypes)iPlayer).isHuman();
+	}
+
+	void AddPending(std::vector<PendingFight>& aFights, int iPlayer, unsigned int uiCode, int iUnitID)
+	{
+		if((int)aFights.size() >= MAX_PENDING_FIGHTS)
+			aFights.erase(aFights.begin());
+		PendingFight kFight;
+		kFight.iPlayer = iPlayer;
+		kFight.iTurn = GC.getGame().getGameTurn();
+		kFight.iSlice = GC.getGame().getTurnSlice();
+		kFight.uiCode = uiCode;
+		kFight.iUnitID = iUnitID;
+		aFights.push_back(kFight);
+	}
+
+	// Oldest entry of this player with this code; removes it.
+	bool TakeEqual(std::vector<PendingFight>& aFights, int iPlayer, unsigned int uiCode)
+	{
+		for(size_t i = 0; i < aFights.size(); ++i)
+		{
+			if(aFights[i].iPlayer == iPlayer && aFights[i].uiCode == uiCode)
+			{
+				aFights.erase(aFights.begin() + i);
+				return true;
+			}
+		}
+		return false;
+	}
+
+	void AddFightDiff(const char* szKind, const PendingFight& kFight, int iUnitID, unsigned int uiTheirCode, unsigned int uiOurCode)
+	{
+		++s_iFightDiffCount;
+		AddUniqueTurn(s_aFightDiffTurns, kFight.iTurn);
+		if((int)s_aFightDiffs.size() >= MAX_FIGHT_DIFFS)
+			return;		// the first differences are the interesting ones
+		FightDiff kDiff;
+		kDiff.iTurn = kFight.iTurn;
+		kDiff.iSlice = kFight.iSlice;
+		kDiff.iPlayer = kFight.iPlayer;
+		kDiff.szKind = szKind;
+		kDiff.iUnitID = iUnitID;
+		kDiff.uiTheirCode = uiTheirCode;
+		kDiff.uiOurCode = uiOurCode;
+		s_aFightDiffs.push_back(kDiff);
+	}
+
+	// Compares what has waited long enough. bAll: the game is about to be reloaded, do not wait for the codes' time.
+	// Returns true if a difference was found.
+	bool ComparePendingFights(bool bAll)
+	{
+		const int iSlice = GC.getGame().getTurnSlice();
+		const int iDiffsBefore = s_iFightDiffCount;
+
+		while(!s_aFightCodes.empty() && (bAll || iSlice - s_aFightCodes.front().iSlice >= FIGHT_CODE_WAIT))
+		{
+			const PendingFight kTheirs = s_aFightCodes.front();
+			s_aFightCodes.erase(s_aFightCodes.begin());
+
+			bool bFound = false;
+			for(size_t i = 0; i < s_aFightsHere.size() && !bFound; ++i)
+			{
+				const PendingFight kOurs = s_aFightsHere[i];
+				if(kOurs.iPlayer == kTheirs.iPlayer && FightAttacker(kOurs.uiCode) == FightAttacker(kTheirs.uiCode))
+				{
+					s_aFightsHere.erase(s_aFightsHere.begin() + i);
+					AddFightDiff("DIFFERENT", kOurs, kOurs.iUnitID, kTheirs.uiCode, kOurs.uiCode);
+					bFound = true;
+				}
+			}
+			if(!bFound)
+				AddFightDiff("MISSING", kTheirs, -1, kTheirs.uiCode, 0);
+		}
+
+		const int iLocalWait = bAll ? (int)FIGHT_CODE_WAIT : (int)FIGHT_LOCAL_WAIT;
+		while(!s_aFightsHere.empty() && iSlice - s_aFightsHere.front().iSlice >= iLocalWait)
+		{
+			const PendingFight kOurs = s_aFightsHere.front();
+			s_aFightsHere.erase(s_aFightsHere.begin());
+			// A player who left meanwhile sends no codes any more.
+			if(IsRemoteHuman(kOurs.iPlayer))
+				AddFightDiff("EXTRA", kOurs, kOurs.iUnitID, 0, kOurs.uiCode);
+		}
+		return s_iFightDiffCount != iDiffsBefore;
+	}
+
+	void NoteFightForCheck(const CombatEntry& kEntry)
+	{
+		// Nukes have no single defender. Fights of AI players, city states and barbarians have no attacker's machine.
+		const int iPlayer = kEntry.kAttacker.iOwner;
+		CvGame& kGame = GC.getGame();
+		if(!kGame.isNetworkMultiPlayer() || kEntry.cKind == 'N' || iPlayer < 0 || iPlayer >= MAX_MAJOR_CIVS)
+			return;
+
+		const unsigned int uiCode = MakeFightCode(kEntry);
+		if(iPlayer == (int)kGame.getActivePlayer())
+		{
+			// Sent on the next game update, not from the middle of a fight.
+			if((int)s_aFightCodesToSend.size() < MAX_PENDING_FIGHTS && GET_PLAYER((PlayerTypes)iPlayer).isHuman())
+				s_aFightCodesToSend.push_back((int)uiCode);
+		}
+		else if(IsRemoteHuman(iPlayer))
+		{
+			if(TakeEqual(s_aFightCodes, iPlayer, uiCode))
+				++s_iFightsChecked;
+			else
+				AddPending(s_aFightsHere, iPlayer, uiCode, kEntry.kAttacker.iUnitID);
+		}
+	}
+
+	void UpdateFightCheck()
+	{
+		if(!s_aFightCodesToSend.empty())
+		{
+			std::vector<int> aCodes;
+			aCodes.swap(s_aFightCodesToSend);
+			for(size_t i = 0; i < aCodes.size(); ++i)
+				gDLL->sendGiftUnit(NO_PLAYER, aCodes[i]);
+		}
+
+		if((!s_aFightCodes.empty() || !s_aFightsHere.empty()) && ComparePendingFights(false))
+		{
+			const int iTurn = GC.getGame().getGameTurn();
+			if(iTurn != s_iLastFightReportTurn && s_iFightReports < MAX_FIGHT_REPORTS)
+			{
+				s_iLastFightReportTurn = iTurn;
+				++s_iFightReports;
+				WriteReport("fight-result");
+			}
+		}
+	}
+#endif
 }
 
 namespace SkirmDesync
@@ -447,6 +711,10 @@ void NoteRandom(const CvRandom* pRandom, unsigned int uiRange, unsigned int uiVa
 	kEntry.uiValue = uiValue;
 	kEntry.ulCall = ulCallCount;
 	kEntry.cInstance = (pRandom == &kGame.getJonRand()) ? 'J' : ((pRandom == &kGame.getMapRand()) ? 'M' : 'S');
+#ifdef SKIRM_FIGHT_DICE
+	if(pRandom == CvSkirmFightDice::GetActive())
+		kEntry.cInstance = 'F';
+#endif
 	if(szReason != NULL)
 	{
 		// The reason can be a stack buffer (getJonRandNumVA): copy it. Spaces would break the columns.
@@ -510,7 +778,30 @@ void NoteCombat(const CvCombatInfo& kInfo)
 	s_iCombatNext = (s_iCombatNext + 1) % COMBAT_RING;
 	if(s_iCombatCount < COMBAT_RING)
 		++s_iCombatCount;
+#ifdef SKIRM_FIGHT_RESULT_CHECK
+	NoteFightForCheck(kEntry);
+#endif
 }
+
+#ifdef SKIRM_FIGHT_RESULT_CHECK
+//	--------------------------------------------------------------------------------
+bool IsFightCode(int iGiftUnitID)
+{
+	return ((unsigned int)iGiftUnitID >> 30) == 2u;
+}
+
+//	--------------------------------------------------------------------------------
+void OnFightCode(int iPlayer, int iCode)
+{
+	// The own code comes back too: only the other players compare.
+	if(!GC.getGame().isNetworkMultiPlayer() || !IsRemoteHuman(iPlayer))
+		return;
+	if(TakeEqual(s_aFightsHere, iPlayer, (unsigned int)iCode))
+		++s_iFightsChecked;
+	else
+		AddPending(s_aFightCodes, iPlayer, (unsigned int)iCode, -1);
+}
+#endif
 
 //	--------------------------------------------------------------------------------
 void OnDoTurn()
@@ -535,6 +826,9 @@ void OnDoTurn()
 //	--------------------------------------------------------------------------------
 void OnGameUpdate()
 {
+#ifdef SKIRM_FIGHT_RESULT_CHECK
+	UpdateFightCheck();
+#endif
 	if(s_uiPendingLoadMs == 0)
 		return;
 	const unsigned int uiSeconds = (timeGetTime() - s_uiPendingLoadMs + 500) / 1000;
@@ -566,6 +860,13 @@ void OnRngMismatch(int iRemotePlayer, unsigned long ulLocalCalls, unsigned long 
 //	--------------------------------------------------------------------------------
 void OnLoadBegin()
 {
+#ifdef SKIRM_FIGHT_RESULT_CHECK
+	// The differences before a resync are its likely cause: compare now, the reload report lists them.
+	ComparePendingFights(true);
+	s_aFightCodesToSend.clear();
+	s_aFightsHere.clear();
+	s_aFightCodes.clear();
+#endif
 	s_bLoading = true;
 	s_uiLoadStartMs = timeGetTime();
 	s_strIdBeforeLoad = s_strGameId;
@@ -641,7 +942,23 @@ void AppendSnapshotJson(std::string& strJson)
 		sprintf_s(szBuf, i == 0 ? "%d" : ",%d", s_aLoadSeconds[i]);
 		strOut += szBuf;
 	}
-	strOut += "]}";
+	strOut += "]";
+#ifdef SKIRM_FIGHT_RESULT_CHECK
+	strOut += ",\"fightsChecked\":";
+	sprintf_s(szBuf, "%d", s_iFightsChecked);
+	strOut += szBuf;
+	strOut += ",\"fightDifferences\":";
+	sprintf_s(szBuf, "%d", s_iFightDiffCount);
+	strOut += szBuf;
+	strOut += ",\"fightDifferenceTurns\":[";
+	for(size_t i = 0; i < s_aFightDiffTurns.size(); ++i)
+	{
+		sprintf_s(szBuf, i == 0 ? "%d" : ",%d", s_aFightDiffTurns[i]);
+		strOut += szBuf;
+	}
+	strOut += "]";
+#endif
+	strOut += "}";
 	strJson += strOut;
 }
 }
