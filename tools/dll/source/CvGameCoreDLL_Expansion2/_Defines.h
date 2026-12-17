@@ -535,6 +535,10 @@
 //#define SKIRM_MP_DIAGNOSTICS
 /// Desync reports: keeps the last synced random calls, combats and incoming orders and writes them to Logs\SkirmDesync\ on a desync or a reload of the running MP game; counts both for the stats upload (CvSkirmDesyncReport) — comment out to disable.
 #define SKIRM_DESYNC_REPORT
+/// Fight result check (needs SKIRM_DESYNC_REPORT): in network games the attacker's machine sends a short result code after every fight and the others compare it with their own result; a difference is written to a desync report and counted for the stats upload. Changes nothing in the game — comment out to disable.
+#define SKIRM_FIGHT_RESULT_CHECK
+/// Every fight and pillage rolls its own dice (CvSkirmFightDice) instead of the shared synced generator, so fights that arrive in a different order on two machines cannot swap their rolls — comment out to disable.
+#define SKIRM_FIGHT_DICE
 //Misc 
 #define SKIRM_MISC
 // New xml variable for units that allows them to only be built in a player's capital

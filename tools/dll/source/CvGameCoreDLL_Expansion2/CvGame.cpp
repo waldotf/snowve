@@ -41,6 +41,7 @@
 #include "CvSkirmMpDiagnostics.h"
 #endif
 #include "CvSkirmDesyncReport.h"
+#include "CvSkirmFightDice.h"
 
 #include "cvStopWatch.h"
 #include "CvUnitMission.h"
@@ -10813,11 +10814,23 @@ CvRandom& CvGame::getJonRand()
 
 
 //	--------------------------------------------------------------------------------
+/// The dice for the next synced roll: those of the running fight, otherwise the shared generator.
+CvRandom& CvGame::SyncedDice()
+{
+#ifdef SKIRM_FIGHT_DICE
+	CvRandom* pkFightDice = CvSkirmFightDice::GetActive();
+	if(pkFightDice != NULL)
+		return *pkFightDice;
+#endif
+	return m_jonRand;
+}
+
+//	--------------------------------------------------------------------------------
 /// Get a synchronous random number in the range of 0...iNum-1
 /// Allows for logging.
 int CvGame::getJonRandNum(int iNum, const char* pszLog)
 {
-	return m_jonRand.get(iNum, pszLog);
+	return SyncedDice().get(iNum, pszLog);
 }
 
 #ifdef AUI_BINOM_RNG
@@ -10826,7 +10839,7 @@ int CvGame::getJonRandNum(int iNum, const char* pszLog)
 /// Allows for logging.
 int CvGame::getJonRandNumBinom(int iNum, const char* pszLog)
 {
-	return m_jonRand.getBinom(iNum, pszLog);
+	return SyncedDice().getBinom(iNum, pszLog);
 }
 #endif
 
@@ -10847,10 +10860,10 @@ int CvGame::getJonRandNumVA(int iNum, const char* pszLog, ...)
 		vsprintf_s(szOutput, uiOutputSize, pszLog, vl);
 		va_end(vl);
 
-		return m_jonRand.get(iNum, szOutput);
+		return SyncedDice().get(iNum, szOutput);
 	}
 	else
-		return m_jonRand.get(iNum);
+		return SyncedDice().get(iNum);
 }
 
 //	--------------------------------------------------------------------------------

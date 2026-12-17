@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Multiplayer
+
+- Fight check: after every fight the attacker's game tells the other players the result, and their games compare it with their own. If a fight ended differently, a desync report names that fight (`My Games\Sid Meier's Civilization 5\Logs\SkirmDesync`, section `[fightcheck]`). It corrects nothing yet. The match stats include the number of fights checked and of differences.
+- Every fight and every pillage now uses its own random numbers, so fights of two players that arrive in a different order can no longer swap them. This concerns the damage of city attacks, interception, withdrawing, capturing units, pillage and capture Gold, buildings in captured cities and Tintagel's revival. The chances are the same; damage between land units was never random.
+
 ### Fixes
 
 - Christian Empire: the Pope can still plant a Holy Site after spreading the religion (it could not once it had spread).

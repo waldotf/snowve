@@ -242,6 +242,7 @@
     <ClCompile Include="CvReplayMessage.cpp" />
     <ClCompile Include="CvSiteEvaluationClasses.cpp" />
     <ClCompile Include="CvSkirmDesyncReport.cpp" />
+    <ClCompile Include="CvSkirmFightDice.cpp" />
     <ClCompile Include="CvSkirmMpDiagnostics.cpp" />
     <ClCompile Include="CvSkirmConcede.cpp" />
     <ClCompile Include="CvSkirmGameSnapshot.cpp" />
@@ -416,6 +417,7 @@
     <ClInclude Include="CvReplayMessage.h" />
     <ClInclude Include="CvSiteEvaluationClasses.h" />
     <ClInclude Include="CvSkirmDesyncReport.h" />
+    <ClInclude Include="CvSkirmFightDice.h" />
     <ClInclude Include="CvSkirmMpDiagnostics.h" />
     <ClInclude Include="CvSkirmConcede.h" />
     <ClInclude Include="CvSkirmGameSnapshot.h" />

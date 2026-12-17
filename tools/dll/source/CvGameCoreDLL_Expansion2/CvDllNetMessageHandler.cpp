@@ -1202,6 +1202,14 @@ void CvDllNetMessageHandler::ResponseChangeIdeology(PlayerTypes ePlayer)
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes eMinor, int iUnitID)
 {
+#if defined(SKIRM_DESYNC_REPORT) && defined(SKIRM_FIGHT_RESULT_CHECK)
+	// The result of a fight, sent by the attacker's machine: compared only, changes nothing in the game.
+	if(SkirmDesync::IsFightCode(iUnitID))
+	{
+		SkirmDesync::OnFightCode((int)ePlayer, iUnitID);
+		return;
+	}
+#endif
 	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "GiftUnit", iUnitID, eMinor, -1);
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)

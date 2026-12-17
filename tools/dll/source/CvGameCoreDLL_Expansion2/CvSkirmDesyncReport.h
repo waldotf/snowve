@@ -24,6 +24,14 @@ namespace SkirmDesync
 
 	void OnDoTurn();
 	void OnGameUpdate();
+
+#ifdef SKIRM_FIGHT_RESULT_CHECK
+	// SKIRM_FIGHT_RESULT_CHECK: after every fight of a human the attacker's machine sends a result code to all
+	// players (over the gift unit message, like the turn timer buttons); they compare it with their own result.
+	// The codes fill -2147483648..-1073741825, far away from unit IDs and the other special gift codes.
+	bool IsFightCode(int iGiftUnitID);
+	void OnFightCode(int iPlayer, int iCode);
+#endif
 	void OnRngMismatch(int iRemotePlayer, unsigned long ulLocalCalls, unsigned long ulRemoteCalls);
 	void OnLoadBegin();
 	void OnLoadEnd();

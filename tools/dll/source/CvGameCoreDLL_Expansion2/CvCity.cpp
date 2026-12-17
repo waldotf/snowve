@@ -42,6 +42,7 @@
 #include "CvInfosSerializationHelper.h"
 #include "cvStopWatch.h"
 #include "CvCityManager.h"
+#include "CvSkirmFightDice.h"
 
 // include after all other headers
 #include "LintFree.h"
@@ -20291,6 +20292,9 @@ bool CvCity::canRangeStrikeAt(int iX, int iY) const
 CityTaskResult CvCity::rangeStrike(int iX, int iY)
 {
 	VALIDATE_OBJECT
+#ifdef SKIRM_FIGHT_DICE
+	const CvSkirmFightDice kFightDice(CvSkirmFightDice::KIND_CITY_STRIKE, *this, iX, iY);
+#endif
 	CvUnit* pDefender;
 
 	CityTaskResult eResult = TASK_ABORTED;

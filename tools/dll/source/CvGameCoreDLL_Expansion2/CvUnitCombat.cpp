@@ -19,6 +19,7 @@
 #include "CvDllUnit.h"
 #include "CvDllCombatInfo.h"
 #include "CvSkirmDesyncReport.h"
+#include "CvSkirmFightDice.h"
 
 // include this after all other headers
 #include "LintFree.h"
@@ -259,7 +260,12 @@ void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender
 		pkCombatInfo->setDamageInflicted(BATTLE_UNIT_DEFENDER, iDefenderDamageInflicted);
 
 		// Fear Damage
+#ifdef SKIRM_FIGHT_DICE
+		// Nothing uses this value: do not spend a roll on it.
+		pkCombatInfo->setFearDamageInflicted(BATTLE_UNIT_ATTACKER, 0);
+#else
 		pkCombatInfo->setFearDamageInflicted(BATTLE_UNIT_ATTACKER, kAttacker.getCombatDamage(iAttackerStrength, iDefenderStrength, kAttacker.getDamage(), true, false, true));
+#endif
 		//	pkCombatInfo->setFearDamageInflicted( BATTLE_UNIT_DEFENDER, getCombatDamage(iDefenderStrength, iAttackerStrength, pDefender->getDamage(), true, false, true) );
 
 #ifndef NQM_PRUNING
@@ -3201,6 +3207,9 @@ void CvUnitCombat::ResolveCombat(const CvCombatInfo& kInfo, uint uiParentEventID
 //	----------------------------------------------------------------------------
 CvUnitCombat::ATTACK_RESULT CvUnitCombat::Attack(CvUnit& kAttacker, CvPlot& targetPlot, ATTACK_OPTION eOption)
 {
+#ifdef SKIRM_FIGHT_DICE
+	const CvSkirmFightDice kFightDice(CvSkirmFightDice::KIND_MELEE, kAttacker, targetPlot.getX(), targetPlot.getY());
+#endif
 	CvString strBuffer;
 
 	//VALIDATE_OBJECT
@@ -3454,6 +3463,9 @@ private:
 //	---------------------------------------------------------------------------
 CvUnitCombat::ATTACK_RESULT CvUnitCombat::AttackRanged(CvUnit& kAttacker, int iX, int iY, CvUnitCombat::ATTACK_OPTION eOption)
 {
+#ifdef SKIRM_FIGHT_DICE
+	const CvSkirmFightDice kFightDice(CvSkirmFightDice::KIND_RANGED, kAttacker, iX, iY);
+#endif
 	//VALIDATE_OBJECT
 	CvPlot* pPlot = GC.getMap().plot(iX, iY);
 	ATTACK_RESULT eResult = ATTACK_ABORTED;
@@ -3595,6 +3607,9 @@ CvUnitCombat::ATTACK_RESULT CvUnitCombat::AttackRanged(CvUnit& kAttacker, int iX
 //	----------------------------------------------------------------------------
 CvUnitCombat::ATTACK_RESULT CvUnitCombat::AttackAir(CvUnit& kAttacker, CvPlot& targetPlot, ATTACK_OPTION /* eOption */)
 {
+#ifdef SKIRM_FIGHT_DICE
+	const CvSkirmFightDice kFightDice(CvSkirmFightDice::KIND_AIR, kAttacker, targetPlot.getX(), targetPlot.getY());
+#endif
 	//VALIDATE_OBJECT
 	CvAssert(kAttacker.getCombatTimer() == 0);
 
@@ -3699,6 +3714,9 @@ CvUnitCombat::ATTACK_RESULT CvUnitCombat::AttackAir(CvUnit& kAttacker, CvPlot& t
 //	----------------------------------------------------------------------------
 CvUnitCombat::ATTACK_RESULT CvUnitCombat::AttackAirSweep(CvUnit& kAttacker, CvPlot& targetPlot, ATTACK_OPTION /* eOption */)
 {
+#ifdef SKIRM_FIGHT_DICE
+	const CvSkirmFightDice kFightDice(CvSkirmFightDice::KIND_AIR_SWEEP, kAttacker, targetPlot.getX(), targetPlot.getY());
+#endif
 	//VALIDATE_OBJECT
 	CvAssert(kAttacker.getCombatTimer() == 0);
 
@@ -3784,6 +3802,9 @@ CvUnitCombat::ATTACK_RESULT CvUnitCombat::AttackAirSweep(CvUnit& kAttacker, CvPl
 //	---------------------------------------------------------------------------
 CvUnitCombat::ATTACK_RESULT CvUnitCombat::AttackCity(CvUnit& kAttacker, CvPlot& plot, CvUnitCombat::ATTACK_OPTION eOption)
 {
+#ifdef SKIRM_FIGHT_DICE
+	const CvSkirmFightDice kFightDice(CvSkirmFightDice::KIND_CITY_ASSAULT, kAttacker, plot.getX(), plot.getY());
+#endif
 	//VALIDATE_OBJECT
 
 	ATTACK_RESULT eResult = ATTACK_ABORTED;
@@ -3907,6 +3928,9 @@ CvUnit* CvUnitCombat::GetFireSupportUnit(PlayerTypes eDefender, int iDefendX, in
 //	----------------------------------------------------------------------------
 CvUnitCombat::ATTACK_RESULT CvUnitCombat::AttackNuclear(CvUnit& kAttacker, int iX, int iY, ATTACK_OPTION /* eOption */)
 {
+#ifdef SKIRM_FIGHT_DICE
+	const CvSkirmFightDice kFightDice(CvSkirmFightDice::KIND_NUKE, kAttacker, iX, iY);
+#endif
 	ATTACK_RESULT eResult = ATTACK_ABORTED;
 
 	CvPlot* pPlot = GC.getMap().plot(iX, iY);

@@ -44,6 +44,7 @@
 #include "CvGameQueries.h"
 #include "CvBarbarians.h"
 #include "CvTraitClasses.h"
+#include "CvSkirmFightDice.h"
 
 #if !defined(FINAL_RELEASE)
 #include <sstream>
@@ -8748,6 +8749,9 @@ bool CvUnit::canPillage(const CvPlot* pPlot) const
 bool CvUnit::pillage()
 {
 	VALIDATE_OBJECT
+#ifdef SKIRM_FIGHT_DICE
+	const CvSkirmFightDice kFightDice(CvSkirmFightDice::KIND_PILLAGE, *this, getX(), getY());
+#endif
 	CvString strBuffer;
 
 	ImprovementTypes eTempImprovement = NO_IMPROVEMENT;
