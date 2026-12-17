@@ -873,6 +873,19 @@ and in multiplayer only on a launch from the staging room. No DLL code.
   says how far it got (host's line received, main menu, server browser opened, looking, found, joining).
 - `docs/probes/reload-flow.lua` runs the same steps by hand from FireTuner.
 
+## Late orders extend the turn timer (CvGame::ExtendTurnTimerForLateOrder)
+
+A human's unit order (mission, command, swap, auto mission) or city ranged attack with 1 second or less left on the
+turn timer adds 0.5 seconds, every time, with no limit per turn. Real seconds at any host timer speed. Production,
+purchases, policies, marks and other messages don't count. Skirm's version holds the turn open until 15 turn slices after
+the last unit order instead (`SKIRM_MP_TURN_TIMER_GRACE_SLICES_MP`); the stock 10 slices after a unit last moved
+(`s_unitMoveTurnSlice`) still apply here as well.
+
+Each client extends its own clock when the order arrives; the sender's when it sends it
+(`selectionListGameNetMessage`, `selectedCitiesGameNetMessage`), since its timer could run out before the order is back,
+and `m_iTurnTimerOrdersInFlight` keeps it from counting the order again on arrival. Clock only, never game state. With
+lag an order in the very last moment can still reach others after their timer has run out; their turn has then ended.
+
 ## No humans left: turns held (CvGame::UpdateNoHumansPause)
 
 In a network game, once no alive civ is played by a human (everyone left, so `CvPlayer::disconnected` handed their

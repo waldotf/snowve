@@ -582,6 +582,7 @@ public:
 	int GetTurnTimerSpeedPercent() const;
 	void CycleTurnTimerSpeed();
 	float UpdateTurnTimerSpeedAcceleration(float fTimerReading);
+	void ExtendTurnTimerForLateOrder(PlayerTypes ePlayer, bool bSending);
 	void TurnTimerSync(float fCurTurnTime, float fTurnStartTime);
 	void GetTurnTimerData(float& fCurTurnTime, float& fTurnStartTime);
 
@@ -633,6 +634,10 @@ public:
 	float	m_fTurnTimerSpeedAcceleration;
 	float	m_fLastTurnTimerReading;
 	int		m_iTurnTimerSpeedIndex;
+	// Time late orders added to this turn (ExtendTurnTimerForLateOrder), taken off the elapsed time, and how many
+	// of this machine's own orders were counted when sent and have yet to come back. Not saved.
+	float	m_fTurnTimerLateOrderExtension;
+	int		m_iTurnTimerOrdersInFlight;
 	bool m_bIsPaused;
 	// Players whose disconnect paused the turn timer (bit per major civ, CvDllNetMessageHandler::ResponseGiftUnit
 	// -200 - p); it resumes once all of them are back. Nonzero only while that pause stands: a manual pause or
