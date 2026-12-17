@@ -21398,6 +21398,13 @@ void CvUnit::setInfoBarDirty(bool bNewValue)
 {
 	VALIDATE_OBJECT
 
+	// The unit panel only shows the local player's selection. Without this check every step, heal or damage
+	// of any player's unit rebuilt the panel on every PC, in MP about once per frame while anyone else moves
+	// units. UI only, nothing synced. From Snowve (snowve-dev 6aec50b0), but per team, not per player:
+	// UnitFlagManager's movement outlines of teammates' units refresh on the same event.
+	if(bNewValue && getTeam() != GC.getGame().getActiveTeam() && !IsSelected())
+		return;
+
 	DLLUI->setDirty(UnitInfo_DIRTY_BIT, bNewValue);
 }
 

@@ -117,6 +117,21 @@ static CvCombatMemberEntry* AddCombatMember(CvCombatMemberEntry* pkArray, int* p
 }
 
 //	---------------------------------------------------------------------------
+// Combat used to set UnitInfo_DIRTY_BIT on every PC for every combat in the game, so each one rebuilt the unit
+// panel (Game.CanHandleAction for every action) on every PC. The panel only shows the local player's selection,
+// so only combats the active team takes part in need it (per team, not per player as in Snowve's 529e65f5:
+// UnitFlagManager's movement outlines of teammates' units refresh on the same event). UI only, nothing synced.
+static void SetUnitInfoDirtyForActiveTeam(PlayerTypes eAttacker, const CvUnit* pkDefender, const CvPlot& plot)
+{
+	const TeamTypes eActive = GC.getGame().getActiveTeam();
+	if(GET_PLAYER(eAttacker).getTeam() == eActive || (pkDefender != NULL && pkDefender->getTeam() == eActive) ||
+	   plot.getTeam() == eActive || (plot.isCity() && plot.getPlotCity() != NULL && plot.getPlotCity()->getTeam() == eActive))
+	{
+		GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	}
+}
+
+//	---------------------------------------------------------------------------
 void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender, CvPlot& plot, CvCombatInfo* pkCombatInfo)
 {
 	int iMaxHP = GC.getMAX_HIT_POINTS();
@@ -335,7 +350,7 @@ void CvUnitCombat::GenerateMeleeCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender
 		pkCombatInfo->setDefenderRetaliates(true);
 	}
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActiveTeam(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	---------------------------------------------------------------------------
@@ -848,7 +863,7 @@ void CvUnitCombat::GenerateRangedCombatInfo(CvUnit& kAttacker, CvUnit* pkDefende
 	pkCombatInfo->setDefenderRetaliates(false);
 #endif
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActiveTeam(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	---------------------------------------------------------------------------
@@ -991,7 +1006,7 @@ void CvUnitCombat::GenerateRangedCombatInfo(CvCity& kAttacker, CvUnit* pkDefende
 	pkCombatInfo->setDefenderRetaliates(false);
 #endif
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActiveTeam(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	---------------------------------------------------------------------------
@@ -1847,7 +1862,7 @@ void CvUnitCombat::GenerateAirCombatInfo(CvUnit& kAttacker, CvUnit* pkDefender, 
 	pkCombatInfo->setAttackIsBombingMission(true);
 	pkCombatInfo->setDefenderRetaliates(true);
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActiveTeam(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	ResolveAirUnitVsCombat
@@ -2302,7 +2317,7 @@ void CvUnitCombat::GenerateAirSweepCombatInfo(CvUnit& kAttacker, CvUnit* pkDefen
 	pkCombatInfo->setAttackerAdvances(false);
 	pkCombatInfo->setDefenderRetaliates(true);
 
-	GC.GetEngineUserInterface()->setDirty(UnitInfo_DIRTY_BIT, true);
+	SetUnitInfoDirtyForActiveTeam(kAttacker.getOwner(), pkDefender, plot);
 }
 
 //	---------------------------------------------------------------------------

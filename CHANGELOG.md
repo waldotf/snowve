@@ -5,6 +5,7 @@
 ### Multiplayer
 
 - Fewer crashes in the middle of a turn: interface scripts no longer use a unit that was just killed or upgraded, and the game's sync check no longer reads its list of units or cities while one is created or removed.
+- Less lag while others play: another team's moves, heals and fights no longer make every player's game rebuild its unit panel.
 
 ### Fixes
 
