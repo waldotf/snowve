@@ -886,6 +886,20 @@ Each client extends its own clock when the order arrives; the sender's when it s
 and `m_iTurnTimerOrdersInFlight` keeps it from counting the order again on arrival. Clock only, never game state. With
 lag an order in the very last moment can still reach others after their timer has run out; their turn has then ended.
 
+## No city captures in the last 15 seconds of a turn (CvUnit::UnitAttack)
+
+With a turn timer, a human's attack that would take a city isn't made when it was ordered with
+`LATE_CITY_CAPTURE_SECONDS` (15, `Override/GlobalDefines.xml`) or less on the timer, as the timer shows them: the unit
+keeps its moves and its owner gets a message. Attacks that leave the city standing go through. Melee damage has no roll
+here (`GenerateMeleeCombatInfo` passes `bIncludeRand` false), so every client knows which is which; if a roll ever
+comes back, this check must change with it.
+
+**The time is judged once, by the sender's clock, and travels with the order**: `GetLateCityCaptureMissionFlags` puts
+`SNOWVE_MISSION_FLAG_LATE_IN_TURN` in the mission's iFlags (`CvAStar.h`). Clocks differ between clients, so a rule that
+read the timer where the order is carried out would desync. `SNOWVE_MISSION_FLAG_LATE_ODD_TURN` says which turn it was
+late in: an order sent as the turn rolls over arrives in the next one, where it is early and may capture. An order from
+an earlier turn never attacks (`iPushTurn`), so a queued move can't capture at turn end either.
+
 ## No humans left: turns held (CvGame::UpdateNoHumansPause)
 
 In a network game, once no alive civ is played by a human (everyone left, so `CvPlayer::disconnected` handed their

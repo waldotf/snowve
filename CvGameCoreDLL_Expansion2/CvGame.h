@@ -583,6 +583,8 @@ public:
 	void CycleTurnTimerSpeed();
 	float UpdateTurnTimerSpeedAcceleration(float fTimerReading);
 	void ExtendTurnTimerForLateOrder(PlayerTypes ePlayer, bool bSending);
+	int GetLateCityCaptureMissionFlags();
+	bool IsLateCityCaptureMission(int iMissionFlags);
 	void TurnTimerSync(float fCurTurnTime, float fTurnStartTime);
 	void GetTurnTimerData(float& fCurTurnTime, float& fTurnStartTime);
 

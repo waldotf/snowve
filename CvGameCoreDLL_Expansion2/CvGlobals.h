@@ -5288,6 +5288,11 @@ public:
 	{
 		return m_iCONSCRIPT_POPULATION_PER_COST;
 	}
+	// Snowve: no city capture ordered with this many seconds or less left on the turn timer
+	inline int getLATE_CITY_CAPTURE_SECONDS()
+	{
+		return m_iLATE_CITY_CAPTURE_SECONDS;
+	}
 	inline int getMIN_TIMER_UNIT_DOUBLE_MOVES()
 	{
 		return m_iMIN_TIMER_UNIT_DOUBLE_MOVES;
@@ -9105,6 +9110,7 @@ protected:
 	int m_iSCIENCE_PENALTY_PER_EXTRA_CITY;
 	int m_iSCIENCE_PENALTY_FREE_CITIES;
 	int m_iTRADE_ROUTE_DURATION_QUICK;
+	int m_iLATE_CITY_CAPTURE_SECONDS;
 	int m_iROAD_CONNECTED_CITY_YIELD_MAX_CITIES;
 	int m_iUNIVERSITY_SCIENCE_PENALTY_PER_CITY;
 	int m_iUNIVERSITY_SCIENCE_MODIFIER_BASE;
