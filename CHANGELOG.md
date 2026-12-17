@@ -7,6 +7,7 @@
 - Fewer crashes in the middle of a turn: interface scripts no longer use a unit that was just killed or upgraded, and the game's sync check no longer reads its list of units or cities while one is created or removed.
 - Less lag while others play: another team's moves, heals and fights no longer make every player's game rebuild its unit panel.
 - Less lag while others play: another team's cities only redraw their own banner, not every banner, the top panel and the civ list, and another team's resources no longer redraw the top panel.
+- Quick Movement: a moving unit jumps to the end of its move at once instead of hopping from tile to tile.
 
 ### Fixes
 
