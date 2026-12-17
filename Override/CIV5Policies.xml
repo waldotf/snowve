@@ -22173,21 +22173,6 @@
 			<CultureChange>4</CultureChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
-			<CultureChange>2</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_HARBOR</BuildingClassType>
-			<CultureChange>2</CultureChange>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_NAVAL_TRADITION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_SEAPORT</BuildingClassType>
-			<CultureChange>2</CultureChange>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_DUMMY_SCOTLAND</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_WRITERS_GUILD</BuildingClassType>
 			<CultureChange>2</CultureChange>
