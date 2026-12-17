@@ -3769,7 +3769,7 @@ function CHO.TradePick( tUnits, origin, target, iKind, bSmart )
 end
 
 function CHO.SendTrade( route, bRepeat, tGuesses )
-	local iFlags = bRepeat and SkirmishTradeRoute and SkirmishTradeRoute.MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT or 0;
+	local iFlags = bRepeat and 16777216 or 0; -- MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT (1 << 24), as the trade route popup
 	SelectUnit( route.Unit );
 	Game.SelectionListGameNetMessage( GameMessageTypes.GAMEMESSAGE_PUSH_MISSION, MissionTypes.MISSION_ESTABLISH_TRADE_ROUTE,
 		route.Plot:GetPlotIndex(), route.Kind, iFlags, false, nil );

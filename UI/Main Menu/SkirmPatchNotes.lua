@@ -1,20 +1,22 @@
 g_PatchNotes = {
- ID = "8.5.3-B4.8", ModVersion = "Malros Mod 8.5.3-B4.8",
- Subtitle = "Six civilizations from Snowve, Tintagel Castle brings back its Knights, desync reports, unique texts that match their data",
+ ID = "8.5.3-B4.9", ModVersion = "Malros Mod 8.5.3-B4.9",
+ Subtitle = "Fight check against desyncs, less lag and fewer crashes in team games, civ bonuses kept after a reload, Waystations feed only your own cities",
  Sections = {
-  { Header = "Civilizations", Entries = {
-   "New from Snowve: [COLOR_YELLOW]Nabataea[ENDCOLOR] (Aretas IV, S tier), [COLOR_YELLOW]Han[ENDCOLOR] (Liu Bang, S tier), [COLOR_YELLOW]Golden State[ENDCOLOR] (Jerry Brown, S tier), [COLOR_YELLOW]PRC[ENDCOLOR] (Deng Xiaoping, B tier), [COLOR_YELLOW]Anglican England[ENDCOLOR] (Henry VIII, B tier). They play as in Snowve; the PRC has no Lighthouse bonuses. [COLOR_YELLOW]Camelot[ENDCOLOR] (King Arthur) is not drafted (listed as zzCamelot, free to pick).",
-   "[COLOR_YELLOW]Tokugawa Shogunate[ENDCOLOR]: the Shukuba gives land Trade Routes +50% range and +2 [ICON_GOLD] Gold, like the Caravansary. [COLOR_YELLOW]Bavaria[ENDCOLOR]: the Schloss also gets +1 [ICON_PRODUCTION] Production when Art of War is completed."
-  } },
-  { Header = "Wonders", Entries = {
-   "[COLOR_YELLOW]Tintagel Castle[ENDCOLOR]: a killed Knight of the Round Table has a 50% chance to return in the city with Tintagel Castle, with his promotions and XP and half his HP. It costs 400 [ICON_PRODUCTION] Production (was 600) and needs Chivalry (was Metallurgy)."
+  { Header = "Policies", Entries = {
+   "[COLOR_YELLOW]Exchange[ENDCOLOR]: Waystations allow [ICON_PRODUCTION] Production Trade Routes only to your own cities (were also to teammates' cities). Workshops still allow them to teammates."
   } },
   { Header = "Multiplayer", Entries = {
-   "[COLOR_YELLOW]Desync reports[ENDCOLOR]: when a game goes out of sync or is reloaded during play (resync, rejoin), a short report is saved in My Games\\Sid Meier's Civilization 5\\Logs\\SkirmDesync. After a game with bad resyncs, please post the reports of that game in the Discord.",
-   "A reload or rejoin no longer leads to desyncs once a player has founded a city with a free building (e.g. Colonialism's Monument). The match stats include the mod version and the host's desync count."
+   "[COLOR_YELLOW]Fight check[ENDCOLOR]: after every fight the attacker's game tells the other players the result and their games compare it. If a fight ended differently, the desync report names it (section [fightcheck]). It corrects nothing yet. Every fight and pillage now uses its own random numbers, so fights that arrive in a different order can no longer swap them.",
+   "Less lag while others play: another team's moves, fights and cities no longer make every player's game rebuild its unit panel, all city banners and the top panel. Quick Movement jumps a unit to the end of its move at once.",
+   "Fewer crashes in the middle of a turn: scripts no longer use a unit that was just killed or upgraded, the game no longer pauses its own logic for script events nothing uses (as in Snowve), and a DirectX 9 crash after Alt+Tab is avoided.",
+   "The turn after a resync or reload no longer runs the other players' unit orders over and over. With lag, a promotion, upgrade or other command right after a move or attack is no longer lost on one player's computer."
   } },
-  { Header = "Texts", Entries = {
-   "About 40 unique buildings and units have their own text that matches what they do (no gameplay change), e.g. Grand Canal, Walls of Babylon, Hetairoi, Colorado, East India Company. The Hunting Grounds tooltip shows its [ICON_PEACE] Faith."
+  { Header = "Interface", Entries = {
+   "Trade routes: [COLOR_YELLOW]Auto-resend[ENDCOLOR] works: the trade unit is sent on the same route again each time it ends. The Streamer Panel shows the religion most of your cities follow, or your pantheon."
+  } },
+  { Header = "Fixes", Entries = {
+   "After loading a save, a resync or a rejoin, some civ bonuses were missing until the next technology: Moors, Ethiopia, Commonwealth, Bengal, California, Bolivia. They now work right after the load.",
+   "[COLOR_YELLOW]The Christian Empire[ENDCOLOR]: the Pope can plant a Holy Site after spreading the religion. A World Wonder completed this turn can no longer be newly queued anywhere that turn."
   } }
  }
 };
@@ -66,7 +68,7 @@ g_MalrosChanges = {
    "[COLOR_YELLOW]Honor[ENDCOLOR]: Professional Army: newly trained and purchased land units earn 50% more Great General points from combat. Finisher +50% [ICON_PRODUCTION] Production towards Armories.",
    "[COLOR_YELLOW]Piety[ENDCOLOR]: opener +1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the [ICON_CAPITAL] Capital, no [ICON_PRODUCTION] Production. Mandate of Heaven +1 [ICON_FOOD] Food from Shrines, +2 [ICON_FOOD] Food from Temples. Religious Tolerance +1 [ICON_PRODUCTION] Production and [ICON_GOLD] Gold from Shrines, +1 [ICON_PRODUCTION] Production, +1 [ICON_PEACE] Faith and +2 [ICON_HAPPINESS_1] Happiness from Temples, no [ICON_PEACE] Faith from Settlers. Reformation +1 of all yields from the Grand Temple.",
    "[COLOR_YELLOW]Commerce[ENDCOLOR]: finisher +2 [ICON_GOLD] Gold and +2 [ICON_RESEARCH] Science from Markets, +5 each from Banks and Stock Exchanges, no Gold-to-Science conversion. Workers bought with [ICON_GOLD] Gold cost 70% less. Mercantilism does not speed up Great Merchants.",
-   "[COLOR_YELLOW]Exchange[ENDCOLOR]: finisher +25% [ICON_FOOD] Food, [ICON_CULTURE] Culture and [ICON_PRODUCTION] Production from Trade Routes.",
+   "[COLOR_YELLOW]Exchange[ENDCOLOR]: finisher +25% [ICON_FOOD] Food, [ICON_CULTURE] Culture and [ICON_PRODUCTION] Production from Trade Routes. Waystations allow [ICON_PRODUCTION] Production Trade Routes only to your own cities.",
    "[COLOR_YELLOW]Art of War[ENDCOLOR]: Epic Training +8 XP per Great Work in the city. War Heroes: units trained with a Gallery +2% [ICON_STRENGTH] Combat Strength per level. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military [ICON_PRODUCTION] Production in its city.",
    "[COLOR_YELLOW]Feudalism[ENDCOLOR]: Landed Knights +15% [ICON_PRODUCTION] Production towards Mounted and Armored units. Affinity: Mounted and Armored units earn 50% more XP. Tintagel Castle costs 400 [ICON_PRODUCTION] Production, needs Chivalry, and a killed Knight of the Round Table has a 50% chance to return in its city.",
    "[COLOR_YELLOW]Expansion[ENDCOLOR]: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects). Craft Guilds +1 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness in every city, and each city raises [ICON_CULTURE] policy costs 20% less. Fortified Cities: cities +20% [ICON_STRENGTH] Combat Strength. Fertile Rivers: land units +5% [ICON_STRENGTH] Combat Strength in friendly territory. Finisher: a Prefecture in every city (+1 [ICON_PRODUCTION] Production, [ICON_FOOD] Food, [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_HAPPINESS_1] Happiness), +2 of each yield from Governor's Mansions (was +3), [ICON_GREAT_ENGINEER] Great Engineers for [ICON_PEACE] Faith instead of Great Admirals.",
@@ -128,7 +130,9 @@ g_MalrosChanges = {
    "Movement Outlines (map options): unit flag outlines show what your units can still do this turn.",
    "Reload from Autosave and Save and Reload (map options panel, host): everyone back to the main menu, the host hosts the save.",
    "Team Graphs: Victory Progress opens on a tab with your team's replay graphs up to this turn. Team Totals draws one line per team.",
-   "Replay graphs: Combat and Units entries with a second pulldown; Combat also shows the Production of units killed and lost. Fighting Ability is a running score in points of unit Production cost: kills, damage and healing for you, losses and damage taken against you, plus conquered cities and Spoils of War techs."
+   "Replay graphs: Combat and Units entries with a second pulldown; Combat also shows the Production of units killed and lost. Fighting Ability is a running score in points of unit Production cost: kills, damage and healing for you, losses and damage taken against you, plus conquered cities and Spoils of War techs.",
+   "Streamer Panel: shows the religion most of your cities follow, or your pantheon.",
+   "Trade routes: with Auto-resend ticked, the trade unit is sent on the same route again each time it ends."
   } }
  }
 };

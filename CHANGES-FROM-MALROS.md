@@ -1,6 +1,6 @@
 # Changes from the original Malros Mod
 
-Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.8. `CHANGELOG.md` has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
+Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.5.3-B4.9. `CHANGELOG.md` has the details and the history. The main menu shows a short form of this list (Patch Notes, "Changes from Malros Mod").
 
 ## New civilizations
 
@@ -66,7 +66,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - **Honor**: Professional Army: newly trained and purchased land units earn 50% more Great General points from combat. Finisher +50% Production towards Armories.
 - **Piety**: opener +1 Culture and +1 Faith in the Capital, no Production. Mandate of Heaven +1 Food from Shrines, +2 Food from Temples. Religious Tolerance +1 Production and Gold from Shrines, +1 Production, +1 Faith and +2 Happiness from Temples, no Faith from Settlers. Reformation +1 of all yields from the Grand Temple.
 - **Commerce**: finisher +2 Gold and +2 Science from Markets, +5 Gold and +5 Science from Banks and Stock Exchanges, no Gold-to-Science conversion. Workers bought with Gold cost 70% less. Mercantilism does not speed up Great Merchants.
-- **Exchange**: finisher +25% Food, Culture and Production from Trade Routes.
+- **Exchange**: finisher +25% Food, Culture and Production from Trade Routes. Waystations allow Production Trade Routes only to your own cities.
 - **Art of War**: Epic Training +8 XP per Great Work in the city. War Heroes: units trained in a city with a Gallery get +2% Combat Strength per level. Finisher: a free Military Academy in your first 3 cities, no free policy. Nine Garrisons +15% military Production in its city.
 - **Feudalism**: Landed Knights +15% Production towards Mounted and Armored units. Affinity: Mounted and Armored units earn 50% more XP. Tintagel Castle costs 400 Production, needs Chivalry, and a killed Knight of the Round Table has a 50% chance to return in its city.
 - **Expansion**: the policies Fertile Rivers, Craft Guilds and Skilled Labor (named after their effects). Craft Guilds +1 Culture and +1 Happiness in every city, and each city raises policy costs 20% less. Fortified Cities: cities +20% Combat Strength. Fertile Rivers: land units +5% Combat Strength in friendly territory. Finisher: a Prefecture in every city (+1 Production, Food, Gold, Culture and Happiness), +2 of each yield from Governor's Mansions (was +3), Great Engineers for Faith instead of Great Admirals.
@@ -134,7 +134,7 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - Map options: High Contrast Civ Colors shows the first six civs in six high-contrast colors, only on your screen.
 - Multiplayer: when every human has left a network game, the next turn is held until a human comes back.
 - Multiplayer: a network game loaded from a save starts with the Turn Timer paused.
-- Multiplayer: when a game goes out of sync or is reloaded during play (resync, rejoin), a desync report is saved in `My Games\Sid Meier's Civilization 5\Logs\SkirmDesync`; the last 40 are kept.
+- Multiplayer: when a game goes out of sync or is reloaded during play (resync, rejoin), a desync report is saved in `My Games\Sid Meier's Civilization 5\Logs\SkirmDesync`; the last 40 are kept. The players' games also compare the result of every fight, and the report names a fight that ended differently.
 - Lobby patch check: the host compares a fingerprint of each player's mod files with its own and warns in chat about another build or other mods installed beside the Malros Mod.
 - Lobby: Ready waits until every slot has a connected player with a ping, then readies you up by itself; the lobby sees who is waiting.
 - Notifications: "Dismiss all" button and Shift+D dismiss every notification except the research and production prompts.
@@ -149,3 +149,5 @@ Where this mod differs from the original Malros Mod 8.5.3 (June 2026). State: 8.
 - Reload from Autosave and Save and Reload: the host takes everyone back to the main menu and hosts a lobby with the previous turn's autosave, or a save of the game as it is (map options panel). The save screen has both for any player, who leaves alone.
 - Team Graphs: Victory Progress opens on a tab with the replay graphs of you and your teammates up to this turn. A Team Totals checkbox (there and in the end game screen) draws one line per team, the sum of its players' values.
 - Replay graphs: Combat and Units entries, each with a second pulldown for the graph inside. Combat also shows the Production of the units you killed and lost. Fighting Ability is a running score in points of unit Production cost: kills, damage dealt and healing count for you, losses and damage taken against you; conquering a city scores its Population times an average unit (the first time your team takes it), a Spoils of War tech its Science cost.
+- Streamer Panel: shows the beliefs of the religion most of your cities follow, or your pantheon; another player's religion shows its founder's name.
+- Trade routes: with Auto-resend ticked when sending a trade unit, it is sent on the same route again each time the route ends.

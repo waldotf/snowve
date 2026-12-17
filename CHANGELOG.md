@@ -1,5 +1,40 @@
 # Changelog
 
+## 8.5.3-B4.9
+
+### Social policies
+
+- Exchange: Waystations allow Production trade routes only to your own cities (were also to teammates' cities). Workshops still allow them to teammates.
+
+### Multiplayer
+
+- Fight check: after every fight the attacker's game tells the other players the result, and their games compare it with their own. If a fight ended differently, a desync report names that fight (`My Games\Sid Meier's Civilization 5\Logs\SkirmDesync`, section `[fightcheck]`). It corrects nothing yet. The match stats include the number of fights checked and of differences.
+- Every fight and every pillage now uses its own random numbers, so fights of two players that arrive in a different order can no longer swap them. This concerns the damage of city attacks, interception, withdrawing, capturing units, pillage and capture Gold, buildings in captured cities and Tintagel's revival. The chances are the same; damage between land units was never random.
+- Fewer crashes in the middle of a turn: interface scripts no longer use a unit that was just killed or upgraded, and the game's sync check no longer reads its list of units or cities while one is created or removed.
+- Less lag while others play: another team's moves, heals and fights no longer make every player's game rebuild its unit panel.
+- Less lag while others play: another team's cities only redraw their own banner, not every banner, the top panel and the civ list, and another team's resources no longer redraw the top panel.
+- Quick Movement: a moving unit jumps to the end of its move at once instead of hopping from tile to tile.
+- DirectX 9: a crash of the game itself after its graphics were reset (e.g. Alt+Tab out of fullscreen) is avoided: the game skips the broken graphics query and goes on.
+- The game no longer pauses its own logic in the middle of a fight, a move or a unit's death for script events that no script in the mod uses. Snowve made the same change against crashes in the middle of a turn and lag in team games.
+
+### Interface
+
+- Streamer Panel: shows the beliefs of the religion most of your cities follow, or your pantheon (was always your own founded religion); another player's religion shows its founder's name.
+
+### Fixes
+
+- Trade routes: Auto-resend works: the trade unit is sent on the same route again each time it ends (the box did nothing).
+- Christian Empire: the Pope can still plant a Holy Site after spreading the religion (it could not once it had spread).
+- After loading a save (also after a resync or a rejoin) some civ bonuses were missing until the team's next technology. They now work right after the load:
+  - Moors: the Production bonus towards buildings in the Medieval and Renaissance Era.
+  - Ethiopia: the 20% Combat Strength for new units, and switching it on and off.
+  - Commonwealth and Bengal: the Horses and Ivory under new cities. Bengal: the vision of enemy Trebuchets.
+  - California: the Mining resources within 2 tiles of a new city.
+  - Bolivia: the Mine bonus from expending a Great Artist or Great Writer.
+- Multiplayer: the turn after a resync or a reload no longer runs the other players' queued unit orders over and over. This made that turn very slow and could bring the game out of sync again.
+- Multiplayer: with lag, a promotion, upgrade or other command given right after a unit's move or attack could get lost on one player's computer only. It is now always carried out.
+- Wonders: once a World Wonder is completed, no city can add it to its queue for the rest of that turn (cities already building it can still finish it that turn).
+
 ## 8.5.3-B4.8
 
 ### Civilizations
