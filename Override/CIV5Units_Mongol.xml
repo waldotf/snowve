@@ -71,6 +71,10 @@
 		<Text>None</Text>
 	</Row>
 	<!-- CvDllNetMessageHandler::ResponseGiftUnit -11: the host loaded the game from a save (UI/MiniMapPanel.lua) -->
+	<!-- CvUnit::UnitAttack: an attack that would take a city, ordered too late in the turn -->
+	<Row Tag="TXT_KEY_SNOWVE_LATE_CITY_CAPTURE">
+		<Text>Cities can't be captured in the last {1_Num} seconds of a turn.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD">
 		<Text>Turn timer paused after loading a save. Press pause to resume it.</Text>
 	</Row>
@@ -67671,7 +67675,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_END_TURN_TIMER_ENABLED_HELP"> 
 			<Text>
-				Turns will end automatically when timer finishes. A unit order or city attack in the last second adds half a second.[NEWLINE]0 = Game dynamically scales the turn time.
+				Turns will end automatically when timer finishes. A unit order or city attack in the last second adds half a second. Cities can't be captured in the last 15 seconds.[NEWLINE]0 = Game dynamically scales the turn time.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_LOCK_MODS"> 
