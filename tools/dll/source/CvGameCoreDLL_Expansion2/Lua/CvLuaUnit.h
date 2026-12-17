@@ -21,6 +21,9 @@ public:
 	//! Error handle for missing instances
 	static void HandleMissingInstance(lua_State* L);
 
+	//! The base GetInstance, but also rejects a unit that was deleted after Lua was handed it
+	static CvUnit* GetInstance(lua_State* L, int idx = 1, bool bErrorOnFail = true);
+
 	//! Gets the type name
 	static const char* GetTypeName();
 

@@ -113,6 +113,10 @@ void SyncCities()
 // clears ALL deltas for ALL units
 void ClearCityDeltas()
 {
+#ifdef SKIRM_OPTIMIZATIONS
+	CheckInitLock();
+	EnterCriticalSection(&g_CitySyncLock);	// a city destroyed on capture or raze erases from the set
+#endif
 	std::set<CvCity*>::iterator i;
 	for(i = citiesToCheck.begin(); i != citiesToCheck.end(); ++i)
 	{
@@ -124,6 +128,9 @@ void ClearCityDeltas()
 			archive.clearDelta();
 		}
 	}
+#ifdef SKIRM_OPTIMIZATIONS
+	LeaveCriticalSection(&g_CitySyncLock);
+#endif
 }
 }
 
@@ -385,7 +392,15 @@ CvCity::CvCity() :
 CvCity::~CvCity()
 {
 	CvCityManager::OnCityDestroyed(this);
+#ifdef SKIRM_OPTIMIZATIONS
+	// The constructor's insert and SyncCities take the lock too; from Snowve (snowve-dev 761a9dac).
+	FSerialization::CheckInitLock();
+	EnterCriticalSection(&FSerialization::g_CitySyncLock);
+#endif
 	FSerialization::citiesToCheck.erase(this);
+#ifdef SKIRM_OPTIMIZATIONS
+	LeaveCriticalSection(&FSerialization::g_CitySyncLock);
+#endif
 
 	uninit();
 
