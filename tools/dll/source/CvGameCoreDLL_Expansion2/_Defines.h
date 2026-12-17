@@ -543,6 +543,8 @@
 #define SKIRM_MP_COMMAND_WHEN_BUSY
 /// DX9 crash guard: patches CivilizationV.exe in memory so NULL occlusion queries are skipped instead of crashing (CvSnowveExePatches.cpp, from Snowve) — comment out to disable.
 #define SKIRM_EXE_PATCHES
+/// GameEvents nothing listens to are answered without releasing the game core lock (CvLuaSupport.cpp, s_aszUnlistenedLuaHooks; tests/check_skipped_hooks.py) — comment out to disable.
+#define SKIRM_SKIP_UNLISTENED_LUA_HOOKS
 //Misc 
 #define SKIRM_MISC
 // New xml variable for units that allows them to only be built in a player's capital

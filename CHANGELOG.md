@@ -11,6 +11,7 @@
 - Less lag while others play: another team's cities only redraw their own banner, not every banner, the top panel and the civ list, and another team's resources no longer redraw the top panel.
 - Quick Movement: a moving unit jumps to the end of its move at once instead of hopping from tile to tile.
 - DirectX 9: a crash of the game itself after its graphics were reset (e.g. Alt+Tab out of fullscreen) is avoided: the game skips the broken graphics query and goes on.
+- The game no longer pauses its own logic in the middle of a fight, a move or a unit's death for script events that no script in the mod uses. Snowve made the same change against crashes in the middle of a turn and lag in team games.
 
 ### Fixes
 

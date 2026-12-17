@@ -2296,7 +2296,7 @@ void CvHomelandAI::ExecuteExplorerMoves()
 			args->Push(pUnit->getOwner());
 			args->Push(pUnit->GetID());
 
-			bool bResult;
+			bool bResult = false;	// read below even when no script answers (SKIRM_SKIP_UNLISTENED_LUA_HOOKS skips the call)
 			LuaSupport::CallHook(pkScriptSystem, "UnitGetSpecialExploreTarget", args.get(), bResult);
 
 			if(bResult)
