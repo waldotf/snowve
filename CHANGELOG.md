@@ -11,6 +11,7 @@
   - Commonwealth and Bengal: the Horses and Ivory under new cities. Bengal: the vision of enemy Trebuchets.
   - California: the Mining resources within 2 tiles of a new city.
   - Bolivia: the Mine bonus from expending a Great Artist or Great Writer.
+- Multiplayer: the turn after a resync or a reload no longer runs the other players' queued unit orders over and over. This made that turn very slow and could bring the game out of sync again.
 
 ## 8.5.3-B4.8
 
