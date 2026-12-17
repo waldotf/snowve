@@ -1,20 +1,22 @@
 g_PatchNotes = {
  ID = "8.5.3-B4.8", ModVersion = "Malros Mod 8.5.3-B4.8",
- Subtitle = "Six civilizations from Snowve, Tintagel Castle brings back its Knights, desync reports, unique texts that match their data",
+ Subtitle = "Fight check against desyncs, less lag and fewer crashes in team games, civ bonuses kept after a reload, Waystations feed only your own cities",
  Sections = {
-  { Header = "Civilizations", Entries = {
-   "New from Snowve: [COLOR_YELLOW]Nabataea[ENDCOLOR] (Aretas IV, S tier), [COLOR_YELLOW]Han[ENDCOLOR] (Liu Bang, S tier), [COLOR_YELLOW]Golden State[ENDCOLOR] (Jerry Brown, S tier), [COLOR_YELLOW]PRC[ENDCOLOR] (Deng Xiaoping, B tier), [COLOR_YELLOW]Anglican England[ENDCOLOR] (Henry VIII, B tier). They play as in Snowve; the PRC has no Lighthouse bonuses. [COLOR_YELLOW]Camelot[ENDCOLOR] (King Arthur) is not drafted (listed as zzCamelot, free to pick).",
-   "[COLOR_YELLOW]Tokugawa Shogunate[ENDCOLOR]: the Shukuba gives land Trade Routes +50% range and +2 [ICON_GOLD] Gold, like the Caravansary. [COLOR_YELLOW]Bavaria[ENDCOLOR]: the Schloss also gets +1 [ICON_PRODUCTION] Production when Art of War is completed."
-  } },
-  { Header = "Wonders", Entries = {
-   "[COLOR_YELLOW]Tintagel Castle[ENDCOLOR]: a killed Knight of the Round Table has a 50% chance to return in the city with Tintagel Castle, with his promotions and XP and half his HP. It costs 400 [ICON_PRODUCTION] Production (was 600) and needs Chivalry (was Metallurgy)."
+  { Header = "Policies", Entries = {
+   "[COLOR_YELLOW]Exchange[ENDCOLOR]: Waystations allow [ICON_PRODUCTION] Production Trade Routes only to your own cities (were also to teammates' cities). Workshops still allow them to teammates."
   } },
   { Header = "Multiplayer", Entries = {
-   "[COLOR_YELLOW]Desync reports[ENDCOLOR]: when a game goes out of sync or is reloaded during play (resync, rejoin), a short report is saved in My Games\\Sid Meier's Civilization 5\\Logs\\SkirmDesync. After a game with bad resyncs, please post the reports of that game in the Discord.",
-   "A reload or rejoin no longer leads to desyncs once a player has founded a city with a free building (e.g. Colonialism's Monument). The match stats include the mod version and the host's desync count."
+   "[COLOR_YELLOW]Fight check[ENDCOLOR]: after every fight the attacker's game tells the other players the result and their games compare it. If a fight ended differently, the desync report names it (section [fightcheck]). It corrects nothing yet. Every fight and pillage now uses its own random numbers, so fights that arrive in a different order can no longer swap them.",
+   "Less lag while others play: another team's moves, fights and cities no longer make every player's game rebuild its unit panel, all city banners and the top panel. Quick Movement jumps a unit to the end of its move at once.",
+   "Fewer crashes in the middle of a turn: scripts no longer use a unit that was just killed or upgraded, the game no longer pauses its own logic for script events nothing uses (as in Snowve), and a DirectX 9 crash after Alt+Tab is avoided.",
+   "The turn after a resync or reload no longer runs the other players' unit orders over and over. With lag, a promotion, upgrade or other command right after a move or attack is no longer lost on one player's computer."
   } },
-  { Header = "Texts", Entries = {
-   "About 40 unique buildings and units have their own text that matches what they do (no gameplay change), e.g. Grand Canal, Walls of Babylon, Hetairoi, Colorado, East India Company. The Hunting Grounds tooltip shows its [ICON_PEACE] Faith."
+  { Header = "Interface", Entries = {
+   "Trade routes: [COLOR_YELLOW]Auto-resend[ENDCOLOR] works: the trade unit is sent on the same route again each time it ends. The Streamer Panel shows the religion most of your cities follow, or your pantheon."
+  } },
+  { Header = "Fixes", Entries = {
+   "After loading a save, a resync or a rejoin, some civ bonuses were missing until the next technology: Moors, Ethiopia, Commonwealth, Bengal, California, Bolivia. They now work right after the load.",
+   "[COLOR_YELLOW]The Christian Empire[ENDCOLOR]: the Pope can plant a Holy Site after spreading the religion. A World Wonder completed this turn can no longer be newly queued anywhere that turn."
   } }
  }
 };
