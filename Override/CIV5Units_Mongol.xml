@@ -144156,7 +144156,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Ecumenical Patriarchate</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness from Monuments and Shrines.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PEACE] Faith from Monuments and Shrines.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH_SHORT">
 			<Text>Walayah</Text>
