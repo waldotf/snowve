@@ -921,6 +921,7 @@ public:
 	BuildingTypes GetRandomGrantedUBType() const;
 	BuildingTypes GetEffectiveCivilizationBuilding(BuildingClassTypes eClass) const;
 	UnitTypes GetEffectiveCivilizationUnit(UnitClassTypes eClass) const;
+	bool HasCivilizationInfo() const;
 	// Per-player copy of the civ's unit/building table with this player's random UU/UB.
 	// NULL unless the player has the RandomUA trait. Several players of the same civ
 	// must never share their picks, so the global CvCivilizationInfo stays untouched.

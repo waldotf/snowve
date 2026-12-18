@@ -1645,6 +1645,12 @@ public:
 	bool IsCityAlreadyTargeted(CvCity* pCity, DomainTypes eDomain=NO_DOMAIN, int iPercentToTarget=100, int iIgnoreOperationID=-1) const;
 	bool IsPlotTargetedForCity(CvPlot *pPlot) const;
 	void GatherPerTurnReplayStats(int iGameTurn);
+#ifdef SKIRM_REPLAY_TURN_ENDED_TIME
+	// Time with the turn ended this turn, in ms (CvGame::UpdateTurnEndedTime); the "Time with Turn Ended" graph
+	// (REPLAYDATASET_TURNENDEDTIME) adds it to its running total
+	void ChangeTurnEndedMs(int iChange);
+	void ResetTurnEndedMs();
+#endif
 	unsigned int getNumReplayDataSets() const;
 	const char* getReplayDataSetName(unsigned int uiDataSet) const;
 	unsigned int getReplayDataSetIndex(const char* szDataSetName);
@@ -2546,6 +2552,10 @@ protected:
 
 	std::vector<CvString> m_ReplayDataSets;
 	std::vector< TurnData > m_ReplayDataSetValues;
+#ifdef SKIRM_REPLAY_TURN_ENDED_TIME
+	// Wall-clock time, measured on this machine, so not saved and not in sync: only the graph shows it
+	int m_iTurnEndedMs;
+#endif
 
 	void doResearch();
 	void doWarnings();

@@ -441,6 +441,15 @@
 #define TURN_TIMER_PAUSE_BUTTON
 /// The host can speed the turn timer up mid turn (1x .. 16x, back to 1x every turn), from megawac1/snowve b5e0191b
 #define TURN_TIMER_SPEED_BUTTON
+/// A human's unit order or city ranged attack with 1 second or less on the turn timer adds half a second to the clock
+/// (each client its own, no game state), from megawac1/snowve a8f8511a. Needs TURN_TIMER_SPEED_BUTTON and TURN_TIMER_PAUSE_BUTTON.
+#define SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+/// A civ's player disconnecting pauses the turn timer (gift unit -200 - p), their return unpauses it (-300 - p) if that
+/// pause still stands; from megawac1/snowve 5a178c73. Needs TURN_TIMER_PAUSE_BUTTON.
+#define SKIRM_TURN_TIMER_DISCONNECT_PAUSE
+/// Replay graph "Time with Turn Ended": seconds each human civ's turn sat ended while another human still played,
+/// a running total, network games only; measured per machine, not saved beyond the graph. From megawac1/snowve 6bdb508c.
+#define SKIRM_REPLAY_TURN_ENDED_TIME
 /// Prevent timer mid-turn fluctuations - update it once per turn
 #define GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 /// Player can move only one unit while MP turn is loading

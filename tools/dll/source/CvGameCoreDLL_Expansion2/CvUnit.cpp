@@ -4138,32 +4138,30 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 #else
 
 	// we need to get our dis/embarking on
-	if (pOldPlot && CanEverEmbark() && (targetPlot.isWater() != pOldPlot->isWater() || targetPlot.IsAllowsWalkWater() && pOldPlot->isWater() ||
-		targetPlot.isWater() && pOldPlot->IsAllowsWalkWater()))
+	// Snowve: decided by the target alone. Land and walk-water tiles (Polder, Ayer, Pontoon Bridge) are walked on,
+	// other water needs embarking. It used to go by the old tile, and treated an embarked unit leaving a walk-water
+	// tile as moving from land: a Worker embarked on a water tile while it built a Water Polder or Ayer there then
+	// stayed embarked on land.
+	if (pOldPlot && CanEverEmbark())
 	{
-		if(pOldPlot->isWater() && !pOldPlot->IsAllowsWalkWater())  // moving from water to the land
+		const bool bTargetNeedsEmbark = targetPlot.isWater() && !targetPlot.IsAllowsWalkWater();
+		if(isEmbarked() && !bTargetNeedsEmbark)  // moving to the land
 		{
-			if(isEmbarked())
-			{
-				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the disembark is done at the proper location visually
-					PublishQueuedVisualizationMoves();
-				FlushQuickMoveTeleport();
+			if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the disembark is done at the proper location visually
+				PublishQueuedVisualizationMoves();
+			FlushQuickMoveTeleport();
 
-				disembark(pOldPlot);
-			}
+			disembark(pOldPlot);
 		}
-		else
+		else if(!isEmbarked() && bTargetNeedsEmbark && canEmbarkOnto(*pOldPlot, targetPlot))  // moving to the water
 		{
-			if(!isEmbarked() && canEmbarkOnto(*pOldPlot, targetPlot))  // moving from land to the water
-			{
-				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the embark is done at the proper location visually
-					PublishQueuedVisualizationMoves();
-				FlushQuickMoveTeleport();
+			if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the embark is done at the proper location visually
+				PublishQueuedVisualizationMoves();
+			FlushQuickMoveTeleport();
 
-				embark(pOldPlot);
-				finishMoves();
-				bShouldDeductCost = false;
-			}
+			embark(pOldPlot);
+			finishMoves();
+			bShouldDeductCost = false;
 		}
 	}
 #endif
@@ -5668,6 +5666,10 @@ bool CvUnit::CanEverEmbark() const
 void CvUnit::embark(CvPlot* pPlot)
 {
 	VALIDATE_OBJECT
+	// Snowve: hovering units (Helicopter Gunships) fly over water and never embark
+	if(IsHoveringUnit())
+		return;
+
 	if (canChangeVisibility())
 		pPlot->changeAdjacentSight(getTeam(), visibilityRange(), false, getSeeInvisibleType(), getFacingDirection(true));
 
@@ -5706,6 +5708,11 @@ void CvUnit::disembark(CvPlot* pPlot)
 void CvUnit::setEmbarked(bool bValue)
 {
 	VALIDATE_OBJECT
+	// Snowve: hovering units never embark. convert() copies the old unit's flag, so an Anti-Tank Gun or Forest
+	// Elephant upgraded while embarked became an embarked Helicopter Gunship; a captured unit is set embarked too.
+	if(bValue && IsHoveringUnit())
+		bValue = false;
+
 	if(m_bEmbarked != bValue)
 	{
 		m_bEmbarked = bValue;
@@ -15476,6 +15483,15 @@ void CvUnit::ChangeHoveringUnitCount(int iValue)
 	if(iValue != 0)
 	{
 		m_iHoveringUnitCount += iValue;
+
+		// Snowve: a unit that starts hovering while embarked steps out of its boat (hovering units never embark)
+		if(IsHoveringUnit() && isEmbarked())
+		{
+			if(plot() != NULL)
+				disembark(plot());
+			else
+				m_bEmbarked = false;
+		}
 	}
 }
 
@@ -22964,6 +22980,10 @@ void CvUnit::read(FDataStream& kStream)
 	// automagically, no need to explicitly load them here
 	kStream >> m_syncArchive;
 
+	// Snowve: hovering units never embark; frees a Helicopter Gunship saved embarked before setEmbarked refused it
+	if(m_bEmbarked && IsHoveringUnit())
+		m_bEmbarked = false;
+
 	// anything not in m_syncArchive needs to be explicitly
 	// read
 
@@ -24440,6 +24460,24 @@ bool CvUnit::UnitAttack(int iX, int iY, int iFlags, int iSteps)
 						if(isRanged() && isEmbarked())
 						{
 							return false;
+						}
+
+						// Snowve: ordered in the last seconds of the turn timer, an attack that would take the city isn't
+						// made; any other is. Melee damage has no roll (GenerateMeleeCombatInfo), so this is the damage it
+						// would do. True, as if attacked, so the order ends here and the unit keeps its moves.
+						if(GC.getGame().IsLateCityCaptureMission(iFlags) && !isNoCapture())
+						{
+							const CvCity* pCity = pDestPlot->getPlotCity();
+							const int iDamage = getCombatDamage(GetMaxAttackStrength(plot(), pDestPlot, NULL), pCity->getStrengthValue(), getDamage(),
+								/*bIncludeRand*/ false, /*bAttackerIsCity*/ false, /*bDefenderIsCity*/ true);
+							if(pCity->getDamage() + iDamage >= pCity->GetMaxHitPoints())
+							{
+								if(getOwner() == GC.getGame().getActivePlayer())
+								{
+									DLLUI->AddMessage(0, getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SNOWVE_LATE_CITY_CAPTURE", GC.getLATE_CITY_CAPTURE_SECONDS()).GetCString());
+								}
+								return true;
+							}
 						}
 
 						CvUnitCombat::AttackCity(*this, *pDestPlot, (iFlags &  MISSION_MODIFIER_NO_DEFENSIVE_SUPPORT)?CvUnitCombat::ATTACK_OPTION_NO_DEFENSIVE_SUPPORT:CvUnitCombat::ATTACK_OPTION_NONE);

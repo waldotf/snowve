@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased
+
+### Multiplayer
+
+- Turn timer: cities can't be captured in the last 15 seconds of a turn. An attack that would take a city, ordered with 15 seconds or less on the timer, isn't made: the unit keeps its moves and its owner gets a message. Attacks that leave the city standing go through. (From Snowve.)
+- Turn timer: a unit order or city attack with 1 second or less left adds half a second to the clock, so the turn doesn't end on it. (From Snowve.)
+- Turn timer: when a player disconnects, the turn timer pauses until they are back in the game, unless it was paused or unpaused by hand meanwhile. (From Snowve.)
+
+### Interface
+
+- Replay graphs: new graph Time with Turn Ended: the seconds each player's turn sat ended while another player was still playing, as a running total (network games). (From Snowve.)
+
+### Civilizations
+
+- Golden State: Gold Rush gives Golden Age points equal to 5 times the Capital's new population (was the square of it: 50 instead of 100 when it grows to 10, 95 instead of 361 at 19), as in Snowve.
+
+### Fixes
+
+- Trade routes: a queued Caravan or Cargo Ship no longer vanishes from the queue in a turn when no new route is open (every destination taken, war, embargo or a blocked path). (From Snowve.)
+- Religion: the Holy City always follows the religion founded there (before, pressure from another religion or the pantheon could keep its old majority). (From Snowve.)
+- Helicopter Gunships can no longer end up embarked (after an upgrade at sea or a capture). (From Snowve.)
+- Workers no longer stay embarked on land after building a Water Polder, Ayer or Pontoon Bridge on water. (From Snowve.)
+- A guard against a crash when a script asks an empty player slot for its unique unit or building. (From Snowve.)
+
 ## 8.5.3-B4.9
 
 ### Social policies

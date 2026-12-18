@@ -104018,6 +104018,12 @@
 			<Name>CONSCRIPT_POPULATION_PER_COST</Name> 
 			<Value>60</Value> 
 		</Row>
+		<!-- An attack that would take a city isn't made when ordered with this many seconds or less left on the turn timer
+		     (CvGame::GetLateCityCaptureMissionFlags, from megawac1/snowve ed21843b). Nothing without a turn timer. -->
+		<Row>
+			<Name>LATE_CITY_CAPTURE_SECONDS</Name>
+			<Value>15</Value>
+		</Row>
 		<Row> 
 			<Name>MIN_TIMER_UNIT_DOUBLE_MOVES</Name> 
 			<Value>32</Value> 
@@ -214519,6 +214525,12 @@
 		<Row>
 			<Type>REPLAYDATASET_LOSTUNITSPRODUCTION</Type>
 			<Description>TXT_KEY_REPLAY_DATA_LOSTUNITSPRODUCTION</Description>
+		</Row>
+		<!-- Seconds a human civ's turn sat ended while another human still played, a running total; network games only.
+		     See CvGame::UpdateTurnEndedTime (from megawac1/snowve 6bdb508c) -->
+		<Row>
+			<Type>REPLAYDATASET_TURNENDEDTIME</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TURNENDEDTIME</Description>
 		</Row>
 		<!-- Grouped graphs: the Replay Viewer picks the dataset inside the group in a second pulldown -->
 		<Row>

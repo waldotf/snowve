@@ -5549,6 +5549,11 @@ public:
 	{
 		return m_iCONSCRIPT_POPULATION_PER_COST;
 	}
+	// Snowve: no city capture ordered with this many seconds or less left on the turn timer
+	inline int getLATE_CITY_CAPTURE_SECONDS()
+	{
+		return m_iLATE_CITY_CAPTURE_SECONDS;
+	}
 	inline int getMIN_TIMER_UNIT_DOUBLE_MOVES()
 	{
 		return m_iMIN_TIMER_UNIT_DOUBLE_MOVES;
@@ -9180,6 +9185,7 @@ protected:
 	int m_iPOLICY_ATTACK_BONUS_MOD;
 	int m_iCONSCRIPT_MIN_CITY_POPULATION;
 	int m_iCONSCRIPT_POPULATION_PER_COST;
+	int m_iLATE_CITY_CAPTURE_SECONDS;
 	int m_iMIN_TIMER_UNIT_DOUBLE_MOVES;
 	int m_iCOMBAT_DAMAGE;
 	int m_iNONCOMBAT_UNIT_RANGED_DAMAGE;

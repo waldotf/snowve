@@ -7136,6 +7136,23 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 
 		SetImprovedByGiftFromMajor(bGiftFromMajor); // Assumes that only one tile improvement can be on this plot at a time
 
+		// Snowve: a walk-water improvement (Water Polder, Ayer, Pontoon Bridge) finished on water is walked on, so
+		// the units embarked on it, the Worker that built it among them, step off their boats where they stand.
+		if(isWater() && IsAllowsWalkWater())
+		{
+			IDInfo* pUnitNode = headUnitNode();
+			while(pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = GetPlayerUnit(*pUnitNode);
+				pUnitNode = nextUnitNode(pUnitNode);
+
+				if(pLoopUnit && pLoopUnit->isEmbarked() && pLoopUnit->getDomainType() == DOMAIN_LAND)
+				{
+					pLoopUnit->disembark(this);
+				}
+			}
+		}
+
 #ifdef SKIRM_IMPROVEMENT_DESERT_GRAPHIC
 		if (ImprovementUsesDesertGraphic(eOldImprovement) != ImprovementUsesDesertGraphic(eNewValue))
 		{

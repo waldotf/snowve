@@ -4900,9 +4900,17 @@ void CvPlayerTraits::RefreshRandomUACivilizationInfo()
 	}
 }
 
+/// Has this player a civ table to read? An empty slot (NO_CIVILIZATION) has none, and
+/// CvPlayer::getCivilizationInfo() then dereferences NULL. Lua reaches empty slots through
+/// pairs(Players): Snowve 9.3.5 crashed every client at turn 0 that way (from Snowve 34444af1).
+bool CvPlayerTraits::HasCivilizationInfo() const
+{
+	return GetRandomUACivilizationInfo() != NULL || GC.getCivilizationInfo(m_pPlayer->getCivilizationType()) != NULL;
+}
+
 BuildingTypes CvPlayerTraits::GetEffectiveCivilizationBuilding(BuildingClassTypes eClass) const
 {
-	if(m_pPlayer == NULL || eClass == NO_BUILDINGCLASS)
+	if(m_pPlayer == NULL || eClass == NO_BUILDINGCLASS || !HasCivilizationInfo())
 	{
 		return NO_BUILDING;
 	}
@@ -4931,7 +4939,7 @@ BuildingTypes CvPlayerTraits::GetEffectiveCivilizationBuilding(BuildingClassType
 
 UnitTypes CvPlayerTraits::GetEffectiveCivilizationUnit(UnitClassTypes eClass) const
 {
-	if(m_pPlayer == NULL || eClass == NO_UNITCLASS)
+	if(m_pPlayer == NULL || eClass == NO_UNITCLASS || !HasCivilizationInfo())
 	{
 		return NO_UNIT;
 	}

@@ -620,6 +620,11 @@ public:
 	void CycleTurnTimerSpeed();
 	float UpdateTurnTimerSpeedAcceleration(float fTimerReading);
 #endif
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+	void ExtendTurnTimerForLateOrder(PlayerTypes ePlayer, bool bSending);
+#endif
+	int GetLateCityCaptureMissionFlags();
+	bool IsLateCityCaptureMission(int iMissionFlags);
 #ifdef TURN_TIMER_DISABLE_UNIT_MOVES_BUFFER
 	struct SkirmTurnTimerDeferredMove
 	{
@@ -678,6 +683,18 @@ public:
 #endif
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	bool m_bIsPaused;
+#ifdef SKIRM_REPLAY_TURN_ENDED_TIME
+	void UpdateTurnEndedTime();
+	// UpdateTurnEndedTime: timeGetTime() at its last call (0: none yet) and the turn it counts for. Not saved.
+	unsigned int m_uiTurnEndedLastTick;
+	int m_iTurnEndedTurn;
+#endif
+#ifdef SKIRM_TURN_TIMER_DISCONNECT_PAUSE
+	// Players whose disconnect paused the turn timer (bit per major civ, CvDllNetMessageHandler::ResponseGiftUnit
+	// -200 - p); it resumes once all of them are back. Nonzero only while that pause stands: a manual pause or
+	// unpause and resetTurnTimer clear it. Not saved.
+	int m_iDisconnectPauseMask;
+#endif
 #endif
 #ifdef TURN_TIMER_SPEED_BUTTON
 	// Extra elapsed time handed to the turn timer by the host-set timer speed, the reading
@@ -686,6 +703,12 @@ public:
 	float	m_fTurnTimerSpeedAcceleration;
 	float	m_fLastTurnTimerReading;
 	int		m_iTurnTimerSpeedIndex;
+#endif
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+	// Seconds late orders added to this turn's timer, and this machine's own late orders sent but not back yet.
+	// Clock only, not saved; resetTurnTimer clears the extension.
+	float	m_fTurnTimerLateOrderExtension;
+	int		m_iTurnTimerOrdersInFlight;
 #endif
 
 	bool AnyoneHasBuildingClass(BuildingClassTypes iBuildingClassType) const;
