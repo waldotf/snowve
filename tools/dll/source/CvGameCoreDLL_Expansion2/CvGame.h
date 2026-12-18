@@ -683,6 +683,12 @@ public:
 #endif
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	bool m_bIsPaused;
+#ifdef SKIRM_TURN_TIMER_DISCONNECT_PAUSE
+	// Players whose disconnect paused the turn timer (bit per major civ, CvDllNetMessageHandler::ResponseGiftUnit
+	// -200 - p); it resumes once all of them are back. Nonzero only while that pause stands: a manual pause or
+	// unpause and resetTurnTimer clear it. Not saved.
+	int m_iDisconnectPauseMask;
+#endif
 #endif
 #ifdef TURN_TIMER_SPEED_BUTTON
 	// Extra elapsed time handed to the turn timer by the host-set timer speed, the reading

@@ -145470,6 +145470,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_TURN_TIMER_PAUSED_ON_LOAD">
 			<Text>The Turn Timer is paused: this game was loaded from a save. Press the pause button to start it.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_TURN_TIMER_PAUSED_DISCONNECT">
+			<Text>{1_PlyrName} disconnected. Turn timer paused until they are back.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_TURN_TIMER_RESUMED_RECONNECT">
+			<Text>{1_PlyrName} is back. Turn timer running again.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_DISMISS_ALL">
 			<Text>Dismiss all</Text>
 		</Replace>

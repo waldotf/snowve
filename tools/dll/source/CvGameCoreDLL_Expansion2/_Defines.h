@@ -444,6 +444,9 @@
 /// A human's unit order or city ranged attack with 1 second or less on the turn timer adds half a second to the clock
 /// (each client its own, no game state), from megawac1/snowve a8f8511a. Needs TURN_TIMER_SPEED_BUTTON and TURN_TIMER_PAUSE_BUTTON.
 #define SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+/// A civ's player disconnecting pauses the turn timer (gift unit -200 - p), their return unpauses it (-300 - p) if that
+/// pause still stands; from megawac1/snowve 5a178c73. Needs TURN_TIMER_PAUSE_BUTTON.
+#define SKIRM_TURN_TIMER_DISCONNECT_PAUSE
 /// Prevent timer mid-turn fluctuations - update it once per turn
 #define GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 /// Player can move only one unit while MP turn is loading

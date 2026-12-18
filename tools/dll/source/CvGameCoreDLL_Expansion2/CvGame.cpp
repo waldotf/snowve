@@ -176,6 +176,9 @@ CvGame::CvGame() :
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	, m_bIsPaused(false)
 #endif
+#ifdef SKIRM_TURN_TIMER_DISCONNECT_PAUSE
+	, m_iDisconnectPauseMask(0)
+#endif
 #ifdef TURN_TIMER_SPEED_BUTTON
 	, m_fTurnTimerSpeedAcceleration(0.f)
 	, m_fLastTurnTimerReading(-1.f)
@@ -6056,6 +6059,9 @@ void CvGame::resetTurnTimer(bool resetGameTurnStart)
 #ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
 	m_fTurnTimerLateOrderExtension = 0.f;
 #endif
+#ifdef SKIRM_TURN_TIMER_DISCONNECT_PAUSE
+	m_iDisconnectPauseMask = 0;
+#endif
 #ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 	if(resetGameTurnStart)
 	{
@@ -11539,6 +11545,9 @@ void CvGame::Read(FDataStream& kStream)
 	//when loading from file, we need to reset m_lastTurnAICivsProcessed 
 	//so that updateMoves() can turn active players after loading an autosave in simultaneous turns multiplayer.
 	m_lastTurnAICivsProcessed = -1;
+#ifdef SKIRM_TURN_TIMER_DISCONNECT_PAUSE
+	m_iDisconnectPauseMask = 0;
+#endif
 #ifdef SKIRM_DESYNC_REPORT
 	SkirmDesync::OnLoadEnd();
 #endif

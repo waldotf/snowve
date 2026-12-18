@@ -1212,6 +1212,20 @@ void CvDllNetMessageHandler::ResponseChangeIdeology(PlayerTypes ePlayer)
 	}
 }
 //------------------------------------------------------------------------------
+#ifdef SKIRM_TURN_TIMER_DISCONNECT_PAUSE
+// The name a disconnect pause message gives player ePlayer: the Steam name it was played under (its slot has gone to
+// the AI, so getName() gives the leader), or getName() when that is empty or the game is anonymous.
+static const char* SkirmDisconnectName(PlayerTypes ePlayer)
+{
+	const CvString& szNickname = CvPreGame::nicknameDisplayed(ePlayer);
+	if(szNickname.GetLength() > 0 && !GC.getGame().isMPOption(MPOPTION_ANONYMOUS))
+	{
+		return szNickname.c_str();
+	}
+	return GET_PLAYER(ePlayer).getName();
+}
+#endif
+//------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes eMinor, int iUnitID)
 {
 #if defined(SKIRM_DESYNC_REPORT) && defined(SKIRM_FIGHT_RESULT_CHECK)
@@ -1264,6 +1278,10 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 				GC.getGame().m_bIsPaused = false;
 				DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_MISC_TURN_TIMER_UNPAUSE", GET_PLAYER(ePlayer).getName()).GetCString());
 			}
+#ifdef SKIRM_TURN_TIMER_DISCONNECT_PAUSE
+			// A pause or unpause by hand takes over from a pause for a disconnect: a reconnect no longer unpauses.
+			GC.getGame().m_iDisconnectPauseMask = 0;
+#endif
 			ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 			CvLuaArgsHandle args;
 			bool bResult;
@@ -1298,6 +1316,66 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		}
 	}
 	else
+#ifdef SKIRM_TURN_TIMER_DISCONNECT_PAUSE
+	// -200 - p / -300 - p -- major civ p's human disconnected / is back in the game (UI/MiniMap/MiniMapPanel.lua, sent by
+	// the lowest-ID player still connected). A disconnect pauses the turn timer unless it is already paused by hand; once
+	// every player whose disconnect paused it is back, it runs again. A pause or unpause by hand, a timer reset and a
+	// new turn drop the pause's claim (m_iDisconnectPauseMask), so a reconnect then changes nothing. A repeat of either
+	// message is ignored. Not in Pitboss. From megawac1/snowve 5a178c73.
+	if (iUnitID <= -200 && iUnitID > -200 - MAX_MAJOR_CIVS) {
+		CvGame& kGame = GC.getGame();
+		const int iPlayer = -200 - iUnitID;
+		const int iBit = 1 << iPlayer;
+		if(kGame.isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && !CvPreGame::isPitBoss() && !(kGame.m_iDisconnectPauseMask & iBit)
+			&& (!kGame.m_bIsPaused || kGame.m_iDisconnectPauseMask != 0))
+		{
+			if(!kGame.m_bIsPaused)
+			{
+				kGame.m_fCurrentTurnTimerPauseDelta += kGame.m_curTurnTimer.Stop();
+				kGame.m_timeSinceGameTurnStart.Stop();
+				kGame.m_bIsPaused = true;
+			}
+			kGame.m_iDisconnectPauseMask |= iBit;
+			DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SKIRM_TURN_TIMER_PAUSED_DISCONNECT", SkirmDisconnectName((PlayerTypes)iPlayer)).GetCString());
+			ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+			if (pkScriptSystem)
+			{
+				CvLuaArgsHandle args;
+				bool bResult;
+				args->Push(kGame.m_bIsPaused);
+				LuaSupport::CallHook(pkScriptSystem, "EndTurnTimerPause", args.get(), bResult);
+			}
+		}
+	}
+	else
+	if (iUnitID <= -300 && iUnitID > -300 - MAX_MAJOR_CIVS) {
+		CvGame& kGame = GC.getGame();
+		const int iPlayer = -300 - iUnitID;
+		const int iBit = 1 << iPlayer;
+		if(kGame.m_iDisconnectPauseMask & iBit)
+		{
+			kGame.m_iDisconnectPauseMask &= ~iBit;
+			if(kGame.m_iDisconnectPauseMask == 0 && kGame.m_bIsPaused)
+			{
+				// As the unpause of -7
+				kGame.resetTurnTimer(true);
+				kGame.m_timeSinceGameTurnStart.StartWithOffset(kGame.getTimeElapsed());
+				kGame.m_curTurnTimer.StartWithOffset(kGame.getTimeElapsed());
+				kGame.m_bIsPaused = false;
+				DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SKIRM_TURN_TIMER_RESUMED_RECONNECT", SkirmDisconnectName((PlayerTypes)iPlayer)).GetCString());
+				ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+				if (pkScriptSystem)
+				{
+					CvLuaArgsHandle args;
+					bool bResult;
+					args->Push(kGame.m_bIsPaused);
+					LuaSupport::CallHook(pkScriptSystem, "EndTurnTimerPause", args.get(), bResult);
+				}
+			}
+		}
+	}
+	else
+#endif
 #endif
 #ifdef ENHANCED_GRAPHS
 	// -8 -- increment num times opened demographics
