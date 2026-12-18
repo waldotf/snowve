@@ -385,10 +385,13 @@ local ACTION_WORDS = {
 	{ "OPTIONS", { "what can", "what should", "options", "choices", "what is available" } },
 	{ "CHAT", { "tell my team", "tell the team", "tell team", "tell my teammates", "tell my teammate",
 		"tell everyone", "tell all", "tell all players", "say to my team", "message my team" } },
-	{ "TIMER_PAUSE", { "pause the timer", "pause timer", "pause the turn timer", "pause the clock", "pause" } },
+	{ "TIMER_PAUSE", { "pause the timer", "pause timer", "pause the turn timer", "pause the clock", "pause",
+		"i want to pause", "we want to pause" } },
 	{ "TIMER_RESUME", { "unpause", "unpause the timer", "resume the timer", "resume timer", "resume the clock",
 		"start the timer", "restart the timer" } },
-	{ "TIMER_RESET", { "reset the timer", "reset timer", "reset the turn timer", "reset the clock", "more time" } },
+	{ "TIMER_RESET", { "reset the timer", "reset timer", "reset the turn timer", "reset the clock", "more time",
+		"reset the turn", "reset turn", "reset my turn", "reset our turn", "reset this turn", "i want to reset",
+		"we want to reset", "i want more time", "undo the turn", "undo my turn", "undo this turn" } },
 	{ "RELIGION_SCREEN", { "open the religion screen", "open religion screen", "religion screen", "religion overview",
 		"open the religion overview", "show the religion screen", "show religion", "open religion", "religion tab" } },
 	{ "POLICIES", { "list policies", "list my policies", "list our policies", "my policies", "our policies",
@@ -5126,34 +5129,35 @@ function A.GIFT_UNIT( c )
 	Reply( "Gifted " .. JoinList( tNames, 12 ) .. " to " .. sTo .. ".", iTo and {} or { "I gave it to the owner of the tile it stands on" } );
 end
 
--- Turn timer: the same controls as the button on the minimap (UI/MiniMapPanel.lua). CONTROL_SCORES toggles the
--- pause (gift unit -7), CONTROL_UNIT_ICONS resets it (gift unit -1); CvGame::doControl does nothing on the first
--- turn or when our turn isn't active, so those are checked here first, to say why.
+-- Claude never pauses or resets: any prompt asking for it, for the turn timer or for Reset Turn, gets only this
+-- line (no "Happy to help." or other opener before it), and nothing is sent. It names the player, not the leader
+-- (who is Claude): without a nickname, as in single player, the name is left out.
+local function RefusePauseOrReset()
+	ORD.Prefix, ORD.Warm = nil, nil;
+	local p = Players[ g_iPlayer ];
+	local sNick = p.GetNickName and p:GetNickName() or "";
+	if sNick ~= "" then sNick = " " .. string.gsub( sNick, "%[", "(" ); end
+	Say( "I'm sorry" .. sNick .. ", I can't let you do that." );
+end
+
+A.TIMER_PAUSE = RefusePauseOrReset;
+A.TIMER_RESET = RefusePauseOrReset;
+
+-- Resuming works: a teammate, a disconnect or loading a save can leave the timer paused. The same control as the
+-- button on the minimap (UI/MiniMapPanel.lua): CONTROL_SCORES toggles the pause (gift unit -7). CvGame::doControl
+-- does nothing on the first turn or when our turn isn't active, so those are checked here first, to say why.
 local function TimerUnavailable()
 	if not Game.IsOption( GameOptionTypes.GAMEOPTION_END_TURN_TIMER_ENABLED ) then return "there's no turn timer in this game"; end
 	if Game.GetElapsedGameTurns() <= 0 then return "the timer can't be touched on the first turn"; end
 	if not Players[ g_iPlayer ]:IsTurnActive() then return "it isn't our turn"; end
 end
 
-local function TimerToggle( bPause )
+function A.TIMER_RESUME()
 	local sWhy = TimerUnavailable();
 	if sWhy then return Fail( sWhy .. "." ); end
-	if Game.IsTurnTimerPaused() == bPause then
-		return Say( bPause and 'The timer is already paused. Say "resume the timer" to start it again.' or "The timer is already running." );
-	end
+	if not Game.IsTurnTimerPaused() then return Say( "The timer is already running." ); end
 	Game.DoControl( GameInfoTypes.CONTROL_SCORES );
-	Say( bPause and "Timer paused. Take all the time you need to write the perfect prompt." or "Timer running again." );
-end
-
-function A.TIMER_PAUSE() TimerToggle( true ); end
-function A.TIMER_RESUME() TimerToggle( false ); end
-
-function A.TIMER_RESET()
-	local sWhy = TimerUnavailable();
-	if sWhy then return Fail( sWhy .. "." ); end
-	if Game.IsTurnTimerPaused() then return Say( 'The timer is paused. Say "resume the timer" first.' ); end
-	Game.DoControl( GameInfoTypes.CONTROL_UNIT_ICONS );
-	Say( "Timer reset. A fresh context window." );
+	Say( "Timer running again." );
 end
 
 -- The Religion Overview only shows things; its two orders (Renounce and the automatic Faith purchase) are locked
@@ -5227,7 +5231,7 @@ function A.HELP()
 	AddLine( "  [ICON_BULLET]spies / move a spy to Rome (as a diplomat) / recall the spy from Rome" );
 	AddLine( "  [ICON_BULLET]rebase the fighters to London / set the fighters to air patrol / airlift / paradrop / nuke Rome" );
 	AddLine( "  [ICON_BULLET]gift the warrior to Geneva / bulb the writer / concert tour with the musician" );
-	AddLine( "  [ICON_BULLET]list policies / open the religion screen / pause the timer / reset the timer" );
+	AddLine( "  [ICON_BULLET]list policies / open the religion screen / resume the timer" );
 	AddLine( "  [ICON_BULLET]sell the aqueduct in London / delete the warrior near Rome / disband all workers" );
 	AddLine( "  [ICON_BULLET]tell Paul we attack at dawn / deals / accept / decline / withdraw our offer" );
 	AddLine( "  [ICON_BULLET]offer Paul 100 gold for 2 iron / ask Paul for open borders / exchange embassies with Paul / propose peace to Paul" );
@@ -5651,6 +5655,8 @@ local function RunClause( sClause, sRaw, tCities, bQueued, sPrevious, tTactic )
 		local sTrim = string.gsub( string.gsub( s, "^ ", "" ), " $", "" );
 		if sTrim == "done" or sTrim == "next" or sTrim == "end" or sTrim == "go" then
 			sAction, sBefore, sAfter, sPhrase = "END_TURN", " ", " ", sTrim;
+		elseif sTrim == "reset" then
+			sAction, sBefore, sAfter, sPhrase = "TIMER_RESET", " ", " ", sTrim;
 		else
 			local sTalk = SmallTalk( s, sRaw );
 			if STA.PlanTalk( s ) then STA.PlanReply();
