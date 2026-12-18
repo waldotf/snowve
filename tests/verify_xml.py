@@ -441,6 +441,32 @@ def check_language_rows(files, ctx):
     return issues
 
 
+def check_language_tables_in_gameplay_files(files, ctx):
+    """A file that fills gameplay tables must not also fill Language_* tables.
+    The game loads such a file into the gameplay database, where the
+    Language_* tables do not exist ("no such table: Language_en_US"), and
+    refuses the whole file -- for CIV5Units.xml that leaves an empty
+    database and the game crashes when a game is set up. Texts go into the
+    localization files (CIV5Units_Mongol.xml). Happened in skirm's Isengard merge."""
+    issues = []
+    for path in files:
+        if ("%sOverride%s" % (os.sep, os.sep)) not in os.path.abspath(path):
+            continue
+        root = ctx.roots.get(path)
+        if root is None or local_tag(root) != "GameData":
+            continue
+        tables = [local_tag(child) for child in root if isinstance(child.tag, str)]
+        language = sorted(set(t for t in tables if t.startswith("Language_")))
+        gameplay = sorted(set(t for t in tables if not t.startswith("Language_") and t != "Table"))
+        if language and gameplay:
+            issues.append(Issue(
+                "FAIL", path, None,
+                "fills %s and gameplay tables (%s, ...) in one file: the game refuses the whole file; "
+                "move the texts to a localization file" % (", ".join(language), gameplay[0]),
+            ))
+    return issues
+
+
 def check_references_exist(files, ctx):
     """Columns declared reference="Table(Col)" should point at a value that
     exists SOMEWHERE in the repo's own registry for that table, OR be a
@@ -984,11 +1010,172 @@ def check_table_in_one_file(files, ctx):
     return issues
 
 
+def collect_override_rows(ctx):
+    """table name -> [(path, row element, {column: text})] for every <Row> in Override/ gameplay files."""
+    rows = defaultdict(list)
+    for path, root in ctx.roots.items():
+        if root is None or ("%sOverride%s" % (os.sep, os.sep)) not in os.path.normpath(path):
+            continue
+        for table in root:
+            name = local_tag(table)
+            if name == "Table":
+                continue
+            for row in table:
+                if local_tag(row) == "Row":
+                    values = dict((local_tag(c), (c.text or "").strip()) for c in row)
+                    rows[name].append((path, row, values))
+    return rows
+
+
+def check_civ_setup(files, ctx):
+    """Every playable civilization needs the rows the game needs to start it: a free Settler, a free
+    Palace, a free tech, a leader with a trait, city names, a player color and its icon atlases, and
+    its unique units/buildings must exist. A civ without its Settler row starts without units and
+    loses on the first turn (skirm's Tokugawa, 2026-12-07); an undefined AlphaIconAtlas leaves its
+    emblem blank (skirm's Maori and Bolivia)."""
+    rows = collect_override_rows(ctx)
+    if not rows.get("Civilizations"):
+        return []
+    targets = set(os.path.normpath(f) for f in files)
+
+    def types(table, column="Type"):
+        return set(v.get(column) for _, _, v in rows.get(table, ()))
+
+    def by_civ(table, column="CivilizationType"):
+        out = defaultdict(list)
+        for _, _, v in rows.get(table, ()):
+            out[v.get(column)].append(v)
+        return out
+
+    units, buildings, leaders, traits = types("Units"), types("Buildings"), types("Leaders"), types("Traits")
+    colors, atlases = types("PlayerColors"), types("IconTextureAtlases", "Atlas")
+    free_units, free_buildings = by_civ("Civilization_FreeUnits"), by_civ("Civilization_FreeBuildingClasses")
+    free_techs, civ_leaders = by_civ("Civilization_FreeTechs"), by_civ("Civilization_Leaders")
+    city_names = by_civ("Civilization_CityNames")
+    unit_overrides, building_overrides = by_civ("Civilization_UnitClassOverrides"), by_civ("Civilization_BuildingClassOverrides")
+    leader_traits = by_civ("Leader_Traits", "LeaderType")
+
+    issues = []
+    for path, row, civ in rows["Civilizations"]:
+        if os.path.normpath(path) not in targets or civ.get("Playable", "").lower() not in ("true", "1"):
+            continue
+        name = civ.get("Type")
+        problems = []
+        # a settling start unit may come from its own class (Golden State starts with a Pioneer)
+        if not any(r.get("UnitClassType") == "UNITCLASS_SETTLER" or r.get("UnitAIType") == "UNITAI_SETTLE"
+                   for r in free_units[name]):
+            problems.append("no Civilization_FreeUnits Settler row (the player starts without units)")
+        if not any(r.get("BuildingClassType") == "BUILDINGCLASS_PALACE" for r in free_buildings[name]):
+            problems.append("no Civilization_FreeBuildingClasses Palace row")
+        if not free_techs[name]:
+            problems.append("no Civilization_FreeTechs row")
+        if not city_names[name]:
+            problems.append("no Civilization_CityNames rows")
+        if not civ_leaders[name]:
+            problems.append("no Civilization_Leaders row")
+        for r in civ_leaders[name]:
+            leader = r.get("LeaderheadType")
+            if leader not in leaders:
+                problems.append("leader %s is not defined" % leader)
+            if not leader_traits[leader]:
+                problems.append("leader %s has no Leader_Traits row" % leader)
+            for t in leader_traits[leader]:
+                if t.get("TraitType") not in traits:
+                    problems.append("trait %s is not defined" % t.get("TraitType"))
+        for r in unit_overrides[name]:
+            if r.get("UnitType") not in ("", "NULL", None) and r.get("UnitType") not in units:
+                problems.append("unique unit %s is not defined" % r.get("UnitType"))
+        for r in building_overrides[name]:
+            if r.get("BuildingType") not in ("", "NULL", None) and r.get("BuildingType") not in buildings:
+                problems.append("unique building %s is not defined" % r.get("BuildingType"))
+        if civ.get("DefaultPlayerColor") not in colors:
+            problems.append("player color %s is not defined" % civ.get("DefaultPlayerColor"))
+        for column in ("IconAtlas", "AlphaIconAtlas"):
+            if civ.get(column) and civ.get(column) not in atlases:
+                problems.append("%s %s has no IconTextureAtlases rows" % (column, civ.get(column)))
+        for problem in problems:
+            issues.append(Issue("FAIL", path, line_of(row), "%s: %s" % (name, problem)))
+    return issues
+
+
+# (table, UnitType, undefined class) -> why check_class_references only warns about it
+KNOWN_UNDEFINED_CLASSES = {
+    ("Unit_ClassUpgrades", "UNIT_MC_NEW_ZEALAND_MAORI_BATTALION", "UNITCLASS_XCOM"):
+        "the Paratrooper's row says UNITCLASS_XCOM_SQUAD; fixing it would let the Maori Battalion upgrade",
+}
+
+
+def check_class_references(files, ctx):
+    """Every building class and unit class a gameplay row names must be defined in BuildingClasses /
+    UnitClasses. A building whose BuildingClass is missing has no class info in the DLL, and the AI's
+    flavor setup dereferences it while the players are created: the game crashes while loading
+    (skirm's Golden State, whose Silicon Valley buildings named a class it lacks, 2026-12-09). A row with
+    an entry in KNOWN_UNDEFINED_CLASSES is only a WARN."""
+    rows = collect_override_rows(ctx)
+    if not rows.get("BuildingClasses") or not rows.get("UnitClasses"):
+        return []
+    targets = set(os.path.normpath(f) for f in files)
+    classes = {
+        "BuildingClass": set(v.get("Type") for _, _, v in rows["BuildingClasses"]),
+        "UnitClass": set(v.get("Type") for _, _, v in rows["UnitClasses"]),
+    }
+    checks = [("Buildings", "BuildingClass", "BuildingClass"), ("Units", "Class", "UnitClass")]
+    for table in rows:
+        if table.startswith(("Trait_", "Building_", "Civilization_", "Unit_", "Policy_", "Belief_")):
+            checks.append((table, "BuildingClassType", "BuildingClass"))
+            checks.append((table, "UnitClassType", "UnitClass"))
+    issues = []
+    for table, column, kind in checks:
+        for path, row, values in rows.get(table, ()):
+            if os.path.normpath(path) not in targets:
+                continue
+            value = values.get(column)
+            if value and value != "NULL" and value not in classes[kind]:
+                known = KNOWN_UNDEFINED_CLASSES.get((table, values.get("UnitType"), value))
+                issues.append(Issue("WARN" if known else "FAIL", path, line_of(row),
+                                    "<%s> row (%s): <%s>%s</%s> is not a defined %s%s"
+                                    % (table, row_identity(row), column, value, column, kind,
+                                       " (known: %s)" % known if known else "")))
+    return issues
+
+
+def check_portrait_index(files, ctx):
+    """A row that names an IconAtlas must also give its PortraitIndex when the table's default is -1
+    (Buildings, Units ...): -1 means "no icon", and the game shows an empty frame. Rows ported from a
+    mod whose schema defaults it to 0 lose it when that 0 is left out (five icons in
+    skirm's port of Snowve's civs, 2026-12-09)."""
+    defaults = {}
+    for path in ctx.schemas:
+        for table_name, info in (ctx.schemas.get(path) or {}).items():
+            for col in info["columns"]:
+                if col.name == "PortraitIndex" and col.default is not None:
+                    defaults[table_name] = col.default.strip()
+    issues = []
+    for path in files:
+        root = ctx.roots.get(path)
+        if root is None:
+            continue
+        for elem in root.iter():
+            table = local_tag(elem)
+            if defaults.get(table) != "-1":
+                continue
+            for row in elem:
+                if local_tag(row) != "Row":
+                    continue
+                names = set(local_tag(f) for f in row if isinstance(f.tag, str))
+                if "IconAtlas" in names and "PortraitIndex" not in names:
+                    issues.append(Issue("FAIL", path, line_of(row),
+                                        "<%s> row (%s): <IconAtlas> without <PortraitIndex>; the default -1 "
+                                        "shows no icon" % (table, row_identity(row))))
+    return issues
+
+
 CHECKS = [
     check_well_formed,
     check_row_nesting,
     check_required_fields,
     check_language_rows,
+    check_language_tables_in_gameplay_files,
     check_misplaced_rows,
     check_references_exist,
     check_unknown_columns,
@@ -999,6 +1186,9 @@ CHECKS = [
     check_draft_civs,
     check_doc_draft_tiers,
     check_skin_files,
+    check_civ_setup,
+    check_class_references,
+    check_portrait_index,
 ]
 
 
@@ -1012,6 +1202,23 @@ def self_test():
     head = ('<?xml version="1.0" encoding="utf-8"?>\r\n<GameData>\r\n'
             '<Table name="Units">\r\n<Column name="ID" type="integer" primarykey="true" autoincrement="true" />\r\n'
             '<Column name="Type" type="text" unique="true" notnull="true" />\r\n</Table>\r\n')
+    civ_head = ('<?xml version="1.0" encoding="utf-8"?>\r\n<GameData>'
+                '<Civilizations><Row><Type>CIVILIZATION_X</Type><Playable>true</Playable>'
+                '<DefaultPlayerColor>PLAYERCOLOR_X</DefaultPlayerColor><IconAtlas>X_ATLAS</IconAtlas></Row></Civilizations>'
+                '<PlayerColors><Row><Type>PLAYERCOLOR_X</Type></Row></PlayerColors>'
+                '<IconTextureAtlases><Row><Atlas>X_ATLAS</Atlas></Row></IconTextureAtlases>'
+                '<Leaders><Row><Type>LEADER_X</Type></Row></Leaders><Traits><Row><Type>TRAIT_X</Type></Row></Traits>'
+                '<Leader_Traits><Row><LeaderType>LEADER_X</LeaderType><TraitType>TRAIT_X</TraitType></Row></Leader_Traits>'
+                '<Civilization_Leaders><Row><CivilizationType>CIVILIZATION_X</CivilizationType><LeaderheadType>LEADER_X</LeaderheadType></Row></Civilization_Leaders>'
+                '<Civilization_CityNames><Row><CivilizationType>CIVILIZATION_X</CivilizationType><CityName>A</CityName></Row></Civilization_CityNames>'
+                '<Civilization_FreeTechs><Row><CivilizationType>CIVILIZATION_X</CivilizationType><TechType>TECH_A</TechType></Row></Civilization_FreeTechs>'
+                '<Civilization_FreeBuildingClasses><Row><CivilizationType>CIVILIZATION_X</CivilizationType><BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType></Row></Civilization_FreeBuildingClasses>')
+    class_xml = ('<?xml version="1.0" encoding="utf-8"?>\r\n<GameData>'
+                 '<BuildingClasses><Row><Type>BUILDINGCLASS_A</Type></Row></BuildingClasses>'
+                 '<UnitClasses><Row><Type>UNITCLASS_A</Type></Row></UnitClasses>'
+                 '<Buildings><Row><Type>BUILDING_A</Type><BuildingClass>%s</BuildingClass></Row></Buildings></GameData>\r\n')
+    portrait_xml = (head.replace('</Table>', '<Column name="PortraitIndex" type="integer" default="-1" />\r\n</Table>')
+                    + '<Units>\r\n<Row><ID>1</ID><Type>UNIT_A</Type><IconAtlas>A_ATLAS</IconAtlas>%s</Row>\r\n</Units>\r\n</GameData>\r\n')
     cases = [
         # explicit 3 after an ID-less row that was auto-numbered to 3
         ("check_duplicate_ids", check_duplicate_ids, True,
@@ -1027,6 +1234,24 @@ def self_test():
         ("check_omitted_true_booleans", check_omitted_true_booleans, False,
          head.replace('</Table>', '<Column name="ShowInPedia" type="boolean" default="1" />\r\n</Table>')
          + '<Units>\r\n<Row><ID>1</ID><Type>UNIT_A</Type><ShowInPedia>true</ShowInPedia></Row>\r\n</Units>\r\n</GameData>\r\n'),
+        # texts and gameplay rows in one Override/ file
+        ("check_language_tables_in_gameplay_files", check_language_tables_in_gameplay_files, True,
+         head + '<Units>\r\n<Row><ID>1</ID><Type>UNIT_A</Type></Row>\r\n</Units>\r\n'
+                '<Language_en_US>\r\n<Row Tag="TXT_KEY_A"><Text>A</Text></Row>\r\n</Language_en_US>\r\n</GameData>\r\n'),
+        ("check_language_tables_in_gameplay_files", check_language_tables_in_gameplay_files, False,
+         '<?xml version="1.0" encoding="utf-8"?>\r\n<GameData>\r\n'
+         '<Language_en_US>\r\n<Row Tag="TXT_KEY_A"><Text>A</Text></Row>\r\n</Language_en_US>\r\n</GameData>\r\n'),
+        # a playable civ without its free Settler row; and the complete civ
+        ("check_civ_setup", check_civ_setup, True, civ_head + '</GameData>\r\n'),
+        ("check_civ_setup", check_civ_setup, False,
+         civ_head + '<Civilization_FreeUnits><Row><CivilizationType>CIVILIZATION_X</CivilizationType>'
+                    '<UnitClassType>UNITCLASS_SETTLER</UnitClassType></Row></Civilization_FreeUnits></GameData>\r\n'),
+        # a building whose BuildingClass is in no BuildingClasses row
+        ("check_class_references", check_class_references, True, class_xml % "BUILDINGCLASS_B"),
+        ("check_class_references", check_class_references, False, class_xml % "BUILDINGCLASS_A"),
+        # an IconAtlas with the PortraitIndex left out where its default is -1
+        ("check_portrait_index", check_portrait_index, True, portrait_xml % ""),
+        ("check_portrait_index", check_portrait_index, False, portrait_xml % "<PortraitIndex>0</PortraitIndex>"),
     ]
     ok = True
     for name, check, should_fire, text in cases:
