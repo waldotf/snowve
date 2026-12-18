@@ -293,6 +293,9 @@ void CvDllNetMessageHandler::ResponseAdvancedStartAction(PlayerTypes ePlayer, Ad
 void CvDllNetMessageHandler::ResponseAutoMission(PlayerTypes ePlayer, int iUnitID)
 {
 	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "AutoMission", iUnitID, -1, -1);
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+	GC.getGame().ExtendTurnTimerForLateOrder(ePlayer, /*bSending*/ false);
+#endif
 #ifdef SKIRM_OPTIMIZATIONS_8
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -439,6 +442,12 @@ void CvDllNetMessageHandler::ResponseCityBuyPlot(PlayerTypes ePlayer, int iCityI
 void CvDllNetMessageHandler::ResponseCityDoTask(PlayerTypes ePlayer, int iCityID, TaskTypes eTask, int iData1, int iData2, bool bOption, bool bAlt, bool bShift, bool bCtrl)
 {
 	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "CityDoTask", iCityID, eTask, iData1);
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+	if(eTask == TASK_RANGED_ATTACK)
+	{
+		GC.getGame().ExtendTurnTimerForLateOrder(ePlayer, /*bSending*/ false);
+	}
+#endif
 #ifdef SKIRM_OPTIMIZATIONS_2
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -610,6 +619,9 @@ void CvDllNetMessageHandler::ResponseDiploVote(PlayerTypes ePlayer, PlayerTypes 
 void CvDllNetMessageHandler::ResponseDoCommand(PlayerTypes ePlayer, int iUnitID, CommandTypes eCommand, int iData1, int iData2, bool bAlt)
 {
 	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "DoCommand", iUnitID, eCommand, iData1);
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+	GC.getGame().ExtendTurnTimerForLateOrder(ePlayer, /*bSending*/ false);
+#endif
 #ifdef SKIRM_OPTIMIZATIONS_2
 	if(ePlayer < 0 || ePlayer >= MAX_PLAYERS)
 	{
@@ -1575,6 +1587,9 @@ void CvDllNetMessageHandler::ResponsePledgeMinorProtection(PlayerTypes ePlayer, 
 void CvDllNetMessageHandler::ResponsePushMission(PlayerTypes ePlayer, int iUnitID, MissionTypes eMission, int iData1, int iData2, int iFlags, bool bShift)
 {
 	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "PushMission", iUnitID, eMission, iData1 * 1000 + iData2);
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+	GC.getGame().ExtendTurnTimerForLateOrder(ePlayer, /*bSending*/ false);
+#endif
 	CvUnit::dispatchingNetMessage(true);
 
 #ifdef SKIRM_OPTIMIZATIONS_2
@@ -1948,6 +1963,9 @@ void CvDllNetMessageHandler::ResponseSetCityAvoidGrowth(PlayerTypes ePlayer, int
 void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes eMission, int iData1, int iData2, int iFlags, bool bShift)
 {
 	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "SwapUnits", iUnitID, eMission, iData1 * 1000 + iData2);
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+	GC.getGame().ExtendTurnTimerForLateOrder(ePlayer, /*bSending*/ false);
+#endif
 	CvUnit::dispatchingNetMessage(true);
 
 #if defined(SKIRM_OPTIMIZATIONS_9) || defined(SKIRM_OPTIMIZATION_5)
@@ -2033,6 +2051,9 @@ void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID,
 void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID, MissionTypes eMission, int iData1, int iData2, int iFlags, bool bShift)
 {
 	SKIRM_DESYNC_NOTE_ORDER(ePlayer, "SwapUnits", iUnitID, eMission, iData1 * 1000 + iData2);
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+	GC.getGame().ExtendTurnTimerForLateOrder(ePlayer, /*bSending*/ false);
+#endif
 	CvUnit::dispatchingNetMessage(true);
 
 #ifdef SKIRM_OPTIMIZATIONS_2

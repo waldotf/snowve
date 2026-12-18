@@ -620,6 +620,9 @@ public:
 	void CycleTurnTimerSpeed();
 	float UpdateTurnTimerSpeedAcceleration(float fTimerReading);
 #endif
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+	void ExtendTurnTimerForLateOrder(PlayerTypes ePlayer, bool bSending);
+#endif
 #ifdef TURN_TIMER_DISABLE_UNIT_MOVES_BUFFER
 	struct SkirmTurnTimerDeferredMove
 	{
@@ -686,6 +689,12 @@ public:
 	float	m_fTurnTimerSpeedAcceleration;
 	float	m_fLastTurnTimerReading;
 	int		m_iTurnTimerSpeedIndex;
+#endif
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+	// Seconds late orders added to this turn's timer, and this machine's own late orders sent but not back yet.
+	// Clock only, not saved; resetTurnTimer clears the extension.
+	float	m_fTurnTimerLateOrderExtension;
+	int		m_iTurnTimerOrdersInFlight;
 #endif
 
 	bool AnyoneHasBuildingClass(BuildingClassTypes iBuildingClassType) const;

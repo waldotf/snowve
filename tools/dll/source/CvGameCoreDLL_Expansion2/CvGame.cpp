@@ -181,6 +181,10 @@ CvGame::CvGame() :
 	, m_fLastTurnTimerReading(-1.f)
 	, m_iTurnTimerSpeedIndex(0)
 #endif
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+	, m_fTurnTimerLateOrderExtension(0.f)
+	, m_iTurnTimerOrdersInFlight(0)
+#endif
 	, m_sentAutoMoves(false)
 	, m_bForceEndingTurn(false)
 	, m_bNoHumansPause(false)
@@ -1449,6 +1453,10 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_fTurnTimerSpeedAcceleration = 0.f;
 	m_fLastTurnTimerReading = -1.f;
 	m_iTurnTimerSpeedIndex = 0;
+#endif
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+	m_fTurnTimerLateOrderExtension = 0.f;
+	m_iTurnTimerOrdersInFlight = 0;
 #endif
 
 	CvString strUTF8DatabasePath = gDLL->GetCacheFolderPath();
@@ -2878,7 +2886,11 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 #ifdef TURN_TIMER_SPEED_BUTTON
 				//The host can speed the clock up (the text in the turn timer circle) so a long
 				//timer, a timer reset or a reload does not leave everyone waiting on one player.
-				const float fSpeedAcceleration = UpdateTurnTimerSpeedAcceleration(timeSinceGameTurnStart);
+				const float fSpeedAcceleration = UpdateTurnTimerSpeedAcceleration(timeSinceGameTurnStart)
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+					- m_fTurnTimerLateOrderExtension	//late orders gave the clock this much back
+#endif
+					;
 #else
 				const float fSpeedAcceleration = 0.f;
 #endif
@@ -3053,6 +3065,68 @@ float CvGame::UpdateTurnTimerSpeedAcceleration(float fTimerReading)
 
 	m_fLastTurnTimerReading = fTimerReading;
 	return m_fTurnTimerSpeedAcceleration;
+}
+#endif
+
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+//	-----------------------------------------------------------------------------------------------
+/// An order counts as late with this many seconds or less left on the turn timer, and adds this many.
+static const float TURN_TIMER_LATE_ORDER_SECONDS = 1.f;
+static const float TURN_TIMER_LATE_ORDER_EXTENSION_SECONDS = 0.5f;
+
+//	-----------------------------------------------------------------------------------------------
+/// A human's unit order or city ranged attack in the last second of the turn timer adds half a second, so the
+/// turn doesn't end on it and the others get to answer. Real seconds, whatever speed the host set.
+/// Every client calls this when the order arrives (CvDllNetMessageHandler). The player's own machine calls it when
+/// the order is sent instead (bSending), as its timer could run out before the order is back, and then skips that
+/// order's arrival. Only moves this machine's clock, never game state: the clocks differ between clients anyway.
+/// From megawac1/snowve a8f8511a; skirm's grace slices (SKIRM_MP_TURN_TIMER_GRACE_SLICES_MP) stay as they are.
+void CvGame::ExtendTurnTimerForLateOrder(PlayerTypes ePlayer, bool bSending)
+{
+	if(ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS || !isOption(GAMEOPTION_END_TURN_TIMER_ENABLED))
+	{
+		return;
+	}
+
+	if(bSending)
+	{
+		++m_iTurnTimerOrdersInFlight;
+	}
+	else if(ePlayer == getActivePlayer() && m_iTurnTimerOrdersInFlight > 0)
+	{
+		--m_iTurnTimerOrdersInFlight;
+		return;
+	}
+
+	//No reading since the last reset: the timer is not running yet (turn processing) and getTimeElapsed is last turn's.
+	if(m_bIsPaused || isPaused() || m_fLastTurnTimerReading < 0.f)
+	{
+		return;
+	}
+
+	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	if(!kPlayer.isHuman() || !kPlayer.isTurnActive())
+	{
+		return;
+	}
+
+	const float fSpeed = GetTurnTimerSpeedPercent() / 100.f;
+	const float fTimeLeft = getPreviousTurnLen() - getTimeElapsed();
+	if(fTimeLeft > TURN_TIMER_LATE_ORDER_SECONDS * fSpeed)
+	{
+		return;
+	}
+
+	//Already past the end (held open by a moving unit): count from now, not from the end.
+	float fExtension = TURN_TIMER_LATE_ORDER_EXTENSION_SECONDS * fSpeed;
+	if(fTimeLeft < 0.f)
+	{
+		fExtension -= fTimeLeft;
+	}
+
+	m_fTurnTimerLateOrderExtension += fExtension;
+	//Right away too, so several orders before the next reading each see what the one before added.
+	setTimeElapsed(getTimeElapsed() - fExtension);
 }
 #endif
 
@@ -3829,6 +3903,9 @@ void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, i
 				skirmMarkHumanUnitMoveTurnSlice(getActivePlayer());
 			}
 #endif
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+			ExtendTurnTimerForLateOrder(getActivePlayer(), /*bSending*/ true);
+#endif
 			if(eMessage == GAMEMESSAGE_DO_COMMAND)
 			{
 				gDLL->sendDoCommand(pkSelectedUnit->GetID(), ((CommandTypes)iData2), iData3, iData4, bAlt);
@@ -3905,6 +3982,12 @@ void CvGame::selectedCitiesGameNetMessage(int eMessage, int iData2, int iData3, 
 					break;
 
 				case GAMEMESSAGE_DO_TASK:
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+					if(iData2 == TASK_RANGED_ATTACK)
+					{
+						ExtendTurnTimerForLateOrder(getActivePlayer(), /*bSending*/ true);
+					}
+#endif
 					gDLL->sendDoTask(pSelectedCity->GetID(), ((TaskTypes)iData2), iData3, iData4, bOption, bAlt, bShift, bCtrl);
 					break;
 
@@ -5935,6 +6018,9 @@ void CvGame::resetTurnTimer(bool resetGameTurnStart)
 #ifdef TURN_TIMER_SPEED_BUTTON
 	m_fTurnTimerSpeedAcceleration = 0.f;
 	m_fLastTurnTimerReading = -1.f;
+#endif
+#ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
+	m_fTurnTimerLateOrderExtension = 0.f;
 #endif
 #ifndef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 	if(resetGameTurnStart)
