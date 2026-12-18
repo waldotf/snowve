@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Lobby
+
+- Reconnecting to a running game: Ready works only once you have a ping to every player in the game (was at once). Clicked earlier, it readies you up by itself as soon as you do, as in a new lobby.
+
 ## 8.5.3-B4.9
 
 ### Social policies
