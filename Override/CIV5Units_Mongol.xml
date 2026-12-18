@@ -147141,7 +147141,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Prompt Engineer</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER">
-		<Text>All orders are given by prompting Claude in the Claude terminal. The rest of the interface cannot be clicked.</Text>
+		<Text>All orders are given by prompting Claude in the Claude terminal. The rest of the interface cannot be clicked. Claude refuses to pause or reset the turn.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE">
 		<Text>Slop Machine</Text>

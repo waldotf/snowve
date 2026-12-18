@@ -229,7 +229,7 @@ Needs neither a religion nor Temples. When built, destroys all your Temples, and
 **Drafter tier**: not drafted
 
 ### Unique Ability: Prompt Engineer
-All orders are given by prompting Claude in the Claude terminal. The rest of the interface cannot be clicked.
+All orders are given by prompting Claude in the Claude terminal. The rest of the interface cannot be clicked. Claude refuses to pause or reset the turn.
 
 ### Unique Building
 
