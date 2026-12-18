@@ -179,7 +179,10 @@ debug ID.
   player's own ID, reading through SEH so a garbage pointer gives a report rather than a crash. It runs
   for every ever-alive player at the start of `CvGame::doTurn` (tag `check=turn_start`) and on every
   research message (`check=research_message`), which `ResponseResearch` drops when the techs link is
-  broken. Dropping it trades the crash for a desync, since only the damaged PC drops it. Tags `player`,
+  broken. Dropping it trades the crash for a desync, since only the damaged PC drops it. An ID of -1 with
+  only `CityConnections`, `Trade` and `TradeAI` null is not damage but what `CvPlayer::uninit` leaves:
+  SNOWVE-KS/-KT (9.4.0) was a research message arriving between two games. `ResponseResearch` now drops
+  those before the check, with a `net` breadcrumb and no event. Tags `player`,
   `turn`, `bad_fields`, `first_bad`; `extra.links` lists every field with the object and link addresses
   and, for a bad one, what the link holds (`null`, `player_N`, `other`, `unreadable`, `no_object`), so
   several fields bad at once reads as a block overwrite. One event per newly bad field per player per

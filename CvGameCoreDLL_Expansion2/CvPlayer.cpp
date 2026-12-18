@@ -28392,6 +28392,8 @@ void CvPlayer::SetNumUnitClassesBeingBuilt(UnitTypes eUnitType, int iNum)
 // SNOWVE-HQ was that: CvPlayerTechs::m_pPlayer was NULL when a research message reached
 // CanEverResearch. The damage is on one PC only, so it desyncs too; reporting it when it is first seen,
 // rather than when something crashes on it, is meant to tie it to the resyncs.
+// Not damage: an ID of NO_PLAYER with only CityConnections, Trade and TradeAI NULL is what uninit() leaves
+// (SNOWVE-KS), so a player between two games. ResponseResearch returns before the check for those.
 //
 // Checked: the ten sub-objects with a defined GetPlayer() and the four whose m_pPlayer is public.
 // CvReligionAI::GetPlayer() is declared but never defined (a link error if called), and the others keep
