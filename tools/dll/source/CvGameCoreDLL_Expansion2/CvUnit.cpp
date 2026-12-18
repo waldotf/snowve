@@ -24462,6 +24462,24 @@ bool CvUnit::UnitAttack(int iX, int iY, int iFlags, int iSteps)
 							return false;
 						}
 
+						// Snowve: ordered in the last seconds of the turn timer, an attack that would take the city isn't
+						// made; any other is. Melee damage has no roll (GenerateMeleeCombatInfo), so this is the damage it
+						// would do. True, as if attacked, so the order ends here and the unit keeps its moves.
+						if(GC.getGame().IsLateCityCaptureMission(iFlags) && !isNoCapture())
+						{
+							const CvCity* pCity = pDestPlot->getPlotCity();
+							const int iDamage = getCombatDamage(GetMaxAttackStrength(plot(), pDestPlot, NULL), pCity->getStrengthValue(), getDamage(),
+								/*bIncludeRand*/ false, /*bAttackerIsCity*/ false, /*bDefenderIsCity*/ true);
+							if(pCity->getDamage() + iDamage >= pCity->GetMaxHitPoints())
+							{
+								if(getOwner() == GC.getGame().getActivePlayer())
+								{
+									DLLUI->AddMessage(0, getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_SNOWVE_LATE_CITY_CAPTURE", GC.getLATE_CITY_CAPTURE_SECONDS()).GetCString());
+								}
+								return true;
+							}
+						}
+
 						CvUnitCombat::AttackCity(*this, *pDestPlot, (iFlags &  MISSION_MODIFIER_NO_DEFENSIVE_SUPPORT)?CvUnitCombat::ATTACK_OPTION_NO_DEFENSIVE_SUPPORT:CvUnitCombat::ATTACK_OPTION_NONE);
 						bAttack = true;
 					}

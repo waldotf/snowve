@@ -55034,7 +55034,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_END_TURN_TIMER_ENABLED_HELP"> 
 			<Text>
-				Turns will end automatically when timer finishes. A unit order or city attack in the last second adds half a second.[NEWLINE]0 = Game dynamically scales the turn time.
+				Turns will end automatically when timer finishes. A unit order or city attack in the last second adds half a second. Cities can't be captured in the last 15 seconds.[NEWLINE]0 = Game dynamically scales the turn time.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_LOCK_MODS"> 
@@ -141242,6 +141242,10 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		
 
+	<!-- CvUnit::UnitAttack: an attack that would take a city, ordered too late in the turn (from Snowve ed21843b) -->
+	<Row Tag="TXT_KEY_SNOWVE_LATE_CITY_CAPTURE">
+		<Text>Cities can't be captured in the last {1_Num} seconds of a turn.</Text>
+	</Row>
 		<Row Tag="TXT_KEY_SKIRM_AUTO_PROMO_BUTTON_TT">
 			<Text>Training Plans: the promotions units take from their starting XP when trained.</Text>
 		</Row>

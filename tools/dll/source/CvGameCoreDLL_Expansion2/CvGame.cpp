@@ -3131,6 +3131,36 @@ void CvGame::ExtendTurnTimerForLateOrder(PlayerTypes ePlayer, bool bSending)
 #endif
 
 //	-----------------------------------------------------------------------------------------------
+/// Flags for a move order this machine is about to send: late if no more than LATE_CITY_CAPTURE_SECONDS are left on
+/// the turn timer, so it can't take a city (CvUnit::UnitAttack), and the turn it is late in; 0 when not late or no
+/// timer runs. Only the sender's clock decides and the answer travels with the order, as clocks differ between
+/// clients: reading the timer where the order is carried out would let the city fall on some clients and not others.
+/// From megawac1/snowve ed21843b.
+int CvGame::GetLateCityCaptureMissionFlags()
+{
+	if(!isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) || m_fLastTurnTimerReading < 0.f)
+	{
+		return 0;
+	}
+
+	if(getPreviousTurnLen() - getTimeElapsed() > static_cast<float>(GC.getLATE_CITY_CAPTURE_SECONDS()))
+	{
+		return 0;
+	}
+
+	return SNOWVE_MISSION_FLAG_LATE_IN_TURN | ((getGameTurn() & 1) != 0 ? SNOWVE_MISSION_FLAG_LATE_ODD_TURN : 0);
+}
+
+//	-----------------------------------------------------------------------------------------------
+/// Was this order sent in the last seconds of the turn it is now? One sent as the turn rolled over arrives in the
+/// next turn, where it is early. From the order and the game turn alone, so the same on every client.
+bool CvGame::IsLateCityCaptureMission(int iMissionFlags)
+{
+	return (iMissionFlags & SNOWVE_MISSION_FLAG_LATE_IN_TURN) != 0
+		&& ((iMissionFlags & SNOWVE_MISSION_FLAG_LATE_ODD_TURN) != 0) == ((getGameTurn() & 1) != 0);
+}
+
+//	-----------------------------------------------------------------------------------------------
 #ifdef AUI_GAME_PLAYER_BASED_TURN_LENGTH
 void CvGame::TurnTimerSync(float fCurTurnTime, float /*fTurnStartTime*/)
 #else
@@ -3922,6 +3952,10 @@ void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, i
 					}
 					else
 					{
+						if(eMission == CvTypes::getMISSION_MOVE_TO())
+						{
+							iFlags |= GetLateCityCaptureMissionFlags();
+						}
 						gDLL->sendPushMission(pkSelectedUnit->GetID(), ((MissionTypes)iData2), iData3, iData4, iFlags, bShift);
 					}
 				}

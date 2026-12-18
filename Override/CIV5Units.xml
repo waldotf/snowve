@@ -104018,6 +104018,12 @@
 			<Name>CONSCRIPT_POPULATION_PER_COST</Name> 
 			<Value>60</Value> 
 		</Row>
+		<!-- An attack that would take a city isn't made when ordered with this many seconds or less left on the turn timer
+		     (CvGame::GetLateCityCaptureMissionFlags, from megawac1/snowve ed21843b). Nothing without a turn timer. -->
+		<Row>
+			<Name>LATE_CITY_CAPTURE_SECONDS</Name>
+			<Value>15</Value>
+		</Row>
 		<Row> 
 			<Name>MIN_TIMER_UNIT_DOUBLE_MOVES</Name> 
 			<Value>32</Value> 

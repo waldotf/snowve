@@ -623,6 +623,8 @@ public:
 #ifdef SKIRM_TURN_TIMER_LATE_ORDER_EXTENSION
 	void ExtendTurnTimerForLateOrder(PlayerTypes ePlayer, bool bSending);
 #endif
+	int GetLateCityCaptureMissionFlags();
+	bool IsLateCityCaptureMission(int iMissionFlags);
 #ifdef TURN_TIMER_DISABLE_UNIT_MOVES_BUFFER
 	struct SkirmTurnTimerDeferredMove
 	{

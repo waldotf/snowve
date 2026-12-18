@@ -52,6 +52,12 @@ typedef void(*CvAEnd)(const void*, CvAStar*);
 #define MISSION_MODIFIER_NO_DEFENSIVE_SUPPORT (0x00000100)
 
 #define MOVE_MAXIMIZE_EXPLORE				(0x00000080)
+
+// Snowve: a human's move order sent in the last seconds of the turn timer can't take a city
+// (CvGame::GetLateCityCaptureMissionFlags, CvUnit::UnitAttack). Not pathfinder flags. 1 << 24 is
+// MISSION_FLAG_TRADE_ROUTE_AUTO_REPEAT (_Defines.h). From megawac1/snowve ed21843b.
+#define SNOWVE_MISSION_FLAG_LATE_IN_TURN	(0x02000000)
+#define SNOWVE_MISSION_FLAG_LATE_ODD_TURN	(0x04000000) // which turn it was late in: set on odd game turns
 //
 // Used for route information
 #define MOVE_ANY_ROUTE					    (0x80000000) // because we're passing in the player number as well as the route flag
