@@ -597,8 +597,8 @@ function OnReadyCheck( bChecked )
 		bChecked = false;
 		AddLobbyNote( SkirmDraft.GetNotReadyText( Matchmaking.GetLocalID(), false ) );
 	end
-	-- Ready stays off until every slot is filled, connected and pinged; a click before that waits for it
-	-- and readies up then (SkirmReadyGuard.lua)
+	-- Ready stays off until every slot is filled, connected and pinged (joining a started game: until there is a
+	-- ping to every player in it); a click before that waits for it and readies up then (SkirmReadyGuard.lua)
 	if( bChecked and not SkirmReady_CanReady() ) then
 		return;
 	end

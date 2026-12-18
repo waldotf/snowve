@@ -25,6 +25,10 @@
 - A guard against a crash when a script asks an empty player slot for its unique unit or building. (From Snowve.)
 - Match statistics: a game in which a player left no longer loses its resync and fight check counts at the next resync.
 
+### Lobby
+
+- Reconnecting to a running game: Ready works only once you have a ping to every player in the game (was at once). Clicked earlier, it readies you up by itself as soon as you do, as in a new lobby.
+
 ## 8.5.3-B4.9
 
 ### Social policies

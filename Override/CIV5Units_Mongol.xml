@@ -145419,6 +145419,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SKIRM_READY_BLOCKED">
 			<Text>[COLOR_WARNING_TEXT]Waiting to ready up:[ENDCOLOR] {1_List}. You will be ready as soon as every slot has a player who is connected and has a ping. Click Ready again to cancel.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_BLOCKED_HOT_JOIN">
+			<Text>[COLOR_WARNING_TEXT]Waiting to ready up:[ENDCOLOR] {1_List}. You will be ready as soon as you have a ping to every player in the game. Click Ready again to cancel.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_READY_EMPTY_SLOT">
 			<Text>slot {1_Num} is empty</Text>
 		</Replace>
@@ -145436,6 +145439,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_READY_WAITING_TT">
 			<Text>Waiting for every player to connect: you will be ready as soon as they are. Click to cancel.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SKIRM_READY_WAITING_HOT_JOIN_TT">
+			<Text>Waiting for a ping to every player in the game: you will be ready as soon as you have one. Click to cancel.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_SKIRM_READY_UNREADIED">
 			<Text>[COLOR_WARNING_TEXT]A player disconnected, so you are no longer ready.[ENDCOLOR] You will be ready again once everyone is connected. Click Ready to cancel.</Text>

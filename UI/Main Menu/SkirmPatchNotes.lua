@@ -119,7 +119,7 @@ g_MalrosChanges = {
    "Multiplayer: a network game loaded from a save starts with the Turn Timer paused.",
    "Multiplayer: when a game goes out of sync or is reloaded during play, a desync report is saved in My Games\\Sid Meier's Civilization 5\\Logs\\SkirmDesync (the last 40 are kept).",
    "Lobby patch check: the host compares a fingerprint of each player's mod files with its own and warns in chat about another build or other mods installed beside the Malros Mod.",
-   "Lobby: Ready waits until every slot has a connected player with a ping, then readies you up by itself; the lobby sees who is waiting.",
+   "Lobby: Ready waits until every slot has a connected player with a ping, then readies you up by itself; the lobby sees who is waiting. When you reconnect to a running game, it waits until you have a ping to every player in it.",
    "Notifications: \"Dismiss all\" button and Shift+D dismiss every notification except the research and production prompts.",
    "Unit list and Military Overview: a Promotions column with each unit's chosen promotions; the unit list marks planes on intercept, units that will heal and units that have not moved. Shift+F3 opens and closes the unit list.",
    "Training Plans: the promotions units take from their starting XP when trained, for all cities or one city (city screen, Military Overview or Shift+T).",
