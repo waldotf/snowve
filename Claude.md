@@ -254,7 +254,11 @@ this repo is edited from environments that cannot run the game or a C++ compiler
   boolean that defaults to true (stored as false), and a playable civ with no tier and rating in
   `UI/SnowveDraftCivs.lua` (the lobby drafter's list) or a line there for no playable civ, and two different
   files with one name in the skin folders or game data (`<GameData>` XML, `.sql`) placed there
-  (`check_skin_files`). `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
+  (`check_skin_files`), a playable civ missing a row it needs to start (free Settler, Palace, free tech, leader and
+  trait, city names, color, icon atlases: `check_civ_setup`), a building or unit class no `BuildingClasses` /
+  `UnitClasses` row defines (`check_class_references`), an `IconAtlas` whose `PortraitIndex` is left at -1
+  (`check_portrait_index`), and texts in a gameplay file (the game then refuses the whole file:
+  `check_language_tables_in_gameplay_files`). `--self-test` runs its fixtures. Also wired in as a git pre-commit hook; run
   `sh tests/install-hooks.sh` after a fresh checkout or after editing the hook scripts.
   Note the hook parses all 900+ XML files, so a commit touching no XML is faster with
   `--no-verify`.

@@ -24775,10 +24775,6 @@
 		</Row>
 		<Row>
 			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
-			<UnitClassType>UNITCLASS_ATOMIC_BOMB</UnitClassType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
 			<UnitClassType>UNITCLASS_ROCKET_ARTILLERY</UnitClassType>
 		</Row>
 		<Row>
@@ -24879,10 +24875,6 @@
 		<Row>
 			<CivilizationType>CIVILIZATION_MINOR</CivilizationType>
 			<UnitClassType>UNITCLASS_SCOUT</UnitClassType>
-		</Row>
-		<Row>
-			<CivilizationType>CIVILIZATION_MINOR</CivilizationType>
-			<UnitClassType>UNITCLASS_ATOMIC_BOMB</UnitClassType>
 		</Row>
 		<!-- <Row>
 			<CivilizationType>CIVILIZATION_MINOR</CivilizationType>
