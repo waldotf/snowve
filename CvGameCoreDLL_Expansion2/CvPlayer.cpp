@@ -4123,7 +4123,7 @@ int CvPlayer::GetNumUnitsWithDomain(DomainTypes eDomain, bool bMilitaryOnly)
 	// Current Units
 	for(pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
 	{
-		if(pLoopUnit->getDomainType() == eDomain)
+		if(pLoopUnit->HasUnitInfo() && pLoopUnit->getDomainType() == eDomain)
 		{
 			if(!bMilitaryOnly || pLoopUnit->IsCombatUnit())
 			{
@@ -4146,7 +4146,7 @@ int CvPlayer::GetNumUnitsWithUnitCombat(UnitCombatTypes eUnitCombat)
 	// Current Units
 	for(pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
 	{
-		if(pLoopUnit->getUnitCombatType() == eUnitCombat)
+		if(pLoopUnit->HasUnitInfo() && pLoopUnit->getUnitCombatType() == eUnitCombat)
 		{
 			iNumUnits++;
 		}
@@ -16228,6 +16228,12 @@ int CvPlayer::GetNumMaintenanceFreeUnits(DomainTypes eDomain, bool bOnlyCombatUn
 	int iLoop;
 	for(pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
 	{
+		// SNOWVE-KX: the top panel's gold and science figures count units from the UI thread, see HasUnitInfo
+		if(!pLoopUnit->HasUnitInfo())
+		{
+			continue;
+		}
+
 		if (eDomain != NO_DOMAIN)
 		{
 			if (pLoopUnit->getDomainType() != eDomain)
