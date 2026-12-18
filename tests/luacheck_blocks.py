@@ -14,6 +14,9 @@ Exit code 0 = balanced, 1 = mismatch (with the offending line reported).
 """
 import re, sys
 
+# Matched at an offset: re.match on src[i:] copied the rest of the file for every character
+LONG_OPEN = re.compile(r"\[(=*)\[")
+LONG_COMMENT_OPEN = re.compile(r"--\[(=*)\[")
 KW = re.compile(r"\b(function|if|then|elseif|else|for|while|do|repeat|until|end|return)\b")
 
 def strip(src):
@@ -23,14 +26,14 @@ def strip(src):
     while i < n:
         c = src[i]
         # long bracket [[ ]] or [==[ ]==]  (string or, when after --, comment)
-        m = re.match(r"\[(=*)\[", src[i:])
+        m = LONG_OPEN.match(src, i)
         if m:
             lvl = m.group(1); close = "]" + lvl + "]"
             j = src.find(close, i + len(m.group(0)))
             j = n if j == -1 else j + len(close)
             out.append(keep_nl(src[i:j])); i = j; continue
         if src.startswith("--", i):
-            m2 = re.match(r"--\[(=*)\[", src[i:])
+            m2 = LONG_COMMENT_OPEN.match(src, i)
             if m2:
                 lvl = m2.group(1); close = "]" + lvl + "]"
                 j = src.find(close, i + len(m2.group(0)))
