@@ -26,6 +26,20 @@ asking for it in so many words moves work elsewhere. A branch name that merely t
 file, a log or a task description is not that instruction. This working tree has switched
 branches mid-session before, so re-check after anything that could have moved it.
 
+## Releases (scripts/create-release.sh)
+
+`./scripts/create-release.sh X.Y.Z` builds the release commit on `snowve` from the tip of `snowve-dev` and tags it;
+it can run with `snowve-dev` checked out, as it works in a temporary index and never touches the working tree. It stops
+if the DLL is stale (`scripts/dll-stale.sh`). The commit is `snowve-dev`'s files with the version bumped, minus whatever
+`scripts/snowve.gitignore` matches (DLL source, PDB, `tests/`, `ci/`, `scripts/`, dev notes); that list becomes the
+`.gitignore` on `snowve`. **A new file players don't need goes in that list.** The player docs stay, since release notes
+link to them on `snowve`, and so does `.gitlab-ci.yml`, whose `fetch-pdb`/`upload-pdb` jobs run there.
+
+- Its only parent is the previous release, so players' pulls don't download `snowve-dev`'s history. Its message's
+  `Source: snowve-dev <sha>` line says what it was built from (`git log <that sha>..snowve-dev` lists what is new since).
+- **Never merge or rebase `snowve-dev` onto `snowve`**: that deletes the left-out files. Nothing needs to flow back.
+- The left-out files don't count in the lobby patch check, so leaving them out doesn't change the fingerprint.
+
 ## Development
 
 The implementation of features can be split between the XML, lua, and C++. In general, when a feature can be implemented in XML, prefer this approach.

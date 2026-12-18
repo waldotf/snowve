@@ -15,7 +15,7 @@
 # CvGameCoreDLL_Expansion2/ (copied from Lekmod), which is where $(SolutionDir) points.
 # Details: docs/building-the-dll.md, "CI pipeline".
 #
-# The PDB goes to Sentry only for DLLs that ship: upload-pdb runs on pushes to snowve (a release).
+# The PDB goes to Sentry only for DLLs that ship: fetch-pdb and upload-pdb run on pushes to snowve (a release).
 
 stages:
   - test
@@ -95,7 +95,8 @@ dll-build:
 # to be cloning the repo's history of DLL/PDB binaries, so it fetches only the pushed commit
 # (GIT_DEPTH 1). The job passes (green) only if every checker passes; the log ends with a
 # PASS/FAIL line per checker. dll-build waits for it, so a failed check stops the
-# pipeline before the 20+ minute Windows build.
+# pipeline before the 20+ minute Windows build. Release commits (snowve and its tags) leave out
+# tests/ (scripts/snowve.gitignore), hence the exists: rules.
 checks:
   stage: test
   image: python:3.12-slim
@@ -110,7 +111,11 @@ checks:
         - "**/*.xml"
         - tests/**/*
         - .gitlab-ci.yml
+      exists:
+        - tests/verify_xml.py
     - if: $CI_PIPELINE_SOURCE =~ /^(web|api)$/
+      exists:
+        - tests/verify_xml.py
   script:
     - |
       set -u
@@ -147,28 +152,65 @@ checks:
 
 # Sentry matches crash dumps to symbols by debug ID, so the PDB of every DLL that ships has to be
 # uploaded or each DLL frame comes back <unknown>. Only released DLLs need it, and those reach
-# players from snowve: a release merges snowve-dev into snowve and tags it (scripts/create-release.sh).
-# So this runs on pushes to snowve (and on a pipeline run by hand there, to redo a failed upload) and
-# uploads the DLL and PDB committed at the repo root; Sentry pairs them by code ID. DLLs that CI
-# builds on snowve-dev are not uploaded. Sentry skips files it already has, so a push that did not
-# change the DLL costs only the clone. Only exists when SENTRY_AUTH_TOKEN is set; if that variable
+# players from snowve: scripts/create-release.sh commits snowve-dev's game files there and tags them.
+# So these two jobs run on pushes to snowve (and on a pipeline run by hand there, to redo a failed
+# upload). The release leaves the PDB out, so fetch-pdb takes the DLL and PDB from the snowve-dev
+# commit the release's "Source:" line names (push snowve-dev with the release), after checking that
+# it has the DLL the release ships; upload-pdb uploads both and Sentry pairs them by code ID. DLLs
+# that CI builds on snowve-dev are not uploaded. Sentry skips files it already has, so a push that
+# did not change the DLL costs little. Only exist when SENTRY_AUTH_TOKEN is set; if that variable
 # is Protected, snowve has to be a protected branch. allow_failure: a failed upload shows as a
 # warning. --wait reports server-side processing errors instead of returning once the bytes are sent.
 # The image is pinned by digest (the last one that worked, 2026-11-29): GitLab runs the script with
 # sh, and the image published by 2026-12-04 has none ("exec: sh: executable file not found"), so
 # the unpinned image failed every upload from 2026-12-04 on. Before moving the pin, check the new image
 # still has sh.
-upload-pdb:
+.on-release:
   stage: publish
-  image:
-    name: getsentry/sentry-cli@sha256:633122f5fbd774716a0ebbcd7ece9c0584aa781cc61a84e7ce57964c635d6559
-    entrypoint: [""]
-  needs: []
   allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE =~ /^(push|web|api)$/ && $CI_COMMIT_BRANCH == "snowve" && $SENTRY_AUTH_TOKEN
   variables:
-    GIT_DEPTH: "1"
+    GIT_STRATEGY: none
+
+fetch-pdb:
+  extends: .on-release
+  image: alpine:3.20
+  needs: []
+  retry:
+    max: 2
+    when: script_failure
+  script:
+    - |
+      set -eu
+      apk add --no-cache git >/dev/null
+      src=$(printf '%s\n' "$CI_COMMIT_MESSAGE" | sed -n 's/^Source: snowve-dev \([0-9a-f]\{40\}\).*/\1/p')
+      [ -n "$src" ] || { echo "No \"Source: snowve-dev <commit>\" line in $CI_COMMIT_SHA: not made by scripts/create-release.sh?" >&2; exit 1; }
+      rm -rf /tmp/repo
+      git init --quiet /tmp/repo
+      git -C /tmp/repo remote add origin "$CI_REPOSITORY_URL"
+      git -C /tmp/repo fetch --quiet --depth 1 --filter=blob:none origin "$CI_COMMIT_SHA" "$src"
+      dll=CvGameCore_Expansion2.dll
+      pdb=CvGameCore_Expansion2.pdb
+      if [ "$(git -C /tmp/repo rev-parse "$CI_COMMIT_SHA:$dll")" != "$(git -C /tmp/repo rev-parse "$src:$dll")" ]; then
+        echo "$dll in this release is not the one in $src" >&2
+        exit 1
+      fi
+      for f in "$dll" "$pdb"; do git -C /tmp/repo show "$src:$f" > "$CI_PROJECT_DIR/$f"; done
+      echo "$dll and $pdb from snowve-dev $src"
+  artifacts:
+    expire_in: 7 days
+    paths:
+      - CvGameCore_Expansion2.dll
+      - CvGameCore_Expansion2.pdb
+
+upload-pdb:
+  extends: .on-release
+  image:
+    name: getsentry/sentry-cli@sha256:633122f5fbd774716a0ebbcd7ece9c0584aa781cc61a84e7ce57964c635d6559
+    entrypoint: [""]
+  needs: [fetch-pdb]
+  variables:
     SENTRY_ORG: snowve
     SENTRY_PROJECT: snowve
   script:

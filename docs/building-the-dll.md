@@ -100,7 +100,7 @@ after whatever thread it could walk, not the actual fault.
     sentry-cli debug-files upload --org snowve --project snowve CvGameCore_Expansion2.pdb
 
 - CI does this for every release: the `upload-pdb` job runs on pushes to `snowve` and uploads the
-  DLL and PDB committed there (see "CI pipeline"). DLLs built on `snowve-dev` are not uploaded, so a
+  DLL released there and its PDB (see "CI pipeline"). DLLs built on `snowve-dev` are not uploaded, so a
   crash from a dev build comes back `<unknown>` unless you upload that build's PDB by hand.
 
 - `sentry-cli` is a single binary from its GitHub releases -- no build step. It needs an auth token
@@ -176,12 +176,14 @@ committed with its source (or after it) counts as current.
   nothing: the newer push has its own pipeline. Rejected pushes retry 3 times on the new tip; a
   `resource_group` keeps two pipelines from committing at once. Tested against a scratch repo
   (new build, identical build, superseded build, branch moved before push).
-- **upload-pdb** (hosted Linux, `getsentry/sentry-cli`; in `.gitlab-ci.yml`, not the child
-  pipeline). Runs only on `snowve`: on every push there (a release: `snowve-dev` merged in and
-  tagged) and on a pipeline run by hand there. `sentry-cli debug-files upload --wait` on the
-  repo-root `CvGameCore_Expansion2.dll` and `.pdb` (see "Released DLLs" above); Sentry skips
-  files it already has, so a release that did not change the DLL uploads nothing new. Only exists
-  when `SENTRY_AUTH_TOKEN` is set, and is `allow_failure`, so a failed upload marks the pipeline
+- **fetch-pdb**, then **upload-pdb** (hosted Linux, `alpine` and `getsentry/sentry-cli`; in
+  `.gitlab-ci.yml`, not the child pipeline). Run only on `snowve`: on every push there (a release
+  made by `scripts/create-release.sh`) and on a pipeline run by hand there. The release commit has
+  no PDB, so fetch-pdb takes the DLL and PDB from the `snowve-dev` commit its `Source:` line names,
+  which has to be pushed too, and fails if that commit's DLL is not the released one. upload-pdb
+  runs `sentry-cli debug-files upload --wait` on them (see "Released DLLs" above); Sentry skips
+  files it already has, so a release that did not change the DLL uploads nothing new. Both only exist
+  when `SENTRY_AUTH_TOKEN` is set, and are `allow_failure`, so a failed upload marks the pipeline
   "passed with warnings". To redo one, run the pipeline on `snowve` by hand. DLLs built on
   `snowve-dev` are not uploaded: only shipped ones need symbols.
 - The linker stamps a timestamp into every build, so a rebuild always differs and always

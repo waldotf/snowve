@@ -1,0 +1,27 @@
+# The .gitignore of the `snowve` branch: files the game doesn't need to run.
+# Edit it on snowve-dev as scripts/snowve.gitignore. scripts/create-release.sh leaves every
+# tracked file that matches out of the release commit and commits this list there as .gitignore.
+# On snowve-dev it ignores nothing.
+
+# DLL source and symbols (the built CvGameCore_Expansion2.dll stays)
+/CvGameCoreDLL_Expansion2/
+/CvGameCore_Expansion2.pdb
+
+# Checks, build and release tooling. .gitlab-ci.yml stays: it uploads the PDB on a push to snowve
+/ci/
+/scripts/
+/tests/
+/.gitattributes
+__pycache__/
+*.pyc
+
+# Notes. The README and the player docs stay: release notes link to them on snowve
+/*.md
+!/README.md
+/Maps/README.md
+/docs/*
+!/docs/Readme.md
+!/docs/Civilizations.md
+!/docs/Policies.md
+!/docs/Religion.md
+!/docs/wonders.md
