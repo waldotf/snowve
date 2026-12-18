@@ -1246,7 +1246,7 @@ keeps its slot beside the minimap and the column stays under the top of the mini
 
 ## Splash paintings: loading screen and main menu background (UI/Backgrounds/)
 
-Eleven painted splash screens (ten in use: Nuked is left out of both lists on request, its files kept), each in two sizes except Taj (the Taj Mahal, lobby only: the photo, sky extended above the dome to clear the logo, graded to sunset), all DXT1 with no mipmaps and a header copied byte-for-byte from
+Twelve painted splash screens (eleven in use: Nuked is left out of both lists on request, its files kept), each in two sizes except Taj (the Taj Mahal, lobby only: the photo, sky extended above the dome to clear the logo, graded to sunset), all DXT1 with no mipmaps and a header copied byte-for-byte from
 `UI/Art/Snowve_DoM.dds` (only width, height and linear size differ):
 - `Snowve_Load_*.dds`, 1440x1080: the loading screen's 4:3 image area. `UI/LoadScreen.lua` is a copy of EUI's
   `GameSetup/LoadScreen.lua` whose only change is `GetDawnOfManImage`: a civ whose `DawnOfManImage` is the blank
