@@ -1612,7 +1612,7 @@ The Monument increases the Culture of a city, speeding the growth of the city's 
 
 ### Unique Ability: Gold Rush
 
-Each time the Capital grows, gain Golden Age points equal to the square of its population (100 when it grows to 10). The Capital receives an additional 10% Food carryover during Golden Ages. +2 Production from Breweries, Censer Makers, Mints, Grocers, Textile Mills and Gemcutters. Starts the game with a Pioneer instead of a Settler.
+Each time the Capital grows, gain Golden Age points equal to 5 times its population (50 when it grows to 10). The Capital receives an additional 10% Food carryover during Golden Ages. +2 Production from Breweries, Censer Makers, Mints, Grocers, Textile Mills and Gemcutters. Starts the game with a Pioneer instead of a Settler.
 
 ### Unique Buildings
 
