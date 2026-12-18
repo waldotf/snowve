@@ -2382,6 +2382,25 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 
 	CvAssert(getOwner() != NO_PLAYER);
 
+	// The mission timer counts this PC's turn slices, so with lag a command can arrive while the unit is still busy here
+	// but no longer on the other PCs. canDoCommand would drop it on this PC only (a promotion, an upgrade, a delete),
+	// so finish the mission step first, as if the command had come later. The limit is for MISSION_WAIT_FOR, which keeps
+	// setting the timer again while the unit it waits for is busy; a unit in combat still refuses the command.
+	if(GC.getGame().isNetworkMultiPlayer())
+	{
+		const CvPlayer& kOwner = GET_PLAYER(getOwner());
+		const int iUnitID = GetID();
+		for(int iI = 0; iI < 20 && GetMissionTimer() > 0; iI++)
+		{
+			UpdateMission();
+			// The step can kill the unit (an attack at the end of a move): don't touch it after that
+			if(kOwner.getUnit(iUnitID) != this || isDelayedDeath())
+			{
+				return;
+			}
+		}
+	}
+
 	if(canDoCommand(eCommand, iData1, iData2))
 	{
 		switch(eCommand)
