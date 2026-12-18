@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- Match statistics: a game in which a player left no longer loses its resync and fight check counts at the next resync.
+
 ## 8.5.3-B4.9
 
 ### Social policies
