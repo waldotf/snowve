@@ -4138,32 +4138,30 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 #else
 
 	// we need to get our dis/embarking on
-	if (pOldPlot && CanEverEmbark() && (targetPlot.isWater() != pOldPlot->isWater() || targetPlot.IsAllowsWalkWater() && pOldPlot->isWater() ||
-		targetPlot.isWater() && pOldPlot->IsAllowsWalkWater()))
+	// Snowve: decided by the target alone. Land and walk-water tiles (Polder, Ayer, Pontoon Bridge) are walked on,
+	// other water needs embarking. It used to go by the old tile, and treated an embarked unit leaving a walk-water
+	// tile as moving from land: a Worker embarked on a water tile while it built a Water Polder or Ayer there then
+	// stayed embarked on land.
+	if (pOldPlot && CanEverEmbark())
 	{
-		if(pOldPlot->isWater() && !pOldPlot->IsAllowsWalkWater())  // moving from water to the land
+		const bool bTargetNeedsEmbark = targetPlot.isWater() && !targetPlot.IsAllowsWalkWater();
+		if(isEmbarked() && !bTargetNeedsEmbark)  // moving to the land
 		{
-			if(isEmbarked())
-			{
-				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the disembark is done at the proper location visually
-					PublishQueuedVisualizationMoves();
-				FlushQuickMoveTeleport();
+			if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the disembark is done at the proper location visually
+				PublishQueuedVisualizationMoves();
+			FlushQuickMoveTeleport();
 
-				disembark(pOldPlot);
-			}
+			disembark(pOldPlot);
 		}
-		else
+		else if(!isEmbarked() && bTargetNeedsEmbark && canEmbarkOnto(*pOldPlot, targetPlot))  // moving to the water
 		{
-			if(!isEmbarked() && canEmbarkOnto(*pOldPlot, targetPlot))  // moving from land to the water
-			{
-				if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the embark is done at the proper location visually
-					PublishQueuedVisualizationMoves();
-				FlushQuickMoveTeleport();
+			if (m_unitMoveLocs.size())	// If we have some queued moves, execute them now, so that the embark is done at the proper location visually
+				PublishQueuedVisualizationMoves();
+			FlushQuickMoveTeleport();
 
-				embark(pOldPlot);
-				finishMoves();
-				bShouldDeductCost = false;
-			}
+			embark(pOldPlot);
+			finishMoves();
+			bShouldDeductCost = false;
 		}
 	}
 #endif
