@@ -2296,7 +2296,8 @@ static const float TURN_TIMER_LATE_ORDER_EXTENSION_SECONDS = 0.5f;
 
 //	-----------------------------------------------------------------------------------------------
 /// A human's unit order or city ranged attack in the last second of the turn timer adds half a second, so the
-/// turn doesn't end on it and the others get to answer. Real seconds, whatever speed the host set.
+/// turn doesn't end on it and the others get to answer. Real seconds, whatever speed the host set. Only with the
+/// lobby option GAMEOPTION_SNOWVE_LATE_ORDERS_EXTEND_TIMER (off by default).
 /// Every client calls this when the order arrives (CvDllNetMessageHandler). The player's own machine calls it when
 /// the order is sent instead (bSending), as its timer could run out before the order is back, and then skips that
 /// order's arrival. Only moves this machine's clock, never game state: the clocks differ between clients anyway.
@@ -2332,6 +2333,12 @@ void CvGame::ExtendTurnTimerForLateOrder(PlayerTypes ePlayer, bool bSending)
 	const float fSpeed = GetTurnTimerSpeedPercent() / 100.f;
 	const float fTimeLeft = getPreviousTurnLen() - getTimeElapsed();
 	if(fTimeLeft > TURN_TIMER_LATE_ORDER_SECONDS * fSpeed)
+	{
+		return;
+	}
+
+	//Read here rather than first, so only late orders look it up: an option the lobby never set is an SQL query.
+	if(!isOption("GAMEOPTION_SNOWVE_LATE_ORDERS_EXTEND_TIMER"))
 	{
 		return;
 	}

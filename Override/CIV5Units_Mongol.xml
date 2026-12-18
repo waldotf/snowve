@@ -5768,6 +5768,12 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_SUMMARY">
 			<Text>Reset Turn: until turn {1_Num}</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_LATE_ORDERS_EXTEND_TIMER">
+			<Text>Last-Second Orders Extend Turn Timer</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_LATE_ORDERS_EXTEND_TIMER_HELP">
+			<Text>A unit order or city attack in the last second of the turn timer adds half a second, every time, so the turn doesn't end on it. Needs the turn timer.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_DEALS_END_AFTER_TURN">
 			<Text>Deals End After Turn Processing</Text>
 		</Row>

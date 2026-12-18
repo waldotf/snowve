@@ -2211,6 +2211,18 @@ Fruitstrike
 			<SupportsSinglePlayer>true</SupportsSinglePlayer>
 			<SupportsMultiplayer>true</SupportsMultiplayer>
 		</Row>
+		<!-- Read by CvGame::ExtendTurnTimerForLateOrder: a unit order or city attack in the last second of the turn timer
+		     adds half a second. Off by default. Multiplayer only, like the timer. Not a prefix of another option's name. -->
+		<Row>
+			<ID>61</ID>
+			<Type>GAMEOPTION_SNOWVE_LATE_ORDERS_EXTEND_TIMER</Type>
+			<Description>TXT_KEY_GAME_OPTION_SNOWVE_LATE_ORDERS_EXTEND_TIMER</Description>
+			<Help>TXT_KEY_GAME_OPTION_SNOWVE_LATE_ORDERS_EXTEND_TIMER_HELP</Help>
+			<Default>false</Default>
+			<Visible>true</Visible>
+			<SupportsSinglePlayer>false</SupportsSinglePlayer>
+			<SupportsMultiplayer>true</SupportsMultiplayer>
+		</Row>
 	</GameOptions>
 
 	<Table name="GameSpeed_Turns">

@@ -879,7 +879,8 @@ and in multiplayer only on a launch from the staging room. No DLL code.
 
 ## Late orders extend the turn timer (CvGame::ExtendTurnTimerForLateOrder)
 
-A human's unit order (mission, command, swap, auto mission) or city ranged attack with 1 second or less left on the
+Only with the lobby option "Last-Second Orders Extend Turn Timer" (`GAMEOPTION_SNOWVE_LATE_ORDERS_EXTEND_TIMER`,
+`GameOptions` ID 61, off by default, listed under Turns, multiplayer only). A human's unit order (mission, command, swap, auto mission) or city ranged attack with 1 second or less left on the
 turn timer adds 0.5 seconds, every time, with no limit per turn. Real seconds at any host timer speed. Production,
 purchases, policies, marks and other messages don't count. Skirm's version holds the turn open until 15 turn slices after
 the last unit order instead (`SKIRM_MP_TURN_TIMER_GRACE_SLICES_MP`); the stock 10 slices after a unit last moved
