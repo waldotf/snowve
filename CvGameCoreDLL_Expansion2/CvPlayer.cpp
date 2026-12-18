@@ -25406,10 +25406,13 @@ void CvPlayer::Read(FDataStream& kStream)
 	{
 		// Set active turn for actual players, not the AI!
 		bool bHuman = CvPreGame::isHuman((PlayerTypes)GetID());
-		DEBUG_VARIABLE(bHuman);
 		//m_bTurnActive = bHuman;
-		//m_bAutoMoves = !bHuman;
 		m_bEndTurn = false;
+		// An end of turn save (AutoSave_Post_, a resync) is made with every human's auto-moves still on, so they have to
+		// go off together with m_bEndTurn. Left on, CvGame::updateMoves ran every human's queued orders on every slice
+		// from the load on instead of once when everyone has ended the turn. checkRunAutoMovesForEveryone turns them on.
+		if (bHuman)
+			m_bAutoMoves = false;
 	}
 
 	if(m_bTurnActive)
