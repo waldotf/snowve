@@ -1077,6 +1077,9 @@ public:
 
 	const UnitTypes getUnitType() const;
 	CvUnitEntry& getUnitInfo() const;
+	// False for a unit with no type yet (constructed but not initialised); getUnitInfo() and everything
+	// built on it (getDomainType, getUnitCombatType, ...) crashes on such a unit.
+	bool HasUnitInfo() const { return m_pUnitInfo != NULL; }
 	UnitClassTypes getUnitClassType() const;
 
 	const UnitTypes getLeaderUnitType() const;
