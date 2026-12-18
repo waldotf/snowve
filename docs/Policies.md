@@ -195,7 +195,7 @@ Notes:
   - Effect: Maritime Infrastructure +2 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture from fishing boats and Drydocks.
 - **Naval Tradition**
   - Requirements: Maritime Infrastructure
-  - Effect: Naval Tradition +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness and +2 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture for each Lighthouse, Harbor, and Seaport.
+  - Effect: Naval Tradition +1 <img alt="Happiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Happiness.png" width="16" height="16" /> Happiness for each Lighthouse, Harbor, and Seaport.
 - **Treasure Fleets**
   - Requirements: Navigation School, Naval Tradition
   - Effect: Treasure Fleets +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from Fishing Boats and Drydocks.
@@ -266,7 +266,7 @@ Notes:
   - Effect: Civil Society Each specialist yields +1 <img alt="Food" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Food.png" width="16" height="16" /> Food and half <img alt="Unhappiness" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/StatIcons/Malcontent.png" width="16" height="16" /> Unhappiness.
 - **(Tier 2) Universal Healthcare**
   - Requirements: none
-  - Effect: Universal Healthcare +100% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards Hospital/Medlab. Each gets +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +3 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science.
+  - Effect: Universal Healthcare +100% <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production towards Hospital/Medlab. Each gets +3 <img alt="Culture" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Culture.png" width="16" height="16" /> Culture and +3 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science. Hospitals and Medical Labs can be built without the prerequisite technologies.
 - **(Tier 2) Urbanization**
   - Requirements: none
   - Effect: Urbanization +2 <img alt="Science" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Science.png" width="16" height="16" /> Science and +2 <img alt="Production" src="https://raw.githubusercontent.com/vegeta1k95/Civ-5-Icons/master/Images/EmojiIcons/Production.png" width="16" height="16" /> Production from Workshops and Factories. +3 of each from Windmills.

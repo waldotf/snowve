@@ -71,6 +71,10 @@
 		<Text>None</Text>
 	</Row>
 	<!-- CvDllNetMessageHandler::ResponseGiftUnit -11: the host loaded the game from a save (UI/MiniMapPanel.lua) -->
+	<!-- CvUnit::UnitAttack: an attack that would take a city, ordered too late in the turn -->
+	<Row Tag="TXT_KEY_SNOWVE_LATE_CITY_CAPTURE">
+		<Text>Cities can't be captured in the last {1_Num} seconds of a turn.</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_TURN_TIMER_PAUSED_ON_LOAD">
 		<Text>Turn timer paused after loading a save. Press pause to resume it.</Text>
 	</Row>
@@ -352,6 +356,11 @@
 			[COLOR_WARNING_TEXT]Waiting to ready up:[ENDCOLOR] {1_List}. You will be ready as soon as every slot has a player who is connected and has a ping. Click Ready again to cancel.
 		</Text>
 	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_BLOCKED_HOT_JOIN">
+		<Text>
+			[COLOR_WARNING_TEXT]Waiting to ready up:[ENDCOLOR] {1_List}. You will be ready as soon as you have a ping to every player in the game. Click Ready again to cancel.
+		</Text>
+	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_READY_EMPTY_SLOT">
 		<Text>
 			slot {1_Num} is empty
@@ -380,6 +389,11 @@
 	<Row Tag="TXT_KEY_SNOWVE_READY_WAITING_TT">
 		<Text>
 			Waiting for every player to connect: you will be ready as soon as they are. Click to cancel.
+		</Text>
+	</Row>
+	<Row Tag="TXT_KEY_SNOWVE_READY_WAITING_HOT_JOIN_TT">
+		<Text>
+			Waiting for a ping to every player in the game: you will be ready as soon as you have one. Click to cancel.
 		</Text>
 	</Row>
 	<Row Tag="TXT_KEY_SNOWVE_READY_UNREADIED">
@@ -1592,7 +1606,7 @@
 	</Row>
 
 	<Row Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_DESC">			
-		<Text>Each time the Capital grows, gain [ICON_GOLDEN_AGE] Golden Age points equal to the square of its population (100 when it grows to 10). The Capital receives an additional 10% [ICON_FOOD] Food carryover during Golden Ages. +2 [ICON_PRODUCTION] Production from Breweries, Censer Makers, Mints, Grocers, Textile Mills and Gemcutters. Starts the game with a Pioneer instead of a Settler.</Text>
+		<Text>Each time the Capital grows, gain [ICON_GOLDEN_AGE] Golden Age points equal to 5 times its population (50 when it grows to 10). The Capital receives an additional 10% [ICON_FOOD] Food carryover during Golden Ages. +2 [ICON_PRODUCTION] Production from Breweries, Censer Makers, Mints, Grocers, Textile Mills and Gemcutters. Starts the game with a Pioneer instead of a Settler.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_CALIFORNIA_DREAMING_SHORT_DESC">			
 		<Text>Gold Rush</Text>
@@ -5753,6 +5767,12 @@
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RESET_TURN_BUTTON_SUMMARY">
 			<Text>Reset Turn: until turn {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_LATE_ORDERS_EXTEND_TIMER">
+			<Text>Last-Second Orders Extend Turn Timer</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SNOWVE_LATE_ORDERS_EXTEND_TIMER_HELP">
+			<Text>A unit order or city attack in the last second of the turn timer adds half a second, every time, so the turn doesn't end on it. Needs the turn timer.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_DEALS_END_AFTER_TURN">
 			<Text>Deals End After Turn Processing</Text>
@@ -13099,7 +13119,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.4.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.4.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_CITY_STATES"> 
@@ -15659,7 +15679,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS"> 
 			<Text>
-				+1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold from Perfume, Silk, Dyes, Gems, Amber, Lapis Lazuli and Jade
+				+1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture and +2 [ICON_GOLD] Gold from Perfume, Silk, Dyes, Gems, Amber, Lapis Lazuli, Jade and Rubber
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_TEARS_OF_NOOBS_SHORT"> 
@@ -67661,7 +67681,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_END_TURN_TIMER_ENABLED_HELP"> 
 			<Text>
-				Turns will end automatically when timer finishes.[NEWLINE]0 = Game dynamically scales the turn time.
+				Turns will end automatically when timer finishes. A unit order or city attack in the last second adds half a second. Cities can't be captured in the last 15 seconds.[NEWLINE]0 = Game dynamically scales the turn time.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_OPTION_LOCK_MODS"> 
@@ -67956,7 +67976,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.4.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.4.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SETUP_RANDOMIZE"> 
@@ -102656,7 +102676,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Snowve 9.4.0[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]Snowve 9.4.1[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM_GAME_OPTIONS_TT"> 
@@ -114720,7 +114740,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVAL_TRADITION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Naval Tradition[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +2 [ICON_CULTURE] Culture for each Lighthouse, Harbor, and Seaport.
+				[COLOR_POSITIVE_TEXT]Naval Tradition[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness for each Lighthouse, Harbor, and Seaport.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_NAVIGATION_SCHOOL"> 
@@ -115440,7 +115460,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Hospital/Medlab. Each gets +3 [ICON_CULTURE] Culture and +3 [ICON_RESEARCH] Science.
+				[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+100% [ICON_PRODUCTION] Production towards Hospital/Medlab. Each gets +3 [ICON_CULTURE] Culture and +3 [ICON_RESEARCH] Science. Hospitals and Medical Labs can be built without the prerequisite technologies.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_F_TEXT">
@@ -144146,7 +144166,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Ecumenical Patriarchate</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH">
-			<Text>+1 [ICON_HAPPINESS_1] Happiness from Monuments and Shrines.</Text>
+			<Text>+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_PEACE] Faith from Monuments and Shrines.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_WALAYAH_SHORT">
 			<Text>Walayah</Text>
@@ -147127,7 +147147,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Text>Prompt Engineer</Text>
 	</Row>
 	<Row Tag="TXT_KEY_TRAIT_ANTHROPIC_PROMPT_ENGINEER">
-		<Text>All orders are given by prompting Claude in the Claude terminal. The rest of the interface cannot be clicked.</Text>
+		<Text>All orders are given by prompting Claude in the Claude terminal. The rest of the interface cannot be clicked. Claude refuses to pause or reset the turn.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_ANTHROPIC_SLOP_MACHINE">
 		<Text>Slop Machine</Text>

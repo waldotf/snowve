@@ -39,8 +39,6 @@ end
 -- Belief categories, in display order.
 local g_BeliefCategories = { "Pantheon", "Founder", "Follower", "Enhancer", "Reformation" };
 
-local PIETY_BRANCH = GameInfoTypes[ "POLICY_BRANCH_PIETY" ];
-
 -----------------------------------------------------
 -- Utility Functions
 -------------------------------------------------
@@ -122,38 +120,58 @@ function GetStreamerPolicyText( pPlayer )
 end
 
 ----------------------------------------------
--- Whose religion the panel shows: a player on the team who has opened Piety and
--- founded a religion, preferring the active player, otherwise the active player.
-function GetStreamerReligionPlayer( pPlayer )
-	local function IsPietyFounder( pCandidate )
-		return PIETY_BRANCH ~= nil and pCandidate:IsPolicyBranchUnlocked( PIETY_BRANCH ) and pCandidate:HasCreatedReligion();
-	end
-
-	if IsPietyFounder( pPlayer ) then
-		return pPlayer;
-	end
-
-	local iTeam = pPlayer:GetTeam();
-	for iOther = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
-		local pOther = Players[ iOther ];
-		if iOther ~= pPlayer:GetID() and pOther ~= nil and pOther:IsAlive() and pOther:GetTeam() == iTeam and IsPietyFounder( pOther ) then
-			return pOther;
+-- What the panel shows: the religion (or pantheon) that is the majority in the
+-- most of the player's cities. Returns the religion ID, ReligionTypes.RELIGION_PANTHEON
+-- for the pantheon, or nil when none of the player's cities follows anything.
+-- Ties go to the player's own religion, then any religion over the pantheon,
+-- then the lower religion ID, so the choice does not flicker.
+function GetStreamerMajorityReligion( pPlayer )
+	local counts = {};
+	for pCity in pPlayer:Cities() do
+		local eReligion = pCity:GetReligiousMajority();
+		if eReligion ~= nil and eReligion >= ReligionTypes.RELIGION_PANTHEON then
+			counts[ eReligion ] = ( counts[ eReligion ] or 0 ) + 1;
 		end
 	end
 
-	return pPlayer;
+	local eOwn = pPlayer:HasCreatedReligion() and pPlayer:GetReligionCreatedByPlayer() or nil;
+	local function Better( eA, eB )
+		if counts[ eA ] ~= counts[ eB ] then
+			return counts[ eA ] > counts[ eB ];
+		end
+		if ( eA == eOwn ) ~= ( eB == eOwn ) then
+			return eA == eOwn;
+		end
+		local bPantheonA = eA == ReligionTypes.RELIGION_PANTHEON;
+		if bPantheonA ~= ( eB == ReligionTypes.RELIGION_PANTHEON ) then
+			return not bPantheonA;
+		end
+		return eA < eB;
+	end
+
+	local eBest = nil;
+	for eReligion in pairs( counts ) do
+		if eBest == nil or Better( eReligion, eBest ) then
+			eBest = eReligion;
+		end
+	end
+	return eBest;
 end
 
 ----------------------------------------------
 -- The two religion lines: beliefs by name, ordered pantheon, founder, follower,
 -- enhancer, reformation. Returns line 1, line 2 and a tooltip describing each belief.
--- The religion shown is the team's Piety player's when there is one (see above).
+-- The religion shown is the one followed by most of the player's cities (see above).
 function GetStreamerReligionText( pPlayer )
 	local greyNone = ": " .. Locale.ConvertTextKey( "TXT_KEY_RO_BELIEFS_NONE" ) .. "[ENDCOLOR]";
 
-	local pReligionPlayer = GetStreamerReligionPlayer( pPlayer );
-	if pReligionPlayer:HasCreatedReligion() then
-		local eReligion = pReligionPlayer:GetReligionCreatedByPlayer();
+	local eMajority = GetStreamerMajorityReligion( pPlayer );
+	if eMajority == nil and pPlayer:HasCreatedReligion() then
+		-- no city follows anything yet (e.g. no cities): fall back to the player's own
+		eMajority = pPlayer:GetReligionCreatedByPlayer();
+	end
+	if eMajority ~= nil and eMajority > ReligionTypes.RELIGION_PANTHEON then
+		local eReligion = eMajority;
 
 		local beliefs = {};
 		for _, iBelief in ipairs( Game.GetBeliefsInReligion( eReligion ) ) do
@@ -202,9 +220,10 @@ function GetStreamerReligionText( pPlayer )
 		if religion ~= nil and religion.IconString ~= nil then
 			title = religion.IconString .. " " .. title;
 		end
-		if pReligionPlayer:GetID() ~= pPlayer:GetID() then
-			-- a teammate's religion, so say whose it is
-			title = title .. " (" .. pReligionPlayer:GetName() .. ")";
+		local iFounder = Game.GetFounder( eReligion, -1 );
+		if iFounder ~= nil and iFounder >= 0 and iFounder ~= pPlayer:GetID() and Players[ iFounder ] ~= nil then
+			-- someone else's religion, so say whose it is
+			title = title .. " (" .. Players[ iFounder ]:GetName() .. ")";
 		end
 		table.insert( toolTip, 1, title );
 

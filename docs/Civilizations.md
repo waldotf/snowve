@@ -229,7 +229,7 @@ Needs neither a religion nor Temples. When built, destroys all your Temples, and
 **Drafter tier**: not drafted
 
 ### Unique Ability: Prompt Engineer
-All orders are given by prompting Claude in the Claude terminal. The rest of the interface cannot be clicked.
+All orders are given by prompting Claude in the Claude terminal. The rest of the interface cannot be clicked. Claude refuses to pause or reset the turn.
 
 ### Unique Building
 
@@ -633,7 +633,7 @@ This horseman acts as a missionary and can spread religion to friendly cities. S
 **Drafter tier**: S (rating 4.50)
 
 ### Unique Ability: Gold Rush
-Each time the Capital grows, gain Golden Age points equal to the square of its population (100 when it grows to 10). The Capital receives an additional 10% Food carryover during Golden Ages. +2 Production from Breweries, Censer Makers, Mints, Grocers, Textile Mills and Gemcutters. Starts the game with a Pioneer instead of a Settler.
+Each time the Capital grows, gain Golden Age points equal to 5 times its population (50 when it grows to 10). The Capital receives an additional 10% Food carryover during Golden Ages. +2 Production from Breweries, Censer Makers, Mints, Grocers, Textile Mills and Gemcutters. Starts the game with a Pioneer instead of a Settler.
 
 ### Unique Buildings
 

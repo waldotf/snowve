@@ -66,7 +66,8 @@ end
 -- its Las Vegas roll gave it? A city it captured with someone else's UB does not count.
 function SnowvePlayerHasUniqueBuilding(player, buildingID)
 	local building = GameInfo.Buildings[buildingID]
-	if player == nil or building == nil then
+	-- An empty slot (pairs(Players) visits all of them) has no civ table: the DLL crashed reading it (9.3.5)
+	if player == nil or building == nil or not player:IsEverAlive() then
 		return false
 	end
 	local classID = GameInfoTypes[building.BuildingClass]
@@ -80,7 +81,8 @@ end
 -- Same for a unique unit
 function SnowvePlayerHasUniqueUnit(player, unitID)
 	local unit = GameInfo.Units[unitID]
-	if player == nil or unit == nil then
+	-- An empty slot (pairs(Players) visits all of them) has no civ table: the DLL crashed reading it (9.3.5)
+	if player == nil or unit == nil or not player:IsEverAlive() then
 		return false
 	end
 	local classID = GameInfoTypes[unit.Class]

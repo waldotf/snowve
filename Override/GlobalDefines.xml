@@ -3977,7 +3977,7 @@
 		<!-- Mod version, reported to Sentry as the release. Bump it with each release; no DLL rebuild needed. -->
 		<Row>
 			<Name>SNOWVE_VERSION</Name>
-			<Value>9.4.0</Value>
+			<Value>9.4.1</Value>
 		</Row>
 
 		<!-- Snowve: how many turns a trade route lasts on Quick speed, whatever its length, by the sender's era when
@@ -4342,6 +4342,12 @@
 		<Row>
 			<Name>CONSCRIPT_POPULATION_PER_COST</Name>
 			<Value>60</Value>
+		</Row>
+		<!-- Snowve: an attack that would take a city isn't made when ordered with this many seconds or less left on the
+		     turn timer (CvGame::GetLateCityCaptureMissionFlags). Nothing without a turn timer. Needs no DLL rebuild to change. -->
+		<Row>
+			<Name>LATE_CITY_CAPTURE_SECONDS</Name>
+			<Value>15</Value>
 		</Row>
 		<Row>
 			<Name>MIN_TIMER_UNIT_DOUBLE_MOVES</Name>
