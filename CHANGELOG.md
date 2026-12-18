@@ -23,6 +23,7 @@
 - Helicopter Gunships can no longer end up embarked (after an upgrade at sea or a capture). (From Snowve.)
 - Workers no longer stay embarked on land after building a Water Polder, Ayer or Pontoon Bridge on water. (From Snowve.)
 - A guard against a crash when a script asks an empty player slot for its unique unit or building. (From Snowve.)
+- Match statistics: a game in which a player left no longer loses its resync and fight check counts at the next resync.
 
 ## 8.5.3-B4.9
 
