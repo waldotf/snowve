@@ -447,6 +447,9 @@
 /// A civ's player disconnecting pauses the turn timer (gift unit -200 - p), their return unpauses it (-300 - p) if that
 /// pause still stands; from megawac1/snowve 5a178c73. Needs TURN_TIMER_PAUSE_BUTTON.
 #define SKIRM_TURN_TIMER_DISCONNECT_PAUSE
+/// Replay graph "Time with Turn Ended": seconds each human civ's turn sat ended while another human still played,
+/// a running total, network games only; measured per machine, not saved beyond the graph. From megawac1/snowve 6bdb508c.
+#define SKIRM_REPLAY_TURN_ENDED_TIME
 /// Prevent timer mid-turn fluctuations - update it once per turn
 #define GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
 /// Player can move only one unit while MP turn is loading

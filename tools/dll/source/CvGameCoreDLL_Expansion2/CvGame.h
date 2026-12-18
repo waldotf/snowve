@@ -683,6 +683,12 @@ public:
 #endif
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	bool m_bIsPaused;
+#ifdef SKIRM_REPLAY_TURN_ENDED_TIME
+	void UpdateTurnEndedTime();
+	// UpdateTurnEndedTime: timeGetTime() at its last call (0: none yet) and the turn it counts for. Not saved.
+	unsigned int m_uiTurnEndedLastTick;
+	int m_iTurnEndedTurn;
+#endif
 #ifdef SKIRM_TURN_TIMER_DISCONNECT_PAUSE
 	// Players whose disconnect paused the turn timer (bit per major civ, CvDllNetMessageHandler::ResponseGiftUnit
 	// -200 - p); it resumes once all of them are back. Nonzero only while that pause stands: a manual pause or

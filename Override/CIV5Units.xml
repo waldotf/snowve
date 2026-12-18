@@ -214526,6 +214526,12 @@
 			<Type>REPLAYDATASET_LOSTUNITSPRODUCTION</Type>
 			<Description>TXT_KEY_REPLAY_DATA_LOSTUNITSPRODUCTION</Description>
 		</Row>
+		<!-- Seconds a human civ's turn sat ended while another human still played, a running total; network games only.
+		     See CvGame::UpdateTurnEndedTime (from megawac1/snowve 6bdb508c) -->
+		<Row>
+			<Type>REPLAYDATASET_TURNENDEDTIME</Type>
+			<Description>TXT_KEY_REPLAY_DATA_TURNENDEDTIME</Description>
+		</Row>
 		<!-- Grouped graphs: the Replay Viewer picks the dataset inside the group in a second pulldown -->
 		<Row>
 			<Type>REPLAYDATASET_COMBATGROUP</Type>
