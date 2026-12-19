@@ -1,5 +1,8 @@
 # Building CvGameCore_Expansion2.dll
 
+For the Linux/Wine route and its prerequisites, see
+[building-the-dll-linux.md](building-the-dll-linux.md).
+
 Everything below marked "verified" was read out of this repo's own project files.
 Anything marked "confirm" depends on your Windows machine, which the Cowork
 session cannot see, so check it locally.
